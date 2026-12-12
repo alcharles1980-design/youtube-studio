@@ -11,7 +11,20 @@
 | integration-onboarding | add an API or MCP | all | 1.0 | 2026-12-09 |
 | data-feed-onboarding | add a data source or feed | all | 1.0 | 2026-12-09 |
 | retro | after EVERY task: feeds the learning loop | all | 1.0 | 2026-12-09 |
+| yt-script | script from an idea: 21 hook formulas, scored hook, retention beats | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-package | title + thumbnail as one pair, linted | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-seo | description, tags, search text | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-chapters | chapters that render (YouTube rules) | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-shorts | find and write Shorts inside a long video | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-viral | what works in a niche, ranked by beat-the-channel multiple | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-plan | week / month upload plan sized to capacity | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-retention | read a retention export, say what to change | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-audit | whole-channel audit and first fixes | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-edit | edit list from a raw transcript | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
+| yt-comment | triage and reply to comments in voice | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
 | agent-team-protocol | working without hooks (claude.ai chat, other LLMs) | all | 1.0 | 2026-12-09 |
+
+The yt-* skills come from jakeschincariol/youtube-agent-skill (MIT, `.claude/skills/YT_SKILLS_LICENSE`). Keep the licence; record local changes in each skill's LEARNINGS.md.
 
 ## Account-level skills (claude.ai) that already exist; do not duplicate them
 pattern-scan · trendlines · special-chart · gamma-levels · touch-odds · next-day-range · choppiness · optimal-profit-taker · kronos-forecast · momentum-scorecard · overnight-momentum · overnight-harvest · nasdaq-dip-buy · experiment-registration · live-sip-capture · oss-quant-toolkit · lab-resources · stock-selection-page · easy-recipes-post

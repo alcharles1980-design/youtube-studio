@@ -1,0 +1,66 @@
+{
+  "objective": "Build everything needed for a faceless YouTube channel business in youtube-studio",
+  "current_task": "Phase 1 setup on branch agent-team-setup",
+  "project": "youtube-studio",
+  "branch": "agent-team-setup",
+  "last_commit": "pending",
+  "status": "reviewing",
+  "plan": [
+    {
+      "step": "Register the project",
+      "owner": "builder",
+      "done_when": "charter files committed",
+      "done": true
+    },
+    {
+      "step": "Channel bible",
+      "owner": "builder",
+      "done_when": "channel/ complete",
+      "done": true
+    },
+    {
+      "step": "Pipeline, skills, video template, playbook",
+      "owner": "builder",
+      "done_when": "skill_lint 0 errors",
+      "done": true
+    },
+    {
+      "step": "Integrations, research, tracker, decisions",
+      "owner": "archivist",
+      "done_when": "registry rows exist",
+      "done": true
+    },
+    {
+      "step": "Tests, retro, PR",
+      "owner": "verifier",
+      "done_when": "tests pass, PR open",
+      "done": true
+    }
+  ],
+  "results": [],
+  "next_step": "Albert merges the setup PR, then chooses the niche (projects/youtube-studio/STATE.md open questions)",
+  "blockers": [],
+  "needs_albert": [
+    "Merge the setup PR",
+    "Niche, channel name, Google account",
+    "ElevenLabs yes/no",
+    "Start the YouTube API audit",
+    "Rotate the Kie.ai and Gemini keys and move them to Supabase"
+  ],
+  "integrations_used": [
+    "github",
+    "nexlev",
+    "kie",
+    "huggingface"
+  ],
+  "feeds_used": [],
+  "skill_candidates": [
+    "video-render (pipeline/render into a scene library)",
+    "voiceover",
+    "ai-clips",
+    "thumbnail",
+    "upload"
+  ],
+  "updated_utc": "2026-12-11T12:00:00Z",
+  "updated_by": "claude-opus-5-5"
+}

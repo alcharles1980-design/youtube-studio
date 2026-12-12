@@ -7,3 +7,14 @@ dist/
 __pycache__/
 learning/QUEUE.md
 learning/REPORT.md
+
+# media (never in git)
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.onnx
+*.bin
+content/*/voice/
+content/*/render/
+content/*/clips/
