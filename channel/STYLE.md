@@ -18,6 +18,7 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
   - Thumbnail lettering: **B, heavy narrow capitals** (Anton), ink on white, key word in press red; up to 5 words.
   - Logo and icon: **narrow caps** ("CAPITAL" in Anton ink, "UNWRAPPED" spaced in press red); icon = red circle with
     white "CU". The serif masthead is no longer the logo; Fraunces may stay for small accents only.
+- Options built on the picks (12 Dec): https://claude.ai/artifact/3xXX3sYsouAYKY4waFFpw8 (six Analyst versions, seven-face expression sheet, six thumbnail layouts, four logo lockups and four icons, three banners with taglines). Awaiting picks.
 - Never copy or resemble an existing character (Nick Invests' mascot risk); no real photos of famous people.
 
 ## Pilot look (Dec 2026 pilots; superseded for the channel once C is final)
