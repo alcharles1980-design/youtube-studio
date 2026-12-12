@@ -13,7 +13,7 @@ Status: reviewing
 5. Tests, retro, commit, push, PR — owner: verifier — done when: tests pass and PR is open
 
 ## Done
-- 2026-12-11: all five steps (see the PR)
+- 2026-12-11: all five steps; commit bbe5bf1; PR #1
 
 ## Next step
 - Albert reviews and merges the PR; then chooses the niche (projects/youtube-studio/STATE.md, open questions)
