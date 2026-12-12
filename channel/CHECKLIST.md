@@ -26,6 +26,9 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Red for danger, yellow for the key word, white or dark background chosen on purpose
 - [ ] Same layout, font and character as our other thumbnails
 
+## Structure
+- [ ] Every box in the structure checklist at the end of channel/STRUCTURE.md
+
 ## First 20 seconds
 - [ ] Opens on a big number, a surprise or a short story
 - [ ] Says why it matters to the viewer's own money

@@ -1,0 +1,72 @@
+# Content structure: what every video must have (12 Dec 2026)
+
+Built from the faceless finance study (research/2026-12-11_faceless-finance-study.md): the hooks, structure and
+comments of the leading videos. "Seen in winners" = found in the top videos; "our standard" = our own rule.
+
+## Content mix (Albert, 12 Dec 2026)
+- About 40%: stories about companies and famous investors
+- About 40%: markets and investing explained (evergreen)
+- About 20%: economy news
+
+## The spine of every long video (12-16 min, about 150 spoken words a minute)
+
+| Time | Beat | Must contain |
+|---|---|---|
+| 0:00-0:20 | Hook | A big number, a surprise or a two-person story; why it matters to the viewer's money; the question the video answers (seen in winners) |
+| 0:20-0:45 | Promise and credibility | "Three things / three reasons"; one line on where the numbers come from (seen in winners) |
+| 0:45-2:00 | The simple picture | What it is in plain words, one everyday analogy, key terms on screen |
+| 2:00-11:00 | Three chapters, about 3 min each | Each opens with its own small question, has one worked number or chart and one story moment, and ends by pulling into the next (our standard) |
+| about 6:30 | The twist | "But here's what most people miss": a surprise that resets attention (our standard) |
+| 11:00-12:30 | The other side | The strongest objection a sharp viewer would raise, answered fairly (comments punish what is left out) |
+| 12:30-13:30 | The payoff | Answer the opening question out loud; what it means for ordinary savers; no advice (seen in winners) |
+| 13:30-14:00 | Close | Two things to watch next with dates; one comment question; "Educational only. Not investment advice."; end screen to the next video |
+
+Through the whole video: something new on screen every few seconds; a re-hook ("and that's where it went wrong")
+about every 60-90 seconds; one or two light jokes; no "wait for the end" teasing (our standard).
+
+## By content type
+
+**Company or famous investor story**
+1. Open on where it stands today: the big number or the shock (Nvidia lost 35% in six weeks).
+2. Rewind to the start: who, when, the first bet.
+3. The turning points: two or three decisions, each with a date and a number.
+4. The dark side or the risk: what nearly broke it, or still could.
+5. History parallel: who did this before and how it ended (Cisco 2000 next to Nvidia now).
+6. What to watch next: the numbers and dates that settle it.
+
+**Markets and investing explained**
+1. The question everyone half-knows ("What actually is a bond?").
+2. An everyday analogy, then the three or four terms on screen.
+3. A worked example with two made-up people making different choices (the real math).
+4. When it goes wrong: a moment from history.
+5. Myth vs fact: the most common misunderstanding.
+6. The one rule of thumb to remember (a principle, never a product to buy).
+
+**Economy news**
+1. What happened: the number and the date.
+2. Why it matters to the viewer's money.
+3. Three causes, in order.
+4. The past-vs-now chart (2008 or 2000 next to today).
+5. What's different this time.
+6. Two numbers to watch, with dates. Publish within 48 hours of the news (our standard).
+
+## Shorts (30-60 s)
+1. First line lands the surprise in under 2 seconds.
+2. One fact, one picture, one number.
+3. The payoff before 45 seconds.
+4. Last line loops back to the first, or points to the long video.
+
+## Structure checklist (add to channel/CHECKLIST.md reviews)
+- [ ] Hook in the first 20 seconds: number or surprise + why it matters + the question
+- [ ] Promise of three things, delivered in that order
+- [ ] One line of credibility (source of the numbers)
+- [ ] The simple picture with one analogy before any detail
+- [ ] Each chapter: its own question, one number or chart, one story moment, a pull into the next
+- [ ] A twist near the middle
+- [ ] Re-hook about every 60-90 seconds; something new on screen every few seconds
+- [ ] The strongest objection answered
+- [ ] The opening question answered out loud
+- [ ] Ends with what to watch next, one comment question, the disclaimer and an end screen
+- [ ] Follows the beat list for its type (company story, explainer, or news)
+- [ ] Every number dated and sourced; every chart checked against its label
+- [ ] No advice: explain what happened and why, never what to buy or sell
