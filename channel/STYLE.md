@@ -18,10 +18,16 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
     02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored,
     11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry. Source: channel/character/analyst.py (SVGs in faces/).
     Character sheet: https://claude.ai/artifact/Mb9686tg2esPYAdgE9cL8M . He reacts; he never gives advice.
-  - Thumbnail lettering: **B, heavy narrow capitals** (Anton), ink on white, key word in press red; up to 5 words.
-  - Logo and icon: **narrow caps** ("CAPITAL" in Anton ink, "UNWRAPPED" spaced in press red); icon = red circle with
-    white "CU". The serif masthead is no longer the logo; Fraunces may stay for small accents only.
-- Options built on the picks (12 Dec): https://claude.ai/artifact/3xXX3sYsouAYKY4waFFpw8 (six Analyst versions, seven-face expression sheet, six thumbnail layouts, four logo lockups and four icons, three banners with taglines). Awaiting picks.
+  - Thumbnail lettering: **heavy narrow capitals** (Anton), ink on white, up to 5 words.
+  - Thumbnail layout (Albert, 12 Dec 2026): **layout 6, highlighter bar**: a short lead-in line in caps, the key
+    words large on a yellow (#FFD23F) bar, the Analyst (one of the 15 faces) on the right, white background.
+  - Logo (Albert, 12 Dec 2026): **label block**: "CAPITAL" white on an ink (#121212) bar above "UNWRAPPED" white,
+    letter-spaced, on a press-red (#C8322A) bar, both in Anton.
+  - Channel icon: **B, ink CU**: black circle, "C" white and "U" press red, Anton.
+  - Banner: **C, red band**: newsprint background, a full-width press-red band through the middle, the logo on
+    the left, "HOW MONEY REALLY WORKS" in white caps on the band, the Analyst (thinking face) on the right, all
+    inside the 1546 x 423 safe area of a 2560 x 1440 banner. Tagline: "How money really works."
+- Options canvas (12 Dec, picks marked): https://claude.ai/artifact/3xXX3sYsouAYKY4waFFpw8 (six Analyst versions, seven-face expression sheet, six thumbnail layouts, four logo lockups and four icons, three banners with taglines).
 - Never copy or resemble an existing character (Nick Invests' mascot risk); no real photos of famous people.
 
 ## Pilot look (Dec 2026 pilots; superseded for the channel once C is final)
