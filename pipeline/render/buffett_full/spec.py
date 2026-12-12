@@ -6,11 +6,8 @@ P = 'paper'
 SPEC = [
  # --- Promise
  dict(bg='desk_overhead', cam=(1.05,1.2,0,0), steps=[
-   [dict(k='kin', t='THREE PARTS')],
-   [dict(k='chap', n=1, t='WHAT FLOAT IS')],
-   [dict(k='chap', n=2, t='HOW HE COLLECTED IT')],
-   [dict(k='chap', n=3, t="WHAT IT WAS WORTH")],
-   [dict(k='stamp', t='SOURCES IN THE CORNER', c='ink', x=1100, y=820, r=-4)]]),
+   [dict(k='kin', t='THREE PARTS'), dict(k='chap', n=1, t='WHAT FLOAT IS'), dict(k='chap', n=2, t='HOW HE COLLECTED IT'), dict(k='chap', n=3, t='WHAT IT WAS WORTH')],
+   [dict(k='stamp', t='SOURCES ON SCREEN', c='ink', x=1100, y=860, r=-4)]]),
  # --- Chapter 1
  dict(bg='stall', cam=(1.0,1.15,-0.3,0.1), chapter=(1,'MONEY THAT ARRIVES BEFORE THE BILL'), steps=[
    [dict(k='kin', t='A VILLAGE INSURANCE STALL')],
@@ -65,13 +62,12 @@ SPEC = [
    [dict(k='years', n=38, good=19), dict(k='src', t='Source: Berkshire 2004 shareholder letter')],
    [dict(k='note', t='About half of 38 years: illustration of the share, not the actual years')]]),
  dict(bg='industry', cam=(1.0,1.15,0.3,0), steps=[
-   [dict(k='kin', t='THE BIG DIFFERENCE')],
+   [dict(k='kin', t='WHERE BERKSHIRE WAS DIFFERENT')],
    [dict(k='card', kick='TYPICAL INSURER', big='SAFE BONDS', x=110, y=600, tone='grey')],
    [dict(k='card', kick='BUFFETT', big='SHARES + WHOLE BUSINESSES', x=900, y=600)]]),
  dict(bg='coins_klein4', cam=(1.2,1.05,-0.2,0.2), steps=[
    [dict(k='face', f='thinking'), dict(k='kin', t='A BOX THAT KEPT REFILLING')],
-   [],
-   [dict(k='stamp', t='HOW DID HE GET IT?', c='red', x=150, y=760, r=-3)]]),
+   [dict(k='stamp', t='IT STARTS WITH A TRAIN RIDE', c='red', x=150, y=760, r=-3)]]),
  # --- Chapter 2
  dict(bg='dc_1951', cam=(1.0,1.2,0.1,0.05), chapter=(2,'HOW A DYING MILL GOT AN ENGINE'), steps=[
    [dict(k='kin', t='YEARS BEFORE BERKSHIRE')],
@@ -94,8 +90,7 @@ SPEC = [
    [dict(k='face', f='sad'), dict(k='quote', q='Lesson: don\'t sell a stake in a company you can see is wonderful.', s='Paraphrase, Berkshire 1995 letter')],
    [dict(k='kin', t='45 YEARS TO BUY IT BACK')]]),
  dict(bg='mill', cam=(1.0,1.2,0.1,0), steps=[
-   [dict(k='card', kick='1960s · NEW ENGLAND', big='BERKSHIRE HATHAWAY', x=1000, y=130)],
-   [dict(k='stamp', t='TEXTILES', c='ink', x=1200, y=440, r=-4)]]),
+   [dict(k='card', kick='1960s · NEW ENGLAND', big='BERKSHIRE HATHAWAY', x=1000, y=130), dict(k='stamp', t='TEXTILES', c='ink', x=1200, y=440, r=-4)]]),
  dict(bg='office_1964', cam=(1.0,1.15,-0.1,0), steps=[
    [dict(k='name', n='Seabury Stanton', r='Berkshire Hathaway boss, 1964')],
    [dict(k='tag', a='AGREED', v='$11.50', x=1000, y=200)],
@@ -140,14 +135,12 @@ SPEC = [
    [dict(k='card', kick='1998', big='GENERAL RE', x=110, y=120)],
    [dict(k='card', kick='FLOAT, END 1998', big='≈ $22.8 BILLION', x=1060, y=560), dict(k='stamp', t='~2/3 FROM GENERAL RE', c='red', x=1080, y=860, r=-3), dict(k='src', t='Source: Business Insurance, May 1999')]]),
  dict(bg=P, steps=[
-   [dict(k='face', f='confused'), dict(k='kin', t="BUT HERE'S WHAT MOST PEOPLE MISS")],
-   [dict(k='face', f='shocked'), dict(k='card', kick='FLOAT', big='DOESN\'T SIT STILL', x=110, y=360)],
-   [dict(k='card', kick='OLD POLICY PAYS OUT', big='NEW ONE REPLACES IT', x=110, y=640)]]),
+   [dict(k='face', f='confused'), dict(k='kin', t='A LOAN THAT GROWS ON ITS OWN')],
+   [dict(k='face', f='shocked'), dict(k='card', kick='OLD POLICY PAYS OUT', big='NEW ONE REPLACES IT', x=110, y=420)]]),
  dict(bg=P, steps=[
-   [dict(k='float', show=1)], [dict(k='float', show=2)], [dict(k='float', show=3)], [dict(k='float', show=4)], [dict(k='float', show=5)]]),
+   [dict(k='float', show=1)], [dict(k='float', show=2)], [dict(k='float', show=3)], [dict(k='float', show=4)], [dict(k='float', show=5)], [dict(k='stamp', t='OUR MATH: ≈17% A YEAR FOR 58 YEARS', c='red', x=160, y=200, r=-2)]]),
  dict(bg='coins_klein4', cam=(1.05,1.25,-0.3,0.2), steps=[
-   [dict(k='kin', t='THE REAL TRICK')],
-   [dict(k='card', kick='CHEAP MONEY', big='NEVER DUE ALL AT ONCE', x=1000, y=560)],
+   [dict(k='kin', t='NEVER DUE IN A HURRY'), dict(k='card', kick='CHEAP MONEY', big='GROWING EVERY YEAR', x=1000, y=560)],
    [dict(k='stamp', t='WAIT', c='red', x=1250, y=240, r=-6, big=True)]]),
  # --- What the money bought
  dict(bg='freight_plains', cam=(1.0,1.2,-0.2,0), chapter=(0,'WHAT THE MONEY BOUGHT'), steps=[
@@ -159,8 +152,7 @@ SPEC = [
    [dict(k='stamp', t='UNDERWRITING PROFIT: 3RD YEAR RUNNING', c='ink', x=200, y=820, r=-2)],
    [dict(k='stamp', t='COST: BELOW ZERO', c='red', x=1150, y=500, r=-5)]]),
  dict(bg='freight_plains', cam=(1.2,1.35,0.3,0), rain=True, steps=[
-   [dict(k='kin', t='PAYING IT BACK')],
-   [dict(k='card', kick='BNSF DIVIDENDS TO BERKSHIRE, 2025', big='$4.4 BILLION', x=110, y=600), dict(k='src', t='Source: FreightWaves, Dec 2026')]]),
+   [dict(k='kin', t='PAYING IT BACK'), dict(k='card', kick='BNSF DIVIDENDS TO BERKSHIRE, 2025', big='$4.4 BILLION', x=110, y=600), dict(k='src', t='Source: FreightWaves, Dec 2026')]]),
  dict(bg='industry', cam=(1.1,1.0,-0.2,0), steps=[
    [dict(k='kin', t='THE DIFFERENCE FLOAT MADE')],
    [dict(k='card', kick='MOST INSURERS', big='LEND AT BOND RATES', x=110, y=600, tone='grey')],
@@ -170,8 +162,7 @@ SPEC = [
    [dict(k='paper')],
    [dict(k='kin', t='WHERE DID THE EXTRA RETURN COME FROM?')]]),
  dict(bg='quant_office', cam=(1.0,1.15,0,0), steps=[
-   [dict(k='note', t='Disclosure: the authors are principals at AQR, an investment firm', big=True)],
-   [dict(k='face', f='skeptical')]]),
+   [dict(k='note', t='Disclosure: the authors are principals at AQR, an investment firm', big=True), dict(k='face', f='skeptical')]]),
  dict(bg='lecture', cam=(1.0,1.15,0,0), steps=[
    [dict(k='kin', t='HOW UNUSUAL WAS BERKSHIRE?')],
    [dict(k='card', kick='1976-2017 · ABOVE T-BILLS', big='+18.6% A YEAR', x=1000, y=560), dict(k='src', t='Source: Frazzini, Kabiller & Pedersen, FAJ 2018')]]),
@@ -213,10 +204,8 @@ SPEC = [
    []]),
  dict(bg=P, steps=[
    [dict(k='face', f='smug'), dict(k='kin', t='JUST A FORMULA?')],
-   [dict(k='face', f='thinking')],
-   [dict(k='card', kick='1', big='FOUND IT FIRST', x=110, y=330)],
-   [dict(k='card', kick='2', big='BUILT THE MONEY MACHINE', x=110, y=560)],
-   [dict(k='card', kick='3', big='STUCK TO IT', x=110, y=790)]]),
+   [dict(k='face', f='thinking'), dict(k='stamp', t='OUR VIEW: NO', c='red', x=1100, y=200, r=-4)],
+   [dict(k='card', kick='1', big='DID IT FIRST', x=110, y=380), dict(k='card', kick='2', big='BUILT THE MONEY MACHINE', x=110, y=640)]]),
  # --- The other side
  dict(bg=P, chapter=(0,'THE OTHER SIDE'), steps=[
    [dict(k='face', f='skeptical'), dict(k='kin', t='SO ANYONE COULD DO IT?')]]),
@@ -244,23 +233,16 @@ SPEC = [
    [dict(k='kin', t="YOU CAN'T START AT THE END")],
    []]),
  dict(bg='balance', cam=(1.0,1.15,0,0), steps=[
-   [dict(k='kin', t='OR DOES IT UNDERSELL HIM?')],
-   [dict(k='card', kick='SPOTTING IT FIRST', big='IS SKILL', x=1000, y=560)],
-   [dict(k='stamp', t='BOTH CAN BE TRUE', c='red', x=200, y=780, r=-3)],
-   []]),
+   [dict(k='kin', t='OUR VIEW'), dict(k='card', kick='PRICING RISK FOR 50 YEARS', big='TAKES JUDGEMENT', x=1000, y=560)],
+   [dict(k='stamp', t='NO FORMULA SUPPLIES THAT', c='red', x=200, y=780, r=-3)]]),
  # --- Payoff
  dict(bg='omaha_street', cam=(1.15,1.0,-0.3,0.05), chapter=(0,'THE REAL ENGINE'), steps=[
-   [dict(k='kin', t='THE REAL ENGINE?')],
-   [dict(k='stamp', t='NOT A SECRET TIP', c='ink', x=1100, y=200, r=-4)],
-   [dict(k='card', kick='A MACHINE THAT', big='COLLECTED MONEY FIRST', x=1000, y=560)]]),
+   [dict(k='kin', t='STRIP AWAY THE LEGEND'), dict(k='card', kick='A MACHINE THAT', big='COLLECTED MONEY FIRST', x=1000, y=560)]]),
  dict(bg=P, steps=[
-   [dict(k='kin', t='NOT A TRADE TO COPY')],
-   [dict(k='blocks', items=['TIME','COST OF MONEY','NEVER FORCED TO SELL'])]]),
+   [dict(k='kin', t="YOU CAN'T COPY THE INSURER")],
+   [dict(k='blocks', items=['COST OF MONEY','NEVER FORCED TO SELL'])]]),
  dict(bg='coins_klein4', cam=(1.0,1.15,-0.3,0.2), steps=[
-   [dict(k='card', kick='1967', big='$8.6M INSURER', x=1000, y=120)],
-   [dict(k='card', kick='LEVERAGE', big='≈ 1.7 TO 1', x=1000, y=360)],
-   [dict(k='card', kick='FLOAT, 2025', big='$176 BILLION', x=1000, y=600)],
-   [dict(k='face', f='thinking')],
+   [dict(k='card', kick='FLOAT, 2025', big='$176 BILLION', x=1000, y=560), dict(k='face', f='thinking')],
    [dict(k='stamp', t='THE MONEY HE PICKED THEM WITH', c='red', x=120, y=820, r=-2)]]),
  # --- Close
  dict(bg='omaha_modern', cam=(1.0,1.15,0,0), chapter=(0,'TWO THINGS TO WATCH'), steps=[
