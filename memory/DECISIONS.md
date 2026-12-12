@@ -9,3 +9,4 @@
 | 2026-12-11 | youtube-studio | Everything is generated inside Claude (script, visuals, voice, edit, packaging) | Albert's requirement (9 Dec 2026) | Albert |
 | 2026-12-11 | youtube-studio | Use youtube-agent-skill (MIT) as the script/packaging layer, copied into the repo with its licence | Tested and working; free | Albert ("install it") |
 | 2026-12-11 | youtube-studio | Kie.ai over Replicate for closed video models | Same models, roughly half the price | Albert ("find cheaper platforms") |
+| 2026-12-11 | youtube-studio | Claude merges its own pull requests itself, without asking | Albert: "go ahead and do it yourself without asking me" | Albert |
