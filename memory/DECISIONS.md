@@ -14,3 +14,4 @@
 | 2026-12-12 | youtube-studio | Content mix ~40% companies/famous investors, ~40% markets and investing explained, ~20% economy news; 12-16 min, 2-3 a week | Demand and pay by sub-niche; leaders in the niche publish fewer, better videos | Albert |
 | 2026-12-12 | youtube-studio | Channel name: Capital Unwrapped (@CapitalUnwrapped, capitalunwrapped.com) | Chosen from 4 rounds (~300 names checked); handle and .com free, no same-name channel | Albert |
 | 2026-12-12 | youtube-studio | Look: direction C "Paper Edition" (newsprint, ink, press red, serif masthead) is the base; add an original recurring character; test narrow-caps thumbnail words | Albert liked C; style survey of top 25 | Albert |
+| 2026-12-12 | youtube-studio | Look picks: character The Analyst; thumbnails in heavy narrow caps (Anton); logo narrow caps with a red "CU" circle icon | Chosen from the canvas options | Albert |
