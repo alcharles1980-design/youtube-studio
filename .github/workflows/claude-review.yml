@@ -1,0 +1,32 @@
+# Optional: the reviewer agent comments on every PR in a project repo.
+# Needs the repo secret ANTHROPIC_API_KEY (API usage is billed per review).
+# Copy this file into a project repo's .github/workflows/ to switch it on.
+name: claude-review
+on:
+  pull_request:
+    types: [opened, synchronize]
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write          # the action authenticates with OIDC
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Skip when ANTHROPIC_API_KEY is not set (review is opt-in)
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::ANTHROPIC_API_KEY not set; PR review skipped"
+      - uses: actions/checkout@v6
+        if: env.HAS_KEY == 'true'
+        with: { fetch-depth: 0 }
+      - uses: anthropics/claude-code-action@v1
+        if: env.HAS_KEY == 'true'
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Act as the reviewer agent in .claude/agents/reviewer.md on this PR's diff.
+            Also apply .claude/skills/check/SKILL.md. Label every finding REAL / cosmetic / safe-but-noted.
+            If the PR touches data pipelines, also apply .claude/agents/data-auditor.md.
+            Post one PR comment: findings table first, verdict last. Do not push commits.

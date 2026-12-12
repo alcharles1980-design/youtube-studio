@@ -1,0 +1,9 @@
+.env
+.mcp.json
+.claude/settings.local.json
+sessions/logs/*.log
+HANDOFF_BUNDLE.md
+dist/
+__pycache__/
+learning/QUEUE.md
+learning/REPORT.md

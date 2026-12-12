@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Task retro (one per task, one JSON line in learning/retros/<branch>.jsonl)",
+  "type": "object",
+  "required": ["id", "utc", "branch", "task", "outcome", "model"],
+  "properties": {
+    "id": { "type": "string" },
+    "utc": { "type": "string" },
+    "branch": { "type": "string" },
+    "project": { "type": "string" },
+    "task": { "type": "string" },
+    "outcome": { "enum": ["success", "partial", "fail"] },
+    "model": { "type": "string", "description": "claude-opus-5-5, gpt, gemini, human…" },
+    "scope": { "enum": ["project", "general"], "default": "project" },
+    "skills_used": { "type": "array", "items": { "type": "string" } },
+    "skill_feedback": { "type": "array", "items": { "type": "object", "required": ["skill", "result"],
+      "properties": { "skill": {"type":"string"}, "result": {"enum":["ok","fail","deviated"]},
+                      "lesson": {"type":"string"}, "fix": {"type":"string"} } } },
+    "gotchas": { "type": "array", "items": { "type": "string" } },
+    "procedures": { "type": "array", "items": { "type": "object", "required": ["name"],
+      "properties": { "name": {"type":"string"}, "steps": {"type":"integer"}, "notes": {"type":"string"} } } },
+    "corrections": { "type": "array", "items": { "type": "string" }, "description": "What Albert corrected, in his words" },
+    "guardrail_ideas": { "type": "array", "items": { "type": "string" } },
+    "time_lost_on": { "type": "string" },
+    "went_well": { "type": "string" },
+    "fingerprint": { "type": "string", "description": "Work-content fingerprint (scripts/fingerprint.sh) when the retro was written" }
+  }
+}

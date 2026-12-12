@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Session state (machine-readable handoff)",
+  "type": "object",
+  "required": ["objective", "current_task", "branch", "status", "next_step", "updated_utc"],
+  "properties": {
+    "objective": { "type": "string" },
+    "current_task": { "type": "string" },
+    "project": { "type": "string" },
+    "branch": { "type": "string" },
+    "last_commit": { "type": "string" },
+    "status": { "enum": ["planning", "building", "verifying", "reviewing", "blocked", "done"] },
+    "plan": { "type": "array", "items": { "type": "object",
+      "properties": { "step": {"type":"string"}, "owner": {"type":"string"}, "done_when": {"type":"string"}, "done": {"type":"boolean"} } } },
+    "results": { "type": "array", "items": { "type": "object",
+      "properties": { "item": {"type":"string"}, "grade": {"enum":["A","B","C","D","E"]}, "evidence": {"type":"string"} } } },
+    "next_step": { "type": "string", "description": "Exact command or action" },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "needs_albert": { "type": "array", "items": { "type": "string" } },
+    "integrations_used": { "type": "array", "items": { "type": "string" } },
+    "feeds_used": { "type": "array", "items": { "type": "string" } },
+    "skill_candidates": { "type": "array", "items": { "type": "string" } },
+    "updated_utc": { "type": "string", "format": "date-time" },
+    "updated_by": { "type": "string", "description": "Model or agent name, e.g. claude-opus-5-5, gpt, gemini" }
+  }
+}

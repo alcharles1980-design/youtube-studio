@@ -1,0 +1,7 @@
+# tests/ holds deliberate fake key-shaped strings that prove the guardrails work
+[extend]
+useDefault = true
+
+[allowlist]
+description = "guardrail self-tests"
+paths = ['''tests/test_hooks\.sh''']

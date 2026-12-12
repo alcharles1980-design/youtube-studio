@@ -1,0 +1,24 @@
+# When a PR is merged, move its branch's session files from sessions/active/ to sessions/archive/,
+# so sessions/active only ever shows live work.
+name: archive-session
+on:
+  pull_request:
+    types: [closed]
+permissions: { contents: write }
+jobs:
+  archive:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: { ref: '${{ github.event.pull_request.base.ref }}' }
+      - run: |
+          SLUG=$(echo "${{ github.event.pull_request.head.ref }}" | tr '/ ' '--')
+          mkdir -p sessions/archive
+          moved=0
+          for f in sessions/active/$SLUG.md sessions/active/$SLUG.state.json; do
+            [ -f "$f" ] && git mv "$f" "sessions/archive/$(date +%F)-$(basename "$f")" && moved=1
+          done
+          [ $moved = 1 ] || exit 0
+          git -c user.name=agent-team-bot -c user.email=bot@users.noreply.github.com commit -m "archive session $SLUG (PR #${{ github.event.pull_request.number }} merged)"
+          git push

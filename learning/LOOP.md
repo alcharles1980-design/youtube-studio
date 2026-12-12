@@ -1,0 +1,45 @@
+# The learning loop: the system improves itself after EVERY task
+
+```
+ task done ──► RETRO (required) ──► learn.py (automatic) ──► QUEUE ──► skill-smith applies ──► tested skill v+1
+    ▲            │                     │                         │            │
+    │            │ gotchas ───────────►│ MEMORY.md               │            └─► PR (nightly, cloud)
+    │            │ skill feedback ────►│ skills/<s>/LEARNINGS.md │
+    │            │ procedures ────────►│ BACKLOG (seen +1)       │
+    │            │ Albert's corrections►│ MEMORY + QUEUE          │
+    │            │ guardrail ideas ───►│ QUEUE                   │
+    └────────────┴── next task starts with the updated skills, memory and guardrails ◄──┘
+```
+
+## 1. Capture: a retro after every task (enforced)
+- **Claude Code:** the Stop hook refuses to finish once files have changed until a retro exists for this branch from the last 30 minutes.
+- **Other LLMs or a phone chat:** `scripts/session.sh end` fails without a retro, and the agent-team-protocol skill requires one.
+- Write it with `python scripts/retro.py` (flags or JSON). It checks the entry against `learning/retro.schema.json`.
+- Signals collected automatically (no effort needed):
+  - every Skill call is logged (which skills are used)
+  - Albert's corrections ("no", "wrong", "I said…", "again") are logged, and Claude is told to record them
+  - guardrail blocks are logged
+
+## 2. Digest: learn.py (runs automatically at SessionEnd, in CI nightly, or by hand)
+Each retro is processed exactly once (its id goes in `learning/processed.txt`):
+| Retro field | Goes to | Trigger for action |
+|---|---|---|
+| gotchas | `memory/MEMORY.md` → "Learnings (auto)" (de-duplicated) | the same gotcha 2+ times → QUEUE: make it a hook rule or skill step |
+| skill_feedback | `.claude/skills/<s>/LEARNINGS.md` | any `fail` → QUEUE **urgent**; 3+ unapplied lessons → QUEUE update |
+| procedures | `.claude/skills/BACKLOG.md` seen-count | seen 2+ times → QUEUE promote to skill |
+| corrections | MEMORY → "Corrections from Albert" | the same correction 2+ times → QUEUE urgent (a rule is missing) |
+| guardrail_ideas | QUEUE | always |
+| scope: general | `learning/UPSTREAM.md` | flows back to the template repo (`scripts/upstream.sh`) |
+
+## 3. Apply: skill-smith works the QUEUE
+- **Urgent** items (a skill failed, or a repeated correction) are fixed in the SAME session. The Stop hook asks once.
+- Other items are batched: the nightly `learn.yml` workflow runs skill-smith in the cloud and opens a PR "learning: skill updates", or the work happens at `/learn` or in weekly maintenance.
+- Every change is a version bump, a test case run, `last_verified` updated, the LEARNINGS lines marked `applied in vX`, and a changelog line.
+
+## 4. Verify: the loop must not rot
+- `scripts/skill_lint.py` (in CI): front matter, version, `last_verified` within 60 days, size, a Gotchas section, unapplied lessons under 5.
+- `/metrics` shows retro coverage (% of tasks with a retro), skill usage, failures, corrections and guardrail hits.
+- Target: retro coverage 100%, and repeated corrections falling over time.
+
+## 5. Upstream: projects teach the template
+Lessons marked `scope: general` collect in `learning/UPSTREAM.md`. `scripts/upstream.sh <template-repo-path>` opens a branch in the template with them. The template's skill-smith merges them, and `sync-to-projects` sends the improved skills to every repo.

@@ -1,0 +1,14 @@
+# .agent-team.yaml: tells the agent-team template where THIS repo already keeps things.
+# Every key is optional. See scripts/adapter.py for the full list and defaults.
+project: ""            # folder under projects/
+public: false          # true for public repos (install with --public)
+# state_file: HANDOVER.md          # project truth (layer 3), if the repo already has one
+# decisions_file: DECISIONS.md     # decisions log (layer 4), if the repo already has one
+# learnings_file: docs/LEARNINGS.md
+# native_learning: "where this repo files its own findings"
+# session_start: python tools/session.py start
+# session_end: python tools/session.py end
+# ci_setup: |
+#   pip install -r requirements.txt
+# test: python -m pytest -q tests/
+# allow_main_push: true          # only if this repo's own workflow pushes straight to main

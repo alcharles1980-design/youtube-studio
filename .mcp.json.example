@@ -1,0 +1,18 @@
+{
+  "_comment": "Project-scoped MCP servers for Claude Code. Copy to .mcp.json and fill tokens via env vars, never inline values.",
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=haeqzegdlwryvaecanrn&read_only=true"
+    },
+    "cloudflare": {
+      "type": "http",
+      "url": "https://bindings.mcp.cloudflare.com/mcp"
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": { "Authorization": "Bearer ${GITHUB_TOKEN}" }
+    }
+  }
+}

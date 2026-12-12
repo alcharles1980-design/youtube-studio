@@ -1,0 +1,39 @@
+# Scheduled feed and integration health check. Opens (or updates) a GitHub issue when anything is STALE or FAIL,
+# so the alert reaches Albert's phone through the GitHub mobile app. Closes the issue once everything is OK again.
+# Secrets needed (repo → Settings → Secrets): APCA_KEY, APCA_SECRET, POLYGON_API_KEY, FINNHUB_KEY, SUPABASE_URL, SUPABASE_READ_KEY
+name: feed-health
+on:
+  schedule:
+    - cron: '40 13 * * 1-5'   # 08:40 ET in winter (cron is UTC; 09:40 ET during DST)
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install -r requirements-agent-team.txt
+      - name: Check feeds
+        id: check
+        env:
+          APCA_KEY: ${{ secrets.APCA_KEY }}
+          APCA_SECRET: ${{ secrets.APCA_SECRET }}
+          POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_READ_KEY: ${{ secrets.SUPABASE_READ_KEY }}
+        run: |
+          set +e
+          python scripts/check_feeds.py > health.txt; echo "rc=$?" >> "$GITHUB_OUTPUT"
+          cat health.txt
+      - name: Raise or clear the alert
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          N=$(gh issue list --label feed-health --state open --json number -q '.[0].number')
+          if [ "${{ steps.check.outputs.rc }}" != "0" ]; then
+            BODY=$(printf 'Feed health failed at %s UTC\n\n```\n%s\n```\nFix guide: integrations/ cards and data/CATALOG.md' "$(date -u +%F' '%H:%M)" "$(cat health.txt)")
+            gh label create feed-health --color d93f0b 2>/dev/null || true
+            if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "Feed health: STALE/FAIL" --label feed-health --body "$BODY"; fi
+          elif [ -n "$N" ]; then
+            gh issue close "$N" --comment "All feeds OK again."
+          fi

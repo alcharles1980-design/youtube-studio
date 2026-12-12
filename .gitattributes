@@ -1,0 +1,12 @@
+# Append-only shared files: when two branches both add lines, keep both instead of conflicting.
+memory/MEMORY.md         merge=union
+memory/DECISIONS.md      merge=union
+.claude/skills/BACKLOG.md merge=union
+sessions/costs.csv       merge=union
+sessions/ledger/*.csv    merge=union
+*.sh text eol=lf
+learning/retros/*.jsonl  merge=union
+learning/processed.txt   merge=union
+learning/UPSTREAM.md     merge=union
+learning/GUARDRAIL_IDEAS.md merge=union
+.claude/skills/*/LEARNINGS.md merge=union

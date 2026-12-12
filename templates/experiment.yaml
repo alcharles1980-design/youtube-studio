@@ -1,0 +1,14 @@
+# Pre-registration. Commit BEFORE seeing any outcome.
+id: EXP-XXXX
+title: ""
+registered: YYYY-MM-DD
+hypothesis: ""
+universe: ""            # e.g. $10bn ADV list, SNXX
+in_sample: { start: "", end: "" }
+out_of_sample: { start: "", end: "" }
+costs: { per_share_round_trip: 0.005 }
+metric: ""              # e.g. calibration (Brier), hit rate, return after costs
+success_bar: ""         # what counts as A / B
+variants_planned: 1     # count every variant you will try (to guard against snooping)
+compute_cost_estimate_usd: 0
+result: { grade: "", summary: "", commit: "" }   # A confirmed · B conditional · C promising · D inconclusive · E no edge

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Git pre-push: for every tool and every person. Blocks pushes to main/master and runs the self-tests.
+# Per-repo opt-out for repos that deploy from main (e.g. AQA's sweep):  git config agentteam.allowMainPush true
+ALLOW_MAIN=$(git config --get agentteam.allowMainPush || echo false)
+[ -f scripts/adapter.py ] && [ "$(python3 scripts/adapter.py get allow_main_push 2>/dev/null)" = "true" ] && ALLOW_MAIN=true
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$ALLOW_MAIN" = "true" ] && continue
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      echo "pre-push: direct push to ${remote_ref#refs/heads/} is blocked. Push a branch and open a PR."; exit 1 ;;
+  esac
+done
+if [ -f tests/test_hooks.sh ]; then
+  bash tests/test_hooks.sh >/tmp/agent-team-tests.log 2>&1 || { echo "pre-push: self-tests failed (see /tmp/agent-team-tests.log)."; exit 1; }
+fi
+exit 0

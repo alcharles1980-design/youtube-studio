@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Git pre-commit: runs for EVERY committer (Claude, GPT, Codex, Cursor, a human), not just Claude Code.
+# Enabled by install.sh via: git config core.hooksPath .githooks
+FAIL=0
+STAGED=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$STAGED" ] && exit 0
+
+# 1. Secrets in staged content
+# tests/ holds deliberate fake keys to prove the guardrails work, so it is excluded from these two scans
+if git diff --cached -U0 -- . ':(exclude)tests' | grep -E '^\+' | grep -Eq '(-----BEGIN [A-Z ]*PRIVATE KEY|\b(AKIA|PK|AK)[A-Z0-9]{16,}\b|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{30,})'; then
+  echo "pre-commit: secret-like string in staged changes. Use env/app_config (integrations/SECRETS.md)."; FAIL=1
+fi
+# 1b. Live trading endpoint in code (docs may mention it)
+if git diff --cached -U0 -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)tests' ':(exclude).githooks' ':(exclude).claude/hooks' | grep -E '^\+' | grep -Eq '(^|[^-a-z.])api\.alpaca\.markets'; then
+  echo "pre-commit: live Alpaca trading endpoint in code. Research only: use the paper-api or data hosts."; FAIL=1
+fi
+# 2. Forbidden files
+echo "$STAGED" | grep -v '\.example$' | grep -Eq '(^|/)\.env($|\.)|(^|/)\.mcp\.json$|settings\.local\.json$|\.pem$|\.key$' \
+  && { echo "pre-commit: refusing to commit secrets file(s)."; FAIL=1; }
+# 3. Big files belong on Hugging Face, not git (data/CATALOG.md storage rule)
+while IFS= read -r f; do
+  [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 52428800 ] && { echo "pre-commit: $f is over 50MB. Put it on Hugging Face."; FAIL=1; }
+done <<< "$STAGED"
+# 4. Syntax of changed scripts and configs
+while IFS= read -r f; do
+  case "$f" in
+    *.sh)   bash -n "$f" || FAIL=1 ;;
+    *.py)   python3 -m py_compile "$f" || FAIL=1 ;;
+    *.json) command -v jq >/dev/null && { jq empty "$f" || FAIL=1; } ;;
+  esac
+done <<< "$STAGED"
+# 4b. Bash trap seen twice: an apostrophe inside ${var:+word} or ${var:-word} breaks parsing in double quotes
+while IFS= read -r f; do
+  case "$f" in *.sh|.githooks/*) [ -f "$f" ] && grep -nE "\$\{[A-Za-z_]+:[-+][^}]*'[^}]*\}" "$f" | grep -v '^[0-9]*: *#' \
+      && { echo "pre-commit: apostrophe inside \${…:+…} in $f (breaks bash parsing; reword)."; FAIL=1; } ;; esac
+done <<< "$STAGED"
+# 5. Any state.json must keep the schema's required keys
+for f in $(echo "$STAGED" | grep '\.state\.json$'); do
+  for k in $(jq -r '.required[]' continuity/state.schema.json 2>/dev/null); do
+    jq -e "has(\"$k\")" "$f" >/dev/null || { echo "pre-commit: $f is missing '$k'."; FAIL=1; }
+  done
+done
+[ $FAIL = 0 ] || { echo "Commit blocked. Fix the above (or, if truly a false positive: git commit --no-verify, and say why in the message)."; exit 1; }

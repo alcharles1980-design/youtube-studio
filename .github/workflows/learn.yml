@@ -1,0 +1,54 @@
+# Setup: repo Settings → Actions → General → tick "Allow GitHub Actions to create and approve pull requests".
+# Nightly learning loop in the cloud: digests every merged retro, then (if an API key is set) runs skill-smith
+# to apply the QUEUE and opens a PR "learning: skill updates". Without a key, it opens or updates an issue with the QUEUE.
+name: learning-loop
+on:
+  schedule:
+    - cron: '17 7 * * *'     # ~02:17 ET nightly
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write, issues: write }
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - run: pip install -r requirements-agent-team.txt
+      - name: Digest retros
+        id: digest
+        run: |
+          python scripts/learn.py | tee learn.txt
+          python scripts/skill_lint.py | tee -a learn.txt || true
+          if grep -q '^- none' learning/QUEUE.md && [ "$(grep -c '^- none' learning/QUEUE.md)" = 2 ]; then echo "work=no" >> "$GITHUB_OUTPUT"; else echo "work=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Apply with skill-smith (needs ANTHROPIC_API_KEY)
+        if: steps.digest.outputs.work == 'yes' && env.HAS_KEY == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git:*),Bash(gh:*),Bash(python:*),Bash(python3:*),Bash(bash:*)"
+          prompt: |
+            Act as the skill-smith agent (.claude/agents/skill-smith.md). Work learning/QUEUE.md: every Urgent item,
+            then at most 5 Batched items. Follow learning/LOOP.md section 3. Run python scripts/skill_lint.py and
+            bash tests/test_hooks.sh. Commit to a new branch learning/nightly-$(date +%F) and open a PR titled
+            "learning: skill updates" listing each skill changed (old → new version) and each rule added.
+            Never touch the cycles bot, live trading, or secrets.
+      - name: Commit digest (memory, backlog, lessons) on a branch + PR
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add -A memory .claude/skills learning ':!learning/QUEUE.md' ':!learning/REPORT.md' 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          B=learning/digest-$(date +%F)
+          git switch -c "$B"
+          git -c user.name=agent-team-bot -c user.email=bot@users.noreply.github.com commit -m "learning: digest retros $(date +%F)"
+          git push -u origin "$B"
+          gh pr create --title "learning: digest $(date +%F)" --body "$(cat learn.txt; echo; cat learning/QUEUE.md)"
+      - name: No key → put the QUEUE in an issue
+        if: steps.digest.outputs.work == 'yes' && env.HAS_KEY != 'true'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh label create learning --color 0e8a16 2>/dev/null || true
+          N=$(gh issue list --label learning --state open --json number -q '.[0].number')
+          if [ -n "$N" ]; then gh issue comment "$N" --body-file learning/QUEUE.md
+          else gh issue create --title "Learning queue: skills to update" --label learning --body-file learning/QUEUE.md; fi

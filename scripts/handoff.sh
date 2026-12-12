@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Builds HANDOFF_BUNDLE.md: one self-contained file that any LLM (even without repo access)
+# can read to continue the work. Usage: bash scripts/handoff.sh [project-folder-name]
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PROJECT="${1:-}"
+BRANCH=$(git -C "$ROOT" branch --show-current 2>/dev/null || echo default)
+SLUG=$(echo "${BRANCH:-default}" | tr '/ ' '--')
+OUT="$ROOT/HANDOFF_BUNDLE.md"
+sec() { # sec <title> <file> [max lines]
+  [ -f "$2" ] || return 0
+  printf '\n\n---\n## %s\n_Source: %s_\n\n' "$1" "${2#$ROOT/}"
+  head -n "${3:-400}" "$2"
+}
+{
+  echo "# HANDOFF BUNDLE"
+  echo "Generated $(date -u +%Y-%m-%dT%H:%MZ) · branch \`$BRANCH\` · last commit \`$(git -C "$ROOT" log -1 --format='%h %s' 2>/dev/null || echo none)\`"
+  echo
+  echo "Read in order. Rules first. If you can't access the repo, this file is the complete state."
+  sec "RULES (non-negotiable)" "$ROOT/AGENTS.md"
+  sec "Continuity protocol" "$ROOT/continuity/PROTOCOL.md" 60
+  if [ -f "$ROOT/sessions/active/$SLUG.md" ]; then sec "Session file (in flight)" "$ROOT/sessions/active/$SLUG.md"
+  else for f in "$ROOT"/sessions/active/*.md; do sec "Session file: $(basename "$f")" "$f" 80; done; fi
+  sec "Machine state" "$ROOT/sessions/active/$SLUG.state.json"
+  ST=$(python3 "$ROOT/scripts/adapter.py" get state_file 2>/dev/null); DF=$(python3 "$ROOT/scripts/adapter.py" get decisions_file 2>/dev/null)
+  LF=$(python3 "$ROOT/scripts/adapter.py" get learnings_file 2>/dev/null)
+  [ -f "$ROOT/.agent-team.yaml" ] && sec "Where this repo keeps things (.agent-team.yaml)" "$ROOT/.agent-team.yaml"
+  [ -n "$ST" ] && [ "$ST" != "projects/$PROJECT/STATE.md" ] && sec "Project state ($ST)" "$ROOT/$ST" 250
+  [ -n "$DF" ] && [ "$DF" != "memory/DECISIONS.md" ] && sec "Decisions ($DF): never re-decide" "$ROOT/$DF" 200
+  [ -n "$LF" ] && [ "$LF" != "memory/MEMORY.md" ] && sec "Repo learnings ($LF)" "$ROOT/$LF" 200
+  if [ -n "$PROJECT" ]; then
+    for f in PROJECT STATE ROADMAP RUNBOOK; do sec "Project $PROJECT: $f" "$ROOT/projects/$PROJECT/$f.md" 200; done
+  else sec "Project registry" "$ROOT/projects/REGISTRY.md"; fi
+  sec "Repo-specific rules (root CLAUDE.md)" "$ROOT/CLAUDE.md" 150
+  python3 "$ROOT/scripts/learn.py" >/dev/null 2>&1 || true
+  sec "Open learning items (fix urgent ones first)" "$ROOT/learning/QUEUE.md" 60
+  sec "Decisions (never re-decide)" "$ROOT/memory/DECISIONS.md"
+  sec "Learnings and gotchas" "$ROOT/memory/MEMORY.md"
+  sec "Integrations" "$ROOT/integrations/REGISTRY.md"
+  sec "Data feeds" "$ROOT/data/CATALOG.md"
+  sec "Skills available" "$ROOT/.claude/skills/INDEX.md"
+  printf '\n\n---\n## Recent commits\n```\n'; git -C "$ROOT" log -15 --format='%h %ad %s' --date=short 2>/dev/null; printf '```\n'
+  printf '\n## Uncommitted changes\n```\n'; git -C "$ROOT" status --short 2>/dev/null | head -40; printf '```\n'
+  sec "How to take over (paste with this bundle)" "$ROOT/continuity/BOOTSTRAP_PROMPT.md"
+} > "$OUT"
+# Safety: refuse to emit a bundle that contains something key-shaped
+if grep -Eq '(-----BEGIN [A-Z ]*PRIVATE KEY|\b(AKIA|PK|AK)[A-Z0-9]{16,}\b|sk-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,})' "$OUT"; then
+  rm -f "$OUT"; echo "ABORTED: secret-like string found in the bundle sources. Clean them first." >&2; exit 1
+fi
+echo "Wrote ${OUT#$ROOT/} ($(wc -l < "$OUT") lines). Paste it into any LLM together with continuity/BOOTSTRAP_PROMPT.md."

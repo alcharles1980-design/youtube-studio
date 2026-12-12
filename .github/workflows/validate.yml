@@ -1,0 +1,24 @@
+# Runs on every push and PR, so checks apply to every contributor (any LLM, any tool, any person).
+name: validate-agent-team
+on: [push, pull_request]
+permissions:
+  contents: read
+  pull-requests: read   # gitleaks lists the PR's commits on pull_request events
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - run: sudo apt-get install -y jq && pip install -r requirements-agent-team.txt
+      - name: Self-tests
+        run: bash tests/test_hooks.sh
+      - name: Adapter check
+        run: python scripts/adapter.py check
+      - name: Repo's own tests (from .agent-team.yaml)
+        run: bash scripts/repo_ci.sh
+      - name: Skill lint
+        run: python scripts/skill_lint.py
+      - name: Secret scan (commits in this push or PR; full history weekly in secret-scan.yml)
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }

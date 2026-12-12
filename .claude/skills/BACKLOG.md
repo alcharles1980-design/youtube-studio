@@ -1,0 +1,15 @@
+# Skill backlog: procedures waiting to become skills
+
+The archivist adds a line at the end of each session when a procedure was done by hand. skill-smith promotes it at 2+ occurrences, or straight away if Albert asks.
+
+| Candidate | Seen (dates/branches) | Steps | Why it matters | Status |
+|---|---|---|---|---|
+| full-sweep (AQA release) | standing rule | 8 | never skip the version bump | candidate |
+| adv-list-report | daily | 6 | exact format, inverse-ETF exclusion | candidate |
+| supabase-safe-bulk-write | repeated | 5 | storage budget + pool protocol | candidate |
+| alpaca-paginated-pull | every data task | 4 | the 2,000-row cap | candidate |
+| full review of agent-team | 1× (last 2026-12-09) | ? | from retro | candidate |
+| read ci results | 2× (last 2026-12-10) | ? | from retro | candidate |
+| pilot install of agent-team into an existing repo | 1× (last 2026-12-09) | ? | from retro | candidate |
+
+## Done
