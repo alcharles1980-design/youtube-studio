@@ -1,0 +1,21 @@
+# Video blueprints, one per category (12 Dec 2026)
+
+Every video follows the common spine in `channel/STRUCTURE.md` and the blueprint for its category below.
+Also in the Claude Doc "Video blueprints" (link in projects/youtube-studio/STATE.md).
+
+| # | Category | Share of long videos | Length | File |
+|---|---|---|---|---|
+| 1 | Company stories | ~20% | 12-16 min | 1-company-stories.md |
+| 2 | Famous investor stories | ~20% | 12-18 min | 2-famous-investors.md |
+| 3 | Markets and investing explained | ~40% | 9-16 min | 3-markets-investing-explained.md |
+| 4 | Economy news | ~20% | 12-15 min | 4-economy-news.md |
+| 5 | Shorts | 2-3 per long video | 30-60 s | 5-shorts.md |
+
+## A typical week (3 long videos)
+- Monday: markets and investing explained
+- Wednesday: company story or famous investor (alternating)
+- Friday: markets and investing explained, or economy news when something big happens
+- Shorts: 2-3 from each long video, spread across the week
+
+Each blueprint holds: goal, proof from winning videos, how to pick the topic, title formulas, thumbnail recipe,
+hook options, a timed beat sheet with what's on screen, data sources, pitfalls, and a checklist.

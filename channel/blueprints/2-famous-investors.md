@@ -1,0 +1,61 @@
+# Blueprint 2: Famous investor stories (about 20% of videos)
+
+**Goal:** how a famous investor (or a famous scammer) made or lost a fortune, turned into rules anyone can understand.
+**Length:** 12-18 min. **Proven by:** Crayon Capital "The Wolf of Wall Street Scam Explained Like You're 5" (4.3M views),
+"Rockefeller: The First Confirmed Billionaire (And How He Did It)" (1.8M), Insider Whales' Buffett portfolio video (1M, 2,695x its channel).
+
+## Picking the topic
+- Living legends: Buffett, Munger's ideas, Jim Simons, Ray Dalio, Druckenmiller, Michael Burry, Peter Lynch, Soros.
+- Historic giants: Rockefeller, J.P. Morgan, Jesse Livermore, Carnegie.
+- Famous scams and collapses (cautionary): Jordan Belfort, Madoff, Enron, FTX, Long-Term Capital Management.
+- A fresh hook: a new filing (what they just sold), a big anniversary, a film or book in the news.
+
+## Title formulas
+- [Name]: The First Confirmed Billionaire (And How He Did It)
+- The [Scam] Explained Like You're 5
+- What [Name] Just Sold (And Why It Matters)
+- [Name]'s [3/5/7] Rules That Made Billions
+- How [Name] Would Think About $10,000 Today (principles, never picks)
+
+## Thumbnail
+A drawn caricature of the investor with a strong emotion, plus one number or their name ("$0 to $100B",
+"ROCKEFELLER"). For scams: the character with money in a bathtub, or a single word ("SCAM").
+
+## Hook options (first 20 s; example wording, every fact checked before use)
+- The paradox: "He lost money three years in a row, then made 40% a year for three decades."
+- The number: "This man controlled 90% of America's oil before cars were common."
+- The scandal: "He stole from thousands of people. Then Hollywood made him a hero."
+
+## Beat sheet (14 min)
+| Time | Beat | What's on screen |
+|---|---|---|
+| 0:00 | Hook: the paradox, number or scandal | Drawn character, big number |
+| 0:20 | Promise: "the three rules behind it, and the one most people get wrong"; credibility ("from his own letters and filings") | Three-item roadmap |
+| 0:45 | Who they are in 60 seconds | Timeline of their life |
+| 2:00 | Chapter 1, the early edge: the first clever move | Story scene, first numbers |
+| 5:00 | Chapter 2, the big bet: the trade or deal that made them | Chart of the bet with labels |
+| 6:30 | Twist: the big mistake or loss, or for scams the moment it unravelled | Red falling chart |
+| 8:00 | Chapter 3, the method as a rule (rule 1, 2, 3) | Rule cards |
+| 11:00 | The other side: luck, survivorship bias, what doesn't work for ordinary people | Balance scale |
+| 12:30 | Payoff: the three rules recapped | Recap card |
+| 13:30 | What their latest filing shows (with its date and delay); comment question; disclaimer | Filing card, end screen |
+
+## Data and sources
+13F filings (quarterly, published up to 45 days after the quarter: always say so), shareholder letters,
+court records for scams, named biographies and interviews. Historical prices from the lab.
+
+## Pitfalls
+- Quotes must be real and sourced; never invent or polish a quote.
+- 13F shows only some holdings, with a delay: never "copy this portfolio".
+- Scams: stick to court records and established facts.
+- Drawn characters only, no photos.
+
+## Checklist
+- [ ] A fresh reason to watch now (filing, anniversary, news)
+- [ ] Hook is a paradox, a number or a scandal
+- [ ] Life in 60 seconds before the detail
+- [ ] The big bet shown with real numbers
+- [ ] The mistake or loss included as the twist
+- [ ] Luck and survivorship bias addressed
+- [ ] Three rules, stated as principles, not picks
+- [ ] Every quote sourced; filings dated, with their delay

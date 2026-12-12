@@ -26,6 +26,8 @@ about every 60-90 seconds; one or two light jokes; no "wait for the end" teasing
 
 ## By content type
 
+Full blueprints per category (titles, thumbnail, hooks, timed beats, sources, pitfalls, checklist): `channel/blueprints/`.
+
 **Company or famous investor story**
 1. Open on where it stands today: the big number or the shock (Nvidia lost 35% in six weeks).
 2. Rewind to the start: who, when, the first bet.
