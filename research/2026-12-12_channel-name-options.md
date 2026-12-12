@@ -85,3 +85,6 @@ Alpha Brief, Moneyscope, Marketscape, Finscape and ~30 more.
 
 Dropped: Market Theory (15 same-name channels), Money Canvas (10), Market Current (1), Tribeca Money (Tribeca brand),
 Hudson Markets (near "Hudson & Thames"), Juniper Markets (Juniper Square fintech).
+
+## Decision
+Albert chose **Capital Unwrapped** (12 Dec 2026). Rechecked 06:45 UTC: @CapitalUnwrapped free, capitalunwrapped.com and .net free, no channel with that name, no brand of that name found in a web search. Instagram and TikTok could not be checked from here.

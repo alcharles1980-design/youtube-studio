@@ -16,6 +16,6 @@
 - Content mix: ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news
 
 ## Open questions for Albert
-- Channel name and Google account to own it.
+- Claim @CapitalUnwrapped (create the channel) and register capitalunwrapped.com; choose the Google account that owns it.
 - ElevenLabs voice yes/no (about $6-22 a month) or the free Kokoro voice.
 - Start the YouTube API audit now (needed for public uploads via the API).

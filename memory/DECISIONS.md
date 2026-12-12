@@ -12,3 +12,4 @@
 | 2026-12-11 | youtube-studio | Claude merges its own pull requests itself, without asking | Albert: "go ahead and do it yourself without asking me" | Albert |
 | 2026-12-12 | youtube-studio | Niche: markets, companies, finance and investing explained | Most-watched finance sub-niches; easiest for new channels; fits the quant lab's data (research/2026-12-12_niche-crosscheck.md) | Albert |
 | 2026-12-12 | youtube-studio | Content mix ~40% companies/famous investors, ~40% markets and investing explained, ~20% economy news; 12-16 min, 2-3 a week | Demand and pay by sub-niche; leaders in the niche publish fewer, better videos | Albert |
+| 2026-12-12 | youtube-studio | Channel name: Capital Unwrapped (@CapitalUnwrapped, capitalunwrapped.com) | Chosen from 4 rounds (~300 names checked); handle and .com free, no same-name channel | Albert |
