@@ -20,7 +20,8 @@
 - Skill: **.claude/skills/capital-unwrapped-brand** (identity table, scripts for thumbnails / faces / kit / voice, how to resume, how to reuse the pattern). Package for claude.ai: `bash scripts/package_skill.sh capital-unwrapped-brand` -> dist/ (not committed).
 
 ## Next step
-- Draft the first 30 topics (12 companies and investors, 12 markets and investing explained, 6 economy news), each with a title, thumbnail words and an Analyst face; rank by what already works (research/2026-12-11 study + live YouTube search; NexLev resets 17 Dec). Then a full pilot video end to end.
+- First 30 topics drafted (content/topics/, Sheet https://claude.ai/artifact/J7hp7KWpfvjZtykmwSeoce). Albert to review and pick the first video.
+- Then: pull key points from each topic's top proof video (YouTube blocks yt-dlp here with a bot check; use NexLev transcripts after 17 Dec or a Gemini key from Supabase), then the pilot video end to end.
 
 ## Key docs
 - Brand skill: .claude/skills/capital-unwrapped-brand/SKILL.md (start here for anything visual or audio)
