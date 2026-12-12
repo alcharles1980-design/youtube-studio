@@ -12,8 +12,9 @@
 | Structure | channel/STRUCTURE.md (the spine of every video and the beats per content type) |
 | Language | English first; other languages later (they earn well with less competition) |
 | Cadence | TBD (start: 3 Shorts + 1 long video a week, sized to the budget) |
-| Voice | channel/voice.md (draft until three videos exist) |
-| Look | channel/STYLE.md |
+| Narrator | Kokoro am_fenrir, speed 0.9 (free; locked 12 Dec 2026) |
+| Writing voice | channel/voice.md (draft until three videos exist) |
+| Look | Locked 12 Dec 2026: The Analyst D1 (15 faces), newsprint/ink/press red, Anton caps, label logo, highlighter thumbnails. channel/STYLE.md; skill .claude/skills/capital-unwrapped-brand |
 | Rules | channel/POLICY.md (read every time) |
 
 ## What makes this channel hard to copy (the "original value" YouTube rewards)

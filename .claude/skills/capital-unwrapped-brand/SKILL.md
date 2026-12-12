@@ -1,0 +1,84 @@
+---
+name: capital-unwrapped-brand
+description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
+version: 1.0.0
+last_verified: 2026-12-12
+---
+
+# Capital Unwrapped brand (locked 12 Dec 2026) and how to reuse the pattern
+
+Use this skill for anything that must look or sound like Capital Unwrapped: a thumbnail, a narration, a face
+for a scene, the banner, icon, logo, or brand checks. Also use it as the template when Albert wants a brand kit
+for another channel or project (section 5). Repo: `alcharles1980-design/youtube-studio` (the scripts here are the
+canonical copies; `channel/brand/brand.py` and `channel/character/analyst.py` in the repo are wrappers around them).
+
+## 1. The locked identity
+
+| Item | Value |
+|---|---|
+| Channel | Capital Unwrapped, @CapitalUnwrapped, capitalunwrapped.com. Niche: companies and famous investors (~40%), markets and investing explained (~40%), economy news (~20%). Long videos 12-16 min, 2-3 a week, plus Shorts. |
+| Colours | Newsprint #F7F5F0 (background), Ink #121212 (text, outlines), Press red #C8322A (accent), Highlighter #FFD23F (key words), Chart blue #2F6FB3 (secondary), white #FFFFFF |
+| Fonts | Anton (logo, thumbnail words, on-screen headlines, all caps); Inter (body, labels) |
+| Logo | Label block: "CAPITAL" white on an ink bar, "UNWRAPPED" white and letter-spaced on a press-red bar, both Anton |
+| Icon | Ink square/circle, "C" white and "U" press red, Anton (800 x 800) |
+| Banner | Newsprint, full-width red band, logo left, "HOW MONEY REALLY WORKS" white caps on the band, the Analyst (thinking) right; all inside the 1546 x 423 safe area of 2560 x 1440 |
+| Thumbnail | Layout 6, highlighter bar: white page, short lead line in Anton caps, key words large on a yellow bar, one Analyst face on the right, small label logo bottom-left. 1280 x 720. Lead ~3 words, key ~2-3 words |
+| Character | **The Analyst, D1**: black curly hair, round glasses, red crew-neck sweater (#C8322A), white collar, no tie, skin #F0D2B4, ink outlines, flat colour, no shading |
+| Faces (numbered) | 01 calm, 02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored, 11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry |
+| Voice | Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
+
+Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him (or anything) to look like a real
+person or another channel's mascot; no real photos of famous people; every number on screen is sourced or labelled
+"example"; no investment advice anywhere.
+
+## 2. Make things (scripts in `scripts/`)
+
+Setup once: `pip install --break-system-packages playwright kokoro-onnx soundfile && python -m playwright install chromium`;
+ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
+
+- Thumbnail: `python scripts/brand.py thumb "THE TRUTH ABOUT" "INDEX FUNDS" 7 out.png` (face number 1-15).
+  Look at the PNG before sending: long key words wrap to two lines and shrink; keep them short.
+- Whole kit (icon-800, banner-2560x1440, watermark-150, three logo files): `python scripts/brand.py kit OUTDIR`.
+- Faces as SVGs (600 px): `python scripts/analyst.py OUTDIR`. In Python: `from analyst import analyst, LOCKED, FACES;
+  analyst('shocked', s=400, **LOCKED)` returns an SVG string to drop into any HTML scene or chart.
+- Narration: `python scripts/voice.py script.txt out.mp3` (am_fenrir, 0.9). The plain `kokoro` package fails on
+  Python 3.13 (spacy build); use kokoro-onnx as the script does. Model files (~350 MB) download once from GitHub.
+
+## Gotchas
+- `pip install kokoro` fails on Python 3.13 (spacy build): use kokoro-onnx (scripts/voice.py does).
+- Kokoro at speed 1.0 reads fast (~220 words a minute); the channel uses 0.9.
+- Anton comes from Google Fonts at render time; with no network the PNGs fall back to a system font: check the output.
+- Curly hair hides eyebrows if the curls sit low; the locked curl positions keep brows visible. Don't move them.
+- A canvas page can be edited by Albert in the browser: re-read a canvas file before republishing it.
+
+## 3. Where everything lives
+
+- Repo docs: `channel/CHANNEL.md` (bible), `channel/STYLE.md` (look and voice), `channel/STRUCTURE.md` and
+  `channel/blueprints/` (video structure per category), `channel/CHECKLIST.md`, `channel/POLICY.md`,
+  `memory/DECISIONS.md` (every pick, dated), `projects/youtube-studio/STATE.md` (current state and next step).
+- Files: `channel/brand/kit/` (upload-ready PNGs), `channel/character/faces/` (15 SVGs), `research/voice-test/`.
+- Claude docs: study and research https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU ; video blueprints
+  https://claude.ai/artifact/BANREX79E34ZSUUeqami4U ; design options (picks marked)
+  https://claude.ai/artifact/3xXX3sYsouAYKY4waFFpw8 ; character sheet https://claude.ai/artifact/Mb9686tg2esPYAdgE9cL8M
+
+## 4. Continuing in a new chat
+
+1. Attach the repo (`add_repo` alcharles1980-design/youtube-studio, push), clone, read `AGENTS.md`, then
+   `projects/youtube-studio/STATE.md` ("Next step") and the newest file in `sessions/active/`.
+2. Start every reply with `Objective: ... | Task: ...`. Work on a branch; in this repo Claude merges its own PRs.
+3. Never paste or commit keys; keys belong in Supabase `app_config`. Spend over $1 a run needs Albert's yes.
+4. Record each new decision in `memory/DECISIONS.md` and STATE.md; change the identity only when Albert asks,
+   then update this skill's table and scripts in the same PR.
+
+## 5. Reusing the pattern for another channel or project
+
+The order that worked (11-12 Dec 2026), each step a pick by the owner from options shown side by side on a design canvas:
+1. Niche and format from data (top channels by revenue, demand vs pay) before any design.
+2. Name: many candidates, checked for handle, .com and same-name channels.
+3. Look directions (3), then a style survey of the top channels, then the pick.
+4. Character: 3 concepts -> 6 versions -> 8 variations of the pick -> 15 numbered faces -> locked sheet.
+5. Thumbnail lettering and layouts, logo lockups, icon, banner with taglines.
+6. Voice: one script in several free voices, cost check of a paid voice, pick voice then speed.
+7. Build the kit with code (so thumbnails are one command), save to the repo, then lock it in a skill like this.
+To start one: copy `scripts/`, change the colours, fonts and `analyst()` drawing (or write a new character
+function with the same `(expr, s, **look)` signature), and keep the numbered-face list.
