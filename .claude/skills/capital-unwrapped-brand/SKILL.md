@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.2.0
+version: 1.3.0
 last_verified: 2026-12-12
 ---
 
@@ -25,7 +25,7 @@ canonical copies; `channel/brand/brand.py` and `channel/character/analyst.py` in
 | Thumbnail | Layout 6, highlighter bar: white page, short lead line in Anton caps, key words large on a yellow bar, one Analyst face on the right, small label logo bottom-left. 1280 x 720. Lead ~3 words, key ~2-3 words |
 | Character | **The Analyst, D1**: black curly hair, round glasses, red crew-neck sweater (#C8322A), white collar, no tie, skin #F0D2B4, ink outlines, flat colour, no shading |
 | Faces (numbered) | 01 calm, 02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored, 11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry |
-| Voice | Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
+| Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.45, cfg 0.4, run on a rented T4 (~$0.20 a video); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
 
 Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him (or anything) to look like a real
 person or another channel's mascot; no real photos of famous people; every number on screen is sourced or labelled
