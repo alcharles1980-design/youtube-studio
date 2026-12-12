@@ -1,0 +1,292 @@
+#,time,section,background,spoken,on screen
+1,0:00.0,Hook,hook scene,176 billion dollars.,(rendered hook)
+2,0:02.8,Hook,hook scene,"Other people's money, held by Berkshire Hathaway at the end of 2025.",(rendered hook)
+3,0:08.2,Hook,hook scene,Free to invest.,(rendered hook)
+4,0:09.7,Hook,hook scene,"And last year, Berkshire was even paid 7.3 billion dollars to hold it.",(rendered hook)
+5,0:14.9,Hook,hook scene,"It started in 1967, with an 8.6 million dollar deal in Omaha.",(rendered hook)
+6,0:21.2,Hook,hook scene,"Warren Buffett died on December 1st, at 96.",(rendered hook)
+7,0:24.7,Hook,hook scene,Researchers who took his record apart found no magic.,(rendered hook)
+8,0:28.2,Hook,hook scene,"Just a simple style, powered by that pile of money.",(rendered hook)
+9,0:31.7,Hook,hook scene,"So what is it, and why can't you just copy it?",(rendered hook)
+10,0:34.4,0:34-0:50 Promise,desk_overhead,Three parts.,THREE PARTS
+11,0:35.5,0:34-0:50 Promise,desk_overhead,"What this money is, in plain words.",WHAT FLOAT IS
+12,0:37.7,0:34-0:50 Promise,desk_overhead,"How Buffett collected it, one deal at a time.",HOW HE COLLECTED IT
+13,0:40.4,0:34-0:50 Promise,desk_overhead,And what the research says it was really worth.,WHAT IT WAS WORTH
+14,0:42.8,0:34-0:50 Promise,desk_overhead,"Every number on screen comes from Berkshire's own reports or the published research, with the source in the corner.",SOURCES IN THE CORNER
+15,0:46.3,,desk_overhead,(mid-sentence change),camera punch-in
+16,0:50.6,0:50-3:15 Chapter 1: Money that arrives before the bill,stall,Picture a village insurance stall.,A VILLAGE INSURANCE STALL
+17,0:52.6,0:50-3:15 Chapter 1: Money that arrives before the bill,stall,"Every January, a hundred families each pay one coin to insure their roofs for the year.",100 FAMILIES × 1 COIN
+18,0:55.5,,stall,(mid-sentence change),camera punch-in
+19,0:58.5,0:50-3:15 Chapter 1: Money that arrives before the bill,coins_box,The coins arrive now.,PAID UP FRONT
+20,0:60.0,0:50-3:15 Chapter 1: Money that arrives before the bill,coins_box,The storms arrive later.,STORMS COME LATER
+21,1:01.7,0:50-3:15 Chapter 1: Money that arrives before the bill,storm_village,"Over the year a few roofs get damaged, and the stall pays to fix them.",A FEW CLAIMS
+22,1:06.1,0:50-3:15 Chapter 1: Money that arrives before the bill,storm_village,But some claims take months to settle.,MONTHS...
+23,1:08.3,0:50-3:15 Chapter 1: Money that arrives before the bill,storm_village,"Some take years, because someone argues, or a lawyer gets involved, or the damage only shows up later.",...SOMETIMES YEARS
+24,1:11.9,,storm_village,(mid-sentence change),camera punch-in
+25,1:15.6,0:50-3:15 Chapter 1: Money that arrives before the bill,coins_box,"So at any moment there are coins sitting in the box that belong, in a sense, to future claims.",COINS STILL IN THE BOX
+26,1:18.6,,coins_box,(mid-sentence change),camera punch-in
+27,1:21.6,0:50-3:15 Chapter 1: Money that arrives before the bill,coins_box,Insurers have a name for that money.,FLOAT
+28,1:23.7,0:50-3:15 Chapter 1: Money that arrives before the bill,coins_box,They call it float.,camera move
+29,1:25.1,0:50-3:15 Chapter 1: Money that arrives before the bill,car_letter,You've probably added to someone's float yourself.,YOU ADD TO IT TOO
+30,1:28.0,0:50-3:15 Chapter 1: Money that arrives before the bill,car_letter,"When you pay your car insurance for six months up front, the insurer holds your money long before any claim is paid.",PAID 6 MONTHS AHEAD
+31,1:31.7,,car_letter,(mid-sentence change),camera punch-in
+32,1:35.4,0:50-3:15 Chapter 1: Money that arrives before the bill,car_letter,Multiply that by millions of drivers and the box gets very big.,A VERY BIG BOX
+33,1:40.0,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,Now the clever part.,THE CLEVER PART
+34,1:41.4,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,"If the stall prices its policies well, the coins coming in are more than the claims and costs going out.",scale
+35,1:44.8,,paper,(mid-sentence change),camera punch-in
+36,1:48.2,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,That gap is called an underwriting profit.,UNDERWRITING PROFIT
+37,1:50.9,0:50-3:15 Chapter 1: Money that arrives before the bill,insurer_office,"Insurers track this with one number, the combined ratio: claims plus costs, as a share of premiums.",ruler
+38,1:54.3,,insurer_office,(mid-sentence change),camera punch-in
+39,1:57.8,0:50-3:15 Chapter 1: Money that arrives before the bill,insurer_office,Under 100 means the policies made money.,rulerv
+40,2:00.9,0:50-3:15 Chapter 1: Money that arrives before the bill,insurer_office,"Over 100 means they lost money, and the insurer is hoping its investments make up the difference.",rulerv
+41,2:04.2,,insurer_office,(mid-sentence change),camera punch-in
+42,2:07.7,0:50-3:15 Chapter 1: Money that arrives before the bill,old_factory,Some kinds of insurance hold money for a very long time.,SOME MONEY STAYS FOR DECADES
+43,2:11.4,0:50-3:15 Chapter 1: Money that arrives before the bill,old_factory,A claim for an injury or an illness caused by a product can take decades to show up and be settled.,YEARS LATER
+44,2:14.7,,old_factory,(mid-sentence change),camera punch-in
+45,2:18.0,0:50-3:15 Chapter 1: Money that arrives before the bill,old_factory,"Reinsurers, the insurers who insure other insurers, can hold some float for 50 years or more.",50 YEARS OR MORE
+46,2:21.4,,old_factory,(mid-sentence change),camera punch-in
+47,2:25.0,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,"When the policies make money, the insurer is effectively being paid to hold other people's money.",face; PAID TO HOLD IT
+48,2:28.0,,paper,(mid-sentence change),camera punch-in
+49,2:30.9,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,Imagine a loan where the lender pays you interest.,THE LENDER PAYS YOU
+50,2:33.9,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,That's what good insurance can be.,camera move
+51,2:36.0,0:50-3:15 Chapter 1: Money that arrives before the bill,bank_lobby,Put numbers on it.,PUT NUMBERS ON IT
+52,2:37.3,0:50-3:15 Chapter 1: Money that arrives before the bill,bank_lobby,"Borrow 100 dollars from a bank at 5 percent, and after a year you owe 105.",$100 → OWE $105
+53,2:40.6,,bank_lobby,(mid-sentence change),camera punch-in
+54,2:44.0,0:50-3:15 Chapter 1: Money that arrives before the bill,bank_lobby,"Hold 100 dollars of well-priced float, and the insurer might end the year with a dollar of underwriting profit on top.",$100 → +$1 PROFIT
+55,2:48.0,,bank_lobby,(mid-sentence change),camera punch-in
+56,2:52.1,0:50-3:15 Chapter 1: Money that arrives before the bill,bank_lobby,Same 100 dollars to invest.,camera move
+57,2:54.3,0:50-3:15 Chapter 1: Money that arrives before the bill,bank_lobby,One costs you five.,COSTS YOU $5
+58,2:55.8,0:50-3:15 Chapter 1: Money that arrives before the bill,bank_lobby,The other pays you one.,PAYS YOU $1; Illustration
+59,2:57.3,0:50-3:15 Chapter 1: Money that arrives before the bill,letter_desk,Buffett summed it up in his 2004 letter:,IN ONE LINE
+60,3:00.2,0:50-3:15 Chapter 1: Money that arrives before the bill,letter_desk,"""Float is wonderful, if it doesn't come at a high price.""","""Float is wonderful, if it doesn't come at a high price."""
+61,3:03.5,0:50-3:15 Chapter 1: Money that arrives before the bill,flood,"And that ""if"" matters.","""IF"""
+62,3:04.8,0:50-3:15 Chapter 1: Money that arrives before the bill,flood,"Price your policies too low, and the claims eat the coins.",PRICED TOO LOW
+63,3:08.4,0:50-3:15 Chapter 1: Money that arrives before the bill,flood,"Then the float becomes very expensive money, and the insurer is really just borrowing at a bad rate.",EXPENSIVE MONEY
+64,3:11.6,,flood,(mid-sentence change),camera punch-in
+65,3:15.1,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,Even Berkshire didn't win every year.,NOT EVERY YEAR
+66,3:17.2,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,"By 2004, Buffett wrote, it had made an underwriting profit in about half of its 38 years in insurance.",38; Source: Berkshire 2004 shareholder letter
+67,3:21.1,,paper,(mid-sentence change),camera punch-in
+68,3:25.0,0:50-3:15 Chapter 1: Money that arrives before the bill,paper,"In the other years the float cost something, but usually less than borrowing from a bank.","About half of 38 years: illustration of the share, not the actual years"
+69,3:27.6,,paper,(mid-sentence change),camera punch-in
+70,3:30.3,0:50-3:15 Chapter 1: Money that arrives before the bill,industry,"There's one more difference, and it's the big one.",THE BIG DIFFERENCE
+71,3:32.8,0:50-3:15 Chapter 1: Money that arrives before the bill,industry,A typical insurer parks its float in safe bonds.,SAFE BONDS
+72,3:36.0,0:50-3:15 Chapter 1: Money that arrives before the bill,industry,"Buffett put his to work in shares and, later, in whole businesses: railways, power companies, factories, shops.",SHARES + WHOLE BUSINESSES
+73,3:39.7,,industry,(mid-sentence change),camera punch-in
+74,3:43.6,0:50-3:15 Chapter 1: Money that arrives before the bill,coins_klein4,So the box was never just a box.,face; A BOX THAT KEPT REFILLING
+75,3:45.8,0:50-3:15 Chapter 1: Money that arrives before the bill,coins_klein4,"It was a source of money that kept refilling, which he could invest for decades.",camera move
+76,3:48.2,,coins_klein4,(mid-sentence change),camera punch-in
+77,3:50.5,0:50-3:15 Chapter 1: Money that arrives before the bill,coins_klein4,The question is how he got hold of it.,HOW DID HE GET IT?
+78,3:53.5,3:15-6:35 Chapter 2: How a dying mill got an engine,dc_1951,The story starts years before Berkshire.,YEARS BEFORE BERKSHIRE
+79,3:56.0,3:15-6:35 Chapter 2: How a dying mill got an engine,dc_1951,"On a Saturday in January 1951, a 20-year-old student took the train from New York to Washington to find out how one insurance company worked.","SATURDAY, JAN 1951; Source: Berkshire 1995 shareholder letter"
+80,4:01.3,,dc_1951,(mid-sentence change),camera punch-in
+81,4:06.8,3:15-6:35 Chapter 2: How a dying mill got an engine,lobby_1951,The building was closed.,THE OFFICE WAS CLOSED
+82,4:08.2,3:15-6:35 Chapter 2: How a dying mill got an engine,lobby_1951,"He knocked until a janitor let him in, and found the one executive working that day, Lorimer Davidson.",Lorimer Davidson
+83,4:11.6,,lobby_1951,(mid-sentence change),camera punch-in
+84,4:15.0,3:15-6:35 Chapter 2: How a dying mill got an engine,lobby_1951,Davidson spent about four hours explaining the business.,ABOUT 4 HOURS
+85,4:18.5,3:15-6:35 Chapter 2: How a dying mill got an engine,lobby_1951,The company was GEICO.,GEICO
+86,4:20.1,3:15-6:35 Chapter 2: How a dying mill got an engine,lobby_1951,The student was Warren Buffett.,"STUDENT: WARREN BUFFETT, 20"
+87,4:22.0,3:15-6:35 Chapter 2: How a dying mill got an engine,office_1951,What he learned was simple.,WHAT HE LEARNED
+88,4:23.5,3:15-6:35 Chapter 2: How a dying mill got an engine,office_1951,"GEICO sold car insurance straight to drivers, with no agents to pay, so it could charge less and still make money.",NO AGENTS = CHEAPER
+89,4:27.4,,office_1951,(mid-sentence change),camera punch-in
+90,4:31.2,3:15-6:35 Chapter 2: How a dying mill got an engine,office_1951,And it collected premiums before it paid claims.,PREMIUMS BEFORE CLAIMS
+91,4:34.0,3:15-6:35 Chapter 2: How a dying mill got an engine,office_1951,He never forgot it.,camera move
+92,4:35.6,3:15-6:35 Chapter 2: How a dying mill got an engine,student_room,"He went home and put more than half of his savings, about 10,000 dollars in total, into GEICO shares.","HIS ~$10,000 OF SAVINGS; Source: GEICO 1995 proxy statement"
+93,4:38.9,,student_room,(mid-sentence change),camera punch-in
+94,4:42.3,3:15-6:35 Chapter 2: How a dying mill got an engine,student_room,A year later he sold them for a quick profit.,SOLD IN 1952
+95,4:45.2,3:15-6:35 Chapter 2: How a dying mill got an engine,train_leave,Decades later he called that sale a lesson: don't sell a stake in a company you can see is wonderful.,face; Lesson: don't sell a stake in a company you can see is wonderful.
+96,4:48.5,,train_leave,(mid-sentence change),camera punch-in
+97,4:51.8,3:15-6:35 Chapter 2: How a dying mill got an engine,train_leave,It would take him 45 years to buy it all back.,45 YEARS TO BUY IT BACK
+98,4:55.0,3:15-6:35 Chapter 2: How a dying mill got an engine,mill,Fast forward to the 1960s.,BERKSHIRE HATHAWAY
+99,4:57.7,3:15-6:35 Chapter 2: How a dying mill got an engine,mill,"Berkshire Hathaway was a struggling textile company in New England, and Buffett's partnership had been buying its cheap shares.",TEXTILES
+100,5:01.6,,mill,(mid-sentence change),camera punch-in
+101,5:05.5,3:15-6:35 Chapter 2: How a dying mill got an engine,office_1964,"In 1964 the company's boss, Seabury Stanton, asked what price he would sell at.",Seabury Stanton
+102,5:08.7,,office_1964,(mid-sentence change),camera punch-in
+103,5:11.8,3:15-6:35 Chapter 2: How a dying mill got an engine,office_1964,"Buffett said 11 dollars and 50 cents, and Stanton agreed.",tag
+104,5:15.8,3:15-6:35 Chapter 2: How a dying mill got an engine,office_1964,Then the written offer arrived at 11 dollars and three eighths.,tag
+105,5:19.6,3:15-6:35 Chapter 2: How a dying mill got an engine,office_1964,An eighth of a dollar less.,1/8 OF A DOLLAR LESS; Source: Berkshire 2014 shareholder letter
+106,5:21.3,3:15-6:35 Chapter 2: How a dying mill got an engine,mill_inside,Buffett was irritated.,face
+107,5:22.8,3:15-6:35 Chapter 2: How a dying mill got an engine,mill_inside,"Instead of selling, he kept buying, took control of the company, and replaced Stanton.",HE KEPT BUYING
+108,5:25.3,,mill_inside,(mid-sentence change),camera punch-in
+109,5:27.8,3:15-6:35 Chapter 2: How a dying mill got an engine,mill_inside,In his 2014 letter he called it a monumentally stupid decision.,"""monumentally stupid"""
+110,5:30.5,,mill_inside,(mid-sentence change),camera punch-in
+111,5:33.3,3:15-6:35 Chapter 2: How a dying mill got an engine,mill,Why stupid?,WHY STUPID?
+112,5:34.4,3:15-6:35 Chapter 2: How a dying mill got an engine,mill,Because owning a dying mill is a terrible way to grow.,CASH LEAKS OUT
+113,5:37.8,3:15-6:35 Chapter 2: How a dying mill got an engine,mill,"Textiles needed constant new spending just to stand still, and foreign mills were cheaper every year.",CHEAPER FOREIGN MILLS
+114,5:41.3,,mill,(mid-sentence change),camera punch-in
+115,5:44.8,3:15-6:35 Chapter 2: How a dying mill got an engine,omaha_street,So in 1967 he redirected the mill's cash.,1967: A NEW ENGINE
+116,5:49.3,3:15-6:35 Chapter 2: How a dying mill got an engine,omaha_street,"Berkshire bought National Indemnity, an Omaha insurer founded by Jack Ringwalt, together with a smaller sister company, for 8.6 million dollars.",Jack Ringwalt; $8.6 MILLION; Source: Berkshire 2004 shareholder letter
+117,5:54.5,,omaha_street,(mid-sentence change),camera punch-in
+118,5:59.8,3:15-6:35 Chapter 2: How a dying mill got an engine,vault_room,It came with about 20 million dollars of float.,≈ $20 MILLION
+119,6:02.8,3:15-6:35 Chapter 2: How a dying mill got an engine,vault_room,"For the first time, Berkshire had money arriving before the bills.",MONEY BEFORE THE BILLS
+120,6:06.6,3:15-6:35 Chapter 2: How a dying mill got an engine,crossroads,Buffett later said even this had a flaw.,EVEN THIS HAD A FLAW
+121,6:08.9,3:15-6:35 Chapter 2: How a dying mill got an engine,crossroads,"He put the insurer inside Berkshire, a terrible business his partnership owned only 61 percent of, instead of buying it for the partnership outright.",split2
+122,6:14.0,,crossroads,(mid-sentence change),camera punch-in
+123,6:19.0,3:15-6:35 Chapter 2: How a dying mill got an engine,crossroads,In his 2014 letter he reckoned that choice cost him and his partners about 100 billion dollars.,≈ $100 BILLION; Source: Berkshire 2014 shareholder letter
+124,6:22.7,,crossroads,(mid-sentence change),camera punch-in
+125,6:26.6,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,Then he kept adding engines.,timeline
+126,6:28.4,3:15-6:35 Chapter 2: How a dying mill got an engine,reinsure,"In 1986 he hired Ajit Jain, a former McKinsey consultant with no insurance background.",Ajit Jain; NO INSURANCE BACKGROUND
+127,6:32.3,,reinsure,(mid-sentence change),camera punch-in
+128,6:36.2,3:15-6:35 Chapter 2: How a dying mill got an engine,reinsure,"Jain built a reinsurance business that takes on huge, unusual risks few others will touch, and became one of the most important people at Berkshire.","HUGE, UNUSUAL RISKS"
+129,6:41.2,,reinsure,(mid-sentence change),camera punch-in
+130,6:46.3,3:15-6:35 Chapter 2: How a dying mill got an engine,big_risks,"In 2008 Buffett wrote that his division was staffed by only 31 people, and that when there is a huge and unusual risk to be insured, Ajit is almost certain to be called.",31 PEOPLE; Source: Berkshire 2008 shareholder letter
+131,6:52.5,,big_risks,(mid-sentence change),camera punch-in
+132,6:58.7,3:15-6:35 Chapter 2: How a dying mill got an engine,big_risks,"Big, strange risks meant big premiums, paid up front, and more float.","BIG PREMIUMS, PAID UP FRONT"
+133,7:03.3,3:15-6:35 Chapter 2: How a dying mill got an engine,newsroom_1976,GEICO came back into his life in 1976.,1976: GEICO IS IN TROUBLE
+134,7:07.3,3:15-6:35 Chapter 2: How a dying mill got an engine,newsroom_1976,"After years of underpriced policies and too-fast growth, it was close to collapse.",CLOSE TO COLLAPSE
+135,7:10.1,,newsroom_1976,(mid-sentence change),camera punch-in
+136,7:12.9,3:15-6:35 Chapter 2: How a dying mill got an engine,newsroom_1976,"A new boss, Jack Byrne, was brought in to rescue it, and in July 1976 Berkshire started buying the beaten-down shares.",Jack Byrne; Source: GEICO 1995 proxy statement
+137,7:17.3,,newsroom_1976,(mid-sentence change),camera punch-in
+138,7:21.8,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,By 1980 Berkshire had put in about 46 million dollars and owned roughly a third of the company.,BERKSHIRE'S SHARE OF GEICO; Sources: Motley Fool 2019; GEICO 1995 proxy
+139,7:25.5,,paper,(mid-sentence change),camera punch-in
+140,7:29.2,3:15-6:35 Chapter 2: How a dying mill got an engine,highway,"In 1996, Berkshire bought the rest of GEICO, the company Buffett had first visited 45 years earlier.",ALL OF GEICO
+141,7:33.1,,highway,(mid-sentence change),camera punch-in
+142,7:37.0,3:15-6:35 Chapter 2: How a dying mill got an engine,highway,"From then on, every six-month car policy it sold added to the box.",EVERY POLICY FILLS THE BOX
+143,7:39.4,,highway,(mid-sentence change),camera punch-in
+144,7:41.8,3:15-6:35 Chapter 2: How a dying mill got an engine,tower_city,"And in 1998 came General Re, a giant reinsurer.",GENERAL RE
+145,7:44.3,,tower_city,(mid-sentence change),camera punch-in
+146,7:46.7,3:15-6:35 Chapter 2: How a dying mill got an engine,tower_city,"By the end of that year Berkshire's float was about 22.8 billion dollars, and General Re brought roughly two thirds of it.","≈ $22.8 BILLION; ~2/3 FROM GENERAL RE; Source: Business Insurance, May 1999"
+147,7:51.0,,tower_city,(mid-sentence change),camera punch-in
+148,7:55.3,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,But here's what most people miss.,face; BUT HERE'S WHAT MOST PEOPLE MISS
+149,7:57.2,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,Float doesn't just sit there.,face; DOESN'T SIT STILL
+150,7:58.9,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,"It grows with the business, and when one policy pays out, a new one has usually replaced it.",NEW ONE REPLACES IT
+151,8:01.8,,paper,(mid-sentence change),camera punch-in
+152,8:04.9,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,So the pile behaved like money that never had to be paid back all at once.,float
+153,8:07.2,,paper,(mid-sentence change),camera punch-in
+154,8:09.5,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,About 20 million dollars in 1967.,float
+155,8:13.2,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,46 billion by 2004.,float
+156,8:15.8,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,"73 billion by 2012, a year Buffett called the tenth in a row of profitable underwriting.",float
+157,8:19.5,,paper,(mid-sentence change),camera punch-in
+158,8:23.3,3:15-6:35 Chapter 2: How a dying mill got an engine,paper,And about 176 billion at the end of 2025.,float
+159,8:25.8,,paper,(mid-sentence change),camera punch-in
+160,8:28.4,3:15-6:35 Chapter 2: How a dying mill got an engine,coins_klein4,That's the real trick.,THE REAL TRICK
+161,8:29.8,3:15-6:35 Chapter 2: How a dying mill got an engine,coins_klein4,Buffett had a growing stack of cheap money that he never had to hand back in a hurry.,NEVER DUE ALL AT ONCE
+162,8:32.4,,coins_klein4,(mid-sentence change),camera punch-in
+163,8:35.0,3:15-6:35 Chapter 2: How a dying mill got an engine,coins_klein4,And money you never have to hand back in a hurry lets you do something most investors can't: wait.,WAIT
+164,8:38.1,,coins_klein4,(mid-sentence change),camera punch-in
+165,8:41.9,6:35-7:20 What the money bought,freight_plains,What do you do with a box that big?,WHAT DO YOU DO WITH IT?
+166,8:44.0,6:35-7:20 What the money bought,freight_plains,"In February 2010 Berkshire finished buying BNSF, one of America's largest railways, for about 26 billion dollars for the shares it didn't already own.",≈ $26 BILLION; Source: Berkshire 2010 annual report
+167,8:49.7,,freight_plains,(mid-sentence change),camera punch-in
+168,8:55.5,6:35-7:20 What the money bought,freight_plains,"Counting its earlier stake and the railway's debt, the deal was worth about 44 billion dollars, the largest in Berkshire's history at the time.","≈ $44 BILLION; Source: FreightWaves, Dec 2026"
+169,9:00.2,,freight_plains,(mid-sentence change),camera punch-in
+170,9:05.0,6:35-7:20 What the money bought,railyard,"That same year, Berkshire's float reached about 66 billion dollars.",≈ $66 BILLION; Source: Berkshire 2010 10-K
+171,9:09.5,6:35-7:20 What the money bought,railyard,"And for the third year running, the insurers made an underwriting profit.",UNDERWRITING PROFIT: 3RD YEAR RUNNING
+172,9:13.9,6:35-7:20 What the money bought,railyard,The money underneath the deal cost less than nothing.,COST: BELOW ZERO
+173,9:17.0,6:35-7:20 What the money bought,freight_plains,The railway has been paying it back ever since.,PAYING IT BACK
+174,9:19.6,6:35-7:20 What the money bought,freight_plains,"In 2025 alone, BNSF paid Berkshire 4.4 billion dollars in dividends.","$4.4 BILLION; Source: FreightWaves, Dec 2026"
+175,9:23.1,,freight_plains,(mid-sentence change),camera punch-in
+176,9:26.8,6:35-7:20 What the money bought,industry,That's the difference float made.,THE DIFFERENCE FLOAT MADE
+177,9:28.5,6:35-7:20 What the money bought,industry,Most insurers can only lend their float out at bond rates.,LEND AT BOND RATES
+178,9:32.3,6:35-7:20 What the money bought,industry,"Berkshire could buy whole businesses with it, businesses that throw off cash year after year, which then bought more businesses.",BUYS WHOLE BUSINESSES
+179,9:36.1,,industry,(mid-sentence change),camera punch-in
+180,9:40.7,7:20-9:25 Chapter 3: What the researchers found,study,"In 2018, three researchers, Andrea Frazzini, David Kabiller and Lasse Heje Pedersen, published a paper called Buffett's Alpha.",paper
+181,9:45.4,,study,(mid-sentence change),camera punch-in
+182,9:50.0,7:20-9:25 Chapter 3: What the researchers found,study,They asked a simple question: where did the extra return really come from?,WHERE DID THE EXTRA RETURN COME FROM?
+183,9:54.7,7:20-9:25 Chapter 3: What the researchers found,quant_office,"One thing to know up front: all three work at an investment firm, AQR, that uses similar methods.","Disclosure: the authors are principals at AQR, an investment firm"
+184,9:58.0,,quant_office,(mid-sentence change),camera punch-in
+185,10:01.3,7:20-9:25 Chapter 3: What the researchers found,quant_office,Keep that in mind as we go.,face
+186,10:03.3,7:20-9:25 Chapter 3: What the researchers found,lecture,"First, they confirmed how unusual Berkshire was.",HOW UNUSUAL WAS BERKSHIRE?
+187,10:06.3,7:20-9:25 Chapter 3: What the researchers found,lecture,"From 1976 to 2017, its stock beat the return on Treasury bills by 18.6 percent a year on average.","+18.6% A YEAR; Source: Frazzini, Kabiller & Pedersen, FAJ 2018"
+188,10:11.2,,lecture,(mid-sentence change),camera punch-in
+189,10:16.2,7:20-9:25 Chapter 3: What the researchers found,paper,"Its Sharpe ratio, the return you get for each unit of risk, was 0.79.","SHARPE RATIO (RETURN PER UNIT OF RISK), 1976-2017; Source: FAJ 2018"
+190,10:19.2,,paper,(mid-sentence change),camera punch-in
+191,10:22.1,7:20-9:25 Chapter 3: What the researchers found,paper,The stock market's was 0.49.,camera move
+192,10:24.9,7:20-9:25 Chapter 3: What the researchers found,paper,"Of every US stock or mutual fund with a 40-year history, none did better.",BEST OF ANY 40-YEAR US STOCK OR FUND
+193,10:27.7,,paper,(mid-sentence change),camera punch-in
+194,10:30.7,7:20-9:25 Chapter 3: What the researchers found,playground,Then they looked at the balance sheet.,THE BALANCE SHEET
+195,10:32.5,7:20-9:25 Chapter 3: What the researchers found,playground,"On average, Berkshire invested about 1.7 dollars for every dollar of its own money.",≈ $1.70; Source: FAJ 2018
+196,10:35.5,,playground,(mid-sentence change),camera punch-in
+197,10:38.6,7:20-9:25 Chapter 3: What the researchers found,playground,That's leverage.,LEVERAGE
+198,10:39.9,7:20-9:25 Chapter 3: What the researchers found,paper,And a big part of that borrowing was float.,"BERKSHIRE'S LIABILITIES, AVERAGE; Source: CFA Institute summary of FAJ 2018"
+199,10:42.3,7:20-9:25 Chapter 3: What the researchers found,paper,They estimated float made up about 35 percent of Berkshire's liabilities on average.,camera move
+200,10:45.3,,paper,(mid-sentence change),camera punch-in
+201,10:48.5,7:20-9:25 Chapter 3: What the researchers found,gov_building,The price of that money?,THE PRICE OF THAT MONEY?
+202,10:49.9,7:20-9:25 Chapter 3: What the researchers found,gov_building,On average about 3 percentage points below the rate the US government pays on short-term bills.,≈ 3 POINTS BELOW T-BILLS; Source: CFA Institute summary of FAJ 2018
+203,10:53.3,,gov_building,(mid-sentence change),camera punch-in
+204,10:56.7,7:20-9:25 Chapter 3: What the researchers found,gov_building,Cheaper than lending to the safest borrower in the world.,CHEAPER THAN THE US GOVERNMENT
+205,11:00.0,7:20-9:25 Chapter 3: What the researchers found,paper,"They split Berkshire into two parts: shares of public companies, and businesses it owned outright, like the railway.",TWO PARTS
+206,11:03.6,,paper,(mid-sentence change),camera punch-in
+207,11:07.2,7:20-9:25 Chapter 3: What the researchers found,paper,"On average about 65 percent was in companies it owned outright, and 35 percent in public shares.","BERKSHIRE, 1980-2017 AVERAGE; Source: CFA Institute summary of FAJ 2018"
+208,11:11.0,,paper,(mid-sentence change),camera punch-in
+209,11:15.0,7:20-9:25 Chapter 3: What the researchers found,steady_biz,Then came the surprising part.,THE SURPRISING PART
+210,11:16.8,7:20-9:25 Chapter 3: What the researchers found,steady_biz,They looked at what Buffett actually bought.,camera move
+211,11:19.1,7:20-9:25 Chapter 3: What the researchers found,steady_biz,"Mostly cheap, safe, high-quality companies.",blocks
+212,11:22.0,7:20-9:25 Chapter 3: What the researchers found,steady_biz,"Steady businesses that don't swing wildly, priced at a discount.",camera move
+213,11:26.1,7:20-9:25 Chapter 3: What the researchers found,paper,Academics had already found two patterns in the market.,TWO PATTERNS ACADEMICS FOUND
+214,11:29.5,7:20-9:25 Chapter 3: What the researchers found,paper,"Calm, boring stocks tend to pay more than their risk suggests, because many investors prefer exciting ones.",jar
+215,11:33.1,,paper,(mid-sentence change),camera punch-in
+216,11:36.8,7:20-9:25 Chapter 3: What the researchers found,paper,"And profitable, steady, well-run companies tend to beat the market, especially when bought at a fair price.",jar
+217,11:40.3,,paper,(mid-sentence change),camera punch-in
+218,11:43.8,7:20-9:25 Chapter 3: What the researchers found,engine,"When they built a simple rule-based portfolio of that kind of stock and applied the same leverage, it explained much of Berkshire's performance.",formula
+219,11:48.3,,engine,(mid-sentence change),camera punch-in
+220,11:52.8,7:20-9:25 Chapter 3: What the researchers found,engine,"Once they allowed for those styles, his extra return was no longer statistically significant.",EXTRA RETURN: NO LONGER SIGNIFICANT
+221,11:55.9,,engine,(mid-sentence change),camera punch-in
+222,11:59.0,7:20-9:25 Chapter 3: What the researchers found,engine,"In their words, his returns appear to be neither luck nor magic, but a reward for leveraging cheap, safe, high-quality stocks.","""neither luck nor magic"""
+223,12:03.2,,engine,(mid-sentence change),camera punch-in
+224,12:07.6,7:20-9:25 Chapter 3: What the researchers found,paper,One more finding cuts the other way.,ONE FINDING CUTS THE OTHER WAY
+225,12:09.7,7:20-9:25 Chapter 3: What the researchers found,paper,The shares Berkshire held in public companies did better than the businesses it owned outright.,WHICH PART DID BETTER (RISK-ADJUSTED); Bars show the direction only; Source: FAJ 2018
+226,12:12.6,,paper,(mid-sentence change),camera punch-in
+227,12:15.4,7:20-9:25 Chapter 3: What the researchers found,paper,So his skill as a stock picker was real.,STOCK PICKING WAS REAL
+228,12:17.8,7:20-9:25 Chapter 3: What the researchers found,paper,It just followed rules you can write down.,camera move
+229,12:20.4,7:20-9:25 Chapter 3: What the researchers found,paper,So was Buffett's genius just a formula?,face; JUST A FORMULA?
+230,12:23.0,7:20-9:25 Chapter 3: What the researchers found,paper,Not quite.,face
+231,12:24.0,7:20-9:25 Chapter 3: What the researchers found,paper,He found the formula decades before academics wrote it down.,FOUND IT FIRST
+232,12:28.0,7:20-9:25 Chapter 3: What the researchers found,paper,He built the machine that supplied the cheap money.,BUILT THE MONEY MACHINE
+233,12:30.7,7:20-9:25 Chapter 3: What the researchers found,paper,And he stuck to it when it hurt.,STUCK TO IT
+234,12:33.1,9:25-10:35 The other side,paper,"A fair objection: if it's that simple, why doesn't everyone do it?",face; SO ANYONE COULD DO IT?
+235,12:37.4,9:25-10:35 The other side,hurricane_coast,"First, float is only cheap if you price risk well, year after year.","PRICE RISK WELL, EVERY YEAR"
+236,12:41.7,9:25-10:35 The other side,hurricane_coast,Even Berkshire's own insurers had bad years.,BERKSHIRE HAD BAD YEARS TOO; Source: Berkshire 2004 shareholder letter
+237,12:44.5,9:25-10:35 The other side,hurricane_coast,Many insurers lose money on their policies most years and pay dearly for their float.,MANY INSURERS PAY DEARLY
+238,12:47.4,,hurricane_coast,(mid-sentence change),camera punch-in
+239,12:50.4,9:25-10:35 The other side,cliff_ladder,"Second, leverage cuts both ways.",LEVERAGE CUTS BOTH WAYS
+240,12:52.5,9:25-10:35 The other side,cliff_ladder,"An ordinary investor borrowing 70 cents on the dollar can be forced to sell in a crash, at the worst moment.",FORCED TO SELL
+241,12:56.3,,cliff_ladder,(mid-sentence change),camera punch-in
+242,13:00.0,9:25-10:35 The other side,cliff_ladder,Buffett's float didn't come with a margin call.,NO MARGIN CALL
+243,13:02.8,9:25-10:35 The other side,cliff_ladder,That's the part you can't copy with a brokerage account.,camera move
+244,13:06.0,9:25-10:35 The other side,rollercoaster,"And even with all that, the ride was bumpy.",A BUMPY RIDE
+245,13:08.5,9:25-10:35 The other side,rollercoaster,"From 1976 to 2017 Berkshire's shares swung about 23.5 percent a year, against about 15.3 percent for the market.","HOW MUCH THE SHARES SWUNG A YEAR, 1976-2017; Source: FAJ 2018"
+246,13:14.3,,rollercoaster,(mid-sentence change),camera punch-in
+247,13:20.0,9:25-10:35 The other side,rollercoaster,Leverage made the good years better and the bad years worse.,camera move
+248,13:23.5,9:25-10:35 The other side,rollercoaster,Plenty of people would have sold at the bottom.,face
+249,13:26.0,9:25-10:35 The other side,vault_door,"Third, trust.",TRUST
+250,13:27.1,9:25-10:35 The other side,vault_door,"Berkshire held a top AAA credit rating for about 20 years, from 1989 to 2008, which made even its ordinary borrowing cheap.",AAA; Source: CFA Institute summary of FAJ 2018
+251,13:32.5,,vault_door,(mid-sentence change),camera punch-in
+252,13:37.9,9:25-10:35 The other side,vault_door,That reputation took decades to earn.,camera move
+253,13:40.4,9:25-10:35 The other side,calendar_wall,"Fourth, time.",TIME
+254,13:41.5,9:25-10:35 The other side,calendar_wall,The float took almost 60 years to grow from about 20 million dollars to 176 billion.,$20M → $176B
+255,13:45.1,,calendar_wall,(mid-sentence change),camera punch-in
+256,13:48.7,9:25-10:35 The other side,calendar_wall,Nobody can start where Berkshire ended.,YOU CAN'T START AT THE END
+257,13:50.9,9:25-10:35 The other side,calendar_wall,"You can only start where it began, with a small box and a lot of patience.",camera move
+258,13:55.6,9:25-10:35 The other side,balance,And some argue the research undersells him.,OR DOES IT UNDERSELL HIM?
+259,13:58.1,9:25-10:35 The other side,balance,"Spotting cheap, safe, quality companies before anyone had a name for it is skill.",IS SKILL
+260,14:00.7,,balance,(mid-sentence change),camera punch-in
+261,14:03.3,9:25-10:35 The other side,balance,Both can be true.,BOTH CAN BE TRUE
+262,14:04.6,9:25-10:35 The other side,balance,The method was simple to describe and very hard to live by.,camera move
+263,14:09.3,10:35-11:15 Payoff,omaha_street,So what was the real engine behind Warren Buffett's fortune?,THE REAL ENGINE?
+264,14:13.0,10:35-11:15 Payoff,omaha_street,Not a secret stock tip.,NOT A SECRET TIP
+265,14:14.7,10:35-11:15 Payoff,omaha_street,"A machine that collected other people's money before the bills came due, cost less than nothing in good years, and let him buy steady businesses and hold them through every storm.",COLLECTED MONEY FIRST
+266,14:20.2,,omaha_street,(mid-sentence change),camera punch-in
+267,14:25.9,10:35-11:15 Payoff,paper,What it means for ordinary savers isn't to copy the trade.,NOT A TRADE TO COPY
+268,14:29.7,10:35-11:15 Payoff,paper,"It's to understand the three things it ran on: time, the cost of money, and never being forced to sell at the worst moment.",blocks
+269,14:33.6,,paper,(mid-sentence change),camera punch-in
+270,14:37.7,10:35-11:15 Payoff,coins_klein4,An 8.6 million dollar insurer in Omaha.,$8.6M INSURER
+271,14:41.1,10:35-11:15 Payoff,coins_klein4,"Leverage of about 1.7 to 1, at a cost below what the government pays.",≈ 1.7 TO 1
+272,14:43.9,,coins_klein4,(mid-sentence change),camera punch-in
+273,14:46.7,10:35-11:15 Payoff,coins_klein4,And a box of other people's money that grew to 176 billion dollars.,$176 BILLION
+274,14:49.4,,coins_klein4,(mid-sentence change),camera punch-in
+275,14:52.1,10:35-11:15 Payoff,coins_klein4,Picking stocks mattered.,face
+276,14:53.6,10:35-11:15 Payoff,coins_klein4,But the money he picked them with is what turned a good investor into one of the most famous fortunes in history.,THE MONEY HE PICKED THEM WITH
+277,14:56.9,,coins_klein4,(mid-sentence change),camera punch-in
+278,15:01.1,11:15-12:00 Close,omaha_modern,Two things to watch now.,TWO THINGS TO WATCH
+279,15:02.7,11:15-12:00 Close,omaha_modern,The float is still growing: about 178.5 billion dollars at the end of September 2026.,≈ $178.5 BILLION; Source: Berkshire Q3 2026 results
+280,15:06.9,,omaha_modern,(mid-sentence change),camera punch-in
+281,15:11.2,11:15-12:00 Close,omaha_modern,"But underwriting profit fell in the third quarter, and Greg Abel, who has run Berkshire since January, has warned that the insurance businesses face pressure.",Greg Abel; Q3 UNDERWRITING PROFIT FELL
+282,15:16.1,,omaha_modern,(mid-sentence change),camera punch-in
+283,15:21.1,11:15-12:00 Close,highway,"In his first letter he wrote that GEICO's price rises had restored its margins, but at the cost of losing customers, and that rivals cutting prices could keep that pressure on into 2026.","GEICO's price rises restored margins, at the cost of losing customers; rivals' price cuts could keep pressure on into 2026."
+284,15:27.6,,highway,(mid-sentence change),camera punch-in
+285,15:34.1,11:15-12:00 Close,calendar_wall,"Berkshire's next annual report, due in late February, will be the first full year without Buffett, and it will show whether the engine still runs.",LATE FEB 2027; FIRST FULL YEAR WITHOUT BUFFETT
+286,15:38.7,,calendar_wall,(mid-sentence change),camera punch-in
+287,15:43.4,11:15-12:00 Close,paper,"Which do you think mattered more: the stocks he picked, or the money he picked them with?",face; WHAT MATTERED MORE?; split2
+288,15:45.8,,paper,(mid-sentence change),camera punch-in
+289,15:48.2,11:15-12:00 Close,paper,Tell me below.,TELL ME BELOW
+290,15:49.5,11:15-12:00 Close,paper,Educational only.,endcard
+291,15:51.1,11:15-12:00 Close,paper,Not investment advice.,camera move
