@@ -32,7 +32,7 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 
 ## Voice
 - Narrator: **Kokoro v1.0, voice am_fenrir** (Albert, 12 Dec 2026), free and open source, made in the workspace
-  (research/voice-test/tts.py). Pace about 0.9-0.95; final speed to be set from the samples.
+  (research/voice-test/tts.py). Speed **0.9** (Albert, 12 Dec 2026).
 
 ## Pilot look (Dec 2026 pilots; superseded for the channel once C is final)
 
