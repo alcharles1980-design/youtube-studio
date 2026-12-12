@@ -12,8 +12,8 @@ comments of the leading videos. "Seen in winners" = found in the top videos; "ou
 
 | Time | Beat | Must contain |
 |---|---|---|
-| 0:00-0:20 | Hook | A big number, a surprise or a two-person story; why it matters to the viewer's money; the question the video answers (seen in winners) |
-| 0:20-0:45 | Promise and credibility | "Three things / three reasons"; one line on where the numbers come from (seen in winners) |
+| 0:00-0:30 | Hook | A big number made concrete by 0:10 (or a surprise or two-person story); a twist and the question the video answers by 0:30; why it matters to the viewer's money (seen in winners; RULES R2) |
+| 0:30-0:45 | Promise and credibility | "Three things / three reasons"; one line on where the numbers come from (seen in winners) |
 | 0:45-2:00 | The simple picture | What it is in plain words, one everyday analogy, key terms on screen |
 | 2:00-11:00 | Three chapters, about 3 min each | Each opens with its own small question, has one worked number or chart and one story moment, and ends by pulling into the next (our standard) |
 | about 6:30 | The twist | "But here's what most people miss": a surprise that resets attention (our standard) |
