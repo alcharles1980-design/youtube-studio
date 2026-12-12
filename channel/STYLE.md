@@ -1,6 +1,6 @@
 # Visual style
 
-## Capital Unwrapped look (Albert, 12 Dec 2026): direction C "Paper Edition", being finalised
+## Capital Unwrapped look (Albert, 12 Dec 2026): direction C "Paper Edition", picks made
 Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/artifact/BuaPaLb1jhASH2KtTPyKrh).
 | Role | Hex |
 |---|---|
@@ -9,11 +9,15 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 | Press red (accent, "Unwrapped", chart line) | #C8322A |
 | Highlighter (key word) | #FFD23F |
 | Chart blue (secondary) | #2F6FB3 |
-- Logo: Fraunces serif masthead "Capital", a short red tear line, red italic "Unwrapped". Body text Inter.
+- Fonts: Anton (logo, thumbnail words, on-screen headlines), Inter (body, labels).
 - From the style survey (research/2026-12-12_style-survey.md): add one ORIGINAL recurring drawn character
   (7 of the top 25 use one) and test heavy narrow capitals (Anton) for thumbnail words, which most winners use.
-- Open choices on the canvas (row 2): character (Parcel / Analyst / Fox), thumbnail lettering (serif / narrow caps /
-  caps on ink / mixed), logo and icon (CU seal / caps / character icon). Record the picks here when Albert chooses.
+- Picks (Albert, 12 Dec 2026, from the canvas row 2):
+  - Character: **The Analyst**, an original newspaper-cartoon person (black side-parted hair, round glasses,
+    white shirt, red tie, ink outlines). Calm and shocked faces drawn; to be polished into a full character sheet.
+  - Thumbnail lettering: **B, heavy narrow capitals** (Anton), ink on white, key word in press red; up to 5 words.
+  - Logo and icon: **narrow caps** ("CAPITAL" in Anton ink, "UNWRAPPED" spaced in press red); icon = red circle with
+    white "CU". The serif masthead is no longer the logo; Fraunces may stay for small accents only.
 - Never copy or resemble an existing character (Nick Invests' mascot risk); no real photos of famous people.
 
 ## Pilot look (Dec 2026 pilots; superseded for the channel once C is final)
