@@ -30,6 +30,10 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 - Options canvas (12 Dec, picks marked): https://claude.ai/artifact/3xXX3sYsouAYKY4waFFpw8 (six Analyst versions, seven-face expression sheet, six thumbnail layouts, four logo lockups and four icons, three banners with taglines).
 - Never copy or resemble an existing character (Nick Invests' mascot risk); no real photos of famous people.
 
+## Voice
+- Narrator: **Kokoro v1.0, voice am_fenrir** (Albert, 12 Dec 2026), free and open source, made in the workspace
+  (research/voice-test/tts.py). Pace about 0.9-0.95; final speed to be set from the samples.
+
 ## Pilot look (Dec 2026 pilots; superseded for the channel once C is final)
 
 ## Palette (dark explainer look)
