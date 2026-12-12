@@ -13,9 +13,11 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 - From the style survey (research/2026-12-12_style-survey.md): add one ORIGINAL recurring drawn character
   (7 of the top 25 use one) and test heavy narrow capitals (Anton) for thumbnail words, which most winners use.
 - Picks (Albert, 12 Dec 2026, from the canvas row 2):
-  - Character: **The Analyst, version D** (Albert, 12 Dec 2026): an original newspaper-cartoon person with black curly
-    hair, round glasses and a red crew-neck sweater over a white collar, no tie, ink outlines. Relaxed and friendly.
-    Seven faces planned (calm, shocked, worried, smug, thinking, laughing, angry); to be polished into a character sheet.
+  - Character: **The Analyst, version D1, LOCKED** (Albert, 12 Dec 2026): black curls, round glasses, red crew-neck
+    sweater (#C8322A), white collar, no tie, skin #F0D2B4, ink outlines, flat colour. 15 numbered faces: 01 calm,
+    02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored,
+    11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry. Source: channel/character/analyst.py (SVGs in faces/).
+    Character sheet: https://claude.ai/artifact/Mb9686tg2esPYAdgE9cL8M . He reacts; he never gives advice.
   - Thumbnail lettering: **B, heavy narrow capitals** (Anton), ink on white, key word in press red; up to 5 words.
   - Logo and icon: **narrow caps** ("CAPITAL" in Anton ink, "UNWRAPPED" spaced in press red); icon = red circle with
     white "CU". The serif masthead is no longer the logo; Fraunces may stay for small accents only.
