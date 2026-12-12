@@ -4,7 +4,7 @@
 
 | Item | Value |
 |---|---|
-| Channel name | TBD |
+| Channel name | **Capital Unwrapped** (Albert, 12 Dec 2026); handle @CapitalUnwrapped, domain capitalunwrapped.com (both free on 12 Dec, not yet claimed) |
 | Niche | Markets, companies, finance and investing explained (decided 12 Dec 2026) |
 | Audience | TBD (one person, described in channel/voice.md) |
 | Content mix | ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news (Albert, 12 Dec 2026) |
