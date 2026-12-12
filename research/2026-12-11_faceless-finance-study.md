@@ -17,3 +17,10 @@ The tick-box checklist lives in the Claude Doc (section "The checklist"); copy i
 
 ## Gaps
 Thumbnails not yet studied; NexLev's "faceless" label is imperfect (a few channels show people or are clip channels).
+
+## Thumbnails (top 40 videos, looked at one by one)
+- 37 of 40 use five words or fewer on the image, 22 three or fewer; 21 add a new hook rather than repeat the title.
+- 34 show a face (drawn or real); 22 are drawn/cartoon; 5 use a famous person's real photo; 3 have no words.
+- 8 use a simple chart as the main picture, 6 a past-vs-now chart (2000/2008 vs 2026); 5 a split "vs"; 6 an arrow.
+- Each leading channel repeats one look (Crayon: cartoon + topic name; Casual Finance: white page, 3-word serif phrase, stick figure, chart).
+- Lock Stock Finance shows the same man on every thumbnail: may have a presenter despite the faceless tag.

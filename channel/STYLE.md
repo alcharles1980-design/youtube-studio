@@ -27,3 +27,8 @@ Inter (Black for headlines, Bold for labels, SemiBold for captions). Installed i
 ## Sound
 - Narration first, music low under it (about -20 dB under the voice).
 - Music only from a licensed source (YouTube Audio Library, Instagram's library when posting there, or our own generated tracks).
+
+## Thumbnails (from the top-40 study, 11 Dec 2026)
+- One idea, five words or fewer (three is better), in Inter Black; yellow for the key word, red for danger.
+- A drawn character with a clear emotion, or one chart (past vs now). No real photos of famous people.
+- One device at most: split "vs", arrow, or a big round number. Same layout every video. Full list: channel/CHECKLIST.md.
