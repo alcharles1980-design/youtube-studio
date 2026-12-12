@@ -1,0 +1,169 @@
+#,Start,Section,Voice line,Type,Visual,On-screen text,Face,Source,Status
+1,0:00,Hook,"In 1967, Warren Buffett paid 8.6 million dollars",Number,Counter to $8.6M over ink drawing of a small Omaha office; tag 1967,$8.6 MILLION · 1967,,Buffett 2004 letter,To make
+2,0:02,Hook,for a small insurance company in Omaha.,Map,"Map of the US, pin drops on Omaha; office sketch","OMAHA, NEBRASKA",,,To make
+3,0:04,Hook,It came with about 20 million dollars of other people's money.,Diagram,"Coin stack rises, label OTHER PEOPLE'S MONEY",≈ $20 MILLION,,Buffett 2004 letter,To make
+4,0:06,Hook,"By the end of 2025, that pile had grown to 176 billion dollars.",Number,Stack grows into a tower; counter $20M → $176B,$176 BILLION · END 2025,,Berkshire 2025 Annual Report,To make
+5,0:10,Hook,Money Berkshire could invest.,Diagram,Arrows from tower into stock and factory icons,,,,To make
+6,0:12,Hook,Money it didn't own.,Diagram,Tag on tower: NOT OURS,NOT OURS,,,To make
+7,0:14,Hook,"Money that, most years, cost it less than nothing.",Number,Price tag flips below zero,COST: LESS THAN $0,06 money eyes,,To make
+8,0:16,Hook,"Warren Buffett died on December 1st, at 96.",Text card,"Black card, white type, slow fade; no photo",WARREN BUFFETT · 1930–2026,,"Berkshire statement, 1 Dec 2026",To make
+9,0:18,Hook,The tributes call him the greatest stock picker who ever lived.,Montage,4 quick cuts of our own typeset headline cards (no real logos),'GREATEST INVESTOR EVER',,,To make
+10,0:21,Hook,"But when three researchers took his record apart,",Document,"Crop of the paper's title page, title highlighted",BUFFETT'S ALPHA · 2018,,Financial Analysts Journal 74(4),To make
+11,0:23,Hook,they found the stock picking explains less than you'd think.,Chart,Bar labelled STOCK PICKING shrinks,,08 confused,,To make
+12,0:26,Hook,The real engine was that pile of money.,Diagram,The tower returns with a turning engine gear,THE REAL ENGINE,,,To make
+13,0:28,Hook,"So what is it,",Text card,Question card 1 of 3,WHAT IS IT?,,,To make
+14,0:30,Hook,how did it turn a dying textile mill into,Diagram,Mill sketch morphs into a tall tower,MILL → GIANT,,VERIFY market value rank,To make
+15,0:32,Hook,"one of the most valuable companies on earth,",Diagram,Build: next element animates in / key figure highlighted,,,,To make
+16,0:34,Hook,and why can't you just copy it?,Analyst,Analyst at a jammed photocopier,WHY CAN'T YOU COPY IT?,09 skeptical,,To make
+17,0:36,Promise,"Three parts. What this money is, in plain words.",Text card,"Chapter cards slide in, 1 lit",1 · WHAT IT IS,,,To make
+18,0:39,Promise,How Buffett collected it.,Text card,Card 2 lit,2 · HOW HE GOT IT,,,To make
+19,0:41,Promise,And what the research says it was really worth.,Text card,Card 3 lit,3 · WHAT IT WAS WORTH,,,To make
+20,0:43,Promise,Every number on screen is from Berkshire's own reports or the published research.,Document,Fan of document covers with source labels,SOURCES ON SCREEN,,,To make
+21,0:46,Ch1 Float,,Chapter card,Label-logo style chapter card,1 · MONEY THAT ARRIVES BEFORE THE BILL,,,To make
+22,0:48,Ch1 Float,Picture a village insurance stall.,Analyst,"Analyst behind a market stall, sign VILLAGE INSURANCE",,01 calm,,To make
+23,0:50,Ch1 Float,"Every January, a hundred families each pay one coin to insure their roofs.",Diagram,Grid of 100 house icons; a coin flies from each,100 × 1 COIN,,,To make
+24,0:54,Ch1 Float,The coins arrive now.,Diagram,Coins drop into a wooden box,PREMIUMS · PAID UP FRONT,,,To make
+25,0:56,Ch1 Float,The storms arrive later.,Diagram,Storm cloud drifts over a calendar,,,,To make
+26,0:58,Ch1 Float,"Over the year a few roofs get damaged,",Diagram,Three houses flash red,,,,To make
+27,1:00,Ch1 Float,and the stall pays to fix them.,Diagram,A few coins leave the box to those houses,,,,To make
+28,1:02,Ch1 Float,But some claims take months to settle. Some take years.,Timeline,"Claim arrows stretch across months, then years",,,,To make
+29,1:05,Ch1 Float,So at any moment there are coins sitting in the box,Diagram,"Box half full, glowing",,,,To make
+30,1:07,Ch1 Float,"that belong, in a sense, to future claims.",Diagram,Coins tagged FUTURE CLAIMS,,,,To make
+31,1:10,Ch1 Float,Insurers call that money float.,Number,Big word on the yellow highlighter,FLOAT,,,To make
+32,1:12,Ch1 Float,Now the clever part.,Analyst,Analyst leans in,,04 wink,,To make
+33,1:14,Ch1 Float,"If the stall prices its policies well,",Diagram,Price tag clipped to a policy,,,,To make
+34,1:16,Ch1 Float,the coins coming in are more than the claims and costs going out.,Diagram,Scale: IN vs OUT tips toward IN,IN > OUT,,,To make
+35,1:19,Ch1 Float,That gap is called an underwriting profit.,Number,The gap is labelled,UNDERWRITING PROFIT,,,To make
+36,1:21,Ch1 Float,"When that happens, the stall is effectively",Analyst,Analyst with coins raining in,PAID TO HOLD IT,06 money eyes,,To make
+37,1:23,Ch1 Float,being paid to hold other people's money.,Analyst,Build: next element animates in / key figure highlighted,,,,To make
+38,1:25,Ch1 Float,It's like a loan where the lender pays you interest.,Diagram,Loan form; interest arrow flips toward the borrower,,,,To make
+39,1:27,Ch1 Float,Buffett put it in one line in his 2004 letter:,Document,"Crop of the 2004 letter page, line highlighted",,,Buffett 2004 letter,To make
+40,1:30,Ch1 Float,"Float is wonderful, if it doesn't come at a high price.",Quote,Quote card with name and date,"""FLOAT IS WONDERFUL, IF…""",,Buffett 2004 letter,To make
+41,1:33,Ch1 Float,And that if matters.,Number,The word IF circled in red,IF,,,To make
+42,1:35,Ch1 Float,"Price your policies too low,",Diagram,Price tag slashed,,,,To make
+43,1:37,Ch1 Float,"and the claims eat the coins,",Diagram,Box drains,,,,To make
+44,1:39,Ch1 Float,and the float becomes very expensive money.,Analyst,Red stamp EXPENSIVE,EXPENSIVE,12 sad,,To make
+45,1:41,Ch1 Float,Most insurers live somewhere in between.,Chart,Spectrum CHEAP ←→ EXPENSIVE with a cluster of dots in the middle,,,,To make
+46,1:43,Ch1 Float,There's one more difference.,Text card,Card,ONE MORE DIFFERENCE,,,To make
+47,1:45,Ch1 Float,A typical insurer parks its float in safe bonds.,Diagram,Box pours into a vault labelled BONDS,TYPICAL INSURER,,,To make
+48,1:47,Ch1 Float,"Buffett used his to buy shares and, later, whole businesses.",Diagram,Box pours into STOCKS and FACTORY icons,BERKSHIRE,,,To make
+49,1:50,Ch2 History,,Chapter card,Chapter card,2 · HOW A DYING MILL GOT AN ENGINE,,,To make
+50,1:52,Ch2 History,"To see why that mattered, go back to the 1960s.",Timeline,Timeline zooms back to the 1960s,1960s,,,To make
+51,1:54,Ch2 History,"Berkshire Hathaway was a struggling textile company in New England,",Diagram,Ink sketch of a mill; map pin New England,BERKSHIRE HATHAWAY · TEXTILES,,,To make
+52,1:57,Ch2 History,and Buffett had been buying its cheap shares.,Chart,Low share price tag,CHEAP SHARES,,,To make
+53,1:59,Ch2 History,In 1964 its boss offered to buy his shares back.,Diagram,An envelope slides in: OFFER,1964,,VERIFY 2014 letter,To make
+54,2:01,Ch2 History,Buffett agreed to 11 dollars and 50 cents.,Number,Price tag,$11.50 AGREED,,,To make
+55,2:04,Ch2 History,"The written offer came in at 11 dollars and three eighths,",Number,Second tag,$11.375 OFFERED,,,To make
+56,2:06,Ch2 History,about 12 cents lower.,Number,Gap circled in red,−12.5¢,,,To make
+57,2:08,Ch2 History,"Annoyed, he bought control of the company instead.",Analyst,Analyst takes a big key labelled CONTROL,,15 angry,,To make
+58,2:11,Ch2 History,Owning a dying mill is a bad way to grow.,Diagram,Mill as a leaking bucket,,,,To make
+59,2:13,Ch2 History,Textiles needed constant new spending just to stand still.,Diagram,Coins on a treadmill,,,,To make
+60,2:15,Ch2 History,So in 1967 he redirected the mill's cash.,Diagram,Pipe redirect arrow,1967,,,To make
+61,2:18,Ch2 History,"Berkshire bought National Indemnity,",Name card,Company name card,NATIONAL INDEMNITY,,,To make
+62,2:20,Ch2 History,"an Omaha insurer founded by Jack Ringwalt,",Name card,Name card (no photo),JACK RINGWALT · FOUNDER,,,To make
+63,2:22,Ch2 History,"along with a smaller sister company, for 8.6 million dollars.",Number,Counter,$8.6 MILLION,,Buffett 2014 letter,To make
+64,2:24,Ch2 History,It came with about 20 million dollars of float.,Diagram,Coin stack plugs into Berkshire like a battery,≈ $20M FLOAT,,Buffett 2004 letter,To make
+65,2:27,Ch2 History,"For the first time, Berkshire had money arriving before the bills.",Diagram,Calendar: money icon lands before bill icons,,,,To make
+66,2:29,Ch2 History,"Years later Buffett said that without National Indemnity,",Document,Letter crop,,,VERIFY year of quote,To make
+67,2:31,Ch2 History,Berkshire would be lucky to be worth half of what it is today.,Quote,Quote card,"""LUCKY TO BE WORTH HALF""",,,To make
+68,2:35,Ch2 History,Then he kept adding engines.,Timeline,Timeline bar starts drawing,,,,To make
+69,2:37,Ch2 History,"Full ownership of GEICO, the car insurer, in 1996.",Timeline,"Marker 1996, car icon",GEICO · 1996,,,To make
+70,2:39,Ch2 History,"General Re, the reinsurance giant, in 1998.",Timeline,Marker 1998,GENERAL RE · 1998,,,To make
+71,2:41,Ch2 History,"By the end of that year, Berkshire's float was about 22.8 billion dollars,",Number,Counter,$22.8 BILLION · END 1998,,"Business Insurance, May 1999",To make
+72,2:45,Ch2 History,and General Re brought roughly two thirds of it.,Chart,Pie fills to two thirds,≈ 2/3 FROM GENERAL RE,,"Business Insurance, May 1999",To make
+73,2:47,Ch2 History,"And he hired Ajit Jain,",Name card,Name card,AJIT JAIN,,VERIFY year joined,To make
+74,2:49,Ch2 History,who built a reinsurance business that writes,Diagram,A giant policy scroll unrolls,,,,To make
+75,2:51,Ch2 History,"huge, unusual policies few others will touch.",Diagram,Build: next element animates in / key figure highlighted,,,,To make
+76,2:53,Ch2 History,But here's what most people miss.,Text card,Twist card,BUT HERE'S WHAT MOST PEOPLE MISS,08 confused,,To make
+77,2:55,Ch2 History,Float doesn't just sit there.,Diagram,Box with motion lines,,,,To make
+78,2:57,Ch2 History,"It grows with the business,",Diagram,Box enlarges,,,,To make
+79,2:59,Ch2 History,"and when a policy pays out, a new one has usually replaced it.",Diagram,"Conveyor: coin out, new coin in",,,,To make
+80,3:02,Ch2 History,So the pile behaved like money that never,Analyst,Analyst reacts,,13 shocked,,To make
+81,3:04,Ch2 History,had to be paid back all at once.,Analyst,Build: next element animates in / key figure highlighted,,,,To make
+82,3:06,Ch2 History,"From about 20 million in 1967,",Chart,"Float chart, point 1",≈ $20M · 1967,,Buffett 2004 letter,To make
+83,3:08,Ch2 History,"to 46 billion by 2004,",Chart,Point 2,$46.1B · 2004,,Buffett 2004 letter,To make
+84,3:10,Ch2 History,to 176 billion at the end of 2025.,Chart,"Point 3, line draws up",$176B · 2025,,Berkshire 2025 Annual Report,To make
+85,3:12,Ch2 History,That's the real trick.,Text card,Card,THE REAL TRICK,,,To make
+86,3:14,Ch2 History,Buffett had a growing stack of cheap money,Diagram,Tower,,,,To make
+87,3:16,Ch2 History,that he never had to hand back in a hurry.,Diagram,Clock with no alarm,,,,To make
+88,3:19,Ch2 History,And money you never have to hand back in a hurry,Diagram,Hourglass,,,,To make
+89,3:22,Ch2 History,lets you do something most investors can't: wait.,Number,Big word,WAIT,07 thinking,,To make
+90,3:24,Ch3 Research,,Chapter card,Chapter card,3 · WHAT THE RESEARCHERS FOUND,,,To make
+91,3:26,Ch3 Research,"In 2018, three researchers,",Name card,Three name cards slide in,2018,,,To make
+92,3:28,Ch3 Research,"Andrea Frazzini, David Kabiller and Lasse Heje Pedersen,",Name card,Names highlighted in turn,FRAZZINI · KABILLER · PEDERSEN,,,To make
+93,3:30,Ch3 Research,published a paper called Buffett's Alpha.,Document,Paper title crop,BUFFETT'S ALPHA,,"Financial Analysts Journal 74(4), 2018",To make
+94,3:32,Ch3 Research,They asked a simple question:,Text card,Card,,,,To make
+95,3:34,Ch3 Research,where did the extra return come from?,Text card,Question card,WHERE DID THE EXTRA RETURN COME FROM?,07 thinking,,To make
+96,3:36,Ch3 Research,"First, they confirmed how unusual Berkshire was.",Chart,Leaderboard frame appears,,,,To make
+97,3:38,Ch3 Research,They found it had a better return for its risk,Chart,Bars rise,,,,To make
+98,3:41,Ch3 Research,than any other US stock or mutual fund,Chart,Berkshire bar tops the board,30+ YEARS OF HISTORY,,NBER w19681,To make
+99,3:43,Ch3 Research,with more than 30 years of history.,Chart,Build: next element animates in / key figure highlighted,,,,To make
+100,3:45,Ch3 Research,"Their measure, called the Sharpe ratio, came to 0.76.",Number,Counter,SHARPE RATIO 0.76,,NBER w19681,To make
+101,3:47,Ch3 Research,"That's return per unit of risk,",Diagram,Fraction RETURN ÷ RISK,,,,To make
+102,3:49,Ch3 Research,and in their data nothing with a history that long beat it.,Chart,Top bar glows,,,,To make
+103,3:52,Ch3 Research,Then they looked at the balance sheet.,Document,Stylised balance sheet,,,,To make
+104,3:54,Ch3 Research,"On average, Berkshire invested about 1.7 dollars",Number,Counter,$1.70,,CFA Institute summary,To make
+105,3:56,Ch3 Research,for every dollar of its own money.,Diagram,Seesaw: $1 OWN vs $0.70 BORROWED,,,,To make
+106,3:58,Ch3 Research,That's leverage.,Number,Big word,LEVERAGE,,,To make
+107,4:00,Ch3 Research,And much of that borrowing came from float.,Diagram,Arrow FLOAT → BORROWING,,,,To make
+108,4:02,Ch3 Research,They estimated float made up about 35 percent of Berkshire's liabilities on average.,Chart,Pie fills to 35%,≈ 35% OF LIABILITIES,,CFA Institute summary,To make
+109,4:05,Ch3 Research,The price of that money?,Text card,Card,THE PRICE?,,,To make
+110,4:07,Ch3 Research,"On average, about 3 percentage points below the rate",Chart,Two bars: T-BILL RATE vs FLOAT COST,−3 POINTS,,CFA Institute summary,To make
+111,4:10,Ch3 Research,the US government pays on short-term bills.,Diagram,T-bill icon,,,,To make
+112,4:12,Ch3 Research,Cheaper than the safest borrower in the world.,Analyst,Analyst reacts,CHEAPER THAN THE US GOVERNMENT,13 shocked,,To make
+113,4:14,Ch3 Research,Then came the surprising part.,Text card,Card,,,,To make
+114,4:16,Ch3 Research,They looked at what Buffett bought.,Diagram,Basket of generic company icons,,,,To make
+115,4:18,Ch3 Research,"Mostly cheap, safe, high-quality companies.",Diagram,Three blocks stack,CHEAP · SAFE · QUALITY,,,To make
+116,4:20,Ch3 Research,Steady businesses that don't swing wildly.,Chart,Calm line vs wild line,,,,To make
+117,4:22,Ch3 Research,When they built a simple rule-based portfolio of that kind of stock,Diagram,Checklist robot assembles a basket,,,,To make
+118,4:25,Ch3 Research,"and added the same amount of cheap leverage,",Diagram,Lever 1.7×,,,,To make
+119,4:27,Ch3 Research,it explained much of Berkshire's performance.,Chart,Two lines overlap,,,,To make
+120,4:29,Ch3 Research,"In their words, his returns appear to be neither luck nor magic,",Quote,Quote card,"""NEITHER LUCK NOR MAGIC""",,NBER w19681 abstract,To make
+121,4:32,Ch3 Research,but a reward for leverage combined with,Quote,Quote card continues; formula builds,"LEVERAGE + CHEAP, SAFE, QUALITY",,,To make
+122,4:34,Ch3 Research,"a focus on cheap, safe, quality stocks.",Quote,Build: next element animates in / key figure highlighted,,,,To make
+123,4:36,Ch3 Research,So was Buffett's genius just a formula?,Analyst,Analyst,,05 smug,,To make
+124,4:38,Ch3 Research,Not quite.,Analyst,Analyst shakes head,NOT QUITE,07 thinking,,To make
+125,4:40,Ch3 Research,He found the formula decades before academics wrote it down.,Timeline,Timeline 1960s ··· 2018,,,,To make
+126,4:43,Ch3 Research,He built the machine that supplied the cheap money.,Diagram,Engine assembles,,,,To make
+127,4:45,Ch3 Research,And he stuck to it when it hurt.,Chart,A deep dip in a line; the line holds on,,,,To make
+128,4:47,Other side,,Chapter card,Chapter card,THE OTHER SIDE,,,To make
+129,4:49,Other side,"A fair objection: if it's that simple, why doesn't everyone do it?",Analyst,Analyst,SO ANYONE COULD DO IT?,09 skeptical,,To make
+130,4:52,Other side,"First, float is only cheap if you price risk well, year after year.",Diagram,Dial from CHEAP to EXPENSIVE,,,,To make
+131,4:55,Other side,"Even Berkshire's own insurers had loss years,",Chart,Underwriting bars with red loss years,"LOSS YEARS: 1981–84, 2001",,VERIFY 2004 letter chart,To make
+132,4:57,Other side,in the early 1980s and in 2001.,Chart,Build: next element animates in / key figure highlighted,,,,To make
+133,4:59,Other side,Many insurers lose money on their policies and pay dearly for their float.,Chart,Spectrum dots slide to EXPENSIVE,,,,To make
+134,5:03,Other side,"Second, leverage cuts both ways.",Diagram,Double-edged sword,,,,To make
+135,5:05,Other side,A normal investor borrowing 70 cents on the dollar,Diagram,Ladder labelled BORROWED,,,,To make
+136,5:07,Other side,can be forced to sell in a crash.,Diagram,Pit labelled FORCED SALE,,14 terrified,,To make
+137,5:09,Other side,Buffett's float didn't come with a margin call.,Number,Big words,NO MARGIN CALL,,,To make
+138,5:11,Other side,That's the part you can't copy with a brokerage account.,Diagram,Phone app with a padlock,,,,To make
+139,5:14,Other side,"Third, trust.",Text card,Card,TRUST,,,To make
+140,5:16,Other side,Berkshire held a top AAA credit rating for,Timeline,AAA bar across 1989–2008,AAA · 1989–2008,,CFA Institute summary,To make
+141,5:18,Other side,"about 20 years, from 1989 to 2008,",Timeline,Build: next element animates in / key figure highlighted,,,,To make
+142,5:20,Other side,which made even its regular borrowing cheap.,Chart,Low rate bar,,,,To make
+143,5:22,Other side,That reputation took decades to earn.,Diagram,Hourglass,,,,To make
+144,5:24,Other side,And some argue the research undersells him:,Diagram,Scale tilts,,,,To make
+145,5:26,Other side,"spotting cheap, safe, quality companies before anyone",Analyst,Analyst,SKILL,07 thinking,,To make
+146,5:27,Other side,had a name for it is skill.,Analyst,Build: next element animates in / key figure highlighted,,,,To make
+147,5:29,Other side,Both can be true.,Diagram,Scale balances,,,,To make
+148,5:31,Other side,The method was simple to describe and extremely hard to live by.,Number,Big words,SIMPLE ≠ EASY,,,To make
+149,5:34,Payoff,So what was the real engine behind Warren Buffett's fortune?,Text card,Question card,THE REAL ENGINE?,,,To make
+150,5:37,Payoff,Not a secret stock tip.,Diagram,Tip card crossed out,,,,To make
+151,5:39,Payoff,"A machine that collected other people's money before the bills came due,",Diagram,"Recap: stall, box, tower",,,,To make
+152,5:42,Payoff,"cost less than nothing in good years,",Number,Price tag below zero,LESS THAN $0,,,To make
+153,5:44,Payoff,and let him buy steady businesses and hold them through every storm.,Diagram,Storms pass over a basket held tight,,,,To make
+154,5:47,Payoff,What it means for ordinary savers isn't to copy the trade.,Analyst,Analyst,,01 calm,,To make
+155,5:50,Payoff,It's to understand the three things it ran on:,Text card,Three empty slots,,,,To make
+156,5:52,Payoff,"time,",Number,Slot 1,TIME,,,To make
+157,5:54,Payoff,"the cost of money,",Number,Slot 2,COST OF MONEY,,,To make
+158,5:56,Payoff,and never being forced to sell at the worst moment.,Number,Slot 3,NEVER FORCED TO SELL,,,To make
+159,5:59,Close,Two things to watch now.,Text card,Card,2 THINGS TO WATCH,,,To make
+160,6:01,Close,"Greg Abel has run Berkshire since January 2026,",Name card,Name card,GREG ABEL · CEO SINCE 1 JAN 2026,,,To make
+161,6:03,Close,and in his first letter he warned that the,Document,"Letter crop, phrase highlighted","""HEADWINDS IN 2026""",,Berkshire 2025 Annual Report,To make
+162,6:05,Close,insurance businesses face headwinds in 2026 and potentially beyond.,Document,Build: next element animates in / key figure highlighted,,,,To make
+163,6:08,Close,"And Berkshire's next annual report, due around February 2027,",Timeline,Calendar flips to Feb 2027,FEB 2027,,VERIFY date,To make
+164,6:10,Close,will show whether the float is still growing without Buffett.,Chart,Float chart with a question-mark point,$176B → ?,,,To make
+165,6:13,Close,Which do you think mattered more:,Text card,Comment card,,,,To make
+166,6:15,Close,"the stocks he picked, or the money",Analyst,Analyst points to the comments,STOCKS OR MONEY?,04 wink,,To make
+167,6:17,Close,he picked them with? Tell me below.,Analyst,Build: next element animates in / key figure highlighted,,,,To make
+168,6:18,Close,Educational only. Not investment advice.,End card,"Label logo, next-video tile, disclaimer",EDUCATIONAL ONLY · NOT INVESTMENT ADVICE,,,To make
