@@ -11,5 +11,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | full review of agent-team | 1× (last 2026-12-09) | ? | from retro | candidate |
 | read ci results | 2× (last 2026-12-10) | ? | from retro | candidate |
 | pilot install of agent-team into an existing repo | 1× (last 2026-12-09) | ? | from retro | candidate |
+| Copy a pilot video's scripts into pipeline/ and turn them into a scene library (video-render skill) | 1× (last 2026-12-11) | ? | from retro | candidate |
 
 ## Done

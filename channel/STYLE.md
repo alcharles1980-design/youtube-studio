@@ -1,0 +1,29 @@
+# Visual style (the house look; proven in the Dec 2026 pilots)
+
+## Palette (dark explainer look)
+| Role | Hex |
+|---|---|
+| Background | #0B1220 |
+| Card / panel | #162034 |
+| Text | #F1F5F9 |
+| Muted text | #94A3B8 |
+| Positive / main accent | #22C55E (green) |
+| Highlight / money / warning | #F59E0B (amber) |
+| Secondary | #3B82F6 (blue) |
+| Negative | #EF4444 (red) |
+
+## Type
+Inter (Black for headlines, Bold for labels, SemiBold for captions). Installed in the workspace at
+/usr/share/fonts/opentype/inter/.
+
+## Layout rules
+- Shorts 1080x1920, 30 fps. Long videos 1920x1080, 30 fps.
+- A small header strip at the top (series name), the visual in the middle, a caption box in the lower third
+  (y about 1650 on Shorts), never covering the visual.
+- One idea per scene. Every number on screen is either sourced or labelled "example".
+- Motion: ease-out on entries (about 0.4-0.6 s), counters tick up, bars grow, a "pop" (back easing) for badges.
+- End card: the disclaimer line in muted text when the topic is money.
+
+## Sound
+- Narration first, music low under it (about -20 dB under the voice).
+- Music only from a licensed source (YouTube Audio Library, Instagram's library when posting there, or our own generated tracks).

@@ -15,6 +15,12 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 
 ## Learnings
 <!-- archivist appends here -->
+- 2026-12-11 · Pass faster-whisper a 16 kHz wav decoded by ffmpeg, not the mp4 directly (it failed on mp4)
+- 2026-12-11 · Kie.ai checks credit before running: "Credits insufficient" means top up or lower the resolution; check /api/v1/chat/credit first
+- 2026-12-11 · NexLev free plan: niche-finder search is limited to 5 calls per 24 hours; plan queries before calling
+- 2026-12-11 · Seedance/Wan prompts drift on colour and camera angle; state both explicitly and early
+- 2026-12-11 · Wan 2.2 5B is fine for slow prep shots (pours, stirring) but weak on liquid physics; use Seedance for hero shots
+
 
 ## Learnings (auto)
 - 2026-12-10 · xargs breaks on apostrophes (e.g. "chat's"); trim with sed instead _(main, claude-opus-5-5)_
@@ -37,6 +43,8 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-10 · Opt-in workflows must skip quietly when their secret is missing (seen twice: sync and claude-review) _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · gitleaks-action on push/PR scans only that push's commits (1 commit here), not history: schedule a full-history scan _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · git core.hooksPath is per-clone config, not committed: switch it on at session start or fresh clones run without guardrails _(v5.2-adapter, claude-opus-5-5)_
+- 2026-12-12 · Upstream yt-* skills read ~/.claude/youtube/voice.md; repo keeps channel/voice.md, so run scripts/sync_voice.sh in a fresh workspace _(agent-team-setup, claude-opus-5-5)_
+- 2026-12-12 · A repo made from the template carries every other project's charters, feeds and cards; strip them in the first setup commit _(agent-team-setup, claude-opus-5-5)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

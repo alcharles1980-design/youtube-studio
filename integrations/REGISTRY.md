@@ -5,16 +5,14 @@ Health: run `python scripts/check_feeds.py --integrations`.
 
 | Id | System | Access | Plan / tier | Used for | Keys live in | Limits / gotchas | Card |
 |---|---|---|---|---|---|---|---|
-| alpaca | Alpaca Markets | API | Algo Trader Plus (paper) | bars, trades, quotes, options, overnight | Supabase `app_config` (alpaca_key/secret) | ~2,000 rows a page; paper only; see card | [alpaca](alpaca.md) |
-| polygon | Polygon.io | API | Developer | history, aggregates | env `POLYGON_API_KEY` | plan delay | [others](others.md) |
-| supabase | Supabase (oscillation-analytics, gridbot-pro, Positive Minds) | API + MCP | free / paid per project | DB, RPC, Edge Functions, app_config | project settings | 1,000-row cap; 512MB on free | [supabase](supabase.md) |
-| cloudflare | Cloudflare Workers / Pages / D1 / R2 | API + MCP + CLI | Workers Paid | AQA hosting, workers, cron | Wrangler secrets | deploy needs approval | [others](others.md) |
-| huggingface | Hugging Face | API + CLI | account | GPU jobs, model and dataset storage | env `HF_TOKEN` | cost: approval above $1 | [others](others.md) |
-| finnhub | Finnhub | API | free | earnings-date cross-checks | `app_config.finnhub_api_key` | free-plan rate limit | [others](others.md) |
-| sec | SEC EDGAR | API | free | filings, insider data | none (User-Agent header required) | 10 req/s | [others](others.md) |
-| github | GitHub | API + CLI | Free | repos, Actions, PRs | `gh auth` / `SYNC_TOKEN` | AQA repo is PUBLIC | [others](others.md) |
-| netlify | Netlify | MCP | — | Private Banking Mastery site | connector | deploy needs approval | — |
-| eodhd / lseg / spglobal | Market data and research | MCP (plugins) | per connector | fundamentals, research | connector | credits per call | [others](others.md) |
+| youtube | YouTube Data API v3 + Analytics | API | free (quota) | upload, thumbnails, captions, analytics | Supabase `app_config` (planned) | private-only uploads until the API audit | [youtube](youtube.md) |
+| nexlev | NexLev | MCP | free | niche research, outliers, RPM | connector | 5 niche searches a day | [nexlev](nexlev.md) |
+| kie | Kie.ai | API | prepaid credits | Seedance / Kling / Veo clips | `~/.config/kie/kie.env` (move to Supabase) | check credit first | [kie](kie.md) |
+| huggingface | Hugging Face | API + CLI | pay as you go | GPU jobs (Wan), media storage | env `HF_TOKEN` | set a timeout; approval above $1 | [others](others.md) |
+| elevenlabs | ElevenLabs | API | not subscribed | premium voice (planned) | Supabase `app_config` (planned) | character quota | [others](others.md) |
+| gemini | Google Gemini | API | free tier | video watching (claude-video) | workspace env file (move to Supabase) | 503 when overloaded | [others](others.md) |
+| supabase | Supabase (oscillation-analytics) | API + MCP | free | key store `app_config` | connector | 1,000-row cap | [supabase](supabase.md) |
+| github | GitHub | API + CLI | Free | this repo, Actions | session proxy | — | [others](others.md) |
 
 ## Adding one
 Run `/new-integration <name>`. It uses the `integration-onboarding` skill and the `integrator` agent, and creates a card from `_template.md`.

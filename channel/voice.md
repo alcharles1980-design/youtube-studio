@@ -1,0 +1,35 @@
+# voice.md (DRAFT - written 11 Dec 2026 before the channel has any videos; replace with real transcripts once 3 videos exist)
+
+## Who I am talking to
+
+One person: an adult who earns a salary, has a bank account and maybe a credit card or a small
+investment app, and has never had money explained without jargon. Curious, slightly anxious about
+money, short on time, watching on a phone.
+
+## How I actually talk
+
+Faceless channel. Narrated by a calm, clear AI voice over animated charts and numbers. Short
+sentences. One idea at a time. Plain words a 14-year-old would follow. Concrete dollar examples
+($100, 5%) instead of abstractions. Data-led: when a claim can be shown on a chart, show it.
+
+## Words I never use
+
+"unlock", "game-changer", "dive in", "let's get into it", "smash that like button", "guaranteed",
+"get rich", "secret they don't want you to know", "to the moon".
+
+## Words I do use
+
+"Here's the catch." "Here's what that means for you." "Same money, different result."
+
+## What I will not claim
+
+- No investment advice. Never "buy this" or "sell that"; explain how things work and what the data shows.
+- No numbers I cannot show or source. Illustrative examples are labelled as examples.
+- No promised returns, no income claims.
+
+## My format
+
+Shorts: 30-60 seconds, vertical 9:16. Long videos: 6-10 minutes, 16:9.
+No intro, no channel name at the start, no subscribe pitch before the payoff.
+Never on camera. Visuals: animated charts, counters, kinetic text, simple 2D illustrations.
+Every video ends with: "Educational only. Not investment advice."

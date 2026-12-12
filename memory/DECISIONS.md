@@ -4,3 +4,8 @@
 |---|---|---|---|---|
 | 2026-12-09 | all | Keep the structure in its own template repo (agent-team-template); perfect it there, then pilot on one repo | One source of truth; test before rollout | Albert |
 | 2026-12-09 | all | Adopt the agent-team structure (.claude agents, hooks, playbooks, sessions) | One shared way of working across projects and parallel chats | Albert |
+| 2026-12-11 | youtube-studio | Build the channel business in its own private repo, youtube-studio, made from agent-team-template | One shared way of working; keeps channel work apart from the lab | Albert |
+| 2026-12-11 | youtube-studio | Niche-neutral pipeline first; niche decided later from research | Albert: "decide later" | Albert |
+| 2026-12-11 | youtube-studio | Everything is generated inside Claude (script, visuals, voice, edit, packaging) | Albert's requirement (9 Dec 2026) | Albert |
+| 2026-12-11 | youtube-studio | Use youtube-agent-skill (MIT) as the script/packaging layer, copied into the repo with its licence | Tested and working; free | Albert ("install it") |
+| 2026-12-11 | youtube-studio | Kie.ai over Replicate for closed video models | Same models, roughly half the price | Albert ("find cheaper platforms") |

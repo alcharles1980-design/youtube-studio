@@ -2,12 +2,11 @@
 
 | Secret | Lives in | Read by |
 |---|---|---|
-| Alpaca key / secret | Supabase oscillation-analytics → `app_config` (`alpaca_key`, `alpaca_secret`) | scripts via env `APCA_KEY` / `APCA_SECRET` after a fetch |
-| Finnhub | `app_config.finnhub_api_key` | env `FINNHUB_KEY` |
-| Polygon | env `POLYGON_API_KEY` / GitHub Actions secret | scripts |
-| Hugging Face | env `HF_TOKEN` | hf CLI, scripts |
-| Supabase service role | GitHub Actions secret `SUPABASE_READ_KEY` / Worker secret / local .env | server-side only (health checks read RLS-protected tables) |
-| Cloudflare | `wrangler secret` | Workers |
+| YouTube OAuth (client id, secret, refresh token) | Supabase `app_config` (`yt_client_id`, `yt_client_secret`, `yt_refresh_token`) — planned | upload script via env |
+| Kie.ai | `~/.config/kie/kie.env` (`KIE_API_KEY`) → move to `app_config.kie_api_key` and rotate | `pipeline/kie_client.py` |
+| Gemini | `~/.config/watch/.env`, `/home/claude/.env.gemini` → move to `app_config.gemini_api_key` and rotate | claude-video |
+| ElevenLabs | `app_config.elevenlabs_api_key` — planned | voice step |
+| Hugging Face | env `HF_TOKEN` / `~/.cache/huggingface/token` | hf CLI, job launchers |
 | GitHub sync | Actions secret `SYNC_TOKEN` | sync workflow |
 | Anthropic (PR review) | Actions secret `ANTHROPIC_API_KEY` | claude-review workflow |
 
