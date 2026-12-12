@@ -1,4 +1,4 @@
-# YouTube Studio: current state (updated 2026-12-11)
+# YouTube Studio: current state (updated 2026-12-12)
 
 ## What is true now
 - Repo created from agent-team-template v5.2 (2026-12-11). Setup branch `agent-team-setup`.
@@ -9,6 +9,12 @@
   - AI clips: Wan 2.2 5B on a Hugging Face A100 = 3 clips for $0.74 (good prep shots, weak physics). Seedance 2 Fast via Kie.ai = a realistic ganache flood for $0.29 at 480p.
   - youtube-agent-skill installed in the repo (11 skills); its hook scorer and title linter ran correctly. Pilot folder: `content/2026-12-11-interest-rates-short/`.
 - Keys: Kie.ai and Gemini keys exist only in the chat workspace (`~/.config/...`); they were pasted in chat and should be rotated and moved to Supabase `app_config`.
+
+## Decided on 11-12 Dec 2026
+- Niche: markets, companies, finance and investing explained; mix ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news.
+- Format: long videos 12-16 min, 2-3 a week; Shorts cut from them. Structure: channel/STRUCTURE.md; per category: channel/blueprints/.
+- Name: **Capital Unwrapped** (@CapitalUnwrapped, capitalunwrapped.com). Albert is claiming the channel, domain and social handles (pending his confirmation).
+- Next: the look (logo, colours, fonts, character, thumbnail template), then voice test, first 30 topics, pilot video.
 
 ## Key docs
 - Niche study, top 100 channels, thumbnails, niche cross-check, content structure: https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU
