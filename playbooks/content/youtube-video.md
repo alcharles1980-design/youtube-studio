@@ -1,6 +1,6 @@
 # Playbook: one YouTube video (Short or long)
 
-Read first: `channel/CHANNEL.md`, `channel/POLICY.md`, `channel/CHECKLIST.md`, `channel/STRUCTURE.md`, `pipeline/PIPELINE.md`.
+Read first: `channel/CHANNEL.md`, `channel/POLICY.md`, `channel/CHECKLIST.md`, `channel/STRUCTURE.md`, the category blueprint in `channel/blueprints/`, `pipeline/PIPELINE.md`.
 
 1. **router**: copy `content/_template/` to `content/<yyyy-mm-dd-slug>/`; open or update the session file.
 2. **researcher**: /yt-viral (or NexLev outliers) for proof the topic works; facts with sources into `brief.md`.
