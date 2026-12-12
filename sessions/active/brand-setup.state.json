@@ -1,0 +1,34 @@
+{
+  "objective": "Build the Capital Unwrapped faceless YouTube channel",
+  "current_task": "handover done",
+  "project": "youtube-studio",
+  "branch": "handover-and-brand-skill",
+  "last_commit": "66ca916",
+  "status": "done",
+  "plan": [],
+  "results": [
+    {
+      "what": "brand and voice locked; kit built; skill capital-unwrapped-brand",
+      "grade": "n/a (design decisions, not research)",
+      "evidence": "channel/STYLE.md, channel/brand/kit/, .claude/skills/capital-unwrapped-brand/"
+    }
+  ],
+  "next_step": "Draft the first 30 topics (12/12/6) with titles, thumbnail words and faces; then a pilot video",
+  "blockers": [],
+  "needs_albert": [
+    "confirm channel/domain/handles claimed",
+    "upload kit",
+    "rotate pasted Kie.ai and Gemini keys"
+  ],
+  "integrations_used": [
+    "NexLev (free, weekly limit hit; resets 2026-12-17)",
+    "Claude Docs",
+    "Design canvas"
+  ],
+  "feeds_used": [],
+  "skill_candidates": [
+    "topic-ideation for Capital Unwrapped (after the first 30 topics)"
+  ],
+  "updated_utc": "2026-12-12T08:15:00Z",
+  "updated_by": "claude-opus-5-5"
+}
