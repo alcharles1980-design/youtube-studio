@@ -18,3 +18,22 @@ Rhymeconomics / Moneyrhyme ("The Money Rhyme", "Markets Rhyme", "Markets Rhymez"
 
 Finding: the "history rhymes / rewind / same chart" angle is crowded with new faceless channels (five called "Market Rewind",
 "The Same Chart", "The Money Rhyme", "Past the Price"). Use history parallels as a device, not as the brand.
+
+## Round 2: broader, more generic names (Albert wanted wider appeal; 12 Dec 2026)
+
+Albert rejected the round 1 names. About 150 more names checked (handle, .com, YouTube channel search scraped directly
+because NexLev's free plan hit its 50-call weekly limit; resets 17 Dec 2026 07:08 UTC).
+
+Standout finding: plain generic names are saturated. "Plain Finance" has 16 channels with that exact name, "Money Lens" 18,
+"Money Sense" 9; "Big Money Explained" has "Big Money, Explained Simply", "Money Explained", "Cash Explained". A free @handle
+does not make a display name unique. Generic + unique = an everyday phrase that isn't a finance cliché.
+
+| Name | Handle | .com | Exact-name channels | Nearest existing |
+|---|---|---|---|---|
+| Dinner Table Money | free | free | 0 | "Dinner Table Economist" (1 sub) |
+| Markets Over Coffee | free | free | 0 | "Money Over Coffee" (38 subs), "Coffee & Markets" (18) |
+| Money Over Breakfast | free | free | 0 | none close |
+| Markets at Breakfast | free | free | 0 | none close |
+
+Rejected in round 2: Plain Finance, Money Lens, Money Sense, Big Money Explained / Big Money Simple ("Big Money Made Simple" exists),
+Money Made Simple, The Simple Investor, Money Stories (handles taken), Front Porch Money (taken).
