@@ -61,3 +61,27 @@ All below have a free @handle and no channel with the exact name.
 Rejected (exact-name channels exist): The Capital Brief (18), Market House (13), Wealthscape (6), Capital House (5),
 Sterling Brief, Meridian Markets, Capitalscape (1 each). Handles taken: Northmark Capital, Bluechip Brief, Vantage Money, Onyx Markets,
 Alpha Brief, Moneyscope, Marketscape, Finscape and ~30 more.
+
+## Round 4: more modern and premium, different styles (12 Dec 2026)
+
+~100 more names checked the same way. All below: @handle free, no channel with the exact name.
+
+| Name | Style | .com | Nearest existing channel |
+|---|---|---|---|
+| Park Avenue Money | Address / luxury | free | "Park Avenue Trading" (754 subs) |
+| Fifth Avenue Markets | Address / luxury | free | "Fifth Avenue Bullion" (46 subs) |
+| Grand Central Money | Iconic / broad | free | none in finance |
+| Capital Unwrapped | Modern explainer | free | none close |
+| Longform Money | Modern media | free | "The Long Form Podcast" (non-finance) |
+| Madison Markets | Address / premium | NAMEhq.com free | none in finance |
+| Mayfair Markets | London premium | NAMEhq.com free | "Mayfair Method Professional Trading" (4K) |
+| Polaris Markets | Guiding star | NAMEhq.com free | "Polaris Market Research" (24 subs) |
+| Aspen Markets | Calm premium | NAMEhq.com free | none found |
+| Willow Markets | Soft premium | NAMEhq.com free | none found |
+| Indigo Markets | Colour brand | NAMEhq.com free | none in finance |
+| Upstream Markets | Modern | NAMEhq.com free | none found |
+| Ninefold Capital | Coined premium | NAMEhq.com free | none found |
+| Capiton | Coined one-word | NAMEhq.com free | none found |
+
+Dropped: Market Theory (15 same-name channels), Money Canvas (10), Market Current (1), Tribeca Money (Tribeca brand),
+Hudson Markets (near "Hudson & Thames"), Juniper Markets (Juniper Square fintech).
