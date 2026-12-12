@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.1.0
+version: 1.2.0
 last_verified: 2026-12-12
 ---
 
@@ -43,10 +43,20 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   analyst('shocked', s=400, **LOCKED)` returns an SVG string to drop into any HTML scene or chart.
 - Narration: `python scripts/voice.py script.txt out.mp3` (am_fenrir, 0.9). The plain `kokoro` package fails on
   Python 3.13 (spacy build); use kokoro-onnx as the script does. Model files (~350 MB) download once from GitHub.
+- **Say it like a narrator** (`scripts/say.py`, built into voice.py; call `normalize(text)` yourself if you synthesize
+  with Kokoro directly): years "nineteen eighty-six" / "two thousand eight" / "twenty twenty-five" (Albert, 12 Dec
+  2026), decades "nineteen sixties", 0.79 "point seven nine", and the pronunciation list PRON (AAA, AQR, Ajit, GEICO's,
+  Byrne...). Add any new name to PRON, never respell it in a script.
+- **Before every render:** `python scripts/say.py --check script.md` (read-back list of every number, year,
+  abbreviation and name) and, after voicing, the repo's `pipeline/qa/listen_check.py voice.wav sentences.json`
+  (Whisper listen-back; flags sentences that don't come back as written).
 
 ## Gotchas
 - `pip install kokoro` fails on Python 3.13 (spacy build): use kokoro-onnx (scripts/voice.py does).
-- Kokoro at speed 1.0 reads fast (~220 words a minute); the channel uses 0.9.
+- Kokoro at speed 1.0 reads fast (~220 words a minute); the channel uses 0.9, which with sentence pauses comes to
+  about 150 words a minute: a 2,400-word script is about 16 minutes.
+- Kokoro reads any 4-digit number as a plain number ("1986" -> "nineteen hundred eighty-six") and drops the 's in
+  "GEICO's": always voice through say.normalize.
 - Anton comes from Google Fonts at render time; with no network the PNGs fall back to a system font: check the output.
 - Curly hair hides eyebrows if the curls sit low; the locked curl positions keep brows visible. Don't move them.
 - A canvas page can be edited by Albert in the browser: re-read a canvas file before republishing it.
