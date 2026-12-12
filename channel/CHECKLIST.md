@@ -29,6 +29,17 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 ## Structure
 - [ ] Every box in the structure checklist at the end of channel/STRUCTURE.md
 
+## Rules (channel/RULES.md, from the top videos, 12 Dec 2026)
+- [ ] R1 Visual beat list written: at least 15 beats a minute; no static shot over 8 s
+- [ ] R2 Big number made concrete by 0:10, twist and the question by 0:30; nothing promotional before the hook ends
+- [ ] R3 Every figure dated, with unit and source on screen; second-pass number check done before render
+- [ ] R4 Core mechanism explained step by step; top 1-2 videos watched; at least two of their gaps fixed
+- [ ] R5 Contested claims flagged with both sides; later rulings mentioned
+- [ ] R6 Every person named on first appearance; drawn or carded, never photographed; quotes sourced
+- [ ] R7 House visual language: newsprint charts, highlighted document crops, Analyst analogies, chapter cards
+- [ ] R8 No sponsor before chapter 1; no abrupt ending
+- [ ] R9 Facts from primary sources only; nothing reused from other videos
+
 ## First 20 seconds
 - [ ] Opens on a big number, a surprise or a short story
 - [ ] Says why it matters to the viewer's own money

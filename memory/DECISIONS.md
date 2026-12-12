@@ -19,3 +19,4 @@
 | 2026-12-12 | youtube-studio | Character LOCKED: The Analyst D1 with 15 numbered faces (channel/character/) | Albert approved D1 and the 15-face sheet | Albert |
 | 2026-12-12 | youtube-studio | Brand picks: thumbnail layout 6 (highlighter bar), logo 3 (label block), icon B (ink CU), banner C (red band, tagline "How money really works") | Picked from the design options canvas; supersedes the stacked-caps logo and red CU icon | Albert |
 | 2026-12-12 | youtube-studio | Voice: Kokoro am_fenrir (free) | Picked from eight Kokoro voices; ElevenLabs costs ~$3-4 a long video ($99 Pro at 2-3 a week) | Albert |
+| 2026-12-12 | youtube-studio | Video rules R1-R9 in channel/RULES.md are mandatory for every long video (checklist section added) | Gemini watched the top proof videos; pace, hook timing, accuracy and mechanism gaps found | Albert |

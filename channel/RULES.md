@@ -1,0 +1,66 @@
+# Video rules (from the top videos Gemini watched, 12 Dec 2026)
+
+Every long video MUST meet these. They come from Gemini watching the top proof video for each launch topic
+(research/video-notes/: BlackRock, Costco, Enron, Buffett in full; stock market, index funds, US debt in part).
+They sit on top of channel/STRUCTURE.md (the spine) and channel/CHECKLIST.md (the tick list); where a number
+here is stricter, this file wins. Change a rule only with Albert's yes, and record it in memory/DECISIONS.md.
+
+## R1 Pace: the picture changes every 2-4 seconds
+- Average shot or graphic: 4 seconds or less. Montages: 1.5-2 s a cut.
+- Nothing static for more than 8 seconds: no still chart, no Analyst pose, no text card. A long chart animates
+  (bars grow, lines draw, a highlight moves) or cuts away.
+- Slower beats (5-7 s) only for an analogy being built step by step, a key quote, or a chapter title card.
+- Plan it: the visual beat list has at least 15 beats a minute (about 200-250 for a 14-minute video, more in
+  montages). Write the beat list beside the script before anything is made.
+- Condition: if the beat list is under 15 a minute, the video is not ready for production.
+
+## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
+- By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a
+  year of the whole US economy"; "$500 a second since year 1 still falls short").
+- By 0:30: a twist or tension ("but it was all fake"; "and it's not who you think").
+- By 0:30: the question the video answers, said out loud.
+- Nothing before the hook ends: no sponsor, no "subscribe", no channel intro, no ad slot before the first chapter.
+
+## R3 Every number on screen is right, dated and sourced
+- Each figure shows its as-of date or fiscal year, its unit, and whether it is inflation-adjusted.
+- Say "median" or "average" and use the right one (wealth and income: median).
+- A small source line on screen for every chart and figure (e.g. "Source: Costco 10-K, FY2025").
+- Every on-screen number is checked against its source by a second pass before render (one top video showed a
+  BlackRock stake in Nvidia as 74.77%; a figure like that kills trust in the comments).
+- Condition: a figure that cannot be sourced is cut or labelled "example".
+
+## R4 Explain the mechanism properly: that is our edge
+- The top videos skip or rush the "how" (Buffett's insurance float, Enron's mark-to-market and off-balance-sheet
+  deals, Costco's membership fees, proxy voting at BlackRock). Each of our videos explains its core mechanism in a
+  step-by-step visual a 12-year-old could follow.
+- Gap rule: before scripting, Gemini watches the top 1-2 videos on the topic (research/video-notes/watchrun.py);
+  list what they get wrong, leave out or rush. The script fixes at least two of them, and the video says so
+  ("most videos skip this part").
+
+## R5 Fair on anything contested
+- If economists or courts disagree (common ownership, tariffs, private equity, inflation causes), say it is
+  debated and give the strongest version of each side in one sentence each. Never present a contested theory as fact.
+- Later rulings count: say when a conviction was overturned or vacated (Arthur Andersen 2005; Ken Lay's).
+
+## R6 People: named, drawn, never photographed
+- Anyone mentioned or shown gets a name label the first time (one top video showed Charlie Munger without naming him).
+- Real people are never shown in photos or footage we do not own: draw them simply in our ink style, or show a
+  name card, a quote card or a public document instead. No invented quotes: every quote has a source and date.
+
+## R7 Visual language (what works, in our style)
+- Charts on newsprint (#F7F5F0) with big bold Anton numbers; key number in press red or on the yellow highlighter.
+- Document crops: a public filing, report or headline with the key line highlighted (filings and our own
+  screenshots of public pages; no copied video footage).
+- Acted-out analogies drawn with the Analyst: a lemonade stand for shares, a village of IOUs for national debt,
+  a board game for common ownership.
+- Chapter title cards (label logo style) between chapters.
+- The Analyst reacts at each twist, using one of the 15 numbered faces.
+
+## R8 Clean structure and ending
+- Sponsor or ad segments only after the first chapter, with a clear chapter break before and after.
+- The video never ends mid-sentence or on a cut-off thought; the close follows channel/STRUCTURE.md.
+
+## R9 Research is not copying
+- Notes from other channels' videos (research/video-notes/) are only for learning what viewers expect and what is
+  missing. Facts come from primary sources (filings, official data, court records, books cited by name).
+  Never reuse another video's script, structure word for word, footage, charts or music.
