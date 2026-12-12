@@ -15,3 +15,4 @@
 | 2026-12-12 | youtube-studio | Channel name: Capital Unwrapped (@CapitalUnwrapped, capitalunwrapped.com) | Chosen from 4 rounds (~300 names checked); handle and .com free, no same-name channel | Albert |
 | 2026-12-12 | youtube-studio | Look: direction C "Paper Edition" (newsprint, ink, press red, serif masthead) is the base; add an original recurring character; test narrow-caps thumbnail words | Albert liked C; style survey of top 25 | Albert |
 | 2026-12-12 | youtube-studio | Look picks: character The Analyst; thumbnails in heavy narrow caps (Anton); logo narrow caps with a red "CU" circle icon | Chosen from the canvas options | Albert |
+| 2026-12-12 | youtube-studio | Character: The Analyst version D (curly hair, round glasses, red sweater, no tie) | Picked from six versions on the design options canvas | Albert |
