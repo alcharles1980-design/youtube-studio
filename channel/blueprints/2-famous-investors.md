@@ -22,8 +22,8 @@ A drawn caricature of the investor with a strong emotion, plus one number or the
 "ROCKEFELLER"). For scams: the character with money in a bathtub, or a single word ("SCAM").
 
 ## Hook options (first 20 s; example wording, every fact checked before use)
-- The paradox: "He lost money three years in a row, then made 40% a year for three decades."
-- The number: "This man controlled 90% of America's oil before cars were common."
+- The paradox: "He lost money for years, then beat almost everyone for decades."
+- The number: "This man controlled almost all of America's oil refining before cars were common."
 - The scandal: "He stole from thousands of people. Then Hollywood made him a hero."
 
 ## Beat sheet (14 min)

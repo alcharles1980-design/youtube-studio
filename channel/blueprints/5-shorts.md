@@ -6,10 +6,10 @@
 ## By category
 | Category | Best moment to cut | Example first line (wording only; facts checked before use) |
 |---|---|---|
-| Company story | The shock number or the twist | "Nvidia was lending its customers the money to buy its chips." |
-| Famous investor | The paradox or the big bet | "He lost money three years in a row, then beat the market for 30." |
+| Company story | The shock number or the twist | "This company was lending its customers the money to buy its own chips." |
+| Famous investor | The paradox or the big bet | "He lost money for years, then beat almost everyone for decades." |
 | Markets explained | The myth vs fact, or the two-person math | "Renting isn't throwing money away. Here's the math." |
-| Economy news | The number and the past-vs-now chart | "Mortgage rates just hit 8%. The last time was 2000." |
+| Economy news | The number and the past-vs-now chart | "[Rate] just hit [level]. The last time was [year]." |
 
 ## Beat sheet (45 s)
 | Time | Beat |

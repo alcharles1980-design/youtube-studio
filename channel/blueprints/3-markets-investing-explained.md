@@ -23,7 +23,7 @@ A split "vs" with two characters (BUY vs RENT), a row of simple icons with label
 under one word ("BONDS"). Three words or fewer.
 
 ## Hook options (first 20 s; example wording, every fact checked before use)
-- The hidden stakes: "There's a market worth over $100 trillion that sets your mortgage, your job and your pension."
+- The hidden stakes: "There's a market bigger than the stock market that sets your mortgage, your job and your pension."
 - Two people: "Meet Ryan and Steve. Same age, same salary, same savings. One buys, one rents."
 - The myth: "Most people think renting is throwing money away. The numbers say something else."
 

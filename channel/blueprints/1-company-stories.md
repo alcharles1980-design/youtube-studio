@@ -24,7 +24,7 @@ Company logo (or its product) + a drawn character of the boss with a clear emoti
 ## Hook options (first 20 s; example wording, every fact checked before use)
 - The shock number now: "In six weeks, chip stocks lost more than 35% of their value."
 - The comparison: "This one company is now worth more than Coca-Cola, McDonald's and Disney together."
-- The mystery: "On November 12th, the man who built Nvidia walked away. Nobody has said why."
+- The mystery: "The man who built the company just walked away. Nobody has said why."
 
 ## Beat sheet (14 min)
 | Time | Beat | What's on screen |
