@@ -21,7 +21,10 @@ comments of the leading videos. "Seen in winners" = found in the top videos; "ou
 | 12:30-13:30 | The payoff | Answer the opening question out loud; what it means for ordinary savers; no advice (seen in winners) |
 | 13:30-14:00 | Close | Two things to watch next with dates; one comment question; "Educational only. Not investment advice."; end screen to the next video |
 
-Through the whole video: something new on screen every few seconds; a re-hook ("and that's where it went wrong")
+Hard rules on pace, hook timing, numbers, mechanism, fairness, people and visuals: **channel/RULES.md**
+(from the top videos, 12 Dec 2026; it wins where it is stricter than this file).
+
+Through the whole video: something new on screen every 2-4 seconds (RULES R1); a re-hook ("and that's where it went wrong")
 about every 60-90 seconds; one or two light jokes; no "wait for the end" teasing (our standard).
 
 ## By content type
@@ -59,13 +62,13 @@ Full blueprints per category (titles, thumbnail, hooks, timed beats, sources, pi
 4. Last line loops back to the first, or points to the long video.
 
 ## Structure checklist (add to channel/CHECKLIST.md reviews)
-- [ ] Hook in the first 20 seconds: number or surprise + why it matters + the question
+- [ ] Hook: big number made concrete by 0:10; twist + the question by 0:30 (RULES R2)
 - [ ] Promise of three things, delivered in that order
 - [ ] One line of credibility (source of the numbers)
 - [ ] The simple picture with one analogy before any detail
 - [ ] Each chapter: its own question, one number or chart, one story moment, a pull into the next
 - [ ] A twist near the middle
-- [ ] Re-hook about every 60-90 seconds; something new on screen every few seconds
+- [ ] Re-hook about every 60-90 seconds; something new on screen every 2-4 seconds (RULES R1)
 - [ ] The strongest objection answered
 - [ ] The opening question answered out loud
 - [ ] Ends with what to watch next, one comment question, the disclaimer and an end screen

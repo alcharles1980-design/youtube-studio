@@ -15,7 +15,7 @@
 | Narrator | Kokoro am_fenrir, speed 0.9 (free; locked 12 Dec 2026) |
 | Writing voice | channel/voice.md (draft until three videos exist) |
 | Look | Locked 12 Dec 2026: The Analyst D1 (15 faces), newsprint/ink/press red, Anton caps, label logo, highlighter thumbnails. channel/STYLE.md; skill .claude/skills/capital-unwrapped-brand |
-| Rules | channel/POLICY.md (read every time) |
+| Rules | channel/POLICY.md (platform and safety, read every time); channel/RULES.md (video rules R1-R9 from the top videos) |
 
 ## What makes this channel hard to copy (the "original value" YouTube rewards)
 - Original data and analysis rather than reworded facts (for finance: results from Albert's quant research lab).

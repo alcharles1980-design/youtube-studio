@@ -51,6 +51,9 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-12 · Re-running a generator that writes a whole canvas folder overwrites hand-made files; generate per board _(brand-setup, claude-opus-5-5)_
 - 2026-12-12 · kokoro pip fails on py3.13; use kokoro-onnx _(handover-and-brand-skill, unknown)_
 
+- 2026-12-12 · Gemini /watch: whole long videos time out here; send 5-minute parts (--start/--end). Free tier = 20 parts a day _(video-notes, claude-opus-5-5)_
+- 2026-12-12 · YouTube blocks yt-dlp from this workspace (429, then bot check) after ~30 searches; use Gemini for watching, not downloads _(video-notes, claude-opus-5-5)_
+
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-12 · NexLev free plan allows 50 MCP calls a week across all tools (plus 5 niche searches a day); budget calls, and for name/clash checks scrape youtube.com search directly (research ytsearch approach)

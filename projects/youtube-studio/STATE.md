@@ -20,6 +20,7 @@
 - Skill: **.claude/skills/capital-unwrapped-brand** (identity table, scripts for thumbnails / faces / kit / voice, how to resume, how to reuse the pattern). Package for claude.ai: `bash scripts/package_skill.sh capital-unwrapped-brand` -> dist/ (not committed).
 
 ## Next step
+- Video rules R1-R9 are mandatory: channel/RULES.md (12 Dec, from the Gemini notes in research/video-notes/).
 - First 30 topics drafted (content/topics/, Sheet https://claude.ai/artifact/J7hp7KWpfvjZtykmwSeoce). Albert to review and pick the first video.
 - Then: pull key points from each topic's top proof video (YouTube blocks yt-dlp here with a bot check; use NexLev transcripts after 17 Dec or a Gemini key from Supabase), then the pilot video end to end.
 

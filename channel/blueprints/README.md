@@ -11,6 +11,9 @@ Also in the Claude Doc "Video blueprints": https://claude.ai/artifact/BANREX79E3
 | 4 | Economy news | ~20% | 12-15 min | 4-economy-news.md |
 | 5 | Shorts | 2-3 per long video | 30-60 s | 5-shorts.md |
 
+**Every blueprint is bound by channel/RULES.md** (pace every 2-4 s, hook by 0:10/0:30, dated sourced numbers,
+the mechanism explained, both sides, people named and drawn, nothing copied).
+
 ## A typical week (3 long videos)
 - Monday: markets and investing explained
 - Wednesday: company story or famous investor (alternating)
