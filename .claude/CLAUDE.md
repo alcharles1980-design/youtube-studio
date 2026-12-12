@@ -36,6 +36,7 @@ Skip the stages a small task does not need. Never skip verifier on code.
 Each chat or branch has its own session file, `sessions/active/<branch>.md`. Check the other active sessions before editing shared files.
 
 ## Hard rules
+- **This repo (youtube-studio): Claude merges its own pull requests into main itself, without asking** (Albert, 11 Dec 2026). Work still goes on a branch first; never push straight to main.
 - Research only: **no live orders, ever.** Alpaca use is paper or data only. Claude never changes the cycles bot's settings; Albert applies them himself.
 - A compute run that costs up to $1 may go ahead. Anything above $1: state the cost and wait for approval.
 - Backtest cost: $0.005 a share round trip, at any share price.
