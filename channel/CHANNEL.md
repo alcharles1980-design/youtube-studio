@@ -7,7 +7,9 @@
 | Channel name | TBD |
 | Niche | Markets, companies, finance and investing explained (decided 12 Dec 2026) |
 | Audience | TBD (one person, described in channel/voice.md) |
-| Formats | Shorts 30-60 s (9:16) and long videos 6-12 min (16:9) |
+| Content mix | ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news (Albert, 12 Dec 2026) |
+| Formats | Long videos 12-16 min (16:9), 2-3 a week; Shorts 30-60 s (9:16) cut from them |
+| Structure | channel/STRUCTURE.md (the spine of every video and the beats per content type) |
 | Language | English first; other languages later (they earn well with less competition) |
 | Cadence | TBD (start: 3 Shorts + 1 long video a week, sized to the budget) |
 | Voice | channel/voice.md (draft until three videos exist) |
