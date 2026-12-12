@@ -270,7 +270,7 @@ SPEC = [
  dict(bg='highway', cam=(1.1,1.25,0.2,0), steps=[
    [dict(k='quote', q='GEICO\'s price rises restored margins, at the cost of losing customers; rivals\' price cuts could keep pressure on into 2026.', s='Paraphrase, Greg Abel, 2025 shareholder letter')]]),
  dict(bg='calendar_wall', cam=(1.15,1.3,-0.2,-0.1), steps=[
-   [dict(k='card', kick='NEXT ANNUAL REPORT', big='LATE FEB 2027', x=1000, y=560), dict(k='stamp', t='FIRST FULL YEAR WITHOUT BUFFETT', c='red', x=150, y=200, r=-3)]]),
+   [dict(k='card', kick='NEXT ANNUAL REPORT', big='LATE FEB 2027', x=1000, y=560), dict(k='stamp', t="ABEL'S FIRST FULL YEAR", c='red', x=150, y=200, r=-3)]]),
  dict(bg=P, steps=[
    [dict(k='face', f='calm'), dict(k='kin', t='WHAT MATTERED MORE?'), dict(k='split2', a='THE STOCKS HE PICKED', b='THE MONEY HE PICKED THEM WITH')],
    [dict(k='stamp', t='TELL ME BELOW', c='red', x=700, y=840, r=-2)]]),

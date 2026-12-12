@@ -14,7 +14,7 @@ About 2,440 spoken words, about 12 minutes at Fenrir 0.9 (measured ~215 words a 
 [Question card; Analyst 09 skeptical.] So what is it, and why can't you just copy it?
 
 ## 0:34-0:50 Promise
-[Three chapter cards slide in.] Three parts. What this money is, in plain words. How Buffett collected it, one deal at a time. And what the research says it was really worth. Every number on screen comes from Berkshire's own reports or the published research, with the source in the corner.
+[Three chapter cards slide in.] Three parts. What this money is, in plain words. How Buffett collected it, one deal at a time. And what the research says it was really worth. Every number on screen has its source in the corner.
 
 ## 0:50-3:15 Chapter 1: Money that arrives before the bill
 [Analyst behind a market stall, sign VILLAGE INSURANCE.] Picture a village insurance stall. Every January, a hundred families each pay one coin to insure their roofs for the year.
@@ -37,7 +37,7 @@ About 2,440 spoken words, about 12 minutes at Fenrir 0.9 (measured ~215 words a 
 [Washington, 1951, a locked office door on a winter Saturday. Source: Berkshire 1995 letter.] The story starts years before Berkshire. On a Saturday in January 1951, a 20-year-old student took the train from New York to Washington to find out how one insurance company worked.
 [A janitor opens the door; name card: Lorimer Davidson.] The building was closed. He knocked until a janitor let him in, and found the one executive working that day, Lorimer Davidson. Davidson spent about four hours explaining the business. The company was GEICO. The student was Warren Buffett.
 [Notebook page: CHEAP TO RUN, SELLS DIRECT.] What he learned was simple. GEICO sold car insurance straight to drivers, with no agents to pay, so it could charge less and still make money. And it collected premiums before it paid claims. He never forgot it.
-[Pie: OVER HALF OF HIS SAVINGS. Source: GEICO 1995 proxy statement.] He went home and put more than half of his savings, about 10,000 dollars in total, into GEICO shares. A year later he sold them for a quick profit.
+[Pie: OVER HALF OF HIS SAVINGS. Source: GEICO 1995 proxy statement.] He went home and put more than half of his savings, which came to about 10,000 dollars, into GEICO shares. A year later he sold them for a quick profit.
 [Analyst 11 sad; a train leaving without him.] Decades later he called that sale a lesson: don't sell a stake in a company you can see is wonderful. It would take him 45 years to buy it all back.
 [1960s ink drawing of a New England textile mill; tag: Berkshire Hathaway, textiles.] Fast forward to the 1960s. Berkshire Hathaway was a struggling textile company in New England, and Buffett's partnership had been buying its cheap shares.
 [Two price tags: $11.50 agreed, $11.375 offered; an eighth circled in red. Source: Berkshire 2014 letter.] In 1964 the company's boss, Seabury Stanton, asked what price he would sell at. Buffett said 11 dollars and 50 cents, and Stanton agreed. Then the written offer arrived at 11 dollars and three eighths. An eighth of a dollar less.
@@ -80,7 +80,7 @@ About 2,440 spoken words, about 12 minutes at Fenrir 0.9 (measured ~215 words a 
 
 ## 9:25-10:35 The other side
 [Analyst 09 skeptical. Card: SO ANYONE COULD DO IT?] A fair objection: if it's that simple, why doesn't everyone do it?
-[Chart: National Indemnity underwriting results, loss years marked red. Source: Berkshire 2004 letter.] First, float is only cheap if you price risk well, year after year. Even Berkshire's own insurers had bad years. Many insurers lose money on their policies most years and pay dearly for their float.
+[Chart: National Indemnity underwriting results, loss years marked red. Source: Berkshire 2004 letter.] First, float is only cheap if you price risk well, year after year. Even Berkshire's own insurers had bad years. Plenty of insurers regularly lose money on their policies and pay dearly for their float.
 [A ladder labelled BORROWED MONEY over a pit labelled FORCED SALE.] Second, leverage cuts both ways. An ordinary investor borrowing 70 cents on the dollar can be forced to sell in a crash, at the worst moment. Buffett's float didn't come with a margin call. That's the part you can't copy with a brokerage account.
 [Line chart: Berkshire vs market, Berkshire's line far more jagged. Source: FAJ 2018.] And even with all that, the ride was bumpy. From 1976 to 2017 Berkshire's shares swung about 23.5 percent a year, against about 15.3 percent for the market. Leverage made the good years better and the bad years worse. Plenty of people would have sold at the bottom.
 [Highlighted card: AAA rating 1989-2008. Source: CFA Institute summary.] Third, trust. Berkshire held a top AAA credit rating for about 20 years, from 1989 to 2008, which made even its ordinary borrowing cheap. That reputation took decades to earn.
@@ -94,8 +94,8 @@ About 2,440 spoken words, about 12 minutes at Fenrir 0.9 (measured ~215 words a 
 
 ## 11:15-12:00 Close
 [Card: TWO THINGS TO WATCH. Name card: Greg Abel, CEO since 1 January 2026. Source: Berkshire Q3 2026 release.] Two things to watch now. The float is still growing: about 178.5 billion dollars at the end of September 2026. But underwriting profit fell in the third quarter, and Greg Abel, who has run Berkshire since January, has warned that the insurance businesses face pressure.
-[Quote card. Source: Abel, 2025 shareholder letter, Feb 2026.] In his first letter he wrote that GEICO's price rises had restored its margins, but at the cost of losing customers, and that rivals cutting prices could keep that pressure on into 2026.
-[Calendar: late February 2027.] Berkshire's next annual report, due in late February, will be the first full year without Buffett, and it will show whether the engine still runs.
+[Quote card. Source: Abel, 2025 shareholder letter, Feb 2026.] In his first letter he wrote that GEICO's price rises had restored its margins, but at the cost of losing customers, and warned that rivals cutting their prices could keep the pressure on through 2026.
+[Calendar: late February 2027.] Berkshire's next annual report, due in late February, will cover Abel's first full year in charge, and it will show whether the engine still runs without Buffett.
 [Comment prompt card.] Which do you think mattered more: the stocks he picked, or the money he picked them with? Tell me below.
 [End card: label logo, next video tile: What Happens to Berkshire Hathaway Now Buffett Is Gone?] Educational only. Not investment advice.
 

@@ -1,5 +1,6 @@
 import re,json,sys,numpy as np,soundfile as sf
 sys.path.insert(0,'/home/claude/youtube-studio/.claude/skills/capital-unwrapped-brand/scripts'); import voice
+from say import normalize
 from kokoro_onnx import Kokoro
 s=open('/home/claude/youtube-studio/content/2026-12-pilot-buffett/script-draft2.md').read()
 s=s.split('\n## Sources')[0]
@@ -16,7 +17,7 @@ for pi,p in enumerate(paras):
     prevsec=p['sec']
     sents=[x for x in re.split(r'(?<=[.?!:])\s+(?=[A-Z0-9"])',p['text']) if x.strip()]
     for si,x in enumerate(sents):
-        a,sr=k.create(x.replace('"',''),voice='am_fenrir',speed=0.9,lang='en-us')
+        a,sr=k.create(normalize(x),voice='am_fenrir',speed=0.9,lang='en-us')
         a=a.astype(np.float32); pad=np.zeros(int(sr*0.18),dtype=np.float32)
         d=(len(a)+len(pad))/sr
         rows.append({'p':pi,'s':si,'sec':p['sec'],'vis':p['vis'],'text':x,'t0':round(t,3),'dur':round(d,3)})
