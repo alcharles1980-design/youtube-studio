@@ -11,4 +11,4 @@ models, 0.5 on Flash/Turbo. Free 10k credits (no commercial use), Starter $6 / 3
 A 15-20 minute script at ~150 words a minute is ~2,250-3,000 words, about 14k-18k characters.
 ElevenLabs side of the test needs Albert's account (free plan is enough for a test).
 
-**Pick (Albert, 12 Dec 2026): Kokoro am_fenrir** (US male). Speed samples 0.9 and 0.95 made for the final pace.
+**Pick (Albert, 12 Dec 2026): Kokoro am_fenrir** (US male). Speed 0.9 chosen from the 0.9 and 0.95 samples.
