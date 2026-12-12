@@ -18,3 +18,4 @@
 | 2026-12-12 | youtube-studio | Character: The Analyst version D (curly hair, round glasses, red sweater, no tie) | Picked from six versions on the design options canvas | Albert |
 | 2026-12-12 | youtube-studio | Character LOCKED: The Analyst D1 with 15 numbered faces (channel/character/) | Albert approved D1 and the 15-face sheet | Albert |
 | 2026-12-12 | youtube-studio | Brand picks: thumbnail layout 6 (highlighter bar), logo 3 (label block), icon B (ink CU), banner C (red band, tagline "How money really works") | Picked from the design options canvas; supersedes the stacked-caps logo and red CU icon | Albert |
+| 2026-12-12 | youtube-studio | Voice: Kokoro am_fenrir (free) | Picked from eight Kokoro voices; ElevenLabs costs ~$3-4 a long video ($99 Pro at 2-3 a week) | Albert |
