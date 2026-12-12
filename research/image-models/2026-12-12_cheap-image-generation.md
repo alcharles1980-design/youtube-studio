@@ -3,6 +3,7 @@
 ## Result
 - **Winner: FLUX.2 [klein] 4B on Cloudflare Workers AI, with 1-2 of our own images as style references.**
   Same newsprint look as Kie.ai nano-banana (see `compare.jpg`, `coins.jpg`), about 5-8 s an image.
+- Albert is on **Workers Paid** (12 Dec 2026): no daily cap; a full video (~120-150 backgrounds) costs about $0.20-0.30.
 - Cost: about 160 neurons per 1344x768 image (6 tiles x 26.05 + refs) -> **~55-60 images a day free**
   (10,000 free neurons a day, resets 00:00 UTC). Above that, Workers Paid: about $0.0017 an image.
 - Licence: klein 4B weights are **Apache 2.0** (commercial use OK). klein 9B looked best but its weights are
