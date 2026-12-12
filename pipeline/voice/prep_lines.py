@@ -1,0 +1,25 @@
+"""Script -> lines.json for Chatterbox: split sentences, narrator normalisation (say.py), Chatterbox respellings, numbers to words.
+usage: python prep_lines.py script.md lines.json"""
+import re, json, sys
+sys.path.insert(0, '/home/claude/youtube-studio/.claude/skills/capital-unwrapped-brand/scripts')
+from say import normalize
+from num2words import num2words
+CB = {"GEICO's": "Guy-co's", "GEICO": "Guy-co"}   # Chatterbox says "GE-ico"
+def say(t):
+    t = normalize(t)
+    for k, v in CB.items(): t = re.sub(r"\b" + re.escape(k) + r"(?!\w)", v, t)
+    t = t.replace("Geicos", "Guy-co's")
+    t = re.sub(r'(\d+)(st|nd|rd|th)\b', lambda m: num2words(int(m.group(1)), to='ordinal'), t)
+    t = re.sub(r'\d[\d,]*\.\d+', lambda m: num2words(float(m.group(0).replace(',', ''))).replace(' and ', ' '), t)
+    t = re.sub(r'\d[\d,]*', lambda m: num2words(int(m.group(0).replace(',', ''))).replace(' and ', ' '), t)
+    return t
+s = open(sys.argv[1]).read().split('\n## Changes')[0].split('\n## Sources')[0]
+rows = []; sec = None; p = -1
+for line in s.splitlines():
+    if line.startswith('## '): sec = line[3:]; continue
+    m = re.match(r'\[([^\]]*)\]\s*(.*)', line)
+    if m and sec:
+        p += 1
+        for si, x in enumerate([x for x in re.split(r'(?<=[.?!:])\s+(?=[A-Z0-9"])', m.group(2)) if x.strip()]):
+            rows.append({'p': p, 's': si, 'sec': sec, 'vis': m.group(1), 'text': x, 'say': say(x)})
+json.dump(rows, open(sys.argv[2], 'w'), indent=0); print(len(rows), 'sentences')
