@@ -40,8 +40,8 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R8 No sponsor before chapter 1; no abrupt ending
 - [ ] R9 Facts from primary sources only; nothing reused from other videos
 
-## First 20 seconds
-- [ ] Opens on a big number, a surprise or a short story
+## First 30 seconds (RULES R2)
+- [ ] Opens on a big number made concrete by 0:10, a surprise or a short story; twist and question by 0:30
 - [ ] Says why it matters to the viewer's own money
 - [ ] Says what the video will answer ("three reasons")
 - [ ] One line of credibility: who is talking or where the numbers come from
