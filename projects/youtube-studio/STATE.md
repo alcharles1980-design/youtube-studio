@@ -2,7 +2,7 @@
 
 ## What is true now
 - Repo created from agent-team-template v5.2 (2026-12-11). Setup branch `agent-team-setup`.
-- **Niche: not chosen** (Albert, 2026-12-11: "decide later"; build a niche-neutral pipeline first). Research so far: `research/2026-12-11_niche-research.md`.
+- **Niche: markets, companies, finance and investing explained** (Albert, 12 Dec 2026). Evidence: `research/2026-12-12_niche-crosscheck.md`.
 - No channel exists yet; nothing has been uploaded.
 - Proven in chat on 9-11 Dec 2026 (outputs not in git; scripts saved in `pipeline/render/`):
   - 10-second interest-rate Short and a 29-second structured-products explainer, drawn with Python + FFmpeg, free Kokoro voice. Cost $0.
@@ -11,7 +11,6 @@
 - Keys: Kie.ai and Gemini keys exist only in the chat workspace (`~/.config/...`); they were pasted in chat and should be rotated and moved to Supabase `app_config`.
 
 ## Open questions for Albert
-- Niche (finance explainers, trading strategy tests, engineering explainers, or other).
 - Channel name and Google account to own it.
 - ElevenLabs voice yes/no (about $6-22 a month) or the free Kokoro voice.
 - Start the YouTube API audit now (needed for public uploads via the API).

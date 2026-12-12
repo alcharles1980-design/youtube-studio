@@ -1,12 +1,11 @@
 # Channel bible (read before making any video)
 
-**Status: niche not chosen yet** (Albert, 2026-12-11: build a niche-neutral pipeline first). Everything below that says
-"TBD" is filled in when the niche is decided; the decision goes in memory/DECISIONS.md.
+**Niche chosen (Albert, 12 Dec 2026): markets, companies, finance and investing explained.** Evidence: research/2026-12-12_niche-crosscheck.md.
 
 | Item | Value |
 |---|---|
 | Channel name | TBD |
-| Niche | TBD (shortlist and evidence: research/2026-12-11_niche-research.md) |
+| Niche | Markets, companies, finance and investing explained (decided 12 Dec 2026) |
 | Audience | TBD (one person, described in channel/voice.md) |
 | Formats | Shorts 30-60 s (9:16) and long videos 6-12 min (16:9) |
 | Language | English first; other languages later (they earn well with less competition) |
