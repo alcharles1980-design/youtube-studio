@@ -10,6 +10,11 @@
   - youtube-agent-skill installed in the repo (11 skills); its hook scorer and title linter ran correctly. Pilot folder: `content/2026-12-11-interest-rates-short/`.
 - Keys: Kie.ai and Gemini keys exist only in the chat workspace (`~/.config/...`); they were pasted in chat and should be rotated and moved to Supabase `app_config`.
 
+## Key docs
+- Niche study, top 100 channels, thumbnails, niche cross-check, content structure: https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU
+- Video blueprints per category: https://claude.ai/artifact/BANREX79E34ZSUUeqami4U (repo copy: channel/blueprints/)
+- Content mix: ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news
+
 ## Open questions for Albert
 - Channel name and Google account to own it.
 - ElevenLabs voice yes/no (about $6-22 a month) or the free Kokoro voice.

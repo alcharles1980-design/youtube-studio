@@ -22,7 +22,7 @@ White page, a black three-word phrase in a serif font, a stick figure reacting, 
 ("2008" next to "2026", "WE ARE HERE").
 
 ## Hook options (first 20 s; example wording, every fact checked before use)
-- The number and the date: "On Wednesday, US mortgage rates hit 8% for the first time since 2000."
+- The number and the date: "On Wednesday, [rate] hit [level], the highest since [year]."
 - Then vs now: "Six weeks ago these were the hottest stocks in the market. Now nobody wants them."
 - The question: "Everything says the market should have crashed. So why hasn't it?"
 

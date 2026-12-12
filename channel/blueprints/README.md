@@ -1,7 +1,7 @@
 # Video blueprints, one per category (12 Dec 2026)
 
 Every video follows the common spine in `channel/STRUCTURE.md` and the blueprint for its category below.
-Also in the Claude Doc "Video blueprints" (link in projects/youtube-studio/STATE.md).
+Also in the Claude Doc "Video blueprints": https://claude.ai/artifact/BANREX79E34ZSUUeqami4U
 
 | # | Category | Share of long videos | Length | File |
 |---|---|---|---|---|
