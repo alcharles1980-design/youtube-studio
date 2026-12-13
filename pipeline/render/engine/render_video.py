@@ -1,0 +1,49 @@
+"""Render a whole video from its folder: hook + body pictures, narration, final files.
+usage: python render_video.py VIDEO_DIR WORK_DIR [--stills]
+  --stills  only build the pages and save check stills (two per scene) to WORK_DIR/stills: always look at these first.
+Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{sentences.json,hook_durs.json};
+narration WORK_DIR/voice/{hook.wav,body.wav} (downloaded from VIDEO_DIR/media.json storage when missing).
+Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
+Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
+import json, sys, subprocess, pathlib, re
+HERE = pathlib.Path(__file__).resolve().parent
+video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); work.mkdir(parents=True, exist_ok=True)
+py = sys.executable
+def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run(list(map(str, a)), check=True)
+def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
+
+run(py, video / 'visuals/hook_page.py', video, work)
+run(py, HERE / 'build.py', video, work)
+if '--stills' in sys.argv:
+    hook_d = sum(json.load(open(video / 'voice/hook_durs.json'))['durs'])
+    paras = json.loads(re.search(r', PARAS=(\[.*?\]), FACE=', (work / 'page.html').read_text(), re.S).group(1))
+    run(py, HERE / 'shoot.py', work / 'hook.html', work / 'stills/hook', '--stills', *[round(x, 2) for x in (2, hook_d * .3, hook_d * .6, hook_d - .5)])
+    ts = [round(p['t0'] + (p['t1'] - p['t0']) * f, 2) for p in paras for f in (.35, .9)]
+    run(py, HERE / 'shoot.py', work / 'page.html', work / 'stills/body', '--stills', *ts)
+    print('stills in', work / 'stills'); sys.exit()
+
+vo = work / 'voice'; vo.mkdir(exist_ok=True)
+media = json.load(open(video / 'media.json'))
+for name in ('hook.wav', 'body.wav'):
+    if not (vo / name).exists():
+        from huggingface_hub import hf_hub_download
+        p = hf_hub_download(media['repo_id'], media['folder'] + 'voice/' + name, repo_type='dataset', local_dir=work / 'hf')
+        (vo / name).write_bytes(pathlib.Path(p).read_bytes())
+
+run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4')
+procs = [subprocess.Popen([py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
+assert all(p.wait() == 0 for p in procs), 'body render failed'
+(work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
+run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy', work / 'all_v.mp4')
+hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
+run('ffmpeg', '-loglevel', 'error', '-y', '-i', vo / 'hook.wav', '-i', vo / 'body.wav', '-filter_complex',
+    f'[0:a]aresample=48000,apad,atrim=0:{hd}[h];[1:a]aresample=48000,apad[b];[h][b]concat=n=2:v=0:a=1,atrim=0:{total}[a]', '-map', '[a]', work / 'all_a.wav')
+run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'all_v.mp4', '-i', work / 'all_a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+    '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'master-1080p.mp4')
+kbps = int(380 * 8 * 1024 / total) - 200          # keep the upload copy under ~380 MB (chat limit 400 MB)
+run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf', 'hqdn3d=2:2:4:4', '-c:v', 'libx264', '-preset', 'fast',
+    '-b:v', f'{min(kbps, 6000)}k', '-maxrate', f'{min(kbps, 6000) * 3 // 2}k', '-bufsize', f'{min(kbps, 6000) * 3}k', '-pix_fmt', 'yuv420p',
+    '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', work / 'upload-1080p.mp4')
+run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264',
+    '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', work / 'phone-720p.mp4')
+print('done:', work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4')
