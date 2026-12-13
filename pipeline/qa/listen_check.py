@@ -1,9 +1,10 @@
 """Listen-back check: transcribe the voice-over with Whisper and flag sentences that don't come back as written.
 Catches mispronounced names, wrong years, swallowed words. Free (faster-whisper, CPU).
 usage: python listen_check.py audio.wav sentences.json [out.md]
-sentences.json = [{"text":..., "t0":..., "dur":...}, ...] (from voice_all.py)."""
+sentences.json = [{"text":..., "t0":..., "dur":...}, ...] (from pipeline/voice/assemble.py: hook_sentences.json or body_sentences.json)."""
 import json, re, sys, difflib
-sys.path.insert(0, '/home/claude/youtube-studio/.claude/skills/capital-unwrapped-brand/scripts')
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.claude', 'skills', 'capital-unwrapped-brand', 'scripts'))
 from say import normalize
 from faster_whisper import WhisperModel
 

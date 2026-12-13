@@ -1,6 +1,6 @@
 # Brief: <working title>
 
-- **Format:** Short (9:16, 30-60 s) | Long (16:9, 6-12 min)
+- **Format:** Short (9:16, 30-60 s) | Long (16:9, 12-16 min unless the blueprint says otherwise)
 - **The one question it answers:**
 - **Viewer:** (from channel/voice.md)
 - **Why now / evidence it works:** (outlier videos from /yt-viral or NexLev, with links and their multiple of the channel average)

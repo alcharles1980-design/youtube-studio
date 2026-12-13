@@ -20,8 +20,8 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `voice/lines.json` | the script split into sentences, with the exact spoken form (`say`) | rebuilt from script.md |
 | `voice/sentences.json`, `voice/hook_durs.json` | timing of every sentence in the finished narration | rebuilt by the voice step |
 | `visuals/spec.py` | the picture plan for everything after the hook: one entry per script paragraph, one step per sentence (background, camera, cards, stamps, charts, Analyst face) | pictures or on-screen text change |
-| `visuals/hook_page.py` | the hook's 9 hand-made scenes (first ~36 s) | the hook changes |
-| `visuals/backgrounds/*.jpg` | the 48 drawn backgrounds; prompts in `visuals/background_prompts.py` | a picture is wrong |
+| `visuals/hook_page.py` | the hook's hand-made scenes, one per hook paragraph (the opening ~30 s) | the hook changes |
+| `visuals/backgrounds/*.jpg` | the drawn backgrounds (the pilot needed about 48); prompts in `visuals/background_prompts.py` | a picture is wrong |
 | `thumbnail/make_thumbnail.py` | rebuilds `thumbnail/thumbnail.png` | thumbnail words change |
 | `metadata.json`, `UPLOAD.md` | title, description, chapters, tags, upload settings | packaging changes; chapters after any re-time |
 | `audits/` | AI-sound audit, voice/script audit, listen-back reports | record of checks |
@@ -37,7 +37,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<this folder>/script.md`
 3. Re-voice (next section), then re-render.
 
-**The voice** (Chatterbox "voice D", ~$0.20 on a rented T4; details `pipeline/voice/README.md`)
+**The voice** (Chatterbox "voice D", about $0.80 for four takes a line on a rented T4 (R13); details `pipeline/voice/README.md`)
 1. `python pipeline/voice/prep_lines.py content/<this folder>/script.md content/<this folder>/voice/lines.json`
 2. Upload `lines.json` to the HF dataset `Greattests/cu-tts-test` under a new prefix and run `pipeline/voice/job_full.py`
    as an HF Job (env `VOICE_PREFIX=<prefix>`); download `<prefix>/wav.tar` and unpack.
@@ -46,7 +46,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 4. `python pipeline/qa/listen_check.py <work>/body.wav <body rows json>` (sentences that don't come back as written).
 
 **A picture**
-- Wrong background: regenerate it with `python pipeline/cf_image.py klein4 out.png "<style + scene>" --ref visuals/backgrounds/omaha_street.jpg`
+- Wrong background: regenerate it with `python pipeline/cf_image.py klein4 out.png "<style + scene>" --ref channel/brand/style-refs/<one of the style references>.jpg`
   (prompt style in `visuals/background_prompts.py`; no lettering anywhere, full-bleed frame), save over `visuals/backgrounds/<name>.jpg`.
 - Card, stamp, chart or face: edit that paragraph's entry in `visuals/spec.py` (x/y are pixels on a 1920x1080 frame; keep cards
   clear of the headline strip at y 110-230 and the name card at bottom-left).
@@ -60,3 +60,14 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 
 ## Decisions for this video
 - (date, who, what)
+
+## Hook length: one number in three places
+Choose N = the number of hook paragraphs (the pilot used 9). Set `HOOK_PARAGRAPHS = N` in `visuals/spec.py`, pass the
+same N as the 4th argument to `pipeline/voice/assemble.py`, and give `visuals/hook_page.py` one scene per hook paragraph.
+If these disagree, hook lines play over body pictures.
+
+## Files to copy from the pilot (content/2026-12-12-buffett-real-engine/)
+`visuals/spec.py`, `visuals/hook_page.py`, `visuals/background_prompts.py`, `thumbnail/make_thumbnail.py`, `UPLOAD.md`
+and `metadata.json` as layouts only: replace every Buffett word, number, source and picture. The render engine's
+pilot-only scene kinds are listed in `pipeline/render/engine/README.md`: do not use them on another topic until they
+take their text from the spec.

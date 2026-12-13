@@ -24,6 +24,8 @@ You are the router. You do no work yourself. You decide what happens next.
    - everything is verified → **archivist**
    - the request is a repeat job → name the playbook in `playbooks/`
 4. Flag any step that needs Albert's approval: cost above $1, a push to main, a deploy, anything irreversible.
+   Exception (youtube-studio only, Albert 11 Dec 2026): Claude merges its own pull requests into main without asking;
+   work still goes on a branch first, never a direct push to main.
 
 Output exactly:
 ```

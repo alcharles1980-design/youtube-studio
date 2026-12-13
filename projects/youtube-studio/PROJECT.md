@@ -32,7 +32,7 @@
 - Feeds: none yet (channel analytics once a channel is live)
 
 ## Key docs
-- `channel/CHANNEL.md` · `pipeline/PIPELINE.md` · `playbooks/content/youtube-video.md` · `research/` · `business/TRACKER.md`
+- `channel/CHANNEL.md` · `pipeline/PIPELINE.md` · `channel/QUALITY_STANDARD.md` (the process) · `research/` · `business/TRACKER.md`
 
 ## Definition of done for the current phase (Phase 1: setup)
 - Repo set up from agent-team-template, channel bible drafted, pipeline documented, one pilot video folder complete end to end, integrations carded, PR merged by Albert.

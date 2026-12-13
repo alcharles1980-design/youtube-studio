@@ -39,7 +39,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R7 House visual language: newsprint charts, highlighted document crops, Analyst analogies, chapter cards
 - [ ] R8 No sponsor before chapter 1; no abrupt ending
 - [ ] R9 Facts from primary sources only; nothing reused from other videos
-- [ ] R10 Narration sounds like one person talking: ai_tells.py R10 FRAGMENTS and FILLER empty; script read aloud as one passage
+- [ ] R10 Narration sounds like one person talking: ai_tells.py R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG empty; every other flag read aloud; script read aloud as one passage
 - [ ] R13 Punchy but flowing: livelier takes picked together (pick_takes.py), gaps by meaning, speed-up at most 4%, key-word punches, sparse effects, no wrong numbers in the listen-back; the opening is tested on its own first
 - [ ] R12 After every script change: every caption, card, chart label and source checked against its sentence; check stills of every scene reviewed against SCRIPT_FLAWS.md section E and by a fresh agent (pipeline/qa/visual_review_prompt.md); every named person drawn and labelled correctly; REAL findings fixed and re-shot
 - [ ] Story outline (outline.md) reviewed before the script; script cold-review scorecard 85+ with fact integrity PASS; fact_diff.py after every rewrite shows only intended changes
@@ -58,12 +58,12 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Covers the strongest objection (what a sharp viewer would say we left out)
 - [ ] One or two light jokes
 - [ ] No "wait for the end" teasing
-- [ ] 10-20 minutes for long videos, nothing padded
+- [ ] Long videos 12-16 minutes (or the blueprint's range), nothing padded
 
 ## Look and sound
 - [ ] Simple, clean 2D animation and charts in our house style
 - [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
-- [ ] No music until Albert picks a licensed track (QUALITY_STANDARD 1.7); then quiet under the voice
+- [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice
 - [ ] AI disclosure box ticked if realistic AI footage is used
 
 ## Ending and after upload

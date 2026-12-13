@@ -1,8 +1,8 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.8.0
-last_verified: 2026-12-12
+version: 1.9.0
+last_verified: 2026-12-13
 ---
 
 # Capital Unwrapped brand (locked 12 Dec 2026) and how to reuse the pattern
@@ -14,7 +14,7 @@ canonical copies; `channel/brand/brand.py` and `channel/character/analyst.py` in
 
 ## 0. The minimum quality standard (Albert, 13 Dec 2026): read before ANY content work
 Everything learned on the pilot is the minimum standard for every video and every piece of content: Shorts,
-thumbnails, titles, descriptions, posts. Read **`channel/QUALITY_STANDARD.md`** in the repo first. It gives the 10
+thumbnails, titles, descriptions, posts. Read **`channel/QUALITY_STANDARD.md`** in the repo first. It gives the 11
 non-negotiables and the gates in order: research, **story outline** (content/_template/outline.md), script, own pass,
 **script cold review** (scorecard 85+ with facts PASS; `pipeline/qa/fact_diff.py` after every rewrite), lines, pictures,
 **pictures cold review**, R13 voice (four takes picked together), **opening test for Albert**, full render, package,
@@ -60,19 +60,26 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   with Kokoro directly): years "nineteen eighty-six" / "two thousand eight" / "twenty twenty-five" (Albert, 12 Dec
   2026), decades "nineteen sixties", 0.79 "point seven nine", and the pronunciation list PRON (AAA, AQR, Ajit, GEICO's,
   Byrne...). Add any new name to PRON, never respell it in a script.
-- **Before every voicing: review the script (rules R10, R11).** Run `python pipeline/qa/ai_tells.py script.md` (R10
-  FRAGMENTS and FILLER must be empty), then read the whole script aloud as one passage and check it against
-  `channel/SCRIPT_FLAWS.md` (known flaws, each with a real wrong/right example). Then have a fresh-context reviewer
-  agent that has never seen the script review it, using `pipeline/qa/cold_review_prompt.md`. Fix every REAL finding,
-  save the review in `content/<video>/audits/`, and add any new kind of flaw to SCRIPT_FLAWS.md straight away.
-  After edits, rebuild voice/lines.json and check the on-screen words (spec.py, hook_page.py) still match.
+- **Before every voicing: review the script (rules R10, R11).** Follow `channel/SCRIPT_FLAWS.md`, "How to review a
+  script", steps 1-7: outline reviewed first; `python pipeline/qa/ai_tells.py script.md` (R10 FRAGMENTS, FILLER,
+  CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG must be empty); every number, date, name and quote beside a
+  Sources line that names the document, date and figure or words; `pipeline/qa/fact_diff.py` after every rewrite;
+  a fresh-agent scorecard review (`pipeline/qa/cold_review_prompt.md`) to 85+ with facts PASS, at most 3 rounds.
+  A rewrite that fixes one finding can bring back an old flaw (N16): re-read SCRIPT_FLAWS' Wrong examples, and add the
+  wrong wording of every new flaw to `pipeline/qa/known_wrong.tsv`. Reviewers can be wrong: re-check the source before
+  changing a fact. After edits, rebuild voice/lines.json and check the on-screen words (spec.py, hook_page.py).
 - **Voice it punchy but flowing (rule R13, from 13 Dec 2026).** Chatterbox at exaggeration 0.65, cfg 0.35, four takes
   of every line; `pipeline/voice/pick_takes.py` picks the takes together (Whisper accuracy incl. numbers, small pitch
   jumps between lines, statements ending falling); hook gaps by meaning (`voice/hook_gaps.json`: ~0.18 s when the
   next line continues, 0.30-0.45 s at a turn); speed-up 4% at most. Then `listen_check.py` (no NUMBER? lines). The
   hook gets key-word punches (`voice/hook_punch.json`, read by hook_page.py) and sparse code-made effects
-  (`pipeline/audio/sfx.py`). Make a 45-second test of the opening for Albert before the full render. Steps:
-  `pipeline/voice/README.md`.
+  (`pipeline/audio/sfx.py`). Make a 45-second test of the opening for Albert before the full render. Launch the
+  voice with `pipeline/voice/launch_job.py PREFIX voice/lines.json` (dry run prints the cost; `--go` runs it; once
+  plain and once with `--seeds 2000,3000,4000`). Steps: `pipeline/voice/README.md`.
+- **New topic, cold start:** copy `content/_template/` (its README lists what to copy from the pilot and the one hook
+  number N to set in three places). Before video 2, check `projects/youtube-studio/ROADMAP.md` "Before video 2":
+  the render engine's pilot-only scene kinds would put Buffett text on screen, and Shorts are blocked until a 9:16
+  tool exists. Tell Albert about any gap rather than improvising around it.
 - **After every script change, before every render: check the pictures (rule R12).** Make sure every caption, card,
   chart label and source line still matches its sentence. Render check stills of every scene with estimated timings
   (steps in `channel/SCRIPT_FLAWS.md`, "How to review the pictures"). Look at them against section E, then have a

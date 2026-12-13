@@ -57,6 +57,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Cold visual review caught the wrong man labelled as Buffett and pie labels contradicting the narration; AI backgrounds come with drawn borders _(qa-visuals, unknown)_
 - 2026-12-13 · Best take per line sounds pasted (pitch jumps); one fixed tiny gap runs lines together; atempo 1.07 rushes; one take said $76 billion and the number-blind listen check missed it _(punchy-hook, unknown)_
 - 2026-12-13 · Scorecard caught 8 real slips our earlier passes missed; a reviewer can also be wrong (the $10,000 'fail' was the old note's error): always re-check the source _(writing-upgrades, unknown)_
+- 2026-12-13 · My own rewrite reintroduced 4 listed flaws; cold-start test found a crashing voice job and Buffett text in the shared engine _(script-v5-and-docs, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -73,3 +74,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
 - 2026-12-13 · Albert: everything learned must be the minimum standard for every video and any content, readable by any new chat or AI _(quality-standard, unknown)_
 - 2026-12-13 · Outside skill packs can carry risky extras (a login agent running Claude unattended with mail access; git hooks that amend commits; skills that apply themselves to all writing). Read for ideas, write our own code, install nothing without a security read.
+- A fix can undo an older fix (pilot draft 4 brought back N7, N9, N10, F7): after any rewrite, run ai_tells KNOWN-WRONG and re-read SCRIPT_FLAWS' Wrong examples.
+- A cold reviewer can be wrong on a fact (the $10,000 "fail"): re-check the source before changing the script, and say which was wrong.
+- Test docs by cold start: a fresh agent planning a NEW topic from the repo found a crashing voice job and Buffett text baked into the shared render engine that passing checks never showed.
+

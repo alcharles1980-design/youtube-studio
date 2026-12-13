@@ -1,4 +1,4 @@
-# Story outline: <title>   (gate 2a: write and review this BEFORE any script sentence)
+# Story outline: <title>   (gate 1b: write and review this BEFORE any script sentence)
 
 A one-page plan of what the viewer learns, in what order, and why they keep watching. Built 13 Dec 2026 from what
 went wrong on the pilot (most fixes were structural) and ideas from a read-only review of six writing-skill repos.

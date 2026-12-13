@@ -16,7 +16,7 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Channel's own perspective present ("our arithmetic", "our view") - YouTube inauthentic-content policy
 - [ ] R10 natural speech: ai_tells.py "R10 FRAGMENTS" list empty; numbers read naturally in voice/lines.json
 - [ ] Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/: scorecard 85+ and fact integrity PASS; all REAL findings fixed; max 3 rounds (rule R11)
-- [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<old>:script.md script.md` shows only intended changes (N11)
+- [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/<folder>/script.md content/<folder>/script.md` (paths from the repo root) shows only intended changes (N11)
 - [ ] On-screen words still match the script after edits (spec.py, hook_page.py); no overlay step lost
 - [ ] No advice; ends "Educational only. Not investment advice."
 
