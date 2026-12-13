@@ -13,6 +13,8 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Plan it: the visual beat list has at least 15 beats a minute (about 200-250 for a 14-minute video, more in
   montages). Write the beat list beside the script before anything is made.
 - Condition: if the beat list is under 15 a minute, the video is not ready for production.
+- The opening runs faster (13 Dec 2026): at least 25 changes a minute in the first 45 seconds, counting cuts,
+  key-word punches and slammed phrases (R13).
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a
@@ -102,3 +104,11 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Check stills of every scene are rendered (estimated timings are fine before the re-voice) and reviewed against
   SCRIPT_FLAWS.md section E. Then a fresh-context reviewer agent reviews them with `pipeline/qa/visual_review_prompt.md`.
   Every REAL finding is fixed and re-shot before the full render.
+
+## R13 Punchy, but it must flow (Albert, 13 Dec 2026)
+- Energy comes from a livelier read (several takes per line), key words landing with a visual punch, and a few
+  sound effects (pipeline/audio/sfx.py, made in code), never from rushing: speed-up at most ~4%.
+- The read must sound like one performance: takes are picked together (pipeline/voice/pick_takes.py), statements end
+  falling, and the gaps follow the meaning (short when the next line continues the thought, longer at a turn).
+- Effects stay sparse and under the voice: a hit on the biggest numbers, a whoosh only where the story turns,
+  nothing over sad or serious lines. Slammed key words appear as the phrase starts and leave before the scene cuts.

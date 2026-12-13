@@ -30,7 +30,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Every box in the structure checklist at the end of channel/STRUCTURE.md
 
 ## Rules (channel/RULES.md, from the top videos, 12 Dec 2026)
-- [ ] R1 Visual beat list written: at least 15 beats a minute; no static shot over 8 s
+- [ ] R1 Visual beat list written: at least 15 beats a minute (25+ in the opening 45 s); no static shot over 8 s
 - [ ] R2 Big number made concrete by 0:10, twist and the question by 0:30; nothing promotional before the hook ends
 - [ ] R3 Every figure dated, with unit and source on screen; second-pass number check done before render
 - [ ] R4 Core mechanism explained step by step; top 1-2 videos watched; at least two of their gaps fixed
@@ -40,6 +40,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R8 No sponsor before chapter 1; no abrupt ending
 - [ ] R9 Facts from primary sources only; nothing reused from other videos
 - [ ] R10 Narration sounds like one person talking: ai_tells.py R10 FRAGMENTS and FILLER empty; script read aloud as one passage
+- [ ] R13 Punchy but flowing: livelier takes picked together (pick_takes.py), gaps by meaning, speed-up at most 4%, key-word punches, sparse effects, no wrong numbers in the listen-back; the opening is tested on its own first
 - [ ] R12 After every script change: every caption, card, chart label and source checked against its sentence; check stills of every scene reviewed against SCRIPT_FLAWS.md section E and by a fresh agent (pipeline/qa/visual_review_prompt.md); every named person drawn and labelled correctly; REAL findings fixed and re-shot
 - [ ] R11 Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/; every REAL finding fixed; new flaws added to the list
 
@@ -60,7 +61,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 
 ## Look and sound
 - [ ] Simple, clean 2D animation and charts in our house style
-- [ ] Calm, natural voice
+- [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
 - [ ] Music quiet under the voice, licensed
 - [ ] AI disclosure box ticked if realistic AI footage is used
 

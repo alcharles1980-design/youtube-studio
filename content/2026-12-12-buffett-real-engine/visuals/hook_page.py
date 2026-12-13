@@ -10,6 +10,8 @@ prep_backgrounds(VIDEO, WORK)
 from analyst import analyst, LOCKED
 F={k:analyst(k,s=420,**LOCKED) for k in ['money','skeptical','shocked']}
 D=json.load(open(VIDEO/'voice/hook_durs.json'))['durs']
+_pp=VIDEO/'voice/hook_punch.json'
+PUNCH=json.load(open(_pp)) if _pp.exists() else []   # [{t, txt?, hit?}]: key-word slams and zoom punches (punchy hook, 13 Dec 2026)
 html=r'''<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F7F5F0;font-family:Inter}
@@ -21,7 +23,7 @@ html=r'''<!doctype html><html><head><meta charset="utf-8">
 </style></head><body><div id="s"></div><div id="grain"></div>
 <script>
 const INK='#121212',RED='#C8322A',YEL='#FFD23F',PAPER='#F7F5F0';
-const FACE=FACES, D=DURS;
+const FACE=FACES, D=DURS, PUNCH=PUNCHES;
 const E=p=>p<=0?0:p>=1?1:1-Math.pow(1-p,3), C=p=>Math.min(1,Math.max(0,p)), B=p=>{p=C(p);const c=1.9;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)}, L=(a,b,p)=>a+(b-a)*p;
 function bg(img,p,z0,z1,fx,fy,dim){const z=L(z0,z1,p);return `<div style="position:absolute;inset:0;overflow:hidden"><img src="${img}" style="position:absolute;width:2112px;left:-96px;top:-63px;transform:translate(${fx*(z-1)*-900}px,${fy*(z-1)*-900}px) scale(${z});transform-origin:50% 50%">${dim?`<div style="position:absolute;inset:0;background:rgba(247,245,240,${dim})"></div>`:''}</div>`}
 function rain(t,p,n,x0,w,y1){let s='';for(let i=0;i<n;i++){const st=(i*0.071)%1*0.6;const q=C((p-st)*2.4);if(q<=0)continue;const y=L(-90,y1+((i*61)%160),q*q);const x=x0+((i*137)%w);s+=`<g transform="translate(${x} ${y}) rotate(${(t*200+i*40)%360})"><ellipse rx="30" ry="${9+9*Math.abs(Math.sin(t*7+i))}" fill="${YEL}" stroke="${INK}" stroke-width="5"/></g>`}return `<svg style="position:absolute;inset:0" width="1920" height="1080">${s}</svg>`}
@@ -29,7 +31,7 @@ function gear(cx,cy,r,teeth,ang,fill){let d='';for(let i=0;i<teeth*2;i++){const 
 const big=v=>v>=1e9?'$'+(v/1e9).toFixed(0)+' BILLION':v>=1e6?'$'+(v/1e6).toFixed(0)+' MILLION':'$'+Math.round(v).toLocaleString();
 const S=[
  // 1: $176 BILLION
- (p,t)=>{const v=176e9*Math.pow(C(p*1.5),3);const sl=B((p-0.6)*3);return bg('bg/coins_klein4.jpg',p,1.18,1.08,-0.3,0.25)+rain(t,p,22,1150,650,700)+`<div class="card" style="left:110px;top:${L(-320,150,E(p*3))}px;transform:rotate(-2deg) scale(${p>0.66?L(1.25,1,E((p-.66)*5)):1})"><div class="k">END OF 2025</div><div class="a" style="font-size:170px;margin-top:6px;color:${p>0.66?RED:INK}">${p>0.66?'$176 BILLION':big(v)}</div></div><div class="src">Source: Berkshire Hathaway 2025 Annual Report</div>`},
+ (p,t)=>{const v=176e9*Math.pow(C(p*2.6),3);const sl=B((p-0.6)*3);return bg('bg/coins_klein4.jpg',p,1.18,1.08,-0.3,0.25)+rain(t,p,22,1150,650,700)+`<div class="card" style="left:110px;top:${L(-320,150,E(p*3))}px;transform:rotate(-2deg) scale(${p>0.38?L(1.3,1,E((p-.38)*6)):1})"><div class="k">END OF 2025</div><div class="a" style="font-size:170px;margin-top:6px;color:${p>0.38?RED:INK}">${p>0.38?'$176 BILLION':big(v)}</div></div><div class="src">Source: Berkshire Hathaway 2025 Annual Report</div>`},
  // 2: other people's money, not ours
  (p,t)=>{const sw=Math.sin(t*3)*4;const stamp=E((p-0.45)*4);return bg('bg/coins_klein4.jpg',p,1.08,1.0,-0.3,0.25)+`<div class="card" style="left:110px;top:150px;transform:rotate(-2deg)"><div class="k">END OF 2025</div><div class="a" style="font-size:120px;margin-top:6px">$176 BILLION</div><div style="font:700 40px Inter;margin-top:14px">of <span style="background:${YEL};padding:0 8px">other people's money</span></div></div>
  <div class="a" style="position:absolute;left:1250px;top:${L(-200,520,B(p*2.2))}px;font-size:96px;color:#fff;background:${RED};padding:10px 34px;border:6px solid ${INK};transform:rotate(${-8+sw}deg)">NOT THEIRS</div>
@@ -54,6 +56,12 @@ const S=[
 const starts=[];let acc=0;for(const d of D){starts.push(acc);acc+=d}window.TOTAL=acc;
 window.render=function(t){let i=0;while(i<D.length-1&&t>=starts[i+1])i++;const p=(t-starts[i])/D[i];
  let h=S[i](p,t);const into=t-starts[i];const X=0.25;if(i>0&&into<X){const q=into/X;h=`<div style="position:absolute;inset:0">${S[i-1](1,t)}</div><div style="position:absolute;inset:0;opacity:${q};transform:translateX(${(1-q)*70}px)">${h}</div>`}
+ // punch layer: a short zoom punch on every key word, a shake on hits, and the key word slammed on screen
+ let z=1,sx=0,sy=0,word='',wq=0,wt=0;for(let k=0;k<PUNCH.length;k++){const e=PUNCH[k];const dt=t-e.t;if(dt<0)break;
+  if(dt<0.35){z+=0.06*Math.pow(1-dt/0.35,2);if(e.hit){sx=Math.sin(t*90)*14*(1-dt/0.35);sy=Math.cos(t*77)*10*(1-dt/0.35)}}
+  if(e.txt){const nx=PUNCH.slice(k+1).find(x=>x.txt);const end=Math.min(e.t+(e.hold||1.8),nx?nx.t:1e9);if(t<end){word=e.txt;wt=dt;wq=t>end-0.2?(end-t)/0.2:1}}}
+ h=`<div style="position:absolute;inset:0;transform:translate(${sx}px,${sy}px) scale(${z});transform-origin:50% 45%">${h}</div>`;
+ if(word){const q=B(wt/0.25);h+=`<div class="a" style="position:absolute;left:50%;bottom:90px;transform:translateX(-50%) scale(${L(1.6,1,q)}) rotate(-2deg);opacity:${wq*C(wt/0.08)};font-size:118px;color:#fff;background:${INK};padding:10px 40px;border-bottom:12px solid ${RED};white-space:nowrap">${word}</div>`}
  document.getElementById('s').innerHTML=h;document.getElementById('grain').style.backgroundPosition=`${(t*977)%960}px ${(t*631)%540}px`;}
 </script></body></html>'''
-open(WORK/'hook.html','w').write(html.replace('FACES',json.dumps(F)).replace('DURS',json.dumps(D)))
+open(WORK/'hook.html','w').write(html.replace('FACES',json.dumps(F)).replace('PUNCHES',json.dumps(PUNCH)).replace('DURS',json.dumps(D)))

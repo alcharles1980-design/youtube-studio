@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** v4 voiced (Chatterbox voice D, 164 sentences, 16:26; listen-back: hook 0 of 9, body 4 of 155 flagged, all number formatting or name spelling) and rendering. Final script and visual cold reviews done and fixed. **Waiting on:** render, then Albert's watch-through.
+**Now:** v4 delivered. Opening re-done to the R13 standard (test 2 approved by Albert, 13 Dec 01:55): livelier takes picked together, gaps by meaning, punches and sparse effects. **Next:** apply R13 to the whole video (re-voice four takes a line, pick, punches/effects through the body), stills check, review, render v5.
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research

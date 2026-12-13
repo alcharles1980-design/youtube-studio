@@ -20,8 +20,12 @@ Tick a box only when the check has actually been run; write the date and what wa
 
 ## 3. Voice (voice/)
 - [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check script.md` read-back list reviewed (years, names)
-- [ ] Voiced with Chatterbox voice D (pipeline/voice/README.md)
-- [ ] Listen-back check: audits/listen-check-chatterbox-*.md - only number formatting and name spellings flagged
+- [ ] Voiced with Chatterbox voice D at the R13 settings (exaggeration 0.65, cfg 0.35), four takes a line (pipeline/voice/README.md)
+- [ ] Takes picked together with pick_takes.py: one performance, small pitch jumps between lines, statements end falling (V6, V7)
+- [ ] Hook gaps follow the meaning (voice/hook_gaps.json), not one fixed gap; speed-up at most 4% (V8, V9)
+- [ ] Listen-back check: audits/listen-check-*.md - no NUMBER? lines; only name spellings or number formatting flagged (V10)
+- [ ] Hook punches and effects: key words land with a punch; at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
+- [ ] Opening watched by Albert as a 45-second test before the full render
 - [ ] Pauses vary by sentence / paragraph / chapter; mastered to -16 LUFS
 
 ## 4. Pictures (visuals/)
