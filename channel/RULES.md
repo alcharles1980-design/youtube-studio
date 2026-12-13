@@ -73,6 +73,9 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - No announcer cues: "Now the clever part." "Third, trust." "The price of that money?" Say it as a person would:
   "Now here's where it gets clever." "The third reason is trust." "So what did that money cost?"
 - Short real sentences are fine and good for rhythm ("The building was closed." "The company was GEICO.").
+- Link ideas the way people talk (when, and, so, but, which): "When researchers took his record apart, they found no magic",
+  not "Researchers took his record apart. They found no magic." Read the hook aloud as one passage before voicing: every
+  line should follow from the one before ("Warren Buffett, the man who built it, died..."). Don't start two lines running with "And".
 - Headlines and fragments belong ON SCREEN (cards, stamps), not in the voice.
 - Check: `python pipeline/qa/ai_tells.py script.md` lists suspected fragments under "R10 FRAGMENTS"; fix each or leave it
   only if it is a real sentence.

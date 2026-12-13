@@ -6,12 +6,12 @@ About 2,440 spoken words, about 12 minutes at Fenrir 0.9 (measured ~215 words a 
 [Coin mountain; counter slams to $176 BILLION, tag END OF 2025. Source: Berkshire 2025 Annual Report.] 176 billion dollars of other people's money.
 [NOT THEIRS sign; FLOAT stamp.] That's what Berkshire Hathaway was holding at the end of 2025.
 [Pipes to railways, factories, power plants. FREE TO INVEST.] And all of it was free to invest.
-[Card flips $0 to PAID +$7.3B; Analyst 06 money eyes. Source: Berkshire 2025 results, after-tax underwriting profit $7.26B.] And last year, Berkshire was even paid 7.3 billion dollars to hold it.
+[Card flips $0 to PAID +$7.3B; Analyst 06 money eyes. Source: Berkshire 2025 results, after-tax underwriting profit $7.26B.] Last year, Berkshire was even paid 7.3 billion dollars to hold it.
 [Omaha 1967 street; $8.6M card; then a dot vs a giant coin, areas to scale.] It started in 1967, with an 8.6 million dollar deal in Omaha.
-[Black card: WARREN BUFFETT 1930-2026.] Warren Buffett died on December 1st, at 96.
-[Researcher's office; card Buffett's Alpha, FAJ 2018.] Researchers took his record apart.
-[Formula card: CHEAP, SAFE, QUALITY STOCKS + THE PILE OF MONEY; engine room.] They found no magic: just a simple style of investing, powered by that pile of money.
-[Question card; Analyst 09 skeptical.] So what is it, and why can't you just copy it?
+[Black card: WARREN BUFFETT 1930-2026.] Warren Buffett, the man who built it, died on December 1st, at the age of 96.
+[Researcher's office; card Buffett's Alpha, FAJ 2018.] When researchers took his record apart, they found no magic.
+[Formula card: CHEAP, SAFE, QUALITY STOCKS + THE PILE OF MONEY; engine room.] What they found was a simple way of investing, powered by that pile of money.
+[Question card; Analyst 09 skeptical.] So what is that money, and why can't you just copy it?
 
 ## 0:34-0:50 Promise
 [Three chapter cards slide in.] We'll cover what this money actually is, how Buffett piled it up deal by deal, and what three researchers found when they measured it. The sources are on screen as we go.
