@@ -50,6 +50,10 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | N4 | A number not checked against its source | Sharpe 0.76 (it is 0.79, FAJ 2018) |
 | N5 | An unsourced quote | "lucky to be worth half" (dropped) |
 | N6 | The source note and the script disagree | Notes said "over half of ~$10,000 net worth"; the script said "about 10,000 dollars, more than half of his savings" |
+| N7 | Overclaim a sharp viewer can attack, often in the hook | "Berkshire could invest all of it" (insurers must hold reserves; much sits in T-bills) | "Berkshire got to invest that money" |
+| N8 | A finding's mechanism misattributed to its source | "calm stocks pay more because investors prefer exciting ones" (the paper's reason: investors who can't borrow buy riskier stocks and push their prices up) | State the source's own reason; check the paper, not memory |
+| N9 | A money flow said too directly | "the money underneath the deal" (BNSF was bought by the parent, partly with shares, not straight from float) | "the money behind Berkshire" |
+| N10 | Words that go stale on a date | "last year" in a video watched in 2027; "without Buffett" for a year he was still chairman | Name the year; check every relative date against the upload date |
 
 ## D. Voice (synthetic narrator)
 

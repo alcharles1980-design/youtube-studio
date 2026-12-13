@@ -20,16 +20,16 @@
 "s": 0,
 "sec": "0:00-0:34 Hook",
 "vis": "Pipes to railways, factories, power plants. FREE TO INVEST.",
-"text": "Berkshire could invest all of it, and it cost them nothing.",
-"say": "Berkshire could invest all of it, and it cost them nothing."
+"text": "Berkshire got to invest that money, and it cost them nothing.",
+"say": "Berkshire got to invest that money, and it cost them nothing."
 },
 {
 "p": 3,
 "s": 0,
 "sec": "0:00-0:34 Hook",
 "vis": "Card flips $0 to PAID +$7.3B; Analyst 06 money eyes. Source: Berkshire 2025 results, after-tax underwriting profit $7.26B.",
-"text": "In fact, last year they were paid 7.3 billion dollars just for holding it.",
-"say": "In fact, last year they were paid seven point three billion dollars just for holding it."
+"text": "In fact, in 2025 they were paid 7.3 billion dollars just for holding it.",
+"say": "In fact, in twenty twenty-five they were paid seven point three billion dollars just for holding it."
 },
 {
 "p": 4,
@@ -76,8 +76,8 @@
 "s": 0,
 "sec": "0:34-0:50 Promise",
 "vis": "Three chapter cards slide in.",
-"text": "To answer that, we'll look at what this money is, how Buffett piled it up one deal at a time, and what those researchers found in his record.",
-"say": "To answer that, we'll look at what this money is, how Buffett piled it up one deal at a time, and what those researchers found in his record."
+"text": "To answer that, we'll see how insurance money works, how Buffett piled it up one deal at a time, and what those researchers found in his record.",
+"say": "To answer that, we'll see how insurance money works, how Buffett piled it up one deal at a time, and what those researchers found in his record."
 },
 {
 "p": 9,
@@ -484,16 +484,16 @@
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Analyst 11 sad; a train leaving without him.",
-"text": "Decades later, he called that sale a lesson: never sell a stake in a company you can see is wonderful.",
-"say": "Decades later, he called that sale a lesson: never sell a stake in a company you can see is wonderful."
+"text": "Much later, he called that sale a mistake: never sell a stake in a company you can see is wonderful.",
+"say": "Much later, he called that sale a mistake: never sell a stake in a company you can see is wonderful."
 },
 {
 "p": 29,
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Analyst 11 sad; a train leaving without him.",
-"text": "It was a mistake he would spend decades putting right.",
-"say": "It was a mistake he would spend decades putting right."
+"text": "He would spend decades putting it right.",
+"say": "He would spend decades putting it right."
 },
 {
 "p": 30,
@@ -604,8 +604,8 @@
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Two paths diverge: BUFFETT PARTNERSHIP vs BERKSHIRE. Source: Berkshire 2014 letter.",
-"text": "He bought the insurer through Berkshire, a terrible business that his partnership owned only 61 percent of, when he could have bought it for the partnership outright.",
-"say": "He bought the insurer through Berkshire, a terrible business that his partnership owned only sixty-one percent of, when he could have bought it for the partnership outright."
+"text": "He bought the insurer through Berkshire, a terrible business in which his partnership held only 61 percent, when he could have bought it for the partnership outright.",
+"say": "He bought the insurer through Berkshire, a terrible business in which his partnership held only sixty-one percent, when he could have bought it for the partnership outright."
 },
 {
 "p": 36,
@@ -668,8 +668,8 @@
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "GEICO share price chart crashing, 1975-76. Source: GEICO 1995 proxy statement.",
-"text": "After years of underpriced policies and growing too fast, it was close to collapse.",
-"say": "After years of underpriced policies and growing too fast, it was close to collapse."
+"text": "After years of pricing its policies too low and growing too fast, it was close to collapse.",
+"say": "After years of pricing its policies too low and growing too fast, it was close to collapse."
 },
 {
 "p": 40,
@@ -709,7 +709,7 @@
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Big jump on the bar: GENERAL RE 1998. Source: Business Insurance, May 1999.",
 "text": "Then in 1998 came General Re, a giant reinsurer.",
-"say": "Then in nineteen ninety-eight came General Re, a giant reinsurer."
+"say": "Then in nineteen ninety-eight came General Ree, a giant reinsurer."
 },
 {
 "p": 43,
@@ -717,13 +717,13 @@
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Big jump on the bar: GENERAL RE 1998. Source: Business Insurance, May 1999.",
 "text": "By the end of that year Berkshire's float had reached about 22.8 billion dollars, with General Re bringing roughly two thirds of it.",
-"say": "By the end of that year Berkshire's float had reached about twenty-two point eight billion dollars, with General Re bringing roughly two thirds of it."
+"say": "By the end of that year Berkshire's float had reached about twenty-two point eight billion dollars, with General Ree bringing roughly two thirds of it."
 },
 {
 "p": 44,
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
-"vis": "Twist card: BUT HERE'S WHAT MOST PEOPLE MISS. Analyst 08 confused, then 13 shocked.",
+"vis": "Twist card: IT NEVER SHRANK. Analyst 08 confused, then 13 shocked.",
 "text": "And the pile did something a bank loan never does.",
 "say": "And the pile did something a bank loan never does."
 },
@@ -731,7 +731,7 @@
 "p": 44,
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
-"vis": "Twist card: BUT HERE'S WHAT MOST PEOPLE MISS. Analyst 08 confused, then 13 shocked.",
+"vis": "Twist card: IT NEVER SHRANK. Analyst 08 confused, then 13 shocked.",
 "text": "It didn't shrink when claims were paid, because by then a new policy had usually replaced the old one.",
 "say": "It didn't shrink when claims were paid, because by then a new policy had usually replaced the old one."
 },
@@ -739,7 +739,7 @@
 "p": 44,
 "s": 2,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
-"vis": "Twist card: BUT HERE'S WHAT MOST PEOPLE MISS. Analyst 08 confused, then 13 shocked.",
+"vis": "Twist card: IT NEVER SHRANK. Analyst 08 confused, then 13 shocked.",
 "text": "And as Berkshire wrote more policies, the pile grew with it.",
 "say": "And as Berkshire wrote more policies, the pile grew with it."
 },
@@ -820,8 +820,8 @@
 "s": 1,
 "sec": "6:35-7:20 What the money bought",
 "vis": "Float bar: $66B end 2010; tag COST OF FLOAT: BELOW ZERO, AGAIN.",
-"text": "So the money underneath the deal cost less than nothing.",
-"say": "So the money underneath the deal cost less than nothing."
+"text": "So the money behind Berkshire cost less than nothing that year.",
+"say": "So the money behind Berkshire cost less than nothing that year."
 },
 {
 "p": 49,
@@ -901,7 +901,7 @@
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Plain-words caption: SHARPE RATIO = return for each unit of risk. Berkshire 0.79, market 0.49.",
 "text": "No US stock or mutual fund with a 40-year history did better.",
-"say": "No US stock or mutual fund with a forty-year history did better."
+"say": "No U.S. stock or mutual fund with a forty-year history did better."
 },
 {
 "p": 55,
@@ -941,7 +941,7 @@
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Two bars: US T-BILL RATE vs COST OF FLOAT, about 3 points lower.",
 "text": "On average, it cost about 3 percentage points less than the US government pays on its short-term bills, which means Berkshire was borrowing more cheaply than the government itself.",
-"say": "On average, it cost about three percentage points less than the US government pays on its short-term bills, which means Berkshire was borrowing more cheaply than the government itself."
+"say": "On average, it cost about three percentage points less than the U.S. government pays on its short-term bills, which means Berkshire was borrowing more cheaply than the government itself."
 },
 {
 "p": 58,
@@ -988,8 +988,8 @@
 "s": 1,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Two labelled jars: BORING STOCKS (low risk) and QUALITY (profitable, growing, well run).",
-"text": "One is that calm, boring stocks tend to pay more than their risk suggests, because so many investors prefer exciting ones.",
-"say": "One is that calm, boring stocks tend to pay more than their risk suggests, because so many investors prefer exciting ones."
+"text": "One is that calm, boring stocks tend to pay more than their risk suggests, because investors who can't borrow buy riskier stocks instead, and push their prices up.",
+"say": "One is that calm, boring stocks tend to pay more than their risk suggests, because investors who can't borrow buy riskier stocks instead, and push their prices up."
 },
 {
 "p": 60,
@@ -1092,8 +1092,8 @@
 "s": 0,
 "sec": "9:25-10:35 The other side",
 "vis": "A ladder labelled BORROWED MONEY over a pit labelled FORCED SALE.",
-"text": "Then there's the borrowing itself, which works in both directions.",
-"say": "Then there's the borrowing itself, which works in both directions."
+"text": "The second reason is the borrowing itself, which works in both directions.",
+"say": "The second reason is the borrowing itself, which works in both directions."
 },
 {
 "p": 66,
@@ -1124,8 +1124,8 @@
 "s": 1,
 "sec": "9:25-10:35 The other side",
 "vis": "Line chart: Berkshire vs market, Berkshire's line far more jagged. Source: FAJ 2018.",
-"text": "From 1976 to 2017 its shares swung about 23.5 percent a year, against about 15.3 percent for the market, because leverage makes the good years better and the bad years worse.",
-"say": "From nineteen seventy-six to twenty seventeen its shares swung about twenty-three point five percent a year, against about fifteen point three percent for the market, because leverage makes the good years better and the bad years worse."
+"text": "From 1976 to 2017 its shares swung about 23.5 percent a year, against about 15.3 percent for the market, partly because leverage makes the good years better and the bad years worse.",
+"say": "From nineteen seventy-six to twenty seventeen its shares swung about twenty-three point five percent a year, against about fifteen point three percent for the market, partly because leverage makes the good years better and the bad years worse."
 },
 {
 "p": 67,
@@ -1188,8 +1188,8 @@
 "s": 1,
 "sec": "9:25-10:35 The other side",
 "vis": "Balance scale, both sides fair.",
-"text": "Spotting steady, cheap companies before anyone had a name for them, and pricing insurance well for 50 years, took a kind of judgement that no formula supplies.",
-"say": "Spotting steady, cheap companies before anyone had a name for them, and pricing insurance well for fifty years, took a kind of judgement that no formula supplies."
+"text": "Pricing insurance well for 50 years, and spotting those companies first, took a kind of judgement that no formula supplies.",
+"say": "Pricing insurance well for fifty years, and spotting those companies first, took a kind of judgement that no formula supplies."
 },
 {
 "p": 71,
@@ -1276,16 +1276,16 @@
 "s": 1,
 "sec": "11:15-12:00 Close",
 "vis": "Quote card. Source: Abel, 2025 shareholder letter, Feb 2026.",
-"text": "He also warned that rivals cutting their prices could keep up the pressure throughout 2026.",
-"say": "He also warned that rivals cutting their prices could keep up the pressure throughout twenty twenty-six."
+"text": "He also warned that rivals cutting their prices could keep up the pressure all year, and the third quarter's drop in underwriting profit fits that warning.",
+"say": "He also warned that rivals cutting their prices could keep up the pressure all year, and the third quarter's drop in underwriting profit fits that warning."
 },
 {
 "p": 76,
 "s": 0,
 "sec": "11:15-12:00 Close",
 "vis": "Calendar: late February 2027.",
-"text": "Berkshire's next annual report, due in late February, will cover Abel's first full year in charge, and it should show whether the engine still runs without Buffett.",
-"say": "Berkshire's next annual report, due in late February, will cover Abel's first full year in charge, and it should show whether the engine still runs without Buffett."
+"text": "Berkshire's next annual report, due in late February, will cover Abel's first full year in charge, and it should show whether the engine runs as well with Buffett no longer in charge.",
+"say": "Berkshire's next annual report, due in late February, will cover Abel's first full year in charge, and it should show whether the engine runs as well with Buffett no longer in charge."
 },
 {
 "p": 77,

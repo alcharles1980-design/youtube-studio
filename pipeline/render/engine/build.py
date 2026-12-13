@@ -21,8 +21,21 @@ for k, (spec, p) in enumerate(zip(SPEC, body)):
     for i, r in enumerate(sents):
         step = spec['steps'][i] if i < len(spec['steps']) else []
         t0 = r['t0'] - T0
-        beats.append(dict(t0=round(t0, 3), dur=r['dur'], para=k, add=step, sec=r['sec'], text=r['text']))
-        if r['dur'] > 4.6:      # rule R1: a second change inside long sentences
+        # An overlay with 'frac' (0-1) appears that far into its sentence (second reveal inside long sentences, rule R1).
+        # A float-chart step with 'at' (fractions) gets its bar delays in seconds ('atsec').
+        now = []
+        later = {}
+        for o in step:
+            if o.get('k') == 'float' and 'at' in o:
+                o = dict(o, atsec=[round(f * r['dur'], 2) for f in o['at']])
+            if o.get('frac'):
+                later.setdefault(o['frac'], []).append(o)
+            else:
+                now.append(o)
+        beats.append(dict(t0=round(t0, 3), dur=r['dur'], para=k, add=now, sec=r['sec'], text=r['text']))
+        for f, objs in sorted(later.items()):
+            beats.append(dict(t0=round(t0 + f * r['dur'], 3), dur=r['dur'] * (1 - f), para=k, add=objs))
+        if r['dur'] > 4.6 and not later:      # rule R1: a second change inside long sentences
             beats[-1]['dur'] = r['dur'] / 2
             beats.append(dict(t0=round(t0 + r['dur'] / 2, 3), dur=r['dur'] / 2, para=k, add=[], pulse=True))
 paras = []
