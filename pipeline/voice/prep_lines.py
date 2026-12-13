@@ -11,8 +11,14 @@ def say(t):
     for k, v in CB.items(): t = re.sub(r"\b" + re.escape(k) + r"(?!\w)", v, t)
     t = t.replace("Geicos", "Guy-co's")
     t = re.sub(r'(\d+)(st|nd|rd|th)\b', lambda m: num2words(int(m.group(1)), to='ordinal'), t)
-    t = re.sub(r'\d[\d,]*\.\d+', lambda m: num2words(float(m.group(0).replace(',', ''))).replace(' and ', ' '), t)
-    t = re.sub(r'\d[\d,]*', lambda m: num2words(int(m.group(0).replace(',', ''))).replace(' and ', ' '), t)
+    def spoken(m):   # how a narrator says it: "a hundred and seventy-six", "the same hundred dollars"
+        x = m.group(0).replace(',', '')
+        w = num2words(float(x)) if '.' in x else num2words(int(x))
+        before = t[:m.start()].split()[-1].lower() if t[:m.start()].split() else ''
+        if before in ('the', 'same', 'those', 'these', 'his', 'its', 'their', 'our', 'your'):
+            return re.sub(r'^one (hundred|thousand)', r'\1', w)
+        return re.sub(r'^one (hundred|thousand)', r'a \1', w)
+    t = re.sub(r'\d[\d,]*(?:\.\d+)?', spoken, t)
     return t
 s = open(sys.argv[1]).read().split('\n## Changes')[0].split('\n## Sources')[0]
 rows = []; sec = None; p = -1

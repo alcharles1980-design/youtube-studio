@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** rendered v3 (voice D, script draft 3), upload files ready. **Waiting on:** Albert's watch-through notes, then upload.
+**Now:** v3 rendered and stored; script since edited for rule R10 (natural speech, 12 Dec 21:55). **Waiting on:** Albert's remaining watch-through notes, then ONE re-voice + re-render with all changes. voice/sentences.json and hook_durs.json are from v3 and will be replaced at the re-voice.
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research
@@ -14,7 +14,9 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [x] Fairness on contested claims: the paper's counterpoint and authors' AQR disclosure included (rule R5)
 - [x] `python pipeline/qa/ai_tells.py script.md`: AI phrases removed, rhythm varied (12 Dec; audits/ai-sound-audit.md)
 - [x] Channel's own perspective present ("our arithmetic", "our view") - YouTube inauthentic-content policy
-- [x] No advice; ends "Educational only. Not investment advice."
+- [x] No advice; ends with the education-only, not-investment-advice line
+- [x] R10 natural speech: no headline fragments, lists or announcer cues in the narration (ai_tells.py "R10 FRAGMENTS" empty, 12 Dec)
+- [x] Numbers spoken naturally ("a hundred and seventy-six billion", "a dollar seventy") - checked in voice/lines.json
 
 ## 3. Voice (voice/)
 - [x] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check script.md` read-back list reviewed (years, names)

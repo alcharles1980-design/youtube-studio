@@ -23,3 +23,4 @@
 
 - 2026-12-12: Channel voice = Chatterbox "voice D" (shaped on our Kokoro Fenrir clip; MIT; ~$0.20 a video on a T4). Kokoro Fenrir 0.9 = fallback. Reason: Kokoro's even pacing sounds machine-made (Albert's AI-sound audit). Pipeline: pipeline/voice/.
 - 2026-12-12: Every script passes pipeline/qa/ai_tells.py and contains the channel's own analysis ('our arithmetic', 'our view'); descriptions carry 'Narrated with a synthetic voice; research and editing by Capital Unwrapped.'
+- 2026-12-12: Rule R10 (Albert): narration must sound like a person talking: no headline fragments, lists read as one-line sentences, or announcer cues; headlines go on screen. ai_tells.py flags them. Numbers spoken naturally ("a hundred and seventy-six billion", "the same hundred dollars", "a dollar seventy") via pipeline/voice/prep_lines.py.

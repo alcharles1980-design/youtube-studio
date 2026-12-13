@@ -4,24 +4,24 @@
 "s": 0,
 "sec": "0:00-0:34 Hook",
 "vis": "Coin mountain; counter slams to $176 BILLION, tag END OF 2025. Source: Berkshire 2025 Annual Report.",
-"text": "176 billion dollars.",
-"say": "one hundred seventy-six billion dollars."
+"text": "176 billion dollars of other people's money.",
+"say": "a hundred and seventy-six billion dollars of other people's money."
 },
 {
 "p": 1,
 "s": 0,
 "sec": "0:00-0:34 Hook",
 "vis": "NOT THEIRS sign; FLOAT stamp.",
-"text": "Other people's money, held by Berkshire Hathaway at the end of 2025.",
-"say": "Other people's money, held by Berkshire Hathaway at the end of twenty twenty-five."
+"text": "That's what Berkshire Hathaway was holding at the end of 2025.",
+"say": "That's what Berkshire Hathaway was holding at the end of twenty twenty-five."
 },
 {
 "p": 2,
 "s": 0,
 "sec": "0:00-0:34 Hook",
 "vis": "Pipes to railways, factories, power plants. FREE TO INVEST.",
-"text": "Free to invest.",
-"say": "Free to invest."
+"text": "And all of it was free to invest.",
+"say": "And all of it was free to invest."
 },
 {
 "p": 3,
@@ -196,8 +196,8 @@
 "s": 0,
 "sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
 "vis": "Two-column scale: PREMIUMS IN vs CLAIMS + COSTS OUT.",
-"text": "Now the clever part.",
-"say": "Now the clever part."
+"text": "Now here's where it gets clever.",
+"say": "Now here's where it gets clever."
 },
 {
 "p": 15,
@@ -229,7 +229,7 @@
 "sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
 "vis": "A ruler marked 100: COMBINED RATIO; needle at 96 green, 104 red.",
 "text": "Under 100 means the policies made money.",
-"say": "Under one hundred means the policies made money."
+"say": "Under a hundred means the policies made money."
 },
 {
 "p": 16,
@@ -237,7 +237,7 @@
 "sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
 "vis": "A ruler marked 100: COMBINED RATIO; needle at 96 green, 104 red.",
 "text": "Over 100 means they lost money, and the insurer is hoping its investments make up the difference.",
-"say": "Over one hundred means they lost money, and the insurer is hoping its investments make up the difference."
+"say": "Over a hundred means they lost money, and the insurer is hoping its investments make up the difference."
 },
 {
 "p": 17,
@@ -293,7 +293,7 @@
 "sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
 "vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
 "text": "Borrow 100 dollars from a bank at 5 percent, and after a year you owe 105.",
-"say": "Borrow one hundred dollars from a bank at five percent, and after a year you owe one hundred five."
+"say": "Borrow a hundred dollars from a bank at five percent, and after a year you owe a hundred and five."
 },
 {
 "p": 19,
@@ -301,31 +301,15 @@
 "sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
 "vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
 "text": "Hold 100 dollars of well-priced float, and the insurer might end the year with a dollar of underwriting profit on top.",
-"say": "Hold one hundred dollars of well-priced float, and the insurer might end the year with a dollar of underwriting profit on top."
+"say": "Hold a hundred dollars of well-priced float, and the insurer might end the year with a dollar of underwriting profit on top."
 },
 {
 "p": 19,
 "s": 3,
 "sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
 "vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
-"text": "Same 100 dollars to invest.",
-"say": "Same one hundred dollars to invest."
-},
-{
-"p": 19,
-"s": 4,
-"sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
-"vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
-"text": "One costs you five.",
-"say": "One costs you five."
-},
-{
-"p": 19,
-"s": 5,
-"sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
-"vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
-"text": "The other pays you one.",
-"say": "The other pays you one."
+"text": "It's the same 100 dollars to invest, but one costs you five and the other pays you one.",
+"say": "It's the same hundred dollars to invest, but one costs you five and the other pays you one."
 },
 {
 "p": 20,
@@ -580,16 +564,8 @@
 "s": 2,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Two price tags: $11.50 agreed, $11.375 offered; an eighth circled in red. Source: Berkshire 2014 letter.",
-"text": "Then the written offer arrived at 11 dollars and three eighths.",
-"say": "Then the written offer arrived at eleven dollars and three eighths."
-},
-{
-"p": 31,
-"s": 3,
-"sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
-"vis": "Two price tags: $11.50 agreed, $11.375 offered; an eighth circled in red. Source: Berkshire 2014 letter.",
-"text": "An eighth of a dollar less.",
-"say": "An eighth of a dollar less."
+"text": "Then the written offer arrived at 11 dollars and three eighths, an eighth of a dollar less.",
+"say": "Then the written offer arrived at eleven dollars and three eighths, an eighth of a dollar less."
 },
 {
 "p": 32,
@@ -620,8 +596,8 @@
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "The mill as a leaking bucket, cash dripping out.",
-"text": "Why stupid?",
-"say": "Why stupid?"
+"text": "Why was it stupid?",
+"say": "Why was it stupid?"
 },
 {
 "p": 33,
@@ -693,7 +669,7 @@
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Two paths diverge: BUFFETT PARTNERSHIP vs BERKSHIRE. Source: Berkshire 2014 letter.",
 "text": "In his 2014 letter he reckoned that choice cost him and his partners about 100 billion dollars.",
-"say": "In his twenty fourteen letter he reckoned that choice cost him and his partners about one hundred billion dollars."
+"say": "In his twenty fourteen letter he reckoned that choice cost him and his partners about a hundred billion dollars."
 },
 {
 "p": 37,
@@ -828,36 +804,20 @@
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
-"text": "About 20 million dollars in 1967.",
-"say": "About twenty million dollars in nineteen sixty-seven."
+"text": "It was about 20 million dollars in 1967, 46 billion by 2004, and 73 billion by 2012, a year Buffett called the tenth in a row of profitable underwriting.",
+"say": "It was about twenty million dollars in nineteen sixty-seven, forty-six billion by two thousand four, and seventy-three billion by twenty twelve, a year Buffett called the tenth in a row of profitable underwriting."
 },
 {
 "p": 45,
 "s": 2,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
-"text": "46 billion by 2004.",
-"say": "forty-six billion by two thousand four."
+"text": "By the end of 2025 it had reached about 176 billion.",
+"say": "By the end of twenty twenty-five it had reached about a hundred and seventy-six billion."
 },
 {
 "p": 45,
 "s": 3,
-"sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
-"vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
-"text": "73 billion by 2012, a year Buffett called the tenth in a row of profitable underwriting.",
-"say": "seventy-three billion by twenty twelve, a year Buffett called the tenth in a row of profitable underwriting."
-},
-{
-"p": 45,
-"s": 4,
-"sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
-"vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
-"text": "And about 176 billion at the end of 2025.",
-"say": "And about one hundred seventy-six billion at the end of twenty twenty-five."
-},
-{
-"p": 45,
-"s": 5,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
 "text": "By our arithmetic, that's growth of about 17 percent a year, for 58 years.",
@@ -1036,8 +996,8 @@
 "s": 1,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Seesaw: OWN MONEY 1 vs BORROWED 0.7. Label: about 1.7 to 1.",
-"text": "On average, Berkshire invested about 1.7 dollars for every dollar of its own money.",
-"say": "On average, Berkshire invested about one point seven dollars for every dollar of its own money."
+"text": "On average, Berkshire invested about a dollar seventy for every dollar of its own money.",
+"say": "On average, Berkshire invested about a dollar seventy for every dollar of its own money."
 },
 {
 "p": 55,
@@ -1068,8 +1028,8 @@
 "s": 0,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Two bars: US T-BILL RATE vs COST OF FLOAT, about 3 points lower.",
-"text": "The price of that money?",
-"say": "The price of that money?"
+"text": "So what did that money cost?",
+"say": "So what did that money cost?"
 },
 {
 "p": 57,
@@ -1124,16 +1084,8 @@
 "s": 2,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Three building blocks stack: CHEAP, SAFE, QUALITY.",
-"text": "Mostly cheap, safe, high-quality companies.",
-"say": "Mostly cheap, safe, high-quality companies."
-},
-{
-"p": 59,
-"s": 3,
-"sec": "7:20-9:25 Chapter 3: What the researchers found",
-"vis": "Three building blocks stack: CHEAP, SAFE, QUALITY.",
-"text": "Steady businesses that don't swing wildly, priced at a discount.",
-"say": "Steady businesses that don't swing wildly, priced at a discount."
+"text": "They were mostly cheap, safe, high-quality companies: steady businesses that don't swing wildly, bought at a discount.",
+"say": "They were mostly cheap, safe, high-quality companies: steady businesses that don't swing wildly, bought at a discount."
 },
 {
 "p": 60,
@@ -1340,8 +1292,8 @@
 "s": 0,
 "sec": "9:25-10:35 The other side",
 "vis": "Highlighted card: AAA rating 1989-2008. Source: CFA Institute summary.",
-"text": "Third, trust.",
-"say": "Third, trust."
+"text": "The third reason is trust.",
+"say": "The third reason is trust."
 },
 {
 "p": 68,
@@ -1364,8 +1316,8 @@
 "s": 0,
 "sec": "9:25-10:35 The other side",
 "vis": "Calendar pages flying from 1967 to 2025.",
-"text": "Fourth, time.",
-"say": "Fourth, time."
+"text": "And the fourth is time.",
+"say": "And the fourth is time."
 },
 {
 "p": 69,
@@ -1373,7 +1325,7 @@
 "sec": "9:25-10:35 The other side",
 "vis": "Calendar pages flying from 1967 to 2025.",
 "text": "The float took almost 60 years to grow from about 20 million dollars to 176 billion.",
-"say": "The float took almost sixty years to grow from about twenty million dollars to one hundred seventy-six billion."
+"say": "The float took almost sixty years to grow from about twenty million dollars to a hundred and seventy-six billion."
 },
 {
 "p": 69,
@@ -1452,8 +1404,8 @@
 "s": 0,
 "sec": "11:15-12:00 Close",
 "vis": "Card: TWO THINGS TO WATCH. Name card: Greg Abel, CEO since 1 January 2026. Source: Berkshire Q3 2026 release.",
-"text": "Two things to watch now.",
-"say": "Two things to watch now."
+"text": "There are two things to watch now.",
+"say": "There are two things to watch now."
 },
 {
 "p": 74,
@@ -1461,7 +1413,7 @@
 "sec": "11:15-12:00 Close",
 "vis": "Card: TWO THINGS TO WATCH. Name card: Greg Abel, CEO since 1 January 2026. Source: Berkshire Q3 2026 release.",
 "text": "The float is still growing: about 178.5 billion dollars at the end of September 2026.",
-"say": "The float is still growing: about one hundred seventy-eight point five billion dollars at the end of September twenty twenty-six."
+"say": "The float is still growing: about a hundred and seventy-eight point five billion dollars at the end of September twenty twenty-six."
 },
 {
 "p": 74,
@@ -1508,15 +1460,7 @@
 "s": 0,
 "sec": "11:15-12:00 Close",
 "vis": "End card: label logo, next video tile: What Happens to Berkshire Hathaway Now Buffett Is Gone?",
-"text": "Educational only.",
-"say": "Educational only."
-},
-{
-"p": 78,
-"s": 1,
-"sec": "11:15-12:00 Close",
-"vis": "End card: label logo, next video tile: What Happens to Berkshire Hathaway Now Buffett Is Gone?",
-"text": "Not investment advice.",
-"say": "Not investment advice."
+"text": "As always, this is for education only, not investment advice.",
+"say": "As always, this is for education only, not investment advice."
 }
 ]

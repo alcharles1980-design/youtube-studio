@@ -73,3 +73,4 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] 2-3 uploads a week, steady
 - [ ] One clear series name and look, so videos are recognised
 - [ ] No investment advice, ever: explain, never tell people what to buy
+- [ ] R10: `python pipeline/qa/ai_tells.py script.md` shows no "R10 FRAGMENTS" (narration sounds like a person, not headlines)

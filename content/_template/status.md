@@ -13,6 +13,7 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Fairness on contested claims: the paper's counterpoint and authors' AQR disclosure included (rule R5)
 - [ ] `python pipeline/qa/ai_tells.py script.md`: AI phrases removed, rhythm varied
 - [ ] Channel's own perspective present ("our arithmetic", "our view") - YouTube inauthentic-content policy
+- [ ] R10 natural speech: ai_tells.py "R10 FRAGMENTS" list empty; numbers read naturally in voice/lines.json
 - [ ] No advice; ends "Educational only. Not investment advice."
 
 ## 3. Voice (voice/)
