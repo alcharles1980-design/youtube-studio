@@ -59,6 +59,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Scorecard caught 8 real slips our earlier passes missed; a reviewer can also be wrong (the $10,000 'fail' was the old note's error): always re-check the source _(writing-upgrades, unknown)_
 - 2026-12-13 · My own rewrite reintroduced 4 listed flaws; cold-start test found a crashing voice job and Buffett text in the shared engine _(script-v5-and-docs, unknown)_
 - 2026-12-13 · A 3-seed voice job is ~2.5 h and hits the timeout: one seed per job; worker restarts kill long local jobs: split CPU work into slices _(buffett-v5, unknown)_
+- 2026-12-13 · Text-only listen checks miss slurred words and squeezed endings; word confidence and end pitch catch them _(watch-notes-v5, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -78,4 +79,5 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - A fix can undo an older fix (pilot draft 4 brought back N7, N9, N10, F7): after any rewrite, run ai_tells KNOWN-WRONG and re-read SCRIPT_FLAWS' Wrong examples.
 - A cold reviewer can be wrong on a fact (the $10,000 "fail"): re-check the source before changing the script, and say which was wrong.
 - Test docs by cold start: a fresh agent planning a NEW topic from the repo found a crashing voice job and Buffett text baked into the shared render engine that passing checks never showed.
-
+- A take can say the right words badly: check Whisper's word confidence and the ending pitch, not just the text (v5: slurred 'Risks', squeezed 'railway').
+- 2026-12-13 · Albert found 8 issues our checks missed _(watch-notes-v5, unknown)_

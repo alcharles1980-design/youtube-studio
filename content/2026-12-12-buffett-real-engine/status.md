@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** v5 delivered (13 Dec 2026, 16:34; HF media updated): script draft 6, pictures cold-reviewed (22 REAL fixed), R13 voice, approved opening. **Next:** Albert's watch-through; his notes become rules/flaws the same day; then Shorts (on hold until he has watched; plan in research/2026-12-13_shorts-tools.md).
+**Now:** v5 watched by Albert (13 Dec 2026): eight notes, all logged as flaws with checks; script is draft 7 (the five wording notes and the Chapter 3 bridge applied; fact_diff clean). **Next (v6), on Albert's go:** voice the 7 changed lines (4 takes) and re-pick 8:01 'Risks' and 9:23 'railway company'; re-sync spec.py for P12, P14, P47, P51 (bridge line, clean chapter cut, a last-line change on P50); stills either side of every chapter break; render.
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research

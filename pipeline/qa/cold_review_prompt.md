@@ -21,6 +21,9 @@ would not say it that way, or where a sentence means something different from wh
 5. story order and seams: time running backwards, a line that reopens a point the last line settled, "those" or
    "that" with nothing to point back to (B: M12-M14);
 6. claims with no Sources line, links between facts that no source makes, one year's truth said as a rule (C: N13-N15).
+7. what the ear hears: a phrase that can be heard as a slip, a spoken list whose items don't join, one firm with two
+   names in a sentence, an action given to the wrong subject, a word naming the thing not the business, a chapter
+   with no bridge from the last (A: F26; B: M15-M19). Read each paragraph aloud in your head as a listener would.
 Also run `python pipeline/qa/ai_tells.py content/<video>/script.md` and use its numbers (rhythm, openers,
 self-answered questions, fake suspense, participial tails, AI-word density) as evidence, not verdicts. If an earlier
 version exists, run `python pipeline/qa/fact_diff.py git:<old rev>:content/<video>/script.md content/<video>/script.md`

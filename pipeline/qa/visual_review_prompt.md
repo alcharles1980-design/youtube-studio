@@ -37,3 +37,7 @@ Report findings ranked worst first. For each finding give:
 - a label: REAL, cosmetic or safe-but-noted;
 - the exact fix.
 Then give the three best improvement ideas, and a two-sentence verdict. Keep it under 1,000 words.
+
+Also check (13 Dec 2026, Albert's v5 notes): any sentence of 4+ s with no new overlay, worst on the last line before a
+chapter break (P20); and at each chapter break, whether the old scene, the new scene's first card and the chapter label
+fade over each other (P21). Ask for stills 0.5 s either side of each break if they are not in the sheets.

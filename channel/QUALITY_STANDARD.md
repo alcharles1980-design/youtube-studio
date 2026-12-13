@@ -49,10 +49,10 @@ The detail lives in four files; this page is the map and the order:
 | 4 | **Script cold review** | fresh agent with `pipeline/qa/cold_review_prompt.md`: scorecard **85+ and fact integrity PASS**; every REAL finding fixed; after any rewrite `pipeline/qa/fact_diff.py` shows only intended changes; at most three fix rounds, then Albert decides; review saved in `audits/` | a fresh agent: Claude's Agent tool (reviewer type), or any new chat given only the prompt file and the repo |
 | 5 | Lines | `python pipeline/voice/prep_lines.py script.md voice/lines.json`; `say.py --check` read-back reviewed | |
 | 6 | Pictures | backgrounds (no lettering, full-bleed, right era, crop drawn borders); spec.py beats meet R1 | `pipeline/cf_image.py`, `visuals/` |
-| 7 | **Pictures cold review** | check stills of every scene (estimated timings are fine) reviewed against SCRIPT_FLAWS E; then a fresh agent with `pipeline/qa/visual_review_prompt.md`; REAL findings fixed and re-shot | SCRIPT_FLAWS "How to review the pictures" |
-| 8 | Voice | four takes a line at the R13 settings, `pick_takes.py`, `voice/hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body: no NUMBER? lines | `pipeline/voice/README.md` |
+| 7 | **Pictures cold review** | check stills of every scene (estimated timings are fine; `pipeline/qa/stills_prep.py`) reviewed against SCRIPT_FLAWS E, plus stills either side of every chapter break (P20, P21); then a fresh agent with `pipeline/qa/visual_review_prompt.md`; REAL findings fixed and re-shot | SCRIPT_FLAWS "How to review the pictures" |
+| 8 | Voice | four takes a line at the R13 settings, `pick_takes.py`, `voice/hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body: no NUMBER? lines, and every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to and its take swapped where it sounds wrong (V11, V12) | `pipeline/voice/README.md` |
 | 9 | **Opening test** | first 45 s rendered with punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py`); Albert approves | |
-| 10 | Full render | `python pipeline/render/engine/render_video.py VIDEO WORK` (copy the new hook.wav/body.wav into WORK/voice first); frames spot-checked | |
+| 10 | Full render | `python pipeline/render/engine/render_video.py VIDEO WORK` (copy the new hook.wav/body.wav into WORK/voice first); frames spot-checked, including 0.5 s either side of every chapter break | |
 | 11 | Package | thumbnail readable at phone size; title, description (first 2 lines carry the search words), chapters recomputed from the voice timings, tags; synthetic-voice line | `metadata.json`, `UPLOAD.md` |
 | 12 | Store | big files on Hugging Face (`media.json` updated); repo merged; `status.md` boxes ticked with dates | |
 | 13 | Albert's watch-through | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
@@ -85,6 +85,12 @@ In short; the examples are in SCRIPT_FLAWS:
   man labelled as Buffett**; **computers in 1951 and 1976 scenes** → E.
 - **A monotone, slow opening**; then a fix that didn't flow (pasted takes, one fixed gap, rushed, a statement
   ending going up); **a take that said "$76 billion"** → R13, V6-V10.
+
+- **Albert's v5 watch-through (13 Dec 2026), eight notes the checks had missed:** a phrase heard as a slip ("over the
+  year", M15); a list whose middle item sounded like a new sentence (F26); "they" and "the insurer" for one firm (M16);
+  "insurance holds money" (M17); a slurred word that still transcribed right (V11); a rushed last word that didn't fall
+  (V12); "a railway" for a railway company (M18); a chapter with no bridge, a 6-second still picture and a muddy
+  cross-fade at the break (M19, P20, P21). Each now has a flaw entry, and the voice ones an automatic flag.
 
 ## 5. Changing the process itself
 A new rule, checker, prompt, voice setting or tool becomes standard only after a blind before-and-after test on a real
