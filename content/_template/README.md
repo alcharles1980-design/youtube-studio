@@ -37,7 +37,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<this folder>/script.md`
 3. Re-voice (next section), then re-render.
 
-**The voice** (Chatterbox "voice D", about $0.80 for four takes a line on a rented T4 (R13); details `pipeline/voice/README.md`)
+**The voice** (Chatterbox "voice D", about $1.40 for four takes a line, four one-take jobs on a rented T4 (R13); details `pipeline/voice/README.md`)
 1. `python pipeline/voice/prep_lines.py content/<this folder>/script.md content/<this folder>/voice/lines.json`
 2. Upload `lines.json` to the HF dataset `Greattests/cu-tts-test` under a new prefix and run `pipeline/voice/job_full.py`
    as an HF Job (env `VOICE_PREFIX=<prefix>`); download `<prefix>/wav.tar` and unpack.

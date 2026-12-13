@@ -48,4 +48,11 @@ BG = {
  'lender_pays':'A comic scene at a bank counter where the roles are reversed: the bank clerk behind the counter is handing a bag of money and extra coins across to a surprised customer who is the one holding the loan papers; other customers stare.',
  'policy_box':'A big wooden box in an insurance office with two chutes: at one side old paper policies slide out and drop away, at the other side new paper policies slide in; the coins inside the box stay level; clerks watching.',
  'locked_door':'A crowd of ordinary investors in coats standing in front of a huge locked steel door with a giant padlock, some pushing, one reading a rulebook, one shrugging; a narrow corridor with lamps.',
+ # v5 (13 Dec 2026, from the v5 pictures cold review): named people drawn beside their own card, 1951 street redrawn
+ 'reinsure_v5':'A wide 1986 reinsurance office: a calm Indian man about 35, black hair, glasses, dark suit, beside a world map; no other people. (klein4; man on the left half)',
+ 'nico_1967':'A quiet Omaha street in 1967: a small red-brick insurance office; a man about 60 in a grey suit and hat in the doorway, the only person. (fake sign lettering painted out)',
+ 'abel_hq_v5':'Winter downtown street, modern glass and brick office; a man about 64, short grey hair, glasses, dark overcoat, briefcase, walking toward the viewer; no other people.',
+ 'dc_1951_v5':'Washington DC, a cold grey Saturday in January 1951: closed stone office building, rounded late-1940s cars, bare trees, snow, a young man walking to the door. (drawn border cropped)',
+ 'blueprint_desk':'A drafting table, front view, with a hand-drawn blueprint of a coin-powered machine; plain wall above.',
+ 'saver_table':'A kitchen table, front view: piggy bank, blank budget notebook, calculator, coin jars, car keys; window behind.',
 }

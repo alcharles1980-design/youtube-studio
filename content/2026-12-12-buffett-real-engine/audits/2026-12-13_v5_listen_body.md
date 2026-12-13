@@ -1,0 +1,29 @@
+# Listen-back check: 9 of 165 sentences differ
+
+- 5:01.6 (0.00)
+  - script: NUMBER? Buffett said 11 dollars and 50 cents, and Stanton agreed.
+  - heard:  Buffett  said  $11 .50,  and  Stanton  agreed.
+- 5:05.9 (0.00)
+  - script: NUMBER? But when the written offer arrived, it was 11 dollars and three eighths, an eighth of a dollar less.
+  - heard:  But  when  the  written  offer  arrived,  it  was  $11 .38,  an  eighth  of  a  dollar  less.
+- 2:27.1 (0.00)
+  - script: NUMBER? Either way you get 100 dollars to invest, but one costs you five dollars and the other pays you one.
+  - heard:  Either  way,  you  get  $100  to  invest,  but  one  costs  you  $5  and  the  other  pays  you  one.
+- 0:16.9 (0.00)
+  - script: NUMBER? Every January, a hundred families each drop one coin into its box, and in return the stall promises to fix their roofs if a storm damages them that year.
+  - heard:  Every  January,  100  families  each  drop  one  coin  into  its  box,  and  in  return,  the  stall  promises  to  fix  their  roofs  if  a  storm  damages  them  that  year.  The
+- 4:26.1 (0.00)
+  - script: NUMBER? He went home and put about 10,000 dollars, more than half of his savings, into GEICO shares.
+  - heard:  He  went  home  and  put  about  $10 ,000,  more  than  half  of  his  savings,  into  GEICO  shares.
+- 10:26.1 (0.00)
+  - script: NUMBER? On average, Berkshire invested about a dollar seventy for every dollar of its own money, which is another way of saying it used leverage.
+  - heard:  On  average,  Berkshire  invested  about  $1 .70  for  every  dollar  of  its  own  money,  which  is  another  way  of  saying  it  used  leverage.
+- 8:11.9 (0.00)
+  - script: NUMBER? That was the year Buffett said his insurers made an underwriting profit for the tenth year in a row.
+  - heard:  That  was  the  year  Buffett  said  his  insurers  made  an  underwriting  profit  for  the  10th  year  in  a  row.
+- 9:36.1 (0.77)
+  - script: Three researchers, Andrea Frazzini, David Kabiller and Lasse Heje Pedersen, published a paper in 2018 called Buffett's Alpha.
+  - heard:  Three  researchers,  Andrea  Frisini,  David  Caballer  and  Lasse  Haye -Petterson  published  a  paper  in  2018  called  Buffett's  Alpha.
+- 10:08.8 (0.82)
+  - script: Its Sharpe ratio, which measures the return you get for each unit of risk, was 0.79, compared with 0.49 for the stock market as a whole.
+  - heard:  Its  sharp  ratio,  which  measures  the  return  you  get  for  each  unit  of  risk  was  0 .79  compared  with  0 .49  for  the  stock  market  as  a  whole.

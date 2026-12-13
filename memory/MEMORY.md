@@ -58,6 +58,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Best take per line sounds pasted (pitch jumps); one fixed tiny gap runs lines together; atempo 1.07 rushes; one take said $76 billion and the number-blind listen check missed it _(punchy-hook, unknown)_
 - 2026-12-13 · Scorecard caught 8 real slips our earlier passes missed; a reviewer can also be wrong (the $10,000 'fail' was the old note's error): always re-check the source _(writing-upgrades, unknown)_
 - 2026-12-13 · My own rewrite reintroduced 4 listed flaws; cold-start test found a crashing voice job and Buffett text in the shared engine _(script-v5-and-docs, unknown)_
+- 2026-12-13 · A 3-seed voice job is ~2.5 h and hits the timeout: one seed per job; worker restarts kill long local jobs: split CPU work into slices _(buffett-v5, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

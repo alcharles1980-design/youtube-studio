@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** script draft 6 (13 Dec 2026): three scorecard rounds (76, 79, 80; audits/2026-12-13_scorecard-round1-3), every REAL finding fixed. Hook length: Albert keeps the approved opening (13 Dec 2026, 02:42 ET), so the question at ~37 s is an accepted exception for this video only; R2 (question by 0:30) still applies to every new video. **Next (v5):** rebuild voice/lines.json; re-sync spec.py to the reordered chapter 2 (GEICO 1976-1980 now before Jain 1986) and the changed cards (P6); R13 voice; pictures check and review; opening test; render.
+**Now:** v5 delivered (13 Dec 2026, 16:34; HF media updated): script draft 6, pictures cold-reviewed (22 REAL fixed), R13 voice, approved opening. **Next:** Albert's watch-through; his notes become rules/flaws the same day; then Shorts (on hold until he has watched; plan in research/2026-12-13_shorts-tools.md).
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research

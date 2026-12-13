@@ -1,6 +1,7 @@
 """Pick one take per line so the read FLOWS as one performance (Albert, 13 Dec 2026: "make sure it still naturally flows").
 
 usage: python pick_takes.py LINES.json OUT_DIR TAKE_DIR [TAKE_DIR ...]
+(env PICK_OFFSET=N when LINES.json is a slice starting at row N of the full file; output keeps full-file numbering)
 Each TAKE_DIR holds wav/NNN.wav or wav/NNN_SEED.wav takes. For every line, each take is scored for:
   - accuracy: Whisper must hear every word and number as written (takes below 0.97 are dropped when any take passes);
   - flow: the pitch level must stay close to the line before (no sudden jump between lines);
@@ -14,6 +15,7 @@ import numpy as np, soundfile as sf, librosa
 from faster_whisper import WhisperModel
 
 LINES, OUT, DIRS = sys.argv[1], sys.argv[2], sys.argv[3:]
+OFF = int(os.environ.get('PICK_OFFSET', '0'))   # first row's index in the full lines.json, to pick a slice (e.g. two halves in parallel)
 rows = json.load(open(LINES))
 os.makedirs(f'{OUT}/wav', exist_ok=True)
 model = WhisperModel('small.en', device='cpu', compute_type='int8')
@@ -49,7 +51,7 @@ takes = []
 for i, r in enumerate(rows):
     cand = []
     for d in DIRS:
-        for p in sorted(glob.glob(f'{d}/wav/{i:03d}.wav') + glob.glob(f'{d}/wav/{i:03d}_*.wav')):
+        for p in sorted(glob.glob(f'{d}/wav/{i + OFF:03d}.wav') + glob.glob(f'{d}/wav/{i + OFF:03d}_*.wav')):
             m = measure(p, r['text']); m['path'] = p
             cand.append(m)
     best_acc = max(c['acc'] for c in cand)
@@ -91,7 +93,7 @@ path = path[::-1]
 out = []
 for i, k in enumerate(path):
     c = takes[i][k]
-    shutil.copy(c['path'], f'{OUT}/wav/{i:03d}.wav')
+    shutil.copy(c['path'], f'{OUT}/wav/{i + OFF:03d}.wav')
     out.append(dict(line=i, pick=c['path'], **{x: c[x] for x in ('acc', 'med', 'live', 'endr', 'tail', 'heard')}, all=takes[i]))
 json.dump(out, open(f'{OUT}/takes.json', 'w'), indent=1)
 for o in out:

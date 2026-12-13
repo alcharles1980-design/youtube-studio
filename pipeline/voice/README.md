@@ -5,10 +5,10 @@ exaggeration 0.65, cfg_weight 0.35 (the job's defaults; 0.45 / 0.4 were the v1-v
 **Standard from 13 Dec 2026 (rule R13, punchy but flowing):** livelier settings (exaggeration 0.65, cfg_weight 0.35),
 FOUR takes of every line, and the takes picked together so the read sounds like one performance.
 1. `python prep_lines.py script.md lines.json` (say.py years/names + Chatterbox respellings + numbers in words).
-2. `python pipeline/voice/launch_job.py <prefix> voice/lines.json` (dry run: prints the cost), then add `--go`. Run it
-   twice on the same prefix: once plain (the 1000+i take, writes `<prefix>/wav.tar`) and once with
-   `--seeds 2000,3000,4000` (writes `<prefix>/wav_seeds.tar`), so four takes a line. About $0.60-0.80 in all for ~170
-   lines; log it in sessions/costs.csv. Untar both into take folders for step 3.
+2. `python pipeline/voice/launch_job.py <prefix> voice/lines.json` (dry run: prints the cost), then add `--go`. Run FOUR
+   jobs in parallel, one take each, each on its own prefix: `<prefix>` plain (the 1000+i take), then `<prefix>s2000
+   --seeds 2000`, `<prefix>s3000 --seeds 3000`, `<prefix>s4000 --seeds 4000` (a three-seed job takes ~2.5 h and hits
+   the timeout: measured 13 Dec 2026, ~17 s a take). About $0.35 each, ~$1.40 for ~170 lines; log it in sessions/costs.csv. Untar both into take folders for step 3.
 3. `python pick_takes.py lines.json PICK_DIR TAKE_DIR [TAKE_DIR ...]`: Whisper accuracy (numbers included), pitch
    kept close between neighbouring lines, statements ending falling, clean tails; best path over the whole read.
 4. Hook gaps: write `voice/hook_gaps.json` (one gap per hook line): ~0.18 s when the next line continues the thought,

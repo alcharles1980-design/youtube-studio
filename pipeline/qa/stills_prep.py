@@ -1,0 +1,62 @@
+"""Prepare the picture review (gate 7): estimated timings, sentence-to-overlay MAP and labelled contact sheets.
+usage:
+  python pipeline/qa/stills_prep.py timings VIDEO_DIR [HOOK_PARAGRAPHS=9] [WORDS_PER_S=2.6]
+      writes estimated VIDEO_DIR/voice/sentences.json and hook_durs.json from voice/lines.json. Use it only on a
+      check copy (content/zz-<name>/, git-ignored), never on the real video folder once it has been voiced.
+  python pipeline/qa/stills_prep.py sheets VIDEO_DIR WORK_DIR OUT_DIR
+      after `render_video.py VIDEO_DIR WORK_DIR --stills`: writes OUT_DIR/map.md (every sentence with the overlay step
+      that appears on it), early_NN.jpg and late_NN.jpg (six scenes a sheet, labelled P<paragraph>) and hook.jpg, the
+      names pipeline/qa/visual_review_prompt.md expects."""
+import json, re, sys, pathlib, importlib.util
+from PIL import Image, ImageDraw, ImageFont
+
+def timings(video, H=9, wps=2.6):
+    d = pathlib.Path(video) / 'voice'; rows = json.load(open(d / 'lines.json'))
+    recs, t, hook = [], {'h': 0.0, 'b': 0.0}, []
+    for i, r in enumerate(rows):
+        dur = round(len(r['say'].split()) / wps, 3); part = 'h' if r['p'] < H else 'b'
+        gap = 0.3 if (i + 1 < len(rows) and rows[i + 1]['p'] != r['p']) else 0.12
+        recs.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], t0=round(t[part], 3), dur=dur))
+        t[part] += dur + gap
+        if part == 'h': hook.append(dur + gap)
+    json.dump(recs, open(d / 'sentences.json', 'w'), indent=0)
+    json.dump({'lines': [r['text'] for r in rows if r['p'] < H], 'durs': hook}, open(d / 'hook_durs.json', 'w'))
+    print(f"estimated: hook {t['h']:.1f} s, body {t['b']:.1f} s")
+
+def sheets(video, work, out):
+    video, work, out = map(pathlib.Path, (video, work, out)); out.mkdir(parents=True, exist_ok=True)
+    sp = importlib.util.spec_from_file_location('spec', video / 'visuals/spec.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    H, SPEC = m.HOOK_PARAGRAPHS, m.SPEC
+    rows = json.load(open(video / 'voice/sentences.json'))
+    lines = ['# MAP: every sentence and the overlays that appear with it (overlays stay up to the end of the paragraph)', '']
+    def label(o): return ' '.join(str(o.get(k)) for k in ('k', 't', 'kick', 'big', 'q', 'n', 'a', 'b', 'title') if o.get(k) not in (None, ''))
+    for r in rows:
+        if r['p'] < H: lines.append(f"HOOK P{r['p']}: {r['text']}"); continue
+        st = SPEC[r['p'] - H]['steps']; i = r['s']
+        ov = ' | '.join(label(o) for o in st[i]) if i < len(st) else '(no new overlay)'
+        lines.append(f"P{r['p']} S{r['s']}: {r['text']}\n    -> {ov}")
+    (out / 'map.md').write_text('\n'.join(lines))
+    paras = json.loads(re.search(r', PARAS=(\[.*?\]), FACE=', (work / 'page.html').read_text(), re.S).group(1))
+    stills = {float(f.stem[6:]): f for f in (work / 'stills/body').glob('still_*.jpg')}
+    font = ImageFont.load_default(size=36) if hasattr(ImageFont, 'load_default') else None
+    def sheet(items, name):
+        W, Hh = 640, 360; img = Image.new('RGB', (W * 3, Hh * 2), 'white')
+        for k, (lab, f) in enumerate(items):
+            im = Image.open(f).resize((W, Hh)); img.paste(im, ((k % 3) * W, (k // 3) * Hh))
+            ImageDraw.Draw(img).text(((k % 3) * W + 10, (k // 3) * Hh + 8), lab, fill='red', font=font, stroke_width=3, stroke_fill='white')
+        img.save(out / name, quality=88)
+    for which, f in (('early', .35), ('late', .9)):
+        items = []
+        for j, p in enumerate(paras):
+            t = round(p['t0'] + (p['t1'] - p['t0']) * f, 2)
+            near = min(stills, key=lambda x: abs(x - t)); items.append((f'P{H + j}', stills[near]))
+        for n in range(0, len(items), 6): sheet(items[n:n + 6], f'{which}_{n // 6:02d}.jpg')
+    hk = sorted((work / 'stills/hook').glob('still_*.jpg'), key=lambda f: float(f.stem[6:]))
+    sheet([(f'hook {f.stem[6:]}s', f) for f in hk][:6], 'hook.jpg')
+    print('sheets and map in', out)
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a and a[0] == 'timings': timings(a[1], *(int(a[2]),) if len(a) > 2 else (), *(float(a[3]),) if len(a) > 3 else ())
+    elif a and a[0] == 'sheets': sheets(a[1], a[2], a[3])
+    else: print(__doc__)
