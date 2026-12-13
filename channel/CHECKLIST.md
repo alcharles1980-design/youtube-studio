@@ -45,9 +45,14 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Story outline (outline.md) reviewed before the script; script cold-review scorecard 85+ with fact integrity PASS; fact_diff.py after every rewrite shows only intended changes
 - [ ] R11 Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/; every REAL finding fixed; new flaws added to the list
 
+## Before the render (gate 7b)
+- [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
+- [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
+
 ## After the render (gates 10b-10d, 13 Dec 2026)
-- [ ] final_check.py on the master: no held picture running into a chapter start, no frozen picture over 6 s while the voice talks, no black, no dead air, audio and video the same length, loudness -17 to -12 LUFS
+- [ ] final_check.py on the master: no held picture running into a chapter start (HIGH), holds of 8 s+ (MEDIUM) answered, no frozen picture over 6 s while the voice talks, no black, no dead air, audio and video the same length, loudness -17 to -12 LUFS
 - [ ] qa_report.py: one report in audits/ with no open CRITICAL or HIGH; it goes to Albert with the video
+- [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6, or the reason written in status.md
 
 ## First 30 seconds (RULES R2)
 - [ ] Opens on a big number made concrete by 0:10, a surprise or a short story; twist and question by 0:30
@@ -68,7 +73,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Simple, clean 2D animation and charts in our house style
 - [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
-- [ ] Every chapter opens with a line that bridges from the last one (M19); stills either side of each break: a clean cut, no picture held 4+ s (P20, P21)
+- [ ] Every chapter opens with a line that bridges from the last one (M19); seam sheets at each break (seam_stills.py): a clean cut, the last second ends on something new (P20, P21)
 - [ ] Every list of three or more read aloud: each item joined, none sounds like a new sentence (F26); one name per company in a sentence (M16); actions given to who does them (M17)
 - [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice
 - [ ] AI disclosure box ticked if realistic AI footage is used

@@ -7,10 +7,10 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 | 1 | Idea | /yt-viral + NexLev (outliers in the niche), /yt-plan | `brief.md` | free tier |
 | 2 | Research | researcher agent, web search; every number sourced | `brief.md` sources | free |
 | 3 | Script | /yt-script (21 hook formulas, hook scored by `hookscore.py`) | `script.md` | free |
-| 4 | Voice | **Chatterbox voice D** at the R13 settings: four takes a line, `pipeline/voice/pick_takes.py` picks them as one performance, hook gaps by meaning; Kokoro Fenrir = free fallback; then `pipeline/qa/listen_check.py` (numbers checked); hook punches + `pipeline/audio/sfx.py` | `voice/*.json` in git; audio on HF | ~$0.80 a video |
+| 4 | Voice | **Chatterbox voice D** at the R13 settings: four takes a line, `pipeline/voice/pick_takes.py` picks them as one performance, hook gaps by meaning; Kokoro Fenrir = free fallback; then `pipeline/qa/listen_check.py` (numbers checked); hook punches + `pipeline/audio/sfx.py` | `voice/*.json` in git; audio on HF | ~$1.40 a video (four one-take jobs); a few changed lines ~$0.12 |
 | 5 | Visuals: animated | Backgrounds: Cloudflare FLUX.2 klein 4B (`pipeline/cf_image.py`); scenes: `pipeline/render/engine/` (spec.py per video, `render_video.py`) | `visuals/` in git; renders on HF | ~$0.10 a video |
 | 6 | Visuals: realistic clips (optional) | Kie.ai Seedance 2 Fast (proven, `pipeline/kie_client.py`); Wan 2.2 on HF Jobs (proven, `pipeline/hf_wan_*.py`) | `clips/` | ~$0.06/s Seedance 480p; ~$0.20 a clip Wan |
-| 7 | Edit + captions | FFmpeg concat (`-c copy`), audio mux, burnt-in captions from the script timings | `upload-1080p.mp4` and the master (Hugging Face `videos/<folder>/`, listed in `media.json`) | $0 |
+| 7 | Edit + captions | FFmpeg concat (`-c copy`), audio mux (burnt-in captions: not built yet, needed for Shorts; ROADMAP) | `upload-1080p.mp4` and the master (Hugging Face `videos/<folder>/`, listed in `media.json`) | $0 |
 | 8 | Packaging | /yt-package (title + thumbnail as a pair), thumbnail drawn in code | `metadata.json`, `thumbnail.png` | $0 |
 | 9 | SEO + chapters | /yt-seo, /yt-chapters | `metadata.json` | $0 |
 | 10 | Review | reviewer agent from a fresh context: facts, policy (`channel/POLICY.md`), phone legibility | `content/<folder>/audits/` | $0 |
@@ -21,10 +21,11 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 - One encoded file per scene (libx264, crf 18, `-preset veryfast`, yuv420p, 30 fps), written to a temp name and renamed on success.
 - Join with the concat demuxer and `-c copy`; add sound with `-map 0:v -map 1:a -c:v copy -c:a aac -af apad -shortest`.
 - Time each scene to its narration line: generate the voice per line first, then size the scenes (`durs.json`).
-- Before any full render, draw the busiest frame of each scene at full size and look at it.
+- Before any full render, draw the busiest frame of each scene at full size and look at it, and run the seam and hold
+  check (`pipeline/qa/seam_stills.py WORK`, gate 7b).
 - After every render (gates 10b-10d): `pipeline/qa/final_check.py` (runs inside the render; the file itself: held or frozen
-  pictures, a hold that runs into a chapter, black, dead air, loudness, sync), `pipeline/qa/gemini_review.py` (Gemini watches
-  and listens with the script beside it) and `pipeline/qa/qa_report.py` (one report, one severity scale, one fix list).
+  pictures, a hold that runs into a chapter, black, dead air, loudness, sync), `pipeline/qa/gemini_review.py` (optional and on trial:
+  it failed its v5 test, QUALITY_STANDARD gate 10c) and `pipeline/qa/qa_report.py` (one report, one severity scale, one fix list).
   A new version re-films only changed paragraphs: `render_video.py --chunks` (engine README).
 
 ## Where big files go
@@ -32,7 +33,6 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 
 ## Code
 - `pipeline/render/engine/`: the channel renderer (README there). `pipeline/render/*.py` and `buffett_hook/` are older pilot code, kept for reference only.
-  `scenes.py` library (title card, counter, bar chart, comparison, caption box) so a new video is a script, not code.
 - `pipeline/tts/`: (old, 9-11 Dec tests only; the channel voice is pipeline/voice/) Kokoro (model `kokoro-v1.0.onnx` + `voices-v1.0.bin` from the kokoro-onnx GitHub releases; voices am_michael, af_heart; speed 1.08-1.1; 24 kHz).
 - `pipeline/kie_client.py`: Kie.ai create / wait / credit (key from `~/.config/kie/kie.env`).
 - `pipeline/hf_wan_job.py`, `hf_wan_launch.py`: Wan 2.2 TI2V-5B on an A100 Hugging Face Job (~$2.50/h; 3 clips ~$0.74).

@@ -1,4 +1,4 @@
-**Minimum standard: `channel/QUALITY_STANDARD.md`. Work through `status.md` top to bottom: every box is a gate.**
+**Minimum standard: `channel/QUALITY_STANDARD.md`. Benchmark: `channel/BENCHMARK.md` (pilot v6). How to reach it on the first cut: `channel/FIRST_CUT.md`. Work through `status.md` top to bottom: every box is a gate.**
 Starting files for the pictures are not in this template: copy `visuals/spec.py`, `visuals/hook_page.py` and
 `thumbnail/make_thumbnail.py` from the pilot (`content/2026-12-12-buffett-real-engine/`) and rewrite them for the new video.
 
@@ -21,7 +21,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `voice/sentences.json`, `voice/hook_durs.json` | timing of every sentence in the finished narration | rebuilt by the voice step |
 | `visuals/spec.py` | the picture plan for everything after the hook: one entry per script paragraph, one step per sentence (background, camera, cards, stamps, charts, Analyst face) | pictures or on-screen text change |
 | `visuals/hook_page.py` | the hook's hand-made scenes, one per hook paragraph (the opening ~30 s) | the hook changes |
-| `visuals/backgrounds/*.jpg` | the drawn backgrounds (the pilot needed about 48); prompts in `visuals/background_prompts.py` | a picture is wrong |
+| `visuals/backgrounds/*.jpg` | the drawn backgrounds (the pilot's v6 uses 54 distinct backgrounds); prompts in `visuals/background_prompts.py` | a picture is wrong |
 | `thumbnail/make_thumbnail.py` | rebuilds `thumbnail/thumbnail.png` | thumbnail words change |
 | `metadata.json`, `UPLOAD.md` | title, description, chapters, tags, upload settings | packaging changes; chapters after any re-time |
 | `audits/` | AI-sound audit, voice/script audit, listen-back reports | record of checks |
@@ -53,10 +53,15 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 
 **Re-render**
 1. `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work --stills` and LOOK at the stills.
-2. `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work` (~80 min on 2 CPUs) ->
-   `master-1080p.mp4`, `upload-1080p.mp4` (under 400 MB), `phone-720p.mp4`. Upload them to the media dataset, update media.json.
-3. If timings changed: recompute chapter times (hook length + first sentence of each section in `voice/sentences.json`) in
-   `metadata.json` and `UPLOAD.md`.
+2. `python pipeline/qa/seam_stills.py /tmp/work` (gate 7b, ~9 min): hold map 0 HIGH; look at every seam sheet.
+3. Copy `voice/hook_mix.wav` over `/tmp/work/voice/hook.wav` (the punches and effects), then
+   `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work --chunks` -> `master-1080p.mp4`,
+   `upload-1080p.mp4` (under 400 MB), `phone-720p.mp4`, and `final_check.md`. A new version of an old video: seed the
+   cache first (`chunks.py seed`, engine README) so only changed paragraphs are filmed (~80 min for all, minutes for a few).
+4. `python pipeline/qa/listen_check.py` on hook and body, then `python pipeline/qa/qa_report.py audits/<date>_qa_report_<v>
+   --final /tmp/work/final_check.json --listen hook.json@0 --listen body.json@<hook seconds>`: 0 CRITICAL, 0 HIGH.
+5. Upload the files to the media dataset and update media.json. If timings changed: recompute chapter times (hook length
+   + first sentence of each section; `/tmp/work/chapters.json` has them in seconds) in `metadata.json` and `UPLOAD.md`.
 
 ## Decisions for this video
 - (date, who, what)

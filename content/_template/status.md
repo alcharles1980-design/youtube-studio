@@ -5,7 +5,7 @@ Tick a box only when the check has actually been run; write the date and what wa
 
 ## 1. Idea and research
 - [ ] Topic chosen from search demand and trends
-- [ ] Top 1-2 competing videos watched with Gemini; at least 2 of their gaps fixed (rule R4)
+- [ ] Top 1-2 competing videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed (rule R4)
 - [ ] Every number sourced and dated (script.md Sources); VERIFY items resolved
 
 ## 2. Script (outline.md, then script.md)
@@ -20,17 +20,7 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] On-screen words still match the script after edits (spec.py, hook_page.py); no overlay step lost
 - [ ] No advice; ends "Educational only. Not investment advice."
 
-## 3. Voice (voice/)
-- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check script.md` read-back list reviewed (years, names)
-- [ ] Voiced with Chatterbox voice D at the R13 settings (exaggeration 0.65, cfg 0.35), four takes a line (pipeline/voice/README.md)
-- [ ] Takes picked together with pick_takes.py: one performance, small pitch jumps between lines, statements end falling (V6, V7)
-- [ ] Hook gaps follow the meaning (voice/hook_gaps.json), not one fixed gap; speed-up at most 4% (V8, V9)
-- [ ] Listen-back check: audits/listen-check-*.md - no NUMBER? lines; only name spellings or number formatting flagged (V10)
-- [ ] Hook punches and effects: key words land with a punch; at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
-- [ ] Opening watched by Albert as a 45-second test before the full render
-- [ ] Pauses vary by sentence / paragraph / chapter; mastered to -16 LUFS
-
-## 4. Pictures (visuals/)
+## 3. Pictures (visuals/), gates 6-7b
 - [ ] Backgrounds made (Cloudflare FLUX.2 klein 4B with style references; prompts in visuals/background_prompts.py)
 - [ ] Background audit: no fake lettering, no empty halves, no wrong-era objects (15 redrawn 12 Dec)
 - [ ] Check stills looked at before the full render (`render_video.py --stills`)
@@ -39,11 +29,25 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8)
 - [ ] Visual cold review by a fresh agent (pipeline/qa/visual_review_prompt.md) saved in audits/; REAL findings fixed and re-shot
 - [ ] At least 15 picture changes a minute (rule R1)
+- [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
+- [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK` after `--stills`): hold map 0 HIGH, MEDIUMs answered, seam sheets looked at
 
-## 5. Render
+## 4. Voice (voice/), gate 8
+- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check script.md` read-back list reviewed (years, names)
+- [ ] Voiced with Chatterbox voice D at the R13 settings (exaggeration 0.65, cfg 0.35), four takes a line (pipeline/voice/README.md)
+- [ ] Takes picked together with pick_takes.py: one performance, small pitch jumps between lines, statements end falling (V6, V7)
+- [ ] Hook gaps follow the meaning (voice/hook_gaps.json), not one fixed gap; speed-up at most 4% (V8, V9)
+- [ ] Listen-back check (listen_check.py on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to and its take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
+- [ ] Hook punches and effects: key words land with a punch; at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
+- [ ] Pauses vary by sentence / paragraph / chapter; mastered to -16 LUFS
+- [ ] Seam and hold check run again on pages built from the real voice timings (seam_stills.py)
+- [ ] Opening watched by Albert as a 45-second test before the full render (gate 9; `voice/hook_mix.wav` copied over WORK/voice/hook.wav)
+
+## 5. Render (gates 10-10d)
 - [ ] Rendered (pipeline/render/engine/render_video.py --chunks; a new version re-films only changed paragraphs)
 - [ ] Final-file check (WORK/final_check.md): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered here
 - [ ] QA report (pipeline/qa/qa_report.py) saved in audits/ with no open CRITICAL or HIGH; sent to Albert with the video
+- [ ] Compared with channel/BENCHMARK.md row by row (meets or beats the pilot's v6, or the reason here)
 - [ ] Watched by Claude at key points; sound in sync
 - [ ] Watched in full by Albert
 

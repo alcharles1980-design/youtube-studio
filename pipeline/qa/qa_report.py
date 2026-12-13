@@ -1,4 +1,4 @@
-"""Combined QA report for one render (gate 9d in channel/QUALITY_STANDARD.md): one list, one severity scale, one fix list.
+"""Combined QA report for one render (gate 10d in channel/QUALITY_STANDARD.md): one list, one severity scale, one fix list.
 Merges what the machine checks found in the finished file:
   --final   final_check.py's JSON (measured on the file: holds, freezes, black, silence, loudness, format)
   --listen  listen_check.py's JSON, as FILE@OFFSET where OFFSET (seconds) turns its times into video times

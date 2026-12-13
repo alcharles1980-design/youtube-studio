@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** v6 rendered 13 Dec 2026 (draft 7; Albert's eight v5 notes fixed; both chapter holds fixed). File check 0 HIGH; QA report `audits/2026-12-13_qa_report_v6.md` 0 CRITICAL / 0 HIGH. **Next:** Albert's watch-through of v6; then upload package (UPLOAD.md, chapters updated to v6).
+**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** the YouTube channel being created; then upload with UPLOAD.md (chapters are v6's).
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research

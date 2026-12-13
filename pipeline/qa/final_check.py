@@ -1,4 +1,4 @@
-"""Final-file check: run on every rendered video before Albert sees it (gate 9b in channel/QUALITY_STANDARD.md).
+"""Final-file check: run on every rendered video before Albert sees it (gate 10b in channel/QUALITY_STANDARD.md).
 One ffmpeg pass over the finished file (picture decoded at reduced size, so it takes a few minutes), modelled on the
 open-source vidlint and qc-video checks (ideas only; nothing of theirs is installed). It finds what a viewer notices
 in the file itself, not in the script:

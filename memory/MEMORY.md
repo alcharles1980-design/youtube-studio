@@ -66,6 +66,8 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · chunk keys must compare times in frames; 1 ms jitter made 49 of 70 paragraphs look changed _(v6, unknown)_
 - 2026-12-13 · final_check chapter times must come from the render, not metadata.json _(v6, unknown)_
 - 2026-12-13 · Gemini 3.6 Flash review on v5: 0 of 4 notes, 3 false slips; not a gate _(v6, unknown)_
+- 2026-12-13 · Counting overlay steps can't find holds (70 false on v5): film the page at 5 fps and measure like the file _(benchmark-v6, unknown)_
+- 2026-12-13 · A cold-start reviewer found seam_stills failed on a fresh work folder (needed hook_durs) and the template checklist ordered voice before pictures _(benchmark-v6, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

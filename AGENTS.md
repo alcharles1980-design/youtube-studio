@@ -8,12 +8,15 @@ Before ANY work on a video, Short, thumbnail, title, description or post, read *
 `channel/RULES.md` (R1-R13), known flaws `channel/SCRIPT_FLAWS.md`, checklists `channel/CHECKLIST.md` and each video's
 `status.md`. Never skip a gate. Fresh-agent cold reviews of the script and of the pictures are mandatory. Albert's
 notes go back into the repo the same day.
+**The benchmark is the Buffett pilot v6** (`channel/BENCHMARK.md`): a new video's first cut must meet or beat it. Read
+`channel/FIRST_CUT.md` (how to pass every gate first time) and `channel/PILOT_LESSONS.md` (every mistake from v1 to v6
+and what now stops it) before starting a new video.
 
 For any AI, not only Claude: a "fresh agent" is a new chat given only the prompt file (e.g.
 `pipeline/qa/cold_review_prompt.md`) and the repo; a `/yt-x` command means "read `.claude/skills/yt-x/SKILL.md` and
 follow it"; with no hooks, run `bash scripts/session.sh start` and `end` yourself. The trading rules below (Alpaca,
 backtest costs, A-E grades) do not apply to content: videos are judged only by QUALITY_STANDARD. Known tooling gaps
-before video 2 (Shorts, pilot-only scene kinds, check-stills prep) are listed in projects/youtube-studio/ROADMAP.md.
+before video 2 (Shorts, pilot-only scene kinds, an opening-test command) are listed in projects/youtube-studio/ROADMAP.md.
 
 ## Read in this order (about 5 minutes)
 0. `.agent-team.yaml` (if present): where THIS repo keeps its handover, decisions and checks. Use those files; don't create copies

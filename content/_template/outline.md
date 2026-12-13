@@ -16,11 +16,11 @@ went wrong on the pilot (most fixes were structural) and ideas from a read-only 
 | 20-40 s | The misconception and the main question; no roadmap read out as a list | | |
 
 ## Chapters (3-6; each one turns, joined by "but" or "therefore", never "and then")
-| # | Chapter | Turn (from -> to) | Closes question | Opens question (re-hook) | Key facts (source) |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
+| # | Chapter | Turn (from -> to) | Bridge line from the last chapter (M19) | Last line + its new picture (P20) | Opens question (re-hook) | Key facts (source) |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
 - Midpoint flip (about halfway): the reveal that reframes everything:
 - Climax: the biggest answer; the main question closes:
 - Fair counterpoint (rule R5): who disagrees and why:
@@ -31,6 +31,7 @@ went wrong on the pilot (most fixes were structural) and ideas from a read-only 
 
 ## Checks before writing
 - [ ] Every chapter turns; nothing new for 20+ seconds is cut
+- [ ] Every chapter has a bridge line in and a last line that can carry a new picture (channel/FIRST_CUT.md)
 - [ ] Each fact has a primary source and date (script.md Sources)
 - [ ] Word budget: minutes x 150-170 words (punchy explainer pace); draft ~20% over, then cut restatements first
 - [ ] A fresh agent read this outline and could say the main question, the turn of each chapter and the ending

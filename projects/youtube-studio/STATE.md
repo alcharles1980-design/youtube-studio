@@ -1,7 +1,7 @@
-# YouTube Studio: current state (updated 2026-12-13, 02:10 ET)
+# YouTube Studio: current state (updated 2026-12-13, 18:30 ET)
 
 ## What is true now
-- Repo created from agent-team-template v5.2 (2026-12-11). Setup branch `agent-team-setup`.
+- Repo created from agent-team-template v5.2 (2026-12-11); setup merged. Work runs on feature branches merged into main.
 - **Niche: markets, companies, finance and investing explained** (Albert, 12 Dec 2026). Evidence: `research/2026-12-12_niche-crosscheck.md`.
 - No channel exists yet; nothing has been uploaded. The brand and voice are locked and the upload-ready kit exists.
 - Proven in chat on 9-11 Dec 2026 (outputs not in git; scripts saved in `pipeline/render/`):
@@ -22,18 +22,21 @@
 ## Quality standard (13 Dec 2026, Albert: the minimum for every video and every piece of content)
 - **channel/QUALITY_STANDARD.md** first, then RULES.md (R1-R13), SCRIPT_FLAWS.md (every flaw found so far),
   CHECKLIST.md and the video's status.md. Gates in order; cold reviews of the script and of the pictures are mandatory.
-- Voice is now Chatterbox "voice D" at the R13 settings (four takes a line, picked as one performance), not Kokoro.
+- **Benchmark: the Buffett pilot v6** (channel/BENCHMARK.md; Albert 13 Dec 2026: "really good... make this the benchmark").
+  channel/FIRST_CUT.md = how to match it on a first cut; channel/PILOT_LESSONS.md = all 49 mistakes from v1 to v6 and their guards.
+- Checks: before render `pipeline/qa/seam_stills.py` (gate 7b); after render `final_check.py` (runs inside the render) and
+  `qa_report.py`. `gemini_review.py` is optional and on trial (it failed its v5 test). New versions: `render_video.py --chunks`.
 
 ## Pilot video: content/2026-12-12-buffett-real-engine/ (status.md is the live checklist)
-- v4 rendered 13 Dec (16:30; files on HF `Greattests/youtube-studio-media`). The opening was then re-done to R13
-  ("opening test 2", approved by Albert 13 Dec 01:55).
+- **v6 is final and is the benchmark** (13 Dec 2026, 16:44; draft 7; QA report 0 CRITICAL / 0 HIGH; files on HF
+  `Greattests/youtube-studio-media`, media.json). Albert approved it ("really good"). Not uploaded: the channel isn't
+  created yet.
 
 ## Next step
-A new request from Albert takes priority over this list; the Buffett v5 work waits.
-- Buffett v5 delivered 13 Dec 2026 (16:34; draft 6; pictures cold-reviewed; R13 voice; approved opening). Albert watched it: eight notes, all logged with checks; script draft 7. v6 (re-voice 7 lines, transition fix, render) waits on his go. Shorts on hold (research/2026-12-13_shorts-tools.md). Before the next topic, work through ROADMAP "Before video 2" (Shorts are blocked until a 9:16 tool exists).
-- v5: re-voice the whole script to R13 (four takes, pick_takes.py), punches and sparse effects through the body,
-  check stills and cold visual review, opening test, full render, chapters, HF upload, Albert's watch-through.
-- Then: the next topic from content/topics/, following channel/QUALITY_STANDARD.md from step 1.
+A new request from Albert takes priority over this list.
+- Pilot: upload package is ready (UPLOAD.md, metadata.json, chapters for v6). Upload waits on the channel being created.
+- Before video 2: work through ROADMAP "Before video 2" (pilot-only scene kinds; Shorts blocked until a 9:16 tool exists;
+  Shorts on hold by Albert). Then the next topic from content/topics/, following FIRST_CUT.md and QUALITY_STANDARD.md from step 1.
 
 ## Key docs
 - Brand skill: .claude/skills/capital-unwrapped-brand/SKILL.md (start here for anything visual or audio)
@@ -43,5 +46,6 @@ A new request from Albert takes priority over this list; the Buffett v5 work wai
 - Content mix: ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news
 
 ## Open questions for Albert
+- Build ROADMAP "Before video 2" items 1, 3 and 5 (pilot-only scene kinds take their text from the spec; a `--hook-only` opening-test render; a hook_page stub) before starting video 2? Recommended: yes, so video 2's first cut has no Buffett text on screen and gate 9 is one command.
 - Claim @CapitalUnwrapped (create the channel) and register capitalunwrapped.com; choose the Google account that owns it.
 - Start the YouTube API audit now (needed for public uploads via the API).

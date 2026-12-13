@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.11.0
+version: 1.12.0
 last_verified: 2026-12-13
 ---
 
@@ -24,6 +24,15 @@ reorder a gate. After any script change, redo the own pass and both cold reviews
 (new rule, checker, prompt, voice setting, tool) needs a blind before-and-after test (`pipeline/qa/benchmark_prompt.md`)
 and Albert's yes; outside skill packs are read for ideas only, never installed without a security read and his yes. Every new flaw Albert or a reviewer
 finds goes into SCRIPT_FLAWS (and RULES or the checklists if needed) in the same session.
+
+**The benchmark (Albert, 13 Dec 2026): the Buffett pilot v6.** `channel/BENCHMARK.md` gives its numbers (17.5 visual
+changes a minute, 0 holds into a chapter, 0 number misreads, -16 LUFS, QA report 0 CRITICAL / 0 HIGH...) and where it
+is still not the ceiling (scorecard 80, hook question at 37 s). A new video's **first cut** must meet or beat it.
+`channel/FIRST_CUT.md` is the playbook for passing every gate first time: bridge lines and last-line pictures planned in
+the outline, KNOWN-WRONG empty, scorecard 85+ in round 1, `frac` steps on every chapter's last line and first cards, and
+**gate 7b `pipeline/qa/seam_stills.py WORK` before the render** (the page filmed at 5 fps and measured like the file: 0
+holds into a chapter; seam sheets at every break looked at). `channel/PILOT_LESSONS.md` lists all 49 mistakes from v1 to
+v6 with the guard that now stops each; a new mistake gets a row there and in SCRIPT_FLAWS the same day.
 
 ## 1. The locked identity
 
@@ -81,6 +90,8 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   check stills 0.5 s either side of each chapter break (clean cut, no picture held 4+ s; `stills_prep.py` map flags
   HOLD?). Read every list aloud; one name per company in a sentence; give actions to who does them (SCRIPT_FLAWS
   F26, M15-M19, V11-V12, P20-P21).
+- **Before the render (gate 7b):** `python pipeline/qa/seam_stills.py WORK` after `render_video.py VIDEO WORK --stills`
+  (~9 min): hold map 0 HIGH, MEDIUMs answered, every seam sheet looked at. On v5 it found both chapter holds before render.
 - **After every render (gates 10b-10d, 13 Dec 2026):** render with `render_video.py VIDEO WORK --chunks` (a new version
   re-films only changed paragraphs; seed the cache from the last render with `chunks.py seed`). The render ends with
   `final_check.py` on the master (held picture into a chapter = HIGH; frozen picture, black, dead air, loudness, sync).
@@ -133,7 +144,9 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 ## 4. Continuing in a new chat
 
 1. Attach the repo (`add_repo` alcharles1980-design/youtube-studio, push), clone, read `AGENTS.md`, then
-   `projects/youtube-studio/STATE.md` ("Next step") and the newest file in `sessions/active/`.
+   `channel/QUALITY_STANDARD.md`, `channel/BENCHMARK.md`, `channel/FIRST_CUT.md` and `channel/PILOT_LESSONS.md`
+   (before any content work), then `projects/youtube-studio/STATE.md` ("Next step") and the newest file in `sessions/active/`.
+   No repo access? Ask Albert for `HANDOFF_BUNDLE.md` (`bash scripts/handoff.sh youtube-studio`).
 2. Start every reply with `Objective: ... | Task: ...`. Work on a branch; in this repo Claude merges its own PRs.
 3. Never paste or commit keys; keys belong in Supabase `app_config`. Spend over $1 a run needs Albert's yes.
 4. Record each new decision in `memory/DECISIONS.md` and STATE.md; change the identity only when Albert asks,
