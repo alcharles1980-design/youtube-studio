@@ -30,3 +30,31 @@
    - the four numbered reasons linked ("Then there's the borrowing itself", "Above all, it took time").
    New flaws F13 (overcorrection: long chained lines and filler), M6b and M11; ai_tells.py now flags the filler words.
 3. Now 164 sentences, mean 16 words; R10 / filler checks empty; overlay steps regrouped to the new sentences (nothing lost).
+
+## Visuals synced to the new script, 12 Dec 2026 (Albert: "go over the slides and the imagery... then have a reviewer")
+- Own pass:
+  - 16 captions changed to match the narration;
+  - cards moved to the right sentence;
+  - 6 overlaps fixed;
+  - the 1976 office redrawn without computers;
+  - the timeline now finishes before the cut.
+- Independent visual review (fresh agent, all 70 scenes as stills; estimated timings): 19 findings. Fixed:
+  - the 1951 lobby redrawn with the student, janitor and Davidson each drawn, and labels by the right person;
+  - Davidson's office redrawn at the right ages;
+  - the savings pie ("over half, about $10,000 in GEICO");
+  - the ownership pie (two thirds / a third);
+  - chapter card 3 ("What the researchers found");
+  - the Abel quote split in two, with a stamp;
+  - the "strip away the legend" scene gets three blocks;
+  - "(claims + costs) ÷ premiums";
+  - the margin-call card moved to its sentence;
+  - BNSF sources combined;
+  - the hook's "$0" caption.
+  - Engine: name cards can sit on the right (x); pies can show words (big, rest).
+- Left for later (cosmetic):
+  - a linear, growing float chart (P45);
+  - some long single-sentence scenes still hold one picture for 9-13 s (P25, P46, P52, P68, P76), because overlays change only at sentence breaks;
+  - some half-empty paper frames;
+  - repeated backgrounds;
+  - fake lettering in some older pictures;
+  - the 1986 reinsurance scene has modern screens.
