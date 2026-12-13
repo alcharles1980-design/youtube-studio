@@ -15,6 +15,8 @@ learning/REPORT.md
 *.mp3
 *.onnx
 *.bin
-content/*/voice/
+content/*/voice/*
+!content/*/voice/*.json
+!content/*/voice/.keep
 content/*/render/
 content/*/clips/
