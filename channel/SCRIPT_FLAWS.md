@@ -112,6 +112,9 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | P15 | Text wrapping badly or touching | One word alone on a second line ("IT", "TOUCH", "WITH"); a chart butting against the headline strip; a face touching a card | Shorten or widen; look at the stills at phone size |
 | P16 | A source line that is weak or out of step | A 2026 news site as the only source for a 2010 deal; the source line changing while the previous card is still up | Primary source first (annual report, letter, paper); one combined line per scene |
 | P7 | An overlay step lost when sentences are merged | Steps outnumber sentences in a paragraph | The step check in the cold-review steps below |
+| P17 | A counter animation that shows a meaningless start value, or a first state that contradicts the narration | Hook line 4 card showed "$0 / what it cost Berkshire" (it cost less than nothing) and then "PAID +$0.0B" while the count started | Start the count at the flip from a real value; the first state asks the question ("?") instead of stating a number. |
+| P18 | A named person's card beside an unnamed or wrong figure, or a named person not drawn at all | v5 review: AJIT JAIN beside a headless figure with an older man's face nearby; RINGWALT beside two passers-by; GREG ABEL beside an empty building | Draw the named person (right age, era and background) and put the card next to him; regenerate the background if needed. |
+| P19 | A stamp running past the frame edge, or two stamps / a stamp and the headline strip on top of each other | v5: "LEVERAGE..." on top of "A BUMPY RIDE"; the headline covering "ABEL'S FIRST FULL YEAR"; a longer Q3 stamp past x 1920 | Check every changed stamp on a still; longer text needs a new x. |
 
 ## How to review the pictures (after every script change, before every render)
 1. Rebuild voice/lines.json and print the map of every sentence to its overlays; fix any caption that no longer matches (P6, P6b, P10).

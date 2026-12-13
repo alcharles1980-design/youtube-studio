@@ -2,8 +2,9 @@
 usage: python pipeline/voice/launch_job.py PREFIX LINES.json [--seeds 2000,3000,4000] [--only N] [--timeout 5400] [--go]
 Without --go it only prints what it would do and the worst-case cost (dry run). With --go it uploads LINES.json,
 job_full.py and fenrir_ref.wav to the private dataset Greattests/cu-tts-test under PREFIX/ and starts a t4-small job.
-R13 = four takes a line: run it twice on the same PREFIX, once with no --seeds (writes wav.tar) and once with
---seeds 2000,3000,4000 (writes wav_seeds.tar). Cost rule: up to $1 a run may go ahead; above that ask Albert first.
+R13 = four takes a line: FOUR jobs, one take each, each on its own prefix (a 3-seed job on ~170 lines takes ~2.5 h and
+hits the timeout): PREFIX (no --seeds), PREFIXs2000 --seeds 2000, PREFIXs3000 --seeds 3000, PREFIXs4000 --seeds 4000.
+Each is ~50 min and ~$0.35 on a T4 for ~170 lines; they run in parallel. Cost rule: up to $1 a run may go ahead; above that ask Albert first.
 Watch: HfApi().inspect_job(job_id=...); fetch_job_logs; download PREFIX/wav*.tar with hf_hub_download (repo_type='dataset')."""
 import os, sys, json, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -14,9 +15,10 @@ a.add_argument('--exag', default='0.65'); a.add_argument('--cfg', default='0.35'
 o = a.parse_args()
 n = len(json.load(open(o.lines))); n = min(n, o.only) if o.only else n
 takes = len([x for x in o.seeds.split(',') if x]) or 1
-est_min = 2 + n * takes * 8 / 60          # ~8 s a take on a T4, plus model load
+est_min = 5 + n * takes * 17 / 60         # measured 13 Dec 2026: ~17 s a take on a T4, plus install and model load
 print(f'{n} lines x {takes} take(s): about {est_min:.0f} min, about ${est_min / 60 * PRICE_H:.2f}; worst case (timeout {o.timeout // 60} min) ${o.timeout / 3600 * PRICE_H:.2f}')
 if o.timeout / 3600 * PRICE_H > 1: print('WORST CASE ABOVE $1: get Albert\'s yes first, or lower --timeout.')
+if est_min * 1.2 > o.timeout / 60: print('WILL NOT FINISH before the timeout: use one seed per job, each on its own prefix.'); sys.exit(1)
 if not o.go: print('dry run: add --go to upload and launch'); sys.exit(0)
 from huggingface_hub import HfApi, get_token
 api = HfApi()

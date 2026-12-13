@@ -38,7 +38,7 @@ finds goes into SCRIPT_FLAWS (and RULES or the checklists if needed) in the same
 | Thumbnail | Layout 6, highlighter bar: white page, short lead line in Anton caps, key words large on a yellow bar, one Analyst face on the right, small label logo bottom-left. 1280 x 720. Lead ~3 words, key ~2-3 words |
 | Character | **The Analyst, D1**: black curly hair, round glasses, red crew-neck sweater (#C8322A), white collar, no tie, skin #F0D2B4, ink outlines, flat colour, no shading |
 | Faces (numbered) | 01 calm, 02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored, 11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry |
-| Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.65, cfg 0.35 (R13; was 0.45 / 0.4), four takes a line picked by pick_takes.py, run on a rented T4 (~$0.80 a video); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
+| Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.65, cfg 0.35 (R13; was 0.45 / 0.4), four takes a line picked by pick_takes.py, run on a rented T4 (~$1.40 a video, four one-take jobs); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
 
 Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him (or anything) to look like a real
 person or another channel's mascot; no real photos of famous people; every number on screen is sourced or labelled
@@ -74,8 +74,7 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   next line continues, 0.30-0.45 s at a turn); speed-up 4% at most. Then `listen_check.py` (no NUMBER? lines). The
   hook gets key-word punches (`voice/hook_punch.json`, read by hook_page.py) and sparse code-made effects
   (`pipeline/audio/sfx.py`). Make a 45-second test of the opening for Albert before the full render. Launch the
-  voice with `pipeline/voice/launch_job.py PREFIX voice/lines.json` (dry run prints the cost; `--go` runs it; once
-  plain and once with `--seeds 2000,3000,4000`). Steps: `pipeline/voice/README.md`.
+  voice with `pipeline/voice/launch_job.py PREFIX voice/lines.json` (dry run prints the cost; `--go` runs it; four jobs, one take each, each on its own prefix: plain, s2000, s3000, s4000; ~$1.40 in all). Steps: `pipeline/voice/README.md`.
 - **New topic, cold start:** copy `content/_template/` (its README lists what to copy from the pilot and the one hook
   number N to set in three places). Before video 2, check `projects/youtube-studio/ROADMAP.md` "Before video 2":
   the render engine's pilot-only scene kinds would put Buffett text on screen, and Shorts are blocked until a 9:16

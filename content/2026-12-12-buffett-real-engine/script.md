@@ -5,7 +5,7 @@ Section times are set after voicing. About 2,661 spoken words. At the R13 voice'
 ## Hook
 [Coin mountain; counter slams to $176 BILLION, tag END OF 2025. Source: Berkshire 2025 Annual Report.] 176 billion dollars of other people's money.
 [NOT THEIRS sign; FLOAT stamp.] That's what Berkshire Hathaway was sitting on at the end of 2025.
-[Pipes to railways, factories, power plants. FREE TO INVEST.] Berkshire got to invest that money.
+[Pipes to railways, factories, power plants. BERKSHIRE INVESTS IT.] Berkshire got to invest that money.
 [Card flips $0 to PAID +$7.3B; Analyst 06 money eyes. Source: Berkshire 2025 results, after-tax underwriting profit $7.26B.] And in 2025, instead of paying for it, Berkshire was paid 7.3 billion dollars just for holding it.
 [Omaha 1967 street; $8.6M card; then a dot vs a giant coin, areas to scale.] The whole thing started back in 1967, with an 8.6 million dollar deal in Omaha.
 [Black card: WARREN BUFFETT 1930-2026.] Warren Buffett, the man who built it, died on December 1st, 2026, at the age of 96.
