@@ -1,4 +1,4 @@
-# YouTube Studio: current state (updated 2026-12-12, 03:15 ET)
+# YouTube Studio: current state (updated 2026-12-13, 02:10 ET)
 
 ## What is true now
 - Repo created from agent-team-template v5.2 (2026-12-11). Setup branch `agent-team-setup`.
@@ -15,14 +15,23 @@
 - Format: long videos 12-16 min, 2-3 a week; Shorts cut from them. Structure: channel/STRUCTURE.md; per category: channel/blueprints/.
 - Name: **Capital Unwrapped** (@CapitalUnwrapped, capitalunwrapped.com). Albert is claiming the channel, domain and social handles (pending his confirmation).
 - Look decided and locked (12 Dec): newsprint colours, Anton caps, The Analyst D1 with 15 numbered faces, thumbnail layout 6 (highlighter bar), label logo, ink CU icon, red-band banner, tagline "How money really works" (channel/STYLE.md).
-- Voice locked (12 Dec): Kokoro am_fenrir at speed 0.9, free (research/voice-test/). ElevenLabs priced (~$3-4 a long video; Pro $99/month at 2-3 a week) and not chosen.
+- Voice (12-13 Dec): Chatterbox "voice D" shaped on our Kokoro Fenrir clip (pipeline/voice/), R13 settings since 13 Dec; Kokoro Fenrir 0.9 = free fallback. ElevenLabs priced and not chosen.
 - Brand kit built: channel/brand/kit/ (icon-800, banner-2560x1440, watermark-150, 3 logos, 4 sample thumbnails); thumbnails are one command.
 - Skill: **.claude/skills/capital-unwrapped-brand** (identity table, scripts for thumbnails / faces / kit / voice, how to resume, how to reuse the pattern). Package for claude.ai: `bash scripts/package_skill.sh capital-unwrapped-brand` -> dist/ (not committed).
 
+## Quality standard (13 Dec 2026, Albert: the minimum for every video and every piece of content)
+- **channel/QUALITY_STANDARD.md** first, then RULES.md (R1-R13), SCRIPT_FLAWS.md (every flaw found so far),
+  CHECKLIST.md and the video's status.md. Gates in order; cold reviews of the script and of the pictures are mandatory.
+- Voice is now Chatterbox "voice D" at the R13 settings (four takes a line, picked as one performance), not Kokoro.
+
+## Pilot video: content/2026-12-12-buffett-real-engine/ (status.md is the live checklist)
+- v4 rendered 13 Dec (16:30; files on HF `Greattests/youtube-studio-media`). The opening was then re-done to R13
+  ("opening test 2", approved by Albert 13 Dec 01:55).
+
 ## Next step
-- Video rules R1-R9 are mandatory: channel/RULES.md (12 Dec, from the Gemini notes in research/video-notes/).
-- First 30 topics drafted (content/topics/, Sheet https://claude.ai/artifact/J7hp7KWpfvjZtykmwSeoce). Albert to review and pick the first video.
-- Then: pull key points from each topic's top proof video (YouTube blocks yt-dlp here with a bot check; use NexLev transcripts after 17 Dec or a Gemini key from Supabase), then the pilot video end to end.
+- v5: re-voice the whole script to R13 (four takes, pick_takes.py), punches and sparse effects through the body,
+  check stills and cold visual review, opening test, full render, chapters, HF upload, Albert's watch-through.
+- Then: the next topic from content/topics/, following channel/QUALITY_STANDARD.md from step 1.
 
 ## Key docs
 - Brand skill: .claude/skills/capital-unwrapped-brand/SKILL.md (start here for anything visual or audio)

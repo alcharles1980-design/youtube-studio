@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.6.0
+version: 1.7.0
 last_verified: 2026-12-12
 ---
 
@@ -11,6 +11,16 @@ Use this skill for anything that must look or sound like Capital Unwrapped: a th
 for a scene, the banner, icon, logo, or brand checks. Also use it as the template when Albert wants a brand kit
 for another channel or project (section 5). Repo: `alcharles1980-design/youtube-studio` (the scripts here are the
 canonical copies; `channel/brand/brand.py` and `channel/character/analyst.py` in the repo are wrappers around them).
+
+## 0. The minimum quality standard (Albert, 13 Dec 2026): read before ANY content work
+Everything learned on the pilot is the minimum standard for every video and every piece of content: Shorts,
+thumbnails, titles, descriptions, posts. Read **`channel/QUALITY_STANDARD.md`** in the repo first. It gives the 10
+non-negotiables and the 13 gates in order: research, script, own pass, **script cold review**, lines, pictures,
+**pictures cold review**, R13 voice (four takes picked together), **opening test for Albert**, full render, package,
+store, watch-through. Rules are R1-R13 (`channel/RULES.md`); known flaws with real examples are in
+`channel/SCRIPT_FLAWS.md`; each video's `status.md` is its checklist, with a date against every box. Never skip or
+reorder a gate. After any script change, redo the own pass and both cold reviews. Every new flaw Albert or a reviewer
+finds goes into SCRIPT_FLAWS (and RULES or the checklists if needed) in the same session.
 
 ## 1. The locked identity
 

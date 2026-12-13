@@ -64,3 +64,10 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Albert: narration sounded robotic (stacked statements, headline fragments); wants natural flowing speech and a known-flaws list for reviewers _(review-flaws, unknown)_
 - 2026-12-13 · Albert: check slides and imagery match the updated script and have a reviewer look for flaws; then record the flaws, rules, checklist and skill _(qa-visuals, unknown)_
 - 2026-12-13 · Albert: opening monotone and slow; then first punchy test didn't flow naturally; wants this standard enforced for every video _(punchy-hook, unknown)_
+- 2026-12-13 · Content standard: channel/QUALITY_STANDARD.md is the minimum for every video and post. A writer's own pass misses meaning slips and contradictions; fresh-agent cold reviews (script and pictures) caught 12 + 19 + 21 issues on the pilot.
+- 2026-12-13 · Narration: headline fragments and bullet-point narration sound robotic in a synthetic voice; overcorrecting gives 40-word lines and filler. Read the whole script aloud as one passage.
+- 2026-12-13 · After any script change, captions, chart labels and visual notes go stale (a "3rd year running" card outlived the fix). Map every sentence to its overlays and re-check.
+- 2026-12-13 · AI backgrounds: fake lettering, modern objects in period scenes, wrong ages, drawn frame borders. Look at every one and crop borders.
+- 2026-12-13 · Voice: picking the best take per line sounds pasted (pitch jumps); pick takes together (pick_takes.py). One fixed tiny gap runs lines together; space by meaning. Speed-up over ~4% sounds rushed. The number-blind listen check missed "$76 billion": numbers are now compared.
+- 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
+- 2026-12-13 · Albert: everything learned must be the minimum standard for every video and any content, readable by any new chat or AI _(quality-standard, unknown)_

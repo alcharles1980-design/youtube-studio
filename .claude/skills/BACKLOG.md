@@ -16,5 +16,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Script review | 1× (last 2026-12-12) | ? | from retro | candidate |
 | Visual review | 1× (last 2026-12-12) | ? | from retro | candidate |
 | Voice | 1× (last 2026-12-13) | ? | from retro | candidate |
+| New content work starts at channel/QUALITY_STANDARD.md and follows its gates | 1× (last 2026-12-13) | ? | from retro | candidate |
 
 ## Done

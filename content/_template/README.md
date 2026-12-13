@@ -1,3 +1,5 @@
+**Minimum standard: `channel/QUALITY_STANDARD.md`. Work through `status.md` top to bottom: every box is a gate.**
+
 # Video: <title>
 
 <one line: format, length>. **Read status.md first** (what is done, what is open, checklist).

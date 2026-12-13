@@ -2,6 +2,13 @@
 
 Claude, GPT/Codex, Gemini, Cursor, a new chat or a new teammate: start here. The file is plain markdown, so no special tooling is needed.
 
+## This repo makes content: the minimum quality standard comes first
+Before ANY work on a video, Short, thumbnail, title, description or post, read **`channel/QUALITY_STANDARD.md`**
+(Albert, 13 Dec 2026). It is the minimum standard for every piece of content and it lists the gates in order: rules
+`channel/RULES.md` (R1-R13), known flaws `channel/SCRIPT_FLAWS.md`, checklists `channel/CHECKLIST.md` and each video's
+`status.md`. Never skip a gate. Fresh-agent cold reviews of the script and of the pictures are mandatory. Albert's
+notes go back into the repo the same day.
+
 ## Read in this order (about 5 minutes)
 0. `.agent-team.yaml` (if present): where THIS repo keeps its handover, decisions and checks. Use those files; don't create copies
 1. `continuity/PROTOCOL.md`: how work is handed over and resumed
