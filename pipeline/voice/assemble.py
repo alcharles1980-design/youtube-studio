@@ -2,7 +2,7 @@
 usage: python assemble.py LINES.json WAV_DIR OUT_DIR [HOOK_PARAGRAPHS=9]
 writes OUT_DIR/hook.wav, body.wav (mastered, -16 LUFS), sentences.json and hook_durs.json (timings for the renderer;
 copy those two JSON files into the video folder's voice/)."""
-import json, numpy as np, soundfile as sf, subprocess, sys, os
+import os, json, numpy as np, soundfile as sf, subprocess, sys, os
 LINES, WAV, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; HOOK = int(sys.argv[4]) if len(sys.argv) > 4 else 9
 os.makedirs(OUT, exist_ok=True)
 rows = json.load(open(LINES))
@@ -23,13 +23,15 @@ for i, r in enumerate(rows):
     if words <= 6: pause += 0.15
     if nxt is None or nxt['p'] != r['p']: pause += 0.30
     if nxt is not None and nxt['sec'] != r['sec']: pause += 0.75
-    if part == 'hook': pause = 0.45 if words <= 6 else 0.28
+    if part == 'hook':   # punchy hook (13 Dec 2026): short gaps; HOOK_GAP env overrides (seconds)
+        pause = float(os.environ.get('HOOK_GAP', '0.12')) + (0.1 if r['text'].rstrip().endswith('?') else 0)
     seg = np.concatenate([a, np.zeros(int(sr * pause), np.float32)])
     d = len(seg) / sr
     if part == 'hook': hookd.append(d)
     recs.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], t0=round(t[part] + (1000 if part == 'body' else 0), 3), dur=round(d, 3)))
     out[part].append(seg); t[part] += d
 for part in out:
+    if not out[part]: continue
     sf.write(f'{OUT}/{part}_raw.wav', np.concatenate(out[part]), sr)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'{OUT}/{part}_raw.wav', '-f', 'lavfi', '-t', str(t[part] + 2), '-i', f'anoisesrc=color=brown:amplitude=0.0012:sample_rate={sr}',
         '-filter_complex', '[0:a]highpass=f=70,equalizer=f=180:t=q:w=1:g=1.2,equalizer=f=3200:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,aecho=0.8:0.5:18:0.05[v];[v][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=8[o]',
