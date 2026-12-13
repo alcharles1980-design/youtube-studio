@@ -87,8 +87,8 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 - **Listen like a viewer (Albert's v5 notes, 13 Dec 2026):** `listen_check.py` now also flags UNCLEAR? words (a slurred
   word can still transcribe right), RUSHED END? and ENDS RISING/FLAT?; listen to every flag and swap the take.
   `pick_takes.py` now avoids takes with an unclear word or a squeezed last word. Every chapter opens with a bridge line;
-  check stills 0.5 s either side of each chapter break (clean cut, no picture held 4+ s; `stills_prep.py` map flags
-  HOLD?). Read every list aloud; one name per company in a sentence; give actions to who does them (SCRIPT_FLAWS
+  check the seam sheets at each chapter break (`seam_stills.py`: a clean cut, the chapter title alone, no hold into
+  the cut). Read every list aloud; one name per company in a sentence; give actions to who does them (SCRIPT_FLAWS
   F26, M15-M19, V11-V12, P20-P21).
 - **Before the render (gate 7b):** `python pipeline/qa/seam_stills.py WORK` after `render_video.py VIDEO WORK --stills`
   (~9 min): hold map 0 HIGH, MEDIUMs answered, every seam sheet looked at. On v5 it found both chapter holds before render.
