@@ -157,3 +157,11 @@ for sec in re.split(r"\n## ", spoken_md if 'spoken_md' in globals() else txt):
         retro = re.search(r"\b(letter|wrote|writes|later|looking back|reckoned|recalled|called it|said)\b", s_, re.I)
         if ys and not retro and not re.search(r"\b(from|between|since)\s+(1[89]\d\d|20\d\d)\b", s_):
             seen = max(seen, max(ys))
+print("\nKNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)")
+import os
+_kw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_wrong.tsv")
+for row in open(_kw):
+    if row.startswith("#") or not row.strip(): continue
+    pat, fid, why = (row.rstrip("\n").split("\t") + ["", ""])[:3]
+    for s_ in sents:
+        if re.search(pat, s_, re.I): print(f"  [{fid}] {why}: {s_[:120]}")

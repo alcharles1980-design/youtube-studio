@@ -1,0 +1,11 @@
+# Wordings that were already wrong once (SCRIPT_FLAWS "Wrong" examples). ai_tells.py flags them so a rewrite can't bring them back.
+# regex	flaw	why. Add a line whenever a flaw is logged whose wrong wording could come back. Patterns are case-insensitive.
+\bas if it were its own\b|\binvest all of it\b	N7	overclaim: insurers must hold reserves; say "got to invest that money"
+\bmoney (went into|underneath|behind the deal)\b.*\b(railway|BNSF|deal)\b|\bfloat (bought|paid for)\b	N9	money flow said too directly: the parent bought BNSF, partly with shares
+\b(first full year|runs as well) without Buffett\b	N10	Buffett was chairman through 2026: "with Buffett no longer in charge"
+\bThe (coins|money) arrive[s]? now\b|\. The storms (don't|arrive later)\.	F7	clipped parallel pair
+\bcheaper than (lending|the safest borrower)\b	M1	says the opposite of the point
+\bas always\b	F25	channel-context phrase not true yet
+\bit cost them nothing\b	N14	one year's truth said as a rule
+\bfits that warning\b	N13	a link no source makes
+^The storms (don.t|arrive later)\.$	F7	clipped parallel pair (split form)

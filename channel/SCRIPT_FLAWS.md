@@ -74,6 +74,7 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | N13 | An unsupported link between two true facts | "...and the third quarter's drop fits that warning" (the source never connects them) | State both facts and let the viewer connect them, or cite a source that makes the link. |
 | N14 | One year's truth said as a rule | "Berkshire got to invest that money, and it cost them nothing" (true of 2025, not of every year: about half of 38 years were profitable) | Scope it: "And in 2025, instead of paying for it, Berkshire was paid..." |
 | N15 | A source note too thin to re-check | "Abel's letter on GEICO" with no wording or date; reinsurer "50 years" with no source | Every Sources line gives the document, its date and the figure or exact words used. No source, no claim: soften it ("for decades") or cut it. |
+| N16 | A rewrite brings back a flaw already on this list | Draft 4 of the pilot, fixing round-1 findings, brought back N7 ("as if it were its own"), N9 ("that money went into a railway"), N10 ("without Buffett") and F7 ("The storms don't.") | Before saving any rewrite, re-read this file's Wrong examples. `ai_tells.py` now flags wording in `pipeline/qa/known_wrong.tsv`: add a line there for every new flaw whose wrong wording could come back. [auto] KNOWN-WRONG |
 
 ## D. Voice (synthetic narrator)
 
@@ -125,8 +126,8 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 
 ## How to review a script (before every voicing)
 1. **Outline first** (gate 2a): `outline.md` exists and Albert or a reviewer has seen it before drafting.
-2. `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT and TIME RUNS BACKWARDS must be
-   empty; read every other flag aloud and fix or justify it.
+2. `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG
+   must be empty; read every other flag aloud and fix or justify it.
 3. Read the whole script aloud as one passage, then hunt sections A, B and C line by line. For section C, put every number,
    date, name and quote next to its Sources line (N4, N15): no source line, no claim.
 4. After ANY rewrite: `python pipeline/qa/fact_diff.py git:HEAD:<script> <script>`. Every change it lists must be intended
@@ -138,4 +139,4 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
    the source before changing the script (the pilot's $10,000 "fail" was the old note's error). Save each round in `audits/`.
 6. After edits: rebuild voice/lines.json, check that no overlay step is lost and that the on-screen words still match (P6, P7).
 7. Add any new flaw to this file the same session, with its example and, where it can be caught by code, a check in
-   `ai_tells.py` or `fact_diff.py`.
+   `ai_tells.py` or `fact_diff.py`, and its wrong wording in `pipeline/qa/known_wrong.tsv`.
