@@ -1,0 +1,15 @@
+{
+  "storage": "Hugging Face dataset Greattests/youtube-studio-media (private)",
+  "repo_id": "Greattests/youtube-studio-media",
+  "folder": "videos/2026-12-12-buffett-real-engine/",
+  "files": {
+    "final/upload-1080p.mp4": "the file to upload to YouTube (H.264, 1920x1080, 30 fps, 15:40, ~368 MB)",
+    "final/master-1080p.mp4": "full-quality master, same edit (~2.2 GB)",
+    "final/thumbnail.png": "thumbnail 1280x720",
+    "previews/v3-phone-720p.mp4": "small preview for phones",
+    "voice/hook.wav": "mastered narration for the hook (36.5 s)",
+    "voice/body.wav": "mastered narration for everything after the hook",
+    "voice/chatterbox_sentence_clips.tar": "raw Chatterbox clip per sentence (index = row in voice/lines.json)",
+    "render/hook-v4.mp4": "rendered hook with sound"
+  }
+}

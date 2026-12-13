@@ -1,7 +1,8 @@
 """Script -> lines.json for Chatterbox: split sentences, narrator normalisation (say.py), Chatterbox respellings, numbers to words.
 usage: python prep_lines.py script.md lines.json"""
 import re, json, sys
-sys.path.insert(0, '/home/claude/youtube-studio/.claude/skills/capital-unwrapped-brand/scripts')
+import pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / '.claude/skills/capital-unwrapped-brand/scripts'))
 from say import normalize
 from num2words import num2words
 CB = {"GEICO's": "Guy-co's", "GEICO": "Guy-co"}   # Chatterbox says "GE-ico"

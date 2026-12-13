@@ -1,16 +1,50 @@
-# Status
+# Status and checklist: <title>
 
-| Stage | Done | Notes |
-|---|---|---|
-| brief | [ ] | |
-| script | [ ] | |
-| voice | [ ] | |
-| render | [ ] | |
-| package (title, thumbnail, SEO, chapters) | [ ] | |
-| review | [ ] | |
-| Albert approved | [ ] | |
-| uploaded | [ ] | video id: |
-| 7-day / 28-day review | [ ] | |
+**Now:** <stage>. **Waiting on:** <who / what>.
+Tick a box only when the check has actually been run; write the date and what was found.
 
-- Media location:
-- Spend: $ (also logged in sessions/costs.csv)
+## 1. Idea and research
+- [ ] Topic chosen from search demand and trends
+- [ ] Top 1-2 competing videos watched with Gemini; at least 2 of their gaps fixed (rule R4)
+- [ ] Every number sourced and dated (script.md Sources); VERIFY items resolved
+
+## 2. Script (script.md)
+- [ ] Hook: biggest number first by 0:10, twist and question by ~0:35 (rule R2)
+- [ ] Fairness on contested claims: the paper's counterpoint and authors' AQR disclosure included (rule R5)
+- [ ] `python pipeline/qa/ai_tells.py script.md`: AI phrases removed, rhythm varied
+- [ ] Channel's own perspective present ("our arithmetic", "our view") - YouTube inauthentic-content policy
+- [ ] No advice; ends "Educational only. Not investment advice."
+
+## 3. Voice (voice/)
+- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check script.md` read-back list reviewed (years, names)
+- [ ] Voiced with Chatterbox voice D (pipeline/voice/README.md)
+- [ ] Listen-back check: audits/listen-check-chatterbox-*.md - only number formatting and name spellings flagged
+- [ ] Pauses vary by sentence / paragraph / chapter; mastered to -16 LUFS
+
+## 4. Pictures (visuals/)
+- [ ] Backgrounds made (Cloudflare FLUX.2 klein 4B with style references; prompts in visuals/background_prompts.py)
+- [ ] Background audit: no fake lettering, no empty halves, no wrong-era objects (15 redrawn 12 Dec)
+- [ ] Check stills looked at before the full render (`render_video.py --stills`)
+- [ ] Overlap check: no card or stamp hidden behind a headline or name card (10 fixed 12 Dec)
+- [ ] At least 15 picture changes a minute (rule R1)
+
+## 5. Render
+- [ ] Rendered (pipeline/render/engine/render_video.py)
+- [ ] Watched by Claude at key points; sound in sync
+- [ ] Watched in full by Albert
+
+## 6. Package
+- [ ] Thumbnail (thumbnail/make_thumbnail.py), readable at phone size
+- [ ] Title, description (first two lines carry the search words), 8 chapters, 12 tags: metadata.json, UPLOAD.md
+- [ ] Description says the narration is a synthetic voice
+
+## 7. Publish and learn
+- [ ] Albert approved
+- [ ] Uploaded (Education; not for kids; altered/synthetic: No) - video id:
+- [ ] 7-day review (/yt-retention) - [ ] 28-day review
+
+## Where the big files are
+Hugging Face dataset `Greattests/youtube-studio-media` (private), folder `videos/<this folder name>/`; list in media.json.
+
+## Spend
+$ (also logged in sessions/costs.csv)

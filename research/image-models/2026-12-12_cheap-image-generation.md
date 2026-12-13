@@ -24,7 +24,7 @@
 - Worker `cu-imagegen` on Albert's Cloudflare account (AI binding), key in `~/.config/cu/imagegen.env`
   (the worker stores only its SHA-256). A fresh workspace needs a new key + redeploy with the new hash.
 - Prompt: start with "Match the drawing style, line weight and colour palette of the reference images exactly" + palette + "no words".
-- Refs: `content/2026-12-pilot-buffett/backgrounds/omaha_street.jpg` and `coins_klein4.jpg` (resize to 672x384).
+- Refs: `content/2026-12-12-buffett-real-engine/visuals/backgrounds/omaha_street.jpg` and `coins_klein4.jpg` (resize to 672x384).
 - Python urllib needs a User-Agent header or Cloudflare returns 403.
 
 ## Other routes (not needed now)

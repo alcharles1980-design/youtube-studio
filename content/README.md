@@ -1,4 +1,8 @@
 # Videos: one folder per video, named `yyyy-mm-dd-slug`
 
-Copy `_template/` to start. Text files live here in git; media (voice, renders, clips, final.mp4) does not: it goes to
-Hugging Face storage and `status.md` records where. Stages and tools: `pipeline/PIPELINE.md`.
+Start a new video by copying `_template/`. Each folder holds everything a person or any AI needs to understand, change and
+rebuild that video: `README.md` (file map + how to change things), `status.md` (checklist and current state), `brief.md`,
+`script.md`, `voice/`, `visuals/`, `thumbnail/`, `metadata.json`, `UPLOAD.md`, `audits/`, `drafts/`.
+Text and small images live here in git. Big media (narration audio, renders, final videos) does not: it goes to the private
+Hugging Face dataset `Greattests/youtube-studio-media` under `videos/<folder name>/`, listed in the folder's `media.json`.
+Worked example: `2026-12-12-buffett-real-engine/`. Stages and tools: `pipeline/PIPELINE.md`.
