@@ -5,21 +5,30 @@ exaggeration 0.65, cfg_weight 0.35 (the job's defaults; 0.45 / 0.4 were the v1-v
 **Standard from 13 Dec 2026 (rule R13, punchy but flowing):** livelier settings (exaggeration 0.65, cfg_weight 0.35),
 FOUR takes of every line, and the takes picked together so the read sounds like one performance.
 1. `python prep_lines.py script.md lines.json` (say.py years/names + Chatterbox respellings + numbers in words).
-2. Upload lines.json and job_full.py to the private HF dataset Greattests/cu-tts-test under a new prefix, run `job_full.py`
-   as an HF Job on t4-small with env `VOICE_PREFIX=<prefix> EXAG=0.65 CFG=0.35 SEEDS=2000,3000,4000` (plus a second job
-   with no SEEDS for the 1000+i take; it uses the same R13 defaults). About $0.80 for ~170 lines and four takes. Output <prefix>/wav.tar.
+2. `python pipeline/voice/launch_job.py <prefix> voice/lines.json` (dry run: prints the cost), then add `--go`. Run it
+   twice on the same prefix: once plain (the 1000+i take, writes `<prefix>/wav.tar`) and once with
+   `--seeds 2000,3000,4000` (writes `<prefix>/wav_seeds.tar`), so four takes a line. About $0.60-0.80 in all for ~170
+   lines; log it in sessions/costs.csv. Untar both into take folders for step 3.
 3. `python pick_takes.py lines.json PICK_DIR TAKE_DIR [TAKE_DIR ...]`: Whisper accuracy (numbers included), pitch
    kept close between neighbouring lines, statements ending falling, clean tails; best path over the whole read.
 4. Hook gaps: write `voice/hook_gaps.json` (one gap per hook line): ~0.18 s when the next line continues the thought,
    ~0.30-0.45 s where the story turns, ~0.3 s before the question. Without the file, assemble.py uses the same rule.
-5. `python assemble.py lines.json PICK_DIR/wav OUT 9` -> hook.wav, body.wav, sentences.json, hook_durs.json (mastered,
+5. `python assemble.py lines.json PICK_DIR/wav OUT N` (N = hook paragraphs, the same N as `HOOK_PARAGRAPHS` in
+   spec.py) -> hook.wav, body.wav, sentences.json, hook_sentences.json, body_sentences.json, hook_durs.json (mastered,
    -16 LUFS). Optional hook speed-up: `ffmpeg -af atempo=1.04` at most, and divide hook_durs by the same factor.
-6. `python pipeline/qa/listen_check.py hook.wav hook_sentences.json` and the same for body: only name spellings or
+6. `python pipeline/qa/listen_check.py hook.wav hook_sentences.json` and `... body.wav body_sentences.json`: only name spellings or
    number formatting may be flagged; any NUMBER? line means a take said a wrong number: re-pick or re-voice that line.
 7. Hook punches and effects: `voice/hook_punch.json` (zoom punch on key words, `hit` for a shake on the biggest
    numbers, at most 2-3 slammed phrases with `txt`, each starting as the phrase starts and gone before the scene cuts)
    and a sparse effects list mixed with `python pipeline/audio/sfx.py hook_sfx.json hook.wav hook_mix.wav`
    (hits on the biggest numbers, a whoosh only where the story turns, nothing over sad or serious lines).
+
+8. For the opening test and the full render, copy `hook_mix.wav` over `WORK/voice/hook.wav` (the renderer reads hook.wav).
+
+Pronunciation: names and abbreviations the voice says wrongly go in ONE place per engine: Chatterbox respellings in
+`prep_lines.py` (`CB`), Kokoro respellings in the brand skill's `say.py` (`PRON`); never respell inside script.md.
+`listen_check.py` confirms them. New names on a new topic (e.g. Vanguard, Bogle, S&P, SPIVA, ETF): voice one test line
+each first.
 
 Older steps (v3, kept for reference):
 1. `python prep_lines.py script.md lines.json` (say.py years/names + Chatterbox respellings + numbers in words).

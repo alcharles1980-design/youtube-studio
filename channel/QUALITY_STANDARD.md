@@ -43,10 +43,10 @@ The detail lives in four files; this page is the map and the order:
 | # | Stage | Done when | How |
 |---|---|---|---|
 | 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4) | `research/`, NexLev, web |
-| 2a | **Story outline** | `outline.md` filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending); a fresh agent can name the main question and each chapter's turn | `content/_template/outline.md` |
+| 1b | **Story outline** | `outline.md` filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending); a fresh agent can name the main question and each chapter's turn | `content/_template/outline.md` |
 | 2 | Script | written from the approved outline; R2 hook; R10 natural speech; channel's own view present; no advice | `script.md` |
 | 3 | Own script pass | `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG empty; every number, date, name and quote beside its Sources line (document, date, figure or exact words: N15); read aloud as one passage; every SCRIPT_FLAWS A/B/C entry checked | |
-| 4 | **Script cold review** | fresh agent with `pipeline/qa/cold_review_prompt.md`: scorecard **85+ and fact integrity PASS**; every REAL finding fixed; after any rewrite `pipeline/qa/fact_diff.py` shows only intended changes; at most three fix rounds, then Albert decides; review saved in `audits/` | Agent tool, reviewer type |
+| 4 | **Script cold review** | fresh agent with `pipeline/qa/cold_review_prompt.md`: scorecard **85+ and fact integrity PASS**; every REAL finding fixed; after any rewrite `pipeline/qa/fact_diff.py` shows only intended changes; at most three fix rounds, then Albert decides; review saved in `audits/` | a fresh agent: Claude's Agent tool (reviewer type), or any new chat given only the prompt file and the repo |
 | 5 | Lines | `python pipeline/voice/prep_lines.py script.md voice/lines.json`; `say.py --check` read-back reviewed | |
 | 6 | Pictures | backgrounds (no lettering, full-bleed, right era, crop drawn borders); spec.py beats meet R1 | `pipeline/cf_image.py`, `visuals/` |
 | 7 | **Pictures cold review** | check stills of every scene (estimated timings are fine) reviewed against SCRIPT_FLAWS E; then a fresh agent with `pipeline/qa/visual_review_prompt.md`; REAL findings fixed and re-shot | SCRIPT_FLAWS "How to review the pictures" |
@@ -62,6 +62,9 @@ a chart or a fact elsewhere.
 
 ## 3. Any other content (Shorts, thumbnails, titles, descriptions, posts)
 The same bar applies, sized to the piece:
+- **Shorts are BLOCKED until a Shorts tool exists** (13 Dec 2026 cold-start test): the render engine is 16:9 only and
+  there is no 9:16 re-layout or burned-in caption code. Tell Albert; do not improvise one inside a video's folder.
+  Building it is in projects/youtube-studio/ROADMAP.md, "Before video 2".
 - **Shorts** are normally cut from a long video (channel/blueprints/5-shorts.md) and link to it. A stand-alone Short
   is allowed only if Albert asks for one. It goes through the same gates, and its "opening test" (gate 9) is the whole
   Short. Use the template's status.md; skip the long-video-only boxes (chapters) and write "n/a (Short)" beside them.

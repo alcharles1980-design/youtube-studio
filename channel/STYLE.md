@@ -34,7 +34,7 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 - Narrator: **Chatterbox "voice D"** shaped on our Kokoro am_fenrir clip (Albert, 12 Dec 2026), at the R13 settings
   (13 Dec 2026): four takes a line picked as one performance (pipeline/voice/README.md). Kokoro am_fenrir 0.9 = free fallback only.
 
-## Pilot look (Dec 2026 pilots; superseded for the channel once C is final)
+## Pilot look (Dec 2026 pilots): SUPERSEDED, look C is final. Do not use the dark palette or music below; only the Shorts layout numbers (1080x1920, caption box near y 1650) still apply
 
 ## Palette (dark explainer look)
 | Role | Hex |

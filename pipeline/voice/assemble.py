@@ -47,6 +47,9 @@ for part in out:
 for r in recs:
     if r['p'] >= HOOK: r['t0'] = round(r['t0'] - 1000, 3)
 json.dump(recs, open(f'{OUT}/sentences.json', 'w'), indent=0)
+# one file per part for listen_check.py (each on its own clock)
+json.dump([r for r in recs if r['p'] < HOOK], open(f'{OUT}/hook_sentences.json', 'w'), indent=0)
+json.dump([r for r in recs if r['p'] >= HOOK], open(f'{OUT}/body_sentences.json', 'w'), indent=0)
 hook_lines = [r['text'] for r in rows if r['p'] < HOOK]
 json.dump({'lines': hook_lines, 'durs': hookd}, open(f'{OUT}/hook_durs.json', 'w'))
 print('hook', round(t['hook'], 1), 'body', round(t['body'], 1), 'sentences', len(recs))

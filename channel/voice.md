@@ -29,7 +29,7 @@ sentences told as a story, ideas linked (rule R10: no bullet-point narration). P
 
 ## My format
 
-Shorts: 30-60 seconds, vertical 9:16. Long videos: 6-10 minutes, 16:9.
+Shorts: 30-60 seconds, vertical 9:16. Long videos: 12-16 minutes, 16:9 (the category blueprint can set its own range).
 No intro, no channel name at the start, no subscribe pitch before the payoff.
 Never on camera. Visuals: animated charts, counters, kinetic text, simple 2D illustrations.
 Every video ends with: "Educational only. Not investment advice."

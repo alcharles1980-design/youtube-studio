@@ -1,5 +1,20 @@
 # YouTube Studio: roadmap
 
+## Before video 2 (from the cold-start test, 13 Dec 2026): tooling a new topic needs
+Each item is a gap a fresh session hit when planning "How index funds took over Wall Street". Fix in this order:
+1. Render engine: make the pilot-only scene kinds (timeline, float, ruler, years, formula, paper card, end card) take
+   their text, data and sources from the spec (`pipeline/render/engine/README.md` lists them).
+2. Check-stills prep tool: estimated timings from lines.json (~2.6 words a second), the sentence-to-overlay map and
+   contact sheets in the names `pipeline/qa/visual_review_prompt.md` expects (gate 7 is done by hand today).
+3. Opening test: a `--hook-only` render of the first ~45 s that uses `voice/hook_mix.wav` (gate 9 is glue code today).
+4. Shorts: a 9:16 re-layout, burned-in captions, a new voiced first line, folder convention, link to the long video.
+   Until then Shorts are blocked (QUALITY_STANDARD section 3).
+5. Hook page: a stub `visuals/hook_page.py` in `content/_template/` with generic scene types, and a short "how to write a
+   hook page" note (the pilot's is a hand-written animation).
+6. `research/video-notes/watchrun.py`: take the watch list, output folder and tool path as arguments.
+Done on 13 Dec 2026: voice job crash (ONLY) fixed; `pipeline/voice/launch_job.py`; seeds job writes its own tar;
+assemble.py writes hook_sentences.json / body_sentences.json; listen_check path; UPLOAD template; zz- copies ignored.
+
 ## Phase 1: setup (now)
 - [x] Repo from agent-team-template; project registered
 - [x] Channel bible draft (`channel/`), pipeline doc, video folder template, production playbook

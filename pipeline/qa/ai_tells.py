@@ -61,7 +61,7 @@ for a, b in zip(sents, sents[1:]):
 print("\nUNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)")
 from collections import Counter
 FREQ = Counter(re.findall(r"[a-z']{5,}", spoken.lower()))
-STOP = {'buffett', 'berkshire', 'dollars', 'billion', 'million', 'percent', 'which', 'their', 'there', 'about', 'would',
+STOP = {'dollars', 'billion', 'million', 'percent', 'which', 'their', 'there', 'about', 'would',
         'could', 'every', 'other', 'years', 'where', 'after', 'before', 'first'}
 for i in range(len(sents) - 2):
     w = [re.findall(r"[a-z']{5,}", s_.lower()) for s_ in sents[i:i+3]]

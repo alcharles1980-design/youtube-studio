@@ -58,12 +58,12 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Covers the strongest objection (what a sharp viewer would say we left out)
 - [ ] One or two light jokes
 - [ ] No "wait for the end" teasing
-- [ ] 10-20 minutes for long videos, nothing padded
+- [ ] Long videos 12-16 minutes (or the blueprint's range), nothing padded
 
 ## Look and sound
 - [ ] Simple, clean 2D animation and charts in our house style
 - [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
-- [ ] No music until Albert picks a licensed track (QUALITY_STANDARD 1.7); then quiet under the voice
+- [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice
 - [ ] AI disclosure box ticked if realistic AI footage is used
 
 ## Ending and after upload

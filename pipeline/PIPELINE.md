@@ -10,10 +10,10 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 | 4 | Voice | **Chatterbox voice D** at the R13 settings: four takes a line, `pipeline/voice/pick_takes.py` picks them as one performance, hook gaps by meaning; Kokoro Fenrir = free fallback; then `pipeline/qa/listen_check.py` (numbers checked); hook punches + `pipeline/audio/sfx.py` | `voice/*.json` in git; audio on HF | ~$0.80 a video |
 | 5 | Visuals: animated | Backgrounds: Cloudflare FLUX.2 klein 4B (`pipeline/cf_image.py`); scenes: `pipeline/render/engine/` (spec.py per video, `render_video.py`) | `visuals/` in git; renders on HF | ~$0.10 a video |
 | 6 | Visuals: realistic clips (optional) | Kie.ai Seedance 2 Fast (proven, `pipeline/kie_client.py`); Wan 2.2 on HF Jobs (proven, `pipeline/hf_wan_*.py`) | `clips/` | ~$0.06/s Seedance 480p; ~$0.20 a clip Wan |
-| 7 | Edit + captions | FFmpeg concat (`-c copy`), audio mux, burnt-in captions from the script timings | `final.mp4` (Hugging Face storage) | $0 |
+| 7 | Edit + captions | FFmpeg concat (`-c copy`), audio mux, burnt-in captions from the script timings | `upload-1080p.mp4` and the master (Hugging Face `videos/<folder>/`, listed in `media.json`) | $0 |
 | 8 | Packaging | /yt-package (title + thumbnail as a pair), thumbnail drawn in code | `metadata.json`, `thumbnail.png` | $0 |
 | 9 | SEO + chapters | /yt-seo, /yt-chapters | `metadata.json` | $0 |
-| 10 | Review | reviewer agent from a fresh context: facts, policy (`channel/POLICY.md`), phone legibility | `review.md` | $0 |
+| 10 | Review | reviewer agent from a fresh context: facts, policy (`channel/POLICY.md`), phone legibility | `content/<folder>/audits/` | $0 |
 | 11 | Upload | YouTube Data API (planned; private until the API audit passes) | video id in `status.md` | free (quota 100 uploads/day) |
 | 12 | Learn | /yt-retention and /yt-audit on Studio data after 7 and 28 days; retro | `results.md`, `learning/retros/` | $0 |
 
@@ -27,7 +27,7 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 - Never in git (see `.gitignore`). Finished videos, narration and renders: private Hugging Face dataset `Greattests/youtube-studio-media`, folder `videos/<video folder>/` (created 12 Dec 2026), listed in each video's `media.json`.
 
 ## Code
-- `pipeline/render/*.py`: the two pilot renderers (interest-rate Short, structured-products explainer). Next step: a shared
+- `pipeline/render/engine/`: the channel renderer (README there). `pipeline/render/*.py` and `buffett_hook/` are older pilot code, kept for reference only.
   `scenes.py` library (title card, counter, bar chart, comparison, caption box) so a new video is a script, not code.
 - `pipeline/tts/`: (old, 9-11 Dec tests only; the channel voice is pipeline/voice/) Kokoro (model `kokoro-v1.0.onnx` + `voices-v1.0.bin` from the kokoro-onnx GitHub releases; voices am_michael, af_heart; speed 1.08-1.1; 24 kHz).
 - `pipeline/kie_client.py`: Kie.ai create / wait / credit (key from `~/.config/kie/kie.env`).

@@ -17,3 +17,9 @@ Spec reference (overlay kinds): `kin` headline strip · `card` kick/big/x/y · `
 `jar` · `formula` · `float` · `timeline` · `years` · `scale` · `ruler`/`rulerv` · `paper` · `endcard`. Paragraph keys: `bg`
 (background name or 'paper'), `cam` (zoom from, zoom to, focus x, focus y), `rain`, `drip`, `chapter` (n, title).
 Verified 12 Dec 2026: rebuilt the Buffett pilot's pages byte-for-byte (beats, paragraphs, hook) from its folder.
+
+**PILOT-ONLY scene kinds (13 Dec 2026, cold-start test): their words and numbers are written into `page_tmpl.html`, not
+taken from the spec, so on another topic they would put Buffett text on screen.** Do not use `timeline`, `float`,
+`ruler`/`rulerv`, `years`, `formula`, `paper` (the paper card) or `endcard` on another video until they read their
+text, data and sources from the spec (open item in projects/youtube-studio/ROADMAP.md, "Before video 2"). Every other
+kind takes all its text from the spec.

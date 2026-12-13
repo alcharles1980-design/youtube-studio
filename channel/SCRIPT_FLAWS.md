@@ -125,7 +125,7 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 4. Add every new kind of picture flaw to this section.
 
 ## How to review a script (before every voicing)
-1. **Outline first** (gate 2a): `outline.md` exists and Albert or a reviewer has seen it before drafting.
+1. **Outline first** (gate 1b): `outline.md` exists and Albert or a reviewer has seen it before drafting.
 2. `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG
    must be empty; read every other flag aloud and fix or justify it.
 3. Read the whole script aloud as one passage, then hunt sections A, B and C line by line. For section C, put every number,

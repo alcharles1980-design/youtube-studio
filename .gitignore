@@ -20,3 +20,4 @@ content/*/voice/*
 !content/*/voice/.keep
 content/*/render/
 content/*/clips/
+content/zz-*/

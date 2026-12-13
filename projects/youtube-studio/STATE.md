@@ -29,6 +29,7 @@
   ("opening test 2", approved by Albert 13 Dec 01:55).
 
 ## Next step
+A new request from Albert takes priority over this list; the Buffett v5 work waits.
 - v5: re-voice the whole script to R13 (four takes, pick_takes.py), punches and sparse effects through the body,
   check stills and cold visual review, opening test, full render, chapters, HF upload, Albert's watch-through.
 - Then: the next topic from content/topics/, following channel/QUALITY_STANDARD.md from step 1.

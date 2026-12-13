@@ -9,6 +9,12 @@ Before ANY work on a video, Short, thumbnail, title, description or post, read *
 `status.md`. Never skip a gate. Fresh-agent cold reviews of the script and of the pictures are mandatory. Albert's
 notes go back into the repo the same day.
 
+For any AI, not only Claude: a "fresh agent" is a new chat given only the prompt file (e.g.
+`pipeline/qa/cold_review_prompt.md`) and the repo; a `/yt-x` command means "read `.claude/skills/yt-x/SKILL.md` and
+follow it"; with no hooks, run `bash scripts/session.sh start` and `end` yourself. The trading rules below (Alpaca,
+backtest costs, A-E grades) do not apply to content: videos are judged only by QUALITY_STANDARD. Known tooling gaps
+before video 2 (Shorts, pilot-only scene kinds, check-stills prep) are listed in projects/youtube-studio/ROADMAP.md.
+
 ## Read in this order (about 5 minutes)
 0. `.agent-team.yaml` (if present): where THIS repo keeps its handover, decisions and checks. Use those files; don't create copies
 1. `continuity/PROTOCOL.md`: how work is handed over and resumed
@@ -16,7 +22,7 @@ notes go back into the repo the same day.
 3. `projects/<project>/PROJECT.md` (charter and standing rules), then `STATE.md` (current truth). Also the root `CLAUDE.md` if it exists: it holds this repo's own rules, and they apply to every model, not just Claude
 4. `memory/MEMORY.md` + `memory/DECISIONS.md`: learnings and decisions (never re-decide)
 5. `integrations/REGISTRY.md` + `data/CATALOG.md`: what we connect to and which data we use
-6. `skills/INDEX.md` (in `.claude/skills/`): procedures that already exist (use them; don't reinvent)
+6. `.claude/skills/INDEX.md`: procedures that already exist (use them; don't reinvent)
 7. `learning/QUEUE.md` (run `python scripts/learn.py` to build it): open lessons. Check whether the skill you're about to use has unapplied lessons in its `LEARNINGS.md`
 
 No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff.sh`). It contains all of the above in one file.
