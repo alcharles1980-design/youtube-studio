@@ -28,3 +28,5 @@ Overall 80, fact integrity FAIL. The scores were: hook 72, story 80, ear 70, AI 
 - Card checks before building the pictures: "Pie 1980-2017" period, the National Indemnity results chart source, and citing the
   10-K for the 2010 deal.
 - Rebuild voice/lines.json at re-voice.
+
+Albert's decision (13 Dec 2026, 02:42 ET): keep the approved opening. The hook length is an accepted exception for this video only.
