@@ -1,0 +1,3689 @@
+[
+ {
+  "line": 0,
+  "pick": "s4000/wav/091_4000.wav",
+  "acc": 1.0,
+  "med": 144.4,
+  "live": 5.0,
+  "endr": 0.75,
+  "tail": 0.09,
+  "heard": "And the pile did something a bank loan never does.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 123.5,
+    "live": 2.76,
+    "endr": 0.89,
+    "tail": 0.08,
+    "heard": "and the pile did something a bank loan never does.",
+    "path": "base/wav/091.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.3,
+    "live": 3.75,
+    "endr": 0.76,
+    "tail": 0.08,
+    "heard": "And the pile did something a bank loan never does.",
+    "path": "s2000/wav/091_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.1,
+    "live": 3.45,
+    "endr": 1.0,
+    "tail": 0.04,
+    "heard": "and the pile did something a bank loan never does.",
+    "path": "s3000/wav/091_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 144.4,
+    "live": 5.0,
+    "endr": 0.75,
+    "tail": 0.09,
+    "heard": "And the pile did something a bank loan never does.",
+    "path": "s4000/wav/091_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 1,
+  "pick": "base/wav/092.wav",
+  "acc": 1.0,
+  "med": 144.8,
+  "live": 4.74,
+  "endr": 1.0,
+  "tail": 0.03,
+  "heard": "It didn't shrink when claims were paid, because by then, a new policy had usually replaced the old one.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 144.8,
+    "live": 4.74,
+    "endr": 1.0,
+    "tail": 0.03,
+    "heard": "It didn't shrink when claims were paid, because by then, a new policy had usually replaced the old one.",
+    "path": "base/wav/092.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 138.6,
+    "live": 5.17,
+    "endr": 0.94,
+    "tail": 0.01,
+    "heard": "It didn't shrink when claims were paid because by then, a new policy had usually replaced the old one.",
+    "path": "s2000/wav/092_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.9,
+    "live": 3.73,
+    "endr": 0.82,
+    "tail": 0.04,
+    "heard": "It didn't shrink when claims were paid, because by then, a new policy had usually replaced the old one.",
+    "path": "s3000/wav/092_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 146.9,
+    "live": 3.92,
+    "endr": 0.78,
+    "tail": 0.04,
+    "heard": "It didn't shrink when claims were paid, because by then, a new policy had usually replaced the old one.",
+    "path": "s4000/wav/092_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 2,
+  "pick": "s3000/wav/093_3000.wav",
+  "acc": 1.0,
+  "med": 140.3,
+  "live": 2.98,
+  "endr": 0.93,
+  "tail": 0.08,
+  "heard": "As Berkshire wrote more policies, the pile grew with it.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 160.2,
+    "live": 2.7,
+    "endr": 0.95,
+    "tail": 0.06,
+    "heard": "As Berkshire wrote more policies, the pile grew with it.",
+    "path": "base/wav/093.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 152.1,
+    "live": 3.16,
+    "endr": 0.94,
+    "tail": 0.22,
+    "heard": "As Berkshire wrote more policies, the pile grew with it.",
+    "path": "s2000/wav/093_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 2.98,
+    "endr": 0.93,
+    "tail": 0.08,
+    "heard": "As Berkshire wrote more policies, the pile grew with it.",
+    "path": "s3000/wav/093_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 3,
+  "pick": "base/wav/094.wav",
+  "acc": 1.0,
+  "med": 127.9,
+  "live": 3.42,
+  "endr": 0.9,
+  "tail": 0.09,
+  "heard": "So it behaved like money that never had to be paid back all at once.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 127.9,
+    "live": 3.42,
+    "endr": 0.9,
+    "tail": 0.09,
+    "heard": "So it behaved like money that never had to be paid back all at once.",
+    "path": "base/wav/094.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 148.6,
+    "live": 3.13,
+    "endr": 1.92,
+    "tail": 0.08,
+    "heard": "so it behaved like money that never had to be paid back all at once.",
+    "path": "s2000/wav/094_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.0,
+    "live": 3.18,
+    "endr": 1.16,
+    "tail": 0.22,
+    "heard": "so it behaved like money that never had to be paid back all at once.",
+    "path": "s3000/wav/094_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 4,
+  "pick": "base/wav/095.wav",
+  "acc": 1.0,
+  "med": 133.9,
+  "live": 4.68,
+  "endr": 1.0,
+  "tail": 0.15,
+  "heard": "It went from about $20 million in 1967 to $46 billion by 2004 and $73 billion by 2012.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 133.9,
+    "live": 4.68,
+    "endr": 1.0,
+    "tail": 0.15,
+    "heard": "It went from about $20 million in 1967 to $46 billion by 2004 and $73 billion by 2012.",
+    "path": "base/wav/095.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 150.3,
+    "live": 4.24,
+    "endr": 1.08,
+    "tail": 0.14,
+    "heard": "It went from about $20 million in 1967 to $46 billion by 2004 and $73 billion by 2012.",
+    "path": "s2000/wav/095_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 164.9,
+    "live": 4.3,
+    "endr": 1.3,
+    "tail": 0.23,
+    "heard": "It went from about $20 million in 1967 to $46 billion by 2004 and $73 billion by 2012.",
+    "path": "s3000/wav/095_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 3.81,
+    "endr": 0.75,
+    "tail": 0.18,
+    "heard": "It went from about $20 million in 1967 to $46 billion by 2004 and $73 billion by 2012.",
+    "path": "s4000/wav/095_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 5,
+  "pick": "s4000/wav/096_4000.wav",
+  "acc": 1.0,
+  "med": 126.4,
+  "live": 3.92,
+  "endr": 0.86,
+  "tail": 0.24,
+  "heard": "That was the year Buffett said his insurers made an underwriting profit for the tenth year in a row.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 126.4,
+    "live": 3.92,
+    "endr": 0.86,
+    "tail": 0.24,
+    "heard": "That was the year Buffett said his insurers made an underwriting profit for the tenth year in a row.",
+    "path": "s4000/wav/096_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 6,
+  "pick": "s2000/wav/097_2000.wav",
+  "acc": 1.0,
+  "med": 135.5,
+  "live": 3.68,
+  "endr": 0.86,
+  "tail": 0.08,
+  "heard": "By the end of 2025, it had reached about 176 billion.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 137.0,
+    "live": 3.88,
+    "endr": 0.83,
+    "tail": 0.04,
+    "heard": "by the end of 2025, it had reached about 176 billion.",
+    "path": "base/wav/097.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 3.68,
+    "endr": 0.86,
+    "tail": 0.08,
+    "heard": "By the end of 2025, it had reached about 176 billion.",
+    "path": "s2000/wav/097_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 2.7,
+    "endr": 0.85,
+    "tail": 0.04,
+    "heard": "By the end of 2025, it had reached about 176 billion.",
+    "path": "s3000/wav/097_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 136.3,
+    "live": 3.5,
+    "endr": 0.92,
+    "tail": 0.04,
+    "heard": "by the end of 2025, it had reached about 176 billion.",
+    "path": "s4000/wav/097_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 7,
+  "pick": "s2000/wav/098_2000.wav",
+  "acc": 0.963,
+  "med": 138.6,
+  "live": 4.11,
+  "endr": 0.72,
+  "tail": 0.07,
+  "heard": "By our arithmetic, that's growth of about 17% a year for 58 years.",
+  "all": [
+   {
+    "acc": 0.963,
+    "med": 149.9,
+    "live": 3.24,
+    "endr": 1.04,
+    "tail": 0.2,
+    "heard": "By our arithmetic, that's growth of about 17% a year for 58 years.",
+    "path": "base/wav/098.wav"
+   },
+   {
+    "acc": 0.963,
+    "med": 138.6,
+    "live": 4.11,
+    "endr": 0.72,
+    "tail": 0.07,
+    "heard": "By our arithmetic, that's growth of about 17% a year for 58 years.",
+    "path": "s2000/wav/098_2000.wav"
+   },
+   {
+    "acc": 0.963,
+    "med": 153.4,
+    "live": 3.57,
+    "endr": 1.86,
+    "tail": 0.1,
+    "heard": "By our arithmetic, that's growth of about 17% a year for 58 years.",
+    "path": "s3000/wav/098_3000.wav"
+   },
+   {
+    "acc": 0.963,
+    "med": 131.6,
+    "live": 3.8,
+    "endr": 1.02,
+    "tail": 0.07,
+    "heard": "By our arithmetic, that's growth of about 17% a year, for 58 years.",
+    "path": "s4000/wav/098_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 8,
+  "pick": "s3000/wav/099_3000.wav",
+  "acc": 1.0,
+  "med": 140.3,
+  "live": 3.79,
+  "endr": 1.0,
+  "tail": 0.17,
+  "heard": "And that gave Buffett the one thing most investors find hardest of all, which is the ability to wait.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 138.2,
+    "live": 3.77,
+    "endr": 2.06,
+    "tail": 0.17,
+    "heard": "And that gave Buffett the one thing most investors find hardest of all, which is the ability to wait.",
+    "path": "base/wav/099.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.1,
+    "live": 3.8,
+    "endr": 1.27,
+    "tail": 0.09,
+    "heard": "And that gave Buffett the one thing most investors find hardest of all, which is the ability to wait.",
+    "path": "s2000/wav/099_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 3.79,
+    "endr": 1.0,
+    "tail": 0.17,
+    "heard": "And that gave Buffett the one thing most investors find hardest of all, which is the ability to wait.",
+    "path": "s3000/wav/099_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 139.4,
+    "live": 4.06,
+    "endr": 1.26,
+    "tail": 0.1,
+    "heard": "And that gave Buffett the one thing most investors find hardest of all, which is the ability to wait.",
+    "path": "s4000/wav/099_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 9,
+  "pick": "s2000/wav/100_2000.wav",
+  "acc": 1.0,
+  "med": 142.7,
+  "live": 3.43,
+  "endr": 0.83,
+  "tail": 0.2,
+  "heard": "With that much money behind it, Berkshire could take on something as big as a railway.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 144.4,
+    "live": 3.96,
+    "endr": 1.0,
+    "tail": 0.28,
+    "heard": "With that much money behind it, Berkshire could take on something as big as a railway.",
+    "path": "base/wav/100.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 3.43,
+    "endr": 0.83,
+    "tail": 0.2,
+    "heard": "With that much money behind it, Berkshire could take on something as big as a railway.",
+    "path": "s2000/wav/100_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 138.6,
+    "live": 4.49,
+    "endr": 0.81,
+    "tail": 0.07,
+    "heard": "With that much money behind it, Berkshire could take on something as big as a railway.",
+    "path": "s3000/wav/100_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.9,
+    "live": 3.73,
+    "endr": 1.54,
+    "tail": 0.15,
+    "heard": "With that much money behind it, Berkshire could take on something as big as a railway.",
+    "path": "s4000/wav/100_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 10,
+  "pick": "s4000/wav/101_4000.wav",
+  "acc": 1.0,
+  "med": 143.1,
+  "live": 4.05,
+  "endr": 0.85,
+  "tail": 0.09,
+  "heard": "In February 2010, Berkshire finished buying BNSF, one of America's largest railways, paying about $26 billion for the shares it didn't already own.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 4.08,
+    "endr": 0.76,
+    "tail": 0.06,
+    "heard": "In February 2010, Berkshire finished buying BNSF, one of America's largest railways, paying about $26 billion for the shares it didn't already own.",
+    "path": "base/wav/101.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 133.9,
+    "live": 4.44,
+    "endr": 0.8,
+    "tail": 0.08,
+    "heard": "In February 2010, Berkshire finished buying BNSF, one of America's largest railways, paying about $26 billion for the shares it didn't already own.",
+    "path": "s2000/wav/101_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 4.76,
+    "endr": 0.69,
+    "tail": 0.42,
+    "heard": "In February 2010, Berkshire finished buying BNSF, one of America's largest railways, paying about $26 billion for the shares it didn't already own.",
+    "path": "s3000/wav/101_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.1,
+    "live": 4.05,
+    "endr": 0.85,
+    "tail": 0.09,
+    "heard": "In February 2010, Berkshire finished buying BNSF, one of America's largest railways, paying about $26 billion for the shares it didn't already own.",
+    "path": "s4000/wav/101_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 11,
+  "pick": "s3000/wav/102_3000.wav",
+  "acc": 1.0,
+  "med": 143.5,
+  "live": 4.42,
+  "endr": 1.0,
+  "tail": 0.1,
+  "heard": "Counting its earlier stake and the railway's debt, the deal was worth about $44 billion, the largest in Berkshire's history at the time.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 4.49,
+    "endr": 0.82,
+    "tail": 0.06,
+    "heard": "Counting its earlier stake and the railway's debt, the deal was worth about $44 billion, the largest in Berkshire's history at the time.",
+    "path": "base/wav/102.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 133.1,
+    "live": 4.17,
+    "endr": 0.9,
+    "tail": 0.2,
+    "heard": "Counting its earlier stake and the railway's debt, the deal was worth about $44 billion, the largest in Berkshire's history at the time.",
+    "path": "s2000/wav/102_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.5,
+    "live": 4.42,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "Counting its earlier stake and the railway's debt, the deal was worth about $44 billion, the largest in Berkshire's history at the time.",
+    "path": "s3000/wav/102_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 152.9,
+    "live": 3.88,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "Counting its earlier stake and the railway's debt, the deal was worth about $44 billion, the largest in Berkshire's history at the time.",
+    "path": "s4000/wav/102_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 12,
+  "pick": "base/wav/103.wav",
+  "acc": 1.0,
+  "med": 143.9,
+  "live": 4.01,
+  "endr": 0.74,
+  "tail": 0.06,
+  "heard": "By the end of that year, Berkshire's float had reached about $66 billion, and the insurers made an underwriting profit again.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 143.9,
+    "live": 4.01,
+    "endr": 0.74,
+    "tail": 0.06,
+    "heard": "By the end of that year, Berkshire's float had reached about $66 billion, and the insurers made an underwriting profit again.",
+    "path": "base/wav/103.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 139.4,
+    "live": 3.41,
+    "endr": 0.78,
+    "tail": 0.26,
+    "heard": "By the end of that year, Berkshire's float had reached about $66 billion, and the insurers made an underwriting profit again.",
+    "path": "s2000/wav/103_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 4.46,
+    "endr": 0.8,
+    "tail": 0.03,
+    "heard": "By the end of that year, Berkshire's float had reached about $66 billion, and the insurers made an underwriting profit again.",
+    "path": "s3000/wav/103_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 139.8,
+    "live": 4.03,
+    "endr": 0.8,
+    "tail": 0.01,
+    "heard": "By the end of that year, Berkshire's float had reached about $66 billion, and the insurers made an underwriting profit again.",
+    "path": "s4000/wav/103_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 13,
+  "pick": "s2000/wav/104_2000.wav",
+  "acc": 1.0,
+  "med": 159.3,
+  "live": 4.27,
+  "endr": 1.79,
+  "tail": 0.17,
+  "heard": "So the money behind Berkshire cost less than nothing that year.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 159.3,
+    "live": 4.27,
+    "endr": 1.79,
+    "tail": 0.17,
+    "heard": "So the money behind Berkshire cost less than nothing that year.",
+    "path": "s2000/wav/104_2000.wav"
+   }
+  ]
+ },
+ {
+  "line": 14,
+  "pick": "base/wav/105.wav",
+  "acc": 1.0,
+  "med": 150.3,
+  "live": 4.53,
+  "endr": 0.61,
+  "tail": 0.24,
+  "heard": "The railway has paid off ever since, and in 2025 alone, BNSF paid Berkshire $4.4 billion in dividends.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 150.3,
+    "live": 4.53,
+    "endr": 0.61,
+    "tail": 0.24,
+    "heard": "The railway has paid off ever since, and in 2025 alone, BNSF paid Berkshire $4.4 billion in dividends.",
+    "path": "base/wav/105.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 133.9,
+    "live": 4.45,
+    "endr": 0.87,
+    "tail": 0.01,
+    "heard": "The railway has paid off ever since, and in 2025 alone, BNSF paid Berkshire $4.4 billion in dividends.",
+    "path": "s2000/wav/105_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 153.8,
+    "live": 4.02,
+    "endr": 1.86,
+    "tail": 0.23,
+    "heard": "The railway has paid off ever since, and in 2025 alone, BNSF paid Berkshire $4.4 billion in dividends.",
+    "path": "s3000/wav/105_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 162.0,
+    "live": 3.94,
+    "endr": 1.14,
+    "tail": 0.1,
+    "heard": "The railway has paid off ever since, and, in 2025 alone, BNSF paid Berkshire $4.4 billion in dividends.",
+    "path": "s4000/wav/105_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 15,
+  "pick": "base/wav/106.wav",
+  "acc": 1.0,
+  "med": 131.6,
+  "live": 2.66,
+  "endr": 0.97,
+  "tail": 0.06,
+  "heard": "That's the difference float made.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 131.6,
+    "live": 2.66,
+    "endr": 0.97,
+    "tail": 0.06,
+    "heard": "That's the difference float made.",
+    "path": "base/wav/106.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 126.4,
+    "live": 3.16,
+    "endr": 1.0,
+    "tail": 0.25,
+    "heard": "That's the difference, float made.",
+    "path": "s3000/wav/106_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 285.4,
+    "live": 0.0,
+    "endr": 1.0,
+    "tail": 0.32,
+    "heard": "That's the difference float made.",
+    "path": "s4000/wav/106_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 16,
+  "pick": "base/wav/107.wav",
+  "acc": 1.0,
+  "med": 137.0,
+  "live": 4.95,
+  "endr": 0.93,
+  "tail": 0.08,
+  "heard": "Most insurers keep their float in bonds and earn bond rates.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 137.0,
+    "live": 4.95,
+    "endr": 0.93,
+    "tail": 0.08,
+    "heard": "Most insurers keep their float in bonds and earn bond rates.",
+    "path": "base/wav/107.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 126.4,
+    "live": 5.08,
+    "endr": 0.71,
+    "tail": 0.23,
+    "heard": "Most insurers keep their float in bonds and earn bond rates.",
+    "path": "s3000/wav/107_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.5,
+    "live": 4.05,
+    "endr": 0.94,
+    "tail": 0.1,
+    "heard": "Most insurers keep their float in bonds and earn bond rates.",
+    "path": "s4000/wav/107_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 17,
+  "pick": "s2000/wav/108_2000.wav",
+  "acc": 1.0,
+  "med": 138.6,
+  "live": 4.12,
+  "endr": 0.89,
+  "tail": 0.39,
+  "heard": "Berkshire could buy whole businesses that throw off cash every year and that cash bought still more.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 148.6,
+    "live": 4.06,
+    "endr": 1.07,
+    "tail": 0.03,
+    "heard": "Berkshire could buy whole businesses that throw off cash every year, and that cash bought still more.",
+    "path": "base/wav/108.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 138.6,
+    "live": 4.12,
+    "endr": 0.89,
+    "tail": 0.39,
+    "heard": "Berkshire could buy whole businesses that throw off cash every year and that cash bought still more.",
+    "path": "s2000/wav/108_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 157.9,
+    "live": 2.57,
+    "endr": 1.12,
+    "tail": 0.12,
+    "heard": "Berkshire could buy whole businesses that throw off cash every year and that cash bought still more.",
+    "path": "s3000/wav/108_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 4.58,
+    "endr": 1.01,
+    "tail": 0.08,
+    "heard": "Berkshire could buy whole businesses that throw off cash every year and that cash bought still more.",
+    "path": "s4000/wav/108_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 18,
+  "pick": "s4000/wav/109_4000.wav",
+  "acc": 0.833,
+  "med": 144.4,
+  "live": 3.86,
+  "endr": 1.98,
+  "tail": 0.26,
+  "heard": "Three researchers, Andrea Frisini, David Cavalaire, and Lasse Haye Pedersen, published a paper in 2018 called Buffett's Alpha.",
+  "all": [
+   {
+    "acc": 0.833,
+    "med": 144.4,
+    "live": 3.86,
+    "endr": 1.98,
+    "tail": 0.26,
+    "heard": "Three researchers, Andrea Frisini, David Cavalaire, and Lasse Haye Pedersen, published a paper in 2018 called Buffett's Alpha.",
+    "path": "s4000/wav/109_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 19,
+  "pick": "s2000/wav/110_2000.wav",
+  "acc": 1.0,
+  "med": 152.1,
+  "live": 4.57,
+  "endr": 0.74,
+  "tail": 0.02,
+  "heard": "They wanted to know where Berkshire's extra return came from.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 125.3,
+    "live": 2.89,
+    "endr": 1.01,
+    "tail": 0.03,
+    "heard": "They wanted to know where Berkshire's extra return came from.",
+    "path": "base/wav/110.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 152.1,
+    "live": 4.57,
+    "endr": 0.74,
+    "tail": 0.02,
+    "heard": "They wanted to know where Berkshire's extra return came from.",
+    "path": "s2000/wav/110_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 128.6,
+    "live": 3.87,
+    "endr": 0.91,
+    "tail": 0.02,
+    "heard": "They wanted to know where Berkshire's extra return came from.",
+    "path": "s3000/wav/110_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 126.4,
+    "live": 3.3,
+    "endr": 0.92,
+    "tail": 0.09,
+    "heard": "They wanted to know where Berkshire's extra return came from.",
+    "path": "s4000/wav/110_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 20,
+  "pick": "s3000/wav/111_3000.wav",
+  "acc": 1.0,
+  "med": 142.7,
+  "live": 3.19,
+  "endr": 0.96,
+  "tail": 0.06,
+  "heard": "all three were at AQR, an investment firm that sells strategies built on similar ideas, so they aren't neutral observers.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 128.6,
+    "live": 3.24,
+    "endr": 0.91,
+    "tail": 0.14,
+    "heard": "All three were at AQR, an investment firm that sells strategies built on similar ideas, so they aren't neutral observers.",
+    "path": "base/wav/111.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 149.5,
+    "live": 3.71,
+    "endr": 1.91,
+    "tail": 0.18,
+    "heard": "All three were at AQR, an investment firm that sells strategies built on similar ideas so they aren't neutral observers.",
+    "path": "s2000/wav/111_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 3.19,
+    "endr": 0.96,
+    "tail": 0.06,
+    "heard": "all three were at AQR, an investment firm that sells strategies built on similar ideas, so they aren't neutral observers.",
+    "path": "s3000/wav/111_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 152.1,
+    "live": 4.71,
+    "endr": 1.88,
+    "tail": 0.26,
+    "heard": "All three were at AQR, an investment firm that sells strategies built on similar ideas, so they aren't neutral observers.",
+    "path": "s4000/wav/111_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 21,
+  "pick": "base/wav/112.wav",
+  "acc": 1.0,
+  "med": 143.1,
+  "live": 2.89,
+  "endr": 0.77,
+  "tail": 0.11,
+  "heard": "They started by confirming just how unusual Berkshire was.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 143.1,
+    "live": 2.89,
+    "endr": 0.77,
+    "tail": 0.11,
+    "heard": "They started by confirming just how unusual Berkshire was.",
+    "path": "base/wav/112.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 146.9,
+    "live": 4.61,
+    "endr": 1.29,
+    "tail": 0.1,
+    "heard": "They started by confirming just how unusual Berkshire was.",
+    "path": "s2000/wav/112_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 117.9,
+    "live": 3.19,
+    "endr": 0.94,
+    "tail": 0.09,
+    "heard": "They started by confirming just how unusual Berkshire was.",
+    "path": "s3000/wav/112_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 130.9,
+    "live": 2.5,
+    "endr": 1.0,
+    "tail": 0.08,
+    "heard": "They started by confirming just how unusual Berkshire was.",
+    "path": "s4000/wav/112_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 22,
+  "pick": "s4000/wav/113_4000.wav",
+  "acc": 0.974,
+  "med": 142.7,
+  "live": 4.71,
+  "endr": 0.85,
+  "tail": 0.38,
+  "heard": "From 1976 to 2017, its stock beat the return on Treasury bills by an average of 18.6% a year.",
+  "all": [
+   {
+    "acc": 0.974,
+    "med": 141.1,
+    "live": 2.86,
+    "endr": 0.91,
+    "tail": 0.02,
+    "heard": "From 1976 to 2017, its stock beat the return on Treasury bills by an average of 18.6% a year.",
+    "path": "base/wav/113.wav"
+   },
+   {
+    "acc": 0.974,
+    "med": 146.9,
+    "live": 3.97,
+    "endr": 0.9,
+    "tail": 0.11,
+    "heard": "From 1976 to 2017, its stock beat the return on Treasury bills by an average of 18.6% a year.",
+    "path": "s2000/wav/113_2000.wav"
+   },
+   {
+    "acc": 0.974,
+    "med": 145.6,
+    "live": 3.63,
+    "endr": 0.74,
+    "tail": 0.26,
+    "heard": "From 1976 to 2017, its stock beat the return on Treasury bills by an average of 18.6% a year.",
+    "path": "s3000/wav/113_3000.wav"
+   },
+   {
+    "acc": 0.974,
+    "med": 142.7,
+    "live": 4.71,
+    "endr": 0.85,
+    "tail": 0.38,
+    "heard": "From 1976 to 2017, its stock beat the return on Treasury bills by an average of 18.6% a year.",
+    "path": "s4000/wav/113_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 23,
+  "pick": "s4000/wav/114_4000.wav",
+  "acc": 0.962,
+  "med": 141.9,
+  "live": 3.62,
+  "endr": 0.91,
+  "tail": 0.2,
+  "heard": "Its sharp ratio, which measures the return you get for each unit of risk, was 0.79, compared with 0.49 for the stock market as a whole.",
+  "all": [
+   {
+    "acc": 0.962,
+    "med": 144.4,
+    "live": 4.68,
+    "endr": 0.77,
+    "tail": 0.02,
+    "heard": "Its sharp ratio, which measures the return you get for each unit of risk, was 0.79 compared with 0.49 for the stock market as a whole.",
+    "path": "base/wav/114.wav"
+   },
+   {
+    "acc": 0.962,
+    "med": 152.1,
+    "live": 4.01,
+    "endr": 1.46,
+    "tail": 0.18,
+    "heard": "Its sharp ratio, which measures the return you get for each unit of risk, was 0.79, compared with 0.49 for the stock market as a whole.",
+    "path": "s2000/wav/114_2000.wav"
+   },
+   {
+    "acc": 0.962,
+    "med": 141.9,
+    "live": 3.94,
+    "endr": 0.82,
+    "tail": 0.05,
+    "heard": "Its sharp ratio, which measures the return you get for each unit of risk, was 0.79, compared with 0.49 for the stock market as a whole.",
+    "path": "s3000/wav/114_3000.wav"
+   },
+   {
+    "acc": 0.962,
+    "med": 141.9,
+    "live": 3.62,
+    "endr": 0.91,
+    "tail": 0.2,
+    "heard": "Its sharp ratio, which measures the return you get for each unit of risk, was 0.79, compared with 0.49 for the stock market as a whole.",
+    "path": "s4000/wav/114_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 24,
+  "pick": "s3000/wav/115_3000.wav",
+  "acc": 1.0,
+  "med": 133.5,
+  "live": 2.87,
+  "endr": 2.14,
+  "tail": 0.18,
+  "heard": "No US stock or mutual fund with a 40-year history did better.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 133.5,
+    "live": 2.87,
+    "endr": 2.14,
+    "tail": 0.18,
+    "heard": "No US stock or mutual fund with a 40-year history did better.",
+    "path": "s3000/wav/115_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 25,
+  "pick": "s4000/wav/116_4000.wav",
+  "acc": 1.0,
+  "med": 135.5,
+  "live": 3.38,
+  "endr": 0.71,
+  "tail": 0.11,
+  "heard": "Then they turned to the balance sheet.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 3.38,
+    "endr": 0.71,
+    "tail": 0.11,
+    "heard": "Then they turned to the balance sheet.",
+    "path": "s4000/wav/116_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 26,
+  "pick": "s3000/wav/117_3000.wav",
+  "acc": 0.93,
+  "med": 134.7,
+  "live": 3.39,
+  "endr": 0.78,
+  "tail": 0.05,
+  "heard": "On average, Berkshire invested about $1.70 for every dollar of its own money, which is another way of saying it used leverage.",
+  "all": [
+   {
+    "acc": 0.93,
+    "med": 138.2,
+    "live": 4.19,
+    "endr": 0.84,
+    "tail": 0.04,
+    "heard": "On average, Berkshire invested about $1.70 for every dollar of its own money, which is another way of saying it used leverage.",
+    "path": "base/wav/117.wav"
+   },
+   {
+    "acc": 0.93,
+    "med": 125.7,
+    "live": 3.31,
+    "endr": 0.83,
+    "tail": 0.07,
+    "heard": "On average, Berkshire invested about $1.70 for every dollar of its own money, which is another way of saying it used leverage.",
+    "path": "s2000/wav/117_2000.wav"
+   },
+   {
+    "acc": 0.93,
+    "med": 134.7,
+    "live": 3.39,
+    "endr": 0.78,
+    "tail": 0.05,
+    "heard": "On average, Berkshire invested about $1.70 for every dollar of its own money, which is another way of saying it used leverage.",
+    "path": "s3000/wav/117_3000.wav"
+   },
+   {
+    "acc": 0.93,
+    "med": 130.1,
+    "live": 3.99,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "on average, Berkshire invested about $1.70 for every dollar of its own money, which is another way of saying it used leverage.",
+    "path": "s4000/wav/117_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 27,
+  "pick": "s3000/wav/118_3000.wav",
+  "acc": 0.976,
+  "med": 134.7,
+  "live": 4.67,
+  "endr": 0.78,
+  "tail": 0.07,
+  "heard": "A big part of that borrowing was float, which they estimated made up about 35% of Berkshire's liabilities on average.",
+  "all": [
+   {
+    "acc": 0.976,
+    "med": 135.5,
+    "live": 4.45,
+    "endr": 1.18,
+    "tail": 0.15,
+    "heard": "A big part of that borrowing was float, which they estimated made up about 35% of Berkshire's liabilities on average.",
+    "path": "base/wav/118.wav"
+   },
+   {
+    "acc": 0.976,
+    "med": 142.7,
+    "live": 3.59,
+    "endr": 1.0,
+    "tail": 0.22,
+    "heard": "A big part of that borrowing was float, which they estimated made up about 35% of Berkshire's liabilities on average.",
+    "path": "s2000/wav/118_2000.wav"
+   },
+   {
+    "acc": 0.976,
+    "med": 134.7,
+    "live": 4.67,
+    "endr": 0.78,
+    "tail": 0.07,
+    "heard": "A big part of that borrowing was float, which they estimated made up about 35% of Berkshire's liabilities on average.",
+    "path": "s3000/wav/118_3000.wav"
+   },
+   {
+    "acc": 0.976,
+    "med": 140.3,
+    "live": 4.12,
+    "endr": 0.81,
+    "tail": 0.08,
+    "heard": "A big part of that borrowing was float, which they estimated made up about 35% of Berkshire's liabilities on average.",
+    "path": "s4000/wav/118_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 28,
+  "pick": "base/wav/119.wav",
+  "acc": 1.0,
+  "med": 134.3,
+  "live": 3.92,
+  "endr": 0.82,
+  "tail": 0.08,
+  "heard": "and that money was cheap.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 134.3,
+    "live": 3.92,
+    "endr": 0.82,
+    "tail": 0.08,
+    "heard": "and that money was cheap.",
+    "path": "base/wav/119.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 128.6,
+    "live": 3.61,
+    "endr": 1.0,
+    "tail": 0.11,
+    "heard": "And that money was cheap.",
+    "path": "s2000/wav/119_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 144.4,
+    "live": 3.32,
+    "endr": 1.12,
+    "tail": 0.07,
+    "heard": "and that money was cheap.",
+    "path": "s3000/wav/119_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 29,
+  "pick": "base/wav/120.wav",
+  "acc": 0.947,
+  "med": 168.7,
+  "live": 3.76,
+  "endr": 1.0,
+  "tail": 0.22,
+  "heard": "On average, it cost about three percentage points less than the US government pays on its short-term bills.",
+  "all": [
+   {
+    "acc": 0.947,
+    "med": 168.7,
+    "live": 3.76,
+    "endr": 1.0,
+    "tail": 0.22,
+    "heard": "On average, it cost about three percentage points less than the US government pays on its short-term bills.",
+    "path": "base/wav/120.wav"
+   }
+  ]
+ },
+ {
+  "line": 30,
+  "pick": "base/wav/121.wav",
+  "acc": 1.0,
+  "med": 158.3,
+  "live": 3.66,
+  "endr": 0.88,
+  "tail": 0.21,
+  "heard": "Berkshire was borrowing more cheaply than the government itself.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 158.3,
+    "live": 3.66,
+    "endr": 0.88,
+    "tail": 0.21,
+    "heard": "Berkshire was borrowing more cheaply than the government itself.",
+    "path": "base/wav/121.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 3.46,
+    "endr": 0.95,
+    "tail": 0.14,
+    "heard": "Berkshire was borrowing more cheaply than the government itself.",
+    "path": "s2000/wav/121_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 149.0,
+    "live": 3.22,
+    "endr": 1.0,
+    "tail": 0.15,
+    "heard": "Berkshire was borrowing more cheaply than the government itself.",
+    "path": "s3000/wav/121_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 123.9,
+    "live": 4.11,
+    "endr": 0.85,
+    "tail": 0.16,
+    "heard": "Berkshire was borrowing more cheaply than the government itself.",
+    "path": "s4000/wav/121_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 31,
+  "pick": "base/wav/122.wav",
+  "acc": 1.0,
+  "med": 146.9,
+  "live": 4.89,
+  "endr": 1.0,
+  "tail": 0.1,
+  "heard": "They also split Berkshire into two parts, the shares it held in public companies and the businesses it owned outright, like the railway.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 146.9,
+    "live": 4.89,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "They also split Berkshire into two parts, the shares it held in public companies and the businesses it owned outright, like the railway.",
+    "path": "base/wav/122.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 139.4,
+    "live": 3.68,
+    "endr": 0.95,
+    "tail": 0.15,
+    "heard": "They also split Berkshire into two parts \u2014 the shares it held in public companies and the businesses it owned outright, like the railway.",
+    "path": "s2000/wav/122_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 155.6,
+    "live": 4.24,
+    "endr": 1.14,
+    "tail": 0.32,
+    "heard": "They also split Berkshire into two parts, the shares it held in public companies and the businesses it owned outright, like the railway.",
+    "path": "s3000/wav/122_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 152.1,
+    "live": 3.8,
+    "endr": 1.03,
+    "tail": 0.1,
+    "heard": "They also split Berkshire into two parts, the shares it held in public companies and the businesses it owned outright, like the railway.",
+    "path": "s4000/wav/122_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 32,
+  "pick": "s3000/wav/123_3000.wav",
+  "acc": 1.0,
+  "med": 141.1,
+  "live": 4.9,
+  "endr": 0.76,
+  "tail": 0.09,
+  "heard": "On average, about two-thirds was in businesses it owned outright, and about a third in public shares.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 133.1,
+    "live": 3.59,
+    "endr": 0.47,
+    "tail": 0.16,
+    "heard": "On average, about two-thirds was in businesses it owned outright and about a third in public shares.",
+    "path": "base/wav/123.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 144.4,
+    "live": 3.18,
+    "endr": 0.82,
+    "tail": 0.1,
+    "heard": "On average, about two-thirds was in businesses it owned outright and about a third in public shares.",
+    "path": "s2000/wav/123_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.1,
+    "live": 4.9,
+    "endr": 0.76,
+    "tail": 0.09,
+    "heard": "On average, about two-thirds was in businesses it owned outright, and about a third in public shares.",
+    "path": "s3000/wav/123_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 148.6,
+    "live": 4.56,
+    "endr": 1.92,
+    "tail": 0.3,
+    "heard": "On average, about two-thirds was in businesses it owned outright and about a third in public shares.",
+    "path": "s4000/wav/123_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 33,
+  "pick": "s3000/wav/124_3000.wav",
+  "acc": 1.0,
+  "med": 155.6,
+  "live": 4.77,
+  "endr": 0.77,
+  "tail": 0.06,
+  "heard": "The surprising part came when they looked at what Buffett bought.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 121.4,
+    "live": 4.9,
+    "endr": 0.77,
+    "tail": 0.42,
+    "heard": "The surprising part came when they looked at what Buffett bought.",
+    "path": "base/wav/124.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 128.6,
+    "live": 5.11,
+    "endr": 2.22,
+    "tail": 0.24,
+    "heard": "The surprising part came when they looked at what Buffett bought.",
+    "path": "s2000/wav/124_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 155.6,
+    "live": 4.77,
+    "endr": 0.77,
+    "tail": 0.06,
+    "heard": "The surprising part came when they looked at what Buffett bought.",
+    "path": "s3000/wav/124_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 173.7,
+    "live": 5.07,
+    "endr": 1.09,
+    "tail": 0.18,
+    "heard": "The surprising part came when they looked at what Buffett bought.",
+    "path": "s4000/wav/124_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 34,
+  "pick": "s4000/wav/125_4000.wav",
+  "acc": 1.0,
+  "med": 149.0,
+  "live": 4.25,
+  "endr": 1.03,
+  "tail": 0.15,
+  "heard": "It was mostly safe, high-quality companies that don't swing wildly, bought at a discount.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 139.4,
+    "live": 4.68,
+    "endr": 1.62,
+    "tail": 0.2,
+    "heard": "It was mostly safe, high-quality companies that don't swing wildly, bought at a discount.",
+    "path": "base/wav/125.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 166.8,
+    "live": 3.38,
+    "endr": 1.0,
+    "tail": 0.12,
+    "heard": "It was mostly safe, high-quality companies that don't swing wildly, bought at a discount.",
+    "path": "s2000/wav/125_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.5,
+    "live": 3.42,
+    "endr": 1.02,
+    "tail": 0.2,
+    "heard": "It was mostly safe, high-quality companies that don't swing wildly, bought at a discount.",
+    "path": "s3000/wav/125_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 149.0,
+    "live": 4.25,
+    "endr": 1.03,
+    "tail": 0.15,
+    "heard": "It was mostly safe, high-quality companies that don't swing wildly, bought at a discount.",
+    "path": "s4000/wav/125_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 35,
+  "pick": "s4000/wav/126_4000.wav",
+  "acc": 1.0,
+  "med": 139.0,
+  "live": 5.01,
+  "endr": 0.7,
+  "tail": 0.29,
+  "heard": "Researchers, including two of these authors, had already spotted two patterns in the market.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 145.2,
+    "live": 5.0,
+    "endr": 0.76,
+    "tail": 0.04,
+    "heard": "Researchers, including two of these authors, had already spotted two patterns in the market.",
+    "path": "base/wav/126.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 138.2,
+    "live": 4.38,
+    "endr": 0.73,
+    "tail": 0.11,
+    "heard": "Researchers, including two of these authors, had already spotted two patterns in the market.",
+    "path": "s2000/wav/126_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 4.28,
+    "endr": 0.89,
+    "tail": 0.34,
+    "heard": "Researchers, including two of these authors, had already spotted two patterns in the market.",
+    "path": "s3000/wav/126_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 139.0,
+    "live": 5.01,
+    "endr": 0.7,
+    "tail": 0.29,
+    "heard": "Researchers, including two of these authors, had already spotted two patterns in the market.",
+    "path": "s4000/wav/126_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 36,
+  "pick": "s3000/wav/127_3000.wav",
+  "acc": 1.0,
+  "med": 132.4,
+  "live": 2.89,
+  "endr": 0.88,
+  "tail": 0.21,
+  "heard": "One is that calm, boring stocks tend to pay more than their risk suggests, because investors who can't borrow buy riskier stocks instead and push their prices up.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 3.76,
+    "endr": 2.07,
+    "tail": 0.1,
+    "heard": "One is that, calm, boring stocks tend to pay more than their risk suggests, because investors who can't borrow buy riskier stocks instead and push their prices up.",
+    "path": "base/wav/127.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 132.4,
+    "live": 2.89,
+    "endr": 0.88,
+    "tail": 0.21,
+    "heard": "One is that calm, boring stocks tend to pay more than their risk suggests, because investors who can't borrow buy riskier stocks instead and push their prices up.",
+    "path": "s3000/wav/127_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.0,
+    "live": 4.2,
+    "endr": 1.07,
+    "tail": 0.22,
+    "heard": "One is that calm, boring stocks tend to pay more than their risk suggests because investors who can't borrow buy riskier stocks instead and push their prices up.",
+    "path": "s4000/wav/127_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 37,
+  "pick": "s3000/wav/128_3000.wav",
+  "acc": 1.0,
+  "med": 148.2,
+  "live": 4.4,
+  "endr": 0.76,
+  "tail": 0.08,
+  "heard": "The other is that profitable, steady, well-run companies tend to beat the market, especially when you buy them at a fair price.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 146.0,
+    "live": 4.13,
+    "endr": 0.73,
+    "tail": 0.07,
+    "heard": "The other is that profitable, steady, well-run companies tend to beat the market, especially when you buy them at a fair price.",
+    "path": "base/wav/128.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 3.98,
+    "endr": 1.04,
+    "tail": 0.14,
+    "heard": "The other is that profitable, steady, well-run companies tend to beat the market, especially when you buy them at a fair price.",
+    "path": "s2000/wav/128_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 148.2,
+    "live": 4.4,
+    "endr": 0.76,
+    "tail": 0.08,
+    "heard": "The other is that profitable, steady, well-run companies tend to beat the market, especially when you buy them at a fair price.",
+    "path": "s3000/wav/128_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 158.8,
+    "live": 5.42,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "The other is that profitable, steady, well-run companies tend to beat the market, especially when you buy them at a fair price.",
+    "path": "s4000/wav/128_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 38,
+  "pick": "s4000/wav/129_4000.wav",
+  "acc": 1.0,
+  "med": 151.2,
+  "live": 3.91,
+  "endr": 0.79,
+  "tail": 0.11,
+  "heard": "So the researchers built a rule-based portfolio of that kind of stock and applied the same leverage and it explained much of Berkshire's performance.",
+  "all": [
+   {
+    "acc": 0.98,
+    "med": 152.1,
+    "live": 3.57,
+    "endr": 1.88,
+    "tail": 0.1,
+    "heard": "the researchers built a rule-based portfolio of that kind of stock and applied the same leverage, and it explained much of Berkshire's performance.",
+    "path": "base/wav/129.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 127.9,
+    "live": 3.0,
+    "endr": 1.0,
+    "tail": 0.02,
+    "heard": "So the researchers built a rule-based portfolio of that kind of stock and applied the same leverage, and it explained much of Berkshire's performance.",
+    "path": "s2000/wav/129_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 156.5,
+    "live": 3.25,
+    "endr": 1.14,
+    "tail": 0.26,
+    "heard": "So the researchers built a rule-based portfolio of that kind of stock and applied the same leverage, and it explained much of Berkshire's performance.",
+    "path": "s3000/wav/129_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 151.2,
+    "live": 3.91,
+    "endr": 0.79,
+    "tail": 0.11,
+    "heard": "So the researchers built a rule-based portfolio of that kind of stock and applied the same leverage and it explained much of Berkshire's performance.",
+    "path": "s4000/wav/129_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 39,
+  "pick": "base/wav/130.wav",
+  "acc": 1.0,
+  "med": 148.2,
+  "live": 3.27,
+  "endr": 0.77,
+  "tail": 0.09,
+  "heard": "Once they allowed for those styles, Buffett's extra return was no longer statistically significant.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 148.2,
+    "live": 3.27,
+    "endr": 0.77,
+    "tail": 0.09,
+    "heard": "Once they allowed for those styles, Buffett's extra return was no longer statistically significant.",
+    "path": "base/wav/130.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 3.82,
+    "endr": 0.74,
+    "tail": 0.06,
+    "heard": "Once they allowed for those styles, Buffett's extra return was no longer statistically significant.",
+    "path": "s2000/wav/130_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 155.6,
+    "live": 4.27,
+    "endr": 1.25,
+    "tail": 0.09,
+    "heard": "Once they allowed for those styles, Buffett's extra return was no longer statistically significant.",
+    "path": "s3000/wav/130_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 146.9,
+    "live": 3.61,
+    "endr": 0.74,
+    "tail": 0.06,
+    "heard": "Once they allowed for those styles, Buffett's extra return was no longer statistically significant.",
+    "path": "s4000/wav/130_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 40,
+  "pick": "s2000/wav/131_2000.wav",
+  "acc": 1.0,
+  "med": 140.7,
+  "live": 3.12,
+  "endr": 0.83,
+  "tail": 0.11,
+  "heard": "They concluded that his returns appear to be neither luck nor magic, but a reward for leveraging cheap, safe, quality stocks.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 158.3,
+    "live": 4.68,
+    "endr": 1.8,
+    "tail": 0.28,
+    "heard": "They concluded that his returns appear to be neither luck nor magic, but a reward for leveraging cheap, safe quality stocks.",
+    "path": "base/wav/131.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.7,
+    "live": 3.12,
+    "endr": 0.83,
+    "tail": 0.11,
+    "heard": "They concluded that his returns appear to be neither luck nor magic, but a reward for leveraging cheap, safe, quality stocks.",
+    "path": "s2000/wav/131_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 131.6,
+    "live": 4.01,
+    "endr": 0.99,
+    "tail": 0.08,
+    "heard": "They concluded that his returns appear to be neither luck nor magic, but a reward for leveraging cheap, safe quality stocks.",
+    "path": "s3000/wav/131_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 4.24,
+    "endr": 2.03,
+    "tail": 0.33,
+    "heard": "They concluded that his returns appear to be neither luck nor magic, but a reward for leveraging cheap, safe, quality stocks.",
+    "path": "s4000/wav/131_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 41,
+  "pick": "s4000/wav/132_4000.wav",
+  "acc": 1.0,
+  "med": 135.5,
+  "live": 4.69,
+  "endr": 0.78,
+  "tail": 0.06,
+  "heard": "One finding does cut the other way though.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 162.6,
+    "live": 3.96,
+    "endr": 1.34,
+    "tail": 0.1,
+    "heard": "One finding does cut the other way, though.",
+    "path": "base/wav/132.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 124.2,
+    "live": 3.59,
+    "endr": 0.8,
+    "tail": 0.06,
+    "heard": "One finding does cut the other way, though.",
+    "path": "s2000/wav/132_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 151.2,
+    "live": 3.33,
+    "endr": 1.89,
+    "tail": 0.13,
+    "heard": "One finding does cut the other way though.",
+    "path": "s3000/wav/132_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 4.69,
+    "endr": 0.78,
+    "tail": 0.06,
+    "heard": "One finding does cut the other way though.",
+    "path": "s4000/wav/132_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 42,
+  "pick": "s4000/wav/133_4000.wav",
+  "acc": 1.0,
+  "med": 141.5,
+  "live": 3.78,
+  "endr": 0.94,
+  "tail": 0.08,
+  "heard": "The shares Berkshire picked on the stock market did better than the businesses it owned outright.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 146.9,
+    "live": 3.0,
+    "endr": 0.73,
+    "tail": 0.13,
+    "heard": "The shares Berkshire picked on the stock market did better than the businesses it owned outright.",
+    "path": "base/wav/133.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.5,
+    "live": 3.76,
+    "endr": 0.97,
+    "tail": 0.1,
+    "heard": "The shares Berkshire picked on the stock market did better than the businesses it owned outright.",
+    "path": "s2000/wav/133_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 4.03,
+    "endr": 2.0,
+    "tail": 0.08,
+    "heard": "The shares Berkshire picked on the stock market did better than the businesses it owned outright.",
+    "path": "s3000/wav/133_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.5,
+    "live": 3.78,
+    "endr": 0.94,
+    "tail": 0.08,
+    "heard": "The shares Berkshire picked on the stock market did better than the businesses it owned outright.",
+    "path": "s4000/wav/133_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 43,
+  "pick": "s4000/wav/134_4000.wav",
+  "acc": 1.0,
+  "med": 141.9,
+  "live": 4.22,
+  "endr": 0.73,
+  "tail": 0.22,
+  "heard": "That suggests his stock picking added something real, even if it followed rules you could write down.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 5.29,
+    "endr": 0.84,
+    "tail": 0.06,
+    "heard": "That suggests his stock picking added something real, even if it followed rules you could write down.",
+    "path": "base/wav/134.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 136.7,
+    "live": 6.14,
+    "endr": 0.85,
+    "tail": 0.08,
+    "heard": "That suggests his stock picking added something real, even if it followed rules you could write down.",
+    "path": "s2000/wav/134_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 130.9,
+    "live": 4.59,
+    "endr": 0.77,
+    "tail": 0.18,
+    "heard": "That suggests his stock picking added something real, even if it followed rules you could write down.",
+    "path": "s3000/wav/134_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.9,
+    "live": 4.22,
+    "endr": 0.73,
+    "tail": 0.22,
+    "heard": "That suggests his stock picking added something real, even if it followed rules you could write down.",
+    "path": "s4000/wav/134_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 44,
+  "pick": "base/wav/135.wav",
+  "acc": 1.0,
+  "med": 153.8,
+  "live": 5.27,
+  "endr": 0.87,
+  "tail": 0.26,
+  "heard": "None of this makes his genius just a formula.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 153.8,
+    "live": 5.27,
+    "endr": 0.87,
+    "tail": 0.26,
+    "heard": "None of this makes his genius just a formula.",
+    "path": "base/wav/135.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 4.88,
+    "endr": 1.0,
+    "tail": 0.04,
+    "heard": "None of this makes his genius just a formula.",
+    "path": "s2000/wav/135_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 145.6,
+    "live": 4.34,
+    "endr": 1.96,
+    "tail": 0.1,
+    "heard": "None of this makes his genius just a formula.",
+    "path": "s3000/wav/135_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.5,
+    "live": 2.78,
+    "endr": 1.0,
+    "tail": 0.04,
+    "heard": "None of this makes his genius just a formula.",
+    "path": "s4000/wav/135_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 45,
+  "pick": "s3000/wav/136_3000.wav",
+  "acc": 1.0,
+  "med": 152.1,
+  "live": 4.12,
+  "endr": 0.89,
+  "tail": 0.1,
+  "heard": "He was doing all this decades before anyone wrote it down, and the insurance machine that paid for it was his own creation.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 134.7,
+    "live": 4.11,
+    "endr": 0.8,
+    "tail": 0.11,
+    "heard": "He was doing all this decades before anyone wrote it down, and the insurance machine that paid for it was his own creation.",
+    "path": "base/wav/136.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 132.4,
+    "live": 3.74,
+    "endr": 0.89,
+    "tail": 0.1,
+    "heard": "He was doing all this decades before anyone wrote it down, and the insurance machine that paid for it was his own creation.",
+    "path": "s2000/wav/136_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 152.1,
+    "live": 4.12,
+    "endr": 0.89,
+    "tail": 0.1,
+    "heard": "He was doing all this decades before anyone wrote it down, and the insurance machine that paid for it was his own creation.",
+    "path": "s3000/wav/136_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 149.5,
+    "live": 4.15,
+    "endr": 1.01,
+    "tail": 0.2,
+    "heard": "He was doing all this decades before anyone wrote it down and the insurance machine that paid for it was his own creation.",
+    "path": "s4000/wav/136_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 46,
+  "pick": "s4000/wav/137_4000.wav",
+  "acc": 1.0,
+  "med": 149.5,
+  "live": 4.12,
+  "endr": 1.11,
+  "tail": 0.12,
+  "heard": "But if the method can be written down, why doesn't every investor copy it?",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 141.9,
+    "live": 5.11,
+    "endr": 1.11,
+    "tail": 0.1,
+    "heard": "But, if the method can be written down, why doesn't every investor copy it?",
+    "path": "base/wav/137.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 159.3,
+    "live": 3.14,
+    "endr": 0.79,
+    "tail": 0.12,
+    "heard": "But if the method can be written down, why doesn't every investor copy it?",
+    "path": "s2000/wav/137_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 148.2,
+    "live": 4.34,
+    "endr": 1.39,
+    "tail": 0.12,
+    "heard": "But, if the method can be written down, why doesn't every investor copy it?",
+    "path": "s3000/wav/137_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 149.5,
+    "live": 4.12,
+    "endr": 1.11,
+    "tail": 0.12,
+    "heard": "But if the method can be written down, why doesn't every investor copy it?",
+    "path": "s4000/wav/137_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 47,
+  "pick": "s2000/wav/138_2000.wav",
+  "acc": 1.0,
+  "med": 152.5,
+  "live": 4.34,
+  "endr": 0.92,
+  "tail": 0.2,
+  "heard": "The first reason is that float is only cheap if you price risk well, year after year.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 127.1,
+    "live": 3.71,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "The first reason is that float is only cheap if you price risk well, year after year.",
+    "path": "base/wav/138.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 152.5,
+    "live": 4.34,
+    "endr": 0.92,
+    "tail": 0.2,
+    "heard": "The first reason is that float is only cheap if you price risk well, year after year.",
+    "path": "s2000/wav/138_2000.wav"
+   },
+   {
+    "acc": 0.97,
+    "med": 131.6,
+    "live": 3.46,
+    "endr": 0.88,
+    "tail": 0.06,
+    "heard": "First reason is that float is only cheap if you price risk well, year after year.",
+    "path": "s3000/wav/138_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 148.6,
+    "live": 4.22,
+    "endr": 1.92,
+    "tail": 0.06,
+    "heard": "The first reason is that float is only cheap if you price risk well, year after year.",
+    "path": "s4000/wav/138_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 48,
+  "pick": "s3000/wav/139_3000.wav",
+  "acc": 1.0,
+  "med": 142.7,
+  "live": 4.24,
+  "endr": 0.82,
+  "tail": 0.34,
+  "heard": "Even Berkshire's own insurers had bad years, and plenty of other insurers regularly lose money on their policies and end up paying dearly for their float.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 144.4,
+    "live": 3.91,
+    "endr": 0.75,
+    "tail": 0.09,
+    "heard": "Even Berkshire's own insurers had bad years, and plenty of other insurers regularly lose money on their policies and end up paying dearly for their float.",
+    "path": "base/wav/139.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 3.88,
+    "endr": 0.75,
+    "tail": 0.09,
+    "heard": "Even Berkshire's own insurers had bad years, and plenty of other insurers regularly lose money on their policies and end up paying dearly for their float.",
+    "path": "s2000/wav/139_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 4.24,
+    "endr": 0.82,
+    "tail": 0.34,
+    "heard": "Even Berkshire's own insurers had bad years, and plenty of other insurers regularly lose money on their policies and end up paying dearly for their float.",
+    "path": "s3000/wav/139_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 145.6,
+    "live": 4.03,
+    "endr": 1.0,
+    "tail": 0.28,
+    "heard": "Even Berkshire's own insurers had bad years and plenty of other insurers regularly lose money on their policies and end up paying dearly for their float.",
+    "path": "s4000/wav/139_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 49,
+  "pick": "s3000/wav/140_3000.wav",
+  "acc": 1.0,
+  "med": 142.7,
+  "live": 3.76,
+  "endr": 1.0,
+  "tail": 0.1,
+  "heard": "The second reason is the borrowing itself, which works in both directions.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 121.0,
+    "live": 1.69,
+    "endr": 1.01,
+    "tail": 0.04,
+    "heard": "The second reason is the borrowing itself, which works in both directions.",
+    "path": "base/wav/140.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 139.4,
+    "live": 4.72,
+    "endr": 2.05,
+    "tail": 0.11,
+    "heard": "The second reason is the borrowing itself, which works in both directions.",
+    "path": "s2000/wav/140_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 3.76,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "The second reason is the borrowing itself, which works in both directions.",
+    "path": "s3000/wav/140_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 4.28,
+    "endr": 0.86,
+    "tail": 0.16,
+    "heard": "The second reason is the borrowing itself which works in both directions.",
+    "path": "s4000/wav/140_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 50,
+  "pick": "s3000/wav/141_3000.wav",
+  "acc": 1.0,
+  "med": 140.7,
+  "live": 3.85,
+  "endr": 0.86,
+  "tail": 0.23,
+  "heard": "An ordinary investor borrowing 70 cents on the dollar can be forced to sell in a crash at the worst possible moment.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 145.2,
+    "live": 4.6,
+    "endr": 0.8,
+    "tail": 0.23,
+    "heard": "An ordinary investor, borrowing 70 cents on the dollar, can be forced to sell in a crash at the worst possible moment.",
+    "path": "base/wav/141.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 145.6,
+    "live": 4.83,
+    "endr": 0.78,
+    "tail": 0.04,
+    "heard": "An ordinary investor borrowing 70 cents on the dollar can be forced to sell in a crash at the worst possible moment.",
+    "path": "s2000/wav/141_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.7,
+    "live": 3.85,
+    "endr": 0.86,
+    "tail": 0.23,
+    "heard": "An ordinary investor borrowing 70 cents on the dollar can be forced to sell in a crash at the worst possible moment.",
+    "path": "s3000/wav/141_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 152.9,
+    "live": 4.67,
+    "endr": 0.92,
+    "tail": 0.18,
+    "heard": "An ordinary investor borrowing 70 cents on the dollar can be forced to sell in a crash at the worst possible moment.",
+    "path": "s4000/wav/141_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 51,
+  "pick": "base/wav/142.wav",
+  "acc": 1.0,
+  "med": 137.8,
+  "live": 2.24,
+  "endr": 0.94,
+  "tail": 0.06,
+  "heard": "Buffett's float never came with a margin call.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 2.24,
+    "endr": 0.94,
+    "tail": 0.06,
+    "heard": "Buffett's float never came with a margin call.",
+    "path": "base/wav/142.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 174.7,
+    "live": 3.09,
+    "endr": 1.63,
+    "tail": 0.19,
+    "heard": "Buffett's float never came with a margin call.",
+    "path": "s2000/wav/142_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 125.0,
+    "live": 4.95,
+    "endr": 0.92,
+    "tail": 0.06,
+    "heard": "Buffett's float never came with a margin call.",
+    "path": "s3000/wav/142_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 122.1,
+    "live": 2.58,
+    "endr": 0.97,
+    "tail": 0.05,
+    "heard": "Buffett's float never came with a margin call.",
+    "path": "s4000/wav/142_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 52,
+  "pick": "s2000/wav/143_2000.wav",
+  "acc": 1.0,
+  "med": 138.6,
+  "live": 4.26,
+  "endr": 0.94,
+  "tail": 0.14,
+  "heard": "That's the part you can't copy with a brokerage account.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 134.7,
+    "live": 3.54,
+    "endr": 0.86,
+    "tail": 0.09,
+    "heard": "That's the part you can't copy with a brokerage account.",
+    "path": "base/wav/143.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 138.6,
+    "live": 4.26,
+    "endr": 0.94,
+    "tail": 0.14,
+    "heard": "That's the part you can't copy with a brokerage account.",
+    "path": "s2000/wav/143_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 113.3,
+    "live": 5.15,
+    "endr": 0.84,
+    "tail": 0.06,
+    "heard": "That's the part you can't copy with a brokerage account.",
+    "path": "s3000/wav/143_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 3.41,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "That's the part you can't copy with a brokerage account.",
+    "path": "s4000/wav/143_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 53,
+  "pick": "s4000/wav/144_4000.wav",
+  "acc": 1.0,
+  "med": 143.1,
+  "live": 4.02,
+  "endr": 0.93,
+  "tail": 0.19,
+  "heard": "Even for Berkshire, the ride was rough.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 125.7,
+    "live": 4.57,
+    "endr": 0.86,
+    "tail": 0.1,
+    "heard": "Even for Berkshire, the ride was rough.",
+    "path": "s2000/wav/144_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 136.7,
+    "live": 2.35,
+    "endr": 0.95,
+    "tail": 0.18,
+    "heard": "Even for Berkshire, the ride was rough.",
+    "path": "s3000/wav/144_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.1,
+    "live": 4.02,
+    "endr": 0.93,
+    "tail": 0.19,
+    "heard": "Even for Berkshire, the ride was rough.",
+    "path": "s4000/wav/144_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 54,
+  "pick": "s4000/wav/145_4000.wav",
+  "acc": 0.944,
+  "med": 143.5,
+  "live": 3.95,
+  "endr": 1.0,
+  "tail": 0.18,
+  "heard": "From 1976 to 2017, its shares swung about 23.5% a year, against about 15.3% for the market.",
+  "all": [
+   {
+    "acc": 0.944,
+    "med": 147.3,
+    "live": 4.34,
+    "endr": 1.0,
+    "tail": 0.14,
+    "heard": "From 1976 to 2017, its shares swung about 23.5% a year, against about 15.3% for the market.",
+    "path": "base/wav/145.wav"
+   },
+   {
+    "acc": 0.944,
+    "med": 143.5,
+    "live": 2.69,
+    "endr": 0.83,
+    "tail": 0.11,
+    "heard": "From 1976 to 2017, its shares swung about 23.5% a year against about 15.3% for the market.",
+    "path": "s2000/wav/145_2000.wav"
+   },
+   {
+    "acc": 0.944,
+    "med": 152.1,
+    "live": 4.02,
+    "endr": 1.88,
+    "tail": 0.22,
+    "heard": "From 1976 to 2017, its shares swung about 23.5% a year, against about 15.3% for the market.",
+    "path": "s3000/wav/145_3000.wav"
+   },
+   {
+    "acc": 0.944,
+    "med": 143.5,
+    "live": 3.95,
+    "endr": 1.0,
+    "tail": 0.18,
+    "heard": "From 1976 to 2017, its shares swung about 23.5% a year, against about 15.3% for the market.",
+    "path": "s4000/wav/145_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 55,
+  "pick": "base/wav/146.wav",
+  "acc": 1.0,
+  "med": 142.3,
+  "live": 4.89,
+  "endr": 0.82,
+  "tail": 0.22,
+  "heard": "Leverage was part of that, because it makes the good years better and the bad years worse.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 142.3,
+    "live": 4.89,
+    "endr": 0.82,
+    "tail": 0.22,
+    "heard": "Leverage was part of that, because it makes the good years better and the bad years worse.",
+    "path": "base/wav/146.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.4,
+    "live": 3.78,
+    "endr": 0.75,
+    "tail": 0.11,
+    "heard": "Leverage was part of that because it makes the good years better and the bad years worse.",
+    "path": "s2000/wav/146_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 147.3,
+    "live": 5.3,
+    "endr": 0.72,
+    "tail": 0.06,
+    "heard": "Leverage was part of that, because it makes the good years better and the bad years worse.",
+    "path": "s3000/wav/146_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 159.7,
+    "live": 4.75,
+    "endr": 0.68,
+    "tail": 0.06,
+    "heard": "Leverage was part of that, because it makes the good years better and the bad years worse.",
+    "path": "s4000/wav/146_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 56,
+  "pick": "s2000/wav/147_2000.wav",
+  "acc": 1.0,
+  "med": 141.1,
+  "live": 4.49,
+  "endr": 0.73,
+  "tail": 0.04,
+  "heard": "A lot of people would have sold at the bottom.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 139.4,
+    "live": 2.91,
+    "endr": 0.79,
+    "tail": 0.05,
+    "heard": "a lot of people would have sold at the bottom.",
+    "path": "base/wav/147.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.1,
+    "live": 4.49,
+    "endr": 0.73,
+    "tail": 0.04,
+    "heard": "A lot of people would have sold at the bottom.",
+    "path": "s2000/wav/147_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 149.0,
+    "live": 3.29,
+    "endr": 1.0,
+    "tail": 0.18,
+    "heard": "A lot of people would have sold at the bottom.",
+    "path": "s3000/wav/147_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.1,
+    "live": 4.24,
+    "endr": 0.76,
+    "tail": 0.05,
+    "heard": "A lot of people would have sold at the bottom.",
+    "path": "s4000/wav/147_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 57,
+  "pick": "s2000/wav/148_2000.wav",
+  "acc": 1.0,
+  "med": 132.4,
+  "live": 4.83,
+  "endr": 1.0,
+  "tail": 0.14,
+  "heard": "The third reason is trust.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 127.9,
+    "live": 3.29,
+    "endr": 1.15,
+    "tail": 0.12,
+    "heard": "The third reason is trust.",
+    "path": "base/wav/148.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 132.4,
+    "live": 4.83,
+    "endr": 1.0,
+    "tail": 0.14,
+    "heard": "The third reason is trust.",
+    "path": "s2000/wav/148_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 124.2,
+    "live": 2.09,
+    "endr": 0.98,
+    "tail": 0.06,
+    "heard": "The third reason is trust.",
+    "path": "s3000/wav/148_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 161.1,
+    "live": 1.82,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "The third reason is trust.",
+    "path": "s4000/wav/148_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 58,
+  "pick": "base/wav/149.wav",
+  "acc": 1.0,
+  "med": 141.5,
+  "live": 3.43,
+  "endr": 0.74,
+  "tail": 0.07,
+  "heard": "Berkshire held a top AAA credit rating for about 20 years, from 1989 to 2008, which made even its ordinary borrowing cheap.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 141.5,
+    "live": 3.43,
+    "endr": 0.74,
+    "tail": 0.07,
+    "heard": "Berkshire held a top AAA credit rating for about 20 years, from 1989 to 2008, which made even its ordinary borrowing cheap.",
+    "path": "base/wav/149.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 146.5,
+    "live": 3.73,
+    "endr": 1.95,
+    "tail": 0.13,
+    "heard": "Berkshire held a top AAA credit rating for about 20 years, from 1989 to 2008, which made even its ordinary borrowing cheap.",
+    "path": "s3000/wav/149_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 4.59,
+    "endr": 2.03,
+    "tail": 0.34,
+    "heard": "Berkshire held a top AAA credit rating for about 20 years, from 1989 to 2008, which made even its ordinary borrowing cheap.",
+    "path": "s4000/wav/149_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 59,
+  "pick": "base/wav/150.wav",
+  "acc": 1.0,
+  "med": 140.7,
+  "live": 2.81,
+  "endr": 1.0,
+  "tail": 0.02,
+  "heard": "A reputation like that takes decades to earn.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 140.7,
+    "live": 2.81,
+    "endr": 1.0,
+    "tail": 0.02,
+    "heard": "A reputation like that takes decades to earn.",
+    "path": "base/wav/150.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 128.6,
+    "live": 2.69,
+    "endr": 1.07,
+    "tail": 0.02,
+    "heard": "A reputation like that takes decades to earn.",
+    "path": "s2000/wav/150_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 134.7,
+    "live": 3.44,
+    "endr": 0.73,
+    "tail": 0.04,
+    "heard": "A reputation like that takes decades to earn.",
+    "path": "s3000/wav/150_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 116.6,
+    "live": 4.44,
+    "endr": 0.91,
+    "tail": 0.14,
+    "heard": "A reputation like that takes decades to earn.",
+    "path": "s4000/wav/150_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 60,
+  "pick": "base/wav/151.wav",
+  "acc": 1.0,
+  "med": 140.3,
+  "live": 2.53,
+  "endr": 1.0,
+  "tail": 0.04,
+  "heard": "Above all, it took time.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 2.53,
+    "endr": 1.0,
+    "tail": 0.04,
+    "heard": "Above all, it took time.",
+    "path": "base/wav/151.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 149.5,
+    "live": 4.93,
+    "endr": 0.88,
+    "tail": 0.06,
+    "heard": "Above all, it took time.",
+    "path": "s2000/wav/151_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 132.8,
+    "live": 3.93,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "Above all, it took time.",
+    "path": "s4000/wav/151_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 61,
+  "pick": "s4000/wav/152_4000.wav",
+  "acc": 1.0,
+  "med": 141.1,
+  "live": 4.67,
+  "endr": 1.0,
+  "tail": 0.26,
+  "heard": "The float took almost 60 years to grow from about $20 million to $176 billion and nobody can start where Berkshire ended.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 4.04,
+    "endr": 0.97,
+    "tail": 0.18,
+    "heard": "The float took almost 60 years to grow from about $20 million to $176 billion, and nobody can start where Berkshire ended.",
+    "path": "base/wav/152.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 153.8,
+    "live": 4.74,
+    "endr": 1.86,
+    "tail": 0.15,
+    "heard": "The float took almost 60 years to grow from about $20 million to $176 billion, and nobody can start where Berkshire ended.",
+    "path": "s2000/wav/152_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 3.63,
+    "endr": 0.77,
+    "tail": 0.09,
+    "heard": "The float took almost 60 years to grow from about $20 million to $176 billion, and nobody can start where Berkshire ended.",
+    "path": "s3000/wav/152_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.1,
+    "live": 4.67,
+    "endr": 1.0,
+    "tail": 0.26,
+    "heard": "The float took almost 60 years to grow from about $20 million to $176 billion and nobody can start where Berkshire ended.",
+    "path": "s4000/wav/152_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 62,
+  "pick": "base/wav/153.wav",
+  "acc": 1.0,
+  "med": 144.4,
+  "live": 3.17,
+  "endr": 0.85,
+  "tail": 0.14,
+  "heard": "You can only start where it began with a small box and a lot of patience.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 144.4,
+    "live": 3.17,
+    "endr": 0.85,
+    "tail": 0.14,
+    "heard": "You can only start where it began with a small box and a lot of patience.",
+    "path": "base/wav/153.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 136.7,
+    "live": 4.39,
+    "endr": 1.46,
+    "tail": 0.1,
+    "heard": "You can only start where it began, with a small box and a lot of patience.",
+    "path": "s2000/wav/153_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 3.63,
+    "endr": 0.8,
+    "tail": 0.04,
+    "heard": "You can only start where it began with a small box and a lot of patience.",
+    "path": "s3000/wav/153_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 138.2,
+    "live": 3.92,
+    "endr": 2.06,
+    "tail": 0.3,
+    "heard": "You can only start where it began, with a small box and a lot of patience.",
+    "path": "s4000/wav/153_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 63,
+  "pick": "s3000/wav/154_3000.wav",
+  "acc": 1.0,
+  "med": 149.1,
+  "live": 5.76,
+  "endr": 0.64,
+  "tail": 0.21,
+  "heard": "In our view, the paper explains the method well, but it undersells the hard part.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 152.1,
+    "live": 3.88,
+    "endr": 1.24,
+    "tail": 0.05,
+    "heard": "In our view, the paper explains the method well, but it undersells the hard part.",
+    "path": "base/wav/154.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 144.4,
+    "live": 3.91,
+    "endr": 0.8,
+    "tail": 0.06,
+    "heard": "In our view, the paper explains the method well, but it undersells the hard part.",
+    "path": "s2000/wav/154_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 149.1,
+    "live": 5.76,
+    "endr": 0.64,
+    "tail": 0.21,
+    "heard": "In our view, the paper explains the method well, but it undersells the hard part.",
+    "path": "s3000/wav/154_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 147.7,
+    "live": 3.91,
+    "endr": 0.73,
+    "tail": 0.07,
+    "heard": "In our view, the paper explains the method well, but it undersells the hard part.",
+    "path": "s4000/wav/154_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 64,
+  "pick": "s2000/wav/155_2000.wav",
+  "acc": 0.963,
+  "med": 137.8,
+  "live": 4.41,
+  "endr": 0.92,
+  "tail": 0.08,
+  "heard": "keeping the float cheap for decades and backing businesses like GEICO when others had given up on them took a kind of judgment that no formula supplies.",
+  "all": [
+   {
+    "acc": 0.963,
+    "med": 148.2,
+    "live": 4.02,
+    "endr": 1.03,
+    "tail": 0.06,
+    "heard": "keeping the float cheap for decades, and backing businesses like GEICO when others had given up on them, took a kind of judgment that no formula supplies.",
+    "path": "base/wav/155.wav"
+   },
+   {
+    "acc": 0.963,
+    "med": 137.8,
+    "live": 4.41,
+    "endr": 0.92,
+    "tail": 0.08,
+    "heard": "keeping the float cheap for decades and backing businesses like GEICO when others had given up on them took a kind of judgment that no formula supplies.",
+    "path": "s2000/wav/155_2000.wav"
+   },
+   {
+    "acc": 0.963,
+    "med": 135.1,
+    "live": 4.37,
+    "endr": 0.9,
+    "tail": 0.06,
+    "heard": "Keeping the float cheap for decades and backing businesses like GEICO, when others had given up on them, took a kind of judgment that no formula supplies.",
+    "path": "s3000/wav/155_3000.wav"
+   },
+   {
+    "acc": 0.963,
+    "med": 139.4,
+    "live": 4.12,
+    "endr": 0.95,
+    "tail": 0.01,
+    "heard": "keeping the float cheap for decades, and backing businesses like GEICO when others had given up on them took a kind of judgment that no formula supplies.",
+    "path": "s4000/wav/155_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 65,
+  "pick": "s3000/wav/156_3000.wav",
+  "acc": 1.0,
+  "med": 137.8,
+  "live": 3.61,
+  "endr": 0.91,
+  "tail": 0.04,
+  "heard": "strip away the legend, and what's left is a machine.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 149.0,
+    "live": 4.34,
+    "endr": 0.98,
+    "tail": 0.04,
+    "heard": "Strip away the legend and what's left is a machine.",
+    "path": "base/wav/156.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 143.5,
+    "live": 3.0,
+    "endr": 0.96,
+    "tail": 0.03,
+    "heard": "Strip away the legend, and what's left is a machine.",
+    "path": "s2000/wav/156_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 3.61,
+    "endr": 0.91,
+    "tail": 0.04,
+    "heard": "strip away the legend, and what's left is a machine.",
+    "path": "s3000/wav/156_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 192.7,
+    "live": 3.45,
+    "endr": 0.79,
+    "tail": 0.06,
+    "heard": "Strip away the legend, and what's left is a machine.",
+    "path": "s4000/wav/156_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 66,
+  "pick": "s2000/wav/157_2000.wav",
+  "acc": 1.0,
+  "med": 141.1,
+  "live": 3.9,
+  "endr": 0.97,
+  "tail": 0.28,
+  "heard": "Berkshire's insurers collected other people's money before the bills came due, often at less than no cost.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 138.6,
+    "live": 3.27,
+    "endr": 1.08,
+    "tail": 0.05,
+    "heard": "Berkshire's insurers collected other people's money before the bills came due, often at less than no cost.",
+    "path": "base/wav/157.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.1,
+    "live": 3.9,
+    "endr": 0.97,
+    "tail": 0.28,
+    "heard": "Berkshire's insurers collected other people's money before the bills came due, often at less than no cost.",
+    "path": "s2000/wav/157_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 3.71,
+    "endr": 1.01,
+    "tail": 0.1,
+    "heard": "Berkshire's insurers collected other people's money before the bills came due, often at less than no cost.",
+    "path": "s3000/wav/157_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 136.3,
+    "live": 5.22,
+    "endr": 1.19,
+    "tail": 0.21,
+    "heard": "Berkshire's insurers collected other people's money before the bills came due, often at less than no cost.",
+    "path": "s4000/wav/157_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 67,
+  "pick": "base/wav/158.wav",
+  "acc": 1.0,
+  "med": 134.7,
+  "live": 3.7,
+  "endr": 0.91,
+  "tail": 0.24,
+  "heard": "That let Buffett buy steady businesses and hold on to them through every storm.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 134.7,
+    "live": 3.7,
+    "endr": 0.91,
+    "tail": 0.24,
+    "heard": "That let Buffett buy steady businesses and hold on to them through every storm.",
+    "path": "base/wav/158.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.3,
+    "live": 3.79,
+    "endr": 1.14,
+    "tail": 0.06,
+    "heard": "That let Buffett buy steady businesses and hold on to them through every storm.",
+    "path": "s3000/wav/158_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 68,
+  "pick": "s4000/wav/159_4000.wav",
+  "acc": 1.0,
+  "med": 146.0,
+  "live": 3.74,
+  "endr": 1.01,
+  "tail": 0.05,
+  "heard": "You can't copy the insurer, but two parts of it apply to any saver.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 155.2,
+    "live": 3.96,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "You can't copy the insurer, but two parts of it apply to any saver.",
+    "path": "s3000/wav/159_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 146.0,
+    "live": 3.74,
+    "endr": 1.01,
+    "tail": 0.05,
+    "heard": "You can't copy the insurer, but two parts of it apply to any saver.",
+    "path": "s4000/wav/159_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 69,
+  "pick": "s2000/wav/160_2000.wav",
+  "acc": 1.0,
+  "med": 142.7,
+  "live": 4.01,
+  "endr": 1.0,
+  "tail": 0.05,
+  "heard": "Know what your money costs you and never put yourself where you can be forced to sell at the worst moment.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 135.1,
+    "live": 3.65,
+    "endr": 0.83,
+    "tail": 0.06,
+    "heard": "Know what your money costs you and never put yourself where you can be forced to sell at the worst moment.",
+    "path": "base/wav/160.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 4.01,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "Know what your money costs you and never put yourself where you can be forced to sell at the worst moment.",
+    "path": "s2000/wav/160_2000.wav"
+   },
+   {
+    "acc": 0.977,
+    "med": 141.1,
+    "live": 3.79,
+    "endr": 0.89,
+    "tail": 0.01,
+    "heard": "safety. Know what your money costs you, and never put yourself where you can be forced to sell at the worst moment.",
+    "path": "s3000/wav/160_3000.wav"
+   },
+   {
+    "acc": 0.977,
+    "med": 137.8,
+    "live": 4.78,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "investing. Know what your money costs you and never put yourself where you can be forced to sell at the worst moment.",
+    "path": "s4000/wav/160_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 70,
+  "pick": "base/wav/161.wav",
+  "acc": 1.0,
+  "med": 191.6,
+  "live": 1.58,
+  "endr": 1.0,
+  "tail": 0.09,
+  "heard": "Picking stocks mattered.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 191.6,
+    "live": 1.58,
+    "endr": 1.0,
+    "tail": 0.09,
+    "heard": "Picking stocks mattered.",
+    "path": "base/wav/161.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 190.5,
+    "live": 2.68,
+    "endr": 1.5,
+    "tail": 0.06,
+    "heard": "Picking stocks mattered.",
+    "path": "s2000/wav/161_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 223.9,
+    "live": 3.48,
+    "endr": 1.0,
+    "tail": 0.08,
+    "heard": "Picking stocks mattered.",
+    "path": "s3000/wav/161_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 201.8,
+    "live": 3.44,
+    "endr": 1.41,
+    "tail": 0.13,
+    "heard": "Picking stocks mattered.",
+    "path": "s4000/wav/161_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 71,
+  "pick": "base/wav/162.wav",
+  "acc": 1.0,
+  "med": 146.9,
+  "live": 3.94,
+  "endr": 0.85,
+  "tail": 0.13,
+  "heard": "but without the money he picked them with, there would be no Berkshire as we know it.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 146.9,
+    "live": 3.94,
+    "endr": 0.85,
+    "tail": 0.13,
+    "heard": "but without the money he picked them with, there would be no Berkshire as we know it.",
+    "path": "base/wav/162.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 151.2,
+    "live": 3.6,
+    "endr": 1.0,
+    "tail": 0.09,
+    "heard": "But without the money he picked them with, there would be no Berkshire as we know it.",
+    "path": "s2000/wav/162_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 136.3,
+    "live": 3.31,
+    "endr": 0.81,
+    "tail": 0.12,
+    "heard": "But without the money he picked them with, there would be no Berkshire as we know it.",
+    "path": "s3000/wav/162_3000.wav"
+   },
+   {
+    "acc": 0.97,
+    "med": 126.0,
+    "live": 2.76,
+    "endr": 0.85,
+    "tail": 0.02,
+    "heard": "without the money he picked them with, there would be no Berkshire as we know it.",
+    "path": "s4000/wav/162_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 72,
+  "pick": "s2000/wav/163_2000.wav",
+  "acc": 1.0,
+  "med": 142.7,
+  "live": 6.52,
+  "endr": 0.81,
+  "tail": 0.04,
+  "heard": "There are two things worth watching now.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 128.6,
+    "live": 5.7,
+    "endr": 0.79,
+    "tail": 0.1,
+    "heard": "There are two things worth watching now.",
+    "path": "base/wav/163.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 142.7,
+    "live": 6.52,
+    "endr": 0.81,
+    "tail": 0.04,
+    "heard": "There are two things worth watching now.",
+    "path": "s2000/wav/163_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 127.1,
+    "live": 5.91,
+    "endr": 0.82,
+    "tail": 0.07,
+    "heard": "There are two things worth watching now.",
+    "path": "s3000/wav/163_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 128.6,
+    "live": 6.27,
+    "endr": 0.76,
+    "tail": 0.23,
+    "heard": "There are two things worth watching now.",
+    "path": "s4000/wav/163_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 73,
+  "pick": "base/wav/164.wav",
+  "acc": 1.0,
+  "med": 133.1,
+  "live": 3.96,
+  "endr": 0.78,
+  "tail": 0.12,
+  "heard": "The float is still growing and reached about $178.5 billion at the end of September 2026.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 133.1,
+    "live": 3.96,
+    "endr": 0.78,
+    "tail": 0.12,
+    "heard": "The float is still growing and reached about $178.5 billion at the end of September 2026.",
+    "path": "base/wav/164.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 166.3,
+    "live": 4.51,
+    "endr": 1.32,
+    "tail": 0.25,
+    "heard": "The float is still growing and reached about $178.5 billion at the end of September 2026.",
+    "path": "s2000/wav/164_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 141.9,
+    "live": 4.6,
+    "endr": 2.01,
+    "tail": 0.2,
+    "heard": "The float is still growing and reached about $178.5 billion at the end of September 2026.",
+    "path": "s3000/wav/164_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 131.6,
+    "live": 3.41,
+    "endr": 0.8,
+    "tail": 0.06,
+    "heard": "The float is still growing and reached about $178.5 billion at the end of September 2026.",
+    "path": "s4000/wav/164_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 74,
+  "pick": "s4000/wav/165_4000.wav",
+  "acc": 0.97,
+  "med": 131.6,
+  "live": 4.91,
+  "endr": 0.84,
+  "tail": 0.15,
+  "heard": "But in the third quarter, underwriting profit fell by more than 40% from a year earlier.",
+  "all": [
+   {
+    "acc": 0.97,
+    "med": 139.4,
+    "live": 3.88,
+    "endr": 0.93,
+    "tail": 0.04,
+    "heard": "But in the third quarter, underwriting profit fell by more than 40% from a year earlier.",
+    "path": "base/wav/165.wav"
+   },
+   {
+    "acc": 0.97,
+    "med": 140.3,
+    "live": 3.92,
+    "endr": 0.94,
+    "tail": 0.09,
+    "heard": "But, in the third quarter, underwriting profit fell by more than 40% from a year earlier.",
+    "path": "s2000/wav/165_2000.wav"
+   },
+   {
+    "acc": 0.97,
+    "med": 135.5,
+    "live": 3.47,
+    "endr": 1.01,
+    "tail": 0.11,
+    "heard": "But in the third quarter, underwriting profit fell by more than 40% from a year earlier.",
+    "path": "s3000/wav/165_3000.wav"
+   },
+   {
+    "acc": 0.97,
+    "med": 131.6,
+    "live": 4.91,
+    "endr": 0.84,
+    "tail": 0.15,
+    "heard": "But in the third quarter, underwriting profit fell by more than 40% from a year earlier.",
+    "path": "s4000/wav/165_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 75,
+  "pick": "base/wav/166.wav",
+  "acc": 1.0,
+  "med": 138.6,
+  "live": 3.25,
+  "endr": 1.0,
+  "tail": 0.23,
+  "heard": "Greg Abel, who has run Berkshire since January 2026, had already warned about GEICO in his first letter.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 138.6,
+    "live": 3.25,
+    "endr": 1.0,
+    "tail": 0.23,
+    "heard": "Greg Abel, who has run Berkshire since January 2026, had already warned about GEICO in his first letter.",
+    "path": "base/wav/166.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 146.0,
+    "live": 4.33,
+    "endr": 1.95,
+    "tail": 0.15,
+    "heard": "Greg Abel, who has run Berkshire since January 2026, had already warned about GEICO in his first letter.",
+    "path": "s2000/wav/166_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 146.0,
+    "live": 3.53,
+    "endr": 0.98,
+    "tail": 0.1,
+    "heard": "Greg Abel, who has run Berkshire since January 2026, had already warned about GEICO in his first letter.",
+    "path": "s3000/wav/166_3000.wav"
+   },
+   {
+    "acc": 0.973,
+    "med": 135.5,
+    "live": 3.57,
+    "endr": 0.79,
+    "tail": 0.06,
+    "heard": "debt. Greg Abel, who has run Berkshire since January 2026, had already warned about GEICO in his first letter.",
+    "path": "s4000/wav/166_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 76,
+  "pick": "base/wav/167.wav",
+  "acc": 1.0,
+  "med": 137.0,
+  "live": 3.53,
+  "endr": 0.71,
+  "tail": 0.06,
+  "heard": "He wrote that Geico's price rises had restored its margins, but at the cost of losing customers.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 137.0,
+    "live": 3.53,
+    "endr": 0.71,
+    "tail": 0.06,
+    "heard": "He wrote that Geico's price rises had restored its margins, but at the cost of losing customers.",
+    "path": "base/wav/167.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 3.41,
+    "endr": 1.05,
+    "tail": 0.02,
+    "heard": "He wrote that GEICO's price rises had restored its margins, but at the cost of losing customers.",
+    "path": "s2000/wav/167_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.8,
+    "live": 3.72,
+    "endr": 1.1,
+    "tail": 0.08,
+    "heard": "He wrote that GEICO's price rises had restored its margins, but at the cost of losing customers.",
+    "path": "s4000/wav/167_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 77,
+  "pick": "base/wav/168.wav",
+  "acc": 1.0,
+  "med": 140.3,
+  "live": 3.37,
+  "endr": 0.74,
+  "tail": 0.02,
+  "heard": "He also warned that rivals cutting their prices could carry that pressure into 2026.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 3.37,
+    "endr": 0.74,
+    "tail": 0.02,
+    "heard": "He also warned that rivals cutting their prices could carry that pressure into 2026.",
+    "path": "base/wav/168.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 147.7,
+    "live": 3.22,
+    "endr": 0.86,
+    "tail": 0.07,
+    "heard": "He also warned that rivals cutting their prices could carry that pressure into 2026.",
+    "path": "s2000/wav/168_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 183.5,
+    "live": 2.54,
+    "endr": 0.86,
+    "tail": 0.09,
+    "heard": "He also warned that rivals cutting their prices could carry that pressure into 2026.",
+    "path": "s3000/wav/168_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 154.7,
+    "live": 4.08,
+    "endr": 1.84,
+    "tail": 0.25,
+    "heard": "He also warned that rivals cutting their prices could carry that pressure into 2026.",
+    "path": "s4000/wav/168_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 78,
+  "pick": "base/wav/169.wav",
+  "acc": 0.941,
+  "med": 139.4,
+  "live": 3.61,
+  "endr": 0.81,
+  "tail": 0.06,
+  "heard": "Berkshire's next annual report, due in late February 2027, will cover Abell's first full year in charge.",
+  "all": [
+   {
+    "acc": 0.941,
+    "med": 139.4,
+    "live": 3.61,
+    "endr": 0.81,
+    "tail": 0.06,
+    "heard": "Berkshire's next annual report, due in late February 2027, will cover Abell's first full year in charge.",
+    "path": "base/wav/169.wav"
+   },
+   {
+    "acc": 0.941,
+    "med": 141.9,
+    "live": 2.97,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "Berkshire's next annual report, due in late February 2027, will cover Abell's first full year in charge.",
+    "path": "s2000/wav/169_2000.wav"
+   },
+   {
+    "acc": 0.941,
+    "med": 141.1,
+    "live": 2.86,
+    "endr": 0.77,
+    "tail": 0.06,
+    "heard": "Ercher's next annual report, due in late February 2027, will cover Abel's first full year in charge.",
+    "path": "s3000/wav/169_3000.wav"
+   },
+   {
+    "acc": 0.941,
+    "med": 137.0,
+    "live": 3.26,
+    "endr": 0.9,
+    "tail": 0.06,
+    "heard": "Berkshire's next annual report, due in late February 2027, will cover Able's first full year in charge.",
+    "path": "s4000/wav/169_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 79,
+  "pick": "s4000/wav/170_4000.wav",
+  "acc": 1.0,
+  "med": 140.3,
+  "live": 3.92,
+  "endr": 0.8,
+  "tail": 0.08,
+  "heard": "It should show whether the engine runs as well in his hands.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 139.4,
+    "live": 3.23,
+    "endr": 1.04,
+    "tail": 0.21,
+    "heard": "It should show whether the engine runs as well in his hands.",
+    "path": "base/wav/170.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.7,
+    "live": 5.55,
+    "endr": 0.8,
+    "tail": 0.04,
+    "heard": "It should show whether the engine runs as well in his hands.",
+    "path": "s2000/wav/170_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 140.3,
+    "live": 3.92,
+    "endr": 0.8,
+    "tail": 0.08,
+    "heard": "It should show whether the engine runs as well in his hands.",
+    "path": "s4000/wav/170_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 80,
+  "pick": "s4000/wav/171_4000.wav",
+  "acc": 1.0,
+  "med": 154.7,
+  "live": 4.63,
+  "endr": 1.05,
+  "tail": 0.22,
+  "heard": "So which do you think mattered more the stocks he picked or the money he picked them with?",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 154.3,
+    "live": 3.64,
+    "endr": 0.96,
+    "tail": 0.19,
+    "heard": "So, which do you think mattered more, the stocks he picked, or the money he picked them with?",
+    "path": "base/wav/171.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 156.5,
+    "live": 5.15,
+    "endr": 1.01,
+    "tail": 0.2,
+    "heard": "So, which do you think mattered more, the stocks he picked, or the money he picked them with?",
+    "path": "s2000/wav/171_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 163.0,
+    "live": 5.33,
+    "endr": 0.58,
+    "tail": 0.35,
+    "heard": "So, which do you think mattered more, the stocks he picked or the money he picked them with?",
+    "path": "s3000/wav/171_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 154.7,
+    "live": 4.63,
+    "endr": 1.05,
+    "tail": 0.22,
+    "heard": "So which do you think mattered more the stocks he picked or the money he picked them with?",
+    "path": "s4000/wav/171_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 81,
+  "pick": "s2000/wav/172_2000.wav",
+  "acc": 1.0,
+  "med": 139.4,
+  "live": 5.53,
+  "endr": 0.93,
+  "tail": 0.09,
+  "heard": "Let us know in the comments.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 148.6,
+    "live": 3.07,
+    "endr": 1.11,
+    "tail": 0.11,
+    "heard": "Let us know in the comments.",
+    "path": "base/wav/172.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 139.4,
+    "live": 5.53,
+    "endr": 0.93,
+    "tail": 0.09,
+    "heard": "Let us know in the comments.",
+    "path": "s2000/wav/172_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 138.6,
+    "live": 2.86,
+    "endr": 0.81,
+    "tail": 0.18,
+    "heard": "Let us know in the comments.",
+    "path": "s3000/wav/172_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 150.8,
+    "live": 2.53,
+    "endr": 0.94,
+    "tail": 0.09,
+    "heard": "Let us know in the comments.",
+    "path": "s4000/wav/172_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 82,
+  "pick": "s3000/wav/173_3000.wav",
+  "acc": 1.0,
+  "med": 137.1,
+  "live": 4.49,
+  "endr": 0.74,
+  "tail": 0.1,
+  "heard": "This video is for education only, not investment advice.",
+  "all": [
+   {
+    "acc": 1.0,
+    "med": 135.5,
+    "live": 4.04,
+    "endr": 0.89,
+    "tail": 0.1,
+    "heard": "This video is for education only, not investment advice.",
+    "path": "base/wav/173.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 133.9,
+    "live": 4.69,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "This video is for education only, not investment advice.",
+    "path": "s2000/wav/173_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 137.1,
+    "live": 4.49,
+    "endr": 0.74,
+    "tail": 0.1,
+    "heard": "This video is for education only, not investment advice.",
+    "path": "s3000/wav/173_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "med": 138.6,
+    "live": 3.01,
+    "endr": 0.82,
+    "tail": 0.15,
+    "heard": "This video is for education only, not investment advice.",
+    "path": "s4000/wav/173_4000.wav"
+   }
+  ]
+ }
+]

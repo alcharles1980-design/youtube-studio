@@ -1,6 +1,6 @@
 # Upload package: The Real Engine Behind Warren Buffett's Fortune (pilot)
 
-File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 15:40)
+File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, about 16:30; check after render)
 Thumbnail: thumbnail/thumbnail.png (rebuild: thumbnail/make_thumbnail.py)
 Altered or synthetic content label (YouTube Studio): No. The video is a non-realistic cartoon and an AI-written/AI-narrated
 explainer; YouTube does not require the label for that (Help article 14328491). The description says so anyway.
@@ -17,18 +17,18 @@ From a $8.6 million insurance deal in Omaha in 1967 to the 2018 study "Buffett's
 
 Chapters
 0:00 $176 billion of other people's money
-0:56 What insurance float is
-4:24 How a dying textile mill got an engine
-9:18 What the money bought
-10:13 What the researchers found
-13:10 Why you can't just copy it
-14:54 The real engine
-15:27 What to watch next
+0:58 What insurance float is
+4:21 How a dying textile mill got an engine
+9:20 What the money bought
+10:21 What the researchers found
+13:14 Why you can't just copy it
+14:57 The real engine
+15:30 What to watch next
 
 Sources
 - Berkshire Hathaway 2025 Annual Report and results; Q3 2026 results (float ~$178.5B at 30 Sep 2026)
-- Berkshire shareholder letters: 1995, 2004, 2008, 2012, 2014
-- GEICO 1995 proxy statement; Berkshire 2010 annual report (BNSF)
+- Berkshire shareholder letters: 1995, 2004, 2008, 2012, 2014, 2016; Greg Abel's 2025 letter
+- GEICO 1995 proxy statement; Berkshire 2010 10-K (BNSF); Financial History no. 125 (Buffett's 1951 GEICO purchase)
 - Frazzini, Kabiller & Pedersen, "Buffett's Alpha", Financial Analysts Journal, 2018
 - Business Insurance (May 1999); FreightWaves (Dec 2026); Motley Fool (2019)
 Our own arithmetic: float growth 1967-2025 ≈ 17% a year ($20M to $176B over 58 years).
