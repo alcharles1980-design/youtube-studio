@@ -92,3 +92,13 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   `pipeline/qa/cold_review_prompt.md`. Fix every REAL finding and save the review in `content/<video>/audits/`.
 - Every flaw Albert or a reviewer finds that is not on the list gets added, with its example, in the same session.
   Then the same mistake is caught automatically the next time.
+
+## R12 The pictures are checked against the script after every change, then by a fresh reviewer (Albert, 12 Dec 2026)
+- After any script change, every on-screen word (captions, cards, stamps, chart labels, source lines, the hook page,
+  and the script's own visual notes) is checked against the sentence it sits on. The same number, the same claim,
+  the current wording. No caption keeps a fact the script has corrected.
+- Every person the narration names in a scene is drawn, and each label sits next to its own person. Pictures match
+  the era and the people's real ages.
+- Check stills of every scene are rendered (estimated timings are fine before the re-voice) and reviewed against
+  SCRIPT_FLAWS.md section E. Then a fresh-context reviewer agent reviews them with `pipeline/qa/visual_review_prompt.md`.
+  Every REAL finding is fixed and re-shot before the full render.

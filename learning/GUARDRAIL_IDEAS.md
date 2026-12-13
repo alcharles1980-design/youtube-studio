@@ -4,3 +4,4 @@
 - [ ] 2026-12-10 · CI: run shellcheck on .claude/hooks and scripts _(main, claude-opus-5-5)_
 - [ ] 2026-12-10 · pre-commit: block apostrophes inside ${var:+word} in shell files (done) _(v5.2-adapter, claude-opus-5-5)_
 - [ ] 2026-12-13 · ai_tells.py flags filler/labels, repeated openers, nearby repeated words _(review-flaws, unknown)_
+- [ ] 2026-12-13 · Engine: name card x position, pie big/rest labels _(qa-visuals, unknown)_

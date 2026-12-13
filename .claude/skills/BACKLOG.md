@@ -14,5 +14,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Copy a pilot video's scripts into pipeline/ and turn them into a scene library (video-render skill) | 1× (last 2026-12-11) | ? | from retro | candidate |
 | brand from options -> picks -> locked kit -> skill (now capital-unwrapped-brand) | 1× (last 2026-12-12) | ? | from retro | candidate |
 | Script review | 1× (last 2026-12-12) | ? | from retro | candidate |
+| Visual review | 1× (last 2026-12-12) | ? | from retro | candidate |
 
 ## Done
