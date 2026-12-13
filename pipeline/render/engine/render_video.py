@@ -8,7 +8,7 @@ Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{s
 narration WORK_DIR/voice/{hook.wav,body.wav} (downloaded from VIDEO_DIR/media.json storage when missing).
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
-import json, sys, subprocess, pathlib, re
+import json, sys, subprocess, pathlib, re, shutil
 HERE = pathlib.Path(__file__).resolve().parent
 video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); work.mkdir(parents=True, exist_ok=True)
 py = sys.executable
@@ -17,6 +17,8 @@ def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entrie
 
 run(py, video / 'visuals/hook_page.py', video, work)
 run(py, HERE / 'build.py', video, work)
+(work / 'voice').mkdir(exist_ok=True)   # the hook's length, for seam_stills.py (gate 7b) to place the body in video time
+if (video / 'voice/hook_durs.json').exists(): shutil.copy(video / 'voice/hook_durs.json', work / 'voice/hook_durs.json')
 if '--stills' in sys.argv:
     hook_d = sum(json.load(open(video / 'voice/hook_durs.json'))['durs'])
     paras = json.loads(re.search(r', PARAS=(\[.*?\]), FACE=', (work / 'page.html').read_text(), re.S).group(1))

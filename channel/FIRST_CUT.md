@@ -38,9 +38,9 @@ plus Albert's time after the cut. Push every check as early as it can go.
 - [ ] Every named person is drawn and labelled in the right era and at the right age. Backgrounds: no lettering, no
       border, the right era, none used more than twice. Charts and labels say exactly what the voice says.
 - [ ] `render_video.py VIDEO WORK --stills` builds the pages from the real timings (use estimated timings from
-      `stills_prep.py timings` before the voice exists). Look at every still against SCRIPT_FLAWS E, then run the fresh-agent
+      `stills_prep.py timings`, run on a `content/zz-` copy only, before the voice exists: SCRIPT_FLAWS "How to review the pictures"). Look at every still against SCRIPT_FLAWS E, then run the fresh-agent
       picture review (`visual_review_prompt.md`).
-- [ ] **Gate 7b, `python pipeline/qa/seam_stills.py WORK`** (about 9 min, once the voice is built):
+- [ ] **Gate 7b, `python pipeline/qa/seam_stills.py WORK`** (about 9 min; first on estimated timings, then again in the voice stage):
       - hold map: **0 HIGH** (no hold into a chapter); answer every MEDIUM (8 s+);
       - look at every seam sheet: the last second of each chapter ends on something new; a clean cut; the chapter title
         alone; no overlaps (P5, P19). Fix, rebuild `--stills`, run again.

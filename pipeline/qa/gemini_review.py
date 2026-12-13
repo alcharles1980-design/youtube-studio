@@ -1,4 +1,4 @@
-"""Watch-and-listen review of a full render by Gemini (gate 9c in channel/QUALITY_STANDARD.md).
+"""Watch-and-listen review of a full render by Gemini (gate 10c, optional and on trial in channel/QUALITY_STANDARD.md).
 Gemini watches and hears the video in about four-minute parts, with the script for each part beside it, and reports
 the kinds of fault Albert found by watching v5 (13 Dec 2026), each with a timestamp and a confidence. It is a second
 pair of eyes and ears, not a judge: every item it raises is checked (listen to the time, look at the frame) before

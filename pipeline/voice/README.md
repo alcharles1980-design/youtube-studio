@@ -16,8 +16,9 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
 5. `python assemble.py lines.json PICK_DIR/wav OUT N` (N = hook paragraphs, the same N as `HOOK_PARAGRAPHS` in
    spec.py) -> hook.wav, body.wav, sentences.json, hook_sentences.json, body_sentences.json, hook_durs.json (mastered,
    -16 LUFS). Optional hook speed-up: `ffmpeg -af atempo=1.04` at most, and divide hook_durs by the same factor.
-6. `python pipeline/qa/listen_check.py hook.wav hook_sentences.json` and `... body.wav body_sentences.json`: only name spellings or
-   number formatting may be flagged; any NUMBER? line means a take said a wrong number: re-pick or re-voice that line.
+6. `python pipeline/qa/listen_check.py hook.wav hook_sentences.json` and `... body.wav body_sentences.json`: any NUMBER? line
+   means a take said a wrong number: re-pick or re-voice it (0 allowed). Listen to every UNCLEAR?, RUSHED END? and ENDS
+   RISING/FLAT? line and swap the take where it sounds wrong; flags you listened to and kept are fine (the benchmark had 49).
 7. Hook punches and effects: `voice/hook_punch.json` (zoom punch on key words, `hit` for a shake on the biggest
    numbers, at most 2-3 slammed phrases with `txt`, each starting as the phrase starts and gone before the scene cuts)
    and a sparse effects list mixed with `python pipeline/audio/sfx.py hook_sfx.json hook.wav hook_mix.wav`

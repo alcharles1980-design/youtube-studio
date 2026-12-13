@@ -4,8 +4,8 @@
 Each item is a gap a fresh session hit when planning "How index funds took over Wall Street". Fix in this order:
 1. Render engine: make the pilot-only scene kinds (timeline, float, ruler, years, formula, paper card, end card) take
    their text, data and sources from the spec (`pipeline/render/engine/README.md` lists them).
-2. Check-stills prep tool: estimated timings from lines.json (~2.6 words a second), the sentence-to-overlay map and
-   contact sheets in the names `pipeline/qa/visual_review_prompt.md` expects (gate 7 is done by hand today).
+2. ~~Check-stills prep tool~~ DONE: `pipeline/qa/stills_prep.py` (timings on a zz- copy, the sentence-to-overlay map,
+   sheets) and, since 13 Dec 2026, `pipeline/qa/seam_stills.py` (gate 7b: hold map and seam sheets).
 3. Opening test: a `--hook-only` render of the first ~45 s that uses `voice/hook_mix.wav` (gate 9 is glue code today).
 4. Shorts: a 9:16 re-layout, burned-in captions, a new voiced first line, folder convention, link to the long video.
    Until then Shorts are blocked (QUALITY_STANDARD section 3).

@@ -8,7 +8,7 @@ full render, what final_check.py would only find in the finished file. Run it af
   2. SEAM STILLS: the real frames at every chapter break (1.0 s and 0.3 s before, 0.15 / 0.5 / 1.5 s after) and the
      last second of every chapter, on one contact sheet per break, so overlaps, muddy cross-fades (P21), cards hidden
      under the headline strip (P5, P19) and late-arriving titles are seen before 80 minutes of render.
-usage: python pipeline/qa/seam_stills.py WORK [OUT_DIR] [--no-stills] [--reuse-probe]
+usage: python pipeline/qa/seam_stills.py WORK [OUT_DIR] [--no-stills] [--reuse-probe] [--video=VIDEO_DIR]
 Writes OUT_DIR/seams.md (hold map + list of sheets) and OUT_DIR/seam_<n>.jpg; default OUT_DIR = WORK/seams.
 Look at every sheet (Read the jpg); fix the spec; rebuild with --stills; run again until the hold map has no HIGH.
 Tested 13 Dec 2026: on the v5 page it flags 10:15 and 13:07 as HIGH (the two holds Albert and final_check found)
@@ -28,9 +28,9 @@ def hook_seconds(work):
     v = work / 'hook_v.mp4'
     if v.exists():
         return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True).stdout)
-    d = work / 'voice' / 'hook_durs.json'
-    if d.exists(): return sum(json.load(open(d))['durs'])
-    raise SystemExit('need WORK/hook_v.mp4 or WORK/voice/hook_durs.json to place the body in video time')
+    for d in (work / 'voice' / 'hook_durs.json', *(pathlib.Path(a) / 'voice' / 'hook_durs.json' for a in sys.argv if a.startswith('--video=') for a in [a[8:]])):
+        if d.exists(): return sum(json.load(open(d))['durs'])
+    raise SystemExit('need WORK/hook_v.mp4 or WORK/voice/hook_durs.json (render_video.py --stills copies it) or --video=VIDEO_DIR')
 
 
 def holds(work, paras, total, H, reuse=False):

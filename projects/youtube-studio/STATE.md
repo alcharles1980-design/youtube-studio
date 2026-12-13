@@ -1,7 +1,7 @@
 # YouTube Studio: current state (updated 2026-12-13, 18:30 ET)
 
 ## What is true now
-- Repo created from agent-team-template v5.2 (2026-12-11). Setup branch `agent-team-setup`.
+- Repo created from agent-team-template v5.2 (2026-12-11); setup merged. Work runs on feature branches merged into main.
 - **Niche: markets, companies, finance and investing explained** (Albert, 12 Dec 2026). Evidence: `research/2026-12-12_niche-crosscheck.md`.
 - No channel exists yet; nothing has been uploaded. The brand and voice are locked and the upload-ready kit exists.
 - Proven in chat on 9-11 Dec 2026 (outputs not in git; scripts saved in `pipeline/render/`):
@@ -46,5 +46,6 @@ A new request from Albert takes priority over this list.
 - Content mix: ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news
 
 ## Open questions for Albert
+- Build ROADMAP "Before video 2" items 1, 3 and 5 (pilot-only scene kinds take their text from the spec; a `--hook-only` opening-test render; a hook_page stub) before starting video 2? Recommended: yes, so video 2's first cut has no Buffett text on screen and gate 9 is one command.
 - Claim @CapitalUnwrapped (create the channel) and register capitalunwrapped.com; choose the Google account that owns it.
 - Start the YouTube API audit now (needed for public uploads via the API).

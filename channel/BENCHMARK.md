@@ -9,7 +9,9 @@ now stops each one: `channel/PILOT_LESSONS.md`.
   `final/master-1080p.mp4`, `previews/v6-phone-720p.mp4`; list in the folder's `media.json`).
 - Script: `script.md` draft 7, with a Sources line beside every fact. Pictures: `visuals/spec.py` + `visuals/hook_page.py`.
   Voice: `voice/lines.json`, `voice/sentences.json`. Upload text: `UPLOAD.md`, `metadata.json`.
-- Every review and check it passed: `audits/` (scorecards, fact diffs, listen-backs, seam check, final check, QA report).
+- Its reviews and checks: `audits/` (scorecards, fact diffs, listen-backs, seam check, final check, QA report). Not saved
+  there: the v5 picture cold reviews (their findings are flaws P17-P19 in SCRIPT_FLAWS) and a v6 hook listen-back (the hook
+  audio is v5's, whose listen-back is used).
 
 ## What good looks like (watch it before you write a new video)
 - **Story:** a question in the hook ("how did he really get rich?"), then a misconception taken apart. Chapters turn:
