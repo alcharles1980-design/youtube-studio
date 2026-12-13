@@ -1,6 +1,6 @@
 # Upload package: The Real Engine Behind Warren Buffett's Fortune (pilot)
 
-File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, about 16:30; check after render)
+File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:34)
 Thumbnail: thumbnail/thumbnail.png (rebuild: thumbnail/make_thumbnail.py)
 Altered or synthetic content label (YouTube Studio): No. The video is a non-realistic cartoon and an AI-written/AI-narrated
 explainer; YouTube does not require the label for that (Help article 14328491). The description says so anyway.

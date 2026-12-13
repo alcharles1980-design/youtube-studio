@@ -30,7 +30,7 @@
 
 ## Next step
 A new request from Albert takes priority over this list; the Buffett v5 work waits.
-- Buffett script is at draft 6 (three scorecard rounds done; Albert kept the approved opening, an exception to R2 for this video only). Before the next topic, work through ROADMAP "Before video 2" (Shorts are blocked until a 9:16 tool exists).
+- Buffett v5 delivered 13 Dec 2026 (16:34; draft 6; pictures cold-reviewed; R13 voice; approved opening). Waiting on Albert's watch-through. Shorts on hold until then (research/2026-12-13_shorts-tools.md). Before the next topic, work through ROADMAP "Before video 2" (Shorts are blocked until a 9:16 tool exists).
 - v5: re-voice the whole script to R13 (four takes, pick_takes.py), punches and sparse effects through the body,
   check stills and cold visual review, opening test, full render, chapters, HF upload, Albert's watch-through.
 - Then: the next topic from content/topics/, following channel/QUALITY_STANDARD.md from step 1.
