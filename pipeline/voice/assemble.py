@@ -6,6 +6,8 @@ import os, json, numpy as np, soundfile as sf, subprocess, sys, os
 LINES, WAV, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; HOOK = int(sys.argv[4]) if len(sys.argv) > 4 else 9
 os.makedirs(OUT, exist_ok=True)
 rows = json.load(open(LINES))
+_g = os.path.join(os.path.dirname(os.path.abspath(LINES)), 'hook_gaps.json')
+HOOK_GAPS = json.load(open(_g)) if os.path.exists(_g) else None
 def load(i):
     a, sr = sf.read(f'{WAV}/{i:03d}.wav', dtype='float32')
     if a.ndim > 1: a = a.mean(1)
@@ -23,8 +25,13 @@ for i, r in enumerate(rows):
     if words <= 6: pause += 0.15
     if nxt is None or nxt['p'] != r['p']: pause += 0.30
     if nxt is not None and nxt['sec'] != r['sec']: pause += 0.75
-    if part == 'hook':   # punchy hook (13 Dec 2026): short gaps; HOOK_GAP env overrides (seconds)
-        pause = float(os.environ.get('HOOK_GAP', '0.12')) + (0.1 if r['text'].rstrip().endswith('?') else 0)
+    if part == 'hook':   # hook gaps follow the meaning (13 Dec 2026): short when the next line continues the thought,
+        # longer at a turn; voice/hook_gaps.json (list, one per line) overrides. Never one fixed gap: it sounds pasted.
+        nt = (nxt['text'].lower() if nxt else '')
+        cont = nt.startswith(('and ', 'in fact', 'that', 'so ', 'but ', 'what they', 'which', 'when'))
+        pause = 0.18 if cont else 0.36
+        if r['text'].rstrip().endswith('?'): pause += 0.15
+        if HOOK_GAPS and i < len(HOOK_GAPS): pause = HOOK_GAPS[i]
     seg = np.concatenate([a, np.zeros(int(sr * pause), np.float32)])
     d = len(seg) / sr
     if part == 'hook': hookd.append(d)

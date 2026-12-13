@@ -18,6 +18,13 @@ def words(s):
         out.append(x)
     return out
 
+def nums(s):
+    """Every number as digits (13 Dec 2026: a take said "$76 billion" for "$176 billion" and the word check, which
+    treats all numbers as '#', missed it). Spoken-out numbers in Whisper's text are rare; it writes digits."""
+    s = s.replace(',', '')
+    s = re.sub(r'(\d)\s*\.\s*(\d)', r'\1.\2', s)
+    return sorted(re.findall(r'\d+(?:\.\d+)?', s))
+
 def main(wav, sj, out=None):
     rows = json.load(open(sj))
     m = WhisperModel('small.en', device='cpu', compute_type='int8')
@@ -32,8 +39,9 @@ def main(wav, sj, out=None):
         heard = ' '.join(w for s, e, w in W if r['t0'] - 0.25 <= (s + e) / 2 < r['t0'] + r['dur'] - 0.05)
         exp, got = words(r['text']), words(heard)
         sim = difflib.SequenceMatcher(None, exp, got).ratio()
-        if sim < 0.85:
-            rep.append((sim, r['text'], heard.strip(), r['t0']))
+        bad_num = nums(r['text']) != nums(heard) and nums(heard)
+        if sim < 0.85 or bad_num:
+            rep.append((0.0 if bad_num else sim, ('NUMBER? ' if bad_num else '') + r['text'], heard.strip(), r['t0']))
     lines = [f"# Listen-back check: {len(rep)} of {len(rows)} sentences differ\n"]
     for sim, t, h, t0 in sorted(rep):
         lines.append(f"- {int(t0//60)}:{t0%60:04.1f} ({sim:.2f})\n  - script: {t}\n  - heard:  {h}")

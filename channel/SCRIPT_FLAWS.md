@@ -64,6 +64,11 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | V3 | Numbers read like a calculator | "one hundred seventy-six" | prep_lines.py: "a hundred and seventy-six" |
 | V4 | Words dropped or changed | Whisper listen-back | `pipeline/qa/listen_check.py` |
 | V5 | Even pauses | Same gap everywhere | assemble.py pause rules |
+| V6 | Lines sound like different readings pasted together | Best take picked per line on its own: pitch jumped 4 semitones between lines 2 and 3 of the hook | `pipeline/voice/pick_takes.py` picks the whole read together: small pitch jumps between neighbours |
+| V7 | A statement ends going up, like a question | "...died on December 1st, at the age of 96" ended rising (end pitch 1.95x the line's) | pick_takes.py penalises rising ends on statements |
+| V8 | One fixed tiny gap between all lines | 0.12 s after every hook line: lines ran into each other | Gaps by meaning: ~0.18 s when the next line continues the thought, ~0.35-0.45 s at a turn (voice/hook_gaps.json) |
+| V9 | Sped up too much | atempo 1.07 on the whole hook: rushed | At most ~1.04; get energy from the takes and the gaps, not speed |
+| V10 | A number dropped or changed in a take | "$76 billion" for "a hundred and seventy-six"; the old listen check treated all numbers alike and missed it | listen_check.py now compares the numbers themselves |
 
 ## E. Pictures and render
 

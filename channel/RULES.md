@@ -102,3 +102,11 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Check stills of every scene are rendered (estimated timings are fine before the re-voice) and reviewed against
   SCRIPT_FLAWS.md section E. Then a fresh-context reviewer agent reviews them with `pipeline/qa/visual_review_prompt.md`.
   Every REAL finding is fixed and re-shot before the full render.
+
+## R13 Punchy, but it must flow (Albert, 13 Dec 2026)
+- Energy comes from a livelier read (several takes per line), key words landing with a visual punch, and a few
+  sound effects (pipeline/audio/sfx.py, made in code), never from rushing: speed-up at most ~4%.
+- The read must sound like one performance: takes are picked together (pipeline/voice/pick_takes.py), statements end
+  falling, and the gaps follow the meaning (short when the next line continues the thought, longer at a turn).
+- Effects stay sparse and under the voice: a hit on the biggest numbers, a whoosh only where the story turns,
+  nothing over sad or serious lines. Slammed key words appear as the phrase starts and leave before the scene cuts.

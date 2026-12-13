@@ -1,0 +1,98 @@
+"""Pick one take per line so the read FLOWS as one performance (Albert, 13 Dec 2026: "make sure it still naturally flows").
+
+usage: python pick_takes.py LINES.json OUT_DIR TAKE_DIR [TAKE_DIR ...]
+Each TAKE_DIR holds wav/NNN.wav or wav/NNN_SEED.wav takes. For every line, each take is scored for:
+  - accuracy: Whisper must hear every word and number as written (takes below 0.97 are dropped when any take passes);
+  - flow: the pitch level must stay close to the line before (no sudden jump between lines);
+  - shape: statements must end falling (a rising end sounds like a question);
+  - a clean tail (a clipped last word sounds cut);
+  - liveliness (pitch movement), as a small bonus.
+The best path over all lines is chosen together (dynamic programming), not line by line, so neighbouring takes match.
+Writes OUT_DIR/wav/NNN.wav and OUT_DIR/takes.json (every take's scores and the pick)."""
+import json, os, re, sys, glob, difflib, shutil
+import numpy as np, soundfile as sf, librosa
+from faster_whisper import WhisperModel
+
+LINES, OUT, DIRS = sys.argv[1], sys.argv[2], sys.argv[3:]
+rows = json.load(open(LINES))
+os.makedirs(f'{OUT}/wav', exist_ok=True)
+model = WhisperModel('small.en', device='cpu', compute_type='int8')
+
+
+def norm(s):
+    s = s.lower().replace('$', ' ').replace(',', '')
+    s = re.sub(r'\bdollars?\b', ' ', s)
+    s = re.sub(r'(\d)\s*\.\s*(\d)', r'\1.\2', s)
+    return re.findall(r"[a-z0-9.']+", s)
+
+
+def measure(path, text):
+    a, sr = sf.read(path, dtype='float32')
+    a = a.mean(1) if a.ndim > 1 else a
+    y = librosa.resample(a, orig_sr=sr, target_sr=16000)
+    segs, _ = model.transcribe(y, language='en', without_timestamps=True)
+    heard = ' '.join(s.text for s in segs)
+    acc = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
+    f0, _, _ = librosa.pyin(y, fmin=60, fmax=300, sr=16000)
+    f = f0[~np.isnan(f0)]
+    med = float(np.median(f)) if len(f) else 130.0
+    live = float((12 * np.log2(f / med)).std()) if len(f) else 0.0
+    end = f0[-int(0.8 * 16000 / 512):]
+    end = end[~np.isnan(end)]
+    endr = float(np.median(end) / med) if len(end) else 1.0
+    iv = librosa.effects.split(y, top_db=35)
+    tail = (len(y) - iv[-1][1]) / 16000 if len(iv) else 0.0
+    return dict(acc=round(acc, 3), med=round(med, 1), live=round(live, 2), endr=round(endr, 2), tail=round(tail, 2), heard=heard.strip())
+
+
+takes = []
+for i, r in enumerate(rows):
+    cand = []
+    for d in DIRS:
+        for p in sorted(glob.glob(f'{d}/wav/{i:03d}.wav') + glob.glob(f'{d}/wav/{i:03d}_*.wav')):
+            m = measure(p, r['text']); m['path'] = p
+            cand.append(m)
+    best_acc = max(c['acc'] for c in cand)
+    cand = [c for c in cand if c['acc'] >= min(0.97, best_acc)]
+    takes.append(cand)
+    print(i, [(os.path.basename(os.path.dirname(os.path.dirname(c['path']))) + '/' + os.path.basename(c['path']), c['acc'], c['med'], c['endr']) for c in cand], flush=True)
+
+
+def own(i, c):
+    q = rows[i]['text'].rstrip().endswith('?')
+    cost = 0.0
+    if not q and c['endr'] > 1.0:
+        cost += 3.0 * (c['endr'] - 1.0) + 1.0          # a statement that ends going up
+    if c['tail'] < 0.08:
+        cost += 0.5                                     # last word may be clipped
+    cost -= 0.3 * c['live']
+    cost += 4.0 * (1 - c['acc'])
+    return cost
+
+
+def jump(a, b):
+    return abs(12 * np.log2(b['med'] / a['med'])) * 0.6     # semitones between neighbouring lines
+
+
+# dynamic programming over the whole read
+n = len(rows)
+best = [[own(0, c) for c in takes[0]]]
+back = [[None] * len(takes[0])]
+for i in range(1, n):
+    row, bk = [], []
+    for c in takes[i]:
+        opts = [best[i - 1][k] + jump(takes[i - 1][k], c) for k in range(len(takes[i - 1]))]
+        k = int(np.argmin(opts)); row.append(opts[k] + own(i, c)); bk.append(k)
+    best.append(row); back.append(bk)
+k = int(np.argmin(best[-1])); path = [k]
+for i in range(n - 1, 0, -1):
+    k = back[i][k]; path.append(k)
+path = path[::-1]
+out = []
+for i, k in enumerate(path):
+    c = takes[i][k]
+    shutil.copy(c['path'], f'{OUT}/wav/{i:03d}.wav')
+    out.append(dict(line=i, pick=c['path'], **{x: c[x] for x in ('acc', 'med', 'live', 'endr', 'tail', 'heard')}, all=takes[i]))
+json.dump(out, open(f'{OUT}/takes.json', 'w'), indent=1)
+for o in out:
+    print(o['line'], os.path.basename(o['pick']), 'F0', o['med'], 'end', o['endr'], 'acc', o['acc'])
