@@ -33,6 +33,7 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | F23 | Stock AI vocabulary | "delve", "pivotal", "tapestry", "seamless", "moreover", over 3 per 1,000 words (finance terms like "leverage" are fine when used as the finance term) | Plain words | [auto] AI-WORD DENSITY |
 | F24 | A sentence that leans on the one before or narrates the picture | "This means that...", "As you can see on screen..." | A listener who drifted for 3 seconds must still follow each sentence; the voice says what the picture can't | Read aloud |
 | F25 | A channel-context phrase that isn't true yet | "As always, this is for education only" in the channel's first video | "This video is for education only..." Say "as always", "welcome back", "last video" only when it is true. | [auto] CHANNEL-CONTEXT |
+| F26 | A spoken list whose middle item sounds like a new sentence | "A few take years, because someone disputes the bill, a lawyer gets involved, or the damage only shows up much later." (Albert, v5 watch-through) | Two reasons, each joined: "...because someone disputes the bill and lawyers get involved, or because the damage only shows up much later." Read every list of three or more aloud. |
 | F12 | Bullet-point narration: a run of short, flat statements, each its own sentence, with no storyteller linking them (Albert: "just doesn't even seem natural") | "Every January, a hundred families each pay it one coin to cover their roofs for the year. The coins arrive now. The storms arrive later. Over the year a few roofs get damaged..." | "Every January, a hundred families each drop one coin into its box, and in return the stall promises to fix their roofs if a storm damages them that year. The coins all come in at the start of the year, but the storms don't, and that gap in timing is where this whole story begins." Tell it as a story: link cause and effect (because, so, but, which means), vary sentence length, and say why each fact matters. | Read each paragraph aloud: three or more short sentences in a row is a warning sign; script mean sentence length under ~14 words is too choppy (ai_tells.py first line) |
 
 ## B. Meaning slips: the sentence says something it doesn't mean
@@ -54,6 +55,11 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | M12 | A pointer word with nothing to point back to | "spotting those companies first" (no companies named nearby) | Name them: "spotting businesses like GEICO before others did". |
 | M13 | A seam: one line settles a point, the next reopens it as if it hadn't | "That doesn't make him just a formula." then "But if it's that simple, why...?" | Make the turn match: "But if the method can be written down, why doesn't every investor copy it?" |
 | M14 | Time runs backwards in a chain of events | "In 1986, he hired Ajit Jain..." then "Then, in 1976, GEICO came back" | Tell events in date order, or mark the jump back ("Ten years earlier..."). [auto] TIME RUNS BACKWARDS |
+| M15 | A phrase a listener can hear as a slip | "Over the year a few roofs do get damaged" heard as a missing "s" ("over the years") | Words that can't be misheard: "During the year, a few roofs do get damaged..." |
+| M16 | One company called two names in one sentence | "If it's over 100, they lost money, and the insurer has to hope..." ("they" and "the insurer" sound like two firms) | One name throughout: "...the insurer lost money on its policies, and has to hope..." |
+| M17 | An action given to the wrong subject (a product, a market, a number doing what a person or firm does) | "Some kinds of insurance hold on to money for a very long time" (insurers hold money, not insurance) | Give the action to who does it: "With some kinds of insurance, the insurer holds on to the money for a very long time." [auto] KNOWN-WRONG |
+| M18 | A word that names the thing, not the business | "Berkshire could take on something as big as a railway" (sounds like the tracks) | "...as big as a railway company." |
+| M19 | A chapter that starts with no bridge from the last one | "...and that cash bought still more." / "Three researchers... published a paper" (Chapter 3 starts cold) | Open each chapter with one line that links it to the last: "For years, nobody had measured how much of his record came from that money... In 2018, three researchers did." |
 
 ## C. Facts and numbers (rules R3, R5, R9)
 
@@ -90,6 +96,8 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | V8 | One fixed tiny gap between all lines | 0.12 s after every hook line: lines ran into each other | Gaps by meaning: ~0.18 s when the next line continues the thought, ~0.30-0.45 s at a turn (voice/hook_gaps.json) |
 | V9 | Sped up too much | atempo 1.07 on the whole hook: rushed | At most ~1.04; get energy from the takes and the gaps, not speed |
 | V10 | A number dropped or changed in a take | "$76 billion" for "a hundred and seventy-six"; the old listen check treated all numbers alike and missed it | listen_check.py now compares the numbers themselves |
+| V11 | A slurred or mis-said word that still transcribes right | 8:01 "Risks like that...": the picked take slurred "Risks" and "paid"; Whisper's confidence 0.64 / 0.63 against 0.92+ in the other takes (Albert, v5 watch-through) | `listen_check.py` now flags UNCLEAR? words (confidence under 0.60, content words); listen to each and swap the take |
+| V12 | A last word squeezed and a statement that doesn't fall | 9:23 "...as big as a railway": "railway" in 0.28 s, pitch flat at the full stop; several v5 statements end rising 30%+ | `listen_check.py` now flags RUSHED END? and ENDS RISING? / ENDS FLAT?; pick another take |
 
 ## E. Pictures and render
 
@@ -115,8 +123,12 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | P17 | A counter animation that shows a meaningless start value, or a first state that contradicts the narration | Hook line 4 card showed "$0 / what it cost Berkshire" (it cost less than nothing) and then "PAID +$0.0B" while the count started | Start the count at the flip from a real value; the first state asks the question ("?") instead of stating a number. |
 | P18 | A named person's card beside an unnamed or wrong figure, or a named person not drawn at all | v5 review: AJIT JAIN beside a headless figure with an older man's face nearby; RINGWALT beside two passers-by; GREG ABEL beside an empty building | Draw the named person (right age, era and background) and put the card next to him; regenerate the background if needed. |
 | P19 | A stamp running past the frame edge, or two stamps / a stamp and the headline strip on top of each other | v5: "LEVERAGE..." on top of "A BUMPY RIDE"; the headline covering "ABEL'S FIRST FULL YEAR"; a longer Q3 stamp past x 1920 | Check every changed stamp on a still; longer text needs a new x. |
+| P20 | A picture that sits still for more than ~4 s, worst just before a chapter break | 10:15-10:21: the money-machine scene unchanged for 6 s while the chapter ended | A new step on the last line of every chapter; `stills_prep.py` map shows each sentence's step: none for 4+ s = add one |
+| P21 | A muddy transition: the old scene, the new scene's card and the chapter label fading over each other | 10:21: "Buffett's Alpha" card half-arrived inside the cross-fade, with "Chapter 3" on top | Clean cut at a chapter: the chapter title on its own, the new scene's first card after the cut. Check a still 0.5 s either side of every chapter break |
 
 ## How to review the pictures (after every script change, before every render)
+- At every chapter break, take stills 0.5 s before, at, and 0.5 s after the cut: no three layers fading together (P21), and the
+  scene before it changes on its last line (P20).
 1. Rebuild voice/lines.json and print the map of every sentence to its overlays; fix any caption that no longer matches (P6, P6b, P10).
 2. Render check stills of every scene with estimated timings, without re-voicing: copy the video folder to
    `content/zz-<name>/` (git-ignored via .git/info/exclude), write voice/sentences.json and hook_durs.json from

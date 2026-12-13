@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.9.0
+version: 1.10.0
 last_verified: 2026-12-13
 ---
 
@@ -75,6 +75,12 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   hook gets key-word punches (`voice/hook_punch.json`, read by hook_page.py) and sparse code-made effects
   (`pipeline/audio/sfx.py`). Make a 45-second test of the opening for Albert before the full render. Launch the
   voice with `pipeline/voice/launch_job.py PREFIX voice/lines.json` (dry run prints the cost; `--go` runs it; four jobs, one take each, each on its own prefix: plain, s2000, s3000, s4000; ~$1.40 in all). Steps: `pipeline/voice/README.md`.
+- **Listen like a viewer (Albert's v5 notes, 13 Dec 2026):** `listen_check.py` now also flags UNCLEAR? words (a slurred
+  word can still transcribe right), RUSHED END? and ENDS RISING/FLAT?; listen to every flag and swap the take.
+  `pick_takes.py` now avoids takes with an unclear word or a squeezed last word. Every chapter opens with a bridge line;
+  check stills 0.5 s either side of each chapter break (clean cut, no picture held 4+ s; `stills_prep.py` map flags
+  HOLD?). Read every list aloud; one name per company in a sentence; give actions to who does them (SCRIPT_FLAWS
+  F26, M15-M19, V11-V12, P20-P21).
 - **New topic, cold start:** copy `content/_template/` (its README lists what to copy from the pilot and the one hook
   number N to set in three places). Before video 2, check `projects/youtube-studio/ROADMAP.md` "Before video 2":
   the render engine's pilot-only scene kinds would put Buffett text on screen, and Shorts are blocked until a 9:16

@@ -9,3 +9,6 @@
 \bit cost them nothing\b	N14	one year's truth said as a rule
 \bfits that warning\b	N13	a link no source makes
 ^The storms (don.t|arrive later)\.$	F7	clipped parallel pair (split form)
+\bkinds of insurance hold\b|\binsurance (holds|keeps) (on to )?(the )?money\b	M17	insurers hold money, not insurance
+\bas big as a railway\.	M18	the business, not the tracks: "a railway company"
+^Over the year\b	M15	heard as a missing "s": "During the year"

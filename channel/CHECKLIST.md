@@ -63,6 +63,9 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 ## Look and sound
 - [ ] Simple, clean 2D animation and charts in our house style
 - [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
+- [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
+- [ ] Every chapter opens with a line that bridges from the last one (M19); stills either side of each break: a clean cut, no picture held 4+ s (P20, P21)
+- [ ] Every list of three or more read aloud: each item joined, none sounds like a new sentence (F26); one name per company in a sentence (M16); actions given to who does them (M17)
 - [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice
 - [ ] AI disclosure box ticked if realistic AI footage is used
 

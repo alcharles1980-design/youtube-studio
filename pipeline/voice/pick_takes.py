@@ -32,8 +32,17 @@ def measure(path, text):
     a, sr = sf.read(path, dtype='float32')
     a = a.mean(1) if a.ndim > 1 else a
     y = librosa.resample(a, orig_sr=sr, target_sr=16000)
-    segs, _ = model.transcribe(y, language='en', without_timestamps=True)
+    segs, _ = model.transcribe(y, language='en', word_timestamps=True)
+    segs = list(segs)
     heard = ' '.join(s.text for s in segs)
+    ws = [w for s_ in segs for w in s_.words]
+    # 13 Dec 2026 (Albert's v5 notes): a slurred "Risks" (confidence 0.64) and a squeezed "railway" passed the text check
+    content = [w.probability for w in ws[1:] if len(w.word.strip(".,!?'\" ")) > 3]
+    clar = min(content) if content else 1.0
+    lastw = 1.0
+    if ws:
+        w = ws[-1]; ww = re.sub(r'e$', '', w.word.lower().strip(".,!?-'\" "))
+        lastw = (w.end - w.start) / max(1, len(re.findall(r'[aeiouy]+', ww)))
     acc = difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio()
     f0, _, _ = librosa.pyin(y, fmin=60, fmax=300, sr=16000)
     f = f0[~np.isnan(f0)]
@@ -44,7 +53,7 @@ def measure(path, text):
     endr = float(np.median(end) / med) if len(end) else 1.0
     iv = librosa.effects.split(y, top_db=35)
     tail = (len(y) - iv[-1][1]) / 16000 if len(iv) else 0.0
-    return dict(acc=round(acc, 3), med=round(med, 1), live=round(live, 2), endr=round(endr, 2), tail=round(tail, 2), heard=heard.strip())
+    return dict(acc=round(acc, 3), clar=round(clar, 2), lastw=round(lastw, 3), med=round(med, 1), live=round(live, 2), endr=round(endr, 2), tail=round(tail, 2), heard=heard.strip())
 
 
 takes = []
@@ -69,6 +78,10 @@ def own(i, c):
         cost += 0.5                                     # last word may be clipped
     cost -= 0.3 * c['live']
     cost += 4.0 * (1 - c['acc'])
+    if c.get('clar', 1.0) < 0.8:
+        cost += 4.0 * (0.8 - c['clar'])                 # an unclear word (V11)
+    if c.get('lastw', 1.0) < 0.15 and not rows[i]['text'].rstrip().endswith('?'):
+        cost += 1.0                                     # last word squeezed (V12)
     return cost
 
 
@@ -94,7 +107,7 @@ out = []
 for i, k in enumerate(path):
     c = takes[i][k]
     shutil.copy(c['path'], f'{OUT}/wav/{i + OFF:03d}.wav')
-    out.append(dict(line=i, pick=c['path'], **{x: c[x] for x in ('acc', 'med', 'live', 'endr', 'tail', 'heard')}, all=takes[i]))
+    out.append(dict(line=i, pick=c['path'], **{x: c[x] for x in ('acc', 'clar', 'lastw', 'med', 'live', 'endr', 'tail', 'heard')}, all=takes[i]))
 json.dump(out, open(f'{OUT}/takes.json', 'w'), indent=1)
 for o in out:
     print(o['line'], os.path.basename(o['pick']), 'F0', o['med'], 'end', o['endr'], 'acc', o['acc'])

@@ -1,0 +1,128 @@
+# Listen-back check: 42 of 165 sentences to listen to (worst first)
+
+- 0:16.9 (0.00)
+  - script: NUMBER? ENDS RISING? pitch +15% | Every January, a hundred families each drop one coin into its box, and in return the stall promises to fix their roofs if a storm damages them that year.
+  - heard:  Every  January,  100  families  each  drop  one  coin  into  its  box,  and  in  return,  the  stall  promises  to  fix  their  roofs  if  a  storm  damages  them  that  year.  The
+- 2:27.1 (0.00)
+  - script: NUMBER? | Either way you get 100 dollars to invest, but one costs you five dollars and the other pays you one.
+  - heard:  Either  way,  you  get  $100  to  invest,  but  one  costs  you  $5  and  the  other  pays  you  one.
+- 4:26.1 (0.00)
+  - script: NUMBER? | He went home and put about 10,000 dollars, more than half of his savings, into GEICO shares.
+  - heard:  He  went  home  and  put  about  $10 ,000,  more  than  half  of  his  savings,  into  GEICO  shares.
+- 5:01.6 (0.00)
+  - script: NUMBER? | Buffett said 11 dollars and 50 cents, and Stanton agreed.
+  - heard:  Buffett  said  $11 .50,  and  Stanton  agreed.
+- 5:05.9 (0.00)
+  - script: NUMBER? | But when the written offer arrived, it was 11 dollars and three eighths, an eighth of a dollar less.
+  - heard:  But  when  the  written  offer  arrived,  it  was  $11 .38,  an  eighth  of  a  dollar  less.
+- 8:11.9 (0.00)
+  - script: NUMBER? | That was the year Buffett said his insurers made an underwriting profit for the tenth year in a row.
+  - heard:  That  was  the  year  Buffett  said  his  insurers  made  an  underwriting  profit  for  the  10th  year  in  a  row.
+- 10:26.1 (0.00)
+  - script: NUMBER? | On average, Berkshire invested about a dollar seventy for every dollar of its own money, which is another way of saying it used leverage.
+  - heard:  On  average,  Berkshire  invested  about  $1 .70  for  every  dollar  of  its  own  money,  which  is  another  way  of  saying  it  used  leverage.
+- 9:36.1 (0.77)
+  - script: UNCLEAR? Frisini,, Haye, -Petterson, published RUSHED END? "Alpha." 0.18s | Three researchers, Andrea Frazzini, David Kabiller and Lasse Heje Pedersen, published a paper in 2018 called Buffett's Alpha.
+  - heard:  Three  researchers,  Andrea  Frisini,  David  Caballer  and  Lasse  Haye -Petterson  published  a  paper  in  2018  called  Buffett's  Alpha.
+- 10:08.8 (0.82)
+  - script: UNCLEAR? sharp | Its Sharpe ratio, which measures the return you get for each unit of risk, was 0.79, compared with 0.49 for the stock market as a whole.
+  - heard:  Its  sharp  ratio,  which  measures  the  return  you  get  for  each  unit  of  risk  was  0 .79  compared  with  0 .49  for  the  stock  market  as  a  whole.
+- 7:33.5 (0.87)
+  - script: RUSHED END? "-insurer." 0.36s | Then in 1998 came General Re, a giant reinsurer.
+  - heard:  Then  in  1998  came  General  Re,  a  giant  re -insurer.
+- 7:16.0 (0.90)
+  - script: UNCLEAR? paid, upfront, | Risks like that come with big premiums, paid up front, which meant even more float.
+  - heard:  Risks  like  that  come  with  big  premiums  paid  upfront,  which  meant  even  more  float.
+- 0:58.0 (0.91)
+  - script: UNCLEAR? float. | Insurers call that money float.
+  - heard:  Insurers  call  that  money  float.  If
+- 1:39.7 (0.92)
+  - script: RUSHED END? "difference." 0.40s | If it's over 100, they lost money, and the insurer has to hope its investments make up the difference.
+  - heard:  If  it's  over  a  hundred,  they  lost  money,  and  the  insurer  has  to  hope  its  investments  make  up  the  difference.
+- 5:41.6 (0.95)
+  - script: ENDS FLAT? pitch +1% | Berkshire paid 8.6 million dollars for National Indemnity, an Omaha insurer founded by Jack Ringwalt, along with a smaller sister company.
+  - heard:  Berkshire  paid  $8 .6  million  for  National  Indemnity,  an  Omaha  insurer  founded  by  Jack  Ringwald,  along  with  a  smaller  sister  company.
+- 14:01.5 (0.96)
+  - script: UNCLEAR? took | Keeping the float cheap for decades, and backing businesses like GEICO when others had given up on them, took a kind of judgement that no formula supplies.
+  - heard:  Keeping  the  float  cheap  for  decades  and  backing  businesses  like  GEICO  when  others  had  given  up  on  them  took  a  kind  of  judgment  that  no  formula  supplies.
+- 14:55.7 (0.97)
+  - script: UNCLEAR? Greg | But in the third quarter, underwriting profit fell by more than 40 percent from a year earlier.
+  - heard:  But  in  the  third  quarter,  underwriting  profit  fell  by  more  than  40 %  from  a  year  earlier.  Greg
+- 9:11.4 (0.98)
+  - script: UNCLEAR? alone, | The railway has paid off ever since, and in 2025 alone BNSF paid Berkshire 4.4 billion dollars in dividends.
+  - heard:  The  railway  has  paid  off  ever  since  and  in  2025  alone,  BNSF  paid  Berkshire  $4 .4  billion  in  dividends.  That's
+- 7:37.8 (1.00)
+  - script: UNCLEAR? thirds ENDS RISING? pitch +5% | By the end of that year Berkshire's float had reached about 22.8 billion dollars, with General Re bringing roughly two thirds of it.
+  - heard:  By  the  end  of  that  year,  Berkshire's  float  had  reached  about  $22 .8  billion,  with  General  Re  bringing  roughly  two  thirds  of  it.
+- 9:07.4 (1.00)
+  - script: ENDS RISING? pitch +4% | So the money behind Berkshire cost less than nothing that year.
+  - heard:  So  the  money  behind  Berkshire  cost  less  than  nothing  that  year.
+- 9:45.0 (1.00)
+  - script: ENDS RISING? pitch +30% | They wanted to know where Berkshire's extra return came from.
+  - heard:  They  wanted  to  know  where  Berkshire's  extra  return  came  from.
+- 10:42.6 (1.00)
+  - script: ENDS RISING? pitch +8% | And that money was cheap.
+  - heard:  And  that  money  was  cheap.
+- 11:03.4 (1.00)
+  - script: ENDS RISING? pitch +36% | On average, about two thirds was in businesses it owned outright, and about a third in public shares.
+  - heard:  On  average,  about  two -thirds  was  in  businesses  it  owned  outright  and  about  a  third  in  public  shares.
+- 12:39.4 (1.00)
+  - script: ENDS RISING? pitch +3% | Even Berkshire's own insurers had bad years, and plenty of other insurers regularly lose money on their policies and end up paying dearly for their float.
+  - heard:  Even  Berkshire's  own  insurers  had  bad  years  and  plenty  of  other  insurers  regularly  lose  money  on  their  policies  and  end  up  paying  dearly  for  their  float.
+- 13:38.0 (1.00)
+  - script: ENDS RISING? pitch +31% | A reputation like that takes decades to earn.
+  - heard:  A  reputation  like  that  takes  decades  to  earn.
+- 3:15.2 (1.00)
+  - script: UNCLEAR? later | Buffett put his to work in shares and, later, in entire businesses, from railways and power companies to factories and shops.
+  - heard:  Buffett  put  his  to  work  in  shares,  and  later  in  entire  businesses,  from  railways  and  power  companies  to  factories  and  shops.
+- 4:36.6 (1.00)
+  - script: UNCLEAR? Never | Much later, he called that sale a mistake: never sell a stake in a company you can see is wonderful.
+  - heard:  Much  later,  he  called  that  sale  a  mistake.  Never  sell  a  stake  in  a  company  you  can  see  is  wonderful.
+- 6:33.9 (1.00)
+  - script: UNCLEAR? down ENDS FLAT? pitch +0% | A new boss, Jack Byrne, was brought in to rescue it, and in July that year Berkshire started buying the beaten-down shares.
+  - heard:  A  new  boss,  Jack  Byrne,  was  brought  in  to  rescue  it,  and  in  July  that  year,  Berkshire  started  buying  the  beaten  down  shares.
+- 8:22.2 (1.00)
+  - script: UNCLEAR? that's | By our arithmetic, that's growth of about 17 percent a year, for 58 years.
+  - heard:  By  our  arithmetic,  that's  growth  of  about  17 %  a  year  for  58  years.
+- 11:25.3 (1.00)
+  - script: UNCLEAR? because | One is that calm, boring stocks tend to pay more than their risk suggests, because investors who can't borrow buy riskier stocks instead, and push their prices up.
+  - heard:  One  is  that  calm,  boring  stocks  tend  to  pay  more  than  their  risk  suggests  because  investors  who  can't  borrow  buy  riskier  stocks  instead  and  push  their  prices  up.
+- 14:15.0 (1.00)
+  - script: UNCLEAR? often | Berkshire's insurers collected other people's money before the bills came due, often at less than no cost.
+  - heard:  Berkshire's  insurers  collected  other  people's  money  before  the  bills  came  due  often  at  less  than  no  cost.
+- 0:26.1 (1.00)
+  - script: ENDS FLAT? pitch +0% | The coins all come in at the start of the year, but the storms don't, and that gap in timing is where this whole story begins.
+  - heard:  The  coins  all  come  in  at  the  start  of  the  year,  but  the  storms  don't,  and  that  gap  in  timing  is  where  this  whole  story  begins.
+- 0:43.9 (1.00)
+  - script: ENDS FLAT? pitch -1% | A few take years, because someone disputes the bill, a lawyer gets involved, or the damage only shows up much later.
+  - heard:  A  few  take  years  because  someone  disputes  the  bill,  a  lawyer  gets  involved,  or  the  damage  only  shows  up  much  later.
+- 2:07.4 (1.00)
+  - script: RUSHED END? "interest." 0.40s | It's like taking out a loan where the lender pays you the interest.
+  - heard:  It's  like  taking  out  a  loan  where  the  lender  pays  you  the  interest.
+- 3:03.8 (1.00)
+  - script: ENDS FLAT? pitch +0% | In the other years, the float did cost something.
+  - heard:  In  the  other  years,  the  float  did  cost  something.
+- 6:41.4 (1.00)
+  - script: RUSHED END? "company." 0.32s | By 1980, Berkshire owned roughly a third of the company.
+  - heard:  By  1980,  Berkshire  owned  roughly  a  third  of  the  company.
+- 6:55.9 (1.00)
+  - script: RUSHED END? "Berkshire." 0.22s | Jain built a reinsurance business that takes on the kind of risks few others will touch, and he became one of the most important people at Berkshire.
+  - heard:  Jain  built  a  reinsurance  business  that  takes  on  the  kind  of  risks  few  others  will  touch,  and  he  became  one  of  the  most  important  people  at  Berkshire.
+- 7:28.3 (1.00)
+  - script: ENDS FLAT? pitch +0% | From then on, every six-month car policy it sold added to the box.
+  - heard:  From  then  on,  every  six -month  car  policy  it  sold  added  to  the  box.
+- 8:35.2 (1.00)
+  - script: RUSHED END? "railway." 0.26s | With that much money behind it, Berkshire could take on something as big as a railway.
+  - heard:  With  that  much  money  behind  it,  Berkshire  could  take  on  something  as  big  as  a  railway.
+- 10:34.2 (1.00)
+  - script: RUSHED END? "average." 0.38s | A big part of that borrowing was float, which they estimated made up about 35 percent of Berkshire's liabilities on average.
+  - heard:  A  big  part  of  that  borrowing  was  float,  which  they  estimated  made  up  about  35 %  of  Berkshire's  liabilities  on  average.
+- 11:34.7 (1.00)
+  - script: ENDS FLAT? pitch +0% | The other is that profitable, steady, well-run companies tend to beat the market, especially when you buy them at a fair price.
+  - heard:  The  other  is  that  profitable,  steady,  well -run  companies  tend  to  beat  the  market,  especially  when  you  buy  them  at  a  fair  price.
+- 11:42.9 (1.00)
+  - script: RUSHED END? "performance." 0.40s | So the researchers built a rule-based portfolio of that kind of stock and applied the same leverage, and it explained much of Berkshire's performance.
+  - heard:  So  the  researchers  built  a  rule -based  portfolio  of  that  kind  of  stock  and  applied  the  same  leverage  and  it  explained  much  of  Berkshire's  performance.
+- 12:18.3 (1.00)
+  - script: RUSHED END? "formula." 0.34s | None of this makes his genius just a formula.
+  - heard:  None  of  this  makes  his  genius  just  a  formula.

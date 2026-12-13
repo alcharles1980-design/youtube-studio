@@ -34,10 +34,20 @@ def sheets(video, work, out):
         if r['p'] < H: lines.append(f"HOOK P{r['p']}: {r['text']}"); continue
         st = SPEC[r['p'] - H]['steps']; i = r['s']
         ov = ' | '.join(label(o) for o in st[i]) if i < len(st) else '(no new overlay)'
-        lines.append(f"P{r['p']} S{r['s']}: {r['text']}\n    -> {ov}")
+        hold = ''
+        if i >= len(st) and r['dur'] >= 4:
+            hold = f'  HOLD? {r["dur"]:.1f} s with no new overlay (P20)'
+        elif i < len(st) and not any('frac' in o or 'at' in o for o in st[i]) and (
+                r['dur'] >= 9 or (r['dur'] >= 6.5 and r is not rows[-1] and rows[rows.index(r) + 1]['sec'] != r['sec'])):
+            # 9+ s anywhere, or 6.5+ s on the last line of a chapter (Albert's 10:19 note: the money machine sat still)
+            hold = f'  HOLD? {r["dur"]:.1f} s with all its overlays at the start: add a mid-sentence reveal (frac) (P20)'
+        lines.append(f"P{r['p']} S{r['s']}: {r['text']}\n    -> {ov}{hold}")
     (out / 'map.md').write_text('\n'.join(lines))
+    print(sum('HOLD?' in l for l in lines), 'HOLD? lines (a sentence of 4+ s with no new overlay) in map.md')
     paras = json.loads(re.search(r', PARAS=(\[.*?\]), FACE=', (work / 'page.html').read_text(), re.S).group(1))
     stills = {float(f.stem[6:]): f for f in (work / 'stills/body').glob('still_*.jpg')}
+    if not stills:
+        print('no stills in', work / 'stills/body', '(render with --stills for the sheets); map.md written'); return
     font = ImageFont.load_default(size=36) if hasattr(ImageFont, 'load_default') else None
     def sheet(items, name):
         W, Hh = 640, 360; img = Image.new('RGB', (W * 3, Hh * 2), 'white')
