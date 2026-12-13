@@ -8,13 +8,15 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Top 1-2 competing videos watched with Gemini; at least 2 of their gaps fixed (rule R4)
 - [ ] Every number sourced and dated (script.md Sources); VERIFY items resolved
 
-## 2. Script (script.md)
+## 2. Script (outline.md, then script.md)
+- [ ] Story outline filled in (outline.md) and read by a fresh agent before any sentence is written
 - [ ] Hook: biggest number first by 0:10, twist and question by 0:30 (rule R2)
 - [ ] Fairness on contested claims: the source's own counterpoint and any author conflict of interest disclosed (rule R5)
 - [ ] `python pipeline/qa/ai_tells.py script.md`: AI phrases removed, rhythm varied
 - [ ] Channel's own perspective present ("our arithmetic", "our view") - YouTube inauthentic-content policy
 - [ ] R10 natural speech: ai_tells.py "R10 FRAGMENTS" list empty; numbers read naturally in voice/lines.json
-- [ ] Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/; all REAL findings fixed (rule R11)
+- [ ] Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/: scorecard 85+ and fact integrity PASS; all REAL findings fixed; max 3 rounds (rule R11)
+- [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<old>:script.md script.md` shows only intended changes (N11)
 - [ ] On-screen words still match the script after edits (spec.py, hook_page.py); no overlay step lost
 - [ ] No advice; ends "Educational only. Not investment advice."
 

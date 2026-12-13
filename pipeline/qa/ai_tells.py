@@ -67,3 +67,68 @@ for i in range(len(sents) - 2):
     w = [re.findall(r"[a-z']{5,}", s_.lower()) for s_ in sents[i:i+3]]
     rep = {x for x in (set(w[0]) & (set(w[1]) | set(w[2]))) - STOP if FREQ[x] < 5}
     if rep: print(f"  {sorted(rep)}: {sents[i][:60]}...")
+
+# ---- Scorecard metrics (13 Dec 2026; ideas from a read-only review of six MIT writing-skill repos, our own code and lists;
+#      see research/2026-12-13_writing-repos-review.md). Thresholds are editorial warnings, not proof of anything.
+paras = [re.sub(r"\[[^\]]*\]", "", l).strip() for l in txt.splitlines() if l.strip().startswith('[')]
+W = sum(L) or 1
+per1k = lambda n: n * 1000 / W
+cv = st.pstdev(L) / st.mean(L) if L else 0
+print("\nRHYTHM (F14)")
+print(f"  sentence-length variation (CV) {cv:.2f}  [flag < 0.35; human prose ~0.5-0.9]")
+run = best = 1
+for a, b in zip(L, L[1:]):
+    run = run + 1 if abs(a - b) <= 3 else 1; best = max(best, run)
+print(f"  longest flat run (neighbours within 3 words): {best}  [flag >= 5]")
+print(f"  spoken sentences over 25 words: {sum(l > 25 for l in L)}  [ear rule: one breath; keep few]")
+firsts = [s.split()[0].lower().strip('",') for s in sents if s.split()]
+print(f"  distinct first words: {len(set(firsts)) / max(1, len(firsts)):.2f}  [flag < 0.6 when > 15 sentences]")
+print("\nSELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)")
+qa = []   # a question answered by the narrator in the same paragraph (13 Dec: the 5-word limit missed long answers)
+for p_ in paras:
+    ss = [x for x in re.split(r"(?<=[.?!])\s+", p_) if x]
+    qa += [(a, b) for a, b in zip(ss, ss[1:]) if a.endswith('?') and len(a.split()) <= 14 and not b.endswith('?')]
+for a, b in qa: print(f"  {a} | {b[:70]}")
+print("\nFAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)")
+FAKE = [r"here'?s (the thing|the kicker|the catch|where it gets)", r"\bthe (result|impact|answer|twist|catch)\?", r"you won'?t believe",
+        r"\bshocking\b", r"\bmind-?blowing\b", r"little did (he|she|they|anyone)", r"everything changed", r"what happened next",
+        r"let that sink in", r"make no mistake", r"the uncomfortable truth", r"\bthe truth is\b", r"\bbut here'?s\b", r"\bplot twist\b"]
+for p in FAKE:
+    for s_ in sents:
+        if re.search(p, s_, re.I): print(f"  [{p}] {s_[:140]}")
+print("\nMIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)")
+multi = [p for p in paras if len(re.split(r"(?<=[.?!])\s+", p)) > 1]
+drops = [p for p in multi if len(re.split(r"(?<=[.?!])\s+", p)[-1].split()) <= 4]
+print(f"  {len(drops)} of {len(multi)} multi-sentence paragraphs ({100 * len(drops) / max(1, len(multi)):.0f}%)")
+print("\nPARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)")
+STOP_ING = {'including', 'during', 'according', 'something', 'nothing', 'everything', 'anything', 'morning', 'evening', 'building', 'king', 'thing', 'spring', 'bring', 'ring', 'string', 'willing', 'being'}
+tails = [m.group(0) for m in re.finditer(r",\s+(?:\w+ly\s+)?(\w+ing)\b", spoken) if m.group(1).lower() not in STOP_ING]
+print(f"  {len(tails)} ({per1k(len(tails)):.1f} per 1k words): {', '.join(tails[:8])}")
+print("\nFALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)")
+for p in [r"\bthe (market|markets|industry|data|chart|numbers|technology|process|decision|economy) (tells|told|rewards|demands|drives|decides|decided|wants|speaks|says)\b",
+          r"\b(serves|stands) as\b", r"\bboasts\b", r"\bmarks a\b", r"\b(a|an|the) (sense|blend|web|sea|tapestry|fabric|flicker) of\b"]:
+    for s_ in sents:
+        if re.search(p, s_, re.I): print(f"  [{p[:40]}] {s_[:140]}")
+print("\nVAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)")
+for p in [r"\b(experts|analysts|critics|economists|many people|some people) (say|said|believe|argue)", r"\bstudies (show|suggest|found)",
+          r"\bresearch (shows|suggests)\b", r"\b(a number of|several|various|countless|numerous)\b"]:
+    for s_ in sents:
+        if re.search(p, s_, re.I): print(f"  [{p[:40]}] {s_[:140]}")
+print("\nFORMULA CLOSERS / OUTLOOK CLICHES (F21)")
+for p in [r"\blooking ahead\b", r"\bpoised to\b", r"\bthe future (looks|is) bright\b", r"\bonly time will tell\b", r"\bdespite (its|these|the) .{0,40}faces\b",
+          r"\bin conclusion\b", r"\bat its core\b", r"\bin many ways\b", r"\bno [a-z]+\. no [a-z]+\. just\b", r"\bnot [a-z]+, not [a-z]+, (but|just)\b"]:
+    for s_ in sents:
+        if re.search(p, s_, re.I): print(f"  [{p[:40]}] {s_[:140]}")
+print("\nREPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)")
+toks = re.findall(r"[a-z']+", spoken.lower())
+FUNC = {'the', 'a', 'an', 'of', 'to', 'and', 'in', 'on', 'at', 'it', 'that', 'is', 'was', 'for', 'by', 'with', 'as', 'he', 'his', 'they', 'their', 'its', 'be', 'had', 'have', 'from', 'this', 'what', 'you'}
+from collections import Counter
+grams = Counter(tuple(toks[i:i + 4]) for i in range(len(toks) - 3))
+reps = [g for g, n in grams.items() if n >= 2 and sum(w not in FUNC for w in g) >= 2]
+print('  ' + ('; '.join(' '.join(g) for g in reps[:15]) if reps else 'none'))
+AIW = ['delve', 'leverage', 'leveraging', 'seamless', 'robust', 'tapestry', 'testament', 'multifaceted', 'pivotal', 'realm', 'intricate',
+       'meticulous', 'underscore', 'underscores', 'showcase', 'navigate', 'landscape', 'paradigm', 'holistic', 'synergy', 'unwavering',
+       'vibrant', 'crucial', 'notably', 'moreover', 'furthermore', 'additionally', 'embark', 'foster', 'garner', 'bolster', 'elevate',
+       'nuanced', 'profound', 'transformative', 'unprecedented', 'groundbreaking', 'invaluable', 'commendable', 'enduring', 'beacon']
+hits = [w for w in toks if w in AIW]
+print(f"\nAI-WORD DENSITY (F23): {per1k(len(hits)):.1f} per 1k words  [flag > 3; human prose usually < 3]: {', '.join(sorted(set(hits)))}")

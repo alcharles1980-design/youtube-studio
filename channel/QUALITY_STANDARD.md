@@ -17,33 +17,36 @@ The detail lives in four files; this page is the map and the order:
    narration, no announcer cues, no filler. Lines link with *when / and / so / but / which*.
 2. **Facts (R3, R5, R9).** Every number and claim comes from a primary source. It is dated and the same everywhere
    (voice, cards, charts, description). Nothing contradicts anything else, and nothing is overclaimed.
-3. **Meaning.** Every sentence says what it means: the right *it / he*, the right object, no claim that the evidence
+3. **Story first.** A one-page outline (main question, chapters that turn, planted ending) is reviewed before any
+   sentence is written. Most of the pilot's fixes were structural.
+4. **Meaning.** Every sentence says what it means: the right *it / he*, the right object, no claim that the evidence
    doesn't support, no stale relative dates (SCRIPT_FLAWS B and C).
-4. **Cold reviews (R11, R12).** A fresh agent that has never seen the work reviews the script and, separately, the
-   pictures, against SCRIPT_FLAWS. Every REAL finding is fixed. Every new kind of flaw is added to SCRIPT_FLAWS in the
+5. **Cold reviews (R11, R12).** A fresh agent that has never seen the work reviews the script (scorecard: 85+ with facts
+   PASS) and, separately, the pictures, against SCRIPT_FLAWS. After any rewrite, fact_diff.py proves the facts didn't move. Every REAL finding is fixed. Every new kind of flaw is added to SCRIPT_FLAWS in the
    same session.
-5. **Pictures match the words (R12).** Every caption, card, chart label and source line matches its sentence. Every
+6. **Pictures match the words (R12).** Every caption, card, chart label and source line matches its sentence. Every
    named person is drawn and labelled correctly, in the right era and at the right age. There is no fake lettering,
    no frame border, no overlap and no half-empty frame. A background is used at most twice.
-6. **Pace (R1).** At least 15 visual changes a minute (25+ in the first 45 s). Nothing still for more than 8 s. Long
+7. **Pace (R1).** At least 15 visual changes a minute (25+ in the first 45 s). Nothing still for more than 8 s. Long
    sentences get a second reveal partway through.
-7. **Punchy but flowing (R13).** A lively voice: four takes a line, picked together as one performance; gaps that
+8. **Punchy but flowing (R13).** A lively voice: four takes a line, picked together as one performance; gaps that
    follow the meaning; at most a 4% speed-up. Key words land with a punch. Effects are sparse and stay under the
    voice. No music until Albert picks a licensed track.
-8. **Numbers spoken right.** Years are said like a narrator ("twenty twenty-five"). Names come from the pronunciation
+9. **Numbers spoken right.** Years are said like a narrator ("twenty twenty-five"). Names come from the pronunciation
    list. The listen-back check shows no wrong number.
-9. **No advice (POLICY).** We explain; we never tell anyone what to buy or sell. Every video ends with the
+10. **No advice (POLICY).** We explain; we never tell anyone what to buy or sell. Every video ends with the
    education-only line. The description says the voice is synthetic.
-10. **Albert sees it before it's final.** A 45-second test of the opening before every full render, then the full
+11. **Albert sees it before it's final.** A 45-second test of the opening before every full render, then the full
     watch-through. His notes become rules and flaws in this repo, the same day.
 
 ## 2. The order of work (gates: never skip one, never reorder)
 | # | Stage | Done when | How |
 |---|---|---|---|
 | 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4) | `research/`, NexLev, web |
-| 2 | Script | R2 hook; R10 natural speech; channel's own view present; no advice | `script.md` |
+| 2a | **Story outline** | `outline.md` filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending); a fresh agent can name the main question and each chapter's turn | `content/_template/outline.md` |
+| 2 | Script | written from the approved outline; R2 hook; R10 natural speech; channel's own view present; no advice | `script.md` |
 | 3 | Own script pass | `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS and FILLER empty; read aloud as one passage; every SCRIPT_FLAWS A/B/C entry checked | |
-| 4 | **Script cold review** | fresh agent with `pipeline/qa/cold_review_prompt.md`; every REAL finding fixed; review saved in `audits/` | Agent tool, reviewer type |
+| 4 | **Script cold review** | fresh agent with `pipeline/qa/cold_review_prompt.md`: scorecard **85+ and fact integrity PASS**; every REAL finding fixed; after any rewrite `pipeline/qa/fact_diff.py` shows only intended changes; at most three fix rounds, then Albert decides; review saved in `audits/` | Agent tool, reviewer type |
 | 5 | Lines | `python pipeline/voice/prep_lines.py script.md voice/lines.json`; `say.py --check` read-back reviewed | |
 | 6 | Pictures | backgrounds (no lettering, full-bleed, right era, crop drawn borders); spec.py beats meet R1 | `pipeline/cf_image.py`, `visuals/` |
 | 7 | **Pictures cold review** | check stills of every scene (estimated timings are fine) reviewed against SCRIPT_FLAWS E; then a fresh agent with `pipeline/qa/visual_review_prompt.md`; REAL findings fixed and re-shot | SCRIPT_FLAWS "How to review the pictures" |
@@ -80,7 +83,13 @@ In short; the examples are in SCRIPT_FLAWS:
 - **A monotone, slow opening**; then a fix that didn't flow (pasted takes, one fixed gap, rushed, a statement
   ending going up); **a take that said "$76 billion"** → R13, V6-V10.
 
-## 5. Definition of done for any video
+## 5. Changing the process itself
+A new rule, checker, prompt, voice setting or tool becomes standard only after a blind before-and-after test on a real
+script (`pipeline/qa/benchmark_prompt.md`) and Albert's yes. More checks are not proof of better writing.
+Outside skill packs and plugins are read for ideas only and never installed without a security read and Albert's
+yes (see `research/2026-12-13_writing-repos-review.md`).
+
+## 6. Definition of done for any video
 Every box in its `status.md` is ticked with a date. Both cold reviews and the listen-back checks are saved in `audits/`.
 Albert has approved the opening test and the full cut. Big files are on Hugging Face and listed in `media.json`. The
 repo is merged. Any new flaw or rule is written back here, in RULES, SCRIPT_FLAWS and the checklists.

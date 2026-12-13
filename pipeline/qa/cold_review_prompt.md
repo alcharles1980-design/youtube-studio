@@ -18,7 +18,10 @@ would not say it that way, or where a sentence means something different from wh
 2. AI-sounding writing (A);
 3. meaning slips (B);
 4. a script that contradicts itself (C).
-Do not check facts on the web.
+Also run `python pipeline/qa/ai_tells.py content/<video>/script.md` and use its numbers (rhythm, openers,
+self-answered questions, fake suspense, participial tails, AI-word density) as evidence, not verdicts. If an earlier
+version exists, run `python pipeline/qa/fact_diff.py git:<old rev>:content/<video>/script.md content/<video>/script.md`
+and confirm every listed change is intended and matches the Sources. Do not check facts on the web.
 
 Do not edit files. Report findings ranked worst first. For each one give:
 - the exact sentence;
@@ -26,4 +29,17 @@ Do not edit files. Report findings ranked worst first. For each one give:
 - the matching flaw ID from SCRIPT_FLAWS.md, or NEW;
 - a label: REAL, cosmetic or safe-but-noted;
 - a rewrite in natural spoken English that keeps the facts the same.
-End with a two-sentence verdict. Keep it under 900 words.
+Then fill in the scorecard. Each criterion is scored 0-100 (0 = the worst case described, 50 = mixed, 100 = the best
+case), and each score quotes the line that decided it:
+1. Hook and promise: 0 throat-clearing or a roadmap; 100 a concrete noun in line 1, the click confirmed in 5 s, the main question nameable.
+2. Story engine: 0 facts joined by "and then"; 100 every chapter turns, re-hooks between chapters, a midpoint flip, a planted ending.
+3. Ear fit: 0 long, nested sentences, flat rhythm (CV < 0.35); 100 mostly one-breath sentences, varied rhythm, end focus, every sentence makes sense on its own.
+4. AI-pattern load: 0 many tells from SCRIPT_FLAWS A; 100 isolated at most, no fake suspense, no false agency.
+5. Specificity: 0 vague quantities and "experts say"; 100 named people, numbers and sources, arithmetic said out loud.
+6. Ending: 0 a recap, a moral or "the future looks bright"; 100 it lands on a planted callback or consequence.
+7. Fact integrity: PASS or FAIL only. FAIL if any fact, number, name, date or quote differs from the Sources or changed in a rewrite without a reason.
+Overall = the mean of 1-6. **The script passes at 85 or more, with fact integrity PASS.** Below that, list the passages
+to send back and which stage they go to (outline, draft or line edit). After three rounds of fixes, stop and send the
+remaining issues to Albert instead of rewriting again.
+
+End with the scorecard table and a two-sentence verdict. Keep it under 1,000 words.

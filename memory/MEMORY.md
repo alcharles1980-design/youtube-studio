@@ -56,6 +56,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · A writer's own pass misses meaning slips; a fresh-context cold review found 12 REAL issues incl. a self-contradiction _(review-flaws, unknown)_
 - 2026-12-13 · Cold visual review caught the wrong man labelled as Buffett and pie labels contradicting the narration; AI backgrounds come with drawn borders _(qa-visuals, unknown)_
 - 2026-12-13 · Best take per line sounds pasted (pitch jumps); one fixed tiny gap runs lines together; atempo 1.07 rushes; one take said $76 billion and the number-blind listen check missed it _(punchy-hook, unknown)_
+- 2026-12-13 · Scorecard caught 8 real slips our earlier passes missed; a reviewer can also be wrong (the $10,000 'fail' was the old note's error): always re-check the source _(writing-upgrades, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -71,3 +72,4 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Voice: picking the best take per line sounds pasted (pitch jumps); pick takes together (pick_takes.py). One fixed tiny gap runs lines together; space by meaning. Speed-up over ~4% sounds rushed. The number-blind listen check missed "$76 billion": numbers are now compared.
 - 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
 - 2026-12-13 · Albert: everything learned must be the minimum standard for every video and any content, readable by any new chat or AI _(quality-standard, unknown)_
+- 2026-12-13 · Outside skill packs can carry risky extras (a login agent running Claude unattended with mail access; git hooks that amend commits; skills that apply themselves to all writing). Read for ideas, write our own code, install nothing without a security read.
