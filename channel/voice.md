@@ -8,8 +8,8 @@ money, short on time, watching on a phone.
 
 ## How I actually talk
 
-Faceless channel. Narrated by a calm, clear AI voice over animated charts and numbers. Short
-sentences. One idea at a time. Plain words a 14-year-old would follow. Concrete dollar examples
+Faceless channel. Narrated by a lively but natural AI voice (rule R13) over animated charts and numbers. Clear
+sentences told as a story, ideas linked (rule R10: no bullet-point narration). Plain words a 14-year-old would follow. Concrete dollar examples
 ($100, 5%) instead of abstractions. Data-led: when a claim can be shown on a chart, show it.
 
 ## Words I never use

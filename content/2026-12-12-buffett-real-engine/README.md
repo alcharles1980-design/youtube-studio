@@ -4,7 +4,7 @@ Channel pilot for Capital Unwrapped. 15:40, 16:9. **Read status.md first** (what
 
 Everything needed to change and rebuild this video is in this folder or in `pipeline/`. Big media files are on Hugging Face
 (private dataset `Greattests/youtube-studio-media`, folder `videos/2026-12-12-buffett-real-engine/`, listed in `media.json`).
-Rules that apply to every video: `channel/RULES.md` (R1-R9), `channel/STYLE.md`, the brand skill
+Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `channel/RULES.md` (R1-R13), `channel/STYLE.md`, the brand skill
 `.claude/skills/capital-unwrapped-brand/`.
 
 ## Files

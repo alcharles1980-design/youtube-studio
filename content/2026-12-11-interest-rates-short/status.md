@@ -1,3 +1,5 @@
+> Archive: a 9-11 Dec test from before channel/QUALITY_STANDARD.md (13 Dec 2026). It does not meet the standard; don't copy its process.
+
 # Status
 
 | Stage | Done | Notes |

@@ -12,7 +12,7 @@ Read these:
   - late_*.jpg: each scene near its end;
   - early_*.jpg: each scene about a third of the way in;
   - hook.jpg: the opening.
-- `channel/RULES.md` (R1-R12) and `channel/SCRIPT_FLAWS.md`, especially section E. Check every entry in section E.
+- `channel/RULES.md` (R1-R13) and `channel/SCRIPT_FLAWS.md`, especially section E. Check every entry in section E.
 
 Timings may be estimated. A card a beat early or late is not a finding, unless it sits on the wrong sentence.
 

@@ -29,7 +29,7 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 ## Code
 - `pipeline/render/*.py`: the two pilot renderers (interest-rate Short, structured-products explainer). Next step: a shared
   `scenes.py` library (title card, counter, bar chart, comparison, caption box) so a new video is a script, not code.
-- `pipeline/tts/`: Kokoro (model `kokoro-v1.0.onnx` + `voices-v1.0.bin` from the kokoro-onnx GitHub releases; voices am_michael, af_heart; speed 1.08-1.1; 24 kHz).
+- `pipeline/tts/`: (old, 9-11 Dec tests only; the channel voice is pipeline/voice/) Kokoro (model `kokoro-v1.0.onnx` + `voices-v1.0.bin` from the kokoro-onnx GitHub releases; voices am_michael, af_heart; speed 1.08-1.1; 24 kHz).
 - `pipeline/kie_client.py`: Kie.ai create / wait / credit (key from `~/.config/kie/kie.env`).
 - `pipeline/hf_wan_job.py`, `hf_wan_launch.py`: Wan 2.2 TI2V-5B on an A100 Hugging Face Job (~$2.50/h; 3 clips ~$0.74).
 - `pipeline/yt-templates/voice.md`: the youtube-agent-skill's blank voice template.

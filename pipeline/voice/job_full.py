@@ -8,7 +8,7 @@ from chatterbox.tts import ChatterboxTTS
 torch.manual_seed(7)
 m=ChatterboxTTS.from_pretrained(device='cuda')
 rows=json.load(open(f'{PFX}/lines.json')); os.makedirs('wav',exist_ok=True)
-EX=float(os.environ.get('EXAG','0.45')); CFG=float(os.environ.get('CFG','0.4')); ONLY=int(os.environ.get('ONLY','0')) or len(rows)
+EX=float(os.environ.get('EXAG','0.65')); CFG=float(os.environ.get('CFG','0.35'))   # R13 defaults (13 Dec 2026); ONLY=int(os.environ.get('ONLY','0')) or len(rows)
 rows=rows[:ONLY]
 m.prepare_conditionals('fenrir_ref.wav', exaggeration=EX)
 SEEDS=[int(x) for x in os.environ.get('SEEDS','').split(',') if x]   # optional: several takes per line (wav/NNN_SEED.wav)

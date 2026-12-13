@@ -59,6 +59,9 @@ a chart or a fact elsewhere.
 
 ## 3. Any other content (Shorts, thumbnails, titles, descriptions, posts)
 The same bar applies, sized to the piece:
+- **Shorts** are normally cut from a long video (channel/blueprints/5-shorts.md) and link to it. A stand-alone Short
+  is allowed only if Albert asks for one. It goes through the same gates, and its "opening test" (gate 9) is the whole
+  Short. Use the template's status.md; skip the long-video-only boxes (chapters) and write "n/a (Short)" beside them.
 - Words: R10 natural speech, the same facts as the video, no advice, SCRIPT_FLAWS A-C checked.
 - Pictures: R12 (labels match, the right people, no fake lettering), brand look (skill `capital-unwrapped-brand`),
   readable on a phone.

@@ -15,7 +15,7 @@
 
 ## Phase 3: the pipeline as skills (one per stage; skill-smith)
 - [ ] `video-render`: script beats → animated scenes (pipeline/render) → MP4
-- [ ] `voiceover`: Kokoro (free) or ElevenLabs, timed per line
+- [ ] `voiceover`: Chatterbox voice D at the R13 settings (pipeline/voice/: four takes, pick_takes.py, gaps by meaning), timed per line
 - [ ] `ai-clips`: Kie.ai (Seedance/Kling/Veo) and Wan for realistic shots, with cost quotes
 - [ ] `thumbnail`: designed in code, checked with /yt-package
 - [ ] `upload`: YouTube Data API with schedule, thumbnail, captions; GitHub Action for scheduled publishing
