@@ -71,3 +71,4 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Voice: picking the best take per line sounds pasted (pitch jumps); pick takes together (pick_takes.py). One fixed tiny gap runs lines together; space by meaning. Speed-up over ~4% sounds rushed. The number-blind listen check missed "$76 billion": numbers are now compared.
 - 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
 - 2026-12-13 · Albert: everything learned must be the minimum standard for every video and any content, readable by any new chat or AI _(quality-standard, unknown)_
+- 2026-12-13 · Outside skill packs can carry risky extras (a login agent running Claude unattended with mail access; git hooks that amend commits; skills that apply themselves to all writing). Read for ideas, write our own code, install nothing without a security read.

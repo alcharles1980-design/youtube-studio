@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.7.1
+version: 1.8.0
 last_verified: 2026-12-12
 ---
 
@@ -15,11 +15,14 @@ canonical copies; `channel/brand/brand.py` and `channel/character/analyst.py` in
 ## 0. The minimum quality standard (Albert, 13 Dec 2026): read before ANY content work
 Everything learned on the pilot is the minimum standard for every video and every piece of content: Shorts,
 thumbnails, titles, descriptions, posts. Read **`channel/QUALITY_STANDARD.md`** in the repo first. It gives the 10
-non-negotiables and the 13 gates in order: research, script, own pass, **script cold review**, lines, pictures,
+non-negotiables and the gates in order: research, **story outline** (content/_template/outline.md), script, own pass,
+**script cold review** (scorecard 85+ with facts PASS; `pipeline/qa/fact_diff.py` after every rewrite), lines, pictures,
 **pictures cold review**, R13 voice (four takes picked together), **opening test for Albert**, full render, package,
 store, watch-through. Rules are R1-R13 (`channel/RULES.md`); known flaws with real examples are in
 `channel/SCRIPT_FLAWS.md`; each video's `status.md` is its checklist, with a date against every box. Never skip or
-reorder a gate. After any script change, redo the own pass and both cold reviews. Every new flaw Albert or a reviewer
+reorder a gate. After any script change, redo the own pass and both cold reviews. A change to the process itself
+(new rule, checker, prompt, voice setting, tool) needs a blind before-and-after test (`pipeline/qa/benchmark_prompt.md`)
+and Albert's yes; outside skill packs are read for ideas only, never installed without a security read and his yes. Every new flaw Albert or a reviewer
 finds goes into SCRIPT_FLAWS (and RULES or the checklists if needed) in the same session.
 
 ## 1. The locked identity
