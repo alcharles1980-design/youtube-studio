@@ -13,6 +13,8 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Plan it: the visual beat list has at least 15 beats a minute (about 200-250 for a 14-minute video, more in
   montages). Write the beat list beside the script before anything is made.
 - Condition: if the beat list is under 15 a minute, the video is not ready for production.
+- The opening runs faster (13 Dec 2026): at least 25 changes a minute in the first 45 seconds, counting cuts,
+  key-word punches and slammed phrases (R13).
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a

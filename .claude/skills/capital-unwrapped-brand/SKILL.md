@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.5.0
+version: 1.6.0
 last_verified: 2026-12-12
 ---
 
@@ -25,7 +25,7 @@ canonical copies; `channel/brand/brand.py` and `channel/character/analyst.py` in
 | Thumbnail | Layout 6, highlighter bar: white page, short lead line in Anton caps, key words large on a yellow bar, one Analyst face on the right, small label logo bottom-left. 1280 x 720. Lead ~3 words, key ~2-3 words |
 | Character | **The Analyst, D1**: black curly hair, round glasses, red crew-neck sweater (#C8322A), white collar, no tie, skin #F0D2B4, ink outlines, flat colour, no shading |
 | Faces (numbered) | 01 calm, 02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored, 11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry |
-| Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.45, cfg 0.4, run on a rented T4 (~$0.20 a video); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
+| Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.65, cfg 0.35 (R13; was 0.45 / 0.4), four takes a line picked by pick_takes.py, run on a rented T4 (~$0.80 a video); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
 
 Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him (or anything) to look like a real
 person or another channel's mascot; no real photos of famous people; every number on screen is sourced or labelled
@@ -53,6 +53,13 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   agent that has never seen the script review it, using `pipeline/qa/cold_review_prompt.md`. Fix every REAL finding,
   save the review in `content/<video>/audits/`, and add any new kind of flaw to SCRIPT_FLAWS.md straight away.
   After edits, rebuild voice/lines.json and check the on-screen words (spec.py, hook_page.py) still match.
+- **Voice it punchy but flowing (rule R13, from 13 Dec 2026).** Chatterbox at exaggeration 0.65, cfg 0.35, four takes
+  of every line; `pipeline/voice/pick_takes.py` picks the takes together (Whisper accuracy incl. numbers, small pitch
+  jumps between lines, statements ending falling); hook gaps by meaning (`voice/hook_gaps.json`: ~0.18 s when the
+  next line continues, 0.30-0.45 s at a turn); speed-up 4% at most. Then `listen_check.py` (no NUMBER? lines). The
+  hook gets key-word punches (`voice/hook_punch.json`, read by hook_page.py) and sparse code-made effects
+  (`pipeline/audio/sfx.py`). Make a 45-second test of the opening for Albert before the full render. Steps:
+  `pipeline/voice/README.md`.
 - **After every script change, before every render: check the pictures (rule R12).** Make sure every caption, card,
   chart label and source line still matches its sentence. Render check stills of every scene with estimated timings
   (steps in `channel/SCRIPT_FLAWS.md`, "How to review the pictures"). Look at them against section E, then have a
@@ -66,7 +73,9 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 ## Gotchas
 - Scripts drift into headline fragments and stacked statements that sound robotic when voiced. A writer re-reading
   their own script misses meaning slips (the wrong "it", a claim that contradicts an earlier line); a cold reviewer
-  caught 12 of these in the pilot. Never skip R11. The same holds for pictures (R12): a cold visual review of the pilot found the wrong man
+  caught 12 of these in the pilot. Never skip R11. For the voice (R13): best-take-per-line picking sounded like pasted readings, one fixed
+  tiny gap made lines run together, and a 7% speed-up sounded rushed; pick takes together and space by meaning.
+  The same holds for pictures (R12): a cold visual review of the pilot found the wrong man
   labelled as Buffett, and pie charts stating different numbers from the voice.
 - `pip install kokoro` fails on Python 3.13 (spacy build): use kokoro-onnx (scripts/voice.py does).
 - Kokoro at speed 1.0 reads fast (~220 words a minute); the channel uses 0.9, which with sentence pauses comes to
@@ -80,7 +89,7 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 ## 3. Where everything lives
 
 - Video rules R1-R11 (pace every 2-4 s, hook by 0:10/0:30, dated sourced numbers, mechanism, both sides, people
-  named and drawn, nothing copied, R10 natural speech, R11 script cold review, R12 picture check and cold review): `channel/RULES.md`. Read it before any
+  named and drawn, nothing copied, R10 natural speech, R11 script cold review, R12 picture check and cold review, R13 punchy but flowing): `channel/RULES.md`. Read it before any
   script, beat list or edit. Known flaws to check for: `channel/SCRIPT_FLAWS.md`.
 - Repo docs: `channel/CHANNEL.md` (bible), `channel/STYLE.md` (look and voice), `channel/STRUCTURE.md` and
   `channel/blueprints/` (video structure per category), `channel/CHECKLIST.md`, `channel/POLICY.md`,

@@ -7,7 +7,7 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 | 1 | Idea | /yt-viral + NexLev (outliers in the niche), /yt-plan | `brief.md` | free tier |
 | 2 | Research | researcher agent, web search; every number sourced | `brief.md` sources | free |
 | 3 | Script | /yt-script (21 hook formulas, hook scored by `hookscore.py`) | `script.md` | free |
-| 4 | Voice | **Chatterbox voice D** (channel standard from 12 Dec 2026, `pipeline/voice/`, T4 GPU on HF Jobs); Kokoro Fenrir = free fallback; then `pipeline/qa/listen_check.py` | `voice/*.json` in git; audio on HF | ~$0.20 a video |
+| 4 | Voice | **Chatterbox voice D** at the R13 settings: four takes a line, `pipeline/voice/pick_takes.py` picks them as one performance, hook gaps by meaning; Kokoro Fenrir = free fallback; then `pipeline/qa/listen_check.py` (numbers checked); hook punches + `pipeline/audio/sfx.py` | `voice/*.json` in git; audio on HF | ~$0.80 a video |
 | 5 | Visuals: animated | Backgrounds: Cloudflare FLUX.2 klein 4B (`pipeline/cf_image.py`); scenes: `pipeline/render/engine/` (spec.py per video, `render_video.py`) | `visuals/` in git; renders on HF | ~$0.10 a video |
 | 6 | Visuals: realistic clips (optional) | Kie.ai Seedance 2 Fast (proven, `pipeline/kie_client.py`); Wan 2.2 on HF Jobs (proven, `pipeline/hf_wan_*.py`) | `clips/` | ~$0.06/s Seedance 480p; ~$0.20 a clip Wan |
 | 7 | Edit + captions | FFmpeg concat (`-c copy`), audio mux, burnt-in captions from the script timings | `final.mp4` (Hugging Face storage) | $0 |
