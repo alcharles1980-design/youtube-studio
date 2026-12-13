@@ -1,6 +1,7 @@
 # Render engine (long videos)
 
-One command renders a video folder: `python pipeline/render/engine/render_video.py content/<video> /tmp/work [--stills]`.
+One command renders a video folder: `python pipeline/render/engine/render_video.py content/<video> /tmp/work [--stills | --chunks]`.
+It ends by running the final-file check (`pipeline/qa/final_check.py`) on the master: read `/tmp/work/final_check.md`.
 No fixed paths: everything comes from the video folder (see `content/_template/README.md`).
 
 | File | Job |
@@ -9,6 +10,7 @@ No fixed paths: everything comes from the video folder (see `content/_template/R
 | `build.py` | body page from `visuals/spec.py` + `voice/sentences.json` (one beat per sentence, a second change inside sentences over 4.6 s) |
 | `page_tmpl.html` | the scene library: backgrounds with camera moves, cards, stamps, headline strip, quotes, name cards, Analyst faces, bars, pies, timeline, float chart, chapter band, end card |
 | `shoot.py` | films any page that defines `render(t)` and `TOTAL` at 30 fps (`--part i n` to split, `--stills` for checks) |
+| `chunks.py` | partial re-render (`--chunks`): the body filmed one paragraph at a time; a paragraph whose entry, beats (times relative to its start), the paragraph before it, its backgrounds and the page template are unchanged is reused from `WORK/chunks/` |
 | `paths.py` | repo-relative paths; upscales backgrounds to 2112 px and makes the paper-grain texture |
 
 Each video keeps its own hook as `visuals/hook_page.py` (hand-made scenes), filmed by the same `shoot.py`.
@@ -17,6 +19,15 @@ Spec reference (overlay kinds): `kin` headline strip · `card` kick/big/x/y · `
 `jar` · `formula` · `float` · `timeline` · `years` · `scale` · `ruler`/`rulerv` · `paper` · `endcard`. Paragraph keys: `bg`
 (background name or 'paper'), `cam` (zoom from, zoom to, focus x, focus y), `rain`, `drip`, `chapter` (n, title).
 Verified 12 Dec 2026: rebuilt the Buffett pilot's pages byte-for-byte (beats, paragraphs, hook) from its folder.
+
+**Partial re-render (13 Dec 2026).** For a new version of a video: `python pipeline/render/engine/chunks.py seed content/<video>
+OLD_WORK OLD_BODY.mp4 NEW_WORK/chunks` once (OLD_BODY = the old part0 + part1 joined with `-c copy`; about 25 minutes on 2 CPUs),
+then `render_video.py content/<video> NEW_WORK --chunks`; `chunks.py plan content/<video> NEW_WORK` (after `--stills` has built
+the page) says which paragraphs will be filmed. Checked on v5: all 70 paragraphs cut from the v5 body plus one paragraph
+filmed fresh, joined, give the same 28,452 frames as the full render (PSNR 44.7 dB average, 40.8 dB worst frame: visually the
+same). The cut seeks half a frame early (at exactly a/30 s the cut started one frame late). The paper grain moves with the
+video clock, so a reused paragraph's grain differs from a fresh one's: not visible. Any change to `page_tmpl.html` re-films
+everything.
 
 **PILOT-ONLY scene kinds (13 Dec 2026, cold-start test): their words and numbers are written into `page_tmpl.html`, not
 taken from the spec, so on another topic they would put Buffett text on screen.** Do not use `timeline`, `float`,

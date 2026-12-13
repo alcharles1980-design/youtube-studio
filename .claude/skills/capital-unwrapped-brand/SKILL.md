@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.10.0
+version: 1.11.0
 last_verified: 2026-12-13
 ---
 
@@ -81,6 +81,12 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   check stills 0.5 s either side of each chapter break (clean cut, no picture held 4+ s; `stills_prep.py` map flags
   HOLD?). Read every list aloud; one name per company in a sentence; give actions to who does them (SCRIPT_FLAWS
   F26, M15-M19, V11-V12, P20-P21).
+- **After every render (gates 10b-10d, 13 Dec 2026):** render with `render_video.py VIDEO WORK --chunks` (a new version
+  re-films only changed paragraphs; seed the cache from the last render with `chunks.py seed`). The render ends with
+  `final_check.py` on the master (held picture into a chapter = HIGH; frozen picture, black, dead air, loudness, sync).
+  Then `gemini_review.py` on the phone copy (Gemini watches and listens, script beside it; ~20 parts a day free; on 503
+  or 429 it tries other Flash models) and `qa_report.py` (file check + listen-back + Gemini -> one report in `audits/`).
+  No open CRITICAL or HIGH before Albert watches; the report goes with the video.
 - **New topic, cold start:** copy `content/_template/` (its README lists what to copy from the pilot and the one hook
   number N to set in three places). Before video 2, check `projects/youtube-studio/ROADMAP.md` "Before video 2":
   the render engine's pilot-only scene kinds would put Buffett text on screen, and Shorts are blocked until a 9:16

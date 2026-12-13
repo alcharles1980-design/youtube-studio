@@ -60,6 +60,9 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · My own rewrite reintroduced 4 listed flaws; cold-start test found a crashing voice job and Buffett text in the shared engine _(script-v5-and-docs, unknown)_
 - 2026-12-13 · A 3-seed voice job is ~2.5 h and hits the timeout: one seed per job; worker restarts kill long local jobs: split CPU work into slices _(buffett-v5, unknown)_
 - 2026-12-13 · Text-only listen checks miss slurred words and squeezed endings; word confidence and end pitch catch them _(watch-notes-v5, unknown)_
+- 2026-12-13 · freezedetect misses held pictures with camera drift; measure 1 s change on a tiny grey copy _(final-qa, unknown)_
+- 2026-12-13 · chunk cuts at exactly a/fps start a frame late; seek half a frame early and psnr-check against a fresh render _(final-qa, unknown)_
+- 2026-12-13 · Gemini Flash models all 503 or quota-limited today; gemini_review untested _(final-qa, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -81,3 +84,6 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - Test docs by cold start: a fresh agent planning a NEW topic from the repo found a crashing voice job and Buffett text baked into the shared render engine that passing checks never showed.
 - A take can say the right words badly: check Whisper's word confidence and the ending pitch, not just the text (v5: slurred 'Risks', squeezed 'railway').
 - 2026-12-13 · Albert found 8 issues our checks missed _(watch-notes-v5, unknown)_
+- QA of a render: freezedetect alone misses a "held" picture, because the camera drift keeps it moving; measure change over 1 s on a 64x36 grey copy (below ~1.5 for 5 s = nothing new). Holds that run into a chapter start are the ones a viewer notices (v5 10:15, 13:07).
+- Cutting chunks from a rendered mp4: seek to (frame - 0.5)/fps, not frame/fps, or the cut starts a frame late. Check any cut against a fresh render with ffmpeg psnr and a +-1 frame shift.
+- Gemini via the watch tool: gemini-3.7-flash shares gemini-3.8-flash's 20-a-day free quota; "high demand" 503s can hit every Flash model at once. Don't plan a same-day Gemini review as a blocker.

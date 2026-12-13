@@ -20,5 +20,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Scorecard review round, fact_diff incl. Sources, fix, re-score, max 3 rounds | 1× (last 2026-12-13) | ? | from retro | candidate |
 | Cold-start doc test | 1× (last 2026-12-13) | ? | from retro | candidate |
 | v5 rebuild | 1× (last 2026-12-13) | ? | from retro | candidate |
+| After a render | 1× (last 2026-12-13) | ? | from retro | candidate |
 
 ## Done

@@ -1,6 +1,9 @@
 """Render a whole video from its folder: hook + body pictures, narration, final files.
-usage: python render_video.py VIDEO_DIR WORK_DIR [--stills]
+usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --chunks]
   --stills  only build the pages and save check stills (two per scene) to WORK_DIR/stills: always look at these first.
+  --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
+            a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
+Afterwards it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
 Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{sentences.json,hook_durs.json};
 narration WORK_DIR/voice/{hook.wav,body.wav} (downloaded from VIDEO_DIR/media.json storage when missing).
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
@@ -30,10 +33,16 @@ for name in ('hook.wav', 'body.wav'):
         p = hf_hub_download(media['repo_id'], media['folder'] + 'voice/' + name, repo_type='dataset', local_dir=work / 'hf')
         (vo / name).write_bytes(pathlib.Path(p).read_bytes())
 
-run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4')
-procs = [subprocess.Popen([py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
-assert all(p.wait() == 0 for p in procs), 'body render failed'
-(work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
+hook_html = (work / 'hook.html').read_bytes(); hk = work / 'hook_v.html.last'
+if not ((work / 'hook_v.mp4').exists() and '--chunks' in sys.argv and hk.exists() and hk.read_bytes() == hook_html):
+    run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
+if '--chunks' in sys.argv:
+    run(py, HERE / 'chunks.py', 'render', video, work)
+    (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")
+else:
+    procs = [subprocess.Popen([py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
+    assert all(p.wait() == 0 for p in procs), 'body render failed'
+    (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
 run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy', work / 'all_v.mp4')
 hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', vo / 'hook.wav', '-i', vo / 'body.wav', '-filter_complex',
@@ -46,4 +55,6 @@ run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf'
     '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', work / 'upload-1080p.mp4')
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264',
     '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', work / 'phone-720p.mp4')
-print('done:', work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4')
+qa = HERE.parent.parent / 'qa' / 'final_check.py'
+subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--meta', video / 'metadata.json'])
+print('done:', work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
