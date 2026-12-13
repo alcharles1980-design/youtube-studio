@@ -11,6 +11,7 @@
 - Proof: a similar video beat its channel median 5x or more.
 
 ## Title formulas
+- Ranked formulas and proven titles (13 Dec 2026): channel/CONTENT_GUIDE.md section 3; "Explained Like You're 5" and "The ENTIRE History of X in N Minutes" lead.
 - [Company] Explained Like You're 5
 - The [Company] IPO... It's Worse Than You Think
 - Who Really Wanted [CEO] Out of [Company]

@@ -1,0 +1,38 @@
+Topic competition check, 13 Dec 2026 (pipeline/research/comp.py; yt-dlp search, top 15 results per query)
+"500K+ vids" = how many of the top 15 results have 500,000+ views (proven demand; also how crowded it is).
+
+enron explained                    | 500K+ vids: 4 | top   8,831,689 ColdFusion | Enron - The Biggest Fraud in History
+bernie madoff explained            | 500K+ vids: 8 | top  14,983,954 FRONTLINE PBS | The Madoff Affair (full documentary)
+theranos explained                 | 500K+ vids:13 | top  12,983,829 ColdFusion | Theranos - Silicon Valley's Greatest Disaster
+ftx collapse explained             | 500K+ vids: 8 | top  11,317,372 James Jani | The Fake Genius: a $30 BILLION Fraud.
+gamestop short squeeze explained   | 500K+ vids: 8 | top   3,678,714 ColdFusion | Reddit vs Wallstreet - GameStop, The Movie
+lehman brothers collapse           | 500K+ vids: 8 | top   5,064,474 The Wall Street Journal | Why Warren Buffett Said No to Lehman and AIG in 2008
+blackrock explained                | 500K+ vids: 8 | top   8,262,558 More Perfect Union | BlackRock: The Conspiracies You Don't Know
+berkshire hathaway history         | 500K+ vids: 5 | top   1,647,048 Business Casual | How Buffett Did It: Building Berkshire Hathaway
+anthropic explained                | 500K+ vids: 7 | top   3,861,914 (interview clip, not a company story)
+openai history                     | 500K+ vids: 4 | top   1,333,489 Art of the Problem | The 35 Year History of ChatGPT
+palantir explained                 | 500K+ vids: 7 | top   6,080,645 Good Work | What does Palantir actually do?
+spacex ipo explained               | 500K+ vids: 1 | top   2,204,390 Patrick Boyle | SpaceX: The Biggest Money Loser in IPO History
+costco business model              | 500K+ vids: 7 | top   5,736,317 The Wall Street Journal | Why Costco Went All in on Kirkland
+jensen huang story                 | 500K+ vids: 3 | top   2,212,355 Explorist | Nvidia's Explosive Rise from Zero to Trillions
+jpmorgan history                   | 500K+ vids: 9 | top   5,324,956 Business Casual | J.P. Morgan Documentary
+apple history in minutes           | 500K+ vids: 1 | top   1,800,776 hhgttm | The History of Apple in under 10 minutes
+tesla history                      | (search returned nothing; re-run)
+bitcoin explained like you're 5    | (search returned nothing; re-run)
+
+Google Trends, YouTube search only (trendspy, gprop=youtube, last 3 months, 0-100 relative within each group)
+Group 1 average: nvidia 19.6 | spacex 11.6 | palantir 1.2 | blackrock 1.0 | berkshire hathaway 0.1
+Group 1 last 4 weeks vs previous 4: nvidia +14% | palantir -16% | blackrock +0% | berkshire hathaway +150% | spacex -4%
+Group 2 average: tesla 7.5 | nvidia 2.0 | anthropic 0.4 | openai 0.3 | jpmorgan 0.0
+Group 2 last 4 weeks vs previous 4: nvidia +16% | anthropic +213% | openai +225% | tesla -27% | jpmorgan -100% (tiny base)
+Note: scores are relative within a group (each group scaled to its own peak), so compare only inside a group.
+
+vidIQ (13 Dec 2026, paid credits): "how does this company make money animated" ~10,054 searches/month, competition 26/100;
+"how does this company make money explained animated" ~4,949/month, competition 21/100;
+"how does this company make money" ~14,681/month, competition 35 (demand -51%).
+
+CORRECTION (13 Dec 2026, later the same day): the group-2 changes above (anthropic +213%, openai +225%) and berkshire
++150% were computed on scores of 0.1-0.4 and are noise. One-scale re-measure (anchor nvidia, topics_one_scale.csv):
+tesla 73.2 (-27%), nvidia 19.6 (+13%), spacex 11.5 (-5%), costco 9.1 (-8%), anthropic 4.7 (+77%), openai 4.6 (+18%),
+warren buffett 3.1 (+511%), gamestop 1.0 (+4%); palantir, blackrock, bernie madoff, enron, lehman brothers, berkshire
+hathaway below 0.5 (not measurable on this scale).

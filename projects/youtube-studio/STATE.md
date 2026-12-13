@@ -37,6 +37,7 @@ A new request from Albert takes priority over this list.
 - Pilot: upload package is ready (UPLOAD.md, metadata.json, chapters for v6). Upload waits on the channel being created.
 - Before video 2: work through ROADMAP "Before video 2" (pilot-only scene kinds; Shorts blocked until a 9:16 tool exists;
   Shorts on hold by Albert). Then the next topic from content/topics/, following FIRST_CUT.md and QUALITY_STANDARD.md from step 1.
+- Next topic (13 Dec): launch order in channel/CONTENT_GUIDE.md section 6 (after the pilot: NVIDIA, #11). Start with the yt-video-research skill; make thumbnails A and B.
 
 ## Key docs
 - Brand skill: .claude/skills/capital-unwrapped-brand/SKILL.md (start here for anything visual or audio)

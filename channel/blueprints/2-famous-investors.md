@@ -11,6 +11,7 @@
 - A fresh hook: a new filing (what they just sold), a big anniversary, a film or book in the news.
 
 ## Title formulas
+- Ranked formulas and proven titles (13 Dec 2026): channel/CONTENT_GUIDE.md section 3; "Explained Like You're 5" and "The ENTIRE History of X in N Minutes" lead.
 - [Name]: The First Confirmed Billionaire (And How He Did It)
 - The [Scam] Explained Like You're 5
 - What [Name] Just Sold (And Why It Matters)

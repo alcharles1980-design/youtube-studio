@@ -23,5 +23,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | After a render | 1× (last 2026-12-13) | ? | from retro | candidate |
 | New version | 1× (last 2026-12-13) | ? | from retro | candidate |
 | Make a version the benchmark | 1× (last 2026-12-13) | ? | from retro | candidate |
+| Pre-video research gate | 1× (last 2026-12-13) | ? | from retro | candidate |
 
 ## Done

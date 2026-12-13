@@ -1,0 +1,16 @@
+{
+  "output": "research/2026-12-13_format-and-demand.md",
+  "sha256": "e83067727a05869dd501f4693c81554ae3b260ed036862654dc8b95850195d2a",
+  "created_utc": "2026-12-13T23:53:17+00:00",
+  "commit": "0917d37",
+  "branch": "content-guide-2026-12-13",
+  "dirty": true,
+  "command": "scripts/manifest.py research/2026-12-13_format-and-demand.md --notes yt-dlp list pages (2026.12.12) + trendspy 0.1.6 + vidIQ connector (25 credits); data in research/data/2026-12-13_format-scan/",
+  "feeds": [],
+  "rows_fetched": {},
+  "params": {},
+  "experiment": "",
+  "cost_per_share_round_trip": 0.005,
+  "produced_by": "",
+  "notes": "yt-dlp list pages (2026.12.12) + trendspy 0.1.6 + vidIQ connector (25 credits); data in research/data/2026-12-13_format-scan/"
+}

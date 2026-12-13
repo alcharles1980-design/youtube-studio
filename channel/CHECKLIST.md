@@ -24,7 +24,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Or one simple chart, ideally past vs now ("2008" vs "2026") with "we are here"
 - [ ] One device at most: a split "vs", an arrow, or a big round number
 - [ ] Red for danger, yellow for the key word, white or dark background chosen on purpose
-- [ ] Same layout, font and character as our other thumbnails
+- [ ] Same layout, font and character as our other thumbnails (during the A/B test, 13 Dec 2026: two thumbnails, A = layout 6 and B = drawn scene, both loaded into YouTube Studio A/B testing; channel/CONTENT_GUIDE.md section 4)
 
 ## Structure
 - [ ] Every box in the structure checklist at the end of channel/STRUCTURE.md
