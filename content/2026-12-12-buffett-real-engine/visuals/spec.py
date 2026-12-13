@@ -48,9 +48,7 @@ SPEC = [
    [dict(k='kin', t='PUT NUMBERS ON IT')],
    [dict(k='card', kick='BANK LOAN AT 5%', big='$100 → OWE $105', x=110, y=600)],
    [dict(k='card', kick='WELL-PRICED FLOAT', big='$100 → +$1 PROFIT', x=1000, y=600)],
-   [],
-   [dict(k='stamp', t='COSTS YOU $5', c='ink', x=200, y=380, r=-5)],
-   [dict(k='stamp', t='PAYS YOU $1', c='red', x=1100, y=380, r=4), dict(k='note', t='Illustration')]]),
+   [dict(k='stamp', t='COSTS YOU $5', c='ink', x=200, y=380, r=-5), dict(k='stamp', t='PAYS YOU $1', c='red', x=1100, y=380, r=4), dict(k='note', t='Illustration')]]),
  dict(bg='letter_desk', cam=(1.0,1.15,-0.2,0), steps=[
    [dict(k='kin', t='IN ONE LINE')],
    [dict(k='quote', q='"Float is wonderful, if it doesn\'t come at a high price."', s='Warren Buffett, 2004 shareholder letter')]]),
@@ -95,8 +93,7 @@ SPEC = [
  dict(bg='office_1964', cam=(1.0,1.15,-0.1,0), steps=[
    [dict(k='name', n='Seabury Stanton', r='Berkshire Hathaway boss, 1964')],
    [dict(k='tag', a='AGREED', v='$11.50', x=1000, y=200)],
-   [dict(k='tag', a='OFFERED', v='$11.375', x=1350, y=420, red=True)],
-   [dict(k='stamp', t='1/8 OF A DOLLAR LESS', c='red', x=950, y=760, r=-4), dict(k='src', t='Source: Berkshire 2014 shareholder letter')]]),
+   [dict(k='tag', a='OFFERED', v='$11.375', x=1350, y=420, red=True), dict(k='stamp', t='1/8 OF A DOLLAR LESS', c='red', x=950, y=760, r=-4), dict(k='src', t='Source: Berkshire 2014 shareholder letter')]]),
  dict(bg='mill_inside', cam=(1.05,1.25,0.2,0), steps=[
    [dict(k='face', f='angry')],
    [dict(k='kin', t='HE KEPT BUYING')],
@@ -139,7 +136,7 @@ SPEC = [
    [dict(k='face', f='confused'), dict(k='kin', t='A LOAN THAT GROWS ON ITS OWN')],
    [dict(k='face', f='shocked'), dict(k='card', kick='OLD POLICY PAYS OUT', big='NEW ONE REPLACES IT', x=110, y=420)]]),
  dict(bg=P, steps=[
-   [dict(k='float', show=1)], [dict(k='float', show=2)], [dict(k='float', show=3)], [dict(k='float', show=4)], [dict(k='float', show=5)], [dict(k='stamp', t='OUR MATH: ≈17% A YEAR FOR 58 YEARS', c='red', x=160, y=200, r=-2)]]),
+   [dict(k='float', show=1)], [dict(k='float', show=4)], [dict(k='float', show=5)], [dict(k='stamp', t='OUR MATH: ≈17% A YEAR FOR 58 YEARS', c='red', x=160, y=200, r=-2)]]),
  dict(bg='coins_klein4', cam=(1.05,1.25,-0.3,0.2), steps=[
    [dict(k='kin', t='NEVER DUE IN A HURRY'), dict(k='card', kick='CHEAP MONEY', big='GROWING EVERY YEAR', x=1000, y=560)],
    [dict(k='stamp', t='WAIT', c='red', x=1250, y=380, r=-6, big=True)]]),
@@ -188,8 +185,7 @@ SPEC = [
  dict(bg='steady_biz', cam=(1.0,1.15,0,0), steps=[
    [dict(k='kin', t='THE SURPRISING PART')],
    [],
-   [dict(k='blocks', items=['CHEAP','SAFE','QUALITY'])],
-   []]),
+   [dict(k='blocks', items=['CHEAP','SAFE','QUALITY'])]]),
  dict(bg=P, steps=[
    [dict(k='kin', t='TWO PATTERNS ACADEMICS FOUND')],
    [dict(k='jar', a='CALM, BORING STOCKS', b='PAY MORE THAN THEIR RISK', x=110)],

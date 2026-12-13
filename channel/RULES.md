@@ -64,3 +64,15 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Notes from other channels' videos (research/video-notes/) are only for learning what viewers expect and what is
   missing. Facts come from primary sources (filings, official data, court records, books cited by name).
   Never reuse another video's script, structure word for word, footage, charts or music.
+
+## R10 Narration sounds like a person talking, not headlines read aloud (Albert, 12 Dec 2026)
+- No headline fragments in the spoken script: every sentence has a subject and a verb. Wrong: "176 billion dollars.
+  Other people's money." Right: "$176 billion of other people's money. That's what Berkshire was holding..."
+  (a big number may open the video joined to its meaning, as one phrase).
+- No lists read as separate one-line sentences ("About 20 million in 1967. 46 billion by 2004."): join them into one sentence.
+- No announcer cues: "Now the clever part." "Third, trust." "The price of that money?" Say it as a person would:
+  "Now here's where it gets clever." "The third reason is trust." "So what did that money cost?"
+- Short real sentences are fine and good for rhythm ("The building was closed." "The company was GEICO.").
+- Headlines and fragments belong ON SCREEN (cards, stamps), not in the voice.
+- Check: `python pipeline/qa/ai_tells.py script.md` lists suspected fragments under "R10 FRAGMENTS"; fix each or leave it
+  only if it is a real sentence.

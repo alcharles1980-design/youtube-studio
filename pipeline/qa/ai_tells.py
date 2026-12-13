@@ -31,3 +31,18 @@ for i in range(len(L)-2):
 # "Not X. Y." / fragment pattern
 print("\nNOT-X-BUT-Y / FRAGMENT FLOURISHES")
 for m in re.finditer(r"(Not [^.]{3,60}\. [A-Z][^.]{3,80}\.)", spoken): print("  ", m.group(1))
+
+# R10: headline fragments (short "sentences" with no verb) and announcer cues
+VERBS = re.compile(r"\b(is|are|was|were|be|been|being|am|has|have|had|do|does|did|can|could|will|would|should|may|might|must|"
+  r"\w+'s|\w+n't|\w+'re|\w+'ll|\w+'ve|[a-z]{3,}ed|[a-z]{3,}ing|let|make|makes|made|take|takes|took|pay|pays|paid|say|says|said|get|gets|got|"
+  r"go|goes|went|come|comes|came|run|runs|ran|buy|buys|bought|sell|sells|sold|find|finds|found|hold|holds|held|know|knew|think|thought|"
+  r"start|starts|keep|keeps|kept|put|puts|need|needs|matter|matters|cost|costs|grow|grows|grew|fall|falls|fell|win|wins|won|lose|loses|lost|"
+  r"call|calls|use|uses|work|works|owe|owes|tell|tells|told|see|sees|saw|give|gives|gave|want|wants|apply|applies|forgot|forget|arrive|arrives|"
+  r"look|looks|seem|seems|mean|means|show|shows|turn|turns|leave|leaves|left|happen|happens|became|become|becomes)\b", re.I)
+CUES = [r"^now the \w+ part\.$", r"^(first|second|third|fourth|fifth|finally), \w+\.$", r"^the \w+ of that \w+\?$", r"^why \w+\?$",
+        r"^(two|three|four) things to \w+( now)?\.$"]
+print("\nR10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence")
+for s_ in sents:
+    w = s_.split(); low = s_.lower().strip()
+    if len(w) <= 7 and (not VERBS.search(s_) or any(re.match(c, low) for c in CUES)):
+        print("  ", s_)
