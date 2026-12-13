@@ -66,6 +66,7 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | N9 | A money flow said too directly | "the money underneath the deal" (BNSF was bought by the parent, partly with shares, not straight from float) | "the money behind Berkshire" |
 | N10 | Words that go stale on a date | "last year" in a video watched in 2027; "without Buffett" for a year he was still chairman | Name the year; check every relative date against the upload date |
 | N11 | A fact changed by a rewrite | A flow pass changed the reason calm stocks pay more; "35 percent" became "about a third" | `python pipeline/qa/fact_diff.py git:<old>:script.md script.md` after every rewrite; every listed change must be intended and match Sources |
+| N12 | A number keeps its value but changes what it refers to, and the Sources note gets edited to match | "$10,000, over half of his savings" vs the old note "over half of ~$10,000 net worth": the reviewer flagged it; the re-check showed the script was right ($10,282 invested, ~65% of net worth) and the old note wrong | Re-read the source before changing either side; fact_diff.py now lists Sources edits; the reviewer reads every changed sentence with a number |
 
 ## D. Voice (synthetic narrator)
 

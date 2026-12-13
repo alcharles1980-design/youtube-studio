@@ -74,9 +74,17 @@ def index(lines):
     return c, where
 
 
+def sources(md):
+    s = md.split('\n## Sources', 1)
+    return [l for l in s[1].splitlines() if l.strip()] if len(s) > 1 else []
+
+
 def main(old, new):
-    co, wo = index(spoken(read(old)))
-    cn, wn = index(spoken(read(new)))
+    O, N = read(old), read(new)
+    so, sn = set(sources(O)), set(sources(N))
+    src_changed = sorted(so ^ sn)
+    co, wo = index(spoken(O))
+    cn, wn = index(spoken(N))
     gone = co - cn
     added = cn - co
     rep = [f'# Fact diff: {old} -> {new}', '',
@@ -88,8 +96,14 @@ def main(old, new):
         for (kind, val), n in sorted(c.items(), key=lambda x: (order[x[0][0]], x[0][1])):
             rep.append(f'- **{kind}** `{val}`{" x" + str(n) if n > 1 else ""}: {w[(kind, val)][:160]}')
         rep.append('')
+    rep.append('## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)')
+    for l in src_changed:
+        rep.append(('- removed: ' if l in so else '- added: ') + l[:200])
+    rep.append('')
+    rep.append('Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");')
+    rep.append('this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.')
     print('\n'.join(rep))
-    return 1 if (gone or added) else 0
+    return 1 if (gone or added or src_changed) else 0
 
 
 if __name__ == '__main__':

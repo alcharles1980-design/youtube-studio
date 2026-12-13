@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** v4 delivered. Opening re-done to the R13 standard (test 2 approved by Albert, 13 Dec 01:55): livelier takes picked together, gaps by meaning, punches and sparse effects. **Next:** apply R13 to the whole video (re-voice four takes a line, pick, punches/effects through the body), stills check, review, render v5.
+**Now:** v4 delivered; opening re-done to R13 (approved). First scorecard review: 76/100 (audits/2026-12-13_scorecard-round1.md); the $10,000 fact re-checked and correct. **Next (v5):** fix the round-1 findings, re-score to 85+, then re-voice to R13, pictures check and review, opening test, render.
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research

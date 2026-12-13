@@ -84,7 +84,10 @@ print(f"  spoken sentences over 25 words: {sum(l > 25 for l in L)}  [ear rule: o
 firsts = [s.split()[0].lower().strip('",') for s in sents if s.split()]
 print(f"  distinct first words: {len(set(firsts)) / max(1, len(firsts)):.2f}  [flag < 0.6 when > 15 sentences]")
 print("\nSELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)")
-qa = [(a, b) for a, b in zip(sents, sents[1:]) if a.endswith('?') and len(a.split()) <= 5]
+qa = []   # a question answered by the narrator in the same paragraph (13 Dec: the 5-word limit missed long answers)
+for p_ in paras:
+    ss = [x for x in re.split(r"(?<=[.?!])\s+", p_) if x]
+    qa += [(a, b) for a, b in zip(ss, ss[1:]) if a.endswith('?') and len(a.split()) <= 14 and not b.endswith('?')]
 for a, b in qa: print(f"  {a} | {b[:70]}")
 print("\nFAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)")
 FAKE = [r"here'?s (the thing|the kicker|the catch|where it gets)", r"\bthe (result|impact|answer|twist|catch)\?", r"you won'?t believe",
