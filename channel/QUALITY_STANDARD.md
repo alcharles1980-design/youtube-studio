@@ -46,7 +46,7 @@ The detail lives in these files; this page is the map and the order:
 ## 2. The order of work (gates: never skip one, never reorder)
 | # | Stage | Done when | How |
 |---|---|---|---|
-| 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4) | `research/`, NexLev, web |
+| 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4); `content/<slug>/research/research.md` done (topic, titles, thumbnails, structure, our version) | **`yt-video-research` skill** (`pipeline/research/prevideo.py`), `research/`, NexLev, web |
 | 1b | **Story outline** | `outline.md` filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending); a fresh agent can name the main question and each chapter's turn | `content/_template/outline.md` |
 | 2 | Script | written from the approved outline; R2 hook; R10 natural speech; channel's own view present; no advice | `script.md` |
 | 3 | Own script pass | `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG empty; every number, date, name and quote beside its Sources line (document, date, figure or exact words: N15); read aloud as one passage; every SCRIPT_FLAWS A/B/C entry checked | |

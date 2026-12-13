@@ -6,3 +6,4 @@
 - [ ] 2026-12-13 · ai_tells.py flags filler/labels, repeated openers, nearby repeated words _(review-flaws, unknown)_
 - [ ] 2026-12-13 · Engine: name card x position, pie big/rest labels _(qa-visuals, unknown)_
 - [ ] 2026-12-13 · listen_check flags NUMBER? mismatches _(punchy-hook, unknown)_
+- [ ] 2026-12-13 · Exact-match edits with asserts when patching shared files after a parallel chat _(content-guide-2026-12-13, claude-opus-5-5)_

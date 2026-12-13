@@ -68,6 +68,10 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Gemini 3.6 Flash review on v5: 0 of 4 notes, 3 false slips; not a gate _(v6, unknown)_
 - 2026-12-13 · Counting overlay steps can't find holds (70 false on v5): film the page at 5 fps and measure like the file _(benchmark-v6, unknown)_
 - 2026-12-13 · A cold-start reviewer found seam_stills failed on a fresh work folder (needed hook_durs) and the template checklist ordered voice before pictures _(benchmark-v6, unknown)_
+- 2026-12-13 · YouTube bot check blocks full video pages from cloud; read list pages only (youtubetab:approximate_date) _(content-guide-2026-12-13, claude-opus-5-5)_
+- 2026-12-13 · Google Trends is relative per call; changes on scores under 0.5 are noise (OpenAI +225% was +18%); anchor every group on one name _(content-guide-2026-12-13, claude-opus-5-5)_
+- 2026-12-13 · Empty yt-dlp search = failed request, not zero demand; retry _(content-guide-2026-12-13, claude-opus-5-5)_
+- 2026-12-13 · Crowding counts (videos over 500K) change with search wording; use 2-3 phrasings _(content-guide-2026-12-13, claude-opus-5-5)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -92,3 +96,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - QA of a render: freezedetect alone misses a "held" picture, because the camera drift keeps it moving; measure change over 1 s on a 64x36 grey copy (below ~1.5 for 5 s = nothing new). Holds that run into a chapter start are the ones a viewer notices (v5 10:15, 13:07).
 - Cutting chunks from a rendered mp4: seek to (frame - 0.5)/fps, not frame/fps, or the cut starts a frame late. Check any cut against a fresh render with ffmpeg psnr and a +-1 frame shift.
 - Gemini via the watch tool: gemini-3.7-flash shares gemini-3.8-flash's 20-a-day free quota; "high demand" 503s can hit every Flash model at once. Don't plan a same-day Gemini review as a blocker.
+- YouTube blocks full video pages (bot check) from cloud servers: pipeline/research reads channel and search list pages only (rounded views, approximate dates). Don't add per-video yt-dlp fetches.
+- Google Trends is relative inside one call: compare names only on one anchored scale (prevideo.py topics); a 4-week change on a score under 0.5 is noise (13 Dec: OpenAI "+225%" was really +18%).
+- A winning title formula alone is not enough: Eraser Economics got 346K for Blackstone ELI5 but 594 views for Enron ELI5. Famous name + a new angle + a strong drawn thumbnail.
+- 2026-12-13 · Albert: re-check the repo before planning updates (found the canonical 30-topic list; plan rebuilt around it) _(content-guide-2026-12-13, claude-opus-5-5)_

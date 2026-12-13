@@ -9,6 +9,7 @@ this page doesn't replace them, it says how to pass each one first time. The tar
 plus Albert's time after the cut. Push every check as early as it can go.
 
 ## Before a sentence is written (gates 1-1b)
+- [ ] Research gate done: `yt-video-research` skill, `content/<slug>/research/research.md` complete (topic verdict, winning titles, thumbnails, structure, our version) and Albert has said yes to the topic, title and angle.
 - [ ] Watch the benchmark video (`previews/v6-phone-720p.mp4`) and read `BENCHMARK.md`, `PILOT_LESSONS.md` and `SCRIPT_FLAWS.md`.
 - [ ] Sources first: every number you plan to use is in a primary source, with its date, saved in `script.md` Sources.
 - [ ] `outline.md` (template): main question by 0:30 (R2; the pilot's 37 s was a one-off), a misconception, chapters

@@ -7,7 +7,7 @@
 | Channel name | **Capital Unwrapped** (Albert, 12 Dec 2026); handle @CapitalUnwrapped, domain capitalunwrapped.com (both free on 12 Dec, not yet claimed) |
 | Niche | Markets, companies, finance and investing explained (decided 12 Dec 2026) |
 | Audience | TBD (one person, described in channel/voice.md) |
-| Content mix | ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news (Albert, 12 Dec 2026) |
+| Content mix | Three pillars first: company stories, founders and investors, money disasters; markets and investing explained and economy news kept as small extras (Albert, 13 Dec 2026; was ~40/40/20 on 12 Dec). channel/CONTENT_GUIDE.md |
 | Formats | Long videos 12-16 min (16:9), 2-3 a week; Shorts 30-60 s (9:16) cut from them |
 | Structure | channel/STRUCTURE.md (the spine of every video and the beats per content type) |
 | Language | English first; other languages later (they earn well with less competition) |
@@ -15,7 +15,7 @@
 | Narrator | Chatterbox "voice D" (shaped on our Kokoro Fenrir clip), R13 settings: four takes a line, picked as one performance (pipeline/voice/README.md); Kokoro Fenrir 0.9 = free fallback |
 | Writing voice | channel/voice.md (draft until three videos exist) |
 | Look | Locked 12 Dec 2026: The Analyst D1 (15 faces), newsprint/ink/press red, Anton caps, label logo, highlighter thumbnails. channel/STYLE.md; skill .claude/skills/capital-unwrapped-brand |
-| Rules | **channel/QUALITY_STANDARD.md (the minimum standard and the order of work: read first)**; channel/BENCHMARK.md (the pilot v6, the bar for every new video); channel/FIRST_CUT.md; channel/PILOT_LESSONS.md; channel/POLICY.md (platform and safety, read every time); channel/RULES.md (R1-R13); channel/SCRIPT_FLAWS.md (known flaws) |
+| Rules | **channel/QUALITY_STANDARD.md (the minimum standard and the order of work: read first)**; **channel/CONTENT_GUIDE.md (what to make: pillars, topics and launch order, winning titles and thumbnails; 13 Dec 2026)**; channel/BENCHMARK.md (the pilot v6, the bar for every new video); channel/FIRST_CUT.md; channel/PILOT_LESSONS.md; channel/POLICY.md (platform and safety, read every time); channel/RULES.md (R1-R13); channel/SCRIPT_FLAWS.md (known flaws) |
 
 ## What makes this channel hard to copy (the "original value" YouTube rewards)
 - Original data and analysis rather than reworded facts (for finance: results from Albert's quant research lab).
