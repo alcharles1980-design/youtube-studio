@@ -17,13 +17,13 @@ From a $8.6 million insurance deal in Omaha in 1967 to the 2018 study "Buffett's
 
 Chapters
 0:00 $176 billion of other people's money
-0:47 What insurance float is
-3:56 How a dying textile mill got an engine
-8:42 What the money bought
-9:40 What the researchers found
-12:34 Why you can't just copy it
-14:13 The real engine
-14:44 What to watch next
+0:56 What insurance float is
+4:24 How a dying textile mill got an engine
+9:18 What the money bought
+10:13 What the researchers found
+13:10 Why you can't just copy it
+14:54 The real engine
+15:27 What to watch next
 
 Sources
 - Berkshire Hathaway 2025 Annual Report and results; Q3 2026 results (float ~$178.5B at 30 Sep 2026)

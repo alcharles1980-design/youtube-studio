@@ -211,7 +211,7 @@ SPEC = [
  dict(bg='paper', steps=[
    [{'k': 'pie', 'pct': 35, 'a': 'INSURANCE FLOAT', 'b': 'OTHER LIABILITIES', 'title': "BERKSHIRE'S LIABILITIES, AVERAGE"}, {'k': 'src', 't': 'Source: CFA Institute summary of FAJ 2018'}],
  ]),
- dict(bg='gov_building', cam=(1.2, 1.3, 0, 0.3), steps=[
+ dict(bg='gov_building', cam=(1.0, 1.12, 0, 0), steps=[
    [{'k': 'kin', 't': 'WHAT DID IT COST?'}],
    [{'k': 'card', 'kick': 'COST OF FLOAT', 'big': '≈ 3 POINTS BELOW T-BILLS', 'x': 110, 'y': 600}, {'k': 'src', 't': 'Source: CFA Institute summary of FAJ 2018'}, {'k': 'stamp', 't': 'CHEAPER THAN THE US GOVERNMENT', 'c': 'red', 'x': 900, 'y': 380, 'r': -4}],
  ]),
