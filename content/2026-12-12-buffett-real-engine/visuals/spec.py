@@ -14,8 +14,8 @@ SPEC = [
    [dict(k='kin', t='A VILLAGE INSURANCE STALL')],
    [dict(k='card', kick='EVERY JANUARY', big='100 FAMILIES × 1 COIN', x=110, y=640)]]),
  dict(bg='coins_box', cam=(1.1,1.3,-0.2,0.1), rain=True, steps=[
-   [dict(k='card', kick='PREMIUMS', big='PAID UP FRONT', x=1120, y=150)],
-   [dict(k='stamp', t='STORMS COME LATER', c='red', x=1150, y=620, r=-6)]]),
+   [dict(k='card', kick='PREMIUMS', big='PAID UP FRONT', x=1120, y=150),
+    dict(k='stamp', t='STORMS COME LATER', c='red', x=1150, y=620, r=-6)]]),
  dict(bg='storm_village', cam=(1.0,1.2,0.2,0), steps=[
    [dict(k='card', kick='DURING THE YEAR', big='A FEW CLAIMS', x=110, y=330)],
    [dict(k='kin', t='MONTHS...')],
@@ -69,7 +69,7 @@ SPEC = [
    [dict(k='stamp', t='IT STARTS WITH A TRAIN RIDE', c='red', x=150, y=760, r=-3)]]),
  # --- Chapter 2
  dict(bg='dc_1951', cam=(1.0,1.2,0.1,0.05), chapter=(2,'HOW A DYING MILL GOT AN ENGINE'), steps=[
-   [dict(k='kin', t='YEARS BEFORE BERKSHIRE')],
+   [dict(k='kin', t='JANUARY 1951')],
    [dict(k='card', kick='WASHINGTON DC', big='SATURDAY, JAN 1951', x=1050, y=360), dict(k='src', t='Source: Berkshire 1995 shareholder letter')]]),
  dict(bg='lobby_1951', cam=(1.0,1.2,-0.2,0), steps=[
    [dict(k='kin', t='THE OFFICE WAS CLOSED')],
@@ -184,7 +184,6 @@ SPEC = [
    [dict(k='pie', pct=65, a='COMPANIES OWNED OUTRIGHT', b='PUBLIC SHARES', title='BERKSHIRE, 1980-2017 AVERAGE'), dict(k='src', t='Source: CFA Institute summary of FAJ 2018')]]),
  dict(bg='steady_biz', cam=(1.0,1.15,0,0), steps=[
    [dict(k='kin', t='THE SURPRISING PART')],
-   [],
    [dict(k='blocks', items=['CHEAP','SAFE','QUALITY'])]]),
  dict(bg=P, steps=[
    [dict(k='kin', t='TWO PATTERNS ACADEMICS FOUND')],
