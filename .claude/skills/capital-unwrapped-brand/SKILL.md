@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.3.0
+version: 1.4.0
 last_verified: 2026-12-12
 ---
 
@@ -47,11 +47,20 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   with Kokoro directly): years "nineteen eighty-six" / "two thousand eight" / "twenty twenty-five" (Albert, 12 Dec
   2026), decades "nineteen sixties", 0.79 "point seven nine", and the pronunciation list PRON (AAA, AQR, Ajit, GEICO's,
   Byrne...). Add any new name to PRON, never respell it in a script.
+- **Before every voicing: review the script (rules R10, R11).** Run `python pipeline/qa/ai_tells.py script.md` (R10
+  FRAGMENTS and FILLER must be empty), then read the whole script aloud as one passage and check it against
+  `channel/SCRIPT_FLAWS.md` (known flaws, each with a real wrong/right example). Then have a fresh-context reviewer
+  agent that has never seen the script review it, using `pipeline/qa/cold_review_prompt.md`. Fix every REAL finding,
+  save the review in `content/<video>/audits/`, and add any new kind of flaw to SCRIPT_FLAWS.md straight away.
+  After edits, rebuild voice/lines.json and check the on-screen words (spec.py, hook_page.py) still match.
 - **Before every render:** `python scripts/say.py --check script.md` (read-back list of every number, year,
   abbreviation and name) and, after voicing, the repo's `pipeline/qa/listen_check.py voice.wav sentences.json`
   (Whisper listen-back; flags sentences that don't come back as written).
 
 ## Gotchas
+- Scripts drift into headline fragments and stacked statements that sound robotic when voiced. A writer re-reading
+  their own script misses meaning slips (the wrong "it", a claim that contradicts an earlier line); a cold reviewer
+  caught 12 of these in the pilot. Never skip R11.
 - `pip install kokoro` fails on Python 3.13 (spacy build): use kokoro-onnx (scripts/voice.py does).
 - Kokoro at speed 1.0 reads fast (~220 words a minute); the channel uses 0.9, which with sentence pauses comes to
   about 150 words a minute: a 2,400-word script is about 16 minutes.
@@ -63,8 +72,9 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 
 ## 3. Where everything lives
 
-- Video rules R1-R9 (pace every 2-4 s, hook by 0:10/0:30, dated sourced numbers, mechanism, both sides, people
-  named and drawn, nothing copied): `channel/RULES.md`. Read it before any script, beat list or edit.
+- Video rules R1-R11 (pace every 2-4 s, hook by 0:10/0:30, dated sourced numbers, mechanism, both sides, people
+  named and drawn, nothing copied, R10 natural speech, R11 cold review): `channel/RULES.md`. Read it before any
+  script, beat list or edit. Known flaws to check for: `channel/SCRIPT_FLAWS.md`.
 - Repo docs: `channel/CHANNEL.md` (bible), `channel/STYLE.md` (look and voice), `channel/STRUCTURE.md` and
   `channel/blueprints/` (video structure per category), `channel/CHECKLIST.md`, `channel/POLICY.md`,
   `memory/DECISIONS.md` (every pick, dated), `projects/youtube-studio/STATE.md` (current state and next step).

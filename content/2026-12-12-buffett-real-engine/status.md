@@ -16,6 +16,8 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [x] Channel's own perspective present ("our arithmetic", "our view") - YouTube inauthentic-content policy
 - [x] No advice; ends with the education-only, not-investment-advice line
 - [x] R10 natural speech: no headline fragments, lists or announcer cues in the narration (ai_tells.py "R10 FRAGMENTS" empty, 12 Dec)
+- [x] Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent saved (audits/2026-12-12_flow_review.md); 12 REAL findings fixed (12 Dec)
+- [x] On-screen words match the script after edits; no overlay step lost (12 Dec)
 - [x] Numbers spoken naturally ("a hundred and seventy-six billion", "a dollar seventy") - checked in voice/lines.json
 
 ## 3. Voice (voice/)
