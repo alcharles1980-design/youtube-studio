@@ -16,7 +16,7 @@ SPEC = [
    [dict(k='card', kick='PREMIUMS', big='PAID UP FRONT', x=1120, y=150)],
    [dict(k='stamp', t='STORMS COME LATER', c='red', x=1150, y=620, r=-6)]]),
  dict(bg='storm_village', cam=(1.0,1.2,0.2,0), steps=[
-   [dict(k='card', kick='DURING THE YEAR', big='A FEW CLAIMS', x=110, y=120)],
+   [dict(k='card', kick='DURING THE YEAR', big='A FEW CLAIMS', x=110, y=330)],
    [dict(k='kin', t='MONTHS...')],
    [dict(k='kin', t='...SOMETIMES YEARS')]]),
  dict(bg='coins_box', cam=(1.3,1.45,-0.3,0.2), steps=[
@@ -71,13 +71,13 @@ SPEC = [
  # --- Chapter 2
  dict(bg='dc_1951', cam=(1.0,1.2,0.1,0.05), chapter=(2,'HOW A DYING MILL GOT AN ENGINE'), steps=[
    [dict(k='kin', t='YEARS BEFORE BERKSHIRE')],
-   [dict(k='card', kick='WASHINGTON DC', big='SATURDAY, JAN 1951', x=1050, y=140), dict(k='src', t='Source: Berkshire 1995 shareholder letter')]]),
+   [dict(k='card', kick='WASHINGTON DC', big='SATURDAY, JAN 1951', x=1050, y=360), dict(k='src', t='Source: Berkshire 1995 shareholder letter')]]),
  dict(bg='lobby_1951', cam=(1.0,1.2,-0.2,0), steps=[
    [dict(k='kin', t='THE OFFICE WAS CLOSED')],
    [dict(k='name', n='Lorimer Davidson', r='GEICO executive, later CEO')],
-   [dict(k='card', kick='HE STAYED', big='ABOUT 4 HOURS', x=1080, y=140)],
-   [dict(k='stamp', t='GEICO', c='ink', x=1150, y=520, r=-4, big=True)],
-   [dict(k='stamp', t='STUDENT: WARREN BUFFETT, 20', c='red', x=200, y=820, r=-2)]]),
+   [dict(k='card', kick='HE STAYED', big='ABOUT 4 HOURS', x=1080, y=360)],
+   [dict(k='stamp', t='GEICO', c='ink', x=1150, y=640, r=-4, big=True)],
+   [dict(k='stamp', t='STUDENT: WARREN BUFFETT, 20', c='red', x=820, y=860, r=-2)]]),
  dict(bg='office_1951', cam=(1.05,1.2,0,0), steps=[
    [dict(k='kin', t='WHAT HE LEARNED')],
    [dict(k='card', kick='SELLS DIRECT', big='NO AGENTS = CHEAPER', x=110, y=600)],
@@ -106,7 +106,7 @@ SPEC = [
    [dict(k='stamp', t='CHEAPER FOREIGN MILLS', c='red', x=150, y=760, r=-3)]]),
  dict(bg='omaha_street', cam=(1.0,1.15,-0.35,0.05), steps=[
    [dict(k='kin', t='1967: A NEW ENGINE')],
-   [dict(k='name', n='Jack Ringwalt', r='Founder, National Indemnity'), dict(k='card', kick='OMAHA · 1967', big='$8.6 MILLION', x=1080, y=130), dict(k='src', t='Source: Berkshire 2004 shareholder letter')]]),
+   [dict(k='name', n='Jack Ringwalt', r='Founder, National Indemnity'), dict(k='card', kick='OMAHA · 1967', big='$8.6 MILLION', x=1080, y=360), dict(k='src', t='Source: Berkshire 2004 shareholder letter')]]),
  dict(bg='vault_room', cam=(1.0,1.15,0.05,-0.05), rain=True, steps=[
    [dict(k='card', kick='FLOAT THAT CAME WITH IT', big='≈ $20 MILLION', x=100, y=100)],
    [dict(k='stamp', t='MONEY BEFORE THE BILLS', c='red', x=160, y=480, r=-4)]]),
@@ -118,18 +118,18 @@ SPEC = [
    [dict(k='timeline', show=['1951','1967'])]]),
  dict(bg='reinsure', cam=(1.0,1.15,-0.2,0), steps=[
    [dict(k='name', n='Ajit Jain', r='Joined Berkshire 1986'), dict(k='kin', t='NO INSURANCE BACKGROUND')],
-   [dict(k='card', kick='BUILT', big='HUGE, UNUSUAL RISKS', x=1000, y=130)]]),
+   [dict(k='card', kick='BUILT', big='HUGE, UNUSUAL RISKS', x=1000, y=360)]]),
  dict(bg='big_risks', cam=(1.0,1.15,0.2,0), steps=[
    [dict(k='card', kick='HIS DIVISION, 2008', big='31 PEOPLE', x=110, y=120), dict(k='src', t='Source: Berkshire 2008 shareholder letter')],
    [dict(k='stamp', t='BIG PREMIUMS, PAID UP FRONT', c='red', x=900, y=780, r=-3)]]),
  dict(bg='newsroom_1976', cam=(1.0,1.15,0.1,0), steps=[
    [dict(k='kin', t='1976: GEICO IS IN TROUBLE')],
-   [dict(k='stamp', t='CLOSE TO COLLAPSE', c='red', x=1150, y=200, r=-6)],
+   [dict(k='stamp', t='CLOSE TO COLLAPSE', c='red', x=1150, y=380, r=-6)],
    [dict(k='name', n='Jack Byrne', r='New GEICO boss, 1976'), dict(k='src', t='Source: GEICO 1995 proxy statement')]]),
  dict(bg=P, steps=[
    [dict(k='bars', title='BERKSHIRE\'S SHARE OF GEICO', items=[['1976','START',8],['1980','≈ 1/3 (≈$46M IN)',33],['1996','100%',100]]), dict(k='src', t='Sources: Motley Fool 2019; GEICO 1995 proxy')]]),
  dict(bg='highway', cam=(1.0,1.2,0,0.1), steps=[
-   [dict(k='card', kick='1996', big='ALL OF GEICO', x=110, y=120)],
+   [dict(k='card', kick='1996', big='ALL OF GEICO', x=110, y=330)],
    [dict(k='kin', t='EVERY POLICY FILLS THE BOX')]]),
  dict(bg='tower_city', cam=(1.0,1.2,0,-0.1), steps=[
    [dict(k='card', kick='1998', big='GENERAL RE', x=110, y=120)],
@@ -141,11 +141,11 @@ SPEC = [
    [dict(k='float', show=1)], [dict(k='float', show=2)], [dict(k='float', show=3)], [dict(k='float', show=4)], [dict(k='float', show=5)], [dict(k='stamp', t='OUR MATH: ≈17% A YEAR FOR 58 YEARS', c='red', x=160, y=200, r=-2)]]),
  dict(bg='coins_klein4', cam=(1.05,1.25,-0.3,0.2), steps=[
    [dict(k='kin', t='NEVER DUE IN A HURRY'), dict(k='card', kick='CHEAP MONEY', big='GROWING EVERY YEAR', x=1000, y=560)],
-   [dict(k='stamp', t='WAIT', c='red', x=1250, y=240, r=-6, big=True)]]),
+   [dict(k='stamp', t='WAIT', c='red', x=1250, y=380, r=-6, big=True)]]),
  # --- What the money bought
  dict(bg='freight_plains', cam=(1.0,1.2,-0.2,0), chapter=(0,'WHAT THE MONEY BOUGHT'), steps=[
    [dict(k='kin', t='WHAT DO YOU DO WITH IT?')],
-   [dict(k='card', kick='FEB 2010 · BNSF RAILWAY', big='≈ $26 BILLION', x=110, y=120), dict(k='src', t='Source: Berkshire 2010 annual report')],
+   [dict(k='card', kick='FEB 2010 · BNSF RAILWAY', big='≈ $26 BILLION', x=110, y=330), dict(k='src', t='Source: Berkshire 2010 annual report')],
    [dict(k='card', kick='WITH ITS STAKE AND DEBT', big='≈ $44 BILLION', x=1060, y=560), dict(k='src', t='Source: FreightWaves, Dec 2026')]]),
  dict(bg='railyard', cam=(1.05,1.2,0.2,0), steps=[
    [dict(k='card', kick='FLOAT, END 2010', big='≈ $66 BILLION', x=110, y=120), dict(k='src', t='Source: Berkshire 2010 10-K')],
@@ -173,14 +173,14 @@ SPEC = [
  dict(bg='playground', cam=(1.0,1.15,0,0), steps=[
    [dict(k='kin', t='THE BALANCE SHEET')],
    [dict(k='card', kick='INVESTED PER $1 OF ITS OWN', big='≈ $1.70', x=1000, y=560), dict(k='src', t='Source: FAJ 2018')],
-   [dict(k='stamp', t='LEVERAGE', c='red', x=200, y=200, r=-5, big=True)]]),
+   [dict(k='stamp', t='LEVERAGE', c='red', x=200, y=380, r=-5, big=True)]]),
  dict(bg=P, steps=[
    [dict(k='pie', pct=35, a='INSURANCE FLOAT', b='OTHER LIABILITIES', title="BERKSHIRE'S LIABILITIES, AVERAGE"), dict(k='src', t='Source: CFA Institute summary of FAJ 2018')],
    []]),
  dict(bg='gov_building', cam=(1.0,1.15,0,-0.1), steps=[
    [dict(k='kin', t='THE PRICE OF THAT MONEY?')],
    [dict(k='card', kick='COST OF FLOAT', big='≈ 3 POINTS BELOW T-BILLS', x=110, y=600), dict(k='src', t='Source: CFA Institute summary of FAJ 2018')],
-   [dict(k='stamp', t='CHEAPER THAN THE US GOVERNMENT', c='red', x=900, y=200, r=-4)]]),
+   [dict(k='stamp', t='CHEAPER THAN THE US GOVERNMENT', c='red', x=900, y=380, r=-4)]]),
  dict(bg=P, steps=[
    [dict(k='kin', t='TWO PARTS')],
    [dict(k='pie', pct=65, a='COMPANIES OWNED OUTRIGHT', b='PUBLIC SHARES', title='BERKSHIRE, 1980-2017 AVERAGE'), dict(k='src', t='Source: CFA Institute summary of FAJ 2018')]]),
@@ -210,7 +210,7 @@ SPEC = [
  dict(bg=P, chapter=(0,'THE OTHER SIDE'), steps=[
    [dict(k='face', f='skeptical'), dict(k='kin', t='SO ANYONE COULD DO IT?')]]),
  dict(bg='hurricane_coast', cam=(1.0,1.15,0.2,0), steps=[
-   [dict(k='card', kick='1', big='PRICE RISK WELL, EVERY YEAR', x=110, y=120)],
+   [dict(k='card', kick='1', big='PRICE RISK WELL, EVERY YEAR', x=110, y=330)],
    [dict(k='stamp', t='BERKSHIRE HAD BAD YEARS TOO', c='red', x=1000, y=760, r=-3), dict(k='src', t='Source: Berkshire 2004 shareholder letter')],
    [dict(k='kin', t='MANY INSURERS PAY DEARLY')]]),
  dict(bg='cliff_ladder', cam=(1.0,1.2,-0.3,0.1), steps=[
@@ -228,7 +228,7 @@ SPEC = [
    [dict(k='card', kick='CREDIT RATING 1989-2008', big='AAA', x=1000, y=520), dict(k='src', t='Source: CFA Institute summary of FAJ 2018')],
    []]),
  dict(bg='calendar_wall', cam=(1.0,1.15,0,0), steps=[
-   [dict(k='card', kick='4', big='TIME', x=110, y=120)],
+   [dict(k='card', kick='4', big='TIME', x=110, y=330)],
    [dict(k='card', kick='1967 → 2025', big='$20M → $176B', x=110, y=560)],
    [dict(k='kin', t="YOU CAN'T START AT THE END")],
    []]),
@@ -248,9 +248,9 @@ SPEC = [
  dict(bg='omaha_modern', cam=(1.0,1.15,0,0), chapter=(0,'TWO THINGS TO WATCH'), steps=[
    [dict(k='kin', t='TWO THINGS TO WATCH')],
    [dict(k='card', kick='FLOAT, 30 SEP 2026', big='≈ $178.5 BILLION', x=110, y=560), dict(k='src', t='Source: Berkshire Q3 2026 results')],
-   [dict(k='name', n='Greg Abel', r='CEO since 1 January 2026'), dict(k='stamp', t='Q3 UNDERWRITING PROFIT FELL', c='red', x=1000, y=200, r=-3)]]),
+   [dict(k='name', n='Greg Abel', r='CEO since 1 January 2026'), dict(k='stamp', t='Q3 UNDERWRITING PROFIT FELL', c='red', x=1000, y=380, r=-3)]]),
  dict(bg='highway', cam=(1.1,1.25,0.2,0), steps=[
-   [dict(k='quote', q='GEICO\'s price rises restored margins, at the cost of losing customers; rivals\' price cuts could keep pressure on into 2026.', s='Paraphrase, Greg Abel, 2025 shareholder letter')]]),
+   [dict(k='quote', q='GEICO\'s price rises restored margins, at the cost of losing customers; rivals\' price cuts could keep the pressure on through 2026.', s='Paraphrase, Greg Abel, 2025 shareholder letter')]]),
  dict(bg='calendar_wall', cam=(1.15,1.3,-0.2,-0.1), steps=[
    [dict(k='card', kick='NEXT ANNUAL REPORT', big='LATE FEB 2027', x=1000, y=560), dict(k='stamp', t="ABEL'S FIRST FULL YEAR", c='red', x=150, y=200, r=-3)]]),
  dict(bg=P, steps=[
