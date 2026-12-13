@@ -5,7 +5,7 @@ import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / '.claude/skills/capital-unwrapped-brand/scripts'))
 from say import normalize
 from num2words import num2words
-CB = {"GEICO's": "Guy-co's", "GEICO": "Guy-co"}   # Chatterbox says "GE-ico"
+CB = {"GEICO's": "Guy-co's", "GEICO": "Guy-co", "General Re": "General Ree", "US": "U.S."}   # Chatterbox says "GE-ico"; "Re" / "US" can be read as "re" / "us"
 def say(t):
     t = normalize(t)
     for k, v in CB.items(): t = re.sub(r"\b" + re.escape(k) + r"(?!\w)", v, t)

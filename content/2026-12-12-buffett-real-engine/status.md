@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** script flow pass plus independent cold review done (audits/2026-12-12_flow_review.md; second pass done, 164 sentences). Waiting on Albert's remaining notes, then one re-voice and re-render. voice/sentences.json and hook_durs.json are from v3 and will be replaced.
+**Now:** v4 voiced (Chatterbox voice D, 164 sentences, 16:26; listen-back: hook 0 of 9, body 4 of 155 flagged, all number formatting or name spelling) and rendering. Final script and visual cold reviews done and fixed. **Waiting on:** render, then Albert's watch-through.
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research
@@ -35,7 +35,7 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [x] Captions, cards, chart labels and sources match the current script (12 Dec, after flow pass 2)
 - [x] Named people drawn and labelled correctly: 1951 lobby and office redrawn (12 Dec)
 - [x] Visual cold review saved (audits/2026-12-12_flow_review.md): REAL findings fixed; open cosmetic items listed there
-- [ ] Float chart rebuilt as a linear bar chart that grows bar by bar, each bar timed to its spoken year, 2010 added (Albert approved 12 Dec, 23:03; do it in the same re-render)
+- [x] Float chart rebuilt as a linear bar chart that grows bar by bar, timed to the spoken years, 2010 added (13 Dec)
 - [x] At least 15 picture changes a minute (17.8)
 
 ## 5. Render
