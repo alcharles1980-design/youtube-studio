@@ -72,6 +72,10 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | P5 | Cards hidden under the headline strip or name card | 10 overlaps fixed | `render_video.py --stills` |
 | P6 | On-screen text out of step with the voice | After a script change, a card still says "COPY IT?" | Grep spec.py and hook_page.py for the changed words |
 | P6b | On-screen card or the script's visual note repeats a fact the script has since corrected (or contradicts a later spoken fact) | 'UNDERWRITING PROFIT: 3RD YEAR RUNNING' left on screen after the line was fixed | Grep the spec for every fact changed in the script |
+| P8 | The picture suggests the wrong person: a name card or "this is Buffett" stamp beside the wrong figure | The 1951 lobby showed only an old janitor, with "LORIMER DAVIDSON" and "STUDENT: WARREN BUFFETT, 20" beside him | Draw every person the narration names in that scene; put each label next to its own person (name cards can now sit on the right, `x`) |
+| P9 | AI pictures with a drawn frame border, or the camera zoom cutting off a key person | The new 1951 pictures came with a border; the executive was cut off at zoom 1.2 | Crop the border off before saving; check the still at the end of the zoom |
+| P10 | A chart label or caption that states a different number or claim from the narration | Pie "HIS ~$10,000 OF SAVINGS: 55% GEICO" (says GEICO got $5,500); "65% / 35%" when the voice says "two thirds"; "CLAIMS + COSTS ÷ PREMIUMS" (wrong maths) | Read every chart label against the sentence it sits on; pies can now show words (`big`, `rest`) |
+| P11 | One overlay held over a long sentence (R1) | A 30-word quote card held for 15 s | One overlay per sentence; split long quotes |
 | P7 | An overlay step lost when sentences are merged | Steps outnumber sentences in a paragraph | The step check in the cold-review steps below |
 
 ## How to review a script (before every voicing)

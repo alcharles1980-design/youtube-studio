@@ -6,7 +6,7 @@ HOOK_PARAGRAPHS = 9   # script paragraphs 0-8 are the hook
 P = 'paper'
 SPEC = [
  dict(bg='desk_overhead', cam=(1.05, 1.2, 0, 0), steps=[
-   [{'k': 'kin', 't': 'THREE PARTS'}, {'k': 'chap', 'n': 1, 't': 'WHAT FLOAT IS'}, {'k': 'chap', 'n': 2, 't': 'HOW HE COLLECTED IT'}, {'k': 'chap', 'n': 3, 't': 'WHAT IT WAS WORTH'}],
+   [{'k': 'kin', 't': 'THREE PARTS'}, {'k': 'chap', 'n': 1, 't': 'WHAT FLOAT IS'}, {'k': 'chap', 'n': 2, 't': 'HOW HE GOT IT'}, {'k': 'chap', 'n': 3, 't': 'WHAT THE RESEARCHERS FOUND'}],
    [{'k': 'stamp', 't': 'SOURCES ON SCREEN', 'c': 'ink', 'x': 1100, 'y': 860, 'r': -4}],
  ]),
  # --- Chapter 1: MONEY THAT ARRIVES BEFORE THE BILL
@@ -33,7 +33,7 @@ SPEC = [
    [{'k': 'card', 'kick': '× MILLIONS OF DRIVERS', 'big': 'A VERY BIG BOX', 'x': 110, 'y': 640}],
  ]),
  dict(bg='paper', steps=[
-   [{'k': 'kin', 't': 'THE CLEVER PART'}],
+   [{'k': 'kin', 't': 'THE TRICK IS IN THE PRICING'}],
    [{'k': 'scale', 'l': 'PREMIUMS IN', 'r': 'CLAIMS + COSTS OUT', 'tip': -1}],
    [{'k': 'stamp', 't': 'UNDERWRITING PROFIT', 'c': 'red', 'x': 600, 'y': 820, 'r': -3}],
  ]),
@@ -44,7 +44,8 @@ SPEC = [
  ]),
  dict(bg='old_factory', cam=(1.0, 1.18, -0.2, 0), steps=[
    [{'k': 'kin', 't': 'SOME MONEY STAYS FOR DECADES'}],
-   [{'k': 'card', 'kick': 'CLAIMS THAT SHOW UP', 'big': 'YEARS LATER', 'x': 1080, 'y': 560}, {'k': 'card', 'kick': 'REINSURERS', 'big': '50 YEARS OR MORE', 'x': 110, 'y': 640}],
+   [{'k': 'card', 'kick': 'CLAIMS THAT SHOW UP', 'big': 'YEARS LATER', 'x': 1080, 'y': 560}],
+   [{'k': 'card', 'kick': 'REINSURERS', 'big': '50 YEARS OR MORE', 'x': 110, 'y': 640}],
  ]),
  dict(bg='paper', steps=[
    [{'k': 'face', 'f': 'money'}, {'k': 'kin', 't': 'PAID TO HOLD IT'}],
@@ -69,6 +70,7 @@ SPEC = [
  dict(bg='paper', steps=[
    [{'k': 'kin', 't': 'NOT EVERY YEAR'}],
    [{'k': 'years', 'n': 38, 'good': 19}, {'k': 'src', 't': 'Source: Berkshire 2004 shareholder letter'}, {'k': 'note', 't': 'About half of 38 years: illustration of the share, not the actual years'}],
+   [{'k': 'card', 'kick': 'IN THE OTHER YEARS', 'big': 'FLOAT COST SOMETHING', 'x': 1100, 'y': 760}],
  ]),
  dict(bg='industry', cam=(1.0, 1.15, 0.3, 0), steps=[
    [{'k': 'kin', 't': 'WHERE BERKSHIRE WAS DIFFERENT'}],
@@ -83,24 +85,24 @@ SPEC = [
  dict(bg='dc_1951', cam=(1.0, 1.2, 0.1, 0.05), chapter=(2, 'HOW A DYING MILL GOT AN ENGINE'), steps=[
    [{'k': 'kin', 't': 'JANUARY 1951'}, {'k': 'card', 'kick': 'WASHINGTON DC', 'big': 'SATURDAY, JAN 1951', 'x': 1050, 'y': 360}, {'k': 'src', 't': 'Source: Berkshire 1995 shareholder letter'}],
  ]),
- dict(bg='lobby_1951', cam=(1.0, 1.2, -0.2, 0), steps=[
+ dict(bg='lobby_1951', cam=(1.0, 1.06, 0, 0), steps=[
    [{'k': 'kin', 't': 'THE OFFICE WAS CLOSED'}],
-   [{'k': 'name', 'n': 'Lorimer Davidson', 'r': 'GEICO executive, later CEO'}, {'k': 'card', 'kick': 'HE STAYED', 'big': 'ABOUT 4 HOURS', 'x': 1080, 'y': 360}],
-   [{'k': 'stamp', 't': 'GEICO', 'c': 'ink', 'x': 1150, 'y': 640, 'r': -4, 'big': True}, {'k': 'stamp', 't': 'STUDENT: WARREN BUFFETT, 20', 'c': 'red', 'x': 820, 'y': 860, 'r': -2}],
+   [{'k': 'name', 'n': 'Lorimer Davidson', 'r': 'GEICO executive, later CEO', 'x': 1250}, {'k': 'card', 'kick': 'HE STAYED', 'big': 'ABOUT 4 HOURS', 'x': 1080, 'y': 360}],
+   [{'k': 'stamp', 't': 'GEICO', 'c': 'ink', 'x': 1150, 'y': 640, 'r': -4, 'big': True}, {'k': 'stamp', 't': 'STUDENT: WARREN BUFFETT, 20', 'c': 'red', 'x': 420, 'y': 860, 'r': -2}],
  ]),
  dict(bg='office_1951', cam=(1.05, 1.2, 0, 0), steps=[
-   [{'k': 'kin', 't': 'WHAT HE LEARNED'}],
+   [{'k': 'kin', 't': 'EASY TO UNDERSTAND'}],
    [{'k': 'card', 'kick': 'SELLS DIRECT', 'big': 'NO AGENTS = CHEAPER', 'x': 110, 'y': 600}],
    [{'k': 'card', 'kick': 'AND', 'big': 'PREMIUMS BEFORE CLAIMS', 'x': 1000, 'y': 600}],
    [],
  ]),
  dict(bg='student_room', cam=(1.0, 1.15, 0.2, 0), steps=[
-   [{'k': 'pie', 'pct': 55, 'a': 'GEICO SHARES', 'b': 'EVERYTHING ELSE', 'title': 'HIS ~$10,000 OF SAVINGS'}, {'k': 'src', 't': 'Source: GEICO 1995 proxy statement'}],
+   [{'k': 'pie', 'pct': 55, 'a': '≈ $10,000 IN GEICO', 'b': 'EVERYTHING ELSE', 'title': 'HIS SAVINGS, 1951', 'big': 'OVER HALF', 'rest': 'SHARE SHOWN IS ILLUSTRATIVE'}, {'k': 'src', 't': 'Source: GEICO 1995 proxy statement'}],
    [{'k': 'stamp', 't': 'SOLD IN 1952', 'c': 'red', 'x': 1250, 'y': 760, 'r': -5}],
  ]),
  dict(bg='train_leave', cam=(1.0, 1.15, -0.1, 0), steps=[
-   [{'k': 'face', 'f': 'sad'}, {'k': 'quote', 'q': "Lesson: don't sell a stake in a company you can see is wonderful.", 's': 'Paraphrase, Berkshire 1995 letter'}],
-   [{'k': 'kin', 't': '45 YEARS TO BUY IT BACK'}],
+   [{'k': 'face', 'f': 'sad'}, {'k': 'quote', 'q': 'Lesson: never sell a stake in a company you can see is wonderful.', 's': 'Paraphrase, Berkshire 1995 letter'}],
+   [{'k': 'kin', 't': 'A MISTAKE HE SPENT DECADES PUTTING RIGHT'}],
  ]),
  dict(bg='mill', cam=(1.0, 1.2, 0.1, 0), steps=[
    [{'k': 'card', 'kick': '1960s · NEW ENGLAND', 'big': 'BERKSHIRE HATHAWAY', 'x': 1000, 'y': 130}, {'k': 'stamp', 't': 'TEXTILES', 'c': 'ink', 'x': 1200, 'y': 440, 'r': -4}],
@@ -111,8 +113,8 @@ SPEC = [
    [{'k': 'tag', 'a': 'OFFERED', 'v': '$11.375', 'x': 1350, 'y': 420, 'red': True}, {'k': 'stamp', 't': '1/8 OF A DOLLAR LESS', 'c': 'red', 'x': 950, 'y': 760, 'r': -4}, {'k': 'src', 't': 'Source: Berkshire 2014 shareholder letter'}],
  ]),
  dict(bg='mill_inside', cam=(1.05, 1.25, 0.2, 0), steps=[
-   [{'k': 'face', 'f': 'angry'}],
-   [{'k': 'kin', 't': 'HE KEPT BUYING'}, {'k': 'quote', 'q': '"monumentally stupid"', 's': 'Buffett on that decision, 2014 shareholder letter'}],
+   [{'k': 'face', 'f': 'angry'}, {'k': 'kin', 't': 'HE KEPT BUYING'}],
+   [{'k': 'quote', 'q': '"monumentally stupid"', 's': 'Buffett on that decision, 2014 shareholder letter'}],
  ]),
  dict(bg='mill', cam=(1.25, 1.05, -0.3, 0.1), drip=True, steps=[
    [{'k': 'kin', 't': 'WHY STUPID?'}],
@@ -136,7 +138,7 @@ SPEC = [
  ]),
  dict(bg='reinsure', cam=(1.0, 1.15, -0.2, 0), steps=[
    [{'k': 'name', 'n': 'Ajit Jain', 'r': 'Joined Berkshire 1986'}, {'k': 'kin', 't': 'NO INSURANCE BACKGROUND'}],
-   [{'k': 'card', 'kick': 'BUILT', 'big': 'HUGE, UNUSUAL RISKS', 'x': 1000, 'y': 360}],
+   [{'k': 'card', 'kick': 'BUILT', 'big': 'RISKS FEW WILL TOUCH', 'x': 1000, 'y': 360}],
  ]),
  dict(bg='big_risks', cam=(1.0, 1.15, 0.2, 0), steps=[
    [{'k': 'card', 'kick': 'HIS DIVISION, 2008', 'big': '31 PEOPLE', 'x': 110, 'y': 120}, {'k': 'src', 't': 'Source: Berkshire 2008 shareholder letter'}],
@@ -161,6 +163,7 @@ SPEC = [
  dict(bg='paper', steps=[
    [{'k': 'face', 'f': 'confused'}, {'k': 'kin', 't': 'A LOAN THAT GROWS ON ITS OWN'}],
    [{'k': 'face', 'f': 'shocked'}, {'k': 'card', 'kick': 'OLD POLICY PAYS OUT', 'big': 'NEW ONE REPLACES IT', 'x': 110, 'y': 420}],
+   [{'k': 'stamp', 't': 'MORE POLICIES, BIGGER PILE', 'c': 'red', 'x': 640, 'y': 760, 'r': -3}],
  ]),
  dict(bg='paper', steps=[
    [{'k': 'float', 'show': 1}],
@@ -169,20 +172,20 @@ SPEC = [
    [{'k': 'stamp', 't': 'OUR MATH: ≈17% A YEAR FOR 58 YEARS', 'c': 'red', 'x': 160, 'y': 200, 'r': -2}],
  ]),
  dict(bg='coins_klein4', cam=(1.05, 1.25, -0.3, 0.2), steps=[
-   [{'k': 'kin', 't': 'NEVER DUE IN A HURRY'}, {'k': 'card', 'kick': 'CHEAP MONEY', 'big': 'GROWING EVERY YEAR', 'x': 1000, 'y': 560}, {'k': 'stamp', 't': 'WAIT', 'c': 'red', 'x': 1250, 'y': 380, 'r': -6, 'big': True}],
+   [{'k': 'kin', 't': 'THE HARDEST THING FOR INVESTORS'}, {'k': 'card', 'kick': 'CHEAP MONEY', 'big': 'GROWING EVERY YEAR', 'x': 1000, 'y': 560}, {'k': 'stamp', 't': 'WAIT', 'c': 'red', 'x': 1250, 'y': 380, 'r': -6, 'big': True}],
  ]),
  # --- Chapter 0: WHAT THE MONEY BOUGHT
  dict(bg='freight_plains', cam=(1.0, 1.2, -0.2, 0), chapter=(0, 'WHAT THE MONEY BOUGHT'), steps=[
    [{'k': 'kin', 't': 'WHAT DO YOU DO WITH IT?'}],
    [{'k': 'card', 'kick': 'FEB 2010 · BNSF RAILWAY', 'big': '≈ $26 BILLION', 'x': 110, 'y': 330}, {'k': 'src', 't': 'Source: Berkshire 2010 annual report'}],
-   [{'k': 'card', 'kick': 'WITH ITS STAKE AND DEBT', 'big': '≈ $44 BILLION', 'x': 1060, 'y': 560}, {'k': 'src', 't': 'Source: FreightWaves, Dec 2026'}],
+   [{'k': 'card', 'kick': 'WITH ITS STAKE AND DEBT', 'big': '≈ $44 BILLION', 'x': 1060, 'y': 560}, {'k': 'src', 't': 'Sources: Berkshire 2010 annual report; FreightWaves, Dec 2026'}],
  ]),
  dict(bg='railyard', cam=(1.05, 1.2, 0.2, 0), steps=[
-   [{'k': 'card', 'kick': 'FLOAT, END 2010', 'big': '≈ $66 BILLION', 'x': 110, 'y': 120}, {'k': 'src', 't': 'Source: Berkshire 2010 10-K'}],
-   [{'k': 'stamp', 't': 'UNDERWRITING PROFIT AGAIN', 'c': 'ink', 'x': 200, 'y': 820, 'r': -2}, {'k': 'stamp', 't': 'COST: BELOW ZERO', 'c': 'red', 'x': 1150, 'y': 500, 'r': -5}],
+   [{'k': 'card', 'kick': 'FLOAT, END 2010', 'big': '≈ $66 BILLION', 'x': 110, 'y': 120}, {'k': 'src', 't': 'Source: Berkshire 2010 10-K'}, {'k': 'stamp', 't': 'UNDERWRITING PROFIT AGAIN', 'c': 'ink', 'x': 200, 'y': 820, 'r': -2}],
+   [{'k': 'stamp', 't': 'COST: BELOW ZERO', 'c': 'red', 'x': 1150, 'y': 500, 'r': -5}],
  ]),
  dict(bg='freight_plains', cam=(1.2, 1.35, 0.3, 0), rain=True, steps=[
-   [{'k': 'kin', 't': 'PAYING IT BACK'}, {'k': 'card', 'kick': 'BNSF DIVIDENDS TO BERKSHIRE, 2025', 'big': '$4.4 BILLION', 'x': 110, 'y': 600}, {'k': 'src', 't': 'Source: FreightWaves, Dec 2026'}],
+   [{'k': 'kin', 't': 'IT HAS PAID OFF'}, {'k': 'card', 'kick': 'BNSF DIVIDENDS TO BERKSHIRE, 2025', 'big': '$4.4 BILLION', 'x': 110, 'y': 600}, {'k': 'src', 't': 'Source: FreightWaves, Dec 2026'}],
  ]),
  dict(bg='industry', cam=(1.1, 1.0, -0.2, 0), steps=[
    [{'k': 'kin', 't': 'THE DIFFERENCE FLOAT MADE'}],
@@ -191,7 +194,7 @@ SPEC = [
  # --- Chapter 3: WHAT THE RESEARCHERS FOUND
  dict(bg='study', cam=(1.0, 1.2, -0.3, -0.2), chapter=(3, 'WHAT THE RESEARCHERS FOUND'), steps=[
    [{'k': 'paper'}],
-   [{'k': 'kin', 't': 'WHERE DID THE EXTRA RETURN COME FROM?'}],
+   [{'k': 'stamp', 't': 'WHERE DID THE EXTRA RETURN COME FROM?', 'c': 'red', 'x': 780, 'y': 820, 'r': -2}],
  ]),
  dict(bg='quant_office', cam=(1.0, 1.15, 0, 0), steps=[
    [{'k': 'note', 't': 'Disclosure: the authors are principals at AQR, an investment firm', 'big': True}, {'k': 'face', 'f': 'skeptical'}],
@@ -213,12 +216,12 @@ SPEC = [
    [],
  ]),
  dict(bg='gov_building', cam=(1.0, 1.15, 0, -0.1), steps=[
-   [{'k': 'kin', 't': 'THE PRICE OF THAT MONEY?'}],
+   [{'k': 'kin', 't': 'WHAT DID IT COST?'}],
    [{'k': 'card', 'kick': 'COST OF FLOAT', 'big': '≈ 3 POINTS BELOW T-BILLS', 'x': 110, 'y': 600}, {'k': 'src', 't': 'Source: CFA Institute summary of FAJ 2018'}, {'k': 'stamp', 't': 'CHEAPER THAN THE US GOVERNMENT', 'c': 'red', 'x': 900, 'y': 380, 'r': -4}],
  ]),
  dict(bg='paper', steps=[
-   [{'k': 'kin', 't': 'TWO PARTS'}],
-   [{'k': 'pie', 'pct': 65, 'a': 'COMPANIES OWNED OUTRIGHT', 'b': 'PUBLIC SHARES', 'title': 'BERKSHIRE, 1980-2017 AVERAGE'}, {'k': 'src', 't': 'Source: CFA Institute summary of FAJ 2018'}],
+   [{'k': 'pie', 'pct': 67, 'a': 'COMPANIES OWNED OUTRIGHT', 'b': 'PUBLIC SHARES', 'title': 'BERKSHIRE, 1980-2017 AVERAGE', 'big': '≈ 2/3', 'rest': '≈ 1/3: PUBLIC SHARES'}, {'k': 'src', 't': 'Source: CFA Institute summary of FAJ 2018'}],
+   [],
  ]),
  dict(bg='steady_biz', cam=(1.0, 1.15, 0, 0), steps=[
    [{'k': 'kin', 't': 'THE SURPRISING PART'}],
@@ -232,7 +235,7 @@ SPEC = [
  dict(bg='engine', cam=(1.3, 1.45, -0.5, 0.05), steps=[
    [{'k': 'formula'}],
    [{'k': 'stamp', 't': 'EXTRA RETURN: NO LONGER SIGNIFICANT', 'c': 'ink', 'x': 150, 'y': 820, 'r': -2}],
-   [{'k': 'quote', 'q': '"neither luck nor magic"', 's': 'Frazzini, Kabiller & Pedersen, FAJ 2018'}],
+   [{'k': 'stamp', 't': '"NEITHER LUCK NOR MAGIC"', 'c': 'red', 'x': 1060, 'y': 720, 'r': -3}],
  ]),
  dict(bg='paper', steps=[
    [{'k': 'kin', 't': 'ONE FINDING CUTS THE OTHER WAY'}],
@@ -245,7 +248,7 @@ SPEC = [
  ]),
  # --- Chapter 0: THE OTHER SIDE
  dict(bg='paper', chapter=(0, 'THE OTHER SIDE'), steps=[
-   [{'k': 'face', 'f': 'skeptical'}, {'k': 'kin', 't': 'SO ANYONE COULD DO IT?'}],
+   [{'k': 'face', 'f': 'skeptical'}, {'k': 'kin', 't': "WHY DOESN'T EVERYONE DO IT?"}],
  ]),
  dict(bg='hurricane_coast', cam=(1.0, 1.15, 0.2, 0), steps=[
    [{'k': 'card', 'kick': '1', 'big': 'PRICE RISK WELL, EVERY YEAR', 'x': 110, 'y': 330}],
@@ -253,8 +256,8 @@ SPEC = [
  ]),
  dict(bg='cliff_ladder', cam=(1.0, 1.2, -0.3, 0.1), steps=[
    [{'k': 'card', 'kick': '2', 'big': 'LEVERAGE CUTS BOTH WAYS', 'x': 1000, 'y': 120}],
-   [{'k': 'stamp', 't': 'FORCED TO SELL', 'c': 'red', 'x': 1100, 'y': 500, 'r': -5}],
-   [{'k': 'card', 'kick': "BUFFETT'S FLOAT", 'big': 'NO MARGIN CALL', 'x': 1000, 'y': 700}],
+   [{'k': 'stamp', 't': 'FORCED TO SELL', 'c': 'red', 'x': 1100, 'y': 500, 'r': -5}, {'k': 'card', 'kick': "BUFFETT'S FLOAT", 'big': 'NO MARGIN CALL', 'x': 1000, 'y': 700}],
+   [{'k': 'stamp', 't': "CAN'T COPY THIS WITH A BROKER", 'c': 'red', 'x': 200, 'y': 380, 'r': -3}],
    [],
  ]),
  dict(bg='rollercoaster', cam=(1.0, 1.2, 0, 0), steps=[
@@ -274,15 +277,17 @@ SPEC = [
    [],
  ]),
  dict(bg='balance', cam=(1.0, 1.15, 0, 0), steps=[
-   [{'k': 'kin', 't': 'OUR VIEW'}, {'k': 'card', 'kick': 'PRICING RISK FOR 50 YEARS', 'big': 'TAKES JUDGEMENT', 'x': 1000, 'y': 560}],
-   [{'k': 'stamp', 't': 'NO FORMULA SUPPLIES THAT', 'c': 'red', 'x': 200, 'y': 780, 'r': -3}],
+   [{'k': 'kin', 't': 'OUR VIEW'}],
+   [{'k': 'stamp', 't': 'NO FORMULA SUPPLIES THAT', 'c': 'red', 'x': 200, 'y': 780, 'r': -3}, {'k': 'card', 'kick': 'PRICING RISK FOR 50 YEARS', 'big': 'TAKES JUDGEMENT', 'x': 1000, 'y': 560}],
  ]),
  # --- Chapter 0: THE REAL ENGINE
  dict(bg='omaha_street', cam=(1.15, 1.0, -0.3, 0.05), chapter=(0, 'THE REAL ENGINE'), steps=[
-   [{'k': 'kin', 't': 'STRIP AWAY THE LEGEND'}, {'k': 'card', 'kick': 'A MACHINE THAT', 'big': 'COLLECTED MONEY FIRST', 'x': 1000, 'y': 560}],
+   [{'k': 'kin', 't': 'STRIP AWAY THE LEGEND'}, {'k': 'card', 'kick': 'A MACHINE THAT', 'big': 'COLLECTED MONEY FIRST', 'x': 1000, 'y': 300}],
+   [{'k': 'blocks', 'items': ['COLLECT FIRST', 'BUY STEADY BUSINESSES', 'HOLD THROUGH STORMS']}],
  ]),
  dict(bg='paper', steps=[
-   [{'k': 'kin', 't': "YOU CAN'T COPY THE INSURER"}, {'k': 'blocks', 'items': ['COST OF MONEY', 'NEVER FORCED TO SELL']}],
+   [{'k': 'kin', 't': "YOU CAN'T COPY THE INSURER"}],
+   [{'k': 'blocks', 'items': ['COST OF MONEY', 'NEVER FORCED TO SELL']}],
  ]),
  dict(bg='coins_klein4', cam=(1.0, 1.15, -0.3, 0.2), steps=[
    [{'k': 'card', 'kick': 'FLOAT, 2025', 'big': '$176 BILLION', 'x': 1000, 'y': 560}, {'k': 'face', 'f': 'thinking'}],
@@ -295,7 +300,8 @@ SPEC = [
    [{'k': 'name', 'n': 'Greg Abel', 'r': 'CEO since 1 January 2026'}, {'k': 'stamp', 't': 'Q3 UNDERWRITING PROFIT FELL', 'c': 'red', 'x': 1000, 'y': 380, 'r': -3}],
  ]),
  dict(bg='highway', cam=(1.1, 1.25, 0.2, 0), steps=[
-   [{'k': 'quote', 'q': "GEICO's price rises restored margins, at the cost of losing customers; rivals' price cuts could keep the pressure on through 2026.", 's': 'Paraphrase, Greg Abel, 2025 shareholder letter'}],
+   [{'k': 'quote', 'q': "Price rises restored GEICO's margins... at the cost of losing customers.", 's': 'Paraphrase, Greg Abel, 2025 shareholder letter'}],
+   [{'k': 'stamp', 't': 'RIVALS CUTTING PRICES', 'c': 'red', 'x': 1100, 'y': 860, 'r': -3}],
  ]),
  dict(bg='calendar_wall', cam=(1.15, 1.3, -0.2, -0.1), steps=[
    [{'k': 'card', 'kick': 'NEXT ANNUAL REPORT', 'big': 'LATE FEB 2027', 'x': 1000, 'y': 560}, {'k': 'stamp', 't': "ABEL'S FIRST FULL YEAR", 'c': 'red', 'x': 150, 'y': 200, 'r': -3}],
