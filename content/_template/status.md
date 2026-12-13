@@ -43,7 +43,6 @@ Tick a box only when the check has actually been run; write the date and what wa
 ## 5. Render
 - [ ] Rendered (pipeline/render/engine/render_video.py --chunks; a new version re-films only changed paragraphs)
 - [ ] Final-file check (WORK/final_check.md): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered here
-- [ ] Gemini watch-and-listen review (pipeline/qa/gemini_review.py) run on the phone copy; each item checked at its time
 - [ ] QA report (pipeline/qa/qa_report.py) saved in audits/ with no open CRITICAL or HIGH; sent to Albert with the video
 - [ ] Watched by Claude at key points; sound in sync
 - [ ] Watched in full by Albert

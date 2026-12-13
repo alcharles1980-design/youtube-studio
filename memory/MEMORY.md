@@ -63,6 +63,9 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · freezedetect misses held pictures with camera drift; measure 1 s change on a tiny grey copy _(final-qa, unknown)_
 - 2026-12-13 · chunk cuts at exactly a/fps start a frame late; seek half a frame early and psnr-check against a fresh render _(final-qa, unknown)_
 - 2026-12-13 · Gemini Flash models all 503 or quota-limited today; gemini_review untested _(final-qa, unknown)_
+- 2026-12-13 · chunk keys must compare times in frames; 1 ms jitter made 49 of 70 paragraphs look changed _(v6, unknown)_
+- 2026-12-13 · final_check chapter times must come from the render, not metadata.json _(v6, unknown)_
+- 2026-12-13 · Gemini 3.6 Flash review on v5: 0 of 4 notes, 3 false slips; not a gate _(v6, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

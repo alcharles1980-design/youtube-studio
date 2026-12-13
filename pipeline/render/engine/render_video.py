@@ -56,5 +56,8 @@ run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf'
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264',
     '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', work / 'phone-720p.mp4')
 qa = HERE.parent.parent / 'qa' / 'final_check.py'
-subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--meta', video / 'metadata.json'])
+sys.path.insert(0, str(HERE)); import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)
+hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', work / 'hook_v.mp4'], capture_output=True, text=True).stdout)
+json.dump([round(hook_s, 2)] + [round(hook_s + q['t0'], 2) for q in chunks.page_data(work / 'page.html')[1] if q.get('chapter')], open(work / 'chapters.json', 'w'))
+subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json'])
 print('done:', work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')

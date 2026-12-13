@@ -21,5 +21,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Cold-start doc test | 1× (last 2026-12-13) | ? | from retro | candidate |
 | v5 rebuild | 1× (last 2026-12-13) | ? | from retro | candidate |
 | After a render | 1× (last 2026-12-13) | ? | from retro | candidate |
+| New version | 1× (last 2026-12-13) | ? | from retro | candidate |
 
 ## Done

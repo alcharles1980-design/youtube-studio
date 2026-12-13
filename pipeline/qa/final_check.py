@@ -12,6 +12,7 @@ in the file itself, not in the script:
   - FORMAT: duration, size, frame rate, audio/video length mismatch, audio sample rate
 usage: python pipeline/qa/final_check.py VIDEO.mp4 [OUT_PREFIX] [--expect-fps 30] [--expect-size 1920x1080] [--meta metadata.json]
   --meta  the video's metadata.json: its chapter times raise a hold that runs into a chapter start to HIGH
+  --chapters WORK/chapters.json (seconds; render_video.py writes it from the page): wins over --meta, which can be stale
 Writes OUT_PREFIX.json and OUT_PREFIX.md (default: next to the video). Exit 1 when anything CRITICAL or HIGH is found.
 Thresholds are calibrated on v5 (13 Dec 2026): it must flag 10:15-10:21 and little else."""
 import json, re, subprocess, sys, pathlib
@@ -145,6 +146,7 @@ if __name__ == '__main__':
     video = pathlib.Path(pos[0]); out = pathlib.Path(pos[1]) if len(pos) > 1 else video.with_suffix('')
     to_s = lambda m: sum(float(x) * 60 ** i for i, x in enumerate(reversed(m.split(':'))))
     chapters = [to_s(c['time']) for c in json.load(open(opt('--meta', '')))['chapters']][1:] if '--meta' in args else []
+    if '--chapters' in args: chapters = json.load(open(opt('--chapters', '')))   # seconds, from the render itself (preferred)
     res = run(str(video), float(opt('--expect-fps', 30)), opt('--expect-size', '1920x1080'), chapters)
     out.with_suffix('.json').write_text(json.dumps(res, indent=1)); out.with_suffix('.md').write_text(markdown(res))
     print(markdown(res)); sys.exit(1 if res['counts']['CRITICAL'] + res['counts']['HIGH'] else 0)

@@ -13,7 +13,7 @@ Writes OUT_PREFIX.json (items with absolute times) and OUT_PREFIX.md; raw answer
 import json, re, subprocess, sys, time, pathlib
 
 WATCH = pathlib.Path('/home/claude/tools/claude-video/skills/watch/scripts/watch.py')
-MODELS = ['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.8-flash']   # 'high demand' (503) or a used-up daily quota (429, ~20 a day per model): try the next
+MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.8-flash']   # 'high demand' (503) or a used-up daily quota (429, ~20 a day per model): try the next
 KINDS = {
     'SLIP': 'a word or phrase that sounds wrong or odd to the ear (e.g. "over the year" heard where "years" was meant; "insurance hold")',
     'LIST': 'a list whose last item does not join the others in grammar or rhythm (e.g. "... disputes the bill, a lawyer gets involved, or ...")',

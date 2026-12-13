@@ -1,6 +1,6 @@
 # Upload package: The Real Engine Behind Warren Buffett's Fortune (pilot)
 
-File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:34)
+File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:44)
 Thumbnail: thumbnail/thumbnail.png (rebuild: thumbnail/make_thumbnail.py)
 Altered or synthetic content label (YouTube Studio): No. The video is a non-realistic cartoon and an AI-written/AI-narrated
 explainer; YouTube does not require the label for that (Help article 14328491). The description says so anyway.
@@ -18,12 +18,12 @@ From a $8.6 million insurance deal in Omaha in 1967 to the 2018 study "Buffett's
 Chapters
 0:00 $176 billion of other people's money
 0:58 What insurance float is
-4:21 How a dying textile mill got an engine
-9:20 What the money bought
-10:21 What the researchers found
-13:14 Why you can't just copy it
-14:57 The real engine
-15:30 What to watch next
+4:23 How a dying textile mill got an engine
+9:22 What the money bought
+10:24 What the researchers found
+13:25 Why you can't just copy it
+15:07 The real engine
+15:41 What to watch next
 
 Sources
 - Berkshire Hathaway 2025 Annual Report and results; Q3 2026 results (float ~$178.5B at 30 Sep 2026)
