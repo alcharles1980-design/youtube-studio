@@ -76,6 +76,9 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Link ideas the way people talk (when, and, so, but, which): "When researchers took his record apart, they found no magic",
   not "Researchers took his record apart. They found no magic." Read the hook aloud as one passage before voicing: every
   line should follow from the one before ("Warren Buffett, the man who built it, died..."). Don't start two lines running with "And".
+- Tell it as a story, not as bullet points: a run of short flat statements sounds robotic even when each is a real
+  sentence ("The coins arrive now. The storms arrive later."). Link cause and effect, vary the length, and say why each fact
+  matters (SCRIPT_FLAWS F12).
 - Headlines and fragments belong ON SCREEN (cards, stamps), not in the voice.
 - No filler or labels ("Put simply", "In other words", "Our view:"); no list read out after a colon; keep the same
   "you" or "the insurer" all the way through an example; no unusual word or phrase repeated within a few lines.
