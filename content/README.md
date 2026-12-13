@@ -1,5 +1,7 @@
 # Videos: one folder per video, named `yyyy-mm-dd-slug`
 
+**Every video meets `channel/QUALITY_STANDARD.md` (the minimum standard and the order of work). Its gates are the boxes in the video's `status.md`.**
+
 Start a new video by copying `_template/`. Each folder holds everything a person or any AI needs to understand, change and
 rebuild that video: `README.md` (file map + how to change things), `status.md` (checklist and current state), `brief.md`,
 `script.md`, `voice/`, `visuals/`, `thumbnail/`, `metadata.json`, `UPLOAD.md`, `audits/`, `drafts/`.

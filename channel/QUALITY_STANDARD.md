@@ -1,0 +1,83 @@
+# Capital Unwrapped: the minimum quality standard (read this before ANY content work)
+
+**Albert, 13 Dec 2026:** everything learned on the pilot is now the **minimum standard for every video and every other
+piece of content** (Shorts, thumbnails, titles, descriptions, posts, captions). It is not optional, not a guide and not
+just for one video. Any person, chat or AI working in this repo follows it. If a step cannot be done, stop and tell Albert.
+Do not skip it quietly.
+
+The detail lives in four files; this page is the map and the order:
+- `channel/RULES.md`: rules R1-R13 (what good looks like).
+- `channel/SCRIPT_FLAWS.md`: every mistake found so far, with real wrong/right examples (what to check for).
+- `channel/CHECKLIST.md`: the channel checklist. Each video's `status.md` (copied from `content/_template/`) is the
+  per-video checklist, with a date and finding against every box.
+- `pipeline/voice/README.md`: the exact voice commands.
+
+## 1. The non-negotiables (one line each)
+1. **Natural speech (R10).** It sounds like one person telling a story: no headline fragments, no bullet-point
+   narration, no announcer cues, no filler. Lines link with *when / and / so / but / which*.
+2. **Facts (R3, R5, R9).** Every number and claim comes from a primary source. It is dated and the same everywhere
+   (voice, cards, charts, description). Nothing contradicts anything else, and nothing is overclaimed.
+3. **Meaning.** Every sentence says what it means: the right *it / he*, the right object, no claim that the evidence
+   doesn't support, no stale relative dates (SCRIPT_FLAWS B and C).
+4. **Cold reviews (R11, R12).** A fresh agent that has never seen the work reviews the script and, separately, the
+   pictures, against SCRIPT_FLAWS. Every REAL finding is fixed. Every new kind of flaw is added to SCRIPT_FLAWS in the
+   same session.
+5. **Pictures match the words (R12).** Every caption, card, chart label and source line matches its sentence. Every
+   named person is drawn and labelled correctly, in the right era and at the right age. There is no fake lettering,
+   no frame border, no overlap and no half-empty frame. A background is used at most twice.
+6. **Pace (R1).** At least 15 visual changes a minute (25+ in the first 45 s). Nothing still for more than 8 s. Long
+   sentences get a second reveal partway through.
+7. **Punchy but flowing (R13).** A lively voice: four takes a line, picked together as one performance; gaps that
+   follow the meaning; at most a 4% speed-up. Key words land with a punch. Effects are sparse and stay under the
+   voice. No music until Albert picks a licensed track.
+8. **Numbers spoken right.** Years are said like a narrator ("twenty twenty-five"). Names come from the pronunciation
+   list. The listen-back check shows no wrong number.
+9. **No advice (POLICY).** We explain; we never tell anyone what to buy or sell. Every video ends with the
+   education-only line. The description says the voice is synthetic.
+10. **Albert sees it before it's final.** A 45-second test of the opening before every full render, then the full
+    watch-through. His notes become rules and flaws in this repo, the same day.
+
+## 2. The order of work (gates: never skip one, never reorder)
+| # | Stage | Done when | How |
+|---|---|---|---|
+| 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4) | `research/`, NexLev, web |
+| 2 | Script | R2 hook; R10 natural speech; channel's own view present; no advice | `script.md` |
+| 3 | Own script pass | `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS and FILLER empty; read aloud as one passage; every SCRIPT_FLAWS A/B/C entry checked | |
+| 4 | **Script cold review** | fresh agent with `pipeline/qa/cold_review_prompt.md`; every REAL finding fixed; review saved in `audits/` | Agent tool, reviewer type |
+| 5 | Lines | `python pipeline/voice/prep_lines.py script.md voice/lines.json`; `say.py --check` read-back reviewed | |
+| 6 | Pictures | backgrounds (no lettering, full-bleed, right era, crop drawn borders); spec.py beats meet R1 | `pipeline/cf_image.py`, `visuals/` |
+| 7 | **Pictures cold review** | check stills of every scene (estimated timings are fine) reviewed against SCRIPT_FLAWS E; then a fresh agent with `pipeline/qa/visual_review_prompt.md`; REAL findings fixed and re-shot | SCRIPT_FLAWS "How to review the pictures" |
+| 8 | Voice | four takes a line at the R13 settings, `pick_takes.py`, `voice/hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body: no NUMBER? lines | `pipeline/voice/README.md` |
+| 9 | **Opening test** | first 45 s rendered with punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py`); Albert approves | |
+| 10 | Full render | `python pipeline/render/engine/render_video.py VIDEO WORK` (copy the new hook.wav/body.wav into WORK/voice first); frames spot-checked | |
+| 11 | Package | thumbnail readable at phone size; title, description (first 2 lines carry the search words), chapters recomputed from the voice timings, tags; synthetic-voice line | `metadata.json`, `UPLOAD.md` |
+| 12 | Store | big files on Hugging Face (`media.json` updated); repo merged; `status.md` boxes ticked with dates | |
+| 13 | Albert's watch-through | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
+
+After **any** script change, go back to step 3, then do steps 4 and 7 again. A changed sentence can break a caption,
+a chart or a fact elsewhere.
+
+## 3. Any other content (Shorts, thumbnails, titles, descriptions, posts)
+The same bar applies, sized to the piece:
+- Words: R10 natural speech, the same facts as the video, no advice, SCRIPT_FLAWS A-C checked.
+- Pictures: R12 (labels match, the right people, no fake lettering), brand look (skill `capital-unwrapped-brand`),
+  readable on a phone.
+- Voice (Shorts): R13 settings and the takes picker; listen-back with numbers checked.
+- A fresh-agent review before Albert sees it. His notes are written back into this repo.
+
+## 4. What went wrong on the pilot (so it never happens again)
+In short; the examples are in SCRIPT_FLAWS:
+- **Robotic opening** ("176 billion other people's money") → R10, F1.
+- **Stacked statements and bullet-point narration** ("The coins arrive now. The storms arrive later.") → F4, F12.
+- **Overcorrecting** into 40-word lines and filler → F13.
+- **A sentence that said the opposite of its meaning; the wrong "it" / "he"** → B.
+- **Contradictions** ("third year running" vs "tenth in a row"), **overclaims**, a **mechanism misattributed** to its source → C.
+- **Captions left on screen after the script changed**; **pie labels that disagreed with the voice**; **the wrong
+  man labelled as Buffett**; **computers in 1951 and 1976 scenes** → E.
+- **A monotone, slow opening**; then a fix that didn't flow (pasted takes, one fixed gap, rushed, a statement
+  ending going up); **a take that said "$76 billion"** → R13, V6-V10.
+
+## 5. Definition of done for any video
+Every box in its `status.md` is ticked with a date. Both cold reviews and the listen-back checks are saved in `audits/`.
+Albert has approved the opening test and the full cut. Big files are on Hugging Face and listed in `media.json`. The
+repo is merged. Any new flaw or rule is written back here, in RULES, SCRIPT_FLAWS and the checklists.

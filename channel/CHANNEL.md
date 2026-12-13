@@ -12,10 +12,10 @@
 | Structure | channel/STRUCTURE.md (the spine of every video and the beats per content type) |
 | Language | English first; other languages later (they earn well with less competition) |
 | Cadence | TBD (start: 3 Shorts + 1 long video a week, sized to the budget) |
-| Narrator | Kokoro am_fenrir, speed 0.9 (free; locked 12 Dec 2026) |
+| Narrator | Chatterbox "voice D" (shaped on our Kokoro Fenrir clip), R13 settings: four takes a line, picked as one performance (pipeline/voice/README.md); Kokoro Fenrir 0.9 = free fallback |
 | Writing voice | channel/voice.md (draft until three videos exist) |
 | Look | Locked 12 Dec 2026: The Analyst D1 (15 faces), newsprint/ink/press red, Anton caps, label logo, highlighter thumbnails. channel/STYLE.md; skill .claude/skills/capital-unwrapped-brand |
-| Rules | channel/POLICY.md (platform and safety, read every time); channel/RULES.md (video rules R1-R9 from the top videos) |
+| Rules | **channel/QUALITY_STANDARD.md (the minimum standard and the order of work: read first)**; channel/POLICY.md (platform and safety, read every time); channel/RULES.md (R1-R13); channel/SCRIPT_FLAWS.md (known flaws) |
 
 ## What makes this channel hard to copy (the "original value" YouTube rewards)
 - Original data and analysis rather than reworded facts (for finance: results from Albert's quant research lab).

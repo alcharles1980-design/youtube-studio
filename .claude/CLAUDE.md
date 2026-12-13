@@ -36,6 +36,7 @@ Skip the stages a small task does not need. Never skip verifier on code.
 Each chat or branch has its own session file, `sessions/active/<branch>.md`. Check the other active sessions before editing shared files.
 
 ## Hard rules
+- **Content quality:** `channel/QUALITY_STANDARD.md` is the minimum standard for every video and every piece of content (Albert, 13 Dec 2026). Follow its gates in order: script cold review, picture cold review, R13 voice with four takes picked together, opening test for Albert, then the full render. Write every new flaw into `channel/SCRIPT_FLAWS.md` the same session.
 - **This repo (youtube-studio): Claude merges its own pull requests into main itself, without asking** (Albert, 11 Dec 2026). Work still goes on a branch first; never push straight to main.
 - Research only: **no live orders, ever.** Alpaca use is paper or data only. Claude never changes the cycles bot's settings; Albert applies them himself.
 - A compute run that costs up to $1 may go ahead. Anything above $1: state the cost and wait for approval.
