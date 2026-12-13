@@ -20,6 +20,8 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | F9 | Section jump with no bridge | "...died on December 1st." straight after "It started in 1967..." | "Warren Buffett, the man who built it, died..." | Read the hook and every chapter start aloud as one passage |
 | F10 | A sentence too long to follow by ear | A 45-word "Strip away the legend..." line with a colon | Split at the colon into two real sentences | [auto] long(>=25) count; read aloud |
 | F11 | Voice switches person in one example | "Borrow 100 dollars... and the insurer might end the year..." | "...and you might end the year..." | Read aloud |
+| F13 | Overcorrection: after joining choppy lines, sentences of 30+ words chained with "and", and filler ("really", "actually", "exactly", "effectively", "simply", "fairly", "of course") creeping in | "...settle, and reinsurers, the companies that insure other insurers, can end up holding..." (40 words) | Split at the second "and"; cut the filler word | ai_tells.py long(>=25) count; read aloud |
+| F12 | Bullet-point narration: a run of short, flat statements, each its own sentence, with no storyteller linking them (Albert: "just doesn't even seem natural") | "Every January, a hundred families each pay it one coin to cover their roofs for the year. The coins arrive now. The storms arrive later. Over the year a few roofs get damaged..." | "Every January, a hundred families each drop one coin into its box, and in return the stall promises to fix their roofs if a storm damages them that year. The coins all come in at the start of the year, but the storms don't, and that gap in timing is where this whole story begins." Tell it as a story: link cause and effect (because, so, but, which means), vary sentence length, and say why each fact matters. | Read each paragraph aloud: three or more short sentences in a row is a warning sign; script mean sentence length under ~14 words is too choppy (ai_tells.py first line) |
 
 ## B. Meaning slips: the sentence says something it doesn't mean
 
@@ -34,6 +36,8 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | M7 | Turns one way, then straight back | "One finding points the other way. So his skill was real." | "One finding cuts the other way... That suggests his stock picking added something real." |
 | M8 | Wrong metaphor | "The railway has been paying it back" (not a loan) | "The railway has paid off ever since" |
 | M9 | Same figure used for two different things nearby | "35 percent" of liabilities, then "35 percent" in public shares | "about two thirds... about a third" |
+| M6b | A "which" clause in a list of figures attaches to the wrong one | "73 billion by 2012, which Buffett said was the tenth year in a row of profitable underwriting" | "73 billion by 2012, the year Buffett said his insurers made an underwriting profit for the tenth year in a row" |
+| M11 | Time order unclear: sounds as if B happened after A | "...died on December 1st. When researchers took his record apart..." (the paper is from 2018) | "Years before that, a team of researchers took his record apart, and they found no magic." |
 | M10 | Same point made twice in a row | "never had to be paid back all at once" then "never had to hand it back in a hurry" | Keep one |
 
 ## C. Facts and numbers (rules R3, R5, R9)
@@ -67,6 +71,7 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | P4 | Style reference copied | Same picture with small changes | One reference plus "new composition" |
 | P5 | Cards hidden under the headline strip or name card | 10 overlaps fixed | `render_video.py --stills` |
 | P6 | On-screen text out of step with the voice | After a script change, a card still says "COPY IT?" | Grep spec.py and hook_page.py for the changed words |
+| P6b | On-screen card or the script's visual note repeats a fact the script has since corrected (or contradicts a later spoken fact) | 'UNDERWRITING PROFIT: 3RD YEAR RUNNING' left on screen after the line was fixed | Grep the spec for every fact changed in the script |
 | P7 | An overlay step lost when sentences are merged | Steps outnumber sentences in a paragraph | The step check in the cold-review steps below |
 
 ## How to review a script (before every voicing)

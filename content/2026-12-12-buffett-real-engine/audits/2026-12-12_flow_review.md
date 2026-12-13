@@ -14,3 +14,19 @@
    - "through 2026" became "into next year".
    - Not changed: the Lasse Heje pronunciation is already respelled in say.py.
 3. ai_tells.py: no R10 fragments. Spec overlay steps checked against the new sentence counts: nothing lost.
+
+## Second pass, 12 Dec 2026 (Albert: "the coins arrive now, the storms arrive later... doesn't even seem natural")
+1. The whole script was rewritten from bullet-point narration (short, flat statements in a row) into a story: cause and
+   effect linked, length varied, each fact tied to why it matters. New flaw F12.
+2. Second cold review (fresh agent): the rewrite worked; the remaining issues were fixed:
+   - the hook's time order ("Years before that, a team of researchers took his record apart, and they found no magic");
+   - "which" attached to the wrong figure (2012 / tenth year);
+   - a stale "3 YEARS RUNNING" tag;
+   - 46 million vs 46 billion a minute apart;
+   - "into next year";
+   - a list after a colon;
+   - five sentences of 35-40 words split;
+   - 11 filler words cut;
+   - the four numbered reasons linked ("Then there's the borrowing itself", "Above all, it took time").
+   New flaws F13 (overcorrection: long chained lines and filler), M6b and M11; ai_tells.py now flags the filler words.
+3. Now 164 sentences, mean 16 words; R10 / filler checks empty; overlay steps regrouped to the new sentences (nothing lost).

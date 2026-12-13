@@ -50,7 +50,7 @@ for s_ in sents:
 # F-list checks (channel/SCRIPT_FLAWS.md, 12 Dec 2026): filler, colon labels, repeated openers, nearby repeats
 print("\nFILLER / LABELS (F2, F3)")
 for p in [r"\bput simply\b", r"\bin other words\b", r"\bsimply put\b", r"\bat the end of the day\b", r"\bhere'?s the thing\b",
-          r"\bhere'?s where it gets\b", r"\blet'?s (break|unpack)\b", r"^(our view|the answer|the result|the catch|the twist|bottom line):"]:
+          r"\bhere'?s where it gets\b", r"\blet'?s (break|unpack)\b", r"\b(really|actually|exactly|effectively|simply|fairly|of course)\b", r"^(our view|the answer|the result|the catch|the twist|bottom line):"]:
     for s_ in sents:
         if re.search(p, s_, re.I): print(f"  [{p}] {s_[:160]}")
 print("\nSAME OPENER TWICE RUNNING (F4)")

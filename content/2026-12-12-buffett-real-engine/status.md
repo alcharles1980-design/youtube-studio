@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** script flow pass plus independent cold review done (audits/2026-12-12_flow_review.md; 181 sentences). Waiting on Albert's remaining notes, then one re-voice and re-render. voice/sentences.json and hook_durs.json are from v3 and will be replaced.
+**Now:** script flow pass plus independent cold review done (audits/2026-12-12_flow_review.md; second pass done, 164 sentences). Waiting on Albert's remaining notes, then one re-voice and re-render. voice/sentences.json and hook_durs.json are from v3 and will be replaced.
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research
