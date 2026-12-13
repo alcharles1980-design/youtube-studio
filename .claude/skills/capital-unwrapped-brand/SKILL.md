@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.7.0
+version: 1.7.1
 last_verified: 2026-12-12
 ---
 
@@ -98,7 +98,7 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 
 ## 3. Where everything lives
 
-- Video rules R1-R11 (pace every 2-4 s, hook by 0:10/0:30, dated sourced numbers, mechanism, both sides, people
+- Video rules R1-R13 (pace every 2-4 s, hook by 0:10/0:30, dated sourced numbers, mechanism, both sides, people
   named and drawn, nothing copied, R10 natural speech, R11 script cold review, R12 picture check and cold review, R13 punchy but flowing): `channel/RULES.md`. Read it before any
   script, beat list or edit. Known flaws to check for: `channel/SCRIPT_FLAWS.md`.
 - Repo docs: `channel/CHANNEL.md` (bible), `channel/STYLE.md` (look and voice), `channel/STRUCTURE.md` and

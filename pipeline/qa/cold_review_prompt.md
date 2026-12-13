@@ -7,7 +7,7 @@ You are reviewing a YouTube narration script cold, as a first-time listener woul
 
 The file is `content/<video>/script.md` in the repo youtube-studio. Only the spoken text matters: anything in [square
 brackets] is visual direction and is never read out. Ignore the Sources and notes. The spoken sentences, in order, are
-also in `content/<video>/voice/lines.json` (field "text"). A synthetic voice reads every word exactly as written.
+also in `content/<video>/voice/lines.json` (field "text") if it exists yet (it is built after this review; if it is missing, read script.md only). A synthetic voice reads every word exactly as written.
 
 Read `channel/RULES.md` (especially R10) and `channel/SCRIPT_FLAWS.md`. The flaws list is a list of known mistakes with
 real examples. Check the script against every entry in sections A, B and C, and also look for new kinds of flaw.

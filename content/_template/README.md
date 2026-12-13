@@ -1,4 +1,6 @@
 **Minimum standard: `channel/QUALITY_STANDARD.md`. Work through `status.md` top to bottom: every box is a gate.**
+Starting files for the pictures are not in this template: copy `visuals/spec.py`, `visuals/hook_page.py` and
+`thumbnail/make_thumbnail.py` from the pilot (`content/2026-12-12-buffett-real-engine/`) and rewrite them for the new video.
 
 # Video: <title>
 
@@ -6,7 +8,7 @@
 
 Everything needed to change and rebuild this video is in this folder or in `pipeline/`. Big media files are on Hugging Face
 (private dataset `Greattests/youtube-studio-media`, folder `videos/<this folder>/`, listed in `media.json`).
-Rules that apply to every video: `channel/RULES.md` (R1-R9), `channel/STYLE.md`, the brand skill
+Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `channel/RULES.md` (R1-R13), `channel/STYLE.md`, the brand skill
 `.claude/skills/capital-unwrapped-brand/`.
 
 ## Files

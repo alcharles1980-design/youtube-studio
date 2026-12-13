@@ -1,3 +1,5 @@
+> Historical (v1 hook, 12 Dec 2026). The current voice and opening process: channel/QUALITY_STANDARD.md and pipeline/voice/README.md.
+
 # Buffett pilot: first 48 seconds (render test, 12 Dec 2026)
 
 How it was made (all free, in the workspace):

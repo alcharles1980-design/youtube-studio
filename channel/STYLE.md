@@ -31,8 +31,8 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 - Never copy or resemble an existing character (Nick Invests' mascot risk); no real photos of famous people.
 
 ## Voice
-- Narrator: **Kokoro v1.0, voice am_fenrir** (Albert, 12 Dec 2026), free and open source, made in the workspace
-  (research/voice-test/tts.py). Speed **0.9** (Albert, 12 Dec 2026).
+- Narrator: **Chatterbox "voice D"** shaped on our Kokoro am_fenrir clip (Albert, 12 Dec 2026), at the R13 settings
+  (13 Dec 2026): four takes a line picked as one performance (pipeline/voice/README.md). Kokoro am_fenrir 0.9 = free fallback only.
 
 ## Pilot look (Dec 2026 pilots; superseded for the channel once C is final)
 

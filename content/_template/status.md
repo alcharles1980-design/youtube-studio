@@ -9,8 +9,8 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Every number sourced and dated (script.md Sources); VERIFY items resolved
 
 ## 2. Script (script.md)
-- [ ] Hook: biggest number first by 0:10, twist and question by ~0:35 (rule R2)
-- [ ] Fairness on contested claims: the paper's counterpoint and authors' AQR disclosure included (rule R5)
+- [ ] Hook: biggest number first by 0:10, twist and question by 0:30 (rule R2)
+- [ ] Fairness on contested claims: the source's own counterpoint and any author conflict of interest disclosed (rule R5)
 - [ ] `python pipeline/qa/ai_tells.py script.md`: AI phrases removed, rhythm varied
 - [ ] Channel's own perspective present ("our arithmetic", "our view") - YouTube inauthentic-content policy
 - [ ] R10 natural speech: ai_tells.py "R10 FRAGMENTS" list empty; numbers read naturally in voice/lines.json
@@ -45,12 +45,12 @@ Tick a box only when the check has actually been run; write the date and what wa
 
 ## 6. Package
 - [ ] Thumbnail (thumbnail/make_thumbnail.py), readable at phone size
-- [ ] Title, description (first two lines carry the search words), 8 chapters, 12 tags: metadata.json, UPLOAD.md
+- [ ] Title, description (first two lines carry the search words), chapters (long videos only, recomputed from the voice timings), up to 15 tags: metadata.json, UPLOAD.md
 - [ ] Description says the narration is a synthetic voice
 
 ## 7. Publish and learn
 - [ ] Albert approved
-- [ ] Uploaded (Education; not for kids; altered/synthetic: No) - video id:
+- [ ] Uploaded (Education; not for kids; altered/synthetic: No, because the label is for realistic depictions of real people or events, and our drawn style and invented narrator voice aren't that; the description still says the voice is synthetic) - video id:
 - [ ] 7-day review (/yt-retention) - [ ] 28-day review
 
 ## Where the big files are
