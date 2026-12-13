@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** v4 delivered; opening re-done to R13 (approved). First scorecard review: 76/100 (audits/2026-12-13_scorecard-round1.md); the $10,000 fact re-checked and correct. **Next (v5):** fix the round-1 findings, re-score to 85+, then re-voice to R13, pictures check and review, opening test, render.
+**Now:** script draft 6 (13 Dec 2026): three scorecard rounds (76, 79, 80; audits/2026-12-13_scorecard-round1-3), every REAL finding fixed except the hook length, which needs Albert's call (it changes the approved opening). Facts re-checked against the documents; fact_diff saved per draft. **Next (v5):** Albert's call on the hook; rebuild voice/lines.json; re-sync spec.py to the reordered chapter 2 (GEICO 1976-1980 now before Jain 1986) and the changed cards (P6); R13 voice; pictures check and review; opening test; render.
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research
