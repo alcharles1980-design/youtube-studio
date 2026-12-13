@@ -54,9 +54,11 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-12 · Gemini /watch: whole long videos time out here; send 5-minute parts (--start/--end). Free tier = 20 parts a day _(video-notes, claude-opus-5-5)_
 - 2026-12-12 · YouTube blocks yt-dlp from this workspace (429, then bot check) after ~30 searches; use Gemini for watching, not downloads _(video-notes, claude-opus-5-5)_
 - 2026-12-13 · A writer's own pass misses meaning slips; a fresh-context cold review found 12 REAL issues incl. a self-contradiction _(review-flaws, unknown)_
+- 2026-12-13 · Cold visual review caught the wrong man labelled as Buffett and pie labels contradicting the narration; AI backgrounds come with drawn borders _(qa-visuals, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-12 · NexLev free plan allows 50 MCP calls a week across all tools (plus 5 niche searches a day); budget calls, and for name/clash checks scrape youtube.com search directly (research ytsearch approach)
 - 2026-12-12 · A free @handle does not make a channel name unique: generic finance names had 9-18 channels with the exact display name; always search channel names, not just handles
 - 2026-12-13 · Albert: narration sounded robotic (stacked statements, headline fragments); wants natural flowing speech and a known-flaws list for reviewers _(review-flaws, unknown)_
+- 2026-12-13 · Albert: check slides and imagery match the updated script and have a reviewer look for flaws; then record the flaws, rules, checklist and skill _(qa-visuals, unknown)_

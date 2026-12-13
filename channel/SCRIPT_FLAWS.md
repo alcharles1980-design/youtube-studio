@@ -67,7 +67,7 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 |---|---|---|---|
 | P1 | Fake lettering in AI backgrounds | Gibberish signs | Look at every background; prompts forbid lettering |
 | P2 | Half-empty frame | Subject squeezed to one side | Look at every background |
-| P3 | Wrong-era objects | Modern monitors in the 1951 lobby (still open) | Look at period scenes |
+| P3 | Wrong-era objects or people | Modern ceiling tiles, exit sign and monitors in the 1951 lobby; computers in the 1976 GEICO office; flat screens in the 1986 reinsurance scene (open); Davidson drawn at ~70 when he was ~50 | Look at period scenes |
 | P4 | Style reference copied | Same picture with small changes | One reference plus "new composition" |
 | P5 | Cards hidden under the headline strip or name card | 10 overlaps fixed | `render_video.py --stills` |
 | P6 | On-screen text out of step with the voice | After a script change, a card still says "COPY IT?" | Grep spec.py and hook_page.py for the changed words |
@@ -76,7 +76,23 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | P9 | AI pictures with a drawn frame border, or the camera zoom cutting off a key person | The new 1951 pictures came with a border; the executive was cut off at zoom 1.2 | Crop the border off before saving; check the still at the end of the zoom |
 | P10 | A chart label or caption that states a different number or claim from the narration | Pie "HIS ~$10,000 OF SAVINGS: 55% GEICO" (says GEICO got $5,500); "65% / 35%" when the voice says "two thirds"; "CLAIMS + COSTS ÷ PREMIUMS" (wrong maths) | Read every chart label against the sentence it sits on; pies can now show words (`big`, `rest`) |
 | P11 | One overlay held over a long sentence (R1) | A 30-word quote card held for 15 s | One overlay per sentence; split long quotes |
+| P12 | Half-empty paper frame: a headline and a corner face over a large blank area | P18, P44, P63, P64, P72 in the pilot | Give every paper scene one central drawn object or chart |
+| P13 | Same background used again and again | The coin mountain four times; P23 and P50 nearly the same cards on the same picture | At most twice per video, and never with near-identical captions |
+| P14 | A chart that undercuts the point it illustrates | Float chart on a log scale makes 1998-2025 look flat while the voice says the pile kept growing; title "bar heights are not to scale" (open) | Linear scale unless the range forces log; the chart must show what the sentence says |
+| P15 | Text wrapping badly or touching | One word alone on a second line ("IT", "TOUCH", "WITH"); a chart butting against the headline strip; a face touching a card | Shorten or widen; look at the stills at phone size |
+| P16 | A source line that is weak or out of step | A 2026 news site as the only source for a 2010 deal; the source line changing while the previous card is still up | Primary source first (annual report, letter, paper); one combined line per scene |
 | P7 | An overlay step lost when sentences are merged | Steps outnumber sentences in a paragraph | The step check in the cold-review steps below |
+
+## How to review the pictures (after every script change, before every render)
+1. Rebuild voice/lines.json and print the map of every sentence to its overlays; fix any caption that no longer matches (P6, P6b, P10).
+2. Render check stills of every scene with estimated timings, without re-voicing: copy the video folder to
+   `content/zz-<name>/` (git-ignored via .git/info/exclude), write voice/sentences.json and hook_durs.json from
+   lines.json at about 2.6 words a second, then run `render_video.py content/zz-<name> WORK --stills`. Make contact
+   sheets: six stills per sheet, each labelled with its paragraph.
+3. Look at every sheet for section E. Then have a fresh-context reviewer agent check the sheets and the map with
+   `pipeline/qa/visual_review_prompt.md` (rule R12). Fix every REAL finding, re-shoot the changed scenes, and save
+   the review in `content/<video>/audits/`.
+4. Add every new kind of picture flaw to this section.
 
 ## How to review a script (before every voicing)
 1. `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS and FILLER must be empty; read each other flag aloud.

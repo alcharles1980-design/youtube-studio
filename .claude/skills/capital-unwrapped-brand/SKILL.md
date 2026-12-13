@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.4.0
+version: 1.5.0
 last_verified: 2026-12-12
 ---
 
@@ -53,6 +53,12 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   agent that has never seen the script review it, using `pipeline/qa/cold_review_prompt.md`. Fix every REAL finding,
   save the review in `content/<video>/audits/`, and add any new kind of flaw to SCRIPT_FLAWS.md straight away.
   After edits, rebuild voice/lines.json and check the on-screen words (spec.py, hook_page.py) still match.
+- **After every script change, before every render: check the pictures (rule R12).** Make sure every caption, card,
+  chart label and source line still matches its sentence. Render check stills of every scene with estimated timings
+  (steps in `channel/SCRIPT_FLAWS.md`, "How to review the pictures"). Look at them against section E, then have a
+  fresh-context reviewer agent review them with `pipeline/qa/visual_review_prompt.md`. Every person the narration
+  names is drawn and labelled beside the right figure, in the right era and at the right age. AI backgrounds often
+  come with a drawn border: crop it before saving.
 - **Before every render:** `python scripts/say.py --check script.md` (read-back list of every number, year,
   abbreviation and name) and, after voicing, the repo's `pipeline/qa/listen_check.py voice.wav sentences.json`
   (Whisper listen-back; flags sentences that don't come back as written).
@@ -60,7 +66,8 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 ## Gotchas
 - Scripts drift into headline fragments and stacked statements that sound robotic when voiced. A writer re-reading
   their own script misses meaning slips (the wrong "it", a claim that contradicts an earlier line); a cold reviewer
-  caught 12 of these in the pilot. Never skip R11.
+  caught 12 of these in the pilot. Never skip R11. The same holds for pictures (R12): a cold visual review of the pilot found the wrong man
+  labelled as Buffett, and pie charts stating different numbers from the voice.
 - `pip install kokoro` fails on Python 3.13 (spacy build): use kokoro-onnx (scripts/voice.py does).
 - Kokoro at speed 1.0 reads fast (~220 words a minute); the channel uses 0.9, which with sentence pauses comes to
   about 150 words a minute: a 2,400-word script is about 16 minutes.
@@ -73,7 +80,7 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 ## 3. Where everything lives
 
 - Video rules R1-R11 (pace every 2-4 s, hook by 0:10/0:30, dated sourced numbers, mechanism, both sides, people
-  named and drawn, nothing copied, R10 natural speech, R11 cold review): `channel/RULES.md`. Read it before any
+  named and drawn, nothing copied, R10 natural speech, R11 script cold review, R12 picture check and cold review): `channel/RULES.md`. Read it before any
   script, beat list or edit. Known flaws to check for: `channel/SCRIPT_FLAWS.md`.
 - Repo docs: `channel/CHANNEL.md` (bible), `channel/STYLE.md` (look and voice), `channel/STRUCTURE.md` and
   `channel/blueprints/` (video structure per category), `channel/CHECKLIST.md`, `channel/POLICY.md`,

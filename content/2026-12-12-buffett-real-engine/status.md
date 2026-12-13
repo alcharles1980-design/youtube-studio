@@ -32,6 +32,10 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] lobby_1951 still has two modern-looking monitors on the reception desk (~4:15) - fix on next render
 - [x] Check stills looked at before the full render (`render_video.py --stills`)
 - [x] Overlap check: no card or stamp hidden behind a headline or name card (10 fixed 12 Dec)
+- [x] Captions, cards, chart labels and sources match the current script (12 Dec, after flow pass 2)
+- [x] Named people drawn and labelled correctly: 1951 lobby and office redrawn (12 Dec)
+- [x] Visual cold review saved (audits/2026-12-12_flow_review.md): REAL findings fixed; open cosmetic items listed there
+- [ ] Float chart rebuilt as a linear, growing chart (P14, open)
 - [x] At least 15 picture changes a minute (17.8)
 
 ## 5. Render

@@ -28,7 +28,10 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Backgrounds made (Cloudflare FLUX.2 klein 4B with style references; prompts in visuals/background_prompts.py)
 - [ ] Background audit: no fake lettering, no empty halves, no wrong-era objects (15 redrawn 12 Dec)
 - [ ] Check stills looked at before the full render (`render_video.py --stills`)
-- [ ] Overlap check: no card or stamp hidden behind a headline or name card (10 fixed 12 Dec)
+- [ ] Overlap check: no card or stamp hidden behind a headline or name card
+- [ ] Captions, cards, chart labels and sources match the current script, sentence by sentence (rule R12)
+- [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8)
+- [ ] Visual cold review by a fresh agent (pipeline/qa/visual_review_prompt.md) saved in audits/; REAL findings fixed and re-shot
 - [ ] At least 15 picture changes a minute (rule R1)
 
 ## 5. Render

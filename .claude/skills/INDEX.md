@@ -22,7 +22,7 @@
 | yt-audit | whole-channel audit and first fixes | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
 | yt-edit | edit list from a raw transcript | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
 | yt-comment | triage and reply to comments in voice | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
-| capital-unwrapped-brand | anything that must look or sound like Capital Unwrapped (thumbnail, face, voice, kit); template for another brand | youtube-studio | 1.4.0 | 2026-12-12 |
+| capital-unwrapped-brand | anything that must look or sound like Capital Unwrapped (thumbnail, face, voice, kit); template for another brand | youtube-studio | 1.5.0 | 2026-12-12 |
 | agent-team-protocol | working without hooks (claude.ai chat, other LLMs) | all | 1.0 | 2026-12-09 |
 
 The yt-* skills come from jakeschincariol/youtube-agent-skill (MIT, `.claude/skills/YT_SKILLS_LICENSE`). Keep the licence; record local changes in each skill's LEARNINGS.md.
