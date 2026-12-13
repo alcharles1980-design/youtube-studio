@@ -23,7 +23,10 @@ def page_data(page):
     return beats, paras, total, hashlib.sha256(tmpl.encode()).hexdigest()
 
 def rel(x, t0):
-    if isinstance(x, dict): return {k: (round(v - t0, 3) if k in ('t0', 't1') and isinstance(v, (int, float)) else rel(v, t0)) for k, v in x.items()}
+    # times relative to the paragraph start, in whole frames: a re-assembled narration shifts them by a millisecond, which
+    # changes no frame worth re-filming (13 Dec 2026: unrounded, 49 of 70 v6 paragraphs looked changed, 1 ms each)
+    if isinstance(x, dict): return {k: (round((v - t0) * FPS) if k in ('t0', 't1') and isinstance(v, (int, float))
+                                        else round(v, 2) if k == 'dur' and isinstance(v, (int, float)) else rel(v, t0)) for k, v in x.items()}
     if isinstance(x, list): return [rel(v, t0) for v in x]
     return x
 
@@ -70,7 +73,7 @@ def render(video, work):
     todo = [c for c in plan if not (cache / f"{c['key']}.mp4").exists()]
     print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
     def film(c):
-        subprocess.run([sys.executable, HERE / 'shoot.py', work / 'page.html', cache / f"{c['key']}.mp4", '--range', c['a'], c['z']], check=True)
+        subprocess.run([sys.executable, HERE / 'shoot.py', work / 'page.html', cache / f"{c['key']}.mp4", '--range', str(c['a']), str(c['z'])], check=True)
         return c['i']
     with cf.ThreadPoolExecutor(2) as ex:
         for i in ex.map(film, todo): print('filmed paragraph', i, flush=True)

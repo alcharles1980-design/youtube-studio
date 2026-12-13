@@ -19,7 +19,7 @@
 "p": 2,
 "s": 0,
 "sec": "Hook",
-"vis": "Pipes to railways, factories, power plants. FREE TO INVEST.",
+"vis": "Pipes to railways, factories, power plants. BERKSHIRE INVESTS IT.",
 "text": "Berkshire got to invest that money.",
 "say": "Berkshire got to invest that money."
 },
@@ -116,8 +116,8 @@
 "s": 0,
 "sec": "Chapter 1: Money that arrives before the bill",
 "vis": "Calendar pages flip; three houses flash red; a few coins leave the box.",
-"text": "Over the year a few roofs do get damaged, and the stall pays to fix them.",
-"say": "Over the year a few roofs do get damaged, and the stall pays to fix them."
+"text": "During the year, a few roofs do get damaged, and the stall pays to fix them.",
+"say": "During the year, a few roofs do get damaged, and the stall pays to fix them."
 },
 {
 "p": 12,
@@ -132,8 +132,8 @@
 "s": 2,
 "sec": "Chapter 1: Money that arrives before the bill",
 "vis": "Calendar pages flip; three houses flash red; a few coins leave the box.",
-"text": "A few take years, because someone disputes the bill, a lawyer gets involved, or the damage only shows up much later.",
-"say": "A few take years, because someone disputes the bill, a lawyer gets involved, or the damage only shows up much later."
+"text": "A few take years, because someone disputes the bill and lawyers get involved, or because the damage only shows up much later.",
+"say": "A few take years, because someone disputes the bill and lawyers get involved, or because the damage only shows up much later."
 },
 {
 "p": 13,
@@ -220,16 +220,16 @@
 "s": 2,
 "sec": "Chapter 1: Money that arrives before the bill",
 "vis": "A ruler marked 100: COMBINED RATIO; needle at 96 green, 104 red.",
-"text": "If it's over 100, they lost money, and the insurer has to hope its investments make up the difference.",
-"say": "If it's over a hundred they lost money, and the insurer has to hope its investments make up the difference."
+"text": "If it's over 100, the insurer lost money on its policies, and has to hope its investments make up the difference.",
+"say": "If it's over a hundred the insurer lost money on its policies, and has to hope its investments make up the difference."
 },
 {
 "p": 17,
 "s": 0,
 "sec": "Chapter 1: Money that arrives before the bill",
 "vis": "Timeline stretching 30 years: a claim from a factory that closed long ago.",
-"text": "Some kinds of insurance hold on to money for a very long time.",
-"say": "Some kinds of insurance hold on to money for a very long time."
+"text": "With some kinds of insurance, the insurer holds on to the money for a very long time.",
+"say": "With some kinds of insurance, the insurer holds on to the money for a very long time."
 },
 {
 "p": 17,
@@ -804,8 +804,8 @@
 "s": 0,
 "sec": "What the money bought",
 "vis": "A freight train crossing the plains; card: BNSF, 2010. Source: Berkshire 2010 annual report.",
-"text": "With that much money behind it, Berkshire could take on something as big as a railway.",
-"say": "With that much money behind it, Berkshire could take on something as big as a railway."
+"text": "With that much money behind it, Berkshire could take on something as big as a railway company.",
+"say": "With that much money behind it, Berkshire could take on something as big as a railway company."
 },
 {
 "p": 47,
@@ -876,12 +876,28 @@
 "s": 0,
 "sec": "Chapter 3: What the researchers found",
 "vis": "Card: Buffett's Alpha, Frazzini, Kabiller and Pedersen, Financial Analysts Journal, 2018.",
-"text": "Three researchers, Andrea Frazzini, David Kabiller and Lasse Heje Pedersen, published a paper in 2018 called Buffett's Alpha.",
-"say": "Three researchers, Andrea Frazzini, David Kabiller and Lahseh Hai-eh Pedersen, published a paper in twenty eighteen called Buffett's Alpha."
+"text": "For years, nobody had measured how much of his record came from that money, and how much from his own picks.",
+"say": "For years, nobody had measured how much of his record came from that money, and how much from his own picks."
 },
 {
 "p": 51,
 "s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Card: Buffett's Alpha, Frazzini, Kabiller and Pedersen, Financial Analysts Journal, 2018.",
+"text": "In 2018, three researchers did.",
+"say": "In twenty eighteen, three researchers did."
+},
+{
+"p": 51,
+"s": 2,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Card: Buffett's Alpha, Frazzini, Kabiller and Pedersen, Financial Analysts Journal, 2018.",
+"text": "Andrea Frazzini, David Kabiller and Lasse Heje Pedersen published a paper called Buffett's Alpha.",
+"say": "Andrea Frazzini, David Kabiller and Lahseh Hai-eh Pedersen published a paper called Buffett's Alpha."
+},
+{
+"p": 51,
+"s": 3,
 "sec": "Chapter 3: What the researchers found",
 "vis": "Card: Buffett's Alpha, Frazzini, Kabiller and Pedersen, Financial Analysts Journal, 2018.",
 "text": "They wanted to know where Berkshire's extra return came from.",

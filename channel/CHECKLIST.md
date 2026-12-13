@@ -47,7 +47,6 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 
 ## After the render (gates 10b-10d, 13 Dec 2026)
 - [ ] final_check.py on the master: no held picture running into a chapter start, no frozen picture over 6 s while the voice talks, no black, no dead air, audio and video the same length, loudness -17 to -12 LUFS
-- [ ] gemini_review.py on the phone copy; every item listened to or looked at before changing anything
 - [ ] qa_report.py: one report in audits/ with no open CRITICAL or HIGH; it goes to Albert with the video
 
 ## First 30 seconds (RULES R2)

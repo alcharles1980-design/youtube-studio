@@ -1,0 +1,1505 @@
+[
+{
+"p": 9,
+"s": 0,
+"sec": "Promise",
+"vis": "Three chapter cards slide in.",
+"text": "To answer that, we'll see how insurance money works, how Buffett piled it up one deal at a time, and what those researchers found in his record.",
+"t0": 0.0,
+"dur": 8.776
+},
+{
+"p": 9,
+"s": 1,
+"sec": "Promise",
+"vis": "Three chapter cards slide in.",
+"text": "And we'll put our sources on screen as we go.",
+"t0": 8.776,
+"dur": 4.521
+},
+{
+"p": 10,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Analyst behind a market stall, sign VILLAGE INSURANCE.",
+"text": "Imagine a village that runs its own little insurance stall.",
+"t0": 13.297,
+"dur": 3.582
+},
+{
+"p": 10,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Analyst behind a market stall, sign VILLAGE INSURANCE.",
+"text": "Every January, a hundred families each drop one coin into its box, and in return the stall promises to fix their roofs if a storm damages them that year.",
+"t0": 16.879,
+"dur": 9.224
+},
+{
+"p": 11,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "100 coins drop into a wooden box. PREMIUMS, PAID UP FRONT.",
+"text": "The coins all come in at the start of the year, but the storms don't, and that gap in timing is where this whole story begins.",
+"t0": 26.103,
+"dur": 7.998
+},
+{
+"p": 12,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Calendar pages flip; three houses flash red; a few coins leave the box.",
+"text": "During the year, a few roofs do get damaged, and the stall pays to fix them.",
+"t0": 34.101,
+"dur": 4.563
+},
+{
+"p": 12,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Calendar pages flip; three houses flash red; a few coins leave the box.",
+"text": "Some of those claims are settled quickly, but others drag on for months.",
+"t0": 38.664,
+"dur": 5.042
+},
+{
+"p": 12,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Calendar pages flip; three houses flash red; a few coins leave the box.",
+"text": "A few take years, because someone disputes the bill and lawyers get involved, or because the damage only shows up much later.",
+"t0": 43.707,
+"dur": 7.089
+},
+{
+"p": 13,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "The box never empties. Label on the coins inside: FLOAT.",
+"text": "That means at any moment there are coins sitting in the box that have been paid in but not yet paid out.",
+"t0": 50.796,
+"dur": 7.104
+},
+{
+"p": 13,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "The box never empties. Label on the coins inside: FLOAT.",
+"text": "Insurers call that money float.",
+"t0": 57.9,
+"dur": 2.613
+},
+{
+"p": 14,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Car insurance renewal letter, drawn; PAID FOR 6 MONTHS.",
+"text": "If you've ever paid for car insurance six months up front, you've added to someone's float yourself.",
+"t0": 60.512,
+"dur": 5.659
+},
+{
+"p": 14,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Car insurance renewal letter, drawn; PAID FOR 6 MONTHS.",
+"text": "The insurer holds your money for months before any claim is paid.",
+"t0": 66.171,
+"dur": 3.796
+},
+{
+"p": 14,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Car insurance renewal letter, drawn; PAID FOR 6 MONTHS.",
+"text": "Multiply that by millions of drivers, and you can see how the box gets very big.",
+"t0": 69.967,
+"dur": 5.474
+},
+{
+"p": 15,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Two-column scale: PREMIUMS IN vs CLAIMS + COSTS OUT.",
+"text": "Now, the trick is in the pricing.",
+"t0": 75.441,
+"dur": 2.757
+},
+{
+"p": 15,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Two-column scale: PREMIUMS IN vs CLAIMS + COSTS OUT.",
+"text": "If the stall sets its prices well, more coins come in than go out on claims and running costs.",
+"t0": 78.198,
+"dur": 5.616
+},
+{
+"p": 15,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Two-column scale: PREMIUMS IN vs CLAIMS + COSTS OUT.",
+"text": "That difference is what insurers call an underwriting profit.",
+"t0": 83.814,
+"dur": 4.827
+},
+{
+"p": 16,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "A ruler marked 100: COMBINED RATIO; needle at 96 green, 104 red.",
+"text": "Insurers keep score with a single number called the combined ratio, which is claims plus costs, divided by premiums.",
+"t0": 88.641,
+"dur": 7.634
+},
+{
+"p": 16,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "A ruler marked 100: COMBINED RATIO; needle at 96 green, 104 red.",
+"text": "If it comes in under 100, the policies made money.",
+"t0": 96.275,
+"dur": 3.269
+},
+{
+"p": 16,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "A ruler marked 100: COMBINED RATIO; needle at 96 green, 104 red.",
+"text": "If it's over 100, the insurer lost money on its policies, and has to hope its investments make up the difference.",
+"t0": 99.544,
+"dur": 7.048
+},
+{
+"p": 17,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Timeline stretching 30 years: a claim from a factory that closed long ago.",
+"text": "With some kinds of insurance, the insurer holds on to the money for a very long time.",
+"t0": 106.592,
+"dur": 5.335
+},
+{
+"p": 17,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Timeline stretching 30 years: a claim from a factory that closed long ago.",
+"text": "If a product turns out to have made people ill, the claims can take decades to surface and settle.",
+"t0": 111.927,
+"dur": 5.275
+},
+{
+"p": 17,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Timeline stretching 30 years: a claim from a factory that closed long ago.",
+"text": "Reinsurers, the companies that insure other insurers, can end up holding some of that float for decades.",
+"t0": 117.201,
+"dur": 6.816
+},
+{
+"p": 18,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Analyst 06 money eyes; a coin labelled +.",
+"text": "So when the policies make money, the insurer is being paid to look after other people's cash.",
+"t0": 124.017,
+"dur": 5.812
+},
+{
+"p": 18,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Analyst 06 money eyes; a coin labelled +.",
+"text": "It's like taking out a loan where the lender pays you the interest.",
+"t0": 129.829,
+"dur": 3.764
+},
+{
+"p": 19,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
+"text": "Let's put some numbers on that.",
+"t0": 133.592,
+"dur": 2.199
+},
+{
+"p": 19,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
+"text": "If you borrow 100 dollars from a bank at 5 percent, you'll owe 105 at the end of the year.",
+"t0": 135.791,
+"dur": 6.166
+},
+{
+"p": 19,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
+"text": "But if you hold 100 dollars of well-priced float, you might finish the year with a dollar of underwriting profit on top.",
+"t0": 141.957,
+"dur": 7.528
+},
+{
+"p": 19,
+"s": 3,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
+"text": "Either way you get 100 dollars to invest, but one costs you five dollars and the other pays you one.",
+"t0": 149.485,
+"dur": 6.494
+},
+{
+"p": 20,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Quote card. Source: Berkshire 2004 letter.",
+"text": "Buffett summed it up in his 2004 letter:",
+"t0": 155.979,
+"dur": 2.924
+},
+{
+"p": 20,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Quote card. Source: Berkshire 2004 letter.",
+"text": "\"Float is wonderful, if it doesn't come at a high price.\"",
+"t0": 158.903,
+"dur": 3.683
+},
+{
+"p": 21,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Red stamp: PRICED BADLY.",
+"text": "And that \"if\" matters.",
+"t0": 162.586,
+"dur": 1.878
+},
+{
+"p": 21,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Red stamp: PRICED BADLY.",
+"text": "If an insurer prices its policies too low, the claims eat up the coins, and the float turns into very expensive money.",
+"t0": 164.464,
+"dur": 7.324
+},
+{
+"p": 21,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Red stamp: PRICED BADLY.",
+"text": "At that point, the insurer is borrowing at a bad rate.",
+"t0": 171.788,
+"dur": 3.956
+},
+{
+"p": 22,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Bar strip: about half the years green. Source: Berkshire 2004 letter.",
+"text": "Even Berkshire didn't manage it every year.",
+"t0": 175.744,
+"dur": 3.459
+},
+{
+"p": 22,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Bar strip: about half the years green. Source: Berkshire 2004 letter.",
+"text": "By 2004, Buffett wrote, it had made an underwriting profit in about half of its 38 years in insurance.",
+"t0": 179.203,
+"dur": 7.036
+},
+{
+"p": 22,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Bar strip: about half the years green. Source: Berkshire 2004 letter.",
+"text": "In the other years, the float did cost something.",
+"t0": 186.239,
+"dur": 3.269
+},
+{
+"p": 23,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Split: a typical insurer pours its box into BONDS; Berkshire's box flows into STOCKS and WHOLE COMPANIES.",
+"text": "This is where Berkshire did something almost no other insurer did.",
+"t0": 189.508,
+"dur": 4.764
+},
+{
+"p": 23,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Split: a typical insurer pours its box into BONDS; Berkshire's box flows into STOCKS and WHOLE COMPANIES.",
+"text": "A typical insurer parks its float in safe bonds.",
+"t0": 194.272,
+"dur": 3.36
+},
+{
+"p": 23,
+"s": 2,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Split: a typical insurer pours its box into BONDS; Berkshire's box flows into STOCKS and WHOLE COMPANIES.",
+"text": "Buffett put his to work in shares and, later, in entire businesses, from railways and power companies to factories and shops.",
+"t0": 197.632,
+"dur": 9.29
+},
+{
+"p": 24,
+"s": 0,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Analyst 07 thinking.",
+"text": "To Buffett, that box was money that kept refilling itself and could be invested for decades.",
+"t0": 206.922,
+"dur": 6.786
+},
+{
+"p": 24,
+"s": 1,
+"sec": "Chapter 1: Money that arrives before the bill",
+"vis": "Analyst 07 thinking.",
+"text": "And the story of how he got his hands on it begins on a train.",
+"t0": 213.708,
+"dur": 4.474
+},
+{
+"p": 25,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Washington, 1951, a locked office door on a winter Saturday. Source: Berkshire 1995 letter.",
+"text": "One Saturday in January 1951, long before Berkshire, a 20-year-old student took the train from New York to Washington.",
+"t0": 218.182,
+"dur": 7.727
+},
+{
+"p": 25,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Washington, 1951, a locked office door on a winter Saturday. Source: Berkshire 1995 letter.",
+"text": "He wanted to understand how one particular insurance company worked.",
+"t0": 225.909,
+"dur": 4.388
+},
+{
+"p": 26,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "A janitor opens the door; name card: Lorimer Davidson.",
+"text": "When he got there, the building was closed.",
+"t0": 230.297,
+"dur": 2.804
+},
+{
+"p": 26,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "A janitor opens the door; name card: Lorimer Davidson.",
+"text": "He kept knocking until a janitor let him in.",
+"t0": 233.101,
+"dur": 2.917
+},
+{
+"p": 26,
+"s": 2,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "A janitor opens the door; name card: Lorimer Davidson.",
+"text": "Upstairs he found the one executive working that day, a man called Lorimer Davidson, who spent about four hours explaining the business to him.",
+"t0": 236.018,
+"dur": 8.37
+},
+{
+"p": 26,
+"s": 3,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "A janitor opens the door; name card: Lorimer Davidson.",
+"text": "The company was GEICO, and the student was Warren Buffett.",
+"t0": 244.388,
+"dur": 4.197
+},
+{
+"p": 27,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Notebook page: CHEAP TO RUN, SELLS DIRECT.",
+"text": "What Davidson described was a business that was easy to understand.",
+"t0": 248.585,
+"dur": 4.063
+},
+{
+"p": 27,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Notebook page: CHEAP TO RUN, SELLS DIRECT.",
+"text": "GEICO sold car insurance directly to drivers, with no agents to pay, so it could charge less and still make money.",
+"t0": 252.648,
+"dur": 7.532
+},
+{
+"p": 27,
+"s": 2,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Notebook page: CHEAP TO RUN, SELLS DIRECT.",
+"text": "And like every insurer, it collected premiums long before it paid out on claims.",
+"t0": 260.18,
+"dur": 5.813
+},
+{
+"p": 27,
+"s": 3,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Notebook page: CHEAP TO RUN, SELLS DIRECT.",
+"text": "Buffett never forgot it.",
+"t0": 265.993,
+"dur": 2.518
+},
+{
+"p": 28,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Pie: OVER HALF OF HIS SAVINGS. Source: Financial History no. 125, from Buffett's own figures.",
+"text": "He went home and put about 10,000 dollars, more than half of his savings, into GEICO shares.",
+"t0": 268.511,
+"dur": 6.346
+},
+{
+"p": 28,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Pie: OVER HALF OF HIS SAVINGS. Source: Financial History no. 125, from Buffett's own figures.",
+"text": "Then, a year later, he sold them for a quick profit.",
+"t0": 274.857,
+"dur": 4.12
+},
+{
+"p": 29,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Analyst 11 sad; a train leaving without him.",
+"text": "Much later, he called that sale a mistake: never sell a stake in a company you can see is wonderful.",
+"t0": 278.977,
+"dur": 6.556
+},
+{
+"p": 29,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Analyst 11 sad; a train leaving without him.",
+"text": "He would spend decades putting it right.",
+"t0": 285.533,
+"dur": 3.328
+},
+{
+"p": 30,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "1960s ink drawing of a New England textile mill; tag: Berkshire Hathaway, textiles.",
+"text": "By the 1960s, Berkshire Hathaway was a struggling textile company in New England, and Buffett's partnership had been buying its cheap shares.",
+"t0": 288.862,
+"dur": 8.508
+},
+{
+"p": 31,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Two price tags: $11.50 agreed, $11.375 offered; an eighth circled in red. Source: Berkshire 2014 letter.",
+"text": "In 1964, the company's boss, Seabury Stanton, asked Buffett what price he'd sell his shares for.",
+"t0": 297.37,
+"dur": 6.635
+},
+{
+"p": 31,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Two price tags: $11.50 agreed, $11.375 offered; an eighth circled in red. Source: Berkshire 2014 letter.",
+"text": "Buffett said 11 dollars and 50 cents, and Stanton agreed.",
+"t0": 304.005,
+"dur": 4.337
+},
+{
+"p": 31,
+"s": 2,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Two price tags: $11.50 agreed, $11.375 offered; an eighth circled in red. Source: Berkshire 2014 letter.",
+"text": "But when the written offer arrived, it was 11 dollars and three eighths, an eighth of a dollar less.",
+"t0": 308.342,
+"dur": 6.212
+},
+{
+"p": 32,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Analyst 15 angry.",
+"text": "Buffett was so irritated that instead of selling, he kept buying, took control of the company and replaced Stanton.",
+"t0": 314.554,
+"dur": 6.799
+},
+{
+"p": 32,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Analyst 15 angry.",
+"text": "Looking back in his 2014 letter, he called it a monumentally stupid decision.",
+"t0": 321.353,
+"dur": 5.92
+},
+{
+"p": 33,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "The mill as a leaking bucket, cash dripping out.",
+"text": "It was stupid because a dying mill is a terrible way to grow.",
+"t0": 327.274,
+"dur": 3.748
+},
+{
+"p": 33,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "The mill as a leaking bucket, cash dripping out.",
+"text": "Textiles needed constant new spending just to stand still, while foreign mills got cheaper every year.",
+"t0": 331.022,
+"dur": 7.153
+},
+{
+"p": 34,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Omaha map pin. Name card: Jack Ringwalt, founder of National Indemnity. Source: Berkshire 2004 letter.",
+"text": "So in 1967, he took the mill's cash and pointed it somewhere far more promising.",
+"t0": 338.175,
+"dur": 5.803
+},
+{
+"p": 34,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Omaha map pin. Name card: Jack Ringwalt, founder of National Indemnity. Source: Berkshire 2004 letter.",
+"text": "Berkshire paid 8.6 million dollars for National Indemnity, an Omaha insurer founded by Jack Ringwalt, along with a smaller sister company.",
+"t0": 343.978,
+"dur": 8.614
+},
+{
+"p": 35,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "A $20M coin stack, plugged into the mill like a battery.",
+"text": "That deal came with about 20 million dollars of float, and for the first time, Berkshire had money arriving before the bills.",
+"t0": 352.592,
+"dur": 8.418
+},
+{
+"p": 36,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Two paths diverge: BUFFETT PARTNERSHIP vs BERKSHIRE. Source: Berkshire 2014 letter.",
+"text": "Even so, Buffett later said this move had a flaw.",
+"t0": 361.01,
+"dur": 3.151
+},
+{
+"p": 36,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Two paths diverge: BUFFETT PARTNERSHIP vs BERKSHIRE. Source: Berkshire 2014 letter.",
+"text": "He bought the insurer through Berkshire, a terrible business in which his partnership held only 61 percent, when he could have bought it for the partnership outright.",
+"t0": 364.161,
+"dur": 9.253
+},
+{
+"p": 36,
+"s": 2,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Two paths diverge: BUFFETT PARTNERSHIP vs BERKSHIRE. Source: Berkshire 2014 letter.",
+"text": "He reckoned in his 2014 letter that this choice cost him and his partners about 100 billion dollars.",
+"t0": 373.415,
+"dur": 7.142
+},
+{
+"p": 37,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Timeline bar grows left to right; drawn name cards, no logos.",
+"text": "From there, he kept adding engines.",
+"t0": 380.557,
+"dur": 3.048
+},
+{
+"p": 38,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "GEICO share price chart crashing, 1975-76. Source: GEICO 1995 proxy statement.",
+"text": "In 1976, GEICO, the company he had visited as a student, came back into his life.",
+"t0": 383.605,
+"dur": 6.56
+},
+{
+"p": 38,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "GEICO share price chart crashing, 1975-76. Source: GEICO 1995 proxy statement.",
+"text": "After years of pricing its policies too low and growing too fast, it was close to collapse.",
+"t0": 390.165,
+"dur": 6.088
+},
+{
+"p": 38,
+"s": 2,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "GEICO share price chart crashing, 1975-76. Source: GEICO 1995 proxy statement.",
+"text": "A new boss, Jack Byrne, was brought in to rescue it, and in July that year Berkshire started buying the beaten-down shares.",
+"t0": 396.252,
+"dur": 7.557
+},
+{
+"p": 39,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Stake bar grows to one third by 1980. Source: Motley Fool, 2019.",
+"text": "By 1980, Berkshire owned roughly a third of the company.",
+"t0": 403.81,
+"dur": 4.503
+},
+{
+"p": 40,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Name card: Ajit Jain. Source: Berkshire 2008 and 2016 letters.",
+"text": "Then in 1986, Buffett hired Ajit Jain, a McKinsey consultant who, in Buffett's words, had \"not a day's experience in the insurance business\".",
+"t0": 408.313,
+"dur": 10.01
+},
+{
+"p": 40,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Name card: Ajit Jain. Source: Berkshire 2008 and 2016 letters.",
+"text": "Jain built a reinsurance business that takes on the kind of risks few others will touch, and he became one of the most important people at Berkshire.",
+"t0": 418.323,
+"dur": 9.24
+},
+{
+"p": 41,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Quote card. Source: Berkshire 2008 letter.",
+"text": "In his 2008 letter, Buffett wrote that Jain's division had only 31 people, yet for any huge and unusual risk, Ajit was almost certain to get the call.",
+"t0": 427.563,
+"dur": 10.823
+},
+{
+"p": 41,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Quote card. Source: Berkshire 2008 letter.",
+"text": "Risks like that come with big premiums, paid up front, which meant even more float.",
+"t0": 438.386,
+"dur": 5.655
+},
+{
+"p": 42,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Timeline: 1951 visit, 1976 rescue, 1996 full ownership.",
+"text": "Berkshire bought the rest of GEICO in 1996, 45 years after Buffett first knocked on its door.",
+"t0": 444.042,
+"dur": 6.343
+},
+{
+"p": 42,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Timeline: 1951 visit, 1976 rescue, 1996 full ownership.",
+"text": "From then on, every six-month car policy it sold added to the box.",
+"t0": 450.385,
+"dur": 5.248
+},
+{
+"p": 43,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Big jump on the bar: GENERAL RE 1998. Source: Business Insurance, May 1999.",
+"text": "Then in 1998 came General Re, a giant reinsurer.",
+"t0": 455.633,
+"dur": 4.239
+},
+{
+"p": 43,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Big jump on the bar: GENERAL RE 1998. Source: Business Insurance, May 1999.",
+"text": "By the end of that year Berkshire's float had reached about 22.8 billion dollars, with General Re bringing roughly two thirds of it.",
+"t0": 459.871,
+"dur": 8.492
+},
+{
+"p": 44,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Twist card: CLAIMS PAID, BOX STILL FULL. Analyst 08 confused, then 13 shocked.",
+"text": "And the pile did something a bank loan never does.",
+"t0": 468.364,
+"dur": 2.756
+},
+{
+"p": 44,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Twist card: CLAIMS PAID, BOX STILL FULL. Analyst 08 confused, then 13 shocked.",
+"text": "It didn't shrink when claims were paid, because by then a new policy had usually replaced the old one.",
+"t0": 471.12,
+"dur": 6.0
+},
+{
+"p": 44,
+"s": 2,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Twist card: CLAIMS PAID, BOX STILL FULL. Analyst 08 confused, then 13 shocked.",
+"text": "As Berkshire wrote more policies, the pile grew with it.",
+"t0": 477.12,
+"dur": 3.79
+},
+{
+"p": 45,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
+"text": "So it behaved like money that never had to be paid back all at once.",
+"t0": 480.91,
+"dur": 3.868
+},
+{
+"p": 45,
+"s": 1,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
+"text": "It went from about 20 million dollars in 1967 to 46 billion by 2004, and 73 billion by 2012.",
+"t0": 484.778,
+"dur": 9.244
+},
+{
+"p": 45,
+"s": 2,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
+"text": "That was the year Buffett said his insurers made an underwriting profit for the tenth year in a row.",
+"t0": 494.022,
+"dur": 5.34
+},
+{
+"p": 45,
+"s": 3,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
+"text": "By the end of 2025, it had reached about 176 billion.",
+"t0": 499.362,
+"dur": 4.959
+},
+{
+"p": 45,
+"s": 4,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
+"text": "By our arithmetic, that's growth of about 17 percent a year, for 58 years.",
+"t0": 504.321,
+"dur": 5.379
+},
+{
+"p": 46,
+"s": 0,
+"sec": "Chapter 2: How a dying mill got an engine",
+"vis": "Analyst at a desk with a long ruler labelled TIME.",
+"text": "And that gave Buffett the one thing most investors find hardest of all, which is the ability to wait.",
+"t0": 509.7,
+"dur": 7.619
+},
+{
+"p": 47,
+"s": 0,
+"sec": "What the money bought",
+"vis": "A freight train crossing the plains; card: BNSF, 2010. Source: Berkshire 2010 annual report.",
+"text": "With that much money behind it, Berkshire could take on something as big as a railway company.",
+"t0": 517.319,
+"dur": 5.658
+},
+{
+"p": 47,
+"s": 1,
+"sec": "What the money bought",
+"vis": "A freight train crossing the plains; card: BNSF, 2010. Source: Berkshire 2010 annual report.",
+"text": "In February 2010, Berkshire finished buying BNSF, one of America's largest railways, paying about 26 billion dollars for the shares it didn't already own.",
+"t0": 522.976,
+"dur": 10.108
+},
+{
+"p": 47,
+"s": 2,
+"sec": "What the money bought",
+"vis": "A freight train crossing the plains; card: BNSF, 2010. Source: Berkshire 2010 annual report.",
+"text": "Counting its earlier stake and the railway's debt, the deal was worth about 44 billion dollars, the largest in Berkshire's history at the time.",
+"t0": 533.084,
+"dur": 8.78
+},
+{
+"p": 48,
+"s": 0,
+"sec": "What the money bought",
+"vis": "Float bar: $66B end 2010; tag COST OF FLOAT: BELOW ZERO, AGAIN.",
+"text": "By the end of that year, Berkshire's float had reached about 66 billion dollars, and the insurers made an underwriting profit again.",
+"t0": 541.864,
+"dur": 8.37
+},
+{
+"p": 48,
+"s": 1,
+"sec": "What the money bought",
+"vis": "Float bar: $66B end 2010; tag COST OF FLOAT: BELOW ZERO, AGAIN.",
+"text": "So the money behind Berkshire cost less than nothing that year.",
+"t0": 550.234,
+"dur": 3.918
+},
+{
+"p": 49,
+"s": 0,
+"sec": "What the money bought",
+"vis": "Coins flow back from the train into the box. Source: FreightWaves, Dec 2026.",
+"text": "The railway has paid off ever since, and in 2025 alone BNSF paid Berkshire 4.4 billion dollars in dividends.",
+"t0": 554.152,
+"dur": 10.582
+},
+{
+"p": 50,
+"s": 0,
+"sec": "What the money bought",
+"vis": "Split screen: a typical insurer's box of bonds vs Berkshire's box wired to a railway, power plants and factories.",
+"text": "That's the difference float made.",
+"t0": 564.734,
+"dur": 2.207
+},
+{
+"p": 50,
+"s": 1,
+"sec": "What the money bought",
+"vis": "Split screen: a typical insurer's box of bonds vs Berkshire's box wired to a railway, power plants and factories.",
+"text": "Most insurers keep their float in bonds and earn bond rates.",
+"t0": 566.94,
+"dur": 4.261
+},
+{
+"p": 50,
+"s": 2,
+"sec": "What the money bought",
+"vis": "Split screen: a typical insurer's box of bonds vs Berkshire's box wired to a railway, power plants and factories.",
+"text": "Berkshire could buy whole businesses that throw off cash every year, and that cash bought still more.",
+"t0": 571.201,
+"dur": 7.723
+},
+{
+"p": 51,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Card: Buffett's Alpha, Frazzini, Kabiller and Pedersen, Financial Analysts Journal, 2018.",
+"text": "For years, nobody had measured how much of his record came from that money, and how much from his own picks.",
+"t0": 578.924,
+"dur": 6.9
+},
+{
+"p": 51,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Card: Buffett's Alpha, Frazzini, Kabiller and Pedersen, Financial Analysts Journal, 2018.",
+"text": "In 2018, three researchers did.",
+"t0": 585.824,
+"dur": 3.555
+},
+{
+"p": 51,
+"s": 2,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Card: Buffett's Alpha, Frazzini, Kabiller and Pedersen, Financial Analysts Journal, 2018.",
+"text": "Andrea Frazzini, David Kabiller and Lasse Heje Pedersen published a paper called Buffett's Alpha.",
+"t0": 589.379,
+"dur": 6.363
+},
+{
+"p": 51,
+"s": 3,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Card: Buffett's Alpha, Frazzini, Kabiller and Pedersen, Financial Analysts Journal, 2018.",
+"text": "They wanted to know where Berkshire's extra return came from.",
+"t0": 595.742,
+"dur": 4.167
+},
+{
+"p": 52,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Disclosure line on screen: the authors work at AQR, an investment firm.",
+"text": "All three were at AQR, an investment firm that sells strategies built on similar ideas, so they aren't neutral observers.",
+"t0": 599.909,
+"dur": 8.189
+},
+{
+"p": 53,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Leaderboard graphic, top row: Berkshire Hathaway, 1976-2017. Source: FAJ 2018.",
+"text": "They started by confirming just how unusual Berkshire was.",
+"t0": 608.098,
+"dur": 3.337
+},
+{
+"p": 53,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Leaderboard graphic, top row: Berkshire Hathaway, 1976-2017. Source: FAJ 2018.",
+"text": "From 1976 to 2017, its stock beat the return on Treasury bills by an average of 18.6 percent a year.",
+"t0": 611.436,
+"dur": 8.057
+},
+{
+"p": 54,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Plain-words caption: SHARPE RATIO = return for each unit of risk. Berkshire 0.79, market 0.49.",
+"text": "Its Sharpe ratio, which measures the return you get for each unit of risk, was 0.79, compared with 0.49 for the stock market as a whole.",
+"t0": 619.493,
+"dur": 9.212
+},
+{
+"p": 54,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Plain-words caption: SHARPE RATIO = return for each unit of risk. Berkshire 0.79, market 0.49.",
+"text": "No US stock or mutual fund with a 40-year history did better.",
+"t0": 628.705,
+"dur": 5.533
+},
+{
+"p": 55,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Seesaw: OWN MONEY 1 vs BORROWED 0.7. Label: about 1.7 to 1.",
+"text": "Then they turned to the balance sheet.",
+"t0": 634.237,
+"dur": 2.575
+},
+{
+"p": 55,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Seesaw: OWN MONEY 1 vs BORROWED 0.7. Label: about 1.7 to 1.",
+"text": "On average, Berkshire invested about a dollar seventy for every dollar of its own money, which is another way of saying it used leverage.",
+"t0": 636.813,
+"dur": 8.159
+},
+{
+"p": 56,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Pie of Berkshire's liabilities: about 35% insurance float. Source: CFA Institute summary.",
+"text": "A big part of that borrowing was float, which they estimated made up about 35 percent of Berkshire's liabilities on average.",
+"t0": 644.972,
+"dur": 8.361
+},
+{
+"p": 57,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Two bars: US T-BILL RATE vs COST OF FLOAT, about 3 points lower.",
+"text": "And that money was cheap.",
+"t0": 653.333,
+"dur": 2.043
+},
+{
+"p": 57,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Two bars: US T-BILL RATE vs COST OF FLOAT, about 3 points lower.",
+"text": "On average, it cost about 3 percentage points less than the US government pays on its short-term bills.",
+"t0": 655.376,
+"dur": 6.395
+},
+{
+"p": 57,
+"s": 2,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Two bars: US T-BILL RATE vs COST OF FLOAT, about 3 points lower.",
+"text": "Berkshire was borrowing more cheaply than the government itself.",
+"t0": 661.771,
+"dur": 4.157
+},
+{
+"p": 58,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Pie: TWO THIRDS companies owned outright, ONE THIRD public shares, 1980-2017. Source: CFA Institute summary.",
+"text": "They also split Berkshire into two parts, the shares it held in public companies and the businesses it owned outright, like the railway.",
+"t0": 665.928,
+"dur": 8.237
+},
+{
+"p": 58,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Pie: TWO THIRDS companies owned outright, ONE THIRD public shares, 1980-2017. Source: CFA Institute summary.",
+"text": "On average, about two thirds was in businesses it owned outright, and about a third in public shares.",
+"t0": 674.166,
+"dur": 7.033
+},
+{
+"p": 59,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Three building blocks stack: CHEAP, SAFE, QUALITY.",
+"text": "The surprising part came when they looked at what Buffett bought.",
+"t0": 681.198,
+"dur": 3.224
+},
+{
+"p": 59,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Three building blocks stack: CHEAP, SAFE, QUALITY.",
+"text": "It was mostly safe, high-quality companies that don't swing wildly, bought at a discount.",
+"t0": 684.422,
+"dur": 5.843
+},
+{
+"p": 60,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Two labelled jars: BORING STOCKS (low risk) and QUALITY (profitable, growing, well run).",
+"text": "Researchers, including two of these authors, had already spotted two patterns in the market.",
+"t0": 690.266,
+"dur": 5.788
+},
+{
+"p": 60,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Two labelled jars: BORING STOCKS (low risk) and QUALITY (profitable, growing, well run).",
+"text": "One is that calm, boring stocks tend to pay more than their risk suggests, because investors who can't borrow buy riskier stocks instead, and push their prices up.",
+"t0": 696.054,
+"dur": 9.377
+},
+{
+"p": 60,
+"s": 2,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Two labelled jars: BORING STOCKS (low risk) and QUALITY (profitable, growing, well run).",
+"text": "The other is that profitable, steady, well-run companies tend to beat the market, especially when you buy them at a fair price.",
+"t0": 705.431,
+"dur": 8.152
+},
+{
+"p": 61,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Formula card: CHEAP + SAFE + QUALITY, \u00d7 1.7. Source: FAJ 2018.",
+"text": "So the researchers built a rule-based portfolio of that kind of stock and applied the same leverage, and it explained much of Berkshire's performance.",
+"t0": 713.583,
+"dur": 8.767
+},
+{
+"p": 61,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Formula card: CHEAP + SAFE + QUALITY, \u00d7 1.7. Source: FAJ 2018.",
+"text": "Once they allowed for those styles, Buffett's extra return was no longer statistically significant.",
+"t0": 722.349,
+"dur": 5.62
+},
+{
+"p": 61,
+"s": 2,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Formula card: CHEAP + SAFE + QUALITY, \u00d7 1.7. Source: FAJ 2018.",
+"text": "They concluded that his returns appear to be neither luck nor magic, but a reward for leveraging cheap, safe, quality stocks.",
+"t0": 727.969,
+"dur": 7.939
+},
+{
+"p": 62,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Split: PUBLIC STOCKS vs COMPANIES HE OWNED OUTRIGHT; public stocks bar taller.",
+"text": "One finding does cut the other way, though.",
+"t0": 735.909,
+"dur": 2.449
+},
+{
+"p": 62,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Split: PUBLIC STOCKS vs COMPANIES HE OWNED OUTRIGHT; public stocks bar taller.",
+"text": "The shares Berkshire picked on the stock market did better than the businesses it owned outright.",
+"t0": 738.358,
+"dur": 4.933
+},
+{
+"p": 62,
+"s": 2,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Split: PUBLIC STOCKS vs COMPANIES HE OWNED OUTRIGHT; public stocks bar taller.",
+"text": "That suggests his stock picking added something real, even if it followed rules you could write down.",
+"t0": 743.291,
+"dur": 5.728
+},
+{
+"p": 63,
+"s": 0,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Analyst 05 smug, then 07 thinking.",
+"text": "None of this makes his genius just a formula.",
+"t0": 749.02,
+"dur": 3.142
+},
+{
+"p": 63,
+"s": 1,
+"sec": "Chapter 3: What the researchers found",
+"vis": "Analyst 05 smug, then 07 thinking.",
+"text": "He was doing all this decades before anyone wrote it down, and the insurance machine that paid for it was his own creation.",
+"t0": 752.162,
+"dur": 8.145
+},
+{
+"p": 64,
+"s": 0,
+"sec": "The other side",
+"vis": "Analyst 09 skeptical. Card: SO ANYONE COULD DO IT?",
+"text": "But if the method can be written down, why doesn't every investor copy it?",
+"t0": 760.307,
+"dur": 4.469
+},
+{
+"p": 65,
+"s": 0,
+"sec": "The other side",
+"vis": "Chart: National Indemnity underwriting results, loss years marked red. Source: Berkshire 2004 letter.",
+"text": "The first reason is that float is only cheap if you price risk well, year after year.",
+"t0": 764.776,
+"dur": 5.312
+},
+{
+"p": 65,
+"s": 1,
+"sec": "The other side",
+"vis": "Chart: National Indemnity underwriting results, loss years marked red. Source: Berkshire 2004 letter.",
+"text": "Even Berkshire's own insurers had bad years, and plenty of other insurers regularly lose money on their policies and end up paying dearly for their float.",
+"t0": 770.089,
+"dur": 9.489
+},
+{
+"p": 66,
+"s": 0,
+"sec": "The other side",
+"vis": "A ladder labelled BORROWED MONEY over a pit labelled FORCED SALE.",
+"text": "The second reason is the borrowing itself, which works in both directions.",
+"t0": 779.577,
+"dur": 5.167
+},
+{
+"p": 66,
+"s": 1,
+"sec": "The other side",
+"vis": "A ladder labelled BORROWED MONEY over a pit labelled FORCED SALE.",
+"text": "An ordinary investor borrowing 70 cents on the dollar can be forced to sell in a crash, at the worst possible moment.",
+"t0": 784.744,
+"dur": 6.586
+},
+{
+"p": 66,
+"s": 2,
+"sec": "The other side",
+"vis": "A ladder labelled BORROWED MONEY over a pit labelled FORCED SALE.",
+"text": "Buffett's float never came with a margin call.",
+"t0": 791.33,
+"dur": 2.769
+},
+{
+"p": 66,
+"s": 3,
+"sec": "The other side",
+"vis": "A ladder labelled BORROWED MONEY over a pit labelled FORCED SALE.",
+"text": "That's the part you can't copy with a brokerage account.",
+"t0": 794.099,
+"dur": 3.078
+},
+{
+"p": 67,
+"s": 0,
+"sec": "The other side",
+"vis": "Line chart: Berkshire vs market, Berkshire's line far more jagged. Source: FAJ 2018.",
+"text": "Even for Berkshire, the ride was rough.",
+"t0": 797.177,
+"dur": 2.637
+},
+{
+"p": 67,
+"s": 1,
+"sec": "The other side",
+"vis": "Line chart: Berkshire vs market, Berkshire's line far more jagged. Source: FAJ 2018.",
+"text": "From 1976 to 2017 its shares swung about 23.5 percent a year, against about 15.3 percent for the market.",
+"t0": 799.814,
+"dur": 8.989
+},
+{
+"p": 67,
+"s": 2,
+"sec": "The other side",
+"vis": "Line chart: Berkshire vs market, Berkshire's line far more jagged. Source: FAJ 2018.",
+"text": "Leverage was part of that, because it makes the good years better and the bad years worse.",
+"t0": 808.803,
+"dur": 5.277
+},
+{
+"p": 67,
+"s": 3,
+"sec": "The other side",
+"vis": "Line chart: Berkshire vs market, Berkshire's line far more jagged. Source: FAJ 2018.",
+"text": "A lot of people would have sold at the bottom.",
+"t0": 814.08,
+"dur": 3.306
+},
+{
+"p": 68,
+"s": 0,
+"sec": "The other side",
+"vis": "Highlighted card: AAA rating 1989-2008. Source: CFA Institute summary.",
+"text": "The third reason is trust.",
+"t0": 817.386,
+"dur": 2.718
+},
+{
+"p": 68,
+"s": 1,
+"sec": "The other side",
+"vis": "Highlighted card: AAA rating 1989-2008. Source: CFA Institute summary.",
+"text": "Berkshire held a top AAA credit rating for about 20 years, from 1989 to 2008, which made even its ordinary borrowing cheap.",
+"t0": 820.105,
+"dur": 8.586
+},
+{
+"p": 68,
+"s": 2,
+"sec": "The other side",
+"vis": "Highlighted card: AAA rating 1989-2008. Source: CFA Institute summary.",
+"text": "A reputation like that takes decades to earn.",
+"t0": 828.691,
+"dur": 3.214
+},
+{
+"p": 69,
+"s": 0,
+"sec": "The other side",
+"vis": "Calendar pages flying from 1967 to 2025.",
+"text": "Above all, it took time.",
+"t0": 831.904,
+"dur": 2.127
+},
+{
+"p": 69,
+"s": 1,
+"sec": "The other side",
+"vis": "Calendar pages flying from 1967 to 2025.",
+"text": "The float took almost 60 years to grow from about 20 million dollars to 176 billion, and nobody can start where Berkshire ended.",
+"t0": 834.031,
+"dur": 8.992
+},
+{
+"p": 69,
+"s": 2,
+"sec": "The other side",
+"vis": "Calendar pages flying from 1967 to 2025.",
+"text": "You can only start where it began, with a small box and a lot of patience.",
+"t0": 843.023,
+"dur": 4.604
+},
+{
+"p": 70,
+"s": 0,
+"sec": "The other side",
+"vis": "Balance scale, both sides fair.",
+"text": "In our view, the paper explains the method well, but it undersells the hard part.",
+"t0": 847.627,
+"dur": 4.623
+},
+{
+"p": 70,
+"s": 1,
+"sec": "The other side",
+"vis": "Balance scale, both sides fair.",
+"text": "Keeping the float cheap for decades, and backing businesses like GEICO when others had given up on them, took a kind of judgement that no formula supplies.",
+"t0": 852.251,
+"dur": 10.309
+},
+{
+"p": 71,
+"s": 0,
+"sec": "Payoff",
+"vis": "The hook images return: the 1967 office and the $176B mountain side by side.",
+"text": "Strip away the legend, and what's left is a machine.",
+"t0": 862.56,
+"dur": 3.177
+},
+{
+"p": 71,
+"s": 1,
+"sec": "Payoff",
+"vis": "The hook images return: the 1967 office and the $176B mountain side by side.",
+"text": "Berkshire's insurers collected other people's money before the bills came due, often at less than no cost.",
+"t0": 865.737,
+"dur": 6.755
+},
+{
+"p": 71,
+"s": 2,
+"sec": "Payoff",
+"vis": "The hook images return: the 1967 office and the $176B mountain side by side.",
+"text": "That let Buffett buy steady businesses and hold on to them through every storm.",
+"t0": 872.491,
+"dur": 5.301
+},
+{
+"p": 72,
+"s": 0,
+"sec": "Payoff",
+"vis": "Two plain lessons, no advice: COST OF MONEY, NEVER FORCED TO SELL.",
+"text": "You can't copy the insurer, but two parts of it apply to any saver.",
+"t0": 877.792,
+"dur": 4.98
+},
+{
+"p": 72,
+"s": 1,
+"sec": "Payoff",
+"vis": "Two plain lessons, no advice: COST OF MONEY, NEVER FORCED TO SELL.",
+"text": "Know what your money costs you, and never put yourself where you can be forced to sell at the worst moment.",
+"t0": 882.772,
+"dur": 6.399
+},
+{
+"p": 73,
+"s": 0,
+"sec": "Payoff",
+"vis": "The $176B mountain once more.",
+"text": "Picking stocks mattered.",
+"t0": 889.17,
+"dur": 1.831
+},
+{
+"p": 73,
+"s": 1,
+"sec": "Payoff",
+"vis": "The $176B mountain once more.",
+"text": "But without the money he picked them with, there would be no Berkshire as we know it.",
+"t0": 891.001,
+"dur": 5.247
+},
+{
+"p": 74,
+"s": 0,
+"sec": "Close",
+"vis": "Card: TWO THINGS TO WATCH. Name card: Greg Abel, CEO since 1 January 2026. Source: Berkshire Q3 2026 release.",
+"text": "There are two things worth watching now.",
+"t0": 896.248,
+"dur": 2.345
+},
+{
+"p": 74,
+"s": 1,
+"sec": "Close",
+"vis": "Card: TWO THINGS TO WATCH. Name card: Greg Abel, CEO since 1 January 2026. Source: Berkshire Q3 2026 release.",
+"text": "The float is still growing, and reached about 178.5 billion dollars at the end of September 2026.",
+"t0": 898.593,
+"dur": 7.802
+},
+{
+"p": 74,
+"s": 2,
+"sec": "Close",
+"vis": "Card: TWO THINGS TO WATCH. Name card: Greg Abel, CEO since 1 January 2026. Source: Berkshire Q3 2026 release.",
+"text": "But in the third quarter, underwriting profit fell by more than 40 percent from a year earlier.",
+"t0": 906.395,
+"dur": 5.246
+},
+{
+"p": 74,
+"s": 3,
+"sec": "Close",
+"vis": "Card: TWO THINGS TO WATCH. Name card: Greg Abel, CEO since 1 January 2026. Source: Berkshire Q3 2026 release.",
+"text": "Greg Abel, who has run Berkshire since January 2026, had already warned about GEICO in his first letter.",
+"t0": 911.641,
+"dur": 7.239
+},
+{
+"p": 75,
+"s": 0,
+"sec": "Close",
+"vis": "Quote card. Source: Abel, 2025 shareholder letter, Feb 2026.",
+"text": "He wrote that GEICO's price rises had restored its margins, but at the cost of losing customers.",
+"t0": 918.881,
+"dur": 6.478
+},
+{
+"p": 75,
+"s": 1,
+"sec": "Close",
+"vis": "Quote card. Source: Abel, 2025 shareholder letter, Feb 2026.",
+"text": "He also warned that rivals cutting their prices could carry that pressure into 2026.",
+"t0": 925.359,
+"dur": 5.99
+},
+{
+"p": 76,
+"s": 0,
+"sec": "Close",
+"vis": "Calendar: late February 2027.",
+"text": "Berkshire's next annual report, due in late February 2027, will cover Abel's first full year in charge.",
+"t0": 931.349,
+"dur": 7.237
+},
+{
+"p": 76,
+"s": 1,
+"sec": "Close",
+"vis": "Calendar: late February 2027.",
+"text": "It should show whether the engine runs as well in his hands.",
+"t0": 938.586,
+"dur": 3.952
+},
+{
+"p": 77,
+"s": 0,
+"sec": "Close",
+"vis": "Comment prompt card.",
+"text": "So which do you think mattered more, the stocks he picked, or the money he picked them with?",
+"t0": 942.538,
+"dur": 5.593
+},
+{
+"p": 77,
+"s": 1,
+"sec": "Close",
+"vis": "Comment prompt card.",
+"text": "Let us know in the comments.",
+"t0": 948.131,
+"dur": 2.179
+},
+{
+"p": 78,
+"s": 0,
+"sec": "Close",
+"vis": "End card: label logo, next video tile: What Happens to Berkshire Hathaway Now Buffett Is Gone?",
+"text": "This video is for education only, not investment advice.",
+"t0": 950.31,
+"dur": 4.704
+}
+]

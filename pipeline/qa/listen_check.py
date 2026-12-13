@@ -24,6 +24,9 @@ def nums(s):
     """Every number as digits (13 Dec 2026: a take said "$76 billion" for "$176 billion" and the word check, which
     treats all numbers as '#', missed it). Spoken-out numbers in Whisper's text are rare; it writes digits."""
     s = re.sub(r'(\d)\s*,\s*(?=\d{3}\b)', r'\1', s)   # Whisper writes "$10 ,000"
+    s = re.sub(r'(\d)\s+\.(\d)', r'\1.\2', s)                 # Whisper writes "$11 .50"
+    s = re.sub(r'\b(?:a|one)\s+hundred\b', '100', s, flags=re.I)   # "a hundred dollars" for the script's "100 dollars"
+    s = re.sub(r'(?<![\d.])\.(\d)', r'0.\1', s)               # ".79" for "0.79"
     s = re.sub(r'(\d+) dollars? and (\d{1,2}) cents?', lambda m: f'{m.group(1)}.{int(m.group(2)):02d}', s)   # "$11.50"
     s = s.replace(',', '')
     s = re.sub(r'(\d)\s*\.\s*(\d)', r'\1.\2', s)

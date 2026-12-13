@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** v5 watched by Albert (13 Dec 2026): eight notes, all logged as flaws with checks; script is draft 7 (the five wording notes and the Chapter 3 bridge applied; fact_diff clean). **Next (v6), on Albert's go:** voice the 7 changed lines (4 takes) and re-pick 8:01 'Risks' and 9:23 'railway company'; re-sync spec.py for P12, P14, P47, P51 (bridge line, clean chapter cut, a last-line change on P50) and give the 13:07-13:14 hold before chapter 5 a last-line step too (found by final_check.py on v5); render with `--chunks` from the seeded v5 cache, then gates 10b-10d; stills either side of every chapter break; render.
+**Now:** v6 rendered 13 Dec 2026 (draft 7; Albert's eight v5 notes fixed; both chapter holds fixed). File check 0 HIGH; QA report `audits/2026-12-13_qa_report_v6.md` 0 CRITICAL / 0 HIGH. **Next:** Albert's watch-through of v6; then upload package (UPLOAD.md, chapters updated to v6).
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research

@@ -84,8 +84,8 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 - **After every render (gates 10b-10d, 13 Dec 2026):** render with `render_video.py VIDEO WORK --chunks` (a new version
   re-films only changed paragraphs; seed the cache from the last render with `chunks.py seed`). The render ends with
   `final_check.py` on the master (held picture into a chapter = HIGH; frozen picture, black, dead air, loudness, sync).
-  Then `gemini_review.py` on the phone copy (Gemini watches and listens, script beside it; ~20 parts a day free; on 503
-  or 429 it tries other Flash models) and `qa_report.py` (file check + listen-back + Gemini -> one report in `audits/`).
+  Then `qa_report.py` (file check + listen-back -> one report in `audits/`). `gemini_review.py` is on trial only: on
+  v5 it missed Albert's notes and invented three slips, so it is not a gate.
   No open CRITICAL or HIGH before Albert watches; the report goes with the video.
 - **New topic, cold start:** copy `content/_template/` (its README lists what to copy from the pilot and the one hook
   number N to set in three places). Before video 2, check `projects/youtube-studio/ROADMAP.md` "Before video 2":

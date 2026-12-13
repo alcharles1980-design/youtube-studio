@@ -2,3 +2,4 @@ utc,branch,project,service,what,est_usd,actual_usd,approved_by
 2026-12-10T00:00:00Z,chat,youtube-studio,huggingface,Wan 2.2 5B 3-clip test (A100),0.74,0.74,Albert
 2026-12-10T00:00:00Z,chat,youtube-studio,kie,Seedance 2 Fast 480p 5s ganache test,0.29,0.29,Albert
 2026-12-13T09:30:00Z,chat,youtube-studio,hf-jobs,v5 voice: 4 one-take T4 jobs (~50-65 min each) + 1 three-take job cancelled at ~60 min,1.85,1.85,each run under $1 (Albert go-ahead for v5)
+2026-12-13T21:13:00Z,chat,youtube-studio,hf-jobs,v6 voice: 8 changed lines x 4 takes in one T4 job (~17 min),0.12,0.12,Albert go-ahead for v6

@@ -3,17 +3,18 @@
   "repo_id": "Greattests/youtube-studio-media",
   "folder": "videos/2026-12-12-buffett-real-engine/",
   "files": {
-    "final/upload-1080p.mp4": "v5 (13 Dec 2026): the file to upload to YouTube (H.264, 1920x1080, 30 fps, 16:34, ~390 MB)",
-    "final/master-1080p.mp4": "v5 full-quality master, same edit (~2.1 GB)",
+    "final/upload-1080p.mp4": "v6 (13 Dec 2026): the file to upload to YouTube (H.264, 1920x1080, 30 fps, 16:44, ~388 MB)",
+    "final/master-1080p.mp4": "v6 full-quality master, same edit",
     "final/thumbnail.png": "thumbnail 1280x720",
     "previews/v3-phone-720p.mp4": "small preview for phones",
-    "voice/hook.wav": "v5 mastered narration for the hook with effects (45.2 s; the approved opening test's takes)",
-    "voice/body.wav": "v5 mastered narration for everything after the hook (15:44; R13, four takes a line picked together)",
+    "voice/hook.wav": "v5/v6 mastered narration for the hook with effects (45.2 s; unchanged since the approved opening test)",
+    "voice/body.wav": "v6 mastered narration after the hook (draft 7: 8 lines re-voiced, the rest v5's picks)",
     "voice/chatterbox_sentence_clips.tar": "v3 raw clips (v5 raw takes: dataset Greattests/cu-tts-test, v5/wav.tar and v5s2000/3000/4000/wav_seeds.tar)",
     "render/hook-v4.mp4": "rendered hook with sound",
     "previews/v4-phone-720p.mp4": "v4 small preview for phones (~64 MB)",
     "render/v5-opening-test.mp4": "v5 opening test, approved by Albert 13 Dec 2026 04:17 ET",
-    "previews/v5-phone-720p.mp4": "v5 small preview for phones (~66 MB)"
+    "previews/v5-phone-720p.mp4": "v5 small preview for phones (~66 MB)",
+    "previews/v6-phone-720p.mp4": "v6 small preview for phones (~66 MB)"
   },
-  "note": "Earlier versions stay in the dataset's commit history. v5 = script draft 6 (three scorecard rounds), pictures cold-reviewed, R13 voice."
+  "note": "Earlier versions stay in the dataset's commit history. v6 = script draft 7 (Albert's v5 notes), partial re-render from v5 (15 of 70 paragraphs filmed), QA report in audits/."
 }
