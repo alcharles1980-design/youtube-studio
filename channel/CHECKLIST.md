@@ -39,6 +39,8 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R7 House visual language: newsprint charts, highlighted document crops, Analyst analogies, chapter cards
 - [ ] R8 No sponsor before chapter 1; no abrupt ending
 - [ ] R9 Facts from primary sources only; nothing reused from other videos
+- [ ] R10 Narration sounds like one person talking: ai_tells.py R10 FRAGMENTS and FILLER empty; script read aloud as one passage
+- [ ] R11 Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/; every REAL finding fixed; new flaws added to the list
 
 ## First 30 seconds (RULES R2)
 - [ ] Opens on a big number made concrete by 0:10, a surprise or a short story; twist and question by 0:30

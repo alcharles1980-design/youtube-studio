@@ -1,0 +1,79 @@
+# Known flaws: the list every script, voice-over and video is checked against
+
+Started 12 Dec 2026, from Albert's notes on the first video (the Buffett "real engine" pilot) and an independent cold review.
+**Add every new flaw that Albert or a reviewer finds, with its real example, in the same session** (rule R11).
+Each entry gives an ID, what is wrong, a real wrong/right pair and how to check it. `pipeline/qa/ai_tells.py` checks
+the ones marked [auto]; the rest need a person or a fresh-context reviewer reading aloud.
+
+## A. Spoken style: it must sound like one person talking (rule R10)
+
+| ID | Flaw | Wrong (real example) | Right | Check |
+|---|---|---|---|---|
+| F1 | Headline fragment: a "sentence" with no verb | "176 billion other people's money." / "Cheaper than lending to the safest borrower in the world." | "176 billion dollars of other people's money." / "That means Berkshire was borrowing more cheaply than the US government itself." | [auto] R10 FRAGMENTS |
+| F2 | Announcer cue or label | "Put numbers on it." "Our view: ..." "The third reason? Trust." | "Let's put some numbers on it." "In our view, ..." "The third reason is trust." | [auto] R10, FILLER / LABELS |
+| F3 | Filler phrase | "Put simply, Buffett had..." | Cut it and say the thing. | [auto] FILLER / LABELS |
+| F4 | Stacked statements that should be one thought | "Researchers took his record apart. They found no magic." | "When researchers took his record apart, they found no magic." | Read the passage aloud; [auto] SAME OPENER for "And... And..." |
+| F5 | Same unusual word or phrase close together | "huge, unusual risks", then "huge and unusual risk", then "big, strange risks"; "lesson" twice in four lines | Say it once, then vary or drop it. | [auto] UNUSUAL WORD REPEATED (check by ear) |
+| F6 | List read out after a colon | "whole businesses: railways, power companies, factories, shops." | "whole businesses, like railways, power companies, factories and shops." | Read aloud |
+| F7 | Clipped parallel pair (AI rhythm) | "The coins arrive now. The storms arrive later." | "So the coins arrive now, and the storms come later." | [auto] SAME-LENGTH RUNS, by ear |
+| F8 | Forced triplet or "not X but Y" flourish | (none left in the pilot) | Two items, or a plain sentence | [auto] TRIPLETS, NOT-X-BUT-Y |
+| F9 | Section jump with no bridge | "...died on December 1st." straight after "It started in 1967..." | "Warren Buffett, the man who built it, died..." | Read the hook and every chapter start aloud as one passage |
+| F10 | A sentence too long to follow by ear | A 45-word "Strip away the legend..." line with a colon | Split at the colon into two real sentences | [auto] long(>=25) count; read aloud |
+| F11 | Voice switches person in one example | "Borrow 100 dollars... and the insurer might end the year..." | "...and you might end the year..." | Read aloud |
+
+## B. Meaning slips: the sentence says something it doesn't mean
+
+| ID | Flaw | Wrong (real example) | Right |
+|---|---|---|---|
+| M1 | Says the opposite of the point | "Cheaper than lending to the safest borrower" (it meant cheaper than what that borrower pays) | "borrowing more cheaply than the US government itself" |
+| M2 | Unclear "it", "he", "his" | "Stanton asked what price he would sell at." / "his division" (Buffett's or Jain's?) | "asked Buffett what price he'd sell his shares at" / "Jain's division" |
+| M3 | Wrong object | "why can't you just copy it?" (the money) / "when they measured it" | "copy him" / "measured his record" |
+| M4 | Reasoning that doesn't prove the claim | "It grew with the business, because when one policy paid out, a new one replaced it" (that explains not shrinking) | "It didn't shrink..., so it grew with the business" |
+| M5 | Word implies a false fact | "45 years to buy it all back" (he never owned it all) | "45 years before Berkshire owned the whole company" |
+| M6 | Clause attaches to the wrong noun | "founded by Jack Ringwalt, together with a smaller sister company" | "paid 8.6 million dollars for National Indemnity... and a smaller sister company" |
+| M7 | Turns one way, then straight back | "One finding points the other way. So his skill was real." | "One finding cuts the other way... That suggests his stock picking added something real." |
+| M8 | Wrong metaphor | "The railway has been paying it back" (not a loan) | "The railway has paid off ever since" |
+| M9 | Same figure used for two different things nearby | "35 percent" of liabilities, then "35 percent" in public shares | "about two thirds... about a third" |
+| M10 | Same point made twice in a row | "never had to be paid back all at once" then "never had to hand it back in a hurry" | Keep one |
+
+## C. Facts and numbers (rules R3, R5, R9)
+
+| ID | Flaw | Example from the pilot |
+|---|---|---|
+| N1 | The script contradicts itself | 2010 "third year running" vs 2012 "tenth in a row" of underwriting profit |
+| N2 | The source's own wording overstated | "Stock picking wasn't the main engine" (the paper doesn't say that) |
+| N3 | Stale or wrong relative dates | "first full year without Buffett" (it is Abel's first full year in charge); "through 2026" said in December 2026 |
+| N4 | A number not checked against its source | Sharpe 0.76 (it is 0.79, FAJ 2018) |
+| N5 | An unsourced quote | "lucky to be worth half" (dropped) |
+| N6 | The source note and the script disagree | Notes said "over half of ~$10,000 net worth"; the script said "about 10,000 dollars, more than half of his savings" |
+
+## D. Voice (synthetic narrator)
+
+| ID | Flaw | Example | Fix |
+|---|---|---|---|
+| V1 | Years read as plain numbers | "nineteen hundred eighty-six" | say.py (done) |
+| V2 | Names and abbreviations misread | AAA, AQR, Ajit, GEICO's, Byrne, Lasse Heje; Chatterbox says "GE-ico" | PRON list in say.py; "Guy-co" respelling in prep_lines.py |
+| V3 | Numbers read like a calculator | "one hundred seventy-six" | prep_lines.py: "a hundred and seventy-six" |
+| V4 | Words dropped or changed | Whisper listen-back | `pipeline/qa/listen_check.py` |
+| V5 | Even pauses | Same gap everywhere | assemble.py pause rules |
+
+## E. Pictures and render
+
+| ID | Flaw | Example | Check |
+|---|---|---|---|
+| P1 | Fake lettering in AI backgrounds | Gibberish signs | Look at every background; prompts forbid lettering |
+| P2 | Half-empty frame | Subject squeezed to one side | Look at every background |
+| P3 | Wrong-era objects | Modern monitors in the 1951 lobby (still open) | Look at period scenes |
+| P4 | Style reference copied | Same picture with small changes | One reference plus "new composition" |
+| P5 | Cards hidden under the headline strip or name card | 10 overlaps fixed | `render_video.py --stills` |
+| P6 | On-screen text out of step with the voice | After a script change, a card still says "COPY IT?" | Grep spec.py and hook_page.py for the changed words |
+| P7 | An overlay step lost when sentences are merged | Steps outnumber sentences in a paragraph | The step check in the cold-review steps below |
+
+## How to review a script (before every voicing)
+1. `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS and FILLER must be empty; read each other flag aloud.
+2. Read the whole script aloud as one passage, then hunt sections A and B line by line.
+3. **Cold review** (rule R11): a fresh-context reviewer agent that has not seen the script works from
+   `pipeline/qa/cold_review_prompt.md`. It reports findings labelled REAL / cosmetic / safe-but-noted. Fix every
+   REAL finding, then save the review in `content/<video>/audits/`.
+4. After edits: rebuild voice/lines.json, check that no overlay step is lost and that the on-screen words still match (P6, P7).
+5. Add any new flaw to this file with its example.

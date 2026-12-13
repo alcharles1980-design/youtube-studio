@@ -46,3 +46,24 @@ for s_ in sents:
     w = s_.split(); low = s_.lower().strip()
     if len(w) <= 7 and (not VERBS.search(s_) or any(re.match(c, low) for c in CUES)):
         print("  ", s_)
+
+# F-list checks (channel/SCRIPT_FLAWS.md, 12 Dec 2026): filler, colon labels, repeated openers, nearby repeats
+print("\nFILLER / LABELS (F2, F3)")
+for p in [r"\bput simply\b", r"\bin other words\b", r"\bsimply put\b", r"\bat the end of the day\b", r"\bhere'?s the thing\b",
+          r"\bhere'?s where it gets\b", r"\blet'?s (break|unpack)\b", r"^(our view|the answer|the result|the catch|the twist|bottom line):"]:
+    for s_ in sents:
+        if re.search(p, s_, re.I): print(f"  [{p}] {s_[:160]}")
+print("\nSAME OPENER TWICE RUNNING (F4)")
+for a, b in zip(sents, sents[1:]):
+    wa, wb = a.split()[0].strip(',').lower(), b.split()[0].strip(',').lower()
+    if wa == wb and wa in {'and', 'so', 'but', 'then', 'now', 'this', 'that', 'it', 'they', 'he'}:
+        print(f"  {a[:70]} | {b[:70]}")
+print("\nUNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)")
+from collections import Counter
+FREQ = Counter(re.findall(r"[a-z']{5,}", spoken.lower()))
+STOP = {'buffett', 'berkshire', 'dollars', 'billion', 'million', 'percent', 'which', 'their', 'there', 'about', 'would',
+        'could', 'every', 'other', 'years', 'where', 'after', 'before', 'first'}
+for i in range(len(sents) - 2):
+    w = [re.findall(r"[a-z']{5,}", s_.lower()) for s_ in sents[i:i+3]]
+    rep = {x for x in (set(w[0]) & (set(w[1]) | set(w[2]))) - STOP if FREQ[x] < 5}
+    if rep: print(f"  {sorted(rep)}: {sents[i][:60]}...")
