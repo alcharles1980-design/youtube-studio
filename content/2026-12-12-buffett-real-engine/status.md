@@ -1,6 +1,6 @@
 # Status and checklist: The Real Engine Behind Warren Buffett's Fortune
 
-**Now:** v3 rendered and stored; script since edited for rule R10 (natural speech, 12 Dec 21:55). **Waiting on:** Albert's remaining watch-through notes, then ONE re-voice + re-render with all changes. voice/sentences.json and hook_durs.json are from v3 and will be replaced at the re-voice.
+**Now:** script flow pass plus independent cold review done (audits/2026-12-12_flow_review.md; 181 sentences). Waiting on Albert's remaining notes, then one re-voice and re-render. voice/sentences.json and hook_durs.json are from v3 and will be replaced.
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research

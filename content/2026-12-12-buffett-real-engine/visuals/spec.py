@@ -69,8 +69,8 @@ SPEC = [
    [dict(k='stamp', t='IT STARTS WITH A TRAIN RIDE', c='red', x=150, y=760, r=-3)]]),
  # --- Chapter 2
  dict(bg='dc_1951', cam=(1.0,1.2,0.1,0.05), chapter=(2,'HOW A DYING MILL GOT AN ENGINE'), steps=[
-   [dict(k='kin', t='JANUARY 1951')],
-   [dict(k='card', kick='WASHINGTON DC', big='SATURDAY, JAN 1951', x=1050, y=360), dict(k='src', t='Source: Berkshire 1995 shareholder letter')]]),
+   [dict(k='kin', t='JANUARY 1951'),
+    dict(k='card', kick='WASHINGTON DC', big='SATURDAY, JAN 1951', x=1050, y=360), dict(k='src', t='Source: Berkshire 1995 shareholder letter')]]),
  dict(bg='lobby_1951', cam=(1.0,1.2,-0.2,0), steps=[
    [dict(k='kin', t='THE OFFICE WAS CLOSED')],
    [dict(k='name', n='Lorimer Davidson', r='GEICO executive, later CEO')],

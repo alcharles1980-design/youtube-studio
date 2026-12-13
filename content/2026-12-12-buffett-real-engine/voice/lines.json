@@ -68,16 +68,16 @@
 "s": 0,
 "sec": "0:00-0:34 Hook",
 "vis": "Question card; Analyst 09 skeptical.",
-"text": "So what is that money, and why can't you just copy it?",
-"say": "So what is that money, and why can't you just copy it?"
+"text": "So what is that money, and why can't you just copy him?",
+"say": "So what is that money, and why can't you just copy him?"
 },
 {
 "p": 9,
 "s": 0,
 "sec": "0:34-0:50 Promise",
 "vis": "Three chapter cards slide in.",
-"text": "To answer that, we'll look at what this money actually is, how Buffett piled it up deal by deal, and what three researchers found when they measured it.",
-"say": "To answer that, we'll look at what this money actually is, how Buffett piled it up deal by deal, and what three researchers found when they measured it."
+"text": "To answer that, we'll look at what this money actually is, how Buffett piled it up deal by deal, and what three researchers found when they measured his record.",
+"say": "To answer that, we'll look at what this money actually is, how Buffett piled it up deal by deal, and what three researchers found when they measured his record."
 },
 {
 "p": 9,
@@ -188,8 +188,8 @@
 "s": 0,
 "sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
 "vis": "Two-column scale: PREMIUMS IN vs CLAIMS + COSTS OUT.",
-"text": "And this is the clever part.",
-"say": "And this is the clever part."
+"text": "The trick is in the pricing.",
+"say": "The trick is in the pricing."
 },
 {
 "p": 15,
@@ -292,8 +292,8 @@
 "s": 2,
 "sec": "0:50-3:15 Chapter 1: Money that arrives before the bill",
 "vis": "Two piggy banks side by side, coins counting: BANK LOAN at 5% vs FLOAT at minus 1%. Label: ILLUSTRATION.",
-"text": "Hold 100 dollars of well-priced float, and the insurer might end the year with a dollar of underwriting profit on top.",
-"say": "Hold a hundred dollars of well-priced float, and the insurer might end the year with a dollar of underwriting profit on top."
+"text": "Hold 100 dollars of well-priced float, and you might end the year with a dollar of underwriting profit on top.",
+"say": "Hold a hundred dollars of well-priced float, and you might end the year with a dollar of underwriting profit on top."
 },
 {
 "p": 19,
@@ -412,16 +412,8 @@
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Washington, 1951, a locked office door on a winter Saturday. Source: Berkshire 1995 letter.",
-"text": "Go back to January 1951, years before Berkshire.",
-"say": "Go back to January nineteen fifty-one, years before Berkshire."
-},
-{
-"p": 25,
-"s": 1,
-"sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
-"vis": "Washington, 1951, a locked office door on a winter Saturday. Source: Berkshire 1995 letter.",
-"text": "On a Saturday that month, a 20-year-old student took the train from New York to Washington to find out how one insurance company worked.",
-"say": "On a Saturday that month, a twenty-year-old student took the train from New York to Washington to find out how one insurance company worked."
+"text": "One Saturday in January 1951, long before Berkshire, a 20-year-old student took the train from New York to Washington to find out how one insurance company worked.",
+"say": "One Saturday in January nineteen fifty-one, long before Berkshire, a twenty-year-old student took the train from New York to Washington to find out how one insurance company worked."
 },
 {
 "p": 26,
@@ -468,8 +460,8 @@
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Notebook page: CHEAP TO RUN, SELLS DIRECT.",
-"text": "What he learned was simple.",
-"say": "What he learned was simple."
+"text": "The business was easy to understand.",
+"say": "The business was easy to understand."
 },
 {
 "p": 27,
@@ -492,8 +484,8 @@
 "s": 3,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Notebook page: CHEAP TO RUN, SELLS DIRECT.",
-"text": "It was a lesson he never forgot.",
-"say": "It was a lesson he never forgot."
+"text": "That idea stayed with him.",
+"say": "That idea stayed with him."
 },
 {
 "p": 28,
@@ -524,8 +516,8 @@
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Analyst 11 sad; a train leaving without him.",
-"text": "It would take him 45 years to buy it all back.",
-"say": "It would take him forty-five years to buy it all back."
+"text": "It would be 45 years before Berkshire owned the whole company.",
+"say": "It would be forty-five years before Berkshire owned the whole company."
 },
 {
 "p": 30,
@@ -540,8 +532,8 @@
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Two price tags: $11.50 agreed, $11.375 offered; an eighth circled in red. Source: Berkshire 2014 letter.",
-"text": "In 1964 the company's boss, Seabury Stanton, asked what price he would sell at.",
-"say": "In nineteen sixty-four the company's boss, Seabury Stanton, asked what price he would sell at."
+"text": "In 1964 the company's boss, Seabury Stanton, asked Buffett what price he'd sell his shares at.",
+"say": "In nineteen sixty-four the company's boss, Seabury Stanton, asked Buffett what price he'd sell his shares at."
 },
 {
 "p": 31,
@@ -620,8 +612,8 @@
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Omaha map pin. Name card: Jack Ringwalt, founder of National Indemnity. Source: Berkshire 2004 letter.",
-"text": "Berkshire bought National Indemnity, an Omaha insurer founded by Jack Ringwalt, together with a smaller sister company, for 8.6 million dollars.",
-"say": "Berkshire bought National Indemnity, an Omaha insurer founded by Jack Ringwalt, together with a smaller sister company, for eight point six million dollars."
+"text": "Berkshire paid 8.6 million dollars for National Indemnity, an Omaha insurer founded by Jack Ringwalt, and a smaller sister company.",
+"say": "Berkshire paid eight point six million dollars for National Indemnity, an Omaha insurer founded by Jack Ringwalt, and a smaller sister company."
 },
 {
 "p": 35,
@@ -692,8 +684,8 @@
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Quote card. Source: Berkshire 2008 letter.",
-"text": "In 2008 Buffett wrote that Jain's division had only 31 people, and that when there is a huge and unusual risk to be insured, Ajit is almost certain to be called.",
-"say": "In two thousand eight Buffett wrote that Jain's division had only thirty-one people, and that when there is a huge and unusual risk to be insured, a JEET is almost certain to be called."
+"text": "In 2008 Buffett wrote that Jain's division had only 31 people, and that for any giant, one-off risk, Ajit is almost certain to be called.",
+"say": "In two thousand eight Buffett wrote that Jain's division had only thirty-one people, and that for any giant, one-off risk, a JEET is almost certain to be called."
 },
 {
 "p": 39,
@@ -780,16 +772,16 @@
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Twist card: BUT HERE'S WHAT MOST PEOPLE MISS. Analyst 08 confused, then 13 shocked.",
-"text": "It grew with the business, because when one policy paid out, a new one had usually replaced it.",
-"say": "It grew with the business, because when one policy paid out, a new one had usually replaced it."
+"text": "It didn't shrink when claims were paid, because a new policy had usually replaced the old one.",
+"say": "It didn't shrink when claims were paid, because a new policy had usually replaced the old one."
 },
 {
 "p": 45,
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Float chart on newsprint: 1967 ~$20M; 1998 ~$22.8B; 2004 $46.1B; 2012 $73B; 2025 ~$176B; each point with its source.",
-"text": "So the pile behaved like money that never had to be paid back all at once.",
-"say": "So the pile behaved like money that never had to be paid back all at once."
+"text": "So it grew with the business, like money that never had to be paid back all at once.",
+"say": "So it grew with the business, like money that never had to be paid back all at once."
 },
 {
 "p": 45,
@@ -820,16 +812,16 @@
 "s": 0,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Analyst at a desk with a long ruler labelled TIME.",
-"text": "Buffett had a growing stack of cheap money, and he never had to hand it back in a hurry.",
-"say": "Buffett had a growing stack of cheap money, and he never had to hand it back in a hurry."
+"text": "That gave Buffett something rare.",
+"say": "That gave Buffett something rare."
 },
 {
 "p": 46,
 "s": 1,
 "sec": "3:15-6:35 Chapter 2: How a dying mill got an engine",
 "vis": "Analyst at a desk with a long ruler labelled TIME.",
-"text": "That let him do the thing most investors find hardest: wait.",
-"say": "That let him do the thing most investors find hardest: wait."
+"text": "He could do the thing most investors find hardest, which is wait.",
+"say": "He could do the thing most investors find hardest, which is wait."
 },
 {
 "p": 47,
@@ -868,8 +860,8 @@
 "s": 1,
 "sec": "6:35-7:20 What the money bought",
 "vis": "Float bar: $66B end 2010; tag COST OF FLOAT: BELOW ZERO, 3 YEARS RUNNING.",
-"text": "And for the third year running, the insurers made an underwriting profit.",
-"say": "And for the third year running, the insurers made an underwriting profit."
+"text": "And the insurers made an underwriting profit that year too.",
+"say": "And the insurers made an underwriting profit that year too."
 },
 {
 "p": 48,
@@ -884,8 +876,8 @@
 "s": 0,
 "sec": "6:35-7:20 What the money bought",
 "vis": "Coins flow back from the train into the box. Source: FreightWaves, Dec 2026.",
-"text": "The railway has been paying it back ever since: in 2025 alone, BNSF paid Berkshire 4.4 billion dollars in dividends.",
-"say": "The railway has been paying it back ever since: in twenty twenty-five alone, B N S F paid Berkshire four point four billion dollars in dividends."
+"text": "The railway has paid off ever since, and in 2025 alone BNSF paid Berkshire 4.4 billion dollars in dividends.",
+"say": "The railway has paid off ever since, and in twenty twenty-five alone B N S F paid Berkshire four point four billion dollars in dividends."
 },
 {
 "p": 50,
@@ -1036,8 +1028,8 @@
 "s": 2,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Two bars: US T-BILL RATE vs COST OF FLOAT, about 3 points lower.",
-"text": "So Berkshire was borrowing more cheaply than the US government itself.",
-"say": "So Berkshire was borrowing more cheaply than the US government itself."
+"text": "That means Berkshire was borrowing more cheaply than the US government itself.",
+"say": "That means Berkshire was borrowing more cheaply than the US government itself."
 },
 {
 "p": 58,
@@ -1052,8 +1044,8 @@
 "s": 1,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Pie: about 65% companies owned outright, 35% public shares, 1980-2017. Source: CFA Institute summary.",
-"text": "On average about 65 percent was in companies it owned outright, and 35 percent in public shares.",
-"say": "On average about sixty-five percent was in companies it owned outright, and thirty-five percent in public shares."
+"text": "On average, about two thirds was in companies it owned outright, and about a third in public shares.",
+"say": "On average, about two thirds was in companies it owned outright, and about a third in public shares."
 },
 {
 "p": 59,
@@ -1124,8 +1116,8 @@
 "s": 0,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Split: PUBLIC STOCKS vs COMPANIES HE OWNED OUTRIGHT; public stocks bar taller.",
-"text": "One finding points the other way.",
-"say": "One finding points the other way."
+"text": "One finding cuts the other way.",
+"say": "One finding cuts the other way."
 },
 {
 "p": 62,
@@ -1140,8 +1132,8 @@
 "s": 2,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Split: PUBLIC STOCKS vs COMPANIES HE OWNED OUTRIGHT; public stocks bar taller.",
-"text": "So his skill as a stock picker was real.",
-"say": "So his skill as a stock picker was real."
+"text": "That suggests his stock picking added something real.",
+"say": "That suggests his stock picking added something real."
 },
 {
 "p": 62,
@@ -1172,8 +1164,8 @@
 "s": 2,
 "sec": "7:20-9:25 Chapter 3: What the researchers found",
 "vis": "Analyst 05 smug, then 07 thinking.",
-"text": "He was doing this decades before anyone wrote it down, and he built the insurance machine that paid for it himself.",
-"say": "He was doing this decades before anyone wrote it down, and he built the insurance machine that paid for it himself."
+"text": "He was doing this decades before anyone wrote it down, and the insurance machine that paid for it was one he built himself.",
+"say": "He was doing this decades before anyone wrote it down, and the insurance machine that paid for it was one he built himself."
 },
 {
 "p": 64,
@@ -1244,8 +1236,8 @@
 "s": 0,
 "sec": "9:25-10:35 The other side",
 "vis": "Line chart: Berkshire vs market, Berkshire's line far more jagged. Source: FAJ 2018.",
-"text": "Even then, the ride was rough.",
-"say": "Even then, the ride was rough."
+"text": "And even for Berkshire, the ride was rough.",
+"say": "And even for Berkshire, the ride was rough."
 },
 {
 "p": 67,
@@ -1420,8 +1412,8 @@
 "s": 0,
 "sec": "11:15-12:00 Close",
 "vis": "Quote card. Source: Abel, 2025 shareholder letter, Feb 2026.",
-"text": "In his first letter he wrote that GEICO's price rises had restored its margins, but at the cost of losing customers, and warned that rivals cutting their prices could keep the pressure on through 2026.",
-"say": "In his first letter he wrote that Guy-co's price rises had restored its margins, but at the cost of losing customers, and warned that rivals cutting their prices could keep the pressure on through twenty twenty-six."
+"text": "In his first letter he wrote that GEICO's price rises had restored its margins, but at the cost of losing customers, and warned that rivals cutting their prices could keep the pressure on into next year.",
+"say": "In his first letter he wrote that Guy-co's price rises had restored its margins, but at the cost of losing customers, and warned that rivals cutting their prices could keep the pressure on into next year."
 },
 {
 "p": 76,
