@@ -15,8 +15,13 @@ Each item is a gap a fresh session hit when planning "How index funds took over 
 7. `listen_check.py`: the NUMBER? flag fired when Whisper wrote digits for spoken words. Partly fixed 13 Dec 2026: Whisper's
    "10 ,000" is joined and only a script number missing from what was heard is flagged ("a hundred" -> "100" no longer
    fires), and "11 dollars and 50 cents" is read as 11.50. Done.
-8. A stills check that flags stamps past x 1920 and stamps overlapping each other or the headline (v5 review: 3 cases).
-9. Shorts plan and tools: research/2026-12-13_shorts-tools.md (on hold until Albert has seen v5).
+8. A stills check that flags stamps past x 1920 and stamps overlapping each other or the headline (v5 review: 3 cases;
+   v6 draft: the headline strip over the paper card). Partly covered 13 Dec 2026 by the seam sheets of `seam_stills.py`
+   (looked at by eye). Still open: an automatic overlap check that reads every overlay's box from the page (DOM).
+9. Shorts plan and tools: research/2026-12-13_shorts-tools.md (on hold: Albert).
+10. A watch-and-listen AI reviewer that is actually reliable: `gemini_review.py` failed its v5 test (0 of 4 notes, 3
+    invented slips). Retry only with a new model or prompt, scored against Albert's v5 notes (`PILOT_LESSONS.md` rows 7-12,
+    26-27, 36-37) before it becomes a gate again.
 Done on 13 Dec 2026: voice job crash (ONLY) fixed; `pipeline/voice/launch_job.py`; seeds job writes its own tar;
 assemble.py writes hook_sentences.json / body_sentences.json; listen_check path; UPLOAD template; zz- copies ignored.
 

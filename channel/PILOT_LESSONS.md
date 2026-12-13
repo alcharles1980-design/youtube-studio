@@ -1,0 +1,93 @@
+# Pilot lessons: every mistake from v1 to v6, and what now stops it
+
+The Buffett pilot took six versions (12-13 Dec 2026) to reach the benchmark (`channel/BENCHMARK.md`). This is the
+complete list of what went wrong, who found it, and the guard that now stops it happening again. The **guard** column is
+the important one. "Auto" means a script fails or flags it. "Gate" means a named step in `channel/QUALITY_STANDARD.md`
+catches it. "Manual" means a person or a fresh agent has to look. The full wrong/right examples are in
+`channel/SCRIPT_FLAWS.md` under the IDs given.
+
+When a new mistake turns up, add a row here, a flaw in SCRIPT_FLAWS and (where possible) an automatic check, in the
+same session.
+
+## 1. Story and words
+| # | What went wrong (version) | Found by | Guard now | Kind |
+|---|---|---|---|---|
+| 1 | Robotic opening: headline fragments and announcer cues ("176 billion other people's money") (v1-v2) | Albert | R10; F1, F2; `ai_tells.py` FRAGMENTS, FILLER | Auto + gate 3 |
+| 2 | Stacked statements and bullet-point narration ("The coins arrive now. The storms arrive later.") (v2) | Albert | F4, F12; read the whole script aloud as one passage | Gate 3 + cold review |
+| 3 | Overcorrection into 30-40 word chains and filler (v3) | cold review | F13, F10 | Gate 4 |
+| 4 | AI rhythm: clipped pairs, forced triplets, mic-drop endings, stock vocabulary (v3-v4) | scorecard | F7, F8, F14-F23; `ai_tells.py` | Auto + gate 4 |
+| 5 | A sentence that said the opposite of its point; the wrong "it" / "he" (v3) | cold review (12 REAL slips the writer's own pass missed) | M1-M11 | Gate 4 |
+| 6 | Pointer words with nothing to point to; seams that reopen a settled point; time running backwards (v4) | scorecard | M12-M14; `ai_tells.py` TIME RUNS BACKWARDS | Auto + gate 4 |
+| 7 | A phrase heard as a slip ("over the year") (v5) | Albert | M15; `known_wrong.tsv` | Auto (KNOWN-WRONG) |
+| 8 | A spoken list whose middle item sounded like a new sentence ("disputes the bill, a lawyer gets involved, or...") (v5) | Albert | F26; read every list aloud | Gate 3 |
+| 9 | "They" and "the insurer" for one company in one sentence (v5) | Albert | M16; `known_wrong.tsv` | Auto + gate 3 |
+| 10 | An action given to the wrong subject ("some kinds of insurance hold money") (v5) | Albert | M17; `known_wrong.tsv` | Auto + gate 3 |
+| 11 | A word naming the thing, not the business ("take on a railway") (v5) | Albert | M18; `known_wrong.tsv` | Auto + gate 3 |
+| 12 | A chapter that started cold, with no bridge from the last (v5, Chapter 3) | Albert | M19; outline (gate 1b) lists each chapter's bridge line | Gate 1b + gate 3 |
+| 13 | A channel-context phrase that wasn't true yet ("As always, this is for education only" in the first video) (v4) | scorecard | F25; `ai_tells.py` CHANNEL-CONTEXT | Auto |
+| 14 | Most fixes were structural, so the script was rewritten after it was written (v1-v4) | Albert + reviews | Story outline before any sentence (gate 1b) | Gate 1b |
+
+## 2. Facts and numbers
+| # | What went wrong (version) | Found by | Guard now | Kind |
+|---|---|---|---|---|
+| 15 | Self-contradiction ("third year running" vs "tenth in a row") (v3) | cold review | N1 | Gate 4 |
+| 16 | Overclaims in the hook; mechanisms pinned on the wrong source; money flows said too directly (v3-v4) | cold review | N2, N7-N9, N13, N14 | Gate 4 |
+| 17 | Words that go stale on a date; a month with no year (v4) | scorecard | N3, N10; `ai_tells.py` MONTH WITHOUT A YEAR | Auto + gate 4 |
+| 18 | A rewrite changed a fact, or kept a number but changed what it referred to (v4-v5) | fact_diff | N11, N12; `fact_diff.py` after every rewrite | Auto (gate 4) |
+| 19 | Source notes too thin to re-check (v4) | scorecard | N15; a Sources line beside every number, date, name and quote | Gate 3 |
+| 20 | My own rewrite brought back four flaws already on the list (draft 4) | scorecard | N16; every flaw's wrong wording goes into `pipeline/qa/known_wrong.tsv` | Auto |
+| 21 | A reviewer "failed" a correct fact (the $10,000), working from an old note (v5) | checked against the source | Re-check the source before changing a fact; say which side was wrong | Manual |
+
+## 3. Voice
+| # | What went wrong (version) | Found by | Guard now | Kind |
+|---|---|---|---|---|
+| 22 | Kokoro read years as plain numbers and misread names; even pacing sounded machine-made (v1-v2) | Albert | V1-V5; say.py, prep_lines respellings; voice D (Chatterbox) | Auto |
+| 23 | Monotone, slow opening (v3) | Albert | R13 settings (exaggeration 0.65, cfg 0.35) | Standard |
+| 24 | The first punchy fix sounded pasted: best take per line, one fixed tiny gap, a 7% speed-up, a statement ending going up (v4 test) | Albert | V6-V9; `pick_takes.py` picks four takes as one performance; `voice/hook_gaps.json` by meaning; speed-up 4% at most | Auto + gate 8 |
+| 25 | A take said "$76 billion" for $176 billion and the listen check missed it (v4 test) | Albert | V10; `listen_check.py` NUMBER? | Auto |
+| 26 | A slurred word ("Risks", 8:01) that still transcribed right (v5) | Albert | V11; `listen_check.py` UNCLEAR? (word confidence); picker avoids low-confidence takes | Auto |
+| 27 | A squeezed last word that didn't fall ("railway", 9:23) (v5) | Albert | V12; `listen_check.py` RUSHED END? / ENDS FLAT?; picker penalises it | Auto |
+| 28 | False number flags ("a hundred" for 100, "$11 .50", ".79", "$10 ,000") buried the real ones (v5-v6) | QA report | `listen_check.py` reads all of these as numbers (13 Dec 2026) | Auto |
+
+## 4. Pictures and render
+| # | What went wrong (version) | Found by | Guard now | Kind |
+|---|---|---|---|---|
+| 29 | Fake lettering, drawn frame borders, modern objects in 1951/1976 scenes, wrong ages (v2-v4) | picture review | P1, P3, P9; look at every background, crop borders, paint out lettering | Gate 6-7 |
+| 30 | The wrong man labelled as Buffett; pie labels that disagreed with the voice (v3) | cold picture review | P8, P10, P18; `visual_review_prompt.md` | Gate 7 |
+| 31 | Captions left on screen after the script changed ("3rd year running" card) (v3) | picture review | P6, R12; after any script change re-check every on-screen word | Gate 7 |
+| 32 | Cards hidden under the headline strip; stamps over each other or past the edge (v3, v5, v6 draft) | stills | P5, P15, P19; stills of every scene; seam sheets | Gate 7 / 7b |
+| 33 | Half-empty paper frames; one background used again and again (v3) | picture review | P12, P13 (a background at most twice) | Gate 7 |
+| 34 | A counter starting at a meaningless value ("$0 / what it cost Berkshire", then "PAID +$0.0B") (v4) | picture review | P17 | Gate 7 |
+| 35 | One overlay held over a long sentence (v3-v4) | Albert / R1 | P11; build.py adds a second change inside sentences over 4.6 s; `frac` reveals | Auto + gate 7b |
+| 36 | **Pictures held still 6-8 s right before a chapter cut** (v5, 10:15 and 13:07) | Albert (10:15); final_check (13:07, missed by Albert) | P20; `seam_stills.py` hold map before render (HIGH into a chapter); `final_check.py` after | Auto (gates 7b, 10b) |
+| 37 | **A muddy chapter change: old scene, new card and chapter label fading together** (v5, 10:19) | Albert | P21; each chapter's first cards arrive after the cut (`frac` ~0.15); seam sheets at every break | Gate 7b |
+| 38 | A headline strip covering the paper card in the v6 draft (P51) | seam stills before render | P5, P19; seam sheets | Gate 7b |
+| 39 | The pilot's numbers and words written into the shared engine's scene kinds (timeline, float, ruler, years, formula, paper, endcard) (v4) | cold-start test | engine README "PILOT-ONLY scene kinds"; ROADMAP "Before video 2" | Manual (open) |
+
+## 5. Tools and process
+| # | What went wrong | Found by | Guard now |
+|---|---|---|---|
+| 40 | A three-seed voice job ran ~2.5 h and hit the timeout | job logs | `launch_job.py` refuses a job that cannot finish; one take per job, or one job for a few changed lines |
+| 41 | A worker restart killed a long local job (the take picker) | job died | `PICK_OFFSET` slices: run two halves in parallel |
+| 42 | The voice job crashed on ONLY; takes overwrote each other; listen_check had a fixed path (cold-start test) | fresh agent | fixed; cold-start test before video 2 |
+| 43 | A full re-render took ~80 min for a three-line fix | time | `render_video.py --chunks`: only changed paragraphs are filmed (v6: 15 of 70) |
+| 44 | The chunk cut started one frame late; 1 ms timing jitter made 49 of 70 paragraphs look changed | PSNR test, plan | seek half a frame early; times compared in whole frames |
+| 45 | freezedetect missed held pictures (the camera drift keeps them moving) | v5 test | `final_check.py` measures change over 1 s on a 64x36 grey copy |
+| 46 | Stale chapter times in metadata.json raised a false HIGH on v6 | v6 check | `final_check.py` takes chapter starts from the render (`WORK/chapters.json`) |
+| 47 | A Gemini watch-and-listen review caught none of Albert's notes and invented three slips | tested on v5 | gate 10c is optional and on trial; every item checked at its time |
+| 48 | Docs went stale and contradicted each other (old voice, rule counts) | new-session test | after any process change: cold-start test with a fresh agent from AGENTS.md alone |
+| 49 | Albert found eight problems the checks had missed (v5) | Albert | each one became a flaw, a known-wrong wording or an automatic check the same day (rows 7-12, 26-27, 36-37) |
+
+## 6. What the pilot taught about checking itself
+- **A writer's own pass misses meaning slips.** A fresh agent found 12 REAL problems in a script its writer had passed.
+  Cold reviews are a gate, not a nicety.
+- **A fix can undo an older fix.** Every flaw's wrong wording goes into `known_wrong.tsv`, and `fact_diff.py` runs after
+  every rewrite.
+- **Reviewers can be wrong**, human or AI. Re-check the source.
+- **Text checks can't hear.** A take can say the right words badly. Word confidence and end pitch catch what transcripts
+  miss.
+- **Measure the picture, don't infer it.** Counting overlay steps flagged 70 holds on v5. Filming the page and measuring
+  the frames flagged exactly the two that mattered.
+- **An AI watcher is not yet a reliable reviewer** (Gemini on v5). Albert's watch-through is the final gate.
+- **Catch it before the render.** Both chapter holds and the hidden paper card could have been seen on the built page in
+  minutes. Gates 7 and 7b now look there first (`channel/FIRST_CUT.md`).

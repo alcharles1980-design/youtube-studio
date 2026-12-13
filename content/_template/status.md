@@ -41,9 +41,11 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] At least 15 picture changes a minute (rule R1)
 
 ## 5. Render
+- [ ] Seam and hold check before render (pipeline/qa/seam_stills.py WORK): hold map 0 HIGH, MEDIUMs answered, seam sheets looked at
 - [ ] Rendered (pipeline/render/engine/render_video.py --chunks; a new version re-films only changed paragraphs)
 - [ ] Final-file check (WORK/final_check.md): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered here
 - [ ] QA report (pipeline/qa/qa_report.py) saved in audits/ with no open CRITICAL or HIGH; sent to Albert with the video
+- [ ] Compared with channel/BENCHMARK.md row by row (meets or beats the pilot's v6, or the reason here)
 - [ ] Watched by Claude at key points; sound in sync
 - [ ] Watched in full by Albert
 

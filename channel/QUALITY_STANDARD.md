@@ -5,7 +5,11 @@ piece of content** (Shorts, thumbnails, titles, descriptions, posts, captions). 
 just for one video. Any person, chat or AI working in this repo follows it. If a step cannot be done, stop and tell Albert.
 Do not skip it quietly.
 
-The detail lives in four files; this page is the map and the order:
+**The benchmark is the Buffett pilot v6** (Albert, 13 Dec 2026): `channel/BENCHMARK.md` gives its numbers, and a new
+video's first cut must meet or beat them. `channel/FIRST_CUT.md` says how to pass every gate first time.
+`channel/PILOT_LESSONS.md` lists every mistake from v1 to v6 and the guard that now stops it.
+
+The detail lives in these files; this page is the map and the order:
 - `channel/RULES.md`: rules R1-R13 (what good looks like).
 - `channel/SCRIPT_FLAWS.md`: every mistake found so far, with real wrong/right examples (what to check for).
 - `channel/CHECKLIST.md`: the channel checklist. Each video's `status.md` (copied from `content/_template/`) is the
@@ -50,6 +54,7 @@ The detail lives in four files; this page is the map and the order:
 | 5 | Lines | `python pipeline/voice/prep_lines.py script.md voice/lines.json`; `say.py --check` read-back reviewed | |
 | 6 | Pictures | backgrounds (no lettering, full-bleed, right era, crop drawn borders); spec.py beats meet R1 | `pipeline/cf_image.py`, `visuals/` |
 | 7 | **Pictures cold review** | check stills of every scene (estimated timings are fine; `pipeline/qa/stills_prep.py`) reviewed against SCRIPT_FLAWS E, plus stills either side of every chapter break (P20, P21); then a fresh agent with `pipeline/qa/visual_review_prompt.md`; REAL findings fixed and re-shot | SCRIPT_FLAWS "How to review the pictures" |
+| 7b | **Seam and hold check (before render)** | `python pipeline/qa/seam_stills.py WORK` on the pages built with `--stills`: the hold map (the page filmed at 5 fps, measured exactly as final_check measures the file) has **0 HIGH** (no picture held into a chapter) and every MEDIUM answered; every seam sheet looked at (clean cut, the chapter title alone, the last second ends on something new, no overlap). Run again once the real voice timings exist | caught both of v5's chapter holds before render in the test; ~9 min |
 | 8 | Voice | four takes a line at the R13 settings, `pick_takes.py`, `voice/hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body: no NUMBER? lines, and every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to and its take swapped where it sounds wrong (V11, V12) | `pipeline/voice/README.md` |
 | 9 | **Opening test** | first 45 s rendered with punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py`); Albert approves | |
 | 10 | Full render | `python pipeline/render/engine/render_video.py VIDEO WORK --chunks` (copy the new hook.wav/body.wav into WORK/voice first; for a new version of an old video seed the cache from the last render with `chunks.py seed`, so only changed paragraphs are filmed); frames spot-checked, including 0.5 s either side of every chapter break | `pipeline/render/engine/chunks.py` |
@@ -89,6 +94,7 @@ In short; the examples are in SCRIPT_FLAWS:
 - **A monotone, slow opening**; then a fix that didn't flow (pasted takes, one fixed gap, rushed, a statement
   ending going up); **a take that said "$76 billion"** → R13, V6-V10.
 
+- **The complete list, v1 to v6, with the guard for each: `channel/PILOT_LESSONS.md`.**
 - **Albert's v5 watch-through (13 Dec 2026), eight notes the checks had missed:** a phrase heard as a slip ("over the
   year", M15); a list whose middle item sounded like a new sentence (F26); "they" and "the insurer" for one firm (M16);
   "insurance holds money" (M17); a slurred word that still transcribed right (V11); a rushed last word that didn't fall
@@ -103,5 +109,5 @@ yes (see `research/2026-12-13_writing-repos-review.md`).
 
 ## 6. Definition of done for any video
 Every box in its `status.md` is ticked with a date. Both cold reviews and the listen-back checks are saved in `audits/`.
-Albert has approved the opening test and the full cut, and the QA report (gate 10d) is saved with no open CRITICAL or HIGH. Big files are on Hugging Face and listed in `media.json`. The
+Albert has approved the opening test and the full cut, and the QA report (gate 10d) is saved with no open CRITICAL or HIGH. The video meets or beats every row of `channel/BENCHMARK.md`, or `status.md` says why not. Big files are on Hugging Face and listed in `media.json`. The
 repo is merged. Any new flaw or rule is written back here, in RULES, SCRIPT_FLAWS and the checklists.

@@ -1,0 +1,54 @@
+# The benchmark video: Buffett pilot v6 (Albert, 13 Dec 2026: "really good... make this the benchmark")
+
+Every new video is measured against this one. Its first cut must be **at least this good**, not reach it after six
+versions. How to get there first time: `channel/FIRST_CUT.md`. Every mistake made on the way from v1 to v6, and what
+now stops each one: `channel/PILOT_LESSONS.md`.
+
+**"The Real Engine Behind Warren Buffett's Fortune"**, folder `content/2026-12-12-buffett-real-engine/`.
+- Files: Hugging Face `Greattests/youtube-studio-media`, `videos/2026-12-12-buffett-real-engine/` (`final/upload-1080p.mp4`,
+  `final/master-1080p.mp4`, `previews/v6-phone-720p.mp4`; list in the folder's `media.json`).
+- Script: `script.md` draft 7, with a Sources line beside every fact. Pictures: `visuals/spec.py` + `visuals/hook_page.py`.
+  Voice: `voice/lines.json`, `voice/sentences.json`. Upload text: `UPLOAD.md`, `metadata.json`.
+- Every review and check it passed: `audits/` (scorecards, fact diffs, listen-backs, seam check, final check, QA report).
+
+## What good looks like (watch it before you write a new video)
+- **Story:** a question in the hook ("how did he really get rich?"), then a misconception taken apart. Chapters turn:
+  what float is, how he got it, what it bought, what researchers found, the other side, the real engine, what to watch.
+  Every chapter opens with a bridge from the last (M19) and closes on something new on screen (P20).
+- **Words:** one person telling a story (R10). Every number is dated and sourced and the same on screen and in the
+  voice. One name per company in a sentence. Actions are given to whoever does them (M16-M18). There's an "other side"
+  chapter, and no advice.
+- **Pictures:** an illustrated period scene for every paragraph (54 backgrounds; none used more than twice except the
+  plain paper card), cards and stamps that land on the words, charts that say what the voice says, real people drawn and
+  labelled in the right era, a chapter title shown alone at each clean cut (P21).
+- **Voice:** Chatterbox voice D at the R13 settings. Four takes a line, picked as one performance. Gaps follow the
+  meaning. Punches and sparse effects in the hook only. No music.
+
+## The numbers to meet or beat
+| Measure | v6 | Where it is measured | Target for a new video |
+|---|---|---|---|
+| Length | 16:44 (hook 45 s) | final_check | 12-16 min (CHANNEL) |
+| Words | 2,695 in 176 lines (hook 119) | voice/lines.json | ~150 words a minute |
+| Visual changes | 17.5 a minute (280 beats, 70 paragraphs) | build.py output | 15+ (R1); 25+ in the first 45 s |
+| Chapter breaks | 7, each with a bridge line and a clean cut | seam_stills.py | every break |
+| Holds into a chapter (HIGH) | **0** (v5 had 2) | seam_stills.py before render, final_check.py after | 0 |
+| Holds of 8 s+ (MEDIUM) | 4-5 | seam_stills.py / final_check.py | 5 or fewer, each answered in status.md |
+| Loudness / true peak | -16.2 LUFS / -1.1 dBTP | final_check | -17 to -12 LUFS, peak at or below -1 dBTP |
+| Sync, black, dead air | none | final_check | none |
+| Number misreads by the voice | **0** | listen_check (NUMBER?) | 0 |
+| Listen-back flags | 49 of 167 body lines (UNCLEAR?, RUSHED END?, ENDS RISING?) | listen_check | each one listened to; fewer than v6 |
+| Script scorecard | 80 (round 3, facts PASS; the hook-length exception was Albert's call) | cold review | **85+ with facts PASS** |
+| Known-wrong wordings | 0 | ai_tells.py KNOWN-WRONG | 0 |
+| QA report | 0 CRITICAL, 0 HIGH | qa_report.py | 0 CRITICAL, 0 HIGH |
+| Cost | voice ~$2 in all (v5 $1.85 + v6 $0.12); images on the free Cloudflare tier | sessions/costs.csv | about $1-2 a video |
+| Albert's notes on the version shown | v5: 8; v6: none beyond "really good" | his watch-through | aim for none on the first cut |
+
+## Where v6 is still not the ceiling (raise the bar here, don't copy it)
+- The scorecard stopped at 80 after three rounds. A new script must reach 85 with facts PASS.
+- The hook asks its question at about 37 s. Albert accepted this for the pilot only; R2 (question by 0:30) applies to
+  every new video.
+- There are 4-5 held pictures of 8-10 s (9:28, 9:38, 11:05, 12:21). Albert didn't flag them, but a new video should have
+  fewer.
+- Many of the voice lines flagged by the listen-back are v5 takes Albert accepted. A new video's picks should give fewer
+  flags.
+- No music yet (waiting for Albert to pick a licensed track), and no Shorts (blocked: ROADMAP "Before video 2").

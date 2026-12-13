@@ -1,0 +1,65 @@
+# First cut at benchmark quality: how to make v1 as good as the pilot's v6
+
+The pilot needed six versions because most problems were found after a render, by Albert. Every one of them can now be
+found earlier (`channel/PILOT_LESSONS.md` lists them all). This page is the playbook: **at each stage, what has to be
+true before you move on, and which tool proves it.** The gates and their order are in `channel/QUALITY_STANDARD.md`;
+this page doesn't replace them, it says how to pass each one first time. The target is `channel/BENCHMARK.md`.
+
+**Rule of thumb:** a problem costs minutes at the outline, an hour at the script, a voice job at the lines, and a render
+plus Albert's time after the cut. Push every check as early as it can go.
+
+## Before a sentence is written (gates 1-1b)
+- [ ] Watch the benchmark video (`previews/v6-phone-720p.mp4`) and read `BENCHMARK.md`, `PILOT_LESSONS.md` and `SCRIPT_FLAWS.md`.
+- [ ] Sources first: every number you plan to use is in a primary source, with its date, saved in `script.md` Sources.
+- [ ] `outline.md` (template): main question by 0:30 (R2; the pilot's 37 s was a one-off), a misconception, chapters
+      that each **turn**, a midpoint flip, an "other side" chapter, a planted ending. **Write each chapter's bridge
+      line here** (M19).
+- [ ] A fresh agent can say the main question and each chapter's turn from the outline alone.
+
+## Writing the script (gates 2-4): pass the scorecard first time
+- [ ] Write it as one person telling a story (R10): link lines with *when / and / so / but / which*; no headline
+      fragments, no bullet-point runs, no announcer cues.
+- [ ] Every chapter opens with its bridge line and ends on a line that can carry a new picture.
+- [ ] One name per company in a sentence. Give every action to the person or firm that does it. Name the business, not
+      the thing (M16-M18).
+- [ ] Read every list aloud: its items must share one grammar (F26).
+- [ ] `python pipeline/qa/ai_tells.py script.md`: FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS, MONTH WITHOUT
+      A YEAR and **KNOWN-WRONG** (every wording Albert ever corrected) all empty.
+- [ ] Read the whole script aloud as one passage, then check SCRIPT_FLAWS A, B and C line by line.
+- [ ] Cold review (`pipeline/qa/cold_review_prompt.md`) by a fresh agent: aim for **85+ with facts PASS in round 1**.
+      After every rewrite run `fact_diff.py`: only the intended changes.
+
+## Lines and pictures (gates 5-7b): find picture problems on the page, not in the render
+- [ ] `prep_lines.py`, then `say.py --check`: every year, number and name reads right. A new name gets a one-line voice
+      test first.
+- [ ] Plan the spec with the voice in mind: a new overlay or picture at least every ~4 s, a second reveal (`frac`) in
+      any sentence over ~5 s, **a step with `frac` ~0.6 on the last line of every chapter**, and **each chapter's
+      first cards with `frac` ~0.15** so the chapter title shows alone at a clean cut (P20, P21).
+- [ ] Every named person is drawn and labelled in the right era and at the right age. Backgrounds: no lettering, no
+      border, the right era, none used more than twice. Charts and labels say exactly what the voice says.
+- [ ] `render_video.py VIDEO WORK --stills` builds the pages from the real timings (use estimated timings from
+      `stills_prep.py timings` before the voice exists). Look at every still against SCRIPT_FLAWS E, then run the fresh-agent
+      picture review (`visual_review_prompt.md`).
+- [ ] **Gate 7b, `python pipeline/qa/seam_stills.py WORK`** (about 9 min, once the voice is built):
+      - hold map: **0 HIGH** (no hold into a chapter); answer every MEDIUM (8 s+);
+      - look at every seam sheet: the last second of each chapter ends on something new; a clean cut; the chapter title
+        alone; no overlaps (P5, P19). Fix, rebuild `--stills`, run again.
+
+## Voice (gate 8): no take Albert would catch
+- [ ] Four takes a line at R13; `pick_takes.py` over all of them; hook gaps by meaning; at most 4% speed-up.
+- [ ] `listen_check.py` on hook and body: **0 NUMBER?**; listen to every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT?
+      line, and swap the take where it sounds wrong (V11, V12). Fewer flags than the benchmark's 49.
+- [ ] Then run `seam_stills.py` again on pages built from the real timings, if it last ran on estimates.
+
+## Opening test, render and the cut Albert sees (gates 9-10d)
+- [ ] 45-second opening test; Albert approves.
+- [ ] `render_video.py VIDEO WORK --chunks` (the final-file check runs at the end).
+- [ ] `final_check.py`: 0 CRITICAL, 0 HIGH. Its holds should match the seam check's; if one is new, find out why.
+- [ ] `qa_report.py` with the final check and both listen-backs: 0 CRITICAL, 0 HIGH. Answer every MEDIUM in `status.md`.
+- [ ] Compare with `BENCHMARK.md` row by row. Anything worse than v6 gets fixed or explained before Albert watches.
+- [ ] Send Albert the phone copy, the upload copy and the QA report.
+
+## After Albert watches
+Each note becomes, the same day: a row in `PILOT_LESSONS.md` (or the video's own lessons), a flaw in SCRIPT_FLAWS, a
+wrong wording in `known_wrong.tsv` where it is words, an automatic check where one is possible, and a checklist line.
+A new version re-voices only the changed lines (one job, four seeds) and re-renders with `--chunks`.
