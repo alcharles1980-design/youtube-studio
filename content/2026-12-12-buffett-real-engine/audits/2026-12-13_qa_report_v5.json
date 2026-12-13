@@ -1,0 +1,648 @@
+{
+ "title": "Buffett v5 (test of the new gates)",
+ "inputs": {
+  "file check": "v5_master.json",
+  "listen-back": [
+   "v5_listen_hook.json",
+   "v5_listen_body.json"
+  ]
+ },
+ "counts": {
+  "CRITICAL": 0,
+  "HIGH": 2,
+  "MEDIUM": 37,
+  "LOW": 24
+ },
+ "items": [
+  {
+   "sev": "HIGH",
+   "t0": 615.0,
+   "t1": 621.2,
+   "kind": "HELD PICTURE INTO CHAPTER",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 6.2 s, then the chapter at 10:21.0 starts",
+   "fix": "end the chapter on a new picture or a closing card that lands on the last words, then a clean cut (P20, P21, M19)"
+  },
+  {
+   "sev": "HIGH",
+   "t0": 787.0,
+   "t1": 794.6,
+   "kind": "HELD PICTURE INTO CHAPTER",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 7.6 s, then the chapter at 13:14.0 starts",
+   "fix": "end the chapter on a new picture or a closing card that lands on the last words, then a clean cut (P20, P21, M19)"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 18.5,
+   "t1": 18.5,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"Omaha.\" 0.36s: script \"The whole thing started back in 1967, with an 8.6 million dollar deal in Omaha.\" / heard \"The  whole  thing  started  back  in  1967  with  an  $8 .6  million  deal  in  Omaha.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 37.1,
+   "t1": 37.1,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"money.\" 0.26s ENDS RISING? pitch +11%: script \"What they found instead was a simple way of investing, powered by that pile of money.\" / heard \"What  they  found  instead  was  a  simple  way  of  investing,  powered  by  that  pile  of  money.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 62.1,
+   "t1": 62.1,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 0.93",
+   "what": "ENDS RISING? pitch +15%: script \"Every January, a hundred families each drop one coin into its box, and in return the stall promises to fix their roofs if a storm damages them that year.\" / heard \"Every  January,  100  families  each  drop  one  coin  into  its  box,  and  in  return,  the  stall  promises  to  fix  their  roofs  if  a  storm  damages  them  that  year.  The\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 103.3,
+   "t1": 103.3,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.91",
+   "what": "UNCLEAR? float.: script \"Insurers call that money float.\" / heard \"Insurers  call  that  money  float.  If\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 144.9,
+   "t1": 144.9,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.92",
+   "what": "RUSHED END? \"difference.\" 0.40s: script \"If it's over 100, they lost money, and the insurer has to hope its investments make up the difference.\" / heard \"If  it's  over  a  hundred,  they  lost  money,  and  the  insurer  has  to  hope  its  investments  make  up  the  difference.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 172.7,
+   "t1": 172.7,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"interest.\" 0.40s: script \"It's like taking out a loan where the lender pays you the interest.\" / heard \"It's  like  taking  out  a  loan  where  the  lender  pays  you  the  interest.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 240.5,
+   "t1": 240.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? later: script \"Buffett put his to work in shares and, later, in entire businesses, from railways and power companies to factories and shops.\" / heard \"Buffett  put  his  to  work  in  shares,  and  later  in  entire  businesses,  from  railways  and  power  companies  to  factories  and  shops.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 321.8,
+   "t1": 321.8,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? Never: script \"Much later, he called that sale a mistake: never sell a stake in a company you can see is wonderful.\" / heard \"Much  later,  he  called  that  sale  a  mistake.  Never  sell  a  stake  in  a  company  you  can  see  is  wonderful.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 439.1,
+   "t1": 439.1,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? down ENDS FLAT? pitch +0%: script \"A new boss, Jack Byrne, was brought in to rescue it, and in July that year Berkshire started buying the beaten-down shares.\" / heard \"A  new  boss,  Jack  Byrne,  was  brought  in  to  rescue  it,  and  in  July  that  year,  Berkshire  started  buying  the  beaten  down  shares.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 446.7,
+   "t1": 446.7,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"company.\" 0.32s: script \"By 1980, Berkshire owned roughly a third of the company.\" / heard \"By  1980,  Berkshire  owned  roughly  a  third  of  the  company.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 461.2,
+   "t1": 461.2,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"Berkshire.\" 0.22s: script \"Jain built a reinsurance business that takes on the kind of risks few others will touch, and he became one of the most important people at Berkshire.\" / heard \"Jain  built  a  reinsurance  business  that  takes  on  the  kind  of  risks  few  others  will  touch,  and  he  became  one  of  the  most  important  people  at  Berkshire.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 461.6,
+   "t1": 470.2,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 8.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 481.2,
+   "t1": 481.2,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.90",
+   "what": "UNCLEAR? paid, upfront,: script \"Risks like that come with big premiums, paid up front, which meant even more float.\" / heard \"Risks  like  that  come  with  big  premiums  paid  upfront,  which  meant  even  more  float.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 498.8,
+   "t1": 498.8,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.87",
+   "what": "RUSHED END? \"-insurer.\" 0.36s: script \"Then in 1998 came General Re, a giant reinsurer.\" / heard \"Then  in  1998  came  General  Re,  a  giant  re -insurer.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 503.0,
+   "t1": 503.0,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? thirds ENDS RISING? pitch +5%: script \"By the end of that year Berkshire's float had reached about 22.8 billion dollars, with General Re bringing roughly two thirds of it.\" / heard \"By  the  end  of  that  year,  Berkshire's  float  had  reached  about  $22 .8  billion,  with  General  Re  bringing  roughly  two  thirds  of  it.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 547.5,
+   "t1": 547.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? that's: script \"By our arithmetic, that's growth of about 17 percent a year, for 58 years.\" / heard \"By  our  arithmetic,  that's  growth  of  about  17 %  a  year  for  58  years.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 560.5,
+   "t1": 560.5,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"railway.\" 0.26s: script \"With that much money behind it, Berkshire could take on something as big as a railway.\" / heard \"With  that  much  money  behind  it,  Berkshire  could  take  on  something  as  big  as  a  railway.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 565.8,
+   "t1": 575.4,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 9.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 575.8,
+   "t1": 584.2,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 8.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 592.7,
+   "t1": 592.7,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +4%: script \"So the money behind Berkshire cost less than nothing that year.\" / heard \"So  the  money  behind  Berkshire  cost  less  than  nothing  that  year.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 596.6,
+   "t1": 596.6,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.98",
+   "what": "UNCLEAR? alone,: script \"The railway has paid off ever since, and in 2025 alone BNSF paid Berkshire 4.4 billion dollars in dividends.\" / heard \"The  railway  has  paid  off  ever  since  and  in  2025  alone,  BNSF  paid  Berkshire  $4 .4  billion  in  dividends.  That's\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 621.4,
+   "t1": 621.4,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.77",
+   "what": "UNCLEAR? Frisini,, Haye, -Petterson, published RUSHED END? \"Alpha.\" 0.18s: script \"Three researchers, Andrea Frazzini, David Kabiller and Lasse Heje Pedersen, published a paper in 2018 called Buffett's Alpha.\" / heard \"Three  researchers,  Andrea  Frisini,  David  Caballer  and  Lasse  Haye -Petterson  published  a  paper  in  2018  called  Buffett's  Alpha.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 630.3,
+   "t1": 630.3,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +30%: script \"They wanted to know where Berkshire's extra return came from.\" / heard \"They  wanted  to  know  where  Berkshire's  extra  return  came  from.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 654.0,
+   "t1": 654.0,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.82",
+   "what": "UNCLEAR? sharp: script \"Its Sharpe ratio, which measures the return you get for each unit of risk, was 0.79, compared with 0.49 for the stock market as a whole.\" / heard \"Its  sharp  ratio,  which  measures  the  return  you  get  for  each  unit  of  risk  was  0 .79  compared  with  0 .49  for  the  stock  market  as  a  whole.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 654.8,
+   "t1": 663.0,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 8.2 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 679.5,
+   "t1": 679.5,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"average.\" 0.38s: script \"A big part of that borrowing was float, which they estimated made up about 35 percent of Berkshire's liabilities on average.\" / heard \"A  big  part  of  that  borrowing  was  float,  which  they  estimated  made  up  about  35 %  of  Berkshire's  liabilities  on  average.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 687.8,
+   "t1": 687.8,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +8%: script \"And that money was cheap.\" / heard \"And  that  money  was  cheap.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 708.7,
+   "t1": 708.7,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +36%: script \"On average, about two thirds was in businesses it owned outright, and about a third in public shares.\" / heard \"On  average,  about  two -thirds  was  in  businesses  it  owned  outright  and  about  a  third  in  public  shares.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 730.6,
+   "t1": 730.6,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? because: script \"One is that calm, boring stocks tend to pay more than their risk suggests, because investors who can't borrow buy riskier stocks instead, and push their prices up.\" / heard \"One  is  that  calm,  boring  stocks  tend  to  pay  more  than  their  risk  suggests  because  investors  who  can't  borrow  buy  riskier  stocks  instead  and  push  their  prices  up.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 731.0,
+   "t1": 739.8,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 8.8 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 748.1,
+   "t1": 748.1,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"performance.\" 0.40s: script \"So the researchers built a rule-based portfolio of that kind of stock and applied the same leverage, and it explained much of Berkshire's performance.\" / heard \"So  the  researchers  built  a  rule -based  portfolio  of  that  kind  of  stock  and  applied  the  same  leverage  and  it  explained  much  of  Berkshire's  performance.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 783.5,
+   "t1": 783.5,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"formula.\" 0.34s: script \"None of this makes his genius just a formula.\" / heard \"None  of  this  makes  his  genius  just  a  formula.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 804.6,
+   "t1": 804.6,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +3%: script \"Even Berkshire's own insurers had bad years, and plenty of other insurers regularly lose money on their policies and end up paying dearly for their float.\" / heard \"Even  Berkshire's  own  insurers  had  bad  years  and  plenty  of  other  insurers  regularly  lose  money  on  their  policies  and  end  up  paying  dearly  for  their  float.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 863.2,
+   "t1": 863.2,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +31%: script \"A reputation like that takes decades to earn.\" / heard \"A  reputation  like  that  takes  decades  to  earn.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 886.8,
+   "t1": 886.8,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.96",
+   "what": "UNCLEAR? took: script \"Keeping the float cheap for decades, and backing businesses like GEICO when others had given up on them, took a kind of judgement that no formula supplies.\" / heard \"Keeping  the  float  cheap  for  decades  and  backing  businesses  like  GEICO  when  others  had  given  up  on  them  took  a  kind  of  judgment  that  no  formula  supplies.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 900.3,
+   "t1": 900.3,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? often: script \"Berkshire's insurers collected other people's money before the bills came due, often at less than no cost.\" / heard \"Berkshire's  insurers  collected  other  people's  money  before  the  bills  came  due  often  at  less  than  no  cost.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 940.9,
+   "t1": 940.9,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.97",
+   "what": "UNCLEAR? Greg: script \"But in the third quarter, underwriting profit fell by more than 40 percent from a year earlier.\" / heard \"But  in  the  third  quarter,  underwriting  profit  fell  by  more  than  40 %  from  a  year  earlier.  Greg\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 0.0,
+   "t1": 0.0,
+   "kind": "NOT TRANSCRIBED",
+   "source": "whisper",
+   "conf": "match 0.00",
+   "what": "heard differently: script \"176 billion dollars of other people's money.\" / heard \"\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 25.8,
+   "t1": 31.2,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 71.3,
+   "t1": 71.3,
+   "kind": "ENDS FLAT",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS FLAT? pitch +0%: script \"The coins all come in at the start of the year, but the storms don't, and that gap in timing is where this whole story begins.\" / heard \"The  coins  all  come  in  at  the  start  of  the  year,  but  the  storms  don't,  and  that  gap  in  timing  is  where  this  whole  story  begins.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 89.1,
+   "t1": 89.1,
+   "kind": "ENDS FLAT",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS FLAT? pitch -1%: script \"A few take years, because someone disputes the bill, a lawyer gets involved, or the damage only shows up much later.\" / heard \"A  few  take  years  because  someone  disputes  the  bill,  a  lawyer  gets  involved,  or  the  damage  only  shows  up  much  later.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 223.6,
+   "t1": 229.0,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 229.1,
+   "t1": 229.1,
+   "kind": "ENDS FLAT",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS FLAT? pitch +0%: script \"In the other years, the float did cost something.\" / heard \"In  the  other  years,  the  float  did  cost  something.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 279.2,
+   "t1": 284.2,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 346.9,
+   "t1": 346.9,
+   "kind": "WORDS DIFFER",
+   "source": "whisper",
+   "conf": "match 0.80",
+   "what": "heard differently: script \"Buffett said 11 dollars and 50 cents, and Stanton agreed.\" / heard \"Buffett  said  $11 .50,  and  Stanton  agreed.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 386.8,
+   "t1": 386.8,
+   "kind": "ENDS FLAT",
+   "source": "whisper",
+   "conf": "match 0.95",
+   "what": "ENDS FLAT? pitch +1%: script \"Berkshire paid 8.6 million dollars for National Indemnity, an Omaha insurer founded by Jack Ringwalt, along with a smaller sister company.\" / heard \"Berkshire  paid  $8 .6  million  for  National  Indemnity,  an  Omaha  insurer  founded  by  Jack  Ringwald,  along  with  a  smaller  sister  company.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 416.6,
+   "t1": 423.2,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 6.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 493.5,
+   "t1": 493.5,
+   "kind": "ENDS FLAT",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS FLAT? pitch +0%: script \"From then on, every six-month car policy it sold added to the box.\" / heard \"From  then  on,  every  six -month  car  policy  it  sold  added  to  the  box.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 524.4,
+   "t1": 530.8,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 6.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 537.4,
+   "t1": 545.0,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 7.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 547.6,
+   "t1": 552.6,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 663.4,
+   "t1": 668.6,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.2 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 680.2,
+   "t1": 687.6,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 7.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 701.2,
+   "t1": 708.6,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 7.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 709.4,
+   "t1": 715.6,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 6.2 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 725.0,
+   "t1": 730.4,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 739.9,
+   "t1": 739.9,
+   "kind": "ENDS FLAT",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS FLAT? pitch +0%: script \"The other is that profitable, steady, well-run companies tend to beat the market, especially when you buy them at a fair price.\" / heard \"The  other  is  that  profitable,  steady,  well -run  companies  tend  to  beat  the  market,  especially  when  you  buy  them  at  a  fair  price.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 740.4,
+   "t1": 748.0,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 7.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 778.0,
+   "t1": 783.4,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 918.6,
+   "t1": 923.6,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 946.6,
+   "t1": 953.2,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 6.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  }
+ ]
+}

@@ -22,6 +22,10 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 - Join with the concat demuxer and `-c copy`; add sound with `-map 0:v -map 1:a -c:v copy -c:a aac -af apad -shortest`.
 - Time each scene to its narration line: generate the voice per line first, then size the scenes (`durs.json`).
 - Before any full render, draw the busiest frame of each scene at full size and look at it.
+- After every render (gates 10b-10d): `pipeline/qa/final_check.py` (runs inside the render; the file itself: held or frozen
+  pictures, a hold that runs into a chapter, black, dead air, loudness, sync), `pipeline/qa/gemini_review.py` (Gemini watches
+  and listens with the script beside it) and `pipeline/qa/qa_report.py` (one report, one severity scale, one fix list).
+  A new version re-films only changed paragraphs: `render_video.py --chunks` (engine README).
 
 ## Where big files go
 - Never in git (see `.gitignore`). Finished videos, narration and renders: private Hugging Face dataset `Greattests/youtube-studio-media`, folder `videos/<video folder>/` (created 12 Dec 2026), listed in each video's `media.json`.

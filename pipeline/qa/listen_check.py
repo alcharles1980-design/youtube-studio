@@ -1,7 +1,7 @@
 """Listen-back check: transcribe the voice-over with Whisper and flag sentences that don't come back as written.
 Catches mispronounced names, wrong years, swallowed words, and (13 Dec 2026) unclear words, rushed last words and
 statements that don't fall at the end. Free (faster-whisper, CPU). Every flag is a 'listen to this', not an automatic fail.
-usage: python listen_check.py audio.wav sentences.json [out.md]
+usage: python listen_check.py audio.wav sentences.json [out.md]   (also writes out.json for qa_report.py)
 sentences.json = [{"text":..., "t0":..., "dur":...}, ...] (from pipeline/voice/assemble.py: hook_sentences.json or body_sentences.json)."""
 import json, re, sys, difflib
 import os
@@ -23,6 +23,8 @@ def words(s):
 def nums(s):
     """Every number as digits (13 Dec 2026: a take said "$76 billion" for "$176 billion" and the word check, which
     treats all numbers as '#', missed it). Spoken-out numbers in Whisper's text are rare; it writes digits."""
+    s = re.sub(r'(\d)\s*,\s*(?=\d{3}\b)', r'\1', s)   # Whisper writes "$10 ,000"
+    s = re.sub(r'(\d+) dollars? and (\d{1,2}) cents?', lambda m: f'{m.group(1)}.{int(m.group(2)):02d}', s)   # "$11.50"
     s = s.replace(',', '')
     s = re.sub(r'(\d)\s*\.\s*(\d)', r'\1.\2', s)
     return sorted(re.findall(r'\d+(?:\.\d+)?', s))
@@ -55,7 +57,10 @@ def main(wav, sj, out=None):
         heard = ' '.join(w for s, e, w, p in W if r['t0'] - 0.25 <= (s + e) / 2 < r['t0'] + r['dur'] - 0.05)
         exp, got = words(r['text']), words(heard)
         sim = difflib.SequenceMatcher(None, exp, got).ratio()
-        bad_num = nums(r['text']) != nums(heard) and nums(heard)
+        # every number in the script must be heard (13 Dec 2026: spelled-out words the script keeps as words, "a hundred",
+        # come back as digits, so extra heard numbers are not a fault; a missing or changed one is)
+        hn = nums(heard); hn += [x.split('.')[0] for x in hn if '.' in x]   # "11 dollars and three eighths" heard as "$11.38"
+        bad_num = bool(hn) and any(nums(r['text']).count(x) > hn.count(x) for x in set(nums(r['text'])))
         flags = []
         if bad_num: flags.append('NUMBER?')
         # 13 Dec 2026 (Albert's v5 watch-through): a slurred "Risks" came back as the right word, so the text check passed.
@@ -84,7 +89,10 @@ def main(wav, sj, out=None):
     for sim, t, h, t0 in sorted(rep, key=rank):
         lines.append(f"- {int(t0//60)}:{t0%60:04.1f} ({sim:.2f})\n  - script: {t}\n  - heard:  {h}")
     txt = '\n'.join(lines); print(txt)
-    if out: open(out, 'w').write(txt)
+    if out:
+        open(out, 'w').write(txt)
+        json.dump([dict(t0=round(t0, 2), sim=round(sim, 3), flags=t.split(' | ')[0] if ' | ' in t else '', text=t.split(' | ')[-1], heard=h)
+                   for sim, t, h, t0 in sorted(rep, key=rank)], open(re.sub(r'\.md$', '', out) + '.json', 'w'), indent=1)
 
 if __name__ == '__main__':
     main(*sys.argv[1:])

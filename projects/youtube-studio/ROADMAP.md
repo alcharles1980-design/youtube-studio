@@ -12,8 +12,9 @@ Each item is a gap a fresh session hit when planning "How index funds took over 
 5. Hook page: a stub `visuals/hook_page.py` in `content/_template/` with generic scene types, and a short "how to write a
    hook page" note (the pilot's is a hand-written animation).
 6. `research/video-notes/watchrun.py`: take the watch list, output folder and tool path as arguments.
-7. `listen_check.py`: the NUMBER? flag fires when Whisper writes digits for spoken words ("$11.50" for "11 dollars and
-   50 cents", "100" for "a hundred", "10th" for "tenth"): 7 false flags on v5. Normalise both sides to digits first.
+7. `listen_check.py`: the NUMBER? flag fired when Whisper wrote digits for spoken words. Partly fixed 13 Dec 2026: Whisper's
+   "10 ,000" is joined and only a script number missing from what was heard is flagged ("a hundred" -> "100" no longer
+   fires), and "11 dollars and 50 cents" is read as 11.50. Done.
 8. A stills check that flags stamps past x 1920 and stamps overlapping each other or the headline (v5 review: 3 cases).
 9. Shorts plan and tools: research/2026-12-13_shorts-tools.md (on hold until Albert has seen v5).
 Done on 13 Dec 2026: voice job crash (ONLY) fixed; `pipeline/voice/launch_job.py`; seeds job writes its own tar;

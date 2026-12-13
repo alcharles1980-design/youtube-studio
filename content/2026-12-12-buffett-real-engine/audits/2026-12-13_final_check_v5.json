@@ -1,0 +1,330 @@
+{
+ "file": "master-1080p.mp4",
+ "duration": 993.63,
+ "size": "1920x1080",
+ "fps": 30.0,
+ "audio_rate": "48000",
+ "video_s": 993.63,
+ "audio_s": 993.63,
+ "lufs": -16.1,
+ "true_peak": -1.1,
+ "lra": 3.0,
+ "peak_db": -1.06655,
+ "clipped": null,
+ "freezes": [],
+ "silences_over_2s": [
+  [
+   988.86,
+   993.64
+  ]
+ ],
+ "holds": [
+  [
+   25.8,
+   31.2
+  ],
+  [
+   223.6,
+   229.0
+  ],
+  [
+   279.2,
+   284.2
+  ],
+  [
+   416.6,
+   423.2
+  ],
+  [
+   461.6,
+   470.2
+  ],
+  [
+   524.4,
+   530.8
+  ],
+  [
+   537.4,
+   545.0
+  ],
+  [
+   547.6,
+   552.6
+  ],
+  [
+   565.8,
+   575.4
+  ],
+  [
+   575.8,
+   584.2
+  ],
+  [
+   615.0,
+   621.2
+  ],
+  [
+   654.8,
+   663.0
+  ],
+  [
+   663.4,
+   668.6
+  ],
+  [
+   680.2,
+   687.6
+  ],
+  [
+   701.2,
+   708.6
+  ],
+  [
+   709.4,
+   715.6
+  ],
+  [
+   725.0,
+   730.4
+  ],
+  [
+   731.0,
+   739.8
+  ],
+  [
+   740.4,
+   748.0
+  ],
+  [
+   778.0,
+   783.4
+  ],
+  [
+   787.0,
+   794.6
+  ],
+  [
+   918.6,
+   923.6
+  ],
+  [
+   946.6,
+   953.2
+  ]
+ ],
+ "items": [
+  {
+   "level": "HIGH",
+   "kind": "HELD PICTURE INTO CHAPTER",
+   "t0": 615.0,
+   "t1": 621.2,
+   "at": "10:15.0-10:21.2",
+   "what": "nothing new on screen for 6.2 s, then the chapter at 10:21.0 starts",
+   "fix": "end the chapter on a new picture or a closing card that lands on the last words, then a clean cut (P20, P21, M19)"
+  },
+  {
+   "level": "HIGH",
+   "kind": "HELD PICTURE INTO CHAPTER",
+   "t0": 787.0,
+   "t1": 794.6,
+   "at": "13:07.0-13:14.6",
+   "what": "nothing new on screen for 7.6 s, then the chapter at 13:14.0 starts",
+   "fix": "end the chapter on a new picture or a closing card that lands on the last words, then a clean cut (P20, P21, M19)"
+  },
+  {
+   "level": "MEDIUM",
+   "kind": "HELD PICTURE",
+   "t0": 461.6,
+   "t1": 470.2,
+   "at": "7:41.6-7:50.2",
+   "what": "nothing new on screen for 8.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "MEDIUM",
+   "kind": "HELD PICTURE",
+   "t0": 565.8,
+   "t1": 575.4,
+   "at": "9:25.8-9:35.4",
+   "what": "nothing new on screen for 9.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "MEDIUM",
+   "kind": "HELD PICTURE",
+   "t0": 575.8,
+   "t1": 584.2,
+   "at": "9:35.8-9:44.2",
+   "what": "nothing new on screen for 8.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "MEDIUM",
+   "kind": "HELD PICTURE",
+   "t0": 654.8,
+   "t1": 663.0,
+   "at": "10:54.8-11:03.0",
+   "what": "nothing new on screen for 8.2 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "MEDIUM",
+   "kind": "HELD PICTURE",
+   "t0": 731.0,
+   "t1": 739.8,
+   "at": "12:11.0-12:19.8",
+   "what": "nothing new on screen for 8.8 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 25.8,
+   "t1": 31.2,
+   "at": "0:25.8-0:31.2",
+   "what": "nothing new on screen for 5.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 223.6,
+   "t1": 229.0,
+   "at": "3:43.6-3:49.0",
+   "what": "nothing new on screen for 5.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 279.2,
+   "t1": 284.2,
+   "at": "4:39.2-4:44.2",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 416.6,
+   "t1": 423.2,
+   "at": "6:56.6-7:03.2",
+   "what": "nothing new on screen for 6.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 524.4,
+   "t1": 530.8,
+   "at": "8:44.4-8:50.8",
+   "what": "nothing new on screen for 6.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 537.4,
+   "t1": 545.0,
+   "at": "8:57.4-9:05.0",
+   "what": "nothing new on screen for 7.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 547.6,
+   "t1": 552.6,
+   "at": "9:07.6-9:12.6",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 663.4,
+   "t1": 668.6,
+   "at": "11:03.4-11:08.6",
+   "what": "nothing new on screen for 5.2 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 680.2,
+   "t1": 687.6,
+   "at": "11:20.2-11:27.6",
+   "what": "nothing new on screen for 7.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 701.2,
+   "t1": 708.6,
+   "at": "11:41.2-11:48.6",
+   "what": "nothing new on screen for 7.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 709.4,
+   "t1": 715.6,
+   "at": "11:49.4-11:55.6",
+   "what": "nothing new on screen for 6.2 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 725.0,
+   "t1": 730.4,
+   "at": "12:05.0-12:10.4",
+   "what": "nothing new on screen for 5.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 740.4,
+   "t1": 748.0,
+   "at": "12:20.4-12:28.0",
+   "what": "nothing new on screen for 7.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 778.0,
+   "t1": 783.4,
+   "at": "12:58.0-13:03.4",
+   "what": "nothing new on screen for 5.4 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 918.6,
+   "t1": 923.6,
+   "at": "15:18.6-15:23.6",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "level": "LOW",
+   "kind": "HELD PICTURE",
+   "t0": 946.6,
+   "t1": 953.2,
+   "at": "15:46.6-15:53.2",
+   "what": "nothing new on screen for 6.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  }
+ ],
+ "counts": {
+  "CRITICAL": 0,
+  "HIGH": 2,
+  "MEDIUM": 5,
+  "LOW": 16
+ }
+}

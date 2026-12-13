@@ -52,7 +52,10 @@ The detail lives in four files; this page is the map and the order:
 | 7 | **Pictures cold review** | check stills of every scene (estimated timings are fine; `pipeline/qa/stills_prep.py`) reviewed against SCRIPT_FLAWS E, plus stills either side of every chapter break (P20, P21); then a fresh agent with `pipeline/qa/visual_review_prompt.md`; REAL findings fixed and re-shot | SCRIPT_FLAWS "How to review the pictures" |
 | 8 | Voice | four takes a line at the R13 settings, `pick_takes.py`, `voice/hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body: no NUMBER? lines, and every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to and its take swapped where it sounds wrong (V11, V12) | `pipeline/voice/README.md` |
 | 9 | **Opening test** | first 45 s rendered with punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py`); Albert approves | |
-| 10 | Full render | `python pipeline/render/engine/render_video.py VIDEO WORK` (copy the new hook.wav/body.wav into WORK/voice first); frames spot-checked, including 0.5 s either side of every chapter break | |
+| 10 | Full render | `python pipeline/render/engine/render_video.py VIDEO WORK --chunks` (copy the new hook.wav/body.wav into WORK/voice first; for a new version of an old video seed the cache from the last render with `chunks.py seed`, so only changed paragraphs are filmed); frames spot-checked, including 0.5 s either side of every chapter break | `pipeline/render/engine/chunks.py` |
+| 10b | **Final-file check** | `pipeline/qa/final_check.py` (runs at the end of every render; `WORK/final_check.md`): no CRITICAL; every HIGH fixed (a held picture into a chapter, a frozen picture, black, a sync gap); each MEDIUM fixed or answered in `status.md` | measured on the file itself |
+| 10c | **Watch-and-listen review** | `pipeline/qa/gemini_review.py` on the phone copy: Gemini watches and hears it in about four-minute parts with the script beside it; each item is checked at its time before anything changes | Gemini free tier: ~20 parts a day |
+| 10d | **QA report** | `pipeline/qa/qa_report.py` merges 10b, 10c and the gate-8 listen-back into `audits/<date>_qa_report_<version>.md`: no CRITICAL or HIGH left before Albert watches; the report goes to him with the video | one list, one severity scale |
 | 11 | Package | thumbnail readable at phone size; title, description (first 2 lines carry the search words), chapters recomputed from the voice timings, tags; synthetic-voice line | `metadata.json`, `UPLOAD.md` |
 | 12 | Store | big files on Hugging Face (`media.json` updated); repo merged; `status.md` boxes ticked with dates | |
 | 13 | Albert's watch-through | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
@@ -100,5 +103,5 @@ yes (see `research/2026-12-13_writing-repos-review.md`).
 
 ## 6. Definition of done for any video
 Every box in its `status.md` is ticked with a date. Both cold reviews and the listen-back checks are saved in `audits/`.
-Albert has approved the opening test and the full cut. Big files are on Hugging Face and listed in `media.json`. The
+Albert has approved the opening test and the full cut, and the QA report (gate 10d) is saved with no open CRITICAL or HIGH. Big files are on Hugging Face and listed in `media.json`. The
 repo is merged. Any new flaw or rule is written back here, in RULES, SCRIPT_FLAWS and the checklists.
