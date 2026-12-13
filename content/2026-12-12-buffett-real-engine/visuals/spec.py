@@ -167,8 +167,8 @@ SPEC = [
  ]),
  dict(bg='paper', steps=[
    [{'k': 'float', 'show': 1}],
-   [{'k': 'float', 'show': 4}],
-   [{'k': 'float', 'show': 5}],
+   [{'k': 'float', 'show': 5, 'from': 1}],
+   [{'k': 'float', 'show': 6, 'from': 5}],
    [{'k': 'stamp', 't': 'OUR MATH: ≈17% A YEAR FOR 58 YEARS', 'c': 'red', 'x': 160, 'y': 200, 'r': -2}],
  ]),
  dict(bg='coins_klein4', cam=(1.05, 1.25, -0.3, 0.2), steps=[
