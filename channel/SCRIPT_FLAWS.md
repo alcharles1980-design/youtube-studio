@@ -32,6 +32,7 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | F22 | The same 4-word phrase said twice by accident | (Callbacks on purpose are fine: "the money he picked them with") | Say it once, or make the repeat deliberate | [auto] REPEATED 4-WORD |
 | F23 | Stock AI vocabulary | "delve", "pivotal", "tapestry", "seamless", "moreover", over 3 per 1,000 words (finance terms like "leverage" are fine when used as the finance term) | Plain words | [auto] AI-WORD DENSITY |
 | F24 | A sentence that leans on the one before or narrates the picture | "This means that...", "As you can see on screen..." | A listener who drifted for 3 seconds must still follow each sentence; the voice says what the picture can't | Read aloud |
+| F25 | A channel-context phrase that isn't true yet | "As always, this is for education only" in the channel's first video | "This video is for education only..." Say "as always", "welcome back", "last video" only when it is true. | [auto] CHANNEL-CONTEXT |
 | F12 | Bullet-point narration: a run of short, flat statements, each its own sentence, with no storyteller linking them (Albert: "just doesn't even seem natural") | "Every January, a hundred families each pay it one coin to cover their roofs for the year. The coins arrive now. The storms arrive later. Over the year a few roofs get damaged..." | "Every January, a hundred families each drop one coin into its box, and in return the stall promises to fix their roofs if a storm damages them that year. The coins all come in at the start of the year, but the storms don't, and that gap in timing is where this whole story begins." Tell it as a story: link cause and effect (because, so, but, which means), vary sentence length, and say why each fact matters. | Read each paragraph aloud: three or more short sentences in a row is a warning sign; script mean sentence length under ~14 words is too choppy (ai_tells.py first line) |
 
 ## B. Meaning slips: the sentence says something it doesn't mean
@@ -50,6 +51,9 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | M6b | A "which" clause in a list of figures attaches to the wrong one | "73 billion by 2012, which Buffett said was the tenth year in a row of profitable underwriting" | "73 billion by 2012, the year Buffett said his insurers made an underwriting profit for the tenth year in a row" |
 | M11 | Time order unclear: sounds as if B happened after A | "...died on December 1st. When researchers took his record apart..." (the paper is from 2018) | "Years before that, a team of researchers took his record apart, and they found no magic." |
 | M10 | Same point made twice in a row | "never had to be paid back all at once" then "never had to hand it back in a hurry" | Keep one |
+| M12 | A pointer word with nothing to point back to | "spotting those companies first" (no companies named nearby) | Name them: "spotting businesses like GEICO before others did". |
+| M13 | A seam: one line settles a point, the next reopens it as if it hadn't | "That doesn't make him just a formula." then "But if it's that simple, why...?" | Make the turn match: "But if the method can be written down, why doesn't every investor copy it?" |
+| M14 | Time runs backwards in a chain of events | "In 1986, he hired Ajit Jain..." then "Then, in 1976, GEICO came back" | Tell events in date order, or mark the jump back ("Ten years earlier..."). [auto] TIME RUNS BACKWARDS |
 
 ## C. Facts and numbers (rules R3, R5, R9)
 
@@ -64,9 +68,12 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | N7 | Overclaim a sharp viewer can attack, often in the hook | "Berkshire could invest all of it" (insurers must hold reserves; much sits in T-bills) | "Berkshire got to invest that money" |
 | N8 | A finding's mechanism misattributed to its source | "calm stocks pay more because investors prefer exciting ones" (the paper's reason: investors who can't borrow buy riskier stocks and push their prices up) | State the source's own reason; check the paper, not memory |
 | N9 | A money flow said too directly | "the money underneath the deal" (BNSF was bought by the parent, partly with shares, not straight from float) | "the money behind Berkshire" |
-| N10 | Words that go stale on a date | "last year" in a video watched in 2027; "without Buffett" for a year he was still chairman | Name the year; check every relative date against the upload date |
+| N10 | Words that go stale on a date | "last year", "since January", "late February" or a death date with no year, in a video watched in 2027; "without Buffett" for a year he was still chairman | Name the year; check every relative date against the upload date |
 | N11 | A fact changed by a rewrite | A flow pass changed the reason calm stocks pay more; "35 percent" became "about a third" | `python pipeline/qa/fact_diff.py git:<old>:script.md script.md` after every rewrite; every listed change must be intended and match Sources |
 | N12 | A number keeps its value but changes what it refers to, and the Sources note gets edited to match | "$10,000, over half of his savings" vs the old note "over half of ~$10,000 net worth": the reviewer flagged it; the re-check showed the script was right ($10,282 invested, ~65% of net worth) and the old note wrong | Re-read the source before changing either side; fact_diff.py now lists Sources edits; the reviewer reads every changed sentence with a number |
+| N13 | An unsupported link between two true facts | "...and the third quarter's drop fits that warning" (the source never connects them) | State both facts and let the viewer connect them, or cite a source that makes the link. |
+| N14 | One year's truth said as a rule | "Berkshire got to invest that money, and it cost them nothing" (true of 2025, not of every year: about half of 38 years were profitable) | Scope it: "And in 2025, instead of paying for it, Berkshire was paid..." |
+| N15 | A source note too thin to re-check | "Abel's letter on GEICO" with no wording or date; reinsurer "50 years" with no source | Every Sources line gives the document, its date and the figure or exact words used. No source, no claim: soften it ("for decades") or cut it. |
 
 ## D. Voice (synthetic narrator)
 
@@ -117,10 +124,18 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 4. Add every new kind of picture flaw to this section.
 
 ## How to review a script (before every voicing)
-1. `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS and FILLER must be empty; read each other flag aloud.
-2. Read the whole script aloud as one passage, then hunt sections A and B line by line.
-3. **Cold review** (rule R11): a fresh-context reviewer agent that has not seen the script works from
-   `pipeline/qa/cold_review_prompt.md`. It reports findings labelled REAL / cosmetic / safe-but-noted. Fix every
-   REAL finding, then save the review in `content/<video>/audits/`.
-4. After edits: rebuild voice/lines.json, check that no overlay step is lost and that the on-screen words still match (P6, P7).
-5. Add any new flaw to this file with its example.
+1. **Outline first** (gate 2a): `outline.md` exists and Albert or a reviewer has seen it before drafting.
+2. `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT and TIME RUNS BACKWARDS must be
+   empty; read every other flag aloud and fix or justify it.
+3. Read the whole script aloud as one passage, then hunt sections A, B and C line by line. For section C, put every number,
+   date, name and quote next to its Sources line (N4, N15): no source line, no claim.
+4. After ANY rewrite: `python pipeline/qa/fact_diff.py git:HEAD:<script> <script>`. Every change it lists must be intended
+   and sourced; save the output in `content/<video>/audits/`. A Sources line edited to match the script is a warning (N12):
+   re-read the source first.
+5. **Scorecard cold review** (rule R11): a fresh-context reviewer agent that has not seen the script works from
+   `pipeline/qa/cold_review_prompt.md`. Pass = 85 or more with fact integrity PASS. Fix every REAL finding and re-score,
+   at most 3 rounds; after that the open findings go to Albert. A reviewer can be wrong too: check its fact claims against
+   the source before changing the script (the pilot's $10,000 "fail" was the old note's error). Save each round in `audits/`.
+6. After edits: rebuild voice/lines.json, check that no overlay step is lost and that the on-screen words still match (P6, P7).
+7. Add any new flaw to this file the same session, with its example and, where it can be caught by code, a check in
+   `ai_tells.py` or `fact_diff.py`.

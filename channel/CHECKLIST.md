@@ -39,7 +39,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R7 House visual language: newsprint charts, highlighted document crops, Analyst analogies, chapter cards
 - [ ] R8 No sponsor before chapter 1; no abrupt ending
 - [ ] R9 Facts from primary sources only; nothing reused from other videos
-- [ ] R10 Narration sounds like one person talking: ai_tells.py R10 FRAGMENTS and FILLER empty; script read aloud as one passage
+- [ ] R10 Narration sounds like one person talking: ai_tells.py R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT and TIME RUNS BACKWARDS empty; every other flag read aloud; script read aloud as one passage
 - [ ] R13 Punchy but flowing: livelier takes picked together (pick_takes.py), gaps by meaning, speed-up at most 4%, key-word punches, sparse effects, no wrong numbers in the listen-back; the opening is tested on its own first
 - [ ] R12 After every script change: every caption, card, chart label and source checked against its sentence; check stills of every scene reviewed against SCRIPT_FLAWS.md section E and by a fresh agent (pipeline/qa/visual_review_prompt.md); every named person drawn and labelled correctly; REAL findings fixed and re-shot
 - [ ] Story outline (outline.md) reviewed before the script; script cold-review scorecard 85+ with fact integrity PASS; fact_diff.py after every rewrite shows only intended changes

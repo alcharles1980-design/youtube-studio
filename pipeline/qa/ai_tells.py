@@ -132,3 +132,28 @@ AIW = ['delve', 'leverage', 'leveraging', 'seamless', 'robust', 'tapestry', 'tes
        'nuanced', 'profound', 'transformative', 'unprecedented', 'groundbreaking', 'invaluable', 'commendable', 'enduring', 'beacon']
 hits = [w for w in toks if w in AIW]
 print(f"\nAI-WORD DENSITY (F23): {per1k(len(hits)):.1f} per 1k words  [flag > 3; human prose usually < 3]: {', '.join(sorted(set(hits)))}")
+
+# --- 13 Dec 2026, from scorecard round 1 on the pilot ---------------------------------------------
+print("\nCHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)")
+for p in [r"\bas always\b", r"\bas (we|I) (said|saw|mentioned|covered) (before|last time|earlier in the series)\b",
+          r"\b(in|from) (our|the) (last|previous) video\b", r"\bwelcome back\b", r"\bregular viewers\b"]:
+    for s_ in sents:
+        if re.search(p, s_, re.I): print(f"  [{p[:40]}] {s_[:140]}")
+print("\nMONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)")
+MON = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+for s_ in sents:
+    for m in re.finditer(MON, s_):
+        tail = s_[m.end():m.end() + 12]
+        if not re.match(r"\s*(\d{1,2}(st|nd|rd|th)?,?\s*)?(of\s+)?\d{4}", tail) and not re.search(r"\d{4}\s*$", s_[:m.start()][-12:]):
+            print(f"  {s_[:140]}")
+            break
+print("\nTIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)")
+for sec in re.split(r"\n## ", spoken_md if 'spoken_md' in globals() else txt):
+    seen = 0
+    for s_ in re.split(r"(?<=[.?!])\s+", re.sub(r"\[.*?\]", "", sec)):
+        ys = [int(y) for y in re.findall(r"\b(1[89]\d\d|20\d\d)\b", s_)]
+        if ys and re.match(r"\s*(Then|Later|After that|Next|Soon after|By then)\b", s_) and min(ys) < seen:
+            print(f"  (section already reached {seen}) {s_.strip()[:140]}")
+        retro = re.search(r"\b(letter|wrote|writes|later|looking back|reckoned|recalled|called it|said)\b", s_, re.I)
+        if ys and not retro and not re.search(r"\b(from|between|since)\s+(1[89]\d\d|20\d\d)\b", s_):
+            seen = max(seen, max(ys))

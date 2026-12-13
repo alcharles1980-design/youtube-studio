@@ -17,11 +17,16 @@ would not say it that way, or where a sentence means something different from wh
 1. robotic or stacked lines (A);
 2. AI-sounding writing (A);
 3. meaning slips (B);
-4. a script that contradicts itself (C).
+4. a script that contradicts itself (C);
+5. story order and seams: time running backwards, a line that reopens a point the last line settled, "those" or
+   "that" with nothing to point back to (B: M12-M14);
+6. claims with no Sources line, links between facts that no source makes, one year's truth said as a rule (C: N13-N15).
 Also run `python pipeline/qa/ai_tells.py content/<video>/script.md` and use its numbers (rhythm, openers,
 self-answered questions, fake suspense, participial tails, AI-word density) as evidence, not verdicts. If an earlier
 version exists, run `python pipeline/qa/fact_diff.py git:<old rev>:content/<video>/script.md content/<video>/script.md`
 and confirm every listed change is intended and matches the Sources. Do not check facts on the web.
+If you believe a fact is wrong, name the Sources line and say why; the author re-checks the source before changing
+anything (a reviewer can be wrong: the pilot's first round failed a figure that the source showed was right).
 
 Do not edit files. Report findings ranked worst first. For each one give:
 - the exact sentence;
