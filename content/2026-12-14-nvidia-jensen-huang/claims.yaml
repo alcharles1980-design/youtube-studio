@@ -3131,7 +3131,6 @@ claims:
 - id: c230
   fact: The fiscal 2014 10-K (filed 13 Mar 2014) does not mention deep learning, machine learning, artificial intelligence or neural networks at all.
   says:
-  - "since fiscal 2014"
   used_in:
   - outline
   as_of: '2014-01-26'
@@ -3725,3 +3724,16 @@ claims:
   saved: research/sources/nvidia-10k-fy2026-extract.txt
   note: 'Same paragraph as c173 and c174 (CUDA 2006; AlexNet 2012, "Big Bang" moment). The same 10-K, Item 1: "These Data Center systems are extreme co-designed with the GPU, CPU, NVLink switch, DPU, NIC, and scale-out networking along with software stacks and algorithms to deliver data center-scale computing solutions." and c181. Networking sales in fiscal 2026: 31,376 (millions) of the Data Center 193,737 (same 10-K, revenue by end market); not a row yet. Stale after the fiscal 2027 10-K.'
   stale_after: '2027-02-15'
+- id: c272
+  fact: 'NVIDIA''s market figures (revenue by market platform, Datacenter shown apart from Gaming) go back to fiscal 2014, the earliest year in the market table of the fiscal 2016 10-K, the earliest such table we keep.'
+  says: []
+  used_in:
+  - script
+  as_of: '2016-03-17'
+  source: NVIDIA Corporation, Form 10-K for the fiscal year ended 31 Jan 2016 (filed 17 Mar 2016), revenue by specialized market table
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K
+  kind: primary
+  quote: 'Year Ended | January 31, 2016 | January 25, 2015 | January 26, 2014 | Revenue: | (In millions) | Gaming | $ | 2,818 | $ | 2,058 | $ | 1,511 | Professional Visualization | 750 | 795 | 789 | Datacenter | 339 | 317 | 199'
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2016-extract.txt
+  note: 'Made 14 Dec 2026 by the showrunner from the draft 3 fact review: say "in NVIDIA''s market figures, which go back to fiscal 2014", never "published since fiscal 2014" (nothing kept shows when NVIDIA began publishing them). Value-less so the year can be spoken. The crossover itself: c253.'
