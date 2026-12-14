@@ -19,7 +19,10 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
 6. `python pipeline/qa/listen_check.py hook.wav hook_sentences.json` and `... body.wav body_sentences.json`: any NUMBER? line
    means a take said a wrong number: re-pick or re-voice it (0 allowed). Listen to every UNCLEAR?, RUSHED END? and ENDS
    RISING/FLAT? line and swap the take where it sounds wrong; flags you listened to and kept are fine (the benchmark had 49).
-7. Hook punches and effects: `voice/hook_punch.json` (zoom punch on key words, `hit` for a shake on the biggest
+7. Hook punches and effects. To place them on spoken WORDS so they survive a re-voice (fixed seconds break every time the
+   voice changes): write a word list in the video's voice folder, named hook_words.json (format and example: `pipeline/audio/anchor_punches.py`,
+   `pipeline/audio/hook_words.example.json`), then `python pipeline/audio/anchor_punches.py <hook wav> <the word list> <the video's voice folder>`
+   writes both files below; check them by ear and by eye, and tune by hand if needed. The files: `voice/hook_punch.json` (zoom punch on key words, `hit` for a shake on the biggest
    numbers, at most 2-3 slammed phrases with `txt`, each starting as the phrase starts and gone before the scene cuts)
    and a sparse effects list mixed with `python pipeline/audio/sfx.py hook_sfx.json hook.wav hook_mix.wav`
    (hits on the biggest numbers, a whoosh only where the story turns, nothing over sad or serious lines).

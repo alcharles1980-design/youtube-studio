@@ -1,6 +1,6 @@
 # One-press clean-up (Albert, 13 Dec 2026): deletes every branch that is fully merged into main.
 # Run it by hand: Actions > "Delete merged branches" > Run workflow. It never runs on its own.
-# Keeps main, v5-build (2 commits never merged) and any branch with work that main does not have.
+# Keeps main and any branch with work that main does not have, unless that one branch is named in "also_delete".
 name: Delete merged branches
 on:
   workflow_dispatch:
@@ -9,6 +9,10 @@ on:
         description: "Only list what would be deleted (delete nothing)"
         type: boolean
         default: false
+      also_delete:
+        description: "Also delete this one branch even though it is NOT merged (leave empty normally)"
+        type: string
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -20,12 +24,16 @@ jobs:
       - name: Delete branches merged into main
         env:
           LIST_ONLY: ${{ inputs.list_only }}
+          ALSO: ${{ inputs.also_delete }}
         run: |
           git fetch --prune origin
           n=0
-          for b in $(git branch -r --merged origin/main --format='%(refname:short)' | sed 's#^origin/##' | grep -vxE 'HEAD|main|v5-build|origin'); do
+          for b in $(git branch -r --merged origin/main --format='%(refname:short)' | sed 's#^origin/##' | grep -vxE 'HEAD|main|origin'); do
             if [ "$LIST_ONLY" = "true" ]; then echo "would delete: $b"; else git push origin --delete "$b" && echo "deleted: $b"; fi
             n=$((n+1))
           done
           echo "$n merged branch(es) handled"
+          if [ -n "$ALSO" ] && [ "$ALSO" != "main" ]; then
+            if [ "$LIST_ONLY" = "true" ]; then echo "would also delete (not merged): $ALSO"; else git push origin --delete "$ALSO" && echo "deleted (not merged, by request): $ALSO"; fi
+          fi
           echo "kept (not merged into main):"; git branch -r --no-merged origin/main --format='  %(refname:short)'
