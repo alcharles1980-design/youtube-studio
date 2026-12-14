@@ -1,0 +1,59 @@
+# Fact diff: content/2026-12-14-nvidia-jensen-huang/drafts/script_draft2_2026-12-14.md -> content/2026-12-14-nvidia-jensen-huang/script.md
+
+14 fact mentions gone, 20 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `13.51 billion`: On 23 August 2023, the real figure came in at 13.51 billion dollars.
+- **number** `2003`: The chips were for a product Microsoft was still developing, and NVIDIA's report for fiscal 2003 names it, the Xbox games console.
+- **number** `2026`: NVIDIA reported 215.9 billion dollars of sales for its fiscal 2026, the year to January 2026.
+- **number** `2027`: In the first nine months of its fiscal 2027, to October 2026, NVIDIA's sales reached 293.7 billion dollars.
+- **number** `21 percent`: Its sales for the last three months had fallen 21 percent from a year earlier, to about 6 billion dollars.
+- **number** `31`: That's 31 times what the same company sold nine years earlier.
+- **number** `6 billion`: Its sales for the last three months had fallen 21 percent from a year earlier, to about 6 billion dollars.
+- **number** `65.1 billion`: Its research over the same years came to 65.1 billion dollars.
+- **date** `January 2027`: That's already more than in the whole of fiscal 2026, and the year still has a quarter to run, to 31 January 2027.
+- **quote** `it had all the coffee you could drink and no one could chase you out`: The booth suited the three of them, he said, because "it had all the coffee you could drink and no one could chase you out".
+- **name** `January`: NVIDIA reported 215.9 billion dollars of sales for its fiscal 2026, the year to January 2026.
+- **name** `NVIDIA` x3: This is the story of those three bets, told from NVIDIA's own reports and its founder's own words.
+
+## New (in the new version, not the old)
+- **number** `2012`: We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports, then its profit over the same six years.
+- **number** `2014`: Yet that same year, data centres outsold gaming for the first time in the market figures NVIDIA has published since fiscal 2014.
+- **number** `7.2 billion`: That was half as much again as the 7.2 billion it had just reported.
+- **quote** `It had all the coffee you could drink and no one could chase you out`: The place suited them, he said, because "It had all the coffee you could drink and no one could chase you out".
+- **quote** `The race is on to adopt generative AI,`: "The race is on to adopt generative AI," Huang said that day.
+- **quote** `connect vast numbers of fast computing nodes over intelligent networking fabrics`: Meeting that demand, he said, would take designs that "connect vast numbers of fast computing nodes over intelligent networking fabrics".
+- **quote** `two simultaneous transitions`: Three months later, on 24 May 2023, Huang said the computer industry was going through "two simultaneous transitions", accelerated computing and generative AI.
+- **name** `AI` x2: NVIDIA's annual report now calls that win the "Big Bang" moment of AI.
+- **name** `AlexNet` x2: They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now known as AlexNet.
+- **name** `Arm`: It agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars.
+- **name** `CUDA` x2: The second was CUDA, a way for programmers to use that chip for far more than games.
+- **name** `Huang` x2: From the first day, Huang ran the company as its chief executive.
+- **name** `Mellanox`: Then, on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox.
+- **absolute** `first` x2: Yet it nearly went under after its very first chip.
+- **absolute** `only`: The company had lost money every year since it started, and that run of losses ended only in the last months of 1997.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added: - Chapter 1: Denny's, 1993, three friends, a chip for realistic 3D graphics on PCs (c03, NVIDIA blog 26 Sep 2023, year only); "a Denny's booth" (c258, blog writer's words); Huang lived nearby with his
+- removed: - Chapter 1: Denny's, 1993, three friends, a chip for realistic 3D graphics on PCs (c03, NVIDIA blog 26 Sep 2023, year only); "a Denny's booth" (c258, blog writer's words); Huang lived nearby with his
+- added: - Chapter 2: "The second bet" (the Promise's naming); parallel processing (c170, c171, 10-K fiscal 2026); CUDA with GeForce 8, November 2006 ("we began seeding the industry with our GeForce 8 GPU, ena
+- removed: - Chapter 2: parallel processing (c170, c171, 10-K fiscal 2026); CUDA with GeForce 8, November 2006, for the first time C programs for GPUs (c30, 10-K fiscal 2007); research $4.861bn (c54) and profit 
+- added: - Chapter 3: "The third bet was the data centre"; data centres $199m of $4.130bn in fiscal 2014 = 4.8%, our sum, screen only (c60, c188, c189); DGX-1 unveiled 5 Apr 2016, "the world's first deep learn
+- removed: - Chapter 3: data centres $199m of $4.130bn in fiscal 2014 = 4.8%, our sum, screen only (c60, c188, c189); DGX-1 unveiled 5 Apr 2016, "the world's first deep learning supercomputer" (NVIDIA's claim), 
+- added: - Chapter 4: fiscal 2023's last quarter $6.05bn, down 21% (c238, release 22 Feb 2023), spoken only as "down on a year earlier" (those words sit on c236, the same release, a row with no value), the fig
+- removed: - Chapter 4: fiscal 2023's last quarter $6.05bn, down 21% (c238, release 22 Feb 2023); "AI is at an inflection point" (c236, same release); H100 AI supercomputer in full production, generative AI and 
+- added: - Chapter 5: our pull of NVIDIA's filed figures, fiscal 2017-2026 (research/data/edgar_NVDA.csv, pulled 14 Dec 2026, manifest beside it): sales c88-c97, profit c98, c182-c185, c99, c100, c186, c187, c
+- removed: - Chapter 5: our pull of NVIDIA's filed figures, fiscal 2017-2026 (research/data/edgar_NVDA.csv, pulled 14 Dec 2026, manifest beside it): sales c88-c97, profit c98, c182-c185, c99, c100, c186, c187, c
+- added: - Chapter 6: STB and Diamond, 1997 (c18; the comparison with 2026 is ours); one direct customer 22% and another 14% of fiscal 2026 revenue (c84, 10-K fiscal 2026); "direct customers" definition (c178)
+- removed: - Chapter 6: STB and Diamond, 1997 (c18; the comparison with 2026 is ours); one direct customer 22% and another 14% of fiscal 2026 revenue (c84, 10-K fiscal 2026); "direct customers" definition (c178)
+- removed: - Chapter 7 (stale after 28 Dec 2026; re-read before upload): board investigation from 8 Nov 2026 concerning Huang's relationship with a former executive of a customer and whether it resulted in any v
+- added: - Chapter 7 (stale after 28 Dec 2026; re-read before upload): board investigation from 8 Nov 2026 concerning Huang's relationship with a former executive of a customer and whether it resulted in any v
+- removed: - Payoff: three bets paid for first (c13, c56, c247: the spine, no causal claim for the 31x); forecast beaten (c218); 31x over nine years (c126); $293.681bn of sales in the nine months to 25 Oct 2026 
+- added: - Payoff: three bets paid for first (c13, c56, c247: the spine, no causal claim for the 31x); forecast beaten (c218); 31x over nine years (c126); $293.681bn of sales in the nine months to 25 Oct 2026 
+- removed: - Promise: reports (10-Ks, 10-Q, prospectus, releases) and Huang's words as NVIDIA's blog and releases report them; the 31x worked in chapter 5 (c126).
+- added: - Promise: the three bets named: a chip for games (c11, c21, c25), CUDA as a way for programmers to use the chip beyond graphics (c30, c173: "to a broad range of compute-intensive applications"), the 
+- removed: - Quotes, word for word as spoken (each inside its row's quote): "Many nearly doomed us" (c20); "I was a dishwasher, I was a busboy, I waited tables" and "No one can carry more coffee cups than I can"
+- added: - Quotes, word for word as spoken (each inside its row's quote): "Many nearly doomed us" (c20); "I was a dishwasher, I was a busboy, I waited tables" and "No one can carry more coffee cups than I can"
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
