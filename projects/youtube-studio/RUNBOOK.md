@@ -25,6 +25,10 @@ The bar is `channel/BENCHMARK.md` (pilot v6).
 |---|---|---|---|---|
 | (none yet; scheduled publishing comes with the upload skill) | | | | |
 
+## Copy videos to other storage
+`python3 scripts/export_video.py library OUT` (or `video <folder> OUT`): the Master Library layout, with MANIFEST.csv to
+check the copy (content/README.md). `python3 scripts/export_video.py index` refreshes content/INDEX.md.
+
 ## Deploy (publishing)
 Upload only after Albert approves the finished video and thumbnail. Public uploads through the API need the YouTube API audit.
 

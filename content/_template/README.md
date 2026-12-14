@@ -1,4 +1,5 @@
 **Minimum standard: `channel/QUALITY_STANDARD.md`. Benchmark: `channel/BENCHMARK.md` (pilot v6). How to reach it on the first cut: `channel/FIRST_CUT.md`. Work through `status.md` top to bottom: every box is a gate.**
+The standard folder layout (and how to copy a finished video to other storage): `content/README.md`.
 Step 1 is the research gate: the `yt-video-research` skill (`pipeline/research/prevideo.py`) makes `research/` in this
 folder (winners.csv, research.md, thumbnails.jpg); Albert says yes to the topic, title and angle before the outline.
 Starting files for the pictures are not in this template: copy `visuals/spec.py`, `visuals/hook_page.py` and

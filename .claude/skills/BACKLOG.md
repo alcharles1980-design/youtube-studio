@@ -26,5 +26,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Pre-video research gate | 1× (last 2026-12-13) | ? | from retro | candidate |
 | Change pipeline/research or the skill scripts together, then bash scripts/package_skill.sh yt-video-research | 1× (last 2026-12-13) | ? | from retro | candidate |
 | Repo audit | 1× (last 2026-12-13) | ? | from retro | candidate |
+| Copy videos to other storage | 1× (last 2026-12-13) | ? | from retro | candidate |
 
 ## Done
