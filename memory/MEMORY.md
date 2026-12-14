@@ -88,6 +88,10 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · voice/sentences.json is in voice time; video time needs the hook's length added (review pack first cut in the wrong place) _(specialist-agents, unknown)_
 - 2026-12-14 · a repo-level check must pass on a folder made a minute ago from the template, or it blocks the push that claims a video (fresh review finding 1) _(specialist-agents, unknown)_
 - 2026-12-14 · number parsing: 10,000 split in two and 17% lost its sign in the first contract check; golden cases now hold both _(specialist-agents, unknown)_
+- 2026-12-14 · A review that checks completeness and consistency never finds what is absent or unproven: ask an outsider what is missing, and ask what each rule rests on _(structure-and-value, unknown)_
+- 2026-12-14 · A fix can make a new fault: 'take the largest EDGAR tag' fixed sales and broke profit and equity (the larger tag counts minority owners). Review the fixes too, with a fresh agent _(structure-and-value, unknown)_
+- 2026-12-14 · A test case that expects a substring can pass whether or not its fix works: show every new case FAILS with the fix removed, and use expect_not for a check that must stay quiet _(structure-and-value, unknown)_
+- 2026-12-14 · Agreement between two coders is overstated if a field both left blank counts as agreement _(structure-and-value, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

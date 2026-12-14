@@ -8,3 +8,4 @@
 - [ ] 2026-12-13 · listen_check flags NUMBER? mismatches _(punchy-hook, unknown)_
 - [ ] 2026-12-13 · Exact-match edits with asserts when patching shared files after a parallel chat _(content-guide-2026-12-13, claude-opus-5-5)_
 - [ ] 2026-12-14 · golden cases in evals/golden run in tests/check_repo.py on every push _(specialist-agents, unknown)_
+- [ ] 2026-12-14 · tests/check_repo.py recomputes research/structure/reliability.json from the coders' files; contract_check VALUE/SOURCES/FRESH; facts.py selftest with minority interests, gaps and 53-week years _(structure-and-value, unknown)_
