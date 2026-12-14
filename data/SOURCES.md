@@ -30,7 +30,7 @@ What each video must do with these: `channel/VALUE.md`.
 | World figures: GDP by country, trade, population | World Bank, IMF, OECD | by hand | Reachable; not built | Check each one's licence before first use |
 | What a company said on a date; earnings dates for "what to watch next" | The company's press release or investor page | read by hand; quote and link | Manual | Yes, naming the release |
 | Context and colour: who said what, when | Named books and news reports | read by hand; exact quote, page or link | Manual | As a credited short quote. Secondary: the ledger warns |
-| **Share prices and index levels** | **Decided (Albert, 14 Dec 2026): only figures a company's own filing states.** A price in a 10-K, a proxy statement or a prospectus is filing content: use it, naming the filing | filings by hand; the lab's price data for checking only | No licensed source for price charts is being bought. The lab's price data (Alpaca, Polygon) is licensed for our own use; their terms restrict passing it on or showing it publicly, as far as we could read them (second-hand, not legal advice). Index levels belong to the index's owner | **A filing's own figures: yes**, naming the filing (the pilot's GEICO chart from the 1995 proxy is this kind). **Vendor prices and index levels: no**, not as a chart and not as a table; use them to check a claim. A price move is said in words, with the filing or release as its source. Results worked out from prices (a count, an average, a percentage) are our own research: next row |
+| **Share prices and index levels** | **14 Dec 2026, Albert: "Can we use only figures a company's own filing states are cleared?" Our reading: yes, only those.** A price in a 10-K, a proxy statement or a prospectus is filing content: use it, naming the filing | filings by hand; the lab's price data for checking only | Our reading: no licensed source for price charts is bought for now (he can say otherwise). The lab's price data (Alpaca, Polygon) is licensed for our own use; their terms restrict passing it on or showing it publicly, as far as we could read them (second-hand, not legal advice). Index levels belong to the index's owner | **A filing's own figures: yes**, naming the filing (the pilot's GEICO chart from the 1995 proxy is this kind). **Vendor prices and index levels: no**, not as a chart and not as a table; use them to check a claim. A price move is said in words, with the filing or release as its source. Results worked out from prices (a count, an average, a percentage) are our own research: next row |
 | **Our own research:** results from the quant research lab, and research run for a video | `quant-research-lab` (private); a study in the video's own folder | `python3 pipeline/facts/facts.py keep FILE --out content/<folder> --as research_lab` or `--as video_study` | **Yes (Albert, 14 Dec 2026): "We can use results from our research lab, but we can also run our own research for the video and use that."** It is the most original material we have and nobody can copy it | **Results and our own charts of results: yes.** Never the raw licensed price data behind them, never as advice. The five conditions are in "Our own research" below |
 | What rival videos do, what people search for | NexLev (free plan: 50 calls a week across all tools), vidIQ (150 credits a cycle on the current plan; 100 left on 14 Dec 2026, refilled 13 Jan 2027; a transcript costs 5), yt-dlp list pages and Google Trends (free) | `yt-video-research` skill; `pipeline/research/structure_study.py` | Working within those limits | **Never a fact in a video.** Research only (rule R9) |
 
@@ -63,9 +63,18 @@ The yes is Albert's. The five conditions below are how we keep it honest and saf
    the lab's register.
 3. **Said as what happened.** Past tense, with the period and the number of cases, and what it does not show. Never as
    a rule for the future and never as something the viewer should do (`channel/POLICY.md`: no advice).
-4. **The honest verdict travels with it.** A result the lab filed as "no edge" or "inconclusive" is said as plainly as
-   one that found something. We do not show half a result.
+4. **The honest verdict travels with it.** A lab result carries the lab's own class (A to E) in the `--source` line it is
+   kept with, or the words "not graded" for work older than the lab's protocol; the script says it accordingly. A result
+   the lab filed as "no edge" or "inconclusive" is said as plainly as one that found something, and an ungraded one is
+   said as one test, not as a finding. We do not show half a result. (Before 14 Dec this row read "only results the lab
+   has graded" and "Albert's decision per use": his yes covers the use; the grading stays, as this condition.)
 5. **Research for a video is written down before it is run.** The question and the method go in the video's
    `research/study.md` (copy `templates/video_study.md`) before any result is looked at; a second agent runs it again
-   before the script uses it. Research that needs market data runs in the lab under the lab's own protocol and comes
+   before the script uses it. The kept result remembers a checksum of the question and method: change them afterwards
+   and the contract check fails (a new question is a new study). Research that needs market data runs in the lab under the lab's own protocol and comes
    back as a lab result; research on public data we pulled ourselves (filings, Treasury, BLS) runs in the video's folder.
+
+What a check can and cannot prove here: that a file was kept through `facts.py keep`, has not changed since, and that
+its row names a study and a method. It cannot prove that the result came from the lab, that the experiment exists, or
+that the figure is in the file. That is the fact-checker's job: open the kept file, find the figure, and read the
+lab's register for the experiment.

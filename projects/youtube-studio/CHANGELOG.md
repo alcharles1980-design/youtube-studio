@@ -5,7 +5,8 @@
 
 ## 2026-12-14 (Albert's decisions: prices, our own research, titles, our own research tools)
 - Decisions recorded: prices on screen only from a company's own filings; results from the research lab and research run for a video may be used; no cap on a title formula; our own YouTube research tools before the connectors.
-- `pipeline/facts/facts.py keep` (a result of our own research, kept with a manifest that says whose research it is); `templates/video_study.md`; the ledger's `study` and `method` fields; `contract_check.py` counts a kept research result as the video's own analysis; 5 golden cases (93).
+- `pipeline/facts/facts.py keep` (a result of our own research, kept with a manifest that says whose research it is); `templates/video_study.md`; the ledger's `study` and `method` fields; `contract_check.py` counts a kept research result as the video's own analysis; 11 golden cases (99).
+- A fresh review of this work found 10 real faults before the merge, all fixed: study checks could be switched off by adding a calc; the untouched study template passed; `keep` overwrote silently; the watch runner counted finished parts, not requests, and named notes by part number; four pages put our own conditions in Albert's mouth; the "graded results only" condition had been dropped (restored as condition 4).
 - `pipeline/research/watch_notes.py` (our own watch route: list, output folder and tool as arguments; resumes; stops at the daily allowance) replaces `research/video-notes/watchrun.py`; registry entry `gemini-watch`.
 - Pages: `data/SOURCES.md` ("Our own research"), `data/sources.yaml`, `channel/VALUE.md`, `channel/POLICY.md` third read F, blueprints 1-4, `channel/GROWTH.md` section 3, `research/structure/README.md`, the research skill (version 1.3), two agent files, the video template.
 

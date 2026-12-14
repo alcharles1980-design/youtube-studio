@@ -53,7 +53,7 @@ Company logo (or its product; **until Albert decides otherwise, draw the name in
 ## Data and sources
 SEC filings (10-K, 10-Q, 8-K via EDGAR), earnings releases, price history (lab data), named news reports.
 **Since 14 Dec 2026:** pull the company's own yearly figures with `python3 pipeline/facts/facts.py company <TICKER> --out content/<folder>`. The lab's price data is for checking only and is **not shown on screen** until a source is cleared (`data/SOURCES.md`).
-**Albert, 14 Dec 2026 (decided):** a price is shown only when a company's own filing states it; results from the research lab, and research run for the video, may be used (results only: `data/SOURCES.md`, "Our own research").
+**14 Dec 2026.** Albert, 14 Dec 2026: "We can use results from our research lab, but we can also run our own research for the video and use that." Our reading of his answer on prices: a price is shown only when a company's own filing states it. How research results are used (ours, on trial): `data/SOURCES.md`, "Our own research".
 Every figure dated; "reportedly" plus the source for anything not in a filing.
 
 ## Pitfalls

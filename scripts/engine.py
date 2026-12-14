@@ -319,7 +319,7 @@ def render_board(snap):
           f"- Videos in production (an open box before the package stage): **{snap['wip']}** of {s['wip_limit']} allowed.",
           f"- A new topic starts: **{'on the launch order, without asking' if s['start_without_asking'] else 'only when Albert says which'}** (`start_without_asking`).",
           f"- Spend logged for {snap['month'] or 'no month yet'}: **${snap['spent']:.2f}** (brake at ${s['month_budget_usd']} a month, ${s['video_budget_usd']} a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).",
-          f"- Title mix of the next {f['of']} topics: **{f['eli5']} use \"Explained Like You're 5\"**" + (' (over half: see channel/GROWTH.md, "Title mix")' if f['of'] and f['eli5'] / f['of'] > s['formula_share_warn'] else '') + '.',
+          f"- Title mix of the next {f['of']} topics: **{f['eli5']} use \"Explained Like You're 5\"**" + (' (over half; Albert, 14 Dec 2026: no cap, each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix")' if f['of'] and f['eli5'] / f['of'] > s['formula_share_warn'] else '') + '.',
           f"- Last policy re-check: {s['last_policy_check'] or 'never'} (every {s['policy_check_every_days']} days). Last demand scan: {s['last_demand_scan'] or 'never'} (every {s['demand_scan_every_days']} days).", '']
     return '\n'.join(L)
 
@@ -346,7 +346,7 @@ def brakes(snap, today=None):
         if v.get('due') and v['due'] < today.isoformat(): out.append(('WARN', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}", v['folder']))
     f = snap['formula']
     if f['of'] and f['eli5'] / f['of'] > s['formula_share_warn']:
-        out.append(('WARN', f"{f['eli5']} of the next {f['of']} titles use one formula (\"Explained Like You're 5\"): Albert's call (channel/GROWTH.md, Title mix)", None))
+        out.append(('WARN', f"{f['eli5']} of the next {f['of']} titles use one formula (\"Explained Like You're 5\"): no cap (Albert, 14 Dec 2026, \"we will edit those as we go along\"); look at each title again at packaging (channel/GROWTH.md, Title mix)", None))
     return out, (month, spent)
 
 

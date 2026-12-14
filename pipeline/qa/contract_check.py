@@ -143,10 +143,11 @@ def check_claims(v, spoken, add, stage='script'):
             # ours in one of two ways: a sum worked out from other rows (calc), or a result of our own research (study:
             # Albert, 14 Dec 2026, "we can use results from our research lab, but we can also run our own research for the video")
             if not c.get('calc') and not c.get('study'): add('FAIL', f'CLAIMS: {cid} is our own work but has neither a calc (a sum from other rows) nor a study (a result of our own research, with method and saved)')
-            if c.get('study') and not c.get('calc'):
-                if len(str(c.get('method') or '').strip()) < 30: add('FAIL', f'CLAIMS: {cid} is a research result with no method: say in plain words what was counted, on what, over which period and how many cases')
+            if 'study' in c:                              # every row that calls itself a research result, with or without a calc
+                if not isinstance(c.get('study'), str) or len(c['study'].strip()) < 10: add('FAIL', f'CLAIMS: {cid} study must say which research it is ("quant-research-lab EXP-0261", or "study for this video: research/study.md")')
+                if len(re.findall(r'[A-Za-z]{2,}', str(c.get('method') or ''))) < 6: add('FAIL', f'CLAIMS: {cid} is a research result with no method: say in plain words what was counted, on what, over which period and how many cases')
                 if not c.get('saved'): add('FAIL', f'CLAIMS: {cid} is a research result with no saved file: keep it with pipeline/facts/facts.py keep')
-                if 'value' in c and not c.get('as_of'): add('WARN', f'CLAIMS: {cid} is a research result with no as_of (the last day of the period it covers)')
+                if not c.get('as_of'): add('WARN', f'CLAIMS: {cid} is a research result with no as_of (the last day of the period it covers)')
         elif kind in ('primary', 'secondary'):
             if not c.get('source'): add('FAIL', f'CLAIMS: {cid} has no source')
             try: datetime.date.fromisoformat(str(c.get('retrieved')))
@@ -229,6 +230,7 @@ def check_value(v, add, stage):
     refs = lambda c: (calc_names(c.get('calc')) & set(kinds)) - {str(c.get('id'))}        # other rows only, never itself
     def grounded(cid, seen=()):                         # a sum of ours rests, in the end, on a sourced row of the ledger
         if kinds.get(cid) in ('primary', 'secondary'): return True
+        if cid in byid and studied(byid[cid]): return True           # a sum built on a kept research result of ours
         return kinds.get(cid) == 'own' and cid not in seen and any(grounded(r, seen + (cid,)) for r in refs(byid[cid]))
     try: vtype = ((json.loads((v / 'metadata.json').read_text()) or {}).get('structure') or {}).get('type')
     except (OSError, ValueError, AttributeError): vtype = None
@@ -247,10 +249,21 @@ def check_value(v, add, stage):
         return manifest(sv) is not None                                              # nothing else in research/ is evidence (notes are not)
     used = lambda c: bool(c.get('says') or c.get('used_in'))
     # a result of our own research: a kept file that facts.py keep marked as the lab's or as a study for this video
-    studied = lambda c: bool(c.get('kind') == 'own' and c.get('study') and c.get('saved') and (manifest(c['saved']) or {}).get('source_id') in ('research_lab', 'video_study'))
+    PRE = {'research_lab': 'lab_', 'video_study': 'study_'}
+    def result_of_ours(sv):                             # the manifest facts.py keep wrote: whose research, its own name prefix, its own tool line
+        man = manifest(sv) or {}
+        ok = man.get('source_id') in PRE and pathlib.Path(str(sv)).name.startswith(PRE[man['source_id']]) and str(man.get('tool', '')).endswith('keep')
+        return man if ok else None
+    studied = lambda c: bool(c.get('kind') == 'own' and isinstance(c.get('study'), str) and c.get('saved') and result_of_ours(c['saved']))
     for c in claims:
-        if c.get('kind') == 'own' and c.get('study') and not c.get('calc') and c.get('saved') and not studied(c):
-            add('FAIL', f"SOURCES: {c.get('id')} is called a research result but its saved file was not kept as one (python3 pipeline/facts/facts.py keep ... --as research_lab | video_study)")
+        if c.get('kind') == 'own' and 'study' in c and c.get('saved'):
+            man = result_of_ours(c['saved'])
+            if not man: add('FAIL', f"SOURCES: {c.get('id')} is called a research result but its saved file was not kept as one (python3 pipeline/facts/facts.py keep ... --as research_lab | video_study)")
+            elif man['source_id'] == 'video_study':       # the question and method were fixed before the result: research/study.md still says what it said then
+                sm = v / 'research' / 'study.md'
+                now = hashlib.sha256(sm.read_text().split('\n## 4.')[0].encode()).hexdigest() if sm.exists() else ''
+                if not man.get('study_sha256') or now != man['study_sha256']:
+                    add('FAIL', f"SOURCES: {c.get('id')} rests on a study whose question or method (research/study.md, parts 1-3) is missing or was changed after the result was kept: a new question is a new study")
     own = [c for c in claims if used(c) and ((c.get('calc') and c.get('kind') == 'own' and grounded(str(c.get('id')))) or (c.get('calc') and explainer and c.get('kind') == 'example' and refs(c)) or studied(c))]
     add('PASS' if own else lvl, f'VALUE: {len(own)} piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research' + ('; or a worked example, kind: example, in an explainer)' if explainer else ')')
         + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis"). "1 + 1", a sum built from itself, and (outside a markets explainer) a made-up example do not count'))

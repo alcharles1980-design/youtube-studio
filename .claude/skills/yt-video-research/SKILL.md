@@ -70,7 +70,7 @@ Open `content/<slug>/research/thumbnails.jpg` (Read it as an image). In `researc
 Study the top 2-3 videos in `watchlist.json` (pick by views and outlier, and include at least one faceless explainer).
 From the cloud workspace YouTube blocks full video pages, so use one of:
 - **Our own watch route (first choice, repo only):** `python3 pipeline/research/watch_notes.py run <list.csv> --out content/<slug>/research/notes [--ask notes]` (parts of up to ten minutes; the free allowance is 20 parts a day and renews at midnight Pacific time; it picks up where it stopped).
-- **Gemini watch** (as in `research/video-notes/README.md`): 5-minute parts, free tier 20 parts a day.
+- **Gemini watch by hand** (the same route without the runner, as the 12 Dec notes in `research/video-notes/README.md` were made): it shares the same 20 requests a day.
 - **vidIQ connector:** `vidiq_video_transcript` or `vidiq_video_watch` on the video ID.
 - **NexLev connector:** `get_video_transcript` or `watch_youtube_video_and_ask`.
 Ask each video the same questions, and keep the answers as notes in `content/<slug>/research/notes/`:

@@ -1093,3 +1093,164 @@ cases:
   files: *id032
   expect: 'FAIL: was not kept as one'
   about: 'a file dropped into research/data/ with an ordinary manifest is not a research result: facts.py keep marks whose research it is'
+- id: s06
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - id: r01
+    says: *id030
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+    calc: '1181'
+  brief: *id031
+  files: *id032
+  manifest_source: research_lab
+  expect: 'FAIL: no method'
+  about: a calc beside a study does not switch the study checks off (fresh review, 14 Dec 2026)
+- id: s07
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - *id033
+  brief: *id031
+  files: *id032
+  manifest_source: research_lab
+  manifest_tool: pipeline/facts/facts.py v1
+  expect: 'FAIL: was not kept as one'
+  about: a manifest with the mark added by hand, but not written by keep, is not a research result
+- id: s08
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  - Half of that is 590.
+  claims:
+  - *id029
+  - *id033
+  - id: o01
+    says:
+    - '590'
+    kind: own
+    calc: r01 / 2
+    value: 590.5
+  brief: *id031
+  files: *id032
+  manifest_source: research_lab
+  expect: PASS
+  about: a sum built on a kept research result is worked out again like any other sum (1181 / 2)
+- id: s09
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - &id034
+    id: r01
+    says: *id030
+    value: 1181
+    kind: own
+    study: 'study for this video: research/study.md'
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/study_summary.csv
+  brief: *id031
+  files: &id035
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/study_summary.csv
+  - research/data/study_summary.manifest.json
+  manifest_source: video_study
+  study_md: '## 1. The question
+
+    How often did it happen?
+
+
+    ## 2. The method
+
+    - counted closes more than 10% below the close five sessions earlier, 2025 to 2026
+
+
+    ## 3. Written before
+
+    - Date (YYYY-MM-DD): 2026-12-01
+
+
+    ## 4. The result
+
+    - 1,181 times
+
+    '
+  expect: PASS
+  about: a study run for the video, with its question and method as they stood when the result was kept
+- id: s10
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - *id034
+  brief: *id031
+  files: *id035
+  manifest_source: video_study
+  study_md: '## 1. The question
+
+    How often did it happen?
+
+
+    ## 2. The method
+
+    - counted closes more than 8% below the close five sessions earlier, 2025 to 2026
+
+
+    ## 3. Written before
+
+    - Date (YYYY-MM-DD): 2026-12-01
+
+
+    ## 4. The result
+
+    - 1,181 times
+
+    '
+  study_kept: '## 1. The question
+
+    How often did it happen?
+
+
+    ## 2. The method
+
+    - counted closes more than 10% below the close five sessions earlier, 2025 to 2026
+
+
+    ## 3. Written before
+
+    - Date (YYYY-MM-DD): 2026-12-01
+
+
+    ## 4. The result
+
+    - 1,181 times
+
+    '
+  expect: 'FAIL: changed after the result was kept'
+  about: a method rewritten after the result was kept is a new study
+- id: s11
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - id: r01
+    says: *id030
+    value: 1181
+    kind: own
+    study: true
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief: *id031
+  files: *id032
+  manifest_source: research_lab
+  expect: 'FAIL: study must say which research'
+  about: '"study: true" names no research'
