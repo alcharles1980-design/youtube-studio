@@ -16,15 +16,17 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
 
-What it cannot see: a number written in words ("half", "a third", "twice as much") and a claim made without a number
-("nobody had measured it before"). Those are the fact-checker's to read for (pipeline/qa/fact_review_prompt.md).
+What it cannot decide: an amount written in words ("half of his savings", "five dollars") is listed as a WARN to be read,
+never a FAIL, because the check cannot tell a figure from a turn of phrase. What it cannot see at all: a claim made
+without a number ("nobody had measured it before"), a quotation of one or two words, a name that is one plain word
+at the start of a sentence. Those are the fact-checker's to read for (pipeline/qa/fact_review_prompt.md).
 
 claims.yaml (in the video's folder; template: content/_template/claims.yaml):
   scope: all                      or a list of script sections the ledger covers so far, e.g. [Hook]
   claims:
     - id: c01
       says: ["176 billion dollars"]         the words exactly as they stand in script.md
-      value: 176e9                           the number
+      value: 176000000000                    the number, written out in full
       as_of: 2025-12-31                      the date the number is true for
       source: Berkshire Hathaway 2025 Annual Report
       kind: primary                          primary | secondary | own (our own arithmetic) | example (a made-up figure used to explain)
@@ -41,7 +43,7 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from safety_check import read_script, sentences
 
-NUM = re.compile(r"\$?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|percent|per cent|million|billion|trillion|thousand)\b)?", re.I)
+NUM = re.compile(r"\$?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|(?:percent|per cent|million|billion|trillion|thousand)\b))?", re.I)
 TEXT_KEYS = {'t', 'big', 'kick', 'q', 's', 'n', 'r', 'title', 'a', 'b', 'v', 'label', 'good', 'bad', 'src', 'note', 'journal', 'authors', 'next', 'items', 'txt'}
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg}
 COMMON = set("""The A An And But So Or If In On At By For From To Of It Its That This These Those There Then When What Why How Who
@@ -49,9 +51,9 @@ Years Every Each Most Some Many One Two Three Four Five Six Seven Eight Nine Ten
 After Before During Since While With Without Between Over Under Instead Both Either Neither Our We You They He She His Her Their Your
 I January February March April May June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday
 Educational Source Sources Chapter""".split())
-norm = lambda x: ' '.join(re.sub(r"[^a-z0-9$%.' ]", ' ', x.lower().replace('’', "'")).split())
+norm = lambda x: ' '.join(re.sub(r"[^a-z0-9$%.' ]", ' ', re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', x.lower().replace('’', "'"))).split())   # 10,000 stays one number
 qnorm = lambda x: norm(x).replace('. ', ' ').rstrip('.')
-QUOTED = re.compile(r'["“]([^"”]+)["”]')
+QUOTED = re.compile(r'["“]([^"”]+)["”]|‘([^‘’]{12,})’')        # double quotes, straight or curly, and curly single quotes
 
 
 def calc(expr, vals):
@@ -68,9 +70,31 @@ def calc(expr, vals):
     return ev(ast.parse(expr, mode='eval'))
 
 
-def check_claims(v, spoken, add):
+MULT = {'thousand': 1e3, 'million': 1e6, 'billion': 1e9, 'trillion': 1e12}
+WORDNUM = re.compile(r"\b(?:(?:a|one|two|three) (?:half|third|thirds|quarters?|fifth|eighth|tenth)|half|twice|doubled?|tripled?|(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+                     r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen)"
+                     r"(?:[ -](?:one|two|three|four|five|six|seven|eight|nine|hundred|thousand|million|billion|and))*)\b")
+said = lambda t: re.sub(r'<[^<>]*>', ' ', t)            # a <placeholder> in a script not written yet is not spoken text
+
+
+def spoken_values(phrase):
+    """The numbers a phrase says, as numbers: "7.3 billion dollars" -> 7.3e9; "17 percent" -> 17 and 0.17; "11 dollars and 50 cents" -> 11.5."""
+    t = norm(phrase); out = []
+    for m in re.finditer(r'(\d[\d,]*(?:\.\d+)?) dollars? and (\d+) cents?', t): out.append(float(m.group(1).replace(',', '')) + float(m.group(2)) / 100)
+    for m in NUM.finditer(t):
+        g = m.group(0); core = re.sub(r'[^\d.]', '', g).strip('.')
+        try: val = float(core)
+        except ValueError: continue
+        val *= next((x for w, x in MULT.items() if re.search(rf'\b{w}\b', g)), 1)
+        out.append(val)
+        if '%' in g or 'percent' in g or 'per cent' in g: out.append(val / 100)
+    return out
+
+
+def check_claims(v, spoken, add, stage='script'):
     f = v / 'claims.yaml'
-    spoken_numbers = sum(len(NUM.findall(norm(t))) for _, _, t in spoken)
+    texts = [(sec, said(t)) for sec, _, t in spoken]
+    spoken_numbers = sum(len(NUM.findall(norm(t))) for _, t in texts)
     empty = lambda why: add('FAIL' if spoken_numbers else 'WARN', f'CLAIMS: {why}' + (f', but the script speaks {spoken_numbers} number(s): the row comes before the sentence (channel/TEAM.md section 3)' if spoken_numbers else ''))
     if not f.exists(): empty('there is no claims.yaml'); return
     import yaml
@@ -79,35 +103,43 @@ def check_claims(v, spoken, add):
     if not isinstance(doc, dict) or not isinstance(doc.get('claims') or [], list) or any(not isinstance(c, dict) for c in doc.get('claims') or []):
         add('FAIL', 'CLAIMS: claims.yaml must be "scope: ..." and "claims:" with a list of rows (see content/_template/claims.yaml)'); return
     claims, scope = doc.get('claims') or [], doc.get('scope', 'all')
+    if isinstance(scope, str) and scope.strip().lower() == 'all': scope = 'all'
     if scope != 'all':
-        have = {sec for sec, _, _ in spoken}
-        if not isinstance(scope, list) or not scope: add('FAIL', 'CLAIMS: scope must be "all" or a list of script sections'); return
+        have = {sec for sec, _ in texts}
+        if not isinstance(scope, list) or not scope: add('FAIL', 'CLAIMS: scope must be "all" or a list of script sections, e.g. [Hook, Promise]'); return
         for sec in scope:
             if sec not in have: add('FAIL', f'CLAIMS: scope names the section "{sec}", which the script does not have (its sections: {", ".join(sorted(have))[:160]})')
+        add('FAIL' if stage != 'script' else 'WARN', f'CLAIMS: the ledger covers only {scope}. It must cover the whole script (scope: all) before the script is reviewed'
+            + (' and before any voice or render is paid for' if stage != 'script' else ''))
     if not claims: empty('claims.yaml has no rows yet'); return
     ids, vals = set(), {}
-    whole = norm(' '.join(n + ' ' + t for _, n, t in spoken))
+    paras = [norm(t) for _, t in texts]
     for c in claims:
         cid = str(c.get('id', '?'))
         if cid in ids: add('FAIL', f'CLAIMS: id {cid} is used twice')
         ids.add(cid)
         says = c.get('says') or []
-        if not says: add('FAIL', f'CLAIMS: {cid} has no "says" (the words as they stand in the script)')
+        if not says and not c.get('used_in'): add('FAIL', f'CLAIMS: {cid} has no "says" (the words as they stand in the script); a figure used only in the description or on a thumbnail gives "used_in" instead')
         for s in says:
-            if norm(s) not in whole: add('FAIL', f'CLAIMS: {cid} says "{s}" but the script does not (the script changed, or the wording differs)')
-        kind = c.get('kind')
+            if not any(norm(s) in p for p in paras): add('FAIL', f'CLAIMS: {cid} says "{s}" but no spoken paragraph of the script does (the script changed, or the wording differs)')
+        kind = c.get('kind'); val = c.get('value')
         if kind not in ('primary', 'secondary', 'own', 'example'): add('FAIL', f'CLAIMS: {cid} kind must be primary, secondary, own (our arithmetic) or example (a made-up figure used to explain)')
         if kind == 'own':
             if not c.get('calc'): add('FAIL', f'CLAIMS: {cid} is our own arithmetic but has no calc')
-        elif kind == 'example':
-            pass                                   # a made-up figure ("borrow 100 dollars at 5 percent"): no source; a calc is checked if given
-        else:
+        elif kind in ('primary', 'secondary'):
             if not c.get('source'): add('FAIL', f'CLAIMS: {cid} has no source')
             try: datetime.date.fromisoformat(str(c.get('retrieved')))
             except ValueError: add('FAIL', f'CLAIMS: {cid} has no retrieved date (YYYY-MM-DD: the day the source was read)')
             if kind == 'secondary': add('WARN', f'CLAIMS: {cid} rests on a secondary source ({str(c.get("source"))[:50]}): find the primary one')
             if 'value' in c and not c.get('as_of'): add('WARN', f'CLAIMS: {cid} has a number but no as_of date')
-        if isinstance(c.get('value'), (int, float)): vals[cid] = c['value']
+        if isinstance(val, bool) or (val is not None and not isinstance(val, (int, float))):
+            add('FAIL', f'CLAIMS: {cid} value "{val}" is not a number: write it out in full (176000000000, not 176e9 or 176B)')
+        elif val is not None:
+            vals[cid] = val
+            heard = [x for s in says for x in spoken_values(s)]
+            tol = c.get('rounding', 0.06)             # speech rounds: "7.3 billion" for 7.26, "almost 60 years" for 58
+            if heard and not any(abs(x - val) <= tol * max(abs(val), 1e-12) for x in heard):
+                add('FAIL', f'CLAIMS: {cid} says "{"; ".join(says)[:80]}" but its value is {val:,}: no number in those words is within {tol:.0%} of it')
     for c in claims:
         if c.get('kind') in ('own', 'example') and c.get('calc'):
             try:
@@ -119,24 +151,29 @@ def check_claims(v, spoken, add):
             except Exception as e: add('FAIL', f"CLAIMS: {c.get('id')} calc cannot be worked out: {str(e)[:100]}")
     # every number spoken (in the sections the ledger covers) sits inside some row's "says"
     phrases = [norm(s) for c in claims for s in (c.get('says') or [])]
-    total = bare = 0
-    for sec, _, text in spoken:
+    total = bare = 0; words = []
+    for sec, text in texts:
         if scope != 'all' and sec not in scope: continue
         nt = norm(text)
         covered = [(m.start(), m.end()) for p in phrases if p for m in re.finditer(re.escape(p), nt)]
+        inside = lambda m: any(a <= m.start() and m.end() <= b for a, b in covered)
         for m in NUM.finditer(nt):
             total += 1
-            if not any(a <= m.start() and m.end() <= b for a, b in covered):
-                bare += 1; add('FAIL', f'CLAIMS: "{m.group(0).strip()}" has no row in the ledger: "{text[:110]}"')
-    # words in quotation marks must be the source's own: some row's "quote" holds them
-    held = qnorm(' / '.join(str(c.get('quote') or '') for c in claims)); nq = badq = 0
-    for sec, _, text in spoken:
+            if not inside(m): bare += 1; add('FAIL', f'CLAIMS: "{m.group(0).strip()}" has no row in the ledger: "{text.strip()[:110]}"')
+        words += [(m.group(0), text.strip()) for m in WORDNUM.finditer(nt) if not inside(m)]
+    if words:
+        add('WARN', f'CLAIMS: {len(words)} amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:')
+        for w, text in words[:30]: add('WARN', f'   {w}: "{text[:100]}"')
+    # words in quotation marks must be the source's own: one row's "quote" holds them
+    held = [qnorm(str(c.get('quote') or '')) for c in claims if c.get('quote')]; nq = badq = 0
+    for sec, text in texts:
         if scope != 'all' and sec not in scope: continue
         for m in QUOTED.finditer(text):
-            if len(m.group(1).split()) < 4: continue
+            q = m.group(1) or m.group(2)
+            if len(q.split()) < 3: continue
             nq += 1
-            if qnorm(m.group(1)) not in held:
-                badq += 1; add('FAIL', f'QUOTES: "{m.group(1)[:90]}" is in quotation marks but no row of the ledger has those words in its quote (a real person is never given words the source does not have)')
+            if not any(qnorm(q) in h for h in held):
+                badq += 1; add('FAIL', f'QUOTES: "{q[:90]}" is in quotation marks but no row of the ledger has those words in its quote (a real person is never given words the source does not have)')
     if nq and not badq: add('PASS', f'QUOTES: {nq} quotation(s) in the script are in the ledger, word for word')
     prim = sum(c.get('kind') == 'primary' for c in claims); ex = sum(c.get('kind') == 'example' for c in claims)
     add('PASS' if total and not bare else 'WARN' if not total else 'FAIL',
@@ -232,8 +269,8 @@ def check_pictures(v, spoken, raw, add):
     for i, e in enumerate(S):
         for o in (o for st in e.get('steps', []) for o in st if isinstance(o, dict) and o.get('k') == 'quote'):
             m = QUOTED.fullmatch(str(o.get('q', '')).strip())
-            if m and qnorm(m.group(1)) not in held:
-                add('FAIL', f'QUOTES: the quote card in paragraph {i + hook} shows "{m.group(1)[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
+            if m and qnorm(m.group(1) or m.group(2)) not in held:
+                add('FAIL', f'QUOTES: the quote card in paragraph {i + hook} shows "{(m.group(1) or m.group(2))[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
 
 
 def check_timings(v, add):
@@ -251,7 +288,7 @@ def main(folder, stage='render', as_json=False):
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add); check_names(v, spoken, add)
+        check_claims(v, spoken, add, stage); check_names(v, spoken, add)
         if stage in ('voice', 'render'): check_lines(v, spoken, add)
         if stage == 'render': check_pictures(v, spoken, raw, add); check_timings(v, add)
     fails = sum(l == 'FAIL' for l, _ in out); warns = sum(l == 'WARN' and not m.startswith('   ') for l, m in out)
@@ -263,8 +300,9 @@ def main(folder, stage='render', as_json=False):
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]
-    if not a or a[0] in ('-h', '--help'): print(__doc__); sys.exit(0)
-    stage = a[a.index('--stage') + 1] if '--stage' in a and a.index('--stage') + 1 < len(a) else 'render'
-    if stage not in ('script', 'voice', 'render'): sys.exit('contract_check: --stage is script, voice or render')
-    sys.exit(1 if main(a[0], stage, '--json' in a) else 0)
+    import argparse
+    ap = argparse.ArgumentParser(description='Contract checks between stages (see the top of this file).', epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('folder'); ap.add_argument('--stage', choices=['script', 'voice', 'render'], default='render'); ap.add_argument('--json', action='store_true')
+    o = ap.parse_args()
+    if not (pathlib.Path(o.folder) / 'script.md').exists(): sys.exit(f'contract_check: no script.md in {o.folder}')
+    sys.exit(1 if main(o.folder, o.stage, o.json) else 0)

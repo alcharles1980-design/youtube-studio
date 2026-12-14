@@ -37,8 +37,8 @@ def timeline(folder):
     """Every sentence with its start in VIDEO time: the hook film first, then the body (the same rule as
     pipeline/publish/publish_prep.py timings(): voice/sentences.json alone is in voice time)."""
     vd = folder / 'voice'
-    rows = json.loads((vd / 'sentences.json').read_text())
-    if not ((vd / 'hook_durs.json').exists() and (vd / 'hook_sentences.json').exists() and (vd / 'body_sentences.json').exists()): return rows
+    missing = [n for n in ('hook_durs.json', 'hook_sentences.json', 'body_sentences.json') if not (vd / n).exists()]
+    if missing: sys.exit(f'review pack: voice/{", voice/".join(missing)} missing. Without them the times are voice times, not video times, and every clip would be cut in the wrong place (pipeline/voice/assemble.py writes them)')
     hook_s = sum(json.loads((vd / 'hook_durs.json').read_text())['durs'])
     return json.loads((vd / 'hook_sentences.json').read_text()) + [dict(r, t0=round(hook_s + r['t0'], 3)) for r in json.loads((vd / 'body_sentences.json').read_text())]
 
@@ -167,8 +167,8 @@ def main():
              '| # | In the full video | Chapter | Why it is in the pack | What to look at |', '|---|---|---|---|---|']
     for i, c in enumerate(clips, 1):
         lines.append(f"| {i} | {mmss(c['start'])}-{mmss(c['start'] + c['dur'])} | {c['sec'][:60]} | {' + '.join(c['why'])} | {'; '.join(c.get('notes', []))[:200].replace('|', '/')} |")
-    covered = {s['sec'] for s in sents} - {s['sec'] for s in sents if any(s['t0'] < c['start'] + c['dur'] and c['start'] < s['t0'] + s['dur'] for c in clips)}
-    lines += ['', f"Chapters with no clip: {', '.join(sorted(covered)) or 'none'}.", '']
+    unseen = {s['sec'] for s in sents} - {s['sec'] for s in sents if any(s['t0'] < c['start'] + c['dur'] and c['start'] < s['t0'] + s['dur'] for c in clips)}
+    lines += ['', f"Chapters with no clip: {', '.join(sorted(unseen)) or 'none'}.", '']
     print('\n'.join(lines[2:5])); print()
     for i, c in enumerate(clips, 1): print(f"  {i:2}. {mmss(c['start']):>5}  {c['dur']:4.0f}s  {' + '.join(c['why'])}")
     if o.plan_only: return 0

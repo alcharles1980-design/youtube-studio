@@ -21,8 +21,10 @@ note:** `channel/TEAM.md` (on trial). **How the agents are trained:** `evals/REA
 **Running this process continuously with agents** (the board, the next step, the brakes, how to ask Albert):
 `channel/ENGINE.md` and `python3 scripts/engine.py board`. **The target in numbers and what to do after publishing:**
 `channel/GROWTH.md`. **The one-time channel setup:** `channel/LAUNCH.md`. Added 13 Dec 2026 (system review): three
-steps were added (2b, 15b, 17b, 18c, 18d, 19b, 22b), step 1 names the command that makes the folder, and step 20 says in words what it
+steps were added (17b, 18c, 18d, 19b, 22b), step 1 names the command that makes the folder, and step 20 says in words what it
 already meant (Albert posts and pins; Claude drafts); no other step was changed.
+Added 13 Dec 2026 (agents-and-tools research, on trial): steps 2b (the claims ledger) and 15b (the review pack), and the
+paragraph above that points to `channel/TEAM.md`; no other step was changed.
 
 ## Phase 0. Ideas (ongoing, monthly)
 | # | Step | Who | Do | Output | Done when |

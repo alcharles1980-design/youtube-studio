@@ -52,8 +52,9 @@ page's second read.
 1. **Video 2 is the trial.** Use the ledger from the first fact, the three contract checks, a handoff note per stage
    and a gate-log row per section. Afterwards: did Albert's notes fall (target 4 or fewer; the pilot's v5 had 8)?
    Which checks fired, which were noise? Then Albert confirms, changes or drops each part.
-2. **Turn the 27 lessons held by words only into checks or examples** (`evals/LESSONS_INDEX.md`; the coach, at most one
-   change a week, each with a golden case).
+2. **Turn the 27 lessons held by words only into checks or examples, and prove the 29 that only name a tool**
+   (`evals/LESSONS_INDEX.md`; the coach, at most one change a week, each with a golden case). First golden cases for the
+   12 specialists that have none.
 3. **By video 5:** script rules as lint (Vale or our own `ai_tells.py` grown; textstat for sentence length); OCR of
    stills against the ledger and for phone-size legibility; captions against the audio by word error rate; Albert's
    notes compared with what the reviewers said (the judge check); the first scorecard read.

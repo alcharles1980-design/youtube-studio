@@ -50,7 +50,8 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
   pilot voice job got) and loads the **five weight files at revision `5bb1f6ee58e5`** of `ResembleAI/chatterbox`
   (last changed 10 Jun 2026, so also what the pilot used): `ve.safetensors`, `t3_cfg.safetensors`,
   `s3gen.safetensors`, `tokenizer.json`, `conds.pt`, 3.2 GB together. Same files and same loader as before; only the
-  version and revision are now written down.
+  version and revision are now written down. (The package itself fixes torch, transformers and diffusers at exact
+  versions; the smaller libraries those pull in are not fixed.)
 - **Checked 13 Dec 2026** with a one-line job (`launch_job.py pintest ... --only 1`, 111 s on a T4, $0.01): the pinned
   engine gave back the pilot's own take of line 1 (same seed): same length, 3.32 s, and no sample differing by more than
   one part in a million. So the pin changes nothing about the voice.

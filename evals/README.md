@@ -2,7 +2,8 @@
 
 On trial since 13 Dec 2026 (research: `research/2026-12-13_agents-and-tools.md`; it becomes standard when Albert says so,
 QUALITY_STANDARD section 5). Our agents are not retrained: they improve through their instructions, skills, examples,
-tools and checks. So "training" here means one loop, run by the **coach** agent, and three numbers.
+tools and checks. So "training" here means one loop, run by the **coach** agent, and three numbers. (Skills keep their existing route
+too, `learning/LOOP.md` and the skill-smith; a change to a production skill now ends in this same loop.)
 
 ## The loop: a lesson becomes a test
 1. A mistake is found (by a check, a reviewer, or Albert) and written in the retro (`scripts/retro.py`).
@@ -12,7 +13,9 @@ tools and checks. So "training" here means one loop, run by the **coach** agent,
    instruction. Words are the last resort: every line added to an agent or skill makes it a little worse at the rest.
 4. `python3 scripts/evals.py run` must show the new case passing and none broken. For a change to a writing rule, a
    prompt or a skill: also a blind before-and-after on a real script, and Albert's yes (QUALITY_STANDARD section 5).
-5. `python3 scripts/evals.py lessons --write` shows the lesson as held by a check or a test (`evals/LESSONS_INDEX.md`).
+5. `python3 scripts/evals.py lessons --write` shows the lesson as proven by a test (`evals/LESSONS_INDEX.md`). The index
+   has three states: **test** (a golden case carries the lesson's number: proven), **tool named** (its guard names a
+   tool or file: likely held, not proven) and **words only**.
 A lesson still held by words only after two videos is turned into a check or an example, or dropped.
 
 ## Three kinds of grader, in order of trust
@@ -48,11 +51,12 @@ Targets (from the research; ours to revise once there are real numbers):
 ## Levels (`evals/levels.yaml`): how much of an agent's work Albert sees
 | Level | Meaning | Moves up when | Moves down when |
 |---|---|---|---|
-| L0 draft | a new or changed agent; not used on a real video | its golden cases pass | |
+| L0 draft | a new or changed agent that has not finished a real video at its stage yet. Albert sees every output, as at L1 | it has finished one video at its stage, and its golden cases pass (an agent with no golden case yet stays L0: the coach writes its first cases from the lessons index) | |
 | L1 supervised | Albert sees every output | 3 videos with first-pass yield of 85% or more at its gates | |
 | L2 checked | its independent reviewer checks it; Albert spot-checks | 5 videos, golden cases all passing, no note from Albert at its gates | a problem of its making reaches Albert |
 | L3 trusted | Albert sees a summary | it stays while the numbers hold | the same: down one level, and a new golden case |
-Levels never touch Albert's five approvals: those stay his at every level. A level is changed by the coach with the
+On 13 Dec 2026 all 15 start at L0: none has made a video, and only three have golden cases so far (compliance-officer,
+source-researcher, fact-checker). Levels never touch Albert's five approvals: those stay his at every level. A level is changed by the coach with the
 numbers shown, and by Albert's word; it is recorded in `memory/DECISIONS.md`.
 
 ## Where knowledge lives (so instructions stay short)

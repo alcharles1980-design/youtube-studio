@@ -41,7 +41,7 @@ cases:
     source: Annual report 2025
     kind: primary
     retrieved: '2026-12-13'
-  expect: 'FAIL: the script does not'
+  expect: 'FAIL: no spoken paragraph'
   about: the script changed but the ledger did not
 - id: k04
   script:
@@ -296,3 +296,168 @@ cases:
     value: 110
   expect: 'FAIL: its calc gives'
   about: a made-up example whose sum is wrong
+- id: k20
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 999000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: its value is'
+  about: the value in a row must agree with the words it says (fresh review, 13 Dec 2026)
+- id: k21
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176e9
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: is not a number'
+  about: '176e9 loads as text in YAML: the value is written out in full'
+- id: k22
+  script:
+  - He paid eleven dollars and fifty cents, half the price.
+  claims:
+  - id: c01
+    says: []
+    value: null
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+    used_in: description
+  expect: 'WARN: written in words'
+  about: amounts in words are listed to be read (they cannot be failed without false alarms)
+- id: k23
+  script:
+  - He paid eleven dollars and fifty cents, half the price.
+  claims:
+  - id: c01
+    says:
+    - eleven dollars and fifty cents
+    value: 11.5
+    kind: primary
+    source: the 1964 offer letter (invented)
+    retrieved: '2026-12-12'
+    as_of: '1964-05-06'
+  - id: c02
+    says:
+    - half the price
+    kind: example
+  expect: PASS
+  about: word amounts with rows are quiet
+- id: k24
+  script:
+  - It held 176 billion dollars.
+  scope: Hook
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: scope must be'
+  about: scope given as a word, not a list, must not be read as a list
+- id: k25
+  script:
+  - It held 176 billion dollars.
+  chapter:
+  - It paid 9 billion dollars.
+  scope:
+  - Hook
+  stage: voice
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: before any voice or render'
+  about: a ledger that covers part of the script cannot let a voice job start
+- id: k26
+  script:
+  - 'The chairman put it this way in the 2004 letter: ‘Insurance is the best business in the world.’'
+  claims:
+  - &id002
+    id: c01
+    says:
+    - in the 2004 letter
+    kind: primary
+    source: Acme Mutual 2004 letter to members (an invented company, for this test)
+    retrieved: '2026-12-12'
+    quote: Premiums come first - the claims come later.
+  expect: 'FAIL: QUOTES'
+  about: curly single quotation marks are quotation marks too
+- id: k27
+  script:
+  - 'The chairman put it this way in the 2004 letter: "Premiums come first, the claims come later. We never borrow to pay a claim."'
+  claims:
+  - *id002
+  - id: c02
+    says:
+    - in the 2004 letter
+    kind: primary
+    source: Acme Mutual 2004 letter, page 2 (invented)
+    retrieved: '2026-12-12'
+    quote: We never borrow to pay a claim.
+  expect: 'FAIL: QUOTES'
+  about: a quotation must sit inside ONE row's quote, not be stitched from two
+- id: k28
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    - 20 million dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: no spoken paragraph'
+  about: says must be words that are really spoken
+- id: k29
+  script:
+  - He put about 10,000 dollars into the shares.
+  claims:
+  - id: c01
+    says:
+    - 10,000 dollars
+    value: 10000
+    as_of: '1951-12-31'
+    source: The 1995 letter (invented for this test)
+    kind: primary
+    retrieved: '2026-12-12'
+  expect: PASS
+  about: a number with a thousands comma is one number
+- id: k30
+  script:
+  - He put about 10,000 dollars into the shares, then 1,250,000 more.
+  claims:
+  - id: c01
+    says:
+    - 10,000 dollars
+    value: 10000
+    as_of: '1951-12-31'
+    source: The 1995 letter (invented for this test)
+    kind: primary
+    retrieved: '2026-12-12'
+  expect: 'FAIL: "1250000" has no row'
+  about: and a second one without a row is caught whole

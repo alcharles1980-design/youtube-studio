@@ -37,13 +37,14 @@ From the agents-and-tools research (`research/2026-12-13_agents-and-tools.md`). 
 - **The claims ledger: `claims.yaml` in each video's folder** (format and field guide in `content/_template/claims.yaml`;
   worked example for the pilot's hook). Rule on trial: nothing is said in a script that has no row in the ledger.
 - **Contract checks between stages: `python3 pipeline/qa/contract_check.py content/<folder> --stage script | voice | render`**
-  (numbers and quotes against the ledger, our own sums worked out again, new names for the voice, lines against the
-  script, pictures against paragraphs, numbers on screen, timings). Boxes for each are in the template's status.md.
+  (numbers and quotes against the ledger, each row's value against its words, our own sums worked out again, amounts
+  in words listed to be read, new names for the voice, lines against the script, pictures against paragraphs, numbers on screen, timings). Boxes for each are in the template's status.md.
 - **Handoff note** per stage: `content/<folder>/handoff/` (template: `content/_template/handoff/_note.md`).
-- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (47 cases, also run by the repo
-  check), `lessons --write` (`evals/LESSONS_INDEX.md`: 31 of 58 lessons held by a check, 27 by words only), `log` (one
-  row per finished section in `evals/gate_log.csv`, from video 2), `scorecard`. Levels: `evals/levels.yaml` (all L1,
-  supervised). The coach is the only agent that changes an agent or a skill, and only through the tests.
+- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (62 cases, also run by the repo
+  check), `lessons --write` (`evals/LESSONS_INDEX.md`: of 58 lessons, 2 proven by a test, 29 name a tool, 27 words only), `log` (one
+  row per finished section in `evals/gate_log.csv`, from video 2), `scorecard`. Levels: `evals/levels.yaml` (all L0, draft:
+  none has made a video yet). A specialist's file changes only through the coach and the tests; skills keep the
+  skill-smith route (`learning/LOOP.md`) too.
 - **Review pack:** `python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`: the opening, one clip from every
   chapter at its riskiest moment, the riskiest of the rest, the end card; about three minutes. An addition to Albert's
   full watch, not a replacement. Made for the pilot's v6 (list in its `audits/`; the film was sent to Albert in chat).

@@ -154,11 +154,16 @@ if r.returncode: fails.append('golden tests fail (python3 scripts/evals.py run):
 GOLDEN = (re.search(r'(\d+) of (\d+) cases pass', r.stdout) or [None, '?', '?'])[2]
 r = subprocess.run([sys.executable, str(ROOT / 'scripts/evals.py'), 'lessons'], capture_output=True, text=True)
 if r.stdout.strip() != (ROOT / 'evals/LESSONS_INDEX.md').read_text().strip(): fails.append('evals/LESSONS_INDEX.md is stale: run python3 scripts/evals.py lessons --write')
-# Every claims ledger in the repo must load and agree with its script (a ledger that has drifted from the script is worse than none).
+# Every claims ledger in the repo must load. It must also agree with its script once the video's script-stage box is ticked
+# (or when the video predates that box, like the pilot's worked example): a ledger that has drifted from a finished script
+# is worse than none. Before that the ledger is work in progress, which is the state of the work and not a fault in the repo.
 for led in sorted((ROOT / 'content').glob('2*/claims.yaml')):
+    st = (led.parent / 'status.md').read_text() if (led.parent / 'status.md').exists() else ''
+    box = re.search(r'^- \[(.)\].*contract_check\.py.*--stage script', st, re.M)
+    strict = box.group(1) == 'x' if box else True
     r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(led.parent), '--stage', 'script', '--json'], capture_output=True, text=True)
-    try: bad = [m for l, m in json.loads(r.stdout)['lines'] if l == 'FAIL' and m.startswith(('CLAIMS', 'QUOTES'))]
-    except ValueError: bad = ['contract_check crashed: ' + r.stderr.strip()[-200:]]
+    try: bad = [m for l, m in json.loads(r.stdout)['lines'] if l == 'FAIL' and m.startswith(('CLAIMS', 'QUOTES')) and (strict or 'does not parse' in m or 'must be' in m)]
+    except ValueError: bad = ['contract_check crashed: ' + (r.stderr + r.stdout).strip()[-200:]]
     fails += [f'{led.parent.name}/claims.yaml: {m[:200]}' for m in bad[:5]]
 for need in ('claims.yaml', 'handoff/_note.md'):
     if not (T / need).exists(): fails.append(f'template: content/_template/{need} is missing')

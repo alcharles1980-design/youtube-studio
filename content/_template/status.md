@@ -29,7 +29,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] `python pipeline/qa/ai_tells.py content/<folder>/script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG lists empty; rhythm varied
 - [ ] Every number, date, name and quote has its Sources line (document, date, figure or exact words; N15); VERIFY items resolved
 - [ ] Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked
-- [ ] `python3 pipeline/qa/contract_check.py content/<folder> --stage script` (on trial): 0 FAIL (every spoken number has a row in claims.yaml; our own arithmetic worked out again; every new name answered)
+- [ ] `python3 pipeline/qa/contract_check.py content/<folder> --stage script` (on trial): 0 FAIL **with `scope: all` in claims.yaml** (every spoken number has a row; each row's value agrees with its words; our own arithmetic worked out again; quotations are the source's words); every warning read: amounts written in words, new names
 
 ## 4. Script cold review (gate 4)
 - [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
@@ -67,6 +67,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening`; **Albert approved the opening** (date)
 
 ## 9. Render and checks (gates 10-10d)
+- [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
 - [ ] Full render (`render_video.py --chunks`, `voice/hook_mix.wav` copied over WORK/voice/hook.wav first)
 - [ ] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync
 - [ ] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below

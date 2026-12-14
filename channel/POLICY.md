@@ -149,7 +149,8 @@ Each point says whether we read the primary page ourselves or have it second-han
   title or thumbnail, and clearly unrealistic animation, are not.
 - What we do: drawn people never speak invented words. Words in quotation marks, spoken or on a card, are the
   source's exact words and sit in the claims ledger with their source (`pipeline/qa/contract_check.py`, QUOTES, on
-  trial). A paraphrase carries no quotation marks and says it is in our words. The narrator never speaks as the person.
+  trial: it reads quotation marks around three words or more, inside one ledger row; shorter quotes, reported
+  speech and what a drawing implies are the fact-checker's and the compliance review's to read). A paraphrase carries no quotation marks and says it is in our words. The narrator never speaks as the person.
 
 ### Sources for the second read
 - API uploads: https://developers.google.com/youtube/v3/revision_history (entries of 2 Nov 2026 and 1 Jun 2026)

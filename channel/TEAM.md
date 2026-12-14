@@ -34,8 +34,12 @@ The general agents stay for everything that is not a production stage: **researc
   it owns, not by speed. Several agents cost several times the tokens of one; do not add a sixteenth without a
   measured reason (evals/README.md, "split or merge").
 - **Least privilege, set in the agent file.** The three reviewers (cold-reviewer, fact-checker, compliance-officer)
-  have no editing tools: they return a review and the caller saves it in `audits/`. Nobody but the coach changes an
-  agent or a skill. Nobody uploads, posts or deletes: that is Albert's (`.claude/hooks/publish_guard.py` backs it).
+  and the qc-inspector have no Write or Edit tool: they return a review and the caller saves it in `audits/`. The
+  cold-reviewer can only read. The other three keep a shell, because they must run the checks; their files tell them
+  to change nothing, and the repo check fails if a Write or Edit tool is ever added to any of the four. A specialist never changes its own file or a
+  skill it uses: a change to a specialist's file goes through the coach and the test loop (`evals/README.md`). Skills
+  keep their existing route as well (`learning/LOOP.md`, the skill-smith); for a production skill that route now ends
+  in the same test loop. Nobody uploads, posts or deletes: that is Albert's (`.claude/hooks/publish_guard.py` backs it).
   One specialist, the scout, has no tool list and so inherits every tool: that is what lets it use the research
   connectors. The "Never" list in its file and the publish guard are what hold it.
 - **A reviewer is always a fresh context.** It sees the work and its sources, never the writer's reasoning. The writer
@@ -65,6 +69,8 @@ Five lines, so the next agent (or another AI, or a new chat) starts from facts a
 3. **Open doubts:** anything unsure, with the line or file.
 4. **For the next stage:** what it needs to know that the files do not say.
 5. **Definition of done met:** yes or no (if no, why it is being handed over anyway).
+A reviewer writes no file: it ends its report with these five lines, and the showrunner saves the report in `audits/`,
+files the note and marks the boxes from it.
 
 ## 5. Getting it right the first time (the order of checks)
 Catch it on the cheapest thing that shows it: the outline before the script, the script before the lines, stills

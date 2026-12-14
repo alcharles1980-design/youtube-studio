@@ -3,7 +3,9 @@
 # Checked by `python3 pipeline/qa/contract_check.py content/<folder> --stage script`; worked example: the pilot's claims.yaml.
 #
 #   id         c01, c02 ... (never reuse an id)
-#   says       the words exactly as they stand in script.md (a list: the same fact may be said twice)
+#   says       the words exactly as they stand in script.md (a list: the same fact may be said twice). A number in
+#              these words must agree with value (speech rounds: within 6%, or give "rounding: 0.1")
+#   used_in    for a figure that is never spoken (the description, a thumbnail): where it is used; says may then be []
 #   value      the number, written out in full (176000000000, not 176B); leave out for a date or a quote
 #   unit       USD, percent, people ...
 #   as_of      the date the number is true for (YYYY-MM-DD)
@@ -18,6 +20,9 @@
 #   saved      optional: where a copy of the page is kept (research/sources/...)
 #   calc       for kind: own. Numbers, + - * / ** and other rows' ids only, e.g. "(c01 / c06) ** (1 / 58) - 1".
 #              The check works it out again and compares it with value (tolerance: default 2% of the value)
-#   scope      all, or a list of the script's section names the ledger covers so far, e.g. [Hook, Promise]
+#   scope      all, or while the ledger is being built a list of the script's sections it covers so far, e.g.
+#              [Hook, Promise]. It must be "all" before the script is reviewed; the voice and render stages fail without it
+# Amounts written in words ("half of his savings", "five dollars") are listed by the check as warnings: give each real
+# figure a row whose says holds those words.
 scope: all        # while drafting, a list of the script sections covered so far, e.g. [Hook, Promise]
 claims: []

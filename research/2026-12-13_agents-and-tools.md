@@ -10,23 +10,24 @@ The research report itself is in the chat of 13 Dec 2026 (it marks each fact as 
 This page records what was done with it. A report is reference, not instruction: each change below was adapted to
 this repo, tested here, and is **on trial** until Albert confirms it (QUALITY_STANDARD section 5).
 
-## The one finding that matters most
-The pilot's quality problem was not missing tools. It was **missing contracts between stages**: a number with no
-source, a picture that did not match its line, a script changed after its lines were made. The answer is a claims
-ledger and stage-to-stage checks in code, owned by a small team of narrow specialists with fresh-context reviewers,
-driven by the engine we already have.
+## The report's main reading (not yet shown: video 2 is the test)
+The report reads the pilot's six versions this way: the problem was not missing tools but **missing contracts between
+stages**: a number with no source, a picture that did not match its line, a script changed after its lines were made.
+Its answer is a claims ledger and stage-to-stage checks in code, owned by a small team of narrow specialists with
+fresh-context reviewers, driven by the engine we already have. **Grade D (inconclusive):** it is a reading of one
+video after the fact. It moves up only if video 2's gate log shows fewer problems reaching Albert than the pilot's did.
 
 ## Built on 13 Dec 2026 (all on trial)
 | What | Where | Tested how |
 |---|---|---|
 | Claims ledger: a row for every number, date and quote, with a dated source; our own arithmetic worked out again | `content/_template/claims.yaml`; worked example for the pilot's hook in its folder | pilot hook: 9 of 9 spoken numbers in the ledger; both sums recomputed |
-| Contract checks between stages (CLAIMS, QUOTES, NAMES, LINES, PICTURES, NUMBERS, TIMINGS) | `pipeline/qa/contract_check.py`, `pipeline/voice/known_names.txt` | pilot at render stage: 0 FAIL; 13 test cases |
-| A specialist for every stage: 15 agents, three of them read-only reviewers, one coach | `.claude/agents/`, `channel/TEAM.md`; `engine.py next` names the one to use | files load; the repo check holds each to its limits |
+| Contract checks between stages (CLAIMS, QUOTES, NAMES, LINES, PICTURES, NUMBERS, TIMINGS) | `pipeline/qa/contract_check.py`, `pipeline/voice/known_names.txt` | pilot's hook at script stage: 0 FAIL (its ledger covers the hook only, so the voice and render stages refuse it, as they should); 30 test cases |
+| A specialist for every stage: 15 agents, four of them with no Write or Edit tool (three reviewers and the checker), one coach | `.claude/agents/`, `channel/TEAM.md`; `engine.py next` names the one to use | files load; the repo check holds each to its limits |
 | The handoff note between stages | `content/_template/handoff/_note.md` | |
-| Training: lessons become tests; a scorecard and levels per agent | `evals/README.md`, `scripts/evals.py`, `evals/golden/`, `evals/levels.yaml`, `evals/gate_log.csv` | 45 test cases pass and run in the repo check on every push |
-| Which of the 58 lessons are held by a check and which only by words | `evals/LESSONS_INDEX.md` (generated) | 31 held by a check, 27 by words only: the coach's list |
+| Training: lessons become tests; a scorecard and levels per agent (all start at L0, draft) | `evals/README.md`, `scripts/evals.py`, `evals/golden/`, `evals/levels.yaml`, `evals/gate_log.csv` | 62 test cases pass and run in the repo check on every push |
+| Which of the 58 lessons are held by a check and which only by words | `evals/LESSONS_INDEX.md` (generated) | 2 proven by a test, 29 whose guard names a tool, 27 by words only: the coach's list |
 | The review pack: the riskiest moments of a render in about three minutes | `pipeline/qa/review_pack.py` | built from the pilot's v6: 12 clips, 2:35, 30 s to make |
-| The voice engine pinned (version and weights) | `pipeline/voice/job_full.py`, `pipeline/voice/README.md` "The pin" | one-line job ($0.01): the pinned engine gave back the pilot's own take of line 1, sample for sample |
+| The voice engine pinned (version and weights) | `pipeline/voice/job_full.py`, `pipeline/voice/README.md` "The pin" | one-line job ($0.01): the pinned engine gave back the pilot's own take of line 1 (no sample differs by more than one part in a million) |
 | Policy page brought up to date (API uploads, the November wave, invented quotes) | `channel/POLICY.md` "second read" | sources read: see below |
 
 ## Checked by us, not just taken from the report
