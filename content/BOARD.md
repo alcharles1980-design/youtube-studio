@@ -6,28 +6,30 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | Video | Stage (first open box) | Next step | Who | Boxes done / open / waived |
 |---|---|---|---|---|
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION... | Albert | 47 / 12 / 2 |
+| [How Jensen Huang Turned $40,000 Into NVIDIA](2026-12-14-nvidia-jensen-huang/) | 1. Topic and research (gate 1) | Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (d... | scout, then source-researcher (the claims ledger) | 4 / 77 / 0 |
 
 ## Waiting on Albert now
 - `2026-12-12-buffett-real-engine`: Albert decides the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his own wealth, but the $176 billion is Berkshire's float. Suggested: "BUFFETT'S BORROWED / $176 BILLION". Also his choice: a neutral face for the mascot on thumbnail B (finding 6)
-- Which topic starts next? The launch order says #11: How Jensen Huang Turned $40,000 Into NVIDIA (PRODUCTION_PROCESS step 0b: Albert says which).
-- (later, in order: 4 more approval(s) of his on the videos above; each video's `status.md` lists them)
+- `2026-12-14-nvidia-jensen-huang`: Albert said yes to the topic, title A and the angle (date)  evergreen, (b) the news question, (c) hold; scout recommends (a); see handoff/01-scout-to-source-researcher.md)
+- Which topic starts next? The launch order says #31: The SpaceX IPO Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
+- (later, in order: 12 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 
-## Next topics (launch order, `channel/CONTENT_GUIDE.md` section 6): 16 not started
+## Next topics (launch order, `channel/CONTENT_GUIDE.md` section 6): 15 not started
 | Order | # | Pillar | Title |
 |---|---|---|---|
-| 1 | 11 | A/B | How Jensen Huang Turned $40,000 Into NVIDIA |
-| 2 | 31 | A | The SpaceX IPO Explained Like You're 5 |
-| 3 | 16 | C | How Bernie Madoff Stole $65 Billion, Explained Like You're 5 |
-| 4 | 1 | A | How BlackRock Controls $10 Trillion, Explained Like You're 5 |
-| 5 | 33 | A | Berkshire After Buffett, Explained Like You're 5 |
-| 6 | 10 | C | How Lehman Brothers Broke the World, Explained Like You're 5 |
-| 7 | 2 | A | How Costco Makes Money Selling $1.50 Hot Dogs |
-| 8 | 32 | B | How Sam Altman Built OpenAI, Explained Like You're 5 |
+| 1 | 31 | A | The SpaceX IPO Explained Like You're 5 |
+| 2 | 16 | C | How Bernie Madoff Stole $65 Billion, Explained Like You're 5 |
+| 3 | 1 | A | How BlackRock Controls $10 Trillion, Explained Like You're 5 |
+| 4 | 33 | A | Berkshire After Buffett, Explained Like You're 5 |
+| 5 | 10 | C | How Lehman Brothers Broke the World, Explained Like You're 5 |
+| 6 | 2 | A | How Costco Makes Money Selling $1.50 Hot Dogs |
+| 7 | 32 | B | How Sam Altman Built OpenAI, Explained Like You're 5 |
+| 8 | 3 | C | How Enron Fooled Wall Street, Explained Like You're 5 |
 
 ## Brakes and settings (`ops/engine.json`)
-- Videos in production (an open box before the package stage): **0** of 2 allowed.
+- Videos in production (an open box before the package stage): **1** of 2 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
 - Spend logged for 2026-12: **$3.01** (brake at $40 a month, $5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
-- Title mix of the next 10 topics: **7 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
+- Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).

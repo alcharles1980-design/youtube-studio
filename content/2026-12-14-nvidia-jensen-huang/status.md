@@ -1,0 +1,124 @@
+# Status and checklist: How Jensen Huang Turned $40,000 Into NVIDIA
+
+**Now:** research gate (gate 1). **Waiting on:** Albert (angle and title A) and tonight's structure notes.
+The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
+when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
+an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
+`python3 scripts/engine.py board`, reads these marks). A box with **Albert** in bold is his: prepare it, ask, add "(asked <date>)" to the box, never tick it. The same note parks any box that is waiting for something only he can give (his numbers after an upload).
+Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names the agent). Each stage ends with a note in `handoff/`; when a section is finished the showrunner logs it: `python3 scripts/evals.py log 2026-12-14-nvidia-jensen-huang "<section>" <agent> rounds=N`.
+
+## 0. Start
+- [x] Branch `video/nvidia-jensen-huang` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1) (14 Dec 2026: commit 2902b0a; Albert: "Lets do nvdia next")
+
+## 1. Topic and research (gate 1)
+- [ ] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure of the winners, our version) (14 Dec: all but the structure of the winners, which is WAITING for tonight's structure-study notes; Trends could not be refreshed, 429; the live-news section is in)
+- [ ] Top 1-2 rival videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed by our angle (rule R4) (WAITING: tonight's allowance is reserved for the structure study; four gaps are named in research.md section 3 but unconfirmed)
+- [x] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win (14 Dec 2026: 14 titles linted, 98 to 80; proposed A "Jensen Huang's Three Bets: How NVIDIA Grew 31 Times" 98, B "NVIDIA: $6.9 Billion to $215.9 Billion in 9 Years" 98; thumbnail pairs lint 100; search volume not measurable tonight)
+- [ ] **Albert said yes** to the topic, title A and the angle (date) (asked 2026-12-14; he chooses between angle options (a) evergreen, (b) the news question, (c) hold; scout recommends (a); see handoff/01-scout-to-source-researcher.md)
+- [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget (drafted 14 Dec for option (a); final after Albert's choice)
+- [x] Type and blueprint named in brief.md; the blueprint's Evidence block and the rows for this type in `channel/EVIDENCE.md` read (what is proven, what is a guess) (14 Dec 2026: A company story, blueprint 1 v1, plus blueprint 2 v1; both grade D; EVIDENCE rows 5, 8, 13, 14 read)
+- [ ] The rival videos studied in step 4 coded into `research/structure/videos.csv` with the codebook (`python3 pipeline/research/structure_study.py add <file>`) (WAITING for tonight's notes; none coded)
+- [ ] brief.md (channel/VALUE.md): three "After watching" lines, our own data, our own analysis, two gaps of the top videos (drafted 14 Dec: lines, data, sums done; gaps unconfirmed until the notes arrive)
+- [x] Our own data pulled and kept (`python3 pipeline/facts/facts.py ... --out content/2026-12-14-nvidia-jensen-huang`; `facts.py check content/2026-12-14-nvidia-jensen-huang` passes); `data/SOURCES.md` says it may be shown (14 Dec 2026: edgar_NVDA.csv, 141 rows, check PASS; filed figures may be shown. Note: stops at fiscal 2026; the 10-Q to 25 Oct 2026 is newer and saved in research/sources/)
+- [ ] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3)
+
+## 2. Story outline (gate 1b)
+- [ ] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending)
+- [ ] Structure choices recorded in outline.md and in `metadata.json` (`structure`): the codebook's words, the blueprint version, one planned change
+- [ ] A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written
+
+## 3. Script (gates 2-3)
+- [ ] Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2)
+- [ ] Fairness on contested claims: the source's own counterpoint and any author conflict of interest disclosed (rule R5)
+- [ ] Channel's own view present ("our arithmetic", "our view"; YouTube inauthentic-content policy); no advice; ends "Educational only. Not investment advice."
+- [ ] `python pipeline/qa/ai_tells.py content/2026-12-14-nvidia-jensen-huang/script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG lists empty; rhythm varied
+- [ ] Every number, date, name and quote has its Sources line (document, date, figure or exact words; N15); VERIFY items resolved
+- [ ] Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked
+- [ ] `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang --stage script` (on trial): 0 FAIL **with `scope: all` in claims.yaml** (every spoken number has a row; each row's value agrees with its words; our own arithmetic worked out again; quotations are the source's words); every warning read: amounts written in words, new names
+
+## 4. Script cold review (gate 4)
+- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
+- [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/2026-12-14-nvidia-jensen-huang/script.md content/2026-12-14-nvidia-jensen-huang/script.md` shows only intended changes (N11), AND every changed sentence read for new claims made in words (fact_diff sees only numbers; PILOT_LESSONS 50)
+- [ ] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
+- [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
+
+## 5. Lines (gate 5)
+- [ ] `python pipeline/voice/prep_lines.py content/2026-12-14-nvidia-jensen-huang/script.md content/2026-12-14-nvidia-jensen-huang/voice/lines.json`
+- [ ] `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
+- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-14-nvidia-jensen-huang/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+
+## 6. Pictures (gates 6-7b)
+- [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
+- [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
+- [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
+- [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8; rule R6)
+- [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
+- [ ] Check stills (`render_video.py --stills`, `pipeline/qa/stills_prep.py`) of every scene and either side of every chapter break looked at against SCRIPT_FLAWS E (P20, P21); no card hidden behind a headline or name card
+- [ ] Captions, cards, chart labels and sources match the script sentence by sentence (rule R12); on-screen words still match after every script edit
+- [ ] `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; a quote card's words are the source's; the TIMINGS line only warns until the voice exists)
+- [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
+- [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
+
+## 7. Voice (gate 8)
+- [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
+- [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
+- [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
+- [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
+- [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to, take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
+- [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
+- [ ] Seam and hold check run again on pages built from the real voice timings
+- [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
+
+## 8. Opening test (gate 9)
+- [ ] `python pipeline/render/engine/render_video.py content/2026-12-14-nvidia-jensen-huang WORK --opening`; **Albert approved the opening** (date)
+
+## 9. Render and checks (gates 10-10d)
+- [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
+- [ ] Full render (`render_video.py --chunks`, `voice/hook_mix.wav` copied over WORK/voice/hook.wav first)
+- [ ] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync
+- [ ] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below
+- [ ] Watch-and-listen review (gate 10c, optional): run, or n/a
+- [ ] QA report (`pipeline/qa/qa_report.py content/2026-12-14-nvidia-jensen-huang/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
+- [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/2026-12-14-nvidia-jensen-huang <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
+- [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
+- [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
+
+## 10. Package (gate 11, channel/PACKAGING.md)
+- [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
+- [ ] Title A and B in metadata.json and UPLOAD.md (title.py 85+); every number in them in script.md Sources
+- [ ] Description: first two lines carry the three searches; chapters, Sources, education-only and synthetic-voice lines
+- [ ] Tags 8-15 under 500 characters; exactly 3 hashtags on the description's last line (person, company or event, subject)
+- [ ] Chapters from the render's timings (WORK/chapters.json): 0:00 first, 3+, 10 s+ each
+- [ ] Pinned comment written; A/B pairs in metadata.json `ab_test` (each thumbnail with the title it does not repeat)
+- [ ] Upload extras (gate 11b): `python3 pipeline/publish/publish_prep.py content/2026-12-14-nvidia-jensen-huang` made `captions.srt` and the "Upload-day extras" block in UPLOAD.md; the end card's time on screen noted (aim 15-20 s, proposed: GROWTH.md section 4) and it names a video that will exist
+- [ ] Safety and policy check (gate 11b): `python3 pipeline/qa/safety_check.py content/2026-12-14-nvidia-jensen-huang` 0 FAIL, every WARN answered below; fresh-agent review with `pipeline/qa/compliance_review_prompt.md` saved in audits/: "Clear to publish"
+- [ ] `python3 pipeline/qa/package_check.py content/2026-12-14-nvidia-jensen-huang`: 0 FAIL; **Albert approved** title, both thumbnails and description (date)
+
+## 11. Store (gate 12)
+- [ ] Big files on Hugging Face (final/upload-1080p.mp4, master, phone copy, thumbnail.png, thumbnail-b.png, voice); media.json updated
+- [ ] `python3 scripts/export_video.py index`: nothing missing for this video; branch merged
+- [ ] Old media cleared (process step 18c): `python3 scripts/media_prune.py plan content/2026-12-14-nvidia-jensen-huang` sent to Albert; **Albert said yes** to the list (date); `apply --yes` run; the plan now shows nothing to delete
+- [ ] GitHub tidied (process step 18d): superseded files in `drafts/` listed for Albert; **Albert said yes** to the list (date); removed in one commit; `audits/` kept
+- [ ] Copy for other storage if wanted: `python3 scripts/export_video.py video content/2026-12-14-nvidia-jensen-huang OUT` (process step 18)
+
+## 12. Publish and learn (process phases 6-7)
+- [ ] Upload day: `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang --stage upload`: 0 FAIL (no figure is past its re-check date; if one changed, Albert decides: a line in the description, or a new version)
+- [ ] **Albert uploaded it** (YouTube Studio: file, title A, description, tags, thumbnail A, Education, not made for kids, altered/synthetic label as UPLOAD.md says, playlist, end screen) - video id:
+- [ ] After-upload checks (UPLOAD.md extras): audience still "not made for kids"; captions track live; playlist; end screen (Subscribe + one video); video id in metadata.json
+- [ ] **Albert started** the A/B test the day it went public ("Title and thumbnail", the two pairs in UPLOAD.md)
+- [ ] First 48 hours: replies drafted (/yt-comment) and sent to Albert, who posts them and pins the comment; his numbers logged (`python3 scripts/scoreboard.py add 2026-12-14-nvidia-jensen-huang 48h ...`, GROWTH.md section 5)
+- [ ] A/B result logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
+- [ ] 7-day review: numbers logged (`scoreboard.py add 2026-12-14-nvidia-jensen-huang 7d ...`); /yt-retention on the export, saved in audits/
+- [ ] 28-day review: numbers logged (`scoreboard.py add 2026-12-14-nvidia-jensen-huang 28d ...`); `scoreboard.py report` flags acted on (GROWTH.md rules 1-5)
+- [ ] Any error found after upload: logged in `business/corrections.csv` and handled by `channel/POLICY.md`, "Corrections" (Claude drafts the note; **Albert posts it**)
+- [ ] Structure results read: `python3 pipeline/research/structure_study.py ours`; the planned change's result noted in the blueprint's Evidence block
+- [ ] Lessons written back: PILOT_LESSONS.md, SCRIPT_FLAWS.md, known_wrong.tsv, DECISIONS.md; retro and learn.py run
+
+## Answers to MEDIUM and WARN items (final check, QA report, seam check, safety check)
+- (time: what it is, fixed or accepted and why)
+
+## Where the big files are
+Hugging Face dataset `Greattests/youtube-studio-media` (private), folder `videos/<this folder name>/`; list in media.json.
+
+## Spend
+$ (also logged in sessions/costs.csv)

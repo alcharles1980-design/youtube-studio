@@ -1,0 +1,11 @@
+{
+  "file": "edgar_NVDA.csv",
+  "source": "SEC EDGAR company facts: NVIDIA CORP (CIK 1045810)",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+  "retrieved_utc": "2026-12-14T07:44:09Z",
+  "rows": 141,
+  "sha256": "6a3867cfa545f824d002a1e0e0f227647404683de5aa3ac202ade29a75cd11ed",
+  "tool": "pipeline/facts/facts.py v1",
+  "licence": "Public filing content: free to access and reuse (SEC webmaster FAQ, read 14 Dec 2026)",
+  "may_show_on_screen": "yes, with the filing named"
+}

@@ -409,6 +409,8 @@ def main(a):
             if a.index(k) + 1 >= len(a) or a[a.index(k) + 1].startswith('--'): sys.exit(f'engine: {k} needs a value')
             return a[a.index(k) + 1]
         if len(a) < 2 or not a[1].isdigit(): sys.exit('engine: start takes a topic number, the # column in content/topics/ (python3 scripts/engine.py start 11)')
+        odd = [x for x in a[2:] if x.startswith('--') and x not in ('--slug', '--date', '--dry-run')]      # "--dry" once started a video for real (14 Dec 2026)
+        if odd: sys.exit(f'engine: start does not know {", ".join(odd)} (it takes --slug, --date and --dry-run); nothing was started')
         start(int(a[1]), opt('--slug'), opt('--date'), '--dry-run' in a); return 0
     snap = snapshot()
     if cmd == 'board':
