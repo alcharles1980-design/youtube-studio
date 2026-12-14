@@ -1,7 +1,7 @@
 # Status and checklist: How Warren Buffett Turned Insurance Into $176 Billion
 
 **Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** the YouTube channel being created; then upload with UPLOAD.md (chapters are v6's).
-Made before gates 1 and 1b existed, so it has no `research/` or `outline.md` (accepted for the pilot). Thumbnail B for the A/B test is still to make (channel/STYLE.md).
+Made before gates 1 and 1b existed; on 13 Dec 2026 `research/` (the same research tool, plus the research done at the time) and `outline.md` (the story plan as built) were added after the fact so the folder is complete. Thumbnail B for the A/B test is made (final/thumbnail-b.png).
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research

@@ -4,7 +4,8 @@
 Tick a box only when the check has actually been run; write the date and what was found.
 
 ## 1. Idea and research
-- [ ] Topic chosen from search demand and trends
+- [ ] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure, our version); Albert said yes to the topic, title and angle
+- [ ] Brief written (brief.md): the one question, the angle, competitor gap, budget
 - [ ] Top 1-2 competing videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed (rule R4)
 - [ ] Every number sourced and dated (script.md Sources); VERIFY items resolved
 - [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted; title A (Albert approved) and title B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title; lint PASS); the three searches the video should win
