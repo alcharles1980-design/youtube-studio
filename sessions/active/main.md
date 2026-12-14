@@ -7,5 +7,5 @@ Status: done
 
 ## Next step
 - Open a session on a branch: `/new-session` or `scripts/worktree.sh new <branch>`
-- Any content work: read channel/QUALITY_STANDARD.md, channel/BENCHMARK.md (pilot v6 = the bar), channel/FIRST_CUT.md and channel/PILOT_LESSONS.md first.
+- Any content work: start at channel/PRODUCTION_PROCESS.md (the one-page map), then channel/QUALITY_STANDARD.md, channel/BENCHMARK.md (pilot v6 = the bar), channel/FIRST_CUT.md and channel/PILOT_LESSONS.md first.
 - Pilot (content/2026-12-12-buffett-real-engine) is final at v6 and is the benchmark; upload waits on the channel. Next: ROADMAP "Before video 2", then the next topic (projects/youtube-studio/STATE.md, Next step).

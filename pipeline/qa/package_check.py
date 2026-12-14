@@ -37,19 +37,33 @@ def main(v, length=None):
     for n in re.findall(r'\$?\d[\d,.]*\s*(?:billion|million|trillion|[BMK])?', title):
         core = re.sub(r'[^\d.]', '', n)
         if core and core not in re.sub(r'[,$]', '', script): add('FAIL', f'number "{n.strip()}" in the title is not in script.md (check its Sources)')
-    # thumbnails and their words
+    # thumbnails and their words. Each thumbnail is linted against the title it is shown with in the A/B test
+    # (metadata.json "ab_test"; default A with title A, B with title B). The person's name must be on both (Albert,
+    # 13 Dec 2026: metadata.json "name_in_thumbnails"); it is the one word allowed to repeat the title.
+    name = m.get('name_in_thumbnails', '').upper()
+    pairs = m.get('ab_test') or {'pair_1': {'title': 'title', 'thumbnail': 'thumbnail'}, 'pair_2': {'title': 'title_b', 'thumbnail': 'thumbnail_b'}}
+    if not name: add('FAIL', 'metadata.json "name_in_thumbnails" empty: the person\'s name goes on both thumbnails')
     for key, img, label in (('thumbnail_text', 'thumbnail.png', 'A'), ('thumbnail_b_text', 'thumbnail-b.png', 'B')):
         p = v / 'thumbnail' / img
         if not p.exists(): add('FAIL', f'thumbnail {label} missing (thumbnail/{img})'); continue
         im = Image.open(p); kb = p.stat().st_size // 1024
         add('PASS' if im.size == (1280, 720) and kb < 2048 else 'FAIL', f'thumbnail {label}: {im.size[0]}x{im.size[1]}, {kb} KB (needs 1280x720, under 2 MB)')
-        words = m.get(key, '').replace(' / ', ' ')
+        words = m.get(key, '').replace(' / ', ' ').replace('|', ' ')
         if not words: add('FAIL', f'metadata.json "{key}" empty (the words on thumbnail {label})'); continue
-        r = lint(title, words)
+        if name and name not in words.upper(): add('FAIL', f'thumbnail {label} words "{words}" do not include the name {name}')
+        paired = next((pp['title'] for pp in pairs.values() if pp['thumbnail'] == key.replace('_text', '')), 'title')
+        ptitle = m.get(paired, '') or title
+        rest = re.sub(rf"\b{re.escape(name)}'?S?\b", '', words.upper()).strip() if name else words
+        r = lint(ptitle, rest)
         if r is None: add('WARN', f'title.py could not lint thumbnail {label}'); continue
         names = {f[0] if isinstance(f, (list, tuple)) else str(f).split()[0] for f in r.get('issues', [])}
-        bad = names & {'duplicate', 'thumb-length'}
-        add('FAIL' if bad else 'PASS', f'thumbnail {label} words "{words}" with the title: ' + (', '.join(sorted(bad)) if bad else 'no repeat, 2-4 words'))
+        bad = names & {'duplicate'}
+        nwords = len(words.split())
+        if not 2 <= nwords <= 4: bad = bad | {f'{nwords} words (2-4)'}
+        add('FAIL' if bad else 'PASS', f'thumbnail {label} "{words}" shown with {paired.replace("_", " ")} "{ptitle}": ' + (', '.join(sorted(bad)) if bad else 'no repeat beyond the name, 2-4 words'))
+    if m.get('title_b'):
+        tb = lint(m['title_b'], '')
+        if tb: add('PASS' if tb.get('score', 0) >= 85 else 'WARN', f"title B score {tb.get('score')}/100")
     tl = lint(title, '')
     if tl: add('PASS' if tl.get('score', 0) >= 85 else 'WARN', f"title score {tl.get('score')}/100 (title.py; aim 85+)")
     # description

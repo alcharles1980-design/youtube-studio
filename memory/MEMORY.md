@@ -104,3 +104,4 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - Google Trends is relative inside one call: compare names only on one anchored scale (prevideo.py topics); a 4-week change on a score under 0.5 is noise (13 Dec: OpenAI "+225%" was really +18%).
 - A winning title formula alone is not enough: Eraser Economics got 346K for Blackstone ELI5 but 594 views for Enron ELI5. Famous name + a new angle + a strong drawn thumbnail.
 - 2026-12-13 · Albert: re-check the repo before planning updates (found the canonical 30-topic list; plan rebuilt around it) _(content-guide-2026-12-13, claude-opus-5-5)_
+- 2026-12-14 · Albert: the person's name on both thumbnails; preferred the researched title as A _(titles-and-process, unknown)_

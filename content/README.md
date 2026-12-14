@@ -2,7 +2,7 @@
 
 **Every video meets `channel/QUALITY_STANDARD.md` (the minimum standard and the order of work). Its gates are the boxes in the video's `status.md`.**
 
-Start a new video with the research gate (`yt-video-research` skill; it writes `<folder>/research/`), then copy `_template/`.
+Every step, who does it and the tool: `channel/PRODUCTION_PROCESS.md`. Start a new video with the research gate (`yt-video-research` skill; it writes `<folder>/research/`), then copy `_template/`.
 The bar is the pilot v6 (`channel/BENCHMARK.md`); how to reach it first time: `channel/FIRST_CUT.md`. Each folder holds everything a person or any AI needs to understand, change and
 rebuild that video: `README.md` (file map + how to change things), `status.md` (checklist and current state), `brief.md`,
 `script.md`, `voice/`, `visuals/`, `thumbnail/`, `metadata.json`, `UPLOAD.md`, `audits/`, `drafts/`.

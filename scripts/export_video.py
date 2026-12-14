@@ -8,7 +8,7 @@ This script puts both together in one professional, portable layout (Albert, 13 
                                     sample thumbnails, the Analyst's 15 faces, style guide, scripts to rebuild the kit
     02 Videos/
       2026-12 December/
-        2026-12-12 The Real Engine Behind Warren Buffetts Fortune/
+        2026-12-12 How Warren Buffett Turned Insurance Into 176 Billion/
           README.txt                status, length, version, where the source lives
           01 Final/                 Final_Video_1080p.mp4, Thumbnail.png + .jpg (+ Thumbnail_B), Title_Slide.png,
                                     Supporting_Graphics/ (a still of every chapter opening)
@@ -243,7 +243,7 @@ def export_brand(out):
         'Video scene templates: the render engine scene library (pipeline/render/engine/page_tmpl.html in the repo).\n')
     title_slide('Capital Unwrapped', 'How money really works', tpl / 'Title_Slide_Template.png')
     g = out / '03 Channel Guides'
-    for f in ('QUALITY_STANDARD', 'BENCHMARK', 'FIRST_CUT', 'PILOT_LESSONS', 'CONTENT_GUIDE', 'RULES', 'SCRIPT_FLAWS', 'CHECKLIST',
+    for f in ('PRODUCTION_PROCESS', 'QUALITY_STANDARD', 'PACKAGING', 'BENCHMARK', 'FIRST_CUT', 'PILOT_LESSONS', 'CONTENT_GUIDE', 'RULES', 'SCRIPT_FLAWS', 'CHECKLIST',
               'POLICY', 'STRUCTURE', 'CHANNEL'):
         copy(ROOT / f'channel/{f}.md', g / f'{f}.md')
     copy(ROOT / 'channel/blueprints', g / 'blueprints')

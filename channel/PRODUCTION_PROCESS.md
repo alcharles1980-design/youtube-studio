@@ -1,0 +1,75 @@
+# Production process: every step from idea to published video and back (the one map)
+
+Albert, 13 Dec 2026: one clear process for every step of making content, research and ideas through to publishing and
+learning. This page is the map. Each step names who does it, the tool, what it produces and when it is done, and links
+to the detailed page. Each video's `status.md` (copied from `content/_template/`) is the same steps as ticked boxes. The gate
+numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; how to pass each gate first time is in
+`channel/FIRST_CUT.md`.
+
+**Albert approves five times:**
+1. the topic, title and angle (step 3);
+2. the 45-second opening (step 13);
+3. the full cut (step 16);
+4. the package (step 17);
+5. the upload (step 19).
+
+Everything else Claude does and records in the repo, the same day.
+
+## Phase 0. Ideas (ongoing, monthly)
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 0a | Keep the topic list | Claude | Monthly scan: `pipeline/research/comp.py`, `ytr.py trends`, `ytr.py channels` (CONTENT_GUIDE.md section 7) | `content/topics/*.csv`, CONTENT_GUIDE.md sections 6 and 10 dated | each topic has a pillar, a demand note and a place in the launch order |
+| 0b | Pick the next topic | Claude proposes, Albert decides | the launch order (CONTENT_GUIDE.md section 6); topical news can move one up | the next topic | Albert says which |
+
+## Phase 1. Research and plan (gates 1-1b)
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 1 | New folder | Claude | copy `content/_template/` to `content/<yyyy-mm-dd-slug>/`; `bash scripts/session.sh start` on a branch | the video folder | status.md "Now" line set |
+| 2 | Research gate | Claude | `yt-video-research` skill (`pipeline/research/prevideo.py`): demand, winning titles, thumbnails, structure, our angle; facts from primary sources | `research/research.md`, `winners.csv`, `thumbnails.jpg`; Sources in `script.md` | every number has a primary, dated source |
+| 3 | Packaging plan | Claude, **Albert approves** | PACKAGING.md sections 1-2: rival titles logged, 10 title candidates linted, titles A and B, thumbnail words with the name on both | `packaging.md`, `brief.md` | **Albert approves the topic, title A and the angle** |
+| 4 | Story outline | Claude | `outline.md`: question by 0:30, chapters that turn, each chapter's bridge line and its last-line picture, the other side, planted ending; fresh-agent read | `outline.md` | a fresh agent can name the question and each chapter's turn |
+
+## Phase 2. Script (gates 2-4)
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 5 | Write | Claude | from the outline, R10 natural speech, the blueprint for the pillar (`channel/blueprints/`) | `script.md` | written to length (about 150 words a minute) |
+| 6 | Own pass | Claude | `python3 pipeline/qa/ai_tells.py script.md` (all lists empty, KNOWN-WRONG included); read aloud; SCRIPT_FLAWS A-C | fixes | the checker is clean |
+| 7 | Cold review | a fresh agent | `pipeline/qa/cold_review_prompt.md`; after every rewrite `fact_diff.py` | `audits/*scorecard*` | 85+ with facts PASS (at most 3 rounds, then Albert) |
+
+## Phase 3. Pictures (gates 5-7b)
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 8 | Lines | Claude | `prep_lines.py script.md voice/lines.json`; `say.py --check`; one test line for each new name | `voice/lines.json` | every number, year and name reads right |
+| 9 | Backgrounds and spec | Claude | `pipeline/cf_image.py`; `visuals/spec.py` and `hook_page.py` (copied from the pilot and rewritten) | `visuals/` | R1 pace; a late step on each chapter's last line; first cards after each cut |
+| 10 | Picture review | Claude, then a fresh agent | `stills_prep.py` (on a zz- copy) and `render_video.py --stills`; `visual_review_prompt.md` | `audits/` | every REAL finding fixed and re-shot |
+| 11 | Seam and hold check | Claude | `python3 pipeline/qa/seam_stills.py WORK` | `WORK/seams/` | 0 HIGH; every seam sheet looked at |
+
+## Phase 4. Voice and opening (gates 8-9)
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 12 | Voice | Claude | `launch_job.py` (four takes, about $1.40), `pick_takes.py`, `hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body; seam check again on real timings | `voice/`, audio on Hugging Face | 0 NUMBER?; every flag listened to |
+| 13 | Opening test | Claude, **Albert approves** | the first 45 s with punches and effects (`hook_punch.json`, `sfx.py`) | an opening test file | **Albert approves the opening** |
+
+## Phase 5. Render and quality (gates 10-10d)
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 14 | Render | Claude | copy `hook_mix.wav` over WORK/voice/hook.wav; `render_video.py VIDEO WORK --chunks` (the final-file check runs at the end) | master, upload copy, phone copy; `final_check.md` | 0 CRITICAL, 0 HIGH |
+| 15 | QA report | Claude | `qa_report.py` with the final check and both listen-backs; compare with BENCHMARK.md row by row | `audits/<date>_qa_report_<v>.md` | 0 CRITICAL, 0 HIGH; every MEDIUM answered |
+| 16 | Albert's watch-through | **Albert** | phone copy, upload copy and QA report sent | his notes | **approved**, or each note becomes a flaw, a check and a new version (`--chunks`; only changed lines re-voiced) |
+
+## Phase 6. Package, store, publish (gates 11-12)
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 17 | Package | Claude, **Albert approves** | `channel/PACKAGING.md`: thumbnails A and B (layout 6; drawn caricature, `thumb_b.py`), description, 8-15 tags, 3 hashtags, chapters, pinned comment, A/B pairs | `metadata.json`, `UPLOAD.md`, `thumbnail/`, `packaging.md` | `package_check.py` 0 FAIL; **Albert approves** |
+| 18 | Store and export | Claude | upload files to Hugging Face and update `media.json`; `python3 scripts/export_video.py index`; `export_video.py video <folder> OUT` for other storage; merge the branch | content/INDEX.md, the Master Library copy | INDEX shows nothing missing |
+| 19 | Upload | **Albert** (until the API audit) | YouTube Studio: upload `upload-1080p.mp4`; title A; description; tags; thumbnail A; Education category; not made for kids; altered/synthetic label as UPLOAD.md says; add to the playlist; end screen; schedule or publish; then A/B Testing, "Title and thumbnail", with the two pairs from `metadata.json` | the video id in status.md | **Albert publishes** |
+
+## Phase 7. Learn (after publishing)
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 20 | First 48 hours | Claude | `/yt-comment` for replies (Albert posts them); pin the comment | replies drafted | done |
+| 21 | A/B result | Claude | when YouTube ends the test (up to 2 weeks): log the winner and watch-time shares | `packaging.md`; tally in CONTENT_GUIDE.md section 4 | logged; after about 5 videos Albert picks the thumbnail style |
+| 22 | 7- and 28-day review | Claude | `/yt-retention` on the retention export; what held and what lost viewers | `audits/<date>_retention.md` | lessons written |
+| 23 | Lessons into the system | Claude | new mistakes go to PILOT_LESSONS.md, SCRIPT_FLAWS.md and `known_wrong.tsv`, with a check where possible; decisions to `memory/DECISIONS.md`; retro (`scripts/retro.py`, `learn.py`) | updated docs | merged the same day |
+
+Shorts are on hold (Albert) and blocked until a 9:16 tool exists (ROADMAP "Before video 2").

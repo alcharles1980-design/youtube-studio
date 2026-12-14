@@ -1,4 +1,4 @@
-# The Real Engine Behind Warren Buffett's Fortune: script draft 7 (13 Dec 2026, Albert's v5 watch-through notes)
+# How Warren Buffett Turned Insurance Into $176 Billion (title B: The Real Engine Behind Warren Buffett's Fortune): script draft 7 (13 Dec 2026, Albert's v5 watch-through notes)
 
 Section times are set after voicing. About 2,661 spoken words. At the R13 voice's measured pace this runs about 16 minutes; re-time after voicing. Every VERIFY item from draft 1 is resolved (see Sources).
 

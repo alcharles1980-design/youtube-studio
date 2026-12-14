@@ -1,4 +1,4 @@
-# Status and checklist: The Real Engine Behind Warren Buffett's Fortune
+# Status and checklist: How Warren Buffett Turned Insurance Into $176 Billion
 
 **Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** the YouTube channel being created; then upload with UPLOAD.md (chapters are v6's).
 Made before gates 1 and 1b existed, so it has no `research/` or `outline.md` (accepted for the pilot). Thumbnail B for the A/B test is still to make (channel/STYLE.md).

@@ -20,6 +20,7 @@
 - Skill: **.claude/skills/capital-unwrapped-brand** (identity table, scripts for thumbnails / faces / kit / voice, how to resume, how to reuse the pattern). Package for claude.ai: `bash scripts/package_skill.sh capital-unwrapped-brand` -> dist/ (not committed).
 
 ## Quality standard (13 Dec 2026, Albert: the minimum for every video and every piece of content)
+- **The one-page process map: channel/PRODUCTION_PROCESS.md** (phases 0-7, idea to published and back). Packaging: channel/PACKAGING.md.
 - **channel/QUALITY_STANDARD.md** first, then RULES.md (R1-R13), SCRIPT_FLAWS.md (every flaw found so far),
   CHECKLIST.md and the video's status.md. Gates in order; cold reviews of the script and of the pictures are mandatory.
 - **Benchmark: the Buffett pilot v6** (channel/BENCHMARK.md; Albert 13 Dec 2026: "really good... make this the benchmark").
@@ -34,7 +35,7 @@
 
 ## Next step
 A new request from Albert takes priority over this list.
-- Pilot: upload package is ready (UPLOAD.md, metadata.json, chapters for v6). Upload waits on the channel being created.
+- Pilot: upload package ready (13 Dec 2026): title A "How Warren Buffett Turned Insurance Into $176 Billion", title B "The Real Engine Behind Warren Buffett's Fortune", thumbnails A and B with Buffett's name, package_check 0 FAIL. Upload waits on the channel being created.
 - Before video 2: work through ROADMAP "Before video 2" (pilot-only scene kinds; Shorts blocked until a 9:16 tool exists;
   Shorts on hold by Albert). Then the next topic from content/topics/, following FIRST_CUT.md and QUALITY_STANDARD.md from step 1.
 - Next topic (13 Dec): launch order in channel/CONTENT_GUIDE.md section 6 (after the pilot: NVIDIA, #11). Start with the yt-video-research skill; make thumbnails A and B.

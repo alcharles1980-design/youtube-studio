@@ -1,4 +1,4 @@
-# Upload package: The Real Engine Behind Warren Buffett's Fortune (pilot)
+# Upload package: How Warren Buffett Turned Insurance Into $176 Billion (pilot)
 
 File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:44)
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
@@ -7,7 +7,8 @@ explainer; YouTube does not require the label for that (Help article 14328491). 
 Category: Education. Audience: not made for kids. Paid promotion: none.
 
 ## Title
-The Real Engine Behind Warren Buffett's Fortune
+A (Albert, 13 Dec 2026): How Warren Buffett Turned Insurance Into $176 Billion
+B (A/B test): The Real Engine Behind Warren Buffett's Fortune
 
 ## Description (copy everything between the lines)
 ---
@@ -47,8 +48,8 @@ berkshire hathaway float, warren buffett death, geico, national indemnity, ajit 
 1. "how did warren buffett get rich" -> first description line: "How did Warren Buffett really get rich?"
 2. "berkshire hathaway insurance float" -> first line: "Berkshire Hathaway's insurance float"
 3. "buffett's alpha" -> second line names the study.
-Note: the title carries "Warren Buffett" and "Fortune" but not "float". That is a deliberate packaging choice (curiosity
-title + thumbnail); the description carries the search words.
+Note: title A carries "Warren Buffett", "insurance" and "$176 billion" (the float); title B is the curiosity version.
+The description carries the remaining search words.
 
 ## Chapter check (YouTube's rules)
 First chapter at 0:00; 8 chapters; all at least 10 seconds; times ascending. Times read from the render's own timings
@@ -58,8 +59,10 @@ First chapter at 0:00; 8 chapters; all at least 10 seconds; times ascending. Tim
 #WarrenBuffett #BerkshireHathaway #Investing
 
 ## A/B test plan (YouTube Studio > the video > Title or Thumbnail > A/B Testing; desktop; Advanced features needed)
-Pairs: 1 = title A + thumbnail A; 2 = title B (awaiting Albert: "How Warren Buffett Turned Insurance Into $176 Billion") + thumbnail B.
-If no title B is approved, run Thumbnail only (A against B). Start when the video goes public; log the result in packaging.md.
+Pairs (each thumbnail with the title it doesn't repeat; Buffett's name on both, Albert 13 Dec 2026):
+1 = title A "How Warren Buffett Turned Insurance Into $176 Billion" + thumbnail B (drawn caricature, "BUFFETT'S / OTHER PEOPLE'S MONEY");
+2 = title B "The Real Engine Behind Warren Buffett's Fortune" + thumbnail A (layout 6, "BUFFETT'S SECRET / $176 BILLION").
+In YouTube Studio choose "Title and thumbnail". Start when the video goes public; log the result in packaging.md.
 
 ## Pinned comment (optional)
 Which mattered more: the stocks he picked, or the money he picked them with?

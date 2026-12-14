@@ -3,6 +3,17 @@
   "title_b": "",
   "thumbnail_text": "",
   "thumbnail_b_text": "",
+  "name_in_thumbnails": "",
+  "ab_test": {
+    "pair_1": {
+      "title": "title",
+      "thumbnail": "thumbnail"
+    },
+    "pair_2": {
+      "title": "title_b",
+      "thumbnail": "thumbnail_b"
+    }
+  },
   "description": "",
   "tags": [],
   "chapters": [],
