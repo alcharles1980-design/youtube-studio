@@ -1,20 +1,20 @@
 {
   "objective": "YouTube Studio main branch (no work happens here directly)",
-  "current_task": "none: the gap-audit work is merged; everything is waiting on Albert (see needs_albert)",
+  "current_task": "the company-stories structure study with our own watch route (pipeline/research/watch_notes.py; 34 parts, 20 a day free), then two coders and the comparison",
   "project": "youtube-studio",
   "branch": "main",
   "last_commit": "a19a436",
-  "status": "done",
+  "status": "in_progress",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/engine.py check, then python3 scripts/engine.py next (channel/ENGINE.md; next prints the specialist agent, channel/TEAM.md); the live picture is content/BOARD.md. For a new video: yt-video-research (gate 1), then python3 pipeline/facts/facts.py company <TICKER> --out content/<folder> for its own data (channel/VALUE.md, data/SOURCES.md)",
+  "next_step": "python3 pipeline/research/watch_notes.py run research/structure/sample_A.csv --out research/structure/notes/A (after the Gemini allowance renews at midnight Pacific time); when all 34 parts are done: two fresh coders, structure_study.py agree A B --write, merge, compare A --write (research/structure/README.md)",
   "blockers": [
     "no YouTube channel exists yet (channel/LAUNCH.md)"
   ],
   "needs_albert": [
     "which topic is video 2: 11 NVIDIA or 33 Berkshire after Buffett (asked 13 Dec 2026)",
-    "the company-stories structure study (18 videos, research/structure/sample_A.csv): run it now with vidIQ (90 of the 100 credits left) or free after 17 Dec 2026 07:08 UTC when the NexLev allowance returns",
-    "the open decisions in research/2026-12-14_gap-audit.md, \"Still open\": title-mix cap, a cleared source for share prices, research-lab results in videos, logos, an economy-news fast lane, the audience definition, a real contact address for the SEC header (data/sources.yaml)",
+    "the open decisions left in research/2026-12-14_gap-audit.md, \"Still open\": logos, an economy-news fast lane, the audience definition, a real contact address for the SEC header (data/sources.yaml)",
+    "confirm the five conditions for using our own research in a video (data/SOURCES.md, \"Our own research\"); a paid Gemini key would let a whole structure study run in one go (about $2, an estimate) instead of 20 parts a day",
     "audit of pilot v6 against the new standard (full fact ledger, four fresh reviewers): yes or no (asked 13 Dec 2026)",
     "create the YouTube channel (channel/LAUNCH.md); rotate the two keys pasted in chat (Kie.ai, Gemini) and store them in Supabase app_config",
     "confirm what is on trial (QUALITY_STANDARD section 5): the specialist agents, the claims ledger, the value standard and the structure record",
@@ -24,6 +24,6 @@
   "integrations_used": [],
   "feeds_used": [],
   "skill_candidates": [],
-  "updated_utc": "2026-12-14T06:25:25Z",
+  "updated_utc": "2026-12-14T06:41:47Z",
   "updated_by": "claude-fable-5-2"
 }

@@ -1,8 +1,8 @@
 ---
 name: yt-video-research
 description: The research gate before any new Capital Unwrapped YouTube video: pick the topic from YouTube search activity and proven demand, study the titles, thumbnails and structure of the highest-viewed videos on it, then write our own version with our angle. Use for "research the next video", "is this a good topic", "what should we make next", or "best title or thumbnail for X".
-version: 1.2
-last_verified: 2026-12-13
+version: 1.3
+last_verified: 2026-12-14
 ---
 
 # yt-video-research
@@ -16,6 +16,7 @@ our rules (RULES.md R1-R13).
 Tools (repo: `pipeline/research/`; elsewhere: this skill's `scripts/`): `prevideo.py` (free: yt-dlp list pages + Google Trends, no keys), `ytr.py` and `comp.py`
 in the same folder. Install once: `pip install -r pipeline/research/requirements.txt`.
 Optional paid checks: vidIQ (5 credits a call) and NexLev connectors. Ask Albert before more than a handful of calls.
+**Albert, 14 Dec 2026: our own tools first** ("we already have our own independent YouTube research tool, so use that"): `prevideo.py` and `ytr.py` to find and rank, `watch_notes.py` to read inside a video. The connectors only when he asks.
 
 ## Where you are (read first)
 - **In the youtube-studio repo** (Claude Code, a cloud session with the repo, or any AI with the repo): use
@@ -68,6 +69,7 @@ Open `content/<slug>/research/thumbnails.jpg` (Read it as an image). In `researc
 ## Step 4. Structure: how are the winning videos built?
 Study the top 2-3 videos in `watchlist.json` (pick by views and outlier, and include at least one faceless explainer).
 From the cloud workspace YouTube blocks full video pages, so use one of:
+- **Our own watch route (first choice, repo only):** `python3 pipeline/research/watch_notes.py run <list.csv> --out content/<slug>/research/notes [--ask notes]` (parts of up to ten minutes; the free allowance is 20 parts a day and renews at midnight Pacific time; it picks up where it stopped).
 - **Gemini watch** (as in `research/video-notes/README.md`): 5-minute parts, free tier 20 parts a day.
 - **vidIQ connector:** `vidiq_video_transcript` or `vidiq_video_watch` on the video ID.
 - **NexLev connector:** `get_video_transcript` or `watch_youtube_video_and_ask`.

@@ -203,3 +203,7 @@ company; whether we do is a judgement for Albert, and for a lawyer if he wants o
 ### F. Data we may show
 `data/SOURCES.md` says, for every kind of fact, whether it may appear in a public, money-earning video and with what
 credit. Licensed market data (the lab's share prices) is for checking only until Albert has cleared a source.
+**Albert, 14 Dec 2026:** prices on screen are only figures a company's own filing states (no licensed price source is
+being bought). Our own research may be shown: results from the research lab and research run for a video. Results
+only, never the raw licensed data; said in the past tense with the period and the number of cases; never as a rule
+for the future or as something the viewer should do (`data/SOURCES.md`, "Our own research").

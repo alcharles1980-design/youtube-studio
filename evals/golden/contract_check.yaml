@@ -512,7 +512,7 @@ cases:
   - *id004
   brief: *id005
   files: *id006
-  expect: 'FAIL: sum(s) of our own'
+  expect: 'FAIL: of our own analysis'
   about: 'no sum of our own: the voice job is stopped (channel/VALUE.md)'
 - id: v03
   stage: voice
@@ -645,7 +645,7 @@ cases:
   - How that money grew for 58 years
   - What could shrink it from here
   files: *id006
-  expect: 'FAIL: sum(s) of our own'
+  expect: 'FAIL: of our own analysis'
   about: a sum that uses no row of the ledger is not our analysis (fresh review, 14 Dec 2026)
 - id: v08
   stage: voice
@@ -821,7 +821,7 @@ cases:
   brief: *id018
   files: *id019
   type: B
-  expect: 'FAIL: sum(s) of our own'
+  expect: 'FAIL: of our own analysis'
   about: a piece of a number (the e02 in 88e02) is not a row of the ledger
 - id: v14
   stage: voice
@@ -835,7 +835,7 @@ cases:
   brief: *id018
   files: *id019
   type: B
-  expect: 'FAIL: sum(s) of our own'
+  expect: 'FAIL: of our own analysis'
   about: 'a made-up example is not the analysis of a company story: only an explainer (type M or E) may count one'
 - id: v15
   stage: voice
@@ -996,3 +996,100 @@ cases:
   files: *id019
   expect: PASS
   about: a real question that begins and ends with a bracketed word is still a question (third review, 14 Dec 2026)
+- id: s01
+  stage: voice
+  script: &id028
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - &id029
+    id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - &id033
+    id: r01
+    says: &id030
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief: &id031
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files: &id032
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: PASS
+  about: a kept result of our own research is our own analysis (Albert, 14 Dec 2026)
+- id: s02
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - id: r01
+    says: *id030
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/edgar_TEST.csv
+  brief: *id031
+  files: *id032
+  manifest_source: research_lab
+  expect: 'FAIL: was not kept as one'
+  about: 'a research result cannot rest on a file that is not a result of ours (here: a company pull)'
+- id: s03
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - id: r01
+    says: *id030
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: we counted
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief: *id031
+  files: *id032
+  manifest_source: research_lab
+  expect: 'FAIL: no method'
+  about: a research result says what was counted, on what and over which period
+- id: s04
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - id: r01
+    says: *id030
+    value: 1181
+    kind: own
+    as_of: '2026-11-30'
+  brief: *id031
+  files: *id032
+  expect: 'FAIL: neither a calc'
+  about: a row called ours with no sum and no study is neither
+- id: s05
+  stage: voice
+  script: *id028
+  claims:
+  - *id029
+  - *id033
+  brief: *id031
+  files: *id032
+  expect: 'FAIL: was not kept as one'
+  about: 'a file dropped into research/data/ with an ordinary manifest is not a research result: facts.py keep marks whose research it is'

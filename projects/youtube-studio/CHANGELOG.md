@@ -3,6 +3,12 @@
 ## 2026-12-11
 - Repo set up from agent-team-template v5.2: project charter, channel bible (draft), pipeline doc and pilot code, 11 yt-* skills, video template, production playbook, integration cards, research notes, business tracker.
 
+## 2026-12-14 (Albert's decisions: prices, our own research, titles, our own research tools)
+- Decisions recorded: prices on screen only from a company's own filings; results from the research lab and research run for a video may be used; no cap on a title formula; our own YouTube research tools before the connectors.
+- `pipeline/facts/facts.py keep` (a result of our own research, kept with a manifest that says whose research it is); `templates/video_study.md`; the ledger's `study` and `method` fields; `contract_check.py` counts a kept research result as the video's own analysis; 5 golden cases (93).
+- `pipeline/research/watch_notes.py` (our own watch route: list, output folder and tool as arguments; resumes; stops at the daily allowance) replaces `research/video-notes/watchrun.py`; registry entry `gemini-watch`.
+- Pages: `data/SOURCES.md` ("Our own research"), `data/sources.yaml`, `channel/VALUE.md`, `channel/POLICY.md` third read F, blueprints 1-4, `channel/GROWTH.md` section 3, `research/structure/README.md`, the research skill (version 1.3), two agent files, the video template.
+
 ## 2026-12-14 (gap audit: the skeleton, what is ours, the evidence)
 - Value: `channel/VALUE.md`, `pipeline/qa/value_review_prompt.md`; `contract_check.py` gains VALUE, SOURCES and FRESH (`--stage upload`); template brief, outline, metadata, status and claims gain their fields.
 - Facts: `data/SOURCES.md`, `data/sources.yaml`, `pipeline/facts/facts.py` (EDGAR company figures, Treasury debt, BLS, FRED; manifests; selftest), `integrations/public-data.md`, two feeds, `scripts/check_feeds.py` date fix; the pilot's `research/data/` example pull.

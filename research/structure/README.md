@@ -29,6 +29,9 @@ hold on our own videos?
 - `... merge A.json B.json` writes the agreed rows to `research/structure/videos.csv`. A field they disagreed on is
   left blank and named in `disputed`.
 - Transcripts are read, not kept: the table holds our coding, never a rival's words (rule R9).
+- Since 14 Dec 2026 the coders read notes made by our own watch route (`pipeline/research/watch_notes.py`): a timed log
+  in the model's own words, kept in `research/structure/notes/<type>/` so a third coder can check the coding. The
+  notes are not transcripts and are never quoted in a script.
 
 ## Step 3. The comparison
 `python3 pipeline/research/structure_study.py compare A --write` -> `research/structure/findings_A.md`: for each field,
@@ -60,3 +63,7 @@ beats change.
 - **Company stories, the first full study:** 18 videos picked from four faceless channels (7 breakouts, 11
   ordinary): `research/structure/sample_A.csv`. Waiting for transcripts: the free connector allowance was used up
   on 13 Dec and returns on 17 Dec; vidIQ could do it now for 90 of the 100 credits left this cycle (Albert's call).
+- **Albert, 14 Dec 2026: "we already have our own independent YouTube research tool, so use that."** The study's
+  notes are made with our own watch route, `python3 pipeline/research/watch_notes.py run research/structure/sample_A.csv
+  --out research/structure/notes/A` (34 parts of up to ten minutes; the free allowance is 20 a day, so two nights).
+  The connectors (NexLev, vidIQ) are used only when he asks.

@@ -33,6 +33,10 @@ Always, as before: sources on screen with dates (R3), both sides of anything con
 | E. Economy news (extra; blocked until a fast lane exists) | the official release itself | the same series, then against now | `facts.py series ...` |
 Not yet available to show: share-price and index charts from a market-data service (a price a company's own filing states is fine), and results from Albert's research lab. Both are open
 decisions of his (`data/SOURCES.md`).
+**Decided by Albert on 14 Dec 2026 (this replaces the sentence above):** prices on screen are only figures a company's
+own filing states; and **our own research may be used: results from the research lab, and research run for the video
+itself.** A kept research result (`kind: own` with `study`, `method`, `saved`) counts as the video's own analysis for
+any type. How: `data/SOURCES.md`, "Our own research"; `templates/video_study.md`.
 
 ## 3. The viewer test: is it useful? (`pipeline/qa/value_review_prompt.md`)
 A fresh agent that has never seen the video's files gets the spoken script and the brief's three "after watching"

@@ -54,6 +54,7 @@ A drawn caricature of the investor with a strong emotion, plus one number or the
 13F filings (quarterly, published up to 45 days after the quarter: always say so), shareholder letters,
 court records for scams, named biographies and interviews. Historical prices from the lab.
 **Since 14 Dec 2026:** the lab's prices are for checking only and are not shown on screen (`data/SOURCES.md`); figures for the companies they built come from `pipeline/facts/facts.py company`.
+**Albert, 14 Dec 2026 (decided):** a price is shown only when a company's own filing states it; results from the research lab, and research run for the video, may be used (results only: `data/SOURCES.md`, "Our own research").
 
 ## Pitfalls
 - Quotes must be real and sourced; never invent or polish a quote.

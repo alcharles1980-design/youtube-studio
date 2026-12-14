@@ -31,3 +31,13 @@
 
 ## Chatterbox voice engine (`chatterbox`, registered 14 Dec 2026)
 - See `pipeline/voice/README.md`, "The pin". Archived by its maker; version and weights revision are fixed in `pipeline/voice/job_full.py`.
+
+## gemini-watch (the watch tool with the Gemini engine)
+- Our own route for reading inside a YouTube video (Albert, 14 Dec 2026: our own tools first; the NexLev and vidIQ
+  connectors only when he asks). Runner: `python3 pipeline/research/watch_notes.py`. Setup: `projects/youtube-studio/RUNBOOK.md`.
+- Free tier: 20 requests a day for the model, renewed at midnight Pacific time (seen 14 Dec 2026: "limit: 20 requests
+  per day on Free Tier"). A paid key would lift it (about $2 for a 270-minute study, an estimate): Albert's decision.
+- The key sits in `~/.config/watch/.env` in the workspace and is lost on a workspace reset; it was pasted in chat once
+  and still has to be rotated and stored in Supabase `app_config`. NEVER a value here.
+- Gotchas: the video's address goes to Google (public videos only); a whole video in one call times out (parts of up to
+  ten minutes); what the model reports is an observation, never a source for a fact in a script.

@@ -54,6 +54,7 @@ White page, a black three-word phrase in a serif font, a stick figure reacting, 
 
 ## Data and sources
 Official releases (Federal Reserve, BLS, Treasury, Census), price data (lab), named news reports. **Since 14 Dec 2026:** `pipeline/facts/facts.py series ...` for the release itself; lab prices are not shown on screen (`data/SOURCES.md`). Put an
+**Albert, 14 Dec 2026 (decided):** a price is shown only when a company's own filing states it; results from the research lab, and research run for the video, may be used (results only: `data/SOURCES.md`, "Our own research").
 "as of" date on screen for every figure.
 
 ## Pitfalls

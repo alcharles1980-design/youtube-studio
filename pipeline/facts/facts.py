@@ -12,6 +12,10 @@ usage:
   python3 pipeline/facts/facts.py series bls:CUUR0000SA0 [--out ...]    a Bureau of Labor Statistics series (CPI shown)
   python3 pipeline/facts/facts.py series fred:FEDFUNDS [--out ...]      a FRED series: for finding and checking; read
                                                                          data/SOURCES.md before showing one on screen
+  python3 pipeline/facts/facts.py keep FILE --out content/<folder> --as research_lab|video_study --source "..." [--url ...]
+        Keep a result of OUR OWN research with a manifest (Albert, 14 Dec 2026: lab results and research run for a
+        video may be used). research_lab: the source names the lab's experiment (EXP-0261 ...). video_study: the
+        video's research/study.md must already hold the question and method, dated before the result.
   python3 pipeline/facts/facts.py check content/<folder>                every saved pull still matches its manifest
   python3 pipeline/facts/facts.py selftest                              the parser against a saved sample (no network)
 
@@ -251,6 +255,45 @@ def cmd_series(spec, out_dir):
     return 0
 
 
+OWN = {'research_lab': ('lab', "Albert's quant research lab (private repo quant-research-lab)"), 'video_study': ('study', 'research run for this video')}
+
+
+def study_ready(folder):
+    """research/study.md holds a question, a method and the day they were written (templates/video_study.md) -> problems."""
+    f = pathlib.Path(folder) / 'research' / 'study.md'
+    if not f.exists(): return ['research/study.md is missing: copy templates/video_study.md and write the question and the method BEFORE the result']
+    import re
+    t = f.read_text(); part = lambda n: (re.search(rf'^## {n}\.[^\n]*\n(.*?)(?=^## |\Z)', t, re.M | re.S) or [None, ''])[1]
+    filled = lambda s: len(re.sub(r'(?m)^- [^:\n]*:\s*$', '', s).strip()) >= 20          # more than the template's empty labels
+    out = []
+    if not filled(part(1)): out.append('research/study.md part 1 (the question) is empty')
+    if not filled(part(2)): out.append('research/study.md part 2 (the method) is empty')
+    if not re.search(r'Date[^\n]*:\s*20\d\d-\d\d-\d\d', part(3)): out.append('research/study.md part 3 has no date: the question and method are written before the result is seen')
+    return out
+
+
+def cmd_keep(path, out_dir, as_, source, url=''):
+    src = pathlib.Path(path)
+    if as_ not in OWN: sys.exit('facts keep: --as is research_lab (a result the lab has recorded) or video_study (research run for this video)')
+    if not src.is_file() or not src.stat().st_size: sys.exit(f'facts keep: {path} is not a file with something in it')
+    if len(source.strip()) < 20: sys.exit('facts keep: --source says in one line what this result is and where it came from (20 letters or more)')
+    import re
+    if as_ == 'research_lab' and not re.search(r'\bEXP-\d{3,}\b', source): sys.exit('facts keep: a lab result names its experiment in --source (EXP-0261 ...), so it can be found again in the lab\'s register')
+    if as_ == 'video_study':
+        bad = study_ready(out_dir)
+        if bad: sys.exit('facts keep: ' + '; '.join(bad))
+    d = pathlib.Path(out_dir) / 'research' / 'data'; d.mkdir(parents=True, exist_ok=True)
+    name = f"{OWN[as_][0]}_{re.sub(r'[^A-Za-z0-9._-]+', '-', src.stem)}"; f = d / (name + src.suffix.lower())
+    data = src.read_bytes(); f.write_bytes(data)
+    man = dict(file=f.name, source=source.strip(), source_id=as_, url=url, retrieved_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+               rows=data.count(b'\n'), sha256=hashlib.sha256(data).hexdigest(), tool=TOOL + ' keep', licence=f'our own work: {OWN[as_][1]}',
+               may_show_on_screen='results and our own charts of results: yes (Albert, 14 Dec 2026). Never the raw licensed price data behind them; never as advice')
+    (d / f'{name}.manifest.json').write_text(json.dumps(man, indent=2) + '\n')
+    print(f'kept {f} (+ manifest)\n\nRow for claims.yaml (one row for each figure the script says):\n  - id: r01\n    says: []\n    value: \n    kind: own\n    study: "{source.strip()[:80]}"\n'
+          f'    method: ""                    # in plain words: what was counted, on what, over which period, how many cases\n    as_of: \n    saved: research/data/{f.name}')
+    return 0
+
+
 def cmd_check(folder):
     d = pathlib.Path(folder) / 'research' / 'data'; bad = n = 0
     for m in sorted(d.glob('*.manifest.json')):
@@ -301,6 +344,24 @@ def cmd_selftest():
              (len(b['Net income']), 10, '--years holds when the sales tag stopped earlier'), ('Revenue' in b, False, 'a series with nothing in the window is left out'),
              (any(x.startswith('Revenue: not filed in the last 10 years') for x in nb), True, 'and the tool says so'),
              (len(company_rows(wk, 10)), 10, 'a 52/53-week fiscal year gives N years, not N + 1')]
+    import contextlib, tempfile                                       # keeping a result of our own research (14 Dec 2026)
+    with tempfile.TemporaryDirectory() as td, contextlib.redirect_stdout(io.StringIO()):
+        td = pathlib.Path(td); res = td / 'summary table.csv'; res.write_text('cases,mean\n1181,1.01\n'); v = td / 'video'; (v / 'research').mkdir(parents=True)
+        def tried(*a):
+            try: return cmd_keep(*a)
+            except SystemExit as e: return str(e)
+        no_exp = tried(res, v, 'research_lab', 'the dip-buy rule on the Nasdaq-100 holdout')
+        ok_lab = tried(res, v, 'research_lab', 'quant-research-lab EXP-0261: the dip-buy rule, 2025-26 holdout summary')
+        no_study = tried(res, v, 'video_study', 'how often a company doubled its sales in ten years')
+        (v / 'research' / 'study.md').write_text((REPO / 'templates/video_study.md').read_text())
+        blank_study = tried(res, v, 'video_study', 'how often a company doubled its sales in ten years')
+        (v / 'research' / 'study.md').write_text('## 1. The question\nHow often did a large company double its sales in ten years?\n\n## 2. The method, in plain words\n- What is counted: companies whose sales at least doubled, 2015 to 2025, from EDGAR pulls\n\n## 3. Written before the result was seen\n- Date (YYYY-MM-DD): 2026-12-14\n')
+        ok_study = tried(res, v, 'video_study', 'how often a company doubled its sales in ten years')
+        man = json.loads((v / 'research/data/lab_summary-table.manifest.json').read_text()); chk = cmd_check(v)
+    want += [('EXP-' in str(no_exp), True, 'a lab result must name its experiment'), (ok_lab, 0, 'a lab result that names its experiment is kept'),
+             (man.get('source_id'), 'research_lab', 'the manifest says whose research it is'), ('study.md is missing' in str(no_study), True, 'a study for a video needs its study.md first'),
+             ('is empty' in str(blank_study), True, 'the untouched study template is not a study'), (ok_study, 0, 'a study with its question, method and date is kept'),
+             (chk, 0, 'kept results pass the same check as every other pull')]
     bad = [f'{why}: got {got!r}, expected {exp!r}' for got, exp, why in want if got != exp]
     print('\n'.join(bad) if bad else f'facts selftest: {len(want)} checks pass'); return 1 if bad else 0
 
@@ -312,6 +373,10 @@ def main(a):
     except (ValueError, IndexError): sys.exit('facts: --years takes a whole number')
     if a[0] == 'company' and len(a) > 1: return cmd_company(a[1], out, max(1, min(years, 30)))
     if a[0] == 'series' and len(a) > 1: return cmd_series(a[1], out)
+    opt = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else ''
+    if a[0] == 'keep' and len(a) > 1:
+        if '--out' not in a: sys.exit('facts keep: --out content/<folder> says which video the result belongs to')
+        return cmd_keep(a[1], out, opt('--as'), opt('--source'), opt('--url'))
     if a[0] == 'check' and len(a) > 1: return cmd_check(a[1])
     if a[0] == 'selftest': return cmd_selftest()
     print(__doc__); return 1

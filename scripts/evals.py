@@ -52,6 +52,7 @@ def grade_contract(case):
             data = v / name.replace('.manifest.json', '.csv'); (v / name).parent.mkdir(parents=True, exist_ok=True)
             sha = hashlib.sha256(data.read_bytes()).hexdigest() if data.exists() else ''
             man = dict(file=data.name, source='invented for the test', url='https://example.com', retrieved_utc='2026-12-13T00:00:00Z', rows=1, sha256='0' * 64 if case.get('manifest') == 'wrong' else sha)
+            if case.get('manifest_source') and data.name.startswith(('lab_', 'study_')): man['source_id'] = case['manifest_source']      # as facts.py keep writes it
             (v / name).write_text('' if case.get('manifest') == 'empty' else json.dumps(man))
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(v), '--stage', case.get('stage', 'script'), '--json'], capture_output=True, text=True)
         try: out = json.loads(r.stdout)

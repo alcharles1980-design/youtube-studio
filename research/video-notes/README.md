@@ -1,6 +1,7 @@
 # What the top videos do (Gemini watched them, 12 Dec 2026)
 
-Method: `watchrun.py` sends each proof video (watchlist.json) to Gemini in 5-minute parts through the /watch tool
+Since 14 Dec 2026 the runner is `python3 pipeline/research/watch_notes.py` (list, output folder and tool as arguments; `watchrun.py` was removed).
+Method (12 Dec): `watchrun.py` sent each proof video (watchlist.json) to Gemini in 5-minute parts through the /watch tool
 (tools/claude-video, GEMINI_API_KEY in ~/.config/watch/.env). One file per part: key points with timestamps, hook,
 scene-by-scene visuals, pacing, weak spots. Gemini free tier = 20 parts a day; whole videos in one call time out here.
 Done: BlackRock, Costco, Enron, Buffett (whole); stock market 10/17 min, index funds 5/14, US debt 5/15.

@@ -1,4 +1,4 @@
-# YouTube Studio: current state (updated 2026-12-13, late evening ET)
+# YouTube Studio: current state (updated 2026-12-14, early morning ET)
 
 ## What is true now
 - Repo created from agent-team-template v5.2 (2026-12-11); setup merged. Work runs on feature branches merged into main.
@@ -40,6 +40,12 @@ The gap audit that led here: `research/2026-12-14_gap-audit.md` (an independent 
   profit and equity always the shareholders' own; two fresh reviews caught two wrong versions before the merge); `series treasury:debt`, `series fred:<id>`; the BLS call
   works without a key for the last 10 years (a free key in `BLS_API_KEY` lifts the daily limit). A price a company's own filing states may be shown; a market-data service's
   prices have **no cleared source for showing** (Albert's decision).
+- **Albert's decisions of 14 Dec 2026:** (1) prices on screen are only figures a company's own filing states; no licensed
+  price source. (2) "We can use results from our research lab, but we can also run our own research for the video and
+  use that": results only, kept with `python3 pipeline/facts/facts.py keep ...` and written in the ledger as `kind: own`
+  with `study`, `method`, `saved` (`data/SOURCES.md`, "Our own research"; `templates/video_study.md`). (3) No cap on a
+  title formula: the planned titles are edited as each video is made. (4) Our own YouTube research tools first
+  (`pipeline/research/`: `prevideo.py`, `ytr.py`, `watch_notes.py`); the NexLev and vidIQ connectors only when he asks.
 - **What each rule rests on: `channel/EVIDENCE.md`.** 24 rules graded A-E (the letters borrowed, their meanings set on
   that page). Nothing is A (nothing is published); most structure rules are D. A rule stays in force; the grade says how hard to hold it when our results disagree.
 - **How the skeleton for each type is found and tested: `research/structure/README.md`.** Codebook, two coders, a table
@@ -47,6 +53,8 @@ The gap audit that led here: `research/2026-12-14_gap-audit.md` (an independent 
   videos of 12 Dec coded twice (13 of 17 fields reliable; `agreement.md`, `reliability.json`; `compare` skips the other four). **Waiting: the first full study, company
   stories, 18 videos (`sample_A.csv`): the free transcript allowance returns on 17 Dec; vidIQ could do it now for 90
   of 100 credits (Albert's call).**
+  **Since 14 Dec 2026: with our own watch route** (`pipeline/research/watch_notes.py`; 34 parts, 20 a day free): the notes go to
+  `research/structure/notes/A/`, then two coders, `agree --write`, `merge`, `compare A --write`.
 - Every blueprint has a **version and an Evidence block**; every video records its **structure choices** and one
   planned change (`outline.md`, `metadata.json`); results are read by them (`structure_study.py ours`, `scoreboard.py report`).
 - **Trust after publishing: `channel/POLICY.md`, third read:** corrections (log: `business/corrections.csv`), the
@@ -66,7 +74,7 @@ From the agents-and-tools research (`research/2026-12-13_agents-and-tools.md`). 
   (numbers and quotes against the ledger, each row's value against its words, our own sums worked out again, amounts
   in words listed to be read, new names for the voice, lines against the script, pictures against paragraphs, numbers on screen, timings). Boxes for each are in the template's status.md.
 - **Handoff note** per stage: `content/<folder>/handoff/` (template: `content/_template/handoff/_note.md`).
-- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (88 cases, also run by the repo
+- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (93 cases, also run by the repo
   check), `lessons --write` (`evals/LESSONS_INDEX.md`: of 58 lessons, 2 proven by a test, 29 name a tool, 27 words only), `log` (one
   row per finished section in `evals/gate_log.csv`, from video 2), `scorecard`. Levels: `evals/levels.yaml` (all L0, draft:
   none has made a video yet). A specialist's file changes only through the coach and the tests; skills keep the
@@ -115,7 +123,8 @@ A new request from Albert takes priority over this list. Otherwise: `python3 scr
   sections 1-4 (the channel, phone verification, settings); (3) which topic is video 2, and when the pilot goes out
   (LAUNCH.md section 5); (4) confirm or change what is on trial or proposed: the engine and its starting values
   (`ops/engine.json`), gate 11b, the 15-20 s end card, a cap on one title formula (13 of the 17 launch titles use
-  "Explained Like You're 5": `channel/GROWTH.md` section 3).
+  "Explained Like You're 5": `channel/GROWTH.md` section 3; **decided 14 Dec 2026: no cap, the titles are edited as
+  each video is made**).
 - **Agents:** the engine says ASK: which topic starts next (the launch order says 11, NVIDIA; Albert may make 33,
   Berkshire after Buffett, the second video). On his word: `python3 scripts/engine.py start <#>` on the branch
   `video/<slug>`, then the research gate (yt-video-research skill). FIRST_CUT.md and QUALITY_STANDARD.md from step 1.

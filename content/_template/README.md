@@ -31,6 +31,7 @@ finished video to other storage: `content/README.md`.
 - `visuals/background_prompts.py`: the background prompts and the maker (draws every missing one)
 - `thumbnail/make_thumbnail.py` (A, layout 6) and `thumbnail/make_thumbnail_b.py` (B, the drawn caricature)
 - `research/data/` : every pull of our own data, each with its manifest (`pipeline/facts/facts.py`; never edit a pull)
+- a `study.md` in `research/` : only if the video carries research of our own (copy `templates/video_study.md`; question and method before the result; the result is kept with `facts.py keep`)
 - `claims.yaml` (on trial): the claims ledger, filled BEFORE the outline and kept current to the final draft; its header is the field guide
 - `handoff/_note.md` (on trial): copy it for each handoff between stages (five lines)
 - `research/`, `voice/`, `audits/`, `drafts/`, `visuals/backgrounds/`: empty until their gate

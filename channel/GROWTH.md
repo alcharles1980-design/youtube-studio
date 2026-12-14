@@ -51,6 +51,7 @@ interchangeable as content that cannot earn (POLICY.md, re-check section 2).
 - What already protects us: every video has its own angle and analysis, and **title B always uses a different formula**
   (PACKAGING.md section 1), so every A/B test tells us whether the formula wins for us.
 - Counted again on 14 Dec 2026 by an independent audit: 7 of the first 10 in the launch order use it, it is another channel's signature format, and our own safety check flags "Like You're 5" over cartoon pictures as a made-for-kids risk. The audit's advice is a hard cap of 4 in any 10. **Still Albert's decision.**
+- **Albert, 14 Dec 2026: no cap. "We will edit those as we go along":** each planned title is looked at again when its video is made (gate 11, `channel/PACKAGING.md`), with title B on a different formula as before. The made-for-kids check on the title and pictures stays (gate 11b).
 - Suggested, not yet a rule: no more than about half of any ten uploads in a row with one title formula; rotate the
   formulas listed in CONTENT_GUIDE section 3. `python3 scripts/engine.py check` warns when the next ten topics pass that share. After five A/B
   tests, the tally in CONTENT_GUIDE section 4 settles it.
