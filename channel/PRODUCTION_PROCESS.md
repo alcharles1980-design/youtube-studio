@@ -15,11 +15,16 @@ numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; 
 
 Everything else Claude does and records in the repo, the same day.
 
+**Who is first to handle each step (a specialist agent per stage), the contract checks between stages and the handoff
+note:** `channel/TEAM.md` (on trial). **How the agents are trained:** `evals/README.md`.
+
 **Running this process continuously with agents** (the board, the next step, the brakes, how to ask Albert):
 `channel/ENGINE.md` and `python3 scripts/engine.py board`. **The target in numbers and what to do after publishing:**
 `channel/GROWTH.md`. **The one-time channel setup:** `channel/LAUNCH.md`. Added 13 Dec 2026 (system review): three
 steps were added (17b, 18c, 18d, 19b, 22b), step 1 names the command that makes the folder, and step 20 says in words what it
 already meant (Albert posts and pins; Claude drafts); no other step was changed.
+Added 13 Dec 2026 (agents-and-tools research, on trial): steps 2b (the claims ledger) and 15b (the review pack), and the
+paragraph above that points to `channel/TEAM.md`; no other step was changed.
 
 ## Phase 0. Ideas (ongoing, monthly)
 | # | Step | Who | Do | Output | Done when |
@@ -32,6 +37,7 @@ already meant (Albert posts and pins; Claude drafts); no other step was changed.
 |---|---|---|---|---|---|
 | 1 | New folder | Claude | copy `content/_template/` to `content/<yyyy-mm-dd-slug>/` (`python3 scripts/engine.py start <topic #>` does the copy, fills the title and marks the topic's row); `bash scripts/session.sh start` on a branch | the video folder | status.md "Now" line set |
 | 2 | Research gate | Claude | `yt-video-research` skill (`pipeline/research/prevideo.py`): demand, winning titles, thumbnails, structure, our angle; facts from primary sources | `research/research.md`, `winners.csv`, `thumbnails.jpg`; Sources in `script.md` | every number has a primary, dated source |
+| 2b | Claims ledger (on trial, 13 Dec 2026) | source-researcher | `claims.yaml`: a row for every number, date and quote, with its dated source, primary wherever one exists; our own arithmetic as a `calc` (format: `content/_template/claims.yaml`) | `claims.yaml` | `python3 pipeline/qa/contract_check.py content/<folder> --stage script` shows no CLAIMS failure; kept current until the script is final |
 | 3 | Packaging plan | Claude, **Albert approves** | PACKAGING.md sections 1-2: rival titles logged, 10 title candidates linted, titles A and B, thumbnail words with the name on both | `packaging.md`, `brief.md` | **Albert approves the topic, title A and the angle** |
 | 4 | Story outline | Claude | `outline.md`: question by 0:30, chapters that turn, each chapter's bridge line and its last-line picture, the other side, planted ending; fresh-agent read | `outline.md` | a fresh agent can name the question and each chapter's turn |
 
@@ -61,6 +67,7 @@ already meant (Albert posts and pins; Claude drafts); no other step was changed.
 |---|---|---|---|---|---|
 | 14 | Render | Claude | copy `hook_mix.wav` over WORK/voice/hook.wav; `render_video.py VIDEO WORK --chunks` (the final-file check runs at the end) | master, upload copy, phone copy; `final_check.md` | 0 CRITICAL, 0 HIGH |
 | 15 | QA report | Claude | `qa_report.py` with the final check and both listen-backs; compare with BENCHMARK.md row by row | `audits/<date>_qa_report_<v>.md` | 0 CRITICAL, 0 HIGH; every MEDIUM answered |
+| 15b | Review pack (on trial, 13 Dec 2026) | qc-inspector | `python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`: the opening, one clip from every chapter at its riskiest moment, the riskiest of the rest, the end card | `review-pack.mp4` (sent, not kept in git), `audits/<date>_review_pack.md` | sent with the cut; **an addition to step 16, never in its place** |
 | 16 | Albert's watch-through | **Albert** | phone copy, upload copy and QA report sent | his notes | **approved**, or each note becomes a flaw, a check and a new version (`--chunks`; only changed lines re-voiced) |
 
 ## Phase 6. Package, store, publish (gates 11-12)

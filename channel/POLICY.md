@@ -33,6 +33,7 @@ Researched 9-10 Dec 2026; re-check YouTube's own pages before relying on any lin
 ## Uploads through the API
 - Videos uploaded through the YouTube Data API by an unverified Google Cloud project stay private until the
   project passes YouTube's API compliance audit. Default quota: 100 uploads a day.
+  **(No longer true since 2 Nov 2026: see "Update of 13 Dec 2026, second read", point A, at the end of this page.)**
 
 ---
 
@@ -102,7 +103,7 @@ What we do (each is checked by `pipeline/qa/safety_check.py` and the fresh-agent
   history, or ID or video verification) are needed for A/B tests, pinned comments and more.
 - Ads: since Jan 2026 non-graphic videos on controversial issues can earn in full; in Sept 2026 YouTube clarified how
   depictions of death in educational and documentary videos are treated. A factual mention is not a depiction.
-- Uploads through the API from an unaudited project are still locked to private.
+- Uploads through the API from an unaudited project are still locked to private. **(No longer true since 2 Nov 2026: see point A of the second read below.)**
 - Half of all channels and videos have an impressions click-through rate between 2% and 10% (YouTube Help).
 
 ### Sources (read 13 Dec 2026)
@@ -115,3 +116,43 @@ What we do (each is checked by `pipeline/qa/safety_check.py` and the fresh-agent
 - End screens: https://support.google.com/youtube/answer/6388789 . Mid-rolls: https://support.google.com/youtube/answer/6175006
 - Ad guideline updates: https://support.google.com/youtube/answer/9725604 . Click-through rate: https://support.google.com/youtube/answer/7628154
 - API uploads: https://developers.google.com/youtube/v3/docs/videos/insert
+
+## Update of 13 Dec 2026, second read (from the agents-and-tools research, `research/2026-12-13_agents-and-tools.md`)
+Each point says whether we read the primary page ourselves or have it second-hand.
+
+### A. Uploads through the API are no longer locked to private (read on Google's own page)
+- Google's YouTube Data API revision history, entry of **2 Nov 2026**: videos uploaded with `videos.insert` from
+  unverified API projects are no longer restricted to private viewing mode. Google says this reverses the policy it
+  announced on 28 Jul 2020. With no privacy status set, an upload now defaults to public. The entry of 1 Jun 2026
+  gives `videos.insert` its own quota.
+- The two older lines above that say such uploads stay private are kept as history and marked. This is the current fact.
+- What we do: **nothing changes in who uploads.** Uploading and publishing are Albert's alone (`channel/ENGINE.md`
+  section 5; the publish guard). The lock we had counted on as a safety net is gone, so if an upload tool is ever
+  built it must (1) be run only by Albert, (2) set the video to private itself on every call, and (3) fail if the
+  privacy setting is missing. No such tool exists today.
+
+### B. The enforcement wave of November 2026 (second-hand: creator reports and trade press, not a YouTube statement)
+- Between about 16 and 24 Nov 2026 many faceless channels reported losing monetisation. One count of TeamYouTube's
+  public replies in those days found "generic or repetitive content" as the reason most often, then "unsatisfying or
+  off-putting". One network said 14 of its channels, all made with the same automated engine, were demonetised in a day.
+- This fits the rule we already work to (the three kinds of inauthentic content, judged across the whole channel:
+  "Re-check of 13 Dec 2026" above). It adds no new rule. It does show the rule being applied to channels whose
+  videos look alike.
+- What we do (already in the process; listed here so it is never traded away for speed): our own arithmetic in every
+  video, said as ours and shown on screen; primary sources on screen with dates; a different story shape, opening and
+  set of pictures for each video (`channel/CONTENT_GUIDE.md`; no background used more than twice); a person's
+  judgement at five approvals. A production engine that made every video the same way would be the risk itself.
+
+### C. A real person is never shown saying or advising something they did not (read on YouTube's disclosure page)
+- YouTube's page on disclosing altered or synthetic content lists, among the things that must be disclosed, making a
+  real person appear to say or do something they did not, and making it appear that someone gave advice they did not give. AI-made music is on the same list. Help with a script, outline,
+  title or thumbnail, and clearly unrealistic animation, are not.
+- What we do: drawn people never speak invented words. Words in quotation marks, spoken or on a card, are the
+  source's exact words and sit in the claims ledger with their source (`pipeline/qa/contract_check.py`, QUOTES, on
+  trial: it reads quotation marks around three words or more, inside one ledger row; shorter quotes, reported
+  speech and what a drawing implies are the fact-checker's and the compliance review's to read). A paraphrase carries no quotation marks and says it is in our words. The narrator never speaks as the person.
+
+### Sources for the second read
+- API uploads: https://developers.google.com/youtube/v3/revision_history (entries of 2 Nov 2026 and 1 Jun 2026)
+- Disclosure: https://support.google.com/youtube/answer/14328491
+- Enforcement wave (second-hand): https://www.revid.ai/youtube-ai-monetization-policy ; https://monetizedchecker.com/blog/youtube-inauthentic-content-policy-2026

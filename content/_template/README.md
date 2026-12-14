@@ -19,7 +19,8 @@ the next box across all videos (`channel/ENGINE.md`).
 | 7 | `channel/PILOT_LESSONS.md` | every mistake from the pilot's v1 to v6 and the guard that now stops it |
 | 8 | `channel/CHECKLIST.md` | the long checklist behind status.md |
 | 9 | `channel/STYLE.md`, `channel/CONTENT_GUIDE.md`, `channel/PACKAGING.md` | the look; what to make; title, thumbnails A/B, description, tags |
-| 10 | `channel/POLICY.md`, `channel/GROWTH.md`, `channel/ENGINE.md` | what can cost the channel its income (gate 11b); the target in numbers and the last 20 seconds; how agents run the process |
+| 10 | `channel/TEAM.md`, `evals/README.md` | who is first to handle each stage and what it hands on; how the agents are trained (on trial) |
+| 11 | `channel/POLICY.md`, `channel/GROWTH.md`, `channel/ENGINE.md` | what can cost the channel its income (gate 11b); the target in numbers and the last 20 seconds; how agents run the process |
 The worked example for every file here is the pilot, `content/2026-12-12-buffett-real-engine/`. Folder layout and copying a
 finished video to other storage: `content/README.md`.
 
@@ -29,6 +30,8 @@ finished video to other storage: `content/README.md`.
 - `visuals/hook_page.py`: the hook; edit its SCENES list (seven scene types, listed in its header)
 - `visuals/background_prompts.py`: the background prompts and the maker (draws every missing one)
 - `thumbnail/make_thumbnail.py` (A, layout 6) and `thumbnail/make_thumbnail_b.py` (B, the drawn caricature)
+- `claims.yaml` (on trial): the claims ledger, filled BEFORE the outline and kept current to the final draft; its header is the field guide
+- `handoff/_note.md` (on trial): copy it for each handoff between stages (five lines)
 - `research/`, `voice/`, `audits/`, `drafts/`, `visuals/backgrounds/`: empty until their gate
 Opening test (gate 9): `python3 pipeline/render/engine/render_video.py content/<folder> WORK --opening`.
 Before the package goes to Albert (gate 11b): `python3 pipeline/publish/publish_prep.py content/<folder>` (captions and

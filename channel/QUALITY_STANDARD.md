@@ -13,6 +13,9 @@ video's first cut must meet or beat them. `channel/FIRST_CUT.md` says how to pas
 **Running the gates continuously with agents:** `channel/ENGINE.md` (`python3 scripts/engine.py board`). **Targets, and
 what to do after publishing:** `channel/GROWTH.md`. **Channel setup:** `channel/LAUNCH.md` (13 Dec 2026, system review;
 the engine, gate 11b and the after-publishing rules are on trial until Albert confirms them: section 5).
+**A specialist agent for each stage, the claims ledger and the contract checks between stages:** `channel/TEAM.md`,
+`pipeline/qa/contract_check.py`, `evals/README.md` (13 Dec 2026, from the agents-and-tools research; on trial, section 5).
+They add checks before a gate; they replace none.
 
 The detail lives in these files; this page is the map and the order:
 - `channel/RULES.md`: rules R1-R13 (what good looks like).

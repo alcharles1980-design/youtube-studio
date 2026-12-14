@@ -3,6 +3,15 @@
 ## 2026-12-11
 - Repo set up from agent-team-template v5.2: project charter, channel bible (draft), pipeline doc and pilot code, 11 yt-* skills, video template, production playbook, integration cards, research notes, business tracker.
 
+## 2026-12-13 (agents-and-tools research: the team, the ledger, training; all on trial)
+- Team: 15 specialist agent files in `.claude/agents/`, `channel/TEAM.md`; `scripts/engine.py` prints `agent:` in `next` and shows it on the board.
+- Ledger and contracts: `content/_template/claims.yaml`, `pipeline/qa/contract_check.py` (CLAIMS, QUOTES, NAMES, LINES, PICTURES, NUMBERS, TIMINGS), `pipeline/voice/known_names.txt`, the pilot's `claims.yaml` (hook, worked example); handoff note template.
+- Training: `evals/README.md`, `scripts/evals.py` (run, lessons, log, scorecard), `evals/golden/` (62 cases), `evals/levels.yaml`, `evals/gate_log.csv`, `evals/LESSONS_INDEX.md`; the repo check runs the golden cases and holds the agent files to their limits.
+- Review pack: `pipeline/qa/review_pack.py`; the pilot's list in its `audits/`.
+- Voice: `pipeline/voice/job_full.py` pins chatterbox-tts 0.1.7 and the weights revision; README section "The pin".
+- Policy: `channel/POLICY.md` "second read" (API uploads, the November wave, invented quotes); marked the old lines in POLICY, LAUNCH, PIPELINE and ROADMAP.
+- Template: status.md gains the ledger box and three contract-check boxes; README, process step 2b, quality-standard and checklist pointers.
+
 ## 2026-12-13 (system review)
 - The production engine: `channel/ENGINE.md`, `scripts/engine.py` (board, next, start, check; `next --free` for two agents), `content/BOARD.md`, `ops/engine.json`, `/engine` command, router route.
 - Gate 11b: `pipeline/qa/safety_check.py`, `pipeline/qa/compliance_review_prompt.md`; gate 4 fact review prompt `pipeline/qa/fact_review_prompt.md`.

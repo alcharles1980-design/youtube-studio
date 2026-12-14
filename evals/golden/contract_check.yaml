@@ -1,0 +1,463 @@
+grader: contract_check
+agent: source-researcher, fact-checker
+about: Tiny scripts and ledgers. Each case builds a one-paragraph video and runs pipeline/qa/contract_check.py --stage script on it.
+cases:
+- id: k01
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: PASS
+- id: k02
+  script:
+  - It held 176 billion dollars and paid 7.3 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: 7.3 billion'
+  about: a spoken number with no ledger row
+- id: k03
+  script:
+  - It held 180 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: no spoken paragraph'
+  about: the script changed but the ledger did not
+- id: k04
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: null
+  expect: 'FAIL: retrieved'
+  about: a row with no date read
+- id: k05
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: null
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: no source'
+- id: k06
+  script:
+  - It grew 30% a year from 20 million dollars to 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c02
+    says:
+    - 20 million dollars
+    value: 20000000
+    as_of: '1967-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c03
+    says:
+    - 30% a year
+    kind: own
+    calc: (c01 / c02) ** (1 / 58) - 1
+    value: 0.3
+  expect: 'FAIL: its calc gives'
+  about: our own arithmetic stated wrongly (it is 17%, not 30%)
+  lesson: 50
+- id: k07
+  script:
+  - It grew 17% a year from 20 million dollars to 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c02
+    says:
+    - 20 million dollars
+    value: 20000000
+    as_of: '1967-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c03
+    says:
+    - 17% a year
+    kind: own
+    calc: (c01 / c02) ** (1 / 58) - 1
+    value: 0.17
+    tolerance: 0.005
+  expect: PASS
+- id: k08
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: used twice'
+- id: k09
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: own
+    retrieved: '2026-12-13'
+    calc: __import__("os").system("true")
+  expect: 'FAIL: cannot be worked out'
+  about: a calc may only hold numbers, ids and arithmetic
+- id: k10
+  script:
+  - It held 176 billion dollars.
+  scope:
+  - Hook
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: PASS
+  about: numbers in a section the ledger does not cover yet are not counted
+  chapter:
+  - Then, in 1967, he bought it for 8.6 million dollars.
+- id: k11
+  script:
+  - 'The chairman of Acme Mutual put it this way in the 2004 letter: "Premiums come first, the claims come later."'
+  claims:
+  - &id001
+    id: c01
+    says:
+    - in the 2004 letter
+    kind: primary
+    source: Acme Mutual 2004 letter to members (an invented company, for this test)
+    retrieved: '2026-12-12'
+    quote: Premiums come first - the claims come later.
+  expect: PASS
+  about: a quotation whose words are in a ledger row's quote (punctuation may differ)
+- id: k12
+  script:
+  - 'The chairman of Acme Mutual put it this way in the 2004 letter: "Insurance is the best business in the world."'
+  claims:
+  - *id001
+  expect: 'FAIL: QUOTES'
+  about: a person given words the source does not have
+- id: k13
+  script:
+  - Insurers call that money "float", and in the 2004 letter the chairman agreed.
+  claims:
+  - *id001
+  expect: PASS
+  about: a single word in quote marks is a term, not a quotation
+- id: k14
+  script:
+  - It held 176 billion dollars.
+  claims: []
+  expect: 'FAIL: no rows yet'
+  about: a script with numbers and an empty ledger does not pass
+- id: k15
+  script:
+  - Insurance is a promise to pay later.
+  claims: []
+  expect: PASS
+  about: 'no numbers spoken yet: an empty ledger is only a warning'
+- id: k16
+  script:
+  - It held 176 billion dollars and paid 9 billion dollars.
+  scope:
+  - Hok
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: scope names the section'
+  about: a misspelt section in scope must not switch the check off
+- id: k17
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c02
+    says:
+    - 176 billion dollars
+    value: 1
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: own
+    retrieved: '2026-12-13'
+    calc: 9 ** 9 ** 9
+  expect: 'FAIL: cannot be worked out'
+  about: a sum that would never finish is refused
+- id: k18
+  script:
+  - 'Say you borrow 100 dollars at 5 percent: you owe 105 dollars.'
+  claims:
+  - id: e01
+    says:
+    - 100 dollars
+    kind: example
+    value: 100
+  - id: e02
+    says:
+    - 5 percent
+    kind: example
+    value: 0.05
+  - id: e03
+    says:
+    - 105 dollars
+    kind: example
+    calc: e01 * (1 + e02)
+    value: 105
+  expect: PASS
+  about: made-up figures used to explain need rows but no source; their sum is still checked
+- id: k19
+  script:
+  - 'Say you borrow 100 dollars at 5 percent: you owe 110 dollars.'
+  claims:
+  - id: e01
+    says:
+    - 100 dollars
+    kind: example
+    value: 100
+  - id: e02
+    says:
+    - 5 percent
+    kind: example
+    value: 0.05
+  - id: e03
+    says:
+    - 110 dollars
+    kind: example
+    calc: e01 * (1 + e02)
+    value: 110
+  expect: 'FAIL: its calc gives'
+  about: a made-up example whose sum is wrong
+- id: k20
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 999000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: its value is'
+  about: the value in a row must agree with the words it says (fresh review, 13 Dec 2026)
+- id: k21
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176e9
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: is not a number'
+  about: '176e9 loads as text in YAML: the value is written out in full'
+- id: k22
+  script:
+  - He paid eleven dollars and fifty cents, half the price.
+  claims:
+  - id: c01
+    says: []
+    value: null
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+    used_in: description
+  expect: 'WARN: written in words'
+  about: amounts in words are listed to be read (they cannot be failed without false alarms)
+- id: k23
+  script:
+  - He paid eleven dollars and fifty cents, half the price.
+  claims:
+  - id: c01
+    says:
+    - eleven dollars and fifty cents
+    value: 11.5
+    kind: primary
+    source: the 1964 offer letter (invented)
+    retrieved: '2026-12-12'
+    as_of: '1964-05-06'
+  - id: c02
+    says:
+    - half the price
+    kind: example
+  expect: PASS
+  about: word amounts with rows are quiet
+- id: k24
+  script:
+  - It held 176 billion dollars.
+  scope: Hook
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: scope must be'
+  about: scope given as a word, not a list, must not be read as a list
+- id: k25
+  script:
+  - It held 176 billion dollars.
+  chapter:
+  - It paid 9 billion dollars.
+  scope:
+  - Hook
+  stage: voice
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: before any voice or render'
+  about: a ledger that covers part of the script cannot let a voice job start
+- id: k26
+  script:
+  - 'The chairman put it this way in the 2004 letter: ‘Insurance is the best business in the world.’'
+  claims:
+  - &id002
+    id: c01
+    says:
+    - in the 2004 letter
+    kind: primary
+    source: Acme Mutual 2004 letter to members (an invented company, for this test)
+    retrieved: '2026-12-12'
+    quote: Premiums come first - the claims come later.
+  expect: 'FAIL: QUOTES'
+  about: curly single quotation marks are quotation marks too
+- id: k27
+  script:
+  - 'The chairman put it this way in the 2004 letter: "Premiums come first, the claims come later. We never borrow to pay a claim."'
+  claims:
+  - *id002
+  - id: c02
+    says:
+    - in the 2004 letter
+    kind: primary
+    source: Acme Mutual 2004 letter, page 2 (invented)
+    retrieved: '2026-12-12'
+    quote: We never borrow to pay a claim.
+  expect: 'FAIL: QUOTES'
+  about: a quotation must sit inside ONE row's quote, not be stitched from two
+- id: k28
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    - 20 million dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: no spoken paragraph'
+  about: says must be words that are really spoken
+- id: k29
+  script:
+  - He put about 10,000 dollars into the shares.
+  claims:
+  - id: c01
+    says:
+    - 10,000 dollars
+    value: 10000
+    as_of: '1951-12-31'
+    source: The 1995 letter (invented for this test)
+    kind: primary
+    retrieved: '2026-12-12'
+  expect: PASS
+  about: a number with a thousands comma is one number
+- id: k30
+  script:
+  - He put about 10,000 dollars into the shares, then 1,250,000 more.
+  claims:
+  - id: c01
+    says:
+    - 10,000 dollars
+    value: 10000
+    as_of: '1951-12-31'
+    source: The 1995 letter (invented for this test)
+    kind: primary
+    retrieved: '2026-12-12'
+  expect: 'FAIL: "1250000" has no row'
+  about: and a second one without a row is caught whole

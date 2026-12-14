@@ -1,0 +1,18 @@
+# The level each specialist works at (evals/README.md). Changed only by the coach with the scorecard shown, and Albert's word.
+# All start as drafts on 13 Dec 2026: none has made a video yet. Albert sees every output at L0 and L1 alike.
+agents:
+  showrunner: L0 draft
+  scout: L0 draft
+  source-researcher: L0 draft
+  story-editor: L0 draft
+  scriptwriter: L0 draft
+  fact-checker: L0 draft
+  cold-reviewer: L0 draft
+  art-director: L0 draft
+  voice-producer: L0 draft
+  render-engineer: L0 draft
+  qc-inspector: L0 draft
+  packager: L0 draft
+  compliance-officer: L0 draft
+  analyst: L0 draft
+  coach: L0 draft

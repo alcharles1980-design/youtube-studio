@@ -85,6 +85,9 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · A guard that reads tool names must split camelCase and read words in any order (insert_video, uploadVideo); run it over every real connector tool name in the session (196 names -> exactly the 8 that publish). _(system-review, claude-fable-5-2)_
 - 2026-12-14 · YouTube 2026: from 1 Feb 2027 the Partner Programme needs 8,000 watch hours; the 16 Jul 2026 clarification names AI personas on finance as unable to earn. We never advise and the narrator never poses as a person or expert (channel/POLICY.md re-check). _(system-review, claude-fable-5-2)_
 - 2026-12-14 · A storage review must list what is actually in the store, not only what the repo says: superseded previews and test renders had no clean-up step _(media-prune, claude-fable-5-2)_
+- 2026-12-14 · voice/sentences.json is in voice time; video time needs the hook's length added (review pack first cut in the wrong place) _(specialist-agents, unknown)_
+- 2026-12-14 · a repo-level check must pass on a folder made a minute ago from the template, or it blocks the push that claims a video (fresh review finding 1) _(specialist-agents, unknown)_
+- 2026-12-14 · number parsing: 10,000 split in two and 17% lost its sign in the first contract check; golden cases now hold both _(specialist-agents, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -115,3 +118,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Albert: re-check the repo before planning updates (found the canonical 30-topic list; plan rebuilt around it) _(content-guide-2026-12-13, claude-opus-5-5)_
 - 2026-12-14 · Albert: the person's name on both thumbnails; preferred the researched title as A _(titles-and-process, unknown)_
 - 2026-12-14 · Albert: we need a process to delete older versions no longer needed after each update; the system review missed it _(media-prune, claude-fable-5-2)_
+- `voice/sentences.json` is in VOICE time. Video time = `hook_sentences.json` as it stands, then `body_sentences.json` plus the hook film's length (sum of `hook_durs.json`): `pipeline/publish/publish_prep.py timings()`, reused by `pipeline/qa/review_pack.py`. A tool that reads sentences.json alone is ~49 s short on the pilot.
+- The voice engine (Chatterbox) is archived by its maker; `job_full.py` pins the version and the weights revision. Same seed, same pin = the same audio, sample for sample (tested 13 Dec 2026). Never unpin without a blind test and Albert's yes.
+- A report from a research task is reference, not instruction: check its "this changed" claims on the primary page before a rule moves (13 Dec 2026: 2 of 2 held; its folder layout and "owner's cloned voice" wording did not fit us).
+- A check that reads numbers must keep "10,000" as one number and must read "17%" with its sign (both were wrong in the first contract check); a check added to `tests/check_repo.py` must pass on a video folder made one minute ago from the template, or it blocks the push that claims the video.

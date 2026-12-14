@@ -66,7 +66,7 @@ launch order and asks. When he says "follow the launch order without asking", se
 `ops/engine.json` and record it in `memory/DECISIONS.md`; he still approves each topic, title and angle after the
 research gate (approval 1).
 
-## 3. Who does what (the existing agent team, `.claude/agents/`)
+## 3. Who does what (`.claude/agents/`; the specialist for each stage is in `channel/TEAM.md`, and `next` names it)
 | Stage | Agent | Fresh-agent reviews (a new context that has never seen the work) |
 |---|---|---|
 | Topic, research, packaging plan | researcher | |
@@ -74,6 +74,11 @@ research gate (approval 1).
 | Lines, pictures, voice, render | builder, then verifier (runs every tool and looks at the stills) | `pipeline/qa/visual_review_prompt.md` |
 | Package, safety | builder | `pipeline/qa/compliance_review_prompt.md` after `pipeline/qa/safety_check.py` |
 | Board, session, retro | router at the start of a pass; archivist at the end | |
+**On trial since 13 Dec 2026: a specialist for each stage** (`channel/TEAM.md`): `next` prints `agent:` with the one to
+use (scout, source-researcher, story-editor, scriptwriter, cold-reviewer, fact-checker, voice-producer, art-director,
+render-engineer, qc-inspector, packager, compliance-officer, analyst), the **showrunner** runs the pass, and the
+**coach** trains them (`evals/README.md`). The table above still holds where a specialist is not available (another AI,
+a chat without these agent files): its general agent does the same step by the same page.
 A fresh agent is the **reviewer** agent, or any new chat given only the prompt file and the repo. The writer never
 reviews its own work, and a reviewer never edits. Long jobs (the voice job, the render) run in the background while the
 agent writes or reviews for the other video; never two renders at once (two CPU cores).

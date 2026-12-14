@@ -7,3 +7,4 @@
 - [ ] 2026-12-13 · Engine: name card x position, pie big/rest labels _(qa-visuals, unknown)_
 - [ ] 2026-12-13 · listen_check flags NUMBER? mismatches _(punchy-hook, unknown)_
 - [ ] 2026-12-13 · Exact-match edits with asserts when patching shared files after a parallel chat _(content-guide-2026-12-13, claude-opus-5-5)_
+- [ ] 2026-12-14 · golden cases in evals/golden run in tests/check_repo.py on every push _(specialist-agents, unknown)_

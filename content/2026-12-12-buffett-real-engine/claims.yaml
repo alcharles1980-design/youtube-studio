@@ -1,0 +1,66 @@
+# Claims ledger for the pilot: a WORKED EXAMPLE covering the hook only (written 13 Dec 2026).
+# The pilot was made before the ledger existed; its facts are in the Sources section of script.md and were checked there.
+# New videos keep a full ledger (scope: all) from the research stage on: content/_template/claims.yaml.
+# Check it with `--stage script`. The voice and render stages refuse any ledger that does not cover the whole script, this one included.
+scope: [Hook]
+claims:
+  - id: c01
+    says: ["176 billion dollars"]
+    value: 176000000000
+    unit: USD
+    as_of: 2025-12-31
+    source: Berkshire Hathaway 2025 Annual Report and results (insurance float, about $176B at 31 Dec 2025)
+    kind: primary
+    retrieved: 2026-12-13
+  - id: c02
+    says: ["at the end of 2025", "in 2025"]
+    as_of: 2025-12-31
+    source: Berkshire Hathaway 2025 Annual Report (the year both hook figures are for)
+    kind: primary
+    retrieved: 2026-12-13
+  - id: c03
+    says: ["7.3 billion dollars"]
+    value: 7260000000
+    unit: USD
+    as_of: 2025-12-31
+    source: Berkshire Hathaway 2025 results (after-tax underwriting profit, $7.26B)
+    kind: primary
+    retrieved: 2026-12-13
+  - id: c04
+    says: ["in 1967", "8.6 million dollar"]
+    value: 8600000
+    unit: USD
+    as_of: 1967-03-01
+    source: Buffett's 2014 letter to shareholders (the National Indemnity purchase)
+    kind: primary
+    quote: "Early in 1967, I had Berkshire pay $8.6 million to buy National Indemnity"
+    retrieved: 2026-12-13
+  - id: c05
+    says: ["December 1st, 2026", "the age of 96"]
+    value: 96
+    as_of: 2026-12-01
+    source: Berkshire Hathaway press release, 1 Dec 2026 (Business Wire); also ABC News, 1 Dec 2026
+    kind: primary
+    quote: "passed away peacefully today at the age of 96"
+    retrieved: 2026-12-13
+  - id: c06
+    says: ["about 20 million dollars"]
+    value: 20000000
+    unit: USD
+    as_of: 1967-12-31
+    source: Buffett's 2004 letter to shareholders (float of about $20 million came with the 1967 purchase)
+    kind: primary
+    retrieved: 2026-12-13
+  - id: c07              # our own arithmetic, spoken late in the script ("almost 60 years"): 1967 to 2025
+    says: ["almost 60 years"]
+    kind: own
+    calc: "2025 - 1967"
+    value: 58
+    tolerance: 0
+  - id: c08              # our own arithmetic, not spoken: the yearly growth rate of the float, from c01 and c06
+    says: []
+    used_in: "UPLOAD.md, 'Our own arithmetic': float growth 1967-2025 is about 17% a year"
+    kind: own
+    calc: "(c01 / c06) ** (1 / 58) - 1"
+    value: 0.17
+    tolerance: 0.005

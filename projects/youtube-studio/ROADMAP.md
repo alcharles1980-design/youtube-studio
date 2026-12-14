@@ -38,9 +38,35 @@ gate 11b safety (`pipeline/qa/safety_check.py`, compliance review), upload extra
    `business/scoreboard.csv` from their "my channel" analytics tools instead of by hand (a feed card in `data/` first).
 4. **Upload as a private draft by API** (Phase 3 `upload`): needs a Google Cloud project, OAuth, and YouTube's API audit
    before API uploads can be public; needs Albert's yes; the publish guard's rule changes only by his decision.
+   (Changed 2 Nov 2026: the audit is no longer needed for a public upload and an upload with no privacy setting is
+   public, so the tool must set private itself and be run only by Albert: `channel/POLICY.md` second read, point A.)
 5. **A real retention loop**: `/yt-retention` on the first exports; the hook and chapter rules get their first test
    against real viewers at 3 videos (rewrite `channel/voice.md` then, as Phase 2 says).
 6. **Community tab, comments and a second language** (GROWTH.md section 7): levers not pulled; decide after 5 videos.
+
+## After the agents-and-tools research (13 Dec 2026): the team, in the order it earns its keep
+Record: `research/2026-12-13_agents-and-tools.md`. Built that day, all on trial: the claims ledger and
+`pipeline/qa/contract_check.py`; 15 specialist agents and `channel/TEAM.md`; the handoff note; the training loop
+(`evals/`, `scripts/evals.py`); the review pack (`pipeline/qa/review_pack.py`); the voice engine pinned; the policy
+page's second read.
+1. **Video 2 is the trial.** Use the ledger from the first fact, the three contract checks, a handoff note per stage
+   and a gate-log row per section. Afterwards: did Albert's notes fall (target 4 or fewer; the pilot's v5 had 8)?
+   Which checks fired, which were noise? Then Albert confirms, changes or drops each part.
+2. **Turn the 27 lessons held by words only into checks or examples, and prove the 29 that only name a tool**
+   (`evals/LESSONS_INDEX.md`; the coach, at most one change a week, each with a golden case). First golden cases for the
+   12 specialists that have none.
+3. **By video 5:** script rules as lint (Vale or our own `ai_tells.py` grown; textstat for sentence length); OCR of
+   stills against the ledger and for phone-size legibility; captions against the audio by word error rate; Albert's
+   notes compared with what the reviewers said (the judge check); the first scorecard read.
+4. **The voice's future (Albert's decisions):** our own copy of the five weight files (3.2 GB, private); a blind test
+   of a successor (Qwen3-TTS, VoxCPM2: named in the research, not tried by us) against voice D on real lines.
+5. **By video 10** (needs the channel and viewers): the retention curve by API mapped to script lines
+   (a retention-map script, to write); the Test and compare routine; scheduled passes; first level changes.
+6. **By video 30:** a second language (after English works; names and numbers need a pronunciation check); a
+   planted-flaw test (10 known flaws, 8 found, at most 1 invented) before any video-watching model is trusted; split
+   or merge agents by the scorecard.
+Not planned: a new render engine (ours does the same job as the ones surveyed), outside skill packs, an "AI boss" over
+the engine, more than 15 specialists without a measured reason.
 
 ## Phase 1: setup (done)
 - [x] Repo from agent-team-template; project registered
@@ -54,7 +80,7 @@ gate 11b safety (`pipeline/qa/safety_check.py`, compliance review), upload extra
 - [x] Channel name and branding (Capital Unwrapped; look locked 12 Dec 2026, `channel/STYLE.md`, `channel/brand/kit/`)
 - [ ] Google account chosen and the channel created (Albert: `channel/LAUNCH.md` sections 1-4)
 - [ ] Rewrite `channel/voice.md` once three videos exist
-- [ ] Google Cloud project + YouTube Data API + OAuth refresh token; start the API compliance audit
+- [ ] Google Cloud project + YouTube Data API + OAuth refresh token; start the API compliance audit (since 2 Nov 2026 the audit is not needed for uploads within the default quota: `channel/POLICY.md` second read)
 
 ## Phase 3: the pipeline as skills (one per stage; skill-smith)
 - [ ] `video-render`: script beats → animated scenes (pipeline/render) → MP4

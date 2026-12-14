@@ -5,6 +5,7 @@ The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PRO
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
 `python3 scripts/engine.py board`, reads these marks). A box with **Albert** in bold is his: prepare it, ask, add "(asked <date>)" to the box, never tick it. The same note parks any box that is waiting for something only he can give (his numbers after an upload).
+Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names the agent). Each stage ends with a note in `handoff/`; when a section is finished the showrunner logs it: `python3 scripts/evals.py log <folder> "<section>" <agent> rounds=N`.
 
 ## 0. Start
 - [ ] Branch `video/<slug>` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
@@ -15,6 +16,7 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 - [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win
 - [ ] **Albert said yes** to the topic, title A and the angle (date)
 - [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget
+- [ ] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3)
 
 ## 2. Story outline (gate 1b)
 - [ ] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending)
@@ -27,6 +29,7 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 - [ ] `python pipeline/qa/ai_tells.py content/<folder>/script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG lists empty; rhythm varied
 - [ ] Every number, date, name and quote has its Sources line (document, date, figure or exact words; N15); VERIFY items resolved
 - [ ] Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked
+- [ ] `python3 pipeline/qa/contract_check.py content/<folder> --stage script` (on trial): 0 FAIL **with `scope: all` in claims.yaml** (every spoken number has a row; each row's value agrees with its words; our own arithmetic worked out again; quotations are the source's words); every warning read: amounts written in words, new names
 
 ## 4. Script cold review (gate 4)
 - [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
@@ -35,6 +38,7 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 
 ## 5. Lines (gate 5)
 - [ ] `python pipeline/voice/prep_lines.py content/<folder>/script.md content/<folder>/voice/lines.json`
+- [ ] `python3 pipeline/qa/contract_check.py content/<folder> --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
 - [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<folder>/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
 
 ## 6. Pictures (gates 6-7b)
@@ -45,6 +49,7 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
 - [ ] Check stills (`render_video.py --stills`, `pipeline/qa/stills_prep.py`) of every scene and either side of every chapter break looked at against SCRIPT_FLAWS E (P20, P21); no card hidden behind a headline or name card
 - [ ] Captions, cards, chart labels and sources match the script sentence by sentence (rule R12); on-screen words still match after every script edit
+- [ ] `python3 pipeline/qa/contract_check.py content/<folder>` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; a quote card's words are the source's; the TIMINGS line only warns until the voice exists)
 - [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
 - [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
 
@@ -56,16 +61,19 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to, take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
 - [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
 - [ ] Seam and hold check run again on pages built from the real voice timings
+- [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
 
 ## 8. Opening test (gate 9)
 - [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening`; **Albert approved the opening** (date)
 
 ## 9. Render and checks (gates 10-10d)
+- [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
 - [ ] Full render (`render_video.py --chunks`, `voice/hook_mix.wav` copied over WORK/voice/hook.wav first)
 - [ ] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync
 - [ ] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below
 - [ ] Watch-and-listen review (gate 10c, optional): run, or n/a
 - [ ] QA report (`pipeline/qa/qa_report.py content/<folder>/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
+- [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
 - [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
 
