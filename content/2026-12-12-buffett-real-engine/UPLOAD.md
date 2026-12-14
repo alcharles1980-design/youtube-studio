@@ -1,7 +1,7 @@
 # Upload package: The Real Engine Behind Warren Buffett's Fortune (pilot)
 
 File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:44)
-Thumbnail: thumbnail/thumbnail.png (rebuild: thumbnail/make_thumbnail.py)
+Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Altered or synthetic content label (YouTube Studio): No. The video is a non-realistic cartoon and an AI-written/AI-narrated
 explainer; YouTube does not require the label for that (Help article 14328491). The description says so anyway.
 Category: Education. Audience: not made for kids. Paid promotion: none.
@@ -53,6 +53,13 @@ title + thumbnail); the description carries the search words.
 ## Chapter check (YouTube's rules)
 First chapter at 0:00; 8 chapters; all at least 10 seconds; times ascending. Times read from the render's own timings
 (hook 45.2 s + body sentence starts; WORK/chapters.json).
+
+## Hashtags (exactly 3, last line of the description)
+#WarrenBuffett #BerkshireHathaway #Investing
+
+## A/B test plan (YouTube Studio > the video > Title or Thumbnail > A/B Testing; desktop; Advanced features needed)
+Pairs: 1 = title A + thumbnail A; 2 = title B (awaiting Albert: "How Warren Buffett Turned Insurance Into $176 Billion") + thumbnail B.
+If no title B is approved, run Thumbnail only (A against B). Start when the video goes public; log the result in packaging.md.
 
 ## Pinned comment (optional)
 Which mattered more: the stocks he picked, or the money he picked them with?

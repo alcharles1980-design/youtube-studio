@@ -60,6 +60,12 @@ plus Albert's time after the cut. Push every check as early as it can go.
 - [ ] Compare with `BENCHMARK.md` row by row. Anything worse than v6 gets fixed or explained before Albert watches.
 - [ ] Send Albert the phone copy, the upload copy and the QA report.
 
+## Packaging (gates 1 and 11): `channel/PACKAGING.md`
+- [ ] At gate 1: rival titles and thumbnails logged in `packaging.md`; title A approved by Albert, title B and both
+      thumbnails' words chosen and linted, so the script's opening pays off the title.
+- [ ] At gate 11: thumbnails A and B made from the finished video; description, tags, 3 hashtags, chapters, pinned
+      comment; `package_check.py` 0 FAIL; Albert approves; the A/B test runs the day it goes public.
+
 ## After Albert watches
 Each note becomes, the same day: a row in `PILOT_LESSONS.md` (or the video's own lessons), a flaw in SCRIPT_FLAWS, a
 wrong wording in `known_wrong.tsv` where it is words, an automatic check where one is possible, and a checklist line.

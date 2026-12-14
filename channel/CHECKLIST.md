@@ -45,6 +45,12 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Story outline (outline.md) reviewed before the script; script cold-review scorecard 85+ with fact integrity PASS; fact_diff.py after every rewrite shows only intended changes
 - [ ] R11 Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/; every REAL finding fixed; new flaws added to the list
 
+## Packaging (gate 1 and gate 11, channel/PACKAGING.md)
+- [ ] Title A (Albert approved) and B from the research, both title.py 85+; thumbnail words 2-4 and not in the title
+- [ ] Thumbnail A (layout 6) and B (drawn caricature of the real person, never a photo); phone-size check
+- [ ] Description's first two lines carry the three searches; 8-15 tags; exactly 3 hashtags; valid chapters; pinned comment
+- [ ] package_check.py 0 FAIL; A/B test planned, then logged in packaging.md
+
 ## Before the render (gate 7b)
 - [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)

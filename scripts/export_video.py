@@ -115,7 +115,8 @@ def export_video(v, out_root, media='light'):
         copy(v / 'metadata.json', pub / 'metadata.json')
         desc = m.get('description', '')
         tags = m.get('tags', []); hashtags = re.findall(r'(?<!\w)#\w+', desc)
-        (pub / 'YouTube_Title_Description.txt').write_text(f"TITLE\n{m.get('title', '')}\n\nDESCRIPTION\n{desc}\n")
+        (pub / 'YouTube_Title_Description.txt').write_text(f"TITLE\n{m.get('title', '')}\n\n" + (f"TITLE B (A/B test)\n{m['title_b']}\n\n" if m.get('title_b') else '')
+                                                          + f"DESCRIPTION\n{desc}\n")
         (pub / 'Tags_and_Hashtags.txt').write_text(
             'TAGS (paste into YouTube Studio > Tags; comma-separated)\n' + ', '.join(tags) + '\n\n'
             'HASHTAGS (already at the end of the description; YouTube shows the first three above the title)\n'
