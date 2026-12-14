@@ -23,7 +23,9 @@ ADVICE = [r"\byou (should|must|need to|have to|ought to) (buy|sell|invest|hold|s
           r"\b(best|top) (stocks?|funds?|shares|etfs?|coins?|investments?) to (buy|own|hold)\b",
           r"\b(buy|sell) (it|this|them|these) (now|today|before)\b", r"\bdon'?t (buy|sell) (it|this|them|these)\b",
           r"\bfinancial (guidance|planning advice)\b", r"\b(investment|stock|trading) tips?\b", r"\bwealth management advice\b"]
-PERSONA = [r"\b(i am|i'm|as) an? (financial |investment |licensed |certified |professional )?(advis[eo]r|analyst|expert|planner|trader|economist|broker|accountant)\b",
+ROLE = r"(financial |investment |licensed |certified |professional |former )?(advis[eo]r|analyst|expert|planner|trader|economist|broker|accountant|banker|fund manager)"
+PERSONA = [rf"\b(i am|i'm|i was|i work(ed)? as) an? {ROLE}\b",
+           rf"\b(speaking )?as an? {ROLE},? (i|we|my|let me)\b",      # "As an analyst, I ..." (not "known as an expert", said of someone in the story)
            r"\bin my (experience|career|\d+ years)\b", r"\bmy (portfolio|clients?|own money|brokerage)\b",
            r"\bi('ve| have) (traded|invested|managed|worked (on|in|at))\b", r"\bi personally\b", r"\btrust me\b"]
 PROMISE = [r"\bguaranteed\b", r"\bget rich\b", r"\brisk[- ]free\b", r"\bcan'?t lose\b", r"\bto the moon\b", r"\bpassive income\b",
@@ -33,6 +35,8 @@ SENSITIVE = r"\b(dead|death|dies|died|dying|kill\w*|suicide|murder\w*|shoot\w*|s
 POLITICS = r"\b(democrat\w*|republican\w*|trump|biden|harris|obama|election\w*|tariffs?|left[- ]wing|right[- ]wing|liberals?|conservatives?|socialis\w*|communis\w*|immigra\w*|abortion)\b"
 OWN_VIEW = r"\b(our (own )?(arithmetic|view|sums|maths?|calculation|estimate|analysis|reading|take)|in our view|we (worked|added|ran|did) (it|the numbers|the sums|this|that)( out| up)?)\b"
 IMPERATIVE = r"(^|, and |; |\. )(never|always|don'?t|do not|make sure|remember to|know|keep|avoid|start|stop|buy|sell|invest|save|put|hold|diversify|spread|pay off|check|ask yourself)\b"
+MONEY_WORD = r"\b(money|savings?|invest\w*|stocks?|shares?|funds?|debts?|loans?|borrow\w*|spend\w*|cash|sell|buy|portfolio|pension|retire\w*|mortgage|credit|interest|budget)\b"
+CONTRACTION = {'it', 'that', 'what', 'here', 'there', 'let', 'who', 'he', 'she', 'where', 'how', 'when', 'why', 'everyone', 'nobody', 'one'}
 WEALTH = r"\b(fortune|wealth|net worth|rich|richest|billionaire)\b"
 KIDS = r"\b(kids?|children|child|toys?|nursery|bedtime|cartoon for)\b"
 PHOTO = r"\b(photo(graph)?s?|footage|clip of|news clip|stock video|screenshot of)\b|(?<!no )(?<!label )(?<!our )(?<!channel )\blogos?\b"
@@ -79,7 +83,7 @@ def main(folder, as_json=False):
         add('FAIL', f'promise or hype wording in a title or thumbnail: "{s[:120]}"')
     for s in hits(PROMISE, talk): add('WARN', f'promise or hype wording in the narration (fine only when quoting what someone claimed): "{s[:140]}"')
     if not any(hits(ADVICE, talk + ' ' + package)): add('PASS', 'no advice wording in the narration or the package')
-    told = [x for x in sentences(talk) if re.search(IMPERATIVE, x, re.I) and re.search(r"\byou(r|rself)?\b", x, re.I)]
+    told = [x for x in sentences(talk) if re.search(IMPERATIVE, x, re.I) and re.search(r"\byou(r|rself)?\b", x, re.I) and re.search(MONEY_WORD, x, re.I)]
     for x in told: add('WARN', f'an instruction to the viewer about their own money: say it as what the story shows, not what to do: "{x[:150]}"')
 
     # 2. the narrator never poses as a human expert (YouTube: AI personas on finance cannot be monetised)
@@ -139,7 +143,8 @@ def main(folder, as_json=False):
     money = r"\$\s?\d"
     for key, label in (('thumbnail_text', 'thumbnail A'), ('thumbnail_b_text', 'thumbnail B')):
         t = m.get(key, '')
-        if re.search(r"\b\w+['’]S\b", t, re.I) and re.search(money, t):
+        owners = [w for w in re.findall(r"\b(\w+)['’]s\b", t, re.I) if w.lower() not in CONTRACTION]
+        if owners and re.search(money, t):
             add('WARN', f'{label} "{t}": a name beside a dollar figure reads as that person\'s own money. Is that what the video says?')
     for name, pair in (m.get('ab_test') or {}).items():
         both = f"{m.get(pair.get('title', ''), '')} {m.get(pair.get('thumbnail', '') + '_text', '')}"

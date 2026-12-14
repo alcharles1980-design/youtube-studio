@@ -40,7 +40,7 @@ Optional paid checks: vidIQ (5 credits a call) and NexLev connectors. Ask Albert
    - **NEW ANGLE ONLY:** 9+ over 500K. Only with an angle the big videos missed.
    - **RISKY:** nothing over 500K and not rising. Skip unless the news makes it urgent.
    - **NO DATA (rerun):** the search failed. Run it again; never read it as zero demand.
-4. Pick one. Write the slug (`YYYY-MM-DD-topic`) and the content folder from `content/_template/`.
+4. Pick one. Write the slug (`YYYY-MM-DD-topic`) and the content folder from `content/_template/`. For a topic in `content/topics/`, `python3 scripts/engine.py start <#>` makes the folder, fills the title and marks the topic's row (channel/ENGINE.md); if the engine already made the folder, use it.
 
 ## Step 2. Titles: what do the highest-viewed videos call it?
 The full packaging process (title A and B, thumbnails A and B with the drawn caricature, description, tags, hashtags, chapters, the A/B test) is `channel/PACKAGING.md`; record the evidence and picks in `content/<slug>/packaging.md`.

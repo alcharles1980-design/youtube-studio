@@ -153,7 +153,11 @@ def video_spend(folder):
 
 def snapshot():
     s, vids, tp, order, pil = settings(), [video_state(v) for v in video_dirs() if not v.name.startswith('zz')], topics(), launch_order(), pillars()
-    started = {v['topic_id'] for v in vids if v.get('topic_id')}
+    # A topic counts as started when a video folder carries its id or its title, or its row no longer says "Idea"
+    # (a folder copied by hand has no topic_id: it must not be offered again).
+    norm = lambda t: re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()
+    titles = {norm(v['title']) for v in vids}
+    started = {v['topic_id'] for v in vids if v.get('topic_id')} | {n for n, r in tp.items() if norm(r['Title']) in titles or r.get('Status', '').strip().lower() not in ('', 'idea')}
     queue = [dict(id=n, title=tp[n]['Title'], pillar=pil.get(n, ''), status=tp[n]['Status']) for n in order if n in tp and n not in started]
     wip = [v for v in vids if v['who'] in ('agent', 'Albert') and v['sec'] <= 9]
     month, spent = month_spend()
