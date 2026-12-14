@@ -80,7 +80,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 - Title A "How Warren Buffett Turned Insurance Into $176 Billion", title B "The Real Engine Behind Warren Buffett's Fortune" (Albert, 13 Dec 2026).
 - Thumbnails (Albert, 13 Dec 2026): his name on both; A "BUFFETT'S SECRET / $176 BILLION" paired with title B; B drawn caricature
   "BUFFETT'S / OTHER PEOPLE'S MONEY" paired with title A. (Was, 12 Dec: "IT WASN'T LUCK... THIS WAS THE REAL ENGINE".)
-- v6 is the benchmark (Albert, 13 Dec 2026, "really good"). Open: a fresh fact review of draft 7 failed on three word claims (status.md gate 4).
+- v6 is the benchmark (Albert, 13 Dec 2026, "really good"). A fresh fact review of draft 7 failed on three word claims; Albert kept v6 as is (13 Dec 2026, no v7).
 - The local voice/hook.wav and body.wav (git-ignored) are older copies; use the Hugging Face ones. The Hugging Face voice/hook.wav
   already has the punches and effects mixed in, so for this video it plays the part of hook_mix.wav in the steps above.
 
