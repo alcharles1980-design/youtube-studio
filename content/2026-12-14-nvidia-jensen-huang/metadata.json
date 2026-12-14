@@ -1,0 +1,42 @@
+{
+  "title": "How Jensen Huang Turned $40,000 Into NVIDIA",
+  "title_b": "",
+  "topic_id": 11,
+  "pillar": "A/B",
+  "structure": {
+    "type": "",
+    "blueprint": "",
+    "blueprint_version": null,
+    "hook_type": "",
+    "order": "",
+    "chapters": null,
+    "twist_pct": null,
+    "ending_type": "",
+    "title_formula": "",
+    "minutes": null,
+    "planned_change": "",
+    "why": ""
+  },
+  "thumbnail_text": "",
+  "thumbnail_b_text": "",
+  "name_in_thumbnails": "",
+  "ab_test": {
+    "pair_1": {
+      "title": "title",
+      "thumbnail": "thumbnail_b"
+    },
+    "pair_2": {
+      "title": "title_b",
+      "thumbnail": "thumbnail"
+    }
+  },
+  "description": "",
+  "tags": [],
+  "chapters": [],
+  "category_id": "27",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "privacy": "private",
+  "publish_at": null,
+  "language": "en"
+}
