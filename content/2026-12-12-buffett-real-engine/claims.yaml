@@ -1,6 +1,8 @@
 # Claims ledger for the pilot: a WORKED EXAMPLE covering the hook only (written 13 Dec 2026).
 # The pilot was made before the ledger existed; its facts are in the Sources section of script.md and were checked there.
 # New videos keep a full ledger (scope: all) from the research stage on: content/_template/claims.yaml.
+# 14 Dec 2026: these rows were written before the saved-copy rule (a saved copy, or the link and the exact quote), so the
+# check lists each as a warning; a new video's rows carry them from the start.
 # Check it with `--stage script`. The voice and render stages refuse any ledger that does not cover the whole script, this one included.
 scope: [Hook]
 claims:

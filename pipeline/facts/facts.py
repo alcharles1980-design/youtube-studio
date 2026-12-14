@@ -128,7 +128,7 @@ def cmd_company(ticker, out_dir, years):
     facts = json.loads(get(url)); rows = company_rows(facts, years)
     if not rows: sys.exit(f'facts: {hit["title"]} has no tagged yearly figures on EDGAR (older or foreign filers): read the filings themselves')
     name = f'edgar_{ticker.upper().replace(".", "-")}'
-    f, man = save(out_dir, name, ['label', 'period_end', 'value', 'unit', 'form', 'filed', 'accession', 'tag', 'fiscal_year', 'url'], rows,
+    f, man = save(out_dir, name, ['label', 'period_end', 'value', 'unit', 'form', 'filed', 'accession', 'tag', 'url'], rows,
                   f'SEC EDGAR company facts: {facts.get("entityName", hit["title"])} (CIK {cik})', url,
                   'Public filing content: free to access and reuse (SEC webmaster FAQ, read 14 Dec 2026)', 'yes, with the filing named')
     print(f'{facts.get("entityName", hit["title"])}: {len(rows)} figures saved to {f} (+ manifest)\n')

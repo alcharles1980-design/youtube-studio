@@ -6,7 +6,7 @@
 
 ## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
 - **Rests on 1 hit video(s)** watched on 12 Dec: one US-debt explainer.  **Grade D:** examples, not a comparison.
-- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening big_number 1; order concept_by_concept 1; mechanism step_by_step 1; a fair other side yes 1; figures sourced some 1; ending answer_callback 1.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening big_number 1; order concept_by_concept 1; mechanism step_by_step 1; a fair other side yes 1; figures sourced some 1. How these videos end could not be coded reliably.
 - **Open questions to test on our own videos:** (none until the type is unblocked)
 - **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
 - **Next:** Albert's decision on a fast lane.

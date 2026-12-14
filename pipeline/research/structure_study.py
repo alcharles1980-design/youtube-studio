@@ -73,8 +73,10 @@ def agreement(A, B):
     both = [k for k in ia if k in ib]
     out = {}
     for name, f in b['fields'].items():
-        hits = sum(same(f, ia[k].get(name), ib[k].get(name)) for k in both)
-        out[name] = (hits, len(both))
+        # a video both coders left blank says nothing about whether the field can be coded: it is left out of the count
+        coded = [k for k in both if not (blank(ia[k].get(name)) and blank(ib[k].get(name)))]
+        hits = sum(same(f, ia[k].get(name), ib[k].get(name)) for k in coded)
+        out[name] = (hits, len(coded))
     return out, both
 
 
@@ -89,10 +91,10 @@ def cmd_agree(pa, pb, quiet=False):
     A, B = load(pa), load(pb); agr, both = agreement(A, B)
     if not both: sys.exit('the two files share no video ids')
     if not quiet:
-        print(f'{len(both)} videos coded by both. Agreement by field (a field under {TRUST:.0%} is not used in comparisons):\n')
+        print(f'{len(both)} videos coded by both. Agreement by field, counting only videos where at least one coder gave a value (a field under {TRUST:.0%} is not used in comparisons):\n')
         for name, (h, n) in sorted(agr.items(), key=lambda x: -x[1][0] / max(1, x[1][1])):
-            print(f"  {name:22} {h:2} of {n}  {h / n:5.0%}  {'ok' if h / n >= TRUST else 'NOT RELIABLE: tighten its question in the codebook, or drop it'}")
-        ok = [n for n, (h, t) in agr.items() if h / t >= TRUST]
+            print(f"  {name:22} {h:2} of {n:2}  {h / max(1, n):5.0%}  {'ok' if n and h / n >= TRUST else 'NOT RELIABLE: tighten its question in the codebook, or drop it'}")
+        ok = [n for n, (h, t) in agr.items() if t and h / t >= TRUST]
         print(f'\n{len(ok)} of {len(agr)} fields reliable: {", ".join(ok)}')
     return agr, both
 
@@ -193,7 +195,8 @@ def cmd_selftest():
     A = [dict(good, coder='a'), dict(good, id='x2', hook_type='question')]; B = [dict(good, coder='b', hook_first_number_s=9), dict(good, id='x2', hook_type='story_scene')]
     agr, both = agreement(A, B)
     if agr['hook_type'] != (1, 2) or agr['hook_first_number_s'] != (2, 2) or len(both) != 2: bad.append(f'agreement counts are wrong: {agr["hook_type"]}, {agr["hook_first_number_s"]}')
-    print('\n'.join(bad) if bad else 'structure study selftest: 13 checks pass'); return 1 if bad else 0
+    if agr['analogy'] != (0, 0): bad.append(f'a field both coders left blank must not count as agreement: {agr["analogy"]}')
+    print('\n'.join(bad) if bad else 'structure study selftest: 14 checks pass'); return 1 if bad else 0
 
 
 def main(a):

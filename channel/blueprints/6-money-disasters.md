@@ -13,7 +13,7 @@ in History" (8.8M).
 
 ## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
 - **Rests on 2 hit video(s)** watched on 12 Dec: WTF Did Lehman Brothers Actually Do? (How Business Worked); Enron - The Biggest Fraud in History (ColdFusion). No ordinary videos were compared. **Grade D:** examples, not a comparison.
-- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening contradiction 2; order now_then_back 2; mechanism step_by_step 2; a fair other side no 2; figures sourced some 2; ending whats_next 1, moral_advice 1.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening contradiction 2; order now_then_back 2; mechanism step_by_step 2; a fair other side no 2; figures sourced some 2. How these videos end could not be coded reliably.
 - **Open questions to test on our own videos:** both hits open on a contradiction, not a big number: test a contradiction hook on our first disaster video. Does naming who lost what, early, hold viewers?
 - **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
 - **Next:** a structure study before the first video of this type (Madoff is 4th in the launch order).

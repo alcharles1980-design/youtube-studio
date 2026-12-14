@@ -97,6 +97,6 @@ videos, no comparison). Three things now run alongside them, every time:
    `scripts/scoreboard.py report`), about five videos of a type before a beat's grade moves.
 The other half of every video, what we add that is ours, is `channel/VALUE.md`.
 First coding (ten hits, 14 Dec): a number is spoken within seconds in most, but only half open on a big number; 8 of
-10 do not read out a roadmap; where the turn lands could not be coded reliably. Details: `research/structure/agreement.md`.
+10 do not read out a roadmap; where the turn lands, how many parts there are and how the video ends could not be coded reliably. Details: `research/structure/agreement.md`.
 Length: 11-17 minutes is the channel's range (Albert, 13 Dec 2026, `channel/CONTENT_GUIDE.md` section 1); the "12-16"
 in this page's headings is the earlier wording. A blueprint may give its own range.

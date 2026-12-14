@@ -42,7 +42,7 @@ The gap audit that led here: `research/2026-12-14_gap-audit.md` (an independent 
   structure rules are D. A rule stays in force; the grade says how hard to hold it when our results disagree.
 - **How the skeleton for each type is found and tested: `research/structure/README.md`.** Codebook, two coders, a table
   (`videos.csv`), `pipeline/research/structure_study.py` (validate, agree, merge, compare, ours). Done: the ten hit
-  videos of 12 Dec coded twice (14 of 17 fields reliable; `agreement.md`). **Waiting: the first full study, company
+  videos of 12 Dec coded twice (13 of 17 fields reliable; `agreement.md`). **Waiting: the first full study, company
   stories, 18 videos (`sample_A.csv`): the free transcript allowance returns on 17 Dec; vidIQ could do it now for 90
   of 100 credits (Albert's call).**
 - Every blueprint has a **version and an Evidence block**; every video records its **structure choices** and one

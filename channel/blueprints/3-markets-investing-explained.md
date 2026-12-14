@@ -4,7 +4,7 @@
 
 ## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
 - **Rests on 3 hit video(s)** watched on 12 Dec: Explained | The Stock Market | FULL EP (Netflix); This Is How To Become A Millionaire: I (Mark Tilbury); What Is Compound Interest? | Investope (Investopedia). One has a presenter on camera; one is a 2-minute definition. **Grade D:** examples, not a comparison.
-- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening question 1, big_number 1, other 1; order concept_by_concept 3; mechanism step_by_step 3; a fair other side yes 1, no 1; figures sourced most 1, some 1, none 1; ending answer_callback 1.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening question 1, big_number 1, other 1; order concept_by_concept 3; mechanism step_by_step 3; a fair other side yes 1, no 1; figures sourced most 1, some 1, none 1. How these videos end could not be coded reliably.
 - **Open questions to test on our own videos:** does a worked example with two made-up people hold better than a history lesson?
 - **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
 - **Next:** a structure study before the first video of this type.

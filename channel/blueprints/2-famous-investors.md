@@ -4,7 +4,7 @@
 
 ## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
 - **Rests on 2 hit video(s)** watched on 12 Dec: How Buffett Did It: Building Berkshire (Business Casual); How a Mathematician Became the Greates (Newsthink). No ordinary videos were compared. **Grade D:** examples, not a comparison.
-- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening other 1, big_number 1; order chronological 1, now_then_back 1; mechanism sketched 1; a fair other side no 2; figures sourced some 2; ending cta_only 2.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening other 1, big_number 1; order chronological 1, now_then_back 1; mechanism sketched 1; a fair other side no 2; figures sourced some 2. How these videos end could not be coded reliably.
 - **Open questions to test on our own videos:** is a founder story held better by the person's first bet or by today's number? Does a "rules anyone can use" ending read as advice (it must not)?
 - **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
 - **Next:** a structure study for this type before its second video (the pilot was the first).

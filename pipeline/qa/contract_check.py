@@ -202,15 +202,20 @@ def check_value(v, add, stage):
     except yaml.YAMLError: return
     claims = [c for c in (doc.get('claims') or []) if isinstance(c, dict)] if isinstance(doc, dict) else []
     if not claims: return
-    own = [c for c in claims if c.get('kind') == 'own' and c.get('calc')]
-    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own with a calc)' + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis")'))
-    pulled = 0
+    ids = {str(c.get('id')) for c in claims}
+    # a sum of our own is built from the ledger's own rows and is spoken or used somewhere: "1 + 1" is not analysis
+    own = [c for c in claims if c.get('kind') == 'own' and c.get('calc') and set(re.findall(r'[A-Za-z_]\w*', str(c['calc']))) & ids and (c.get('says') or c.get('used_in'))]
+    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own, worked out from other rows of the ledger)' + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis")'))
+    pulled = 0; kept = (v / 'research').resolve()
+    def inside(sv):                                    # the saved copy must be a real file inside this video's research/ folder
+        f = (v / str(sv)).resolve()
+        return f.is_file() and kept in f.parents
     for c in claims:
         cid, sv = c.get('id', '?'), c.get('saved')
         if sv:
-            if (v / str(sv)).exists(): pulled += str(sv).startswith(('research/data/', 'research/sources/'))
-            else: add('FAIL', f'SOURCES: {cid} names a saved file that is not there: {sv}')
-        if c.get('kind') in ('primary', 'secondary') and not (sv and (v / str(sv)).exists()) and not (c.get('url') and c.get('quote')):
+            if inside(sv): pulled += 1
+            else: add('FAIL', f'SOURCES: {cid} names a saved file that is not there (it must be a file under research/data/ or research/sources/ of this video): {sv}')
+        if c.get('kind') in ('primary', 'secondary') and not (sv and inside(sv)) and not (c.get('url') and c.get('quote')):
             add(lvl, f'SOURCES: {cid} cannot be checked again: give a saved copy, or the link (url) and the source\'s exact words (quote)')
     add('PASS' if pulled else lvl, f'VALUE: {pulled} row(s) rest on data or a page we pulled and kept (saved file in research/)' + ('' if pulled else ': the video needs at least one exhibit from our own pull (data/SOURCES.md)'))
 

@@ -4,7 +4,7 @@
 
 ## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
 - **Rests on 2 hit video(s)** watched on 12 Dec: Why Costco Went All in on Kirkland — a (The Wall Street Journal); BlackRock: The Conspiracies You Don’t (More Perfect Union). No ordinary videos were compared, and neither is a faceless explainer like ours. **Grade D:** examples, not a comparison.
-- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening big_number 2; order concept_by_concept 1; mechanism step_by_step 2; a fair other side no 2; figures sourced some 1, most 1; ending answer_callback 1.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening big_number 2; order concept_by_concept 1; mechanism step_by_step 2; a fair other side no 2; figures sourced some 1, most 1. How these videos end could not be coded reliably.
 - **Open questions to test on our own videos:** does opening on today and rewinding (now_then_back) hold better than telling it in order? Does the money-in, money-out picture before any history keep viewers past 2:00?
 - **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
 - **Next:** the first full study: 18 company-story videos from four faceless channels, 7 breakouts and 11 ordinary (`research/structure/sample_A.csv`), as soon as transcripts can be read (`research/structure/README.md`).
