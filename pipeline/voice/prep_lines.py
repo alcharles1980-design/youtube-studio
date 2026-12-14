@@ -6,6 +6,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / '.claude/sk
 from say import normalize
 from num2words import num2words
 CB = {"GEICO's": "Guy-co's", "GEICO": "Guy-co", "General Re": "General Ree", "US": "U.S."}   # Chatterbox says "GE-ico"; "Re" / "US" can be read as "re" / "us"
+# Fixes on the finished spoken text (after say.py and number words), 14 Dec 2026 (video 2, NVIDIA): product names that
+# came out as "NVone", "DirectthreeD", "RIVA a hundred and twenty-eight", "Ha hundred"; each confirmed by a test line.
+AFTER = {"DirectthreeD": "Direct three-D", "threeD": "three-D", "NVone": "N-V one",
+         "RIVA a hundred and twenty-eight": "Riva one twenty-eight", "GeForce two hundred and fifty-six": "GeForce two fifty-six",
+         "Ha hundred": "H one hundred", "DGX-one": "D-G-X one", "SGI's": "S-G-I's", "cuda-convnet": "cuda conv-net"}
 def say(t):
     t = normalize(t)
     for k, v in CB.items(): t = re.sub(r"\b" + re.escape(k) + r"(?!\w)", v, t)
@@ -19,6 +24,7 @@ def say(t):
             return re.sub(r'^one (hundred|thousand)', r'\1', w)
         return re.sub(r'^one (hundred|thousand)', r'a \1', w)
     t = re.sub(r'\d[\d,]*(?:\.\d+)?', spoken, t)
+    for k, v in AFTER.items(): t = t.replace(k, v)
     return t
 s = open(sys.argv[1]).read().split('\n## Changes')[0].split('\n## Sources')[0]
 rows = []; sec = None; p = -1
