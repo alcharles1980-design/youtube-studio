@@ -1,3 +1,17 @@
 # Data feed catalogue (machine-readable). scripts/check_feeds.py reads this file.
-# No feeds yet: add YouTube Analytics once a channel is live (data-feed-onboarding skill).
-feeds: []
+# YouTube Analytics is added once a channel is live (data-feed-onboarding skill). The sources for facts: data/SOURCES.md.
+feeds:
+  - id: sec_edgar
+    source: SEC EDGAR (data.sec.gov)
+    kind: http
+    what: SEC EDGAR company data (facts for videos, pipeline/facts/facts.py)
+    url: https://data.sec.gov/submissions/CIK0001045810.json
+    headers: {User-Agent: "Capital Unwrapped research contact@example.com"}
+    max_age_hours: 100000
+  - id: treasury_debt
+    source: US Treasury Fiscal Data
+    kind: http
+    what: US Treasury Debt to the Penny (facts for videos)
+    url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=1"
+    timestamp_path: data.0.record_date
+    max_age_hours: 240

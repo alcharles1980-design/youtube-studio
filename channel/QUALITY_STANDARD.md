@@ -16,6 +16,11 @@ the engine, gate 11b and the after-publishing rules are on trial until Albert co
 **A specialist agent for each stage, the claims ledger and the contract checks between stages:** `channel/TEAM.md`,
 `pipeline/qa/contract_check.py`, `evals/README.md` (13 Dec 2026, from the agents-and-tools research; on trial, section 5).
 They add checks before a gate; they replace none.
+**The skeleton and what is ours (Albert, 14 Dec 2026: "put this structure in place comprehensively so that it's followed
+every time"):** every video follows its type's blueprint and records its structure choices (`channel/STRUCTURE.md`,
+`research/structure/README.md`), and every video carries our own data, our own sum and three things the viewer can
+explain afterwards (`channel/VALUE.md`, sources in `data/SOURCES.md`). What each rule rests on: `channel/EVIDENCE.md`.
+Corrections, complaints, living people, logos: `channel/POLICY.md`, third read.
 
 The detail lives in these files; this page is the map and the order:
 - `channel/RULES.md`: rules R1-R13 (what good looks like).
@@ -48,6 +53,9 @@ The detail lives in these files; this page is the map and the order:
    list. The listen-back check shows no wrong number.
 10. **No advice (POLICY).** We explain; we never tell anyone what to buy or sell. Every video ends with the
    education-only line. The description says the voice is synthetic.
+12. **Ours, and useful (VALUE; Albert, 14 Dec 2026).** Every video carries data we pulled ourselves from a primary
+    source, at least one sum of our own shown step by step, and three things the viewer can explain afterwards, proved
+    by a fresh viewer test. No voice job starts without them.
 11. **Albert sees it before it's final.** A 45-second test of the opening before every full render, then the full
     watch-through. His notes become rules and flaws in this repo, the same day.
 
@@ -55,7 +63,8 @@ The detail lives in these files; this page is the map and the order:
 | # | Stage | Done when | How |
 |---|---|---|---|
 | 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4); `content/<slug>/research/research.md` done (topic, titles, thumbnails, structure, our version) | **`yt-video-research` skill** (`pipeline/research/prevideo.py`), `research/`, NexLev, web |
-| 1b | **Story outline** | `outline.md` filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending); a fresh agent can name the main question and each chapter's turn | `content/_template/outline.md` |
+| 1a | **Facts, our own data and the value plan** (14 Dec 2026) | `claims.yaml` rows for every planned number, date and quote; our own data pulled and kept with its manifest; `brief.md` has the type and blueprint, three "After watching" lines, our own data and our own analysis | `pipeline/facts/facts.py`, `data/SOURCES.md`, `channel/VALUE.md`; `contract_check.py --stage script` |
+| 1b | **Story outline** | structure choices recorded (`outline.md` table, `metadata.json`); `outline.md` filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending); a fresh agent can name the main question and each chapter's turn | `content/_template/outline.md` |
 | 2 | Script | written from the approved outline; R2 hook; R10 natural speech; channel's own view present; no advice | `script.md` |
 | 3 | Own script pass | `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG empty; every number, date, name and quote beside its Sources line (document, date, figure or exact words: N15); read aloud as one passage; every SCRIPT_FLAWS A/B/C entry checked | |
 | 4 | **Script cold review** | fresh agent with `pipeline/qa/cold_review_prompt.md`: scorecard **85+ and fact integrity PASS**; every REAL finding fixed; after any rewrite `pipeline/qa/fact_diff.py` shows only intended changes; at most three fix rounds, then Albert decides; then a fresh fact-only review of the FINAL draft, after the last rewrite (decided 13 Dec 2026; its prompt `pipeline/qa/fact_review_prompt.md` is on trial, section 5: fact_diff sees numbers, not claims made in words); reviews saved in `audits/` | a fresh agent: Claude's Agent tool (reviewer type), or any new chat given only the prompt file and the repo |

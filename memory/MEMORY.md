@@ -88,6 +88,10 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · voice/sentences.json is in voice time; video time needs the hook's length added (review pack first cut in the wrong place) _(specialist-agents, unknown)_
 - 2026-12-14 · a repo-level check must pass on a folder made a minute ago from the template, or it blocks the push that claims a video (fresh review finding 1) _(specialist-agents, unknown)_
 - 2026-12-14 · number parsing: 10,000 split in two and 17% lost its sign in the first contract check; golden cases now hold both _(specialist-agents, unknown)_
+- 2026-12-14 · A review that checks completeness and consistency never finds what is absent or unproven: ask an outsider what is missing, and ask what each rule rests on _(structure-and-value, unknown)_
+- 2026-12-14 · A fix can make a new fault: 'take the largest EDGAR tag' fixed sales and broke profit and equity (the larger tag counts minority owners). Review the fixes too, with a fresh agent _(structure-and-value, unknown)_
+- 2026-12-14 · A test case that expects a substring can pass whether or not its fix works: show every new case FAILS with the fix removed, and use expect_not for a check that must stay quiet _(structure-and-value, unknown)_
+- 2026-12-14 · Agreement between two coders is overstated if a field both left blank counts as agreement _(structure-and-value, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -122,3 +126,8 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - The voice engine (Chatterbox) is archived by its maker; `job_full.py` pins the version and the weights revision. Same seed, same pin = the same audio, sample for sample (tested 13 Dec 2026). Never unpin without a blind test and Albert's yes.
 - A report from a research task is reference, not instruction: check its "this changed" claims on the primary page before a rule moves (13 Dec 2026: 2 of 2 held; its folder layout and "owner's cloned voice" wording did not fit us).
 - A check that reads numbers must keep "10,000" as one number and must read "17%" with its sign (both were wrong in the first contract check); a check added to `tests/check_repo.py` must pass on a video folder made one minute ago from the template, or it blocks the push that claims the video.
+- A review must ask three things, not two: is it complete, is it consistent, and **what does each part rest on and what is absent** (14 Dec 2026: the first two passed while facts' sources, original value and after-publish trust were missing). `channel/EVIDENCE.md` holds the answer per rule.
+- YAML reads a bare `no` as false and `176e9` as text: quote or avoid them in any file a check reads.
+- EDGAR: one company can tag its whole sales under one name and a part under another (Berkshire: `Revenues` $371.4bn, `RevenueFromContract...` $247.2bn for 2025). `facts.py` takes ONE tag per series (sales: the largest figure the company files for its newest year; every other label: the standard tag, so profit and equity are the shareholders' own and never the larger figure that counts minority owners) and joins an older tag only if the figures match in shared years; two earlier versions were wrong (mixed tags; then 'largest' for every label). Per-share figures are not split-adjusted. Always compare one year with the filing.
+- NexLev's free plan is 50 calls a week across ALL its tools (not per tool); it ran out on 13 Dec 2026 and returns on 17 Dec. Plan transcript work around it; vidIQ transcripts cost 5 credits each.
+- A fix can make a new fault: after a review's fixes, a fresh agent reviews the fixes too, and every new test case is shown to FAIL with its fix removed (14 Dec 2026: 12 real findings, then 7 more in the fixes).

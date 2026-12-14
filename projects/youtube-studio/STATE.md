@@ -28,6 +28,32 @@
 - Checks: before render `pipeline/qa/seam_stills.py` (gate 7b); after render `final_check.py` (runs inside the render) and
   `qa_report.py`. `gemini_review.py` is optional and on trial (it failed its v5 test). New versions: `render_video.py --chunks`.
 
+## The skeleton, what is ours, and the evidence behind every rule (Albert, 14 Dec 2026: "put this structure in place comprehensively so that it's followed every time")
+The gap audit that led here: `research/2026-12-14_gap-audit.md` (an independent agent's 18 findings and what was done).
+- **What every video must add: `channel/VALUE.md`.** A promise kept (three "After watching" lines in `brief.md`), our
+  own data (pulled from a primary source and kept with a manifest), our own analysis (a `kind: own` sum), the mechanism,
+  what to watch next. `contract_check.py` (VALUE, SOURCES lines) warns while the script is written and **stops a voice
+  job or render** without them. Usefulness is tested by a fresh agent: `pipeline/qa/value_review_prompt.md`.
+- **Where facts come from: `data/SOURCES.md`** (and `data/sources.yaml`): every kind of fact, its primary source, how
+  the pull is kept, and whether it may be shown. **`python3 pipeline/facts/facts.py company <TICKER> --out content/<folder>`**
+  pulls a company's yearly figures from its SEC filings (run on NVIDIA, Apple, Alphabet, Microsoft, Walmart, Coca-Cola, Berkshire; one tag per series,
+  profit and equity always the shareholders' own; two fresh reviews caught two wrong versions before the merge); `series treasury:debt`, `series fred:<id>`; the BLS call
+  works without a key for the last 10 years (a free key in `BLS_API_KEY` lifts the daily limit). A price a company's own filing states may be shown; a market-data service's
+  prices have **no cleared source for showing** (Albert's decision).
+- **What each rule rests on: `channel/EVIDENCE.md`.** 24 rules graded A-E (the letters borrowed, their meanings set on
+  that page). Nothing is A (nothing is published); most structure rules are D. A rule stays in force; the grade says how hard to hold it when our results disagree.
+- **How the skeleton for each type is found and tested: `research/structure/README.md`.** Codebook, two coders, a table
+  (`videos.csv`), `pipeline/research/structure_study.py` (validate, agree, merge, add, compare, ours). Done: the ten hit
+  videos of 12 Dec coded twice (13 of 17 fields reliable; `agreement.md`, `reliability.json`; `compare` skips the other four). **Waiting: the first full study, company
+  stories, 18 videos (`sample_A.csv`): the free transcript allowance returns on 17 Dec; vidIQ could do it now for 90
+  of 100 credits (Albert's call).**
+- Every blueprint has a **version and an Evidence block**; every video records its **structure choices** and one
+  planned change (`outline.md`, `metadata.json`); results are read by them (`structure_study.py ours`, `scoreboard.py report`).
+- **Trust after publishing: `channel/POLICY.md`, third read:** corrections (log: `business/corrections.csv`), the
+  upload-day check (`contract_check.py --stage upload`; `stale_after` in the ledger), complaints and legal letters,
+  living people and accusing words, no company logos by default.
+- **Blocked:** economy-news videos (no 48-hour lane). **Decisions waiting on Albert:** the list at the end of the gap audit.
+
 ## The team, the claims ledger and the training loop (13 Dec 2026; all ON TRIAL until Albert confirms each part)
 From the agents-and-tools research (`research/2026-12-13_agents-and-tools.md`). Nothing here replaces a gate or a rule.
 - **A specialist for every stage: `channel/TEAM.md`** (15 agent files in `.claude/agents/`): showrunner, scout,
@@ -40,7 +66,7 @@ From the agents-and-tools research (`research/2026-12-13_agents-and-tools.md`). 
   (numbers and quotes against the ledger, each row's value against its words, our own sums worked out again, amounts
   in words listed to be read, new names for the voice, lines against the script, pictures against paragraphs, numbers on screen, timings). Boxes for each are in the template's status.md.
 - **Handoff note** per stage: `content/<folder>/handoff/` (template: `content/_template/handoff/_note.md`).
-- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (62 cases, also run by the repo
+- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (88 cases, also run by the repo
   check), `lessons --write` (`evals/LESSONS_INDEX.md`: of 58 lessons, 2 proven by a test, 29 name a tool, 27 words only), `log` (one
   row per finished section in `evals/gate_log.csv`, from video 2), `scorecard`. Levels: `evals/levels.yaml` (all L0, draft:
   none has made a video yet). A specialist's file changes only through the coach and the tests; skills keep the

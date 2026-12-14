@@ -16,7 +16,7 @@
 | captions.insert | captions | — | quota-based | |
 
 ## Gotchas (each one cost us time)
-- Projects that have not passed YouTube's API compliance audit can only upload **private** videos. Apply for the audit as soon as the channel exists.
+- Projects that have not passed YouTube's API compliance audit can only upload **private** videos. Apply for the audit as soon as the channel exists. **(No longer true since 2 Nov 2026: an unaudited project's upload is public unless the call sets `privacyStatus: private`. `channel/POLICY.md`, second read, point A. Uploading stays Albert's.)**
 - Default quota 10,000 units a day; about 100 uploads a day (Dec 2026 docs). Check the console before batch work.
 
 ## Health check

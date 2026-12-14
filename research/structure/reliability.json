@@ -1,0 +1,78 @@
+{
+ "videos": 10,
+ "date": "2026-12-14",
+ "sources": [
+  "research/structure/coders/2026-12-14_hits_A.json",
+  "research/structure/coders/2026-12-14_hits_B.json"
+ ],
+ "fields": {
+  "hook_type": [
+   10,
+   10
+  ],
+  "hook_first_number_s": [
+   9,
+   10
+  ],
+  "question_stated_s": [
+   6,
+   10
+  ],
+  "roadmap": [
+   10,
+   10
+  ],
+  "first_context_s": [
+   10,
+   10
+  ],
+  "chapters": [
+   6,
+   10
+  ],
+  "order": [
+   9,
+   10
+  ],
+  "mechanism_explained": [
+   9,
+   10
+  ],
+  "analogy": [
+   10,
+   10
+  ],
+  "twist_pct": [
+   5,
+   9
+  ],
+  "other_side": [
+   9,
+   10
+  ],
+  "numbers_sourced": [
+   10,
+   10
+  ],
+  "ending_type": [
+   7,
+   9
+  ],
+  "direct_advice": [
+   10,
+   10
+  ],
+  "sponsor_early": [
+   10,
+   10
+  ],
+  "presenter": [
+   8,
+   10
+  ],
+  "visual_style": [
+   10,
+   10
+  ]
+ }
+}

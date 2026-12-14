@@ -16,10 +16,15 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win
 - [ ] **Albert said yes** to the topic, title A and the angle (date)
 - [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget
+- [ ] Type and blueprint named in brief.md; the blueprint's Evidence block and the rows for this type in `channel/EVIDENCE.md` read (what is proven, what is a guess)
+- [ ] The rival videos studied in step 4 coded into `research/structure/videos.csv` with the codebook (`python3 pipeline/research/structure_study.py add <file>`)
+- [ ] brief.md (channel/VALUE.md): three "After watching" lines, our own data, our own analysis, two gaps of the top videos
+- [ ] Our own data pulled and kept (`python3 pipeline/facts/facts.py ... --out content/<folder>`; `facts.py check content/<folder>` passes); `data/SOURCES.md` says it may be shown
 - [ ] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3)
 
 ## 2. Story outline (gate 1b)
 - [ ] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending)
+- [ ] Structure choices recorded in outline.md and in `metadata.json` (`structure`): the codebook's words, the blueprint version, one planned change
 - [ ] A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written
 
 ## 3. Script (gates 2-3)
@@ -34,6 +39,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 ## 4. Script cold review (gate 4)
 - [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
 - [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/<folder>/script.md content/<folder>/script.md` shows only intended changes (N11), AND every changed sentence read for new claims made in words (fact_diff sees only numbers; PILOT_LESSONS 50)
+- [ ] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
 
 ## 5. Lines (gate 5)
@@ -96,6 +102,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] Copy for other storage if wanted: `python3 scripts/export_video.py video content/<folder> OUT` (process step 18)
 
 ## 12. Publish and learn (process phases 6-7)
+- [ ] Upload day: `python3 pipeline/qa/contract_check.py content/<folder> --stage upload`: 0 FAIL (no figure is past its re-check date; if one changed, Albert decides: a line in the description, or a new version)
 - [ ] **Albert uploaded it** (YouTube Studio: file, title A, description, tags, thumbnail A, Education, not made for kids, altered/synthetic label as UPLOAD.md says, playlist, end screen) - video id:
 - [ ] After-upload checks (UPLOAD.md extras): audience still "not made for kids"; captions track live; playlist; end screen (Subscribe + one video); video id in metadata.json
 - [ ] **Albert started** the A/B test the day it went public ("Title and thumbnail", the two pairs in UPLOAD.md)
@@ -103,6 +110,8 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] A/B result logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
 - [ ] 7-day review: numbers logged (`scoreboard.py add <folder> 7d ...`); /yt-retention on the export, saved in audits/
 - [ ] 28-day review: numbers logged (`scoreboard.py add <folder> 28d ...`); `scoreboard.py report` flags acted on (GROWTH.md rules 1-5)
+- [ ] Any error found after upload: logged in `business/corrections.csv` and handled by `channel/POLICY.md`, "Corrections" (Claude drafts the note; **Albert posts it**)
+- [ ] Structure results read: `python3 pipeline/research/structure_study.py ours`; the planned change's result noted in the blueprint's Evidence block
 - [ ] Lessons written back: PILOT_LESSONS.md, SCRIPT_FLAWS.md, known_wrong.tsv, DECISIONS.md; retro and learn.py run
 
 ## Answers to MEDIUM and WARN items (final check, QA report, seam check, safety check)

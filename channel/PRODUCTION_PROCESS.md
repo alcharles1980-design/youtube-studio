@@ -25,6 +25,8 @@ steps were added (17b, 18c, 18d, 19b, 22b), step 1 names the command that makes 
 already meant (Albert posts and pins; Claude drafts); no other step was changed.
 Added 13 Dec 2026 (agents-and-tools research, on trial): steps 2b (the claims ledger) and 15b (the review pack), and the
 paragraph above that points to `channel/TEAM.md`; no other step was changed.
+Added 14 Dec 2026 (Albert: the skeleton, what is ours, followed every time): steps 2c, 4b, 7b, 18e and 22c; no other step was changed.
+The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.md`, `research/structure/README.md`.
 
 ## Phase 0. Ideas (ongoing, monthly)
 | # | Step | Who | Do | Output | Done when |
@@ -38,12 +40,14 @@ paragraph above that points to `channel/TEAM.md`; no other step was changed.
 | 1 | New folder | Claude | copy `content/_template/` to `content/<yyyy-mm-dd-slug>/` (`python3 scripts/engine.py start <topic #>` does the copy, fills the title and marks the topic's row); `bash scripts/session.sh start` on a branch | the video folder | status.md "Now" line set |
 | 2 | Research gate | Claude | `yt-video-research` skill (`pipeline/research/prevideo.py`): demand, winning titles, thumbnails, structure, our angle; facts from primary sources | `research/research.md`, `winners.csv`, `thumbnails.jpg`; Sources in `script.md` | every number has a primary, dated source |
 | 2b | Claims ledger (on trial, 13 Dec 2026) | source-researcher | `claims.yaml`: a row for every number, date and quote, with its dated source, primary wherever one exists; our own arithmetic as a `calc` (format: `content/_template/claims.yaml`) | `claims.yaml` | `python3 pipeline/qa/contract_check.py content/<folder> --stage script` shows no CLAIMS failure; kept current until the script is final |
+| 2c | Our own data and the value plan (14 Dec 2026) | source-researcher, scout | `python3 pipeline/facts/facts.py ... --out content/<folder>` (what may be shown: `data/SOURCES.md`); `brief.md`: type and blueprint, three "After watching" lines, our own data, our own analysis (`channel/VALUE.md`) | `research/data/` with manifests; `brief.md` | `facts.py check` passes; `contract_check.py --stage script` shows no VALUE or SOURCES warning left by the end of the script stage |
 | 3 | Packaging plan | Claude, **Albert approves** | PACKAGING.md sections 1-2: rival titles logged, 10 title candidates linted, titles A and B, thumbnail words with the name on both | `packaging.md`, `brief.md` | **Albert approves the topic, title A and the angle** |
 | 4 | Story outline | Claude | `outline.md`: question by 0:30, chapters that turn, each chapter's bridge line and its last-line picture, the other side, planted ending; fresh-agent read | `outline.md` | a fresh agent can name the question and each chapter's turn |
 
 ## Phase 2. Script (gates 2-4)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
+| 4b | Structure choices (14 Dec 2026) | story-editor | the outline's table in the codebook's words, copied to `metadata.json` (`structure`): blueprint version, hook, order, ending, title formula, one planned change | `outline.md`, `metadata.json` | every field filled; the rivals studied are in `research/structure/videos.csv` |
 | 5 | Write | Claude | from the outline, R10 natural speech, the blueprint for the pillar (`channel/blueprints/`) | `script.md` | written to length (about 150 words a minute) |
 | 6 | Own pass | Claude | `python3 pipeline/qa/ai_tells.py script.md` (all lists empty, KNOWN-WRONG included); read aloud; SCRIPT_FLAWS A-C | fixes | the checker is clean |
 | 7 | Cold review | a fresh agent | `pipeline/qa/cold_review_prompt.md`; after every rewrite `fact_diff.py` | `audits/*scorecard*` | 85+ with facts PASS (at most 3 rounds, then Albert) |
@@ -51,6 +55,7 @@ paragraph above that points to `channel/TEAM.md`; no other step was changed.
 ## Phase 3. Pictures (gates 5-7b)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
+| 7b | Viewer test (14 Dec 2026) | a fresh agent | `pipeline/qa/value_review_prompt.md`: the three "After watching" lines answered from the script alone; what is ours named | `audits/<date>_viewer_test.md` | Viewer test: PASS |
 | 8 | Lines | Claude | `prep_lines.py script.md voice/lines.json`; `say.py --check`; one test line for each new name | `voice/lines.json` | every number, year and name reads right |
 | 9 | Backgrounds and spec | Claude | `pipeline/cf_image.py`; `visuals/spec.py` and `hook_page.py` (copied from the pilot and rewritten) | `visuals/` | R1 pace; a late step on each chapter's last line; first cards after each cut |
 | 10 | Picture review | Claude, then a fresh agent | `stills_prep.py` (on a zz- copy) and `render_video.py --stills`; `visual_review_prompt.md` | `audits/` | every REAL finding fixed and re-shot |
@@ -78,6 +83,7 @@ paragraph above that points to `channel/TEAM.md`; no other step was changed.
 | 18 | Store and export | Claude | upload files to Hugging Face and update `media.json`; `python3 scripts/export_video.py index`; `export_video.py video <folder> OUT` for other storage; merge the branch | content/INDEX.md, the Master Library copy | INDEX shows nothing missing |
 | 18c | Clear old media (after every new version, and once the cut is final) | Claude plans, **Albert says yes** | `python3 scripts/media_prune.py plan content/<folder>`: keeps `final/`, `voice/` and the newest phone preview; lists older previews and test renders. Send him the list; only on his yes, `apply ... --yes`. Deleted files stay in the store's history until it is squashed; squashing is permanent and is a second, separate yes from him | Hugging Face holds only what is needed; `media.json` matches | the plan shows nothing left to delete |
 | 18d | Tidy GitHub (once the cut is final) | Claude lists, **Albert says yes** | list what is superseded in the video's `drafts/` folder (old script drafts, old beat lists, anything marked superseded) and send him the list; on his yes remove them in one commit. Keep `audits/`: they are the evidence behind the checklist. Branches: GitHub deletes a branch when it is merged (repo setting "Automatically delete head branches", Albert switches it on once) | the folder holds the final version and its evidence | the list is empty |
+| 18e | Upload-day check (14 Dec 2026) | Claude | `python3 pipeline/qa/contract_check.py content/<folder> --stage upload` | the result in `status.md` | 0 FAIL: no figure past its re-check date; a changed figure goes to Albert |
 | 19 | Upload | **Albert** (until the API audit) | YouTube Studio: upload `upload-1080p.mp4`; title A; description; tags; thumbnail A; Education category; not made for kids; altered/synthetic label as UPLOAD.md says; add to the playlist; end screen; schedule or publish; then A/B Testing, "Title and thumbnail", with the two pairs from `metadata.json` | the video id in status.md | **Albert publishes** |
 | 19b | After-upload checks | Claude with Albert | the video's UPLOAD.md extras, "After publishing": audience still "not made for kids", captions track live, playlist, end screen, pinned comment, A/B test started | the video id in `status.md` | every line confirmed by Albert |
 
@@ -88,6 +94,7 @@ paragraph above that points to `channel/TEAM.md`; no other step was changed.
 | 21 | A/B result | Claude | when YouTube ends the test (up to 2 weeks): log the winner and watch-time shares | `packaging.md`; tally in CONTENT_GUIDE.md section 4 | logged; after about 5 videos Albert picks the thumbnail style |
 | 22 | 7- and 28-day review | Claude | `/yt-retention` on the retention export; what held and what lost viewers | `audits/<date>_retention.md` | lessons written |
 | 22b | Scoreboard | Claude, from Albert's numbers or a Studio screenshot | `python3 scripts/scoreboard.py add <folder> 48h ...` (then 7d, 28d), then `report`; act on its flags by the rules in `channel/GROWTH.md` section 5 | `business/scoreboard.csv`; the month's row in `business/TRACKER.md` | logged at each checkpoint |
+| 22c | Structure results and corrections (14 Dec 2026) | analyst | `python3 pipeline/research/structure_study.py ours`; any error found: `business/corrections.csv` and a drafted note (`channel/POLICY.md`, third read, A; **Albert posts**) | the blueprint's Evidence block; the corrections log | the planned change's result is written down |
 | 23 | Lessons into the system | Claude | new mistakes go to PILOT_LESSONS.md, SCRIPT_FLAWS.md and `known_wrong.tsv`, with a check where possible; decisions to `memory/DECISIONS.md`; retro (`scripts/retro.py`, `learn.py`) | updated docs | merged the same day |
 
 Shorts are on hold (Albert) and blocked until a 9:16 tool exists (ROADMAP "Before video 2").

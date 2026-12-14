@@ -124,7 +124,7 @@ share**, not click rate. After about five videos, keep the style that wins most 
 other. Same rule for both: the person's name is on both thumbnails (Albert, 13 Dec 2026); apart from the name, the words must not repeat the title they are tested with (lint with `yt-package`; `pipeline/qa/package_check.py`).
 
 ## 5. Video shape
-- 11-17 minutes (almost every winner), within CHANNEL.md's 12-16 min.
+- 11-17 minutes (almost every winner). This is the channel's range (section 1); CHANNEL.md, STRUCTURE.md and the brief said 12-16 until 14 Dec 2026 and now point here. A blueprint may give its own range (founders: up to 18; explainers: from 9). The pilot runs 16:44.
 - The opening must make the story's stakes clear at once (BENCHMARK.md, FIRST_CUT.md, STRUCTURE.md).
 - Breakouts come one at a time: these channels' median video gets 2K-18K views; one hit carries the channel. Topic
   choice is the biggest lever, so pick topics with section 7, not by hunch.

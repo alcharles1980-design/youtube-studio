@@ -41,11 +41,23 @@ def grade_contract(case):
         if case.get('chapter'): body += '\n\n## Chapter 1\n' + '\n'.join(f'[note] {l}' for l in case['chapter'])     # a second section, for scope cases
         (v / 'script.md').write_text('# case\n\n' + body + '\n\n## Sources\n- none\n')
         if 'claims' in case: (v / 'claims.yaml').write_text(yaml.safe_dump(dict(scope=case.get('scope', 'all'), claims=case['claims'])))
+        if case.get('brief'): (v / 'brief.md').write_text('# Brief\n\n**After watching, the viewer can explain:**\n' + '\n'.join(f'{i}. {l}' for i, l in enumerate(case['brief'], 1)) + '\n')
+        import hashlib
+        if case.get('type'): (v / 'metadata.json').write_text(json.dumps(dict(structure=dict(type=case['type']))))      # A B C M E (research/structure/codebook.yaml)
+        names = case.get('files', [])
+        for name in names:
+            if not name.endswith('.manifest.json'): (v / name).parent.mkdir(parents=True, exist_ok=True); (v / name).write_text('date,value\n2025-12-31,1\n')
+        for name in names:                             # a manifest as pipeline/facts/facts.py writes it; "manifest: empty | wrong" breaks it on purpose
+            if not name.endswith('.manifest.json'): continue
+            data = v / name.replace('.manifest.json', '.csv'); (v / name).parent.mkdir(parents=True, exist_ok=True)
+            sha = hashlib.sha256(data.read_bytes()).hexdigest() if data.exists() else ''
+            man = dict(file=data.name, source='invented for the test', url='https://example.com', retrieved_utc='2026-12-13T00:00:00Z', rows=1, sha256='0' * 64 if case.get('manifest') == 'wrong' else sha)
+            (v / name).write_text('' if case.get('manifest') == 'empty' else json.dumps(man))
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(v), '--stage', case.get('stage', 'script'), '--json'], capture_output=True, text=True)
         try: out = json.loads(r.stdout)
         except ValueError: return 'CRASH: ' + r.stderr[-200:]
         fails = [m for l, m in out['lines'] if l == 'FAIL']
-        if fails: return 'FAIL: ' + ' / '.join(fails)[:600]
+        if fails: return 'FAIL: ' + ' / '.join(fails)[:2000]
         warns = [m for l, m in out['lines'] if l == 'WARN']
         return 'WARN: ' + ' / '.join(warns)[:600] if warns and str(case['expect']).startswith('WARN') else 'PASS'
 
@@ -63,6 +75,7 @@ def run(quiet=False):
         for c in doc.get('cases', []):
             got = grader(c); want = str(c['expect']); n += 1
             ok = got == want or (want[:5] in ('FAIL:', 'WARN:') and got.startswith(want[:4]) and want[5:].strip().lower() in got.lower())
+            if c.get('expect_not') and str(c['expect_not']).lower() in got.lower(): ok = False      # words that must NOT be in the result (a check that must stay quiet)
             if not ok: miss += 1; print(f"  MISS {f.stem}/{c.get('id', n)}: expected {want}, got {got[:160]}")
         total += n; bad += miss
         if not quiet: print(f'{f.stem}: {n - miss} of {n} cases pass (agent: {doc.get("agent", "-")})')

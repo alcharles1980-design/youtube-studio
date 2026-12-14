@@ -22,3 +22,6 @@ content/*/voice/*
 content/*/render/
 content/*/clips/
 content/zz-*/
+
+# a facts pull made with no --out (pipeline/facts/facts.py): scratch, never committed
+facts_out/

@@ -1,6 +1,7 @@
 # Video blueprints, one per category (12 Dec 2026)
 
 Every video follows the common spine in `channel/STRUCTURE.md` and the blueprint for its category below.
+**Since 14 Dec 2026 every blueprint has a version number and an Evidence block** (what it rests on, its grade, the open questions): how the skeletons are found and tested is `research/structure/README.md`; what each video adds of its own is `channel/VALUE.md`. A video records the blueprint version it used in `metadata.json`. Raise the version when the beats change.
 Also in the Claude Doc "Video blueprints": https://claude.ai/artifact/BANREX79E34ZSUUeqami4U
 
 | # | Category | Share of long videos | Length | File |

@@ -1,4 +1,13 @@
-# Blueprint 2: Famous investor stories (about 20% of videos)
+# Blueprint 2: Founders and investors (pillar B, a main pillar since 13 Dec 2026; first written as "Famous investor stories, about 20% of videos")
+
+**Version:** 1 (14 Dec 2026: the first numbered version; the beats below are as written on 12-13 Dec).
+
+## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
+- **Rests on 2 hit video(s)** watched on 12 Dec: How Buffett Did It: Building Berkshire (Business Casual); How a Mathematician Became the Greates (Newsthink). No ordinary videos were compared. **Grade D:** examples, not a comparison.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening other 1, big_number 1; order chronological 1, now_then_back 1; mechanism sketched 1; a fair other side no 2; figures sourced some 2. How these videos end could not be coded reliably.
+- **Open questions to test on our own videos:** is a founder story held better by the person's first bet or by today's number? Does a "rules anyone can use" ending read as advice (it must not)?
+- **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
+- **Next:** a structure study for this type before its second video (the pilot was the first).
 
 **Goal:** how a famous investor (or a famous scammer) made or lost a fortune, turned into rules anyone can understand.
 **Length:** 12-18 min. **Proven by:** Crayon Capital "The Wolf of Wall Street Scam Explained Like You're 5" (4.3M views),
@@ -7,7 +16,7 @@
 ## Picking the topic
 - Living legends: Buffett, Munger's ideas, Jim Simons, Ray Dalio, Druckenmiller, Michael Burry, Peter Lynch, Soros.
 - Historic giants: Rockefeller, J.P. Morgan, Jesse Livermore, Carnegie.
-- Famous scams and collapses (cautionary): Jordan Belfort, Madoff, Enron, FTX, Long-Term Capital Management.
+- Famous scams and collapses (cautionary): Jordan Belfort, Madoff, Enron, FTX, Long-Term Capital Management. **(Since 13 Dec 2026 these are pillar C and follow `6-money-disasters.md`; FTX and the Wolf of Wall Street are on the avoid-for-now list in `channel/CONTENT_GUIDE.md` section 6.)**
 - A fresh hook: a new filing (what they just sold), a big anniversary, a film or book in the news.
 
 ## Title formulas
@@ -44,6 +53,7 @@ A drawn caricature of the investor with a strong emotion, plus one number or the
 ## Data and sources
 13F filings (quarterly, published up to 45 days after the quarter: always say so), shareholder letters,
 court records for scams, named biographies and interviews. Historical prices from the lab.
+**Since 14 Dec 2026:** the lab's prices are for checking only and are not shown on screen (`data/SOURCES.md`); figures for the companies they built come from `pipeline/facts/facts.py company`.
 
 ## Pitfalls
 - Quotes must be real and sourced; never invent or polish a quote.

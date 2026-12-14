@@ -9,6 +9,15 @@ Backstory Scribbles "How Floyd Mayweather Lost $1 Billion, Explained Like You're
 channel), "The Uncle Nearest Scandal Explained Like You're 5" (568K in 4 days); ColdFusion "Enron - The Biggest Fraud
 in History" (8.8M).
 
+**Version:** 1 (14 Dec 2026: the first numbered version; the beats below are as written on 12-13 Dec).
+
+## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
+- **Rests on 2 hit video(s)** watched on 12 Dec: WTF Did Lehman Brothers Actually Do? (How Business Worked); Enron - The Biggest Fraud in History (ColdFusion). No ordinary videos were compared. **Grade D:** examples, not a comparison.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening contradiction 2; order now_then_back 2; mechanism step_by_step 2; a fair other side no 2; figures sourced some 2. How these videos end could not be coded reliably.
+- **Open questions to test on our own videos:** both hits open on a contradiction, not a big number: test a contradiction hook on our first disaster video. Does naming who lost what, early, hold viewers?
+- **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
+- **Next:** a structure study before the first video of this type (Madoff is 4th in the launch order).
+
 ## Picking the topic
 - A famous name or event people already half-know (Madoff, Enron, Lehman, WeWork, GameStop, FTX, a celebrity who
   lost a fortune). Obscure collapses flop, even in the winning format.
@@ -41,7 +50,7 @@ Lint every title with `.claude/skills/yt-package/title.py`; never copy a competi
 |---|---|---|
 | 0:00 | Hook: the shock number or the before-and-after | Peak value bar dropping to zero, red line |
 | 0:20 | Promise: "how the trick worked, why nobody stopped it, and the one sign you can spot today"; sources named | Three-item roadmap |
-| 0:45 | The world before: who they were, why people trusted them | Drawn person, logo, a dated timeline |
+| 0:45 | The world before: who they were, why people trusted them | Drawn person, logo (the company's name in our lettering, not its logo, until Albert decides: POLICY third read, E), a dated timeline |
 | 2:30 | Chapter 1, the rise: the money pouring in, with dates and numbers | Chart going up, money arrows |
 | 5:00 | Chapter 2, the trick or the mistake, drawn simply (the mechanism) | Loop or flow diagram acted out by the Analyst |
 | 7:30 | Twist: the warning that was ignored, or who knew | Document card with the key line highlighted |

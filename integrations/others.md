@@ -18,3 +18,16 @@
 
 ## Supabase (`supabase`)
 - The key store (`app_config`) shared with Albert's other projects: see `supabase.md`.
+
+## Cloudflare image maker (`cloudflare-images`, registered 14 Dec 2026)
+- `pipeline/cf_image.py` calls our own worker `cu-imagegen`, which runs Workers AI image models. Every background comes from here.
+- Model in use: FLUX.2 klein 4B. Licence: Apache 2.0, commercial use allowed (model card on Hugging Face, read 14 Dec 2026). The 9B model is non-commercial: never use `klein9` for a published picture.
+- Key: `~/.config/cu/imagegen.env` (`CU_IMG_KEY`), in the chat workspace only: move to Supabase `app_config`. Free allowance 10,000 neurons a day.
+- Single point of failure: no second picture maker is set up. Finished backgrounds are in git, so published videos are safe; new ones would stop.
+
+## vidIQ (`vidiq`, registered 14 Dec 2026)
+- Connector on claude.ai. Balance on 14 Dec 2026: 100 credits left of the plan's 150 a cycle; refilled 13 Jan 2027. Transcript, outliers, keyword research: 5 credits a call. `vidiq_balance` is free.
+- It also has tools that publish, reply and update: those are Albert's alone (`.claude/hooks/publish_guard.py`).
+
+## Chatterbox voice engine (`chatterbox`, registered 14 Dec 2026)
+- See `pipeline/voice/README.md`, "The pin". Archived by its maker; version and weights revision are fixed in `pipeline/voice/job_full.py`.

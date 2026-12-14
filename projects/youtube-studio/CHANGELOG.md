@@ -3,6 +3,17 @@
 ## 2026-12-11
 - Repo set up from agent-team-template v5.2: project charter, channel bible (draft), pipeline doc and pilot code, 11 yt-* skills, video template, production playbook, integration cards, research notes, business tracker.
 
+## 2026-12-14 (gap audit: the skeleton, what is ours, the evidence)
+- Value: `channel/VALUE.md`, `pipeline/qa/value_review_prompt.md`; `contract_check.py` gains VALUE, SOURCES and FRESH (`--stage upload`); template brief, outline, metadata, status and claims gain their fields.
+- Facts: `data/SOURCES.md`, `data/sources.yaml`, `pipeline/facts/facts.py` (EDGAR company figures, Treasury debt, BLS, FRED; manifests; selftest), `integrations/public-data.md`, two feeds, `scripts/check_feeds.py` date fix; the pilot's `research/data/` example pull.
+- Evidence: `channel/EVIDENCE.md` (24 rules graded); every blueprint has a version and an Evidence block.
+- Structure: `research/structure/` (method, codebook, `videos.csv` with ten videos coded twice, `agreement.md`, `sample_A.csv`), `pipeline/research/structure_study.py`; `scoreboard.py report` by structure choice.
+- Policy: `channel/POLICY.md` third read (corrections, upload-day check, complaints, living people, logos, data); `business/corrections.csv`.
+- Fixes from the audit: four stale API-upload lines, type alignment across STRUCTURE and blueprints, length range, audience definition, economy news blocked, registry entries for the picture maker, vidIQ and the voice engine.
+- Agents: each specialist file gains its 14 Dec duties; process steps 2c, 4b, 7b, 18e, 22c; quality gate 1a.
+- Fresh review before the merge (12 real findings, all fixed): the facts tool takes one tag per series (Berkshire 2025 sales now $371.4 billion, was $247.2 billion); agreement no longer counts blanks (13 of 17 fields); the value check needs a sum built from ledger rows, a manifest beside a pull, three real lines; `rechecked` clears a stale row; structure blocks checked in full; evidence rows 6 and 15 to D.
+- Second fresh review, of those fixes (7 real findings, all fixed): only sales use the "largest tag" rule (profit and equity are the shareholders' own: Berkshire 2025 profit $67.0 billion, not $67.3 billion); notes for conflicting figures and gaps; `--years` counts years; a sum must rest on sourced rows and never on itself; a made-up example counts only in an explainer; a kept source is `research/sources/` or a pull whose manifest matches; a future `rechecked` fails; `expect_not` in the test harness; coders' files kept and the agreement recomputed by the repo check. Third pass (1 real): the year window and balance-sheet rows no longer hang on the sales tag alone; a manifest vouches only for its own file; 88 golden cases.
+
 ## 2026-12-13 (agents-and-tools research: the team, the ledger, training; all on trial)
 - Team: 15 specialist agent files in `.claude/agents/`, `channel/TEAM.md`; `scripts/engine.py` prints `agent:` in `next` and shows it on the board.
 - Ledger and contracts: `content/_template/claims.yaml`, `pipeline/qa/contract_check.py` (CLAIMS, QUOTES, NAMES, LINES, PICTURES, NUMBERS, TIMINGS), `pipeline/voice/known_names.txt`, the pilot's `claims.yaml` (hook, worked example); handoff note template.

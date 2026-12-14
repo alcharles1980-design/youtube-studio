@@ -44,6 +44,23 @@ gate 11b safety (`pipeline/qa/safety_check.py`, compliance review), upload extra
    against real viewers at 3 videos (rewrite `channel/voice.md` then, as Phase 2 says).
 6. **Community tab, comments and a second language** (GROWTH.md section 7): levers not pulled; decide after 5 videos.
 
+## After the gap audit (14 Dec 2026): the skeleton, what is ours, the evidence
+Record: `research/2026-12-14_gap-audit.md`. Built that day: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.md`,
+`pipeline/facts/facts.py`, `research/structure/` and `pipeline/research/structure_study.py`, blueprint versions and
+Evidence blocks, structure choices per video, POLICY's third read, the upload-day check.
+1. **The first full structure study: company stories** (18 videos, `research/structure/sample_A.csv`; two coders;
+   `compare A --write`). Blocked on transcripts until 17 Dec (free allowance) unless Albert spends vidIQ credits.
+   Then one study per type before that type's first video: disasters (Madoff is 4th), founders, explainers.
+2. **Tighten the three unreliable codebook fields** (when the question is stated, how many parts, where the turn
+   lands): they need transcripts, not notes, and sharper questions.
+3. **Video 2 uses all of it for real:** the value plan, our own pull, structure choices, the viewer test, the
+   upload-day check. Afterwards: which checks earned their place.
+4. **Readers for 13F holdings and Form 4** (founders and investors) and a page-saver for sources, when a video first needs them.
+5. **Albert's decisions** (gap audit, "Still open"): title mix cap, a cleared source for share prices, research-lab
+   results in videos, logos, an economy-news fast lane, the audience, a real SEC contact address, a free BLS key.
+6. **A measured pace study** (rule R1 rests on a tool that failed our own test): frame differences on rival videos, hits against ordinary.
+7. **A second picture maker** as a fallback (one maker draws every background), and rotating the two pasted keys.
+
 ## After the agents-and-tools research (13 Dec 2026): the team, in the order it earns its keep
 Record: `research/2026-12-13_agents-and-tools.md`. Built that day, all on trial: the claims ledger and
 `pipeline/qa/contract_check.py`; 15 specialist agents and `channel/TEAM.md`; the handoff note; the training loop

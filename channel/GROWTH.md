@@ -50,6 +50,7 @@ sharp angle (594 views for one Enron video). YouTube's 2026 wording also names f
 interchangeable as content that cannot earn (POLICY.md, re-check section 2).
 - What already protects us: every video has its own angle and analysis, and **title B always uses a different formula**
   (PACKAGING.md section 1), so every A/B test tells us whether the formula wins for us.
+- Counted again on 14 Dec 2026 by an independent audit: 7 of the first 10 in the launch order use it, it is another channel's signature format, and our own safety check flags "Like You're 5" over cartoon pictures as a made-for-kids risk. The audit's advice is a hard cap of 4 in any 10. **Still Albert's decision.**
 - Suggested, not yet a rule: no more than about half of any ten uploads in a row with one title formula; rotate the
   formulas listed in CONTENT_GUIDE section 3. `python3 scripts/engine.py check` warns when the next ten topics pass that share. After five A/B
   tests, the tally in CONTENT_GUIDE section 4 settles it.
@@ -92,6 +93,12 @@ YouTube's end screen can only use the last 5-20 seconds, and it is how a viewer 
 5. **Never:** judge click-through before about 1,000 impressions or 48 hours (our threshold; YouTube's advice is not to
    judge it right after uploading, to wait for a substantial number of impressions, and that videos under a week old
    or under 100 views show a wider range); re-upload a video; chase a small change in one number.
+
+**Structure is tested the same way (14 Dec 2026):** each video records its structure choices and one planned change
+(`metadata.json`, `structure`). `python3 pipeline/research/structure_study.py ours` and `scoreboard.py report` (results
+by type, hook and title formula) read them against the numbers. One change per video; about five videos of a type
+before a blueprint's beat is re-graded in `channel/EVIDENCE.md`. A wrong fact found after upload: `channel/POLICY.md`,
+"Corrections".
 
 ## 6. Every month (the engine warns when it is due)
 1. `python3 scripts/scoreboard.py report`: by pillar, what earns the views. Propose changes to the launch order; Albert decides.

@@ -33,5 +33,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Folder audit | 1× (last 2026-12-13) | ? | from retro | candidate |
 | System review of a repo against a goal | 1× (last 2026-12-13) | ? | from retro | candidate |
 | after a research report | 1× (last 2026-12-14) | ? | from retro | candidate |
+| Before a merge | 1× (last 2026-12-14) | ? | from retro | candidate |
 
 ## Done

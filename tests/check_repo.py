@@ -6,7 +6,9 @@ strings are committed; AGENTS.md + .claude/CLAUDE.md stay under 200 lines and me
 read every video's status.md, content/BOARD.md is current and no approval is ticked without a date; the template's script, picture plan
 and hook page agree; the upload-extras tool and the render engine agree on the end hold; the publish guard is wired in
 and blocks what it should; every specialist agent file keeps to its limits and has a level; the golden tests pass and the
-lessons index is current; every claims ledger agrees with its script.
+lessons index is current; every claims ledger agrees with its script; the facts tool and the structure study pass their
+self-tests; every blueprint has a version and an evidence block; the template keeps its value and structure fields; no
+saved pull of data has been edited.
 Exit 1 on any failure."""
 import csv, filecmp, json, pathlib, py_compile, re, runpy, subprocess, sys
 
@@ -168,6 +170,61 @@ for led in sorted((ROOT / 'content').glob('2*/claims.yaml')):
 for need in ('claims.yaml', 'handoff/_note.md'):
     if not (T / need).exists(): fails.append(f'template: content/_template/{need} is missing')
 if yaml.safe_load((T / 'claims.yaml').read_text()).get('claims') != []: fails.append('template: claims.yaml must start with no rows (claims: [])')
+
+# The skeleton and what is ours (channel/VALUE.md, channel/EVIDENCE.md, data/SOURCES.md, research/structure/; Albert, 14 Dec 2026:
+# "put this structure in place comprehensively so that it's followed every time").
+for tool in ('pipeline/facts/facts.py', 'pipeline/research/structure_study.py'):
+    r = subprocess.run([sys.executable, str(ROOT / tool), 'selftest'], capture_output=True, text=True)
+    if r.returncode: fails.append(f'{tool} selftest fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-400:])
+r = subprocess.run([sys.executable, str(ROOT / 'pipeline/research/structure_study.py'), 'validate'], capture_output=True, text=True)
+if r.returncode: fails.append('research/structure/videos.csv has rows the codebook refuses:\n  ' + r.stdout.strip().replace('\n', '\n  ')[-400:])
+for bp in sorted((ROOT / 'channel/blueprints').glob('[0-9]-*.md')):
+    t = bp.read_text()
+    if bp.name.startswith('5-'): continue                       # Shorts: cut from a long video, no skeleton of its own
+    if '**Version:**' not in t or '## Evidence' not in t or 'Grade ' not in t: fails.append(f'blueprint {bp.name} needs a "**Version:**" line and an "## Evidence" block with its grade (channel/EVIDENCE.md)')
+src = yaml.safe_load((ROOT / 'data/sources.yaml').read_text())
+for sdef in src.get('sources', []):
+    if sdef.get('status') not in ('built', 'manual', 'needs_key', 'open') or sdef.get('show') not in ('yes', 'credit', 'each', 'never') or not sdef.get('id') or not sdef.get('kind'):
+        fails.append(f"data/sources.yaml: {sdef.get('id')} needs id, kind, status (built/manual/needs_key/open) and show (yes/credit/each/never)")
+    if sdef.get('status') == 'built' and sdef.get('command') and not (ROOT / sdef['command'].split()[1]).exists(): fails.append(f"data/sources.yaml: {sdef['id']} names a command that does not exist")
+tb = (T / 'brief.md').read_text()
+if not re.search(r'After watching[^\n]*\n1\. .*\n2\. .*\n3\. ', tb) or 'Our own data' not in tb or 'Our own analysis' not in tb or 'Type and blueprint' not in tb:
+    fails.append('template brief.md lost its value lines (type and blueprint, three "After watching" lines, our own data, our own analysis): channel/VALUE.md')
+if 'Type and structure choices' not in (T / 'outline.md').read_text(): fails.append('template outline.md lost its "Type and structure choices" table (research/structure/README.md)')
+tm = json.load(open(T / 'metadata.json')).get('structure') or {}
+book = yaml.safe_load((ROOT / 'research/structure/codebook.yaml').read_text())
+for k in ('type', 'blueprint', 'blueprint_version', 'hook_type', 'order', 'ending_type', 'title_formula', 'planned_change'):
+    if k not in tm: fails.append(f'template metadata.json: structure.{k} is missing')
+for k in ('hook_type', 'order', 'ending_type'):
+    if k not in book['fields']: fails.append(f'the codebook lost the field {k} that metadata.json records')
+for v in sorted((ROOT / 'content').glob('2*/')):
+    if (v / 'research/data').is_dir():                           # a pull is never edited: its checksum must still match its manifest
+        r = subprocess.run([sys.executable, str(ROOT / 'pipeline/facts/facts.py'), 'check', str(v)], capture_output=True, text=True)
+        if r.returncode: fails.append(f'{v.name}: a saved pull does not match its manifest:\n  ' + r.stdout.strip().replace('\n', '\n  ')[-300:])
+    mj = v / 'metadata.json'; st = (v / 'status.md').read_text() if (v / 'status.md').exists() else ''
+    box = re.search(r'^- \[(.)\] Structure choices recorded', st, re.M)
+    try: sb = json.load(open(mj)).get('structure') or {}
+    except (ValueError, OSError): sb = {}
+    if not isinstance(sb, dict): fails.append(f'{v.name}: metadata.json structure must be a block of fields (see content/_template/metadata.json)'); sb = {}
+    started = any(x not in (None, '') for x in sb.values())
+    # a block that has been filled in, or whose box is ticked, must hold the codebook's words and only the choices we allow
+    # ourselves, every field of it (pipeline/research/structure_study.py ours_problems; fresh review, 14 Dec 2026)
+    if started or (box and box.group(1) == 'x'):
+        import importlib.util
+        sp_ = importlib.util.spec_from_file_location('structure_study', ROOT / 'pipeline/research/structure_study.py')
+        ss_ = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(ss_)
+        fails += [f'{v.name}: metadata.json {p}' for p in ss_.ours_problems(sb)]
+rj = ROOT / 'research/structure/reliability.json'
+if rj.exists():                                                  # the agreement on record can be worked out again from the coders' own files
+    import importlib.util
+    sp2 = importlib.util.spec_from_file_location('structure_study', ROOT / 'pipeline/research/structure_study.py'); ss2 = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(ss2)
+    rel = json.load(open(rj)); srcs = [ROOT / s for s in rel.get('sources', [])]
+    if len(srcs) != 2 or not all(s.exists() for s in srcs): fails.append('research/structure/reliability.json must name the two coders\' files it came from (research/structure/coders/), and both must be in the repo')
+    else:
+        agr, both = ss2.agreement(ss2.load(srcs[0]), ss2.load(srcs[1]))
+        if {k: list(x) for k, x in agr.items()} != rel.get('fields') or len(both) != rel.get('videos'): fails.append('research/structure/reliability.json does not match its two coders\' files: run structure_study.py agree A B --write')
+ev = (ROOT / 'channel/EVIDENCE.md').read_text()
+if len(re.findall(r'^\| \d+ \|', ev, re.M)) < 20: fails.append('channel/EVIDENCE.md lost its rows: every rule the channel depends on has one, with a grade')
 
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
 sys.exit(1 if fails else 0)

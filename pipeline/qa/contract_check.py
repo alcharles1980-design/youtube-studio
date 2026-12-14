@@ -2,7 +2,7 @@
 by code BEFORE voice or render is paid for. Most of what the owner found by eye in the pilot was a broken handoff: a
 number with no source, a picture that did not match its line, a script changed after its lines were made.
 
-usage: python3 pipeline/qa/contract_check.py content/<folder> [--stage script|voice|render] [--json]
+usage: python3 pipeline/qa/contract_check.py content/<folder> [--stage script|voice|render|upload] [--json]
 Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not exist yet is skipped with a note.
 
   script  CLAIMS    every number spoken in the script is covered by a row of claims.yaml (the claims ledger); every row
@@ -15,6 +15,14 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   render  PICTURES  one picture-plan entry for every paragraph after the hook; no paragraph has more steps than sentences
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
+  every stage:
+          VALUE     the video carries what is ours (channel/VALUE.md): three "after watching" lines in brief.md, at least
+                    one sum of our own (kind: own, its calc built from sourced rows; in a markets explainer a worked
+                    example, kind: example, also counts), at least one row whose kept copy exists (research/sources/,
+                    or a pull in research/data/ whose manifest still matches).
+                    A warning while the script is being written; a failure before a voice job or a render
+          SOURCES   every sourced row can be checked again: a saved copy that exists, or the link and the exact words
+  upload  FRESH     on upload day: no row is past its stale_after date (a figure that a new report has since replaced)
 
 What it cannot decide: an amount written in words ("half of his savings", "five dollars") is listed as a WARN to be read,
 never a FAIL, because the check cannot tell a figure from a turn of phrase. What it cannot see at all: a claim made
@@ -37,7 +45,7 @@ claims.yaml (in the video's folder; template: content/_template/claims.yaml):
       kind: own
       calc: "(c01 / c02) ** (1 / 58) - 1"    worked out again by this tool from the rows it names
       value: 0.17"""
-import ast, datetime, json, operator, pathlib, re, runpy, sys
+import ast, datetime, hashlib, json, operator, pathlib, re, runpy, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -54,6 +62,12 @@ Educational Source Sources Chapter""".split())
 norm = lambda x: ' '.join(re.sub(r"[^a-z0-9$%.' ]", ' ', re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', x.lower().replace('’', "'"))).split())   # 10,000 stays one number
 qnorm = lambda x: norm(x).replace('. ', ' ').rstrip('.')
 QUOTED = re.compile(r'["“]([^"”]+)["”]|‘([^‘’]{12,})’')        # double quotes, straight or curly, and curly single quotes
+
+
+def calc_names(expr):
+    """The ledger ids a calc names: real names only, so a piece of a number such as the e02 in 1e02 is never one."""
+    try: return {n.id for n in ast.walk(ast.parse(str(expr), mode='eval')) if isinstance(n, ast.Name)}
+    except (SyntaxError, ValueError): return set()
 
 
 def calc(expr, vals):
@@ -142,6 +156,7 @@ def check_claims(v, spoken, add, stage='script'):
                 add('FAIL', f'CLAIMS: {cid} says "{"; ".join(says)[:80]}" but its value is {val:,}: no number in those words is within {tol:.0%} of it')
     for c in claims:
         if c.get('kind') in ('own', 'example') and c.get('calc'):
+            if str(c.get('id')) in calc_names(c['calc']): add('FAIL', f"CLAIMS: {c.get('id')} calc names its own row: a sum is worked out from OTHER rows of the ledger"); continue
             try:
                 got = calc(str(c['calc']), vals); want = c.get('value')
                 tol = c.get('tolerance', abs(want) * 0.02 if isinstance(want, (int, float)) else 0)
@@ -178,6 +193,83 @@ def check_claims(v, spoken, add, stage='script'):
     prim = sum(c.get('kind') == 'primary' for c in claims); ex = sum(c.get('kind') == 'example' for c in claims)
     add('PASS' if total and not bare else 'WARN' if not total else 'FAIL',
         f"CLAIMS: {total - bare} of {total} spoken numbers are in the ledger (scope: {scope}); {len(claims)} rows, {prim} on primary sources" + (f', {ex} made-up example(s)' if ex else ''))
+
+
+def check_value(v, add, stage):
+    """What is ours (channel/VALUE.md) and whether each sourced row can be checked again (data/SOURCES.md)."""
+    lvl = 'WARN' if stage == 'script' else 'FAIL'
+    brief = (v / 'brief.md').read_text() if (v / 'brief.md').exists() else ''
+    lines = []; on = False
+    for l in brief.splitlines():                       # the list under "After watching": numbers or bullets, blank lines allowed
+        if 'After watching' in l: on = True; continue
+        if not on: continue
+        m = re.match(r'[ \t]*(?:\d+[.)]|[-*])[ \t]+(.*)', l)
+        if m and not m.group(1).startswith('**'): lines.append(m.group(1).strip())
+        elif l.strip() and (l.lstrip().startswith(('#', '- **', '**')) or not m): break
+    lines = [l for l in lines if not re.fullmatch(r'\([^()]*\)|\[[^\[\]]*\]|<[^<>]*>', l)]       # a line that is ONE bracketed note is a placeholder, not a question
+    real = list(dict.fromkeys(l for l in lines if len(re.sub(r'<[^<>]*>', '', l).strip()) >= 20))
+    if len(real) >= 3: add('PASS', 'VALUE: brief.md says three things the viewer can explain after watching')
+    else: add(lvl, f'VALUE: brief.md needs three different lines under "After watching, the viewer can explain:", written as a numbered list (1. 2. 3.), each a real question of 20 letters or more ({len(real)} found): channel/VALUE.md section 1')
+    f = v / 'claims.yaml'
+    if not f.exists(): return
+    import yaml
+    try: doc = yaml.safe_load(f.read_text()) or {}
+    except yaml.YAMLError: return
+    claims = [c for c in (doc.get('claims') or []) if isinstance(c, dict)] if isinstance(doc, dict) else []
+    if not claims: return
+    kinds = {str(c.get('id')): c.get('kind') for c in claims}
+    byid = {str(c.get('id')): c for c in claims}
+    refs = lambda c: (calc_names(c.get('calc')) & set(kinds)) - {str(c.get('id'))}        # other rows only, never itself
+    def grounded(cid, seen=()):                         # a sum of ours rests, in the end, on a sourced row of the ledger
+        if kinds.get(cid) in ('primary', 'secondary'): return True
+        return kinds.get(cid) == 'own' and cid not in seen and any(grounded(r, seen + (cid,)) for r in refs(byid[cid]))
+    try: vtype = ((json.loads((v / 'metadata.json').read_text()) or {}).get('structure') or {}).get('type')
+    except (OSError, ValueError, AttributeError): vtype = None
+    explainer = vtype in ('M', 'E')                     # a worked example with made-up figures is an explainer's analysis (channel/VALUE.md section 2)
+    used = lambda c: bool(c.get('calc') and (c.get('says') or c.get('used_in')))
+    own = [c for c in claims if used(c) and ((c.get('kind') == 'own' and grounded(str(c.get('id')))) or (explainer and c.get('kind') == 'example' and refs(c)))]
+    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own, worked out from sourced rows of the ledger' + ('; or a worked example, kind: example, in an explainer)' if explainer else ')')
+        + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis"). "1 + 1", a sum built from itself, and (outside a markets explainer) a made-up example do not count'))
+    pulled = 0; kept = (v / 'research').resolve()
+    def inside(sv):                                    # the kept copy: a real file in research/sources/, or a pull of ours in research/data/
+        f = (v / str(sv)).resolve()
+        if not f.is_file(): return False
+        if (kept / 'sources') in f.parents: return True                              # a page or document saved by hand
+        if f.parent != kept / 'data': return False                                   # nothing else in research/ is evidence (notes are not)
+        try: man = json.loads((f.parent / (f.stem + '.manifest.json')).read_text())  # a pull has the manifest facts.py wrote, and still matches it
+        except (OSError, ValueError): return False
+        return isinstance(man, dict) and man.get('file') == f.name and man.get('sha256') == hashlib.sha256(f.read_bytes()).hexdigest()
+    for c in claims:
+        cid, sv = c.get('id', '?'), c.get('saved')
+        if sv:
+            if inside(sv): pulled += 1
+            else: add('FAIL', f'SOURCES: {cid} names a saved file that is not there or not a kept source (it must be a file under research/sources/, or a pull in research/data/ whose manifest still matches it, in this video\'s folder): {sv}')
+        if c.get('kind') in ('primary', 'secondary') and not (sv and inside(sv)) and not (c.get('url') and c.get('quote')):
+            add(lvl, f'SOURCES: {cid} cannot be checked again: give a saved copy, or the link (url) and the source\'s exact words (quote)')
+    add('PASS' if pulled else lvl, f'VALUE: {pulled} row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)' + ('' if pulled else ': the video needs at least one exhibit from our own pull (data/SOURCES.md)'))
+
+
+def check_fresh(v, add):
+    """Upload day: a figure whose source has since been replaced (a new annual report, a new release) must be read again."""
+    f = v / 'claims.yaml'
+    if not f.exists(): add('FAIL', 'FRESH: no claims.yaml, so nothing says which facts could have changed'); return
+    import yaml
+    try: claims = [c for c in ((yaml.safe_load(f.read_text()) or {}).get('claims') or []) if isinstance(c, dict)]
+    except (yaml.YAMLError, AttributeError): add('FAIL', 'FRESH: claims.yaml does not load'); return
+    today = datetime.date.today(); late = dated = 0
+    for c in claims:
+        sa = c.get('stale_after')
+        if not sa: continue
+        dated += 1
+        try:
+            d = datetime.date.fromisoformat(str(sa))
+            again = datetime.date.fromisoformat(str(c['rechecked'])) if c.get('rechecked') else None
+        except ValueError: late += 1; add('FAIL', f"FRESH: {c.get('id')} stale_after or rechecked is not a date (YYYY-MM-DD)"); continue
+        if again and again > today: late += 1; add('FAIL', f"FRESH: {c.get('id')} rechecked is {again}, a day that has not come yet"); continue
+        if d <= today and not (again and again >= d):       # from that date on, until the row says the source was read again
+            late += 1; add('FAIL', f"FRESH: {c.get('id')} ({'; '.join(c.get('says') or [])[:60]}) has been due a re-check since {d}: read its source again, then write the day in the row's \"rechecked\" (and correct the row and the video if the figure changed: channel/POLICY.md, third read, B)")
+    if not late: add('PASS', f'FRESH: no row is past its re-check date ({dated} row(s) carry one)')
+    if not dated: add('WARN', 'FRESH: no row has a stale_after date. Any figure a coming report will replace (latest results, "so far this year") needs one')
 
 
 def check_names(v, spoken, add):
@@ -288,9 +380,12 @@ def main(folder, stage='render', as_json=False):
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_names(v, spoken, add)
-        if stage in ('voice', 'render'): check_lines(v, spoken, add)
-        if stage == 'render': check_pictures(v, spoken, raw, add); check_timings(v, add)
+        check_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
+        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add)
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add)
+        if stage == 'upload': check_fresh(v, add)
+    if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
+        out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
     fails = sum(l == 'FAIL' for l, _ in out); warns = sum(l == 'WARN' and not m.startswith('   ') for l, m in out)
     if as_json: print(json.dumps(dict(folder=v.name, stage=stage, fails=fails, warns=warns, lines=out), indent=2))
     else:
@@ -302,7 +397,7 @@ def main(folder, stage='render', as_json=False):
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(description='Contract checks between stages (see the top of this file).', epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('folder'); ap.add_argument('--stage', choices=['script', 'voice', 'render'], default='render'); ap.add_argument('--json', action='store_true')
+    ap.add_argument('folder'); ap.add_argument('--stage', choices=['script', 'voice', 'render', 'upload'], default='render'); ap.add_argument('--json', action='store_true')
     o = ap.parse_args()
     if not (pathlib.Path(o.folder) / 'script.md').exists(): sys.exit(f'contract_check: no script.md in {o.folder}')
     sys.exit(1 if main(o.folder, o.stage, o.json) else 0)

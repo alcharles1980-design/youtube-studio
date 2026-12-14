@@ -15,7 +15,7 @@ and what now stops it) before starting a new video.
 **What to make** (pillars, topics, launch order, titles, thumbnails) is in `channel/CONTENT_GUIDE.md`, and every new video starts with the `yt-video-research` skill (gate 1). Title, thumbnails A/B, description, tags and hashtags follow `channel/PACKAGING.md`.
 **Running production continuously (the engine, 13 Dec 2026):** `channel/ENGINE.md`. `python3 scripts/engine.py board` shows
 every video's next step, what is waiting on Albert and the next topics; `next` names the one step to do now; `check` shows
-the brakes. **Who handles each stage (specialist agents), the claims ledger and stage checks:** `channel/TEAM.md`; training: `evals/README.md`. **Safety before publishing:** gate 11b (`pipeline/qa/safety_check.py`; `channel/POLICY.md`, re-checked 13 Dec
+the brakes. **What every video must add (our own data, our own sum, usefulness) and where facts come from:** `channel/VALUE.md`, `data/SOURCES.md`; what each rule rests on: `channel/EVIDENCE.md`. **Who handles each stage (specialist agents), the claims ledger and stage checks:** `channel/TEAM.md`; training: `evals/README.md`. **Safety before publishing:** gate 11b (`pipeline/qa/safety_check.py`; `channel/POLICY.md`, re-checked 13 Dec
 2026). **The target in numbers and the after-publishing rules:** `channel/GROWTH.md`. **Channel setup:** `channel/LAUNCH.md`.
 
 For any AI, not only Claude: a "fresh agent" is a new chat given only the prompt file (e.g.

@@ -135,6 +135,13 @@ def pillar(folder):
     return (json.load(open(m)).get('pillar') or '?') if m.exists() else '?'
 
 
+def structure(folder):
+    """The structure choices a video recorded (metadata.json, 'structure'; research/structure/README.md)."""
+    m = ROOT / 'content' / folder / 'metadata.json'
+    try: return (json.load(open(m)).get('structure') or {}) if m.exists() else {}
+    except ValueError: return {}
+
+
 def report(args):
     today = datetime.date.fromisoformat(args[args.index('--today') + 1]) if '--today' in args else datetime.date.today()
     vids, snaps = latest(read(VIDEOS)), read(CHANNEL)
@@ -167,6 +174,14 @@ def report(args):
     for p in sorted({v['pillar'] for v in out['videos']}):
         g = [v for v in out['videos'] if v['pillar'] == p]
         out['pillars'][p] = dict(videos=len(g), median_views=statistics.median(v['views'] for v in g), median_ctr=statistics.median(v['ctr'] for v in g), median_apv=statistics.median(v['apv'] for v in g))
+    # the same medians by each recorded structure choice (hook, order, ending, title formula, blueprint version)
+    out['structure'] = {}
+    for key in ('hook_type', 'order', 'ending_type', 'title_formula', 'blueprint_version'):
+        groups = {}
+        for v in out['videos']:
+            val = structure(v['folder']).get(key)
+            if val not in (None, ''): groups.setdefault(str(val), []).append(v)
+        if groups: out['structure'][key] = {k: dict(videos=len(g), median_views=statistics.median(x['views'] for x in g), median_apv=statistics.median(x['apv'] for x in g)) for k, g in sorted(groups.items())}
     if '--json' in args: print(json.dumps(out, indent=2)); return
     y = out['ypp']
     print(f"Partner Programme ({y['basis']}):")
@@ -178,6 +193,8 @@ def report(args):
         print(f"{(v['folder'][:38] + ' ' + v['checkpoint']):44} {v['views']:7,.0f} {v['ctr']:6.1f} {v['apv']:7.1f} {int(v['avd'] // 60)}:{int(v['avd'] % 60):02d} {v['hours']:7,.0f} {v['subs']:5,.0f} {v['subs_per_1k_views']:7.1f}")
     if len(vids) < 3: print('Fewer than 3 videos logged: no channel comparison yet, so read Studio\'s own "typical" marks (GROWTH.md).')
     for p, g in out['pillars'].items(): print(f"pillar {p}: {g['videos']} video(s), median {g['median_views']:,.0f} views, CTR {g['median_ctr']}%, {g['median_apv']}% viewed")
+    for key, groups in out.get('structure', {}).items():
+        for val, g in groups.items(): print(f"{key} = {val}: {g['videos']} video(s), median {g['median_views']:,.0f} views, {g['median_apv']}% viewed")
     print('\nFlags:' if out['flags'] else '\nNo flags.')
     for x in out['flags']: print(' -', x)
 

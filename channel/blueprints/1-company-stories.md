@@ -1,4 +1,13 @@
-# Blueprint 1: Company stories (about 20% of videos)
+# Blueprint 1: Company stories (pillar A, a main pillar since 13 Dec 2026; the heading said "about 20% of videos" under the old mix)
+
+**Version:** 1 (14 Dec 2026: the first numbered version; the beats below are as written on 12-13 Dec).
+
+## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
+- **Rests on 2 hit video(s)** watched on 12 Dec: Why Costco Went All in on Kirkland — a (The Wall Street Journal); BlackRock: The Conspiracies You Don’t (More Perfect Union). No ordinary videos were compared, and neither is a faceless explainer like ours. **Grade D:** examples, not a comparison.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening big_number 2; order concept_by_concept 1; mechanism step_by_step 2; a fair other side no 2; figures sourced some 1, most 1. How these videos end could not be coded reliably.
+- **Open questions to test on our own videos:** does opening on today and rewinding (now_then_back) hold better than telling it in order? Does the money-in, money-out picture before any history keep viewers past 2:00?
+- **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
+- **Next:** the first full study: 18 company-story videos from four faceless channels, 7 breakouts and 11 ordinary (`research/structure/sample_A.csv`), as soon as transcripts can be read (`research/structure/README.md`).
 
 **Goal:** the story behind a company people are talking about: how it got here, what could break it, what to watch next.
 **Length:** 12-16 min. **Proven by:** Hedge Fund Explained "Wall Street Is Selling Tech Stocks. Here's Why." (1.3M views,
@@ -19,7 +28,7 @@
 - How [Company] Actually Makes Money
 
 ## Thumbnail
-Company logo (or its product) + a drawn character of the boss with a clear emotion, or a bar chart that shocks
+Company logo (or its product; **until Albert decides otherwise, draw the name in our lettering or the product, not the logo: `channel/POLICY.md`, third read, point E**) + a drawn character of the boss with a clear emotion, or a bar chart that shocks
 ("SpaceX $1.75T" vs "Coca-Cola + McDonald's + Disney $0.91T"). Three words: "It's A Trap.", "WHO DID IT?"
 
 ## Hook options (first 20 s; example wording, every fact checked before use)
@@ -30,11 +39,11 @@ Company logo (or its product) + a drawn character of the boss with a clear emoti
 ## Beat sheet (14 min)
 | Time | Beat | What's on screen |
 |---|---|---|
-| 0:00 | Hook: the shock number today | Price chart dropping, big number |
+| 0:00 | Hook: the shock number today | Price chart dropping (only from figures a filing states, or once a price source is cleared: `data/SOURCES.md`; otherwise the number itself), big number |
 | 0:20 | Promise: "how it got here, what went wrong, and the two numbers that decide what's next"; credibility ("from its own filings") | Three-item roadmap |
 | 0:45 | The company in one picture: what it sells, who pays, how much it keeps | Money-in / money-out diagram |
 | 2:00 | Chapter 1, the start: founder, first bet, the year | Drawn founder, timeline bar |
-| 5:00 | Chapter 2, the rise: two or three turning points, each with a date and a number | Revenue or share-price chart with labels |
+| 5:00 | Chapter 2, the rise: two or three turning points, each with a date and a number | Revenue chart with labels (a share-price chart only under the same condition) |
 | 6:30 | Twist: the hidden risk ("Nvidia was partly lending its customers the money") | Loop diagram |
 | 8:00 | Chapter 3, now: the problem or opportunity today, in numbers | Comparison bars |
 | 11:00 | The other side: the best bull case vs the best bear case, fairly | Split screen |
@@ -43,6 +52,7 @@ Company logo (or its product) + a drawn character of the boss with a clear emoti
 
 ## Data and sources
 SEC filings (10-K, 10-Q, 8-K via EDGAR), earnings releases, price history (lab data), named news reports.
+**Since 14 Dec 2026:** pull the company's own yearly figures with `python3 pipeline/facts/facts.py company <TICKER> --out content/<folder>`. The lab's price data is for checking only and is **not shown on screen** until a source is cleared (`data/SOURCES.md`).
 Every figure dated; "reportedly" plus the source for anything not in a filing.
 
 ## Pitfalls

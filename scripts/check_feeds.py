@@ -41,7 +41,8 @@ def dig(obj, path):
 def to_dt(v):
     if isinstance(v, (int, float)):  # epoch s or ms
         return datetime.fromtimestamp(v / 1000 if v > 1e11 else v, tz=timezone.utc)
-    return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    dt = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)   # a bare date (2026-12-10) is read as UTC
 
 def age_h(dt):
     return (datetime.now(timezone.utc) - dt).total_seconds() / 3600

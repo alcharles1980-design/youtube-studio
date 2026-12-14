@@ -54,9 +54,10 @@ Most of what Albert found by eye in the pilot was a broken handoff. These are ch
 | Before | Must be true | Check |
 |---|---|---|
 | the script is reviewed | every number spoken has a row in `claims.yaml` with a dated source; our own arithmetic is worked out again; no new name the voice has not said | `--stage script` |
-| a voice job is paid for | the lines still say what the script says | `--stage voice` |
+| a voice job is paid for | the lines still say what the script says; the video carries what is ours (three "after watching" lines, a sum of our own, data we pulled and kept) and every sourced row can be checked again (`channel/VALUE.md`, 14 Dec 2026) | `--stage voice` |
 | a render starts | one picture entry per paragraph; no step that is never shown; every number drawn is in the script or ledger; the timings match the lines | (the default) |
 | the package goes to Albert | `package_check.py`, `safety_check.py`, the compliance review | gate 11 and 11b |
+| Albert uploads | no figure is past its re-check date | `--stage upload` |
 The **claims ledger** (`claims.yaml`, format in `content/_template/claims.yaml`, worked example in the pilot's folder)
 is the centre of it: **nothing is said in a script that has no row in the ledger**, and the row comes first. A row is
 primary, secondary, our own arithmetic (worked out again by the check) or a made-up example used to explain (said as

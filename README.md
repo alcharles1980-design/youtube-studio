@@ -4,6 +4,7 @@ A faceless YouTube channel on companies, the people behind them and money disast
 advertising income. Everything from topic research to the upload package is made in this repo and checked at fixed gates.
 - **Any agent or person starts at `AGENTS.md`.** The process is `channel/PRODUCTION_PROCESS.md`; the bar is `channel/QUALITY_STANDARD.md`.
 - **Run production:** `channel/ENGINE.md` (`python3 scripts/engine.py board`, then `next`). The board: `content/BOARD.md`.
+- **What every video must add, where its facts come from, and what each rule rests on:** `channel/VALUE.md`, `data/SOURCES.md` (`pipeline/facts/facts.py`), `channel/EVIDENCE.md`, `research/structure/README.md`.
 - **Who handles each stage, and how the agents are trained (on trial):** `channel/TEAM.md`, `evals/README.md`. Facts: each video's `claims.yaml`; checks between stages: `pipeline/qa/contract_check.py`.
 - **What to make, and why:** `channel/CONTENT_GUIDE.md`. **The numbers we aim for:** `channel/GROWTH.md`. **Safety:** `channel/POLICY.md`.
 - **Where things stand:** `projects/youtube-studio/STATE.md`. **Check the repo:** `python3 tests/check_repo.py`.

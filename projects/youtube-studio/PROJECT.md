@@ -25,7 +25,7 @@
 - `pipeline/render/`: Python + FFmpeg renderers that draw animated explainers frame by frame (no GPU needed).
 - `content/<yyyy-mm-dd-slug>/`: one folder per video (brief, script, metadata, status). Big media goes to Hugging Face storage, not git.
 - `.claude/skills/yt-*`: the 11 YouTube skills (MIT, jakeschincariol/youtube-agent-skill) for scripts, packaging, SEO, chapters, Shorts, retention, audits.
-- Upload: YouTube Data API (planned; videos stay private until Google's API audit passes).
+- Upload: Albert uploads by hand. YouTube Data API is planned; since 2 Nov 2026 an API upload is public unless the call sets private (`channel/POLICY.md`, second read), so any upload tool sets private itself and is run only by him.
 
 ## Integrations and feeds used
 - Integrations: youtube-data-api (planned), nexlev (MCP), kie-ai, huggingface, elevenlabs (planned), gemini, github
