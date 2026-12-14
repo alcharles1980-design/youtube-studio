@@ -7,7 +7,8 @@ scene-by-scene visuals, pacing, weak spots. Gemini free tier = 20 parts a day; w
 Done: BlackRock, Costco, Enron, Buffett (whole); stock market 10/17 min, index funds 5/14, US debt 5/15.
 To do (as written on 12 Dec): the rest of those three, Medallion, compounding, Lehman.
 The notes here are named name_NN.md in 5-minute parts by the old runner, which was removed on 14 Dec 2026. The new
-runner names a note by the seconds it covers and does NOT pick these up: to add to this set, give it a new folder
+runner names a note by the seconds it covers and does NOT pick these up: a run on this list would watch the 33 finished
+parts again (about a day and a half of the free allowance), so only run it for videos not yet noted, in a new folder
 (`python3 pipeline/research/watch_notes.py run research/video-notes/watchlist.json --out <new folder> --ask notes`).
 These notes are research on what viewers expect. Our scripts come from primary sources, never from these videos.
 

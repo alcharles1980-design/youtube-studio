@@ -43,8 +43,8 @@ The gap audit that led here: `research/2026-12-14_gap-audit.md` (an independent 
 - **Albert's decisions of 14 Dec 2026:** (1) on prices he wrote "Can we use only figures a company's own filing states are
   cleared?"; our reading: prices on screen are only those figures, and no licensed price source is bought for now. (2) "We can use results from our research lab, but we can also run our own research for the video and
   use that": results only, kept with `python3 pipeline/facts/facts.py keep ...` and written in the ledger as `kind: own`
-  with `study`, `method`, `saved` (`data/SOURCES.md`, "Our own research": the five conditions there are ours, on trial; `templates/video_study.md`). (3) No cap on a
-  title formula: the planned titles are edited as each video is made. (4) Our own YouTube research tools first
+  with `study`, `method`, `saved` (`data/SOURCES.md`, "Our own research": the five conditions there are ours, on trial; `templates/video_study.md`). (3) On the title mix: "we will edit those as we go along" (our reading: no cap
+  rule; each planned title is looked at again when its video is made). (4) Our own YouTube research tools first
   (`pipeline/research/`: `prevideo.py`, `ytr.py`, `watch_notes.py`); the NexLev and vidIQ connectors only when he asks.
 - **What each rule rests on: `channel/EVIDENCE.md`.** 24 rules graded A-E (the letters borrowed, their meanings set on
   that page). Nothing is A (nothing is published); most structure rules are D. A rule stays in force; the grade says how hard to hold it when our results disagree.
@@ -123,8 +123,8 @@ A new request from Albert takes priority over this list. Otherwise: `python3 scr
   sections 1-4 (the channel, phone verification, settings); (3) which topic is video 2, and when the pilot goes out
   (LAUNCH.md section 5); (4) confirm or change what is on trial or proposed: the engine and its starting values
   (`ops/engine.json`), gate 11b, the 15-20 s end card, a cap on one title formula (13 of the 17 launch titles use
-  "Explained Like You're 5": `channel/GROWTH.md` section 3; **decided 14 Dec 2026: no cap, the titles are edited as
-  each video is made**).
+  "Explained Like You're 5": `channel/GROWTH.md` section 3; **Albert, 14 Dec 2026: "we will edit those as we go along"; our reading: no cap rule,
+  each title is looked at again when its video is made**).
 - **Agents:** the engine says ASK: which topic starts next (the launch order says 11, NVIDIA; Albert may make 33,
   Berkshire after Buffett, the second video). On his word: `python3 scripts/engine.py start <#>` on the branch
   `video/<slug>`, then the research gate (yt-video-research skill). FIRST_CUT.md and QUALITY_STANDARD.md from step 1.

@@ -55,7 +55,7 @@ def clock(s): return f'{s // 60}:{s % 60:02d}'
 def load(path):
     """-> [(id, seconds)] from a CSV (id, minutes) or a JSON list of [name, id, seconds, ...]. A row that cannot be read
     stops the run with its number: a video silently left out of a study is worse than no study."""
-    p = pathlib.Path(path); out = []
+    p = pathlib.Path(path); out = []; n = 0
     if not p.is_file(): sys.exit(f'watch_notes: no list at {p}')
     try:
         if p.suffix == '.json':
@@ -114,9 +114,9 @@ def cmd_run(lst, out, part, most, ask):
         vid, n, a, b = p
         if asked >= most: print(f'stopped at the limit for this run ({most} requests)'); break
         if row >= 3: print('stopped after three parts in a row failed: something is wrong with the tool, the key or the network'); break
-        f = note(out, p); q = ASK[ask].format(a=clock(a), b=clock(b)); text = ''
+        f = note(out, p); q = ASK[ask].format(a=clock(a), b=clock(b)); text = ''; capped = False
         for attempt in range(2):                           # every request counts against --max, a failed one too: the daily allowance counts requests
-            if asked >= most: break
+            if asked >= most: capped = True; break
             asked += 1
             try:
                 r = subprocess.run([sys.executable, TOOL, f'https://www.youtube.com/watch?v={vid}', '--engine', 'gemini', '--start', clock(a), '--end', clock(b), '--question', q],
@@ -128,6 +128,7 @@ def cmd_run(lst, out, part, most, ask):
         if out_of_quota(text):
             print(f'the daily allowance is used up after {made} part(s) in this run: run again after it renews (midnight Pacific time). Nothing was lost'); break
         if DONE in text: f.write_text(text); made += 1; row = 0; print(f'ok    {vid} part {n} ({clock(a)}-{clock(b)})', flush=True)
+        elif capped: print(f'stopped at the limit for this run ({most} requests) before {vid} part {n} could be tried again'); break
         else: failed += 1; row += 1; print(f'FAIL  {vid} part {n} ({clock(a)}-{clock(b)}): {text.strip()[-160:]}', flush=True)
     print(f'{asked} request(s) made in this run, {made} part(s) written, {failed} failed')
     cmd_plan(lst, out, part)

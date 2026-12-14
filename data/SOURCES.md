@@ -64,10 +64,11 @@ The yes is Albert's. The five conditions below are how we keep it honest and saf
 3. **Said as what happened.** Past tense, with the period and the number of cases, and what it does not show. Never as
    a rule for the future and never as something the viewer should do (`channel/POLICY.md`: no advice).
 4. **The honest verdict travels with it.** A lab result carries the lab's own class (A to E) in the `--source` line it is
-   kept with, or the words "not graded" for work older than the lab's protocol; the script says it accordingly. A result
-   the lab filed as "no edge" or "inconclusive" is said as plainly as one that found something, and an ungraded one is
-   said as one test, not as a finding. We do not show half a result. (Before 14 Dec this row read "only results the lab
-   has graded" and "Albert's decision per use": his yes covers the use; the grading stays, as this condition.)
+   kept with, and the script says it accordingly: a result the lab filed as "no edge" or "inconclusive" is said as
+   plainly as one that found something. We do not show half a result. Before 14 Dec this row read "only results the
+   lab has graded" and "Albert's decision per use". His yes covers graded results. **A result the lab has not graded
+   (much of its older work) still needs his yes for that use:** the tool keeps it only with "not graded (Albert yes
+   YYYY-MM-DD)" in `--source`, and the script says it as one test, not as a finding.
 5. **Research for a video is written down before it is run.** The question and the method go in the video's
    `research/study.md` (copy `templates/video_study.md`) before any result is looked at; a second agent runs it again
    before the script uses it. The kept result remembers a checksum of the question and method: change them afterwards
