@@ -48,6 +48,5 @@ A new request from Albert takes priority over this list.
 - Content mix and research gate: channel/CONTENT_GUIDE.md; research skill .claude/skills/yt-video-research
 
 ## Open questions for Albert
-- Build ROADMAP "Before video 2" items 1, 3 and 5 (pilot-only scene kinds take their text from the spec; a `--hook-only` opening-test render; a hook_page stub) before starting video 2? Recommended: yes, so video 2's first cut has no Buffett text on screen and gate 9 is one command.
 - Claim @CapitalUnwrapped (create the channel) and register capitalunwrapped.com; choose the Google account that owns it.
 - Start the YouTube API audit now (needed for public uploads via the API).

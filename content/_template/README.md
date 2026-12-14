@@ -2,8 +2,9 @@
 The whole process, step by step: `channel/PRODUCTION_PROCESS.md`. The standard folder layout (and how to copy a finished video to other storage): `content/README.md`.
 Step 1 is the research gate: the `yt-video-research` skill (`pipeline/research/prevideo.py`) makes `research/` in this
 folder (winners.csv, research.md, thumbnails.jpg); Albert says yes to the topic, title and angle before the outline.
-Starting files for the pictures are not in this template: copy `visuals/spec.py`, `visuals/hook_page.py` and
-`thumbnail/make_thumbnail.py` from the pilot (`content/2026-12-12-buffett-real-engine/`) and rewrite them for the new video.
+Starting files for the pictures: `visuals/spec.py` (the body, every overlay kind shown) and `visuals/hook_page.py` (the hook:
+edit its SCENES list; seven scene types, read its header). Copy `thumbnail/make_thumbnail.py` from the pilot
+(`content/2026-12-12-buffett-real-engine/`). Opening test: `python3 pipeline/render/engine/render_video.py content/<video> WORK --opening`.
 
 # Video: <title>
 

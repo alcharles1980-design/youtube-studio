@@ -2,15 +2,16 @@
 
 ## Before video 2 (from the cold-start test, 13 Dec 2026): tooling a new topic needs
 Each item is a gap a fresh session hit when planning "How index funds took over Wall Street". Fix in this order:
-1. Render engine: make the pilot-only scene kinds (timeline, float, ruler, years, formula, paper card, end card) take
-   their text, data and sources from the spec (`pipeline/render/engine/README.md` lists them).
+1. ~~Render engine: pilot-only scene kinds~~ DONE 13 Dec 2026: timeline, float, ruler, years, formula, paper card and end
+   card take their words, numbers and sources from the spec; `build.py` stops when a field is missing (engine README).
 2. ~~Check-stills prep tool~~ DONE: `pipeline/qa/stills_prep.py` (timings on a zz- copy, the sentence-to-overlay map,
    sheets) and, since 13 Dec 2026, `pipeline/qa/seam_stills.py` (gate 7b: hold map and seam sheets).
-3. Opening test: a `--hook-only` render of the first ~45 s that uses `voice/hook_mix.wav` (gate 9 is glue code today).
+3. ~~Opening test~~ DONE 13 Dec 2026: `render_video.py VIDEO WORK --opening` -> `WORK/opening-test.mp4` and a phone copy
+   (uses `voice/hook_mix.wav` when it exists).
 4. Shorts: a 9:16 re-layout, burned-in captions, a new voiced first line, folder convention, link to the long video.
    Until then Shorts are blocked (QUALITY_STANDARD section 3).
-5. Hook page: a stub `visuals/hook_page.py` in `content/_template/` with generic scene types, and a short "how to write a
-   hook page" note (the pilot's is a hand-written animation).
+5. ~~Hook page~~ DONE 13 Dec 2026: `content/_template/visuals/hook_page.py`, seven scene types from a SCENES list, with the
+   pilot's crossfade and punch layer; its header is the how-to note.
 6. `research/video-notes/watchrun.py`: take the watch list, output folder and tool path as arguments.
 7. `listen_check.py`: the NUMBER? flag fired when Whisper wrote digits for spoken words. Partly fixed 13 Dec 2026: Whisper's
    "10 ,000" is joined and only a script number missing from what was heard is flagged ("a hundred" -> "100" no longer

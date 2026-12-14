@@ -1,6 +1,9 @@
 """Render a whole video from its folder: hook + body pictures, narration, final files.
-usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --chunks]
+usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks]
   --stills  only build the pages and save check stills (two per scene) to WORK_DIR/stills: always look at these first.
+  --opening the opening test (gate 9): films only the hook and puts its narration under it -> WORK_DIR/opening-test.mp4
+            (+ opening-test-phone.mp4). Narration: VIDEO_DIR/voice/hook_mix.wav (with punches and effects) if it exists,
+            else WORK_DIR/voice/hook.wav, else voice/hook.wav from media.json storage. A few minutes on 2 CPUs.
   --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
 Afterwards it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
@@ -27,6 +30,23 @@ if '--stills' in sys.argv:
     run(py, HERE / 'shoot.py', work / 'page.html', work / 'stills/body', '--stills', *ts)
     print('stills in', work / 'stills'); sys.exit()
 
+hook_html = (work / 'hook.html').read_bytes(); hk = work / 'hook_v.html.last'
+if '--opening' in sys.argv:
+    if not ((work / 'hook_v.mp4').exists() and hk.exists() and hk.read_bytes() == hook_html):
+        run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
+    aud = video / 'voice/hook_mix.wav'
+    if not aud.exists(): aud = work / 'voice/hook.wav'
+    if not aud.exists():
+        from huggingface_hub import hf_hub_download
+        m = json.load(open(video / 'media.json'))
+        aud = pathlib.Path(hf_hub_download(m['repo_id'], m['folder'] + 'voice/hook.wav', repo_type='dataset', local_dir=work / 'hf'))
+    hd = dur(work / 'hook_v.mp4')
+    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+        '-af', f'apad,atrim=0:{hd}', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
+    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset',
+        'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'opening-test-phone.mp4')
+    print(f'opening test ({hd:.1f} s, narration {aud.name}):', work / 'opening-test.mp4', work / 'opening-test-phone.mp4'); sys.exit()
+
 vo = work / 'voice'; vo.mkdir(exist_ok=True)
 media = json.load(open(video / 'media.json'))
 for name in ('hook.wav', 'body.wav'):
@@ -35,7 +55,6 @@ for name in ('hook.wav', 'body.wav'):
         p = hf_hub_download(media['repo_id'], media['folder'] + 'voice/' + name, repo_type='dataset', local_dir=work / 'hf')
         (vo / name).write_bytes(pathlib.Path(p).read_bytes())
 
-hook_html = (work / 'hook.html').read_bytes(); hk = work / 'hook_v.html.last'
 if not ((work / 'hook_v.mp4').exists() and '--chunks' in sys.argv and hk.exists() and hk.read_bytes() == hook_html):
     run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if '--chunks' in sys.argv:
