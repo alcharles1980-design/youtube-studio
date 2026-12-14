@@ -1962,6 +1962,8 @@ claims:
   as_of: '2026-11-22'
   kind: own
   calc: 22 - 11
+  stale_after: '2026-12-28'
+  sensitive: true
 - id: c150
   fact: What the board chair said when reinstating him.
   says: []
@@ -2247,3 +2249,856 @@ claims:
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-10q-2026-10-25.htm
   stale_after: '2027-02-15'
+- id: c170
+  fact: 'NVIDIA''s own description (fiscal 2026 10-K): the GPU''s parallel processing, on tens of thousands of computing cores, is what deep learning needs.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: Its parallel processing capabilities, supported by tens of thousands of computing cores, are essential for deep learning algorithms.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+  note: 'Same paragraph, the sentence before: "The GPU was initially used to simulate human imagination, enabling the virtual worlds of video games and films." "Parallel" = many calculations at the same time; an analogy beyond that must be a kind: example row.'
+- id: c171
+  fact: 'NVIDIA: its GPUs excel at parallel workloads such as training and running neural networks (fiscal 2026 10-K).'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: At the foundation of the NVIDIA accelerated computing platform are our GPUs, which excel at parallel workloads such as the training and inferencing of neural networks.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+- id: c172
+  fact: 'NVIDIA''s own claim in its fiscal 2017 10-K: GPUs sped such work up 10 to 75 times against ordinary processors (CPUs).'
+  says: []
+  used_in:
+  - outline
+  value: 75
+  unit: times
+  as_of: '2017-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2017, filed 1 Mar 2017, accession 0001045810-17-000027; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581017000027/nvda-2017x10k.htm
+  kind: primary
+  quote: GPUs excel at parallel workloads, speeding applications by 10-75x compared with CPUs, reducing each of the many data training iterations from weeks to days.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2017-extract.txt
+  note: 'A company claim about its own product, dated 2017: say "NVIDIA said". The range is 10 to 75 times; value holds the top of it.'
+- id: c173
+  fact: 'NVIDIA''s own one-line history (fiscal 2026 10-K): CUDA in 2006 opened the GPU''s parallel processing to other heavy computing work.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: With our introduction of CUDA in 2006, we opened the parallel processing capabilities of our GPU to a broad range of compute-intensive applications, paving the way for the emergence of modern AI.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+  note: '"paving the way for the emergence of modern AI" is NVIDIA''s own view: attribute it.'
+- id: c174
+  fact: NVIDIA calls the 2012 AlexNet win, trained on its GPUs, the "Big Bang" moment of AI (its own words, fiscal 2026 10-K).
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: In 2012, the AlexNet neural network, trained on NVIDIA GPUs, won the ImageNet computer image recognition competition, marking the “Big Bang” moment of AI.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+  note: 'NVIDIA''s characterisation, not the paper''s. The paper itself: rows alexnet, alexwin, alexgpu, alextwo, alexwait.'
+- id: c175
+  fact: 'The 2012 paper: the authors wrote their own fast GPU code for every step of training the network.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2012-12-31'
+  source: Krizhevsky, Sutskever and Hinton (University of Toronto), "ImageNet Classification with Deep Convolutional Neural Networks", Advances in Neural Information Processing Systems 25 (NIPS 2012), pp. 1097-1105
+  url: https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+  kind: primary
+  quote: We wrote a highly-optimized GPU implementation of 2D convolution and all the other operations inherent in training convolutional neural networks
+  retrieved: '2026-12-14'
+  saved: research/sources/neurips-2012-krizhevsky-sutskever-hinton.txt
+  note: 'Same paragraph goes on: "which we make available publicly" (footnote: the cuda-convnet code).'
+- id: c176
+  fact: 'The 2012 paper: the network was too big for one graphics card, so they split it across two.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2012-12-31'
+  source: Krizhevsky, Sutskever and Hinton (University of Toronto), "ImageNet Classification with Deep Convolutional Neural Networks", Advances in Neural Information Processing Systems 25 (NIPS 2012), pp. 1097-1105
+  url: https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+  kind: primary
+  quote: Therefore we spread the net across two GPUs.
+  retrieved: '2026-12-14'
+  saved: research/sources/neurips-2012-krizhevsky-sutskever-hinton.txt
+  note: 'The sentence before (in the saved text): "1.2 million training examples are enough to train networks which are too big to fit on one GPU." Next: "Current GPUs are particularly well-suited to cross-GPU parallelization".'
+- id: c177
+  fact: 'The 2012 paper: the network''s size was limited by GPU memory and training time, and the authors expected better results simply from faster GPUs.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2012-12-31'
+  source: Krizhevsky, Sutskever and Hinton (University of Toronto), "ImageNet Classification with Deep Convolutional Neural Networks", Advances in Neural Information Processing Systems 25 (NIPS 2012), pp. 1097-1105
+  url: https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+  kind: primary
+  quote: our results can be improved simply by waiting for faster GPUs and bigger datasets to become available.
+  retrieved: '2026-12-14'
+  saved: research/sources/neurips-2012-krizhevsky-sutskever-hinton.txt
+  note: 'Same passage: "the network’s size is limited mainly by the amount of memory available on current GPUs and by the amount of training time that we are willing to tolerate."'
+- id: c178
+  fact: 'What "direct customer" means in NVIDIA''s 10-K: anyone buying straight from NVIDIA, including board makers, distributors, contract manufacturers (ODMs), computer makers (OEMs), cloud providers (CSPs), AI model makers and system integrators.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Notes, Segment Information
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: We refer to customers who purchase products directly from NVIDIA as direct customers, such as AIBs, distributors, ODMs, OEMs, CSPs, AI model makers, and system integrators.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+  note: 'So the 22% and 14% buyers (c84) may be manufacturers or distributors that build for others: never call them cloud companies.'
+- id: c179
+  fact: 'Indirect customers buy through those direct customers: cloud providers, "neocloud" builders, AI model makers, enterprises and public bodies.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Notes, Segment Information
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: We refer to indirect customers as those who purchase products through our direct customers; indirect customers include CSPs, Neocloud builders, AI model makers, enterprises, and public sector entities.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+- id: c180
+  fact: 'What the Data Center platform is (fiscal 2026 10-K): computing and networking equipment, usually sold as whole racks of systems, plus software and services.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Business, Data Center
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: The platform consists of data center compute and networking infrastructure offerings typically delivered to customers as rack-scale systems, subsystems, or modules, along with software and services.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+- id: c181
+  fact: 'Inside those systems: NVIDIA''s GPUs, CPUs, connecting links (interconnects) and AI software.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Business, Data Center
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: Our Data Center infrastructure systems include supercomputing platforms and servers, bringing together our higher performance, energy efficient GPUs, CPUs, interconnects, and fully optimized AI and HPC software stacks.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+- id: c182
+  fact: 'Profit (net income) in fiscal 2018: 3.047 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 3047000000
+  unit: USD
+  as_of: '2018-01-28'
+  source: 'SEC EDGAR company facts (XBRL) for NVIDIA, our pull of 14 Dec 2026: Net income, 10-K filed 2020-02-20, accession 0001045810-20-000010, tag us-gaap:NetIncomeLoss'
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581020000010/
+  kind: primary
+  retrieved: '2026-12-14'
+  saved: research/data/edgar_NVDA.csv
+- id: c183
+  fact: 'Profit (net income) in fiscal 2019: 4.141 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 4141000000
+  unit: USD
+  as_of: '2019-01-27'
+  source: 'SEC EDGAR company facts (XBRL) for NVIDIA, our pull of 14 Dec 2026: Net income, 10-K filed 2021-02-26, accession 0001045810-21-000010, tag us-gaap:NetIncomeLoss'
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/
+  kind: primary
+  retrieved: '2026-12-14'
+  saved: research/data/edgar_NVDA.csv
+- id: c184
+  fact: 'Profit (net income) in fiscal 2020: 2.796 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2796000000
+  unit: USD
+  as_of: '2020-01-26'
+  source: 'SEC EDGAR company facts (XBRL) for NVIDIA, our pull of 14 Dec 2026: Net income, 10-K filed 2022-03-18, accession 0001045810-22-000036, tag us-gaap:NetIncomeLoss'
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/
+  kind: primary
+  retrieved: '2026-12-14'
+  saved: research/data/edgar_NVDA.csv
+- id: c185
+  fact: 'Profit (net income) in fiscal 2021: 4.332 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 4332000000
+  unit: USD
+  as_of: '2021-01-31'
+  source: 'SEC EDGAR company facts (XBRL) for NVIDIA, our pull of 14 Dec 2026: Net income, 10-K filed 2023-02-24, accession 0001045810-23-000017, tag us-gaap:NetIncomeLoss'
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/
+  kind: primary
+  retrieved: '2026-12-14'
+  saved: research/data/edgar_NVDA.csv
+- id: c186
+  fact: 'Profit (net income) in fiscal 2024: 29.760 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 29760000000
+  unit: USD
+  as_of: '2024-01-28'
+  source: 'SEC EDGAR company facts (XBRL) for NVIDIA, our pull of 14 Dec 2026: Net income, 10-K filed 2026-02-25, accession 0001045810-26-000021, tag us-gaap:NetIncomeLoss'
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+  kind: primary
+  retrieved: '2026-12-14'
+  saved: research/data/edgar_NVDA.csv
+- id: c187
+  fact: 'Profit (net income) in fiscal 2025: 72.880 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 72880000000
+  unit: USD
+  as_of: '2025-01-26'
+  source: 'SEC EDGAR company facts (XBRL) for NVIDIA, our pull of 14 Dec 2026: Net income, 10-K filed 2026-02-25, accession 0001045810-26-000021, tag us-gaap:NetIncomeLoss'
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/
+  kind: primary
+  retrieved: '2026-12-14'
+  saved: research/data/edgar_NVDA.csv
+- id: c188
+  fact: 'Total sales in fiscal 2014 (year to 26 Jan 2014): 4.13 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 4130000000
+  unit: USD
+  as_of: '2014-01-26'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2016, filed 17 Mar 2016, accession 0001045810-16-000205; Notes, revenue by specialized market (in millions; fiscal 2016, 2015, 2014)
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581016000205/nvda-2016x10k.htm
+  kind: primary
+  quote: Total revenue | $ | 5,010 | $ | 4,682 | $ | 4,130
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2016-extract.txt
+- id: c189
+  fact: 'Our sum: data centres were about 5% of sales in fiscal 2014.'
+  says: []
+  used_in:
+  - outline
+  value: 4.8
+  unit: percent
+  as_of: '2014-01-26'
+  kind: own
+  calc: c60 / c188 * 100
+- id: c190
+  fact: 'Our sum: data-centre share of sales in fiscal 2018.'
+  says: []
+  used_in:
+  - outline
+  value: 19.9
+  unit: percent
+  as_of: '2018-01-28'
+  kind: own
+  calc: c62 / c89 * 100
+- id: c191
+  fact: 'Our sum: data-centre share of sales in fiscal 2019.'
+  says: []
+  used_in:
+  - outline
+  value: 25.0
+  unit: percent
+  as_of: '2019-01-27'
+  kind: own
+  calc: c63 / c90 * 100
+- id: c192
+  fact: 'Our sum: data-centre share of sales in fiscal 2020.'
+  says: []
+  used_in:
+  - outline
+  value: 27.3
+  unit: percent
+  as_of: '2020-01-26'
+  kind: own
+  calc: c64 / c91 * 100
+- id: c193
+  fact: 'Our sum: data-centre share of sales in fiscal 2021.'
+  says: []
+  used_in:
+  - outline
+  value: 40.2
+  unit: percent
+  as_of: '2021-01-31'
+  kind: own
+  calc: c65 / c92 * 100
+- id: c194
+  fact: 'Our sum: data-centre share of sales in fiscal 2022.'
+  says: []
+  used_in:
+  - outline
+  value: 39.4
+  unit: percent
+  as_of: '2022-01-30'
+  kind: own
+  calc: c66 / c93 * 100
+- id: c195
+  fact: 'Our sum: data-centre share of sales in fiscal 2023.'
+  says: []
+  used_in:
+  - outline
+  value: 55.6
+  unit: percent
+  as_of: '2023-01-29'
+  kind: own
+  calc: c67 / c94 * 100
+- id: c196
+  fact: 'Our sum: data-centre share of sales in fiscal 2024.'
+  says: []
+  used_in:
+  - outline
+  value: 78.0
+  unit: percent
+  as_of: '2024-01-28'
+  kind: own
+  calc: c68 / c95 * 100
+- id: c197
+  fact: 'Our sum: data-centre share of sales in fiscal 2025.'
+  says: []
+  used_in:
+  - outline
+  value: 88.3
+  unit: percent
+  as_of: '2025-01-26'
+  kind: own
+  calc: c69 / c96 * 100
+- id: c198
+  fact: Fiscal 2027 is a 53-week year ending on the last Sunday in January, that is Sunday 31 Jan 2027; its fourth quarter has 14 weeks.
+  says: []
+  used_in:
+  - outline
+  as_of: '2027-01-31'
+  source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, accession 0001045810-26-000101; Notes, Note 1
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+  kind: primary
+  quote: Fiscal year 2027 is a 53-week year, and fiscal year 2026 was a 52-week year, both ending on the last Sunday in January.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10q-2026-10-25.htm
+  stale_after: '2027-02-15'
+  note: 'The 10-Q gives the rule, not the date: 31 Jan 2027 is our reading of the calendar (it is a Sunday). Same paragraph: "The fourth quarter of fiscal year 2027 will be a 14-week quarter." No filing gives a date for the fiscal 2027 results or 10-K (the fiscal 2026 10-K was filed 25 Feb 2026, c97''s source).'
+- id: c199
+  fact: 'Gross margin in fiscal 2017: 58.8% (sales minus the cost of making them, as a share of sales).'
+  says: []
+  used_in:
+  - outline
+  value: 58.8
+  unit: percent
+  as_of: '2017-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2017, filed 1 Mar 2017, accession 0001045810-17-000027; Item 7, MD&A summary table
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581017000027/nvda-2017x10k.htm
+  kind: primary
+  quote: Gross margin | 58.8 | % | 56.1 | %
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2017-extract.txt
+- id: c200
+  fact: 'Gross margin in fiscal 2026: 71.1% (75.0% in fiscal 2025).'
+  says: []
+  used_in:
+  - outline
+  value: 71.1
+  unit: percent
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 7, MD&A summary table
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: Gross margin | 71.1 | % | 75.0 | %
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+- id: c201
+  fact: 'NVIDIA''s own warning about those commitments: if it misjudges demand it may not be able to cut them in time, or at all.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-25'
+  source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, accession 0001045810-26-000101; Part II, Item 1A, Risk Factors
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/
+  kind: primary
+  quote: If we inaccurately estimate demand, or our customers change orders, as we have experienced in the past, we may not be able to reduce our supply commitments in time, at the same rate, or at all.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10q-2026-10-25.htm
+  stale_after: '2027-02-15'
+- id: c202
+  fact: At the IPO the prospectus lists Huang, President, CEO and director, as 35 (ages as of 31 Dec 1998).
+  says: []
+  used_in:
+  - outline
+  value: 35
+  unit: years
+  as_of: '1998-12-31'
+  source: NVIDIA Corporation, final IPO prospectus (Form 424B4), filed 22 Jan 1999, accession 0001012870-99-000192; Management (table "as of December 31, 1998")
+  url: https://www.sec.gov/Archives/edgar/data/1045810/0001012870-99-000192.txt
+  kind: primary
+  quote: Jen-Hsun Huang.............. 35 President, Chief Executive Officer and Director
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
+- id: c203
+  fact: Before NVIDIA, Huang designed microprocessors at AMD (1983-85), then worked at LSI Logic (1985-93), most recently running its Coreware unit.
+  says: []
+  used_in:
+  - outline
+  as_of: '1993-04-01'
+  source: NVIDIA Corporation, final IPO prospectus (Form 424B4), filed 22 Jan 1999, accession 0001012870-99-000192; Management
+  url: https://www.sec.gov/Archives/edgar/data/1045810/0001012870-99-000192.txt
+  kind: primary
+  quote: From 1983 to 1985, Mr. Huang was a microprocessor designer for Advanced Micro Devices, a semiconductor company.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
+  note: 'Same paragraph: "From 1985 to 1993, Mr. Huang was employed at LSI Logic Corporation, a computer chip manufacturer, where he held a variety of positions, most recently as Director of Coreware business unit responsible for LSI''s \"system-on-a-chip\" strategy."'
+- id: c204
+  fact: 'Huang''s degrees: a bachelor''s in electrical engineering from Oregon State and a master''s in electrical engineering from Stanford.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1998-12-31'
+  source: NVIDIA Corporation, final IPO prospectus (Form 424B4), filed 22 Jan 1999, accession 0001012870-99-000192; Management
+  url: https://www.sec.gov/Archives/edgar/data/1045810/0001012870-99-000192.txt
+  kind: primary
+  quote: Mr. Huang holds a B.S.E.E. degree from Oregon State University and an M.S.E.E. degree from Stanford University.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
+- id: c205
+  fact: 'Chris Malachowsky, co-founder, Vice President of Engineering, 39 at the IPO: before NVIDIA a senior engineer at Sun Microsystems (1987-93) and at Hewlett-Packard (1980-86); co-inventor of Sun''s GX graphics; 39 patents; degrees from the University of Florida and Santa Clara University.'
+  says: []
+  used_in:
+  - outline
+  value: 39
+  unit: years
+  as_of: '1998-12-31'
+  source: NVIDIA Corporation, final IPO prospectus (Form 424B4), filed 22 Jan 1999, accession 0001012870-99-000192; Management
+  url: https://www.sec.gov/Archives/edgar/data/1045810/0001012870-99-000192.txt
+  kind: primary
+  quote: Chris A. Malachowsky co-founded the Company in April 1993 and has been Vice President, Engineering for the Company since that time.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
+  note: 'Age row of the table: "Chris A. Malachowsky........ 39 Vice President, Engineering". Same paragraph: "Mr. Malachowsky was a co-inventor of Sun Microsystems'' GX graphics architecture and has authored 39 patents, most of which relate to graphics."'
+- id: c206
+  fact: 'Curtis Priem, co-founder, Chief Technical Officer, 39 at the IPO: before NVIDIA he designed Sun''s GX graphics products (1986-93) and, earlier, IBM''s Professional Graphics Adapter; 70 patents; degree from Rensselaer.'
+  says: []
+  used_in:
+  - outline
+  value: 39
+  unit: years
+  as_of: '1998-12-31'
+  source: NVIDIA Corporation, final IPO prospectus (Form 424B4), filed 22 Jan 1999, accession 0001012870-99-000192; Management
+  url: https://www.sec.gov/Archives/edgar/data/1045810/0001012870-99-000192.txt
+  kind: primary
+  quote: Mr. Priem was Senior Staff Engineer at Sun Microsystems where he architected the GX graphics products, including the world's first single chip GUI accelerator.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
+  note: 'Age row: "Curtis R. Priem............. 39 Chief Technical Officer". Earlier job, same paragraph: "where he architected IBM''s Professional Graphics Adapter, the PC industry''s first graphics processor" ("first" is the prospectus''s claim). "Mr. Priem has authored 70 patents, all of which relate to graphics and I/O."'
+- id: c207
+  fact: 'Staff before the IPO: 184 employees on 25 Oct 1998 (97 in engineering), up from 71 a year earlier.'
+  says: []
+  used_in:
+  - outline
+  value: 184
+  unit: employees
+  as_of: '1998-10-25'
+  source: NVIDIA Corporation, final IPO prospectus (Form 424B4), filed 22 Jan 1999, accession 0001012870-99-000192; Business, Employees
+  url: https://www.sec.gov/Archives/edgar/data/1045810/0001012870-99-000192.txt
+  kind: primary
+  quote: As of October 25, 1998, the Company had 184 employees, 97 of whom were engaged in engineering and 87 of whom were engaged in sales, marketing, operations and administrative positions.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
+  note: 'Risk Factors: "184 employees as compared to 71 employees as of September 28, 1997".'
+- id: c208
+  fact: 'Staff at the end of fiscal 2026: about 42,000 employees in 38 countries, 31,000 of them in research and development.'
+  says: []
+  used_in:
+  - outline
+  value: 42000
+  unit: employees
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Human Capital
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: As of the end of fiscal year 2026, we had approximately 42,000 employees in 38 countries; 31,000 were engaged in research and development and 11,000 were engaged in sales, marketing, operations, and administrative positions.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+- id: c209
+  fact: On 5 Mar 2000 NVIDIA agreed with Microsoft to develop graphics chips for a Microsoft product then under development; Microsoft was to pay 200 million dollars in advance in April 2000.
+  says: []
+  used_in:
+  - outline
+  value: 200000000
+  unit: USD
+  as_of: '2000-03-05'
+  source: NVIDIA Corporation, Annual Report on Form 10-K405 for fiscal 2000 (year to 30 Jan 2000), filed 13 Mar 2000, accession 0001012870-00-001346; Item 1, Business, "Microsoft Product"
+  url: https://www.sec.gov/Archives/edgar/data/1045810/0001012870-00-001346.txt
+  kind: primary
+  quote: The agreement provides that in April 2000, Microsoft will pay us $200 million as an advance against graphics chip purchases and for licensing our technology.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2000.txt
+  note: 'The fiscal 2000 10-K does not name the product. The fiscal 2003 10-K names it: "we sell a two-processor chipset for use in the Xbox video game console" (row xbox03). The advance was against chip purchases, not a gift.'
+- id: c210
+  fact: By fiscal 2003 NVIDIA was selling the two-chip set inside Microsoft's Xbox console; a pricing dispute went to arbitration and was settled on 6 Feb 2003.
+  says: []
+  used_in:
+  - outline
+  as_of: '2003-01-26'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2003, filed 25 Apr 2003, accession 0001045969-03-001196; Item 1, Business; Item 3
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104596903001196/d10k.htm
+  kind: primary
+  quote: In addition, we sell a two-processor chipset for use in the Xbox video game console.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2003-extract.txt
+  note: 'Same filing: "On February 6, 2003, NVIDIA and Microsoft announced that the companies had settled all issues related to pricing of the Microsoft X..." and fiscal 2003 "included $40,365 [thousand] in additional revenue related to our settlement of our arbitration with Microsoft regarding Xbox pricing."'
+- id: c211
+  fact: '24 May 2023: NVIDIA reported 7.19 billion dollars of sales for the quarter to 30 Apr 2023, down 13% on a year earlier.'
+  says: []
+  used_in:
+  - outline
+  value: 7190000000
+  unit: USD
+  as_of: '2023-04-30'
+  source: NVIDIA Corporation, Form 8-K filed 24 May 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for First Quarter Fiscal 2024", dated 24 May 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24pr.htm
+  kind: primary
+  quote: today reported revenue for the first quarter ended April 30, 2023, of $7.19 billion, down 13% from a year ago and up 19% from the previous quarter.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
+- id: c212
+  fact: 'Data-centre sales in that quarter: a record 4.28 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 4280000000
+  unit: USD
+  as_of: '2023-04-30'
+  source: NVIDIA Corporation, Form 8-K filed 24 May 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for First Quarter Fiscal 2024", dated 24 May 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24pr.htm
+  kind: primary
+  quote: First-quarter revenue was a record $4.28 billion, up 14% from a year ago and up 18% from the previous quarter.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
+  note: This line sits under the release's "Data Center" heading.
+- id: c213
+  fact: 'In the same release NVIDIA forecast 11.00 billion dollars of sales for the next quarter, plus or minus 2%: about half as much again.'
+  says: []
+  used_in:
+  - outline
+  value: 11000000000
+  unit: USD
+  as_of: '2023-05-24'
+  source: NVIDIA Corporation, Form 8-K filed 24 May 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for First Quarter Fiscal 2024", dated 24 May 2023; Outlook for the second quarter of fiscal 2024
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24pr.htm
+  kind: primary
+  quote: Revenue is expected to be $11.00 billion, plus or minus 2%.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
+- id: c214
+  fact: 'Our sum: the forecast was 53% above the quarter just reported.'
+  says: []
+  used_in:
+  - outline
+  value: 53
+  unit: percent
+  as_of: '2023-05-24'
+  kind: own
+  calc: (c213 / c211 - 1) * 100
+- id: c215
+  fact: 'Huang''s words that day: two transitions at once, accelerated computing and generative AI; supply being raised to meet "surging demand".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-05-24'
+  source: NVIDIA Corporation, Form 8-K filed 24 May 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for First Quarter Fiscal 2024", dated 24 May 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24pr.htm
+  kind: primary
+  quote: “The computer industry is going through two simultaneous transitions — accelerated computing and generative AI,” said Jensen Huang, founder and CEO of NVIDIA.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
+  note: 'Next paragraph, his words: "We are significantly increasing our supply to meet surging demand for them," (the data-centre products: H100, Grace, NVLink, InfiniBand, BlueField-3).'
+- id: c216
+  fact: 'Huang, 24 May 2023: supply being increased to meet surging demand.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-05-24'
+  source: NVIDIA Corporation, Form 8-K filed 24 May 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for First Quarter Fiscal 2024", dated 24 May 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24pr.htm
+  kind: primary
+  quote: We are significantly increasing our supply to meet surging demand for them,” he said.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
+- id: c217
+  fact: '23 Aug 2023: actual sales for the quarter to 30 Jul 2023 were 13.51 billion dollars, above the 11.00 billion forecast, and up 101% on a year earlier.'
+  says: []
+  used_in:
+  - outline
+  value: 13510000000
+  unit: USD
+  as_of: '2023-07-30'
+  source: NVIDIA Corporation, Form 8-K filed 23 Aug 2023, Exhibit 99.1, press release on second quarter fiscal 2024 results, dated 23 Aug 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000171/q2fy24pr.htm
+  kind: primary
+  quote: today reported revenue for the second quarter ended July 30, 2023, of $13.51 billion, up 101% from a year ago and up 88% from the previous quarter.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-08-23-q2fy24-results.txt
+- id: c218
+  fact: 'Our sum: actual sales beat NVIDIA''s own forecast by about 23%.'
+  says: []
+  used_in:
+  - outline
+  value: 23
+  unit: percent
+  as_of: '2023-07-30'
+  kind: own
+  calc: (c217 / c213 - 1) * 100
+- id: c219
+  fact: 'Data-centre sales in that quarter: a record 10.32 billion dollars, up 141% on the quarter before.'
+  says: []
+  used_in:
+  - outline
+  value: 10320000000
+  unit: USD
+  as_of: '2023-07-30'
+  source: NVIDIA Corporation, Form 8-K filed 23 Aug 2023, Exhibit 99.1, press release on second quarter fiscal 2024 results, dated 23 Aug 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000171/q2fy24pr.htm
+  kind: primary
+  quote: Second-quarter revenue was a record $10.32 billion, up 141% from the previous quarter and up 171% from a year ago.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-08-23-q2fy24-results.txt
+  note: Under the release's "Data Center" heading.
+- id: c220
+  fact: 'Huang, 23 Aug 2023: "A new computing era has begun."'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-08-23'
+  source: NVIDIA Corporation, Form 8-K filed 23 Aug 2023, Exhibit 99.1, press release on second quarter fiscal 2024 results, dated 23 Aug 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000171/q2fy24pr.htm
+  kind: primary
+  quote: “A new computing era has begun. Companies worldwide are transitioning from general-purpose to accelerated computing and generative AI,” said Jensen Huang, founder and CEO of NVIDIA.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-08-23-q2fy24-results.txt
+  note: 'Next paragraph, his words: "During the quarter, major cloud service providers announced massive NVIDIA H100 AI infrastructures. ... The race is on to adopt generative AI,"'
+- id: c221
+  fact: 'Huang, 23 Aug 2023: "The race is on to adopt generative AI."'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-08-23'
+  source: NVIDIA Corporation, Form 8-K filed 23 Aug 2023, Exhibit 99.1, press release on second quarter fiscal 2024 results, dated 23 Aug 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000171/q2fy24pr.htm
+  kind: primary
+  quote: The race is on to adopt generative AI,” he said.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-08-23-q2fy24-results.txt
+- id: c222
+  fact: '23 Aug 2023: NVIDIA forecast 16.00 billion dollars for the next quarter.'
+  says: []
+  used_in:
+  - outline
+  value: 16000000000
+  unit: USD
+  as_of: '2023-08-23'
+  source: NVIDIA Corporation, Form 8-K filed 23 Aug 2023, Exhibit 99.1, press release on second quarter fiscal 2024 results, dated 23 Aug 2023; Outlook for the third quarter of fiscal 2024
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000171/q2fy24pr.htm
+  kind: primary
+  quote: Revenue is expected to be $16.00 billion, plus or minus 2%.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-08-23-q2fy24-results.txt
+- id: c223
+  fact: '21 Nov 2023: actual sales for the quarter to 29 Oct 2023 were 18.12 billion dollars, up 206% on a year earlier.'
+  says: []
+  used_in:
+  - outline
+  value: 18120000000
+  unit: USD
+  as_of: '2023-10-29'
+  source: NVIDIA Corporation, Form 8-K filed 21 Nov 2023, Exhibit 99.1, press release on third quarter fiscal 2024 results, dated 21 Nov 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000225/q3fy24pr.htm
+  kind: primary
+  quote: today reported revenue for the third quarter ended October 29, 2023, of $18.12 billion, up 206% from a year ago and up 34% from the previous quarter.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-11-21-q3fy24-results.txt
+- id: c224
+  fact: 'Our sum: quarterly sales went from 7.19 to 18.12 billion dollars in two quarters, about 2.5 times.'
+  says: []
+  used_in:
+  - outline
+  value: 2.5
+  unit: times
+  as_of: '2023-10-29'
+  kind: own
+  calc: c223 / c211
+- id: c225
+  fact: 'The fiscal 2024 10-K on what drove data-centre sales (up 217%): demand from enterprise software and consumer internet applications and several industries.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-01-28'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2024, filed 21 Feb 2024, accession 0001045810-24-000029; Item 7, MD&A
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm
+  kind: primary
+  quote: Data Center revenue for fiscal year 2024 was up 217%. Strong demand was driven by enterprise software and consumer internet applications, and multiple industry verticals including automotive, financial services, and healthcare.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2024-extract.txt
+- id: c226
+  fact: 'Who was buying: in the last quarter of fiscal 2024 large cloud providers were more than half of data-centre sales; NVIDIA estimated about 40% of the year''s data-centre sales were for AI inference (running trained models).'
+  says: []
+  used_in:
+  - outline
+  value: 40
+  unit: percent
+  as_of: '2024-01-28'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2024, filed 21 Feb 2024, accession 0001045810-24-000029; Item 7, MD&A
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm
+  kind: primary
+  quote: In the fourth quarter of fiscal year 2024, large cloud providers represented more than half of our Data Center revenue, supporting both internal workloads and external customers.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2024-extract.txt
+  note: 'Same paragraph: "We estimate that in fiscal year 2024, approximately 40% of Data Center revenue was for AI inference." Also: products "optimized for generative AI, LLMs and other AI workloads".'
+- id: c227
+  fact: 'NVIDIA''s own caution in the same 10-K: generative AI drove demand, but the long-term path is unknown and its effect hard to measure.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-01-28'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2024, filed 21 Feb 2024, accession 0001045810-24-000029; Item 1A, Risk Factors
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm
+  kind: primary
+  quote: Recent technologies, such as generative AI models, have emerged, and while they have driven increased demand for Data Center, the long-term trajectory is unknown.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2024-extract.txt
+- id: c228
+  fact: 'The fiscal 2026 10-K: data-centre sales up 68%, driven by "accelerated computing and AI".'
+  says: []
+  used_in:
+  - outline
+  value: 68
+  unit: percent
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 7, MD&A
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: Data Center revenue for fiscal year 2026 was up 68% from a year ago. The strong year-on-year growth was driven by the major platform shifts – accelerated computing and AI.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  stale_after: '2027-02-15'
+- id: c229
+  fact: 'The first 10-K to name deep learning is the fiscal 2015 one (filed 12 Mar 2015): Tesla chips "for researchers, deep learning and big-data analysts".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2015-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2015, filed 12 Mar 2015, accession 0001045810-15-000036; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581015000036/nvda-2015x10k.htm
+  kind: primary
+  quote: Tesla for researchers, deep learning and big-data analysts
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2015-extract.txt
+  note: '"First" = among the 10-Ks we searched: fiscal 2014 (0 mentions of deep learning, machine learning, artificial intelligence or neural network; row dl14none), and the fiscal 2007, 2008, 2010 and 2012 extracts'' full filings (0 mentions of "deep learning"). Fiscal 2009, 2011 and 2013 were not searched: say "by fiscal 2015", not "the first time".'
+- id: c230
+  fact: The fiscal 2014 10-K (filed 13 Mar 2014) does not mention deep learning, machine learning, artificial intelligence or neural networks at all.
+  says: []
+  used_in:
+  - outline
+  as_of: '2014-01-26'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2014, filed 13 Mar 2014, accession 0001045810-14-000030 (word search of the whole filing)
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581014000030/nvda-2014x10k.htm
+  kind: primary
+  quote: '"deep learning": 0'
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2014-search.txt
+  note: Our word search of the whole filing, kept as a file. A search result, not a quote from the filing.
+- id: c231
+  fact: '5 Apr 2016: NVIDIA unveiled the DGX-1, which it called the world''s first deep learning supercomputer: a complete system with hardware and software, on sale in the US from June 2016.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-04-05'
+  source: NVIDIA Newsroom (NVIDIA's own site), press release "NVIDIA Launches World's First Deep Learning Supercomputer", 5 Apr 2016
+  url: https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-deep-learning-supercomputer
+  kind: primary
+  quote: NVIDIA today unveiled the NVIDIA® DGX-1™ , the world's first deep learning supercomputer to meet the unlimited computing demands of artificial intelligence.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-newsroom-2016-04-05-dgx1.txt
+  note: '"World''s first" is NVIDIA''s claim. Same release: "General availability for the NVIDIA DGX-1 deep learning system in the United States is in June". The fiscal 2017 10-K then lists "our DGX AI supercomputer, a purpose-built system for deep learning".'
+- id: c232
+  fact: Huang at the DGX-1 launch, 5 Apr 2016.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-04-05'
+  source: NVIDIA Newsroom (NVIDIA's own site), press release "NVIDIA Launches World's First Deep Learning Supercomputer", 5 Apr 2016
+  url: https://nvidianews.nvidia.com/news/nvidia-launches-world-s-first-deep-learning-supercomputer
+  kind: primary
+  quote: '"Artificial intelligence is the most far-reaching technological advancement in our lifetime," said Jen-Hsun Huang, CEO and co-founder of NVIDIA.'
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-newsroom-2016-04-05-dgx1.txt
+- id: c233
+  fact: '11 Mar 2019: NVIDIA announced it would buy Mellanox for 125 dollars a share in cash, an enterprise value of about 6.9 billion dollars, during fiscal 2020, the year its sales fell 7% (c131).'
+  says: []
+  used_in:
+  - outline
+  value: 6900000000
+  unit: USD
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation, Form 8-K filed 11 Mar 2019, Exhibit 99.1, joint press release "NVIDIA to Acquire Mellanox for $6.9 Billion", dated 11 Mar 2019
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: NVIDIA will acquire all of the issued and outstanding common shares of Mellanox for $125 per share in cash, representing a total enterprise value of approximately $6.9 billion.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
+  note: 'Three figures, three meanings: about 6.9bn enterprise value (this release), 125 dollars a share (c73), 7.13bn total paid at completion on 27 Apr 2020 (c74). Announced 11 Mar 2019, i.e. in fiscal 2020 (the year to 26 Jan 2020), when sales fell from 11.7 to 10.9 billion (c90, c91, c131).'
+- id: c234
+  fact: 'Huang''s own reason for buying Mellanox (11 Mar 2019): AI and data science were driving demand on data centres.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation, Form 8-K filed 11 Mar 2019, Exhibit 99.1, joint press release "NVIDIA to Acquire Mellanox for $6.9 Billion", dated 11 Mar 2019
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: “The emergence of AI and data science, as well as billions of simultaneous computer users, is fueling skyrocketing demand on the world’s datacenters,” said Jensen Huang, founder and CEO of NVIDIA.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
+  note: 'He goes on: "Addressing this demand will require holistic architectures that connect vast numbers of fast computing nodes over intelligent networking fabrics to form a giant datacenter-scale compute engine."'
+- id: c235
+  fact: 'The fiscal 2026 10-K: Huang has been President, CEO and a director since NVIDIA began in 1993 (until the November 2026 events, c143-c148).'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Information About Our Executive Officers
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: Jen-Hsun Huang co-founded NVIDIA in 1993 and has served as our President, Chief Executive Officer, and a member of the Board of Directors since our inception.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  note: The 1999 prospectus says the same of 1993-1999 (c02); every earnings release above calls him "founder and CEO".

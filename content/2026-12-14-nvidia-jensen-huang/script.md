@@ -1,4 +1,4 @@
-# How Jensen Huang Turned $40,000 Into NVIDIA: script draft 1 (<date>)
+# Jensen Huang's Three Bets: How NVIDIA Grew 31 Times: script draft 1 (<date>)
 
 One paragraph per line: `[visual note for the picture plan] spoken words`. Paragraphs 0..N-1 (the hook; N = HOOK_PARAGRAPHS in
 visuals/spec.py, 4 in the starter) get one scene each in visuals/hook_page.py; every later paragraph gets one entry in visuals/spec.py, one step per sentence.

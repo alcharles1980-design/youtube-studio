@@ -1,0 +1,6 @@
+NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2014, filed 13 Mar 2014, accession 0001045810-14-000030. URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581014000030/nvda-2014x10k.htm
+Retrieved 2026-12-14 by the source-researcher. Search result kept instead of an extract: in the plain-text conversion of the whole filing, the words below occur this many times (case-insensitive):
+  "deep learning": 0
+  "machine learning": 0
+  "artificial intelligence": 0
+  "neural network": 0

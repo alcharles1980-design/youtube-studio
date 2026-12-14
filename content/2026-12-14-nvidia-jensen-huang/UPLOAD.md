@@ -1,4 +1,4 @@
-# Upload package: How Jensen Huang Turned $40,000 Into NVIDIA
+# Upload package: Jensen Huang's Three Bets: How NVIDIA Grew 31 Times
 
 File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, <length>)
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below

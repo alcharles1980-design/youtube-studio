@@ -31,3 +31,63 @@
      - **Nine months to 25 Oct 2026:** 293.7bn, +99% (c76-c79); quarter 115.8bn and 93% from data centres (c75, c80, c81); supply commitments 390bn (c169).
      - **November 2026:** **8 Nov** investigation (c142); **11/12 Nov** resignation (c143, c144); interim CEO and chair (c145); 17 Nov committee (c146); 19 Nov export rule (c166); **22/23 Nov** reinstatement (c147, c148, c150-c152), 11 days out (c149); investigation ongoing (c153); 3 Dec Senate hearing (c160); 10 Dec House testimony scheduled (c161); 9 Dec 10-Q with material weaknesses (c154-c156, c163); investigations, lawsuits and key-person risk (c157, c159, c162).
 5. **Definition of done met:** Yes for the ledger. Every number, date and quote for the planned story (A-G and the timeline) has a row, and 83% of rows are on primary sources. Two limits are open: scope stays `[Hook]` because contract_check refuses `[outline]` (it is not a section of script.md), and `says` stays empty until the script exists. The fact-checker has not yet reviewed it.
+
+## Added for the outline, 14 Dec
+41 new rows, **c170-c210**; the ledger now has **210 rows: 172 primary (82%), 38 our own, 0 secondary**. Ids c01-c169 are unchanged. No new SEC requests were needed: every new row comes from documents already fetched. I added the needed paragraphs to the kept extracts for fiscal 2003, 2017 and 2026. All 128 quotes were checked against their saved copies. `contract_check --stage script`: 0 FAIL, 2 WARN (the same two: scope, no script). `facts.py check`: PASS. 52 rows now carry `stale_after`; 22 are sensitive.
+
+**New rows by request:**
+1. **What a GPU does:** c170 (parallel processing on tens of thousands of cores, fiscal 2026 10-K); c171 ("excel at parallel workloads"); c172 (NVIDIA's own 2017 claim of 10-75x against CPUs); c173 (CUDA in 2006 opened that to other work). Also c174: NVIDIA's own "Big Bang" words for AlexNet. These are company claims: say "NVIDIA says".
+2. **Why GPUs suited the 2012 network, from the paper:** c175 (they wrote their own GPU code for training); c176 (the net was too big for one GPU, so they spread it across two); c177 (size limited by GPU memory and time; "waiting for faster GPUs").
+3. **Customers:** c178 ("direct customer" includes board makers, distributors, ODMs, OEMs, cloud providers, AI model makers and system integrators, so c84's 22% and 14% may not be cloud companies); c179 (indirect customers).
+4. **What a data-centre buyer pays for:** c180 (rack-scale systems, networking, software, services); c181 (GPUs, CPUs, interconnects, software).
+5. **Profit for the missing years:** c182-c187 (fiscal 2018, 2019, 2020, 2021, 2024, 2025, from the pull). With c98-c101 the chart now has all ten years.
+6. **Data-centre share of sales:** c189 (fiscal 2014, 4.8%, using c188 for fiscal 2014 total sales of $4.13bn); c190-c197 (fiscal 2018-2025: 19.9, 25.0, 27.3, 40.2, 39.4, 55.6, 78.0, 88.3%). The line dips once: fiscal 2022 (39.4%) is below fiscal 2021 (40.2%).
+7. **c149:** now `sensitive: true`, `stale_after: 2026-12-28`.
+8. **Fiscal 2027 year end:** c198. The 10-Q gives the rule (a 53-week year ending on the last Sunday in January), and our calendar reading of that rule is Sunday 31 Jan 2027. **No filing gives a date for the fiscal 2027 results or 10-K.** Say "not yet announced". For reference only, not a promise: the fiscal 2026 10-K was filed 25 Feb 2026.
+9. **Gross margin:** c199 (fiscal 2017, 58.8%); c200 (fiscal 2026, 71.1%; 75.0% in fiscal 2025).
+10. **Risk words on supply commitments:** c201. NVIDIA may be unable to reduce them "in time, at the same rate, or at all". It goes with c169.
+11. **How it began:**
+    - Huang: c202 (35 at the IPO, ages as of 31 Dec 1998); c203 (AMD 1983-85, LSI Logic 1985-93); c204 (Oregon State BSEE, Stanford MSEE).
+    - Malachowsky: c205 (39; VP Engineering; Sun 1987-93, HP 1980-86; co-inventor of Sun's GX graphics; 39 patents).
+    - Priem: c206 (39; CTO; Sun 1986-93, architect of the GX products; earlier IBM's Professional Graphics Adapter; 70 patents). The "first" claims are the prospectus's own words.
+    - Staff: c207 (184 employees on 25 Oct 1998, 71 a year earlier); c208 (about 42,000 at the end of fiscal 2026).
+    - Microsoft: c209 (agreement of 5 Mar 2000; $200m advance due April 2000, against chip purchases). The fiscal 2000 10-K does not name the product. c210 (the fiscal 2003 10-K names the Xbox chipset; the pricing arbitration was settled on 6 Feb 2003).
+
+**Could not source:** a filed date for the fiscal 2027 results or 10-K (none exists yet). Not found in what I read: the ages and degrees of Malachowsky and Priem beyond what the prospectus states (Priem's age is in the table; his only degree listed is a BSEE from Rensselaer). Also not found: the Xbox's name in any filing before fiscal 2003.
+
+**Timeline additions in date order:** 1980-93 the founders' earlier careers (c203, c205, c206); Sep 1997 to Oct 1998, staff from 71 to 184 (c207); 31 Dec 1998, ages 35, 39 and 39 (c202, c205, c206); 5 Mar 2000, the Microsoft agreement (c209); 6 Feb 2003, the Xbox pricing settlement (c210); fiscal 2014-2026, the yearly data-centre share (c189-c197, c83, c82); fiscal 2026, 42,000 staff (c208); 31 Jan 2027, the end of fiscal 2027 (c198).
+
+### Second ask list (items 12-16), 14 Dec: c211-c235
+I added 25 rows. The ledger is now **235 rows: 194 primary (83%), 41 our own**. I used 10 more SEC requests (about 41 in all) and one NVIDIA newsroom page. All 150 quotes match their saved copies. `contract_check --stage script`: 0 FAIL, 2 WARN (unchanged: scope, no script). `facts.py check`: PASS.
+New kept sources:
+- three earnings releases from 2023 (8-K exhibits)
+- the Mellanox joint press release (2019)
+- the DGX-1 newsroom release (2016)
+- a fiscal 2015 10-K extract
+- a fiscal 2014 10-K word search
+- additions to the fiscal 2017, 2024 and 2026 extracts
+
+**New rows by request:**
+- **12. The moment demand showed up:**
+  - **24 May 2023:** quarter sales $7.19bn, down 13% (c211); data centres a record $4.28bn (c212); forecast for the next quarter $11.00bn (c213), 53% above the quarter just reported (c214, our sum). Huang: "two simultaneous transitions — accelerated computing and generative AI" (c215); supply raised "to meet surging demand" (c216).
+  - **23 Aug 2023:** actual sales $13.51bn (c217), 23% above NVIDIA's own forecast (c218, our sum); data centres $10.32bn, +141% in a quarter (c219). Huang: "A new computing era has begun" (c220); "The race is on to adopt generative AI" (c221). Next forecast $16.00bn (c222).
+  - **21 Nov 2023:** $18.12bn (c223); about 2.5 times in two quarters (c224, our sum).
+- **13. The cause in NVIDIA's words:**
+  - Fiscal 2024: data centres up 217%, driven by enterprise software, consumer internet and several industries (c225).
+  - Large cloud providers were more than half of data-centre sales in the last quarter of fiscal 2024; about 40% of the year's data-centre sales were for running trained models (c226).
+  - NVIDIA's own caution: "the long-term trajectory is unknown" (c227).
+  - Fiscal 2026: up 68%, "accelerated computing and AI" (c228).
+- **14. A decision and a person before the boom:**
+  - Deep learning first appears by fiscal 2015 in the 10-Ks searched (c229). The fiscal 2014 10-K has none (c230). Fiscal 2009, 2011 and 2013 were not searched, so say "by fiscal 2015".
+  - 5 Apr 2016: DGX-1, "the world's first deep learning supercomputer" in NVIDIA's words, on sale in the US from June 2016 (c231). Huang: "Artificial intelligence is the most far-reaching technological advancement in our lifetime" (c232).
+  - 11 Mar 2019: Mellanox at $125 a share, about $6.9bn enterprise value (c233), announced in fiscal 2020, the year sales fell 7% (c131). Huang's reason: AI and data science "fueling skyrocketing demand on the world’s datacenters" (c234).
+- **15. Huang's role:** c235 (fiscal 2026 10-K: President, CEO and director since 1993). With c02 (1999) and the earnings releases ("founder and CEO", 2023), his own quotes now mark bet three in 2016 (c232), 2019 (c234) and 2023 (c215, c220).
+- **16.** The fiscal 2026 headcount is c208 (about 42,000; the IPO figure is c207, 184). The first year above $100bn is fiscal 2025 (c96, with c95 for fiscal 2024 below it, from the pull).
+
+**Best "moment" for bet three:** on 24 May 2023 NVIDIA forecast $11.00bn for a quarter after reporting $7.19bn, and Huang named generative AI. Three months later the quarter came in at $13.51bn, with data centres up 141% in one quarter (c211-c221).
+
+**Could not source:**
+- A shareholder letter from Huang (none read).
+- The DGX-1's price (not in the release).
+- Whether the deep-learning mention in the fiscal 2015 10-K is the very first (three earlier 10-Ks were not searched).
+- No filing says which customers drove the 2023 jump by name, and none may be named.
