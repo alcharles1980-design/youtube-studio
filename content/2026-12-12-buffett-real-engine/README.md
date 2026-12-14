@@ -1,4 +1,4 @@
-# Video: The Real Engine Behind Warren Buffett's Fortune
+# Video: How Warren Buffett Turned Insurance Into $176 Billion (title A; title B: "The Real Engine Behind Warren Buffett's Fortune")
 
 Channel pilot for Capital Unwrapped. 15:40, 16:9. **Read status.md first** (what is done, what is open, checklist).
 

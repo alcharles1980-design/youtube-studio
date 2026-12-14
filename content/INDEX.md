@@ -6,6 +6,6 @@ To copy one or all to another storage: `python3 scripts/export_video.py video <f
 
 | Date | Video | State | Length | Big media on Hugging Face | Missing from the standard folder |
 |---|---|---|---|---|---|
-| 2026-12-12 | [The Real Engine Behind Warren Buffett's Fortune](2026-12-12-buffett-real-engine/) | v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026- | 16:44 | 13 files, `videos/2026-12-12-buffett-real-engine/` | research gate (yt-video-research), story outline |
+| 2026-12-12 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026- | 16:44 | 13 files, `videos/2026-12-12-buffett-real-engine/` | research gate (yt-video-research), story outline |
 
 Archived (tests, not channel videos): `_archive/2026-12-11-interest-rates-short`

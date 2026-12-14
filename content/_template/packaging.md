@@ -18,7 +18,7 @@ The three searches this video should win (phrases people type): 1. 2. 3.
 - **Title B (for the title test, a different formula):**
 
 ## 3. Thumbnails
-| | Words (2-4, not in the title) | Lint with its title | Hero / scene | Face | File |
+| | Words (2-4, with the person's name; nothing else from its paired title) | Shown with (title A or B) / lint | Hero / scene | Face | File |
 |---|---|---|---|---|---|
 | A (layout 6) | | | | | thumbnail/thumbnail.png |
 | B (drawn scene) | | | caricature of <name>, drawn (R6) | | thumbnail/thumbnail-b.png |

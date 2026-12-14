@@ -1,4 +1,4 @@
-# Brief: The Real Engine Behind Warren Buffett's Fortune (channel pilot)
+# Brief: How Warren Buffett Turned Insurance Into $176 Billion (title A; title B: "The Real Engine Behind Warren Buffett's Fortune") (channel pilot)
 
 - **Format:** Long, 16:9, 15:40.
 - **The one question it answers:** how did Buffett really get so rich, and why can't anyone just copy it?

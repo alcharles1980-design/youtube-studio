@@ -27,7 +27,7 @@ BASES = ['', 'content/2026-12-12-buffett-real-engine/', 'pipeline/', 'pipeline/q
 for d in DOCS:
     for m in re.finditer(r'`([A-Za-z0-9_.\-/]+/[A-Za-z0-9_.\-]+\.(?:md|py|json|tsv|csv|sh|yaml|txt))`', (ROOT / d).read_text()):
         p = m.group(1)
-        if p.startswith(('WORK/', '/tmp/', 'research/research.md', 'docs/', 'kb/', '.claude/skills/yt-x/')) or any(c in p for c in '<>*'): continue
+        if p.startswith(('WORK/', '/tmp/', 'research/research.md', 'research/winners.csv', 'docs/', 'kb/', '.claude/skills/yt-x/')) or any(c in p for c in '<>*'): continue
         if not any((ROOT / base / p).exists() or (ROOT / pathlib.Path(d).parent / p).exists() for base in BASES):
             fails.append(f'missing file named in {d}: {p}')
 

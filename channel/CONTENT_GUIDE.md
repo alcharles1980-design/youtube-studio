@@ -121,7 +121,7 @@ share**, not click rate. After about five videos, keep the style that wins most 
 | Video | Test | Winner | Watch-time shares | Date |
 |---|---|---|---|---|
 | Buffett pilot | title A + thumb A vs title B + thumb B | (not uploaded yet) | | | Until then neither replaces the
-other. Same rule for both: the thumbnail words must not repeat the title (lint with `yt-package`).
+other. Same rule for both: the person's name is on both thumbnails (Albert, 13 Dec 2026); apart from the name, the words must not repeat the title they are tested with (lint with `yt-package`; `pipeline/qa/package_check.py`).
 
 ## 5. Video shape
 - 11-17 minutes (almost every winner), within CHANNEL.md's 12-16 min.
@@ -144,7 +144,7 @@ verify" until sourced in the script.
 | 2 | How Costco Makes Money Selling $1.50 Hot Dogs | A |
 | 3 | How Enron Fooled Wall Street, Explained Like You're 5 | C |
 | 4 | Buying a Stock Explained Like You're 5: Where Your $100 Goes | extra (markets) |
-| 5 | The Real Engine Behind Warren Buffett's Fortune (pilot, unchanged) | B |
+| 5 | How Warren Buffett Turned Insurance Into $176 Billion (pilot; title B "The Real Engine Behind Warren Buffett's Fortune", A/B tested) | B |
 | 6 | Index Funds Explained Like You're 5: Why Experts Lose | extra (markets) |
 | 7 | America's Debt Explained Like You're 5: Who Do We Owe? | extra (economy) |
 | 8 | How Jim Simons Beat Wall Street, Explained Like You're 5 | B |

@@ -7,7 +7,7 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Topic chosen from search demand and trends
 - [ ] Top 1-2 competing videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed (rule R4)
 - [ ] Every number sourced and dated (script.md Sources); VERIFY items resolved
-- [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted; title A (Albert approved) and title B picked; thumbnail A and B words (2-4, not in the title, lint PASS); the three searches the video should win
+- [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted; title A (Albert approved) and title B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title; lint PASS); the three searches the video should win
 
 ## 2. Script (outline.md, then script.md)
 - [ ] Story outline filled in (outline.md) and read by a fresh agent before any sentence is written
@@ -58,15 +58,18 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Description: first two lines carry the three searches; chapters, Sources, the education-only and synthetic-voice lines
 - [ ] Tags: 8-15, under 500 characters; hashtags: exactly 3 on the description's last line (person, company or event, subject)
 - [ ] Chapters from the render's timings (WORK/chapters.json): 0:00 first, 3+, 10 s+ each
-- [ ] Pinned comment written; A/B test plan in UPLOAD.md (title A + thumbnail A against title B + thumbnail B)
+- [ ] Pinned comment written; A/B test plan in UPLOAD.md (two title-and-thumbnail pairs, metadata.json ab_test; each thumbnail with the title it does not repeat)
 - [ ] `python3 pipeline/qa/package_check.py content/<folder>`: 0 FAIL; Albert approves the title, both thumbnails and the description
 - [ ] Thumbnails uploaded to Hugging Face (final/thumbnail.png, final/thumbnail-b.png) and listed in media.json
 
-## 7. Publish and learn
-- [ ] Albert approved
-- [ ] Uploaded (Education; not for kids; altered/synthetic: No, because the label is for realistic depictions of real people or events, and our drawn style and invented narrator voice aren't that; the description still says the voice is synthetic) - video id:
-- [ ] A/B test started the day the video goes public; result (Winner / Performed Same / Inconclusive, watch-time shares) logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
-- [ ] 7-day review (/yt-retention) - [ ] 28-day review
+## 7. Publish and learn (PRODUCTION_PROCESS.md phases 6-7)
+- [ ] Stored: files on Hugging Face, media.json updated; `python3 scripts/export_video.py index` shows nothing missing; branch merged
+- [ ] Albert approved the package and uploaded it (YouTube Studio: upload file, title A, description, tags, thumbnail A, Education, not made for kids, altered/synthetic label as UPLOAD.md says, playlist, end screen) - video id:
+- [ ] A/B test started the day the video goes public ("Title and thumbnail", the two pairs in metadata.json ab_test)
+- [ ] First 48 hours: comment replies drafted (/yt-comment); pinned comment posted
+- [ ] A/B result (Winner / Performed Same / Inconclusive, watch-time shares) logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
+- [ ] 7-day review (/yt-retention) - [ ] 28-day review; saved in audits/
+- [ ] Lessons written back: PILOT_LESSONS.md, SCRIPT_FLAWS.md, known_wrong.tsv, DECISIONS.md; retro and learn.py run
 
 ## Where the big files are
 Hugging Face dataset `Greattests/youtube-studio-media` (private), folder `videos/<this folder name>/`; list in media.json.

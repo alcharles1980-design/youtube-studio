@@ -32,7 +32,7 @@ sec() { # sec <title> <file> [max lines]
     for f in PROJECT STATE ROADMAP RUNBOOK; do sec "Project $PROJECT: $f" "$ROOT/projects/$PROJECT/$f.md" 200; done
   else sec "Project registry" "$ROOT/projects/REGISTRY.md"; fi
   sec "Repo-specific rules (root CLAUDE.md)" "$ROOT/CLAUDE.md" 150
-  for f in channel/QUALITY_STANDARD.md channel/BENCHMARK.md channel/FIRST_CUT.md channel/PILOT_LESSONS.md channel/RULES.md channel/SCRIPT_FLAWS.md channel/CHECKLIST.md channel/POLICY.md; do
+  for f in channel/PRODUCTION_PROCESS.md channel/QUALITY_STANDARD.md channel/PACKAGING.md channel/CONTENT_GUIDE.md channel/BENCHMARK.md channel/FIRST_CUT.md channel/PILOT_LESSONS.md channel/RULES.md channel/SCRIPT_FLAWS.md channel/CHECKLIST.md channel/POLICY.md; do
     [ -f "$ROOT/$f" ] && sec "Content standard: $f (minimum for every video and post)" "$ROOT/$f" 400
   done
   python3 "$ROOT/scripts/learn.py" >/dev/null 2>&1 || true

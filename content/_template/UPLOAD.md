@@ -38,7 +38,7 @@ Narrated with a synthetic voice. Research, script, illustration direction and ed
 3. "<search>" ->
 
 ## A/B test plan (YouTube Studio > the video > Title or Thumbnail > A/B Testing; desktop; Advanced features needed)
-Pairs: 1 = title A + thumbnail A; 2 = title B + thumbnail B. Start when the video goes public; log the result in packaging.md.
+Pairs (metadata.json ab_test): each thumbnail with the title it does not repeat (pilot: title A + thumbnail B, title B + thumbnail A). Start when the video goes public; log the result in packaging.md.
 
 ## Pinned comment
 <optional>

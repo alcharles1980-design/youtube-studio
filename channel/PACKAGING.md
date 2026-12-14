@@ -39,9 +39,11 @@ Sources: YouTube Help "A/B test titles & thumbnails" (answer 16391400), "Test & 
 ## 2. Thumbnails A and B (A/B test on every early long video)
 The words are planned at gate 1; the images are made at gate 11 from the finished video. Both follow CONTENT_GUIDE.md
 section 4 and STYLE.md.
-- **Words (both):** 2-4 words. They must **not repeat the title**: they add what the title leaves out, such as a number,
-  a stake or a feeling. Lint each pair: `python3 .claude/skills/yt-package/title.py --title "TITLE" --thumb "WORDS"` must
-  show no `duplicate` and no `thumb-length` flag.
+- **Words (both):** 2-4 words, and **the person's name is on both thumbnails** (Albert, 13 Dec 2026), e.g. "BUFFETT'S
+  SECRET / $176 BILLION". Apart from the name, they must **not repeat the title they are shown with**: they add what that
+  title leaves out (a number, a stake, a feeling). Pair each thumbnail with the title it doesn't repeat (`metadata.json`
+  `ab_test`). Lint each pair without the name: `python3 .claude/skills/yt-package/title.py --title "TITLE" --thumb "WORDS"`
+  must show no `duplicate` (package_check.py does this).
 - **A, our layout 6:** a lead line in caps, the key words on the yellow bar, the Analyst (one of 15 faces) on white, the
   label logo. Built by `content/<folder>/thumbnail/make_thumbnail.py` (pilot) or `brand.py thumb "LEAD" "KEY" FACE out.png`.
 - **B, drawn scene:** the real founder or victim as the hero, as a **caricature drawn in our ink style. Never a
@@ -58,8 +60,9 @@ section 4 and STYLE.md.
      `thumbnail/make_thumbnail_b.py`.
 - **Check both at phone size** (320 px wide): the words can be read, the hero is recognisable, nothing important is
   hidden by the timestamp in the bottom right. Look for fake lettering in the drawn scene and paint it out (P1).
-- **Run the test:** in YouTube Studio, under Thumbnail (or Title), choose A/B Testing, then Title and thumbnail if
-  titles A and B both exist, otherwise Thumbnail only. Upload A and B and log the start date in `packaging.md`. After the test, log the
+- **Run the test:** in YouTube Studio, under Thumbnail (or Title), choose A/B Testing, then "Title and thumbnail" with
+  the two pairs from `metadata.json` `ab_test` (each thumbnail with the title it doesn't repeat), or Thumbnail only if
+  there is no title B. Upload A and B and log the start date in `packaging.md`. After the test, log the
   result (winner, watch-time shares) in `packaging.md` and the running tally in CONTENT_GUIDE.md section 4. **After about
   five videos, keep the style that wins most** (decision for Albert, logged in `memory/DECISIONS.md`).
 
@@ -96,7 +99,7 @@ section 4 and STYLE.md.
   stocks he picked, or the money he picked them with?"*. No links or advice.
 
 ## 7. Where it all goes, and the checks before Albert approves
-- **`metadata.json`:** title, title_b, thumbnail_text, thumbnail_b_text, description (with chapters, sources and hashtags),
+- **`metadata.json`:** title, title_b, thumbnail_text, thumbnail_b_text, name_in_thumbnails, ab_test (the two pairs), description (with chapters, sources and hashtags),
   tags, chapters, category 27 (Education), made_for_kids false, language en.
 - **`UPLOAD.md`:** the copy-ready version of the same, plus the A/B test plan and the three searches.
 - **`thumbnail/`:** `thumbnail.png` (A), `thumbnail-b.png` (B), and their make scripts. Both are also uploaded to Hugging Face

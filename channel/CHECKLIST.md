@@ -46,7 +46,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R11 Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/; every REAL finding fixed; new flaws added to the list
 
 ## Packaging (gate 1 and gate 11, channel/PACKAGING.md)
-- [ ] Title A (Albert approved) and B from the research, both title.py 85+; thumbnail words 2-4 and not in the title
+- [ ] Title A (Albert approved) and B from the research, both title.py 85+; thumbnail words 2-4 with the person's name on both, nothing else repeated from the paired title
 - [ ] Thumbnail A (layout 6) and B (drawn caricature of the real person, never a photo); phone-size check
 - [ ] Description's first two lines carry the three searches; 8-15 tags; exactly 3 hashtags; valid chapters; pinned comment
 - [ ] package_check.py 0 FAIL; A/B test planned, then logged in packaging.md

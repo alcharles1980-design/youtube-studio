@@ -4,7 +4,7 @@ Every new video is measured against this one. Its first cut must be **at least t
 versions. How to get there first time: `channel/FIRST_CUT.md`. Every mistake made on the way from v1 to v6, and what
 now stops each one: `channel/PILOT_LESSONS.md`.
 
-**"The Real Engine Behind Warren Buffett's Fortune"**, folder `content/2026-12-12-buffett-real-engine/`.
+**"How Warren Buffett Turned Insurance Into $176 Billion"** (title A since 13 Dec 2026; title B and the working name: "The Real Engine Behind Warren Buffett's Fortune"), folder `content/2026-12-12-buffett-real-engine/`.
 - Files: Hugging Face `Greattests/youtube-studio-media`, `videos/2026-12-12-buffett-real-engine/` (`final/upload-1080p.mp4`,
   `final/master-1080p.mp4`, `previews/v6-phone-720p.mp4`; list in the folder's `media.json`).
 - Script: `script.md` draft 7, with a Sources line beside every fact. Pictures: `visuals/spec.py` + `visuals/hook_page.py`.
