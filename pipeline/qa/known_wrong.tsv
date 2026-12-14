@@ -12,3 +12,7 @@
 \bkinds of insurance hold\b|\binsurance (holds|keeps) (on to )?(the )?money\b	M17	insurers hold money, not insurance
 \bas big as a railway\.	M18	the business, not the tracks: "a railway company"
 ^Over the year\b	M15	heard as a missing "s": "During the year"
+\bgrew \d+ times because\b	N18	no source gives the cause; 31x covers fiscal 2017-26 only (video 2)
+\bwhether (it broke )?any law\b	N19	the 10-Q says U.S. law or NVIDIA's own policies (video 2)
+\bthat order has turned around\b	M22	compares different pairs (video 2)
+\bpublished since fiscal 2014\b	N19	the figures go back to fiscal 2014; nothing shows when NVIDIA began publishing them (video 2)

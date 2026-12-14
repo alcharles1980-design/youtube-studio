@@ -38,7 +38,7 @@
 # Every row carries "fact" (plain words, for the story-editor) and says: [] with used_in: [outline] until the script is written.
 # Rows marked sensitive: true are the November 2026 chapter: the filings' own words only, stale_after 2026-12-28 (POLICY third read, B and D).
 # Ids are stable from here on: never reuse one. Map: handoff/02-source-researcher-to-story-editor.md.
-scope: [Hook]   # built for the outline; script.md is still the template. [outline] is refused by contract_check (not a script section), so the first template section stands in. Set to all once the script is written and every row has its says.
+scope: all   # set 14 Dec 2026 once script draft 1 existed and its rows had their says (map: drafts/says_map_for_source_researcher.yaml)
 claims:
 - id: c01
   fact: NVIDIA was incorporated in California in April 1993 (and moved its incorporation to Delaware in April 1998); the prospectus tables date its inception to 5 April 1993.
@@ -55,7 +55,9 @@ claims:
   note: 'Summary Financial Data heading: "Period from Inception (April 5, 1993)".'
 - id: c02
   fact: 'Three co-founders, all in April 1993: Jen-Hsun (Jensen) Huang (President and CEO from the start), Chris A. Malachowsky and Curtis R. Priem (both from Sun Microsystems).'
-  says: []
+  says:
+  - "from the first day, Huang ran the company as its chief executive"
+  - "with Huang in charge"
   used_in:
   - outline
   as_of: '1993-04-05'
@@ -67,7 +69,9 @@ claims:
   saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
 - id: c03
   fact: NVIDIA's own blog says the three founders met at a Denny's in 1993 to discuss a chip for realistic 3D graphics on personal computers.
-  says: []
+  says:
+  - "NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic 3D graphics on personal computers"
+  - "In 1993, three friends sat in a Denny's booth"
   used_in:
   - outline
   as_of: '1993-12-31'
@@ -80,7 +84,8 @@ claims:
   note: NVIDIA's own blog (2023), not a filing. It gives the year only, not the month, and calls the restaurant "the Silicon Valley Denny's".
 - id: c04
   fact: Huang's own words, as NVIDIA's blog reports them (2023), on why the Denny's suited three founders.
-  says: []
+  says:
+  - "It had all the coffee you could drink and no one could chase you out"
   used_in:
   - outline
   as_of: '2023-09-26'
@@ -92,7 +97,8 @@ claims:
   saved: research/sources/nvidia-blog-2023-09-26-dennys-plaque.txt
 - id: c05
   fact: Huang's first job was at a Denny's in Portland at 15, in his own words a dishwasher, busboy and waiter (NVIDIA blog, 2023).
-  says: []
+  says:
+  - "at 15 his first job had been at a Denny's in Portland"
   used_in:
   - outline
   as_of: '2023-09-26'
@@ -166,7 +172,8 @@ claims:
   saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
 - id: c11
   fact: 'The first product, NV1, came out in May 1995: a multimedia chip aimed mainly at game consoles.'
-  says: []
+  says:
+  - "Their first chip, the NV1, came out in May 1995"
   used_in:
   - outline
   as_of: '1995-05-31'
@@ -178,7 +185,9 @@ claims:
   saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
 - id: c12
   fact: 'What went wrong: NV1 was built to set NVIDIA''s own standard; the PC industry adopted Microsoft''s Direct3D and SGI''s OpenGL instead, NV1 sales fell, and NVIDIA dropped NV1 and its console chip NV2 to build the RIVA 128.'
-  says: []
+  says:
+  - "NVIDIA built it so that its own way of drawing 3D would become the industry's standard"
+  - "By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL, and NV1 sales fell away"
   used_in:
   - outline
   as_of: '1996-12-31'
@@ -191,7 +200,8 @@ claims:
   note: 'The prospectus does not name Sega. NVIDIA''s 2023 blog (row for the Sega story) does. The prospectus sentence puts the stop in "the first quarter of 1996" right after "By the end of 1996": quote it as written, do not reorder.'
 - id: c13
   fact: NVIDIA lost money every year from its start in 1993 through the first three quarters of 1997.
-  says: []
+  says:
+  - "The company had lost money every year since it started, and that run of losses ended only in the last months of 1997"
   used_in:
   - outline
   as_of: '1997-09-30'
@@ -259,7 +269,10 @@ claims:
   saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
 - id: c18
   fact: In 1997 two board makers, STB and Diamond, bought 94% of everything NVIDIA sold (63% and 31%).
-  says: []
+  says:
+  - "bought 63 and 31 percent of everything NVIDIA sold"
+  - "though far less than in 1997"
+  - "Back then, two board makers bought almost everything it sold"
   used_in:
   - outline
   value: 63
@@ -273,7 +286,11 @@ claims:
   saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
 - id: c19
   fact: 'Huang''s own account (2023): NVIDIA had to give up an early Sega console contract and nearly went bankrupt; asking for help saved it.'
-  says: []
+  says:
+  - "NVIDIA had also won a key early contract to help Sega build a games console"
+  - "it came close to bankruptcy, which Sega's leaders helped it avoid"
+  - "Years later, in 2023, Huang told graduates in Taipei"
+  - "Confronting our mistake and, with humility, asking for help saved NVIDIA"
   used_in:
   - outline
   as_of: '2023-05-27'
@@ -286,7 +303,8 @@ claims:
   note: Only the words inside the curly quotation marks are Huang's; the rest is the NVIDIA blog writer's summary. Speech given 27 May 2023 in Taipei (the blog is dated 26 May, US time).
 - id: c20
   fact: Huang's own words (2023) on the early years.
-  says: []
+  says:
+  - "Many nearly doomed us"
   used_in:
   - outline
   as_of: '2023-05-27'
@@ -298,7 +316,8 @@ claims:
   saved: research/sources/nvidia-blog-2023-05-26-ntu-commencement.txt
 - id: c21
   fact: NVIDIA began shipping the RIVA 128, its PC graphics chip built for Microsoft's Direct3D, in August 1997.
-  says: []
+  says:
+  - "Its next chip, the RIVA 128, began shipping in August 1997, and it was built for Microsoft's Direct3D"
   used_in:
   - outline
   as_of: '1997-08-31'
@@ -310,7 +329,8 @@ claims:
   saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
 - id: c22
   fact: The shares began trading on Nasdaq as NVDA on 22 Jan 1999 (the offering began 21 Jan 1999).
-  says: []
+  says:
+  - "Its shares began trading on 22 January 1999"
   used_in:
   - outline
   as_of: '1999-01-22'
@@ -352,7 +372,9 @@ claims:
   note: 'Same paragraph: "Net proceeds from the offering were $43.3 million." The prospectus estimated $37.3 million before the option was used.'
 - id: c25
   fact: NVIDIA began shipping the GeForce 256 in August 1999 and called it "the world's first GPU" (NVIDIA's own claim, in its 10-K).
-  says: []
+  says:
+  - "In August 1999 came the GeForce 256"
+  - "the world's first GPU"
   used_in:
   - outline
   as_of: '1999-08-31'
@@ -407,7 +429,8 @@ claims:
   saved: research/sources/nvidia-10k-fy2003-extract.txt
 - id: c29
   fact: 'Our sum: sales grew about 12 times in the four fiscal years after the IPO (fiscal 1999 to fiscal 2003).'
-  says: []
+  says:
+  - "From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times"
   used_in:
   - outline
   value: 12.1
@@ -417,7 +440,11 @@ claims:
   calc: c28 / c26
 - id: c30
   fact: 'NVIDIA began putting CUDA in front of programmers in November 2006, on the GeForce 8 chip: the first way to write ordinary C programs for its GPUs.'
-  says: []
+  says:
+  - "In November 2006"
+  - "NVIDIA brought out its GeForce 8 chip with something called CUDA"
+  - "for the first time, write programs in the C language"
+  - "it came after CUDA in 2006"
   used_in:
   - outline
   as_of: '2006-11-30'
@@ -442,7 +469,9 @@ claims:
   note: '"NVIDA" is the filing''s own typo; keep it in the quote, never on screen as ours.'
 - id: c32
   fact: 'Huang''s own words (2023) on what the CUDA bet cost: years of poor results and doubtful shareholders.'
-  says: []
+  says:
+  - "We suffered many years of poor performance. Our shareholders were skeptical of CUDA and preferred we improve profitability"
+  - "shareholders, Huang said, were skeptical"
   used_in:
   - outline
   as_of: '2023-05-27'
@@ -737,7 +766,8 @@ claims:
   calc: (c42 / c36 - 1) * 100
 - id: c54
   fact: 'Our sum: research spending over the six fiscal years 2007-2012, about 4.86 billion dollars.'
-  says: []
+  says:
+  - "its research bill ran far ahead of its profit"
   used_in:
   - outline
   value: 4861000000
@@ -747,7 +777,9 @@ claims:
   calc: c35 + c38 + c41 + c44 + c47 + c50
 - id: c55
   fact: 'Our sum: total profit over the same six fiscal years 2007-2012, about 1.98 billion dollars (two loss years included).'
-  says: []
+  says:
+  - "then its profit over the same six years"
+  - "in two of those years NVIDIA lost money"
   used_in:
   - outline
   value: 1983000000
@@ -757,7 +789,10 @@ claims:
   calc: c34 + c37 + c40 + c43 + c46 + c49
 - id: c56
   fact: 'Our sum: in fiscal 2007-2012 NVIDIA spent about 2.5 dollars on research for every dollar of profit.'
-  says: []
+  says:
+  - "We added up NVIDIA's research spending from fiscal 2007 to 2012"
+  - "about 2 dollars and 50 cents on research for every dollar of profit"
+  - "NVIDIA's research bill was about two and a half times its profit"
   used_in:
   - outline
   value: 2.45
@@ -767,7 +802,9 @@ claims:
   calc: c54 / c55
 - id: c57
   fact: The 2012 image-recognition breakthrough (Krizhevsky, Sutskever, Hinton, University of Toronto) was trained on two NVIDIA GTX 580 graphics cards, in five to six days.
-  says: []
+  says:
+  - "Then, in 2012, three researchers at the University of Toronto"
+  - "The team trained it on two NVIDIA graphics cards"
   used_in:
   - outline
   as_of: '2012-12-31'
@@ -780,7 +817,9 @@ claims:
   note: The saved text writes "five" with a one-character ligature (U+FB01 for "fi"); the PDF on the abstract page reads normally. Their code was published as "cuda-convnet" (same paper, footnote URL code.google.com/p/cuda-convnet/).
 - id: c58
   fact: That network won the 2012 ImageNet contest with a 15.3% top-5 error rate; the second-best entry had 26.2%.
-  says: []
+  says:
+  - "AlexNet won that year's ImageNet contest"
+  - "Its error rate was 15.3 percent, against 26.2 percent for the next best entry"
   used_in:
   - outline
   value: 15.3
@@ -978,7 +1017,8 @@ claims:
   saved: research/sources/nvidia-10k-fy2024-extract.txt
 - id: c72
   fact: 'Gaming sales in fiscal 2023: 9.07 billion dollars; data centres (15.0 billion) passed gaming that year.'
-  says: []
+  says:
+  - "data centres outsold gaming"
   used_in:
   - outline
   value: 9067000000
@@ -1035,7 +1075,9 @@ claims:
   stale_after: '2027-02-15'
 - id: c76
   fact: 'Sales in the nine months to 25 Oct 2026: 293.7 billion dollars.'
-  says: []
+  says:
+  - "In the first nine months of its fiscal 2027, to October 2026, NVIDIA's sales reached 293.7 billion dollars"
+  - "That's already more than in the whole of fiscal 2026"
   used_in:
   - outline
   value: 293681000000
@@ -1115,9 +1157,11 @@ claims:
   as_of: '2026-10-25'
   kind: own
   calc: c80 / c75 * 100
+  note: 'Basis (added 14 Dec 2026 after the fact review): the 10-Q changed its market categories in the first quarter of fiscal 2027 ("In the first quarter of fiscal year 2027, we changed our presentation of revenue by market platform, and the comparable periods were recast."; research/sources/nvidia-10q-2026-10-25.htm, notes and Item 2). The 93% is Data Center under the new grouping (Data Center; Edge Computing), so it is not on the same basis as the fiscal 2017-26 shares (c83, c190-c197, c82). Show it as a separate dated bar, never as the next point of the same line; say "on NVIDIA''s new grouping" if it is spoken.'
 - id: c82
   fact: 'Our sum: data centres were about 90% of sales in fiscal 2026, against 12% in fiscal 2017.'
-  says: []
+  says:
+  - "In fiscal 2026, 90 percent of NVIDIA's sales came from data centres"
   used_in:
   - outline
   value: 89.7
@@ -1137,7 +1181,8 @@ claims:
   calc: c61 / c88 * 100
 - id: c84
   fact: In fiscal 2026 one direct customer bought 22% of everything NVIDIA sold, and another 14%.
-  says: []
+  says:
+  - "In fiscal 2026, two direct customers bought 22 and 14 percent of all its sales"
   used_in:
   - outline
   value: 22
@@ -1312,7 +1357,8 @@ claims:
   saved: research/data/edgar_NVDA.csv
 - id: c97
   fact: 'Sales in fiscal 2026: 215.938 billion dollars.'
-  says: []
+  says:
+  - "NVIDIA reported 215.9 billion dollars of sales for its fiscal 2026, the year to January 2026"
   used_in:
   - outline
   value: 215938000000
@@ -1693,7 +1739,9 @@ claims:
   saved: research/data/edgar_NVDA.csv
 - id: c126
   fact: 'Our sum: sales in fiscal 2026 were 31 times sales in fiscal 2017 (nine years).'
-  says: []
+  says:
+  - "That's 31 times what the same company sold nine years earlier"
+  - "over nine years they grew 31 times"
   used_in:
   - outline
   value: 31.25
@@ -1713,7 +1761,8 @@ claims:
   calc: ((c97 / c88) ** (1 / 9) - 1) * 100
 - id: c128
   fact: 'Our sum: profit grew 72 times over the same nine years, faster than sales.'
-  says: []
+  says:
+  - "Profit grew even faster"
   used_in:
   - outline
   value: 72.1
@@ -1733,7 +1782,8 @@ claims:
   calc: c98 / c88 * 100
 - id: c130
   fact: 'Our sum: 56 cents of every sales dollar was profit in fiscal 2026.'
-  says: []
+  says:
+  - "in fiscal 2026 NVIDIA kept 56 cents of every dollar of sales as profit"
   used_in:
   - outline
   value: 55.6
@@ -1743,7 +1793,8 @@ claims:
   calc: c101 / c97 * 100
 - id: c131
   fact: 'Our sum: sales fell 7% in fiscal 2020 (from 11.7 to 10.9 billion), the first of two years the line did not go up.'
-  says: []
+  says:
+  - "in the fiscal year the deal was announced, NVIDIA's own sales fell"
   used_in:
   - outline
   value: -6.8
@@ -1823,7 +1874,10 @@ claims:
   calc: c104 + c105 + c106 + c107 + c108 + c109 + c110 + c111 + c112 + c113
 - id: c139
   fact: 'Our sum: cash spent on buybacks over the ten fiscal years 2017-2026, about 96.6 billion dollars (none in fiscal 2020-2022).'
-  says: []
+  says:
+  - "It covers every fiscal year from 2017 to 2026"
+  - "Add up every year from fiscal 2017 to 2026, and NVIDIA spent 96.6 billion dollars buying back its own shares"
+  - "From fiscal 2017 to 2026, the money it spent on buybacks"
   used_in:
   - outline
   value: 96600000000
@@ -1833,7 +1887,8 @@ claims:
   calc: c114 + c115 + c116 + c117 + c118 + c119 + c120 + c121 + c122 + c123
 - id: c140
   fact: 'Our sum: over those ten years buybacks were about 1.5 times research spending.'
-  says: []
+  says:
+  - "the money it spent on buybacks was about one and a half times its research bill"
   used_in:
   - outline
   value: 1.48
@@ -1853,7 +1908,10 @@ claims:
   calc: c121 + c122 + c123
 - id: c142
   fact: On 8 Nov 2026 the board began an independent investigation of Huang's relationship with a former executive of a customer, Megaspeed, and whether it broke US law or NVIDIA's policies.
-  says: []
+  says:
+  - "On 8 November 2026, NVIDIA's board began an independent investigation"
+  - "NVIDIA's 10-Q is its quarterly report to the US regulator"
+  - "the investigation concerns Huang's relationship with a former executive of a customer, and whether it broke U.S. law or NVIDIA's own policies"
   used_in:
   - outline
   as_of: '2026-11-08'
@@ -1868,7 +1926,9 @@ claims:
   note: The 10-Q goes on to name further matters under investigation, including personal relationships. Deliberately not given rows (POLICY third read, D; scout handoff point 4). Do not add them without Albert.
 - id: c143
   fact: The board received and accepted Huang's resignation on 11 Nov 2026, citing his "lack of candor" about those relationships (the 10-Q's date).
-  says: []
+  says:
+  - "In November 2026, the man who made the three bets stepped down and came back"
+  - "The board accepted his resignation on 11 November 2026"
   used_in:
   - outline
   as_of: '2026-11-11'
@@ -1897,7 +1957,8 @@ claims:
   note: 'Dates differ by a day: the 10-Q says the board accepted it on 11 Nov; the release is dated 12 Nov. Say "accepted on 11 November and announced on 12 November".'
 - id: c145
   fact: Colette Kress, the finance chief, became interim CEO; Harvey C. Jones became the board's first-ever chair.
-  says: []
+  says:
+  - "Colette Kress, became interim chief executive"
   used_in:
   - outline
   as_of: '2026-11-12'
@@ -1926,7 +1987,8 @@ claims:
   note: 'Name differs: the 23 Nov release calls it the "National Security and Export Control Committee"; the 10-Q (later) adds "Oversight". Use the 10-Q''s name.'
 - id: c147
   fact: On 22 Nov 2026 the board reinstated Huang as President, CEO and director, effective immediately, saying it was satisfied about his candor and his ability to lead (the 10-Q's date).
-  says: []
+  says:
+  - "Then, on 22 November 2026, NVIDIA's board voted unanimously to reinstate him"
   used_in:
   - outline
   as_of: '2026-11-22'
@@ -1940,7 +2002,8 @@ claims:
   sensitive: true
 - id: c148
   fact: NVIDIA's press release dated 23 Nov 2026 announced the reinstatement; the board voted unanimously.
-  says: []
+  says:
+  - "voted unanimously to reinstate him"
   used_in:
   - outline
   as_of: '2026-11-23'
@@ -2008,7 +2071,8 @@ claims:
   sensitive: true
 - id: c153
   fact: 'The board''s investigation is not finished: the 23 Nov release says it will proceed to conclusion and the 10-Q (9 Dec) calls it ongoing.'
-  says: []
+  says:
+  - "The board's investigation is not finished"
   used_in:
   - outline
   as_of: '2026-11-23'
@@ -2022,7 +2086,8 @@ claims:
   note: '10-Q, Item 4: "This investigation, which is ongoing, ..." The conclusion is one of the two dated things to watch (no date given in any filing).'
 - id: c154
   fact: NVIDIA reported material weaknesses in its internal control over financial reporting; the 10-Q's first two items are about tone at the top and senior managers not reporting relationships.
-  says: []
+  says:
+  - "the company also reported weaknesses in its financial controls"
   used_in:
   - outline
   as_of: '2026-10-25'
@@ -2052,7 +2117,8 @@ claims:
   note: 'It is the opinion on controls that is withdrawn, not the figures: see row mwnomis.'
 - id: c156
   fact: 'NVIDIA says the weaknesses did not cause any misstatement of its past financial statements: the ten years of figures we use stand as filed.'
-  says: []
+  says:
+  - "It says they did not change any of its past figures"
   used_in:
   - outline
   as_of: '2026-10-25'
@@ -2066,7 +2132,8 @@ claims:
   sensitive: true
 - id: c157
   fact: Government bodies including the SEC, the Justice and Commerce Departments and several states are investigating matters including Megaspeed, export controls, Huang's relationships and actions, the controls and the board's decisions.
-  says: []
+  says:
+  - "Government bodies are also investigating"
   used_in:
   - outline
   as_of: '2026-12-09'
@@ -2096,7 +2163,8 @@ claims:
   note: A subpoena asks for documents; it is not a charge. The filing says NVIDIA "is continuing to work cooperatively to respond".
 - id: c159
   fact: Shareholder lawsuits (class actions and derivative suits) were filed in November and December 2026; they are allegations, not findings.
-  says: []
+  says:
+  - "the shareholder lawsuits that have been filed are claims, not findings"
   used_in:
   - outline
   as_of: '2026-12-09'
@@ -2156,7 +2224,8 @@ claims:
   note: 'Full sentence (a page number, 40, falls inside it in the filing): "The recent resignation and subsequent reinstatement of our chief executive officer have highlighted these risks and attracted media coverage and shareholder concerns."'
 - id: c163
   fact: The 10-Q for the quarter to 25 Oct 2026 was signed on 9 Dec 2026, after a late-filing notice on 4 Dec.
-  says: []
+  says:
+  - "In the 10-Q, which NVIDIA signed on 9 December 2026"
   used_in:
   - outline
   as_of: '2026-12-09'
@@ -2171,7 +2240,8 @@ claims:
   note: Item 4 refers to "our Form 12b-25, filed with the SEC on December 4, 2026".
 - id: c164
   fact: NVIDIA itself says export rules have been shifting and expanding for three years and limit whom it can sell to.
-  says: []
+  says:
+  - "three years of shifting and expanding export rules"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2210,7 +2280,8 @@ claims:
   stale_after: '2027-02-15'
 - id: c167
   fact: 'NVIDIA lists its own biggest customers'' in-house chip teams among its competitors: Alphabet, Amazon, Microsoft, Alibaba, Baidu, Huawei.'
-  says: []
+  says:
+  - "the in-house chip teams of Alphabet, Amazon, Microsoft and others"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2223,7 +2294,10 @@ claims:
   stale_after: '2027-02-15'
 - id: c168
   fact: NVIDIA warns its position will be further harmed if customers develop their own solution.
-  says: []
+  says:
+  - "It says those rules have already harmed its position"
+  - "Over the long term, it warns, the harm will grow in several cases"
+  - "if customers develop their own internal solution"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2234,6 +2308,7 @@ claims:
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-10k-fy2026-extract.txt
   stale_after: '2027-02-15'
+  note: 'Context (added 14 Dec 2026 after the fact review): in the 10-K this clause sits inside the export-controls sentence (the risk that U.S. export rules push customers elsewhere; see c167 for the competitors paragraph), not in the list of named cloud companies. Say it with the export rules, never straight after Alphabet, Amazon and Microsoft as if it were said about them.'
 - id: c169
   fact: NVIDIA has committed 390 billion dollars to suppliers for chips and parts for the next several years (as of 25 Oct 2026).
   says: []
@@ -2251,7 +2326,9 @@ claims:
   stale_after: '2027-02-15'
 - id: c170
   fact: 'NVIDIA''s own description (fiscal 2026 10-K): the GPU''s parallel processing, on tens of thousands of computing cores, is what deep learning needs.'
-  says: []
+  says:
+  - "NVIDIA calls that parallel processing"
+  - "the kind of AI that learns from large amounts of data"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2262,10 +2339,11 @@ claims:
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-10k-fy2026-extract.txt
   stale_after: '2027-02-15'
-  note: 'Same paragraph, the sentence before: "The GPU was initially used to simulate human imagination, enabling the virtual worlds of video games and films." "Parallel" = many calculations at the same time; an analogy beyond that must be a kind: example row.'
+  note: 'Same paragraph, the sentence before: "The GPU was initially used to simulate human imagination, enabling the virtual worlds of video games and films." "Parallel" = many calculations at the same time; an analogy beyond that must be a kind: example row. The same paragraph supports the plain gloss of deep learning used in the script ("a way of training AI"; plainly: software that writes itself by learning from large amounts of data); the next sentence of the same paragraph says it in NVIDIA''s words: "This form of AI, in which software writes itself by learning from large amounts of data, can serve as the brain of computers, robots, and self-driving cars" (added 14 Dec 2026 after the fact review).'
 - id: c171
   fact: 'NVIDIA: its GPUs excel at parallel workloads such as training and running neural networks (fiscal 2026 10-K).'
-  says: []
+  says:
+  - "Training an AI is the same many-sums-at-once work"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2293,7 +2371,9 @@ claims:
   note: 'A company claim about its own product, dated 2017: say "NVIDIA said". The range is 10 to 75 times; value holds the top of it.'
 - id: c173
   fact: 'NVIDIA''s own one-line history (fiscal 2026 10-K): CUDA in 2006 opened the GPU''s parallel processing to other heavy computing work.'
-  says: []
+  says:
+  - "It says that CUDA, launched in 2006, opened up its chips' parallel power"
+  - "paving the way for the emergence of modern AI"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2307,7 +2387,9 @@ claims:
   note: '"paving the way for the emergence of modern AI" is NVIDIA''s own view: attribute it.'
 - id: c174
   fact: NVIDIA calls the 2012 AlexNet win, trained on its GPUs, the "Big Bang" moment of AI (its own words, fiscal 2026 10-K).
-  says: []
+  says:
+  - "their network is now known as AlexNet"
+  - "the Big Bang moment of AI"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2321,7 +2403,8 @@ claims:
   note: 'NVIDIA''s characterisation, not the paper''s. The paper itself: rows alexnet, alexwin, alexgpu, alextwo, alexwait.'
 - id: c175
   fact: 'The 2012 paper: the authors wrote their own fast GPU code for every step of training the network.'
-  says: []
+  says:
+  - "wrote their own code for the training"
   used_in:
   - outline
   as_of: '2012-12-31'
@@ -2334,7 +2417,9 @@ claims:
   note: 'Same paragraph goes on: "which we make available publicly" (footnote: the cuda-convnet code).'
 - id: c176
   fact: 'The 2012 paper: the network was too big for one graphics card, so they split it across two.'
-  says: []
+  says:
+  - "because the network was too big for one card, they split it across both"
+  - "Back in 2012, AlexNet had been too big for one graphics card, and its makers had split it across two"
   used_in:
   - outline
   as_of: '2012-12-31'
@@ -2347,7 +2432,8 @@ claims:
   note: 'The sentence before (in the saved text): "1.2 million training examples are enough to train networks which are too big to fit on one GPU." Next: "Current GPUs are particularly well-suited to cross-GPU parallelization".'
 - id: c177
   fact: 'The 2012 paper: the network''s size was limited by GPU memory and training time, and the authors expected better results simply from faster GPUs.'
-  says: []
+  says:
+  - "by waiting for faster GPUs and bigger datasets to become available"
   used_in:
   - outline
   as_of: '2012-12-31'
@@ -2360,7 +2446,8 @@ claims:
   note: 'Same passage: "the network’s size is limited mainly by the amount of memory available on current GPUs and by the amount of training time that we are willing to tolerate."'
 - id: c178
   fact: 'What "direct customer" means in NVIDIA''s 10-K: anyone buying straight from NVIDIA, including board makers, distributors, contract manufacturers (ODMs), computer makers (OEMs), cloud providers (CSPs), AI model makers and system integrators.'
-  says: []
+  says:
+  - "a direct customer can also be a manufacturer building computers for someone else"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2505,7 +2592,8 @@ claims:
   saved: research/sources/nvidia-10k-fy2016-extract.txt
 - id: c189
   fact: 'Our sum: data centres were about 5% of sales in fiscal 2014.'
-  says: []
+  says:
+  - "data centres still brought in only a small slice of NVIDIA's sales"
   used_in:
   - outline
   value: 4.8
@@ -2595,7 +2683,9 @@ claims:
   calc: c69 / c96 * 100
 - id: c198
   fact: Fiscal 2027 is a 53-week year ending on the last Sunday in January, that is Sunday 31 Jan 2027; its fourth quarter has 14 weeks.
-  says: []
+  says:
+  - "the year still has a quarter to run"
+  - "That year ends on 31 January 2027"
   used_in:
   - outline
   as_of: '2027-01-31'
@@ -2665,7 +2755,8 @@ claims:
   saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
 - id: c203
   fact: Before NVIDIA, Huang designed microprocessors at AMD (1983-85), then worked at LSI Logic (1985-93), most recently running its Coreware unit.
-  says: []
+  says:
+  - "Huang had designed microprocessors at AMD"
   used_in:
   - outline
   as_of: '1993-04-01'
@@ -2690,7 +2781,8 @@ claims:
   saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
 - id: c205
   fact: 'Chris Malachowsky, co-founder, Vice President of Engineering, 39 at the IPO: before NVIDIA a senior engineer at Sun Microsystems (1987-93) and at Hewlett-Packard (1980-86); co-inventor of Sun''s GX graphics; 39 patents; degrees from the University of Florida and Santa Clara University.'
-  says: []
+  says:
+  - "the other two had designed graphics systems at Sun Microsystems"
   used_in:
   - outline
   value: 39
@@ -2750,7 +2842,9 @@ claims:
   stale_after: '2027-02-15'
 - id: c209
   fact: On 5 Mar 2000 NVIDIA agreed with Microsoft to develop graphics chips for a Microsoft product then under development; Microsoft was to pay 200 million dollars in advance in April 2000.
-  says: []
+  says:
+  - "On 5 March 2000, Microsoft agreed to pay NVIDIA 200 million dollars in advance"
+  - "for a licence to NVIDIA's technology"
   used_in:
   - outline
   value: 200000000
@@ -2765,7 +2859,8 @@ claims:
   note: 'The fiscal 2000 10-K does not name the product. The fiscal 2003 10-K names it: "we sell a two-processor chipset for use in the Xbox video game console" (row xbox03). The advance was against chip purchases, not a gift.'
 - id: c210
   fact: By fiscal 2003 NVIDIA was selling the two-chip set inside Microsoft's Xbox console; a pricing dispute went to arbitration and was settled on 6 Feb 2003.
-  says: []
+  says:
+  - "The chips were for a product Microsoft was still developing, the Xbox games console"
   used_in:
   - outline
   as_of: '2003-01-26'
@@ -2807,7 +2902,8 @@ claims:
   note: This line sits under the release's "Data Center" heading.
 - id: c213
   fact: 'In the same release NVIDIA forecast 11.00 billion dollars of sales for the next quarter, plus or minus 2%: about half as much again.'
-  says: []
+  says:
+  - "The same day, NVIDIA forecast 11 billion dollars of sales for its next quarter"
   used_in:
   - outline
   value: 11000000000
@@ -2831,7 +2927,10 @@ claims:
   calc: (c213 / c211 - 1) * 100
 - id: c215
   fact: 'Huang''s words that day: two transitions at once, accelerated computing and generative AI; supply being raised to meet "surging demand".'
-  says: []
+  says:
+  - "Three months later, on 24 May 2023, Huang said the computer industry was going through"
+  - "two simultaneous transitions"
+  - "accelerated computing and generative AI"
   used_in:
   - outline
   as_of: '2023-05-24'
@@ -2856,7 +2955,8 @@ claims:
   saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
 - id: c217
   fact: '23 Aug 2023: actual sales for the quarter to 30 Jul 2023 were 13.51 billion dollars, above the 11.00 billion forecast, and up 101% on a year earlier.'
-  says: []
+  says:
+  - "sales for those three months were 13.5 billion dollars"
   used_in:
   - outline
   value: 13510000000
@@ -2870,7 +2970,9 @@ claims:
   saved: research/sources/nvidia-8k-2023-08-23-q2fy24-results.txt
 - id: c218
   fact: 'Our sum: actual sales beat NVIDIA''s own forecast by about 23%.'
-  says: []
+  says:
+  - "more than even NVIDIA had forecast"
+  - "NVIDIA's sales beat even its own forecast"
   used_in:
   - outline
   value: 23
@@ -2908,7 +3010,9 @@ claims:
   note: 'Next paragraph, his words: "During the quarter, major cloud service providers announced massive NVIDIA H100 AI infrastructures. ... The race is on to adopt generative AI,"'
 - id: c221
   fact: 'Huang, 23 Aug 2023: "The race is on to adopt generative AI."'
-  says: []
+  says:
+  - "When the real figure came out on 23 August 2023"
+  - "The race is on to adopt generative AI"
   used_in:
   - outline
   as_of: '2023-08-23'
@@ -2970,7 +3074,9 @@ claims:
   saved: research/sources/nvidia-10k-fy2024-extract.txt
 - id: c226
   fact: 'Who was buying: in the last quarter of fiscal 2024 large cloud providers were more than half of data-centre sales; NVIDIA estimated about 40% of the year''s data-centre sales were for AI inference (running trained models).'
-  says: []
+  says:
+  - "the biggest buyers were large cloud providers"
+  - "which use the computing power themselves and rent it out"
   used_in:
   - outline
   value: 40
@@ -3025,7 +3131,7 @@ claims:
   note: '"First" = among the 10-Ks we searched: fiscal 2014 (0 mentions of deep learning, machine learning, artificial intelligence or neural network; row dl14none), and the fiscal 2007, 2008, 2010 and 2012 extracts'' full filings (0 mentions of "deep learning"). Fiscal 2009, 2011 and 2013 were not searched: say "by fiscal 2015", not "the first time".'
 - id: c230
   fact: The fiscal 2014 10-K (filed 13 Mar 2014) does not mention deep learning, machine learning, artificial intelligence or neural networks at all.
-  says: []
+  says:
   used_in:
   - outline
   as_of: '2014-01-26'
@@ -3038,7 +3144,10 @@ claims:
   note: Our word search of the whole filing, kept as a file. A search result, not a quote from the filing.
 - id: c231
   fact: '5 Apr 2016: NVIDIA unveiled the DGX-1, which it called the world''s first deep learning supercomputer: a complete system with hardware and software, on sale in the US from June 2016.'
-  says: []
+  says:
+  - "On 5 April 2016, NVIDIA unveiled the DGX-1, a machine for deep learning"
+  - "the world's first deep learning supercomputer"
+  - "the DGX-1 in 2016"
   used_in:
   - outline
   as_of: '2016-04-05'
@@ -3051,7 +3160,9 @@ claims:
   note: '"World''s first" is NVIDIA''s claim. Same release: "General availability for the NVIDIA DGX-1 deep learning system in the United States is in June". The fiscal 2017 10-K then lists "our DGX AI supercomputer, a purpose-built system for deep learning".'
 - id: c232
   fact: Huang at the DGX-1 launch, 5 Apr 2016.
-  says: []
+  says:
+  - "Huang, NVIDIA's co-founder and chief executive, said that day"
+  - "Artificial intelligence is the most far-reaching technological advancement in our lifetime"
   used_in:
   - outline
   as_of: '2016-04-05'
@@ -3063,7 +3174,8 @@ claims:
   saved: research/sources/nvidia-newsroom-2016-04-05-dgx1.txt
 - id: c233
   fact: '11 Mar 2019: NVIDIA announced it would buy Mellanox for 125 dollars a share in cash, an enterprise value of about 6.9 billion dollars, during fiscal 2020, the year its sales fell 7% (c131).'
-  says: []
+  says:
+  - "NVIDIA announced it had agreed to buy Mellanox"
   used_in:
   - outline
   value: 6900000000
@@ -3075,10 +3187,11 @@ claims:
   quote: NVIDIA will acquire all of the issued and outstanding common shares of Mellanox for $125 per share in cash, representing a total enterprise value of approximately $6.9 billion.
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
-  note: 'Three figures, three meanings: about 6.9bn enterprise value (this release), 125 dollars a share (c73), 7.13bn total paid at completion on 27 Apr 2020 (c74). Announced 11 Mar 2019, i.e. in fiscal 2020 (the year to 26 Jan 2020), when sales fell from 11.7 to 10.9 billion (c90, c91, c131).'
+  note: 'Three figures, three meanings: about 6.9bn enterprise value (this release), 125 dollars a share (c73), 7.13bn total paid at completion on 27 Apr 2020 (c74). Dates (repaired 14 Dec 2026 after the fact review): the merger agreement was SIGNED on 10 Mar 2019 (8-K Item 1.01, c73) and ANNOUNCED on 11 Mar 2019 (this release: "today announced that the companies have reached a definitive agreement"). Say "on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox"; never "on 11 March 2019, NVIDIA agreed". Both dates fall in fiscal 2020 (the year to 26 Jan 2020), when sales fell from 11.7 to 10.9 billion (c90, c91, c131). The date says moved off c234 sit on c263 (this release''s dateline), because a says with a year cannot sit on a row whose value is 6.9bn (the check compares every number in the says with the value).'
 - id: c234
   fact: 'Huang''s own reason for buying Mellanox (11 Mar 2019): AI and data science were driving demand on data centres.'
-  says: []
+  says:
+  - "fueling skyrocketing demand on the world's datacenters"
   used_in:
   - outline
   as_of: '2019-03-11'
@@ -3088,10 +3201,11 @@ claims:
   quote: “The emergence of AI and data science, as well as billions of simultaneous computer users, is fueling skyrocketing demand on the world’s datacenters,” said Jensen Huang, founder and CEO of NVIDIA.
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
-  note: 'He goes on: "Addressing this demand will require holistic architectures that connect vast numbers of fast computing nodes over intelligent networking fabrics to form a giant datacenter-scale compute engine."'
+  note: 'He goes on: "Addressing this demand will require holistic architectures that connect vast numbers of fast computing nodes over intelligent networking fabrics to form a giant datacenter-scale compute engine." Said in the release of 11 Mar 2019, the day the deal was announced; the merger agreement itself was signed on 10 Mar 2019 (c73). The deal date belongs to c233 (says moved there 14 Dec 2026).'
 - id: c235
   fact: 'The fiscal 2026 10-K: Huang has been President, CEO and a director since NVIDIA began in 1993 (until the November 2026 events, c143-c148).'
-  says: []
+  says:
+  - "with Huang still its chief executive"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -3104,7 +3218,10 @@ claims:
   note: The 1999 prospectus says the same of 1993-1999 (c02); every earnings release above calls him "founder and CEO".
 - id: c236
   fact: '22 Feb 2023 (the fiscal 2023 results): Huang says AI is "at an inflection point" and he sees accelerated interest in generative AI from startups to major enterprises.'
-  says: []
+  says:
+  - "On 22 February 2023, NVIDIA reported that year's results"
+  - "its sales for the last three months were down on a year earlier"
+  - "AI is at an inflection point"
   used_in:
   - outline
   as_of: '2023-02-22'
@@ -3117,7 +3234,9 @@ claims:
   note: The release names generative AI and large language models; it names no outside product or company as the trigger. Do not add one.
 - id: c237
   fact: 'Same day: Huang names "generative AI and large language models", and NVIDIA''s H100 AI supercomputer "in full production".'
-  says: []
+  says:
+  - "He pointed to generative AI and large language models, and said NVIDIA's new AI supercomputer was in full production"
+  - "That machine was built around the H100"
   used_in:
   - outline
   as_of: '2023-02-22'
@@ -3155,8 +3274,9 @@ claims:
   saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
   note: 'Huang''s forecast, said as his: not a measured figure.'
 - id: c240
-  fact: 'The ended Arm purchase: in February 2022 NVIDIA and SoftBank called off NVIDIA''s purchase of Arm because of regulatory challenges, and NVIDIA wrote off the 1.35 billion dollar prepayment in fiscal 2023.'
-  says: []
+  fact: 'The ended Arm purchase: in February 2022 NVIDIA and SoftBank called off NVIDIA''s purchase of Arm because of regulatory challenges, and NVIDIA recorded a 1.35 billion dollar acquisition termination charge in fiscal 2023, reflecting the write-off of the prepayment made at signing (the charge is 1.35bn; the prepayment SoftBank kept was 1.25bn, c251).'
+  says:
+  - "NVIDIA counted the money it lost on the deal as a cost"
   used_in:
   - outline
   value: 1350000000
@@ -3168,10 +3288,13 @@ claims:
   quote: The parties agreed to terminate because of significant regulatory challenges preventing the completion of the transaction. We recorded an acquisition termination cost of $1.35 billion in fiscal year 2023 reflecting the write-off of the prepayment provided at signing.
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-10k-fy2023-extract.txt
-  note: 'Item 7 adds: "Operating expenses, which included a $1.35 billion acquisition termination charge related to the Arm transaction, were up 50% from a year ago."'
+  note: 'Item 7 adds: "Operating expenses, which included a $1.35 billion acquisition termination charge related to the Arm transaction, were up 50% from a year ago." Precision (added 14 Dec 2026): 1.35bn is the CHARGE recorded in fiscal 2023; the termination 8-K of 8 Feb 2022 (c251) puts the prepayment SoftBank kept at 1.25bn and the planned charge at 1.36bn "inclusive of the $1.25 billion prepayment". Say "a charge of 1.35 billion dollars" or "wrote off the money it had paid toward buying Arm"; never "a 1.35 billion dollar prepayment". The deal: c249 (13 Sep 2020, valued at 40bn), c250 (2bn paid at signing).'
 - id: c241
   fact: 'Gaming sales in fiscal 2023 fell 27% to 9.07 billion dollars: partners were left with too much stock as the economy changed, so NVIDIA cut prices for them and shipped fewer chips.'
-  says: []
+  says:
+  - "The partners who sell NVIDIA's gaming cards were left with too much stock as the economy changed"
+  - "So NVIDIA offered them special pricing and shipped them fewer chips"
+  - "its old business sagged"
   used_in:
   - outline
   value: 27
@@ -3253,7 +3376,8 @@ claims:
   saved: research/sources/nvidia-10k-fy2019-extract.txt
 - id: c247
   fact: 'Our sum: the Mellanox price (about 6.9 billion enterprise value) was 93% of all the cash and securities NVIDIA held when it agreed the deal.'
-  says: []
+  says:
+  - "The price came to 93 percent of all the cash and securities NVIDIA had at its last year-end"
   used_in:
   - outline
   value: 93
@@ -3271,3 +3395,349 @@ claims:
   as_of: '2019-03-11'
   kind: own
   calc: c233 / c90 * 100
+- id: c249
+  fact: '13 Sep 2020: NVIDIA and SoftBank announced a definitive agreement for NVIDIA to buy Arm from SoftBank (SoftBank Group and its Vision Fund) in a deal valued at 40 billion dollars, paid in NVIDIA shares and cash.'
+  says:
+  - "On 13 September 2020, NVIDIA went after a deal far bigger than Mellanox"
+  - "It agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars"
+  used_in:
+  - script
+  value: 40000000000
+  unit: USD
+  as_of: '2020-09-13'
+  source: NVIDIA Corporation, Form 8-K filed 14 Sep 2020 (date of report 13 Sep 2020), accession 0001193125-20-244601, Exhibit 99.1, press release "NVIDIA to Acquire Arm for $40 Billion, Creating World's Premier Computing Company for the Age of AI", dated 13 Sep 2020
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000119312520244601/d13958dex991.htm
+  kind: primary
+  quote: NVIDIA and SoftBank Group Corp. (SBG) today announced a definitive agreement under which NVIDIA will acquire Arm Limited from SBG and the SoftBank Vision Fund (together, “SoftBank”) in a transaction valued at $40 billion.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2020-09-14-arm-pressrelease.txt
+  note: 'The agreement itself was signed on 13 Sep 2020 (8-K Item 1.01: "On September 13, 2020, NVIDIA Corporation ... entered into a Share Purchase Agreement"; kept: research/sources/nvidia-8k-2020-09-14-arm-agreement.txt); release and agreement carry the same date. Seller: SoftBank (SoftBank Group Capital Limited and SVF Holdco (UK) Limited in the 8-K). "Valued at" 40 billion: most of it was to be paid in NVIDIA shares (21.5bn), 12bn cash, earn-outs up to 5bn (8-K); say "a deal valued at 40 billion dollars", never "paid 40 billion". Fiscal 2021 (the year to 31 Jan 2021). "Processor designer" (spoken) is our gloss of Arm''s own words in the same release, section "About Arm": "Our advanced, energy-efficient processor designs have enabled intelligent computing in 180 billion chips" (added 14 Dec 2026).'
+- id: c250
+  fact: Under the Arm agreement NVIDIA paid 2 billion dollars in cash at signing, as an advance on the price and for a licence to Arm's technology.
+  says: []
+  used_in:
+  - script
+  value: 2000000000
+  unit: USD
+  as_of: '2020-09-13'
+  source: NVIDIA Corporation, Form 8-K filed 14 Sep 2020 (date of report 13 Sep 2020), accession 0001193125-20-244601; Item 1.01, Transaction Overview
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000119312520244601/d13958d8k.htm
+  kind: primary
+  quote: pay the Sellers and Arm $2 billion in cash (the “Signing Consideration”) upon the signing of the Purchase Agreement as an advance on the consideration for the Share Purchase and as consideration for an intellectual property license from Arm to NVIDIA
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2020-09-14-arm-agreement.txt
+  note: 'Of this 2bn, the termination 8-K says the sellers kept 1.25bn "prepaid" (c251); NVIDIA kept its 20-year Arm licence. The filings do not split the other 0.75bn in the kept text: do not say what became of it.'
+- id: c251
+  fact: '8 Feb 2022: NVIDIA and SoftBank called off the Arm purchase "because of significant regulatory challenges"; SoftBank kept the 1.25 billion dollars NVIDIA had prepaid, NVIDIA kept its 20-year Arm licence and said it would take a 1.36 billion dollar charge.'
+  says:
+  - "SoftBank kept part of the money NVIDIA had paid up front"
+  - "NVIDIA kept its licence to use Arm's designs"
+  used_in:
+  - script
+  value: 1250000000
+  unit: USD
+  as_of: '2022-02-08'
+  source: NVIDIA Corporation, Form 8-K filed 8 Feb 2022 (date of report 8 Feb 2022), accession 0001045810-22-000005; Item 1.02, Termination of a Material Definitive Agreement
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581022000005/nvda-20220208.htm
+  kind: primary
+  quote: The parties agreed to terminate the Purchase Agreement because of significant regulatory challenges preventing the consummation of the transaction. In accordance with the terms of the Purchase Agreement, the Sellers will retain the $1.25 billion prepaid by the Company, and the Company will retain its 20-year Arm license.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2022-02-08-arm-termination.txt
+  note: 'Same Item: "On February 8, 2022, NVIDIA Corporation (the “Company”), SoftBank Group Capital Limited (“SoftBank”) and SVF Holdco (UK) Limited (together with SoftBank, the “Sellers”) mutually terminated the Share Purchase Agreement"; and "The Company intends to record a $1.36 billion charge in the first quarter of fiscal year 2023, inclusive of the $1.25 billion prepayment provided at signing". The charge actually recorded, per the fiscal 2023 10-K, was 1.35 billion (c240). NVIDIA''s own reason, in its words: regulatory challenges; the filing names no regulator. Three different amounts: 1.25bn prepayment kept by SoftBank, 1.36bn charge planned (this 8-K), 1.35bn charge recorded (c240). Wording for the script (added 14 Dec 2026, fact review draft 2, REAL 1): the 2bn paid at signing (c250) went to the Sellers and Arm, and SoftBank kept 1.25bn of it, so say "SoftBank kept part of the money NVIDIA had paid up front" and "NVIDIA kept its licence to use Arm''s designs"; never "SoftBank kept the money NVIDIA had paid up front" (implies all 2bn). These two go into says once the script carries them word for word (the check fails a says the script does not hold).'
+- id: c252
+  fact: NVIDIA's profit (net income) fell 55% in fiscal 2023, from 9.75 to 4.37 billion dollars (the 10-K's own table).
+  says:
+  - "Its profit for the year fell by more than half"
+  used_in:
+  - script
+  value: 55
+  unit: percent (fall)
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017; Item 7, Fiscal Year 2023 Summary table ($ in millions)
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  kind: primary
+  quote: Net income | $ | 4,368 | $ | 9,752 | Down 55%
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2023-extract.txt
+  note: 'The same figure is in the 22 Feb 2023 results release (Fiscal 2023 Summary, GAAP: "Net income | $4,368 | $9,752 | Down 55%"; research/sources/nvidia-8k-2023-02-22-q4fy23-results.txt). Our own sum from the EDGAR pull is c133 (-55.2%). "Profit fell by more than half" is supported (55%). Same table: operating income "Down 58%" (c134).'
+- id: c253
+  fact: 'Our check: fiscal 2023 was the first year in NVIDIA''s market tables (which start in fiscal 2014) in which data-centre sales were bigger than gaming sales; that year data centres led by 5.9 billion dollars.'
+  says:
+  - "data centres outsold gaming for the first time in NVIDIA's market figures"
+  used_in:
+  - script
+  value: 5938000000
+  unit: USD
+  as_of: '2023-01-29'
+  kind: own
+  calc: c67 - c72
+  note: 'Method: read the revenue-by-market table in each kept 10-K and compared Gaming with Datacenter / Data Center for every fiscal year it covers (million dollars, gaming vs data centre): FY2014 1,511 vs 199, FY2015 2,058 vs 317, FY2016 2,818 vs 339 (fiscal 2016 10-K, research/sources/nvidia-10k-fy2016-extract.txt); FY2017 4,060 vs 830, FY2018 5,513 vs 1,932, FY2019 6,246 vs 2,932 (fiscal 2019 10-K, nvidia-10k-fy2019-extract.txt); FY2020 5,518 vs 2,983, FY2021 7,759 vs 6,696 (fiscal 2021 10-K, nvidia-10k-fy2021-extract.txt); FY2022 12,462 vs 10,613, FY2023 9,067 vs 15,005 (fiscal 2024 10-K, nvidia-10k-fy2024-extract.txt). Gaming was bigger in all nine years FY2014-22 (closest: FY2021, by 1,063m); data centre first bigger in FY2023 (c67 - c72). Limit: before fiscal 2014 our copies have no separate data-centre line, so "for the first time" rests on fiscal 2014 onward; data centres were only about 5% of sales in fiscal 2014 (c189). Safest spoken form: "for the first time" is supported for the years NVIDIA reported the two markets apart; do not claim anything about years before fiscal 2014.'
+- id: c254
+  fact: 'Mellanox in its own words (2019): a supplier of Ethernet and InfiniBand "interconnect" products (adapters, switches, software and chips) that link servers and storage and make data centres faster.'
+  says:
+  - "Mellanox made the networking equipment that links computers inside a data centre"
+  used_in:
+  - script
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation, Form 8-K filed 11 Mar 2019, Exhibit 99.1, joint press release "NVIDIA to Acquire Mellanox for $6.9 Billion", dated 11 Mar 2019; "About Mellanox"
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: 'Mellanox (NASDAQ: MLNX) is a leading supplier of end-to-end Ethernet and InfiniBand smart interconnect solutions and services for servers and storage.'
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
+  note: 'Same paragraph: "Mellanox interconnect solutions increase datacenter efficiency by providing the highest throughput and lowest latency, delivering data faster to applications" and "Mellanox offers a choice of fast interconnect products: adapters, switches, software and silicon". Body of the release: "Mellanox’s world-renowned accelerated networking platform" (Huang) and "Mellanox pioneered the InfiniBand interconnect technology, which along with its high-speed Ethernet products is now used in over half of the world’s fastest supercomputers and in many leading hyperscale datacenters". So "a maker of the networking equipment that links computers inside a data centre" is a fair plain gloss. "About Mellanox" is the company''s own boilerplate (a joint release), not an independent description.'
+- id: c255
+  fact: The 2012 paper published its GPU code at a web address named "cuda-convnet"; the paper's text never mentions CUDA otherwise and never calls the GTX 580 a gaming or consumer card.
+  says:
+  - "published it under the name cuda-convnet"
+  used_in:
+  - script
+  as_of: '2012-12-31'
+  source: Krizhevsky, Sutskever and Hinton (University of Toronto), "ImageNet Classification with Deep Convolutional Neural Networks", Advances in Neural Information Processing Systems 25 (NIPS 2012), pp. 1097-1105; footnotes 1 and 3
+  url: https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+  kind: primary
+  quote: http://code.google.com/p/cuda-convnet/
+  retrieved: '2026-12-14'
+  saved: research/sources/neurips-2012-krizhevsky-sutskever-hinton.txt
+  note: 'Where it sits: footnote 1 to "We wrote a highly-optimized GPU implementation of 2D convolution and all the other operations inherent in training convolutional neural networks, which we make available publicly" (c175), and footnote 3 ("specified precisely by the code and parameter files provided here"). The word CUDA appears in the paper ONLY inside this address. Supported: "they trained it with GPU code they wrote themselves" (c175) and "published it under the name cuda-convnet". NOT supported by the paper: "the paper says it used CUDA", or that the GTX 580 was a gaming card. The link from CUDA to 2012 in NVIDIA''s own words is c173/c174 (fiscal 2026 10-K: CUDA in 2006 "paving the way for the emergence of modern AI"; AlexNet "trained on NVIDIA GPUs", the "Big Bang" moment of AI): attribute it to NVIDIA.'
+- id: c256
+  fact: 'Plain gloss of a graphics "standard" (API), in the 1999 prospectus''s own words: Microsoft''s Direct3D is an application programming interface (API), a software standard that games are written to; NVIDIA''s drivers translate between that API and its chip.'
+  says:
+  - "a standard is the set of software instructions that games are written for"
+  - "it was built for Microsoft's Direct3D"
+  used_in:
+  - script
+  as_of: '1999-01-22'
+  source: NVIDIA Corporation, final IPO prospectus (Form 424B4), filed 22 Jan 1999, accession 0001012870-99-000192; Business, "Standards-Based"
+  url: https://www.sec.gov/Archives/edgar/data/1045810/0001012870-99-000192.txt
+  kind: primary
+  quote: In particular, the Company believes that its focus on the Microsoft Direct3D API positions it well in the mainstream PC market as this standard proliferates and supports more advanced 3D visuals. Microsoft's Direct3D API has gained broad developer support, with numerous 3D titles currently using this API.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-1999-ipo-prospectus-424b4.txt
+  note: 'Also in the prospectus: "Microsoft Corporation''s ("Microsoft") Direct3D application programming interface ("API")" (the full name), and "The RIVA TNT graphics processor also includes an extensive set of reference drivers that translate between the software API and hardware." Not said in the prospectus: any everyday analogy (e.g. a plug or a common language); one used in the script must be marked as our explanation.'
+- id: c257
+  fact: 'Huang on his first job at Denny''s (NVIDIA blog, 2023): dishwasher, busboy, waiter; "No one can carry more coffee cups than I can."'
+  says:
+  - "I was a dishwasher, I was a busboy, I waited tables"
+  - "No one can carry more coffee cups than I can"
+  used_in:
+  - script
+  as_of: '2023-09-26'
+  source: NVIDIA Blog (NVIDIA's own site), "NVIDIA Founder and CEO Jensen Huang Returns to Denny's Where NVIDIA Launched a Trillion-Dollar Vision", Brian Caulfield, 26 Sep 2023
+  url: https://blogs.nvidia.com/blog/nvidia-dennys-trillion/
+  kind: primary
+  quote: “I was a dishwasher, I was a busboy, I waited tables,” Huang said. “No one can carry more coffee cups than I can.”
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-blog-2023-09-26-dennys-plaque.txt
+  note: 'Huang''s words are those inside the curly quotation marks. The age and place (first job, Denny''s in Portland, at 15) are the blog writer''s words: c05. NVIDIA''s blog, not a filing.'
+- id: c258
+  fact: 'NVIDIA''s blog says NVIDIA began in a Denny''s booth (in the rules of Denny''s 2023 contest: the idea must start, "like NVIDIA", in a Denny''s booth).'
+  says:
+  - "a Denny's booth"
+  - "NVIDIA began in 1993 in a Denny's booth"
+  used_in:
+  - script
+  as_of: '2023-09-26'
+  source: NVIDIA Blog (NVIDIA's own site), "NVIDIA Founder and CEO Jensen Huang Returns to Denny's Where NVIDIA Launched a Trillion-Dollar Vision", Brian Caulfield, 26 Sep 2023
+  url: https://blogs.nvidia.com/blog/nvidia-dennys-trillion/
+  kind: primary
+  quote: The only catch? The idea must originate — like NVIDIA — in a Denny’s booth.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-blog-2023-09-26-dennys-plaque.txt
+  note: 'The blog writer''s words, describing Denny''s contest; not Huang''s. Supports "a booth at a Denny''s" for the 1993 meeting (c03 gives the year and the three founders). The blog does not give the booth''s place, the date or what was ordered in 1993 (the food it lists is from the 2023 visit: do not move it to 1993).'
+- id: c259
+  fact: In 1993 Huang lived near that Denny's with his wife and children (NVIDIA blog, 2023).
+  says:
+  - "Huang lived nearby with his wife and children"
+  - "The place suited them, he said"
+  used_in:
+  - script
+  as_of: '1993-12-31'
+  source: NVIDIA Blog (NVIDIA's own site), "NVIDIA Founder and CEO Jensen Huang Returns to Denny's Where NVIDIA Launched a Trillion-Dollar Vision", Brian Caulfield, 26 Sep 2023
+  url: https://blogs.nvidia.com/blog/nvidia-dennys-trillion/
+  kind: primary
+  quote: The Denny’s just off a busy thoroughfare in the heart of Silicon Valley was the perfect place to start a business, said Huang, who lived nearby at the time with his wife and kids.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-blog-2023-09-26-dennys-plaque.txt
+  note: 'Paraphrase by the blog writer (no quotation marks around Huang''s words here): never put this sentence in quotation marks as Huang''s. The blog gives no names or ages for the family; do not add them.'
+- id: c260
+  fact: 'Huang (2023) on what a first job in a restaurant teaches: humility, hard work, hospitality.'
+  says: []
+  used_in:
+  - script
+  as_of: '2023-09-26'
+  source: NVIDIA Blog (NVIDIA's own site), "NVIDIA Founder and CEO Jensen Huang Returns to Denny's Where NVIDIA Launched a Trillion-Dollar Vision", Brian Caulfield, 26 Sep 2023
+  url: https://blogs.nvidia.com/blog/nvidia-dennys-trillion/
+  kind: primary
+  quote: “Start your first job in the restaurant business,” Huang said. “It teaches you humility, it teaches you hard work, it teaches you hospitality.”
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-blog-2023-09-26-dennys-plaque.txt
+  note: 'Huang''s words are those inside the curly quotation marks. A possible callback to "with humility, asking for help" (c19, the Sega story, 2023 NTU speech); the link between the two is ours, not Huang''s: do not say he connected them.'
+- id: c261
+  fact: 'Fiscal 2023 (the year to January 2023): data-centre sales rose 41% to 15.01 billion dollars; NVIDIA says the growth came from the big cloud companies ("hyperscaler and cloud usage") of its computing platforms and networking.'
+  says: []
+  used_in:
+  - script
+  value: 41
+  unit: percent
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017; Item 7, Market Platform Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  kind: primary
+  quote: Data Center revenue for fiscal year 2023 was $15.01 billion, up 41% from fiscal year 2022. The strong growth in Data Center revenue was influenced by hyperscaler and cloud usage of our accelerated computing platforms and networking portfolio.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2023-datacenter-extract.txt
+  note: 'Item 7''s revenue-by-market paragraph: "Data Center revenue was up 41% from a year ago led by strong growth from hyperscale customers and also reflects purchases made by several CSP partners to support multi-year cloud service agreements for our new NVIDIA AI cloud service offerings". The 22 Feb 2023 release gives the same 41% and 15.01bn (Highlights, Data Center). The filing names no outside product (no chatbot) as the cause: do not add one.'
+- id: c262
+  fact: In fiscal 2023 NVIDIA began shipping its first Hopper chip, the H100, which it called ideal for large language models.
+  says:
+  - "the H100, NVIDIA's new flagship chip"
+  - "in its fiscal 2023, the year to January 2023"
+  used_in:
+  - script
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  kind: primary
+  quote: In fiscal year 2023, we introduced the Hopper architecture of data center GPUs, and started shipping the first Hopper-based GPU – the flagship H100.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2023-datacenter-extract.txt
+  note: 'Same paragraph: "H100 is ideal for accelerating applications such as large language models, deep recommender systems, genomics and complex digital twins." Item 7: "began ramping the first products based on the architecture, including the NVIDIA H100 Tensor Core GPU". Huang in the 22 Feb 2023 release: H100 "is in full production" (c237). The filing does NOT say the H100 drove fiscal 2023''s sales (it was only starting to ship); it names cloud companies'' use of its platforms as the driver (c261). Same paragraph on networking (the Mellanox line): "Our networking solutions include InfiniBand and Ethernet network adapters and switches, related software, and cables."'
+- id: c263
+  fact: 'The date the Mellanox deal was announced: 11 March 2019 (the agreement had been signed the day before, 10 March 2019: c73).'
+  says:
+  - "on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox"
+  - "Mellanox in 2019"
+  used_in:
+  - script
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation, Form 8-K filed 11 Mar 2019, Exhibit 99.1, joint press release "NVIDIA to Acquire Mellanox for $6.9 Billion", dated 11 Mar 2019; dateline
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: SANTA CLARA, Calif., and YOKNEAM, Israel-March 11, 2019- NVIDIA and Mellanox today announced that the companies have reached a definitive agreement under which NVIDIA will acquire Mellanox.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
+  note: 'Made 14 Dec 2026 to carry the date says the fact review moved off c234. The first says above is draft 1''s wording and is WRONG as worded (it says "agreed" on 11 March; the agreement was signed on 10 March: 8-K Item 1.01, "On March 10, 2019, NVIDIA Corporation ... entered into an Agreement and Plan of Merger", c73). The rewrite must say "on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox" (or "in March 2019, NVIDIA agreed"); refresh this says then. On-screen "MELLANOX, ANNOUNCED 11 MARCH 2019" is fine. The price: c233; Huang''s reason: c234; what Mellanox made: c254.'
+- id: c264
+  fact: 'The period of the cloud-providers fact: the fourth (last) quarter of fiscal 2024, i.e. the quarter to 28 January 2024.'
+  says:
+  - "By the last quarter of fiscal 2024"
+  used_in:
+  - script
+  as_of: '2024-01-28'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2024, filed 21 Feb 2024, accession 0001045810-24-000029; Item 7, MD&A
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm
+  kind: primary
+  quote: In the fourth quarter of fiscal year 2024, large cloud providers represented more than half of our Data Center revenue, supporting both internal workloads and external customers.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2024-extract.txt
+  note: Same quote as c226. Made 14 Dec 2026 to carry the date says the fact review moved off c225 (c225 is about the whole year's 217%); it cannot sit on c226, whose value (40, the inference share in its note) would be compared with "2024". The fact itself (more than half) stays on c226.
+- id: c265
+  fact: 'The date NVIDIA and SoftBank called off the Arm purchase: 8 February 2022, "because of significant regulatory challenges" (amounts: c251).'
+  says:
+  - "On 8 February 2022, the two sides called the deal off"
+  - "because of significant regulatory challenges"
+  used_in:
+  - script
+  as_of: '2022-02-08'
+  source: NVIDIA Corporation, Form 8-K filed 8 Feb 2022 (date of report 8 Feb 2022), accession 0001045810-22-000005; Item 1.02, Termination of a Material Definitive Agreement
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581022000005/nvda-20220208.htm
+  kind: primary
+  quote: The parties agreed to terminate the Purchase Agreement because of significant regulatory challenges preventing the consummation of the transaction.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2022-02-08-arm-termination.txt
+  note: 'Made 14 Dec 2026 by the showrunner so the date can be spoken without the 1.25bn (chapter 3 keeps three spoken figures). Same Item: "On February 8, 2022, NVIDIA Corporation ... mutually terminated the Share Purchase Agreement".'
+- id: c266
+  fact: 'Our sum: on 24 May 2023 NVIDIA forecast 11.00 billion dollars of sales for its next quarter, about 1.53 times the 7.19 billion of the quarter it had just reported: half as much again.'
+  says:
+  - "far above the quarter it had just reported"
+  used_in:
+  - outline
+  value: 1.53
+  unit: times
+  as_of: '2023-05-24'
+  kind: own
+  calc: c213 / c211
+  note: 'Method: forecast midpoint (c213, 11.00bn, 24 May 2023 release, Outlook) divided by revenue for the quarter to 30 Apr 2023 (c211, 7.19bn, same release) = 1.530. Spoken as "half as much again" (1.5x; within the check''s 2%). The same comparison as a percentage is c214 (+53%). Both rows come from the kept 8-K of 24 May 2023 (research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt). Proposed spoken words (scorecard round 2, REAL 6): "half as much again as the 7.2 billion it had just reported". When the script says it, put that phrase in this row''s says and "the 7.2 billion it had just reported" can sit here too only if no other number is in it; 7.2 billion itself needs a says on c211 (value 7.19bn, within 6%). The forecast was "plus or minus 2%".'
+- id: c267
+  fact: 'Our sum: actual sales for the quarter to 30 Jul 2023 (13.51 billion dollars) were about 1.88 times the 7.19 billion of the quarter before: almost double.'
+  says:
+  - "almost double the quarter before"
+  used_in:
+  - outline
+  value: 1.88
+  unit: times
+  as_of: '2023-07-30'
+  kind: own
+  calc: c217 / c211
+  note: 'Method: c217 (13.51bn, quarter to 30 Jul 2023, 8-K of 23 Aug 2023) divided by c211 (7.19bn, quarter to 30 Apr 2023, 8-K of 24 May 2023) = 1.879. Spoken as "almost double" (1.88x). NVIDIA''s own release agrees: "up 88% from the previous quarter" (c217''s quote). Proposed spoken words (scorecard round 2, REAL 6): "almost double that quarter".'
+- id: c268
+  fact: 'NVIDIA and Mellanox''s joint release, 11 Mar 2019: future data centres will be giant compute engines of tens of thousands of computers (compute nodes), designed together with the interconnects that join them.'
+  says:
+  - "Nodes are computers, and fabrics are networks"
+  used_in:
+  - outline
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation, Form 8-K filed 11 Mar 2019 (accession 0001045810-19-000031), Exhibit 99.1, joint press release "NVIDIA to Acquire Mellanox for $6.9 Billion", dated 11 Mar 2019
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: Datacenters in the future will be architected as giant compute engines with tens of thousands of compute nodes, designed holistically with their interconnects for optimal performance.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
+  note: 'Why Mellanox, in NVIDIA''s words (scorecard round 2, REAL 2). The sentence before: "This has led to the adoption of accelerated computing with NVIDIA GPUs and Mellanox''s intelligent networking solutions." The sentence after: "An early innovator in high-performance interconnect technology, Mellanox pioneered the InfiniBand interconnect technology". "Compute nodes" = the computers (servers) in a data centre: our plain gloss. The release says nothing about AlexNet or about one AI job being split across many GPUs; the AlexNet split across two cards is the 2012 paper''s (c176). Any line joining the two is ours and must not say "because" or "so NVIDIA bought".'
+- id: c269
+  fact: 'Huang, 11 Mar 2019, on buying Mellanox: meeting the demand needs designs that connect vast numbers of fast computers over networking to form one giant data-centre-scale compute engine.'
+  says:
+  - "Meeting that demand, he said, would take designs that"
+  - "connect vast numbers of fast computing nodes over intelligent networking fabrics"
+  used_in:
+  - outline
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation, Form 8-K filed 11 Mar 2019 (accession 0001045810-19-000031), Exhibit 99.1, joint press release "NVIDIA to Acquire Mellanox for $6.9 Billion", dated 11 Mar 2019
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: Addressing this demand will require holistic architectures that connect vast numbers of fast computing nodes over intelligent networking fabrics to form a giant datacenter-scale compute engine.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
+  note: 'Huang''s words, the sentence straight after c234''s quote ("...is fueling skyrocketing demand on the world''s datacenters," said Jensen Huang, founder and CEO of NVIDIA.). "This demand" = that demand on data centres from "AI and data science, as well as billions of simultaneous computer users" (c234). Quotable short: "connect vast numbers of fast computing nodes over intelligent networking fabrics". A quote from an announcement: say it as his stated reason on the day, not as what happened.'
+- id: c270
+  fact: 'NVIDIA''s fiscal 2021 10-K: Mellanox supplied high-performance interconnect products, and NVIDIA bought it so data-centre work could scale across computing, networking and storage.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2021-01-31'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2021, filed 26 Feb 2021, accession 0001045810-21-000010; Notes, acquisition of Mellanox
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/nvda-20210131.htm
+  kind: primary
+  quote: Mellanox is a supplier of high-performance interconnect products for computing, storage and communications applications. We acquired Mellanox to optimize data center workloads to scale across the entire computing, networking, and storage stack.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2021-extract.txt
+  note: 'Same paragraph opens: "On April 27, 2020, we completed the acquisition of all outstanding shares of Mellanox for a total purchase consideration of $ 7.13 billion." (c74). NVIDIA''s stated purpose after the fact, in its annual report.'
+- id: c271
+  fact: 'NVIDIA''s fiscal 2026 10-K, looking back: buying Mellanox in 2020 added networking and made its platforms data-centre scale.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: Our acquisition of Mellanox in 2020 expanded our offerings to include networking, enabled our platforms to be data center scale, and led to the introduction of a new processor class – the data processing unit, or DPU.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  note: 'Same paragraph as c173 and c174 (CUDA 2006; AlexNet 2012, "Big Bang" moment). The same 10-K, Item 1: "These Data Center systems are extreme co-designed with the GPU, CPU, NVLink switch, DPU, NIC, and scale-out networking along with software stacks and algorithms to deliver data center-scale computing solutions." and c181. Networking sales in fiscal 2026: 31,376 (millions) of the Data Center 193,737 (same 10-K, revenue by end market); not a row yet. Stale after the fiscal 2027 10-K.'
+  stale_after: '2027-02-15'
+- id: c272
+  fact: 'NVIDIA''s market figures (revenue by market platform, Datacenter shown apart from Gaming) go back to fiscal 2014, the earliest year in the market table of the fiscal 2016 10-K, the earliest such table we keep.'
+  says:
+  - "which go back to fiscal 2014"
+  used_in:
+  - script
+  as_of: '2016-03-17'
+  source: NVIDIA Corporation, Form 10-K for the fiscal year ended 31 Jan 2016 (filed 17 Mar 2016), revenue by specialized market table
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K
+  kind: primary
+  quote: 'Year Ended | January 31, 2016 | January 25, 2015 | January 26, 2014 | Revenue: | (In millions) | Gaming | $ | 2,818 | $ | 2,058 | $ | 1,511 | Professional Visualization | 750 | 795 | 789 | Datacenter | 339 | 317 | 199'
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2016-extract.txt
+  note: 'Made 14 Dec 2026 by the showrunner from the draft 3 fact review: say "in NVIDIA''s market figures, which go back to fiscal 2014", never "published since fiscal 2014" (nothing kept shows when NVIDIA began publishing them). Value-less so the year can be spoken. The crossover itself: c253.'

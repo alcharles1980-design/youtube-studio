@@ -5,3 +5,8 @@ utc,branch,project,service,what,est_usd,actual_usd,approved_by
 2026-12-13T21:13:00Z,chat,youtube-studio,hf-jobs,2026-12-12-buffett-real-engine: v6 voice: 8 changed lines x 4 takes in one T4 job (~17 min),0.12,0.12,Albert go-ahead for v6
 2026-12-13T23:00:00Z,content-guide-2026-12-13,youtube-studio,vidiq,vidIQ research (outliers; keywords; channels) 25 credits,0,0,Albert
 2026-12-14T04:44:00Z,specialist-agents,youtube-studio,hf-jobs,voice engine pin test: 1 line x 1 take on a T4 (111 s); output identical to the pilot's take,0.04,0.01,standing rule (under $1)
+2026-12-14T11:09:59Z,video/nvidia-jensen-huang,youtube-studio,huggingface,video 2 voice test lines (13 lines t4-small),0.13,0.06,Claude (under $1 rule)
+2026-12-14T11:11:16Z,video/nvidia-jensen-huang,youtube-studio,huggingface,video 2 voice take job v2nv (139 lines t4-small; R13 four takes),0.30,,Claude (each run under $1)
+2026-12-14T11:11:16Z,video/nvidia-jensen-huang,youtube-studio,huggingface,video 2 voice take job v2nvs2000 (139 lines t4-small; R13 four takes),0.30,,Claude (each run under $1)
+2026-12-14T11:11:16Z,video/nvidia-jensen-huang,youtube-studio,huggingface,video 2 voice take job v2nvs3000 (139 lines t4-small; R13 four takes),0.30,,Claude (each run under $1)
+2026-12-14T11:11:16Z,video/nvidia-jensen-huang,youtube-studio,huggingface,video 2 voice take job v2nvs4000 (139 lines t4-small; R13 four takes),0.30,,Claude (each run under $1)

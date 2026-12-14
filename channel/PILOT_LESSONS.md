@@ -100,3 +100,13 @@ same session.
 - **An AI watcher is not yet a reliable reviewer** (Gemini on v5). Albert's watch-through is the final gate.
 - **Catch it before the render.** Both chapter holds and the hidden paper card could have been seen on the built page in
   minutes. Gates 7 and 7b now look there first (`channel/FIRST_CUT.md`).
+
+## Video 2 (NVIDIA), script round 1 (14 Dec 2026)
+- **A clean ledger is not a story.** Draft 1 had every number right (fact integrity PASS) and scored 80: the setbacks were
+  footnotes and the founder was a name. Albert's brief asked for setbacks and achievements; the cold review caught it (M20).
+- **Moving a ledger date onto a row with a value fails the check.** A spoken date that shares a row with an amount forces the
+  amount to be spoken too. Give dates their own value-less row (c263, c264, c265), so a chapter keeps three spoken figures.
+- **A quote must travel with its own sentence** (N17), and a paraphrase keeps the filing's scope words (N19).
+- **The background style reference copies its own room.** Drawn with the reference picture, most non-office scenes came back
+  with its desk, lamp and bookshelf, and chalkboards kept growing digits. Draw non-office scenes without the reference, with a
+  "clearly a drawing, not a photograph" style line; swap chalkboards for pictures (video 2, 74 backgrounds, 64 redraws, $0).

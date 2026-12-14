@@ -1,27 +1,129 @@
-"""The drawn backgrounds for this video: one prompt per name. A record of what was drawn, and the maker.
-usage (repo root): python content/<folder>/visuals/background_prompts.py [NAME ...]   draws every missing one (or the named
-ones, redrawn) into visuals/backgrounds/NAME.jpg with Cloudflare FLUX.2 klein 4B (free daily allowance; key ~/.config/cu/imagegen.env).
-Rules (channel/STYLE.md, FIRST_CUT.md, PILOT_LESSONS.md): one scene per prompt; no lettering, signs or words anywhere (P-rules:
-fake lettering is the most common redraw); full-bleed, no empty halves; right era for every object (no screens before the
-1980s); a named real person is described by age, hair, glasses and clothes and stands where their name card will go
-(say "on the left half" / "right half"). Look at every picture before it goes in spec.py; log redraws as NAME_v2 with a comment.
-The pilot's 55 prompts are the worked example: content/2026-12-12-buffett-real-engine/visuals/background_prompts.py."""
+"""The drawn backgrounds for the NVIDIA / Jensen Huang video: one prompt per name. A record of what was drawn, and the maker.
+usage (repo root): python content/2026-12-14-nvidia-jensen-huang/visuals/background_prompts.py [NAME ...]   draws every missing
+one (or the named ones, redrawn) into visuals/backgrounds/NAME.jpg with Cloudflare FLUX.2 klein 4B (free daily allowance;
+key ~/.config/cu/imagegen.env). Rules: content/_template/visuals/background_prompts.py. Real people (Huang, Malachowsky, Priem,
+Krizhevsky, Sutskever, Hinton) are drawn only where the script names them, by age and clothes, no photo likeness (R6); no
+logos, no brand names, no lettering anywhere (consoles, cards, servers are generic). Redraws are logged as NAME_v2."""
 import sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent; REPO = HERE.parents[2]
 STYLE = ("Storybook editorial illustration, ink outlines with flat warm watercolour, newspaper-cartoon style, full-bleed "
-         "16:9 frame. No text, no letters, no words, no signs. ")
-# The style reference keeps every video in the same drawn look. Use a picture with no people in it, or its people get copied.
-REF = REPO / 'channel/brand/style-ref-background.jpg'   # a copy of the pilot's study.jpg (no people in it)
+         "16:9 frame, no border, no frame, new composition. No text, no letters, no words, no numbers, no signs, no logos. ")
+REF = REPO / 'channel/brand/style-ref-background.jpg'
+# Redraw note (14 Dec 2026): the first 74 came out with the reference office room copied into most non-office scenes (P4) and
+# some fake lettering. The *_v2 entries are the redraws, made WITHOUT the reference (NOSTYLEREF); the style text alone carries the look.
+NOREF_STYLE = 'Hand-drawn storybook editorial illustration, black ink outlines, flat warm watercolour fills, newspaper-cartoon style, clearly a drawing and not a photograph. '
 BG = {
- 'example_office': "A small 1950s office: a wooden desk with a rotary telephone and a lamp, filing cabinets, a window onto a city street.",
+ # Chapter 1: bet one, a chip for games (1993-2003)
+ 'diner_exterior_house_v2': "A 1993 suburban California street at dusk: a low roadside family restaurant with a plain brick front glowing yellow windows (no sign, no lettering, no logo), and a short way down the road a small ordinary house with a lit window and a family car in the drive, palm trees, 1990s cars.",
+ 'busboy_1978_v3': "A 1970s Oregon diner interior: a skinny teenage boy of 15 in an apron carrying an impossibly tall tower of coffee cups on a tray through the dining room, diners smiling; counter with stools, a pie case, a clock, rainy window. No writing anywhere. The walls are completely bare, no posters, no pictures, no menu boards, no writing.",
+ 'coffee_booth': "Close-up of a diner booth table in 1993: a waitress's hand pouring coffee into a thick white cup, more full cups, a sketch pad with a rough chip diagram of boxes and lines (no letters), a pencil, a plate of fries. Warm light.",
+ 'amd_sun_offices_v2': "Two 1980s silicon valley office buildings side by side with big glass windows, one with engineers at drafting tables looking at a circuit layout, the other with engineers at workstations with small bulky 1980s monitors; palm trees, blue sky, 1980s cars in the car park. No signs, no logos.",
+ 'nv1_box_1995_v3': "On a wooden table, a generic 1995 computer card box lying on its side: a plain cardboard box with a drawn picture of a green circuit board with a fan-less chip and a 3D racing car, a real card out of the box beside it, a beige desktop PC tower with a CRT monitor behind. No text on the box, no logos. Nothing written anywhere, no numbers; the monitor shows a bright 3D racing game.",
+ 'standards_flag': "A hilltop with a single small flag planted on top of a beige computer card, with a crowd of tiny game characters looking at it; behind it, two much bigger flags on two taller hills, the crowd heading toward them. Open sky. No lettering on the flags, plain colour flags.",
+ 'console_1996': "A 1996 living room: a boy and a girl play a generic 1990s grey games console connected by a cable to a small CRT TV showing a chunky 3D racing game; controller with cables, floor cushions, a poster-free wall, a crate of game boxes. No logos, no console brand, no text.",
+ 'contract_torn_v2': "A wooden boardroom table with a contract of many pages torn in two, a pen, a cup of tea, two empty chairs pushed back, an engineer in shirtsleeves with his head in his hands and, beside him, a man in a suit reaching out a hand to help; a clock on the wall; 1996. No lettering on the paper.",
+ 'taipei_hall': "A large modern university hall in Taipei: hundreds of graduates in black gowns and caps in rows facing a stage with a lectern, tall banners with only plain colours, a balcony, warm stage lights, confetti. No writing, no logos.",
+ 'riva_desk': "A 1997 computer desk: a beige PC tower with its side open showing a green graphics card being slotted in, a CRT monitor showing a sharp 3D racing game, a mouse and a joystick, a second graphics card in a plain box, a coffee cup, a window with evening light. No text, no logos.",
+ 'losses_office_v2': "A small startup office in 1997: three engineers at desks looking worried, a wall whiteboard with only a drawn downward red line and a rising line at the very right end (no numbers, no letters), stacks of chip boxes, 1990s beige monitors, a window with a car park. Strictly 1990s.",
+ 'two_buyers_dock': "A warehouse loading dock in 1997: two big delivery trucks with open backs being loaded by workers with towers of cardboard boxes of computer graphics cards, a forklift, pallets; the two trucks are different colours, a smaller third truck far behind; no lettering on trucks or boxes.",
+ 'listing_1999': "A trading floor at a stock exchange in January 1999: traders in jackets and ties with paper tickets and phones, a big blank electronic board in the background showing only drawn small green up arrows (no letters or numbers), a bell on a balcony, confetti, excited young engineers in polo shirts watching from the gallery.",
+ 'geforce_1999_v2': "A 1999 teenager's bedroom: a beige tower PC with a CRT monitor playing a detailed 3D first-person adventure game with rich lighting, a graphics card held up in the foreground in its plain packaging, posters of only abstract art, a bed, a window with summer light. No text, no logos. The wall posters are plain abstract colour blocks with no print.",
+ 'xbox_handshake': "A wooden boardroom: a man in a suit from a software company and an engineer in shirtsleeves shake hands over a table with a large sealed money case, and on the table between them a generic black and green chunky games console with a big controller, a model of a chip beside it; 2000; window with a green campus. No logos, no lettering.",
+ 'xbox_living_room_v2': "A 2001 family living room: two teenagers on a sofa playing a generic chunky black games console on a big CRT TV with a detailed 3D game, controllers with cables, pizza box without lettering, lamp, a dog. No logos, no text. The cardboard box has no printing at all.",
+ 'growth_stairs': "An outdoor staircase of five steps each taller than the last, with a small excited engineer climbing, a graphics card on each step, golden coins stacked beside the steps; sunny sky. No numbers, no letters.",
+ # Chapter 2: bet two, CUDA (2006-2012)
+ 'parallel_grid': "A huge grid of tiny identical workers at tiny desks, thousands working at once, filling the whole frame, each lighting a small lamp; seen from above, bright and orderly; spilling out from a game screen at the centre to many different shapes: a molecule, a weather cloud, a heart, a rocket.",
+ 'programmers_2006_v2': "A 2006 university computer lab: young programmers at desks with flat LCD monitors showing dense colourful code (just coloured lines, no readable letters), a tower PC with a green graphics card visible through a side window, energy drinks, whiteboard with only drawn boxes and arrows, night outside. The whiteboard shows only drawn boxes and arrows, no writing. Three programmers only.",
+ 'ledger_desk_v2': "An accountant's desk in the late 2000s: a heavy open ledger book with columns of tiny red and black marks (no digits), a mountain of paper research files much taller than a small stack of coins, an adding machine, a desk lamp, a window with dusk over an office park.",
+ 'lab_budget_room': "A 2009 company R&D lab: rows of engineers at benches with chips, oscilloscopes and test boards, a big stack of papers and a heavy cheque book on a table in the foreground, empty chairs at the shareholder side of a long meeting table with folded arms and skeptical faces, a clock.",
+ 'toronto_lab_2012_v2': "A 2012 university research lab in Toronto in winter: a messy desk with a desktop PC with its side open showing two big graphics cards side by side, a monitor with colourful lines of code (no readable letters), a window with snow and a stone building, mugs, wires; no people.",
+ 'researchers_2012_v2': "Three researchers in a 2012 university lab: on the left a young man of about 26 with short dark curly hair, a t-shirt and hoodie; in the centre a young man of about 26 with dark hair and stubble; on the right an older man of about 64 with white hair, glasses, a cardigan and a back brace beside a chair, standing with his hands behind his back; around them a desk with a PC tower, a whiteboard of arrows and boxes. Snowy window. No writing.",
+ 'neural_net_photos_v2': "A big drawn network of glowing dots and lines in three columns learning: on the left a stack of many small labelled-looking photographs (a cat, a dog, a car, a flower, a boat drawn clearly, no writing), on the right a row of lamps lighting up; chalk-blue background. The photos have no captions; the lamps are all fully visible in the frame.",
+ 'network_split_v2': "A large block-shaped neural network drawn as a glowing cube cut neatly in two halves, each half sitting on its own graphics card on a desk, a bright bridge of light between them; lab background.",
+ 'code_screen_v3': "A programmer's desk close-up, 2012: a monitor full of coloured lines of code (just coloured shapes, no readable letters), a keyboard, a graphics card on the desk, a mug, a post-it pad without writing, window with snow. The screen shows only coloured blocks and bars, no readable characters, no dates, no numbers anywhere.",
+ 'imagenet_race': "A running track in a stadium seen from an angle: one runner in a bright jersey way out in front crossing a finish ribbon, the others bunched far behind, a crowd; a scoreboard with only plain blank colours; sunny.",
+ 'big_bang_v2': "A dark night sky where a small glowing graphics card at the centre bursts outward into a great bright explosion of stars, lines of light and tiny drawn pictures of a cat, a car, a brain, a speech bubble (no text); an astronomer silhouette watching from a hill.",
+ # Chapter 3: bet three, data centres (2014-2022)
+ 'datacentre_small_slice_v3': "A tiny shop-like server room in a university building, 2013: a few racks with a handful of computers, a technician with a laptop, cables on the floor, a big empty corridor beyond it; the rest of the picture a huge bustling gaming-hardware warehouse, in the background, much larger. Nothing written anywhere, no dates, no numbers, no signature in the corner.",
+ 'dgx1_2016_v2': "On a stage, a generic black rack-mounted server box with a gold front panel and eight cards visible through a glass lid, sitting on a pedestal with spotlights; in the left half a man of about 53 with short black hair and a black leather jacket gesturing toward it; an audience of silhouettes; blue curtain. No logos, no text. Hand-drawn cartoon illustration with ink outlines, flat colour, clearly a drawing, never photographic.",
+ 'huang_2016_keynote': "A stage keynote in 2016: a man of about 53 with short black hair, black leather jacket and dark jeans standing alone at the left half of a large stage, holding a small clicker; a huge blank screen behind him with only colourful abstract swirls; audience in rows. No text, no logos.",
+ 'racks_cables': "A modern data centre hall: long rows of tall black server racks joined by thick glowing bundles of blue and orange cables running overhead, cool light, a polished floor, a technician with a tablet.",
+ 'mellanox_cables_v2': "Close-up of networking switches in a rack with fat bundles of coloured cables plugged in, many lights, cables sweeping across the frame in curves; plain unmarked metal.",
+ 'israel_office_v2': "An engineers' office in a hillside tech park near a Mediterranean city: engineers at desks with network switches and cables on benches, big windows with pale hills and the sea, plants; no signs, no logos.",
+ 'cash_pile': "A giant pile of gold coins and bundled banknotes on the floor of a big vault; a huge slice of it cut away and carried off in a wheelbarrow by two men toward a waiting delivery truck; a few coins left.",
+ 'datahall_nodes_v2': "A bright data hall of many computers (nodes) in racks all linked together into one giant machine, drawn as glowing threads of light weaving between the racks and merging into one big shape in the centre; ceiling lights.",
+ 'arm_boardroom': "A grand modern boardroom at dusk with a long glass table: a huge contract with a thick stack of pages and a tiny drawn processor chip on a velvet cushion in the middle, two teams of businesspeople in suits sitting on opposite sides, city skyline through the window. No logos, no writing.",
+ 'arm_cancelled_v2': "The same boardroom the next morning: the contract torn and folded lying on the table, a few chairs pushed back, a man in a suit shaking his head at a window, a small briefcase of money being carried away by an assistant on one side, a small key (licence) on the other; grey rain outside.",
+ 'shelves_unsold': "A big retail warehouse with tall shelves filled with identical plain unmarked boxes of graphics cards, pallets piled up in aisles, a forklift idle, a worker with a clipboard looking down the endless aisle, dust, dim light; no lettering.",
+ 'retailer_counter_v2': "A computer shop counter in 2022: a shopkeeper in an apron looking at rows of unsold plain boxes of graphics cards behind him, an empty shop, a few customers leaving, a sale flag with no text, a clock, rain on the window. All boxes completely plain brown cardboard with nothing printed; the flag is a plain red pennant.",
+ 'profit_halves_v2': "A giant coin cut neatly in half with a saw, the pieces lying on a table in front of a worried accountant at a desk, an adding machine, a ledger book; a window with a grey sky.",
+ 'bars_cross': "A seesaw in a park, one end high with a small pile of game controllers going up, the other end with a big heavy pile of computer servers coming down to the ground; the two sides at the very point of crossing at the same height; trees, blue sky.",
+ # Chapter 4: the quarter it paid (2023)
+ 'earnings_night_v2': "An investor-relations room at night in February 2023: a long table with a laptop, a printed results sheet (no text), a phone, a microphone, coffee cups; through the window a city skyline with lit offices; a man in a black leather jacket seen from behind in the right half looking out.",
+ 'h100_chip_v2': "A single huge square computer chip on a velvet cushion on a pedestal, drawn gold and green with a glowing circuit pattern, gold bars and a supercomputer in racks stretching behind it in a bright hall, spotlight from above. No logos.",
+ 'genai_crowd_v2': "A busy open-plan office in 2023: everyone at their desks talking to a friendly cartoon computer assistant on screens (no text, just drawn speech bubbles with dots), a paper airplane of pictures, a poster-free wall, a crowd of engineers around a table watching a screen create a picture of a castle.",
+ 'two_transitions': "Two roads merging at a crossroads on a bright plain: one road made of glowing racks of computers, the other made of paintings and speech bubbles, two travelling convoys joining into one wide highway into a city on the horizon; no signs.",
+ 'forecast_bar': "A rocket on a launch pad drawn beside a tall measuring stick marked only with plain ticks, the rocket already well above the stick's top; a crowd of engineers on the ground pointing up in surprise; morning light.",
+ 'packed_datacentre': "A huge new data centre hall at full capacity: rows and rows of racks stretching to the horizon, every light on, technicians pushing carts of more servers, cables everywhere, tall cooling pipes, strong blue light.",
+ 'timeline_road_v2': "A long winding road across a landscape with four milestone stones along it: a small chip on the first, a metal server box on the second, a thick cable on the third, and a big rocket-like building shooting upward at the end; sunrise; no writing. The milestone stones are plain blank grey stones.",
+ 'cloud_buildings_v2': "A cluster of enormous cloud company data centre buildings drawn as huge windowless warehouses with satellite dishes and cooling units and tiny trucks outside, plus a rack of servers drawn rentable: a row of smaller server cabinets with tiny drawn keys hanging on hooks; blue sky.",
+ # Chapter 5: where the money goes
+ 'fork_road': "A fork in a country road with two blank wooden signposts pointing in two directions, one toward a vault and one toward a crowd of people; a small figure standing thinking in the middle; morning light; wide sky.",
+ 'newsprint_desk_v2': "An overhead view of a researcher's desk: laptop, stacks of annual reports with plain covers, a calculator, a ruler, coloured pencils, a cup of coffee, a hand-drawn chart paper with rising lines and no numbers. The report covers are plain blank.",
+ 'buyback_vault': "A large company vault with an open door; coins leaving the vault in a stream along a conveyor to a crowd of happy ordinary shareholders in coats holding baskets; a banker waving them off; bright light.",
+ 'coin_stacks_v3': "Two stacks of gold coins side by side on a table, one about one and a half times taller than the other, a ruler beside them, an accountant with glasses measuring, a ledger and a quill; warm light. The ledger pages show only plain ruled lines, no writing; a calm accountant with no headband.",
+ 'quiet_lab_money_v2': "A bright modern research lab: scientists in white coats at benches with chips and glowing screens (no text), money coin stacks on one side and the research on the other, sun through big windows.",
+ # Chapter 6: who the money comes from
+ 'two_trucks_small_crowd': "A big supplier's yard: two very large delivery trucks being loaded beside a crowd of many small customers with handcarts further away; a warehouse of identical plain boxes, sunny; no lettering.",
+ 'direct_customer': "A factory floor where assemblers build computers inside large cabinets, trucks waiting at the dock to carry them away to far buildings drawn small in the distance, a man at a desk checking a delivery form (no writing).",
+ 'rival_chip_teams_v2': "Three big cloud company buildings in a row, each with a small glass design studio on its roof where engineers at drafting tables draw their own chips, a smaller bright building of the supplier in the foreground looking up at them; blue sky.",
+ 'export_map_v2': "A big paper world map spread on a table with toy shipping crates stopping at a striped red-and-white barrier pole, customs officers in uniform checking a box, a toy cargo ship and plane on the map, a magnifying glass. No letters on the map.",
+ 'customs_dock': "A port with a customs checkpoint: containers stacked high, a border barrier pole, officers inspecting a crate of server hardware with a handheld scanner, cargo ships in the harbour, cranes, grey light. No lettering.",
+ # Chapter 7: November 2026
+ 'boardroom_neutral_v2': "A neutral large corporate boardroom, empty: a long wooden table with identical chairs, a pitcher of water, a stack of papers, tall windows onto a city park in late autumn, soft grey light. No people, no screens with writing.",
+ 'filing_on_desk_v2': "A tidy wooden desk in a corporate office in late autumn: a thick stapled report with a plain cover lying open with one paragraph highlighted in yellow (no readable letters), a pen, a cup, reading glasses, a desk lamp; window with rain.",
+ 'huang_nov_2026_v2': "A man of about 63 with short grey-black hair, no glasses, in a plain dark jacket and an open-neck shirt, calm neutral expression, seated alone in the left half of a quiet office at a desk with a closed folder; large window with late-autumn daylight on the right half. No other people, no text.",
+ 'board_vote': "A boardroom with eleven people in dark suits sitting around a long table, all raising one hand in a vote; calm, serious faces; seen from one end; autumn window; no writing, no screens with text.",
+ 'interim_desk_v2': "A corner office with a woman of about 60 in a business suit and short hair at the desk in the right half, writing, a quiet city view behind; a tray with a mug; neutral, no drama; no text.",
+ 'status_tags_desk_v2': "A simple desk seen from the front with three blank paper tags in a row, a magnifying glass, a closed folder and a gavel, a window with grey light; empty office; no writing.",
+ # Payoff and ending
+ 'three_cards_v3': "Three large plain playing cards standing in a row on a green felt table, each showing a different drawn picture: a game controller, a chip with a code window, a data centre building; the last card glowing; spotlight from above; no letters. Hand-drawn cartoon style; each card shows only its picture, no corner marks, no letters or symbols. Each card is a plain blank white card with one picture only; the chip has plain circuit lines only; no corner marks, no letters, no digits, no symbols anywhere.",
+ 'nine_months_v3': "A tall tower of gold coins rising past the top of the frame next to a slightly shorter tower, a measuring ruler with plain ticks, a calendar page with only plain squares (no numbers), a small cheerful crowd looking up. Fill the whole frame: a big gold-coin tower and a shorter one in the middle of a sunny town square with a crowd cheering on both sides, buildings and trees behind.",
+ 'diner_end_1993_v3': "The same 1993 roadside restaurant booth at night: three young men in their late twenties and thirties leaning over a table and a sketch of a graphics chip on a napkin with only lines and boxes (no letters); left a man of about 30 with black hair, no glasses, plain shirt; coffee cups, a window onto a dark car park; warm lamps. No logos. Exactly three men, no more. Bare plain walls. The man on the left (about 30, black hair) is clean-shaven and wears NO glasses; no other man wears glasses.",
+ 'diner_sketch': "Overhead close-up of a diner table in 1993: a paper napkin with a pencil sketch of a chip made of boxes and arrows (no letters), coffee cups, a pencil, three young men's hands pointing at the sketch, sugar packets without printing.",
+ 'diner_1993_v4': "A 1993 roadside family-restaurant booth at night, wide view: three young men sit side by side along one bench seat behind a table, all facing the viewer; left a clean-shaven man of about 30 with black hair and no glasses in a plain shirt; centre a young man with short brown hair; right a man with a short beard. Coffee cups, a coffee pot, a sketch pad on the table. Bare plain walls, a window to a dark car park with 1990s cars, warm lamps.",
+ 'chalkboard_training_v4': "A friendly small silver robot sitting at a school desk looking up at a big wall covered with a grid of hundreds of glowing yellow dots, a stack of books and loose drawn photographs of a cat, a flower and a boat beside it. Pale classroom wall, nothing written anywhere, no digits, no symbols.",
+ 'chalkboard_sums_v5': "A wide factory-floor scene split down the middle by a thin line. Left half, filled edge to edge: one single worker at one long winding workbench carrying one box along a zig-zag path of many steps, with a long line of waiting boxes behind him. Right half, filled edge to edge: a huge grid of hundreds of tiny identical workers at tiny desks, many small yellow lamps lit at once. Warm paper-coloured floor, nothing written, no digits, no symbols.",
+ 'geforce8_box_v5': "Close-up of a developer's desk in 2006: a plain blank white graphics-card box with only a green circuit board drawn on it, a graphics card with a big cooler beside it, a flat monitor showing only coloured horizontal bars with a completely plain bezel (no marks, no digits), a keyboard under the developer's hands.",
 }
+def trim(path):
+    """Crop the drawn paper margin and ink frame that klein4 adds (P9), then fill 1344x768 (centre crop to 16:9)."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert('RGB'); a = np.asarray(im).astype(int)
+    ref = np.median(np.concatenate([a[:6, :6].reshape(-1, 3), a[-6:, -6:].reshape(-1, 3), a[:6, -6:].reshape(-1, 3), a[-6:, :6].reshape(-1, 3)]), 0)
+    diff = np.abs(a - ref).sum(2) > 45
+    rows = np.where(diff.mean(1) > 0.5)[0]; cols = np.where(diff.mean(0) > 0.5)[0]
+    if len(rows) and len(cols):
+        t, b, l, r = rows[0] + 7, rows[-1] - 6, cols[0] + 7, cols[-1] - 6
+        if b - t > 400 and r - l > 700: im = im.crop((l, t, r, b))
+    w, h = im.size
+    if w / h > 16 / 9: nw = int(h * 16 / 9); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else: nh = int(w * 9 / 16); im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    return im.resize((1344, 768), Image.LANCZOS)
 if __name__ == '__main__':
     sys.path.insert(0, str(REPO / 'pipeline'))
     from cf_image import gen
+    from PIL import Image
+    from concurrent.futures import ThreadPoolExecutor
     names = sys.argv[1:] or [n for n in BG if not (HERE / 'backgrounds' / f'{n}.jpg').exists()]
-    for n in names:
+    def one(n):
         out = HERE / 'backgrounds' / f'{n}.png'
-        gen('klein4', STYLE + BG[n], str(out), [str(REF)])
-        from PIL import Image
-        Image.open(out).convert('RGB').save(HERE / 'backgrounds' / f'{n}.jpg', quality=92); out.unlink()
-        print('drew', n)
+        try:
+            if n.endswith(('_v2', '_v3', '_v4', '_v5')): gen('klein4', NOREF_STYLE + STYLE + BG[n], str(out), [])
+            else: gen('klein4', STYLE + BG[n], str(out), [str(REF)])
+            trim(out).save(HERE / 'backgrounds' / f'{n}.jpg', quality=92); out.unlink()
+            return 'drew ' + n
+        except Exception as e: return f'FAILED {n}: {e}'
+    with ThreadPoolExecutor(4) as ex:
+        for r in ex.map(one, names): print(r, flush=True)

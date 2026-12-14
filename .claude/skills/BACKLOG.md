@@ -35,5 +35,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | after a research report | 1× (last 2026-12-14) | ? | from retro | candidate |
 | Before a merge | 1× (last 2026-12-14) | ? | from retro | candidate |
 | Structure study notes | 1× (last 2026-12-14) | ? | from retro | candidate |
+| Outline gate | 1× (last 2026-12-14) | ? | from retro | candidate |
 
 ## Done
