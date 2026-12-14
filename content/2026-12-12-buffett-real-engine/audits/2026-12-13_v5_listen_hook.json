@@ -1,0 +1,23 @@
+[
+ {
+  "t0": 0.0,
+  "sim": 0.0,
+  "flags": "",
+  "text": "176 billion dollars of other people's money.",
+  "heard": ""
+ },
+ {
+  "t0": 37.08,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"money.\" 0.26s ENDS RISING? pitch +11%",
+  "text": "What they found instead was a simple way of investing, powered by that pile of money.",
+  "heard": "What  they  found  instead  was  a  simple  way  of  investing,  powered  by  that  pile  of  money."
+ },
+ {
+  "t0": 18.46,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"Omaha.\" 0.36s",
+  "text": "The whole thing started back in 1967, with an 8.6 million dollar deal in Omaha.",
+  "heard": "The  whole  thing  started  back  in  1967  with  an  $8 .6  million  deal  in  Omaha."
+ }
+]

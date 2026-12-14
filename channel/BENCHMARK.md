@@ -10,8 +10,7 @@ now stops each one: `channel/PILOT_LESSONS.md`.
 - Script: `script.md` draft 7, with a Sources line beside every fact. Pictures: `visuals/spec.py` + `visuals/hook_page.py`.
   Voice: `voice/lines.json`, `voice/sentences.json`. Upload text: `UPLOAD.md`, `metadata.json`.
 - Its reviews and checks: `audits/` (scorecards, fact diffs, listen-backs, seam check, final check, QA report). Not saved
-  there: the v5 picture cold reviews (their findings are flaws P17-P19 in SCRIPT_FLAWS) and a v6 hook listen-back (the hook
-  audio is v5's, whose listen-back is used).
+  there: the v5 picture cold reviews (their findings are flaws P17-P19 in SCRIPT_FLAWS) (the hook listen-back is v5's, `audits/2026-12-13_v5_listen_hook.md`: the hook audio is unchanged since v5).
 
 ## What good looks like (watch it before you write a new video)
 - **Story:** a question in the hook ("how did he really get rich?"), then a misconception taken apart. Chapters turn:
@@ -39,14 +38,15 @@ now stops each one: `channel/PILOT_LESSONS.md`.
 | Sync, black, dead air | none | final_check | none |
 | Number misreads by the voice | **0** | listen_check (NUMBER?) | 0 |
 | Listen-back flags | 49 of 167 body lines (UNCLEAR?, RUSHED END?, ENDS RISING?) | listen_check | each one listened to; fewer than v6 |
-| Script scorecard | 80 (round 3, facts PASS; the hook-length exception was Albert's call) | cold review | **85+ with facts PASS** |
+| Script scorecard | 80 (round 3 on draft 5, facts FAIL; fixes in drafts 6-7; a fresh fact review of draft 7 on 13 Dec still found 3 unsourced word claims: audits/2026-12-13_fact_review_draft7.md) | cold review | **85+ with facts PASS on the final draft** |
 | Known-wrong wordings | 0 | ai_tells.py KNOWN-WRONG | 0 |
 | QA report | 0 CRITICAL, 0 HIGH | qa_report.py | 0 CRITICAL, 0 HIGH |
 | Cost | voice ~$2 in all (v5 $1.85 + v6 $0.12); images on the free Cloudflare tier | sessions/costs.csv | about $1-2 a video |
 | Albert's notes on the version shown | v5: 8; v6: none beyond "really good" | his watch-through | aim for none on the first cut |
 
 ## Where v6 is still not the ceiling (raise the bar here, don't copy it)
-- The scorecard stopped at 80 after three rounds. A new script must reach 85 with facts PASS.
+- The scorecard stopped at 80 after three rounds, and the final draft fails a fresh fact review on three claims made in words
+  (no wrong numbers). A new script must reach 85 with facts PASS on its final draft.
 - The hook asks its question at about 37 s. Albert accepted this for the pilot only; R2 (question by 0:30) applies to
   every new video.
 - There are 4-5 held pictures of 8-10 s (9:28, 9:38, 11:05, 12:21). Albert didn't flag them, but a new video should have

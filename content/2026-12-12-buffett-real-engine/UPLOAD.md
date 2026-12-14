@@ -1,10 +1,10 @@
 # Upload package: How Warren Buffett Turned Insurance Into $176 Billion (pilot)
 
-File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:44)
-Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
-Altered or synthetic content label (YouTube Studio): No. The video is a non-realistic cartoon and an AI-written/AI-narrated
+- File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:44)
+- Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
+- Altered or synthetic content label (YouTube Studio): No. The video is a non-realistic cartoon and an AI-written/AI-narrated
 explainer; YouTube does not require the label for that (Help article 14328491). The description says so anyway.
-Category: Education. Audience: not made for kids. Paid promotion: none.
+- Category: Education. Audience: not made for kids. Paid promotion: none.
 
 ## Title
 A (Albert, 13 Dec 2026): How Warren Buffett Turned Insurance Into $176 Billion
@@ -47,7 +47,7 @@ berkshire hathaway float, warren buffett death, geico, national indemnity, ajit 
 ## The three searches this video should win
 1. "how did warren buffett get rich" -> first description line: "How did Warren Buffett really get rich?"
 2. "berkshire hathaway insurance float" -> first line: "Berkshire Hathaway's insurance float"
-3. "buffett's alpha" -> second line names the study.
+3. "buffett's alpha" -> the description's second paragraph names the study (below the "...more" fold: package_check WARN, accepted).
 Note: title A carries "Warren Buffett", "insurance" and "$176 billion" (the float); title B is the curiosity version.
 The description carries the remaining search words.
 

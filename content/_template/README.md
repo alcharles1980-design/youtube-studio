@@ -1,10 +1,34 @@
-**Minimum standard: `channel/QUALITY_STANDARD.md`. Benchmark: `channel/BENCHMARK.md` (pilot v6). How to reach it on the first cut: `channel/FIRST_CUT.md`. Work through `status.md` top to bottom: every box is a gate.**
-The whole process, step by step: `channel/PRODUCTION_PROCESS.md`. The standard folder layout (and how to copy a finished video to other storage): `content/README.md`.
-Step 1 is the research gate: the `yt-video-research` skill (`pipeline/research/prevideo.py`) makes `research/` in this
-folder (winners.csv, research.md, thumbnails.jpg); Albert says yes to the topic, title and angle before the outline.
-Starting files for the pictures: `visuals/spec.py` (the body, every overlay kind shown) and `visuals/hook_page.py` (the hook:
-edit its SCENES list; seven scene types, read its header). Copy `thumbnail/make_thumbnail.py` from the pilot
-(`content/2026-12-12-buffett-real-engine/`). Opening test: `python3 pipeline/render/engine/render_video.py content/<video> WORK --opening`.
+# New video template (copy this folder; do not edit it in place)
+
+**Start a new video:** run the research gate first (`yt-video-research` skill; it writes `content/<yyyy-mm-dd-slug>/research/`),
+then copy this folder into that same new folder: `cp -rn content/_template/. content/<yyyy-mm-dd-slug>/`. Delete this top section from the
+copy and fill in the title below. Work through `status.md` top to bottom: every box is a gate, ticked only when run.
+
+## The rules every video follows (read in this order before the first word; they live in channel/, one copy each)
+| # | Document | What it gives you |
+|---|---|---|
+| 1 | `channel/QUALITY_STANDARD.md` | the minimum standard and the gates, in order |
+| 2 | `channel/PRODUCTION_PROCESS.md` | every step from idea to published video: who, which tool, done when |
+| 3 | `channel/BENCHMARK.md` | the bar: the pilot v6; a first cut meets or beats it row by row |
+| 4 | `channel/FIRST_CUT.md` | how to pass every gate first time |
+| 5 | `channel/RULES.md` (R1-R13) | the channel rules (pictures a minute, hook, sources, fairness, drawn real people, voice) |
+| 6 | `channel/SCRIPT_FLAWS.md` | every script flaw found so far, with its fix |
+| 7 | `channel/PILOT_LESSONS.md` | every mistake from the pilot's v1 to v6 and the guard that now stops it |
+| 8 | `channel/CHECKLIST.md` | the long checklist behind status.md |
+| 9 | `channel/STYLE.md`, `channel/CONTENT_GUIDE.md`, `channel/PACKAGING.md` | the look; what to make; title, thumbnails A/B, description, tags |
+The worked example for every file here is the pilot, `content/2026-12-12-buffett-real-engine/`. Folder layout and copying a
+finished video to other storage: `content/README.md`.
+
+## Starter files in this folder (edit them, keep the paths: the tools read them)
+- `brief.md`, `outline.md` (gate 1b, before the script), `script.md`, `packaging.md`, `metadata.json`, `UPLOAD.md`, `media.json`
+- `visuals/spec.py`: the picture plan after the hook; every overlay kind is shown with its fields
+- `visuals/hook_page.py`: the hook; edit its SCENES list (seven scene types, listed in its header)
+- `visuals/background_prompts.py`: the background prompts and the maker (draws every missing one)
+- `thumbnail/make_thumbnail.py` (A, layout 6) and `thumbnail/make_thumbnail_b.py` (B, the drawn caricature)
+- `research/`, `voice/`, `audits/`, `drafts/`, `visuals/backgrounds/`: empty until their gate
+Opening test (gate 9): `python3 pipeline/render/engine/render_video.py content/<folder> WORK --opening`.
+
+---
 
 # Video: <title>
 
@@ -24,11 +48,15 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `voice/lines.json` | the script split into sentences, with the exact spoken form (`say`) | rebuilt from script.md |
 | `voice/sentences.json`, `voice/hook_durs.json` | timing of every sentence in the finished narration | rebuilt by the voice step |
 | `visuals/spec.py` | the picture plan for everything after the hook: one entry per script paragraph, one step per sentence (background, camera, cards, stamps, charts, Analyst face) | pictures or on-screen text change |
-| `visuals/hook_page.py` | the hook's hand-made scenes, one per hook paragraph (the opening ~30 s) | the hook changes |
-| `visuals/backgrounds/*.jpg` | the drawn backgrounds (the pilot's v6 uses 54 distinct backgrounds); prompts in `visuals/background_prompts.py` | a picture is wrong |
-| `thumbnail/make_thumbnail.py` | rebuilds `thumbnail/thumbnail.png` | thumbnail words change |
+| `visuals/hook_page.py` | the hook's scenes, one per hook paragraph (the opening ~30-45 s) | the hook changes |
+| `research/` | the research gate's notes: research.md, winners.csv, thumbnails.jpg | never after the outline |
+| `outline.md`, `packaging.md` | the story plan (before the script); title, thumbnail and description work | the story or packaging changes |
+| `visuals/backgrounds/*.jpg` | the drawn backgrounds ; prompts and the maker in `visuals/background_prompts.py` | a picture is wrong |
+| `thumbnail/make_thumbnail.py`, `make_thumbnail_b.py` | rebuild `thumbnail.png` (A) and `thumbnail-b.png` (B) | thumbnail words change |
 | `metadata.json`, `UPLOAD.md` | title, description, chapters, tags, upload settings | packaging changes; chapters after any re-time |
-| `audits/` | AI-sound audit, voice/script audit, listen-back reports | record of checks |
+| `voice/hook_gaps.json`, `hook_punch.json`, `hook_sfx.json` | the hook's gaps between lines, key-word punches, sound effects | the hook's timing or effects change |
+| `media.json` | where the big files are on Hugging Face | after every upload |
+| `audits/` | every review and check: scorecards, fact diffs, listen-backs, seam check, final check, QA report | record of checks |
 | `drafts/` | earlier script drafts and beat lists | never (history) |
 
 ## How to change things (commands run from the repo root)
@@ -41,17 +69,22 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<this folder>/script.md`
 3. Re-voice (next section), then re-render.
 
-**The voice** (Chatterbox "voice D", about $1.40 for four takes a line, four one-take jobs on a rented T4 (R13); details `pipeline/voice/README.md`)
+**The voice** (Chatterbox "voice D" at the R13 settings, four takes a line, ~$1.40; the full steps are `pipeline/voice/README.md`)
 1. `python pipeline/voice/prep_lines.py content/<this folder>/script.md content/<this folder>/voice/lines.json`
-2. Upload `lines.json` to the HF dataset `Greattests/cu-tts-test` under a new prefix and run `pipeline/voice/job_full.py`
-   as an HF Job (env `VOICE_PREFIX=<prefix>`); download `<prefix>/wav.tar` and unpack.
-3. `python pipeline/voice/assemble.py voice/lines.json <wav dir> <work dir>` -> copy `sentences.json` and `hook_durs.json`
-   into `voice/`, upload `hook.wav` and `body.wav` to the media dataset (replace the old ones).
-4. `python pipeline/qa/listen_check.py <work>/body.wav <body rows json>` (sentences that don't come back as written).
+2. `python pipeline/voice/launch_job.py <prefix> content/<this folder>/voice/lines.json` (dry run prints the cost), then `--go`;
+   four jobs, one take each: `<prefix>`, `<prefix>s2000 --seeds 2000`, `<prefix>s3000 --seeds 3000`, `<prefix>s4000 --seeds 4000`.
+   A new version re-voices only the changed lines in one job (`launch_job.py PREFIX changed.json --seeds 2000,3000,4000,5000`).
+3. `python pipeline/voice/pick_takes.py content/<this folder>/voice/lines.json PICK_DIR TAKE_DIR1 TAKE_DIR2 TAKE_DIR3 TAKE_DIR4`
+   (takes picked together), write `voice/hook_gaps.json`, then
+   `python pipeline/voice/assemble.py content/<this folder>/voice/lines.json PICK_DIR/wav OUT N` (N = hook paragraphs) -> copy `sentences.json`,
+   `hook_sentences.json`, `body_sentences.json`, `hook_durs.json` into `voice/`; upload `hook.wav`, `body.wav` to the media dataset.
+4. `python pipeline/qa/listen_check.py OUT/hook.wav OUT/hook_sentences.json content/<this folder>/audits/<date>_listen_hook.md` and the same
+   for body (each also writes a .json; 0 NUMBER? lines); then `voice/hook_punch.json` and
+   `python pipeline/audio/sfx.py content/<this folder>/voice/hook_sfx.json OUT/hook.wav content/<this folder>/voice/hook_mix.wav` for the hook's punches and effects.
 
 **A picture**
-- Wrong background: regenerate it with `python pipeline/cf_image.py klein4 out.png "<style + scene>" --ref channel/brand/style-refs/<one of the style references>.jpg`
-  (prompt style in `visuals/background_prompts.py`; no lettering anywhere, full-bleed frame), save over `visuals/backgrounds/<name>.jpg`.
+- Wrong background: change its prompt in `visuals/background_prompts.py` and run `python content/<this folder>/visuals/background_prompts.py NAME`
+  (redraws it; no lettering anywhere, full-bleed frame). Look at it before using it.
 - Card, stamp, chart or face: edit that paragraph's entry in `visuals/spec.py` (x/y are pixels on a 1920x1080 frame; keep cards
   clear of the headline strip at y 110-230 and the name card at bottom-left).
 
@@ -62,8 +95,10 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work --chunks` -> `master-1080p.mp4`,
    `upload-1080p.mp4` (under 400 MB), `phone-720p.mp4`, and `final_check.md`. A new version of an old video: seed the
    cache first (`chunks.py seed`, engine README) so only changed paragraphs are filmed (~80 min for all, minutes for a few).
-4. `python pipeline/qa/listen_check.py` on hook and body, then `python pipeline/qa/qa_report.py audits/<date>_qa_report_<v>
-   --final /tmp/work/final_check.json --listen hook.json@0 --listen body.json@<hook seconds>`: 0 CRITICAL, 0 HIGH.
+4. Copy `/tmp/work/final_check.md` and `.json` into `audits/<date>_final_check_<v>.*`; then
+   `python pipeline/qa/qa_report.py content/<this folder>/audits/<date>_qa_report_<v> --final /tmp/work/final_check.json
+   --listen content/<this folder>/audits/<date>_listen_hook.json@0 --listen content/<this folder>/audits/<date>_listen_body.json@<hook seconds>`:
+   0 CRITICAL, 0 HIGH; answer every MEDIUM in status.md.
 5. Upload the files to the media dataset and update media.json. If timings changed: recompute chapter times (hook length
    + first sentence of each section; `/tmp/work/chapters.json` has them in seconds) in `metadata.json` and `UPLOAD.md`.
 
@@ -74,9 +109,3 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 Choose N = the number of hook paragraphs (the pilot used 9). Set `HOOK_PARAGRAPHS = N` in `visuals/spec.py`, pass the
 same N as the 4th argument to `pipeline/voice/assemble.py`, and give `visuals/hook_page.py` one scene per hook paragraph.
 If these disagree, hook lines play over body pictures.
-
-## Files to copy from the pilot (content/2026-12-12-buffett-real-engine/)
-`visuals/spec.py`, `visuals/hook_page.py`, `visuals/background_prompts.py`, `thumbnail/make_thumbnail.py`, `UPLOAD.md`
-and `metadata.json` as layouts only: replace every Buffett word, number, source and picture. The render engine's
-pilot-only scene kinds are listed in `pipeline/render/engine/README.md`: do not use them on another topic until they
-take their text from the spec.

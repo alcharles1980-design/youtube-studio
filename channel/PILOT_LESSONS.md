@@ -77,6 +77,7 @@ same session.
 | 47 | A Gemini watch-and-listen review caught none of Albert's notes and invented three slips | tested on v5 | gate 10c is optional and on trial; every item checked at its time |
 | 48 | Docs went stale and contradicted each other (old voice, rule counts) | new-session test | after any process change: cold-start test with a fresh agent from AGENTS.md alone |
 | 49 | Albert found eight problems the checks had missed (v5) | Albert | each one became a flaw, a known-wrong wording or an automatic check the same day (rows 7-12, 26-27, 36-37) |
+| 50 | A rewrite added a claim made in words ("for years, nobody had measured...") that no source supports; fact_diff saw nothing because it tracks numbers only (v6, found 13 Dec by a fresh fact review) | fresh fact-integrity review | status.md gate 4: after every rewrite, read every changed sentence for claims, not only numbers; a fresh fact-only review of the final draft | Manual |
 
 ## 6. What the pilot taught about checking itself
 - **A writer's own pass misses meaning slips.** A fresh agent found 12 REAL problems in a script its writer had passed.

@@ -22,6 +22,7 @@ where each one is on Hugging Face. `content/INDEX.md` lists every video, its sta
 | `voice/` | lines.json, sentences.json, hook timings and punches (the .wav files go to Hugging Face) | 5, 8 |
 | `visuals/` | spec.py, hook_page.py, background_prompts.py, backgrounds/ | 6-7b |
 | `thumbnail/` | make_thumbnail.py, thumbnail.png (A) and thumbnail-b.png (B, the A/B test) | 11 |
+| `packaging.md` | the packaging log: title candidates, thumbnails A/B, the A/B result | 1, 11, 7-day |
 | `metadata.json`, `UPLOAD.md` | title, description, tags, chapters; the publishing instructions | 11 |
 | `audits/` | every review and check (scorecards, listen-backs, seam check, final check, QA report) | 4-10d |
 | `status.md`, `README.md` | the checklist and current state; the file map | all |

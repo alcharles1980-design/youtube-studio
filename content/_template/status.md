@@ -1,75 +1,97 @@
 # Status and checklist: <title>
 
 **Now:** <stage>. **Waiting on:** <who / what>.
-Tick a box only when the check has actually been run; write the date and what was found.
+The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
+when the check has actually been run; write the date, what was found and the audit file. A box that does not apply: write
+"n/a" and why.
 
-## 1. Idea and research
-- [ ] Topic chosen from search demand and trends
-- [ ] Top 1-2 competing videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed (rule R4)
-- [ ] Every number sourced and dated (script.md Sources); VERIFY items resolved
-- [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted; title A (Albert approved) and title B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title; lint PASS); the three searches the video should win
+## 0. Start
+- [ ] Branch made and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
 
-## 2. Script (outline.md, then script.md)
-- [ ] Story outline filled in (outline.md) and read by a fresh agent before any sentence is written
-- [ ] Hook: biggest number first by 0:10, twist and question by 0:30 (rule R2)
+## 1. Topic and research (gate 1)
+- [ ] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure of the winners, our version)
+- [ ] Top 1-2 rival videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed by our angle (rule R4)
+- [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win
+- [ ] **Albert said yes** to the topic, title A and the angle (date)
+- [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget
+
+## 2. Story outline (gate 1b)
+- [ ] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending)
+- [ ] A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written
+
+## 3. Script (gates 2-3)
+- [ ] Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2)
 - [ ] Fairness on contested claims: the source's own counterpoint and any author conflict of interest disclosed (rule R5)
-- [ ] `python pipeline/qa/ai_tells.py script.md`: AI phrases removed, rhythm varied
-- [ ] Channel's own perspective present ("our arithmetic", "our view") - YouTube inauthentic-content policy
-- [ ] R10 natural speech: ai_tells.py "R10 FRAGMENTS" list empty; numbers read naturally in voice/lines.json
-- [ ] Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/: scorecard 85+ and fact integrity PASS; all REAL findings fixed; max 3 rounds (rule R11)
-- [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/<folder>/script.md content/<folder>/script.md` (paths from the repo root) shows only intended changes (N11)
-- [ ] On-screen words still match the script after edits (spec.py, hook_page.py); no overlay step lost
-- [ ] No advice; ends "Educational only. Not investment advice."
+- [ ] Channel's own view present ("our arithmetic", "our view"; YouTube inauthentic-content policy); no advice; ends "Educational only. Not investment advice."
+- [ ] `python pipeline/qa/ai_tells.py content/<folder>/script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG lists empty; rhythm varied
+- [ ] Every number, date, name and quote has its Sources line (document, date, figure or exact words; N15); VERIFY items resolved
+- [ ] Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked
 
-## 3. Pictures (visuals/), gates 6-7b
-- [ ] Backgrounds made (Cloudflare FLUX.2 klein 4B with style references; prompts in visuals/background_prompts.py)
-- [ ] Background audit: no fake lettering, no empty halves, no wrong-era objects (15 redrawn 12 Dec)
-- [ ] Check stills looked at before the full render (`render_video.py --stills`)
-- [ ] Overlap check: no card or stamp hidden behind a headline or name card
-- [ ] Captions, cards, chart labels and sources match the current script, sentence by sentence (rule R12)
-- [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8)
-- [ ] Visual cold review by a fresh agent (pipeline/qa/visual_review_prompt.md) saved in audits/; REAL findings fixed and re-shot
-- [ ] At least 15 picture changes a minute (rule R1)
+## 4. Script cold review (gate 4)
+- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
+- [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/<folder>/script.md content/<folder>/script.md` shows only intended changes (N11), AND every changed sentence read for new claims made in words (fact_diff sees only numbers; PILOT_LESSONS 50)
+- [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round): PASS, saved in audits/
+
+## 5. Lines (gate 5)
+- [ ] `python pipeline/voice/prep_lines.py content/<folder>/script.md content/<folder>/voice/lines.json`
+- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<folder>/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+
+## 6. Pictures (gates 6-7b)
+- [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
+- [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
+- [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
+- [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8; rule R6)
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
-- [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK` after `--stills`): hold map 0 HIGH, MEDIUMs answered, seam sheets looked at
+- [ ] Check stills (`render_video.py --stills`, `pipeline/qa/stills_prep.py`) of every scene and either side of every chapter break looked at against SCRIPT_FLAWS E (P20, P21); no card hidden behind a headline or name card
+- [ ] Captions, cards, chart labels and sources match the script sentence by sentence (rule R12); on-screen words still match after every script edit
+- [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
+- [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
 
-## 4. Voice (voice/), gate 8
-- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check script.md` read-back list reviewed (years, names)
-- [ ] Voiced with Chatterbox voice D at the R13 settings (exaggeration 0.65, cfg 0.35), four takes a line (pipeline/voice/README.md)
-- [ ] Takes picked together with pick_takes.py: one performance, small pitch jumps between lines, statements end falling (V6, V7)
-- [ ] Hook gaps follow the meaning (voice/hook_gaps.json), not one fixed gap; speed-up at most 4% (V8, V9)
-- [ ] Listen-back check (listen_check.py on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to and its take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
-- [ ] Hook punches and effects: key words land with a punch; at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
-- [ ] Pauses vary by sentence / paragraph / chapter; mastered to -16 LUFS
-- [ ] Seam and hold check run again on pages built from the real voice timings (seam_stills.py)
-- [ ] Opening watched by Albert as a 45-second test before the full render (gate 9; `voice/hook_mix.wav` copied over WORK/voice/hook.wav)
+## 7. Voice (gate 8)
+- [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
+- [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
+- [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
+- [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
+- [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to, take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
+- [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
+- [ ] Seam and hold check run again on pages built from the real voice timings
 
-## 5. Render (gates 10-10d)
-- [ ] Rendered (pipeline/render/engine/render_video.py --chunks; a new version re-films only changed paragraphs)
-- [ ] Final-file check (WORK/final_check.md): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered here
-- [ ] QA report (pipeline/qa/qa_report.py) saved in audits/ with no open CRITICAL or HIGH; sent to Albert with the video
-- [ ] Compared with channel/BENCHMARK.md row by row (meets or beats the pilot's v6, or the reason here)
-- [ ] Watched by Claude at key points; sound in sync
-- [ ] Watched in full by Albert
+## 8. Opening test (gate 9)
+- [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening`; **Albert approved the opening** (date)
 
-## 6. Package (gate 11, channel/PACKAGING.md)
-- [ ] Thumbnail A, layout 6 (thumbnail/make_thumbnail.py) and thumbnail B, drawn scene with a caricature of the real person (thumb_b.py; drawn, never a photo, R6); both 1280x720 under 2 MB; checked at phone size; no fake lettering
+## 9. Render and checks (gates 10-10d)
+- [ ] Full render (`render_video.py --chunks`, `voice/hook_mix.wav` copied over WORK/voice/hook.wav first)
+- [ ] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync
+- [ ] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below
+- [ ] Watch-and-listen review (gate 10c, optional): run, or n/a
+- [ ] QA report (`pipeline/qa/qa_report.py content/<folder>/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
+- [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
+- [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
+
+## 10. Package (gate 11, channel/PACKAGING.md)
+- [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
 - [ ] Title A and B in metadata.json and UPLOAD.md (title.py 85+); every number in them in script.md Sources
-- [ ] Description: first two lines carry the three searches; chapters, Sources, the education-only and synthetic-voice lines
-- [ ] Tags: 8-15, under 500 characters; hashtags: exactly 3 on the description's last line (person, company or event, subject)
+- [ ] Description: first two lines carry the three searches; chapters, Sources, education-only and synthetic-voice lines
+- [ ] Tags 8-15 under 500 characters; exactly 3 hashtags on the description's last line (person, company or event, subject)
 - [ ] Chapters from the render's timings (WORK/chapters.json): 0:00 first, 3+, 10 s+ each
-- [ ] Pinned comment written; A/B test plan in UPLOAD.md (two title-and-thumbnail pairs, metadata.json ab_test; each thumbnail with the title it does not repeat)
-- [ ] `python3 pipeline/qa/package_check.py content/<folder>`: 0 FAIL; Albert approves the title, both thumbnails and the description
-- [ ] Thumbnails uploaded to Hugging Face (final/thumbnail.png, final/thumbnail-b.png) and listed in media.json
+- [ ] Pinned comment written; A/B pairs in metadata.json `ab_test` (each thumbnail with the title it does not repeat)
+- [ ] `python3 pipeline/qa/package_check.py content/<folder>`: 0 FAIL; **Albert approved** title, both thumbnails and description (date)
 
-## 7. Publish and learn (PRODUCTION_PROCESS.md phases 6-7)
-- [ ] Stored: files on Hugging Face, media.json updated; `python3 scripts/export_video.py index` shows nothing missing; branch merged
-- [ ] Albert approved the package and uploaded it (YouTube Studio: upload file, title A, description, tags, thumbnail A, Education, not made for kids, altered/synthetic label as UPLOAD.md says, playlist, end screen) - video id:
-- [ ] A/B test started the day the video goes public ("Title and thumbnail", the two pairs in metadata.json ab_test)
-- [ ] First 48 hours: comment replies drafted (/yt-comment); pinned comment posted
-- [ ] A/B result (Winner / Performed Same / Inconclusive, watch-time shares) logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
+## 11. Store (gate 12)
+- [ ] Big files on Hugging Face (final/upload-1080p.mp4, master, phone copy, thumbnail.png, thumbnail-b.png, voice); media.json updated
+- [ ] `python3 scripts/export_video.py index`: nothing missing for this video; branch merged
+- [ ] Copy for other storage if wanted: `python3 scripts/export_video.py video content/<folder> OUT` (process step 18)
+
+## 12. Publish and learn (process phases 6-7)
+- [ ] **Albert uploaded it** (YouTube Studio: file, title A, description, tags, thumbnail A, Education, not made for kids, altered/synthetic label as UPLOAD.md says, playlist, end screen) - video id:
+- [ ] A/B test started the day it goes public ("Title and thumbnail", the two pairs)
+- [ ] First 48 hours: pinned comment posted; replies drafted (/yt-comment)
+- [ ] A/B result logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
 - [ ] 7-day review (/yt-retention) - [ ] 28-day review; saved in audits/
 - [ ] Lessons written back: PILOT_LESSONS.md, SCRIPT_FLAWS.md, known_wrong.tsv, DECISIONS.md; retro and learn.py run
+
+## Answers to MEDIUM items (final check, QA report, seam check)
+- (time: what it is, fixed or accepted and why)
 
 ## Where the big files are
 Hugging Face dataset `Greattests/youtube-studio-media` (private), folder `videos/<this folder name>/`; list in media.json.

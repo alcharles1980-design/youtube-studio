@@ -26,15 +26,30 @@ HOOK_PARAGRAPHS = 4   # script paragraphs 0..N-1 are the hook: must equal len(SC
 #   {'k': 'paper', 'journal': 'Journal · year', 'title': 'Study title', 'authors': 'Author, Author'}
 #   {'k': 'endcard', 'next': 'THE NEXT VIDEO', 'f': 'calm'} (the last paragraph)
 P = 'paper'
-SPEC = [
- dict(bg=P, cam=(1.0, 1.08, 0, 0), steps=[
-   [{'k': 'kin', 't': 'EXAMPLE: WHAT THIS VIDEO COVERS'}, {'k': 'chap', 'n': 1, 't': 'FIRST CHAPTER'}, {'k': 'chap', 'n': 2, 't': 'SECOND CHAPTER'}],
+SPEC = [   # one entry per script paragraph after the hook (the starter script.md has 7: promise, 3 chapters, other side, payoff, close)
+ dict(bg=P, cam=(1.0, 1.08, 0, 0), steps=[   # Promise
+   [{'k': 'kin', 't': 'EXAMPLE: WHAT THIS VIDEO COVERS'}, {'k': 'chap', 'n': 1, 't': 'FIRST CHAPTER'}, {'k': 'chap', 'n': 2, 't': 'SECOND CHAPTER'}, {'k': 'chap', 'n': 3, 't': 'THIRD CHAPTER'}],
  ]),
  dict(bg=P, cam=(1.0, 1.1, 0, 0), chapter=(1, 'FIRST CHAPTER'), steps=[
-   [{'k': 'card', 'kick': 'EXAMPLE', 'big': 'A FIRST FACT', 'x': 110, 'y': 330, 'frac': 0.15}, {'k': 'src', 't': 'Source: document, date'}],
-   [{'k': 'stamp', 't': 'A LATE STEP', 'c': 'red', 'x': 1100, 'y': 700, 'r': -4, 'frac': 0.6}],
+   [{'k': 'card', 'kick': 'EXAMPLE', 'big': 'A FIRST FACT', 'x': 110, 'y': 330, 'frac': 0.15}, {'k': 'src', 't': 'Source: document, date'},
+    {'k': 'stamp', 't': 'A LATE STEP', 'c': 'red', 'x': 1100, 'y': 700, 'r': -4, 'frac': 0.6}],
  ]),
- dict(bg=P, cam=(1.0, 1.08, 0, 0), steps=[
+ dict(bg=P, cam=(1.0, 1.1, 0, 0), chapter=(2, 'SECOND CHAPTER'), steps=[
+   [{'k': 'timeline', 'title': 'EXAMPLE TIMELINE', 'items': [['1950', 'START'], ['1970', 'MIDDLE'], ['2000', 'NOW']], 'frac': 0.15},
+    {'k': 'stamp', 't': 'A LATE STEP', 'c': 'ink', 'x': 1100, 'y': 760, 'r': -4, 'frac': 0.6}],
+ ]),
+ dict(bg=P, cam=(1.0, 1.1, 0, 0), chapter=(3, 'THIRD CHAPTER'), steps=[
+   [{'k': 'bars', 'title': 'EXAMPLE CHART', 'items': [['A', 40, '40'], ['B', 70, '70']], 'frac': 0.15}, {'k': 'src', 't': 'Source: document, date'},
+    {'k': 'face', 'f': 'thinking', 'frac': 0.6}],
+ ]),
+ dict(bg=P, cam=(1.0, 1.08, 0, 0), chapter=(0, 'THE OTHER SIDE'), steps=[
+   [{'k': 'split2', 'a': 'FOR', 'b': 'AGAINST', 'frac': 0.15}, {'k': 'stamp', 't': 'FAIR', 'c': 'red', 'x': 1100, 'y': 760, 'r': -4, 'frac': 0.6}],
+ ]),
+ dict(bg=P, cam=(1.0, 1.1, 0, 0), chapter=(0, 'PAYOFF'), steps=[
+   [{'k': 'card', 'kick': 'THE ANSWER', 'big': 'THE ANSWER IN FIVE WORDS', 'x': 110, 'y': 330, 'frac': 0.15},
+    {'k': 'stamp', 't': 'A LATE STEP', 'c': 'red', 'x': 1100, 'y': 700, 'r': -4, 'frac': 0.6}],
+ ]),
+ dict(bg=P, cam=(1.0, 1.08, 0, 0), steps=[   # Close
    [{'k': 'endcard', 'next': 'THE NEXT VIDEO TITLE', 'frac': 0.15}],
  ]),
 ]
