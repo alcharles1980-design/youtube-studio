@@ -38,7 +38,7 @@ v6 with the guard that now stops each; a new mistake gets a row there and in SCR
 
 | Item | Value |
 |---|---|
-| Channel | Capital Unwrapped, @CapitalUnwrapped, capitalunwrapped.com. Niche: companies and famous investors (~40%), markets and investing explained (~40%), economy news (~20%). Long videos 12-16 min, 2-3 a week, plus Shorts. |
+| Channel | Capital Unwrapped, @CapitalUnwrapped, capitalunwrapped.com. Pillars (13 Dec 2026, `channel/CONTENT_GUIDE.md`): company stories, founders and investors, money disasters; markets explained and economy news as small extras. Long videos 11-17 min, 2-3 a week, plus Shorts (on hold). |
 | Colours | Newsprint #F7F5F0 (background), Ink #121212 (text, outlines), Press red #C8322A (accent), Highlighter #FFD23F (key words), Chart blue #2F6FB3 (secondary), white #FFFFFF |
 | Fonts | Anton (logo, thumbnail words, on-screen headlines, all caps); Inter (body, labels) |
 | Logo | Label block: "CAPITAL" white on an ink bar, "UNWRAPPED" white and letter-spaced on a press-red bar, both Anton |
@@ -49,8 +49,9 @@ v6 with the guard that now stops each; a new mistake gets a row there and in SCR
 | Faces (numbered) | 01 calm, 02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored, 11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry |
 | Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.65, cfg 0.35 (R13; was 0.45 / 0.4), four takes a line picked by pick_takes.py, run on a rented T4 (~$1.40 a video, four one-take jobs); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
 
-Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him (or anything) to look like a real
-person or another channel's mascot; no real photos of famous people; every number on screen is sourced or labelled
+Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him to look like a real person or
+another channel's mascot; real people are drawn simply in our ink style and labelled, never shown in photos (R6;
+thumbnail B is a drawn caricature of the real founder or victim, `channel/STYLE.md`); every number on screen is sourced or labelled
 "example"; no investment advice anywhere.
 
 ## 2. Make things (scripts in `scripts/`)

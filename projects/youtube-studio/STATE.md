@@ -11,7 +11,7 @@
 - Keys: Kie.ai and Gemini keys exist only in the chat workspace (`~/.config/...`); they were pasted in chat and should be rotated and moved to Supabase `app_config`.
 
 ## Decided on 11-12 Dec 2026
-- Niche: markets, companies, finance and investing explained; mix ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news.
+- Niche: markets, companies, finance and investing explained. Mix (13 Dec 2026, replaces 12 Dec ~40/40/20): three pillars first (company stories, founders and investors, money disasters), markets explained and economy news as small extras (channel/CONTENT_GUIDE.md).
 - Format: long videos 12-16 min, 2-3 a week; Shorts cut from them. Structure: channel/STRUCTURE.md; per category: channel/blueprints/.
 - Name: **Capital Unwrapped** (@CapitalUnwrapped, capitalunwrapped.com). Albert is claiming the channel, domain and social handles (pending his confirmation).
 - Look decided and locked (12 Dec): newsprint colours, Anton caps, The Analyst D1 with 15 numbered faces, thumbnail layout 6 (highlighter bar), label logo, ink CU icon, red-band banner, tagline "How money really works" (channel/STYLE.md).
@@ -44,7 +44,7 @@ A new request from Albert takes priority over this list.
 - Character sheet: https://claude.ai/artifact/Mb9686tg2esPYAdgE9cL8M ; design options with picks: https://claude.ai/artifact/3xXX3sYsouAYKY4waFFpw8
 - Niche study, top 100 channels, thumbnails, niche cross-check, content structure: https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU
 - Video blueprints per category: https://claude.ai/artifact/BANREX79E34ZSUUeqami4U (repo copy: channel/blueprints/)
-- Content mix: ~40% companies and famous investors, ~40% markets and investing explained, ~20% economy news
+- Content mix and research gate: channel/CONTENT_GUIDE.md; research skill .claude/skills/yt-video-research
 
 ## Open questions for Albert
 - Build ROADMAP "Before video 2" items 1, 3 and 5 (pilot-only scene kinds take their text from the spec; a `--hook-only` opening-test render; a hook_page stub) before starting video 2? Recommended: yes, so video 2's first cut has no Buffett text on screen and gate 9 is one command.

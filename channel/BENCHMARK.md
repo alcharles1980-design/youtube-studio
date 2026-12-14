@@ -29,7 +29,7 @@ now stops each one: `channel/PILOT_LESSONS.md`.
 ## The numbers to meet or beat
 | Measure | v6 | Where it is measured | Target for a new video |
 |---|---|---|---|
-| Length | 16:44 (hook 45 s) | final_check | 12-16 min (CHANNEL) |
+| Length | 16:44 (hook 45 s) | final_check | 11-17 min (CONTENT_GUIDE) |
 | Words | 2,695 in 176 lines (hook 119) | voice/lines.json | ~150 words a minute |
 | Visual changes | 17.5 a minute (280 beats, 70 paragraphs) | build.py output | 15+ (R1); 25+ in the first 45 s |
 | Chapter breaks | 7, each with a bridge line and a clean cut | seam_stills.py | every break |

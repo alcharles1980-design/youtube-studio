@@ -5,7 +5,7 @@ Every stage runs inside Claude. Costs are per video; anything above $1 a run nee
 | # | Stage | Tool (proven = used in a pilot) | Output in `content/<video>/` | Cost |
 |---|---|---|---|---|
 | 1 | Idea | /yt-viral + NexLev (outliers in the niche), /yt-plan | `brief.md` | free tier |
-| 2 | Research | researcher agent, web search; every number sourced | `brief.md` sources | free |
+| 2 | Research | **`yt-video-research` skill** (`pipeline/research/prevideo.py`: topic demand, winning titles, thumbnails, structure; README there), then researcher agent and web search for the facts; every number sourced | `content/<slug>/research/`, `brief.md`, script Sources | free |
 | 3 | Script | /yt-script (21 hook formulas, hook scored by `hookscore.py`) | `script.md` | free |
 | 4 | Voice | **Chatterbox voice D** at the R13 settings: four takes a line, `pipeline/voice/pick_takes.py` picks them as one performance, hook gaps by meaning; Kokoro Fenrir = free fallback; then `pipeline/qa/listen_check.py` (numbers checked); hook punches + `pipeline/audio/sfx.py` | `voice/*.json` in git; audio on HF | ~$1.40 a video (four one-take jobs); a few changed lines ~$0.12 |
 | 5 | Visuals: animated | Backgrounds: Cloudflare FLUX.2 klein 4B (`pipeline/cf_image.py`); scenes: `pipeline/render/engine/` (spec.py per video, `render_video.py`) | `visuals/` in git; renders on HF | ~$0.10 a video |

@@ -3,10 +3,10 @@
 Built from the faceless finance study (research/2026-12-11_faceless-finance-study.md): the hooks, structure and
 comments of the leading videos. "Seen in winners" = found in the top videos; "our standard" = our own rule.
 
-## Content mix (Albert, 12 Dec 2026)
-- About 40%: stories about companies and famous investors
-- About 40%: markets and investing explained (evergreen)
-- About 20%: economy news
+## Content mix (Albert, 13 Dec 2026; replaces the 12 Dec ~40/40/20)
+- Three pillars first: company stories, founders and investors, money disasters.
+- Markets and investing explained, and economy news: small extras. The exact split is logged monthly.
+- Details and evidence: `channel/CONTENT_GUIDE.md` (it wins where this file differs, e.g. length 11-17 min).
 
 ## The spine of every long video (12-16 min, about 150 spoken words a minute)
 

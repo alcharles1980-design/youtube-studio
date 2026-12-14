@@ -9,11 +9,16 @@ python -m playwright install --with-deps chromium   # render engine and thumbnai
 bash scripts/sync_voice.sh                   # puts channel/voice.md where the yt-* skills look
 # Keys: restore HF and others with quant-research-lab tools/resources.py; Kie key into ~/.config/kie/kie.env (mode 600);
 # Cloudflare image key into ~/.config/cu/imagegen.env (see integrations/SECRETS.md). Never paste a key into a chat.
-# Gemini 'watch' tool (research/video-notes/watchrun.py): /home/claude/tools/claude-video, see research/video-notes/README if present.
+# Gemini 'watch' tool (MIT): git clone https://github.com/bradautomates/claude-video /home/claude/tools/claude-video
+#   (runner: research/video-notes/watchrun.py; Gemini key in ~/.config/watch, never in git)
+pip install --break-system-packages -r pipeline/research/requirements.txt   # research gate tools (yt-dlp, trendspy)
+python3 tests/check_repo.py                  # repo health check: run it before merging pipeline or doc changes
 ```
 
 ## Make a video
-Follow `channel/QUALITY_STANDARD.md` section 2 (gates in order); the video's `status.md` is the checklist.
+Start with the `yt-video-research` skill (gate 1; topics and launch order in `channel/CONTENT_GUIDE.md`), then follow
+`channel/QUALITY_STANDARD.md` section 2 (gates in order) and `channel/FIRST_CUT.md`; the video's `status.md` is the checklist.
+The bar is `channel/BENCHMARK.md` (pilot v6).
 
 ## Scheduled jobs (cron, Actions, Workers)
 | Job | Schedule (ET) | Where | What it writes | If it fails |
@@ -29,7 +34,9 @@ Upload only after Albert approves the finished video and thumbnail. Public uploa
 | Kie job fails at once | not enough credit | check `/api/v1/chat/credit`; top up or use 480p |
 | faster-whisper error on mp4 | container not read | `ffmpeg -i in.mp4 -ar 16000 -ac 1 a.wav`, transcribe the wav |
 | NexLev "limit reached" | 5 niche searches per 24 h | wait, or use outlier tools that are not limited |
-| Gemini 503 | model overloaded | retry later; fall back to whisper + frame grabs |
+| Gemini 503 / 429 | model overloaded, or the 20-a-day free quota used (3.7 Flash shares 3.8's) | retry later or another Flash model; fall back to whisper + frame grabs |
+| YouTube "confirm you're not a bot" | cloud IP blocked from video pages | the research tools read list pages only (pipeline/research/README.md) |
+| seam_stills.py "need WORK/hook_v.mp4 or hook_durs" | pages not built | run `render_video.py VIDEO WORK --stills` first |
 
 ## Handing off to an AI without repo access
 `bash scripts/handoff.sh youtube-studio` builds HANDOFF_BUNDLE.md. It is never committed: rebuild it every time, and check its header commit matches `git log -1`.
