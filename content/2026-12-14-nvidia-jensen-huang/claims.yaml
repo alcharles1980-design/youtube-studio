@@ -3160,7 +3160,7 @@ claims:
 - id: c232
   fact: Huang at the DGX-1 launch, 5 Apr 2016.
   says:
-  - "Huang, its co-founder and chief executive, said that day"
+  - "Huang, NVIDIA's co-founder and chief executive, said that day"
   - "Artificial intelligence is the most far-reaching technological advancement in our lifetime"
   used_in:
   - outline

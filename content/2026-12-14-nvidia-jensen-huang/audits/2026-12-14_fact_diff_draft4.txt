@@ -1,6 +1,6 @@
-# Fact diff: drafts/script_draft3_2026-12-14.md -> script.md
+# Fact diff: content/2026-12-14-nvidia-jensen-huang/drafts/script_draft3_2026-12-14.md -> content/2026-12-14-nvidia-jensen-huang/script.md
 
-7 fact mentions gone, 5 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+7 fact mentions gone, 6 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
 
 ## Gone (in the old version, not the new)
 - **number** `1`: Their first chip, the NV1, came out in May 1995.
@@ -13,7 +13,7 @@
 ## New (in the new version, not the old)
 - **number** `13.5 billion`: When the real figure came out on 23 August 2023, sales for those three months were 13.5 billion dollars.
 - **name** `Huang` x2: From the first day, Huang ran the company as its chief executive.
-- **name** `NVIDIA`: Along the way, we'll do the sums ourselves, from NVIDIA's own filings.
+- **name** `NVIDIA` x2: Along the way, we'll do the sums ourselves, from NVIDIA's own filings.
 - **absolute** `all`: The place suited them, he said, because "It had all the coffee you could drink and no one could chase you out".
 
 ## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
@@ -22,7 +22,7 @@
 - added: - Chapter 2: "The second bet" (the Promise's naming); parallel processing (c170, c171, 10-K fiscal 2026); CUDA with GeForce 8, November 2006 ("we began seeding the industry with our GeForce 8 GPU, ena
 - removed: - Chapter 2: "The second bet" (the Promise's naming); parallel processing (c170, c171, 10-K fiscal 2026); CUDA with GeForce 8, November 2006 ("we began seeding the industry with our GeForce 8 GPU, ena
 - removed: - Chapter 3: "The third bet was the data centre"; data centres $199m of $4.130bn in fiscal 2014 = 4.8%, our sum, screen only (c60, c188, c189); DGX-1 unveiled 5 Apr 2016, "the world's first deep learn
-- added: - Chapter 3: title card "Bet three, Huang's NVIDIA goes into the data centre" (Huang chief executive throughout: c02, c235; draft 3's "Huang buys" is gone because the deals are NVIDIA's acts in every 
+- added: - Chapter 3: title card "Bet three, the data centre" (Huang chief executive throughout: c02, c235; draft 3's "Huang buys" is gone because the deals are NVIDIA's acts in every source; in the voice NVID
 - removed: - Chapter 4: fiscal 2023's last quarter $6.05bn, down 21% (c238, release 22 Feb 2023), spoken only as "down on a year earlier" (those words sit on c236, the same release, a row with no value), the fig
 - added: - Chapter 4: fiscal 2023's last quarter $6.05bn, down 21% (c238, release 22 Feb 2023), spoken only as "down on a year earlier" (those words sit on c236, the same release, a row with no value), the fig
 - removed: - Chapter 5: our pull of NVIDIA's filed figures, fiscal 2017-2026 (research/data/edgar_NVDA.csv, pulled 14 Dec 2026, manifest beside it): sales c88-c97, profit c98, c182-c185, c99, c100, c186, c187, c
