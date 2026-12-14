@@ -1,0 +1,12 @@
+{
+  "wip_limit": 2,
+  "video_budget_usd": 5,
+  "month_budget_usd": 40,
+  "max_fix_rounds": 3,
+  "formula_share_warn": 0.5,
+  "channel_created": false,
+  "last_policy_check": "2026-12-13",
+  "policy_check_every_days": 60,
+  "last_demand_scan": "2026-12-13",
+  "demand_scan_every_days": 31
+}

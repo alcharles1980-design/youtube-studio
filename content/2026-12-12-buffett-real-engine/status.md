@@ -1,6 +1,6 @@
 # Status and checklist: How Warren Buffett Turned Insurance Into $176 Billion
 
-**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** (1) the YouTube channel being created; (2) Albert's final yes on the package at upload (UPLOAD.md; chapters are v6's).
+**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** (1) Albert: the wording of thumbnail A (gate 11b, below); (2) the YouTube channel being created (`channel/LAUNCH.md`); (3) Albert's final yes on the package at upload (UPLOAD.md; chapters are v6's).
 The boxes follow the template's checklist (rebuilt 13 Dec 2026 from the old 12 Dec list so it shows the final state). The
 pilot was made before gates 1, 1b, 7b, 9, 10b, 10d and 12 existed; where a gate came later, the box says what was done.
 Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
@@ -11,7 +11,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 ## 1. Topic and research (gate 1)
 - [x] Research: topic from search demand (Buffett died 1 Dec 2026; searches +511%), 12 Dec. `research/research.md` added 13 Dec after the fact with the same tool and the research done at the time
 - [x] Rival videos watched with Gemini (repo root: research/video-notes/05-buffett_00.md, 05-buffett_01.md); their gaps (no float mechanism, undated figures) became the angle (R4)
-- [ ] Patrick Boyle's "How Economists Finally Cracked Warren Buffett" not watched (an extra R4 check suggested 12 Dec); open, not needed for v6
+- [~] Patrick Boyle's "How Economists Finally Cracked Warren Buffett" not watched (an extra R4 check suggested 12 Dec): waived, not needed for v6
 - [x] Packaging: packaging.md (title candidates scored, A and B, thumbnail words, three searches), 13 Dec
 - [x] Albert said yes to the topic and angle (12 Dec) and to title A (13 Dec: the researched title became A)
 - [x] Brief written (brief.md)
@@ -25,7 +25,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] Fairness: the paper's own counterpoint (public stock picks did best) and the authors' AQR disclosure (R5)
 - [x] Channel's own view ("our arithmetic", "in our view"); no advice; ends with the education-only line
 - [x] ai_tells.py run on every draft; KNOWN-WRONG 0 (BENCHMARK); audits/ai-sound-audit.md
-- [ ] Sources line for every number, date, name and quote: every number matches, but the draft-7 fact review lists one unsourced claim (other insurers' bonds) and thin lines (sister company in the 1967 deal; Davidson, janitor, 4 hours; 1964/Stanton; Ringwalt's letter year). Accepted for the pilot (Albert, 13 Dec 2026: no v7)
+- [~] Sources line for every number, date, name and quote (waived for the pilot): every number matches, but the draft-7 fact review lists one unsourced claim (other insurers' bonds) and thin lines (sister company in the 1967 deal; Davidson, janitor, 4 hours; 1964/Stanton; Ringwalt's letter year). Accepted for the pilot (Albert, 13 Dec 2026: no v7)
 - [x] Checked against SCRIPT_FLAWS A/B/C; flow review audits/2026-12-12_flow_review.md (12 REAL fixed)
 
 ## 4. Script cold review (gate 4)
@@ -69,8 +69,11 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 ## 10. Package (gate 11)
 - [x] Thumbnail A (thumbnail/make_thumbnail.py, "BUFFETT'S SECRET / $176 BILLION") and B (thumbnail/make_thumbnail_b.py, drawn caricature); both 1280x720
 - [x] Title A and B in metadata.json and UPLOAD.md; $176 billion is in Sources
-- [x] Description, 12 tags, 3 hashtags, 8 chapters from v6's timings, pinned comment, A/B pairs (metadata.json ab_test)
+- [x] Description, 11 tags (was 12: `warren buffett death` removed 13 Dec, compliance review), 3 hashtags, 8 chapters from v6's timings, pinned comment, A/B pairs (metadata.json ab_test)
 - [x] package_check.py: 0 FAIL, 2 WARN (title B scores 76; "buffett's alpha" is not in the first two lines: accepted)
+- [x] Upload extras (gate 11b, added 13 Dec 2026): `pipeline/publish/publish_prep.py` made `captions.srt` (271 captions from the voice timings; six checked against the v6 audio with Whisper) and the "Upload-day extras" block in UPLOAD.md. The end card holds 8.8 s (the new aim is 15-20 s: waived for the pilot, no v7)
+- [ ] **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his own wealth, but the $176 billion is Berkshire's float. Suggested: "BUFFETT'S BORROWED / $176 BILLION". Also his choice: a neutral face for the mascot on thumbnail B (finding 6)
+- [ ] Safety and policy check (gate 11b): `pipeline/qa/safety_check.py` 13 Dec 2026: 0 FAIL, 5 WARN (answered below). Fresh-agent review `audits/2026-12-13_compliance_review.md`: "Fix first" on four package and document findings; three fixed the same day; finding 1 is the box above. Re-run both after Albert's decision: "Clear to publish"
 - [ ] Albert's final yes on the whole package, at upload time
 
 ## 11. Store (gate 12)
@@ -79,13 +82,16 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 
 ## 12. Publish and learn
 - [ ] Uploaded by Albert - video id:
+- [ ] After-upload checks (UPLOAD.md extras): audience still "not made for kids"; captions track live; playlist; end screen (Subscribe + one video)
 - [ ] A/B test started
-- [ ] Pinned comment posted; replies drafted
+- [ ] Pinned comment posted; replies drafted; 48-hour numbers logged (`python3 scripts/scoreboard.py add 2026-12-12-buffett-real-engine 48h ...`)
 - [ ] A/B result logged in packaging.md
-- [ ] 7-day review - [ ] 28-day review
+- [ ] 7-day review: numbers logged; /yt-retention on the export
+- [ ] 28-day review: numbers logged; `scoreboard.py report` flags acted on (channel/GROWTH.md section 5)
 - [ ] Lessons written back after publishing
 
-## Answers to MEDIUM items
+## Answers to MEDIUM and WARN items
+- Safety check (13 Dec 2026), 5 WARN: (1) "Know what your money costs you, and never put yourself where you can be forced to sell...": a principle said to the viewer; accepted for the pilot, new videos say lessons as what the story shows. (2) "died" in the opening: one factual, sourced, non-graphic line; check the monetisation icon after upload. (3) and (4) thumbnail A's "$176 BILLION" beside Buffett's name and title B's "Fortune": Albert's decision (section 10). (5) end card 8.8 s: waived for the pilot.
 - Final check, 5 held pictures of 8-10 s (camera drift only): 7:44, 9:28, 9:38, 11:05, 12:21. Accepted for v6: each sits under one long explaining sentence with the camera moving; Albert did not flag them. BENCHMARK lists them as the bar to beat (5 or fewer).
 - Seam check, 4 MEDIUM: the same holds as 9:28, 9:38, 11:05, 12:21 (accepted, as above).
 - QA report, 50 MEDIUM: listen-back flags (RUSHED END, UNCLEAR, ENDS RISING) on v5 takes Albert heard and accepted in v5 and v6, plus the 5 holds above.

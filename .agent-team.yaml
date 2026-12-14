@@ -1,0 +1,4 @@
+# Where THIS repo keeps things (scripts/adapter.py). State, decisions and learnings use the template's default files.
+project: youtube-studio
+public: false
+test: python3 tests/check_repo.py     # run by CI (scripts/repo_ci.sh) and the pre-push hook

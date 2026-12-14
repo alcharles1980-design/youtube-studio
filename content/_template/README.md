@@ -1,8 +1,11 @@
 # New video template (copy this folder; do not edit it in place)
 
-**Start a new video:** run the research gate first (`yt-video-research` skill; it writes `content/<yyyy-mm-dd-slug>/research/`),
-then copy this folder into that same new folder: `cp -rn content/_template/. content/<yyyy-mm-dd-slug>/`. Delete this top section from the
-copy and fill in the title below. Work through `status.md` top to bottom: every box is a gate, ticked only when run.
+**Start a new video:** `python3 scripts/engine.py start <topic #>` (the # in `content/topics/`). It copies this folder to
+`content/<yyyy-mm-dd-slug>/`, fills in the title, drops this top section and marks the topic's row. Then run the research
+gate (`yt-video-research` skill; it writes `research/` in the new folder). By hand, for a topic not in the list yet: add its
+row first, or `cp -rn content/_template/. content/<yyyy-mm-dd-slug>/` and delete this top section from the copy.
+Work through `status.md` top to bottom: every box is a gate, ticked only when run. `python3 scripts/engine.py next` names
+the next box across all videos (`channel/ENGINE.md`).
 
 ## The rules every video follows (read in this order before the first word; they live in channel/, one copy each)
 | # | Document | What it gives you |
@@ -16,6 +19,7 @@ copy and fill in the title below. Work through `status.md` top to bottom: every 
 | 7 | `channel/PILOT_LESSONS.md` | every mistake from the pilot's v1 to v6 and the guard that now stops it |
 | 8 | `channel/CHECKLIST.md` | the long checklist behind status.md |
 | 9 | `channel/STYLE.md`, `channel/CONTENT_GUIDE.md`, `channel/PACKAGING.md` | the look; what to make; title, thumbnails A/B, description, tags |
+| 10 | `channel/POLICY.md`, `channel/GROWTH.md`, `channel/ENGINE.md` | what can cost the channel its income (gate 11b); the target in numbers and the last 20 seconds; how agents run the process |
 The worked example for every file here is the pilot, `content/2026-12-12-buffett-real-engine/`. Folder layout and copying a
 finished video to other storage: `content/README.md`.
 
@@ -27,6 +31,8 @@ finished video to other storage: `content/README.md`.
 - `thumbnail/make_thumbnail.py` (A, layout 6) and `thumbnail/make_thumbnail_b.py` (B, the drawn caricature)
 - `research/`, `voice/`, `audits/`, `drafts/`, `visuals/backgrounds/`: empty until their gate
 Opening test (gate 9): `python3 pipeline/render/engine/render_video.py content/<folder> WORK --opening`.
+Before the package goes to Albert (gate 11b): `python3 pipeline/publish/publish_prep.py content/<folder>` (captions and
+the upload-day extras) and `python3 pipeline/qa/safety_check.py content/<folder>`.
 
 ---
 
@@ -56,6 +62,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `metadata.json`, `UPLOAD.md` | title, description, chapters, tags, upload settings | packaging changes; chapters after any re-time |
 | `voice/hook_gaps.json`, `hook_punch.json`, `hook_sfx.json` | the hook's gaps between lines, key-word punches, sound effects | the hook's timing or effects change |
 | `media.json` | where the big files are on Hugging Face | after every upload |
+| `captions.srt` | the captions file for YouTube, made from the voice timings by `pipeline/publish/publish_prep.py` | rebuilt after any re-voice |
 | `audits/` | every review and check: scorecards, fact diffs, listen-backs, seam check, final check, QA report | record of checks |
 | `drafts/` | earlier script drafts and beat lists | never (history) |
 

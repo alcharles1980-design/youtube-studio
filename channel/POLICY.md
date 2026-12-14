@@ -33,3 +33,85 @@ Researched 9-10 Dec 2026; re-check YouTube's own pages before relying on any lin
 ## Uploads through the API
 - Videos uploaded through the YouTube Data API by an unverified Google Cloud project stay private until the
   project passes YouTube's API compliance audit. Default quota: 100 uploads a day.
+
+---
+
+## Re-check of 13 Dec 2026 (system review): what changed in 2026, and what we do about each
+Read from YouTube's own pages on 13 Dec 2026 (sources at the end). Everything above still stands; this section adds to
+it. The next re-check is due every 60 days (`ops/engine.json`, `python3 scripts/engine.py check`).
+
+### 1. The bar for earning doubles on 1 Feb 2027
+- From 1 Feb 2027 a new channel needs **1,000 subscribers and 8,000 public watch hours in the last 365 days** (or 20
+  million Shorts views in 90 days) to share ad income. Until then it is 4,000 hours (or 10 million). Channels already in
+  the programme are not affected. Shorts income will also need 10 million Shorts views in 90 days.
+- The lower tier (fan funding, no ads) is unchanged: 500 subscribers, 3 public uploads in 90 days, 3,000 watch hours.
+- Reported by vidIQ's summary of the new terms, not yet read on YouTube's own page: once in the programme a channel must
+  stay active (about 1,000 watch hours in 365 days or 1 million Shorts views in 90 days, with 90 days to recover).
+  Confirm on YouTube's page when we apply.
+- What we do: plan on 8,000 hours (`channel/GROWTH.md` has the arithmetic) and track it with `scripts/scoreboard.py`.
+
+### 2. What cannot earn, as YouTube clarified it on 16 Jul 2026
+YouTube named three kinds of "inauthentic content". It is a clarification of rules it already enforced, not a new
+rule, and it is judged across the whole channel: a channel with too much of any of them loses monetisation.
+1. **Generic or repetitive content:** videos with little variation, templated storylines, slideshows with minimal
+   narrative, and AI-made content from generic templates with none of the creator's own insight. A series with a
+   recurring character is allowed when each video has its own storyline, focus or concept.
+2. **Unsatisfying or off-putting content:** emotionally manipulative formulas, formats copied so that videos feel
+   interchangeable, shock for views, deceptive imagery (YouTube's example: a fake celebrity death).
+3. **AI personas on sensitive topics:** channels that use an AI-generated persona to deliver information on health,
+   legal issues, **finances** or politics, including anything that "presents itself as a human expert providing
+   advice". YouTube's examples include AI podcast hosts giving investment tips. AI personas are allowed elsewhere, and
+   using AI to help make a video is allowed when the video adds its own value.
+
+The older **reused content** rule also stands: other people's material without significant commentary or change
+cannot earn (the "YouTube monetisation" section above).
+
+What we do (each is checked by `pipeline/qa/safety_check.py` and the fresh-agent compliance review, gate 11b):
+- **We never advise** (the rule above). No tips, no guidance, no "what to do with your money".
+- **The narrator speaks as the channel, never as a person or an expert.** No "I", no "in my experience", no job title.
+  The Analyst is a silent cartoon mascot who reacts; he is never the speaker and never presented as an adviser.
+- **Every video carries our own analysis and says so** ("our arithmetic", "in our view"), and `brief.md` records what it
+  adds that the rival videos do not ("Original angle").
+- **No two videos share a storyline.** The spine in STRUCTURE.md is a shape, not a script: each video has its own
+  question, turns and ending (outline gate 1b). Titles vary too (`channel/GROWTH.md`, "Title mix").
+- **A death or a disaster is reported, never staged:** sourced, dated, non-graphic, respectful.
+- **Lessons are said as what the story shows, not as instructions to the viewer** ("the machine worked because Berkshire
+  knew what its money cost", not "know what your money costs you"). Suggested 13 Dec 2026 after the pilot's compliance
+  review; the safety check flags such lines so the reviewer and Albert can judge each one.
+- **Titles, thumbnails and tags say only what the video is about:** a dollar figure next to a person's name must be that
+  person's money, and a tag is never added for a death or a disaster the video only mentions.
+
+### 3. AI labels (YouTube, 27 May 2026)
+- Disclosure is required when altered or synthetic content looks **realistic**; drawn or clearly unrealistic content
+  does not need it. **AI-generated music must be disclosed.** Labels for non-realistic AI content sit in the expanded
+  description; realistic content gets a label under the player. YouTube may add a label itself. A label does not
+  change recommendations or earnings; repeatedly failing to disclose realistic content can bring penalties.
+- What we do: answer YouTube's upload question as asked, with the facts written in the video's UPLOAD.md ("Upload-day
+  extras"). Every description says how the video is made: "Narrated with a synthetic voice and illustrated with AI tools". Realistic AI clips (Kie.ai, Wan) or AI music in a video mean **Yes** and `contains_synthetic_media: true`.
+
+### 4. "Made for kids" can be set by YouTube
+- Cartoon characters are one of the listed signs of a children's video, and YouTube's systems can override our setting.
+  A video set to "made for kids" loses comments, end screens, personalised ads and A/B tests.
+- What we do: set the whole channel to "not made for kids" (`channel/LAUNCH.md`); look at each video's audience line
+  again after upload and appeal a wrong one; nothing child-directed in titles, thumbnails or pictures. Titles with
+  "Like You're 5" over cartoon pictures are flagged by the safety check for this reason.
+
+### 5. Facts the process relies on
+- End screens fill the last 5-20 seconds of a video. Mid-roll ads need a video of 8 minutes or more.
+- A phone-verified channel can upload videos over 15 minutes and use custom thumbnails. "Advanced features" (channel
+  history, or ID or video verification) are needed for A/B tests, pinned comments and more.
+- Ads: since Jan 2026 non-graphic videos on controversial issues can earn in full; in Sept 2026 YouTube clarified how
+  depictions of death in educational and documentary videos are treated. A factual mention is not a depiction.
+- Uploads through the API from an unaudited project are still locked to private.
+- Half of all channels and videos have an impressions click-through rate between 2% and 10% (YouTube Help).
+
+### Sources (read 13 Dec 2026)
+- Partner Programme: https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/ ; https://support.google.com/youtube/answer/72851
+- What cannot earn: https://support.google.com/youtube/answer/1311392 ; https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/ ; https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/ ; https://www.searchenginejournal.com/youtube-explains-what-can-stop-a-channel-getting-paid
+- Partner Programme, activity condition (second-hand): https://vidiq.com/blog/post/youtube-partner-program-changes-2027/
+- AI labels: https://support.google.com/youtube/answer/14328491 ; https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/
+- Made for kids: https://support.google.com/youtube/answer/9528076 ; https://support.google.com/youtube/answer/9527654
+- Feature access: https://support.google.com/youtube/answer/9890437 ; https://support.google.com/youtube/answer/9891124
+- End screens: https://support.google.com/youtube/answer/6388789 . Mid-rolls: https://support.google.com/youtube/answer/6175006
+- Ad guideline updates: https://support.google.com/youtube/answer/9725604 . Click-through rate: https://support.google.com/youtube/answer/7628154
+- API uploads: https://developers.google.com/youtube/v3/docs/videos/insert

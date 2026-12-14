@@ -51,6 +51,12 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Description's first two lines carry the three searches; 8-15 tags; exactly 3 hashtags; valid chapters; pinned comment
 - [ ] package_check.py 0 FAIL; A/B test planned, then logged in packaging.md
 
+## Safety and upload extras (gate 11b, 13 Dec 2026; channel/POLICY.md re-check)
+- [ ] `pipeline/publish/publish_prep.py`: captions.srt from the voice timings; the "Upload-day extras" block in UPLOAD.md
+- [ ] End card on screen 15-20 s, naming a video that will exist (channel/GROWTH.md section 4)
+- [ ] `pipeline/qa/safety_check.py` 0 FAIL, every WARN answered: no advice, no promised returns, the narrator never an "expert", accusation words match the record, not made for kids, thumbnail numbers in the script
+- [ ] Fresh-agent compliance review (`pipeline/qa/compliance_review_prompt.md`): "Clear to publish"
+
 ## Before the render (gate 7b)
 - [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
@@ -91,6 +97,8 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Pinned comment with sources, and later a sponsor or free tool
 - [ ] Scam-bot comments hidden in the first 48 hours
 - [ ] Retention checked at 7 days (/yt-retention); the lesson added to this list
+- [ ] After upload: audience still "not made for kids"; captions track live; end screen and playlist set
+- [ ] Numbers logged at 48 hours, 7 days and 28 days (`scripts/scoreboard.py`); its flags acted on (channel/GROWTH.md section 5)
 
 ## Channel
 - [ ] 2-3 uploads a week, steady

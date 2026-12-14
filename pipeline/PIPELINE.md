@@ -1,21 +1,23 @@
 # Production pipeline: topic → uploaded video
 
 Every stage runs inside Claude. Costs are per video; anything above $1 a run needs Albert's OK first.
+**The order of work is `channel/PRODUCTION_PROCESS.md` and the gates are `channel/QUALITY_STANDARD.md`: where a row below
+differs, they win. This page lists the tool and the cost of each stage.** Running the stages continuously: `channel/ENGINE.md`.
 
 | # | Stage | Tool (proven = used in a pilot) | Output in `content/<video>/` | Cost |
 |---|---|---|---|---|
 | 1 | Idea | /yt-viral + NexLev (outliers in the niche), /yt-plan | `brief.md` | free tier |
 | 2 | Research | **`yt-video-research` skill** (`pipeline/research/prevideo.py`: topic demand, winning titles, thumbnails, structure; README there), then researcher agent and web search for the facts; every number sourced | `content/<slug>/research/`, `brief.md`, script Sources | free |
-| 3 | Script | /yt-script (21 hook formulas, hook scored by `hookscore.py`) | `script.md` | free |
+| 3 | Script | /yt-script (21 hook formulas, hook scored by `hookscore.py`) for hook ideas; the outline first (gate 1b), then the script by RULES R10 and the pillar blueprint; `pipeline/qa/ai_tells.py`; fresh-agent cold review and fact review (gates 2-4) | `outline.md`, `script.md`, `audits/` | free |
 | 4 | Voice | **Chatterbox voice D** at the R13 settings: four takes a line, `pipeline/voice/pick_takes.py` picks them as one performance, hook gaps by meaning; Kokoro Fenrir = free fallback; then `pipeline/qa/listen_check.py` (numbers checked); hook punches + `pipeline/audio/sfx.py` | `voice/*.json` in git; audio on HF | ~$1.40 a video (four one-take jobs); a few changed lines ~$0.12 |
 | 5 | Visuals: animated | Backgrounds: Cloudflare FLUX.2 klein 4B (`pipeline/cf_image.py`); scenes: `pipeline/render/engine/` (spec.py per video, `render_video.py`) | `visuals/` in git; renders on HF | ~$0.10 a video |
 | 6 | Visuals: realistic clips (optional) | Kie.ai Seedance 2 Fast (proven, `pipeline/kie_client.py`); Wan 2.2 on HF Jobs (proven, `pipeline/hf_wan_*.py`) | `clips/` | ~$0.06/s Seedance 480p; ~$0.20 a clip Wan |
-| 7 | Edit + captions | FFmpeg concat (`-c copy`), audio mux (burnt-in captions: not built yet, needed for Shorts; ROADMAP) | `upload-1080p.mp4` and the master (Hugging Face `videos/<folder>/`, listed in `media.json`) | $0 |
+| 7 | Edit + captions | FFmpeg concat (`-c copy`), audio mux; the captions file for YouTube: `pipeline/publish/publish_prep.py` (burnt-in captions: not built yet, needed for Shorts; ROADMAP) | `upload-1080p.mp4` and the master (Hugging Face `videos/<folder>/`, listed in `media.json`) | $0 |
 | 8 | Packaging | /yt-package (title + thumbnail as a pair), thumbnail drawn in code | `metadata.json`, `thumbnail.png` | $0 |
 | 9 | SEO + chapters | /yt-seo, /yt-chapters | `metadata.json` | $0 |
-| 10 | Review | reviewer agent from a fresh context: facts, policy (`channel/POLICY.md`), phone legibility | `content/<folder>/audits/` | $0 |
+| 10 | Review | reviewer agent from a fresh context, at each gate: script and facts (gate 4), pictures and phone legibility (gate 7), safety and policy (`channel/POLICY.md`, gate 11b: `pipeline/qa/safety_check.py`, then `pipeline/qa/compliance_review_prompt.md`) | `content/<folder>/audits/` | $0 |
 | 11 | Upload | YouTube Data API (planned; private until the API audit passes) | video id in `status.md` | free (quota 100 uploads/day) |
-| 12 | Learn | /yt-retention and /yt-audit on Studio data after 7 and 28 days; retro | `results.md`, `learning/retros/` | $0 |
+| 12 | Learn | `scripts/scoreboard.py` at 48 hours, 7 and 28 days; /yt-retention and /yt-audit on Studio data after 7 and 28 days; the rules in `channel/GROWTH.md`; retro | `business/scoreboard.csv`, `audits/`, `learning/retros/` | $0 |
 
 ## Render rules (from the pilots)
 - One encoded file per scene (libx264, crf 18, `-preset veryfast`, yuv420p, 30 fps), written to a temp name and renamed on success.

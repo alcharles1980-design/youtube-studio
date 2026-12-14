@@ -12,7 +12,8 @@ Worked example and benchmark: `2026-12-12-buffett-real-engine/`. Topics and laun
 
 ## A video folder (the standard, 13 Dec 2026)
 One folder per video, `yyyy-mm-dd-slug`, holding everything about that video. Big files are not in git; `media.json` says
-where each one is on Hugging Face. `content/INDEX.md` lists every video, its state and anything missing from this list.
+where each one is on Hugging Face. `content/INDEX.md` lists every video, its state and anything missing from this list. `content/BOARD.md` (from
+`python3 scripts/engine.py board --write`) shows each video's next step, what is waiting on Albert and the next topics.
 
 | Path | What | Made at gate |
 |---|---|---|
@@ -23,7 +24,8 @@ where each one is on Hugging Face. `content/INDEX.md` lists every video, its sta
 | `visuals/` | spec.py, hook_page.py, background_prompts.py, backgrounds/ | 6-7b |
 | `thumbnail/` | make_thumbnail.py, thumbnail.png (A) and thumbnail-b.png (B, the A/B test) | 11 |
 | `packaging.md` | the packaging log: title candidates, thumbnails A/B, the A/B result | 1, 11, 7-day |
-| `metadata.json`, `UPLOAD.md` | title, description, tags, chapters; the publishing instructions | 11 |
+| `metadata.json`, `UPLOAD.md` | title, description, tags, chapters; the publishing instructions (with the upload-day extras) | 11 |
+| `captions.srt` | the captions file for YouTube, from the voice timings (`pipeline/publish/publish_prep.py`) | 11b |
 | `audits/` | every review and check (scorecards, listen-backs, seam check, final check, QA report) | 4-10d |
 | `status.md`, `README.md` | the checklist and current state; the file map | all |
 | `media.json` | where the big files are: final/upload-1080p.mp4, final/master-1080p.mp4, previews/, voice/*.wav, render/ | 12 |

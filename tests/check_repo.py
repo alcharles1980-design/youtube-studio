@@ -2,9 +2,12 @@
     python3 tests/check_repo.py
 Checks: every tracked .py compiles; the research scripts and their copy in the yt-video-research skill are identical;
 every repo path written in backticks in the main docs exists; the topics and costs CSVs have even rows; no key-shaped
-strings are committed; AGENTS.md + .claude/CLAUDE.md stay under 200 lines and memory/MEMORY.md under 150.
+strings are committed; AGENTS.md + .claude/CLAUDE.md stay under 200 lines and memory/MEMORY.md under 150; the engine can
+read every video's status.md, content/BOARD.md is current and no approval is ticked without a date; the template's script, picture plan
+and hook page agree; the upload-extras tool and the render engine agree on the end hold; the publish guard is wired in
+and blocks what it should.
 Exit 1 on any failure."""
-import csv, filecmp, pathlib, py_compile, re, subprocess, sys
+import csv, filecmp, json, pathlib, py_compile, re, runpy, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 fails = []
@@ -20,7 +23,7 @@ for n in ('comp.py', 'prevideo.py', 'ytr.py', 'requirements.txt'):
 
 DOCS = ['AGENTS.md', '.claude/CLAUDE.md', 'pipeline/PIPELINE.md', 'pipeline/render/engine/README.md', 'pipeline/voice/README.md',
         'pipeline/research/README.md', 'projects/youtube-studio/STATE.md', 'projects/youtube-studio/ROADMAP.md', 'content/README.md',
-        'content/_template/README.md', 'content/_template/status.md', '.claude/skills/capital-unwrapped-brand/SKILL.md',
+        'content/_template/README.md', 'content/_template/status.md', 'content/_template/UPLOAD.md', 'README.md', 'ops/SCHEDULES.md', '.claude/skills/capital-unwrapped-brand/SKILL.md',
         '.claude/skills/yt-video-research/SKILL.md'] + [f for f in files if f.startswith('channel/') and f.endswith('.md')]
 BASES = ['', 'content/2026-12-12-buffett-real-engine/', 'pipeline/', 'pipeline/qa/', 'pipeline/render/engine/', 'pipeline/voice/',
          'pipeline/research/', '.claude/skills/capital-unwrapped-brand/', '.claude/skills/yt-video-research/']
@@ -28,10 +31,11 @@ for d in DOCS:
     for m in re.finditer(r'`([A-Za-z0-9_.\-/]+/[A-Za-z0-9_.\-]+\.(?:md|py|json|tsv|csv|sh|yaml|txt))`', (ROOT / d).read_text()):
         p = m.group(1)
         if p.startswith(('WORK/', '/tmp/', 'research/research.md', 'research/winners.csv', 'docs/', 'kb/', '.claude/skills/yt-x/')) or any(c in p for c in '<>*'): continue
+        if p in ('learning/QUEUE.md', 'learning/REPORT.md'): continue   # built by scripts/learn.py and git-ignored: absent in a fresh clone and in CI
         if not any((ROOT / base / p).exists() or (ROOT / pathlib.Path(d).parent / p).exists() for base in BASES):
             fails.append(f'missing file named in {d}: {p}')
 
-for c in ['content/topics/2026-12-12_first-30-topics.csv', 'sessions/costs.csv']:
+for c in ['content/topics/2026-12-12_first-30-topics.csv', 'sessions/costs.csv', 'business/scoreboard.csv', 'business/channel_snapshots.csv']:
     widths = {len(r) for r in csv.reader(open(ROOT / c)) if r}
     if len(widths) != 1: fails.append(f'uneven rows in {c}: {sorted(widths)}')
 
@@ -45,6 +49,65 @@ for f in files:
 n = lambda f: len((ROOT / f).read_text().splitlines())
 if n('AGENTS.md') + n('.claude/CLAUDE.md') >= 200: fails.append('AGENTS.md + .claude/CLAUDE.md is 200+ lines: condense')
 if n('memory/MEMORY.md') >= 150: fails.append('memory/MEMORY.md is 150+ lines: condense')
+
+# The production engine (channel/ENGINE.md): it must be able to read the repo, the board must be current, no STOP brake on.
+try: json.load(open(ROOT / 'ops/engine.json'))
+except Exception as e: fails.append(f'ops/engine.json does not load: {e}')
+r = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'board', '--check'], capture_output=True, text=True)
+if r.returncode: fails.append('content/BOARD.md is stale: run python3 scripts/engine.py board --write\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-600:])
+# A brake that is a fault in the files (an approval ticked with no date) fails the check. The WIP and money brakes are the
+# state of the work, not a fault in the repo: `engine.py check` reports those to the agent.
+r = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'check'], capture_output=True, text=True)
+if r.returncode not in (0, 1) or 'Traceback' in r.stderr: fails.append('scripts/engine.py check crashed:\n  ' + r.stderr.strip()[-600:])
+fails += [f'engine: {l[4:].strip()}' for l in r.stdout.splitlines() if l.startswith('STOP') and 'approval ticked with no date' in l]
+
+# The publish guard (channel/ENGINE.md section 5: publishing is Albert's alone) is wired in and does what it says.
+GUARD = ROOT / '.claude/hooks/publish-guard.sh'
+settings = json.load(open(ROOT / '.claude/settings.json'))
+if not any('publish-guard.sh' in h.get('command', '') and 'mcp__' in e.get('matcher', '') for e in settings.get('hooks', {}).get('PreToolUse', []) for h in e.get('hooks', [])):
+    fails.append('.claude/settings.json no longer runs .claude/hooks/publish-guard.sh on connector (mcp__) tools')
+import os, shutil, tempfile
+if shutil.which('jq') and GUARD.exists():
+    box = tempfile.mkdtemp()                      # the guard writes its ledger under CLAUDE_PROJECT_DIR: keep it out of the repo
+    def guard(payload):
+        g = subprocess.run(['bash', str(GUARD)], input=json.dumps(payload), capture_output=True, text=True, env={**os.environ, 'CLAUDE_PROJECT_DIR': box})
+        return 'block' if g.returncode == 2 else 'ask' if '"ask"' in g.stdout else 'allow'
+    bash = lambda c: dict(tool_name='Bash', tool_input=dict(command=c))
+    CASES = [(dict(tool_name='mcp__vidIQ__vidiq_video_upload', tool_input={}), 'block'),
+             (dict(tool_name='mcp__vidIQ__vidiq_update_video', tool_input={}), 'block'),
+             (dict(tool_name='mcp__vidIQ__vidiq_update_video_thumbnail', tool_input={}), 'block'),
+             (dict(tool_name='mcp__vidIQ__vidiq_reply_to_comment', tool_input={}), 'block'),
+             (dict(tool_name='mcp__vidIQ__vidiq_youtube_comment_remove', tool_input={}), 'block'),
+             (dict(tool_name='mcp__vidIQ__vidiq_social_post_publish', tool_input={}), 'block'),
+             (dict(tool_name='mcp__vidIQ__vidiq_instagram_publish_reel', tool_input={}), 'block'),
+             (dict(tool_name='mcp__vidIQ__vidiq_keyword_research', tool_input={}), 'allow'),
+             (dict(tool_name='mcp__vidIQ__vidiq_generate_comment_replies', tool_input={}), 'allow'),
+             (dict(tool_name='mcp__Nexlev__youtube_video_comments', tool_input={}), 'allow'),
+             (dict(tool_name='mcp__claude-artifacts__publish_files', tool_input={}), 'allow'),
+             (bash('curl -X POST "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet" -H "x: y"'), 'block'),
+             (bash('curl "https://www.googleapis.com/youtube/v3/videos?part=statistics&id=abc"'), 'allow'),
+             (bash('python3 scripts/engine.py next'), 'allow'),
+             (dict(tool_name='Write', tool_input=dict(file_path='pipeline/publish/up.py', content='yt.videos().insert(part="snippet", body=b).execute()')), 'ask'),
+             (dict(tool_name='Write', tool_input=dict(file_path='channel/LAUNCH.md', content='the API call videos().insert( stays private')), 'allow')]
+    for payload, want in CASES:
+        got = guard(payload)
+        if got != want: fails.append(f"publish guard: {payload['tool_name']} {str(payload['tool_input'])[:60]} -> {got}, expected {want}")
+    shutil.rmtree(box, ignore_errors=True)
+
+# The template must build as it stands: one picture-plan entry for each script paragraph after the hook, one hook scene for
+# each hook paragraph, and the upload-extras markers in UPLOAD.md.
+T = ROOT / 'content/_template'
+paras = 0
+for line in (T / 'script.md').read_text().splitlines():
+    if line.startswith('## Sources'): break
+    paras += line.startswith('[')
+spec = runpy.run_path(str(T / 'visuals/spec.py'))
+scenes = len(re.findall(r"^\s*\{'type':", (T / 'visuals/hook_page.py').read_text().split('SCENES = [', 1)[1].split('\n]', 1)[0], re.M))
+if spec['HOOK_PARAGRAPHS'] != scenes: fails.append(f"template: HOOK_PARAGRAPHS is {spec['HOOK_PARAGRAPHS']} but hook_page.py has {scenes} scenes")
+if paras - spec['HOOK_PARAGRAPHS'] != len(spec['SPEC']): fails.append(f"template: script.md has {paras - spec['HOOK_PARAGRAPHS']} paragraphs after the hook but spec.py has {len(spec['SPEC'])} entries")
+if 'publish_prep:start' not in (T / 'UPLOAD.md').read_text(): fails.append('template UPLOAD.md lost its publish_prep markers')
+if "TOTAL = paras[-1]['t1'] + 4.0" not in (ROOT / 'pipeline/render/engine/build.py').read_text() or 'END_TAIL = 4.0' not in (ROOT / 'pipeline/publish/publish_prep.py').read_text():
+    fails.append('the end hold differs: pipeline/render/engine/build.py (TOTAL = ... + 4.0) and END_TAIL in pipeline/publish/publish_prep.py must match')
 
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files)')
 sys.exit(1 if fails else 0)

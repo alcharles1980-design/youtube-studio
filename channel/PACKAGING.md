@@ -73,7 +73,7 @@ section 4 and STYLE.md.
    Line 1 answers the main search. No "In this video...".
 3. Then a short paragraph (what is covered), **Chapters** (section 6), **Sources** (every source from script.md, in plain
    words), our own arithmetic if any, then the fixed lines: *"Educational only. Not investment advice."* and *"Narrated
-   with a synthetic voice. Research, script, illustration direction and editing by Capital Unwrapped."*
+   with a synthetic voice. Research, script, illustration direction and editing by Capital Unwrapped."* (since 13 Dec 2026 the line reads *"Narrated with a synthetic voice and illustrated with AI tools. Research, script, ..."*: the pictures are AI-made too, and the description is where YouTube puts labels for non-realistic AI content)
 4. **Hashtags last** (section 5).
 5. Test: each of the three searches appears in the title or the first two lines (the yt-seo query test). Write the result
    in `UPLOAD.md`, "The three searches this video should win".

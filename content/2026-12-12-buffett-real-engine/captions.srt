@@ -1,0 +1,1314 @@
+1
+00:00:00,000 --> 00:00:04,832
+176 billion dollars of
+other people's money.
+
+2
+00:00:04,832 --> 00:00:08,991
+That's what Berkshire Hathaway was
+sitting on at the end of 2025.
+
+3
+00:00:08,991 --> 00:00:11,222
+Berkshire got to invest that money.
+
+4
+00:00:11,222 --> 00:00:14,056
+And in 2025, instead of paying for it,
+
+5
+00:00:14,056 --> 00:00:18,456
+Berkshire was paid 7.3 billion
+dollars just for holding it.
+
+6
+00:00:18,456 --> 00:00:24,751
+The whole thing started back in 1967,
+with an 8.6 million dollar deal in Omaha.
+
+7
+00:00:24,751 --> 00:00:31,274
+Warren Buffett, the man who built it, died
+on December 1st, 2026, at the age of 96.
+
+8
+00:00:31,274 --> 00:00:34,277
+Years before that, a
+team of researchers took
+
+9
+00:00:34,277 --> 00:00:37,080
+his record apart, and they found no magic.
+
+10
+00:00:37,080 --> 00:00:40,461
+What they found instead was
+a simple way of investing,
+
+11
+00:00:40,461 --> 00:00:42,339
+powered by that pile of money.
+
+12
+00:00:42,339 --> 00:00:45,241
+So what is that money, and
+why can't you just copy him?
+
+13
+00:00:45,241 --> 00:00:49,721
+To answer that, we'll see how insurance
+money works, how Buffett piled it
+
+14
+00:00:49,721 --> 00:00:54,017
+up one deal at a time, and what those
+researchers found in his record.
+
+15
+00:00:54,017 --> 00:00:58,538
+And we'll put our sources
+on screen as we go.
+
+16
+00:00:58,538 --> 00:01:02,120
+Imagine a village that runs its
+own little insurance stall.
+
+17
+00:01:02,120 --> 00:01:05,296
+Every January, a hundred
+families each drop one coin
+
+18
+00:01:05,296 --> 00:01:08,290
+into its box, and in return
+the stall promises to
+
+19
+00:01:08,290 --> 00:01:11,344
+fix their roofs if a storm
+damages them that year.
+
+20
+00:01:11,344 --> 00:01:15,759
+The coins all come in at the start
+of the year, but the storms don't,
+
+21
+00:01:15,759 --> 00:01:19,342
+and that gap in timing is
+where this whole story begins.
+
+22
+00:01:19,342 --> 00:01:23,905
+During the year, a few roofs do get
+damaged, and the stall pays to fix them.
+
+23
+00:01:23,905 --> 00:01:28,947
+Some of those claims are settled
+quickly, but others drag on for months.
+
+24
+00:01:28,948 --> 00:01:32,550
+A few take years, because someone
+disputes the bill and lawyers
+
+25
+00:01:32,550 --> 00:01:36,037
+get involved, or because the
+damage only shows up much later.
+
+26
+00:01:36,037 --> 00:01:39,554
+That means at any moment
+there are coins sitting in
+
+27
+00:01:39,554 --> 00:01:43,141
+the box that have been paid
+in but not yet paid out.
+
+28
+00:01:43,141 --> 00:01:45,753
+Insurers call that money float.
+
+29
+00:01:45,753 --> 00:01:49,068
+If you've ever paid for car
+insurance six months up front,
+
+30
+00:01:49,068 --> 00:01:51,412
+you've added to someone's float yourself.
+
+31
+00:01:51,412 --> 00:01:55,208
+The insurer holds your money for
+months before any claim is paid.
+
+32
+00:01:55,208 --> 00:02:00,682
+Multiply that by millions of drivers, and
+you can see how the box gets very big.
+
+33
+00:02:00,682 --> 00:02:03,439
+Now, the trick is in the pricing.
+
+34
+00:02:03,439 --> 00:02:05,492
+If the stall sets its prices well,
+
+35
+00:02:05,492 --> 00:02:09,055
+more coins come in than go out
+on claims and running costs.
+
+36
+00:02:09,055 --> 00:02:13,882
+That difference is what insurers
+call an underwriting profit.
+
+37
+00:02:13,882 --> 00:02:18,330
+Insurers keep score with a single
+number called the combined ratio,
+
+38
+00:02:18,330 --> 00:02:21,516
+which is claims plus costs,
+divided by premiums.
+
+39
+00:02:21,516 --> 00:02:24,785
+If it comes in under 100,
+the policies made money.
+
+40
+00:02:24,785 --> 00:02:28,372
+If it's over 100, the insurer
+lost money on its policies,
+
+41
+00:02:28,372 --> 00:02:31,833
+and has to hope its investments
+make up the difference.
+
+42
+00:02:31,833 --> 00:02:33,675
+With some kinds of insurance,
+
+43
+00:02:33,675 --> 00:02:37,168
+the insurer holds on to the
+money for a very long time.
+
+44
+00:02:37,168 --> 00:02:39,724
+If a product turns out
+to have made people ill,
+
+45
+00:02:39,724 --> 00:02:42,442
+the claims can take decades
+to surface and settle.
+
+46
+00:02:42,442 --> 00:02:45,949
+Reinsurers, the companies
+that insure other insurers,
+
+47
+00:02:45,949 --> 00:02:49,258
+can end up holding some of
+that float for decades.
+
+48
+00:02:49,258 --> 00:02:51,279
+So when the policies make money,
+
+49
+00:02:51,279 --> 00:02:55,070
+the insurer is being paid to
+look after other people's cash.
+
+50
+00:02:55,070 --> 00:02:58,833
+It's like taking out a loan where
+the lender pays you the interest.
+
+51
+00:02:58,833 --> 00:03:01,032
+Let's put some numbers on that.
+
+52
+00:03:01,032 --> 00:03:04,565
+If you borrow 100 dollars
+from a bank at 5 percent,
+
+53
+00:03:04,565 --> 00:03:07,198
+you'll owe 105 at the end of the year.
+
+54
+00:03:07,198 --> 00:03:10,298
+But if you hold 100 dollars
+of well-priced float,
+
+55
+00:03:10,298 --> 00:03:14,726
+you might finish the year with a
+dollar of underwriting profit on top.
+
+56
+00:03:14,726 --> 00:03:17,415
+Either way you get 100 dollars to invest,
+
+57
+00:03:17,415 --> 00:03:21,220
+but one costs you five dollars
+and the other pays you one.
+
+58
+00:03:21,220 --> 00:03:24,144
+Buffett summed it up in his 2004 letter:
+
+59
+00:03:24,144 --> 00:03:27,827
+"Float is wonderful, if it
+doesn't come at a high price."
+
+60
+00:03:27,827 --> 00:03:29,705
+And that "if" matters.
+
+61
+00:03:29,705 --> 00:03:34,149
+If an insurer prices its policies too
+low, the claims eat up the coins,
+
+62
+00:03:34,149 --> 00:03:37,029
+and the float turns into
+very expensive money.
+
+63
+00:03:37,029 --> 00:03:40,985
+At that point, the insurer
+is borrowing at a bad rate.
+
+64
+00:03:40,985 --> 00:03:44,444
+Even Berkshire didn't
+manage it every year.
+
+65
+00:03:44,444 --> 00:03:47,997
+By 2004, Buffett wrote, it
+had made an underwriting
+
+66
+00:03:47,997 --> 00:03:51,480
+profit in about half of
+its 38 years in insurance.
+
+67
+00:03:51,480 --> 00:03:54,749
+In the other years, the
+float did cost something.
+
+68
+00:03:54,749 --> 00:03:59,513
+This is where Berkshire did something
+almost no other insurer did.
+
+69
+00:03:59,513 --> 00:04:02,873
+A typical insurer parks
+its float in safe bonds.
+
+70
+00:04:02,873 --> 00:04:07,892
+Buffett put his to work in shares
+and, later, in entire businesses,
+
+71
+00:04:07,892 --> 00:04:12,163
+from railways and power companies
+to factories and shops.
+
+72
+00:04:12,163 --> 00:04:15,891
+To Buffett, that box was
+money that kept refilling
+
+73
+00:04:15,891 --> 00:04:18,949
+itself and could be invested for decades.
+
+74
+00:04:18,949 --> 00:04:23,423
+And the story of how he got his
+hands on it begins on a train.
+
+75
+00:04:23,423 --> 00:04:26,857
+One Saturday in January
+1951, long before Berkshire,
+
+76
+00:04:26,857 --> 00:04:31,150
+a 20-year-old student took the
+train from New York to Washington.
+
+77
+00:04:31,150 --> 00:04:35,538
+He wanted to understand how one
+particular insurance company worked.
+
+78
+00:04:35,538 --> 00:04:38,342
+When he got there, the
+building was closed.
+
+79
+00:04:38,342 --> 00:04:41,259
+He kept knocking until
+a janitor let him in.
+
+80
+00:04:41,259 --> 00:04:46,210
+Upstairs he found the one executive working
+that day, a man called Lorimer Davidson,
+
+81
+00:04:46,210 --> 00:04:49,629
+who spent about four hours
+explaining the business to him.
+
+82
+00:04:49,629 --> 00:04:53,826
+The company was GEICO, and the
+student was Warren Buffett.
+
+83
+00:04:53,826 --> 00:04:57,889
+What Davidson described was a
+business that was easy to understand.
+
+84
+00:04:57,889 --> 00:05:02,421
+GEICO sold car insurance directly
+to drivers, with no agents to pay,
+
+85
+00:05:02,421 --> 00:05:05,421
+so it could charge less
+and still make money.
+
+86
+00:05:05,421 --> 00:05:11,234
+And like every insurer, it collected
+premiums long before it paid out on claims.
+
+87
+00:05:11,234 --> 00:05:13,752
+Buffett never forgot it.
+
+88
+00:05:13,752 --> 00:05:16,681
+He went home and put about 10,000 dollars,
+
+89
+00:05:16,681 --> 00:05:20,098
+more than half of his
+savings, into GEICO shares.
+
+90
+00:05:20,098 --> 00:05:24,218
+Then, a year later, he sold
+them for a quick profit.
+
+91
+00:05:24,218 --> 00:05:26,999
+Much later, he called that sale a mistake:
+
+92
+00:05:26,999 --> 00:05:30,774
+never sell a stake in a company
+you can see is wonderful.
+
+93
+00:05:30,774 --> 00:05:34,102
+He would spend decades putting it right.
+
+94
+00:05:34,103 --> 00:05:39,025
+By the 1960s, Berkshire Hathaway was a
+struggling textile company in New England,
+
+95
+00:05:39,025 --> 00:05:42,611
+and Buffett's partnership had
+been buying its cheap shares.
+
+96
+00:05:42,611 --> 00:05:45,754
+In 1964, the company's
+boss, Seabury Stanton,
+
+97
+00:05:45,754 --> 00:05:49,246
+asked Buffett what price
+he'd sell his shares for.
+
+98
+00:05:49,246 --> 00:05:53,583
+Buffett said 11 dollars and
+50 cents, and Stanton agreed.
+
+99
+00:05:53,583 --> 00:05:56,908
+But when the written offer
+arrived, it was 11 dollars
+
+100
+00:05:56,908 --> 00:05:59,795
+and three eighths, an
+eighth of a dollar less.
+
+101
+00:05:59,795 --> 00:06:03,671
+Buffett was so irritated that
+instead of selling, he kept buying,
+
+102
+00:06:03,671 --> 00:06:06,594
+took control of the company
+and replaced Stanton.
+
+103
+00:06:06,594 --> 00:06:12,514
+Looking back in his 2014 letter, he
+called it a monumentally stupid decision.
+
+104
+00:06:12,515 --> 00:06:16,263
+It was stupid because a dying
+mill is a terrible way to grow.
+
+105
+00:06:16,263 --> 00:06:20,371
+Textiles needed constant new
+spending just to stand still,
+
+106
+00:06:20,371 --> 00:06:23,416
+while foreign mills got
+cheaper every year.
+
+107
+00:06:23,416 --> 00:06:29,219
+So in 1967, he took the mill's cash and
+pointed it somewhere far more promising.
+
+108
+00:06:29,219 --> 00:06:32,866
+Berkshire paid 8.6 million
+dollars for National Indemnity,
+
+109
+00:06:32,866 --> 00:06:37,833
+an Omaha insurer founded by Jack Ringwalt,
+along with a smaller sister company.
+
+110
+00:06:37,833 --> 00:06:41,499
+That deal came with about 20
+million dollars of float,
+
+111
+00:06:41,499 --> 00:06:46,251
+and for the first time, Berkshire
+had money arriving before the bills.
+
+112
+00:06:46,251 --> 00:06:49,402
+Even so, Buffett later
+said this move had a flaw.
+
+113
+00:06:49,402 --> 00:06:52,279
+He bought the insurer through
+Berkshire, a terrible
+
+114
+00:06:52,279 --> 00:06:55,382
+business in which his partnership
+held only 61 percent,
+
+115
+00:06:55,382 --> 00:06:58,655
+when he could have bought it
+for the partnership outright.
+
+116
+00:06:58,656 --> 00:07:02,407
+He reckoned in his 2014
+letter that this choice cost
+
+117
+00:07:02,407 --> 00:07:05,798
+him and his partners about
+100 billion dollars.
+
+118
+00:07:05,798 --> 00:07:08,846
+From there, he kept adding engines.
+
+119
+00:07:08,846 --> 00:07:15,406
+In 1976, GEICO, the company he had visited
+as a student, came back into his life.
+
+120
+00:07:15,406 --> 00:07:18,585
+After years of pricing
+its policies too low and
+
+121
+00:07:18,585 --> 00:07:21,493
+growing too fast, it
+was close to collapse.
+
+122
+00:07:21,493 --> 00:07:24,714
+A new boss, Jack Byrne, was
+brought in to rescue it,
+
+123
+00:07:24,714 --> 00:07:29,050
+and in July that year Berkshire
+started buying the beaten-down shares.
+
+124
+00:07:29,051 --> 00:07:33,554
+By 1980, Berkshire owned
+roughly a third of the company.
+
+125
+00:07:33,554 --> 00:07:38,201
+Then in 1986, Buffett hired Ajit
+Jain, a McKinsey consultant who,
+
+126
+00:07:38,201 --> 00:07:43,564
+in Buffett's words, had "not a day's
+experience in the insurance business".
+
+127
+00:07:43,564 --> 00:07:46,770
+Jain built a reinsurance
+business that takes on the
+
+128
+00:07:46,770 --> 00:07:49,032
+kind of risks few others will touch,
+
+129
+00:07:49,032 --> 00:07:52,804
+and he became one of the most
+important people at Berkshire.
+
+130
+00:07:52,804 --> 00:07:58,179
+In his 2008 letter, Buffett wrote that
+Jain's division had only 31 people,
+
+131
+00:07:58,179 --> 00:08:03,627
+yet for any huge and unusual risk, Ajit
+was almost certain to get the call.
+
+132
+00:08:03,627 --> 00:08:09,282
+Risks like that come with big premiums,
+paid up front, which meant even more float.
+
+133
+00:08:09,283 --> 00:08:12,248
+Berkshire bought the
+rest of GEICO in 1996,
+
+134
+00:08:12,248 --> 00:08:15,626
+45 years after Buffett
+first knocked on its door.
+
+135
+00:08:15,626 --> 00:08:20,874
+From then on, every six-month car
+policy it sold added to the box.
+
+136
+00:08:20,874 --> 00:08:25,112
+Then in 1998 came General
+Re, a giant reinsurer.
+
+137
+00:08:25,112 --> 00:08:29,261
+By the end of that year Berkshire's
+float had reached about 22.8
+
+138
+00:08:29,261 --> 00:08:33,604
+billion dollars, with General Re
+bringing roughly two thirds of it.
+
+139
+00:08:33,605 --> 00:08:36,361
+And the pile did something
+a bank loan never does.
+
+140
+00:08:36,361 --> 00:08:38,678
+It didn't shrink when claims were paid,
+
+141
+00:08:38,678 --> 00:08:42,361
+because by then a new policy had
+usually replaced the old one.
+
+142
+00:08:42,361 --> 00:08:46,151
+As Berkshire wrote more
+policies, the pile grew with it.
+
+143
+00:08:46,151 --> 00:08:50,019
+So it behaved like money that never
+had to be paid back all at once.
+
+144
+00:08:50,019 --> 00:08:54,590
+It went from about 20
+million dollars in 1967
+
+145
+00:08:54,590 --> 00:08:59,263
+to 46 billion by 2004,
+and 73 billion by 2012.
+
+146
+00:08:59,263 --> 00:09:02,014
+That was the year Buffett
+said his insurers made an
+
+147
+00:09:02,014 --> 00:09:04,603
+underwriting profit for
+the tenth year in a row.
+
+148
+00:09:04,603 --> 00:09:09,562
+By the end of 2025, it had
+reached about 176 billion.
+
+149
+00:09:09,562 --> 00:09:14,941
+By our arithmetic, that's growth of
+about 17 percent a year, for 58 years.
+
+150
+00:09:14,941 --> 00:09:18,750
+And that gave Buffett the
+one thing most investors
+
+151
+00:09:18,750 --> 00:09:22,560
+find hardest of all, which
+is the ability to wait.
+
+152
+00:09:22,560 --> 00:09:25,419
+With that much money
+behind it, Berkshire could
+
+153
+00:09:25,419 --> 00:09:28,217
+take on something as big
+as a railway company.
+
+154
+00:09:28,217 --> 00:09:33,766
+In February 2010, Berkshire finished buying
+BNSF, one of America's largest railways,
+
+155
+00:09:33,766 --> 00:09:38,325
+paying about 26 billion dollars for
+the shares it didn't already own.
+
+156
+00:09:38,325 --> 00:09:42,591
+Counting its earlier stake and the
+railway's debt, the deal was worth
+
+157
+00:09:42,591 --> 00:09:47,105
+about 44 billion dollars, the largest
+in Berkshire's history at the time.
+
+158
+00:09:47,105 --> 00:09:52,216
+By the end of that year, Berkshire's float
+had reached about 66 billion dollars,
+
+159
+00:09:52,216 --> 00:09:55,475
+and the insurers made an
+underwriting profit again.
+
+160
+00:09:55,475 --> 00:09:59,393
+So the money behind Berkshire
+cost less than nothing that year.
+
+161
+00:09:59,393 --> 00:10:04,733
+The railway has paid off ever
+since, and in 2025 alone
+
+162
+00:10:04,733 --> 00:10:09,975
+BNSF paid Berkshire 4.4
+billion dollars in dividends.
+
+163
+00:10:09,975 --> 00:10:12,181
+That's the difference float made.
+
+164
+00:10:12,181 --> 00:10:16,442
+Most insurers keep their float
+in bonds and earn bond rates.
+
+165
+00:10:16,442 --> 00:10:20,381
+Berkshire could buy whole
+businesses that throw off
+
+166
+00:10:20,381 --> 00:10:24,165
+cash every year, and that
+cash bought still more.
+
+167
+00:10:24,165 --> 00:10:27,583
+For years, nobody had measured
+how much of his record
+
+168
+00:10:27,583 --> 00:10:31,065
+came from that money, and
+how much from his own picks.
+
+169
+00:10:31,065 --> 00:10:34,620
+In 2018, three researchers did.
+
+170
+00:10:34,620 --> 00:10:37,669
+Andrea Frazzini, David
+Kabiller and Lasse Heje
+
+171
+00:10:37,669 --> 00:10:40,983
+Pedersen published a paper
+called Buffett's Alpha.
+
+172
+00:10:40,983 --> 00:10:45,150
+They wanted to know where
+Berkshire's extra return came from.
+
+173
+00:10:45,150 --> 00:10:49,449
+All three were at AQR, an investment
+firm that sells strategies
+
+174
+00:10:49,449 --> 00:10:53,339
+built on similar ideas, so
+they aren't neutral observers.
+
+175
+00:10:53,339 --> 00:10:56,676
+They started by confirming just
+how unusual Berkshire was.
+
+176
+00:10:56,677 --> 00:11:00,502
+From 1976 to 2017, its
+stock beat the return on
+
+177
+00:11:00,502 --> 00:11:04,734
+Treasury bills by an average
+of 18.6 percent a year.
+
+178
+00:11:04,734 --> 00:11:09,783
+Its Sharpe ratio, which measures the
+return you get for each unit of risk,
+
+179
+00:11:09,783 --> 00:11:13,946
+was 0.79, compared with 0.49 for
+the stock market as a whole.
+
+180
+00:11:13,946 --> 00:11:19,478
+No US stock or mutual fund with
+a 40-year history did better.
+
+181
+00:11:19,478 --> 00:11:22,053
+Then they turned to the balance sheet.
+
+182
+00:11:22,054 --> 00:11:26,253
+On average, Berkshire invested about
+a dollar seventy for every dollar
+
+183
+00:11:26,253 --> 00:11:30,213
+of its own money, which is another
+way of saying it used leverage.
+
+184
+00:11:30,213 --> 00:11:34,291
+A big part of that borrowing
+was float, which they estimated
+
+185
+00:11:34,291 --> 00:11:38,574
+made up about 35 percent of
+Berkshire's liabilities on average.
+
+186
+00:11:38,574 --> 00:11:40,617
+And that money was cheap.
+
+187
+00:11:40,617 --> 00:11:43,752
+On average, it cost about
+3 percentage points less
+
+188
+00:11:43,752 --> 00:11:47,012
+than the US government pays
+on its short-term bills.
+
+189
+00:11:47,012 --> 00:11:51,169
+Berkshire was borrowing more
+cheaply than the government itself.
+
+190
+00:11:51,169 --> 00:11:55,440
+They also split Berkshire into two
+parts, the shares it held in public
+
+191
+00:11:55,440 --> 00:11:59,406
+companies and the businesses it
+owned outright, like the railway.
+
+192
+00:11:59,407 --> 00:12:02,853
+On average, about two
+thirds was in businesses it
+
+193
+00:12:02,853 --> 00:12:06,439
+owned outright, and about
+a third in public shares.
+
+194
+00:12:06,439 --> 00:12:09,663
+The surprising part came when they
+looked at what Buffett bought.
+
+195
+00:12:09,663 --> 00:12:12,452
+It was mostly safe, high-quality companies
+
+196
+00:12:12,452 --> 00:12:15,506
+that don't swing wildly,
+bought at a discount.
+
+197
+00:12:15,507 --> 00:12:18,305
+Researchers, including
+two of these authors,
+
+198
+00:12:18,305 --> 00:12:21,295
+had already spotted two
+patterns in the market.
+
+199
+00:12:21,295 --> 00:12:24,382
+One is that calm, boring
+stocks tend to pay more than
+
+200
+00:12:24,382 --> 00:12:27,585
+their risk suggests, because
+investors who can't borrow
+
+201
+00:12:27,585 --> 00:12:30,672
+buy riskier stocks instead,
+and push their prices up.
+
+202
+00:12:30,672 --> 00:12:34,813
+The other is that profitable,
+steady, well-run companies tend to
+
+203
+00:12:34,813 --> 00:12:38,824
+beat the market, especially when
+you buy them at a fair price.
+
+204
+00:12:38,824 --> 00:12:43,119
+So the researchers built a rule-based
+portfolio of that kind of stock and
+
+205
+00:12:43,119 --> 00:12:47,590
+applied the same leverage, and it
+explained much of Berkshire's performance.
+
+206
+00:12:47,590 --> 00:12:50,515
+Once they allowed for those
+styles, Buffett's extra
+
+207
+00:12:50,515 --> 00:12:53,210
+return was no longer
+statistically significant.
+
+208
+00:12:53,210 --> 00:12:57,564
+They concluded that his returns
+appear to be neither luck nor magic,
+
+209
+00:12:57,564 --> 00:13:01,149
+but a reward for leveraging
+cheap, safe, quality stocks.
+
+210
+00:13:01,150 --> 00:13:03,599
+One finding does cut
+the other way, though.
+
+211
+00:13:03,599 --> 00:13:06,014
+The shares Berkshire
+picked on the stock market
+
+212
+00:13:06,014 --> 00:13:08,532
+did better than the
+businesses it owned outright.
+
+213
+00:13:08,532 --> 00:13:11,568
+That suggests his stock
+picking added something real,
+
+214
+00:13:11,568 --> 00:13:14,260
+even if it followed rules
+you could write down.
+
+215
+00:13:14,261 --> 00:13:17,403
+None of this makes his
+genius just a formula.
+
+216
+00:13:17,403 --> 00:13:21,275
+He was doing all this decades
+before anyone wrote it down,
+
+217
+00:13:21,275 --> 00:13:25,548
+and the insurance machine that
+paid for it was his own creation.
+
+218
+00:13:25,548 --> 00:13:30,017
+But if the method can be written down,
+why doesn't every investor copy it?
+
+219
+00:13:30,017 --> 00:13:32,799
+The first reason is that
+float is only cheap
+
+220
+00:13:32,799 --> 00:13:35,329
+if you price risk well, year after year.
+
+221
+00:13:35,330 --> 00:13:39,857
+Even Berkshire's own insurers had bad
+years, and plenty of other insurers
+
+222
+00:13:39,857 --> 00:13:44,818
+regularly lose money on their policies
+and end up paying dearly for their float.
+
+223
+00:13:44,818 --> 00:13:49,985
+The second reason is the borrowing
+itself, which works in both directions.
+
+224
+00:13:49,985 --> 00:13:53,221
+An ordinary investor borrowing
+70 cents on the dollar can
+
+225
+00:13:53,221 --> 00:13:56,571
+be forced to sell in a crash,
+at the worst possible moment.
+
+226
+00:13:56,571 --> 00:13:59,340
+Buffett's float never
+came with a margin call.
+
+227
+00:13:59,340 --> 00:14:02,418
+That's the part you can't copy
+with a brokerage account.
+
+228
+00:14:02,418 --> 00:14:05,055
+Even for Berkshire, the ride was rough.
+
+229
+00:14:05,055 --> 00:14:10,378
+From 1976 to 2017 its shares
+swung about 23.5 percent a year,
+
+230
+00:14:10,378 --> 00:14:14,044
+against about 15.3 percent for the market.
+
+231
+00:14:14,044 --> 00:14:16,593
+Leverage was part of
+that, because it makes
+
+232
+00:14:16,593 --> 00:14:19,321
+the good years better
+and the bad years worse.
+
+233
+00:14:19,321 --> 00:14:22,627
+A lot of people would
+have sold at the bottom.
+
+234
+00:14:22,627 --> 00:14:25,345
+The third reason is trust.
+
+235
+00:14:25,346 --> 00:14:29,428
+Berkshire held a top AAA credit
+rating for about 20 years,
+
+236
+00:14:29,428 --> 00:14:33,932
+from 1989 to 2008, which made even
+its ordinary borrowing cheap.
+
+237
+00:14:33,932 --> 00:14:37,145
+A reputation like that
+takes decades to earn.
+
+238
+00:14:37,145 --> 00:14:39,272
+Above all, it took time.
+
+239
+00:14:39,272 --> 00:14:43,520
+The float took almost 60 years
+to grow from about 20 million
+
+240
+00:14:43,520 --> 00:14:48,264
+dollars to 176 billion, and nobody
+can start where Berkshire ended.
+
+241
+00:14:48,264 --> 00:14:52,868
+You can only start where it began, with
+a small box and a lot of patience.
+
+242
+00:14:52,868 --> 00:14:57,491
+In our view, the paper explains the method
+well, but it undersells the hard part.
+
+243
+00:14:57,492 --> 00:15:02,512
+Keeping the float cheap for decades,
+and backing businesses like GEICO when
+
+244
+00:15:02,512 --> 00:15:07,801
+others had given up on them, took a kind
+of judgement that no formula supplies.
+
+245
+00:15:07,801 --> 00:15:10,978
+Strip away the legend, and
+what's left is a machine.
+
+246
+00:15:10,978 --> 00:15:14,259
+Berkshire's insurers collected
+other people's money
+
+247
+00:15:14,259 --> 00:15:17,732
+before the bills came due,
+often at less than no cost.
+
+248
+00:15:17,732 --> 00:15:23,033
+That let Buffett buy steady businesses
+and hold on to them through every storm.
+
+249
+00:15:23,033 --> 00:15:28,013
+You can't copy the insurer, but two
+parts of it apply to any saver.
+
+250
+00:15:28,013 --> 00:15:31,273
+Know what your money costs
+you, and never put yourself
+
+251
+00:15:31,273 --> 00:15:34,411
+where you can be forced to
+sell at the worst moment.
+
+252
+00:15:34,411 --> 00:15:36,242
+Picking stocks mattered.
+
+253
+00:15:36,242 --> 00:15:38,865
+But without the money he picked them with,
+
+254
+00:15:38,865 --> 00:15:41,489
+there would be no Berkshire as we know it.
+
+255
+00:15:41,489 --> 00:15:43,834
+There are two things worth watching now.
+
+256
+00:15:43,834 --> 00:15:47,491
+The float is still
+growing, and reached about
+
+257
+00:15:47,491 --> 00:15:51,636
+178.5 billion dollars at
+the end of September 2026.
+
+258
+00:15:51,636 --> 00:15:54,426
+But in the third quarter,
+underwriting profit fell
+
+259
+00:15:54,426 --> 00:15:56,882
+by more than 40 percent
+from a year earlier.
+
+260
+00:15:56,882 --> 00:16:00,537
+Greg Abel, who has run
+Berkshire since January 2026,
+
+261
+00:16:00,537 --> 00:16:04,121
+had already warned about
+GEICO in his first letter.
+
+262
+00:16:04,122 --> 00:16:08,145
+He wrote that GEICO's price
+rises had restored its margins,
+
+263
+00:16:08,145 --> 00:16:10,600
+but at the cost of losing customers.
+
+264
+00:16:10,600 --> 00:16:16,590
+He also warned that rivals cutting their
+prices could carry that pressure into 2026.
+
+265
+00:16:16,590 --> 00:16:20,705
+Berkshire's next annual report,
+due in late February 2027,
+
+266
+00:16:20,705 --> 00:16:23,827
+will cover Abel's first
+full year in charge.
+
+267
+00:16:23,827 --> 00:16:27,779
+It should show whether the engine
+runs as well in his hands.
+
+268
+00:16:27,779 --> 00:16:29,991
+So which do you think mattered more,
+
+269
+00:16:29,991 --> 00:16:33,372
+the stocks he picked, or the
+money he picked them with?
+
+270
+00:16:33,372 --> 00:16:35,551
+Let us know in the comments.
+
+271
+00:16:35,551 --> 00:16:40,255
+This video is for education
+only, not investment advice.
