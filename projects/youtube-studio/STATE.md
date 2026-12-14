@@ -7,7 +7,7 @@
 - Proven in chat on 9-11 Dec 2026 (outputs not in git; scripts saved in `pipeline/render/`):
   - 10-second interest-rate Short and a 29-second structured-products explainer, drawn with Python + FFmpeg, free Kokoro voice. Cost $0.
   - AI clips: Wan 2.2 5B on a Hugging Face A100 = 3 clips for $0.74 (good prep shots, weak physics). Seedance 2 Fast via Kie.ai = a realistic ganache flood for $0.29 at 480p.
-  - youtube-agent-skill installed in the repo (11 skills); its hook scorer and title linter ran correctly. Pilot folder: `content/2026-12-11-interest-rates-short/`.
+  - youtube-agent-skill installed in the repo (11 skills); its hook scorer and title linter ran correctly. Folder: `content/_archive/2026-12-11-interest-rates-short/` (a test, archived).
 - Keys: Kie.ai and Gemini keys exist only in the chat workspace (`~/.config/...`); they were pasted in chat and should be rotated and moved to Supabase `app_config`.
 
 ## Decided on 11-12 Dec 2026

@@ -62,7 +62,7 @@ The detail lives in these files; this page is the map and the order:
 | 10c | **Watch-and-listen review (optional, on trial)** | `pipeline/qa/gemini_review.py` on the phone copy. On v5 (13 Dec 2026) it caught 0 of Albert's 4 notes in the parts it read, and its 3 'heard' slips were false when checked against the audio; so it is NOT a gate: run it only to test a new model or prompt, and check every item at its time | Gemini free tier: ~20 parts a day |
 | 10d | **QA report** | `pipeline/qa/qa_report.py` merges 10b, the gate-8 listen-back and 10c if run into `audits/<date>_qa_report_<version>.md`: no CRITICAL or HIGH left before Albert watches; the report goes to him with the video | one list, one severity scale |
 | 11 | Package | thumbnail readable at phone size; title, description (first 2 lines carry the search words), chapters recomputed from the voice timings, tags; synthetic-voice line | `metadata.json`, `UPLOAD.md` |
-| 12 | Store | big files on Hugging Face (`media.json` updated); repo merged; `status.md` boxes ticked with dates | |
+| 12 | Store | big files on Hugging Face (`media.json` updated); `python3 scripts/export_video.py index` (content/INDEX.md shows nothing missing from the standard folder); repo merged; `status.md` boxes ticked with dates | |
 | 13 | Albert's watch-through | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
 
 After **any** script change, go back to step 3, then do steps 4 and 7 again. A changed sentence can break a caption,

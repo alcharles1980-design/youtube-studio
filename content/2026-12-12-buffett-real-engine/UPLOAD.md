@@ -52,7 +52,7 @@ title + thumbnail); the description carries the search words.
 
 ## Chapter check (YouTube's rules)
 First chapter at 0:00; 8 chapters; all at least 10 seconds; times ascending. Times read from the render's own timings
-(hook 36.5 s + body sentence starts).
+(hook 45.2 s + body sentence starts; WORK/chapters.json).
 
 ## Pinned comment (optional)
 Which mattered more: the stocks he picked, or the money he picked them with?

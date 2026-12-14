@@ -9,3 +9,31 @@ rebuild that video: `README.md` (file map + how to change things), `status.md` (
 Text and small images live here in git. Big media (narration audio, renders, final videos) does not: it goes to the private
 Hugging Face dataset `Greattests/youtube-studio-media` under `videos/<folder name>/`, listed in the folder's `media.json`.
 Worked example and benchmark: `2026-12-12-buffett-real-engine/`. Topics and launch order: `topics/`, `channel/CONTENT_GUIDE.md` section 6. Stages and tools: `pipeline/PIPELINE.md`.
+
+## A video folder (the standard, 13 Dec 2026)
+One folder per video, `yyyy-mm-dd-slug`, holding everything about that video. Big files are not in git; `media.json` says
+where each one is on Hugging Face. `content/INDEX.md` lists every video, its state and anything missing from this list.
+
+| Path | What | Made at gate |
+|---|---|---|
+| `research/` | research.md, winners.csv, thumbnails.jpg (yt-video-research) | 1 |
+| `brief.md`, `outline.md` | the angle and the story plan | 1, 1b |
+| `script.md`, `drafts/` | the script with Sources lines; old drafts | 2-4 |
+| `voice/` | lines.json, sentences.json, hook timings and punches (the .wav files go to Hugging Face) | 5, 8 |
+| `visuals/` | spec.py, hook_page.py, background_prompts.py, backgrounds/ | 6-7b |
+| `thumbnail/` | make_thumbnail.py, thumbnail.png (A) and thumbnail-b.png (B, the A/B test) | 11 |
+| `metadata.json`, `UPLOAD.md` | title, description, tags, chapters; the publishing instructions | 11 |
+| `audits/` | every review and check (scorecards, listen-backs, seam check, final check, QA report) | 4-10d |
+| `status.md`, `README.md` | the checklist and current state; the file map | all |
+| `media.json` | where the big files are: final/upload-1080p.mp4, final/master-1080p.mp4, previews/, voice/*.wav, render/ | 12 |
+
+Tools read these exact paths, so keep them. For people and other storage there is a second, human layout made from them:
+
+## Copying videos to another storage (Google Drive, Dropbox, a disk)
+`python3 scripts/export_video.py video <folder> OUT [--media light|full|none] [--zip]` builds one self-contained folder;
+`python3 scripts/export_video.py library OUT` builds the whole **Capital Unwrapped - Master Library**: `01 Brand Assets`,
+`02 Videos/<yyyy-mm Month>/<date title>/` (each with `01 Final`, `02 Publish` copy-ready Title, Description, Tags, Chapters
+and Publishing_Instructions, `03 Script`, `04 Voice`, `05 Visuals`, `06 Research`, `07 Quality`, `08 Media Extras`, a README
+and a MANIFEST.csv with every file's SHA-256), and `03 Channel Guides`. `--media light` (default) adds the upload file and
+thumbnail from Hugging Face (~400 MB a video); `full` adds masters, previews and narration. Rebuild the export after any change;
+never edit the copy and expect it back in the repo. Tests and experiments live in `_archive/`.
