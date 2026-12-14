@@ -26,7 +26,7 @@ SETTINGS = ROOT / 'ops/engine.json'
 BOARD = CONTENT / 'BOARD.md'
 COSTS = ROOT / 'sessions/costs.csv'
 DEFAULTS = dict(wip_limit=2, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=3, formula_share_warn=0.5, channel_created=False,
-                start_without_asking=False, last_policy_check='', policy_check_every_days=60, last_demand_scan='', demand_scan_every_days=31)
+                start_without_asking=False, next_topic_asked='', last_policy_check='', policy_check_every_days=60, last_demand_scan='', demand_scan_every_days=31)
 ALBERT = re.compile(r"\*\*Albert|Albert's (final )?yes|by Albert\b", re.I)
 ASKED = re.compile(r'\(asked[^)]*\)', re.I)
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
@@ -109,34 +109,41 @@ def video_state(v):
     opened = [b for b in boxes if b['state'] == 'open']
     # a ticked approval needs a date of its own: the "(asked <date>)" note an agent adds does not count
     problems = [f'approval ticked with no date: "{b["text"][:70]}"' for b in boxes if b['albert'] and b['state'] == 'done' and not DATE.search(ASKED.sub('', b['text']))]
-    head = []
-    for b in opened:                       # his boxes that nothing of ours stands in front of
-        if not b['albert']: break
-        head.append(b)
-    asked = [b['text'] for b in head if ASKED.search(b['text'])]
-    to_ask = [b['text'] for b in head if not ASKED.search(b['text'])]
-    out.update(now=now, open=len(opened), done=sum(b['state'] == 'done' for b in boxes), waived=sum(b['state'] == 'waived' for b in boxes),
-               problems=problems, albert_waiting=asked, albert_to_ask=to_ask, albert_later=sum(b['albert'] for b in opened) - len(head),
+    out.update(now=now, open=len(opened), done=sum(b['state'] == 'done' for b in boxes), waived=sum(b['state'] == 'waived' for b in boxes), problems=problems,
                upload_open=any(b['albert'] and b['state'] == 'open' and re.search(r'upload', b['text'], re.I) for b in boxes))
+    asked = [b['text'] for b in opened if ASKED.search(b['text'])]          # put to Albert (an approval, or numbers only he can read): parked
     if not boxes: return dict(out, who='agent', stage='status.md has no numbered sections', sec=0, next='rebuild it from content/_template/status.md', doc='content/_template/status.md')
     if not opened: return dict(out, who='nobody', stage='complete', sec=99, next='', doc='')
     nxt = opened[0]
-    stage = f"{nxt['sec']}. {nxt['title']}"
-    if nxt['albert']:
-        if ASKED.search(nxt['text']):      # he has been asked: nothing for an agent to do on this video
-            return dict(out, who='Albert', stage=stage, sec=nxt['sec'], next=nxt['text'], doc='channel/ENGINE.md section 4')
-        return dict(out, who='agent', prepare=True, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4 (what to send, and what to ask)',
-                    next='Prepare this for Albert, send it, then add "(asked <date>)" to the box: ' + nxt['text'])
     if 'publish' in nxt['title'].lower():
-        # after the upload, each box falls due some days later (48 hours, 7 days, 28 days ...)
+        # After the upload the steps of this section fall due on different days (at once, 48 hours, 7, 14 and 28 days):
+        # the next step is the one due soonest that has not been put to Albert, wherever it stands in the list.
         up = [b for b in boxes if b['sec'] == nxt['sec'] and b['albert'] and re.search(r'upload', b['text'], re.I)]
         if up and up[0]['state'] == 'done':
             out['after_upload'] = True
             try: base = datetime.date.fromisoformat(v.name[:10])
             except ValueError: base = datetime.date.today()          # a folder name that is not a real date: only used when the upload date has no year
             uploaded = find_date(ASKED.sub('', up[0]['text']), base)
-            days = next((d for pat, d in DUE if re.search(pat, nxt['text'], re.I)), 0)
-            if uploaded and days: out['due'] = (uploaded + datetime.timedelta(days=days)).isoformat()
+            def due_of(b):
+                days = next((d for pat, d in DUE if re.search(pat, b['text'], re.I)), 0)
+                return uploaded + datetime.timedelta(days=days) if uploaded and days else None
+            free = [b for b in opened if b['sec'] == nxt['sec'] and not ASKED.search(b['text'])]
+            if free:
+                nxt = min(free, key=lambda b: (due_of(b) or datetime.date.min, opened.index(b)))
+                d = due_of(nxt)
+                out['due'] = d.isoformat() if d else None
+    head = []
+    for b in opened:                       # his boxes that nothing of ours stands in front of, and that he has not been asked about yet
+        if not b['albert']: break
+        if not ASKED.search(b['text']): head.append(b['text'])
+    if nxt['albert'] and not ASKED.search(nxt['text']) and nxt['text'] not in head: head.insert(0, nxt['text'])
+    out.update(albert_waiting=asked, albert_to_ask=head, albert_later=sum(b['albert'] and not ASKED.search(b['text']) for b in opened) - len(head))
+    stage = f"{nxt['sec']}. {nxt['title']}"
+    if ASKED.search(nxt['text']):          # he has been asked: nothing for an agent to do on this video until he answers
+        return dict(out, who='Albert', due=None, stage=stage, sec=nxt['sec'], next=nxt['text'], doc='channel/ENGINE.md section 4')
+    if nxt['albert']:
+        return dict(out, who='agent', prepare=True, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4 (what to send, and what to ask)',
+                    next='Prepare this for Albert, send it, then add "(asked <date>)" to the box: ' + nxt['text'])
     return dict(out, who='agent', stage=stage, sec=nxt['sec'], next=nxt['text'], doc=doc_for(nxt['title']))
 
 
@@ -239,13 +246,13 @@ def held_by_others():
         return {}, fail
 
 
-def next_action(snap, held=(), today=None, claims_unknown=False):
+def next_action(snap, held=(), today=None, claims_unknown=False, stopped=()):
     s, today = snap['settings'], (today or datetime.date.today()).isoformat()
     if claims_unknown:
         return dict(action='wait', why='--free was asked for but the remote could not be read: another agent may hold a video. '
                                        'Try again, or run without --free if you are the only agent working')
     free = lambda slug: not any(slug == h or slug.startswith(h) or h.startswith(slug) for h in held)
-    mine = [v for v in snap['videos'] if v['who'] == 'agent' and free(v['folder'][11:])]
+    mine = [v for v in snap['videos'] if v['who'] == 'agent' and free(v['folder'][11:]) and v['folder'] not in stopped]   # a video under a STOP brake is not worked on
     ready = sorted([v for v in mine if not v.get('due') or v['due'] <= today], key=lambda v: -v['sec'])   # finish before starting; reviews that are due come first
     if ready:
         v = ready[0]
@@ -261,10 +268,13 @@ def next_action(snap, held=(), today=None, claims_unknown=False):
         room = f"{snap['wip'] + elsewhere} video(s) in production" + (f" ({elsewhere} on another agent's branch)" if elsewhere else '') + f", limit {s['wip_limit']}"
         base = dict(topic=q['id'], title=q['title'], branch=f"video/{slugify(q['title'])}", command=f"python3 scripts/engine.py start {q['id']}")
         if not s['start_without_asking']:
+            if s.get('next_topic_asked'):
+                return dict(action='wait', why=f"Albert was asked on {s['next_topic_asked']} which topic starts next (the launch order says #{q['id']}); "
+                                               'nothing else can be done until he answers or another video moves')
             return dict(base, action='ask', step=f'Ask Albert which topic starts next. The launch order says #{q["id"]}: {q["title"]}',
                         read='channel/PRODUCTION_PROCESS.md step 0b; channel/CONTENT_GUIDE.md section 6',
-                        why=f'{room}: there is room for a new video, and which topic comes next is Albert\'s to say '
-                            '(set start_without_asking to true in ops/engine.json only when he says the engine may follow the launch order)')
+                        why=f'{room}: there is room for a new video, and which topic comes next is Albert\'s to say. After asking, write today\'s date in '
+                            'next_topic_asked (ops/engine.json). Set start_without_asking to true only when he says the engine may follow the launch order')
         return dict(base, action='start', read='.claude/skills/yt-video-research/SKILL.md (the research gate comes first)',
                     why=f'{room}: room to start the next topic in the launch order (Albert has said the engine may follow it)')
     later = sorted(v['due'] for v in mine if v.get('due') and v['due'] > today)
@@ -305,27 +315,28 @@ def render_board(snap):
 
 
 def brakes(snap, today=None):
-    """-> list of (level, message). STOP means the engine must not start new work until it is cleared."""
+    """-> ([(level, message, video folder or None)], (month, dollars logged in it)). STOP: nothing new starts, and a
+    video named in a STOP is not worked on, until it is cleared."""
     s, out, today = snap['settings'], [], today or datetime.date.today()
-    if snap['wip'] > s['wip_limit']: out.append(('STOP', f"{snap['wip']} videos in production, limit {s['wip_limit']}: finish one before starting another"))
+    if snap['wip'] > s['wip_limit']: out.append(('STOP', f"{snap['wip']} videos in production, limit {s['wip_limit']}: finish one before starting another", None))
     month, spent = month_spend(today.strftime('%Y-%m'))          # this calendar month, not the last month that happens to be in the log
-    if spent >= s['month_budget_usd']: out.append(('STOP', f"${spent:.2f} logged for {month}: at the monthly brake (${s['month_budget_usd']}); ask Albert before any paid run"))
+    if spent >= s['month_budget_usd']: out.append(('STOP', f"${spent:.2f} logged for {month}: at the monthly brake (${s['month_budget_usd']}); ask Albert before any paid run", None))
     for v in snap['videos']:
         if v.get('spent', 0) >= s['video_budget_usd'] and v.get('open'):
-            out.append(('STOP', f"{v['folder']}: ${v['spent']:.2f} logged for this video, at the per-video brake (${s['video_budget_usd']}); ask Albert before any paid run on it"))
+            out.append(('STOP', f"{v['folder']}: ${v['spent']:.2f} logged for this video, at the per-video brake (${s['video_budget_usd']}); ask Albert before going on with it", v['folder']))
     if not s['channel_created'] and snap['ready_to_upload']:
-        out.append(('WARN', f"no channel yet: {len(snap['ready_to_upload'])} video(s) are at the package or upload stage and cannot be published (channel/LAUNCH.md is Albert's list)"))
+        out.append(('WARN', f"no channel yet: {len(snap['ready_to_upload'])} video(s) are at the package or upload stage and cannot be published (channel/LAUNCH.md is Albert's list)", None))
     for key, every, what in (('last_policy_check', 'policy_check_every_days', 'YouTube policy re-check (channel/POLICY.md)'),
                              ('last_demand_scan', 'demand_scan_every_days', 'monthly demand scan (channel/CONTENT_GUIDE.md section 7)')):
         try: age = (today - datetime.date.fromisoformat(s[key])).days
-        except (ValueError, TypeError): out.append(('WARN', f'{what}: no date in ops/engine.json')); continue
-        if age > s[every]: out.append(('WARN', f'{what} is {age} days old (due every {s[every]}): do it before the next topic starts'))
+        except (ValueError, TypeError): out.append(('WARN', f'{what}: no date in ops/engine.json', None)); continue
+        if age > s[every]: out.append(('WARN', f'{what} is {age} days old (due every {s[every]}): do it before the next topic starts', None))
     for v in snap['videos']:
-        for p in v.get('problems', []): out.append(('STOP', f"{v['folder']}: {p} (only Albert's own words tick an approval)"))
-        if v.get('due') and v['due'] < today.isoformat(): out.append(('WARN', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}"))
+        for p in v.get('problems', []): out.append(('STOP', f"{v['folder']}: {p} (only Albert's own words tick an approval)", v['folder']))
+        if v.get('due') and v['due'] < today.isoformat(): out.append(('WARN', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}", v['folder']))
     f = snap['formula']
     if f['of'] and f['eli5'] / f['of'] > s['formula_share_warn']:
-        out.append(('WARN', f"{f['eli5']} of the next {f['of']} titles use one formula (\"Explained Like You're 5\"): Albert's call (channel/GROWTH.md, Title mix)"))
+        out.append(('WARN', f"{f['eli5']} of the next {f['of']} titles use one formula (\"Explained Like You're 5\"): Albert's call (channel/GROWTH.md, Title mix)", None))
     return out, (month, spent)
 
 
@@ -343,7 +354,7 @@ def start(n, slug=None, date=None, dry=False):
     except ValueError: sys.exit('engine: --date must be YYYY-MM-DD')
     snap = snapshot()
     if n in snap['started']: sys.exit(f'engine: topic {n} is already started (a video folder has its number or title, or its row no longer says "Idea")')
-    stops = [m for lvl, m in brakes(snap)[0] if lvl == 'STOP']
+    stops = [m for lvl, m, _ in brakes(snap)[0] if lvl == 'STOP']
     if snap['wip'] >= snap['settings']['wip_limit']: stops.append(f"{snap['wip']} videos already in production (limit {snap['settings']['wip_limit']})")
     if stops and not dry: sys.exit('engine: not starting, a brake is on:\n- ' + '\n- '.join(stops))
     title = tp[n]['Title']
@@ -359,7 +370,8 @@ def start(n, slug=None, date=None, dry=False):
         p = folder / f
         if p.exists(): p.write_text(p.read_text().replace('<title>', title).replace('<working title>', title).replace('<Title>', title))
     st = folder / 'status.md'
-    st.write_text(st.read_text().replace('**Now:** <stage>. **Waiting on:** <who / what>.', '**Now:** research gate (gate 1). **Waiting on:** Claude.'))
+    st.write_text(st.read_text().replace('**Now:** <stage>. **Waiting on:** <who / what>.', '**Now:** research gate (gate 1). **Waiting on:** Claude.')
+                  .replace('<slug>', folder.name[11:]).replace('content/<folder>', f'content/{folder.name}').replace('<folder>', folder.name))
     sc = folder / 'script.md'
     if sc.exists(): sc.write_text(sc.read_text().replace('<Title>', title))
     meta = json.load(open(folder / 'metadata.json'))
@@ -370,6 +382,9 @@ def start(n, slug=None, date=None, dry=False):
     for r in rows[1:]:
         if r and r[0] == str(n): r[si] = f'In production: content/{folder.name}'
     buf = io.StringIO(); csv.writer(buf, lineterminator='\n').writerows(rows); TOPICS.write_text(buf.getvalue())
+    if SETTINGS.exists():                                       # the question "which topic next" has been answered by this start
+        cfg = json.load(open(SETTINGS))
+        if cfg.get('next_topic_asked'): cfg['next_topic_asked'] = ''; SETTINGS.write_text(json.dumps(cfg, indent=2) + '\n')
     BOARD.write_text(render_board(snapshot()))                  # the repo check fails on a stale board, so the claim commit must carry it
     print(f'done, and content/BOARD.md rewritten. Commit and push the branch video/{folder.name[11:]} now (the push is the claim: '
           'channel/ENGINE.md section 3). Then the research gate: .claude/skills/yt-video-research/SKILL.md.')
@@ -379,7 +394,10 @@ def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
     cmd = a[0]
     if cmd == 'start':
-        opt = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None
+        def opt(k):
+            if k not in a: return None
+            if a.index(k) + 1 >= len(a) or a[a.index(k) + 1].startswith('--'): sys.exit(f'engine: {k} needs a value')
+            return a[a.index(k) + 1]
         if len(a) < 2 or not a[1].isdigit(): sys.exit('engine: start takes a topic number, the # column in content/topics/ (python3 scripts/engine.py start 11)')
         start(int(a[1]), opt('--slug'), opt('--date'), '--dry-run' in a); return 0
     snap = snapshot()
@@ -394,10 +412,11 @@ def main(a):
         return 0
     if cmd == 'next':
         held, note = held_by_others() if '--free' in a else ({}, '')
-        act = next_action(snap, held, claims_unknown=bool(note)); stops, _ = brakes(snap)
-        if any(l == 'STOP' for l, _ in stops) and act['action'] in ('start', 'ask') and 'topic' in act:
+        stops, _ = brakes(snap)
+        act = next_action(snap, held, claims_unknown=bool(note), stopped={f for lvl, _, f in stops if lvl == 'STOP' and f})
+        if any(lvl == 'STOP' for lvl, _, _ in stops) and act['action'] in ('start', 'ask') and 'topic' in act:
             act = dict(action='wait', why='a STOP brake is on (see below): nothing new starts until it is cleared')
-        if '--json' in a: print(json.dumps(dict(next=act, waiting_on_albert=snap['albert'], to_ask=snap['to_ask'], brakes=stops, held=held, note=note), indent=2)); return 0
+        if '--json' in a: print(json.dumps(dict(next=act, waiting_on_albert=snap['albert'], to_ask=snap['to_ask'], brakes=[(l, m) for l, m, _ in stops], held=held, note=note), indent=2)); return 0
         print('NEXT:', act['action'].upper())
         for k in ('folder', 'topic', 'title', 'branch', 'stage', 'step', 'command', 'read', 'why'):
             if k in act: print(f'  {k}: {act[k]}')
@@ -407,12 +426,12 @@ def main(a):
         for f, t in snap['albert']: print(f'  - {f}: {ASKED.sub("", t).replace("**", "").strip()}')
         if snap['ask_topic']: print(f"  - which topic starts next (the launch order says #{snap['ask_topic']['id']}: {snap['ask_topic']['title']})")
         if snap['albert_later']: print(f"  (later, in order: {snap['albert_later']} more approval(s) of his)")
-        for lvl, m in stops: print(f'{lvl}: {m}')
+        for lvl, m, _ in stops: print(f'{lvl}: {m}')
         return 0
     if cmd == 'check':
         stops, (month, spent) = brakes(snap)
-        for lvl, m in stops: print(f'{lvl}  {m}')
-        n = sum(l == 'STOP' for l, _ in stops)
+        for lvl, m, _ in stops: print(f'{lvl}  {m}')
+        n = sum(lvl == 'STOP' for lvl, _, _ in stops)
         print(f"{n} STOP, {len(stops) - n} WARN  (videos in production {snap['wip']}/{snap['settings']['wip_limit']}; {month} ${spent:.2f} logged)")
         return 1 if n else 0
     print(__doc__); return 1

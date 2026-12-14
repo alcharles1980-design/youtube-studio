@@ -37,8 +37,10 @@ def write(path, cols, rows):
 
 
 def num(v, name):
-    try: return float(str(v).replace(',', '').replace('%', '').replace('$', ''))
+    try: x = float(str(v).replace(',', '').replace('%', '').replace('$', ''))
     except ValueError: sys.exit(f'scoreboard: {name}={v!r} is not a number')
+    if x != x or x in (float('inf'), float('-inf')): sys.exit(f'scoreboard: {name}={v!r} is not a number')
+    return x
 
 
 def tidy(x):

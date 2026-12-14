@@ -18,7 +18,8 @@ Everything else Claude does and records in the repo, the same day.
 **Running this process continuously with agents** (the board, the next step, the brakes, how to ask Albert):
 `channel/ENGINE.md` and `python3 scripts/engine.py board`. **The target in numbers and what to do after publishing:**
 `channel/GROWTH.md`. **The one-time channel setup:** `channel/LAUNCH.md`. Added 13 Dec 2026 (system review): three
-steps were added (17b, 19b, 22b) and step 1 names the command that makes the folder; no other step was changed.
+steps were added (17b, 19b, 22b), step 1 names the command that makes the folder, and step 20 says in words what it
+already meant (Albert posts and pins; Claude drafts); no other step was changed.
 
 ## Phase 0. Ideas (ongoing, monthly)
 | # | Step | Who | Do | Output | Done when |
@@ -74,7 +75,7 @@ steps were added (17b, 19b, 22b) and step 1 names the command that makes the fol
 ## Phase 7. Learn (after publishing)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
-| 20 | First 48 hours | Claude | `/yt-comment` for replies (Albert posts them); pin the comment | replies drafted | done |
+| 20 | First 48 hours | Claude drafts, **Albert posts** | `/yt-comment` for replies (Albert posts them); Albert posts and pins the comment from UPLOAD.md (posting is his: ENGINE.md section 5) | replies drafted | done |
 | 21 | A/B result | Claude | when YouTube ends the test (up to 2 weeks): log the winner and watch-time shares | `packaging.md`; tally in CONTENT_GUIDE.md section 4 | logged; after about 5 videos Albert picks the thumbnail style |
 | 22 | 7- and 28-day review | Claude | `/yt-retention` on the retention export; what held and what lost viewers | `audits/<date>_retention.md` | lessons written |
 | 22b | Scoreboard | Claude, from Albert's numbers or a Studio screenshot | `python3 scripts/scoreboard.py add <folder> 48h ...` (then 7d, 28d), then `report`; act on its flags by the rules in `channel/GROWTH.md` section 5 | `business/scoreboard.csv`; the month's row in `business/TRACKER.md` | logged at each checkpoint |

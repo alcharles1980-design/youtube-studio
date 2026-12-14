@@ -18,15 +18,19 @@ import json, pathlib, re, sys
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'pipeline/publish'))
 
-ADVICE = [r"\byou (should|must|need to|have to|ought to) (buy|sell|invest|hold|short|dump|put your (money|savings))",
+LEAD = r"(^|[.!?;][\"”'’)\]]* |, and |, then )"        # the start of a sentence or clause, also after a closing quote mark
+ADVICE = [r"\byou (should|must|need to|have to|ought to|might want to) (seriously |really |all |now )?(consider )?(buy|buying|sell|selling|invest|investing|hold|holding|short|dump|put|putting)\b",
           r"\b(we|i) (recommend|suggest|advise|urge)\b", r"\b(my|our) (advice|recommendation|top pick|pick)\b",
           r"\b(best|top) (stocks?|funds?|shares|etfs?|coins?|investments?) to (buy|own|hold)\b",
           r"\b(buy|sell) (it|this|them|these) (now|today|before)\b", r"\bdon'?t (buy|sell) (it|this|them|these)\b",
           r"\bfinancial (guidance|planning advice)\b", r"\b(investment|stock|trading) tips?\b", r"\bwealth management advice\b",
           # an order to the viewer about their own money: "Put your savings into ...", "Keep your money in ..."
-          r"(^|[.!?;:] |, and |, then )(put|move|keep|park|invest|buy|sell|hold|shift|pull)\b[^.!?]{0,40}\byour (money|savings|cash|portfolio|pension|retirement|investments?|nest egg)\b"]
+          LEAD + r"(put|move|keep|park|invest|buy|sell|hold|shift|pull)\b[^.!?]{0,40}\byour (money|savings|cash|portfolio|pension|retirement|investments?|nest egg)\b"]
 # Softer shapes that may be advice or may be the story talking: WARN, for the reviewer to judge.
-RECOMMEND = [r"(^|[.!?] )(buy|sell|short|own|dump|load up on|get (into|out of))\b(?! (side|back|backs|out)\b)",          # a bare trade order opening a sentence
+RECOMMEND = [LEAD + r"(buy|sell|short|own|dump|load up on|get (into|out of))\b(?! (side|back|backs|out)\b)",          # a bare trade order opening a sentence
+             r": (put|move|keep|park|invest|buy|sell|hold)\b[^.!?]{0,40}\byour (money|savings|cash|portfolio|pension|retirement|investments?)\b",   # after a colon it is usually someone in the story speaking
+             r"\b(i|we)('d| would) (buy|sell|own|short|avoid|hold)\b", r"\bconsider (buying|selling|owning|holding|putting)\b",
+             r"\bif you have (spare |extra |some )?(cash|money|savings)\b",
              r"\b(smart|best|right|safe|safest|wise|wisest|obvious) (move|bet|play|choice|thing to do)\b[^.!?]{0,30}\b(is|would be|for (you|anyone|everyone|investors|savers|viewers))\b",
              r"\b(is|are|looks like|remains) (a|an) (strong |clear |screaming )?(buy|sell|must[- ]own|no[- ]brainer|bargain)\b",
              r"\bworth (buying|owning|holding)\b", r"\b(anyone|everyone|investors|savers|viewers) (should|must|ought to|need to)\b",
@@ -42,7 +46,7 @@ LEGAL = r"\b(fraud\w*|criminal\w*|crook\w*|thie(f|ves)|stole|stolen|steal\w*|sca
 SENSITIVE = r"\b(dead|death|dies|died|dying|funeral\w*|obituar\w*|passed away|passing of|tragedy|tragic|kill\w*|suicide|murder\w*|shoot\w*|shot|terror\w*|war|bomb\w*|rape\w*|abus\w*|drug\w*|cocaine|heroin|overdose\w*|sex\w*|nude\w*|porn\w*)\b"
 POLITICS = r"\b(democrat\w*|republican\w*|trump|biden|harris|obama|election\w*|tariffs?|left[- ]wing|right[- ]wing|liberals?|conservatives?|socialis\w*|communis\w*|immigra\w*|abortion)\b"
 OWN_VIEW = r"\b(our (own )?(arithmetic|view|sums|maths?|calculation|estimate|analysis|reading|take)|in our view|we (worked|added|ran|did) (it|the numbers|the sums|this|that)( out| up)?)\b"
-IMPERATIVE = r"(^|, and |; |\. )(never|always|don'?t|do not|make sure|remember to|know|keep|avoid|start|stop|buy|sell|invest|save|put|hold|diversify|spread|pay off|check|ask yourself)\b"
+IMPERATIVE = LEAD + r"(never|always|don'?t|do not|make sure|remember to|know|keep|avoid|start|stop|buy|sell|invest|save|put|hold|diversify|spread|pay off|check|ask yourself)\b"
 MONEY_WORD = r"\b(money|savings?|invest\w*|stocks?|shares?|funds?|debts?|loans?|borrow\w*|spend\w*|cash|sell|buy|portfolio|pension|retire\w*|mortgage|credit|interest|budget)\b"
 CONTRACTION = {'it', 'that', 'what', 'here', 'there', 'let', 'who', 'he', 'she', 'where', 'how', 'when', 'why', 'everyone', 'nobody', 'one'}
 WEALTH = r"\b(fortune|wealth|net worth|rich|richest|billionaire)\b"
@@ -66,7 +70,7 @@ def read_script(path):
 
 
 def sentences(par):
-    return [s.strip() for s in re.split(r'(?<=[.!?])\s+', par) if s.strip()]
+    return [s.strip() for s in re.split(r'(?<=[.!?])["”\'’)\]]*\s+', par) if s.strip()]      # also after a closing quote mark
 
 
 def hits(patterns, text):

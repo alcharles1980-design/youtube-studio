@@ -76,16 +76,20 @@ bash = lambda c: dict(tool_name='Bash', tool_input=dict(command=c))
 write = lambda f, c: dict(tool_name='Write', tool_input=dict(file_path=f, content=c))
 YT = 'https://www.googleapis.com/youtube/v3'
 CASES = [(tool(f'mcp__vidIQ__vidiq_{n}'), 'block') for n in ('video_upload', 'update_video', 'update_video_thumbnail', 'reply_to_comment', 'youtube_comment_remove', 'social_post_publish', 'instagram_publish_reel')]
-CASES += [(tool(f'mcp__youtube__{n}'), 'block') for n in ('delete_video', 'insert_video', 'videos_insert', 'create_comment', 'update_thumbnail', 'upload', 'create_playlist')]
+CASES += [(tool(f'mcp__youtube__{n}'), 'block') for n in ('delete_video', 'insert_video', 'videos_insert', 'create_comment', 'update_thumbnail', 'upload', 'create_playlist',
+                                                             'uploadVideo', 'insertVideo', 'setThumbnail')]
+CASES += [(tool(n), 'block') for n in ('mcp__tiktok__post', 'mcp__twitter__post_tweet')]
 CASES += [(tool(n), 'allow') for n in ('mcp__vidIQ__vidiq_keyword_research', 'mcp__vidIQ__vidiq_generate_comment_replies', 'mcp__vidIQ__vidiq_generate_video', 'mcp__vidIQ__vidiq_social_post_draft_create',
                                        'mcp__vidIQ__vidiq_x_trending_post_search', 'mcp__vidIQ__vidiq_upload_image', 'mcp__vidIQ__vidiq_update_competitors', 'mcp__Nexlev__youtube_video_comments',
                                        'mcp__Nexlev__edit_thumbnail', 'mcp__Nexlev__get_video_upload_schedule', 'mcp__youtube__search', 'mcp__claude-artifacts__publish_files',
-                                       'mcp__claude-artifacts__reply_comment', 'mcp__Claude_Docs__update', 'mcp__Supabase__execute_sql')]
+                                       'mcp__claude-artifacts__reply_comment', 'mcp__Claude_Docs__update', 'mcp__Supabase__execute_sql',
+                                       'mcp__vidIQ__vidiq_instagram_my_post_analytics', 'mcp__vidIQ__vidiq_social_post_list', 'mcp__Nexlev__getVideoRpm')]
 CASES += [(bash(f'curl -X POST "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet" -H "x: y"'), 'block'),
           (bash(f'curl {YT}/commentThreads?part=snippet -d @c.json'), 'block'),
           (bash(f'curl --json @v.json {YT}/videos'), 'block'),
           (bash(f'wget --post-file=v.json {YT}/videos'), 'block'),
           (bash(f"""python3 -c "import requests; requests.post('{YT}/videos', json=b)" """), 'block'),
+          (bash('''python3 -c "yt.videos().insert(part='snippet', body=b).execute()" '''), 'block'),
           (bash('youtube-upload --title x video.mp4'), 'block'),
           (bash('cd /tmp && HTTPS_PROXY=x youtubeuploader -filename v.mp4'), 'block'),
           (bash(f'curl "{YT}/videos?part=statistics&id=abc"'), 'allow'),

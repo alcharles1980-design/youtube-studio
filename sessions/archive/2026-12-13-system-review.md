@@ -17,9 +17,10 @@ Status: done
 - Report: research/2026-12-13_system-review.md (findings, what was built, sources, what is with Albert).
 - New: channel/ENGINE.md, GROWTH.md, LAUNCH.md; POLICY.md re-check; scripts/engine.py, scoreboard.py; pipeline/publish/publish_prep.py; pipeline/qa/safety_check.py, compliance_review_prompt.md, fact_review_prompt.md; ops/engine.json; content/BOARD.md; .claude/hooks/publish_guard.py; .agent-team.yaml.
 - Pilot: gate 11b run for the first time; three package and document fixes; captions.srt; no re-render.
+- Two fresh-agent reviews in scratch copies (a cold start, then a review of the fixes): 15 real faults found and fixed (report section 8). GitHub CI passes and now runs tests/check_repo.py.
 
 ## Next step
-- `python3 scripts/engine.py next` (it says: START topic 11 on branch video/jensen-huang-turned-nvidia), unless Albert makes topic 33 the second video.
+- `python3 scripts/engine.py next`. It says WAIT: Albert was asked on 13 Dec 2026 which topic starts next (the launch order says 11, NVIDIA; he may choose 33). On his word: `python3 scripts/engine.py start <#>` on the branch `video/<slug>`.
 
 ## Blockers / needs Albert
 - The wording of the pilot's thumbnail A (compliance review, finding 1).

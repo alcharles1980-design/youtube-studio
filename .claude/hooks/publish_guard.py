@@ -14,9 +14,10 @@ needed. Tested by tests/check_repo.py."""
 import datetime, json, os, pathlib, re, subprocess, sys
 
 WHY = "Publishing is Albert's alone (channel/ENGINE.md section 5): prepare the files and UPLOAD.md, then ask him."
-WRITE = {'upload', 'insert', 'update', 'delete', 'remove', 'create', 'publish', 'reply', 'set', 'pin', 'schedule'}
+WRITE = {'upload', 'insert', 'update', 'delete', 'remove', 'create', 'publish', 'post', 'reply', 'set', 'pin', 'schedule', 'tweet', 'send'}
 OBJECT = {'video', 'videos', 'comment', 'comments', 'thumbnail', 'thumbnails', 'playlist', 'playlists', 'playlistitem', 'playlistitems',
-          'reel', 'reels', 'short', 'shorts', 'post', 'posts', 'channel', 'caption', 'captions', 'community', 'broadcast', 'livestream'}
+          'reel', 'reels', 'short', 'shorts', 'post', 'posts', 'channel', 'caption', 'captions', 'community', 'broadcast', 'livestream',
+          'tweet', 'tweets', 'story', 'stories', 'thread'}
 READ = {'get', 'list', 'search', 'read', 'fetch', 'find', 'check', 'describe', 'watch', 'generate', 'score', 'draft', 'drafts', 'analytics',
         'insights', 'stats', 'history', 'preview', 'status', 'lookup', 'export', 'download', 'transcript'}
 PHRASE = re.compile(r'post_(comment|video|reply|short|reel)|reply_to_comment', re.I)
@@ -58,14 +59,15 @@ def judge_connector(name):
     parts = name.split('__')
     server, tool = (parts[1], '__'.join(parts[2:])) if len(parts) >= 3 else ('', name)
     if INTERNAL.search(server): return
-    words = set(re.split(r'[_\-]+', tool.lower()))
-    if PHRASE.search(tool): block(f'{name} would post on a public account.')
+    words = set(re.split(r'[_\-]+', re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', tool).lower()))     # uploadVideo -> upload, video
+    if PHRASE.search(re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', tool)): block(f'{name} would post on a public account.')
     if words & READ: return
     if words & WRITE and words & OBJECT: block(f'{name} would publish, change or remove something on a public account.')
     if words & WRITE and PUBLIC_SERVER.search(server): block(f'{name} is a write tool on a publishing account.')
 
 
 def judge_shell(cmd):
+    if UPLOAD_CODE.search(cmd): block('code typed into the shell that would upload to or change things on YouTube.')
     if YT_API.search(cmd):
         if HARD_WRITE.search(cmd): block('a write call to the YouTube API.')
         for part in re.split(r'&&|\|\||[;|\n]', cmd):                                    # -d only counts beside the YouTube address

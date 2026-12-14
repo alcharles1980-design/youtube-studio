@@ -6,6 +6,7 @@
   "formula_share_warn": 0.5,
   "channel_created": false,
   "start_without_asking": false,
+  "next_topic_asked": "2026-12-13",
   "last_policy_check": "2026-12-13",
   "policy_check_every_days": 60,
   "last_demand_scan": "2026-12-13",

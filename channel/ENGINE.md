@@ -24,7 +24,8 @@ The engine keeps no state of its own. It reads each video's `status.md` (the box
 **Box marks in `status.md`:** `[x]` done, with the date and what was found; `[ ]` open; `[~]` waived: it does not apply,
 or it is an exception Albert accepted, with the reason written on the line. A box with **Albert ...** in bold is his.
 When he has been asked, the agent adds `(asked <date>)` to the end of that open box: that is how the engine tells
-"prepare this and ask him" from "waiting for his answer".
+"prepare this and ask him" from "waiting for his answer". The same note parks any other open box that is waiting for
+something only he can give (the numbers after an upload): the engine lists it under "Waiting on Albert now" and moves on.
 
 ## 2. One pass of the engine (repeat until a brake or an approval stops every video)
 1. **Open the session.** `git pull`. Work happens on a branch, never on main: for a video, the branch `video/<slug>`
@@ -32,15 +33,19 @@ When he has been asked, the agent adds `(asked <date>)` to the end of that open 
    `bash scripts/worktree.sh new <branch>` when another chat is using this checkout. Where Claude Code's hooks do not
    run (a phone chat, another AI), also run `bash scripts/session.sh start`. The session file is
    `sessions/active/<branch>.md`, with any `/` in the branch name written as `-`.
-2. `python3 scripts/engine.py check`. A STOP line means: fix it or ask Albert. Do not start anything new.
+2. `python3 scripts/engine.py check`. A STOP line means: fix it or ask Albert. Do not start anything new, and do not
+   work on a video that a STOP line names (`next` leaves it out).
 3. `python3 scripts/engine.py next`, then do what it says:
    - **WORK:** read the page it names, do that one box, save the evidence in the video's `audits/`, tick the box with
      the date and the finding, commit. Then run `next` again.
    - **REVIEW:** a published video's step has fallen due (after-upload checks at once, numbers at 48 hours, 7 days and
-     28 days: `channel/GROWTH.md` section 5). Due reviews come before any other work.
+     28 days, the A/B result by day 14: `channel/GROWTH.md` section 5). The engine offers the step that is due soonest,
+     and due reviews come before any other work. A review needs Albert's numbers: ask for them, add `(asked <date>)`
+     to the box, and go on with the other video until he sends them.
    - **ASK:** the next thing is Albert's. Either a box of his has not been put to him yet: build the approval packet
      (section 4), send it, add `(asked <date>)` to the box and "Waiting on Albert since <date>" to the **Now** line.
-     Or there is room for a new video: ask him which topic starts next (the launch order's next is the proposal).
+     Or there is room for a new video: ask him which topic starts next (the launch order's next is the proposal) and
+     write today's date in `next_topic_asked` (`ops/engine.json`), so the question is not asked twice; `start` clears it.
      Then move to another video. Never tick his box; never work past it on that video.
    - **START** (only when `start_without_asking` is true in `ops/engine.json`): claim the branch it names (section 3),
      run the `start` command it prints, commit and push, then the research gate (`yt-video-research` skill).
@@ -78,7 +83,8 @@ agent writes or reviews for the other video; never two renders at once (two CPU 
 2. Make the first commit of the pass: the video's **Now** line set to "In work on video/<slug> since <date, time>".
 3. `git push origin video/<slug>`. **If the push is refused, another agent got there first: take a different video.**
 A video is held while its `video/<slug>` branch on the remote has a commit that main does not have; merging at the end
-of the pass releases it. `python3 scripts/engine.py next --free` leaves out every held video, counts a topic started on
+of the pass releases it (always with a merge commit, as this repo does: a squash would leave the branch looking
+unmerged and the video held). `python3 scripts/engine.py next --free` leaves out every held video, counts a topic started on
 such a branch toward the limit, and says WAIT if it cannot read the remote. A held branch whose last commit is a day
 old or more is a stopped session, not a busy one: check that branch out and continue it (its session file says where
 it stopped); never start the same video again from main. Shared pages and tools (`channel/`, `pipeline/`, `scripts/`,
@@ -117,7 +123,7 @@ the repo the same day (QUALITY_STANDARD section 1, item 11).
 ## 6. Settings: `ops/engine.json`
 `wip_limit` 2 · `video_budget_usd` 5 · `month_budget_usd` 40 · `max_fix_rounds` 3 · `formula_share_warn` 0.5 (warns when
 more than half of the next ten titles use one formula) · `channel_created` false (set to true on the day Albert says
-the channel exists; until then the board says nothing can be uploaded) · `start_without_asking` false (section 2) ·
+the channel exists; until then the board says nothing can be uploaded) · `start_without_asking` false and `next_topic_asked` (section 2) ·
 `last_policy_check` and `last_demand_scan` with their intervals. These are starting values (13 Dec 2026): Albert
 changes them by saying so; record it in `memory/DECISIONS.md`.
 

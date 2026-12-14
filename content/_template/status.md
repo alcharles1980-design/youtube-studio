@@ -4,7 +4,7 @@
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
-`python3 scripts/engine.py board`, reads these marks). A box with **Albert** in bold is his: prepare it, ask, add "(asked <date>)" to the box, never tick it.
+`python3 scripts/engine.py board`, reads these marks). A box with **Albert** in bold is his: prepare it, ask, add "(asked <date>)" to the box, never tick it. The same note parks any box that is waiting for something only he can give (his numbers after an upload).
 
 ## 0. Start
 - [ ] Branch `video/<slug>` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
@@ -88,8 +88,8 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 ## 12. Publish and learn (process phases 6-7)
 - [ ] **Albert uploaded it** (YouTube Studio: file, title A, description, tags, thumbnail A, Education, not made for kids, altered/synthetic label as UPLOAD.md says, playlist, end screen) - video id:
 - [ ] After-upload checks (UPLOAD.md extras): audience still "not made for kids"; captions track live; playlist; end screen (Subscribe + one video); video id in metadata.json
-- [ ] A/B test started the day it goes public ("Title and thumbnail", the two pairs)
-- [ ] First 48 hours: pinned comment posted; replies drafted (/yt-comment); numbers logged (`python3 scripts/scoreboard.py add <folder> 48h ...`, GROWTH.md section 5)
+- [ ] **Albert started** the A/B test the day it went public ("Title and thumbnail", the two pairs in UPLOAD.md)
+- [ ] First 48 hours: replies drafted (/yt-comment) and sent to Albert, who posts them and pins the comment; his numbers logged (`python3 scripts/scoreboard.py add <folder> 48h ...`, GROWTH.md section 5)
 - [ ] A/B result logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
 - [ ] 7-day review: numbers logged (`scoreboard.py add <folder> 7d ...`); /yt-retention on the export, saved in audits/
 - [ ] 28-day review: numbers logged (`scoreboard.py add <folder> 28d ...`); `scoreboard.py report` flags acted on (GROWTH.md rules 1-5)

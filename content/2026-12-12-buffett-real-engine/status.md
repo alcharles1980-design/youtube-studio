@@ -83,8 +83,8 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 ## 12. Publish and learn
 - [ ] Uploaded by Albert - video id:
 - [ ] After-upload checks (UPLOAD.md extras): audience still "not made for kids"; captions track live; playlist; end screen (Subscribe + one video)
-- [ ] A/B test started
-- [ ] Pinned comment posted; replies drafted; 48-hour numbers logged (`python3 scripts/scoreboard.py add 2026-12-12-buffett-real-engine 48h ...`)
+- [ ] **Albert started** the A/B test ("Title and thumbnail", the two pairs in UPLOAD.md)
+- [ ] First 48 hours: replies drafted and sent to Albert, who posts them and pins the comment; his numbers logged (`python3 scripts/scoreboard.py add 2026-12-12-buffett-real-engine 48h ...`)
 - [ ] A/B result logged in packaging.md
 - [ ] 7-day review: numbers logged; /yt-retention on the export
 - [ ] 28-day review: numbers logged; `scoreboard.py report` flags acted on (channel/GROWTH.md section 5)
