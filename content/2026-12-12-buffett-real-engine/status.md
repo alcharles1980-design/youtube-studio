@@ -1,6 +1,6 @@
 # Status and checklist: How Warren Buffett Turned Insurance Into $176 Billion
 
-**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** (1) Albert: make a v7 to fix the three unsourced word claims the fresh fact review found (audits/2026-12-13_fact_review_draft7.md; 3 lines re-voiced, ~$0.12, partial re-render), or publish v6 as is; (2) the YouTube channel being created; (3) Albert's final yes on the package at upload (UPLOAD.md; chapters are v6's).
+**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** (1) the YouTube channel being created; (2) Albert's final yes on the package at upload (UPLOAD.md; chapters are v6's).
 The boxes follow the template's checklist (rebuilt 13 Dec 2026 from the old 12 Dec list so it shows the final state). The
 pilot was made before gates 1, 1b, 7b, 9, 10b, 10d and 12 existed; where a gate came later, the box says what was done.
 Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
@@ -25,12 +25,12 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] Fairness: the paper's own counterpoint (public stock picks did best) and the authors' AQR disclosure (R5)
 - [x] Channel's own view ("our arithmetic", "in our view"); no advice; ends with the education-only line
 - [x] ai_tells.py run on every draft; KNOWN-WRONG 0 (BENCHMARK); audits/ai-sound-audit.md
-- [ ] Sources line for every number, date, name and quote: every number matches, but the draft-7 fact review lists one unsourced claim (other insurers' bonds) and thin lines (sister company in the 1967 deal; Davidson, janitor, 4 hours; 1964/Stanton; Ringwalt's letter year). Fixed only with a v7
+- [ ] Sources line for every number, date, name and quote: every number matches, but the draft-7 fact review lists one unsourced claim (other insurers' bonds) and thin lines (sister company in the 1967 deal; Davidson, janitor, 4 hours; 1964/Stanton; Ringwalt's letter year). Accepted for the pilot (Albert, 13 Dec 2026: no v7)
 - [x] Checked against SCRIPT_FLAWS A/B/C; flow review audits/2026-12-12_flow_review.md (12 REAL fixed)
 
 ## 4. Script cold review (gate 4)
 - [x] Three rounds (audits/2026-12-13_scorecard-round1-3.md). Round 3 on draft 5: overall 80, fact integrity FAIL; its fact findings fixed in drafts 6 and 7. After three rounds Albert decided (13 Dec 02:42 ET): keep the approved opening; 80 < 85 accepted for the pilot only
-- [ ] Fresh fact-integrity review of draft 7 (13 Dec 2026, audits/2026-12-13_fact_review_draft7.md): **FAIL** on three claims made in words (line 67 "nobody had measured"; line 96 "had already warned"; lines 33/64 "almost no other insurer"). Numbers all match Sources. Fixing them needs a v7 (3 lines re-voiced, partial re-render): Albert's decision, open
+- [x] Fresh fact-integrity review of draft 7 (13 Dec 2026, audits/2026-12-13_fact_review_draft7.md): **FAIL** on three claims made in words (line 67 "nobody had measured"; line 96 "had already warned"; lines 33/64 "almost no other insurer"). Numbers all match Sources. Albert decided 13 Dec 2026 20:40 ET: no v7, v6 stays as is (accepted exception for the pilot only)
 - [x] fact_diff.py after every rewrite (audits/2026-12-13_fact_diff_draft4-7.txt): only intended changes
 
 ## 5. Lines (gate 5)

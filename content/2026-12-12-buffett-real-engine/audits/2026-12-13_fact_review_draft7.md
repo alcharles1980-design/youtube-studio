@@ -2,7 +2,7 @@
 
 **Fact integrity: FAIL.** Every number, date and quote matches the Sources section (50 items checked; KNOWN-WRONG empty).
 It fails on three claims made in words that no Sources line supports. Each is a one-line fix; no new research needed.
-These lines are in the published v6 audio, so fixing them means a v7 (re-voice 3 lines, partial re-render): Albert decides.
+These lines are in the published v6 audio, so fixing them means a v7. Albert decided 13 Dec 2026 20:40 ET: no v7; v6 stays as is (pilot only).
 
 ## REAL findings
 1. **Line 67 (new in draft 7):** "For years, nobody had measured how much of his record came from that money, and how much from
