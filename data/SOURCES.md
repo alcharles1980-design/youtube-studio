@@ -55,6 +55,10 @@ What each video must do with these: `channel/VALUE.md`.
 "We can use results from our research lab, but we can also run our own research for the video and use that."
 The yes is Albert's. The five conditions below are how we keep it honest and safe; like the other additions of
 13-14 Dec they are on trial until he confirms them (`channel/QUALITY_STANDARD.md` section 5).
+**Later on 14 Dec 2026**, asked to "confirm or change the handling rules for our own research", Albert answered:
+"Confirmed we can use what I said plus our research lab for specific data and content". We take that as his confirmation: the five conditions stand. Our reading of
+"specific data": figures and results worked out in the lab. A market-data service's raw price series is still not
+shown, because that is the service's licence and not a rule of ours that he can lift (condition 1).
 1. **Results, never the raw data.** A count, an average, a percentage, our own chart of results. Not a market-data
    service's price series as a chart or a table (the decision on prices above).
 2. **In the ledger.** Each figure is a `kind: own` row with `study` (which research), `method` (in plain words: what was

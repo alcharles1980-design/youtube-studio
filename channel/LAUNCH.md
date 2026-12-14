@@ -17,6 +17,7 @@ without his word. YouTube facts and their sources: `channel/POLICY.md`, re-check
 - [ ] Picture `channel/brand/kit/icon-800.png`, banner `channel/brand/kit/banner-2560x1440.png`, video watermark `channel/brand/kit/watermark-150.png` (the watermark is a subscribe button on every video).
 - [ ] Description (draft for Albert to edit): *"Capital Unwrapped explains how money really works, through the stories of famous companies, the people behind them and the times it all went wrong. Every number is sourced and dated. Researched, written and directed by Capital Unwrapped; illustrated and narrated with AI tools. Educational only. Not investment advice."*
 - [ ] Country and a contact email set.
+  - Asked on 14 Dec 2026 for a real contact address for our SEC data requests (`data/sources.yaml`, `sec_user_agent`), Albert answered: "Will be posted on the account." Our reading: it is the channel account's contact email. When this box is ticked, put that address in `sec_user_agent`; until then the placeholder stays.
 
 ## 3. Feature access (without these the pilot cannot go up as planned)
 - [ ] **Phone verification** (Studio > Settings > Channel > Feature eligibility > Intermediate): needed for videos over 15 minutes (the pilot is 16:44) and for custom thumbnails.

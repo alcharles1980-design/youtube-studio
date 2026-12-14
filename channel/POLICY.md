@@ -209,3 +209,4 @@ research, "We can use results from our research lab, but we can also run our own
 screen are only figures a company's own filing states, and no licensed price source is bought for now. Our own
 research is shown as results only, never the raw licensed data; said in the past tense with the period and the number
 of cases; never as a rule for the future or as something the viewer should do (`data/SOURCES.md`, "Our own research").
+**Later on 14 Dec 2026**, asked to confirm or change these handling rules, Albert answered: "Confirmed we can use what I said plus our research lab for specific data and content". They stand.

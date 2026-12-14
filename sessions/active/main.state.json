@@ -12,9 +12,7 @@
     "no YouTube channel exists yet (channel/LAUNCH.md)"
   ],
   "needs_albert": [
-    "which topic is video 2: 11 NVIDIA or 33 Berkshire after Buffett (asked 13 Dec 2026)",
-    "the open decisions left in research/2026-12-14_gap-audit.md, \"Still open\": logos, an economy-news fast lane, the audience definition, a real contact address for the SEC header (data/sources.yaml)",
-    "confirm the five conditions for using our own research in a video (data/SOURCES.md, \"Our own research\"); a paid Gemini key would let a whole structure study run in one go (about $2, an estimate) instead of 20 parts a day",
+    "the open decisions left in research/2026-12-14_gap-audit.md, \"Still open\": logos, an economy-news fast lane, the audience definition",
     "audit of pilot v6 against the new standard (full fact ledger, four fresh reviewers): yes or no (asked 13 Dec 2026)",
     "create the YouTube channel (channel/LAUNCH.md); rotate the two keys pasted in chat (Kie.ai, Gemini) and store them in Supabase app_config",
     "confirm what is on trial (QUALITY_STANDARD section 5): the specialist agents, the claims ledger, the value standard and the structure record",
@@ -24,6 +22,6 @@
   "integrations_used": [],
   "feeds_used": [],
   "skill_candidates": [],
-  "updated_utc": "2026-12-14T06:41:47Z",
+  "updated_utc": "2026-12-14T07:39:43Z",
   "updated_by": "claude-fable-5-2"
 }
