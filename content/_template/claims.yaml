@@ -10,11 +10,14 @@
 #   source     the document: who published it, its title, its date, the page or section
 #   url        where it was read
 #   kind       primary (the company, court, regulator or person's own document) | secondary (press, a book: find the
-#              primary one if it exists) | own (our own arithmetic: give calc)
-#   quote      the source's own words, short and exact, so the fact checker can find them again
+#              primary one if it exists) | own (our own arithmetic: give calc) | example (a made-up figure used to
+#              explain, such as "borrow 100 dollars at 5 percent": no source; the script must say it is an example)
+#   quote      the source's own words, short and exact, so the fact checker can find them again. Any words the script
+#              puts in quotation marks MUST be inside some row's quote (a person is never given words the source lacks)
 #   retrieved  the day the source was read (YYYY-MM-DD)
 #   saved      optional: where a copy of the page is kept (research/sources/...)
 #   calc       for kind: own. Numbers, + - * / ** and other rows' ids only, e.g. "(c01 / c06) ** (1 / 58) - 1".
 #              The check works it out again and compares it with value (tolerance: default 2% of the value)
+#   scope      all, or a list of the script's section names the ledger covers so far, e.g. [Hook, Promise]
 scope: all        # while drafting, a list of the script sections covered so far, e.g. [Hook, Promise]
 claims: []

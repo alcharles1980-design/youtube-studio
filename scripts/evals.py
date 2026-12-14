@@ -35,7 +35,9 @@ def grade_contract(case):
     import yaml
     with tempfile.TemporaryDirectory() as d:
         v = pathlib.Path(d) / '2026-01-01-case'; v.mkdir()
-        (v / 'script.md').write_text('# case\n\n## Hook\n' + '\n'.join(f'[note] {l}' for l in case['script']) + '\n\n## Sources\n- none\n')
+        body = '## Hook\n' + '\n'.join(f'[note] {l}' for l in case['script'])
+        if case.get('chapter'): body += '\n\n## Chapter 1\n' + '\n'.join(f'[note] {l}' for l in case['chapter'])     # a second section, for scope cases
+        (v / 'script.md').write_text('# case\n\n' + body + '\n\n## Sources\n- none\n')
         if 'claims' in case: (v / 'claims.yaml').write_text(yaml.safe_dump(dict(scope=case.get('scope', 'all'), claims=case['claims'])))
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(v), '--stage', 'script', '--json'], capture_output=True, text=True)
         try: out = json.loads(r.stdout)

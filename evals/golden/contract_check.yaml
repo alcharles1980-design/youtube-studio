@@ -165,20 +165,22 @@ cases:
   about: a calc may only hold numbers, ids and arithmetic
 - id: k10
   script:
-  - Then, in 1967, he bought it.
+  - It held 176 billion dollars.
   scope:
-  - Promise
+  - Hook
   claims:
   - id: c01
     says:
-    - in 1967
-    value: null
+    - 176 billion dollars
+    value: 176000000000
     as_of: '2025-12-31'
     source: Annual report 2025
     kind: primary
     retrieved: '2026-12-13'
   expect: PASS
-  about: a number outside the sections the ledger covers so far is not counted
+  about: numbers in a section the ledger does not cover yet are not counted
+  chapter:
+  - Then, in 1967, he bought it for 8.6 million dollars.
 - id: k11
   script:
   - 'The chairman of Acme Mutual put it this way in the 2004 letter: "Premiums come first, the claims come later."'
@@ -219,3 +221,78 @@ cases:
   claims: []
   expect: PASS
   about: 'no numbers spoken yet: an empty ledger is only a warning'
+- id: k16
+  script:
+  - It held 176 billion dollars and paid 9 billion dollars.
+  scope:
+  - Hok
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: scope names the section'
+  about: a misspelt section in scope must not switch the check off
+- id: k17
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c02
+    says:
+    - 176 billion dollars
+    value: 1
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: own
+    retrieved: '2026-12-13'
+    calc: 9 ** 9 ** 9
+  expect: 'FAIL: cannot be worked out'
+  about: a sum that would never finish is refused
+- id: k18
+  script:
+  - 'Say you borrow 100 dollars at 5 percent: you owe 105 dollars.'
+  claims:
+  - id: e01
+    says:
+    - 100 dollars
+    kind: example
+    value: 100
+  - id: e02
+    says:
+    - 5 percent
+    kind: example
+    value: 0.05
+  - id: e03
+    says:
+    - 105 dollars
+    kind: example
+    calc: e01 * (1 + e02)
+    value: 105
+  expect: PASS
+  about: made-up figures used to explain need rows but no source; their sum is still checked
+- id: k19
+  script:
+  - 'Say you borrow 100 dollars at 5 percent: you owe 110 dollars.'
+  claims:
+  - id: e01
+    says:
+    - 100 dollars
+    kind: example
+    value: 100
+  - id: e02
+    says:
+    - 5 percent
+    kind: example
+    value: 0.05
+  - id: e03
+    says:
+    - 110 dollars
+    kind: example
+    calc: e01 * (1 + e02)
+    value: 110
+  expect: 'FAIL: its calc gives'
+  about: a made-up example whose sum is wrong

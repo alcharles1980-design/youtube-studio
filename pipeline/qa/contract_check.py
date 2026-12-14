@@ -16,6 +16,9 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
 
+What it cannot see: a number written in words ("half", "a third", "twice as much") and a claim made without a number
+("nobody had measured it before"). Those are the fact-checker's to read for (pipeline/qa/fact_review_prompt.md).
+
 claims.yaml (in the video's folder; template: content/_template/claims.yaml):
   scope: all                      or a list of script sections the ledger covers so far, e.g. [Hook]
   claims:
@@ -24,7 +27,7 @@ claims.yaml (in the video's folder; template: content/_template/claims.yaml):
       value: 176e9                           the number
       as_of: 2025-12-31                      the date the number is true for
       source: Berkshire Hathaway 2025 Annual Report
-      kind: primary                          primary | secondary | own (our own arithmetic)
+      kind: primary                          primary | secondary | own (our own arithmetic) | example (a made-up figure used to explain)
       quote: "..."                           the source's own words, short, for the fact checker
       retrieved: 2026-12-12
     - id: c09
@@ -56,7 +59,10 @@ def calc(expr, vals):
         if isinstance(n, ast.Expression): return ev(n.body)
         if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)): return n.value
         if isinstance(n, ast.Name) and n.id in vals: return vals[n.id]
-        if isinstance(n, ast.BinOp) and type(n.op) in OPS: return OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.BinOp) and type(n.op) in OPS:
+            a, b = ev(n.left), ev(n.right)
+            if isinstance(n.op, ast.Pow) and (abs(b) > 200 or abs(a) > 1e30): raise ValueError('a power that large is not a sum we make')
+            return OPS[type(n.op)](a, b)
         if isinstance(n, ast.UnaryOp) and type(n.op) in OPS: return OPS[type(n.op)](ev(n.operand))
         raise ValueError(f'only numbers, claim ids and + - * / ** are allowed in calc (got {ast.dump(n)[:40]})')
     return ev(ast.parse(expr, mode='eval'))
@@ -70,7 +76,14 @@ def check_claims(v, spoken, add):
     import yaml
     try: doc = yaml.safe_load(f.read_text()) or {}
     except yaml.YAMLError as e: add('FAIL', f'CLAIMS: claims.yaml does not parse: {str(e)[:120]}'); return
+    if not isinstance(doc, dict) or not isinstance(doc.get('claims') or [], list) or any(not isinstance(c, dict) for c in doc.get('claims') or []):
+        add('FAIL', 'CLAIMS: claims.yaml must be "scope: ..." and "claims:" with a list of rows (see content/_template/claims.yaml)'); return
     claims, scope = doc.get('claims') or [], doc.get('scope', 'all')
+    if scope != 'all':
+        have = {sec for sec, _, _ in spoken}
+        if not isinstance(scope, list) or not scope: add('FAIL', 'CLAIMS: scope must be "all" or a list of script sections'); return
+        for sec in scope:
+            if sec not in have: add('FAIL', f'CLAIMS: scope names the section "{sec}", which the script does not have (its sections: {", ".join(sorted(have))[:160]})')
     if not claims: empty('claims.yaml has no rows yet'); return
     ids, vals = set(), {}
     whole = norm(' '.join(n + ' ' + t for _, n, t in spoken))
@@ -83,9 +96,11 @@ def check_claims(v, spoken, add):
         for s in says:
             if norm(s) not in whole: add('FAIL', f'CLAIMS: {cid} says "{s}" but the script does not (the script changed, or the wording differs)')
         kind = c.get('kind')
-        if kind not in ('primary', 'secondary', 'own'): add('FAIL', f'CLAIMS: {cid} kind must be primary, secondary or own')
+        if kind not in ('primary', 'secondary', 'own', 'example'): add('FAIL', f'CLAIMS: {cid} kind must be primary, secondary, own (our arithmetic) or example (a made-up figure used to explain)')
         if kind == 'own':
             if not c.get('calc'): add('FAIL', f'CLAIMS: {cid} is our own arithmetic but has no calc')
+        elif kind == 'example':
+            pass                                   # a made-up figure ("borrow 100 dollars at 5 percent"): no source; a calc is checked if given
         else:
             if not c.get('source'): add('FAIL', f'CLAIMS: {cid} has no source')
             try: datetime.date.fromisoformat(str(c.get('retrieved')))
@@ -94,7 +109,7 @@ def check_claims(v, spoken, add):
             if 'value' in c and not c.get('as_of'): add('WARN', f'CLAIMS: {cid} has a number but no as_of date')
         if isinstance(c.get('value'), (int, float)): vals[cid] = c['value']
     for c in claims:
-        if c.get('kind') == 'own' and c.get('calc'):
+        if c.get('kind') in ('own', 'example') and c.get('calc'):
             try:
                 got = calc(str(c['calc']), vals); want = c.get('value')
                 tol = c.get('tolerance', abs(want) * 0.02 if isinstance(want, (int, float)) else 0)
@@ -114,18 +129,18 @@ def check_claims(v, spoken, add):
             if not any(a <= m.start() and m.end() <= b for a, b in covered):
                 bare += 1; add('FAIL', f'CLAIMS: "{m.group(0).strip()}" has no row in the ledger: "{text[:110]}"')
     # words in quotation marks must be the source's own: some row's "quote" holds them
-    held = qnorm(' / '.join(str(c.get('quote') or '') for c in claims)); nq = 0
+    held = qnorm(' / '.join(str(c.get('quote') or '') for c in claims)); nq = badq = 0
     for sec, _, text in spoken:
         if scope != 'all' and sec not in scope: continue
         for m in QUOTED.finditer(text):
             if len(m.group(1).split()) < 4: continue
             nq += 1
             if qnorm(m.group(1)) not in held:
-                add('FAIL', f'QUOTES: "{m.group(1)[:90]}" is in quotation marks but no row of the ledger has those words in its quote (a real person is never given words the source does not have)')
-    if nq: add('PASS', f'QUOTES: {nq} quotation(s) in the script checked against the ledger')
-    prim = sum(c.get('kind') == 'primary' for c in claims)
+                badq += 1; add('FAIL', f'QUOTES: "{m.group(1)[:90]}" is in quotation marks but no row of the ledger has those words in its quote (a real person is never given words the source does not have)')
+    if nq and not badq: add('PASS', f'QUOTES: {nq} quotation(s) in the script are in the ledger, word for word')
+    prim = sum(c.get('kind') == 'primary' for c in claims); ex = sum(c.get('kind') == 'example' for c in claims)
     add('PASS' if total and not bare else 'WARN' if not total else 'FAIL',
-        f"CLAIMS: {total - bare} of {total} spoken numbers are in the ledger (scope: {scope}); {len(claims)} rows, {prim} on primary sources")
+        f"CLAIMS: {total - bare} of {total} spoken numbers are in the ledger (scope: {scope}); {len(claims)} rows, {prim} on primary sources" + (f', {ex} made-up example(s)' if ex else ''))
 
 
 def check_names(v, spoken, add):
@@ -232,7 +247,7 @@ def check_timings(v, add):
 
 def main(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
-    add = lambda lvl, msg: out.append((lvl, msg))
+    add = lambda lvl, msg: out.append((lvl, msg)) if (lvl, msg) not in out else None
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:

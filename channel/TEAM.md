@@ -54,7 +54,9 @@ Most of what Albert found by eye in the pilot was a broken handoff. These are ch
 | a render starts | one picture entry per paragraph; no step that is never shown; every number drawn is in the script or ledger; the timings match the lines | (the default) |
 | the package goes to Albert | `package_check.py`, `safety_check.py`, the compliance review | gate 11 and 11b |
 The **claims ledger** (`claims.yaml`, format in `content/_template/claims.yaml`, worked example in the pilot's folder)
-is the centre of it: **nothing is said in a script that has no row in the ledger**, and the row comes first.
+is the centre of it: **nothing is said in a script that has no row in the ledger**, and the row comes first. A row is
+primary, secondary, our own arithmetic (worked out again by the check) or a made-up example used to explain (said as
+an example). Words in quotation marks are the source's exact words.
 
 ## 4. The handoff note (`content/<folder>/handoff/NN-<from>-to-<to>.md`; template in `content/_template/handoff/`)
 Five lines, so the next agent (or another AI, or a new chat) starts from facts and not from a conversation:
