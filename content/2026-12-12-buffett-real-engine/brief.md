@@ -4,7 +4,7 @@
 - **The one question it answers:** how did Buffett really get so rich, and why can't anyone just copy it?
 - **Viewer:** curious adults who know Buffett's name but not how Berkshire works (channel/voice: plain English, no jargon unexplained).
 - **Why now:** Buffett died on 1 Dec 2026 (searches for "warren buffett" spiking; Buffett videos ~1M views that week).
-  The Buffett topic in CONTENT_GUIDE pillar B (founders and investors); trends notes research/2026-12-12_search-demand-trends.md and _trends-check-midday.md.
+  The Buffett topic in CONTENT_GUIDE pillar B (founders and investors); trends notes in the repo root: research/2026-12-12_search-demand-trends.md and research/2026-12-12_trends-check-midday.md.
 - **Original angle:** the insurance float, not stock picking, as the engine; tested against the 2018 "Buffett's Alpha" paper,
   with the paper's own counterpoint (his public stock picks did best) and the channel's view; our own arithmetic (float ~17% a year, 58 years).
 - **Competitor gap (rule R4):** most Buffett videos skip the mechanism (how float costs less than nothing) and quote undated figures.

@@ -1,4 +1,4 @@
-"""The hook (first ~36 s) of this video: 9 hand-made scenes, one per hook line.
+"""The hook (first 45.2 s) of this video: 9 hand-made scenes, one per hook line.
 usage: python hook_page.py VIDEO_DIR WORK_DIR  ->  WORK_DIR/hook.html (film it with pipeline/render/engine/shoot.py)
 Timings come from VIDEO_DIR/voice/hook_durs.json; pictures from WORK_DIR/bg/ (made by the engine's prep_backgrounds)."""
 import json, sys, pathlib

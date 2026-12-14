@@ -77,6 +77,8 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · HF download cache files are read-only: copy with copyfile and chmod _(video-folders, unknown)_
 - 2026-12-14 · The pilot's thumbnail A repeats the title and has 8 words: the new lint caught it _(packaging, unknown)_
 - 2026-12-14 · A template scene kind with fixed words leaks one video's text into the next; carry-forward lets later steps omit data but the first step must have it _(before-video-2, unknown)_
+- 2026-12-14 · fact_diff sees only numbers; a rewrite added an unsourced word claim that passed every check until a fresh fact review _(folder-audit, unknown)_
+- 2026-12-14 · export_video.py built content/content/<folder> from a relative path and still reported nothing missing _(folder-audit, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

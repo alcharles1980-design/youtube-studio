@@ -7,11 +7,11 @@
   "ab_test": {
     "pair_1": {
       "title": "title",
-      "thumbnail": "thumbnail"
+      "thumbnail": "thumbnail_b"
     },
     "pair_2": {
       "title": "title_b",
-      "thumbnail": "thumbnail_b"
+      "thumbnail": "thumbnail"
     }
   },
   "description": "",

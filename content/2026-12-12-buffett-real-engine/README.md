@@ -17,15 +17,15 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `voice/sentences.json`, `voice/hook_durs.json` | timing of every sentence in the finished narration | rebuilt by the voice step (hook 9 paragraphs, 45.2 s) |
 | `visuals/spec.py` | the picture plan for everything after the hook: one entry per script paragraph, one step per sentence (background, camera, cards, stamps, charts, Analyst face) | pictures or on-screen text change |
 | `visuals/hook_page.py` | the hook's scenes, one per hook paragraph (the opening ~30-45 s) | the hook changes |
-| `research/` | the research gate's notes: research.md, winners.csv, thumbnails.jpg | never after the outline |
+| `research/` | the research gate's notes: research.md, winners.csv, thumbnails.jpg, watchlist.json | never after the outline |
 | `outline.md`, `packaging.md` | the story plan (before the script); title, thumbnail and description work | the story or packaging changes |
 | `visuals/backgrounds/*.jpg` | the drawn backgrounds ; prompts and the maker in `visuals/background_prompts.py` | a picture is wrong |
 | `thumbnail/make_thumbnail.py`, `make_thumbnail_b.py` | rebuild `thumbnail.png` (A) and `thumbnail-b.png` (B) | thumbnail words change |
 | `metadata.json`, `UPLOAD.md` | title, description, chapters, tags, upload settings | packaging changes; chapters after any re-time |
 | `thumbnail/thumbnail.png`, `thumbnail-b.png` | thumbnail A ("BUFFETT'S SECRET / $176 BILLION") and B (drawn caricature) | rebuilt by the scripts |
 | `voice/hook_gaps.json`, `hook_punch.json`, `hook_sfx.json` | the hook's gaps, punches and effects | the hook's timing or effects change |
-| `voice/hook_sentences.json`, `body_sentences.json`, `takes_v5.json` | per-part timings (listen-back input); which take was picked for each line | rebuilt by the voice step |
-| `voice/approved_opening_test2/` | an earlier opening-test timing set (superseded; history only) | never |
+| `voice/hook_sentences.json`, `body_sentences.json`, `takes_v5.json` | per-part timings (listen-back input); the v5 take picks for lines 091-173 (v6's 8 re-voiced lines are not in it; the mastered audio is on Hugging Face) | rebuilt by the voice step |
+| `drafts/opening_test2_superseded/` | an earlier opening-test timing set (superseded; history only) | never |
 | `media.json` | where the 13 big files are on Hugging Face | after an upload |
 | `audits/` | every review and check: scorecards, fact diffs, listen-backs, seam check, final check, QA report | record of checks |
 | `drafts/` | earlier script drafts and beat lists | never (history) |
@@ -51,7 +51,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `hook_sentences.json`, `body_sentences.json`, `hook_durs.json` into `voice/`; upload `hook.wav`, `body.wav` to the media dataset.
 4. `python pipeline/qa/listen_check.py OUT/hook.wav OUT/hook_sentences.json content/2026-12-12-buffett-real-engine/audits/<date>_listen_hook.md` and the same
    for body (each also writes a .json; 0 NUMBER? lines); then `voice/hook_punch.json` and
-   `python pipeline/audio/sfx.py voice/hook_sfx.json hook.wav hook_mix.wav` for the hook's punches and effects.
+   `python pipeline/audio/sfx.py content/2026-12-12-buffett-real-engine/voice/hook_sfx.json OUT/hook.wav content/2026-12-12-buffett-real-engine/voice/hook_mix.wav` for the hook's punches and effects.
 
 **A picture**
 - Wrong background: change its prompt in `visuals/background_prompts.py` and run `python content/2026-12-12-buffett-real-engine/visuals/background_prompts.py NAME`
@@ -75,7 +75,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 
 ## Decisions for this video
 - Voice D (Albert, 12 Dec 2026); years spoken "nineteen eighty-six" / "twenty twenty-five". R13 settings and four takes from v5.
-- Hook opens on $176 billion (rule R2); the question lands at ~0:37, an exception Albert accepted for this video only (13 Dec 2026, 02:42 ET).
+- Hook opens on $176 billion (rule R2); the question lands at 0:42, an exception Albert accepted for this video only (13 Dec 2026, 02:42 ET).
 - Research lines say "no magic: a simple style... powered by that pile of money" (fair to the paper).
 - Title A "How Warren Buffett Turned Insurance Into $176 Billion", title B "The Real Engine Behind Warren Buffett's Fortune" (Albert, 13 Dec 2026).
 - Thumbnails (Albert, 13 Dec 2026): his name on both; A "BUFFETT'S SECRET / $176 BILLION" paired with title B; B drawn caricature

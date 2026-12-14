@@ -54,6 +54,8 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `visuals/backgrounds/*.jpg` | the drawn backgrounds ; prompts and the maker in `visuals/background_prompts.py` | a picture is wrong |
 | `thumbnail/make_thumbnail.py`, `make_thumbnail_b.py` | rebuild `thumbnail.png` (A) and `thumbnail-b.png` (B) | thumbnail words change |
 | `metadata.json`, `UPLOAD.md` | title, description, chapters, tags, upload settings | packaging changes; chapters after any re-time |
+| `voice/hook_gaps.json`, `hook_punch.json`, `hook_sfx.json` | the hook's gaps between lines, key-word punches, sound effects | the hook's timing or effects change |
+| `media.json` | where the big files are on Hugging Face | after every upload |
 | `audits/` | every review and check: scorecards, fact diffs, listen-backs, seam check, final check, QA report | record of checks |
 | `drafts/` | earlier script drafts and beat lists | never (history) |
 
@@ -78,7 +80,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `hook_sentences.json`, `body_sentences.json`, `hook_durs.json` into `voice/`; upload `hook.wav`, `body.wav` to the media dataset.
 4. `python pipeline/qa/listen_check.py OUT/hook.wav OUT/hook_sentences.json content/<this folder>/audits/<date>_listen_hook.md` and the same
    for body (each also writes a .json; 0 NUMBER? lines); then `voice/hook_punch.json` and
-   `python pipeline/audio/sfx.py voice/hook_sfx.json hook.wav hook_mix.wav` for the hook's punches and effects.
+   `python pipeline/audio/sfx.py content/<this folder>/voice/hook_sfx.json OUT/hook.wav content/<this folder>/voice/hook_mix.wav` for the hook's punches and effects.
 
 **A picture**
 - Wrong background: change its prompt in `visuals/background_prompts.py` and run `python content/<this folder>/visuals/background_prompts.py NAME`

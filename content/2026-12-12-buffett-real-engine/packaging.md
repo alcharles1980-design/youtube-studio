@@ -12,7 +12,7 @@ The pilot was packaged on 12 Dec 2026, before this process existed; this sheet r
 | Candidate | Score | Status |
 |---|---|---|
 | How Warren Buffett Turned Insurance Into $176 Billion | 94 | **Title A** (Albert, 13 Dec 2026) |
-| The Real Engine Behind Warren Buffett's Fortune | 76-80 | **Title B** (the original, 12 Dec) |
+| The Real Engine Behind Warren Buffett's Fortune | 76 | **Title B** (the original, 12 Dec) |
 | The Hidden $176 Billion Behind Warren Buffett's Fortune | 94 | not used |
 | How Buffett Got Paid to Hold $176 Billion | 94 | not used (drops "Warren") |
 

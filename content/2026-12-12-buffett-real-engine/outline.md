@@ -6,7 +6,7 @@ BEFORE the script (template: `content/_template/outline.md`).
 
 ## Promise and question
 - Package promise: insurance turned into $176 billion (title A); "the real engine" (title B).
-- The main question by 0:03: what is this $176 billion of other people's money, and why is Berkshire paid to hold it?
+- The question the opening raises at once (spoken at 0:42): what is this $176 billion of other people's money, and why is Berkshire paid to hold it?
 - The wrong idea most viewers hold: Buffett got rich purely by picking stocks.
 
 ## Opening (rules R2, R13)

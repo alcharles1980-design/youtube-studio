@@ -1,6 +1,6 @@
 # Status and checklist: How Warren Buffett Turned Insurance Into $176 Billion
 
-**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** the YouTube channel being created; then upload with UPLOAD.md (chapters are v6's).
+**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** (1) Albert: make a v7 to fix the three unsourced word claims the fresh fact review found (audits/2026-12-13_fact_review_draft7.md; 3 lines re-voiced, ~$0.12, partial re-render), or publish v6 as is; (2) the YouTube channel being created; (3) Albert's final yes on the package at upload (UPLOAD.md; chapters are v6's).
 The boxes follow the template's checklist (rebuilt 13 Dec 2026 from the old 12 Dec list so it shows the final state). The
 pilot was made before gates 1, 1b, 7b, 9, 10b, 10d and 12 existed; where a gate came later, the box says what was done.
 Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
@@ -10,7 +10,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 
 ## 1. Topic and research (gate 1)
 - [x] Research: topic from search demand (Buffett died 1 Dec 2026; searches +511%), 12 Dec. `research/research.md` added 13 Dec after the fact with the same tool and the research done at the time
-- [x] Rival videos watched with Gemini (research/video-notes/05-buffett_*); their gaps (no float mechanism, undated figures) became the angle (R4)
+- [x] Rival videos watched with Gemini (repo root: research/video-notes/05-buffett_00.md, 05-buffett_01.md); their gaps (no float mechanism, undated figures) became the angle (R4)
 - [ ] Patrick Boyle's "How Economists Finally Cracked Warren Buffett" not watched (an extra R4 check suggested 12 Dec); open, not needed for v6
 - [x] Packaging: packaging.md (title candidates scored, A and B, thumbnail words, three searches), 13 Dec
 - [x] Albert said yes to the topic and angle (12 Dec) and to title A (13 Dec: the researched title became A)
@@ -21,11 +21,11 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] n/a for the pilot: no fresh-agent outline read before writing (the gate did not exist); the script's three cold reviews covered story order
 
 ## 3. Script (gates 2-3)
-- [x] Hook: biggest number by 0:10; question at ~0:37 (R2 says 0:30: Albert's accepted exception for this video only, 13 Dec 02:42 ET)
+- [x] Hook: biggest number by 0:10; question at 0:42 (R2 says 0:30: Albert's accepted exception for this video only, 13 Dec 02:42 ET)
 - [x] Fairness: the paper's own counterpoint (public stock picks did best) and the authors' AQR disclosure (R5)
 - [x] Channel's own view ("our arithmetic", "in our view"); no advice; ends with the education-only line
 - [x] ai_tells.py run on every draft; KNOWN-WRONG 0 (BENCHMARK); audits/ai-sound-audit.md
-- [x] Sources line for every number, date, name and quote (script.md Sources; drafts 6-7 closed the round-3 gaps)
+- [ ] Sources line for every number, date, name and quote: every number matches, but the draft-7 fact review lists one unsourced claim (other insurers' bonds) and thin lines (sister company in the 1967 deal; Davidson, janitor, 4 hours; 1964/Stanton; Ringwalt's letter year). Fixed only with a v7
 - [x] Checked against SCRIPT_FLAWS A/B/C; flow review audits/2026-12-12_flow_review.md (12 REAL fixed)
 
 ## 4. Script cold review (gate 4)
@@ -37,7 +37,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] voice/lines.json from prep_lines.py: 176 lines, 2,695 words (hook 119); say.py --check read-back reviewed; numbers spoken naturally
 
 ## 6. Pictures (gates 6-7b)
-- [x] 63 background files (54 used in v6), FLUX.2 klein 4B with style references; prompts in visuals/background_prompts.py; audited for lettering, empty halves, era (15 redrawn 12 Dec; v5 redraws *_v5)
+- [x] 63 background files (55 used in v6), FLUX.2 klein 4B with style references; prompts in visuals/background_prompts.py; audited for lettering, empty halves, era (15 redrawn 12 Dec; v5 redraws *_v5)
 - [x] lobby_1951: the modern monitors are gone (checked 13 Dec 2026: rotary phone and lamp only)
 - [x] 17.5 picture changes a minute (280 beats, 70 paragraphs)
 - [x] Named people drawn and labelled beside their own card (v5 fixes P17-P19)
@@ -50,12 +50,12 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 ## 7. Voice (gate 8)
 - [x] Four takes a line at the R13 settings (v5, $1.85); v6 re-voiced 8 changed lines ($0.12)
 - [x] Takes picked together (pick_takes.py); hook gaps by meaning (voice/hook_gaps.json); -16.2 LUFS
-- [x] Listen-back: body audits/2026-12-13_v6_listen_body.md (49 of 167 lines to listen to; 0 real number misreads after normalising); hook: v5's listen-back (hook audio unchanged since v5; that file was not saved in audits/)
+- [x] Listen-back: body audits/2026-12-13_v6_listen_body.md (49 of 167 lines to listen to; 0 real number misreads after normalising); hook: audits/2026-12-13_v5_listen_hook.md (hook audio unchanged since v5); the JSON files the QA report was built from are saved beside them
 - [x] Hook punches and sparse effects (voice/hook_punch.json, hook_sfx.json)
 - [x] Seam check run on pages built from the real v6 timings
 
 ## 8. Opening test (gate 9)
-- [x] v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face render/v5-opening-test.mp4); the hook is unchanged since. `voice/approved_opening_test2/` is an earlier opening-test timing set (superseded; kept as history)
+- [x] v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face render/v5-opening-test.mp4); the hook is unchanged since. `drafts/opening_test2_superseded/` is an earlier opening-test timing set (superseded; kept as history)
 
 ## 9. Render and checks (gates 10-10d)
 - [x] v6 render: partial re-render from v5 (15 of 70 paragraphs filmed), 16:44

@@ -65,7 +65,7 @@ The detail lives in these files; this page is the map and the order:
 | 10d | **QA report** | `pipeline/qa/qa_report.py` merges 10b, the gate-8 listen-back and 10c if run into `audits/<date>_qa_report_<version>.md`: no CRITICAL or HIGH left before Albert watches; the report goes to him with the video | one list, one severity scale |
 | 11 | Package | `channel/PACKAGING.md` end to end: title A and B (researched, linted 85+), thumbnail A (layout 6) and B (drawn caricature of the real person, never a photo), description whose first two lines carry the three searches, 8-15 tags, exactly 3 hashtags, chapters from the render's timings, pinned comment, A/B test plan; `packaging.md` filled in; `pipeline/qa/package_check.py` 0 FAIL; Albert approves | `metadata.json`, `UPLOAD.md`, `packaging.md`, `thumbnail/` |
 | 12 | Store | big files on Hugging Face (`media.json` updated); `python3 scripts/export_video.py index` (content/INDEX.md shows nothing missing from the standard folder); repo merged; `status.md` boxes ticked with dates | |
-| 13 | Albert's watch-through | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
+| 13 | Albert's watch-through (after 10d, before packaging: PRODUCTION_PROCESS step 16) | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
 
 After **any** script change, go back to step 3, then do steps 4 and 7 again. A changed sentence can break a caption,
 a chart or a fact elsewhere.

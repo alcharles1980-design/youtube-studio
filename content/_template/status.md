@@ -38,6 +38,7 @@ when the check has actually been run; write the date, what was found and the aud
 
 ## 6. Pictures (gates 6-7b)
 - [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
+- [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
 - [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
 - [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8; rule R6)
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
@@ -47,6 +48,7 @@ when the check has actually been run; write the date, what was found and the aud
 - [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
 
 ## 7. Voice (gate 8)
+- [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
 - [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
 - [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
 - [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
@@ -78,6 +80,7 @@ when the check has actually been run; write the date, what was found and the aud
 ## 11. Store (gate 12)
 - [ ] Big files on Hugging Face (final/upload-1080p.mp4, master, phone copy, thumbnail.png, thumbnail-b.png, voice); media.json updated
 - [ ] `python3 scripts/export_video.py index`: nothing missing for this video; branch merged
+- [ ] Copy for other storage if wanted: `python3 scripts/export_video.py video content/<folder> OUT` (process step 18)
 
 ## 12. Publish and learn (process phases 6-7)
 - [ ] **Albert uploaded it** (YouTube Studio: file, title A, description, tags, thumbnail A, Education, not made for kids, altered/synthetic label as UPLOAD.md says, playlist, end screen) - video id:

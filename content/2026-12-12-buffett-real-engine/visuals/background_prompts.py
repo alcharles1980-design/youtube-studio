@@ -1,3 +1,13 @@
+"""The pilot's drawn backgrounds: one prompt per name, and the maker.
+usage (repo root): python content/2026-12-12-buffett-real-engine/visuals/background_prompts.py [NAME ...]
+draws every missing one (or redraws the named ones) into visuals/backgrounds/NAME.jpg with Cloudflare FLUX.2 klein 4B.
+The eight prompts under "written 13 Dec 2026 from the picture" were made in early tests whose prompts were not saved; they
+describe the picture as it is, so a redraw comes out close but not identical. Rules: content/_template/visuals/background_prompts.py."""
+import sys, pathlib
+HERE = pathlib.Path(__file__).resolve().parent; REPO = HERE.parents[2]
+STYLE = ("Storybook editorial illustration, ink outlines with flat warm watercolour, newspaper-cartoon style, full-bleed "
+         "16:9 frame. No text, no letters, no words, no signs. ")
+REF = REPO / 'channel/brand/style-ref-background.jpg'
 BG = {
  'desk_overhead':"Overhead view of a cluttered newspaper editor's desk: folded newspapers, a coffee mug, a notebook, pencils, reading glasses, scissors, paper clips.",
  'stall':"A village market square with a small wooden insurance stall: a friendly clerk behind the counter, a wooden money box, a queue of families holding coins, cottages with tiled roofs behind, bunting, a dog, a cart.",
@@ -55,4 +65,23 @@ BG = {
  'dc_1951_v5':'Washington DC, a cold grey Saturday in January 1951: closed stone office building, rounded late-1940s cars, bare trees, snow, a young man walking to the door. (drawn border cropped)',
  'blueprint_desk':'A drafting table, front view, with a hand-drawn blueprint of a coin-powered machine; plain wall above.',
  'saver_table':'A kitchen table, front view: piggy bank, blank budget notebook, calculator, coin jars, car keys; window behind.',
+ # written 13 Dec 2026 from the picture (early-test prompts not saved)
+ 'coins_klein4':'A huge mountain of gold coins rising over a small town of red-brick shops, with construction cranes on its slopes adding more coins; tiny cars and people along the street at its foot; pale sky with birds.',
+ 'engine':'Inside a giant engine room: red pipes, brass gears and a big red wheel at the centre, walkways and gauges, gold coins pouring down into a pile on the floor, small workers on the gantries.',
+ 'omaha_aerial':'An aerial view of a small Midwestern city in the 1960s: blocks of red and blue brick buildings, tree-lined streets, a river with a steel bridge, wide plains beyond.',
+ 'omaha_street':'A quiet Omaha street in 1967: a small red-brick insurance office, a 1960s pale-blue car parked outside, two people walking past, autumn trees, a lamp post, blue sky.',
+ 'pipes':'A mountain of gold coins beside a town, with a long pipe running from the pile to factories and a white office building, cranes on the coin pile, chimneys with white smoke, blue sky.',
+ 'study':'An empty modern office: a wooden desk with a computer, lamp, stacks of papers and a mug, bookshelves, a pinboard with charts, a big window onto a city skyline at dusk. No people.',
+ 'vault_room':'A small office with an open steel safe full of gold coins, a desk with stacks of coins and an adding machine, bookshelves, a ceiling fan, a window with blinds, a framed picture of a ship.',
+ 'thumb_b_scene':'On the left third, a friendly caricature of Warren Buffett as a man in his 90s with white hair, thick black glasses, grey suit and red tie, arms crossed, smiling; behind on the right, a brass engine pouring gold coins onto a desk with a rotary phone; red-brick mill chimneys through the window. (Thumbnail B; PACKAGING.md recipe)',
 }
+if __name__ == '__main__':
+    sys.path.insert(0, str(REPO / 'pipeline'))
+    from cf_image import gen
+    from PIL import Image
+    names = sys.argv[1:] or [n for n in BG if not (HERE / 'backgrounds' / f'{n}.jpg').exists()]
+    for n in names:
+        out = HERE / 'backgrounds' / f'{n}.png'
+        gen('klein4', STYLE + BG[n], str(out), [str(REF)])
+        Image.open(out).convert('RGB').save(HERE / 'backgrounds' / f'{n}.jpg', quality=92); out.unlink()
+        print('drew', n)
