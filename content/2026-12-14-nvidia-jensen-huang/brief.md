@@ -9,6 +9,9 @@ was found (press only, and other press says $200), so it is not in the ledger an
   engaging all whilst telling a powerful story"
 - "Also we need context of how it all began, key moments and milestones, set backs and achievements we need specific key
   details and points all told as a documentary style story"
+- Chapter 6 (asked 14 Dec 2026 whether to keep the one neutral line saying what NVIDIA's filing says the board's
+  investigation concerns, or leave the subject out): "Keep that line". Our reading: the line stays as the outline has it
+  (once, neutral, nobody named but Huang, with its status words); nothing more is added to it.
 What that asks of every stage: a documentary told in order of events, opening on how it began; each key moment, milestone,
 setback and achievement given its date, its names and its number from the ledger (`claims.yaml`; the dated timeline with
 row ids is in `handoff/02-source-researcher-to-story-editor.md`); one story with a spine, not a list of facts.
