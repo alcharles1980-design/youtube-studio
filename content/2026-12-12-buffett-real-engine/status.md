@@ -55,7 +55,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] Seam check run on pages built from the real v6 timings
 
 ## 8. Opening test (gate 9)
-- [x] v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face render/v5-opening-test.mp4); the hook is unchanged since. `drafts/opening_test2_superseded/` is an earlier opening-test timing set (superseded; kept as history)
+- [x] v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face render/v5-opening-test.mp4); the hook is unchanged since. `drafts/opening_test2_superseded/` is an earlier opening-test timing set (superseded; kept as history) [that test file was cleared from Hugging Face on 13 Dec 2026, step 18c; it remains in the dataset history]
 
 ## 9. Render and checks (gates 10-10d)
 - [x] v6 render: partial re-render from v5 (15 of 70 paragraphs filmed), 16:44
