@@ -1,0 +1,7162 @@
+[
+ {
+  "line": 0,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/000.wav",
+  "acc": 1.0,
+  "clar": 0.89,
+  "lastw": 0.96,
+  "med": 138.6,
+  "live": 3.21,
+  "endr": 0.86,
+  "tail": 0.12,
+  "heard": "NVIDIA reported $215.9 billion of sales for its fiscal 2026, the year to January 2026.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.96,
+    "med": 138.6,
+    "live": 3.21,
+    "endr": 0.86,
+    "tail": 0.12,
+    "heard": "NVIDIA reported $215.9 billion of sales for its fiscal 2026, the year to January 2026.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.9,
+    "lastw": 0.88,
+    "med": 149.9,
+    "live": 4.16,
+    "endr": 0.66,
+    "tail": 0.08,
+    "heard": "NVIDIA reported $215.9 billion of sales for its fiscal 2026, the year to January 2026.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/000_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.88,
+    "med": 143.5,
+    "live": 4.06,
+    "endr": 0.69,
+    "tail": 0.04,
+    "heard": "NVIDIA reported $215.9 billion of sales for its fiscal, 2026, the year to January 2026.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/000_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.87,
+    "lastw": 0.86,
+    "med": 154.7,
+    "live": 4.02,
+    "endr": 0.85,
+    "tail": 0.23,
+    "heard": "NVIDIA reported $215.9 billion of sales for its fiscal 2026, the year to January 2026.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/000_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 1,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/001_4000.wav",
+  "acc": 1.0,
+  "clar": 0.5,
+  "lastw": 0.21,
+  "med": 125.0,
+  "live": 4.98,
+  "endr": 0.79,
+  "tail": 0.15,
+  "heard": "That's 31 times what the same company sold nine years earlier.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.5,
+    "lastw": 0.21,
+    "med": 125.0,
+    "live": 4.98,
+    "endr": 0.79,
+    "tail": 0.15,
+    "heard": "That's 31 times what the same company sold nine years earlier.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/001_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 2,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/002.wav",
+  "acc": 1.0,
+  "clar": 0.97,
+  "lastw": 0.3,
+  "med": 139.4,
+  "live": 4.11,
+  "endr": 0.88,
+  "tail": 0.1,
+  "heard": "Yet it nearly went under after its very first chip.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.3,
+    "med": 139.4,
+    "live": 4.11,
+    "endr": 0.88,
+    "tail": 0.1,
+    "heard": "Yet it nearly went under after its very first chip.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/002.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.34,
+    "med": 143.5,
+    "live": 2.98,
+    "endr": 0.99,
+    "tail": 0.1,
+    "heard": "yet it nearly went under after its very first chip.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/002_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.34,
+    "med": 140.3,
+    "live": 3.19,
+    "endr": 1.47,
+    "tail": 0.22,
+    "heard": "Yet it nearly went under after its very first chip.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/002_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.3,
+    "med": 143.5,
+    "live": 3.55,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "yet it nearly went under after its very first chip.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/002_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 3,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/003_2000.wav",
+  "acc": 0.897,
+  "clar": 0.2,
+  "lastw": 0.32,
+  "med": 146.0,
+  "live": 4.66,
+  "endr": 0.83,
+  "tail": 0.16,
+  "heard": "Its co-founder Jensen Huang later said of his failures,  many nearly doomed us.",
+  "all": [
+   {
+    "acc": 0.897,
+    "clar": 0.08,
+    "lastw": 0.38,
+    "med": 165.8,
+    "live": 5.22,
+    "endr": 1.48,
+    "tail": 0.12,
+    "heard": "Its co-founder Jensen Huang later said of his failures,  many nearly doomed us.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/003.wav"
+   },
+   {
+    "acc": 0.897,
+    "clar": 0.2,
+    "lastw": 0.32,
+    "med": 146.0,
+    "live": 4.66,
+    "endr": 0.83,
+    "tail": 0.16,
+    "heard": "Its co-founder Jensen Huang later said of his failures,  many nearly doomed us.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/003_2000.wav"
+   },
+   {
+    "acc": 0.897,
+    "clar": 0.03,
+    "lastw": 0.3,
+    "med": 138.6,
+    "live": 5.34,
+    "endr": 1.61,
+    "tail": 0.08,
+    "heard": "Its co-founder, Jensen Huang, later said of his failures,  Many nearly doomed us.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/003_3000.wav"
+   },
+   {
+    "acc": 0.897,
+    "clar": 0.02,
+    "lastw": 0.32,
+    "med": 145.2,
+    "live": 3.84,
+    "endr": 0.85,
+    "tail": 0.11,
+    "heard": "Its co-founder Jensen Huang later said of his failures,  many nearly doomed us.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/003_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 4,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/004_4000.wav",
+  "acc": 1.0,
+  "clar": 0.52,
+  "lastw": 0.3,
+  "med": 147.7,
+  "live": 4.57,
+  "endr": 1.93,
+  "tail": 0.24,
+  "heard": "So, how did three bets take that company from a failed first chip to sales that big and  what did each one cost?",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.75,
+    "lastw": 0.3,
+    "med": 162.0,
+    "live": 4.73,
+    "endr": 1.27,
+    "tail": 0.07,
+    "heard": "So, how did three bets take that company from a failed first chip to sales that big, and  what did each one cost?",
+    "path": "/tmp/v2voice/takes_v2nv/wav/004.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.56,
+    "lastw": 0.3,
+    "med": 155.6,
+    "live": 4.15,
+    "endr": 1.08,
+    "tail": 0.06,
+    "heard": "So how did three bets take that company from a failed first chip to sales that big and what did each one cost?",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/004_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.68,
+    "lastw": 0.32,
+    "med": 158.3,
+    "live": 4.09,
+    "endr": 1.8,
+    "tail": 0.3,
+    "heard": "So how did three bets take that company from a failed first chip to sales that big and what did each one cost?",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/004_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.52,
+    "lastw": 0.3,
+    "med": 147.7,
+    "live": 4.57,
+    "endr": 1.93,
+    "tail": 0.24,
+    "heard": "So, how did three bets take that company from a failed first chip to sales that big and  what did each one cost?",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/004_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 5,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/005_3000.wav",
+  "acc": 1.0,
+  "clar": 0.96,
+  "lastw": 0.16,
+  "med": 144.8,
+  "live": 5.61,
+  "endr": 0.99,
+  "tail": 0.04,
+  "heard": "The first bet was a chip for games.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.91,
+    "lastw": 0.19,
+    "med": 139.4,
+    "live": 5.19,
+    "endr": 0.99,
+    "tail": 0.14,
+    "heard": "The first bet was a chip for games.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/005.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.14,
+    "med": 164.9,
+    "live": 3.32,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "The first bet was a chip for games.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/005_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.16,
+    "med": 144.8,
+    "live": 5.61,
+    "endr": 0.99,
+    "tail": 0.04,
+    "heard": "The first bet was a chip for games.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/005_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.13,
+    "med": 285.4,
+    "live": 0.0,
+    "endr": 1.0,
+    "tail": 0.04,
+    "heard": "The first bet was a chip for games.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/005_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 6,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/006_3000.wav",
+  "acc": 0.971,
+  "clar": 0.79,
+  "lastw": 0.15,
+  "med": 144.4,
+  "live": 4.24,
+  "endr": 0.64,
+  "tail": 0.06,
+  "heard": "second. The second was CUDA, a way for programmers to use that chip for far more than games.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.81,
+    "lastw": 0.14,
+    "med": 124.6,
+    "live": 5.25,
+    "endr": 0.66,
+    "tail": 0.26,
+    "heard": "The second was CUDA, a way for programmers to use that chip for far more than games.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/006.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.85,
+    "lastw": 0.15,
+    "med": 134.7,
+    "live": 4.32,
+    "endr": 0.84,
+    "tail": 0.06,
+    "heard": "The second was CUDA, a way for programmers to use that chip for far more than games.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/006_2000.wav"
+   },
+   {
+    "acc": 0.971,
+    "clar": 0.79,
+    "lastw": 0.15,
+    "med": 144.4,
+    "live": 4.24,
+    "endr": 0.64,
+    "tail": 0.06,
+    "heard": "second. The second was CUDA, a way for programmers to use that chip for far more than games.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/006_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.78,
+    "lastw": 0.14,
+    "med": 143.1,
+    "live": 4.38,
+    "endr": 0.75,
+    "tail": 0.15,
+    "heard": "The second was CUDA, a way for programmers to use that chip for far more than games.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/006_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 7,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/007_4000.wav",
+  "acc": 0.909,
+  "clar": 0.59,
+  "lastw": 0.107,
+  "med": 138.6,
+  "live": 4.16,
+  "endr": 0.81,
+  "tail": 0.02,
+  "heard": "The third was the data center, a building full of computers.",
+  "all": [
+   {
+    "acc": 0.909,
+    "clar": 0.39,
+    "lastw": 0.127,
+    "med": 127.9,
+    "live": 2.46,
+    "endr": 1.0,
+    "tail": 0.03,
+    "heard": "The third was the data center, a building full of computers.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/007.wav"
+   },
+   {
+    "acc": 0.909,
+    "clar": 0.57,
+    "lastw": 0.113,
+    "med": 149.5,
+    "live": 3.83,
+    "endr": 1.03,
+    "tail": 0.19,
+    "heard": "The third was the data center, a building full of computers.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/007_2000.wav"
+   },
+   {
+    "acc": 0.909,
+    "clar": 0.59,
+    "lastw": 0.107,
+    "med": 138.6,
+    "live": 4.16,
+    "endr": 0.81,
+    "tail": 0.02,
+    "heard": "The third was the data center, a building full of computers.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/007_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 8,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/008_3000.wav",
+  "acc": 1.0,
+  "clar": 0.69,
+  "lastw": 0.27,
+  "med": 140.3,
+  "live": 3.82,
+  "endr": 0.98,
+  "tail": 0.03,
+  "heard": "Along the way, we'll do the sums ourselves, from Nvidia's own filings.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.54,
+    "lastw": 0.21,
+    "med": 157.4,
+    "live": 3.64,
+    "endr": 1.81,
+    "tail": 0.3,
+    "heard": "Along the way, we'll do the sums ourselves from NVIDIA's own filings.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/008.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.74,
+    "lastw": 0.23,
+    "med": 144.8,
+    "live": 2.47,
+    "endr": 1.04,
+    "tail": 0.05,
+    "heard": "Along the way, we'll do the sums ourselves from NVIDIA's own filings.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/008_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.69,
+    "lastw": 0.27,
+    "med": 140.3,
+    "live": 3.82,
+    "endr": 0.98,
+    "tail": 0.03,
+    "heard": "Along the way, we'll do the sums ourselves, from Nvidia's own filings.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/008_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.49,
+    "lastw": 0.23,
+    "med": 149.0,
+    "live": 4.56,
+    "endr": 0.7,
+    "tail": 0.1,
+    "heard": "Along the way, we'll do the sums ourselves from NVIDIA's own filings.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/008_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 9,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/009_2000.wav",
+  "acc": 1.0,
+  "clar": 0.77,
+  "lastw": 0.16,
+  "med": 136.3,
+  "live": 4.09,
+  "endr": 0.86,
+  "tail": 0.18,
+  "heard": "NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic  3D graphics on personal computers.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.49,
+    "lastw": 0.153,
+    "med": 141.9,
+    "live": 4.4,
+    "endr": 0.7,
+    "tail": 0.08,
+    "heard": "NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic  3D graphics on personal computers.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/009.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.77,
+    "lastw": 0.16,
+    "med": 136.3,
+    "live": 4.09,
+    "endr": 0.86,
+    "tail": 0.18,
+    "heard": "NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic  3D graphics on personal computers.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/009_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.16,
+    "med": 139.8,
+    "live": 4.5,
+    "endr": 2.04,
+    "tail": 0.24,
+    "heard": "NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic  3D graphics on personal computers.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/009_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.147,
+    "med": 133.9,
+    "live": 3.46,
+    "endr": 0.87,
+    "tail": 0.21,
+    "heard": "NVIDIA began in 1993 in a Denny's booth,  where three friends planned a chip for realistic 3D graphics on personal computers.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/009_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 10,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/010_3000.wav",
+  "acc": 0.778,
+  "clar": 0.73,
+  "lastw": 0.36,
+  "med": 151.6,
+  "live": 4.18,
+  "endr": 1.0,
+  "tail": 0.32,
+  "heard": "They were Jensen Huang, Chris Malachowski, and Curtis Priam.",
+  "all": [
+   {
+    "acc": 0.778,
+    "clar": 0.67,
+    "lastw": 0.44,
+    "med": 142.3,
+    "live": 3.24,
+    "endr": 1.05,
+    "tail": 0.02,
+    "heard": "They were Jensen Huang, Chris Malachowski, and Curtis Priam.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/010.wav"
+   },
+   {
+    "acc": 0.778,
+    "clar": 0.66,
+    "lastw": 0.42,
+    "med": 145.2,
+    "live": 3.65,
+    "endr": 1.43,
+    "tail": 0.1,
+    "heard": "They were Jensen Huang, Chris Malachowski, and Curtis Priam.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/010_2000.wav"
+   },
+   {
+    "acc": 0.778,
+    "clar": 0.73,
+    "lastw": 0.36,
+    "med": 151.6,
+    "live": 4.18,
+    "endr": 1.0,
+    "tail": 0.32,
+    "heard": "They were Jensen Huang, Chris Malachowski, and Curtis Priam.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/010_3000.wav"
+   },
+   {
+    "acc": 0.778,
+    "clar": 0.47,
+    "lastw": 0.44,
+    "med": 149.0,
+    "live": 2.19,
+    "endr": 1.09,
+    "tail": 0.1,
+    "heard": "They were Jensen Huang, Chris Malekowski, and Curtis Priam.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/010_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 11,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/011_3000.wav",
+  "acc": 1.0,
+  "clar": 1.0,
+  "lastw": 0.19,
+  "med": 138.6,
+  "live": 4.27,
+  "endr": 0.95,
+  "tail": 0.09,
+  "heard": "Huang lived nearby with his wife and children.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 1.0,
+    "lastw": 0.17,
+    "med": 119.3,
+    "live": 3.21,
+    "endr": 0.88,
+    "tail": 0.28,
+    "heard": "Huang lived nearby with his wife and children.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/011_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 1.0,
+    "lastw": 0.19,
+    "med": 138.6,
+    "live": 4.27,
+    "endr": 0.95,
+    "tail": 0.09,
+    "heard": "Huang lived nearby with his wife and children.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/011_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.15,
+    "med": 132.4,
+    "live": 3.96,
+    "endr": 0.86,
+    "tail": 0.14,
+    "heard": "Huang lived nearby with his wife and children.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/011_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 12,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/012_3000.wav",
+  "acc": 1.0,
+  "clar": 0.93,
+  "lastw": 0.16,
+  "med": 149.5,
+  "live": 4.7,
+  "endr": 0.92,
+  "tail": 0.28,
+  "heard": "He knew the chain from the inside because at 15 his first job had been at a Denny's in Portland.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.58,
+    "lastw": 0.18,
+    "med": 133.1,
+    "live": 3.9,
+    "endr": 1.35,
+    "tail": 0.07,
+    "heard": "he knew the chain from the inside because at 15 his first job had been at a Denny's  in Portland.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/012.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.13,
+    "med": 143.1,
+    "live": 4.25,
+    "endr": 0.95,
+    "tail": 0.1,
+    "heard": "He knew the chain from the inside because at 15, his first job had been at a Denny's in Portland.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/012_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.16,
+    "med": 149.5,
+    "live": 4.7,
+    "endr": 0.92,
+    "tail": 0.28,
+    "heard": "He knew the chain from the inside because at 15 his first job had been at a Denny's in Portland.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/012_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.49,
+    "lastw": 0.15,
+    "med": 138.6,
+    "live": 4.5,
+    "endr": 0.8,
+    "tail": 0.22,
+    "heard": "He knew the chain from the inside because at 15 his first job had been at a Denny's in Portland.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/012_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 13,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/013_4000.wav",
+  "acc": 1.0,
+  "clar": 0.59,
+  "lastw": 0.127,
+  "med": 164.9,
+  "live": 5.47,
+  "endr": 0.65,
+  "tail": 0.04,
+  "heard": "I was a dishwasher, I was a busboy, I waited tables,\" he later recalled.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.133,
+    "med": 121.4,
+    "live": 3.42,
+    "endr": 0.98,
+    "tail": 0.06,
+    "heard": "I was a dishwasher, I was a busboy, I waited tables, he later recalled.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/013.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.61,
+    "lastw": 0.127,
+    "med": 117.9,
+    "live": 2.99,
+    "endr": 0.9,
+    "tail": 0.11,
+    "heard": "I was a dishwasher, I was a busboy, I waited tables,\" he later recalled.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/013_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.59,
+    "lastw": 0.127,
+    "med": 164.9,
+    "live": 5.47,
+    "endr": 0.65,
+    "tail": 0.04,
+    "heard": "I was a dishwasher, I was a busboy, I waited tables,\" he later recalled.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/013_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 14,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/014_3000.wav",
+  "acc": 0.889,
+  "clar": 0.98,
+  "lastw": 0.26,
+  "med": 143.1,
+  "live": 5.08,
+  "endr": 0.85,
+  "tail": 0.07,
+  "heard": "And, he added, no one can carry more coffee cups than I can.",
+  "all": [
+   {
+    "acc": 0.889,
+    "clar": 0.98,
+    "lastw": 0.28,
+    "med": 132.0,
+    "live": 3.29,
+    "endr": 0.96,
+    "tail": 0.05,
+    "heard": "And, he added, no one can carry more coffee cups than I can.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/014.wav"
+   },
+   {
+    "acc": 0.889,
+    "clar": 0.98,
+    "lastw": 0.3,
+    "med": 140.3,
+    "live": 5.31,
+    "endr": 0.86,
+    "tail": 0.07,
+    "heard": "And, he added, no one can carry more coffee cups than I can.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/014_2000.wav"
+   },
+   {
+    "acc": 0.889,
+    "clar": 0.98,
+    "lastw": 0.26,
+    "med": 143.1,
+    "live": 5.08,
+    "endr": 0.85,
+    "tail": 0.07,
+    "heard": "And, he added, no one can carry more coffee cups than I can.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/014_3000.wav"
+   },
+   {
+    "acc": 0.889,
+    "clar": 0.96,
+    "lastw": 0.32,
+    "med": 141.1,
+    "live": 4.32,
+    "endr": 0.74,
+    "tail": 0.17,
+    "heard": "And, he added, no one can carry more coffee cups than I can.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/014_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 15,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/015.wav",
+  "acc": 0.933,
+  "clar": 0.99,
+  "lastw": 0.22,
+  "med": 145.2,
+  "live": 4.78,
+  "endr": 1.0,
+  "tail": 0.17,
+  "heard": "The place suited them, he said, because it had all the coffee you could drink and no one could chase you out.",
+  "all": [
+   {
+    "acc": 0.933,
+    "clar": 0.99,
+    "lastw": 0.22,
+    "med": 145.2,
+    "live": 4.78,
+    "endr": 1.0,
+    "tail": 0.17,
+    "heard": "The place suited them, he said, because it had all the coffee you could drink and no one could chase you out.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/015.wav"
+   },
+   {
+    "acc": 0.933,
+    "clar": 0.98,
+    "lastw": 0.24,
+    "med": 142.3,
+    "live": 5.37,
+    "endr": 2.01,
+    "tail": 0.22,
+    "heard": "The place suited them, he said, because it had all the coffee you could drink and no one could chase you out.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/015_2000.wav"
+   },
+   {
+    "acc": 0.933,
+    "clar": 0.97,
+    "lastw": 0.22,
+    "med": 137.4,
+    "live": 4.53,
+    "endr": 0.75,
+    "tail": 0.12,
+    "heard": "The place suited them, he said, because it had all the coffee you could drink and no one could chase you out.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/015_3000.wav"
+   },
+   {
+    "acc": 0.933,
+    "clar": 0.91,
+    "lastw": 0.2,
+    "med": 148.6,
+    "live": 4.46,
+    "endr": 0.82,
+    "tail": 0.13,
+    "heard": "The place suited them, he said, because it had all the coffee you could drink and no one could chase you out.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/015_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 16,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/016.wav",
+  "acc": 1.0,
+  "clar": 0.9,
+  "lastw": 0.235,
+  "med": 141.1,
+  "live": 4.4,
+  "endr": 1.0,
+  "tail": 0.08,
+  "heard": "Huang had designed microprocessors at AMD, while the other two had designed graphics  systems at Sun Microsystems.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.9,
+    "lastw": 0.235,
+    "med": 141.1,
+    "live": 4.4,
+    "endr": 1.0,
+    "tail": 0.08,
+    "heard": "Huang had designed microprocessors at AMD, while the other two had designed graphics  systems at Sun Microsystems.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/016.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.66,
+    "lastw": 0.24,
+    "med": 127.1,
+    "live": 4.83,
+    "endr": 2.24,
+    "tail": 0.3,
+    "heard": "Huang had designed microprocessors at AMD, while the other two had designed graphics  systems at Sun Microsystems.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/016_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.69,
+    "lastw": 0.24,
+    "med": 133.1,
+    "live": 4.99,
+    "endr": 2.14,
+    "tail": 0.22,
+    "heard": "Huang had designed microprocessors at AMD, while the other two had designed graphics  systems at Sun Microsystems.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/016_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 17,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/017.wav",
+  "acc": 1.0,
+  "clar": 0.86,
+  "lastw": 0.125,
+  "med": 139.4,
+  "live": 4.31,
+  "endr": 0.95,
+  "tail": 0.13,
+  "heard": "From the first day, Huang ran the company as its chief executive.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.86,
+    "lastw": 0.125,
+    "med": 139.4,
+    "live": 4.31,
+    "endr": 0.95,
+    "tail": 0.13,
+    "heard": "From the first day, Huang ran the company as its chief executive.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/017.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.13,
+    "med": 133.1,
+    "live": 3.41,
+    "endr": 0.91,
+    "tail": 0.14,
+    "heard": "From the first day, Huang ran the company as its chief executive.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/017_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.85,
+    "lastw": 0.155,
+    "med": 159.3,
+    "live": 4.01,
+    "endr": 1.0,
+    "tail": 0.15,
+    "heard": "From the first day, Huang ran the company as its chief executive.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/017_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.87,
+    "lastw": 0.12,
+    "med": 149.5,
+    "live": 3.9,
+    "endr": 1.0,
+    "tail": 0.08,
+    "heard": "From the first day, Huang ran the company as its chief executive.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/017_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 18,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/018_4000.wav",
+  "acc": 0.857,
+  "clar": 0.96,
+  "lastw": 0.84,
+  "med": 141.9,
+  "live": 3.35,
+  "endr": 0.96,
+  "tail": 0.17,
+  "heard": "Their first chip, the NV-1, came out in May 1995.",
+  "all": [
+   {
+    "acc": 0.857,
+    "clar": 0.95,
+    "lastw": 0.98,
+    "med": 152.1,
+    "live": 3.82,
+    "endr": 0.82,
+    "tail": 0.13,
+    "heard": "Their first chip, the NV-1, came out in May 1995.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/018.wav"
+   },
+   {
+    "acc": 0.857,
+    "clar": 0.81,
+    "lastw": 0.82,
+    "med": 135.5,
+    "live": 3.31,
+    "endr": 0.82,
+    "tail": 0.03,
+    "heard": "Their first chip, the NV-1, came out in May 1995.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/018_2000.wav"
+   },
+   {
+    "acc": 0.857,
+    "clar": 0.95,
+    "lastw": 0.78,
+    "med": 155.6,
+    "live": 3.88,
+    "endr": 0.86,
+    "tail": 0.16,
+    "heard": "Their first chip, the NV-1, came out in May 1995.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/018_3000.wav"
+   },
+   {
+    "acc": 0.857,
+    "clar": 0.96,
+    "lastw": 0.84,
+    "med": 141.9,
+    "live": 3.35,
+    "endr": 0.96,
+    "tail": 0.17,
+    "heard": "Their first chip, the NV-1, came out in May 1995.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/018_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 19,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/019_3000.wav",
+  "acc": 1.0,
+  "clar": 0.99,
+  "lastw": 0.23,
+  "med": 145.2,
+  "live": 3.59,
+  "endr": 1.0,
+  "tail": 0.1,
+  "heard": "NVIDIA built it so that its own way of drawing 3D would become the industry's standard.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.23,
+    "med": 145.2,
+    "live": 3.59,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "NVIDIA built it so that its own way of drawing 3D would become the industry's standard.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/019_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 20,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/020_2000.wav",
+  "acc": 1.0,
+  "clar": 0.96,
+  "lastw": 0.34,
+  "med": 149.0,
+  "live": 4.57,
+  "endr": 0.9,
+  "tail": 0.06,
+  "heard": "In graphics, a standard is the set of software instructions that games are written for.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.34,
+    "med": 149.0,
+    "live": 4.57,
+    "endr": 0.9,
+    "tail": 0.06,
+    "heard": "In graphics, a standard is the set of software instructions that games are written for.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/020_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.76,
+    "lastw": 0.34,
+    "med": 143.5,
+    "live": 3.58,
+    "endr": 0.74,
+    "tail": 0.04,
+    "heard": "In graphics, a standard is the set of software instructions that games are written for.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/020_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.88,
+    "lastw": 0.32,
+    "med": 120.0,
+    "live": 2.74,
+    "endr": 1.02,
+    "tail": 0.01,
+    "heard": "In graphics, a standard is the set of software instructions that games are written for.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/020_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 21,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/021_4000.wav",
+  "acc": 1.0,
+  "clar": 1.0,
+  "lastw": 0.22,
+  "med": 160.6,
+  "live": 5.54,
+  "endr": 0.95,
+  "tail": 0.06,
+  "heard": "It didn't work out that way.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 1.0,
+    "lastw": 0.24,
+    "med": 177.7,
+    "live": 2.3,
+    "endr": 0.91,
+    "tail": 0.17,
+    "heard": "It didn't work out that way.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/021.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.24,
+    "med": 150.3,
+    "live": 5.18,
+    "endr": 1.9,
+    "tail": 0.24,
+    "heard": "It didn't work out that way.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/021_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 1.0,
+    "lastw": 0.26,
+    "med": 212.6,
+    "live": 1.46,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "It didn't work out that way.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/021_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 1.0,
+    "lastw": 0.22,
+    "med": 160.6,
+    "live": 5.54,
+    "endr": 0.95,
+    "tail": 0.06,
+    "heard": "It didn't work out that way.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/021_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 22,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/022_3000.wav",
+  "acc": 1.0,
+  "clar": 0.75,
+  "lastw": 0.16,
+  "med": 133.1,
+  "live": 3.32,
+  "endr": 0.96,
+  "tail": 0.22,
+  "heard": "By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL,  and NV1 sales fell away.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.72,
+    "lastw": 0.12,
+    "med": 144.4,
+    "live": 3.07,
+    "endr": 1.98,
+    "tail": 0.16,
+    "heard": "By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL,  and NV1 sales fell away.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/022.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.75,
+    "lastw": 0.16,
+    "med": 133.1,
+    "live": 3.32,
+    "endr": 0.96,
+    "tail": 0.22,
+    "heard": "By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL,  and NV1 sales fell away.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/022_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 23,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/023_3000.wav",
+  "acc": 1.0,
+  "clar": 0.89,
+  "lastw": 0.24,
+  "med": 140.3,
+  "live": 5.12,
+  "endr": 0.89,
+  "tail": 0.18,
+  "heard": "NVIDIA had also won a key early contract to help Sega build a games console.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.24,
+    "med": 140.3,
+    "live": 5.12,
+    "endr": 0.89,
+    "tail": 0.18,
+    "heard": "NVIDIA had also won a key early contract to help Sega build a games console.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/023_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 24,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/024_3000.wav",
+  "acc": 1.0,
+  "clar": 0.9,
+  "lastw": 0.14,
+  "med": 140.3,
+  "live": 4.48,
+  "endr": 0.81,
+  "tail": 0.07,
+  "heard": "As the industry changed fast, it had to give that contract up,  and it came close to bankruptcy, which Sega's leaders helped it avoid.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.86,
+    "lastw": 0.15,
+    "med": 184.0,
+    "live": 3.97,
+    "endr": 0.74,
+    "tail": 0.29,
+    "heard": "As the industry changed fast, it had to give that contract up,  and it came close to bankruptcy, which Sega's leaders helped it avoid.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/024.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.88,
+    "lastw": 0.14,
+    "med": 162.0,
+    "live": 2.64,
+    "endr": 0.93,
+    "tail": 0.18,
+    "heard": "As the industry changed fast, it had to give that contract up, and it came close to bankruptcy,  which Sega's leaders helped it avoid.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/024_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.9,
+    "lastw": 0.14,
+    "med": 140.3,
+    "live": 4.48,
+    "endr": 0.81,
+    "tail": 0.07,
+    "heard": "As the industry changed fast, it had to give that contract up,  and it came close to bankruptcy, which Sega's leaders helped it avoid.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/024_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.85,
+    "lastw": 0.13,
+    "med": 156.5,
+    "live": 3.54,
+    "endr": 1.82,
+    "tail": 0.12,
+    "heard": "As the industry changed fast, it had to give that contract up, and it came close to bankruptcy, which Sega's leaders helped it avoid.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/024_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 25,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/025.wav",
+  "acc": 0.927,
+  "clar": 0.62,
+  "lastw": 0.25,
+  "med": 146.9,
+  "live": 4.03,
+  "endr": 0.86,
+  "tail": 0.1,
+  "heard": "Years later, in 2023, Huang told graduates in Taipei, confronting our mistake and, with  humility, asking for help, saved NVIDIA.",
+  "all": [
+   {
+    "acc": 0.927,
+    "clar": 0.62,
+    "lastw": 0.25,
+    "med": 146.9,
+    "live": 4.03,
+    "endr": 0.86,
+    "tail": 0.1,
+    "heard": "Years later, in 2023, Huang told graduates in Taipei, confronting our mistake and, with  humility, asking for help, saved NVIDIA.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/025.wav"
+   },
+   {
+    "acc": 0.927,
+    "clar": 0.12,
+    "lastw": 0.17,
+    "med": 135.9,
+    "live": 3.94,
+    "endr": 0.78,
+    "tail": 0.1,
+    "heard": "Years later, in 2023, Huang told graduates in Taipei,  confronting our mistake and, with humility, asking for help saved NVIDIA.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/025_2000.wav"
+   },
+   {
+    "acc": 0.927,
+    "clar": 0.63,
+    "lastw": 0.21,
+    "med": 144.8,
+    "live": 3.85,
+    "endr": 0.94,
+    "tail": 0.06,
+    "heard": "Years later, in 2023, Huang told graduates in Taipei, confronting our mistake and, with  humility, asking for help, saved NVIDIA.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/025_3000.wav"
+   },
+   {
+    "acc": 0.927,
+    "clar": 0.33,
+    "lastw": 0.22,
+    "med": 148.2,
+    "live": 4.8,
+    "endr": 0.74,
+    "tail": 0.16,
+    "heard": "Years later, in 2023, Huang told graduates in Taipei confronting our mistake and, with  humility, asking for help saved NVIDIA.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/025_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 26,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/026.wav",
+  "acc": 1.0,
+  "clar": 0.63,
+  "lastw": 0.22,
+  "med": 143.1,
+  "live": 3.86,
+  "endr": 0.82,
+  "tail": 0.06,
+  "heard": "Back then, with Huang in charge, Nvidia switched to the standard that had beaten it.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.63,
+    "lastw": 0.22,
+    "med": 143.1,
+    "live": 3.86,
+    "endr": 0.82,
+    "tail": 0.06,
+    "heard": "Back then, with Huang in charge, Nvidia switched to the standard that had beaten it.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/026.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.29,
+    "lastw": 0.26,
+    "med": 137.8,
+    "live": 3.55,
+    "endr": 0.86,
+    "tail": 0.1,
+    "heard": "Back then, with Huang in charge, NVIDIA switched to the standard that had beaten it.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/026_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.61,
+    "lastw": 0.26,
+    "med": 141.9,
+    "live": 4.28,
+    "endr": 1.34,
+    "tail": 0.1,
+    "heard": "Back then, with Huang in charge, NVIDIA switched to the standard that had beaten it.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/026_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.53,
+    "lastw": 0.26,
+    "med": 140.3,
+    "live": 3.46,
+    "endr": 0.91,
+    "tail": 0.1,
+    "heard": "Back then, with Huang in charge, Nvidia switched to the standard that had beaten it.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/026_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 27,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/027_3000.wav",
+  "acc": 0.944,
+  "clar": 0.73,
+  "lastw": 0.51,
+  "med": 133.5,
+  "live": 3.47,
+  "endr": 0.87,
+  "tail": 0.19,
+  "heard": "Its next chip, the Reva 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.",
+  "all": [
+   {
+    "acc": 0.944,
+    "clar": 0.62,
+    "lastw": 0.71,
+    "med": 138.6,
+    "live": 4.52,
+    "endr": 0.97,
+    "tail": 0.02,
+    "heard": "Its next chip, the Reva 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/027.wav"
+   },
+   {
+    "acc": 0.944,
+    "clar": 0.64,
+    "lastw": 0.43,
+    "med": 133.9,
+    "live": 3.5,
+    "endr": 0.89,
+    "tail": 0.13,
+    "heard": "Its next chip, the Reva 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/027_2000.wav"
+   },
+   {
+    "acc": 0.944,
+    "clar": 0.73,
+    "lastw": 0.51,
+    "med": 133.5,
+    "live": 3.47,
+    "endr": 0.87,
+    "tail": 0.19,
+    "heard": "Its next chip, the Reva 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/027_3000.wav"
+   },
+   {
+    "acc": 0.944,
+    "clar": 0.49,
+    "lastw": 0.47,
+    "med": 137.0,
+    "live": 3.43,
+    "endr": 0.83,
+    "tail": 0.18,
+    "heard": "Its next chip, the Revol 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/027_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 28,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/028.wav",
+  "acc": 1.0,
+  "clar": 0.96,
+  "lastw": 0.8,
+  "med": 133.9,
+  "live": 3.94,
+  "endr": 0.75,
+  "tail": 0.09,
+  "heard": "The company had lost money every year since it started, and that run of losses ended only  in the last months of 1997.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.8,
+    "med": 133.9,
+    "live": 3.94,
+    "endr": 0.75,
+    "tail": 0.09,
+    "heard": "The company had lost money every year since it started, and that run of losses ended only  in the last months of 1997.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/028.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.68,
+    "med": 142.7,
+    "live": 4.02,
+    "endr": 0.78,
+    "tail": 0.04,
+    "heard": "The company had lost money every year since it started, and that run of losses ended only  in the last months of 1997.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/028_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.64,
+    "med": 133.9,
+    "live": 3.51,
+    "endr": 0.76,
+    "tail": 0.06,
+    "heard": "The company had lost money every year since it started,  and that run of losses ended only in the last months of 1997.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/028_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.76,
+    "med": 138.2,
+    "live": 3.54,
+    "endr": 0.73,
+    "tail": 0.25,
+    "heard": "The company had lost money every year since it started,  and that run of losses ended only in the last months of 1997.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/028_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 29,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/029_4000.wav",
+  "acc": 0.97,
+  "clar": 0.4,
+  "lastw": 0.46,
+  "med": 142.7,
+  "live": 4.57,
+  "endr": 0.79,
+  "tail": 0.22,
+  "heard": "That year, two companies that made graphics boards bought 63 and 31% of everything Nvidia sold.",
+  "all": [
+   {
+    "acc": 0.97,
+    "clar": 0.54,
+    "lastw": 0.46,
+    "med": 155.2,
+    "live": 4.39,
+    "endr": 0.97,
+    "tail": 0.1,
+    "heard": "That year, two companies that made graphics boards bought 63% and 31% of everything Nvidia sold.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/029.wav"
+   },
+   {
+    "acc": 0.97,
+    "clar": 0.53,
+    "lastw": 0.44,
+    "med": 174.7,
+    "live": 3.98,
+    "endr": 0.97,
+    "tail": 0.1,
+    "heard": "That year, two companies that made graphics boards bought 63 and 31% of everything NVIDIA sold.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/029_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.4,
+    "lastw": 0.46,
+    "med": 146.9,
+    "live": 3.69,
+    "endr": 0.89,
+    "tail": 0.09,
+    "heard": "That year, two companies that made graphics boards bought 63 and 31 percent of everything  Nvidia sold.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/029_3000.wav"
+   },
+   {
+    "acc": 0.97,
+    "clar": 0.4,
+    "lastw": 0.46,
+    "med": 142.7,
+    "live": 4.57,
+    "endr": 0.79,
+    "tail": 0.22,
+    "heard": "That year, two companies that made graphics boards bought 63 and 31% of everything Nvidia sold.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/029_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 30,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/030.wav",
+  "acc": 1.0,
+  "clar": 0.66,
+  "lastw": 0.96,
+  "med": 140.7,
+  "live": 4.46,
+  "endr": 0.85,
+  "tail": 0.08,
+  "heard": "Its shares began trading on 22 January 1999.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.66,
+    "lastw": 0.96,
+    "med": 140.7,
+    "live": 4.46,
+    "endr": 0.85,
+    "tail": 0.08,
+    "heard": "Its shares began trading on 22 January 1999.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/030.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.58,
+    "lastw": 0.74,
+    "med": 142.7,
+    "live": 2.81,
+    "endr": 0.86,
+    "tail": 0.08,
+    "heard": "Its shares began trading on 22 January 1999.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/030_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.72,
+    "lastw": 0.88,
+    "med": 125.3,
+    "live": 4.27,
+    "endr": 0.89,
+    "tail": 0.06,
+    "heard": "Its shares began trading on 22 January 1999.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/030_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.75,
+    "lastw": 0.94,
+    "med": 140.3,
+    "live": 3.26,
+    "endr": 0.89,
+    "tail": 0.11,
+    "heard": "Its shares began trading on 22 January 1999.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/030_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 31,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/031_3000.wav",
+  "acc": 1.0,
+  "clar": 0.34,
+  "lastw": 0.24,
+  "med": 142.7,
+  "live": 4.24,
+  "endr": 0.8,
+  "tail": 0.12,
+  "heard": "In August 1999 came the GeForce 256, which NVIDIA called the world's first GPU, short  for Graphics Processing Unit.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.32,
+    "lastw": 0.23,
+    "med": 139.0,
+    "live": 4.27,
+    "endr": 0.77,
+    "tail": 0.08,
+    "heard": "In August 1999 came the GeForce 256, which NVIDIA called the world's first GPU, short for graphics processing unit.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/031.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.32,
+    "lastw": 0.24,
+    "med": 130.9,
+    "live": 4.41,
+    "endr": 0.84,
+    "tail": 0.06,
+    "heard": "In August 1999 came the GeForce 256, which NVIDIA called the world's first GPU,  short for Graphics Processing Unit.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/031_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.34,
+    "lastw": 0.24,
+    "med": 142.7,
+    "live": 4.24,
+    "endr": 0.8,
+    "tail": 0.12,
+    "heard": "In August 1999 came the GeForce 256, which NVIDIA called the world's first GPU, short  for Graphics Processing Unit.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/031_3000.wav"
+   },
+   {
+    "acc": 0.973,
+    "clar": 0.39,
+    "lastw": 0.2,
+    "med": 137.8,
+    "live": 3.62,
+    "endr": 0.77,
+    "tail": 0.06,
+    "heard": "August 1999 came the GeForce 256, which NVIDIA called the world's first GPU, short for  Graphics Processing Unit.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/031_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 32,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/032.wav",
+  "acc": 1.0,
+  "clar": 0.97,
+  "lastw": 0.12,
+  "med": 151.6,
+  "live": 3.84,
+  "endr": 1.0,
+  "tail": 0.14,
+  "heard": "Then, the company whose standard had won became a customer.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.12,
+    "med": 151.6,
+    "live": 3.84,
+    "endr": 1.0,
+    "tail": 0.14,
+    "heard": "Then, the company whose standard had won became a customer.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/032.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.093,
+    "med": 145.2,
+    "live": 5.46,
+    "endr": 1.01,
+    "tail": 0.22,
+    "heard": "Then the company, whose standard had won, became a customer.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/032_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.113,
+    "med": 139.0,
+    "live": 3.51,
+    "endr": 1.06,
+    "tail": 0.34,
+    "heard": "Then, the company whose standard had won became a customer.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/032_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.107,
+    "med": 139.4,
+    "live": 4.06,
+    "endr": 1.02,
+    "tail": 0.09,
+    "heard": "Then the company whose standard had won, became a customer.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/032_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 33,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/033_2000.wav",
+  "acc": 0.957,
+  "clar": 0.64,
+  "lastw": 0.12,
+  "med": 151.2,
+  "live": 4.96,
+  "endr": 0.84,
+  "tail": 0.14,
+  "heard": "On 5 March 2000, Microsoft agreed to pay NVIDIA $200 million in advance against chip purchases and for a license to NVIDIA's technology.",
+  "all": [
+   {
+    "acc": 0.957,
+    "clar": 0.42,
+    "lastw": 0.13,
+    "med": 139.4,
+    "live": 5.04,
+    "endr": 0.77,
+    "tail": 0.08,
+    "heard": "On 5 March 2000, Microsoft agreed to pay NVIDIA $200 million in advance against chip purchases  and for a license to NVIDIA's technology.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/033.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.64,
+    "lastw": 0.12,
+    "med": 151.2,
+    "live": 4.96,
+    "endr": 0.84,
+    "tail": 0.14,
+    "heard": "On 5 March 2000, Microsoft agreed to pay NVIDIA $200 million in advance against chip purchases and for a license to NVIDIA's technology.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/033_2000.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.54,
+    "lastw": 0.13,
+    "med": 142.7,
+    "live": 4.12,
+    "endr": 0.81,
+    "tail": 0.2,
+    "heard": "On 5 March 2000, Microsoft agreed to pay Nvidia $200 million in advance  against chip purchases and for a license to Nvidia's technology.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/033_3000.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.4,
+    "lastw": 0.125,
+    "med": 143.1,
+    "live": 4.49,
+    "endr": 1.99,
+    "tail": 0.49,
+    "heard": "On 5 March 2000, Microsoft agreed to pay Nvidia $200 million in advance against chip purchases  and for a license to Nvidia's technology.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/033_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 34,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/034_3000.wav",
+  "acc": 1.0,
+  "clar": 0.54,
+  "lastw": 0.27,
+  "med": 137.8,
+  "live": 4.4,
+  "endr": 0.8,
+  "tail": 0.15,
+  "heard": "The chips were for a product Microsoft was still developing, the Xbox games console.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.48,
+    "lastw": 0.27,
+    "med": 140.7,
+    "live": 3.78,
+    "endr": 2.03,
+    "tail": 0.1,
+    "heard": "The chips were for a product Microsoft was still developing, the Xbox games console.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/034.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.47,
+    "lastw": 0.29,
+    "med": 144.4,
+    "live": 3.27,
+    "endr": 1.09,
+    "tail": 0.26,
+    "heard": "The chips were for a product Microsoft was still developing, the Xbox games console.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/034_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.54,
+    "lastw": 0.27,
+    "med": 137.8,
+    "live": 4.4,
+    "endr": 0.8,
+    "tail": 0.15,
+    "heard": "The chips were for a product Microsoft was still developing, the Xbox games console.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/034_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.64,
+    "lastw": 0.29,
+    "med": 133.1,
+    "live": 2.85,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "The chips were for a product Microsoft was still developing, the Xbox Games console.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/034_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 35,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/035.wav",
+  "acc": 1.0,
+  "clar": 0.41,
+  "lastw": 0.24,
+  "med": 143.1,
+  "live": 4.41,
+  "endr": 0.68,
+  "tail": 0.07,
+  "heard": "From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times  and the first bet, on games, had paid.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.41,
+    "lastw": 0.24,
+    "med": 143.1,
+    "live": 4.41,
+    "endr": 0.68,
+    "tail": 0.07,
+    "heard": "From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times  and the first bet, on games, had paid.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/035.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.48,
+    "lastw": 0.28,
+    "med": 149.5,
+    "live": 3.51,
+    "endr": 1.91,
+    "tail": 0.1,
+    "heard": "From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times,  and the first bet, on games, had paid.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/035_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.42,
+    "lastw": 0.3,
+    "med": 145.2,
+    "live": 3.77,
+    "endr": 0.44,
+    "tail": 0.03,
+    "heard": "From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times  and the first bet on games had paid.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/035_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.54,
+    "lastw": 0.26,
+    "med": 126.4,
+    "live": 3.81,
+    "endr": 1.0,
+    "tail": 0.04,
+    "heard": "From fiscal 1999, the year Nvidia listed, to fiscal 2003, its sales grew about 12 times,  and the first bet, on games, had paid.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/035_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 36,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/036.wav",
+  "acc": 1.0,
+  "clar": 0.76,
+  "lastw": 0.64,
+  "med": 141.1,
+  "live": 3.52,
+  "endr": 1.0,
+  "tail": 0.13,
+  "heard": "The second bet grew out of what made a graphics chip fast.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.76,
+    "lastw": 0.64,
+    "med": 141.1,
+    "live": 3.52,
+    "endr": 1.0,
+    "tail": 0.13,
+    "heard": "The second bet grew out of what made a graphics chip fast.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/036.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.5,
+    "med": 135.5,
+    "live": 3.7,
+    "endr": 1.0,
+    "tail": 0.09,
+    "heard": "The second bet grew out of what made a graphics chip fast.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/036_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.44,
+    "med": 137.8,
+    "live": 4.1,
+    "endr": 1.0,
+    "tail": 0.3,
+    "heard": "The second bet grew out of what made a graphics chip fast.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/036_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.5,
+    "med": 143.5,
+    "live": 3.9,
+    "endr": 1.99,
+    "tail": 0.16,
+    "heard": "The second bet grew out of what made a graphics chip fast.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/036_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 37,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/037_4000.wav",
+  "acc": 1.0,
+  "clar": 0.99,
+  "lastw": 0.38,
+  "med": 142.3,
+  "live": 4.63,
+  "endr": 0.8,
+  "tail": 0.04,
+  "heard": "Instead of working through one long sum step by step,  it works out a great many small sums at the same time.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.46,
+    "med": 147.7,
+    "live": 3.8,
+    "endr": 1.02,
+    "tail": 0.07,
+    "heard": "Instead of working through one long sum step by step, it works out a great many small sums at the same time.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/037.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.42,
+    "med": 161.1,
+    "live": 4.57,
+    "endr": 1.38,
+    "tail": 0.1,
+    "heard": "Instead of working through one long sum step by step, it works out a great many small sums at the same time.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/037_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.34,
+    "med": 141.9,
+    "live": 4.39,
+    "endr": 0.72,
+    "tail": 0.02,
+    "heard": "Instead of working through one long sum step by step, it works out a great many small sums at the same time.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/037_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.38,
+    "med": 142.3,
+    "live": 4.63,
+    "endr": 0.8,
+    "tail": 0.04,
+    "heard": "Instead of working through one long sum step by step,  it works out a great many small sums at the same time.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/037_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 38,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/038_3000.wav",
+  "acc": 1.0,
+  "clar": 0.83,
+  "lastw": 0.173,
+  "med": 152.9,
+  "live": 5.28,
+  "endr": 0.99,
+  "tail": 0.14,
+  "heard": "NVIDIA calls that parallel processing.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.61,
+    "lastw": 0.193,
+    "med": 137.8,
+    "live": 4.59,
+    "endr": 0.66,
+    "tail": 0.22,
+    "heard": "NVIDIA calls that parallel processing.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/038.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.2,
+    "med": 152.9,
+    "live": 4.2,
+    "endr": 1.87,
+    "tail": 0.14,
+    "heard": "NVIDIA calls that parallel processing.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/038_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.173,
+    "med": 152.9,
+    "live": 5.28,
+    "endr": 0.99,
+    "tail": 0.14,
+    "heard": "NVIDIA calls that parallel processing.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/038_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.81,
+    "lastw": 0.18,
+    "med": 132.0,
+    "live": 2.17,
+    "endr": 1.0,
+    "tail": 0.15,
+    "heard": "NVIDIA calls that parallel processing.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/038_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 39,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/039_3000.wav",
+  "acc": 1.0,
+  "clar": 0.89,
+  "lastw": 0.18,
+  "med": 153.4,
+  "live": 5.22,
+  "endr": 0.84,
+  "tail": 0.05,
+  "heard": "Plenty of jobs besides games can be split up the same way if programmers can get at the chip.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.2,
+    "med": 174.2,
+    "live": 4.4,
+    "endr": 0.83,
+    "tail": 0.14,
+    "heard": "plenty of jobs besides games can be split up the same way if programmers can get at  the chip.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/039.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.67,
+    "lastw": 0.2,
+    "med": 141.9,
+    "live": 3.88,
+    "endr": 0.95,
+    "tail": 0.06,
+    "heard": "Plenty of jobs besides games can be split up the same way if programmers can get at  the chip.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/039_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.18,
+    "med": 153.4,
+    "live": 5.22,
+    "endr": 0.84,
+    "tail": 0.05,
+    "heard": "Plenty of jobs besides games can be split up the same way if programmers can get at the chip.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/039_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.22,
+    "med": 122.5,
+    "live": 4.26,
+    "endr": 1.0,
+    "tail": 0.03,
+    "heard": "Plenty of jobs besides games can be split up the same way if programmers can get at the chip.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/039_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 40,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/040.wav",
+  "acc": 1.0,
+  "clar": 0.49,
+  "lastw": 0.21,
+  "med": 152.9,
+  "live": 4.15,
+  "endr": 0.71,
+  "tail": 0.14,
+  "heard": "In November 2006, with Huang still its chief executive, NVIDIA brought out its Geforce  8 chip with something called CUDA.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.49,
+    "lastw": 0.21,
+    "med": 152.9,
+    "live": 4.15,
+    "endr": 0.71,
+    "tail": 0.14,
+    "heard": "In November 2006, with Huang still its chief executive, NVIDIA brought out its Geforce  8 chip with something called CUDA.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/040.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.56,
+    "lastw": 0.3,
+    "med": 142.3,
+    "live": 4.18,
+    "endr": 1.88,
+    "tail": 0.15,
+    "heard": "In November 2006, with Huang still its chief executive,  NVIDIA brought out its GeForce 8 chip with something called CUDA.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/040_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.51,
+    "lastw": 0.26,
+    "med": 144.4,
+    "live": 3.66,
+    "endr": 0.78,
+    "tail": 0.05,
+    "heard": "In November 2006, with Huang still its chief executive,  NVIDIA brought out its GeForce 8 chip with something called CUDA.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/040_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.61,
+    "lastw": 0.31,
+    "med": 159.3,
+    "live": 4.44,
+    "endr": 1.79,
+    "tail": 0.14,
+    "heard": "In November 2006, with Huang still its chief executive,  NVIDIA brought out its GeForce 8 chip with something called CUDA.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/040_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 41,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/041_3000.wav",
+  "acc": 1.0,
+  "clar": 0.97,
+  "lastw": 0.38,
+  "med": 140.3,
+  "live": 5.35,
+  "endr": 1.0,
+  "tail": 0.1,
+  "heard": "NVIDIA said it let programmers, for the first time,  write programs in the C language for its graphics chips.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.38,
+    "med": 149.5,
+    "live": 2.48,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "NVIDIA said it let programmers, for the first time,  write programs in the C language for its graphics chips.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/041.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.34,
+    "med": 148.2,
+    "live": 3.99,
+    "endr": 1.0,
+    "tail": 0.12,
+    "heard": "NVIDIA said, it let programmers, for the first time, write programs in the C language  for its graphics chips.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/041_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.38,
+    "med": 140.3,
+    "live": 5.35,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "NVIDIA said it let programmers, for the first time,  write programs in the C language for its graphics chips.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/041_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.81,
+    "lastw": 0.36,
+    "med": 129.4,
+    "live": 4.44,
+    "endr": 2.21,
+    "tail": 0.24,
+    "heard": "NVIDIA said it let programmers for the first time write programs in the C language for  its graphics chips.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/041_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 42,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/042_3000.wav",
+  "acc": 1.0,
+  "clar": 0.66,
+  "lastw": 0.17,
+  "med": 140.3,
+  "live": 4.19,
+  "endr": 1.0,
+  "tail": 0.25,
+  "heard": "While NVIDIA was building CUDA, its research bill ran far ahead of its profit.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.67,
+    "lastw": 0.17,
+    "med": 156.5,
+    "live": 4.53,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "While NVIDIA was building CUDA, its research bill ran far ahead of its profit.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/042.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.65,
+    "lastw": 0.18,
+    "med": 130.1,
+    "live": 4.08,
+    "endr": 2.19,
+    "tail": 0.16,
+    "heard": "While NVIDIA was building CUDA, its research bill ran far ahead of its profit.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/042_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.66,
+    "lastw": 0.17,
+    "med": 140.3,
+    "live": 4.19,
+    "endr": 1.0,
+    "tail": 0.25,
+    "heard": "While NVIDIA was building CUDA, its research bill ran far ahead of its profit.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/042_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.54,
+    "lastw": 0.18,
+    "med": 142.7,
+    "live": 4.05,
+    "endr": 0.68,
+    "tail": 0.14,
+    "heard": "While NVIDIA was building CUDA, its research bill ran far ahead of its profit.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/042_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 43,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/043_2000.wav",
+  "acc": 1.0,
+  "clar": 0.86,
+  "lastw": 0.36,
+  "med": 143.1,
+  "live": 4.05,
+  "endr": 0.86,
+  "tail": 0.18,
+  "heard": "We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports, then its profit over the same six years.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.85,
+    "lastw": 0.4,
+    "med": 138.6,
+    "live": 3.04,
+    "endr": 2.06,
+    "tail": 0.17,
+    "heard": "We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports,  then its profit over the same six years.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/043.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.86,
+    "lastw": 0.36,
+    "med": 143.1,
+    "live": 4.05,
+    "endr": 0.86,
+    "tail": 0.18,
+    "heard": "We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports, then its profit over the same six years.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/043_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.81,
+    "lastw": 0.42,
+    "med": 139.8,
+    "live": 3.29,
+    "endr": 0.88,
+    "tail": 0.16,
+    "heard": "We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports,  then its profit over the same six years.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/043_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.8,
+    "lastw": 0.36,
+    "med": 145.2,
+    "live": 3.44,
+    "endr": 1.97,
+    "tail": 0.18,
+    "heard": "We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports,  then its profit over the same six years.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/043_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 44,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/044.wav",
+  "acc": 0.895,
+  "clar": 0.4,
+  "lastw": 0.13,
+  "med": 141.1,
+  "live": 3.47,
+  "endr": 0.89,
+  "tail": 0.05,
+  "heard": "divide one by the other, and Nvidia spent about two dollars and fifty cents on research  for every dollar of profit.",
+  "all": [
+   {
+    "acc": 0.895,
+    "clar": 0.4,
+    "lastw": 0.13,
+    "med": 141.1,
+    "live": 3.47,
+    "endr": 0.89,
+    "tail": 0.05,
+    "heard": "divide one by the other, and Nvidia spent about two dollars and fifty cents on research  for every dollar of profit.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/044.wav"
+   }
+  ]
+ },
+ {
+  "line": 45,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/045.wav",
+  "acc": 1.0,
+  "clar": 0.59,
+  "lastw": 0.2,
+  "med": 143.1,
+  "live": 3.94,
+  "endr": 0.76,
+  "tail": 0.14,
+  "heard": "That bill covers all of the company's research, not CUDA alone, and in two of those years,  NVIDIA lost money.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.59,
+    "lastw": 0.2,
+    "med": 143.1,
+    "live": 3.94,
+    "endr": 0.76,
+    "tail": 0.14,
+    "heard": "That bill covers all of the company's research, not CUDA alone, and in two of those years,  NVIDIA lost money.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/045.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.24,
+    "lastw": 0.16,
+    "med": 137.0,
+    "live": 4.64,
+    "endr": 0.81,
+    "tail": 0.09,
+    "heard": "That bill covers all of the company's research, not CUDA alone, and in two of those years  NVIDIA lost money.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/045_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.04,
+    "lastw": 0.17,
+    "med": 139.0,
+    "live": 4.74,
+    "endr": 0.85,
+    "tail": 0.01,
+    "heard": "That bill covers all of the company's research, not CUDA alone, and in two of those years  NVIDIA lost money.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/045_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 46,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/046_3000.wav",
+  "acc": 0.947,
+  "clar": 0.81,
+  "lastw": 0.1,
+  "med": 132.4,
+  "live": 3.26,
+  "endr": 1.0,
+  "tail": 0.13,
+  "heard": "Huang remembered those years in the same Taipei speech, gassed,",
+  "all": [
+   {
+    "acc": 0.947,
+    "clar": 0.81,
+    "lastw": 0.1,
+    "med": 132.4,
+    "live": 3.26,
+    "endr": 1.0,
+    "tail": 0.13,
+    "heard": "Huang remembered those years in the same Taipei speech, gassed,",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/046_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 47,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/047_4000.wav",
+  "acc": 1.0,
+  "clar": 0.95,
+  "lastw": 0.147,
+  "med": 146.0,
+  "live": 3.19,
+  "endr": 1.08,
+  "tail": 0.12,
+  "heard": "We suffered many years of poor performance.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.187,
+    "med": 178.3,
+    "live": 3.09,
+    "endr": 1.11,
+    "tail": 0.22,
+    "heard": "We suffered many years of poor performance.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/047.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.147,
+    "med": 146.0,
+    "live": 3.19,
+    "endr": 1.08,
+    "tail": 0.12,
+    "heard": "We suffered many years of poor performance.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/047_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 48,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/048_4000.wav",
+  "acc": 0.87,
+  "clar": 0.69,
+  "lastw": 0.093,
+  "med": 151.2,
+  "live": 4.17,
+  "endr": 1.0,
+  "tail": 0.09,
+  "heard": "Our shareholders were skeptical of CUDA and preferred we improve profitability.",
+  "all": [
+   {
+    "acc": 0.87,
+    "clar": 0.78,
+    "lastw": 0.097,
+    "med": 168.2,
+    "live": 4.56,
+    "endr": 1.19,
+    "tail": 0.25,
+    "heard": "Our shareholders were skeptical of CUDA and preferred we improve profitability.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/048.wav"
+   },
+   {
+    "acc": 0.87,
+    "clar": 0.84,
+    "lastw": 0.09,
+    "med": 158.3,
+    "live": 4.69,
+    "endr": 1.37,
+    "tail": 0.27,
+    "heard": "Our shareholders were skeptical of CUDA and preferred we improve profitability.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/048_2000.wav"
+   },
+   {
+    "acc": 0.87,
+    "clar": 0.7,
+    "lastw": 0.09,
+    "med": 130.9,
+    "live": 4.69,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "Our shareholders were skeptical of CUDA and preferred we improve profitability.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/048_3000.wav"
+   },
+   {
+    "acc": 0.87,
+    "clar": 0.69,
+    "lastw": 0.093,
+    "med": 151.2,
+    "live": 4.17,
+    "endr": 1.0,
+    "tail": 0.09,
+    "heard": "Our shareholders were skeptical of CUDA and preferred we improve profitability.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/048_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 49,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/049_4000.wav",
+  "acc": 0.957,
+  "clar": 0.95,
+  "lastw": 0.16,
+  "med": 137.8,
+  "live": 4.39,
+  "endr": 0.86,
+  "tail": 0.11,
+  "heard": "Then, in 2012, three researchers at the University of Toronto built a neural network, a program  that learns to recognize images from examples.",
+  "all": [
+   {
+    "acc": 0.957,
+    "clar": 0.97,
+    "lastw": 0.153,
+    "med": 137.8,
+    "live": 3.14,
+    "endr": 0.94,
+    "tail": 0.09,
+    "heard": "Then, in 2012, three researchers at the University of Toronto built a neural network, a program  that learns to recognize images from examples.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/049.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.91,
+    "lastw": 0.173,
+    "med": 138.6,
+    "live": 3.77,
+    "endr": 0.81,
+    "tail": 0.08,
+    "heard": "Then, in 2012, three researchers at the University of Toronto built a neural network, a program  that learns to recognize images from examples.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/049_2000.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.9,
+    "lastw": 0.173,
+    "med": 152.9,
+    "live": 4.36,
+    "endr": 0.95,
+    "tail": 0.23,
+    "heard": "Then, in 2012, three researchers at the University of Toronto built a neural network, a program  that learns to recognize images from examples.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/049_3000.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.95,
+    "lastw": 0.16,
+    "med": 137.8,
+    "live": 4.39,
+    "endr": 0.86,
+    "tail": 0.11,
+    "heard": "Then, in 2012, three researchers at the University of Toronto built a neural network, a program  that learns to recognize images from examples.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/049_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 50,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/050_4000.wav",
+  "acc": 0.882,
+  "clar": 0.51,
+  "lastw": 0.273,
+  "med": 135.5,
+  "live": 3.46,
+  "endr": 0.91,
+  "tail": 0.06,
+  "heard": "They were Alex Krzyzewski, Ilya Sutskever, and Jeffrey Hinton, and their network is now  known as AlexNet.",
+  "all": [
+   {
+    "acc": 0.882,
+    "clar": 0.51,
+    "lastw": 0.2,
+    "med": 131.6,
+    "live": 3.43,
+    "endr": 1.0,
+    "tail": 0.14,
+    "heard": "They were Alex Krzyzewski, Ilya Sutskever, and Jeffrey Hinton, and their network is now known as AlexNet.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/050.wav"
+   },
+   {
+    "acc": 0.882,
+    "clar": 0.37,
+    "lastw": 0.22,
+    "med": 141.1,
+    "live": 5.32,
+    "endr": 2.02,
+    "tail": 0.13,
+    "heard": "They were Alex Krzyzewski, Ilya Sutskever, and Jeffrey Hinton, and their network is now  known as AlexNet.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/050_2000.wav"
+   },
+   {
+    "acc": 0.882,
+    "clar": 0.54,
+    "lastw": 0.2,
+    "med": 125.0,
+    "live": 3.69,
+    "endr": 1.0,
+    "tail": 0.13,
+    "heard": "They were Alex Krzyzewski, Ilya Sutskever, and Jeffrey Hinton, and their network is now  known as AlexNet.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/050_3000.wav"
+   },
+   {
+    "acc": 0.882,
+    "clar": 0.51,
+    "lastw": 0.273,
+    "med": 135.5,
+    "live": 3.46,
+    "endr": 0.91,
+    "tail": 0.06,
+    "heard": "They were Alex Krzyzewski, Ilya Sutskever, and Jeffrey Hinton, and their network is now  known as AlexNet.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/050_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 51,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/051_4000.wav",
+  "acc": 1.0,
+  "clar": 0.55,
+  "lastw": 0.3,
+  "med": 148.6,
+  "live": 3.89,
+  "endr": 0.66,
+  "tail": 0.19,
+  "heard": "The team trained it on two NVIDIA graphics cards,  and because the network was too big for one card, they split it across both.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.48,
+    "lastw": 0.32,
+    "med": 159.7,
+    "live": 4.27,
+    "endr": 0.9,
+    "tail": 0.22,
+    "heard": "The team trained it on two NVIDIA graphics cards,  and because the network was too big for one card, they split it across both.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/051.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.57,
+    "lastw": 0.34,
+    "med": 152.1,
+    "live": 4.22,
+    "endr": 1.0,
+    "tail": 0.14,
+    "heard": "The team trained it on two NVIDIA graphics cards,  and because the network was too big for one card, they split it across both.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/051_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.63,
+    "lastw": 0.36,
+    "med": 158.3,
+    "live": 4.09,
+    "endr": 1.0,
+    "tail": 0.38,
+    "heard": "The team trained it on two NVIDIA graphics cards and because the network was too big for one card, they split it across both.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/051_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.55,
+    "lastw": 0.3,
+    "med": 148.6,
+    "live": 3.89,
+    "endr": 0.66,
+    "tail": 0.19,
+    "heard": "The team trained it on two NVIDIA graphics cards,  and because the network was too big for one card, they split it across both.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/051_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 52,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/052_4000.wav",
+  "acc": 0.903,
+  "clar": 0.52,
+  "lastw": 0.37,
+  "med": 138.6,
+  "live": 4.06,
+  "endr": 0.81,
+  "tail": 0.07,
+  "heard": "They wrote their own code for the training and published it under the name KudaKonvNet.",
+  "all": [
+   {
+    "acc": 0.903,
+    "clar": 0.52,
+    "lastw": 0.37,
+    "med": 138.6,
+    "live": 4.06,
+    "endr": 0.81,
+    "tail": 0.07,
+    "heard": "They wrote their own code for the training and published it under the name KudaKonvNet.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/052_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 53,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/053_2000.wav",
+  "acc": 0.923,
+  "clar": 0.79,
+  "lastw": 0.133,
+  "med": 143.1,
+  "live": 4.49,
+  "endr": 0.96,
+  "tail": 0.21,
+  "heard": "Their paper even said the results could improve by waiting for faster GPUs and bigger datasets to become available.",
+  "all": [
+   {
+    "acc": 0.923,
+    "clar": 0.86,
+    "lastw": 0.133,
+    "med": 134.3,
+    "live": 3.28,
+    "endr": 1.0,
+    "tail": 0.02,
+    "heard": "Their paper even said the results could improve by waiting for faster GPUs and bigger datasets  to become available.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/053.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.79,
+    "lastw": 0.133,
+    "med": 143.1,
+    "live": 4.49,
+    "endr": 0.96,
+    "tail": 0.21,
+    "heard": "Their paper even said the results could improve by waiting for faster GPUs and bigger datasets to become available.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/053_2000.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.84,
+    "lastw": 0.127,
+    "med": 146.5,
+    "live": 3.76,
+    "endr": 0.89,
+    "tail": 0.01,
+    "heard": "Their paper even said the results could improve by waiting for faster GPUs and bigger datasets  to become available.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/053_3000.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.79,
+    "lastw": 0.127,
+    "med": 136.3,
+    "live": 4.14,
+    "endr": 0.83,
+    "tail": 0.11,
+    "heard": "Their paper even said the results could improve by waiting for faster GPUs  and bigger datasets to become available.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/053_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 54,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/054_2000.wav",
+  "acc": 1.0,
+  "clar": 0.67,
+  "lastw": 0.22,
+  "med": 140.3,
+  "live": 4.23,
+  "endr": 0.57,
+  "tail": 0.03,
+  "heard": "AlexNet won that year's ImageNet contest.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.52,
+    "lastw": 0.2,
+    "med": 146.0,
+    "live": 4.83,
+    "endr": 1.48,
+    "tail": 0.03,
+    "heard": "AlexNet won that year's ImageNet contest.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/054.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.67,
+    "lastw": 0.22,
+    "med": 140.3,
+    "live": 4.23,
+    "endr": 0.57,
+    "tail": 0.03,
+    "heard": "AlexNet won that year's ImageNet contest.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/054_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.77,
+    "lastw": 0.22,
+    "med": 124.2,
+    "live": 1.79,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "AlexNet won that year's ImageNet contest.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/054_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.68,
+    "lastw": 0.22,
+    "med": 140.3,
+    "live": 2.41,
+    "endr": 1.0,
+    "tail": 0.01,
+    "heard": "AlexNet won that year's ImageNet contest.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/054_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 55,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/055_2000.wav",
+  "acc": 0.923,
+  "clar": 0.87,
+  "lastw": 0.25,
+  "med": 145.2,
+  "live": 3.93,
+  "endr": 1.0,
+  "tail": 0.1,
+  "heard": "Its error rate was 15.3% against 26.2% for the next best entry.",
+  "all": [
+   {
+    "acc": 0.923,
+    "clar": 0.9,
+    "lastw": 0.24,
+    "med": 146.5,
+    "live": 5.65,
+    "endr": 0.84,
+    "tail": 0.02,
+    "heard": "Its error rate was 15.3%, against 26.2% for the next best entry.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/055.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.87,
+    "lastw": 0.25,
+    "med": 145.2,
+    "live": 3.93,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "Its error rate was 15.3% against 26.2% for the next best entry.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/055_2000.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.85,
+    "lastw": 0.2,
+    "med": 127.9,
+    "live": 3.91,
+    "endr": 0.89,
+    "tail": 0.08,
+    "heard": "Its error rate was 15.3%, against 26.2% for the next best entry.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/055_3000.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.86,
+    "lastw": 0.22,
+    "med": 164.9,
+    "live": 4.45,
+    "endr": 1.66,
+    "tail": 0.35,
+    "heard": "Its error rate was 15.3%, against 26.2% for the next best entry.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/055_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 56,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/056.wav",
+  "acc": 1.0,
+  "clar": 0.66,
+  "lastw": 0.3,
+  "med": 141.1,
+  "live": 5.23,
+  "endr": 0.7,
+  "tail": 0.18,
+  "heard": "NVIDIA's annual report now calls that win the Big Bang moment of AI.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.66,
+    "lastw": 0.3,
+    "med": 141.1,
+    "live": 5.23,
+    "endr": 0.7,
+    "tail": 0.18,
+    "heard": "NVIDIA's annual report now calls that win the Big Bang moment of AI.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/056.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.72,
+    "lastw": 0.22,
+    "med": 135.5,
+    "live": 5.31,
+    "endr": 0.86,
+    "tail": 0.17,
+    "heard": "NVIDIA's annual report now calls that win the Big Bang moment of AI.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/056_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.6,
+    "lastw": 0.26,
+    "med": 150.3,
+    "live": 3.8,
+    "endr": 1.9,
+    "tail": 0.19,
+    "heard": "NVIDIA's annual report now calls that win the Big Bang moment of AI.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/056_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.69,
+    "lastw": 0.26,
+    "med": 138.6,
+    "live": 5.28,
+    "endr": 2.06,
+    "tail": 0.18,
+    "heard": "NVIDIA's annual report now calls that win the Big Bang moment of AI.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/056_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 57,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/057_4000.wav",
+  "acc": 0.889,
+  "clar": 0.77,
+  "lastw": 0.4,
+  "med": 138.2,
+  "live": 5.89,
+  "endr": 0.73,
+  "tail": 0.09,
+  "heard": "It says that CUDA, launched in 2006, opened up its chip's parallel power,  paving the way for the emergence of modern AI.",
+  "all": [
+   {
+    "acc": 0.889,
+    "clar": 0.76,
+    "lastw": 0.36,
+    "med": 136.3,
+    "live": 4.42,
+    "endr": 0.79,
+    "tail": 0.26,
+    "heard": "It says that CUDA, launched in 2006, opened up its chip's parallel power,  paving the way for the emergence of modern AI.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/057_2000.wav"
+   },
+   {
+    "acc": 0.889,
+    "clar": 0.79,
+    "lastw": 0.38,
+    "med": 150.3,
+    "live": 4.5,
+    "endr": 0.79,
+    "tail": 0.02,
+    "heard": "It says that CUDA, launched in 2006, opened up its chip's parallel power,  paving the way for the emergence of modern AI.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/057_3000.wav"
+   },
+   {
+    "acc": 0.889,
+    "clar": 0.77,
+    "lastw": 0.4,
+    "med": 138.2,
+    "live": 5.89,
+    "endr": 0.73,
+    "tail": 0.09,
+    "heard": "It says that CUDA, launched in 2006, opened up its chip's parallel power,  paving the way for the emergence of modern AI.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/057_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 58,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/058_4000.wav",
+  "acc": 0.923,
+  "clar": 0.63,
+  "lastw": 0.21,
+  "med": 144.8,
+  "live": 3.79,
+  "endr": 1.26,
+  "tail": 0.09,
+  "heard": "The third bet was the data center, and at first it barely showed.",
+  "all": [
+   {
+    "acc": 0.923,
+    "clar": 0.78,
+    "lastw": 0.22,
+    "med": 166.8,
+    "live": 5.19,
+    "endr": 1.71,
+    "tail": 0.19,
+    "heard": "The third bet was the data center, and at first it barely showed.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/058.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.79,
+    "lastw": 0.23,
+    "med": 198.3,
+    "live": 4.84,
+    "endr": 1.07,
+    "tail": 0.07,
+    "heard": "The third bet was the data center, and at first it barely showed.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/058_2000.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.72,
+    "lastw": 0.26,
+    "med": 130.1,
+    "live": 5.95,
+    "endr": 1.91,
+    "tail": 0.1,
+    "heard": "The third bet was the data center, and at first, it barely showed.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/058_3000.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.63,
+    "lastw": 0.21,
+    "med": 144.8,
+    "live": 3.79,
+    "endr": 1.26,
+    "tail": 0.09,
+    "heard": "The third bet was the data center, and at first it barely showed.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/058_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 59,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/059_2000.wav",
+  "acc": 0.947,
+  "clar": 0.67,
+  "lastw": 0.14,
+  "med": 138.6,
+  "live": 3.12,
+  "endr": 0.91,
+  "tail": 0.06,
+  "heard": "In the fiscal year after AlexNet's win, data centers still brought in only a small slice of  NVIDIA's sales.",
+  "all": [
+   {
+    "acc": 0.947,
+    "clar": 0.67,
+    "lastw": 0.14,
+    "med": 138.6,
+    "live": 3.12,
+    "endr": 0.91,
+    "tail": 0.06,
+    "heard": "In the fiscal year after AlexNet's win, data centers still brought in only a small slice of  NVIDIA's sales.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/059_2000.wav"
+   },
+   {
+    "acc": 0.947,
+    "clar": 0.48,
+    "lastw": 0.13,
+    "med": 149.5,
+    "live": 3.5,
+    "endr": 0.79,
+    "tail": 0.07,
+    "heard": "In the fiscal year after AlexNet's win, data centers still brought in only a small slice of NVIDIA's sales.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/059_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 60,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/060_2000.wav",
+  "acc": 0.939,
+  "clar": 0.81,
+  "lastw": 0.11,
+  "med": 137.8,
+  "live": 4.49,
+  "endr": 0.85,
+  "tail": 0.13,
+  "heard": "On 5 April 2016, NVIDIA unveiled the DGX1, a machine for deep learning,  the kind of AI that learns from large amounts of data.",
+  "all": [
+   {
+    "acc": 0.939,
+    "clar": 0.39,
+    "lastw": 0.1,
+    "med": 130.1,
+    "live": 2.91,
+    "endr": 0.86,
+    "tail": 0.05,
+    "heard": "On 5, April 2016, NVIDIA unveiled the DGX WANDA machine for deep learning, the kind  of AI that learns from large amounts of data.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/060.wav"
+   },
+   {
+    "acc": 0.939,
+    "clar": 0.81,
+    "lastw": 0.11,
+    "med": 137.8,
+    "live": 4.49,
+    "endr": 0.85,
+    "tail": 0.13,
+    "heard": "On 5 April 2016, NVIDIA unveiled the DGX1, a machine for deep learning,  the kind of AI that learns from large amounts of data.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/060_2000.wav"
+   },
+   {
+    "acc": 0.939,
+    "clar": 0.72,
+    "lastw": 0.1,
+    "med": 139.4,
+    "live": 3.96,
+    "endr": 0.9,
+    "tail": 0.02,
+    "heard": "On 5 April 2016, NVIDIA unveiled the DGX1, a machine for deep learning, the kind of AI that learns from large amounts of data.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/060_3000.wav"
+   },
+   {
+    "acc": 0.939,
+    "clar": 0.81,
+    "lastw": 0.11,
+    "med": 130.1,
+    "live": 3.58,
+    "endr": 1.08,
+    "tail": 0.02,
+    "heard": "On 5 April 2016, NVIDIA unveiled the DGX-1A machine for deep learning, the kind of AI  that learns from large amounts of data.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/060_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 61,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/061_2000.wav",
+  "acc": 0.842,
+  "clar": 0.68,
+  "lastw": 0.156,
+  "med": 137.8,
+  "live": 4.51,
+  "endr": 0.96,
+  "tail": 0.14,
+  "heard": "NVIDIA called it the world's first deep learning supercomputer.",
+  "all": [
+   {
+    "acc": 0.842,
+    "clar": 0.75,
+    "lastw": 0.16,
+    "med": 130.5,
+    "live": 3.41,
+    "endr": 0.76,
+    "tail": 0.06,
+    "heard": "NVIDIA called it the world's first deep learning supercomputer.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/061.wav"
+   },
+   {
+    "acc": 0.842,
+    "clar": 0.68,
+    "lastw": 0.156,
+    "med": 137.8,
+    "live": 4.51,
+    "endr": 0.96,
+    "tail": 0.14,
+    "heard": "NVIDIA called it the world's first deep learning supercomputer.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/061_2000.wav"
+   },
+   {
+    "acc": 0.842,
+    "clar": 0.67,
+    "lastw": 0.156,
+    "med": 140.3,
+    "live": 4.68,
+    "endr": 0.77,
+    "tail": 0.14,
+    "heard": "NVIDIA called it the world's first deep-learning supercomputer.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/061_3000.wav"
+   },
+   {
+    "acc": 0.842,
+    "clar": 0.8,
+    "lastw": 0.14,
+    "med": 152.1,
+    "live": 3.74,
+    "endr": 0.87,
+    "tail": 0.06,
+    "heard": "NVIDIA called it the world's first deep learning supercomputer.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/061_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 62,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/062.wav",
+  "acc": 0.933,
+  "clar": 0.14,
+  "lastw": 0.147,
+  "med": 133.9,
+  "live": 4.11,
+  "endr": 0.72,
+  "tail": 0.08,
+  "heard": "Huang, NVIDIA's co-founder and chief executive, said that day, artificial intelligence is  the most far-reaching technological advancement in our lifetime.",
+  "all": [
+   {
+    "acc": 0.933,
+    "clar": 0.14,
+    "lastw": 0.147,
+    "med": 133.9,
+    "live": 4.11,
+    "endr": 0.72,
+    "tail": 0.08,
+    "heard": "Huang, NVIDIA's co-founder and chief executive, said that day, artificial intelligence is  the most far-reaching technological advancement in our lifetime.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/062.wav"
+   },
+   {
+    "acc": 0.933,
+    "clar": 0.15,
+    "lastw": 0.133,
+    "med": 131.6,
+    "live": 4.39,
+    "endr": 0.81,
+    "tail": 0.18,
+    "heard": "Huang, NVIDIA's co-founder and chief executive, said that day,  artificial intelligence is the most far-reaching technological advancement in our lifetime.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/062_2000.wav"
+   }
+  ]
+ },
+ {
+  "line": 63,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/063_3000.wav",
+  "acc": 1.0,
+  "clar": 0.65,
+  "lastw": 0.2,
+  "med": 135.1,
+  "live": 3.39,
+  "endr": 1.14,
+  "tail": 0.1,
+  "heard": "Then, on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.65,
+    "lastw": 0.2,
+    "med": 135.1,
+    "live": 3.39,
+    "endr": 1.14,
+    "tail": 0.1,
+    "heard": "Then, on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/063_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 64,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/064_2000.wav",
+  "acc": 0.917,
+  "clar": 0.9,
+  "lastw": 0.19,
+  "med": 143.5,
+  "live": 5.55,
+  "endr": 0.61,
+  "tail": 0.15,
+  "heard": "Mellanox made the networking equipment that links computers inside a data center.",
+  "all": [
+   {
+    "acc": 0.917,
+    "clar": 0.84,
+    "lastw": 0.17,
+    "med": 151.2,
+    "live": 3.78,
+    "endr": 1.89,
+    "tail": 0.18,
+    "heard": "Mellanox made the networking equipment that links computers inside a data center.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/064.wav"
+   },
+   {
+    "acc": 0.917,
+    "clar": 0.9,
+    "lastw": 0.19,
+    "med": 143.5,
+    "live": 5.55,
+    "endr": 0.61,
+    "tail": 0.15,
+    "heard": "Mellanox made the networking equipment that links computers inside a data center.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/064_2000.wav"
+   },
+   {
+    "acc": 0.917,
+    "clar": 0.86,
+    "lastw": 0.18,
+    "med": 171.2,
+    "live": 4.27,
+    "endr": 0.97,
+    "tail": 0.16,
+    "heard": "Mellanox made the networking equipment that links computers inside a data center.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/064_3000.wav"
+   },
+   {
+    "acc": 0.917,
+    "clar": 0.85,
+    "lastw": 0.16,
+    "med": 135.9,
+    "live": 3.95,
+    "endr": 0.71,
+    "tail": 0.17,
+    "heard": "Mellanox made the networking equipment that links computers inside a data center.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/064_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 65,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/065_2000.wav",
+  "acc": 0.973,
+  "clar": 0.53,
+  "lastw": 0.42,
+  "med": 146.9,
+  "live": 4.13,
+  "endr": 0.8,
+  "tail": 0.29,
+  "heard": "The price came to 93% of all the cash and securities Nvidia had at its last year end.",
+  "all": [
+   {
+    "acc": 0.973,
+    "clar": 0.51,
+    "lastw": 0.34,
+    "med": 163.0,
+    "live": 4.43,
+    "endr": 1.75,
+    "tail": 0.3,
+    "heard": "The price came to 93% of all the cash and securities Nvidia had at its last year end.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/065.wav"
+   },
+   {
+    "acc": 0.973,
+    "clar": 0.53,
+    "lastw": 0.42,
+    "med": 146.9,
+    "live": 4.13,
+    "endr": 0.8,
+    "tail": 0.29,
+    "heard": "The price came to 93% of all the cash and securities Nvidia had at its last year end.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/065_2000.wav"
+   },
+   {
+    "acc": 0.973,
+    "clar": 0.46,
+    "lastw": 0.42,
+    "med": 141.1,
+    "live": 3.96,
+    "endr": 0.63,
+    "tail": 0.21,
+    "heard": "The price came to 93% of all the cash and securities Nvidia had at its last year end.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/065_3000.wav"
+   },
+   {
+    "acc": 0.973,
+    "clar": 0.55,
+    "lastw": 0.32,
+    "med": 130.1,
+    "live": 3.66,
+    "endr": 0.79,
+    "tail": 0.26,
+    "heard": "The price came to 93% of all the cash and securities Nvidia had at its last year end.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/065_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 66,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/066.wav",
+  "acc": 1.0,
+  "clar": 0.82,
+  "lastw": 0.4,
+  "med": 145.2,
+  "live": 3.87,
+  "endr": 0.99,
+  "tail": 0.02,
+  "heard": "and in the fiscal year the deal was announced, NVIDIA's own sales fell.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.82,
+    "lastw": 0.4,
+    "med": 145.2,
+    "live": 3.87,
+    "endr": 0.99,
+    "tail": 0.02,
+    "heard": "and in the fiscal year the deal was announced, NVIDIA's own sales fell.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/066.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.73,
+    "lastw": 0.44,
+    "med": 144.4,
+    "live": 3.67,
+    "endr": 0.94,
+    "tail": 0.07,
+    "heard": "And in the fiscal year, the deal was announced, Nvidia's own sales fell.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/066_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.65,
+    "lastw": 0.42,
+    "med": 139.8,
+    "live": 4.72,
+    "endr": 0.75,
+    "tail": 0.02,
+    "heard": "And in the fiscal year, the deal was announced, Nvidia's own sales fell.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/066_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 67,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/067.wav",
+  "acc": 1.0,
+  "clar": 0.99,
+  "lastw": 0.105,
+  "med": 149.9,
+  "live": 3.42,
+  "endr": 1.04,
+  "tail": 0.17,
+  "heard": "Huang gave his reason in the announcement,",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.105,
+    "med": 149.9,
+    "live": 3.42,
+    "endr": 1.04,
+    "tail": 0.17,
+    "heard": "Huang gave his reason in the announcement,",
+    "path": "/tmp/v2voice/takes_v2nv/wav/067.wav"
+   }
+  ]
+ },
+ {
+  "line": 68,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/068.wav",
+  "acc": 0.846,
+  "clar": 0.85,
+  "lastw": 0.23,
+  "med": 136.7,
+  "live": 4.01,
+  "endr": 0.79,
+  "tail": 0.12,
+  "heard": "AI and data science were fueling skyrocketing demand on the world's data centers.",
+  "all": [
+   {
+    "acc": 0.846,
+    "clar": 0.85,
+    "lastw": 0.23,
+    "med": 136.7,
+    "live": 4.01,
+    "endr": 0.79,
+    "tail": 0.12,
+    "heard": "AI and data science were fueling skyrocketing demand on the world's data centers.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/068.wav"
+   },
+   {
+    "acc": 0.846,
+    "clar": 0.75,
+    "lastw": 0.22,
+    "med": 136.3,
+    "live": 4.18,
+    "endr": 0.76,
+    "tail": 0.25,
+    "heard": "AI and data science were fueling skyrocketing demand on the world's data centers.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/068_2000.wav"
+   },
+   {
+    "acc": 0.846,
+    "clar": 0.79,
+    "lastw": 0.21,
+    "med": 126.4,
+    "live": 3.22,
+    "endr": 0.81,
+    "tail": 0.05,
+    "heard": "AI and data science were fueling skyrocketing demand on the world's data centers.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/068_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 69,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/069_3000.wav",
+  "acc": 0.927,
+  "clar": 0.94,
+  "lastw": 0.23,
+  "med": 130.1,
+  "live": 3.76,
+  "endr": 0.76,
+  "tail": 0.09,
+  "heard": "Meeting that demand, he said, would take designs that connect vast numbers of fast computing nodes over intelligent networking fabrics.",
+  "all": [
+   {
+    "acc": 0.927,
+    "clar": 0.96,
+    "lastw": 0.25,
+    "med": 140.3,
+    "live": 3.85,
+    "endr": 0.72,
+    "tail": 0.14,
+    "heard": "Meeting that demand, he said, would take designs that connect vast numbers of fast computing nodes over intelligent networking fabrics.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/069.wav"
+   },
+   {
+    "acc": 0.927,
+    "clar": 0.96,
+    "lastw": 0.27,
+    "med": 143.5,
+    "live": 3.82,
+    "endr": 0.83,
+    "tail": 0.11,
+    "heard": "Meeting that demand, he said, would take designs that connect vast numbers of fast computing nodes over intelligent networking fabrics.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/069_2000.wav"
+   },
+   {
+    "acc": 0.927,
+    "clar": 0.94,
+    "lastw": 0.23,
+    "med": 130.1,
+    "live": 3.76,
+    "endr": 0.76,
+    "tail": 0.09,
+    "heard": "Meeting that demand, he said, would take designs that connect vast numbers of fast computing nodes over intelligent networking fabrics.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/069_3000.wav"
+   },
+   {
+    "acc": 0.927,
+    "clar": 0.94,
+    "lastw": 0.24,
+    "med": 133.9,
+    "live": 3.68,
+    "endr": 0.68,
+    "tail": 0.3,
+    "heard": "Meeting that demand, he said, would take designs that connect vast numbers of fast computing nodes over intelligent networking fabrics.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/069_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 70,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/070_4000.wav",
+  "acc": 1.0,
+  "clar": 1.0,
+  "lastw": 0.23,
+  "med": 122.8,
+  "live": 3.61,
+  "endr": 0.92,
+  "tail": 0.08,
+  "heard": "nodes are computers, and fabrics are networks.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.58,
+    "lastw": 0.22,
+    "med": 130.5,
+    "live": 3.78,
+    "endr": 0.77,
+    "tail": 0.06,
+    "heard": "Nodes are computers, and fabrics are networks.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/070_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 1.0,
+    "lastw": 0.23,
+    "med": 122.8,
+    "live": 3.61,
+    "endr": 0.92,
+    "tail": 0.08,
+    "heard": "nodes are computers, and fabrics are networks.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/070_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 71,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/071_3000.wav",
+  "acc": 1.0,
+  "clar": 0.87,
+  "lastw": 0.42,
+  "med": 141.1,
+  "live": 4.57,
+  "endr": 1.0,
+  "tail": 0.15,
+  "heard": "Back in 2012, AlexNet had been too big for one graphics card, and its makers had split  it across two.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.9,
+    "lastw": 0.38,
+    "med": 144.4,
+    "live": 4.14,
+    "endr": 0.79,
+    "tail": 0.14,
+    "heard": "Back in 2012, AlexNet had been too big for one graphics card, and its makers had split  it across two.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/071.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.44,
+    "med": 145.6,
+    "live": 3.99,
+    "endr": 0.86,
+    "tail": 0.04,
+    "heard": "Back in 2012, AlexNet had been too big for one graphics card, and its makers had split  it across two.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/071_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.87,
+    "lastw": 0.42,
+    "med": 141.1,
+    "live": 4.57,
+    "endr": 1.0,
+    "tail": 0.15,
+    "heard": "Back in 2012, AlexNet had been too big for one graphics card, and its makers had split  it across two.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/071_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.38,
+    "med": 146.5,
+    "live": 2.6,
+    "endr": 0.99,
+    "tail": 0.05,
+    "heard": "Back in 2012, AlexNet had been too big for one graphics card, and its makers had split  it across two.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/071_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 72,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/072_4000.wav",
+  "acc": 0.963,
+  "clar": 0.42,
+  "lastw": 0.173,
+  "med": 138.6,
+  "live": 4.71,
+  "endr": 0.67,
+  "tail": 0.23,
+  "heard": "way.  On 13 September 2020, Nvidia went after a deal far bigger than Mellanox.",
+  "all": [
+   {
+    "acc": 0.963,
+    "clar": 0.51,
+    "lastw": 0.16,
+    "med": 136.3,
+    "live": 4.16,
+    "endr": 0.85,
+    "tail": 0.06,
+    "heard": "results. On 13 September 2020, NVIDIA went after a deal far bigger than Mellanox.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/072.wav"
+   },
+   {
+    "acc": 0.963,
+    "clar": 0.42,
+    "lastw": 0.173,
+    "med": 138.6,
+    "live": 4.71,
+    "endr": 0.67,
+    "tail": 0.23,
+    "heard": "way.  On 13 September 2020, Nvidia went after a deal far bigger than Mellanox.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/072_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 73,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/073_4000.wav",
+  "acc": 0.914,
+  "clar": 0.81,
+  "lastw": 0.27,
+  "med": 145.2,
+  "live": 3.39,
+  "endr": 0.88,
+  "tail": 0.1,
+  "heard": "It agreed to buy the processor-designer ARM from SoftBank in a deal valued at $40 billion.",
+  "all": [
+   {
+    "acc": 0.914,
+    "clar": 0.58,
+    "lastw": 0.23,
+    "med": 133.9,
+    "live": 3.99,
+    "endr": 0.77,
+    "tail": 0.07,
+    "heard": "It agreed to buy the processor designer ARM from SoftBank in a deal valued at $40 billion.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/073.wav"
+   },
+   {
+    "acc": 0.914,
+    "clar": 0.57,
+    "lastw": 0.37,
+    "med": 146.0,
+    "live": 2.87,
+    "endr": 0.82,
+    "tail": 0.02,
+    "heard": "It agreed to buy the processor designer ARM from SoftBank in a deal valued at $40 billion.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/073_2000.wav"
+   },
+   {
+    "acc": 0.914,
+    "clar": 0.82,
+    "lastw": 0.18,
+    "med": 144.4,
+    "live": 4.73,
+    "endr": 1.98,
+    "tail": 0.22,
+    "heard": "It agreed to buy the processor-designer ARM from SoftBank in a deal valued at $40 billion.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/073_3000.wav"
+   },
+   {
+    "acc": 0.914,
+    "clar": 0.81,
+    "lastw": 0.27,
+    "med": 145.2,
+    "live": 3.39,
+    "endr": 0.88,
+    "tail": 0.1,
+    "heard": "It agreed to buy the processor-designer ARM from SoftBank in a deal valued at $40 billion.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/073_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 74,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/074_2000.wav",
+  "acc": 0.909,
+  "clar": 0.9,
+  "lastw": 0.24,
+  "med": 141.5,
+  "live": 3.11,
+  "endr": 0.88,
+  "tail": 0.09,
+  "heard": "On 8 February 2022, the two sides called the deal off because of significant regulatory  challenges.",
+  "all": [
+   {
+    "acc": 0.909,
+    "clar": 0.87,
+    "lastw": 0.22,
+    "med": 141.5,
+    "live": 4.41,
+    "endr": 0.87,
+    "tail": 0.02,
+    "heard": "On 8 February 2022, the two sides called the deal off because of significant regulatory  challenges.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/074.wav"
+   },
+   {
+    "acc": 0.909,
+    "clar": 0.9,
+    "lastw": 0.24,
+    "med": 141.5,
+    "live": 3.11,
+    "endr": 0.88,
+    "tail": 0.09,
+    "heard": "On 8 February 2022, the two sides called the deal off because of significant regulatory  challenges.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/074_2000.wav"
+   },
+   {
+    "acc": 0.909,
+    "clar": 0.88,
+    "lastw": 0.233,
+    "med": 155.6,
+    "live": 3.98,
+    "endr": 0.8,
+    "tail": 0.18,
+    "heard": "On 8 February 2022, the two sides called the deal off because of significant regulatory challenges.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/074_3000.wav"
+   },
+   {
+    "acc": 0.909,
+    "clar": 0.89,
+    "lastw": 0.24,
+    "med": 142.7,
+    "live": 2.45,
+    "endr": 0.83,
+    "tail": 0.12,
+    "heard": "On 8 February 2022, the two sides called the deal off because of significant regulatory challenges.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/074_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 75,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/075_2000.wav",
+  "acc": 0.9,
+  "clar": 0.57,
+  "lastw": 0.17,
+  "med": 135.5,
+  "live": 4.97,
+  "endr": 0.78,
+  "tail": 0.19,
+  "heard": "SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its license  to use ARMS designs.",
+  "all": [
+   {
+    "acc": 0.9,
+    "clar": 0.4,
+    "lastw": 0.25,
+    "med": 143.1,
+    "live": 3.43,
+    "endr": 0.97,
+    "tail": 0.17,
+    "heard": "Softbank kept part of the money Nvidia had paid up front, and Nvidia kept its license  to use arms designs.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/075.wav"
+   },
+   {
+    "acc": 0.9,
+    "clar": 0.57,
+    "lastw": 0.17,
+    "med": 135.5,
+    "live": 4.97,
+    "endr": 0.78,
+    "tail": 0.19,
+    "heard": "SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its license  to use ARMS designs.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/075_2000.wav"
+   },
+   {
+    "acc": 0.9,
+    "clar": 0.47,
+    "lastw": 0.26,
+    "med": 133.1,
+    "live": 3.44,
+    "endr": 0.88,
+    "tail": 0.1,
+    "heard": "Softbank kept part of the money Nvidia had paid up front, and Nvidia kept its license  to use arms designs.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/075_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 76,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/076_2000.wav",
+  "acc": 1.0,
+  "clar": 0.96,
+  "lastw": 0.86,
+  "med": 138.6,
+  "live": 4.21,
+  "endr": 0.77,
+  "tail": 0.18,
+  "heard": "NVIDIA counted the money it lost on the deal as a cost in its fiscal 2023, the year to January  2023.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.8,
+    "med": 137.1,
+    "live": 3.83,
+    "endr": 0.8,
+    "tail": 0.11,
+    "heard": "NVIDIA counted the money it lost on the deal as a cost in its fiscal 2023, the year to  January 2023.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/076.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.86,
+    "med": 138.6,
+    "live": 4.21,
+    "endr": 0.77,
+    "tail": 0.18,
+    "heard": "NVIDIA counted the money it lost on the deal as a cost in its fiscal 2023, the year to January  2023.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/076_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.94,
+    "med": 137.0,
+    "live": 4.31,
+    "endr": 0.89,
+    "tail": 0.02,
+    "heard": "NVIDIA counted the money it lost on the deal as a cost in its fiscal 2023, the year to January 2023.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/076_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.88,
+    "med": 141.1,
+    "live": 3.73,
+    "endr": 0.99,
+    "tail": 0.1,
+    "heard": "NVIDIA counted the money it lost on the deal as a cost in its fiscal 2023, the year to  January 2023.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/076_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 77,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/077.wav",
+  "acc": 1.0,
+  "clar": 0.96,
+  "lastw": 0.23,
+  "med": 143.5,
+  "live": 2.75,
+  "endr": 0.92,
+  "tail": 0.09,
+  "heard": "In the same year, its old business sagged.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.23,
+    "med": 143.5,
+    "live": 2.75,
+    "endr": 0.92,
+    "tail": 0.09,
+    "heard": "In the same year, its old business sagged.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/077.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.84,
+    "lastw": 0.38,
+    "med": 133.1,
+    "live": 4.95,
+    "endr": 1.0,
+    "tail": 0.09,
+    "heard": "In the same year, its old business sagged.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/077_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.28,
+    "med": 139.4,
+    "live": 2.14,
+    "endr": 0.95,
+    "tail": 0.06,
+    "heard": "in the same year its old business sagged.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/077_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.3,
+    "med": 141.1,
+    "live": 3.99,
+    "endr": 0.51,
+    "tail": 0.05,
+    "heard": "In the same year, its old business sagged.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/077_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 78,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/078_3000.wav",
+  "acc": 1.0,
+  "clar": 0.77,
+  "lastw": 0.26,
+  "med": 143.5,
+  "live": 4.58,
+  "endr": 1.0,
+  "tail": 0.3,
+  "heard": "The partners who sell Nvidia's gaming cards were left with too much stock as the economy changed.",
+  "all": [
+   {
+    "acc": 0.97,
+    "clar": 0.85,
+    "lastw": 0.22,
+    "med": 133.1,
+    "live": 3.14,
+    "endr": 0.77,
+    "tail": 0.06,
+    "heard": "partners who sell Nvidia's gaming cards were left with too much stock as the economy changed.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/078.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.74,
+    "lastw": 0.28,
+    "med": 142.7,
+    "live": 3.74,
+    "endr": 0.8,
+    "tail": 0.05,
+    "heard": "The partners who sell Nvidia's gaming cards were left with too much stock as the economy changed.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/078_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.77,
+    "lastw": 0.26,
+    "med": 143.5,
+    "live": 4.58,
+    "endr": 1.0,
+    "tail": 0.3,
+    "heard": "The partners who sell Nvidia's gaming cards were left with too much stock as the economy changed.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/078_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.73,
+    "lastw": 0.25,
+    "med": 136.7,
+    "live": 4.15,
+    "endr": 2.09,
+    "tail": 0.22,
+    "heard": "The partners who sell Nvidia's gaming cards were left with too much stock as the economy changed.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/078_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 79,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/079_4000.wav",
+  "acc": 1.0,
+  "clar": 0.4,
+  "lastw": 0.34,
+  "med": 142.3,
+  "live": 3.87,
+  "endr": 0.95,
+  "tail": 0.07,
+  "heard": "So Nvidia offered them special pricing and shipped them fewer chips.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.47,
+    "lastw": 0.36,
+    "med": 135.5,
+    "live": 4.32,
+    "endr": 1.41,
+    "tail": 0.06,
+    "heard": "So, Nvidia offered them special pricing and shipped them fewer chips.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/079.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.47,
+    "lastw": 0.3,
+    "med": 143.1,
+    "live": 4.7,
+    "endr": 1.07,
+    "tail": 0.06,
+    "heard": "so Nvidia offered them special pricing and shipped them fewer chips.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/079_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.42,
+    "lastw": 0.36,
+    "med": 133.2,
+    "live": 3.55,
+    "endr": 0.94,
+    "tail": 0.09,
+    "heard": "So Nvidia offered them special pricing and shipped them fewer chips.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/079_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.4,
+    "lastw": 0.34,
+    "med": 142.3,
+    "live": 3.87,
+    "endr": 0.95,
+    "tail": 0.07,
+    "heard": "So Nvidia offered them special pricing and shipped them fewer chips.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/079_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 80,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/080.wav",
+  "acc": 1.0,
+  "clar": 0.99,
+  "lastw": 0.28,
+  "med": 140.3,
+  "live": 3.79,
+  "endr": 1.0,
+  "tail": 0.17,
+  "heard": "Its profit for the year fell by more than half.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.28,
+    "med": 140.3,
+    "live": 3.79,
+    "endr": 1.0,
+    "tail": 0.17,
+    "heard": "Its profit for the year fell by more than half.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/080.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.36,
+    "med": 129.0,
+    "live": 3.8,
+    "endr": 0.73,
+    "tail": 0.05,
+    "heard": "Its profit for the year fell by more than half.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/080_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.28,
+    "med": 134.7,
+    "live": 3.14,
+    "endr": 1.03,
+    "tail": 0.09,
+    "heard": "Its profit for the year fell by more than half.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/080_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.3,
+    "med": 134.7,
+    "live": 3.41,
+    "endr": 0.89,
+    "tail": 0.02,
+    "heard": "Its profit for the year fell by more than half.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/080_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 81,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/081.wav",
+  "acc": 0.952,
+  "clar": 0.64,
+  "lastw": 0.82,
+  "med": 141.1,
+  "live": 4.16,
+  "endr": 0.89,
+  "tail": 0.05,
+  "heard": "That same year, data centers outsold gaming for the first time in NVIDIA's market figures,  which go back to fiscal 2014.",
+  "all": [
+   {
+    "acc": 0.952,
+    "clar": 0.64,
+    "lastw": 0.82,
+    "med": 141.1,
+    "live": 4.16,
+    "endr": 0.89,
+    "tail": 0.05,
+    "heard": "That same year, data centers outsold gaming for the first time in NVIDIA's market figures,  which go back to fiscal 2014.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/081.wav"
+   },
+   {
+    "acc": 0.952,
+    "clar": 0.61,
+    "lastw": 0.8,
+    "med": 142.7,
+    "live": 3.81,
+    "endr": 0.95,
+    "tail": 0.02,
+    "heard": "That same year, data centers outsold gaming for the first time in NVIDIA's market figures,  which go back to fiscal 2014.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/081_2000.wav"
+   },
+   {
+    "acc": 0.952,
+    "clar": 0.69,
+    "lastw": 0.64,
+    "med": 137.0,
+    "live": 4.01,
+    "endr": 0.81,
+    "tail": 0.04,
+    "heard": "That same year, data centers outsold gaming for the first time in NVIDIA's market figures,  which go back to fiscal 2014.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/081_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 82,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/082_4000.wav",
+  "acc": 1.0,
+  "clar": 0.44,
+  "lastw": 0.23,
+  "med": 141.1,
+  "live": 4.69,
+  "endr": 0.91,
+  "tail": 0.13,
+  "heard": "On 22 February 2023, NVIDIA reported that year's results and its sales for the last  three months were down on a year earlier.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.39,
+    "lastw": 0.21,
+    "med": 142.7,
+    "live": 4.19,
+    "endr": 0.83,
+    "tail": 0.06,
+    "heard": "On 22 February 2023, Nvidia reported that year's results and its sales for the last  three months were down on a year earlier.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/082.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.42,
+    "lastw": 0.18,
+    "med": 145.2,
+    "live": 4.73,
+    "endr": 1.0,
+    "tail": 0.02,
+    "heard": "On 22 February 2023, NVIDIA reported that year's results and its sales for the last  three months were down on a year earlier.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/082_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.58,
+    "lastw": 0.19,
+    "med": 127.9,
+    "live": 3.8,
+    "endr": 1.03,
+    "tail": 0.01,
+    "heard": "on 22 February 2023, Nvidia reported that year's results and its sales for the last  three months were down on a year earlier.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/082_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.44,
+    "lastw": 0.23,
+    "med": 141.1,
+    "live": 4.69,
+    "endr": 0.91,
+    "tail": 0.13,
+    "heard": "On 22 February 2023, NVIDIA reported that year's results and its sales for the last  three months were down on a year earlier.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/082_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 83,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/083_4000.wav",
+  "acc": 1.0,
+  "clar": 0.46,
+  "lastw": 0.38,
+  "med": 138.6,
+  "live": 3.88,
+  "endr": 0.86,
+  "tail": 0.06,
+  "heard": "In the same release though, Huang said, AI is at an inflection point, which means a turning point.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.58,
+    "lastw": 0.38,
+    "med": 130.9,
+    "live": 4.88,
+    "endr": 2.18,
+    "tail": 0.11,
+    "heard": "In the same release though, Huang said, AI is at an inflection point, which means a turning point.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/083.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.8,
+    "lastw": 0.4,
+    "med": 156.1,
+    "live": 3.79,
+    "endr": 1.0,
+    "tail": 0.09,
+    "heard": "In the same release, though, Huang said, AI is at an inflection point, which means a turning point.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/083_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.72,
+    "lastw": 0.38,
+    "med": 141.1,
+    "live": 4.85,
+    "endr": 2.02,
+    "tail": 0.34,
+    "heard": "In the same release though, Huang said, AI is at an inflection point, which means a turning point.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/083_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.46,
+    "lastw": 0.38,
+    "med": 138.6,
+    "live": 3.88,
+    "endr": 0.86,
+    "tail": 0.06,
+    "heard": "In the same release though, Huang said, AI is at an inflection point, which means a turning point.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/083_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 84,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/084_4000.wav",
+  "acc": 1.0,
+  "clar": 0.68,
+  "lastw": 0.167,
+  "med": 138.6,
+  "live": 4.22,
+  "endr": 1.29,
+  "tail": 0.07,
+  "heard": "He pointed to generative AI and large language models,  and said NVIDIA's new AI supercomputer was in full production.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.75,
+    "lastw": 0.187,
+    "med": 135.5,
+    "live": 2.88,
+    "endr": 2.11,
+    "tail": 0.14,
+    "heard": "he pointed to generative AI and large language models  and said NVIDIA's new AI supercomputer was in full production.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/084.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.78,
+    "lastw": 0.147,
+    "med": 146.9,
+    "live": 4.08,
+    "endr": 1.23,
+    "tail": 0.02,
+    "heard": "He pointed to generative AI and large language models, and said NVIDIA's new AI supercomputer was in full production.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/084_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.5,
+    "lastw": 0.173,
+    "med": 143.5,
+    "live": 4.8,
+    "endr": 1.35,
+    "tail": 0.02,
+    "heard": "He pointed to generative AI and large language models and said,  NVIDIA's new AI supercomputer was in full production.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/084_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.68,
+    "lastw": 0.167,
+    "med": 138.6,
+    "live": 4.22,
+    "endr": 1.29,
+    "tail": 0.07,
+    "heard": "He pointed to generative AI and large language models,  and said NVIDIA's new AI supercomputer was in full production.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/084_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 85,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/085_2000.wav",
+  "acc": 1.0,
+  "clar": 0.72,
+  "lastw": 0.4,
+  "med": 130.1,
+  "live": 2.92,
+  "endr": 0.87,
+  "tail": 0.04,
+  "heard": "That machine was built around the H100 NVIDIA's new flagship chip.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.72,
+    "lastw": 0.4,
+    "med": 130.1,
+    "live": 2.92,
+    "endr": 0.87,
+    "tail": 0.04,
+    "heard": "That machine was built around the H100 NVIDIA's new flagship chip.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/085_2000.wav"
+   }
+  ]
+ },
+ {
+  "line": 86,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/086_2000.wav",
+  "acc": 1.0,
+  "clar": 0.93,
+  "lastw": 0.38,
+  "med": 145.2,
+  "live": 4.17,
+  "endr": 0.89,
+  "tail": 0.06,
+  "heard": "Three months later, on 24 May, 2023, Huang said the computer industry was going through  two simultaneous transitions, accelerated computing and generative AI.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.31,
+    "lastw": 0.46,
+    "med": 137.0,
+    "live": 4.51,
+    "endr": 0.78,
+    "tail": 0.14,
+    "heard": "Three months later, on 24 May, 2023, Huang said the computer industry was going through two simultaneous transitions\u2014  accelerated computing and generative AI.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/086.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.38,
+    "med": 145.2,
+    "live": 4.17,
+    "endr": 0.89,
+    "tail": 0.06,
+    "heard": "Three months later, on 24 May, 2023, Huang said the computer industry was going through  two simultaneous transitions, accelerated computing and generative AI.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/086_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.26,
+    "med": 154.7,
+    "live": 5.25,
+    "endr": 0.99,
+    "tail": 0.16,
+    "heard": "Three months later, on 24 May, 2023, Huang said the computer industry was going through  two simultaneous transitions, accelerated computing and generative AI.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/086_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.4,
+    "med": 149.5,
+    "live": 4.13,
+    "endr": 0.77,
+    "tail": 0.06,
+    "heard": "Three months later, on 24 May, 2023, Huang said the computer industry was going through  two simultaneous transitions, accelerated computing and generative AI.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/086_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 87,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/087_3000.wav",
+  "acc": 1.0,
+  "clar": 0.56,
+  "lastw": 0.133,
+  "med": 145.2,
+  "live": 4.22,
+  "endr": 0.79,
+  "tail": 0.23,
+  "heard": "The same day, Nvidia forecast $11 billion of sales for its next quarter, far above the  quarter it had just reported.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.52,
+    "lastw": 0.133,
+    "med": 141.1,
+    "live": 4.66,
+    "endr": 0.99,
+    "tail": 0.17,
+    "heard": "The same day, Nvidia forecast $11 billion of sales for its next quarter, far above the  quarter it had just reported.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/087.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.51,
+    "lastw": 0.127,
+    "med": 149.0,
+    "live": 3.6,
+    "endr": 0.94,
+    "tail": 0.23,
+    "heard": "The same day, Nvidia forecast $11 billion of sales for its next quarter, far above the  quarter it had just reported.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/087_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.56,
+    "lastw": 0.133,
+    "med": 145.2,
+    "live": 4.22,
+    "endr": 0.79,
+    "tail": 0.23,
+    "heard": "The same day, Nvidia forecast $11 billion of sales for its next quarter, far above the  quarter it had just reported.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/087_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.53,
+    "lastw": 0.127,
+    "med": 138.6,
+    "live": 3.74,
+    "endr": 0.81,
+    "tail": 0.18,
+    "heard": "The same day, Nvidia forecast $11 billion of sales for its next quarter,  far above the quarter it had just reported.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/087_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 88,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/088.wav",
+  "acc": 0.919,
+  "clar": 0.81,
+  "lastw": 0.29,
+  "med": 148.6,
+  "live": 5.01,
+  "endr": 0.7,
+  "tail": 0.14,
+  "heard": "When the real figure came out on 23 August 2023, sales for those three months were $13.5 billion.",
+  "all": [
+   {
+    "acc": 0.919,
+    "clar": 0.81,
+    "lastw": 0.29,
+    "med": 148.6,
+    "live": 5.01,
+    "endr": 0.7,
+    "tail": 0.14,
+    "heard": "When the real figure came out on 23 August 2023, sales for those three months were $13.5 billion.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/088.wav"
+   },
+   {
+    "acc": 0.919,
+    "clar": 0.88,
+    "lastw": 0.27,
+    "med": 139.4,
+    "live": 3.52,
+    "endr": 0.75,
+    "tail": 0.02,
+    "heard": "When the real figure came out on 23 August, 2023, sales for those three months were $13.5 billion.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/088_2000.wav"
+   },
+   {
+    "acc": 0.919,
+    "clar": 0.84,
+    "lastw": 0.25,
+    "med": 148.6,
+    "live": 4.14,
+    "endr": 0.79,
+    "tail": 0.22,
+    "heard": "When the real figure came out on 23 August 2023, sales for those three months were $13.5 billion.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/088_3000.wav"
+   },
+   {
+    "acc": 0.919,
+    "clar": 0.89,
+    "lastw": 0.17,
+    "med": 135.5,
+    "live": 4.05,
+    "endr": 0.7,
+    "tail": 0.12,
+    "heard": "When the real figure came out on 23 August 2023, sales for those three months were $13.5 billion.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/088_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 89,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/089_3000.wav",
+  "acc": 1.0,
+  "clar": 0.43,
+  "lastw": 0.14,
+  "med": 146.0,
+  "live": 3.6,
+  "endr": 0.72,
+  "tail": 0.18,
+  "heard": "That was almost double the quarter before, and more than even Nvidia had forecast.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.45,
+    "lastw": 0.147,
+    "med": 158.3,
+    "live": 3.29,
+    "endr": 0.88,
+    "tail": 0.11,
+    "heard": "That was almost double the quarter before, and more than even NVIDIA had forecast.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/089.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.51,
+    "lastw": 0.14,
+    "med": 146.0,
+    "live": 3.6,
+    "endr": 1.95,
+    "tail": 0.25,
+    "heard": "That was almost double the quarter before, and more than even Nvidia had forecast.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/089_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.43,
+    "lastw": 0.14,
+    "med": 146.0,
+    "live": 3.6,
+    "endr": 0.72,
+    "tail": 0.18,
+    "heard": "That was almost double the quarter before, and more than even Nvidia had forecast.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/089_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.59,
+    "lastw": 0.14,
+    "med": 153.8,
+    "live": 4.02,
+    "endr": 1.86,
+    "tail": 0.25,
+    "heard": "That was almost double the quarter before, and more than even Nvidia had forecast.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/089_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 90,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/090_2000.wav",
+  "acc": 1.0,
+  "clar": 0.87,
+  "lastw": 0.26,
+  "med": 132.8,
+  "live": 4.55,
+  "endr": 0.82,
+  "tail": 0.05,
+  "heard": "The race is on to adopt generative AI,\" Huang said that day.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.87,
+    "lastw": 0.26,
+    "med": 132.8,
+    "live": 4.55,
+    "endr": 0.82,
+    "tail": 0.05,
+    "heard": "The race is on to adopt generative AI,\" Huang said that day.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/090_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.81,
+    "lastw": 0.22,
+    "med": 113.9,
+    "live": 4.43,
+    "endr": 0.8,
+    "tail": 0.26,
+    "heard": "The race is on to adopt generative AI, Huang said that day.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/090_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 91,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/091.wav",
+  "acc": 0.957,
+  "clar": 0.64,
+  "lastw": 0.56,
+  "med": 133.9,
+  "live": 3.83,
+  "endr": 0.9,
+  "tail": 0.06,
+  "heard": "The jump looked like an overnight success but it came after Kuda in 2006,  the DGX 1 in 2016, and Mellanox in 2019.",
+  "all": [
+   {
+    "acc": 0.957,
+    "clar": 0.64,
+    "lastw": 0.56,
+    "med": 133.9,
+    "live": 3.83,
+    "endr": 0.9,
+    "tail": 0.06,
+    "heard": "The jump looked like an overnight success but it came after Kuda in 2006,  the DGX 1 in 2016, and Mellanox in 2019.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/091.wav"
+   }
+  ]
+ },
+ {
+  "line": 92,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/092_3000.wav",
+  "acc": 0.941,
+  "clar": 0.84,
+  "lastw": 0.28,
+  "med": 141.9,
+  "live": 2.38,
+  "endr": 1.0,
+  "tail": 0.05,
+  "heard": "Training and AI is the same, many sums at once work that graphics chips were built for.",
+  "all": [
+   {
+    "acc": 0.941,
+    "clar": 0.91,
+    "lastw": 0.26,
+    "med": 160.2,
+    "live": 5.17,
+    "endr": 1.38,
+    "tail": 0.22,
+    "heard": "Training and AI is the same many sums at once work that graphics chips were built for.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/092.wav"
+   },
+   {
+    "acc": 0.941,
+    "clar": 0.56,
+    "lastw": 0.28,
+    "med": 152.1,
+    "live": 5.54,
+    "endr": 1.25,
+    "tail": 0.24,
+    "heard": "Training and AI is the same many sums at once work that graphics chips were built for.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/092_2000.wav"
+   },
+   {
+    "acc": 0.941,
+    "clar": 0.84,
+    "lastw": 0.28,
+    "med": 141.9,
+    "live": 2.38,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "Training and AI is the same, many sums at once work that graphics chips were built for.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/092_3000.wav"
+   },
+   {
+    "acc": 0.941,
+    "clar": 0.79,
+    "lastw": 0.26,
+    "med": 139.4,
+    "live": 3.99,
+    "endr": 1.27,
+    "tail": 0.16,
+    "heard": "Training and AI is the same many sums at once work that graphics chips were built for.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/092_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 93,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/093_3000.wav",
+  "acc": 0.958,
+  "clar": 0.88,
+  "lastw": 0.28,
+  "med": 129.0,
+  "live": 4.83,
+  "endr": 1.36,
+  "tail": 0.32,
+  "heard": "By the last quarter of fiscal 2024, the biggest buyers were large cloud providers,  which used the computing power themselves and rent it out.",
+  "all": [
+   {
+    "acc": 0.958,
+    "clar": 0.88,
+    "lastw": 0.28,
+    "med": 129.0,
+    "live": 4.83,
+    "endr": 1.36,
+    "tail": 0.32,
+    "heard": "By the last quarter of fiscal 2024, the biggest buyers were large cloud providers,  which used the computing power themselves and rent it out.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/093_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 94,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/094_3000.wav",
+  "acc": 1.0,
+  "clar": 0.98,
+  "lastw": 0.24,
+  "med": 145.2,
+  "live": 3.74,
+  "endr": 1.01,
+  "tail": 0.07,
+  "heard": "With that much money coming in, where does it all go?",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.24,
+    "med": 152.1,
+    "live": 3.78,
+    "endr": 1.21,
+    "tail": 0.05,
+    "heard": "With that much money coming in, where does it all go?",
+    "path": "/tmp/v2voice/takes_v2nv/wav/094.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.24,
+    "med": 167.8,
+    "live": 5.52,
+    "endr": 1.39,
+    "tail": 0.02,
+    "heard": "With that much money coming in, where does it all go?",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/094_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.24,
+    "med": 145.2,
+    "live": 3.74,
+    "endr": 1.01,
+    "tail": 0.07,
+    "heard": "With that much money coming in, where does it all go?",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/094_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.28,
+    "med": 149.5,
+    "live": 3.88,
+    "endr": 0.97,
+    "tail": 0.18,
+    "heard": "With that much money coming in, where does it all go?",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/094_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 95,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/095.wav",
+  "acc": 0.9,
+  "clar": 0.62,
+  "lastw": 0.12,
+  "med": 145.2,
+  "live": 5.47,
+  "endr": 0.64,
+  "tail": 0.18,
+  "heard": "To find out, we built our own chart from the report's NVIDIA files with the U.S. Securities and Exchange Commission.",
+  "all": [
+   {
+    "acc": 0.9,
+    "clar": 0.62,
+    "lastw": 0.12,
+    "med": 145.2,
+    "live": 5.47,
+    "endr": 0.64,
+    "tail": 0.18,
+    "heard": "To find out, we built our own chart from the report's NVIDIA files with the U.S. Securities and Exchange Commission.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/095.wav"
+   },
+   {
+    "acc": 0.9,
+    "clar": 0.69,
+    "lastw": 0.12,
+    "med": 147.7,
+    "live": 2.83,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "To find out, we built our own chart from the report's NVIDIA files with the U.S. Securities  and Exchange Commission.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/095_2000.wav"
+   },
+   {
+    "acc": 0.9,
+    "clar": 0.63,
+    "lastw": 0.107,
+    "med": 144.4,
+    "live": 3.43,
+    "endr": 0.76,
+    "tail": 0.02,
+    "heard": "To find out, we built our own chart from the report's NVIDIA files with the U.S. Securities  and Exchange Commission.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/095_3000.wav"
+   },
+   {
+    "acc": 0.9,
+    "clar": 0.65,
+    "lastw": 0.093,
+    "med": 141.5,
+    "live": 4.59,
+    "endr": 1.0,
+    "tail": 0.0,
+    "heard": "To find out, we built our own chart from the report's NVIDIA files with the U.S. Securities  and Exchange Commission.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/095_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 96,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/096_2000.wav",
+  "acc": 1.0,
+  "clar": 0.99,
+  "lastw": 0.82,
+  "med": 139.4,
+  "live": 3.35,
+  "endr": 0.83,
+  "tail": 0.12,
+  "heard": "It covers every fiscal year from 2017 to 2026.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.8,
+    "med": 156.1,
+    "live": 3.82,
+    "endr": 0.84,
+    "tail": 0.21,
+    "heard": "It covers every fiscal year from 2017 to 2026.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/096.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.82,
+    "med": 139.4,
+    "live": 3.35,
+    "endr": 0.83,
+    "tail": 0.12,
+    "heard": "It covers every fiscal year from 2017 to 2026.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/096_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 1.06,
+    "med": 152.9,
+    "live": 3.04,
+    "endr": 0.82,
+    "tail": 0.06,
+    "heard": "It covers every fiscal year from 2017 to 2026.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/096_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.8,
+    "med": 140.3,
+    "live": 3.5,
+    "endr": 0.88,
+    "tail": 0.07,
+    "heard": "It covers every fiscal year from 2017 to 2026.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/096_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 97,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/097_2000.wav",
+  "acc": 1.0,
+  "clar": 0.54,
+  "lastw": 0.16,
+  "med": 146.0,
+  "live": 4.3,
+  "endr": 0.82,
+  "tail": 0.23,
+  "heard": "Over those years, profit grew even faster than sales, and in fiscal 2026, Nvidia kept 56 cents of every dollar of sales as profit.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.21,
+    "lastw": 0.15,
+    "med": 139.4,
+    "live": 4.49,
+    "endr": 1.0,
+    "tail": 0.18,
+    "heard": "Over those years, profit grew even faster than sales, and in fiscal, 2026 NVIDIA kept 56 cents of every dollar of sales as profit.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/097.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.54,
+    "lastw": 0.16,
+    "med": 146.0,
+    "live": 4.3,
+    "endr": 0.82,
+    "tail": 0.23,
+    "heard": "Over those years, profit grew even faster than sales, and in fiscal 2026, Nvidia kept 56 cents of every dollar of sales as profit.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/097_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.56,
+    "lastw": 0.17,
+    "med": 160.6,
+    "live": 4.88,
+    "endr": 0.65,
+    "tail": 0.1,
+    "heard": "Over those years, profit grew even faster than sales, and in fiscal 2026,  Nvidia kept 56 cents of every dollar of sales as profit.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/097_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.55,
+    "lastw": 0.17,
+    "med": 155.6,
+    "live": 4.45,
+    "endr": 0.94,
+    "tail": 0.27,
+    "heard": "Over those years, profit grew even faster than sales, and in fiscal 2026, Nvidia kept 56 cents of every dollar of sales as profit.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/097_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 98,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/098_4000.wav",
+  "acc": 1.0,
+  "clar": 0.8,
+  "lastw": 0.14,
+  "med": 143.5,
+  "live": 6.81,
+  "endr": 0.84,
+  "tail": 0.14,
+  "heard": "Two things helped.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.19,
+    "med": 237.2,
+    "live": 0.47,
+    "endr": 1.0,
+    "tail": 0.13,
+    "heard": "Two things helped.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/098.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.24,
+    "med": 137.8,
+    "live": 3.14,
+    "endr": 0.79,
+    "tail": 0.33,
+    "heard": "Two things helped.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/098_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.8,
+    "lastw": 0.14,
+    "med": 143.5,
+    "live": 6.81,
+    "endr": 0.84,
+    "tail": 0.14,
+    "heard": "Two things helped.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/098_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 99,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/099_3000.wav",
+  "acc": 1.0,
+  "clar": 0.97,
+  "lastw": 0.3,
+  "med": 139.8,
+  "live": 3.1,
+  "endr": 0.83,
+  "tail": 0.14,
+  "heard": "NVIDIA now keeps more of each sale after the cost of making its chips.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.28,
+    "med": 132.8,
+    "live": 4.35,
+    "endr": 1.0,
+    "tail": 0.34,
+    "heard": "NVIDIA now keeps more of each sale after the cost of making its chips.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/099.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.28,
+    "med": 142.7,
+    "live": 4.49,
+    "endr": 2.0,
+    "tail": 0.31,
+    "heard": "NVIDIA now keeps more of each sale, after the cost of making its chips.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/099_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.3,
+    "med": 139.8,
+    "live": 3.1,
+    "endr": 0.83,
+    "tail": 0.14,
+    "heard": "NVIDIA now keeps more of each sale after the cost of making its chips.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/099_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.69,
+    "lastw": 0.28,
+    "med": 127.1,
+    "live": 4.08,
+    "endr": 0.83,
+    "tail": 0.04,
+    "heard": "NVIDIA now keeps more of each sale after the cost of making its chips.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/099_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 100,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/100_2000.wav",
+  "acc": 1.0,
+  "clar": 0.92,
+  "lastw": 0.14,
+  "med": 141.1,
+  "live": 3.97,
+  "endr": 0.93,
+  "tail": 0.07,
+  "heard": "and the research bill, that once ran far ahead of its profit, has grown more slowly than  its sales.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.13,
+    "med": 143.5,
+    "live": 2.71,
+    "endr": 0.89,
+    "tail": 0.11,
+    "heard": "and the research bill that once ran far ahead of its profit has grown more slowly than its sales.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/100.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.92,
+    "lastw": 0.14,
+    "med": 141.1,
+    "live": 3.97,
+    "endr": 0.93,
+    "tail": 0.07,
+    "heard": "and the research bill, that once ran far ahead of its profit, has grown more slowly than  its sales.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/100_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.14,
+    "med": 144.4,
+    "live": 3.34,
+    "endr": 0.9,
+    "tail": 0.09,
+    "heard": "and, the research bill that once ran far ahead of its profit has grown more slowly than its  sales.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/100_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.14,
+    "med": 138.6,
+    "live": 2.12,
+    "endr": 0.86,
+    "tail": 0.1,
+    "heard": "and the research bill that once ran far ahead of its profit has grown more slowly than its sales.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/100_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 101,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/101_4000.wav",
+  "acc": 0.957,
+  "clar": 0.49,
+  "lastw": 0.22,
+  "med": 140.3,
+  "live": 3.3,
+  "endr": 0.91,
+  "tail": 0.29,
+  "heard": "We also worked out, year by year, what share of sales came from data centers,  and that line climbs almost to the top.",
+  "all": [
+   {
+    "acc": 0.957,
+    "clar": 0.53,
+    "lastw": 0.2,
+    "med": 143.5,
+    "live": 2.99,
+    "endr": 0.98,
+    "tail": 0.08,
+    "heard": "We also worked out year by year what share of sales came from data centers and that line climbs almost to the top.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/101.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.74,
+    "lastw": 0.2,
+    "med": 140.3,
+    "live": 3.96,
+    "endr": 1.1,
+    "tail": 0.22,
+    "heard": "We also worked out year by year what share of sales came from data centers,  and that line climbs almost to the top.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/101_2000.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.77,
+    "lastw": 0.18,
+    "med": 144.4,
+    "live": 2.93,
+    "endr": 1.02,
+    "tail": 0.1,
+    "heard": "We also worked out, year by year, what share of sales came from data centers, and that line climbs almost to the top.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/101_3000.wav"
+   },
+   {
+    "acc": 0.957,
+    "clar": 0.49,
+    "lastw": 0.22,
+    "med": 140.3,
+    "live": 3.3,
+    "endr": 0.91,
+    "tail": 0.29,
+    "heard": "We also worked out, year by year, what share of sales came from data centers,  and that line climbs almost to the top.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/101_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 102,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/102_3000.wav",
+  "acc": 1.0,
+  "clar": 0.83,
+  "lastw": 0.29,
+  "med": 137.8,
+  "live": 4.55,
+  "endr": 0.76,
+  "tail": 0.14,
+  "heard": "NVIDIA has also paid money back to its shareholders through buybacks.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.24,
+    "med": 142.7,
+    "live": 3.99,
+    "endr": 2.0,
+    "tail": 0.11,
+    "heard": "NVIDIA has also paid money back to its shareholders through buybacks.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/102.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.21,
+    "med": 160.2,
+    "live": 4.91,
+    "endr": 1.01,
+    "tail": 0.12,
+    "heard": "NVIDIA has also paid money back to its shareholders through buybacks.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/102_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.29,
+    "med": 137.8,
+    "live": 4.55,
+    "endr": 0.76,
+    "tail": 0.14,
+    "heard": "NVIDIA has also paid money back to its shareholders through buybacks.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/102_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.22,
+    "med": 135.5,
+    "live": 3.55,
+    "endr": 0.88,
+    "tail": 0.08,
+    "heard": "NVIDIA has also paid money back to its shareholders through buybacks.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/102_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 103,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/103.wav",
+  "acc": 1.0,
+  "clar": 0.92,
+  "lastw": 0.24,
+  "med": 137.8,
+  "live": 5.41,
+  "endr": 0.87,
+  "tail": 0.2,
+  "heard": "A buyback is when a company spends its own cash buying its shares back from the investors  who hold them.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.92,
+    "lastw": 0.24,
+    "med": 137.8,
+    "live": 5.41,
+    "endr": 0.87,
+    "tail": 0.2,
+    "heard": "A buyback is when a company spends its own cash buying its shares back from the investors  who hold them.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/103.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.9,
+    "lastw": 0.26,
+    "med": 137.0,
+    "live": 4.32,
+    "endr": 0.86,
+    "tail": 0.13,
+    "heard": "A buyback is when a company spends its own cash buying its shares back from the investors who hold them.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/103_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.24,
+    "med": 133.1,
+    "live": 2.29,
+    "endr": 0.97,
+    "tail": 0.08,
+    "heard": "A buyback is when a company spends its own cash buying its shares back from the investors  who hold them.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/103_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.88,
+    "lastw": 0.26,
+    "med": 148.6,
+    "live": 3.29,
+    "endr": 1.22,
+    "tail": 0.22,
+    "heard": "A buyback is when a company spends its own cash buying its shares back from the investors  who hold them.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/103_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 104,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/104_2000.wav",
+  "acc": 1.0,
+  "clar": 0.51,
+  "lastw": 0.19,
+  "med": 142.7,
+  "live": 3.91,
+  "endr": 0.88,
+  "tail": 0.11,
+  "heard": "Add up every year from fiscal 2017 to 2026, and NVIDIA spent $96.6 billion dollars buying back its own shares.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.51,
+    "lastw": 0.18,
+    "med": 137.8,
+    "live": 3.8,
+    "endr": 0.77,
+    "tail": 0.1,
+    "heard": "Add up every year from fiscal 2017 to 2026, and NVIDIA spent $96.6 billion dollars buying  back its own shares.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/104.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.51,
+    "lastw": 0.19,
+    "med": 142.7,
+    "live": 3.91,
+    "endr": 0.88,
+    "tail": 0.11,
+    "heard": "Add up every year from fiscal 2017 to 2026, and NVIDIA spent $96.6 billion dollars buying back its own shares.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/104_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.4,
+    "lastw": 0.17,
+    "med": 135.5,
+    "live": 3.93,
+    "endr": 1.98,
+    "tail": 0.18,
+    "heard": "Add up every year from fiscal 2017 to 2026, and Nvidia spent $96.6 billion dollars buying  back its own shares.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/104_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 105,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/105.wav",
+  "acc": 1.0,
+  "clar": 0.51,
+  "lastw": 0.19,
+  "med": 161.1,
+  "live": 4.87,
+  "endr": 1.0,
+  "tail": 0.26,
+  "heard": "Back in the Cuda years, NVIDIA's research bill was about two and a half times its profit.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.51,
+    "lastw": 0.19,
+    "med": 161.1,
+    "live": 4.87,
+    "endr": 1.0,
+    "tail": 0.26,
+    "heard": "Back in the Cuda years, NVIDIA's research bill was about two and a half times its profit.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/105.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.72,
+    "lastw": 0.16,
+    "med": 138.6,
+    "live": 3.58,
+    "endr": 0.82,
+    "tail": 0.01,
+    "heard": "Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/105_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.47,
+    "lastw": 0.2,
+    "med": 156.5,
+    "live": 5.85,
+    "endr": 1.59,
+    "tail": 0.04,
+    "heard": "Back in the Cuda years, NVIDIA's research bill was about two and a half times its profit.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/105_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 106,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/106_2000.wav",
+  "acc": 1.0,
+  "clar": 0.77,
+  "lastw": 0.127,
+  "med": 203.0,
+  "live": 3.08,
+  "endr": 1.41,
+  "tail": 0.22,
+  "heard": "Shareholders, Huang said, were skeptical.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.84,
+    "lastw": 0.133,
+    "med": 285.4,
+    "live": 0.0,
+    "endr": 1.0,
+    "tail": 0.18,
+    "heard": "Shareholders, Huang said, were skeptical.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/106.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.77,
+    "lastw": 0.127,
+    "med": 203.0,
+    "live": 3.08,
+    "endr": 1.41,
+    "tail": 0.22,
+    "heard": "Shareholders, Huang said, were skeptical.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/106_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.78,
+    "lastw": 0.113,
+    "med": 285.4,
+    "live": 0.0,
+    "endr": 1.0,
+    "tail": 0.13,
+    "heard": "Shareholders, Huang said, were skeptical.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/106_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 107,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/107_3000.wav",
+  "acc": 1.0,
+  "clar": 0.94,
+  "lastw": 0.28,
+  "med": 157.4,
+  "live": 4.58,
+  "endr": 1.0,
+  "tail": 0.1,
+  "heard": "From fiscal 2017 to 2026, the money it spent on buybacks was about one and a half times its research bill.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.91,
+    "lastw": 0.28,
+    "med": 147.7,
+    "live": 4.41,
+    "endr": 0.72,
+    "tail": 0.19,
+    "heard": "From fiscal 2017 to 2026, the money it spent on buybacks was about one and a half times its research bill.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/107.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.28,
+    "med": 147.7,
+    "live": 4.05,
+    "endr": 1.93,
+    "tail": 0.26,
+    "heard": "From fiscal 2017 to 2026, the money it spent on buybacks was about one and a half times its research bill.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/107_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.28,
+    "med": 157.4,
+    "live": 4.58,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "From fiscal 2017 to 2026, the money it spent on buybacks was about one and a half times its research bill.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/107_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.9,
+    "lastw": 0.32,
+    "med": 146.0,
+    "live": 4.19,
+    "endr": 1.12,
+    "tail": 0.01,
+    "heard": "From fiscal 2017 to 2026, the money it spent on buybacks was about one and a half times its research bill.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/107_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 108,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/108_2000.wav",
+  "acc": 1.0,
+  "clar": 0.68,
+  "lastw": 0.68,
+  "med": 149.5,
+  "live": 4.09,
+  "endr": 0.64,
+  "tail": 0.1,
+  "heard": "As for who the money comes from, Nvidia still depends on a few big buyers, though far less than in 1997.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.46,
+    "lastw": 0.58,
+    "med": 150.3,
+    "live": 4.05,
+    "endr": 0.67,
+    "tail": 0.1,
+    "heard": "As for who the money comes from, Nvidia still depends on a few big buyers, though far less than in 1997.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/108.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.68,
+    "lastw": 0.68,
+    "med": 149.5,
+    "live": 4.09,
+    "endr": 0.64,
+    "tail": 0.1,
+    "heard": "As for who the money comes from, Nvidia still depends on a few big buyers, though far less than in 1997.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/108_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.53,
+    "lastw": 0.64,
+    "med": 140.3,
+    "live": 4.7,
+    "endr": 0.75,
+    "tail": 0.02,
+    "heard": "As for who the money comes from, NVIDIA still depends on a few big buyers, though far less than in 1997.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/108_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.56,
+    "lastw": 0.6,
+    "med": 152.9,
+    "live": 4.51,
+    "endr": 0.68,
+    "tail": 0.01,
+    "heard": "As for who the money comes from, Nvidia still depends on a few big buyers, though far less than in 1997.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/108_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 109,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/109_3000.wav",
+  "acc": 1.0,
+  "clar": 0.74,
+  "lastw": 0.26,
+  "med": 133.1,
+  "live": 4.4,
+  "endr": 0.78,
+  "tail": 0.08,
+  "heard": "Back then, two board makers bought almost everything it sold.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.79,
+    "lastw": 0.28,
+    "med": 128.6,
+    "live": 3.5,
+    "endr": 0.9,
+    "tail": 0.08,
+    "heard": "Back then, two board makers bought almost everything it sold.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/109.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.8,
+    "lastw": 0.28,
+    "med": 133.1,
+    "live": 3.96,
+    "endr": 0.83,
+    "tail": 0.06,
+    "heard": "Back then, two board makers bought almost everything it sold.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/109_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.74,
+    "lastw": 0.26,
+    "med": 133.1,
+    "live": 4.4,
+    "endr": 0.78,
+    "tail": 0.08,
+    "heard": "Back then, two board makers bought almost everything it sold.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/109_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 110,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/110_2000.wav",
+  "acc": 1.0,
+  "clar": 0.53,
+  "lastw": 0.16,
+  "med": 156.5,
+  "live": 3.62,
+  "endr": 0.88,
+  "tail": 0.06,
+  "heard": "In fiscal 2026, two direct customers bought 22 and 14 percent of all its sales.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.53,
+    "lastw": 0.16,
+    "med": 156.5,
+    "live": 3.62,
+    "endr": 0.88,
+    "tail": 0.06,
+    "heard": "In fiscal 2026, two direct customers bought 22 and 14 percent of all its sales.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/110_2000.wav"
+   }
+  ]
+ },
+ {
+  "line": 111,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/111_2000.wav",
+  "acc": 1.0,
+  "clar": 0.98,
+  "lastw": 0.28,
+  "med": 152.9,
+  "live": 4.44,
+  "endr": 0.9,
+  "tail": 0.19,
+  "heard": "A direct customer can also be a manufacturer building computers for someone else,  so the report alone can't tell us who those two are.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.32,
+    "med": 147.7,
+    "live": 3.21,
+    "endr": 1.0,
+    "tail": 0.04,
+    "heard": "A direct customer can also be a manufacturer building computers for someone else, so the  report alone can't tell us who those two are.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/111.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.28,
+    "med": 152.9,
+    "live": 4.44,
+    "endr": 0.9,
+    "tail": 0.19,
+    "heard": "A direct customer can also be a manufacturer building computers for someone else,  so the report alone can't tell us who those two are.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/111_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.32,
+    "med": 157.4,
+    "live": 4.11,
+    "endr": 1.81,
+    "tail": 0.3,
+    "heard": "A direct customer can also be a manufacturer building computers for someone else,  so the report alone can't tell us who those two are.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/111_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.34,
+    "med": 163.9,
+    "live": 4.29,
+    "endr": 1.74,
+    "tail": 0.21,
+    "heard": "A direct customer can also be a manufacturer building computers for someone else, so the  report alone can't tell us who those two are.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/111_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 112,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/112_4000.wav",
+  "acc": 1.0,
+  "clar": 0.97,
+  "lastw": 0.16,
+  "med": 145.2,
+  "live": 4.6,
+  "endr": 1.97,
+  "tail": 0.21,
+  "heard": "NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft, and others.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.19,
+    "med": 151.2,
+    "live": 3.69,
+    "endr": 1.89,
+    "tail": 0.32,
+    "heard": "NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft, and others.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/112.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.17,
+    "med": 143.5,
+    "live": 4.96,
+    "endr": 1.99,
+    "tail": 0.12,
+    "heard": "NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft, and others.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/112_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.19,
+    "med": 158.3,
+    "live": 5.16,
+    "endr": 1.8,
+    "tail": 0.29,
+    "heard": "NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft, and others.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/112_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.16,
+    "med": 145.2,
+    "live": 4.6,
+    "endr": 1.97,
+    "tail": 0.21,
+    "heard": "NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft, and others.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/112_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 113,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/113.wav",
+  "acc": 1.0,
+  "clar": 0.95,
+  "lastw": 0.32,
+  "med": 143.9,
+  "live": 3.78,
+  "endr": 0.99,
+  "tail": 0.1,
+  "heard": "Then, there's trade.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.32,
+    "med": 143.9,
+    "live": 3.78,
+    "endr": 0.99,
+    "tail": 0.1,
+    "heard": "Then, there's trade.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/113.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.92,
+    "lastw": 0.24,
+    "med": 122.1,
+    "live": 1.46,
+    "endr": 0.95,
+    "tail": 0.1,
+    "heard": "Then there's trade.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/113_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.3,
+    "med": 130.0,
+    "live": 0.0,
+    "endr": 1.0,
+    "tail": 0.09,
+    "heard": "Then there's trade.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/113_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 114,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/114.wav",
+  "acc": 1.0,
+  "clar": 0.95,
+  "lastw": 0.2,
+  "med": 140.3,
+  "live": 4.49,
+  "endr": 0.7,
+  "tail": 0.1,
+  "heard": "NVIDIA has faced three years of shifting and expanding export rules, which limit who it  can serve outside the United States.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.2,
+    "med": 140.3,
+    "live": 4.49,
+    "endr": 0.7,
+    "tail": 0.1,
+    "heard": "NVIDIA has faced three years of shifting and expanding export rules, which limit who it  can serve outside the United States.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/114.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.22,
+    "med": 152.9,
+    "live": 4.43,
+    "endr": 0.62,
+    "tail": 0.09,
+    "heard": "NVIDIA has faced three years of shifting and expanding export rules,  which limit who it can serve outside the United States.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/114_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.2,
+    "med": 135.5,
+    "live": 4.11,
+    "endr": 0.72,
+    "tail": 0.09,
+    "heard": "NVIDIA has faced three years of shifting and expanding export rules, which limit who it  can serve outside the United States.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/114_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.93,
+    "lastw": 0.19,
+    "med": 152.1,
+    "live": 4.29,
+    "endr": 0.69,
+    "tail": 0.1,
+    "heard": "NVIDIA has faced three years of shifting and expanding export rules, which limit who it  can serve outside the United States.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/114_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 115,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/115.wav",
+  "acc": 1.0,
+  "clar": 0.66,
+  "lastw": 0.14,
+  "med": 141.1,
+  "live": 3.43,
+  "endr": 0.84,
+  "tail": 0.1,
+  "heard": "It says those rules have already harmed its position.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.66,
+    "lastw": 0.14,
+    "med": 141.1,
+    "live": 3.43,
+    "endr": 0.84,
+    "tail": 0.1,
+    "heard": "It says those rules have already harmed its position.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/115.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.14,
+    "med": 128.2,
+    "live": 4.13,
+    "endr": 1.03,
+    "tail": 0.06,
+    "heard": "It says those rules have already harmed its position.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/115_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.63,
+    "lastw": 0.12,
+    "med": 140.3,
+    "live": 2.88,
+    "endr": 0.91,
+    "tail": 0.05,
+    "heard": "It says those rules have already harmed its position.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/115_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.6,
+    "lastw": 0.133,
+    "med": 145.2,
+    "live": 2.94,
+    "endr": 0.85,
+    "tail": 0.03,
+    "heard": "It says those rules have already harmed its position.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/115_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 116,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/116_4000.wav",
+  "acc": 0.947,
+  "clar": 0.79,
+  "lastw": 0.153,
+  "med": 137.0,
+  "live": 2.76,
+  "endr": 0.85,
+  "tail": 0.05,
+  "heard": "Over the long term, it warns, the harm will grow in several cases, among them if buyers turn to competitors or if customers develop their own internal solution.",
+  "all": [
+   {
+    "acc": 0.947,
+    "clar": 0.73,
+    "lastw": 0.14,
+    "med": 140.3,
+    "live": 4.46,
+    "endr": 1.07,
+    "tail": 0.25,
+    "heard": "Over the long term, it warns the harm will grow in several cases, among them if buyers turn to competitors or if customers develop their own internal solution.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/116.wav"
+   },
+   {
+    "acc": 0.947,
+    "clar": 0.74,
+    "lastw": 0.14,
+    "med": 133.9,
+    "live": 3.24,
+    "endr": 0.88,
+    "tail": 0.05,
+    "heard": "Over the long term, it warns, the harm will grow in several cases, among them if buyers  turn to competitors or if customers develop their own internal solution.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/116_2000.wav"
+   },
+   {
+    "acc": 0.947,
+    "clar": 0.62,
+    "lastw": 0.14,
+    "med": 138.6,
+    "live": 4.21,
+    "endr": 0.79,
+    "tail": 0.06,
+    "heard": "over the long term, it warns,  the harm will grow in several cases,  among them if buyers turn to competitors  or if customers develop their own internal solution.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/116_3000.wav"
+   },
+   {
+    "acc": 0.947,
+    "clar": 0.79,
+    "lastw": 0.153,
+    "med": 137.0,
+    "live": 2.76,
+    "endr": 0.85,
+    "tail": 0.05,
+    "heard": "Over the long term, it warns, the harm will grow in several cases, among them if buyers turn to competitors or if customers develop their own internal solution.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/116_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 117,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/117_3000.wav",
+  "acc": 1.0,
+  "clar": 0.84,
+  "lastw": 0.3,
+  "med": 138.6,
+  "live": 4.17,
+  "endr": 0.77,
+  "tail": 0.12,
+  "heard": "In November 2026, the man who made the three bets stepped down and came back.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.88,
+    "lastw": 0.34,
+    "med": 139.4,
+    "live": 3.26,
+    "endr": 0.93,
+    "tail": 0.14,
+    "heard": "In November 2026, the man who made the three bets stepped down and came back.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/117.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.28,
+    "med": 146.5,
+    "live": 4.01,
+    "endr": 0.77,
+    "tail": 0.1,
+    "heard": "In November 2026, the man who made the three bets stepped down and came back.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/117_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.84,
+    "lastw": 0.3,
+    "med": 138.6,
+    "live": 4.17,
+    "endr": 0.77,
+    "tail": 0.12,
+    "heard": "In November 2026, the man who made the three bets stepped down and came back.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/117_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.75,
+    "lastw": 0.32,
+    "med": 143.1,
+    "live": 3.62,
+    "endr": 0.76,
+    "tail": 0.18,
+    "heard": "In November 2026, the man who made the three bets stepped down and came back.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/117_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 118,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/118_3000.wav",
+  "acc": 1.0,
+  "clar": 0.75,
+  "lastw": 0.152,
+  "med": 141.1,
+  "live": 4.15,
+  "endr": 0.79,
+  "tail": 0.06,
+  "heard": "On 8 November 2026, NVIDIA's board began an independent investigation.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.77,
+    "lastw": 0.148,
+    "med": 139.4,
+    "live": 3.65,
+    "endr": 0.79,
+    "tail": 0.14,
+    "heard": "on 8 November 2026, NVIDIA's board began an independent investigation.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/118.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.136,
+    "med": 141.9,
+    "live": 3.24,
+    "endr": 0.76,
+    "tail": 0.12,
+    "heard": "On 8 November 2026, NVIDIA's board began an independent investigation.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/118_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.75,
+    "lastw": 0.152,
+    "med": 141.1,
+    "live": 4.15,
+    "endr": 0.79,
+    "tail": 0.06,
+    "heard": "On 8 November 2026, NVIDIA's board began an independent investigation.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/118_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.76,
+    "lastw": 0.164,
+    "med": 126.8,
+    "live": 4.35,
+    "endr": 0.76,
+    "tail": 0.3,
+    "heard": "On 8 November 2026, NVIDIA's board began an independent investigation.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/118_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 119,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/119_4000.wav",
+  "acc": 0.762,
+  "clar": 0.91,
+  "lastw": 0.065,
+  "med": 142.3,
+  "live": 5.25,
+  "endr": 0.79,
+  "tail": 0.14,
+  "heard": "NVIDIA's 10Q is its quarterly report to the U.S. regulator.",
+  "all": [
+   {
+    "acc": 0.762,
+    "clar": 0.87,
+    "lastw": 0.05,
+    "med": 137.8,
+    "live": 5.15,
+    "endr": 0.82,
+    "tail": 0.03,
+    "heard": "NVIDIA's 10Q is its quarterly report to the U.S. regulator.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/119.wav"
+   },
+   {
+    "acc": 0.762,
+    "clar": 0.88,
+    "lastw": 0.07,
+    "med": 147.7,
+    "live": 5.01,
+    "endr": 0.71,
+    "tail": 0.2,
+    "heard": "NVIDIA's 10Q is its quarterly report to the U.S. regulator.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/119_2000.wav"
+   },
+   {
+    "acc": 0.762,
+    "clar": 0.78,
+    "lastw": 0.065,
+    "med": 134.3,
+    "live": 4.91,
+    "endr": 0.73,
+    "tail": 0.13,
+    "heard": "NVIDIA's 10Q is its quarterly report to the U.S. regulator.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/119_3000.wav"
+   },
+   {
+    "acc": 0.762,
+    "clar": 0.91,
+    "lastw": 0.065,
+    "med": 142.3,
+    "live": 5.25,
+    "endr": 0.79,
+    "tail": 0.14,
+    "heard": "NVIDIA's 10Q is its quarterly report to the U.S. regulator.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/119_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 120,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/120_4000.wav",
+  "acc": 0.981,
+  "clar": 0.47,
+  "lastw": 0.187,
+  "med": 135.5,
+  "live": 3.83,
+  "endr": 0.99,
+  "tail": 0.13,
+  "heard": "it.  In it, Nvidia says the investigation concerns Huang's relationship with a former executive  of a customer and whether it broke U.S. law or Nvidia's own policies.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.29,
+    "lastw": 0.2,
+    "med": 133.1,
+    "live": 3.71,
+    "endr": 0.98,
+    "tail": 0.06,
+    "heard": "In it, NVIDIA says the investigation concerns Huang's relationship with a former executive  of a customer and whether it broke U.S. law or NVIDIA's own policies.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/120_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.38,
+    "lastw": 0.193,
+    "med": 139.4,
+    "live": 3.7,
+    "endr": 1.08,
+    "tail": 0.1,
+    "heard": "In it, Nvidia says the investigation concerns Huang's relationship with a former executive  of a customer and whether it broke U.S. law or Nvidia's own policies.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/120_3000.wav"
+   },
+   {
+    "acc": 0.981,
+    "clar": 0.47,
+    "lastw": 0.187,
+    "med": 135.5,
+    "live": 3.83,
+    "endr": 0.99,
+    "tail": 0.13,
+    "heard": "it.  In it, Nvidia says the investigation concerns Huang's relationship with a former executive  of a customer and whether it broke U.S. law or Nvidia's own policies.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/120_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 121,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/121_3000.wav",
+  "acc": 1.0,
+  "clar": 0.7,
+  "lastw": 0.12,
+  "med": 136.3,
+  "live": 4.37,
+  "endr": 0.74,
+  "tail": 0.49,
+  "heard": "The board accepted his resignation on 11 November, 2026, and the finance chief, Colette Kress,  became interim chief executive.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.7,
+    "lastw": 0.12,
+    "med": 136.3,
+    "live": 4.37,
+    "endr": 0.74,
+    "tail": 0.49,
+    "heard": "The board accepted his resignation on 11 November, 2026, and the finance chief, Colette Kress,  became interim chief executive.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/121_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 122,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/122_2000.wav",
+  "acc": 1.0,
+  "clar": 0.77,
+  "lastw": 0.22,
+  "med": 139.4,
+  "live": 4.53,
+  "endr": 0.98,
+  "tail": 0.02,
+  "heard": "Then, on 22 November 2026, NVIDIA's board voted unanimously to reinstate him.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.8,
+    "lastw": 0.18,
+    "med": 151.2,
+    "live": 3.82,
+    "endr": 1.0,
+    "tail": 0.02,
+    "heard": "Then, on 22 November, 2026, NVIDIA's board voted unanimously to reinstate him.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/122.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.77,
+    "lastw": 0.22,
+    "med": 139.4,
+    "live": 4.53,
+    "endr": 0.98,
+    "tail": 0.02,
+    "heard": "Then, on 22 November 2026, NVIDIA's board voted unanimously to reinstate him.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/122_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.82,
+    "lastw": 0.22,
+    "med": 132.0,
+    "live": 5.01,
+    "endr": 2.16,
+    "tail": 0.35,
+    "heard": "Then, on 22 November, 2026, NVIDIA's board voted unanimously to reinstate him.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/122_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.75,
+    "lastw": 0.2,
+    "med": 126.4,
+    "live": 5.19,
+    "endr": 0.94,
+    "tail": 0.03,
+    "heard": "Then, on 22 November 2026, NVIDIA's board voted unanimously to reinstate him.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/122_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 123,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/123_4000.wav",
+  "acc": 0.923,
+  "clar": 0.56,
+  "lastw": 0.28,
+  "med": 136.7,
+  "live": 4.84,
+  "endr": 1.0,
+  "tail": 0.14,
+  "heard": "In the 10Q, which Nvidia signed on 9 December 2026, the company also reported weaknesses  in its financial controls.",
+  "all": [
+   {
+    "acc": 0.923,
+    "clar": 0.4,
+    "lastw": 0.3,
+    "med": 137.8,
+    "live": 3.68,
+    "endr": 1.0,
+    "tail": 0.29,
+    "heard": "In the 10Q, which Nvidia signed on 9 December 2026, the company also reported weaknesses  in its financial controls.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/123.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.45,
+    "lastw": 0.27,
+    "med": 139.4,
+    "live": 4.38,
+    "endr": 0.78,
+    "tail": 0.22,
+    "heard": "In the 10Q, which NVIDIA signed on 9 December 2026, the company also reported weaknesses in its financial controls.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/123_2000.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.45,
+    "lastw": 0.27,
+    "med": 143.5,
+    "live": 3.77,
+    "endr": 0.73,
+    "tail": 0.11,
+    "heard": "In the 10Q, which NVIDIA signed on 9 December 2026, the company also reported weaknesses  in its financial controls.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/123_3000.wav"
+   },
+   {
+    "acc": 0.923,
+    "clar": 0.56,
+    "lastw": 0.28,
+    "med": 136.7,
+    "live": 4.84,
+    "endr": 1.0,
+    "tail": 0.14,
+    "heard": "In the 10Q, which Nvidia signed on 9 December 2026, the company also reported weaknesses  in its financial controls.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/123_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 124,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/124_4000.wav",
+  "acc": 1.0,
+  "clar": 0.95,
+  "lastw": 0.17,
+  "med": 151.6,
+  "live": 2.39,
+  "endr": 1.0,
+  "tail": 0.04,
+  "heard": "It says they did not change any of its past figures, so the numbers on our chart stand  as filed.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.55,
+    "lastw": 0.14,
+    "med": 148.6,
+    "live": 3.79,
+    "endr": 0.81,
+    "tail": 0.17,
+    "heard": "It says they did not change any of its past figures, so the numbers on our chart stand as filed.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/124.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.39,
+    "lastw": 0.16,
+    "med": 155.6,
+    "live": 3.53,
+    "endr": 1.83,
+    "tail": 0.14,
+    "heard": "It says, they did not change any of its past figures, so the numbers on our chart stand  as filed.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/124_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.15,
+    "med": 163.9,
+    "live": 3.07,
+    "endr": 1.0,
+    "tail": 0.1,
+    "heard": "It says they did not change any of its past figures, so the numbers on our chart stand  as filed.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/124_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.17,
+    "med": 151.6,
+    "live": 2.39,
+    "endr": 1.0,
+    "tail": 0.04,
+    "heard": "It says they did not change any of its past figures, so the numbers on our chart stand  as filed.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/124_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 125,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/125_3000.wav",
+  "acc": 1.0,
+  "clar": 0.49,
+  "lastw": 0.32,
+  "med": 148.6,
+  "live": 3.54,
+  "endr": 1.0,
+  "tail": 0.15,
+  "heard": "The board's investigation is not finished, and no filing gives a date for its end.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.92,
+    "lastw": 0.32,
+    "med": 133.9,
+    "live": 3.05,
+    "endr": 0.91,
+    "tail": 0.12,
+    "heard": "The board's investigation is not finished and no filing gives a date for its end.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/125.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.86,
+    "lastw": 0.3,
+    "med": 139.4,
+    "live": 4.63,
+    "endr": 2.05,
+    "tail": 0.24,
+    "heard": "The board's investigation is not finished, and no filing gives a date for its end.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/125_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.49,
+    "lastw": 0.32,
+    "med": 148.6,
+    "live": 3.54,
+    "endr": 1.0,
+    "tail": 0.15,
+    "heard": "The board's investigation is not finished, and no filing gives a date for its end.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/125_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 126,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/126.wav",
+  "acc": 1.0,
+  "clar": 0.98,
+  "lastw": 0.21,
+  "med": 148.6,
+  "live": 3.83,
+  "endr": 1.0,
+  "tail": 0.33,
+  "heard": "Government bodies are also investigating, and the shareholder lawsuits that have been  filed are claims, not findings.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.98,
+    "lastw": 0.21,
+    "med": 148.6,
+    "live": 3.83,
+    "endr": 1.0,
+    "tail": 0.33,
+    "heard": "Government bodies are also investigating, and the shareholder lawsuits that have been  filed are claims, not findings.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/126.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.99,
+    "lastw": 0.22,
+    "med": 125.7,
+    "live": 4.45,
+    "endr": 1.0,
+    "tail": 0.3,
+    "heard": "Government bodies are also investigating and the shareholder lawsuits that have been filed  are claims, not findings.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/126_2000.wav"
+   },
+   {
+    "acc": 0.971,
+    "clar": 0.99,
+    "lastw": 0.21,
+    "med": 141.1,
+    "live": 4.37,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "lawsuits, government bodies are also investigating, and the shareholder lawsuits that have been  filed are claims, not findings.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/126_3000.wav"
+   },
+   {
+    "acc": 0.971,
+    "clar": 0.96,
+    "lastw": 0.21,
+    "med": 154.7,
+    "live": 3.81,
+    "endr": 1.84,
+    "tail": 0.12,
+    "heard": "But, government bodies are also investigating, and the shareholder lawsuits that have been  filed are claims, not findings.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/126_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 127,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/127_4000.wav",
+  "acc": 1.0,
+  "clar": 0.77,
+  "lastw": 0.15,
+  "med": 141.1,
+  "live": 5.45,
+  "endr": 0.84,
+  "tail": 0.16,
+  "heard": "Whatever the investigation finds, the three bets are already in the filings.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.84,
+    "lastw": 0.12,
+    "med": 142.7,
+    "live": 2.81,
+    "endr": 0.93,
+    "tail": 0.09,
+    "heard": "Whatever the investigation finds, the three bets are already in the filings.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/127.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.85,
+    "lastw": 0.13,
+    "med": 151.2,
+    "live": 4.71,
+    "endr": 1.89,
+    "tail": 0.17,
+    "heard": "Whatever the investigation finds, the three bets are already in the filings.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/127_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.88,
+    "lastw": 0.13,
+    "med": 141.9,
+    "live": 2.39,
+    "endr": 0.83,
+    "tail": 0.05,
+    "heard": "Whatever the investigation finds, the three bets are already in the filings.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/127_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.77,
+    "lastw": 0.15,
+    "med": 141.1,
+    "live": 5.45,
+    "endr": 0.84,
+    "tail": 0.16,
+    "heard": "Whatever the investigation finds, the three bets are already in the filings.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/127_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 128,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/128_2000.wav",
+  "acc": 1.0,
+  "clar": 0.55,
+  "lastw": 0.22,
+  "med": 137.0,
+  "live": 2.21,
+  "endr": 0.99,
+  "tail": 0.02,
+  "heard": "Three times, Nvidia paid first for a buyer who had not arrived yet.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.48,
+    "lastw": 0.28,
+    "med": 131.6,
+    "live": 4.15,
+    "endr": 0.84,
+    "tail": 0.16,
+    "heard": "Three times, Nvidia paid first for a buyer who had not arrived yet.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/128.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.55,
+    "lastw": 0.22,
+    "med": 137.0,
+    "live": 2.21,
+    "endr": 0.99,
+    "tail": 0.02,
+    "heard": "Three times, Nvidia paid first for a buyer who had not arrived yet.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/128_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.61,
+    "lastw": 0.26,
+    "med": 126.4,
+    "live": 3.55,
+    "endr": 0.73,
+    "tail": 0.1,
+    "heard": "three times, Nvidia paid first for a buyer who had not arrived yet.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/128_3000.wav"
+   }
+  ]
+ },
+ {
+  "line": 129,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/129.wav",
+  "acc": 0.952,
+  "clar": 0.47,
+  "lastw": 0.33,
+  "med": 141.1,
+  "live": 4.08,
+  "endr": 1.03,
+  "tail": 0.08,
+  "heard": "When Data Center customers finally came,  NVIDIA's sales beat even its own forecast,  and over nine years they grew 31 times.",
+  "all": [
+   {
+    "acc": 0.952,
+    "clar": 0.47,
+    "lastw": 0.33,
+    "med": 141.1,
+    "live": 4.08,
+    "endr": 1.03,
+    "tail": 0.08,
+    "heard": "When Data Center customers finally came,  NVIDIA's sales beat even its own forecast,  and over nine years they grew 31 times.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/129.wav"
+   }
+  ]
+ },
+ {
+  "line": 130,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/130_4000.wav",
+  "acc": 0.914,
+  "clar": 0.75,
+  "lastw": 0.26,
+  "med": 144.8,
+  "live": 4.53,
+  "endr": 0.63,
+  "tail": 0.08,
+  "heard": "In the first nine months of its fiscal 2027 to October 2026,  NVIDIA's sales reached $293.7 billion.",
+  "all": [
+   {
+    "acc": 0.914,
+    "clar": 0.62,
+    "lastw": 0.25,
+    "med": 140.3,
+    "live": 4.41,
+    "endr": 0.71,
+    "tail": 0.1,
+    "heard": "In the first nine months of its fiscal 2027 to October 2026,  NVIDIA's sales reached $293.7 billion.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/130.wav"
+   },
+   {
+    "acc": 0.914,
+    "clar": 0.59,
+    "lastw": 0.17,
+    "med": 135.5,
+    "live": 4.02,
+    "endr": 0.7,
+    "tail": 0.3,
+    "heard": "In the first nine months of its fiscal 2027 to October 2026,  NVIDIA's sales reached $293.7 billion.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/130_2000.wav"
+   },
+   {
+    "acc": 0.914,
+    "clar": 0.75,
+    "lastw": 0.26,
+    "med": 144.8,
+    "live": 4.53,
+    "endr": 0.63,
+    "tail": 0.08,
+    "heard": "In the first nine months of its fiscal 2027 to October 2026,  NVIDIA's sales reached $293.7 billion.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/130_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 131,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/131.wav",
+  "acc": 1.0,
+  "clar": 0.83,
+  "lastw": 0.24,
+  "med": 141.1,
+  "live": 4.1,
+  "endr": 0.99,
+  "tail": 0.18,
+  "heard": "That's already more than in the whole of fiscal 2026, and the year still has a quarter  to run.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.24,
+    "med": 141.1,
+    "live": 4.1,
+    "endr": 0.99,
+    "tail": 0.18,
+    "heard": "That's already more than in the whole of fiscal 2026, and the year still has a quarter  to run.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/131.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.9,
+    "lastw": 0.22,
+    "med": 126.8,
+    "live": 3.16,
+    "endr": 1.0,
+    "tail": 0.06,
+    "heard": "That's already more than in the whole of fiscal 2026, and the year still has a quarter to run.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/131_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.2,
+    "med": 133.1,
+    "live": 3.51,
+    "endr": 0.92,
+    "tail": 0.04,
+    "heard": "That's already more than in the whole of fiscal 2026, and the year still has a quarter  to run.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/131_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.87,
+    "lastw": 0.22,
+    "med": 152.9,
+    "live": 4.61,
+    "endr": 1.34,
+    "tail": 0.2,
+    "heard": "That's already more than in the whole of fiscal 2026, and the year still has a quarter  to run.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/131_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 132,
+  "pick": "/tmp/v2voice/takes_v2nvs2000/wav/132_2000.wav",
+  "acc": 1.0,
+  "clar": 0.81,
+  "lastw": 0.22,
+  "med": 141.1,
+  "live": 4.45,
+  "endr": 0.73,
+  "tail": 0.11,
+  "heard": "That year ends on 31 January 2027 and the annual report that covers it is the first thing to watch.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.28,
+    "med": 145.2,
+    "live": 4.66,
+    "endr": 1.97,
+    "tail": 0.38,
+    "heard": "That year ends on 31 January 2027, and the annual report that covers it is the first thing to watch.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/132.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.81,
+    "lastw": 0.22,
+    "med": 141.1,
+    "live": 4.45,
+    "endr": 0.73,
+    "tail": 0.11,
+    "heard": "That year ends on 31 January 2027 and the annual report that covers it is the first thing to watch.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/132_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.8,
+    "lastw": 0.28,
+    "med": 134.7,
+    "live": 2.99,
+    "endr": 1.18,
+    "tail": 0.04,
+    "heard": "That year ends on 31 January 2027, and the annual report that covers it is the first  thing to watch.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/132_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.8,
+    "lastw": 0.26,
+    "med": 143.5,
+    "live": 3.7,
+    "endr": 0.9,
+    "tail": 0.12,
+    "heard": "That year ends on 31 January 2027, and the annual report that covers it is the first  thing to watch.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/132_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 133,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/133.wav",
+  "acc": 1.0,
+  "clar": 0.88,
+  "lastw": 0.24,
+  "med": 134.7,
+  "live": 4.12,
+  "endr": 0.71,
+  "tail": 0.04,
+  "heard": "The second is the board's investigation, which no filing has yet put an end date on.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.88,
+    "lastw": 0.24,
+    "med": 134.7,
+    "live": 4.12,
+    "endr": 0.71,
+    "tail": 0.04,
+    "heard": "The second is the board's investigation, which no filing has yet put an end date on.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/133.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.86,
+    "lastw": 0.16,
+    "med": 137.0,
+    "live": 2.62,
+    "endr": 1.11,
+    "tail": 0.02,
+    "heard": "The second is the board's investigation, which no filing has yet put an end date on.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/133_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.9,
+    "lastw": 0.24,
+    "med": 137.8,
+    "live": 3.55,
+    "endr": 1.01,
+    "tail": 0.14,
+    "heard": "The second is the board's investigation, which no filing has yet put an end date on.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/133_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 134,
+  "pick": "/tmp/v2voice/takes_v2nvs4000/wav/134_4000.wav",
+  "acc": 1.0,
+  "clar": 0.96,
+  "lastw": 0.147,
+  "med": 136.7,
+  "live": 3.82,
+  "endr": 0.96,
+  "tail": 0.13,
+  "heard": "In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal  computers.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.147,
+    "med": 137.0,
+    "live": 3.56,
+    "endr": 0.88,
+    "tail": 0.04,
+    "heard": "In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal computers.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/134.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.16,
+    "med": 168.7,
+    "live": 4.66,
+    "endr": 1.3,
+    "tail": 0.11,
+    "heard": "In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal computers.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/134_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.97,
+    "lastw": 0.153,
+    "med": 148.6,
+    "live": 3.41,
+    "endr": 0.72,
+    "tail": 0.37,
+    "heard": "In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal computers.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/134_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.96,
+    "lastw": 0.147,
+    "med": 136.7,
+    "live": 3.82,
+    "endr": 0.96,
+    "tail": 0.13,
+    "heard": "In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal  computers.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/134_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 135,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/135_3000.wav",
+  "acc": 0.87,
+  "clar": 0.73,
+  "lastw": 0.21,
+  "med": 131.2,
+  "live": 5.07,
+  "endr": 0.79,
+  "tail": 0.1,
+  "heard": "In fiscal 2026, 90% of NVIDIA's sales came from data centers.",
+  "all": [
+   {
+    "acc": 0.87,
+    "clar": 0.57,
+    "lastw": 0.21,
+    "med": 140.3,
+    "live": 5.18,
+    "endr": 2.03,
+    "tail": 0.26,
+    "heard": "In fiscal 2026, 90% of NVIDIA's sales came from data centers.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/135.wav"
+   },
+   {
+    "acc": 0.87,
+    "clar": 0.73,
+    "lastw": 0.21,
+    "med": 131.2,
+    "live": 5.07,
+    "endr": 0.79,
+    "tail": 0.1,
+    "heard": "In fiscal 2026, 90% of NVIDIA's sales came from data centers.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/135_3000.wav"
+   },
+   {
+    "acc": 0.87,
+    "clar": 0.85,
+    "lastw": 0.2,
+    "med": 146.0,
+    "live": 4.08,
+    "endr": 1.95,
+    "tail": 0.2,
+    "heard": "In fiscal 2026, 90% of NVIDIA's sales came from data centers.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/135_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 136,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/136.wav",
+  "acc": 1.0,
+  "clar": 0.78,
+  "lastw": 0.22,
+  "med": 135.5,
+  "live": 5.07,
+  "endr": 0.55,
+  "tail": 0.23,
+  "heard": "Every figure in this video comes from a dated source shown on screen and most of them come from NVIDIA's own filings.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.78,
+    "lastw": 0.22,
+    "med": 135.5,
+    "live": 5.07,
+    "endr": 0.55,
+    "tail": 0.23,
+    "heard": "Every figure in this video comes from a dated source shown on screen and most of them come from NVIDIA's own filings.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/136.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.82,
+    "lastw": 0.15,
+    "med": 142.7,
+    "live": 4.07,
+    "endr": 1.42,
+    "tail": 0.16,
+    "heard": "Every figure in this video comes from a dated source shown on screen,  and most of them come from NVIDIA's own filings.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/136_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.78,
+    "lastw": 0.17,
+    "med": 137.8,
+    "live": 4.79,
+    "endr": 0.62,
+    "tail": 0.23,
+    "heard": "Every figure in this video comes from a dated source shown on screen, and most of them come from NVIDIA's own filings.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/136_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.2,
+    "med": 138.6,
+    "live": 4.52,
+    "endr": 1.01,
+    "tail": 0.09,
+    "heard": "Every figure in this video comes from a dated source shown on screen,  and most of them come from NVIDIA's own filings.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/136_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 137,
+  "pick": "/tmp/v2voice/takes_v2nv/wav/137.wav",
+  "acc": 0.95,
+  "clar": 0.57,
+  "lastw": 0.17,
+  "med": 151.6,
+  "live": 4.71,
+  "endr": 1.0,
+  "tail": 0.09,
+  "heard": "Which of the three bets do you think took the most nerve, the game chips, CUDA or the data center?",
+  "all": [
+   {
+    "acc": 0.95,
+    "clar": 0.57,
+    "lastw": 0.17,
+    "med": 151.6,
+    "live": 4.71,
+    "endr": 1.0,
+    "tail": 0.09,
+    "heard": "Which of the three bets do you think took the most nerve, the game chips, CUDA or the data center?",
+    "path": "/tmp/v2voice/takes_v2nv/wav/137.wav"
+   }
+  ]
+ },
+ {
+  "line": 138,
+  "pick": "/tmp/v2voice/takes_v2nvs3000/wav/138_3000.wav",
+  "acc": 1.0,
+  "clar": 0.89,
+  "lastw": 0.21,
+  "med": 152.5,
+  "live": 5.22,
+  "endr": 0.59,
+  "tail": 0.08,
+  "heard": "This video is for education only, not investment advice.",
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.78,
+    "lastw": 0.21,
+    "med": 138.6,
+    "live": 3.37,
+    "endr": 0.73,
+    "tail": 0.14,
+    "heard": "This video is for education only, not investment advice.",
+    "path": "/tmp/v2voice/takes_v2nv/wav/138.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.87,
+    "lastw": 0.23,
+    "med": 137.0,
+    "live": 4.98,
+    "endr": 2.08,
+    "tail": 0.26,
+    "heard": "This video is for education only, not investment advice.",
+    "path": "/tmp/v2voice/takes_v2nvs2000/wav/138_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.89,
+    "lastw": 0.21,
+    "med": 152.5,
+    "live": 5.22,
+    "endr": 0.59,
+    "tail": 0.08,
+    "heard": "This video is for education only, not investment advice.",
+    "path": "/tmp/v2voice/takes_v2nvs3000/wav/138_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.83,
+    "lastw": 0.2,
+    "med": 144.4,
+    "live": 5.06,
+    "endr": 0.65,
+    "tail": 0.21,
+    "heard": "This video is for education only, not investment advice.",
+    "path": "/tmp/v2voice/takes_v2nvs4000/wav/138_4000.wav"
+   }
+  ]
+ }
+]
