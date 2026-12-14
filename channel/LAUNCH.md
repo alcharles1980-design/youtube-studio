@@ -10,7 +10,7 @@ without his word. YouTube facts and their sources: `channel/POLICY.md`, re-check
 - [ ] The Kie.ai and Gemini keys that were pasted in chat are rotated and stored in Supabase `app_config` (`integrations/SECRETS.md`; `playbooks/operations/key-rotation.md`).
 - [ ] Domain capitalunwrapped.com registered (optional for launch).
 - [x] GitHub, youtube-studio repo > Settings > General > Pull Requests: **"Automatically delete head branches"** ticked by Albert, 13 Dec 2026 (checked through GitHub the same night: on).
-- [ ] The old merged branches (87 on 13 Dec 2026) deleted on the repo's Branches page, or by a one-press job if Albert asks for one (Claude's session cannot delete branches); keep `main` and `v5-build` (2 commits never merged: check before deleting).
+- [ ] The old merged branches (87 on 13 Dec 2026) deleted: on GitHub open Actions > "Delete merged branches" > Run workflow (`.github/workflows/delete-merged-branches.yml`; it runs only when pressed; Claude's session cannot delete branches); keep `main` and `v5-build` (2 commits never merged: check before deleting).
 
 ## 2. The channel
 - [ ] Channel created: name **Capital Unwrapped**, handle **@CapitalUnwrapped** (free on 12 Dec 2026; check again). When Albert says it exists, set `channel_created` to true in `ops/engine.json` (the board then stops saying nothing can be uploaded).

@@ -1,0 +1,31 @@
+# One-press clean-up (Albert, 13 Dec 2026): deletes every branch that is fully merged into main.
+# Run it by hand: Actions > "Delete merged branches" > Run workflow. It never runs on its own.
+# Keeps main, v5-build (2 commits never merged) and any branch with work that main does not have.
+name: Delete merged branches
+on:
+  workflow_dispatch:
+    inputs:
+      list_only:
+        description: "Only list what would be deleted (delete nothing)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - name: Delete branches merged into main
+        env:
+          LIST_ONLY: ${{ inputs.list_only }}
+        run: |
+          git fetch --prune origin
+          n=0
+          for b in $(git branch -r --merged origin/main --format='%(refname:short)' | sed 's#^origin/##' | grep -vxE 'HEAD|main|v5-build|origin'); do
+            if [ "$LIST_ONLY" = "true" ]; then echo "would delete: $b"; else git push origin --delete "$b" && echo "deleted: $b"; fi
+            n=$((n+1))
+          done
+          echo "$n merged branch(es) handled"
+          echo "kept (not merged into main):"; git branch -r --no-merged origin/main --format='  %(refname:short)'
