@@ -9,7 +9,7 @@ sources:
   - {id: sec_edgar_filings, kind: "annual reports, shareholder letters, 8-K, proxy (pay), 13F holdings, Form 4, S-1", status: manual, show: credit}
   - {id: sec_enforcement, kind: "SEC complaints, litigation releases, orders", status: manual, show: credit}
   - {id: treasury_fiscal, kind: "US federal debt, interest, auctions", status: built, show: credit, command: "python3 pipeline/facts/facts.py series treasury:debt --out content/<folder>"}
-  - {id: bls, kind: "US inflation (CPI), jobs, wages", status: needs_key, show: credit, command: "python3 pipeline/facts/facts.py series bls:<series id> --out content/<folder>"}
+  - {id: bls, kind: "US inflation (CPI), jobs, wages", status: built, show: credit, command: "python3 pipeline/facts/facts.py series bls:<series id> --out content/<folder>"}
   - {id: fred, kind: "economic series, for finding and checking", status: built, show: each, command: "python3 pipeline/facts/facts.py series fred:<series id> --out content/<folder>"}
   - {id: fed_bea_census, kind: "Federal Reserve releases, GDP (BEA), Census", status: manual, show: credit}
   - {id: world_data, kind: "World Bank, IMF, OECD", status: manual, show: each}

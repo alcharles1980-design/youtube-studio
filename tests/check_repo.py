@@ -203,12 +203,16 @@ for v in sorted((ROOT / 'content').glob('2*/')):
         if r.returncode: fails.append(f'{v.name}: a saved pull does not match its manifest:\n  ' + r.stdout.strip().replace('\n', '\n  ')[-300:])
     mj = v / 'metadata.json'; st = (v / 'status.md').read_text() if (v / 'status.md').exists() else ''
     box = re.search(r'^- \[(.)\] Structure choices recorded', st, re.M)
-    if box and box.group(1) == 'x':                             # once the box is ticked the block must hold the codebook's words
-        try: sb = json.load(open(mj)).get('structure') or {}
-        except ValueError: sb = {}
-        for k in ('hook_type', 'order', 'ending_type'):
-            if sb.get(k) not in book['fields'][k]['values']: fails.append(f"{v.name}: metadata.json structure.{k} is {sb.get(k)!r}, not one of the codebook's values")
-        if not sb.get('blueprint') or sb.get('planned_change') in (None, ''): fails.append(f'{v.name}: metadata.json structure needs its blueprint and its planned change ("none" is allowed)')
+    try: sb = json.load(open(mj)).get('structure') or {}
+    except (ValueError, OSError): sb = {}
+    started = any(x not in (None, '') for x in sb.values())
+    # a block that has been filled in, or whose box is ticked, must hold the codebook's words and only the choices we allow
+    # ourselves, every field of it (pipeline/research/structure_study.py ours_problems; fresh review, 14 Dec 2026)
+    if started or (box and box.group(1) == 'x'):
+        import importlib.util
+        sp_ = importlib.util.spec_from_file_location('structure_study', ROOT / 'pipeline/research/structure_study.py')
+        ss_ = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(ss_)
+        fails += [f'{v.name}: metadata.json {p}' for p in ss_.ours_problems(sb)]
 ev = (ROOT / 'channel/EVIDENCE.md').read_text()
 if len(re.findall(r'^\| \d+ \|', ev, re.M)) < 20: fails.append('channel/EVIDENCE.md lost its rows: every rule the channel depends on has one, with a grade')
 

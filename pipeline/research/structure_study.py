@@ -4,10 +4,12 @@ break out do differently from ordinary ones, per video type, and test it on our 
 
 usage:
   python3 pipeline/research/structure_study.py validate [FILE.json|FILE.csv]   rows against the codebook
-  python3 pipeline/research/structure_study.py agree A.json B.json             two coders, the same videos: which fields can be trusted
+  python3 pipeline/research/structure_study.py agree A.json B.json [--write]   two coders, the same videos: which fields can be trusted
+                                                 (--write keeps the result in research/structure/reliability.json; compare reads it)
   python3 pipeline/research/structure_study.py merge A.json B.json             write the agreed rows into research/structure/videos.csv
                                                  (a field the coders disagree on is left blank and named in "disputed")
-  python3 pipeline/research/structure_study.py add A.json                      add one coder's rows (fields no second coder has checked)
+  python3 pipeline/research/structure_study.py add A.json [--replace]          add one coder's rows (marked "single coder"); a video already in the
+                                                 table is kept as it is unless --replace is given
   python3 pipeline/research/structure_study.py compare TYPE [--write]          breakout against ordinary videos of one type (A B C M E)
   python3 pipeline/research/structure_study.py ours                            our own videos: the structure each chose, beside its results
   python3 pipeline/research/structure_study.py selftest
@@ -19,6 +21,7 @@ import csv, datetime, json, pathlib, statistics, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 BOOK, TABLE = REPO / 'research/structure/codebook.yaml', REPO / 'research/structure/videos.csv'
+RELY = REPO / 'research/structure/reliability.json'      # written by `agree --write`: which fields two coders could agree on
 GIVEN = ['id', 'title', 'channel', 'type', 'group', 'views', 'multiple', 'minutes', 'published', 'basis', 'coder', 'coded_on']
 TRUST = 0.8          # a field two coders agree on in fewer than 80% of videos is not used in a comparison
 
@@ -48,7 +51,7 @@ def problems(row, b=None):
             try: x = float(v)
             except (TypeError, ValueError): out.append(f'{name}: {v!r} is not a number'); continue
             if x < 0 or (f['kind'] == 'percent' and x > 100) or (f['kind'] == 'count' and x > 40) or (f['kind'] == 'seconds' and x > 3600): out.append(f'{name}: {v!r} is out of range')
-    unknown = [k for k in row if k not in GIVEN and k not in b['fields'] and k not in ('weak_spots', 'disputed', 'url')]
+    unknown = [k for k in row if k not in GIVEN and k not in b['fields'] and k not in ('weak_spots', 'disputed', 'url', 'source')]
     if unknown: out.append(f"fields not in the codebook: {', '.join(unknown)}")
     return out
 
@@ -87,9 +90,34 @@ def cmd_validate(path=None):
     print(f'{len(rows)} rows, {bad} problem(s)'); return 1 if bad else 0
 
 
-def cmd_agree(pa, pb, quiet=False):
+def unreliable():
+    """Fields two coders agreed on in fewer than 80% of the videos they coded (from the last `agree --write`)."""
+    if not RELY.exists(): return set()
+    return {k for k, (h, n) in json.loads(RELY.read_text()).get('fields', {}).items() if not n or h / n < TRUST}
+
+
+def ours_problems(block):
+    """One of our own videos' structure block (metadata.json): the codebook's words, and only the choices we allow ourselves."""
+    b = book(); out = []
+    if block.get('type') not in b['types']: out.append(f"structure.type is {block.get('type')!r}, not one of {'/'.join(b['types'])}")
+    for k in ('hook_type', 'order', 'ending_type'):
+        allowed = b['fields'][k].get('ours') or list(b['fields'][k]['values'])
+        if block.get(k) not in allowed: out.append(f"structure.{k} is {block.get(k)!r}, not one of {', '.join(allowed)}")
+    bp = str(block.get('blueprint') or '')
+    if not bp or not (REPO / 'channel/blueprints' / bp).exists(): out.append(f'structure.blueprint {bp!r} is not a file in channel/blueprints/')
+    if not isinstance(block.get('blueprint_version'), int): out.append('structure.blueprint_version must be a whole number (the blueprint\'s "Version:")')
+    ch, tw = block.get('chapters'), block.get('twist_pct')
+    if not isinstance(ch, int) or isinstance(ch, bool) or not 1 <= ch <= 40: out.append(f'structure.chapters is {ch!r}, not a whole number of parts')
+    if tw is not None and (not isinstance(tw, (int, float)) or isinstance(tw, bool) or not 0 <= tw <= 100): out.append(f'structure.twist_pct is {tw!r}, not a percent or null')
+    if blank(block.get('planned_change')): out.append('structure.planned_change is empty ("none" is allowed)')
+    if blank(block.get('title_formula')): out.append('structure.title_formula is empty')
+    return out
+
+
+def cmd_agree(pa, pb, quiet=False, write=False):
     A, B = load(pa), load(pb); agr, both = agreement(A, B)
-    if not both: sys.exit('the two files share no video ids')
+    if not both: sys.exit('the two files share no video ids: nothing to compare')
+    if write: RELY.write_text(json.dumps(dict(videos=len(both), date=datetime.date.today().isoformat(), fields={k: list(v) for k, v in agr.items()}), indent=1) + '\n')
     if not quiet:
         print(f'{len(both)} videos coded by both. Agreement by field, counting only videos where at least one coder gave a value (a field under {TRUST:.0%} is not used in comparisons):\n')
         for name, (h, n) in sorted(agr.items(), key=lambda x: -x[1][0] / max(1, x[1][1])):
@@ -106,13 +134,18 @@ def write_table(rows):
         for r in sorted(rows, key=lambda r: (r.get('type', ''), r.get('group', ''), str(r.get('id')))): w.writerow({k: ('' if blank(r.get(k)) else r.get(k)) for k in cols})
 
 
-def cmd_merge(pa, pb):
+def cmd_merge(pa, pb, replace=False):
     A, B = load(pa), load(pb); b = book(); ib = {str(r['id']): r for r in B}
     old = {r['id']: r for r in (load(TABLE) if TABLE.exists() else [])}; n = 0
+    if B and not set(ib) & {str(r['id']) for r in A}: sys.exit('the two files share no video ids: nothing was written')
+    for r in B:
+        if problems(r, b): print(f"note: the second coder's row {r.get('id')} has problems: {'; '.join(problems(r, b))}")
     for r in A:
         k = str(r['id'])
         if problems(r, b): print(f"skipped {k}: {'; '.join(problems(r, b))}"); continue
-        row = {g: r.get(g) for g in GIVEN}; row['id'] = k; row['coded_on'] = row.get('coded_on') or datetime.date.today().isoformat(); disputed = []
+        if k in old and not replace and (k not in ib or '+' in str(old[k].get('coder', ''))) and not (k in ib and '+' not in str(old[k].get('coder', ''))):
+            print(f"kept {k} as it is in the table (coded by {old[k].get('coder')}); use --replace to overwrite it"); continue
+        row = {g: (r.get(g) if not blank(r.get(g)) else old.get(k, {}).get(g)) for g in GIVEN}; row['id'] = k; row['coded_on'] = row.get('coded_on') or datetime.date.today().isoformat(); disputed = []
         other = ib.get(k)
         for name, f in b['fields'].items():
             if other is None: row[name] = r.get(name); continue
@@ -129,10 +162,14 @@ def cmd_compare(t, write=False):
     L = [f"# Structure of type {t} ({b['types'].get(t, '?')}): breakout against ordinary videos", '',
          f"Generated by `python3 pipeline/research/structure_study.py compare {t} --write` from `research/structure/videos.csv` on {datetime.date.today().isoformat()}.",
          f"**{len(g['breakout'])} breakout and {len(g['ordinary'])} ordinary videos.** A difference here is a lead to test on our own videos, not a cause.", '']
-    small = min(len(g['breakout']), len(g['ordinary'])) < 5
+    small = min(len(g['breakout']), len(g['ordinary'])) < 5; weak = unreliable()
+    single = sum('single coder' in str(r.get('coder', '')) for r in rows)
+    if single: L += [f'{single} of the {len(rows)} rows were coded by one coder only: weaker than the rest.', '']
+    if not RELY.exists(): L += ['No agreement file yet (`agree A.json B.json --write`): no field has been shown to be reliable.', '']
     if small: L += ['**Too few videos to compare (fewer than 5 in a group): the table below describes, it does not conclude.**', '']
     L += ['| Field | Breakout | Ordinary | Reading |', '|---|---|---|---|']
     for name, f in b['fields'].items():
+        if name in weak: L.append(f'| {name} | - | - | not compared: two coders agreed on it in fewer than {TRUST:.0%} of videos |'); continue
         cell, vals = {}, {}
         for k in g:
             v = [r[name] for r in g[k] if not blank(r.get(name))]; vals[k] = v
@@ -178,6 +215,8 @@ def cmd_ours():
         r = score.get(folder, {})
         print(f'{folder}')
         print('   ' + ('; '.join(f'{k}: {s[k]}' for k in keys if not blank(s.get(k))) or 'no structure block in metadata.json (videos made before 14 Dec 2026 have none unless filled in afterwards)'))
+        if any(not blank(v) for v in s.values()):
+            for pr in ours_problems(s): print(f'   PROBLEM: {pr}')
         if r: print(f"   {r.get('checkpoint')}: {r.get('views')} views, {r.get('avg_pct_viewed')}% viewed, click rate {r.get('ctr_pct')}%")
     if len([1 for _, s in rows if s]) < 5: print('\nFewer than 5 of our videos carry a structure block: too few to compare. Judge a type after about five videos of it (channel/STRUCTURE.md).')
     return 0
@@ -202,17 +241,19 @@ def cmd_selftest():
 def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
     if a[0] == 'validate': return cmd_validate(a[1] if len(a) > 1 else None)
-    if a[0] == 'agree' and len(a) == 3: cmd_agree(a[1], a[2]); return 0
-    if a[0] == 'merge' and len(a) == 3: return cmd_merge(a[1], a[2])
-    if a[0] == 'add' and len(a) == 2: return cmd_merge(a[1], '/dev/null') if False else _add(a[1])
+    flags = [x for x in a if x.startswith('--')]; a = [x for x in a if not x.startswith('--')]
+    if a[0] == 'agree' and len(a) == 3: cmd_agree(a[1], a[2], write='--write' in flags); return 0
+    if a[0] == 'merge' and len(a) == 3: return cmd_merge(a[1], a[2], '--replace' in flags)
+    if a[0] == 'add' and len(a) == 2: return _add(a[1], '--replace' in flags)
+    if a[0] == 'compare' and len(a) >= 2: return cmd_compare(a[1], '--write' in flags)
     if a[0] == 'compare' and len(a) >= 2: return cmd_compare(a[1], '--write' in a)
     if a[0] == 'ours': return cmd_ours()
     if a[0] == 'selftest': return cmd_selftest()
     print(__doc__); return 1
 
 
-def _add(pa):
-    tmp = pathlib.Path('/tmp/_structure_empty.json'); tmp.write_text('[]'); return cmd_merge(pa, tmp)
+def _add(pa, replace=False):
+    tmp = pathlib.Path('/tmp/_structure_empty.json'); tmp.write_text('[]'); return cmd_merge(pa, tmp, replace)
 
 
 if __name__ == '__main__':

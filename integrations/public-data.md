@@ -13,11 +13,11 @@
 | `https://www.sec.gov/files/company_tickers.json` | ticker to company number (CIK) | none | 10 requests a second | needs a User-Agent with a contact |
 | `https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json` | every tagged figure a company has filed | none (one file, 1-5 MB) | 10 a second | figures can be restated: the tool takes each year from the newest filing |
 | `https://api.fiscaldata.treasury.gov/.../debt_to_penny` | US federal debt, daily since 1993 | `page[number]`, `page[size]` up to 10,000: the tool follows every page | not stated | |
-| `https://api.bls.gov/publicAPI/v2/timeseries/data/<id>` | one BLS series | 10 years a call without a key | 25 calls a day without a key, shared by address | failed on 14 Dec 2026: allowance already used from this workspace |
+| `https://api.bls.gov/publicAPI/v2/timeseries/data/<id>` | one BLS series | 10 years a call without a key | 25 calls a day without a key, shared by address | worked on 14 Dec 2026 (CPI, 119 monthly rows) after one failure that day when the keyless allowance had run out; a free key in `BLS_API_KEY` avoids that |
 | `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<id>` | one FRED series as CSV | none | not stated | finding and checking only: see the licence note in data/SOURCES.md |
 
 ## Gotchas (each one cost us time)
-- 14 Dec 2026: Berkshire's `Revenues` tag gives about $247 billion for 2025, less than its total sales: a tag can cover part of a label. Always compare with the filing.
+- 14 Dec 2026: the tool's first version preferred the tag `RevenueFromContractWithCustomer...` and gave Berkshire $247.2 billion for 2025; its total, under `Revenues`, is $371.4 billion, and the series switched tags part-way. Now: one tag per series (the broadest in the newest year); an older tag is joined only when it matches in the years they share. Always compare one year with the filing.
 - 14 Dec 2026: share counts and per-share figures are as each filing reported them, before later splits (NVIDIA 2015 against 2026).
 - An older year's figure comes from the newest filing that repeats it, so its "filed" date is later than the year.
 
@@ -28,4 +28,4 @@
 - Set a real contact in `data/sources.yaml` (`sec_user_agent`) before heavy use: the SEC asks for one.
 
 ## Changelog
-- 2026-12-14: added (EDGAR and Treasury tested; FRED tested; BLS needs a key)
+- 2026-12-14: added (EDGAR, Treasury, FRED and BLS each run once on real data; a free BLS key is optional)

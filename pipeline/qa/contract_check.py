@@ -190,11 +190,16 @@ def check_value(v, add, stage):
     """What is ours (channel/VALUE.md) and whether each sourced row can be checked again (data/SOURCES.md)."""
     lvl = 'WARN' if stage == 'script' else 'FAIL'
     brief = (v / 'brief.md').read_text() if (v / 'brief.md').exists() else ''
-    m = re.search(r'After watching[^\n]*\n((?:[ \t]*\d\.[^\n]*\n?)+)', brief)
-    lines = [re.sub(r'^[ \t]*\d\.[ \t]*', '', l).strip() for l in (m.group(1).splitlines() if m else [])]
-    real = [l for l in lines if len(re.sub(r'<[^<>]*>', '', l).strip()) >= 12]
+    lines = []; on = False
+    for l in brief.splitlines():                       # the list under "After watching": numbers or bullets, blank lines allowed
+        if 'After watching' in l: on = True; continue
+        if not on: continue
+        m = re.match(r'[ \t]*(?:\d+[.)]|[-*])[ \t]+(.*)', l)
+        if m and not m.group(1).startswith('**'): lines.append(m.group(1).strip())
+        elif l.strip() and (l.lstrip().startswith(('#', '- **', '**')) or not m): break
+    real = list(dict.fromkeys(l for l in lines if len(re.sub(r'<[^<>]*>', '', l).strip()) >= 20))
     if len(real) >= 3: add('PASS', 'VALUE: brief.md says three things the viewer can explain after watching')
-    else: add(lvl, f'VALUE: brief.md needs three "After watching, the viewer can explain" lines ({len(real)} written): channel/VALUE.md section 1')
+    else: add(lvl, f'VALUE: brief.md needs three different lines under "After watching, the viewer can explain:", written as a numbered list (1. 2. 3.), each a real question of 20 letters or more ({len(real)} found): channel/VALUE.md section 1')
     f = v / 'claims.yaml'
     if not f.exists(): return
     import yaml
@@ -204,17 +209,20 @@ def check_value(v, add, stage):
     if not claims: return
     ids = {str(c.get('id')) for c in claims}
     # a sum of our own is built from the ledger's own rows and is spoken or used somewhere: "1 + 1" is not analysis
-    own = [c for c in claims if c.get('kind') == 'own' and c.get('calc') and set(re.findall(r'[A-Za-z_]\w*', str(c['calc']))) & ids and (c.get('says') or c.get('used_in'))]
-    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own, worked out from other rows of the ledger)' + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis")'))
+    # (a worked example with made-up figures, kind: example, counts for an explainer: channel/VALUE.md section 2)
+    own = [c for c in claims if c.get('kind') in ('own', 'example') and c.get('calc') and set(re.findall(r'[A-Za-z_]\w*', str(c['calc']))) & ids and (c.get('says') or c.get('used_in'))]
+    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own or example, with a calc worked out from other rows of the ledger)' + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis")'))
     pulled = 0; kept = (v / 'research').resolve()
     def inside(sv):                                    # the saved copy must be a real file inside this video's research/ folder
         f = (v / str(sv)).resolve()
-        return f.is_file() and kept in f.parents
+        if not (f.is_file() and kept in f.parents): return False
+        # a file in research/data/ is a pull of ours: it must have its manifest (pipeline/facts/facts.py), or anyone could drop a file there
+        return f.parent.name != 'data' or (f.parent / (f.stem + '.manifest.json')).is_file()
     for c in claims:
         cid, sv = c.get('id', '?'), c.get('saved')
         if sv:
             if inside(sv): pulled += 1
-            else: add('FAIL', f'SOURCES: {cid} names a saved file that is not there (it must be a file under research/data/ or research/sources/ of this video): {sv}')
+            else: add('FAIL', f'SOURCES: {cid} names a saved file that is not there (it must be a file under research/sources/, or under research/data/ with its manifest, in this video\'s folder): {sv}')
         if c.get('kind') in ('primary', 'secondary') and not (sv and inside(sv)) and not (c.get('url') and c.get('quote')):
             add(lvl, f'SOURCES: {cid} cannot be checked again: give a saved copy, or the link (url) and the source\'s exact words (quote)')
     add('PASS' if pulled else lvl, f'VALUE: {pulled} row(s) rest on data or a page we pulled and kept (saved file in research/)' + ('' if pulled else ': the video needs at least one exhibit from our own pull (data/SOURCES.md)'))
@@ -232,9 +240,12 @@ def check_fresh(v, add):
         sa = c.get('stale_after')
         if not sa: continue
         dated += 1
-        try: d = datetime.date.fromisoformat(str(sa))
-        except ValueError: add('FAIL', f"FRESH: {c.get('id')} stale_after \"{sa}\" is not a date (YYYY-MM-DD)"); continue
-        if d <= today: late += 1; add('FAIL', f"FRESH: {c.get('id')} ({'; '.join(c.get('says') or [])[:60]}) was due a re-check on {d}: read its source again; if the figure changed, the video says so or is corrected (channel/POLICY.md, Corrections)")
+        try:
+            d = datetime.date.fromisoformat(str(sa))
+            again = datetime.date.fromisoformat(str(c['rechecked'])) if c.get('rechecked') else None
+        except ValueError: late += 1; add('FAIL', f"FRESH: {c.get('id')} stale_after or rechecked is not a date (YYYY-MM-DD)"); continue
+        if d <= today and not (again and again >= d):       # from that date on, until the row says the source was read again
+            late += 1; add('FAIL', f"FRESH: {c.get('id')} ({'; '.join(c.get('says') or [])[:60]}) has been due a re-check since {d}: read its source again, then write the day in the row's \"rechecked\" (and correct the row and the video if the figure changed: channel/POLICY.md, third read, B)")
     if not late: add('PASS', f'FRESH: no row is past its re-check date ({dated} row(s) carry one)')
     if not dated: add('WARN', 'FRESH: no row has a stale_after date. Any figure a coming report will replace (latest results, "so far this year") needs one')
 

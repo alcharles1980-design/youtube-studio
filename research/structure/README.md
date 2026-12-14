@@ -57,4 +57,4 @@ beats change.
   agreement in `research/structure/agreement.md` (13 of 17 fields reliable). All ten are hits, so there is nothing to compare yet.
 - **Company stories, the first full study:** 18 videos picked from four faceless channels (7 breakouts, 11
   ordinary): `research/structure/sample_A.csv`. Waiting for transcripts: the free connector allowance was used up
-  on 13 Dec and returns on 17 Dec; vidIQ could do it now for 90 of this month's 100 credits (Albert's call).
+  on 13 Dec and returns on 17 Dec; vidIQ could do it now for 90 of the 100 credits left this cycle (Albert's call).

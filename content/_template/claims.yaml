@@ -21,7 +21,8 @@
 #              for a page. A sourced row needs a saved copy that exists, OR its url and the exact quote: otherwise
 #              nobody can check it again (a warning while writing, a failure before voice)
 #   stale_after  a date (YYYY-MM-DD) for any figure a coming report will replace ("latest results", "so far this year"):
-#              the upload-day check fails from that date until the source is read again
+#              the upload-day check fails from that date until the source is read again and the day of that
+#              reading is written in "rechecked" (YYYY-MM-DD); if the figure changed, the row and the video change too
 #   calc       for kind: own. Numbers, + - * / ** and other rows' ids only, e.g. "(c01 / c06) ** (1 / 58) - 1".
 #              The check works it out again and compares it with value (tolerance: default 2% of the value)
 #   scope      all, or while the ledger is being built a list of the script's sections it covers so far, e.g.

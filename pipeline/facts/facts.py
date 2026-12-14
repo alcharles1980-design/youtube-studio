@@ -65,40 +65,56 @@ def get(url, tries=3):
             time.sleep(1.5 * (i + 1))
 
 
-def yearly(facts, label):
-    """-> [dict] one row per fiscal year end for a concept, taking each year's figure from the newest filing that reports it."""
-    tax, tags, unit, kind = CONCEPTS[label]
-    best = {}
-    for rank, tag in enumerate(tags):
-        for e in ((facts.get('facts', {}).get(tax, {}).get(tag, {}) or {}).get('units', {}) or {}).get(unit, []):
-            if e.get('form') not in ('10-K', '10-K/A', '20-F', '20-F/A', '40-F'): continue
-            end = e.get('end')
-            if not end: continue
-            if kind == 'year':
-                if not e.get('start'): continue
-                days = (datetime.date.fromisoformat(end) - datetime.date.fromisoformat(e['start'])).days
-                if not 340 <= days <= 380: continue
-            key = end
-            cand = dict(label=label, tag=f'{tax}:{tag}', period_end=end, value=e['val'], unit=unit, form=e['form'], filed=e.get('filed', ''),
-                        accession=e.get('accn', ''), fiscal_year=e.get('fy'), rank=rank)
-            old = best.get(key)
-            # prefer the preferred tag; within one tag prefer the newest filing (it carries any restatement)
-            if old is None or (rank, ) < (old['rank'], ) or (rank == old['rank'] and cand['filed'] > old['filed']): best[key] = cand
-    rows = [best[k] for k in sorted(best)]
-    if kind == 'point':        # balance-sheet dates: keep fiscal year ends only (a 10-K also repeats the prior year end)
-        rows = [r for r in rows]
-    return rows
+def tag_rows(facts, label, tag):
+    """One tag's yearly rows: {period_end: row}, each year taken from the newest filing that reports it."""
+    tax, _, unit, kind = CONCEPTS[label]; best = {}
+    for e in ((facts.get('facts', {}).get(tax, {}).get(tag, {}) or {}).get('units', {}) or {}).get(unit, []):
+        if e.get('form') not in ('10-K', '10-K/A', '20-F', '20-F/A', '40-F'): continue
+        end = e.get('end')
+        if not end: continue
+        if kind == 'year':
+            if not e.get('start'): continue
+            days = (datetime.date.fromisoformat(end) - datetime.date.fromisoformat(e['start'])).days
+            if not 340 <= days <= 380: continue          # a quarter or a stub period is never a year
+        cand = dict(label=label, tag=f'{tax}:{tag}', period_end=end, value=e['val'], unit=unit, form=e['form'], filed=e.get('filed', ''), accession=e.get('accn', ''))
+        if end not in best or cand['filed'] > best[end]['filed']: best[end] = cand
+    return best
 
 
-def company_rows(facts, years=10):
+def yearly(facts, label, notes=None):
+    """-> one row per fiscal year end for a concept, from ONE tag: the broadest one the company uses in its newest year.
+    Two tags are never mixed in a series unless they give the same figure (within 1%) in every year they share: a
+    company can tag its whole sales under one name and a part of them under another."""
+    notes = notes if notes is not None else []
+    tags = CONCEPTS[label][1]
+    by = {t: tag_rows(facts, label, t) for t in tags}; by = {t: r for t, r in by.items() if r}
+    if not by: return []
+    newest = max(max(r) for r in by.values())
+    live = [t for t in by if newest in by[t]]
+    main = max(live, key=lambda t: (abs(by[t][newest]['value']), -tags.index(t)))        # the largest figure is the broadest tag
+    series = dict(by[main])
+    for t in tags:
+        if t == main or t not in by: continue
+        extra = {k: v for k, v in by[t].items() if k not in series}
+        if not extra: continue
+        shared = [k for k in by[t] if k in series]
+        if shared and all(abs(by[t][k]['value'] - series[k]['value']) <= 0.01 * max(abs(series[k]['value']), 1e-9) for k in shared):
+            series.update(extra); notes.append(f"{label}: {len(extra)} older year(s) come from the tag {t}, which gives the same figure as {main} in the {len(shared)} year(s) they share")
+        else:
+            notes.append(f"{label}: {len(extra)} more year(s) exist under the tag {t} but are NOT joined: it "
+                         + ('differs from ' + main + ' in the years they share (it measures something else)' if shared else 'shares no year with ' + main + ', so nothing shows they measure the same thing') + '. Read the filings')
+    return [series[k] for k in sorted(series)]
+
+
+def company_rows(facts, years=10, notes=None):
     cik = int(facts.get('cik', 0)); out = []
+    rev_ends = {r['period_end'] for r in yearly(facts, 'Revenue')} or {r['period_end'] for r in yearly(facts, 'Net income')}
     for label in CONCEPTS:
-        rows = yearly(facts, label)
+        rows = yearly(facts, label, notes)
         if CONCEPTS[label][3] == 'point' and label not in ('Shares outstanding', 'Market value held by the public'):
-            ends = {r['period_end'] for r in yearly(facts, 'Revenue')} or {r['period_end'] for r in yearly(facts, 'Net income')}
-            rows = [r for r in rows if r['period_end'] in ends] or rows
+            rows = [r for r in rows if r['period_end'] in rev_ends] or rows       # balance-sheet figures at fiscal year ends only
         for r in rows[-years:]:
-            r = dict(r); r.pop('rank')
+            r = dict(r)
             r['url'] = f"https://www.sec.gov/Archives/edgar/data/{cik}/{r['accession'].replace('-', '')}/" if r['accession'] else ''
             out.append(r)
     return out
@@ -125,8 +141,9 @@ def cmd_company(ticker, out_dir, years):
     hit = next((v for v in tick.values() if v['ticker'].upper() == ticker.upper().replace('.', '-')), None)
     if not hit: sys.exit(f'facts: no SEC registrant with the ticker {ticker} (a foreign or private company files differently: read its own reports)')
     cik = int(hit['cik_str']); url = f'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json'
-    facts = json.loads(get(url)); rows = company_rows(facts, years)
-    if not rows: sys.exit(f'facts: {hit["title"]} has no tagged yearly figures on EDGAR (older or foreign filers): read the filings themselves')
+    facts = json.loads(get(url)); notes = []; rows = company_rows(facts, years, notes)
+    if not any(r['label'] in ('Revenue', 'Net income', 'Total assets') for r in rows):
+        sys.exit(f'facts: {hit["title"]} has no yearly figures under the US accounting tags on EDGAR (a foreign company reporting under IFRS, or an older filer): read its own annual report')
     name = f'edgar_{ticker.upper().replace(".", "-")}'
     f, man = save(out_dir, name, ['label', 'period_end', 'value', 'unit', 'form', 'filed', 'accession', 'tag', 'url'], rows,
                   f'SEC EDGAR company facts: {facts.get("entityName", hit["title"])} (CIK {cik})', url,
@@ -136,12 +153,13 @@ def cmd_company(ticker, out_dir, years):
     for r in rows: by.setdefault(r['label'], []).append(r)
     for label, rs in by.items():
         first, last = rs[0], rs[-1]
-        note = '  NOT adjusted for share splits: never compare across years as it stands' if 'share' in label.lower() and label != 'Share buybacks' else ''
+        note = '  NOT adjusted for share splits, and a company with several share classes may show one class only: read the cover page; never compare across years as it stands' if label in ('Earnings per share, diluted', 'Shares outstanding') else ''
         newest = max(r['period_end'] for r in rows if r['label'] in ('Revenue', 'Net income', 'Total assets'))
         if last['period_end'][:4] < newest[:4] and label not in ('Market value held by the public', ): note += f"  STOPS in {last['period_end'][:4]}: the company no longer uses this tag; read the filing"
         
         print(f"  {label:34} {first['period_end'][:4]}: {money(first['value'], first['unit']):>18}   ->   {last['period_end']}: {money(last['value'], last['unit']):>18}   ({len(rs)} years, {last['form']} filed {last['filed']}){note}")
-    print('\nA tag can cover less than its label says (a conglomerate may tag only part of its sales as "Revenues"): compare one year with the filing\'s own income statement before using a series.')
+    for n in dict.fromkeys(notes): print(f'  NOTE {n}')
+    print('\nEach series comes from one tag, the broadest the company uses in its newest year. A tag can still cover less than its label says: compare one year with the filing\'s own income statement before using a series.')
     print('\nRows for claims.yaml (edit "says" to the script\'s exact words; read the filing before the script says it):')
     n = 0
     for label in ('Revenue', 'Net income'):
@@ -152,7 +170,8 @@ def cmd_company(ticker, out_dir, years):
                   f"    source: \"{facts.get('entityName', hit['title'])}: {label.lower()} for the fiscal year ended {r['period_end']}, as reported in its {r['form']} filed {r['filed']} ({r['tag']})\"\n    url: {r['url']}\n"
                   f"    kind: primary\n    retrieved: {datetime.date.today().isoformat()}\n    saved: research/data/{f.name}")
     rev = by.get('Revenue', [])
-    if len(rev) > 1:
+    if len(rev) > 1 and rev[0]['tag'] != rev[-1]['tag']: print('  (no sums of our own are suggested: the first and last revenue years come from different tags)')
+    if len(rev) > 1 and rev[0]['tag'] == rev[-1]['tag']:
         span = int(rev[-1]['period_end'][:4]) - int(rev[0]['period_end'][:4]); mult = rev[-1]['value'] / rev[0]['value'] if rev[0]['value'] else 0
         if span > 0 and mult > 0:
             print(f"  - id: o01                       # our own arithmetic: revenue multiplied {mult:.1f} times in {span} years\n    says: []\n    kind: own\n    calc: \"e02 / e01\"\n    value: {mult:.1f}\n    tolerance: 0.06"
@@ -174,7 +193,13 @@ def cmd_series(spec, out_dir):
                       'US government work: public domain', 'yes, with "Source: US Treasury, Debt to the Penny" and the date')
     elif src == 'bls' and sid:
         url = f'https://api.bls.gov/publicAPI/v2/timeseries/data/{sid}'
-        j = json.loads(get(url))
+        key = os.environ.get('BLS_API_KEY'); this = datetime.date.today().year; span = 19 if key else 9      # BLS serves 20 years a call with a key, 10 without
+        body = dict(seriesid=[sid], startyear=str(this - span), endyear=str(this), **({'registrationkey': key} if key else {}))
+        req = urllib.request.Request('https://api.bls.gov/publicAPI/v2/timeseries/data/', data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', 'User-Agent': user_agent()})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: j = json.loads(r.read())
+        except Exception as e: sys.exit(f'facts: could not read the BLS: {type(e).__name__}: {str(e)[:120]}')
+        print(f'BLS: asking for {this - span}-{this} ({"with" if key else "without"} a key: {span + 1} years a call). Older years need more calls; this pull does NOT hold the whole history.')
         if j.get('status') != 'REQUEST_SUCCEEDED' or not j['Results']['series'][0]['data']: sys.exit(f'facts: BLS returned nothing for {sid}: {str(j.get("message"))[:160]}')
         rows = [dict(date=f"{d['year']}-{d['period'][1:]}" if d['period'].startswith('M') else f"{d['year']}-{d['period']}", value=d['value']) for d in reversed(j['Results']['series'][0]['data'])]
         f, man = save(out_dir, f'bls_{sid}', ['date', 'value'], rows, f'US Bureau of Labor Statistics series {sid}', url, 'US government work: public domain',
@@ -209,10 +234,12 @@ def cmd_check(folder):
 
 def cmd_selftest():
     facts = json.loads((REPO / 'tests/fixtures/companyfacts_sample.json').read_text()); rows = company_rows(facts, 10)
+    mixed = json.loads((REPO / 'tests/fixtures/companyfacts_mixed.json').read_text())
     by = {}
     for r in rows: by.setdefault(r['label'], []).append(r)
     want = [(len(by['Revenue']), 3, 'three fiscal years of revenue'), (by['Revenue'][-1]['value'], 300, 'the newest filing wins a restated year'),
-            (by['Revenue'][0]['tag'], 'us-gaap:SalesRevenueNet', 'an older tag fills the years the preferred tag lacks'),
+            (by['Revenue'][0]['tag'], 'us-gaap:SalesRevenueNet', 'an older tag is joined only because it matches the main tag in the year they share'),
+            (len(yearly(mixed, 'Revenue')), 2, 'a narrower tag that differs in a shared year is never joined'), (yearly(mixed, 'Revenue')[-1]['value'], 900, 'the broadest tag in the newest year is the series'),
             (by['Revenue'][1]['value'], 200, 'a quarter is never taken for a year'), (len(by['Total assets']), 3, 'balance-sheet figures at fiscal year ends only'),
             (by['Total assets'][-1]['url'], 'https://www.sec.gov/Archives/edgar/data/999999/000099999926000001/', 'the filing link is built from the accession number')]
     bad = [f'{why}: got {got!r}, expected {exp!r}' for got, exp, why in want if got != exp]

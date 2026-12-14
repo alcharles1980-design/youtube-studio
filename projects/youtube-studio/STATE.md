@@ -36,13 +36,15 @@ The gap audit that led here: `research/2026-12-14_gap-audit.md` (an independent 
   job or render** without them. Usefulness is tested by a fresh agent: `pipeline/qa/value_review_prompt.md`.
 - **Where facts come from: `data/SOURCES.md`** (and `data/sources.yaml`): every kind of fact, its primary source, how
   the pull is kept, and whether it may be shown. **`python3 pipeline/facts/facts.py company <TICKER> --out content/<folder>`**
-  pulls a company's yearly figures from its SEC filings (tested: NVIDIA, Berkshire); `series treasury:debt`, `series
-  fred:<id>`; BLS needs a free key. Share prices have **no cleared source for showing** (Albert's decision).
-- **What each rule rests on: `channel/EVIDENCE.md`.** 24 rules graded A-E. Nothing is A (nothing is published); most
-  structure rules are D. A rule stays in force; the grade says how hard to hold it when our results disagree.
+  pulls a company's yearly figures from its SEC filings (run on NVIDIA, Apple, Alphabet, Berkshire; one tag per series,
+  after the fresh review caught the first version mixing two); `series treasury:debt`, `series fred:<id>`; the BLS call
+  works without a key for the last 10 years (a free key in `BLS_API_KEY` lifts the daily limit). A price a company's own filing states may be shown; a market-data service's
+  prices have **no cleared source for showing** (Albert's decision).
+- **What each rule rests on: `channel/EVIDENCE.md`.** 24 rules graded A-E (the letters borrowed, their meanings set on
+  that page). Nothing is A (nothing is published); most structure rules are D. A rule stays in force; the grade says how hard to hold it when our results disagree.
 - **How the skeleton for each type is found and tested: `research/structure/README.md`.** Codebook, two coders, a table
-  (`videos.csv`), `pipeline/research/structure_study.py` (validate, agree, merge, compare, ours). Done: the ten hit
-  videos of 12 Dec coded twice (13 of 17 fields reliable; `agreement.md`). **Waiting: the first full study, company
+  (`videos.csv`), `pipeline/research/structure_study.py` (validate, agree, merge, add, compare, ours). Done: the ten hit
+  videos of 12 Dec coded twice (13 of 17 fields reliable; `agreement.md`, `reliability.json`; `compare` skips the other four). **Waiting: the first full study, company
   stories, 18 videos (`sample_A.csv`): the free transcript allowance returns on 17 Dec; vidIQ could do it now for 90
   of 100 credits (Albert's call).**
 - Every blueprint has a **version and an Evidence block**; every video records its **structure choices** and one

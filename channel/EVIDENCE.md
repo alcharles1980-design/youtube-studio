@@ -2,10 +2,12 @@
 
 Why this page exists: until today the rules were checked for being complete and consistent, never for what they rest
 on. Albert, 14 Dec 2026: "I'm worried about what else you've missed and not thought about." This page answers that for
-every rule the channel depends on. It uses the repo's own research grades:
-**A** confirmed on our own published videos · **B** well supported (a primary source, or the owner's decision in his own
-domain) · **C** promising (a pattern in other channels' results, no comparison group) · **D** inconclusive (a few
-examples, or our own reasoning) · **E** tested and not found.
+every rule the channel depends on. It borrows the letters A to E from the research standard, with meanings of its own for
+rules about content (the research grades themselves are for experiments, not videos: `AGENTS.md`):
+**A** confirmed on our own published videos · **B** well supported: a primary source states it, a comparison of hits with
+ordinary videos shows it, or it is the owner's decision in his own domain · **C** a pattern across many videos or
+channels (dozens), with no comparison group · **D** a few examples (ten or fewer), a single tool's reading, or our own
+reasoning · **E** tested and not found.
 
 **Where we stand: nothing is grade A, because nothing is published.** Most structure rules are D. That is normal for a
 channel before its first upload; what matters is that each row says how it gets tested. A rule stays in force whatever
@@ -20,7 +22,7 @@ its grade (Albert set the standard); the grade says how hard to hold it when our
 | 4 | The launch order | YouTube search interest and counts of videos over 500K; several names are searched too little to measure | C | first 5 uploads |
 | | **Packaging** | | | |
 | 5 | "Explained Like You're 5" titles win | the top of the views list; but one channel's results with it run from 346 times its usual views to a tenth (CONTENT_GUIDE section 5) | D | title B always uses another formula: 5 A/B tests |
-| 6 | Drawn thumbnails with one hero face | 10 of the 10 top thumbnails; no ordinary ones compared | C | A/B: layout 6 against the drawn scene, first 5 videos |
+| 6 | Drawn thumbnails with one hero face | 10 of the 10 top thumbnails; no ordinary ones compared | D | A/B: layout 6 against the drawn scene, first 5 videos |
 | | **Structure** | | | |
 | 7 | The common spine (8 timed beats) | "seen in winners" for 4 beats, "our standard" for 4; 4 hit videos watched in full and 3 in part on 12 Dec | D | the structure study (`research/structure/`); our retention at 5 videos |
 | 8 | R2: open on a huge number made concrete by 0:10 | ten hits coded twice (14 Dec): a number is spoken within about 5 seconds in most (median 5 s, 9 of 10 within 31 s), but only 5 of 10 open on a big number; contradictions, questions and scenes also open hits | D | hook type recorded per video; retention at 30 s |
@@ -31,7 +33,7 @@ its grade (Albert set the standard); the grade says how hard to hold it when our
 | 13 | The blueprint for each type | 2 or 3 hit videos each (economy news: 1) | D | the structure study, type by type; first: company stories |
 | | **What makes it ours** | | | |
 | 14 | R4: the hits skip or rush the mechanism, so explaining it properly is our edge | the 12 Dec watch notes' "weak spots". The 14 Dec coding of the same ten says 8 of 9 explain the mechanism step by step | D, **challenged** | a closer read with transcripts; comments on our videos |
-| 15 | R3 and R5: sourced, dated numbers and a fair other side set us apart | the same coding: figures mostly sourced in 2 of 10 hits; a counter-view in 2 of 9 | C | comments; trust signals; no strikes or corrections |
+| 15 | R3 and R5: sourced, dated numbers and a fair other side set us apart | the same coding of ten hits from a video model's notes: figures mostly sourced in 2 of 10; a counter-view in 2 of 9. Whether viewers reward it is unknown | D | comments; trust signals; no strikes or corrections |
 | 16 | Our own data and our own sums in every video (`channel/VALUE.md`) | YouTube's own wording on original insight (read 13 Dec): protects the channel's right to earn. Whether it lifts views is unknown | B for protection, D for views | results; the viewer test |
 | | **Script and voice** | | | |
 | 17 | R10: natural speech; R13: punchy but flowing; voice D | Albert's judgement over six versions of the pilot | B as the owner's standard, D for viewers | percentage viewed; comments on the voice |
@@ -46,8 +48,9 @@ its grade (Albert set the standard); the grade says how hard to hold it when our
 | 24 | Two or three long videos a week | not decided, no evidence. YouTube says it does not punish gaps (second-hand) | D | Albert's decision; quality first |
 
 ## How a grade moves
-- **Up to C:** a structure study with a comparison group shows the pattern (`research/structure/README.md`).
-- **Up to B or A:** our own videos show it (five of a type for B; a held-out later set for A).
+- **Up to C:** the pattern holds across dozens of videos or channels.
+- **Up to B:** a structure study with a comparison group shows it (`research/structure/README.md`), or a primary source states it.
+- **Up to A:** our own published videos show it (about five of a type, then a later set that confirms it).
 - **Down to E:** our own results contradict it twice. Then the rule is put to Albert with the numbers.
 - Every change is dated here and in `memory/DECISIONS.md`. The coach reads this page monthly.
 

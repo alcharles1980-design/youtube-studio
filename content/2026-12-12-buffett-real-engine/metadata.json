@@ -76,7 +76,7 @@
     "blueprint_version": 1,
     "hook_type": "big_number",
     "order": "now_then_back",
-    "chapters": 3,
+    "chapters": 8,
     "twist_pct": null,
     "ending_type": "whats_next",
     "title_formula": "How [person] turned [thing] into [$ figure]",

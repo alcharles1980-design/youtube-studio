@@ -7,11 +7,11 @@ went wrong on the pilot (most fixes were structural) and ideas from a read-only 
 Use the codebook's words (`research/structure/codebook.yaml`). Copy these into `metadata.json` under `structure`.
 | Field | This video |
 |---|---|
-| type, and the blueprint with its version | |
+| type, and the blueprint with its version (copied from brief.md) | |
 | hook_type (big_number, question, contradiction, story_scene, stakes_warning, news_event) | |
 | order (chronological, now_then_back, concept_by_concept, list, case_then_lesson) | |
 | chapters (how many), and where the main turn lands (% of the running time) | |
-| ending_type (answer_callback, whats_next) | |
+| ending_type (answer_callback or whats_next: ours never end on advice or a bare call to action) | |
 | title_formula, and minutes planned | |
 | **The one planned change from the blueprint, and why** (one per video, so its effect can be read; "none" is allowed) | |
 

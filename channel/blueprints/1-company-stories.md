@@ -39,11 +39,11 @@ Company logo (or its product; **until Albert decides otherwise, draw the name in
 ## Beat sheet (14 min)
 | Time | Beat | What's on screen |
 |---|---|---|
-| 0:00 | Hook: the shock number today | Price chart dropping, big number |
+| 0:00 | Hook: the shock number today | Price chart dropping (only from figures a filing states, or once a price source is cleared: `data/SOURCES.md`; otherwise the number itself), big number |
 | 0:20 | Promise: "how it got here, what went wrong, and the two numbers that decide what's next"; credibility ("from its own filings") | Three-item roadmap |
 | 0:45 | The company in one picture: what it sells, who pays, how much it keeps | Money-in / money-out diagram |
 | 2:00 | Chapter 1, the start: founder, first bet, the year | Drawn founder, timeline bar |
-| 5:00 | Chapter 2, the rise: two or three turning points, each with a date and a number | Revenue or share-price chart with labels |
+| 5:00 | Chapter 2, the rise: two or three turning points, each with a date and a number | Revenue chart with labels (a share-price chart only under the same condition) |
 | 6:30 | Twist: the hidden risk ("Nvidia was partly lending its customers the money") | Loop diagram |
 | 8:00 | Chapter 3, now: the problem or opportunity today, in numbers | Comparison bars |
 | 11:00 | The other side: the best bull case vs the best bear case, fairly | Split screen |

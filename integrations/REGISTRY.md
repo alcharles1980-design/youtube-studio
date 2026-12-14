@@ -15,7 +15,7 @@ Health: run `python scripts/check_feeds.py --integrations`.
 | github | GitHub | API + CLI | Free | this repo, Actions | session proxy | — | [others](others.md) |
 | public-data | SEC EDGAR, US Treasury, BLS, FRED | API | free, no key (BLS: free key wanted) | the facts in our videos (`pipeline/facts/facts.py`; `data/SOURCES.md`) | none | SEC: 10 requests a second, a contact in the User-Agent; FRED: licence per series | [public-data](public-data.md) |
 | cloudflare-images | Cloudflare Workers AI through our `cu-imagegen` worker | API | free allowance (10,000 neurons a day) | every background picture (`pipeline/cf_image.py`; model FLUX.2 klein 4B, Apache 2.0: commercial use allowed) | `~/.config/cu/imagegen.env` (`CU_IMG_KEY`; move to Supabase) | one maker for all pictures: if it stops, no new backgrounds (fallback not set up) | [others](others.md) |
-| vidiq | vidIQ | MCP | 100 credits a month on the current plan (resets 13 Jan 2027) | keywords, outliers, transcripts (5 credits a call) | connector | ask Albert before more than a handful of calls | [others](others.md) |
+| vidiq | vidIQ | MCP | 150 credits a cycle on the current plan (100 left on 14 Dec 2026; refilled 13 Jan 2027) | keywords, outliers, transcripts (5 credits a call) | connector | ask Albert before more than a handful of calls | [others](others.md) |
 | chatterbox | Chatterbox voice engine (Resemble AI, archived) on Hugging Face Jobs | package + weights | free (MIT) | the channel's voice (`pipeline/voice/`) | none | pinned to 0.1.7 and a weights revision; no copy of the weights of our own yet (Albert's call) | [others](others.md) |
 
 ## Adding one

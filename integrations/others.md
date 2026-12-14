@@ -26,7 +26,7 @@
 - Single point of failure: no second picture maker is set up. Finished backgrounds are in git, so published videos are safe; new ones would stop.
 
 ## vidIQ (`vidiq`, registered 14 Dec 2026)
-- Connector on claude.ai. Balance on 14 Dec 2026: 100 credits, plan refills to 150, resets 13 Jan 2027. Transcript, outliers, keyword research: 5 credits a call. `vidiq_balance` is free.
+- Connector on claude.ai. Balance on 14 Dec 2026: 100 credits left of the plan's 150 a cycle; refilled 13 Jan 2027. Transcript, outliers, keyword research: 5 credits a call. `vidiq_balance` is free.
 - It also has tools that publish, reply and update: those are Albert's alone (`.claude/hooks/publish_guard.py`).
 
 ## Chatterbox voice engine (`chatterbox`, registered 14 Dec 2026)

@@ -6,6 +6,7 @@ types: {A: company story, B: founder or investor, C: money disaster, M: markets 
 fields:
   hook_type:
     kind: choice
+    ours: [big_number, question, contradiction, story_scene, stakes_warning, news_event]     # what our own videos may choose
     ask: "What is the FIRST thing the video does to hold the viewer (first 30 seconds)?"
     values:
       big_number: a huge figure, usually made concrete with a comparison
@@ -42,6 +43,7 @@ fields:
     values: {none: never, some: now and then, most: usually}
   ending_type:
     kind: choice
+    ours: [answer_callback, whats_next]      # our own videos never end on advice, a bare call to action, or nothing
     ask: "How does it end?"
     values:
       answer_callback: answers the opening question or returns to the opening image

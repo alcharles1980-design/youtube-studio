@@ -174,7 +174,8 @@ correction is never an edit that hides the mistake.
 ### B. Facts go stale between the script and upload day
 A figure that a coming report will replace carries a `stale_after` date in the claims ledger. On upload day
 `python3 pipeline/qa/contract_check.py content/<folder> --stage upload` fails for any row past its date until the
-source is read again. If it changed: Albert decides between a line in the description and a new version.
+source is read again and the day of that reading is written in the row's `rechecked`. If it changed: Albert decides
+between a line in the description and a new version.
 
 ### C. A complaint, a takedown notice or a legal letter
 Stop work on that video. Do not reply, argue in the comments, edit or delete anything. Tell Albert the same day with
