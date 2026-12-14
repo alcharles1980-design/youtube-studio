@@ -99,9 +99,12 @@ def doc_for(title):
 def video_state(v):
     """One video's place in the process, read from its status.md. Nothing here depends on today's date."""
     st = v / 'status.md'
-    meta = json.load(open(v / 'metadata.json')) if (v / 'metadata.json').exists() else {}
+    try: meta = json.load(open(v / 'metadata.json')) if (v / 'metadata.json').exists() else {}
+    except ValueError: meta = {'_broken': True}
+    if not isinstance(meta, dict): meta = {'_broken': True}
     out = dict(folder=v.name, title=meta.get('title') or v.name[11:], topic_id=meta.get('topic_id'), pillar=meta.get('pillar', ''), due=None)
-    if not st.exists(): return dict(out, who='agent', stage='no status.md', sec=0, next='copy content/_template/status.md', doc='content/_template/README.md', open=0, done=0, problems=['no status.md'])
+    if meta.get('_broken'): return dict(out, who='agent', stage='metadata.json does not load', sec=0, next='repair metadata.json (it is not valid JSON)', doc='content/_template/metadata.json', open=0, done=0, problems=[])
+    if not st.exists(): return dict(out, who='agent', stage='no status.md', sec=0, next='copy content/_template/status.md', doc='content/_template/README.md', open=0, done=0, problems=[])
     now, boxes = parse_status(st)
     opened = [b for b in boxes if b['state'] == 'open']
     # a ticked approval needs a date of its own: the "(asked <date>)" note an agent adds does not count
@@ -129,7 +132,8 @@ def video_state(v):
         up = [b for b in boxes if b['sec'] == nxt['sec'] and b['albert'] and re.search(r'upload', b['text'], re.I)]
         if up and up[0]['state'] == 'done':
             out['after_upload'] = True
-            base = datetime.date.fromisoformat(v.name[:10])
+            try: base = datetime.date.fromisoformat(v.name[:10])
+            except ValueError: base = datetime.date.today()          # a folder name that is not a real date: only used when the upload date has no year
             uploaded = find_date(ASKED.sub('', up[0]['text']), base)
             days = next((d for pat, d in DUE if re.search(pat, nxt['text'], re.I)), 0)
             if uploaded and days: out['due'] = (uploaded + datetime.timedelta(days=days)).isoformat()
