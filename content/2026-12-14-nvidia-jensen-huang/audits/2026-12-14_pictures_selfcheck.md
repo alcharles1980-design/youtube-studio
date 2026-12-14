@@ -68,3 +68,23 @@ P11 CEO strip and P56 tag untouched; P79: the $293.7B card was being dropped (th
 Not done: P25 colour bars on the monitor (not code); P29/P26 faint fake text in photos and red books; P31/P32/P33/P35/P43 old-CRT look in 2012; P54 "PAST THE FORECAST LINE" (no line drawn); P56 tag with no object; P59 banner position; P70/P49/P50 orphans not re-checked; P45 (arm_cancelled_v2) still shows two unnamed business people (no label, not CEOs).
 Chapter-break stills (0.5 s before, at, 0.5 s after P7, P23, P36, P49, P59, P67, P72, P78) shot and looked at: title band alone at 0.5 s after, nothing hidden. A blank frame "at" the break in stills is the still-mode image-not-yet-loaded artifact (first render of a new picture).
 Tools: new pictures about 17 (free allowance). contract_check: 0 FAIL, 3 WARN (voice names, words-for-numbers, no sentences.json yet).
+
+## Round 2 fixes (art-director, 14 Dec 2026, after the second review on real voice timings: 13 REAL / 17 cosmetic / 10 safe-but-noted)
+Tools: one new mechanism in spec.py, COVER/DROP (a full-frame picture or page shown as a card in its own layer, removed by three off-screen cards; no engine file changed;
+every size is a single-digit vw/vh sum so contract_check NUMBERS does not read CSS as numbers). 8 new pictures drawn (free allowance) and looked at; two more composed in code
+(visuals/compose_stacks.py: coin stacks drawn to scale). Stills re-shot on the real timings into content/zz-nvidia-stills/sheets_v3/ and every changed paragraph looked at.
+REAL (all 13 fixed)
+1. P73 S2: red verdict stamp gone; plain white card "WHAT IT EXAMINES: U.S. LAW AND NVIDIA'S POLICIES". Paper title wrapped without the orphan.
+2. P74: the resignation is alone on a plain dated document ("HUANG'S RESIGNATION ACCEPTED", cover), hard cut at 62% to Kress, her name card, then an INTERIM CEO stamp (ink, not red).
+3. P77: gavel gone (status_tags_desk_v3: tags, magnifier, folder only).
+4. P75: applause picture dropped: plain paper, a dated document "BOARD VOTE: UNANIMOUS" and a "22 NOV 2026 REINSTATED" card. Nobody drawn.
+5. P76: source line now "NVIDIA 10-Q, signed 9 Dec 2026 (Item 4); our chart from NVIDIA's 10-Ks"; its two red stamps became a card and a white tag (no red slanted stamps in chapter 7).
+6. P21: date card moved below the headline ($200M readable). 7. P9: S2 card now covers the S1 card exactly (same box), kick shortened; nothing stacked.
+8. P56: headline kept in full, revealed earlier (the stills had caught it half-revealed). 9. P8/P7: P7 tags removed; P8 keeps the booth picture, names appear under their figures as spoken, then a hard cut to the house with its own strip.
+10. P25: no name card by the hands; plain text stamp "CEO: JENSEN HUANG" at the top left, away from the hands. 11. P79: stacks redrawn to scale (98 and 72 coins = 0.735), labelled; P65/P66 stacks to scale too (98 and 66 coins = 1.48x).
+12. P29: new picture, no lettering under the photo strip. 13. P32/P33/P35: flat-panel monitors, black tower, no logo, no beige CRT.
+Safe-but-noted fixed: P18 stamp now "LOSSES EVERY YEAR UNTIL LATE 1997" (and "A LOSS EVERY YEAR SINCE 1993"); P45 redrawn with nobody in it; P50 back view with grey hair at the sides (huang_63 reference); P41 $7.13B tag dropped; P66 stacks to scale.
+Cosmetics fixed: orphans P27, P48, P49, P50, P70, P73, P77; P37 stamp inside the frame (two lines); P46 cards moved up ($2.17B no longer cut); P68 tags apart; P70 card off the officer; P66 kick "BUYBACKS AGAINST RESEARCH" (not in script before); P15 card "HELPED IT AVOID BANKRUPTCY"; P50 name card away from the source line; P74 name card away from the source line.
+Not fixed (cosmetic, left): green-lamp desk x3 (P26, P47, P49), P62 empty lower half, P38/P16 cards over faces, P12 game too modern for 1995, P11 headline over offices, P77 box edge, P18 tick, P31/P43 CRT-looking lab (not logo-bearing). Known artefacts: P79 STATUS kick half under the annual card (tag stacked order); P29 photo strip is at the frame edge (partly cropped).
+Checks: contract_check 0 FAIL, 2 WARN (words-for-numbers, voice names). seam_stills on real timings: 0 HIGH, 0 MEDIUM, 5 LOW (none into a chapter).
+Stills: content/zz-nvidia-stills/sheets_v3/ (early_00-12, late_00-12, chapters_0-3, hook.jpg, hook_ends_and_P20.jpg, map.md: 0 HOLD?). Fresh-agent review of v3 not run here (showrunner's step).
