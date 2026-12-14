@@ -5,7 +5,7 @@
   "files": {
     "final/upload-1080p.mp4": "v6 (13 Dec 2026): the file to upload to YouTube (H.264, 1920x1080, 30 fps, 16:44, ~388 MB)",
     "final/master-1080p.mp4": "v6 full-quality master, same edit",
-    "final/thumbnail.png": "thumbnail 1280x720",
+    "final/thumbnail.png": "thumbnail A, layout 6 (1280x720)",
     "previews/v3-phone-720p.mp4": "small preview for phones",
     "voice/hook.wav": "v5/v6 mastered narration for the hook with effects (45.2 s; unchanged since the approved opening test)",
     "voice/body.wav": "v6 mastered narration after the hook (draft 7: 8 lines re-voiced, the rest v5's picks)",
@@ -14,7 +14,8 @@
     "previews/v4-phone-720p.mp4": "v4 small preview for phones (~64 MB)",
     "render/v5-opening-test.mp4": "v5 opening test, approved by Albert 13 Dec 2026 04:17 ET",
     "previews/v5-phone-720p.mp4": "v5 small preview for phones (~66 MB)",
-    "previews/v6-phone-720p.mp4": "v6 small preview for phones (~66 MB)"
+    "previews/v6-phone-720p.mp4": "v6 small preview for phones (~66 MB)",
+    "final/thumbnail-b.png": "thumbnail B, drawn scene with a caricature of Buffett, for the A/B test (1280x720, 13 Dec 2026)"
   },
   "note": "Earlier versions stay in the dataset's commit history. v6 = script draft 7 (Albert's v5 notes), partial re-render from v5 (15 of 70 paragraphs filmed), QA report in audits/."
 }

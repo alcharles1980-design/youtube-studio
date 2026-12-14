@@ -11,7 +11,7 @@ notes go back into the repo the same day.
 **The benchmark is the Buffett pilot v6** (`channel/BENCHMARK.md`): a new video's first cut must meet or beat it. Read
 `channel/FIRST_CUT.md` (how to pass every gate first time) and `channel/PILOT_LESSONS.md` (every mistake from v1 to v6
 and what now stops it) before starting a new video.
-**What to make** (pillars, topics, launch order, titles, thumbnails) is in `channel/CONTENT_GUIDE.md`, and every new video starts with the `yt-video-research` skill (gate 1).
+**What to make** (pillars, topics, launch order, titles, thumbnails) is in `channel/CONTENT_GUIDE.md`, and every new video starts with the `yt-video-research` skill (gate 1). Title, thumbnails A/B, description, tags and hashtags follow `channel/PACKAGING.md`.
 
 For any AI, not only Claude: a "fresh agent" is a new chat given only the prompt file (e.g.
 `pipeline/qa/cold_review_prompt.md`) and the repo; a `/yt-x` command means "read `.claude/skills/yt-x/SKILL.md` and

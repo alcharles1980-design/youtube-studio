@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.12.0
+version: 1.13.0
 last_verified: 2026-12-13
 ---
 
@@ -59,7 +59,9 @@ thumbnail B is a drawn caricature of the real founder or victim, `channel/STYLE.
 Setup once: `pip install --break-system-packages playwright kokoro-onnx soundfile && python -m playwright install chromium`;
 ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 
-- Thumbnail: `python scripts/brand.py thumb "THE TRUTH ABOUT" "INDEX FUNDS" 7 out.png` (face number 1-15).
+- Thumbnail A (layout 6): `python scripts/brand.py thumb "THE TRUTH ABOUT" "INDEX FUNDS" 7 out.png` (face number 1-15).
+  Thumbnail B (drawn scene, a caricature of the real person, never a photo): `pipeline/thumbnail/thumb_b.py` in the repo.
+  Every video gets both for YouTube's A/B test; the whole packaging process is `channel/PACKAGING.md`.
   Look at the PNG before sending: long key words wrap to two lines and shrink; keep them short.
 - Whole kit (icon-800, banner-2560x1440, watermark-150, three logo files): `python scripts/brand.py kit OUTDIR`.
 - Faces as SVGs (600 px): `python scripts/analyst.py OUTDIR`. In Python: `from analyst import analyst, LOCKED, FACES;

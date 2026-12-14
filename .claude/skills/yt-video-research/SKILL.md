@@ -43,6 +43,7 @@ Optional paid checks: vidIQ (5 credits a call) and NexLev connectors. Ask Albert
 4. Pick one. Write the slug (`YYYY-MM-DD-topic`) and the content folder from `content/_template/`.
 
 ## Step 2. Titles: what do the highest-viewed videos call it?
+The full packaging process (title A and B, thumbnails A and B with the drawn caricature, description, tags, hashtags, chapters, the A/B test) is `channel/PACKAGING.md`; record the evidence and picks in `content/<slug>/packaging.md`.
 ```bash
 python3 pipeline/research/prevideo.py study <slug> "<topic> explained" "<founder> story" "history of <topic>" \
   "<topic> scandal" --n 30 --top 8

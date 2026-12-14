@@ -104,6 +104,7 @@ Images: `research/data/2026-12-13_format-scan/thumbnails_top_a.jpg` and `thumbna
   put him in every thumbnail with one of his 15 faces reacting. Never copy another channel's mascot.
 
 ### How this fits our locked look (STYLE.md): A/B test both (Albert, 13 Dec 2026)
+The step-by-step process (research, words, drawing B, composing, checks, running and logging the test): `channel/PACKAGING.md`.
 Keep in both: The Analyst, Anton capitals, press red, highlighter yellow, no real photos (RULES.md R6: real people
 drawn simply in our ink style). For each of the first long videos make **two thumbnails**:
 - **A, our layout 6:** lead-in line in caps, key words on the yellow bar, the Analyst (one of 15 faces) on white
@@ -114,7 +115,12 @@ drawn simply in our ink style). For each of the first long videos make **two thu
 Run both with YouTube Studio's **A/B testing** (formerly "Test & compare"; desktop Studio, up to 3 thumbnails, needs
 "Advanced features" turned on for the channel, not available for Shorts). YouTube picks the winner by **watch-time
 share**, not click rate. After about five videos, keep the style that wins most tests and log the result here and in
-`memory/DECISIONS.md`. Until then neither replaces the
+`memory/DECISIONS.md`.
+
+**A/B test tally** (one row per test; from each video's packaging.md):
+| Video | Test | Winner | Watch-time shares | Date |
+|---|---|---|---|---|
+| Buffett pilot | title A + thumb A vs title B + thumb B | (not uploaded yet) | | | Until then neither replaces the
 other. Same rule for both: the thumbnail words must not repeat the title (lint with `yt-package`).
 
 ## 5. Video shape

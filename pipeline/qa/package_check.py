@@ -1,0 +1,95 @@
+"""Packaging check (gate 11, channel/PACKAGING.md): checks a video's title, thumbnails, description, tags, hashtags and
+chapters against YouTube's limits and our rules before Albert approves the package.
+usage: python3 pipeline/qa/package_check.py content/<folder> [--length 16:44]
+Reads metadata.json, UPLOAD.md, script.md, packaging.md and thumbnail/. Prints PASS / FAIL / WARN lines. Exits 1 on any FAIL.
+--length (or the length in UPLOAD.md's "File:" line) is used to check the last chapter is inside the video."""
+import json, re, subprocess, sys, pathlib
+from PIL import Image
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+TITLE_PY = REPO / '.claude/skills/yt-package/title.py'
+SUBJECT_TAGS = {'#Investing', '#Business', '#Finance', '#Economy', '#Stocks'}
+FIXED = ['Not investment advice', 'synthetic voice']
+
+
+def secs(t):
+    return sum(float(x) * 60 ** i for i, x in enumerate(reversed(t.split(':'))))
+
+
+def lint(title, thumb):
+    r = subprocess.run([sys.executable, str(TITLE_PY), '--title', title, '--thumb', thumb, '--json'], capture_output=True, text=True)
+    try: d = json.loads(r.stdout)
+    except json.JSONDecodeError: return None
+    return d[0] if isinstance(d, list) else d
+
+
+def main(v, length=None):
+    v = pathlib.Path(v); out = []
+    add = lambda lvl, msg: out.append((lvl, msg))
+    m = json.load(open(v / 'metadata.json'))
+    up = (v / 'UPLOAD.md').read_text() if (v / 'UPLOAD.md').exists() else ''
+    script = (v / 'script.md').read_text() if (v / 'script.md').exists() else ''
+    title, desc = m.get('title', ''), m.get('description', '')
+    # title
+    if not title: add('FAIL', 'no title in metadata.json')
+    elif len(title) > 100: add('FAIL', f'title is {len(title)} characters (YouTube max 100)')
+    else: add('PASS' if len(title) <= 60 else 'WARN', f'title {len(title)} characters (about 60 show in desktop search)')
+    for n in re.findall(r'\$?\d[\d,.]*\s*(?:billion|million|trillion|[BMK])?', title):
+        core = re.sub(r'[^\d.]', '', n)
+        if core and core not in re.sub(r'[,$]', '', script): add('FAIL', f'number "{n.strip()}" in the title is not in script.md (check its Sources)')
+    # thumbnails and their words
+    for key, img, label in (('thumbnail_text', 'thumbnail.png', 'A'), ('thumbnail_b_text', 'thumbnail-b.png', 'B')):
+        p = v / 'thumbnail' / img
+        if not p.exists(): add('FAIL', f'thumbnail {label} missing (thumbnail/{img})'); continue
+        im = Image.open(p); kb = p.stat().st_size // 1024
+        add('PASS' if im.size == (1280, 720) and kb < 2048 else 'FAIL', f'thumbnail {label}: {im.size[0]}x{im.size[1]}, {kb} KB (needs 1280x720, under 2 MB)')
+        words = m.get(key, '').replace(' / ', ' ')
+        if not words: add('FAIL', f'metadata.json "{key}" empty (the words on thumbnail {label})'); continue
+        r = lint(title, words)
+        if r is None: add('WARN', f'title.py could not lint thumbnail {label}'); continue
+        names = {f[0] if isinstance(f, (list, tuple)) else str(f).split()[0] for f in r.get('issues', [])}
+        bad = names & {'duplicate', 'thumb-length'}
+        add('FAIL' if bad else 'PASS', f'thumbnail {label} words "{words}" with the title: ' + (', '.join(sorted(bad)) if bad else 'no repeat, 2-4 words'))
+    tl = lint(title, '')
+    if tl: add('PASS' if tl.get('score', 0) >= 85 else 'WARN', f"title score {tl.get('score')}/100 (title.py; aim 85+)")
+    # description
+    first2 = ' '.join(desc.strip().split('\n')[:2])
+    add('PASS' if len(first2) >= 60 else 'WARN', f'description opening: {len(first2)} characters before "...more"')
+    for f in FIXED: add('PASS' if f.lower() in desc.lower() else 'FAIL', f'description has "{f}"')
+    if len(desc) > 5000: add('FAIL', f'description {len(desc)} characters (max 5000)')
+    if 'Sources' not in desc: add('FAIL', 'description has no Sources section')
+    # searches (from UPLOAD.md "The three searches")
+    s3 = re.findall(r'^\d\.\s*"([^"]+)"', up, re.M)
+    if len(s3) < 3: add('WARN', 'UPLOAD.md lists fewer than 3 searches the video should win')
+    for q in s3:
+        words = [w for w in re.findall(r"[a-z']+", q.lower()) if len(w) > 3]
+        hit = sum(w in (title + ' ' + first2).lower() for w in words)
+        add('PASS' if words and hit / len(words) >= 0.6 else 'WARN', f'search "{q}": {hit}/{len(words)} key words in the title or first two lines')
+    # hashtags
+    tags_h = re.findall(r'(?<!\w)#\w+', desc)
+    tail = re.findall(r'(?<!\w)#\w+', desc.strip().split('\n')[-1])
+    add('PASS' if len(tags_h) == 3 and tail == tags_h else 'FAIL', f'hashtags: {len(tags_h)} ({" ".join(tags_h)}); rule: exactly 3, on the last line')
+    if tags_h and tags_h[-1] not in SUBJECT_TAGS: add('WARN', f'third hashtag {tags_h[-1]} is not one of {sorted(SUBJECT_TAGS)}')
+    # tags
+    tags = m.get('tags', []); chars = len(','.join(tags))
+    add('PASS' if 8 <= len(tags) <= 15 and chars <= 500 else 'FAIL', f'tags: {len(tags)}, {chars} characters (rule: 8-15, under 500)')
+    # chapters
+    ch = m.get('chapters', [])
+    L = secs(length) if length else (secs(mm.group(1)) if (mm := re.search(r'(\d+:\d\d)\)', up)) else None)
+    ts = [secs(c['time']) for c in ch]
+    ok = len(ch) >= 3 and ts and ts[0] == 0 and all(b - a >= 10 for a, b in zip(ts, ts[1:])) and (L is None or ts[-1] <= L - 10)
+    add('PASS' if ok else 'FAIL', f'chapters: {len(ch)}, first {ch[0]["time"] if ch else "-"}, ascending and 10 s+ apart' + (f', last inside {length or "the video"}' if L else ''))
+    for c in ch:
+        if f"{c['time']} {c['title']}" not in desc: add('FAIL', f'chapter "{c["time"]} {c["title"]}" missing from the description')
+    # packaging worksheet
+    if not (v / 'packaging.md').exists(): add('WARN', 'no packaging.md (the evidence and candidates behind the choices)')
+    if re.search(r'\b(buy|sell) (this|now|the stock)\b', title + ' ' + desc, re.I): add('FAIL', 'wording that reads as advice')
+    for lvl, msg in out: print(f'{lvl:4}  {msg}')
+    fails = sum(l == 'FAIL' for l, _ in out)
+    print(f'\n{fails} FAIL, {sum(l == "WARN" for l, _ in out)} WARN')
+    return fails
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    sys.exit(1 if main(a[0], a[a.index('--length') + 1] if '--length' in a else None) else 0)

@@ -22,7 +22,7 @@
 | yt-audit | whole-channel audit and first fixes | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
 | yt-edit | edit list from a raw transcript | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
 | yt-comment | triage and reply to comments in voice | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
-| capital-unwrapped-brand | anything that must look or sound like Capital Unwrapped (thumbnail, face, voice, kit); template for another brand | youtube-studio | 1.12.0 | 2026-12-13 |
+| capital-unwrapped-brand | anything that must look or sound like Capital Unwrapped (thumbnail, face, voice, kit); template for another brand | youtube-studio | 1.13.0 | 2026-12-13 |
 | yt-video-research | BEFORE every new video (gate 1): topic from search demand, winning titles, thumbnails and structure, then our version (also a claude.ai account skill: dist/yt-video-research.skill) | youtube-studio | 1.1 | 2026-12-13 |
 | agent-team-protocol | working without hooks (claude.ai chat, other LLMs) | all | 1.0 | 2026-12-09 |
 

@@ -5,6 +5,7 @@ piece of content** (Shorts, thumbnails, titles, descriptions, posts, captions). 
 just for one video. Any person, chat or AI working in this repo follows it. If a step cannot be done, stop and tell Albert.
 Do not skip it quietly.
 
+**Packaging** (title, thumbnails A/B, description, tags, hashtags, chapters) follows `channel/PACKAGING.md`.
 **The benchmark is the Buffett pilot v6** (Albert, 13 Dec 2026): `channel/BENCHMARK.md` gives its numbers, and a new
 video's first cut must meet or beat them. `channel/FIRST_CUT.md` says how to pass every gate first time.
 `channel/PILOT_LESSONS.md` lists every mistake from v1 to v6 and the guard that now stops it.
@@ -61,7 +62,7 @@ The detail lives in these files; this page is the map and the order:
 | 10b | **Final-file check** | `pipeline/qa/final_check.py` (runs at the end of every render; `WORK/final_check.md`): no CRITICAL; every HIGH fixed (a held picture into a chapter, a frozen picture, black, a sync gap); each MEDIUM fixed or answered in `status.md` | measured on the file itself |
 | 10c | **Watch-and-listen review (optional, on trial)** | `pipeline/qa/gemini_review.py` on the phone copy. On v5 (13 Dec 2026) it caught 0 of Albert's 4 notes in the parts it read, and its 3 'heard' slips were false when checked against the audio; so it is NOT a gate: run it only to test a new model or prompt, and check every item at its time | Gemini free tier: ~20 parts a day |
 | 10d | **QA report** | `pipeline/qa/qa_report.py` merges 10b, the gate-8 listen-back and 10c if run into `audits/<date>_qa_report_<version>.md`: no CRITICAL or HIGH left before Albert watches; the report goes to him with the video | one list, one severity scale |
-| 11 | Package | thumbnail readable at phone size; title, description (first 2 lines carry the search words), chapters recomputed from the voice timings, tags; synthetic-voice line | `metadata.json`, `UPLOAD.md` |
+| 11 | Package | `channel/PACKAGING.md` end to end: title A and B (researched, linted 85+), thumbnail A (layout 6) and B (drawn caricature of the real person, never a photo), description whose first two lines carry the three searches, 8-15 tags, exactly 3 hashtags, chapters from the render's timings, pinned comment, A/B test plan; `packaging.md` filled in; `pipeline/qa/package_check.py` 0 FAIL; Albert approves | `metadata.json`, `UPLOAD.md`, `packaging.md`, `thumbnail/` |
 | 12 | Store | big files on Hugging Face (`media.json` updated); `python3 scripts/export_video.py index` (content/INDEX.md shows nothing missing from the standard folder); repo merged; `status.md` boxes ticked with dates | |
 | 13 | Albert's watch-through | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
 

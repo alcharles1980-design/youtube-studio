@@ -7,6 +7,7 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Topic chosen from search demand and trends
 - [ ] Top 1-2 competing videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed (rule R4)
 - [ ] Every number sourced and dated (script.md Sources); VERIFY items resolved
+- [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted; title A (Albert approved) and title B picked; thumbnail A and B words (2-4, not in the title, lint PASS); the three searches the video should win
 
 ## 2. Script (outline.md, then script.md)
 - [ ] Story outline filled in (outline.md) and read by a fresh agent before any sentence is written
@@ -51,14 +52,20 @@ Tick a box only when the check has actually been run; write the date and what wa
 - [ ] Watched by Claude at key points; sound in sync
 - [ ] Watched in full by Albert
 
-## 6. Package
-- [ ] Thumbnail (thumbnail/make_thumbnail.py), readable at phone size
-- [ ] Title, description (first two lines carry the search words), chapters (long videos only, recomputed from the voice timings), up to 15 tags: metadata.json, UPLOAD.md
-- [ ] Description says the narration is a synthetic voice
+## 6. Package (gate 11, channel/PACKAGING.md)
+- [ ] Thumbnail A, layout 6 (thumbnail/make_thumbnail.py) and thumbnail B, drawn scene with a caricature of the real person (thumb_b.py; drawn, never a photo, R6); both 1280x720 under 2 MB; checked at phone size; no fake lettering
+- [ ] Title A and B in metadata.json and UPLOAD.md (title.py 85+); every number in them in script.md Sources
+- [ ] Description: first two lines carry the three searches; chapters, Sources, the education-only and synthetic-voice lines
+- [ ] Tags: 8-15, under 500 characters; hashtags: exactly 3 on the description's last line (person, company or event, subject)
+- [ ] Chapters from the render's timings (WORK/chapters.json): 0:00 first, 3+, 10 s+ each
+- [ ] Pinned comment written; A/B test plan in UPLOAD.md (title A + thumbnail A against title B + thumbnail B)
+- [ ] `python3 pipeline/qa/package_check.py content/<folder>`: 0 FAIL; Albert approves the title, both thumbnails and the description
+- [ ] Thumbnails uploaded to Hugging Face (final/thumbnail.png, final/thumbnail-b.png) and listed in media.json
 
 ## 7. Publish and learn
 - [ ] Albert approved
 - [ ] Uploaded (Education; not for kids; altered/synthetic: No, because the label is for realistic depictions of real people or events, and our drawn style and invented narrator voice aren't that; the description still says the voice is synthetic) - video id:
+- [ ] A/B test started the day the video goes public; result (Winner / Performed Same / Inconclusive, watch-time shares) logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
 - [ ] 7-day review (/yt-retention) - [ ] 28-day review
 
 ## Where the big files are
