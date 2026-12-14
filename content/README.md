@@ -13,7 +13,7 @@ Worked example and benchmark: `2026-12-12-buffett-real-engine/`. Topics and laun
 ## A video folder (the standard, 13 Dec 2026)
 One folder per video, `yyyy-mm-dd-slug`, holding everything about that video. Big files are not in git; `media.json` says
 where each one is on Hugging Face. `content/INDEX.md` lists every video, its state and anything missing from this list. `content/BOARD.md` (from
-`python3 scripts/engine.py board --write`) shows each video's next step, what is waiting on Albert and the next topics.
+`python3 scripts/engine.py board --write`; clearing old versions from Hugging Face: `python3 scripts/media_prune.py plan content/<folder>`, process step 18c) shows each video's next step, what is waiting on Albert and the next topics.
 
 | Path | What | Made at gate |
 |---|---|---|

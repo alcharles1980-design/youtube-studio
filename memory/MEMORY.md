@@ -84,6 +84,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · A file that CI compares (content/BOARD.md) must not depend on today's date: put anything dated in engine.py next/check, and keep the board to what the files say. _(system-review, claude-fable-5-2)_
 - 2026-12-14 · A guard that reads tool names must split camelCase and read words in any order (insert_video, uploadVideo); run it over every real connector tool name in the session (196 names -> exactly the 8 that publish). _(system-review, claude-fable-5-2)_
 - 2026-12-14 · YouTube 2026: from 1 Feb 2027 the Partner Programme needs 8,000 watch hours; the 16 Jul 2026 clarification names AI personas on finance as unable to earn. We never advise and the narrator never poses as a person or expert (channel/POLICY.md re-check). _(system-review, claude-fable-5-2)_
+- 2026-12-14 · A storage review must list what is actually in the store, not only what the repo says: superseded previews and test renders had no clean-up step _(media-prune, claude-fable-5-2)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -113,3 +114,4 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - A winning title formula alone is not enough: Eraser Economics got 346K for Blackstone ELI5 but 594 views for Enron ELI5. Famous name + a new angle + a strong drawn thumbnail.
 - 2026-12-13 · Albert: re-check the repo before planning updates (found the canonical 30-topic list; plan rebuilt around it) _(content-guide-2026-12-13, claude-opus-5-5)_
 - 2026-12-14 · Albert: the person's name on both thumbnails; preferred the researched title as A _(titles-and-process, unknown)_
+- 2026-12-14 · Albert: we need a process to delete older versions no longer needed after each update; the system review missed it _(media-prune, claude-fable-5-2)_

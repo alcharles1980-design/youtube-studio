@@ -24,7 +24,7 @@
 - **channel/QUALITY_STANDARD.md** first, then RULES.md (R1-R13), SCRIPT_FLAWS.md (every flaw found so far),
   CHECKLIST.md and the video's status.md. Gates in order; cold reviews of the script and of the pictures are mandatory.
 - **Benchmark: the Buffett pilot v6** (channel/BENCHMARK.md; Albert 13 Dec 2026: "really good... make this the benchmark").
-  channel/FIRST_CUT.md = how to match it on a first cut; channel/PILOT_LESSONS.md = all 57 mistakes from v1 to v6 and the 13 Dec system review and their guards.
+  channel/FIRST_CUT.md = how to match it on a first cut; channel/PILOT_LESSONS.md = all 58 mistakes from v1 to v6 and the 13 Dec system review and their guards.
 - Checks: before render `pipeline/qa/seam_stills.py` (gate 7b); after render `final_check.py` (runs inside the render) and
   `qa_report.py`. `gemini_review.py` is optional and on trial (it failed its v5 test). New versions: `render_video.py --chunks`.
 
