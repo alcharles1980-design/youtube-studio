@@ -97,6 +97,9 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · A glob like name.* matches name.v2.* too: --replace could delete another kept result _(albert-decisions-and-transcripts, unknown)_
 - 2026-12-14 · YouTube blocks full video pages from the cloud workspace (429/403); our own way to read inside a video is the watch route, 20 requests a day free, renewed at midnight Pacific _(albert-decisions-and-transcripts, unknown)_
 - 2026-12-14 · A daily allowance counts requests, not successes: a runner must count failed tries against its limit _(albert-decisions-and-transcripts, unknown)_
+- 2026-12-14 · engine.py start ignored an unknown option (--dry) and started a video for real; unknown options must stop a command _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · A subagent that calls WebFetch on a link it was only given in its prompt stops and waits for the owner's approval: give agents kept copies or the shell route for official pages, and tell them not to use WebFetch _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · The topic's own note said 'CEO exit Nov 2026 (re-check)': the research gate found live investigations and a reinstated CEO in NVIDIA's filings. Read the company's latest 8-Ks and 10-Q before any title is proposed _(video/nvidia-jensen-huang, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

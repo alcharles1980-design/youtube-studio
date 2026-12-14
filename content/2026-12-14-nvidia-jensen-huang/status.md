@@ -1,6 +1,6 @@
 # Status and checklist: How Jensen Huang Turned $40,000 Into NVIDIA
 
-**Now:** research gate (gate 1). **Waiting on:** Claude.
+**Now:** research gate (gate 1). **Waiting on:** Albert (angle and title A) and tonight's structure notes.
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
@@ -8,18 +8,18 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names the agent). Each stage ends with a note in `handoff/`; when a section is finished the showrunner logs it: `python3 scripts/evals.py log 2026-12-14-nvidia-jensen-huang "<section>" <agent> rounds=N`.
 
 ## 0. Start
-- [ ] Branch `video/nvidia-jensen-huang` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
+- [x] Branch `video/nvidia-jensen-huang` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1) (14 Dec 2026: commit 2902b0a; Albert: "Lets do nvdia next")
 
 ## 1. Topic and research (gate 1)
-- [ ] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure of the winners, our version)
-- [ ] Top 1-2 rival videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed by our angle (rule R4)
-- [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win
-- [ ] **Albert said yes** to the topic, title A and the angle (date)
-- [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget
-- [ ] Type and blueprint named in brief.md; the blueprint's Evidence block and the rows for this type in `channel/EVIDENCE.md` read (what is proven, what is a guess)
-- [ ] The rival videos studied in step 4 coded into `research/structure/videos.csv` with the codebook (`python3 pipeline/research/structure_study.py add <file>`)
-- [ ] brief.md (channel/VALUE.md): three "After watching" lines, our own data, our own analysis, two gaps of the top videos
-- [ ] Our own data pulled and kept (`python3 pipeline/facts/facts.py ... --out content/2026-12-14-nvidia-jensen-huang`; `facts.py check content/2026-12-14-nvidia-jensen-huang` passes); `data/SOURCES.md` says it may be shown
+- [ ] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure of the winners, our version) (14 Dec: all but the structure of the winners, which is WAITING for tonight's structure-study notes; Trends could not be refreshed, 429; the live-news section is in)
+- [ ] Top 1-2 rival videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed by our angle (rule R4) (WAITING: tonight's allowance is reserved for the structure study; four gaps are named in research.md section 3 but unconfirmed)
+- [x] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win (14 Dec 2026: 14 titles linted, 98 to 80; proposed A "Jensen Huang's Three Bets: How NVIDIA Grew 31 Times" 98, B "NVIDIA: $6.9 Billion to $215.9 Billion in 9 Years" 98; thumbnail pairs lint 100; search volume not measurable tonight)
+- [ ] **Albert said yes** to the topic, title A and the angle (date) (asked 2026-12-14; he chooses between angle options (a) evergreen, (b) the news question, (c) hold; scout recommends (a); see handoff/01-scout-to-source-researcher.md)
+- [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget (drafted 14 Dec for option (a); final after Albert's choice)
+- [x] Type and blueprint named in brief.md; the blueprint's Evidence block and the rows for this type in `channel/EVIDENCE.md` read (what is proven, what is a guess) (14 Dec 2026: A company story, blueprint 1 v1, plus blueprint 2 v1; both grade D; EVIDENCE rows 5, 8, 13, 14 read)
+- [ ] The rival videos studied in step 4 coded into `research/structure/videos.csv` with the codebook (`python3 pipeline/research/structure_study.py add <file>`) (WAITING for tonight's notes; none coded)
+- [ ] brief.md (channel/VALUE.md): three "After watching" lines, our own data, our own analysis, two gaps of the top videos (drafted 14 Dec: lines, data, sums done; gaps unconfirmed until the notes arrive)
+- [x] Our own data pulled and kept (`python3 pipeline/facts/facts.py ... --out content/2026-12-14-nvidia-jensen-huang`; `facts.py check content/2026-12-14-nvidia-jensen-huang` passes); `data/SOURCES.md` says it may be shown (14 Dec 2026: edgar_NVDA.csv, 141 rows, check PASS; filed figures may be shown. Note: stops at fiscal 2026; the 10-Q to 25 Oct 2026 is newer and saved in research/sources/)
 - [ ] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3)
 
 ## 2. Story outline (gate 1b)
