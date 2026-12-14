@@ -4,14 +4,16 @@ This script puts both together in one professional, portable layout (Albert, 13 
 
   Capital Unwrapped - Master Library/
     README.txt                      what is where, and how it was made
-    01 Brand Assets/                logos, icon, banner, watermark, sample thumbnails, the Analyst's 15 faces, style guide
+    01 Brand Assets/                logos and channel art, fonts, templates (thumbnail, title slide; why no intro/outro),
+                                    sample thumbnails, the Analyst's 15 faces, style guide, scripts to rebuild the kit
     02 Videos/
       2026-12 December/
         2026-12-12 The Real Engine Behind Warren Buffetts Fortune/
           README.txt                status, length, version, where the source lives
-          01 Final/                 Final_Video_1080p.mp4, Thumbnail.png (+ Thumbnail_B.png when there is one)
-          02 Publish/               Title.txt, Description.txt, Tags.txt, Chapters.txt, Pinned_Comment.txt,
-                                    Publishing_Instructions.md, metadata.json
+          01 Final/                 Final_Video_1080p.mp4, Thumbnail.png + .jpg (+ Thumbnail_B), Title_Slide.png,
+                                    Supporting_Graphics/ (a still of every chapter opening)
+          02 Publish/               YouTube_Title_Description.txt, Title.txt, Description.txt, Tags_and_Hashtags.txt,
+                                    Tags.txt, Chapters.txt, Pinned_Comment.txt, Publishing_Instructions.pdf + .md, metadata.json
           03 Script/                script.md, brief.md, outline.md, drafts/
           04 Voice/                 lines and timings (+ narration audio with --media full)
           05 Visuals/               spec.py, hook_page.py, backgrounds/, thumbnail maker
@@ -111,9 +113,21 @@ def export_video(v, out_root, media='light'):
         (pub / 'Tags.txt').write_text(', '.join(m.get('tags', [])) + '\n')
         (pub / 'Chapters.txt').write_text(''.join(f"{c['time']} {c['title']}\n" for c in m.get('chapters', [])))
         copy(v / 'metadata.json', pub / 'metadata.json')
+        desc = m.get('description', '')
+        tags = m.get('tags', []); hashtags = re.findall(r'(?<!\w)#\w+', desc)
+        (pub / 'YouTube_Title_Description.txt').write_text(f"TITLE\n{m.get('title', '')}\n\nDESCRIPTION\n{desc}\n")
+        (pub / 'Tags_and_Hashtags.txt').write_text(
+            'TAGS (paste into YouTube Studio > Tags; comma-separated)\n' + ', '.join(tags) + '\n\n'
+            'HASHTAGS (already at the end of the description; YouTube shows the first three above the title)\n'
+            + (' '.join(hashtags) or '(none)') + '\n')
     pin = section(up, 'Pinned comment')
     if pin: (pub / 'Pinned_Comment.txt').write_text(pin + '\n')
     copy(v / 'UPLOAD.md', pub / 'Publishing_Instructions.md')
+    if (v / 'UPLOAD.md').exists():
+        r = subprocess.run(['pandoc', str(v / 'UPLOAD.md'), '-o', str(pub / 'Publishing_Instructions.pdf'), '--pdf-engine=wkhtmltopdf',
+                            '--metadata', f'title=Publishing instructions: {title}'],
+                           capture_output=True, text=True)
+        if r.returncode: print('pdf not made (pandoc + wkhtmltopdf needed):', r.returncode)
     # source folders
     for f in ('script.md', 'brief.md', 'outline.md'): copy(v / f, out / '03 Script' / f)
     copy(v / 'drafts', out / '03 Script' / 'drafts')
@@ -137,6 +151,7 @@ def export_video(v, out_root, media='light'):
             if dst is None or dst.exists(): continue
             try: fetch(mj['repo_id'], mj['folder'] + path, dst); got.append(path)
             except Exception as e: missing.append(f'{path} ({type(e).__name__})')
+    finish_final(v, fin, m, title)
     # README and manifest
     length = re.search(r'(\d+:\d\d)\)', up)
     lines = [f'{title}', '=' * len(title), '', f'Folder in the repo: content/{v.name}/  (git: alcharles1980-design/youtube-studio)',
@@ -151,6 +166,41 @@ def export_video(v, out_root, media='light'):
     (out / 'README.txt').write_text('\n'.join(lines) + '\n')
     manifest(out)
     return out, got, missing
+
+
+def finish_final(v, fin, m, title):
+    """01 Final extras: Thumbnail.jpg (some storage and phones preview jpg only), Title_Slide.png (brand title card), and
+    Supporting_Graphics/ (a still of every chapter opening, from the final video, for community posts and socials)."""
+    from PIL import Image
+    for t in sorted(fin.glob('Thumbnail*.png')):
+        Image.open(t).convert('RGB').save(t.with_suffix('.jpg'), quality=92)
+    title_slide(title, m.get('thumbnail_text', ''), fin / 'Title_Slide.png')
+    vid = fin / 'Final_Video_1080p.mp4'
+    sg = fin / 'Supporting_Graphics'
+    if vid.exists() and m.get('chapters'):
+        sg.mkdir(exist_ok=True)
+        for i, c in enumerate(m['chapters'], 1):
+            t = sum(float(x) * 60 ** k for k, x in enumerate(reversed(c['time'].split(':')))) + 1.2   # the chapter band is on screen 0.4-2.5 s in
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{t:.2f}', '-i', str(vid), '-frames:v', '1', '-q:v', '2',
+                            str(sg / f'Chapter_{i:02d}_{safe(c["title"])[:50]}.jpg')], check=False)
+    elif not vid.exists():
+        (fin / 'Supporting_Graphics_README.txt').write_text('Chapter stills are made from the final video: export with --media light or full.\n')
+
+
+def title_slide(title, sub, out):
+    """A 1920x1080 brand title card (newsprint, the label logo, the title in Anton, a red band, the Analyst)."""
+    import asyncio, html as H
+    sys.path.insert(0, str(ROOT / '.claude/skills/capital-unwrapped-brand/scripts'))
+    import brand
+    sub = sub.replace(' / ', ' ').strip()
+    body = (f'<div style="width:1920px;height:1080px;position:relative;overflow:hidden;background:#F7F5F0">'
+            f'<div style="position:absolute;left:110px;top:90px">{brand.logo(0.8)}</div>'
+            f'<p style="position:absolute;left:110px;top:330px;width:1180px;margin:0;font-family:Anton,sans-serif;font-size:118px;line-height:1.05;color:#121212">{H.escape(title.upper())}</p>'
+            f'<div style="position:absolute;left:0;right:0;bottom:120px;height:120px;background:#C8322A"></div>'
+            f'<p style="position:absolute;left:110px;bottom:150px;margin:0;font-family:Anton,sans-serif;font-size:56px;line-height:1;color:#fff;letter-spacing:2px">{H.escape(sub.upper())}</p>'
+            f'<div style="position:absolute;right:90px;bottom:60px">{brand.face(7, 520)}</div></div>')
+    try: asyncio.run(brand.render([(body, 1920, 1080, out, False)]))
+    except Exception as e: print('title slide not made:', type(e).__name__, e)
 
 
 def manifest(out):
@@ -177,6 +227,20 @@ def export_brand(out):
     (b / 'README.txt').write_text('Capital Unwrapped brand assets. Colours: Newsprint #F7F5F0, Ink #121212, Press red #C8322A, '
                                   'Highlighter #FFD23F, Chart blue #2F6FB3. Fonts: Anton (headlines, thumbnails), Inter (body), both free '
                                   'from Google Fonts. Full guide: Brand_Kit_Guide.md and Style_Guide.md.\n')
+    fonts = b / 'Fonts'; fonts.mkdir(parents=True, exist_ok=True)
+    for f in ('Inter-SemiBold.otf', 'Inter-Regular.otf', 'Inter-Bold.otf'):
+        if pathlib.Path('/usr/share/fonts/opentype/inter', f).exists(): copy(pathlib.Path('/usr/share/fonts/opentype/inter', f), fonts / f)
+    (fonts / 'Fonts.txt').write_text('Anton (headlines, thumbnails): https://fonts.google.com/specimen/Anton\n'
+                                     'Inter (body, labels): https://fonts.google.com/specimen/Inter (files included here)\n'
+                                     'Both are free under the SIL Open Font License.\n')
+    tpl = b / 'Templates'; tpl.mkdir(exist_ok=True)
+    (tpl / 'README.txt').write_text(
+        'Thumbnail template: layout 6 (highlighter bar) is code: Scripts to rebuild the kit/brand.py thumb "LEAD" "KEY WORDS" <face 1-15> out.png\n'
+        'Title slide: made for every video by scripts/export_video.py (01 Final/Title_Slide.png).\n'
+        'Intros and outros: none on purpose. Every video opens straight on its hook (rule R2) and closes on the end-card scene\n'
+        'drawn by the render engine (pipeline/render/engine, scene kind "endcard"), so there is no separate intro or outro file.\n'
+        'Video scene templates: the render engine scene library (pipeline/render/engine/page_tmpl.html in the repo).\n')
+    title_slide('Capital Unwrapped', 'How money really works', tpl / 'Title_Slide_Template.png')
     g = out / '03 Channel Guides'
     for f in ('QUALITY_STANDARD', 'BENCHMARK', 'FIRST_CUT', 'PILOT_LESSONS', 'CONTENT_GUIDE', 'RULES', 'SCRIPT_FLAWS', 'CHECKLIST',
               'POLICY', 'STRUCTURE', 'CHANNEL'):

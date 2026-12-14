@@ -32,8 +32,10 @@ Tools read these exact paths, so keep them. For people and other storage there i
 ## Copying videos to another storage (Google Drive, Dropbox, a disk)
 `python3 scripts/export_video.py video <folder> OUT [--media light|full|none] [--zip]` builds one self-contained folder;
 `python3 scripts/export_video.py library OUT` builds the whole **Capital Unwrapped - Master Library**: `01 Brand Assets`,
-`02 Videos/<yyyy-mm Month>/<date title>/` (each with `01 Final`, `02 Publish` copy-ready Title, Description, Tags, Chapters
-and Publishing_Instructions, `03 Script`, `04 Voice`, `05 Visuals`, `06 Research`, `07 Quality`, `08 Media Extras`, a README
-and a MANIFEST.csv with every file's SHA-256), and `03 Channel Guides`. `--media light` (default) adds the upload file and
+`02 Videos/<yyyy-mm Month>/<date title>/` (each with `01 Final` (the video, Thumbnail png + jpg, Title_Slide.png, Supporting_Graphics with a still of
+every chapter), `02 Publish` (YouTube_Title_Description.txt, Tags_and_Hashtags.txt, Chapters.txt, Pinned_Comment.txt,
+Publishing_Instructions.pdf), `03 Script`, `04 Voice`, `05 Visuals`, `06 Research`, `07 Quality`, `08 Media Extras`, a README
+and a MANIFEST.csv with every file's SHA-256), and `03 Channel Guides`. `01 Brand Assets` holds logos and channel art, fonts, templates (thumbnail, title slide; no
+intro/outro on purpose: videos open on the hook and close on the end-card scene), the Analyst's faces and the style guide. `--media light` (default) adds the upload file and
 thumbnail from Hugging Face (~400 MB a video); `full` adds masters, previews and narration. Rebuild the export after any change;
 never edit the copy and expect it back in the repo. Tests and experiments live in `_archive/`.
