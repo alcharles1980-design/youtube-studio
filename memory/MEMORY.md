@@ -15,15 +15,10 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 
 ## Learnings
 <!-- archivist appends here -->
-- 2026-12-11 · Pass faster-whisper a 16 kHz wav decoded by ffmpeg, not the mp4 directly (it failed on mp4)
-- 2026-12-11 · Kie.ai checks credit before running: "Credits insufficient" means top up or lower the resolution; check /api/v1/chat/credit first
-- 2026-12-11 · NexLev free plan: niche-finder search is limited to 5 calls per 24 hours; plan queries before calling
-- 2026-12-11 · Seedance/Wan prompts drift on colour and camera angle; state both explicitly and early
-- 2026-12-11 · Wan 2.2 5B is fine for slow prep shots (pours, stirring) but weak on liquid physics; use Seedance for hero shots
-
+- 2026-12-11 · faster-whisper: pass a 16 kHz wav, not mp4 (14 Dec: PyAV can fail with 'metadata_errors'; decode with soundfile) · Kie.ai 'Credits insufficient' = top up or lower resolution
+- 2026-12-11 · Seedance/Wan drift on colour and camera angle (state both early); Wan 2.2 5B suits slow prep shots, Seedance the hero shots
 
 ## Learnings (auto)
-- 2026-12-10 · xargs breaks on apostrophes (e.g. "chat's"); trim with sed instead _(main, claude-opus-5-5)_
 - 2026-12-10 · A time-based 'retro since N minutes' gate is bypassed by committing; gate on a content fingerprint instead _(main, claude-opus-5-5)_
 - 2026-12-10 · Supabase RLS with no policies returns 0 rows to anon, so health checks need a server-side read key _(main, claude-opus-5-5)_
 - 2026-12-10 · GitHub Actions: a step's own env is not visible to its if: condition; set it at job level _(main, claude-opus-5-5)_
@@ -33,9 +28,8 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-10 · In Claude cloud sessions the GitHub API is authenticated by the session proxy for attached repos: use curl, not gh (its GH_TOKEN is invalid); no PAT needed _(session/post-push, claude-opus-5-5)_
 - 2026-12-10 · Shallow clones don't track other branches: fetch with 'origin BR:BR' and widen remote.origin.fetch before switching _(session/post-push, claude-opus-5-5)_
 - 2026-12-10 · Workflows that write to other repos must be manual-only until the pilot passes, and skip quietly when their token is missing _(session/post-push, claude-opus-5-5)_
-- 2026-12-10 · bash -n a.sh b.sh only checks the FIRST file (the rest are arguments): loop over files _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-10 · Inside a double-quoted ${var:+word}, an apostrophe breaks parsing: avoid quotes there _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-10 · Nested heredocs with the same end marker cut the outer one short: use distinct markers or a patch file _(v5.2-adapter, claude-opus-5-5)_
+- 2026-12-10 · bash -n checks only the FIRST file; an apostrophe inside a double-quoted ${var:+word} breaks parsing
+- 2026-12-10 · Nested heredocs with the same end marker cut the outer one short; xargs breaks on apostrophes (use sed)
 - 2026-12-10 · Mature repos already have their own handover/decisions/learning: map them (adapter) rather than adding copies _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · Tests that read gitignored build outputs fail in a fresh clone: render first in CI or skip clearly _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · Installs must not carry the template's own state (skill backlog, decisions, feeds) into a new repo _(v5.2-adapter, claude-opus-5-5)_
@@ -104,6 +98,10 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · A chapter about a living person must not sit under a question like 'what could undo it', and a quoted judgement without its subject reads as insinuation: state once what the filing says, with its status words beside it _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · The archive-session job archived a video's session file at its first merge; it now leaves a session whose Status is not done _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · Old EDGAR .txt filings carry the SEC's public key in their header and trip the secret scanner: cut the header when keeping a copy _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · contract_check refuses a spoken date on a row whose value is an amount: give dates their own value-less row _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · my own one-line edit (SoftBank kept the money) widened the source; re-run the fact diff after any showrunner edit _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · the background style reference copies its own room into every scene: draw non-office scenes without it _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · do not git stash while agents are writing in the working tree _(video/nvidia-jensen-huang, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

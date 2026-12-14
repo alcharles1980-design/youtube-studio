@@ -17,8 +17,8 @@ Status: building
 - 
 
 ## Next step
-- `python3 scripts/engine.py next`: the scriptwriter writes script.md from outline.md and handoff/03-story-editor-to-scriptwriter.md (only ledger facts; Albert's words at the top of brief.md), then the linters, the cold review (gate 4), the fact check, lines, pictures, voice, and the opening test for Albert (his next approval).
-- Chapter 6: Albert, 14 Dec 2026: "Keep that line" (the neutral line on what the filing says the investigation concerns stays).
+- Waiting on Albert: the opening test v1 (sent 14 Dec 2026 ~13:00 UTC), his read of the script (cold review 80/83/83, 85 not reached; Facts OK; viewer test PASS), the end card, the title fallback.
+- Meanwhile: the art-director fixes pictures review round 2 (audits/2026-12-14_pictures_review_round2.md, 13 REAL), then a third fresh pictures review on sheets_v3; then the full render waits for Albert's yes on the opening.
 
 ## Blockers / needs Albert
 - The angle and title A (above). NVIDIA's own filings: the CEO resigned on 11-12 Nov 2026 and was reinstated on 22-23 Nov; a board investigation and government investigations are open; material weaknesses in internal control were reported (10-Q signed 9 Dec 2026). Facts are moving weekly.

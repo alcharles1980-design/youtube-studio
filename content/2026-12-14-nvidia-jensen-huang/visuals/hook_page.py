@@ -28,10 +28,10 @@ const E=p=>p<=0?0:p>=1?1:1-Math.pow(1-p,3), C=p=>Math.min(1,Math.max(0,p)), B=p=
 function bg(img,p,z0,z1,fx,fy,dim){const z=L(z0,z1,p);return `<div style="position:absolute;inset:0;overflow:hidden"><img src="${img}" style="position:absolute;width:2112px;left:-96px;top:-63px;transform:translate(${fx*(z-1)*-900}px,${fy*(z-1)*-900}px) scale(${z});transform-origin:50% 50%">${dim?`<div style="position:absolute;inset:0;background:rgba(247,245,240,${dim})"></div>`:''}</div>`}
 function rain(t,p,n,x0,w,y1){let s='';for(let i=0;i<n;i++){const st=(i*0.071)%1*0.6;const q=C((p-st)*2.4);if(q<=0)continue;const y=L(-90,y1+((i*61)%160),q*q);const x=x0+((i*137)%w);s+=`<g transform="translate(${x} ${y}) rotate(${(t*200+i*40)%360})"><ellipse rx="30" ry="${9+9*Math.abs(Math.sin(t*7+i))}" fill="${YEL}" stroke="${INK}" stroke-width="5"/></g>`}return `<svg style="position:absolute;inset:0" width="1920" height="1080">${s}</svg>`}
 function gear(cx,cy,r,teeth,ang,fill){let d='';for(let i=0;i<teeth*2;i++){const a=i*Math.PI/teeth+ang;const rr=i%2?r:r*1.18;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${INK}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r*.35}" fill="${PAPER}" stroke="${INK}" stroke-width="7"/>`}
-const big=v=>v>=1e9?'$'+(v/1e9).toFixed(0)+' BILLION':v>=1e6?'$'+(v/1e6).toFixed(0)+' MILLION':'$'+Math.round(v).toLocaleString();
+const big=v=>v>=1e9?'$'+(n=>n>=29&&n<=34?35:n)(Math.round(v/1e9))+' BILLION':v>=1e6?'$'+(v/1e6).toFixed(0)+' MILLION':'$'+Math.round(v).toLocaleString();
 const S=[
  // 0: $215.9 BILLION, one bar grows past the top of the frame
- (p,t)=>{const v=215.9e9*Math.pow(C(p*2.4),3);const gr=E(p*2.2);const sl=B((p-0.45)*3.2);const flip=p>0.42;
+ (p,t)=>{const v=215.9e9*E(p*2.4);const gr=E(p*2.2);const sl=B((p-0.45)*3.2);const flip=p>0.42;
   return `<div style="position:absolute;inset:0;background:${PAPER};background-image:linear-gradient(rgba(18,18,18,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(18,18,18,.05) 2px,transparent 2px);background-size:96px 96px"></div>
   <svg style="position:absolute;inset:0" width="1920" height="1080"><line x1="80" y1="1000" x2="1840" y2="1000" stroke="${INK}" stroke-width="6"/><rect x="1480" y="${1000-gr*1300}" width="300" height="${gr*1300}" fill="${flip?RED:YEL}" stroke="${INK}" stroke-width="8"/></svg>
   <div class="card" style="left:90px;top:${L(-320,130,E(p*3))}px;transform:rotate(-2deg) scale(${flip?L(1.25,1,E((p-.42)*7)):1})"><div class="k">NVIDIA · SALES</div><div class="a" style="font-size:150px;margin-top:6px;color:${flip?RED:INK}">${flip?'$215.9 BILLION':big(v)}</div></div>
@@ -42,13 +42,13 @@ const S=[
  (p,t)=>{const tb=E((p-0.1)*4);const st=E((p-0.5)*5);
   return `<div style="position:absolute;inset:0;background:${PAPER};background-image:linear-gradient(rgba(18,18,18,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(18,18,18,.05) 2px,transparent 2px);background-size:96px 96px"></div>
   <svg style="position:absolute;inset:0" width="1920" height="1080"><line x1="80" y1="1000" x2="1840" y2="1000" stroke="${INK}" stroke-width="6"/><rect x="1480" y="-300" width="300" height="1300" fill="${RED}" stroke="${INK}" stroke-width="8"/><rect x="1060" y="${1000-42*tb}" width="150" height="${42*tb}" fill="${YEL}" stroke="${INK}" stroke-width="7"/></svg>
-  <div class="a" style="position:absolute;left:760px;top:${L(1100,780,B((p-.1)*3))}px;font-size:96px">$6.9 BILLION</div><div class="k" style="position:absolute;left:1010px;top:${L(1150,900,B((p-.15)*3))}px;font-size:34px">FISCAL 2017</div>
+  <div class="a" style="position:absolute;left:760px;top:${L(860,780,E((p-.1)*4))}px;opacity:${E((p-.1)*6)};font-size:96px">$6.9 BILLION</div><div class="k" style="position:absolute;left:1010px;top:${L(960,900,E((p-.15)*4))}px;opacity:${E((p-.15)*6)};font-size:34px">FISCAL 2017</div>
   <div class="card" style="left:90px;top:130px;transform:rotate(-2deg)"><div class="k">FISCAL 2026</div><div class="a" style="font-size:120px;margin-top:6px;color:${RED}">$215.9 BILLION</div></div>
   <div class="a" style="position:absolute;left:150px;top:470px;font-size:300px;color:${RED};border:16px solid ${RED};padding:0 50px;opacity:${st};transform:rotate(-7deg) scale(${L(2.4,1,st)})">31x</div>
   <div class="src">Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum</div>`},
  // 2: the NV1 box, a red crack
  (p,t)=>{const cr=C((p-0.3)*2.4);const f=B((p-0.5)*3);
-  return bg('bg/nv1_box_1995_v3.jpg',p,1.05,1.2,-0.15,0.1)+`<svg style="position:absolute;inset:0" width="1920" height="1080"><path d="M560 300 L640 420 L600 500 L700 620 L660 700 L760 820" fill="none" stroke="${RED}" stroke-width="16" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="${900*(1-cr)}"/></svg>
+  return bg('bg/nv1_box_1995_v4.jpg',p,1.05,1.2,-0.15,0.1)+`<svg style="position:absolute;inset:0" width="1920" height="1080"><path d="M560 300 L640 420 L600 500 L700 620 L660 700 L760 820" fill="none" stroke="${RED}" stroke-width="16" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="${900*(1-cr)}"/></svg>
   <div class="card" style="left:${L(2000,1080,E(p*3))}px;top:110px;transform:rotate(-2deg)"><div class="k">THE FIRST CHIP · 1995</div><div class="a" style="font-size:150px;margin-top:6px">NV1</div></div>
   <div class="a" style="position:absolute;left:1080px;top:${L(1150,330,B((p-.25)*3))}px;font-size:70px;color:#fff;background:${RED};padding:8px 30px;border:6px solid ${INK};transform:rotate(-3deg)">NEARLY WENT UNDER</div>
   <div style="position:absolute;left:1470px;top:${L(1150,600,f)}px">${FACE.shocked}</div>`},

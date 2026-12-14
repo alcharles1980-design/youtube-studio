@@ -72,7 +72,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
 
 ## 8. Opening test (gate 9)
-- [ ] `python pipeline/render/engine/render_video.py content/2026-12-14-nvidia-jensen-huang WORK --opening`; **Albert approved the opening** (date)
+- [ ] `python pipeline/render/engine/render_video.py content/2026-12-14-nvidia-jensen-huang WORK --opening`; **Albert approved the opening** (date) (asked 14 Dec 2026, opening test v1 sent)
 
 ## 9. Render and checks (gates 10-10d)
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)

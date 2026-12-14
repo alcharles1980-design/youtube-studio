@@ -1,0 +1,6 @@
+[
+ {"word": "billion", "off": 0.2, "punch": {"hit": true}, "sfx": {"k": "hit"}},
+ {"word": "31", "punch": {"txt": "31 TIMES", "hold": 1.4}, "sfx": {"k": "pop", "g": 0.7}},
+ {"word": "Yet", "sfx": {"k": "whoosh", "g": 0.5}},
+ {"word": "many", "punch": {"txt": "MANY NEARLY DOOMED US", "hold": 1.8}}
+]
