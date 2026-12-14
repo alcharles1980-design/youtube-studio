@@ -1,299 +1,301 @@
-# Story outline: Jensen Huang's Three Bets: How NVIDIA Grew 31 Times   (gate 1b: written 14 Dec 2026 by the story-editor, BEFORE any script sentence)
+# Story outline: Jensen Huang's Three Bets: How NVIDIA Grew 31 Times   (gate 1b: story-editor, 14 Dec 2026, revision 3, BEFORE any script sentence)
 
-Built only from `claims.yaml` (c01-c169). Every number has its row id beside it. Anything the ledger lacks is listed at the end
-("Rows to ask the source-researcher for") and the outline stands without it. Angle (a), title A, approved by Albert 14 Dec 2026.
-Albert's direction: a documentary told as one story, in order of events, opening on how it began, with each key moment,
-milestone, setback and achievement given its date, its names and its number.
+Built only from `claims.yaml` (c01-c248), with a row id beside every number. Angle (a), title A, approved by Albert on 14 Dec
+2026. Albert's direction: a documentary told as one story in order of events, opening on how it began, with its key moments,
+milestones, setbacks and achievements, each with its date, its names and its number.
 
-## The spine in one line (the original angle: what only we worked out, from the filings alone)
-**NVIDIA made one kind of chip and bet three times on who would buy it (gamers, then programmers, then data centres), and
-each bet was paid for before it paid: in losses (1993-97), in research worth about 2.5 times its profit (fiscal 2007-12,
-c56), and in two years that went nowhere (fiscal 2020 and 2023, c131, c133). Then sales grew 31 times in nine years (c126),
-nine of every ten dollars came from data centres (c82), and two buyers again carried a large share of its sales, as two had
-in 1997 (c18, c84).**
+**Revision 3 (the second fresh read scored 73/100):**
+- The last third now has its own question, and chapters 5, 6 and 7 each answer part of it.
+- Bet three is a decision under pressure (Mellanox, 93% of the company's cash and securities, c247), followed by the year
+  profit fell 55% and why (c240-c245).
+- Chapter 4 opens on the cause, in Huang's dated words (c236-c239).
+- Chapter 1 is cut down: one line of background per founder, "standard" explained, help from Sega as the row says (c19).
+- Chapter 6 is rewritten neutrally, by the showrunner's decision under POLICY third read D.
+- Chapter 7 keeps the 1997 echo and two other risks.
+- The "$2.50" line is now said as what it is.
+- The ending is one sentence of answer, then Huang and the 1993 table, then the fiscal 2027 punch.
 
-## Type and structure choices (recorded so our own results can test them: research/structure/README.md)
-Codebook words (`research/structure/codebook.yaml` v1). Copied into `metadata.json` under `structure`.
+**Spoken figures:** amounts, percentages and multiples; years and dates do not count. At most three spoken figures a chapter.
+"Screen only" means the figure is shown with its source line while the voice says something else.
+
+## The spine in one line (the original angle, from the filings alone)
+**Three times, NVIDIA paid first for a buyer who had not arrived yet, and the third buyer, the data centre, is where the 31
+times came from.** It paid:
+- for gamers, with losses every year to late 1997 (c13);
+- for programmers, with research spending far above its profit (c56);
+- for data centres, with a purchase worth 93% of its cash and securities (c247), and then the year profit fell 55% (c133).
+
+Jensen Huang ran it throughout, from a Denny's table in 1993 (c03, c235).
+
+## Type and structure choices (research/structure/README.md)
+Codebook words (`research/structure/codebook.yaml` v1). Copied into `metadata.json`, `structure`.
 | Field | This video |
 |---|---|
-| type, and the blueprint with its version (copied from brief.md) | A (company story) · `channel/blueprints/1-company-stories.md`, **version 1**; founder beats borrowed from `2-famous-investors.md` v1 only where the ledger has rows (first bet, the mistake, the person's own words) |
-| hook_type (big_number, question, contradiction, story_scene, stakes_warning, news_event) | **big_number** ($215.9 billion, fiscal 2026, c97, made concrete as 31 times nine years earlier, c126) |
-| order (chronological, now_then_back, concept_by_concept, list, case_then_lesson) | **now_then_back**: a 30-second cold open on the fiscal 2026 figure, then 1993 to December 2026 strictly in time order |
-| chapters (how many), and where the main turn lands (% of the running time) | **6** chapters plus cold open and ending; main turn (the 2012 image contest won on two NVIDIA game cards) at about 6:15 of 15:00 = **42%** |
-| ending_type (answer_callback or whats_next) | **answer_callback**: answers the opening question and returns to the 1993 Denny's table, where the plan was a chip for 3D graphics on personal computers (planted in chapter 1) |
-| title_formula, and minutes planned | "[Person]'s [N] Bets: How [Company] Grew [N] Times" (name + list + number) · **15 minutes** (13:45 if chapter 5 is ever cut) |
-| **The one planned change from the blueprint, and why** | **The money-in / money-out picture moves from 0:45 (before any history) to chapter 4 (about 9:00), so the story of 1993 starts at 0:30, straight after the cold open.** Why: Albert asked for a documentary that opens on how it began; and the blueprint's own open question ("does the money-in, money-out picture before any history keep viewers past 2:00?") can only be read if one video tries the other way. Everything else keeps the blueprint's beats (see the note below). |
+| type, blueprint, version | A (company story) · `channel/blueprints/1-company-stories.md`, **version 1**; founder beats from `2-famous-investors.md` v1 where the ledger has rows |
+| hook_type | **big_number**: $215.9 billion of sales in fiscal 2026 (c97) |
+| order | **now_then_back**: a 25-second cold open on the fiscal 2026 figure, then 1993 to December 2026 in time order |
+| chapters, and where the main turn lands | **7** chapters plus a cold open and an ending. Main turn: the 2012 contest won on two NVIDIA game cards, at about 5:30 of 14:00 = **39%** |
+| ending_type | **answer_callback**: one sentence of answer, then Huang and the 1993 table against fiscal 2026 (planted in chapter 1), then the last fact |
+| title_formula, minutes | "[Person]'s [N] Bets: How [Company] Grew [N] Times" (name + list + number) · **14 minutes** (about 13 if chapter 6 is ever cut) |
+| **The one planned change, and why** | **The money-in / money-out picture moves from 0:45 (before any history) to chapter 5 (about 9:30), so the story of 1993 starts at 0:25.** Why: Albert asked for a documentary that opens on how it began, and the blueprint's open question ("does the money-in, money-out picture before any history keep viewers past 2:00?") can only be answered by trying the other way once. |
 
-Note on what is NOT counted as a change (so the reading of results stays honest): the blueprint's "Chapter 3, now" beat is
-chapter 5 (November 2026, read from the filings); its "other side" beat is chapter 6; its "twist" beat is kept at the middle
-but is a surprise (the 2012 contest), and the hidden risk it asks for lands in chapter 6; its "history parallel" is filled
-from NVIDIA's own past (1997's two buyers), because the ledger has no row for another company (no Cisco). The brief and
-research.md named a different change ("a what-the-filings-say chapter" / "a two-sides chapter"); both are beats the blueprint
-already has, so this outline records the money-picture move as the one change. The showrunner or Albert may overrule.
+**Not counted as a change:**
+- The blueprint's "now" beat is chapter 6.
+- Its "other side" beat is chapter 7.
+- Its middle twist is a surprise (2012); the hidden risk it asks for lands in chapter 7.
+- Its history parallel is NVIDIA's own 1997, because the ledger has no other company.
 
-## Promise and question
-- **Package promise (title A):** three bets, each named with its date and the filed figures after it; and "31 times"
-  worked out on screen from NVIDIA's own filings ($215.938 billion / $6.910 billion = 31.25, c88, c97, c126).
-- **The main question, said out loud by 0:30:** "So how did three bets take a company whose first chip failed to sales
-  31 times bigger in nine years, and what did each one cost before it paid?" (c126; c11, c12)
-- **The promise line (0:30-0:40, no list of parts read out):** "This is the story of those three bets, told from NVIDIA's
-  own filings: what each one cost, what came after it, and how the 31 times is worked out."
-- **The wrong idea most viewers hold (the misconception we correct):** NVIDIA is an overnight AI story that got lucky when AI
-  arrived. It looks that way (sales $27.0 billion in fiscal 2023, c94; $215.9 billion three years later, c97), but the
-  programming bet was placed in November 2006 (c30), the 2012 breakthrough ran on its game cards (c57), and its data-centre
-  line already sold $199 million in the year to January 2014 (c60). Corrected in chapters 2 and 3.
+The brief worded the change differently. The showrunner or Albert may overrule.
 
-## Opening (rules R2, R13): the cold open, 0:00-0:30
-| Time | Beat | What the viewer learns | Question opened |
+## Promise and questions
+- **Package promise (title A):** three bets, each with its date and the filed figures after it, and "31 times" worked out on
+  screen ($215.938 billion / $6.910 billion = 31.25; c88, c97, c126).
+- **The main question, said by 0:25:** "So how did three bets take a company whose first chip failed to sales 31 times bigger
+  in nine years, and what did each one cost before it paid?" (c126; c11, c12)
+- **The promise line (opening of chapter 1, parts not read out as a list):** "This is the story of those three bets, told from
+  NVIDIA's own filings: what each one cost, what came after it, and how the 31 times is worked out."
+- **The last third's question** (spoken in the bridge into chapter 5, after chapter 4 has answered the main question): **"Every
+  bet so far was paid for before it paid. Now that the third one has paid, where is the money going, and what could still undo
+  it?"** Each later chapter answers one part:
+  - chapter 5: where the money goes;
+  - chapter 6: what could undo it, part one: the man who made the bets;
+  - chapter 7: what could undo it, part two: the buyers.
+- **The wrong idea most viewers hold:** that NVIDIA is an overnight AI story. Chapter 4 corrects it: the May 2023 quarter
+  rested on 2006 (c30), 2016 (c231) and 2019 (c233).
+
+## Opening: cold open 0:00-0:25. One big number, one contrast, the question
+| Time | Beat | Spoken figure | Screen only |
 |---|---|---|---|
-| 0-5 s | Confirm the click: **$215.9 billion** of sales in fiscal 2026, the year to January 2026 (c97), made concrete against itself: 31 times the $6.9 billion it sold nine years earlier (c88, c126). Picture: a tiny fiscal 2017 bar, a giant fiscal 2026 bar | the size, and that it is a filed figure | how does anything grow 31 times? |
-| 5-20 s | Strangeness: it looks like an overnight AI story ($27.0 billion three years before, c94). But the company is Jensen Huang's, co-founder and CEO since 1993 (c02); its first chip failed (c11, c12) and it lost money every year until late 1997 (c13) | a named person; it nearly did not survive | how did that company get here? |
-| 20-30 s | The twist and the main question: it got here through three bets, and the one behind the AI years was placed in 2006 (c30). Then the question (above), out loud | the question to hold to the end | what were the bets, what did each cost? |
-No roadmap read out; no sponsor, no subscribe, no channel intro. The November 2026 events are **not** in the cold open (so
-chapter 5 stays removable as one block).
+| 0-5 s | **$215.9 billion** of sales in one year, fiscal 2026 (c97). The bar grows past the frame | $215.9 billion (c97) | "fiscal 2026 = the year to January 2026" |
+| 5-15 s | The contrast: the company that sold it nearly failed with its first chip (c12). In Huang's words, "Many nearly doomed us" (c20) | none | drawn NV1 box, 1995 |
+| 15-25 s | The main question, out loud | 31 times (c126) | $6.9 billion, fiscal 2017 (c88) |
+There is nothing about November 2026 here, and no roadmap, sponsor or channel intro.
 
-## Chapters (each one turns; joined by "but" or "therefore", never "and then")
-| # | Chapter (time) | Turn (from -> to) | Bridge line in (M19) | Last line + its new picture (P20) | Opens question (re-hook) |
+## Chapters
+| # | Chapter (time) | Turn (from -> to) | Bridge line in | Last line + its new picture | Spoken figures |
 |---|---|---|---|---|---|
-| 1 | **Bet one: a chip for games** (1993-2003) · 0:30-3:45 | NVIDIA set out to set the standard for 3D graphics -> its own standard lost, it lived by building for Microsoft's, and then its sales grew about 12 times in four years | "It began in 1993 at a Denny's, where three friends met to plan a chip for realistic 3D graphics on personal computers." (c03, c01) | sales grew from $158.2 million to $1.91 billion in four fiscal years (c26, c28, c29). Picture: five rising bars, fiscal 1999-2003, a "12x" stamp, the GeForce 256 box beside them | what do you do next with a chip that draws four dots at a time? |
-| 2 | **Bet two: a chip anyone could program (CUDA)** (2006-2012) · 3:45-6:45 | a programming layer looks like a cheap add-on -> it cost about $2.50 of research for every $1 of profit for six years, and the payoff came from a university lab using two game cards | "In November 2006, NVIDIA offered its graphics chips to a new kind of customer: for the first time, programmers could write ordinary C programs for its GPUs." (c30) | the 2012 image-recognition contest was won on two NVIDIA GTX 580 game cards, 15.3% errors against 26.2% (c57, c58). Picture: two game cards on a lab desk, two error bars, the short one red | who would pay for that? |
-| 3 | **Bet three: the data centre** (fiscal 2014-2023) · 6:45-9:00 | the AI breakthrough must have paid at once -> it took about ten years and two bad years, and data centres overtook gaming in the very year profit fell 55% | "But a winning paper is not a sale. In the year to January 2014, NVIDIA's data-centre business sold $199 million." (c60) | in fiscal 2023 data-centre sales ($15.0 billion, c67) passed gaming ($9.07 billion, c72) in the year profit fell 55% (c133). Picture: the gaming and data-centre bars crossing, a red "PROFIT -55%" stamp on the crossing year | so where did the 31 times come from? |
-| 4 | **Thirty-one times: follow the money** (fiscal 2017-2026, and the quarter to 25 Oct 2026) · 9:00-11:15 | "it simply sold more chips" -> profit grew 72 times while sales grew 31 times, because research grew only 12.6 times; and over ten years more cash went to buying back its own shares than to research | "From that flat year, sales went from $27.0 billion to $215.9 billion in three years, and the clearest way to see why is to follow the money." (c94, c97) | over ten fiscal years NVIDIA spent $96.6 billion buying back its own shares and $65.1 billion on research (c139, c138, c140). Picture: two stacks of coins, the buyback stack taller, beside the small fiscal 2007-12 research-against-profit stack from chapter 2 | then November 2026 happened |
-| 5 | **November 2026: what the filings say, and what they don't** · 11:15-12:45 (**removable, re-recordable block**) | the headlines settle it -> the filings settle the dates and leave the main questions open; the figures stand as filed, the controls opinion does not | "In November 2026, the man who had run NVIDIA through all three bets stopped running it, and eleven days later he was back." (c02, c143, c144, c147, c148, c149) | the board says its investigation "will proceed to conclusion" (c153), and no filing gives a date. Picture: the 10-Q page with "ongoing" highlighted beside a calendar card with no date on it | what else do the filings warn about? |
-| 6 | **The other side, in NVIDIA's own risk words** · 12:45-14:15 | 31 times and 93% data centres looks unstoppable -> the same filings say it rests on a few buyers who build their own chips, and on governments' export rules: the shape of 1997 again | with ch. 5: "NVIDIA's filings also list risks that were there before November, and one of them the company has faced before." · if ch. 5 is cut: "The same filings that report those figures also list the risks, and one of them NVIDIA has faced before." (c164-c168, c18) | in 1997 two buyers took 63% and 31% of its sales (c18); in fiscal 2026 one direct customer took 22% and another 14% (c84). Picture: two pie charts side by side, 1997 and fiscal 2026 | so how did it grow 31 times? |
-| - | **Ending: the answer, and the table in 1993** · 14:15-15:00 | (pays off the main question) | "So how did a company whose first chip failed grow its sales 31 times in nine years?" (c126) | the 1993 Denny's table beside the fiscal 2026 bar, 90% of it data centres (c03, c82); the education-only line; end card | - |
+| 1 | **Bet one: a chip for games** (1993-2003) · 0:25-3:00 | They set out to set the standard -> their standard lost; they lived by building for Microsoft's, then Microsoft paid them | (from the cold open) "It began in 1993 at a Denny's, where three friends met to plan a chip for realistic 3D graphics on personal computers." (c03) | Sales grew about 12 times in the four years after the IPO (c29). Picture: five rising bars, fiscal 1999-2003, and a "12x" stamp | 63% and 31% (c18) · $200 million (c209) · 12 times (c29) |
+| 2 | **Bet two: a chip anyone could program** (2006-2012) · 3:00-5:45 | A programming layer looks like a cheap add-on -> six lean years, then the AI breakthrough was trained on two of its game cards | "But what made a graphics chip fast, doing many small sums at the same time, was never really about pictures, and in November 2006 NVIDIA let programmers use it for anything." (c170, c173, c30) | The winning network had been trained on two NVIDIA game cards (c57). Picture: two cards on a lab desk; error bars of 15.3 and 26.2, the short one red | about $2.50 of research for $1 of profit (c56) · two game cards (c57) · 15.3% against 26.2% (c58) |
+| 3 | **Bet three: Huang buys his way into the data centre** (fiscal 2014-2023) · 5:45-8:00 | The breakthrough paid at once -> Huang bet almost all the company's cash on data centres in a year sales fell, and four years later profit fell 55% | "But a winning paper is not a sale: in the year to January 2014, data centres were still only about 5% of NVIDIA's sales." (c60, c189) | In that worst year, data centres passed gaming for the first time (c67, c72). Picture: the gaming and data-centre bars crossing under a red "PROFIT -55%" stamp | 93% of its cash and securities (c247) · 55% (c133) · $1.35 billion written off (c240) |
+| 4 | **The quarter it paid** (Feb-Nov 2023) · 8:00-9:30 | An overnight AI win -> a buyer Huang named in February, a forecast he set in May, and a quarter that beat it | "But in the same release that reported that bad year, on 22 Feb 2023, Huang said AI was 'at an inflection point'." (c236, c238) | The quarter came in at $13.51 billion, above NVIDIA's own forecast (c217, c218). Picture: the forecast bar, with the real bar shooting past it | $11.00 billion (c213) · $13.51 billion (c217) · more than half from large cloud providers (c226) |
+| 5 | **Where the money goes** (fiscal 2017-2026) · 9:30-11:00 | The company that paid first for its next buyer -> it now keeps 56 cents of every dollar, and more of its cash goes to buying back its own shares than to research | **"But every bet so far was paid for before it paid. Now that the third one has paid, where is the money going, and what could still undo it?"** (c56, c126) | Over ten years, $96.6 billion went to buying back its own shares and $65.1 billion to research (c139, c138). Picture: two stacks of coins, the buyback stack taller | 31 times (c126) · 56 cents of every dollar (c130) · $96.6 billion against $65.1 billion (c139, c138) |
+| 6 | **November 2026: the man who made the bets** · 11:00-12:00 (**removable, re-recordable block**) | The man behind all three bets runs the company -> he left and came back within eleven days; the investigation is not finished; the figures stand as filed | "But the one constant in all three bets was the man who made them, and in November 2026 he stopped running NVIDIA; eleven days later he was back." (c235, c143, c147, c149) | NVIDIA says the weaknesses it reported did not change any of its past figures (c156). Picture: our ten-year chart from chapter 5 returns unchanged, with the 10-Q's line beneath it | three dates: 11 November, 22 November, 9 December (c143, c147, c163) |
+| 7 | **The buyers** · 12:00-13:10 | 31 times looks unstoppable -> NVIDIA's own filings say a large share of its sales comes from two buyers, as in 1997, that big customers are building their own chips, and that governments decide where it may sell | with ch. 6: "But even with its chief executive back, NVIDIA's own annual report says a large share of its sales comes from two buyers, as it did in 1997." · if ch. 6 is cut: "But the same annual report that holds those figures says a large share of its sales comes from two buyers, as it did in 1997." (c84, c18) | NVIDIA's own warning: its position suffers "if customers develop their own internal solution" (c168). Picture: two pie charts side by side, 1997 (63%, 31%) and fiscal 2026 (22%, 14%, the rest) | 22% and 14% (c84) · three years of shifting export rules (c164) |
+| - | **Ending** · 13:10-13:40, then the end card 15-20 s | the main question is answered | the answer sentence itself (below); no re-asked question | the last fact: nine months of fiscal 2027 already above the whole of fiscal 2026 (c76, c97) | 31 times (c126) · 90% (c82) · $293.7 billion (c76) |
 
-- **Where each "after watching" line of the brief is delivered:** 1 (what NVIDIA sells, who pays, how its money moved from
-  game cards to data centres) -> **chapter 4**, set up by chapter 3's crossing bars · 2 (the three bets, the filed figures
-  after each, why profit grew faster than sales) -> **chapters 1, 2 and 3** (one bet each, with its figures) and **chapter 4**
-  (profit faster than sales) · 3 (November 2026, what the filings say and do not say, two things to watch) -> **chapter 5**.
-- **Where our own data is shown (the exhibit):** chapter 3, data-centre sales year by year, fiscal 2014 and 2017-2023
-  (c60-c67, gaming c71-c72); chapter 4, **the ten filed years as one chart**: sales (c88-c97), research (c104-c113) and profit
-  (c98-c101; the other six years are asked for below), a log scale or labelled steps, with the quarter to 25 Oct 2026 as a
-  dated "now" bar (c75); and **the data-centre share of sales, year by year** (12% in fiscal 2017, c83, to 90% in fiscal 2026,
-  c82, and 93% in the latest quarter, c81; the years between are asked for below). Source line on screen: "NVIDIA 10-K, FY..."
-- **Where our own sums are worked through, step by step on screen and said as ours:** chapter 1: about $2.15 million of
-  first venture money (c08), about 12 times in four years (c29) · chapter 2: research against profit in the CUDA years
-  (c51, c52, c53, **c54 + c55 -> c56**) · chapter 3: the two flat years (c131, c132, c133, c134) · chapter 4: **31.25 times and
-  about 47% a year (c126, c127)**, profit 72 times (c128), 24 cents to 56 cents of each sales dollar (c129, c130), research
-  21% to 8.6% of sales and 12.6 times (c135, c136, c137), **ten-year buybacks against research (c138, c139, c140, c141)**, the
-  latest quarter's 93% (c81) and nine months up 99% (c78) · chapter 5: 11 days (c149).
-- **Midpoint flip (about 42%):** the 2012 contest winner was trained on two NVIDIA game cards in five to six days (c57) and
-  won by a wide margin (c58). It reframes everything before it: the six lean CUDA years (chapter 2) were the price of being
-  ready, and the "game chip" was the AI machine.
-- **Climax (chapter 4):** the 31 times worked out on screen ($215.938 billion / $6.910 billion, c126), and why profit grew
-  faster: research fell from 21% of sales to 8.6% (c135, c136).
-- **Fair counterpoint (rule R5, chapter 6):** NVIDIA's own risk words: few buyers (c84), those buyers' own chip teams listed
-  as competitors (c167, c168), export rules (c164, c165, c166). The strongest case each way in one sentence each, no verdict.
+**Where the "after watching" lines are delivered:**
+- Line 1 (what it sells, who pays, how the money moved) -> chapter 4 (who was buying, what they buy: c226, c180, c181) and
+  chapter 5 (direct and indirect buyers c178, c179; the share line).
+- Line 2 (the three bets, the figures after each, why profit grew faster than sales) -> chapters 1, 2 and 3, then chapter 5.
+- Line 3 (November 2026, what the filings say and do not, what will show what happens next) -> chapter 6, and the ending's
+  last fact.
 
-## Chapter detail (the beats in order; every number with its row)
+**Our own data:**
+- Chapter 5: the ten filed years as one chart:
+  - sales c88-c97;
+  - profit c98, c182-c185, c99, c100, c186, c187, c101;
+  - research c104-c113;
+  - the data-centre share line: c189, c83, c190-c197, c82;
+  - a dated "now" bar: c75, c80, c81, stale 15 Feb 2027.
+- Chapter 6 brings the chart back.
+- Chapter 3: the first piece of the share line (c189).
 
-### Chapter 1. Bet one: a chip for games (1993-2003) · 0:30-3:45 (about 3:15)
-Story moment: the Denny's table and the failed first chip. Setbacks told as setbacks: the NV1, the losses, the deficit.
-1. **The table.** 1993, a Denny's: Huang, Chris Malachowsky and Curtis Priem met to discuss a chip for realistic 3D graphics
-   on personal computers (c03, NVIDIA's own blog, 2023; it gives the year, not the month). Huang on why a Denny's: "It had
-   all the coffee you could drink and no one could chase you out" (c04). His first job had been at a Denny's in Portland, at
-   15 (c05). **PLANT for the ending:** the plan was a chip for 3D graphics on personal computers.
-2. **The company.** Incorporated in California in April 1993 (c01); Malachowsky and Priem came from Sun Microsystems; Huang
-   has been President and CEO since the start (c02).
-3. **What they had.** 4,303,000 Series A shares at 50 cents (c06, c07): about $2.15 million before costs, our sum (c08).
-   Sequoia Capital and Sutter Hill Ventures each came to hold more than 5% (c09).
-4. **The first chip.** NV1, May 1995: a multimedia chip aimed mainly at game consoles (c11). Sales in 1995: $1.2 million
-   (c15); loss: $6.4 million (c14).
-5. **Setback: the wrong standard.** NV1 was built to make NVIDIA's own technology the standard; the PC industry adopted
-   Microsoft's Direct3D and SGI's OpenGL instead; NV1 sales fell, NVIDIA stopped selling it, dropped NV2 (a console chip) and
-   started the RIVA 128 (c12; quote the prospectus as written, do not reorder its dates). Huang's own account (2023): the
-   company gave up a Sega console contract in what NVIDIA's blog calls a near-death brush with bankruptcy, and in his words
-   "Confronting our mistake and, with humility, asking for help saved NVIDIA" (c19; only the words in quotation marks are
-   his). Optional: "At NVIDIA, I experienced failures - great big ones" (c20).
-6. **The turn.** August 1997: the RIVA 128 ships, built for Microsoft's standard (c21). 1997 sales: $29.1 million (c16).
-   NVIDIA had lost money every year from 1993 through the first three quarters of 1997 (c13).
-   **PLANT for chapter 6:** in 1997 two board makers, STB and Diamond, bought 63% and 31% of everything NVIDIA sold (c18).
-7. **The bill for bet one.** By 25 Oct 1998 its accumulated losses were about $17.1 million (c17).
-8. **Going public.** Its shares began trading on Nasdaq as NVDA on 22 Jan 1999 (c22), at $12 (c23); the offering raised
-   $48.3 million, $43.3 million after costs (c24).
-9. **The first GPU, in NVIDIA's words.** August 1999: GeForce 256, which NVIDIA's 10-K calls "the world's first GPU" (c25;
-   say "NVIDIA called it"). **Mechanism, step 1:** the same sentence says it drew four pixels in each tick of its clock
-   ("four-pixel per clock rendering pipelines", c25): a chip that does several small pieces of drawing at the same time
-   (say no more than "four at a time" until ask-list item 1 has its row).
-10. **Bet one pays.** Fiscal-year sales: $158.2 million (1999, c26), $374.5 million (2000, c27), $735.3 million (2001, c85),
-    $1.37 billion (2002, the first year above $1 billion, c86), $1.91 billion (2003, c28): about 12 times in four years (c29).
-11. **Optional setback, cut first if long (10-15 s):** in 2002 NVIDIA restated fiscal 2000, 2001 and three quarters of
-    fiscal 2002 after an Audit Committee review, and in April 2003 reached an agreement in principle with SEC staff without
-    admitting or denying wrongdoing (c87). Only the filing's status words.
-Re-hooks: after 4 (the first chip), after 6 (losing money for four years), after 9 ("the world's first GPU").
+**Our own sums:**
+- Chapter 2: c54 + c55 -> c56.
+- Chapter 3: **c247 (93%)**, c248 (59% of a year's sales; screen only), c245 (the Arm write-off was about a fifth of the
+  operating-income fall; screen only).
+- Chapter 4: c214, c218, c224 (screen only).
+- Chapter 5: **c126 (31.25x)**, c127 (about 47% a year; screen), c129 and c130, **c138-c140 (buybacks against research)**.
+- Chapter 6: c149.
 
-### Chapter 2. Bet two: a chip anyone could program (CUDA, 2006-2012) · 3:45-6:45 (about 3:00)
-Story moment: the shareholders who preferred profit, and the Toronto lab.
-1. **The bet.** November 2006: NVIDIA began seeding the GeForce 8 with CUDA, which for the first time let programmers write C
-   programs for GPUs (c30; the 10-K date, not the blog's "2007"). The first public CUDA developer kit came in fiscal 2008
-   (c31). **Mechanism, step 2:** the chip that drew several dots at once could now run other programs written for it (c25,
-   c30; the general "many calculations at once" claim needs a row: ask list, item 1).
-2. **What it cost.** Research was 18% of sales in fiscal 2007 (c51) and 27% in fiscal 2010 (c52). Fiscal 2009: a net loss
-   of $30.0 million (c40); fiscal 2010: a net loss of $68.0 million (c43); sales fell 19% from fiscal 2008 to 2010 (c53).
-   **Caution:** no row says CUDA caused these losses (these were also the years of the 2008-09 downturn, for which we have
-   no row either): say what the filings show in "the CUDA years", never that CUDA caused them.
-3. **Our sum, step by step:** research over fiscal 2007-2012, about $4.86 billion (c54); profit over the same six years,
-   about $1.98 billion, two loss years included (c55); so about $2.50 of research for every $1 of profit (c56).
-4. **Huang's own words (2023):** "We suffered many years of poor performance. Our shareholders were skeptical of CUDA and
-   preferred we improve profitability." (c32)
-5. **The midpoint flip.** 2012: Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton at the University of Toronto trained an
-   image-recognition network on two NVIDIA GTX 580 game cards in five to six days (c57); their code was published as
-   "cuda-convnet" (c57 note). It won the 2012 ImageNet contest with a 15.3% top-5 error rate; the next best had 26.2% (c58).
-   **Mechanism, step 3 (why that suited AI):** needs a row from the saved paper (ask list, item 2); without it, say only what
-   c57 says (two game cards, five to six days).
-Re-hooks: after 2 (two loss years), after 4 (shareholders skeptical), the contest result.
+**Midpoint flip (about 39%):** the 2012 winner was trained on two NVIDIA game cards (c57).
+**Climax:** chapter 4 (the forecast beaten), answered in numbers in chapter 5 (31 times).
 
-### Chapter 3. Bet three: the data centre (fiscal 2014-2023) · 6:45-9:00 (about 2:15)
-Story moment: the new business took over in the year profit fell 55%. Setbacks: fiscal 2020 and fiscal 2023.
-1. **Small at first.** Data-centre sales: $199 million in the year to January 2014 (c60); $830 million in fiscal 2017 (c61),
-   12% of $6.91 billion of sales (c83, c88; **the start of the 31 times**, said again in chapter 4); $1.93 billion in fiscal
-   2018 (c62); $2.93 billion in fiscal 2019 (c63), when total sales passed $10 billion for the first time: $11.72 billion
-   (c90).
-2. **The connections too.** 10 Mar 2019: NVIDIA agreed to buy Mellanox, the Israeli networking-chip maker, for $125 a share in
-   cash (c73); completed 27 Apr 2020 for $7.13 billion in all (c74). (What a data centre buys from NVIDIA besides chips: ask
-   list, item 4.)
-3. **Setback one.** Fiscal 2020: sales fell 7%, from $11.7 billion to $10.9 billion (c90, c91, c131); data-centre sales
-   barely moved, $2.98 billion (c64).
-4. **Climbing.** Fiscal 2021: sales $16.7 billion (c92), data centres $6.70 billion (c65). Fiscal 2022: sales $26.9 billion
-   (c93), and gaming, $12.46 billion (c71), still sold more than data centres, $10.61 billion (c66).
-5. **Setback two, and the crossing.** Fiscal 2023: sales flat, up 0.2% to $26.97 billion (c94, c132); profit down 55% to
-   $4.37 billion (c99, c100, c133); operating income down 58% (c102, c103, c134). In that same year data centres, $15.0
-   billion (c67), passed gaming, $9.07 billion (c72).
-Re-hooks: after 2 (a $7.13 billion purchase), at 3 (the line goes down), at 5 (the crossing in the worst year).
+## Chapter detail (**bold** = spoken figure; any other number is screen only)
 
-### Chapter 4. Thirty-one times: follow the money (fiscal 2017-2026, and the quarter to 25 Oct 2026) · 9:00-11:15 (about 2:15)
-**This is where the money-in / money-out picture now sits (the planned change).** Our exhibit and our sums carry it.
-1. **The climb.** Fiscal 2024: $60.9 billion (c95); fiscal 2025: $130.5 billion, the first year above $100 billion (c96);
-   fiscal 2026: $215.9 billion (c97).
-2. **Money in: who pays and for what.** Data centres were $193.7 billion of fiscal 2026 sales (c70): about 90%, against 12%
-   in fiscal 2017 (c82, c83), shown as our year-by-year share line. NVIDIA says more than 7.5 million developers use CUDA and
-   its other tools (c59): bet two is still the reason bet three's buyers can use the chips (say this as our reading, or as
-   NVIDIA's claim; no row says it is why they buy). **Who the buyers are, and what a data-centre order contains:** ask list,
-   items 3 and 4. Until those rows exist, say only "data centres" and "direct customers" (c84), never name a buyer.
-3. **Our sum, step by step: the 31 times.** $215.938 billion / $6.910 billion = 31.25 (c97, c88, c126); that is about 47% a
-   year, every year, for nine years (c127). On our own ten-year chart, with research as a third line.
-4. **Profit grew faster than sales.** Profit $1.666 billion (fiscal 2017, c98) to $120.067 billion (fiscal 2026, c101): 72
-   times (c128). Of each sales dollar, 24 cents was profit in fiscal 2017 (c129) and 56 cents in fiscal 2026 (c130).
-   **One reason the filings show:** research was 21% of sales in fiscal 2017 (c135) and 8.6% in fiscal 2026 (c136); it grew
-   12.6 times (c137) while sales grew 31 times (c126). Say "one reason", not "the reason" (gross margin: ask list, item 9).
-5. **Money out.** Over fiscal 2017-2026, research came to about $65.1 billion (c138) and buybacks to about $96.6 billion
-   (c139), about 1.5 times research (c140); none in fiscal 2020-2022 (c117, c118, c119); $83.3 billion in fiscal 2024-2026
-   alone (c141). The echo of chapter 2 (said as a picture, not a verdict): then $2.50 of research for each $1 of profit (c56);
-   now more on buybacks than on research.
-6. **Optional, if time:** the value of the shares held by the public, as each 10-K cover states it: $1.1 trillion on 28 Jul
-   2023 (c124) and $4.0 trillion on 25 Jul 2025 (c125); say what it is (shares held by non-affiliates, valued on that one day).
-7. **The dated "now" bar (stale 15 Feb 2027).** Quarter to 25 Oct 2026: sales $115.8 billion against $57.0 billion a year
-   earlier (c75); data centres $107.6 billion, 93% (c80, c81). Nine months: $293.7 billion (c76), up 99% on $147.8 billion
-   (c77, c78); profit $183.3 billion (c79). Do not join c80/c81 to the older gaming series (the 10-Q regrouped its markets).
-Re-hooks: the 31 times on screen; "56 cents of every dollar"; the buyback stack outgrowing the research stack.
+### Chapter 1. Bet one: a chip for games (1993-2003) · about 2:35
+Seven beats.
+1. **The table.** In 1993, at a Denny's, Jensen Huang, Chris Malachowsky and Curtis Priem met to plan a chip for realistic 3D
+   graphics on personal computers (c03). Huang: "It had all the coffee you could drink and no one could chase you out" (c04).
+   **PLANT:** the plan was a chip for games on personal computers.
+2. **Who they were, in one line each:**
+   - Huang had designed microprocessors at AMD (c203).
+   - Malachowsky and Priem had built the graphics inside Sun Microsystems' workstations (c205, c206).
+   Huang was CEO from the first day (c02).
+3. **The first chip and the wrong standard.** The NV1 came out in May 1995 (c11). It was built to make NVIDIA's own way of
+   drawing 3D the standard. **"Standard", in plain words:** the common set of instructions that games use to talk to any
+   graphics chip. The PC industry chose Microsoft's (Direct3D) instead, and NV1 sales fell away (c12; the plain-words gloss of
+   "3D APIs" needs a row, see the ask list).
+4. **Near the end, and who helped.** NVIDIA had to give up a Sega console contract. NVIDIA's own blog says that left it in a
+   near-death brush with bankruptcy, and that Sega's leadership helped it avoid one. Huang: "Confronting our mistake and, with
+   humility, asking for help saved NVIDIA" (c19; only the quoted words are his). It lost money every year until late 1997
+   (c13).
+5. **Following the standard.** In August 1997 NVIDIA began shipping the RIVA 128, built for Microsoft's standard (c21).
+   **PLANT for chapter 7:** two board makers bought **63% and 31%** of all it sold that year (c18; the names STB and Diamond
+   are screen only).
+6. **Public, and the GPU.** Its shares began trading on 22 Jan 1999 (c22). That August came the GeForce 256, which NVIDIA called
+   "the world's first GPU" (c25).
+7. **The company whose standard won becomes its customer.** On 5 Mar 2000 Microsoft agreed to pay NVIDIA **$200 million** in
+   advance against chips for a product it was developing (c209); by fiscal 2003 that product was named, the Xbox (c210). The
+   link back to beat 3 is our framing. Sales grew about **12 times** in the four years after the IPO (c29; bars c26, c27,
+   c85, c86, c28 screen only).
 
-### Chapter 5. November 2026: what the filings say, and what they don't · 11:15-12:45 (about 1:30)
-**A self-contained block.** Built only from the rows marked `sensitive: true` (c142-c148, c150-c163) plus our sum c149
-(asked to be marked sensitive: ask list, item 7). Nothing in any other chapter depends on it; the cold open does not mention
-it; chapter 6 has a second bridge line for when it is cut. If the facts move before upload (`stale_after` 2026-12-28), this
-chapter alone is re-read and re-recorded. No private-life detail, no allegation said as fact, no judgement of any person, no
-adjective about Huang. Words: "investigating" (c157), "filed" and "alleges" (c159), a subpoena is not a charge (c158), "lack
-of candor" only as "the board said" (c143, c151).
-1. **Decided, in date order, both dates where the documents differ:**
-   - 8 Nov 2026: the board began an independent investigation of Huang's relationship with a former executive of Megaspeed,
-     and whether it broke US law or NVIDIA's policies (c142; the filing's words, nothing added).
-   - Accepted 11 Nov (the 10-Q) and announced 12 Nov (the press release): Huang's resignation as President, CEO and director;
-     the board cited, in its words, his "lack of candor" about those relationships (c143, c144). Colette Kress, the finance
-     chief, became interim CEO; Harvey C. Jones became the board's first-ever chair (c145).
-   - 17 Nov: a new standing board committee for national security, export control compliance and global trade risk (c146;
-     use the 10-Q's name).
-   - Reinstated 22 Nov (the 10-Q) and announced 23 Nov (the press release), by a unanimous vote; the board said it was
-     satisfied about his candor and his ability to lead (c147, c148). Eleven days out (c149, our sum). The chair: "The Board
-     believes Jensen is the right person to lead NVIDIA ..." (c150). The board said the earlier lack of candor did not extend
-     to any other part of his work as CEO, and it reports assurances from senior White House staff through its lawyers
-     (c151; the board's report of what it was told, not a finding). Huang: "I take this responsibility with the greatest
-     humility and renewed commitment." (c152)
-   - 3 Dec: Huang testified at a public hearing of the Senate Banking Committee (c160). (10 Dec House testimony: "was due
-     to", or leave out; c161.)
-   - 4 Dec a late-filing notice, 9 Dec the 10-Q signed (c163): NVIDIA reported material weaknesses in its internal controls,
-     the first about "tone at the top" (c154), and said its earlier conclusion that controls worked at 25 Jan 2026 should no
-     longer be relied upon (c155). **But** NVIDIA says the weaknesses caused no misstatement of its past figures (c156): the
-     ten years in our chart stand as filed.
-2. **Still open:** the board's investigation "will proceed to conclusion" and is "ongoing" (c153); government bodies, among
-   them the SEC and the Justice and Commerce Departments, are "investigating" (c157); a grand jury subpoena for information on
-   Megaspeed was served in December 2025, and a subpoena is not a charge (c158); shareholder lawsuits were filed in November
-   and December 2026: allegations, not findings (c159). NVIDIA's own risk words: the resignation and reinstatement "have
-   highlighted these risks" of depending on its executives (c162).
-3. **Two things to watch (after-watching line 3):** the conclusion of the board's investigation (no filing gives a date:
-   say so, c153) and the fiscal 2027 annual report (no filing date announced; the year-end date is ask list, item 8).
+**Cut since revision 2:** Series A and investors (c06-c09), the Denny's job (c05), degrees and LSI (c204, c203 note), IBM
+(c206 note), NV1's sales and loss (c14, c15), the deficit and the IPO money (c17, c23, c24), staff (c207), SGI.
 
-### Chapter 6. The other side, in NVIDIA's own risk words · 12:45-14:15 (about 1:30)
-Rule R5: a fair hearing, from the filings, no verdict. Rows here are not sensitive and do not depend on chapter 5.
-1. **The echo (the planted payoff; where it lands hardest).** Fiscal 2026: one direct customer bought 22% of everything
-   NVIDIA sold, another 14% (c84). 1997: STB 63%, Diamond 31% (c18). The filing does not name the two customers; nor do we,
-   and we never say they are the cloud companies in item 2.
-2. **Buyers who build their own.** NVIDIA's 10-K lists the in-house chip teams of large cloud companies (Alibaba, Alphabet,
-   Amazon, Baidu, Huawei, Microsoft) among its competitors (c167), and warns its position will be harmed "if customers
-   develop their own internal solution" (c168).
-3. **Governments.** Export rules have been "shifting and expanding" for three years and limit whom it can serve outside the
-   US (c164); NVIDIA says it cannot make a competitive data-centre product for China that both governments approve (c165);
-   new US rules on remote access to advanced chips took effect on 19 Nov 2026 (c166).
-4. **Optional:** NVIDIA has committed $390 billion to suppliers (c169), used here only if the risk row arrives (ask list,
-   item 10); otherwise it stays out, or sits in chapter 4 as a plain fact.
-5. **The strongest case each way, one sentence each:** for: three bets that each paid, sales up 99% in nine months (c78),
-   7.5 million developers on its tools (c59); against: a few buyers, buyers building their own chips, and rules set by
-   governments (c84, c167, c164). No "should", no forecast.
+### Chapter 2. Bet two: a chip anyone could program (2006-2012) · about 2:45
+1. **Mechanism, step 1:** a game picture is a great many dots, and a graphics chip works out many small sums at the same time
+   rather than one after another. NVIDIA calls this parallel processing, and today's chips do it on tens of thousands of cores
+   (c170). Any everyday analogy must be a `kind: example` row, and not Crayon's.
+2. **Mechanism, step 2 (the bet):** in November 2006 NVIDIA began shipping the GeForce 8 with CUDA, which for the first time let
+   programmers write ordinary C programs for its GPUs (c30). In NVIDIA's later words it "opened" that parallel power to other
+   heavy work (c173, attributed).
+3. **What the company paid, said as what it is.** Across the whole company, in the six fiscal years from 2007 to 2012, NVIDIA
+   spent **about $2.50 on research for every $1 of profit** (c56; steps c54 and c55 on screen). That is all of its research,
+   not CUDA alone, in years that included two losses (c40, c43, screen only). No row says CUDA caused those losses: never
+   imply it.
+4. **Huang (2023):** "We suffered many years of poor performance. Our shareholders were skeptical of CUDA and preferred we
+   improve profitability." (c32)
+5. **The flip (2012).** Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton at the University of Toronto trained an
+   image-recognition network on **two NVIDIA game cards** (c57). **Mechanism, step 3, from their paper:**
+   - they wrote their own GPU code for every step of training (c175);
+   - the network was too big for one card, so they split it across two (c176);
+   - results could improve "simply by waiting for faster GPUs" (c177).
+   It won the ImageNet contest with **15.3% errors against 26.2%** (c58). Screen only: NVIDIA's own name for it, the "Big
+   Bang" moment of AI (c174).
 
-### Ending: the answer, and the table in 1993 · 14:15-15:00 (about 0:45, then the end card 15-20 s)
-- **Answer out loud:** the three bets were one kind of chip offered to three buyers: gamers (RIVA 128, 1997, c21), programmers
-  (CUDA, 2006, c30), data centres ($199 million in fiscal 2014, c60). Each was paid for first: losses every year to late 1997
-  and a $17.1 million deficit (c13, c17); about $2.50 of research for each $1 of profit, with two loss years (c56, c40, c43);
-  two years that went nowhere (c131, c133). Then 31 times in nine years, about 47% a year (c126, c127).
-- **The callback (planted in chapter 1, step 1):** the plan at the Denny's table was a chip for 3D graphics on personal
-  computers (c03); in fiscal 2026, nine of every ten sales dollars came from data centres (c82). Picture: the drawn 1993
-  table, its napkin sketch of a chip, beside the fiscal 2026 bar.
-- **What comes next (non-sensitive, so it stands if chapter 5 is cut):** the fiscal 2027 annual report will put a full year
-  beside the nine months already filed ($293.7 billion, c76; stale 15 Feb 2027).
-- One comment question (no advice), e.g. which of the three bets looked riskiest when it was made. Then "Educational only.
-  Not investment advice." End card 15-20 s naming a video that exists (the Buffett pilot).
-- No recap list, no moral, no "the future looks bright", nothing said to the viewer about their money.
+### Chapter 3. Bet three: Huang buys his way into the data centre (fiscal 2014-2023) · about 2:15
+The decision under pressure, then the year it looked wrong, and why.
+1. **Small, and a first machine.** Data centres were about 5% of sales in fiscal 2014 (c189; spoken in the bridge). On 5 Apr
+   2016 Huang launched the DGX-1, a whole machine for deep learning, which NVIDIA called the world's first (c231). His words:
+   "Artificial intelligence is the most far-reaching technological advancement in our lifetime." (c232)
+2. **The decision under pressure (11 Mar 2019).** NVIDIA agreed to buy Mellanox, a maker of networking chips that link computers
+   in a data centre, for about $6.9 billion (c233). That was **93% of all the cash and securities NVIDIA held** (c247; $7.42
+   billion, c246, screen) and 59% of its whole sales the year before (c248, screen). It was agreed in the fiscal year its sales
+   fell 7% (c131, screen). Huang's reason: AI and data science were "fueling skyrocketing demand on the world's datacenters"
+   (c234). Screen only: completed on 27 Apr 2020 for $7.13 billion (c74). Keep the three Mellanox figures apart.
+3. **The year it looked wrong (fiscal 2023).** Sales stood still (c132, screen) and profit fell **55%** (c133). Why, from the
+   10-K:
+   - NVIDIA's even bigger plan to buy Arm was called off over regulatory challenges, and it wrote off the **$1.35 billion** it
+     had prepaid (c240); our sum: about a fifth of the fall in operating income (c245, screen);
+   - gaming sales fell 27% as its partners were left with too much stock (c241, screen);
+   - it set aside $2.17 billion for excess stock (c242, screen), and gross margin fell from 64.9% to 56.9% (c244, screen).
+4. **The crossing.** In that same year data centres passed gaming (c67, c72). This is the last line and picture.
 
-## Different from the closest rival and from the pilot (R9; read for difference, never copied)
-- Crayon Capital's ELI5 (notes `research/notes/rival-crayon-capital-nvidia-eli5_0000-0600.md`) opens on the dishwasher story
-  and the boyhood; we open on the filed figure, give no childhood (no rows) and keep Huang's Denny's job to one line (c05).
-  Its unsourced figures are not ours and may not be said: "$500 million" lost or spent on CUDA, Sega's "$5 million", "one
-  month of payroll", "1 million units in four months", "$20 million every hour", the "1992" Denny's date (NVIDIA's own blog
-  says 1993, c03). Do not reuse its analogies ("one very smart employee" against "10,000 interns", "cheap supercomputer"),
-  its chapter titles, or its Sega-trip scene.
-- Gaps we fix (R4): (1) the cost of each bet from the filings (c13, c17, c56, c131, c133), where Crayon gives unsourced
-  figures; (2) numbers to the quarter to 25 Oct 2026 (c75-c81); (3) the money mechanism, who pays and where it goes (ch. 4);
-  (4) a calm reading of the November filings (ch. 5); (5) a fair other side (ch. 6). Only (1) and (3)-(5) are checked
-  against Crayon's first ten minutes; do not say "most videos" about the others.
-- Not the pilot's storyline or frame: no "how X turned Y into $Z", no single hidden engine; ours is one chip, three buyers,
-  each bet paid for first.
+### Chapter 4. The quarter it paid (Feb-Nov 2023) · about 1:30
+The cause first, in Huang's dated words. Then the forecast, then the result.
+1. **22 Feb 2023, the cause, named.** Reporting the flat year, with the last quarter's sales down 21% (c238, screen), Huang
+   said: "AI is at an inflection point" and "From startups to major enterprises, we are seeing accelerated interest in the
+   versatility and capabilities of generative AI" (c236). He also said customers were taking up "breakthroughs in generative AI
+   and large language models", and that its H100 AI supercomputer was "in full production" (c237). Name no outside product or
+   company as the trigger: NVIDIA's documents name none.
+2. **24 May 2023, the forecast.** Huang: "A trillion dollars of installed global data center infrastructure will transition from
+   general purpose to accelerated computing" (c239; his forecast, said as his). NVIDIA forecast **$11.00 billion** for the next
+   quarter (c213), against $7.19 billion just reported (c211; +53%, c214, both screen).
+3. **23 Aug 2023, the result:** **$13.51 billion** (c217), about 23% above NVIDIA's own forecast (c218, screen). Huang: "A new
+   computing era has begun." (c220)
+4. **Who was buying, and what.** By the last quarter of fiscal 2024, large cloud providers were **more than half** of
+   data-centre sales (c226). What they buy is whole racks of NVIDIA computing and networking, with the software (c180, c181).
+   That networking is where Mellanox sits, which is our reading of c180 and c234. Mechanism closed: its GPUs "excel at
+   parallel workloads" such as training neural networks (c171).
+5. **The correction**, said in passing: it looked overnight ($7.19 billion to $18.12 billion in two quarters, c224, screen),
+   but it rested on 2006, 2016 and 2019 (c30, c231, c233).
+
+### Chapter 5. Where the money goes (fiscal 2017-2026) · about 1:30
+**This answers part one of the last third's question. The money-in / money-out picture (the planned change) sits here.**
+1. **Money in.** "Direct customers" buy from NVIDIA itself: board makers, distributors, contract manufacturers, computer makers,
+   cloud providers, AI model makers (c178). Behind them sit cloud providers, AI model makers, enterprises and public bodies
+   (c179).
+2. **Our sum:** $215.938 billion / $6.910 billion = **31.25 times** in nine years (c97, c88, c126), shown on our ten-year
+   chart. About 47% a year is screen only (c127).
+3. **Kept as profit:** **56 cents of every sales dollar** in fiscal 2026, against 24 cents in fiscal 2017 (c130; c129 screen).
+   Why profit grew faster than sales, in words, with the figures on screen:
+   - it keeps more of each sale after the cost of making the chips (58.8% to 71.1%, c199, c200);
+   - research grew more slowly than sales (21% to 8.6% of sales, c135, c136).
+4. **Money out, the test of the spine (a picture, not a verdict):** over ten years **$96.6 billion** went to buying back its own
+   shares and **$65.1 billion** to research (c139, c138; 1.5 times, c140, screen). Research itself still grew 12.6 times
+   (c137, screen), so say both.
+
+### Chapter 6. November 2026: the man who made the bets · about 1:00. A SELF-CONTAINED BLOCK
+**This answers part two of the last third's question.** Decided by the showrunner under channel/POLICY.md third read D (the
+owner may change it). Rows: c142 (stated without naming the customer or any person other than Huang), c143, c144, c145, c147,
+c148, c149, c153, c156, c157, c159, c163; c235 only for "the man who made them". Nothing else in the video depends on this
+block. When the facts move (`stale_after` 2026-12-28), only it is re-read and re-recorded.
+1. **What the investigation is about, said once and neutrally, as NVIDIA's 10-Q states it:** his relationship with a former
+   executive of a customer, and whether any law or company policy was broken (c142). Name no customer and no other person.
+2. **Three dates.** The second date of each pair goes on screen only.
+   - 11 November: the board accepted his resignation; the release is dated 12 November (c143, c144). The finance chief, Colette
+     Kress, became interim CEO (c145).
+   - 22 November: the board voted unanimously to reinstate him, saying it was satisfied about his ability to lead; the release
+     is dated 23 November (c147, c148).
+   - 9 December: the quarterly report was signed (c163).
+3. **Still open:** the board's investigation is not finished, government bodies are investigating, and the lawsuits filed are
+   claims, not findings (c153, c157, c159).
+4. **The figures stand:** NVIDIA says the control weaknesses it reported did not change any of its past figures (c156).
+
+**Not quoted or said:** "lack of candor", "tone at the top", the customer's name, any other person's name or detail, the
+hearings, the subpoena, the White House assurances, and the chair's and Huang's quotes. There is no adjective of ours and no
+inference.
+
+### Chapter 7. The buyers · about 1:10
+**This answers part three of the last third's question.** It keeps the 1997 echo and two other risks only.
+1. **The echo, framed honestly.** In 1997 two buyers took nearly everything (63% and 31%, c18, recalled). Fiscal 2026 is not
+   that extreme, but two direct customers still bought **22% and 14%** of all sales (c84). The filing names neither, and a
+   "direct customer" can be a manufacturer building for others (c178): never call them cloud companies.
+2. **Risk one: buyers building their own.** NVIDIA lists the in-house chip teams of Alphabet, Amazon, Microsoft and others
+   among its competitors (c167), and warns its position suffers "if customers develop their own internal solution" (c168).
+3. **Risk two: governments.** NVIDIA says export rules have been shifting and expanding for **three years** (c164); new US rules
+   took effect on 19 Nov 2026 (c166).
+**Cut:** the $390 billion of supplier commitments (c169, c201), China (c165), and the "long-term trajectory" caution (c227).
+
+### Ending · about 0:30, then the end card 15-20 s
+1. **One sentence of answer** (the scriptwriter words it): NVIDIA grew 31 times because, three times, it paid first for a buyer
+   who had not arrived yet, and the third, the data centre, arrived bigger than NVIDIA's own forecast (c126, c218).
+2. **Huang and the 1993 table, with the irony said once:** the chip Jensen Huang and two friends planned at a Denny's in 1993 was
+   for games on personal computers (c03). In fiscal 2026, **90%** of NVIDIA's sales came from data centres (c82). Picture: the
+   drawn table beside the fiscal 2026 bar.
+3. **The last fact (the punch):** in just nine months of fiscal 2027 it has already sold **$293.7 billion** (c76), more than in
+   the whole of its record year, $215.9 billion (c97). Stale on 15 Feb 2027.
+4. Then "Educational only. Not investment advice." and the end card. There is no recap, no moral, and no date trailing after
+   the punch.
+
+## Different from the closest rival and from the pilot (R9)
+- **Crayon opens differently:** its open is "dishwasher boy" and his boyhood; ours is the filed figure.
+- **Crayon's figures we must never say:** "$500 million", Sega's "$5 million", "one month of payroll", "1 million units", "$20
+  million every hour", "1992".
+- **Crayon's devices we must never reuse:** the interns analogy, "cheap supercomputer", the Sega trip scene, its chapter titles.
+- **Gaps we fix (R4)**, checked against Crayon's first ten minutes only (never say "most videos"):
+  - what each bet cost, from the filings;
+  - the Mellanox size;
+  - the 2023 forecast and its cause;
+  - the money picture;
+  - a calm November chapter;
+  - a fair other side.
+- Not the pilot's storyline.
 
 ## Checks before writing
-- [x] Every chapter turns; nothing new for 20+ seconds is planned (each chapter's beats above carry a new fact or picture)
-- [x] Every chapter has a bridge line in and a last line that can carry a new picture (table above; two bridges into ch. 6)
-- [x] Each fact has a primary source and date (its row in claims.yaml; 140 of 169 primary, the rest our own sums on them)
-- [x] The three "after watching" lines, our own data and our own sum each have their place (channel/VALUE.md; listed above)
-- [x] Structure choices filled in above and copied to metadata.json
-- [x] Word budget: 15 min x 150-170 words = 2,250-2,550; draft about 2,700 and cut restatements first. Rough split: cold open
-      75, ch. 1 500, ch. 2 460, ch. 3 340, ch. 4 340, ch. 5 230, ch. 6 230, ending 110
-- [ ] A fresh agent read this outline and could say the main question, the turn of each chapter and the ending
+- [x] Every chapter turns and names at most three spoken figures.
+- [x] Every bridge is a "but" or a "therefore". Chapter 7 has a second bridge for when chapter 6 is cut.
+- [x] Every fact has a primary row; our sums rest on them.
+- [x] The three "after watching" lines, our data and our sums each have their place.
+- [x] The structure choices are copied to metadata.json.
+- [x] Word budget: about 13.5 spoken minutes x 155 = about 2,100 words. Draft about 2,500, then cut.
 
-## Rows to ask the source-researcher for (the outline stands without each; nothing here may be said until its row exists)
-1. **What a GPU does that a normal processor does not** (many calculations at once), from NVIDIA's own 10-K or another primary
-   source. Without it: only c25's "four-pixel per clock" (1999) and c30. An analogy may be added only as `kind: example`.
-2. **Why GPUs suited the 2012 network:** a row quoting the saved paper (`research/sources/neurips-2012-...txt`) on its GPU
-   implementation / training on GPUs. Without it: only c57.
-3. **Who NVIDIA's customers are** (kinds of buyer, and what "direct customer" means: system makers and distributors as well as
-   cloud companies), from the fiscal 2026 10-K. Needed so chapter 4 can say who pays without naming or mislabelling c84's two
-   customers.
-4. **What a data-centre buyer pays for** (the Data Center platform: GPUs, networking, systems, software), fiscal 2026 10-K.
-   Without it: c70, c73, c74, c59 only.
-5. **Profit for fiscal 2018, 2019, 2020, 2021, 2024 and 2025** from `research/data/edgar_NVDA.csv`, so the ten-year chart can
-   draw profit every year (every number drawn must be in the ledger).
-6. **The data-centre share of sales for fiscal 2018-2025** as `kind: own` rows (c62/c89 ... c69/c96), so the share line can be
-   drawn; optionally fiscal 2014's share (needs fiscal 2014 total sales).
-7. **Mark c149 (11 days) `sensitive: true` with `stale_after: 2026-12-28`**, so it moves with the November block.
-8. **The fiscal 2027 year-end date** (from the 10-Q), and any announced date for the fiscal 2027 results or 10-K (none known),
-   for the "two things to watch".
-9. Optional: **gross margin, fiscal 2017 and fiscal 2026**, to explain more fully why profit grew faster than sales.
-10. Optional: **the 10-Q's own risk words on its supply commitments** (c169), if the $390 billion is to sit in chapter 6.
+  | Part | Words |
+  |---|---|
+  | Cold open | 65 |
+  | Ch. 1 | 400 |
+  | Ch. 2 | 430 |
+  | Ch. 3 | 350 |
+  | Ch. 4 | 240 |
+  | Ch. 5 | 230 |
+  | Ch. 6 | 150 |
+  | Ch. 7 | 170 |
+  | Ending | 80 |
+- [ ] A fresh agent read this outline (round 1: 66; round 2: 73; round 3 not yet run).
+
+## Rows to ask the source-researcher for
+1. **A plain definition of a graphics "standard" (a 3D API)**, the common instructions games use to talk to a graphics chip,
+   from the prospectus or another primary source (chapter 1, beat 3). Without it, the script says only what c12 says (the
+   industry "adopted Microsoft's Direct3D") and adds no gloss.
+2. Optional: a `kind: example` row for any everyday analogy of parallel work (chapter 2, step 1).

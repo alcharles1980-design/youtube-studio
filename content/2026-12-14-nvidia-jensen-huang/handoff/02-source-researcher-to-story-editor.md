@@ -91,3 +91,22 @@ New kept sources:
 - The DGX-1's price (not in the release).
 - Whether the deep-learning mention in the fiscal 2015 10-K is the very first (three earlier 10-Ks were not searched).
 - No filing says which customers drove the 2023 jump by name, and none may be named.
+
+### Third ask list (items 17-19), 14 Dec: c236-c248
+Added 13 rows. The ledger now has **248 rows: 204 primary (82%), 44 our own**. That took 4 more SEC requests (about 45 in all). All quotes match their kept copies. `contract_check --stage script`: 0 FAIL, 2 WARN (unchanged). New kept sources: the fiscal 2023 fourth-quarter release (8-K, 22 Feb 2023) and a fiscal 2023 10-K extract; the fiscal 2019 extract gained the cash row.
+- **17. Why buyers arrived (NVIDIA's and Huang's own words, dated):**
+  - 22 Feb 2023: "AI is at an inflection point" and "accelerated interest in ... generative AI" (c236). "breakthroughs in generative AI and large language models", with the H100 system "in full production" (c237). In the same release the quarter's sales were still down 21% (c238).
+  - 24 May 2023: companies "race to apply generative AI into every product" (c239, with c215-c216).
+  - Fiscal 2024 10-K: c225-c227.
+  - The documents name generative AI, large language models and their own H100. They name no outside product or company as the trigger, so none may be added.
+- **18. Why profit fell 55% in fiscal 2023:**
+  - The Arm purchase was called off in Feb 2022 over regulatory challenges, and the $1.35bn prepayment was written off in fiscal 2023 (c240).
+  - Gaming sales fell 27% to $9.07bn: partners held too much stock, so NVIDIA cut prices and shipped less (c241).
+  - $2.17bn of inventory charges (c242) took 7.5 points off gross margin (c243).
+  - Gross margin went from 64.9% to 56.9% (c244).
+  - Our sum: the Arm write-off was 23% of the fall in operating income (c245).
+- **19. How big Mellanox was:**
+  - Cash and securities were $7.42bn on 27 Jan 2019 (c246).
+  - Our sums: the $6.9bn price was 93% of that cash (c247) and 59% of fiscal 2019 sales (c248).
+- **Fix made while adding:** a new row briefly reused an internal name and renumbered c72. It was caught by the check and corrected; c01-c235 are unchanged.
+- **Could not source:** any outside product (for example a chatbot) named in NVIDIA's documents as the trigger.

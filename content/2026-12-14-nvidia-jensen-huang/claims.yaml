@@ -3102,3 +3102,172 @@ claims:
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-10k-fy2026-extract.txt
   note: The 1999 prospectus says the same of 1993-1999 (c02); every earnings release above calls him "founder and CEO".
+- id: c236
+  fact: '22 Feb 2023 (the fiscal 2023 results): Huang says AI is "at an inflection point" and he sees accelerated interest in generative AI from startups to major enterprises.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-02-22'
+  source: NVIDIA Corporation, Form 8-K filed 22 Feb 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2023", dated 22 Feb 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000014/q4fy23pr.htm
+  kind: primary
+  quote: '"AI is at an inflection point, setting up for broad adoption reaching into every industry,” said Jensen Huang, founder and CEO of NVIDIA. “From startups to major enterprises, we are seeing accelerated interest in the versatility and capabilities of generative AI.'
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-02-22-q4fy23-results.txt
+  note: The release names generative AI and large language models; it names no outside product or company as the trigger. Do not add one.
+- id: c237
+  fact: 'Same day: Huang names "generative AI and large language models", and NVIDIA''s H100 AI supercomputer "in full production".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-02-22'
+  source: NVIDIA Corporation, Form 8-K filed 22 Feb 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2023", dated 22 Feb 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000014/q4fy23pr.htm
+  kind: primary
+  quote: “We are set to help customers take advantage of breakthroughs in generative AI and large language models. Our new AI supercomputer, with H100 and its Transformer Engine and Quantum-2 networking fabric, is in full production.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-02-22-q4fy23-results.txt
+- id: c238
+  fact: 'The same release: fiscal 2023 sales were flat at 26.97 billion dollars and the last quarter''s sales were down 21%: demand had not yet shown up in sales.'
+  says: []
+  used_in:
+  - outline
+  value: 6050000000
+  unit: USD
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Form 8-K filed 22 Feb 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2023", dated 22 Feb 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000014/q4fy23pr.htm
+  kind: primary
+  quote: today reported revenue for the fourth quarter ended January 29, 2023, of $6.05 billion, down 21% from a year ago and up 2% from the previous quarter.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-02-22-q4fy23-results.txt
+- id: c239
+  fact: '24 May 2023: Huang says companies are racing to put generative AI into every product, moving a trillion dollars of data-centre infrastructure to accelerated computing.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-05-24'
+  source: NVIDIA Corporation, Form 8-K filed 24 May 2023, Exhibit 99.1, press release "NVIDIA Announces Financial Results for First Quarter Fiscal 2024", dated 24 May 2023
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24pr.htm
+  kind: primary
+  quote: “A trillion dollars of installed global data center infrastructure will transition from general purpose to accelerated computing as companies race to apply generative AI into every product, service and business process.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
+  note: 'Huang''s forecast, said as his: not a measured figure.'
+- id: c240
+  fact: 'The ended Arm purchase: in February 2022 NVIDIA and SoftBank called off NVIDIA''s purchase of Arm because of regulatory challenges, and NVIDIA wrote off the 1.35 billion dollar prepayment in fiscal 2023.'
+  says: []
+  used_in:
+  - outline
+  value: 1350000000
+  unit: USD
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017; Item 1, Business ("Termination of the Arm Share Purchase Agreement"); also Item 7
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  kind: primary
+  quote: The parties agreed to terminate because of significant regulatory challenges preventing the completion of the transaction. We recorded an acquisition termination cost of $1.35 billion in fiscal year 2023 reflecting the write-off of the prepayment provided at signing.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2023-extract.txt
+  note: 'Item 7 adds: "Operating expenses, which included a $1.35 billion acquisition termination charge related to the Arm transaction, were up 50% from a year ago."'
+- id: c241
+  fact: 'Gaming sales in fiscal 2023 fell 27% to 9.07 billion dollars: partners were left with too much stock as the economy changed, so NVIDIA cut prices for them and shipped fewer chips.'
+  says: []
+  used_in:
+  - outline
+  value: 27
+  unit: percent
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017; Item 7, MD&A
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  kind: primary
+  quote: Gaming revenue for fiscal year 2023 was $9.07 billion, down 27% from fiscal year 2022. Gaming results were influenced by the rapid change in economic conditions causing excess inventory with our channel partners.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2023-extract.txt
+  note: 'Next sentence: "We introduced pricing programs for our channel partners and started undershipping GPU supply to the partners so that we could lower inventory in the channel." Item 7 summary adds COVID-19 disruptions in China.'
+- id: c242
+  fact: 'Inventory charges: NVIDIA set aside 2.17 billion dollars in fiscal 2023 for excess stock and purchase commitments.'
+  says: []
+  used_in:
+  - outline
+  value: 2170000000
+  unit: USD
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017; Item 1A, Risk Factors
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  kind: primary
+  quote: Inventory provisions for excess inventory and purchase obligations totaled $2.17 billion in fiscal year 2023.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2023-extract.txt
+- id: c243
+  fact: Those inventory charges cut the gross margin by 7.5 points in fiscal 2023 (0.9 points in fiscal 2022).
+  says: []
+  used_in:
+  - outline
+  value: 7.5
+  unit: percentage points
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017; Item 7, Critical Accounting Estimates
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  kind: primary
+  quote: The overall net effect on our gross margin from inventory provisions and sales of items previously written down was an unfavorable impact of 7.5% in fiscal year 2023 and 0.9% in fiscal year 2022.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2023-extract.txt
+- id: c244
+  fact: Gross margin fell from 64.9% in fiscal 2022 to 56.9% in fiscal 2023.
+  says: []
+  used_in:
+  - outline
+  value: 56.9
+  unit: percent
+  as_of: '2023-01-29'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017; Item 7, MD&A summary table
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  kind: primary
+  quote: Gross margin | 56.9 | % | 64.9 | %
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2023-extract.txt
+- id: c245
+  fact: 'Our sum: the Arm write-off alone was about a fifth (23%) of the fall in operating income from fiscal 2022 to fiscal 2023.'
+  says: []
+  used_in:
+  - outline
+  value: 23
+  unit: percent
+  as_of: '2023-01-29'
+  kind: own
+  calc: c240 / (c102 - c103) * 100
+  note: 'Operating income fell from 10.041 to 4.224 billion (c102, c103). The rest: lower gaming sales, inventory charges, and higher costs (Item 7: compensation, data-centre infrastructure, engineering).'
+- id: c246
+  fact: 'NVIDIA''s cash, cash equivalents and marketable securities on 27 Jan 2019, six weeks before the Mellanox deal: 7.42 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 7422000000
+  unit: USD
+  as_of: '2019-01-27'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2019, filed 21 Feb 2019, accession 0001045810-19-000023; Item 6, Selected Financial Data (in millions)
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000023/nvda-2019x10k.htm
+  kind: primary
+  quote: Cash, cash equivalents and marketable securities | $ | 7,422 | $ | 7,108
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2019-extract.txt
+- id: c247
+  fact: 'Our sum: the Mellanox price (about 6.9 billion enterprise value) was 93% of all the cash and securities NVIDIA held when it agreed the deal.'
+  says: []
+  used_in:
+  - outline
+  value: 93
+  unit: percent
+  as_of: '2019-03-11'
+  kind: own
+  calc: c233 / c246 * 100
+- id: c248
+  fact: 'Our sum: the Mellanox price was 59% of NVIDIA''s whole sales in the year before (fiscal 2019, 11.7 billion).'
+  says: []
+  used_in:
+  - outline
+  value: 59
+  unit: percent
+  as_of: '2019-03-11'
+  kind: own
+  calc: c233 / c90 * 100

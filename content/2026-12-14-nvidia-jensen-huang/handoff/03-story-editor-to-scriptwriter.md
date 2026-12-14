@@ -1,23 +1,46 @@
-# Handoff: story-editor to scriptwriter (14 Dec 2026)
+# Handoff: story-editor to scriptwriter (14 Dec 2026, revision 3)
 
-1. **Done:** `outline.md` written for title A ("Jensen Huang's Three Bets: How NVIDIA Grew 31 Times"), angle (a). It has a 30-second cold open, 6 chapters and an ending, about 15 minutes. The spine is "one kind of chip, three buyers (gamers, programmers, data centres), each bet paid for before it paid". It is built only from `claims.yaml`, with a row id beside every number. The `structure` block of `metadata.json` is filled in: A, 1-company-stories.md v1, big_number, now_then_back, 6 chapters, twist 42%, answer_callback, 15 min, one planned change. Two boxes in `status.md` section 2 are ticked. The fresh-agent outline read is still open.
-2. **Checks run:** none by command, because this agent has no shell. By hand: every id cited in outline.md exists in claims.yaml, and its figure matches the row's `fact`. Chapter 5 cites only `sensitive: true` rows plus c149, which is asked to be marked sensitive. The metadata block was checked against `pipeline/research/structure_study.py ours_problems` (type letter, codebook words, blueprint file, integer version and chapters, non-empty change and formula). Run `python3 tests/check_repo.py` and `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang --stage script` before writing.
+1. **Done:** `outline.md` revision 3 is written after fresh reads that scored 66 and then 73. It uses rows up to c248.
+   - **Shape:** cold open, 7 chapters and an ending, about 14 minutes.
+   - **Spine:** three times NVIDIA paid first for a buyer who had not arrived yet, and the third (the data centre) is where the 31 times came from.
+   - **The last third's question**, spoken in the "but" bridge into chapter 5: "Every bet so far was paid for before it paid. Now that the third one has paid, where is the money going, and what could still undo it?" Chapter 5 answers where the money goes, chapter 6 the man, chapter 7 the buyers.
+   - **Chapter 3** is a decision under pressure: Mellanox cost 93% of NVIDIA's cash and securities (c247), agreed in a year sales fell (c131). Then fiscal 2023's 55% profit fall, with its causes (c240-c245).
+   - **Chapter 4** opens on Huang's February 2023 "inflection point" words (c236, c237) before the forecast (c213, c239).
+   - **Chapter 1** is down to seven beats: one line of background per founder, "standard" glossed, Sega's help as c19 says it.
+   - **Chapter 6** is neutral, by the showrunner's POLICY D decision.
+   - **Chapter 7** is the 1997 echo plus two risks.
+   - **The ending** is one answer sentence, then Huang and the 1993 table, then the fiscal 2027 punch (c76 against c97) as the last fact.
+   - Also updated: the `metadata.json` structure block (7 chapters, twist 39%, 14 min) and the two `status.md` boxes. The fresh read stays open.
+2. **Checks run:** none by command; this agent has no shell. By hand:
+   - every cited id exists and matches its `fact`;
+   - chapter 6 uses only the rows the showrunner allowed;
+   - the metadata matches the codebook's allowed values.
+   Run `python3 tests/check_repo.py` and `contract_check.py --stage script`.
 3. **Open doubts:**
-   - The planned change differs from the brief. The brief and research.md named "a what-the-filings-say chapter" or "a two-sides chapter". Both are beats blueprint 1 already has (its "now" and "other side"), so I recorded the money-picture move instead. The showrunner or Albert may overrule.
-   - The "twist" and "history parallel" beats are kept with ledger-based content (the 2012 contest; NVIDIA's own 1997). This is noted in outline.md and not counted as a change.
-   - Ten rows are asked of the source-researcher at the end of outline.md. Four matter most:
-     - item 1: what a GPU does (the mechanism)
-     - items 3 and 4: who buys and what a data-centre order contains
-     - item 5: profit for six chart years
-   - Neither of the "two things to watch" has a date in any filing (c153; the fiscal 2027 10-K). Say so in the script rather than inventing one.
-   - `status.md`'s heading and `metadata.json`'s `title` still carry the dropped "$40,000" title. Those belong to the showrunner and packager.
+   - **The plain-words gloss of "standard"** (chapter 1, beat 3) has no row yet; it is asked of the source-researcher. Until a row exists, say only what c12 says.
+   - **Our own framings, to be said as ours:**
+     - founders' graphics backgrounds -> a graphics chip;
+     - Microsoft, whose standard won, became a customer (c12, c209);
+     - Mellanox's networking inside the racks (c180, c234);
+     - "the one constant in all three bets" (c235).
+   - **Seven chapters is above the template's 3-6**, so that each chapter speaks at most three figures.
+   - **The planned change** is worded differently from the brief's. The showrunner or Albert may overrule.
 4. **For the next stage:**
-   - **Words that may not appear (unsourced):** "$40,000", "$200", "30 days from going out of business", the Denny's month or booth, and the plaque story.
-   - **Crayon's figures and devices that may not appear:** its unsourced figures ("$500 million", Sega's "$5 million", "one month of payroll", "1 million units in four months", "$20 million every hour", "1992"), its analogies ("smart employee" and "10,000 interns", "cheap supercomputer") and its Sega-trip scene (R9).
-   - **Never say the CUDA years' losses were caused by CUDA.** No row says so, and they overlap the 2008-09 downturn.
-   - **Fiscal years:** NVIDIA's fiscal year ends in late January, so say "fiscal 2026, the year to January 2026" the first time. The 1995 and 1997 figures are calendar years. Do not show the 13,331 transition figure.
-   - **Customers:** never name c84's two customers, and never link them to the cloud companies in c167.
-   - **Chapter 5 must stay one block.** No word of November goes in the cold open, chapter 4's last line or the ending. Chapter 6 has a second bridge line for when chapter 5 is cut. Use the filings' status words only ("the board said" for "lack of candor"), give both dates where the 10-Q and the press release differ, and include no private-life detail.
-   - **Title A's "Jensen Huang's" bets** rest on c02 (CEO since the start). Do not say he alone decided a bet.
-   - **Word budget:** a split by chapter is at the end of outline.md's checks.
-5. **Definition of done met:** No, but the outline is handed over anyway. Every chapter has its turn, bridge line and last-line picture, the original angle is stated in one line, and every number carries an id. Two things are still open: the fresh-agent outline read, which the showrunner must run before the script starts, and the asked rows (items 1-8). Without those rows the script must use the fallbacks the outline names.
+   - **Spoken figures:** speak only each chapter's named spoken figures; everything else is screen only.
+   - **"$2.50":** say it is all of NVIDIA's research against all its profit in fiscal 2007-2012, not CUDA's cost.
+   - **Chapter 6:**
+     - say the investigation's subject once, as c142 gives it, without the customer's name or any other person;
+     - give the three dates aloud and the second date of each pair on screen;
+     - say the board was "satisfied about his ability to lead";
+     - one line on what is still open, one line that the figures stand (c156);
+     - never quote "lack of candor" or "tone at the top";
+     - mention no November event anywhere else in the video.
+   - **Chapter 4:** name no outside product or company as the 2023 trigger (c236 note).
+   - **Never say:**
+     - CUDA caused the fiscal 2009-10 losses;
+     - c84's buyers are cloud companies;
+     - "first" for the deep-learning mention;
+     - anything from Crayon or anything unsourced ("$40,000", "$200", "30 days", "$500 million", "$5 million", "1992", the interns analogy).
+   - **Mellanox:** three figures, three meanings (c233, c73, c74).
+   - **Say these as NVIDIA's words:** company claims ("world's first GPU", "world's first deep learning supercomputer", "Big Bang") and Huang's forecast (c239).
+5. **Definition of done met:** Not yet. Every chapter has its turn, a "but" or "therefore" bridge, and a last-line picture. The angle is stated in one line, and every number carries an id. Two things are open: the third fresh outline read (the showrunner's step before any script sentence), and the row for the "standard" gloss.
