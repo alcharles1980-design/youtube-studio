@@ -11,6 +11,9 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   esac
 done
 if [ -f tests/test_hooks.sh ]; then
-  bash tests/test_hooks.sh >/tmp/agent-team-tests.log 2>&1 || { echo "pre-push: self-tests failed (see /tmp/agent-team-tests.log)."; exit 1; }
+  # Git hands a hook its own GIT_DIR (an absolute path when the push comes from a linked worktree). The self-tests make
+  # scratch repositories; with that variable set, their "git init", "git config" and "git commit" land in THIS repository
+  # (14 Dec 2026: a push from a worktree set core.bare=true here and put test commits on the branch). Clear them first.
+  ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash tests/test_hooks.sh ) >/tmp/agent-team-tests.log 2>&1 || { echo "pre-push: self-tests failed (see /tmp/agent-team-tests.log)."; exit 1; }
 fi
 exit 0
