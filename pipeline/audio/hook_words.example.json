@@ -1,0 +1,16 @@
+[
+ {"word": "billion", "off": 0.2, "punch": {"hit": true}, "sfx": {"k": "hit"}},
+ {"word": "other", "punch": {"txt": "OTHER PEOPLE'S MONEY", "hold": 1.5}},
+ {"word": "2025", "punch": {}},
+ {"word": "invest", "punch": {}},
+ {"word": "money", "n": 2, "at": "end", "sfx": {"k": "pop"}},
+ {"word": "paid", "punch": {}, "sfx": {"k": "clink"}},
+ {"word": "whole", "off": -0.1, "sfx": {"k": "whoosh", "g": 0.6}},
+ {"word": "1967", "punch": {}},
+ {"word": "million", "punch": {}},
+ {"word": "years", "n": 1, "sfx": {"k": "whoosh", "g": 0.5}},
+ {"word": "magic", "off": 0.1, "punch": {"hit": true}, "sfx": {"k": "hit"}},
+ {"word": "simple", "punch": {}},
+ {"word": "him", "off": 0.2, "punch": {"hit": true}, "sfx": {"k": "hit"}},
+ {"word": "him", "off": 0.2, "sfx": {"k": "riser", "g": 0.7}}
+]
