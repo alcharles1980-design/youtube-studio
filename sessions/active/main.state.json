@@ -1,18 +1,25 @@
 {
   "objective": "YouTube Studio main branch (no work happens here directly)",
-  "current_task": "none",
+  "current_task": "none: everything is waiting on Albert (see needs_albert)",
   "project": "youtube-studio",
   "branch": "main",
-  "last_commit": "d6276c1",
+  "last_commit": "ef7982a",
   "status": "done",
   "plan": [],
   "results": [],
-  "next_step": "Open a session on a branch: /new-session",
-  "blockers": [],
-  "needs_albert": [],
+  "next_step": "python3 scripts/engine.py check, then python3 scripts/engine.py next (channel/ENGINE.md); the live picture is content/BOARD.md",
+  "blockers": [
+    "no YouTube channel exists yet (channel/LAUNCH.md)"
+  ],
+  "needs_albert": [
+    "wording of the pilot's thumbnail A (asked 13 Dec 2026)",
+    "which topic is video 2: 11 NVIDIA or 33 Berkshire after Buffett (asked 13 Dec 2026)",
+    "create the channel: channel/LAUNCH.md sections 1-4",
+    "confirm what is on trial: research/2026-12-13_system-review.md section 6"
+  ],
   "integrations_used": [],
   "feeds_used": [],
   "skill_candidates": [],
-  "updated_utc": "2026-12-11T12:00:00Z",
-  "updated_by": "claude-opus-5-5"
+  "updated_utc": "2026-12-14T03:15:00Z",
+  "updated_by": "claude-fable-5-2"
 }
