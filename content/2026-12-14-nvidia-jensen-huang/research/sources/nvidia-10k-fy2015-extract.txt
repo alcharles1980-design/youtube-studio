@@ -1,0 +1,23 @@
+NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2015, filed 12 Mar 2015, accession 0001045810-15-000036. URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581015000036/nvda-2015x10k.htm
+Extract: every paragraph of the filing (as converted to plain text) that holds one of these words: deep learning
+Retrieved 2026-12-14 by the source-researcher from SEC EDGAR. Whitespace normalised; words unchanged.
+
+[line 216] NVIDIA GPUs are chosen by gamers to enjoy immersive, beautiful fantasy worlds. They are used by professional designers to create visual effects in movies and design products ranging from soft drink bottles to commercial aircraft. And they are used by scientists and researchers to accelerate a wide range of important applications, from simulations of viruses to deep learning and global oil exploration.
+
+[line 217] GPUs, the engines of visual computing, are among the world's most complex processors. Our GPU product brands aimed at specialized markets include GeForce for gamers; Quadro for designers; Tesla for researchers, deep learning and big-data analysts; and GRID for cloud-based visual computing users.
+
+[line 246] | Tesla for deep learning and accelerated computing, leveraging the parallel computing capabilities of GPUs for general purpose computing
+
+[line 295] The NVIDIA Tesla accelerated computing platform applies the parallel-processing capability of GPUs and enabling software to general-purpose computing problems, greatly increasing performance and power efficiency over CPU-only solutions. Tesla-based servers and supercomputers increase the speed of applications used in such fields as aerospace, bio-science research, mechanical and fluid simulations, energy exploration, deep learning, computational finance and data analytics.
+
+[line 299] As technology gets increasingly important in the automotive market, the car is on its way to becoming each individual’s most powerful computer. Cars will feature a multitude of devices, driven by sophisticated software algorithms. These devices are designed to ensure our safety and the safety of those around us, enhance our comfort and enjoyment, and search and navigate. They will use the tools of deep learning to sense their environment, ultimately driving themselves.
+
+[line 300] NVIDIA has the potential to own the entire stack of technology that makes this possible, including computing vision, deep learning and natural-language processing.
+
+[line 313] - HPC & Cloud : Our strategy is to serve growing demand for deep learning, big-data analytics and scientific computing.
+
+[line 1632] GPUs, the engines of visual computing, are among the world's most complex processors. Our GPU product brands aimed at specialized markets include GeForce for gamers; Quadro for designers; Tesla for researchers, deep learning and big-data analysts; and GRID for cloud-based visual computing users.
+
+[line 4623] Our GPU product brands aimed at specialized markets include GeForce for gamers; Quadro for designers; Tesla for researchers, deep learning and big-data analysts; and GRID for cloud-based visual computing users.
+
+[line 7689] Our GPU product brands aimed at specialized markets include GeForce for gamers; Quadro for designers; Tesla for researchers, deep learning and big-data analysts; and GRID for cloud-based visual computing users.

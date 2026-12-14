@@ -1,4 +1,4 @@
-# Video: How Jensen Huang Turned $40,000 Into NVIDIA
+# Video: Jensen Huang's Three Bets: How NVIDIA Grew 31 Times
 
 <one line: format, length>. **Read status.md first** (what is done, what is open, checklist).
 
