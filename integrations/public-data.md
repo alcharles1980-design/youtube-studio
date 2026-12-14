@@ -20,6 +20,7 @@
 - 14 Dec 2026: the tool's first version preferred the tag `RevenueFromContractWithCustomer...` and gave Berkshire $247.2 billion for 2025; its total, under `Revenues`, is $371.4 billion, and the series switched tags part-way. Now: one tag per series (sales: the largest filed for the newest year; everything else: the standard tag); an older tag is joined only when it matches in the years they share.
 - 14 Dec 2026 (second review): "largest" applied to every label picked `ProfitLoss` and the wider equity tag, which also count minority owners' share (Berkshire 2025 profit $67.3 billion instead of $67.0 billion). Fixed the same day: only sales use "largest"; those two tags are a last resort and are never joined onto a series. Always compare one year with the filing.
 - 14 Dec 2026: share counts and per-share figures are as each filing reported them, before later splits (NVIDIA 2015 against 2026).
+- 14 Dec 2026: an old EDGAR `.txt` filing (before about 2001) starts with a "PRIVACY-ENHANCED MESSAGE" header that holds the SEC's public key; our secret scanner (gitleaks in CI) reads it as an API key and fails the build. It is not a secret. When keeping such a filing in `research/sources/`, cut that header block (everything before `<SEC-DOCUMENT>`) and say so in the copy's first line; the two copies kept for video 2 are listed by fingerprint in `.gitleaksignore`.
 - An older year's figure comes from the newest filing that repeats it, so its "filed" date is later than the year.
 
 ## Health check
