@@ -107,4 +107,6 @@ same session.
 - **Moving a ledger date onto a row with a value fails the check.** A spoken date that shares a row with an amount forces the
   amount to be spoken too. Give dates their own value-less row (c263, c264, c265), so a chapter keeps three spoken figures.
 - **A quote must travel with its own sentence** (N17), and a paraphrase keeps the filing's scope words (N19).
-
+- **The background style reference copies its own room.** Drawn with the reference picture, most non-office scenes came back
+  with its desk, lamp and bookshelf, and chalkboards kept growing digits. Draw non-office scenes without the reference, with a
+  "clearly a drawing, not a photograph" style line; swap chalkboards for pictures (video 2, 74 backgrounds, 64 redraws, $0).
