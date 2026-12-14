@@ -1,5 +1,5 @@
 Objective: build a faceless YouTube channel business
-Current task: video 2 (topic 11, NVIDIA): angle (a) and title A approved by Albert on 14 Dec 2026; claims ledger, then the outline (gate 1b)
+Current task: video 2 (topic 11, NVIDIA): gates 1 and 1b done (ledger 248 rows; outline revision 4 after three fresh reads); the script is next (gates 2-3)
 Project: youtube-studio
 Branch: video/nvidia-jensen-huang
 Started: 2026-12-14
@@ -12,11 +12,13 @@ Status: building
 4. Outline (gate 1b) — owner: story-editor
 
 ## Done
+- 14 Dec 2026: Albert's yes on angle (a) and title A; his direction is at the top of brief.md. Claims ledger: 248 rows, 82% primary, kept sources in research/sources/. Outline: seven chapters, revision 4 (fresh reads 66, 73, 77). Rival watched; gaps in research/research.md section 5.
 - 14 Dec 2026: folder made (`engine.py start 11`); NVIDIA's ten filed years pulled (`research/data/edgar_NVDA.csv`); the two 8-K press releases of 12 and 23 Nov 2026 and the 10-Q to 25 Oct 2026 saved in `research/sources/`; scout's research, packaging start, brief draft and handoff note written (YouTube list pages worked; Google Trends was blocked; rival videos not watched yet).
 - 
 
 ## Next step
-- (answered 14 Dec 2026: "Angle A / Title A"; next: `python3 scripts/engine.py next`) Albert chooses the angle: (a) evergreen company story with one dated chapter on November 2026, (b) the news question, (c) hold NVIDIA and make another topic first; and says yes or no to title A (asked 14 Dec 2026). Then: source-researcher builds `claims.yaml` (`handoff/01-scout-to-source-researcher.md`); the watch notes for "NVIDIA Explained Like You're 5" come from the structure study (branch structure-study-A, `research/structure/notes/A/`).
+- `python3 scripts/engine.py next`: the scriptwriter writes script.md from outline.md and handoff/03-story-editor-to-scriptwriter.md (only ledger facts; Albert's words at the top of brief.md), then the linters, the cold review (gate 4), the fact check, lines, pictures, voice, and the opening test for Albert (his next approval).
+- Open question for Albert (not blocking): chapter 6 states, once and neutrally, what NVIDIA's 10-Q says the board's investigation is about, without naming the customer or anyone but Huang; he may prefer it left out.
 
 ## Blockers / needs Albert
 - The angle and title A (above). NVIDIA's own filings: the CEO resigned on 11-12 Nov 2026 and was reinstated on 22-23 Nov; a board investigation and government investigations are open; material weaknesses in internal control were reported (10-Q signed 9 Dec 2026). Facts are moving weekly.

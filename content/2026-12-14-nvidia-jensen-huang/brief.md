@@ -30,7 +30,7 @@ row ids is in `handoff/02-source-researcher-to-story-editor.md`); one story with
 - **Our own research (optional):** not a trading-lab result: the lab's work is price research and prices are not shown. A small study of our own would add more: **"the data-centre share of NVIDIA's sales, year by year"** from the 10-Ks' market-platform notes (public filings; a hand extraction), pre-registered in `research/study.md` (`templates/video_study.md`) before any number is looked at and re-run by a second agent. It would turn a claim ("gaming to AI") into a measured line. Optional; ask Albert.
 - **Two things the top videos got wrong, skipped or rushed (R4; unconfirmed until the notes arrive):** (1) old numbers: the big videos' last figures are from the ChatGPT years, ours run to the October 2026 quarter; (2) the mechanism: none of the top titles shows how the money moved, we do (segment shift). Also: (3) no calm reading of the documents; (4) no fair other side.
 - **Realistic AI footage?** no (drawn).
-- **Budget:** $ to be set after Albert's choice; this research cost nothing (our own tools; no paid connector calls).
+- **Budget:** $5 for the video (the engine's limit, `ops/engine.json`); the research cost nothing (our own tools; no paid connector calls).
 
 ## Facts to check before any use (leads, not facts)
 | Fact / number | Source |
