@@ -40,9 +40,9 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 ## 4. Script cold review (gate 4)
 - [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
 - [x] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/2026-12-14-nvidia-jensen-huang/script.md content/2026-12-14-nvidia-jensen-huang/script.md` shows only intended changes (N11), AND every changed sentence read for new claims made in words (fact_diff sees only numbers; PILOT_LESSONS 50)
-- [ ] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
+- [x] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
 - [x] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
-  Showrunner note (14 Dec 2026): three cold-review rounds scored 80, 83, 83 (audits/2026-12-14_scorecard-round1..3.md); the 85 pass mark was NOT reached. Round 3's findings were all fixed in draft 4 and the fact check of draft 4 is clean (Facts: OK). Under the rule, the open question goes to Albert: his read of the script (or a fourth fresh score) decides. Boxes here are left unticked.
+  Showrunner note (14 Dec 2026): three cold-review rounds scored 80, 83, 83 (audits/2026-12-14_scorecard-round1..3.md); the 85 pass mark was NOT reached. Round 3's findings were all fixed in draft 4 and the fact check of draft 4 is clean (Facts: OK). Under the rule, the open question goes to Albert: his read of the script (or a fourth fresh score) decides. The 85 box is left unticked; the viewer test PASSED on draft 4b (audits/2026-12-14_value_review_draft4.md).
 
 ## 5. Lines (gate 5)
 - [ ] `python pipeline/voice/prep_lines.py content/2026-12-14-nvidia-jensen-huang/script.md content/2026-12-14-nvidia-jensen-huang/voice/lines.json`

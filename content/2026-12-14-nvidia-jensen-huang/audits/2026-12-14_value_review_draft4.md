@@ -19,3 +19,12 @@ today in one plain sentence. No advice; no undated figure.
 **Fix applied (draft 4b, showrunner):** the payoff now says "That year ends on 31 January 2027, and the annual report that covers
 it is the first thing to watch. The second is the board's investigation, which no filing has yet put an end date on." (c198 for
 the date; c153 for no end date). The brief's promise 3 carries a dated note on this reading. A fresh re-run of this test is due.
+
+## Re-run on draft 4b (fresh context, 14 Dec 2026): Viewer test PASS
+All three promises taught. Promise 3's line: "...the annual report that covers it is the first thing to watch. The second is
+the board's investigation...". Told a friend: "It shows from NVIDIA's own reports how three expensive bets turned a
+near-bankrupt games-chip maker into a data-centre giant, and it's straight about the November mess."
+Optional polish: the 1.5x vs 2.5x ratios with no reason to care; the Mellanox/AlexNet echo left to the viewer; "financial
+controls", "accelerated computing", "large language models" unexplained; "paid first for a buyer who had not arrived" is
+unclear for the games bet; the $7.19B to $18.12B card names no quarters (screen only). Process note: give future viewer
+tests a spoken-lines-only file (the script's header and Sources are visible to them).
