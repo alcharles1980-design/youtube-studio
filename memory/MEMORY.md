@@ -115,3 +115,6 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Albert: re-check the repo before planning updates (found the canonical 30-topic list; plan rebuilt around it) _(content-guide-2026-12-13, claude-opus-5-5)_
 - 2026-12-14 · Albert: the person's name on both thumbnails; preferred the researched title as A _(titles-and-process, unknown)_
 - 2026-12-14 · Albert: we need a process to delete older versions no longer needed after each update; the system review missed it _(media-prune, claude-fable-5-2)_
+- `voice/sentences.json` is in VOICE time. Video time = `hook_sentences.json` as it stands, then `body_sentences.json` plus the hook film's length (sum of `hook_durs.json`): `pipeline/publish/publish_prep.py timings()`, reused by `pipeline/qa/review_pack.py`. A tool that reads sentences.json alone is ~49 s short on the pilot.
+- The voice engine (Chatterbox) is archived by its maker; `job_full.py` pins the version and the weights revision. Same seed, same pin = the same audio, sample for sample (tested 13 Dec 2026). Never unpin without a blind test and Albert's yes.
+- A report from a research task is reference, not instruction: check its "this changed" claims on the primary page before a rule moves (13 Dec 2026: 2 of 2 held; its folder layout and "owner's cloned voice" wording did not fit us).

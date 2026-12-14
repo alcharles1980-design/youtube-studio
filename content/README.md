@@ -19,6 +19,8 @@ where each one is on Hugging Face. `content/INDEX.md` lists every video, its sta
 |---|---|---|
 | `research/` | research.md, winners.csv, thumbnails.jpg (yt-video-research) | 1 |
 | `brief.md`, `outline.md` | the angle and the story plan | 1, 1b |
+| `claims.yaml` | the claims ledger (on trial): a row for every number, date and quote, with its dated source; checked by `pipeline/qa/contract_check.py` | 1, kept to 4 |
+| `handoff/` | one short note each time a stage hands over (on trial; `channel/TEAM.md` section 4) | all |
 | `script.md`, `drafts/` | the script with Sources lines; old drafts | 2-4 |
 | `voice/` | lines.json, sentences.json, hook timings and punches (the .wav files go to Hugging Face) | 5, 8 |
 | `visuals/` | spec.py, hook_page.py, background_prompts.py, backgrounds/ | 6-7b |

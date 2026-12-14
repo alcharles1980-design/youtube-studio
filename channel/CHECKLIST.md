@@ -35,6 +35,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R3 Every figure dated, with unit and source on screen; second-pass number check done before render
 - [ ] R4 Core mechanism explained step by step; top 1-2 videos watched; at least two of their gaps fixed
 - [ ] R5 Contested claims flagged with both sides; later rulings mentioned
+- [ ] (on trial) Every number, date and quote has its row in `claims.yaml`; `python3 pipeline/qa/contract_check.py content/<folder> --stage script`: 0 FAIL
 - [ ] R6 Every person named on first appearance; drawn or carded, never photographed; quotes sourced
 - [ ] R7 House visual language: newsprint charts, highlighted document crops, Analyst analogies, chapter cards
 - [ ] R8 No sponsor before chapter 1; no abrupt ending

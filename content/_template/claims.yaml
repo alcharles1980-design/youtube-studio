@@ -1,0 +1,20 @@
+# The claims ledger (on trial since 13 Dec 2026; channel/TEAM.md, source-researcher). One row for every number, date and
+# quoted line the script will say. Rule: nothing goes into the script without a row here. The row comes first.
+# Checked by `python3 pipeline/qa/contract_check.py content/<folder> --stage script`; worked example: the pilot's claims.yaml.
+#
+#   id         c01, c02 ... (never reuse an id)
+#   says       the words exactly as they stand in script.md (a list: the same fact may be said twice)
+#   value      the number, written out in full (176000000000, not 176B); leave out for a date or a quote
+#   unit       USD, percent, people ...
+#   as_of      the date the number is true for (YYYY-MM-DD)
+#   source     the document: who published it, its title, its date, the page or section
+#   url        where it was read
+#   kind       primary (the company, court, regulator or person's own document) | secondary (press, a book: find the
+#              primary one if it exists) | own (our own arithmetic: give calc)
+#   quote      the source's own words, short and exact, so the fact checker can find them again
+#   retrieved  the day the source was read (YYYY-MM-DD)
+#   saved      optional: where a copy of the page is kept (research/sources/...)
+#   calc       for kind: own. Numbers, + - * / ** and other rows' ids only, e.g. "(c01 / c06) ** (1 / 58) - 1".
+#              The check works it out again and compares it with value (tolerance: default 2% of the value)
+scope: all        # while drafting, a list of the script sections covered so far, e.g. [Hook, Promise]
+claims: []

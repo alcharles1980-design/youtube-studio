@@ -41,3 +41,23 @@ Older steps (v3, kept for reference):
 3. `python assemble.py`: trims each clip, adds pauses by sentence length/punctuation/paragraph/section, room tone,
    EQ, compression, -16 LUFS -> hook.wav, body.wav, sentences.json (timings for the renderer).
 4. `python pipeline/qa/listen_check.py body.wav sentences.json` (pilot v3: 5 of 181 flagged, all number formatting/name spelling).
+
+## The pin: the engine is archived, so its version and weights are fixed (13 Dec 2026)
+Resemble AI's site now lists Chatterbox under its research archive, no longer offered as a product, and second-hand
+reports say the project's README calls it retired research, no longer maintained (we could not read that notice
+ourselves). The licence is MIT, so we may keep using it, but nobody will fix it and its files could be withdrawn.
+- `job_full.py` installs **`chatterbox-tts==0.1.7`** (released 26 Mar 2026; the newest release, and the one every
+  pilot voice job got) and loads the **five weight files at revision `5bb1f6ee58e5`** of `ResembleAI/chatterbox`
+  (last changed 10 Jun 2026, so also what the pilot used): `ve.safetensors`, `t3_cfg.safetensors`,
+  `s3gen.safetensors`, `tokenizer.json`, `conds.pt`, 3.2 GB together. Same files and same loader as before; only the
+  version and revision are now written down.
+- **Checked 13 Dec 2026** with a one-line job (`launch_job.py pintest ... --only 1`, 111 s on a T4, $0.01): the pinned
+  engine gave back the pilot's own take of line 1 (same seed): same length, 3.32 s, and no sample differing by more than
+  one part in a million. So the pin changes nothing about the voice.
+- Environment switches, for a test only: `CHATTERBOX_VERSION`, `CHATTERBOX_REV`, `CHATTERBOX_WEIGHTS` (a repo that
+  holds the five files; this is how our own copy would be used).
+- **Not done, Albert's call:** keeping our own copy of the five files (3.2 GB) in a private Hugging Face model repo,
+  so the voice survives if the public files are withdrawn. **Also his call:** a blind test of a successor voice
+  (candidates named in the research: Qwen3-TTS and VoxCPM2, both reported as Apache 2.0; not tried by us). Either
+  changes the channel's voice only through a blind test and his yes (QUALITY_STANDARD section 5).
+

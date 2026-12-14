@@ -16,8 +16,13 @@ differs, they win. This page lists the tool and the cost of each stage.** Runnin
 | 8 | Packaging | /yt-package (title + thumbnail as a pair), thumbnail drawn in code | `metadata.json`, `thumbnail.png` | $0 |
 | 9 | SEO + chapters | /yt-seo, /yt-chapters | `metadata.json` | $0 |
 | 10 | Review | reviewer agent from a fresh context, at each gate: script and facts (gate 4), pictures and phone legibility (gate 7), safety and policy (`channel/POLICY.md`, gate 11b: `pipeline/qa/safety_check.py`, then `pipeline/qa/compliance_review_prompt.md`) | `content/<folder>/audits/` | $0 |
-| 11 | Upload | YouTube Data API (planned; private until the API audit passes) | video id in `status.md` | free (quota 100 uploads/day) |
+| 11 | Upload | YouTube Data API (planned; private until the API audit passes: no longer true since 2 Nov 2026, `channel/POLICY.md` second read, point A; Albert uploads by hand) | video id in `status.md` | free (quota 100 uploads/day) |
 | 12 | Learn | `scripts/scoreboard.py` at 48 hours, 7 and 28 days; /yt-retention and /yt-audit on Studio data after 7 and 28 days; the rules in `channel/GROWTH.md`; retro | `business/scoreboard.csv`, `audits/`, `learning/retros/` | $0 |
+
+**Between the stages (on trial since 13 Dec 2026; `channel/TEAM.md`):** the claims ledger `claims.yaml` (stage 2, before
+any script), `pipeline/qa/contract_check.py --stage script | voice | render` before a script review, a voice job or a
+render ($0, seconds), a handoff note per stage, and after a render the review pack `pipeline/qa/review_pack.py` (the
+riskiest moments in about three minutes; about 30 s to make). Who is first to handle each stage: `channel/TEAM.md`.
 
 ## Render rules (from the pilots)
 - One encoded file per scene (libx264, crf 18, `-preset veryfast`, yuv420p, 30 fps), written to a temp name and renamed on success.

@@ -28,6 +28,6 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 ## Brakes and settings (`ops/engine.json`)
 - Videos in production (an open box before the package stage): **0** of 2 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
-- Spend logged for 2026-12: **$3.00** (brake at $40 a month, $5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
+- Spend logged for 2026-12: **$3.01** (brake at $40 a month, $5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **7 use "Explained Like You're 5"** (over half: see channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).

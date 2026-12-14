@@ -1,0 +1,18 @@
+# The level each specialist works at (evals/README.md). Changed only by the coach with the scorecard shown, and Albert's word.
+# All start supervised on 13 Dec 2026: Albert sees every output until three videos show the numbers.
+agents:
+  showrunner: L1 supervised
+  scout: L1 supervised
+  source-researcher: L1 supervised
+  story-editor: L1 supervised
+  scriptwriter: L1 supervised
+  fact-checker: L1 supervised
+  cold-reviewer: L1 supervised
+  art-director: L1 supervised
+  voice-producer: L1 supervised
+  render-engineer: L1 supervised
+  qc-inspector: L1 supervised
+  packager: L1 supervised
+  compliance-officer: L1 supervised
+  analyst: L1 supervised
+  coach: L1 supervised

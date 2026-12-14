@@ -1,4 +1,4 @@
-# YouTube Studio: current state (updated 2026-12-13, 22:15 ET)
+# YouTube Studio: current state (updated 2026-12-13, late evening ET)
 
 ## What is true now
 - Repo created from agent-team-template v5.2 (2026-12-11); setup merged. Work runs on feature branches merged into main.
@@ -27,6 +27,32 @@
   channel/FIRST_CUT.md = how to match it on a first cut; channel/PILOT_LESSONS.md = all 58 mistakes from v1 to v6 and the 13 Dec system review and their guards.
 - Checks: before render `pipeline/qa/seam_stills.py` (gate 7b); after render `final_check.py` (runs inside the render) and
   `qa_report.py`. `gemini_review.py` is optional and on trial (it failed its v5 test). New versions: `render_video.py --chunks`.
+
+## The team, the claims ledger and the training loop (13 Dec 2026; all ON TRIAL until Albert confirms each part)
+From the agents-and-tools research (`research/2026-12-13_agents-and-tools.md`). Nothing here replaces a gate or a rule.
+- **A specialist for every stage: `channel/TEAM.md`** (15 agent files in `.claude/agents/`): showrunner, scout,
+  source-researcher, story-editor, scriptwriter, cold-reviewer, fact-checker, voice-producer, art-director,
+  render-engineer, qc-inspector, packager, compliance-officer, analyst, coach. `python3 scripts/engine.py next` prints
+  `agent:` with the one to use. The reviewers cannot edit (their tool lists have no Write or Edit; the repo check holds this).
+- **The claims ledger: `claims.yaml` in each video's folder** (format and field guide in `content/_template/claims.yaml`;
+  worked example for the pilot's hook). Rule on trial: nothing is said in a script that has no row in the ledger.
+- **Contract checks between stages: `python3 pipeline/qa/contract_check.py content/<folder> --stage script | voice | render`**
+  (numbers and quotes against the ledger, our own sums worked out again, new names for the voice, lines against the
+  script, pictures against paragraphs, numbers on screen, timings). Boxes for each are in the template's status.md.
+- **Handoff note** per stage: `content/<folder>/handoff/` (template: `content/_template/handoff/_note.md`).
+- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (47 cases, also run by the repo
+  check), `lessons --write` (`evals/LESSONS_INDEX.md`: 31 of 58 lessons held by a check, 27 by words only), `log` (one
+  row per finished section in `evals/gate_log.csv`, from video 2), `scorecard`. Levels: `evals/levels.yaml` (all L1,
+  supervised). The coach is the only agent that changes an agent or a skill, and only through the tests.
+- **Review pack:** `python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`: the opening, one clip from every
+  chapter at its riskiest moment, the riskiest of the rest, the end card; about three minutes. An addition to Albert's
+  full watch, not a replacement. Made for the pilot's v6 (list in its `audits/`; the film was sent to Albert in chat).
+- **Voice engine pinned:** Chatterbox is archived by its maker. `job_full.py` installs 0.1.7 and loads the weights at a
+  fixed revision; a one-line test job gave back the pilot's own take exactly. Not done (Albert's call): our own copy of
+  the weights (3.2 GB); a blind test of a successor voice. `pipeline/voice/README.md`, "The pin".
+- **Policy facts updated** (`channel/POLICY.md`, second read): API uploads are no longer forced to private (2 Nov 2026);
+  the November 2026 wave against look-alike channels (second-hand); a real person never says words the source does not have.
+- **First real test: video 2.** What to judge afterwards: ROADMAP, "After the agents-and-tools research", item 1.
 
 ## The production engine (13 Dec 2026, system review: Albert asked for one start-to-end system agents can run)
 - **`channel/ENGINE.md`** (on trial until Albert confirms it): "run the engine" = `python3 scripts/engine.py check`, then

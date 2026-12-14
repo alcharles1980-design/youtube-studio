@@ -1,0 +1,221 @@
+grader: contract_check
+agent: source-researcher, fact-checker
+about: Tiny scripts and ledgers. Each case builds a one-paragraph video and runs pipeline/qa/contract_check.py --stage script on it.
+cases:
+- id: k01
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: PASS
+- id: k02
+  script:
+  - It held 176 billion dollars and paid 7.3 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: 7.3 billion'
+  about: a spoken number with no ledger row
+- id: k03
+  script:
+  - It held 180 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: the script does not'
+  about: the script changed but the ledger did not
+- id: k04
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: null
+  expect: 'FAIL: retrieved'
+  about: a row with no date read
+- id: k05
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: null
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: no source'
+- id: k06
+  script:
+  - It grew 30% a year from 20 million dollars to 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c02
+    says:
+    - 20 million dollars
+    value: 20000000
+    as_of: '1967-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c03
+    says:
+    - 30% a year
+    kind: own
+    calc: (c01 / c02) ** (1 / 58) - 1
+    value: 0.3
+  expect: 'FAIL: its calc gives'
+  about: our own arithmetic stated wrongly (it is 17%, not 30%)
+  lesson: 50
+- id: k07
+  script:
+  - It grew 17% a year from 20 million dollars to 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c02
+    says:
+    - 20 million dollars
+    value: 20000000
+    as_of: '1967-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c03
+    says:
+    - 17% a year
+    kind: own
+    calc: (c01 / c02) ** (1 / 58) - 1
+    value: 0.17
+    tolerance: 0.005
+  expect: PASS
+- id: k08
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: 'FAIL: used twice'
+- id: k09
+  script:
+  - It held 176 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: own
+    retrieved: '2026-12-13'
+    calc: __import__("os").system("true")
+  expect: 'FAIL: cannot be worked out'
+  about: a calc may only hold numbers, ids and arithmetic
+- id: k10
+  script:
+  - Then, in 1967, he bought it.
+  scope:
+  - Promise
+  claims:
+  - id: c01
+    says:
+    - in 1967
+    value: null
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+  expect: PASS
+  about: a number outside the sections the ledger covers so far is not counted
+- id: k11
+  script:
+  - 'The chairman of Acme Mutual put it this way in the 2004 letter: "Premiums come first, the claims come later."'
+  claims:
+  - &id001
+    id: c01
+    says:
+    - in the 2004 letter
+    kind: primary
+    source: Acme Mutual 2004 letter to members (an invented company, for this test)
+    retrieved: '2026-12-12'
+    quote: Premiums come first - the claims come later.
+  expect: PASS
+  about: a quotation whose words are in a ledger row's quote (punctuation may differ)
+- id: k12
+  script:
+  - 'The chairman of Acme Mutual put it this way in the 2004 letter: "Insurance is the best business in the world."'
+  claims:
+  - *id001
+  expect: 'FAIL: QUOTES'
+  about: a person given words the source does not have
+- id: k13
+  script:
+  - Insurers call that money "float", and in the 2004 letter the chairman agreed.
+  claims:
+  - *id001
+  expect: PASS
+  about: a single word in quote marks is a term, not a quotation
+- id: k14
+  script:
+  - It held 176 billion dollars.
+  claims: []
+  expect: 'FAIL: no rows yet'
+  about: a script with numbers and an empty ledger does not pass
+- id: k15
+  script:
+  - Insurance is a promise to pay later.
+  claims: []
+  expect: PASS
+  about: 'no numbers spoken yet: an empty ledger is only a warning'

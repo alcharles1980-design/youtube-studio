@@ -1,0 +1,44 @@
+# Names and capitalised words the channel's voice has already said in an approved video (one per line).
+# pipeline/qa/contract_check.py warns about any name in a new script that is not here: voice one test line, listen,
+# then add the name here, or add a respelling in pipeline/voice/prep_lines.py (CB) or the brand skill's say.py (PRON).
+# Seeded 13 Dec 2026 from the pilot's script (v6, approved).
+AAA
+Abel
+Ajit
+Alpha
+America
+AQR
+Berkshire
+BNSF
+Buffett
+Byrne
+David
+Davidson
+England
+Float
+Frazzini
+GEICO
+General
+Hathaway
+Heje
+Indemnity
+Jack
+Jain
+Kabiller
+Lasse
+Lorimer
+McKinsey
+National
+New
+Omaha
+Pedersen
+Re
+Ringwalt
+Seabury
+Sharpe
+Stanton
+Treasury
+US
+Warren
+Washington
+York

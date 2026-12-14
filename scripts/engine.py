@@ -47,6 +47,11 @@ DOCS = [('start', 'channel/PRODUCTION_PROCESS.md step 1; channel/ENGINE.md secti
         ('package', 'channel/PACKAGING.md; pipeline/qa/package_check.py; pipeline/qa/safety_check.py (gate 11b)'),
         ('store', 'scripts/export_video.py index; content/README.md'),
         ('publish', 'the video\'s UPLOAD.md; channel/GROWTH.md section 5; scripts/scoreboard.py')]
+# Which specialist is first to handle a stage (channel/TEAM.md), matched on words in the status.md section title.
+AGENTS = [('start', 'showrunner'), ('research', 'scout, then source-researcher (the claims ledger)'), ('outline', 'story-editor'),
+          ('cold review', 'cold-reviewer and fact-checker (fresh contexts)'), ('script', 'scriptwriter'), ('lines', 'voice-producer'),
+          ('pictures', 'art-director'), ('voice', 'voice-producer'), ('opening', 'render-engineer'), ('render', 'render-engineer, then qc-inspector'),
+          ('package', 'packager, then compliance-officer (fresh context)'), ('store', 'render-engineer'), ('publish', 'analyst')]
 # Days after the upload at which an after-upload box falls due (matched on the box's words; anything else is due at once).
 DUE = [(r'48[- ]hours?|first 48', 2), (r'\b28[- ]days?\b', 28), (r'\b7[- ]days?\b', 7), (r'A/B result', 14), (r'lessons written back', 28)]
 
@@ -96,6 +101,11 @@ def doc_for(title):
     return next((d for k, d in DOCS if k in t), 'channel/PRODUCTION_PROCESS.md')
 
 
+def agent_for(title):
+    t = title.lower()
+    return next((a for k, a in AGENTS if k in t), 'showrunner')
+
+
 def video_state(v):
     """One video's place in the process, read from its status.md. Nothing here depends on today's date."""
     st = v / 'status.md'
@@ -142,9 +152,9 @@ def video_state(v):
     if ASKED.search(nxt['text']):          # he has been asked: nothing for an agent to do on this video until he answers
         return dict(out, who='Albert', due=None, stage=stage, sec=nxt['sec'], next=nxt['text'], doc='channel/ENGINE.md section 4')
     if nxt['albert']:
-        return dict(out, who='agent', prepare=True, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4 (what to send, and what to ask)',
+        return dict(out, who='agent', agent='showrunner (the packet), with ' + agent_for(nxt['title']), prepare=True, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4 (what to send, and what to ask)',
                     next='Prepare this for Albert, send it, then add "(asked <date>)" to the box: ' + nxt['text'])
-    return dict(out, who='agent', stage=stage, sec=nxt['sec'], next=nxt['text'], doc=doc_for(nxt['title']))
+    return dict(out, who='agent', agent=agent_for(nxt['title']), stage=stage, sec=nxt['sec'], next=nxt['text'], doc=doc_for(nxt['title']))
 
 
 def launch_order():
@@ -260,13 +270,13 @@ def next_action(snap, held=(), today=None, claims_unknown=False, stopped=()):
         why = {'ask': 'the next box on this video is Albert\'s and he has not been asked yet',
                'review': 'published: this step is due now (channel/GROWTH.md section 5)',
                'work': 'the video furthest along with a step an agent can do now'}[kind]
-        return dict(action=kind, folder=v['folder'], stage=v['stage'], step=v['next'], read=v['doc'], why=why)
+        return dict(action=kind, folder=v['folder'], stage=v['stage'], agent=v.get('agent', 'showrunner'), step=v['next'], read=v['doc'], why=why)
     queue = [q for q in snap['queue'] if free(slugify(q['title']))]
     elsewhere = len([h for h in held if not any(v['folder'][11:] == h for v in snap['videos'])])   # started on a branch, not on main yet
     if snap['wip'] + elsewhere < s['wip_limit'] and queue:
         q = queue[0]
         room = f"{snap['wip'] + elsewhere} video(s) in production" + (f" ({elsewhere} on another agent's branch)" if elsewhere else '') + f", limit {s['wip_limit']}"
-        base = dict(topic=q['id'], title=q['title'], branch=f"video/{slugify(q['title'])}", command=f"python3 scripts/engine.py start {q['id']}")
+        base = dict(topic=q['id'], title=q['title'], agent='showrunner (start), then scout', branch=f"video/{slugify(q['title'])}", command=f"python3 scripts/engine.py start {q['id']}")
         if not s['start_without_asking']:
             if s.get('next_topic_asked'):
                 return dict(action='wait', why=f"Albert was asked on {s['next_topic_asked']} which topic starts next (the launch order says #{q['id']}); "
@@ -289,7 +299,7 @@ def render_board(snap):
           '## Videos', '| Video | Stage (first open box) | Next step | Who | Boxes done / open / waived |', '|---|---|---|---|---|']
     for v in snap['videos']:
         nxt = (v['next'][:110] + '...') if len(v.get('next', '')) > 113 else v.get('next', '')
-        who = 'agent: prepare, then ask Albert' if v.get('prepare') else v['who'] + (f" (due {v['due']})" if v.get('due') else '')
+        who = 'agent: prepare, then ask Albert' if v.get('prepare') else (v.get('agent') or v['who']) + (f" (due {v['due']})" if v.get('due') else '')
         L.append(f"| [{v['title']}]({v['folder']}/) | {v['stage']} | {nxt.replace('|', '/')} | {who} | {v.get('done', 0)} / {v.get('open', 0)} / {v.get('waived', 0)} |")
     if not snap['videos']: L.append('| (none yet) | | | | |')
     L += ['', '## Waiting on Albert now']
@@ -418,7 +428,7 @@ def main(a):
             act = dict(action='wait', why='a STOP brake is on (see below): nothing new starts until it is cleared')
         if '--json' in a: print(json.dumps(dict(next=act, waiting_on_albert=snap['albert'], to_ask=snap['to_ask'], brakes=[(l, m) for l, m, _ in stops], held=held, note=note), indent=2)); return 0
         print('NEXT:', act['action'].upper())
-        for k in ('folder', 'topic', 'title', 'branch', 'stage', 'step', 'command', 'read', 'why'):
+        for k in ('folder', 'topic', 'title', 'branch', 'stage', 'agent', 'step', 'command', 'read', 'why'):
             if k in act: print(f'  {k}: {act[k]}')
         if held: print('HELD BY ANOTHER AGENT (video/ branches on the remote with work not yet in main): ' + ', '.join(f'{k} (last commit {v})' for k, v in sorted(held.items())))
         if note: print('NOTE:', note)

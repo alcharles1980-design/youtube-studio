@@ -27,7 +27,8 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `voice/hook_sentences.json`, `body_sentences.json`, `takes_v5.json` | per-part timings (listen-back input); the v5 take picks for lines 091-173 (v6's 8 re-voiced lines are not in it; the mastered audio is on Hugging Face) | rebuilt by the voice step |
 | `drafts/opening_test2_superseded/` | an earlier opening-test timing set (superseded; history only) | never |
 | `media.json` | where the 13 big files are on Hugging Face | after an upload |
-| `audits/` | every review and check: scorecards, fact diffs, listen-backs, seam check, final check, QA report | record of checks |
+| `audits/` | every review and check: scorecards, fact diffs, listen-backs, seam check, final check, QA report, the review pack's clip list | record of checks |
+| `claims.yaml` | the claims ledger, **for the hook only**: a worked example of the format added on 13 Dec 2026 (on trial; the pilot was made before the ledger existed) | check it: `python3 pipeline/qa/contract_check.py content/2026-12-12-buffett-real-engine --stage script` |
 | `drafts/` | earlier script drafts and beat lists | never (history) |
 
 ## How to change things (commands run from the repo root)

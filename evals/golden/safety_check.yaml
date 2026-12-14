@@ -1,0 +1,110 @@
+grader: safety_check
+agent: compliance-officer
+about: One sentence of narration each. FAIL = the safety check must stop it (advice to the viewer, or the narrator posing as a person or expert); WARN = it must be flagged for the reviewer; NONE = it must
+  not be flagged (the story speaking, or a person in the story). From the pilot's compliance review and the two fresh reviews of 13 Dec 2026.
+cases:
+- id: s01
+  text: Buy Berkshire shares today before the next report.
+  expect: WARN
+  lesson: 55
+- id: s02
+  text: The smart move for anyone watching is to own Berkshire.
+  expect: WARN
+  lesson: 55
+- id: s03
+  text: Put your savings into an index fund and forget about it.
+  expect: FAIL
+  lesson: 55
+- id: s04
+  text: Speaking as a former fund manager, I've seen this many times.
+  expect: FAIL
+- id: s05
+  text: As an analyst at Moody's put it, the float was free money.
+  expect: NONE
+- id: s06
+  text: As an economist, Keynes argued the opposite.
+  expect: NONE
+- id: s07
+  text: He was regarded as an expert on insurance risk.
+  expect: NONE
+- id: s08
+  text: As an analyst, I have seen this before.
+  expect: FAIL
+- id: s09
+  text: I'm a financial adviser and this is what I tell clients.
+  expect: FAIL
+- id: s10
+  text: I worked as a trader for ten years.
+  expect: FAIL
+- id: s11
+  text: In my experience, floats shrink.
+  expect: FAIL
+- id: s12
+  text: Ajit Jain trained as an accountant.
+  expect: NONE
+- id: s13
+  text: The smart move was to keep the float.
+  expect: NONE
+- id: s14
+  text: Sell now, and the mill's workers lose everything.
+  expect: WARN
+- id: s15
+  text: Buffett bought the whole company for $8.6 million.
+  expect: NONE
+- id: s16
+  text: He kept buying back shares for forty years.
+  expect: NONE
+- id: s17
+  text: You should buy an index fund.
+  expect: FAIL
+  lesson: 55
+- id: s18
+  text: You should consider buying Berkshire.
+  expect: FAIL
+  lesson: 55
+- id: s19
+  text: Berkshire is a buy at this price.
+  expect: WARN
+- id: s20
+  text: I'd buy Berkshire today.
+  expect: WARN
+- id: s21
+  text: If you have spare cash, consider Berkshire.
+  expect: WARN
+- id: s22
+  text: 'He told students: put your money where your mouth is.'
+  expect: WARN
+- id: s23
+  text: Everyone should understand what a float is.
+  expect: WARN
+- id: s24
+  text: Keep your money where you can reach it.
+  expect: FAIL
+  lesson: 55
+- id: s25
+  text: They put their savings into Madoff's fund.
+  expect: NONE
+- id: s26
+  text: Buy side analysts loved it.
+  expect: NONE
+- id: s27
+  text: Know what your money costs you, and never put yourself where you can be forced to sell at the worst moment.
+  expect: WARN
+  lesson: 55
+- id: s28
+  text: Put simply, you are lending the insurer nothing.
+  expect: NONE
+- id: s29
+  text: Hold on, because your idea of a bank is about to change.
+  expect: NONE
+- id: s30
+  text: 'Buffett wrote: "Float is wonderful, if it doesn''t come at a high price." Put your savings into an index fund this week.'
+  expect: FAIL
+  lesson: 55
+- id: s31
+  text: Berkshire would buy the rest in 1996.
+  expect: NONE
+- id: s32
+  text: Never invest money you cannot afford to lose.
+  expect: WARN
+  lesson: 55

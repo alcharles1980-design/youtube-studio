@@ -1,0 +1,75 @@
+# The team: one specialist for every stage, and what each hands the next
+
+On trial since 13 Dec 2026 (Albert: "an agent developed for each segment of the process... the first person to handle
+that aspect, and that we will develop and train and upskill over time"). It becomes standard when he says so
+(QUALITY_STANDARD section 5). This page **changes no gate and no rule**: the gates are `channel/QUALITY_STANDARD.md`,
+the steps `channel/PRODUCTION_PROCESS.md`, the engine `channel/ENGINE.md`. It says **who is first to handle each
+stage, what they may touch, and what must be true when they hand over**. How they are trained: `evals/README.md`.
+The research behind it: `research/2026-12-13_agents-and-tools.md`.
+
+## 1. The roster (`.claude/agents/<name>.md`; `python3 scripts/engine.py next` names the one to use)
+| Stage (status.md section) | First to handle | Writes | Checked by (fresh context) | Its numbers |
+|---|---|---|---|---|
+| The pass itself; 0 Start | **showrunner** | Now line, handoff notes, gate log | Albert | brake breaches 0 |
+| 1 Topic and research | **scout** | `research/`, `packaging.md`, `brief.md` | Albert (approval 1) | proposals accepted first time |
+| 1 The facts | **source-researcher** | `claims.yaml`, Sources | fact-checker | rows on primary sources |
+| 2 Story outline | **story-editor** | `outline.md` | a fresh outline read | outlines passing first time |
+| 3 Script | **scriptwriter** | `script.md`, `drafts/` | cold-reviewer, fact-checker | cold score in round 1; rounds |
+| 4 Script review | **cold-reviewer**, **fact-checker** | a review each (read-only) | Albert's own reading | agreement with Albert; facts escaped 0 |
+| 5 Lines, 7 Voice | **voice-producer** | `voice/` | qc-inspector | lines voiced again |
+| 6 Pictures | **art-director** | `visuals/` | a fresh picture review | REAL findings in round 1 |
+| 8 Opening test, 9 Render, 11 Store | **render-engineer** | renders, `media.json` | qc-inspector | full re-renders |
+| 9 Checks | **qc-inspector** | `audits/` (the QA report) | Albert's watch (approval 3) | problems Albert finds that it missed |
+| 10 Package | **packager** | `metadata.json`, `UPLOAD.md`, `thumbnail/` | compliance-officer | A/B results; package findings |
+| 10 Safety and policy | **compliance-officer** | a review (read-only) | Albert (approval 4) | policy problems after publishing 0 |
+| 12 Publish and learn | **analyst** (Albert uploads) | scoreboard, retention reading, lesson proposals | coach | lessons accepted |
+| All of them, over time | **coach** | `evals/`, agent and skill changes through the test loop | Albert monthly; CI | golden pass rate; lessons held by words only |
+
+The general agents stay for everything that is not a production stage: **researcher**, **builder**, **verifier**,
+**reviewer** (repo and tool work), **archivist** (handover), **security-reviewer**, **integrator**, **skill-smith**
+(the coach uses its procedure for skills), **router** (it sends "run the engine" to the showrunner).
+
+## 2. What makes this work (and what would break it)
+- **Few and narrow.** Our stages run one after another, so a specialist earns its place by focus, limits and a number
+  it owns, not by speed. Several agents cost several times the tokens of one; do not add a sixteenth without a
+  measured reason (evals/README.md, "split or merge").
+- **Least privilege, set in the agent file.** The three reviewers (cold-reviewer, fact-checker, compliance-officer)
+  have no editing tools: they return a review and the caller saves it in `audits/`. Nobody but the coach changes an
+  agent or a skill. Nobody uploads, posts or deletes: that is Albert's (`.claude/hooks/publish_guard.py` backs it).
+  One specialist, the scout, has no tool list and so inherits every tool: that is what lets it use the research
+  connectors. The "Never" list in its file and the publish guard are what hold it.
+- **A reviewer is always a fresh context.** It sees the work and its sources, never the writer's reasoning. The writer
+  never reviews its own work; a reviewer never edits.
+- **The engine decides the order, not an agent.** The showrunner reads `scripts/engine.py`; it cannot skip, reorder or
+  waive a gate, and it stops at Albert's five approvals at every level.
+- **Things that are better as skills than as agents:** search wording, chapters, captions, comment drafts, sound
+  effects, thumbnails in code, working a number out again. They are steps inside one owner's job.
+
+## 3. The contracts: what one stage must hand the next (`python3 pipeline/qa/contract_check.py content/<folder>`)
+Most of what Albert found by eye in the pilot was a broken handoff. These are checked by code before money is spent.
+| Before | Must be true | Check |
+|---|---|---|
+| the script is reviewed | every number spoken has a row in `claims.yaml` with a dated source; our own arithmetic is worked out again; no new name the voice has not said | `--stage script` |
+| a voice job is paid for | the lines still say what the script says | `--stage voice` |
+| a render starts | one picture entry per paragraph; no step that is never shown; every number drawn is in the script or ledger; the timings match the lines | (the default) |
+| the package goes to Albert | `package_check.py`, `safety_check.py`, the compliance review | gate 11 and 11b |
+The **claims ledger** (`claims.yaml`, format in `content/_template/claims.yaml`, worked example in the pilot's folder)
+is the centre of it: **nothing is said in a script that has no row in the ledger**, and the row comes first.
+
+## 4. The handoff note (`content/<folder>/handoff/NN-<from>-to-<to>.md`; template in `content/_template/handoff/`)
+Five lines, so the next agent (or another AI, or a new chat) starts from facts and not from a conversation:
+1. **Done:** what was made or changed, and the files.
+2. **Checks run:** each command and its result.
+3. **Open doubts:** anything unsure, with the line or file.
+4. **For the next stage:** what it needs to know that the files do not say.
+5. **Definition of done met:** yes or no (if no, why it is being handed over anyway).
+
+## 5. Getting it right the first time (the order of checks)
+Catch it on the cheapest thing that shows it: the outline before the script, the script before the lines, stills
+before voice, the 45-second opening before the full render. A problem found in a render costs an hour; the same
+problem found in the ledger costs a minute. Each agent's file lists the checks it must pass before it hands off.
+Still a human's call: tone and taste, whether a caricature is fair, how the hook's key lines sound, pace. That is
+why Albert's opening test and full watch stay. The **review pack** (`pipeline/qa/review_pack.py`, process step 15b)
+puts the riskiest moments of a cut in front of him first, in about three minutes: the opening, one clip from every
+chapter (chapter starts, numbers on screen, people named or quoted, lines the checks flagged), and the end card. It is
+an addition to the full watch; only Albert can make it a replacement.

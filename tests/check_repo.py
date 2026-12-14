@@ -5,7 +5,8 @@ every repo path written in backticks in the main docs exists; the topics and cos
 strings are committed; AGENTS.md + .claude/CLAUDE.md stay under 200 lines and memory/MEMORY.md under 150; the engine can
 read every video's status.md, content/BOARD.md is current and no approval is ticked without a date; the template's script, picture plan
 and hook page agree; the upload-extras tool and the render engine agree on the end hold; the publish guard is wired in
-and blocks what it should.
+and blocks what it should; every specialist agent file keeps to its limits and has a level; the golden tests pass and the
+lessons index is current; every claims ledger agrees with its script.
 Exit 1 on any failure."""
 import csv, filecmp, json, pathlib, py_compile, re, runpy, subprocess, sys
 
@@ -122,5 +123,46 @@ if 'publish_prep:start' not in (T / 'UPLOAD.md').read_text(): fails.append('temp
 if "TOTAL = paras[-1]['t1'] + 4.0" not in (ROOT / 'pipeline/render/engine/build.py').read_text() or 'END_TAIL = 4.0' not in (ROOT / 'pipeline/publish/publish_prep.py').read_text():
     fails.append('the end hold differs: pipeline/render/engine/build.py (TOTAL = ... + 4.0) and END_TAIL in pipeline/publish/publish_prep.py must match')
 
-print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases)')
+# The team, the claims ledger and the training loop (channel/TEAM.md, evals/README.md; on trial since 13 Dec 2026).
+import yaml
+SPECIALISTS = ['showrunner', 'scout', 'source-researcher', 'story-editor', 'scriptwriter', 'fact-checker', 'cold-reviewer', 'art-director',
+               'voice-producer', 'render-engineer', 'qc-inspector', 'packager', 'compliance-officer', 'analyst', 'coach']
+READ_ONLY = {'fact-checker', 'cold-reviewer', 'compliance-officer', 'qc-inspector'}      # reviewers report; they never edit
+team = (ROOT / 'channel/TEAM.md').read_text()
+levels = (yaml.safe_load((ROOT / 'evals/levels.yaml').read_text()) or {}).get('agents') or {}
+for name in SPECIALISTS:
+    f = ROOT / '.claude/agents' / f'{name}.md'
+    if not f.exists(): fails.append(f'team: .claude/agents/{name}.md is missing'); continue
+    text = f.read_text()
+    try: fm = yaml.safe_load(text.split('---')[1])
+    except Exception as e: fails.append(f'team: {name}.md front matter does not parse: {str(e)[:80]}'); continue
+    if fm.get('name') != name or not fm.get('description') or fm.get('model') not in ('opus', 'sonnet', 'haiku'): fails.append(f'team: {name}.md needs name (= file name), description and model')
+    tools = {t.strip() for t in str(fm.get('tools', '')).split(',') if t.strip()}
+    if name in READ_ONLY and (not tools or tools & {'Write', 'Edit', 'MultiEdit', 'NotebookEdit'}): fails.append(f'team: {name} is a reviewer and must have a tool list with no Write or Edit')
+    for part in ('**Job:**', '**Owns:**', '**Never:**', '**Before you hand off:**', '**Done when:**', '**Hand off to:**', '**Checked by:**', '**Your numbers:**'):
+        if part not in text: fails.append(f'team: {name}.md has no {part} line')
+    if f'**{name}**' not in team: fails.append(f'team: {name} has no row in channel/TEAM.md')
+    if name not in levels: fails.append(f'team: {name} has no level in evals/levels.yaml')
+sys.path.insert(0, str(ROOT / 'scripts'))
+import engine as _engine
+for _, who in _engine.AGENTS:
+    for name in re.findall(r'[a-z]+(?:-[a-z]+)*', re.sub(r'\(.*?\)', '', who)):
+        if name not in ('then', 'and') and name not in SPECIALISTS: fails.append(f'engine: AGENTS names "{name}", which is not a specialist in .claude/agents/')
+# The golden tests (our own past mistakes as test cases) must pass, and the lessons index must be current.
+r = subprocess.run([sys.executable, str(ROOT / 'scripts/evals.py'), 'run', '--quiet'], capture_output=True, text=True)
+if r.returncode: fails.append('golden tests fail (python3 scripts/evals.py run):\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-700:])
+GOLDEN = (re.search(r'(\d+) of (\d+) cases pass', r.stdout) or [None, '?', '?'])[2]
+r = subprocess.run([sys.executable, str(ROOT / 'scripts/evals.py'), 'lessons'], capture_output=True, text=True)
+if r.stdout.strip() != (ROOT / 'evals/LESSONS_INDEX.md').read_text().strip(): fails.append('evals/LESSONS_INDEX.md is stale: run python3 scripts/evals.py lessons --write')
+# Every claims ledger in the repo must load and agree with its script (a ledger that has drifted from the script is worse than none).
+for led in sorted((ROOT / 'content').glob('2*/claims.yaml')):
+    r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(led.parent), '--stage', 'script', '--json'], capture_output=True, text=True)
+    try: bad = [m for l, m in json.loads(r.stdout)['lines'] if l == 'FAIL' and m.startswith(('CLAIMS', 'QUOTES'))]
+    except ValueError: bad = ['contract_check crashed: ' + r.stderr.strip()[-200:]]
+    fails += [f'{led.parent.name}/claims.yaml: {m[:200]}' for m in bad[:5]]
+for need in ('claims.yaml', 'handoff/_note.md'):
+    if not (T / need).exists(): fails.append(f'template: content/_template/{need} is missing')
+if yaml.safe_load((T / 'claims.yaml').read_text()).get('claims') != []: fails.append('template: claims.yaml must start with no rows (claims: [])')
+
+print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
 sys.exit(1 if fails else 0)
