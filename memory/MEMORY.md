@@ -73,6 +73,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-13 · Empty yt-dlp search = failed request, not zero demand; retry _(content-guide-2026-12-13, claude-opus-5-5)_
 - 2026-12-13 · Crowding counts (videos over 500K) change with search wording; use 2-3 phrasings _(content-guide-2026-12-13, claude-opus-5-5)_
 - 2026-12-14 · Account skill needs its scripts bundled; prevideo.py now writes to $YTR_REPO, the repo, or the current folder _(skill-yt-video-research-account, claude-opus-5-5)_
+- 2026-12-14 · A new decision (content mix) left the old numbers in 5 other files; grep for the old figure after any decision _(repo-audit, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

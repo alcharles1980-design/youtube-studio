@@ -5,10 +5,10 @@ Also in the Claude Doc "Video blueprints": https://claude.ai/artifact/BANREX79E3
 
 | # | Category | Share of long videos | Length | File |
 |---|---|---|---|---|
-| 1 | Company stories | ~20% | 12-16 min | 1-company-stories.md |
-| 2 | Famous investor stories | ~20% | 12-18 min | 2-famous-investors.md |
-| 3 | Markets and investing explained | ~40% | 9-16 min | 3-markets-investing-explained.md |
-| 4 | Economy news | ~20% | 12-15 min | 4-economy-news.md |
+| 1 | Company stories | main pillar | 12-16 min | 1-company-stories.md |
+| 2 | Founders and investors | main pillar | 12-18 min | 2-famous-investors.md |
+| 3 | Markets and investing explained | small extra | 9-16 min | 3-markets-investing-explained.md |
+| 4 | Economy news | small extra | 12-15 min | 4-economy-news.md |
 | 5 | Shorts | 2-3 per long video | 30-60 s | 5-shorts.md |
 | 6 | Money disasters (13 Dec 2026) | main pillar | 12-16 min | 6-money-disasters.md |
 

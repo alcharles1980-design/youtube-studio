@@ -1,4 +1,4 @@
-# Blueprint 4: Economy news (about 20% of videos)
+# Blueprint 4: Economy news (a small extra since 13 Dec 2026; see channel/CONTENT_GUIDE.md)
 
 **Goal:** explain a big move within 48 hours: what happened, why, what it means for ordinary savers, and what to watch.
 **Length:** 12-15 min. **Proven by:** Casual Finance "The New American Housing Crisis Has Landed" (2.4M views),

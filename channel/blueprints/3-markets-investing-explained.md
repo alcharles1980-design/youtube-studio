@@ -1,4 +1,4 @@
-# Blueprint 3: Markets and investing explained (about 40% of videos)
+# Blueprint 3: Markets and investing explained (a small extra since 13 Dec 2026; see channel/CONTENT_GUIDE.md)
 
 **Goal:** make one money idea click for good. Evergreen: these keep earning for years.
 **Length:** 9-16 min. **Proven by:** Lock Stock Finance "If You Don't Understand Bonds, You Don't Understand Money" (3.1M views),
