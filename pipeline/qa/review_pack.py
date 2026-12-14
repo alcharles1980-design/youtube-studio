@@ -10,8 +10,9 @@ usage: python3 pipeline/qa/review_pack.py content/<folder> VIDEO.mp4 [--out DIR]
 What goes in:
   1. the opening (45 s by default), whole;
   2. one clip from every chapter, at its riskiest moment;
-  3. the riskiest moments left, until --clips is reached;
+  3. the riskiest moments left;
   4. the end card.
+--clips N = N short clips after the opening, the end card being the last of them (default 11: 12 clips with the opening).
 What makes a moment risky (each adds to its score):
   seam      a chapter starts (the picture and the line must change together)          3
   flag      the listen-back or the file check flagged it (the newest audits/*_qa_report_*.json)   HIGH 4, MEDIUM 2
@@ -105,7 +106,7 @@ def plan(sents, ev, total, n_clips, opening, clip):
     for c in cands:                                                      # then the riskiest left
         if len(picked) >= n_clips - 1: break
         if free(centred(c[1])): picked.append(centred(c[1]))
-    out = [dict(start=0.0, dur=float(opening), why=['the opening, whole'], sec=sents[0]['sec'])]
+    out = [dict(start=0.0, dur=float(opening), why=['the opening, whole'], sec=sents[0]['sec'])] if opening > 0 else []
     for start in sorted(picked):
         sc, inside = score(start)
         kinds = list(dict.fromkeys(e[1] for e in sorted(inside, key=lambda e: -e[2])))

@@ -31,8 +31,10 @@ video-watching model found 0 of 4: that is why no model is the last word on a fi
 - **Escaped problems:** problems in an agent's work that a later stage or Albert found.
 - **Rounds per gate.**
 The showrunner logs one row each time a checklist section is finished:
-`python3 scripts/evals.py log <video folder> "<section>" <agent> rounds=N [escaped=N found_by=who note="..."]`
-(`evals/gate_log.csv`). The pilot was not measured gate by gate; the log starts with video 2.
+`python3 scripts/evals.py log <video folder> "<section>" <agent> rounds=N` (`evals/gate_log.csv`). When a later stage or
+Albert finds a problem in that section's work, one more row, with the same section name:
+`python3 scripts/evals.py log <video folder> "<section>" <agent> escaped=N found_by=<who> note="..."`; the section
+then no longer counts as passed first time. The pilot was not measured gate by gate; the log starts with video 2.
 
 Targets (from the research; ours to revise once there are real numbers):
 | | Pilot | Videos 2-3 | Video 5 | Video 10 |

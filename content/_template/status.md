@@ -49,7 +49,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
 - [ ] Check stills (`render_video.py --stills`, `pipeline/qa/stills_prep.py`) of every scene and either side of every chapter break looked at against SCRIPT_FLAWS E (P20, P21); no card hidden behind a headline or name card
 - [ ] Captions, cards, chart labels and sources match the script sentence by sentence (rule R12); on-screen words still match after every script edit
-- [ ] `python3 pipeline/qa/contract_check.py content/<folder>` (on trial): 0 FAIL before any render (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; timings match the lines)
+- [ ] `python3 pipeline/qa/contract_check.py content/<folder>` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; a quote card's words are the source's; the TIMINGS line only warns until the voice exists)
 - [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
 - [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
 
@@ -61,6 +61,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to, take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
 - [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
 - [ ] Seam and hold check run again on pages built from the real voice timings
+- [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
 
 ## 8. Opening test (gate 9)
 - [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening`; **Albert approved the opening** (date)

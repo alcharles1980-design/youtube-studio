@@ -5,10 +5,12 @@ log of how each gate went, and a scorecard per specialist agent.
 usage:
   python3 scripts/evals.py run [--quiet]        run every golden set in evals/golden/ (exit 1 if a case fails)
   python3 scripts/evals.py lessons [--write]    every logged lesson and what holds it: a check, a test, or only words
-  python3 scripts/evals.py log VIDEO SECTION AGENT rounds=N [escaped=N] [found_by=WHO] [note="..."]
+  python3 scripts/evals.py log VIDEO SECTION AGENT rounds=N [note="..."]
                                                  one row in evals/gate_log.csv when a checklist section is finished
-                                                 (rounds = how many tries the gate took; escaped = problems a LATER stage
-                                                 or Albert found in this stage's work)
+                                                 (rounds = how many tries its gate took; 1 = passed first time)
+  python3 scripts/evals.py log VIDEO SECTION AGENT escaped=N found_by=WHO [note="..."]
+                                                 later, when a LATER stage or Albert finds N problems in that section's
+                                                 work: the section then no longer counts as passed first time
   python3 scripts/evals.py scorecard             per agent: first-pass yield, problems that got past it, its level
 
 A golden case is one line of YAML: the input, what must happen, and the lesson it came from. Code graders only here;
@@ -93,17 +95,19 @@ def log(a):
     kv = dict(x.split('=', 1) for x in a[3:] if '=' in x)
     if not (ROOT / 'content' / a[0]).is_dir(): sys.exit(f'evals: no video folder content/{a[0]}')
     if not (ROOT / '.claude/agents' / f'{a[2]}.md').exists(): sys.exit(f'evals: no agent named {a[2]} in .claude/agents/')
-    try: rounds, escaped = int(kv.get('rounds', '')), int(kv.get('escaped', 0))
+    try: rounds, escaped = (int(kv['rounds']) if 'rounds' in kv else None), int(kv.get('escaped', 0))
     except ValueError: sys.exit('evals: rounds= and escaped= are whole numbers (rounds=1 means it passed first time)')
-    if rounds < 1 or escaped < 0: sys.exit('evals: rounds starts at 1; escaped cannot be negative')
-    row = dict(date=datetime.date.today().isoformat(), video=a[0], section=a[1], agent=a[2], rounds=rounds, first_pass='yes' if rounds == 1 and not escaped else 'no',
-               escaped=escaped, found_by=kv.get('found_by', ''), note=kv.get('note', ''))
+    if rounds is None and escaped < 1: sys.exit('evals: give rounds=N when a section is finished, or escaped=N found_by=WHO when a later stage finds problems in it')
+    if (rounds is not None and rounds < 1) or escaped < 0: sys.exit('evals: rounds starts at 1; escaped cannot be negative')
+    if escaped and not kv.get('found_by'): sys.exit('evals: escaped=N needs found_by=WHO (the stage or person that found it)')
+    row = dict(date=datetime.date.today().isoformat(), video=a[0], section=a[1], agent=a[2], rounds='' if rounds is None else rounds,
+               first_pass='' if rounds is None else ('yes' if rounds == 1 and not escaped else 'no'), escaped=escaped, found_by=kv.get('found_by', ''), note=kv.get('note', ''))
     new = not LOG.exists()
     with open(LOG, 'a', newline='') as f:
         w = csv.DictWriter(f, fieldnames=COLS, lineterminator='\n')
         if new: w.writeheader()
         w.writerow(row)
-    print(f"logged: {a[0]} / {a[1]} / {a[2]}: {rounds} round(s), {escaped} escaped")
+    print(f"logged: {a[0]} / {a[1]} / {a[2]}: " + (f'{rounds} round(s)' if rounds is not None else 'found later') + (f', {escaped} escaped (found by {kv["found_by"]})' if escaped else ''))
     return 0
 
 
@@ -114,9 +118,11 @@ def scorecard():
     agents = sorted(p.stem for p in (ROOT / '.claude/agents').glob('*.md') if p.stem in (levels.get('agents') or {}))
     print(f"{'agent':20} {'level':16} {'gates':>5} {'first pass':>11} {'avg rounds':>11} {'escaped':>8} {'videos':>7}")
     for a in agents:
-        r = [x for x in rows if x['agent'] == a]
-        fp = sum(x['first_pass'] == 'yes' for x in r)
-        print(f"{a:20} {str(levels['agents'][a]):16} {len(r):5} {(f'{100 * fp / len(r):.0f}%' if r else '-'):>11} {(f'{sum(int(x['rounds']) for x in r) / len(r):.1f}' if r else '-'):>11} {sum(int(x['escaped'] or 0) for x in r):8} {len({x['video'] for x in r}):7}")
+        mine = [x for x in rows if x['agent'] == a]
+        r = [x for x in mine if x['rounds']]                                                       # a finished section; rows without rounds are later finds
+        late = {(x['video'], x['section']) for x in mine if int(x['escaped'] or 0)}                  # sections where something got past
+        fp = sum(x['first_pass'] == 'yes' and (x['video'], x['section']) not in late for x in r)
+        print(f"{a:20} {str(levels['agents'][a]):16} {len(r):5} {(f'{100 * fp / len(r):.0f}%' if r else '-'):>11} {(f'{sum(int(x['rounds']) for x in r) / len(r):.1f}' if r else '-'):>11} {sum(int(x['escaped'] or 0) for x in mine):8} {len({x['video'] for x in mine}):7}")
     if not rows: print('\nNo gates logged yet: the log starts with video 2 (the pilot was not measured gate by gate).')
     print('\nLevels and the rules for moving up or down: evals/README.md.')
     return 0
