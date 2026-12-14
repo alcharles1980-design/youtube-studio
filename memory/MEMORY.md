@@ -85,6 +85,9 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · A guard that reads tool names must split camelCase and read words in any order (insert_video, uploadVideo); run it over every real connector tool name in the session (196 names -> exactly the 8 that publish). _(system-review, claude-fable-5-2)_
 - 2026-12-14 · YouTube 2026: from 1 Feb 2027 the Partner Programme needs 8,000 watch hours; the 16 Jul 2026 clarification names AI personas on finance as unable to earn. We never advise and the narrator never poses as a person or expert (channel/POLICY.md re-check). _(system-review, claude-fable-5-2)_
 - 2026-12-14 · A storage review must list what is actually in the store, not only what the repo says: superseded previews and test renders had no clean-up step _(media-prune, claude-fable-5-2)_
+- 2026-12-14 · voice/sentences.json is in voice time; video time needs the hook's length added (review pack first cut in the wrong place) _(specialist-agents, unknown)_
+- 2026-12-14 · a repo-level check must pass on a folder made a minute ago from the template, or it blocks the push that claims a video (fresh review finding 1) _(specialist-agents, unknown)_
+- 2026-12-14 · number parsing: 10,000 split in two and 17% lost its sign in the first contract check; golden cases now hold both _(specialist-agents, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_

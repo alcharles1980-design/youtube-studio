@@ -64,6 +64,22 @@ and voice models the report lists; other projects' star counts and release dates
 | By video 10 | Retention curve by API mapped to script lines; Test and compare routine; scheduled passes; first level changes | needs the channel, real viewers and API access |
 | By video 30 | A second language; a planted-flaw test before any video-watching model is trusted; split or merge agents by the numbers | needs English working first |
 
+## The fresh review before the merge (a new agent that had seen none of the work; 10 real findings, all fixed)
+| # | What it found | What changed |
+|---|---|---|
+| 1 | The repo check failed on any video folder just made from the template (empty ledger), which would have blocked the push that claims a video | a ledger is enforced once its script-stage box is ticked; before that only a malformed ledger fails |
+| 2 | Amounts written in words ("half of his savings", "five dollars") passed unseen | listed as warnings to be read (a failure would raise false alarms on turns of phrase) |
+| 3 | A misspelt or partial `scope` switched the check off | a wrong section name fails; a partial ledger warns at the script stage and stops the voice and render stages |
+| 4 | A row's value was never compared with the words it says | compared (speech rounds: within 6%); a value that is not a number fails |
+| 5 | Quotations: single curly quotes unread, a quote could be stitched from two rows | both closed; the policy page now says what the check does not read |
+| 6 | The timings were not checked again before a render | boxes added at the end of the voice section and at the top of the render section |
+| 7 | Read-only agents were told to write notes and tick boxes | they return their report; the showrunner files it and marks the boxes |
+| 8 | "Only the coach changes a skill" contradicted the skill-smith's existing role | reworded: skills keep their route; a specialist never changes its own file |
+| 9 | Problems found later could not be logged without faking a gate | a later find is its own row, against the stage it came from |
+| 10 | All agents started at L1 although the ladder says a new agent is L0 | all start at L0, draft |
+Also from it: "10,000" and "17%" are now read correctly; the lessons index says "tool named" where a guard is not
+proven by a test; the review pack stops if the timing files are missing instead of guessing.
+
 ## Could not be verified (from the report; none of our rules rests on these)
 Current UK and US rules on financial promotions for educational videos; defamation and likeness law for caricatures
 of living people; how "made for kids" classification treats cartoon finance videos; published accuracy of
