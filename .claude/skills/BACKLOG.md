@@ -29,5 +29,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Copy videos to other storage | 1× (last 2026-12-13) | ? | from retro | candidate |
 | Packaging | 1× (last 2026-12-13) | ? | from retro | candidate |
 | Pair each thumbnail with the title it doesn't repeat (ab_test) | 1× (last 2026-12-13) | ? | from retro | candidate |
+| New video hook | 1× (last 2026-12-13) | ? | from retro | candidate |
 
 ## Done

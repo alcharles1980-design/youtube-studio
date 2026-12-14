@@ -29,8 +29,14 @@ same). The cut seeks half a frame early (at exactly a/30 s the cut started one f
 video clock, so a reused paragraph's grain differs from a fresh one's: not visible. Any change to `page_tmpl.html` re-films
 everything.
 
-**PILOT-ONLY scene kinds (13 Dec 2026, cold-start test): their words and numbers are written into `page_tmpl.html`, not
-taken from the spec, so on another topic they would put Buffett text on screen.** Do not use `timeline`, `float`,
-`ruler`/`rulerv`, `years`, `formula`, `paper` (the paper card) or `endcard` on another video until they read their
-text, data and sources from the spec (open item in projects/youtube-studio/ROADMAP.md, "Before video 2"). Every other
-kind takes all its text from the spec.
+**Scene kinds that draw words or numbers take them from the spec (13 Dec 2026)**; `build.py` stops and lists any missing field.
+A later step of the same kind may leave them out (carried forward). Fields:
+- `timeline`: title, items [[year, label], ...] (up to 6)
+- `float`: title, items [[label, value, value text, delay s], ...], max, src; optional note (under the first bar); last bar red
+- `ruler`: label, lo, hi, mid, good, bad; then `rulerv`: v (reads the ruler's fields)
+- `years`: n, good, label
+- `formula`: src, a, b
+- `paper`: journal, title, authors
+- `endcard`: next; optional f (the Analyst's face)
+The only fixed words left in `page_tmpl.html` are the end card's 'NEXT VIDEO' and 'Educational only. Not investment advice.'
+The starter `content/_template/visuals/spec.py` shows every kind.

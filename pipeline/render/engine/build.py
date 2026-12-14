@@ -15,6 +15,25 @@ rows = json.load(open(video / 'voice/sentences.json'))
 body = sorted(set(r['p'] for r in rows if r['p'] >= HOOK_P))
 assert len(body) == len(SPEC), f'spec has {len(SPEC)} entries but the script has {len(body)} paragraphs after the hook'
 T0 = min(r['t0'] for r in rows if r['p'] == HOOK_P)
+# Scene kinds that draw words or numbers must get them from the spec (13 Dec 2026: they used to carry the pilot's Buffett
+# text inside page_tmpl.html). A later step of the same kind in the video may leave the data out: it is carried forward.
+NEEDS = {'ruler': ['label', 'lo', 'hi', 'mid', 'good', 'bad'], 'years': ['label', 'n', 'good'], 'timeline': ['title', 'items'],
+         'float': ['title', 'src', 'max', 'items'], 'formula': ['src', 'a', 'b'], 'paper': ['journal', 'title', 'authors'],
+         'endcard': ['next']}
+OPTIONAL = {'float': ['note'], 'endcard': ['f']}   # carried forward too, but not required
+CARRY = {'rulerv': 'ruler'}
+last, problems = {}, []
+for k_, spec in enumerate(SPEC):
+    for i_, step in enumerate(spec['steps']):
+        for o in step:
+            kind = CARRY.get(o.get('k'), o.get('k'))
+            if kind not in NEEDS: continue
+            for f in NEEDS[kind] + OPTIONAL.get(kind, []):
+                if f not in o and f in last.get(kind, {}): o[f] = last[kind][f]
+            miss = [f for f in NEEDS[kind] if f not in o and not (o.get('k') == 'rulerv')]
+            if miss: problems.append(f'spec entry {k_} step {i_}: "{o["k"]}" needs {miss}')
+            if o.get('k') != 'rulerv': last[kind] = o
+assert not problems, 'spec is missing scene data (see pipeline/render/engine/README.md):\n' + '\n'.join(problems)
 beats = []
 for k, (spec, p) in enumerate(zip(SPEC, body)):
     sents = [r for r in rows if r['p'] == p]

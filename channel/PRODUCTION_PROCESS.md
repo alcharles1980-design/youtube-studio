@@ -48,7 +48,7 @@ Everything else Claude does and records in the repo, the same day.
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
 | 12 | Voice | Claude | `launch_job.py` (four takes, about $1.40), `pick_takes.py`, `hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body; seam check again on real timings | `voice/`, audio on Hugging Face | 0 NUMBER?; every flag listened to |
-| 13 | Opening test | Claude, **Albert approves** | the first 45 s with punches and effects (`hook_punch.json`, `sfx.py`) | an opening test file | **Albert approves the opening** |
+| 13 | Opening test | Claude, **Albert approves** | the first 45 s with punches and effects (`hook_punch.json`, `sfx.py`): `render_video.py VIDEO WORK --opening` | an opening test file | **Albert approves the opening** |
 
 ## Phase 5. Render and quality (gates 10-10d)
 | # | Step | Who | Do | Output | Done when |

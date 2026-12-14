@@ -37,7 +37,7 @@ SPEC = [
    [{'k': 'stamp', 't': 'UNDERWRITING PROFIT', 'c': 'red', 'x': 600, 'y': 820, 'r': -3}],
  ]),
  dict(bg='insurer_office', cam=(1.05, 1.2, 0.2, 0), steps=[
-   [{'k': 'ruler'}],
+   [{'k': 'ruler', 'label': 'COMBINED RATIO = (CLAIMS + COSTS) DIVIDED BY PREMIUMS', 'lo': 80, 'hi': 120, 'mid': 100, 'good': 'PROFIT', 'bad': 'LOSS'}],
    [{'k': 'rulerv', 'v': 96}],
    [{'k': 'rulerv', 'v': 104}],
  ]),
@@ -67,7 +67,7 @@ SPEC = [
  ]),
  dict(bg='paper', steps=[
    [{'k': 'kin', 't': 'NOT EVERY YEAR'}],
-   [{'k': 'years', 'n': 38, 'good': 19}, {'k': 'src', 't': 'Source: Berkshire 2004 shareholder letter'}, {'k': 'note', 't': 'About half of 38 years: illustration of the share, not the actual years'}],
+   [{'k': 'years', 'n': 38, 'good': 19, 'label': '38 YEARS IN INSURANCE (TO 2004): GREEN = UNDERWRITING PROFIT'}, {'k': 'src', 't': 'Source: Berkshire 2004 shareholder letter'}, {'k': 'note', 't': 'About half of 38 years: illustration of the share, not the actual years'}],
    [{'k': 'card', 'kick': 'IN THE OTHER YEARS', 'big': 'FLOAT COST SOMETHING', 'x': 1100, 'y': 760}],
  ]),
  dict(bg='industry', cam=(1.0, 1.15, 0.3, 0), steps=[
@@ -132,7 +132,7 @@ SPEC = [
    [{'k': 'card', 'kick': 'HIS ESTIMATE OF THE COST', 'big': '≈ $100 BILLION', 'x': 560, 'y': 640}, {'k': 'src', 't': 'Source: Berkshire 2014 shareholder letter'}],
  ]),
  dict(bg='paper', steps=[
-   [{'k': 'timeline', 'show': ['1951', '1967']}],
+   [{'k': 'timeline', 'show': ['1951', '1967'], 'title': 'THEN HE KEPT ADDING ENGINES', 'items': [['1951', 'GEICO VISIT'], ['1967', 'NATIONAL INDEMNITY'], ['1976', 'GEICO RESCUE'], ['1986', 'AJIT JAIN'], ['1996', 'ALL OF GEICO'], ['1998', 'GENERAL RE']]}],
  ]),
  dict(bg='newsroom_1976', cam=(1.0, 1.15, 0.1, 0), steps=[
    [{'k': 'kin', 't': '1976: GEICO IS IN TROUBLE'}],
@@ -164,7 +164,7 @@ SPEC = [
    [{'k': 'stamp', 't': 'MORE POLICIES, BIGGER PILE', 'c': 'red', 'x': 640, 'y': 760, 'r': -3}],
  ]),
  dict(bg='paper', steps=[
-   [{'k': 'float', 'show': 1}],
+   [{'k': 'float', 'show': 1, 'title': "BERKSHIRE'S FLOAT, $ BILLIONS (TO SCALE)", 'src': 'Sources: Berkshire letters 2004, 2012; 2010 10-K; annual report 2025; Business Insurance 1999', 'max': 176, 'note': 'too small to see', 'items': [['1967', 0.02, '$20M', 0], ['1998', 22.8, '$22.8B', 1.0], ['2004', 46.1, '$46.1B', 3.0], ['2010', 66, '$66B', 5.0], ['2012', 73, '$73B', 6.5], ['2025', 176, '$176B', 0.3]]}],
    [{'k': 'float', 'show': 5, 'from': 1, 'at': [0.3, 0.45, 0.62, 0.85]}],
    [{'k': 'stamp', 't': '2012: 10TH UNDERWRITING PROFIT IN A ROW', 'c': 'ink', 'x': 560, 'y': 330, 'r': -2}],
    [{'k': 'float', 'show': 6, 'from': 5, 'at': [0.55]}],
@@ -196,7 +196,7 @@ SPEC = [
  dict(bg='study', cam=(1.0, 1.2, -0.3, -0.2), chapter=(3, 'WHAT THE RESEARCHERS FOUND'), steps=[
    [{'k': 'stamp', 't': 'HIS PICKS, OR THE MONEY?', 'c': 'ink', 'x': 760, 'y': 560, 'r': -3, 'frac': 0.55}],   # bridge line (M19); chapter title alone first (P21); no headline strip: it would cover the paper card
    [],
-   [{'k': 'paper'}],
+   [{'k': 'paper', 'journal': 'Financial Analysts Journal · 2018', 'title': "Buffett's Alpha", 'authors': 'Andrea Frazzini, David Kabiller &amp; Lasse Heje Pedersen'}],
    [{'k': 'stamp', 't': 'WHERE DID THE EXTRA RETURN COME FROM?', 'c': 'red', 'x': 780, 'y': 820, 'r': -2}],
  ]),
  dict(bg='quant_office', cam=(1.0, 1.15, 0, 0), steps=[
@@ -236,7 +236,7 @@ SPEC = [
    [{'k': 'jar', 'a': 'PROFITABLE, STEADY, WELL RUN', 'b': 'TEND TO BEAT THE MARKET', 'x': 980}],
  ]),
  dict(bg='engine', cam=(1.3, 1.45, -0.5, 0.05), steps=[
-   [{'k': 'formula'}],
+   [{'k': 'formula', 'src': 'SOURCE: FAJ 2018', 'a': 'CHEAP + SAFE + QUALITY', 'b': '× ≈1.7 LEVERAGE'}],
    [{'k': 'stamp', 't': 'EXTRA RETURN: NO LONGER SIGNIFICANT', 'c': 'ink', 'x': 150, 'y': 820, 'r': -2}],
    [{'k': 'stamp', 't': '"NEITHER LUCK NOR MAGIC"', 'c': 'red', 'x': 1060, 'y': 720, 'r': -3}],
  ]),
@@ -317,6 +317,6 @@ SPEC = [
    [{'k': 'stamp', 't': 'TELL US BELOW', 'c': 'red', 'x': 700, 'y': 840, 'r': -2}],
  ]),
  dict(bg='paper', end=True, steps=[
-   [{'k': 'endcard'}],
+   [{'k': 'endcard', 'next': 'WHAT HAPPENS TO BERKSHIRE HATHAWAY NOW BUFFETT IS GONE?', 'f': 'calm'}],
  ]),
 ]

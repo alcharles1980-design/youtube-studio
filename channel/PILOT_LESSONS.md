@@ -62,7 +62,7 @@ same session.
 | 36 | **Pictures held still 6-8 s right before a chapter cut** (v5, 10:15 and 13:07) | Albert (10:15); final_check (13:07, missed by Albert) | P20; `seam_stills.py` hold map before render (HIGH into a chapter); `final_check.py` after | Auto (gates 7b, 10b) |
 | 37 | **A muddy chapter change: old scene, new card and chapter label fading together** (v5, 10:19) | Albert | P21; each chapter's first cards arrive after the cut (`frac` ~0.15); seam sheets at every break | Gate 7b |
 | 38 | A headline strip covering the paper card in the v6 draft (P51) | seam stills before render | P5, P19; seam sheets | Gate 7b |
-| 39 | The pilot's numbers and words written into the shared engine's scene kinds (timeline, float, ruler, years, formula, paper, endcard) (v4) | cold-start test | engine README "PILOT-ONLY scene kinds"; ROADMAP "Before video 2" | Manual (open) |
+| 39 | The pilot's numbers and words written into the shared engine's scene kinds (timeline, float, ruler, years, formula, paper, endcard) (v4) | cold-start test | scene kinds read their data from the spec; `build.py` stops on a missing field (13 Dec 2026) | Automatic |
 
 ## 5. Tools and process
 | # | What went wrong | Found by | Guard now |

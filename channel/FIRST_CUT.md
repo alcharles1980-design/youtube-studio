@@ -53,7 +53,7 @@ plus Albert's time after the cut. Push every check as early as it can go.
 - [ ] Then run `seam_stills.py` again on pages built from the real timings, if it last ran on estimates.
 
 ## Opening test, render and the cut Albert sees (gates 9-10d)
-- [ ] 45-second opening test; Albert approves.
+- [ ] 45-second opening test (`render_video.py VIDEO WORK --opening`); Albert approves.
 - [ ] `render_video.py VIDEO WORK --chunks` (the final-file check runs at the end).
 - [ ] `final_check.py`: 0 CRITICAL, 0 HIGH. Its holds should match the seam check's; if one is new, find out why.
 - [ ] `qa_report.py` with the final check and both listen-backs: 0 CRITICAL, 0 HIGH. Answer every MEDIUM in `status.md`.
