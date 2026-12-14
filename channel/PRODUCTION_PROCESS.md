@@ -18,7 +18,7 @@ Everything else Claude does and records in the repo, the same day.
 **Running this process continuously with agents** (the board, the next step, the brakes, how to ask Albert):
 `channel/ENGINE.md` and `python3 scripts/engine.py board`. **The target in numbers and what to do after publishing:**
 `channel/GROWTH.md`. **The one-time channel setup:** `channel/LAUNCH.md`. Added 13 Dec 2026 (system review): three
-steps were added (17b, 19b, 22b), step 1 names the command that makes the folder, and step 20 says in words what it
+steps were added (17b, 18c, 19b, 22b), step 1 names the command that makes the folder, and step 20 says in words what it
 already meant (Albert posts and pins; Claude drafts); no other step was changed.
 
 ## Phase 0. Ideas (ongoing, monthly)
@@ -69,6 +69,7 @@ already meant (Albert posts and pins; Claude drafts); no other step was changed.
 | 17 | Package | Claude, **Albert approves** | `channel/PACKAGING.md`: thumbnails A and B (layout 6; drawn caricature, `thumb_b.py`), description, 8-15 tags, 3 hashtags, chapters, pinned comment, A/B pairs | `metadata.json`, `UPLOAD.md`, `thumbnail/`, `packaging.md` | `package_check.py` 0 FAIL; **Albert approves** |
 | 17b | Safety, captions and upload extras (gate 11b), **before Albert's package approval in step 17** | Claude, then a fresh agent | `python3 pipeline/publish/publish_prep.py content/<folder>` (captions from the voice timings; end screen, ad breaks, AI-question facts into UPLOAD.md); `python3 pipeline/qa/safety_check.py content/<folder>`; `pipeline/qa/compliance_review_prompt.md` | `captions.srt`, the "Upload-day extras" block in `UPLOAD.md`, `audits/<date>_compliance_review.md` | 0 FAIL; every WARN answered in `status.md`; the review says "Clear to publish" |
 | 18 | Store and export | Claude | upload files to Hugging Face and update `media.json`; `python3 scripts/export_video.py index`; `export_video.py video <folder> OUT` for other storage; merge the branch | content/INDEX.md, the Master Library copy | INDEX shows nothing missing |
+| 18c | Clear old media (after every new version, and once the cut is final) | Claude plans, **Albert says yes** | `python3 scripts/media_prune.py plan content/<folder>`: keeps `final/`, `voice/` and the newest phone preview; lists older previews and test renders. Send him the list; only on his yes, `apply ... --yes` | Hugging Face holds only what is needed; `media.json` matches | the plan shows nothing left to delete |
 | 19 | Upload | **Albert** (until the API audit) | YouTube Studio: upload `upload-1080p.mp4`; title A; description; tags; thumbnail A; Education category; not made for kids; altered/synthetic label as UPLOAD.md says; add to the playlist; end screen; schedule or publish; then A/B Testing, "Title and thumbnail", with the two pairs from `metadata.json` | the video id in status.md | **Albert publishes** |
 | 19b | After-upload checks | Claude with Albert | the video's UPLOAD.md extras, "After publishing": audience still "not made for kids", captions track live, playlist, end screen, pinned comment, A/B test started | the video id in `status.md` | every line confirmed by Albert |
 

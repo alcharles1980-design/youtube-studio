@@ -31,7 +31,7 @@ is still not the ceiling (scorecard 80, hook question at 37 s). A new video's **
 `channel/FIRST_CUT.md` is the playbook for passing every gate first time: bridge lines and last-line pictures planned in
 the outline, KNOWN-WRONG empty, scorecard 85+ in round 1, `frac` steps on every chapter's last line and first cards, and
 **gate 7b `pipeline/qa/seam_stills.py WORK` before the render** (the page filmed at 5 fps and measured like the file: 0
-holds into a chapter; seam sheets at every break looked at). `channel/PILOT_LESSONS.md` lists all 57 mistakes from v1 to
+holds into a chapter; seam sheets at every break looked at). `channel/PILOT_LESSONS.md` lists all 58 mistakes from v1 to
 v6 with the guard that now stops each; a new mistake gets a row there and in SCRIPT_FLAWS the same day.
 
 ## 1. The locked identity

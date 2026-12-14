@@ -5,10 +5,11 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 ## Videos
 | Video | Stage (first open box) | Next step | Who | Boxes done / open / waived |
 |---|---|---|---|---|
-| [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION... | Albert | 46 / 11 / 2 |
+| [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION... | Albert | 46 / 12 / 2 |
 
 ## Waiting on Albert now
 - `2026-12-12-buffett-real-engine`: Albert decides the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his own wealth, but the $176 billion is Berkshire's float. Suggested: "BUFFETT'S BORROWED / $176 BILLION". Also his choice: a neutral face for the mascot on thumbnail B (finding 6)
+- `2026-12-12-buffett-real-engine`: Old media cleared (process step 18c): plan of 13 Dec 2026 lists 5 files, 387 MB (previews v3, v4, v5; two test renders); Albert said yes to the list; `apply --yes` run
 - Which topic starts next? The launch order says #11: How Jensen Huang Turned $40,000 Into NVIDIA (PRODUCTION_PROCESS step 0b: Albert says which).
 - (later, in order: 3 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).

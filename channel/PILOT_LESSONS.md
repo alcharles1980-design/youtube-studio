@@ -85,6 +85,7 @@ same session.
 | 55 | A lesson said as an instruction to the viewer ("Know what your money costs you, and never put yourself...") (v6) | fresh compliance review | `safety_check.py` flags instructions to the viewer about their money; lessons are said as what the story shows (POLICY.md re-check, section 2) |
 | 56 | The clip that is the channel's voice (`fenrir_ref.wav`) existed only in one workspace and a test dataset, and was git-ignored: a fresh clone could not voice a video (found 13 Dec) | system review | the clip is in git and backed up in the media dataset (`brand/voice/`); `launch_job.py` fetches it when missing |
 | 57 | The repo's own check never ran in CI, the topics list said "Idea" for a finished video, and nothing said what the next step was across videos (found 13 Dec) | system review | `.agent-team.yaml` runs `tests/check_repo.py` in CI and before every push; `scripts/engine.py` reads every status.md; `content/BOARD.md` must be current to merge |
+| 58 | Old versions piled up on Hugging Face (phone copies of v3, v4, v5 and two test renders beside the final v6) and no step cleared them (Albert, 13 Dec: "you missed this") | Albert | process step 18c and a box in every status.md: `scripts/media_prune.py plan`, Albert's yes, then `apply --yes` |
 
 ## 6. What the pilot taught about checking itself
 - **A writer's own pass misses meaning slips.** A fresh agent found 12 REAL problems in a script its writer had passed.
