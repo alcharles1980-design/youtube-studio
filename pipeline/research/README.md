@@ -35,3 +35,6 @@ a CSV per run and a `.swipe.json` in the `yt-viral` skill's `swipe.py` input for
 - Subscriber counts are sometimes missing from list pages (shown as "?").
 - Google Trends is rate-limited and relative inside one call. `ytr.py trends` compares one group of up to 5; `prevideo.py topics` puts any number of names on one scale (anchored on the first) and hides changes on scores below 0.5.
 - Tested 13 Dec 2026 with yt-dlp 2026.12.12 and trendspy 0.1.6 (11 channels in about 50 s; 18 topics in about 2 min).
+
+## Copy in the skill
+`.claude/skills/yt-video-research/scripts/` holds a copy of these scripts for the claude.ai account skill. Change both together and rebuild the package: `bash scripts/package_skill.sh yt-video-research`.
