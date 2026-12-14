@@ -1,6 +1,6 @@
 # Channel voice (from 12 Dec 2026): Chatterbox "voice D"
 Chosen by Albert after a blind-ish comparison (research/voice-test/2026-12-12-naturalness): Chatterbox (Resemble AI,
-MIT licence, commercial use OK), conditioned on our own Kokoro am_fenrir clip (`fenrir_ref.wav`, 12 s). Settings since 13 Dec 2026:
+MIT licence, commercial use OK), conditioned on our own Kokoro am_fenrir clip (`fenrir_ref.wav`, 12 s: **this clip is the channel's voice**; it is kept in git at `pipeline/voice/fenrir_ref.wav` since 13 Dec 2026, with copies on Hugging Face in `Greattests/cu-tts-test` and `Greattests/youtube-studio-media` under `brand/voice/`). Settings since 13 Dec 2026:
 exaggeration 0.65, cfg_weight 0.35 (the job's defaults; 0.45 / 0.4 were the v1-v4 settings). Kokoro (Fenrir 0.9) = free CPU fallback.
 **Standard from 13 Dec 2026 (rule R13, punchy but flowing):** livelier settings (exaggeration 0.65, cfg_weight 0.35),
 FOUR takes of every line, and the takes picked together so the read sounds like one performance.

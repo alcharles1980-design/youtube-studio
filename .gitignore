@@ -12,6 +12,7 @@ learning/REPORT.md
 *.mp4
 *.mov
 *.wav
+!pipeline/voice/fenrir_ref.wav
 *.mp3
 *.onnx
 *.bin

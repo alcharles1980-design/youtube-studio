@@ -33,6 +33,14 @@
 
 ## Key docs
 - `channel/CHANNEL.md` · `pipeline/PIPELINE.md` · `channel/QUALITY_STANDARD.md` (the process) · `research/` · `business/TRACKER.md`
+- `channel/ENGINE.md` (how agents run production) · `channel/GROWTH.md` (the target in numbers; after publishing) · `channel/LAUNCH.md` (channel setup) · `content/BOARD.md` (the live picture)
 
 ## Definition of done for the current phase (Phase 1: setup)
 - Repo set up from agent-team-template, channel bible drafted, pipeline documented, one pilot video folder complete end to end, integrations carded, PR merged by Albert.
+
+## The phase after setup (proposed 13 Dec 2026, system review; Albert confirms)
+- Phase 1 was met on 13 Dec 2026: the pilot is final at v6 (not uploaded: no channel yet).
+- **Launch and run:** the channel exists and the pilot is public (`channel/LAUNCH.md`); the engine (`channel/ENGINE.md`)
+  runs to the first 30 videos (objective 3); every video is logged at 48 hours, 7 days and 28 days
+  (`scripts/scoreboard.py`); done when the Partner Programme bar is reached (`channel/GROWTH.md` section 1) or the
+  30-video review says to change course.

@@ -13,7 +13,7 @@ This script puts both together in one professional, portable layout (Albert, 13 
           01 Final/                 Final_Video_1080p.mp4, Thumbnail.png + .jpg (+ Thumbnail_B), Title_Slide.png,
                                     Supporting_Graphics/ (a still of every chapter opening)
           02 Publish/               YouTube_Title_Description.txt, Title.txt, Description.txt, Tags_and_Hashtags.txt,
-                                    Tags.txt, Chapters.txt, Pinned_Comment.txt, Publishing_Instructions.pdf + .md, metadata.json
+                                    Tags.txt, Chapters.txt, Pinned_Comment.txt, Captions_English.srt, Publishing_Instructions.pdf + .md, metadata.json
           03 Script/                script.md, brief.md, outline.md, drafts/
           04 Voice/                 lines and timings (+ narration audio with --media full)
           05 Visuals/               spec.py, hook_page.py, backgrounds/, thumbnail maker
@@ -53,7 +53,7 @@ STANDARD = [('research/research.md', 'research gate (yt-video-research)'), ('bri
             ('script.md', 'script with Sources'), ('voice/lines.json', 'voice lines'), ('voice/sentences.json', 'voice timings'),
             ('visuals/spec.py', 'picture plan'), ('visuals/hook_page.py', 'hook scenes'), ('thumbnail/thumbnail.png', 'thumbnail A'),
             ('thumbnail/thumbnail-b.png', 'thumbnail B (A/B test)'), ('metadata.json', 'title, description, tags, chapters'),
-            ('UPLOAD.md', 'publishing instructions'), ('packaging.md', 'packaging log (titles, thumbnails, A/B result)'), ('status.md', 'checklist'), ('audits/*qa_report*', 'QA report'),
+            ('UPLOAD.md', 'publishing instructions'), ('packaging.md', 'packaging log (titles, thumbnails, A/B result)'), ('captions.srt', 'captions file (publish_prep.py)'), ('status.md', 'checklist'), ('audits/*qa_report*', 'QA report'),
             ('media.json:final/upload-1080p.mp4', 'final video on Hugging Face')]
 
 
@@ -134,7 +134,7 @@ def export_video(v, out_root, media='light'):
                            capture_output=True, text=True)
         if r.returncode: print('pdf not made (pandoc + wkhtmltopdf needed):', r.returncode)
     # source folders
-    copy(v / 'packaging.md', pub / 'packaging.md')
+    copy(v / 'packaging.md', pub / 'packaging.md'); copy(v / 'captions.srt', pub / 'Captions_English.srt')
     for f in ('script.md', 'brief.md', 'outline.md'): copy(v / f, out / '03 Script' / f)
     copy(v / 'drafts', out / '03 Script' / 'drafts')
     copy(v / 'voice', out / '04 Voice')

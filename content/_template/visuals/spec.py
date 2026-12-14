@@ -26,7 +26,7 @@ HOOK_PARAGRAPHS = 4   # script paragraphs 0..N-1 are the hook: must equal len(SC
 #   {'k': 'paper', 'journal': 'Journal · year', 'title': 'Study title', 'authors': 'Author, Author'}
 #   {'k': 'endcard', 'next': 'THE NEXT VIDEO', 'f': 'calm'} (the last paragraph)
 P = 'paper'
-SPEC = [   # one entry per script paragraph after the hook (the starter script.md has 7: promise, 3 chapters, other side, payoff, close)
+SPEC = [   # one entry per script paragraph after the hook (the starter script.md has 8: promise, 3 chapters, other side, payoff, two close paragraphs)
  dict(bg=P, cam=(1.0, 1.08, 0, 0), steps=[   # Promise
    [{'k': 'kin', 't': 'EXAMPLE: WHAT THIS VIDEO COVERS'}, {'k': 'chap', 'n': 1, 't': 'FIRST CHAPTER'}, {'k': 'chap', 'n': 2, 't': 'SECOND CHAPTER'}, {'k': 'chap', 'n': 3, 't': 'THIRD CHAPTER'}],
  ]),
@@ -49,7 +49,16 @@ SPEC = [   # one entry per script paragraph after the hook (the starter script.m
    [{'k': 'card', 'kick': 'THE ANSWER', 'big': 'THE ANSWER IN FIVE WORDS', 'x': 110, 'y': 330, 'frac': 0.15},
     {'k': 'stamp', 't': 'A LATE STEP', 'c': 'red', 'x': 1100, 'y': 700, 'r': -4, 'frac': 0.6}],
  ]),
- dict(bg=P, cam=(1.0, 1.08, 0, 0), steps=[   # Close
-   [{'k': 'endcard', 'next': 'THE NEXT VIDEO TITLE', 'frac': 0.15}],
+ dict(bg=P, cam=(1.0, 1.08, 0, 0), chapter=(0, 'WHAT TO WATCH'), steps=[   # Close: two things to watch next
+   [{'k': 'blocks', 'items': ['FIRST THING, WITH ITS DATE', 'SECOND THING, WITH ITS DATE'], 'frac': 0.15},
+    {'k': 'stamp', 't': 'A LATE STEP', 'c': 'ink', 'x': 1300, 'y': 470, 'r': -4, 'frac': 0.6}],
+ ]),
+ # The end card paragraph: three sentences (the next-video line, the comment question, the education-only line), so the
+ # end card stays up long enough for YouTube's end screen (aim 15-20 s, proposed: channel/GROWTH.md section 4). One step for each sentence (R1).
+ # 'next' must name the next video in the launch order, or one already public. Keep the stamps clear of the card (x 110-1090).
+ dict(bg=P, cam=(1.0, 1.08, 0, 0), steps=[
+   [{'k': 'endcard', 'next': 'THE NEXT VIDEO TITLE', 'f': 'calm'}],
+   [{'k': 'stamp', 't': 'TELL US BELOW', 'c': 'red', 'x': 1190, 'y': 250, 'r': -3}],
+   [{'k': 'stamp', 't': 'EDUCATION ONLY', 'c': 'ink', 'x': 1190, 'y': 400, 'r': 2}],
  ]),
 ]

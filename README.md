@@ -1,3 +1,16 @@
+# youtube-studio: the Capital Unwrapped channel, made end to end by AI agents
+
+A faceless YouTube channel on companies, the people behind them and money disasters, built to earn views, subscribers and
+advertising income. Everything from topic research to the upload package is made in this repo and checked at fixed gates.
+- **Any agent or person starts at `AGENTS.md`.** The process is `channel/PRODUCTION_PROCESS.md`; the bar is `channel/QUALITY_STANDARD.md`.
+- **Run production:** `channel/ENGINE.md` (`python3 scripts/engine.py board`, then `next`). The board: `content/BOARD.md`.
+- **What to make, and why:** `channel/CONTENT_GUIDE.md`. **The numbers we aim for:** `channel/GROWTH.md`. **Safety:** `channel/POLICY.md`.
+- **Where things stand:** `projects/youtube-studio/STATE.md`. **Check the repo:** `python3 tests/check_repo.py`.
+
+The rest of this page describes the agent-team template this repo is built on.
+
+---
+
 # agent-team-template v5.2: a self-improving base structure for every repo
 
 Any agent, chat or LLM (Claude Code, a claude.ai phone chat, GPT, Gemini, a human) can pick up any project cold, work in parallel without collisions, stay inside enforced guardrails, and **make the system better after every task**.

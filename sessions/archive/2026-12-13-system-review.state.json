@@ -1,0 +1,52 @@
+{
+  "objective": "build a faceless YouTube channel business",
+  "current_task": "system review: the production engine, safety gate, results log, launch list",
+  "project": "youtube-studio",
+  "branch": "system-review",
+  "last_commit": "",
+  "status": "done",
+  "plan": [
+    {
+      "step": "Review the repo against the goal",
+      "owner": "researcher",
+      "done_when": "every stage has an owner, a tool or a written gap",
+      "done": true
+    },
+    {
+      "step": "Re-check YouTube's rules on the web",
+      "owner": "researcher",
+      "done_when": "each fact has a source in channel/POLICY.md",
+      "done": true
+    },
+    {
+      "step": "Build what is missing without changing a gate",
+      "owner": "builder",
+      "done_when": "every new tool has run on the pilot or the template",
+      "done": true
+    },
+    {
+      "step": "Verify and review",
+      "owner": "verifier, reviewer",
+      "done_when": "repo checks pass; fresh-agent findings fixed",
+      "done": true
+    }
+  ],
+  "results": [],
+  "next_step": "python3 scripts/engine.py next",
+  "blockers": [
+    "no YouTube channel exists yet (channel/LAUNCH.md)"
+  ],
+  "needs_albert": [
+    "wording of the pilot's thumbnail A",
+    "channel/LAUNCH.md sections 1-4",
+    "title mix, launch timing, video 2, engine starting values (projects/youtube-studio/STATE.md)"
+  ],
+  "integrations_used": [
+    "huggingface (media dataset: voice reference clip)",
+    "web search"
+  ],
+  "feeds_used": [],
+  "skill_candidates": [],
+  "updated_utc": "2026-12-14T02:25:07Z",
+  "updated_by": "claude-fable-5-2"
+}

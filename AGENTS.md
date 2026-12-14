@@ -13,6 +13,10 @@ notes go back into the repo the same day.
 and what now stops it) before starting a new video.
 **The whole process on one page**: `channel/PRODUCTION_PROCESS.md` (idea to published video and back, who does what).
 **What to make** (pillars, topics, launch order, titles, thumbnails) is in `channel/CONTENT_GUIDE.md`, and every new video starts with the `yt-video-research` skill (gate 1). Title, thumbnails A/B, description, tags and hashtags follow `channel/PACKAGING.md`.
+**Running production continuously (the engine, 13 Dec 2026):** `channel/ENGINE.md`. `python3 scripts/engine.py board` shows
+every video's next step, what is waiting on Albert and the next topics; `next` names the one step to do now; `check` shows
+the brakes. **Safety before publishing:** gate 11b (`pipeline/qa/safety_check.py`; `channel/POLICY.md`, re-checked 13 Dec
+2026). **The target in numbers and the after-publishing rules:** `channel/GROWTH.md`. **Channel setup:** `channel/LAUNCH.md`.
 
 For any AI, not only Claude: a "fresh agent" is a new chat given only the prompt file (e.g.
 `pipeline/qa/cold_review_prompt.md`) and the repo; a `/yt-x` command means "read `.claude/skills/yt-x/SKILL.md` and

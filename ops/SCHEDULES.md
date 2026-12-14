@@ -7,6 +7,8 @@ Every unattended job is listed here, wherever it runs (GitHub Actions, Cloudflar
 | secret-scan-full-history | all | GitHub Actions `secret-scan.yml` | Sun 04:23 | fails the run if any commit leaks a secret | — | GitHub failure email/app | .github/workflows/secret-scan.yml |
 | feed-health | all | GitHub Actions `health.yml` | weekdays 08:40 | GitHub issue if STALE/FAIL | all | GitHub issue → phone | data/CATALOG.md |
 | weekly maintenance | all | Claude scheduled task | Sun | /status, /health, /skills-review report | — | push notification | playbooks/operations/weekly-maintenance.md |
+| engine pass (**OFF: proposed 13 Dec 2026, starts only on Albert's word**) | youtube-studio | Claude scheduled task (a fresh session each time) | daily, time to be chosen | one pass of the production engine: boxes ticked, `content/BOARD.md`, one message | — | the pass's own closing message; a missing message is the alert | channel/ENGINE.md section 7 (the prompt is there) |
+| monthly review (**OFF: proposed**) | youtube-studio | Claude scheduled task | 1st of the month | `scripts/scoreboard.py report`, the demand scan, `business/TRACKER.md` row; policy re-check every second month | — | closing message | channel/GROWTH.md section 6 |
 
 ## Rules
 - Every job writes a heartbeat (a row or file with a timestamp) and has a matching entry in `data/feeds.yaml`, so `/health` notices when it stops.

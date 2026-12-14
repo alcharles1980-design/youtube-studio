@@ -31,5 +31,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Pair each thumbnail with the title it doesn't repeat (ab_test) | 1× (last 2026-12-13) | ? | from retro | candidate |
 | New video hook | 1× (last 2026-12-13) | ? | from retro | candidate |
 | Folder audit | 1× (last 2026-12-13) | ? | from retro | candidate |
+| System review of a repo against a goal | 1× (last 2026-12-13) | ? | from retro | candidate |
 
 ## Done

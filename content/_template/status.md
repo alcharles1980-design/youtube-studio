@@ -2,11 +2,12 @@
 
 **Now:** <stage>. **Waiting on:** <who / what>.
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
-when the check has actually been run; write the date, what was found and the audit file. A box that does not apply: write
-"n/a" and why.
+when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
+an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
+`python3 scripts/engine.py board`, reads these marks). A box with **Albert** in bold is his: prepare it, ask, add "(asked <date>)" to the box, never tick it. The same note parks any box that is waiting for something only he can give (his numbers after an upload).
 
 ## 0. Start
-- [ ] Branch made and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
+- [ ] Branch `video/<slug>` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
 
 ## 1. Topic and research (gate 1)
 - [ ] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure of the winners, our version)
@@ -30,7 +31,7 @@ when the check has actually been run; write the date, what was found and the aud
 ## 4. Script cold review (gate 4)
 - [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
 - [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/<folder>/script.md content/<folder>/script.md` shows only intended changes (N11), AND every changed sentence read for new claims made in words (fact_diff sees only numbers; PILOT_LESSONS 50)
-- [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round): PASS, saved in audits/
+- [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
 
 ## 5. Lines (gate 5)
 - [ ] `python pipeline/voice/prep_lines.py content/<folder>/script.md content/<folder>/voice/lines.json`
@@ -75,6 +76,8 @@ when the check has actually been run; write the date, what was found and the aud
 - [ ] Tags 8-15 under 500 characters; exactly 3 hashtags on the description's last line (person, company or event, subject)
 - [ ] Chapters from the render's timings (WORK/chapters.json): 0:00 first, 3+, 10 s+ each
 - [ ] Pinned comment written; A/B pairs in metadata.json `ab_test` (each thumbnail with the title it does not repeat)
+- [ ] Upload extras (gate 11b): `python3 pipeline/publish/publish_prep.py content/<folder>` made `captions.srt` and the "Upload-day extras" block in UPLOAD.md; the end card's time on screen noted (aim 15-20 s, proposed: GROWTH.md section 4) and it names a video that will exist
+- [ ] Safety and policy check (gate 11b): `python3 pipeline/qa/safety_check.py content/<folder>` 0 FAIL, every WARN answered below; fresh-agent review with `pipeline/qa/compliance_review_prompt.md` saved in audits/: "Clear to publish"
 - [ ] `python3 pipeline/qa/package_check.py content/<folder>`: 0 FAIL; **Albert approved** title, both thumbnails and description (date)
 
 ## 11. Store (gate 12)
@@ -84,13 +87,15 @@ when the check has actually been run; write the date, what was found and the aud
 
 ## 12. Publish and learn (process phases 6-7)
 - [ ] **Albert uploaded it** (YouTube Studio: file, title A, description, tags, thumbnail A, Education, not made for kids, altered/synthetic label as UPLOAD.md says, playlist, end screen) - video id:
-- [ ] A/B test started the day it goes public ("Title and thumbnail", the two pairs)
-- [ ] First 48 hours: pinned comment posted; replies drafted (/yt-comment)
+- [ ] After-upload checks (UPLOAD.md extras): audience still "not made for kids"; captions track live; playlist; end screen (Subscribe + one video); video id in metadata.json
+- [ ] **Albert started** the A/B test the day it went public ("Title and thumbnail", the two pairs in UPLOAD.md)
+- [ ] First 48 hours: replies drafted (/yt-comment) and sent to Albert, who posts them and pins the comment; his numbers logged (`python3 scripts/scoreboard.py add <folder> 48h ...`, GROWTH.md section 5)
 - [ ] A/B result logged in packaging.md and the tally in CONTENT_GUIDE.md section 4
-- [ ] 7-day review (/yt-retention) - [ ] 28-day review; saved in audits/
+- [ ] 7-day review: numbers logged (`scoreboard.py add <folder> 7d ...`); /yt-retention on the export, saved in audits/
+- [ ] 28-day review: numbers logged (`scoreboard.py add <folder> 28d ...`); `scoreboard.py report` flags acted on (GROWTH.md rules 1-5)
 - [ ] Lessons written back: PILOT_LESSONS.md, SCRIPT_FLAWS.md, known_wrong.tsv, DECISIONS.md; retro and learn.py run
 
-## Answers to MEDIUM items (final check, QA report, seam check)
+## Answers to MEDIUM and WARN items (final check, QA report, seam check, safety check)
 - (time: what it is, fixed or accepted and why)
 
 ## Where the big files are

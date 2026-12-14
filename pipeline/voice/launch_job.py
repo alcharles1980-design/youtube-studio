@@ -20,8 +20,11 @@ print(f'{n} lines x {takes} take(s): about {est_min:.0f} min, about ${est_min / 
 if o.timeout / 3600 * PRICE_H > 1: print('WORST CASE ABOVE $1: get Albert\'s yes first, or lower --timeout.')
 if est_min * 1.2 > o.timeout / 60: print('WILL NOT FINISH before the timeout: use one seed per job, each on its own prefix.'); sys.exit(1)
 if not o.go: print('dry run: add --go to upload and launch'); sys.exit(0)
-from huggingface_hub import HfApi, get_token
+from huggingface_hub import HfApi, get_token, hf_hub_download
 api = HfApi()
+REF = os.path.join(HERE, 'fenrir_ref.wav')   # the channel voice's reference clip (in git since 13 Dec 2026; copies on Hugging Face)
+if not os.path.exists(REF):                  # an old clone without it: fetch the copy the jobs use
+    import shutil; shutil.copyfile(hf_hub_download(REPO, 'fenrir_ref.wav', repo_type='dataset'), REF)
 for src, dst in [(o.lines, f'{o.prefix}/lines.json'), (os.path.join(HERE, 'job_full.py'), f'{o.prefix}/job_full.py'), (os.path.join(HERE, 'fenrir_ref.wav'), 'fenrir_ref.wav')]:
     api.upload_file(path_or_fileobj=src, path_in_repo=dst, repo_id=REPO, repo_type='dataset', commit_message=f'{o.prefix} voice job input')
 env = {'VOICE_REPO': REPO, 'VOICE_PREFIX': o.prefix, 'EXAG': o.exag, 'CFG': o.cfg}

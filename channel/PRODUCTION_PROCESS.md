@@ -15,6 +15,12 @@ numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; 
 
 Everything else Claude does and records in the repo, the same day.
 
+**Running this process continuously with agents** (the board, the next step, the brakes, how to ask Albert):
+`channel/ENGINE.md` and `python3 scripts/engine.py board`. **The target in numbers and what to do after publishing:**
+`channel/GROWTH.md`. **The one-time channel setup:** `channel/LAUNCH.md`. Added 13 Dec 2026 (system review): three
+steps were added (17b, 19b, 22b), step 1 names the command that makes the folder, and step 20 says in words what it
+already meant (Albert posts and pins; Claude drafts); no other step was changed.
+
 ## Phase 0. Ideas (ongoing, monthly)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
@@ -24,7 +30,7 @@ Everything else Claude does and records in the repo, the same day.
 ## Phase 1. Research and plan (gates 1-1b)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
-| 1 | New folder | Claude | copy `content/_template/` to `content/<yyyy-mm-dd-slug>/`; `bash scripts/session.sh start` on a branch | the video folder | status.md "Now" line set |
+| 1 | New folder | Claude | copy `content/_template/` to `content/<yyyy-mm-dd-slug>/` (`python3 scripts/engine.py start <topic #>` does the copy, fills the title and marks the topic's row); `bash scripts/session.sh start` on a branch | the video folder | status.md "Now" line set |
 | 2 | Research gate | Claude | `yt-video-research` skill (`pipeline/research/prevideo.py`): demand, winning titles, thumbnails, structure, our angle; facts from primary sources | `research/research.md`, `winners.csv`, `thumbnails.jpg`; Sources in `script.md` | every number has a primary, dated source |
 | 3 | Packaging plan | Claude, **Albert approves** | PACKAGING.md sections 1-2: rival titles logged, 10 title candidates linted, titles A and B, thumbnail words with the name on both | `packaging.md`, `brief.md` | **Albert approves the topic, title A and the angle** |
 | 4 | Story outline | Claude | `outline.md`: question by 0:30, chapters that turn, each chapter's bridge line and its last-line picture, the other side, planted ending; fresh-agent read | `outline.md` | a fresh agent can name the question and each chapter's turn |
@@ -61,15 +67,18 @@ Everything else Claude does and records in the repo, the same day.
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
 | 17 | Package | Claude, **Albert approves** | `channel/PACKAGING.md`: thumbnails A and B (layout 6; drawn caricature, `thumb_b.py`), description, 8-15 tags, 3 hashtags, chapters, pinned comment, A/B pairs | `metadata.json`, `UPLOAD.md`, `thumbnail/`, `packaging.md` | `package_check.py` 0 FAIL; **Albert approves** |
+| 17b | Safety, captions and upload extras (gate 11b), **before Albert's package approval in step 17** | Claude, then a fresh agent | `python3 pipeline/publish/publish_prep.py content/<folder>` (captions from the voice timings; end screen, ad breaks, AI-question facts into UPLOAD.md); `python3 pipeline/qa/safety_check.py content/<folder>`; `pipeline/qa/compliance_review_prompt.md` | `captions.srt`, the "Upload-day extras" block in `UPLOAD.md`, `audits/<date>_compliance_review.md` | 0 FAIL; every WARN answered in `status.md`; the review says "Clear to publish" |
 | 18 | Store and export | Claude | upload files to Hugging Face and update `media.json`; `python3 scripts/export_video.py index`; `export_video.py video <folder> OUT` for other storage; merge the branch | content/INDEX.md, the Master Library copy | INDEX shows nothing missing |
 | 19 | Upload | **Albert** (until the API audit) | YouTube Studio: upload `upload-1080p.mp4`; title A; description; tags; thumbnail A; Education category; not made for kids; altered/synthetic label as UPLOAD.md says; add to the playlist; end screen; schedule or publish; then A/B Testing, "Title and thumbnail", with the two pairs from `metadata.json` | the video id in status.md | **Albert publishes** |
+| 19b | After-upload checks | Claude with Albert | the video's UPLOAD.md extras, "After publishing": audience still "not made for kids", captions track live, playlist, end screen, pinned comment, A/B test started | the video id in `status.md` | every line confirmed by Albert |
 
 ## Phase 7. Learn (after publishing)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
-| 20 | First 48 hours | Claude | `/yt-comment` for replies (Albert posts them); pin the comment | replies drafted | done |
+| 20 | First 48 hours | Claude drafts, **Albert posts** | `/yt-comment` for replies (Albert posts them); Albert posts and pins the comment from UPLOAD.md (posting is his: ENGINE.md section 5) | replies drafted | done |
 | 21 | A/B result | Claude | when YouTube ends the test (up to 2 weeks): log the winner and watch-time shares | `packaging.md`; tally in CONTENT_GUIDE.md section 4 | logged; after about 5 videos Albert picks the thumbnail style |
 | 22 | 7- and 28-day review | Claude | `/yt-retention` on the retention export; what held and what lost viewers | `audits/<date>_retention.md` | lessons written |
+| 22b | Scoreboard | Claude, from Albert's numbers or a Studio screenshot | `python3 scripts/scoreboard.py add <folder> 48h ...` (then 7d, 28d), then `report`; act on its flags by the rules in `channel/GROWTH.md` section 5 | `business/scoreboard.csv`; the month's row in `business/TRACKER.md` | logged at each checkpoint |
 | 23 | Lessons into the system | Claude | new mistakes go to PILOT_LESSONS.md, SCRIPT_FLAWS.md and `known_wrong.tsv`, with a check where possible; decisions to `memory/DECISIONS.md`; retro (`scripts/retro.py`, `learn.py`) | updated docs | merged the same day |
 
 Shorts are on hold (Albert) and blocked until a 9:16 tool exists (ROADMAP "Before video 2").

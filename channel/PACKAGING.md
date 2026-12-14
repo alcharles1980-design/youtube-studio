@@ -28,7 +28,8 @@ Sources: YouTube Help "A/B test titles & thumbnails" (answer 16391400), "Test & 
    - "[Topic] Explained Like You're 5";
    - "The ENTIRE History of [company] in [N] Minutes";
    - "How [name] Lost $[N]".
-   A famous name always goes in the first ~40 characters.
+   A famous name always goes in the first ~40 characters. (CONTENT_GUIDE section 3 holds the full list in order of
+   evidence; it is the list to use when the two pages differ.)
 3. **Write 10 candidates.** Each has a famous name and either a sourced number or a clear promise. No clickbait the
    video doesn't pay off. Every number in a title is checked against the script's Sources.
 4. **Lint every candidate:** `python3 .claude/skills/yt-package/title.py titles.txt` ranks them, flagging truncation,
@@ -73,7 +74,7 @@ section 4 and STYLE.md.
    Line 1 answers the main search. No "In this video...".
 3. Then a short paragraph (what is covered), **Chapters** (section 6), **Sources** (every source from script.md, in plain
    words), our own arithmetic if any, then the fixed lines: *"Educational only. Not investment advice."* and *"Narrated
-   with a synthetic voice. Research, script, illustration direction and editing by Capital Unwrapped."*
+   with a synthetic voice. Research, script, illustration direction and editing by Capital Unwrapped."* (since 13 Dec 2026 the line reads *"Narrated with a synthetic voice and illustrated with AI tools. Research, script, ..."*: the pictures are AI-made too, and the description is where YouTube puts labels for non-realistic AI content)
 4. **Hashtags last** (section 5).
 5. Test: each of the three searches appears in the title or the first two lines (the yt-seo query test). Write the result
    in `UPLOAD.md`, "The three searches this video should win".
@@ -114,4 +115,6 @@ section 4 and STYLE.md.
   - 3 hashtags;
   - chapters are valid;
   - no advice anywhere;
+  - gate 11b (on trial since 13 Dec 2026): `pipeline/publish/publish_prep.py`, `pipeline/qa/safety_check.py`, then the
+    fresh-agent compliance review, all before the package goes to Albert (QUALITY_STANDARD gate 11b);
   - Albert approves the title, both thumbnails and the description.

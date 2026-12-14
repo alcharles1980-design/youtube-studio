@@ -1,4 +1,4 @@
-# YouTube Studio: current state (updated 2026-12-13, 18:30 ET)
+# YouTube Studio: current state (updated 2026-12-13, 21:45 ET)
 
 ## What is true now
 - Repo created from agent-team-template v5.2 (2026-12-11); setup merged. Work runs on feature branches merged into main.
@@ -24,21 +24,49 @@
 - **channel/QUALITY_STANDARD.md** first, then RULES.md (R1-R13), SCRIPT_FLAWS.md (every flaw found so far),
   CHECKLIST.md and the video's status.md. Gates in order; cold reviews of the script and of the pictures are mandatory.
 - **Benchmark: the Buffett pilot v6** (channel/BENCHMARK.md; Albert 13 Dec 2026: "really good... make this the benchmark").
-  channel/FIRST_CUT.md = how to match it on a first cut; channel/PILOT_LESSONS.md = all 49 mistakes from v1 to v6 and their guards.
+  channel/FIRST_CUT.md = how to match it on a first cut; channel/PILOT_LESSONS.md = all 57 mistakes from v1 to v6 and the 13 Dec system review and their guards.
 - Checks: before render `pipeline/qa/seam_stills.py` (gate 7b); after render `final_check.py` (runs inside the render) and
   `qa_report.py`. `gemini_review.py` is optional and on trial (it failed its v5 test). New versions: `render_video.py --chunks`.
+
+## The production engine (13 Dec 2026, system review: Albert asked for one start-to-end system agents can run)
+- **`channel/ENGINE.md`** (on trial until Albert confirms it): "run the engine" = `python3 scripts/engine.py check`, then
+  `next`, one box at a time, stopping at every brake and every approval of Albert's. The live picture is
+  **`content/BOARD.md`** (`engine.py board --write`). The engine reads each video's `status.md`; it keeps no state of
+  its own. It asks Albert which topic starts next (process step 0b) unless `start_without_asking` is true in
+  `ops/engine.json`. Reviews that fall due after an upload come first. Two agents at once: `next --free`.
+- **Gate 11b, safety and policy** (new): `pipeline/qa/safety_check.py`, then a fresh-agent review with
+  `pipeline/qa/compliance_review_prompt.md`; upload extras and `captions.srt` from `pipeline/publish/publish_prep.py`.
+  Fact review of the final draft has its own prompt (`pipeline/qa/fact_review_prompt.md`).
+- **After publishing**: `scripts/scoreboard.py` (48 hours, 7 days, 28 days) and the rules in `channel/GROWTH.md`. The
+  Partner Programme bar becomes 1,000 subscribers + **8,000** watch hours for channels applying from 1 Feb 2027
+  (`channel/POLICY.md`, re-check of 13 Dec 2026).
+- **Launch**: `channel/LAUNCH.md` is Albert's one-time list (account, channel, phone verification, settings).
+- **Guards**: `.claude/hooks/publish_guard.py` blocks tool calls that would upload, post or change a public account (a
+  second line where hooks run; the rule is ENGINE.md section 5);
+  CI now runs `tests/check_repo.py` (`.agent-team.yaml`). Settings and brakes: `ops/engine.json` (proposed values).
+- Review report with every finding and source: `research/2026-12-13_system-review.md`.
 
 ## Pilot video: content/2026-12-12-buffett-real-engine/ (status.md is the live checklist)
 - **v6 is final and is the benchmark** (13 Dec 2026, 16:44; draft 7; QA report 0 CRITICAL / 0 HIGH; files on HF
   `Greattests/youtube-studio-media`, media.json). Albert approved it ("really good"). Not uploaded: the channel isn't
   created yet.
+- Gate 11b was run on it for the first time on 13 Dec 2026 (`audits/2026-12-13_compliance_review.md`): 0 FAIL in the
+  safety check; the fresh review said "Fix first" on four package and document points. Three were fixed that day (a
+  death tag removed, the description now says the pictures are AI-made, two source lines completed). **One is open and
+  is Albert's: the wording of thumbnail A** ("BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his
+  own wealth; the $176 billion is Berkshire's float).
 
 ## Next step
-A new request from Albert takes priority over this list.
-- Pilot: upload package ready (13 Dec 2026): title A "How Warren Buffett Turned Insurance Into $176 Billion", title B "The Real Engine Behind Warren Buffett's Fortune", thumbnails A and B with Buffett's name, package_check 0 FAIL. Upload waits on the channel being created.
-- Before video 2: work through ROADMAP "Before video 2" (pilot-only scene kinds; Shorts blocked until a 9:16 tool exists;
-  Shorts on hold by Albert). Then the next topic from content/topics/, following FIRST_CUT.md and QUALITY_STANDARD.md from step 1.
-- Next topic (13 Dec): launch order in channel/CONTENT_GUIDE.md section 6 (after the pilot: NVIDIA, #11). Start with the yt-video-research skill; make thumbnails A and B.
+A new request from Albert takes priority over this list. Otherwise: `python3 scripts/engine.py next`.
+- **Albert, in this order:** (1) the wording of thumbnail A on the pilot (asked 13 Dec 2026); (2) `channel/LAUNCH.md`
+  sections 1-4 (the channel, phone verification, settings); (3) which topic is video 2, and when the pilot goes out
+  (LAUNCH.md section 5); (4) confirm or change what is on trial or proposed: the engine and its starting values
+  (`ops/engine.json`), gate 11b, the 15-20 s end card, a cap on one title formula (13 of the 17 launch titles use
+  "Explained Like You're 5": `channel/GROWTH.md` section 3).
+- **Agents:** the engine says ASK: which topic starts next (the launch order says 11, NVIDIA; Albert may make 33,
+  Berkshire after Buffett, the second video). On his word: `python3 scripts/engine.py start <#>` on the branch
+  `video/<slug>`, then the research gate (yt-video-research skill). FIRST_CUT.md and QUALITY_STANDARD.md from step 1.
+- Shorts stay on hold (Albert) and blocked until a 9:16 tool exists (ROADMAP "Before video 2", items 4 and 9).
 
 ## Key docs
 - Brand skill: .claude/skills/capital-unwrapped-brand/SKILL.md (start here for anything visual or audio)
@@ -48,5 +76,11 @@ A new request from Albert takes priority over this list.
 - Content mix and research gate: channel/CONTENT_GUIDE.md; research skill .claude/skills/yt-video-research
 
 ## Open questions for Albert
+- The pilot's thumbnail A wording; the launch decisions; the title mix; the engine's starting values (see "Next step").
+- Cadence: `channel/CHANNEL.md` says both "2-3 long videos a week" (Formats) and "start: 3 Shorts + 1 long video a week"
+  (Cadence, TBD). With Shorts on hold, which one is the plan? Thirty videos is 10-15 weeks at 2-3 a week and 30 weeks
+  at one a week (`channel/GROWTH.md` section 1: what thirty videos is worth).
+- Switch on the daily engine pass and the monthly review (`ops/SCHEDULES.md`, both listed as OFF)?
+- Automatic dubbing on or off (LAUNCH.md section 4).
 - Claim @CapitalUnwrapped (create the channel) and register capitalunwrapped.com; choose the Google account that owns it.
 - Start the YouTube API audit now (needed for public uploads via the API).

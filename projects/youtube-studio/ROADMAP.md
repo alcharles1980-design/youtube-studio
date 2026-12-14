@@ -26,16 +26,33 @@ Each item is a gap a fresh session hit when planning "How index funds took over 
 Done on 13 Dec 2026: voice job crash (ONLY) fixed; `pipeline/voice/launch_job.py`; seeds job writes its own tar;
 assemble.py writes hook_sentences.json / body_sentences.json; listen_check path; UPLOAD template; zz- copies ignored.
 
-## Phase 1: setup (now)
+## After the system review (13 Dec 2026): what the engine still lacks, in order of value
+The review's report: `research/2026-12-13_system-review.md`. Built that day: the engine and board (`channel/ENGINE.md`),
+gate 11b safety (`pipeline/qa/safety_check.py`, compliance review), upload extras and captions
+(`pipeline/publish/publish_prep.py`), the results log (`scripts/scoreboard.py`, `channel/GROWTH.md`), the launch list
+(`channel/LAUNCH.md`), the publish guard, CI running the repo check.
+1. **The channel itself** (Albert: `channel/LAUNCH.md`). Nothing earns until it exists; the pilot is waiting on it.
+2. **The pilot's last 20 seconds for video 2 onwards**: every new video's close is built as the template now has it (end
+   card 15-20 s, naming a video that will exist). No tool is missing; it is checked by `publish_prep.py` and gate 11b.
+3. **Numbers in without typing**: once the channel exists and is connected to vidIQ or Nexlev, fill
+   `business/scoreboard.csv` from their "my channel" analytics tools instead of by hand (a feed card in `data/` first).
+4. **Upload as a private draft by API** (Phase 3 `upload`): needs a Google Cloud project, OAuth, and YouTube's API audit
+   before API uploads can be public; needs Albert's yes; the publish guard's rule changes only by his decision.
+5. **A real retention loop**: `/yt-retention` on the first exports; the hook and chapter rules get their first test
+   against real viewers at 3 videos (rewrite `channel/voice.md` then, as Phase 2 says).
+6. **Community tab, comments and a second language** (GROWTH.md section 7): levers not pulled; decide after 5 videos.
+
+## Phase 1: setup (done)
 - [x] Repo from agent-team-template; project registered
 - [x] Channel bible draft (`channel/`), pipeline doc, video folder template, production playbook
 - [x] youtube-agent-skill (11 skills) installed in the repo
 - [x] Research saved: niches, top earners, video tools, AI clip pricing
-- [ ] Albert merges the setup PR
+- [x] Setup merged (11 Dec 2026; STATE.md)
 
 ## Phase 2: first channel
-- [ ] Choose the niche from `research/` (decision in memory/DECISIONS.md)
-- [ ] Channel name, Google account, branding (logo, banner, colours in `channel/STYLE.md`)
+- [x] Choose the niche from `research/` (12 Dec 2026: markets, companies, finance and investing explained; memory/DECISIONS.md)
+- [x] Channel name and branding (Capital Unwrapped; look locked 12 Dec 2026, `channel/STYLE.md`, `channel/brand/kit/`)
+- [ ] Google account chosen and the channel created (Albert: `channel/LAUNCH.md` sections 1-4)
 - [ ] Rewrite `channel/voice.md` once three videos exist
 - [ ] Google Cloud project + YouTube Data API + OAuth refresh token; start the API compliance audit
 
@@ -47,7 +64,7 @@ assemble.py writes hook_sentences.json / body_sentences.json; listen_check path;
 - [ ] `upload`: YouTube Data API with schedule, thumbnail, captions; GitHub Action for scheduled publishing
 - [ ] `video-end-to-end`: topic → uploaded private video, one command
 
-## Phase 4: run and learn
+## Phase 4: run and learn (how: `channel/ENGINE.md`; the target in numbers: `channel/GROWTH.md`)
 - [ ] 30 videos on the chosen niche (Shorts + long), retro after each
 - [ ] Weekly /yt-retention and /yt-audit on real analytics; business tracker updated
 - [ ] Decide: scale, change niche, or add a second channel (same repo, `channel/<name>/`)
