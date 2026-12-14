@@ -25,3 +25,9 @@ squiggles · P74 mid resignation card in a different font · P20 S1 stamp on the
 ## Safe-but-noted (6)
 P20 S0 trading card has no still · P11 "the other two" not drawn (they are in P8) · Taipei hall twice (callback) · tiny podium
 speaker in P16/P28 (quote card names him) · map.md raw HTML for P8 S1 / P74 S0 · no stills either side of P48->P49, P80->P81.
+
+## Showrunner check of the round-4 fixes (14 Dec 2026)
+Looked at sheets_v5/changed_round4.jpg, changed_round4b.jpg and p50_fix.jpg myself: all 9 REAL fixed. P50 failed twice more as
+a redraw (a different man each time), so it now shows the approved reference drawing (refs/huang_63.jpg) as a framed portrait
+over the night office, with the name card and both quote cards. Gate 7 is closed for the opening; a fresh full pass of the
+whole picture track is due before the full render (which waits for Albert's yes on the opening).

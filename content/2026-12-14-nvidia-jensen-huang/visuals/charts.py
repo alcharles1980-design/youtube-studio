@@ -54,18 +54,19 @@ chart('chart_dc_share_10', "DATA-CENTRE SHARE OF NVIDIA'S SALES, BY FISCAL YEAR"
 # Round 3 (14 Dec 2026): the script's red loss bars, 1993 to 1997 (P18). No amounts are in the script, so every bar has the same length and the
 # picture says so; 1997 is red for its first three quarters only ("that run of losses ended only in the last months of 1997").
 def loss_bars(name='loss_bars_1993_97'):
+    """Five red year tiles, 1993 to 1997; 1997 is red for its first three quarters only (round 4: no amounts, no disclaimer)."""
     im, d = canvas(); V = lambda x, y: (x + OX, y + OY)
-    text(d, V(110, 270), 'BAR LENGTH IS NOT AN AMOUNT', f(INTER, 28), GREY)
-    base, hgt, x0, step, bw = 340, 360, 250, 300, 200
-    d.line((V(150, base), V(1800, base)), fill=INK, width=6)
+    x0, step, tw, th, y0 = 150, 330, 270, 420, 330
     for i, yr in enumerate(range(1993, 1998)):
         x = x0 + i * step
-        if yr < 1997: d.rectangle((*V(x, base), *V(x + bw, base + hgt)), fill=RED, outline=INK, width=6)
+        if yr < 1997:
+            d.rectangle((*V(x, y0), *V(x + tw, y0 + th)), fill=RED, outline=INK, width=8)
+            text(d, V(x + tw / 2, y0 + th / 2 + 10), str(yr), f(ANTON, 110), (255, 255, 255), 'mm')
         else:
-            q = hgt / 4
-            d.rectangle((*V(x, base), *V(x + bw, base + 3 * q)), fill=RED, outline=INK, width=6)
-            d.rectangle((*V(x, base + 3 * q), *V(x + bw, base + hgt)), fill=PAPER, outline=GREY, width=5)
-            text(d, V(x + bw / 2, base + hgt + 105), 'THE RUN ENDED IN THE LAST MONTHS', f(INTER, 24), GREY, 'ma')
-        text(d, V(x + bw / 2, base + hgt + 24), str(yr), f(ANTON, 54), INK, 'ma')
+            q = th / 4
+            d.rectangle((*V(x, y0), *V(x + tw, y0 + 3 * q)), fill=RED, outline=INK, width=8)
+            d.rectangle((*V(x, y0 + 3 * q), *V(x + tw, y0 + th)), fill=PAPER, outline=GREY, width=6)
+            text(d, V(x + tw / 2, y0 + 3 * q / 2 + 10), str(yr), f(ANTON, 110), (255, 255, 255), 'mm')
+            text(d, V(x + tw / 2, y0 + th + 24), 'THE RUN ENDED IN THE LAST MONTHS', f(INTER, 24), GREY, 'ma')
     im.save(HERE / 'backgrounds' / f'{name}.jpg', quality=93); print('drew', name)
 loss_bars()
