@@ -98,7 +98,9 @@ taught the safety check five things it had missed (PILOT_LESSONS rows 51-55).
 2. `channel/LAUNCH.md` sections 1-4: account, channel, phone verification, settings. Rotate the two keys pasted in chat.
 3. Launch timing, and whether topic 33 (Berkshire after Buffett) becomes the second video so the pilot's end card is true.
 4. The title mix (a cap of about half on one formula is suggested, not a rule).
-5. The engine's starting values (2 videos at once, $5 a video, $40 a month).
+5. Confirm or change what is on trial or proposed: the engine and its starting values (2 videos at once, $5 a video,
+   $40 a month), gate 11b, the 15-20 s end card; and whether the engine may start the next topic in the launch order
+   without asking each time (he still approves every topic, title and angle after the research).
 6. Cadence (CHANNEL.md states it two ways); the daily engine pass and the monthly review (both OFF in `ops/SCHEDULES.md`);
    automatic dubbing on or off.
 
