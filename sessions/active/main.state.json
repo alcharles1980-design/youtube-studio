@@ -17,7 +17,9 @@
     "the open decisions in research/2026-12-14_gap-audit.md, \"Still open\": title-mix cap, a cleared source for share prices, research-lab results in videos, logos, an economy-news fast lane, the audience definition, a real contact address for the SEC header (data/sources.yaml)",
     "audit of pilot v6 against the new standard (full fact ledger, four fresh reviewers): yes or no (asked 13 Dec 2026)",
     "create the YouTube channel (channel/LAUNCH.md); rotate the two keys pasted in chat (Kie.ai, Gemini) and store them in Supabase app_config",
-    "confirm what is on trial (QUALITY_STANDARD section 5): the specialist agents, the claims ledger, the value standard and the structure record"
+    "confirm what is on trial (QUALITY_STANDARD section 5): the specialist agents, the claims ledger, the value standard and the structure record",
+    "wording of the pilot's thumbnail A (asked 13 Dec 2026)",
+    "voice: our own copy of the weights? a successor test?"
   ],
   "integrations_used": [],
   "feeds_used": [],
