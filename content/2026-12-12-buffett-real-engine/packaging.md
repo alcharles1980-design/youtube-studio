@@ -1,10 +1,10 @@
-# Packaging worksheet: The Real Engine Behind Warren Buffett's Fortune   (process: channel/PACKAGING.md)
+# Packaging worksheet: How Warren Buffett Turned Insurance Into $176 Billion (title A; title B: The Real Engine Behind Warren Buffett's Fortune)   (process: channel/PACKAGING.md)
 
 The pilot was packaged on 12 Dec 2026, before this process existed; this sheet records what was decided and what the
 13 Dec 2026 checks found and Albert decided. `python3 pipeline/qa/package_check.py content/2026-12-12-buffett-real-engine`: 0 FAIL.
 
 ## 1. Evidence
-- Title and thumbnail A chosen by Albert on 12 Dec 2026 from the faceless-finance study (research/2026-12-11_faceless-finance-study.md).
+- The first title (now title B) and the first thumbnail chosen by Albert on 12 Dec 2026 from the faceless-finance study; on 13 Dec the researched title became A and both thumbnails were remade (sections 2-3) (research/2026-12-11_faceless-finance-study.md).
 - Closest rival: "Buffett History" storybook thumbnail, 929K (CONTENT_GUIDE.md section 4): Buffett drawn, arms crossed.
 - The three searches: "how did warren buffett get rich", "berkshire hathaway insurance float", "buffett's alpha" (UPLOAD.md).
 

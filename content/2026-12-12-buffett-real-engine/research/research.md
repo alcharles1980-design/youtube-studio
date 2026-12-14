@@ -7,7 +7,7 @@ same tool; sections 1, 4 and 5 record the research and choices actually made at 
 ## 1. Topic demand
 - Buffett died 1 Dec 2026; YouTube searches for "warren buffett" +511% in 4 weeks; Buffett videos 0.9-1.2M views that week
   (`research/2026-12-12_search-demand-trends.md`, `research/2026-12-13_format-and-demand.md`, repo root).
-- Verdict at the time: make it now, as the channel pilot (topic #5 in the launch list, `channel/CONTENT_GUIDE.md` section 6).
+- Verdict at the time: make it now, as the channel pilot (the Buffett topic in `channel/CONTENT_GUIDE.md` pillar B).
 
 ## 2. Winning titles (queries: warren buffett insurance float; how warren buffett got rich; berkshire hathaway explained; warren buffett story)
 

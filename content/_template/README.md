@@ -67,13 +67,18 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<this folder>/script.md`
 3. Re-voice (next section), then re-render.
 
-**The voice** (Chatterbox "voice D", about $1.40 for four takes a line, four one-take jobs on a rented T4 (R13); details `pipeline/voice/README.md`)
+**The voice** (Chatterbox "voice D" at the R13 settings, four takes a line, ~$1.40; the full steps are `pipeline/voice/README.md`)
 1. `python pipeline/voice/prep_lines.py content/<this folder>/script.md content/<this folder>/voice/lines.json`
-2. Upload `lines.json` to the HF dataset `Greattests/cu-tts-test` under a new prefix and run `pipeline/voice/job_full.py`
-   as an HF Job (env `VOICE_PREFIX=<prefix>`); download `<prefix>/wav.tar` and unpack.
-3. `python pipeline/voice/assemble.py voice/lines.json <wav dir> <work dir>` -> copy `sentences.json` and `hook_durs.json`
-   into `voice/`, upload `hook.wav` and `body.wav` to the media dataset (replace the old ones).
-4. `python pipeline/qa/listen_check.py <work>/body.wav <body rows json>` (sentences that don't come back as written).
+2. `python pipeline/voice/launch_job.py <prefix> content/<this folder>/voice/lines.json` (dry run prints the cost), then `--go`;
+   four jobs, one take each: `<prefix>`, `<prefix>s2000 --seeds 2000`, `<prefix>s3000 --seeds 3000`, `<prefix>s4000 --seeds 4000`.
+   A new version re-voices only the changed lines in one job (`launch_job.py PREFIX changed.json --seeds 2000,3000,4000,5000`).
+3. `python pipeline/voice/pick_takes.py content/<this folder>/voice/lines.json PICK_DIR TAKE_DIR1 TAKE_DIR2 TAKE_DIR3 TAKE_DIR4`
+   (takes picked together), write `voice/hook_gaps.json`, then
+   `python pipeline/voice/assemble.py content/<this folder>/voice/lines.json PICK_DIR/wav OUT N` (N = hook paragraphs) -> copy `sentences.json`,
+   `hook_sentences.json`, `body_sentences.json`, `hook_durs.json` into `voice/`; upload `hook.wav`, `body.wav` to the media dataset.
+4. `python pipeline/qa/listen_check.py OUT/hook.wav OUT/hook_sentences.json content/<this folder>/audits/<date>_listen_hook.md` and the same
+   for body (each also writes a .json; 0 NUMBER? lines); then `voice/hook_punch.json` and
+   `python pipeline/audio/sfx.py voice/hook_sfx.json hook.wav hook_mix.wav` for the hook's punches and effects.
 
 **A picture**
 - Wrong background: change its prompt in `visuals/background_prompts.py` and run `python content/<this folder>/visuals/background_prompts.py NAME`
@@ -88,8 +93,10 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
    `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work --chunks` -> `master-1080p.mp4`,
    `upload-1080p.mp4` (under 400 MB), `phone-720p.mp4`, and `final_check.md`. A new version of an old video: seed the
    cache first (`chunks.py seed`, engine README) so only changed paragraphs are filmed (~80 min for all, minutes for a few).
-4. `python pipeline/qa/listen_check.py` on hook and body, then `python pipeline/qa/qa_report.py audits/<date>_qa_report_<v>
-   --final /tmp/work/final_check.json --listen hook.json@0 --listen body.json@<hook seconds>`: 0 CRITICAL, 0 HIGH.
+4. Copy `/tmp/work/final_check.md` and `.json` into `audits/<date>_final_check_<v>.*`; then
+   `python pipeline/qa/qa_report.py content/<this folder>/audits/<date>_qa_report_<v> --final /tmp/work/final_check.json
+   --listen content/<this folder>/audits/<date>_listen_hook.json@0 --listen content/<this folder>/audits/<date>_listen_body.json@<hook seconds>`:
+   0 CRITICAL, 0 HIGH; answer every MEDIUM in status.md.
 5. Upload the files to the media dataset and update media.json. If timings changed: recompute chapter times (hook length
    + first sentence of each section; `/tmp/work/chapters.json` has them in seconds) in `metadata.json` and `UPLOAD.md`.
 
