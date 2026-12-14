@@ -1,0 +1,38 @@
+# Fact diff: drafts/script_draft3_2026-12-14.md -> script.md
+
+7 fact mentions gone, 5 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `1`: Their first chip, the NV1, came out in May 1995.
+- **number** `31` x2: That's 31 times what the same company sold nine years earlier.
+- **number** `7.2 billion`: That was half as much again as the 7.2 billion it had just reported.
+- **name** `DGX-`: On 5 April 2016, NVIDIA unveiled the DGX-1, a machine for deep learning, the kind of AI that learns from large amounts of data.
+- **absolute** `every`: The company had lost money every year since it started, and that run of losses ended only in the last months of 1997.
+- **absolute** `first`: Yet it nearly went under after its very first chip.
+
+## New (in the new version, not the old)
+- **number** `13.5 billion`: When the real figure came out on 23 August 2023, sales for those three months were 13.5 billion dollars.
+- **name** `Huang` x2: From the first day, Huang ran the company as its chief executive.
+- **name** `NVIDIA`: Along the way, we'll do the sums ourselves, from NVIDIA's own filings.
+- **absolute** `all`: The place suited them, he said, because "It had all the coffee you could drink and no one could chase you out".
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added: - Chapter 1: "NVIDIA began in 1993 in a Denny's booth": Denny's, 1993, three friends, a chip for realistic 3D graphics on PCs (c03, NVIDIA blog 26 Sep 2023, year only); NVIDIA began in a Denny's booth
+- removed: - Chapter 1: Denny's, 1993, three friends, a chip for realistic 3D graphics on PCs (c03, NVIDIA blog 26 Sep 2023, year only); "a Denny's booth" (c258, blog writer's words); Huang lived nearby with his
+- added: - Chapter 2: "The second bet" (the Promise's naming); parallel processing (c170, c171, 10-K fiscal 2026); CUDA with GeForce 8, November 2006 ("we began seeding the industry with our GeForce 8 GPU, ena
+- removed: - Chapter 2: "The second bet" (the Promise's naming); parallel processing (c170, c171, 10-K fiscal 2026); CUDA with GeForce 8, November 2006 ("we began seeding the industry with our GeForce 8 GPU, ena
+- removed: - Chapter 3: "The third bet was the data centre"; data centres $199m of $4.130bn in fiscal 2014 = 4.8%, our sum, screen only (c60, c188, c189); DGX-1 unveiled 5 Apr 2016, "the world's first deep learn
+- added: - Chapter 3: title card "Bet three, Huang's NVIDIA goes into the data centre" (Huang chief executive throughout: c02, c235; draft 3's "Huang buys" is gone because the deals are NVIDIA's acts in every 
+- removed: - Chapter 4: fiscal 2023's last quarter $6.05bn, down 21% (c238, release 22 Feb 2023), spoken only as "down on a year earlier" (those words sit on c236, the same release, a row with no value), the fig
+- added: - Chapter 4: fiscal 2023's last quarter $6.05bn, down 21% (c238, release 22 Feb 2023), spoken only as "down on a year earlier" (those words sit on c236, the same release, a row with no value), the fig
+- removed: - Chapter 5: our pull of NVIDIA's filed figures, fiscal 2017-2026 (research/data/edgar_NVDA.csv, pulled 14 Dec 2026, manifest beside it): sales c88-c97, profit c98, c182-c185, c99, c100, c186, c187, c
+- added: - Chapter 5: our pull of NVIDIA's filed figures, fiscal 2017-2026 (research/data/edgar_NVDA.csv, pulled 14 Dec 2026, manifest beside it): sales c88-c97, profit c98, c182-c185, c99, c100, c186, c187, c
+- removed: - Chapter 6: STB and Diamond, 1997 (c18; the comparison with 2026 is ours); one direct customer 22% and another 14% of fiscal 2026 revenue (c84, 10-K fiscal 2026); "direct customers" definition (c178)
+- added: - Chapter 6: STB and Diamond, 1997 (c18; the comparison with 2026 is ours); one direct customer 22% and another 14% of fiscal 2026 revenue (c84, 10-K fiscal 2026); "direct customers" definition (c178)
+- added: - Payoff: "Whatever the investigation finds, the three bets are already in the filings" (a bridge from chapter 7: no claim about the investigation's outcome); three bets paid for first (c13, c56, c247
+- removed: - Payoff: three bets paid for first (c13, c56, c247: the spine, no causal claim for the 31x); forecast beaten (c218); 31x over nine years (c126); $293.681bn of sales in the nine months to 25 Oct 2026 
+- added: - Promise: the three bets named: a chip for games (c11, c21, c25), CUDA as a way for programmers to use the chip beyond graphics (c30, c173: "to a broad range of compute-intensive applications"), the 
+- removed: - Promise: the three bets named: a chip for games (c11, c21, c25), CUDA as a way for programmers to use the chip beyond graphics (c30, c173: "to a broad range of compute-intensive applications"), the 
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

@@ -57,6 +57,7 @@ claims:
   fact: 'Three co-founders, all in April 1993: Jen-Hsun (Jensen) Huang (President and CEO from the start), Chris A. Malachowsky and Curtis R. Priem (both from Sun Microsystems).'
   says:
   - "from the first day, Huang ran the company as its chief executive"
+  - "with Huang in charge"
   used_in:
   - outline
   as_of: '1993-04-05'
@@ -69,7 +70,7 @@ claims:
 - id: c03
   fact: NVIDIA's own blog says the three founders met at a Denny's in 1993 to discuss a chip for realistic 3D graphics on personal computers.
   says:
-  - "It began in 1993 in a Denny's booth, where three friends planned a chip for realistic 3D graphics on personal computers"
+  - "NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic 3D graphics on personal computers"
   - "In 1993, three friends sat in a Denny's booth"
   used_in:
   - outline
@@ -185,7 +186,7 @@ claims:
 - id: c12
   fact: 'What went wrong: NV1 was built to set NVIDIA''s own standard; the PC industry adopted Microsoft''s Direct3D and SGI''s OpenGL instead, NV1 sales fell, and NVIDIA dropped NV1 and its console chip NV2 to build the RIVA 128.'
   says:
-  - "NVIDIA built it to make its own way of drawing 3D the industry's standard"
+  - "NVIDIA built it so that its own way of drawing 3D would become the industry's standard"
   - "By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL, and NV1 sales fell away"
   used_in:
   - outline
@@ -287,7 +288,7 @@ claims:
   fact: 'Huang''s own account (2023): NVIDIA had to give up an early Sega console contract and nearly went bankrupt; asking for help saved it.'
   says:
   - "NVIDIA had also won a key early contract to help Sega build a games console"
-  - "a near-death brush with bankruptcy, which Sega's leaders helped it avoid"
+  - "it came close to bankruptcy, which Sega's leaders helped it avoid"
   - "Years later, in 2023, Huang told graduates in Taipei"
   - "Confronting our mistake and, with humility, asking for help saved NVIDIA"
   used_in:
@@ -440,7 +441,8 @@ claims:
 - id: c30
   fact: 'NVIDIA began putting CUDA in front of programmers in November 2006, on the GeForce 8 chip: the first way to write ordinary C programs for its GPUs.'
   says:
-  - "In November 2006, NVIDIA brought out its GeForce 8 chip with something called CUDA"
+  - "In November 2006"
+  - "NVIDIA brought out its GeForce 8 chip with something called CUDA"
   - "for the first time, write programs in the C language"
   - "it came after CUDA in 2006"
   used_in:
@@ -766,7 +768,6 @@ claims:
   fact: 'Our sum: research spending over the six fiscal years 2007-2012, about 4.86 billion dollars.'
   says:
   - "its research bill ran far ahead of its profit"
-  - "Back in the CUDA years, research ran far ahead of profit"
   used_in:
   - outline
   value: 4861000000
@@ -791,6 +792,7 @@ claims:
   says:
   - "We added up NVIDIA's research spending from fiscal 2007 to 2012"
   - "about 2 dollars and 50 cents on research for every dollar of profit"
+  - "NVIDIA's research bill was about two and a half times its profit"
   used_in:
   - outline
   value: 2.45
@@ -816,7 +818,7 @@ claims:
 - id: c58
   fact: That network won the 2012 ImageNet contest with a 15.3% top-5 error rate; the second-best entry had 26.2%.
   says:
-  - "AlexNet went on to win that year's ImageNet contest"
+  - "AlexNet won that year's ImageNet contest"
   - "Its error rate was 15.3 percent, against 26.2 percent for the next best entry"
   used_in:
   - outline
@@ -1739,10 +1741,6 @@ claims:
   fact: 'Our sum: sales in fiscal 2026 were 31 times sales in fiscal 2017 (nine years).'
   says:
   - "That's 31 times what the same company sold nine years earlier"
-  - "we'll work out the 31 times ourselves"
-  - "The first sum is the one in our title"
-  - "Divide sales in fiscal 2026 by sales in fiscal 2017"
-  - "you get 31 times"
   - "over nine years they grew 31 times"
   used_in:
   - outline
@@ -1763,7 +1761,8 @@ claims:
   calc: ((c97 / c88) ** (1 / 9) - 1) * 100
 - id: c128
   fact: 'Our sum: profit grew 72 times over the same nine years, faster than sales.'
-  says: []
+  says:
+  - "Profit grew even faster"
   used_in:
   - outline
   value: 72.1
@@ -1784,7 +1783,7 @@ claims:
 - id: c130
   fact: 'Our sum: 56 cents of every sales dollar was profit in fiscal 2026.'
   says:
-  - "NVIDIA kept 56 cents of every dollar of sales as profit in fiscal 2026"
+  - "in fiscal 2026 NVIDIA kept 56 cents of every dollar of sales as profit"
   used_in:
   - outline
   value: 55.6
@@ -1795,7 +1794,7 @@ claims:
 - id: c131
   fact: 'Our sum: sales fell 7% in fiscal 2020 (from 11.7 to 10.9 billion), the first of two years the line did not go up.'
   says:
-  - "in a year when NVIDIA's own sales fell"
+  - "in the fiscal year the deal was announced, NVIDIA's own sales fell"
   used_in:
   - outline
   value: -6.8
@@ -1878,6 +1877,7 @@ claims:
   says:
   - "It covers every fiscal year from 2017 to 2026"
   - "Add up every year from fiscal 2017 to 2026, and NVIDIA spent 96.6 billion dollars buying back its own shares"
+  - "From fiscal 2017 to 2026, the money it spent on buybacks"
   used_in:
   - outline
   value: 96600000000
@@ -1888,7 +1888,7 @@ claims:
 - id: c140
   fact: 'Our sum: over those ten years buybacks were about 1.5 times research spending.'
   says:
-  - "The money going back to shareholders now runs ahead of research"
+  - "the money it spent on buybacks was about one and a half times its research bill"
   used_in:
   - outline
   value: 1.48
@@ -2296,7 +2296,7 @@ claims:
   fact: NVIDIA warns its position will be further harmed if customers develop their own solution.
   says:
   - "It says those rules have already harmed its position"
-  - "The harm will grow, it warns, in several cases"
+  - "Over the long term, it warns, the harm will grow in several cases"
   - "if customers develop their own internal solution"
   used_in:
   - outline
@@ -2872,8 +2872,7 @@ claims:
   note: 'Same filing: "On February 6, 2003, NVIDIA and Microsoft announced that the companies had settled all issues related to pricing of the Microsoft X..." and fiscal 2003 "included $40,365 [thousand] in additional revenue related to our settlement of our arbitration with Microsoft regarding Xbox pricing."'
 - id: c211
   fact: '24 May 2023: NVIDIA reported 7.19 billion dollars of sales for the quarter to 30 Apr 2023, down 13% on a year earlier.'
-  says:
-  - "the 7.2 billion it had just reported"
+  says: []
   used_in:
   - outline
   value: 7190000000
@@ -2955,7 +2954,8 @@ claims:
   saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
 - id: c217
   fact: '23 Aug 2023: actual sales for the quarter to 30 Jul 2023 were 13.51 billion dollars, above the 11.00 billion forecast, and up 101% on a year earlier.'
-  says: []
+  says:
+  - "sales for those three months were 13.5 billion dollars"
   used_in:
   - outline
   value: 13510000000
@@ -2970,7 +2970,7 @@ claims:
 - id: c218
   fact: 'Our sum: actual sales beat NVIDIA''s own forecast by about 23%.'
   says:
-  - "It beat even NVIDIA's own forecast"
+  - "more than even NVIDIA had forecast"
   - "NVIDIA's sales beat even its own forecast"
   used_in:
   - outline
@@ -3147,7 +3147,6 @@ claims:
   - "On 5 April 2016, NVIDIA unveiled the DGX-1, a machine for deep learning"
   - "the world's first deep learning supercomputer"
   - "the DGX-1 in 2016"
-  - "fiscal 2017, the year the DGX-1 went on sale"
   used_in:
   - outline
   as_of: '2016-04-05'
@@ -3161,6 +3160,7 @@ claims:
 - id: c232
   fact: Huang at the DGX-1 launch, 5 Apr 2016.
   says:
+  - "Huang, its co-founder and chief executive, said that day"
   - "Artificial intelligence is the most far-reaching technological advancement in our lifetime"
   used_in:
   - outline
@@ -3203,7 +3203,8 @@ claims:
   note: 'He goes on: "Addressing this demand will require holistic architectures that connect vast numbers of fast computing nodes over intelligent networking fabrics to form a giant datacenter-scale compute engine." Said in the release of 11 Mar 2019, the day the deal was announced; the merger agreement itself was signed on 10 Mar 2019 (c73). The deal date belongs to c233 (says moved there 14 Dec 2026).'
 - id: c235
   fact: 'The fiscal 2026 10-K: Huang has been President, CEO and a director since NVIDIA began in 1993 (until the November 2026 events, c143-c148).'
-  says: []
+  says:
+  - "with Huang still its chief executive"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -3461,7 +3462,7 @@ claims:
 - id: c253
   fact: 'Our check: fiscal 2023 was the first year in NVIDIA''s market tables (which start in fiscal 2014) in which data-centre sales were bigger than gaming sales; that year data centres led by 5.9 billion dollars.'
   says:
-  - "data centres outsold gaming for the first time in the market figures NVIDIA has published"
+  - "data centres outsold gaming for the first time in NVIDIA's market figures"
   used_in:
   - script
   value: 5938000000
@@ -3501,7 +3502,7 @@ claims:
 - id: c256
   fact: 'Plain gloss of a graphics "standard" (API), in the 1999 prospectus''s own words: Microsoft''s Direct3D is an application programming interface (API), a software standard that games are written to; NVIDIA''s drivers translate between that API and its chip.'
   says:
-  - "the software instructions that games are written for"
+  - "a standard is the set of software instructions that games are written for"
   - "it was built for Microsoft's Direct3D"
   used_in:
   - script
@@ -3532,6 +3533,7 @@ claims:
   fact: 'NVIDIA''s blog says NVIDIA began in a Denny''s booth (in the rules of Denny''s 2023 contest: the idea must start, "like NVIDIA", in a Denny''s booth).'
   says:
   - "a Denny's booth"
+  - "NVIDIA began in 1993 in a Denny's booth"
   used_in:
   - script
   as_of: '2023-09-26'
@@ -3647,7 +3649,7 @@ claims:
 - id: c266
   fact: 'Our sum: on 24 May 2023 NVIDIA forecast 11.00 billion dollars of sales for its next quarter, about 1.53 times the 7.19 billion of the quarter it had just reported: half as much again.'
   says:
-  - "half as much again"
+  - "far above the quarter it had just reported"
   used_in:
   - outline
   value: 1.53
@@ -3659,7 +3661,7 @@ claims:
 - id: c267
   fact: 'Our sum: actual sales for the quarter to 30 Jul 2023 (13.51 billion dollars) were about 1.88 times the 7.19 billion of the quarter before: almost double.'
   says:
-  - "almost double that quarter"
+  - "almost double the quarter before"
   used_in:
   - outline
   value: 1.88
@@ -3671,7 +3673,7 @@ claims:
 - id: c268
   fact: 'NVIDIA and Mellanox''s joint release, 11 Mar 2019: future data centres will be giant compute engines of tens of thousands of computers (compute nodes), designed together with the interconnects that join them.'
   says:
-  - "Nodes here means computers, and fabrics means networks"
+  - "Nodes are computers, and fabrics are networks"
   used_in:
   - outline
   as_of: '2019-03-11'
@@ -3726,7 +3728,8 @@ claims:
   stale_after: '2027-02-15'
 - id: c272
   fact: 'NVIDIA''s market figures (revenue by market platform, Datacenter shown apart from Gaming) go back to fiscal 2014, the earliest year in the market table of the fiscal 2016 10-K, the earliest such table we keep.'
-  says: []
+  says:
+  - "which go back to fiscal 2014"
   used_in:
   - script
   as_of: '2016-03-17'
