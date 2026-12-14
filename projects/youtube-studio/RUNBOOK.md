@@ -10,7 +10,7 @@ bash scripts/sync_voice.sh                   # puts channel/voice.md where the y
 # Keys: restore HF and others with quant-research-lab tools/resources.py; Kie key into ~/.config/kie/kie.env (mode 600);
 # Cloudflare image key into ~/.config/cu/imagegen.env (see integrations/SECRETS.md). Never paste a key into a chat.
 # Gemini 'watch' tool (MIT): git clone https://github.com/bradautomates/claude-video /home/claude/tools/claude-video
-#   (runner: research/video-notes/watchrun.py; Gemini key in ~/.config/watch, never in git)
+#   (runner: pipeline/research/watch_notes.py; Gemini key in ~/.config/watch, never in git; free allowance 20 requests a day)
 pip install --break-system-packages -r pipeline/research/requirements.txt   # research gate tools (yt-dlp, trendspy)
 python3 tests/check_repo.py                  # repo health check: run it before merging pipeline or doc changes
 ```

@@ -53,6 +53,7 @@ under one word ("BONDS"). Three words or fewer.
 ## Data and sources
 Worked numbers labelled "example"; every assumption stated (return rate, inflation, fees). Historical returns
 and rates from sourced data (lab data, Fed, Treasury; **since 14 Dec 2026: from the agency itself with `pipeline/facts/facts.py series ...`; lab prices are not shown on screen, `data/SOURCES.md`**). Show the formula once if it helps.
+**14 Dec 2026.** Albert, 14 Dec 2026: "We can use results from our research lab, but we can also run our own research for the video and use that." Our reading of his answer on prices: a price is shown only when a company's own filing states it. How research results are used (ours, on trial): `data/SOURCES.md`, "Our own research".
 
 ## Pitfalls
 - Check every chart against its label (a mislabelled deficit chart drew 900+ likes of correction on the bonds video).

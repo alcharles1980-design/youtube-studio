@@ -12,7 +12,7 @@ Each item is a gap a fresh session hit when planning "How index funds took over 
    Until then Shorts are blocked (QUALITY_STANDARD section 3).
 5. ~~Hook page~~ DONE 13 Dec 2026: `content/_template/visuals/hook_page.py`, seven scene types from a SCENES list, with the
    pilot's crossfade and punch layer; its header is the how-to note.
-6. `research/video-notes/watchrun.py`: take the watch list, output folder and tool path as arguments.
+6. ~~The old watch runner (watchrun.py in research/video-notes): take the watch list, output folder and tool path as arguments.~~ Done 14 Dec 2026: `pipeline/research/watch_notes.py`.
 7. `listen_check.py`: the NUMBER? flag fired when Whisper wrote digits for spoken words. Partly fixed 13 Dec 2026: Whisper's
    "10 ,000" is joined and only a script number missing from what was heard is flagged ("a hundred" -> "100" no longer
    fires), and "11 dollars and 50 cents" is read as 11.50. Done.

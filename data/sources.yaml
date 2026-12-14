@@ -3,7 +3,7 @@
 # SEC asks every automated tool to name itself with a contact address. This is not a secret. Albert: put a real address here.
 sec_user_agent: "Capital Unwrapped research contact@example.com"
 # status: built (a tested command) | manual (read by hand, quote and link in the ledger) | needs_key | open (a decision for Albert)
-# show:   yes | credit (yes, with the credit given) | each (check each item) | never (for our own checking only)
+# show:   "yes" (always in quotes: a bare yes is read as true) | credit (yes, with the credit given) | each (check each item) | never (for our own checking only)
 sources:
   - {id: sec_edgar_facts, kind: "company yearly figures (US-listed)", status: built, show: credit, command: "python3 pipeline/facts/facts.py company TICKER --out content/<folder>"}
   - {id: sec_edgar_filings, kind: "annual reports, shareholder letters, 8-K, proxy (pay), 13F holdings, Form 4, S-1", status: manual, show: credit}
@@ -16,6 +16,10 @@ sources:
   - {id: courts, kind: "judgments, indictments, bankruptcy examiner reports, DOJ releases", status: manual, show: credit}
   - {id: company_statements, kind: "company press releases, investor pages, earnings dates", status: manual, show: credit}
   - {id: books_press, kind: "named books and news reports (secondary)", status: manual, show: credit}
-  - {id: prices, kind: "share prices and index levels on screen", status: open, show: never}
-  - {id: research_lab, kind: "our own tests from Albert's quant research lab", status: open, show: never}
-  - {id: youtube_research, kind: "rival videos, search demand (research only, never a fact in a video)", status: built, show: never}
+  # Albert, 14 Dec 2026: only figures a company's own filing states; no vendor price charts, no index levels
+  - {id: prices, kind: "share prices: only a figure a company's own filing states (vendor prices and index levels: never on screen)", status: manual, show: credit}
+  # Albert, 14 Dec 2026: "We can use results from our research lab, but we can also run our own research for the video and use that."
+  - {id: research_lab, kind: "results of our own tests from Albert's quant research lab (results only, never the raw licensed data)", status: built, show: "yes", command: "python3 pipeline/facts/facts.py keep FILE --out content/<folder> --as research_lab --source 'quant-research-lab EXP-....: what it is'"}
+  - {id: video_study, kind: "research run for one video (question and method written first: templates/video_study.md)", status: built, show: "yes", command: "python3 pipeline/facts/facts.py keep FILE --out content/<folder> --as video_study --source 'what the study is'"}
+  # Albert, 14 Dec 2026: our own research tools first (pipeline/research/: prevideo.py, ytr.py, watch_notes.py); the paid connectors only when he asks
+  - {id: youtube_research, kind: "rival videos, search demand (research only, never a fact in a video)", status: built, show: never, command: "python3 pipeline/research/prevideo.py topics ..."}

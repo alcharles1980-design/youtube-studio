@@ -17,8 +17,9 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
   every stage:
           VALUE     the video carries what is ours (channel/VALUE.md): three "after watching" lines in brief.md, at least
-                    one sum of our own (kind: own, its calc built from sourced rows; in a markets explainer a worked
-                    example, kind: example, also counts), at least one row whose kept copy exists (research/sources/,
+                    one piece of our own analysis (kind: own: a calc built from sourced rows, or a kept result of our
+                    own research with study, method and saved; in a markets explainer a worked example, kind: example,
+                    also counts), at least one row whose kept copy exists (research/sources/,
                     or a pull in research/data/ whose manifest still matches).
                     A warning while the script is being written; a failure before a voice job or a render
           SOURCES   every sourced row can be checked again: a saved copy that exists, or the link and the exact words
@@ -37,7 +38,7 @@ claims.yaml (in the video's folder; template: content/_template/claims.yaml):
       value: 176000000000                    the number, written out in full
       as_of: 2025-12-31                      the date the number is true for
       source: Berkshire Hathaway 2025 Annual Report
-      kind: primary                          primary | secondary | own (our own arithmetic) | example (a made-up figure used to explain)
+      kind: primary                          primary | secondary | own (our arithmetic, or a result of our own research) | example (a made-up figure used to explain)
       quote: "..."                           the source's own words, short, for the fact checker
       retrieved: 2026-12-12
     - id: c09
@@ -139,7 +140,14 @@ def check_claims(v, spoken, add, stage='script'):
         kind = c.get('kind'); val = c.get('value')
         if kind not in ('primary', 'secondary', 'own', 'example'): add('FAIL', f'CLAIMS: {cid} kind must be primary, secondary, own (our arithmetic) or example (a made-up figure used to explain)')
         if kind == 'own':
-            if not c.get('calc'): add('FAIL', f'CLAIMS: {cid} is our own arithmetic but has no calc')
+            # ours in one of two ways: a sum worked out from other rows (calc), or a result of our own research (study:
+            # Albert, 14 Dec 2026, "we can use results from our research lab, but we can also run our own research for the video")
+            if not c.get('calc') and not c.get('study'): add('FAIL', f'CLAIMS: {cid} is our own work but has neither a calc (a sum from other rows) nor a study (a result of our own research, with method and saved)')
+            if 'study' in c:                              # every row that calls itself a research result, with or without a calc
+                if not isinstance(c.get('study'), str) or len(c['study'].strip()) < 10: add('FAIL', f'CLAIMS: {cid} study must say which research it is ("quant-research-lab EXP-0261", or "study for this video: research/study.md")')
+                if len(re.findall(r'[A-Za-z]{2,}', str(c.get('method') or ''))) < 6: add('FAIL', f'CLAIMS: {cid} is a research result with no method: say in plain words what was counted, on what, over which period and how many cases')
+                if not c.get('saved'): add('FAIL', f'CLAIMS: {cid} is a research result with no saved file: keep it with pipeline/facts/facts.py keep')
+                if not c.get('as_of'): add('WARN', f'CLAIMS: {cid} is a research result with no as_of (the last day of the period it covers)')
         elif kind in ('primary', 'secondary'):
             if not c.get('source'): add('FAIL', f'CLAIMS: {cid} has no source')
             try: datetime.date.fromisoformat(str(c.get('retrieved')))
@@ -226,19 +234,43 @@ def check_value(v, add, stage):
     try: vtype = ((json.loads((v / 'metadata.json').read_text()) or {}).get('structure') or {}).get('type')
     except (OSError, ValueError, AttributeError): vtype = None
     explainer = vtype in ('M', 'E')                     # a worked example with made-up figures is an explainer's analysis (channel/VALUE.md section 2)
-    used = lambda c: bool(c.get('calc') and (c.get('says') or c.get('used_in')))
-    own = [c for c in claims if used(c) and ((c.get('kind') == 'own' and grounded(str(c.get('id')))) or (explainer and c.get('kind') == 'example' and refs(c)))]
-    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own, worked out from sourced rows of the ledger' + ('; or a worked example, kind: example, in an explainer)' if explainer else ')')
-        + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis"). "1 + 1", a sum built from itself, and (outside a markets explainer) a made-up example do not count'))
     pulled = 0; kept = (v / 'research').resolve()
+    def manifest(sv):                                  # the manifest of a pull in research/data/ that still matches its file, else None
+        f = (v / str(sv)).resolve()
+        if not f.is_file() or f.parent != kept / 'data': return None
+        try: man = json.loads((f.parent / (f.stem + '.manifest.json')).read_text())
+        except (OSError, ValueError): return None
+        return man if isinstance(man, dict) and man.get('file') == f.name and man.get('sha256') == hashlib.sha256(f.read_bytes()).hexdigest() else None
     def inside(sv):                                    # the kept copy: a real file in research/sources/, or a pull of ours in research/data/
         f = (v / str(sv)).resolve()
         if not f.is_file(): return False
         if (kept / 'sources') in f.parents: return True                              # a page or document saved by hand
-        if f.parent != kept / 'data': return False                                   # nothing else in research/ is evidence (notes are not)
-        try: man = json.loads((f.parent / (f.stem + '.manifest.json')).read_text())  # a pull has the manifest facts.py wrote, and still matches it
-        except (OSError, ValueError): return False
-        return isinstance(man, dict) and man.get('file') == f.name and man.get('sha256') == hashlib.sha256(f.read_bytes()).hexdigest()
+        return manifest(sv) is not None                                              # nothing else in research/ is evidence (notes are not)
+    used = lambda c: bool(c.get('says') or c.get('used_in'))
+    # a result of our own research: a kept file that facts.py keep marked as the lab's or as a study for this video
+    PRE = {'research_lab': 'lab_', 'video_study': 'study_'}
+    def result_of_ours(sv):                             # the manifest facts.py keep wrote: whose research, its own name prefix, its own tool line
+        man = manifest(sv) or {}
+        ok = man.get('source_id') in PRE and pathlib.Path(str(sv)).name.startswith(PRE[man['source_id']]) and str(man.get('tool', '')).endswith('keep')
+        return man if ok else None
+    def study_stands(man):                              # a study for this video: research/study.md parts 1-3 still say what they said when the result was kept
+        if man.get('source_id') != 'video_study': return True
+        sm = v / 'research' / 'study.md'
+        now = hashlib.sha256(sm.read_text().split('\n## 4.')[0].encode()).hexdigest() if sm.exists() else ''
+        return bool(man.get('study_sha256')) and now == man['study_sha256']
+    def studied(c):                                     # counts as our own analysis only when every one of these holds
+        if not (c.get('kind') == 'own' and isinstance(c.get('study'), str) and len(c['study'].strip()) >= 10 and c.get('saved')): return False
+        man = result_of_ours(c['saved'])
+        return bool(man) and study_stands(man)
+    for c in claims:
+        if c.get('kind') == 'own' and 'study' in c and c.get('saved'):
+            man = result_of_ours(c['saved'])
+            if not man: add('FAIL', f"SOURCES: {c.get('id')} is called a research result but its saved file was not kept as one (python3 pipeline/facts/facts.py keep ... --as research_lab | video_study)")
+            elif not study_stands(man):
+                add('FAIL', f"SOURCES: {c.get('id')} rests on a study whose question or method (research/study.md, everything above the heading \"## 4.\") is missing or was changed after the result was kept: a new question is a new study")
+    own = [c for c in claims if used(c) and ((c.get('calc') and c.get('kind') == 'own' and grounded(str(c.get('id')))) or (c.get('calc') and explainer and c.get('kind') == 'example' and refs(c)) or studied(c))]
+    add('PASS' if own else lvl, f'VALUE: {len(own)} piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research' + ('; or a worked example, kind: example, in an explainer)' if explainer else ')')
+        + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis"). "1 + 1", a sum built from itself, and (outside a markets explainer) a made-up example do not count'))
     for c in claims:
         cid, sv = c.get('id', '?'), c.get('saved')
         if sv:

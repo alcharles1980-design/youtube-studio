@@ -92,6 +92,11 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · A fix can make a new fault: 'take the largest EDGAR tag' fixed sales and broke profit and equity (the larger tag counts minority owners). Review the fixes too, with a fresh agent _(structure-and-value, unknown)_
 - 2026-12-14 · A test case that expects a substring can pass whether or not its fix works: show every new case FAILS with the fix removed, and use expect_not for a check that must stay quiet _(structure-and-value, unknown)_
 - 2026-12-14 · Agreement between two coders is overstated if a field both left blank counts as agreement _(structure-and-value, unknown)_
+- 2026-12-14 · Recording an owner's decision: quote his words as his, and mark our reading and our own conditions as ours. Four pages had our conditions under 'Albert, 14 Dec 2026' _(albert-decisions-and-transcripts, unknown)_
+- 2026-12-14 · Rewriting a catalogue row dropped a protection that was in the old row (graded lab results only): diff the old text for conditions before replacing it _(albert-decisions-and-transcripts, unknown)_
+- 2026-12-14 · A glob like name.* matches name.v2.* too: --replace could delete another kept result _(albert-decisions-and-transcripts, unknown)_
+- 2026-12-14 · YouTube blocks full video pages from the cloud workspace (429/403); our own way to read inside a video is the watch route, 20 requests a day free, renewed at midnight Pacific _(albert-decisions-and-transcripts, unknown)_
+- 2026-12-14 · A daily allowance counts requests, not successes: a runner must count failed tries against its limit _(albert-decisions-and-transcripts, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -131,3 +136,4 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - EDGAR: one company can tag its whole sales under one name and a part under another (Berkshire: `Revenues` $371.4bn, `RevenueFromContract...` $247.2bn for 2025). `facts.py` takes ONE tag per series (sales: the largest figure the company files for its newest year; every other label: the standard tag, so profit and equity are the shareholders' own and never the larger figure that counts minority owners) and joins an older tag only if the figures match in shared years; two earlier versions were wrong (mixed tags; then 'largest' for every label). Per-share figures are not split-adjusted. Always compare one year with the filing.
 - NexLev's free plan is 50 calls a week across ALL its tools (not per tool); it ran out on 13 Dec 2026 and returns on 17 Dec. Plan transcript work around it; vidIQ transcripts cost 5 credits each.
 - A fix can make a new fault: after a review's fixes, a fresh agent reviews the fixes too, and every new test case is shown to FAIL with its fix removed (14 Dec 2026: 12 real findings, then 7 more in the fixes).
+- YouTube blocks full video pages from the cloud workspace (HTTP 429/403; list and search pages work on a good day). Read inside a video with `pipeline/research/watch_notes.py` (Gemini watches it; free allowance 20 requests a day, renewed at midnight Pacific). A result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved`.

@@ -14,6 +14,7 @@
 - **Original angle (what we add that others don't):**
 - **Our own data:** <what we pull ourselves, from which primary source, with which command (`data/SOURCES.md`); the chart, table or timeline it becomes; may it be shown?>
 - **Our own analysis:** <the sum nobody handed us; it becomes a `kind: own` row in claims.yaml and is shown step by step>
+- **Our own research (optional; Albert, 14 Dec 2026):** <a result from the research lab (its EXP number), or a study run for this video: copy `templates/video_study.md` to `research/study.md` and write the question and method BEFORE the result; rules in `data/SOURCES.md`, "Our own research">
 - **Two things the top videos got wrong, skipped or rushed (rule R4):** <1> · <2>
 - **Realistic AI footage?** yes/no (yes = tick YouTube's altered/synthetic box)
 - **Budget:** $ (above $1 a run needs Albert's OK)

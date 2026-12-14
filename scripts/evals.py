@@ -43,6 +43,7 @@ def grade_contract(case):
         if 'claims' in case: (v / 'claims.yaml').write_text(yaml.safe_dump(dict(scope=case.get('scope', 'all'), claims=case['claims'])))
         if case.get('brief'): (v / 'brief.md').write_text('# Brief\n\n**After watching, the viewer can explain:**\n' + '\n'.join(f'{i}. {l}' for i, l in enumerate(case['brief'], 1)) + '\n')
         import hashlib
+        if case.get('study_md'): (v / 'research').mkdir(exist_ok=True); (v / 'research' / 'study.md').write_text(case['study_md'])     # the study page as it stands now (study_kept: as it stood when the result was kept)
         if case.get('type'): (v / 'metadata.json').write_text(json.dumps(dict(structure=dict(type=case['type']))))      # A B C M E (research/structure/codebook.yaml)
         names = case.get('files', [])
         for name in names:
@@ -52,6 +53,9 @@ def grade_contract(case):
             data = v / name.replace('.manifest.json', '.csv'); (v / name).parent.mkdir(parents=True, exist_ok=True)
             sha = hashlib.sha256(data.read_bytes()).hexdigest() if data.exists() else ''
             man = dict(file=data.name, source='invented for the test', url='https://example.com', retrieved_utc='2026-12-13T00:00:00Z', rows=1, sha256='0' * 64 if case.get('manifest') == 'wrong' else sha)
+            if case.get('manifest_source') and data.name.startswith(('lab_', 'study_')):      # as facts.py keep writes it
+                man.update(source_id=case['manifest_source'], tool=case.get('manifest_tool', 'pipeline/facts/facts.py v1 keep'))
+                if case['manifest_source'] == 'video_study': man['study_sha256'] = hashlib.sha256(str(case.get('study_kept', case.get('study_md', ''))).split('\n## 4.')[0].encode()).hexdigest()
             (v / name).write_text('' if case.get('manifest') == 'empty' else json.dumps(man))
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(v), '--stage', case.get('stage', 'script'), '--json'], capture_output=True, text=True)
         try: out = json.loads(r.stdout)

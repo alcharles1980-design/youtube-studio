@@ -35,7 +35,7 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - The top videos skip or rush the "how" (Buffett's insurance float, Enron's mark-to-market and off-balance-sheet
   deals, Costco's membership fees, proxy voting at BlackRock). Each of our videos explains its core mechanism in a
   step-by-step visual a 12-year-old could follow.
-- Gap rule: before scripting, Gemini watches the top 1-2 videos on the topic (research/video-notes/watchrun.py);
+- Gap rule: before scripting, Gemini watches the top 1-2 videos on the topic (research/video-notes/watchrun.py; since 14 Dec 2026: `pipeline/research/watch_notes.py`);
   list what they get wrong, leave out or rush. The script fixes at least two of them, and the video says so
   ("most videos skip this part").
 

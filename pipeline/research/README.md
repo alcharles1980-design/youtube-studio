@@ -38,3 +38,19 @@ a CSV per run and a `.swipe.json` in the `yt-viral` skill's `swipe.py` input for
 
 ## Copy in the skill
 `.claude/skills/yt-video-research/scripts/` holds a copy of these scripts for the claude.ai account skill. Change both together and rebuild the package: `bash scripts/package_skill.sh yt-video-research`.
+
+## Reading inside a video: `watch_notes.py` (14 Dec 2026; repo only)
+The tools above read YouTube's list pages. YouTube blocks full video pages from a cloud workspace (HTTP 429 and 403,
+seen again on 14 Dec 2026), so a video's content is read by the watch tool (setup: `projects/youtube-studio/RUNBOOK.md`;
+the Gemini engine watches the public video itself).
+```bash
+python3 pipeline/research/watch_notes.py plan research/structure/sample_A.csv --out research/structure/notes/A
+python3 pipeline/research/watch_notes.py run  research/structure/sample_A.csv --out research/structure/notes/A   # --ask structure (default) | notes
+python3 pipeline/research/watch_notes.py selftest
+```
+- The free allowance is **20 requests a day**, renewed at midnight Pacific time. The runner stops cleanly when it is
+  used up and picks up where it stopped; a finished part is never asked for again.
+- Parts are up to ten minutes (`--part`, 60 to 900 seconds); a whole video in one call times out.
+- The notes are a timed log in the model's own words, not a transcript, and are never quoted in a script (rule R9).
+- It replaces the old watch runner in research/video-notes (watchrun.py: fixed paths; removed on 14 Dec 2026). It is not copied into the
+  account skill: the watch tool exists only in the repo's workspace.
