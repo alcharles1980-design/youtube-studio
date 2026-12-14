@@ -1,7 +1,17 @@
-# Brief: NVIDIA and Jensen Huang (working title "How Jensen Huang Turned $40,000 Into NVIDIA")
+# Brief: Jensen Huang's Three Bets: How NVIDIA Grew 31 Times
 
-Drafted 14 Dec 2026 by the scout, **before Albert chooses an angle**. The text below is for the recommended option (a);
-options (b) and (c) are at the end. Nothing here is approved.
+Drafted 14 Dec 2026 by the scout. **Approved by Albert on 14 Dec 2026: "Angle A / Title A".** The text below is option (a).
+The first working title ("How Jensen Huang Turned $40,000 Into NVIDIA") is dropped: no primary source for the $40,000
+was found (press only, and other press says $200), so it is not in the ledger and may not be said.
+
+## Albert's direction for this video (14 Dec 2026, his words)
+- "We have enough research on structure to proceed we must make the content useful, insightful, captivating and
+  engaging all whilst telling a powerful story"
+- "Also we need context of how it all began, key moments and milestones, set backs and achievements we need specific key
+  details and points all told as a documentary style story"
+What that asks of every stage: a documentary told in order of events, opening on how it began; each key moment, milestone,
+setback and achievement given its date, its names and its number from the ledger (`claims.yaml`; the dated timeline with
+row ids is in `handoff/02-source-researcher-to-story-editor.md`); one story with a spine, not a list of facts.
 
 - **Type and blueprint:** A company story · `channel/blueprints/1-company-stories.md`, **version 1** (Evidence block read: grade D, two hit videos, no ordinary ones; open questions: does opening on today and rewinding hold better than telling it in order; does the money-in, money-out picture keep viewers past 2:00). The founder chapters borrow `channel/blueprints/2-famous-investors.md`, version 1 (grade D; its open question: is a founder story held by the person's first bet or by today's number). Rows for this type in `channel/EVIDENCE.md` read: every beat is grade D, so one reasoned change is allowed (ours: a "what the filings say and do not say" chapter).
 - **Format:** Long (16:9), 13-16 min.

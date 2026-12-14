@@ -1,0 +1,15 @@
+NVIDIA Corporation, Current Report on Form 8-K, date of report 10 Mar 2019, filed 11 Mar 2019 (Mellanox merger agreement). Accession 0001045810-19-000031. URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/mellanoxform8-k.htm
+Extract: every paragraph of the filing (as converted to plain text) that holds one of these words: March 10, 2019, $125.00
+Retrieved 2026-12-14 by the source-researcher from SEC EDGAR. Whitespace normalised; words unchanged.
+
+[line 11] Date of Report (Date of earliest event reported): March 10, 2019
+
+[line 57] On March 10, 2019, NVIDIA Corporation, a Delaware corporation (“NVIDIA” or the “Company”) entered into an Agreement and Plan of Merger (the “Merger Agreement”) with NVIDIA International Holdings Inc., a Delaware corporation and wholly owned subsidiary of NVIDIA (“Parent”), Mellanox Technologies Ltd., a company organized under the laws of the State of Israel (“Mellanox”), and Teal Barvaz Ltd., a company organized under the laws of the State of Israel and a wholly owned subsidiary of Parent (“Merger Sub”). The Merger Agreement and the Merger (as defined below) have been approved by the boards of directors of the Company, Parent, Mellanox and Merger Sub.
+
+[line 59] Consideration. At the effective time of the Merger (the “Effective Time”), each ordinary share, par value NIS 0.0175 per share, of Mellanox (a “Mellanox Ordinary Share”) issued and outstanding immediately prior to the Effective Time (other than Mellanox Ordinary Shares held by Mellanox, any direct or indirect wholly owned subsidiary of Mellanox, Parent, Merger Sub or any of their respective subsidiaries or held in Mellanox’s treasury) will be deemed to have been transferred to Parent in exchange for the right to receive $125.00 in cash (the “Per Share Merger Consideration”), without interest and subject to applicable tax withholding.
+
+[line 88] In connection with the Merger Agreement, the Chief Executive Officer of Mellanox and his affiliated entity entered into a Voting Agreement, dated March 10, 2019 (the “Voting Agreement”), with Parent, pursuant to which the Chief Executive Officer of Mellanox has agreed, among other things, to vote his beneficially owned shares or other voting securities of Mellanox in favor of the Merger and the other transactions contemplated by the Merger Agreement, subject to the terms and conditions contained therein.
+
+[line 117] | Agreement and Plan of Merger, dated March 10, 2019, by and among NVIDIA Corporation, NVIDIA International Holdings Inc., Mellanox Technologies Ltd., and Teal Barvaz Ltd.*
+
+[line 121] | Voting Agreement, dated March 10, 2019, by and between Eyal Waldman and NVIDIA International Holdings Inc.

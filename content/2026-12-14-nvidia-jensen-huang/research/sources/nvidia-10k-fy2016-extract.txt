@@ -1,0 +1,9 @@
+NVIDIA Corporation, Annual Report on Form 10-K for the fiscal year ended 31 Jan 2016, filed 17 Mar 2016. Accession 0001045810-16-000205. URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581016000205/nvda-2016x10k.htm
+Extract: every paragraph of the filing (as converted to plain text) that holds one of these words: Datacenter |
+Retrieved 2026-12-14 by the source-researcher from SEC EDGAR. Whitespace normalised; words unchanged.
+
+
+
+--- Table rows (whitespace collapsed; cells separated by |) ---
+
+[match for "Gaming \| \$ \| 2,818"]  table summarizes information pertaining to our revenue by each of the specialized markets we serve: | Year Ended | January 31, 2016 | January 25, 2015 | January 26, 2014 | Revenue: | (In millions) | Gaming | $ | 2,818 | $ | 2,058 | $ | 1,511 | Professional Visualization | 750 | 795 | 789 | Datacenter | 339 | 317 | 199 | Automotive | 320 | 183 | 99 | OEM & IP | 783 | 1,329 | 1,532 | Total revenue | $ | 5,010 | $ | 4,682 | $ | 4,130 | The following table presents summarized information for long-lived assets by geographic region. Long-lived assets consist of property and equipment and deposits and other assets, and exclude goodwill and intangible assets. | Janua
