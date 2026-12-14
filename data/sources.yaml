@@ -1,6 +1,7 @@
 # Where the facts in our videos come from (machine-readable; the page for people is data/SOURCES.md).
 # Read by pipeline/facts/facts.py (the SEC contact line) and tests/check_repo.py. Checked 14 Dec 2026.
 # SEC asks every automated tool to name itself with a contact address. This is not a secret. Albert: put a real address here.
+# Albert, 14 Dec 2026: "Will be posted on the account" (our reading: the channel account's contact email, once the channel exists: channel/LAUNCH.md section 2).
 sec_user_agent: "Capital Unwrapped research contact@example.com"
 # status: built (a tested command) | manual (read by hand, quote and link in the ledger) | needs_key | open (a decision for Albert)
 # show:   "yes" (always in quotes: a bare yes is read as true) | credit (yes, with the credit given) | each (check each item) | never (for our own checking only)

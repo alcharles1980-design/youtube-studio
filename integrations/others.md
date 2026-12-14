@@ -37,6 +37,7 @@
   connectors only when he asks). Runner: `python3 pipeline/research/watch_notes.py`. Setup: `projects/youtube-studio/RUNBOOK.md`.
 - Free tier: 20 requests a day for the model, renewed at midnight Pacific time (seen 14 Dec 2026: "limit: 20 requests
   per day on Free Tier"). A paid key would lift it (about $2 for a 270-minute study, an estimate): Albert's decision.
+  **Albert, 14 Dec 2026, to that offer: "No need for Gemini."** Our reading: no paid key; the free allowance stays in use.
 - The key sits in `~/.config/watch/.env` in the workspace and is lost on a workspace reset; it was pasted in chat once
   and still has to be rotated and stored in Supabase `app_config`. NEVER a value here.
 - Gotchas: the video's address goes to Google (public videos only); a whole video in one call times out (parts of up to

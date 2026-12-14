@@ -39,6 +39,7 @@ research for the video and use that." Our reading: prices on screen are only fig
 our own research may be used. **Ours, on trial:** a kept research result (`kind: own` with `study`, `method`, `saved`)
 counts as the video's own analysis for any type, and one kept result can be both the video's own data and its own
 analysis. How: `data/SOURCES.md`, "Our own research"; `templates/video_study.md`.
+**Later on 14 Dec 2026**, asked to confirm or change these handling rules, Albert answered: "Confirmed we can use what I said plus our research lab for specific data and content". They stand.
 
 ## 3. The viewer test: is it useful? (`pipeline/qa/value_review_prompt.md`)
 A fresh agent that has never seen the video's files gets the spoken script and the brief's three "after watching"

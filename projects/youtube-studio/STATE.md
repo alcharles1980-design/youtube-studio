@@ -46,6 +46,9 @@ The gap audit that led here: `research/2026-12-14_gap-audit.md` (an independent 
   with `study`, `method`, `saved` (`data/SOURCES.md`, "Our own research": the five conditions there are ours, on trial; `templates/video_study.md`). (3) On the title mix: "we will edit those as we go along" (our reading: no cap
   rule; each planned title is looked at again when its video is made). (4) Our own YouTube research tools first
   (`pipeline/research/`: `prevideo.py`, `ytr.py`, `watch_notes.py`); the NexLev and vidIQ connectors only when he asks.
+  Later the same day: video 2 is NVIDIA (topic 11); the handling rules for our own research are confirmed ("Confirmed we can
+  use what I said plus our research lab for specific data and content"); no paid Gemini key; the SEC contact address "will
+  be posted on the account" (the channel's email, once it exists).
 - **What each rule rests on: `channel/EVIDENCE.md`.** 24 rules graded A-E (the letters borrowed, their meanings set on
   that page). Nothing is A (nothing is published); most structure rules are D. A rule stays in force; the grade says how hard to hold it when our results disagree.
 - **How the skeleton for each type is found and tested: `research/structure/README.md`.** Codebook, two coders, a table
@@ -120,7 +123,7 @@ From the agents-and-tools research (`research/2026-12-13_agents-and-tools.md`). 
 ## Next step
 A new request from Albert takes priority over this list. Otherwise: `python3 scripts/engine.py next`.
 - **Albert, in this order:** (1) the wording of thumbnail A on the pilot (asked 13 Dec 2026); (2) `channel/LAUNCH.md`
-  sections 1-4 (the channel, phone verification, settings); (3) which topic is video 2, and when the pilot goes out
+  sections 1-4 (the channel, phone verification, settings); (3) which topic is video 2 (**answered 14 Dec 2026: "Lets do nvdia next", topic 11**), and when the pilot goes out
   (LAUNCH.md section 5); (4) confirm or change what is on trial or proposed: the engine and its starting values
   (`ops/engine.json`), gate 11b, the 15-20 s end card, a cap on one title formula (13 of the 17 launch titles use
   "Explained Like You're 5": `channel/GROWTH.md` section 3; **Albert, 14 Dec 2026: "we will edit those as we go along"; our reading: no cap rule,
