@@ -80,7 +80,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] Hugging Face: 13 files (final/upload-1080p.mp4, master, thumbnails A and B, previews, voice); media.json matches (checked 13 Dec)
 - [x] content/INDEX.md: nothing missing. Note: the local voice/hook.wav and body.wav (git-ignored) are older copies; the current narration is on Hugging Face
 
-- [ ] Old media cleared (process step 18c): plan of 13 Dec 2026 lists 5 files, 387 MB (previews v3, v4, v5; two test renders); **Albert said yes** to the list; `apply --yes` run (asked 13 Dec 2026)
+- [x] Old media cleared (process step 18c): plan of 13 Dec 2026 listed 5 files, 387 MB (previews v3, v4, v5; two test renders); **Albert said yes** to the list ("Yes", 13 Dec 2026, 22:23 ET); `apply --yes` run; 8 files, 2.7 GB remain; the plan now shows nothing to delete
 
 ## 12. Publish and learn
 - [ ] Uploaded by Albert - video id:
