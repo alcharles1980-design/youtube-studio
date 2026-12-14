@@ -2,7 +2,7 @@
   "file": "edgar_BRK-B.csv",
   "source": "SEC EDGAR company facts: BERKSHIRE HATHAWAY INC (CIK 1067983)",
   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001067983.json",
-  "retrieved_utc": "2026-12-14T06:14:07Z",
+  "retrieved_utc": "2026-12-14T06:22:46Z",
   "rows": 68,
   "sha256": "4f9bca1e1616a9b2cfbf3e1a2bc725bdd2280cc4c91a478887d781e8bf0ebce4",
   "tool": "pipeline/facts/facts.py v1",

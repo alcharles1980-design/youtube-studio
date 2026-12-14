@@ -206,7 +206,7 @@ def check_value(v, add, stage):
         m = re.match(r'[ \t]*(?:\d+[.)]|[-*])[ \t]+(.*)', l)
         if m and not m.group(1).startswith('**'): lines.append(m.group(1).strip())
         elif l.strip() and (l.lstrip().startswith(('#', '- **', '**')) or not m): break
-    lines = [l for l in lines if not re.fullmatch(r'[(\[<].*[)\]>]', l)]       # a whole line in brackets is a placeholder, not a question
+    lines = [l for l in lines if not re.fullmatch(r'\([^()]*\)|\[[^\[\]]*\]|<[^<>]*>', l)]       # a line that is ONE bracketed note is a placeholder, not a question
     real = list(dict.fromkeys(l for l in lines if len(re.sub(r'<[^<>]*>', '', l).strip()) >= 20))
     if len(real) >= 3: add('PASS', 'VALUE: brief.md says three things the viewer can explain after watching')
     else: add(lvl, f'VALUE: brief.md needs three different lines under "After watching, the viewer can explain:", written as a numbered list (1. 2. 3.), each a real question of 20 letters or more ({len(real)} found): channel/VALUE.md section 1')

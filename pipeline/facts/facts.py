@@ -129,15 +129,19 @@ def yearly(facts, label, notes=None):
 
 def company_rows(facts, years=10, notes=None):
     cik = int(facts.get('cik', 0)); out = []; notes = notes if notes is not None else []
-    rev_ends = {r['period_end'] for r in yearly(facts, 'Revenue')} or {r['period_end'] for r in yearly(facts, 'Net income')}
+    # the company's fiscal year ends, from every yearly series that has them: one tag stopping early (a bank that no longer
+    # files a sales tag from our list) must not cut the balance sheet or the window short (third review, 14 Dec 2026)
+    fy_ends = {r['period_end'] for label in ('Revenue', 'Net income', 'Operating income') for r in yearly(facts, label)}
     every = [r['period_end'] for label in CONCEPTS for r in yearly(facts, label)]
-    ref = max(rev_ends or every or ['0000-00-00'])
-    cut = f"{int(ref[:4]) - years:04d}{ref[4:]}"                                  # the last N fiscal YEARS, not the last N rows
+    if not every: return out
+    ref = datetime.date.fromisoformat(max(fy_ends or every))
+    recent = lambda r: (ref - datetime.date.fromisoformat(r['period_end'])).days < years * 365.25 - 30     # the last N fiscal YEARS (a 52/53-week year moves its end by days)
     for label in CONCEPTS:
         rows = yearly(facts, label, notes)
         if CONCEPTS[label][3] == 'point' and label not in ('Shares outstanding', 'Market value held by the public'):
-            rows = [r for r in rows if r['period_end'] in rev_ends] or rows       # balance-sheet figures at fiscal year ends only
-        rows = [r for r in rows if r['period_end'] > cut]
+            rows = [r for r in rows if r['period_end'] in fy_ends] or rows        # balance-sheet figures at fiscal year ends only
+        if rows and not any(recent(r) for r in rows): notes.append(f"{label}: not filed in the last {years} years (its last figure is for {rows[-1]['period_end']}): the company no longer uses this tag. Read the filings")
+        rows = [r for r in rows if recent(r)]
         holes = [(a['period_end'], b['period_end']) for a, b in zip(rows, rows[1:])
                  if (datetime.date.fromisoformat(b['period_end']) - datetime.date.fromisoformat(a['period_end'])).days > 400]
         if holes: notes.append(f"{label}: the series has a GAP: no yearly figure between " + ', '.join(f'{a} and {b}' for a, b in holes) + ' under this tag in any annual filing. Read the filings for the missing year(s)')
@@ -256,6 +260,7 @@ def cmd_check(folder):
             if not isinstance(man, dict) or not all(man.get(k) for k in ('file', 'sha256', 'source', 'retrieved_utc')): raise ValueError('fields missing')
         except ValueError as e: print(f'FAIL  {m.name} is not a manifest this tool wrote ({str(e)[:60]}): pull the data again'); bad += 1; continue
         f = d / man['file']
+        if pathlib.Path(man['file']).stem != m.name[:-len('.manifest.json')]: print(f'FAIL  {m.name} names another file ({man["file"]}): a manifest vouches only for the pull it was written with'); bad += 1; continue
         if not f.exists(): print(f'FAIL  {man["file"]} is named in its manifest but missing'); bad += 1
         elif hashlib.sha256(f.read_bytes()).hexdigest() != man['sha256']: print(f'FAIL  {man["file"]} was changed after it was pulled (checksum differs): pull it again, never edit a pull'); bad += 1
         else: print(f'PASS  {man["file"]}: {man.get("rows", "?")} rows from {man["source"][:60]}, pulled {man["retrieved_utc"][:10]}')
@@ -286,6 +291,16 @@ def cmd_selftest():
              ([r['period_end'][:4] for r in m2['Revenue']], ['2024', '2025'], '--years keeps the last N fiscal years'),
              (any('Share buybacks' in x and 'GAP' in x for x in (lambda n3: (company_rows(mixed, 10, n3), n3)[1])([])), True, 'a missing year inside a series is pointed out'),
              ([r['period_end'][:4] for r in company_rows(mixed, 3) if r['label'] == 'Share buybacks'], ['2023', '2025'], 'a series with a gap keeps its real years (the window is in years, not rows)')]
+    def co(series):                                                   # an invented company: {tag: [(start or None, end, value), ...]}
+        return dict(cik=777777, facts={'us-gaap': {t: dict(units=dict(USD=[dict(**({'start': s} if s else {}), end=e, val=x, form='10-K', filed=f'{int(e[:4]) + 1}-02-01', accn='0000777777-26-000001') for s, e, x in rows])) for t, rows in series.items()}})
+    bank = co({'Revenues': [(f'{y}-01-01', f'{y}-12-31', 100 + y) for y in range(2010, 2015)], 'NetIncomeLoss': [(f'{y}-01-01', f'{y}-12-31', y) for y in range(2010, 2026)], 'Assets': [(None, f'{y}-12-31', 10 * y) for y in range(2010, 2026)]})
+    nb = []; b = {}
+    for r in company_rows(bank, 10, nb): b.setdefault(r['label'], []).append(r)
+    wk = co({'Revenues': [(f'{y - 1}-01-{27 + (y % 5)}', f'{y}-01-{26 + (y % 5)}', y) for y in range(2012, 2027)]})          # a year that ends on a different day each January
+    want += [([r['period_end'][:4] for r in b['Total assets']][-1], '2025', 'the balance sheet runs to the newest year even when the sales tag stopped earlier'),
+             (len(b['Net income']), 10, '--years holds when the sales tag stopped earlier'), ('Revenue' in b, False, 'a series with nothing in the window is left out'),
+             (any(x.startswith('Revenue: not filed in the last 10 years') for x in nb), True, 'and the tool says so'),
+             (len(company_rows(wk, 10)), 10, 'a 52/53-week fiscal year gives N years, not N + 1')]
     bad = [f'{why}: got {got!r}, expected {exp!r}' for got, exp, why in want if got != exp]
     print('\n'.join(bad) if bad else f'facts selftest: {len(want)} checks pass'); return 1 if bad else 0
 

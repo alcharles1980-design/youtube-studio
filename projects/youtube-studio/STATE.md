@@ -66,7 +66,7 @@ From the agents-and-tools research (`research/2026-12-13_agents-and-tools.md`). 
   (numbers and quotes against the ledger, each row's value against its words, our own sums worked out again, amounts
   in words listed to be read, new names for the voice, lines against the script, pictures against paragraphs, numbers on screen, timings). Boxes for each are in the template's status.md.
 - **Handoff note** per stage: `content/<folder>/handoff/` (template: `content/_template/handoff/_note.md`).
-- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (87 cases, also run by the repo
+- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (88 cases, also run by the repo
   check), `lessons --write` (`evals/LESSONS_INDEX.md`: of 58 lessons, 2 proven by a test, 29 name a tool, 27 words only), `log` (one
   row per finished section in `evals/gate_log.csv`, from video 2), `scorecard`. Levels: `evals/levels.yaml` (all L0, draft:
   none has made a video yet). A specialist's file changes only through the coach and the tests; skills keep the

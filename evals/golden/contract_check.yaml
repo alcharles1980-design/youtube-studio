@@ -981,3 +981,18 @@ cases:
   files: *id019
   expect: 'FAIL: a day that has not come yet'
   about: a re-check dated in the future clears nothing
+- id: v22
+  stage: voice
+  script:
+  - 'It held 176 billion dollars, up from 20 million dollars: 8,800 times as much.'
+  claims:
+  - *id017
+  - *id025
+  - *id027
+  brief:
+  - (Why) did the insurer keep money that was not its own (float)
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files: *id019
+  expect: PASS
+  about: a real question that begins and ends with a bracketed word is still a question (third review, 14 Dec 2026)
