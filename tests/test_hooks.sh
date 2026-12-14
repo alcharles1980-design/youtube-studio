@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Self-test for the guardrails. Runs locally and in CI. Exit 1 on any failure.
 cd "$(dirname "$0")/.."
+# Never inherit a caller's git location (a hook run from a linked worktree exports an absolute GIT_DIR): every "git"
+# below must act on the scratch folders this script makes, never on the real repository (14 Dec 2026).
+unset $(git rev-parse --local-env-vars 2>/dev/null)
 export CLAUDE_PROJECT_DIR=$(mktemp -d)   # sandbox: guardrail tests must not write to the real ledger
 H=.claude/hooks/pre-tool-use.sh
 FAIL=0
