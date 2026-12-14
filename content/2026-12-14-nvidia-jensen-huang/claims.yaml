@@ -2685,6 +2685,7 @@ claims:
   fact: Fiscal 2027 is a 53-week year ending on the last Sunday in January, that is Sunday 31 Jan 2027; its fourth quarter has 14 weeks.
   says:
   - "the year still has a quarter to run"
+  - "That year ends on 31 January 2027"
   used_in:
   - outline
   as_of: '2027-01-31'

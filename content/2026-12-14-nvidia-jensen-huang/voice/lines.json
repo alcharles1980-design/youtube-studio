@@ -1056,6 +1056,22 @@
 "say": "That's already more than in the whole of fiscal twenty twenty-six, and the year still has a quarter to run."
 },
 {
+"p": 79,
+"s": 2,
+"sec": "Payoff",
+"vis": "Bar: $293.7B, NINE MONTHS TO 25 OCT 2026, beside $215.9B, ALL OF FISCAL 2026; calendar tag FISCAL 2027 ENDS 31 JAN 2027. Source: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026.",
+"text": "That year ends on 31 January 2027, and the annual report that covers it is the first thing to watch.",
+"say": "That year ends on thirty-one January twenty twenty-seven, and the annual report that covers it is the first thing to watch."
+},
+{
+"p": 79,
+"s": 3,
+"sec": "Payoff",
+"vis": "Bar: $293.7B, NINE MONTHS TO 25 OCT 2026, beside $215.9B, ALL OF FISCAL 2026; calendar tag FISCAL 2027 ENDS 31 JAN 2027. Source: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026.",
+"text": "The second is the board's investigation, which no filing has yet put an end date on.",
+"say": "The second is the board's investigation, which no filing has yet put an end date on."
+},
+{
 "p": 80,
 "s": 0,
 "sec": "Payoff",

@@ -25,6 +25,9 @@ row ids is in `handoff/02-source-researcher-to-story-editor.md`); one story with
 1. What NVIDIA sells and who pays for it, and how its money moved from video-game cards to data-centre chips (from its own filed figures).
 2. What the three bets were (graphics chips, CUDA, data centres), what the filed figures show after each, and why the company's profit grew faster than its sales.
 3. What happened to the company's leadership in November 2026, what NVIDIA's own filings say and do not say, and which two dated things will show what happens next.
+   (Showrunner, 14 Dec 2026, our reading while Albert was away: the filings give one date, the end of fiscal 2027 on
+   31 January 2027, and one open item with no date, the board's investigation; the script names both as the two things
+   to watch. The viewer test asked for this.)
 
 - **Why now / evidence it works:** `research/research.md`. NVIDIA is the second most searched company we checked (13 Dec; not refreshed tonight, Google blocked it); "nvidia" GO (7 videos over 500K), "nvidia history" NEW ANGLE ONLY (9 over 500K, top 5.10M); 29 of the 106 videos studied tonight have over 500K views. Closest drawn rivals: Crayon ELI5 2.57M (8.0x), CEOzoned history 1.54M (19x). The news itself is heavily watched (Guardian's hearing clip 27x), which raises demand and risk together.
 - **Original angle (what we add that others don't):** every number from the company's own filings, dated, with the segment shift shown; the mechanism of the money; one calm chapter that reads the filings on November 2026 and says what is decided and what is not. No personal-life framing.

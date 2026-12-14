@@ -100,7 +100,7 @@ Written from outline.md revision 4, claims.yaml (c01-c272) and the round-3 revie
 
 ## Payoff
 [The opening bar returns; three bet cards in a row, the third one glowing.] Whatever the investigation finds, the three bets are already in the filings. Three times, NVIDIA paid first for a buyer who had not arrived yet. When data-centre customers finally came, NVIDIA's sales beat even its own forecast, and over nine years they grew 31 times.
-[Bar: $293.7B, NINE MONTHS TO 25 OCT 2026, beside $215.9B, ALL OF FISCAL 2026; calendar tag FISCAL 2027 ENDS 31 JAN 2027. Source: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026.] In the first nine months of its fiscal 2027, to October 2026, NVIDIA's sales reached 293.7 billion dollars. That's already more than in the whole of fiscal 2026, and the year still has a quarter to run.
+[Bar: $293.7B, NINE MONTHS TO 25 OCT 2026, beside $215.9B, ALL OF FISCAL 2026; calendar tag FISCAL 2027 ENDS 31 JAN 2027. Source: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026.] In the first nine months of its fiscal 2027, to October 2026, NVIDIA's sales reached 293.7 billion dollars. That's already more than in the whole of fiscal 2026, and the year still has a quarter to run. That year ends on 31 January 2027, and the annual report that covers it is the first thing to watch. The second is the board's investigation, which no filing has yet put an end date on.
 [The 1993 Denny's booth again: the three young founders, a sketch of a graphics chip on a napkin; then a pie, DATA CENTRES 90% OF FISCAL 2026 SALES. Source: NVIDIA blog, 26 Sep 2023; NVIDIA 10-K, fiscal 2026; our sum.] In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal computers. In fiscal 2026, 90 percent of NVIDIA's sales came from data centres.
 
 ## Close
