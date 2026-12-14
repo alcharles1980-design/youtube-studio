@@ -41,6 +41,18 @@ CONCEPTS = {
     'Shares outstanding': ('dei', ['EntityCommonStockSharesOutstanding'], 'shares', 'point'),
     'Market value held by the public': ('dei', ['EntityPublicFloat'], 'USD', 'point'),
 }
+# Sales only: a company can file its whole sales under one of these tags and a part of them under another, so the series
+# is the one with the LARGEST figure in the newest year. Every other label keeps its order of preference, because there
+# the larger figure means something else (ProfitLoss and the wider equity tag include what belongs to minority owners;
+# sales "including assessed tax" include excise taxes). Second fresh review, 14 Dec 2026.
+BROADEST = {'Revenue': ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet']}
+# Tags that mean something else by definition: used only when the standard tag is absent from the newest year, and never
+# joined onto another tag's series, however close the figures are.
+FALLBACK_ONLY = {'ProfitLoss': "it also counts minority owners' share of the profit", 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest': "it also counts minority owners' share",
+                 'RevenueFromContractWithCustomerIncludingAssessedTax': 'it counts excise and sales taxes as sales', 'LongTermDebtNoncurrent': 'it leaves out the part due within a year'}
+MEANS = {'Revenue': 'the larger is the total; the other is a part of it, or counts taxes differently',
+         'Net income': "the series is the profit that belongs to the company's shareholders; the other figure also counts minority owners' share",
+         "Shareholders' equity": "the series is what belongs to the company's shareholders; the other figure also counts minority owners' share"}
 
 
 def user_agent():
@@ -71,7 +83,7 @@ def tag_rows(facts, label, tag):
     for e in ((facts.get('facts', {}).get(tax, {}).get(tag, {}) or {}).get('units', {}) or {}).get(unit, []):
         if e.get('form') not in ('10-K', '10-K/A', '20-F', '20-F/A', '40-F'): continue
         end = e.get('end')
-        if not end: continue
+        if not end or e.get('val') is None: continue
         if kind == 'year':
             if not e.get('start'): continue
             days = (datetime.date.fromisoformat(end) - datetime.date.fromisoformat(e['start'])).days
@@ -82,23 +94,32 @@ def tag_rows(facts, label, tag):
 
 
 def yearly(facts, label, notes=None):
-    """-> one row per fiscal year end for a concept, from ONE tag: the broadest one the company uses in its newest year.
-    Two tags are never mixed in a series unless they give the same figure (within 1%) in every year they share: a
-    company can tag its whole sales under one name and a part of them under another."""
+    """-> one row per fiscal year end for a concept, from ONE tag. Sales: the tag with the largest figure in the newest year
+    (BROADEST). Everything else: the first tag in the order of preference that the company uses in its newest year.
+    Two tags are never mixed in a series unless they give the same figure (within 1%) in every year they share."""
     notes = notes if notes is not None else []
-    tags = CONCEPTS[label][1]
+    tags, unit = CONCEPTS[label][1], CONCEPTS[label][2]
     by = {t: tag_rows(facts, label, t) for t in tags}; by = {t: r for t, r in by.items() if r}
     if not by: return []
     newest = max(max(r) for r in by.values())
-    live = [t for t in by if newest in by[t]]
-    main = max(live, key=lambda t: (abs(by[t][newest]['value']), -tags.index(t)))        # the largest figure is the broadest tag
+    live = [t for t in tags if t in by and newest in by[t]]                              # in order of preference
+    pool = [t for t in live if t in BROADEST.get(label, [])]
+    main = max(pool, key=lambda t: (abs(by[t][newest]['value']), -tags.index(t))) if pool else live[0]
+    for t in live:                                                                       # two different figures for one year: say so
+        a, b = by[main][newest]['value'], by[t][newest]['value']
+        if t != main and abs(a - b) > 0.01 * max(abs(a), 1e-9):
+            notes.append(f"{label}: for {newest} the company files {money(a, unit)} under {main} (used here) and {money(b, unit)} under {t}: "
+                         + MEANS.get(label, 'they measure different things') + '. Check the one the script means against the filing')
+    if main in FALLBACK_ONLY: notes.append(f"{label}: the company does not file the standard tag for {newest}; the series uses {main} instead ({FALLBACK_ONLY[main]}). Read the filing before using it")
     series = dict(by[main])
     for t in tags:
         if t == main or t not in by: continue
         extra = {k: v for k, v in by[t].items() if k not in series}
         if not extra: continue
         shared = [k for k in by[t] if k in series]
-        if shared and all(abs(by[t][k]['value'] - series[k]['value']) <= 0.01 * max(abs(series[k]['value']), 1e-9) for k in shared):
+        if t in FALLBACK_ONLY or main in FALLBACK_ONLY:
+            notes.append(f"{label}: {len(extra)} more year(s) exist under the tag {t} but are NOT joined: {FALLBACK_ONLY.get(t) or FALLBACK_ONLY[main]}, so the two are different measures. Read the filings")
+        elif shared and all(abs(by[t][k]['value'] - series[k]['value']) <= 0.01 * max(abs(series[k]['value']), 1e-9) for k in shared):
             series.update(extra); notes.append(f"{label}: {len(extra)} older year(s) come from the tag {t}, which gives the same figure as {main} in the {len(shared)} year(s) they share")
         else:
             notes.append(f"{label}: {len(extra)} more year(s) exist under the tag {t} but are NOT joined: it "
@@ -107,13 +128,20 @@ def yearly(facts, label, notes=None):
 
 
 def company_rows(facts, years=10, notes=None):
-    cik = int(facts.get('cik', 0)); out = []
+    cik = int(facts.get('cik', 0)); out = []; notes = notes if notes is not None else []
     rev_ends = {r['period_end'] for r in yearly(facts, 'Revenue')} or {r['period_end'] for r in yearly(facts, 'Net income')}
+    every = [r['period_end'] for label in CONCEPTS for r in yearly(facts, label)]
+    ref = max(rev_ends or every or ['0000-00-00'])
+    cut = f"{int(ref[:4]) - years:04d}{ref[4:]}"                                  # the last N fiscal YEARS, not the last N rows
     for label in CONCEPTS:
         rows = yearly(facts, label, notes)
         if CONCEPTS[label][3] == 'point' and label not in ('Shares outstanding', 'Market value held by the public'):
             rows = [r for r in rows if r['period_end'] in rev_ends] or rows       # balance-sheet figures at fiscal year ends only
-        for r in rows[-years:]:
+        rows = [r for r in rows if r['period_end'] > cut]
+        holes = [(a['period_end'], b['period_end']) for a, b in zip(rows, rows[1:])
+                 if (datetime.date.fromisoformat(b['period_end']) - datetime.date.fromisoformat(a['period_end'])).days > 400]
+        if holes: notes.append(f"{label}: the series has a GAP: no yearly figure between " + ', '.join(f'{a} and {b}' for a, b in holes) + ' under this tag in any annual filing. Read the filings for the missing year(s)')
+        for r in rows:
             r = dict(r)
             r['url'] = f"https://www.sec.gov/Archives/edgar/data/{cik}/{r['accession'].replace('-', '')}/" if r['accession'] else ''
             out.append(r)
@@ -143,7 +171,7 @@ def cmd_company(ticker, out_dir, years):
     cik = int(hit['cik_str']); url = f'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json'
     facts = json.loads(get(url)); notes = []; rows = company_rows(facts, years, notes)
     if not any(r['label'] in ('Revenue', 'Net income', 'Total assets') for r in rows):
-        sys.exit(f'facts: {hit["title"]} has no yearly figures under the US accounting tags on EDGAR (a foreign company reporting under IFRS, or an older filer): read its own annual report')
+        sys.exit(f'facts: {hit["title"]} has no yearly figures under the US accounting tags on EDGAR under this registration (a foreign company reporting under IFRS, a newly formed holding company whose history is filed under its predecessor, or an older filer): read its own annual report')
     name = f'edgar_{ticker.upper().replace(".", "-")}'
     f, man = save(out_dir, name, ['label', 'period_end', 'value', 'unit', 'form', 'filed', 'accession', 'tag', 'url'], rows,
                   f'SEC EDGAR company facts: {facts.get("entityName", hit["title"])} (CIK {cik})', url,
@@ -159,7 +187,7 @@ def cmd_company(ticker, out_dir, years):
         
         print(f"  {label:34} {first['period_end'][:4]}: {money(first['value'], first['unit']):>18}   ->   {last['period_end']}: {money(last['value'], last['unit']):>18}   ({len(rs)} years, {last['form']} filed {last['filed']}){note}")
     for n in dict.fromkeys(notes): print(f'  NOTE {n}')
-    print('\nEach series comes from one tag, the broadest the company uses in its newest year. A tag can still cover less than its label says: compare one year with the filing\'s own income statement before using a series.')
+    print('\nEach series comes from one tag (sales: the largest the company files for its newest year; everything else: the standard tag). A tag can still mean something narrower than its label: compare one year with the filing\'s own statements before using a series.')
     print('\nRows for claims.yaml (edit "says" to the script\'s exact words; read the filing before the script says it):')
     n = 0
     for label in ('Revenue', 'Net income'):
@@ -222,12 +250,18 @@ def cmd_series(spec, out_dir):
 def cmd_check(folder):
     d = pathlib.Path(folder) / 'research' / 'data'; bad = n = 0
     for m in sorted(d.glob('*.manifest.json')):
-        man = json.loads(m.read_text()); f = d / man['file']; n += 1
+        n += 1
+        try:
+            man = json.loads(m.read_text())
+            if not isinstance(man, dict) or not all(man.get(k) for k in ('file', 'sha256', 'source', 'retrieved_utc')): raise ValueError('fields missing')
+        except ValueError as e: print(f'FAIL  {m.name} is not a manifest this tool wrote ({str(e)[:60]}): pull the data again'); bad += 1; continue
+        f = d / man['file']
         if not f.exists(): print(f'FAIL  {man["file"]} is named in its manifest but missing'); bad += 1
         elif hashlib.sha256(f.read_bytes()).hexdigest() != man['sha256']: print(f'FAIL  {man["file"]} was changed after it was pulled (checksum differs): pull it again, never edit a pull'); bad += 1
-        else: print(f'PASS  {man["file"]}: {man["rows"]} rows from {man["source"][:60]}, pulled {man["retrieved_utc"][:10]}')
-    for f in sorted(d.glob('*.csv')):
-        if not (d / (f.stem + '.manifest.json')).exists(): print(f'FAIL  {f.name} has no manifest: where did it come from?'); bad += 1
+        else: print(f'PASS  {man["file"]}: {man.get("rows", "?")} rows from {man["source"][:60]}, pulled {man["retrieved_utc"][:10]}')
+    for f in sorted(x for x in d.rglob('*') if x.is_file() and not x.name.endswith('.manifest.json')):     # nothing sits in research/data/ unexplained, at any depth
+        if f.parent != d: print(f'FAIL  {f.relative_to(d)} sits in a sub-folder: pulls are kept flat in research/data/, each with its manifest'); bad += 1
+        elif not (d / (f.stem + '.manifest.json')).exists(): print(f'FAIL  {f.name} has no manifest: where did it come from?'); bad += 1
     if not n and not bad: print(f'no saved pulls in {d}')
     return 1 if bad else 0
 
@@ -242,6 +276,16 @@ def cmd_selftest():
             (len(yearly(mixed, 'Revenue')), 2, 'a narrower tag that differs in a shared year is never joined'), (yearly(mixed, 'Revenue')[-1]['value'], 900, 'the broadest tag in the newest year is the series'),
             (by['Revenue'][1]['value'], 200, 'a quarter is never taken for a year'), (len(by['Total assets']), 3, 'balance-sheet figures at fiscal year ends only'),
             (by['Total assets'][-1]['url'], 'https://www.sec.gov/Archives/edgar/data/999999/000099999926000001/', 'the filing link is built from the accession number')]
+    n2 = []; m2 = {}
+    for r in company_rows(mixed, 2, n2): m2.setdefault(r['label'], []).append(r)
+    want += [(yearly(mixed, 'Net income')[-1]['value'], 90, "net income is the shareholders' figure, never the larger one that counts minority owners"),
+             (yearly(mixed, "Shareholders' equity")[-1]['value'], 400, "equity is the shareholders' figure, never the larger one"),
+             (any('Net income: for 2025-12-31' in x and 'minority' in x for x in n2), True, 'two different profit figures for one year are pointed out'),
+             ([r['tag'] for r in yearly(mixed, 'Net income')], ['us-gaap:NetIncomeLoss'] * 2, "an older year under the minority-inclusive tag is never joined onto the shareholders' series"),
+             (any('Revenue: for 2025-12-31' in x for x in n2), True, 'two different sales figures for one year are pointed out'),
+             ([r['period_end'][:4] for r in m2['Revenue']], ['2024', '2025'], '--years keeps the last N fiscal years'),
+             (any('Share buybacks' in x and 'GAP' in x for x in (lambda n3: (company_rows(mixed, 10, n3), n3)[1])([])), True, 'a missing year inside a series is pointed out'),
+             ([r['period_end'][:4] for r in company_rows(mixed, 3) if r['label'] == 'Share buybacks'], ['2023', '2025'], 'a series with a gap keeps its real years (the window is in years, not rows)')]
     bad = [f'{why}: got {got!r}, expected {exp!r}' for got, exp, why in want if got != exp]
     print('\n'.join(bad) if bad else f'facts selftest: {len(want)} checks pass'); return 1 if bad else 0
 

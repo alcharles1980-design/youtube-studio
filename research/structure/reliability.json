@@ -1,6 +1,10 @@
 {
  "videos": 10,
  "date": "2026-12-14",
+ "sources": [
+  "research/structure/coders/2026-12-14_hits_A.json",
+  "research/structure/coders/2026-12-14_hits_B.json"
+ ],
  "fields": {
   "hook_type": [
    10,

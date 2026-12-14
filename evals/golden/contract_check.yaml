@@ -722,7 +722,8 @@ cases:
   brief: *id014
   files: *id006
   expect: PASS
-  about: an explainer's worked example counts as its own analysis (channel/VALUE.md section 2)
+  about: a markets explainer's worked example counts as its own analysis (channel/VALUE.md section 2)
+  type: M
 - id: f03
   stage: upload
   script: *id011
@@ -742,4 +743,241 @@ cases:
   brief: *id014
   files: *id006
   expect: 'FAIL: LINES'
-  about: a row read again after its date clears FRESH (the case still fails only because no voice lines exist)
+  about: 'a row read again after its date clears FRESH: the case fails on LINES (no voice files) and must not mention FRESH'
+  expect_not: FRESH
+- id: v12
+  stage: voice
+  script: &id023
+  - 'It held 176 billion dollars, up from 20 million dollars: 8,800 times as much.'
+  claims:
+  - &id017
+    id: c01
+    says: &id024
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - &id025
+    id: c02
+    says:
+    - 20 million dollars
+    value: 20000000
+    as_of: '1967-12-31'
+    source: The 2004 letter (invented)
+    kind: primary
+    retrieved: '2026-12-13'
+    url: https://example.com/letter
+    quote: about $20 million
+  - id: o01
+    says: &id026
+    - 8,800 times
+    kind: own
+    calc: o01 * 1
+    value: 8800
+  brief: &id018
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files: &id019
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  expect: 'FAIL: names its own row'
+  about: a sum built from its own row is not a sum (second fresh review, 14 Dec 2026)
+- id: v13
+  stage: voice
+  script:
+  - 'Say you borrow 100 dollars at 5 percent: you owe 105 dollars. It held 176 billion dollars.'
+  - That is 8,800 times.
+  claims:
+  - *id017
+  - &id020
+    id: e01
+    says:
+    - 100 dollars
+    kind: example
+    value: 100
+  - &id021
+    id: e02
+    says:
+    - 5 percent
+    kind: example
+    value: 0.05
+  - &id022
+    id: e03
+    says:
+    - 105 dollars
+    kind: example
+    calc: e01 * (1 + e02)
+    value: 105
+  - id: o01
+    says:
+    - 8,800 times
+    kind: own
+    calc: 88e02 / 1e00
+    value: 8800
+  brief: *id018
+  files: *id019
+  type: B
+  expect: 'FAIL: sum(s) of our own'
+  about: a piece of a number (the e02 in 88e02) is not a row of the ledger
+- id: v14
+  stage: voice
+  script:
+  - 'Say you borrow 100 dollars at 5 percent: you owe 105 dollars. It held 176 billion dollars.'
+  claims:
+  - *id017
+  - *id020
+  - *id021
+  - *id022
+  brief: *id018
+  files: *id019
+  type: B
+  expect: 'FAIL: sum(s) of our own'
+  about: 'a made-up example is not the analysis of a company story: only an explainer (type M or E) may count one'
+- id: v15
+  stage: voice
+  script: *id023
+  claims:
+  - id: c01
+    says: *id024
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/research.md
+  - *id025
+  - &id027
+    id: o01
+    says: *id026
+    kind: own
+    calc: c01 / c02
+    value: 8800
+  brief: *id018
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/research.md
+  expect: 'FAIL: not a kept source'
+  about: 'our own notes are not a kept source: only research/sources/ and pulls in research/data/ count'
+- id: v16
+  stage: voice
+  script: *id023
+  claims:
+  - id: c01
+    says: *id024
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/raw/x.csv
+  - *id025
+  - *id027
+  brief: *id018
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/raw/x.csv
+  expect: 'FAIL: not a kept source'
+  about: a file in a sub-folder of research/data/ has no manifest and is not a pull
+- id: v17
+  stage: voice
+  script: *id023
+  claims:
+  - *id017
+  - *id025
+  - *id027
+  brief: *id018
+  files: *id019
+  manifest: empty
+  expect: 'FAIL: not a kept source'
+  about: an empty manifest proves nothing
+- id: v18
+  stage: voice
+  script: *id023
+  claims:
+  - *id017
+  - *id025
+  - *id027
+  brief: *id018
+  files: *id019
+  manifest: wrong
+  expect: 'FAIL: not a kept source'
+  about: a pull edited after it was made no longer matches its manifest
+- id: v19
+  stage: voice
+  script: *id023
+  claims:
+  - id: c01
+    says: *id024
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/sources/annual-report-2025.csv
+  - *id025
+  - *id027
+  brief: *id018
+  files:
+  - research/sources/annual-report-2025.csv
+  expect: PASS
+  about: a page or document saved by hand in research/sources/ is a kept source
+- id: v20
+  stage: voice
+  script: *id023
+  claims:
+  - *id017
+  - *id025
+  - *id027
+  brief:
+  - (write the first question here please)
+  - (write a second question here please)
+  - (write the third question here please)
+  files: *id019
+  expect: 'FAIL: three different lines'
+  about: a placeholder in brackets is not a question
+- id: v21
+  stage: voice
+  script:
+  - 'It held 176 billion dollars, up from 20 million dollars: 8,800 times as much.'
+  - A rate of 17 percent a year.
+  claims:
+  - *id017
+  - *id025
+  - *id027
+  - id: o02
+    says:
+    - 17 percent
+    kind: own
+    calc: o01 ** (1 / 58) - 1
+    value: 0.1695
+    tolerance: 0.005
+  brief: *id018
+  files: *id019
+  expect: PASS
+  about: a sum built on another sum of ours is grounded when that one rests on sourced rows
+- id: f04
+  stage: upload
+  script: *id023
+  claims:
+  - id: c01
+    says: *id024
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+    stale_after: '2026-03-01'
+    rechecked: '2099-01-01'
+  - *id025
+  - *id027
+  brief: *id018
+  files: *id019
+  expect: 'FAIL: a day that has not come yet'
+  about: a re-check dated in the future clears nothing

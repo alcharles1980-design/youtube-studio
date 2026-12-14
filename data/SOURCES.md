@@ -38,8 +38,10 @@ What each video must do with these: `channel/VALUE.md`.
 1. A number goes on screen only if its catalogue row says we may show it, with the credit that row asks for.
 2. A tag is not the truth. A company can file its whole sales under one tag and a part of them under another (Berkshire
    2025: $371.4 billion under one, $247.2 billion under the other), and can change tags between years. The tool takes
-   one tag per series (the broadest in the newest year) and joins an older tag only where the two match; it prints a NOTE
-   when it does. Per-share figures are not adjusted for later splits. Compare one year with the filing's own statement
+   one tag per series (sales: the largest figure filed for the newest year; every other label: the standard tag, so
+   profit and equity are the shareholders' own, not the larger figure that also counts minority owners). It joins an
+   older tag only where the two match, and prints a NOTE when it does, when two figures for one year differ, and when a
+   series has a gap. Per-share figures are not adjusted for later splits. Compare one year with the filing's own statement
    before using a series, and never compare per-share figures across years as pulled.
 3. Every pulled series used in a script has rows in `claims.yaml` whose `saved` names the file.
 4. A new source gets a row here and in `data/sources.yaml` before its first use (`/new-feed`, `/new-integration`).

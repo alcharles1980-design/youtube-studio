@@ -17,7 +17,9 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
   every stage:
           VALUE     the video carries what is ours (channel/VALUE.md): three "after watching" lines in brief.md, at least
-                    one sum of our own (kind: own with a calc), at least one row whose saved file of pulled data exists.
+                    one sum of our own (kind: own, its calc built from sourced rows; in a markets explainer a worked
+                    example, kind: example, also counts), at least one row whose kept copy exists (research/sources/,
+                    or a pull in research/data/ whose manifest still matches).
                     A warning while the script is being written; a failure before a voice job or a render
           SOURCES   every sourced row can be checked again: a saved copy that exists, or the link and the exact words
   upload  FRESH     on upload day: no row is past its stale_after date (a figure that a new report has since replaced)
@@ -43,7 +45,7 @@ claims.yaml (in the video's folder; template: content/_template/claims.yaml):
       kind: own
       calc: "(c01 / c02) ** (1 / 58) - 1"    worked out again by this tool from the rows it names
       value: 0.17"""
-import ast, datetime, json, operator, pathlib, re, runpy, sys
+import ast, datetime, hashlib, json, operator, pathlib, re, runpy, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -60,6 +62,12 @@ Educational Source Sources Chapter""".split())
 norm = lambda x: ' '.join(re.sub(r"[^a-z0-9$%.' ]", ' ', re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', x.lower().replace('’', "'"))).split())   # 10,000 stays one number
 qnorm = lambda x: norm(x).replace('. ', ' ').rstrip('.')
 QUOTED = re.compile(r'["“]([^"”]+)["”]|‘([^‘’]{12,})’')        # double quotes, straight or curly, and curly single quotes
+
+
+def calc_names(expr):
+    """The ledger ids a calc names: real names only, so a piece of a number such as the e02 in 1e02 is never one."""
+    try: return {n.id for n in ast.walk(ast.parse(str(expr), mode='eval')) if isinstance(n, ast.Name)}
+    except (SyntaxError, ValueError): return set()
 
 
 def calc(expr, vals):
@@ -148,6 +156,7 @@ def check_claims(v, spoken, add, stage='script'):
                 add('FAIL', f'CLAIMS: {cid} says "{"; ".join(says)[:80]}" but its value is {val:,}: no number in those words is within {tol:.0%} of it')
     for c in claims:
         if c.get('kind') in ('own', 'example') and c.get('calc'):
+            if str(c.get('id')) in calc_names(c['calc']): add('FAIL', f"CLAIMS: {c.get('id')} calc names its own row: a sum is worked out from OTHER rows of the ledger"); continue
             try:
                 got = calc(str(c['calc']), vals); want = c.get('value')
                 tol = c.get('tolerance', abs(want) * 0.02 if isinstance(want, (int, float)) else 0)
@@ -197,6 +206,7 @@ def check_value(v, add, stage):
         m = re.match(r'[ \t]*(?:\d+[.)]|[-*])[ \t]+(.*)', l)
         if m and not m.group(1).startswith('**'): lines.append(m.group(1).strip())
         elif l.strip() and (l.lstrip().startswith(('#', '- **', '**')) or not m): break
+    lines = [l for l in lines if not re.fullmatch(r'[(\[<].*[)\]>]', l)]       # a whole line in brackets is a placeholder, not a question
     real = list(dict.fromkeys(l for l in lines if len(re.sub(r'<[^<>]*>', '', l).strip()) >= 20))
     if len(real) >= 3: add('PASS', 'VALUE: brief.md says three things the viewer can explain after watching')
     else: add(lvl, f'VALUE: brief.md needs three different lines under "After watching, the viewer can explain:", written as a numbered list (1. 2. 3.), each a real question of 20 letters or more ({len(real)} found): channel/VALUE.md section 1')
@@ -207,25 +217,36 @@ def check_value(v, add, stage):
     except yaml.YAMLError: return
     claims = [c for c in (doc.get('claims') or []) if isinstance(c, dict)] if isinstance(doc, dict) else []
     if not claims: return
-    ids = {str(c.get('id')) for c in claims}
-    # a sum of our own is built from the ledger's own rows and is spoken or used somewhere: "1 + 1" is not analysis
-    # (a worked example with made-up figures, kind: example, counts for an explainer: channel/VALUE.md section 2)
-    own = [c for c in claims if c.get('kind') in ('own', 'example') and c.get('calc') and set(re.findall(r'[A-Za-z_]\w*', str(c['calc']))) & ids and (c.get('says') or c.get('used_in'))]
-    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own or example, with a calc worked out from other rows of the ledger)' + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis")'))
+    kinds = {str(c.get('id')): c.get('kind') for c in claims}
+    byid = {str(c.get('id')): c for c in claims}
+    refs = lambda c: (calc_names(c.get('calc')) & set(kinds)) - {str(c.get('id'))}        # other rows only, never itself
+    def grounded(cid, seen=()):                         # a sum of ours rests, in the end, on a sourced row of the ledger
+        if kinds.get(cid) in ('primary', 'secondary'): return True
+        return kinds.get(cid) == 'own' and cid not in seen and any(grounded(r, seen + (cid,)) for r in refs(byid[cid]))
+    try: vtype = ((json.loads((v / 'metadata.json').read_text()) or {}).get('structure') or {}).get('type')
+    except (OSError, ValueError, AttributeError): vtype = None
+    explainer = vtype in ('M', 'E')                     # a worked example with made-up figures is an explainer's analysis (channel/VALUE.md section 2)
+    used = lambda c: bool(c.get('calc') and (c.get('says') or c.get('used_in')))
+    own = [c for c in claims if used(c) and ((c.get('kind') == 'own' and grounded(str(c.get('id')))) or (explainer and c.get('kind') == 'example' and refs(c)))]
+    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own, worked out from sourced rows of the ledger' + ('; or a worked example, kind: example, in an explainer)' if explainer else ')')
+        + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis"). "1 + 1", a sum built from itself, and (outside a markets explainer) a made-up example do not count'))
     pulled = 0; kept = (v / 'research').resolve()
-    def inside(sv):                                    # the saved copy must be a real file inside this video's research/ folder
+    def inside(sv):                                    # the kept copy: a real file in research/sources/, or a pull of ours in research/data/
         f = (v / str(sv)).resolve()
-        if not (f.is_file() and kept in f.parents): return False
-        # a file in research/data/ is a pull of ours: it must have its manifest (pipeline/facts/facts.py), or anyone could drop a file there
-        return f.parent.name != 'data' or (f.parent / (f.stem + '.manifest.json')).is_file()
+        if not f.is_file(): return False
+        if (kept / 'sources') in f.parents: return True                              # a page or document saved by hand
+        if f.parent != kept / 'data': return False                                   # nothing else in research/ is evidence (notes are not)
+        try: man = json.loads((f.parent / (f.stem + '.manifest.json')).read_text())  # a pull has the manifest facts.py wrote, and still matches it
+        except (OSError, ValueError): return False
+        return isinstance(man, dict) and man.get('file') == f.name and man.get('sha256') == hashlib.sha256(f.read_bytes()).hexdigest()
     for c in claims:
         cid, sv = c.get('id', '?'), c.get('saved')
         if sv:
             if inside(sv): pulled += 1
-            else: add('FAIL', f'SOURCES: {cid} names a saved file that is not there (it must be a file under research/sources/, or under research/data/ with its manifest, in this video\'s folder): {sv}')
+            else: add('FAIL', f'SOURCES: {cid} names a saved file that is not there or not a kept source (it must be a file under research/sources/, or a pull in research/data/ whose manifest still matches it, in this video\'s folder): {sv}')
         if c.get('kind') in ('primary', 'secondary') and not (sv and inside(sv)) and not (c.get('url') and c.get('quote')):
             add(lvl, f'SOURCES: {cid} cannot be checked again: give a saved copy, or the link (url) and the source\'s exact words (quote)')
-    add('PASS' if pulled else lvl, f'VALUE: {pulled} row(s) rest on data or a page we pulled and kept (saved file in research/)' + ('' if pulled else ': the video needs at least one exhibit from our own pull (data/SOURCES.md)'))
+    add('PASS' if pulled else lvl, f'VALUE: {pulled} row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)' + ('' if pulled else ': the video needs at least one exhibit from our own pull (data/SOURCES.md)'))
 
 
 def check_fresh(v, add):
@@ -244,6 +265,7 @@ def check_fresh(v, add):
             d = datetime.date.fromisoformat(str(sa))
             again = datetime.date.fromisoformat(str(c['rechecked'])) if c.get('rechecked') else None
         except ValueError: late += 1; add('FAIL', f"FRESH: {c.get('id')} stale_after or rechecked is not a date (YYYY-MM-DD)"); continue
+        if again and again > today: late += 1; add('FAIL', f"FRESH: {c.get('id')} rechecked is {again}, a day that has not come yet"); continue
         if d <= today and not (again and again >= d):       # from that date on, until the row says the source was read again
             late += 1; add('FAIL', f"FRESH: {c.get('id')} ({'; '.join(c.get('says') or [])[:60]}) has been due a re-check since {d}: read its source again, then write the day in the row's \"rechecked\" (and correct the row and the video if the figure changed: channel/POLICY.md, third read, B)")
     if not late: add('PASS', f'FRESH: no row is past its re-check date ({dated} row(s) carry one)')

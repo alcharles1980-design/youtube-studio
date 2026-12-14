@@ -5,7 +5,8 @@ break out do differently from ordinary ones, per video type, and test it on our 
 usage:
   python3 pipeline/research/structure_study.py validate [FILE.json|FILE.csv]   rows against the codebook
   python3 pipeline/research/structure_study.py agree A.json B.json [--write]   two coders, the same videos: which fields can be trusted
-                                                 (--write keeps the result in research/structure/reliability.json; compare reads it)
+                                                 (--write keeps the result in research/structure/reliability.json; compare reads it.
+                                                 Both files must sit in research/structure/coders/ and share 5 or more videos)
   python3 pipeline/research/structure_study.py merge A.json B.json             write the agreed rows into research/structure/videos.csv
                                                  (a field the coders disagree on is left blank and named in "disputed")
   python3 pipeline/research/structure_study.py add A.json [--replace]          add one coder's rows (marked "single coder"); a video already in the
@@ -117,7 +118,12 @@ def ours_problems(block):
 def cmd_agree(pa, pb, quiet=False, write=False):
     A, B = load(pa), load(pb); agr, both = agreement(A, B)
     if not both: sys.exit('the two files share no video ids: nothing to compare')
-    if write: RELY.write_text(json.dumps(dict(videos=len(both), date=datetime.date.today().isoformat(), fields={k: list(v) for k, v in agr.items()}), indent=1) + '\n')
+    if pathlib.Path(pa).resolve() == pathlib.Path(pb).resolve() or A == B: sys.exit('the two files are the same coding: agreement needs two coders who worked apart')
+    if write:
+        if len(both) < 5: sys.exit(f'only {len(both)} video(s) coded by both: too few to record which fields are reliable (5 or more); nothing was written')
+        rel = lambda p: str(pathlib.Path(p).resolve().relative_to(REPO)) if REPO in pathlib.Path(p).resolve().parents else str(p)
+        if not all(rel(p).startswith('research/structure/coders/') for p in (pa, pb)): sys.exit('keep both coders\' files in research/structure/coders/ first, so the agreement can be worked out again by anyone; nothing was written')
+        RELY.write_text(json.dumps(dict(videos=len(both), date=datetime.date.today().isoformat(), sources=[rel(pa), rel(pb)], fields={k: list(v) for k, v in agr.items()}), indent=1) + '\n')
     if not quiet:
         print(f'{len(both)} videos coded by both. Agreement by field, counting only videos where at least one coder gave a value (a field under {TRUST:.0%} is not used in comparisons):\n')
         for name, (h, n) in sorted(agr.items(), key=lambda x: -x[1][0] / max(1, x[1][1])):
@@ -143,7 +149,10 @@ def cmd_merge(pa, pb, replace=False):
     for r in A:
         k = str(r['id'])
         if problems(r, b): print(f"skipped {k}: {'; '.join(problems(r, b))}"); continue
-        if k in old and not replace and (k not in ib or '+' in str(old[k].get('coder', ''))) and not (k in ib and '+' not in str(old[k].get('coder', ''))):
+        twice = k in old and 'single coder' not in str(old[k].get('coder', ''))       # the row in the table was agreed by two coders
+        # kept as it is: a row one more single coder would overwrite, and a two-coder row in every case. Only a single-coder
+        # row met by two coders is upgraded without --replace.
+        if k in old and not replace and (k not in ib or twice):
             print(f"kept {k} as it is in the table (coded by {old[k].get('coder')}); use --replace to overwrite it"); continue
         row = {g: (r.get(g) if not blank(r.get(g)) else old.get(k, {}).get(g)) for g in GIVEN}; row['id'] = k; row['coded_on'] = row.get('coded_on') or datetime.date.today().isoformat(); disputed = []
         other = ib.get(k)
@@ -152,8 +161,8 @@ def cmd_merge(pa, pb, replace=False):
             if same(f, r.get(name), other.get(name)): row[name] = r.get(name) if f['kind'] in ('choice', 'yesno') or blank(r.get(name)) else round((float(r[name]) + float(other[name])) / 2)
             else: row[name] = ''; disputed.append(name)
         row['coder'] = f"{r.get('coder', 'A')}+{other.get('coder', 'B')}" if other else f"{r.get('coder', 'A')} (single coder)"
-        row['weak_spots'] = r.get('weak_spots', ''); row['disputed'] = ' '.join(disputed); old[k] = row; n += 1
-    write_table(old.values()); print(f'{n} rows written to {TABLE.relative_to(REPO)} ({len(old)} in all)'); return 0
+        row['weak_spots'] = r.get('weak_spots') or old.get(k, {}).get('weak_spots', ''); row['disputed'] = ' '.join(disputed); old[k] = row; n += 1
+    write_table(old.values()); print(f'{n} rows written to {TABLE.relative_to(REPO) if REPO in TABLE.parents else TABLE.name} ({len(old)} in all)'); return 0
 
 
 def cmd_compare(t, write=False):
@@ -235,7 +244,25 @@ def cmd_selftest():
     agr, both = agreement(A, B)
     if agr['hook_type'] != (1, 2) or agr['hook_first_number_s'] != (2, 2) or len(both) != 2: bad.append(f'agreement counts are wrong: {agr["hook_type"]}, {agr["hook_first_number_s"]}')
     if agr['analogy'] != (0, 0): bad.append(f'a field both coders left blank must not count as agreement: {agr["analogy"]}')
-    print('\n'.join(bad) if bad else 'structure study selftest: 14 checks pass'); return 1 if bad else 0
+    # the table is never overwritten by accident (second fresh review, 14 Dec 2026): the four cases, on a table of its own
+    import contextlib, io, tempfile
+    global TABLE
+    real = TABLE
+    try:
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            d = pathlib.Path(d); TABLE = d / 'videos.csv'
+            def put(name, rows): p = d / name; p.write_text(json.dumps(rows)); return str(p)
+            a1, b1, none = put('a.json', [dict(good, coder='a', weak_spots='slow start')]), put('b.json', [dict(good, coder='b')]), put('e.json', [])
+            c1, d1 = put('c.json', [dict(good, coder='c', hook_type='question')]), put('d.json', [dict(good, coder='d', hook_type='question')])
+            seen = []
+            for args in [(a1, none), (c1, none), (a1, b1), (c1, d1), (c1, none, True)]:
+                cmd_merge(*args); r = load(TABLE)[0]; seen.append((r.get('coder'), r.get('hook_type'), r.get('weak_spots')))
+    finally: TABLE = real
+    want = [('a (single coder)', 'big_number', 'slow start', 'a new video is added, marked single coder'), ('a (single coder)', 'big_number', 'slow start', 'one more single coder never overwrites a row'),
+            ('a+b', 'big_number', 'slow start', 'two coders upgrade a single-coder row'), ('a+b', 'big_number', 'slow start', 'a row two coders agreed is kept'),
+            ('c (single coder)', 'question', 'slow start', '--replace overwrites, and keeps the notes on weak spots')]
+    bad += [f'{w[3]}: got {s}' for s, w in zip(seen, want) if s != w[:3]]
+    print('\n'.join(bad) if bad else 'structure study selftest: 19 checks pass'); return 1 if bad else 0
 
 
 def main(a):
@@ -246,7 +273,6 @@ def main(a):
     if a[0] == 'merge' and len(a) == 3: return cmd_merge(a[1], a[2], '--replace' in flags)
     if a[0] == 'add' and len(a) == 2: return _add(a[1], '--replace' in flags)
     if a[0] == 'compare' and len(a) >= 2: return cmd_compare(a[1], '--write' in flags)
-    if a[0] == 'compare' and len(a) >= 2: return cmd_compare(a[1], '--write' in a)
     if a[0] == 'ours': return cmd_ours()
     if a[0] == 'selftest': return cmd_selftest()
     print(__doc__); return 1

@@ -21,9 +21,11 @@ hold on our own videos?
 - Each video is read from its timestamped transcript or watch notes and coded with the same closed fields: how it
   opens, when the question is stated, how the body is ordered, whether the mechanism is explained, where the turn
   lands, how it ends, and so on.
-- **Two coders, separately** (two fresh agents; neither sees the other's file). Then
-  `python3 pipeline/research/structure_study.py agree A.json B.json`: a field they agree on in fewer than 80% of videos
-  is not reliable and is not used. Tighten its question in the codebook, or drop it.
+- **Two coders, separately** (two fresh agents; neither sees the other's file). Both files are kept in
+  `research/structure/coders/` (dated, `_A` and `_B`). Then
+  `python3 pipeline/research/structure_study.py agree A.json B.json --write`: a field they agree on in fewer than 80%
+  of videos is not reliable and is not used. Tighten its question in the codebook, or drop it. The result is kept in
+  `reliability.json` with the two files it came from, and the repo check works it out again from them on every push.
 - `... merge A.json B.json` writes the agreed rows to `research/structure/videos.csv`. A field they disagreed on is
   left blank and named in `disputed`.
 - Transcripts are read, not kept: the table holds our coding, never a rival's words (rule R9).

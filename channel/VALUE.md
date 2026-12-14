@@ -47,9 +47,10 @@ it does not change the 85 score.
 
 ## 4. What the checks enforce (`python3 pipeline/qa/contract_check.py content/<folder>`, VALUE lines)
 - `brief.md` has its three "after watching" lines, and they are not placeholders.
-- `claims.yaml` has at least one sum of our own: a `kind: own` row (or, for an explainer, a `kind: example` row) whose
-  `calc` is built from other rows of the ledger; and at least one row whose `saved` names a file that exists in the
-  video's `research/sources/`, or in `research/data/` with its manifest.
+- `claims.yaml` has at least one sum of our own: a `kind: own` row whose `calc` rests on sourced rows of the ledger
+  (never on itself); in a markets explainer (type M or E in `metadata.json`) a worked example, `kind: example`, built
+  from other rows also counts. And at least one row whose `saved` names a kept source: a file in the video's
+  `research/sources/`, or a pull in `research/data/` whose manifest still matches it. Our own notes are not a source.
 - What a check cannot judge: whether the three lines are good questions, and whether the sum is interesting. That is
   the viewer test's job and Albert's.
 - At the script stage these are warnings (the work is still being done); **before a voice job or a render they are

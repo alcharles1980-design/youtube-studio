@@ -36,8 +36,8 @@ The gap audit that led here: `research/2026-12-14_gap-audit.md` (an independent 
   job or render** without them. Usefulness is tested by a fresh agent: `pipeline/qa/value_review_prompt.md`.
 - **Where facts come from: `data/SOURCES.md`** (and `data/sources.yaml`): every kind of fact, its primary source, how
   the pull is kept, and whether it may be shown. **`python3 pipeline/facts/facts.py company <TICKER> --out content/<folder>`**
-  pulls a company's yearly figures from its SEC filings (run on NVIDIA, Apple, Alphabet, Berkshire; one tag per series,
-  after the fresh review caught the first version mixing two); `series treasury:debt`, `series fred:<id>`; the BLS call
+  pulls a company's yearly figures from its SEC filings (run on NVIDIA, Apple, Alphabet, Microsoft, Walmart, Coca-Cola, Berkshire; one tag per series,
+  profit and equity always the shareholders' own; two fresh reviews caught two wrong versions before the merge); `series treasury:debt`, `series fred:<id>`; the BLS call
   works without a key for the last 10 years (a free key in `BLS_API_KEY` lifts the daily limit). A price a company's own filing states may be shown; a market-data service's
   prices have **no cleared source for showing** (Albert's decision).
 - **What each rule rests on: `channel/EVIDENCE.md`.** 24 rules graded A-E (the letters borrowed, their meanings set on
@@ -66,7 +66,7 @@ From the agents-and-tools research (`research/2026-12-13_agents-and-tools.md`). 
   (numbers and quotes against the ledger, each row's value against its words, our own sums worked out again, amounts
   in words listed to be read, new names for the voice, lines against the script, pictures against paragraphs, numbers on screen, timings). Boxes for each are in the template's status.md.
 - **Handoff note** per stage: `content/<folder>/handoff/` (template: `content/_template/handoff/_note.md`).
-- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (70 cases, also run by the repo
+- **Training (`evals/README.md`):** a lesson becomes a test. `python3 scripts/evals.py run` (87 cases, also run by the repo
   check), `lessons --write` (`evals/LESSONS_INDEX.md`: of 58 lessons, 2 proven by a test, 29 name a tool, 27 words only), `log` (one
   row per finished section in `evals/gate_log.csv`, from video 2), `scorecard`. Levels: `evals/levels.yaml` (all L0, draft:
   none has made a video yet). A specialist's file changes only through the coach and the tests; skills keep the

@@ -205,6 +205,7 @@ for v in sorted((ROOT / 'content').glob('2*/')):
     box = re.search(r'^- \[(.)\] Structure choices recorded', st, re.M)
     try: sb = json.load(open(mj)).get('structure') or {}
     except (ValueError, OSError): sb = {}
+    if not isinstance(sb, dict): fails.append(f'{v.name}: metadata.json structure must be a block of fields (see content/_template/metadata.json)'); sb = {}
     started = any(x not in (None, '') for x in sb.values())
     # a block that has been filled in, or whose box is ticked, must hold the codebook's words and only the choices we allow
     # ourselves, every field of it (pipeline/research/structure_study.py ours_problems; fresh review, 14 Dec 2026)
@@ -213,6 +214,15 @@ for v in sorted((ROOT / 'content').glob('2*/')):
         sp_ = importlib.util.spec_from_file_location('structure_study', ROOT / 'pipeline/research/structure_study.py')
         ss_ = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(ss_)
         fails += [f'{v.name}: metadata.json {p}' for p in ss_.ours_problems(sb)]
+rj = ROOT / 'research/structure/reliability.json'
+if rj.exists():                                                  # the agreement on record can be worked out again from the coders' own files
+    import importlib.util
+    sp2 = importlib.util.spec_from_file_location('structure_study', ROOT / 'pipeline/research/structure_study.py'); ss2 = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(ss2)
+    rel = json.load(open(rj)); srcs = [ROOT / s for s in rel.get('sources', [])]
+    if len(srcs) != 2 or not all(s.exists() for s in srcs): fails.append('research/structure/reliability.json must name the two coders\' files it came from (research/structure/coders/), and both must be in the repo')
+    else:
+        agr, both = ss2.agreement(ss2.load(srcs[0]), ss2.load(srcs[1]))
+        if {k: list(x) for k, x in agr.items()} != rel.get('fields') or len(both) != rel.get('videos'): fails.append('research/structure/reliability.json does not match its two coders\' files: run structure_study.py agree A B --write')
 ev = (ROOT / 'channel/EVIDENCE.md').read_text()
 if len(re.findall(r'^\| \d+ \|', ev, re.M)) < 20: fails.append('channel/EVIDENCE.md lost its rows: every rule the channel depends on has one, with a grade')
 
