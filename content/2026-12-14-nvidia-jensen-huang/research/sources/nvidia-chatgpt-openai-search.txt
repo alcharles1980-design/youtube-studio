@@ -1,0 +1,29 @@
+Search record (no extract kept): do NVIDIA's own 2016 and 2022-24 documents name ChatGPT or OpenAI?
+Retrieved 2026-12-14 by the source-researcher; SEC documents with curl from EDGAR. Each document converted to plain text (tags removed, whitespace normalised), then counted case-insensitively.
+
+NVIDIA 10-K fiscal 2024, filed 21 Feb 2024, accession 0001045810-24-000029, whole filing https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm
+  characters: 358819; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 16
+NVIDIA 10-K fiscal 2023, filed 24 Feb 2023, accession 0001045810-23-000017, whole filing https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm
+  characters: 339161; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 1
+8-K 22 Feb 2023, Exhibit 99.2 CFO Commentary Q4 fiscal 2023 https://www.sec.gov/Archives/edgar/data/1045810/000104581023000014/q4fy23cfocommentary.htm
+  characters: 21777; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 0
+8-K 24 May 2023, Exhibit 99.2 CFO Commentary Q1 fiscal 2024 https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/q1fy24cfocommentary.htm
+  characters: 17070; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 2
+kept: 8-K 22 Feb 2023 Exhibit 99.1 results release
+  characters: 25957; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 7
+kept: 8-K 24 May 2023 Exhibit 99.1 results release
+  characters: 21330; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 8
+kept: 8-K 23 Aug 2023 Exhibit 99.1 results release
+  characters: 26106; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 14
+kept: fiscal 2023 10-K extract
+  characters: 6498; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 0
+kept: fiscal 2023 10-K data-centre extract
+  characters: 2697; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 0
+kept: fiscal 2024 10-K extract
+  characters: 7500; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 8
+kept: NVIDIA newsroom DGX-1 release, 5 Apr 2016
+  characters: 5867; "ChatGPT": 0; "OpenAI": 0; "Open AI": 0; "generative AI": 0
+
+Result: none of these names ChatGPT or OpenAI. ("Open AI" hits, if any, would be other phrases; there are none here.)
+First NVIDIA filing we hold that names OpenAI: the 10-Q for the quarter to 25 Oct 2026 (kept: nvidia-10q-2026-10-25.htm), on guarantees for SB Energy leases "on behalf of a customer, an affiliate of OpenAI Group PBC" (fiscal 2027). Not about 2016 or 2023.
+DGX-1 and OpenAI: the kept 5 Apr 2016 release names no buyer. An NVIDIA blog URL tried with curl (blogs.nvidia.com, 15 Aug 2016) answered 301 to an unrelated host; not followed, not read. Not sourced.

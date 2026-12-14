@@ -1153,6 +1153,7 @@ claims:
   as_of: '2026-10-25'
   kind: own
   calc: c80 / c75 * 100
+  note: 'Basis (added 14 Dec 2026 after the fact review): the 10-Q changed its market categories in the first quarter of fiscal 2027 ("In the first quarter of fiscal year 2027, we changed our presentation of revenue by market platform, and the comparable periods were recast."; research/sources/nvidia-10q-2026-10-25.htm, notes and Item 2). The 93% is Data Center under the new grouping (Data Center; Edge Computing), so it is not on the same basis as the fiscal 2017-26 shares (c83, c190-c197, c82). Show it as a separate dated bar, never as the next point of the same line; say "on NVIDIA''s new grouping" if it is spoken.'
 - id: c82
   fact: 'Our sum: data centres were about 90% of sales in fiscal 2026, against 12% in fiscal 2017.'
   says:
@@ -3267,7 +3268,7 @@ claims:
   saved: research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt
   note: 'Huang''s forecast, said as his: not a measured figure.'
 - id: c240
-  fact: 'The ended Arm purchase: in February 2022 NVIDIA and SoftBank called off NVIDIA''s purchase of Arm because of regulatory challenges, and NVIDIA wrote off the 1.35 billion dollar prepayment in fiscal 2023.'
+  fact: 'The ended Arm purchase: in February 2022 NVIDIA and SoftBank called off NVIDIA''s purchase of Arm because of regulatory challenges, and NVIDIA recorded a 1.35 billion dollar acquisition termination charge in fiscal 2023, reflecting the write-off of the prepayment made at signing (the charge is 1.35bn; the prepayment SoftBank kept was 1.25bn, c251).'
   says:
   - "NVIDIA took a charge for the ended deal"
   used_in:
@@ -3404,7 +3405,7 @@ claims:
   quote: NVIDIA and SoftBank Group Corp. (SBG) today announced a definitive agreement under which NVIDIA will acquire Arm Limited from SBG and the SoftBank Vision Fund (together, “SoftBank”) in a transaction valued at $40 billion.
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-8k-2020-09-14-arm-pressrelease.txt
-  note: 'The agreement itself was signed on 13 Sep 2020 (8-K Item 1.01: "On September 13, 2020, NVIDIA Corporation ... entered into a Share Purchase Agreement"; kept: research/sources/nvidia-8k-2020-09-14-arm-agreement.txt); release and agreement carry the same date. Seller: SoftBank (SoftBank Group Capital Limited and SVF Holdco (UK) Limited in the 8-K). "Valued at" 40 billion: most of it was to be paid in NVIDIA shares (21.5bn), 12bn cash, earn-outs up to 5bn (8-K); say "a deal valued at 40 billion dollars", never "paid 40 billion". Fiscal 2021 (the year to 31 Jan 2021).'
+  note: 'The agreement itself was signed on 13 Sep 2020 (8-K Item 1.01: "On September 13, 2020, NVIDIA Corporation ... entered into a Share Purchase Agreement"; kept: research/sources/nvidia-8k-2020-09-14-arm-agreement.txt); release and agreement carry the same date. Seller: SoftBank (SoftBank Group Capital Limited and SVF Holdco (UK) Limited in the 8-K). "Valued at" 40 billion: most of it was to be paid in NVIDIA shares (21.5bn), 12bn cash, earn-outs up to 5bn (8-K); say "a deal valued at 40 billion dollars", never "paid 40 billion". Fiscal 2021 (the year to 31 Jan 2021). "Processor designer" (spoken) is our gloss of Arm''s own words in the same release, section "About Arm": "Our advanced, energy-efficient processor designs have enabled intelligent computing in 180 billion chips" (added 14 Dec 2026).'
 - id: c250
   fact: Under the Arm agreement NVIDIA paid 2 billion dollars in cash at signing, as an advance on the price and for a licence to Arm's technology.
   says: []
@@ -3434,7 +3435,7 @@ claims:
   quote: The parties agreed to terminate the Purchase Agreement because of significant regulatory challenges preventing the consummation of the transaction. In accordance with the terms of the Purchase Agreement, the Sellers will retain the $1.25 billion prepaid by the Company, and the Company will retain its 20-year Arm license.
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-8k-2022-02-08-arm-termination.txt
-  note: 'Same Item: "On February 8, 2022, NVIDIA Corporation (the “Company”), SoftBank Group Capital Limited (“SoftBank”) and SVF Holdco (UK) Limited (together with SoftBank, the “Sellers”) mutually terminated the Share Purchase Agreement"; and "The Company intends to record a $1.36 billion charge in the first quarter of fiscal year 2023, inclusive of the $1.25 billion prepayment provided at signing". The charge actually recorded, per the fiscal 2023 10-K, was 1.35 billion (c240). NVIDIA''s own reason, in its words: regulatory challenges; the filing names no regulator. Three different amounts: 1.25bn prepayment kept by SoftBank, 1.36bn charge planned (this 8-K), 1.35bn charge recorded (c240).'
+  note: 'Same Item: "On February 8, 2022, NVIDIA Corporation (the “Company”), SoftBank Group Capital Limited (“SoftBank”) and SVF Holdco (UK) Limited (together with SoftBank, the “Sellers”) mutually terminated the Share Purchase Agreement"; and "The Company intends to record a $1.36 billion charge in the first quarter of fiscal year 2023, inclusive of the $1.25 billion prepayment provided at signing". The charge actually recorded, per the fiscal 2023 10-K, was 1.35 billion (c240). NVIDIA''s own reason, in its words: regulatory challenges; the filing names no regulator. Three different amounts: 1.25bn prepayment kept by SoftBank, 1.36bn charge planned (this 8-K), 1.35bn charge recorded (c240). Wording for the script (added 14 Dec 2026, fact review draft 2, REAL 1): the 2bn paid at signing (c250) went to the Sellers and Arm, and SoftBank kept 1.25bn of it, so say "SoftBank kept part of the money NVIDIA had paid up front" and "NVIDIA kept its licence to use Arm''s designs"; never "SoftBank kept the money NVIDIA had paid up front" (implies all 2bn). These two go into says once the script carries them word for word (the check fails a says the script does not hold).'
 - id: c252
   fact: NVIDIA's profit (net income) fell 55% in fiscal 2023, from 9.75 to 4.37 billion dollars (the 10-K's own table).
   says:
@@ -3635,3 +3636,78 @@ claims:
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-8k-2022-02-08-arm-termination.txt
   note: 'Made 14 Dec 2026 by the showrunner so the date can be spoken without the 1.25bn (chapter 3 keeps three spoken figures). Same Item: "On February 8, 2022, NVIDIA Corporation ... mutually terminated the Share Purchase Agreement".'
+- id: c266
+  fact: 'Our sum: on 24 May 2023 NVIDIA forecast 11.00 billion dollars of sales for its next quarter, about 1.53 times the 7.19 billion of the quarter it had just reported: half as much again.'
+  says: []
+  used_in:
+  - outline
+  value: 1.53
+  unit: times
+  as_of: '2023-05-24'
+  kind: own
+  calc: c213 / c211
+  note: 'Method: forecast midpoint (c213, 11.00bn, 24 May 2023 release, Outlook) divided by revenue for the quarter to 30 Apr 2023 (c211, 7.19bn, same release) = 1.530. Spoken as "half as much again" (1.5x; within the check''s 2%). The same comparison as a percentage is c214 (+53%). Both rows come from the kept 8-K of 24 May 2023 (research/sources/nvidia-8k-2023-05-24-q1fy24-results.txt). Proposed spoken words (scorecard round 2, REAL 6): "half as much again as the 7.2 billion it had just reported". When the script says it, put that phrase in this row''s says and "the 7.2 billion it had just reported" can sit here too only if no other number is in it; 7.2 billion itself needs a says on c211 (value 7.19bn, within 6%). The forecast was "plus or minus 2%".'
+- id: c267
+  fact: 'Our sum: actual sales for the quarter to 30 Jul 2023 (13.51 billion dollars) were about 1.88 times the 7.19 billion of the quarter before: almost double.'
+  says: []
+  used_in:
+  - outline
+  value: 1.88
+  unit: times
+  as_of: '2023-07-30'
+  kind: own
+  calc: c217 / c211
+  note: 'Method: c217 (13.51bn, quarter to 30 Jul 2023, 8-K of 23 Aug 2023) divided by c211 (7.19bn, quarter to 30 Apr 2023, 8-K of 24 May 2023) = 1.879. Spoken as "almost double" (1.88x). NVIDIA''s own release agrees: "up 88% from the previous quarter" (c217''s quote). Proposed spoken words (scorecard round 2, REAL 6): "almost double that quarter".'
+- id: c268
+  fact: 'NVIDIA and Mellanox''s joint release, 11 Mar 2019: future data centres will be giant compute engines of tens of thousands of computers (compute nodes), designed together with the interconnects that join them.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation, Form 8-K filed 11 Mar 2019 (accession 0001045810-19-000031), Exhibit 99.1, joint press release "NVIDIA to Acquire Mellanox for $6.9 Billion", dated 11 Mar 2019
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: Datacenters in the future will be architected as giant compute engines with tens of thousands of compute nodes, designed holistically with their interconnects for optimal performance.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
+  note: 'Why Mellanox, in NVIDIA''s words (scorecard round 2, REAL 2). The sentence before: "This has led to the adoption of accelerated computing with NVIDIA GPUs and Mellanox''s intelligent networking solutions." The sentence after: "An early innovator in high-performance interconnect technology, Mellanox pioneered the InfiniBand interconnect technology". "Compute nodes" = the computers (servers) in a data centre: our plain gloss. The release says nothing about AlexNet or about one AI job being split across many GPUs; the AlexNet split across two cards is the 2012 paper''s (c176). Any line joining the two is ours and must not say "because" or "so NVIDIA bought".'
+- id: c269
+  fact: 'Huang, 11 Mar 2019, on buying Mellanox: meeting the demand needs designs that connect vast numbers of fast computers over networking to form one giant data-centre-scale compute engine.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation, Form 8-K filed 11 Mar 2019 (accession 0001045810-19-000031), Exhibit 99.1, joint press release "NVIDIA to Acquire Mellanox for $6.9 Billion", dated 11 Mar 2019
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: Addressing this demand will require holistic architectures that connect vast numbers of fast computing nodes over intelligent networking fabrics to form a giant datacenter-scale compute engine.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2019-03-11-mellanox-pressrelease.txt
+  note: 'Huang''s words, the sentence straight after c234''s quote ("...is fueling skyrocketing demand on the world''s datacenters," said Jensen Huang, founder and CEO of NVIDIA.). "This demand" = that demand on data centres from "AI and data science, as well as billions of simultaneous computer users" (c234). Quotable short: "connect vast numbers of fast computing nodes over intelligent networking fabrics". A quote from an announcement: say it as his stated reason on the day, not as what happened.'
+- id: c270
+  fact: 'NVIDIA''s fiscal 2021 10-K: Mellanox supplied high-performance interconnect products, and NVIDIA bought it so data-centre work could scale across computing, networking and storage.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2021-01-31'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2021, filed 26 Feb 2021, accession 0001045810-21-000010; Notes, acquisition of Mellanox
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/nvda-20210131.htm
+  kind: primary
+  quote: Mellanox is a supplier of high-performance interconnect products for computing, storage and communications applications. We acquired Mellanox to optimize data center workloads to scale across the entire computing, networking, and storage stack.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2021-extract.txt
+  note: 'Same paragraph opens: "On April 27, 2020, we completed the acquisition of all outstanding shares of Mellanox for a total purchase consideration of $ 7.13 billion." (c74). NVIDIA''s stated purpose after the fact, in its annual report.'
+- id: c271
+  fact: 'NVIDIA''s fiscal 2026 10-K, looking back: buying Mellanox in 2020 added networking and made its platforms data-centre scale.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-25'
+  source: NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2026, filed 25 Feb 2026, accession 0001045810-26-000021; Item 1, Business
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: Our acquisition of Mellanox in 2020 expanded our offerings to include networking, enabled our platforms to be data center scale, and led to the introduction of a new processor class – the data processing unit, or DPU.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-10k-fy2026-extract.txt
+  note: 'Same paragraph as c173 and c174 (CUDA 2006; AlexNet 2012, "Big Bang" moment). The same 10-K, Item 1: "These Data Center systems are extreme co-designed with the GPU, CPU, NVLink switch, DPU, NIC, and scale-out networking along with software stacks and algorithms to deliver data center-scale computing solutions." and c181. Networking sales in fiscal 2026: 31,376 (millions) of the Data Center 193,737 (same 10-K, revenue by end market); not a row yet. Stale after the fiscal 2027 10-K.'
+  stale_after: '2027-02-15'
