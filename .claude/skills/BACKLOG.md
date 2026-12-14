@@ -37,5 +37,6 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Structure study notes | 1× (last 2026-12-14) | ? | from retro | candidate |
 | Outline gate | 1× (last 2026-12-14) | ? | from retro | candidate |
 | pictures | 1× (last 2026-12-14) | ? | from retro | candidate |
+| picture review loop | 1× (last 2026-12-14) | ? | from retro | candidate |
 
 ## Done

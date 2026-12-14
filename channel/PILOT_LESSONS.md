@@ -110,3 +110,10 @@ same session.
 - **The background style reference copies its own room.** Drawn with the reference picture, most non-office scenes came back
   with its desk, lamp and bookshelf, and chalkboards kept growing digits. Draw non-office scenes without the reference, with a
   "clearly a drawing, not a photograph" style line; swap chalkboards for pictures (video 2, 74 backgrounds, 64 redraws, $0).
+- **A redrawn real person drifts to a different face.** Video 2's 2023 Huang failed three times as a fresh drawing; the fix was
+  to show the approved reference drawing itself (refs/huang_63.jpg) as a framed portrait. Draw one reference per age first
+  and reuse it; never redraw a likeness from words twice.
+- **Each picture-fix round makes new small faults** (cards clipped at the frame edge, a likeness slipping). After every fix
+  round, a focused fresh review of only the changed steps, then the showrunner looks at the changed sheet.
+- **Measure the opening's loudness before sending it** (hook_mix came out at -13.4 LUFS; normalised to -16).
+
