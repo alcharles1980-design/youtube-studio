@@ -9,6 +9,7 @@ without his word. YouTube facts and their sources: `channel/POLICY.md`, re-check
 - [ ] The Google account that will own the channel is chosen; 2-step verification is on (the Partner Programme needs it later anyway); recovery phone and email set.
 - [ ] The Kie.ai and Gemini keys that were pasted in chat are rotated and stored in Supabase `app_config` (`integrations/SECRETS.md`; `playbooks/operations/key-rotation.md`).
 - [ ] Domain capitalunwrapped.com registered (optional for launch).
+- [ ] GitHub, youtube-studio repo > Settings > General > Pull Requests: tick **"Automatically delete head branches"** (Claude's session cannot change repo settings or delete branches). Then delete the 86 already-merged branches on the repo's Branches page; keep `main` and `v5-build` (2 commits never merged: check before deleting).
 
 ## 2. The channel
 - [ ] Channel created: name **Capital Unwrapped**, handle **@CapitalUnwrapped** (free on 12 Dec 2026; check again). When Albert says it exists, set `channel_created` to true in `ops/engine.json` (the board then stops saying nothing can be uploaded).

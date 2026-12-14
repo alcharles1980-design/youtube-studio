@@ -84,6 +84,7 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 - [ ] Big files on Hugging Face (final/upload-1080p.mp4, master, phone copy, thumbnail.png, thumbnail-b.png, voice); media.json updated
 - [ ] `python3 scripts/export_video.py index`: nothing missing for this video; branch merged
 - [ ] Old media cleared (process step 18c): `python3 scripts/media_prune.py plan content/<folder>` sent to Albert; **Albert said yes** to the list (date); `apply --yes` run; the plan now shows nothing to delete
+- [ ] GitHub tidied (process step 18d): superseded files in `drafts/` listed for Albert; **Albert said yes** to the list (date); removed in one commit; `audits/` kept
 - [ ] Copy for other storage if wanted: `python3 scripts/export_video.py video content/<folder> OUT` (process step 18)
 
 ## 12. Publish and learn (process phases 6-7)
