@@ -62,37 +62,46 @@ if r.returncode not in (0, 1) or 'Traceback' in r.stderr: fails.append('scripts/
 fails += [f'engine: {l[4:].strip()}' for l in r.stdout.splitlines() if l.startswith('STOP') and 'approval ticked with no date' in l]
 
 # The publish guard (channel/ENGINE.md section 5: publishing is Albert's alone) is wired in and does what it says.
-GUARD = ROOT / '.claude/hooks/publish-guard.sh'
-settings = json.load(open(ROOT / '.claude/settings.json'))
-if not any('publish-guard.sh' in h.get('command', '') and 'mcp__' in e.get('matcher', '') for e in settings.get('hooks', {}).get('PreToolUse', []) for h in e.get('hooks', [])):
-    fails.append('.claude/settings.json no longer runs .claude/hooks/publish-guard.sh on connector (mcp__) tools')
 import os, shutil, tempfile
-if shutil.which('jq') and GUARD.exists():
-    box = tempfile.mkdtemp()                      # the guard writes its ledger under CLAUDE_PROJECT_DIR: keep it out of the repo
-    def guard(payload):
-        g = subprocess.run(['bash', str(GUARD)], input=json.dumps(payload), capture_output=True, text=True, env={**os.environ, 'CLAUDE_PROJECT_DIR': box})
-        return 'block' if g.returncode == 2 else 'ask' if '"ask"' in g.stdout else 'allow'
-    bash = lambda c: dict(tool_name='Bash', tool_input=dict(command=c))
-    CASES = [(dict(tool_name='mcp__vidIQ__vidiq_video_upload', tool_input={}), 'block'),
-             (dict(tool_name='mcp__vidIQ__vidiq_update_video', tool_input={}), 'block'),
-             (dict(tool_name='mcp__vidIQ__vidiq_update_video_thumbnail', tool_input={}), 'block'),
-             (dict(tool_name='mcp__vidIQ__vidiq_reply_to_comment', tool_input={}), 'block'),
-             (dict(tool_name='mcp__vidIQ__vidiq_youtube_comment_remove', tool_input={}), 'block'),
-             (dict(tool_name='mcp__vidIQ__vidiq_social_post_publish', tool_input={}), 'block'),
-             (dict(tool_name='mcp__vidIQ__vidiq_instagram_publish_reel', tool_input={}), 'block'),
-             (dict(tool_name='mcp__vidIQ__vidiq_keyword_research', tool_input={}), 'allow'),
-             (dict(tool_name='mcp__vidIQ__vidiq_generate_comment_replies', tool_input={}), 'allow'),
-             (dict(tool_name='mcp__Nexlev__youtube_video_comments', tool_input={}), 'allow'),
-             (dict(tool_name='mcp__claude-artifacts__publish_files', tool_input={}), 'allow'),
-             (bash('curl -X POST "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet" -H "x: y"'), 'block'),
-             (bash('curl "https://www.googleapis.com/youtube/v3/videos?part=statistics&id=abc"'), 'allow'),
-             (bash('python3 scripts/engine.py next'), 'allow'),
-             (dict(tool_name='Write', tool_input=dict(file_path='pipeline/publish/up.py', content='yt.videos().insert(part="snippet", body=b).execute()')), 'ask'),
-             (dict(tool_name='Write', tool_input=dict(file_path='channel/LAUNCH.md', content='the API call videos().insert( stays private')), 'allow')]
-    for payload, want in CASES:
-        got = guard(payload)
-        if got != want: fails.append(f"publish guard: {payload['tool_name']} {str(payload['tool_input'])[:60]} -> {got}, expected {want}")
-    shutil.rmtree(box, ignore_errors=True)
+GUARD = ROOT / '.claude/hooks/publish_guard.py'
+settings = json.load(open(ROOT / '.claude/settings.json'))
+if not any('publish_guard.py' in h.get('command', '') and 'mcp__' in e.get('matcher', '') for e in settings.get('hooks', {}).get('PreToolUse', []) for h in e.get('hooks', [])):
+    fails.append('.claude/settings.json no longer runs .claude/hooks/publish_guard.py on connector (mcp__) tools')
+box = tempfile.mkdtemp()                          # the guard writes its ledger under CLAUDE_PROJECT_DIR: keep it out of the repo
+def guard(payload):
+    g = subprocess.run([sys.executable, str(GUARD)], input=json.dumps(payload), capture_output=True, text=True, env={**os.environ, 'CLAUDE_PROJECT_DIR': box})
+    return 'block' if g.returncode == 2 else 'ask' if '"ask"' in g.stdout else 'allow' if g.returncode == 0 else f'crash: {g.stderr[-200:]}'
+tool = lambda n: dict(tool_name=n, tool_input={})
+bash = lambda c: dict(tool_name='Bash', tool_input=dict(command=c))
+write = lambda f, c: dict(tool_name='Write', tool_input=dict(file_path=f, content=c))
+YT = 'https://www.googleapis.com/youtube/v3'
+CASES = [(tool(f'mcp__vidIQ__vidiq_{n}'), 'block') for n in ('video_upload', 'update_video', 'update_video_thumbnail', 'reply_to_comment', 'youtube_comment_remove', 'social_post_publish', 'instagram_publish_reel')]
+CASES += [(tool(f'mcp__youtube__{n}'), 'block') for n in ('delete_video', 'insert_video', 'videos_insert', 'create_comment', 'update_thumbnail', 'upload', 'create_playlist')]
+CASES += [(tool(n), 'allow') for n in ('mcp__vidIQ__vidiq_keyword_research', 'mcp__vidIQ__vidiq_generate_comment_replies', 'mcp__vidIQ__vidiq_generate_video', 'mcp__vidIQ__vidiq_social_post_draft_create',
+                                       'mcp__vidIQ__vidiq_x_trending_post_search', 'mcp__vidIQ__vidiq_upload_image', 'mcp__vidIQ__vidiq_update_competitors', 'mcp__Nexlev__youtube_video_comments',
+                                       'mcp__Nexlev__edit_thumbnail', 'mcp__Nexlev__get_video_upload_schedule', 'mcp__youtube__search', 'mcp__claude-artifacts__publish_files',
+                                       'mcp__claude-artifacts__reply_comment', 'mcp__Claude_Docs__update', 'mcp__Supabase__execute_sql')]
+CASES += [(bash(f'curl -X POST "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet" -H "x: y"'), 'block'),
+          (bash(f'curl {YT}/commentThreads?part=snippet -d @c.json'), 'block'),
+          (bash(f'curl --json @v.json {YT}/videos'), 'block'),
+          (bash(f'wget --post-file=v.json {YT}/videos'), 'block'),
+          (bash(f"""python3 -c "import requests; requests.post('{YT}/videos', json=b)" """), 'block'),
+          (bash('youtube-upload --title x video.mp4'), 'block'),
+          (bash('cd /tmp && HTTPS_PROXY=x youtubeuploader -filename v.mp4'), 'block'),
+          (bash(f'curl "{YT}/videos?part=statistics&id=abc"'), 'allow'),
+          (bash(f'curl -G {YT}/search -d q=nvidia -d part=snippet'), 'allow'),
+          (bash('grep -rn youtube-upload channel/'), 'allow'),
+          (bash('python3 scripts/engine.py next'), 'allow'),
+          (write('pipeline/publish/up.py', 'yt.videos().insert(part="snippet", body=b).execute()'), 'ask'),
+          (write('notes.txt', 'requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable")'), 'ask'),
+          (dict(tool_name='NotebookEdit', tool_input=dict(notebook_path='x.ipynb', new_source='youtube.thumbnails().set(videoId=v).execute()')), 'ask'),
+          (write('channel/LAUNCH.md', 'the API call videos().insert( stays private until the audit'), 'allow'),
+          (write('scripts/engine.py', 'print("upload is Albert\'s")'), 'allow')]
+for payload, want in CASES:
+    got = guard(payload)
+    if got != want: fails.append(f"publish guard: {payload['tool_name']} {str(payload['tool_input'])[:70]} -> {got}, expected {want}")
+GUARD_CASES = len(CASES)
+shutil.rmtree(box, ignore_errors=True)
 
 # The template must build as it stands: one picture-plan entry for each script paragraph after the hook, one hook scene for
 # each hook paragraph, and the upload-extras markers in UPLOAD.md.
@@ -109,5 +118,5 @@ if 'publish_prep:start' not in (T / 'UPLOAD.md').read_text(): fails.append('temp
 if "TOTAL = paras[-1]['t1'] + 4.0" not in (ROOT / 'pipeline/render/engine/build.py').read_text() or 'END_TAIL = 4.0' not in (ROOT / 'pipeline/publish/publish_prep.py').read_text():
     fails.append('the end hold differs: pipeline/render/engine/build.py (TOTAL = ... + 4.0) and END_TAIL in pipeline/publish/publish_prep.py must match')
 
-print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files)')
+print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases)')
 sys.exit(1 if fails else 0)

@@ -1,6 +1,6 @@
 # New video template (copy this folder; do not edit it in place)
 
-**Start a new video:** `python3 scripts/engine.py start <topic #>` (the # in `content/topics/`). It copies this folder to
+**Start a new video (once Albert has said which topic is next):** `python3 scripts/engine.py start <topic #>` (the # in `content/topics/`). It copies this folder to
 `content/<yyyy-mm-dd-slug>/`, fills in the title, drops this top section and marks the topic's row. Then run the research
 gate (`yt-video-research` skill; it writes `research/` in the new folder). By hand, for a topic not in the list yet: add its
 row first, or `cp -rn content/_template/. content/<yyyy-mm-dd-slug>/` and delete this top section from the copy.

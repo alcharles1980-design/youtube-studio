@@ -19,8 +19,9 @@ to make) and `channel/PRODUCTION_PROCESS.md` phase 7 (learn); it replaces nothin
 
 - **What that means for us:** channels in this format get a median of 2,000-18,000 views a video, and one breakout
   carries the channel (CONTENT_GUIDE section 5). Thirty videos (the number we publish before judging the niche,
-  PROJECT.md objective 3) is 60,000-540,000 views at those medians. So the bar is reached inside the first thirty
-  videos at the low end, and by a single breakout at the high end. **Topic choice and the package decide which.**
+  PROJECT.md objective 3) is 60,000-540,000 views at those medians. At the low end that only just reaches the bar, and
+  only if viewers watch 8 minutes on average; at 5 to 7 minutes it falls short (the table). At the high end it passes
+  the bar several times over, and one breakout does the same. **Topic choice and the package decide which.**
 - **Subscribers:** 1,000 needs about 10 new subscribers per 1,000 views over 100,000 views (*assumption*; the scoreboard
   shows our real rate per video).
 - **Income after that:** finance channels earn about $4-11 per 1,000 views (`research/2026-12-11_niche-research.md`):
@@ -50,15 +51,17 @@ interchangeable as content that cannot earn (POLICY.md, re-check section 2).
 - What already protects us: every video has its own angle and analysis, and **title B always uses a different formula**
   (PACKAGING.md section 1), so every A/B test tells us whether the formula wins for us.
 - Suggested, not yet a rule: no more than about half of any ten uploads in a row with one title formula; rotate the
-  five proven ones. `python3 scripts/engine.py check` warns when the next ten topics pass that share. After five A/B
+  formulas listed in CONTENT_GUIDE section 3. `python3 scripts/engine.py check` warns when the next ten topics pass that share. After five A/B
   tests, the tally in CONTENT_GUIDE section 4 settles it.
 
-## 4. The last 20 seconds (every new video; the pilot's end card holds 8.8 s)
+## 4. The last 20 seconds (proposed 13 Dec 2026, waiting for Albert's yes; the pilot's end card holds 8.8 s)
 YouTube's end screen can only use the last 5-20 seconds, and it is how a viewer gets to the next video.
-- **The end card is on screen for 15-20 seconds.** Write the close so its last paragraph carries three sentences on the
+- **Aim: the end card is on screen for 15-20 seconds.** The close itself is unchanged (STRUCTURE.md: what to watch
+  next, one comment question, the education line, an end screen to the next video); what is new is how long the end
+  card stays up. Write the close so its last paragraph carries three sentences on the
   end card: the line that sets up the next video, the comment question, and "Educational only. Not investment advice."
   (about 12 s of speech plus the 4 s hold). Something still changes every few seconds (RULES R1): a step for each sentence.
-  `python3 pipeline/publish/publish_prep.py content/<folder>` prints the time; the safety check warns under 15 s.
+  `python3 pipeline/publish/publish_prep.py content/<folder>` prints the time; the safety check warns under 15 s (a warning to answer, never a fail).
 - **The end card names a video that will exist:** the next one in the launch order, or one already public. The pilot's
   end card promises "What happens to Berkshire Hathaway now Buffett is gone?", which is sixth in the launch order: see
   the open decision in `channel/LAUNCH.md`.
@@ -103,4 +106,4 @@ YouTube's end screen can only use the last 5-20 seconds, and it is how a viewer 
   defaults; a finance explainer dubbed by machine needs a listen before we trust it. Decision in `channel/LAUNCH.md`.
 - **Ad breaks:** only once the channel is in the Partner Programme; the slots are already written in each UPLOAD.md.
 - **Sponsors, affiliates, memberships:** selling sponsorships is out of scope for now (PROJECT.md); affiliates and
-  memberships are not decided. None of them ever comes before the first chapter (RULES R2).
+  memberships are not decided. None of them ever comes before the first chapter (RULES R2 and R8).

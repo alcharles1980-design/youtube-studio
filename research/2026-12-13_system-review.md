@@ -10,7 +10,9 @@ rules, only improve and add to".
 fresh-agent reviews, the research gate and the packaging process. What was missing sat **around** the making: nothing
 said what to do next across several videos, nothing checked YouTube policy before publishing, nothing measured a video
 after publishing, there was no launch list, and the rules YouTube changed in 2026 were not in the repo. Those are now
-built, tested and written down. No gate was removed, reordered or reworded; every change adds to what was there.
+built, tested and written down. No gate was removed or reordered; every change adds to what was there. What is new is
+**on trial** until Albert confirms it (QUALITY_STANDARD section 5), and a fresh agent's cold-start test (section 8) found
+nine real faults in the first build, all fixed the same day.
 
 ## 1. The findings that matter most for income (ranked)
 | # | Finding | Why it matters | What now exists |
@@ -26,7 +28,7 @@ built, tested and written down. No gate was removed, reordered or reworded; ever
 | 9 | **CI never ran the repo's own check**, and a fresh clone would have failed it | checks that do not run protect nothing | `.agent-team.yaml` (`test: python3 tests/check_repo.py`); the check fixed for fresh clones and extended |
 | 10 | **No captions file** | accessibility, search, and a base for other languages | `pipeline/publish/publish_prep.py` writes `captions.srt` from the voice timings |
 | 11 | **The clip that is the channel's voice was not in git** | a fresh clone could not voice a video | `pipeline/voice/fenrir_ref.wav` tracked and backed up; the launcher fetches it when missing |
-| 12 | **Nothing stopped an agent calling a connector tool that uploads, posts or edits on a public account** (such tools are connected in Albert's sessions) | "uploads are Albert's" was only a sentence | `.claude/hooks/publish-guard.sh`, tested on 16 sample calls |
+| 12 | **Nothing stopped an agent calling a connector tool that uploads, posts or edits on a public account** (such tools are connected in Albert's sessions) | "uploads are Albert's" was only a sentence | `.claude/hooks/publish_guard.py`, tested on 45 sample calls; a second line, not the rule |
 | 13 | Stale or conflicting spots: the tracker's 4,000 hours, PIPELINE.md rows older than the gates, roadmap boxes unticked though done, the cadence stated two ways in CHANNEL.md | a new agent reads the wrong thing | fixed, except the cadence, which is Albert's (STATE.md, open questions) |
 
 ## 2. The system, start to end (what an agent follows now)
@@ -41,19 +43,24 @@ built, tested and written down. No gate was removed, reordered or reworded; ever
 | **After publishing** | **`channel/GROWTH.md` sections 5-6** | **`scripts/scoreboard.py`**, `/yt-retention` | rules 1-5; Albert on title or thumbnail swaps |
 | **Across all videos** | **`channel/ENGINE.md`** | **`scripts/engine.py board / next / check`** | brakes in `ops/engine.json` |
 Bold = added in this review. "Run the engine" means: `engine.py check`, then `next`, one box at a time, stopping at every
-brake and every approval of Albert's (ENGINE.md section 2). Two agents at once: one video each, claimed by a pushed
-`video/<slug>` branch; `next --free` leaves out what the other holds.
+brake and every approval of Albert's (ENGINE.md section 2). `next` answers WORK, REVIEW (a step that has fallen due
+after an upload: these come first), ASK (something is Albert's: an approval to prepare and send, or which topic starts
+next, which process step 0b makes his to say), START (only once he lets the engine follow the launch order) or WAIT.
+Two agents at once: one video each, locked by pushing the branch `video/<slug>`; `next --free` leaves out what the
+other holds.
 
 ## 3. The safety checks, in one place
 - **Albert's five approvals** (topic, opening, full cut, package, upload) are boxes only he ticks; a ticked approval
   with no date stops the engine and fails the repo check.
-- **Publishing is Albert's alone.** The publish guard blocks connector tools and API calls that upload, post, edit or
-  delete on a public account where hooks run; ENGINE.md section 5 is the rule everywhere else.
+- **Publishing is Albert's alone.** ENGINE.md section 5 is the rule. Where hooks run, the publish guard also blocks
+  connector tools and API calls that upload, post, edit or delete on a public account. It reads tool names as words,
+  so it can be got past by a browser or an oddly named tool: it is a second line.
+- **Which topic is made next is Albert's to say**; the engine proposes and asks.
 - **Gate 11b** before the package goes to him: advice wording, expert or first-person wording, promises of returns,
   accusation words, sensitive words in the opening, title, thumbnails and tags, kids signals, real photos, quotes
   matched to Sources, numbers on thumbnails present in the script, the fixed education line, disclosure of the synthetic
   voice and the AI-made pictures, captions, end-card seconds. Then a fresh agent answers nine questions.
-- **Money:** $1 a run (standing rule), $5 a video and $40 a month (proposed; `engine.py check` shows a STOP).
+- **Money:** $1 a run (standing rule), $5 a video and $40 a calendar month (proposed; `engine.py check` shows a STOP).
 - **Workload:** at most 2 videos in production (proposed); finish before starting.
 - **Stale knowledge:** the YouTube policy re-check every 60 days and the demand scan every 31 are warned when due.
 - **The process itself:** the engine never skips or reorders a gate; a change to the process still needs a test on a
@@ -64,12 +71,15 @@ brake and every approval of Albert's (ENGINE.md section 2). Two agents at once: 
 | What | Result |
 |---|---|
 | `tests/check_repo.py`, `tests/test_hooks.sh`, `scripts/skill_lint.py`, `scripts/adapter.py check` | all pass, also in a fresh scratch copy of the repo |
-| `engine.py start 11` in a scratch copy | folder made from the template, title and topic set, topics row marked; `next` then named the first box |
+| `engine.py start 11` in a scratch copy | folder made from the template, title and topic set, topics row marked, board rewritten; `next` then named the first box; bad numbers, dates and folder names refused |
+| The engine's states, simulated in a scratch copy | an approval not yet put to Albert gives ASK; once marked "(asked <date>)" it waits; a tick with no date of its own is a STOP; after an upload dated 14 Dec the 48-hour step is not offered on 15 Dec, comes first on 16 Dec and is warned as overdue on 20 Dec; the money brake reads the current month |
 | The template built as a scratch video | 8 body paragraphs and 4 hook scenes agree; end card on screen 16.1 s; stills looked at |
 | `publish_prep.py` on the pilot | 271 captions, no overlap, text identical to the script; six checked against the v6 audio with Whisper |
 | `safety_check.py` on the pilot | 0 FAIL, 5 WARN, each answered in its `status.md` |
-| `scoreboard.py` with sample numbers | bad input refused; the bar switches at 1 Feb 2027; flags compare like with like |
-| Publish guard | 16 sample calls: 9 blocked or asked, 7 allowed, as intended |
+| `safety_check.py` on 30 sample lines and on an untouched new folder | clear advice and "as an adviser, I" fail; softer recommendation shapes warn; "as an economist, Keynes argued" passes; a script still full of template placeholders fails |
+| `scoreboard.py` with sample numbers | refused: negative numbers, a later checkpoint below an earlier one, watch hours that do not fit views x average view duration, a bad date; the bar switches at 1 Feb 2027; flags compare like with like |
+| Publish guard | 45 sample calls inside `tests/check_repo.py`: 21 blocked, 3 asked, 21 allowed, as intended |
+| `prevideo.py` with a failing fetcher | reports no data instead of crashing |
 | Export of the pilot | includes `Captions_English.srt`; nothing missing |
 
 ## 5. Fresh-agent reviews
@@ -96,8 +106,31 @@ Scoreboard numbers typed by hand until the channel is connected to an analytics 
 audit and Albert's yes); Shorts on hold and blocked until a 9:16 tool exists; the hook and retention rules are untested
 against real viewers until three videos are public.
 
-## 8. Cold-start test of the engine (fresh agent, scratch copy)
-(filled in below when the test returns)
+## 8. Cold-start test of the engine (fresh agent, scratch copy, 13 Dec 2026)
+A fresh agent was given a disposable copy of the repo and one message, "run the engine". It then compared the new pages
+with the old ones and tried to break each tool. It got from AGENTS.md to a started video and stopped at the research
+gate (network). Its verdict: a new agent could run production from the repo alone "with the fixes above". Every REAL
+finding was checked against the code, then fixed:
+| # | Finding (REAL) | Fix |
+|---|---|---|
+| 1 | Two pages told an agent to start a video in opposite ways (copy the template by hand; never copy it by hand) | process step 1 now names `engine.py start`; ENGINE.md section 2 says how the branch, the worktree and `session.sh` fit together |
+| 2 | A review that had fallen due after an upload came after starting a new topic, and "due" was never worked out | the engine reads the upload date and each step's day (48 hours, 7, 14, 28 days); due reviews come first; overdue ones are warned |
+| 3 | Two agents could collide: a failed fetch still allowed a start, and a merged branch released a video mid-work | `next --free` says WAIT when the remote cannot be read; the lock is a pushed `video/<slug>` branch with an unmerged commit, taken at the start of every pass (ENGINE.md section 3) |
+| 4 | Proposals were being enforced as gates (the 15-20 s end card, gate 11b) without Albert's yes | labelled "proposed" or "on trial" everywhere; the end-card time is a warning to answer, never a fail |
+| 5 | The safety check missed clear advice ("Put your savings into...", a bare "Buy X today", "the smart move is to own X") and the tags "funeral" and "obituary" | new fail and warn patterns, tested on sample lines |
+| 6 | The safety check failed "as an analyst at Moody's put it" | first-person wording is now required |
+| 7 | The publish guard read tool names in one word order only (`insert_video` got through), missed `curl --json`, `wget --post-file` and code typed into `python3 -c`, and wrongly blocked two reads | rewritten in Python: names read as words in any order, more write shapes, reads allowed; 45 test cases; no longer skips when `jq` is missing |
+| 8 | The money brake read the last month in the cost log, not this month | it reads the calendar month |
+| 9 | GROWTH.md said thirty videos reach the bar "at the low end"; its own table says only at 8 minutes watched | sentence corrected |
+Also fixed: `next` could offer to start a topic on its own although process step 0b makes that Albert's choice (it
+now asks); a box that mixes agent work with Albert's approval was shown as only his (the engine now says "prepare,
+then ask"); `start` crashed on a bad number and accepted a folder name with `../`; the scoreboard accepted impossible
+numbers; the research tool crashed with no network; `start` left the board stale, which would have failed CI.
+**Left as they are, and why:** the engine cannot prove who typed an approval's date (the rule is the guard: only
+Albert's words tick his box); two agents regenerating `content/BOARD.md` will conflict at merge (regenerate it, never
+hand-merge); PACKAGING.md lists four title formulas where CONTENT_GUIDE lists five (a note now says CONTENT_GUIDE is
+the list). **Not tested by anyone yet:** a full video made through the engine, a run by a non-Claude AI, a scheduled
+pass, and everything after a real upload.
 
 ## Sources
 YouTube facts were read on 13 Dec 2026; the full list is in `channel/POLICY.md` ("Sources"). The main ones:

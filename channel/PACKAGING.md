@@ -28,7 +28,8 @@ Sources: YouTube Help "A/B test titles & thumbnails" (answer 16391400), "Test & 
    - "[Topic] Explained Like You're 5";
    - "The ENTIRE History of [company] in [N] Minutes";
    - "How [name] Lost $[N]".
-   A famous name always goes in the first ~40 characters.
+   A famous name always goes in the first ~40 characters. (CONTENT_GUIDE section 3 holds the full list in order of
+   evidence; it is the list to use when the two pages differ.)
 3. **Write 10 candidates.** Each has a famous name and either a sourced number or a clear promise. No clickbait the
    video doesn't pay off. Every number in a title is checked against the script's Sources.
 4. **Lint every candidate:** `python3 .claude/skills/yt-package/title.py titles.txt` ranks them, flagging truncation,
@@ -114,4 +115,6 @@ section 4 and STYLE.md.
   - 3 hashtags;
   - chapters are valid;
   - no advice anywhere;
+  - gate 11b (on trial since 13 Dec 2026): `pipeline/publish/publish_prep.py`, `pipeline/qa/safety_check.py`, then the
+    fresh-agent compliance review, all before the package goes to Albert (QUALITY_STANDARD gate 11b);
   - Albert approves the title, both thumbnails and the description.

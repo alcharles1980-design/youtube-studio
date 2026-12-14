@@ -66,11 +66,11 @@
         ]
       },
       {
-        "matcher": "Bash|Write|Edit|MultiEdit|mcp__.*",
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|mcp__.*",
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/publish-guard.sh"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/publish_guard.py"
           }
         ]
       }

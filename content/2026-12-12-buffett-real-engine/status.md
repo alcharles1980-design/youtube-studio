@@ -1,6 +1,6 @@
 # Status and checklist: How Warren Buffett Turned Insurance Into $176 Billion
 
-**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on:** (1) Albert: the wording of thumbnail A (gate 11b, below); (2) the YouTube channel being created (`channel/LAUNCH.md`); (3) Albert's final yes on the package at upload (UPLOAD.md; chapters are v6's).
+**Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on Albert since 13 Dec 2026:** (1) the wording of thumbnail A (gate 11b, below); (2) the YouTube channel being created (`channel/LAUNCH.md`); (3) Albert's final yes on the package at upload (UPLOAD.md; chapters are v6's).
 The boxes follow the template's checklist (rebuilt 13 Dec 2026 from the old 12 Dec list so it shows the final state). The
 pilot was made before gates 1, 1b, 7b, 9, 10b, 10d and 12 existed; where a gate came later, the box says what was done.
 Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
@@ -72,7 +72,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] Description, 11 tags (was 12: `warren buffett death` removed 13 Dec, compliance review), 3 hashtags, 8 chapters from v6's timings, pinned comment, A/B pairs (metadata.json ab_test)
 - [x] package_check.py: 0 FAIL, 2 WARN (title B scores 76; "buffett's alpha" is not in the first two lines: accepted)
 - [x] Upload extras (gate 11b, added 13 Dec 2026): `pipeline/publish/publish_prep.py` made `captions.srt` (271 captions from the voice timings; six checked against the v6 audio with Whisper) and the "Upload-day extras" block in UPLOAD.md. The end card holds 8.8 s (the new aim is 15-20 s: waived for the pilot, no v7)
-- [ ] **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his own wealth, but the $176 billion is Berkshire's float. Suggested: "BUFFETT'S BORROWED / $176 BILLION". Also his choice: a neutral face for the mascot on thumbnail B (finding 6)
+- [ ] **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his own wealth, but the $176 billion is Berkshire's float. Suggested: "BUFFETT'S BORROWED / $176 BILLION". Also his choice: a neutral face for the mascot on thumbnail B (finding 6) (asked 13 Dec 2026)
 - [ ] Safety and policy check (gate 11b): `pipeline/qa/safety_check.py` 13 Dec 2026: 0 FAIL, 5 WARN (answered below). Fresh-agent review `audits/2026-12-13_compliance_review.md`: "Fix first" on four package and document findings; three fixed the same day; finding 1 is the box above. Re-run both after Albert's decision: "Clear to publish"
 - [ ] Albert's final yes on the whole package, at upload time
 

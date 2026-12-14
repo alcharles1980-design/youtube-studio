@@ -29,9 +29,11 @@
   `qa_report.py`. `gemini_review.py` is optional and on trial (it failed its v5 test). New versions: `render_video.py --chunks`.
 
 ## The production engine (13 Dec 2026, system review: Albert asked for one start-to-end system agents can run)
-- **`channel/ENGINE.md`**: "run the engine" = `python3 scripts/engine.py check`, then `next`, one box at a time, stopping at
-  every brake and every approval of Albert's. The live picture is **`content/BOARD.md`** (`engine.py board --write`).
-  The engine reads each video's `status.md`; it keeps no state of its own. Two agents at once: `next --free`.
+- **`channel/ENGINE.md`** (on trial until Albert confirms it): "run the engine" = `python3 scripts/engine.py check`, then
+  `next`, one box at a time, stopping at every brake and every approval of Albert's. The live picture is
+  **`content/BOARD.md`** (`engine.py board --write`). The engine reads each video's `status.md`; it keeps no state of
+  its own. It asks Albert which topic starts next (process step 0b) unless `start_without_asking` is true in
+  `ops/engine.json`. Reviews that fall due after an upload come first. Two agents at once: `next --free`.
 - **Gate 11b, safety and policy** (new): `pipeline/qa/safety_check.py`, then a fresh-agent review with
   `pipeline/qa/compliance_review_prompt.md`; upload extras and `captions.srt` from `pipeline/publish/publish_prep.py`.
   Fact review of the final draft has its own prompt (`pipeline/qa/fact_review_prompt.md`).
@@ -39,7 +41,8 @@
   Partner Programme bar becomes 1,000 subscribers + **8,000** watch hours for channels applying from 1 Feb 2027
   (`channel/POLICY.md`, re-check of 13 Dec 2026).
 - **Launch**: `channel/LAUNCH.md` is Albert's one-time list (account, channel, phone verification, settings).
-- **Guards**: `.claude/hooks/publish-guard.sh` blocks tool calls that would upload, post or change a public account;
+- **Guards**: `.claude/hooks/publish_guard.py` blocks tool calls that would upload, post or change a public account (a
+  second line where hooks run; the rule is ENGINE.md section 5);
   CI now runs `tests/check_repo.py` (`.agent-team.yaml`). Settings and brakes: `ops/engine.json` (proposed values).
 - Review report with every finding and source: `research/2026-12-13_system-review.md`.
 
@@ -55,13 +58,14 @@
 
 ## Next step
 A new request from Albert takes priority over this list. Otherwise: `python3 scripts/engine.py next`.
-- **Albert, in this order:** (1) the wording of thumbnail A on the pilot; (2) `channel/LAUNCH.md` sections 1-4 (the
-  channel, phone verification, settings); (3) the two launch decisions in LAUNCH.md section 5 (publish the pilot as soon
-  as the channel is ready; which video the pilot's end card points to); (4) the title mix (13 of the 17 launch titles
-  use "Explained Like You're 5": `channel/GROWTH.md` section 3); (5) the engine's starting values in `ops/engine.json`.
-- **Agents:** the engine says START topic 11 (NVIDIA): `python3 scripts/engine.py start 11` on the branch
-  `video/jensen-huang-turned-nvidia`, then the research gate (yt-video-research skill). FIRST_CUT.md and
-  QUALITY_STANDARD.md from step 1. If Albert makes topic 33 the second video, start 33 instead (`engine.py start 33`).
+- **Albert, in this order:** (1) the wording of thumbnail A on the pilot (asked 13 Dec 2026); (2) `channel/LAUNCH.md`
+  sections 1-4 (the channel, phone verification, settings); (3) which topic is video 2, and when the pilot goes out
+  (LAUNCH.md section 5); (4) confirm or change what is on trial or proposed: the engine and its starting values
+  (`ops/engine.json`), gate 11b, the 15-20 s end card, a cap on one title formula (13 of the 17 launch titles use
+  "Explained Like You're 5": `channel/GROWTH.md` section 3).
+- **Agents:** the engine says ASK: which topic starts next (the launch order says 11, NVIDIA; Albert may make 33,
+  Berkshire after Buffett, the second video). On his word: `python3 scripts/engine.py start <#>` on the branch
+  `video/<slug>`, then the research gate (yt-video-research skill). FIRST_CUT.md and QUALITY_STANDARD.md from step 1.
 - Shorts stay on hold (Albert) and blocked until a 9:16 tool exists (ROADMAP "Before video 2", items 4 and 9).
 
 ## Key docs

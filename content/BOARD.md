@@ -9,6 +9,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 
 ## Waiting on Albert now
 - `2026-12-12-buffett-real-engine`: Albert decides the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his own wealth, but the $176 billion is Berkshire's float. Suggested: "BUFFETT'S BORROWED / $176 BILLION". Also his choice: a neutral face for the mascot on thumbnail B (finding 6)
+- Which topic starts next? The launch order says #11: How Jensen Huang Turned $40,000 Into NVIDIA (PRODUCTION_PROCESS step 0b: Albert says which).
 - (later, in order: 2 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 
@@ -26,6 +27,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 
 ## Brakes and settings (`ops/engine.json`)
 - Videos in production (an open box before the package stage): **0** of 2 allowed.
+- A new topic starts: **only when Albert says which** (`start_without_asking`).
 - Spend logged for 2026-12: **$3.00** (brake at $40 a month, $5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **7 use "Explained Like You're 5"** (over half: see channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).

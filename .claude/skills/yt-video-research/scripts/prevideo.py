@@ -45,9 +45,15 @@ def tag_title(t):
 
 
 def flat(args, timeout=240):
-    r = subprocess.run(["yt-dlp", "--no-warnings", "--flat-playlist", "-J", *args],
-                       capture_output=True, text=True, timeout=timeout)
-    return json.loads(r.stdout) if r.stdout.strip() else {}
+    """yt-dlp's JSON for a search or channel page, or {} when the request failed (no network, a block, a timeout,
+    yt-dlp missing). An empty result is read by the callers as NO DATA, never as zero demand."""
+    try:
+        r = subprocess.run(["yt-dlp", "--no-warnings", "--flat-playlist", "-J", *args],
+                           capture_output=True, text=True, timeout=timeout)
+        d = json.loads(r.stdout) if r.stdout.strip() else {}
+    except (subprocess.TimeoutExpired, json.JSONDecodeError, OSError):
+        return {}
+    return d if isinstance(d, dict) else {}
 
 
 # ---------- step 1: topic ----------

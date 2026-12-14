@@ -54,7 +54,7 @@ SPEC = [   # one entry per script paragraph after the hook (the starter script.m
     {'k': 'stamp', 't': 'A LATE STEP', 'c': 'ink', 'x': 1300, 'y': 470, 'r': -4, 'frac': 0.6}],
  ]),
  # The end card paragraph: three sentences (the next-video line, the comment question, the education-only line), so the
- # end card is on screen 15-20 s for YouTube's end screen (channel/GROWTH.md section 4). One step for each sentence (R1).
+ # end card stays up long enough for YouTube's end screen (aim 15-20 s, proposed: channel/GROWTH.md section 4). One step for each sentence (R1).
  # 'next' must name the next video in the launch order, or one already public. Keep the stamps clear of the card (x 110-1090).
  dict(bg=P, cam=(1.0, 1.08, 0, 0), steps=[
    [{'k': 'endcard', 'next': 'THE NEXT VIDEO TITLE', 'f': 'calm'}],

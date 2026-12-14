@@ -22,7 +22,15 @@ ADVICE = [r"\byou (should|must|need to|have to|ought to) (buy|sell|invest|hold|s
           r"\b(we|i) (recommend|suggest|advise|urge)\b", r"\b(my|our) (advice|recommendation|top pick|pick)\b",
           r"\b(best|top) (stocks?|funds?|shares|etfs?|coins?|investments?) to (buy|own|hold)\b",
           r"\b(buy|sell) (it|this|them|these) (now|today|before)\b", r"\bdon'?t (buy|sell) (it|this|them|these)\b",
-          r"\bfinancial (guidance|planning advice)\b", r"\b(investment|stock|trading) tips?\b", r"\bwealth management advice\b"]
+          r"\bfinancial (guidance|planning advice)\b", r"\b(investment|stock|trading) tips?\b", r"\bwealth management advice\b",
+          # an order to the viewer about their own money: "Put your savings into ...", "Keep your money in ..."
+          r"(^|[.!?;:] |, and |, then )(put|move|keep|park|invest|buy|sell|hold|shift|pull)\b[^.!?]{0,40}\byour (money|savings|cash|portfolio|pension|retirement|investments?|nest egg)\b"]
+# Softer shapes that may be advice or may be the story talking: WARN, for the reviewer to judge.
+RECOMMEND = [r"(^|[.!?] )(buy|sell|short|own|dump|load up on|get (into|out of))\b(?! (side|back|backs|out)\b)",          # a bare trade order opening a sentence
+             r"\b(smart|best|right|safe|safest|wise|wisest|obvious) (move|bet|play|choice|thing to do)\b[^.!?]{0,30}\b(is|would be|for (you|anyone|everyone|investors|savers|viewers))\b",
+             r"\b(is|are|looks like|remains) (a|an) (strong |clear |screaming )?(buy|sell|must[- ]own|no[- ]brainer|bargain)\b",
+             r"\bworth (buying|owning|holding)\b", r"\b(anyone|everyone|investors|savers|viewers) (should|must|ought to|need to)\b",
+             r"\bif (i|we) were you\b", r"\byou('d| would) be (wise|smart|foolish|mad) to\b"]
 ROLE = r"(financial |investment |licensed |certified |professional |former )?(advis[eo]r|analyst|expert|planner|trader|economist|broker|accountant|banker|fund manager)"
 PERSONA = [rf"\b(i am|i'm|i was|i work(ed)? as) an? {ROLE}\b",
            rf"\b(speaking )?as an? {ROLE},? (i|we|my|let me)\b",      # "As an analyst, I ..." (not "known as an expert", said of someone in the story)
@@ -31,7 +39,7 @@ PERSONA = [rf"\b(i am|i'm|i was|i work(ed)? as) an? {ROLE}\b",
 PROMISE = [r"\bguaranteed\b", r"\bget rich\b", r"\brisk[- ]free\b", r"\bcan'?t lose\b", r"\bto the moon\b", r"\bpassive income\b",
            r"\bdouble your money\b", r"\bfinancial freedom\b", r"\bsecret they don'?t want you to know\b"]
 LEGAL = r"\b(fraud\w*|criminal\w*|crook\w*|thie(f|ves)|stole|stolen|steal\w*|scam\w*|con ?man|con artist|liar|lied|lying|guilty|convict\w*|charged|indict\w*|alleg\w*|accus\w*|ponzi|embezzl\w*|brib\w*|insider trading|launder\w*|swindl\w*|cheat\w*)\b"
-SENSITIVE = r"\b(dead|death|dies|died|dying|kill\w*|suicide|murder\w*|shoot\w*|shot|terror\w*|war|bomb\w*|rape\w*|abus\w*|drug\w*|cocaine|heroin|overdose\w*|sex\w*|nude\w*|porn\w*)\b"
+SENSITIVE = r"\b(dead|death|dies|died|dying|funeral\w*|obituar\w*|passed away|passing of|tragedy|tragic|kill\w*|suicide|murder\w*|shoot\w*|shot|terror\w*|war|bomb\w*|rape\w*|abus\w*|drug\w*|cocaine|heroin|overdose\w*|sex\w*|nude\w*|porn\w*)\b"
 POLITICS = r"\b(democrat\w*|republican\w*|trump|biden|harris|obama|election\w*|tariffs?|left[- ]wing|right[- ]wing|liberals?|conservatives?|socialis\w*|communis\w*|immigra\w*|abortion)\b"
 OWN_VIEW = r"\b(our (own )?(arithmetic|view|sums|maths?|calculation|estimate|analysis|reading|take)|in our view|we (worked|added|ran|did) (it|the numbers|the sums|this|that)( out| up)?)\b"
 IMPERATIVE = r"(^|, and |; |\. )(never|always|don'?t|do not|make sure|remember to|know|keep|avoid|start|stop|buy|sell|invest|save|put|hold|diversify|spread|pay off|check|ask yourself)\b"
@@ -75,6 +83,8 @@ def main(folder, as_json=False):
     package = ' '.join([title, m.get('title_b', ''), m.get('thumbnail_text', ''), m.get('thumbnail_b_text', ''), desc, ' '.join(m.get('tags', []))])
     talk = ' '.join(t for _, _, t in spoken)
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
+    left = [t for _, _, t in spoken if re.search(r'<[^<>\n]{2,80}>', t)]
+    if left: add('FAIL', f'script.md still has {len(left)} line(s) of template placeholders ("{left[0][:60]}"): this is not a finished script')
 
     # 1. advice and promised returns (channel/POLICY.md "Money topics"; YouTube "AI personas ... investment tips")
     for s in hits(ADVICE, talk): add('FAIL', f'reads as advice (we explain, we never advise): "{s[:140]}"')
@@ -82,6 +92,8 @@ def main(folder, as_json=False):
     for s in hits(PROMISE, ' '.join([title, m.get('title_b', ''), m.get('thumbnail_text', ''), m.get('thumbnail_b_text', '')])):
         add('FAIL', f'promise or hype wording in a title or thumbnail: "{s[:120]}"')
     for s in hits(PROMISE, talk): add('WARN', f'promise or hype wording in the narration (fine only when quoting what someone claimed): "{s[:140]}"')
+    for s in [x for x in hits(RECOMMEND, talk + ' ' + desc) if x not in hits(ADVICE, talk + ' ' + desc)]:
+        add('WARN', f'may read as a recommendation (fine when it is the story speaking, never when it is us telling the viewer): "{s[:140]}"')
     if not any(hits(ADVICE, talk + ' ' + package)): add('PASS', 'no advice wording in the narration or the package')
     told = [x for x in sentences(talk) if re.search(IMPERATIVE, x, re.I) and re.search(r"\byou(r|rself)?\b", x, re.I) and re.search(MONEY_WORD, x, re.I)]
     for x in told: add('WARN', f'an instruction to the viewer about their own money: say it as what the story shows, not what to do: "{x[:150]}"')
@@ -179,7 +191,8 @@ def main(folder, as_json=False):
         if (v / 'voice/hook_durs.json').exists() and (v / 'voice/sentences.json').exists():
             ec = publish_prep.end_card_seconds(v)
             if ec is None: add('WARN', 'no end card in visuals/spec.py: nowhere for YouTube\'s end screen (channel/GROWTH.md "The last 20 seconds")')
-            else: add('PASS' if ec >= 15 else ('WARN' if ec >= 5 else 'FAIL'), f'end card on screen {ec:.1f} s (end screens use the last 5-20 s; aim for 15-20)')
+            else: add('PASS' if ec >= 15 else 'WARN', f'end card on screen {ec:.1f} s (YouTube\'s end screen uses the last 5-20 s; our aim of 15-20 s is proposed, not yet a rule: channel/GROWTH.md section 4)'
+                      + (': too short to hold an end screen at all' if ec < 5 else ''))
     except Exception as e:
         add('WARN', f'end-card time not measured ({type(e).__name__}: {e})')
 

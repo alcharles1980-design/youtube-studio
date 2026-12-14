@@ -4,10 +4,13 @@ argument-hint: [board | next | check | pass]
 ---
 Follow `channel/ENGINE.md`. Default (`pass`): section 2, one full pass.
 1. `python3 scripts/engine.py check`. A STOP line: fix it or ask Albert; start nothing new.
-2. `python3 scripts/engine.py next`. Do exactly the step it names, by the page it names; save the evidence in the
-   video's `audits/`; tick the box with the date and the finding; commit. Repeat.
-3. When the next box is Albert's: send the approval packet (ENGINE.md section 4) and move to another video. Never tick it.
-4. Finish: `python3 scripts/engine.py board --write`, session file, STATE.md, retro, merge, and one phone-sized message:
+2. `python3 scripts/engine.py next` (`next --free` when another agent is working too). Do exactly what it names:
+   - WORK or REVIEW: the one box, by the page it names; evidence in the video's `audits/`; tick the box with the date
+     and the finding; commit. Repeat.
+   - ASK: send Albert the approval packet (ENGINE.md section 4) or the question it prints, add "(asked <date>)" to his
+     box, and move to another video. Never tick his box.
+   - START (only when `start_without_asking` is true): claim the branch, run the start command, then the research gate.
+3. Finish: `python3 scripts/engine.py board --write`, session file, STATE.md, retro, merge, and one phone-sized message:
    what moved, what is waiting on Albert (one line each), what was spent.
 `board`, `next` or `check` alone: run that command and report it, phone-sized, standouts first.
 Never upload, publish, post, change channel settings or delete media. Never skip or reorder a gate.

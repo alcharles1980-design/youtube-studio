@@ -51,9 +51,9 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Description's first two lines carry the three searches; 8-15 tags; exactly 3 hashtags; valid chapters; pinned comment
 - [ ] package_check.py 0 FAIL; A/B test planned, then logged in packaging.md
 
-## Safety and upload extras (gate 11b, 13 Dec 2026; channel/POLICY.md re-check)
+## Safety and upload extras (gate 11b, on trial since 13 Dec 2026; channel/POLICY.md re-check)
 - [ ] `pipeline/publish/publish_prep.py`: captions.srt from the voice timings; the "Upload-day extras" block in UPLOAD.md
-- [ ] End card on screen 15-20 s, naming a video that will exist (channel/GROWTH.md section 4)
+- [ ] End card's time on screen noted (aim 15-20 s, proposed) and it names a video that will exist (channel/GROWTH.md section 4)
 - [ ] `pipeline/qa/safety_check.py` 0 FAIL, every WARN answered: no advice, no promised returns, the narrator never an "expert", accusation words match the record, not made for kids, thumbnail numbers in the script
 - [ ] Fresh-agent compliance review (`pipeline/qa/compliance_review_prompt.md`): "Clear to publish"
 

@@ -76,11 +76,27 @@ def add(args):
     for k, v in kv.items():
         row[KEYS[k]] = v if k in ('source', 'note') else (round(seconds(v)) if k == 'avd' else tidy(num(v, k)))
     if not 0 <= row['ctr_pct'] <= 100 or not 0 <= row['avg_pct_viewed'] <= 100: sys.exit('scoreboard: ctr and apv are percentages (0-100)')
+    force = '--force' in args
+    neg = [k for k in ('views', 'impressions', 'ctr_pct', 'avd_sec', 'avg_pct_viewed', 'watch_hours', 'revenue_usd') if isinstance(row[k], (int, float)) and row[k] < 0]
+    if neg: sys.exit(f'scoreboard: {neg} cannot be negative')
     if row['views'] and row['impressions'] and row['views'] > row['impressions'] * 3:
         print('note: views are more than 3x impressions; check the numbers (views from outside YouTube are possible)')
+    # watch time is views x average view duration, so the three numbers must agree (a typing slip is the usual cause)
+    expect = row['views'] * row['avd_sec'] / 3600
+    if not force and (row['watch_hours'] > expect * 2 + 1 or row['watch_hours'] < expect / 2 - 1):
+        sys.exit(f"scoreboard: hours={row['watch_hours']} does not fit views x average view duration (about {expect:.0f} hours). Check the numbers, or add --force")
     rows = read(VIDEOS)
+    # views, impressions and watch hours only ever grow: a later checkpoint cannot be below an earlier one
+    order = CHECKPOINTS.index(cp)
+    for r in rows:
+        if r['folder'] != folder or r['checkpoint'] == cp: continue
+        earlier = CHECKPOINTS.index(r['checkpoint']) < order
+        for k in ('views', 'impressions', 'watch_hours'):
+            old = num(r[k] or 0, k)
+            if not force and ((earlier and row[k] < old) or (not earlier and row[k] > old)):
+                sys.exit(f"scoreboard: {k}={row[k]} at {cp} does not fit {old:g} at {r['checkpoint']} (totals only grow). Check the numbers, or add --force")
     same = [r for r in rows if r['folder'] == folder and r['checkpoint'] == cp]
-    if same and '--force' not in args: sys.exit(f'scoreboard: {folder} {cp} is already logged; add --force to replace it')
+    if same and not force: sys.exit(f'scoreboard: {folder} {cp} is already logged; add --force to replace it')
     rows = [r for r in rows if r not in same] + [row]
     write(VIDEOS, VCOLS, rows); print(f'logged {folder} {cp}')
 
@@ -89,6 +105,9 @@ def channel(args):
     kv = pairs(args)
     for need in ('subs', 'hours_365'):
         if need not in kv: sys.exit(f'scoreboard: {need}= is missing')
+    try: datetime.date.fromisoformat(kv.get('date', datetime.date.today().isoformat()))
+    except ValueError: sys.exit('scoreboard: date= must be YYYY-MM-DD')
+    if num(kv['subs'], 'subs') < 0 or num(kv['hours_365'], 'hours_365') < 0: sys.exit('scoreboard: subs and hours_365 cannot be negative')
     row = dict(date=kv.get('date', datetime.date.today().isoformat()), subscribers=tidy(num(kv['subs'], 'subs')), watch_hours_365d=tidy(num(kv['hours_365'], 'hours_365')),
                views_28d=tidy(num(kv['views_28d'], 'views_28d')) if 'views_28d' in kv else '', revenue_28d_usd=num(kv['revenue_28d'], 'revenue_28d') if 'revenue_28d' in kv else '', note=kv.get('note', ''))
     rows = [r for r in read(CHANNEL) if r['date'] != row['date']] + [row]

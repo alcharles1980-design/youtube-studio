@@ -4,10 +4,10 @@
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
-`python3 scripts/engine.py board`, reads these marks). A box with **Albert** in bold is his: prepare it, ask, never tick it.
+`python3 scripts/engine.py board`, reads these marks). A box with **Albert** in bold is his: prepare it, ask, add "(asked <date>)" to the box, never tick it.
 
 ## 0. Start
-- [ ] Branch made and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
+- [ ] Branch `video/<slug>` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
 
 ## 1. Topic and research (gate 1)
 - [ ] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure of the winners, our version)
@@ -76,7 +76,7 @@ an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and
 - [ ] Tags 8-15 under 500 characters; exactly 3 hashtags on the description's last line (person, company or event, subject)
 - [ ] Chapters from the render's timings (WORK/chapters.json): 0:00 first, 3+, 10 s+ each
 - [ ] Pinned comment written; A/B pairs in metadata.json `ab_test` (each thumbnail with the title it does not repeat)
-- [ ] Upload extras (gate 11b): `python3 pipeline/publish/publish_prep.py content/<folder>` made `captions.srt` and the "Upload-day extras" block in UPLOAD.md; the end card is on screen 15-20 s (GROWTH.md section 4) and names a video that will exist
+- [ ] Upload extras (gate 11b): `python3 pipeline/publish/publish_prep.py content/<folder>` made `captions.srt` and the "Upload-day extras" block in UPLOAD.md; the end card's time on screen noted (aim 15-20 s, proposed: GROWTH.md section 4) and it names a video that will exist
 - [ ] Safety and policy check (gate 11b): `python3 pipeline/qa/safety_check.py content/<folder>` 0 FAIL, every WARN answered below; fresh-agent review with `pipeline/qa/compliance_review_prompt.md` saved in audits/: "Clear to publish"
 - [ ] `python3 pipeline/qa/package_check.py content/<folder>`: 0 FAIL; **Albert approved** title, both thumbnails and description (date)
 

@@ -15,7 +15,7 @@ Status: done
 
 ## Done
 - Report: research/2026-12-13_system-review.md (findings, what was built, sources, what is with Albert).
-- New: channel/ENGINE.md, GROWTH.md, LAUNCH.md; POLICY.md re-check; scripts/engine.py, scoreboard.py; pipeline/publish/publish_prep.py; pipeline/qa/safety_check.py, compliance_review_prompt.md, fact_review_prompt.md; ops/engine.json; content/BOARD.md; .claude/hooks/publish-guard.sh; .agent-team.yaml.
+- New: channel/ENGINE.md, GROWTH.md, LAUNCH.md; POLICY.md re-check; scripts/engine.py, scoreboard.py; pipeline/publish/publish_prep.py; pipeline/qa/safety_check.py, compliance_review_prompt.md, fact_review_prompt.md; ops/engine.json; content/BOARD.md; .claude/hooks/publish_guard.py; .agent-team.yaml.
 - Pilot: gate 11b run for the first time; three package and document fixes; captions.srt; no re-render.
 
 ## Next step
