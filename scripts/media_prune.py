@@ -11,7 +11,8 @@ What is kept: everything in final/ (master, upload copy, thumbnails), voice/ (th
 newest phone preview. What goes: older phone previews (previews/v<N>-...) and test renders (render/) once final/ holds
 an upload copy. A file on Hugging Face that media.json does not list is reported and never deleted.
 Deleted files stay in the dataset's history, so they can be restored, and so the space is not freed until the history
-is squashed: that is permanent, and a separate question for Albert (it is not done by this tool)."""
+is squashed: that is permanent, and a separate question for Albert (it is not done by this tool). When he says yes:
+`HfApi().super_squash_history(repo_id, repo_type='dataset')`, comparing every file's size and checksum before and after."""
 import json, pathlib, re, sys
 
 REPO = 'Greattests/youtube-studio-media'

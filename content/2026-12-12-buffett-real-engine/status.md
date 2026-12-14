@@ -55,7 +55,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] Seam check run on pages built from the real v6 timings
 
 ## 8. Opening test (gate 9)
-- [x] v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face render/v5-opening-test.mp4); the hook is unchanged since. `drafts/opening_test2_superseded/` is an earlier opening-test timing set (superseded; kept as history) [that test file was cleared from Hugging Face on 13 Dec 2026, step 18c; it remains in the dataset history]
+- [x] v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face render/v5-opening-test.mp4); the hook is unchanged since. `drafts/opening_test2_superseded/` is an earlier opening-test timing set (superseded; kept as history) [that test file was cleared from Hugging Face on 13 Dec 2026, step 18c; gone for good since the history was squashed that night]
 
 ## 9. Render and checks (gates 10-10d)
 - [x] v6 render: partial re-render from v5 (15 of 70 paragraphs filmed), 16:44
@@ -80,7 +80,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] Hugging Face: 13 files (final/upload-1080p.mp4, master, thumbnails A and B, previews, voice); media.json matches (checked 13 Dec)
 - [x] content/INDEX.md: nothing missing. Note: the local voice/hook.wav and body.wav (git-ignored) are older copies; the current narration is on Hugging Face
 
-- [x] Old media cleared (process step 18c): plan of 13 Dec 2026 listed 5 files, 387 MB (previews v3, v4, v5; two test renders); **Albert said yes** to the list ("Yes", 13 Dec 2026, 22:23 ET); `apply --yes` run; 8 files, 2.7 GB remain; the plan now shows nothing to delete
+- [x] Old media cleared (process step 18c): plan of 13 Dec 2026 listed 5 files, 387 MB (previews v3, v4, v5; two test renders); **Albert said yes** to the list ("Yes", 13 Dec 2026, 22:23 ET); `apply --yes` run; 8 files, 2.7 GB remain; the plan now shows nothing to delete. History squashed the same night on his word ("Do it", 22:24 ET): 29 commits to 1, all 10 files checked identical; older versions are gone for good
 
 ## 12. Publish and learn
 - [ ] Uploaded by Albert - video id:

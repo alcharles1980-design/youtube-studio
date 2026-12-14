@@ -12,5 +12,5 @@
     "previews/v6-phone-720p.mp4": "v6 small preview for phones (~66 MB)",
     "final/thumbnail-b.png": "thumbnail B, drawn scene with a caricature of Buffett, for the A/B test (1280x720, 13 Dec 2026)"
   },
-  "note": "Earlier versions stay in the dataset's commit history. v6 = script draft 7 (Albert's v5 notes), partial re-render from v5 (15 of 70 paragraphs filmed), QA report in audits/."
+  "note": "History squashed on 13 Dec 2026 (Albert): only the files listed here exist; earlier versions cannot be restored. v6 = script draft 7 (Albert's v5 notes), partial re-render from v5 (15 of 70 paragraphs filmed), QA report in audits/."
 }
