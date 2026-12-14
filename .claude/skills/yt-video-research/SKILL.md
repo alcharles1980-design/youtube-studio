@@ -1,13 +1,7 @@
 ---
 name: yt-video-research
-description: >-
-  The research gate before ANY new Capital Unwrapped video (QUALITY_STANDARD
-  gate 1): pick the topic from YouTube search activity and proven demand, study
-  the titles, thumbnails and structure of the highest-viewed videos on it, then
-  write our own version with our angle. Use for "research the next video",
-  "is this a good topic", "what should we make next", "find the best title or
-  thumbnail for X", or before any brief.md is written.
-version: 1.0
+description: The research gate before any new Capital Unwrapped YouTube video: pick the topic from YouTube search activity and proven demand, study the titles, thumbnails and structure of the highest-viewed videos on it, then write our own version with our angle. Use for "research the next video", "is this a good topic", "what should we make next", or "best title or thumbnail for X".
+version: 1.1
 last_verified: 2026-12-13
 ---
 
@@ -19,9 +13,19 @@ The rules it applies are in `channel/CONTENT_GUIDE.md` (pillars, title formulas,
 wins, then make it ours: our facts from primary sources (never from rival videos), our angle, our look (STYLE.md),
 our rules (RULES.md R1-R13).
 
-Tools: `pipeline/research/prevideo.py` (free: yt-dlp list pages + Google Trends, no keys), `ytr.py` and `comp.py`
+Tools (repo: `pipeline/research/`; elsewhere: this skill's `scripts/`): `prevideo.py` (free: yt-dlp list pages + Google Trends, no keys), `ytr.py` and `comp.py`
 in the same folder. Install once: `pip install -r pipeline/research/requirements.txt`.
 Optional paid checks: vidIQ (5 credits a call) and NexLev connectors. Ask Albert before more than a handful of calls.
+
+## Where you are (read first)
+- **In the youtube-studio repo** (Claude Code, a cloud session with the repo, or any AI with the repo): use
+  `pipeline/research/` and the repo paths below. The repo's `channel/CONTENT_GUIDE.md`, `channel/RULES.md`,
+  `channel/STYLE.md` and `channel/QUALITY_STANDARD.md` are the source of truth and override the summary at the end.
+- **In a chat without the repo:** use this skill's own `scripts/` (the same tools):
+  `python3 <this skill>/scripts/prevideo.py ...`. Outputs go to the current folder (or `$YTR_REPO`).
+  Install once: `pip install -r <this skill>/scripts/requirements.txt` (add `--break-system-packages` in a cloud sandbox).
+  If the repo can be attached (GitHub alcharles1980-design/youtube-studio), attach it and work there instead, so the
+  research lands in `content/<slug>/research/`.
 
 ## Step 1. Topic: is it in demand right now?
 1. List 5-12 candidates: the next rows of the launch order in `CONTENT_GUIDE.md` section 6, plus anything in the news
@@ -92,6 +96,12 @@ Fill `research.md` section 5, then copy the key lines into `brief.md`:
 - Log spend (vidIQ credits) in `sessions/costs.csv`; write the retro; add new gotchas to `LEARNINGS.md` here.
 - If the topic is new, add its row to `content/topics/2026-12-12_first-30-topics.csv`.
 
+## Keeping copies in sync
+This folder is also the claude.ai account skill (so other chats and AIs without the repo can use it). `scripts/` here
+is a copy of `pipeline/research/` (prevideo.py, ytr.py, comp.py, requirements.txt). After changing either, copy the
+scripts across, then rebuild the account package with `bash scripts/package_skill.sh yt-video-research`
+(writes `dist/yt-video-research.skill`) and give it to Albert to save in claude.ai.
+
 ## Gotchas
 - Search interest compares only on one anchored scale: keep the anchor name first. A change % on a tiny base is
   noise, so the tool shows "-" below 0.5. (13 Dec 2026: "+225%" for OpenAI on a tiny base was really +18%.)
@@ -99,3 +109,18 @@ Fill `research.md` section 5, then copy the key lines into `brief.md`:
   Rank by the combined score in `winners.csv`, not by outlier alone.
 - A winning formula alone doesn't carry a weak angle (Eraser Economics: Blackstone ELI5 346K, Enron ELI5 594 views).
 - Rival videos are research on what viewers expect. Our facts come from primary sources, never from those videos.
+
+## Channel rules in brief (only when the repo is not available; the repo files win)
+- **Pillars (Albert, 13 Dec 2026):** company stories, founders and investors, money disasters; markets explained and
+  economy news as small extras. Famous names only, 11-17 minutes, faceless, drawn visuals.
+- **Title formulas that win:** "[Name] Explained Like You're 5"; "The ENTIRE History of [X] in [N] Minutes";
+  "How [Person] Lost/Stole $[X] Billion, Explained Like You're 5"; "How [Company] Secretly ...". Famous name in the
+  first three words, a sourced dollar figure, never a rival's exact title, under 60 characters.
+- **Thumbnails:** drawn, never photos of real people. A/B test on early videos: A = layout 6 (lead-in line, key words
+  on a yellow #FFD23F bar, the Analyst on white, Anton capitals); B = a drawn scene with a caricature of the real
+  founder or victim, 2-4 Anton words, a red crash line for disasters, money symbols, the Analyst small in a corner.
+  Words never repeat the title. Colours: press red #C8322A, ink #121212, newsprint #F7F5F0.
+- **Facts:** every number from a primary source and dated; rival videos show what viewers expect, never our sources.
+- **No advice:** explain; never tell anyone to buy, sell or short.
+- **Launch order (13 Dec 2026):** Buffett pilot, NVIDIA, SpaceX IPO, Madoff, BlackRock, Berkshire after Buffett,
+  Lehman, Costco, OpenAI, Enron, then Apple, GameStop, Medallion and the extras.

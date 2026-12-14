@@ -18,7 +18,10 @@ import argparse, csv, datetime as dt, json, os, re, statistics, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+# Where outputs go: $YTR_REPO, else the youtube-studio repo this file sits in (pipeline/research/), else the
+# current folder. Bundled in the account skill (scripts/), so it also works outside the repo.
+_up2 = os.path.abspath(os.path.join(HERE, "..", ".."))
+REPO = os.environ.get("YTR_REPO") or (_up2 if os.path.isdir(os.path.join(_up2, "channel")) else os.getcwd())
 sys.path.insert(0, HERE)
 import ytr  # noqa: E402
 

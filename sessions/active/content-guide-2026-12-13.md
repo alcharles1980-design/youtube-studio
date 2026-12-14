@@ -1,5 +1,5 @@
 Objective: Capital Unwrapped content guide and pre-video research gate
-Current task: done; merged to main
+Current task: done; merged to main (PR #71, dd20656)
 Project: youtube-studio
 Branch: content-guide-2026-12-13
 Started: 2026-12-13
