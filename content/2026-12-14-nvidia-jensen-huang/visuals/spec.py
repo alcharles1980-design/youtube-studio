@@ -70,10 +70,10 @@ SPEC = [
    [{'k': 'kin', 't': 'THE PLACE SUITED THEM'}, {'k': 'src', 't': 'Source: NVIDIA blog, 26 Sep 2023'},
     {'k': 'quote', 'q': '"It had all the coffee you could drink and no one could chase you out"', 's': 'Jensen Huang, NVIDIA blog, 26 Sep 2023', 'frac': 0.4}],
  ]),
- dict(bg='amd_sun_offices_v2', cam=(1.0, 1.12, 0, 0), steps=[                                 # P11
-   [{'k': 'card', 'kick': 'HUANG, AT AMD', 'big': 'MICROPROCESSORS', 'x': 60, 'y': 770}, {'k': 'src', 't': 'Source: NVIDIA IPO prospectus, 22 Jan 1999'},
-    {'k': 'card', 'kick': 'THE OTHER TWO, AT SUN MICROSYSTEMS', 'big': 'GRAPHICS SYSTEMS', 'x': 1000, 'y': 770, 'frac': 0.5}],
-   [{'k': 'kin', 't': 'HUANG, CEO FROM DAY ONE'}],
+ dict(bg='amd_young_huang_v3', cam=(1.0, 1.08, 0, 0), steps=[                                 # P11 (round 3: young Huang drawn from refs/huang_30.jpg at the front of the office, his card beside him)
+   [{'k': 'card', 'kick': 'HUANG, AT AMD', 'big': '<span style="font-size:4vw">MICROPROCESSORS</span>', 'x': 10, 'y': 720}, {'k': 'src', 't': 'Source: NVIDIA IPO prospectus, 22 Jan 1999'},
+    {'k': 'card', 'kick': 'THE OTHER TWO, AT SUN MICROSYSTEMS', 'big': '<span style="font-size:4vw">GRAPHICS SYSTEMS</span>', 'x': 1120, 'y': 100, 'frac': 0.5}],
+   [{'k': 'stamp', 't': 'HUANG, CEO FROM DAY ONE', 'c': 'ink', 'x': 10, 'y': 80, 'r': -2}],
  ]),
  dict(bg='nv1_box_1995_v4', cam=(1.05, 1.2, -0.2, 0.1), steps=[                              # P12
    [{'k': 'card', 'kick': 'THE FIRST CHIP', 'big': 'NV1 · MAY 1995', 'x': 1050, 'y': 640}, {'k': 'src', 't': 'Source: NVIDIA IPO prospectus, 22 Jan 1999'}],
@@ -95,22 +95,22 @@ SPEC = [
  ]),
  dict(bg='taipei_hall', cam=(1.0, 1.12, 0, 0), steps=[                                          # P16
    [{'k': 'kin', 't': 'TAIPEI, 2023'}, {'k': 'src', 't': 'Source: NVIDIA blog, 26 May 2023'},
-    {'k': 'quote', 'q': '"Confronting our mistake and, with humility, asking for help saved NVIDIA"', 's': 'Jensen Huang, National Taiwan University speech, 2023', 'frac': 0.4}],
+    {'k': 'card', 'kick': 'JENSEN HUANG, NATIONAL TAIWAN UNIVERSITY SPEECH, 2023', 'big': '"CONFRONTING OUR MISTAKE AND, WITH HUMILITY, ASKING FOR HELP SAVED NVIDIA"', 'x': 1010, 'y': 520, 'frac': 0.4}],
  ]),
  dict(bg='riva_desk', cam=(1.0, 1.15, 0.1, 0), steps=[                                          # P17
    [{'k': 'kin', 't': 'BACK TO THE STANDARD THAT BEAT IT'}],
    [{'k': 'card', 'kick': 'RIVA 128 · SHIPPING FROM AUGUST 1997', 'big': 'DESIGNED FOR DIRECT3D', 'x': 960, 'y': 470}, {'k': 'src', 't': 'Source: NVIDIA IPO prospectus, 22 Jan 1999'},
     {'k': 'stamp', 't': 'MICROSOFT\'S STANDARD', 'c': 'ink', 'x': 120, 'y': 820, 'r': -3, 'frac': 0.6}],
  ]),
- dict(bg='losses_office_v3', cam=(1.0, 1.1, 0, 0), steps=[                                      # P18
-   [{'k': 'kin', 't': 'LOSSES FROM DAY ONE'}, {'k': 'stamp', 't': 'A LOSS EVERY YEAR SINCE 1993', 'c': 'ink', 'x': 560, 'y': 400, 'r': -3, 'frac': 0.4},
-    {'k': 'stamp', 't': 'LOSSES EVERY YEAR UNTIL LATE 1997', 'c': 'red', 'x': 330, 'y': 820, 'r': -2, 'frac': 0.75}, {'k': 'src', 't': 'Source: NVIDIA IPO prospectus, 22 Jan 1999'}],
+ dict(bg='loss_bars_1993_97', cam=(1.0, 1.06, 0, 0), steps=[                                      # P18 (round 3: the script's red loss bars, 1993 to 1997, one stamp)
+   [{'k': 'kin', 't': 'LOSSES FROM DAY ONE'},
+    {'k': 'stamp', 't': 'LOSSES EVERY YEAR UNTIL LATE 1997', 'c': 'red', 'x': 330, 'y': 900, 'r': -2, 'frac': 0.6}, {'k': 'src', 't': 'Source: NVIDIA IPO prospectus, 22 Jan 1999'}],
  ]),
  dict(bg='two_buyers_dock', cam=(1.0, 1.12, 0.2, 0), steps=[                                      # P19
    [{'k': 'kin', 't': 'TWO BOARD MAKERS'}, {'k': 'bars', 'title': 'SHARE OF NVIDIA\'S 1997 SALES', 'items': [['STB', '63%', 63], ['DIAMOND', '31%', 31], ['THE REST', '6%', 6]], 'frac': 0.4},
     {'k': 'src', 't': 'Source: NVIDIA IPO prospectus, Risk Factors'}],
  ]),
- dict(bg='geforce_1999_v2', cam=(1.0, 1.12, 0.1, 0), steps=[                                      # P20
+ dict(bg='geforce_1999_v3', cam=(1.0, 1.12, 0.1, 0), steps=[                                      # P20
    [{'k': 'card', 'kick': 'FIRST DAY OF TRADING', 'big': 'NVDA · 22 JAN 1999', 'x': 980, 'y': 100}],
    [{'k': 'card', 'kick': 'AUGUST 1999 · NVIDIA\'S OWN WORDS', 'big': '"THE WORLD\'S FIRST GPU"', 'x': 980, 'y': 100}, {'k': 'src', 't': 'Source: NVIDIA 10-K, fiscal 2000'},
     {'k': 'stamp', 't': 'GPU = GRAPHICS PROCESSING UNIT', 'c': 'red', 'x': 130, 'y': 880, 'r': -3, 'frac': 0.6}],
@@ -155,8 +155,8 @@ SPEC = [
  ]),
  dict(bg='taipei_hall', cam=(1.1, 1.0, 0, 0), steps=[                                                    # P28
    [{'k': 'kin', 't': 'THE SAME TAIPEI SPEECH'}, {'k': 'src', 't': 'Source: NVIDIA blog, 26 May 2023'}],
-   [{'k': 'quote', 'q': '"We suffered many years of poor performance."', 's': 'Jensen Huang, National Taiwan University speech, 2023'}],
-   [{'k': 'quote', 'q': '"Our shareholders were skeptical of CUDA and preferred we improve profitability"', 's': 'Jensen Huang, National Taiwan University speech, 2023'}],
+   [{'k': 'card', 'kick': 'JENSEN HUANG, NATIONAL TAIWAN UNIVERSITY SPEECH, 2023', 'big': '"WE SUFFERED MANY YEARS OF POOR PERFORMANCE."', 'x': 1010, 'y': 520}],
+   [{'k': 'card', 'kick': 'JENSEN HUANG, NATIONAL TAIWAN UNIVERSITY SPEECH, 2023', 'big': '"OUR SHAREHOLDERS WERE SKEPTICAL OF CUDA AND PREFERRED WE IMPROVE PROFITABILITY"', 'x': 1010, 'y': 520}],
  ]),
  dict(bg='neural_net_photos_v3', cam=(1.0, 1.15, -0.2, 0), steps=[                                       # P29
    [{'k': 'kin', 't': 'UNIVERSITY OF TORONTO, 2012', 'frac': 0.05}, {'k': 'card', 'kick': 'A NEURAL NETWORK =', 'big': 'A PROGRAM THAT LEARNS FROM EXAMPLES', 'x': 980, 'y': 600, 'frac': 0.5},
@@ -164,10 +164,10 @@ SPEC = [
  ]),
  dict(bg='researchers_2012_v2', cam=(1.0, 1.08, 0, 0), steps=[                                           # P30
    [{'k': 'tag', 'a': 'ALEX', 'v': 'KRIZHEVSKY', 'x': 20, 'y': 800, 'frac': 0.12}, {'k': 'tag', 'a': 'ILYA', 'v': 'SUTSKEVER', 'x': 640, 'y': 820, 'frac': 0.32, 'red': True},
-    {'k': 'tag', 'a': 'GEOFFREY', 'v': 'HINTON', 'x': 1290, 'y': 800, 'frac': 0.52}, {'k': 'kin', 't': 'THEIR NETWORK: ALEXNET', 'frac': 0.8},
+    {'k': 'tag', 'a': 'GEOFFREY', 'v': 'HINTON', 'x': 1290, 'y': 800, 'frac': 0.52}, {'k': 'stamp', 't': 'THEIR NETWORK: ALEXNET', 'c': 'ink', 'x': 640, 'y': 30, 'r': -1, 'frac': 0.8},
     {'k': 'src', 't': 'Sources: NIPS 2012 paper; NVIDIA 10-K, fiscal 2026', 'frac': 0.12}],
  ]),
- dict(bg='network_split_v2', cam=(1.0, 1.15, 0, 0), steps=[                                               # P31
+ dict(bg='graphics_cards_desk_v4', cam=(1.0, 1.12, 0, 0), steps=[                                               # P31
    [{'k': 'card', 'kick': 'TRAINED ON', 'big': '2 NVIDIA GRAPHICS CARDS', 'x': 110, 'y': 130}, {'k': 'src', 't': 'Source: NIPS 2012 paper'},
     {'k': 'stamp', 't': 'TOO BIG FOR ONE CARD: SPLIT ACROSS BOTH', 'c': 'red', 'x': 130, 'y': 850, 'r': -2, 'frac': 0.5}],
  ]),
@@ -195,9 +195,9 @@ SPEC = [
     {'k': 'src', 't': 'Source: NVIDIA 10-K, fiscal 2016; our sum', 'frac': 0.35}],
  ]),
  dict(bg='dgx1_2016_v4', cam=(1.0, 1.04, 0, 0), steps=[                                                   # P37
-   [{'k': 'card', 'kick': '5 APRIL 2016', 'big': 'THE DGX-1', 'x': 940, 'y': 150}, {'k': 'src', 't': 'Source: NVIDIA newsroom, 5 Apr 2016'},
-    {'k': 'card', 'kick': 'ON SALE IN THE US FROM JUNE 2016', 'big': '(FISCAL 2017)', 'x': 940, 'y': 390, 'frac': 0.55}],
-   [{'k': 'stamp', 't': '"THE WORLD\'S FIRST<br>DEEP LEARNING SUPERCOMPUTER"', 'c': 'red', 'x': 960, 'y': 10, 'r': -2}],
+   [{'k': 'card', 'kick': '5 APRIL 2016', 'big': 'THE DGX-1', 'x': 940, 'y': 250}, {'k': 'src', 't': 'Source: NVIDIA newsroom, 5 Apr 2016'},
+    {'k': 'card', 'kick': 'ON SALE IN THE US FROM JUNE 2016', 'big': '(FISCAL 2017)', 'x': 940, 'y': 470, 'frac': 0.55}],
+   [{'k': 'stamp', 't': '"THE WORLD\'S FIRST<br>DEEP LEARNING SUPERCOMPUTER"', 'c': 'red', 'x': 960, 'y': 40, 'r': -2}],
  ]),
  dict(bg='huang_2016_keynote_v2', cam=(1.0, 1.1, -0.3, 0), steps=[                                              # P38
    [{'k': 'name', 'n': 'Jensen Huang', 'r': 'Co-founder and CEO, 2016'}, {'k': 'src', 't': 'Source: NVIDIA newsroom, 5 Apr 2016'},
@@ -211,7 +211,7 @@ SPEC = [
  dict(bg='cash_pile', cam=(1.0, 1.12, -0.2, 0), steps=[                                                    # P40
    [{'k': 'card', 'kick': 'CASH AND SECURITIES, 27 JAN 2019', 'big': '$7.42B', 'x': 110, 'y': 110}, {'k': 'card', 'kick': 'THE PRICE', 'big': 'ABOUT $6.9B', 'x': 110, 'y': 390, 'frac': 0.35},
     {'k': 'stamp', 't': '93% OF IT', 'c': 'red', 'x': 960, 'y': 220, 'r': -4, 'big': True, 'frac': 0.65}, {'k': 'src', 't': 'Sources: NVIDIA 10-K, fiscal 2019; Mellanox release; our sum'}],
-   [{'k': 'card', 'kick': 'THE PRICE WAS ALSO', 'big': '59% OF A YEAR\'S SALES', 'x': 110, 'y': 700}, {'k': 'tag', 'a': 'IN FISCAL 2020, THE YEAR OF THE DEAL', 'v': 'SALES FELL 7%', 'x': 900, 'y': 700, 'red': True, 'frac': 0.3}],
+   [{'k': 'card', 'kick': 'THE PRICE WAS ALSO', 'big': '59% OF FISCAL 2019\'S SALES', 'x': 110, 'y': 700}, {'k': 'tag', 'a': 'IN FISCAL 2020, THE YEAR OF THE DEAL', 'v': 'SALES FELL 7%', 'x': 1080, 'y': 690, 'red': True, 'frac': 0.3}],
  ]),
  dict(bg='racks_empty_v2', cam=(1.0, 1.12, 0, 0), steps=[                                                    # P41
    [{'k': 'kin', 't': 'HUANG\'S REASON'}],
@@ -222,7 +222,7 @@ SPEC = [
    [{'k': 'kin', 't': 'MEETING THAT DEMAND'}, {'k': 'quote', 'q': '"connect vast numbers of fast computing nodes over intelligent networking fabrics"', 's': 'Jensen Huang, NVIDIA release, 11 Mar 2019', 'frac': 0.3}, {'k': 'src', 't': 'Source: NVIDIA release, 11 Mar 2019', 'frac': 0.3}],
    [{'k': 'stamp', 't': 'OUR PLAIN WORDS', 'c': 'ink', 'x': 1250, 'y': 620, 'r': -3, 'frac': 0.15}, {'k': 'card', 'kick': 'NODES =', 'big': 'COMPUTERS', 'x': 110, 'y': 760, 'frac': 0.3}, {'k': 'card', 'kick': 'FABRICS =', 'big': 'NETWORKS', 'x': 900, 'y': 760, 'frac': 0.6}],
  ]),
- dict(bg='network_split_v2', cam=(1.2, 1.0, 0.2, 0), steps=[                                                  # P43
+ dict(bg='graphics_cards_desk_v4', cam=(1.1, 1.0, 0.2, 0), steps=[                                                  # P43
    [{'k': 'tag', 'a': 'BACK IN', 'v': '2012', 'x': 110, 'y': 130}, {'k': 'stamp', 't': 'TOO BIG FOR ONE CARD', 'c': 'red', 'x': 130, 'y': 820, 'r': -3, 'frac': 0.35},
     {'k': 'card', 'kick': 'ITS MAKERS', 'big': 'SPLIT IT ACROSS TWO', 'x': 1000, 'y': 130, 'frac': 0.7}, {'k': 'src', 't': 'Source: NIPS 2012 paper', 'frac': 0.35}],
  ]),
@@ -242,12 +242,12 @@ SPEC = [
    [{'k': 'card', 'kick': 'TOO MUCH STOCK: INVENTORY CHARGES', 'big': '$2.17B', 'x': 40, 'y': 780}],
    [{'k': 'stamp', 't': 'GROSS MARGIN 64.9% TO 56.9%', 'c': 'red', 'x': 960, 'y': 800, 'r': -2}],
  ]),
- dict(bg='profit_halves_v3', cam=(1.0, 1.1, 0, 0), steps=[                                                       # P47
+ dict(bg='profit_halves_v4', cam=(1.0, 1.1, 0, 0), steps=[                                                       # P47
    [{'k': 'card', 'kick': 'FISCAL 2022 TO FISCAL 2023', 'big': '$9.75B TO $4.37B', 'x': 60, 'y': 100}, {'k': 'stamp', 't': 'PROFIT DOWN 55%', 'c': 'red', 'x': 1080, 'y': 870, 'r': -3, 'frac': 0.5},
     {'k': 'src', 't': 'Source: NVIDIA 10-K, fiscal 2023'}],
  ]),
- dict(bg='bars_cross', cam=(1.0, 1.15, 0.2, 0), steps=[                                                          # P48 (chapter 3's last line)
-   [{'k': 'kin', 't': 'FISCAL 2023'}, {'k': 'card', 'kick': 'FOR THE FIRST TIME', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 110, 'y': 400, 'frac': 0.35},
+ dict(bg='bars_cross_v2', cam=(1.0, 1.1, 0, 0), steps=[                                                          # P48 (chapter 3's last line)
+   [{'k': 'kin', 't': 'FISCAL 2023'}, {'k': 'card', 'kick': 'FOR THE FIRST TIME', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1000, 'y': 240, 'frac': 0.35},
     {'k': 'stamp', 't': 'MARKET FIGURES GO BACK TO FISCAL 2014', 'c': 'red', 'x': 330, 'y': 840, 'r': -2, 'frac': 0.7}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check', 'frac': 0.35}],
  ]),
  # ---------------- Chapter 4: The quarter it paid
@@ -255,9 +255,9 @@ SPEC = [
    [{'k': 'paper', 'journal': 'NVIDIA results release · 22 Feb 2023', 'title': '$6.05B,<br>DOWN 21%', 'authors': 'Sales for the last three months of fiscal 2023, against a year earlier', 'frac': 0.15},
     {'k': 'src', 't': 'Source: NVIDIA results release, 22 Feb 2023', 'frac': 0.15}, {'k': 'stamp', 't': 'DOWN ON A YEAR EARLIER', 'c': 'red', 'x': 900, 'y': 780, 'r': -3, 'frac': 0.6}],
  ]),
- dict(bg='earnings_night_v4', cam=(1.0, 1.1, 0.2, 0), steps=[                                                      # P50
-   [{'k': 'name', 'n': 'Jensen Huang', 'r': 'Co-founder and CEO', 'x': 1000}, {'k': 'card', 'kick': 'SAME RELEASE', 'big': '"AI IS AT AN<br>INFLECTION POINT"', 'x': 110, 'y': 330},
-    {'k': 'src', 't': 'Source: NVIDIA results release, 22 Feb 2023'}, {'k': 'card', 'kick': 'OUR PLAIN WORDS', 'big': 'INFLECTION POINT =<br>A TURNING POINT', 'x': 110, 'y': 650, 'frac': 0.55}],
+ dict(bg='earnings_night_v5', cam=(1.0, 1.1, 0, 0), steps=[                                                      # P50
+   [{'k': 'name', 'n': 'Jensen Huang', 'r': 'Co-founder and CEO', 'x': 1000}, {'k': 'card', 'kick': 'SAME RELEASE', 'big': '"AI IS AT AN<br>INFLECTION POINT"', 'x': 1000, 'y': 60},
+    {'k': 'src', 't': 'Source: NVIDIA results release, 22 Feb 2023'}, {'k': 'card', 'kick': 'OUR PLAIN WORDS', 'big': 'INFLECTION POINT =<br>A TURNING POINT', 'x': 1000, 'y': 340, 'frac': 0.55}],
  ]),
  dict(bg='h100_chip_v2', cam=(1.0, 1.12, -0.2, 0), steps=[                                                         # P51
    [{'k': 'card', 'kick': 'HE POINTED TO', 'big': 'GENERATIVE AI', 'x': 1000, 'y': 330}, {'k': 'card', 'kick': 'AND', 'big': 'LARGE LANGUAGE MODELS', 'x': 1000, 'y': 570, 'frac': 0.35},
@@ -326,9 +326,10 @@ SPEC = [
     {'k': 'card', 'kick': 'RESEARCH, SAME YEARS', 'big': '$65.1B', 'x': 700, 'y': 400, 'frac': 0.6}],
  ]),
  dict(bg='coin_stacks_v5', cam=(1.1, 1.0, -0.2, 0), steps=[                                                                             # P66 (chapter 5's last line)
-   [{'k': 'card', 'kick': 'FY2007-12 · THE CUDA YEARS', 'big': 'RESEARCH $4.86B = 2.45x PROFIT $1.98B', 'x': 640, 'y': 110}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks; our sums'}],
+   [{'k': 'card', 'kick': 'FY2007-12 · THE CUDA YEARS', 'big': 'RESEARCH $4.86B = 2.45x PROFIT $1.98B', 'x': 940, 'y': 110}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks; our sums'}],
    [{'k': 'stamp', 't': 'SHAREHOLDERS WERE SKEPTICAL', 'c': 'ink', 'x': 110, 'y': 900, 'r': -3}],
-   [{'k': 'card', 'kick': 'FY2017-26 · BUYBACKS AGAINST RESEARCH', 'big': 'BUYBACKS $96.6B = 1.48x RESEARCH $65.1B', 'x': 640, 'y': 400}, {'k': 'stamp', 't': 'MORE THAN IT SPENT ON RESEARCH', 'c': 'red', 'x': 760, 'y': 710, 'r': -3, 'frac': 0.6}],
+   [{'k': 'card', 'kick': 'FY2017-26 · BUYBACKS AGAINST RESEARCH', 'big': 'BUYBACKS $96.6B = 1.48x RESEARCH $65.1B', 'x': 940, 'y': 400},
+    {'k': 'tag', 'a': 'THE TALL STACK', 'v': '<span style="font-size:4vw">BUYBACKS</span>', 'x': 60, 'y': 70, 'frac': 0.15}, {'k': 'tag', 'a': 'THE SHORT STACK', 'v': '<span style="font-size:4vw">RESEARCH</span>', 'x': 400, 'y': 260, 'red': True, 'frac': 0.4}, {'k': 'stamp', 't': 'MORE THAN IT SPENT ON RESEARCH', 'c': 'red', 'x': 760, 'y': 710, 'r': -3, 'frac': 0.78}],
  ]),
  # ---------------- Chapter 6: Who the money comes from
  dict(bg='two_trucks_small_crowd', cam=(1.0, 1.12, 0, 0), chapter=(6, 'WHO THE MONEY COMES FROM'), steps=[                              # P67
@@ -394,13 +395,13 @@ SPEC = [
  dict(bg='nine_months_v5', cam=(1.0, 1.1, 0, 0), steps=[                                                                                                                      # P79 (round 2: the stacks are drawn to scale, 98 and 72 coins = 0.735, labelled)
    [{'k': 'card', 'kick': 'NINE MONTHS TO 25 OCT 2026', 'big': '$293.7B', 'x': 380, 'y': 50}, {'k': 'tag', 'a': 'ALL OF FISCAL 2026', 'v': '$215.9B', 'x': 370, 'y': 270, 'frac': 0.5},
     {'k': 'src', 't': 'Sources: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026; stacks drawn to scale'}],
-   [{'k': 'stamp', 't': 'MORE THAN ALL OF FISCAL 2026', 'c': 'red', 'x': 1040, 'y': 20, 'r': -2}, {'k': 'tag', 'a': 'FISCAL 2027 ENDS', 'v': '31 JAN 2027', 'x': 1490, 'y': 140, 'frac': 0.55}],
-   [{'k': 'card', 'kick': 'THE FIRST THING TO WATCH', 'big': 'THE ANNUAL REPORT', 'x': 1000, 'y': 400, 'frac': 0.3}, {'k': 'tag', 'a': 'FISCAL 2027 ENDS', 'v': '31 JAN 2027', 'x': 1490, 'y': 140, 'red': True}],
-   [{'k': 'card', 'kick': 'THE SECOND THING TO WATCH', 'big': 'THE BOARD\'S INVESTIGATION', 'x': 940, 'y': 815}, {'k': 'tag', 'a': 'STATUS', 'v': 'NO END DATE', 'x': 1240, 'y': 585, 'red': True, 'frac': 0.4}],
+   [{'k': 'stamp', 't': 'MORE THAN ALL OF FISCAL 2026', 'c': 'red', 'x': 1040, 'y': 20, 'r': -2}, {'k': 'tag', 'a': 'FISCAL 2027 ENDS', 'v': '31 JAN 2027', 'x': 1380, 'y': 165, 'frac': 0.55}],
+   [{'k': 'card', 'kick': 'THE FIRST THING TO WATCH', 'big': 'THE ANNUAL REPORT', 'x': 1000, 'y': 490, 'frac': 0.3}],
+   [{'k': 'card', 'kick': 'THE SECOND THING TO WATCH', 'big': 'THE BOARD\'S INVESTIGATION', 'x': 940, 'y': 815}],
  ]),
  dict(bg='diner_1993_v5', cam=(1.0, 1.12, 0, 0), steps=[                                                                                                                        # P80
    [{'k': 'kin', 't': 'A DENNY\'S BOOTH, 1993'}, {'k': 'stamp', 't': 'THE PLAN: A GRAPHICS CHIP FOR PCS', 'c': 'ink', 'x': 100, 'y': 815, 'r': -2, 'frac': 0.45}, {'k': 'src', 't': 'Source: NVIDIA blog, 26 Sep 2023'}],
-   [{'k': 'card', 'kick': 'FISCAL 2026', 'big': '90% OF SALES<br>FROM DATA CENTRES', 'x': 1140, 'y': 50}, {'k': 'src', 't': 'Source: NVIDIA 10-K, fiscal 2026; our sum'},
+   [{'k': 'card', 'kick': 'FISCAL 2026 · FROM DATA CENTRES', 'big': '90% OF SALES', 'x': 1080, 'y': 30}, {'k': 'src', 't': 'Source: NVIDIA 10-K, fiscal 2026; our sum'},
     {'k': 'stamp', 't': 'FROM A GAMES CHIP TO DATA CENTRES', 'c': 'red', 'x': 100, 'y': 925, 'r': -2, 'frac': 0.6}],
  ]),
  # ---------------- Close: the end card (three sentences, held 15-20 s)
