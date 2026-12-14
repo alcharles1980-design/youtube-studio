@@ -10,6 +10,7 @@
 | Famous investor | The paradox or the big bet | "He lost money for years, then beat almost everyone for decades." |
 | Markets explained | The myth vs fact, or the two-person math | "Renting isn't throwing money away. Here's the math." |
 | Economy news | The number and the past-vs-now chart | "[Rate] just hit [level]. The last time was [year]." |
+| Money disaster (added 14 Dec 2026) | The trick in one picture, or the moment it fell apart | "Every month the statements showed a profit. None of it existed." |
 
 ## Beat sheet (45 s)
 | Time | Beat |

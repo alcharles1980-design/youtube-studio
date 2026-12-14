@@ -20,6 +20,7 @@ sentences told as a story, ideas linked (rule R10: no bullet-point narration). P
 ## Words I do use
 
 "Here's the catch." "Here's what that means for you." "Same money, different result."
+(14 Dec 2026: "what that means for you" explains a consequence; it never tells the viewer what to do. Lessons are said as what the story shows: `channel/POLICY.md`.)
 
 ## What I will not claim
 

@@ -1,7 +1,7 @@
 ---
 name: yt-video-research
 description: The research gate before any new Capital Unwrapped YouTube video: pick the topic from YouTube search activity and proven demand, study the titles, thumbnails and structure of the highest-viewed videos on it, then write our own version with our angle. Use for "research the next video", "is this a good topic", "what should we make next", or "best title or thumbnail for X".
-version: 1.1
+version: 1.2
 last_verified: 2026-12-13
 ---
 
@@ -54,7 +54,7 @@ In `research.md` section 2, write:
 - The 3 title patterns that win for this topic (the formula tags and the top-20 counts help; Bloomberg/CNBC-style
   media titles win on brand, so weigh faceless explainer channels more).
 - 3-5 of our own title options using `CONTENT_GUIDE.md` section 3 (famous name first, a sourced dollar figure,
-  never a rival's exact wording). Lint each:
+  never a rival's exact wording; 94+ is the target when choosing, 85 is the gate's minimum in QUALITY_STANDARD). Lint each:
   `python3 .claude/skills/yt-package/title.py --title "..." --thumb "..."`. Keep 94+.
 
 ## Step 3. Thumbnails: what do the winners look like?
@@ -76,12 +76,15 @@ Ask each video the same questions, and keep the answers as notes in `content/<sl
 > each, and where the twist lands; 3) how it ends (payoff, call to action); 4) the visuals (style, charts, drawn
 > people, on-screen text) and how often the picture changes; 5) figures stated, with any that look wrong or undated;
 > 6) what is weak, unclear or missing.
+**Code each studied video (14 Dec 2026):** fill the fields of `research/structure/codebook.yaml` for it (closed lists; null where you cannot tell) and add the rows to `research/structure/videos.csv` with `python3 pipeline/research/structure_study.py add <file.json>`. Mark each `breakout` or `ordinary` by its multiple of the channel's usual views, and study at least one ordinary video beside the hits. The method, and why two coders: `research/structure/README.md`. Transcripts are read, never saved.
 Then fill the beat table in `research.md` section 4: time, beat, what's on screen, for each video, and the pattern
 they share (hook type, length, where the twist sits, pace).
 
 ## Step 5. Our version (adapt, don't copy)
 Fill `research.md` section 5, then copy the key lines into `brief.md`:
-- **Blueprint:** which file in `channel/blueprints/` (6 for money disasters).
+- **Type and blueprint:** which file in `channel/blueprints/` (6 for money disasters) and its version; read its Evidence block and the type's rows in `channel/EVIDENCE.md` first (most beats are grade D: a reasoned change is allowed, one per video).
+- **After watching, the viewer can explain:** three questions a viewer would really ask (`channel/VALUE.md`).
+- **Our own data and our own analysis:** what we pull ourselves (`python3 pipeline/facts/facts.py ...`; what may be shown: `data/SOURCES.md`) and the sum nobody handed us.
 - **The one question** the video answers, and **our angle**: what the winners missed, got wrong, left undated or
   only sketched (the mechanism, the numbers, the other side). Our edge is correct, dated, sourced numbers and the
   mechanism explained properly (`research/video-notes/README.md`).

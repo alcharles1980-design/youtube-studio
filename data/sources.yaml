@@ -1,0 +1,21 @@
+# Where the facts in our videos come from (machine-readable; the page for people is data/SOURCES.md).
+# Read by pipeline/facts/facts.py (the SEC contact line) and tests/check_repo.py. Checked 14 Dec 2026.
+# SEC asks every automated tool to name itself with a contact address. This is not a secret. Albert: put a real address here.
+sec_user_agent: "Capital Unwrapped research contact@example.com"
+# status: built (a tested command) | manual (read by hand, quote and link in the ledger) | needs_key | open (a decision for Albert)
+# show:   yes | credit (yes, with the credit given) | each (check each item) | never (for our own checking only)
+sources:
+  - {id: sec_edgar_facts, kind: "company yearly figures (US-listed)", status: built, show: credit, command: "python3 pipeline/facts/facts.py company TICKER --out content/<folder>"}
+  - {id: sec_edgar_filings, kind: "annual reports, shareholder letters, 8-K, proxy (pay), 13F holdings, Form 4, S-1", status: manual, show: credit}
+  - {id: sec_enforcement, kind: "SEC complaints, litigation releases, orders", status: manual, show: credit}
+  - {id: treasury_fiscal, kind: "US federal debt, interest, auctions", status: built, show: credit, command: "python3 pipeline/facts/facts.py series treasury:debt --out content/<folder>"}
+  - {id: bls, kind: "US inflation (CPI), jobs, wages", status: needs_key, show: credit, command: "python3 pipeline/facts/facts.py series bls:<series id> --out content/<folder>"}
+  - {id: fred, kind: "economic series, for finding and checking", status: built, show: each, command: "python3 pipeline/facts/facts.py series fred:<series id> --out content/<folder>"}
+  - {id: fed_bea_census, kind: "Federal Reserve releases, GDP (BEA), Census", status: manual, show: credit}
+  - {id: world_data, kind: "World Bank, IMF, OECD", status: manual, show: each}
+  - {id: courts, kind: "judgments, indictments, bankruptcy examiner reports, DOJ releases", status: manual, show: credit}
+  - {id: company_statements, kind: "company press releases, investor pages, earnings dates", status: manual, show: credit}
+  - {id: books_press, kind: "named books and news reports (secondary)", status: manual, show: credit}
+  - {id: prices, kind: "share prices and index levels on screen", status: open, show: never}
+  - {id: research_lab, kind: "our own tests from Albert's quant research lab", status: open, show: never}
+  - {id: youtube_research, kind: "rival videos, search demand (research only, never a fact in a video)", status: built, show: never}

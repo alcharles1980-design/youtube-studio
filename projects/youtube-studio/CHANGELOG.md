@@ -3,6 +3,15 @@
 ## 2026-12-11
 - Repo set up from agent-team-template v5.2: project charter, channel bible (draft), pipeline doc and pilot code, 11 yt-* skills, video template, production playbook, integration cards, research notes, business tracker.
 
+## 2026-12-14 (gap audit: the skeleton, what is ours, the evidence)
+- Value: `channel/VALUE.md`, `pipeline/qa/value_review_prompt.md`; `contract_check.py` gains VALUE, SOURCES and FRESH (`--stage upload`); template brief, outline, metadata, status and claims gain their fields.
+- Facts: `data/SOURCES.md`, `data/sources.yaml`, `pipeline/facts/facts.py` (EDGAR company figures, Treasury debt, BLS, FRED; manifests; selftest), `integrations/public-data.md`, two feeds, `scripts/check_feeds.py` date fix; the pilot's `research/data/` example pull.
+- Evidence: `channel/EVIDENCE.md` (24 rules graded); every blueprint has a version and an Evidence block.
+- Structure: `research/structure/` (method, codebook, `videos.csv` with ten videos coded twice, `agreement.md`, `sample_A.csv`), `pipeline/research/structure_study.py`; `scoreboard.py report` by structure choice.
+- Policy: `channel/POLICY.md` third read (corrections, upload-day check, complaints, living people, logos, data); `business/corrections.csv`.
+- Fixes from the audit: four stale API-upload lines, type alignment across STRUCTURE and blueprints, length range, audience definition, economy news blocked, registry entries for the picture maker, vidIQ and the voice engine.
+- Agents: each specialist file gains its 14 Dec duties; process steps 2c, 4b, 7b, 18e, 22c; quality gate 1a.
+
 ## 2026-12-13 (agents-and-tools research: the team, the ledger, training; all on trial)
 - Team: 15 specialist agent files in `.claude/agents/`, `channel/TEAM.md`; `scripts/engine.py` prints `agent:` in `next` and shows it on the board.
 - Ledger and contracts: `content/_template/claims.yaml`, `pipeline/qa/contract_check.py` (CLAIMS, QUOTES, NAMES, LINES, PICTURES, NUMBERS, TIMINGS), `pipeline/voice/known_names.txt`, the pilot's `claims.yaml` (hook, worked example); handoff note template.

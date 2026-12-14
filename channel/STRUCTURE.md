@@ -39,6 +39,16 @@ Full blueprints per category (titles, thumbnail, hooks, timed beats, sources, pi
 5. History parallel: who did this before and how it ended (Cisco 2000 next to Nvidia now).
 6. What to watch next: the numbers and dates that settle it.
 
+**Founders and investors (pillar B)** use the six beats above with the person in place of the company: `channel/blueprints/2-famous-investors.md`.
+
+**Money disasters (pillar C; added here 14 Dec 2026, the blueprint is `channel/blueprints/6-money-disasters.md`)**
+1. Open on the wreck or the contradiction: what was lost, or what could not have been true.
+2. The world before: who they were and why people trusted them.
+3. How the trick or the mistake worked, step by step.
+4. The warning signs, and who saw them.
+5. The fall: dates, sums, who lost what (the court or regulator record).
+6. Why nobody stopped it, said fairly; what changed afterwards; what to watch next.
+
 **Markets and investing explained**
 1. The question everyone half-knows ("What actually is a bond?").
 2. An everyday analogy, then the three or four terms on screen.
@@ -72,6 +82,21 @@ Full blueprints per category (titles, thumbnail, hooks, timed beats, sources, pi
 - [ ] The strongest objection answered
 - [ ] The opening question answered out loud
 - [ ] Ends with what to watch next, one comment question, the disclaimer and an end screen
-- [ ] Follows the beat list for its type (company story, explainer, or news)
+- [ ] Follows the beat list for its type (company story, explainer, or news; since 14 Dec 2026 also founder or investor, and money disaster), and records its structure choices (`outline.md`, `metadata.json`)
 - [ ] Every number dated and sourced; every chart checked against its label
 - [ ] No advice: explain what happened and why, never what to buy or sell
+
+## How the skeleton is found, recorded and tested (14 Dec 2026)
+The beats above are where we start, not proven formulas. `channel/EVIDENCE.md` grades each one (most are D: a few hit
+videos, no comparison). Three things now run alongside them, every time:
+1. **Found:** a structure study per type compares breakout videos with ordinary ones from the same channels, coded
+   twice with one codebook (`research/structure/README.md`; tool `pipeline/research/structure_study.py`).
+2. **Recorded:** every video writes its type, blueprint version, hook type, order, ending, title formula and its
+   one planned change into `outline.md` and `metadata.json`.
+3. **Tested:** after publishing, our own results are read against those choices (`structure_study.py ours`,
+   `scripts/scoreboard.py report`), about five videos of a type before a beat's grade moves.
+The other half of every video, what we add that is ours, is `channel/VALUE.md`.
+First coding (ten hits, 14 Dec): a number is spoken within seconds in most, but only half open on a big number; 8 of
+10 do not read out a roadmap; where the turn lands could not be coded reliably. Details: `research/structure/agreement.md`.
+Length: 11-17 minutes is the channel's range (Albert, 13 Dec 2026, `channel/CONTENT_GUIDE.md` section 1); the "12-16"
+in this page's headings is the earlier wording. A blueprint may give its own range.

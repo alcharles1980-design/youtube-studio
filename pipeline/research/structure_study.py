@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""The structure study (14 Dec 2026; research/structure/README.md, channel/STRUCTURE.md): find what the videos that
+break out do differently from ordinary ones, per video type, and test it on our own results.
+
+usage:
+  python3 pipeline/research/structure_study.py validate [FILE.json|FILE.csv]   rows against the codebook
+  python3 pipeline/research/structure_study.py agree A.json B.json             two coders, the same videos: which fields can be trusted
+  python3 pipeline/research/structure_study.py merge A.json B.json             write the agreed rows into research/structure/videos.csv
+                                                 (a field the coders disagree on is left blank and named in "disputed")
+  python3 pipeline/research/structure_study.py add A.json                      add one coder's rows (fields no second coder has checked)
+  python3 pipeline/research/structure_study.py compare TYPE [--write]          breakout against ordinary videos of one type (A B C M E)
+  python3 pipeline/research/structure_study.py ours                            our own videos: the structure each chose, beside its results
+  python3 pipeline/research/structure_study.py selftest
+
+A coder's file is a JSON list of rows: the given fields (id, title, channel, type, group, views, multiple, minutes, basis,
+coder) and the codebook's fields. Blank or null = could not tell. Nothing here is proof: it is a count of what a small
+set of videos do. A difference between groups means "worth testing on our own videos", never "this causes views"."""
+import csv, datetime, json, pathlib, statistics, sys
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+BOOK, TABLE = REPO / 'research/structure/codebook.yaml', REPO / 'research/structure/videos.csv'
+GIVEN = ['id', 'title', 'channel', 'type', 'group', 'views', 'multiple', 'minutes', 'published', 'basis', 'coder', 'coded_on']
+TRUST = 0.8          # a field two coders agree on in fewer than 80% of videos is not used in a comparison
+
+
+def book():
+    import yaml
+    return yaml.safe_load(BOOK.read_text())
+
+
+def fields(): return list(book()['fields'])
+
+
+def blank(v): return v is None or str(v).strip() in ('', 'null', 'None', '?')
+
+
+def problems(row, b=None):
+    b = b or book(); out = []
+    if blank(row.get('id')): out.append('no id')
+    if row.get('type') not in b['types']: out.append(f"type {row.get('type')!r} is not one of {'/'.join(b['types'])}")
+    if row.get('group') not in ('breakout', 'ordinary', 'ours'): out.append(f"group {row.get('group')!r} is not breakout, ordinary or ours")
+    for name, f in b['fields'].items():
+        v = row.get(name)
+        if blank(v): continue
+        if f['kind'] == 'choice' and str(v) not in f['values']: out.append(f"{name}: {v!r} is not one of {', '.join(f['values'])}")
+        elif f['kind'] == 'yesno' and str(v).lower() not in ('yes', 'no'): out.append(f'{name}: {v!r} is not yes or no')
+        elif f['kind'] in ('seconds', 'count', 'percent'):
+            try: x = float(v)
+            except (TypeError, ValueError): out.append(f'{name}: {v!r} is not a number'); continue
+            if x < 0 or (f['kind'] == 'percent' and x > 100) or (f['kind'] == 'count' and x > 40) or (f['kind'] == 'seconds' and x > 3600): out.append(f'{name}: {v!r} is out of range')
+    unknown = [k for k in row if k not in GIVEN and k not in b['fields'] and k not in ('weak_spots', 'disputed', 'url')]
+    if unknown: out.append(f"fields not in the codebook: {', '.join(unknown)}")
+    return out
+
+
+def load(path):
+    p = pathlib.Path(path)
+    if p.suffix == '.csv': return list(csv.DictReader(open(p)))
+    rows = json.loads(p.read_text())
+    if not isinstance(rows, list): sys.exit(f'{p}: expected a list of rows')
+    return rows
+
+
+def same(f, a, b):
+    if blank(a) and blank(b): return True
+    if blank(a) or blank(b): return False
+    if f['kind'] in ('choice', 'yesno'): return str(a).lower() == str(b).lower()
+    return abs(float(a) - float(b)) <= f.get('tolerance', 0)
+
+
+def agreement(A, B):
+    b = book(); ia, ib = {str(r['id']): r for r in A}, {str(r['id']): r for r in B}
+    both = [k for k in ia if k in ib]
+    out = {}
+    for name, f in b['fields'].items():
+        hits = sum(same(f, ia[k].get(name), ib[k].get(name)) for k in both)
+        out[name] = (hits, len(both))
+    return out, both
+
+
+def cmd_validate(path=None):
+    rows = load(path or TABLE); bad = 0; b = book()
+    for r in rows:
+        for p in problems(r, b): bad += 1; print(f"FAIL  {r.get('id')}: {p}")
+    print(f'{len(rows)} rows, {bad} problem(s)'); return 1 if bad else 0
+
+
+def cmd_agree(pa, pb, quiet=False):
+    A, B = load(pa), load(pb); agr, both = agreement(A, B)
+    if not both: sys.exit('the two files share no video ids')
+    if not quiet:
+        print(f'{len(both)} videos coded by both. Agreement by field (a field under {TRUST:.0%} is not used in comparisons):\n')
+        for name, (h, n) in sorted(agr.items(), key=lambda x: -x[1][0] / max(1, x[1][1])):
+            print(f"  {name:22} {h:2} of {n}  {h / n:5.0%}  {'ok' if h / n >= TRUST else 'NOT RELIABLE: tighten its question in the codebook, or drop it'}")
+        ok = [n for n, (h, t) in agr.items() if h / t >= TRUST]
+        print(f'\n{len(ok)} of {len(agr)} fields reliable: {", ".join(ok)}')
+    return agr, both
+
+
+def write_table(rows):
+    cols = GIVEN + fields() + ['weak_spots', 'disputed']
+    with open(TABLE, 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator='\n', extrasaction='ignore'); w.writeheader()
+        for r in sorted(rows, key=lambda r: (r.get('type', ''), r.get('group', ''), str(r.get('id')))): w.writerow({k: ('' if blank(r.get(k)) else r.get(k)) for k in cols})
+
+
+def cmd_merge(pa, pb):
+    A, B = load(pa), load(pb); b = book(); ib = {str(r['id']): r for r in B}
+    old = {r['id']: r for r in (load(TABLE) if TABLE.exists() else [])}; n = 0
+    for r in A:
+        k = str(r['id'])
+        if problems(r, b): print(f"skipped {k}: {'; '.join(problems(r, b))}"); continue
+        row = {g: r.get(g) for g in GIVEN}; row['id'] = k; row['coded_on'] = row.get('coded_on') or datetime.date.today().isoformat(); disputed = []
+        other = ib.get(k)
+        for name, f in b['fields'].items():
+            if other is None: row[name] = r.get(name); continue
+            if same(f, r.get(name), other.get(name)): row[name] = r.get(name) if f['kind'] in ('choice', 'yesno') or blank(r.get(name)) else round((float(r[name]) + float(other[name])) / 2)
+            else: row[name] = ''; disputed.append(name)
+        row['coder'] = f"{r.get('coder', 'A')}+{other.get('coder', 'B')}" if other else f"{r.get('coder', 'A')} (single coder)"
+        row['weak_spots'] = r.get('weak_spots', ''); row['disputed'] = ' '.join(disputed); old[k] = row; n += 1
+    write_table(old.values()); print(f'{n} rows written to {TABLE.relative_to(REPO)} ({len(old)} in all)'); return 0
+
+
+def cmd_compare(t, write=False):
+    b = book(); rows = [r for r in load(TABLE) if r.get('type') == t] if TABLE.exists() else []
+    g = {k: [r for r in rows if r.get('group') == k] for k in ('breakout', 'ordinary')}
+    L = [f"# Structure of type {t} ({b['types'].get(t, '?')}): breakout against ordinary videos", '',
+         f"Generated by `python3 pipeline/research/structure_study.py compare {t} --write` from `research/structure/videos.csv` on {datetime.date.today().isoformat()}.",
+         f"**{len(g['breakout'])} breakout and {len(g['ordinary'])} ordinary videos.** A difference here is a lead to test on our own videos, not a cause.", '']
+    small = min(len(g['breakout']), len(g['ordinary'])) < 5
+    if small: L += ['**Too few videos to compare (fewer than 5 in a group): the table below describes, it does not conclude.**', '']
+    L += ['| Field | Breakout | Ordinary | Reading |', '|---|---|---|---|']
+    for name, f in b['fields'].items():
+        cell, vals = {}, {}
+        for k in g:
+            v = [r[name] for r in g[k] if not blank(r.get(name))]; vals[k] = v
+            if not v: cell[k] = '-'
+            elif f['kind'] in ('choice', 'yesno'):
+                c = {}
+                for x in v: c[x] = c.get(x, 0) + 1
+                cell[k] = ', '.join(f'{x} {n}/{len(v)}' for x, n in sorted(c.items(), key=lambda y: -y[1]))
+            else: cell[k] = f'median {statistics.median(map(float, v)):.0f} (n {len(v)})'
+        read = ''
+        if not small and vals['breakout'] and vals['ordinary']:
+            if f['kind'] in ('choice', 'yesno'):
+                top = lambda v: max(set(v), key=v.count)
+                share = lambda v, x: v.count(x) / len(v)
+                x = top(vals['breakout']); d = share(vals['breakout'], x) - share(vals['ordinary'], x)
+                if abs(d) >= 0.3: read = f'"{x}" is {abs(d):.0%} {"more" if d > 0 else "less"} common in breakouts: a lead'
+            else:
+                a, c = statistics.median(map(float, vals['breakout'])), statistics.median(map(float, vals['ordinary']))
+                if abs(a - c) > 2 * f.get('tolerance', 1): read = f'breakouts {"earlier or lower" if a < c else "later or higher"} by {abs(a - c):.0f}: a lead'
+        L.append(f"| {name} | {cell['breakout']} | {cell['ordinary']} | {read} |")
+    L += ['', 'Limits: views depend on the topic, the title and the thumbnail before they depend on structure; a channel\'s breakout and ordinary videos differ in topic too; '
+              'fields were coded by agents from transcripts or notes (fields two coders disagreed on are blank).', '']
+    text = '\n'.join(L)
+    if write: (REPO / f'research/structure/findings_{t}.md').write_text(text); print(f'wrote research/structure/findings_{t}.md')
+    else: print(text)
+    return 0
+
+
+def cmd_ours():
+    rows = []
+    for m in sorted((REPO / 'content').glob('2*/metadata.json')):
+        try: meta = json.loads(m.read_text())
+        except ValueError: continue
+        s = meta.get('structure') or {}
+        rows.append((m.parent.name, s))
+    score = {}
+    sb = REPO / 'business/scoreboard.csv'
+    if sb.exists():
+        for r in csv.DictReader(open(sb)): score[r['folder']] = r        # the last checkpoint logged for each video
+    keys = ['type', 'blueprint', 'hook_type', 'order', 'chapters', 'twist_pct', 'ending_type', 'title_formula', 'planned_change']
+    print('Our videos: the structure each chose, and its results (business/scoreboard.csv; blank until published)\n')
+    for folder, s in rows:
+        r = score.get(folder, {})
+        print(f'{folder}')
+        print('   ' + ('; '.join(f'{k}: {s[k]}' for k in keys if not blank(s.get(k))) or 'no structure block in metadata.json (videos made before 14 Dec 2026 have none unless filled in afterwards)'))
+        if r: print(f"   {r.get('checkpoint')}: {r.get('views')} views, {r.get('avg_pct_viewed')}% viewed, click rate {r.get('ctr_pct')}%")
+    if len([1 for _, s in rows if s]) < 5: print('\nFewer than 5 of our videos carry a structure block: too few to compare. Judge a type after about five videos of it (channel/STRUCTURE.md).')
+    return 0
+
+
+def cmd_selftest():
+    b = book(); bad = []
+    good = dict(id='x1', type='A', group='breakout', hook_type='big_number', hook_first_number_s=4, question_stated_s=25, roadmap='no', chapters=5, order='now_then_back', twist_pct=55, ending_type='answer_callback')
+    if problems(good, b): bad.append(f'a good row was refused: {problems(good, b)}')
+    for k, v, why in [('hook_type', 'shock', 'an unknown choice'), ('twist_pct', 140, 'a percent over 100'), ('roadmap', 'maybe', 'not yes or no'), ('type', 'Z', 'an unknown type'), ('group', 'winner', 'an unknown group'), ('colour', 'red', 'a field not in the codebook')]:
+        if not problems(dict(good, **{k: v}), b): bad.append(f'{why} was accepted')
+    f = b['fields']
+    for name, a, c, want in [('hook_first_number_s', 4, 12, True), ('hook_first_number_s', 4, 30, False), ('hook_type', 'question', 'question', True), ('hook_type', 'question', 'big_number', False), ('twist_pct', None, '', True), ('twist_pct', 50, None, False)]:
+        if same(f[name], a, c) != want: bad.append(f'same({name}, {a!r}, {c!r}) should be {want}')
+    A = [dict(good, coder='a'), dict(good, id='x2', hook_type='question')]; B = [dict(good, coder='b', hook_first_number_s=9), dict(good, id='x2', hook_type='story_scene')]
+    agr, both = agreement(A, B)
+    if agr['hook_type'] != (1, 2) or agr['hook_first_number_s'] != (2, 2) or len(both) != 2: bad.append(f'agreement counts are wrong: {agr["hook_type"]}, {agr["hook_first_number_s"]}')
+    print('\n'.join(bad) if bad else 'structure study selftest: 13 checks pass'); return 1 if bad else 0
+
+
+def main(a):
+    if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
+    if a[0] == 'validate': return cmd_validate(a[1] if len(a) > 1 else None)
+    if a[0] == 'agree' and len(a) == 3: cmd_agree(a[1], a[2]); return 0
+    if a[0] == 'merge' and len(a) == 3: return cmd_merge(a[1], a[2])
+    if a[0] == 'add' and len(a) == 2: return cmd_merge(a[1], '/dev/null') if False else _add(a[1])
+    if a[0] == 'compare' and len(a) >= 2: return cmd_compare(a[1], '--write' in a)
+    if a[0] == 'ours': return cmd_ours()
+    if a[0] == 'selftest': return cmd_selftest()
+    print(__doc__); return 1
+
+
+def _add(pa):
+    tmp = pathlib.Path('/tmp/_structure_empty.json'); tmp.write_text('[]'); return cmd_merge(pa, tmp)
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

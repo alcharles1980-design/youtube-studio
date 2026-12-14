@@ -24,6 +24,11 @@ any script), `pipeline/qa/contract_check.py --stage script | voice | render` bef
 render ($0, seconds), a handoff note per stage, and after a render the review pack `pipeline/qa/review_pack.py` (the
 riskiest moments in about three minutes; about 30 s to make). Who is first to handle each stage: `channel/TEAM.md`.
 
+**What is ours, and where facts come from (Albert, 14 Dec 2026):** stage 2 also pulls our own data
+(`python3 pipeline/facts/facts.py company <TICKER> --out content/<folder>`: free, seconds; `data/SOURCES.md` says what
+may be shown) and codes the rivals studied (`pipeline/research/structure_study.py`); stage 3 ends with the viewer test
+(`pipeline/qa/value_review_prompt.md`); upload day runs `contract_check.py --stage upload`. The standard: `channel/VALUE.md`.
+
 ## Render rules (from the pilots)
 - One encoded file per scene (libx264, crf 18, `-preset veryfast`, yuv420p, 30 fps), written to a temp name and renamed on success.
 - Join with the concat demuxer and `-c copy`; add sound with `-map 0:v -map 1:a -c:v copy -c:a aac -af apad -shortest`.

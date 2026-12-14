@@ -5,6 +5,10 @@ The machine-readable list is in `feeds.yaml`. Check freshness with `python scrip
 | Feed id | Source | What | Freshness | Contract | Consumers |
 |---|---|---|---|---|---|
 | (none yet) | YouTube Analytics API | views, retention, revenue per video | daily | — | /yt-retention, business/TRACKER.md |
+| sec_edgar | SEC EDGAR company facts | a company's yearly figures from its filings | on demand, per video | `pipeline/facts/facts.py selftest` | claims.yaml of each video |
+| treasury_debt | US Treasury Fiscal Data | federal debt, daily | daily | manifest per pull | claims.yaml |
+
+**The facts in our videos:** `data/SOURCES.md` (every kind of fact, its source, how a pull is kept, and whether it may be shown).
 
 ## Rules for all data
 - **Time:** store UTC; YouTube Analytics reports in the channel's time zone, so record which.

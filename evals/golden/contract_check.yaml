@@ -461,3 +461,154 @@ cases:
     retrieved: '2026-12-12'
   expect: 'FAIL: "1250000" has no row'
   about: and a second one without a row is caught whole
+- id: v01
+  stage: voice
+  script: &id006
+  - 'It held 176 billion dollars, up from 20 million dollars: 8,800 times as much.'
+  claims:
+  - &id003
+    id: c01
+    says: &id009
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - &id004
+    id: c02
+    says: &id008
+    - 20 million dollars
+    value: 20000000
+    as_of: '1967-12-31'
+    source: The 2004 letter (invented)
+    kind: primary
+    retrieved: '2026-12-13'
+    url: https://example.com/letter
+    quote: about $20 million
+  - &id007
+    id: o01
+    says:
+    - 8,800 times
+    kind: own
+    calc: c01 / c02
+    value: 8800
+  brief: &id005
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  expect: PASS
+  about: a video that carries its own data, its own sum and three takeaways may go to voice
+- id: v02
+  stage: voice
+  script:
+  - It held 176 billion dollars, up from 20 million dollars.
+  claims:
+  - *id003
+  - *id004
+  brief: *id005
+  files:
+  - research/data/edgar_TEST.csv
+  expect: 'FAIL: sum(s) of our own'
+  about: 'no sum of our own: the voice job is stopped (channel/VALUE.md)'
+- id: v03
+  stage: voice
+  script: *id006
+  claims:
+  - *id003
+  - *id004
+  - *id007
+  brief: *id005
+  expect: 'FAIL: saved file that is not there'
+  about: a row that names pulled data which was never saved
+- id: v04
+  stage: voice
+  script: *id006
+  claims:
+  - *id003
+  - *id004
+  - *id007
+  brief:
+  - <a question a viewer would ask>
+  - <...>
+  - <...>
+  files:
+  - research/data/edgar_TEST.csv
+  expect: 'FAIL: three "After watching'
+  about: the brief still holds placeholders
+- id: v05
+  stage: script
+  script: *id006
+  claims:
+  - *id003
+  - *id004
+  - *id007
+  brief:
+  - Why an insurer holds money that is not its own
+  files:
+  - research/data/edgar_TEST.csv
+  expect: 'WARN: three "After watching'
+  about: while the script is being written the same gap only warns
+- id: v06
+  stage: voice
+  script: *id006
+  claims:
+  - *id003
+  - id: c02
+    says: *id008
+    value: 20000000
+    as_of: '1967-12-31'
+    source: The 2004 letter (invented)
+    kind: primary
+    retrieved: '2026-12-13'
+    url: null
+    quote: null
+  - *id007
+  brief: *id005
+  files:
+  - research/data/edgar_TEST.csv
+  expect: 'FAIL: cannot be checked again'
+  about: a sourced row with no saved copy and no link and quote
+- id: f01
+  stage: upload
+  script: *id006
+  claims:
+  - id: c01
+    says: *id009
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+    stale_after: '2026-03-01'
+  - *id004
+  - *id007
+  brief: *id005
+  files:
+  - research/data/edgar_TEST.csv
+  expect: 'FAIL: FRESH'
+  about: 'upload day: a figure a newer report has replaced must be read again'
+- id: f02
+  stage: upload
+  script: *id006
+  claims:
+  - id: c01
+    says: *id009
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+    stale_after: '2099-03-01'
+  - *id004
+  - *id007
+  brief: *id005
+  files:
+  - research/data/edgar_TEST.csv
+  expect: 'FAIL: LINES'
+  about: 'the upload stage still runs every earlier check (here: no voice lines exist)'

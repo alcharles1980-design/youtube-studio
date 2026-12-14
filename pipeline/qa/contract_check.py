@@ -2,7 +2,7 @@
 by code BEFORE voice or render is paid for. Most of what the owner found by eye in the pilot was a broken handoff: a
 number with no source, a picture that did not match its line, a script changed after its lines were made.
 
-usage: python3 pipeline/qa/contract_check.py content/<folder> [--stage script|voice|render] [--json]
+usage: python3 pipeline/qa/contract_check.py content/<folder> [--stage script|voice|render|upload] [--json]
 Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not exist yet is skipped with a note.
 
   script  CLAIMS    every number spoken in the script is covered by a row of claims.yaml (the claims ledger); every row
@@ -15,6 +15,12 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   render  PICTURES  one picture-plan entry for every paragraph after the hook; no paragraph has more steps than sentences
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
+  every stage:
+          VALUE     the video carries what is ours (channel/VALUE.md): three "after watching" lines in brief.md, at least
+                    one sum of our own (kind: own with a calc), at least one row whose saved file of pulled data exists.
+                    A warning while the script is being written; a failure before a voice job or a render
+          SOURCES   every sourced row can be checked again: a saved copy that exists, or the link and the exact words
+  upload  FRESH     on upload day: no row is past its stale_after date (a figure that a new report has since replaced)
 
 What it cannot decide: an amount written in words ("half of his savings", "five dollars") is listed as a WARN to be read,
 never a FAIL, because the check cannot tell a figure from a turn of phrase. What it cannot see at all: a claim made
@@ -180,6 +186,54 @@ def check_claims(v, spoken, add, stage='script'):
         f"CLAIMS: {total - bare} of {total} spoken numbers are in the ledger (scope: {scope}); {len(claims)} rows, {prim} on primary sources" + (f', {ex} made-up example(s)' if ex else ''))
 
 
+def check_value(v, add, stage):
+    """What is ours (channel/VALUE.md) and whether each sourced row can be checked again (data/SOURCES.md)."""
+    lvl = 'WARN' if stage == 'script' else 'FAIL'
+    brief = (v / 'brief.md').read_text() if (v / 'brief.md').exists() else ''
+    m = re.search(r'After watching[^\n]*\n((?:[ \t]*\d\.[^\n]*\n?)+)', brief)
+    lines = [re.sub(r'^[ \t]*\d\.[ \t]*', '', l).strip() for l in (m.group(1).splitlines() if m else [])]
+    real = [l for l in lines if len(re.sub(r'<[^<>]*>', '', l).strip()) >= 12]
+    if len(real) >= 3: add('PASS', 'VALUE: brief.md says three things the viewer can explain after watching')
+    else: add(lvl, f'VALUE: brief.md needs three "After watching, the viewer can explain" lines ({len(real)} written): channel/VALUE.md section 1')
+    f = v / 'claims.yaml'
+    if not f.exists(): return
+    import yaml
+    try: doc = yaml.safe_load(f.read_text()) or {}
+    except yaml.YAMLError: return
+    claims = [c for c in (doc.get('claims') or []) if isinstance(c, dict)] if isinstance(doc, dict) else []
+    if not claims: return
+    own = [c for c in claims if c.get('kind') == 'own' and c.get('calc')]
+    add('PASS' if own else lvl, f'VALUE: {len(own)} sum(s) of our own in the ledger (kind: own with a calc)' + ('' if own else ': the video needs at least one (channel/VALUE.md, "Our own analysis")'))
+    pulled = 0
+    for c in claims:
+        cid, sv = c.get('id', '?'), c.get('saved')
+        if sv:
+            if (v / str(sv)).exists(): pulled += str(sv).startswith(('research/data/', 'research/sources/'))
+            else: add('FAIL', f'SOURCES: {cid} names a saved file that is not there: {sv}')
+        if c.get('kind') in ('primary', 'secondary') and not (sv and (v / str(sv)).exists()) and not (c.get('url') and c.get('quote')):
+            add(lvl, f'SOURCES: {cid} cannot be checked again: give a saved copy, or the link (url) and the source\'s exact words (quote)')
+    add('PASS' if pulled else lvl, f'VALUE: {pulled} row(s) rest on data or a page we pulled and kept (saved file in research/)' + ('' if pulled else ': the video needs at least one exhibit from our own pull (data/SOURCES.md)'))
+
+
+def check_fresh(v, add):
+    """Upload day: a figure whose source has since been replaced (a new annual report, a new release) must be read again."""
+    f = v / 'claims.yaml'
+    if not f.exists(): add('FAIL', 'FRESH: no claims.yaml, so nothing says which facts could have changed'); return
+    import yaml
+    try: claims = [c for c in ((yaml.safe_load(f.read_text()) or {}).get('claims') or []) if isinstance(c, dict)]
+    except (yaml.YAMLError, AttributeError): add('FAIL', 'FRESH: claims.yaml does not load'); return
+    today = datetime.date.today(); late = dated = 0
+    for c in claims:
+        sa = c.get('stale_after')
+        if not sa: continue
+        dated += 1
+        try: d = datetime.date.fromisoformat(str(sa))
+        except ValueError: add('FAIL', f"FRESH: {c.get('id')} stale_after \"{sa}\" is not a date (YYYY-MM-DD)"); continue
+        if d <= today: late += 1; add('FAIL', f"FRESH: {c.get('id')} ({'; '.join(c.get('says') or [])[:60]}) was due a re-check on {d}: read its source again; if the figure changed, the video says so or is corrected (channel/POLICY.md, Corrections)")
+    if not late: add('PASS', f'FRESH: no row is past its re-check date ({dated} row(s) carry one)')
+    if not dated: add('WARN', 'FRESH: no row has a stale_after date. Any figure a coming report will replace (latest results, "so far this year") needs one')
+
+
 def check_names(v, spoken, add):
     f = REPO / 'pipeline/voice/known_names.txt'
     known = {l.strip().lower() for l in f.read_text().splitlines() if l.strip() and not l.startswith('#')} if f.exists() else set()
@@ -288,9 +342,12 @@ def main(folder, stage='render', as_json=False):
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_names(v, spoken, add)
-        if stage in ('voice', 'render'): check_lines(v, spoken, add)
-        if stage == 'render': check_pictures(v, spoken, raw, add); check_timings(v, add)
+        check_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
+        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add)
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add)
+        if stage == 'upload': check_fresh(v, add)
+    if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
+        out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
     fails = sum(l == 'FAIL' for l, _ in out); warns = sum(l == 'WARN' and not m.startswith('   ') for l, m in out)
     if as_json: print(json.dumps(dict(folder=v.name, stage=stage, fails=fails, warns=warns, lines=out), indent=2))
     else:
@@ -302,7 +359,7 @@ def main(folder, stage='render', as_json=False):
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(description='Contract checks between stages (see the top of this file).', epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('folder'); ap.add_argument('--stage', choices=['script', 'voice', 'render'], default='render'); ap.add_argument('--json', action='store_true')
+    ap.add_argument('folder'); ap.add_argument('--stage', choices=['script', 'voice', 'render', 'upload'], default='render'); ap.add_argument('--json', action='store_true')
     o = ap.parse_args()
     if not (pathlib.Path(o.folder) / 'script.md').exists(): sys.exit(f'contract_check: no script.md in {o.folder}')
     sys.exit(1 if main(o.folder, o.stage, o.json) else 0)

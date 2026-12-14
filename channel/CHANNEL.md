@@ -6,9 +6,9 @@
 |---|---|
 | Channel name | **Capital Unwrapped** (Albert, 12 Dec 2026); handle @CapitalUnwrapped, domain capitalunwrapped.com (both free on 12 Dec, not yet claimed) |
 | Niche | Markets, companies, finance and investing explained (decided 12 Dec 2026) |
-| Audience | TBD (one person, described in channel/voice.md) |
+| Audience | **Working definition (14 Dec 2026; an assumption, grade D in `channel/EVIDENCE.md`, for Albert to confirm):** an adult with a salary who is curious about the stock market and has never had money explained without jargon; watches on a phone; English; examples in US dollars and mostly US companies. In Albert's words: "simply enough for anyone interested in the stock market". Countries, ages and devices get checked against YouTube's audience data at 28 days. The person is described in channel/voice.md |
 | Content mix | Three pillars first: company stories, founders and investors, money disasters; markets and investing explained and economy news kept as small extras (Albert, 13 Dec 2026; was ~40/40/20 on 12 Dec). channel/CONTENT_GUIDE.md |
-| Formats | Long videos 12-16 min (16:9), 2-3 a week; Shorts 30-60 s (9:16) cut from them |
+| Formats | Long videos 11-17 min (Albert, 13 Dec 2026, CONTENT_GUIDE section 1; this row said 12-16 before 14 Dec; a blueprint may give its own range) (16:9), 2-3 a week; Shorts 30-60 s (9:16) cut from them |
 | Structure | channel/STRUCTURE.md (the spine of every video and the beats per content type) |
 | Language | English first; other languages later (they earn well with less competition) |
 | Cadence | TBD (start: 3 Shorts + 1 long video a week, sized to the budget) |
@@ -21,6 +21,8 @@
 - Original data and analysis rather than reworded facts (for finance: results from Albert's quant research lab).
 - A consistent, recognisable visual style and voice.
 - Each video answers one real question completely; no padding, no templated filler.
+
+**How every video delivers this (Albert, 14 Dec 2026):** `channel/VALUE.md` (our own data, our own analysis, three things the viewer can explain afterwards, checked before any voice job). Where each fact comes from and what may be shown: `data/SOURCES.md`. What each rule rests on and how sure we are: `channel/EVIDENCE.md`. Using results from Albert's research lab in a video is his decision each time (`data/SOURCES.md`).
 
 ## Shortlist (from research, 2026-12-11)
 1. Finance and investing explainers, data-led (RPM about $4-11; 119 monetised 2026 finance channels found, leaders $12-18K/month).

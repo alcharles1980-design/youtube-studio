@@ -1,5 +1,14 @@
 # Blueprint 3: Markets and investing explained (a small extra since 13 Dec 2026; see channel/CONTENT_GUIDE.md)
 
+**Version:** 1 (14 Dec 2026: the first numbered version; the beats below are as written on 12-13 Dec).
+
+## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
+- **Rests on 3 hit video(s)** watched on 12 Dec: Explained | The Stock Market | FULL EP (Netflix); This Is How To Become A Millionaire: I (Mark Tilbury); What Is Compound Interest? | Investope (Investopedia). One has a presenter on camera; one is a 2-minute definition. **Grade D:** examples, not a comparison.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening question 1, big_number 1, other 1; order concept_by_concept 3; mechanism step_by_step 3; a fair other side yes 1, no 1; figures sourced most 1, some 1, none 1; ending answer_callback 1.
+- **Open questions to test on our own videos:** does a worked example with two made-up people hold better than a history lesson?
+- **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
+- **Next:** a structure study before the first video of this type.
+
 **Goal:** make one money idea click for good. Evergreen: these keep earning for years.
 **Length:** 9-16 min. **Proven by:** Lock Stock Finance "If You Don't Understand Bonds, You Don't Understand Money" (3.1M views),
 Logical Money "Renting Vs Buying a Home - The Real Math" (2.3M, 622x its channel), Martik Finance "Index Funds vs Mutual Funds
@@ -43,7 +52,7 @@ under one word ("BONDS"). Three words or fewer.
 
 ## Data and sources
 Worked numbers labelled "example"; every assumption stated (return rate, inflation, fees). Historical returns
-and rates from sourced data (lab data, Fed, Treasury). Show the formula once if it helps.
+and rates from sourced data (lab data, Fed, Treasury; **since 14 Dec 2026: from the agency itself with `pipeline/facts/facts.py series ...`; lab prices are not shown on screen, `data/SOURCES.md`**). Show the formula once if it helps.
 
 ## Pitfalls
 - Check every chart against its label (a mislabelled deficit chart drew 900+ likes of correction on the bonds video).

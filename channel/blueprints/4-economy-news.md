@@ -1,5 +1,16 @@
 # Blueprint 4: Economy news (a small extra since 13 Dec 2026; see channel/CONTENT_GUIDE.md)
 
+**BLOCKED (14 Dec 2026): this type cannot be made as written.** It asks for publishing within 48 hours, and the process has five approvals of Albert's, up to three review rounds and an 80-minute render. Until Albert defines a fast lane (or drops the 48-hour rule), do not start one; tell him. Like Shorts, it stays on the list, not in production.
+
+**Version:** 1 (14 Dec 2026: the first numbered version; the beats below are as written on 12-13 Dec).
+
+## Evidence (14 Dec 2026; the grade and how it moves: `channel/EVIDENCE.md`)
+- **Rests on 1 hit video(s)** watched on 12 Dec: one US-debt explainer.  **Grade D:** examples, not a comparison.
+- Coded twice on 14 Dec (`research/structure/videos.csv`; only fields both coders agreed on): opening big_number 1; order concept_by_concept 1; mechanism step_by_step 1; a fair other side yes 1; figures sourced some 1; ending answer_callback 1.
+- **Open questions to test on our own videos:** (none until the type is unblocked)
+- **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
+- **Next:** Albert's decision on a fast lane.
+
 **Goal:** explain a big move within 48 hours: what happened, why, what it means for ordinary savers, and what to watch.
 **Length:** 12-15 min. **Proven by:** Casual Finance "The New American Housing Crisis Has Landed" (2.4M views),
 "The World's Safest Market Is Breaking" (1.8M), Clearly Finance "Why the Stock Market Hasn't Crashed Yet?" (1.1M, 355x its channel).
@@ -42,7 +53,7 @@ White page, a black three-word phrase in a serif font, a stick figure reacting, 
 | 13:30 | Two numbers to watch, with dates; comment question; disclaimer | Calendar card, end screen |
 
 ## Data and sources
-Official releases (Federal Reserve, BLS, Treasury, Census), price data (lab), named news reports. Put an
+Official releases (Federal Reserve, BLS, Treasury, Census), price data (lab), named news reports. **Since 14 Dec 2026:** `pipeline/facts/facts.py series ...` for the release itself; lab prices are not shown on screen (`data/SOURCES.md`). Put an
 "as of" date on screen for every figure.
 
 ## Pitfalls

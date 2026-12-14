@@ -1,0 +1,86 @@
+label,period_end,value,unit,form,filed,accession,tag,fiscal_year,url
+Revenue,2016-12-31,215114000000,USD,10-K,2019-02-25,0001193125-19-048926,us-gaap:Revenues,2018,https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/
+Revenue,2017-12-31,239933000000,USD,10-K,2020-02-24,0001564590-20-005874,us-gaap:Revenues,2019,https://www.sec.gov/Archives/edgar/data/1067983/000156459020005874/
+Revenue,2018-12-31,175445000000,USD,10-K,2021-03-01,0001564590-21-009611,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2020,https://www.sec.gov/Archives/edgar/data/1067983/000156459021009611/
+Revenue,2019-12-31,176512000000,USD,10-K,2022-02-28,0001564590-22-007322,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2021,https://www.sec.gov/Archives/edgar/data/1067983/000156459022007322/
+Revenue,2020-12-31,166733000000,USD,10-K,2023-02-27,0000950170-23-004451,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2022,https://www.sec.gov/Archives/edgar/data/1067983/000095017023004451/
+Revenue,2021-12-31,191252000000,USD,10-K,2024-02-26,0000950170-24-019719,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2023,https://www.sec.gov/Archives/edgar/data/1067983/000095017024019719/
+Revenue,2022-12-31,207771000000,USD,10-K,2025-02-24,0000950170-25-025210,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2024,https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/
+Revenue,2023-12-31,254906000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Revenue,2024-12-31,249714000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Revenue,2025-12-31,247244000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Net income,2016-12-31,24074000000,USD,10-K,2019-02-25,0001193125-19-048926,us-gaap:NetIncomeLoss,2018,https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/
+Net income,2017-12-31,44940000000,USD,10-K,2020-02-24,0001564590-20-005874,us-gaap:NetIncomeLoss,2019,https://www.sec.gov/Archives/edgar/data/1067983/000156459020005874/
+Net income,2018-12-31,4021000000,USD,10-K,2021-03-01,0001564590-21-009611,us-gaap:NetIncomeLoss,2020,https://www.sec.gov/Archives/edgar/data/1067983/000156459021009611/
+Net income,2019-12-31,81417000000,USD,10-K,2022-02-28,0001564590-22-007322,us-gaap:NetIncomeLoss,2021,https://www.sec.gov/Archives/edgar/data/1067983/000156459022007322/
+Net income,2020-12-31,42521000000,USD,10-K,2023-02-27,0000950170-23-004451,us-gaap:NetIncomeLoss,2022,https://www.sec.gov/Archives/edgar/data/1067983/000095017023004451/
+Net income,2021-12-31,89937000000,USD,10-K,2024-02-26,0000950170-24-019719,us-gaap:NetIncomeLoss,2023,https://www.sec.gov/Archives/edgar/data/1067983/000095017024019719/
+Net income,2022-12-31,-22759000000,USD,10-K,2025-02-24,0000950170-25-025210,us-gaap:NetIncomeLoss,2024,https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/
+Net income,2023-12-31,96223000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:NetIncomeLoss,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Net income,2024-12-31,88995000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:NetIncomeLoss,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Net income,2025-12-31,66968000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:NetIncomeLoss,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Operating income,2009-12-31,11158000000,USD,10-K,2012-02-27,0001193125-12-079022,us-gaap:OperatingIncomeLoss,2011,https://www.sec.gov/Archives/edgar/data/1067983/000119312512079022/
+Operating income,2010-12-31,17271000000,USD,10-K,2013-03-01,0001193125-13-087679,us-gaap:OperatingIncomeLoss,2012,https://www.sec.gov/Archives/edgar/data/1067983/000119312513087679/
+Operating income,2011-12-31,17184000000,USD,10-K,2013-03-01,0001193125-13-087679,us-gaap:OperatingIncomeLoss,2012,https://www.sec.gov/Archives/edgar/data/1067983/000119312513087679/
+Operating income,2012-12-31,20079000000,USD,10-K,2013-03-01,0001193125-13-087679,us-gaap:OperatingIncomeLoss,2012,https://www.sec.gov/Archives/edgar/data/1067983/000119312513087679/
+Share buybacks,2011-12-31,67000000,USD,10-K,2013-03-01,0001193125-13-087679,us-gaap:PaymentsForRepurchaseOfCommonStock,2012,https://www.sec.gov/Archives/edgar/data/1067983/000119312513087679/
+Share buybacks,2012-12-31,1296000000,USD,10-K,2013-03-01,0001193125-13-087679,us-gaap:PaymentsForRepurchaseOfCommonStock,2012,https://www.sec.gov/Archives/edgar/data/1067983/000119312513087679/
+Share buybacks,2018-12-31,1346000000,USD,10-K,2021-03-01,0001564590-21-009611,us-gaap:PaymentsForRepurchaseOfCommonStock,2020,https://www.sec.gov/Archives/edgar/data/1067983/000156459021009611/
+Share buybacks,2019-12-31,4850000000,USD,10-K,2022-02-28,0001564590-22-007322,us-gaap:PaymentsForRepurchaseOfCommonStock,2021,https://www.sec.gov/Archives/edgar/data/1067983/000156459022007322/
+Share buybacks,2020-12-31,24706000000,USD,10-K,2023-02-27,0000950170-23-004451,us-gaap:PaymentsForRepurchaseOfCommonStock,2022,https://www.sec.gov/Archives/edgar/data/1067983/000095017023004451/
+Share buybacks,2021-12-31,27061000000,USD,10-K,2024-02-26,0000950170-24-019719,us-gaap:PaymentsForRepurchaseOfCommonStock,2023,https://www.sec.gov/Archives/edgar/data/1067983/000095017024019719/
+Share buybacks,2022-12-31,7854000000,USD,10-K,2025-02-24,0000950170-25-025210,us-gaap:PaymentsForRepurchaseOfCommonStock,2024,https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/
+Share buybacks,2023-12-31,9171000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:PaymentsForRepurchaseOfCommonStock,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Share buybacks,2024-12-31,2918000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:PaymentsForRepurchaseOfCommonStock,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Total assets,2016-12-31,620854000000,USD,10-K,2019-02-25,0001193125-19-048926,us-gaap:Assets,2018,https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/
+Total assets,2017-12-31,702095000000,USD,10-K,2020-02-24,0001564590-20-005874,us-gaap:Assets,2019,https://www.sec.gov/Archives/edgar/data/1067983/000156459020005874/
+Total assets,2018-12-31,707794000000,USD,10-K,2021-03-01,0001564590-21-009611,us-gaap:Assets,2020,https://www.sec.gov/Archives/edgar/data/1067983/000156459021009611/
+Total assets,2019-12-31,817729000000,USD,10-K,2022-02-28,0001564590-22-007322,us-gaap:Assets,2021,https://www.sec.gov/Archives/edgar/data/1067983/000156459022007322/
+Total assets,2020-12-31,873729000000,USD,10-K,2023-02-27,0000950170-23-004451,us-gaap:Assets,2022,https://www.sec.gov/Archives/edgar/data/1067983/000095017023004451/
+Total assets,2021-12-31,959388000000,USD,10-K,2024-02-26,0000950170-24-019719,us-gaap:Assets,2023,https://www.sec.gov/Archives/edgar/data/1067983/000095017024019719/
+Total assets,2022-12-31,948465000000,USD,10-K,2025-02-24,0000950170-25-025210,us-gaap:Assets,2024,https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/
+Total assets,2023-12-31,1069978000000,USD,10-K,2025-02-24,0000950170-25-025210,us-gaap:Assets,2024,https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/
+Total assets,2024-12-31,1153881000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:Assets,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Total assets,2025-12-31,1222176000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:Assets,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Total liabilities,2015-12-31,293630000000,USD,10-K,2017-02-27,0001193125-17-056969,us-gaap:Liabilities,2016,https://www.sec.gov/Archives/edgar/data/1067983/000119312517056969/
+Total liabilities,2016-12-31,335426000000,USD,10-K,2018-02-26,0001193125-18-057033,us-gaap:Liabilities,2017,https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/
+Total liabilities,2017-12-31,350141000000,USD,10-K,2019-02-25,0001193125-19-048926,us-gaap:Liabilities,2018,https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/
+Total liabilities,2018-12-31,355294000000,USD,10-K,2020-02-24,0001564590-20-005874,us-gaap:Liabilities,2019,https://www.sec.gov/Archives/edgar/data/1067983/000156459020005874/
+Total liabilities,2019-12-31,389166000000,USD,10-K,2021-03-01,0001564590-21-009611,us-gaap:Liabilities,2020,https://www.sec.gov/Archives/edgar/data/1067983/000156459021009611/
+Total liabilities,2020-12-31,422393000000,USD,10-K,2021-03-01,0001564590-21-009611,us-gaap:Liabilities,2020,https://www.sec.gov/Archives/edgar/data/1067983/000156459021009611/
+Total liabilities,2022-12-31,466784000000,USD,10-K,2024-02-26,0000950170-24-019719,us-gaap:Liabilities,2023,https://www.sec.gov/Archives/edgar/data/1067983/000095017024019719/
+Total liabilities,2023-12-31,499208000000,USD,10-K,2025-02-24,0000950170-25-025210,us-gaap:Liabilities,2024,https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/
+Total liabilities,2024-12-31,502226000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:Liabilities,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Total liabilities,2025-12-31,502473000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:Liabilities,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Shareholders' equity,2016-12-31,282070000000,USD,10-K,2018-02-26,0001193125-18-057033,us-gaap:StockholdersEquity,2017,https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/
+Shareholders' equity,2017-12-31,348296000000,USD,10-K,2019-02-25,0001193125-19-048926,us-gaap:StockholdersEquity,2018,https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/
+Shareholders' equity,2018-12-31,348703000000,USD,10-K,2020-02-24,0001564590-20-005874,us-gaap:StockholdersEquity,2019,https://www.sec.gov/Archives/edgar/data/1067983/000156459020005874/
+Shareholders' equity,2019-12-31,424791000000,USD,10-K,2021-03-01,0001564590-21-009611,us-gaap:StockholdersEquity,2020,https://www.sec.gov/Archives/edgar/data/1067983/000156459021009611/
+Shareholders' equity,2020-12-31,443164000000,USD,10-K,2022-02-28,0001564590-22-007322,us-gaap:StockholdersEquity,2021,https://www.sec.gov/Archives/edgar/data/1067983/000156459022007322/
+Shareholders' equity,2021-12-31,506199000000,USD,10-K,2023-02-27,0000950170-23-004451,us-gaap:StockholdersEquity,2022,https://www.sec.gov/Archives/edgar/data/1067983/000095017023004451/
+Shareholders' equity,2022-12-31,473424000000,USD,10-K,2024-02-26,0000950170-24-019719,us-gaap:StockholdersEquity,2023,https://www.sec.gov/Archives/edgar/data/1067983/000095017024019719/
+Shareholders' equity,2023-12-31,561273000000,USD,10-K,2025-02-24,0000950170-25-025210,us-gaap:StockholdersEquity,2024,https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/
+Shareholders' equity,2024-12-31,649368000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:StockholdersEquity,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Shareholders' equity,2025-12-31,717419000000,USD,10-K,2026-03-02,0001193125-26-083899,us-gaap:StockholdersEquity,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/
+Cash and equivalents,2008-12-31,25539000000,USD,10-K,2012-02-27,0001193125-12-079022,us-gaap:CashAndCashEquivalentsAtCarryingValue,2011,https://www.sec.gov/Archives/edgar/data/1067983/000119312512079022/
+Cash and equivalents,2009-12-31,30558000000,USD,10-K,2013-03-01,0001193125-13-087679,us-gaap:CashAndCashEquivalentsAtCarryingValue,2012,https://www.sec.gov/Archives/edgar/data/1067983/000119312513087679/
+Cash and equivalents,2010-12-31,38227000000,USD,10-K,2014-03-03,0001193125-14-078778,us-gaap:CashAndCashEquivalentsAtCarryingValue,2013,https://www.sec.gov/Archives/edgar/data/1067983/000119312514078778/
+Cash and equivalents,2011-12-31,37299000000,USD,10-K,2015-03-02,0001193125-15-070966,us-gaap:CashAndCashEquivalentsAtCarryingValue,2014,https://www.sec.gov/Archives/edgar/data/1067983/000119312515070966/
+Cash and equivalents,2012-12-31,46992000000,USD,10-K,2016-02-29,0001193125-16-483023,us-gaap:CashAndCashEquivalentsAtCarryingValue,2015,https://www.sec.gov/Archives/edgar/data/1067983/000119312516483023/
+Cash and equivalents,2013-12-31,45907000000,USD,10-K,2017-02-27,0001193125-17-056969,us-gaap:CashAndCashEquivalentsAtCarryingValue,2016,https://www.sec.gov/Archives/edgar/data/1067983/000119312517056969/
+Cash and equivalents,2014-12-31,60033000000,USD,10-K,2018-02-26,0001193125-18-057033,us-gaap:CashAndCashEquivalentsAtCarryingValue,2017,https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/
+Cash and equivalents,2015-12-31,67161000000,USD,10-K,2018-02-26,0001193125-18-057033,us-gaap:CashAndCashEquivalentsAtCarryingValue,2017,https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/
+Cash and equivalents,2016-12-31,28048000000,USD,10-K,2018-02-26,0001193125-18-057033,us-gaap:CashAndCashEquivalentsAtCarryingValue,2017,https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/
+Cash and equivalents,2017-12-31,31583000000,USD,10-K,2018-02-26,0001193125-18-057033,us-gaap:CashAndCashEquivalentsAtCarryingValue,2017,https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/
+Shares outstanding,2010-02-18,1103764,shares,10-K,2010-03-01,0001193125-10-043450,dei:EntityCommonStockSharesOutstanding,2009,https://www.sec.gov/Archives/edgar/data/1067983/000119312510043450/
+Shares outstanding,2011-02-17,943242,shares,10-K,2011-02-28,0001193125-11-048914,dei:EntityCommonStockSharesOutstanding,2010,https://www.sec.gov/Archives/edgar/data/1067983/000119312511048914/
+Market value held by the public,2016-06-30,278053000000,USD,10-K,2017-02-27,0001193125-17-056969,dei:EntityPublicFloat,2016,https://www.sec.gov/Archives/edgar/data/1067983/000119312517056969/
+Market value held by the public,2017-06-30,327898000000,USD,10-K,2018-02-26,0001193125-18-057033,dei:EntityPublicFloat,2017,https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/
+Market value held by the public,2018-06-30,367009000000,USD,10-K,2019-02-25,0001193125-19-048926,dei:EntityPublicFloat,2018,https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/
+Market value held by the public,2019-06-30,417300000000,USD,10-K,2020-02-24,0001564590-20-005874,dei:EntityPublicFloat,2019,https://www.sec.gov/Archives/edgar/data/1067983/000156459020005874/
+Market value held by the public,2020-06-30,336500000000,USD,10-K,2021-03-01,0001564590-21-009611,dei:EntityPublicFloat,2020,https://www.sec.gov/Archives/edgar/data/1067983/000156459021009611/
+Market value held by the public,2021-06-30,503600000000,USD,10-K,2022-02-28,0001564590-22-007322,dei:EntityPublicFloat,2021,https://www.sec.gov/Archives/edgar/data/1067983/000156459022007322/
+Market value held by the public,2022-06-30,500000000000,USD,10-K,2023-02-27,0000950170-23-004451,dei:EntityPublicFloat,2022,https://www.sec.gov/Archives/edgar/data/1067983/000095017023004451/
+Market value held by the public,2023-06-30,625500000000,USD,10-K,2024-02-26,0000950170-24-019719,dei:EntityPublicFloat,2023,https://www.sec.gov/Archives/edgar/data/1067983/000095017024019719/
+Market value held by the public,2024-06-30,749400000000,USD,10-K,2025-02-24,0000950170-25-025210,dei:EntityPublicFloat,2024,https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/
+Market value held by the public,2025-06-30,902700000000,USD,10-K,2026-03-02,0001193125-26-083899,dei:EntityPublicFloat,2025,https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/

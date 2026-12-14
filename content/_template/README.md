@@ -30,6 +30,7 @@ finished video to other storage: `content/README.md`.
 - `visuals/hook_page.py`: the hook; edit its SCENES list (seven scene types, listed in its header)
 - `visuals/background_prompts.py`: the background prompts and the maker (draws every missing one)
 - `thumbnail/make_thumbnail.py` (A, layout 6) and `thumbnail/make_thumbnail_b.py` (B, the drawn caricature)
+- `research/data/` : every pull of our own data, each with its manifest (`pipeline/facts/facts.py`; never edit a pull)
 - `claims.yaml` (on trial): the claims ledger, filled BEFORE the outline and kept current to the final draft; its header is the field guide
 - `handoff/_note.md` (on trial): copy it for each handoff between stages (five lines)
 - `research/`, `voice/`, `audits/`, `drafts/`, `visuals/backgrounds/`: empty until their gate

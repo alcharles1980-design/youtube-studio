@@ -41,6 +41,8 @@ def grade_contract(case):
         if case.get('chapter'): body += '\n\n## Chapter 1\n' + '\n'.join(f'[note] {l}' for l in case['chapter'])     # a second section, for scope cases
         (v / 'script.md').write_text('# case\n\n' + body + '\n\n## Sources\n- none\n')
         if 'claims' in case: (v / 'claims.yaml').write_text(yaml.safe_dump(dict(scope=case.get('scope', 'all'), claims=case['claims'])))
+        if case.get('brief'): (v / 'brief.md').write_text('# Brief\n\n**After watching, the viewer can explain:**\n' + '\n'.join(f'{i}. {l}' for i, l in enumerate(case['brief'], 1)) + '\n')
+        for name in case.get('files', []): (v / name).parent.mkdir(parents=True, exist_ok=True); (v / name).write_text('date,value\n2025-12-31,1\n')
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(v), '--stage', case.get('stage', 'script'), '--json'], capture_output=True, text=True)
         try: out = json.loads(r.stdout)
         except ValueError: return 'CRASH: ' + r.stderr[-200:]

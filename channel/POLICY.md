@@ -156,3 +156,49 @@ Each point says whether we read the primary page ourselves or have it second-han
 - API uploads: https://developers.google.com/youtube/v3/revision_history (entries of 2 Nov 2026 and 1 Jun 2026)
 - Disclosure: https://support.google.com/youtube/answer/14328491
 - Enforcement wave (second-hand): https://www.revid.ai/youtube-ai-monetization-policy ; https://monetizedchecker.com/blog/youtube-inauthentic-content-policy-2026
+
+## Third read, 14 Dec 2026: trust after publishing, people, logos, data (from the gap audit, `research/2026-12-14_gap-audit.md`)
+Nothing above is changed. These are the parts the page did not have. Points A to D apply from today; E is a default
+until Albert decides.
+
+### A. Corrections: what happens when a published video has an error
+A video's file cannot be swapped after upload, so an error is corrected in the open, never silently.
+| Kind | Example | What happens |
+|---|---|---|
+| Small | a date a year out, a rounded figure, a mislabel that changes nothing | a line at the top of the description ("Correction, <date>: at 4:12 we said X; it is Y. Source: ..."); logged |
+| Material | a wrong number or name that changes what the viewer takes away | the description line **and** a pinned comment with the same words; logged; the lesson goes to PILOT_LESSONS the same day |
+| Serious | a false statement about a living person; anything that reads as advice; a wrong quote | tell Albert the same hour; he decides between trimming it out in YouTube's editor, making it private, or removing it; logged |
+Claude drafts every note; **Albert posts it** (posting is his alone). The log is `business/corrections.csv`. A
+correction is never an edit that hides the mistake.
+
+### B. Facts go stale between the script and upload day
+A figure that a coming report will replace carries a `stale_after` date in the claims ledger. On upload day
+`python3 pipeline/qa/contract_check.py content/<folder> --stage upload` fails for any row past its date until the
+source is read again. If it changed: Albert decides between a line in the description and a new version.
+
+### C. A complaint, a takedown notice or a legal letter
+Stop work on that video. Do not reply, argue in the comments, edit or delete anything. Tell Albert the same day with
+the message exactly as it came. Keep it in the video's `audits/`. The answer is his (and, if he chooses, a lawyer's).
+A copyright claim: check it against what the video really uses (our own drawings, our own voice, no music, short
+credited quotes); the reply is still his.
+
+### D. Living people, and words that accuse
+- Before any accusing word about a living person (fraud, scam, stole, lied, criminal and the rest of the list in
+  `pipeline/qa/safety_check.py`), the source-researcher reads the court or regulator record itself, and the ledger row
+  carries it. The script uses the record's own status word: **alleged, charged, convicted, pleaded guilty, settled
+  without admitting, acquitted, overturned.** A later ruling is always said (rule R5).
+- Opinion is said as ours and rests on stated facts. No insulting nicknames. No guessing at motives or health.
+- **Likeness:** a real person is drawn in our ink style, clearly a drawing, never photo-real and never an AI picture
+  that could pass for a photograph. A caricature may exaggerate a face; it never shows the person doing something
+  they did not do as if it happened, and never humiliates (rule R6; the disclosure rule in the second read, point C).
+- The compliance review (gate 11b) checks all of this; question 4 of its prompt.
+
+### E. Company logos and trademarks (a default, until Albert decides)
+Two pages disagreed: the compliance review said "no logos"; two blueprints drew logos on thumbnails and scenes. **Until
+Albert decides otherwise the stricter one holds:** write the company's name in our own lettering, or draw its product
+or building; do not reproduce its logo. Naming a company is always fine. (Many channels show logos when discussing a
+company; whether we do is a judgement for Albert, and for a lawyer if he wants one.)
+
+### F. Data we may show
+`data/SOURCES.md` says, for every kind of fact, whether it may appear in a public, money-earning video and with what
+credit. Licensed market data (the lab's share prices) is for checking only until Albert has cleared a source.

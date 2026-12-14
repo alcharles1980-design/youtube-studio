@@ -1,0 +1,64 @@
+# The structure codebook (v1, 14 Dec 2026): the fields every studied video is coded with, rival or ours.
+# Closed lists wherever possible, so two coders can be compared. Method: research/structure/README.md.
+# Tool: python3 pipeline/research/structure_study.py (validate, agree, merge, compare, ours).
+version: 1
+types: {A: company story, B: founder or investor, C: money disaster, M: markets explained, E: economy news}
+fields:
+  hook_type:
+    kind: choice
+    ask: "What is the FIRST thing the video does to hold the viewer (first 30 seconds)?"
+    values:
+      big_number: a huge figure, usually made concrete with a comparison
+      question: opens by asking the question the video answers
+      contradiction: a claim that sounds wrong, or two facts that should not both be true
+      story_scene: starts inside a moment with a named person
+      stakes_warning: a danger or loss that could reach the viewer
+      news_event: an announcement or event that just happened
+      other: none of these
+  hook_first_number_s: {kind: seconds, tolerance: 10, ask: "Seconds until the first specific number is spoken (blank if none in the first 60 s)"}
+  question_stated_s: {kind: seconds, tolerance: 15, ask: "Seconds until the video's main question or promise is said out loud (blank if never said)"}
+  roadmap: {kind: yesno, ask: "Does the opening list the parts that are coming?"}
+  first_context_s: {kind: seconds, tolerance: 20, ask: "Seconds until the opening ends and the back-story or explanation proper begins"}
+  chapters: {kind: count, tolerance: 1, ask: "How many distinct parts (the video's own chapter marks, or clear turns of topic)?"}
+  order:
+    kind: choice
+    ask: "How is the body ordered?"
+    values:
+      chronological: start to finish in time order
+      now_then_back: opens on today, then rewinds to the start
+      concept_by_concept: one idea after another, building an explanation
+      list: ranked or itemised cases
+      case_then_lesson: one case told, then what it means
+  mechanism_explained:
+    kind: choice
+    ask: "Is the core 'how it works' or 'how the money was made or lost' explained?"
+    values: {none: not explained, sketched: named or shown in passing, step_by_step: built up in steps a newcomer could follow}
+  analogy: {kind: yesno, ask: "Is an everyday comparison used to explain the main idea?"}
+  twist_pct: {kind: percent, tolerance: 12, ask: "Where the main reveal or turn lands, as a percent of the running time (blank if none)"}
+  other_side: {kind: yesno, ask: "Is a counter-view or the strongest objection given fairly?"}
+  numbers_sourced:
+    kind: choice
+    ask: "Are the figures given with a source or a date?"
+    values: {none: never, some: now and then, most: usually}
+  ending_type:
+    kind: choice
+    ask: "How does it end?"
+    values:
+      answer_callback: answers the opening question or returns to the opening image
+      whats_next: what to watch for in the future
+      moral_advice: a lesson or advice addressed to the viewer
+      cta_only: subscribe, sponsor or 'watch this next' and little else
+      trails_off: stops without a landing
+  direct_advice: {kind: yesno, ask: "Does it tell the viewer what to do with their money?"}
+  sponsor_early: {kind: yesno, ask: "Is there a sponsor or self-promotion before the first chapter?"}
+  presenter:
+    kind: choice
+    ask: "Who carries it?"
+    values: {host_on_camera: a person on screen, faceless: voice over pictures}
+  visual_style:
+    kind: choice
+    ask: "What are the pictures, mostly?"
+    values: {drawn_cartoon: drawn characters and scenes, motion_graphics: charts and animated text, stock_footage: stock or archive film, mixed: no one kind leads}
+# Given, not coded: id, url, channel, title, type, group (breakout | ordinary | ours), views, multiple (views against the
+# channel's usual video), minutes, published, basis (full | partial: how much of the video the coder had), coder, coded_on.
+# Free text, never counted: weak_spots (20 words at most).

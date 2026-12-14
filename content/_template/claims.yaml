@@ -17,7 +17,11 @@
 #   quote      the source's own words, short and exact, so the fact checker can find them again. Any words the script
 #              puts in quotation marks MUST be inside some row's quote (a person is never given words the source lacks)
 #   retrieved  the day the source was read (YYYY-MM-DD)
-#   saved      optional: where a copy of the page is kept (research/sources/...)
+#   saved      where our copy is kept: research/data/<file>.csv for a pull (`pipeline/facts/facts.py`), research/sources/
+#              for a page. A sourced row needs a saved copy that exists, OR its url and the exact quote: otherwise
+#              nobody can check it again (a warning while writing, a failure before voice)
+#   stale_after  a date (YYYY-MM-DD) for any figure a coming report will replace ("latest results", "so far this year"):
+#              the upload-day check fails from that date until the source is read again
 #   calc       for kind: own. Numbers, + - * / ** and other rows' ids only, e.g. "(c01 / c06) ** (1 / 58) - 1".
 #              The check works it out again and compares it with value (tolerance: default 2% of the value)
 #   scope      all, or while the ledger is being built a list of the script's sections it covers so far, e.g.
