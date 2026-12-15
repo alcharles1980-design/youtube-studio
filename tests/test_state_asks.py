@@ -12,8 +12,30 @@ asks = engine.load_asks()
 ids = [a['id'] for a in asks]
 if len(ids) != len(set(ids)): fails.append('repeated ask id')
 if len(asks) < 15: fails.append(f'only {len(asks)} asks')
-asked = sorted(a['id'] for a in asks if a.get('asked'))
-if asked != ['joined-voice-standard', 'nvidia-opening-v4', 'pilot-opening-words']: fails.append(f'"asked" must be set on exactly the three questions sent on 14 Dec 2026, found {asked}')
+# An "asked" date is a claim that the question really went to Albert. No pin on today's list (it changes every time he is asked):
+# the date must be a real day, not before "raised", not in the future, and where the covered status box carries its own
+# "(asked D Mon YYYY)" note the two dates must agree (15 Dec 2026: the first version pinned three ids and broke on the next true ask).
+import datetime as _dt
+sys.path.insert(0, str(ROOT / 'scripts'))
+import clock as _clock
+_MON = {m: i + 1 for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())}
+def _day(s):
+    try: return _dt.date.fromisoformat(str(s))
+    except ValueError: return None
+for a in asks:
+    if not a.get('asked'): continue
+    d = _day(a['asked'])
+    if d is None: fails.append(f"{a['id']}: asked {a['asked']!r} is not a date"); continue
+    if d > _clock.today(): fails.append(f"{a['id']}: asked {a['asked']} is in the future")
+    r = _day(a.get('raised', ''))
+    if r and d < r: fails.append(f"{a['id']}: asked {a['asked']} is before raised {a['raised']}")
+    if a.get('video') and a.get('covers'):
+        page = ROOT / 'content' / a['video'] / 'status.md'
+        boxes = [ln for ln in (page.read_text().splitlines() if page.exists() else []) if ln.lstrip().startswith('- [') and a['covers'] in ln]
+        for ln in boxes:
+            m = re.search(r'\(asked (\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})', ln)
+            if m and _dt.date(int(m.group(3)), _MON[m.group(2)], int(m.group(1))) != d:
+                fails.append(f"{a['id']}: asked {a['asked']} but its status box says (asked {m.group(1)} {m.group(2)} {m.group(3)})")
 for a in asks:
     if a['blocks'] not in engine.BLOCKS: fails.append(f"{a['id']}: blocks {a['blocks']!r}")
     if '(ours)' not in a['default']: fails.append(f"{a['id']}: the default is not marked (ours)")
