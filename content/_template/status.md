@@ -63,6 +63,8 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
 - [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
 - [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
+- [ ] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by
+  word timings; pitch jump and gap at every sentence join measured and listed in audits/; no line says a fact twice (F29)
 - [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to, take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
 - [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
@@ -70,6 +72,8 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
 
 ## 8. Opening test (gate 9)
+- [ ] Before the opening test: stills of every hook chart at several moments: to scale, inside the frame, the voice's
+  comparison visible, no placeholder number, one colour (P22, P25); opening loudness measured at -16 LUFS
 - [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening`; **Albert approved the opening** (date)
 
 ## 9. Render and checks (gates 10-10d)

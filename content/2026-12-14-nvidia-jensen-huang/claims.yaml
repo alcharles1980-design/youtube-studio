@@ -3592,7 +3592,7 @@ claims:
   fact: In fiscal 2023 NVIDIA began shipping its first Hopper chip, the H100, which it called ideal for large language models.
   says:
   - "the H100, NVIDIA's new flagship chip"
-  - "in its fiscal 2023, the year to January 2023"
+  - "in the year to January 2023"
   used_in:
   - script
   as_of: '2023-01-29'

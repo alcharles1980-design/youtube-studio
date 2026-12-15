@@ -85,6 +85,10 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 ## Look and sound
 - [ ] Simple, clean 2D animation and charts in our house style
 - [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
+- [ ] Documentary delivery, joined up and natural, not AI (Albert, 14 Dec 2026): passages read in one go, no pitch reset at
+  each sentence join (V13); each line says a fact once (one date per line, F29)
+- [ ] Every chart to scale, inside the frame with headroom, making the voice's comparison (P22); no card clipped at an edge
+  (P23); no placeholder or colour change on a number card (P25); real people from the approved reference drawings (P24)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
 - [ ] Every chapter opens with a line that bridges from the last one (M19); seam sheets at each break (seam_stills.py): a clean cut, the last second ends on something new (P20, P21)
 - [ ] Every list of three or more read aloud: each item joined, none sounds like a new sentence (F26); one name per company in a sentence (M16); actions given to who does them (M17)
