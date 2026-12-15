@@ -2,7 +2,7 @@
 .mcp.json
 .claude/settings.local.json
 sessions/logs/*.log
-sessions/ledger/
+sessions/ledger/*.csv
 HANDOFF_BUNDLE.md
 dist/
 __pycache__/
