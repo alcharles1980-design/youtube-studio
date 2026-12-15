@@ -1,7 +1,9 @@
 """TRIAL (14 Dec 2026, video 2): assemble the HOOK from JOINED passages instead of one clip a sentence.
 Standard only on Albert's word (flaw V13); until then pipeline/voice/assemble.py is the standard. See README.md "Joined passages".
 
-usage: python assemble_joined.py LINES.json GAPS.json OUT_DIR --passage WAV:N[:end,end,...] [--passage WAV:N ...]
+usage (body, 15 Dec 2026): python assemble_joined.py body BODY_JOINED.json LINES.json PICK_DIR/wav OUT -> body.wav, body_sentences.json (voice time, from 0), body_joins.json, body_passages.json (`say` per passage)
+       Gaps after a passage use assemble.py's body rule; inside a passage the voice's own pause (0.30-0.50 s).
+usage (hook): python assemble_joined.py LINES.json GAPS.json OUT_DIR --passage WAV:N[:end,end,...] [--passage WAV:N ...]
   LINES.json  the video's voice/lines.json (the hook rows come first; the hook count is read from it and from visuals/spec.py)
   GAPS.json   voice/hook_gaps.json: one gap (s) after each hook sentence; the gap after the LAST sentence of a passage, and after the
               final sentence, is used as written (the passage join "gap by meaning")
@@ -72,9 +74,23 @@ def shape_gap(orig, target_min, target_max, sr):
     return orig
 
 
-def assemble(rows, gaps, passages, out, words_fn=whisper_words, master=True):
-    """rows = the hook rows (p, s, sec, vis, text, say); passages = [(wav, n, ends|None)]. Returns (recs, hookd, info)."""
-    if sum(n for _, n, _ in passages) != len(rows): raise SystemExit(f'ASSEMBLE JOINED: the passages hold {sum(n for _, n, _ in passages)} sentences but the hook has {len(rows)}')
+def body_gap(rows, i):
+    """The gap after body sentence i by meaning: assemble.py's body rule (same numbers), used after the LAST sentence of each passage."""
+    r = rows[i]; nxt = rows[i + 1] if i + 1 < len(rows) else None
+    pause = 0.30
+    if r['text'].rstrip().endswith(('?', ':')): pause += 0.15
+    if len(r['text'].split()) <= 6: pause += 0.15
+    if nxt is None or nxt['p'] != r['p']: pause += 0.30
+    if nxt is not None and nxt['sec'] != r['sec']: pause += 0.75
+    return pause
+
+
+def assemble(rows, gaps, passages, out, words_fn=whisper_words, master=True, name='hook'):
+    """rows = the sentences (p, s, sec, vis, text, say); passages = [(wav, n, ends|None)]. name 'hook' (gaps = hook_gaps.json) or 'body'
+    (gaps = None: assemble.py's body rule after each passage, the voice's own pause inside it; times start at 0 = voice time). Returns (recs, durs, info)."""
+    body = name == 'body'
+    if body: gaps = [body_gap(rows, i) for i in range(len(rows))]
+    if sum(n for _, n, _ in passages) != len(rows): raise SystemExit(f'ASSEMBLE JOINED: the passages hold {sum(n for _, n, _ in passages)} sentences but the {name} has {len(rows)}')
     if len(gaps) < len(rows): raise SystemExit(f'ASSEMBLE JOINED: hook_gaps.json has {len(gaps)} gaps for {len(rows)} hook sentences')
     chunks, nat, own, ptype, first_of, k0 = [], [], [], [], [], 0
     sr0 = None
@@ -96,26 +112,47 @@ def assemble(rows, gaps, passages, out, words_fn=whisper_words, master=True):
         if ptype[i] == 'join':
             g = np.zeros(int(gaps[i] * sr), np.float32); how = 'end' if i == len(chunks) - 1 else f'passages joined, gap by meaning {gaps[i]}'
         else:
-            g = shape_gap(own[i], MIN_GAP_AFTER if i == 0 else LATER_MIN, MAX_GAP, sr); how = f'own pause {nat[i]} s -> {len(g) / sr:.3f} s'
+            g = shape_gap(own[i], MIN_GAP_AFTER if i == 0 and not body else LATER_MIN, MAX_GAP, sr); how = f'own pause {nat[i]} s -> {len(g) / sr:.3f} s'
         seg = np.concatenate([c, g.astype(np.float32)]); d = len(seg) / sr; r = rows[i]
         recs.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], say=r.get('say', r['text']), t0=round(t, 3), dur=round(d, 3)))
         hookd.append(d); segs.append(seg); t += d
         info.append(dict(sentence=i + 1, speech_s=round(len(c) / sr, 3), gap_after=round(len(g) / sr, 3), how=how, boundary_t=round(t - len(g) / sr, 3)))
     os.makedirs(out, exist_ok=True)
-    sf.write(f'{out}/hook_raw.wav', np.concatenate(segs), sr)
+    sf.write(f'{out}/{name}_raw.wav', np.concatenate(segs), sr)
     if master:
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'{out}/hook_raw.wav', '-f', 'lavfi', '-t', str(t + 2), '-i', f'anoisesrc=color=brown:amplitude=0.0012:sample_rate={sr}',
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', f'{out}/{name}_raw.wav', '-f', 'lavfi', '-t', str(t + 2), '-i', f'anoisesrc=color=brown:amplitude=0.0012:sample_rate={sr}',
             '-filter_complex', '[0:a]highpass=f=70,equalizer=f=180:t=q:w=1:g=1.2,equalizer=f=3200:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,aecho=0.8:0.5:18:0.05[v];[v][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=8[o]',
-            '-map', '[o]', '-ar', '48000', f'{out}/hook.wav'], check=True, timeout=600)
+            '-map', '[o]', '-ar', '48000', f'{out}/{name}.wav'], check=True, timeout=600)
+    json.dump(recs, open(f'{out}/{name}_sentences.json', 'w'), indent=0)
+    if body:
+        json.dump(info, open(f'{out}/body_joins.json', 'w'), indent=1); return recs, hookd, info
     pd = {}
     for r, d in zip(rows, hookd): pd[r['p']] = pd.get(r['p'], 0) + d
-    json.dump(recs, open(f'{out}/hook_sentences.json', 'w'), indent=0)
     json.dump({'lines': [r['text'] for r in rows], 'durs': hookd, 'pdurs': [pd[p] for p in sorted(pd)]}, open(f'{out}/hook_durs.json', 'w'))
     json.dump(info, open(f'{out}/joins.json', 'w'), indent=1)
     return recs, hookd, info
 
 
+def main_body(argv, words_fn=whisper_words):
+    """python assemble_joined.py body BODY_JOINED.json LINES.json PICK_WAV_DIR OUT   (wav/NNN.wav = passage NNN of BODY_JOINED.json, as the voice job names it)"""
+    joined, lines, wavdir, out = argv[:4]
+    jr, rows_all = json.load(open(joined)), json.load(open(lines))
+    H = hook_count(rows=rows_all, spec_path=pathlib.Path(lines).resolve().parent.parent / 'visuals/spec.py')
+    rows = [r for r in rows_all if r['p'] >= H]; base = len(rows_all) - len(rows)
+    idx = [i for j in jr for i in j['idx']]
+    if idx != list(range(base, len(rows_all))): raise SystemExit(f'ASSEMBLE JOINED: the passages\' idx must be every body line of lines.json once, in order ({base}..{len(rows_all) - 1}); got {idx[:3]}..{idx[-3:]} ({len(idx)})')
+    passages = []
+    for k, j in enumerate(jr):
+        p = f'{wavdir}/{k:03d}.wav'
+        if not os.path.exists(p): raise SystemExit(f'ASSEMBLE JOINED: passage {k} has no clip {p}: fetch / pick the voice takes first')
+        passages.append((p, len(j['idx']), None))
+    recs, durs, info = assemble(rows, None, passages, out, words_fn=words_fn, name='body')
+    json.dump({'passages': [dict(passage=k, idx=j['idx'], say=j['say']) for k, j in enumerate(jr)]}, open(f'{out}/body_passages.json', 'w'), indent=0)
+    print('body', round(sum(durs), 2), 'sentences', len(recs), 'passages', len(jr))
+
+
 def main(argv):
+    if argv and argv[0] == 'body': return main_body(argv[1:])
     if len(argv) < 5 or '--passage' not in argv: sys.exit(__doc__)
     lines, gaps, out = argv[:3]
     passages = []
