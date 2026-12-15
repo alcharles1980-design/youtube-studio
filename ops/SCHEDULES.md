@@ -10,9 +10,12 @@ Every unattended job is listed here, wherever it runs (GitHub Actions, Cloudflar
 | engine pass (**OFF: proposed 13 Dec 2026, starts only on Albert's word**) | youtube-studio | Claude scheduled task (a fresh session each time) | daily, time to be chosen | one pass of the production engine: boxes ticked, `content/BOARD.md`, one message | — | the pass's own closing message; a missing message is the alert | channel/ENGINE.md section 7 (the prompt is there) |
 | monthly review (**OFF: proposed**) | youtube-studio | Claude scheduled task | 1st of the month | `scripts/scoreboard.py report`, the demand scan, `business/TRACKER.md` row; policy re-check every second month | — | closing message | channel/GROWTH.md section 6 |
 | coach weekly (**manual, no cron; documented 14 Dec 2026**) | youtube-studio | the coach agent, started by hand (or by the weekly maintenance run) | weekly | works `evals/INBOX.md`; `python3 scripts/evals.py run`, `lessons`, `scorecard`; one line to Albert | — | the coach's closing line; a missing weekly line is the alert | evals/README.md, learning/LOOP.md section 6 |
+| learning-loop | all | GitHub Actions `learn.yml` | nightly ~02:17 (07:17 UTC) | `learning/QUEUE.md`, report | — | GitHub failure email | learning/LOOP.md |
+| structure study (nightly; **still wanted? open ask `structure-study-continue`**; added 14 Dec 2026, it was missing) | youtube-studio | Claude scheduled task, in the work copy `/home/claude/youtube-studio-structure-study-A` (branch `structure-study-A`, not merged, 3 uncommitted files) | nightly 03:10 (08:10 UTC) | `research/structure/notes/A` in that work copy | Gemini free allowance (20 requests a day) | the task's own message | research/structure/README.md |
 
 ## Rules
 - Every job writes a heartbeat (a row or file with a timestamp) and has a matching entry in `data/feeds.yaml`, so `/health` notices when it stops.
 - Every failure must reach Albert's phone: a GitHub issue (GitHub mobile app), a Claude push notification, or an email. A silent failure is a bug.
 - Times are in ET and must be correct across DST. Note it if the platform cron runs in UTC.
 - Changing a live job's schedule or target needs Albert's OK.
+- 14 Dec 2026 (setup review): `python3 scripts/state.py show` lists these rows and every other live work copy; a scheduled task or work copy that is not listed here is a finding, not a secret. A task should read its OWN work copy's session file (`python3 scripts/state.py show` there), never the main folder's.

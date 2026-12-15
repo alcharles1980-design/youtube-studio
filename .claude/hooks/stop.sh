@@ -3,12 +3,25 @@
 # "Work happened" = the work-content fingerprint differs from the one taken at SessionStart.
 # (Content-based, so committing does NOT bypass it, and a question-only session is never asked for a retro.)
 # Gates, one per stop (stop_hook_active stops loops; the next stop enforces the next gate):
+#   0. the generated state is stale (scripts/state.py check compares CONTENT with the engine and git, never file times) → run state.py write
 #   1. work done but not wrapped up → update the session file + write the RETRO (its fingerprint must match now)
 #   2. urgent learning items (a failed skill, a repeated unresolved correction) → fix with skill-smith
 INPUT=$(cat)
 source "$(dirname "$0")/lib.sh"
 command -v jq >/dev/null || exit 0
 [ "$(jq -r '.stop_hook_active // false' <<<"$INPUT")" = "true" ] && exit 0
+
+# Generated state is regenerated here, not argued about: the next AI must never read old facts. Freshness itself is judged by content
+# (`python3 scripts/state.py check`: in session.sh end and the checks on GitHub), never by file times.
+STATE_NOTE=""
+if command -v python3 >/dev/null && [ -f "$ROOT/scripts/engine.py" ] && [ -f "$ROOT/scripts/state.py" ] && [ -f "$ROOT/channel/CONTENT_GUIDE.md" ]; then
+  if ! SOUT=$(python3 "$ROOT/scripts/state.py" write 2>&1); then
+    echo "State could not be regenerated: $SOUT
+Fix that first (python3 scripts/state.py write must run), then stop again." >&2
+    ledger state_failed "write"; exit 2
+  fi
+  [ -n "$SOUT" ] && STATE_NOTE="State regenerated for you (python3 scripts/state.py write); commit these files too: $(echo "$SOUT" | tr '\n' ' ')"
+fi
 
 FP=$(bash "$ROOT/scripts/fingerprint.sh" "$ROOT")
 START_FP=$(cat "$(marker_file)" 2>/dev/null || echo "unknown")
@@ -20,13 +33,14 @@ if [ "$LAST_FP" != "$FP" ]; then
   SF=$(session_file)
   STATE_F=$(adapter state_file); DEC_F=$(adapter decisions_file); END_CMD=$(adapter session_end)
   echo "Wrap-up: work changed since the last retro on this branch. Before stopping:
-1. Update ${SF#$ROOT/} + .state.json (Status, Done, exact Next step); ${STATE_F:-projects/<p>/STATE.md}; ${DEC_F:-memory/DECISIONS.md} if Albert decided something.${END_CMD:+ Also run this repo own hand-off check: $END_CMD}
+1. Run python3 scripts/state.py write (it regenerates ${SF#$ROOT/}, its .state.json, the Now block of ${STATE_F:-projects/<p>/STATE.md} and content/BOARD.md); hand-write only under its notes heading; ${DEC_F:-memory/DECISIONS.md} if Albert decided something.${END_CMD:+ Also run this repo own hand-off check: $END_CMD}
 2. Write the RETRO (learning loop):
    python scripts/retro.py --task \"<what was done>\" --outcome success|partial|fail --model <your model> \\
      --skill <skill>:ok|fail:\"lesson\":\"fix\" --gotcha \"...\" --procedure \"<name>:<steps>\" \\
      --correction \"<what Albert corrected, his words>\" --guardrail \"<rule idea>\" [--scope general]
    (Mid-task turn? A short retro is fine: --task \"<task> (in progress)\" --outcome partial.)
-3. python scripts/learn.py   then commit to the working branch." >&2
+3. python scripts/learn.py   then commit to the working branch.${STATE_NOTE:+
+$STATE_NOTE}" >&2
   ledger retro_missing "fp $FP"
   exit 2
 fi

@@ -9,10 +9,47 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md) | **Albert approved the opening** (date; his own words only tick this box) (asked 14 Dec 2026, opening test v4 s... | Albert | 29 / 57 / 2 |
 
 ## Waiting on Albert now
-- `2026-12-12-buffett-real-engine`: Albert decides the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his own wealth, but the $176 billion is Berkshire's float. Suggested: "BUFFETT'S BORROWED / $176 BILLION". Also his choice: a neutral face for the mascot on thumbnail B (finding 6)
-- `2026-12-14-nvidia-jensen-huang`: Albert approved the opening (date; his own words only tick this box)
-- `2026-12-14-nvidia-jensen-huang`: `python pipeline/render/engine/render_video.py content/2026-12-14-nvidia-jensen-huang WORK --opening`; Albert approved the opening (date)
+- [10 Dec 2026] (financial-promotion-check) Have you checked your own country's financial-promotion rules for this channel?
+- [11 Dec 2026] (cadence) Two or three long videos a week, or one long video and three Shorts?
+- [13 Dec 2026] (advanced-features) Request Advanced features (ID or video verification) the same day you create the channel.
+- [13 Dec 2026] (audit-pilot-v6) Audit the pilot v6 against the new standard (full ledger, four reviewers): yes or no?
+- [13 Dec 2026] (channel-settings) Confirm the channel settings: not made for kids, Education, English, hold doubtful comments, three playlists, automatic dubbing off.
+- [13 Dec 2026] (create-channel) Create the YouTube channel and claim @CapitalUnwrapped (the one-time list in channel/LAUNCH.md).
+- [13 Dec 2026] (end-card-hold) Is the end card held for 15 to 20 seconds, yes or no?
+- [13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? If not, which topic is third (the order says 31, SpaceX; LAUNCH.md recommends 33, Berkshire after Buffett)?
+- [13 Dec 2026] (on-trial-items) Confirm, change or set a review date for what is on trial: the engine and its starting values, gate 11b, the specialist team, the claims ledger, the value standard, the structure record.
+- [13 Dec 2026] (phone-verify-channel) Phone-verify the channel (Studio, Settings, Channel, Feature eligibility, Intermediate).
+- [13 Dec 2026] (pilot-final-package) Give your final yes on the pilot's whole package (after the thumbnail wording and a fresh safety review). (video `2026-12-12-buffett-real-engine`)
+- [13 Dec 2026] (pilot-go-live) Which title and thumbnail pair goes live with the pilot, and on which day and time does it go public?
+- [13 Dec 2026] (pilot-old-drafts) Yes or no to removing the pilot's list of old drafts from GitHub. (video `2026-12-12-buffett-real-engine`)
+- [13 Dec 2026] (pilot-thumbnail-a) Choose the wording of the pilot's thumbnail A, and say whether the mascot on thumbnail B gets a neutral face. (video `2026-12-12-buffett-real-engine`)
+- [13 Dec 2026] (rotate-two-keys) Rotate the two keys pasted in chat (Kie.ai and Gemini) and move them to the key store.
+- [13 Dec 2026] (switch-on-schedules) Switch on the daily engine pass and the monthly review?
+- [13 Dec 2026] (voice-weights-copy) Keep our own private copy of the voice's five weight files (3.2 GB)? Test a successor voice blind?
+- [14 Dec 2026] (analytics-connector) Connect the new channel to the analytics connector (read only), so numbers need no typing?
+- [14 Dec 2026] (audience-definition) Confirm or correct the working definition of the viewer in channel/CHANNEL.md.
+- [14 Dec 2026] (bundle-private-detail) What private detail may leave the repo in a handoff bundle (your first name, private repo and storage names, claude.ai links)?
+- [14 Dec 2026] (clear-local-folders) A standing yes to clear local work folders of versions that are final and stored.
+- [14 Dec 2026] (deny-rules-settings) Approve the proposed deny rules for .claude/settings.json (for example no git push with --no-verify or --mirror, no change to core.hooksPath).
+- [14 Dec 2026] (economy-news-lane) Do we add a fast lane for economy news?
+- [14 Dec 2026] (end-card-next-video) Which video does NVIDIA's end card point to as the next one? (video `2026-12-14-nvidia-jensen-huang`)
+- [14 Dec 2026] (gate-order-wording) May we update your 13 Dec wording of the gate order in .claude/CLAUDE.md to match the opening-test-first order of 14 Dec (opening test straight after gate 4)?
+- [14 Dec 2026] (joined-voice-standard) Does voicing the body in joined passages (trial V13) become the standard method?
+- [14 Dec 2026] (logos-policy) Company logos in general: allowed, or only where you say so (as for NVIDIA)?
+- [14 Dec 2026] (music) Does the channel use music under the narration, and if so from where?
+- [14 Dec 2026] (name-pronunciation) How should three names be said in the voice: Krizhevsky, Malachowsky, Priem? (video `2026-12-14-nvidia-jensen-huang`)
+- [14 Dec 2026] (narrower-hf-token) Create a narrower Hugging Face token (only what the jobs need).
+- [14 Dec 2026] (nvidia-opening-v4) Say yes or give notes on opening test v4 (the hook only) for NVIDIA. (video `2026-12-14-nvidia-jensen-huang`)
+- [14 Dec 2026] (outside-ai-script-lines) May an outside AI (one with no repo access) write script lines, or only draft and review?
+- [14 Dec 2026] (pilot-opening-words) What were your words when you approved the pilot's opening (v5 opening test) on 13 Dec 2026? Or confirm in new words that you approve it. (video `2026-12-12-buffett-real-engine`)
+- [14 Dec 2026] (script-gate4-rounds) Confirm NVIDIA's script as it stands (draft 5d: score 87, fact check PASS, viewer test PASS), or say you want to read it first. (video `2026-12-14-nvidia-jensen-huang`)
+- [14 Dec 2026] (structure-study-continue) You said we have enough research on structure to proceed. Does the nightly structure study still run?
+- [14 Dec 2026] (upload-device) Will you upload from the phone or from a computer?
+- [14 Dec 2026] (voice-round-cost) Is a four-job voice round one run under the $1 rule (about $1.50 to $2.40 in all) or four runs?
 - Which topic starts next? The launch order says #31: The SpaceX IPO Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
+
+## Legacy exceptions (an old approval box with no recorded words; Albert still has to answer: `ops/legacy_exceptions.yaml`)
+- pilot-opening-v5: 2026-12-12-buffett-real-engine, box "v5 opening test approved by Albert 13 Dec 2026", recorded by the setup-review builder (A), for the showrunner on 2026-12-14; ask `pilot-opening-words`
 - (later, in order: 11 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 

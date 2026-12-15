@@ -7,3 +7,5 @@
 
 Each folder has PROJECT.md (charter), STATE, ROADMAP, RUNBOOK and CHANGELOG.
 Albert's other repos (quant-research-lab, AQA, recipe-studio, ...) are registered in agent-team-template, not here.
+
+Where any project stands now: `python3 scripts/state.py show` (generated from the engine and git, 14 Dec 2026), not this page. Albert's open questions for every project in this repo: `ops/asks.yaml`.

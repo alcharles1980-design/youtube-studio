@@ -1,7 +1,7 @@
 """engine.py check must WARN when a live video's status.md lacks a box the template has, and when audits/ holds files more than a day
 newer than status.md (process audit rows 8, 9; 14 Dec 2026). Run: python3 tests/test_engine_drift.py
 Fails on the old engine.py (no status_drift)."""
-import importlib.util, os, pathlib, shutil, sys, tempfile, time
+import importlib.util, os, pathlib, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('engine', ROOT / 'scripts/engine.py'); eng = importlib.util.module_from_spec(spec); spec.loader.exec_module(eng)
 fails = []
@@ -18,13 +18,22 @@ with tempfile.TemporaryDirectory() as d:
     missing, newer = eng.status_drift(v, boxes)
     if len(missing) != 1 or 'Pinned comment' not in missing[0]: fails.append(f'expected exactly the removed box to be missing, got {missing}')
     if newer: fails.append(f'no audit file is newer yet, got {newer}')
-    a = v / 'audits' / 'fact_review.md'; a.write_text('x'); t = time.time() + 3 * 86400; os.utime(a, (t, t))
-    if eng.status_drift(v, boxes)[1] != ['fact_review.md']: fails.append('an audit file 3 days newer than status.md was not reported')
-    b = v / 'audits' / 'small.md'; b.write_text('x'); t2 = (v / 'status.md').stat().st_mtime + 3600; os.utime(b, (t2, t2))
-    if 'small.md' in eng.status_drift(v, boxes)[1]: fails.append('a file less than a day newer was reported')
+    # Newer-than is read from GIT commit times, never file times (a fresh clone gives every file the clone's own time: review 01 R3)
+    def commit(paths, when):
+        env = dict(os.environ, GIT_AUTHOR_DATE=f'@{when} +0000', GIT_COMMITTER_DATE=f'@{when} +0000', GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
+        subprocess.run(['git', '-C', str(d), 'add', '-f', *map(str, paths)], check=True, env=env, capture_output=True)
+        subprocess.run(['git', '-C', str(d), 'commit', '-q', '-m', 'x'], check=True, env=env, capture_output=True)
+    subprocess.run(['git', '-C', str(d), 'init', '-q'], check=True, capture_output=True)
+    a = v / 'audits' / 'fact_review.md'; b = v / 'audits' / 'small.md'; a.write_text('x'); b.write_text('x')
+    commit([v / 'status.md'], 1_700_000_000)
+    commit([a], 1_700_000_000 + 3 * 86400); commit([b], 1_700_000_000 + 3600)
+    for f in (a, b, v / 'status.md'): os.utime(f, (time.time() + 9e6, time.time() + 9e6))      # file times are noise: every file looks brand new
+    if eng.status_drift(v, boxes)[1] != ['fact_review.md']: fails.append(f'an audit file committed 3 days after status.md was not reported (or a file under a day was): {eng.status_drift(v, boxes)[1]}')
+    st_only = d / '2026-01-09-untracked'; (st_only / 'audits').mkdir(parents=True); (st_only / 'status.md').write_text('x'); (st_only / 'audits' / 'q.md').write_text('x')
+    if eng.status_drift(st_only, [])[1]: fails.append('files not in git must not be judged by file times')
     st = eng.video_state(v)
     snap = dict(settings=dict(eng.DEFAULTS), wip=1, ready_to_upload=[], videos=[dict(st, spent=0)], formula=dict(of=0, eli5=0))
-    msgs = [m for lvl, m, _ in eng.brakes(snap)[0] if lvl == 'WARN']
+    snap['queue_albert'] = []; msgs = [m for lvl, m, _ in eng.brakes(snap)[0] if lvl == 'WARN']
     if not any('lacks 1 box' in m for m in msgs) or not any('newer than status.md' in m for m in msgs): fails.append(f'brakes() did not warn: {msgs}')
     # A. section 4 ticked -> the next box is section 4b (the opening), named for the render-engineer; file order decides
     w = d / '2026-01-02-open'; (w / 'audits').mkdir(parents=True)

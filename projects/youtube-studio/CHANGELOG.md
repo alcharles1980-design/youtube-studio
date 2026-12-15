@@ -41,3 +41,9 @@
 - Pilot: gate 11b run (compliance review saved in its audits/); a death tag removed; the description says the pictures are AI-made; two source lines completed; captions.srt added; thumbnail A's wording is with Albert. No re-render.
 - Voice: the reference clip `pipeline/voice/fenrir_ref.wav` is now in git and in the media dataset (a fresh clone could not voice a video before).
 
+
+## 2026-12-14 (late evening, setup review: state generated, handoff rebuilt)
+- `scripts/state.py` (`show`, `write`, `check`, `bundle`): the session file, state.json, the Now block of STATE.md and content/BOARD.md are generated from the engine and git; freshness is content, never file time. Stop hook, `session.sh end` and the session-start hook use it.
+- `ops/asks.yaml` (Albert's queue, oldest first, with days) and `ops/legacy_exceptions.yaml` (the pilot's opening box has no recorded words of his; visible, never invented). The engine's board lists both and shows every STOP brake.
+- `scripts/handoff.sh` now builds the bundle with `state.py bundle`: about 13,000 words (was 62,000), state and instructions first, the video's status page, an END line, a wider key scan; `--full` for everything. `continuity/BOOTSTRAP_PROMPT.md` rewritten for this repo; `continuity/INTAKE.md` says how work from another AI comes back.
+- Engine: `start` fills media.json's folder; two open boxes for one approval are warned about; dates use the US Eastern clock; "newer than status.md" reads git commit times.
