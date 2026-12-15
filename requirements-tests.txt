@@ -1,0 +1,5 @@
+# What tests/check_repo.py and the tools it runs import beyond the standard library (CI installs these: .agent-team.yaml ci_setup).
+# A new third-party import in tests/ or in a tool the tests run must be added here, or CI goes red (15 Dec 2026: main was red for an evening).
+numpy>=1.26
+soundfile>=0.12
+num2words>=0.5
