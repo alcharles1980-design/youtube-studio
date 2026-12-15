@@ -1,7 +1,9 @@
 """One clock for the whole repo (setup review, 14 Dec 2026).
 
-Every date a tool WRITES or COMPARES is Albert's date: US Eastern (America/New_York). The cloud workspace happens to run on
-Eastern time, GitHub's runners run on UTC, and a note Albert gives at 22:30 on the 14th must not be filed under the 15th.
+Every date a tool WRITES or COMPARES uses the repo's one clock: US Eastern (America/New_York, "ET"). That is the clock Albert's
+notes and decisions are stamped in across his repos ("Albert, 14 Dec 2026 22:39 ET"); it says nothing about where he lives.
+The cloud workspace happens to run on Eastern time and GitHub's runners on UTC, and a note given at 22:30 ET on the 14th must not
+be filed under the 15th.
 Use these helpers instead of datetime.date.today() / datetime.now():
 
     from clock import today, now, stamp, day_text
