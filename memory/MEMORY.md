@@ -103,6 +103,8 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · redrawing a real person from a text prompt drifts to a different face; when a likeness fails twice, use the approved reference drawing itself _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · each picture fix round created new small faults (edge clipping, a likeness regression): check every changed step's still for edges and likeness before handing back _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · the opening's hook mix came out at -13.4 LUFS: always measure and normalise hook_mix to -16 before rendering _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-15 · Each fix round on gate tools opened a new fail-open; a fresh confirmation review after every tool change caught them _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-15 · A spoken line cut for a fact reason stayed on screen in spec.py: grep spec.py for cut words _(video/nvidia-jensen-huang, claude-opus-5-5)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -147,3 +149,4 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-15 · "The opening, the graphics, the animation is too less, too slow, not interesting, not captivating. It needs heavy user engagement captivation." -> P26 _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-15 · "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good the opening image should also feature the nvida logo too" -> P27 (logo request recorded in status.md; POLICY default is no logos) _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-15 · "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." -> NEW: process (agents not reading the repo's own rules first; AGENT_STANDARDS, First-every-run lines, hook regex widened) _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-15 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
