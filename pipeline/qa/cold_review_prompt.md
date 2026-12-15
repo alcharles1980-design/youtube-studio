@@ -6,8 +6,8 @@ Give this to a reviewer agent with a fresh context that has never seen the scrip
 `python3 pipeline/qa/versions.py stamp content/<video>` and put its lines in the reviewer's brief: `Script sha: <12 hex>`, `Claims sha: <12 hex>`,
 `Revision: <git short sha>` and `Claims blob: <git blob id>` (the ledger as the reviewer is given it; `contract_check.py` lists the claims rows
 edited after it). The reviewer copies the four lines to the top of the saved file, then a line `Score: NN/100, fact integrity PASS|FAIL`.
-`contract_check.py` and `scripts/pre_albert.py` check the shas against the files now and the verdict (85+ and PASS), so a review stamped
-when it was saved, or of an older draft, is refused.
+`contract_check.py` and `scripts/pre_albert.py` check the shas against the files now; `scripts/pre_albert.py` checks the verdict (85+ and
+PASS; `contract_check.py` checks the fact review's verdict only), so a review stamped when it was saved, or of an older draft, is refused.
 ---
 You are reviewing a YouTube narration script cold, as a first-time listener would hear it.
 

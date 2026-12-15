@@ -137,7 +137,8 @@ def status_drift(v, boxes):
     tpl = CONTENT / '_template/status.md'
     have = {box_key(b['text'], v.name) for b in boxes}
     here = next((b['sec'] for b in boxes if b['state'] == 'open'), 0)
-    missing = [b['text'] for b in parse_status(tpl)[1] if b['sec'] >= here and box_key(b['text'], 'x' * 11) not in have] if tpl.exists() and not drift_accepted(v) else []
+    acc, pilot = drift_accepted(v), v.name in DRIFT_ACCEPTED      # the pilot's exemption covers its own checklist's sections (before 10); the package, store and publish sections are checked
+    missing = [b['text'] for b in parse_status(tpl)[1] if b['sec'] >= here and box_key(b['text'], 'x' * 11) not in have and not (acc and (not pilot or b['sec'] < 10))] if tpl.exists() else []
     st = (v / 'status.md').stat().st_mtime
     newer = sorted((f for f in (v / 'audits').glob('*') if f.is_file() and f.stat().st_mtime > st + 86400), key=lambda f: f.stat().st_mtime) if (v / 'audits').is_dir() else []
     return missing, [f.name for f in newer]
@@ -148,8 +149,8 @@ def now_mismatch(now, box):
     A Now line nobody rewrote after a stage was finished is how a video looks one stage behind (process audit row 8)."""
     text = re.sub(r'\*\*Waiting on:?\*\*.*', '', now.replace('**Now:**', '')).lower().strip()
     if not text or text.startswith('<'): return ''
-    words = {w for w in re.findall(r'[a-z]{4,}', box['title'].lower()) if w not in ('gate', 'gates', 'only', 'hook')}
-    gates = set(re.findall(r'gates? (\d+[a-z]?)', box['title'].lower())) | set(re.findall(r'gates? (\d+[a-z]?)', text))
+    title = re.sub(r'\([^)]*\)', ' ', re.sub(r'`[^`]*`|\S*/\S*', ' ', box['title'].lower()))      # a path or a (note) in the title is not the stage's name
+    words = {w for w in re.findall(r'[a-z]{4,}', title) if w not in ('gate', 'gates', 'only', 'hook')}
     mine = set(re.findall(r'gates? (\d+[a-z]?)', box['title'].lower()))
     if any(w in text for w in words) or (mine and mine & set(re.findall(r'gates? (\d+[a-z]?)', text))): return ''
     return text[:80]

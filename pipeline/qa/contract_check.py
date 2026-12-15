@@ -480,8 +480,11 @@ def check_gate4(v, add):
         if not (b and sec == 4): continue
         text = engine.ASKED.sub('', b.group(2)); mark = b.group(1)
         if mark in 'xX': continue
-        if mark == '~' and re.search(r'n/a|not applicable|exception|accepted|because|reason|waived|skipped', text, re.I): continue
-        if engine.ALBERT.search(text) and engine.DATE.search(text) and re.search(r'["\u201c][^"\u201d]{3,}["\u201d]', text): continue
+        # a reason is a statement: the bare word "reason" (a blank to fill in), "TBD" and "todo" are not one (N16)
+        if mark == '~' and not re.search(r'\b(tbd|todo|to do)\b', text, re.I) and (re.search(r'n/a|not applicable|exception|accepted|because|waived|skipped', text, re.I) or re.search(r'\breason\b[:\s-]+(?:\w+\W+){2,}\w+', text, re.I)): continue
+        # Albert's own words: his name, then the quote right after it (not "Albert's yes pending; the reviewer wrote "..."" (N4)); the date is searched OUTSIDE the quote
+        q = re.search(r'Albert(?:[\'\u2019]s)?(?:\s+\w+){0,6}[\s:,*]*["\u201c]([^"\u201d]{3,})["\u201d]', text)
+        if q and engine.DATE.search(text[:q.start(1)] + ' ' + text[q.end(1):]): continue
         open_.append(b.group(2)[:70])
     if not found: add('FAIL', 'GATE-4: status.md has no "## 4." section (the script cold review), so gate 4 cannot be seen to be closed')
     elif open_ == [] and not _boxes4(f): add('FAIL', 'GATE-4: section 4 of status.md has no boxes')

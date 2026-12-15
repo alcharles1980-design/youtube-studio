@@ -9,3 +9,8 @@ The loop: `learning/LOOP.md` section 6; the method: `evals/README.md`.
 
 | id | date | source | agent | suggestion | flaw ID | seen | status/decision |
 |---|---|---|---|---|---|---|---|
+| i001 | 2026-12-14 | audits/2026-12-14_fact_review_draft5b_r2.md line 6 | fact-checker | Check "first time" claims at quarter and year level and say the unit; add to fact_review_prompt step 2 | N20 (pointer) |  | pointer |
+| i002 | 2026-12-14 | audits/2026-12-14_scorecard_draft5b.md line 6 | cold-reviewer | Refuse to launch a cold review unless ai_tells.py and fact_diff.py outputs are attached with the stamp (the showrunner launched one without them, 14 Dec) | NEW (process) |  | open |
+| i003 | 2026-12-14 | builder handoff (tools round) | builder | pace_check --motion: frame-difference ceiling inside a scene for P27 (the cut count cannot see in-scene animation) | P27 |  | open |
+| i004 | 2026-12-14 | confirmation review | reviewer | Audit file names carry the version in a fixed form (_draftNN[a-z]); check_repo fails on others | NEW |  | open |
+| i005 | 2026-12-14 | builder handoff (N2) | builder | assemble writes say from the exact job input; pre_albert compares a say hash in the job spec (the mtime rule for old files misfires after a clone) | NEW |  | open |

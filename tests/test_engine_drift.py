@@ -45,11 +45,18 @@ with tempfile.TemporaryDirectory() as d:
     # a recorded exception silences it
     (w / 'status.md').write_text((w / 'status.md').read_text() + '\n**Template drift accepted:** this video predates the opening section, agreed 14 Dec 2026\n')
     if eng.status_drift(w, bx)[0]: fails.append('an accepted template drift was still reported')
+    # N12: the pilot's exemption stops at section 10: a missing package box is reported, a missing section 5-9 box is not
+    pl = d / '2026-12-12-buffett-real-engine'; pl.mkdir(); pt = [l for l in lines if 'Pinned comment written' not in l and 'Branch `video/' not in l]
+    (pl / 'status.md').write_text('\n'.join(l.replace('2026-01-01-case', pl.name) for l in pt) + '\n')
+    _, pb = eng.parse_status(pl / 'status.md'); pm, _ = eng.status_drift(pl, pb)
+    if not any('Pinned comment' in x for x in pm): fails.append('N12: the pilot exemption hid a missing box of section 10')
+    if any('Branch' in x for x in pm): fails.append('N12: the pilot exemption no longer covers early sections')
     # D. the Now line names a stage that is not the computed one -> WARN; one that is -> quiet
+    if not eng.now_mismatch('**Now:** research of rivals.', dict(title='Script cold review (see pipeline/qa/rivals notes) (gate 4)')): fails.append('N10: a word from a path or a parenthesis in the box title hid a Now line of another stage')
     if not eng.now_mismatch('**Now:** research gate (gate 1). **Waiting on:** Claude.', dict(title='Script cold review (gate 4)')): fails.append('a Now line of another stage was not reported')
     if eng.now_mismatch('**Now:** script cold review (gate 4). **Waiting on:** a fresh agent.', dict(title='Script cold review (gate 4)')): fails.append('a Now line naming the right stage was reported')
     if eng.now_mismatch('**Now:** <stage>. **Waiting on:** <who / what>.', dict(title='Start')): fails.append('an unfilled Now placeholder was reported')
     # the pilot's recorded exception
-    pil = d / '2026-12-12-buffett-real-engine'; pil.mkdir(); (pil / 'status.md').write_text('# x\n')
+    pil = d / '2026-12-12-buffett-real-engine'; pil.mkdir(exist_ok=True); (pil / 'status.md').write_text('# x\n')
     if not eng.drift_accepted(pil): fails.append('the pilot has no recorded drift exception')
 print('\n'.join(fails) if fails else 'engine drift test: all good'); sys.exit(1 if fails else 0)

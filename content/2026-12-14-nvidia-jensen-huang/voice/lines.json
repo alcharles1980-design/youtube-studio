@@ -52,16 +52,8 @@
 "s": 1,
 "sec": "Promise",
 "vis": "The three cards turn over one by one: GAMES, CUDA, DATA CENTRES. Source line: NVIDIA filings, releases and blog, 1999-2026; the 2012 AlexNet paper.",
-"text": "The second was CUDA, a way for programmers to use that chip for far more than games.",
-"say": "The second was CUDA, a way for programmers to use that chip for far more than games."
-},
-{
-"p": 5,
-"s": 2,
-"sec": "Promise",
-"vis": "The three cards turn over one by one: GAMES, CUDA, DATA CENTRES. Source line: NVIDIA filings, releases and blog, 1999-2026; the 2012 AlexNet paper.",
-"text": "The third was the data centre, a building full of computers.",
-"say": "The third was the data centre, a building full of computers."
+"text": "The second, CUDA, let programmers use that chip for far more than games, and the third was the data centre, a building full of computers.",
+"say": "The second, CUDA, let programmers use that chip for far more than games, and the third was the data centre, a building full of computers."
 },
 {
 "p": 6,
@@ -92,8 +84,8 @@
 "s": 1,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "A small drawn house down the road from the restaurant; tag LIVED NEARBY, WITH HIS WIFE AND CHILDREN. Source: NVIDIA blog, 26 Sep 2023.",
-"text": "Huang lived nearby with his wife and children.",
-"say": "Huang lived nearby with his wife and children."
+"text": "Huang lived nearby, with his wife and children.",
+"say": "Huang lived nearby, with his wife and children."
 },
 {
 "p": 9,
@@ -108,32 +100,24 @@
 "s": 1,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Flashback strip: a teenage busboy with a tower of coffee cups; tag PORTLAND, AGE 15. Source: NVIDIA blog, 26 Sep 2023.",
-"text": "\"I was a dishwasher, I was a busboy, I waited tables,\" he later recalled.",
-"say": "I was a dishwasher, I was a busboy, I waited tables, he later recalled."
-},
-{
-"p": 9,
-"s": 2,
-"sec": "Chapter 1: Bet one, a chip for games",
-"vis": "Flashback strip: a teenage busboy with a tower of coffee cups; tag PORTLAND, AGE 15. Source: NVIDIA blog, 26 Sep 2023.",
-"text": "And, he added, \"No one can carry more coffee cups than I can\".",
-"say": "And, he added, No one can carry more coffee cups than I can."
+"text": "\"I was a dishwasher, I was a busboy, I waited tables,\" he later recalled, before adding, \"No one can carry more coffee cups than I can\".",
+"say": "I was a dishwasher, I was a busboy, I waited tables, he later recalled, before adding, No one can carry more coffee cups than I can."
 },
 {
 "p": 10,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Coffee cups refilled at the booth; quote card. Source: NVIDIA blog, 26 Sep 2023.",
-"text": "The place suited them, he said, because \"It had all the coffee you could drink and no one could chase you out\".",
-"say": "The place suited them, he said, because It had all the coffee you could drink and no one could chase you out."
+"text": "The place suited them because, as he put it, \"It had all the coffee you could drink and no one could chase you out\".",
+"say": "The place suited them because, as he put it, It had all the coffee you could drink and no one could chase you out."
 },
 {
 "p": 11,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Two career cards: AMD, MICROPROCESSORS / SUN MICROSYSTEMS, GRAPHICS; then HUANG, CEO FROM DAY ONE. Source: NVIDIA IPO prospectus, 22 Jan 1999.",
-"text": "Huang had designed microprocessors at AMD, while the other two had designed graphics systems at Sun Microsystems.",
-"say": "Huang had designed microprocessors at AMD, while the other two had designed graphics systems at Sun Microsystems."
+"text": "Huang had designed microprocessors at AMD, and the other two had designed graphics systems at Sun Microsystems.",
+"say": "Huang had designed microprocessors at AMD, and the other two had designed graphics systems at Sun Microsystems."
 },
 {
 "p": 11,
@@ -147,7 +131,7 @@
 "p": 12,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
-"vis": "Drawn NV1 box, MAY 1995; a flag planted on top: NVIDIA'S OWN STANDARD. Source: IPO prospectus.",
+"vis": "Drawn NV1 box, MAY 1995; a flag planted on top: NVIDIA'S OWN STANDARD; then a small card STANDARD = THE SOFTWARE INSTRUCTIONS GAMES ARE WRITTEN FOR (our plain words), a game cartridge drawn writing to the flag. Source: IPO prospectus.",
 "text": "Their first chip, the NV1, came out in May 1995.",
 "say": "Their first chip, the N-V one came out in May nineteen ninety-five."
 },
@@ -155,20 +139,12 @@
 "p": 12,
 "s": 1,
 "sec": "Chapter 1: Bet one, a chip for games",
-"vis": "Drawn NV1 box, MAY 1995; a flag planted on top: NVIDIA'S OWN STANDARD. Source: IPO prospectus.",
-"text": "NVIDIA built it so that its own way of drawing 3D would become the industry's standard.",
-"say": "NVIDIA built it so that its own way of drawing three-D would become the industry's standard."
+"vis": "Drawn NV1 box, MAY 1995; a flag planted on top: NVIDIA'S OWN STANDARD; then a small card STANDARD = THE SOFTWARE INSTRUCTIONS GAMES ARE WRITTEN FOR (our plain words), a game cartridge drawn writing to the flag. Source: IPO prospectus.",
+"text": "NVIDIA built it so that its own way of drawing 3D would become the industry's standard, the set of software instructions that games are written for.",
+"say": "NVIDIA built it so that its own way of drawing three-D would become the industry's standard, the set of software instructions that games are written for."
 },
 {
 "p": 13,
-"s": 0,
-"sec": "Chapter 1: Bet one, a chip for games",
-"vis": "Small card STANDARD = THE SOFTWARE INSTRUCTIONS GAMES ARE WRITTEN FOR (our plain words); a game cartridge drawn writing to the flag. Source: IPO prospectus.",
-"text": "In graphics, a standard is the set of software instructions that games are written for.",
-"say": "In graphics, a standard is the set of software instructions that games are written for."
-},
-{
-"p": 14,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "The flag topples; two other flags rise: DIRECT3D (MICROSOFT), OPENGL (SGI); the NV1 sales bar shrinks. Source: IPO prospectus.",
@@ -176,7 +152,7 @@
 "say": "It didn't work out that way."
 },
 {
-"p": 14,
+"p": 13,
 "s": 1,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "The flag topples; two other flags rise: DIRECT3D (MICROSOFT), OPENGL (SGI); the NV1 sales bar shrinks. Source: IPO prospectus.",
@@ -184,7 +160,7 @@
 "say": "By the end of nineteen ninety-six, the PC industry had settled on Microsoft's Direct three-D and S-G-I's OpenGL, and N-V one sales fell away."
 },
 {
-"p": 15,
+"p": 14,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "A console contract card, SEGA, torn in two; a drawn company cash box nearly empty; stamp CLOSE TO BANKRUPTCY. Source: NVIDIA blog, 26 May 2023.",
@@ -192,15 +168,23 @@
 "say": "NVIDIA had also won a key early contract to help Sega build a games console."
 },
 {
-"p": 15,
+"p": 14,
 "s": 1,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "A console contract card, SEGA, torn in two; a drawn company cash box nearly empty; stamp CLOSE TO BANKRUPTCY. Source: NVIDIA blog, 26 May 2023.",
-"text": "As the industry changed fast, it had to give that contract up, and it came close to bankruptcy, which Sega's leaders helped it avoid.",
-"say": "As the industry changed fast, it had to give that contract up, and it came close to bankruptcy, which Sega's leaders helped it avoid."
+"text": "But the industry was changing fast, and NVIDIA had to give that contract up.",
+"say": "But the industry was changing fast, and NVIDIA had to give that contract up."
 },
 {
-"p": 16,
+"p": 14,
+"s": 2,
+"sec": "Chapter 1: Bet one, a chip for games",
+"vis": "A console contract card, SEGA, torn in two; a drawn company cash box nearly empty; stamp CLOSE TO BANKRUPTCY. Source: NVIDIA blog, 26 May 2023.",
+"text": "It came close to bankruptcy, and Sega's leaders helped it avoid that.",
+"say": "It came close to bankruptcy, and Sega's leaders helped it avoid that."
+},
+{
+"p": 15,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Flash-forward: a drawn hall in Taipei, 2023, graduates in gowns; quote card. Source: NVIDIA blog, 26 May 2023.",
@@ -208,15 +192,15 @@
 "say": "Years later, in twenty twenty-three, Huang told graduates in Taipei, Confronting our mistake and, with humility, asking for help saved NVIDIA."
 },
 {
-"p": 17,
+"p": 16,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "RIVA 128 box; tag DESIGNED FOR DIRECT3D, AUGUST 1997. Source: IPO prospectus.",
-"text": "Back then, with Huang in charge, NVIDIA switched to the standard that had beaten it.",
-"say": "Back then, with Huang in charge, NVIDIA switched to the standard that had beaten it."
+"text": "Back then, NVIDIA switched to the standard that had beaten it.",
+"say": "Back then, NVIDIA switched to the standard that had beaten it."
 },
 {
-"p": 17,
+"p": 16,
 "s": 1,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "RIVA 128 box; tag DESIGNED FOR DIRECT3D, AUGUST 1997. Source: IPO prospectus.",
@@ -224,15 +208,15 @@
 "say": "Its next chip, the Riva one twenty-eight began shipping in August nineteen ninety-seven, and it was built for Microsoft's Direct three-D."
 },
 {
-"p": 18,
+"p": 17,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Red loss bars, 1993 to 1997; the 1997 bar red for its first three quarters only. Source: IPO prospectus.",
-"text": "The company had lost money every year since it started, and that run of losses ended only in the last months of 1997.",
-"say": "The company had lost money every year since it started, and that run of losses ended only in the last months of nineteen ninety-seven."
+"text": "All this time, the company had lost money every year since it started, and that run of losses ended only in the last months of 1997.",
+"say": "All this time, the company had lost money every year since it started, and that run of losses ended only in the last months of nineteen ninety-seven."
 },
 {
-"p": 19,
+"p": 18,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Pie, 1997: STB 63%, DIAMOND 31%, the rest 6%. Source: IPO prospectus, Risk Factors.",
@@ -240,39 +224,31 @@
 "say": "That year, two companies that made graphics boards bought sixty-three and thirty-one percent of everything NVIDIA sold."
 },
 {
+"p": 19,
+"s": 0,
+"sec": "Chapter 1: Bet one, a chip for games",
+"vis": "Ticker tape: NVDA, 22 JAN 1999; then a GeForce 256 box, tag AUGUST 1999, with NVIDIA's own words on a card. Source: NVIDIA 10-K, fiscal 2000.",
+"text": "Its shares began trading on 22 January 1999, and later that year came the GeForce 256, which NVIDIA called \"the world's first GPU\", short for graphics processing unit.",
+"say": "Its shares began trading on twenty-two January nineteen ninety-nine, and later that year came the GeForce two fifty-six which NVIDIA called the world's first GPU, short for graphics processing unit."
+},
+{
 "p": 20,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
-"vis": "Ticker tape: NVDA, 22 JAN 1999; then a GeForce 256 box with NVIDIA's own words on a card. Source: NVIDIA 10-K, fiscal 2000.",
-"text": "Its shares began trading on 22 January 1999.",
-"say": "Its shares began trading on twenty-two January nineteen ninety-nine."
+"vis": "Handshake card: MICROSOFT, 5 MAR 2000, $200M PAID IN ADVANCE; then a drawn Xbox. Source: NVIDIA 10-Ks, fiscal 2000 and fiscal 2003.",
+"text": "Then Microsoft, whose standard had beaten NVIDIA's, became a customer.",
+"say": "Then Microsoft, whose standard had beaten NVIDIA's, became a customer."
 },
 {
 "p": 20,
 "s": 1,
 "sec": "Chapter 1: Bet one, a chip for games",
-"vis": "Ticker tape: NVDA, 22 JAN 1999; then a GeForce 256 box with NVIDIA's own words on a card. Source: NVIDIA 10-K, fiscal 2000.",
-"text": "In August 1999 came the GeForce 256, which NVIDIA called \"the world's first GPU\", short for graphics processing unit.",
-"say": "In August nineteen ninety-nine came the GeForce two fifty-six which NVIDIA called the world's first GPU, short for graphics processing unit."
-},
-{
-"p": 21,
-"s": 0,
-"sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Handshake card: MICROSOFT, 5 MAR 2000, $200M PAID IN ADVANCE; then a drawn Xbox. Source: NVIDIA 10-Ks, fiscal 2000 and fiscal 2003.",
-"text": "Then the company whose standard had won became a customer.",
-"say": "Then the company whose standard had won became a customer."
+"text": "On 5 March 2000, it agreed to pay NVIDIA 200 million dollars in advance, against chip purchases and for a licence to NVIDIA's technology.",
+"say": "On five March two thousand, it agreed to pay NVIDIA two hundred million dollars in advance, against chip purchases and for a licence to NVIDIA's technology."
 },
 {
-"p": 21,
-"s": 1,
-"sec": "Chapter 1: Bet one, a chip for games",
-"vis": "Handshake card: MICROSOFT, 5 MAR 2000, $200M PAID IN ADVANCE; then a drawn Xbox. Source: NVIDIA 10-Ks, fiscal 2000 and fiscal 2003.",
-"text": "On 5 March 2000, Microsoft agreed to pay NVIDIA 200 million dollars in advance, against chip purchases and for a licence to NVIDIA's technology.",
-"say": "On five March two thousand, Microsoft agreed to pay NVIDIA two hundred million dollars in advance, against chip purchases and for a licence to NVIDIA's technology."
-},
-{
-"p": 21,
+"p": 20,
 "s": 2,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Handshake card: MICROSOFT, 5 MAR 2000, $200M PAID IN ADVANCE; then a drawn Xbox. Source: NVIDIA 10-Ks, fiscal 2000 and fiscal 2003.",
@@ -280,15 +256,15 @@
 "say": "The chips were for a product Microsoft was still developing, the Xbox games console."
 },
 {
-"p": 22,
+"p": 21,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
-"vis": "Five rising bars, fiscal 1999 to fiscal 2003: $158M to $1.91B; stamp 12x. Source: NVIDIA 10-Ks; our sum.",
-"text": "From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times, and the first bet, on games, had paid.",
-"say": "From fiscal nineteen ninety-nine, the year NVIDIA listed, to fiscal two thousand three, its sales grew about twelve times, and the first bet, on games, had paid."
+"vis": "Five rising bars, fiscal 1999 to fiscal 2003: $158M to $1.91B; tag FOUR YEARS AFTER LISTING; stamp 12x. Source: NVIDIA 10-Ks; our sum.",
+"text": "In the four years after it listed, NVIDIA's sales grew about 12 times, and the first bet had paid.",
+"say": "In the four years after it listed, NVIDIA's sales grew about twelve times, and the first bet had paid."
 },
 {
-"p": 23,
+"p": 22,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "Chalkboard: one long sum worked step by step on the left; a grid of many small sums lighting up at once on the right.",
@@ -296,7 +272,7 @@
 "say": "The second bet grew out of what made a graphics chip fast."
 },
 {
-"p": 23,
+"p": 22,
 "s": 1,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "Chalkboard: one long sum worked step by step on the left; a grid of many small sums lighting up at once on the right.",
@@ -304,55 +280,47 @@
 "say": "Instead of working through one long sum step by step, it works out a great many small sums at the same time."
 },
 {
-"p": 24,
+"p": 23,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "The grid of sums spreads beyond the game picture to other shapes. Source: NVIDIA 10-K, fiscal 2026.",
-"text": "NVIDIA calls that parallel processing.",
-"say": "NVIDIA calls that parallel processing."
+"text": "NVIDIA calls that parallel processing, and plenty of jobs besides games can be split up the same way, if programmers can get at the chip.",
+"say": "NVIDIA calls that parallel processing, and plenty of jobs besides games can be split up the same way, if programmers can get at the chip."
+},
+{
+"p": 24,
+"s": 0,
+"sec": "Chapter 2: Bet two, a chip anyone could program",
+"vis": "GeForce 8 box, NOVEMBER 2006; a code window showing C; small name card JENSEN HUANG, CEO. Source: NVIDIA 10-K, fiscal 2007; NVIDIA 10-K, fiscal 2026.",
+"text": "In November 2006, NVIDIA, still led by Huang, brought out its GeForce 8 chip together with CUDA.",
+"say": "In November two thousand six, NVIDIA, still led by Huang, brought out its GeForce eight chip together with CUDA."
 },
 {
 "p": 24,
 "s": 1,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "The grid of sums spreads beyond the game picture to other shapes. Source: NVIDIA 10-K, fiscal 2026.",
-"text": "Plenty of jobs besides games can be split up the same way, if programmers can get at the chip.",
-"say": "Plenty of jobs besides games can be split up the same way, if programmers can get at the chip."
+"vis": "GeForce 8 box, NOVEMBER 2006; a code window showing C; small name card JENSEN HUANG, CEO. Source: NVIDIA 10-K, fiscal 2007; NVIDIA 10-K, fiscal 2026.",
+"text": "For the first time, the company said, programmers could write programs for its graphics chips in the C language.",
+"say": "For the first time, the company said, programmers could write programs for its graphics chips in the C language."
 },
 {
 "p": 25,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "GeForce 8 box, NOVEMBER 2006; a code window showing C; small name card JENSEN HUANG, CEO. Source: NVIDIA 10-K, fiscal 2007; NVIDIA 10-K, fiscal 2026.",
-"text": "In November 2006, with Huang still its chief executive, NVIDIA brought out its GeForce 8 chip with something called CUDA.",
-"say": "In November two thousand six, with Huang still its chief executive, NVIDIA brought out its GeForce eight chip with something called CUDA."
+"vis": "Ledger card, step by step: RESEARCH FY2007-12 $4.86B; PROFIT FY2007-12 $1.98B; $4.86B \u00f7 $1.98B = 2.45. Source: NVIDIA 10-Ks; our sum.",
+"text": "While NVIDIA was building CUDA, what it spent on research ran far ahead of its profit.",
+"say": "While NVIDIA was building CUDA, what it spent on research ran far ahead of its profit."
 },
 {
 "p": 25,
 "s": 1,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "GeForce 8 box, NOVEMBER 2006; a code window showing C; small name card JENSEN HUANG, CEO. Source: NVIDIA 10-K, fiscal 2007; NVIDIA 10-K, fiscal 2026.",
-"text": "NVIDIA said it let programmers, for the first time, write programs in the C language for its graphics chips.",
-"say": "NVIDIA said it let programmers, for the first time, write programs in the C language for its graphics chips."
-},
-{
-"p": 26,
-"s": 0,
-"sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "Ledger card, step by step: RESEARCH FY2007-12 $4.86B; PROFIT FY2007-12 $1.98B; $4.86B \u00f7 $1.98B = 2.45. Source: NVIDIA 10-Ks; our sum.",
-"text": "While NVIDIA was building CUDA, its research bill ran far ahead of its profit.",
-"say": "While NVIDIA was building CUDA, its research bill ran far ahead of its profit."
+"text": "We added up NVIDIA's research spending over the six years to January 2012, from its annual reports, and then its profit over the same years.",
+"say": "We added up NVIDIA's research spending over the six years to January twenty twelve, from its annual reports, and then its profit over the same years."
 },
 {
-"p": 26,
-"s": 1,
-"sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "Ledger card, step by step: RESEARCH FY2007-12 $4.86B; PROFIT FY2007-12 $1.98B; $4.86B \u00f7 $1.98B = 2.45. Source: NVIDIA 10-Ks; our sum.",
-"text": "We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports, then its profit over the same six years.",
-"say": "We added up NVIDIA's research spending from fiscal two thousand seven to twenty twelve in its annual reports, then its profit over the same six years."
-},
-{
-"p": 26,
+"p": 25,
 "s": 2,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "Ledger card, step by step: RESEARCH FY2007-12 $4.86B; PROFIT FY2007-12 $1.98B; $4.86B \u00f7 $1.98B = 2.45. Source: NVIDIA 10-Ks; our sum.",
@@ -360,15 +328,15 @@
 "say": "Divide one by the other, and NVIDIA spent about two dollars and fifty cents on research for every dollar of profit."
 },
 {
-"p": 27,
+"p": 26,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "Small print card: ALL RESEARCH, NOT CUDA ALONE; loss years FISCAL 2009 (\u2212$30M) and FISCAL 2010 (\u2212$68M) marked red. Source: NVIDIA 10-Ks, fiscal 2010 and 2012.",
-"text": "That bill covers all of the company's research, not CUDA alone, and in two of those years NVIDIA lost money.",
-"say": "That bill covers all of the company's research, not CUDA alone, and in two of those years NVIDIA lost money."
+"text": "Those figures cover all of the company's research, not CUDA alone, and in two of those years NVIDIA lost money.",
+"say": "Those figures cover all of the company's research, not CUDA alone, and in two of those years NVIDIA lost money."
 },
 {
-"p": 28,
+"p": 27,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "The Taipei hall again; quote card. Source: NVIDIA blog, 26 May 2023.",
@@ -376,7 +344,7 @@
 "say": "Huang remembered those years in the same Taipei speech:"
 },
 {
-"p": 28,
+"p": 27,
 "s": 1,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "The Taipei hall again; quote card. Source: NVIDIA blog, 26 May 2023.",
@@ -384,7 +352,7 @@
 "say": "We suffered many years of poor performance."
 },
 {
-"p": 28,
+"p": 27,
 "s": 2,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "The Taipei hall again; quote card. Source: NVIDIA blog, 26 May 2023.",
@@ -392,7 +360,7 @@
 "say": "Our shareholders were skeptical of CUDA and preferred we improve profitability."
 },
 {
-"p": 29,
+"p": 28,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "University of Toronto lab, 2012; two graphics cards on a desk; a network of dots learning from a stack of labelled photos; tag ALEXNET. Source: Krizhevsky, Sutskever and Hinton, NIPS 2012; NVIDIA 10-K, fiscal 2026.",
@@ -400,7 +368,7 @@
 "say": "Then, in twenty twelve, three researchers at the University of Toronto built a neural network, a program that learns to recognise images from examples."
 },
 {
-"p": 30,
+"p": 29,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "Name cards appear beside three drawn researchers: ALEX KRIZHEVSKY, ILYA SUTSKEVER, GEOFFREY HINTON. Source: NIPS 2012 paper; NVIDIA 10-K, fiscal 2026.",
@@ -408,7 +376,7 @@
 "say": "They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now known as AlexNet."
 },
 {
-"p": 31,
+"p": 30,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "The network drawn as one block that splits across the two cards. Source: NIPS 2012 paper.",
@@ -416,39 +384,31 @@
 "say": "The team trained it on two NVIDIA graphics cards, and because the network was too big for one card, they split it across both."
 },
 {
+"p": 31,
+"s": 0,
+"sec": "Chapter 2: Bet two, a chip anyone could program",
+"vis": "Code scrolling; a web address card: CODE.GOOGLE.COM/P/CUDA-CONVNET; then a quote card from the paper. Source: NIPS 2012 paper, footnote 1 and text.",
+"text": "They wrote their own code for the training and published it as cuda-convnet.",
+"say": "They wrote their own code for the training and published it as cuda conv-net."
+},
+{
+"p": 31,
+"s": 1,
+"sec": "Chapter 2: Bet two, a chip anyone could program",
+"vis": "Code scrolling; a web address card: CODE.GOOGLE.COM/P/CUDA-CONVNET; then a quote card from the paper. Source: NIPS 2012 paper, footnote 1 and text.",
+"text": "In their paper, they said the results could improve \"by waiting for faster GPUs and bigger datasets to become available\".",
+"say": "In their paper, they said the results could improve by waiting for faster GPUs and bigger datasets to become available."
+},
+{
 "p": 32,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "Code scrolling; a web address card: CODE.GOOGLE.COM/P/CUDA-CONVNET. Source: NIPS 2012 paper, footnote 1.",
-"text": "They wrote their own code for the training and published it under the name cuda-convnet.",
-"say": "They wrote their own code for the training and published it under the name cuda conv-net."
+"vis": "Two error bars: 15.3% (AlexNet, short, red) and 26.2% (next best). Source: NIPS 2012 paper.",
+"text": "AlexNet won that year's ImageNet contest with an error rate of 15.3 percent, against 26.2 percent for the next best entry.",
+"say": "AlexNet won that year's ImageNet contest with an error rate of fifteen point three percent, against twenty-six point two percent for the next best entry."
 },
 {
 "p": 33,
-"s": 0,
-"sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "Quote card from the paper. Source: NIPS 2012 paper.",
-"text": "Their paper even said the results could improve \"by waiting for faster GPUs and bigger datasets to become available\".",
-"say": "Their paper even said the results could improve by waiting for faster GPUs and bigger datasets to become available."
-},
-{
-"p": 34,
-"s": 0,
-"sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "Two error bars: 15.3% (AlexNet, short, red) and 26.2% (next best). Source: NIPS 2012 paper.",
-"text": "AlexNet won that year's ImageNet contest.",
-"say": "AlexNet won that year's ImageNet contest."
-},
-{
-"p": 34,
-"s": 1,
-"sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "Two error bars: 15.3% (AlexNet, short, red) and 26.2% (next best). Source: NIPS 2012 paper.",
-"text": "Its error rate was 15.3 percent, against 26.2 percent for the next best entry.",
-"say": "Its error rate was fifteen point three percent, against twenty-six point two percent for the next best entry."
-},
-{
-"p": 35,
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "Back to the two cards on the lab desk; zoom in; stamp TRAINED ON NVIDIA; page crop from the fiscal 2026 annual report, \"BIG BANG\" highlighted. Source: NVIDIA 10-K, fiscal 2026.",
@@ -456,71 +416,55 @@
 "say": "NVIDIA's annual report now calls that win the Big Bang moment of AI."
 },
 {
-"p": 35,
+"p": 33,
 "s": 1,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "Back to the two cards on the lab desk; zoom in; stamp TRAINED ON NVIDIA; page crop from the fiscal 2026 annual report, \"BIG BANG\" highlighted. Source: NVIDIA 10-K, fiscal 2026.",
-"text": "It says that CUDA, launched in 2006, opened up its chips' parallel power, \"paving the way for the emergence of modern AI\".",
-"say": "It says that CUDA, launched in two thousand six, opened up its chips' parallel power, paving the way for the emergence of modern AI."
+"text": "It says that CUDA opened up its chips' parallel power, \"paving the way for the emergence of modern AI\".",
+"say": "It says that CUDA opened up its chips' parallel power, paving the way for the emergence of modern AI."
+},
+{
+"p": 34,
+"s": 0,
+"sec": "Chapter 3: Bet three, the data centre",
+"vis": "Pie, fiscal 2014: data-centre slice about 5% ($199M of $4.13B); tag FIRST FULL YEAR AFTER ALEXNET'S WIN. Source: NVIDIA 10-K, fiscal 2016; our sum.",
+"text": "The third bet was the data centre.",
+"say": "The third bet was the data centre."
+},
+{
+"p": 34,
+"s": 1,
+"sec": "Chapter 3: Bet three, the data centre",
+"vis": "Pie, fiscal 2014: data-centre slice about 5% ($199M of $4.13B); tag FIRST FULL YEAR AFTER ALEXNET'S WIN. Source: NVIDIA 10-K, fiscal 2016; our sum.",
+"text": "In the first full year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales.",
+"say": "In the first full year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales."
+},
+{
+"p": 35,
+"s": 0,
+"sec": "Chapter 3: Bet three, the data centre",
+"vis": "Drawn DGX-1 machine, 5 APRIL 2016; NVIDIA's own words on a card; tag ON SALE IN THE US FROM JUNE 2016 (FISCAL 2017). Source: NVIDIA newsroom, 5 Apr 2016.",
+"text": "Then, on 5 April 2016, NVIDIA unveiled the DGX-1, which it billed as \"the world's first deep learning supercomputer\", built for AI that learns from large amounts of data.",
+"say": "Then, on five April twenty sixteen, NVIDIA unveiled the D-G-X one which it billed as the world's first deep learning supercomputer, built for AI that learns from large amounts of data."
 },
 {
 "p": 36,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
-"vis": "Pie, fiscal 2014: data-centre slice about 5% ($199M of $4.13B). Source: NVIDIA 10-K, fiscal 2016; our sum.",
-"text": "The third bet was the data centre, and at first it barely showed.",
-"say": "The third bet was the data centre, and at first it barely showed."
-},
-{
-"p": 36,
-"s": 1,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Pie, fiscal 2014: data-centre slice about 5% ($199M of $4.13B). Source: NVIDIA 10-K, fiscal 2016; our sum.",
-"text": "In the fiscal year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales.",
-"say": "In the fiscal year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales."
+"vis": "Quote card with a name card JENSEN HUANG, CO-FOUNDER AND CEO. Source: NVIDIA newsroom, 5 Apr 2016.",
+"text": "Huang said that day, \"Artificial intelligence is the most far-reaching technological advancement in our lifetime\".",
+"say": "Huang said that day, Artificial intelligence is the most far-reaching technological advancement in our lifetime."
 },
 {
 "p": 37,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
-"vis": "Drawn DGX-1 machine, 5 APRIL 2016; NVIDIA's own words on a card; tag ON SALE IN THE US FROM JUNE 2016 (FISCAL 2017). Source: NVIDIA newsroom, 5 Apr 2016.",
-"text": "On 5 April 2016, NVIDIA unveiled the DGX-1, a machine for deep learning, the kind of AI that learns from large amounts of data.",
-"say": "On five April twenty sixteen, NVIDIA unveiled the D-G-X one a machine for deep learning, the kind of AI that learns from large amounts of data."
-},
-{
-"p": 37,
-"s": 1,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Drawn DGX-1 machine, 5 APRIL 2016; NVIDIA's own words on a card; tag ON SALE IN THE US FROM JUNE 2016 (FISCAL 2017). Source: NVIDIA newsroom, 5 Apr 2016.",
-"text": "NVIDIA called it \"the world's first deep learning supercomputer\".",
-"say": "NVIDIA called it the world's first deep learning supercomputer."
+"vis": "Server racks joined by glowing cables; lettering MELLANOX, ANNOUNCED 11 MARCH 2019 (AGREEMENT SIGNED 10 MARCH). Source: NVIDIA release and 8-K, March 2019.",
+"text": "In March 2019, NVIDIA announced that it had agreed to buy Mellanox, which made the networking equipment that links computers inside a data centre.",
+"say": "In March twenty nineteen, NVIDIA announced that it had agreed to buy Mellanox, which made the networking equipment that links computers inside a data centre."
 },
 {
 "p": 38,
-"s": 0,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Quote card with a name card JENSEN HUANG, CEO. Source: NVIDIA newsroom, 5 Apr 2016.",
-"text": "Huang, NVIDIA's co-founder and chief executive, said that day, \"Artificial intelligence is the most far-reaching technological advancement in our lifetime\".",
-"say": "Huang, NVIDIA's co-founder and chief executive, said that day, Artificial intelligence is the most far-reaching technological advancement in our lifetime."
-},
-{
-"p": 39,
-"s": 0,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Server racks joined by glowing cables; lettering MELLANOX, ANNOUNCED 11 MARCH 2019 (AGREEMENT SIGNED 10 MARCH). Source: NVIDIA release and 8-K, March 2019.",
-"text": "Then, on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox.",
-"say": "Then, on eleven March twenty nineteen, NVIDIA announced it had agreed to buy Mellanox."
-},
-{
-"p": 39,
-"s": 1,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Server racks joined by glowing cables; lettering MELLANOX, ANNOUNCED 11 MARCH 2019 (AGREEMENT SIGNED 10 MARCH). Source: NVIDIA release and 8-K, March 2019.",
-"text": "Mellanox made the networking equipment that links computers inside a data centre.",
-"say": "Mellanox made the networking equipment that links computers inside a data centre."
-},
-{
-"p": 40,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "NVIDIA's cash pile, $7.42B (27 Jan 2019); the price, about $6.9B, takes 93% of it; side card 59% OF A YEAR'S SALES; tag SALES FELL 7% IN FISCAL 2020, THE YEAR OF THE DEAL. Source: NVIDIA 10-K fiscal 2019, Mellanox release; our sum.",
@@ -528,23 +472,23 @@
 "say": "The price came to ninety-three percent of all the cash and securities NVIDIA had at its last year-end."
 },
 {
-"p": 40,
+"p": 38,
 "s": 1,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "NVIDIA's cash pile, $7.42B (27 Jan 2019); the price, about $6.9B, takes 93% of it; side card 59% OF A YEAR'S SALES; tag SALES FELL 7% IN FISCAL 2020, THE YEAR OF THE DEAL. Source: NVIDIA 10-K fiscal 2019, Mellanox release; our sum.",
-"text": "And in the fiscal year the deal was announced, NVIDIA's own sales fell.",
-"say": "And in the fiscal year the deal was announced, NVIDIA's own sales fell."
+"text": "And over the financial year in which the deal was announced, NVIDIA's sales fell.",
+"say": "And over the financial year in which the deal was announced, NVIDIA's sales fell."
 },
 {
-"p": 41,
+"p": 39,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Quote card with a name card JENSEN HUANG, CEO. Source: NVIDIA release, 11 Mar 2019. Small tag: COMPLETED 27 APR 2020, $7.13B.",
-"text": "Huang gave his reason in the announcement:",
-"say": "Huang gave his reason in the announcement:"
+"text": "Huang explained the purchase at the time:",
+"say": "Huang explained the purchase at the time:"
 },
 {
-"p": 41,
+"p": 39,
 "s": 1,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Quote card with a name card JENSEN HUANG, CEO. Source: NVIDIA release, 11 Mar 2019. Small tag: COMPLETED 27 APR 2020, $7.13B.",
@@ -552,95 +496,71 @@
 "say": "AI and data science were fueling skyrocketing demand on the world's datacenters."
 },
 {
-"p": 42,
+"p": 40,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
-"vis": "Second quote card, same release; a drawn data hall of many computers joined by cables into one machine; small card NODES = COMPUTERS, FABRICS = NETWORKS (our plain words). Source: NVIDIA release, 11 Mar 2019.",
-"text": "Meeting that demand, he said, would take designs that \"connect vast numbers of fast computing nodes over intelligent networking fabrics\".",
-"say": "Meeting that demand, he said, would take designs that connect vast numbers of fast computing nodes over intelligent networking fabrics."
+"vis": "Same release, no quotation marks on screen: a drawn data hall of many computers joined by cables into one machine; small card NODES = COMPUTERS, FABRICS = NETWORKS (our plain words). Source: NVIDIA release, 11 Mar 2019.",
+"text": "Meeting that demand, he said, would take designs that connect vast numbers of fast computers over intelligent networks.",
+"say": "Meeting that demand, he said, would take designs that connect vast numbers of fast computers over intelligent networks."
 },
 {
-"p": 42,
-"s": 1,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Second quote card, same release; a drawn data hall of many computers joined by cables into one machine; small card NODES = COMPUTERS, FABRICS = NETWORKS (our plain words). Source: NVIDIA release, 11 Mar 2019.",
-"text": "Nodes are computers, and fabrics are networks.",
-"say": "Nodes are computers, and fabrics are networks."
-},
-{
-"p": 43,
-"s": 0,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Callback: the AlexNet block from chapter 2, split across its two cards, set beside the data hall; tag 2012. Source: NIPS 2012 paper.",
-"text": "Back in 2012, AlexNet had been too big for one graphics card, and its makers had split it across two.",
-"say": "Back in twenty twelve, AlexNet had been too big for one graphics card, and its makers had split it across two."
-},
-{
-"p": 44,
+"p": 41,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "A far bigger deal card slides in: ARM, FROM SOFTBANK, 13 SEP 2020, VALUED AT $40 BILLION; side tag $2B CASH AT SIGNING. Source: NVIDIA and SoftBank release and NVIDIA 8-K, Sep 2020.",
-"text": "On 13 September 2020, NVIDIA went after a deal far bigger than Mellanox.",
-"say": "On thirteen September twenty twenty, NVIDIA went after a deal far bigger than Mellanox."
+"text": "NVIDIA then went after something far bigger than Mellanox.",
+"say": "NVIDIA then went after something far bigger than Mellanox."
 },
 {
-"p": 44,
+"p": 41,
 "s": 1,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "A far bigger deal card slides in: ARM, FROM SOFTBANK, 13 SEP 2020, VALUED AT $40 BILLION; side tag $2B CASH AT SIGNING. Source: NVIDIA and SoftBank release and NVIDIA 8-K, Sep 2020.",
-"text": "It agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars.",
-"say": "It agreed to buy the processor designer Arm from SoftBank, in a deal valued at forty billion dollars."
+"text": "On 13 September 2020, it agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars.",
+"say": "On thirteen September twenty twenty, it agreed to buy the processor designer Arm from SoftBank, in a deal valued at forty billion dollars."
 },
 {
-"p": 45,
+"p": 42,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "The deal card is stamped TERMINATED, 8 FEB 2022; side cards SOFTBANK KEEPS THE $1.25B PREPAID (OF $2B PAID AT SIGNING); NVIDIA KEEPS ITS 20-YEAR ARM LICENCE. Source: NVIDIA 8-K, 8 Feb 2022.",
-"text": "On 8 February 2022, the two sides called the deal off \"because of significant regulatory challenges\".",
-"say": "On eight February twenty twenty-two, the two sides called the deal off because of significant regulatory challenges."
+"text": "It never went through.",
+"say": "It never went through."
 },
 {
-"p": 45,
+"p": 42,
 "s": 1,
+"sec": "Chapter 3: Bet three, the data centre",
+"vis": "The deal card is stamped TERMINATED, 8 FEB 2022; side cards SOFTBANK KEEPS THE $1.25B PREPAID (OF $2B PAID AT SIGNING); NVIDIA KEEPS ITS 20-YEAR ARM LICENCE. Source: NVIDIA 8-K, 8 Feb 2022.",
+"text": "The two sides called it off on 8 February 2022, \"because of significant regulatory challenges\".",
+"say": "The two sides called it off on eight February twenty twenty-two, because of significant regulatory challenges."
+},
+{
+"p": 42,
+"s": 2,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "The deal card is stamped TERMINATED, 8 FEB 2022; side cards SOFTBANK KEEPS THE $1.25B PREPAID (OF $2B PAID AT SIGNING); NVIDIA KEEPS ITS 20-YEAR ARM LICENCE. Source: NVIDIA 8-K, 8 Feb 2022.",
 "text": "SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its licence to use Arm's designs.",
 "say": "SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its licence to use Arm's designs."
 },
 {
-"p": 46,
+"p": 43,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Cards drop in one by one: COST OF THE ENDED ARM DEAL $1.35B, FISCAL 2023; GAMING SALES \u221227%; INVENTORY CHARGES $2.17B; GROSS MARGIN 64.9% TO 56.9%. Source: NVIDIA 10-K, fiscal 2023.",
-"text": "NVIDIA counted the money it lost on the deal as a cost in the year to January 2023.",
-"say": "NVIDIA counted the money it lost on the deal as a cost in the year to January twenty twenty-three."
+"text": "NVIDIA counted the money it lost on the deal as a cost in the year to January 2023, when its old business was sagging too.",
+"say": "NVIDIA counted the money it lost on the deal as a cost in the year to January twenty twenty-three, when its old business was sagging too."
 },
 {
-"p": 46,
+"p": 43,
 "s": 1,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Cards drop in one by one: COST OF THE ENDED ARM DEAL $1.35B, FISCAL 2023; GAMING SALES \u221227%; INVENTORY CHARGES $2.17B; GROSS MARGIN 64.9% TO 56.9%. Source: NVIDIA 10-K, fiscal 2023.",
-"text": "In the same year, its old business sagged.",
-"say": "In the same year, its old business sagged."
+"text": "As the economy changed, the partners who sell its gaming cards were left with too much stock, so NVIDIA offered them special pricing and shipped them fewer chips.",
+"say": "As the economy changed, the partners who sell its gaming cards were left with too much stock, so NVIDIA offered them special pricing and shipped them fewer chips."
 },
 {
-"p": 46,
-"s": 2,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Cards drop in one by one: COST OF THE ENDED ARM DEAL $1.35B, FISCAL 2023; GAMING SALES \u221227%; INVENTORY CHARGES $2.17B; GROSS MARGIN 64.9% TO 56.9%. Source: NVIDIA 10-K, fiscal 2023.",
-"text": "The partners who sell NVIDIA's gaming cards were left with too much stock as the economy changed.",
-"say": "The partners who sell NVIDIA's gaming cards were left with too much stock as the economy changed."
-},
-{
-"p": 46,
-"s": 3,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Cards drop in one by one: COST OF THE ENDED ARM DEAL $1.35B, FISCAL 2023; GAMING SALES \u221227%; INVENTORY CHARGES $2.17B; GROSS MARGIN 64.9% TO 56.9%. Source: NVIDIA 10-K, fiscal 2023.",
-"text": "So NVIDIA offered them special pricing and shipped them fewer chips.",
-"say": "So NVIDIA offered them special pricing and shipped them fewer chips."
-},
-{
-"p": 47,
+"p": 44,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Profit bar halves; stamp PROFIT DOWN 55%, $9.75B TO $4.37B. Source: NVIDIA 10-K, fiscal 2023.",
@@ -648,55 +568,55 @@
 "say": "Its profit for the year fell by more than half."
 },
 {
-"p": 48,
+"p": 45,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Two bars cross: gaming falling, data centre rising; tag FISCAL 2023, FIRST TIME IN NVIDIA'S MARKET FIGURES (THEY GO BACK TO FISCAL 2014). Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check.",
-"text": "That same year, data centres outsold gaming for the first time in NVIDIA's market figures, which go back to fiscal 2014.",
-"say": "That same year, data centres outsold gaming for the first time in NVIDIA's market figures, which go back to fiscal twenty fourteen."
+"text": "Yet in the same year, for the first time in NVIDIA's market figures, which go back to the year to January 2014, data centres outsold gaming.",
+"say": "Yet in the same year, for the first time in NVIDIA's market figures, which go back to the year to January twenty fourteen, data centres outsold gaming."
+},
+{
+"p": 46,
+"s": 0,
+"sec": "Chapter 4: The quarter it paid",
+"vis": "Release crop, 22 FEB 2023, the quarter's line highlighted: $6.05B, DOWN 21%. Source: NVIDIA results release, 22 Feb 2023.",
+"text": "NVIDIA reported that year's results on 22 February 2023, and its sales for the last three months were down on a year earlier.",
+"say": "NVIDIA reported that year's results on twenty-two February twenty twenty-three, and its sales for the last three months were down on a year earlier."
+},
+{
+"p": 47,
+"s": 0,
+"sec": "Chapter 4: The quarter it paid",
+"vis": "Same release, Huang's line highlighted; name card JENSEN HUANG; small card INFLECTION POINT = A TURNING POINT. Source: same release.",
+"text": "In the same release, though, Huang said, \"AI is at an inflection point\".",
+"say": "In the same release, though, Huang said, AI is at an inflection point."
+},
+{
+"p": 48,
+"s": 0,
+"sec": "Chapter 4: The quarter it paid",
+"vis": "A drawn H100 chip, then an AI supercomputer around it, stamped FULL PRODUCTION; cards GENERATIVE AI, LARGE LANGUAGE MODELS. Source: same release; NVIDIA 10-K, fiscal 2023.",
+"text": "He pointed to generative AI and large language models.",
+"say": "He pointed to generative AI and large language models."
+},
+{
+"p": 48,
+"s": 1,
+"sec": "Chapter 4: The quarter it paid",
+"vis": "A drawn H100 chip, then an AI supercomputer around it, stamped FULL PRODUCTION; cards GENERATIVE AI, LARGE LANGUAGE MODELS. Source: same release; NVIDIA 10-K, fiscal 2023.",
+"text": "NVIDIA's AI supercomputer was in full production, he said, built around the H100, its new flagship chip.",
+"say": "NVIDIA's AI supercomputer was in full production, he said, built around the H one hundred its new flagship chip."
 },
 {
 "p": 49,
 "s": 0,
 "sec": "Chapter 4: The quarter it paid",
-"vis": "Release crop, 22 FEB 2023, the quarter's line highlighted: $6.05B, DOWN 21%. Source: NVIDIA results release, 22 Feb 2023.",
-"text": "On 22 February 2023, NVIDIA reported that year's results, and its sales for the last three months were down on a year earlier.",
-"say": "On twenty-two February twenty twenty-three, NVIDIA reported that year's results, and its sales for the last three months were down on a year earlier."
+"vis": "Quote card, 24 MAY 2023, name card JENSEN HUANG; two arrows labelled ACCELERATED COMPUTING and GENERATIVE AI. Source: NVIDIA release, 24 May 2023.",
+"text": "Three months later, Huang said the computer industry was going through \"two simultaneous transitions\", accelerated computing and generative AI.",
+"say": "Three months later, Huang said the computer industry was going through two simultaneous transitions, accelerated computing and generative AI."
 },
 {
 "p": 50,
-"s": 0,
-"sec": "Chapter 4: The quarter it paid",
-"vis": "Same release, Huang's line highlighted; name card JENSEN HUANG; small card INFLECTION POINT = A TURNING POINT. Source: same release.",
-"text": "In the same release, though, Huang said, \"AI is at an inflection point\", which means a turning point.",
-"say": "In the same release, though, Huang said, AI is at an inflection point, which means a turning point."
-},
-{
-"p": 51,
-"s": 0,
-"sec": "Chapter 4: The quarter it paid",
-"vis": "A drawn H100 chip, then an AI supercomputer around it, stamped FULL PRODUCTION; cards GENERATIVE AI, LARGE LANGUAGE MODELS. Source: same release; NVIDIA 10-K, fiscal 2023.",
-"text": "He pointed to generative AI and large language models, and said NVIDIA's new AI supercomputer was in full production.",
-"say": "He pointed to generative AI and large language models, and said NVIDIA's new AI supercomputer was in full production."
-},
-{
-"p": 51,
-"s": 1,
-"sec": "Chapter 4: The quarter it paid",
-"vis": "A drawn H100 chip, then an AI supercomputer around it, stamped FULL PRODUCTION; cards GENERATIVE AI, LARGE LANGUAGE MODELS. Source: same release; NVIDIA 10-K, fiscal 2023.",
-"text": "That machine was built around the H100, NVIDIA's new flagship chip.",
-"say": "That machine was built around the H one hundred NVIDIA's new flagship chip."
-},
-{
-"p": 52,
-"s": 0,
-"sec": "Chapter 4: The quarter it paid",
-"vis": "Quote card, 24 MAY 2023, name card JENSEN HUANG; two arrows labelled ACCELERATED COMPUTING and GENERATIVE AI. Source: NVIDIA release, 24 May 2023.",
-"text": "Three months later, on 24 May 2023, Huang said the computer industry was going through \"two simultaneous transitions\", accelerated computing and generative AI.",
-"say": "Three months later, on twenty-four May twenty twenty-three, Huang said the computer industry was going through two simultaneous transitions, accelerated computing and generative AI."
-},
-{
-"p": 53,
 "s": 0,
 "sec": "Chapter 4: The quarter it paid",
 "vis": "Forecast bar: $11.00B NEXT QUARTER, beside $7.19B JUST REPORTED; tag 1.53x = HALF AS MUCH AGAIN (our sum). Source: NVIDIA release, 24 May 2023.",
@@ -704,7 +624,7 @@
 "say": "The same day, NVIDIA forecast eleven billion dollars of sales for its next quarter, far above the quarter it had just reported."
 },
 {
-"p": 54,
+"p": 51,
 "s": 0,
 "sec": "Chapter 4: The quarter it paid",
 "vis": "The real bar shoots past the forecast line: $13.51B; tags 1.88x THE QUARTER BEFORE and 23% ABOVE THE FORECAST (our sums). Source: NVIDIA release, 23 Aug 2023.",
@@ -712,7 +632,7 @@
 "say": "When the real figure came out on twenty-three August twenty twenty-three, sales for those three months were thirteen point five billion dollars."
 },
 {
-"p": 54,
+"p": 51,
 "s": 1,
 "sec": "Chapter 4: The quarter it paid",
 "vis": "The real bar shoots past the forecast line: $13.51B; tags 1.88x THE QUARTER BEFORE and 23% ABOVE THE FORECAST (our sums). Source: NVIDIA release, 23 Aug 2023.",
@@ -720,15 +640,15 @@
 "say": "That was almost double the quarter before, and more than even NVIDIA had forecast."
 },
 {
-"p": 55,
+"p": 52,
 "s": 0,
 "sec": "Chapter 4: The quarter it paid",
 "vis": "Quote card, 23 AUG 2023, name card JENSEN HUANG. Source: same release.",
-"text": "\"The race is on to adopt generative AI,\" Huang said that day.",
-"say": "The race is on to adopt generative AI, Huang said that day."
+"text": "\"The race is on to adopt generative AI,\" Huang said as the figures came out.",
+"say": "The race is on to adopt generative AI, Huang said as the figures came out."
 },
 {
-"p": 56,
+"p": 53,
 "s": 0,
 "sec": "Chapter 4: The quarter it paid",
 "vis": "Timeline: 2006 CUDA, 2016 DGX-1, 2019 MELLANOX, then 2023 THE QUARTER; on screen $7.19B TO $18.12B IN TWO QUARTERS. Source: NVIDIA releases; our sum.",
@@ -736,23 +656,23 @@
 "say": "The jump looked like an overnight success, but it came after CUDA in two thousand six, the D-G-X one in twenty sixteen and Mellanox in twenty nineteen."
 },
 {
-"p": 57,
+"p": 54,
 "s": 0,
 "sec": "Chapter 4: The quarter it paid",
 "vis": "Callback: the chalkboard of many small sums from chapter 2, now labelled TRAINING AN AI. Source: NVIDIA 10-K, fiscal 2026.",
-"text": "Training an AI is the same many-sums-at-once work that graphics chips were built for.",
-"say": "Training an AI is the same many-sums-at-once work that graphics chips were built for."
+"text": "Training an AI is the same work of many small sums at once that graphics chips were built for.",
+"say": "Training an AI is the same work of many small sums at once that graphics chips were built for."
 },
 {
-"p": 58,
+"p": 55,
 "s": 0,
 "sec": "Chapter 4: The quarter it paid",
 "vis": "Drawn buildings of large cloud providers; pie: MORE THAN HALF OF DATA-CENTRE SALES, LAST QUARTER OF FISCAL 2024. Source: NVIDIA 10-K, fiscal 2024.",
-"text": "By the last quarter of fiscal 2024, the biggest buyers were large cloud providers, which use the computing power themselves and rent it out.",
-"say": "By the last quarter of fiscal twenty twenty-four, the biggest buyers were large cloud providers, which use the computing power themselves and rent it out."
+"text": "In the three months to January 2024, the biggest buyers were large cloud providers, which use the computing power themselves and rent it out.",
+"say": "In the three months to January twenty twenty-four, the biggest buyers were large cloud providers, which use the computing power themselves and rent it out."
 },
 {
-"p": 59,
+"p": 56,
 "s": 0,
 "sec": "Chapter 5: Where the money goes",
 "vis": "Analyst 07 thinking at a fork in the road: two signs, WHERE IT GOES / WHO IT COMES FROM; a stream of coins arriving from the cloud buildings.",
@@ -760,7 +680,7 @@
 "say": "With that much money coming in, where does it all go?"
 },
 {
-"p": 60,
+"p": 57,
 "s": 0,
 "sec": "Chapter 5: Where the money goes",
 "vis": "Our chart draws itself on newsprint, fiscal 2017 to 2026: sales, profit and research lines (labelled steps so $6.9B and $215.9B both read); step card beside it: $215.938B \u00f7 $6.910B = 31.25, THE 31x IN OUR TITLE, ABOUT 47% A YEAR. Source: NVIDIA 10-Ks from SEC EDGAR, pulled by us on 14 Dec 2026; our sum.",
@@ -768,127 +688,87 @@
 "say": "To find out, we built our own chart from the reports NVIDIA files with the U.S. Securities and Exchange Commission."
 },
 {
-"p": 60,
+"p": 57,
 "s": 1,
 "sec": "Chapter 5: Where the money goes",
 "vis": "Our chart draws itself on newsprint, fiscal 2017 to 2026: sales, profit and research lines (labelled steps so $6.9B and $215.9B both read); step card beside it: $215.938B \u00f7 $6.910B = 31.25, THE 31x IN OUR TITLE, ABOUT 47% A YEAR. Source: NVIDIA 10-Ks from SEC EDGAR, pulled by us on 14 Dec 2026; our sum.",
-"text": "It covers every fiscal year from 2017 to 2026.",
-"say": "It covers every fiscal year from twenty seventeen to twenty twenty-six."
+"text": "It covers the ten years to January 2026.",
+"say": "It covers the ten years to January twenty twenty-six."
+},
+{
+"p": 58,
+"s": 0,
+"sec": "Chapter 5: Where the money goes",
+"vis": "Profit line steepens; card: 56\u00a2 OF EVERY $1 OF SALES KEPT AS PROFIT, FISCAL 2026 (24\u00a2 IN FISCAL 2017). Source: NVIDIA 10-Ks; our sum.",
+"text": "Over those years, profit grew even faster than sales, and in the final one NVIDIA kept 56 cents of every dollar of sales as profit.",
+"say": "Over those years, profit grew even faster than sales, and in the final one NVIDIA kept fifty-six cents of every dollar of sales as profit."
+},
+{
+"p": 59,
+"s": 0,
+"sec": "Chapter 5: Where the money goes",
+"vis": "Two thin lines on the chart: GROSS MARGIN 58.8% TO 71.1%; RESEARCH 21.2% TO 8.6% OF SALES. Source: NVIDIA 10-Ks; our sum. Then ten share bars rise beside the chart, one a year: DATA-CENTRE SHARE OF SALES, 12% IN FISCAL 2017 TO 90% IN FISCAL 2026; a separate dated bar after them, apart from the ten: 93% IN THE QUARTER TO 25 OCT 2026, ON NVIDIA'S NEW GROUPING. Source: NVIDIA 10-Ks and 10-Q; our sum.",
+"text": "It helped that NVIDIA now keeps more of each sale after the cost of making its chips.",
+"say": "It helped that NVIDIA now keeps more of each sale after the cost of making its chips."
+},
+{
+"p": 59,
+"s": 1,
+"sec": "Chapter 5: Where the money goes",
+"vis": "Two thin lines on the chart: GROSS MARGIN 58.8% TO 71.1%; RESEARCH 21.2% TO 8.6% OF SALES. Source: NVIDIA 10-Ks; our sum. Then ten share bars rise beside the chart, one a year: DATA-CENTRE SHARE OF SALES, 12% IN FISCAL 2017 TO 90% IN FISCAL 2026; a separate dated bar after them, apart from the ten: 93% IN THE QUARTER TO 25 OCT 2026, ON NVIDIA'S NEW GROUPING. Source: NVIDIA 10-Ks and 10-Q; our sum.",
+"text": "And its research spending has grown more slowly than its sales.",
+"say": "And its research spending has grown more slowly than its sales."
+},
+{
+"p": 60,
+"s": 0,
+"sec": "Chapter 5: Where the money goes",
+"vis": "Coins leave a company vault and go back to a crowd of shareholders; tag BUYBACK.",
+"text": "NVIDIA has also handed money back to its shareholders by buying its own shares from them, which is called a buyback.",
+"say": "NVIDIA has also handed money back to its shareholders by buying its own shares from them, which is called a buyback."
 },
 {
 "p": 61,
 "s": 0,
 "sec": "Chapter 5: Where the money goes",
-"vis": "Profit line steepens; card: 56\u00a2 OF EVERY $1 OF SALES KEPT AS PROFIT, FISCAL 2026 (24\u00a2 IN FISCAL 2017). Source: NVIDIA 10-Ks; our sum.",
-"text": "Over those years, profit grew even faster than sales, and in fiscal 2026 NVIDIA kept 56 cents of every dollar of sales as profit.",
-"say": "Over those years, profit grew even faster than sales, and in fiscal twenty twenty-six NVIDIA kept fifty-six cents of every dollar of sales as profit."
+"vis": "Two stacks of coins: BUYBACKS $96.6B, the taller, and RESEARCH $65.1B, fiscal 2017 to 2026. Source: NVIDIA 10-Ks; our sum.",
+"text": "Over the same ten years, those buybacks added up to 96.6 billion dollars.",
+"say": "Over the same ten years, those buybacks added up to ninety-six point six billion dollars."
 },
 {
 "p": 62,
 "s": 0,
 "sec": "Chapter 5: Where the money goes",
-"vis": "Two thin lines on the chart: GROSS MARGIN 58.8% TO 71.1%; RESEARCH 21.2% TO 8.6% OF SALES. Source: NVIDIA 10-Ks; our sum.",
-"text": "Two things helped.",
-"say": "Two things helped."
+"vis": "Callback: chapter 2's ledger card returns beside the two stacks: RESEARCH $4.86B = 2.45x PROFIT $1.98B, FY2007-12 / BUYBACKS $96.6B = 1.48x RESEARCH $65.1B, FY2017-26. Source: NVIDIA 10-Ks; our sums.",
+"text": "Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit, and shareholders, as Huang said, were skeptical.",
+"say": "Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit, and shareholders, as Huang said, were skeptical."
 },
 {
 "p": 62,
 "s": 1,
 "sec": "Chapter 5: Where the money goes",
-"vis": "Two thin lines on the chart: GROSS MARGIN 58.8% TO 71.1%; RESEARCH 21.2% TO 8.6% OF SALES. Source: NVIDIA 10-Ks; our sum.",
-"text": "NVIDIA now keeps more of each sale after the cost of making its chips.",
-"say": "NVIDIA now keeps more of each sale after the cost of making its chips."
-},
-{
-"p": 62,
-"s": 2,
-"sec": "Chapter 5: Where the money goes",
-"vis": "Two thin lines on the chart: GROSS MARGIN 58.8% TO 71.1%; RESEARCH 21.2% TO 8.6% OF SALES. Source: NVIDIA 10-Ks; our sum.",
-"text": "And the research bill that once ran far ahead of its profit has grown more slowly than its sales.",
-"say": "And the research bill that once ran far ahead of its profit has grown more slowly than its sales."
+"vis": "Callback: chapter 2's ledger card returns beside the two stacks: RESEARCH $4.86B = 2.45x PROFIT $1.98B, FY2007-12 / BUYBACKS $96.6B = 1.48x RESEARCH $65.1B, FY2017-26. Source: NVIDIA 10-Ks; our sums.",
+"text": "Over these ten years, NVIDIA spent about one and a half times as much on buybacks as on research.",
+"say": "Over these ten years, NVIDIA spent about one and a half times as much on buybacks as on research."
 },
 {
 "p": 63,
 "s": 0,
-"sec": "Chapter 5: Where the money goes",
-"vis": "A share line climbs on the chart: DATA-CENTRE SHARE OF SALES, 12% IN FISCAL 2017 TO 90% IN FISCAL 2026; a separate dated bar beside it, not on the line: 93% IN THE QUARTER TO 25 OCT 2026, ON NVIDIA'S NEW GROUPING. Source: NVIDIA 10-Ks and 10-Q; our sum.",
-"text": "We also worked out, year by year, what share of sales came from data centres, and that line climbs almost to the top.",
-"say": "We also worked out, year by year, what share of sales came from data centres, and that line climbs almost to the top."
+"sec": "Chapter 6: Who the money comes from",
+"vis": "Two pies side by side: 1997 (63%, 31%) and FISCAL 2026 (22%, 14%, the rest). Source: IPO prospectus; NVIDIA 10-K, fiscal 2026. Tag: THE COMPARISON IS OURS.",
+"text": "NVIDIA still depends on a few big buyers, though far less than in 1997, when two board makers bought almost everything it sold.",
+"say": "NVIDIA still depends on a few big buyers, though far less than in nineteen ninety-seven, when two board makers bought almost everything it sold."
+},
+{
+"p": 63,
+"s": 1,
+"sec": "Chapter 6: Who the money comes from",
+"vis": "Two pies side by side: 1997 (63%, 31%) and FISCAL 2026 (22%, 14%, the rest). Source: IPO prospectus; NVIDIA 10-K, fiscal 2026. Tag: THE COMPARISON IS OURS.",
+"text": "In the year to January 2026, two direct customers bought 22 and 14 percent of all its sales.",
+"say": "In the year to January twenty twenty-six, two direct customers bought twenty-two and fourteen percent of all its sales."
 },
 {
 "p": 64,
-"s": 0,
-"sec": "Chapter 5: Where the money goes",
-"vis": "Coins leave a company vault and go back to a crowd of shareholders; tag BUYBACK.",
-"text": "NVIDIA has also paid money back to its shareholders through buybacks.",
-"say": "NVIDIA has also paid money back to its shareholders through buybacks."
-},
-{
-"p": 64,
-"s": 1,
-"sec": "Chapter 5: Where the money goes",
-"vis": "Coins leave a company vault and go back to a crowd of shareholders; tag BUYBACK.",
-"text": "A buyback is when a company spends its own cash buying its shares back from the investors who hold them.",
-"say": "A buyback is when a company spends its own cash buying its shares back from the investors who hold them."
-},
-{
-"p": 65,
-"s": 0,
-"sec": "Chapter 5: Where the money goes",
-"vis": "Two stacks of coins: BUYBACKS $96.6B, the taller, and RESEARCH $65.1B, fiscal 2017 to 2026. Source: NVIDIA 10-Ks; our sum.",
-"text": "Add up every year from fiscal 2017 to 2026, and NVIDIA spent 96.6 billion dollars buying back its own shares.",
-"say": "Add up every year from fiscal twenty seventeen to twenty twenty-six, and NVIDIA spent ninety-six point six billion dollars buying back its own shares."
-},
-{
-"p": 66,
-"s": 0,
-"sec": "Chapter 5: Where the money goes",
-"vis": "Callback: chapter 2's ledger card returns beside the two stacks: RESEARCH $4.86B = 2.45x PROFIT $1.98B, FY2007-12 / BUYBACKS $96.6B = 1.48x RESEARCH $65.1B, FY2017-26. Source: NVIDIA 10-Ks; our sums.",
-"text": "Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit.",
-"say": "Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit."
-},
-{
-"p": 66,
-"s": 1,
-"sec": "Chapter 5: Where the money goes",
-"vis": "Callback: chapter 2's ledger card returns beside the two stacks: RESEARCH $4.86B = 2.45x PROFIT $1.98B, FY2007-12 / BUYBACKS $96.6B = 1.48x RESEARCH $65.1B, FY2017-26. Source: NVIDIA 10-Ks; our sums.",
-"text": "Shareholders, Huang said, were skeptical.",
-"say": "Shareholders, Huang said, were skeptical."
-},
-{
-"p": 66,
-"s": 2,
-"sec": "Chapter 5: Where the money goes",
-"vis": "Callback: chapter 2's ledger card returns beside the two stacks: RESEARCH $4.86B = 2.45x PROFIT $1.98B, FY2007-12 / BUYBACKS $96.6B = 1.48x RESEARCH $65.1B, FY2017-26. Source: NVIDIA 10-Ks; our sums.",
-"text": "From fiscal 2017 to 2026, the money it spent on buybacks was about one and a half times its research bill.",
-"say": "From fiscal twenty seventeen to twenty twenty-six, the money it spent on buybacks was about one and a half times its research bill."
-},
-{
-"p": 67,
-"s": 0,
-"sec": "Chapter 6: Who the money comes from",
-"vis": "Two pies side by side: 1997 (63%, 31%) and FISCAL 2026 (22%, 14%, the rest). Source: IPO prospectus; NVIDIA 10-K, fiscal 2026. Tag: THE COMPARISON IS OURS.",
-"text": "As for who the money comes from, NVIDIA still depends on a few big buyers, though far less than in 1997.",
-"say": "As for who the money comes from, NVIDIA still depends on a few big buyers, though far less than in nineteen ninety-seven."
-},
-{
-"p": 67,
-"s": 1,
-"sec": "Chapter 6: Who the money comes from",
-"vis": "Two pies side by side: 1997 (63%, 31%) and FISCAL 2026 (22%, 14%, the rest). Source: IPO prospectus; NVIDIA 10-K, fiscal 2026. Tag: THE COMPARISON IS OURS.",
-"text": "Back then, two board makers bought almost everything it sold.",
-"say": "Back then, two board makers bought almost everything it sold."
-},
-{
-"p": 67,
-"s": 2,
-"sec": "Chapter 6: Who the money comes from",
-"vis": "Two pies side by side: 1997 (63%, 31%) and FISCAL 2026 (22%, 14%, the rest). Source: IPO prospectus; NVIDIA 10-K, fiscal 2026. Tag: THE COMPARISON IS OURS.",
-"text": "In fiscal 2026, two direct customers bought 22 and 14 percent of all its sales.",
-"say": "In fiscal twenty twenty-six, two direct customers bought twenty-two and fourteen percent of all its sales."
-},
-{
-"p": 68,
 "s": 0,
 "sec": "Chapter 6: Who the money comes from",
 "vis": "Card: DIRECT CUSTOMER = ANYONE BUYING STRAIGHT FROM NVIDIA, INCLUDING MANUFACTURERS THAT BUILD FOR OTHERS; two blank name tags. Source: NVIDIA 10-K, fiscal 2026.",
@@ -896,7 +776,7 @@
 "say": "A direct customer can also be a manufacturer building computers for someone else, so the report alone can't tell us who those two are."
 },
 {
-"p": 69,
+"p": 65,
 "s": 0,
 "sec": "Chapter 6: Who the money comes from",
 "vis": "Drawn chip-design teams inside three buildings, lettered ALPHABET, AMAZON, MICROSOFT, AND OTHERS. Source: NVIDIA 10-K, fiscal 2026.",
@@ -904,39 +784,31 @@
 "say": "NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft and others."
 },
 {
-"p": 70,
+"p": 66,
 "s": 0,
 "sec": "Chapter 6: Who the money comes from",
 "vis": "World map; export arrows stopped at a barrier. Source: NVIDIA 10-K, fiscal 2026.",
-"text": "Then there's trade.",
-"say": "Then there's trade."
+"text": "On top of that, NVIDIA's annual report describes three years of shifting and expanding export rules, which limit who it can serve outside the United States.",
+"say": "On top of that, NVIDIA's annual report describes three years of shifting and expanding export rules, which limit who it can serve outside the United States."
 },
 {
-"p": 70,
-"s": 1,
-"sec": "Chapter 6: Who the money comes from",
-"vis": "World map; export arrows stopped at a barrier. Source: NVIDIA 10-K, fiscal 2026.",
-"text": "NVIDIA has faced three years of shifting and expanding export rules, which limit who it can serve outside the United States.",
-"say": "NVIDIA has faced three years of shifting and expanding export rules, which limit who it can serve outside the United States."
-},
-{
-"p": 71,
+"p": 67,
 "s": 0,
 "sec": "Chapter 6: Who the money comes from",
 "vis": "Quote card from the export-rules risk paragraph. Source: NVIDIA 10-K, fiscal 2026, Item 1A.",
-"text": "It says those rules have already harmed its position.",
-"say": "It says those rules have already harmed its position."
+"text": "The company says those rules have already harmed its position.",
+"say": "The company says those rules have already harmed its position."
 },
 {
-"p": 71,
+"p": 67,
 "s": 1,
 "sec": "Chapter 6: Who the money comes from",
 "vis": "Quote card from the export-rules risk paragraph. Source: NVIDIA 10-K, fiscal 2026, Item 1A.",
-"text": "Over the long term, it warns, the harm will grow in several cases, among them if buyers turn to competitors or \"if customers develop their own internal solution\".",
-"say": "Over the long term, it warns, the harm will grow in several cases, among them if buyers turn to competitors or if customers develop their own internal solution."
+"text": "Over the long term, it warns, the harm will grow, for example if buyers turn to competitors, or \"if customers develop their own internal solution\".",
+"say": "Over the long term, it warns, the harm will grow, for example if buyers turn to competitors, or if customers develop their own internal solution."
 },
 {
-"p": 72,
+"p": 68,
 "s": 0,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Plain paper page; dated strip NOVEMBER 2026; Huang drawn in ink, neutral face, no caricature.",
@@ -944,55 +816,47 @@
 "say": "In November twenty twenty-six, the man who made the three bets stepped down and came back."
 },
 {
-"p": 73,
+"p": 69,
 "s": 0,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Date card: 8 NOV 2026, BOARD INVESTIGATION BEGINS; document crop: NVIDIA 10-Q for the quarter to 25 Oct 2026, the investigation sentence highlighted, the customer's name blanked; card 10-Q = QUARTERLY REPORT TO THE SEC. Source: NVIDIA 10-Q, signed 9 Dec 2026.",
-"text": "On 8 November 2026, NVIDIA's board began an independent investigation.",
-"say": "On eight November twenty twenty-six, NVIDIA's board began an independent investigation."
+"text": "On the 8th, NVIDIA's board began an independent investigation.",
+"say": "On the eighth, NVIDIA's board began an independent investigation."
 },
 {
-"p": 73,
+"p": 69,
 "s": 1,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Date card: 8 NOV 2026, BOARD INVESTIGATION BEGINS; document crop: NVIDIA 10-Q for the quarter to 25 Oct 2026, the investigation sentence highlighted, the customer's name blanked; card 10-Q = QUARTERLY REPORT TO THE SEC. Source: NVIDIA 10-Q, signed 9 Dec 2026.",
-"text": "NVIDIA's 10-Q is its quarterly report to the US regulator.",
-"say": "NVIDIA's ten-Q is its quarterly report to the U.S. regulator."
+"text": "NVIDIA's later quarterly report to the US regulator says the investigation concerns Huang's relationship with a former executive of a customer, and whether that relationship broke U.S. law or NVIDIA's own policies.",
+"say": "NVIDIA's later quarterly report to the U.S. regulator says the investigation concerns Huang's relationship with a former executive of a customer, and whether that relationship broke U.S. law or NVIDIA's own policies."
 },
 {
-"p": 73,
-"s": 2,
-"sec": "Chapter 7: November 2026, a dated report",
-"vis": "Date card: 8 NOV 2026, BOARD INVESTIGATION BEGINS; document crop: NVIDIA 10-Q for the quarter to 25 Oct 2026, the investigation sentence highlighted, the customer's name blanked; card 10-Q = QUARTERLY REPORT TO THE SEC. Source: NVIDIA 10-Q, signed 9 Dec 2026.",
-"text": "In it, NVIDIA says the investigation concerns Huang's relationship with a former executive of a customer, and whether it broke U.S. law or NVIDIA's own policies.",
-"say": "In it, NVIDIA says the investigation concerns Huang's relationship with a former executive of a customer, and whether it broke U.S. law or NVIDIA's own policies."
-},
-{
-"p": 74,
+"p": 70,
 "s": 0,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Date card: 11 NOV 2026, RESIGNATION ACCEPTED (release dated 12 Nov); name card COLETTE KRESS, INTERIM CEO. Source: 10-Q; NVIDIA release, 12 Nov 2026.",
-"text": "The board accepted his resignation on 11 November 2026, and the finance chief, Colette Kress, became interim chief executive.",
-"say": "The board accepted his resignation on eleven November twenty twenty-six, and the finance chief, Colette Kress, became interim chief executive."
+"text": "The board accepted his resignation on the 11th, and the finance chief, Colette Kress, became interim chief executive.",
+"say": "The board accepted his resignation on the eleventh, and the finance chief, Colette Kress, became interim chief executive."
 },
 {
-"p": 75,
+"p": 71,
 "s": 0,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Date card: 22 NOV 2026, REINSTATED, BOARD VOTE UNANIMOUS (release dated 23 Nov). Source: 10-Q; NVIDIA release, 23 Nov 2026.",
-"text": "Then, on 22 November 2026, NVIDIA's board voted unanimously to reinstate him.",
-"say": "Then, on twenty-two November twenty twenty-six, NVIDIA's board voted unanimously to reinstate him."
+"text": "Then, on the 22nd, the board voted unanimously to reinstate him.",
+"say": "Then, on the twenty-second, the board voted unanimously to reinstate him."
 },
 {
-"p": 76,
+"p": 72,
 "s": 0,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Date card: 9 DEC 2026, 10-Q SIGNED; our chart from chapter 5 returns unchanged, the 10-Q's sentence on misstatements beneath it. Source: NVIDIA 10-Q, signature page and Item 4.",
-"text": "In the 10-Q, which NVIDIA signed on 9 December 2026, the company also reported weaknesses in its financial controls.",
-"say": "In the ten-Q, which NVIDIA signed on nine December twenty twenty-six, the company also reported weaknesses in its financial controls."
+"text": "That quarterly report, signed on 9 December 2026, also reported weaknesses in NVIDIA's financial controls.",
+"say": "That quarterly report, signed on nine December twenty twenty-six, also reported weaknesses in NVIDIA's financial controls."
 },
 {
-"p": 76,
+"p": 72,
 "s": 1,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Date card: 9 DEC 2026, 10-Q SIGNED; our chart from chapter 5 returns unchanged, the 10-Q's sentence on misstatements beneath it. Source: NVIDIA 10-Q, signature page and Item 4.",
@@ -1000,7 +864,7 @@
 "say": "It says they did not change any of its past figures, so the numbers on our chart stand as filed."
 },
 {
-"p": 77,
+"p": 73,
 "s": 0,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Three plain status tags: NOT FINISHED; GOVERNMENT BODIES ALSO INVESTIGATING; LAWSUITS = CLAIMS, NOT FINDINGS. Source: NVIDIA release, 23 Nov 2026; 10-Q.",
@@ -1008,7 +872,7 @@
 "say": "The board's investigation is not finished, and no filing gives a date for its end."
 },
 {
-"p": 77,
+"p": 73,
 "s": 1,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Three plain status tags: NOT FINISHED; GOVERNMENT BODIES ALSO INVESTIGATING; LAWSUITS = CLAIMS, NOT FINDINGS. Source: NVIDIA release, 23 Nov 2026; 10-Q.",
@@ -1016,79 +880,47 @@
 "say": "Government bodies are also investigating, and the shareholder lawsuits that have been filed are claims, not findings."
 },
 {
-"p": 78,
+"p": 74,
 "s": 0,
 "sec": "Payoff",
 "vis": "The opening bar returns; three bet cards in a row, the third one glowing.",
-"text": "Whatever the investigation finds, the three bets are already in the filings.",
-"say": "Whatever the investigation finds, the three bets are already in the filings."
+"text": "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, for a buyer who had not yet arrived.",
+"say": "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, for a buyer who had not yet arrived."
 },
 {
-"p": 78,
+"p": 74,
 "s": 1,
-"sec": "Payoff",
-"vis": "The opening bar returns; three bet cards in a row, the third one glowing.",
-"text": "Three times, NVIDIA paid first for a buyer who had not arrived yet.",
-"say": "Three times, NVIDIA paid first for a buyer who had not arrived yet."
-},
-{
-"p": 78,
-"s": 2,
 "sec": "Payoff",
 "vis": "The opening bar returns; three bet cards in a row, the third one glowing.",
 "text": "When data-centre customers finally came, NVIDIA's sales beat even its own forecast, and over nine years they grew 31 times.",
 "say": "When data-centre customers finally came, NVIDIA's sales beat even its own forecast, and over nine years they grew thirty-one times."
 },
 {
-"p": 79,
+"p": 75,
 "s": 0,
 "sec": "Payoff",
 "vis": "Bar: $293.7B, NINE MONTHS TO 25 OCT 2026, beside $215.9B, ALL OF FISCAL 2026; calendar tag FISCAL 2027 ENDS 31 JAN 2027. Source: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026.",
-"text": "In the first nine months of its fiscal 2027, to October 2026, NVIDIA's sales reached 293.7 billion dollars.",
-"say": "In the first nine months of its fiscal twenty twenty-seven, to October twenty twenty-six, NVIDIA's sales reached two hundred and ninety-three point seven billion dollars."
+"text": "In the nine months to October 2026, NVIDIA's sales reached 293.7 billion dollars, already more than in the whole of the year before.",
+"say": "In the nine months to October twenty twenty-six, NVIDIA's sales reached two hundred and ninety-three point seven billion dollars, already more than in the whole of the year before."
 },
 {
-"p": 79,
+"p": 75,
 "s": 1,
 "sec": "Payoff",
 "vis": "Bar: $293.7B, NINE MONTHS TO 25 OCT 2026, beside $215.9B, ALL OF FISCAL 2026; calendar tag FISCAL 2027 ENDS 31 JAN 2027. Source: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026.",
-"text": "That's already more than in the whole of fiscal 2026, and the year still has a quarter to run.",
-"say": "That's already more than in the whole of fiscal twenty twenty-six, and the year still has a quarter to run."
+"text": "Its financial year ends on 31 January 2027, so the first thing to watch is the annual report that covers it, and the second is the board's investigation.",
+"say": "Its financial year ends on thirty-one January twenty twenty-seven, so the first thing to watch is the annual report that covers it, and the second is the board's investigation."
 },
 {
-"p": 79,
-"s": 2,
-"sec": "Payoff",
-"vis": "Bar: $293.7B, NINE MONTHS TO 25 OCT 2026, beside $215.9B, ALL OF FISCAL 2026; calendar tag FISCAL 2027 ENDS 31 JAN 2027. Source: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026.",
-"text": "That year ends on 31 January 2027, and the annual report that covers it is the first thing to watch.",
-"say": "That year ends on thirty-one January twenty twenty-seven, and the annual report that covers it is the first thing to watch."
-},
-{
-"p": 79,
-"s": 3,
-"sec": "Payoff",
-"vis": "Bar: $293.7B, NINE MONTHS TO 25 OCT 2026, beside $215.9B, ALL OF FISCAL 2026; calendar tag FISCAL 2027 ENDS 31 JAN 2027. Source: NVIDIA 10-Q; NVIDIA 10-K, fiscal 2026.",
-"text": "The second is the board's investigation, which no filing has yet put an end date on.",
-"say": "The second is the board's investigation, which no filing has yet put an end date on."
-},
-{
-"p": 80,
+"p": 76,
 "s": 0,
 "sec": "Payoff",
 "vis": "The 1993 Denny's booth again: the three young founders, a sketch of a graphics chip on a napkin; then a pie, DATA CENTRES 90% OF FISCAL 2026 SALES. Source: NVIDIA blog, 26 Sep 2023; NVIDIA 10-K, fiscal 2026; our sum.",
-"text": "In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal computers.",
-"say": "In nineteen ninety-three, three friends sat in a Denny's booth and planned a graphics chip for personal computers."
+"text": "In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal computers, and in the year to January 2026, 90 percent of their company's sales came from data centres.",
+"say": "In nineteen ninety-three, three friends sat in a Denny's booth and planned a graphics chip for personal computers, and in the year to January twenty twenty-six, ninety percent of their company's sales came from data centres."
 },
 {
-"p": 80,
-"s": 1,
-"sec": "Payoff",
-"vis": "The 1993 Denny's booth again: the three young founders, a sketch of a graphics chip on a napkin; then a pie, DATA CENTRES 90% OF FISCAL 2026 SALES. Source: NVIDIA blog, 26 Sep 2023; NVIDIA 10-K, fiscal 2026; our sum.",
-"text": "In fiscal 2026, 90 percent of NVIDIA's sales came from data centres.",
-"say": "In fiscal twenty twenty-six, ninety percent of NVIDIA's sales came from data centres."
-},
-{
-"p": 81,
+"p": 77,
 "s": 0,
 "sec": "Close",
 "vis": "End card: label logo and a comment prompt card; no next video is named. Held 15-20 s.",
@@ -1096,7 +928,7 @@
 "say": "Every figure in this video comes from a dated source shown on screen, and most of them come from NVIDIA's own filings."
 },
 {
-"p": 81,
+"p": 77,
 "s": 1,
 "sec": "Close",
 "vis": "End card: label logo and a comment prompt card; no next video is named. Held 15-20 s.",
@@ -1104,7 +936,7 @@
 "say": "Which of the three bets do you think took the most nerve, the game chips, CUDA or the data centre?"
 },
 {
-"p": 81,
+"p": 77,
 "s": 2,
 "sec": "Close",
 "vis": "End card: label logo and a comment prompt card; no next video is named. Held 15-20 s.",

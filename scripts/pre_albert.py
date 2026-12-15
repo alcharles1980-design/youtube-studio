@@ -65,7 +65,13 @@ def main():
             if len(voiced) != len(hook): bad.append(f'FRESH: voice/hook_sentences.json has {len(voiced)} voiced hook sentences but voice/lines.json has {len(hook)} lines in the Hook: voice the hook again')
             elif norm(' '.join(r['text'] for r in voiced)) != norm(' '.join(r['text'] for r in hook)): bad.append('FRESH: voice/hook_sentences.json (the voiced hook) no longer says what the hook lines in voice/lines.json say: voice the hook again')
             elif any('say' in x and norm(x['say']) != norm(y.get('say', '')) for x, y in zip(voiced, hook)): bad.append('FRESH: the spoken form ("say": years and numbers as read aloud) of the voiced hook differs from voice/lines.json: voice the hook again')
-            else: notes.append(f'hook voice compared with the {len(hook)} hook lines by content: same words' + ('' if all('say' in x for x in voiced) else ' (voiced file records no "say": spoken forms not compared)'))
+            elif not all('say' in x for x in voiced):
+                import datetime
+                made = datetime.date.fromtimestamp(hs.stat().st_mtime)
+                msg = f'voice/hook_sentences.json records no "say" (the spoken form that was voiced), so years and numbers read aloud are not compared (assemble.py records it from 15 Dec 2026): voice the hook again'
+                if made >= datetime.date(2026, 12, 15): bad.append('FRESH: ' + msg)
+                else: notes.append('WARN: ' + msg + f' (file made {made}, before 15 Dec 2026: a warning)')
+            else: notes.append(f'hook voice compared with the {len(hook)} hook lines by content and spoken form: same')
         else:
             notes.append('no voice/hook_sentences.json (or lines.json): hook files compared with script.md by modification time only')
             for n in need:

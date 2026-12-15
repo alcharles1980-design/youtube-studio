@@ -69,6 +69,14 @@ with tempfile.TemporaryDirectory() as d:
     (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(p=0, text=lines[0]['text'], say='y'), dict(p=0, text='A second hook line.', say='A second hook line.')]))
     rc, out = gate(str(v), str(vid), '--opening', '/')
     expect('spoken form' in out, 'a hook voiced from another spoken form did not fail')
+    # N2: a voiced hook with no "say" cannot be compared on the spoken form: a WARN before 15 Dec 2026, a FAIL from then on
+    import time, datetime
+    (v / 'voice/lines.json').write_text(json.dumps(lines)); hsj = v / 'voice/hook_sentences.json'; hsj.write_text(json.dumps([dict(p=0, text=lines[0]['text'])]))
+    ts = lambda y, m, dd: datetime.datetime(y, m, dd, 12).timestamp()
+    os.utime(hsj, (ts(2026, 12, 10), ts(2026, 12, 10))); rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('WARN: voice/hook_sentences.json records no "say"' in out and 'records no "say"' not in ''.join(l for l in out.splitlines() if l.startswith('PRE-ALBERT') and 'FRESH' in l), f'no say before 15 Dec was not a warning:\n{out[-500:]}')
+    os.utime(hsj, (ts(2026, 12, 20), ts(2026, 12, 20))); rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('FRESH: voice/hook_sentences.json records no "say"' in out, f'no say from 15 Dec was not a FAIL:\n{out[-500:]}')
     # usage errors are clean, and --render runs (missing files are FRESH failures, not crashes)
     p = subprocess.run([sys.executable, str(ROOT / 'scripts/pre_albert.py'), str(v), '--opening'], capture_output=True, text=True, timeout=60)
     expect('Traceback' not in p.stdout + p.stderr and p.returncode != 0 and 'needs a video file' in p.stdout + p.stderr, 'a missing video argument crashed or was not explained')

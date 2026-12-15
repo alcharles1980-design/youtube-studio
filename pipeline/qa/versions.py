@@ -55,13 +55,17 @@ def git(*args, cwd=None):
 
 def newest(folder, key):
     """The newest audit file whose name holds `key` (a word or a tuple of words: fact_review, scorecard), or None.
-    Order: the date at the start of the name, then the name with numbers read as numbers (draft10 after draft9), then the change
+    Order: the date at the start of the name, then the version number (draft|round|v + number + letter: draft5b after draft5, round3 before
+    draft5 on the same day), then the name with numbers read as numbers (draft10 after draft9), then the change
     time (only a last tie-break: after a git clone every file has the same time and the order must not depend on it)."""
     keys = (key,) if isinstance(key, str) else tuple(key)
     files = {p for k in keys for p in (pathlib.Path(folder) / 'audits').glob(f'*{k}*.md')}
     nat = lambda p: [(0, int(t), '') if t.isdigit() else (1, 0, t) for t in re.split(r'(\d+)', p.name)]
     date = lambda p: (re.match(r'\d{4}-\d{2}-\d{2}', p.name) or [''])[0]
-    return max(files, key=lambda p: (date(p), nat(p), p.stat().st_mtime)) if files else None
+    def ver(p):                                   # the version number, not the word before it: round3 must not beat draft5
+        m = re.search(r'(?:draft|round|v)[-_ ]?(\d+)([a-z]?)', p.name)
+        return (int(m.group(1)), m.group(2)) if m else (-1, '')
+    return max(files, key=lambda p: (date(p), ver(p), nat(p), p.stat().st_mtime)) if files else None
 
 
 def verdict(key, text):
@@ -69,15 +73,17 @@ def verdict(key, text):
     "Facts: OK" and "Facts: PASS" count as PASS); a scorecard needs a score of 85 or more AND fact integrity PASS; the viewer test says
     "Viewer test: PASS" (or FIX FIRST); the last such line of a file is the one that counts for the viewer test (a re-run is appended)."""
     if key == 'fact_review':
-        m = re.search(r'Fact integrity\W{0,6}(PASS|FAIL)\b', text, re.I) or re.search(r'\bFacts?:\W*(OK|PASS|FAIL)\b', text, re.I)
+        m = ([*re.finditer(r'Fact integrity\W{0,6}(PASS|FAIL)\b', text, re.I)] or [*re.finditer(r'\bFacts?:\W*(OK|PASS|FAIL)\b', text, re.I)] or [None])[-1]   # the LAST verdict: a re-run is appended
         if not m: return None, 'no "Fact integrity: PASS|FAIL" line'
         return m.group(1).upper() in ('PASS', 'OK'), m.group(0).strip('* ')
     if key == 'scorecard':
-        sc = re.search(r'(\d{2,3}(?:\.\d+)?)\s*/\s*100', text) or re.search(r'Overall\W{0,30}(\d{2,3}(?:\.\d+)?)', text, re.I)
-        fi = re.search(r'Fact integrity\W{0,12}(PASS|FAIL)\b', text, re.I)
-        if not sc or not fi: return None, 'no score or no fact-integrity verdict' + (f' (score {sc.group(1)})' if sc else '')
-        ok = float(sc.group(1)) >= 85 and fi.group(1).upper() == 'PASS'
-        return ok, f'score {sc.group(1)}, fact integrity {fi.group(1).upper()}'
+        anch = re.findall(r'^\W*Score:?\W*(\d{2,3}(?:\.\d+)?)\s*/\s*100', text, re.I | re.M)     # the score line itself ("**Score: 83/100. ...")
+        loose = [] if anch else (re.findall(r'(\d{2,3}(?:\.\d+)?)\s*/\s*100', text) or re.findall(r'Overall\W{0,30}(\d{2,3}(?:\.\d+)?)', text, re.I))
+        sc = (anch or loose or [None])[-1]
+        fis = re.findall(r'Fact integrity\W{0,12}(PASS|FAIL)\b', text, re.I)
+        if not sc or not fis: return None, 'no score or no fact-integrity verdict' + (f' (score {sc})' if sc else '')
+        ok = float(sc) >= 85 and fis[-1].upper() == 'PASS'
+        return ok, f'score {sc}, fact integrity {fis[-1].upper()}' + ('' if anch else ' (WARN: no anchored "Score: NN/100" line; read loosely)')
     if key in VIEWER:
         m = re.findall(r'Viewer test\W{0,6}(PASS|FIX FIRST)', text, re.I)
         return (m[-1].upper() == 'PASS', 'Viewer test: ' + m[-1].upper()) if m else (None, 'no "Viewer test: PASS|FIX FIRST" line')
@@ -107,6 +113,14 @@ def review_status(folder, key='fact_review'):
     v, note = verdict(k, text)
     return dict(file=f, state=state, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
                 blob=b.group(1).lower() if b else None, verdict=v, verdict_note=note)
+
+
+def claims_uncommitted(folder):
+    """True when claims.yaml differs from git's last commit (changed, staged or untracked): a stamp then names a ledger no commit holds,
+    so "Revision:" is not the ledger the reviewer saw (the "Claims blob:" line is). False when git cannot say."""
+    c = pathlib.Path(folder).resolve() / 'claims.yaml'
+    r = git('status', '--porcelain', '--', str(c), cwd=c.parent)
+    return r.returncode == 0 and bool(r.stdout.strip())
 
 
 def git_show(rev, relpath):
@@ -167,6 +181,9 @@ def selftest():
         chk('HEAD baseline would list the pre-launch edit', ledger_changed(v, rev)[0] == ['c01'])
         (v / 'claims.yaml').write_text(rows('190 billion dollars', 'it held 176', '', 1)); chk('blob baseline: edit after launch', ledger_changed(v, rev, blob)[0] == ['c01'])
         chk('missing blob', ledger_changed(v, rev, '0' * 40)[1] != '')
+        (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 176', '', 1)); chk('N8 clean ledger is not flagged', not claims_uncommitted(v))
+        (v / 'claims.yaml').write_text(rows('180 billion dollars', 'it held 176', '', 1)); chk('N8 edited ledger is flagged', claims_uncommitted(v))
+        (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 176', '', 1))
         (v / 'script.md').write_text('a'); (v / 'audits').mkdir()
         ss, cs = sha(v / 'script.md'), sha(v / 'claims.yaml')
         a9, a10 = v / 'audits' / 'x_fact_review_draft9.md', v / 'audits' / 'x_fact_review_draft10.md'
@@ -176,6 +193,12 @@ def selftest():
         b1, b2 = v / 'audits' / '2026-01-01_scorecard_a.md', v / 'audits' / '2026-01-02_scorecard_b.md'
         b1.write_text('x'); b2.write_text('x'); os.utime(b2, (1_000_000, 1_000_000)); os.utime(b1, (2_000_000, 2_000_000))
         chk('the later date wins over the later time', newest(v, 'scorecard') == b2)
+        # N1: same date, the version number decides, not the word before it
+        nv = lambda *n: [v / 'audits' / x for x in n]
+        for old, new in (('2026-01-03_scorecard-round3.md', '2026-01-03_scorecard-draft5.md'), ('2026-01-04_scorecard-draft5.md', '2026-01-04_scorecard-draft5b.md'), ('2026-01-05_scorecard-draft5b.md', '2026-01-05_scorecard-draft5b_r2.md')):
+            o_, n_ = v / 'audits' / old, v / 'audits' / new
+            o_.write_text('x'); n_.write_text('x'); os.utime(n_, (1_000_000, 1_000_000)); os.utime(o_, (2_000_000, 2_000_000))   # the older version is the NEWER file
+            chk(f'newest {old} vs {new}', newest(v, 'scorecard') == n_); o_.unlink(); n_.unlink()
         a10.write_text(f'Fact integrity: PASS\nScript sha: {ss}\nClaims sha: {cs}\n'); s_ = review_status(v); chk('current', s_['state'] == 'current' and s_['verdict'] is True)
         a10.write_text(f'Script sha: {ss}\nFact integrity: FAIL\nClaims sha: {cs}\n'); chk('verdict FAIL', review_status(v)['verdict'] is False)
         a10.write_text(f'Facts: OK (0 REAL)\nScript sha: {ss}\nClaims sha: {cs}\n'); chk('old "Facts: OK" is a pass', review_status(v)['verdict'] is True)
@@ -189,6 +212,11 @@ def selftest():
         b2.write_text(f'# Score: 84/100, fact integrity PASS\nScript sha: {ss}\n'); chk('scorecard under 85', review_status(v, 'scorecard')['verdict'] is False)
         b2.write_text(f'# Score: 86/100, fact integrity PASS\nScript sha: {ss}\n'); chk('scorecard 86', review_status(v, 'scorecard')['verdict'] is True)
         b2.write_text(f'# Score: 90/100, fact integrity FAIL\n'); chk('scorecard with facts FAIL', review_status(v, 'scorecard')['verdict'] is False)
+        b2.write_text('# Score: 90/100, fact integrity PASS\n\nre-run after edit:\n**Score: 80/100. Fact integrity: PASS.**\n'); chk('N6/N7 last score counts', review_status(v, 'scorecard')['verdict'] is False)
+        b2.write_text('Round 1 notes: 90/100 is the target.\n**Score: 80/100. Fact integrity: PASS.**\n'); chk('N7 anchored score beats a loose 90/100', review_status(v, 'scorecard')['verdict'] is False)
+        b2.write_text('Fact integrity: FAIL\n\nre-run:\n# Score: 90/100, fact integrity PASS\n'); chk('N6 last fact verdict counts', review_status(v, 'scorecard')['verdict'] is True)
+        b2.write_text('Score 90 of 100\n90/100 Fact integrity: PASS\n'); chk('N7 loose fallback warns', 'WARN' in review_status(v, 'scorecard')['verdict_note'])
+        a10.write_text(f'Fact integrity: FAIL\nScript sha: {ss}\n\nre-run: Fact integrity: PASS\n'); chk('N6 last fact-review verdict', review_status(v)['verdict'] is True)
         (v / 'audits' / '2026-01-01_value_review_x.md').write_text('Viewer test: FIX FIRST\n\nre-run: Viewer test PASS\n'); chk('viewer test re-run', review_status(v, 'value_review')['verdict'] is True)
         print('versions selftest:', 'PASS' if not bad else 'FAIL ' + '; '.join(bad)); return 0 if not bad else 1
     finally: REPO = keep; shutil.rmtree(d, ignore_errors=True)
@@ -203,6 +231,7 @@ def main(a):
         blob = git('hash-object', '-w', str((folder / 'claims.yaml').resolve())).stdout.strip() if (folder / 'claims.yaml').is_file() else ''
         print(f'\nScript sha: {sha(folder / "script.md")}\nClaims sha: {sha(folder / "claims.yaml")}')
         print('Revision: ' + git('rev-parse', '--short', 'HEAD').stdout.strip() + f'\nClaims blob: {blob}')
+        if claims_uncommitted(folder): print('\nWARN: claims.yaml has uncommitted changes: "Revision:" does not hold this ledger; the reviewer is bound to the "Claims blob:" line, so give it exactly that.')
         print('\nPut these four lines in the reviewer\'s brief BEFORE launch; the reviewer echoes them at the top of the saved review.')
         return 0
     bad = 0

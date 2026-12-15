@@ -131,7 +131,8 @@ SPECIALISTS = ['showrunner', 'scout', 'source-researcher', 'story-editor', 'scri
                'voice-producer', 'render-engineer', 'qc-inspector', 'packager', 'compliance-officer', 'analyst', 'coach']
 READ_ONLY = {'fact-checker', 'cold-reviewer', 'compliance-officer', 'qc-inspector'}      # reviewers report; they never edit
 team = (ROOT / 'channel/TEAM.md').read_text()
-levels = (yaml.safe_load((ROOT / 'evals/levels.yaml').read_text()) or {}).get('agents') or {}
+try: levels = (yaml.safe_load((ROOT / 'evals/levels.yaml').read_text()) or {}).get('agents') or {}
+except Exception as e_: levels = {}; fails.append(f'team: evals/levels.yaml does not load: {str(e_)[:80]}')
 for name in SPECIALISTS:
     f = ROOT / '.claude/agents' / f'{name}.md'
     if not f.exists(): fails.append(f'team: .claude/agents/{name}.md is missing'); continue
@@ -242,7 +243,7 @@ sec3_ = std_.split('## 3.')[1].split('## 4.')[0] if '## 3.' in std_ else ''
 rows2_ = [l.split('|')[1] for l in sec2_.splitlines() if l.startswith('| ') and not l.startswith('| Stage') and not l.startswith('|---')]
 try:
     import yaml
-    specialists_ = sorted((yaml.safe_load(read_('evals/levels.yaml')) or {}).get('agents') or {})
+    specialists_ = sorted(levels)
 except Exception: specialists_ = []
 agent_text_ = {}
 for f_ in sorted((ROOT / '.claude/agents').glob('*.md')): agent_text_[f_.stem] = f_.read_text()
@@ -262,11 +263,27 @@ for i_ in ids_:
     if not re.search(w_, where_): fails.append(f'LINT: {i_} (AGENT_STANDARDS section 3) is in none of channel/SCRIPT_FLAWS.md, content/_template/status.md, channel/CHECKLIST.md')
     if not any(re.search(w_, read_(p_)) for p_ in place_[i_[0]]): fails.append(f'LINT: {i_} is in none of the prompts for its class ({", ".join(place_[i_[0]])})')
     if not any(re.search(w_, t_) for t_ in agent_text_.values()): fails.append(f'LINT: {i_} is named in no file of .claude/agents/')
+sys.path.insert(0, str(ROOT / 'scripts')); import engine as engine_
+def handoff_day(line):
+    """The date on a handoff's first line, anywhere on it (engine.DATE: '14 Dec 2026', '14 Dec', '2026-12-14'); None when it has none. A year-less date is 2026."""
+    m = engine_.DATE.search(line)
+    if not m: return None
+    try:
+        if m.group(4): return datetime.date(int(m.group(4)), int(m.group(5)), int(m.group(6)))
+        return datetime.datetime.strptime(f'{m.group(1)} {m.group(2)} {m.group(3) or 2026}', '%d %b %Y').date()
+    except ValueError: return None
+def handoff_lint(name, text):
+    """-> the lint failure for one numbered handoff file's text, or ''."""
+    day_ = handoff_day(text.splitlines()[0] if text else '')
+    if day_ is None: return f'LINT: {name} has no date on its first line, so its 6 numbered lines cannot be required (put the date, e.g. "14 Dec 2026", on line 1)'
+    if day_ >= datetime.date(2026, 12, 15) and len(re.findall(r'^\d\. \*\*', text, re.M)) < 6: return f'LINT: {name} (dated {day_}) has fewer than 6 numbered lines (Done, Checks run, Open doubts, For the next stage, Definition of done met, Suggestion)'
+    return ''
+for t_, want_ in (('# Handoff 3 (15 Dec 2026)\n1. **Done**\n', 'fewer than 6'), ('# Handoff 3, 2026-12-16\n1. **Done**\n', 'fewer than 6'), ('# Handoff 3\n1. **Done**\n', 'no date'), ('# Handoff 3 (14 Dec 2026)\n1. **Done**\n', '')):
+    got_ = handoff_lint('case', t_)
+    if (want_ not in got_) if want_ else got_: fails.append(f'LINT selftest: handoff {t_.splitlines()[0]!r} gave {got_!r}, expected {want_ or "nothing"}')
 for h_ in sorted((ROOT / 'content').glob('*/handoff/[0-9]*.md')):
-    t_ = h_.read_text(); m_ = re.search(r'\((\d{1,2}) (\w{3})\w* (\d{4})\)|\((\d{4}-\d\d-\d\d)\)', t_.splitlines()[0] if t_ else '')
-    try: day_ = datetime.date.fromisoformat(m_.group(4)) if m_ and m_.group(4) else datetime.datetime.strptime(f'{m_.group(1)} {m_.group(2)} {m_.group(3)}', '%d %b %Y').date() if m_ else None
-    except ValueError: day_ = None
-    if day_ and day_ >= datetime.date(2026, 12, 15) and len(re.findall(r'^\d\. \*\*', t_, re.M)) < 6: fails.append(f'LINT: {h_.relative_to(ROOT)} (dated {day_}) has fewer than 6 numbered lines (Done, Checks run, Open doubts, For the next stage, Definition of done met, Suggestion)')
+    r_ = handoff_lint(str(h_.relative_to(ROOT)), h_.read_text())
+    if r_: fails.append(r_)
 
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
 sys.exit(1 if fails else 0)

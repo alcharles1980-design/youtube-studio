@@ -2167,3 +2167,198 @@ cases:
     - [x] Cold review
     - [~] Viewer test
   about: 'a [~] box with no stated reason is not closed'
+- id: rv22
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - id: r01
+    says:
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief:
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: 'FAIL: GATE-4'
+  status: |-
+    ## 4. Script cold review (gate 4)
+    - [x] Cold review
+    - [~] Scorecard by Albert's yes pending; reviewer wrote "fact integrity PASS" 14 Dec 2026
+  about: "Albert's name, a date and someone else's quote far from his name is not his word (N4)"
+- id: rv23
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - id: r01
+    says:
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief:
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: PASS
+  status: |-
+    ## 4. Script cold review (gate 4)
+    - [x] Cold review
+    - [~] Viewer test: Albert said "skip it for this one" on 14 Dec 2026
+  about: "Albert's quote right after his name, with the date outside the quote, closes the box (N4)"
+- id: rv24
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - id: r01
+    says:
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief:
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: 'FAIL: GATE-4'
+  status: |-
+    ## 4. Script cold review (gate 4)
+    - [x] Cold review
+    - [~] Viewer test: reason
+  about: 'the bare word "reason" is not a reason (N16)'
+- id: rv25
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - id: r01
+    says:
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief:
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: 'FAIL: GATE-4'
+  status: |-
+    ## 4. Script cold review (gate 4)
+    - [x] Cold review
+    - [~] Viewer test: waived, TBD
+  about: '"TBD" is not a reason even beside a keyword (N16)'
+- id: rv26
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - id: r01
+    says:
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief:
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: PASS
+  status: |-
+    ## 4. Script cold review (gate 4)
+    - [x] Cold review
+    - [~] Viewer test: reason: the brief has no lines yet
+  about: 'a stated reason after the word reason closes the box (N16)'
