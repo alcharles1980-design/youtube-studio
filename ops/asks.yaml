@@ -11,6 +11,8 @@
 #   default   what we suggest, always marked "(ours)": a suggestion, never his word
 #   status    open | answered   (answer = his exact words, when answered)
 #   source    a path in this repo (the review reports are in research/process/2026-12-14_setup_review/), never /tmp
+#   stop      OPTIONAL. `stop: "approval-without-words"` marks an ask that says: this box is ALREADY ticked and his words are missing. Only such an ask can make that STOP
+#             "listed" (exit 3 instead of 1); an ask that waits for his yes or no never lists a forged tick (final fixes G2, 15 Dec 2026).
 #   video     OPTIONAL content folder;  covers  OPTIONAL phrase of the status.md box this question stands for (so the box is listed once, and a STOP on that box is "listed")
 # When he answers: set status to answered, copy his words into answer, and write them where they belong (a status box in the form
 # **Albert (D Mon YYYY):** "his words" via scripts/approve.py, and a dated line in memory/DECISIONS.md).
@@ -28,6 +30,7 @@
   source: "content/2026-12-12-buffett-real-engine/status.md (section 8, the opening test box)"
   video: "2026-12-12-buffett-real-engine"
   covers: "v5 opening test approved by Albert 13 Dec 2026"
+  stop: "approval-without-words"
 
 - id: "nvidia-opening-v4"
   ask: "Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes."
@@ -89,11 +92,12 @@
 - id: "script-gate4-rounds"
   ask: "Do you accept NVIDIA’s script as it stands (draft 5d: score 87, facts PASS, viewer test PASS)? It had seven scored review rounds (80, 83, 83, 86, 86, 86, 87) and four viewer-test rounds, where our rule allows three."
   raised: "2026-12-14"
+  asked: "2026-12-15"
   why: "Our rule is: at most 3 review rounds, then you decide. An agent closed the gate after seven rounds. Only your word closes it."
   unblocks: "Closes the script gate on your word; the body work after the opening can follow."
   status: "open"
   blocks: "now"
-  default: "(ours) No suggestion: say accept it, or say you want to read it first."
+  default: "(ours) No suggestion. Yes means: accept the script as it stands, no more review rounds. No means: one more review round, then I ask you again."
   source: "content/2026-12-14-nvidia-jensen-huang/status.md (section 4, the first box)"
   video: "2026-12-14-nvidia-jensen-huang"
   covers: "at most 3 rounds, then Albert decides"
@@ -203,6 +207,7 @@
 - id: "pilot-thumbnail-a"
   ask: "Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”?"
   raised: "2026-12-13"
+  asked: "2026-12-13"
   why: "The $176 billion is Berkshire’s insurance float, but beside his name it reads as his own wealth."
   unblocks: "The pilot’s package."
   status: "open"
@@ -958,3 +963,23 @@
   blocks: "later"
   default: "(ours) In force until you say otherwise. Yes."
   source: "learning/LOOP.md (what would make the coach run)"
+
+- id: "wake-up-self-schedule"
+  ask: "May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on?"
+  raised: "2026-12-15"
+  why: "We wrote a rule that sessions wake themselves. It clashes with the older rule that every scheduled job is listed first and that no unattended run is on yet. We took the wake-up rule out of the start page and the cards until you answer."
+  unblocks: "Sessions would keep working while you are away; until then they stop when a turn ends."
+  status: "open"
+  blocks: "later"
+  default: "(ours) No self-scheduling for now. Keep the older rule: list any scheduled job first and switch nothing on without your yes."
+  source: "continuity/PROTOCOL.md (the proposal, marked not in force); channel/ENGINE.md sections 7 and 9"
+
+- id: "pair1-fallback"
+  ask: "If YouTube does not give us the title-and-thumbnail test, do we publish with pair 1 (the thumbnail that does not repeat the title's words) and write “no test” on the page?"
+  raised: "2026-12-14"
+  why: "Pages name this question but it was never in the list, so it was never asked. Thumbnail A repeats title A's words, and our title check calls that a duplicate. Pair 1 is the pairing that does not."
+  unblocks: "The upload step for every video, when the test is not available."
+  status: "open"
+  blocks: "first-upload"
+  default: "(ours) Yes: publish with pair 1, write no test on the status page, and start the test later on a public video only if YouTube offers it."
+  source: "channel/LAUNCH.md (the line that names pair1-fallback)"

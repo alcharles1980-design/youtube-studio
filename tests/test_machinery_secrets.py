@@ -1,6 +1,6 @@
 """The secret scan (setup review, 14-15 Dec 2026). Run: python3 tests/test_machinery_secrets.py   (prints the table of the key shapes)
 Fake keys are built at run time by joining strings and are never left in a file here.
-1 the real pre-commit hook blocks each of 25 key shapes (and a renamed-and-edited file, which used to skip every check) and lets the
+1 the real pre-commit hook blocks each of the key shapes in the table (sbp_, sk_live_, glpat- and npm_ added 15 Dec 2026; the colon, JSON, spaced and quoted-Bearer forms added by G20) (and a renamed-and-edited file, which used to skip every check) and lets the
   false-alarm cases through; 2 a bad pattern, an empty list and a missing list FAIL CLOSED in every reader (shell, Python, ledger mask,
   package_skill.sh); 3 .gitleaks.toml is the shared list, generated; 4 the Python reader and the shell reader agree on every shape."""
 import importlib.util, os, pathlib, re, shutil, subprocess, sys, tempfile, tomllib
@@ -39,6 +39,10 @@ SHAPES = [   # (name, content built at run time)
     ('private key header', '-----BEGIN ' + 'RSA PRIVATE KEY-----'),
     ('key in a URL query ?key=<32>', 'https://example.org/v1/x?' + 'key=' + A32),
     ('Kie.ai KIE_API_KEY=<32 hex> (unquoted)', 'KIE_API_' + 'KEY=' + HEX32),
+    ('Supabase access token sbp_<40>', J(['sb', 'p_']) + A40),
+    ('Stripe live key sk_live_<24>', J(['sk', '_live_']) + A40[:24]),
+    ('GitLab token glpat-<20+>', J(['gl', 'pat-']) + A40[:24]),
+    ('npm token npm_<36>', J(['np', 'm_']) + A40[:36]),
     ('AIza key inside tests/ (no longer excused)', J(['AI', 'za']) + A35),
     # the three shapes the old handoff scan refused (15 Dec 2026, integration join 4)
     ('Authorization: Bearer <20+ key characters>', 'Authorization: ' + 'Bearer ' + A40[:24]),
@@ -47,6 +51,13 @@ SHAPES = [   # (name, content built at run time)
     ('token=<24+> in an assignment (lower case)', 'to' + 'ken=' + A40[:30]),
     ('SOME_KEY=<24+> unquoted (mixed characters)', 'MY_SERVICE_' + 'KEY=' + A40[:20] + '_' + A40[:8]),
     ('lower-case some_key=<24+> unquoted', 'some_service_' + 'key=' + A40[:30]),
+    # the four shapes the shipping review found passing (G20, 15 Dec 2026)
+    ('YAML colon form SOME_API_KEY: <24+>', 'SOME_SERVICE_API_' + 'KEY: ' + A40[:30]),
+    ('JSON "apiKey": "<24+>"', '{"api' + 'Key": "' + A40[:30] + '"}'),
+    ('JSON "token": "<24+>"', '{"to' + 'ken": "' + A40[:30] + '"}'),
+    ('JSON "secret": "<24+>"', '{"sec' + 'ret": "' + A40[:30] + '"}'),
+    ('spaced upper-case assignment SOME_TOKEN = <24+>', 'SOME_SERVICE_' + 'TOKEN = ' + A40[:30]),
+    ('a quoted "Bearer <20+>"', 'headers = {"x": "Bear' + 'er ' + A40[:24] + '"}'),
 ]
 FALSE_ALARMS = [   # must NOT be blocked
     ('sha256 hex (64) in text', 'sha256 ' + 'ab12cd34' * 8),
@@ -63,6 +74,14 @@ FALSE_ALARMS = [   # must NOT be blocked
     ('token= with a long path', 'token=/home/claude/.config/service/the-token-file.env'),
     ('token= with a variable', 'token=$' + 'THE_TOKEN_FROM_THE_ENVIRONMENT_FILE'),
     ('a sha256 after the word key', 'the key sha256 is ' + 'ab12cd34' * 8),
+    ('YAML key line whose value is a path', 'SOME_API_KEY: /home/claude/.config/service/the-key-file-name.env'),
+    ('YAML key line whose value is a sentence', 'SOME_API_KEY: the key lives in the private key store and is never pasted'),
+    ('YAML key line with a placeholder', 'SOME_API_KEY: <the key from the private key store>'),
+    ('JSON apiKey placeholder <your key>', '{"apiKey": "<your key>"}'),
+    ('JSON token placeholder xxxx', '{"token": "xxxx"}'),
+    ('JSON secret placeholder', '{"secret": "<value from app_config>"}'),
+    ('spaced assignment with a variable', 'SOME_TOKEN = $THE_TOKEN_FROM_THE_ENVIRONMENT_FILE'),
+    ('"Bearer $VAR" in quotes', 'curl -H "Bearer $THE_KEY_FROM_THE_ENV_FILE_HERE"'),
 ]
 
 def scratch():
@@ -137,6 +156,20 @@ check('publish_guard mask hides a key', fake not in pg.mask('x ' + fake) and '[m
 spec = importlib.util.spec_from_file_location('spx', ROOT / '.githooks/secret_patterns.py'); sp = importlib.util.module_from_spec(spec); spec.loader.exec_module(sp)
 check('the Python reader finds every one of the shapes (it agrees with the shell reader)', all(sp.find(c) for n, c in SHAPES), [n for n, c in SHAPES if not sp.find(c)])
 check('the Python reader has no false alarm on the false-alarm cases', not [n for n, c in FALSE_ALARMS if sp.find(c)], [n for n, c in FALSE_ALARMS if sp.find(c)])
+# ops/asks.yaml is also guarded by its own commit rule (a message saying why), so the pre-commit hook cannot stand in for it: read it with both readers
+o = subprocess.run(['bash', '-c', f'. {ROOT}/.githooks/secret_patterns.sh; secret_scan < {ROOT}/ops/asks.yaml; echo "scan=$?"'], capture_output=True, text=True)
+check('no false alarm: the real ops/asks.yaml (shell reader)', 'scan=1' in o.stdout, o.stdout + o.stderr)
+check('no false alarm: the real ops/asks.yaml (Python reader)', not sp.find((ROOT / 'ops/asks.yaml').read_text()))
+tracked = subprocess.run(['git', '-C', str(ROOT), 'ls-files', '-z'], capture_output=True, text=True).stdout.split('\0')
+hits = []
+for f in tracked:
+    fp = ROOT / f
+    if not f or not fp.is_file() or fp.stat().st_size > 2_000_000: continue
+    try: txt = fp.read_text()
+    except (UnicodeDecodeError, OSError): continue
+    for n, line in enumerate(txt.splitlines(), 1):
+        if sp.find(line): hits.append(f'{f}:{n}')
+check('the scan over every tracked file finds nothing (G20; files named in the review: integrations/SECRETS.md, ops/asks.yaml)', not hits, hits[:10])
 check('the list has no comment or blank lines (one pattern per line: every reader takes every line)', all(l.strip() and not l.startswith('#') for l in (ROOT / '.githooks/secret-patterns.txt').read_text().splitlines()))
 
 # 3 .gitleaks.toml is generated from the list: it must agree, and the checker must notice a disagreement

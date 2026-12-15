@@ -576,7 +576,7 @@ def check_gate4(v, add):
         text = engine.ASKED.sub('', b.group(2)); mark = b.group(1)
         text = re.sub(r'\(any (exception|departure) written here\)', '', text, flags=re.I)     # the template's own wording is not a reason (F1)
         if mark in 'xX': continue
-        if engine.albert_word(text): continue
+        if engine.albert_word(text, v.name): continue      # only a word that is in memory/APPROVALS.md counts (typed words do not)
         if mark == '~' and not re.search(r"\bAlbert\b[^.;]{0,40}\b(accepted|agreed|approved|decided|said|waived|confirmed|yes|ok)\b", text, re.I) and _reason_ok(text): continue
         open_.append(b.group(2)[:70])
     round_fail = check_rounds(v, add, ('cold', 'viewer', 'opening'))
@@ -598,10 +598,10 @@ def check_rounds(v, add, kinds):
     for kind in kinds:
         info = versions.round_check(v, kind); lab = ROUND_LABEL[kind]
         if info['rounds'] <= info['limit']: continue
-        if info['ok']: add('PASS', f"{lab}: {info['rounds']} scored {kind} rounds, each beyond the limit of {info['limit']} allowed by a word of Albert's on the rounds box ({info['word'][0]}: \"{info['word'][1][:50]}\")")
+        if info['ok']: add('PASS', f"{lab}: {info['rounds']} scored {kind} rounds, past the limit of {info['limit']}: " + ("Albert accepted the work as it stands" if info.get('accepted') else "a no of his allowed them") + f" ({info['word'][0]}: \"{info['word'][1][:50]}\" on the rounds box)")
         else:
             failed = True
-            add('FAIL', f"{lab}: {info['rounds']} scored {kind} rounds are counted (gate_log rows and saved audit files, the larger) and the rule is \"at most {info['limit']} rounds, then Albert decides\", but no word of his in the form {engine_form()} on the box of status.md section {info['box'][0]} that holds the rounds rule (\"{info['box'][1]}\") allows round {info['need']}. One word allows ONE more round; a [~] reason written by an agent cannot waive it: ask Albert, then python3 scripts/approve.py record content/<folder> --box \"{info['box'][1]}\" --words \"<his words>\" --source \"<where and when>\"")
+            add('FAIL', f"{lab}: ALBERT'S DECISION IS MISSING. {info['rounds']} scored {kind} rounds are counted (gate_log rows, launched ones included, and saved audit files, the larger) and the rule is \"at most {info['limit']} rounds, then Albert decides\". No recorded word of his on the rounds box of status.md section {info['box'][0]} (\"{info['box'][1]}\") accepts the work as it stands or allows round {info['need']}. A word typed by hand, a word dated before the latest round and a [~] reason written by an agent count for nothing. Ask him: python3 scripts/approve.py ask content/{v.name} --box \"at most {info['limit']} rounds, then Albert decides\" --question \"<one question>\"; then record his answer: python3 scripts/approve.py record content/{v.name} --box \"at most {info['limit']} rounds, then Albert decides\" --words \"<his words>\" --source \"<where and when>\"")
     return failed
 
 

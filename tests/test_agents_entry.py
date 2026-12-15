@@ -11,8 +11,8 @@ if 'about 5 minutes' in sec: fails.append('reading order still promises "about 5
 if not re.search(r'about 15,000 words', sec): fails.append('reading order does not say how long it really is (about 15,000 words)')
 first = re.search(r'^0\. (.*)$', sec, re.M)
 if not first or 'scripts/state.py show' not in first.group(1): fails.append('reading order step 0 is not `python3 scripts/state.py show`')
-if not re.search(r'if `show` lists work that can run without Albert, schedule your own wake-up', first.group(0) + '\n' + sec[first.end():first.end() + 400] if first else ''):
-    fails.append('no wake-up line right after step 0 (before a turn ends, schedule your own wake-up; continuity/PROTOCOL.md)')
+if re.search(r'schedule your own wake-?up', a, re.I):      # G9: channel/ENGINE.md sections 7 and 9 (every scheduled job listed first; no unattended run on yet) win
+    fails.append('AGENTS.md tells a session to schedule its own wake-up: that weakens channel/ENGINE.md sections 7 and 9 (it is only a proposal in continuity/PROTOCOL.md)')
 if 'hooks do not run' not in a: fails.append('no paragraph saying the Claude Code hooks do not run in a cloud chat')
 for tok in re.findall(r'`([^`\n]+)`', sec):
     tok = re.sub(r'^(?:python3?|bash)\s+', '', tok).split(' ')[0]

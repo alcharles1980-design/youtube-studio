@@ -7,16 +7,20 @@ Files and what counts as a line:
   memory/APPROVALS.md      the table rows (lines starting with "|")
   evals/gate_log.csv       every line (header and rows)
   sessions/costs.csv       every line
-  memory/CORRECTIONS.md    the lines under "## Corrections from Albert" (his exact words), up to the next "## " heading"""
+  memory/CORRECTIONS.md    the lines under the heading "## Albert's exact words" (retro.H_EXACT) (his exact words), up to the next "## " heading"""
 import hashlib, pathlib, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+from retro import H_EXACT      # the ONE constant for the heading of his exact words (scripts/learn.py reads the same one)
+HEAD = '## ' + H_EXACT
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = {
     'memory/APPROVALS.md': ('table', None),
     'evals/gate_log.csv': ('all', None),
     'sessions/costs.csv': ('all', None),
-    'memory/CORRECTIONS.md': ('section', '## Corrections from Albert'),
+    'memory/CORRECTIONS.md': ('section', HEAD),
 }
 REF = 'origin/main'
 
@@ -74,8 +78,13 @@ def check(root=ROOT, files=FILES):
     for path, (kind, arg) in files.items():
         if git(root, 'cat-file', '-e', f'{REF}:{path}').returncode != 0: continue          # not on main yet: a new file, nothing to protect
         blob = subprocess.run(['git', '-C', str(root), 'show', f'{REF}:{path}'], capture_output=True).stdout
-        if base.get(path) == hashlib.sha256(blob).hexdigest(): continue                      # the one-time exception
         wp = root / path
+        if base.get(path) == hashlib.sha256(blob).hexdigest():                               # the one-time exception ...
+            # ... but only while it is NEEDED (G19, 15 Dec 2026): if no old row of the file differs from main's, the line exempts nothing and,
+            # after the merge, would keep the file exempt for ever (main's copy would still match). Report it so it gets deleted.
+            if wp.exists() and not compare(lines_of(blob.decode('utf-8', 'replace'), kind, arg), lines_of(wp.read_text(errors='replace'), kind, arg)):
+                problems.append(f'{path}: useless exemption in tests/append_only_baseline.txt (no old row of it differs from {REF}); delete that line, or the file stays exempt for ever after the merge.')
+            continue
         if not wp.exists():
             problems.append(f'{path}: is on {REF} but missing here. It is history: never delete it.'); continue
         why = compare(lines_of(blob.decode('utf-8', 'replace'), kind, arg), lines_of(wp.read_text(errors='replace'), kind, arg))
@@ -97,12 +106,14 @@ if __name__ == '__main__':
         subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', str(bare)], check=True); work.mkdir(); sh(work, 'init', '-q', '-b', 'main')
         (work / 'evals').mkdir(); (work / 'evals/gate_log.csv').write_text(CSV); (work / 'memory').mkdir()
         (work / 'memory/APPROVALS.md').write_text('# A\n| date | video |\n|---|---|\n| d1 | v1 |\n| d2 | v2 |\n')
-        (work / 'memory/CORRECTIONS.md').write_text('# C\n\n## Corrections from Albert\n- w1\n- w2\n\n## Unverified\n- u1\n')
+        (work / 'memory/CORRECTIONS.md').write_text('# C\n\n' + HEAD + '\n- w1\n- w2\n\n## Unverified\n- u1\n')
         (work / 'tests').mkdir(); sh(work, 'add', '-A'); sh(work, 'commit', '-qm', 'base'); sh(work, 'remote', 'add', 'origin', str(bare)); sh(work, 'push', '-q', 'origin', 'main')
         sh(work, 'switch', '-q', '-c', 'feat')
         F = {k: v for k, v in FILES.items() if k != 'sessions/costs.csv'}
         gl = work / 'evals/gate_log.csv'
         expect('unchanged copy passes', check(work, F), False)
+        real = (ROOT / 'memory/CORRECTIONS.md').read_text()          # G6: the protected section of the REAL file is not empty (the old heading matched nothing)
+        expect('the real memory/CORRECTIONS.md has protected lines under the heading', [] if lines_of(real, 'section', HEAD) else ['no lines under the heading'], False)
         gl.write_text(CSV + 'r4,4\n'); expect('a new LAST row passes', check(work, F), False)
         gl.write_text('a,b\nrX,1\nr2,2\nr3,3\n'); expect('a changed old row fails', check(work, F), True, 'gate_log.csv')
         gl.write_text('a,b\nr1,1\nr3,3\n'); expect('a removed row fails', check(work, F), True, 'gone or changed')
@@ -111,9 +122,9 @@ if __name__ == '__main__':
         gl.write_text(CSV); (work / 'memory/APPROVALS.md').write_text('# A\n| date | video |\n|---|---|\n| d1 | v1 |\n| d2 | v2 |\n| d3 | v3 |\n'); expect('a new approval row at the end passes', check(work, F), False)
         (work / 'memory/APPROVALS.md').write_text('# A\n| date | video |\n|---|---|\n| d1 | FORGED |\n| d2 | v2 |\n'); expect('an edited approval row fails', check(work, F), True, 'APPROVALS.md')
         (work / 'memory/APPROVALS.md').write_text('# A\n| date | video |\n|---|---|\n| d1 | v1 |\n| d2 | v2 |\n')
-        (work / 'memory/CORRECTIONS.md').write_text('# C\n\n## Corrections from Albert\n- w1\n- w2\n- w3\n\n## Unverified\n- uX\n'); expect("a new correction at the end passes (the Unverified section is not protected)", check(work, F), False)
-        (work / 'memory/CORRECTIONS.md').write_text('# C\n\n## Corrections from Albert\n- w1 tidied\n- w2\n\n## Unverified\n- u1\n'); expect("a tidied word of Albert's fails", check(work, F), True, 'CORRECTIONS.md')
-        (work / 'memory/CORRECTIONS.md').write_text('# C\n\n## Corrections from Albert\n- w1\n- w2\n\n## Unverified\n- u1\n')
+        (work / 'memory/CORRECTIONS.md').write_text('# C\n\n' + HEAD + '\n- w1\n- w2\n- w3\n\n## Unverified\n- uX\n'); expect("a new correction at the end passes (the Unverified section is not protected)", check(work, F), False)
+        (work / 'memory/CORRECTIONS.md').write_text('# C\n\n' + HEAD + '\n- w1 tidied\n- w2\n\n## Unverified\n- u1\n'); expect("a tidied word of Albert's fails", check(work, F), True, 'CORRECTIONS.md')
+        (work / 'memory/CORRECTIONS.md').write_text('# C\n\n' + HEAD + '\n- w1\n- w2\n\n## Unverified\n- u1\n')
         (work / 'memory/APPROVALS.md').unlink(); expect('a deleted file that is on main fails', check(work, F), True, 'missing here')
         sh(work, 'checkout', '--', 'memory/APPROVALS.md')
         (work / 'sessions').mkdir(); (work / 'sessions/costs.csv').write_text('x\ny\n'); expect('a file that is NEW on the branch passes', check(work, FILES), False)
@@ -122,6 +133,11 @@ if __name__ == '__main__':
         h = hashlib.sha256(CSV.encode()).hexdigest()
         (work / 'tests/append_only_baseline.txt').write_text(f'# note\nevals/gate_log.csv {h}\n'); expect('baseline: main still has the pinned hash -> not compared', check(work, F), False)
         (work / 'tests/append_only_baseline.txt').write_text(f'evals/gate_log.csv {"0" * 64}\n'); expect('baseline: main no longer has that hash -> compared', check(work, F), True)
+        # G19: a baseline line whose hash equals main's AND whose file has no changed old rows is a useless exemption
+        gl.write_text(CSV)
+        (work / 'tests/append_only_baseline.txt').write_text(f'evals/gate_log.csv {h}\n'); expect('baseline: matches main but no old row changed -> useless exemption reported', check(work, F), True, 'useless exemption')
+        (work / 'tests/append_only_baseline.txt').write_text(f'evals/gate_log.csv {"0" * 64}\n'); expect('baseline: a non-matching line on an unchanged file is harmless', check(work, F), False)
+        gl.write_text('a,b\nrX,1\nr2,2\nr3,3\n')      # the changed old row is back for the next cases
         # origin/main unreadable and not fetchable
         sh(work, 'update-ref', '-d', 'refs/remotes/origin/main'); sh(work, 'remote', 'set-url', 'origin', str(t / 'nowhere.git'))
         r = check(work, F); expect('origin/main missing and not fetchable fails with a plain message', r, True, 'cannot read origin/main')

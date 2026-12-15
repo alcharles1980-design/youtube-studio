@@ -86,7 +86,14 @@ try:
     pil = [i for i in j.get('items', []) if i['level'] == 'STOP' and i['video'] == fx.PILOT]
     if r.returncode != 1 or not pil or pil[0]['listed']: fails.append(f'with the pilot ask answered the STOP must not be listed (exit 1): rc {r.returncode}, {pil}')
     # words recorded in the one form: the STOP is gone, exit 0
+    # first a word TYPED BY HAND (not in memory/APPROVALS.md): still a STOP, and a new one (G3), never listed
     fx.edit(d, 'content/' + fx.PILOT + '/status.md', 'approved by Albert 13 Dec 2026 04:17 ET (render/v5-opening-test.mp4)', f'approved by Albert 13 Dec 2026 04:17 ET **Albert ({fx.day(1)}):** "TEST ONLY not Albert: yes"')
+    r, j = cj(d)
+    hand = [i for i in j.get('items', []) if i['code'] == 'typed-by-hand']
+    if r.returncode != 1 or not hand or hand[0]['listed']: fails.append(f'a word typed by hand must be a STOP that is not listed (exit 1): rc {r.returncode}, {hand}')
+    fx.run(['git', 'checkout', '-q', '--', 'content'], d)
+    ra = fx.approve(d, 'record', 'content/' + fx.PILOT, '--box', 'v5 opening test approved', '--words', 'TEST ONLY not Albert: yes', '--source', 'TEST ONLY fixture chat', '--date', fx.day(1))
+    if ra.returncode: fails.append('approve.py record failed in the fixture: ' + ra.stderr[-200:])
     r, j = cj(d)
     if r.returncode != 0 or j.get('stop') != 0: fails.append(f'with his words recorded there must be no STOP (exit 0): rc {r.returncode}, stop {j.get("stop")}')
     # an unreadable status page: exit 2, the reason on stderr
@@ -97,6 +104,17 @@ try:
     fx.run(['git', 'checkout', '-q', '--', '.'], d)
     (d / 'ops/asks.yaml').write_text('- id: "x"\n  ask: "a"\n')       # an unreadable ask file is a failure of the engine too
     if fx.engine(d, 'check', '--json').returncode != 2: fails.append('an ask file with missing fields must exit 2')
+finally:
+    fx.cleanup(d)
+# --- G2: a hand tick on a box an open ask COVERS but that only waits for his yes or no (no `stop:` field) must exit 1; the pilot ask carries the field and still lists its own STOP
+d = fx.make_repo('video/second')
+try:
+    fx.edit(d, 'content/' + fx.SECOND + '/status.md', '- [ ] **Albert approved the opening**', '- [x] **Albert approved the opening**')
+    r, j = cj(d)
+    forged = [i for i in j.get('items', []) if i['level'] == 'STOP' and i['video'] == fx.SECOND]
+    if r.returncode != 1 or not forged or forged[0]['listed']: fails.append(f'G2: a hand tick on the opening box (an open ask only waits for his yes) must exit 1, not 3: rc {r.returncode}, {forged}')
+    pil = [i for i in j.get('items', []) if i['level'] == 'STOP' and i['video'] == fx.PILOT]
+    if not pil or not pil[0]['listed'] or pil[0]['ask'] != 'pilot-words': fails.append(f'G2: the pilot STOP must stay listed through the ask that carries stop: approval-without-words: {pil}')
 finally:
     fx.cleanup(d)
 fx.report('state check json test', fails)

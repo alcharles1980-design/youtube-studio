@@ -82,5 +82,8 @@ with tempfile.TemporaryDirectory() as d:
     ev = d / '2026-01-03-albert'; ev.mkdir()
     (ev / 'status.md').write_text('# x\n\n**Now:** start. **Waiting on:** Claude.\n\n## 0. Start\n- [x] **Albert said yes** to the topic (2026-12-14, "yes")\n- [x] **Albert said yes** to the title **Albert (14 Dec 2026):** "Title A"\n- [ ] more\n')
     pr = eng.video_state(ev)['problems']
+    if len(pr) != 2: fails.append(f'G3: a word typed by hand (not in memory/APPROVALS.md) must not close an approval box: {pr}')
+    eng.ledger_rows = lambda: [dict(video='2026-01-03-albert', date='14 Dec 2026', yn='yes', words='Title A', box='x', source='x')]      # the word came through approve.py record
+    pr = eng.video_state(ev)['problems']
     if len(pr) != 1 or 'to the topic' not in pr[0]: fails.append(f'E: the engine did not flag exactly the free-form ticked approval: {pr}')
 print('\n'.join(fails) if fails else 'engine drift test: all good'); sys.exit(1 if fails else 0)

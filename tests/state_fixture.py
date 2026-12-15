@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 _HOME = tempfile.mkdtemp(prefix='statefix_home_')      # an empty home: no ~/.claude/youtube/voice.md of this machine can change what `show` says
 ENV = dict(os.environ, HOME=_HOME, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
 PILOT, SECOND = '2026-12-12-pilot', '2026-12-14-second'
-SCRIPTS = ['scripts/engine.py', 'scripts/state.py', 'scripts/clock.py', 'scripts/session.sh', 'scripts/handoff.sh', 'scripts/fingerprint.sh', 'scripts/adapter.py']
+SCRIPTS = ['scripts/engine.py', 'scripts/approve.py', 'scripts/state.py', 'scripts/clock.py', 'scripts/session.sh', 'scripts/handoff.sh', 'scripts/fingerprint.sh', 'scripts/adapter.py']
 COPY_DIRS = ['.claude/hooks']
 COPY_FILES = ['.githooks/secret-patterns.txt', 'continuity/state.schema.json', 'continuity/BOOTSTRAP_PROMPT.md', 'continuity/INTAKE.md', 'continuity/PROTOCOL.md', 'continuity/private_terms.txt']
 
@@ -101,6 +101,7 @@ ASKS = '''- id: "pilot-words"
   source: "content/2026-12-12-pilot/status.md"
   video: "2026-12-12-pilot"
   covers: "v5 opening test approved by Albert 13 Dec 2026"
+  stop: "approval-without-words"
 
 - id: "second-opening"
   ask: "Is the opening of the second video right?"
@@ -192,6 +193,11 @@ def state(d, *args, timeout=120, env=None):
 
 def engine(d, *args, timeout=120, env=None):
     return run([sys.executable, 'scripts/engine.py', *args], d, timeout, env=env)
+
+
+def approve(d, *args, timeout=120):
+    """scripts/approve.py in the scratch repo: the ONLY way a word of Albert's (a fake one, "TEST ONLY not Albert") reaches a status page and the ledger."""
+    return run([sys.executable, 'scripts/approve.py', *args], d, timeout)
 
 
 def py(d, code, env=None):

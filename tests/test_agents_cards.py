@@ -1,7 +1,7 @@
 """Card contents that must stay true (second round after review F, 14 Dec 2026). Structure only: this test never judges how an agent writes or decides.
  - the showrunner card and /engine say ONE thing about Albert's boxes (never ticked or written by hand; ask with approve.py ask, his answer with
    approve.py record and his exact words; a refusal is not a yes) and its must-do list names a command or says "No command";
- - the wake-up item quotes continuity/PROTOCOL.md (not ENGINE.md) and no by-hand fallback to a route that does not exist remains;
+ - must-do 7 reports what can run, does NOT schedule a wake-up (G9) and no by-hand fallback to a route that does not exist remains;
  - the 15 content cards each carry the lesson-card line (a line with learning/agents/<name>.md ... if it exists; the reviewers' is on their 'Report file' line);
  - the four cards that curl instead of WebFetch say so; the integrator has no 'not used here' line (/new-integration uses it);
  - two behaviour changes that slipped in outside the coach stay out (reviewer gate-4 routing; the scout's paid-vidIQ sentence): they are coach items.
@@ -27,7 +27,8 @@ def check_showrunner(t, engine):
     for i in '68':
         if not items.get(i, '').startswith('No command'): f.append(f'showrunner must-do item {i} must say plainly "No command" and what to do instead')
     w = items.get('7', '')
-    if 'continuity/PROTOCOL.md' not in w or 'CAN RUN WITHOUT ALBERT' not in w or 'ENGINE.md' in w: f.append('showrunner must-do item 7 (wake-up) must quote continuity/PROTOCOL.md and its "CAN RUN WITHOUT ALBERT" section')
+    if 'CAN RUN WITHOUT ALBERT' not in w or 'do not schedule' not in w.lower() or 'sections 7 and 9' not in w: f.append('showrunner must-do item 7 must report what can run, say it does NOT schedule its own wake-up, and point to ENGINE.md sections 7 and 9 (G9)')
+    if re.search(r'schedule your own (next )?wake-?up with', t) or re.search(r'schedule your own (next )?wake-?up with', engine): f.append('a card or the /engine command tells a session to schedule its own wake-up (G9)')
     if 'each tied to its command' in t: f.append('showrunner: header still says "each tied to its command" for all eight items')
     return f
 def main():

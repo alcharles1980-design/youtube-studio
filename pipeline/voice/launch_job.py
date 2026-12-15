@@ -17,19 +17,20 @@ line, so FOUR jobs (R13_JOBS). The number of jobs is not the caller's to choose:
 (0 or less is refused). Whether four jobs are one run or four is Albert's to say; until he does, the round is one run (14 Dec 2026).
 Above $1.00 the launcher needs a RECORDED approval, not free text: --approval "<words>" must match ONE row of memory/APPROVALS.md for THIS
 video whose box text names a spend at or above the worst case and whose date is today or yesterday (scripts/clock.py, US Eastern). With no such
-row it refuses and prints the approve.py lines the showrunner uses after Albert answers. This file never writes to memory/APPROVALS.md.
+row it refuses and prints the approve.py lines the showrunner uses after Albert answers. The row must also hold up under scripts/approve.py's own check (the same words on that video's status.md in his written form): a row typed into the ledger alone is refused. There is no environment override of the ledger or the costs file. The launch is also refused when this launch's worst case plus the spend already logged for the video or the month would pass the budgets in ops/engine.json (pipeline/spend_guard.py; the three numbers are printed). This file never writes to memory/APPROVALS.md.
 An empty, placeholder or unvoiced lines file is refused. A row goes into sessions/costs.csv at launch (estimate) and at --fetch (actual).
 --hook-only finds the hook from the video's own files (hookcount.py: HOOK_PARAGRAPHS in visuals/spec.py and the Hook rows) and refuses when
 it cannot; it voices exactly the rows of the hook paragraphs, never the whole script."""
 import os, sys, json, argparse, hashlib, csv, datetime, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT / 'pipeline'))
+import spend_guard      # the one money guard (also pipeline/hf_wan_launch.py): worst case, budgets, recorded approvals checked by approve.py's own function
 REPO = 'Greattests/cu-tts-test'; IMAGE = 'pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime'; FLAVOR = 't4-small'; PRICE_H = 0.40
-LIMIT = 1.00
+LIMIT = spend_guard.LIMIT
 R13_JOBS = 4            # R13: four takes a line = four jobs, one take each. The round is counted as this many, whatever the caller types.
 MAX_TIMEOUT = 4 * 3600  # a job never runs longer than 4 h (worst case $1.60 a job); a longer wait is a different decision
-COSTS = pathlib.Path(os.environ.get('COSTS_CSV', ROOT / 'sessions/costs.csv'))
+COSTS = ROOT / 'sessions/costs.csv'      # no environment override (final fixes G14/G15): the engine reads this same file for its budgets
 
 
 def hf():
@@ -65,29 +66,7 @@ def costs(n, takes, timeout, jobs, price=PRICE_H):
     return dict(est_min=est_min, est=est_min / 60 * price, worst_job=worst_job, worst_round=worst_job * jobs, jobs=jobs)
 
 
-def _row_date(text):
-    m = re.match(r'^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$', text.strip())
-    if not m: return None
-    return datetime.date(int(m.group(3)), 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split().index(m.group(2)) + 1, int(m.group(1)))
-
-
-def approval_problem(video, phrase, worst, rows, today):
-    """None when ONE ledger row (memory/APPROVALS.md) is for this video, matches `phrase` in its box text, names a spend of at least `worst` dollars
-    in that box text, and is dated today or yesterday; else the reason. rows = approve.ledger_rows(); today = clock.today()."""
-    if not (phrase or '').strip(): return 'no approval named'
-    norm = lambda t: ' '.join(str(t).lower().split())
-    every = [r for r in rows if r['video'] == video and norm(phrase) in norm(r['box'])]
-    mine = [r for r in every if r.get('yn') == 'yes']                      # only a row marked yes is an approval (a "no" row is his refusal)
-    if every and not mine: return f'the row of memory/APPROVALS.md for {video} that has "{phrase}" in its box text is marked no: Albert said no, so this is not approved'
-    if not mine: return f'no row of memory/APPROVALS.md for {video} has "{phrase}" in its box text'
-    if len(mine) > 1: return f'{len(mine)} rows of memory/APPROVALS.md for {video} match "{phrase}": name one (use more of its box text)'
-    r = mine[0]; d = _row_date(r['date'])
-    if d is None: return f"the row's date {r['date']!r} is not written like 14 Dec 2026"
-    if not (today - datetime.timedelta(days=1) <= d <= today): return f"the row is dated {r['date']}: Albert's yes counts today and yesterday only ({today.isoformat()}), ask again"
-    sums = [float(x.replace(',', '')) for x in re.findall(r'\$\s*(\d[\d,]*(?:\.\d+)?)', r['box'])]
-    if not sums: return f"the row's box text ({r['box']!r}) names no spend (a $ amount): the box must say what he approved spending"
-    if max(sums) + 1e-9 < worst: return f"the row approves ${max(sums):.2f} but the worst case for this round is ${worst:.2f}: ask for the larger amount"
-    return None
+approval_problem = spend_guard.approval_problem      # one function for every launcher (it also asks scripts/approve.py whether the row holds up)
 
 
 def approval_howto(video, worst, timeout, jobs):
@@ -95,26 +74,18 @@ def approval_howto(video, worst, timeout, jobs):
     return (f'  1. put this box in content/{video}/status.md (section 4 or 4b): "- [ ] **{box}**"\n'
             f'  2. python3 scripts/approve.py ask content/{video} --box "{box}" --question "May I spend up to ${worst:.2f} on the voice round (four voice jobs, counted as one run; this is the worst case if every job ran to its time limit)?"\n'
             f'  3. send Albert exactly what it prints, and wait for his answer\n'
-            f'  4. python3 scripts/approve.py record content/{video} --box "{box}" --words "<his exact words>"\n'
+            f'  4. python3 scripts/approve.py record content/{video} --box "{box}" --words "<his exact words>" --source "<where and when he said it>"\n'
             f'  5. run this launch again with --approval "voice-round spend of up to ${worst:.2f}"')
 
 
-def check_money(c, approval, timeout, video='', rows=None, today=None):
-    """Exit text when the money rule forbids the launch, else None. Above $1 only a recorded approval (see approval_problem) lets it go."""
+def check_money(c, approval, timeout, video='', rows=None, today=None, verify=None, spent=None):
+    """Exit text when the money rule forbids the launch, else None. Above $1, or past the video or month budget (what sessions/costs.csv already logs plus this launch's worst case),
+    only a recorded approval (spend_guard.approval_problem) lets it go. The three numbers are printed by main()."""
     if timeout < 60 or timeout > MAX_TIMEOUT: return f'REFUSED: --timeout {timeout} s: between 60 s and {MAX_TIMEOUT} s (4 h)'
     if c['est_min'] * 1.2 > timeout / 60: return 'WILL NOT FINISH before the timeout: use one seed per job, each on its own prefix, or raise --timeout.'
-    if c['worst_round'] > LIMIT + 1e-9:
-        if rows is None:
-            import approve
-            if os.environ.get('APPROVALS_MD'): approve.LEDGER = pathlib.Path(os.environ['APPROVALS_MD'])   # tests only: a ledger of their own
-            rows = approve.ledger_rows()
-        if today is None:
-            import clock; today = clock.today()
-        why = approval_problem(video, approval, c['worst_round'], rows, today)
-        if why:
-            return (f"REFUSED: the worst case for the whole voice round ({c['jobs']} jobs) is ${c['worst_round']:.2f}, above the $1.00 limit, and there is no recorded approval ({why}).\n"
-                    f"Albert's rule: \"A compute run that costs up to $1 may go ahead. Anything above $1: state the cost and wait for approval.\" Until he says whether a four-job round is one run, it is counted as one.\n"
-                    + approval_howto(video, c['worst_round'], timeout, c['jobs']) + '\n(Or lower --timeout so the round fits under $1.00, if the job will still finish.)')
+    msg, nums = spend_guard.check(c['worst_round'], video, approval, rows=rows, today=today, verify=verify, spent=spent)
+    if msg:
+        return msg + f"\n(The worst case is for the whole voice round of {c['jobs']} job(s), counted as one run.)\n{nums}\n" + approval_howto(video, c['worst_round'], timeout, c['jobs']) + '\n(Or lower --timeout so the round fits, if the job will still finish.)'
     return None
 
 
@@ -214,6 +185,7 @@ def main(argv):
     c = costs(n, takes, o.timeout, jobs)
     print(f"{n} lines x {takes} take(s): about {c['est_min']:.0f} min, about ${c['est']:.2f}; worst case this job (timeout {o.timeout // 60} min) ${c['worst_job']:.2f}; "
           f"worst case for the whole round of {c['jobs']} job(s) ${c['worst_round']:.2f}")
+    print('MONEY: ' + spend_guard.check(c['worst_round'], video_dir.name, o.approval)[1])
     msg = check_money(c, o.approval, o.timeout, video_dir.name)
     if msg: sys.exit(msg)
     if not o.go: print('dry run: add --go to upload and launch'); return
@@ -229,8 +201,8 @@ def main(argv):
     if o.only: env['ONLY'] = str(o.only)
     cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {o.prefix}/job_full.py --repo-type dataset --local-dir /work && cd /work && python {o.prefix}/job_full.py']
     job = api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=env, secrets={'HF_TOKEN': get_token()}, timeout=o.timeout)
-    log_cost(f"{o.what or 'voice job'} {o.prefix} ({n} lines x {takes} take, {FLAVOR}, timeout {o.timeout // 60} min, job {job.id}; worst case round ${c['worst_round']:.2f})", c['est'], '',
-             ('recorded approval: ' + o.approval) if c['worst_round'] > LIMIT + 1e-9 else 'Claude (round worst case under $1)')
+    log_cost(f"{o.what or 'voice job'} {video_dir.name} {o.prefix} ({n} lines x {takes} take, {FLAVOR}, timeout {o.timeout // 60} min, job {job.id}; worst case round ${c['worst_round']:.2f})", c['est'], '',
+             ('recorded approval: ' + o.approval) if o.approval else 'Claude (round worst case under $1 and inside the budgets)')
     print('job', job.id, f"; estimate logged in sessions/costs.csv; when it finishes: python pipeline/voice/launch_job.py --fetch {job.id} {o.prefix}")
 
 

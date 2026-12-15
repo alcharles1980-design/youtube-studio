@@ -279,11 +279,8 @@ def ledger_changed(folder, rev, blob=None):
 # (launch and save) and by pipeline/qa/contract_check.py (the gates), so the two can never count differently.
 # ---------------------------------------------------------------------------------------------------------------------------------
 KEY_KIND = {'scorecard': 'cold', 'fact_review': 'fact', 'value_review': 'viewer', 'pictures_review': 'pictures', 'opening_review': 'opening', 'compliance_review': 'compliance'}
-KIND_GLOBS = {'cold': ('scorecard',), 'fact': ('fact_review',), 'viewer': ('value_review', 'viewer_test'), 'pictures': ('pictures_review',), 'opening': ('opening_review',), 'compliance': ('compliance_review',)}
-SCORED = ('cold', 'viewer', 'pictures', 'opening')
-# the status.md box whose text carries Albert's word about more rounds of that gate: (section number, words the box text holds, lower case)
-ROUNDS_BOX = {'cold': ('4', 'cold_review_prompt.md'), 'viewer': ('4', 'value_review_prompt.md'), 'pictures': ('6', 'visual_review_prompt.md'), 'opening': ('4b', 'fresh opening review')}
-COUNTED_VERDICTS = ('PASS', 'FIX FIRST', 'REJECTED')
+sys.path.insert(0, str(REPO / 'scripts')); import engine      # the rounds rule and Albert's decision on it live in scripts/engine.py (final fixes G1): ONE place
+KIND_GLOBS, SCORED, ROUNDS_BOX, COUNTED_VERDICTS = engine.KIND_GLOBS, engine.SCORED, engine.ROUNDS_BOX, engine.COUNTED_VERDICTS
 
 
 def round_limit():
@@ -301,35 +298,11 @@ def round_limit():
     return int(fn())
 
 
-def gate_rows():
-    f = REPO / 'evals/gate_log.csv'
-    if not f.is_file(): return []
-    with open(f, newline='') as fh: return list(csv.DictReader(fh))
+gate_rows, kind_files, kind_rows, round_dates = engine.gate_rows, engine.kind_files, engine.kind_rows, engine.round_dates
 
 
 def file_sha256(path):
     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
-
-
-def kind_files(folder, kind):
-    """The saved report files of this kind in audits/ (not the launch records or the rejected ones: those sit in sub-folders)."""
-    a = pathlib.Path(folder) / 'audits'
-    return sorted({p for k in KIND_GLOBS[kind] for p in a.glob(f'*{k}*.md')}) if a.is_dir() else []
-
-
-def kind_rows(folder, kind, verdicts=COUNTED_VERDICTS):
-    v = pathlib.Path(folder).name
-    return [r for r in gate_rows() if r.get('video') == v and r.get('kind') == kind and (r.get('verdict') or '').upper() in verdicts]
-
-
-def _file_day(p): return (re.match(r'\d{4}-\d{2}-\d{2}', pathlib.Path(p).name) or [''])[0]
-
-
-def round_dates(folder, kind):
-    """The days of the scored rounds of one kind, oldest first. Rounds = the larger of (gate_log rows, rejected ones included) and (saved report files):
-    moving, renaming or deleting a file cannot lower the count, and a rejected save is a round too (C3)."""
-    rows = sorted(r.get('date') or '' for r in kind_rows(folder, kind)); files = sorted(_file_day(p) for p in kind_files(folder, kind))
-    return rows if len(rows) >= len(files) else files
 
 
 def missing_round_files(folder, kind):
@@ -344,40 +317,11 @@ def missing_round_files(folder, kind):
 
 
 def rounds_box_words(folder, kind):
-    """-> [(iso date, his words)]: the yes-words of Albert's, in the one written form, on THE box of this gate that holds the rounds rule (ROUNDS_BOX).
-    A word on any other box of the section does not count. A "no" (written **Albert (D Mon YYYY, no):**) is not a yes and never matches. Oldest first."""
-    sec_want, phrase = ROUNDS_BOX[kind]; f = pathlib.Path(folder) / 'status.md'
-    if not f.is_file(): return []
-    sys.path.insert(0, str(REPO / 'scripts')); import engine
-    sec, out = None, []
-    for line in f.read_text().splitlines():
-        if line.startswith('## '):
-            h = re.match(r'## (\d+[a-z]?)\.', line); sec = h.group(1) if h else None; continue
-        b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
-        if not (b and sec == sec_want and phrase in b.group(2).lower()): continue
-        text = engine.ASKED.sub('', b.group(2))
-        for m in engine.ALBERT_WORD.finditer(text):
-            try: d = datetime.date(int(m.group(3)), engine.MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
-            except ValueError: continue
-            if engine.NOT_A_YES.match(m.group(4).strip()): continue
-            out.append((d.isoformat(), m.group(4).strip()))
-    return sorted(out)
+    """-> [(iso date, his words)]: the recorded yes-words on the rounds box of this gate (engine.decision_words: only words in memory/APPROVALS.md)."""
+    return sorted((w['date'].isoformat(), w['words']) for w in engine.decision_words(folder, ROUNDS_BOX[kind][0]) if w['yn'] == 'yes')
 
 
-def round_check(folder, kind, new_round=False):
-    """The round rule for one gate: "at most N rounds, then Albert decides". One recorded yes-word of his on the gate's rounds box, dated on or after the
-    latest scored round before it, allows exactly ONE more round (contract C3). new_round=True asks about launching one more round today.
-    -> dict(rounds, limit, ok, need (the number of the first round with no word), word (the word that allows the newest extra round), box)."""
-    dates = round_dates(folder, kind)
-    if new_round:
-        sys.path.insert(0, str(REPO / 'scripts')); import clock
-        dates = dates + [clock.today().isoformat()]
-    limit = round_limit(); unused = rounds_box_words(folder, kind); used = None
-    for i in range(limit, len(dates)):                 # round i + 1 is beyond the limit: it needs its own word, dated on or after the round before it
-        pick = next((w for w in unused if w[0] >= dates[i - 1]), None)
-        if pick is None: return dict(rounds=len(dates), limit=limit, ok=False, need=i + 1, word=None, box=ROUNDS_BOX[kind])
-        unused.remove(pick); used = pick
-    return dict(rounds=len(dates), limit=limit, ok=True, need=None, word=used, box=ROUNDS_BOX[kind])
+round_check, gate_decision = engine.round_check, engine.gate_decision
 
 
 def tool_saved(folder, kind, path):

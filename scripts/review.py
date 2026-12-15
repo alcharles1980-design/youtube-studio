@@ -247,10 +247,27 @@ def report_name(folder, kind, draft, date):
 
 def refuse_round(kind, folder, info, k):
     n, lim = info['rounds'] - 1, info['limit']
+    if info.get('accepted'):
+        print(f'REFUSED: Albert accepted the {kind} work of {folder.name} as it stands (his recorded yes on the rounds box), so no further round runs. Only a later word of his allows one: ask him, and if he says no, python3 scripts/approve.py record content/{folder.name} --box "at most {lim} rounds, then Albert decides" --no --words "<his words>" --source "<where and when>".', file=sys.stderr); sys.exit(3)
     print(f'REFUSED: {n} scored {kind} rounds are already counted (the larger of the gate_log rows, rejected ones included, and the saved audit files); the rule is "at most {lim} rounds, then Albert decides", and no word of his on the rounds box allows round {info["need"]}.', file=sys.stderr)
     print(f'Ask Albert (plain words): "The {k["label"][3:].lower()} of {folder.name} has had {n} scored rounds (the rule: at most {lim}, then you decide). Shall I run round {n + 1}, or will you decide with what it has now?"', file=sys.stderr)
-    print(f'When he answers, record his exact words on the box (one word allows ONE more round; the date must be on or after the latest round): python3 scripts/approve.py record content/{folder.name} --box "{versions.ROUNDS_BOX[kind][1]}" --words "<his words>" --source "<where and when he said it>"', file=sys.stderr)
+    print(f'When he answers, record his exact words on the box (a yes accepts the work as it stands and no further round runs; a no allows exactly ONE more round; the date must be on or after the latest round): python3 scripts/approve.py record content/{folder.name} --box "at most {lim} rounds, then Albert decides" --words "<his words>" [--no] --source "<where and when he said it>"', file=sys.stderr)
     print('Only a word on that box counts: a word on another box, or an agent-written [~] reason, does not. Then launch again.', file=sys.stderr); sys.exit(3)
+
+
+def log_launch(kind, k, folder, draft, rnd, report):
+    """Append this launch's row (verdict LAUNCHED) to evals/gate_log.csv and commit that one file. A launch that prepares a brief counts as a round whether or not it is
+    saved, so a review cannot be launched, thrown away and launched again without the count moving. If the commit is refused the launch is refused and the file is put back.
+    (Deleting commits by rewriting history is deliberate and out of scope: see pipeline/qa/README.md.)"""
+    f = ROOT / 'evals/gate_log.csv'; before = f.read_text() if f.exists() else ''
+    rec = dict(video=folder.name, section=k['label'], log_agent=k['log_agent'], kind=kind, draft=draft, agent=k['agent'])
+    append_gate_row(rec, rnd, '', 'LAUNCHED', 0, '', f'launched {kind} review round {rnd} of draft {draft} (counted as a round whether or not it is saved)', report)
+    add = versions.git('add', 'evals/gate_log.csv', cwd=ROOT)
+    msg = f'review launch: {kind} round {rnd} for {folder.name}\n\nCo-Authored-By: Claude <noreply@anthropic.com>'
+    cm = versions.git('commit', '-q', '--only', '-m', msg, '--', 'evals/gate_log.csv', cwd=ROOT) if add.returncode == 0 else add
+    if cm.returncode:
+        f.write_text(before); versions.git('reset', '-q', '--', 'evals/gate_log.csv', cwd=ROOT)
+        die('the launch record could not be committed, so nothing is launched: ' + (cm.stderr or cm.stdout).strip()[:200])
 
 
 def launch(kind, folder, args):
@@ -308,6 +325,7 @@ def launch(kind, folder, args):
     report = report_name(folder, kind, draft, date)
     rpath = audits(folder) / report
     blob = versions.git('hash-object', '-w', str(folder / 'script.md')).stdout.strip()
+    log_launch(kind, k, folder, draft, rnd, rel(rpath))      # the round is counted NOW, saved or not (final fixes G4); HEAD recorded below is the commit after it
     rec = dict(kind=kind, key=k['key'], video=folder.name, draft=draft, round=rnd, scored_rounds_before=rounds_before, report=rel(rpath), prompt=k['prompt'],
                agent=k['agent'], log_agent=k['log_agent'], section=k['label'], stamp=versions.stamp_block(folder, kind, scope, parent), scope=scope, parent=parent,
                frozen=(str(frozen / rel(folder)) if frozen else None), script_sha=versions.sha(folder / 'script.md'), script_blob=blob,
@@ -454,7 +472,7 @@ def save(kind, folder, args=None):
         reject(rec, rpath, 'the script, ledger or screens changed after launch: this review read an older version. Launch it again on the current one.', folder)
     # what changed since launch: commits, the working tree, and git-ignored files under the video folder
     ok_prefix = (rel(audits(folder) / '_launch') + '/', rel(audits(folder) / '_rejected') + '/')
-    allowed = {rec['report']} | set(rec['tools'].values())
+    allowed = {rec['report'], 'evals/gate_log.csv'} | set(rec['tools'].values())
     for f, r in launch_records(folder):
         if r.get('state') == 'launched': allowed |= {r['report']} | set(r.get('tools', {}).values())
     ok = lambda p: p in allowed or p.startswith(ok_prefix) or '__pycache__' in p

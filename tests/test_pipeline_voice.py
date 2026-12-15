@@ -81,7 +81,6 @@ with tempfile.TemporaryDirectory() as d:
     st.write_text(stat('x', 'x')); rc, out = run(L, 'p', okj, '--status', st)
     expect(rc != 0 and 'REFUSED' in out and 'whole voice round' in out, f'the standard round (4 x 90 min) was not refused: {out}')
     rc, out = run(L, 'p', okj, '--status', st, '--timeout', '1800'); expect(rc == 0 and 'dry run' in out, f'a cheap dry run failed: {out}')
-    os.environ['COSTS_CSV'] = str(d / 'costs.csv'); import importlib; importlib.reload(lj)
-    lj.log_cost('test job', 0.2, '', 'Albert: ok'); lj.log_cost('test job ACTUAL', '', 0.11, 'actual')
+    lj.log_cost('test job', 0.2, '', 'Albert: ok', path=d / 'costs.csv'); lj.log_cost('test job ACTUAL', '', 0.11, 'actual', path=d / 'costs.csv')      # a path argument, never an environment variable (G14)
     rowsc = (d / 'costs.csv').read_text().strip().splitlines(); expect(rowsc[0].startswith('utc,branch') and len(rowsc) == 3 and rowsc[1].split(',')[-3] == '0.20' and rowsc[2].split(',')[-2] == '0.11', f'cost rows: {rowsc}')
 print('\n'.join(fails) if fails else 'voice tools test: all good'); sys.exit(1 if fails else 0)

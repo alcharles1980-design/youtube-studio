@@ -29,7 +29,6 @@ backtest costs, A-E grades) do not apply to content: videos are judged only by Q
 ## Read in this order (honest size: all of it is about 15,000 words, about an hour; added 14 Dec 2026, setup review)
 Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist then reads its own card and its stage row, not the whole list.
 0. **`python3 scripts/state.py show`** (generated, always current: the branch, the video in work, the next step, what waits on Albert).
-   Before a turn ends: if `show` lists work that can run without Albert, schedule your own wake-up (`continuity/PROTOCOL.md`).
 1. `sessions/active/<branch>.md`: what is in flight on this branch (objective, task, next step). Also `.agent-team.yaml` (where THIS repo keeps its handover, decisions and checks; don't create copies)
 2. `channel/AGENT_STANDARDS.md` and your agent card `.claude/agents/<name>.md` (every video task); `learning/agents/<name>.md` if it exists (your own past findings)
 3. `continuity/PROTOCOL.md` (a handover or a new chat); `projects/<project>/PROJECT.md`, then `STATE.md` (the project's rules and current truth); the root `CLAUDE.md` if it exists

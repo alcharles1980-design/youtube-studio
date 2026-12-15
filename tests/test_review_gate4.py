@@ -27,39 +27,51 @@ cc = lambda stage='voice': subprocess.run([sys.executable, 'pipeline/qa/contract
 def lines(label, stage='voice'): return [l for l in cc(stage) if label in l]
 fail = lambda ls: any(l.lstrip().startswith('FAIL') for l in ls)
 try:
-    rbox = lambda kind: {'cold': 'cold_review_prompt.md', 'viewer': 'value_review_prompt.md', 'pictures': 'visual_review_prompt.md', 'opening': 'Fresh opening review'}[kind]
-    def put_word(kind, text, no=False, date='15 Dec 2026'):
-        st = c / 'status.md'; t = st.read_text(); sec = {'cold': '## 4.', 'viewer': '## 4.', 'pictures': '## 6.', 'opening': '## 4b.'}[kind]
-        i = t.index(sec); j = t.index('\n', t.index(rbox(kind), i)); form = f' **Albert ({date}{", no" if no else ""}):** "{text}"'
-        st.write_text(t[:j] + form + t[j:])
+    BOXQ = 'then Albert decides'
+    def put_word(text, no=False, date='15 Dec 2026'):
+        """His word goes onto the page ONLY through scripts/approve.py (a fake one: TEST ONLY not Albert)."""
+        r = T.ap('record', 'content/x', '--box', BOXQ, '--words', text, '--source', 'TEST ONLY fixture', '--date', date, *(['--no'] if no else []))
+        ok(r.returncode == 0, 'approve.py record failed: ' + r.stderr[-200:])
+    s0 = (c / 'status.md').read_text(); i0 = s0.index('cold_review_prompt.md'); k0 = s0.rindex('- [x]', 0, i0)      # the rounds box is OPEN, as on a real page
+    (c / 'status.md').write_text(s0[:k0] + '- [ ]' + s0[k0 + 5:])
+    rfail = lambda ls: any('DECISION IS MISSING' in l for l in ls)
+    keep_status, keep_ledger = (c / 'status.md').read_text(), (S / 'memory/APPROVALS.md').read_text()
+    def reset_words(): (c / 'status.md').write_text(keep_status); (S / 'memory/APPROVALS.md').write_text(keep_ledger)
     # five scored cold rounds in the log and as files, no word of his
-    T.add_rows('cold', 5)
+    T.add_rows('cold', 5, date='2026-12-14')
     for i in range(1, 6): (c / 'audits' / f'2026-12-14_scorecard_draft{i}.md').write_text('Score: 86/100\n')
-    ok(fail(lines('GATE-4')), 'GATE-4 must FAIL with 5 scored rounds and no word: ' + str(lines('GATE-4'))[:200])
-    # a [~] reason written by an agent cannot waive it
-    # one word allows ONE more round: 3 + 1 = 4 rounds are allowed, 5 are not
-    put_word('cold', 'TEST ONLY not Albert, keep going')
-    ok(fail(lines('GATE-4')), 'one word must not allow the fifth round (3 + 1 = 4): ' + str(lines('GATE-4'))[:200])
-    put_word('cold', 'TEST ONLY not Albert, and again')
-    ok(not fail(lines('GATE-4')) and any('PASS' in l for l in lines('GATE-4')), 'two words allow rounds 4 and 5: ' + str(lines('GATE-4'))[:200])
-    # a word dated BEFORE the latest round does not allow a later round
-    st = c / 'status.md'; t = st.read_text(); st.write_text(re.sub(r'\*\*Albert \(15 Dec 2026\)', '**Albert (10 Dec 2026)', t))
-    ok(fail(lines('GATE-4')), 'words dated before the latest round (14 Dec) allow nothing: ' + str(lines('GATE-4'))[:200])
-    st.write_text(t)
-    # a word on another box of the section, and a "no", allow nothing
-    st.write_text(re.sub(r' \*\*Albert \(15 Dec 2026\):\*\* "[^"]*"', '', t)); put_word('viewer', 'TEST ONLY not Albert, on the viewer box'); put_word('viewer', 'TEST ONLY not Albert, on the viewer box again'); put_word('cold', 'TEST ONLY not Albert, refused', no=True)
-    ok(fail(lines('GATE-4')), 'a word on another box, and a no, allow no round: ' + str(lines('GATE-4'))[:200])
-    # renaming the files cannot lower the count (the log still has 5 rows); deleting the log rows cannot either (the files remain)
-    put_word('cold', 'TEST ONLY not Albert, one'); st.write_text(re.sub(r' \*\*Albert \(15 Dec 2026\):\*\* "TEST ONLY not Albert, one"', '', st.read_text()))
+    ok(rfail(lines('GATE-4')), 'GATE-4 must FAIL with 5 scored rounds and no word: ' + str(lines('GATE-4'))[:200])
+    ok('ALBERT' in ' '.join(lines('GATE-4')), 'the failure must name his decision as what is missing')
+    # a word TYPED BY HAND (not in memory/APPROVALS.md) counts for nothing (G3)
+    st = c / 'status.md'; t0 = st.read_text(); j = t0.index('\n', t0.index('cold_review_prompt.md')); st.write_text(t0[:j] + ' **Albert (15 Dec 2026):** "TEST ONLY not Albert, typed by hand"' + t0[j:])
+    ok(rfail(lines('GATE-4')), 'a word typed by hand must not allow anything: ' + str(lines('GATE-4'))[:200])
+    reset_words()
+    # a word dated BEFORE the latest round (14 Dec) counts for nothing, a yes or a no
+    put_word('TEST ONLY not Albert, too early', date='10 Dec 2026')
+    ok(rfail(lines('GATE-4')), 'a yes dated before the latest round must accept nothing: ' + str(lines('GATE-4'))[:200])
+    reset_words(); put_word('TEST ONLY not Albert, too early no', no=True, date='10 Dec 2026')
+    ok(rfail(lines('GATE-4')), 'a no dated before the latest round must allow nothing: ' + str(lines('GATE-4'))[:200])
+    # a YES dated on or after the latest round: he accepts the work as it stands; the rule passes for EVERY kind of the section (viewer too); no further round
+    reset_words(); T.add_rows('viewer', 6, date='2026-12-14'); put_word('TEST ONLY not Albert, accept it')
+    ok(not fail(lines('GATE-4')) and any('PASS' in l for l in lines('GATE-4')), 'a yes dated after the latest round accepts: ' + str(lines('GATE-4'))[:200])
+    ok(not fail(lines('ROUNDS-VIEWER')) or not lines('ROUNDS-VIEWER'), 'the yes accepts the viewer rounds of the section too: ' + str(lines('ROUNDS'))[:200])
+    # a NO dated on or after the latest round: rework, exactly ONE more round
+    reset_words(); (S / 'evals/gate_log.csv').write_text(','.join(HEADER) + '\n'); T.add_rows('cold', 5, date='2026-12-14')
+    put_word('TEST ONLY not Albert, rework', no=True)
+    ok(not rfail(lines('GATE-4')), 'a no allows the rounds already run and one more: ' + str(lines('GATE-4'))[:200])
+    T.add_rows('cold', 1, date='2026-12-15'); ok(not rfail(lines('GATE-4')), 'one round after the no is allowed: ' + str(lines('GATE-4'))[:200])
+    T.add_rows('cold', 1, date='2026-12-15'); ok(rfail(lines('GATE-4')), 'a second round after a no needs a new word: ' + str(lines('GATE-4'))[:200])
+    # renaming the files cannot lower the count (the log still has the rows); deleting the log rows cannot either (the files remain)
+    reset_words(); (S / 'evals/gate_log.csv').write_text(','.join(HEADER) + '\n'); T.add_rows('cold', 5, date='2026-12-14')
     for f in (c / 'audits').glob('*scorecard*'): f.rename(c / 'audits' / (f.name.replace('scorecard', 'moved')))
-    ok(fail(lines('GATE-4')), 'renaming the scorecards must not lower the count: ' + str(lines('GATE-4'))[:200])
+    ok(rfail(lines('GATE-4')), 'renaming the scorecards must not lower the count: ' + str(lines('GATE-4'))[:200])
     for f in (c / 'audits').glob('*moved*'): f.rename(c / 'audits' / (f.name.replace('moved', 'scorecard')))
     (S / 'evals/gate_log.csv').write_text(','.join(HEADER) + '\n')
-    ok(fail(lines('GATE-4')), 'deleting the gate_log rows must not lower the count (the files remain): ' + str(lines('GATE-4'))[:200])
+    ok(rfail(lines('GATE-4')), 'deleting the gate_log rows must not lower the count (the files remain): ' + str(lines('GATE-4'))[:200])
     # the other scored gates are checked by the same function (R25)
     for f in (c / 'audits').glob('*scorecard*'): f.unlink()
     T.add_rows('viewer', 6)
-    ok(fail(lines('ROUNDS-VIEWER')), 'a 6th viewer round (3 + the two words on the viewer box = 5) must FAIL: ' + str(lines('ROUNDS'))[:200])
+    ok(fail(lines('ROUNDS-VIEWER')), 'a 6th viewer round with no word must FAIL: ' + str(lines('ROUNDS'))[:200])
     # ---- the evidence rule (R1, R4): a fact review typed by hand does not count; one the tool saved does; one edited after saving does not
     blk = subprocess.run([sys.executable, 'pipeline/qa/versions.py', 'block', 'fact', str(c)], cwd=S, capture_output=True, text=True).stdout
     rv = c / 'audits/2026-12-15_fact_review_draft1.md'; body = blk + '\nFact integrity: PASS\n'; rv.write_text(body)

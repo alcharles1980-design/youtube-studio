@@ -70,12 +70,17 @@ try:
     r = run('scripts/retro.py', '--task', 'o', '--outcome', 'success', '--correction', 'NEW: ' + T5, '--correction-from', 'an outside AI'); ok(r.returncode == 0, 'outside AI correction accepted: ' + r.stderr[-150:])
     run('scripts/retro.py', '--json', json.dumps({'task': 'z', 'outcome': 'success', 'model': 'other', 'branch': 'x', 'utc': '2030-01-02T00:00:00+00:00', 'corrections': [T4],
                                                   'correction_flaws': {T4: 'NEW'}, 'correction_sources': {T4: 'albert'}, 'correction_refs': {T4: 'content/x/status.md:2'}}))   # an imported retro
+    T6 = 'TEST ONLY not Albert: shorten the title'
+    (S / 'pipeline/qa').mkdir(parents=True); (S / 'pipeline/qa/reviewer_prompt.md').write_text('You are a reviewer. Quote: "' + T6 + '"\n')      # a reviewer prompt that merely contains the words
+    r = run('scripts/retro.py', '--task', 'p', '--outcome', 'partial', '--correction', 'NEW: ' + T6, '--correction-from', 'albert', '--source', 'pipeline/qa/reviewer_prompt.md:1')
+    ok(r.returncode == 0 and 'not a place where his words are recorded' in r.stderr, 'retro says in one plain line why a prompt is not a witness: ' + r.stderr[-200:])
     r = run('scripts/learn.py'); ok(r.returncode == 0, 'learn runs: ' + r.stderr[-200:])
     p1, p2, p3 = part(EX), part(OURS), part(NOT)
     ok('far too small on a phone' in p1 and 'source: content/x/status.md line 2' in p1, "a correction with a source that quotes it is filed under Albert's exact words: " + corr()[-400:])
     ok('make the intro louder' not in p1 and 'make the intro louder' in p2, "a correction with no source is NOT filed as Albert's exact words (part 2)")
     ok('add a red border' not in p1 and 'add a red border' in p2, "a source that does not hold the words does not make them his exact words")
     ok('use blue buttons' not in p1 and 'use blue buttons' in p2, 'a retro cannot witness itself (learning/ is barred as a source)')
+    ok('shorten the title' not in p1 and 'shorten the title' in p2 and 'not a place where his words are recorded' in p2, 'a reviewer prompt as the source is filed in our words, never as his exact words (G5): ' + p2[-300:])
     ok('use green headers' in p3 and 'use green headers' not in p1 + p2, 'a correction from an outside AI is filed Not from Albert')
     ok('make it red' in p3 and 'make it red' not in p1 + p2, 'an imported retro is filed Not from Albert even if it says albert')
     r = run('scripts/learn.py', '--verify-corrections'); ok(r.returncode == 0 and '0 problem' in r.stdout, 'verify-corrections passes on honest lines: ' + r.stdout[-150:])

@@ -115,3 +115,43 @@ regex = '''[Aa]uthorization["']?[ :=]+[Bb]earer +[A-Za-z0-9_.+/=-]{20,}'''
 id = "shared-pattern-21"
 description = "shared secret pattern 21 (.githooks/secret-patterns.txt line 21)"
 regex = '''[A-Za-z0-9_]*([Kk]ey|[Tt]oken|[Ss]ecret)=["']?[A-Za-z0-9_+-]{24,}'''
+
+[[rules]]
+id = "shared-pattern-22"
+description = "shared secret pattern 22 (.githooks/secret-patterns.txt line 22)"
+regex = '''sbp_[A-Za-z0-9]{40}'''
+
+[[rules]]
+id = "shared-pattern-23"
+description = "shared secret pattern 23 (.githooks/secret-patterns.txt line 23)"
+regex = '''sk_live_[A-Za-z0-9]{20,}'''
+
+[[rules]]
+id = "shared-pattern-24"
+description = "shared secret pattern 24 (.githooks/secret-patterns.txt line 24)"
+regex = '''glpat-[A-Za-z0-9_-]{20,}'''
+
+[[rules]]
+id = "shared-pattern-25"
+description = "shared secret pattern 25 (.githooks/secret-patterns.txt line 25)"
+regex = '''npm_[A-Za-z0-9]{36}'''
+
+[[rules]]
+id = "shared-pattern-26"
+description = "shared secret pattern 26 (.githooks/secret-patterns.txt line 26)"
+regex = '''[A-Za-z0-9_]*(KEY|TOKEN|SECRET|[Kk]ey|[Tt]oken|[Ss]ecret) *: *["']?[A-Za-z0-9_+=-]{24,}([^A-Za-z0-9_+/=.-]|$)'''
+
+[[rules]]
+id = "shared-pattern-27"
+description = "shared secret pattern 27 (.githooks/secret-patterns.txt line 27)"
+regex = '''["'](api[_-]?[Kk]ey|[Aa]pi[_-]?[Ss]ecret|[Ss]ecret|[Tt]oken|[Aa]ccess[_-]?[Tt]oken|[Pp]ass(wor)?d)["'] *: *["'][A-Za-z0-9_+/=.-]{24,}["']'''
+
+[[rules]]
+id = "shared-pattern-28"
+description = "shared secret pattern 28 (.githooks/secret-patterns.txt line 28)"
+regex = '''[A-Z0-9_]*(KEY|TOKEN|SECRET) +=+ *["']?[A-Za-z0-9_+=-]{24,}([^A-Za-z0-9_+/=.-]|$)'''
+
+[[rules]]
+id = "shared-pattern-29"
+description = "shared secret pattern 29 (.githooks/secret-patterns.txt line 29)"
+regex = '''["'][Bb]earer +[A-Za-z0-9_.+/=-]{20,}["']'''

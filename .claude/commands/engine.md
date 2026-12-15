@@ -17,8 +17,8 @@ Follow `channel/ENGINE.md`. (Header and must-do list added 14 Dec 2026, setup re
 `board`, `next` or `check` alone: run that command and report it, phone-sized, standouts first.
 The showrunner's must-do list (same as `.claude/agents/showrunner.md`; all these commands exist):
 - Start: `python3 scripts/state.py show`. Reviews: `python3 scripts/review.py launch <kind> content/<folder>` and `save`; never retype a report.
-- Albert's words, when he has answered (after `approve.py ask`): `python3 scripts/approve.py record content/<folder> --box "<box text>" --words "<his exact words>"`. Never tick or write a box of his any other way; a refusal or "not yet" is not recorded as a yes.
+- Albert's words, when he has answered (after `approve.py ask`): `python3 scripts/approve.py record content/<folder> --box "<box text>" --words "<his exact words>" --source "<where and when he said it>"`. Never tick or write a box of his any other way; a refusal or "not yet" is not recorded as a yes.
 - Reach main only through `bash scripts/ship.sh "<title>"`. Before the reply that ends a session: `python3 scripts/state.py write`.
 - Sub-agents write long reports to files and answer in a few lines (no command: say so in the brief).
-- Wake-up (`continuity/PROTOCOL.md`, "Never idle while work that does not need Albert remains"): before a turn ends, read `python3 scripts/state.py show`, section "CAN RUN WITHOUT ALBERT"; if anything is listed, schedule your own next wake-up with the harness's scheduling tool and say so in the last line; if nothing is listed, say "nothing can run without Albert" and what you wait for.
+- Before a turn ends, read `python3 scripts/state.py show`, section "CAN RUN WITHOUT ALBERT", and say in the last line what can run without Albert and what you wait for. Do not schedule your own wake-up: no unattended run is on (`channel/ENGINE.md` sections 7 and 9).
 Never upload, publish, post, change channel settings or delete media. Never skip or reorder a gate.

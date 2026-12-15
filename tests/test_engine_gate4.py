@@ -50,19 +50,25 @@ try:
     for f in (d / SEC / 'audits').glob('*scorecard*'): f.rename(f.with_name('renamed-' + f.name[-12:]))
     s = st()
     if s['rounds'] != 7 or not s['stage'].startswith('4.'): fails.append(f'moving the audit files lowered the round count: {s}')
-    # 4. his word dated before the last round does not close it; dated on or after, it does
-    fx.edit(d, SEC + '/status.md', '- [x] Fresh agent with', '- [x] **Albert (13 Dec 2026):** "TEST ONLY not Albert: go on" Fresh agent with')
-    if not st()['stage'].startswith('4.'): fails.append('a word given before the last round closed the gate')
-    fx.edit(d, SEC + '/status.md', '**Albert (13 Dec 2026):** "TEST ONLY not Albert: go on"', f'**Albert ({fx.day(0)}):** "TEST ONLY not Albert: accept it"')
+    # 4. a word typed by hand (not in memory/APPROVALS.md) closes nothing (G3); a recorded yes dated before the last round closes nothing; one dated on or after it does
+    fx.edit(d, SEC + '/status.md', '- [x] Fresh agent with', f'- [x] **Albert ({fx.day(0)}):** "TEST ONLY not Albert: typed by hand" Fresh agent with')
+    if not st()['stage'].startswith('4.'): fails.append('a word typed by hand closed the gate')
+    fx.run(['git', 'checkout', '-q', '--', 'content'], d)
     fx.edit(d, SEC + '/status.md', '- [ ] Fresh fact review', '- [x] Fresh fact review')   # the other gate-4 box, so only the rounds box could hold it
+    fx.edit(d, SEC + '/status.md', '- [ ] Fresh agent with', '- [x] Fresh agent with')
+    r = fx.approve(d, 'record', 'content/' + fx.SECOND, '--box', 'then Albert decides', '--words', 'TEST ONLY not Albert: go on', '--source', 'TEST ONLY fixture', '--date', '13 Dec 2026')
+    if r.returncode: fails.append('approve.py record on the rounds box failed: ' + r.stderr[-200:])
+    if not st()['stage'].startswith('4.'): fails.append('a recorded word given before the last round closed the gate')
+    r = fx.approve(d, 'record', 'content/' + fx.SECOND, '--box', 'then Albert decides', '--words', 'TEST ONLY not Albert: accept it', '--source', 'TEST ONLY fixture', '--date', fx.day(0))
+    if r.returncode: fails.append('approve.py record (today) failed: ' + r.stderr[-200:])
     s = st()
-    if s['stage'].startswith('4.'): fails.append(f'his own word dated after the last round did not close the gate: {s}')
-    # 5. rounds allowed (C3): 3, plus one for each word of his given after the limit was reached (one word = one more round)
-    box = BOX + f' **Albert ({fx.day(0)}):** "TEST ONLY not Albert: one more round"'
-    n = ask(d, "print(engine.rounds_allowed(engine.CONTENT / '" + fx.SECOND + "', '''" + box + "'''))")
-    if n != '4': fails.append(f'one word after the limit should allow 4 rounds, got {n}')
-    n = ask(d, "print(engine.rounds_allowed(engine.CONTENT / '" + fx.SECOND + "', '''" + BOX + f" **Albert (1 Dec 2026):** \"TEST ONLY not Albert: early\"" + "'''))")
-    if n != '3': fails.append(f'a word given before the limit was reached must not pre-pay a round, got {n}')
+    if s['stage'].startswith('4.'): fails.append(f'his recorded word dated after the last round did not close the gate: {s}')
+    fx.run(['git', 'checkout', '-q', '--', 'content', 'memory'], d)
+    # 5. a recorded NO allows one more round (rounds allowed 8 after 7); a word given before the limit was reached pre-pays nothing
+    r = fx.approve(d, 'record', 'content/' + fx.SECOND, '--box', 'then Albert decides', '--words', 'TEST ONLY not Albert: one more round', '--source', 'TEST ONLY fixture', '--date', fx.day(0), '--no')
+    if r.returncode: fails.append('approve.py record --no failed: ' + r.stderr[-200:])
+    n = ask(d, "print(engine.rounds_allowed(engine.CONTENT / '" + fx.SECOND + "'))")
+    if n != '8': fails.append(f'a recorded no after 7 rounds should allow 8, got {n}')
 finally:
     fx.cleanup(d)
 
@@ -70,7 +76,9 @@ finally:
 d = fx.make_repo('video/second')
 try:
     no = f'**Albert ({fx.day(1)}, no):** "TEST ONLY not Albert: the voice is too fast"'
-    fx.edit(d, SEC + '/status.md', '- [ ] **Albert approved the opening** (date; his own words only tick this box)', f'- [ ] **Albert approved the opening** (date; his own words only tick this box) (asked {fx.day(2)}) {no}')
+    r = fx.approve(d, 'record', 'content/' + fx.SECOND, '--box', 'Albert approved the opening', '--words', 'TEST ONLY not Albert: the voice is too fast', '--source', 'TEST ONLY fixture', '--date', fx.day(1), '--no')
+    if r.returncode: fails.append('record --no failed: ' + r.stderr[-200:])
+    fx.edit(d, SEC + '/status.md', f'{no}', f'{no} (asked {fx.day(2)})')
     fx.edit(d, SEC + '/status.md', '- [ ] Fresh agent with', '- [x] Fresh agent with'); fx.edit(d, SEC + '/status.md', '- [ ] Fresh fact review', '- [x] Fresh fact review')
     out = ask(d, "v = engine.video_state(engine.CONTENT / '" + fx.SECOND + "'); print(json.dumps({k: v.get(k) for k in ('who', 'next', 'rework', 'agent')}))")
     s = json.loads(out)

@@ -13,6 +13,7 @@ Or the whole retro as JSON:   python scripts/retro.py --json '{"task": "...", "o
 --outcome is exactly success, partial or fail (the sentence goes in --task or --went-well). Skill format: name:ok | name:fail:"lesson":"fix" | name:deviated:"lesson"
 --correction "<ID>: <the words>" needs a flaw id in front: an id from channel/SCRIPT_FLAWS.md or channel/PILOT_LESSONS.md (F29, P26, N20 ...), PL<n> for a pilot lesson row, or NEW
 when none fits ("P26: the opening is too slow"). The ids are how learn.py sees a REPEAT; a correction with no id is refused.
+Only a source in content/*/status.md, memory/DECISIONS.md or sessions/active/*.md can make a correction his exact words; any other file (a prompt, a rule page, a review) is filed in our words.
 --correction-from has no default: say who said it ("albert", or the other source). "albert" ALSO needs --source PATH:LINE (one per --correction, or one for all)
 naming the repo file and line that quotes his words; learn.py checks the words are really there before it files them as his exact words, otherwise they are filed
 as "what Albert said, in our words" or, from anyone else, "Not from Albert" (memory/CORRECTIONS.md). A retro given as JSON that sets its own id, utc, branch or model
@@ -28,6 +29,11 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import clock
 
 OUTCOMES = ('success', 'partial', 'fail')
+H_EXACT = "Albert's exact words"      # the heading in memory/CORRECTIONS.md that holds his exact words: scripts/learn.py and tests/test_append_only.py both read THIS constant
+# The ONLY places where Albert's own words are recorded (final fixes G5, 15 Dec 2026): a status page, DECISIONS.md and a session file. A prompt, a rule page or a review that
+# merely contains the same words is not a record of him saying them, so a correction that names such a source is filed "in our words" or "not from Albert".
+ALBERT_PLACE = re.compile(r'^(content/[^/]+/status\.md|memory/DECISIONS\.md|sessions/active/[^/]+\.md)$')
+def albert_place(path): return bool(ALBERT_PLACE.match(str(path).strip().split(':')[0].strip()))
 RESULTS = ('ok', 'fail', 'deviated')
 
 def die(msg): print('retro: ' + msg, file=sys.stderr); sys.exit(2)
@@ -113,6 +119,8 @@ def main():
     if a.correction_from and a.correction_from.lower() == "albert":
         if len(a.source) not in (1, len(a.correction)): die("--correction-from albert needs --source PATH:LINE, one per --correction (or one for all): the repo file and line that quotes his words")
         if any(not re.match(r"^.+:\d+$", x.strip()) for x in a.source): die("--source must look like content/<video>/status.md:98 (a repo path, a colon, a line number)")
+        for x in a.source:
+            if not albert_place(x): print(f"retro: note: {x.split(':')[0]} is not a place where his words are recorded (only content/*/status.md, memory/DECISIONS.md and sessions/active/*.md), so this correction will be filed in our words, not as his exact words.", file=sys.stderr)
     elif a.source: die("--source goes with --correction-from albert")
     texts = []
     for i, raw in enumerate(a.correction):

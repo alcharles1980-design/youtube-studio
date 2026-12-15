@@ -200,14 +200,16 @@ def build_session_md(f, notes):
     vline = lambda x: f"- {x['folder']}: {x['stage']} | " + (f"HELD by a STOP | {short(x['why'], 130)}" if x['held'] else (x['who'] if x['who'] != 'agent' else 'agent: ' + (x['agent'] or 'showrunner')) + f" | {short(x['next'], 130)}")
     if v:
         L += ['## This video (from its status.md through scripts/engine.py)', vline(v), f"- (other videos: {len(f['videos']) - 1}; `python3 scripts/state.py show`)", '']
-        L += ['## Blockers / needs Albert (this video first; what blocks work now first)'] + [f'- {x}' for x in waiting_lines(f, 6, v['folder'])]
+        L += ['## Blockers / needs Albert (this video first; what blocks work now first)'] + [f'- {x}' for x in waiting_lines(f, 3, v['folder'])]
     else:
         L += ['## Videos (from each status.md through scripts/engine.py)'] + [vline(x) for x in f['videos']] + ['']
-        L += ['## Blockers / needs Albert (what blocks work now first; from ops/asks.yaml and the status pages)'] + [f'- {x}' for x in waiting_lines(f, 10)]
+        L += ['## Blockers / needs Albert (what blocks work now first; from ops/asks.yaml and the status pages)'] + [f'- {x}' for x in waiting_lines(f, 3)]
     bs = branch_stops(f)
-    if bs: L += ['', '## STOP brakes (python3 scripts/engine.py check)'] + [f'- {short(m, 220)}' for m in bs[:4]]
+    if bs: L += ['', '## STOP brakes (python3 scripts/engine.py check)'] + [f'- {short(m, 220)}' for m in bs[:2]]
     if v: L += ['', 'Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).']
-    else: L += ['', '## In flight: scheduled tasks (ops/SCHEDULES.md)'] + [f"- {s['job']} | {s['where']} | {s['when']}" + (' | OFF' if s['off'] else '') for s in f['schedules']]
+    else:
+        sch = f['schedules']; off = sum(1 for s in sch if s['off'])      # one line, so the notes heading stays inside the first 27 lines
+        L += ['', f"## In flight: {len(sch)} scheduled tasks ({off} OFF, {len(sch) - off} on); the list: `python3 scripts/state.py show` or ops/SCHEDULES.md"]
     L += ['', NOTES, notes if notes is not None else (NOTES_VIDEO if v else NOTES_DEFAULT)]
     return '\n'.join(L).rstrip('\n') + '\n'
 
@@ -260,12 +262,31 @@ def apply_now(old, block):
     return block + '\n\n' + old
 
 
+def session_branches(current):
+    """-> {branch: slug} of EVERY session file in sessions/active/ (its `Branch:` line, else its file name) plus the current branch (final fixes G7: a committed
+    file of another branch is read by whichever session wakes next, so every one of them is regenerated and checked, not only this branch's)."""
+    out = {current: slug(current)}
+    for sf in sorted(SESSIONS.glob('*.md')):
+        m = re.search(r'^Branch:[ \t]*(\S+)[ \t]*$', sf.read_text(), re.M)
+        b = m.group(1) if m else sf.stem
+        out.setdefault(b, slug(b))
+    return out
+
+
+NOTES_LINE_MAX = 27       # the notes heading must start within the first 27 lines, so the first 30 hold the generated state AND the three most important hand notes
+
+
 def expected(branch=None, f=None, notes=None):
-    """-> {relative path: text} of every generated file for this branch, as `write` would produce now."""
+    """-> {relative path: text} of every generated file, as `write` would produce now: the session file and state.json of this branch AND of every other branch that has
+    a session file (each keeps its own hand notes), the board, and the Now block."""
     f = f or facts(branch)
     sl = slug(f['branch'])
     if notes is None: notes, _ = hand_notes(SESSIONS / f'{sl}.md')
     out = {f'sessions/active/{sl}.md': build_session_md(f, notes), f'sessions/active/{sl}.state.json': build_state_json(f), 'content/BOARD.md': engine.render_board(f['snap'])}
+    for b, s in session_branches(f['branch']).items():
+        if s == sl: continue
+        fo = dict(f, branch=b); nb, _ = hand_notes(SESSIONS / f'{s}.md')
+        out[f'sessions/active/{s}.md'] = build_session_md(fo, nb); out[f'sessions/active/{s}.state.json'] = build_state_json(fo)
     old = STATE_MD.read_text() if STATE_MD.exists() else '# YouTube Studio: current state\n'
     out[str(STATE_MD.relative_to(ROOT))] = apply_now(old, build_now_block(f))
     return out
@@ -300,7 +321,7 @@ def write(branch=None, notes=None):
         if p.exists() and p.read_text() == text: continue
         p.write_text(text)
         print('wrote', rel)
-    bad = validate_state(json.loads(files[f'sessions/active/{slug(f["branch"])}.state.json']))
+    bad = [b for rel, tx in files.items() if rel.endswith('.state.json') for b in validate_state(json.loads(tx))]
     if bad: sys.exit('state: the generated state.json is not valid against continuity/state.schema.json: ' + '; '.join(bad))
     return 0
 
@@ -313,6 +334,9 @@ def problems(branch=None, f=None):
         p = ROOT / rel
         if not p.exists(): out.append(f'{rel} (missing)'); continue
         have = p.read_text()
+        if rel.endswith('.md') and rel.startswith('sessions/active/'):
+            ln = next((i for i, l in enumerate(text.splitlines(), 1) if re.match(NOTES_RX, l)), 0)
+            if ln > NOTES_LINE_MAX: out.append(f'{rel} (the notes heading is on line {ln}: the first 30 lines must hold the generated state and the three most important hand notes)')
         if have != text: out.append(rel)
         elif rel.endswith('.state.json'):
             bad = validate_state(json.loads(have))
@@ -470,7 +494,7 @@ def show(fetch=False, branch=None):
     L.append(inbox_line())
     wc = work_copies(here)
     wa = without_albert(f)
-    L.append('CAN RUN WITHOUT ALBERT (before a turn ends, schedule your own wake-up for these)' + ('' if wa else ': nothing'))
+    L.append('CAN RUN WITHOUT ALBERT (say it in your last line; no wake-up is scheduled: channel/ENGINE.md sections 7 and 9)' + ('' if wa else ': nothing'))
     L += [f'- {v}: {t}' for v, t in wa[:4]]
     if len(wa) > 4: L.append(f'- (+{len(wa) - 4} more in the status pages)')
     L.append('OTHER LIVE WORK COPIES' + ('' if wc else ': none'))
@@ -488,6 +512,8 @@ def show(fetch=False, branch=None):
     L += med[:3]
     L.append('WARNINGS')
     L += [f'- {short(w, 160)}' for w in W]
+    L += ['NEVER', '- upload or publish anything;', "- tick a box or write a word of Albert's except through scripts/approve.py, with his exact words;",
+          '- run a paid job above $1 without a recorded approval;', '- edit .claude/settings.json or .claude/CLAUDE.md.']
     L.append('THEN READ: AGENTS.md; channel/AGENT_STANDARDS.md; the video\'s content/<folder>/status.md. Rules, not state.')
     if len(L) > 60: L = L[:59] + ['(cut at 60 lines; the full lists are in ops/asks.yaml and content/BOARD.md)']
     print('\n'.join(L))

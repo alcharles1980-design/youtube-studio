@@ -41,8 +41,10 @@ with tempfile.TemporaryDirectory() as d:
     nb = d / 'nb'; (nb / 'voice').mkdir(parents=True); (nb / 'visuals').mkdir()
     shutil.copy(PILOT / 'visuals/spec.py', nb / 'visuals/spec.py'); shutil.copy(PILOT / 'voice/sentences.json', nb / 'voice/sentences.json'); shutil.copy(PILOT / 'voice/lines.json', nb / 'voice/lines.json')
     rc, out = run(ROOT / 'pipeline/render/engine/build.py', nb, d / 'work2'); expect(rc != 0 and 'paragraph 27' in out and 'picture steps' in out, f'a new video with the pilot\'s step-count fault was not stopped:\n{out[-400:]}')
+    shutil.copy(PILOT / 'legacy_exceptions.json', nb / 'legacy_exceptions.json')      # G17: the pilot's file copied unchanged into another video's folder is NOT honoured
+    rc, out = run(ROOT / 'pipeline/render/engine/build.py', nb, d / 'work2'); expect(rc != 0 and 'pinned to the video' in out, f'G17: the pilot file copied into another folder was honoured or stopped for another reason:\n{out[-400:]}')
     for k, v in (('sentences', 5), ('steps', 2)):     # a changed script / plan no longer matches the declared figures
-        e = json.load(open(PILOT / 'legacy_exceptions.json')); e['exceptions'][0][k] = v; json.dump(e, open(nb / 'legacy_exceptions.json', 'w'))
+        e = json.load(open(PILOT / 'legacy_exceptions.json')); e['video'] = 'nb'; e['exceptions'][0][k] = v; json.dump(e, open(nb / 'legacy_exceptions.json', 'w'))
         rc, out = run(ROOT / 'pipeline/render/engine/build.py', nb, d / 'work2'); expect(rc != 0 and 'paragraph 27' in out, f'an exception whose {k} no longer matches still let the build through:\n{out[-300:]}')
     # the number-hold check: the pilot's hook shows numbers and declares no holds
     ok, lines = opening_check.check_holds(d / 'none.mp4', PILOT); expect(ok and 'NOTE legacy exception (number_holds)' in lines[0], f'the pilot\'s hook-hold exception was not applied and printed: {lines}')
@@ -50,16 +52,18 @@ with tempfile.TemporaryDirectory() as d:
     ok, lines = opening_check.check_holds(d / 'none.mp4', nb); expect(not ok and 'declares no NUMBER_HOLDS' in lines[0], f'a new video with numbers and no declared holds was not stopped: {lines}')
     # the voice length: +0.51 s on the hook passes ONLY with the declared exception
     sr = 24000
-    def hookvideo(folder, extra, with_exc):
-        v = d / folder; (v / 'voice').mkdir(parents=True)
+    def hookvideo(folder, extra, with_exc, parent=''):
+        v = d / parent / folder; (v / 'voice').mkdir(parents=True)
         end = max(r['t0'] + r['dur'] for r in json.load(open(PILOT / 'voice/hook_sentences.json')))
         sf.write(v / 'voice/hook.wav', np.zeros(int((end + extra) * sr), 'float32'), sr)
         shutil.copy(PILOT / 'voice/hook_sentences.json', v / 'voice/hook_sentences.json'); shutil.copy(PILOT / 'voice/hook_durs.json', v / 'voice/hook_durs.json')
         if with_exc: shutil.copy(PILOT / 'legacy_exceptions.json', v / 'legacy_exceptions.json')
         return v
-    ok, lines = voice_check.check(hookvideo('h1', 0.51, True), None, 'opening'); expect(ok and any(l.startswith('NOTE legacy exception (voice_length)') for l in lines), f'the declared +0.51 s was not accepted with a NOTE: {lines}')
+    ok, lines = voice_check.check(hookvideo(PILOT.name, 0.51, True, 'p1'), None, 'opening'); expect(ok and any(l.startswith('NOTE legacy exception (voice_length)') for l in lines), f'the declared +0.51 s was not accepted with a NOTE: {lines}')
+    try: voice_check.check(hookvideo('h4', 0.51, True), None, 'opening'); expect(False, 'G17: the pilot file copied into ANOTHER folder was honoured')
+    except SystemExit as e: expect('pinned to the video' in str(e), f'G17: a copied exception file must stop with the pinned-folder reason: {e}')
     ok, lines = voice_check.check(hookvideo('h2', 0.51, False), None, 'opening'); expect(not ok, f'+0.51 s on a video with no exception passed: {lines}')
-    ok, lines = voice_check.check(hookvideo('h3', 0.60, True), None, 'opening'); expect(not ok, f'+0.60 s passed on the strength of a +0.51 s exception: {lines}')
+    ok, lines = voice_check.check(hookvideo(PILOT.name, 0.60, True, 'p3'), None, 'opening'); expect(not ok, f'+0.60 s passed on the strength of a +0.51 s exception: {lines}')
     # ---- 7. the README names the path in a form the repo check can find
     rd = (ROOT / 'pipeline/voice/README.md').read_text(); expect('content/<video>/voice/pronounce.json' in rd and ' `voice/pronounce.json`' not in rd, 'README.md must name content/<video>/voice/pronounce.json, not a bare voice/pronounce.json')
     for v in ('2026-12-12-buffett-real-engine', '2026-12-14-nvidia-jensen-huang', '_template'): expect((ROOT / 'content' / v / 'voice/pronounce.json').is_file(), f'{v} has no voice/pronounce.json')

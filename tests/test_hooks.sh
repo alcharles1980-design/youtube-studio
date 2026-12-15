@@ -7,6 +7,7 @@ unset $(git rev-parse --local-env-vars 2>/dev/null)
 export CLAUDE_PROJECT_DIR=$(mktemp -d)   # sandbox: guardrail tests must not write to the real ledger
 H=.claude/hooks/pre-tool-use.sh
 FAIL=0
+FAKEPK="PK""ABCDEFGHIJKLMNOPQRST"      # built at run time: no whole key-shaped string is left in this tracked file (G20 scan)
 expect() { # expect <exit> <decision|-> <json> <label>
   OUT=$(echo "$3" | bash $H 2>/dev/null); CODE=$?
   DEC=$(echo "$OUT" | jq -r '.hookSpecificOutput.permissionDecision // "-"' 2>/dev/null || echo -)
@@ -24,7 +25,7 @@ expect 0 - "${B}git push origin feature-x\"}}"                         "allows b
 expect 0 ask "${B}hf jobs run --flavor a100 python x.py\"}}"           "asks on paid compute"
 expect 0 ask "${B}npx wrangler deploy\"}}"                             "asks on deploy"
 expect 0 ask "${B}psql -c 'drop table prices'\"}}"                     "asks on destructive SQL"
-expect 2 - "${W}\"file_path\":\"a.py\",\"content\":\"K=PKABCDEFGHIJKLMNOPQRST\"}}" "blocks key in file"
+expect 2 - "${W}\"file_path\":\"a.py\",\"content\":\"K=${FAKEPK}\"}}" "blocks key in file"
 expect 2 - "${W}\"file_path\":\"a.sql\",\"content\":\"select pg_sleep(5)\"}}"      "blocks pg_sleep in SQL"
 expect 0 - "${W}\"file_path\":\"MEMORY.md\",\"content\":\"never use pg_sleep\"}}"  "allows pg_sleep in notes"
 expect 2 - "${W}\"file_path\":\".env\",\"content\":\"x\"}}"                         "blocks .env write"
@@ -80,7 +81,7 @@ echo "ok   project template complete"
 # --- v4: git hooks for every tool, parallel worktrees, ops, provenance ---
 G=$(mktemp -d); git -C "$G" init -q; git -C "$G" config user.email t@t; git -C "$G" config user.name t
 cp -R .githooks continuity "$G"/; git -C "$G" config core.hooksPath .githooks
-echo 'KEY="PKABCDEFGHIJKLMNOPQRST"' > "$G/a.py"; git -C "$G" add a.py
+echo "KEY=\"${FAKEPK}\"" > "$G/a.py"; git -C "$G" add a.py
 (cd "$G" && git commit -qm x >/dev/null 2>&1) && { echo "FAIL pre-commit let a key through"; FAIL=1; } || echo "ok   git pre-commit blocks keys (any tool)"
 echo 'x = 1' > "$G/a.py"; git -C "$G" add a.py
 (cd "$G" && git commit -qm x >/dev/null 2>&1) && echo "ok   git pre-commit allows clean commit" || { echo "FAIL pre-commit blocked clean commit"; FAIL=1; }
@@ -245,7 +246,7 @@ fi
 # --- direct-push setting saved in the repo + guardrails switched on every session ---
 M=$(mktemp -d); git -C "$M" init -q; cp -R .githooks scripts .claude "$M"/
 echo "refs/heads/main 1 refs/heads/main 0" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL main push allowed without the setting"; FAIL=1; }
-echo "allow_main_push: true" > "$M/.agent-team.yaml"
+printf 'allow_main_push: true\ntest: "true"\n' > "$M/.agent-team.yaml"      # a test line is required now: repo_ci.sh fails closed without one (G18)
 echo "refs/heads/main 1 refs/heads/main 0" | (cd "$M" && bash .githooks/pre-push >/dev/null 2>&1) \
   && echo "ok   allow_main_push in .agent-team.yaml lets the pre-push hook allow main" || { echo "FAIL allow_main_push"; FAIL=1; }
 git -C "$M" config --unset core.hooksPath 2>/dev/null
@@ -373,9 +374,17 @@ printf 'Revert "edit"\n\nThis reverts commit abc.\n' > "$CR/.git/rmsg"; (cd "$CR
 rm -rf "$CR"
 # pre-push removes its clean work copy when it is interrupted, and the repo test it runs is --fast
 IP=$(mktemp -d); git -C "$IP" init -q -b main; git -C "$IP" config user.email t@t; git -C "$IP" config user.name t
-cp -R .githooks scripts "$IP"/; printf 'project: x\ntest: "sleep 30"\n' > "$IP/.agent-team.yaml"; git -C "$IP" add -A; git -C "$IP" -c core.hooksPath=/dev/null commit -qm base; ISHA=$(git -C "$IP" rev-parse HEAD)
-( cd "$IP" && echo "refs/heads/feat $ISHA refs/heads/feat 0000000000000000000000000000000000000000" | timeout -s INT 6 bash .githooks/pre-push >/dev/null 2>&1 )
-sleep 1; [ "$(git -C "$IP" worktree list | wc -l)" = 1 ] && echo "ok   pre-push removes its clean work copy when interrupted (trap)" || { echo "FAIL an interrupted pre-push left a work copy: $(git -C "$IP" worktree list)"; FAIL=1; }
+cp -R .githooks scripts "$IP"/; # G21 (15 Dec 2026): the old case ran "sleep 30 --fast", which failed at once, so nothing was ever interrupted and the case passed with the trap removed.
+# "sleep 30 #" swallows the --fast the hook appends, so the test step really runs until it is interrupted; and a second case makes the test step FAIL.
+# Both assert that the work copy is gone from `git worktree list` AND from the temp folder (the hook gets its own TMPDIR to look in).
+printf 'project: x\ntest: "sleep 30 #"\n' > "$IP/.agent-team.yaml"; git -C "$IP" add -A; git -C "$IP" -c core.hooksPath=/dev/null commit -qm base; ISHA=$(git -C "$IP" rev-parse HEAD)
+TT=$(mktemp -d)
+( cd "$IP" && echo "refs/heads/feat $ISHA refs/heads/feat 0000000000000000000000000000000000000000" | TMPDIR="$TT" timeout -s INT 6 bash .githooks/pre-push >/dev/null 2>&1 ); IRC=$?
+sleep 1; [ "$IRC" != 0 ] && [ "$(git -C "$IP" worktree list | wc -l)" = 1 ] && [ -z "$(find "$TT" -name clean 2>/dev/null)" ] && echo "ok   pre-push removes its clean work copy (worktree list and temp folder) when interrupted (trap)" || { echo "FAIL an interrupted pre-push left a work copy (rc $IRC): $(git -C "$IP" worktree list) $(find "$TT" -name clean)"; FAIL=1; }
+TT2=$(mktemp -d); printf 'project: x\ntest: "false #"\n' > "$IP/.agent-team.yaml"; git -C "$IP" add -A; git -C "$IP" -c core.hooksPath=/dev/null commit -qm failing; FSHA=$(git -C "$IP" rev-parse HEAD)
+( cd "$IP" && echo "refs/heads/feat $FSHA refs/heads/feat 0000000000000000000000000000000000000000" | TMPDIR="$TT2" bash .githooks/pre-push >/dev/null 2>&1 ); FRC=$?
+[ "$FRC" != 0 ] && [ "$(git -C "$IP" worktree list | wc -l)" = 1 ] && [ -z "$(find "$TT2" -name clean 2>/dev/null)" ] && echo "ok   pre-push removes its clean work copy when the repo test step fails" || { echo "FAIL a failing pre-push left a work copy (rc $FRC): $(git -C "$IP" worktree list) $(find "$TT2" -name clean)"; FAIL=1; }
+rm -rf "$TT" "$TT2"
 printf 'project: x\ntest: "echo ARGS:$0 >> %s/args; true"\n' "$IP" > "$IP/.agent-team.yaml"
 printf 'project: x\ntest: "echo FASTARGS >> %s/args; true"\n' "$IP" > "$IP/.agent-team.yaml"; git -C "$IP" add -A; git -C "$IP" -c core.hooksPath=/dev/null commit -qm two; ISHA=$(git -C "$IP" rev-parse HEAD)
 OUT=$( cd "$IP" && echo "refs/heads/feat $ISHA refs/heads/feat 0000000000000000000000000000000000000000" | AGENT_TEAM_PREPUSH_TESTED="$ISHA" bash .githooks/pre-push 2>&1 ); echo "$OUT" | grep -q 'SKIPPED for' && [ ! -f "$IP/args" ] && echo "ok   AGENT_TEAM_PREPUSH_TESTED skips the repo test for that exact commit and prints a loud line" || { echo "FAIL prepush tested-switch: $OUT"; FAIL=1; }

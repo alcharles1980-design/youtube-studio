@@ -49,12 +49,15 @@ ALBERT_FORM = '**Albert (D Mon YYYY):** "his words"'
 ALBERT_WORD = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\):\*\*[ \t]*["\u201c]((?=[^"\u201c\u201d]*[^\s"\u201c\u201d])[^"\u201c\u201d]+)["\u201d]')
 # Words that are a refusal or a deferral, not a yes (15 Dec 2026, confirmation review F2): the form with these does not tick a box.
 NOT_A_YES = re.compile(r"^\W*(no|nope|not yet|not now|wait|later|hold|hold on|pending|maybe|undecided|no thanks)\W*$", re.I)
-def albert_word(text):
-    """-> (datetime.date, his words) for the first **Albert (D Mon YYYY):** "words" in `text`, else None (also None for a date that does not exist)."""
+def albert_word(text, video=None):
+    """-> (datetime.date, his words) for the first **Albert (D Mon YYYY):** "words" in `text`, else None (also None for a date that does not exist).
+    With `video` given, only a word that is in memory/APPROVALS.md for that video counts: a word typed by hand on a page counts for nothing (final fixes G3)."""
+    rows = ledger_rows() if video else None
     for m in ALBERT_WORD.finditer(text):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
         if d > _today() or NOT_A_YES.match(m.group(4).strip()): continue      # a future date, or "no" / "not yet", is not his word for this box
+        if video and ledger_row_for(video, d, 'yes', m.group(4).strip(), rows) is None: continue
         return d, m.group(4).strip()
     return None
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
@@ -89,34 +92,204 @@ def round_limit():
     return int(settings()['max_fix_rounds'])
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------
+# The rounds rule and Albert's decision on it (ONE place; scripts/review.py, pipeline/qa/contract_check.py, pipeline/qa/versions.py and this file's
+# video_state all call it; 15 Dec 2026, final fixes G1/G3/G4). "At most N rounds, then Albert decides."
+#   - A box that says "Albert decides" can be asked and recorded with scripts/approve.py. Until the limit is reached it is an agent's box.
+#   - When the scored rounds of any review kind of the section have reached the limit without a pass, or run past it, the section needs his decision.
+#   - His recorded YES dated on or after the latest scored round: he accepts the work as it stands; the rule passes; NO further round without a later word.
+#   - His recorded NO dated on or after the latest scored round: rework; exactly ONE more round of each kind, then the box needs a new word.
+#   - A word dated before the latest scored round counts for nothing. A word that is not in memory/APPROVALS.md (typed by hand) counts for nothing.
+# ---------------------------------------------------------------------------------------------------------------------------------
+KIND_GLOBS = {'cold': ('scorecard',), 'fact': ('fact_review',), 'viewer': ('value_review', 'viewer_test'), 'pictures': ('pictures_review',), 'opening': ('opening_review',), 'compliance': ('compliance_review',)}
+SCORED = ('cold', 'viewer', 'pictures', 'opening')
+# the status.md box that holds the rounds rule of that gate: (section label, words the box text holds, lower case). A box of the section that says "Albert decides" is preferred.
+ROUNDS_BOX = {'cold': ('4', 'cold_review_prompt.md'), 'viewer': ('4', 'value_review_prompt.md'), 'pictures': ('6', 'visual_review_prompt.md'), 'opening': ('4b', 'fresh opening review')}
+COUNTED_VERDICTS = ('PASS', 'FIX FIRST', 'REJECTED', 'LAUNCHED')
+COUNTS_LABEL = re.compile(r'\[rounds when recorded: ([^\]]*)\]')
+
+
+def gate_rows():
+    f = ROOT / 'evals/gate_log.csv'
+    if not f.is_file(): return []
+    with open(f, newline='', encoding='utf-8') as fh: return list(csv.DictReader(fh))
+
+
+def kind_files(folder, kind):
+    """The saved report files of this kind in audits/ (the launch records and rejected ones sit in sub-folders)."""
+    a = pathlib.Path(folder) / 'audits'
+    return sorted({p for k in KIND_GLOBS[kind] for p in a.glob(f'*{k}*.md')}) if a.is_dir() else []
+
+
+def kind_rows(folder, kind, verdicts=COUNTED_VERDICTS):
+    """The gate_log rows of this video and kind. A LAUNCHED row (written when the round was launched) is dropped once a later row of the same round exists
+    (saved or rejected), so a round is one round however many rows it wrote."""
+    v = pathlib.Path(folder).name
+    rows = [r for r in gate_rows() if r.get('video') == v and r.get('kind') == kind]
+    done = {(r.get('round') or '') for r in rows if (r.get('verdict') or '').upper() in ('PASS', 'FIX FIRST', 'REJECTED')}
+    return [r for r in rows if (r.get('verdict') or '').upper() in verdicts and not ((r.get('verdict') or '').upper() == 'LAUNCHED' and (r.get('round') or '') in done)]
+
+
+def _file_day(p): return (re.match(r'\d{4}-\d{2}-\d{2}', pathlib.Path(p).name) or [''])[0]
+
+
+def round_dates(folder, kind):
+    """The days of the scored rounds of one kind, oldest first: the larger of (gate_log rows: launched, saved and rejected ones all count) and (saved report
+    files). Moving, renaming or deleting a file cannot lower the count; launching a review counts it whether or not it is saved."""
+    rows = sorted(r.get('date') or '' for r in kind_rows(folder, kind)); files = sorted(_file_day(p) for p in kind_files(folder, kind))
+    return rows if len(rows) >= len(files) else files
+
+
 def scored_rounds(folder):
-    """-> (count, [dates]) of the scored cold-review rounds of one video (a content folder path): the larger of the rows written by review.py save
-    (evals/gate_log.csv, kind cold) and the saved scorecard files in audits/, so renaming or deleting an audit file cannot lower the count (contract C3)."""
-    rows = []
-    gl = ROOT / 'evals/gate_log.csv'
-    if gl.exists():
-        for r in csv.DictReader(open(gl, newline='', encoding='utf-8')):
-            if r.get('video') == folder.name and (r.get('kind') or '').strip() == 'cold':
-                try: rows.append(datetime.date.fromisoformat((r.get('date') or '').strip()))
-                except ValueError: rows.append(None)
-    files = []
-    ad = folder / 'audits'
-    if ad.is_dir():
-        for f in sorted(ad.glob('*scorecard*.md')):
-            m = re.match(r'(\d{4}-\d{2}-\d{2})', f.name)
-            files.append(datetime.date.fromisoformat(m.group(1)) if m else None)
-    best = rows if len(rows) >= len(files) else files
-    return len(best), sorted(d for d in best if d)
+    """-> (count, [dates]) of the scored cold-review rounds of one video (a content folder path)."""
+    d = round_dates(folder, 'cold')
+    return len(d), sorted(x for x in (datetime.date.fromisoformat(s) if re.match(r'\d{4}-\d{2}-\d{2}$', s) else None for s in d) if x)
 
 
-def rounds_allowed(folder, rounds_box_text):
-    """Rounds allowed for a video = round_limit() + one for each yes-word of his on its gate-4 rounds box that was given AFTER the limit was reached
-    (a word given earlier does not pre-pay a round). One word allows ONE more scored round, not unlimited rounds (contract C3)."""
-    _, dates = scored_rounds(folder)
-    allowed = round_limit()
-    for d, _ in sorted(albert_words(rounds_box_text)):
-        if sum(x <= d for x in dates) >= allowed: allowed += 1
-    return allowed
+def _norm(t): return ' '.join(str(t).lower().split())
+
+
+def ledger_rows():
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import approve
+    return approve.ledger_rows()
+
+
+def day_text(d): return f'{d.day} {MONTHS[d.month - 1].capitalize()} {d.year}'
+
+
+def ledger_row_for(video, d, yn, words, rows=None):
+    """The memory/APPROVALS.md row that holds this word of his (same video, day, answer and words), or None: a word on a page that is not in the ledger was typed by hand."""
+    for r in (rows if rows is not None else ledger_rows()):
+        if r['video'] == video and r['date'] == day_text(d) and r['yn'] == yn and _norm(r['words']) == _norm(words): return r
+    return None
+
+
+WORD_FORM = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})(, no)?\):\*\*[ \t]*["“]([^"“”]+)["”]')
+
+
+def hand_words(folder):
+    """-> [(yn, date text, words)] on this video's status.md that are NOT in the approvals record (typed by hand)."""
+    st = pathlib.Path(folder) / 'status.md'
+    if not st.is_file(): return []
+    rows, out = ledger_rows(), []
+    for m in WORD_FORM.finditer(st.read_text()):
+        try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
+        except ValueError: continue
+        yn = 'no' if m.group(4) else 'yes'
+        if not ledger_row_for(pathlib.Path(folder).name, d, yn, m.group(5).strip(), rows): out.append((yn, day_text(d), m.group(5).strip()))
+    return out
+
+
+def section_boxes(folder, sec):
+    """-> [(line text of the box without its mark)] of the boxes of status.md section `sec` (label such as '4' or '4b')."""
+    st = pathlib.Path(folder) / 'status.md'; out, cur = [], None
+    if not st.is_file(): return out
+    for line in st.read_text().splitlines():
+        if line.startswith('## '):
+            h = re.match(r'## (\d+[a-z]?)\.', line); cur = h.group(1) if h else None; continue
+        b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
+        if b and cur == sec: out.append(b.group(2))
+    return out
+
+
+def decision_text(folder, sec):
+    """The text of the box of section `sec` that holds the rounds rule: the first that says "Albert decides" (and names rounds); else the one a ROUNDS_BOX phrase names; else None."""
+    boxes = section_boxes(folder, sec)
+    for t in boxes:
+        if DECIDES.search(t) and re.search(r'rounds?', t, re.I): return t
+    for kind, (s, phrase) in ROUNDS_BOX.items():
+        if s == sec:
+            for t in boxes:
+                if phrase in t.lower(): return t
+    return None
+
+
+def decision_sec(folder, text):
+    """The section label ('4', '4b', '6') whose rounds box has this text, else None."""
+    n = _norm(ASKED.sub('', text))
+    for s in sorted({v[0] for v in ROUNDS_BOX.values()}):
+        d = decision_text(folder, s)
+        if d is not None and _norm(ASKED.sub('', d)) == n: return s
+    return None
+
+
+def is_decision_box(folder, text):
+    """True when `text` is the text of a rounds box (scripts/approve.py accepts such a box for ask and record, as it does a box marked **Albert**)."""
+    return decision_sec(folder, text) is not None
+
+
+def decision_words(folder, sec):
+    """-> [dict(date, yn, words, counts)] in order: the words of his on the section's rounds box that are in the approvals record (typed ones are left out)."""
+    t = decision_text(folder, sec); out = []
+    if t is None: return out
+    rows = ledger_rows(); name = pathlib.Path(folder).name
+    for m in WORD_FORM.finditer(ASKED.sub('', t)):
+        try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
+        except ValueError: continue
+        yn = 'no' if m.group(4) else 'yes'; w = m.group(5).strip()
+        if d > _today() or (yn == 'yes' and NOT_A_YES.match(w)): continue
+        r = ledger_row_for(name, d, yn, w, rows)
+        if r is None: continue
+        c = COUNTS_LABEL.search(r['box']); counts = {}
+        if c:
+            for kv in c.group(1).split():
+                k, _, n = kv.partition('=')
+                if n.isdigit(): counts[k] = int(n)
+        out.append(dict(date=d, yn=yn, words=w, counts=counts))
+    return out
+
+
+def _passed(folder, kind):
+    rows = kind_rows(folder, kind)
+    return bool(rows) and (rows[-1].get('verdict') or '').upper() == 'PASS'
+
+
+def rounds_snapshot(folder, sec):
+    return {k: len(round_dates(folder, k)) for k, (s, _) in ROUNDS_BOX.items() if s == sec}
+
+
+def gate_decision(folder, sec, new_round=False):
+    """The one answer for one section's rounds rule. -> dict(sec, kinds, rounds {kind: n}, allowed {kind: n}, accepted, blocked [kinds that need his decision],
+    rework (a valid no with a round left), word (the last valid word or None), box (the rounds box text or None), limit)."""
+    kinds = [k for k, (s, _) in ROUNDS_BOX.items() if s == sec]; limit = round_limit()
+    dates = {k: round_dates(folder, k) for k in kinds}
+    words = decision_words(folder, sec)
+    latest = max([x for k in kinds for x in dates[k]] or [''])
+    def at(w, k): return w['counts'].get(k, sum(1 for x in dates[k] if x <= w['date'].isoformat()))
+    last = words[-1] if words else None
+    accepted = bool(last and last['yn'] == 'yes' and last['date'].isoformat() >= latest and all(len(dates[k]) <= at(last, k) for k in kinds))
+    allowed = {}
+    for k in kinds:
+        al = limit
+        for w in words:
+            if w['yn'] != 'no': continue
+            a = at(w, k)
+            if a > 0 and a <= len(dates[k]) and w['date'].isoformat() < dates[k][a - 1]: continue      # a word dated before the latest round counts for nothing
+            if a >= al: al = a + 1
+        allowed[k] = al
+    n = {k: len(dates[k]) for k in kinds}
+    blocked = [k for k in kinds if not accepted and (n[k] > limit or (n[k] == limit and not _passed(folder, k))) and n[k] >= allowed[k]]
+    rework = (not accepted) and any(n[k] >= limit and n[k] < allowed[k] for k in kinds)
+    return dict(sec=sec, kinds=kinds, rounds=n, allowed=allowed, accepted=accepted, blocked=blocked, rework=rework, word=last, box=decision_text(folder, sec), limit=limit)
+
+
+def round_check(folder, kind, new_round=False):
+    """The round rule for one gate. new_round=True asks about launching one more round today (it is refused after his yes, and after the one round a no allows).
+    -> dict(rounds, limit, ok, need (the number of the first round with no word), word (iso date, words) of the last valid word, box, accepted)."""
+    sec = ROUNDS_BOX[kind][0]; d = gate_decision(folder, sec)
+    n = d['rounds'][kind] + (1 if new_round else 0); limit = d['limit']; w = d['word']
+    word = (w['date'].isoformat(), w['words']) if w else None
+    if new_round and d['accepted']: ok = False
+    elif n <= limit: ok = True
+    elif new_round: ok = n <= d['allowed'][kind]
+    else: ok = d['accepted'] or n <= d['allowed'][kind]
+    return dict(rounds=n, limit=limit, ok=ok, need=(None if ok else (n if new_round else d['allowed'][kind] + 1)), word=word, box=ROUNDS_BOX[kind], accepted=d['accepted'])
+
+
+def rounds_allowed(folder, rounds_box_text=None):
+    """Rounds allowed for the gate-4 cold review of a video: round_limit() plus one for each recorded no of his given after the limit (one word = one more round)."""
+    return gate_decision(folder, '4')['allowed']['cold']
 
 
 DATE = re.compile(r'\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?: (\d{4}))?\b|\b(\d{4})-(\d{2})-(\d{2})\b')
@@ -235,7 +408,7 @@ def parse_status(path):
             text = b.group(2).strip()
             albert = bool(ALBERT.search(ALBERT_WORD.sub('', text)))      # his recorded word inside an agent's box does not make it his box (F4)
             state = {' ': 'open', '~': 'waived'}.get(b.group(1), 'done')
-            agent_waiver = state == 'waived' and (albert or bool(DECIDES.search(text))) and not albert_word(text)
+            agent_waiver = state == 'waived' and (albert or bool(DECIDES.search(text))) and not albert_word(text, path.parent.name)
             if agent_waiver: state = 'open'      # a [~] an agent wrote never closes a box that is his or that says he decides (contract: round 2, finding 14)
             boxes.append(dict(state=state, text=text, sec=sec[0], title=sec[1], label=sec[2], albert=albert or agent_waiver, agent_waiver=agent_waiver))
     return now, boxes
@@ -323,22 +496,23 @@ def video_state(v):
     if meta.get('_broken'): return dict(out, who='agent', stage='metadata.json does not load', sec=0, next='repair metadata.json (it is not valid JSON)', doc='content/_template/metadata.json', open=0, done=0, problems=[], problem_boxes=[])
     if not st.exists(): return dict(out, who='agent', stage='no status.md', sec=0, next='copy content/_template/status.md', doc='content/_template/README.md', open=0, done=0, problems=[], problem_boxes=[])
     now, boxes = parse_status(st)
-    # Gate 4: with more scored rounds than round_limit() allows, the rounds box is open whatever it says, until his own word dated on or after the last round
-    # accepts it (contract C3; the first fix round left an agent's [~] standing after seven rounds).
-    rounds, rdates = scored_rounds(v)
-    out['rounds'] = rounds
-    rb = next((b for b in boxes if b['label'] == '4' and re.search(r'at most \d+ rounds', b['text'])), None)
-    if rb is not None and rounds > round_limit():
-        words = albert_words(rb['text'])
-        accepted = any(d >= max(rdates) for d, _ in words) if rdates else bool(words)
-        if not accepted: rb.update(state='open', albert=True, over_limit=True)
+    # The rounds rule (gate_decision above): a section whose scored rounds reached the limit without a pass, or ran past it, needs his decision on its rounds box.
+    # The box is open whatever it says (an agent's [~] or tick never closes it) until his recorded yes accepts the work as it stands.
+    out['rounds'] = len(round_dates(v, 'cold')); out['decisions'] = {}
+    for sec_label in sorted({s for s, _ in ROUNDS_BOX.values()}):
+        gd = gate_decision(v, sec_label)
+        out['decisions'][sec_label] = dict(accepted=gd['accepted'], blocked=gd['blocked'], rework=gd['rework'])
+        if gd['blocked'] and gd['box'] is not None:
+            rb = next((b for b in boxes if b['label'] == sec_label and b['text'] == gd['box']), None)
+            if rb is not None: rb.update(state='open', albert=True, over_limit=True, agent_waiver=False)
     opened = [b for b in boxes if b['state'] == 'open']
     # a ticked approval needs Albert's own word in the one written form (ALBERT_FORM); the "(asked <date>)" note an agent adds, or a pending note, does not count.
     # There is no exception list (removed 15 Dec 2026): such a box is a STOP that holds THIS video until `scripts/approve.py record` writes his words.
     problems, pboxes = [], []
     for b in boxes:
-        if b['albert'] and b['state'] == 'done' and not albert_word(b['text']):
+        if b['albert'] and b['state'] == 'done' and not albert_word(b['text'], v.name):
             problems.append(f'approval ticked without Albert\'s word in the form {ALBERT_FORM}: "{b["text"][:70]}"'); pboxes.append(b['text'])
+    out['hand_words'] = hand_words(v)
     keys = [re.sub(r'[^a-z0-9]+', ' ', m.group(0).lower()).strip() for b in boxes if b['albert'] and b['state'] == 'open' for m in [re.search(r'\*\*Albert[^*]*\*\*', ALBERT_WORD.sub('', b['text']))] if m]
     out['dup_approvals'] = sorted({k for k in keys if keys.count(k) > 1 and 'approv' in k})      # "Albert said yes" boxes differ by what they say yes to; an "approved the opening" named twice is one ask
     out['drift_missing'], out['drift_audits'] = status_drift(v, boxes)
@@ -392,7 +566,7 @@ def video_state(v):
     if nxt['albert']:
         why = ' It has had more scored rounds than the limit allows: the decision is his.' if nxt.get('over_limit') else ''
         return dict(out, who='agent', agent='showrunner (the packet), with ' + agent_for(nxt['title']), prepare=True, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4 (what to send, and what to ask)',
-                    next='Prepare this for Albert, send it, then add "(asked <date>)" to the box: ' + nxt['text'] + why)
+                    next='Prepare this for Albert and send it with `python3 scripts/approve.py ask content/' + v.name + ' --box "<a phrase of the box>" --question "<one question>"` (it writes "(asked <date>)" on the box): ' + nxt['text'] + why)
     return dict(out, who='agent', agent=agent_for(nxt['title']), stage=stage, sec=nxt['sec'], next=nxt['text'], doc=doc_for(nxt['title']), waits=bool(WAITS.search(nxt['text'])))
 
 
@@ -627,6 +801,7 @@ def brake_items(snap, today=None):
         except (ValueError, TypeError): add('WARN', code, f'{what}: no date in ops/engine.json'); continue
         if age > s[every]: add('WARN', code, f'{what} is {age} days old (due every {s[every]}): do it before the next topic starts')
     for v in snap['videos']:
+        for yn, dt, w in v.get('hand_words', []): add('STOP', 'typed-by-hand', f"{v['folder']}: typed by hand: not in the approvals record (memory/APPROVALS.md): **Albert ({dt}{', no' if yn == 'no' else ''}):** \"{w[:50]}\". A word counts only when scripts/approve.py record wrote it", v['folder'], '')
         for p, bx in zip(v.get('problems', []), v.get('problem_boxes', [])): add('STOP', 'approval-without-words', f"{v['folder']}: {p} (only Albert's own words tick an approval)", v['folder'], bx)
         if v.get('due') and v['due'] < today.isoformat(): add('WARN', 'after-upload-due', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}", v['folder'], v.get('box', ''))
     for v in snap['videos']:
@@ -648,11 +823,12 @@ def brakes(snap, today=None):
 
 
 def listed_ask(item, asks):
-    """The id of the OPEN ask that makes a STOP 'listed' (Albert has been given the question), else ''. Both must hold: the ask names the same video,
-    and its `covers` phrase is found in the box the STOP is about. A video alone is not enough: a forged tick on another box is not listed."""
-    if item['level'] != 'STOP' or not item['video'] or not item['box']: return ''
+    """The id of the OPEN ask that makes a STOP 'listed' (the missing words are known and asked for), else ''. Only an approval ticked without his words can be listed,
+    and only through an ask that carries `stop: "approval-without-words"` AND names the same video AND whose `covers` phrase is found in that box. An ask that
+    merely waits for his yes or no does not list a forged tick (final fixes G2); a word typed by hand is never listed."""
+    if item['level'] != 'STOP' or item.get('code') != 'approval-without-words' or not item['video'] or not item['box']: return ''
     for a in asks:
-        if a['status'] == 'open' and a.get('video') == item['video'] and a.get('covers') and a['covers'] in item['box']: return a['id']
+        if a['status'] == 'open' and a.get('stop') == 'approval-without-words' and a.get('video') == item['video'] and a.get('covers') and a['covers'] in item['box']: return a['id']
     return ''
 
 

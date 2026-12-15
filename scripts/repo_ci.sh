@@ -10,9 +10,13 @@ ONLYTEST=0; FAST=""
 for a in "$@"; do
   case "$a" in --test) ONLYTEST=1 ;; --fast) FAST=" --fast" ;; *) echo "repo_ci: unknown option $a (use --test and/or --fast)" >&2; exit 2 ;; esac
 done
-SETUP=$(python3 scripts/adapter.py get ci_setup 2>/dev/null || true)
-TEST=$(python3 scripts/adapter.py get test 2>/dev/null || true)
-if [ -z "$TEST" ]; then echo "repo_ci: no 'test' in .agent-team.yaml, nothing to run"; exit 0; fi
+# Fail CLOSED (G18, 15 Dec 2026): a missing or broken .agent-team.yaml, a missing adapter, or an empty test line is an ERROR, never "nothing to run".
+[ -f .agent-team.yaml ] || { echo "repo_ci: FAIL .agent-team.yaml is missing, so no test was run" >&2; exit 1; }
+[ -f scripts/adapter.py ] || { echo "repo_ci: FAIL scripts/adapter.py is missing, so no test was run" >&2; exit 1; }
+python3 scripts/adapter.py check >/dev/null 2>&1 || { echo "repo_ci: FAIL .agent-team.yaml does not pass scripts/adapter.py check (broken file or yaml missing), so no test was run" >&2; exit 1; }
+SETUP=$(python3 scripts/adapter.py get ci_setup 2>/dev/null) || { echo "repo_ci: FAIL the adapter could not read ci_setup, so no test was run" >&2; exit 1; }
+TEST=$(python3 scripts/adapter.py get test 2>/dev/null) || { echo "repo_ci: FAIL the adapter could not read test, so no test was run" >&2; exit 1; }
+if [ -z "$TEST" ]; then echo "repo_ci: FAIL no 'test' line in .agent-team.yaml, so no test was run" >&2; exit 1; fi
 if [ $ONLYTEST = 0 ] && [ -n "$SETUP" ]; then
   echo "repo_ci: setup"; bash -euo pipefail -c "$SETUP"
 fi

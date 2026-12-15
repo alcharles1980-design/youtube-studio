@@ -44,32 +44,77 @@ with tempfile.TemporaryDirectory() as d:
     # ---- 15. another video's status page does not clear this one
     other = video('2026-01-05-other', hook + body)
     rc, out = run('p', lines, '--status', other / 'status.md', '--timeout', '1800'); expect(rc != 0 and "not this video's own status page" in out, f'another video\'s status page was accepted: {out[-300:]}')
-    # ---- 3. above $1 only a recorded approval passes
-    ledger = d / 'APPROVALS.md'; today = clock.today(); T = clock.day_text(today); Y = clock.day_text(today - datetime.timedelta(days=1)); OLD = clock.day_text(today - datetime.timedelta(days=5))
-    import approve                                                    # the ledger is written by approve.py's own writer, never typed (one reader, one writer for the repo)
-    approve.LEDGER = ledger
-    def led(*rows):
-        ledger.unlink(missing_ok=True)
-        for r in rows:
-            a, b, c, w = r[:4]; yn = r[4] if len(r) > 4 else 'yes'
-            approve.ledger_add(a, b, c, w, 'TEST ONLY scratch ledger, not Albert', yn)
-    env = {'APPROVALS_MD': str(ledger), 'COSTS_CSV': str(d / 'costs.csv')}
-    big = ('p', lines, '--timeout', '5400')
-    led(); rc, out = run(*big, env=env)
-    expect(rc != 0 and 'no recorded approval' in out and 'scripts/approve.py ask content/2026-01-01-case' in out and 'scripts/approve.py record content/2026-01-01-case' in out, f'no ledger row: the exact approve.py lines were not printed:\n{out[-900:]}')
-    rc, out = run(*big, '--albert-ok', 'ok', env=env); expect(rc != 0, f'the old free-text flag still exists: {out[-200:]}')
-    box = 'Albert approves the voice-round spend of up to $2.40'
-    led((T, '2026-01-01-case', box, 'yes do it')); rc, out = run(*big, '--approval', 'voice-round spend', env=env)
+    # ---- 3. above $1 only a RECORDED approval passes, and it must hold up under approve.py's own check (G14); budgets cap many small launches (G15)
+    # Everything here runs in a SCRATCH COPY of the repo (its own memory/APPROVALS.md, sessions/costs.csv and ops/engine.json): no environment variable or flag can swap a ledger.
+    import shutil
+    S = d / 'repo'
+    for rel in ('scripts/approve.py', 'scripts/engine.py', 'scripts/clock.py', 'pipeline/spend_guard.py'): (S / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / rel, S / rel)
+    shutil.copytree(ROOT / 'pipeline/voice', S / 'pipeline/voice', ignore=shutil.ignore_patterns('*.wav', '*.mp4', '__pycache__', '*.json'))
+    (S / 'ops').mkdir(); (S / 'ops/engine.json').write_text(json.dumps(dict(video_budget_usd=5, month_budget_usd=40, max_fix_rounds=3)))
+    (S / 'sessions').mkdir(); (S / 'memory').mkdir(); LED = S / 'memory/APPROVALS.md'; COST = S / 'sessions/costs.csv'
+    today = clock.today(); T = clock.day_text(today); Y = clock.day_text(today - datetime.timedelta(days=1)); OLD = clock.day_text(today - datetime.timedelta(days=5))
+    SPEND = ('\n## 12. Spend (fixture)\n- [ ] **Albert approves the voice-round spend of up to $2.40** (box A)\n- [ ] **Albert approves the voice-round spend of up to $2.40** again (box AA)\n'
+             '- [ ] **Albert approves the voice round** (box N)\n- [ ] **Albert approves the voice-round spend of up to $1.50** (box S)\n')
+    def svideo(name):
+        v = S / 'content' / name; (v / 'voice').mkdir(parents=True); (v / 'status.md').write_text(STATUS + SPEND); (v / 'voice/lines.json').write_text(json.dumps(hook + body)); return v
+    sv, so = svideo('2026-01-01-case'), svideo('2026-01-05-other')
+    st0 = (sv / 'status.md').read_text()
+    def srun(*a, env=None):
+        p = subprocess.run([sys.executable, str(S / 'pipeline/voice/launch_job.py')] + [str(x) for x in a], capture_output=True, text=True, timeout=120, cwd=S, env={**os.environ, **(env or {})}); return p.returncode, p.stdout + p.stderr
+    def sap(*a): return subprocess.run([sys.executable, str(S / 'scripts/approve.py'), *a], capture_output=True, text=True, timeout=60, cwd=S)
+    def reset():
+        for v in (sv, so): (v / 'status.md').write_text(st0)
+        LED.unlink(missing_ok=True); COST.unlink(missing_ok=True)
+    def rec(date, box, words='TEST ONLY not Albert: yes do it', video='2026-01-01-case', no=False):
+        r = sap('record', f'content/{video}', '--box', box, '--words', words, '--source', 'TEST ONLY scratch fixture, not Albert', '--date', date, *(['--no'] if no else []))
+        expect(r.returncode == 0, 'fixture record failed: ' + r.stderr[-200:])
+    def costrow(what, usd, day=None):
+        new = not COST.exists()
+        with open(COST, 'a') as f:
+            if new: f.write('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
+            f.write(f'{(day or today).isoformat()}T10:00:00Z,x,youtube-studio,huggingface,{what},{usd},,fixture\n')
+    big = ('p', sv / 'voice/lines.json', '--timeout', '5400'); ap = ('--approval', 'voice-round spend')
+    reset(); rc, out = srun(*big)
+    expect(rc != 0 and 'no recorded approval' in out and 'scripts/approve.py ask content/2026-01-01-case' in out and 'scripts/approve.py record content/2026-01-01-case' in out and '--source' in out, f'no ledger row: the exact approve.py lines were not printed:\n{out[-900:]}')
+    expect('logged for this video' in out and 'logged this month' in out and "this launch's worst case" in out, f'the three numbers were not printed:\n{out[-600:]}')
+    rc, out = srun(*big, '--albert-ok', 'ok'); expect(rc != 0, f'the old free-text flag still exists: {out[-200:]}')
+    reset(); rec(T, '(box A)'); rc, out = srun(*big, *ap)
     expect(rc == 0 and 'dry run' in out, f'a good row (this video, $2.40, today) did not allow it:\n{out[-500:]}')
-    led((Y, '2026-01-01-case', box, 'yes do it')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc == 0, f'yesterday\'s row was refused:\n{out[-400:]}')
-    led((OLD, '2026-01-01-case', box, 'yes do it')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'today and yesterday only' in out, f'a five-day-old row was accepted:\n{out[-400:]}')
-    led((T, '2026-01-05-other', box, 'yes do it')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'no row' in out, f'a row for ANOTHER video was accepted:\n{out[-400:]}')
-    led((T, '2026-01-01-case', 'Albert approves the voice round', 'yes')); rc, out = run(*big, '--approval', 'voice round', env=env); expect(rc != 0 and 'names no spend' in out, f'a row whose box names no spend was accepted:\n{out[-400:]}')
-    led((T, '2026-01-01-case', 'Albert approves the voice-round spend of up to $1.50', 'yes')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'ask for the larger amount' in out, f'a $1.50 row covered a $2.40 round:\n{out[-400:]}')
-    led((T, '2026-01-01-case', box, 'yes do it'), (T, '2026-01-01-case', box + ' (again)', 'yes do it please')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'match' in out, f'two matching rows were not refused as ambiguous:\n{out[-300:]}')
-    led((T, '2026-01-01-case', box, 'no way', 'no')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'marked no' in out, f'a row marked no was accepted:\n{out[-400:]}')
-    led((T, '2026-01-01-case', box, 'yes')); rc, out = run(*big, '--approval', 'something else entirely', env=env); expect(rc != 0, 'an approval phrase that matches no row was accepted')
-    led((T, '2026-01-01-case', box, 'yes')); rc, out = run(*big, env=env); expect(rc != 0, 'no --approval given, a row exists: still has to be named')
+    reset(); rec(Y, '(box A)'); rc, out = srun(*big, *ap); expect(rc == 0, f'yesterday\'s row was refused:\n{out[-400:]}')
+    reset(); rec(OLD, '(box A)'); rc, out = srun(*big, *ap); expect(rc != 0 and 'today and yesterday only' in out, f'a five-day-old row was accepted:\n{out[-400:]}')
+    reset(); rec(T, '(box A)', video='2026-01-05-other'); rc, out = srun(*big, *ap); expect(rc != 0 and 'no row' in out, f'a row for ANOTHER video was accepted:\n{out[-400:]}')
+    reset(); rec(T, '(box N)'); rc, out = srun(*big, '--approval', 'voice round'); expect(rc != 0 and 'names no spend' in out, f'a row whose box names no spend was accepted:\n{out[-400:]}')
+    reset(); rec(T, '(box S)'); rc, out = srun(*big, *ap); expect(rc != 0 and 'ask for the larger amount' in out, f'a $1.50 row covered a $2.40 round:\n{out[-300:]}')
+    reset(); rec(T, '(box A)'); rec(T, '(box AA)', words='TEST ONLY not Albert: yes again'); rc, out = srun(*big, *ap); expect(rc != 0 and 'match' in out, f'two matching rows were not refused as ambiguous:\n{out[-300:]}')
+    reset(); rec(T, '(box A)', words='TEST ONLY not Albert: no way', no=True); rc, out = srun(*big, *ap); expect(rc != 0 and 'marked no' in out, f'a row marked no was accepted:\n{out[-400:]}')
+    reset(); rec(T, '(box A)'); rc, out = srun(*big, '--approval', 'something else entirely'); expect(rc != 0, 'an approval phrase that matches no row was accepted')
+    rc, out = srun(*big); expect(rc != 0, 'no --approval given, a row exists: still has to be named')
+    # G14: a row typed into the ledger alone (no words on the status page) is refused, with the line that says to use approve.py record
+    reset()
+    LED.write_text('| date | video | box | words | yn | source |\n|---|---|---|---|---|---|\n' + f'| {T} | 2026-01-01-case | Albert approves the voice-round spend of up to $9.00 | "TEST ONLY not Albert: typed" | yes | typed by hand |\n')
+    rc, out = srun(*big, *ap); expect(rc != 0 and 'typed into the ledger alone' in out and 'approve.py record' in out, f'G14: a hand-typed ledger row authorised spend:\n{out[-500:]}')
+    # G14: no environment variable swaps the ledger (APPROVALS_MD is gone); the scratch ledger above is the only one read
+    good = d / 'other_ledger.md'; good.write_text(LED.read_text())
+    reset(); rc, out = srun(*big, *ap, env={'APPROVALS_MD': str(good), 'COSTS_CSV': str(d / 'elsewhere.csv')}); expect(rc != 0, f'G14: an environment variable swapped the ledger or the costs file:\n{out[-300:]}')
+    src = (ROOT / 'pipeline/voice/launch_job.py').read_text() + (ROOT / 'pipeline/spend_guard.py').read_text() + (ROOT / 'pipeline/hf_wan_launch.py').read_text()
+    expect('APPROVALS_MD' not in src.replace("'APPROVALS_MD'", '') and "environ.get('COSTS_CSV'" not in src and 'os.environ' not in (ROOT / 'pipeline/spend_guard.py').read_text(), 'G14: an environment override of the ledger or costs file is still in the code')
+    # G15: many launches under $1 are not unlimited: the worst case is added to what is already logged for the video and for the month
+    small = ('p', sv / 'voice/lines.json', '--timeout', '1500')       # worst case 4 jobs x 1500 s x $0.40/h = $0.67
+    reset(); rc, out = srun(*small); expect(rc == 0 and 'dry run' in out and 'logged for this video $0.00' in out, f'G15: a small launch with nothing logged should pass and print the numbers:\n{out[-400:]}')
+    reset(); costrow('voice job 2026-01-01-case job 1', '4.80'); rc, out = srun(*small); expect(rc != 0 and '$4.80 already logged for this video' in out and 'video budget' in out and 'logged for this video $4.80' in out, f'G15: $4.80 logged + $0.67 passed the $5 video budget:\n{out[-500:]}')
+    reset(); costrow('voice job 2026-01-05-other job 1', '39.60'); rc, out = srun(*small); expect(rc != 0 and 'month budget' in out and 'logged this month $39.60' in out, f'G15: $39.60 logged this month + $0.67 passed the $40 month budget:\n{out[-500:]}')
+    reset(); costrow('voice job 2026-01-01-case job 1', '4.80'); rec(T, '(box A)'); rc, out = srun(*small, *ap); expect(rc == 0, f'G15: a recorded approval covering the worst case should allow the launch past the video budget:\n{out[-400:]}')
+    reset(); costrow('voice job 2026-01-01-case old', '4.80', today - datetime.timedelta(days=45)); rc, out = srun(*small); expect(rc != 0 and 'video budget' in out, 'G15: the video budget counts every logged row of the video, whatever its month')
+    reset()
+    # G16: hf_wan_launch.py (an a100 job) has the same guard through the same function; this test never starts a job (no --go, and it stops at the refusal)
+    shutil.copy(ROOT / 'pipeline/hf_wan_launch.py', S / 'pipeline/hf_wan_launch.py')
+    def wan(*a): p = subprocess.run([sys.executable, str(S / 'pipeline/hf_wan_launch.py'), *a], capture_output=True, text=True, timeout=60, cwd=S); return p.returncode, p.stdout + p.stderr
+    rc, out = wan(); expect(rc != 0 and 'timeout' in out.lower() and 'job ' not in out.replace('a job needs', ''), f'G16: no timeout given must be refused:\n{out[-300:]}')
+    rc, out = wan('--timeout', '2700'); expect(rc != 0 and '$1.88' in out and 'recorded approval' in out and 'no recorded approval' in out, f'G16: an a100 job of $1.88 worst case needs a recorded approval:\n{out[-400:]}')
+    expect(rc != 0 and 'dry run' not in out, 'G16: refused run must not reach the start')
+    rc, out = wan('--timeout', '600'); expect(rc == 0 and 'dry run' in out and '$0.42' in out, f'G16: a $0.42 job passes the guard and, with no --go, starts nothing:\n{out[-300:]}')
+    sys.path.insert(0, str(ROOT / 'pipeline')); import spend_guard
+    expect(abs(spend_guard.worst_case('a100-large', 3600) - 2.5) < 1e-9, 'G16: a100-large is not priced at $2.50 an hour')
     expect(not (d / 'costs.csv').exists(), 'a dry run wrote a cost row')
     expect('APPROVALS' not in ''.join(l for l in (ROOT / 'pipeline/voice/launch_job.py').read_text().splitlines() if 'write' in l and 'LEDGER' in l), 'launch_job writes to the ledger')
 

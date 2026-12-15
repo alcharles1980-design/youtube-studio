@@ -24,7 +24,7 @@ try:
     ok(rec.get('head') and len(rec['head']) == 40, 'launch records HEAD')
     tool = S / rec['tools']['ai_tells']; tool.write_text('tracked evidence of an earlier review\n'); T.commit('evidence')
     r = T.rv('launch', 'fact', 'content/x', '--draft', '1', '--relaunch')
-    ok(tool.read_text() == 'tracked evidence of an earlier review\n', 'a tracked tool output must never be overwritten'); ok(r.returncode == 0 and any(p.name.endswith('_v2.txt') for p in (c / 'audits').glob('*ai_tells*')), 'the new output gets another name: ' + r.stderr[-200:])
+    ok(tool.read_text() == 'tracked evidence of an earlier review\n', 'a tracked tool output must never be overwritten'); ok(r.returncode == 0 and any('round2' in p.name for p in (c / 'audits').glob('*ai_tells*')), 'the output of each round has its own name (a launch counts as a round, saved or not): ' + r.stderr[-200:])
     rec = T.rec('fact'); brief = r.stdout; lines = T.stamp_lines(brief); rep = S / rec['report']
     def save(text, *extra):
         rep.write_text(text); return T.rv('save', 'fact', 'content/x', *extra)
@@ -60,21 +60,17 @@ try:
     T.add_rows('cold', 3)                                    # three scored rounds in the log; no audit file at all (a deleted or renamed file cannot lower the count)
     T.commit('rows')
     r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 3 and 'Albert' in r.stderr, f'the 4th scored cold round needs Albert (rc {r.returncode}): ' + r.stderr[-200:])
-    r = T.ap('record', 'content/x', '--box', 'Viewer test', '--words', 'Yes, go on', '--source', 'test chat'); ok(r.returncode != 0, 'the viewer box is not Albert\'s box')
-    # a "no" on the rounds box and a yes on another box of section 4 do not allow the round
-    st = (c / 'status.md'); t = st.read_text().replace('- [ ] Viewer test (', '- [ ] **Albert** viewer decision: Viewer test (', 1); st.write_text(t); T.commit('viewer box is his')
-    r = T.ap('record', 'content/x', '--box', 'viewer decision', '--words', 'TEST ONLY not Albert yes', '--source', 'test chat'); ok(r.returncode == 0, 'record on another box: ' + r.stderr[-150:]); T.commit('word elsewhere')
-    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 3, 'a word on ANOTHER box of the section does not allow a round')
-    t = st.read_text().replace('- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`', '- [ ] **Albert** decides the rounds: Fresh agent with `pipeline/qa/cold_review_prompt.md`', 1); st.write_text(t); T.commit('rounds box is his')
-    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert no', '--source', 'test chat', '--no'); ok(r.returncode == 0, 'a no is recorded: ' + r.stderr[-150:]); T.commit('no')
-    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 3, 'his "no" does not allow a round')
-    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert, one more', '--source', 'test chat'); ok(r.returncode == 0, 'record the yes: ' + r.stderr[-150:]); T.commit('yes')
-    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 0, 'one word on the rounds box allows round 4: ' + r.stderr[-250:])
+    r = T.ap('record', 'content/x', '--box', 'Viewer test', '--words', 'Yes, go on', '--source', 'test chat'); ok(r.returncode != 0, 'the viewer box is not Albert\'s box and does not say he decides')
+    # his "no" on the rounds box (it says Albert decides) allows exactly ONE more round; a yes accepts the work and allows none
+    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert yes, accept it', '--source', 'test chat'); ok(r.returncode == 0, 'a yes is recorded on the rounds box: ' + r.stderr[-150:]); T.commit('yes')
+    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 3 and 'accepted' in r.stderr, 'after his yes (accepted as it stands) no round is launched: ' + r.stderr[-200:])
+    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert no, one more', '--source', 'test chat', '--no'); ok(r.returncode == 0, 'a no is recorded: ' + r.stderr[-150:]); T.commit('no')
+    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 0, 'one no on the rounds box allows round 4: ' + r.stderr[-250:])
     rec = T.rec('cold'); rep = S / rec['report']; stamp = '\n'.join(T.stamp_lines(r.stdout))
     cold = stamp + '\n\n## Findings\n1. L3 cosmetic: x.\nFindings: 1\n\n## Scorecard\n| # | Criterion | Score | Deciding line |\n|---|---|---|---|\n' + ''.join(f'| {i} | c{i} | 80 | "q" |\n' for i in range(1, 7)) + '| 7 | Fact integrity | PASS | ok |\n\nScore: 82/100\nFact integrity: PASS\nSuggestion: none\n'
     rep.write_text(cold); r = T.rv('save', 'cold', 'content/x'); ok(r.returncode == 0 and 'NEEDS ALBERT' in r.stdout, 'round 4 saved; the gate now needs Albert again: ' + (r.stdout + r.stderr)[-300:]); T.commit('round 4')
     r = T.rv('launch', 'cold', 'content/x', '--draft', '5', '--relaunch'); ok(r.returncode == 3, 'one word allows ONE more round, not unlimited rounds')
-    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert, and another', '--source', 'test chat'); T.commit('yes 2')
+    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert, and another', '--source', 'test chat', '--no'); T.commit('no 2')
     r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 0, 'a second word allows round 5: ' + r.stderr[-200:])
     # a structure check on the scorecard: a criterion with no score line is refused
     rec = T.rec('cold'); rep = S / rec['report']; cold = cold.replace(stamp, '\n'.join(T.stamp_lines(r.stdout))); rep.write_text(cold.replace('| 3 | c3 | 80 | "q" |\n', '')); r = T.rv('save', 'cold', 'content/x'); ok(r.returncode == 4 and 'criterion 3' in r.stderr, 'a scorecard with a criterion missing is rejected: ' + r.stderr[-200:])

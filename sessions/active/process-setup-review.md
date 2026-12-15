@@ -10,33 +10,18 @@ Status: building
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
-- 2026-12-14-nvidia-jensen-huang: 4. Script cold review (gate 4) | Albert | Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every RE...
+- 2026-12-14-nvidia-jensen-huang: 4. Script cold review (gate 4) | agent: showrunner (the packet), with cold-reviewer and fact-checker (fresh contexts) | Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-14-nvidia-jensen-huang --box "<a phras...
 
 ## Blockers / needs Albert (what blocks work now first; from ops/asks.yaml and the status pages)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]
 - [asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. [video nvidia-jensen-huang] [blocks: now]
-- [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. [video buffett-real-engine] [blocks: now]
-- [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
-- [not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? [video nvidia-jensen-huang] [blocks: now]
-- [not asked yet; raised 14 Dec 2026] (clear-local-folders) A standing yes to clear local work folders once a version is final and safely stored? [blocks: now]
-- [not asked yet; raised 14 Dec 2026] (dates-spoken-form) Should dates be said the way a narrator says them (“the fifth of March”) instead of “five March”? [blocks: now]
-- [not asked yet; raised 14 Dec 2026] (helper-tools-go-ahead) One go-ahead for the helper tools now being built: a review launcher, a script that lets a change in only when the automatic checks pass, an approval recorder, state pages written by a script, a guard on paid jobs? [blocks: now]
-- [not asked yet; raised 14 Dec 2026] (main-chat-script-edits) May the main chat ever change a script line itself, or must every change go through the scriptwriter and the reviews? [blocks: now]
-- (+80 more: ops/asks.yaml)
+- (+89 more: ops/asks.yaml)
 
 ## STOP brakes (python3 scripts/engine.py check)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words...
 
-## In flight: scheduled tasks (ops/SCHEDULES.md)
-- secret-scan-full-history | GitHub Actions `secret-scan.yml` | Sun 04:23
-- feed-health | GitHub Actions `health.yml` | weekdays 08:40
-- weekly maintenance | Claude scheduled task | Sun
-- engine pass (OFF: proposed 13 Dec 2026, starts only on Albert's word) | Claude scheduled task (a fresh session each time) | daily, time to be chosen | OFF
-- monthly review (OFF: proposed) | Claude scheduled task | 1st of the month | OFF
-- coach weekly (manual, no cron; documented 14 Dec 2026) | the coach agent, started by hand (or by the weekly maintenance run) | weekly
-- learning-loop | GitHub Actions `learn.yml` | nightly ~02:17 (07:17 UTC)
-- structure study (nightly; still wanted? open ask `structure-study-continue`; added 14 Dec 2026, it was missing) | Claude scheduled task, in the work copy `/home/claude/youtube-studio-structure-study-A` (branch `structure-study-A`, not merged, 3 uncommitted files) | nightly 03:10 (08:10 UTC)
+## In flight: 8 scheduled tasks (2 OFF, 6 on); the list: `python3 scripts/state.py show` or ops/SCHEDULES.md
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: build a faceless YouTube channel business

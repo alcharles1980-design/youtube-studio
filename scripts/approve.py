@@ -11,6 +11,9 @@ his word reaches a status page:
       --no: writes  **Albert (D Mon YYYY, no):** "his words"  on the box, leaves it unticked, and adds a ledger row marked no (his refusal or his choice against).
       Refuses: words with fewer than two letters; no --source; a box that is not one of Albert's (no **Albert** in it); a box that does not exist or matches more
       than one; a yes made of "no", "not yet", "wait" and the like (record it with --no). "Yes" and "Do it" are real answers and are accepted.
+  A box that says "Albert decides" (the rounds box, "at most 3 rounds, then Albert decides") can be asked and recorded like a box marked **Albert**: yes = he accepts the work as it
+      stands (box ticked, no further round without a later word); no = rework, exactly ONE more round of each kind. The tool writes the rounds scored at that moment
+      beside the row in memory/APPROVALS.md ("[rounds when recorded: cold=7 viewer=4]"). A word typed by hand on a page counts for nothing (`check` fails it).
   python3 scripts/approve.py ask content/<folder> --box "<text of ONE box of his>" --question "<the one question>"
       marks that box "(asked <date>)" (an older question on it is replaced, never two open) and prints the exact message to send Albert: one box, one question,
       one phone screen. Refuses a box that is not his, one that already carries his word, a question with more than one question mark, or one over 600 characters.
@@ -77,7 +80,7 @@ def ledger_add(date, video, box, words, source, yn='yes'):
     if any(r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn for r in ledger_rows()): return False
     t = LEDGER.read_text() if LEDGER.exists() else HEAD
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    LEDGER.write_text(t.rstrip('\n') + '\n' + f'| {date} | {cell(video)} | {cell(box)[:90]} | "{cell(words)}" | {yn} | {cell(source)} |\n')
+    LEDGER.write_text(t.rstrip('\n') + '\n' + f'| {date} | {cell(video)} | {cell(box)[:140]} | "{cell(words)}" | {yn} | {cell(source)} |\n')
     return True
 
 
@@ -130,16 +133,21 @@ def record(a):
         for n in hits[:8]: print(f'  line {n + 1}: {lines[n][:110]}', file=sys.stderr)
         sys.exit(2)
     n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
-    if not e.ALBERT.search(b.group(4)): die(f'that box is not one of Albert\'s (no **Albert** in its text): an agent does that work, and his word is not written on it. Line {n + 1}: {lines[n][:100]}')
+    dsec = e.decision_sec(folder, b.group(4)); decision = dsec is not None      # the rounds box ("at most 3 rounds, then Albert decides"): an agent's box until the limit, his to decide after it (G1)
+    if not (e.ALBERT.search(b.group(4)) or decision): die(f'that box is not one of Albert\'s (no **Albert** in its text, and it does not say Albert decides): an agent does that work, and his word is not written on it. Line {n + 1}: {lines[n][:100]}')
     form = f'**Albert ({d}{", no" if no else ""}):** "{words}"'
     if any(norm(words) == norm(x.group(5)) and (x.group(4) is not None) == no for x in FORM.finditer(b.group(4))): die('that word is already on this box')
-    if no and b.group(2) in 'xX': die('that box is already ticked with a yes: his "no" now is a change of mind. Tell the lead; nothing was changed.')
+    if no and b.group(2) in 'xX' and not decision: die('that box is already ticked with a yes: his "no" now is a change of mind. Tell the lead; nothing was changed.')
     text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4))                                    # the question is answered
-    mark = 'x' if (not no and b.group(2) == ' ') else b.group(2)
+    mark = 'x' if (not no and b.group(2) == ' ') else (' ' if (no and decision) else b.group(2))      # a no on the rounds box after his yes: rework, the box is open again
     lines[n] = f'{b.group(1)}{mark}{b.group(3)}{text.rstrip()} {form}'
     if not no and not e.albert_word(lines[n]): die('internal: the line written is not read back as his word; nothing was changed')
     (folder / 'status.md').write_text('\n'.join(lines))
     box = re.sub(r'[`*]', '', b.group(4))[:90]
+    if decision:
+        box = box[:60]      # the rounds scored when he said it: the engine reads them back, so a later round is told from an earlier one even on the same day
+        sec = dsec
+        box += ' [rounds when recorded: ' + ' '.join(f'{k}={v}' for k, v in sorted(e.rounds_snapshot(folder, sec).items())) + ']'
     added = ledger_add(d, folder.name, box, words, opt['source'].strip(), 'no' if no else 'yes')
     print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + (' (box ticked)' if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
     return 0
@@ -154,7 +162,7 @@ def ask(a):
     e = eng(); folder = folder_of(pos[0]); lines = (folder / 'status.md').read_text().split('\n'); hits = boxes(lines, opt['box'])
     if len(hits) != 1: die(f'--box must match exactly one box; it matched {len(hits)}.')
     n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
-    if not e.ALBERT.search(b.group(4)): die('that box is not one of Albert\'s (no **Albert** in it): an agent does that work; nothing to ask.')
+    if not (e.ALBERT.search(b.group(4)) or e.is_decision_box(folder, b.group(4))): die('that box is not one of Albert\'s (no **Albert** in it, and it does not say Albert decides): an agent does that work; nothing to ask.')
     if e.albert_word(b.group(4)): die('that box already carries his word.')
     text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4)).rstrip()
     lines[n] = f'{b.group(1)}{b.group(2)}{b.group(3)}{text} (asked {clock.day_text()})'
@@ -176,6 +184,21 @@ def row_places(r):
         if f.is_file(): out.append(f)
         if path.startswith('memory/') and (ROOT / 'memory/ARCHIVE.md').is_file(): out.append(ROOT / 'memory/ARCHIVE.md')
     return out
+
+
+def row_problem(r):
+    """None when this ledger row holds up under approve.py's own check, else the reason (one reader for every tool that spends or acts on a recorded approval:
+    pipeline/spend_guard.py). The same words, date and answer must be on the matching page of that video's status.md in Albert's written form (a row typed into the
+    ledger alone is refused: use `approve.py record`); for a row with no video page (a project-level row) the words must still be in the file its source column names."""
+    page = ROOT / 'content' / r['video'] / 'status.md'
+    if page.is_file():
+        for m in FORM.finditer(page.read_text()):
+            if f'{m.group(1)} {m.group(2)} {m.group(3)}' == r['date'] and ('no' if m.group(4) else 'yes') == r['yn'] and norm(m.group(5)) == norm(r['words']): return None
+        return (f"the row of {r['date']} (\"{r['words'][:40]}\") is in memory/APPROVALS.md but its words are not on content/{r['video']}/status.md in the written form "
+                f"**Albert ({r['date']}):** \"...\": a row typed into the ledger alone is not an approval. Use: python3 scripts/approve.py record content/{r['video']} --box \"<box text>\" --words \"<his exact words>\" --source \"<where and when he said it>\"")
+    w = squash(r['words'])
+    if any(w in squash(p_.read_text()) for p_ in row_places(r)): return None
+    return f"the row of {r['date']} ({r['video']}) is not backed by its page or by the file its source column names: use python3 scripts/approve.py record"
 
 
 def check(a):

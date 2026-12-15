@@ -114,7 +114,8 @@ def correction_flaw(r, text):
     return (flaw_ids(text)[:1] or ["NEW"])[0]
 
 # ---------- where a correction is filed (memory/CORRECTIONS.md has three parts) ----------
-H_EXACT = "Albert's exact words"
+import retro as retro_mod      # H_EXACT and ALBERT_PLACE live there: one constant, read by the append-only test too
+H_EXACT = retro_mod.H_EXACT
 H_OURS = "What Albert said, in our words (his exact words were not saved)"
 H_NOT = "Not from Albert"
 BARRED = ("learning/", "memory/CORRECTIONS.md", "memory/MEMORY.md", "memory/ARCHIVE.md")      # a retro cannot be its own witness
@@ -178,6 +179,8 @@ def route_correction(r, text):
     if not who: return H_NOT, "from a retro that gives no source"
     if who != "albert": return H_NOT, f"from {who}"
     ref = (r.get("correction_refs") or {}).get(text, "")
+    if ref and not retro_mod.albert_place(ref):
+        return H_OURS, f"retro says Albert; not filed as his exact words: {ref.split(':')[0].strip()} is not a place where his words are recorded (only content/*/status.md, memory/DECISIONS.md and sessions/active/*.md)"
     ok, why, at = verify_words(text, ref)
     if ok: return H_EXACT, f"{ref.split(':')[0].strip()} line {at}"
     return H_OURS, f"retro says Albert; not filed as his exact words: {why}"

@@ -88,6 +88,9 @@ if r.returncode: fails.append('content/BOARD.md is stale: run python3 scripts/en
 sys.path.insert(0, str(ROOT / 'tests')); import engine_stops
 rj_ = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'check', '--json'], capture_output=True, text=True)
 fails += engine_stops.faults(rj_.returncode, rj_.stdout, rj_.stderr)
+# G3 (15 Dec 2026): a word of Albert's on a status page counts only when it came through scripts/approve.py (it is in memory/APPROVALS.md); a typed one fails the repo check
+ra_ = subprocess.run([sys.executable, str(ROOT / 'scripts/approve.py'), 'check'], capture_output=True, text=True)
+if ra_.returncode: fails.append('scripts/approve.py check failed (a word of Albert\'s typed by hand, or a ledger row whose words are gone):\n  ' + (ra_.stdout + ra_.stderr).strip().replace('\n', '\n  ')[-600:])
 
 # The publish guard (channel/ENGINE.md section 5: publishing is Albert's alone) is wired in and does what it says.
 import os, shutil, tempfile
