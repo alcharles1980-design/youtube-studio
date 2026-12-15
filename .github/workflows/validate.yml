@@ -1,9 +1,11 @@
 # Runs on every push and PR, so checks apply to every contributor (any LLM, any tool, any person).
 name: validate-agent-team
 on: [push, pull_request]
-# A newer push to the same branch or pull request cancels the older run; runs on main are never cancelled (ship.sh waits for the run on each merge commit).
+# A push to main is NEVER cancelled or replaced: its group holds the commit id, so each merge commit gets its own run (ship.sh waits for the run on
+# each merge commit; GitHub would otherwise drop an older queued run in the same group). Other branches and pull requests: a newer run cancels
+# the older run of the same branch.
 concurrency:
-  group: validate-${{ github.event_name }}-${{ github.ref }}
+  group: validate-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
@@ -19,7 +21,7 @@ jobs:
         run: bash tests/test_hooks.sh
       - name: Adapter check
         run: python scripts/adapter.py check
-      - name: Repo's own tests (from .agent-team.yaml)
+      - name: Repo's own tests (from .agent-team.yaml; everything, no --fast)
         run: bash scripts/repo_ci.sh
       - name: Skill lint
         run: python scripts/skill_lint.py

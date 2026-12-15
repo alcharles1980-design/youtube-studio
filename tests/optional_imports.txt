@@ -1,0 +1,4 @@
+# Imports the dependency guard (tests/test_machinery_deps.py) lets through although requirements-tests.txt does not list them: "<module> <file> <one-line reason>".
+# Only an import INSIDE a function that no test reaches, or (for a file outside tests/, scripts/ and pipeline/) a top-level import in a script no test runs.
+# CI installs only requirements-tests.txt: a test that reaches one of these would fail there, and the guard cannot see that, so keep this list short.
+playwright .claude/skills/capital-unwrapped-brand/scripts/brand.py a skill script no test runs; it needs a browser, which CI does not install

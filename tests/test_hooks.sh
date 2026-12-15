@@ -19,6 +19,7 @@ expect 0 - "${B}curl https://paper-api.alpaca.markets/v2/orders\"}}"   "allows p
 expect 0 - "${B}curl https://data.alpaca.markets/v2/stocks/bars\"}}"   "allows Alpaca data"
 expect 2 - "${B}git push --force origin x\"}}"                         "blocks force push"
 expect 2 - "${B}git push origin main\"}}"                              "blocks push to main"
+expect 0 ask "${B}git config agentteam.allowMainPush true\"}}"           "asks before the main-push block is switched off"
 expect 0 - "${B}git push origin feature-x\"}}"                         "allows branch push"
 expect 0 ask "${B}hf jobs run --flavor a100 python x.py\"}}"           "asks on paid compute"
 expect 0 ask "${B}npx wrangler deploy\"}}"                             "asks on deploy"
@@ -48,10 +49,11 @@ for s in sessions/active/*.state.json; do
   [ -e "$s" ] || continue
   for k in $REQ; do jq -e "has(\"$k\")" "$s" >/dev/null || { echo "FAIL $s missing $k"; FAIL=1; }; done
 done && echo "ok   state.json files match schema keys"
-# The handoff bundle builds and contains the key sections
-bash scripts/handoff.sh quant-research-lab >/dev/null 2>&1 && grep -q "RULES" HANDOFF_BUNDLE.md && grep -q "Decisions" HANDOFF_BUNDLE.md \
-  && echo "ok   handoff bundle builds" || { echo "FAIL handoff bundle"; FAIL=1; }
-rm -f HANDOFF_BUNDLE.md
+# The handoff bundle builds (into a temp file: nothing in the repo root is created or removed) and has the key sections and its closing line
+BUNDLE=$(mktemp); python3 scripts/state.py bundle --out "$BUNDLE" >/dev/null 2>&1
+grep -q "TAKE-OVER" "$BUNDLE" && grep -q "STATE NOW" "$BUNDLE" && grep -q "OPEN ASKS" "$BUNDLE" && grep -q "DECISIONS" "$BUNDLE" && tail -n 1 "$BUNDLE" | grep -q '^END OF BUNDLE' \
+  && echo "ok   handoff bundle builds (TAKE-OVER, STATE NOW, OPEN ASKS, DECISIONS, END OF BUNDLE)" || { echo "FAIL handoff bundle"; FAIL=1; }
+rm -f "$BUNDLE"
 # Every skill in a folder is listed in INDEX.md
 for d in .claude/skills/*/; do n=$(basename "$d"); grep -q "| $n |" .claude/skills/INDEX.md || { echo "FAIL skill $n not in INDEX.md"; FAIL=1; }; done
 echo "ok   skills indexed"
@@ -118,7 +120,7 @@ for d in projects/*/; do n=$(basename "$d"); [ "$n" = _template ] && continue
 done; echo "ok   every project chartered + registered"
 L=$(cat AGENTS.md .claude/CLAUDE.md | wc -l); [ "$L" -lt 200 ] && echo "ok   context budget ($L lines < 200)" || { echo "FAIL context budget $L"; FAIL=1; }
 [ "$(wc -l < memory/MEMORY.md)" -lt 150 ] || echo "warn MEMORY.md over 150 lines: learn.py queues a condense task"
-for f in .githooks/*; do case "$f" in *.txt) continue;; esac; bash -n "$f" || { echo "FAIL syntax $f"; FAIL=1; }; done
+for f in .githooks/*; do case "$f" in *.txt|*/__pycache__) continue;; *.py) python3 -c "import ast,sys; ast.parse(open(sys.argv[1]).read())" "$f" || { echo "FAIL syntax $f"; FAIL=1; }; continue;; esac; bash -n "$f" || { echo "FAIL syntax $f"; FAIL=1; }; done
 
 # --- v5.1: the learning loop, end to end, in a sandbox copy (never touches the real memory or skills) ---
 S=$(mktemp -d); cp -R . "$S/kit"; rm -rf "$S/kit/.git" "$S/kit/learning/retros"/*.jsonl "$S/kit/learning/processed.txt" "$S/kit/sessions/ledger"
@@ -333,6 +335,47 @@ echo "- [ ] a box" > "$BD/content/v1/status.md"; git -C "$BD" add -A
 echo "x" > "$BD/notes.txt"; git -C "$BD" add notes.txt; (cd "$BD" && git commit -qm "other" >/dev/null 2>&1)
 git -C "$BD" show --stat --format= HEAD | grep -q 'BOARD.md' && { echo "FAIL BOARD.md added to a commit with no status page"; FAIL=1; } || echo "ok   pre-commit leaves the board alone without a status page"
 rm -rf "$BD"
+# the board is built from the STAGED status pages, not from unstaged edits (15 Dec 2026 review R10); a failing engine refuses the commit with its message
+BS=$(mktemp -d); git -C "$BS" init -q; git -C "$BS" config user.email t@t; git -C "$BS" config user.name t
+cp -R .githooks continuity "$BS"/; git -C "$BS" config core.hooksPath .githooks; mkdir -p "$BS/scripts" "$BS/content/v1"
+printf 'import pathlib,sys\nif sys.argv[1:3] == ["board", "--write"]:\n    t = pathlib.Path("content/v1/status.md").read_text()\n    if "BROKEN" in t: sys.exit("engine says: cannot read status.md")\n    pathlib.Path("content/BOARD.md").write_text("board of " + t)\n' > "$BS/scripts/engine.py"
+echo "STAGED-TEXT" > "$BS/content/v1/status.md"; git -C "$BS" add -A; (cd "$BS" && git commit -qm base >/dev/null 2>&1)
+echo "STAGED-ONE" > "$BS/content/v1/status.md"; git -C "$BS" add content/v1/status.md; echo "UNSTAGED-EDIT" > "$BS/content/v1/status.md"
+(cd "$BS" && git commit -qm two >/dev/null 2>&1)
+git -C "$BS" show HEAD:content/BOARD.md | grep -q 'STAGED-ONE' && ! git -C "$BS" show HEAD:content/BOARD.md | grep -q UNSTAGED \
+  && echo "ok   pre-commit builds the board from the STAGED status page, not the unstaged edit" || { echo "FAIL board built from the working tree: $(git -C "$BS" show HEAD:content/BOARD.md 2>&1)"; FAIL=1; }
+git -C "$BS" checkout -q -- content/v1/status.md; echo "BROKEN" > "$BS/content/v1/status.md"; git -C "$BS" add content/v1/status.md
+OUT=$(cd "$BS" && git commit -qm three 2>&1); [ $? != 0 ] && echo "$OUT" | grep -q 'cannot read status.md' && echo "ok   pre-commit refuses the commit with the engine's own message when the board cannot be built" || { echo "FAIL a failing engine did not refuse the commit: $OUT"; FAIL=1; }
+rm -rf "$BS"
+# pre-commit scans a commit that only RENAMES (and edits) a file, and scans before any early exit (15 Dec 2026 review R1)
+RN=$(mktemp -d); git -C "$RN" init -q; git -C "$RN" config user.email t@t; git -C "$RN" config user.name t; cp -R .githooks "$RN"/; git -C "$RN" config core.hooksPath .githooks
+printf 'one\ntwo\nthree\nfour\nfive\n' > "$RN/old.md"; git -C "$RN" add -A; (cd "$RN" && git commit -qm base >/dev/null 2>&1)
+git -C "$RN" mv old.md new.md; printf 'one\ntwo\nthree\nfour\nfive\nkey %s\n' "$(printf 'AI''za%s' "$(fill 35 c)")" >> "$RN/new.md"; git -C "$RN" add -A
+(cd "$RN" && git commit -qm rename >/dev/null 2>&1) && { echo "FAIL pre-commit let a renamed file with a key through"; FAIL=1; } || echo "ok   pre-commit scans renamed files too"
+# a broken pattern in the shared list fails closed in the commit (grep exits 2; that used to read as "no match")
+git -C "$RN" reset -q --hard; echo 'AIza[0-9' >> "$RN/.githooks/secret-patterns.txt"; echo "plain words" > "$RN/n.md"; git -C "$RN" add n.md
+(cd "$RN" && git commit -qm bad >/dev/null 2>&1) && { echo "FAIL a broken secret pattern let a commit through (must fail closed)"; FAIL=1; } || echo "ok   pre-commit fails closed on a broken pattern in the list"
+rm -rf "$RN"
+# commit-msg: our rule says so, and never blocks a merge or a revert
+CR=$(mktemp -d); git -C "$CR" init -q -b main; git -C "$CR" config user.email t@t; git -C "$CR" config user.name t; cp -R .githooks "$CR"/; git -C "$CR" config core.hooksPath .githooks
+mkdir -p "$CR/content/v1" "$CR/.claude/agents"; touch "$CR/.claude/agents/scriptwriter.md"; echo a > "$CR/content/v1/script.md"; git -C "$CR" add -A; (cd "$CR" && git commit -qm "base" -m "Agent: scriptwriter" >/dev/null 2>&1)
+OUT=$(cd "$CR" && echo b > content/v1/script.md && git add -A && git commit -qm "edit" 2>&1); echo "$OUT" | grep -q 'our rule, 14 Dec 2026' && echo "ok   commit-msg says the Agent trailer is our rule (14 Dec 2026), not Albert's" || { echo "FAIL commit-msg message does not say whose rule it is: $OUT"; FAIL=1; }
+git -C "$CR" commit -qm "edit" -m "Agent: scriptwriter" >/dev/null 2>&1; git -C "$CR" -c core.hooksPath=/dev/null switch -q -c side HEAD~1; echo c > "$CR/content/v1/script.md"; git -C "$CR" add -A; git -C "$CR" -c core.hooksPath=/dev/null commit -qm side
+git -C "$CR" switch -q main; (cd "$CR" && git merge --no-ff --no-edit side >/dev/null 2>&1); git -C "$CR" status --porcelain | grep -q '^UU' && { git -C "$CR" checkout -q --theirs content/v1/script.md; git -C "$CR" add -A; (cd "$CR" && git commit -qm "Merge side" >/dev/null 2>&1) && echo "ok   commit-msg does not block a merge commit (conflict resolved)" || { echo "FAIL commit-msg blocked a merge commit"; FAIL=1; }; } || echo "ok   commit-msg does not block a merge commit"
+(cd "$CR" && git revert --no-edit HEAD >/dev/null 2>&1; true); echo d > "$CR/content/v1/script.md"; git -C "$CR" add -A
+printf 'Revert "edit"\n\nThis reverts commit abc.\n' > "$CR/.git/rmsg"; (cd "$CR" && git commit -q -F .git/rmsg >/dev/null 2>&1) && echo "ok   commit-msg does not block a message that starts Revert" || { echo "FAIL commit-msg blocked a revert"; FAIL=1; }
+rm -rf "$CR"
+# pre-push removes its clean work copy when it is interrupted, and the repo test it runs is --fast
+IP=$(mktemp -d); git -C "$IP" init -q -b main; git -C "$IP" config user.email t@t; git -C "$IP" config user.name t
+cp -R .githooks scripts "$IP"/; printf 'project: x\ntest: "sleep 30"\n' > "$IP/.agent-team.yaml"; git -C "$IP" add -A; git -C "$IP" -c core.hooksPath=/dev/null commit -qm base; ISHA=$(git -C "$IP" rev-parse HEAD)
+( cd "$IP" && echo "refs/heads/feat $ISHA refs/heads/feat 0000000000000000000000000000000000000000" | timeout -s INT 6 bash .githooks/pre-push >/dev/null 2>&1 )
+sleep 1; [ "$(git -C "$IP" worktree list | wc -l)" = 1 ] && echo "ok   pre-push removes its clean work copy when interrupted (trap)" || { echo "FAIL an interrupted pre-push left a work copy: $(git -C "$IP" worktree list)"; FAIL=1; }
+printf 'project: x\ntest: "echo ARGS:$0 >> %s/args; true"\n' "$IP" > "$IP/.agent-team.yaml"
+printf 'project: x\ntest: "echo FASTARGS >> %s/args; true"\n' "$IP" > "$IP/.agent-team.yaml"; git -C "$IP" add -A; git -C "$IP" -c core.hooksPath=/dev/null commit -qm two; ISHA=$(git -C "$IP" rev-parse HEAD)
+OUT=$( cd "$IP" && echo "refs/heads/feat $ISHA refs/heads/feat 0000000000000000000000000000000000000000" | AGENT_TEAM_PREPUSH_TESTED="$ISHA" bash .githooks/pre-push 2>&1 ); echo "$OUT" | grep -q 'SKIPPED for' && [ ! -f "$IP/args" ] && echo "ok   AGENT_TEAM_PREPUSH_TESTED skips the repo test for that exact commit and prints a loud line" || { echo "FAIL prepush tested-switch: $OUT"; FAIL=1; }
+OUT=$( cd "$IP" && echo "refs/heads/feat $ISHA refs/heads/feat 0000000000000000000000000000000000000000" | AGENT_TEAM_PREPUSH_TESTED="0000" bash .githooks/pre-push 2>&1 ); [ -f "$IP/args" ] && echo "ok   a different commit id in the switch skips nothing" || { echo "FAIL the switch skipped the test for another commit"; FAIL=1; }
+echo "refs/heads/main 1 refs/heads/main 0" | (cd "$IP" && git config agentteam.allowMainPush true && bash .githooks/pre-push 2>&1) | grep -q '!!!' && echo "ok   the main-push opt-out prints a loud line" || { echo "FAIL opt-out is silent"; FAIL=1; }
+rm -rf "$IP"
 # commit-msg: owned content files need an Agent trailer (post-mortem N8)
 CM=$(mktemp -d); git -C "$CM" init -q; git -C "$CM" config user.email t@t; git -C "$CM" config user.name t
 cp -R .githooks "$CM"/; git -C "$CM" config core.hooksPath .githooks; mkdir -p "$CM/content/v1/visuals" "$CM/.claude/agents"; touch "$CM/.claude/agents/scriptwriter.md" "$CM/.claude/agents/showrunner.md"

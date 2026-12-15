@@ -6,9 +6,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NAME="${1:?usage: package_skill.sh <skill-name>}"
 SRC="$ROOT/.claude/skills/$NAME"
 [ -f "$SRC/SKILL.md" ] || { echo "No SKILL.md in $SRC"; exit 1; }
-PATTERNS="$ROOT/.githooks/secret-patterns.txt"
-[ -s "$PATTERNS" ] || { echo "package_skill: $PATTERNS is missing, so secrets cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt"; exit 1; }
-grep -Eqf "$PATTERNS" -r "$SRC" && { echo "Secret-like string in skill. Aborting."; exit 1; }
+. "$ROOT/.githooks/secret_patterns.sh"
+secret_scan_dir "$SRC"; case $? in 0) echo "Secret-like string in skill. Aborting."; exit 1 ;; 1) ;; *) echo "package_skill: the secret scan could not run (see above), so nothing is packaged."; exit 1 ;; esac
 mkdir -p "$ROOT/dist"
 (cd "$SRC/.." && zip -qr "$ROOT/dist/$NAME.skill" "$NAME")
 echo "dist/$NAME.skill"

@@ -27,23 +27,24 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          claude_args: --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git add:*),Bash(git commit:*),Bash(git switch:*),Bash(git status:*),Bash(git diff:*),Bash(git push -u origin learning/:*),Bash(gh pr create:*),Bash(python3 scripts/skill_lint.py),Bash(python3 scripts/learn.py:*),Bash(bash tests/test_hooks.sh)"
+          claude_args: --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git add:*),Bash(git commit:*),Bash(git switch:*),Bash(git status:*),Bash(git diff:*),Bash(python3 scripts/skill_lint.py),Bash(python3 scripts/learn.py:*),Bash(bash tests/test_hooks.sh)"
           prompt: |
             Act as the skill-smith agent (.claude/agents/skill-smith.md). Work learning/QUEUE.md: every Urgent item,
             then at most 5 Batched items. Follow learning/LOOP.md section 3. Run python scripts/skill_lint.py and
-            bash tests/test_hooks.sh. Commit to a new branch learning/nightly-$(date +%F) and open a PR titled
-            "learning: skill updates" listing each skill changed (old → new version) and each rule added.
+            bash tests/test_hooks.sh. Commit your changes on the branch you are on (git add, git commit; do NOT push and do NOT
+            open a PR: the next workflow step pushes it to a branch it names itself).
             Never touch the cycles bot, live trading, or secrets.
       - name: Commit digest (memory, backlog, lessons) on a branch + PR
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           git add -A memory .claude/skills learning ':!learning/QUEUE.md' ':!learning/REPORT.md' 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          D=$(TZ=America/New_York date +%F-%H%M)      # Albert's date; the time keeps a second run on one day from colliding with the first branch
-          B=learning/digest-$D
+          # nothing staged AND no commit made by the step above (skill-smith commits locally and never pushes) = nothing to send
+          if git diff --cached --quiet && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then exit 0; fi
+          D=$(TZ=America/New_York date +%F)
+          B="learning/digest-$GITHUB_RUN_NUMBER"      # built here from a fixed prefix and the run number: never from text a person or an issue supplies
           git switch -c "$B"
-          git -c user.name=agent-team-bot -c user.email=bot@users.noreply.github.com commit -m "learning: digest retros $D"
-          git push -u origin "$B"
+          git diff --cached --quiet || git -c user.name=agent-team-bot -c user.email=bot@users.noreply.github.com commit -m "learning: digest retros $D"
+          git push -u origin "HEAD:refs/heads/$B"
           gh pr create --title "learning: digest $D" --body "$(cat learn.txt; echo; cat learning/QUEUE.md)"
       - name: No key → put the QUEUE in an issue
         if: steps.digest.outputs.work == 'yes' && env.HAS_KEY != 'true'

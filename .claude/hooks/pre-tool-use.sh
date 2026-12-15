@@ -60,6 +60,7 @@ if [ "$TOOL" = "Bash" ]; then
     block "a GitHub write that can reach main (merge, main's ref, file contents, protection, secrets, hooks) is blocked. Merge only with bash scripts/ship.sh."
   fi
   grep -Eqi '(gh +api|curl)[^;&|]*(-X|--request|--method)[ =]*(PATCH|DELETE)[^;&|]*repos/[^ /]+/[^ /]+( |$)' <<<"$NCMD" && block "changing or deleting the repository itself through the API is Albert's."
+  grep -Eqi 'allowmainpush|allow_main_push' <<<"$NCMD" && ask "That setting switches off the main-push block (git hook) for this repo. Only Albert turns it on."
   grep -Eqi 'pg_sleep' <<<"$CMD" && block "pg_sleep (standing rule: fire pg_net, then poll in a later call)."
   grep -Eq 'git add (-A|\.)( |$)' <<<"$CMD" && [ -n "$(git ls-files --others --exclude-standard | grep -E '\.env|secret|credential')" ] \
     && block "a secret-looking untracked file would be staged."
@@ -70,8 +71,7 @@ if [ "$TOOL" != "Bash" ]; then
   grep -Eq -- '-----BEGIN [A-Z ]*PRIVATE KEY-----' <<<"$BODY" && block "private key in file content."
   grep -Eq '\b(AKIA|PK|AK)[A-Z0-9]{16,}\b' <<<"$BODY" && block "looks like an API key ID. Reference Supabase app_config instead."
   # the same patterns the git pre-commit uses (.githooks/secret-patterns.txt: Google/YouTube AIza, Anthropic, xAI, Hugging Face, GitHub, JWT ...)
-  [ -s "$SECRET_PATTERNS" ] && grep -Eqf "$SECRET_PATTERNS" <<<"$BODY" && block "API token or key in file content."
-  grep -Eq '(sk-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,})' <<<"$BODY" && block "API token in file content."
+  secret_scan <<<"$BODY"; case $? in 0) block "API token or key in file content." ;; 1) ;; *) block "the secret scan cannot run (the list .githooks/secret-patterns.txt is missing or has a broken pattern), so this write is refused until it is restored." ;; esac
   case "$FILE" in *.sql|*.py|*.js|*.ts|*.jsx|*.tsx)
     grep -Eqi 'pg_sleep' <<<"$BODY" && block "pg_sleep in code (standing rule)." ;;
   esac
