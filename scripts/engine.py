@@ -6,6 +6,8 @@ order in channel/CONTENT_GUIDE.md section 6. This script only READS them, except
 folder from content/_template/, marks the topic's row and rewrites content/BOARD.md.
 
 usage:
+  python3 scripts/engine.py check [--json]         exit 0 no STOP; 3 only STOPs that an open ask in ops/asks.yaml already names (they wait on Albert); 1 any other STOP
+  python3 scripts/engine.py brief [FOLDER]        the brief for the next step: Albert's direction, the box, what to read, the flaws page, the last handoff note
   python3 scripts/engine.py board [--write | --check] [--json]   every video: stage, next step, who; the topic queue
   python3 scripts/engine.py next [--json] [--free]   the one next action for an agent, and what is waiting on Albert now
                                                   (--free: leave out videos another agent holds on an unmerged video/ branch)
@@ -15,10 +17,12 @@ usage:
 Box marks in status.md:  [x] done (date + finding)   [ ] open   [~] waived (n/a, or an accepted exception, with the reason)
 A box with **Albert ...** in it is Albert's: an agent prepares it, asks, adds "(asked <date>)" to the box, and never ticks it.
 Settings (limits, budgets, re-check dates, start_without_asking): ops/engine.json.
---write saves content/BOARD.md; --check fails if it is stale. The board never depends on today's date; `next` and `check` do."""
+--write saves content/BOARD.md; --check fails if it is stale. The board does not count days (it prints the date he was asked); `next` and `check` do. Waiting on Albert = his open boxes in status pages + ops/asks.yaml, oldest first. ops/legacy_exceptions.yaml: see load_legacy."""
 import csv, datetime, io, json, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from clock import today as _today      # Albert's date (US Eastern), never the machine's own date (15 Dec 2026 setup review)
 CONTENT = ROOT / 'content'
 TOPICS = CONTENT / 'topics/2026-12-12_first-30-topics.csv'
 GUIDE = ROOT / 'channel/CONTENT_GUIDE.md'
@@ -41,7 +45,7 @@ def albert_word(text):
     for m in ALBERT_WORD.finditer(text):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
-        if d > datetime.date.today() or NOT_A_YES.match(m.group(4).strip()): continue      # a future date, or "no" / "not yet", is not his word for this box
+        if d > _today() or NOT_A_YES.match(m.group(4).strip()): continue      # a future date, or "no" / "not yet", is not his word for this box
         return d, m.group(4).strip()
     return None
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
@@ -69,6 +73,55 @@ AGENTS = [('start', 'showrunner'), ('research', 'scout, then source-researcher (
           ('package', 'packager, then compliance-officer (fresh context)'), ('store', 'render-engineer'), ('publish', 'analyst')]
 # Days after the upload at which an after-upload box falls due (matched on the box's words; anything else is due at once).
 DUE = [(r'48[- ]hours?|first 48', 2), (r'\b28[- ]days?\b', 28), (r'\b7[- ]days?\b', 7), (r'A/B result', 14), (r'lessons written back', 28)]
+
+
+ASKS = ROOT / 'ops/asks.yaml'
+LEGACY = ROOT / 'ops/legacy_exceptions.yaml'
+
+
+def load_records(path):
+    """Read a records file: a list of blocks, each `- key: value` then `  key: value`, one line per value, optional double quotes
+    (no escapes: write Albert's quotation marks as curly ones). A small fixed form on purpose (no YAML library needed, same
+    answer everywhere); real YAML readers read it the same way (tests/test_state_asks.py checks that). -> list of dicts."""
+    out = []
+    if not path.exists(): return out
+    for n, raw in enumerate(path.read_text().splitlines(), 1):
+        line = raw.rstrip()
+        if not line.strip() or line.lstrip().startswith('#'): continue
+        m = re.match(r'(- |  )([a-z_]+):\s*(.*)$', line)
+        if not m: sys.exit(f'engine: {path.relative_to(ROOT)} line {n} is not "- key: value" or "  key: value": {line[:60]}')
+        if m.group(1) == '- ': out.append({})
+        elif not out: sys.exit(f'engine: {path.relative_to(ROOT)} line {n}: a value before the first "- "')
+        v = m.group(3).strip()
+        if len(v) >= 2 and v[0] == v[-1] == '"': v = v[1:-1]
+        out[-1][m.group(2)] = v
+    return out
+
+
+def load_asks():
+    """ops/asks.yaml -> list of dicts (id, ask, since, why, unblocks, status, answer, video, covers, source). since is a date or None."""
+    out = []
+    for a in load_records(ASKS):
+        for k in ('id', 'ask', 'since', 'why', 'unblocks', 'status'):
+            if not a.get(k): sys.exit(f'engine: ops/asks.yaml: ask "{a.get("id", "?")}" has no {k}')
+        if a['status'] not in ('open', 'answered'): sys.exit(f'engine: ops/asks.yaml: ask {a["id"]}: status must be open or answered')
+        if a['status'] == 'answered' and not a.get('answer'): sys.exit(f'engine: ops/asks.yaml: ask {a["id"]} is answered but has no answer (write his words)')
+        try: a['since'] = datetime.date.fromisoformat(a['since'])
+        except ValueError: sys.exit(f'engine: ops/asks.yaml: ask {a["id"]}: since must be YYYY-MM-DD')
+        out.append(a)
+    ids = [a['id'] for a in out]
+    if len(ids) != len(set(ids)): sys.exit('engine: ops/asks.yaml has a repeated id')
+    return out
+
+
+def load_legacy():
+    """ops/legacy_exceptions.yaml: an approval box ticked before the one-written-form rule, whose words nobody recorded. Never
+    invents words: it only lets the old box stand, visibly, until the linked ask in ops/asks.yaml is answered."""
+    out = load_records(LEGACY)
+    for e in out:
+        for k in ('id', 'video', 'box', 'who', 'since', 'why', 'ask'):
+            if not e.get(k): sys.exit(f'engine: ops/legacy_exceptions.yaml: "{e.get("id", "?")}" has no {k}')
+    return out
 
 
 def settings():
@@ -144,6 +197,15 @@ def drift_accepted(v):
     return m.group(1).strip() if m else ''
 
 
+def commit_time(path):
+    """Unix time of the last commit that touched `path`, or None (not in git, or no git here). Never the file's own time."""
+    try:
+        r = subprocess.run(['git', '-C', str(path.parent), 'log', '-1', '--format=%ct', '--', path.name], capture_output=True, text=True, timeout=20)
+        return int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip() else None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+
+
 def status_drift(v, boxes):
     """-> (template boxes this video's status.md lacks, audit files more than a day newer than status.md). Rows 8 and 9 of
     research/process/2026-12-14_process_audit.md: a stale Now line and boxes, and a template change that never reached a live video.
@@ -154,9 +216,13 @@ def status_drift(v, boxes):
     here = next((b['sec'] for b in boxes if b['state'] == 'open'), 0)
     acc, pilot = drift_accepted(v), v.name in DRIFT_ACCEPTED      # the pilot's exemption covers its own checklist's sections (before 10); the package, store and publish sections are checked
     missing = [b['text'] for b in parse_status(tpl)[1] if b['sec'] >= here and box_key(b['text'], 'x' * 11) not in have and not (acc and (not pilot or b['sec'] < 10))] if tpl.exists() else []
-    st = (v / 'status.md').stat().st_mtime
-    newer = sorted((f for f in (v / 'audits').glob('*') if f.is_file() and f.stat().st_mtime > st + 86400), key=lambda f: f.stat().st_mtime) if (v / 'audits').is_dir() else []
+    st = commit_time(v / 'status.md')          # git commit times, never file times: a fresh clone gives every file the clone's own time (15 Dec 2026, review 01 R3)
+    newer = []
+    if st is not None and (v / 'audits').is_dir():
+        pairs = [(commit_time(f), f) for f in (v / 'audits').glob('*') if f.is_file()]
+        newer = [f for t, f in sorted((x for x in pairs if x[0] is not None), key=lambda x: x[0]) if t > st + 86400]
     return missing, [f.name for f in newer]
+
 
 
 def now_mismatch(now, box):
@@ -183,11 +249,24 @@ def video_state(v):
     now, boxes = parse_status(st)
     opened = [b for b in boxes if b['state'] == 'open']
     # a ticked approval needs Albert's own word in the one written form (ALBERT_FORM); the "(asked <date>)" note an agent adds, or a pending note, does not count
-    problems = [f'approval ticked without Albert\'s word in the form {ALBERT_FORM}: "{b["text"][:70]}"' for b in boxes if b['albert'] and b['state'] == 'done' and not albert_word(b['text'])]
+    legacy = [e for e in load_legacy() if e['video'] == v.name]
+    problems, excused = [], []
+    for b in boxes:
+        if b['albert'] and b['state'] == 'done' and not albert_word(b['text']):
+            e = next((e for e in legacy if e['box'] in b['text']), None)
+            if e: excused.append(e['id'])
+            else: problems.append(f'approval ticked without Albert\'s word in the form {ALBERT_FORM}: "{b["text"][:70]}"')
+    out['legacy_used'] = excused
+    keys = [re.sub(r'[^a-z0-9]+', ' ', m.group(0).lower()).strip() for b in boxes if b['albert'] and b['state'] == 'open' for m in [re.search(r'\*\*Albert[^*]*\*\*', ALBERT_WORD.sub('', b['text']))] if m]
+    out['dup_approvals'] = sorted({k for k in keys if keys.count(k) > 1 and 'approv' in k})      # "Albert said yes" boxes differ by what they say yes to; an "approved the opening" named twice is one ask
     out['drift_missing'], out['drift_audits'] = status_drift(v, boxes)
     out.update(now=now, open=len(opened), done=sum(b['state'] == 'done' for b in boxes), waived=sum(b['state'] == 'waived' for b in boxes), problems=problems,
                upload_open=any(b['albert'] and b['state'] == 'open' and re.search(r'upload', b['text'], re.I) for b in boxes))
-    asked = [b['text'] for b in opened if ASKED.search(b['text'])]          # put to Albert (an approval, or numbers only he can read): parked
+    seen_ask, asked = set(), []          # put to Albert (an approval, or numbers only he can read): parked; one approval named in two boxes is listed once
+    for b in opened:
+        if not ASKED.search(b['text']): continue
+        m = re.search(r'\*\*Albert[^*]*\*\*', b['text']); k = re.sub(r'[^a-z0-9]+', ' ', m.group(0).lower()).strip() if m else b['text']
+        if k not in seen_ask: seen_ask.add(k); asked.append(b['text'])
     if not boxes: return dict(out, who='agent', stage='status.md has no numbered sections', sec=0, next='rebuild it from content/_template/status.md', doc='content/_template/status.md')
     if not opened: return dict(out, who='nobody', stage='complete', sec=99, next='', doc='')
     nxt = opened[0]
@@ -198,7 +277,7 @@ def video_state(v):
         if up and up[0]['state'] == 'done':
             out['after_upload'] = True
             try: base = datetime.date.fromisoformat(v.name[:10])
-            except ValueError: base = datetime.date.today()          # a folder name that is not a real date: only used when the upload date has no year
+            except ValueError: base = _today()          # a folder name that is not a real date: only used when the upload date has no year
             uploaded = find_date(ASKED.sub('', up[0]['text']), base)
             def due_of(b):
                 days = next((d for pat, d in DUE if re.search(pat, b['text'], re.I)), 0)
@@ -280,6 +359,30 @@ def video_spend(folder):
     return round(sum(dollars(r) for r in cost_rows() if any(k and k in (r.get('what', '') + ' ' + r.get('branch', '')) for k in keys)), 2)
 
 
+def albert_queue(from_status):
+    """Everything Albert is waiting on, oldest first: his open boxes in status pages (with "(asked <date>)") plus the open asks
+    in ops/asks.yaml. An ask that names a video and a phrase (`covers`) takes the place of the status box that holds that phrase.
+    -> [dict(kind, id, video, text, since (date or None), why, unblocks)]. The date is when he was asked; days waiting are
+    worked out by whoever prints it (the board must not change with the calendar)."""
+    asks = [a for a in load_asks() if a['status'] == 'open']
+    out = []
+    for folder, t in from_status:
+        if any(a.get('video') == folder and a.get('covers') and a['covers'] in t for a in asks): continue
+        m = ASKED.search(t)
+        try: base = datetime.date.fromisoformat(folder[:10])
+        except ValueError: base = _today()
+        out.append(dict(kind='status', id='', video=folder, text=ASKED.sub('', t).replace('**', '').strip(), since=find_date(m.group(0), base) if m else None, why='', unblocks=''))
+    for a in asks:
+        out.append(dict(kind='ask', id=a['id'], video=a.get('video', ''), text=a['ask'], since=a['since'], why=a['why'], unblocks=a['unblocks']))
+    return sorted(out, key=lambda x: (x['since'] is None, x['since'] or datetime.date.max, x['id'] or x['video']))
+
+
+def waiting_line(q, today=None):
+    d = f"{q['since'].day} {MONTHS[q['since'].month - 1].capitalize()} {q['since'].year}" if q['since'] else 'not asked yet'
+    if today and q['since']: n = (today - q['since']).days; d += f", {n} day{'' if n == 1 else 's'}"
+    return f"[{d}] " + (f"({q['id']}) " if q['id'] else '') + q['text']
+
+
 def snapshot():
     s, vids, tp, order, pil = settings(), [video_state(v) for v in video_dirs() if not v.name.startswith('zz')], topics(), launch_order(), pillars()
     # A topic counts as started when a video folder carries its id or its title, or its row no longer says "Idea"
@@ -294,10 +397,11 @@ def snapshot():
     eli5 = sum(bool(ELI5.search(t)) for t in upcoming)
     for v in vids: v['spent'] = video_spend(v['folder'])
     albert = [(v['folder'], t) for v in vids for t in v.get('albert_waiting', [])]
+    queue_albert = albert_queue(albert)
     # Which topic comes next is Albert's to say (PRODUCTION_PROCESS step 0b) unless he has told the engine to follow the launch order.
     ask_topic = queue[0] if queue and len(wip) < s['wip_limit'] and not s['start_without_asking'] else None
     return dict(settings=s, videos=vids, queue=queue, started=sorted(started), wip=len(wip), month=month, spent=spent,
-                formula=dict(eli5=eli5, of=len(upcoming)), albert=albert, ask_topic=ask_topic,
+                formula=dict(eli5=eli5, of=len(upcoming)), albert=albert, queue_albert=queue_albert, ask_topic=ask_topic,
                 to_ask=[(v['folder'], t) for v in vids for t in v.get('albert_to_ask', [])],
                 albert_later=sum(v.get('albert_later', 0) for v in vids),
                 ready_to_upload=[v['folder'] for v in vids if v.get('upload_open') and v['sec'] >= 10])
@@ -324,7 +428,7 @@ def held_by_others():
 
 
 def next_action(snap, held=(), today=None, claims_unknown=False, stopped=()):
-    s, today = snap['settings'], (today or datetime.date.today()).isoformat()
+    s, today = snap['settings'], (today or _today()).isoformat()
     if claims_unknown:
         return dict(action='wait', why='--free was asked for but the remote could not be read: another agent may hold a video. '
                                        'Try again, or run without --free if you are the only agent working')
@@ -370,11 +474,15 @@ def render_board(snap):
         L.append(f"| [{v['title']}]({v['folder']}/) | {v['stage']} | {nxt.replace('|', '/')} | {who} | {v.get('done', 0)} / {v.get('open', 0)} / {v.get('waived', 0)} |")
     if not snap['videos']: L.append('| (none yet) | | | | |')
     L += ['', '## Waiting on Albert now']
-    waiting = [f'- `{f}`: {ASKED.sub("", t).replace("**", "").strip()}' for f, t in snap['albert']]
+    waiting = [f"- {waiting_line(q)}" + (f" (video `{q['video']}`)" if q['video'] else '') for q in snap['queue_albert']]
     if snap['ask_topic']:
         q = snap['ask_topic']
         waiting.append(f"- Which topic starts next? The launch order says #{q['id']}: {q['title']} (PRODUCTION_PROCESS step 0b: Albert says which).")
     L += waiting or ['- nothing']
+    stops = [m for lvl, m, _ in brakes(snap)[0] if lvl == 'STOP']
+    if stops: L += ['', '## STOP brakes on now (`python3 scripts/engine.py check`)'] + [f'- {m}' for m in stops]
+    leg = [e for e in load_legacy() if any(v['folder'] == e['video'] and e['id'] in v.get('legacy_used', []) for v in snap['videos'])]
+    if leg: L += ['', '## Legacy exceptions (an old approval box with no recorded words; Albert still has to answer: `ops/legacy_exceptions.yaml`)'] + [f"- {e['id']}: {e['video']}, box \"{e['box']}\", recorded by {e['who']} on {e['since']}; ask `{e['ask']}`" for e in leg]
     if snap['to_ask']: L += ['', 'To prepare and send to him next (not asked yet):'] + [f'- `{f}`: {t.replace("**", "")}' for f, t in snap['to_ask']]
     if snap['albert_later']: L.append(f"- (later, in order: {snap['albert_later']} more approval(s) of his on the videos above; each video's `status.md` lists them)")
     if not s['channel_created']:
@@ -394,7 +502,7 @@ def render_board(snap):
 def brakes(snap, today=None):
     """-> ([(level, message, video folder or None)], (month, dollars logged in it)). STOP: nothing new starts, and a
     video named in a STOP is not worked on, until it is cleared."""
-    s, out, today = snap['settings'], [], today or datetime.date.today()
+    s, out, today = snap['settings'], [], today or _today()
     if snap['wip'] > s['wip_limit']: out.append(('STOP', f"{snap['wip']} videos in production, limit {s['wip_limit']}: finish one before starting another", None))
     month, spent = month_spend(today.strftime('%Y-%m'))          # this calendar month, not the last month that happens to be in the log
     if spent >= s['month_budget_usd']: out.append(('STOP', f"${spent:.2f} logged for {month}: at the monthly brake (${s['month_budget_usd']}); ask Albert before any paid run", None))
@@ -411,7 +519,15 @@ def brakes(snap, today=None):
     for v in snap['videos']:
         for p in v.get('problems', []): out.append(('STOP', f"{v['folder']}: {p} (only Albert's own words tick an approval)", v['folder']))
         if v.get('due') and v['due'] < today.isoformat(): out.append(('WARN', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}", v['folder']))
+    asks = {a['id']: a for a in load_asks()}
+    for e in load_legacy():
+        a = asks.get(e['ask'])
+        if not a: out.append(('STOP', f"legacy exception {e['id']} names ask {e['ask']}, which is not in ops/asks.yaml", e['video']))
+        elif a['status'] != 'open': out.append(('STOP', f"legacy exception {e['id']}: Albert has answered ask {e['ask']}; write his words into the box in the form {ALBERT_FORM} and delete the exception", e['video']))
+        elif any(e['id'] in v.get('legacy_used', []) for v in snap['videos']):
+            out.append(('WARN', f"legacy exception {e['id']}: {e['video']} has an approval box with no recorded words of his, allowed until he answers ask {e['ask']} ({(today - a['since']).days} days)", None))
     for v in snap['videos']:
+        for k in v.get('dup_approvals', []): out.append(('WARN', f"{v['folder']}: two open boxes ask for the same approval (\"{k}\"): keep one, mark the other [~] with a pointer", v['folder']))
         if not v.get('open'): continue                      # a finished video is not kept up to date
         if v.get('drift_missing'): out.append(('WARN', f"{v['folder']}: status.md lacks {len(v['drift_missing'])} box(es) the template has (first: \"{v['drift_missing'][0][:60]}\"): add them or mark them [~] n/a with the reason (a template change does not reach a live video by itself)", v['folder']))
         if v.get('now_mismatch'): out.append(('WARN', f"{v['folder']}: the Now line says \"{v['now_mismatch']}\" but the first open box is in \"{v['stage']}\": rewrite the Now line", v['folder']))
@@ -432,11 +548,11 @@ def start(n, slug=None, date=None, dry=False):
     tp, pil = topics(), pillars()
     if n not in tp: sys.exit(f'engine: no topic {n} in {TOPICS.relative_to(ROOT)}')
     if slug and not SLUG.fullmatch(slug): sys.exit('engine: --slug takes lower-case letters, digits and hyphens only (it becomes a folder name)')
-    try: day = datetime.date.fromisoformat(date) if date else datetime.date.today()
+    try: day = datetime.date.fromisoformat(date) if date else _today()
     except ValueError: sys.exit('engine: --date must be YYYY-MM-DD')
     snap = snapshot()
     if n in snap['started']: sys.exit(f'engine: topic {n} is already started (a video folder has its number or title, or its row no longer says "Idea")')
-    stops = [m for lvl, m, _ in brakes(snap)[0] if lvl == 'STOP']
+    stops = [m for lvl, m, f in brakes(snap)[0] if lvl == 'STOP' and not f]      # a STOP tied to one video holds that video, not a new one
     if snap['wip'] >= snap['settings']['wip_limit']: stops.append(f"{snap['wip']} videos already in production (limit {snap['settings']['wip_limit']})")
     if stops and not dry: sys.exit('engine: not starting, a brake is on:\n- ' + '\n- '.join(stops))
     title = tp[n]['Title']
@@ -459,6 +575,9 @@ def start(n, slug=None, date=None, dry=False):
     meta = json.load(open(folder / 'metadata.json'))
     meta.update(title=title, topic_id=n, pillar=pil.get(n, ''))
     (folder / 'metadata.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False) + '\n')
+    mj = folder / 'media.json'
+    if mj.exists():                                       # the store folder is this video's own (review 01: it was left as "videos/<this folder name>/")
+        md = json.load(open(mj)); md['folder'] = f'videos/{folder.name}/'; mj.write_text(json.dumps(md, indent=2, ensure_ascii=False) + '\n')
     rows = list(csv.reader(open(TOPICS, newline='')))
     si = rows[0].index('Status')
     for r in rows[1:]:
@@ -470,6 +589,27 @@ def start(n, slug=None, date=None, dry=False):
     BOARD.write_text(render_board(snapshot()))                  # the repo check fails on a stale board, so the claim commit must carry it
     print(f'done, and content/BOARD.md rewritten. Commit and push the branch video/{folder.name[11:]} now (the push is the claim: '
           'channel/ENGINE.md section 3). Then the research gate: .claude/skills/yt-video-research/SKILL.md.')
+
+
+def brief(snap, args):
+    """The brief for the specialist who takes the next step of a video (review 11, shortlist 7; a first, small version): everything a fresh agent
+    needs in one print, read from the repo, nothing invented. The full flaw table and approvals record (review 11 6.6, 6.7) are still to build."""
+    folders = [x for x in args if not x.startswith('--')]
+    vids = [v for v in snap['videos'] if v['who'] == 'agent'] if not folders else [v for v in snap['videos'] if v['folder'] == folders[0] or v['folder'].endswith(folders[0])]
+    if not vids: print('engine: no video has a step an agent can do now (name a folder to brief anyway)'); return 1
+    v = vids[0]
+    folder = CONTENT / v['folder']
+    L = [f"# Brief: {v['title']} ({v['folder']})", f"Stage: {v['stage']}   Agent: {v.get('agent') or agent_for(v['stage'])}", '', '## The step (a box in status.md)', v.get('next', ''), '',
+         '## Read first', f"- {v.get('doc') or doc_for(v['stage'])}", '- channel/AGENT_STANDARDS.md (the stage checks); channel/QUALITY_STANDARD.md; channel/SCRIPT_FLAWS.md and channel/PILOT_LESSONS.md (every flaw found so far)',
+         f"- content/{v['folder']}/status.md (the live checklist); content/{v['folder']}/brief.md (Albert's direction for this video is at its top)"]
+    b = folder / 'brief.md'
+    if b.exists(): L += ['', "## Albert's direction for this video (top of brief.md, verbatim)"] + b.read_text().splitlines()[:25]
+    ho = sorted((folder / 'handoff').glob('*.md')) if (folder / 'handoff').is_dir() else []
+    if ho: L += ['', f'## Last handoff note: {ho[-1].name} (first 20 lines)'] + ho[-1].read_text().splitlines()[:20]
+    stops = [m for lvl, m, f in brakes(snap)[0] if lvl == 'STOP' and f in (None, v['folder'])]
+    L += ['', '## Brakes on this video'] + ([f'- STOP: {m}' for m in stops] or ['- none'])
+    L += ['', '## Write only', f'- content/{v["folder"]}/ (your stage\'s files), then tick the box with the date and what the check found; never tick a box that is Albert\'s; save the note in handoff/.']
+    print('\n'.join(L)); return 0
 
 
 def main(a):
@@ -498,26 +638,34 @@ def main(a):
         held, note = held_by_others() if '--free' in a else ({}, '')
         stops, _ = brakes(snap)
         act = next_action(snap, held, claims_unknown=bool(note), stopped={f for lvl, _, f in stops if lvl == 'STOP' and f})
-        if any(lvl == 'STOP' for lvl, _, _ in stops) and act['action'] in ('start', 'ask') and 'topic' in act:
+        if any(lvl == 'STOP' and not f for lvl, _, f in stops) and act['action'] in ('start', 'ask') and 'topic' in act:      # a STOP on one video holds that video only (the legacy-exception round, 14 Dec 2026)
             act = dict(action='wait', why='a STOP brake is on (see below): nothing new starts until it is cleared')
-        if '--json' in a: print(json.dumps(dict(next=act, waiting_on_albert=snap['albert'], to_ask=snap['to_ask'], brakes=[(l, m) for l, m, _ in stops], held=held, note=note), indent=2)); return 0
+        if '--json' in a: print(json.dumps(dict(next=act, waiting_on_albert=snap['albert'], queue_albert=[dict(q, days=(_today() - q['since']).days if q['since'] else None) for q in snap['queue_albert']], to_ask=snap['to_ask'], brakes=[(l, m) for l, m, _ in stops], held=held, note=note), indent=2)); return 0
         print('NEXT:', act['action'].upper())
         for k in ('folder', 'topic', 'title', 'branch', 'stage', 'agent', 'step', 'command', 'read', 'why'):
             if k in act: print(f'  {k}: {act[k]}')
         if held: print('HELD BY ANOTHER AGENT (video/ branches on the remote with work not yet in main): ' + ', '.join(f'{k} (last commit {v})' for k, v in sorted(held.items())))
         if note: print('NOTE:', note)
-        print('WAITING ON ALBERT NOW:' + ('' if snap['albert'] or snap['ask_topic'] else ' nothing'))
-        for f, t in snap['albert']: print(f'  - {f}: {ASKED.sub("", t).replace("**", "").strip()}')
+        print('WAITING ON ALBERT NOW (oldest first):' + ('' if snap['queue_albert'] or snap['ask_topic'] else ' nothing'))
+        for q in snap['queue_albert']: print('  - ' + waiting_line(q, _today()) + (f" (video {q['video']})" if q['video'] else ''))
         if snap['ask_topic']: print(f"  - which topic starts next (the launch order says #{snap['ask_topic']['id']}: {snap['ask_topic']['title']})")
         if snap['albert_later']: print(f"  (later, in order: {snap['albert_later']} more approval(s) of his)")
         for lvl, m, _ in stops: print(f'{lvl}: {m}')
         return 0
     if cmd == 'check':
         stops, (month, spent) = brakes(snap)
-        for lvl, m, _ in stops: print(f'{lvl}  {m}')
-        n = sum(lvl == 'STOP' for lvl, _, _ in stops)
-        print(f"{n} STOP, {len(stops) - n} WARN  (videos in production {snap['wip']}/{snap['settings']['wip_limit']}; {month} ${spent:.2f} logged)")
-        return 1 if n else 0
+        open_videos = {a.get('video') for a in load_asks() if a['status'] == 'open' and a.get('video')}
+        items = [dict(level=lvl, message=m, video=f or '', listed=bool(f and f in open_videos)) for lvl, m, f in stops]
+        n = sum(i['level'] == 'STOP' for i in items)
+        unlisted = [i for i in items if i['level'] == 'STOP' and not i['listed']]
+        code = 0 if not n else (1 if unlisted else 3)
+        if '--json' in a:
+            print(json.dumps(dict(exit_code=code, stop=n, warn=len(items) - n, videos_in_production=snap['wip'], month=month, spent_usd=spent, items=items), indent=2)); return code
+        for i in items: print(f"{i['level']}  {i['message']}" + ('  [already waiting on Albert: open ask names this video]' if i['listed'] and i['level'] == 'STOP' else ''))
+        print(f"{n} STOP, {len(items) - n} WARN  (videos in production {snap['wip']}/{snap['settings']['wip_limit']}; {month} ${spent:.2f} logged)")
+        return code
+    if cmd == 'brief':
+        return brief(snap, a[1:])
     print(__doc__); return 1
 
 
