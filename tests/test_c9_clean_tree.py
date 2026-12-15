@@ -1,0 +1,55 @@
+"""Contract C9 (integration join 5, 15 Dec 2026): nothing run by a check, by `bash scripts/session.sh end` or by scripts/ship.sh leaves a tracked file changed.
+Run: python3 tests/test_c9_clean_tree.py   (about 2 minutes: it runs the repo check once inside the scratch copy)
+Builds a scratch git repo from the tracked files of this one (as they are now), then runs, one after the other, every command those three run, and after EACH one
+`git status --short` must be empty:  session.sh end, state.py check, engine.py check / board --check, evals.py run / cards --check / lessons --check,
+learn.py --check-urgent --dry-run and --verify-corrections, approve.py check, skill_lint.py, adapter.py check, scripts/ship.sh (up to its push), and tests/check_repo.py --fast.
+`learn.py` WITHOUT --dry-run writes tracked files (skill LEARNINGS.md, memory/MEMORY.md): it is run only by the session-start and session-end HOOKS, never by a check; this test fails if
+session.sh or ship.sh ever call it without --dry-run / --check-urgent. A command that session.sh or ship.sh call and this test does not list FAILS the test (add it)."""
+import os, pathlib, re, shutil, subprocess, sys, tempfile
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+fails = []
+if os.environ.get('C9_NESTED'): print('c9: nested run, skipped (the outer run is the test)'); sys.exit(0)
+
+# 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
+LISTED = {'adapter.py', 'check_feeds.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'learn.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py'}
+for f in ('scripts/session.sh', 'scripts/ship.sh'):
+    for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
+        if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')
+    for l in (ROOT / f).read_text().splitlines():
+        code = l.split('  #')[0].split('\t#')[0]                  # the command without its trailing comment
+        if 'learn.py' in code and not code.lstrip().startswith('#') and 'retro.py' not in code and '--dry-run' not in code: fails.append(f'{f} runs learn.py with no --dry-run: {l.strip()[:120]}')
+
+# 2. the scratch repo
+d = pathlib.Path(tempfile.mkdtemp())
+try:
+    for f in subprocess.run(['git', '-C', str(ROOT), 'ls-files'], capture_output=True, text=True).stdout.split('\n'):
+        if f and (ROOT / f).is_file(): (d / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(ROOT / f, d / f)
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}; env.update(GIT_CONFIG_GLOBAL='/dev/null', CLAUDE_PROJECT_DIR=str(d))
+    g = lambda *a: subprocess.run(['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], capture_output=True, text=True, env=env)
+    g('init', '-q', '-b', 'c9test'); g('config', 'core.hooksPath', '/dev/null'); g('add', '-A'); g('commit', '-qm', 'base', '--no-verify')
+    (d / 'learning/retros').mkdir(parents=True, exist_ok=True); (d / 'learning/retros/c9test.jsonl').write_text('{"task": "c9 scratch", "outcome": "success"}\n')
+    g('add', '-A'); g('commit', '-qm', 'retro', '--no-verify')
+    def run(label, *cmd, extra=None):
+        e = dict(env); e.update(extra or {})
+        r = subprocess.run(list(cmd), cwd=d, capture_output=True, text=True, env=e, timeout=900)
+        st = g('status', '--short').stdout.strip()
+        ok = not st
+        print(('ok   ' if ok else 'FAIL ') + f'{label} (exit {r.returncode}) leaves no tracked or new file changed')
+        if not ok: fails.append(f'{label} left files changed:\n' + st[:600]); g('checkout', '-q', '--', '.'); g('clean', '-fdq')
+    py = sys.executable
+    run('session.sh end', 'bash', 'scripts/session.sh', 'end')
+    run('state.py check', py, 'scripts/state.py', 'check')
+    run('engine.py check', py, 'scripts/engine.py', 'check')
+    run('engine.py board --check', py, 'scripts/engine.py', 'board', '--check')
+    run('evals.py run', py, 'scripts/evals.py', 'run', '--quiet')
+    run('evals.py cards --check', py, 'scripts/evals.py', 'cards', '--check')
+    run('evals.py lessons --check', py, 'scripts/evals.py', 'lessons', '--check')
+    run('learn.py --check-urgent --dry-run', py, 'scripts/learn.py', '--check-urgent', '--dry-run')
+    run('learn.py --verify-corrections', py, 'scripts/learn.py', '--verify-corrections')
+    run('approve.py check', py, 'scripts/approve.py', 'check')
+    run('skill_lint.py', py, 'scripts/skill_lint.py')
+    run('adapter.py check', py, 'scripts/adapter.py', 'check')
+    run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true'})
+    run('tests/check_repo.py --fast', py, 'tests/check_repo.py', '--fast', extra={'C9_NESTED': '1'})
+finally: shutil.rmtree(d, ignore_errors=True)
+print('\n'.join(fails) if fails else 'c9 clean-tree test: all good'); sys.exit(1 if fails else 0)

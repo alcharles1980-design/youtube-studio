@@ -36,7 +36,8 @@ try:
     # --- the shared key list, Python path: a shape from the list is refused, the file named, nothing written, the key never printed
     pats = [l for l in (d / '.githooks/secret-patterns.txt').read_text().splitlines() if l.strip() and not l.startswith('#')]
     shapes = {'hf': 'hf' + '_' + 'a' * 34, 'sk': 'sk' + '-' + 'b' * 30, 'ant': 'sk' + '-ant-' + 'c' * 30, 'aiza': 'AI' + 'za' + 'e' * 35, 'ghp': 'gh' + 'p_' + 'f' * 36,
-              'pat': 'github' + '_pat_' + 'g' * 40, 'jwt': 'ey' + 'J' + 'j' * 35 + '.' + 'k' * 35, 'sbs': 'sb' + '_secret_' + 'l' * 24}
+              'pat': 'github' + '_pat_' + 'g' * 40, 'jwt': 'ey' + 'J' + 'j' * 35 + '.' + 'k' * 35, 'sbs': 'sb' + '_secret_' + 'l' * 24,
+              'bearer': 'Authorization: ' + 'Bearer ' + 'm' * 24, 'tokenurl': 'https://example.org/x?' + 'token=' + 'n' * 30, 'envkey': 'MY_SERVICE_' + 'KEY=' + 'p' * 30}   # the last three: the shapes the old handoff scan refused
     base = (d / 'AGENTS.md').read_text()
     for name, key in shapes.items():
         (d / 'AGENTS.md').write_text(base + f'\n{key}\n')
@@ -45,6 +46,12 @@ try:
         if r.returncode == 0 or B.exists(): fails.append(f'key shape {name} was not refused')
         elif 'AGENTS.md' not in r.stderr + r.stdout: fails.append(f'key shape {name}: the source file is not named')
         if key in r.stdout + r.stderr: fails.append(f'key shape {name} was printed')
+        # the Python bundler (scripts/state.py bundle) refuses the same shape, names the file, writes nothing, never prints the key
+        o = d / 'out_bundle.md'; o.unlink(missing_ok=True)
+        r2 = fx.state(d, 'bundle', '--out', str(o))
+        if r2.returncode == 0 or o.exists(): fails.append(f'state.py bundle: key shape {name} was not refused')
+        elif 'AGENTS.md' not in r2.stderr + r2.stdout: fails.append(f'state.py bundle: key shape {name}: the source file is not named')
+        if key in r2.stdout + r2.stderr: fails.append(f'state.py bundle: key shape {name} was printed')
     # a NEW line in the shared list refuses a matching file (one list, not a private copy in the code)
     (d / 'AGENTS.md').write_text(base + '\nZZTESTKEY' + 'Q' * 20 + '\n')
     if SH(d).returncode != 0: fails.append('setup: an unlisted shape should pass')

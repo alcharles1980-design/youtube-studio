@@ -4,6 +4,7 @@
 Each block says what it proves. Every assertion fails when its feature is removed (the mutations are listed in /tmp/setup_review/fix2_Bb.md):
   repeat detection off, the due date ignored, a correction with no source filed as Albert's, a stale card accepted, a duplicate row re-collected."""
 import csv, datetime, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'scripts')); import clock
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 bad = []
 def ok(c, m):
@@ -131,7 +132,7 @@ try:
     ok('caption font should be bigger' in t, 'a different suggestion is collected')
     new_row = [l for l in t.splitlines() if 'caption font' in l][0]
     due = new_row.strip().strip('|').split(' | ')[-1].strip()
-    ok(re.fullmatch(r'\d{4}-\d\d-\d\d', due) and 6 <= (datetime.date.fromisoformat(due) - datetime.date.today()).days <= 8, f'a new row gets a due date of filed + 7 days (got {due})')
+    ok(re.fullmatch(r'\d{4}-\d\d-\d\d', due) and 6 <= (datetime.date.fromisoformat(due) - clock.today()).days <= 8, f'a new row gets a due date of filed + 7 days (got {due})')
     r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 2 open, 1 overdue', 'the new row is open and not overdue: ' + r.stdout.strip())
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'test:tests/nope.py', '--failed-without', 'removed it and the test failed'); ok(r.returncode != 0, 'close refuses a test file that does not exist')
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'golden:ai_tells/zzz99', '--failed-without', 'removed it and the case failed'); ok(r.returncode != 0, 'close refuses a golden case that does not exist')

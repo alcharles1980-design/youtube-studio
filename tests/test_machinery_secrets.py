@@ -1,4 +1,4 @@
-"""The secret scan (setup review, 14-15 Dec 2026). Run: python3 tests/test_machinery_secrets.py   (prints the table of 25 key shapes)
+"""The secret scan (setup review, 14-15 Dec 2026). Run: python3 tests/test_machinery_secrets.py   (prints the table of the key shapes)
 Fake keys are built at run time by joining strings and are never left in a file here.
 1 the real pre-commit hook blocks each of 25 key shapes (and a renamed-and-edited file, which used to skip every check) and lets the
   false-alarm cases through; 2 a bad pattern, an empty list and a missing list FAIL CLOSED in every reader (shell, Python, ledger mask,
@@ -40,6 +40,13 @@ SHAPES = [   # (name, content built at run time)
     ('key in a URL query ?key=<32>', 'https://example.org/v1/x?' + 'key=' + A32),
     ('Kie.ai KIE_API_KEY=<32 hex> (unquoted)', 'KIE_API_' + 'KEY=' + HEX32),
     ('AIza key inside tests/ (no longer excused)', J(['AI', 'za']) + A35),
+    # the three shapes the old handoff scan refused (15 Dec 2026, integration join 4)
+    ('Authorization: Bearer <20+ key characters>', 'Authorization: ' + 'Bearer ' + A40[:24]),
+    ('Authorization header in a quoted curl line', 'curl -H "Authorization: ' + 'Bearer ' + A40[:30] + '" https://example.org'),
+    ('token=<24+> in a URL', 'https://example.org/hook?' + 'token=' + A40[:30]),
+    ('token=<24+> in an assignment (lower case)', 'to' + 'ken=' + A40[:30]),
+    ('SOME_KEY=<24+> unquoted (mixed characters)', 'MY_SERVICE_' + 'KEY=' + A40[:20] + '_' + A40[:8]),
+    ('lower-case some_key=<24+> unquoted', 'some_service_' + 'key=' + A40[:30]),
 ]
 FALSE_ALARMS = [   # must NOT be blocked
     ('sha256 hex (64) in text', 'sha256 ' + 'ab12cd34' * 8),
@@ -51,6 +58,11 @@ FALSE_ALARMS = [   # must NOT be blocked
     ('a clock time', 'at 12:34 and 23:59 on the 15th'),
     ('a base64 picture header', 'data:image/png;base64,' + 'iVBORw0KGgo' * 3),
     ('words naming the rule', 'Never paste a key or a token; keys live in app_config.'),
+    ('the phrase "Bearer token" in prose', 'Send it as a Bearer token in the Authorization header.'),
+    ('Authorization header with a variable', 'curl -H "Authorization: Bearer $THE_KEY_FROM_THE_ENV_FILE"'),
+    ('token= with a long path', 'token=/home/claude/.config/service/the-token-file.env'),
+    ('token= with a variable', 'token=$' + 'THE_TOKEN_FROM_THE_ENVIRONMENT_FILE'),
+    ('a sha256 after the word key', 'the key sha256 is ' + 'ab12cd34' * 8),
 ]
 
 def scratch():
@@ -110,13 +122,20 @@ for label, content in (('a pattern grep cannot read', 'AIza[0-9\n'), ('an empty 
     check(f'fail closed (package_skill.sh refuses to package): {label}', o.returncode != 0 and not (t2 / 'dist/x.skill').exists(), o.stdout + o.stderr)
     shutil.rmtree(t2)
 
+# lib.sh with the shared reader MISSING: one plain line, scan blocks (2), mask hides long runs - never a raw "No such file" the caller ignores
+t4 = pathlib.Path(tempfile.mkdtemp()); (t4 / '.claude/hooks').mkdir(parents=True); shutil.copy(ROOT / '.claude/hooks/lib.sh', t4 / '.claude/hooks/lib.sh')
+o = subprocess.run(['bash', '-c', f'source {t4}/.claude/hooks/lib.sh; echo x | secret_scan; echo "scan=$?"; echo "k {fake}" | mask_secrets'], capture_output=True, text=True, env={**os.environ, 'CLAUDE_PROJECT_DIR': str(t4)})
+check('lib.sh with no shared reader: ONE plain line on stderr, no raw shell error', o.stderr.count('\n') == 1 and 'is missing' in o.stderr and 'No such file' not in o.stderr, o.stderr)
+check('lib.sh with no shared reader fails CLOSED: secret_scan returns 2 and the mask hides the key', 'scan=2' in o.stdout and fake not in o.stdout, o.stdout)
+shutil.rmtree(t4)
+
 # the Claude hooks' ledger mask (lib.sh) and publish_guard's mask both use the shared readers
 o = subprocess.run(['bash', '-c', f'source {ROOT}/.claude/hooks/lib.sh; echo "x {fake} y" | mask_secrets'], capture_output=True, text=True, env={**os.environ, 'CLAUDE_PROJECT_DIR': str(ROOT)})
 check('ledger mask (lib.sh) hides a key', fake not in o.stdout and '[masked]' in o.stdout, o.stdout + o.stderr)
 spec = importlib.util.spec_from_file_location('pg', ROOT / '.claude/hooks/publish_guard.py'); pg = importlib.util.module_from_spec(spec); spec.loader.exec_module(pg)
 check('publish_guard mask hides a key', fake not in pg.mask('x ' + fake) and '[masked]' in pg.mask('x ' + fake))
 spec = importlib.util.spec_from_file_location('spx', ROOT / '.githooks/secret_patterns.py'); sp = importlib.util.module_from_spec(spec); spec.loader.exec_module(sp)
-check('the Python reader finds every one of the 25 shapes (it agrees with the shell reader)', all(sp.find(c) for n, c in SHAPES), [n for n, c in SHAPES if not sp.find(c)])
+check('the Python reader finds every one of the shapes (it agrees with the shell reader)', all(sp.find(c) for n, c in SHAPES), [n for n, c in SHAPES if not sp.find(c)])
 check('the Python reader has no false alarm on the false-alarm cases', not [n for n, c in FALSE_ALARMS if sp.find(c)], [n for n, c in FALSE_ALARMS if sp.find(c)])
 check('the list has no comment or blank lines (one pattern per line: every reader takes every line)', all(l.strip() and not l.startswith('#') for l in (ROOT / '.githooks/secret-patterns.txt').read_text().splitlines()))
 

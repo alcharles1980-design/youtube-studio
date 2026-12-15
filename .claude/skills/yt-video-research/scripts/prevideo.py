@@ -15,6 +15,12 @@
 No API keys. Uses yt-dlp list pages and Google Trends (trendspy). Views are rounded by YouTube; see README.md.
 """
 import argparse, csv, datetime as dt, json, os, re, statistics, subprocess, sys
+import pathlib
+try:    # the repo's one clock (US Eastern, scripts/clock.py); a copy outside the repo (the skill's) uses the same zone
+    sys.path.insert(0, next(str(p / 'scripts') for p in pathlib.Path(__file__).resolve().parents if (p / 'scripts/clock.py').is_file())); import clock
+except StopIteration:
+    import zoneinfo
+    class clock: today = staticmethod(lambda: dt.datetime.now(zoneinfo.ZoneInfo('America/New_York')).date())
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,7 +31,7 @@ REPO = os.environ.get("YTR_REPO") or (_up2 if os.path.isdir(os.path.join(_up2, "
 sys.path.insert(0, HERE)
 import ytr  # noqa: E402
 
-TODAY = dt.date.today().isoformat()
+TODAY = clock.today().isoformat()
 FORMULAS = [  # (tag, pattern) checked in order; a title can carry several
     ("ELI5", r"explained like you'?re 5|explained like i'?m 5|\beli5\b"),
     ("ENTIRE-history", r"\bentire history\b|\bhistory of .+ in \d+ minutes\b"),

@@ -27,6 +27,8 @@ reorder a gate. After any script change, redo the own pass and both cold reviews
 and Albert's yes; outside skill packs are read for ideas only, never installed without a security read and his yes. Every new flaw Albert or a reviewer
 finds goes into SCRIPT_FLAWS (and RULES or the checklists if needed) in the same session.
 
+(Correction, 15 Dec 2026: the list of gates above puts the opening test after the voice. The order is `channel/AGENT_STANDARDS.md` section 2a, the one source: the opening test comes straight after the script cold review, before lines, pictures and voice. [stage-order: 4 > 4b > 5 > 6 > 7 > 9])
+
 **The benchmark (Albert, 13 Dec 2026): the Buffett pilot v6.** `channel/BENCHMARK.md` gives its numbers (17.5 visual
 changes a minute, 0 holds into a chapter, 0 number misreads, -16 LUFS, QA report 0 CRITICAL / 0 HIGH...) and where it
 is still not the ceiling (scorecard 80, hook question at 37 s). A new video's **first cut** must meet or beat it.

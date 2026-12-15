@@ -45,7 +45,7 @@ DIGITS_IN_PAGE = re.compile(r'\b\d{1,3}(?:[.,]\d+)?\s*(?:%|x\b|X\b|times\b|billi
 
 
 def read_holds(hook_page):
-    """NUMBER_HOLDS from a hook page without running it (ast): a list of (t0, t1, what), or None when it is not declared."""
+    """NUMBER_HOLDS from a hook page without running it (ast): a list of (t0, t1, what) or (t0, t1, what, {'same_figure': 'why'}), or None when it is not declared."""
     p = pathlib.Path(hook_page)
     if not p.exists(): return None
     try: tree = ast.parse(p.read_text())
@@ -95,7 +95,7 @@ def check_holds(video, video_dir):
         if page_shows_digits(video_dir): return False, ['NUMBER HOLDS: FAIL - the hook shows numbers but visuals/hook_page.py declares no NUMBER_HOLDS = [(t0, t1, "what"), ...] (flaw P27): list every stretch that shows a number or comparison']
         return True, ['NUMBER HOLDS: none declared and the hook shows no digits: nothing to check']
     sys.path.insert(0, str(HERE)); import pace_check
-    ev = pace_check.scene_events(video, 0, max(t1 for _, t1, _ in holds) + 1)
+    ev = pace_check.scene_events(video, 0, max(h[1] for h in holds) + 1)
     nts = []; probs = hold_problems(holds, ev, notes=nts)
     return (not probs), ([f'NUMBER HOLDS: {len(holds)} declared, ' + ('all hold 2.5 s+ with no undeclared scene change inside: PASS' if not probs else f'{len(probs)} problem(s): FAIL')] + [f'  {x}' for x in probs] + [f'  NOTE {x}' for x in nts])
 

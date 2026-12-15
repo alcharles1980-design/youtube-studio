@@ -35,5 +35,13 @@ with tempfile.TemporaryDirectory() as d:
     print(f'sfx.mix: plain sum {raw} LUFS, normalised {nrm} LUFS')
     if abs(nrm + 16) > 0.5: fails.append(f'sfx.mix ends at {nrm} LUFS, not -16')
     if abs(raw + 16) <= 0.5: fails.append('the test voice is already at -16: it cannot show the re-level')
+    # a hook page with BOTH a 3-field and a 4-field hold, through the same path the command line uses (join 12, 15 Dec 2026: the 4-field entry crashed check_holds)
+    cut3 = d / 'cut3.mp4'; video(cut3, 3, -16.0)                          # a full colour cut at 3, 6, 9 s
+    vd = d / 'vid'; (vd / 'visuals').mkdir(parents=True)
+    (vd / 'visuals/hook_page.py').write_text("NUMBER_HOLDS = [(0.2, 5.0, 'a', {'same_figure': 'TEST ONLY same figure big'}), (6.1, 8.9, 'b')]\n")
+    ok, lines = oc.check_holds(cut3, vd)
+    if not ok or not any('NOTE' in l and 'TEST ONLY same figure big' in l for l in lines): fails.append(f'a mixed 3- and 4-field NUMBER_HOLDS list did not give PASS plus a NOTE: {lines}')
+    r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/opening_check.py'), str(cut3), '--holds-only', '--video-dir', str(vd)], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0 or 'Traceback' in r.stderr or 'NOTE' not in r.stdout: fails.append(f'the command line with a 4-field hold failed: {r.stdout}{r.stderr[-300:]}')
 print('\n'.join(fails) if fails else 'opening_check and sfx tests: all good')
 sys.exit(1 if fails else 0)

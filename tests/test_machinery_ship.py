@@ -300,7 +300,8 @@ def real_session_repo(td, ignore_ledger):
     work, head = setup(td, branch='feat/x')
     for n in ('session.sh', 'fingerprint.sh', 'adapter.py', 'learn.py', 'retro.py', 'clock.py', '__init__.py'): shutil.copy(ROOT / 'scripts' / n, work / 'scripts' / n)
     (work / '.claude/hooks').mkdir(parents=True); shutil.copy(ROOT / '.claude/hooks/lib.sh', work / '.claude/hooks/lib.sh')
-    (work / '.githooks').mkdir(); shutil.copy(ROOT / '.githooks/secret-patterns.txt', work / '.githooks/secret-patterns.txt')
+    (work / '.githooks').mkdir()
+    for n in ('secret-patterns.txt', 'secret_patterns.sh', 'secret_patterns.py'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)   # the shared reader lives beside the list
     shutil.copy(ROOT / 'learning/retro.schema.json', work / 'learning/retro.schema.json')
     (work / '.gitignore').write_text('__pycache__/\nsessions/logs/\n' + ('sessions/ledger/\n' if ignore_ledger else ''))
     (work / '.agent-team.yaml').write_text('project: x\n')
@@ -320,11 +321,14 @@ with tempfile.TemporaryDirectory() as t:
     r, calls = ship(td, work, {'CLAUDE_PROJECT_DIR': str(work)})
     check('R1: with the REAL session.sh end, ship.sh gets past it and ships', r.returncode == 0 and 'Handoff complete' in r.stdout and 'SHIPPED' in r.stdout, r.stdout + r.stderr)
     check('R1: the real session.sh end left no tracked file changed', g_(work, 'status', '--porcelain', '--untracked-files=no').stdout == '')
+# R1 (rebuilt, join 1): a check of the test's OWN that writes a tracked file (a tracked sessions/ledger file, as the old session.sh end did) is named with the file and the command
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = real_session_repo(td, ignore_ledger=False)
     scenario(td, head)
-    r, calls = ship(td, work, {'CLAUDE_PROJECT_DIR': str(work)})
-    check('R1: with a TRACKED ledger the message names the file and the command (the old loop)', r.returncode == 1 and 'sessions/ledger/feat-x.csv' in r.stderr and 'session.sh end' in r.stderr and calls == '', r.stdout + r.stderr)
+    stub_check = 'echo more >> sessions/ledger/feat-x.csv'
+    r, calls = ship(td, work, {'CLAUDE_PROJECT_DIR': str(work), 'SHIP_SESSION_CMD': stub_check})
+    check('R1: a stub check that writes a tracked file stops ship.sh, naming the file and the command', r.returncode == 1 and 'sessions/ledger/feat-x.csv' in r.stderr and stub_check in r.stderr and calls == '', r.stdout + r.stderr)
+    check('R1: the scratch repo holds .githooks/ (no "No such file" from lib.sh)', 'No such file' not in r.stdout + r.stderr, r.stdout + r.stderr)
 
 print('\n'.join(fails) if fails else 'ship tests: all passed')
 sys.exit(1 if fails else 0)

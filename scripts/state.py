@@ -460,9 +460,9 @@ def show(fetch=False, branch=None):
     nowq = [x for x in q if x['blocks'] == 'now']
     rest = {b: sum(x['blocks'] == b for x in q) for b in engine.BLOCKS if b != 'now'}
     L.append(f"WAITING ON ALBERT: {len(q)} open; {len(nowq)} block work NOW (oldest first), then {rest['first-upload']} before the first upload, {rest['later']} can wait (ops/asks.yaml)")
-    cap = 8 if len(nowq) > 8 else len(nowq)
-    for x in nowq[:cap]: L.append('- ' + short(engine.waiting_line(x, today), 150))
-    if len(nowq) > cap: L.append(f"- (+{len(nowq) - cap} more that block now)")
+    # EVERY ask that blocks work now is printed (never "+N more"): the ones already asked first, then the not-yet-asked ones, each group oldest first. The other groups stay a count.
+    nowq = [x for x in nowq if x.get('asked')] + [x for x in nowq if not x.get('asked')]
+    for x in nowq: L.append('- ' + short(engine.waiting_line(x, today), 150))
     ar = approvals_recent()
     L.append("RECORDED AS ALBERT'S WORDS IN THE LAST 7 DAYS (memory/APPROVALS.md)" + ('' if ar else ': ' + ('none' if ar is not None else 'file missing')))
     for d, vid, box, w, yn in (ar or [])[-4:]: L.append(f"- {d.day} {engine.MONTHS[d.month - 1].capitalize()} | {short(vid, 24)} | {short(box, 40)} | {short(w, 50)}" + (f" ({yn})" if yn else ''))

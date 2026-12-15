@@ -182,7 +182,8 @@ def main():
     except ValueError: cj = None; bad.append('CONTRACT: contract_check crashed: ' + out.strip()[-200:])
     if cj:
         fails = [m for l, m in cj['lines'] if l == 'FAIL']
-        if fails: bad.append(f"CONTRACT: {len(fails)} FAIL, first: {fails[0][:200]}")
+        for m in fails[:8]: bad.append(f"CONTRACT: {m[:260]}")           # every contract FAIL by name (a review not saved through the tool must be seen, not hidden behind a count)
+        if len(fails) > 8: bad.append(f"CONTRACT: and {len(fails) - 8} more FAIL lines: python3 pipeline/qa/contract_check.py <folder> --stage voice")
         for l, m in cj['lines']:
             if m.startswith('REVIEWED-VERSION') and l != 'PASS': bad.append(f'REVIEWED: {m[:220]}')
             if m.startswith('LEDGER-CHANGED') and l != 'PASS': notes.append(m[:300])

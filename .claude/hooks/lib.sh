@@ -5,7 +5,16 @@ ROOT="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}
 # (.githooks/secret_patterns.sh) fails CLOSED: secret_scan returns 2 when the list is missing or broken, and secret_mask then hides every long run.
 SECRET_PATTERNS_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../.githooks/secret-patterns.txt"
 SECRET_PATTERNS="$SECRET_PATTERNS_FILE"
-. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../.githooks/secret_patterns.sh"
+SECRET_READER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../.githooks/secret_patterns.sh"
+if [ -r "$SECRET_READER" ]; then . "$SECRET_READER"
+else
+  # The shared reader is missing: say so in ONE plain line and fail CLOSED (scan = block, mask = hide every long run), never a raw shell error the caller ignores.
+  echo "secret patterns: the shared reader .githooks/secret_patterns.sh is missing, so secrets cannot be checked and every scan will BLOCK. Restore it: git checkout -- .githooks" >&2
+  secret_list_ok() { return 1; }
+  secret_scan() { return 2; }
+  secret_scan_dir() { return 2; }
+  secret_mask() { sed -E -e 's#[A-Za-z0-9_+/=.-]{32,}#[masked]#g'; }
+fi
 BRANCH=$(git -C "$ROOT" branch --show-current 2>/dev/null || echo "")
 SLUG=$(echo "${BRANCH:-default}" | tr '/ ' '--')
 

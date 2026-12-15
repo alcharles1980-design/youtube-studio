@@ -46,7 +46,13 @@ with tempfile.TemporaryDirectory() as d:
     rc, out = run('p', lines, '--status', other / 'status.md', '--timeout', '1800'); expect(rc != 0 and "not this video's own status page" in out, f'another video\'s status page was accepted: {out[-300:]}')
     # ---- 3. above $1 only a recorded approval passes
     ledger = d / 'APPROVALS.md'; today = clock.today(); T = clock.day_text(today); Y = clock.day_text(today - datetime.timedelta(days=1)); OLD = clock.day_text(today - datetime.timedelta(days=5))
-    def led(*rows): ledger.write_text('| date | video | box | his words | source |\n|---|---|---|---|---|\n' + ''.join(f'| {a} | {b} | {c} | "{w}" | s |\n' for a, b, c, w in rows))
+    import approve                                                    # the ledger is written by approve.py's own writer, never typed (one reader, one writer for the repo)
+    approve.LEDGER = ledger
+    def led(*rows):
+        ledger.unlink(missing_ok=True)
+        for r in rows:
+            a, b, c, w = r[:4]; yn = r[4] if len(r) > 4 else 'yes'
+            approve.ledger_add(a, b, c, w, 'TEST ONLY scratch ledger, not Albert', yn)
     env = {'APPROVALS_MD': str(ledger), 'COSTS_CSV': str(d / 'costs.csv')}
     big = ('p', lines, '--timeout', '5400')
     led(); rc, out = run(*big, env=env)
@@ -60,7 +66,8 @@ with tempfile.TemporaryDirectory() as d:
     led((T, '2026-01-05-other', box, 'yes do it')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'no row' in out, f'a row for ANOTHER video was accepted:\n{out[-400:]}')
     led((T, '2026-01-01-case', 'Albert approves the voice round', 'yes')); rc, out = run(*big, '--approval', 'voice round', env=env); expect(rc != 0 and 'names no spend' in out, f'a row whose box names no spend was accepted:\n{out[-400:]}')
     led((T, '2026-01-01-case', 'Albert approves the voice-round spend of up to $1.50', 'yes')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'ask for the larger amount' in out, f'a $1.50 row covered a $2.40 round:\n{out[-400:]}')
-    led((T, '2026-01-01-case', box, 'yes'), (T, '2026-01-01-case', box + ' (again)', 'yes')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'match' in out, f'two matching rows were not refused as ambiguous:\n{out[-300:]}')
+    led((T, '2026-01-01-case', box, 'yes do it'), (T, '2026-01-01-case', box + ' (again)', 'yes do it please')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'match' in out, f'two matching rows were not refused as ambiguous:\n{out[-300:]}')
+    led((T, '2026-01-01-case', box, 'no way', 'no')); rc, out = run(*big, '--approval', 'voice-round spend', env=env); expect(rc != 0 and 'marked no' in out, f'a row marked no was accepted:\n{out[-400:]}')
     led((T, '2026-01-01-case', box, 'yes')); rc, out = run(*big, '--approval', 'something else entirely', env=env); expect(rc != 0, 'an approval phrase that matches no row was accepted')
     led((T, '2026-01-01-case', box, 'yes')); rc, out = run(*big, env=env); expect(rc != 0, 'no --approval given, a row exists: still has to be named')
     expect(not (d / 'costs.csv').exists(), 'a dry run wrote a cost row')

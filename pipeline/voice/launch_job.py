@@ -76,7 +76,9 @@ def approval_problem(video, phrase, worst, rows, today):
     in that box text, and is dated today or yesterday; else the reason. rows = approve.ledger_rows(); today = clock.today()."""
     if not (phrase or '').strip(): return 'no approval named'
     norm = lambda t: ' '.join(str(t).lower().split())
-    mine = [r for r in rows if r['video'] == video and norm(phrase) in norm(r['box'])]
+    every = [r for r in rows if r['video'] == video and norm(phrase) in norm(r['box'])]
+    mine = [r for r in every if r.get('yn') == 'yes']                      # only a row marked yes is an approval (a "no" row is his refusal)
+    if every and not mine: return f'the row of memory/APPROVALS.md for {video} that has "{phrase}" in its box text is marked no: Albert said no, so this is not approved'
     if not mine: return f'no row of memory/APPROVALS.md for {video} has "{phrase}" in its box text'
     if len(mine) > 1: return f'{len(mine)} rows of memory/APPROVALS.md for {video} match "{phrase}": name one (use more of its box text)'
     r = mine[0]; d = _row_date(r['date'])

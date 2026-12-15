@@ -105,3 +105,13 @@ regex = '''[?&](api_?key|key|token|access_token)=[A-Za-z0-9_-]{20,}'''
 id = "shared-pattern-19"
 description = "shared secret pattern 19 (.githooks/secret-patterns.txt line 19)"
 regex = '''\b[0-9]{8,10}:[A-Za-z0-9_-]{35}\b'''
+
+[[rules]]
+id = "shared-pattern-20"
+description = "shared secret pattern 20 (.githooks/secret-patterns.txt line 20)"
+regex = '''[Aa]uthorization["']?[ :=]+[Bb]earer +[A-Za-z0-9_.+/=-]{20,}'''
+
+[[rules]]
+id = "shared-pattern-21"
+description = "shared secret pattern 21 (.githooks/secret-patterns.txt line 21)"
+regex = '''[A-Za-z0-9_]*([Kk]ey|[Tt]oken|[Ss]ecret)=["']?[A-Za-z0-9_+-]{24,}'''

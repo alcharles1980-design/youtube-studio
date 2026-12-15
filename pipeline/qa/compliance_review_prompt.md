@@ -35,7 +35,8 @@ Under the heading `## Answers`, answer each of these nine questions with a numbe
    language, violence, adult content, shocking content, harmful acts, hateful content, drugs, firearms, controversial
    issues, sensitive events, dishonest behaviour? Name any line that is not "none" and where it happens. Deaths and
    disasters must be factual, non-graphic and respectful, especially in the first 30 seconds, the title and the thumbnails.
-7. **Copyright.** Are quotes short and attributed? No song lyrics, no logos, no other channels' footage, charts or
+7. **Copyright.** Are quotes short and attributed? No song lyrics, no logos (except as channel/POLICY.md section E allows, 15 Dec 2026: an official
+   file Albert asked for in this video, listed in `visuals/logos/SOURCES.md`), no other channels' footage, charts or
    wording? Sound effects are made in code (`pipeline/audio/sfx.py`); any music must be listed in `media.json` with its
    licence written beside it. If the Sources cut a quote short, so it cannot be matched word for word, report it as a
    documents finding: the author completes the Sources line from the document.

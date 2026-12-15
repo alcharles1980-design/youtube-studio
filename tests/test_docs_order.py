@@ -11,6 +11,7 @@ Every other page that needs it carries a one-line pointer with the same marker.
  O3  every page in POINTERS has the marker, and it equals the template's order.
  O4  (c) no other page under channel/ or content/_template/ states, in its own words, that the voice comes before the opening test
      ("voice, then the opening test"; "opening test after the voice") unless a dated correction or the marker stands beside it.
+ O4b (15 Dec 2026) the same rule reads every .claude/skills/**/SKILL.md too, and also catches a comma list of gates that puts the voice before the opening test.
  O5  PRODUCTION_PROCESS says step 7c (the viewer test) runs inside gate 4, before the opening test.
 Run as a script (python3 tests/test_docs_order.py [ROOT]) or under pytest.
 """
@@ -23,6 +24,7 @@ POINTERS = ['channel/FIRST_CUT.md', 'channel/TEAM.md', 'channel/PILOT_LESSONS.md
 SOURCE = 'channel/AGENT_STANDARDS.md'
 WANT = ['4', '4b', '5', '6', '7', '9']
 SEQ1 = re.compile(r'\bvoice\b[^.;|\n]{0,60}?(?:\bthen\b|\bbefore\b|->|→|>)[^.;|\n]{0,40}?\bopening test\b', re.I)
+SEQ3 = re.compile(r'\bvoice\b[^.;|\n]{0,70}?,\s*\**opening test\b', re.I)       # a list of gates: "..., R13 voice (four takes), opening test for Albert, full render"
 SEQ2 = re.compile(r'\bopening test\b[^.;|\n]{0,40}?\bafter\b[^.;|\n]{0,30}?\b(?:body )?(?:voice|pictures)\b', re.I)
 
 
@@ -73,14 +75,14 @@ def check(root):
             seq = [x.strip() for x in m.split('>')]
             if seq != canon: fails.append(f'O3 {pg}: marker says {seq}, the template says {canon}')
     # O4: any page that says the opposite in its own words
-    pages = sorted(set(glob.glob(os.path.join(root, 'channel/**/*.md'), recursive=True) + glob.glob(os.path.join(root, 'content/_template/**/*.md'), recursive=True)))
+    pages = sorted(set(glob.glob(os.path.join(root, 'channel/**/*.md'), recursive=True) + glob.glob(os.path.join(root, 'content/_template/**/*.md'), recursive=True) + glob.glob(os.path.join(root, '.claude/skills/**/SKILL.md'), recursive=True)))
     for f in pages:
         rel = os.path.relpath(f, root)
         if rel == SOURCE: continue
         paras = [(m.start(), m.group(0)) for m in re.finditer(r'(?:[^\n]+\n?)+', open(f, encoding='utf-8', errors='ignore').read())]
         text = open(f, encoding='utf-8', errors='ignore').read()
         for n, (st, para) in enumerate(paras):
-            for pat in (SEQ1, SEQ2):
+            for pat in (SEQ1, SEQ2, SEQ3):
                 m = pat.search(para)
                 if not m: continue
                 near = ' '.join(x for _, x in paras[max(0, n - 1):n + 3]).lower()

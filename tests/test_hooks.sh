@@ -124,10 +124,16 @@ for f in .githooks/*; do case "$f" in *.txt|*/__pycache__) continue;; *.py) pyth
 
 # --- v5.1: the learning loop, end to end, in a sandbox copy (never touches the real memory or skills) ---
 S=$(mktemp -d); cp -R . "$S/kit"; rm -rf "$S/kit/.git" "$S/kit/learning/retros"/*.jsonl "$S/kit/learning/processed.txt" "$S/kit/sessions/ledger"
+# the sandbox must not read the live repo's own lessons (a repeated V13 in the real gate_log is an urgent item of the real repo, not of this test): keep only the log's header
+head -n 1 "$S/kit/evals/gate_log.csv" > "$S/kit/evals/gate_log.new" && mv "$S/kit/evals/gate_log.new" "$S/kit/evals/gate_log.csv"
 SK="$S/kit"
 ( cd "$SK" && git init -q -b lt && git add -A && git -c user.name=t -c user.email=t@t commit -qm base --no-verify ) >/dev/null 2>&1
 sx() { ( cd "$SK" && "$@" ); }
 stop_rc() { echo '{"stop_hook_active":false}' | CLAUDE_PROJECT_DIR="$SK" bash "$SK/.claude/hooks/stop.sh" 2>/tmp/lt_err; echo $?; }
+CLAUDE_PROJECT_DIR="$SK" bash "$SK/.claude/hooks/session-start.sh" >/dev/null 2>&1
+# the Stop hook also needs the generated state current and an objective on the session file (scripts/state.py): set both in the sandbox, commit, and start the session again
+sx python3 scripts/state.py objective "Sandbox objective" --task "sandbox task" >/dev/null 2>&1; sx python3 scripts/state.py write >/dev/null 2>&1
+sx git add -A; sx git -c user.name=t -c user.email=t@t commit -qm state --no-verify >/dev/null 2>&1
 CLAUDE_PROJECT_DIR="$SK" bash "$SK/.claude/hooks/session-start.sh" >/dev/null 2>&1
 [ "$(stop_rc)" = 0 ] && echo "ok   no work this session → no retro demanded" || { echo "FAIL stop on a question-only session"; FAIL=1; }
 echo "x" > "$SK/newfile.py"
@@ -135,13 +141,13 @@ echo "x" > "$SK/newfile.py"
 sx git add -A; sx git -c user.name=t -c user.email=t@t commit -qm work --no-verify
 [ "$(stop_rc)" = 2 ] && echo "ok   committing does NOT bypass the retro" || { echo "FAIL commit bypassed retro"; FAIL=1; }
 sx python3 scripts/retro.py --task t1 --outcome partial --model test --skill check:fail:"missed call site":"grep all sites first" \
-    --gotcha "Alpaca options trades need start=" --procedure "rebuild adv lists:6" --correction "use the four lists not five" >/dev/null || { echo "FAIL retro.py"; FAIL=1; }
-sx python3 scripts/retro.py --task t1b --outcome partial --model test --procedure "rebuild adv lists:6" --correction "use the four lists not five" >/dev/null
+    --gotcha "Alpaca options trades need start=" --procedure "rebuild adv lists:6" --correction "P26: use the four lists not five" --correction-from "test fixture, not Albert" >/dev/null || { echo "FAIL retro.py"; FAIL=1; }
+sx python3 scripts/retro.py --task t1b --outcome partial --model test --procedure "rebuild adv lists:6" --correction "P26: use the four lists not five" --correction-from "test fixture, not Albert" >/dev/null
 sx python3 scripts/learn.py >/dev/null
 grep -q '| rebuild adv lists | 1×' "$SK/.claude/skills/BACKLOG.md" && echo "ok   re-recording in the same task counts once" || { echo "FAIL per-task counting"; FAIL=1; }
 grep -q 'repeated correction' "$SK/learning/QUEUE.md" && { echo "FAIL same-task correction marked repeated"; FAIL=1; } || echo "ok   same-task correction is not a 'repeat'"
 # Simulate a second, different task (other branch, next day) repeating the procedure and correction
-sx python3 scripts/retro.py --json '{"task":"t2","outcome":"success","model":"test","branch":"other","utc":"2030-01-02T00:00:00+00:00","procedures":[{"name":"rebuild adv lists"}],"corrections":["use the four lists not five"],"gotchas":["Alpaca options trades need start=","Timeouts"],"scope":"general"}' >/dev/null
+sx python3 scripts/retro.py --json '{"task":"t2","outcome":"success","model":"test","branch":"other","utc":"2030-01-02T00:00:00+00:00","procedures":[{"name":"rebuild adv lists"}],"corrections":["use the four lists not five"],"correction_flaws":{"use the four lists not five":"P26"},"correction_sources":{"use the four lists not five":"test fixture, not Albert"},"gotchas":["Alpaca options trades need start=","Timeouts"],"scope":"general"}' >/dev/null
 sx python3 scripts/learn.py >/dev/null
 grep -q '| rebuild adv lists | 2×' "$SK/.claude/skills/BACKLOG.md" && grep -q 'promote `rebuild adv lists`' "$SK/learning/QUEUE.md" \
   && echo "ok   repeated procedure across tasks → BACKLOG 2× → promote" || { echo "FAIL procedure counting"; FAIL=1; }
@@ -156,7 +162,7 @@ sx python3 scripts/retro.py --task t3 --outcome success --model test >/dev/null 
 [ "$(stop_rc)" = 2 ] && grep -q "urgent" /tmp/lt_err && echo "ok   Stop hook then requires urgent fixes" || { echo "FAIL stop urgent gate"; FAIL=1; }
 # skill-smith applies the fix and records the resolved correction
 sed -i 's/^- \[ \]\(.*\)$/- [x]\1 applied in v1.0.1/' "$SK/.claude/skills/check/LEARNINGS.md"
-echo "- use the four lists not five :: AGENTS.md vocabulary :: 2026-12-09" >> "$SK/learning/RESOLVED.md"
+echo "- P26 :: AGENTS.md vocabulary :: 2031-01-01" >> "$SK/learning/RESOLVED.md"      # a flaw id (a NEW correction cannot be filed as resolved); dated after the simulated second task
 [ "$(stop_rc)" = 0 ] && echo "ok   resolved items clear the queue; Stop passes" || { echo "FAIL stop after resolution: $(cat /tmp/lt_err)"; FAIL=1; }
 echo '{"tool_name":"Skill","tool_input":{"skill":"pattern-scan"}}' | CLAUDE_PROJECT_DIR="$SK" bash "$SK/.claude/hooks/post-tool-use.sh"
 grep -q 'skill_used,"pattern-scan"' "$SK"/sessions/ledger/*.csv && echo "ok   skill usage is logged" || { echo "FAIL skill usage log"; FAIL=1; }

@@ -268,7 +268,16 @@ def main(folder, as_json=False):
     # 10. real photos, footage, logos, music (RULES R6, channel/POLICY.md "Copyright")
     notes = ' '.join(n for _, n, _ in spoken)
     ph = sorted({x.group(0).lower() for x in re.finditer(PHOTO, notes, re.I)})
-    if ph: add('WARN', f'visual notes mention {", ".join(ph)}: only drawn pictures, public documents and our own screenshots (R6); no logos')
+    # Logos (channel/POLICY.md section E, "Added 14 Dec 2026"): a logo is allowed where Albert says so for THIS video, as an official file from a named source, unaltered,
+    # listed in the video's visuals/logos/SOURCES.md. A file listed there is a NOTE; a logo file that is not listed, or a logo mentioned with none listed, stays a WARN.
+    lg = v / 'visuals/logos'; srcs = (lg / 'SOURCES.md').read_text() if (lg / 'SOURCES.md').is_file() else ''
+    listed = sorted(f.name for f in lg.iterdir() if f.is_file() and f.name != 'SOURCES.md' and f.name in srcs) if lg.is_dir() else []
+    unlisted = sorted(f.name for f in lg.iterdir() if f.is_file() and f.name != 'SOURCES.md' and f.name not in srcs) if lg.is_dir() else []
+    for f in listed: add('NOTE', f'logo file {f} is listed in visuals/logos/SOURCES.md: allowed where Albert asked for it for this video (POLICY section E); check his words are in that file, the file is the official one, unaltered, and only names the company')
+    for f in unlisted: add('WARN', f'logo file visuals/logos/{f} is not listed in visuals/logos/SOURCES.md (source, date fetched, Albert\'s words): not allowed until it is (POLICY section E)')
+    ph_other = [x for x in ph if not (listed and re.fullmatch(r'logos?', x))]
+    if ph_other: add('WARN', f'visual notes mention {", ".join(ph_other)}: only drawn pictures, public documents and our own screenshots (R6); a company logo only as POLICY section E allows')
+    elif ph and listed: add('NOTE', 'visual notes mention a logo, and a logo file is listed in visuals/logos/SOURCES.md (POLICY section E)')
     mj = json.load(open(v / 'media.json')) if (v / 'media.json').exists() else {}
     music = [f for f in mj.get('files', {}) if re.search(r'music|song|track|\.mp3', f, re.I)]
     if music: add('WARN', f'music files listed ({", ".join(music)}): licence recorded? AI-made music must be disclosed to YouTube')
