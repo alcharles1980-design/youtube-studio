@@ -5,7 +5,7 @@ cases:
 - id: l01
   text: "In November 2026, the man who made the three bets stepped down and came back."
   expect: "NONE"
-  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the sentence has no accusation-type word, so nothing is expected (NONE); l02 and l04 are the ones that must say NO-ROW"
 - id: l02
   text: "On the 8th, NVIDIA's board began an independent investigation."
   expect: "ACCUSATION-NO-ROW"
@@ -13,7 +13,7 @@ cases:
 - id: l03
   text: "NVIDIA's later quarterly report to the US regulator says it concerns Huang's relationship with a former executive of a customer."
   expect: "NONE"
-  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the sentence has no accusation-type word, so nothing is expected (NONE); l02 and l04 are the ones that must say NO-ROW"
 - id: l04
   text: "The question is whether that relationship broke U.S. law or NVIDIA's own policies."
   expect: "ACCUSATION-NO-ROW"
@@ -161,3 +161,15 @@ cases:
   text: "The board ordered an investigation in 2002, the report says, and nobody was charged."
   expect: "ACCUSATION-NO-ROW"
   about: "a \"charged\" sentence with no row: seen even when it says nobody was"
+- id: r09
+  text: "Its year ends in January, so the first thing to watch is the annual report, and the second is the board's investigation."
+  expect: "ACCUSATION-NO-ROW SENSITIVE-SENTENCE"
+  about: "R23 (15 Dec 2026): a row for the year end (not sensitive) sits in the same sentence but says nothing about the investigation clause: the clause has no row (the sensitive row c2 matches no sentence either, so its listing note appears too), and the remedy names the sensitive rows near it, never the year-end row"
+  rows: [{"id": "c1", "fact": "f", "says": ["Its year ends in January"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "fiscal year ends in January", "saved": "research/sources/q.htm"}, {"id": "c2", "fact": "the board began an investigation", "says": ["The board began an independent investigation"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "the board commenced an independent investigation", "saved": "research/sources/q.htm", "sensitive": true}]
+  saved: "research/sources/q.htm"
+- id: r10
+  text: "The filing says the year ends in January, and the second is the board's investigation."
+  expect: "SENSITIVE-SENTENCE"
+  about: "R23: the same sentence once a sensitive primary row's `says` holds the investigation clause: no alarm, only the listing for the compliance officer"
+  rows: [{"id": "c1", "fact": "f", "says": ["the year ends in January"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "fiscal year ends in January", "saved": "research/sources/q.htm"}, {"id": "c2", "fact": "the board began an investigation", "says": ["and the second is the board's investigation"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "the board commenced an independent investigation", "saved": "research/sources/q.htm", "sensitive": true}]
+  saved: "research/sources/q.htm"

@@ -9,13 +9,17 @@ the scriptwriter and the showrunner edited claims `says` and the check compared 
                                                  "Revision:" and "Claims blob:" in the brief; the reviewer echoes them at the top
                                                  of the saved review. ("Claims blob:" is `git hash-object -w claims.yaml`: the
                                                  ledger as the reviewer saw it, kept in git's object store.)
-  (15 Dec 2026) "Spoken sha:" = sha of the spoken text alone (spoken_text(): what prep_lines.py voices). A fifth stamp line. Only the cold
+  (15 Dec 2026) "Spoken sha:" = sha of the spoken text alone (spoken_text(): what prep_lines.py voices). It is one of the stamp lines. Only the cold
   review (scorecard) judges the spoken text, so it stays current ('current-spoken') while that matches, even after a notes-only edit
   changes the Script sha. The viewer test reads the picture notes and the fact review judges Sources: both need the full Script sha.
   (added 14 Dec 2026, setup review) "Screen sha:" = sha of what is drawn on screen: visuals/spec.py + visuals/hook_page.py together ('none' while
-  neither exists). A SIXTH stamp line. A screen card was wrong on 14 Dec after its spoken line had been fixed; the fact review and the
+  neither exists). Also a stamp line. A screen card was wrong on 14 Dec after its spoken line had been fixed; the fact review and the
   pictures review read screen text, so each is 'stalescreen' when its Screen sha is not the screens now. A review with no Screen sha line
   (old, or written before the screens existed) only gets a note. `scripts/review.py launch` stamps and checks all six lines.
+  python3 pipeline/qa/versions.py block KIND FOLDER   the stamp block for a review of that kind (cold|fact|viewer|pictures|opening|compliance): the lines a reviewer copies as the first lines
+                                                 of its report. The ONLY place that says which lines they are; no prompt names a number of lines (R22, 15 Dec 2026).
+  (15 Dec 2026, round 2) round_limit(), round_check(), tool_saved(), stamp_block() at the end of this file: the round rule and the evidence rule shared by
+  scripts/review.py and contract_check.py (a review counts only when its sha256 is in a gate_log row; contracts C3 and C5).
   python3 pipeline/qa/versions.py selftest       throw-away git repo test of the ledger comparison and the newest-file rule
   python3 pipeline/qa/versions.py check FOLDER   the newest audits/*fact_review*.md and *scorecard*.md: does the
                                                  "Script sha:" match the script now, does a fact review's "Claims sha:" match the
@@ -29,7 +33,7 @@ the scriptwriter and the showrunner edited claims `says` and the check compared 
 then the change time (a git clone gives every file the same time, so the time cannot lead).
 Imported by contract_check.py (REVIEWED-VERSION, LEDGER-CHANGED) and scripts/pre_albert.py.
 """
-import hashlib, os, pathlib, re, subprocess, sys
+import csv, datetime, hashlib, json, os, pathlib, re, subprocess, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 TRACKED = ['script.md', 'claims.yaml', 'visuals/spec.py', 'visuals/hook_page.py', 'voice/lines.json']
@@ -173,6 +177,7 @@ def verdict(key, text):
 OTHER_VERDICTS = {'pictures_review': ('Pictures review', 'PASS', 'FIX FIRST'), 'opening_review': ('Opening review', 'PASS', 'FIX FIRST'),
                   'compliance_review': ('Verdict', 'CLEAR TO PUBLISH', 'FIX FIRST')}
 VIEWER = ('value_review', 'viewer_test')
+NO_SCREEN_LINE_OK_UNTIL = '2026-12-14'      # a review file dated after this day must carry a Screen sha line (R24)
 
 
 def review_status(folder, key='fact_review'):
@@ -202,10 +207,17 @@ def review_status(folder, key='fact_review'):
         snote = f'full Script sha {stamp or "-"} is not the script now ({now}), but the Spoken sha {spoken_stamp} matches: only notes changed, the spoken text is the one reviewed'
     if state == 'current' and k == 'fact_review' and cnow:
         state = 'noclaims' if not cs else 'staleclaims' if not same(cs, cnow) else 'current'
-    if k in ('fact_review', 'pictures_review', 'opening_review') and state == 'current' and screen_stamp not in (None, 'none') and screen_stamp != screen_now \
+    screen_kinds = ('fact_review', 'pictures_review', 'opening_review')
+    day = (re.match(r'\d{4}-\d{2}-\d{2}', f.name) or [''])[0]
+    if k in screen_kinds and state == 'current' and screen_stamp not in (None, 'none') and screen_stamp != screen_now \
             and not same(screen_stamp, screen_now):
         state = 'stalescreen'; snote = f'Screen sha {screen_stamp} is not the screens now ({screen_now}): spec.py / hook_page.py changed after this review read them'
-    elif k in ('fact_review', 'pictures_review', 'opening_review') and state == 'current' and screen_stamp is None:
+    elif k in screen_kinds and state == 'current' and screen_stamp == 'none' and screen_now != 'none':
+        # R24 (15 Dec 2026): "none" means "no screen file existed when the review read the video". Once screens exist, that review never read them.
+        state = 'stalescreen'; snote = f'Screen sha is "none" (no screen file existed when this review read the video), but visuals/ holds screens now ({screen_now}): a review that has not read them is stale'
+    elif k in screen_kinds and state == 'current' and screen_stamp is None and day > NO_SCREEN_LINE_OK_UNTIL:
+        state = 'stalescreen'; snote = f'no "Screen sha:" line in a review dated {day}: the tool writes it on every review made after {NO_SCREEN_LINE_OK_UNTIL}, so nobody can tell which screens it read'
+    elif k in screen_kinds and state == 'current' and screen_stamp is None:
         snote = 'no "Screen sha:" line: an old review, so nobody can tell which screen text it read'
     scope, parent = (scp.group(1).lower(), scp.group(2)) if scp else ('full', None)          # an old report with no Scope line was a full read
     if k == 'fact_review' and scope == 'changed-lines' and state == 'current':
@@ -260,6 +272,135 @@ def ledger_changed(folder, rev, blob=None):
     norm = lambda c, k: [' '.join(str(x).split()) for x in (c.get(k) if isinstance(c.get(k), list) else [c.get(k)] if c.get(k) else [])]
     ids = [i for i, c in b.items() if i not in a or any(norm(c, k) != norm(a[i], k) for k in ('says', 'quote'))]
     return ids, ''
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Review evidence and the round rule (setup review round 2, 15 Dec 2026; contracts C3 and C5). ONE place, imported by scripts/review.py
+# (launch and save) and by pipeline/qa/contract_check.py (the gates), so the two can never count differently.
+# ---------------------------------------------------------------------------------------------------------------------------------
+KEY_KIND = {'scorecard': 'cold', 'fact_review': 'fact', 'value_review': 'viewer', 'pictures_review': 'pictures', 'opening_review': 'opening', 'compliance_review': 'compliance'}
+KIND_GLOBS = {'cold': ('scorecard',), 'fact': ('fact_review',), 'viewer': ('value_review', 'viewer_test'), 'pictures': ('pictures_review',), 'opening': ('opening_review',), 'compliance': ('compliance_review',)}
+SCORED = ('cold', 'viewer', 'pictures', 'opening')
+# the status.md box whose text carries Albert's word about more rounds of that gate: (section number, words the box text holds, lower case)
+ROUNDS_BOX = {'cold': ('4', 'cold_review_prompt.md'), 'viewer': ('4', 'value_review_prompt.md'), 'pictures': ('6', 'visual_review_prompt.md'), 'opening': ('4b', 'fresh opening review')}
+COUNTED_VERDICTS = ('PASS', 'FIX FIRST', 'REJECTED')
+
+
+def round_limit():
+    """The one number, "at most 3 rounds, then Albert decides" (`max_fix_rounds` in ops/engine.json). It is read ONLY through scripts/engine.py round_limit()
+    (contract C3, builder A2). Until that function lands in engine.py this falls back to a small reader of the same file, so there stays one number."""
+    sys.path.insert(0, str(REPO / 'scripts'))
+    try:
+        import engine
+        fn = getattr(engine, 'round_limit', None)
+    except ImportError: fn = None
+    if fn is None:
+        def fn():
+            try: return int(json.load(open(REPO / 'ops/engine.json')).get('max_fix_rounds', 3))
+            except (OSError, ValueError, TypeError): return 3
+    return int(fn())
+
+
+def gate_rows():
+    f = REPO / 'evals/gate_log.csv'
+    if not f.is_file(): return []
+    with open(f, newline='') as fh: return list(csv.DictReader(fh))
+
+
+def file_sha256(path):
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+
+
+def kind_files(folder, kind):
+    """The saved report files of this kind in audits/ (not the launch records or the rejected ones: those sit in sub-folders)."""
+    a = pathlib.Path(folder) / 'audits'
+    return sorted({p for k in KIND_GLOBS[kind] for p in a.glob(f'*{k}*.md')}) if a.is_dir() else []
+
+
+def kind_rows(folder, kind, verdicts=COUNTED_VERDICTS):
+    v = pathlib.Path(folder).name
+    return [r for r in gate_rows() if r.get('video') == v and r.get('kind') == kind and (r.get('verdict') or '').upper() in verdicts]
+
+
+def _file_day(p): return (re.match(r'\d{4}-\d{2}-\d{2}', pathlib.Path(p).name) or [''])[0]
+
+
+def round_dates(folder, kind):
+    """The days of the scored rounds of one kind, oldest first. Rounds = the larger of (gate_log rows, rejected ones included) and (saved report files):
+    moving, renaming or deleting a file cannot lower the count, and a rejected save is a round too (C3)."""
+    rows = sorted(r.get('date') or '' for r in kind_rows(folder, kind)); files = sorted(_file_day(p) for p in kind_files(folder, kind))
+    return rows if len(rows) >= len(files) else files
+
+
+def missing_round_files(folder, kind):
+    """Reports that gate_log rows name (not the rejected ones) and that are no longer on disk: an earlier round's audit file was moved or deleted."""
+    folder = pathlib.Path(folder); out = []
+    for r in kind_rows(folder, kind, ('PASS', 'FIX FIRST')):
+        rep = (r.get('report') or '').strip()
+        if not rep: continue
+        p = REPO / rep if rep.startswith('content/') else folder / rep
+        if not p.is_file(): out.append(rep)
+    return out
+
+
+def rounds_box_words(folder, kind):
+    """-> [(iso date, his words)]: the yes-words of Albert's, in the one written form, on THE box of this gate that holds the rounds rule (ROUNDS_BOX).
+    A word on any other box of the section does not count. A "no" (written **Albert (D Mon YYYY, no):**) is not a yes and never matches. Oldest first."""
+    sec_want, phrase = ROUNDS_BOX[kind]; f = pathlib.Path(folder) / 'status.md'
+    if not f.is_file(): return []
+    sys.path.insert(0, str(REPO / 'scripts')); import engine
+    sec, out = None, []
+    for line in f.read_text().splitlines():
+        if line.startswith('## '):
+            h = re.match(r'## (\d+[a-z]?)\.', line); sec = h.group(1) if h else None; continue
+        b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
+        if not (b and sec == sec_want and phrase in b.group(2).lower()): continue
+        text = engine.ASKED.sub('', b.group(2))
+        for m in engine.ALBERT_WORD.finditer(text):
+            try: d = datetime.date(int(m.group(3)), engine.MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
+            except ValueError: continue
+            if engine.NOT_A_YES.match(m.group(4).strip()): continue
+            out.append((d.isoformat(), m.group(4).strip()))
+    return sorted(out)
+
+
+def round_check(folder, kind, new_round=False):
+    """The round rule for one gate: "at most N rounds, then Albert decides". One recorded yes-word of his on the gate's rounds box, dated on or after the
+    latest scored round before it, allows exactly ONE more round (contract C3). new_round=True asks about launching one more round today.
+    -> dict(rounds, limit, ok, need (the number of the first round with no word), word (the word that allows the newest extra round), box)."""
+    dates = round_dates(folder, kind)
+    if new_round:
+        sys.path.insert(0, str(REPO / 'scripts')); import clock
+        dates = dates + [clock.today().isoformat()]
+    limit = round_limit(); unused = rounds_box_words(folder, kind); used = None
+    for i in range(limit, len(dates)):                 # round i + 1 is beyond the limit: it needs its own word, dated on or after the round before it
+        pick = next((w for w in unused if w[0] >= dates[i - 1]), None)
+        if pick is None: return dict(rounds=len(dates), limit=limit, ok=False, need=i + 1, word=None, box=ROUNDS_BOX[kind])
+        unused.remove(pick); used = pick
+    return dict(rounds=len(dates), limit=limit, ok=True, need=None, word=used, box=ROUNDS_BOX[kind])
+
+
+def tool_saved(folder, kind, path):
+    """-> (True | False, why). A review file is evidence ONLY when its sha256 is the `report_sha256` of a gate_log row (verdict PASS or FIX FIRST) written by
+    `review.py save` for this video and kind, under the file name the row names (contract C5). A report typed by hand, or changed after it was saved, is not. A folder outside this repo's
+    content/ (the golden-case fixtures in a temp folder) is outside the rule: nothing could have been saved for it."""
+    folder = pathlib.Path(folder).resolve()
+    try: folder.relative_to((REPO / 'content').resolve())
+    except ValueError: return True, 'outside content/'
+    h = file_sha256(path)
+    for r in kind_rows(folder, kind, ('PASS', 'FIX FIRST')):
+        rep = (r.get('report') or '').strip()
+        if (r.get('report_sha256') or '').strip().lower() == h and (not rep or pathlib.Path(rep).name == pathlib.Path(path).name): return True, ''     # same bytes under the name the tool saved them as
+    return False, (f'{pathlib.Path(path).name} was not saved through the tool: no {kind} row of evals/gate_log.csv for this video holds its sha256 ({h[:12]}...). '
+                   f'A report typed by hand, edited after it was saved, or saved before the sha256 column existed does not count: python3 scripts/review.py launch {kind} content/{folder.name} --draft N')
+
+
+def stamp_block(folder, kind, scope=None, parent=None):
+    """The stamp block for a review of this kind, as ["Label: value", ...]: the six stamp lines, the "Scope:" line, and for the viewer test the "Brief sha:" line.
+    The ONLY place that says which lines a reviewer copies: the prompts say "copy the stamp block the brief gives you as your first lines" and name no number."""
+    lines = stamp_lines(folder) + [('Scope', 'full' if scope in (None, 'full') else f'changed-lines of {parent}')]
+    if kind == 'viewer': lines.append(('Brief sha', brief_sha(folder)))
+    return [f'{l}: {v}' for l, v in lines]
 
 
 def selftest():
@@ -366,7 +507,16 @@ def selftest():
         fr3 = v3 / 'audits' / '2026-01-03_fact_review_draft1.md'
         fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScreen sha: {sc2}\nFact integrity: PASS\n'); chk('screens as reviewed: current', review_status(v3)['state'] == 'current')
         (v3 / 'visuals' / 'spec.py').write_text('x = 2\n'); st3 = review_status(v3); chk('a screen card edited after the fact review: stalescreen', st3['state'] == 'stalescreen' and st3['note'])
-        fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScreen sha: none\nFact integrity: PASS\n'); chk('a review stamped before any screen existed is not stale', review_status(v3)['state'] == 'current')
+        fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScreen sha: none\nFact integrity: PASS\n'); st3 = review_status(v3)
+        chk('R24 a review stamped "Screen sha: none" is stale as soon as screen files exist', st3['state'] == 'stalescreen' and 'none' in st3['note'])
+        v4 = d / 'content' / '2026-01-05-n'; (v4 / 'audits').mkdir(parents=True); (v4 / 'script.md').write_text('a'); (v4 / 'claims.yaml').write_text('claims: []\n')
+        (v4 / 'audits' / '2026-01-05_fact_review_draft1.md').write_text(f'Script sha: {sha(v4 / "script.md")}\nClaims sha: {sha(v4 / "claims.yaml")}\nScreen sha: none\nFact integrity: PASS\n')
+        chk('R24 "Screen sha: none" while no screen file exists is current', review_status(v4)['state'] == 'current')
+        (v4 / 'visuals').mkdir(); (v4 / 'visuals' / 'spec.py').write_text('x = 1\n'); chk('R24 the same review is stale once spec.py exists', review_status(v4)['state'] == 'stalescreen')
+        (v4 / 'audits' / '2026-01-05_fact_review_draft1.md').rename(v4 / 'audits' / '2026-12-15_fact_review_draft1.md')
+        (v4 / 'audits' / '2026-12-15_fact_review_draft1.md').write_text(f'Script sha: {sha(v4 / "script.md")}\nClaims sha: {sha(v4 / "claims.yaml")}\nFact integrity: PASS\n')
+        st4 = review_status(v4); chk('R24 a review dated after 14 Dec with no Screen sha line is stale', st4['state'] == 'stalescreen' and 'no "Screen sha:" line' in st4['note'])
+        chk('stamp_block: six lines, Scope, and Brief sha for the viewer test', [x.split(':')[0] for x in stamp_block(v3, 'viewer')] == ['Script sha', 'Claims sha', 'Revision', 'Claims blob', 'Spoken sha', 'Screen sha', 'Scope', 'Brief sha'] and stamp_block(v3, 'fact')[-1] == 'Scope: full')
         fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nFact integrity: PASS\n'); st3 = review_status(v3); chk('an old review with no Screen sha line: current, with a note', st3['state'] == 'current' and 'Screen sha' in st3['note'])
         pr3 = v3 / 'audits' / '2026-01-03_pictures_review_draft1.md'; pr3.write_text(f'Script sha: {s3}\nScreen sha: {screen_sha(v3)}\nPictures review: FIX FIRST\n\nre-run\nPictures review: PASS\n')
         chk('pictures review verdict, last line counts', review_status(v3, 'pictures_review')['verdict'] is True and review_status(v3, 'pictures_review')['state'] == 'current')
@@ -389,6 +539,8 @@ def selftest():
 
 def main(a):
     if a == ['selftest']: return selftest()
+    if len(a) == 3 and a[0] == 'block' and a[1] in KIND_GLOBS:       # python3 pipeline/qa/versions.py block KIND FOLDER: the stamp block for that kind
+        print('\n'.join(stamp_block(a[2], a[1]))); return 0
     if len(a) != 2 or a[0] not in ('stamp', 'check'): sys.exit(__doc__)
     folder = pathlib.Path(a[1])
     if a[0] == 'stamp':
