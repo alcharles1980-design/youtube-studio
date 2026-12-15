@@ -3,6 +3,7 @@
 A faceless YouTube channel on companies, the people behind them and money disasters, built to earn views, subscribers and
 advertising income. Everything from topic research to the upload package is made in this repo and checked at fixed gates.
 - **Any agent or person starts at `AGENTS.md`.** The process is `channel/PRODUCTION_PROCESS.md`; the bar is `channel/QUALITY_STANDARD.md`.
+- **Cloud chats (added 14 Dec 2026, setup review):** the Claude Code hooks do not run there, so the commands are the enforcement: `python3 scripts/state.py show`, `python3 scripts/review.py launch`, `python3 scripts/approve.py record`, `bash scripts/ship.sh "<title>"`. Step 0 of AGENTS.md is `state.py show`; reading all of it takes about an hour, so read only what your stage needs.
 - **Run production:** `channel/ENGINE.md` (`python3 scripts/engine.py board`, then `next`). The board: `content/BOARD.md`.
 - **What every video must add, where its facts come from, and what each rule rests on:** `channel/VALUE.md`, `data/SOURCES.md` (`pipeline/facts/facts.py`), `channel/EVIDENCE.md`, `research/structure/README.md`.
 - **Who handles each stage, and how the agents are trained (on trial):** `channel/TEAM.md`, `evals/README.md`. Facts: each video's `claims.yaml`; checks between stages: `pipeline/qa/contract_check.py`.
@@ -34,11 +35,11 @@ AGENTS.md · GEMINI.md              universal entry point for ANY LLM
 .claude/  CLAUDE.md · settings.json
           hooks/ (8)               start · prompt (objective + correction detector) · pre/post-tool (guardrails, skill log)
                                    pre-compact · subagent-stop · stop (session → retro → urgent gate) · session-end (learn)
-          agents/ (13)             router planner researcher builder verifier reviewer archivist data-auditor
+          agents/ (28 here: 15 channel specialists + 13 template)  router planner researcher builder verifier reviewer archivist data-auditor
                                    quant-validator security-reviewer ui-tester skill-smith integrator
-          skills/ (10)             INDEX · BACKLOG · research writing design check handover retro skill-authoring
+          skills/ (23 here)        INDEX · BACKLOG · research writing design check handover retro skill-authoring
                                    integration-onboarding data-feed-onboarding agent-team-protocol
-          commands/ (20)           /new-session /resume /status /handover /handoff-bundle /new-project /new-skill
+          commands/ (22 here)       /new-session /resume /status /handover /handoff-bundle /new-project /new-skill
                                    /skills-review /retro /learn /new-integration /new-feed /health /check /sweep
                                    /experiment /validate /audit-data /costs /metrics
 learning/                          LOOP.md · retro.schema.json · retros/ · QUEUE (generated) · UPSTREAM · GUARDRAIL_IDEAS
