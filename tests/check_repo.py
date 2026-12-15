@@ -174,7 +174,7 @@ if yaml.safe_load((T / 'claims.yaml').read_text()).get('claims') != []: fails.ap
 
 # The skeleton and what is ours (channel/VALUE.md, channel/EVIDENCE.md, data/SOURCES.md, research/structure/; Albert, 14 Dec 2026:
 # "put this structure in place comprehensively so that it's followed every time").
-for tool in ('pipeline/facts/facts.py', 'pipeline/research/structure_study.py', 'pipeline/research/watch_notes.py'):
+for tool in ('pipeline/qa/fact_diff.py', 'pipeline/facts/facts.py', 'pipeline/research/structure_study.py', 'pipeline/research/watch_notes.py'):
     r = subprocess.run([sys.executable, str(ROOT / tool), 'selftest'], capture_output=True, text=True)
     if r.returncode: fails.append(f'{tool} selftest fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-400:])
 r = subprocess.run([sys.executable, str(ROOT / 'pipeline/research/structure_study.py'), 'validate'], capture_output=True, text=True)

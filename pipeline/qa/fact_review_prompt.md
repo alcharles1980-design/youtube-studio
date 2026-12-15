@@ -11,6 +11,7 @@ supported, because `pipeline/qa/fact_diff.py` sees numbers and not claims made i
 `contract_check.py` and `scripts/pre_albert.py` FAIL from the voice stage on when the newest fact review has no verdict `Fact integrity: PASS`
 (the old "Facts: OK" / "Facts: PASS" still count in old files), or its Script sha or Claims sha is not the file now. When `contract_check.py`
 prints LEDGER-CHANGED, give the reviewer those claims rows to open again: they were edited after the ledger the last review was given.
+**Added 15 Dec 2026 (Spoken sha):** the stamp has a fifth line, `Spoken sha: <12 hex>`; the reviewer echoes FIVE lines (Script sha, Claims sha, Revision, Claims blob, Spoken sha). This review judges the spoken text AND the Sources section, so the Spoken sha does not keep it current: it needs the full Script sha, as before. After a notes-only change that follows a passing cold review, the cold review stands if `fact_diff.py` shows 0 gone / 0 new and a fact review stamped with the new full sha passes (a short confirmation round is enough).
 
 ---
 You are checking the facts of a YouTube narration script, cold. You did not write it. Do not edit files.

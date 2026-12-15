@@ -4,7 +4,7 @@ A flow rewrite must change HOW a thing is said, never WHAT is claimed. This list
 percentage, date, name and quote that appears in one version of the spoken script but not the other, with the
 sentence it sits in, so a person (or the fact reviewer) can confirm each change was intended.
 
-usage:  python fact_diff.py OLD NEW
+usage:  python fact_diff.py OLD NEW   (also: python fact_diff.py selftest)
         OLD / NEW = a script.md path, or git:REV:path (e.g. git:HEAD~3:content/x/script.md)
 Exit code 1 if anything changed (so it can gate a pipeline); 0 if the facts are identical.
 """
@@ -79,6 +79,31 @@ def sources(md):
     return [l for l in s[1].splitlines() if l.strip()] if len(s) > 1 else []
 
 
+INTRO = re.compile(r'(?:\b(?:said|spoken|spoke|voiced|read|reads|says|said now|now said|now reads|now says|now|spoken now)\s+as|\bnow(?: reads| says| said)?|\bspoken:)\s*[:,]?\s*$', re.I)
+
+
+def _words(s):
+    return re.sub(r"[^a-z0-9$%' ]+", ' ', s.lower().replace('\u2019', "'").replace('\u201c', '"').replace('\u201d', '"')).split()
+
+
+def sources_quotes_not_spoken(md, min_words=4):
+    """15 Dec 2026. Double-quoted fragments of min_words+ words in the Sources section that the note introduces as SPOKEN ("said as",
+    "spoken as", "now reads", "now ...", "spoken:" just before the opening quote) and that do not occur in the spoken text: a Sources
+    note that quotes narration the script no longer says (a rewrite that left the note behind). Quotes of filings and speeches carry no such
+    introduction and are left alone (the 6+ word quotes of this video's Sources were 127; 33 of them are filing wording, so a plain
+    length rule floods). Compared as lower-case words with punctuation dropped; a fragment with "..." is checked piece by piece.
+    -> list of (fragment, Sources line)."""
+    spk = ' ' + ' '.join(_words(' '.join(spoken(md)))) + ' '
+    out = []
+    for line in sources(md):
+        for m in re.finditer(r'"([^"]+)"', line):
+            if not INTRO.search(line[max(0, m.start() - 40):m.start()]): continue
+            for piece in re.split(r'\.{2,}|\u2026', m.group(1)):
+                w = _words(piece)
+                if len(w) >= min_words and ' ' + ' '.join(w) + ' ' not in spk: out.append((piece.strip(), line))
+    return out
+
+
 def main(old, new):
     O, N = read(old), read(new)
     so, sn = set(sources(O)), set(sources(N))
@@ -100,11 +125,30 @@ def main(old, new):
     for l in src_changed:
         rep.append(('- removed: ' if l in so else '- added: ') + l[:200])
     rep.append('')
+    rep.append('## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)')
+    sq = sources_quotes_not_spoken(N)
+    for frag, line in sq: rep.append(f'- WARN "{frag[:120]}": in `{line[:100]}`')
+    if not sq: rep.append('- none')
+    rep.append('')
     rep.append('Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");')
     rep.append('this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.')
     print('\n'.join(rep))
     return 1 if (gone or added or src_changed) else 0
 
 
+def selftest():
+    base = '# t\n\n## Hook\n[note] It sold more than it ever had before. Huang spoke for the company.\n\n## Sources\n'
+    ok = lambda src: sources_quotes_not_spoken(base + src)
+    bad = []
+    if ok('- Hook: said as "It sold more than it ever had" (c1)\n'): bad.append('a spoken quote that is in the script was flagged')
+    if [f for f, _ in ok('- Hook: said as "It sold less than it ever had" (c1)\n')] != ['It sold less than it ever had']: bad.append('a said-as quote the script does not say was not flagged')
+    if not ok('- Hook: now "Huang spoke for the whole company" (c1)\n'): bad.append('"now" intro not flagged')
+    if ok('- Hook: the 10-K says "which it sold less than it ever had before" (c1)\n'): bad.append('a filing quote with no spoken intro was flagged')
+    if ok('- Hook: said as "It sold" (c1)\n'): bad.append('a fragment under 4 words was flagged')
+    if ok('- Hook: said as "It sold more ... Huang spoke for the company" (c1)\n'): bad.append('an ellipsis fragment with both pieces spoken was flagged')
+    if ok('- Hook: said as "It sold more than it ever had before" and not "sold nothing at all today" (c1)\n'): bad.append('a later quote with no intro was flagged')
+    print('fact_diff selftest:', 'PASS' if not bad else 'FAIL ' + '; '.join(bad)); return 1 if bad else 0
+
+
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1], sys.argv[2]))
+    sys.exit(selftest() if sys.argv[1:] == ['selftest'] else main(sys.argv[1], sys.argv[2]))

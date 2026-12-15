@@ -9,6 +9,9 @@ the scriptwriter and the showrunner edited claims `says` and the check compared 
                                                  "Revision:" and "Claims blob:" in the brief; the reviewer echoes them at the top
                                                  of the saved review. ("Claims blob:" is `git hash-object -w claims.yaml`: the
                                                  ledger as the reviewer saw it, kept in git's object store.)
+  (15 Dec 2026) "Spoken sha:" = sha of the spoken text alone (spoken_text(): what prep_lines.py voices). A fifth stamp line. The cold
+  review (scorecard) and the viewer test judge the spoken text, so they stay current ('current-spoken') while it matches, even
+  after a notes-only edit changes the Script sha. The fact review also judges Sources: it needs the full Script sha.
   python3 pipeline/qa/versions.py selftest       throw-away git repo test of the ledger comparison and the newest-file rule
   python3 pipeline/qa/versions.py check FOLDER   the newest audits/*fact_review*.md and *scorecard*.md: does the
                                                  "Script sha:" match the script now, does a fact review's "Claims sha:" match the
@@ -29,12 +32,37 @@ TRACKED = ['script.md', 'claims.yaml', 'visuals/spec.py', 'visuals/hook_page.py'
 SHA = re.compile(r'^\W*Script sha:\s*([0-9a-f]{7,64})\b', re.I | re.M)
 CSHA = re.compile(r'^\W*Claims sha:\s*([0-9a-f]{7,64})\b', re.I | re.M)
 BLOB = re.compile(r'^\W*Claims blob:\s*([0-9a-f]{7,64})\b', re.I | re.M)
+SPOKEN = re.compile(r'^\W*Spoken sha:\s*([0-9a-f]{7,64})\b', re.I | re.M)
 REV = re.compile(r'^\W*Revision:\s*([0-9a-f]{6,40})\b', re.I | re.M)
 
 
 def sha(path):
     p = pathlib.Path(path)
     return hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.is_file() else None
+
+
+def spoken_text(script_path):
+    """Exactly the spoken text of a script (15 Dec 2026): the same extraction as pipeline/voice/prep_lines.py: from the first "## "
+    heading up to "## Changes" / "## Sources"; only lines of the form "[picture note] spoken words" count (the title, the intro and the
+    headings are not spoken); the picture note and any other [square-bracket] note are removed; whitespace normalised to single spaces.
+    A notes-only edit (header, Sources, Changes, picture notes) leaves it, and so the Spoken sha, unchanged. '' when the file is missing."""
+    p = pathlib.Path(script_path)
+    if not p.is_file(): return ''
+    s = p.read_text()
+    m = re.search(r'^## ', s, re.M)
+    s = s[m.start():] if m else ''
+    s = s.split('\n## Changes')[0].split('\n## Sources')[0]
+    out, sec = [], None
+    for line in s.splitlines():
+        if line.startswith('## '): sec = line[3:]; continue
+        m = re.match(r'\[([^\]]*)\]\s*(.*)', line)
+        if m and sec: out.append(re.sub(r'\[[^\]]*\]', ' ', m.group(2)))
+    return ' '.join(' '.join(out).split())
+
+
+def spoken_sha(path):
+    p = pathlib.Path(path)
+    return hashlib.sha256(spoken_text(p).encode()).hexdigest()[:12] if p.is_file() else None
 
 
 def stamps(folder):
@@ -96,22 +124,29 @@ VIEWER = ('value_review', 'viewer_test')
 def review_status(folder, key='fact_review'):
     """-> dict(file, state, stamp, now, revision, claims_stamp, claims_now, blob, verdict, verdict_note).
     state: 'none' (no such review), 'unstamped' (no Script sha), 'stale' (another script), 'noclaims' / 'staleclaims' (a fact review with no
-    Claims sha, or of another ledger), 'current'. verdict: True, False or None (see verdict())."""
+    Claims sha, or of another ledger), 'current', 'current-spoken' (scorecard and viewer test only, 15 Dec 2026: the full Script sha differs
+    but the "Spoken sha:" matches, so only notes changed, which nobody hears; `note` says so). A fact review judges the Sources section
+    too: it needs the full Script sha, whatever its Spoken sha. A review with no Spoken sha line is judged on the full sha alone.
+    verdict: True, False or None (see verdict())."""
     k = 'value_review' if key in VIEWER else key
     f = newest(folder, VIEWER if k == 'value_review' else key)
     folder = pathlib.Path(folder)
-    now, cnow = sha(folder / 'script.md'), sha(folder / 'claims.yaml')
-    if f is None: return dict(file=None, state='none', stamp=None, now=now, revision=None, claims_stamp=None, claims_now=cnow, blob=None, verdict=None, verdict_note='')
+    now, cnow, snow = sha(folder / 'script.md'), sha(folder / 'claims.yaml'), spoken_sha(folder / 'script.md')
+    if f is None: return dict(file=None, state='none', note='', spoken_stamp=None, spoken_now=snow, stamp=None, now=now, revision=None, claims_stamp=None, claims_now=cnow, blob=None, verdict=None, verdict_note='')
     text = f.read_text(errors='ignore')
     m, r, c, b = SHA.search(text), REV.search(text), CSHA.search(text), BLOB.search(text)
     stamp = m.group(1).lower() if m else None
     cs = c.group(1).lower() if c else None
     same = lambda a, z: bool(a and z and (z.startswith(a) or a.startswith(z)))
     state = 'unstamped' if not stamp else 'stale' if not same(stamp, now) else 'current'
+    sp = SPOKEN.search(text); spoken_stamp = sp.group(1).lower() if sp else None; snote = ''
+    if state in ('stale', 'unstamped') and k in ('scorecard', 'value_review') and same(spoken_stamp, snow):
+        state = 'current-spoken'
+        snote = f'full Script sha {stamp or "-"} is not the script now ({now}), but the Spoken sha {spoken_stamp} matches: only notes changed, the spoken text is the one reviewed'
     if state == 'current' and k == 'fact_review' and cnow:
         state = 'noclaims' if not cs else 'staleclaims' if not same(cs, cnow) else 'current'
     v, note = verdict(k, text)
-    return dict(file=f, state=state, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
+    return dict(file=f, state=state, note=snote, spoken_stamp=spoken_stamp, spoken_now=snow, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
                 blob=b.group(1).lower() if b else None, verdict=v, verdict_note=note)
 
 
@@ -218,6 +253,23 @@ def selftest():
         b2.write_text('Score 90 of 100\n90/100 Fact integrity: PASS\n'); chk('N7 loose fallback warns', 'WARN' in review_status(v, 'scorecard')['verdict_note'])
         a10.write_text(f'Fact integrity: FAIL\nScript sha: {ss}\n\nre-run: Fact integrity: PASS\n'); chk('N6 last fact-review verdict', review_status(v)['verdict'] is True)
         (v / 'audits' / '2026-01-01_value_review_x.md').write_text('Viewer test: FIX FIRST\n\nre-run: Viewer test PASS\n'); chk('viewer test re-run', review_status(v, 'value_review')['verdict'] is True)
+        # 15 Dec 2026: Spoken sha. A notes-only edit keeps the cold review and viewer test current; a spoken edit, a fact review and an old review do not.
+        v2 = d / 'content' / '2026-01-02-s'; (v2 / 'audits').mkdir(parents=True); sc = v2 / 'script.md'
+        base = '# T\n\nintro\n\n## Hook\n[box x] It held 176 billion dollars.\n\n## Sources\n- a\n'
+        sc.write_text(base); sp = spoken_sha(sc); chk('spoken text', spoken_text(sc) == 'It held 176 billion dollars.')
+        sc.write_text(base.replace('intro', 'intro two').replace('- a', '- a (re-read)').replace('[box [x]]', '[other note]')); chk('notes-only edit keeps the Spoken sha', spoken_sha(sc) == sp)
+        sc.write_text(base.replace('176', '177')); chk('a spoken edit changes it', spoken_sha(sc) != sp)
+        sc.write_text(base); full = sha(sc)
+        (v2 / 'claims.yaml').write_text('claims: []\n'); cs2 = sha(v2 / 'claims.yaml')
+        sg = v2 / 'audits' / '2026-01-02_scorecard_a.md'; vr = v2 / 'audits' / '2026-01-02_value_review_a.md'; fr = v2 / 'audits' / '2026-01-02_fact_review_a.md'
+        sg.write_text(f'Script sha: {full}\nSpoken sha: {sp}\nScore: 90/100, fact integrity PASS\n'); vr.write_text(f'Script sha: {full}\nSpoken sha: {sp}\nViewer test: PASS\n')
+        fr.write_text(f'Script sha: {full}\nSpoken sha: {sp}\nClaims sha: {cs2}\nFact integrity: PASS\n')
+        sc.write_text(base.replace('- a', '- a (re-read)'))
+        chk('scorecard current-spoken', review_status(v2, 'scorecard')['state'] == 'current-spoken' and review_status(v2, 'scorecard')['note'])
+        chk('viewer test current-spoken', review_status(v2, 'value_review')['state'] == 'current-spoken')
+        chk('fact review needs the full sha', review_status(v2)['state'] == 'stale')
+        sg.write_text(f'Script sha: {full}\nScore: 90/100, fact integrity PASS\n'); chk('old review without Spoken sha: full sha only', review_status(v2, 'scorecard')['state'] == 'stale')
+        sc.write_text(base.replace('176', '177')); sg.write_text(f'Script sha: {full}\nSpoken sha: {sp}\nScore: 90/100, fact integrity PASS\n'); chk('spoken edit makes the scorecard stale', review_status(v2, 'scorecard')['state'] == 'stale')
         print('versions selftest:', 'PASS' if not bad else 'FAIL ' + '; '.join(bad)); return 0 if not bad else 1
     finally: REPO = keep; shutil.rmtree(d, ignore_errors=True)
 
@@ -230,9 +282,9 @@ def main(a):
         for n, h in stamps(folder).items(): print(f'{n:22} {h or "(missing)"}')
         blob = git('hash-object', '-w', str((folder / 'claims.yaml').resolve())).stdout.strip() if (folder / 'claims.yaml').is_file() else ''
         print(f'\nScript sha: {sha(folder / "script.md")}\nClaims sha: {sha(folder / "claims.yaml")}')
-        print('Revision: ' + git('rev-parse', '--short', 'HEAD').stdout.strip() + f'\nClaims blob: {blob}')
+        print('Revision: ' + git('rev-parse', '--short', 'HEAD').stdout.strip() + f'\nClaims blob: {blob}\nSpoken sha: {spoken_sha(folder / "script.md")}')
         if claims_uncommitted(folder): print('\nWARN: claims.yaml has uncommitted changes: "Revision:" does not hold this ledger; the reviewer is bound to the "Claims blob:" line, so give it exactly that.')
-        print('\nPut these four lines in the reviewer\'s brief BEFORE launch; the reviewer echoes them at the top of the saved review.')
+        print('\nPut these five lines in the reviewer\'s brief BEFORE launch; the reviewer echoes them at the top of the saved review.')
         return 0
     bad = 0
     for key in ('fact_review', 'scorecard', 'value_review'):
@@ -240,7 +292,8 @@ def main(a):
         if s['state'] == 'none': print(f'{key}: no file in audits/'); bad += 1; continue
         print(f"{key}: {s['file'].name}: {s['state'].upper()} (stamp {s['stamp'] or '-'}, script now {s['now']}; claims stamp {s['claims_stamp'] or '-'}, now {s['claims_now']}; revision {s['revision'] or '-'}); verdict: {s['verdict_note'] or '-'} -> "
               + {True: 'PASS', False: 'NOT A PASS', None: 'NOT FOUND'}[s['verdict']])
-        bad += s['state'] != 'current' or s['verdict'] is not True
+        bad += s['state'] not in ('current', 'current-spoken') or s['verdict'] is not True
+        if s['note']: print('  NOTE: ' + s['note'])
         if key == 'fact_review' and (s['blob'] or s['revision']):
             ids, note = ledger_changed(folder, s['revision'], s['blob'])
             print(f"  LEDGER-CHANGED since {'blob ' + s['blob'] if s['blob'] else 'revision ' + s['revision'] + ' (WARN: an old review with no Claims blob line; HEAD-at-stamp may already hold the edits)'}: " + (', '.join(ids) if ids else 'none') + (f' ({note})' if note else ''))

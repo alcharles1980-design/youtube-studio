@@ -50,7 +50,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
 - [x] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names): 14 Dec 2026, the 5 hook rows unchanged from 5b to 5d
-- [x] Hook voiced: passages joined (V13 trial, for Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16.0 LUFS; listen check on the hook (audits/2026-12-14_hook_listen_joined.md)
+- [x] Hook voiced: passages joined (V13 trial; becomes standard only on his word), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16.0 LUFS; listen check on the hook (audits/2026-12-14_hook_listen_joined.md)
 - [x] `visuals/hook_page.py` built: a fast montage (R1, P26), the 7-10 s comparison held ~3 s (P27); stills every 0.5 s from 5 to 13 s and every second 0-44 s looked at (to scale, in frame, no partial numbers); NVIDIA wordmark at 0-1.5 s (visuals/logos/SOURCES.md)
 - [x] `render_video.py --opening` made the opening test; the hook-only cut (0-25.2 s) is what goes to Albert, because 25-45 s is the old body (rebuilt after his yes)
 - [x] `python3 scripts/pre_albert.py content/2026-12-14-nvidia-jensen-huang --opening <hook cut>` PASS (14 Dec 2026; one WARN: hook_sentences.json predates the "say" field)

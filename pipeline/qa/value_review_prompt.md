@@ -8,6 +8,7 @@ review. Replace `<video>` with the folder name. It adds a result beside the scor
 blob) in the brief. The reviewer starts its report with those four lines exactly, and ends with one line
 `Viewer test: PASS` or `Viewer test: FIX FIRST`. Save it as `audits/<date>_value_review_<draft>.md`.
 `scripts/pre_albert.py` checks the sha and that verdict line (`contract_check.py` checks the fact review's verdict only).
+**Added 15 Dec 2026 (Spoken sha):** the stamp now has a fifth line, `Spoken sha: <12 hex>`; the reviewer echoes FIVE lines (Script sha, Claims sha, Revision, Claims blob, Spoken sha). The viewer test judges the spoken text, so it stays current while the Spoken sha matches after a notes-only edit; `pre_albert.py` prints which sha applied.
 
 ---
 You are a first-time viewer: an adult who is curious about money and the stock market and has no finance training.

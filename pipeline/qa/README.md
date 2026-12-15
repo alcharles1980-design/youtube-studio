@@ -21,3 +21,13 @@ Version stamps: BEFORE launching a fact review, scorecard or viewer test, the sh
 Not done here (the audit marks them later): `seam_stills.py` does not film the hook page (it needs the hook's own `hook.html` probe, about
 two more minutes of filming at 5 frames a second; `pace_check.py --opening` on the opening test measures the hook instead); row 7 (steps
 anchored to word timings), row 10 (bounding-box pass).
+
+## 15 Dec 2026: which reviews a notes-only edit makes stale (our reading; Albert has not ruled otherwise)
+A notes-only edit to `script.md` (the header, the Sources or Changes sections, picture notes in square brackets) changes the "Script sha" but not one spoken word. Wording nobody hears must not force new scored rounds.
+- `versions.py stamp` prints a fifth line, "Spoken sha:" = sha of `spoken_text()`: what `pipeline/voice/prep_lines.py` voices (from the first `## ` heading to `## Sources` / `## Changes`, the narration after each `[picture note]`, notes removed, whitespace normalised).
+- The cold review (scorecard) and the viewer test judge the spoken text: they stay current ('current-spoken') while the "Spoken sha" matches, even if the full "Script sha" differs. `scripts/pre_albert.py` accepts this and prints which sha applied. (`contract_check.py` only checks the fact review.)
+- The fact review judges the spoken text AND the Sources section: it needs the full "Script sha" (and "Claims sha"), as before.
+- A notes-only change after a passing cold review therefore needs: `fact_diff.py` 0 gone / 0 new, plus a fact review stamped with the new full sha (a short confirmation round is fine). Any spoken change makes every review stale, as before.
+- A review with no "Spoken sha" line (all older ones) is judged on the full sha alone.
+- `fact_diff.py` has a new section "SOURCES QUOTES NOT IN THE SCRIPT" (WARN): double-quoted fragments of 4+ words in Sources introduced as spoken ("said as", "spoken as", "spoken:", "now", "now reads") that the narration does not say. Quotes of filings and speeches carry no such introduction and are not listed (a plain 6+ word rule listed 33 filing quotes on the NVIDIA script).
+- Tests: `versions.py selftest`, `fact_diff.py selftest`, golden `evals/golden/spoken_sha.yaml`, `tests/test_pre_albert.py`.
