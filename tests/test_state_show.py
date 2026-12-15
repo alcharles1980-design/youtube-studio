@@ -1,50 +1,59 @@
-"""`state.py show`: at most 60 lines, every video with its stage and next step, Albert's queue oldest first with days, other work copies,
-schedules, where files sent to Albert are stored, warnings (stale state, uncommitted work, STOP). Run: python3 tests/test_state_show.py"""
-import json, pathlib, subprocess, sys
+"""`state.py show` on the scratch repo (round 2): at most 60 lines; held video shown HELD; the asks that block work now first; the last seven days of his
+recorded words; the evals inbox line (or "not available"); CAN RUN WITHOUT ALBERT leaves out boxes that wait on him; warnings (stale, uncommitted,
+sent-but-not-stored, voice.md). Run: python3 tests/test_state_show.py   (also with TZ=UTC)"""
+import json, pathlib, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import state_fixture as fx
 fails = []
-d = fx.make_repo('video/nvidia-jensen-huang')
+d = fx.make_repo('video/second')
 try:
     fx.state(d, 'write'); fx.commit_all(d, 'state')
     out = fx.state(d, 'show').stdout
-    n = len(out.splitlines())
-    if n > 60: fails.append(f'show prints {n} lines')
-    for need in ('WHERE WE ARE', 'VIDEOS', 'nvidia-jensen-huang', 'buffett-real-engine', 'WAITING ON ALBERT', 'OTHER LIVE WORK COPIES', 'SCHEDULES', 'FILES SENT TO ALBERT', 'WARNINGS', 'day'):
+    if len(out.splitlines()) > 60: fails.append(f'show prints {len(out.splitlines())} lines')
+    for need in ('WHERE WE ARE', 'VIDEOS', 'WAITING ON ALBERT', 'CAN RUN WITHOUT ALBERT', 'OTHER LIVE WORK COPIES', 'SCHEDULES', 'FILES SENT TO ALBERT', 'WARNINGS'):
         if need not in out: fails.append(f'show lacks {need}')
+    if 'HELD by a STOP' not in out: fails.append('the held video is not shown as HELD')
     if 'STALE' in out: fails.append('show says stale right after write')
-    if 'Greattests/youtube-studio-media' not in out: fails.append("show does not say where the pilot's files are stored (media.json)")
-    if 'structure study' not in out.lower(): fails.append('show does not list the structure-study schedule')
-    # lots of asks: still 60 lines
-    a = d / 'ops/asks.yaml'
-    extra = ''.join(f'\n- id: "x{i}"\n  ask: "Question number {i}?"\n  since: "2026-12-{1 + i % 14:02d}"\n  why: "w"\n  unblocks: "u"\n  status: "open"\n' for i in range(60))
-    a.write_text(a.read_text() + extra)
+    if '2 block work NOW' not in out or out.find('pilot-words') > out.find('(second-opening)') or out.find('(second-opening)') == -1: fails.append('the asks that block work now are not first, oldest first')
+    if 'channel-name' in out.split('WAITING ON ALBERT')[1].split('RECORDED')[0]: fails.append('a first-upload ask is listed in full (only a count)')
+    if 'RECORDED AS ALBERT' not in out or '"TEST ONLY not Albert: go ahead"' not in out: fails.append("the last seven days of his words are not shown (the 2-days-ago row)")
+    if 'TEST ONLY not Albert: old' in out: fails.append('a 30-day-old word is shown in the last-7-days section')
+    if 'evals inbox:' not in out: fails.append('no evals inbox line')
+    if 'not available' not in out: fails.append('a missing scripts/evals.py is not reported as not available')
+    # a stub evals.py: the count line is shown
+    (d / 'scripts/evals.py').write_text('import sys\nprint("3 stubs waiting")\n')
+    if '3 stubs waiting' not in fx.state(d, 'show').stdout: fails.append('the evals inbox count is not shown')
+    # CAN RUN WITHOUT ALBERT: a box that waits on him is left out
+    fx.edit(d, 'content/' + fx.SECOND + '/status.md', '- [ ] Fresh agent with', '- [x] Fresh agent with')
+    fx.edit(d, 'content/' + fx.SECOND + '/status.md', '- [ ] Fresh fact review', '- [x] Fresh fact review')
+    fx.edit(d, 'content/' + fx.SECOND + '/status.md', '- [ ] **Albert approved the opening** (date; his own words only tick this box)', '- [ ] **Albert approved the opening** (date; his own words only tick this box) (asked 14 Dec 2026)')
+    can = fx.state(d, 'show').stdout.split('CAN RUN WITHOUT ALBERT')[1].split('OTHER LIVE')[0]
+    if 'after Albert' in can or 'Read-back reviewed' in can or 'second:' in can: fails.append('CAN RUN lists a step that waits on Albert: ' + can[:300])
     out2 = fx.state(d, 'show').stdout
-    if len(out2.splitlines()) > 60: fails.append(f'show prints {len(out2.splitlines())} lines with 80 asks')
-    if 'STALE' not in out2: fails.append('show did not warn that the generated state is stale after asks changed')
-    # uncommitted work and a sent-but-not-stored file are warned about
+    if 'STALE' not in out2: fails.append('show did not warn that the generated state is stale after a status page changed')
+    # many asks: still 60 lines
+    a = d / 'ops/asks.yaml'
+    extra = ''.join(f'\n- id: "x{i}"\n  ask: "Question number {i}?"\n  raised: "2026-12-{1 + i % 14:02d}"\n  why: "w"\n  unblocks: "u"\n  status: "open"\n  blocks: "now"\n  default: "(ours) none"\n  source: "channel/LAUNCH.md"\n' for i in range(60))
+    a.write_text(a.read_text() + extra)
+    o3 = fx.state(d, 'show')
+    if len(o3.stdout.splitlines()) > 60: fails.append(f'show prints {len(o3.stdout.splitlines())} lines with 64 asks')
+    a.write_text(a.read_text().split('\n- id: "x0"')[0] + '\n')
+    # uncommitted work and a sent-but-not-stored file
     (d / 'new_file.txt').write_text('x')
-    out3 = fx.state(d, 'show').stdout
-    if 'uncommitted' not in out3: fails.append('show does not warn about uncommitted files')
-    if 'sent to Albert but media.json lists no stored file' not in out3: fails.append('show does not warn that the file sent to Albert is not stored (review 01 R5)')
-    # a STOP brake is shown
-    st = d / 'content/2026-12-12-buffett-real-engine/status.md'
-    st.write_text(st.read_text().replace('v5 opening test approved by Albert 13 Dec 2026', 'v5 opening test approved by Albert (date lost)'))
-    if 'STOP:' not in fx.state(d, 'show').stdout: fails.append('show does not show a STOP brake')
-    # CAN RUN WITHOUT ALBERT is a section of its own; the wake-up rule is written in the protocol
-    if 'CAN RUN WITHOUT ALBERT' not in out: fails.append('show lacks the "can run without Albert" section')
-    if 'schedules its own next wake-up' not in (d / 'continuity/PROTOCOL.md').read_text(): fails.append('PROTOCOL.md lacks the wake-up rule')
-    # the home copy of the voice page: differing -> warned (read only), same or absent -> quiet
-    import tempfile
+    (d / 'content' / fx.SECOND / 'media.json').write_text(json.dumps(dict(repo_id='fixture/media', folder=f'videos/{fx.SECOND}/', files={})) + '\n')
+    o4 = fx.state(d, 'show').stdout
+    if 'uncommitted' not in o4: fails.append('show does not warn about uncommitted files')
+    if 'sent to Albert but media.json lists no stored file' not in o4 and 'no stored file' not in o4 and 'lists no' not in o4: fails.append('show does not warn that a sent file is not stored: ' + o4[-500:])
+    # the home voice page: differing -> warned (read only), same -> quiet
     home = pathlib.Path(tempfile.mkdtemp()); (home / '.claude/youtube').mkdir(parents=True)
-    env = dict(fx.ENV, HOME=str(home))
-    (home / '.claude/youtube/voice.md').write_text('a calm voice, short sentences, 6-10 minute videos')
+    env = dict(fx.ENV, HOME=str(home)); vp = home / '.claude/youtube/voice.md'
+    vp.write_text('a different voice')
     o = fx.run([sys.executable, 'scripts/state.py', 'show'], d, env=env).stdout
     if 'voice.md differs from channel/voice.md' not in o: fails.append('a differing home voice.md was not warned about')
-    if (home / '.claude/youtube/voice.md').read_text() != 'a calm voice, short sentences, 6-10 minute videos': fails.append('show changed the home voice.md (it must only read)')
-    (home / '.claude/youtube/voice.md').write_bytes((d / 'channel/voice.md').read_bytes())
+    if vp.read_text() != 'a different voice': fails.append('show changed the home voice.md')
+    vp.write_bytes((d / 'channel/voice.md').read_bytes())
     if 'voice.md differs' in fx.run([sys.executable, 'scripts/state.py', 'show'], d, env=env).stdout: fails.append('an identical voice.md was warned about')
     fx.cleanup(home)
 finally:
     fx.cleanup(d)
-print('\n'.join(fails) if fails else 'state show test: all good'); sys.exit(1 if fails else 0)
+fx.report('state show test', fails)

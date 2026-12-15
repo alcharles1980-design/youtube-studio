@@ -17,8 +17,13 @@ case "${1:-start}" in
     chk() { if eval "$2"; then echo "  ✓ $1"; else echo "  ✗ $1"; MISS=1; fi; }
     echo "Handoff checklist for branch $SLUG:"
     chk "session file exists"                 "[ -f '$SF' ]"
-    # Freshness is CONTENT, never file times (a fresh clone gives every file today's time): the generated files must equal what the engine and git say now
-    if [ -f "$ROOT/scripts/engine.py" ] && [ -f "$ROOT/scripts/state.py" ] && [ -f "$ROOT/channel/CONTENT_GUIDE.md" ]; then chk "generated state is current (scripts/state.py check)" "python3 '$ROOT/scripts/state.py' check >/dev/null 2>&1"; fi
+    # Freshness is CONTENT, never file times (a fresh clone gives every file today's time): the generated files must equal what the engine and git say now,
+    # and the session file must carry an objective and a task. Nothing here writes a tracked file (contract C9): `end` only reads.
+    if [ -f "$ROOT/scripts/engine.py" ] && [ -f "$ROOT/scripts/state.py" ] && [ -f "$ROOT/channel/CONTENT_GUIDE.md" ]; then
+      STATE_OUT=$(python3 "$ROOT/scripts/state.py" check 2>&1); STATE_RC=$?
+      chk "generated state is current and the session has an objective (scripts/state.py check)" "[ $STATE_RC -eq 0 ]"
+      [ $STATE_RC -ne 0 ] && echo "$STATE_OUT" | sed 's/^/      /'
+    fi
     chk "Next step filled in"                 "awk '/^## Next step/{f=1;next} /^## /{f=0} f && /[A-Za-z]/' '$SF' | grep -qv '<exact'"
     chk "state.json exists"                   "[ -f '${SF%.md}.state.json' ]"
     # the newest retro's work fingerprint must equal the repo's now, or nothing changed since the session started (same rule as the Stop hook)
@@ -27,12 +32,13 @@ case "${1:-start}" in
 try: print(json.loads(sys.stdin.read()).get('fingerprint',''))
 except Exception: print('')" 2>/dev/null)
     chk "retro written for the work as it is now" "[ '$FPNOW' = '$FPRETRO' ] || [ '$FPNOW' = '$FPSTART' ]"
-    python3 "$ROOT/scripts/learn.py" --check-urgent >/dev/null 2>&1; U=$?
+    python3 "$ROOT/scripts/learn.py" --check-urgent --dry-run >/dev/null 2>&1; U=$?      # --dry-run: a check never writes a file
     chk "no urgent learning items"             "[ $U -ne 3 ]"
     END_CMD=$(adapter session_end)
     if [ -n "$END_CMD" ]; then chk "repo's own hand-off check ($END_CMD)" "(cd '$ROOT' && bash -c \"$END_CMD\" >/dev/null 2>&1)"; fi
     chk "nothing uncommitted"                 "[ -z \"\$(git -C '$ROOT' status --porcelain -- . ':!sessions/ledger' ':!sessions/logs')\" ]"
-    ledger session_end_manual "missing=$MISS"
+    # the ledger is an untracked work log (sessions/ledger is git-ignored); where it is still tracked, `end` does not write it, so a clean tree stays clean
+    git -C "$ROOT" check-ignore -q "sessions/ledger/$SLUG.csv" 2>/dev/null && ledger session_end_manual "missing=$MISS"
     [ $MISS = 0 ] && echo "Handoff complete." || { echo "Incomplete: see continuity/PROTOCOL.md."; exit 1; }
     ;;
   status)

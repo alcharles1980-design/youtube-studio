@@ -5,52 +5,104 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 ## Videos
 | Video | Stage (first open box) | Next step | Who | Boxes done / open / waived |
 |---|---|---|---|---|
-| [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION... | Albert | 47 / 12 / 2 |
+| [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 12 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4. Script cold review (gate 4) | Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity... | Albert | 29 / 63 / 1 |
 
-## Waiting on Albert now
-- [10 Dec 2026] (financial-promotion-check) Have you checked your own country's financial-promotion rules for this channel?
-- [11 Dec 2026] (cadence) Two or three long videos a week, or one long video and three Shorts?
-- [13 Dec 2026] (advanced-features) Request Advanced features (ID or video verification) the same day you create the channel.
-- [13 Dec 2026] (audit-pilot-v6) Audit the pilot v6 against the new standard (full ledger, four reviewers): yes or no?
-- [13 Dec 2026] (channel-settings) Confirm the channel settings: not made for kids, Education, English, hold doubtful comments, three playlists, automatic dubbing off.
-- [13 Dec 2026] (create-channel) Create the YouTube channel and claim @CapitalUnwrapped (the one-time list in channel/LAUNCH.md).
-- [13 Dec 2026] (end-card-hold) Is the end card held for 15 to 20 seconds, yes or no?
-- [13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? If not, which topic is third (the order says 31, SpaceX; LAUNCH.md recommends 33, Berkshire after Buffett)?
-- [13 Dec 2026] (on-trial-items) Confirm, change or set a review date for what is on trial: the engine and its starting values, gate 11b, the specialist team, the claims ledger, the value standard, the structure record.
-- [13 Dec 2026] (phone-verify-channel) Phone-verify the channel (Studio, Settings, Channel, Feature eligibility, Intermediate).
-- [13 Dec 2026] (pilot-final-package) Give your final yes on the pilot's whole package (after the thumbnail wording and a fresh safety review). (video `2026-12-12-buffett-real-engine`)
-- [13 Dec 2026] (pilot-go-live) Which title and thumbnail pair goes live with the pilot, and on which day and time does it go public?
-- [13 Dec 2026] (pilot-old-drafts) Yes or no to removing the pilot's list of old drafts from GitHub. (video `2026-12-12-buffett-real-engine`)
-- [13 Dec 2026] (pilot-thumbnail-a) Choose the wording of the pilot's thumbnail A, and say whether the mascot on thumbnail B gets a neutral face. (video `2026-12-12-buffett-real-engine`)
-- [13 Dec 2026] (rotate-two-keys) Rotate the two keys pasted in chat (Kie.ai and Gemini) and move them to the key store.
-- [13 Dec 2026] (switch-on-schedules) Switch on the daily engine pass and the monthly review?
-- [13 Dec 2026] (voice-weights-copy) Keep our own private copy of the voice's five weight files (3.2 GB)? Test a successor voice blind?
-- [14 Dec 2026] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard 85+ and fact integrity PASS; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here). Reopened 14 Dec 2026 (setup review): draft 5d scored 87 with fact integrity PASS, the fact check PASS and the viewer test PASS, but SEVEN scored rounds were run (80, 83, 83, then 86, 86, 86, 87 on drafts 5 to 5d) against the rule "at most 3 rounds, then Albert decides". The `[~]` that closed this box was written by an agent, not by Albert; his word is needed. Question for Albert: accept draft 5d (87, facts PASS) after seven rounds, or ask for something else? (video `2026-12-14-nvidia-jensen-huang`)
-- [14 Dec 2026] (analytics-connector) Connect the new channel to the analytics connector (read only), so numbers need no typing?
-- [14 Dec 2026] (audience-definition) Confirm or correct the working definition of the viewer in channel/CHANNEL.md.
-- [14 Dec 2026] (bundle-private-detail) What private detail may leave the repo in a handoff bundle (your first name, private repo and storage names, claude.ai links)?
-- [14 Dec 2026] (clear-local-folders) A standing yes to clear local work folders of versions that are final and stored.
-- [14 Dec 2026] (deny-rules-settings) Approve the proposed deny rules for .claude/settings.json (for example no git push with --no-verify or --mirror, no change to core.hooksPath).
-- [14 Dec 2026] (economy-news-lane) Do we add a fast lane for economy news?
-- [14 Dec 2026] (end-card-next-video) Which video does NVIDIA's end card point to as the next one? (video `2026-12-14-nvidia-jensen-huang`)
-- [14 Dec 2026] (gate-order-wording) May we update your 13 Dec wording of the gate order in .claude/CLAUDE.md to match the opening-test-first order of 14 Dec (opening test straight after gate 4)?
-- [14 Dec 2026] (joined-voice-standard) Does voicing the body in joined passages (trial V13) become the standard method?
-- [14 Dec 2026] (logos-policy) Company logos in general: allowed, or only where you say so (as for NVIDIA)?
-- [14 Dec 2026] (music) Does the channel use music under the narration, and if so from where?
-- [14 Dec 2026] (name-pronunciation) How should three names be said in the voice: Krizhevsky, Malachowsky, Priem? (video `2026-12-14-nvidia-jensen-huang`)
-- [14 Dec 2026] (narrower-hf-token) Create a narrower Hugging Face token (only what the jobs need).
-- [14 Dec 2026] (nvidia-opening-v4) Say yes or give notes on opening test v4 (the hook only) for NVIDIA. (video `2026-12-14-nvidia-jensen-huang`)
-- [14 Dec 2026] (outside-ai-script-lines) May an outside AI (one with no repo access) write script lines, or only draft and review?
-- [14 Dec 2026] (pilot-opening-words) What were your words when you approved the pilot's opening (v5 opening test) on 13 Dec 2026? Or confirm in new words that you approve it. (video `2026-12-12-buffett-real-engine`)
-- [14 Dec 2026] (script-gate4-rounds) Confirm NVIDIA's script as it stands (draft 5d: score 87, fact check PASS, viewer test PASS), or say you want to read it first. (video `2026-12-14-nvidia-jensen-huang`)
-- [14 Dec 2026] (structure-study-continue) You said we have enough research on structure to proceed. Does the nightly structure study still run?
-- [14 Dec 2026] (upload-device) Will you upload from the phone or from a computer?
-- [14 Dec 2026] (voice-round-cost) Is a four-job voice round one run under the $1 rule (about $1.50 to $2.40 in all) or four runs?
+## Waiting on Albert now (what blocks work now first)
+- [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
+- [asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]
+- [asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
+- [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. (video `2026-12-12-buffett-real-engine`) [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (clear-local-folders) A standing yes to clear local work folders once a version is final and safely stored? [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (dates-spoken-form) Should dates be said the way a narrator says them (“the fifth of March”) instead of “five March”? [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (helper-tools-go-ahead) One go-ahead for the helper tools now being built: a review launcher, a script that lets a change in only when the automatic checks pass, an approval recorder, state pages written by a script, a guard on paid jobs? [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (main-chat-script-edits) May the main chat ever change a script line itself, or must every change go through the scriptwriter and the reviews? [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (name-pronunciation) Do these names sound right in the test lines: Jensen Huang, CUDA, Mellanox, Kress? And how should Krizhevsky, Malachowsky and Priem be said? (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (opening-pace-band) Opening pace: check every opening against a speed band measured from the approved pilot, with about 2.5 seconds for any picture that carries a number (our reading of your “too fast” note)? [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (script-gate4-rounds) Do you accept NVIDIA’s script as it stands (draft 5d: score 87, facts PASS, viewer test PASS), after seven review rounds instead of the three our rule allows? (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
+- [not asked yet; raised 14 Dec 2026] (voice-round-cost) The voice is made in four jobs started together (about $1.20 to $1.40, $2.40 at worst). Does your $1 limit apply to each job, or to the whole voice step? [blocks: now]
+- [not asked yet; raised 11 Dec 2026] (cadence) Publishing rhythm: two long videos a week on two fixed days (which days, what time?) until ten are public, or one long video and three Shorts? [blocks: first-upload]
+- [not asked yet; raised 11 Dec 2026] (financial-promotion-check) Which country’s rules for promoting financial products apply to you? Have you checked them, and do you publish as yourself or as a company? [blocks: first-upload]
+- [not asked yet; raised 13 Dec 2026] (channel-settings) Confirm the channel settings: not made for kids, category Education, English, hold doubtful comments for review, three playlists, automatic dubbing off. [blocks: first-upload]
+- [not asked yet; raised 13 Dec 2026] (create-channel) Create the channel (Capital Unwrapped, @CapitalUnwrapped), phone-verify it and request “Advanced features” on the same day, then send us the handle. [blocks: first-upload]
+- [not asked yet; raised 13 Dec 2026] (pilot-final-package) Give your final yes on the whole pilot package (video, title, thumbnails, description), after the three questions about thumbnails and titles and a fresh safety review. (video `2026-12-12-buffett-real-engine`) [blocks: first-upload]
+- [not asked yet; raised 13 Dec 2026] (pilot-go-live-pair) Which title and thumbnail pair goes live with the pilot, and do we publish anyway if the title and thumbnail test is not open yet? [blocks: first-upload]
+- [not asked yet; raised 13 Dec 2026] (pilot-go-live-time) On which day and at what time does the pilot go public? [blocks: first-upload]
+- [not asked yet; raised 13 Dec 2026] (pilot-thumbnail-a) Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”? (video `2026-12-12-buffett-real-engine`) [blocks: first-upload]
+- [not asked yet; raised 13 Dec 2026] (pilot-thumbnail-b-face) Pilot thumbnail B: give the mascot a neutral face (not dollar-sign eyes) beside Buffett? [blocks: first-upload]
+- [not asked yet; raised 13 Dec 2026] (rotate-two-keys) Will you replace the two keys that were pasted in chat (Kie.ai and Gemini) with new ones? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (analytics-connector) Connect the new channel to the read-only analytics tools on launch day, so the numbers need no typing? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (chapter7-lawyer) Do you want a media lawyer to read chapter 7 of the NVIDIA video before it is uploaded? (It can also go out without the chapter.) (video `2026-12-14-nvidia-jensen-huang`) [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (cloud-sessions-project-alone) Open the channel’s cloud chats on this project alone, so its own guards and rules load and your trading rules do not? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (connector-actions) Set the connected YouTube tools’ upload, update, publish and reply actions (vidIQ, NexLev) to “ask every time” or off, until a guard that really runs exists? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (end-card-next-video) Which video does NVIDIA’s end card point to as the next one? (video `2026-12-14-nvidia-jensen-huang`) [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (huang-photo-caricature) Was any photograph of Jensen Huang given to the picture model? And do you want a professional’s view on drawn caricatures of named people on thumbnails that earn money? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (no-signin-key) Agree that no YouTube sign-in key is ever kept where an agent can read it (only on your own device)? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (nvidia-logo) Keep the NVIDIA logo at the start of video 2 once we have read NVIDIA’s brand rules, or show the name in our own lettering? (video `2026-12-14-nvidia-jensen-huang`) [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (picture-key-store) May we store the picture-maker key in the private key store, so a fresh workspace can restore it? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (pilot-omaha-picture) One picture in the pilot opening (the Omaha street) was made by Kie.ai, not by the cleared picture model. Redraw it, or keep it and look up Kie.ai’s terms? (video `2026-12-12-buffett-real-engine`) [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (pilot-title-a-float) Pilot title A puts Berkshire’s $176 billion beside Buffett’s name, like thumbnail A did. Keep it, knowing that? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (remove-old-home-skills) Remove the old copies of the YouTube skills and the old voice note from the workspace’s home folder? They win over the project’s newer ones. [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (scout-tool-list) Which read-only research tools may the scout agent keep, now that it should lose every other connected tool? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (sec-email) Which email address may go in the header of our requests to the US securities regulator (SEC), from today? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (second-copy-location) Where should the second copy of each finished video live: your Drive, or the private YouTube upload itself? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (upload-device) Will you upload from your phone or from a computer? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (voice-ai-disclosure) Are you content to tell YouTube the voice “copies no real person” before we know what the voice (Kokoro “am_fenrir”) was built from? Where did that reference voice come from? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (voice-switch-if-unclear) If the voice’s licences turn out unclear, switch now to a voice with a clean record (your own recording, or a blind-tested successor)? [blocks: first-upload]
+- [not asked yet; raised 14 Dec 2026] (yt-ai-question) For videos with AI drawings of real people in imagined scenes, answer “Yes” to YouTube’s question about realistic AI content, to be safe? [blocks: first-upload]
+- [not asked yet; raised 15 Dec 2026] (second-owner) Add a second owner (your own second Google account) to the channel, as a way back in if the first account is locked? [blocks: first-upload]
+- [not asked yet; raised 15 Dec 2026] (trademark-search) Before the channel name is claimed, may we search the trade mark registers (your country and the US) for “Capital Unwrapped”? [blocks: first-upload]
+- [not asked yet; raised 15 Dec 2026] (upload-reminders) After each upload, may we set three one-off reminders (48 hours, 7 days, 28 days) that ask you for the numbers? [blocks: first-upload]
+- [not asked yet; raised 12 Dec 2026] (voice-weights-copy) Keep our own private copy of the voice’s five weight files (3.2 GB) and test a successor voice blind? [blocks: later]
+- [not asked yet; raised 13 Dec 2026] (audit-pilot-v6) Audit the pilot v6 against the new standard (every fact sourced, four reviewers)? [blocks: later]
+- [not asked yet; raised 13 Dec 2026] (end-card-hold) Hold the end card for 15 to 20 seconds: yes? [blocks: later]
+- [not asked yet; raised 13 Dec 2026] (on-trial-items) Confirm, change or give a review date for each part still on trial: the engine and its starting values, gate 11b, the specialist team, the list of sourced facts and its checks, the value standard, the structure record, the review pack. [blocks: later]
+- [not asked yet; raised 13 Dec 2026] (pilot-old-drafts) Yes or no to removing the pilot’s list of old drafts from GitHub? (video `2026-12-12-buffett-real-engine`) [blocks: later]
+- [not asked yet; raised 13 Dec 2026] (switch-on-schedules) Switch on the daily engine pass and the monthly review? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (account-skill-copies) The two channel skills on your account are old. Upload the new packages after each change, or drop the account copies? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (archive-old-decisions) Move old decisions and old pilot-lesson prose to an archive, so the required reading shrinks? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (audience-definition) Is the written definition of the viewer in channel/CHANNEL.md right? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (big-file-limit) Lower the limit for big files in the project from 50 MB to 10 MB? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (binding-check-exception) Confirm or strike the 14 Dec exception that makes a new check binding the day it is added, without the blind test and your yes. [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (bundle-private-detail) May we leave your name, the private storage names, links and the key note out of a handoff file meant for an outside AI? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (coach-loop-main) Accept that the coach’s weekly loop, not the skill loop, is the main way the team learns, and trim the written claims? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (cost-per-video-target) Cost per video: which one target ($20, the $5 brake, or $1-2)? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (deny-rules-settings) Approve the proposed “never allowed” rules for .claude/settings.json (for example: no pushing to GitHub with the safety checks switched off, no change to where the safety hooks are read from)? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (economy-news-lane) Economy news: add a fast lane for it, or drop it for now? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (feed-health-alert) The weekly feed-health alert has never run. Run it once to prove it reaches your phone, or drop the promise? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (freeze-process-changes) Freeze changes to the process while a video is between its script review and its render, except a correction you state? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (full-check-before-push) Run the full check before every upload of changes to GitHub, at about 40 to 100 seconds each time? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (gate-order-wording) May we update your 13 Dec wording of the gate order in .claude/CLAUDE.md to match the opening-test-first order of 14 Dec (the opening test straight after the script review)? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (github-checks-plan) Pay for the GitHub plan that makes GitHub itself refuse a change when the automatic checks fail, or rely on our own script that waits for the checks before letting a change in? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (housekeeping-monthly-yes) Housekeeping: one monthly yes instead of one per item, and log your minutes per video for the first five? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (lab-terms-read) Before the first video that shows a result from your trading research lab: read Alpaca’s and Polygon’s terms first-hand? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (logos-policy) Company logos in general: allowed, or only where you say so (as for NVIDIA)? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (music) Music under the narration: none for good, or one licensed track, and from which source? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (narrower-hf-token) Give the voice and video jobs a Hugging Face sign-in key limited to their one dataset? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (nightly-learning-key) The nightly learning job only posts a list. Add a paid AI key so it acts, or drop the claim that it acts? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (optional-extras) Optional: register capitalunwrapped.com and the social handles, get a free key for US labour statistics (BLS), add a tool that uploads a private draft? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (outside-ai-script-lines) May another AI (one with no access to our files), given the handoff file, write script lines, or only draft and review? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (quote-limit) Quotes: set our own limit of one or two sentences from a source? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (research-privacy-rule) Research files: never copy a private person’s name beyond the saved source, and leave rival thumbnails and research out of the export? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (second-picture-maker) Test a second picture maker on five pilot scenes? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (sponsor-disclosure) Before the first sponsor or affiliate link: write a disclosure rule, and ask a professional who owns AI-made pictures and voice? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (stop-saving-correction-text) Stop saving the first 160 characters of your correcting messages in the project’s history? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (structure-study-continue) You said we have enough research on structure. Should the nightly structure study (a scheduled task in a second work folder) keep running? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (tax-checks-500-subs) When the channel passes 500 subscribers: check how long account and tax checks take for a creator outside the US? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (template-sync-token) Template sync to your other projects: limit its sign-in key to the listed projects with a 90-day expiry, keep AQA out, and read the changes before accepting them? [blocks: later]
+- [not asked yet; raised 14 Dec 2026] (tidy-trading-leftovers) Tidy the trading leftovers (agents, commands, rules shared with your other projects) in one pass after the first upload? [blocks: later]
+- [not asked yet; raised 15 Dec 2026] (date-clock-us-eastern) Keep every date in the project on the US Eastern clock (built on 14 Dec), although you are based outside the US? [blocks: later]
+- [not asked yet; raised 15 Dec 2026] (numbers-table-wins) When two pages give different numbers, may the one table in channel/AGENT_STANDARDS.md (section 5) decide, instead of RULES.md line 5 (the stricter number wins)? [blocks: later]
+- [not asked yet; raised 15 Dec 2026] (picture-models) May published pictures use only the picture model recorded as Apache 2.0 (klein4), and never klein9 or dev2? [blocks: later]
+- [not asked yet; raised 15 Dec 2026] (reread-30-60-90) While a matter in a video is still open, may the analyst agent read its dated facts again at 30, 60 and 90 days? (video `2026-12-14-nvidia-jensen-huang`) [blocks: later]
+- [not asked yet; raised 15 Dec 2026] (rights-reread) May the rights register’s first four rows be re-read every 90 days, or when a licence page changes? [blocks: later]
+- [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - Which topic starts next? The launch order says #31: The SpaceX IPO Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
 
-## Legacy exceptions (an old approval box with no recorded words; Albert still has to answer: `ops/legacy_exceptions.yaml`)
-- pilot-opening-v5: 2026-12-12-buffett-real-engine, box "v5 opening test approved by Albert 13 Dec 2026", recorded by the setup-review builder (A), for the showrunner on 2026-12-14; ask `pilot-opening-words`
+## STOP brakes on now (`python3 scripts/engine.py check`)
+- 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
 
 To prepare and send to him next (not asked yet):
 - `2026-12-14-nvidia-jensen-huang`: Albert decides two open questions on chapter 7 (setup review, 14 Dec 2026; not yet put to him): (1) line 91 says "whether that relationship broke U.S. law or NVIDIA's own policies"; the 10-Q's own words are "whether such relationship resulted in any violation of U.S. law or [our policies]" (claims.yaml, the row for the 8 Nov 2026 investigation). He said "Keep that line" on 14 Dec about the chapter's neutral line (`memory/DECISIONS.md`), so the spoken text is NOT changed here: should it use the filing's own verb? (2) Is a media lawyer's read wanted before chapter 7 is published? (Chapter 7 is one self-contained block that can be left out.)

@@ -21,8 +21,10 @@ PROJECT="${1:-}"
 BRANCH=$(git -C "$ROOT" branch --show-current 2>/dev/null || echo default)
 SLUG=$(echo "${BRANCH:-default}" | tr '/ ' '--')
 OUT="$ROOT/HANDOFF_BUNDLE.md"
+SRC=()
 sec() { # sec <title> <file> [max lines]
   [ -f "$2" ] || return 0
+  SRC+=("$2")
   printf '\n\n---\n## %s\n_Source: %s_\n\n' "$1" "${2#$ROOT/}"
   head -n "${3:-400}" "$2"
 }
@@ -60,8 +62,14 @@ sec() { # sec <title> <file> [max lines]
   printf '\n## Uncommitted changes\n```\n'; git -C "$ROOT" status --short 2>/dev/null | head -40; printf '```\n'
   sec "How to take over (paste with this bundle)" "$ROOT/continuity/BOOTSTRAP_PROMPT.md"
 } > "$OUT"
-# Safety: refuse to emit a bundle that contains something key-shaped
-if grep -Eq '(-----BEGIN [A-Z ]*PRIVATE KEY|\b(AKIA|PK|AK)[A-Z0-9]{16,}\b|sk-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,})' "$OUT"; then
-  rm -f "$OUT"; echo "ABORTED: secret-like string found in the bundle sources. Clean them first." >&2; exit 1
-fi
+# Safety: refuse to emit a bundle that contains something key-shaped. ONE list for the whole repo: .githooks/secret-patterns.txt (the pre-commit hook, the hooks,
+# the repo check and `python3 scripts/state.py bundle` read the same file). FAIL CLOSED: a missing or empty list, or a pattern grep cannot read, stops the bundle.
+PAT="$ROOT/.githooks/secret-patterns.txt"
+refuse() { rm -f "$OUT"; echo "ABORTED: $1" >&2; exit 1; }
+[ -s "$PAT" ] || refuse "the shared list of key patterns .githooks/secret-patterns.txt is missing or empty, so keys cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt"
+echo "" | grep -Eqf "$PAT"; [ $? -le 1 ] || refuse ".githooks/secret-patterns.txt has a pattern grep cannot read, so keys cannot be checked reliably. Fix that file."
+for f in "${SRC[@]}"; do
+  grep -Eqf "$PAT" "$f" && refuse "a key-shaped string is in the source ${f#$ROOT/} (patterns: .githooks/secret-patterns.txt). Nothing was written. Remove it from that file, then run again."
+done
+grep -Eqf "$PAT" "$OUT" && refuse "a key-shaped string is in the git log or status output that was added to the bundle (patterns: .githooks/secret-patterns.txt). Nothing was written."
 echo "Wrote ${OUT#$ROOT/} ($(wc -l < "$OUT") lines). Paste it into any LLM together with continuity/BOOTSTRAP_PROMPT.md."

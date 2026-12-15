@@ -21,6 +21,12 @@ Fix that first (python3 scripts/state.py write must run), then stop again." >&2
     ledger state_failed "write"; exit 2
   fi
   [ -n "$SOUT" ] && STATE_NOTE="State regenerated for you (python3 scripts/state.py write); commit these files too: $(echo "$SOUT" | tr '\n' ' ')"
+  # Regenerating never papers over a missing objective: Albert's rule is that every reply opens with `Objective: ... | Task: ...`, read from the session file.
+  if ! COUT=$(python3 "$ROOT/scripts/state.py" check 2>&1); then
+    echo "The session file has no objective or no task (or the generated state is still not current):
+$COUT" >&2
+    ledger objective_missing "state check failed"; exit 2
+  fi
 fi
 
 FP=$(bash "$ROOT/scripts/fingerprint.sh" "$ROOT")
@@ -46,7 +52,7 @@ $STATE_NOTE}" >&2
 fi
 
 if command -v python3 >/dev/null; then
-  OUT=$(python3 "$ROOT/scripts/learn.py" --check-urgent 2>&1); RC=$?
+  OUT=$(python3 "$ROOT/scripts/learn.py" --check-urgent --dry-run 2>&1); RC=$?
   if [ $RC -eq 3 ]; then
     echo "Learning loop: urgent items in learning/QUEUE.md. Fix them now with skill-smith (bump the skill version, tick its LEARNINGS lines; for a repeated correction add the rule and record it in learning/RESOLVED.md), then write a short retro. $OUT" >&2
     ledger learning_urgent "$OUT"
