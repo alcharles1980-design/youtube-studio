@@ -31,6 +31,7 @@ template and the agent files it touches.
 | Showrunner | ENGINE.md, TEAM.md, this page | every agent brief starts "Read channel/AGENT_STANDARDS.md and your agent file first"; `python3 scripts/pre_albert.py content/<folder> --opening|--render <video>` PASS, then stills looked at and the piece listened to, before ANYTHING is sent to Albert; a showrunner edit goes through fact_diff and the same fact review as anyone's; every reviewer brief carries the script sha and the outputs of the tools the reviewer cannot run (ai_tells, fact_diff, pace_check); reviews are of the CURRENT version only |
 
 ## 3. Albert's corrections that keep coming back (newest first)
+- 14 Dec 2026, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good" -> fast for mood, but a picture carrying a number or comparison holds ~2.5 s+ (P27). Pace has a ceiling as well as a floor.
 - 14 Dec 2026, opening v2: "too less, too slow, not interesting, not captivating. It needs heavy user engagement
   captivation." -> the opening is a fast montage; pace measured on the render (P26, R1 addition, pace_check.py).
 - 14 Dec 2026, opening v1: "repeats the 2 dates"; "the bar runs off the screen. It's not in scale and has no purpose";

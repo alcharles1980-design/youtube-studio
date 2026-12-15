@@ -84,6 +84,10 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
   slow, not interesting, not captivating. It needs heavy user engagement captivation." and "I want you to go over the entire
   video and make sure you have followed our rules on animation and the graphics and number of images if you haven't
   already." Measured: v2 had 3 visible changes in 25 s (pace_check FAIL); the pilot's opening had 22 in 45 s.
+  Albert on opening test v3 (14 Dec 2026, 21:20 ET), his words: "At 7 to 11 seconds the animation is too fast it doesnt let
+  the view process it the rest is good the opening image should also feature the nvida logo too". Our fixes: 7-11 s (the
+  31 blocks, the one block, the nine-year line) slowed so each picture holds long enough to read; the logo: see the reply
+  of 14 Dec 2026 (our default is no logos, POLICY; his request is recorded here).
 
 ## 9. Render and checks (gates 10-10d)
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
