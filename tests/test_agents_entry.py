@@ -3,7 +3,7 @@ the reading order exists; AGENTS.md + .claude/CLAUDE.md stay under their own 200
 Run: python3 tests/test_agents_entry.py. Fails on the old tree (no state.py step, "about 5 minutes", no hooks paragraph)."""
 import pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PENDING = {'STATE.md', 'CLAUDE.md', 'learning/QUEUE.md', 'scripts/state.py', 'scripts/review.py', 'scripts/approve.py', 'scripts/ship.sh'}   # written by other builders 14 Dec 2026
+EXEMPT = {'STATE.md', 'CLAUDE.md', 'learning/QUEUE.md'}   # permanent: a per-project page, an optional root file, a generated queue. Every command of the reading order must exist.
 fails = []
 a = (ROOT / 'AGENTS.md').read_text()
 sec = a.split('## Read in this order', 1)[1].split('No file access?', 1)[0]
@@ -11,10 +11,12 @@ if 'about 5 minutes' in sec: fails.append('reading order still promises "about 5
 if not re.search(r'about 15,000 words', sec): fails.append('reading order does not say how long it really is (about 15,000 words)')
 first = re.search(r'^0\. (.*)$', sec, re.M)
 if not first or 'scripts/state.py show' not in first.group(1): fails.append('reading order step 0 is not `python3 scripts/state.py show`')
+if not re.search(r'if `show` lists work that can run without Albert, schedule your own wake-up', first.group(0) + '\n' + sec[first.end():first.end() + 400] if first else ''):
+    fails.append('no wake-up line right after step 0 (before a turn ends, schedule your own wake-up; continuity/PROTOCOL.md)')
 if 'hooks do not run' not in a: fails.append('no paragraph saying the Claude Code hooks do not run in a cloud chat')
 for tok in re.findall(r'`([^`\n]+)`', sec):
     tok = re.sub(r'^(?:python3?|bash)\s+', '', tok).split(' ')[0]
-    if '<' in tok or tok.startswith('~') or not re.search(r'[/.]', tok) or tok in PENDING or tok.startswith('learning/agents/'): continue
+    if '<' in tok or tok.startswith('~') or not re.search(r'[/.]', tok) or tok in EXEMPT or tok.startswith('learning/agents/'): continue
     if not re.match(r'^[\w./-]+$', tok): continue
     if not (ROOT / tok).exists(): fails.append(f'reading order names `{tok}`, which does not exist')
 n = lambda p: len((ROOT / p).read_text().splitlines())

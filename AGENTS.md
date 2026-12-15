@@ -28,7 +28,8 @@ backtest costs, A-E grades) do not apply to content: videos are judged only by Q
 
 ## Read in this order (honest size: all of it is about 15,000 words, about an hour; added 14 Dec 2026, setup review)
 Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist then reads its own card and its stage row, not the whole list.
-0. **`python3 scripts/state.py show`** (generated, always current: the branch, the video in work, the next step, what waits on Albert). Until that command is merged, use `python3 scripts/engine.py board` and `next`.
+0. **`python3 scripts/state.py show`** (generated, always current: the branch, the video in work, the next step, what waits on Albert).
+   Before a turn ends: if `show` lists work that can run without Albert, schedule your own wake-up (`continuity/PROTOCOL.md`).
 1. `sessions/active/<branch>.md`: what is in flight on this branch (objective, task, next step). Also `.agent-team.yaml` (where THIS repo keeps its handover, decisions and checks; don't create copies)
 2. `channel/AGENT_STANDARDS.md` and your agent card `.claude/agents/<name>.md` (every video task); `learning/agents/<name>.md` if it exists (your own past findings)
 3. `continuity/PROTOCOL.md` (a handover or a new chat); `projects/<project>/PROJECT.md`, then `STATE.md` (the project's rules and current truth); the root `CLAUDE.md` if it exists
@@ -37,7 +38,7 @@ Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist
 6. `.claude/skills/INDEX.md`: procedures that already exist (before doing a procedure by hand; the channel pages win over any skill)
 7. `learning/QUEUE.md` (run `python scripts/learn.py` to build it): open lessons (repo or process work, and at the end of a task)
 
-**In a cloud chat the Claude Code hooks do not run (found 14 Dec 2026, setup review).** Nothing here is enforced by a hook there. The commands are the enforcement: `python3 scripts/state.py show | write | check`, `python3 scripts/review.py launch | save`, `python3 scripts/approve.py record`, `bash scripts/ship.sh "<title>"`, `python3 scripts/engine.py check`, and `bash scripts/session.sh start | end`. Run them yourself; the git hooks do run. The main chat is the showrunner (`.claude/agents/showrunner.md`); a sub-agent follows its own card, and the retro, session file and commit belong to the main chat.
+**In a cloud chat the Claude Code hooks do not run (found 14 Dec 2026, setup review).** Nothing here is enforced by a hook there. The commands are the enforcement: `python3 scripts/state.py show | write | check`, `python3 scripts/review.py launch | save`, `python3 scripts/approve.py ask | record`, `bash scripts/ship.sh "<title>"`, `python3 scripts/engine.py check`, and `bash scripts/session.sh start | end`. Run them yourself; the git hooks do run. The main chat is the showrunner (`.claude/agents/showrunner.md`); a sub-agent follows its own card, and the retro, session file and commit belong to the main chat.
 
 No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff.sh`). It contains all of the above in one file.
 
@@ -53,9 +54,9 @@ No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff
 - **Parallel work:** one chat = one branch = one worktree (`scripts/worktree.sh new <branch>`). Never run two chats in the same folder.
 - **Context budget:** keep AGENTS.md + .claude/CLAUDE.md under 200 lines and MEMORY.md under 150. Condense old lines rather than append forever.
 - **Log spend** in `sessions/costs.csv`, and add a provenance manifest (`scripts/manifest.py`) next to every research output.
-- **After every task: write a retro** (`python scripts/retro.py`, see `learning/LOOP.md`), then run `python scripts/learn.py`. The system learns only from retros. Fix urgent items (a failed skill, a repeated correction) before stopping.
+- **After every task: write a retro** (`python scripts/retro.py`, see `learning/LOOP.md`; main chat only, a sub-agent follows its card), then run `python scripts/learn.py`. The system learns only from retros. Fix urgent items (a failed skill, a repeated correction) before stopping.
 - **Open every reply with** `Objective: … | Task: …`.
-- **Before you stop:** update the session file, STATE.md, MEMORY (learnings) and DECISIONS, and commit to the working branch (never to main).
+- **Before you stop** (main chat only; a sub-agent follows its card): update the session file, STATE.md, MEMORY (learnings) and DECISIONS, and commit to the working branch (never to main).
 
 ## Vocabulary
 "the cycles bot" (never "grid bot") · "Kronos" (voice-to-text may write "Chronos") · "check" = flaw hunt labelled REAL/cosmetic/safe-but-noted · "the four lists" = the ADV lists $10bn/$5bn/$1bn/$500m · "gain" = the highest price in the next 24h · "special chart" = the saved levels-chart format.
