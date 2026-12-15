@@ -4,14 +4,16 @@ import glob, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = sorted(glob.glob(str(ROOT / '.claude/agents/*.md')) + glob.glob(str(ROOT / '.claude/commands/*.md')) + glob.glob(str(ROOT / '.claude/skills/*/SKILL.md')))
 # Not repo paths: placeholders, files of the user's machine, output folders made when used, files of other repos.
-PENDING = {  # commands other builders were writing on 14 Dec 2026; delete an entry here once its file is merged
-    'scripts/state.py', 'scripts/review.py', 'scripts/approve.py', 'scripts/ship.sh',
-}
+PENDING = set()   # was state.py, review.py, approve.py, ship.sh: all exist now (14 Dec 2026). Keep empty: a command named in a card must exist.
 SKIP_PREFIX = ('reference/', '~/', '/', 'http', 'learning/agents/', 'content/<', 'content/_', 'sessions/active/<', 'sessions/logs/', 'dist/', 'research/video-notes/')
 PATH = re.compile(r'^[\w.<>{}*-]+(?:/[\w.<>{}*-]+)*/?$')
 EXT = ('.md', '.py', '.sh', '.yaml', '.yml', '.json', '.csv', '.toml', '.txt', '.jsonl', '.jpg', '.png')
 PLACEHOLDER = {'research/study.md', 'tests/cases.md', 'reference/'}   # a video folder's own file, and the skill-internal layout skill-authoring teaches
-CONDITIONAL = ('if it exists', 'if present', 'where present', 'if the repo has', 'trading repos')            # a line that names a file only when it exists
+OTHER_REPO = ('if the repo has', 'trading repos')   # a line that names a file of another repo (kb/learnings.md): skipped
+CONDITIONAL = ('if it exists', 'if present', 'where present')   # 'X if it exists' may be absent ONLY when X is per-video or generated; a tool or page of the repo must exist
+PER_VIDEO = ('audits/', 'handoff/', 'research/', 'visuals/', 'voice/', 'render/', 'package/', 'thumbnails/', 'screens/')   # folders of one video (made as the video goes)
+def per_video(tok):
+    return '/' not in tok or tok.startswith(PER_VIDEO)   # a bare name (status.md, claims.yaml) is a video's own file
 GENERATED = {'HANDOFF_BUNDLE.md', 'learning/QUEUE.md', 'learning/REPORT.md', 'alcharles1980-design/youtube-studio'}  # built by a script, git-ignored, or a GitHub name
 # Every file and folder in the tree, so a bare name (script.md, voice/, contract_check.py) counts when a path ends with it.
 ALL = set()
@@ -37,7 +39,8 @@ for f in FILES:
                 if head and '/' in tok and not exists(head): bad.append(f'{rel}:{n}: folder `{head}/` of `{tok}` does not exist')
                 continue
             if tok in PENDING or tok in GENERATED or tok in PLACEHOLDER: continue
-            if any(c in line.lower() for c in CONDITIONAL): continue
+            if any(c in line.lower() for c in OTHER_REPO): continue
+            if any(c in line.lower() for c in CONDITIONAL) and per_video(tok): continue
             if tok.startswith(('~', '$')): continue
             if tok.startswith('../'):
                 if not (pathlib.Path(f).parent / tok).exists(): bad.append(f'{rel}:{n}: `{tok}` does not exist')

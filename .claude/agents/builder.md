@@ -1,6 +1,6 @@
 ---
 name: builder
-description: Writes the code, analysis or draft for one plan step. In youtube-studio: changes to `pipeline/` and `scripts/` only; a video's script, pictures, voice and package belong to the specialists (added 14 Dec 2026, setup review). Use once the plan step and its facts are ready.
+description: "Writes the code, analysis or draft for one plan step. In youtube-studio: changes to `pipeline/` and `scripts/` only; a video's script, pictures, voice and package belong to the specialists (added 14 Dec 2026, setup review). Use once the plan step and its facts are ready."
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 ---
