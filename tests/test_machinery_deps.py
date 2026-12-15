@@ -16,8 +16,17 @@ norm = lambda n: re.sub(r'[-_.]+', '-', n).lower()
 rel = lambda f: str(f.relative_to(ROOT)) if ROOT in f.parents else str(f)
 
 
+def _held():
+    """The paths git holds (tracked, or new and not ignored), or None when ROOT is not a git work copy (a test fixture): then every file counts.
+    A git-ignored local script (a trial under content/<video>/voice/, a scratch folder) is never judged (15 Dec 2026)."""
+    import subprocess
+    r = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True)
+    return {l for l in r.stdout.split('\n') if l} if r.returncode == 0 else None
+
+
 def repo_py():
-    return [p for p in ROOT.rglob('*.py') if '.git' not in p.parts]
+    held = _held()
+    return [p for p in ROOT.rglob('*.py') if '.git' not in p.parts and (held is None or str(p.relative_to(ROOT)) in held)]
 
 
 def closure(seeds):

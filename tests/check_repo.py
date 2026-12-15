@@ -1,6 +1,9 @@
 """Quick health check of the youtube-studio repo (13 Dec 2026). Run before merging any change to the pipeline or the docs:
     python3 tests/check_repo.py            everything (CI, scripts/ship.sh)
     python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook)
+    python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (used by tests/test_check_tracked_only.py)
+The check judges what git holds: tracked files, plus new files that are NOT ignored. A git-ignored scratch folder (content/zz-*/, a local
+trial script) is never read: on 15 Dec 2026 such folders failed the local run before a push although a clean copy passed.
 Checks: every tracked .py compiles; the research scripts and their copy in the yt-video-research skill are identical;
 every repo path written in backticks in the main docs exists; the topics and costs CSVs have even rows; no key-shaped
 strings are committed; AGENTS.md + .claude/CLAUDE.md stay under 200 lines and memory/MEMORY.md under 150; the engine can
@@ -23,6 +26,14 @@ def lap(name):
     global T_LAP
     LAPS.append((time.time() - T_LAP, name)); T_LAP = time.time()
 files = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+NO_TESTS = '--no-tests' in sys.argv[1:]
+if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); never use it before a push !!!')
+HELD = {h for h in subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n') if h}
+HELD_DIRS = {str(par) for h in HELD for par in pathlib.PurePosixPath(h).parents if str(par) != '.'}
+def held(p):
+    """Is this file, or any file under this folder, held by git (tracked, or new and not ignored)? Ignored local files are never checked."""
+    rel = str(pathlib.Path(p).relative_to(ROOT)) if pathlib.Path(p).is_absolute() else str(p).rstrip('/')
+    return rel in HELD or rel in HELD_DIRS
 
 for f in [f for f in files if f.endswith('.py')]:
     try: py_compile.compile(str(ROOT / f), doraise=True, cfile='/tmp/_check.pyc')
@@ -65,7 +76,7 @@ gl = subprocess.run([sys.executable, str(ROOT / '.githooks/gen_gitleaks.py'), '-
 if gl.returncode: fails.append(gl.stdout.strip() or gl.stderr.strip()[-300:])
 
 # A "<...>" placeholder left in a video's media.json (folder, repo, storage, file names) means nothing was ever uploaded under that name.
-for mj_ in sorted((ROOT / 'content').glob('*/media.json')):
+for mj_ in sorted(p for p in (ROOT / 'content').glob('*/media.json') if held(p)):
     if mj_.parent.name.startswith('_'): continue
     try: md_ = json.load(open(mj_))
     except ValueError as e: fails.append(f'{mj_.relative_to(ROOT)} does not load: {e}'); continue
@@ -198,7 +209,7 @@ for args_, what_ in ((['scripts/evals.py', 'cards', '--check'], 'the lesson card
 # Every claims ledger in the repo must load. It must also agree with its script once the video's script-stage box is ticked
 # (or when the video predates that box, like the pilot's worked example): a ledger that has drifted from a finished script
 # is worse than none. Before that the ledger is work in progress, which is the state of the work and not a fault in the repo.
-for led in sorted((ROOT / 'content').glob('2*/claims.yaml')):
+for led in sorted(p for p in (ROOT / 'content').glob('2*/claims.yaml') if held(p)):
     st = (led.parent / 'status.md').read_text() if (led.parent / 'status.md').exists() else ''
     box = re.search(r'^- \[(.)\].*contract_check\.py.*--stage script', st, re.M)
     strict = box.group(1) == 'x' if box else True
@@ -217,7 +228,7 @@ for tool in ('pipeline/qa/fact_diff.py', 'pipeline/facts/facts.py', 'pipeline/re
     if r.returncode: fails.append(f'{tool} selftest fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-400:])
 r = subprocess.run([sys.executable, str(ROOT / 'pipeline/research/structure_study.py'), 'validate'], capture_output=True, text=True)
 if r.returncode: fails.append('research/structure/videos.csv has rows the codebook refuses:\n  ' + r.stdout.strip().replace('\n', '\n  ')[-400:])
-for bp in sorted((ROOT / 'channel/blueprints').glob('[0-9]-*.md')):
+for bp in sorted(p for p in (ROOT / 'channel/blueprints').glob('[0-9]-*.md') if held(p)):
     t = bp.read_text()
     if bp.name.startswith('5-'): continue                       # Shorts: cut from a long video, no skeleton of its own
     if '**Version:**' not in t or '## Evidence' not in t or 'Grade ' not in t: fails.append(f'blueprint {bp.name} needs a "**Version:**" line and an "## Evidence" block with its grade (channel/EVIDENCE.md)')
@@ -236,7 +247,7 @@ for k in ('type', 'blueprint', 'blueprint_version', 'hook_type', 'order', 'endin
     if k not in tm: fails.append(f'template metadata.json: structure.{k} is missing')
 for k in ('hook_type', 'order', 'ending_type'):
     if k not in book['fields']: fails.append(f'the codebook lost the field {k} that metadata.json records')
-for v in sorted((ROOT / 'content').glob('2*/')):
+for v in sorted(p for p in (ROOT / 'content').glob('2*/') if held(p)):
     if (v / 'research/data').is_dir():                           # a pull is never edited: its checksum must still match its manifest
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/facts/facts.py'), 'check', str(v)], capture_output=True, text=True)
         if r.returncode: fails.append(f'{v.name}: a saved pull does not match its manifest:\n  ' + r.stdout.strip().replace('\n', '\n  ')[-300:])
@@ -270,7 +281,7 @@ if len(re.findall(r'^\| \d+ \|', ev, re.M)) < 20: fails.append('channel/EVIDENCE
 lap('everything before the test files')
 r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/versions.py'), 'selftest'], capture_output=True, text=True, timeout=600)
 if r.returncode: fails.append('pipeline/qa/versions.py selftest fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-500:])
-TEST_FILES = sorted(p.name for p in (ROOT / 'tests').glob('test_*.py'))
+TEST_FILES = sorted(p.name for p in (ROOT / 'tests').glob('test_*.py') if held(p))
 SLOW = {l.split('#')[0].strip() for l in (ROOT / 'tests/slow_tests.txt').read_text().splitlines()} - {''} if (ROOT / 'tests/slow_tests.txt').exists() else set()
 SKIPPED = [t_ for t_ in TEST_FILES if FAST and t_ in SLOW]
 for t_ in sorted(SLOW - set(TEST_FILES)): fails.append(f'tests/slow_tests.txt names {t_}, which is not a test file in tests/')
@@ -286,7 +297,7 @@ def run_limited(cmd, limit):
         try: out, _ = pr.communicate(timeout=10)
         except subprocess.TimeoutExpired: out = ''
         return None, out or ''
-for t_ in TEST_FILES:
+for t_ in ([] if NO_TESTS else TEST_FILES):
     if t_ in SKIPPED: continue
     t1 = time.time()
     rc_, out_ = run_limited([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT)
@@ -307,7 +318,7 @@ try:
     specialists_ = sorted(levels)
 except Exception: specialists_ = []
 agent_text_ = {}
-for f_ in sorted((ROOT / '.claude/agents').glob('*.md')): agent_text_[f_.stem] = f_.read_text()
+for f_ in sorted(p for p in (ROOT / '.claude/agents').glob('*.md') if held(p)): agent_text_[f_.stem] = f_.read_text()
 for n_ in specialists_:
     t_ = agent_text_.get(n_)
     if t_ is None: fails.append(f'LINT: specialist {n_} (evals/levels.yaml) has no file in .claude/agents/'); continue
@@ -348,7 +359,7 @@ for t_, nm_, leg_, want_ in (('# Handoff 3 (15 Dec 2026)\n1. **Done**\n', 'new.m
                              ('# Handoff 3 (14 Dec 2026)\n1. **Done**\n', 'new.md', (), 'fewer than 6')):
     got_ = handoff_lint(nm_, t_, leg_)
     if (want_ not in got_) if want_ else got_: fails.append(f'LINT selftest: handoff {t_.splitlines()[0]!r} ({nm_}) gave {got_!r}, expected {want_ or "nothing"}')
-for h_ in sorted((ROOT / 'content').glob('*/handoff/[0-9]*.md')):
+for h_ in sorted(p for p in (ROOT / 'content').glob('*/handoff/[0-9]*.md') if held(p)):
     r_ = handoff_lint(str(h_.relative_to(ROOT)), h_.read_text(), LEGACY)
     if r_: fails.append(r_)
 

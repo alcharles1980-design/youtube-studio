@@ -6,3 +6,4 @@ test_machinery_install.py         # [36] runs the installer on a fake template s
 test_machinery_ship.py            # [26] runs ship.sh against a stub gh, 40 times
 test_state_generated.py           # [16] regenerates the state files in scratch copies
 test_c9_clean_tree.py            # [150] runs every check in a scratch copy and looks for a changed tracked file
+test_check_tracked_only.py        # [62] clones the repo and runs the lints twice
