@@ -298,7 +298,13 @@ def check_fresh(v, add):
     import yaml
     try: claims = [c for c in ((yaml.safe_load(f.read_text()) or {}).get('claims') or []) if isinstance(c, dict)]
     except (yaml.YAMLError, AttributeError): add('FAIL', 'FRESH: claims.yaml does not load'); return
-    today = datetime.date.today(); late = dated = 0
+    sys.path.insert(0, str(REPO / 'scripts')); import clock
+    today = clock.today(); late = dated = 0
+    due = [(str(c.get('stale_after')), str(c.get('id')), bool(c.get('sensitive')), str(c.get('rechecked') or '-')) for c in claims if c.get('stale_after')]
+    # setup review 10 (F3): say the date this check ran against and every row it looked at, so "PASS" can be read (and a re-read after publishing is not forgotten)
+    if due:
+        add('WARN', f"FRESH: checked against today = {today.isoformat()} (Albert's date). Rows with a re-check date ({len(due)}; S = sensitive): " + '; '.join(f"{i}{'(S)' if sv else ''} due {d}, rechecked {rc}" for d, i, sv, rc in sorted(due)[:40])
+            + ('' if len(due) <= 40 else f' ... and {len(due) - 40} more') + '. A matter still open after publishing is read again at 30, 60 and 90 days (status.md "Re-read after publishing" box).')
     for c in claims:
         sa = c.get('stale_after')
         if not sa: continue
@@ -312,6 +318,34 @@ def check_fresh(v, add):
             late += 1; add('FAIL', f"FRESH: {c.get('id')} ({'; '.join(c.get('says') or [])[:60]}) has been due a re-check since {d}: read its source again, then write the day in the row's \"rechecked\" (and correct the row and the video if the figure changed: channel/POLICY.md, third read, B)")
     if not late: add('PASS', f'FRESH: no row is past its re-check date ({dated} row(s) carry one)')
     if not dated: add('WARN', 'FRESH: no row has a stale_after date. Any figure a coming report will replace (latest results, "so far this year") needs one')
+
+
+def check_pictures_review(v, add):
+    """Render and upload (post-mortem N11, 14 Dec 2026): the pictures gate closes only on a saved FRESH pictures review of the screens as they are now (Screen sha) that says
+    "Pictures review: PASS". The showrunner's own look at the stills does not close it."""
+    r = versions.review_status(v, 'pictures_review'); nm = r['file'].name if r['file'] else ''
+    how = 'python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>'
+    if r['state'] == 'none': add('FAIL', f'PICTURES-REVIEW: no pictures review in audits/ ({how}); a gate closes on a saved fresh report, never on the showrunner\'s own look')
+    elif r['state'] not in ('current', 'current-spoken'): add('FAIL', f"PICTURES-REVIEW: {nm} is {r['state']}{': ' + r['note'] if r.get('note') else ''}: a pictures review of the screens as they are now is needed ({how})")
+    elif r['verdict'] is not True: add('FAIL', f"PICTURES-REVIEW: {nm} is not a pass ({r['verdict_note']}): fix, then a new fresh review")
+    else: add('PASS', f"PICTURES-REVIEW: {nm} is a current pass")
+
+
+def check_sensitive_soon(v, add):
+    """Voice and render stages (review 10 F2): a `sensitive: true` row whose re-check date is already past or within 7 days is a warning now, not only at upload."""
+    f = v / 'claims.yaml'
+    if not f.exists(): return
+    import yaml
+    sys.path.insert(0, str(REPO / 'scripts')); import clock
+    try: claims = [c for c in ((yaml.safe_load(f.read_text()) or {}).get('claims') or []) if isinstance(c, dict)]
+    except (yaml.YAMLError, AttributeError): return
+    today = clock.today(); soon = []
+    for c in claims:
+        if c.get('sensitive') is True and c.get('stale_after'):
+            try: d = datetime.date.fromisoformat(str(c['stale_after']))
+            except ValueError: continue
+            if (d - today).days <= 7 and not (c.get('rechecked') and str(c['rechecked']) >= str(d)): soon.append(f"{c.get('id')} due {d}")
+    if soon: add('WARN', f"SENSITIVE-STALE: {len(soon)} sensitive row(s) are past their re-check date or due within 7 days of {today.isoformat()}: " + ', '.join(soon[:12]) + ('' if len(soon) <= 12 else ' ...') + ': read the source again before the next step costs money')
 
 
 def check_names(v, spoken, add):
@@ -444,16 +478,19 @@ def check_reviewed(v, add, stage):
     review its "Revision:") are listed for the fact-checker to open again."""
     lvl = 'FAIL' if stage in ('voice', 'render', 'upload') else 'WARN'
     s = versions.review_status(v)
-    how = 'python3 pipeline/qa/versions.py stamp content/<folder> BEFORE launching the reviewer; put its "Script sha:", "Claims sha:", "Revision:" and "Claims blob:" lines in the brief; the reviewer echoes them at the top of the saved review'
+    how = 'python3 pipeline/qa/versions.py stamp content/<folder> BEFORE launching the reviewer; put its six lines ("Script sha:", "Claims sha:", "Revision:", "Claims blob:", "Spoken sha:", "Screen sha:") in the brief; the reviewer echoes them at the top of the saved review. Better: python3 scripts/review.py launch fact content/<folder> --draft N does it all and saves the tool outputs too'
     nm = s['file'].name if s['file'] else ''
     if s['state'] == 'none': add(lvl, f'REVIEWED-VERSION: no fact review in audits/ ({how})')
     elif s['state'] == 'unstamped': add(lvl, f'REVIEWED-VERSION: {nm} has no "Script sha:" line, so nobody can tell which script it read ({how})')
     elif s['state'] == 'stale': add(lvl, f"REVIEWED-VERSION: {nm} read script {s['stamp']}, but the script now is {s['now']}: the latest draft has no fact review (a fresh fact-checker, then a new review file)")
     elif s['state'] == 'noclaims': add(lvl, f'REVIEWED-VERSION: {nm} has no "Claims sha:" line, so nobody can tell which ledger it read ({how})')
+    elif s['state'] == 'stalescreen': add('FAIL' if stage in ('render', 'upload') else 'WARN', f"SCREEN-CHANGED: {nm} read the screens as {s['screen_stamp']}, but visuals/spec.py + hook_page.py are {s['screen_now']} now: a card was edited after the fact review read it (a fresh fact review of the screen text: python3 scripts/review.py launch fact ...)")
+    elif s['state'] == 'unchained': add(lvl, f"REVIEWED-VERSION: {nm}: {s['note']}")
     elif s['state'] == 'staleclaims': add(lvl, f"REVIEWED-VERSION: {nm} read claims.yaml {s['claims_stamp']}, but the ledger now is {s['claims_now']}: rows were edited after the review (the fact-checker opens them again, then a new review file)")
     elif s['verdict'] is None: add(lvl, f"REVIEWED-VERSION: {nm} carries no verdict: it must say \"Fact integrity: PASS\" or \"Fact integrity: FAIL\" ({s['verdict_note']})")
     elif s['verdict'] is False: add(lvl, f"REVIEWED-VERSION: {nm} read the current script and ledger but its verdict is not a pass ({s['verdict_note']}): fix, then a new review")
     else: add('PASS', f"REVIEWED-VERSION: {nm} read the script ({s['now']}) and ledger ({s['claims_now']}) as they are now and says PASS")
+    if s['file'] is not None and s['state'] == 'current' and s.get('note'): add('WARN', f"SCREEN-NOTE: {nm}: {s['note']}")
     if s['file'] is not None and (s['blob'] or s['revision']):
         ids, note = versions.ledger_changed(v, s['revision'], s['blob'])
         base = f"the ledger the reviewer was given (blob {s['blob']})" if s['blob'] else f"revision {s['revision']} (an old review with no \"Claims blob:\" line: the commit at stamp time may already hold edits made before the review began)"
@@ -461,6 +498,17 @@ def check_reviewed(v, add, stage):
         elif ids: add('WARN', f"LEDGER-CHANGED: {len(ids)} claims row(s) have a different says/quote (or are new) since {base}: the fact-checker re-opens {', '.join(ids)}")
         else: add('PASS' if s['blob'] else 'WARN', f"LEDGER-CHANGED: no claims row changed its says/quote since {base}" + ('' if s['blob'] else '; compared with the old baseline (no Claims blob line), so edits before the stamp are not seen'))
     elif s['file'] is not None: add('WARN', f'LEDGER-CHANGED: {nm} has no "Claims blob:" or "Revision:" line, so changed ledger rows cannot be listed')
+
+
+def check_cold_viewer(v, add, stage):
+    """From the voice stage on (setup review, 14 Dec 2026; review 02 finding 7) the script also needs a CURRENT PASSING cold review (85+, fact integrity PASS;
+    stays current while the spoken text is the one reviewed) and viewer test, not only the fact review: voice money is not spent on a script nobody scored."""
+    for key, what, how in (('scorecard', 'cold review', 'python3 scripts/review.py launch cold content/<folder> --draft N'), ('value_review', 'viewer test', 'python3 scripts/review.py launch viewer content/<folder> --draft N')):
+        r = versions.review_status(v, key); nm = r['file'].name if r['file'] else ''
+        if r['state'] == 'none': add('FAIL', f'{key.upper()}: no {what} in audits/ ({how})')
+        elif r['state'] not in ('current', 'current-spoken'): add('FAIL', f"{key.upper()}: {nm} is {r['state']} (it read script {r['stamp'] or 'unstamped'}; the script now is {r['now']}){': ' + r['note'] if r.get('note') else ''}: a {what} of the current version is needed ({how})")
+        elif r['verdict'] is not True: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
+        else: add('PASS', f"{key.upper()}: {nm} is a current pass ({r['verdict_note']})")
 
 
 PLACEHOLDER_REASON = set('not no later pending undecided tbd tba todo to do yet now decided confirmed sure unsure unknown none'.split())
@@ -501,10 +549,30 @@ def check_gate4(v, add):
         if engine.albert_word(text): continue
         if mark == '~' and not re.search(r"\bAlbert\b[^.;]{0,40}\b(accepted|agreed|approved|decided|said|waived|confirmed|yes|ok)\b", text, re.I) and _reason_ok(text): continue
         open_.append(b.group(2)[:70])
+    # The rule "at most 3 rounds, then Albert decides" (setup review, 14 Dec 2026): more than three scored cold-review rounds in audits/ need his word in the
+    # one form on a box of section 4. An agent-written [~] reason cannot waive it (video 2 went through seven scored rounds and an agent closed the box).
+    rounds = len([p for p in (v / 'audits').glob('*scorecard*.md')]) if (v / 'audits').is_dir() else 0
+    round_fail = False
+    if rounds > 3 and found:
+        said = [engine.albert_word(engine.ASKED.sub('', b)) for b in _box_texts4(f)]
+        said = [w for w in said if w]
+        if not said:
+            round_fail = True
+            add('FAIL', f'GATE-4: {rounds} scored cold-review rounds are saved in audits/ and the rule is "at most 3 rounds, then Albert decides", but no box of status.md section 4 carries his word in the form {engine.ALBERT_FORM}. An agent-written [~] reason cannot waive it: ask Albert, then python3 scripts/approve.py record content/<folder> --box "<box text>" --words "<his words>"')
+        else: add('PASS', f'GATE-4: {rounds} scored rounds, and Albert\'s word is on the section 4 box ({said[0][0].isoformat()}: "{said[0][1][:50]}")')
     if not found: add('FAIL', 'GATE-4: status.md has no "## 4." section (the script cold review), so gate 4 cannot be seen to be closed')
     elif open_ == [] and not _boxes4(f): add('FAIL', 'GATE-4: section 4 of status.md has no boxes')
     elif open_: add('FAIL', f'GATE-4: {len(open_)} box(es) of status.md section 4 (script cold review) are not ticked, not [~] with a real reason, and carry no word of Albert in the one form {engine.ALBERT_FORM} (a pending note, an "(asked <date>)" note or his words in another form do not count): ' + ' | '.join(open_))
-    else: add('PASS', 'GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert\'s word in the form ' + engine.ALBERT_FORM)
+    elif not round_fail: add('PASS', 'GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert\'s word in the form ' + engine.ALBERT_FORM)
+
+
+def _box_texts4(f):
+    sec, out = None, []
+    for line in f.read_text().splitlines():
+        if line.startswith('## '): h = re.match(r'## (\d+)\.', line); sec = int(h.group(1)) if h else None; continue
+        b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
+        if b and sec == 4: out.append(b.group(2))
+    return out
 
 
 def _boxes4(f):
@@ -523,8 +591,8 @@ def main(folder, stage='render', as_json=False):
     else:
         check_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
-        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_gate4(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add)
+        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_pictures_review(v, add)
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

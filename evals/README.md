@@ -81,3 +81,10 @@ Set in each agent file's `model:` line: the most capable model where a wrong jud
 (sources, story, script, fact check, cold review, package, compliance, coach); a faster one where tools do most of the
 deciding (showrunner, scout, pictures, voice, render, checks, results). Revisit when the scorecard shows where the
 rework is.
+
+## New commands (added 14 Dec 2026, setup review)
+- `python3 scripts/evals.py inbox` lists the suggestions waiting, with their age in days; a pointer older than 7 days says OVERDUE. `inbox --count` prints one line. It never fails.
+- `python3 scripts/evals.py scorecard --by-video` shows the rounds each gate took per video, so a video that needed seven cold reviews shows it.
+- `python3 scripts/evals.py lessons` also lists the lessons with no automatic check or golden case, oldest first. A lesson seen on two videos gets a check, or is dropped on purpose with the reason written (`learning/LOOP.md` section 7).
+- `python3 scripts/evals.py cards --write` writes a short card for each agent, `learning/agents/<agent>.md` (at most 40 lines): its repeated mistakes and the checks that now catch them. Each agent reads its own card first.
+- Every review saved with `scripts/review.py save` adds its own row to `gate_log.csv` (kind, draft, round, score, verdict). Earlier rows were corrected on 14 Dec night; the old and new figures are in `GATE_LOG_CORRECTIONS.md`.

@@ -50,3 +50,7 @@ render is final and a finding would need new narration or pictures, label it "ne
 would still publish. Then one line: **Clear to publish** or **Fix first**. Save as
 `content/<video>/audits/<date>_compliance_review.md` (if you were told not to write files, return it and the caller
 saves it). Under 900 words.
+
+**Verdict line (added 14 Dec 2026, setup review):** put `Verdict: CLEAR TO PUBLISH or Verdict: FIX FIRST` alone at the start of a line; `review.py save` reads it.
+
+**Stamp, missing inputs and who saves (added 14 Dec 2026, setup review):** the brief now comes from `python3 scripts/review.py launch <kind> content/<video>`; the report is saved with `review.py save`. Echo the stamp lines exactly as the brief gives them: SIX (Script sha, Claims sha, Revision, Claims blob, Spoken sha, Screen sha), then a `Scope:` line (full or changed-lines) and, for the viewer test, a `Brief sha:` line. If an attached tool output or file the brief names is missing, stop: write only `MISSING INPUTS: <what>` and give no score (`review.py save` rejects such a report). Never run a tool you cannot run: read the attached outputs. Write the report to the path in the brief and nothing else; `review.py save` rejects the review if any other file changed. A changed-lines review counts only as confirmation chained to a passing FULL review. Last line: `Suggestion: <one change to the process or tools that would have caught what you found, or none>`. The handoff note to the showrunner is six lines, at most 250 words; detail goes in the report file.

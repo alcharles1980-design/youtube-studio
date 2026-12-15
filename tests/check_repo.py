@@ -141,7 +141,7 @@ for name in SPECIALISTS:
     except Exception as e: fails.append(f'team: {name}.md front matter does not parse: {str(e)[:80]}'); continue
     if fm.get('name') != name or not fm.get('description') or fm.get('model') not in ('opus', 'sonnet', 'haiku'): fails.append(f'team: {name}.md needs name (= file name), description and model')
     tools = {t.strip() for t in str(fm.get('tools', '')).split(',') if t.strip()}
-    if name in READ_ONLY and (not tools or tools & {'Write', 'Edit', 'MultiEdit', 'NotebookEdit'}): fails.append(f'team: {name} is a reviewer and must have a tool list with no Write or Edit')
+    if name in READ_ONLY and (not tools or tools & {'Edit', 'MultiEdit', 'NotebookEdit'}): fails.append(f'team: {name} is a reviewer and must have a tool list with no Edit (Write only to its report file; review.py save checks)')
     for part in ('**Job:**', '**Owns:**', '**Never:**', '**Before you hand off:**', '**Done when:**', '**Hand off to:**', '**Checked by:**', '**Your numbers:**'):
         if part not in text: fails.append(f'team: {name}.md has no {part} line')
     if f'**{name}**' not in team: fails.append(f'team: {name} has no row in channel/TEAM.md')
