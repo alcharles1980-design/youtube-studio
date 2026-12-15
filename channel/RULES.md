@@ -21,6 +21,9 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   stretch over 8 s). The opening is a fast montage, not one chart growing.
 - Added 14 Dec 2026 (process audit row 7): after sentences are joined for the voice (V13), re-plan the picture steps from
   the word timings, not one step per sentence, so joining never slows the pictures.
+- Added 14 Dec 2026 (Albert, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it
+  the rest is good"; our reading: pace has a ceiling as well as a floor): a picture that carries a number or a comparison
+  holds about 2.5 s or more, long enough to read aloud. See `channel/SCRIPT_FLAWS.md` P27.
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a

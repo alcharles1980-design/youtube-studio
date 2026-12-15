@@ -58,6 +58,15 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] `pipeline/qa/safety_check.py` 0 FAIL, every WARN answered: no advice, no promised returns, the narrator never an "expert", accusation words match the record, not made for kids, thumbnail numbers in the script
 - [ ] Fresh-agent compliance review (`pipeline/qa/compliance_review_prompt.md`): "Clear to publish"
 
+## First 30 seconds: the opening test (RULES R2; done straight after gate 4, before the body pictures and voice: PRODUCTION_PROCESS Phase 2b, status.md section 4b)
+- [ ] `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS, the contact sheet looked at and the piece listened to, BEFORE Albert sees it; his yes on the opening comes before any body work
+- [ ] Not too fast either: a picture carrying a number or comparison holds ~2.5 s+ (P27, Albert 14 Dec 2026)
+- [ ] `pipeline/qa/pace_check.py opening-test.mp4 --opening` PASS: 25+ visible changes a minute, no 4 s stretch without one; a fast montage that captivates (P26, Albert 14 Dec 2026)
+- [ ] Opens on a big number made concrete by 0:10, a surprise or a short story; twist and question by 0:30
+- [ ] Says why it matters to the viewer's own money
+- [ ] Says what the video will answer ("three reasons")
+- [ ] One line of credibility: who is talking or where the numbers come from
+
 ## Before the render (gate 7b)
 - [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
@@ -65,14 +74,8 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 ## After the render (gates 10b-10d, 13 Dec 2026)
 - [ ] final_check.py on the master: no held picture running into a chapter start (HIGH), holds of 8 s+ (MEDIUM) answered, no frozen picture over 6 s while the voice talks, no black, no dead air, audio and video the same length, loudness -17 to -12 LUFS
 - [ ] qa_report.py: one report in audits/ with no open CRITICAL or HIGH; it goes to Albert with the video
+- [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS, then stills looked at and the cut listened to, BEFORE it is sent to Albert
 - [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6, or the reason written in status.md
-
-## First 30 seconds (RULES R2)
-- [ ] `pipeline/qa/pace_check.py opening-test.mp4 --opening` PASS: 25+ visible changes a minute, no 4 s stretch without one; a fast montage that captivates (P26, Albert 14 Dec 2026)
-- [ ] Opens on a big number made concrete by 0:10, a surprise or a short story; twist and question by 0:30
-- [ ] Says why it matters to the viewer's own money
-- [ ] Says what the video will answer ("three reasons")
-- [ ] One line of credibility: who is talking or where the numbers come from
 
 ## Body
 - [ ] Delivers points in the order promised, each with one picture or chart

@@ -82,17 +82,18 @@ def find_date(text, base):
 
 
 def parse_status(path):
-    """-> (now_line, [box dicts in file order]). Only boxes under numbered '## N. Title' sections count."""
+    """-> (now_line, [box dicts in file order]). Only boxes under numbered '## N. Title' sections count; '## 4b. Title' is a section
+    of its own that comes after 4 (sec 4.5, label '4b'), so the first open box in FILE order is what `next` names."""
     now, boxes, sec = '', [], None
     for line in path.read_text().splitlines():
         if line.startswith('**Now:**'): now = line
-        h = re.match(r'## (\d+)\. (.+)', line)
-        if h: sec = (int(h.group(1)), h.group(2).strip()); continue
+        h = re.match(r'## (\d+)([a-z]?)\. (.+)', line)
+        if h: sec = (int(h.group(1)) + (0.5 if h.group(2) else 0), h.group(3).strip(), h.group(1) + h.group(2)); continue
         if line.startswith('## '): sec = None; continue
         b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
         if b and sec:
             boxes.append(dict(state={' ': 'open', '~': 'waived'}.get(b.group(1), 'done'), text=b.group(2).strip(),
-                              sec=sec[0], title=sec[1], albert=bool(ALBERT.search(b.group(2)))))
+                              sec=sec[0], title=sec[1], label=sec[2], albert=bool(ALBERT.search(b.group(2)))))
     return now, boxes
 
 
@@ -104,6 +105,54 @@ def doc_for(title):
 def agent_for(title):
     t = title.lower()
     return next((a for k, a in AGENTS if k in t), 'showrunner')
+
+
+def box_key(text, folder=None):
+    """A box's identity for comparing a video's status.md with the template: its first 40 letters and digits, with folder
+    names and <placeholders> taken out (process audit row 9)."""
+    t = text.lower()
+    for name in (folder.lower(), folder[11:].lower()) if folder else ():       # this video's own folder name and slug stand where the template has <folder> / <slug>
+        if name: t = t.replace(name, '')
+    t = re.sub(r'(content|video)/[\w<>\-]+', r'\1/', t)
+    return re.sub(r'[^a-z0-9]+', '', re.sub(r'<[^<>]*>', '', t))[:40]
+
+
+# A recorded exception to the template-drift WARN: the pilot was run on the first version of the checklist, and every later template
+# change would otherwise warn about it forever. Any other video can record one in its status.md with a line
+# "**Template drift accepted:** <reason of 20+ characters>".
+DRIFT_ACCEPTED = {'2026-12-12-buffett-real-engine': 'the pilot ran on the first checklist; later template sections were never meant to be added to it (Albert approved its publishing path, 13 Dec 2026)'}
+
+
+def drift_accepted(v):
+    if v.name in DRIFT_ACCEPTED: return DRIFT_ACCEPTED[v.name]
+    m = re.search(r'^\*\*Template drift accepted:\*\*\s*(.{20,})', (v / 'status.md').read_text(), re.M) if (v / 'status.md').exists() else None
+    return m.group(1).strip() if m else ''
+
+
+def status_drift(v, boxes):
+    """-> (template boxes this video's status.md lacks, audit files more than a day newer than status.md). Rows 8 and 9 of
+    research/process/2026-12-14_process_audit.md: a stale Now line and boxes, and a template change that never reached a live video.
+    Boxes of sections the video has already passed (before its first open box) are not reported: they cannot be done any more,
+    and a WARN for them every run is noise that hides the real ones."""
+    tpl = CONTENT / '_template/status.md'
+    have = {box_key(b['text'], v.name) for b in boxes}
+    here = next((b['sec'] for b in boxes if b['state'] == 'open'), 0)
+    missing = [b['text'] for b in parse_status(tpl)[1] if b['sec'] >= here and box_key(b['text'], 'x' * 11) not in have] if tpl.exists() and not drift_accepted(v) else []
+    st = (v / 'status.md').stat().st_mtime
+    newer = sorted((f for f in (v / 'audits').glob('*') if f.is_file() and f.stat().st_mtime > st + 86400), key=lambda f: f.stat().st_mtime) if (v / 'audits').is_dir() else []
+    return missing, [f.name for f in newer]
+
+
+def now_mismatch(now, box):
+    """'' when the status.md "Now" line names the stage of the first open box (a word of its title, or its gate number), else what it says.
+    A Now line nobody rewrote after a stage was finished is how a video looks one stage behind (process audit row 8)."""
+    text = re.sub(r'\*\*Waiting on:?\*\*.*', '', now.replace('**Now:**', '')).lower().strip()
+    if not text or text.startswith('<'): return ''
+    words = {w for w in re.findall(r'[a-z]{4,}', box['title'].lower()) if w not in ('gate', 'gates', 'only', 'hook')}
+    gates = set(re.findall(r'gates? (\d+[a-z]?)', box['title'].lower())) | set(re.findall(r'gates? (\d+[a-z]?)', text))
+    mine = set(re.findall(r'gates? (\d+[a-z]?)', box['title'].lower()))
+    if any(w in text for w in words) or (mine and mine & set(re.findall(r'gates? (\d+[a-z]?)', text))): return ''
+    return text[:80]
 
 
 def video_state(v):
@@ -119,6 +168,7 @@ def video_state(v):
     opened = [b for b in boxes if b['state'] == 'open']
     # a ticked approval needs a date of its own: the "(asked <date>)" note an agent adds does not count
     problems = [f'approval ticked with no date: "{b["text"][:70]}"' for b in boxes if b['albert'] and b['state'] == 'done' and not DATE.search(ASKED.sub('', b['text']))]
+    out['drift_missing'], out['drift_audits'] = status_drift(v, boxes)
     out.update(now=now, open=len(opened), done=sum(b['state'] == 'done' for b in boxes), waived=sum(b['state'] == 'waived' for b in boxes), problems=problems,
                upload_open=any(b['albert'] and b['state'] == 'open' and re.search(r'upload', b['text'], re.I) for b in boxes))
     asked = [b['text'] for b in opened if ASKED.search(b['text'])]          # put to Albert (an approval, or numbers only he can read): parked
@@ -148,7 +198,8 @@ def video_state(v):
         if not ASKED.search(b['text']): head.append(b['text'])
     if nxt['albert'] and not ASKED.search(nxt['text']) and nxt['text'] not in head: head.insert(0, nxt['text'])
     out.update(albert_waiting=asked, albert_to_ask=head, albert_later=sum(b['albert'] and not ASKED.search(b['text']) for b in opened) - len(head))
-    stage = f"{nxt['sec']}. {nxt['title']}"
+    stage = f"{nxt['label']}. {nxt['title']}"
+    out['now_mismatch'] = now_mismatch(now, nxt)
     if ASKED.search(nxt['text']):          # he has been asked: nothing for an agent to do on this video until he answers
         return dict(out, who='Albert', due=None, stage=stage, sec=nxt['sec'], next=nxt['text'], doc='channel/ENGINE.md section 4')
     if nxt['albert']:
@@ -344,6 +395,11 @@ def brakes(snap, today=None):
     for v in snap['videos']:
         for p in v.get('problems', []): out.append(('STOP', f"{v['folder']}: {p} (only Albert's own words tick an approval)", v['folder']))
         if v.get('due') and v['due'] < today.isoformat(): out.append(('WARN', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}", v['folder']))
+    for v in snap['videos']:
+        if not v.get('open'): continue                      # a finished video is not kept up to date
+        if v.get('drift_missing'): out.append(('WARN', f"{v['folder']}: status.md lacks {len(v['drift_missing'])} box(es) the template has (first: \"{v['drift_missing'][0][:60]}\"): add them or mark them [~] n/a with the reason (a template change does not reach a live video by itself)", v['folder']))
+        if v.get('now_mismatch'): out.append(('WARN', f"{v['folder']}: the Now line says \"{v['now_mismatch']}\" but the first open box is in \"{v['stage']}\": rewrite the Now line", v['folder']))
+        if v.get('drift_audits'): out.append(('WARN', f"{v['folder']}: {len(v['drift_audits'])} file(s) in audits/ are more than a day newer than status.md (latest {v['drift_audits'][-1]}): tick what was done and rewrite the Now line", v['folder']))
     f = snap['formula']
     if f['of'] and f['eli5'] / f['of'] > s['formula_share_warn']:
         out.append(('WARN', f"{f['eli5']} of the next {f['of']} titles use one formula (\"Explained Like You're 5\"). Albert, 14 Dec 2026: \"we will edit those as we go along\": look at each title again at packaging (channel/GROWTH.md, Title mix)", None))

@@ -57,6 +57,20 @@ def grade_contract(case):
                 man.update(source_id=case['manifest_source'], tool=case.get('manifest_tool', 'pipeline/facts/facts.py v1 keep'))
                 if case['manifest_source'] == 'video_study': man['study_sha256'] = hashlib.sha256(str(case.get('study_kept', case.get('study_md', ''))).split('\n## 4.')[0].encode()).hexdigest()
             (v / name).write_text('' if case.get('manifest') == 'empty' else json.dumps(man))
+        if case.get('hook_page'): (v / 'visuals').mkdir(exist_ok=True); (v / 'visuals' / 'hook_page.py').write_text(case['hook_page'])      # numbers the hook draws (NUMBERS)
+        if case.get('stage', 'script') != 'script':        # from the voice stage on a video has a closed gate 4 and a fact review of this script, unless the case breaks them
+            ticked = '## 4. Script cold review (gate 4)\n- [x] Fresh agent cold review\n- [x] Viewer test\n'
+            (v / 'status.md').write_text('# Status\n\n' + case.get('status', ticked))
+            rv = case.get('review', 'current')
+            if rv != 'none':
+                (v / 'audits').mkdir(exist_ok=True)
+                ss = hashlib.sha256((v / 'script.md').read_bytes()).hexdigest()[:12]
+                cs = hashlib.sha256((v / 'claims.yaml').read_bytes()).hexdigest()[:12] if (v / 'claims.yaml').exists() else '0' * 12
+                stamp = {'current': f'Fact integrity: PASS\nScript sha: {ss}\nClaims sha: {cs}', 'stale': f'Fact integrity: PASS\nScript sha: 000000000000\nClaims sha: {cs}', 'unstamped': 'Fact integrity: PASS',
+                         'noclaims': f'Fact integrity: PASS\nScript sha: {ss}', 'staleclaims': f'Fact integrity: PASS\nScript sha: {ss}\nClaims sha: 000000000000',
+                         'fail': f'Fact integrity: FAIL\nScript sha: {ss}\nClaims sha: {cs}', 'noverdict': f'Script sha: {ss}\nClaims sha: {cs}',
+                         'oldok': f'Facts: OK (0 REAL)\nScript sha: {ss}\nClaims sha: {cs}'}[rv]
+                (v / 'audits' / '2026-01-01_fact_review_draft1.md').write_text('# Fact review\n\n' + stamp + '\n')
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(v), '--stage', case.get('stage', 'script'), '--json'], capture_output=True, text=True)
         try: out = json.loads(r.stdout)
         except ValueError: return 'CRASH: ' + r.stderr[-200:]
@@ -66,7 +80,16 @@ def grade_contract(case):
         return 'WARN: ' + ' / '.join(warns)[:600] if warns and str(case['expect']).startswith('WARN') else 'PASS'
 
 
-GRADERS = {'safety_check': grade_safety, 'contract_check': grade_contract}
+def grade_ai_tells(case):
+    """Runs ai_tells.py on one spoken paragraph -> 'FLAG: <ids of the must-be-empty lists that print a line>' or 'NONE' (14 Dec 2026)."""
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / 'script.md'; f.write_text('## Hook\n[note] ' + case['text'] + '\n')
+        out = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/ai_tells.py'), str(f)], capture_output=True, text=True).stdout
+    ids = sorted(set(re.findall(r'^\s+\[(F29|N\d+|M\d+)\]', out, re.M)))
+    return 'FLAG: ' + ' '.join(ids) if ids else 'NONE'
+
+
+GRADERS = {'safety_check': grade_safety, 'contract_check': grade_contract, 'ai_tells': grade_ai_tells}
 
 
 def run(quiet=False):

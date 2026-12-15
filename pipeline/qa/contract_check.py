@@ -15,6 +15,15 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   render  PICTURES  one picture-plan entry for every paragraph after the hook; no paragraph has more steps than sentences
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
+
+  voice+  NUMBERS   (also) every number visuals/hook_page.py draws is in the script or the ledger (the opening test comes before the body pictures)
+  voice+  GATE-4    status.md section 4 (script cold review) has boxes and each is [x], [~] with a reason, or carries Albert's quoted words and
+                    a date: no spend before gate 4 closes (FAIL when the section or its boxes are missing)
+  every stage:
+          REVIEWED-VERSION  the newest audits/*fact_review*.md carries "Script sha:" and "Claims sha:" of the script and ledger as they are now,
+                    stamped at launch, and "Fact integrity: PASS" (WARN at script, FAIL from voice)
+          LEDGER-CHANGED    claims rows whose says/quote changed since the ledger the reviewer was given ("Claims blob:"; an old review: its
+                    "Revision:", with a warning) (for the fact-checker to re-open)
   every stage:
           VALUE     the video carries what is ours (channel/VALUE.md): three "after watching" lines in brief.md, at least
                     one piece of our own analysis (kind: own: a calc built from sourced rows, or a kept result of our
@@ -51,6 +60,7 @@ import ast, datetime, hashlib, json, operator, pathlib, re, runpy, sys
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from safety_check import read_script, sentences
+import versions
 
 NUM = re.compile(r"\$?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|(?:percent|per cent|million|billion|trillion|thousand)\b))?", re.I)
 TEXT_KEYS = {'t', 'big', 'kick', 'q', 's', 'n', 'r', 'title', 'a', 'b', 'v', 'label', 'good', 'bad', 'src', 'note', 'journal', 'authors', 'next', 'items', 'txt'}
@@ -405,6 +415,87 @@ def check_timings(v, add):
         add('FAIL', f'TIMINGS: voice/sentences.json ({len(sen)}) no longer matches voice/lines.json ({len(lines)}): the voice is older than the lines')
     else: add('PASS', f'TIMINGS: voice/sentences.json matches the lines ({len(sen)} sentences)')
 
+def check_hook_numbers(v, raw, add):
+    """NUMBERS for the hook page (process audit row 6): every number the hook page draws (text between tags, slam('...') and
+    src('...') words) is also in the script, its Sources or the ledger. The body's check reads spec.py only."""
+    f = v / 'visuals/hook_page.py'
+    if not f.exists(): return
+    t = re.sub(r'<style>.*?</style>', '', f.read_text(), flags=re.S)
+    shown = re.findall(r'<(?:div|span|b|i|p|svg|text|tspan|h\d|em|strong|small|li|td|th|a|label)\b[^<>]*>([^<>]*\d[^<>]*)<', re.sub(r'\$\{[^{}]*\}', '', t)) + re.findall(r"\b(?:slam|src)\(\s*(?:'([^']*)'|\"([^\"]*)\")", t)
+    shown = [x if isinstance(x, str) else ' '.join(x) for x in shown]
+    ledger = (v / 'claims.yaml').read_text() if (v / 'claims.yaml').exists() else ''
+    nums = lambda text: {float(m.group(0).replace(',', '')) for m in re.finditer(r'\d[\d,]*(?:\.\d+)?', text) if m.group(0).replace(',', '').replace('.', '').isdigit()}
+    have = nums(raw) | nums(ledger); missing = {}
+    for text in shown:
+        for m in NUM.finditer(text):
+            core = re.sub(r'[^\d.]', '', m.group(0)).strip('.')
+            if len(core.replace('.', '')) < 2 and '.' not in core: continue
+            try: val = float(core)
+            except ValueError: continue
+            if val not in have: missing.setdefault(core, text.strip())
+    for core, text in sorted(missing.items()): add('FAIL', f'NUMBERS: {core} is drawn on screen in the hook page ("{text[:60]}") but is not in the script, its Sources or the ledger')
+    if not missing: add('PASS', f'NUMBERS: every number the hook page draws is in the script, its Sources or the ledger ({len(shown)} text(s) read)')
+
+
+def check_reviewed(v, add, stage):
+    """REVIEWED-VERSION and LEDGER-CHANGED (process audit rows 4, 5): the newest fact review must say which script and which ledger it read
+    ("Script sha:", "Claims sha:", stamped by the showrunner at LAUNCH: pipeline/qa/versions.py stamp), both must be the files now, and its
+    verdict must be "Fact integrity: PASS". The ledger rows edited since the ledger the reviewer was given ("Claims blob:", or for an old
+    review its "Revision:") are listed for the fact-checker to open again."""
+    lvl = 'FAIL' if stage in ('voice', 'render', 'upload') else 'WARN'
+    s = versions.review_status(v)
+    how = 'python3 pipeline/qa/versions.py stamp content/<folder> BEFORE launching the reviewer; put its "Script sha:", "Claims sha:", "Revision:" and "Claims blob:" lines in the brief; the reviewer echoes them at the top of the saved review'
+    nm = s['file'].name if s['file'] else ''
+    if s['state'] == 'none': add(lvl, f'REVIEWED-VERSION: no fact review in audits/ ({how})')
+    elif s['state'] == 'unstamped': add(lvl, f'REVIEWED-VERSION: {nm} has no "Script sha:" line, so nobody can tell which script it read ({how})')
+    elif s['state'] == 'stale': add(lvl, f"REVIEWED-VERSION: {nm} read script {s['stamp']}, but the script now is {s['now']}: the latest draft has no fact review (a fresh fact-checker, then a new review file)")
+    elif s['state'] == 'noclaims': add(lvl, f'REVIEWED-VERSION: {nm} has no "Claims sha:" line, so nobody can tell which ledger it read ({how})')
+    elif s['state'] == 'staleclaims': add(lvl, f"REVIEWED-VERSION: {nm} read claims.yaml {s['claims_stamp']}, but the ledger now is {s['claims_now']}: rows were edited after the review (the fact-checker opens them again, then a new review file)")
+    elif s['verdict'] is None: add(lvl, f"REVIEWED-VERSION: {nm} carries no verdict: it must say \"Fact integrity: PASS\" or \"Fact integrity: FAIL\" ({s['verdict_note']})")
+    elif s['verdict'] is False: add(lvl, f"REVIEWED-VERSION: {nm} read the current script and ledger but its verdict is not a pass ({s['verdict_note']}): fix, then a new review")
+    else: add('PASS', f"REVIEWED-VERSION: {nm} read the script ({s['now']}) and ledger ({s['claims_now']}) as they are now and says PASS")
+    if s['file'] is not None and (s['blob'] or s['revision']):
+        ids, note = versions.ledger_changed(v, s['revision'], s['blob'])
+        base = f"the ledger the reviewer was given (blob {s['blob']})" if s['blob'] else f"revision {s['revision']} (an old review with no \"Claims blob:\" line: the commit at stamp time may already hold edits made before the review began)"
+        if note: add('WARN', f"LEDGER-CHANGED: could not compare with {base}: {note}")
+        elif ids: add('WARN', f"LEDGER-CHANGED: {len(ids)} claims row(s) have a different says/quote (or are new) since {base}: the fact-checker re-opens {', '.join(ids)}")
+        else: add('PASS' if s['blob'] else 'WARN', f"LEDGER-CHANGED: no claims row changed its says/quote since {base}" + ('' if s['blob'] else '; compared with the old baseline (no Claims blob line), so edits before the stamp are not seen'))
+    elif s['file'] is not None: add('WARN', f'LEDGER-CHANGED: {nm} has no "Claims blob:" or "Revision:" line, so changed ledger rows cannot be listed')
+
+
+def check_gate4(v, add):
+    """Nothing is spent on voice before gate 4 closes (process audit row 8): section 4 of status.md (up to the next ## heading of any kind)
+    must have boxes, and each is [x], or [~] with a stated reason, or carries Albert's own quoted words and a date (an exception he accepted;
+    the same ALBERT / ASKED / DATE rules as scripts/engine.py: an "(asked <date>)" note is not a date). A missing section 4, a missing
+    status.md or a section with no boxes FAILs."""
+    sys.path.insert(0, str(REPO / 'scripts'))
+    import engine
+    f = v / 'status.md'
+    if not f.exists(): add('FAIL', 'GATE-4: no status.md, so the script cold review cannot be seen to be closed'); return
+    sec, found, open_ = None, False, []
+    for line in f.read_text().splitlines():
+        if line.startswith('## '):                       # any heading ends the section (as engine.parse_status does)
+            h = re.match(r'## (\d+)\.', line); sec = int(h.group(1)) if h else None; found = found or sec == 4; continue
+        b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
+        if not (b and sec == 4): continue
+        text = engine.ASKED.sub('', b.group(2)); mark = b.group(1)
+        if mark in 'xX': continue
+        if mark == '~' and re.search(r'n/a|not applicable|exception|accepted|because|reason|waived|skipped', text, re.I): continue
+        if engine.ALBERT.search(text) and engine.DATE.search(text) and re.search(r'["\u201c][^"\u201d]{3,}["\u201d]', text): continue
+        open_.append(b.group(2)[:70])
+    if not found: add('FAIL', 'GATE-4: status.md has no "## 4." section (the script cold review), so gate 4 cannot be seen to be closed')
+    elif open_ == [] and not _boxes4(f): add('FAIL', 'GATE-4: section 4 of status.md has no boxes')
+    elif open_: add('FAIL', f'GATE-4: {len(open_)} box(es) of status.md section 4 (script cold review) are not ticked, not [~] with a reason, and carry no quoted word of Albert with a date: ' + ' | '.join(open_))
+    else: add('PASS', 'GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert\'s quoted word and a date')
+
+
+def _boxes4(f):
+    sec, n = None, 0
+    for line in f.read_text().splitlines():
+        if line.startswith('## '): h = re.match(r'## (\d+)\.', line); sec = int(h.group(1)) if h else None; continue
+        n += bool(sec == 4 and re.match(r'\s*- \[( |x|X|~)\] ', line))
+    return n
+
 
 def main(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
@@ -413,7 +504,8 @@ def main(folder, stage='render', as_json=False):
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
         check_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
-        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add)
+        check_reviewed(v, add, stage)
+        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_gate4(v, add); check_hook_numbers(v, raw, add)
         if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add)
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing

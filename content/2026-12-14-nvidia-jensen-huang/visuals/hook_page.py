@@ -1,11 +1,11 @@
-"""The hook of "Jensen Huang's Three Bets": a fast documentary montage, 20 shots over the 5 hook paragraphs (v3, 14 Dec 2026).
+"""The hook of "Jensen Huang's Three Bets": a fast documentary montage, 18 shots over the 5 hook paragraphs (v3, 14 Dec 2026).
 usage: python hook_page.py VIDEO_DIR WORK_DIR  ->  WORK_DIR/hook.html (film it with pipeline/render/engine/shoot.py)
 Timings: VIDEO_DIR/voice/hook_durs.json (paragraph lengths) and the spoken-word times below (faster-whisper on voice/hook.wav, 14 Dec 2026);
 key-word punches from voice/hook_punch.json. Pictures from WORK_DIR/bg/ (the engine's prep_backgrounds) plus refs/huang_63.jpg (approved drawing).
 Albert, opening test v2: "too less, too slow, not interesting, not captivating" -> a new picture or big graphic every 1-2 s, everything moving
 (push-ins on every picture, bars and counters animating, cards slamming on the spoken word). Checked with pipeline/qa/pace_check.py --opening.
 Facts on screen: 215.9 billion (year to Jan 2026), 6.9 billion (year to Jan 2017), 31 times, nine years, NV1 1995, 'Many nearly doomed us' (NVIDIA blog,
-26 May 2023), co-founder Jensen Huang, three bets. No logos, no photos of people (R6), nothing within 3 vh of an edge."""
+26 May 2023), co-founder Jensen Huang, three bets. The official NVIDIA wordmark file only on the first picture (Albert's yes); no other logos, no photos of people (R6), nothing within 3 vh of an edge."""
 import json, sys, pathlib, shutil
 VIDEO, WORK = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 REPO = VIDEO.parents[1]
@@ -15,6 +15,7 @@ prep_backgrounds(VIDEO, WORK)
 from PIL import Image
 (WORK / 'bg').mkdir(exist_ok=True)
 _ref = Image.open(VIDEO / 'visuals/refs/huang_63.jpg').convert('RGB'); _ref.save(WORK / 'bg/huang_63.jpg', quality=92)   # the approved 2023 drawing, used as is
+shutil.copy(VIDEO / 'visuals/logos/nvidia_wordmark.svg', WORK / 'bg/nvidia_wordmark.svg')   # the official file, unaltered (Albert's yes 14 Dec 2026, visuals/logos/SOURCES.md); shown white on a dark band
 from analyst import analyst, LOCKED
 F = {k: analyst(k, s=420, **LOCKED) for k in ['skeptical', 'shocked']}
 D = json.load(open(VIDEO / 'voice/hook_durs.json'))['durs']
@@ -51,17 +52,17 @@ function blocks(n){let s='';for(let i=0;i<31;i++){const q=C(n-i);if(q<=0)continu
 const portrait=(left,z)=>`<img src="bg/huang_63.jpg" style="position:absolute;left:${left}px;top:${-30}px;width:${1344*z}px;mix-blend-mode:multiply;transform-origin:50% 40%;-webkit-mask-image:radial-gradient(ellipse 36% 62% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 36% 62% at 50% 50%,#000 62%,transparent 100%)">`;
 // word times in the voice (seconds from the hook's start)
 const W={year:0.32,jan:0.74,y2026:1.14,nv:2.52,sales:3.0,n215:3.8,bil:5.84,thirty:7.48,times:7.84,sold:8.62,nine:8.84,years:9.12,yet:10.28,under:11.18,very:12.02,chip:12.72,its:13.44,jensen:14.58,later:15.5,fail:16.34,many:17.24,nearly:17.6,doomed:18.08,us:18.44,so:19.18,three:19.68,take:20.26,failed:21.52,tosales:22.56,and:23.76};
-const T=[0,1.25,2.5,3.8,6.0,7.02,8.3,8.85,10.345,11.1,12.0,13.395,14.55,15.5,17.2,19.17,20.3,21.4,22.45,23.7];
+const T=[0,1.25,2.5,3.8,6.0,7.02,10.345,11.1,12.0,13.395,14.55,15.5,17.2,19.17,20.3,21.4,22.45,23.7];
 const TOT=D.reduce((a,b)=>a+b,0);T.push(TOT);
 const SH=[
  // 1 data-centre hall, push-in, the year slammed as it is said
- (tt,d,t)=>{const p=tt/d;return bg('bg/packed_datacentre.jpg',p,1.0,1.34,0,0.12,0)+slam('YEAR TO JAN 2026',tt-0.3,{x:90,y:790,size:100,st:'ink',rot:-2})+src('Source: NVIDIA 10-K, fiscal 2026')},
+ (tt,d,t)=>{const p=tt/d;return bg('bg/packed_datacentre.jpg',p,1.0,1.34,0,0.12,0)+`<div style="position:absolute;left:90px;top:90px;width:660px;background:${INK};border-bottom:12px solid ${RED};padding:26px 32px 22px;opacity:${C(tt*8)};transform:translateY(${L(-40,0,E(tt*5))}px)"><img src="bg/nvidia_wordmark.svg" style="display:block;width:596px;height:auto;filter:invert(1)"></div>`+slam('YEAR TO JAN 2026',tt-0.3,{x:90,y:790,size:100,st:'ink',rot:-2})+src('Source: NVIDIA 10-K, fiscal 2026')},
  // 2 down the bright corridor, 2026 slammed huge
  (tt,d,t)=>{const p=tt/d;return bg('bg/racks_empty_v2.jpg',p,1.0,1.5,0.1,0,0)+slam('2026',tt-0.0,{x:760,y:330,size:330,st:'hl',rot:-3})},
  // 3 the money: coins fall over the ledger desk, NVIDIA'S SALES slammed word by word
  (tt,d,t)=>{const p=tt/d;return bg('bg/coin_stacks_v4.jpg',p,1.04,1.3,-0.3,0.1,0)+rain(t,p,26,60,1800,900)+slam("NVIDIA'S",tt-0.02,{x:120,y:110,size:170,st:'ink',rot:-2})+slam('SALES',tt-0.5,{x:420,y:330,size:170,st:'red',rot:2})},
- // 4 the counter races to $215.9 as the voice says it; the red bar rises to scale; the empty slot waits for the small bar
- (tt,d,t)=>{const u=C(tt/(d-0.1)),g=Q(u),v=215.9*g;
+ // 4 the counter lands on $215.9 within ~0.4 s (an ease, no long run of partial numbers) and holds; the red bar rises to scale; the empty slot waits
+ (tt,d,t)=>{const u=C(tt/(d-0.1)),g=Q(u),v=215.9*Q(tt/0.4);
   return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}<rect x="${SX}" y="${BASE-BH}" width="${SW}" height="${BH}" fill="none" stroke="#85827B" stroke-width="5" stroke-dasharray="16 12"/>${tall(g)}</svg>
   <div class="k" style="position:absolute;left:90px;top:150px">NVIDIA · SALES</div>
   <div class="a" style="position:absolute;left:80px;top:215px;font-size:230px;color:${RED};white-space:nowrap">$${v.toFixed(1)}</div>
@@ -71,21 +72,20 @@ const SH=[
  (tt,d,t)=>{const p=tt/d,s=L(1.0,1.12,p);
   return GRID+`<div style="position:absolute;left:0;right:0;top:130px;text-align:center;transform:scale(${s})"><div class="a" style="font-size:400px;color:${RED}">$215.9</div><div class="a" style="font-size:190px;color:${INK};margin-top:6px">BILLION</div></div>
   <div style="position:absolute;left:0;right:0;bottom:0;height:${L(40,120,E(tt*2))}px;background:${RED};border-top:8px solid ${INK}"></div>`+src('Source: NVIDIA 10-K, fiscal 2026')},
- // 6 THE comparison: 31 small yellow blocks (the year to January 2017) stack up beside the red bar, to scale; 31x slams
- (tt,d,t)=>{const n=tt/0.034;const st=E((tt-0.8)/0.22);
-  return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${tall(1)}${blocks(n)}</svg>
+ // 6 ONE held picture, 7.0 to 10.3 s (Albert, opening v3: 7-11 s too fast): the 31 blocks stack slowly beside the red bar, 31x slams and STAYS;
+ // "one of those blocks" ($6.9 billion) and the nine-year line sit in the left column of the same chart; no cut until "Yet it nearly went under"
+ (tt,d,t)=>{const n=tt/0.04;const st=E((tt-0.82)/0.3);const nine=C((tt-1.82)/1.1);
+  const one=tt-(W.sold-T[5]); const ring=C(one*4);
+  let tk='';for(let i=0;i<=9;i++){const on=nine>=i/9&&nine>0;tk+=`<div style="opacity:${C((tt-1.82)*6)};position:absolute;left:${110+i*56}px;top:${on?690:710}px;width:10px;height:${on?60:30}px;background:${on?RED:'#B9B5AC'};border:3px solid ${INK}"></div>`}
+  return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${tall(1)}${blocks(n)}<rect x="${SX-6}" y="${BASE-31*BH-6}" width="${SW+12}" height="${BH+12}" fill="none" stroke="${RED}" stroke-width="6" opacity="${ring}"/></svg>
   <div class="a" style="position:absolute;left:${SX+SW/2}px;top:922px;transform:translateX(-50%) rotate(-1deg);font-size:42px;white-space:nowrap;background:${INK};color:#fff;padding:6px 22px">YEAR TO JAN 2017</div>
   <div class="a" style="position:absolute;left:${TX+TW/2}px;top:922px;transform:translateX(-50%) rotate(-1deg);font-size:42px;white-space:nowrap;background:${INK};color:#fff;padding:6px 22px">YEAR TO JAN 2026</div>
-  <div class="a" style="position:absolute;left:940px;top:400px;font-size:150px;color:${RED};background:${PAPER};border:14px solid ${RED};padding:0 30px;white-space:nowrap;opacity:${C(st*3)};transform:translateX(-50%) rotate(-7deg) scale(${L(2.6,1,st)});z-index:5">31x</div>`+src('Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum')},
- // 7 one block, close: what it sold nine years before
- (tt,d,t)=>{const z=L(0.35,1,B(tt*4.5));
-  return GRID+`<div style="position:absolute;left:560px;top:250px;width:800px;height:340px;background:${YEL};border:10px solid ${INK};transform:scale(${z}) rotate(${L(-6,0,E(tt*3))}deg)"></div>
-  <div class="k" style="position:absolute;left:560px;top:190px;opacity:${C(tt*6)}">ONE OF THOSE BLOCKS</div>`+slam('$6.9 BILLION',tt-(W.sold-8.3),{x:960,y:640,size:170,st:'ink',c:1,rot:-1})+src('Source: NVIDIA 10-K, fiscal 2017')},
- // 8 nine years: the ticks run across from January 2017 to January 2026
- (tt,d,t)=>{const k=Math.floor(C(tt/0.7)*9);let tk='';for(let i=0;i<=9;i++){const on=i<=k;tk+=`<div style="position:absolute;left:${300+i*147}px;top:470px;width:14px;height:${on?90:40}px;background:${on?RED:'#B9B5AC'};border:3px solid ${INK}"></div>`}
-  return GRID+`<div style="position:absolute;left:300px;top:520px;width:${C(tt/0.7)*1320}px;height:12px;background:${INK}"></div>${tk}
-  <div class="a" style="position:absolute;left:230px;top:610px;font-size:64px">JAN 2017</div><div class="a" style="position:absolute;left:1420px;top:610px;font-size:64px;color:${RED}">JAN 2026</div>
-  <div style="position:absolute;left:293px;top:${520-6}px;width:46px;height:6px;background:${YEL};border:3px solid ${INK}"></div><div style="position:absolute;left:1600px;top:${520-173}px;width:46px;height:173px;background:${RED};border:3px solid ${INK}"></div>`+slam('NINE YEARS',tt-0.0,{x:960,y:250,size:190,st:'red',c:1,rot:-2})+src('Source: NVIDIA 10-Ks, fiscal 2017 and 2026')},
+  <div class="a" style="position:absolute;left:1025px;top:330px;font-size:120px;color:${RED};background:${PAPER};border:12px solid ${RED};padding:0 24px;white-space:nowrap;opacity:${C(st*3)};transform:translateX(-50%) rotate(-7deg) scale(${L(2.4,1,st)});z-index:5">31x</div>
+  <div class="k" style="position:absolute;left:90px;top:150px;opacity:${C(one*6)}">ONE OF THOSE BLOCKS</div>`
+  +slam('$6.9 BILLION',one-0.1,{x:90,y:205,size:104,st:'ink',rot:-1})
+  +`<div style="position:absolute;left:90px;top:500px;opacity:${C((tt-1.82)*6)}"><div class="a" style="font-size:96px;color:${RED}">NINE YEARS</div></div>
+  <div style="position:absolute;left:118px;top:742px;width:${nine*504}px;height:10px;background:${INK}"></div>${tk}
+  <div class="a" style="position:absolute;left:90px;top:790px;font-size:40px;opacity:${C((tt-1.82)*6)}">JAN 2017</div><div class="a" style="position:absolute;left:470px;top:790px;font-size:40px;color:${RED};opacity:${C((tt-1.82)*6)}">JAN 2026</div>`+src('Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum')},
  // 9 NV1 1995 hits: shake in, card slides
  (tt,d,t)=>{const p=tt/d;return bg('bg/nv1_box_1995_v4.jpg',p,1.05,1.32,-0.2,0.1,0)+`<div class="card" style="left:${L(2000,1080,E(tt*5))}px;top:110px;transform:rotate(-2deg)"><div class="k">ITS VERY FIRST CHIP · 1995</div><div class="a" style="font-size:170px;margin-top:6px">NV1</div></div>`},
  // 10 close on the box: the crack runs, NEARLY WENT UNDER slams, the Analyst gasps

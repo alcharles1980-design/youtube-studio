@@ -1,0 +1,77 @@
+"""scripts/pre_albert.py (process audit row 13, 14 Dec 2026). Run: python3 tests/test_pre_albert.py
+Builds a tiny video folder in a temp directory and runs the gate from another working directory with RELATIVE paths:
+it must not crash or fail open (the old one ran ai_tells.py by a path relative to the current directory); in --opening mode it
+must ask for the hook files and not for spec.py / sentences.json; an unstamped or stale fact review must FAIL; a repeated date (F29)
+must FAIL; a hook voice that no longer says the hook lines must FAIL; a loud opening must FAIL and say how far from -16."""
+import json, os, pathlib, subprocess, sys, tempfile
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+fails = []
+def gate(folder, video, mode, cwd):
+    p = subprocess.run([sys.executable, str(ROOT / 'scripts/pre_albert.py'), folder, mode, video], capture_output=True, text=True, cwd=cwd, timeout=300)
+    return p.returncode, p.stdout + p.stderr
+def expect(cond, msg):
+    if not cond: fails.append(msg)
+
+with tempfile.TemporaryDirectory() as d:
+    d = pathlib.Path(d); v = d / 'content' / '2026-01-01-case'; (v / 'voice').mkdir(parents=True); (v / 'visuals').mkdir(); (v / 'audits').mkdir()
+    (v / 'script.md').write_text('# t\n\n## Hook\n[note] In the year to January 2026, it sold 5 dollars.\n\n## Sources\n- none\n')
+    lines = [dict(p=0, s=0, sec='Hook', text='In the year to January 2026, it sold 5 dollars.', say='x')]
+    (v / 'voice/lines.json').write_text(json.dumps(lines)); (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(p=0, text=lines[0]['text'])]))
+    (v / 'voice/hook_durs.json').write_text('{}'); (v / 'voice/hook_words.json').write_text('[]'); (v / 'voice/hook_mix.wav').write_bytes(b'x'); (v / 'visuals/hook_page.py').write_text('x=1\n')
+    vid = d / 'loud.mp4'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=gray:s=160x90:r=15:d=5', '-f', 'lavfi', '-i', 'sine=f=300:d=5', '-shortest', '-c:a', 'aac', str(vid)], check=True, timeout=120)
+    rc, out = gate(os.path.relpath(v, '/tmp'), os.path.relpath(vid, '/tmp'), '--opening', '/tmp')
+    expect('Traceback' not in out and 'PRE-ALBERT:' in out, f'crashed from another working directory:\n{out[-400:]}')
+    expect('FRESH: voice/sentences.json' not in out and 'FRESH: visuals/spec.py' not in out, 'opening mode asked for spec.py / sentences.json')
+    expect('REVIEWED:' in out and 'no fact review' in out, f'no fact review did not fail:\n{out[-600:]}')
+    expect('from -16' in out and 'LOUDNESS' in out, 'a loud opening did not fail on loudness with the distance from -16')
+    expect('SAME FACT TWICE' not in out, 'a single date was flagged as said twice')
+    (v / 'audits/2026-01-01_fact_review_draft1.md').write_text('# review\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('no "Script sha:" line' in out, 'an unstamped fact review did not fail')
+    import hashlib
+    (v / 'audits/2026-01-01_fact_review_draft1.md').write_text('Script sha: 000000000000\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('REVIEWED:' in out and 'the script now is' in out, 'a fact review of another script did not fail')
+    ss = hashlib.sha256((v / 'script.md').read_bytes()).hexdigest()[:12]
+    (v / 'audits/2026-01-01_fact_review_draft1.md').write_text(f'Script sha: {ss}\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('carries no verdict' in out, 'a stamped fact review with no verdict did not fail')
+    (v / 'audits/2026-01-01_fact_review_draft1.md').write_text(f'Fact integrity: FAIL\nScript sha: {ss}\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('verdict is not a pass' in out, 'a fact review that says FAIL did not fail')
+    (v / 'audits/2026-01-01_fact_review_draft1.md').write_text(f'Fact integrity: PASS\nScript sha: {ss}\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('REVIEWED:' not in out, f'a current fact review still failed REVIEWED:\n{out[-500:]}')
+    expect('SCORECARD: no cold review' in out and 'VIEWER-TEST: no viewer test' in out, 'no scorecard / viewer test did not fail')
+    (v / 'audits/2026-01-01_scorecard.md').write_text('# Score: 90/100, fact integrity PASS\n')
+    (v / 'audits/2026-01-01_value_review.md').write_text(f'Script sha: {ss}\nViewer test: PASS\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('SCORECARD: ' in out and 'no "Script sha:" line' in out, 'an unstamped scorecard did not fail')
+    expect('VIEWER-TEST' not in out, 'a stamped viewer test PASS still failed')
+    (v / 'audits/2026-01-01_scorecard.md').write_text(f'# Score: 84/100, fact integrity PASS\nScript sha: {ss}\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('SCORECARD: ' in out and 'is not a pass' in out, 'a scorecard of 84 did not fail')
+    (v / 'audits/2026-01-01_scorecard.md').write_text(f'# Score: 86/100, fact integrity PASS\nScript sha: {ss}\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('SCORECARD' not in out, 'a stamped 86 scorecard still failed')
+    (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(p=0, text='Something else entirely.')]))
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('no longer says what the hook lines' in out, 'a hook voice of other words did not fail')
+    (v / 'script.md').write_text('# t\n\n## Hook\n[note] NVIDIA sold 5 dollars for its fiscal 2026, the year to January 2026.\n\n## Sources\n- none\n')
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('SAME FACT TWICE (F29) list is not empty' in out, 'a repeated date did not fail')
+    # the hook check covers EVERY hook line and the spoken form
+    lines2 = lines + [dict(p=0, s=1, sec='Hook', text='A second hook line.', say='A second hook line.')]
+    (v / 'voice/lines.json').write_text(json.dumps(lines2)); (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(p=0, text=lines[0]['text'])]))
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('voiced hook sentences' in out, 'a hook voiced with fewer sentences than the hook has lines did not fail')
+    (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(p=0, text=lines[0]['text'], say='y'), dict(p=0, text='A second hook line.', say='A second hook line.')]))
+    rc, out = gate(str(v), str(vid), '--opening', '/')
+    expect('spoken form' in out, 'a hook voiced from another spoken form did not fail')
+    # usage errors are clean, and --render runs (missing files are FRESH failures, not crashes)
+    p = subprocess.run([sys.executable, str(ROOT / 'scripts/pre_albert.py'), str(v), '--opening'], capture_output=True, text=True, timeout=60)
+    expect('Traceback' not in p.stdout + p.stderr and p.returncode != 0 and 'needs a video file' in p.stdout + p.stderr, 'a missing video argument crashed or was not explained')
+    rc, out = gate(str(v), str(vid), '--render', '/')
+    expect('Traceback' not in out and 'PRE-ALBERT: FAIL' in out and 'FRESH: voice/sentences.json is missing' in out, f'--render did not run cleanly:\n{out[-500:]}')
+print('\n'.join(fails) if fails else 'pre_albert tests: all good'); sys.exit(1 if fails else 0)

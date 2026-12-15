@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Version stamps: which script, ledger, picture plan, hook page and lines a review or a sheet actually read
+(process audit rows 4 and 5, 14 Dec 2026: draft 5b had no fact review; stale lines.json and stills were reviewed as current;
+the scriptwriter and the showrunner edited claims `says` and the check compared the writer with their own edit).
+
+  python3 pipeline/qa/versions.py stamp FOLDER   short sha256 (12 hex) of script.md, claims.yaml, visuals/spec.py,
+                                                 visuals/hook_page.py, voice/lines.json. Run it at LAUNCH (when you brief the
+                                                 reviewer, not when you save the review) and put "Script sha:", "Claims sha:",
+                                                 "Revision:" and "Claims blob:" in the brief; the reviewer echoes them at the top
+                                                 of the saved review. ("Claims blob:" is `git hash-object -w claims.yaml`: the
+                                                 ledger as the reviewer saw it, kept in git's object store.)
+  python3 pipeline/qa/versions.py selftest       throw-away git repo test of the ledger comparison and the newest-file rule
+  python3 pipeline/qa/versions.py check FOLDER   the newest audits/*fact_review*.md and *scorecard*.md: does the
+                                                 "Script sha:" match the script now, does a fact review's "Claims sha:" match the
+                                                 ledger now, and is the verdict a pass (fact review "Fact integrity: PASS", old
+                                                 "Facts: OK" / "Facts: PASS" accepted; scorecard 85+ and fact integrity PASS; viewer
+                                                 test PASS)? Lists the claims rows whose `says` or `quote` differ from the
+                                                 review's "Claims blob:" (old reviews: from its "Revision:", with a warning).
+                                                 Exit 1 if any review is missing its stamp, is of another version or did not pass.
+
+"Newest" = the latest date in the file name, then the name with numbers read as numbers (draft10 after draft9), and only
+then the change time (a git clone gives every file the same time, so the time cannot lead).
+Imported by contract_check.py (REVIEWED-VERSION, LEDGER-CHANGED) and scripts/pre_albert.py.
+"""
+import hashlib, os, pathlib, re, subprocess, sys
+
+REPO = pathlib.Path(__file__).resolve().parents[2]
+TRACKED = ['script.md', 'claims.yaml', 'visuals/spec.py', 'visuals/hook_page.py', 'voice/lines.json']
+SHA = re.compile(r'^\W*Script sha:\s*([0-9a-f]{7,64})\b', re.I | re.M)
+CSHA = re.compile(r'^\W*Claims sha:\s*([0-9a-f]{7,64})\b', re.I | re.M)
+BLOB = re.compile(r'^\W*Claims blob:\s*([0-9a-f]{7,64})\b', re.I | re.M)
+REV = re.compile(r'^\W*Revision:\s*([0-9a-f]{6,40})\b', re.I | re.M)
+
+
+def sha(path):
+    p = pathlib.Path(path)
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.is_file() else None
+
+
+def stamps(folder):
+    f = pathlib.Path(folder)
+    return {n: sha(f / n) for n in TRACKED}
+
+
+def git_env():
+    """The environment for a git call that must act on REPO: the repository variables a hook or a parent git sets (GIT_DIR,
+    GIT_INDEX_FILE ... = `git rev-parse --local-env-vars`) are taken out, or they point git at the wrong repository."""
+    drop = set(subprocess.run(['git', 'rev-parse', '--local-env-vars'], capture_output=True, text=True, timeout=30).stdout.split())
+    return {k: v for k, v in os.environ.items() if k not in drop}
+
+
+def git(*args, cwd=None):
+    return subprocess.run(['git', *args], cwd=cwd or REPO, capture_output=True, text=True, env=git_env(), timeout=60)
+
+
+def newest(folder, key):
+    """The newest audit file whose name holds `key` (a word or a tuple of words: fact_review, scorecard), or None.
+    Order: the date at the start of the name, then the name with numbers read as numbers (draft10 after draft9), then the change
+    time (only a last tie-break: after a git clone every file has the same time and the order must not depend on it)."""
+    keys = (key,) if isinstance(key, str) else tuple(key)
+    files = {p for k in keys for p in (pathlib.Path(folder) / 'audits').glob(f'*{k}*.md')}
+    nat = lambda p: [(0, int(t), '') if t.isdigit() else (1, 0, t) for t in re.split(r'(\d+)', p.name)]
+    date = lambda p: (re.match(r'\d{4}-\d{2}-\d{2}', p.name) or [''])[0]
+    return max(files, key=lambda p: (date(p), nat(p), p.stat().st_mtime)) if files else None
+
+
+def verdict(key, text):
+    """-> (True | False | None, what was read). None = no verdict written. A fact review says "Fact integrity: PASS|FAIL" (the old
+    "Facts: OK" and "Facts: PASS" count as PASS); a scorecard needs a score of 85 or more AND fact integrity PASS; the viewer test says
+    "Viewer test: PASS" (or FIX FIRST); the last such line of a file is the one that counts for the viewer test (a re-run is appended)."""
+    if key == 'fact_review':
+        m = re.search(r'Fact integrity\W{0,6}(PASS|FAIL)\b', text, re.I) or re.search(r'\bFacts?:\W*(OK|PASS|FAIL)\b', text, re.I)
+        if not m: return None, 'no "Fact integrity: PASS|FAIL" line'
+        return m.group(1).upper() in ('PASS', 'OK'), m.group(0).strip('* ')
+    if key == 'scorecard':
+        sc = re.search(r'(\d{2,3}(?:\.\d+)?)\s*/\s*100', text) or re.search(r'Overall\W{0,30}(\d{2,3}(?:\.\d+)?)', text, re.I)
+        fi = re.search(r'Fact integrity\W{0,12}(PASS|FAIL)\b', text, re.I)
+        if not sc or not fi: return None, 'no score or no fact-integrity verdict' + (f' (score {sc.group(1)})' if sc else '')
+        ok = float(sc.group(1)) >= 85 and fi.group(1).upper() == 'PASS'
+        return ok, f'score {sc.group(1)}, fact integrity {fi.group(1).upper()}'
+    if key in VIEWER:
+        m = re.findall(r'Viewer test\W{0,6}(PASS|FIX FIRST)', text, re.I)
+        return (m[-1].upper() == 'PASS', 'Viewer test: ' + m[-1].upper()) if m else (None, 'no "Viewer test: PASS|FIX FIRST" line')
+    return None, ''
+
+
+VIEWER = ('value_review', 'viewer_test')
+
+
+def review_status(folder, key='fact_review'):
+    """-> dict(file, state, stamp, now, revision, claims_stamp, claims_now, blob, verdict, verdict_note).
+    state: 'none' (no such review), 'unstamped' (no Script sha), 'stale' (another script), 'noclaims' / 'staleclaims' (a fact review with no
+    Claims sha, or of another ledger), 'current'. verdict: True, False or None (see verdict())."""
+    k = 'value_review' if key in VIEWER else key
+    f = newest(folder, VIEWER if k == 'value_review' else key)
+    folder = pathlib.Path(folder)
+    now, cnow = sha(folder / 'script.md'), sha(folder / 'claims.yaml')
+    if f is None: return dict(file=None, state='none', stamp=None, now=now, revision=None, claims_stamp=None, claims_now=cnow, blob=None, verdict=None, verdict_note='')
+    text = f.read_text(errors='ignore')
+    m, r, c, b = SHA.search(text), REV.search(text), CSHA.search(text), BLOB.search(text)
+    stamp = m.group(1).lower() if m else None
+    cs = c.group(1).lower() if c else None
+    same = lambda a, z: bool(a and z and (z.startswith(a) or a.startswith(z)))
+    state = 'unstamped' if not stamp else 'stale' if not same(stamp, now) else 'current'
+    if state == 'current' and k == 'fact_review' and cnow:
+        state = 'noclaims' if not cs else 'staleclaims' if not same(cs, cnow) else 'current'
+    v, note = verdict(k, text)
+    return dict(file=f, state=state, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
+                blob=b.group(1).lower() if b else None, verdict=v, verdict_note=note)
+
+
+def git_show(rev, relpath):
+    r = git('show', f'{rev}:{relpath}')
+    return r.stdout if r.returncode == 0 else None
+
+
+def ledger_changed(folder, rev, blob=None):
+    """-> (ids, note). ids = claims rows whose `says` or `quote` differ from the ledger the reviewer saw, plus rows added since (nobody
+    reviewed them). The reviewer's ledger is the git blob recorded at launch ("Claims blob:", `git hash-object -w claims.yaml`); with no
+    blob (an old review) it is claims.yaml at git revision `rev`, which may already hold edits made before the stamp was written.
+    note says why the list could not be made, else ''."""
+    import yaml
+    folder = pathlib.Path(folder).resolve()
+    if blob:
+        r = git('cat-file', 'blob', blob)
+        old = r.stdout if r.returncode == 0 else None
+        if old is None: return [], f'the recorded Claims blob {blob} is not in this repository'
+    else:
+        try: rel = folder.relative_to(REPO)
+        except ValueError: return [], 'folder is outside the repo'
+        old = git_show(rev, f'{rel}/claims.yaml')
+        if old is None: return [], f'no claims.yaml at revision {rev} (unknown revision, or the ledger was not committed then)'
+    try:
+        rows = lambda txt: {str(c.get('id')): c for c in (yaml.safe_load(txt) or {}).get('claims') or [] if isinstance(c, dict)}
+        a, b = rows(old), rows((folder / 'claims.yaml').read_text())
+    except (yaml.YAMLError, AttributeError, OSError) as e: return [], f'claims.yaml does not load: {str(e)[:60]}'
+    norm = lambda c, k: [' '.join(str(x).split()) for x in (c.get(k) if isinstance(c.get(k), list) else [c.get(k)] if c.get(k) else [])]
+    ids = [i for i, c in b.items() if i not in a or any(norm(c, k) != norm(a[i], k) for k in ('says', 'quote'))]
+    return ids, ''
+
+
+def selftest():
+    """On a throw-away git repo: LEDGER-CHANGED (an edited `says`, `quote` and a new row are listed; an edited `value` is not), the baseline
+    is the blob recorded at launch (not HEAD), the newest-file rule (draft10 after draft9 even when draft9 is the newer file), the claims
+    stamp and the verdicts. git runs with the repository variables of a calling hook taken out (git_env)."""
+    import tempfile, shutil
+    global REPO
+    d = pathlib.Path(tempfile.mkdtemp()); keep = REPO
+    try:
+        REPO = d; v = d / 'content' / '2026-01-01-t'; v.mkdir(parents=True)
+        g = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=d, capture_output=True, text=True, check=True, env=git_env(), timeout=60)
+        rows = lambda a, b, c, val: ('claims:\n- {id: c01, says: ["%s"], quote: "%s", value: %s}\n- {id: c02, says: ["two"], quote: "q2", value: 2}\n' % (a, b, val)) + c
+        (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 176', '', 1)); g('init', '-q'); g('add', '.'); g('commit', '-qm', 'a'); rev = g('rev-parse', '--short', 'HEAD').stdout.strip()
+        bad = []
+        def chk(name, cond):
+            if not cond: bad.append(name)
+        chk('same', ledger_changed(v, rev)[0] == [])
+        (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 176', '', 5)); chk('value only', ledger_changed(v, rev)[0] == [])
+        (v / 'claims.yaml').write_text(rows('180 billion dollars', 'it held 176', '', 1)); chk('says', ledger_changed(v, rev)[0] == ['c01'])
+        (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 180', '', 1)); chk('quote', ledger_changed(v, rev)[0] == ['c01'])
+        (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 176', '- {id: c03, says: ["x"], value: 3}\n', 1)); chk('new row', ledger_changed(v, rev)[0] == ['c03'])
+        chk('unknown rev', ledger_changed(v, 'deadbeef')[1] != '')
+        # the baseline is the blob recorded at launch: an edit made BEFORE the launch (uncommitted) is not "changed since the review"
+        (v / 'claims.yaml').write_text(rows('180 billion dollars', 'it held 176', '', 1))
+        blob = git('hash-object', '-w', str(v / 'claims.yaml')).stdout.strip()
+        chk('blob baseline: nothing changed since launch', ledger_changed(v, rev, blob)[0] == [])
+        chk('HEAD baseline would list the pre-launch edit', ledger_changed(v, rev)[0] == ['c01'])
+        (v / 'claims.yaml').write_text(rows('190 billion dollars', 'it held 176', '', 1)); chk('blob baseline: edit after launch', ledger_changed(v, rev, blob)[0] == ['c01'])
+        chk('missing blob', ledger_changed(v, rev, '0' * 40)[1] != '')
+        (v / 'script.md').write_text('a'); (v / 'audits').mkdir()
+        ss, cs = sha(v / 'script.md'), sha(v / 'claims.yaml')
+        a9, a10 = v / 'audits' / 'x_fact_review_draft9.md', v / 'audits' / 'x_fact_review_draft10.md'
+        a9.write_text(f'Fact integrity: PASS\nScript sha: {ss}\nClaims sha: {cs}\n'); a10.write_text('no stamp\n')
+        os.utime(a10, (1_000_000, 1_000_000)); os.utime(a9, (2_000_000, 2_000_000))                         # draft9 is the NEWER file
+        chk('draft10 after draft9 by name, not time', newest(v, 'fact_review') == a10 and review_status(v)['state'] == 'unstamped')
+        b1, b2 = v / 'audits' / '2026-01-01_scorecard_a.md', v / 'audits' / '2026-01-02_scorecard_b.md'
+        b1.write_text('x'); b2.write_text('x'); os.utime(b2, (1_000_000, 1_000_000)); os.utime(b1, (2_000_000, 2_000_000))
+        chk('the later date wins over the later time', newest(v, 'scorecard') == b2)
+        a10.write_text(f'Fact integrity: PASS\nScript sha: {ss}\nClaims sha: {cs}\n'); s_ = review_status(v); chk('current', s_['state'] == 'current' and s_['verdict'] is True)
+        a10.write_text(f'Script sha: {ss}\nFact integrity: FAIL\nClaims sha: {cs}\n'); chk('verdict FAIL', review_status(v)['verdict'] is False)
+        a10.write_text(f'Facts: OK (0 REAL)\nScript sha: {ss}\nClaims sha: {cs}\n'); chk('old "Facts: OK" is a pass', review_status(v)['verdict'] is True)
+        a10.write_text(f'# Fact review, draft 5b: Facts: PASS\nScript sha: {ss}\nClaims sha: {cs}\n'); chk('old "Facts: PASS" is a pass', review_status(v)['verdict'] is True)
+        a10.write_text(f'Script sha: {ss}\n'); chk('no verdict', review_status(v)['verdict'] is None)
+        a10.write_text(f'Fact integrity: PASS\nScript sha: {ss}\n'); chk('no Claims sha', review_status(v)['state'] == 'noclaims')
+        a10.write_text(f'Fact integrity: PASS\nScript sha: {ss}\nClaims sha: {cs}\n'); (v / 'claims.yaml').write_text(rows('1', 'it', '', 1))
+        chk('Claims sha of another ledger', review_status(v)['state'] == 'staleclaims')
+        (v / 'claims.yaml').write_text(rows('176 billion dollars', 'it held 176', '', 1)); (v / 'script.md').write_text('b'); chk('stale script', review_status(v)['state'] == 'stale')
+        (v / 'script.md').write_text('a')
+        b2.write_text(f'# Score: 84/100, fact integrity PASS\nScript sha: {ss}\n'); chk('scorecard under 85', review_status(v, 'scorecard')['verdict'] is False)
+        b2.write_text(f'# Score: 86/100, fact integrity PASS\nScript sha: {ss}\n'); chk('scorecard 86', review_status(v, 'scorecard')['verdict'] is True)
+        b2.write_text(f'# Score: 90/100, fact integrity FAIL\n'); chk('scorecard with facts FAIL', review_status(v, 'scorecard')['verdict'] is False)
+        (v / 'audits' / '2026-01-01_value_review_x.md').write_text('Viewer test: FIX FIRST\n\nre-run: Viewer test PASS\n'); chk('viewer test re-run', review_status(v, 'value_review')['verdict'] is True)
+        print('versions selftest:', 'PASS' if not bad else 'FAIL ' + '; '.join(bad)); return 0 if not bad else 1
+    finally: REPO = keep; shutil.rmtree(d, ignore_errors=True)
+
+
+def main(a):
+    if a == ['selftest']: return selftest()
+    if len(a) != 2 or a[0] not in ('stamp', 'check'): sys.exit(__doc__)
+    folder = pathlib.Path(a[1])
+    if a[0] == 'stamp':
+        for n, h in stamps(folder).items(): print(f'{n:22} {h or "(missing)"}')
+        blob = git('hash-object', '-w', str((folder / 'claims.yaml').resolve())).stdout.strip() if (folder / 'claims.yaml').is_file() else ''
+        print(f'\nScript sha: {sha(folder / "script.md")}\nClaims sha: {sha(folder / "claims.yaml")}')
+        print('Revision: ' + git('rev-parse', '--short', 'HEAD').stdout.strip() + f'\nClaims blob: {blob}')
+        print('\nPut these four lines in the reviewer\'s brief BEFORE launch; the reviewer echoes them at the top of the saved review.')
+        return 0
+    bad = 0
+    for key in ('fact_review', 'scorecard', 'value_review'):
+        s = review_status(folder, key)
+        if s['state'] == 'none': print(f'{key}: no file in audits/'); bad += 1; continue
+        print(f"{key}: {s['file'].name}: {s['state'].upper()} (stamp {s['stamp'] or '-'}, script now {s['now']}; claims stamp {s['claims_stamp'] or '-'}, now {s['claims_now']}; revision {s['revision'] or '-'}); verdict: {s['verdict_note'] or '-'} -> "
+              + {True: 'PASS', False: 'NOT A PASS', None: 'NOT FOUND'}[s['verdict']])
+        bad += s['state'] != 'current' or s['verdict'] is not True
+        if key == 'fact_review' and (s['blob'] or s['revision']):
+            ids, note = ledger_changed(folder, s['revision'], s['blob'])
+            print(f"  LEDGER-CHANGED since {'blob ' + s['blob'] if s['blob'] else 'revision ' + s['revision'] + ' (WARN: an old review with no Claims blob line; HEAD-at-stamp may already hold the edits)'}: " + (', '.join(ids) if ids else 'none') + (f' ({note})' if note else ''))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

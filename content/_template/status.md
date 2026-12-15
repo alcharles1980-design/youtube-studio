@@ -33,7 +33,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] Channel's own view present ("our arithmetic", "our view"; YouTube inauthentic-content policy); no advice; ends "Educational only. Not investment advice."
 - [ ] `python pipeline/qa/ai_tells.py content/<folder>/script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG lists empty; rhythm varied
 - [ ] Every number, date, name and quote has its Sources line (document, date, figure or exact words; N15); VERIFY items resolved
-- [ ] Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked
+- [ ] Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences lean on each other: F12, V13; one fact once per line: F29)
 - [ ] `python3 pipeline/qa/contract_check.py content/<folder> --stage script` (on trial): 0 FAIL **with `scope: all` in claims.yaml** (every spoken number has a row; each row's value agrees with its words; our own arithmetic worked out again; quotations are the source's words); every warning read: amounts written in words, new names
 
 ## 4. Script cold review (gate 4)
@@ -41,6 +41,16 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/<folder>/script.md content/<folder>/script.md` shows only intended changes (N11), AND every changed sentence read for new claims made in words (fact_diff sees only numbers; PILOT_LESSONS 50)
 - [ ] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
+
+## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
+- Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
+- [ ] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)
+- [ ] Hook voiced: passages joined (V13, on Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
+- [ ] `visuals/hook_page.py` built: a fast montage (R1, P26), a number or comparison picture held ~2.5 s or more (P27); stills of every hook chart at several moments: to scale, inside the frame, no placeholder number, one colour (P22, P23, P25)
+- [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening` made `WORK/opening-test.mp4`
+- [ ] `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace, loudness)
+- [ ] Contact sheet (`WORK/opening-test-contact.jpg`, a still every second) looked at, and the piece listened to once, before it is sent
+- [ ] **Albert approved the opening** (date; his own words only tick this box)
 
 ## 5. Lines (gate 5)
 - [ ] `python pipeline/voice/prep_lines.py content/<folder>/script.md content/<folder>/voice/lines.json`
@@ -72,10 +82,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
 
 ## 8. Opening test (gate 9)
-- Order (14 Dec 2026): run this section straight after section 4 passes, on the hook alone (its lines, voice and hook page); sections 6-7 (body pictures, body voice) start only after Albert approves the opening.
-- [ ] Before the opening test: stills of every hook chart at several moments: to scale, inside the frame, the voice's
-  comparison visible, no placeholder number, one colour (P22, P25); opening loudness measured at -16 LUFS
-- [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening`; `python3 pipeline/qa/pace_check.py WORK/opening-test.mp4 --opening` PASS before Albert sees it (P26); then `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, pace, loudness); **Albert approved the opening** (date)
+- The opening test is section 4b, straight after gate 4 (channel/PRODUCTION_PROCESS.md Phase 2b); nothing is repeated here. Sections 6-7 (body pictures, body voice) start only after Albert approves the opening in 4b.
 
 ## 9. Render and checks (gates 10-10d)
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
@@ -85,6 +92,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] Watch-and-listen review (gate 10c, optional): run, or n/a
 - [ ] QA report (`pipeline/qa/qa_report.py content/<folder>/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
 - [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
+- [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace 15+, loudness), then stills looked at and the cut listened to, BEFORE it is sent to Albert
 - [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
 

@@ -125,3 +125,20 @@ same session.
 - "still feels like sentences being spoken and not joined up in a smooth delivery": each sentence was voiced on its own, so
   the pitch and pace reset every line. Trial: voice whole passages in one generation (see the video's status, section 8).
 
+
+## Video 2 (NVIDIA): the same lessons as numbered rows (added 14 Dec 2026)
+The bullets above stay. These rows carry the same lessons in the table format so `python3 scripts/evals.py lessons` counts
+them; the coach turns each into a check or a golden case.
+| # | What went wrong (version) | Found by | Guard now | Kind |
+|---|---|---|---|---|
+| 59 | The opening said one date twice ("its fiscal 2026, the year to January 2026") (video 2, opening v1) | Albert ("The opening repeats the 2 dates") | F29; one fact once per line, one date per line in the viewer's terms; the scriptwriter's row in `channel/AGENT_STANDARDS.md` | Gate 3 + cold review |
+| 60 | A bar ran off the screen, not to scale, with no purpose: it read as a banner (video 2, opening v1) | Albert | P22, P23; every chart to scale, inside the frame, making the voice's comparison; `pipeline/qa/visual_review_prompt.md` | Gate 7 |
+| 61 | Each sentence voiced on its own, so pitch and pace reset every line: "not joined up" (video 2, opening v1) | Albert | V13; passages voiced joined (on Albert's yes); R13 | Gate 8 |
+| 62 | An opening with too little movement, and too slow: 3 visible changes in 25 s against the pilot's 22 in 45 s (video 2, opening v2) | Albert ("too less, too slow, not interesting, not captivating") | P26; R1 addition; `pipeline/qa/pace_check.py --opening` before Albert sees it | Auto (gate 9) |
+| 63 | Pace was counted on the plan, not on the render, so a busy plan hid a still picture (video 2, opening v2) | Albert's watch | R1 addition (14 Dec 2026): pace is measured on the render with `pipeline/qa/pace_check.py`; `scripts/pre_albert.py` | Auto |
+| 64 | The animation was too fast at 7-11 s: three pictures in 4 s each carrying a new number or comparison, so the viewer could not take it in (video 2, opening v3) | Albert ("too fast it doesnt let the view process it") | P27; a number or comparison picture holds ~2.5 s or more; stills check of every card with a number; pace has a floor and a ceiling | Manual (stills) |
+| 65 | Three cold-review rounds (80, 83, 83) read the script by sampling; a whole-video sweep afterwards found 38 REAL (repeated facts, a choppy read, charts) (video 2, drafts 4-4b) | a fresh sweep after Albert's notes | a whole-video sweep that reads every line, run on the final draft, not only the sampled rounds (our reading; the coach is to propose a lines-read count for the cold-review prompt, which is not edited here) | Manual |
+| 66 | A showrunner edit widened what a source said ("broke U.S. law or NVIDIA's own policies"); only the fresh fact review caught it (video 2, draft 5) | fresh fact review | the showrunner's edit goes through `fact_diff.py` and the same fact review as anyone's (`channel/AGENT_STANDARDS.md`, Showrunner row) | Gate 4 |
+| 67 | A redrawn real person drifted to a different face (2023 Huang failed three times; P50 failed twice more) (video 2, pictures) | pictures reviews, rounds 1-4 | P24; show the approved reference drawing, never redraw a likeness from words twice | Gate 7 |
+| 68 | Reviewers were given stale files and reviewed an old version as if current (video 2) | the showrunner, on reading the reports | reviews are of the CURRENT version only; every reviewer brief carries the script's sha (`channel/AGENT_STANDARDS.md`, Showrunner row) | Manual |
+| 69 | Albert, 14 Dec: "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." (our reading: agents were not reading the repo's own rules first) | Albert | `channel/AGENT_STANDARDS.md`, read first by every agent; the "First, every run" line in each agent file; `.claude/hooks/user-prompt-submit.sh` logs corrections; `scripts/pre_albert.py` | Manual + gate |

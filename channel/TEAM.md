@@ -42,6 +42,11 @@ The general agents stay for everything that is not a production stage: **researc
   in the same test loop. Nobody uploads, posts or deletes: that is Albert's (`.claude/hooks/publish_guard.py` backs it).
   One specialist, the scout, has no tool list and so inherits every tool: that is what lets it use the research
   connectors. The "Never" list in its file and the publish guard are what hold it.
+- **Same-day pointers (added 14 Dec 2026, self-improvement loop; on trial):** when a new correction or flaw turns up, the
+  showrunner may add a same-day POINTER only (the flaw ID and one line) to `channel/AGENT_STANDARDS.md` section 3 and to the
+  agent files it touches, so no agent repeats it before the coach has worked on it. The coach must lock the pointer with a
+  check or a golden case within 7 days, or it is dropped. Any new style rule needs Albert's yes (QUALITY_STANDARD section 5).
+  The showrunner changes nothing else in an agent file.
 - **A reviewer is always a fresh context.** It sees the work and its sources, never the writer's reasoning. The writer
   never reviews its own work; a reviewer never edits.
 - **The engine decides the order, not an agent.** The showrunner reads `scripts/engine.py`; it cannot skip, reorder or
@@ -64,13 +69,14 @@ primary, secondary, our own arithmetic (worked out again by the check) or a made
 an example). Words in quotation marks are the source's exact words.
 
 ## 4. The handoff note (`content/<folder>/handoff/NN-<from>-to-<to>.md`; template in `content/_template/handoff/`)
-Five lines, so the next agent (or another AI, or a new chat) starts from facts and not from a conversation:
+Five lines (six from 15 Dec 2026), so the next agent (or another AI, or a new chat) starts from facts and not from a conversation:
 1. **Done:** what was made or changed, and the files.
 2. **Checks run:** each command and its result.
 3. **Open doubts:** anything unsure, with the line or file.
 4. **For the next stage:** what it needs to know that the files do not say.
 5. **Definition of done met:** yes or no (if no, why it is being handed over anyway).
-A reviewer writes no file: it ends its report with these five lines, and the showrunner saves the report in `audits/`,
+6. **Suggestion:** <one change to a rule, check, prompt, agent or skill, with its flaw ID or NEW, and the evidence; or "none"> (from 15 Dec 2026; the coach reads these weekly, `evals/INBOX.md`, `learning/LOOP.md` section 6)
+A reviewer writes no file: it ends its report with these lines, and the showrunner saves the report in `audits/`,
 files the note and marks the boxes from it.
 
 ## 5. Getting it right the first time (the order of checks)

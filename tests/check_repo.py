@@ -226,5 +226,47 @@ if rj.exists():                                                  # the agreement
 ev = (ROOT / 'channel/EVIDENCE.md').read_text()
 if len(re.findall(r'^\| \d+ \|', ev, re.M)) < 20: fails.append('channel/EVIDENCE.md lost its rows: every rule the channel depends on has one, with a grade')
 
+# The process audit's tools round (14 Dec 2026): version stamps, the opening-test measurements and the sfx re-level, the gate before
+# Albert and the engine's drift warnings each have a test that fails on the old code.
+for t_ in (['pipeline/qa/versions.py', 'selftest'], ['tests/test_opening_check.py'], ['tests/test_pre_albert.py'], ['tests/test_engine_drift.py'], ['tests/test_pace_fast.py']):
+    r = subprocess.run([sys.executable, str(ROOT / t_[0])] + t_[1:], capture_output=True, text=True, timeout=600)
+    if r.returncode: fails.append(f'{t_[0]} fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-500:])
+
+# Lint (audit row 15, a FAILURE since 14 Dec 2026): the agent standards card, the agent files, the flaw lists, the prompts and the lists
+# of boxes must agree, so the card cannot name a check that no agent or list carries.
+import datetime
+read_ = lambda rel: (ROOT / rel).read_text() if (ROOT / rel).exists() else ''
+std_ = read_('channel/AGENT_STANDARDS.md')
+sec2_ = std_.split('## 2.')[1].split('## 3.')[0] if '## 2.' in std_ else ''
+sec3_ = std_.split('## 3.')[1].split('## 4.')[0] if '## 3.' in std_ else ''
+rows2_ = [l.split('|')[1] for l in sec2_.splitlines() if l.startswith('| ') and not l.startswith('| Stage') and not l.startswith('|---')]
+try:
+    import yaml
+    specialists_ = sorted((yaml.safe_load(read_('evals/levels.yaml')) or {}).get('agents') or {})
+except Exception: specialists_ = []
+agent_text_ = {}
+for f_ in sorted((ROOT / '.claude/agents').glob('*.md')): agent_text_[f_.stem] = f_.read_text()
+for n_ in specialists_:
+    t_ = agent_text_.get(n_)
+    if t_ is None: fails.append(f'LINT: specialist {n_} (evals/levels.yaml) has no file in .claude/agents/'); continue
+    if '**First, every run' not in t_: fails.append(f'LINT: .claude/agents/{n_}.md has no "**First, every run" line')
+    if 'channel/AGENT_STANDARDS.md' not in t_: fails.append(f'LINT: .claude/agents/{n_}.md does not name channel/AGENT_STANDARDS.md')
+    if not any(re.search(rf'\b{re.escape(n_)}\b', r_, re.I) for r_ in rows2_): fails.append(f'LINT: {n_} has no row in channel/AGENT_STANDARDS.md section 2')
+ids_ = sorted(set(re.findall(r'\b[FMNPV]\d{1,3}\b', sec3_)))
+place_ = {'F': ['pipeline/qa/cold_review_prompt.md', 'pipeline/qa/fact_review_prompt.md'], 'M': ['pipeline/qa/cold_review_prompt.md', 'pipeline/qa/fact_review_prompt.md'],
+          'N': ['pipeline/qa/cold_review_prompt.md', 'pipeline/qa/fact_review_prompt.md'], 'P': ['pipeline/qa/visual_review_prompt.md'],
+          'V': ['pipeline/voice/README.md', 'pipeline/qa/listen_check.py', 'channel/RULES.md']}
+for i_ in ids_:
+    w_ = rf'\b{i_}\b'
+    where_ = read_('channel/SCRIPT_FLAWS.md') + read_('content/_template/status.md') + read_('channel/CHECKLIST.md')
+    if not re.search(w_, where_): fails.append(f'LINT: {i_} (AGENT_STANDARDS section 3) is in none of channel/SCRIPT_FLAWS.md, content/_template/status.md, channel/CHECKLIST.md')
+    if not any(re.search(w_, read_(p_)) for p_ in place_[i_[0]]): fails.append(f'LINT: {i_} is in none of the prompts for its class ({", ".join(place_[i_[0]])})')
+    if not any(re.search(w_, t_) for t_ in agent_text_.values()): fails.append(f'LINT: {i_} is named in no file of .claude/agents/')
+for h_ in sorted((ROOT / 'content').glob('*/handoff/[0-9]*.md')):
+    t_ = h_.read_text(); m_ = re.search(r'\((\d{1,2}) (\w{3})\w* (\d{4})\)|\((\d{4}-\d\d-\d\d)\)', t_.splitlines()[0] if t_ else '')
+    try: day_ = datetime.date.fromisoformat(m_.group(4)) if m_ and m_.group(4) else datetime.datetime.strptime(f'{m_.group(1)} {m_.group(2)} {m_.group(3)}', '%d %b %Y').date() if m_ else None
+    except ValueError: day_ = None
+    if day_ and day_ >= datetime.date(2026, 12, 15) and len(re.findall(r'^\d\. \*\*', t_, re.M)) < 6: fails.append(f'LINT: {h_.relative_to(ROOT)} (dated {day_}) has fewer than 6 numbered lines (Done, Checks run, Open doubts, For the next stage, Definition of done met, Suggestion)')
+
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
 sys.exit(1 if fails else 0)
