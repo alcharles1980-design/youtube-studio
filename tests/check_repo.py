@@ -1,5 +1,6 @@
 """Quick health check of the youtube-studio repo (13 Dec 2026). Run before merging any change to the pipeline or the docs:
-    python3 tests/check_repo.py
+    python3 tests/check_repo.py            everything (CI, scripts/ship.sh)
+    python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook)
 Checks: every tracked .py compiles; the research scripts and their copy in the yt-video-research skill are identical;
 every repo path written in backticks in the main docs exists; the topics and costs CSVs have even rows; no key-shaped
 strings are committed; AGENTS.md + .claude/CLAUDE.md stay under 200 lines and memory/MEMORY.md under 150; the engine can
@@ -10,9 +11,11 @@ lessons index is current; every claims ledger agrees with its script; the facts 
 self-tests; every blueprint has a version and an evidence block; the template keeps its value and structure fields; no
 saved pull of data has been edited.
 Exit 1 on any failure."""
-import csv, filecmp, json, pathlib, py_compile, re, runpy, subprocess, sys, time
+import csv, filecmp, importlib.util, json, os, pathlib, py_compile, re, runpy, signal, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.dont_write_bytecode = True      # loading the hook helpers must not leave __pycache__ folders in .githooks
+FAST = '--fast' in sys.argv[1:]
 fails = []
 T0 = T_LAP = time.time(); LAPS = []
 def lap(name):
@@ -47,12 +50,28 @@ for c in ['content/topics/2026-12-12_first-30-topics.csv', 'sessions/costs.csv',
     widths = {len(r) for r in csv.reader(open(ROOT / c)) if r}
     if len(widths) != 1: fails.append(f'uneven rows in {c}: {sorted(widths)}')
 
-KEY = re.compile('|'.join(l for l in (ROOT / '.githooks/secret-patterns.txt').read_text().splitlines() if l.strip()))   # one list for the pre-commit, the hooks, the ledger mask and this check
+# One list for the pre-commit, the hooks, the ledger mask and this check, read through the one Python reader (.githooks/secret_patterns.py),
+# which fails closed: a missing or broken list is a failure here, never "no key found".
+_sp = importlib.util.spec_from_file_location('secret_patterns', ROOT / '.githooks/secret_patterns.py'); secret_patterns = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(secret_patterns)
+NAMES_KEYS = {'tests/test_hooks.sh', 'tests/test_machinery_secrets.py', '.githooks/secret-patterns.txt'}      # the files that must name key shapes
+try: KEY = secret_patterns.regex()
+except secret_patterns.SecretListError as e: KEY = None; fails.append(f'the secret scan cannot run: {e}')
 for f in files:
-    if f.endswith(('.md', '.py', '.json', '.sh', '.yaml', '.yml', '.txt', '.csv', '.tsv')) and not f.startswith('tests/'):
+    if KEY and f.endswith(('.md', '.py', '.json', '.sh', '.yaml', '.yml', '.txt', '.csv', '.tsv', '.toml')) and f not in NAMES_KEYS and f != '.gitleaks.toml':
         try:
             if KEY.search((ROOT / f).read_text(errors='ignore')): fails.append(f'key-shaped string in {f}')
-        except IsADirectoryError: pass
+        except (IsADirectoryError, FileNotFoundError): pass
+gl = subprocess.run([sys.executable, str(ROOT / '.githooks/gen_gitleaks.py'), '--check'], capture_output=True, text=True)
+if gl.returncode: fails.append(gl.stdout.strip() or gl.stderr.strip()[-300:])
+
+# A "<...>" placeholder left in a video's media.json (folder, repo, storage, file names) means nothing was ever uploaded under that name.
+for mj_ in sorted((ROOT / 'content').glob('*/media.json')):
+    if mj_.parent.name.startswith('_'): continue
+    try: md_ = json.load(open(mj_))
+    except ValueError as e: fails.append(f'{mj_.relative_to(ROOT)} does not load: {e}'); continue
+    vals_ = [md_.get(k) for k in ('storage', 'repo_id', 'folder')] + list((md_.get('files') or {}).keys())
+    vals_ += [str(v_.get(k_)) for v_ in (md_.get('files') or {}).values() if isinstance(v_, dict) for k_ in ('sha256', 'size') if k_ in v_]
+    if any(isinstance(v_, str) and re.search(r'[<>]', v_) for v_ in vals_): fails.append(f'{mj_.relative_to(ROOT)} still has a "<" or ">" placeholder: fill it in (python3 scripts/engine.py start does the folder)')
 
 n = lambda f: len((ROOT / f).read_text().splitlines())
 if n('AGENTS.md') + n('.claude/CLAUDE.md') >= 200: fails.append('AGENTS.md + .claude/CLAUDE.md is 200+ lines: condense')
@@ -63,16 +82,12 @@ try: json.load(open(ROOT / 'ops/engine.json'))
 except Exception as e: fails.append(f'ops/engine.json does not load: {e}')
 r = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'board', '--check'], capture_output=True, text=True)
 if r.returncode: fails.append('content/BOARD.md is stale: run python3 scripts/engine.py board --write\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-600:])
-# A brake that is a fault in the files (an approval ticked with no date) fails the check. The WIP and money brakes are the
-# state of the work, not a fault in the repo: `engine.py check` reports those to the agent.
-r = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'check'], capture_output=True, text=True)
-if r.returncode not in (0, 1) or 'Traceback' in r.stderr: fails.append('scripts/engine.py check crashed:\n  ' + r.stderr.strip()[-600:])
-# Any STOP that nobody is waiting on is a fault in the files (team-design finding 3: the old message text this looked for had changed, so the check
-# stayed green while `engine.py next` said WAIT). Read from the engine's JSON when it gives it, never from one message's wording: tests/engine_stops.py.
+# The engine's one answer (contract C1): `engine.py check --json` prints one JSON object and exits 0 (no STOP), 3 (every STOP is listed as a question
+# for Albert), 1 (a STOP nobody is waiting on) or 2 (the engine failed). 0 and 3 pass; 1, 2 and anything that is not that JSON fail. Never read
+# from message wording: tests/engine_stops.py.
 sys.path.insert(0, str(ROOT / 'tests')); import engine_stops
 rj_ = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'check', '--json'], capture_output=True, text=True)
-rn_ = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'next', '--json'], capture_output=True, text=True)
-fails += engine_stops.faults(engine_stops.parse(rj_.stdout, r.stdout), engine_stops.waiting(rn_.stdout))
+fails += engine_stops.faults(rj_.returncode, rj_.stdout, rj_.stderr)
 
 # The publish guard (channel/ENGINE.md section 5: publishing is Albert's alone) is wired in and does what it says.
 import os, shutil, tempfile
@@ -92,11 +107,17 @@ CASES = [(tool(f'mcp__vidIQ__vidiq_{n}'), 'block') for n in ('video_upload', 'up
 CASES += [(tool(f'mcp__youtube__{n}'), 'block') for n in ('delete_video', 'insert_video', 'videos_insert', 'create_comment', 'update_thumbnail', 'upload', 'create_playlist',
                                                              'uploadVideo', 'insertVideo', 'setThumbnail')]
 CASES += [(tool(n), 'block') for n in ('mcp__tiktok__post', 'mcp__twitter__post_tweet')]
-CASES += [(tool(n), 'allow') for n in ('mcp__vidIQ__vidiq_keyword_research', 'mcp__vidIQ__vidiq_generate_comment_replies', 'mcp__vidIQ__vidiq_generate_video', 'mcp__vidIQ__vidiq_social_post_draft_create',
-                                       'mcp__vidIQ__vidiq_x_trending_post_search', 'mcp__vidIQ__vidiq_upload_image', 'mcp__vidIQ__vidiq_update_competitors', 'mcp__Nexlev__youtube_video_comments',
-                                       'mcp__Nexlev__edit_thumbnail', 'mcp__Nexlev__get_video_upload_schedule', 'mcp__youtube__search', 'mcp__claude-artifacts__publish_files',
+CASES += [(tool(n), 'allow') for n in ('mcp__vidIQ__vidiq_keyword_research', 'mcp__vidIQ__vidiq_balance', 'mcp__vidIQ__vidiq_video_transcript', 'mcp__Nexlev__get_video_rpm',
+                                       'mcp__Nexlev__faceless_outliers_videos', 'mcp__Nexlev__search_niche_finder_channels', 'mcp__Nexlev__youtube_channel_outliers',
+                                       'mcp__Nexlev__get_video_transcript', 'mcp__Nexlev__youtube_search', 'mcp__Nexlev__get_niche_finder_categories',
+                                       'mcp__Nexlev__youtube_video_comments', 'mcp__Nexlev__edit_thumbnail', 'mcp__youtube__search', 'mcp__claude-artifacts__publish_files',
                                        'mcp__claude-artifacts__reply_comment', 'mcp__Claude_Docs__update', 'mcp__Supabase__execute_sql',
-                                       'mcp__vidIQ__vidiq_instagram_my_post_analytics', 'mcp__vidIQ__vidiq_social_post_list', 'mcp__Nexlev__getVideoRpm')]
+                                       'mcp__vidIQ__vidiq_update_competitors')]
+# the bare names the 15 Dec review found going through, and every paid generate_* tool: blocked by default (name words), not by object words
+CASES += [(tool(f'mcp__vidIQ__vidiq_{n}'), 'block') for n in ('publish', 'tiktok_publish', 'set_title', 'social_account_disconnect', 'generate_video', 'ai_video_generate', 'generate_image',
+                                                              'generate_thumbnail', 'thumbnail_generate', 'generate_comment_replies', 'social_post_draft_create_and_schedule', 'x_trending_post_search',
+                                                              'upload_image', 'get_video_upload_schedule', 'instagram_my_post_analytics', 'social_post_list')]      # read tools with a blocked word in the name are blocked until their exact name is on READ_ONLY_TOOLS
+CASES += [(tool(n), 'block') for n in ('mcp__Nexlev__generate_thumbnail', 'mcp__Nexlev__removeVideo', 'mcp__unknown__send_reply', 'mcp__unknown__scheduleThing')]
 CASES += [(bash(f'curl -X POST "https://www.googleapis.com/upload/youtube/v3/videos?part=snippet" -H "x: y"'), 'block'),
           (bash(f'curl {YT}/commentThreads?part=snippet -d @c.json'), 'block'),
           (bash(f'curl --json @v.json {YT}/videos'), 'block'),
@@ -165,8 +186,12 @@ for _, who in _engine.AGENTS:
 r = subprocess.run([sys.executable, str(ROOT / 'scripts/evals.py'), 'run', '--quiet'], capture_output=True, text=True)
 if r.returncode: fails.append('golden tests fail (python3 scripts/evals.py run):\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-700:])
 GOLDEN = (re.search(r'(\d+) of (\d+) cases pass', r.stdout) or [None, '?', '?'])[2]
-r = subprocess.run([sys.executable, str(ROOT / 'scripts/evals.py'), 'lessons'], capture_output=True, text=True)
-if r.stdout.strip() != (ROOT / 'evals/LESSONS_INDEX.md').read_text().strip(): fails.append('evals/LESSONS_INDEX.md is stale: run python3 scripts/evals.py lessons --write')
+# Builder Bb's three checks (each fails the repo check on exit code 1 and names the command to run). They arrive with Bb's branch.
+for args_, what_ in ((['scripts/evals.py', 'cards', '--check'], 'the lesson cards in learning/agents/ differ from a fresh build'),
+                     (['scripts/evals.py', 'lessons', '--check'], 'evals/LESSONS_INDEX.md differs from a fresh build'),
+                     (['scripts/learn.py', '--verify-corrections'], "a line filed as Albert's exact words in memory/CORRECTIONS.md is not found at its named source")):
+    r = subprocess.run([sys.executable, str(ROOT / args_[0])] + args_[1:], capture_output=True, text=True)
+    if r.returncode: fails.append(f'{what_} (exit {r.returncode}). Run: python3 {" ".join(args_)}\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-400:])
 # Every claims ledger in the repo must load. It must also agree with its script once the video's script-stage box is ticked
 # (or when the video predates that box, like the pilot's worked example): a ledger that has drifted from a finished script
 # is worse than none. Before that the ledger is work in progress, which is the state of the work and not a fault in the repo.
@@ -243,14 +268,27 @@ lap('everything before the test files')
 r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/versions.py'), 'selftest'], capture_output=True, text=True, timeout=600)
 if r.returncode: fails.append('pipeline/qa/versions.py selftest fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-500:])
 TEST_FILES = sorted(p.name for p in (ROOT / 'tests').glob('test_*.py'))
-TEST_LIMIT = 600
-for t_ in TEST_FILES:
-    t1 = time.time()
+SLOW = {l.split('#')[0].strip() for l in (ROOT / 'tests/slow_tests.txt').read_text().splitlines()} - {''} if (ROOT / 'tests/slow_tests.txt').exists() else set()
+SKIPPED = [t_ for t_ in TEST_FILES if FAST and t_ in SLOW]
+for t_ in sorted(SLOW - set(TEST_FILES)): fails.append(f'tests/slow_tests.txt names {t_}, which is not a test file in tests/')
+TEST_LIMIT = int(os.environ.get('CHECK_REPO_TEST_LIMIT', '600'))
+def run_limited(cmd, limit):
+    """-> (returncode or None on a hang, output). The test runs in its own process group, so a hang (or a grandchild that keeps a pipe open) is cut off whole."""
+    pr = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=ROOT, start_new_session=True)
     try:
-        r = subprocess.run([sys.executable, str(ROOT / 'tests' / t_)], capture_output=True, text=True, timeout=TEST_LIMIT, cwd=ROOT)
-        if r.returncode: fails.append(f'tests/{t_} fails (exit {r.returncode}; run: python3 tests/{t_}):\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-500:])
+        out, _ = pr.communicate(timeout=limit); return pr.returncode, out
     except subprocess.TimeoutExpired:
-        fails.append(f'tests/{t_} did not finish in {TEST_LIMIT} s (run it by hand: python3 tests/{t_})')
+        try: os.killpg(pr.pid, signal.SIGKILL)
+        except ProcessLookupError: pass
+        try: out, _ = pr.communicate(timeout=10)
+        except subprocess.TimeoutExpired: out = ''
+        return None, out or ''
+for t_ in TEST_FILES:
+    if t_ in SKIPPED: continue
+    t1 = time.time()
+    rc_, out_ = run_limited([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT)
+    if rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: python3 tests/{t_})')
+    elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
     LAPS.append((time.time() - t1, f'tests/{t_}')); T_LAP = time.time()
 
 # Lint (audit row 15, a FAILURE since 14 Dec 2026): the agent standards card, the agent files, the flaw lists, the prompts and the lists
@@ -314,6 +352,7 @@ for h_ in sorted((ROOT / 'content').glob('*/handoff/[0-9]*.md')):
 lap('lint')
 slow = sorted(LAPS, reverse=True)[:3]
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
-print(f'tests run ({len(TEST_FILES)}): ' + ', '.join(TEST_FILES))
+print(f'tests run ({len(TEST_FILES) - len(SKIPPED)}): ' + ', '.join(t_ for t_ in TEST_FILES if t_ not in SKIPPED))
+if SKIPPED: print(f'--fast SKIPPED {len(SKIPPED)} slow test file(s) (tests/slow_tests.txt; the check on GitHub and scripts/ship.sh run them): ' + ', '.join(SKIPPED))
 print(f'took {time.time() - T0:.0f} s; slowest: ' + '; '.join(f'{n} {d:.1f} s' for d, n in slow))
 sys.exit(1 if fails else 0)

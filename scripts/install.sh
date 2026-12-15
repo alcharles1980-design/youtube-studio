@@ -5,7 +5,9 @@
 #       An update REFUSES (changes nothing, exits 3, lists the files) when a shared file in the repo differs from the template's
 #       AND was changed here since it was installed (or the repo has no .agent-team-manifest, so that cannot be known). To go on:
 #         --overwrite PATH   (repeatable; a folder name covers everything under it)   or   --overwrite-all
-#       --dry-run prints that list and stops. The manifest (.agent-team-manifest: sha256 of each file as installed) is written by install and update.
+#       --dry-run (only with --update; alone it is refused, since a first install has no dry run) prints that list and changes NOTHING.
+#       A template change to AGENTS.md is reported like any other shared file (a repo that keeps its own AGENTS.md is merged, not overwritten).
+#       --overwrite and --overwrite-all print one loud line each: they replace local changes. The manifest (.agent-team-manifest: sha256 of each file as installed) is written by install and update.
 #
 #   --project <name>  copy ONLY that project's charter (other projects' charters stay in the template)
 #   --public          for public repos (e.g. AQA): no project registry of other repos, no Supabase project ids,
@@ -22,6 +24,9 @@ while [ $# -gt 0 ]; do
     --overwrite) ALLOW+=("${2:?--overwrite needs a path}"); shift;; --overwrite-all) ALLOW_ALL=1;; --dry-run) DRYRUN=1;;
     *) echo "unknown option $1"; exit 1;; esac; shift
 done
+[ "$DRYRUN" = 0 ] || [ "$MODE" = update ] || { echo "install: --dry-run works only with --update (a first install only creates files that are missing and overwrites nothing). Nothing was changed."; exit 2; }
+[ "$ALLOW_ALL" = 0 ] || echo "install: !!! --overwrite-all: every locally changed shared file will be replaced by the template's !!!" >&2
+[ ${#ALLOW[@]} = 0 ] || echo "install: !!! --overwrite: replacing local changes in: ${ALLOW[*]} !!!" >&2
 [ -d "$DST/.git" ] || [ -f "$DST/.git" ] || { echo "Not a git repo: $DST"; exit 1; }
 [ -d "$SRC/projects/agent-team-template" ] && [ -f "$SRC/VERSION" ] || { echo "Run install.sh from the agent-team-template repo, not from a repo it was installed into ($SRC)."; exit 1; }
 VER=$(cat "$SRC/VERSION")
@@ -82,9 +87,12 @@ PY
 # AGENTS.md: ours if the repo has none (or ours, from an earlier install); otherwise keep THEIRS and insert/refresh
 # a marked agent-team block, so the repo's own entry point and rules stay first.
 merge_agents() {
-  [ "$DRY" = 1 ] && return
   local A="$DST/AGENTS.md"
+  # the repo's AGENTS.md is the template's own (or ours from an earlier install): a whole-file copy, subject to the same "changed here" refusal as every
+  # shared file, in the dry pass too, so a template change to it is REPORTED, never skipped without a word
   if [ ! -e "$A" ] || head -n 1 "$A" | grep -q '^# AGENTS.md: the universal entry point'; then copy_file AGENTS.md; return; fi
+  [ "$DRY" = 1 ] && return
+  local BEFORE; BEFORE=$(sha_of "$A")
   python3 - "$A" "$SRC/templates/agents-block.md" <<'PY'
 import sys, re, pathlib
 a, b = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).read_text().strip() + "\n"
@@ -95,7 +103,8 @@ else:
     t = t.rstrip() + "\n\n" + b
 a.write_text(t)
 PY
-  echo "AGENTS.md" >> "$COPIED"
+  [ "$BEFORE" = "$(sha_of "$A")" ] || echo "install: AGENTS.md is the repo's own: only its marked agent-team block was refreshed from the template (the rest is yours); see: git diff AGENTS.md"
+  echo "AGENTS.md" >> "$COPIED"; : > "$COPIED.merged"
 }
 # .agent-team.yaml: created once from the template, with project/public filled in; never overwritten
 make_adapter() {
@@ -135,9 +144,9 @@ if [ "$MODE" = update ]; then
     echo "Nothing was changed. See a difference:  diff $SRC/<file> $DST/<file>" >&2
     echo "To overwrite chosen files:  bash scripts/install.sh $DST --update --overwrite <file> [--overwrite <file2> ...]   (a folder name covers its files)" >&2
     echo "To overwrite all of them (you have read the list):  --overwrite-all. To keep a local change, leave the file out and port the template's change by hand." >&2
-    rm -f "$REFUSED" "$COPIED"; exit 3
+    rm -f "$REFUSED" "$COPIED" "$COPIED.merged"; exit 3
   fi
-  [ "$DRYRUN" = 1 ] && { echo "install: dry run: the update would overwrite no locally changed file."; rm -f "$REFUSED" "$COPIED"; exit 0; }
+  [ "$DRYRUN" = 1 ] && { echo "install: dry run: the update would overwrite no locally changed file. Nothing was changed."; rm -f "$REFUSED" "$COPIED" "$COPIED.merged"; exit 0; }
   do_update
 else
   for d in .claude .githooks playbooks templates continuity tests scripts; do copy_tree "$d" 0; done
@@ -192,16 +201,16 @@ if [ "$PUBLIC" = 1 ]; then   # scrub infrastructure details from the files we co
   done < "$COPIED"
 fi
 # Manifest: the sha256 of every file this run copied, as it now stands (after any public scrub), so the next update can tell a file
-# changed in this repo from one that is still as installed. AGENTS.md is merged, not copied whole, so it is left out.
+# changed in this repo from one that is still as installed. AGENTS.md is in it only when it was copied whole (a merged one is not).
 if [ -s "$COPIED" ]; then
   touch "$MANIFEST"
-  sort -u "$COPIED" | grep -vx 'AGENTS.md' | while IFS= read -r f; do
+  { if [ -e "$COPIED.merged" ]; then sort -u "$COPIED" | grep -vx 'AGENTS.md' || true; else sort -u "$COPIED"; fi; } | while IFS= read -r f; do
     [ -f "$DST/$f" ] || continue
     awk -v p="$f" 'substr($0, 67) != p' "$MANIFEST" > "$MANIFEST.new" 2>/dev/null || true
     printf '%s  %s\n' "$(sha_of "$DST/$f")" "$f" >> "$MANIFEST.new"; mv "$MANIFEST.new" "$MANIFEST"
   done
 fi
-rm -f "$COPIED" "$REFUSED"
+rm -f "$COPIED" "$COPIED.merged" "$REFUSED"
 chmod +x "$DST"/.claude/hooks/*.sh "$DST"/scripts/*.sh "$DST"/.githooks/* 2>/dev/null || true
 git -C "$DST" config core.hooksPath .githooks   # git hooks apply to every tool and LLM that commits
 command -v jq >/dev/null || echo "WARNING: jq is not installed. The hooks need it."

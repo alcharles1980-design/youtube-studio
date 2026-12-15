@@ -13,11 +13,11 @@
 | vidIQ, NexLev | the connector's own sign-in on claude.ai (no key in this repo) | MCP tools |
 
 Rules:
-1. Never write a value into a file, a chat, a handoff bundle or a skill. The git pre-commit, the Claude hooks and handoff.sh block key-shaped strings; the one list of patterns is `.githooks/secret-patterns.txt` (Google/YouTube `AIza`, Anthropic, xAI, Hugging Face, GitHub, AWS, JWT, Supabase, Slack, Groq, and `api_key = '24+ characters'` assignments).
+1. Never write a value into a file, a chat, a handoff bundle or a skill. The git pre-commit, the Claude hooks and handoff.sh block key-shaped strings; the one list of patterns is `.githooks/secret-patterns.txt` (Google/YouTube `AIza`, Anthropic, OpenAI incl. `sk-proj-`, xAI, Hugging Face, GitHub, AWS, JWT, Supabase, Slack, Groq, Telegram bot tokens, `NAME_KEY=` / `_TOKEN=` / `_SECRET=` with an unquoted 24+ character value, `?key=` / `&token=` in a URL, and quoted `api_key = '24+ characters'` assignments). It is read only through `.githooks/secret_patterns.sh` and `.githooks/secret_patterns.py`, which FAIL CLOSED: a missing, empty or broken list blocks the commit, the write and the packaging instead of switching the scan off. `.gitleaks.toml` is generated from it (`python3 .githooks/gen_gitleaks.py`; `tests/test_machinery_secrets.py` fails when they disagree).
 2. A leak into a public repo means rotate the key, not just delete it.
 3. Use `.env` locally only (gitignored, and blocked from agent reads). Copy `.env.example` to start. `.env.*`, `*.pem`, `*.key` and `secrets/` are gitignored and blocked at commit too.
 4. `HANDOFF_BUNDLE.md` (built by `scripts/handoff.sh`) is a paste-in file for another LLM. It is never committed (gitignored and blocked by the pre-commit): it copies repo text and session state, and a committed copy goes stale.
-5. The commit ledger (`sessions/ledger/*.csv`) is tracked by git and holds command text: key-shaped strings are masked before they are written (`mask_secrets` in `.claude/hooks/lib.sh`, `mask()` in `publish_guard.py`). Albert's own words in "correction" rows are still stored (first 160 characters): Albert decides whether to stop tracking the ledger.
+5. The command ledger (`sessions/ledger/*.csv`) is no longer tracked by git (`.gitignore`), and key-shaped strings are masked before they are written (`mask_secrets` in `.claude/hooks/lib.sh`, `mask()` in `publish_guard.py`). It lives only in the workspace that wrote it.
 
 ## Fresh workspace: how each key comes back (a new cloud session has none of them)
 | Key | Restore path today |
@@ -38,5 +38,23 @@ Every publishing rule in this repo (ENGINE.md section 5) is backed by a pattern 
 ## Albert decides
 - **Hugging Face token scope.** HF jobs receive the whole local token as a job secret (`pipeline/voice/launch_job.py`, `hf_wan_launch.py`: `secrets={'HF_TOKEN': ...}`) and run code that is partly unpinned (`job_full.py` is downloaded from the dataset at run time). Both reviews advise a **fine-grained token** limited to the one dataset (read + write) for jobs, `huggingface_hub` pinned, the image pinned by digest, and the dataset confirmed private. Not changed: the token and the job files are not this round's.
 - Rotate the chat-pasted Kie.ai and Gemini keys.
-- Whether `sessions/ledger/` stays tracked (it carries the first 160 characters of his correcting messages).
 - GitHub Pro (or making the repo public) to get real branch protection; until then `scripts/ship.sh` is a convention.
+
+## Switches that skip a check (every one prints a loud `!!!` line when used, except where a tool cannot)
+| Switch | Skips | Loud line? |
+|---|---|---|
+| `git commit --no-verify` | pre-commit (secret scan, syntax, board rebuild) and the commit-msg trailer rule | No (git skips the hook). The Claude hook `pre-tool-use.sh` asks Albert first; CI still scans the commit |
+| `git push --no-verify` | pre-push (main block, fast repo test, hook self-tests) | No (git skips the hook). The Claude hook blocks it; CI and `scripts/ship.sh` still wait for the full check on GitHub |
+| `git config agentteam.allowMainPush true` or `allow_main_push: true` in `.agent-team.yaml` | the block on pushing to main | Yes, on each push to main (`pre-push`); the Claude hook asks before the setting is typed |
+| `AGENT_TEAM_PREPUSH_TESTED=<commit>` | pre-push's repo test for that exact commit (set only by `scripts/ship.sh`, which has just run the full check on it) | Yes |
+| `SHIP_TEST_CMD=...` | `ship.sh`'s one local repo check (replaced by that command) | Yes |
+| `SHIP_SESSION_CMD=...` | `ship.sh`'s end-of-session checks (replaced) | Yes |
+| `SHIP_NO_RETRO_CHECK=1` | `ship.sh`'s retro check | Yes |
+| `GH=<program>` | `ship.sh` talks to that program instead of `gh` (a test stand-in) | Yes, when it is not `gh` |
+| `ship.sh --checks-changed "<why>"` | not a skip: it lets a branch that edits the checks themselves (`validate.yml`, `scripts/repo_ci.sh`, `tests/check_repo.py`, the `test` / `ci_setup` lines) go on; the file list and the reason go into the pull request text | Yes (the list) |
+| `install.sh --overwrite PATH` / `--overwrite-all` | the refusal to replace a shared file changed in this repo | Yes |
+| `python3 tests/check_repo.py --fast` | the test files named in `tests/slow_tests.txt` (the pre-push hook uses it; ship.sh and CI do not) | Yes: it prints which it skipped |
+| `tests/legacy_handoffs.txt`, `tests/append_only_baseline.txt`, `tests/optional_imports.txt`, `tests/slow_tests.txt` | one rule each, for the files named | They are tracked: any addition shows in the diff |
+| jq missing | the Claude hooks that parse JSON (`pre-tool-use.sh`) | One line on stderr ("guardrail skipped"). `publish_guard.py` needs no jq |
+| `commit-msg` `Agent:` trailer rule | OURS (the setup review, 14 Dec 2026), not Albert's; merges and reverts are exempt | n/a |
+Not switches but worth knowing: a script that builds a git or GitHub call from strings, a file written first and run later, or a tool with an odd name gets past every text pattern in `.claude/hooks/` (said in their headers). The barriers that hold are `scripts/ship.sh` plus CI on the exact commit, and that no upload credential exists in this workspace.

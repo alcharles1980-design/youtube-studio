@@ -1,51 +1,48 @@
-"""Reads `scripts/engine.py check` and says which STOP brakes are a FAULT in the repo (setup review, 14 Dec 2026, team-design finding 3):
-the repo check stayed green while `engine.py next` said WAIT on the pilot, because it looked for an old message text.
-A STOP is fine when it is waiting on Albert (his open question is listed) or carries the engine's visible legacy exception; a
-budget or work-in-progress STOP (no video folder) is the state of the work, not a fault in the files. Anything else is a fault.
+"""Reads `python3 scripts/engine.py check --json` and says whether the repo check passes (contract C1, 15 Dec 2026).
 
-Input the engine should give (builder A, `engine.py check --json`; the check reads this first and falls back to the text lines):
-  {"brakes": [{"level": "STOP", "code": "approval-no-word", "folder": "2026-12-12-x" or null, "message": "...",
-               "waiting_on_albert": true|false, "legacy_exception": true|false}]}
-Codes (not message text) are what a check may match on. Without JSON, the text lines `STOP  <folder>: <message>` are read, and a STOP on a
-video counts as waiting only when `engine.py next --json` lists that video under waiting_on_albert AND the STOP is not about an approval
-ticked without his word (that one is a fault whoever is waiting)."""
-import json, re
+The engine prints ONE JSON object and its process exit code equals the object's "exit_code":
+  {"exit_code": 0|1|3, "stop": <int>, "warn": <int>,
+   "items": [{"level": "STOP"|"WARN", "code": "<kebab-code>", "video": "<folder or ''>", "box": "<first 80 characters or ''>",
+              "message": "<plain words>", "listed": true|false, "ask": "<id in ops/asks.yaml or ''>"}]}
+Exit 0: no STOP.  3: every STOP is listed (an open ask in ops/asks.yaml names that video and covers that box).  1: a STOP that is not listed.
+2: the engine itself failed (the reason is on stderr).  The repo check PASSES on 0 and 3 and FAILS on 1 and 2.
+Nothing here reads a message's wording, falls back to text lines, or calls `engine.py next --json`. Anything that is not this JSON is a
+failure with the plain reason: a check that cannot read the engine must never pass."""
+import json
 
-FOLDER = re.compile(r'^(\d{4}-\d{2}-\d{2}-[a-z0-9-]+)')
+FIELDS = {'level': str, 'code': str, 'video': str, 'box': str, 'message': str, 'listed': bool, 'ask': str}
 
 
-def parse(check_json_text, check_text):
-    """-> list of dicts (level, code, folder, message, waiting_on_albert (None when unknown), legacy_exception)."""
+def faults(returncode, stdout, stderr=''):
+    """-> list of fault lines for the repo check (empty = pass)."""
+    tail = (stderr or '').strip()[-400:]
+    if returncode == 2:
+        return [f'scripts/engine.py check --json: the engine itself failed (exit 2): {tail or "no reason on stderr"}']
     try:
-        data = json.loads(check_json_text)
-        out = []
-        for b in data['brakes']:
-            out.append(dict(level=b['level'], code=b.get('code'), folder=b.get('folder'), message=b.get('message', ''),
-                            waiting_on_albert=b.get('waiting_on_albert'), legacy_exception=bool(b.get('legacy_exception'))))
-        return out
-    except (ValueError, KeyError, TypeError):
-        pass
-    out = []
-    for line in check_text.splitlines():
-        m = re.match(r'^(STOP|WARN)\s+(.*)$', line)
-        if not m: continue
-        f = FOLDER.match(m.group(2))
-        out.append(dict(level=m.group(1), code=None, folder=f.group(1) if f else None, message=m.group(2), waiting_on_albert=None, legacy_exception=False))
-    return out
-
-
-def faults(brakes, waiting_folders):
-    """-> list of fault lines for the repo check."""
+        data = json.loads(stdout)
+    except (ValueError, TypeError):
+        return [f'scripts/engine.py check --json printed something that is not the JSON of the contract (exit {returncode}): {(stdout or tail)[-300:]!r}']
+    if not isinstance(data, dict) or not isinstance(data.get('items'), list) or not all(isinstance(data.get(k), int) and not isinstance(data.get(k), bool) for k in ('exit_code', 'stop', 'warn')):
+        return ['scripts/engine.py check --json: the JSON lacks exit_code / stop / warn / items']
     bad = []
-    for b in brakes:
-        if b['level'] != 'STOP' or b['legacy_exception'] or b['folder'] is None: continue
-        if b['waiting_on_albert'] is True: continue
-        if b['waiting_on_albert'] is None and b['folder'] in waiting_folders and not re.search(r'approval ticked|without albert|only albert', b['message'], re.I): continue
-        tag = f"[{b['code']}] " if b['code'] else ''
-        bad.append(f"engine STOP is not waiting on Albert and has no legacy exception: {tag}{b['message'][:200]} (python3 scripts/engine.py check)")
-    return bad
-
-
-def waiting(next_json_text):
-    try: return {f for f, _ in json.loads(next_json_text).get('waiting_on_albert', [])}
-    except (ValueError, TypeError, AttributeError): return set()
+    for n, it in enumerate(data['items']):
+        if not isinstance(it, dict):
+            bad.append(f'item {n} is not an object'); continue
+        for k, typ in FIELDS.items():
+            if not isinstance(it.get(k), typ): bad.append(f'item {n} has no {typ.__name__} field "{k}"')
+        if it.get('level') not in ('STOP', 'WARN'): bad.append(f'item {n} has level {it.get("level")!r}')
+    if bad:
+        return ['scripts/engine.py check --json breaks the contract: ' + '; '.join(bad[:5])]
+    if data['exit_code'] != returncode:
+        return [f'scripts/engine.py check --json: the process exited {returncode} but the JSON says exit_code {data["exit_code"]}']
+    stops = [it for it in data['items'] if it['level'] == 'STOP']
+    unlisted = [it for it in stops if not it['listed']]
+    if returncode not in (0, 1, 3):
+        return [f'scripts/engine.py check --json exited {returncode}, which the contract does not have (0, 1, 2 or 3)']
+    if data['stop'] != len(stops): return [f'scripts/engine.py check --json: "stop" says {data["stop"]} but {len(stops)} STOP items are listed']
+    if returncode == 0 and stops: return ['scripts/engine.py check --json: exit 0 but the JSON lists STOP items']
+    if returncode == 3 and (unlisted or not stops): return ['scripts/engine.py check --json: exit 3 means every STOP is listed, but the JSON disagrees']
+    if returncode == 1:
+        out = [f'engine STOP that nobody is waiting on: [{it["code"]}] {it["video"] or "(no video)"}: {it["message"][:200]}' for it in unlisted]
+        return (out or ['scripts/engine.py check --json exited 1 but lists no unlisted STOP']) + ['  (see: python3 scripts/engine.py check)']
+    return []
