@@ -92,11 +92,9 @@ with tempfile.TemporaryDirectory() as d:
     import time, datetime
     (v / 'voice/lines.json').write_text(json.dumps(lines)); hsj = v / 'voice/hook_sentences.json'; hsj.write_text(json.dumps([dict(p=0, text=lines[0]['text'])]))
     ts = lambda y, m, dd: datetime.datetime(y, m, dd, 12).timestamp()
-    os.utime(hsj, (ts(2026, 12, 10), ts(2026, 12, 10))); rc, out = gate(str(v), str(vid), '--opening', '/')
-    expect('WARN: voice/hook_sentences.json records no "say"' in out and 'records no "say"' not in ''.join(l for l in out.splitlines() if l.startswith('PRE-ALBERT') and 'FRESH' in l), f'no say before 15 Dec was not a warning:\n{out[-500:]}')
-    os.utime(hsj, (ts(2026, 12, 20), ts(2026, 12, 20))); rc, out = gate(str(v), str(vid), '--opening', '/')
-    expect('FRESH: voice/hook_sentences.json records no "say"' in out, f'no say from 15 Dec was not a FAIL:\n{out[-500:]}')
-    # review #6: the date a file was made is its last commit's date when git tracks it unchanged (a checkout gives every file today's mtime); mtime otherwise
+    os.utime(hsj, (ts(2026, 12, 10), ts(2026, 12, 10))); rc, out = gate(str(v), str(vid), '--opening', '/')     # an old file time must NOT make it old: freshness is by content, the date is unknown
+    expect('FRESH: voice/hook_sentences.json records no "say"' in out and 'date unknown' in out, f'an untracked no-say file with an old file time was not a FAIL with "date unknown":\n{out[-500:]}')
+    # review #6: the date a file was made is its last commit's date when git tracks it unchanged (a checkout gives every file today's mtime); unknown (None) otherwise
     import importlib.util, shutil
     sp_ = importlib.util.spec_from_file_location('pre_albert', ROOT / 'scripts/pre_albert.py'); pa = importlib.util.module_from_spec(sp_); sp_.loader.exec_module(pa)
     g = pathlib.Path(tempfile.mkdtemp()); newt = ts(2026, 12, 20)
@@ -106,9 +104,9 @@ with tempfile.TemporaryDirectory() as d:
         run('git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'a', GIT_COMMITTER_DATE='2026-12-10T12:00:00', GIT_AUTHOR_DATE='2026-12-10T12:00:00')
         (g / 'untracked.json').write_text('[]'); os.utime(g / 'tracked.json', (newt, newt)); os.utime(g / 'untracked.json', (newt, newt))
         expect(pa.made_date(g / 'tracked.json') == datetime.date(2026, 12, 10), f'a tracked, unchanged file did not take its commit date: {pa.made_date(g / "tracked.json")}')
-        expect(pa.made_date(g / 'untracked.json') == datetime.date(2026, 12, 20), 'an untracked file did not take its modification time')
+        expect(pa.made_date(g / 'untracked.json') is None, 'an untracked file must have an unknown date, not its modification time')
         (g / 'tracked.json').write_text('[1]'); os.utime(g / 'tracked.json', (newt, newt))
-        expect(pa.made_date(g / 'tracked.json') == datetime.date(2026, 12, 20), 'a tracked file changed since its commit did not take its modification time')
+        expect(pa.made_date(g / 'tracked.json') is None, 'a tracked file changed since its commit must have an unknown date')
     finally: shutil.rmtree(g, ignore_errors=True)
     # usage errors are clean, and --render runs (missing files are FRESH failures, not crashes)
     p = subprocess.run([sys.executable, str(ROOT / 'scripts/pre_albert.py'), str(v), '--opening'], capture_output=True, text=True, timeout=60)

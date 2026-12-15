@@ -1,13 +1,38 @@
 {
  "note": "The ONE place the pace pass/fail numbers live (post-mortem N12). pace_check.py and opening_check.py read it. The band is Albert's to set: nothing here was changed on 14 Dec 2026, the numbers are R1's as the code had them. 'pilot_measured' is what pace_check.py reports on the approved pilot (v6 phone copy, scene threshold 0.08), so he can set the band against it.",
  "scene_threshold": 0.08,
- "opening": {"min_changes_per_minute": 25, "max_gap_s": 4.0},
- "body": {"min_changes_per_minute": 15, "max_gap_s": 8.0},
+ "opening": {
+  "min_changes_per_minute": 25,
+  "max_gap_s": 4.0
+ },
+ "body": {
+  "min_changes_per_minute": 15,
+  "max_gap_s": 8.0
+ },
  "number_hold_min_s": 2.5,
  "pilot_measured": {
   "source": "Greattests/youtube-studio-media videos/2026-12-12-buffett-real-engine/previews/v6-phone-720p.mp4, measured 14 Dec 2026",
-  "opening_first_45s": {"changes_per_minute": 29.3, "longest_gap_s": 6.5, "gaps_over_4s": 3},
-  "body_after_45s": {"changes_per_minute": 4.9, "longest_gap_s": 32.5, "gaps_over_8s": "many (first at 45.3 s)"},
-  "nvidia_opening_v4": {"changes_per_minute": 95.2, "longest_gap_s": 2.9}
+  "opening_first_45s": {
+   "changes_per_minute": 29.3,
+   "longest_gap_s": 6.5,
+   "gaps_over_4s": 3
+  },
+  "body_after_45s": {
+   "changes_per_minute": 4.9,
+   "longest_gap_s": 32.5,
+   "gaps_over_8s": "many (first at 45.3 s)"
+  },
+  "nvidia_opening_v4": {
+   "changes_per_minute": 95.2,
+   "longest_gap_s": 2.9
+  }
+ },
+ "body_rule": "WARN only (pre_albert --render prints the measured number beside the pilot's); the OPENING rule is a FAIL. Albert has not set the body band: the approved pilot body measures 4.9 a minute against the 15 here.",
+ "measured_on": {
+  "scene_threshold 0.08": "visible-change threshold of R1 as the code had it; kept; pilot v6 phone copy measured 14 Dec 2026",
+  "opening 25 a minute / 4 s gap": "R1 as the code had it; the pilot opening measured 29.3 a minute, longest gap 6.5 s on 14 Dec 2026 (v6 phone copy, first 45 s; the 4 s gap rule is NOT met by the pilot, the rate is)",
+  "body 15 a minute / 8 s gap": "R1 as the code had it; NOT met by the approved pilot body (4.9 a minute, longest gap 32.5 s, v6 phone copy, 14 Dec 2026): hence WARN",
+  "number_hold_min_s 2.5": "Albert's note on NVIDIA opening v3, 14 Dec 2026 (\"At 7 to 11 seconds the animation is too fast...\"): 2.5 s is the builder's reading of it",
+  "scene cut-off 0.30 (pace_check.CUT_SCORE)": "tuned on TWO files only, NVIDIA opening v3 and v4 (the files being judged); never measured on the pilot (it declares no holds) or on a third video: treat as a guess until it is"
  }
 }

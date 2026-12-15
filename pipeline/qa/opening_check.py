@@ -11,11 +11,12 @@ NUMBER HOLDS (flaw P27, Albert on opening v3, 14 Dec 2026: "At 7 to 11 seconds t
 a picture that carries a number or a comparison must hold about 2.5 s. The hook page (VIDEO_DIR/visuals/hook_page.py) declares every such stretch,
 in the hook's own seconds:  NUMBER_HOLDS = [(t0, t1, 'what is shown'), ...]
 With --video-dir the check FAILS when (a) a declared hold is shorter than 2.5 s, (b) a full scene change (ffmpeg scene score >= 0.30, pace_check.py
---scenes) falls inside a hold (more than 0.25 s from both ends), or (c) the hook page shows digits (the hook's words or the page's own text) and
+--scenes; the cut-off was tuned on two files only) falls inside a hold unless the hold is declared (t0, t1, 'what', {'same_figure': 'reason'}) (then a NOTE) (more than 0.25 s from both ends), or (c) the hook page shows digits (the hook's words or the page's own text) and
 declares no NUMBER_HOLDS (an empty list counts as none). --holds-only runs just this check (the full render calls it on the master)."""
 import ast, json, pathlib, re, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); import legacy_exceptions
 TARGET, TOL = -16.0, 1.0
 
 
@@ -67,13 +68,21 @@ def page_shows_digits(video_dir):
     return bool(hp.exists() and DIGITS_IN_PAGE.search(hp.read_text()))
 
 
-def hold_problems(holds, events, min_hold=MIN_HOLD, edge=EDGE):
-    """holds = [(t0, t1, what)], events = [(t, score)] of full scene changes. -> list of problem lines."""
+def hold_problems(holds, events, min_hold=MIN_HOLD, edge=EDGE, notes=None):
+    """holds = [(t0, t1, what)] or [(t0, t1, what, {'same_figure': 'why'})], events = [(t, score)] of full scene changes. -> list of problem lines.
+    A hold with {'same_figure': reason} may be cut inside when both views show the SAME figure (review C 9: Albert passed such a stretch): that cut is added to
+    `notes` (a list) with the reason, not to the problems. The 2.5 s length rule still applies to it. A hold without the option fails on any full cut."""
     out = []
-    for t0, t1, what in holds:
+    for h in holds:
+        t0, t1, what = h[:3]; opt = h[3] if len(h) > 3 else {}
+        if not isinstance(opt, dict) or set(opt) - {'same_figure'} or ('same_figure' in opt and not str(opt['same_figure']).strip()):
+            out.append(f'{what}: the 4th field of a hold must be {{"same_figure": "<the written reason>"}} and nothing else'); continue
         if t1 - t0 < min_hold - 1e-9: out.append(f'{what}: held {t1 - t0:.2f} s ({t0:g}-{t1:g} s), under {min_hold:g} s: hold it longer or do not cut away')
         for t, sc in events:
-            if t0 + edge < t < t1 - edge: out.append(f'{what}: a full scene change at {t:.2f} s (score {sc:.2f}) inside the hold {t0:g}-{t1:g} s: the number is cut away before it can be read')
+            if t0 + edge < t < t1 - edge:
+                if opt.get('same_figure') and notes is not None: notes.append(f"{what}: a cut at {t:.2f} s (score {sc:.2f}) inside the hold {t0:g}-{t1:g} s, declared the same figure: {opt['same_figure']}")
+                elif opt.get('same_figure'): continue
+                else: out.append(f'{what}: a full scene change at {t:.2f} s (score {sc:.2f}) inside the hold {t0:g}-{t1:g} s: the number is cut away before it can be read')
     return out
 
 
@@ -81,12 +90,14 @@ def check_holds(video, video_dir):
     """-> (ok, lines). Reads NUMBER_HOLDS from VIDEO_DIR/visuals/hook_page.py and tests them on the rendered video (hook first, so hook seconds = video seconds)."""
     holds = read_holds(pathlib.Path(video_dir) / 'visuals/hook_page.py')
     if not holds:
+        ex = legacy_exceptions.match(video_dir, 'number_holds') if page_shows_digits(video_dir) else None
+        if ex: return True, ['NUMBER HOLDS: none declared; ' + legacy_exceptions.note(ex)]
         if page_shows_digits(video_dir): return False, ['NUMBER HOLDS: FAIL - the hook shows numbers but visuals/hook_page.py declares no NUMBER_HOLDS = [(t0, t1, "what"), ...] (flaw P27): list every stretch that shows a number or comparison']
         return True, ['NUMBER HOLDS: none declared and the hook shows no digits: nothing to check']
     sys.path.insert(0, str(HERE)); import pace_check
     ev = pace_check.scene_events(video, 0, max(t1 for _, t1, _ in holds) + 1)
-    probs = hold_problems(holds, ev)
-    return (not probs), ([f'NUMBER HOLDS: {len(holds)} declared, ' + ('all hold 2.5 s+ with no scene change inside: PASS' if not probs else f'{len(probs)} problem(s): FAIL')] + [f'  {x}' for x in probs])
+    nts = []; probs = hold_problems(holds, ev, notes=nts)
+    return (not probs), ([f'NUMBER HOLDS: {len(holds)} declared, ' + ('all hold 2.5 s+ with no undeclared scene change inside: PASS' if not probs else f'{len(probs)} problem(s): FAIL')] + [f'  {x}' for x in probs] + [f'  NOTE {x}' for x in nts])
 
 
 def main(video, sheet=None, video_dir=None, holds_only=False):

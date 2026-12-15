@@ -32,8 +32,8 @@ def secs(t):
 
 
 def hook_paragraphs(v):
-    m = re.search(r'^HOOK_PARAGRAPHS\s*=\s*(\d+)', (v / 'visuals/spec.py').read_text(), re.M) if (v / 'visuals/spec.py').exists() else None
-    return int(m.group(1)) if m else 9
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'voice')); from hookcount import hook_count
+    return hook_count(v)      # from the video's own files; stops when they do not say (no default of 9)
 
 
 def timings(v):
@@ -93,7 +93,7 @@ def end_card_seconds(v, rows=None):
     if not (v / 'visuals/spec.py').exists(): return None
     rows = rows or timings(v)[0]
     spec = runpy.run_path(str(v / 'visuals/spec.py'))
-    n = spec.get('HOOK_PARAGRAPHS', 9)
+    n = hook_paragraphs(v)
     body = sorted({p for _, _, _, p in rows if p >= n})
     end = max(b for _, b, _, _ in rows) + 0.12 + END_TAIL
     for k, entry in enumerate(spec['SPEC']):

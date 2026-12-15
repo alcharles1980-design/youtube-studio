@@ -45,7 +45,7 @@ def run(cmd):
 def made_date(path):
     """The date a file was made, for a rule that starts on a day (review #6, 15 Dec 2026): for a file git tracks and has not changed, the date of
     its last commit (`git log -1 --format=%cs -- file`: a clone or a checkout gives every file today's modification time, which would turn an old
-    file into a new one); the modification time only when it is untracked, changed since the commit, or git cannot say."""
+    file into a new one); None ("date unknown") when it is untracked, changed since the commit, or git cannot say: never a file time."""
     import datetime
     p = pathlib.Path(path).resolve()
     try:
@@ -55,7 +55,18 @@ def made_date(path):
             d = versions.git('log', '-1', '--format=%cs', '--', str(p), cwd=p.parent).stdout.strip()
             if d: return datetime.date.fromisoformat(d)
     except (OSError, ValueError): pass
-    return datetime.date.fromtimestamp(p.stat().st_mtime)
+    return None      # untracked or changed since its commit: a file time says nothing in a fresh clone, so the date is unknown (review C: freshness is by content)
+
+def pace_verdict(opening, code, out):
+    """-> (bad line or None, note or None). The OPENING pace rule is a FAIL; the BODY rule (15 a minute, no 8 s gap) is a WARN carrying the measured number beside the
+    approved pilot's, until Albert sets the band (review C 8; pipeline/qa/pace_targets.json)."""
+    if not code: return None, None
+    if opening: return 'PACE: FAIL (see above)', None
+    pm = json.loads((ROOT / 'pipeline/qa/pace_targets.json').read_text())['pilot_measured']['body_after_45s']
+    got = re.search(r'(\d+ visible changes in [\d.]+ s = [\d.]+ a minute)', out)
+    return None, (f"WARN: body pace under the R1 numbers (15 a minute, no 8 s gap): this video {got.group(1) if got else 'see above'}; the approved pilot body measures "
+                  f"{pm['changes_per_minute']} a minute, longest gap {pm['longest_gap_s']} s. Albert sets the band; not a failure.")
+
 
 def media_check(folder, video, offline):
     """The same bytes must be listed in media.json and be on Hugging Face (video 2 had NOTHING there). -> (bad lines, notes)."""
@@ -66,7 +77,8 @@ def media_check(folder, video, offline):
     if not hit: return [f'MEDIA: {video.name} (sha256 {digest[:12]}) is not listed in media.json under files with that sha256: upload exactly this file to Hugging Face and list it as {{"what", "sha256", "size"}}'], []
     if offline: return [], [f'WARN: --offline: {hit[0]} is listed in media.json but was NOT checked on Hugging Face']
     try:
-        from huggingface_hub import HfApi
+        try: from huggingface_hub import HfApi
+        except ImportError: return [f'MEDIA: huggingface_hub is not installed, so Hugging Face could not be asked: pip install huggingface_hub, or run with --offline to skip this check with a warning'], []
         info = HfApi().get_paths_info(m['repo_id'], [hf_folder + hit[0]], repo_type='dataset')
     except Exception as e: return [f'MEDIA: could not ask Hugging Face ({type(e).__name__}): run again online, or with --offline to skip this check with a warning'], []
     if not info: return [f'MEDIA: {hf_folder + hit[0]} is listed in media.json but is NOT on Hugging Face: upload it'], []
@@ -129,22 +141,26 @@ def main():
                 import datetime
                 made = made_date(hs)
                 msg = f'voice/hook_sentences.json records no "say" (the spoken form that was voiced), so years and numbers read aloud are not compared (assemble.py records it from 15 Dec 2026): voice the hook again'
-                if made >= datetime.date(2026, 12, 15): bad.append('FRESH: ' + msg)
+                if made is None: bad.append('FRESH: ' + msg + ' (date unknown: git has no unchanged commit of this file, so it cannot be shown to predate 15 Dec 2026)')
+                elif made >= datetime.date(2026, 12, 15): bad.append('FRESH: ' + msg)
                 else: notes.append('WARN: ' + msg + f' (file made {made}, before 15 Dec 2026: a warning)')
             else: notes.append(f'hook voice compared with the {len(hook)} hook lines by content and spoken form: same')
         else:
             bad.append('FRESH: no voice/hook_sentences.json (or voice/lines.json): nothing says the hook voice matches the script; voice the hook (assemble.py / assemble_joined.py) so it records its sentences')
     # what the video was made from, by content (a fresh clone has new modification times)
     if video.is_file():
-        recs = [pathlib.Path(str(video) + '.inputs.json')] + sorted(video.parent.glob('*.inputs.json'))
-        recf = next((r for r in recs if r.exists() and json.loads(r.read_text()).get('mode') == ('opening' if opening else 'render')), None)
-        if recf is None: bad.append(f"MADE-FROM: no {video.name}.inputs.json (render_video.py writes it beside the video with the sha256 of every input): film or render again with render_video.py so the video is tied to its inputs")
+        recf = pathlib.Path(str(video) + '.inputs.json')          # named for THIS film, never any record in the folder (review C 4)
+        rec = json.loads(recf.read_text()) if recf.exists() else None
+        if rec is None: bad.append(f"MADE-FROM: no {video.name}.inputs.json (render_video.py writes one per film with the sha256 of every input): film or render again with render_video.py so the video is tied to its inputs")
+        elif rec.get('mode') != ('opening' if opening else 'render'): bad.append(f"MADE-FROM: {recf.name} is a record of a {rec.get('mode')} film, not of this {'opening' if opening else 'render'}")
+        elif rec.get('film') != video.name or rec.get('film_sha256') != voice_check.sha256(video): bad.append(f"MADE-FROM: {recf.name} describes another film ({rec.get('film')}, sha256 {str(rec.get('film_sha256'))[:12]}), not these bytes ({voice_check.sha256(video)[:12]}): film again")
         else:
-            was = json.loads(recf.read_text())['inputs']; now = voice_check.input_record(folder, 'opening' if opening else 'render')
+            was = rec['inputs']; now = voice_check.input_record(folder, 'opening' if opening else 'render')
             for n in sorted(set(was) | set(now)):
                 if n not in was: bad.append(f'MADE-FROM: {n} exists now but the video was made without it: film again')
                 elif n not in now: bad.append(f'MADE-FROM: {n} was used for the video and is gone: restore it or film again')
                 elif was[n] != now[n]: bad.append(f'MADE-FROM: {n} changed after the video was made (sha256 differs): film it again')
+            for part, nr in sorted((rec.get('narration') or {}).items()): notes.append(f"narration used for the {part}: {nr['file']} (sha256 {nr['sha256'][:12]}), from {nr['from']}")
             if not any(x.startswith('MADE-FROM') for x in bad): notes.append(f'{video.name} was made from exactly the current {len(now)} input files (by sha256, {recf.name})')
     for key, label, what in (('scorecard', 'SCORECARD', 'cold review (85+ and fact integrity PASS)'), ('value_review', 'VIEWER-TEST', 'viewer test (Viewer test: PASS)')):
         r = versions.review_status(folder, key); nm = r['file'].name if r['file'] else ''
@@ -174,7 +190,9 @@ def main():
     if video.is_file():
         code, out = run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', video] + (['--opening'] if opening else []))
         print(out.strip())
-        if code: bad.append('PACE: FAIL (see above)')
+        pb, pn = pace_verdict(opening, code, out)
+        if pb: bad.append(pb)
+        if pn: notes.append(pn)
         # 5. loudness
         lufs = opening_check.loudness(video)
         if lufs is None: bad.append('LOUDNESS: not measured')
@@ -189,12 +207,12 @@ def main():
     except SystemExit as e: ok, vl = False, [f'FAIL {e}']
     for l in vl:
         if l.startswith('FAIL'): bad.append('VOICE: ' + l[5:])
-        elif l.startswith('PASS'): notes.append(l)
+        elif l.startswith('PASS') or l.startswith('NOTE'): notes.append(l[5:] if l.startswith('NOTE ') else l)
     # 7. numbers and comparisons in the hook hold 2.5 s (flaw P27)
     if video.is_file() and (folder / 'visuals/hook_page.py').exists():
         ok, hl = opening_check.check_holds(video, folder)
         if not ok: bad.append('P27: ' + ' | '.join(x.strip() for x in hl))
-        else: notes.append(hl[0])
+        else: notes += [x.strip() for x in hl]
     # 8. the same bytes on Hugging Face and in media.json (review 05 #12): nothing reaches Albert that exists on one machine only
     if video.is_file():
         mb, mn = media_check(folder, video, offline); bad += mb; notes += mn

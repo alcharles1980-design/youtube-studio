@@ -10,6 +10,7 @@ import brand
 
 video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); work.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'voice')); from hookcount import hook_count
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'qa')); import legacy_exceptions
 _spec = runpy.run_path(str(video / 'visuals/spec.py')); SPEC = _spec['SPEC']
 rows = json.load(open(video / 'voice/sentences.json'))
 # The hook count comes from the video's own files and must agree everywhere (review 05 #1): never a default of the pilot's 9.
@@ -47,9 +48,13 @@ assert not problems, 'spec is missing scene data (see pipeline/render/engine/REA
 beats = []
 for k, (spec, p) in enumerate(zip(SPEC, body)):
     sents = [r for r in rows if r['p'] == p]
-    if len(sents) != len(spec['steps']): sys.exit(f"BUILD: script paragraph {p} (spec entry {k}) has {len(sents)} sentences but the spec gives {len(spec['steps'])} picture steps: make the counts equal (a step may be [] for a sentence with no new picture)")
+    steps = list(spec['steps'])
+    if len(sents) != len(steps):
+        ex = legacy_exceptions.match(video, 'build_step_count', paragraph=p, spec_entry=k, sentences=len(sents), steps=len(steps))
+        if not ex: sys.exit(f"BUILD: script paragraph {p} (spec entry {k}) has {len(sents)} sentences but the spec gives {len(steps)} picture steps: make the counts equal (a step may be [] for a sentence with no new picture)")
+        print(legacy_exceptions.note(ex)); steps += [[] for _ in range(len(sents) - len(steps))]      # the approved render's behaviour: a sentence with no step gets no new picture
     for i, r in enumerate(sents):
-        step = spec['steps'][i]
+        step = steps[i]
         t0 = r['t0'] - T0
         # An overlay with 'frac' (0-1) appears that far into its sentence (second reveal inside long sentences, rule R1).
         # A float-chart step with 'at' (fractions) gets its bar delays in seconds ('atsec').

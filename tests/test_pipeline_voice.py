@@ -67,20 +67,20 @@ with tempfile.TemporaryDirectory() as d:
     # ---- launch_job money rules
     import launch_job as lj
     c = lj.costs(139, 1, 5400, 4); expect(abs(c['worst_job'] - 0.60) < 1e-9 and abs(c['worst_round'] - 2.40) < 1e-9, f'worst case wrong: {c}')
-    expect('REFUSED' in (lj.check_money(c, '', 5400) or ''), 'a $2.40 round was not refused without Albert\'s words')
-    expect(lj.check_money(c, 'Albert: yes go ahead', 5400) is None, 'Albert\'s words did not allow it')
-    c2 = lj.costs(20, 1, 1800, 1); expect(lj.check_money(c2, '', 1800) is None, f'a $0.20 job was refused: {c2}')
+    expect('REFUSED' in (lj.check_money(c, '', 5400, 'v', rows=[]) or ''), 'a $2.40 round was not refused without a recorded approval (the recorded-approval rules are in tests/test_pipeline_launch.py)')
+    c2 = lj.costs(20, 1, 1800, 1); expect(lj.check_money(c2, '', 1800, 'v', rows=[]) is None, f'a $0.20 job was refused: {c2}')
     (d / 'e.json').write_text('[]'); rc, out = run(ROOT / 'pipeline/voice/launch_job.py', 'p', d / 'e.json'); expect(rc != 0 and 'no sentences' in out, f'an empty lines file was not refused: {out}')
     (d / 'ph.json').write_text(json.dumps([dict(p=0, say='<the spoken line>')])); rc, out = run(ROOT / 'pipeline/voice/launch_job.py', 'p', d / 'ph.json'); expect(rc != 0 and 'placeholder' in out, f'a placeholder lines file was not refused: {out}')
-    (d / 'ok.json').write_text(json.dumps([dict(p=0, sec='Hook', say='A real line.')] * 3 + [dict(p=1, sec='Chapter 1', say='A body line.')] * 7))
-    st = d / 'status.md'; stat = lambda g4, op: '## 4. Script cold review (gate 4)\n- [' + g4 + '] fresh review\n\n## 4b. Opening (hook only)\n- [' + op + '] **Albert approved the opening** (date)\n'
+    (d / 'vid/voice').mkdir(parents=True); okj = d / 'vid/voice/ok.json'   # the status page must sit in the video's own folder (review C 15)
+    okj.write_text(json.dumps([dict(p=0, sec='Hook', say='A real line.')] * 3 + [dict(p=1, sec='Chapter 1', say='A body line.')] * 7))
+    st = d / 'vid/status.md'; stat = lambda g4, op: '## 4. Script cold review (gate 4)\n- [' + g4 + '] fresh review\n\n## 4b. Opening (hook only)\n- [' + op + '] **Albert approved the opening** (date)\n'
     L = ROOT / 'pipeline/voice/launch_job.py'
-    st.write_text(stat(' ', ' ')); rc, out = run(L, 'p', d / 'ok.json', '--status', st, '--hook-only'); expect(rc != 0 and 'gate 4' in out, f'a hook job with gate 4 open was not refused: {out}')
-    st.write_text(stat('x', ' ')); rc, out = run(L, 'p', d / 'ok.json', '--status', st, '--timeout', '1800', '--round-jobs', '1'); expect(rc != 0 and 'approved the opening' in out, f'a body job before the opening was approved was not refused: {out}')
-    rc, out = run(L, 'p', d / 'ok.json', '--status', st, '--hook-only', '--timeout', '1800', '--round-jobs', '1'); expect(rc == 0 and '3 lines' in out, f'--hook-only after gate 4 should voice only the 3 hook rows: {out}')
-    st.write_text(stat('x', 'x')); rc, out = run(L, 'p', d / 'ok.json', '--status', st)
+    st.write_text(stat(' ', ' ')); rc, out = run(L, 'p', okj, '--status', st, '--hook-only'); expect(rc != 0 and 'gate 4' in out, f'a hook job with gate 4 open was not refused: {out}')
+    st.write_text(stat('x', ' ')); rc, out = run(L, 'p', okj, '--status', st, '--timeout', '1800'); expect(rc != 0 and 'approved the opening' in out, f'a body job before the opening was approved was not refused: {out}')
+    rc, out = run(L, 'p', okj, '--status', st, '--hook-only', '--timeout', '1800'); expect(rc == 0 and '3 lines' in out, f'--hook-only after gate 4 should voice only the 3 hook rows: {out}')
+    st.write_text(stat('x', 'x')); rc, out = run(L, 'p', okj, '--status', st)
     expect(rc != 0 and 'REFUSED' in out and 'whole voice round' in out, f'the standard round (4 x 90 min) was not refused: {out}')
-    rc, out = run(L, 'p', d / 'ok.json', '--status', st, '--timeout', '1800', '--round-jobs', '1'); expect(rc == 0 and 'dry run' in out, f'a cheap dry run failed: {out}')
+    rc, out = run(L, 'p', okj, '--status', st, '--timeout', '1800'); expect(rc == 0 and 'dry run' in out, f'a cheap dry run failed: {out}')
     os.environ['COSTS_CSV'] = str(d / 'costs.csv'); import importlib; importlib.reload(lj)
     lj.log_cost('test job', 0.2, '', 'Albert: ok'); lj.log_cost('test job ACTUAL', '', 0.11, 'actual')
     rowsc = (d / 'costs.csv').read_text().strip().splitlines(); expect(rowsc[0].startswith('utc,branch') and len(rowsc) == 3 and rowsc[1].split(',')[-3] == '0.20' and rowsc[2].split(',')[-2] == '0.11', f'cost rows: {rowsc}')

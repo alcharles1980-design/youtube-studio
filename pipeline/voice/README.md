@@ -32,7 +32,7 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
    (`hook_sentences.json`, `body_sentences.json`, `hook_durs.json`) differ by more than 0.5 s. Run `python3 pipeline/qa/voice_check.py content/<video>`
    yourself after step 5.
 
-Pronunciation: names and abbreviations the voice says wrongly go in the VIDEO's own `voice/pronounce.json` (`{"respell": {...}, "after": {...}}`,
+Pronunciation: names and abbreviations the voice says wrongly go in the VIDEO's own `content/<video>/voice/pronounce.json` (`{"respell": {...}, "after": {...}}`; a video voiced before 14 Dec 2026 may add `"splitter": "v1"` to keep its old sentence splitting, the Buffett pilot only;
 read by prep_lines.py; shared code keeps only general rules; codes such as H100 / B200 / 3M are spelled by the general rule); Chatterbox general respellings in
 `prep_lines.py` (`CB`), Kokoro respellings in the brand skill's `say.py` (`PRON`); never respell inside script.md.
 `listen_check.py` confirms them. New names on a new topic (e.g. Vanguard, Bogle, S&P, SPIVA, ETF): voice one test line
