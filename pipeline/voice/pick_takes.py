@@ -63,6 +63,7 @@ for i, r in enumerate(rows):
         for p in sorted(glob.glob(f'{d}/wav/{i + OFF:03d}.wav') + glob.glob(f'{d}/wav/{i + OFF:03d}_*.wav')):
             m = measure(p, r['text']); m['path'] = p
             cand.append(m)
+    if not cand: raise SystemExit(f'PICK TAKES: line {i + OFF} has no takes in {DIRS}: fetch the voice job output for it (wav/{i + OFF:03d}.wav)')
     best_acc = max(c['acc'] for c in cand)
     cand = [c for c in cand if c['acc'] >= min(0.97, best_acc)]
     takes.append(cand)
@@ -107,7 +108,7 @@ out = []
 for i, k in enumerate(path):
     c = takes[i][k]
     shutil.copy(c['path'], f'{OUT}/wav/{i + OFF:03d}.wav')
-    out.append(dict(line=i, pick=c['path'], **{x: c[x] for x in ('acc', 'clar', 'lastw', 'med', 'live', 'endr', 'tail', 'heard')}, all=takes[i]))
-json.dump(out, open(f'{OUT}/takes.json', 'w'), indent=1)
+    out.append(dict(line=i + OFF, pick=c['path'], **{x: c[x] for x in ('acc', 'clar', 'lastw', 'med', 'live', 'endr', 'tail', 'heard')}, all=takes[i]))
+json.dump(out, open(f'{OUT}/takes.json' if not OFF else f'{OUT}/takes_{OFF}.json', 'w'), indent=1)   # two halves (PICK_OFFSET) must not overwrite each other
 for o in out:
     print(o['line'], os.path.basename(o['pick']), 'F0', o['med'], 'end', o['endr'], 'acc', o['acc'])

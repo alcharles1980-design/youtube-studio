@@ -9,10 +9,20 @@ from analyst import analyst, LOCKED
 import brand
 
 video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); work.mkdir(parents=True, exist_ok=True)
-SPEC = runpy.run_path(str(video / 'visuals/spec.py'))['SPEC']
-HOOK_P = runpy.run_path(str(video / 'visuals/spec.py')).get('HOOK_PARAGRAPHS', 9)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'voice')); from hookcount import hook_count
+_spec = runpy.run_path(str(video / 'visuals/spec.py')); SPEC = _spec['SPEC']
 rows = json.load(open(video / 'voice/sentences.json'))
+# The hook count comes from the video's own files and must agree everywhere (review 05 #1): never a default of the pilot's 9.
+HOOK_P = hook_count(video, rows=rows)
+if 'HOOK_PARAGRAPHS' not in _spec: sys.exit('BUILD: visuals/spec.py has no HOOK_PARAGRAPHS: add it (the number of script paragraphs that are the hook)')
 body = sorted(set(r['p'] for r in rows if r['p'] >= HOOK_P))
+_prev = None
+for r in rows:      # body times run on their own clock from 0 and never go down; a body paragraph carrying hook-clock times means the hook count is wrong
+    if r['p'] < HOOK_P: continue
+    if _prev is not None and r['t0'] < _prev - 1e-6: sys.exit(f"BUILD: body times go backwards at paragraph {r['p']} ({r['t0']} after {_prev}): voice/sentences.json was made with another hook count; run assemble.py again")
+    _prev = r['t0']
+_first = min((r['t0'] for r in rows if r['p'] >= HOOK_P), default=0)
+if _first > 5: sys.exit(f'BUILD: the first body sentence starts at {_first} s on the body clock (should be about 0): voice/sentences.json was made with another hook count; run assemble.py again')
 assert len(body) == len(SPEC), f'spec has {len(SPEC)} entries but the script has {len(body)} paragraphs after the hook'
 T0 = min(r['t0'] for r in rows if r['p'] == HOOK_P)
 # Scene kinds that draw words or numbers must get them from the spec (13 Dec 2026: they used to carry the pilot's Buffett
@@ -37,8 +47,9 @@ assert not problems, 'spec is missing scene data (see pipeline/render/engine/REA
 beats = []
 for k, (spec, p) in enumerate(zip(SPEC, body)):
     sents = [r for r in rows if r['p'] == p]
+    if len(sents) != len(spec['steps']): sys.exit(f"BUILD: script paragraph {p} (spec entry {k}) has {len(sents)} sentences but the spec gives {len(spec['steps'])} picture steps: make the counts equal (a step may be [] for a sentence with no new picture)")
     for i, r in enumerate(sents):
-        step = spec['steps'][i] if i < len(spec['steps']) else []
+        step = spec['steps'][i]
         t0 = r['t0'] - T0
         # An overlay with 'frac' (0-1) appears that far into its sentence (second reveal inside long sentences, rule R1).
         # A float-chart step with 'at' (fractions) gets its bar delays in seconds ('atsec').

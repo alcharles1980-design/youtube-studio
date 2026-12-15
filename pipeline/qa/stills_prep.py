@@ -1,6 +1,7 @@
 """Prepare the picture review (gate 7): estimated timings, sentence-to-overlay MAP and labelled contact sheets.
 usage:
-  python pipeline/qa/stills_prep.py timings VIDEO_DIR [HOOK_PARAGRAPHS=9] [WORDS_PER_S=2.6]
+  python pipeline/qa/stills_prep.py timings VIDEO_DIR [HOOK_PARAGRAPHS] [WORDS_PER_S=2.6]
+      the hook count comes from the video's own spec.py / lines.json (no default); an argument must agree with them
       writes estimated VIDEO_DIR/voice/sentences.json and hook_durs.json from voice/lines.json. Use it only on a
       check copy (content/zz-<name>/, git-ignored), never on the real video folder once it has been voiced.
   python pipeline/qa/stills_prep.py sheets VIDEO_DIR WORK_DIR OUT_DIR
@@ -9,9 +10,12 @@ usage:
       names pipeline/qa/visual_review_prompt.md expects."""
 import json, re, sys, pathlib, importlib.util
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'voice')); from hookcount import hook_count
 
-def timings(video, H=9, wps=2.6):
+def timings(video, H=None, wps=2.6):
     d = pathlib.Path(video) / 'voice'; rows = json.load(open(d / 'lines.json'))
+    if not rows: sys.exit('STILLS PREP: voice/lines.json has no sentences: run prep_lines.py first')
+    H = hook_count(video, rows=rows, override=H)
     recs, t, hook = [], {'h': 0.0, 'b': 0.0}, []
     for i, r in enumerate(rows):
         dur = round(len(r['say'].split()) / wps, 3); part = 'h' if r['p'] < H else 'b'
@@ -20,7 +24,9 @@ def timings(video, H=9, wps=2.6):
         t[part] += dur + gap
         if part == 'h': hook.append(dur + gap)
     json.dump(recs, open(d / 'sentences.json', 'w'), indent=0)
-    json.dump({'lines': [r['text'] for r in rows if r['p'] < H], 'durs': hook}, open(d / 'hook_durs.json', 'w'))
+    pd = {}
+    for r, x in zip([r for r in rows if r['p'] < H], hook): pd[r['p']] = pd.get(r['p'], 0) + x
+    json.dump({'lines': [r['text'] for r in rows if r['p'] < H], 'durs': hook, 'pdurs': [pd[p] for p in sorted(pd)]}, open(d / 'hook_durs.json', 'w'))
     print(f"estimated: hook {t['h']:.1f} s, body {t['b']:.1f} s")
 
 def sheets(video, work, out):
