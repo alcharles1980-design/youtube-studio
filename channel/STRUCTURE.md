@@ -100,3 +100,5 @@ First coding (ten hits, 14 Dec): a number is spoken within seconds in most, but 
 10 do not read out a roadmap; where the turn lands, how many parts there are and how the video ends could not be coded reliably. Details: `research/structure/agreement.md`.
 Length: 11-17 minutes is the channel's range (Albert, 13 Dec 2026, `channel/CONTENT_GUIDE.md` section 1); the "12-16"
 in this page's headings is the earlier wording. A blueprint may give its own range.
+
+(Added 14 Dec 2026, setup review: no saved word of Albert's gives "11-17" (status pages, `memory/DECISIONS.md`, retros). His saved decision of 12 Dec 2026 is "12-16 min". Read "(Albert, 13 Dec 2026)" next to 11-17 as our reading. Albert decides: one range for the channel, and whether a blueprint's range may go outside it.)

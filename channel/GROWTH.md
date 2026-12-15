@@ -52,6 +52,7 @@ interchangeable as content that cannot earn (POLICY.md, re-check section 2).
   (PACKAGING.md section 1), so every A/B test tells us whether the formula wins for us.
 - Counted again on 14 Dec 2026 by an independent audit: 7 of the first 10 in the launch order use it, it is another channel's signature format, and our own safety check flags "Like You're 5" over cartoon pictures as a made-for-kids risk. The audit's advice is a hard cap of 4 in any 10. **Still Albert's decision.**
 - **Albert, 14 Dec 2026: "7 of the first 10 planned titles, we will edit those as we go along."** Our reading: no cap rule; each planned title is looked at again when its video is made (gate 11, `channel/PACKAGING.md`), with title B on a different formula as before. The made-for-kids check on the title and pictures stays (gate 11b).
+  (Correction (added 14 Dec 2026, setup review), replaces the quote on the line above: Albert's words are only "we will edit those as we go along." (`memory/DECISIONS.md`, 14 Dec 2026). "7 of the first 10 planned titles" is our description of what he was answering.)
 - Suggested, not yet a rule: no more than about half of any ten uploads in a row with one title formula; rotate the
   formulas listed in CONTENT_GUIDE section 3. `python3 scripts/engine.py check` warns when the next ten topics pass that share. After five A/B
   tests, the tally in CONTENT_GUIDE section 4 settles it.
@@ -115,3 +116,6 @@ before a blueprint's beat is re-graded in `channel/EVIDENCE.md`. A wrong fact fo
 - **Ad breaks:** only once the channel is in the Partner Programme; the slots are already written in each UPLOAD.md.
 - **Sponsors, affiliates, memberships:** selling sponsorships is out of scope for now (PROJECT.md); affiliates and
   memberships are not decided. None of them ever comes before the first chapter (RULES R2 and R8).
+
+## Proposal (ours, for Albert; added 14 Dec 2026, setup review): dates for the first ten uploads
+Nothing here is decided. The topics list has a "Publish date" column that is blank on all 35 rows and no cadence is fixed (`channel/CHANNEL.md` says 2-3 a week in one row and "TBD" in another). Review 08 proposes two fixed publish days a week until the first ten are public, with the engine counting back from each date: Albert's yes on the opening by day -4, the full cut by day -2, the package by day -1. The pilot goes first as soon as the channel, phone verification and the package are done (`channel/LAUNCH.md`); video 2 second unless Albert makes topic 33 (Berkshire) the second, because the pilot's end card promises it. Two clocks make dates matter: 22 of video 2's ledger rows need reading again after 28 Dec 2026, and the earning bar rises to 8,000 watch hours for applications from 1 Feb 2027 (section 1 of this page). Questions for Albert: which two days and what time; follow the launch order without asking, or not (`ops/engine.json` `start_without_asking`); two long videos a week or one long and three Shorts.

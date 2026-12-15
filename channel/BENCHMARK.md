@@ -62,3 +62,10 @@ now stops each one: `channel/PILOT_LESSONS.md`.
 Albert, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good".
 Our reading: a number or comparison picture that holds under about 2.5 s fails the benchmark even when the count of changes
 passes (P27 in `channel/SCRIPT_FLAWS.md`). The opening-pace row above is now measured on the render, not the plan (P26).
+
+## Corrections added 14 Dec 2026 (setup review; the lines above stay as written)
+- Albert's v3 note, in full: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good the opening image should also feature the nvida logo too". The line above quotes it only as far as "the rest is good". The 2.5 s hold is our reading of the first part of his note, not a number he gave.
+- The pilot's opening gap was written "not measured". `pace_check.py` (its header, 14 Dec 2026) gives pilot v6's first 30 s as 30 changes a minute with a longest gap of 6.2 s. That would not pass the 4 s rule set above; the pilot was accepted by Albert before the rule existed. The whole-video 17.5 a minute was counted on the plan; a render count has not been made for v6 here.
+- Length: "11-17 min (CONTENT_GUIDE)" in the table has no saved word of Albert's behind it; see `channel/AGENT_STANDARDS.md` section 5.
+  - Pace: "25+ in the first 45 s" is a rate of 25 a minute as `pace_check.py` measures it (see the correction under `channel/QUALITY_STANDARD.md` item 7); the pilot fails the newer 4 s gap rule, and the band is Albert's to set.
+- Jargon, plain: LUFS is a loudness unit; dBTP is the highest peak in the sound.
