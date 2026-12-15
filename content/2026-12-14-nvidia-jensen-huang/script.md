@@ -3,8 +3,8 @@
 Written from outline.md revision 4, claims.yaml (c01-c272) and the round-3 reviews (audits/2026-12-14_scorecard-round3.md, audits/2026-12-14_fact_review_draft3.md) with the showrunner's decisions on them. Drafts 1 to 3 are kept in drafts/. Section times are set after voicing. The November 2026 chapter is chapter 7, after "Who the money comes from" and just before the payoff; it is one self-contained, removable block, re-read and re-recorded on its own when its rows go stale (28 Dec 2026).
 
 ## Hook
-[Newsprint; one bar grows past the top of the frame, counter slams to $215.9 BILLION; tag FISCAL 2026 = THE YEAR TO JANUARY 2026. Source: NVIDIA 10-K, fiscal 2026.] NVIDIA reported 215.9 billion dollars of sales for its fiscal 2026, the year to January 2026.
-[A tiny bar appears beside it: $6.9 BILLION, FISCAL 2017; stamp 31x. Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum.] That's 31 times what the same company sold nine years earlier.
+[Newsprint; two bars to scale, both inside the frame: the right one grows as the counter lands on $215.9 BILLION; tag YEAR TO JAN 2026. Source: NVIDIA 10-K, fiscal 2026.] In the year to January 2026, NVIDIA's sales came to 215.9 billion dollars.
+[The small bar on the left fills in: $6.9 BILLION, NINE YEARS BEFORE (FISCAL 2017); stamp 31x. Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum.] That's 31 times what it sold nine years before.
 [Drawn NV1 box, 1995; a red crack runs across it; Analyst 13 shocked.] Yet it nearly went under after its very first chip.
 [Quote card in Huang's name, drawn in ink, no likeness. Source: NVIDIA blog, 26 May 2023, Huang's speech at National Taiwan University.] Its co-founder, Jensen Huang, later said of his failures, "Many nearly doomed us".
 [Question card; three bet cards lie face down; Analyst 09 skeptical.] So how did three bets take that company from a failed first chip to sales that big, and what did each one cost?

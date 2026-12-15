@@ -1358,7 +1358,7 @@ claims:
 - id: c97
   fact: 'Sales in fiscal 2026: 215.938 billion dollars.'
   says:
-  - "NVIDIA reported 215.9 billion dollars of sales for its fiscal 2026, the year to January 2026"
+  - "In the year to January 2026, NVIDIA's sales came to 215.9 billion dollars"
   used_in:
   - outline
   value: 215938000000
@@ -1740,7 +1740,7 @@ claims:
 - id: c126
   fact: 'Our sum: sales in fiscal 2026 were 31 times sales in fiscal 2017 (nine years).'
   says:
-  - "That's 31 times what the same company sold nine years earlier"
+  - "That's 31 times what it sold nine years before"
   - "over nine years they grew 31 times"
   used_in:
   - outline

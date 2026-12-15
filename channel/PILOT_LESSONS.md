@@ -117,3 +117,11 @@ same session.
   round, a focused fresh review of only the changed steps, then the showrunner looks at the changed sheet.
 - **Measure the opening's loudness before sending it** (hook_mix came out at -13.4 LUFS; normalised to -16).
 
+## Video 2 (NVIDIA), opening test v1 (14 Dec 2026): Albert's notes
+- "The opening repeats the 2 dates": "its fiscal 2026, the year to January 2026" says one date twice. One date per line; the
+  fiscal-year label goes on screen, not in the voice.
+- "the bar runs off the screen. It's not in scale and has no purpose": a chart must be to scale, inside the frame, and make
+  the point (here: small bar against big bar = 31 times). A bar that grows past the frame reads as a banner.
+- "still feels like sentences being spoken and not joined up in a smooth delivery": each sentence was voiced on its own, so
+  the pitch and pace reset every line. Trial: voice whole passages in one generation (see the video's status, section 8).
+

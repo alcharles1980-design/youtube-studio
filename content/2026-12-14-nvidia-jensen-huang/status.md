@@ -73,6 +73,12 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 
 ## 8. Opening test (gate 9)
 - [ ] `python pipeline/render/engine/render_video.py content/2026-12-14-nvidia-jensen-huang WORK --opening`; **Albert approved the opening** (date) (asked 14 Dec 2026, opening test v1 sent)
+  Albert's notes on opening test v1 (14 Dec 2026, 20:03 ET), his words: "The opening repeats the 2 dates, which is not very
+  efficient or useful. Also, the bar runs off the screen. It's not in scale and has no purpose, ends up looking like a banner
+  on the right side. Also, the presentation still feels like sentences being spoken and not joined up in a smooth delivery."
+  Our fixes: (1) the first line now carries one date ("In the year to January 2026, ..."); (2) two bars to scale, both in
+  frame, the small one labelled nine years before; (3) a trial of voicing whole passages in one generation instead of one
+  sentence at a time, sent to Albert as opening test v2 for his yes before it becomes standard (QUALITY_STANDARD 5).
 
 ## 9. Render and checks (gates 10-10d)
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
