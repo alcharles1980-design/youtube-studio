@@ -1,0 +1,34 @@
+# Each agent's OWN failures that Albert or a review found, and the command that now prevents each one (setup review, 14-15 Dec 2026).
+# Read by `python3 scripts/evals.py cards`: they head the agent's lesson card. One plain line each; "prevented_by" is a command or a file that fails.
+# Source for the showrunner lines: research/process/2026-12-14_setup_review/11_postmortem_automation.md (K1, K2, K5, K8, K9, N8, N9).
+failures:
+  - id: S1
+    agent: showrunner
+    date: '2026-12-14'
+    failure: a cold review was launched without the ai_tells and fact_diff outputs its own prompt requires (the five before it too)
+    prevented_by: "`python3 scripts/review.py launch <kind> content/<video>` runs the tools itself and refuses without their outputs"
+  - id: S2
+    agent: showrunner
+    date: '2026-12-14'
+    failure: seven scored script rounds were run against the rule "at most 3, then Albert decides"
+    prevented_by: "`python3 scripts/review.py launch` refuses the next round; Albert's one word is recorded only by `python3 scripts/approve.py record`"
+  - id: S3
+    agent: showrunner
+    date: '2026-12-14'
+    failure: a box of Albert's was closed by an agent with its own reason
+    prevented_by: "`python3 scripts/approve.py ask|record` is the only writer of his boxes; `python3 scripts/engine.py check` stops on a box ticked by hand"
+  - id: S4
+    agent: showrunner
+    date: '2026-12-14'
+    failure: body voice and pictures were made before Albert approved the opening, then went stale
+    prevented_by: "the voice launcher's stage guard (`pipeline/voice/launch_job.py`) and `python3 scripts/engine.py next`, which names the one step that may run now"
+  - id: S5
+    agent: showrunner
+    date: '2026-12-14'
+    failure: reviewers' reports were retyped and shortened by the showrunner before they were saved
+    prevented_by: "the reviewer writes its own file and `python3 scripts/review.py save` takes that file as written and records its sha256"
+  - id: S6
+    agent: showrunner
+    date: '2026-12-14'
+    failure: pull requests were merged into main before their check had finished (three on red)
+    prevented_by: "`bash scripts/ship.sh \"<title>\"` is the only way to main: it waits for the check on that exact commit and merges only on green"

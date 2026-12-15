@@ -25,7 +25,9 @@
     "went_well": { "type": "string" },
     "day": { "type": "string", "description": "Albert's day (US Eastern) the retro was written, YYYY-MM-DD; utc stays as written" },
     "external": { "type": "boolean", "description": "an imported retro (it set its own id, utc, branch or model): its corrections are filed unverified" },
-    "correction_sources": { "type": "object", "description": "correction text -> who said it ('albert' or another source)" },
+    "correction_sources": { "type": "object", "description": "correction text -> who said it ('albert', which also needs a correction_refs entry, or another source)" },
+    "correction_flaws": { "type": "object", "description": "correction text -> its flaw id: an id from channel/SCRIPT_FLAWS.md or PILOT_LESSONS.md, PL<n>, or NEW" },
+    "correction_refs": { "type": "object", "description": "correction text -> 'path:line' of the repo file that quotes Albert's words (needed to file them as his exact words)" },
     "fingerprint": { "type": "string", "description": "Work-content fingerprint (scripts/fingerprint.sh) when the retro was written" }
   }
 }

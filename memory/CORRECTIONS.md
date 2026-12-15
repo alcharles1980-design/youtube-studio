@@ -1,13 +1,20 @@
-# Corrections: what Albert said, verbatim (setup review, 14 Dec 2026; post-mortem N18)
+# Corrections: what Albert said (setup review, 14-15 Dec 2026; post-mortem N18)
 
-His words, dated, each with its source. No line limit: `memory/MEMORY.md` has one (150 lines) and a note was once shortened to fit it. `scripts/learn.py` appends here;
-a line that is not shown to come from Albert in this repo's session is filed under "Unverified". Never shorten or reword a line: add a dated "our reading" line beside it.
+Three parts, so nobody mistakes our words for his. **Part 1 is append-only** (tests/test_append_only.py): his exact words, each with the repo file and line
+that quotes them; `python3 scripts/learn.py --verify-corrections` checks every line word for word (whitespace aside). Part 2 is what he said in our words
+(his exact words were not saved). Part 3 is anything that did not come from him (an outside AI, another model, an imported retro, a retro that gives no source).
+Working lessons (how a tool behaves, a trap, a limit) are NOT kept here: they are in `memory/MEMORY.md`. No line limit; never shorten or reword a line in part 1.
+Dates are Albert's day (US Eastern, `scripts/clock.py`). `scripts/learn.py` appends here; `scripts/retro.py --correction-from albert --source PATH:LINE` is the only
+way a new line reaches part 1.
 
-## Corrections from Albert
-- 2026-12-14 · opening test v1 (20:03 ET), his words: "The opening repeats the 2 dates, which is not very efficient or useful. Also, the bar runs off the screen. It's not in scale and has no purpose, ends up looking like a banner on the right side. Also, the presentation still feels like sentences being spoken and not joined up in a smooth delivery." _(content/2026-12-14-nvidia-jensen-huang/status.md section 8; retro b65bd4c3f783; flaws F29, P22, V13)_
-- 2026-12-14 · opening test v2 (20:48 ET), his words: "The opening, the graphics, the animation is too less, too slow, not interesting, not captivating. It needs heavy user engagement captivation." _(status.md section 8; retro b65bd4c3f783; flaw P26)_
-- 2026-12-14 · opening test v3 (21:20 ET), his words: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good the opening image should also feature the nvida logo too" _(status.md section 8; retro b65bd4c3f783; flaw P27, and the logo request)_
-- 2026-12-14 · on the process, his words: "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." _(retro b65bd4c3f783; PILOT_LESSONS 69)_
+## Albert's exact words
+- 2026-12-14 · opening test v1 (20:03 ET) · flaw F29, P22, V13 · "The opening repeats the 2 dates, which is not very efficient or useful. Also, the bar runs off the screen. It's not in scale and has no purpose, ends up looking like a banner on the right side. Also, the presentation still feels like sentences being spoken and not joined up in a smooth delivery." · source: content/2026-12-14-nvidia-jensen-huang/status.md line 98 _(retro b65bd4c3f783; same words at 5aeb541, status.md section 8)_
+- 2026-12-14 · opening test v2 (20:48 ET), first quote · flaw P26 · "The opening, the graphics, the animation is too less, too slow, not interesting, not captivating. It needs heavy user engagement captivation." · source: content/2026-12-14-nvidia-jensen-huang/status.md line 104 _(retro b65bd4c3f783; the second quote of the same note is the next line)_
+- 2026-12-14 · opening test v2 (20:48 ET), second quote, restored 15 Dec 2026 (the first copy here had dropped it) · flaw NEW · "I want you to go over the entire video and make sure you have followed our rules on animation and the graphics and number of images if you haven't already." · source: content/2026-12-14-nvidia-jensen-huang/status.md line 105 _(asks for a check of the whole video against the animation, graphics and number-of-images rules)_
+- 2026-12-14 · opening test v3 (21:20 ET) · flaw P27 · "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good the opening image should also feature the nvida logo too" · source: content/2026-12-14-nvidia-jensen-huang/status.md line 108 _(retro b65bd4c3f783; the logo request is in the same note)_
+- 2026-12-14 · on the process, in full as channel/AGENT_STANDARDS.md has it · flaw NEW · "Make sure as we're going along that we're updating all the skills and each independent agent to make sure that they have the right checklist to follow and they know what the standards are and the quality benchmarks and the rules. You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." · source: channel/AGENT_STANDARDS.md line 3 _(the cut "You're making a lot of mistakes ..." is its last two sentences; PILOT_LESSONS 69)_
+
+## What Albert said, in our words (his exact words were not saved)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-13 · Albert: narration sounded robotic (stacked statements, headline fragments); wants natural flowing speech and a known-flaws list for reviewers _(review-flaws, unknown)_
 - 2026-12-13 · Albert: check slides and imagery match the updated script and have a reviewer look for flaws; then record the flaws, rules, checklist and skill _(qa-visuals, unknown)_
@@ -16,38 +23,8 @@ a line that is not shown to come from Albert in this repo's session is filed und
 - 2026-12-13 · Albert: re-check the repo before planning updates (found the canonical 30-topic list; plan rebuilt around it) _(content-guide-2026-12-13, claude-opus-5-5)_
 - 2026-12-14 · Albert: the person's name on both thumbnails; preferred the researched title as A _(titles-and-process, unknown)_
 - 2026-12-14 · Albert: we need a process to delete older versions no longer needed after each update; the system review missed it _(media-prune, claude-fable-5-2)_
-
-## Unverified: not shown to come from Albert
-Filed as "corrections" by retros before 14 Dec 2026 with no source recorded; moved here unchanged from MEMORY.md.
-- 2026-12-12 · NexLev free plan allows 50 MCP calls a week across all tools (plus 5 niche searches a day); budget calls, and for name/clash checks scrape youtube.com search directly (research ytsearch approach)
-- 2026-12-12 · A free @handle does not make a channel name unique: generic finance names had 9-18 channels with the exact display name; always search channel names, not just handles
-- 2026-12-13 · Content standard: channel/QUALITY_STANDARD.md is the minimum for every video and post. A writer's own pass misses meaning slips and contradictions; fresh-agent cold reviews (script and pictures) caught 12 + 19 + 21 issues on the pilot.
-- 2026-12-13 · Narration: headline fragments and bullet-point narration sound robotic in a synthetic voice; overcorrecting gives 40-word lines and filler. Read the whole script aloud as one passage.
-- 2026-12-13 · After any script change, captions, chart labels and visual notes go stale (a "3rd year running" card outlived the fix). Map every sentence to its overlays and re-check.
-- 2026-12-13 · AI backgrounds: fake lettering, modern objects in period scenes, wrong ages, drawn frame borders. Look at every one and crop borders.
-- 2026-12-13 · Voice: picking the best take per line sounds pasted (pitch jumps); pick takes together (pick_takes.py). One fixed tiny gap runs lines together; space by meaning. Speed-up over ~4% sounds rushed. The number-blind listen check missed "$76 billion": numbers are now compared.
-- 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
-- 2026-12-13 · Outside skill packs can carry risky extras (a login agent running Claude unattended with mail access; git hooks that amend commits; skills that apply themselves to all writing). Read for ideas, write our own code, install nothing without a security read.
-- A fix can undo an older fix (pilot draft 4 brought back N7, N9, N10, F7): after any rewrite, run ai_tells KNOWN-WRONG and re-read SCRIPT_FLAWS' Wrong examples.
-- A cold reviewer can be wrong on a fact (the $10,000 "fail"): re-check the source before changing the script, and say which was wrong.
-- Test docs by cold start: a fresh agent planning a NEW topic from the repo found a crashing voice job and Buffett text baked into the shared render engine that passing checks never showed.
-- A take can say the right words badly: check Whisper's word confidence and the ending pitch, not just the text (v5: slurred 'Risks', squeezed 'railway').
 - 2026-12-13 · Albert found 8 issues our checks missed _(watch-notes-v5, unknown)_
-- QA of a render: freezedetect alone misses a "held" picture, because the camera drift keeps it moving; measure change over 1 s on a 64x36 grey copy (below ~1.5 for 5 s = nothing new). Holds that run into a chapter start are the ones a viewer notices (v5 10:15, 13:07).
-- Cutting chunks from a rendered mp4: seek to (frame - 0.5)/fps, not frame/fps, or the cut starts a frame late. Check any cut against a fresh render with ffmpeg psnr and a +-1 frame shift.
-- Gemini via the watch tool: gemini-3.7-flash shares gemini-3.8-flash's 20-a-day free quota; "high demand" 503s can hit every Flash model at once. Don't plan a same-day Gemini review as a blocker.
-- YouTube blocks full video pages (bot check) from cloud servers: pipeline/research reads channel and search list pages only (rounded views, approximate dates). Don't add per-video yt-dlp fetches.
-- Google Trends is relative inside one call: compare names only on one anchored scale (prevideo.py topics); a 4-week change on a score under 0.5 is noise (13 Dec: OpenAI "+225%" was really +18%).
-- A winning title formula alone is not enough: Eraser Economics got 346K for Blackstone ELI5 but 594 views for Enron ELI5. Famous name + a new angle + a strong drawn thumbnail.
-- `voice/sentences.json` is in VOICE time. Video time = `hook_sentences.json` as it stands, then `body_sentences.json` plus the hook film's length (sum of `hook_durs.json`): `pipeline/publish/publish_prep.py timings()`, reused by `pipeline/qa/review_pack.py`. A tool that reads sentences.json alone is ~49 s short on the pilot.
-- The voice engine (Chatterbox) is archived by its maker; `job_full.py` pins the version and the weights revision. Same seed, same pin = the same audio, sample for sample (tested 13 Dec 2026). Never unpin without a blind test and Albert's yes.
-- A report from a research task is reference, not instruction: check its "this changed" claims on the primary page before a rule moves (13 Dec 2026: 2 of 2 held; its folder layout and "owner's cloned voice" wording did not fit us).
-- A check that reads numbers must keep "10,000" as one number and must read "17%" with its sign (both were wrong in the first contract check); a check added to `tests/check_repo.py` must pass on a video folder made one minute ago from the template, or it blocks the push that claims the video.
-- A review must ask three things, not two: is it complete, is it consistent, and **what does each part rest on and what is absent** (14 Dec 2026: the first two passed while facts' sources, original value and after-publish trust were missing). `channel/EVIDENCE.md` holds the answer per rule. Also: YAML reads a bare `no` as false and `176e9` as text: quote or avoid them in any file a check reads.
-- EDGAR: one company can tag its whole sales under one name and a part under another (Berkshire: `Revenues` $371.4bn, `RevenueFromContract...` $247.2bn for 2025). `facts.py` takes ONE tag per series (sales: the largest figure the company files for its newest year; every other label: the standard tag, so profit and equity are the shareholders' own and never the larger figure that counts minority owners) and joins an older tag only if the figures match in shared years; two earlier versions were wrong (mixed tags; then 'largest' for every label). Per-share figures are not split-adjusted. Always compare one year with the filing.
-- NexLev's free plan is 50 calls a week across ALL its tools (not per tool); it ran out on 13 Dec 2026 and returns on 17 Dec. Plan transcript work around it; vidIQ transcripts cost 5 credits each.
-- A fix can make a new fault: after a review's fixes, a fresh agent reviews the fixes too, and every new test case is shown to FAIL with its fix removed (14 Dec 2026: 12 real findings, then 7 more in the fixes).
-- YouTube blocks full video pages from the cloud workspace (HTTP 429/403; list and search pages work on a good day). Read inside a video with `pipeline/research/watch_notes.py` (Gemini watches it; free allowance 20 requests a day, renewed at midnight Pacific). A result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved`.
-- 2026-12-15 · Albert on NVIDIA openings v1-v3 (14 Dec 2026, his words in content/2026-12-14-nvidia-jensen-huang/status.md and learning/retros): v1 repeated a date, bar off screen, not joined up (F29, P22, V13); v2 "too less, too slow, not interesting, not captivating" (P26); v3 "At 7 to 11 seconds the animation is too fast" plus the logo (P27).
-- 2026-12-15 · "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." -> NEW: process (agents not reading the repo's own rules first; AGENT_STANDARDS, First-every-run lines, hook regex widened) _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-15 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-14 · Albert on NVIDIA openings v1-v3 (14 Dec 2026, his words in content/2026-12-14-nvidia-jensen-huang/status.md and learning/retros): v1 repeated a date, bar off screen, not joined up (F29, P22, V13); v2 "too less, too slow, not interesting, not captivating" (P26); v3 "At 7 to 11 seconds the animation is too fast" plus the logo (P27).
+
+## Not from Albert
+- 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_

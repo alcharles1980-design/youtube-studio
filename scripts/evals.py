@@ -14,10 +14,16 @@ usage:
   python3 scripts/evals.py scorecard             per agent: first-pass yield, problems that got past it, its level
   python3 scripts/evals.py scorecard --by-video  per video: review rounds per gate, Albert's notes (and how many repeated an earlier lesson),
                                                  cost, elapsed days; and per agent the first-pass rate (setup review, 14 Dec 2026)
-  python3 scripts/evals.py inbox [--count]       the coach inbox: open items with their age in days; a "pointer" older than 7 days is OVERDUE.
-                                                 Exit code 0 always (a date must never turn the automatic checks red by itself). --count: one line
-  python3 scripts/evals.py lessons               ... and, at the end, the lessons with no automatic check or golden case, oldest first
-  python3 scripts/evals.py cards [--write]       one lesson card per agent (learning/agents/<agent>.md, at most 40 lines)
+  python3 scripts/evals.py inbox [--count]       the coach inbox: every row has a due date (filed + 7 days) and one status: open, check (the id of the test
+                                                 or golden case that now catches it), duplicate (of another row) or dropped (reason + who decided).
+                                                 An open row past its date is OVERDUE. Exit code 0 always (a date must never turn the automatic checks
+                                                 red by itself). --count prints ONE line: "inbox: N open, M overdue"
+  python3 scripts/evals.py inbox close iNNN --check golden:SET/CASE|test:tests/FILE.py --failed-without "how you showed it fails without the fix"
+  python3 scripts/evals.py inbox dup iNNN --of iMMM
+  python3 scripts/evals.py inbox drop iNNN --reason "..." --by WHO
+  python3 scripts/evals.py lessons [--write|--check]   (--check fails when evals/LESSONS_INDEX.md differs from a fresh build; it never writes)
+  python3 scripts/evals.py cards [--write|--check]     one lesson card per agent (learning/agents/<agent>.md, at most 12 lines, no clock time);
+                                                 --check fails when a committed card differs from a fresh build
   (reviews are logged by scripts/review.py save; `log` accepts every agent that has a file in .claude/agents/)
 
 A golden case is one line of YAML: the input, what must happen, and the lesson it came from. Code graders only here;
@@ -30,7 +36,9 @@ INBOX = ROOT / 'evals/INBOX.md'
 OLD_COLS = ['date', 'video', 'section', 'agent', 'rounds', 'first_pass', 'escaped', 'found_by', 'note']
 # one row per finished section (rounds=N) or per later find (escaped=N), as before; plus, from 14 Dec 2026 (setup review), one row per saved
 # review round (kind, draft, round, score, verdict, real, who, report; `rounds` stays empty on those rows so the old figures do not change)
-COLS = OLD_COLS + ['kind', 'draft', 'round', 'score', 'verdict', 'real', 'who', 'report']
+# 15 Dec 2026 (round 2, contract C5): ONE new last column, report_sha256 = sha256 of the saved report file (empty when there is none). Readers go by column NAME
+# and tolerate a file that lacks it (or any other column): _rows() fills what is missing with ''.
+COLS = OLD_COLS + ['kind', 'draft', 'round', 'score', 'verdict', 'real', 'who', 'report', 'report_sha256']
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'scripts'))
 import clock
 
@@ -189,7 +197,7 @@ def _named_by_any_tool(n):
     return None
 
 
-def lessons(write=False):
+def lessons(write=False, check=False):
     """Each row of channel/PILOT_LESSONS.md and what holds it: a golden case (test), a tool whose own source or tests name the lesson (tool),
     a tool only named in the lesson's guard column (tool-unproven: the lesson says it is held, the tool does not say so) or only words."""
     rows = []
@@ -215,9 +223,15 @@ def lessons(write=False):
            'A golden case with the lesson\'s number is the proof. The last list is the coach\'s to-do list, oldest first (rule in `learning/LOOP.md` section 7: a lesson seen on two videos gets a check or is dropped on purpose, with the reason written).', '',
            '| # | Lesson | Held by |', '|---|---|---|'] + [f'| {n} | {w[:150].replace("|", "/")} | {h} |' for n, w, h in rows] + ['',
            f'## No automatic check or golden case ({len(open_)} lessons, oldest first)', ''] + [f'- {n}: {w[:110].replace("|", "/")} ({h})' for n, w, h in sorted(open_)] + ['']
-    text = '\n'.join(out)
-    if write: (ROOT / 'evals/LESSONS_INDEX.md').write_text(text); print(f'wrote evals/LESSONS_INDEX.md ({proven} proven by a test, {named} tool named, {loose} tool not tied, {words} words only)')
-    else: print(text)
+    text = '\n'.join(out).rstrip('\n') + '\n'
+    f = ROOT / 'evals/LESSONS_INDEX.md'
+    if check:
+        if not f.is_file() or f.read_text() != text: print('evals/LESSONS_INDEX.md differs from a fresh build: run python3 scripts/evals.py lessons --write'); return 1
+        print('evals/LESSONS_INDEX.md is current'); return 0
+    if write:
+        if not f.is_file() or f.read_text() != text: f.write_text(text)             # idempotent: an unchanged index is not touched
+        print(f'wrote evals/LESSONS_INDEX.md ({proven} proven by a test, {named} tool named, {loose} tool not tied, {words} words only)')
+    else: print(text, end='')
     return 0
 
 
@@ -228,7 +242,14 @@ def known_agents():
 
 
 def _rows():
-    return list(csv.DictReader(open(LOG))) if LOG.exists() else []
+    """The gate log as dicts keyed by column NAME. A file without a column (an old one, or one without report_sha256) reads that column as ''; extra columns are kept."""
+    if not LOG.exists(): return []
+    out = []
+    for r in csv.DictReader(open(LOG, newline='')):
+        d = {c: (r.get(c) or '') for c in COLS}
+        d.update({k: (v or '') for k, v in r.items() if k and k not in d and isinstance(v, (str, type(None)))})
+        out.append(d)
+    return out
 
 
 def _write_rows(rows):
@@ -246,11 +267,20 @@ def _append_row(row):
         csv.DictWriter(f, fieldnames=COLS, lineterminator='\n', extrasaction='ignore').writerow({c: row.get(c, '') for c in COLS})
 
 
-def log_review(video, section, agent, kind, draft, round, score, verdict, real, who, report, date=None):
-    """One row per saved review round (scripts/review.py save). `rounds` stays empty, so first-pass and average-rounds figures do not move."""
+def file_sha256(path):
+    import hashlib
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+
+
+def log_review(video, section, agent, kind, draft, round, score, verdict, real, who, report, date=None, report_sha256=None):
+    """One row per saved review round (scripts/review.py save). `rounds` stays empty, so first-pass and average-rounds figures do not move.
+    report_sha256: the sha256 of the saved report; when the caller gives none it is taken from content/<video>/<report> if that file exists (else empty)."""
+    if report_sha256 is None:
+        f = ROOT / 'content' / video / report
+        report_sha256 = file_sha256(f) if report and f.is_file() else ''
     note = f'{kind} review round {round} of draft {draft}: ' + (f'score {score}, ' if score else '') + f'{verdict}, {real} REAL ({report})'
     _append_row(dict(date=date or clock.today().isoformat(), video=video, section=section, agent=agent, rounds='', first_pass='', escaped=0, found_by='', note=note,
-                     kind=kind, draft=draft, round=round, score=score, verdict=verdict, real=real, who=who, report=report))
+                     kind=kind, draft=draft, round=round, score=score, verdict=verdict, real=real, who=who, report=report, report_sha256=report_sha256))
 
 
 def log(a):
@@ -272,47 +302,194 @@ def log(a):
 
 
 # ---------- the coach inbox ----------
-def _inbox_rows():
-    out = []
+# One table, one row per suggestion, read and written BY COLUMN NAME (a file without the `due` column still reads; the next write adds it).
+# Every row has a due date (the day it was filed + INBOX_DAYS, Albert's day from scripts/clock.py) and ONE status:
+#   open                                    nothing catches it yet; past its due date it is OVERDUE and learn.py makes it Urgent
+#   check: golden:SET/CASE | test:tests/F.py (failed without the fix: <how it was shown>)
+#                                           a row is handled ONLY with the id of a test or golden case that fails without the fix
+#   duplicate: iNNN                         the same lesson as an earlier row
+#   dropped: <reason>; decided by <who>     dropped on purpose
+INBOX_HEAD = ['id', 'date', 'source', 'agent', 'suggestion', 'flaw ID', 'seen', 'status/decision', 'due']
+INBOX_KEYS = ['id', 'date', 'source', 'agent', 'suggestion', 'flaw', 'seen', 'status', 'due']
+INBOX_DAYS = 7
+_HEAD_TO_KEY = dict(zip([h.lower() for h in INBOX_HEAD], INBOX_KEYS))
+STOPWORDS = set('a an and are as at be been but by for from has have had if in is it its of on or so that the their then there these this to was we were what when which while with you your '
+                'not no than too into over also can will should must may more most only any all each one two do does did done now new still just they them he she his her our out up down '
+                'how why who whom about again very much many such like make made get got let said say says albert albert\'s found issue issues want wants need needs every always'.split())
+
+
+def _stem(w):
+    for suf in ('ing', 'ed', 'ly', 'es', 's'):
+        if w.endswith(suf) and len(w) - len(suf) >= 3: return w[:-len(suf)]
+    return w
+
+
+def content_words(t):
+    return {_stem(w) for w in re.findall(r'[a-z0-9]+', t.lower()) if len(w) > 2 and w not in STOPWORDS and not re.fullmatch(r'\d+', w)}
+
+
+def similar(a, b):
+    """The second net for repeats: a plain word-overlap score on content words (no outside service). Strong overlap = 3+ shared words that make up at least
+    half of the shorter text, or 2 shared that make up two thirds of it."""
+    A, B = content_words(a), content_words(b)
+    if not A or not B: return False
+    n = len(A & B); r = n / min(len(A), len(B))
+    return (n >= 3 and r >= 0.5) or (n >= 2 and r >= 0.66)
+
+
+def flaw_set(text):
+    return {m for m in re.findall(r'\b[A-Z]\d{1,3}\b', text or '') if m not in ('A1', 'A2', 'A3')}
+
+
+def _due_of(date_s):
+    try: return (datetime.date.fromisoformat(date_s) + datetime.timedelta(days=INBOX_DAYS)).isoformat()
+    except ValueError: return (clock.today() + datetime.timedelta(days=INBOX_DAYS)).isoformat()
+
+
+def _inbox_split():
+    """-> (the text above the table, the rows as dicts). Reads the header to find each column by name."""
+    pre, rows, cols = [], [], None
     for line in INBOX.read_text().splitlines() if INBOX.exists() else []:
-        if not re.match(r'\| i\d+ \|', line): continue
+        if cols is None:
+            if re.match(r'\|\s*id\s*\|', line, re.I): cols = [_HEAD_TO_KEY.get(c.strip().lower(), c.strip().lower()) for c in line.strip().strip('|').split(' | ')]; continue
+            pre.append(line); continue
+        if re.match(r'\|[-\s|]+\|\s*$', line) or not re.match(r'\| i\d+ \|', line): continue
         c = [x.strip() for x in line.strip().strip('|').split(' | ')]
-        c += [''] * (8 - len(c))
-        out.append(dict(id=c[0], date=c[1], source=c[2], agent=c[3], suggestion=c[4], flaw=c[5], seen=c[6], status=c[7]))
-    return out
+        d = {k: '' for k in INBOX_KEYS}
+        d.update({k: v for k, v in zip(cols, c)})
+        rows.append(d)
+    return pre, rows
+
+
+def _inbox_rows():
+    return _inbox_split()[1]
+
+
+def _inbox_write(pre, rows):
+    out = list(pre)
+    while out and not out[-1].strip(): out.pop()
+    out += ['', '| ' + ' | '.join(INBOX_HEAD) + ' |', '|' + '---|' * len(INBOX_HEAD)]
+    for r in rows:
+        r = dict(r); r['due'] = r.get('due') or _due_of(r.get('date', ''))
+        out.append('| ' + ' | '.join((r.get(k, '') or '').replace('|', '/').replace('\n', ' ') for k in INBOX_KEYS) + ' |')
+    INBOX.write_text('\n'.join(out) + '\n')
 
 
 def _norm(t): return ' '.join(re.sub(r'[^a-z0-9 ]+', ' ', t.lower()).split())
 
 
-def inbox_add(source, agent, suggestion, flaw='NEW', status='open'):
-    """One new INBOX row; None (nothing written) when the same suggestion is already there. -> the new id."""
+def status_kind(st):
+    s = (st or '').strip().lower()
+    if s in ('', 'open'): return 'open'
+    for k in ('check', 'duplicate', 'dropped'):
+        if s.startswith(k): return k
+    return 'legacy'
+
+
+def check_id(st):
+    m = re.match(r'check:\s*((?:golden|test):\S+)', (st or '').strip(), re.I)
+    return m.group(1) if m else None
+
+
+def check_exists(cid):
+    """True when the id names a test file in tests/ or a golden case (golden:SET/CASE) that exists."""
+    kind, _, ref = (cid or '').partition(':')
+    if kind == 'test': return ref.startswith('tests/') and (ROOT / ref).is_file()
+    if kind == 'golden':
+        import yaml
+        sset, _, case = ref.partition('/'); f = GOLD / f'{sset}.yaml'
+        return f.is_file() and any(str(c.get('id')) == case for c in (yaml.safe_load(f.read_text()) or {}).get('cases', []))
+    return False
+
+
+def find_existing(suggestion, flaw='NEW'):
+    """The row that already holds this lesson: the same words, then the same flaw id (not NEW), then a strong word overlap. -> row or None."""
     rows = _inbox_rows()
-    if any(_norm(r['suggestion']) == _norm(suggestion) for r in rows): return None
+    for r in rows:
+        if _norm(r['suggestion']) == _norm(suggestion): return r
+    ids = flaw_set(flaw)
+    if ids:
+        for r in rows:
+            if ids & flaw_set(r['flaw']): return r
+    for r in rows:
+        if similar(r['suggestion'], suggestion): return r
+    return None
+
+
+def inbox_add(source, agent, suggestion, flaw='NEW', status='open'):
+    """One new INBOX row (with its due date); None (nothing written) when the lesson is already a row (same words, same flaw id, or a strong word overlap). -> the new id."""
+    if find_existing(suggestion, flaw): return None
+    pre, rows = _inbox_split()
     nxt = max([int(r['id'][1:]) for r in rows] + [0]) + 1
-    row = f'| i{nxt:03d} | {clock.today().isoformat()} | {source.replace("|", "/")} | {agent} | {suggestion.replace("|", "/").strip()} | {flaw} |  | {status} |'
-    t = INBOX.read_text() if INBOX.exists() else ''
-    INBOX.write_text(t.rstrip('\n') + '\n' + row + '\n')
+    today = clock.today().isoformat()
+    rows.append(dict(id=f'i{nxt:03d}', date=today, source=source, agent=agent, suggestion=suggestion.strip(), flaw=flaw, seen='', status=status, due=_due_of(today)))
+    _inbox_write(pre, rows)
     return f'i{nxt:03d}'
 
 
-def inbox(count_only=False):
-    """Open items with their age in days (Albert's date). A pointer older than 7 days is OVERDUE (the rule: locked with a check or a golden case within 7 days).
-    Exit code 0 always: a date alone must never turn an automatic check red."""
-    today = clock.today(); rows = _inbox_rows(); openr = []
+def inbox_state(today=None):
+    """-> (open rows, overdue rows, problem lines). A row is overdue when it is open and today is after its due date."""
+    today = today or clock.today(); openr, over, bad = [], [], []
+    for r in _inbox_rows():
+        k = status_kind(r['status'])
+        if k == 'open':
+            openr.append(r)
+            try:
+                if today > datetime.date.fromisoformat(r['due'] or _due_of(r['date'])): over.append(r)
+            except ValueError: over.append(r)
+        elif k == 'check':
+            if not check_id(r['status']) or not check_exists(check_id(r['status'])): bad.append(f"{r['id']}: its check id does not name a test file or a golden case that exists ({r['status'][:60]!r})")
+            elif 'without the fix' not in r['status'].lower(): bad.append(f"{r['id']}: a check row must say how it was shown to fail without the fix")
+        elif k == 'duplicate':
+            if not re.search(r'i\d+', r['status']): bad.append(f"{r['id']}: a duplicate row names the row it copies")
+        elif k == 'dropped':
+            if 'decided by' not in r['status'].lower(): bad.append(f"{r['id']}: a dropped row gives the reason and who decided")
+        else: bad.append(f"{r['id']}: status {r['status'][:40]!r} is not open, check, duplicate or dropped")
+    return openr, over, bad
+
+
+def inbox_edit(rid, status):
+    pre, rows = _inbox_split()
     for r in rows:
-        st = r['status'].lower()
-        if st.startswith(('locked', 'declined', 'done', 'closed')): continue
-        try: age = (today - datetime.date.fromisoformat(r['date'])).days
-        except ValueError: age = 0
-        openr.append((r, age, 'pointer' in st and age > 7))
-    over = sum(1 for _, _, o in openr if o)
-    print(f'inbox: {len(openr)} open, {over} overdue pointer(s)' + (f' (oldest {max(a for _, a, _ in openr)} days)' if openr else ''))
+        if r['id'] == rid: r['status'] = status; r['seen'] = r['seen'] or 'seen'; _inbox_write(pre, rows); return True
+    return False
+
+
+def inbox(count_only=False):
+    """Open rows with their due date; an open row past its date is OVERDUE. Exit code 0 always: a date alone must never turn an automatic check red."""
+    today = clock.today(); openr, over, bad = inbox_state(today)
+    print(f'inbox: {len(openr)} open, {len(over)} overdue')
     if count_only: return 0
-    for r, age, o in sorted(openr, key=lambda x: -x[1]):
-        print(f"  {r['id']}  {age:3d} d  {'OVERDUE ' if o else ''}{r['status'] or 'open':8} {r['agent']:16} {r['flaw'][:12]:12} {r['suggestion'][:100]}")
-    if over: print('  An overdue pointer is locked with a check or a golden case, or declined with the reason written (evals/README.md); never dropped silently.')
+    over_ids = {r['id'] for r in over}
+    for r in sorted(openr, key=lambda x: x['due'] or ''):
+        due = r['due'] or _due_of(r['date'])
+        print(f"  {r['id']}  due {due} {'OVERDUE ' if r['id'] in over_ids else ''}{r['agent']:16} {r['flaw'][:12]:12} {r['suggestion'][:90]}")
+    for b in bad: print('  PROBLEM ' + b)
+    if over: print('  An overdue row gets a check (inbox close ... --check ... --failed-without ...), is marked a duplicate, or is dropped with the reason and who decided; never left.')
     return 0
+
+
+def inbox_cmd(a):
+    """inbox close|dup|drop ... ; anything else is the listing."""
+    def opt(name):
+        return a[a.index(name) + 1] if name in a and a.index(name) + 1 < len(a) else None
+    if len(a) < 2 or a[0] not in ('close', 'dup', 'drop'): return inbox('--count' in a)
+    rid = a[1]
+    if not re.fullmatch(r'i\d+', rid) or not any(r['id'] == rid for r in _inbox_rows()): sys.exit(f'evals: no inbox row {rid!r}')
+    if a[0] == 'close':
+        cid, how = opt('--check'), opt('--failed-without')
+        if not cid or not check_exists(cid): sys.exit('evals: --check must name a test file (test:tests/FILE.py) or a golden case (golden:SET/CASE) that exists')
+        if not how or len(how.strip()) < 10: sys.exit('evals: --failed-without "how you showed the test fails without the fix" is required (a row is handled only by a check that fails without the fix)')
+        inbox_edit(rid, f'check: {cid} (failed without the fix: {how.strip()})')
+    elif a[0] == 'dup':
+        of = opt('--of')
+        if not of or of == rid or not any(r['id'] == of for r in _inbox_rows()): sys.exit('evals: --of must name another existing row')
+        inbox_edit(rid, f'duplicate: {of}')
+    else:
+        why, by = opt('--reason'), opt('--by')
+        if not why or not by: sys.exit('evals: dropping a row needs --reason "..." and --by WHO')
+        inbox_edit(rid, f'dropped: {why.strip()}; decided by {by.strip()}')
+    print(f'{rid}: updated'); return 0
 
 
 # ---------- the scoreboard ----------
@@ -377,43 +554,74 @@ def catchers(flaw):
     files = list((ROOT / 'pipeline/qa').glob('*.py')) + list((ROOT / 'scripts').glob('*.py')) + list(GOLD.glob('*.yaml')) + list((ROOT / 'tests').glob('*.py')) + list((ROOT / 'pipeline/qa').glob('*.tsv'))
     hit = set()
     for f in files:
+        if f.name in ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py'): continue          # the loop's own scripts mention ids in their help text; they catch nothing
         t = f.read_text(errors='ignore')
         if any(re.search(rf'\b{i}\b', t) for i in ids): hit.add(f.name)
     return sorted(hit)
 
 
-def cards(write=False):
+AGENT_FAILURES = ROOT / 'learning/agent_failures.yaml'
+CARD_MAX_LINES, CARD_ITEMS = 12, 10
+
+
+def _card_text(a, rows, ib, failures):
+    """One agent's lesson card, at most 12 lines and no clock time (nothing here reads the time of day): the agent's own failures first, then its open inbox rows,
+    then rows already caught by a check, then findings Albert made against its stage. Each line: the flaw id and what catches it, or 'no check yet'."""
+    items = []
+    for f in failures:
+        if f.get('agent') == a: items.append(f"- {f['id']} ({f['date']}) {f['failure']} -> now prevented by: {f['prevented_by']}")
+    mine = [r for r in ib if r['agent'] == a]
+    for kind in ('open', 'check'):
+        for r in sorted(mine, key=lambda x: (x['date'], x['id'])):
+            if status_kind(r['status']) != kind: continue
+            fid = r['flaw'].split('(')[0].strip() or 'NEW'
+            if kind == 'check': tail = f"check: {check_id(r['status']) or 'unreadable'}"
+            else: tail = 'no check yet'
+            items.append(f"- {r['id']} {fid}: {r['suggestion'][:100].rstrip()} -> {tail}")
+    for r in sorted(rows, key=lambda x: x['date']):
+        if r['agent'] == a and int(r['escaped'] or 0) and r['found_by'] == 'Albert':
+            c = catchers(r['note']); fid = ' '.join(sorted(flaw_set(r['note']))) or 'NEW'
+            items.append(f"- Albert {r['date']} {fid}: {r['note'][:90].rstrip()} -> " + ('no check yet' if not c else 'caught by: ' + ', '.join(c[:3])))
+    L = [f'# Lesson card: {a} (generated by `python3 scripts/evals.py cards --write`; do not edit by hand)',
+         'Read with your row in `channel/AGENT_STANDARDS.md`. Your own failures first; each line ends with what catches it.']
+    room = CARD_MAX_LINES - len(L)
+    if not items: L.append('- No open lessons against this stage.')
+    elif len(items) <= room: L += items
+    else: L += items[:room - 1] + [f'- ... and {len(items) - room + 1} more: `evals/INBOX.md`, `learning/agent_failures.yaml`']
+    return '\n'.join(L[:CARD_MAX_LINES]) + '\n'
+
+
+def build_cards():
+    """-> {agent: card text}. Reads evals/levels.yaml (the agents), evals/gate_log.csv, evals/INBOX.md and learning/agent_failures.yaml."""
     import yaml
     team = sorted((yaml.safe_load(LEVELS.read_text()) or {}).get('agents') or {}) if LEVELS.exists() else []
-    rows, ib = _rows(), _inbox_rows(); outdir = ROOT / 'learning/agents'; n = 0
-    for a in team:
-        items = []
-        for r in rows:
-            if r['agent'] == a and int(r['escaped'] or 0): items.append((r['date'], f"{r['note'][:150]} (found by {r['found_by']}, {r['video'][:10]})", r['note']))
-        for r in ib:
-            if r['agent'] == a: items.append((r['date'], f"{r['id']}: {r['suggestion'][:150]} [{r['status'] or 'open'}]", r['flaw'] + ' ' + r['suggestion']))
-        items.sort(key=lambda x: x[0], reverse=True)
-        L = [f'# Lesson card: {a} (generated by `python3 scripts/evals.py cards --write` from evals/gate_log.csv and evals/INBOX.md; do not edit by hand)', '',
-             'Read this with your stage row in `channel/AGENT_STANDARDS.md`. Newest first; each line ends with what now catches it.', '']
-        for d, text, key in items[:30]:
-            c = catchers(key)
-            L.append(f'- {d} {text}' + ('' if c is None else f' -> caught by: {", ".join(c[:4])}' if c else ' -> words only: a check or golden case is still owed'))
-        if not items: L.append('- No findings against this stage yet.')
-        L = L[:40]
-        if write: outdir.mkdir(parents=True, exist_ok=True); (outdir / f'{a}.md').write_text('\n'.join(L) + '\n')
-        n += 1
-    print(f'{"wrote" if write else "would write"} {n} cards to learning/agents/')
+    failures = (yaml.safe_load(AGENT_FAILURES.read_text()) or {}).get('failures', []) if AGENT_FAILURES.exists() else []
+    rows, ib = _rows(), _inbox_rows()
+    return {a: _card_text(a, rows, ib, failures) for a in team}
+
+
+def cards(write=False, check=False):
+    outdir = ROOT / 'learning/agents'; fresh = build_cards(); changed = []
+    for a, text in fresh.items():
+        f = outdir / f'{a}.md'
+        if not f.is_file() or f.read_text() != text:
+            changed.append(f'{a}.md')
+            if write: outdir.mkdir(parents=True, exist_ok=True); f.write_text(text)
+    if check:
+        if changed: print('lesson cards differ from a fresh build (' + ', '.join(changed) + '): run python3 scripts/evals.py cards --write'); return 1
+        print(f'{len(fresh)} lesson cards are current'); return 0
+    print(f'{"wrote" if write else "would write"} {len(changed)} of {len(fresh)} cards in learning/agents/ ({"unchanged cards are not touched" if write else "run with --write"})')
     return 0
 
 
 def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
     if a[0] == 'run': return run('--quiet' in a)
-    if a[0] == 'lessons': return lessons('--write' in a)
+    if a[0] == 'lessons': return lessons('--write' in a, '--check' in a)
     if a[0] == 'log': return log(a[1:])
     if a[0] == 'scorecard': return scorecard_by_video() if '--by-video' in a else scorecard()
-    if a[0] == 'inbox': return inbox('--count' in a)
-    if a[0] == 'cards': return cards('--write' in a)
+    if a[0] == 'inbox': return inbox_cmd(a[1:]) if len(a) > 1 and a[1] in ('close', 'dup', 'drop') else inbox('--count' in a)
+    if a[0] == 'cards': return cards('--write' in a, '--check' in a)
     print(f'evals: unknown command {a[0]!r}. Commands: run, lessons, log, scorecard, inbox, cards (python3 scripts/evals.py --help)', file=sys.stderr); return 1
 
 

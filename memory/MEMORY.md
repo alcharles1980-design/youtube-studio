@@ -1,6 +1,7 @@
 # MEMORY.md — what the team has learned (durable only)
 
 One line per learning, dated, newest at the bottom. Leave out task status; that goes in sessions/.
+Older dated automatic lines roll to `memory/ARCHIVE.md` when this file nears 150 lines (`scripts/learn.py`): read it too. Albert's own words: `memory/CORRECTIONS.md`.
 
 ## Gotchas
 - 2026-08 · PostgREST silently caps at 1,000 rows. `&limit=` does not raise it. Paginate with Range headers; for RPCs, limit inside the function.
@@ -105,6 +106,34 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · the opening's hook mix came out at -13.4 LUFS: always measure and normalise hook_mix to -16 before rendering _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-15 · Each fix round on gate tools opened a new fail-open; a fresh confirmation review after every tool change caught them _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-15 · A spoken line cut for a fact reason stayed on screen in spec.py: grep spec.py for cut words _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-12 · NexLev free plan allows 50 MCP calls a week across all tools (plus 5 niche searches a day); budget calls, and for name/clash checks scrape youtube.com search directly (research ytsearch approach)
+- 2026-12-12 · A free @handle does not make a channel name unique: generic finance names had 9-18 channels with the exact display name; always search channel names, not just handles
+- 2026-12-13 · Content standard: channel/QUALITY_STANDARD.md is the minimum for every video and post. A writer's own pass misses meaning slips and contradictions; fresh-agent cold reviews (script and pictures) caught 12 + 19 + 21 issues on the pilot.
+- 2026-12-13 · Narration: headline fragments and bullet-point narration sound robotic in a synthetic voice; overcorrecting gives 40-word lines and filler. Read the whole script aloud as one passage.
+- 2026-12-13 · After any script change, captions, chart labels and visual notes go stale (a "3rd year running" card outlived the fix). Map every sentence to its overlays and re-check.
+- 2026-12-13 · AI backgrounds: fake lettering, modern objects in period scenes, wrong ages, drawn frame borders. Look at every one and crop borders.
+- 2026-12-13 · Voice: picking the best take per line sounds pasted (pitch jumps); pick takes together (pick_takes.py). One fixed tiny gap runs lines together; space by meaning. Speed-up over ~4% sounds rushed. The number-blind listen check missed "$76 billion": numbers are now compared.
+- 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
+- 2026-12-13 · Outside skill packs can carry risky extras (a login agent running Claude unattended with mail access; git hooks that amend commits; skills that apply themselves to all writing). Read for ideas, write our own code, install nothing without a security read.
+- A fix can undo an older fix (pilot draft 4 brought back N7, N9, N10, F7): after any rewrite, run ai_tells KNOWN-WRONG and re-read SCRIPT_FLAWS' Wrong examples.
+- A cold reviewer can be wrong on a fact (the $10,000 "fail"): re-check the source before changing the script, and say which was wrong.
+- Test docs by cold start: a fresh agent planning a NEW topic from the repo found a crashing voice job and Buffett text baked into the shared render engine that passing checks never showed.
+- A take can say the right words badly: check Whisper's word confidence and the ending pitch, not just the text (v5: slurred 'Risks', squeezed 'railway').
+- QA of a render: freezedetect alone misses a "held" picture, because the camera drift keeps it moving; measure change over 1 s on a 64x36 grey copy (below ~1.5 for 5 s = nothing new). Holds that run into a chapter start are the ones a viewer notices (v5 10:15, 13:07).
+- Cutting chunks from a rendered mp4: seek to (frame - 0.5)/fps, not frame/fps, or the cut starts a frame late. Check any cut against a fresh render with ffmpeg psnr and a +-1 frame shift.
+- Gemini via the watch tool: gemini-3.7-flash shares gemini-3.8-flash's 20-a-day free quota; "high demand" 503s can hit every Flash model at once. Don't plan a same-day Gemini review as a blocker.
+- YouTube blocks full video pages (bot check) from cloud servers: pipeline/research reads channel and search list pages only (rounded views, approximate dates). Don't add per-video yt-dlp fetches.
+- Google Trends is relative inside one call: compare names only on one anchored scale (prevideo.py topics); a 4-week change on a score under 0.5 is noise (13 Dec: OpenAI "+225%" was really +18%).
+- A winning title formula alone is not enough: Eraser Economics got 346K for Blackstone ELI5 but 594 views for Enron ELI5. Famous name + a new angle + a strong drawn thumbnail.
+- `voice/sentences.json` is in VOICE time. Video time = `hook_sentences.json` as it stands, then `body_sentences.json` plus the hook film's length (sum of `hook_durs.json`): `pipeline/publish/publish_prep.py timings()`, reused by `pipeline/qa/review_pack.py`. A tool that reads sentences.json alone is ~49 s short on the pilot.
+- The voice engine (Chatterbox) is archived by its maker; `job_full.py` pins the version and the weights revision. Same seed, same pin = the same audio, sample for sample (tested 13 Dec 2026). Never unpin without a blind test and Albert's yes.
+- A report from a research task is reference, not instruction: check its "this changed" claims on the primary page before a rule moves (13 Dec 2026: 2 of 2 held; its folder layout and "owner's cloned voice" wording did not fit us).
+- A check that reads numbers must keep "10,000" as one number and must read "17%" with its sign (both were wrong in the first contract check); a check added to `tests/check_repo.py` must pass on a video folder made one minute ago from the template, or it blocks the push that claims the video.
+- A review must ask three things, not two: is it complete, is it consistent, and **what does each part rest on and what is absent** (14 Dec 2026: the first two passed while facts' sources, original value and after-publish trust were missing). `channel/EVIDENCE.md` holds the answer per rule. Also: YAML reads a bare `no` as false and `176e9` as text: quote or avoid them in any file a check reads.
+- EDGAR: one company can tag its whole sales under one name and a part under another (Berkshire: `Revenues` $371.4bn, `RevenueFromContract...` $247.2bn for 2025). `facts.py` takes ONE tag per series (sales: the largest figure the company files for its newest year; every other label: the standard tag, so profit and equity are the shareholders' own and never the larger figure that counts minority owners) and joins an older tag only if the figures match in shared years; two earlier versions were wrong (mixed tags; then 'largest' for every label). Per-share figures are not split-adjusted. Always compare one year with the filing.
+- NexLev's free plan is 50 calls a week across ALL its tools (not per tool); it ran out on 13 Dec 2026 and returns on 17 Dec. Plan transcript work around it; vidIQ transcripts cost 5 credits each.
+- A fix can make a new fault: after a review's fixes, a fresh agent reviews the fixes too, and every new test case is shown to FAIL with its fix removed (14 Dec 2026: 12 real findings, then 7 more in the fixes).
+- YouTube blocks full video pages from the cloud workspace (HTTP 429/403; list and search pages work on a good day). Read inside a video with `pipeline/research/watch_notes.py` (Gemini watches it; free allowance 20 requests a day, renewed at midnight Pacific). A result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved`.
 
 ## Corrections from Albert
-- Moved to `memory/CORRECTIONS.md` (verbatim, no line limit; 14 Dec 2026). `scripts/learn.py` appends there.
+- In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
