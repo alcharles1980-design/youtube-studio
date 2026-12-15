@@ -7,6 +7,11 @@ without his word. YouTube facts and their sources: `channel/POLICY.md`, re-check
 
 ## 1. Accounts and security
 - [ ] The Google account that will own the channel is chosen; 2-step verification is on (the Partner Programme needs it later anyway); recovery phone and email set.
+
+- [ ] Albert checks the financial-promotion rules of his own country before the first upload (`channel/POLICY.md`, "Money topics"; (added 14 Dec 2026, setup review): moved here from section 6, where it sat under "Later"; question 8 in `channel/RIGHTS.md`)
+- [ ] A trade mark search for the name "Capital Unwrapped" is done or knowingly skipped by Albert (`channel/RIGHTS.md` row 10 and question 3); nothing has searched it yet
+- [ ] A second owner or recovery route for the channel is decided (his own second account, and where a re-launch would start from: the masters and `ops/FALLBACKS.md`)
+
 - [ ] The Kie.ai and Gemini keys that were pasted in chat are rotated and stored in Supabase `app_config` (`integrations/SECRETS.md`; `playbooks/operations/key-rotation.md`).
 - [ ] Domain capitalunwrapped.com registered (optional for launch).
 - [x] GitHub, youtube-studio repo > Settings > General > Pull Requests: **"Automatically delete head branches"** ticked by Albert, 13 Dec 2026 (checked through GitHub the same night: on).
@@ -47,3 +52,14 @@ without his word. YouTube facts and their sources: `channel/POLICY.md`, re-check
 - [ ] AdSense account linked and tax details filled in, ready for the application at 1,000 subscribers and 8,000 watch hours (4,000 if applying before 1 Feb 2027).
 - [ ] Optional: a Google Cloud project, OAuth and YouTube's API audit, so uploads can be automated (`integrations/youtube.md`). Until the audit passes, API uploads stay private, so Albert uploads by hand. **(Changed 2 Nov 2026: API uploads from an unaudited project are no longer forced to private, and default to public when no privacy setting is sent: `channel/POLICY.md`, second read, point A. Albert still uploads by hand; any upload tool must set private itself and be run only by him.)**
 - [ ] Albert checks the financial-promotion rules of his own country **before launching** (POLICY.md, "Money topics"; this line said "before the channel earns" until 14 Dec 2026: the stricter wording wins). We explain and never advise, which keeps most such rules away, but the check is his.
+  (Moved (added 14 Dec 2026, setup review): this check is now also the first box of section 1, because it must be done before the first upload, not "later". Ticking either box ticks both.)
+
+## 7. First upload: what was missing (added 14 Dec 2026, setup review, from review 08; every line is a proposal until Albert says yes)
+Order, so YouTube's waiting time starts first: (1) account, 2-step, recovery; (2) create the channel and claim @CapitalUnwrapped; (3) phone-verify and request Advanced features the same day; (4) picture, banner, watermark, description; (5) settings in section 4; (6) the financial-promotion check; (7) thumbnail A's wording and the mascot's face on thumbnail B; (8) the day and time, the device, and which pair goes live first.
+- **No fallback was written if Advanced features are not granted.** Then there is no A/B test and no pinned comment. Proposal: publish with pair 1 anyway (title A with the thumbnail that does not repeat its words), write "no A/B test" in `status.md`, and start the test later on a video that is already public only if YouTube offers it (`channel/POLICY.md` records that A/B testing has conditions; read them again before relying on it).
+- **The upload step paired title A with thumbnail A.** Our own title lint calls that pair a duplicate. The upload step is now pair 1 from `metadata.json` `ab_test` (`channel/PRODUCTION_PROCESS.md`, step 19, correction under it).
+- **How the 388 MB upload file reaches Albert is untried.** The pages say "sent into the conversation" (`channel/ENGINE.md`) and "on Hugging Face" (the pilot's UPLOAD.md). Proposal: Albert names the device he will upload from; Claude puts the file where that device can reach it and writes the steps for it, with the desktop-only ones marked (the A/B test is desktop only: `channel/PACKAGING.md`). Until he names it, the route is untested.
+- **Connect the new channel to the read-only analytics tools** on launch day, so the numbers need no typing (`projects/youtube-studio/ROADMAP.md`). Albert's yes needed.
+- **What triggers the 48-hour, 7-day and 28-day checks:** nothing does while `ops/SCHEDULES.md` has them off. Proposal: when the video id is logged, three one-off reminders are set (48 hours, 7 days, 28 days), each telling the analyst agent to ask Albert for the numbers (`scripts/scoreboard.py add`). Albert's yes needed.
+- **Upload-day re-read:** the pilot's ledger has no re-check dates, so on upload day the "two things to watch" figures are read again by hand against their sources, and the result is written in `status.md`.
+- **After upload (same day):** audience still "not made for kids"; captions track live; playlist; end screen from 16:35 in the pilot; the video id in `status.md`; `channel_created: true` in `ops/engine.json`; the contact email into `data/sources.yaml` (Albert, 14 Dec 2026: "Will be posted on the account." Our reading: the channel account's contact email).

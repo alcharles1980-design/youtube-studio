@@ -6,6 +6,15 @@ Altered or synthetic content label (YouTube Studio): decide per video (channel/P
 narrator does not need it, and the description says the narration is synthetic anyway.
 Category: Education. Audience: not made for kids. Paid promotion: none (unless there is one).
 
+
+## Before upload (added 14 Dec 2026, setup review)
+- Pair that goes live first: <pair 1 from metadata.json `ab_test`: a title and the thumbnail that does not repeat its words; Albert's word and the date>. Never title A with the thumbnail whose words repeat it.
+- If YouTube has not granted "Advanced features" yet: no A/B test and no pinned comment; publish with pair 1 and say so in status.md.
+- How the file reaches Albert: <the device he named; the link or route; the steps for that device, desktop-only steps marked (the A/B test is desktop only)>
+- Dated facts read again today against their sources: <figures, date>
+- Altered-content answer and the voice statement: as `channel/RIGHTS.md` says (do not write "copies no real person" while its row 1 is open): <the answer given and why>
+- Reminders set after upload: 48 hours, 7 days, 28 days (`python3 scripts/scoreboard.py add <folder> 48h ...`)
+
 ## Title
 A: <approved by Albert at the research gate; title.py score 85+>
 B (for the title test): <a different formula; title.py score 85+>

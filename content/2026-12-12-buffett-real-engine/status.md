@@ -56,6 +56,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 
 ## 8. Opening test (gate 9)
 - [x] v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face render/v5-opening-test.mp4); the hook is unchanged since. `drafts/opening_test2_superseded/` is an earlier opening-test timing set (superseded; kept as history) [that test file was cleared from Hugging Face on 13 Dec 2026, step 18c; gone for good since the history was squashed that night]
+  Setup review, 14 Dec 2026 ET (added; the box above is unchanged): the words Albert used to approve v5 on 13 Dec 2026 were never recorded in the repo, so this box cannot be written in the one form `**Albert (D Mon YYYY):** "his words"`, and `python3 scripts/engine.py check` prints a STOP for it. Albert has been asked to confirm the approval in one line; when he does, record it with `python3 scripts/approve.py record content/2026-12-12-buffett-real-engine --box "v5 opening test approved" --words "<his exact words>"`. Nothing is ticked or closed for him.
 
 ## 9. Render and checks (gates 10-10d)
 - [x] v6 render: partial re-render from v5 (15 of 70 paragraphs filmed), 16:44
