@@ -15,6 +15,10 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Condition: if the beat list is under 15 a minute, the video is not ready for production.
 - The opening runs faster (13 Dec 2026): at least 25 changes a minute in the first 45 seconds, counting cuts,
   key-word punches and slammed phrases (R13).
+- Added 14 Dec 2026 (Albert, video 2's opening: "too less, too slow, not interesting, not captivating. It needs heavy user
+  engagement captivation."): pace is measured on the rendered video, not the plan: `pipeline/qa/pace_check.py` on every
+  opening test (25+ visible changes a minute, no stretch over 4 s without one) and on every full render (15+ a minute, no
+  stretch over 8 s). The opening is a fast montage, not one chart growing.
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a

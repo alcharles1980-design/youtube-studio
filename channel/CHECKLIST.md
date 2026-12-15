@@ -68,6 +68,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6, or the reason written in status.md
 
 ## First 30 seconds (RULES R2)
+- [ ] `pipeline/qa/pace_check.py opening-test.mp4 --opening` PASS: 25+ visible changes a minute, no 4 s stretch without one; a fast montage that captivates (P26, Albert 14 Dec 2026)
 - [ ] Opens on a big number made concrete by 0:10, a surprise or a short story; twist and question by 0:30
 - [ ] Says why it matters to the viewer's own money
 - [ ] Says what the video will answer ("three reasons")

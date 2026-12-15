@@ -79,6 +79,10 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
   Our fixes: (1) the first line now carries one date ("In the year to January 2026, ..."); (2) two bars to scale, both in
   frame, the small one labelled nine years before; (3) a trial of voicing whole passages in one generation instead of one
   sentence at a time, sent to Albert as opening test v2 for his yes before it becomes standard (QUALITY_STANDARD 5).
+  Albert on opening test v2 (14 Dec 2026, 20:48 ET), his words: "The opening, the graphics, the animation is too less, too
+  slow, not interesting, not captivating. It needs heavy user engagement captivation." and "I want you to go over the entire
+  video and make sure you have followed our rules on animation and the graphics and number of images if you haven't
+  already." Measured: v2 had 3 visible changes in 25 s (pace_check FAIL); the pilot's opening had 22 in 45 s.
 
 ## 9. Render and checks (gates 10-10d)
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
