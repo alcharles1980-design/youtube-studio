@@ -133,7 +133,7 @@
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Drawn NV1 box, MAY 1995; a flag planted on top: NVIDIA'S OWN STANDARD; then a small card STANDARD = THE SOFTWARE INSTRUCTIONS GAMES ARE WRITTEN FOR (our plain words), a game cartridge drawn writing to the flag. Source: IPO prospectus.",
 "text": "Their first chip, the NV1, came out in May 1995.",
-"say": "Their first chip, the N-V one came out in May nineteen ninety-five."
+"say": "Their first chip, the N-V one, came out in May nineteen ninety-five."
 },
 {
 "p": 12,
@@ -205,7 +205,7 @@
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "RIVA 128 box; tag DESIGNED FOR DIRECT3D, AUGUST 1997. Source: IPO prospectus.",
 "text": "Its next chip, the RIVA 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.",
-"say": "Its next chip, the Riva one twenty-eight began shipping in August nineteen ninety-seven, and it was built for Microsoft's Direct three-D."
+"say": "Its next chip, the Riva one twenty-eight, began shipping in August nineteen ninety-seven, and it was built for Microsoft's Direct three-D."
 },
 {
 "p": 17,
@@ -229,7 +229,7 @@
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Ticker tape: NVDA, 22 JAN 1999; then a GeForce 256 box, tag AUGUST 1999, with NVIDIA's own words on a card. Source: NVIDIA 10-K, fiscal 2000.",
 "text": "Its shares began trading on 22 January 1999, and later that year came the GeForce 256, which NVIDIA called \"the world's first GPU\", short for graphics processing unit.",
-"say": "Its shares began trading on twenty-two January nineteen ninety-nine, and later that year came the GeForce two fifty-six which NVIDIA called the world's first GPU, short for graphics processing unit."
+"say": "Its shares began trading on twenty-two January nineteen ninety-nine, and later that year came the GeForce two fifty-six, which NVIDIA called the world's first GPU, short for graphics processing unit."
 },
 {
 "p": 20,
@@ -340,20 +340,12 @@
 "s": 0,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "The Taipei hall again; quote card. Source: NVIDIA blog, 26 May 2023.",
-"text": "Huang remembered those years in the same Taipei speech:",
-"say": "Huang remembered those years in the same Taipei speech:"
+"text": "Huang remembered those years in the same Taipei speech: \"We suffered many years of poor performance.",
+"say": "Huang remembered those years in the same Taipei speech: We suffered many years of poor performance."
 },
 {
 "p": 27,
 "s": 1,
-"sec": "Chapter 2: Bet two, a chip anyone could program",
-"vis": "The Taipei hall again; quote card. Source: NVIDIA blog, 26 May 2023.",
-"text": "\"We suffered many years of poor performance.",
-"say": "We suffered many years of poor performance."
-},
-{
-"p": 27,
-"s": 2,
 "sec": "Chapter 2: Bet two, a chip anyone could program",
 "vis": "The Taipei hall again; quote card. Source: NVIDIA blog, 26 May 2023.",
 "text": "Our shareholders were skeptical of CUDA and preferred we improve profitability\".",
@@ -445,7 +437,7 @@
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Drawn DGX-1 machine, 5 APRIL 2016; NVIDIA's own words on a card; tag ON SALE IN THE US FROM JUNE 2016 (FISCAL 2017). Source: NVIDIA newsroom, 5 Apr 2016.",
 "text": "Then, on 5 April 2016, NVIDIA unveiled the DGX-1, which it billed as \"the world's first deep learning supercomputer\", built for AI that learns from large amounts of data.",
-"say": "Then, on five April twenty sixteen, NVIDIA unveiled the D-G-X one which it billed as the world's first deep learning supercomputer, built for AI that learns from large amounts of data."
+"say": "Then, on five April twenty sixteen, NVIDIA unveiled the D-G-X one, which it billed as the world's first deep learning supercomputer, built for AI that learns from large amounts of data."
 },
 {
 "p": 36,
@@ -484,16 +476,8 @@
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Quote card with a name card JENSEN HUANG, CEO. Source: NVIDIA release, 11 Mar 2019. Small tag: COMPLETED 27 APR 2020, $7.13B.",
-"text": "Huang explained the purchase at the time:",
-"say": "Huang explained the purchase at the time:"
-},
-{
-"p": 39,
-"s": 1,
-"sec": "Chapter 3: Bet three, the data centre",
-"vis": "Quote card with a name card JENSEN HUANG, CEO. Source: NVIDIA release, 11 Mar 2019. Small tag: COMPLETED 27 APR 2020, $7.13B.",
-"text": "AI and data science were \"fueling skyrocketing demand on the world's datacenters\".",
-"say": "AI and data science were fueling skyrocketing demand on the world's datacenters."
+"text": "Huang explained the purchase at the time: AI and data science were \"fueling skyrocketing demand on the world's datacenters\".",
+"say": "Huang explained the purchase at the time: AI and data science were fueling skyrocketing demand on the world's datacenters."
 },
 {
 "p": 40,
@@ -613,7 +597,7 @@
 "sec": "Chapter 4: The quarter it paid",
 "vis": "A drawn H100 chip, then an AI supercomputer around it, stamped FULL PRODUCTION; cards GENERATIVE AI, LARGE LANGUAGE MODELS. Source: same release; NVIDIA 10-K, fiscal 2023.",
 "text": "NVIDIA's AI supercomputer was in full production, he said, built around the H100, its new flagship chip.",
-"say": "NVIDIA's AI supercomputer was in full production, he said, built around the H one hundred its new flagship chip."
+"say": "NVIDIA's AI supercomputer was in full production, he said, built around the H one hundred, its new flagship chip."
 },
 {
 "p": 49,
