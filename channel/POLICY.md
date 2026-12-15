@@ -199,6 +199,10 @@ Two pages disagreed: the compliance review said "no logos"; two blueprints drew 
 Albert decides otherwise the stricter one holds:** write the company's name in our own lettering, or draw its product
 or building; do not reproduce its logo. Naming a company is always fine. (Many channels show logos when discussing a
 company; whether we do is a judgement for Albert, and for a lawyer if he wants one.)
+- Added 14 Dec 2026 (Albert, video 2): "the opening image should also feature the nvida logo too" / "Use the name in our
+  lettering but also you can fetch it too". When Albert asks for a company's logo, use the official file (fetched from a
+  named source, recorded in `content/<folder>/visuals/logos/SOURCES.md` with his words), shown unaltered and only to name the company; we
+  never redraw a logo ourselves. Everywhere else the default above stands.
 
 ### F. Data we may show
 `data/SOURCES.md` says, for every kind of fact, whether it may appear in a public, money-earning video and with what

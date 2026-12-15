@@ -1,0 +1,33 @@
+# Fact diff: /tmp/s5b.md -> content/2026-12-14-nvidia-jensen-huang/script.md
+
+0 fact mentions gone, 1 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **number** `2023`: Years later, in 2023, Huang told graduates in Taipei, "Confronting our mistake and, with humility, asking for help saved NVIDIA".
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added: ## Changes
+- added: - Chapter 1, "and NV1 sales fell away" (cold review 3): kept; c12's prospectus wording is now on the Chapter 1 Sources line.
+- added: - Chapter 1, STB and Diamond (cold review 4): adds the stakes, "so nearly all of its sales hung on two buyers".
+- added: - Chapter 1, the losses line (cold review 5): "All this time ... and that run of losses ended" said the period twice; now "The company had lost money in every year since it started, a run that ended o
+- removed: - Chapter 1: "NVIDIA began in 1993 in a Denny's booth": Denny's, 1993, three friends, a chip for realistic 3D graphics on PCs (c03, NVIDIA blog 26 Sep 2023, year only); NVIDIA began in a Denny's booth
+- added: - Chapter 1: "NVIDIA began in 1993 in a Denny's booth": Denny's, 1993, three friends, a chip for realistic 3D graphics on PCs (c03, NVIDIA blog 26 Sep 2023, year only); NVIDIA began in a Denny's booth
+- added: - Chapter 3, last line (cold review 2, fact review 1): "for the first time in NVIDIA's market figures" becomes "for the first full year in NVIDIA's sales by market" (c253), with the verb first; "which
+- removed: - Chapter 3: title card "Bet three, the data centre" (Huang chief executive throughout: c02, c235; draft 3's "Huang buys" is gone because the deals are NVIDIA's acts in every source; in the voice NVID
+- added: - Chapter 3: title card "Bet three, the data centre" (Huang chief executive throughout: c02, c235; draft 3's "Huang buys" is gone because the deals are NVIDIA's acts in every source; in the voice NVID
+- added: - Chapter 7 (stale after 28 Dec 2026; re-read before upload): board investigation from 8 Nov 2026, said as "On the 8th" after "In November 2026" (the full dates stay on the cards), concerning Huang's 
+- removed: - Chapter 7 (stale after 28 Dec 2026; re-read before upload): board investigation from 8 Nov 2026, said as "On the 8th" after "In November 2026" (the full dates stay on the cards), concerning Huang's 
+- added: - Chapter 7, the 10-Q line (cold review 6): "weaknesses" becomes "what it calls material weaknesses", NVIDIA as the subject, which also removes "report ... reported".
+- removed: - Hook: fiscal 2026 sales $215.938bn (c97, NVIDIA 10-K fiscal 2026, filed 25 Feb 2026); fiscal 2017 sales $6.910bn (c88, 10-K fiscal 2017, screen); 31.25x, our sum c97 / c88 (c126); NV1 and the lost s
+- added: - Hook: fiscal 2026 sales $215.938bn (c97, NVIDIA 10-K fiscal 2026, filed 25 Feb 2026); fiscal 2017 sales $6.910bn (c88, 10-K fiscal 2017, screen); 31.25x, our sum c97 / c88 (c126); NV1 and the lost s
+- added: - Ledger "says" brought into line with the new words, no value, quote or fact changed: c272 and c154 (the source-researcher's supported wordings), c13 (the losses line) and c221 (carries the spoken "2
+- added: - Payoff, first line (cold review 1): "for a buyer who had not yet arrived" and "When data-centre customers finally came" are gone; now "in losses, in research or in cash, before the sales came" and "
+- removed: - Payoff: "Whatever the board finds, the three bets are already in the filings" (a bridge from chapter 7: no claim about the investigation's outcome); three bets paid for first, said as "each time NVI
+- added: - Payoff: "Whatever the board finds, the three bets are already in the filings" (a bridge from chapter 7: no claim about the investigation's outcome); three bets paid for first, said as "each time NVI
+- added: - Sources: Hook line adds c19 (fact review, safe-but-noted 1) and c20's "I experienced failures"; Chapter 1 adds c12's wording and the stakes reading; Chapter 3 names the full-year scope (c253, c272) 
+- added: Draft 5c (14 Dec 2026), line edits only, from audits/2026-12-14_scorecard_draft5b.md (6 REAL) and audits/2026-12-14_fact_review_draft5b_r2.md (1 REAL). The Hook and its stage directions are unchanged 
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

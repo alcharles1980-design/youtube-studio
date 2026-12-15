@@ -15,6 +15,15 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Condition: if the beat list is under 15 a minute, the video is not ready for production.
 - The opening runs faster (13 Dec 2026): at least 25 changes a minute in the first 45 seconds, counting cuts,
   key-word punches and slammed phrases (R13).
+- Added 14 Dec 2026 (Albert, video 2's opening: "too less, too slow, not interesting, not captivating. It needs heavy user
+  engagement captivation."): pace is measured on the rendered video, not the plan: `pipeline/qa/pace_check.py` on every
+  opening test (25+ visible changes a minute, no stretch over 4 s without one) and on every full render (15+ a minute, no
+  stretch over 8 s). The opening is a fast montage, not one chart growing.
+- Added 14 Dec 2026 (process audit row 7): after sentences are joined for the voice (V13), re-plan the picture steps from
+  the word timings, not one step per sentence, so joining never slows the pictures.
+- Added 14 Dec 2026 (Albert, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it
+  the rest is good"; our reading: pace has a ceiling as well as a floor): a picture that carries a number or a comparison
+  holds about 2.5 s or more, long enough to read aloud. See `channel/SCRIPT_FLAWS.md` P27.
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a
@@ -57,6 +66,8 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   a board game for common ownership.
 - Chapter title cards (label logo style) between chapters.
 - The Analyst reacts at each twist, using one of the 15 numbered faces.
+- Added 14 Dec 2026 (Albert, video 2's opening): every chart is to scale, fully inside the frame and shows the comparison
+  the voice is making; never a bar that runs off the screen (P22).
 
 ## R8 Clean structure and ending
 - Sponsor or ad segments only after the first chapter, with a clear chapter break before and after.
@@ -112,3 +123,6 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   falling, and the gaps follow the meaning (short when the next line continues the thought, longer at a turn).
 - Effects stay sparse and under the voice: a hit on the biggest numbers, a whoosh only where the story turns,
   nothing over sad or serious lines. Slammed key words appear as the phrase starts and leave before the scene cuts.
+- Added 14 Dec 2026 (Albert): "we need a smooth presentation, documentary style delivery that is natural and not AI".
+  The narrator tells one joined-up story: sentences lean on each other in the writing (F12), and in the voice a passage
+  that belongs together is read in one go, not sentence by sentence (V13). Albert's ear on the opening test decides.

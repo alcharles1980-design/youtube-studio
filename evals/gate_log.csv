@@ -2,3 +2,15 @@ date,video,section,agent,rounds,first_pass,escaped,found_by,note
 2026-12-14,2026-12-14-nvidia-jensen-huang,1. Topic and research,scout,1,yes,0,,"Albert accepted the recommended angle (a) and title A first time; Google Trends blocked, rival watched later by the showrunner"
 2026-12-14,2026-12-14-nvidia-jensen-huang,1. Topic and research,source-researcher,1,yes,0,,"ledger 248 rows, 82% primary, 0 FAIL; three standout rows traced to kept documents; four follow-up requests for rows the outline needed"
 2026-12-14,2026-12-14-nvidia-jensen-huang,2. Story outline,story-editor,4,no,0,,"fresh reads 66, 73, 77; revision 4 applied the third read's five fixes; first draft had no person or cause in bet three and too many spoken figures"
+2026-12-14,2026-12-14-nvidia-jensen-huang,3. Script,scriptwriter,6,no,0,,"drafts 1-5b; cold scores 80, 83, 83 then 86 on draft 5 (audits/scorecard-round1..3, scorecard-draft5)"
+2026-12-14,2026-12-14-nvidia-jensen-huang,4. Script cold review,cold-reviewer,4,no,0,,"three rounds 80/83/83 missed the 85 mark; draft 5 scored 86 facts PASS (viewer test PASS on 4b, due again on 5b)"
+2026-12-14,2026-12-14-nvidia-jensen-huang,4. Script cold review,cold-reviewer,,,38,sweep,"whole-video sweep (audits/2026-12-14_sweep_documentary.md): 78/100, 38 REAL the sampled rounds had not found (F29 repeats, choppy read, charts); PILOT_LESSONS 65"
+2026-12-14,2026-12-14-nvidia-jensen-huang,4. Script cold review,fact-checker,6,no,0,,"fact reviews of drafts 1-5b: REAL 6, 2, 1, 0, 1, 0; final 5b Facts OK; draft 5 REAL was a showrunner edit widening a source (PILOT_LESSONS 66)"
+2026-12-14,2026-12-14-nvidia-jensen-huang,3. Script,scriptwriter,,,1,Albert,opening v1: the opening repeats the 2 dates (F29; PILOT_LESSONS 59)
+2026-12-14,2026-12-14-nvidia-jensen-huang,6. Pictures,art-director,4,no,0,,"pictures cold reviews rounds 1-4: 16, 13, 5, 9 REAL (audits/pictures_review_round1..4); likeness drift P24 (PILOT_LESSONS 67)"
+2026-12-14,2026-12-14-nvidia-jensen-huang,6. Pictures,art-director,,,1,Albert,"opening v1: bar runs off the screen, not to scale, no purpose (P22; PILOT_LESSONS 60)"
+2026-12-14,2026-12-14-nvidia-jensen-huang,7. Voice,voice-producer,,,1,Albert,"opening v1: sentences spoken, not joined up (V13; PILOT_LESSONS 61)"
+2026-12-14,2026-12-14-nvidia-jensen-huang,8. Opening test,render-engineer,3,no,0,,opening tests v1-v3 sent to Albert; v2 failed pace_check (3 changes in 25 s) only after he saw it
+2026-12-14,2026-12-14-nvidia-jensen-huang,8. Opening test,render-engineer,,,1,Albert,"opening v2: too less, too slow, not captivating; pace counted on the plan, not the render (P26; PILOT_LESSONS 62, 63)"
+2026-12-14,2026-12-14-nvidia-jensen-huang,6. Pictures,art-director,,,1,Albert,opening v3: at 7-11 s the animation too fast to process (P27; PILOT_LESSONS 64); logo request recorded in status.md
+2026-12-14,2026-12-14-nvidia-jensen-huang,0. Start,showrunner,,,1,Albert,NEW process: 'a lot of mistakes that should not have happened... already gone over this already in our repo' (PILOT_LESSONS 69)

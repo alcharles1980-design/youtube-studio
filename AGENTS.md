@@ -8,6 +8,8 @@ Before ANY work on a video, Short, thumbnail, title, description or post, read *
 `channel/RULES.md` (R1-R13), known flaws `channel/SCRIPT_FLAWS.md`, checklists `channel/CHECKLIST.md` and each video's
 `status.md`. Never skip a gate. Fresh-agent cold reviews of the script and of the pictures are mandatory. Albert's
 notes go back into the repo the same day.
+**Every agent, every run, reads `channel/AGENT_STANDARDS.md` first** (Albert, 14 Dec 2026: the stage checks, the benchmark
+numbers and his corrections in one card).
 **The benchmark is the Buffett pilot v6** (`channel/BENCHMARK.md`): a new video's first cut must meet or beat it. Read
 `channel/FIRST_CUT.md` (how to pass every gate first time) and `channel/PILOT_LESSONS.md` (every mistake from v1 to v6
 and what now stops it) before starting a new video.

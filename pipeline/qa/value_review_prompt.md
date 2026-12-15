@@ -3,6 +3,13 @@
 Give this to a reviewer agent with a fresh context that has never seen the video's files, after the script cold
 review. Replace `<video>` with the folder name. It adds a result beside the scorecard; it does not change the score.
 
+**Launching it (showrunner, added 14 Dec 2026; stamp at LAUNCH, not at save):** before you start the reviewer, run
+`python3 pipeline/qa/versions.py stamp content/<video>` and put its four lines (Script sha, Claims sha, Revision, Claims
+blob) in the brief. The reviewer starts its report with those four lines exactly, and ends with one line
+`Viewer test: PASS` or `Viewer test: FIX FIRST`. Save it as `audits/<date>_value_review_<draft>.md`.
+`scripts/pre_albert.py` checks the sha and that verdict line (`contract_check.py` checks the fact review's verdict only).
+**Added 15 Dec 2026 (Spoken sha):** the stamp now has a fifth line, `Spoken sha: <12 hex>`; the reviewer echoes FIVE lines (Script sha, Claims sha, Revision, Claims blob, Spoken sha). The viewer test reads the picture notes as well as the narration, so it needs the full Script sha: a notes-only edit (picture notes, Sources, header) makes it stale and it is run again; the Spoken sha does not keep it current. Put your verdict on its own line, `Viewer test: PASS` or `Viewer test: FIX FIRST`; the last such line counts.
+
 ---
 You are a first-time viewer: an adult who is curious about money and the stock market and has no finance training.
 You will read the narration of a YouTube video and answer for yourself whether it was worth your time.

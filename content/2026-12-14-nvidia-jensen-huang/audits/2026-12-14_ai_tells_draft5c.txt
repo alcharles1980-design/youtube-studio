@@ -1,0 +1,85 @@
+sentences 125, words 2240, mean 17.9, sd 6.8, short(<=5) 2, long(>=25) 21
+questions: 3
+
+PHRASE HITS
+
+TRIPLETS
+   They were Jensen Huang, Chris Malachowsky and Curtis Priem.
+   Huang lived nearby, with his wife and children.
+   They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton,
+   In the year to January 2026, two direct customers bought 22 and 14 percent of all its sales.
+   Amazon, Microsoft and others.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['review', 'scorecard']: Written from outline.md revision 4, claims.yaml (c01-c272) a...
+  ['nearly']: Yet it nearly went under after its very first chip....
+  ['because']: He knew the chain from the inside, because at 15 his first j...
+  ['coffee']: "I was a dishwasher, I was a busboy, I waited tables," he la...
+  ['industry']: By the end of 1996, the PC industry had settled on Microsoft...
+  ['contract']: NVIDIA had also won a key early contract to help Sega build ...
+  ['microsoft']: Then Microsoft, whose standard had beaten NVIDIA's, became a...
+  ['programmers']: NVIDIA calls that parallel processing, and plenty of jobs be...
+  ['spent']: While NVIDIA was building CUDA, what it spent on research ra...
+  ['network']: Then, in 2012, three researchers at the University of Toront...
+  ['network']: They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinto...
+  ['announced']: In March 2019, NVIDIA announced that it had agreed to buy Me...
+  ['demand']: Huang explained the purchase at the time: AI and data scienc...
+  ['gaming']: As the economy changed, the partners who sell its gaming car...
+  ['generative']: He pointed to generative AI and large language models....
+  ['forecast', 'quarter']: The same day, NVIDIA forecast 11 billion dollars of sales fo...
+  ['shareholders']: NVIDIA has also handed money back to its shareholders by buy...
+  ['buybacks']: Over the same ten years, those buybacks added up to 96.6 bil...
+  ['bought']: NVIDIA still depends on a few big buyers, though far less th...
+  ['direct']: In the year to January 2026, two direct customers bought 22 ...
+  ['rules']: On top of that, NVIDIA's annual report describes three years...
+  ['investigation']: On the 8th, NVIDIA's board began an independent investigatio...
+  ['executive']: NVIDIA's later quarterly report to the US regulator says the...
+  ['filed']: It says they did not change any of its past figures, so the ...
+  ['video']: Every figure in this video comes from a dated source shown o...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.38  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 14  [ear rule: one breath; keep few]
+  distinct first words: 0.42  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 33 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  1 (0.4 per 1k words): , asking
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  audits fact review draft; fact review draft md; the year to january; was the data centre; from nvidia's own filings; in a denny's booth; bought and percent of; many small sums at; the first full year; and a half times
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

@@ -53,13 +53,25 @@ The detail lives in these files; this page is the map and the order:
    list. The listen-back check shows no wrong number.
 10. **No advice (POLICY).** We explain; we never tell anyone what to buy or sell. Every video ends with the
    education-only line. The description says the voice is synthetic.
+11. **Albert sees it before it's final.** A 45-second test of the opening before every full render, then the full
+    watch-through. His notes become rules and flaws in this repo, the same day.
 12. **Ours, and useful (VALUE; Albert, 14 Dec 2026).** Every video carries data we pulled ourselves from a primary
     source, at least one sum of our own shown step by step, and three things the viewer can explain afterwards, proved
     by a fresh viewer test. No voice job starts without them.
-11. **Albert sees it before it's final.** A 45-second test of the opening before every full render, then the full
-    watch-through. His notes become rules and flaws in this repo, the same day.
 
 ## 2. The order of work (gates: never skip one, never reorder)
+
+**Added 14 Dec 2026 (Albert asked for a process that does the work efficiently; process audit row 1,
+research/process/2026-12-14_process_audit.md):** the opening is tested EARLY. Straight after gate 4 passes, the hook
+alone goes through lines, voice, hook page and the opening test (gate 9, `render_video.py --opening`), then
+`scripts/pre_albert.py` and Albert's yes. Body pictures (gates 6-7) and the body voice (gate 8) start only after his yes,
+so a note on the opening never makes body work stale. Video 2's opening tests v1 and v2 came after four picture rounds
+and the body voice; both had to be redone.
+**Gate order in practice (added 14 Dec 2026; the table below keeps its numbers, this is the order they run in):** 1, 1a,
+1b, 2, 3, 4 (with the viewer test) -> then the hook only: 5 (hook lines), 8 (hook voice), the hook page (6, hook only), 9
+(opening test), `scripts/pre_albert.py`, **Albert's approval of the opening** -> then the body: 5, 6, 7, 7b, 8 -> 10 (full
+render), 10b, 10d -> Albert's watch-through (13) -> 11, 11b, 12. Gate 9 therefore comes straight after gate 4, not after
+gate 8 for the whole video. `channel/PRODUCTION_PROCESS.md` shows it as Phase 2b.
 | # | Stage | Done when | How |
 |---|---|---|---|
 | 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4); `content/<slug>/research/research.md` done (topic, titles, thumbnails, structure, our version) | **`yt-video-research` skill** (`pipeline/research/prevideo.py`), `research/`, NexLev, web |
@@ -124,6 +136,9 @@ A new rule, checker, prompt, voice setting or tool becomes standard only after a
 script (`pipeline/qa/benchmark_prompt.md`) and Albert's yes. More checks are not proof of better writing.
 Outside skill packs and plugins are read for ideas only and never installed without a security read and Albert's
 yes (see `research/2026-12-13_writing-repos-review.md`).
+- Added 14 Dec 2026 (process audit row 17): an automatic check that only measures a rule Albert has already stated (pace
+  for R1, loudness, a repeated date for F29, version stamps on reviews) is binding the day it is added; the blind
+  before-and-after test above is for new style rules, voices and prompts.
 
 ## 6. Definition of done for any video
 Every box in its `status.md` is ticked with a date. Both cold reviews and the listen-back checks are saved in `audits/`.

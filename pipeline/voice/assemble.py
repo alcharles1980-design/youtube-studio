@@ -35,7 +35,7 @@ for i, r in enumerate(rows):
     seg = np.concatenate([a, np.zeros(int(sr * pause), np.float32)])
     d = len(seg) / sr
     if part == 'hook': hookd.append(d)
-    recs.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], t0=round(t[part] + (1000 if part == 'body' else 0), 3), dur=round(d, 3)))
+    recs.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], say=r.get('say', r['text']), t0=round(t[part] + (1000 if part == 'body' else 0), 3), dur=round(d, 3)))
     out[part].append(seg); t[part] += d
 for part in out:
     if not out[part]: continue

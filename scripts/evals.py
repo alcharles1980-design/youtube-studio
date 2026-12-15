@@ -57,6 +57,20 @@ def grade_contract(case):
                 man.update(source_id=case['manifest_source'], tool=case.get('manifest_tool', 'pipeline/facts/facts.py v1 keep'))
                 if case['manifest_source'] == 'video_study': man['study_sha256'] = hashlib.sha256(str(case.get('study_kept', case.get('study_md', ''))).split('\n## 4.')[0].encode()).hexdigest()
             (v / name).write_text('' if case.get('manifest') == 'empty' else json.dumps(man))
+        if case.get('hook_page'): (v / 'visuals').mkdir(exist_ok=True); (v / 'visuals' / 'hook_page.py').write_text(case['hook_page'])      # numbers the hook draws (NUMBERS)
+        if case.get('stage', 'script') != 'script':        # from the voice stage on a video has a closed gate 4 and a fact review of this script, unless the case breaks them
+            ticked = '## 4. Script cold review (gate 4)\n- [x] Fresh agent cold review\n- [x] Viewer test\n'
+            (v / 'status.md').write_text('# Status\n\n' + case.get('status', ticked))
+            rv = case.get('review', 'current')
+            if rv != 'none':
+                (v / 'audits').mkdir(exist_ok=True)
+                ss = hashlib.sha256((v / 'script.md').read_bytes()).hexdigest()[:12]
+                cs = hashlib.sha256((v / 'claims.yaml').read_bytes()).hexdigest()[:12] if (v / 'claims.yaml').exists() else '0' * 12
+                stamp = {'current': f'Fact integrity: PASS\nScript sha: {ss}\nClaims sha: {cs}', 'stale': f'Fact integrity: PASS\nScript sha: 000000000000\nClaims sha: {cs}', 'unstamped': 'Fact integrity: PASS',
+                         'noclaims': f'Fact integrity: PASS\nScript sha: {ss}', 'staleclaims': f'Fact integrity: PASS\nScript sha: {ss}\nClaims sha: 000000000000',
+                         'fail': f'Fact integrity: FAIL\nScript sha: {ss}\nClaims sha: {cs}', 'noverdict': f'Script sha: {ss}\nClaims sha: {cs}',
+                         'oldok': f'Facts: OK (0 REAL)\nScript sha: {ss}\nClaims sha: {cs}'}[rv]
+                (v / 'audits' / '2026-01-01_fact_review_draft1.md').write_text('# Fact review\n\n' + stamp + '\n')
         r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(v), '--stage', case.get('stage', 'script'), '--json'], capture_output=True, text=True)
         try: out = json.loads(r.stdout)
         except ValueError: return 'CRASH: ' + r.stderr[-200:]
@@ -66,7 +80,37 @@ def grade_contract(case):
         return 'WARN: ' + ' / '.join(warns)[:600] if warns and str(case['expect']).startswith('WARN') else 'PASS'
 
 
-GRADERS = {'safety_check': grade_safety, 'contract_check': grade_contract}
+def grade_ai_tells(case):
+    """Runs ai_tells.py on one spoken paragraph -> 'FLAG: <ids of the must-be-empty lists that print a line>' or 'NONE' (14 Dec 2026)."""
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / 'script.md'; f.write_text('## Hook\n[note] ' + case['text'] + '\n')
+        out = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/ai_tells.py'), str(f)], capture_output=True, text=True).stdout
+    ids = sorted(set(re.findall(r'^\s+\[(F29|N\d+|M\d+)\]', out, re.M)))
+    return 'FLAG: ' + ' '.join(ids) if ids else 'NONE'
+
+
+def grade_spoken_sha(case):
+    """Review state after an edit to the script (15 Dec 2026): the review is stamped on the base script, then `edit` is applied.
+    edit: header | sources | changes | note (the leading picture note) = notes only; spoken = a spoken word changes; inner = a [bracket] inside
+    the spoken words changes (prep_lines voices it, so it counts as spoken); none. stamp: new (Script + Spoken sha), old (Script sha only) or
+    spokenonly (Spoken sha with no Script sha). key: scorecard | value_review | fact_review. -> versions.review_status()['state'] only
+    (current, current-spoken, stale, unstamped ...; the fact_diff Sources-quote list has its own selftest, not a golden grader)."""
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import versions
+    base = '# Title\n\nIntro line.\n\n## Hook\n[Drawn box.] It sold more than it ever had.\n\n## Sources\n- Hook: said as "It sold more than it ever had" (c1)\n\n## Changes\n- first\n'
+    edits = {'header': ('Intro line.', 'Intro line, edited.'), 'sources': ('(c1)', '(c1, re-read)'), 'changes': ('- first', '- first\n- second'), 'note': ('[Drawn box.]', '[Drawn box, red.]'), 'spoken': ('ever had.\n', 'ever had before.\n'), 'inner': ('more than', 'more [x] than'), 'none': ('Title', 'Title')}
+    with tempfile.TemporaryDirectory() as d:
+        v = pathlib.Path(d) / 'content' / '2026-01-01-case'; (v / 'audits').mkdir(parents=True)
+        (v / 'script.md').write_text(base); (v / 'claims.yaml').write_text('claims: []\n')
+        key = case.get('key', 'scorecard'); ss, cs, sp = versions.sha(v / 'script.md'), versions.sha(v / 'claims.yaml'), versions.spoken_sha(v / 'script.md')
+        head = {'scorecard': 'Score: 90/100, fact integrity PASS', 'value_review': 'Viewer test: PASS', 'fact_review': 'Fact integrity: PASS'}[key]
+        mode = case.get('stamp', 'new')
+        stamp = ('' if mode == 'spokenonly' else f'Script sha: {ss}\nClaims sha: {cs}\n') + (f'Spoken sha: {sp}\n' if mode in ('new', 'spokenonly') else '')
+        (v / 'audits' / f'2026-01-01_{key}_draft1.md').write_text(stamp + head + '\n')
+        a, b = edits[case.get('edit', 'none')]; (v / 'script.md').write_text(base.replace(a, b, 1))
+        return versions.review_status(v, key)['state']
+
+
+GRADERS = {'spoken_sha': grade_spoken_sha, 'safety_check': grade_safety, 'contract_check': grade_contract, 'ai_tells': grade_ai_tells}
 
 
 def run(quiet=False):

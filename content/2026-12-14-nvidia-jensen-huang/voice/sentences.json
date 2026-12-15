@@ -3,19 +3,19 @@
 "p": 0,
 "s": 0,
 "sec": "Hook",
-"vis": "Newsprint; one bar grows past the top of the frame, counter slams to $215.9 BILLION; tag FISCAL 2026 = THE YEAR TO JANUARY 2026. Source: NVIDIA 10-K, fiscal 2026.",
-"text": "NVIDIA reported 215.9 billion dollars of sales for its fiscal 2026, the year to January 2026.",
+"vis": "Newsprint; two bars to scale, both inside the frame: the right one grows as the counter lands on $215.9 BILLION; tag YEAR TO JAN 2026. Source: NVIDIA 10-K, fiscal 2026.",
+"text": "In the year to January 2026, NVIDIA's sales came to 215.9 billion dollars.",
 "t0": 0.0,
-"dur": 8.98
+"dur": 7.02
 },
 {
 "p": 1,
 "s": 0,
 "sec": "Hook",
-"vis": "A tiny bar appears beside it: $6.9 BILLION, FISCAL 2017; stamp 31x. Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum.",
-"text": "That's 31 times what the same company sold nine years earlier.",
-"t0": 8.98,
-"dur": 4.205
+"vis": "The small bar on the left fills in: $6.9 BILLION, NINE YEARS BEFORE (FISCAL 2017); stamp 31x. Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum.",
+"text": "That's 31 times what it sold nine years before.",
+"t0": 7.02,
+"dur": 3.325
 },
 {
 "p": 2,
@@ -23,8 +23,8 @@
 "sec": "Hook",
 "vis": "Drawn NV1 box, 1995; a red crack runs across it; Analyst 13 shocked.",
 "text": "Yet it nearly went under after its very first chip.",
-"t0": 13.185,
-"dur": 3.537
+"t0": 10.345,
+"dur": 3.051
 },
 {
 "p": 3,
@@ -32,8 +32,8 @@
 "sec": "Hook",
 "vis": "Quote card in Huang's name, drawn in ink, no likeness. Source: NVIDIA blog, 26 May 2023, Huang's speech at National Taiwan University.",
 "text": "Its co-founder, Jensen Huang, later said of his failures, \"Many nearly doomed us\".",
-"t0": 16.722,
-"dur": 5.843
+"t0": 13.395,
+"dur": 5.775
 },
 {
 "p": 4,
@@ -41,8 +41,8 @@
 "sec": "Hook",
 "vis": "Question card; three bet cards lie face down; Analyst 09 skeptical.",
 "text": "So how did three bets take that company from a failed first chip to sales that big, and what did each one cost?",
-"t0": 22.565,
-"dur": 6.974
+"t0": 19.17,
+"dur": 6.028
 },
 {
 "p": 5,

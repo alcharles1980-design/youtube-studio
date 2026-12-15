@@ -4,6 +4,8 @@ description: The Capital Unwrapped channel identity (The Analyst character and 1
 version: 1.14.0
 last_verified: 2026-12-13
 ---
+> **Capital Unwrapped (local change, 14 Dec 2026, Albert):** before using this skill for the channel, read `channel/AGENT_STANDARDS.md`; our rules (`channel/RULES.md`), flaw list and benchmark win over anything this skill says.
+
 
 # Capital Unwrapped brand (locked 12 Dec 2026) and how to reuse the pattern
 

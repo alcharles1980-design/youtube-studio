@@ -3,8 +3,10 @@
 usage: python sfx.py EVENTS.json VOICE.wav OUT.wav
 EVENTS.json = [{"t": 1.23, "k": "hit"}, ...]; k is one of: whoosh, hit, pop, clink, riser, tick.
 The effects sit well under the voice (peak about -14 dB relative to it) so they add punch without competing.
+The mix ends with a two-pass loudnorm to I=-16 LUFS, TP=-1.5 dBTP (process audit row 2, 14 Dec 2026: the plain sum sat at
+-13.4 LUFS and the opening test went to Albert too loud). Pass 1 measures, pass 2 applies the measured values linearly.
 """
-import json, sys
+import json, os, re, subprocess, sys
 import numpy as np
 import soundfile as sf
 
@@ -77,7 +79,18 @@ def tick(d=0.05):
 KINDS = dict(whoosh=whoosh, hit=hit, pop=pop, clink=clink, riser=riser, tick=tick)
 
 
-def mix(events, voice_path, out_path, level_db=-14.0):
+def normalise(path, target=-16.0, tp=-1.5, lra=11.0):
+    """Two-pass loudnorm of the wav at `path` to `target` LUFS and `tp` dBTP, in place (48 kHz, 16-bit)."""
+    f = f'loudnorm=I={target}:TP={tp}:LRA={lra}'
+    p1 = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(path), '-af', f + ':print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
+    j = json.loads(re.findall(r'\{[^{}]*"input_i"[^{}]*\}', p1.stderr)[-1])
+    f2 = f + ':' + ':'.join(f'measured_{k}={j[v]}' for k, v in (('I', 'input_i'), ('TP', 'input_tp'), ('LRA', 'input_lra'), ('thresh', 'input_thresh'))) + f":offset={j['target_offset']}:linear=true"
+    tmp = str(path) + '.norm.wav'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(path), '-af', f2, '-ar', str(SR), '-c:a', 'pcm_s16le', tmp], check=True)
+    os.replace(tmp, path)
+
+
+def mix(events, voice_path, out_path, level_db=-14.0, norm=True):
     v, sr = sf.read(voice_path, always_2d=True)
     if sr != SR:
         raise SystemExit(f'voice must be {SR} Hz (got {sr})')
@@ -94,6 +107,7 @@ def mix(events, voice_path, out_path, level_db=-14.0):
     out = v + fx
     out = out / max(1.0, np.abs(out).max() / 0.98)
     sf.write(out_path, np.stack([out, out], 1), SR)
+    if norm: normalise(out_path)
 
 
 if __name__ == '__main__':

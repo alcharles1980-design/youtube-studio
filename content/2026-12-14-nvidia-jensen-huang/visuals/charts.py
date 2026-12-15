@@ -70,3 +70,42 @@ def loss_bars(name='loss_bars_1993_97'):
             text(d, V(x + tw / 2, y0 + th + 24), 'THE RUN ENDED IN THE LAST MONTHS', f(INTER, 24), GREY, 'ma')
     im.save(HERE / 'backgrounds' / f'{name}.jpg', quality=93); print('drew', name)
 loss_bars()
+
+# ---- Sweep fixes (14 Dec 2026, P22: every chart to scale, inside the frame, with headroom, showing the comparison the voice makes).
+# Bars carry names only; the numbers come as spec cards/tags when the voice says them (P25). Every height = value x PXB, from the ledger:
+# P48 c67 / c72 (15.005 and 9.067 $B, fiscal 2023), P53/P54 c211 / c213 / c217 (7.19, 11.00, 13.51 $B), P66 c-research/profit (4.86, 1.98 $B).
+def bar_chart(name, title, bars, base, pxb, dashed=None, extra=None, xr=1840):
+    """bars: (x0, x1, value $B, colour, label or None, dashed outline only). dashed: (value, x0, x1, label). Frame coordinates (1920x1080)."""
+    im, d = canvas(); V = lambda x, y: (x + OX, y + OY)
+    text(d, V(110, 1005), title, f(INTER, 30), RED, spacing=4)
+    d.line((V(80, base), V(xr, base)), fill=INK, width=6)
+    for x0, x1, v, col, label, outline in bars:
+        top = base - v * pxb
+        if outline:
+            for xx in range(x0, x1, 40):
+                d.line((V(xx, top), V(min(xx + 22, x1), top)), fill=INK, width=6)
+                d.line((V(xx, base - 3), V(min(xx + 22, x1), base - 3)), fill=GREY, width=3)
+            for yy in range(int(top), base, 40):
+                d.line((V(x0, yy), V(x0, min(yy + 22, base))), fill=INK, width=6); d.line((V(x1, yy), V(x1, min(yy + 22, base))), fill=INK, width=6)
+        else:
+            d.rectangle((*V(x0, top), *V(x1, base)), fill=col, outline=INK, width=8)
+        if label:
+            for k, line in enumerate(label.split('|')): text(d, V((x0 + x1) / 2, base + 24 + k * 46), line, f(ANTON, 40), INK, 'ma')
+    if dashed:
+        v, x0, x1, lab = dashed; y = base - v * pxb
+        for xx in range(x0, x1, 44): d.line((V(xx, y), V(min(xx + 26, x1), y)), fill=RED, width=7)
+        if lab: text(d, V(x0, y - 16), lab, f(INTER, 26), RED, 'ls')
+    if extra: extra(d, V)
+    out = HERE / 'backgrounds' / f'{name}.jpg'; im.save(out, quality=93); print('drew', out.name)
+GAM, DC = 9.067, 15.005
+bar_chart('chart_dc_vs_gaming', 'YEAR TO JAN 2023 · SALES BY MARKET', [(200, 560, GAM, YEL, 'GAMING', False), (700, 1060, DC, RED, 'DATA CENTRES', False)], 860, 36, xr=1140)
+# P53 / P54: last quarter reported 7.19, the forecast 11.00 as a dashed box and line, the actual 13.51 (same scale in both pictures)
+FB, FP = 880, 40
+fc = (800, 1120, 11.00, None, 'NEXT QUARTER|(FORECAST)', True)
+bar_chart('chart_forecast_a', 'NVIDIA\'S QUARTERLY SALES · 24 MAY 2023', [(300, 620, 7.19, YEL, 'LAST QUARTER|REPORTED', False), fc], FB, FP, dashed=(11.00, 640, 1180, 'FORECAST'), xr=1250)
+def bracket(d, V):   # the gap between the forecast line and the top of the actual bar
+    y0, y1 = FB - 13.51 * FP, FB - 11.00 * FP
+    d.line((V(1150, y0), V(1175, y0), V(1175, y1), V(1150, y1)), fill=RED, width=7)
+bar_chart('chart_forecast_b', 'NVIDIA\'S QUARTERLY SALES · 23 AUG 2023', [(300, 620, 7.19, YEL, 'LAST QUARTER|REPORTED', False), (800, 1120, 13.51, RED, 'NEXT QUARTER|(ACTUAL)', False)], FB, FP, dashed=(11.00, 640, 1180, 'FORECAST'), extra=bracket, xr=1250)
+# P66 S0-S1: research against profit, fiscal 2007-12 (4.86 : 1.98 = 2.45)
+bar_chart('chart_research_profit', 'FISCAL 2007-12 · THE CUDA YEARS', [(220, 560, 4.86, RED, 'RESEARCH', False), (700, 1040, 1.98, YEL, 'PROFIT', False)], 880, 100)

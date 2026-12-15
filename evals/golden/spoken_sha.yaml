@@ -1,0 +1,106 @@
+grader: spoken_sha
+agent: showrunner, cold-reviewer, fact-checker
+about: 'Which reviews stay current after a notes-only edit to script.md (15 Dec 2026, pipeline/qa/README.md). Cold review and viewer test follow the Spoken sha; the fact review needs the full Script sha.'
+cases:
+- id: s01
+  key: scorecard
+  edit: none
+  stamp: new
+  expect: current
+  about: 'nothing changed'
+- id: s02
+  key: scorecard
+  edit: header
+  stamp: new
+  expect: current-spoken
+  about: 'a header edit: the cold review stays current on the Spoken sha'
+- id: s03
+  key: scorecard
+  edit: sources
+  stamp: new
+  expect: current-spoken
+  about: 'a Sources edit'
+- id: s04
+  key: scorecard
+  edit: changes
+  stamp: new
+  expect: current-spoken
+  about: 'a Changes edit'
+- id: s05
+  key: scorecard
+  edit: note
+  stamp: new
+  expect: current-spoken
+  about: 'a picture-note edit (square brackets are not spoken)'
+- id: s06
+  key: scorecard
+  edit: spoken
+  stamp: new
+  expect: stale
+  about: 'a spoken word changed: stale'
+- id: s07
+  key: scorecard
+  edit: header
+  stamp: old
+  expect: stale
+  about: 'an old review with no Spoken sha: only the full sha counts'
+- id: s08
+  key: value_review
+  edit: sources
+  stamp: new
+  expect: stale
+  about: 'the viewer test reads the picture notes: it needs the full Script sha (review #3, 15 Dec 2026), a Sources edit makes it stale'
+- id: s09
+  key: value_review
+  edit: spoken
+  stamp: new
+  expect: stale
+  about: 'viewer test of other spoken text'
+- id: s10
+  key: fact_review
+  edit: sources
+  stamp: new
+  expect: stale
+  about: 'the fact review judges Sources too: it needs the full Script sha'
+- id: s11
+  key: fact_review
+  edit: header
+  stamp: new
+  expect: stale
+  about: 'a fact review is not rescued by a matching Spoken sha'
+- id: s12
+  key: fact_review
+  edit: none
+  stamp: new
+  expect: current
+  about: 'a fact review of this exact script'
+- id: s13
+  key: value_review
+  edit: note
+  stamp: new
+  expect: stale
+  about: 'a picture-note edit makes the viewer test stale: it reads the picture notes (review #3)'
+- id: s14
+  key: scorecard
+  edit: header
+  stamp: spokenonly
+  expect: unstamped
+  about: 'a review with a Spoken sha but no Script sha is never upgraded to current-spoken (review #8)'
+- id: s15
+  key: value_review
+  edit: none
+  stamp: spokenonly
+  expect: unstamped
+  about: 'the same for the viewer test (review #8)'
+- id: s16
+  key: scorecard
+  edit: inner
+  stamp: new
+  expect: stale
+  about: 'a [bracket] inside the spoken words is voiced, so changing it re-stamps (review #4)'
+- id: s17
+  key: scorecard
+  edit: none
+  stamp: new
+  expect: current
+  about: 'nothing changed: current on the full sha (control for s16)'

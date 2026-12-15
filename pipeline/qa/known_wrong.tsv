@@ -16,3 +16,4 @@
 \bwhether (it broke )?any law\b	N19	the 10-Q says U.S. law or NVIDIA's own policies (video 2)
 \bthat order has turned around\b	M22	compares different pairs (video 2)
 \bpublished since fiscal 2014\b	N19	the figures go back to fiscal 2014; nothing shows when NVIDIA began publishing them (video 2)
+\bfiscal \d{4}, the year to\b	F29	the same date said twice; say "in the year to <month year>" and put the fiscal label on screen (video 2)

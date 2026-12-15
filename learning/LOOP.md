@@ -43,3 +43,10 @@ Each retro is processed exactly once (its id goes in `learning/processed.txt`):
 
 ## 5. Upstream: projects teach the template
 Lessons marked `scope: general` collect in `learning/UPSTREAM.md`. `scripts/upstream.sh <template-repo-path>` opens a branch in the template with them. The template's skill-smith merges them, and `sync-to-projects` sends the improved skills to every repo.
+
+## 6. The production self-improvement loop (youtube-studio; added 14 Dec 2026, on trial)
+Every agent's handoff note ends with line 6, a **Suggestion** (from 15 Dec 2026; `channel/TEAM.md` section 4). The showrunner
+files each one, and each retro correction, in `evals/INBOX.md`. When Albert corrects something, the showrunner may add a
+same-day pointer (flaw ID + one line) to `channel/AGENT_STANDARDS.md` section 3 and the affected agent files. The coach works
+the inbox weekly (a manual row in `ops/SCHEDULES.md`), and within 7 days of any pointer locks it with a check or a golden case
+(`evals/README.md`); a new style rule needs Albert's yes. Nothing is changed by an agent in its own file.

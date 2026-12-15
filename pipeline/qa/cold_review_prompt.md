@@ -2,6 +2,13 @@
 
 Give this to a reviewer agent with a fresh context that has never seen the script. Replace `<video>` with the folder name.
 
+**Launching the review (showrunner, 14 Dec 2026, process audit rows 4 and 5; stamp at LAUNCH, not at save):** BEFORE you start the reviewer, run
+`python3 pipeline/qa/versions.py stamp content/<video>` and put its lines in the reviewer's brief: `Script sha: <12 hex>`, `Claims sha: <12 hex>`,
+`Revision: <git short sha>` and `Claims blob: <git blob id>` (the ledger as the reviewer is given it; `contract_check.py` lists the claims rows
+edited after it). The reviewer copies the four lines to the top of the saved file, then a line `Score: NN/100, fact integrity PASS|FAIL`.
+`contract_check.py` and `scripts/pre_albert.py` check the shas against the files now; `scripts/pre_albert.py` checks the verdict (85+ and
+PASS; `contract_check.py` checks the fact review's verdict only), so a review stamped when it was saved, or of an older draft, is refused.
+**Added 15 Dec 2026 (Spoken sha):** `versions.py stamp` now prints a fifth line, `Spoken sha: <12 hex>` (the sha of the spoken text alone). Put it in the brief too; the reviewer echoes FIVE lines (Script sha, Claims sha, Revision, Claims blob, Spoken sha) at the top of the saved file. This review judges the spoken text, so it stays current while the Spoken sha matches, even after a notes-only edit (header, Sources, Changes, picture notes) changed the Script sha; `pre_albert.py` prints which sha applied. Put your verdict on its own line: `Score: NN/100` and `Fact integrity: PASS` (or FAIL) at the start of a line; a re-run is appended and the last such line counts. Your fact-integrity line reads Sources, so the fact review still needs the full Script sha.
 ---
 You are reviewing a YouTube narration script cold, as a first-time listener would hear it.
 
@@ -14,7 +21,7 @@ real examples. Check the script against every entry in sections A, B and C, and 
 
 Read the whole script in your head, start to finish, as one passage. Then find every place where a real presenter
 would not say it that way, or where a sentence means something different from what it says:
-1. robotic or stacked lines (A);
+1. robotic or stacked lines (A); more than one storyteller, or sentences that do not lean on each other (F12, V13);
 2. AI-sounding writing (A);
 3. meaning slips (B);
 4. a script that contradicts itself (C);
@@ -24,6 +31,7 @@ would not say it that way, or where a sentence means something different from wh
 7. what the ear hears: a phrase that can be heard as a slip, a spoken list whose items don't join, one firm with two
    names in a sentence, an action given to the wrong subject, a word naming the thing not the business, a chapter
    with no bridge from the last (A: F26; B: M15-M19). Read each paragraph aloud in your head as a listener would.
+One fact said once per line: the same date or period said twice in a row ("fiscal 2026, the year to January 2026") is F29; the SAME FACT TWICE list of ai_tells must be empty.
 Also run `python pipeline/qa/ai_tells.py content/<video>/script.md` and use its numbers (rhythm, openers,
 self-answered questions, fake suspense, participial tails, AI-word density) as evidence, not verdicts. If an earlier
 version exists, run `python pipeline/qa/fact_diff.py git:<old rev>:content/<video>/script.md content/<video>/script.md`
@@ -50,4 +58,10 @@ Overall = the mean of 1-6. **The script passes at 85 or more, with fact integrit
 to send back and which stage they go to (outline, draft or line edit). After three rounds of fixes, stop and send the
 remaining issues to Albert instead of rewriting again.
 
-End with the scorecard table and a two-sentence verdict. Keep it under 1,000 words.
+End with the scorecard table and a two-sentence verdict. Keep the scored read under 1,000 words.
+
+**Part 1, before the scored read (added 14 Dec 2026, process audit row 3):** an exhaustive sweep, one flaw class at a time
+(SCRIPT_FLAWS A, B, C in order), listing EVERY instance with its line, not a sample: on video 2 three sampled rounds
+scored 80/83/83 and a later sweep found 38 REAL, including the same repeated date in six places. No word cap on Part 1.
+The showrunner attaches the outputs of `ai_tells.py` and `fact_diff.py` to your brief (you have no shell); if they are
+missing, say so in your first line. Start your report with the four stamp lines exactly as the brief gives them (Script sha, Claims sha, Revision, Claims blob), then the score line. If the brief has none, say so in your first line.

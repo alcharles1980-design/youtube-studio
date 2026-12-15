@@ -157,6 +157,50 @@ for sec in re.split(r"\n## ", spoken_md if 'spoken_md' in globals() else txt):
         retro = re.search(r"\b(letter|wrote|writes|later|looking back|reckoned|recalled|called it|said)\b", s_, re.I)
         if ys and not retro and not re.search(r"\b(from|between|since)\s+(1[89]\d\d|20\d\d)\b", s_):
             seen = max(seen, max(ys))
+# --- 14 Dec 2026, process audit row 3 (Albert on opening v1: "repeats the 2 dates") ---------------------------------
+# F29: one fact said twice in one sentence. Looks only for two date expressions that name the SAME period and sit side by
+# side in an appositive ("fiscal 2026, the year to January 2026"; "in 2025, the year to January 2026"; "5 March 2000, or
+# March 5, 2000"). Two different periods in one sentence ("from 2016 to the year to January 2026") are left alone.
+_M = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+_MN = {m: i for i, m in enumerate("January February March April May June July August September October November December".split(), 1)}
+_DEXPR = [
+    ('fiscal', rf"\bfiscal(?: year)? (\d{{4}})\b"),
+    ('yearto', rf"\b(?:the )?(?:year|twelve months|12 months) (?:to|ended|ending) (?:the )?(?:\d{{1,2}} )?({_M})(?: \d{{1,2}},?)? (\d{{4}})\b"),
+    ('full', rf"\b(?:(\d{{1,2}}) ({_M})|({_M}) (\d{{1,2}})),? (\d{{4}})\b"),
+    ('year', r"\b(?:in |during )?((?:19|20)\d\d)\b"),
+]
+_GAP = re.compile(r"^\s*(?:[,:(\u2013\u2014-]\s*)?(?:(?:or|that is|which (?:is|was|ran|ended)|known as|meaning|i\.e\.)\s*,?\s*)?(?:the\s+)?$", re.I)
+def _dates(s_):
+    out = []
+    for kind, pat in _DEXPR:
+        for m in re.finditer(pat, s_, re.I):
+            if kind == 'fiscal': key = ('fy', int(m.group(1)))
+            elif kind == 'yearto': key = ('end', _MN[m.group(1).title()], int(m.group(2)))
+            elif kind == 'full':
+                d, mo = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+                key = ('day', int(d), _MN[mo.title()], int(m.group(5)))
+            else: key = ('yr', int(m.group(1)))
+            out.append((m.start(), m.end(), kind, key))
+    # a plain year inside another expression is not a separate date
+    out = [x for x in out if not (x[2] == 'year' and any(o[2] != 'year' and o[0] <= x[0] and x[1] <= o[1] for o in out))]
+    return sorted(out)
+def same_fact_twice(s_):
+    hits = []
+    ds = _dates(s_)
+    for a, b in zip(ds, ds[1:]):
+        if not _GAP.match(s_[a[1]:b[0]]): continue
+        ka, kb = a[3], b[3]; kinds = {a[2], b[2]}
+        if 'yearto' in kinds and kinds & {'fiscal', 'year'} and kinds != {'yearto'}:
+            yt = ka if a[2] == 'yearto' else kb; other = kb if a[2] == 'yearto' else ka; okind = b[2] if a[2] == 'yearto' else a[2]
+            # a fiscal year is the SAME period only when its number is the year the period ends in (fiscal 2026 = the year to January 2026);
+            # a plain year is that end year or the year before it ("in 2025, the year to January 2026"), never the year after ("; in 2027")
+            if (okind == 'fiscal' and other[1] == yt[2]) or (okind == 'year' and other[1] in (yt[2], yt[2] - 1)): hits.append((a, b))
+        elif kinds == {'yearto'} and ka == kb: hits.append((a, b))
+        elif kinds == {'full'} and ka == kb: hits.append((a, b))
+    return hits
+print("\nSAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)")
+for s_ in sents:
+    for a, b in same_fact_twice(s_): print(f"  [F29] {s_[a[0]:b[1]]!r} in: {s_[:140]}")
 print("\nKNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)")
 import os
 _kw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_wrong.tsv")

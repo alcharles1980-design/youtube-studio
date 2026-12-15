@@ -28,14 +28,12 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-10 · In Claude cloud sessions the GitHub API is authenticated by the session proxy for attached repos: use curl, not gh (its GH_TOKEN is invalid); no PAT needed _(session/post-push, claude-opus-5-5)_
 - 2026-12-10 · Shallow clones don't track other branches: fetch with 'origin BR:BR' and widen remote.origin.fetch before switching _(session/post-push, claude-opus-5-5)_
 - 2026-12-10 · Workflows that write to other repos must be manual-only until the pilot passes, and skip quietly when their token is missing _(session/post-push, claude-opus-5-5)_
-- 2026-12-10 · bash -n checks only the FIRST file; an apostrophe inside a double-quoted ${var:+word} breaks parsing
-- 2026-12-10 · Nested heredocs with the same end marker cut the outer one short; xargs breaks on apostrophes (use sed)
+- 2026-12-10 · Shell: bash -n checks only the FIRST file; an apostrophe inside a double-quoted ${var:+word} breaks parsing; nested heredocs with the same end marker cut the outer one short; xargs breaks on apostrophes (use sed)
 - 2026-12-10 · Mature repos already have their own handover/decisions/learning: map them (adapter) rather than adding copies _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · Tests that read gitignored build outputs fail in a fresh clone: render first in CI or skip clearly _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · Installs must not carry the template's own state (skill backlog, decisions, feeds) into a new repo _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-10 · gitleaks-action on pull_request events needs pull-requests: read, or it fails with 'Resource not accessible by integration' _(v5.2-adapter, claude-opus-5-5)_
+- 2026-12-10 · gitleaks-action: on pull_request needs pull-requests: read (else 'Resource not accessible'); on push/PR it scans only that push's commits, so schedule a full-history scan _(v5.2-adapter)_
 - 2026-12-10 · Opt-in workflows must skip quietly when their secret is missing (seen twice: sync and claude-review) _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-10 · gitleaks-action on push/PR scans only that push's commits (1 commit here), not history: schedule a full-history scan _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · git core.hooksPath is per-clone config, not committed: switch it on at session start or fresh clones run without guardrails _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-12 · Upstream yt-* skills read ~/.claude/youtube/voice.md; repo keeps channel/voice.md, so run scripts/sync_voice.sh in a fresh workspace _(agent-team-setup, claude-opus-5-5)_
 - 2026-12-12 · A repo made from the template carries every other project's charters, feeds and cards; strip them in the first setup commit _(agent-team-setup, claude-opus-5-5)_
@@ -102,6 +100,9 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · my own one-line edit (SoftBank kept the money) widened the source; re-run the fact diff after any showrunner edit _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · the background style reference copies its own room into every scene: draw non-office scenes without it _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · do not git stash while agents are writing in the working tree _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · redrawing a real person from a text prompt drifts to a different face; when a likeness fails twice, use the approved reference drawing itself _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · each picture fix round created new small faults (edge clipping, a likeness regression): check every changed step's still for edges and likeness before handing back _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · the opening's hook mix came out at -13.4 LUFS: always measure and normalise hook_mix to -16 before rendering _(video/nvidia-jensen-huang, unknown)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -142,3 +143,7 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - NexLev's free plan is 50 calls a week across ALL its tools (not per tool); it ran out on 13 Dec 2026 and returns on 17 Dec. Plan transcript work around it; vidIQ transcripts cost 5 credits each.
 - A fix can make a new fault: after a review's fixes, a fresh agent reviews the fixes too, and every new test case is shown to FAIL with its fix removed (14 Dec 2026: 12 real findings, then 7 more in the fixes).
 - YouTube blocks full video pages from the cloud workspace (HTTP 429/403; list and search pages work on a good day). Read inside a video with `pipeline/research/watch_notes.py` (Gemini watches it; free allowance 20 requests a day, renewed at midnight Pacific). A result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved`.
+- 2026-12-15 · "The opening repeats the 2 dates, which is not very efficient or useful. Also, the bar runs off the screen. It's not in scale and has no purpose, ends up looking like a banner on the right side. Also, the presentation still feels like sentences being spoken and not joined up in a smooth delivery." -> F29, P22, V13 _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-15 · "The opening, the graphics, the animation is too less, too slow, not interesting, not captivating. It needs heavy user engagement captivation." -> P26 _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-15 · "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good the opening image should also feature the nvida logo too" -> P27 (logo request recorded in status.md; POLICY default is no logos) _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-15 · "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." -> NEW: process (agents not reading the repo's own rules first; AGENT_STANDARDS, First-every-run lines, hook regex widened) _(video/nvidia-jensen-huang, unknown)_

@@ -33,7 +33,7 @@ finished video to other storage: `content/README.md`.
 - `research/data/` : every pull of our own data, each with its manifest (`pipeline/facts/facts.py`; never edit a pull)
 - a `study.md` in `research/` : only if the video carries research of our own (copy `templates/video_study.md`; question and method before the result; the result is kept with `facts.py keep`)
 - `claims.yaml` (on trial): the claims ledger, filled BEFORE the outline and kept current to the final draft; its header is the field guide
-- `handoff/_note.md` (on trial): copy it for each handoff between stages (five lines)
+- `handoff/_note.md` (on trial): copy it for each handoff between stages (five lines; six from 15 Dec 2026)
 - `research/`, `voice/`, `audits/`, `drafts/`, `visuals/backgrounds/`: empty until their gate
 Opening test (gate 9): `python3 pipeline/render/engine/render_video.py content/<folder> WORK --opening`.
 Before the package goes to Albert (gate 11b): `python3 pipeline/publish/publish_prep.py content/<folder>` (captions and
