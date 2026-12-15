@@ -111,6 +111,7 @@ SPEC = [
  ]),
  dict(bg='two_buyers_dock', cam=(1.0, 1.12, 0.2, 0), steps=[                                      # n13 (was P19)
    [{'k': 'kin', 't': 'TWO BOARD MAKERS'}, {'k': 'bars', 'title': 'SHARE OF NVIDIA\'S 1997 SALES', 'items': [['STB', '63%', 63], ['DIAMOND', '31%', 31], ['THE REST', '6%', 6]], 'frac': 0.4},
+    {'k': 'stamp', 't': 'NEARLY ALL ITS SALES HUNG ON TWO BUYERS', 'c': 'red', 'x': 150, 'y': 880, 'r': -2, 'frac': 0.72},
     {'k': 'src', 't': 'Source: NVIDIA IPO prospectus, Risk Factors'}],
  ]),
  dict(bg='geforce_1999_v3', cam=(1.0, 1.12, 0.1, 0), steps=[                                      # n14 (was P20)
@@ -247,8 +248,10 @@ SPEC = [
  ]),
  dict(bg='chart_dc_vs_gaming', cam=(1.0, 1.04, 0, 0), steps=[                                                          # n40 (was P48) (chapter 3's last line; sweep fix: two bars to scale, c67 and c72)
    [{'k': 'kin', 't': 'FISCAL 2023'}, {'k': 'tag', 'a': 'GAMING', 'v': '$9.07B', 'x': 200, 'y': 320, 'frac': 0.2}, {'k': 'tag', 'a': 'DATA CENTRES', 'v': '$15.0B', 'x': 700, 'y': 120, 'red': True, 'frac': 0.3},
-    {'k': 'card', 'kick': 'FOR THE FIRST FULL YEAR', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1200, 'y': 300, 'frac': 0.4},
-    {'k': 'stamp', 't': 'IN ITS ANNUAL REPORTS, FROM FISCAL 2014', 'c': 'red', 'x': 1220, 'y': 640, 'r': -2, 'frac': 0.7}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check', 'frac': 0.35}],
+    {'k': 'card', 'kick': 'THAT SAME YEAR', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1200, 'y': 300, 'frac': 0.4}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check', 'frac': 0.35}],
+   [{'k': 'tag', 'a': 'GAMING', 'v': '$9.07B', 'x': 200, 'y': 320}, {'k': 'tag', 'a': 'DATA CENTRES', 'v': '$15.0B', 'x': 700, 'y': 120, 'red': True},
+    {'k': 'card', 'kick': 'FOR THE FIRST FULL YEAR', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1200, 'y': 300, 'frac': 0.5},
+    {'k': 'stamp', 't': 'IN ITS ANNUAL REPORTS, FROM FISCAL 2014', 'c': 'red', 'x': 1220, 'y': 640, 'r': -2, 'frac': 0.15}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check'}],
  ]),
  # ---------------- Chapter 4: The quarter it paid
  dict(bg='filing_on_desk_v2', cam=(1.0, 1.12, -0.2, 0), chapter=(4, 'THE QUARTER IT PAID'), steps=[            # n41 (was P49)
@@ -361,8 +364,8 @@ SPEC = [
  dict(bg='boardroom_neutral_v2', cam=(1.0, 1.1, 0, 0), steps=[                                                                                        # n64 (was P73)
    [{'k': 'card', 'kick': '8 NOV 2026', 'big': 'BOARD INVESTIGATION BEGINS', 'x': 960, 'y': 110}, {'k': 'src', 't': 'Source: NVIDIA 10-Q, signed 9 Dec 2026'}],
    [{'k': 'card', 'kick': 'IN PLAIN WORDS', 'big': '10-Q = QUARTERLY REPORT TO THE SEC', 'x': 960, 'y': 390},
-    {'k': 'paper', 'journal': 'NVIDIA 10-Q · quarter to 25 Oct 2026', 'title': 'A RELATIONSHIP WITH A FORMER EXECUTIVE<br>OF A CUSTOMER', 'authors': 'The customer\'s name is blanked here', 'frac': 0.3},
-    {'k': 'card', 'kick': 'WHAT IT EXAMINES', 'big': 'U.S. LAW AND<br>NVIDIA\'S POLICIES', 'x': 960, 'y': 690, 'frac': 0.75}],
+    {'k': 'paper', 'journal': 'NVIDIA 10-Q · quarter to 25 Oct 2026', 'title': 'A RELATIONSHIP WITH A FORMER EXECUTIVE<br>OF A CUSTOMER', 'authors': 'The customer\'s name is blanked here', 'frac': 0.3}],
+   [{'k': 'card', 'kick': 'THE QUESTION', 'big': 'DID IT BREAK<br>U.S. LAW OR NVIDIA\'S POLICIES?', 'x': 960, 'y': 390}, {'k': 'src', 't': 'Source: NVIDIA 10-Q, signed 9 Dec 2026'}],
  ]),
  # n65 (was P74) (round 2): the resignation alone on a plain dated document first (a cover over the picture), then a hard cut to Kress with her name card and INTERIM CEO
  dict(bg='interim_desk_v4', cam=(1.0, 1.1, 0.2, 0), steps=[                                                                                                 # P74
@@ -386,7 +389,8 @@ SPEC = [
  # ---------------- Payoff
  dict(bg='three_cards_v3', cam=(1.0, 1.1, 0, 0), chapter=(0, 'THE PAYOFF'), steps=[                                                                                     # n69 (was P78)
    [{'k': 'kin', 't': 'THE THREE BETS ARE IN THE FILINGS', 'frac': 0.1}, {'k': 'card', 'kick': 'THREE TIMES', 'big': 'PAID FIRST, BEFORE THE SALES CAME', 'x': 110, 'y': 700, 'frac': 0.5}],
-   [{'k': 'kin', 't': '2023: ONE QUARTER'}, {'k': 'stamp', 't': 'ONE QUARTER BEAT ITS OWN FORECAST', 'c': 'ink', 'x': 100, 'y': 330, 'r': -3, 'frac': 0.3}, {'k': 'stamp', 't': '31x IN NINE YEARS', 'c': 'red', 'x': 900, 'y': 860, 'r': -3, 'big': True, 'frac': 0.7}],
+   [{'k': 'kin', 't': '2023: ONE QUARTER'}, {'k': 'stamp', 't': 'ONE QUARTER BEAT NVIDIA\'S OWN FORECAST', 'c': 'ink', 'x': 100, 'y': 330, 'r': -3, 'frac': 0.3}],
+   [{'k': 'kin', 't': 'NINE YEARS'}, {'k': 'stamp', 't': 'YEARLY SALES UP 31x', 'c': 'red', 'x': 900, 'y': 860, 'r': -3, 'big': True, 'frac': 0.4}],
  ]),
  dict(bg='nine_months_v6', cam=(1.0, 1.03, 0, 0), steps=[                                                                                                                      # n70 (was P79) (round 2: the stacks are drawn to scale, 98 and 72 coins = 0.735, labelled)
    [{'k': 'card', 'kick': 'NINE MONTHS TO 25 OCT 2026', 'big': '$293.7B', 'x': 170, 'y': 90}, {'k': 'tag', 'a': 'ALL OF FISCAL 2026', 'v': '$215.9B', 'x': 640, 'y': 330, 'frac': 0.4},
