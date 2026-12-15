@@ -3380,3 +3380,33 @@ cases:
 
     - [ ] Viewer test **Albert (1 Jan 2099):** "yes"'
   about: a date in the future is not his word (F2)
+- id: n20a
+  script:
+  - For the first time, the company's annual revenue passed 100 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - For the first time, the company's annual revenue passed 100 billion dollars
+    value: 100000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+    first_contradicted_at: quarter
+  expect: 'WARN: N20'
+  about: "INBOX i001 / N20, grader contract_check: a first-time claim backed by a row that records a finer level (quarter) contradicting it, with the unit not said, warns (fails from the voice stage)"
+- id: n20b
+  script:
+  - For the first time, in a single quarter, the company's revenue passed 100 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - For the first time, in a single quarter, the company's revenue passed 100 billion dollars
+    value: 100000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+    first_contradicted_at: quarter
+  expect: PASS
+  about: "INBOX i001 / N20: the same line with the unit said aloud passes"

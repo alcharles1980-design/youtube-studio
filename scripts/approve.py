@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""Albert's word, written down once, in one form, with a ledger (setup review, 14 Dec 2026; QUALITY_STANDARD "his own words only").
+"""Albert's word, written down once, in one form, with a ledger (setup review, 14 Dec 2026, round 2 on 15 Dec; QUALITY_STANDARD "his own words only").
 
 On 14 Dec the pilot opening's approval was never written down and a box was closed with an agent-written reason. This tool is the only way
 his word reaches a status page:
 
-  python3 scripts/approve.py record content/<folder> --box "<text that matches ONE box>" --words "<Albert's exact words>" [--date "14 Dec 2026"] [--source "chat, 14 Dec 22:42 ET"]
-      writes  **Albert (D Mon YYYY):** "his words"  on that box of status.md (the form scripts/engine.py albert_word reads; contract_check GATE-4 and
-      scripts/review.py read it too), ticks the box when it is one of his own ([ ] -> [x]), and appends a row to memory/APPROVALS.md
-      (an append-only ledger: date, video, box, words, source). A refusal or deferral ("no", "not yet", "wait") is NOT recorded as a yes.
+  python3 scripts/approve.py record content/<folder> --box "<text that matches ONE box of his>" --words "<Albert's exact words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no]
+      yes (the default): writes  **Albert (D Mon YYYY):** "his words"  on that box of status.md (the form scripts/engine.py albert_word reads; contract_check and
+      scripts/review.py read it too), ticks the box ([ ] -> [x]) and appends a row to memory/APPROVALS.md (an append-only ledger: date, video, box (our label),
+      his words, yes/no, source).
+      --no: writes  **Albert (D Mon YYYY, no):** "his words"  on the box, leaves it unticked, and adds a ledger row marked no (his refusal or his choice against).
+      Refuses: words with fewer than two letters; no --source; a box that is not one of Albert's (no **Albert** in it); a box that does not exist or matches more
+      than one; a yes made of "no", "not yet", "wait" and the like (record it with --no). "Yes" and "Do it" are real answers and are accepted.
   python3 scripts/approve.py ask content/<folder> --box "<text of ONE box of his>" --question "<the one question>"
       marks that box "(asked <date>)" (an older question on it is replaced, never two open) and prints the exact message to send Albert: one box, one question,
       one phone screen. Refuses a box that is not his, one that already carries his word, a question with more than one question mark, or one over 600 characters.
-      His answer is then written with `record` (post-mortem N16: on 14 Dec he was once asked four things at once).
+      His answer is then written with `record` (post-mortem N16: on 14 Dec he was once asked four things at once). A question of his is not an approval.
   python3 scripts/approve.py check [content/<folder> ...]
-      FAILS (exit 1) when a status page carries Albert's word in that form that is not in the ledger (so a word cannot be typed in by hand), or when the
-      ledger has a row for a page whose text no longer carries it. Default: every content/*/status.md.
-  python3 scripts/approve.py list [content/<folder>]     the ledger rows
+      FAILS (exit 1) when (a) a status page carries Albert's word, in either form, that the ledger does not hold (so a word cannot be typed in by hand), or (b) the
+      ledger has a row whose words are no longer on the page or in the file its source column names. A row edited after the fact is caught by the repo-wide
+      append-only check (tests/test_append_only.py, contract C4), not here. Default: every content/*/status.md.
+  python3 scripts/approve.py list [content/<folder>] [--since DAYS]     the ledger rows (date, video, box, words); --since 7 = the last seven days
   python3 scripts/approve.py --help
 
-Dates are Albert's day (scripts/clock.py). The words are his: never reword them; mark our reading separately."""
+Dates are Albert's day (scripts/clock.py). The words are his: never reword them; our own label for the box is marked as ours in the ledger."""
 import pathlib, re, sys
 DEFER = re.compile(r"^\W*(no|nope|not yet|not now|not sure|wait|later|hold on|hold|pending|maybe|undecided|no thanks|don't|do not|stop)\b[\s\S]{0,40}$", re.I)   # a short answer that starts with a refusal or a deferral ("not yet, wait") is not a yes either
 
@@ -27,13 +31,17 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import clock  # noqa: E402
 
 LEDGER = ROOT / 'memory/APPROVALS.md'
-HEAD = ('# Albert\'s approvals: an append-only ledger (setup review, 14 Dec 2026)\n\n'
+HEAD = ('# Albert\'s approvals: an append-only ledger (setup review, 14 Dec 2026; rebuilt 15 Dec 2026)\n\n'
         'One row each time Albert\'s own words approve, decide or refuse something on a video. Written by `python3 scripts/approve.py record`; '
-        '`approve.py check` fails when a status page carries his word that is not here. Never edit or delete a row: add a correcting row. '
-        'The words are exactly his; anything of ours is marked "our reading" elsewhere.\n\n'
-        '| date | video | box | his words | source |\n|---|---|---|---|---|\n')
+        '`approve.py check` fails when a status page carries his word that is not here, or a row\'s words are no longer where its source says. '
+        'Never edit or delete a row: add a correcting row (the repo-wide append-only check, tests/test_append_only.py, fails an edited row). '
+        'His words are character for character as the source holds them; the column "box (our label)" is OUR label for what he answered, not his; '
+        '"yes/no": yes = he approved or decided it, no = he refused or chose against it. A question of his is not an approval and is not here.\n\n'
+        '| date | video | box (our label) | his words | yes/no | source |\n|---|---|---|---|---|---|\n')
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
-FORM = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\):\*\*[ \t]*["“]([^"“”]+)["”]')
+MON = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'
+# contract C2: yes = **Albert (15 Dec 2026):** "words"   no = **Albert (15 Dec 2026, no):** "words"
+FORM = re.compile(r'\*\*Albert \((\d{1,2}) ' + MON + r' (\d{4})(, no)?\):\*\*[ \t]*["“]([^"“”]+)["”]')
 
 
 def die(msg, code=2):
@@ -48,24 +56,28 @@ def eng():
 def norm(t): return ' '.join(str(t).lower().split())
 
 
+def squash(t): return ' '.join(str(t).split())
+
+
 def cell(t): return str(t).replace('|', '/').replace('\n', ' ').strip()
 
 
 def ledger_rows():
+    """The rows of memory/APPROVALS.md. The words come back WITHOUT the quotation marks the ledger puts around them (R9: the dedupe compared quoted with unquoted)."""
     rows = []
     for line in LEDGER.read_text().splitlines() if LEDGER.exists() else []:
         if not line.startswith('| ') or line.startswith('| date') or set(line) <= set('|- '): continue
         c = [x.strip() for x in line.strip().strip('|').split(' | ')]
-        if len(c) >= 4: rows.append(dict(date=c[0], video=c[1], box=c[2], words=c[3], source=c[4] if len(c) > 4 else ''))
+        if len(c) >= 6: rows.append(dict(date=c[0], video=c[1], box=c[2], words=c[3].strip('"“” '), yn=c[4], source=c[5]))
     return rows
 
 
-def ledger_add(date, video, box, words, source):
-    """Append one row (never edits an old one). -> False when the same date, video, box and words are already there."""
-    if any(r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and norm(r['box']) == norm(box) for r in ledger_rows()): return False
+def ledger_add(date, video, box, words, source, yn='yes'):
+    """Append one row (never edits an old one). -> False when the same date, video, words and answer are already there (one row per approval)."""
+    if any(r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn for r in ledger_rows()): return False
     t = LEDGER.read_text() if LEDGER.exists() else HEAD
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    LEDGER.write_text(t.rstrip('\n') + '\n' + f'| {date} | {cell(video)} | {cell(box)[:90]} | "{cell(words)}" | {cell(source)} |\n')
+    LEDGER.write_text(t.rstrip('\n') + '\n' + f'| {date} | {cell(video)} | {cell(box)[:90]} | "{cell(words)}" | {yn} | {cell(source)} |\n')
     return True
 
 
@@ -76,65 +88,70 @@ def folder_of(arg):
     return p.resolve()
 
 
-def record(a):
+def parse(a, valued, flags=()):
     opt, pos, i = {}, [], 0
     while i < len(a):
-        if a[i] in ('--box', '--words', '--date', '--source'):
+        if a[i] in valued:
             if i + 1 >= len(a): die(f'{a[i]} needs a value')
             opt[a[i][2:]] = a[i + 1]; i += 2
+        elif a[i] in flags: opt[a[i][2:]] = True; i += 1
         elif a[i].startswith('--'): die(f'unknown option {a[i]}. See: python3 scripts/approve.py --help')
         else: pos.append(a[i]); i += 1
-    if len(pos) != 1 or not opt.get('box') or not opt.get('words'): die('usage: approve.py record content/<folder> --box "<box text>" --words "<his words>" [--date "14 Dec 2026"] [--source "..."]')
+    return opt, pos
+
+
+def boxes(lines, text):
+    hits = []
+    for n, line in enumerate(lines):
+        b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', line)
+        if b and norm(text) in norm(b.group(4)): hits.append(n)
+    return hits
+
+
+def record(a):
+    opt, pos = parse(a, ('--box', '--words', '--date', '--source'), ('--no',))
+    if len(pos) != 1 or not opt.get('box') or not opt.get('words'): die('usage: approve.py record content/<folder> --box "<box text>" --words "<his words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no]')
+    if not str(opt.get('source', '')).strip() or len(re.findall(r'\w', opt.get('source', ''))) < 6: die('--source is required: where and when he said it (for example "chat, 15 Dec 2026 09:40 ET"). Words with no source are not recorded.')
+    no = bool(opt.get('no'))
     e = eng(); folder = folder_of(pos[0])
     words = ' '.join(opt['words'].split()).replace('"', "'").replace('“', "'").replace('”', "'")
-    if not words.strip("' "): die('his words are empty')
-    if e.NOT_A_YES.match(words) or DEFER.match(words): die(f'"{words}" is a refusal or a deferral, not a yes: it is not recorded as his approval. Write it on the box as a plain note instead.')
+    if len(re.findall(r'[^\W\d_]', words)) < 2: die(f'his words need at least two letters (got "{words}"): "..." or an empty answer is not a word of his.')
+    if not no and (e.NOT_A_YES.match(words) or DEFER.match(words)): die(f'"{words}" is a refusal or a deferral, not a yes: it is not recorded as his approval. Record it with --no (it is written **Albert (date, no):** and the box stays open).')
     d = opt.get('date') or clock.day_text()
-    m = re.match(r'^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$', d)
+    m = re.match(r'^(\d{1,2}) ' + MON + r' (\d{4})$', d)
     if not m: die('--date is written like 14 Dec 2026')
     import datetime
     try: dd = datetime.date(int(m.group(3)), MONTHS.index(m.group(2)) + 1, int(m.group(1)))
     except ValueError: die(f'{d} is not a real date')
     if dd > clock.today(): die(f'{d} is in the future (today is {clock.day_text()}): his word cannot be dated ahead')
-    lines = (folder / 'status.md').read_text().split('\n'); hits = []
-    for n, line in enumerate(lines):
-        b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', line)
-        if b and norm(opt['box']) in norm(b.group(4)): hits.append(n)
+    lines = (folder / 'status.md').read_text().split('\n'); hits = boxes(lines, opt['box'])
     if len(hits) != 1:
         print(f'approve: --box must match exactly one box; it matched {len(hits)}.', file=sys.stderr)
         for n in hits[:8]: print(f'  line {n + 1}: {lines[n][:110]}', file=sys.stderr)
         sys.exit(2)
     n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
-    form = f'**Albert ({d}):** "{words}"'
-    if FORM.search(b.group(4)) and norm(words) in norm(b.group(4)): die('that word is already on this box')
-    text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4)) if e.ALBERT.search(b.group(4)) else b.group(4)       # the question is answered
-    mark = 'x' if (b.group(2) == ' ' and e.ALBERT.search(b.group(4))) else b.group(2)
+    if not e.ALBERT.search(b.group(4)): die(f'that box is not one of Albert\'s (no **Albert** in its text): an agent does that work, and his word is not written on it. Line {n + 1}: {lines[n][:100]}')
+    form = f'**Albert ({d}{", no" if no else ""}):** "{words}"'
+    if any(norm(words) == norm(x.group(5)) and (x.group(4) is not None) == no for x in FORM.finditer(b.group(4))): die('that word is already on this box')
+    if no and b.group(2) in 'xX': die('that box is already ticked with a yes: his "no" now is a change of mind. Tell the lead; nothing was changed.')
+    text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4))                                    # the question is answered
+    mark = 'x' if (not no and b.group(2) == ' ') else b.group(2)
     lines[n] = f'{b.group(1)}{mark}{b.group(3)}{text.rstrip()} {form}'
-    if not e.albert_word(lines[n]): die('internal: the line written is not read back as his word; nothing was changed')
+    if not no and not e.albert_word(lines[n]): die('internal: the line written is not read back as his word; nothing was changed')
     (folder / 'status.md').write_text('\n'.join(lines))
-    src = opt.get('source') or f'recorded by approve.py, {clock.stamp()}'
     box = re.sub(r'[`*]', '', b.group(4))[:90]
-    added = ledger_add(d, folder.name, box, words, src)
-    print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + (' (box ticked)' if mark != b.group(2) else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
+    added = ledger_add(d, folder.name, box, words, opt['source'].strip(), 'no' if no else 'yes')
+    print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + (' (box ticked)' if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
     return 0
 
 
 def ask(a):
-    opt, pos, i = {}, [], 0
-    while i < len(a):
-        if a[i] in ('--box', '--question'):
-            if i + 1 >= len(a): die(f'{a[i]} needs a value')
-            opt[a[i][2:]] = a[i + 1]; i += 2
-        elif a[i].startswith('--'): die(f'unknown option {a[i]}. See: python3 scripts/approve.py --help')
-        else: pos.append(a[i]); i += 1
+    opt, pos = parse(a, ('--box', '--question'))
     if len(pos) != 1 or not opt.get('box') or not opt.get('question'): die('usage: approve.py ask content/<folder> --box "<box text>" --question "<the one question>"')
     q = ' '.join(opt['question'].split())
     if q.count('?') > 1: die('one question only: that is more than one. Albert reads on a phone; ask the others in later messages.')
     if len(q) > 600: die(f'the question is {len(q)} characters: one phone screen is 600 or fewer. Say it shorter, put the detail in a file.')
-    e = eng(); folder = folder_of(pos[0]); lines = (folder / 'status.md').read_text().split('\n'); hits = []
-    for n, line in enumerate(lines):
-        b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', line)
-        if b and norm(opt['box']) in norm(b.group(4)): hits.append(n)
+    e = eng(); folder = folder_of(pos[0]); lines = (folder / 'status.md').read_text().split('\n'); hits = boxes(lines, opt['box'])
     if len(hits) != 1: die(f'--box must match exactly one box; it matched {len(hits)}.')
     n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
     if not e.ALBERT.search(b.group(4)): die('that box is not one of Albert\'s (no **Albert** in it): an agent does that work; nothing to ask.')
@@ -146,24 +163,57 @@ def ask(a):
     return 0
 
 
+SOURCE_PATH = re.compile(r'(?:memory|channel|content|sessions|handoff)/[A-Za-z0-9_./-]+\.md')
+
+
+def row_places(r):
+    """The texts a ledger row's words must still be in: the video's status page and every file its source column names (and the archive a memory file rolls into)."""
+    out = []
+    page = ROOT / 'content' / r['video'] / 'status.md'
+    if page.is_file(): out.append(page)
+    for path in SOURCE_PATH.findall(r['source']):
+        f = ROOT / path
+        if f.is_file(): out.append(f)
+        if path.startswith('memory/') and (ROOT / 'memory/ARCHIVE.md').is_file(): out.append(ROOT / 'memory/ARCHIVE.md')
+    return out
+
+
 def check(a):
     folders = [folder_of(x) for x in a] if a else [p.parent for p in sorted(ROOT.glob('content/*/status.md')) if not p.parent.name.startswith('_')]
     rows = ledger_rows(); bad = []; n = 0
     for f in folders:
         text = (f / 'status.md').read_text()
         for m in FORM.finditer(text):
-            n += 1; d = f'{m.group(1)} {m.group(2)} {m.group(3)}'; w = m.group(4).strip()
-            if not any(r['video'] == f.name and r['date'] == d and norm(w).strip('"\' ') == norm(r['words']).strip('"\' ') for r in rows):
-                bad.append(f'{f.name}/status.md: **Albert ({d}):** "{w[:60]}" is not in memory/APPROVALS.md (if it is his real word: python3 scripts/approve.py record ...; if not, take it off the page)')
+            n += 1; d = f'{m.group(1)} {m.group(2)} {m.group(3)}'; w = m.group(5).strip(); yn = 'no' if m.group(4) else 'yes'
+            if not any(r['video'] == f.name and r['date'] == d and r['yn'] == yn and norm(w) == norm(r['words']) for r in rows):
+                bad.append(f'{f.name}/status.md: **Albert ({d}{", no" if yn == "no" else ""}):** "{w[:60]}" is not in memory/APPROVALS.md (if it is his real word: python3 scripts/approve.py record ...; if not, take it off the page)')
+    for r in rows:                                     # the reverse check: a row whose words are no longer where its source says
+        if r['video'] not in [f.name for f in folders] and a: continue
+        places = row_places(r)
+        if not places: bad.append(f"memory/APPROVALS.md: the row of {r['date']} ({r['video']}, \"{r['words'][:40]}\") names no file that exists, so its words cannot be found again (source: {r['source'][:60]})"); continue
+        w = squash(r['words'])
+        if not any(w in squash(p.read_text()) for p in places):
+            names = [str(p.relative_to(ROOT)) for p in places]
+            bad.append(f"memory/APPROVALS.md: the row of {r['date']} ({r['video']}) holds \"{r['words'][:50]}\" but {' and '.join(names)[:120]} no longer carries those words: the page or the row was edited")
     if bad:
-        print('FAIL: Albert\'s word on a status page that the ledger does not hold:'); [print('  ' + b) for b in bad]; return 1
-    print(f'approve check: {n} word(s) on {len(folders)} status page(s), all in memory/APPROVALS.md ({len(rows)} ledger rows)'); return 0
+        print('FAIL: Albert\'s words and the ledger do not agree:'); [print('  ' + b) for b in bad]; return 1
+    print(f'approve check: {n} word(s) on {len(folders)} status page(s), all in memory/APPROVALS.md, and every one of its {len(rows)} rows is still found where its source says'); return 0
 
 
 def lst(a):
+    opt, pos = parse(a, ('--since',))
     rows = ledger_rows()
-    if a: rows = [r for r in rows if r['video'] == folder_of(a[0]).name]
-    for r in rows: print(f"{r['date']}  {r['video'][:34]:34}  \"{r['words'][:60].strip(chr(34))}\"  [{r['box'][:50]}]")
+    if pos: rows = [r for r in rows if r['video'] == folder_of(pos[0]).name]
+    if opt.get('since'):
+        try: days = int(opt['since'])
+        except ValueError: die('--since is a number of days, like --since 7')
+        import datetime
+        limit = clock.today() - datetime.timedelta(days=days)
+        def day(r):
+            m = re.match(r'^(\d{1,2}) ' + MON + r' (\d{4})$', r['date'])
+            return datetime.date(int(m.group(3)), MONTHS.index(m.group(2)) + 1, int(m.group(1))) if m else datetime.date.min
+        rows = [r for r in rows if day(r) >= limit]
+    for r in rows: print(f"{r['date']}  {r['video'][:34]:34}  [{r['box'][:50]}]  {r['yn']}: \"{r['words'][:70]}\"")
     print(f'{len(rows)} row(s)'); return 0
 
 

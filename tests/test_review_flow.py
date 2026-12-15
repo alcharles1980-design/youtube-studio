@@ -1,56 +1,87 @@
 #!/usr/bin/env python3
-"""review.py: launch refuses, save checks (14 Dec 2026, setup review). Runs in a scratch git repo copied from this one."""
-import json, pathlib, shutil, subprocess, sys, tempfile
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / 'content/2026-12-14-nvidia-jensen-huang'
+"""review.py: launch refuses, save checks, rounds are counted, Albert's word allows ONE more round (setup review round 2, 15 Dec 2026; R1-R8, R25).
+Runs in a scratch git repo copied from this one, with its own small gate_log fixture. Each check fails when its feature is removed (mutations run by the builder)."""
+import csv, json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from review_fixture import Scratch, git, sh
 bad = []
 def ok(c, m):
     if not c: bad.append(m)
-def sh(args, cwd, **k): return subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=300, **k)
-def git(cwd, *a): return sh(['git', '-c', 'user.email=t@t', '-c', 'user.name=t', *a], cwd)
-def rec_of(c):
-    fs = sorted((c / 'audits/_launch').glob('*fact*.json'), key=lambda f: f.stat().st_mtime)
-    return json.loads(fs[-1].read_text())
-def rv(S, *a): return sh([sys.executable, 'scripts/review.py', *a], S)
-tmp = pathlib.Path(tempfile.mkdtemp()); S = tmp / 'r'
+T = Scratch(); S, c = T.S, T.c
 try:
-    S.mkdir()
-    for d in ('scripts', 'pipeline', 'ops', 'channel', 'evals', 'memory', 'learning', '.claude'):
-        shutil.copytree(ROOT / d, S / d, ignore=shutil.ignore_patterns('__pycache__', '*.mp4', '*.wav'))
-    c = S / 'content/x'; (c / 'visuals').mkdir(parents=True); (c / 'audits').mkdir()
-    for f in ('script.md', 'claims.yaml', 'status.md', 'brief.md'): shutil.copy(SRC / f, c / f)
-    for f in ('spec.py', 'hook_page.py'): shutil.copy(SRC / 'visuals' / f, c / 'visuals' / f)
-    git(S, 'init', '-q'); git(S, 'add', '-A'); git(S, 'commit', '-qm', 's')
-    # 1. uncommitted change to script.md: refused
-    (c / 'script.md').write_text((c / 'script.md').read_text() + '\nextra\n')
-    r = rv(S, 'launch', 'fact', 'content/x', '--draft', '1'); ok(r.returncode != 0 and 'uncommitted' in r.stderr + r.stdout, 'launch must refuse uncommitted script.md')
-    git(S, 'checkout', 'content/x/script.md')
-    # 2. launch, then a report with a wrong stamp is rejected
-    r = rv(S, 'launch', 'fact', 'content/x', '--draft', '1'); ok(r.returncode == 0 and 'Script sha:' in r.stdout, 'launch fact works: ' + (r.stderr or r.stdout)[-200:])
-    rec = rec_of(c); rep = S / rec['report']
-    lines = [l.strip() for l in r.stdout.splitlines() if l.strip().split(':')[0] in ('Script sha', 'Claims sha', 'Revision', 'Claims blob', 'Spoken sha', 'Screen sha', 'Scope')]
-    ok(len(lines) == 7, f'brief shows six stamp lines and Scope, got {len(lines)}')
-    rep.write_text('\n'.join(lines).replace('Script sha: ', 'Script sha: 000000000000 #') + '\nFact integrity: PASS\nSuggestion: none\n')
-    r = rv(S, 'save', 'fact', 'content/x'); ok(r.returncode != 0, 'wrong Script sha must be rejected')
-    # 3. MISSING INPUTS report is rejected (relaunch)
-    r = rv(S, 'launch', 'fact', 'content/x', '--draft', '1', '--relaunch'); ok(r.returncode == 0, 'relaunch: ' + (r.stderr or r.stdout)[-200:])
-    rec = rec_of(c); rep = S / rec['report']
-    rep.write_text('\n'.join(lines) + '\nMISSING INPUTS: ai_tells output\n')
-    r = rv(S, 'save', 'fact', 'content/x'); ok(r.returncode != 0 and 'MISSING' in (r.stderr + r.stdout).upper(), 'MISSING INPUTS report must be rejected')
-    # 4. good report but another file changed: rejected
-    r = rv(S, 'launch', 'fact', 'content/x', '--draft', '1', '--relaunch'); rec = rec_of(c); rep = S / rec['report']
-    rep.write_text('\n'.join(lines) + '\nFact integrity: PASS\nSuggestion: none\n'); (c / 'brief.md').write_text('changed by the reviewer\n')
-    r = rv(S, 'save', 'fact', 'content/x'); ok(r.returncode != 0 and 'brief.md' in r.stderr + r.stdout, 'a changed brief.md must reject the review: ' + (r.stderr + r.stdout)[-200:])
-    git(S, 'checkout', 'content/x/brief.md')
-    # 5. clean save passes and logs a row
-    r = rv(S, 'launch', 'fact', 'content/x', '--draft', '1', '--relaunch'); rec = rec_of(c); rep = S / rec['report']
-    rep.write_text('\n'.join(lines) + '\nFact integrity: PASS\nSuggestion: none\n')
-    r = rv(S, 'save', 'fact', 'content/x'); ok(r.returncode == 0 and 'PASS' in r.stdout, 'clean save: ' + (r.stderr + r.stdout)[-300:])
-    ok('fact' in (S / 'evals/gate_log.csv').read_text().splitlines()[-1], 'save logs a gate_log row')
-    # 6. the 4th scored round is refused without Albert's word
-    for i in range(1, 5): (c / 'audits' / f'2026-12-14_scorecard_draft{i}.md').write_text('x\n')
-    git(S, 'add', '-A'); git(S, 'commit', '-qm', 'r')
-    r = rv(S, 'launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 3 and 'Albert' in r.stderr + r.stdout, f'4th scored round needs Albert (rc {r.returncode})')
-finally: shutil.rmtree(tmp, ignore_errors=True)
+    # ---- launch refusals (R6): every uncommitted change in the video folder outside audits/, and in the files the reviewer is told to read
+    for f, what in (('script.md', 'script'), ('status.md', 'status page (outside audits/)'), ('metadata.json', 'metadata')):
+        p = c / f; old = p.read_text(); p.write_text(old + '\nextra\n')
+        r = T.rv('launch', 'fact', 'content/x', '--draft', '1'); ok(r.returncode != 0 and 'uncommitted' in r.stderr and f in r.stderr, f'launch must refuse an uncommitted {what}: ' + r.stderr[-150:])
+        p.write_text(old)
+    p = S / 'pipeline/qa/fact_review_prompt.md'; old = p.read_text(); p.write_text(old + '\nx\n')
+    r = T.rv('launch', 'fact', 'content/x', '--draft', '1'); ok(r.returncode != 0 and 'fact_review_prompt.md' in r.stderr, 'launch must refuse an uncommitted prompt the reviewer is told to read'); p.write_text(old)
+    # ---- launch works; the tool outputs carry the kind and the round (R7); a tracked output is never overwritten
+    r = T.rv('launch', 'fact', 'content/x', '--draft', '1'); ok(r.returncode == 0 and 'Script sha:' in r.stdout, 'launch fact: ' + (r.stderr or r.stdout)[-300:])
+    rec = T.rec('fact'); brief = r.stdout; lines = T.stamp_lines(brief)
+    ok(len(lines) == 7 and lines[-1] == 'Scope: full', f'the brief gives the stamp block (six lines and Scope): {lines}')
+    ok(all('fact_draft1_round1' in v for v in rec['tools'].values()), 'tool outputs are named with the kind, draft and round: ' + str(list(rec['tools'].values())[:2]))
+    ok(rec.get('head') and len(rec['head']) == 40, 'launch records HEAD')
+    tool = S / rec['tools']['ai_tells']; tool.write_text('tracked evidence of an earlier review\n'); T.commit('evidence')
+    r = T.rv('launch', 'fact', 'content/x', '--draft', '1', '--relaunch')
+    ok(tool.read_text() == 'tracked evidence of an earlier review\n', 'a tracked tool output must never be overwritten'); ok(r.returncode == 0 and any(p.name.endswith('_v2.txt') for p in (c / 'audits').glob('*ai_tells*')), 'the new output gets another name: ' + r.stderr[-200:])
+    rec = T.rec('fact'); brief = r.stdout; lines = T.stamp_lines(brief); rep = S / rec['report']
+    def save(text, *extra):
+        rep.write_text(text); return T.rv('save', 'fact', 'content/x', *extra)
+    def relaunch():
+        global rec, brief, lines, rep
+        r = T.rv('launch', 'fact', 'content/x', '--draft', '1', '--relaunch'); assert r.returncode == 0, r.stderr[-300:]
+        rec = T.rec('fact'); brief = r.stdout; lines = T.stamp_lines(brief); rep = S / rec['report']
+    good = lambda **k: T.good_fact_report(brief, **k)
+    # ---- save: a wrong stamp is rejected AND logged as a round (R2)
+    r = save(good().replace('Script sha: ', 'Script sha: 000000000000 #', 1)); ok(r.returncode == 4 and 'stamp' in r.stderr, 'a wrong stamp must be rejected: ' + r.stderr[-200:])
+    n = [x for x in T.rows() if x['kind'] == 'fact' and x['verdict'] == 'REJECTED']; ok(len(n) == 1 and n[0]['report_sha256'], 'a rejected save is logged as a round, with its sha256')
+    relaunch(); r = save(good(extra='MISSING INPUTS: ai_tells output\n')); ok(r.returncode == 4 and 'MISSING' in r.stderr.upper(), 'a report with valid stamp lines, all headings AND a verdict that also says MISSING INPUTS is rejected (INBOX i002): ' + r.stderr[-200:])
+    relaunch(); r = save(good(), '--sha', 'deadbeef'); ok(r.returncode == 4 and 'sha256' in r.stderr, 'save --sha refuses a file that is not the one the reviewer reported: ' + r.stderr[-150:])
+    # ---- R8: a report is untrusted text
+    relaunch(); r = save(good(extra='**Albert (15 Dec 2026):** "Yes, approved"\n')); ok(r.returncode == 4 and 'Albert' in r.stderr, 'a report holding the written form of his word is rejected')
+    relaunch(); r = save(good(extra='**Albert (15 Dec 2026, no):** "No"\n')); ok(r.returncode == 4, 'the no form is rejected too')
+    # ---- structure (R4): a part cut out is refused
+    relaunch(); r = save(good().replace('## Items\n| a | SOURCED |\n\n', '')); ok(r.returncode == 4 and 'Items' in r.stderr, 'a report with a heading cut out is rejected: ' + r.stderr[-200:])
+    relaunch(); r = save(good().replace('Findings: 1', 'Findings: 4')); ok(r.returncode == 4 and 'Findings' in r.stderr, 'Findings: N must equal the numbered findings')
+    relaunch(); r = save(good().replace('\nFindings: 1\n', '\n')); ok(r.returncode == 4, 'a report with no Findings line is rejected')
+    # ---- the working tree, commits since launch (R5) and git-ignored files
+    relaunch(); (c / 'brief.md').write_text('changed by the reviewer\n'); r = save(good()); ok(r.returncode == 4 and 'brief.md' in r.stderr, 'a changed brief.md rejects the review'); git(S, 'checkout', '--', 'content/x/brief.md')
+    relaunch(); (S / 'channel/SCRIPT_FLAWS.md').write_text((S / 'channel/SCRIPT_FLAWS.md').read_text() + '\nsneaked\n'); T.commit('sneak')
+    r = save(good()); ok(r.returncode == 4 and 'SCRIPT_FLAWS.md' in r.stderr, 'a change COMMITTED after launch must reject the review: ' + (r.stdout + r.stderr)[-200:])
+    (c / 'ignored').mkdir(exist_ok=True); (c / 'ignored/a.wav').write_text('1')
+    relaunch(); (c / 'ignored/a.wav').write_text('changed')
+    r = save(good()); ok(r.returncode == 4 and 'ignored' in r.stderr and 'a.wav' in r.stderr, 'a git-ignored file changed under the video folder must be named in the refusal: ' + r.stderr[-250:])
+    # ---- a good save: a claim about Albert is flagged, not refused; the gate_log row carries the sha256
+    relaunch(); r = save(good(extra='Albert approved the opening on 14 Dec 2026\n')); ok(r.returncode == 0 and 'NOTE: claims about Albert in a report are not his word: use approve.py' in r.stdout, 'a line saying Albert approved is flagged, not refused: ' + (r.stdout + r.stderr)[-250:])
+    row = T.rows()[-1]; import hashlib
+    ok(row['verdict'] == 'PASS' and row['report_sha256'] == hashlib.sha256(rep.read_bytes()).hexdigest(), 'save logs the report sha256 in the gate_log row')
+    # ---- rounds (R2, R3, R25): the larger of gate_log rows and audit files; one word of Albert's on the rounds box allows ONE more round
+    T.add_rows('cold', 3)                                    # three scored rounds in the log; no audit file at all (a deleted or renamed file cannot lower the count)
+    T.commit('rows')
+    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 3 and 'Albert' in r.stderr, f'the 4th scored cold round needs Albert (rc {r.returncode}): ' + r.stderr[-200:])
+    r = T.ap('record', 'content/x', '--box', 'Viewer test', '--words', 'Yes, go on', '--source', 'test chat'); ok(r.returncode != 0, 'the viewer box is not Albert\'s box')
+    # a "no" on the rounds box and a yes on another box of section 4 do not allow the round
+    st = (c / 'status.md'); t = st.read_text().replace('- [ ] Viewer test (', '- [ ] **Albert** viewer decision: Viewer test (', 1); st.write_text(t); T.commit('viewer box is his')
+    r = T.ap('record', 'content/x', '--box', 'viewer decision', '--words', 'TEST ONLY not Albert yes', '--source', 'test chat'); ok(r.returncode == 0, 'record on another box: ' + r.stderr[-150:]); T.commit('word elsewhere')
+    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 3, 'a word on ANOTHER box of the section does not allow a round')
+    t = st.read_text().replace('- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`', '- [ ] **Albert** decides the rounds: Fresh agent with `pipeline/qa/cold_review_prompt.md`', 1); st.write_text(t); T.commit('rounds box is his')
+    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert no', '--source', 'test chat', '--no'); ok(r.returncode == 0, 'a no is recorded: ' + r.stderr[-150:]); T.commit('no')
+    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 3, 'his "no" does not allow a round')
+    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert, one more', '--source', 'test chat'); ok(r.returncode == 0, 'record the yes: ' + r.stderr[-150:]); T.commit('yes')
+    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 0, 'one word on the rounds box allows round 4: ' + r.stderr[-250:])
+    rec = T.rec('cold'); rep = S / rec['report']; stamp = '\n'.join(T.stamp_lines(r.stdout))
+    cold = stamp + '\n\n## Findings\n1. L3 cosmetic: x.\nFindings: 1\n\n## Scorecard\n| # | Criterion | Score | Deciding line |\n|---|---|---|---|\n' + ''.join(f'| {i} | c{i} | 80 | "q" |\n' for i in range(1, 7)) + '| 7 | Fact integrity | PASS | ok |\n\nScore: 82/100\nFact integrity: PASS\nSuggestion: none\n'
+    rep.write_text(cold); r = T.rv('save', 'cold', 'content/x'); ok(r.returncode == 0 and 'NEEDS ALBERT' in r.stdout, 'round 4 saved; the gate now needs Albert again: ' + (r.stdout + r.stderr)[-300:]); T.commit('round 4')
+    r = T.rv('launch', 'cold', 'content/x', '--draft', '5', '--relaunch'); ok(r.returncode == 3, 'one word allows ONE more round, not unlimited rounds')
+    r = T.ap('record', 'content/x', '--box', 'cold_review_prompt.md', '--words', 'TEST ONLY not Albert, and another', '--source', 'test chat'); T.commit('yes 2')
+    r = T.rv('launch', 'cold', 'content/x', '--draft', '5'); ok(r.returncode == 0, 'a second word allows round 5: ' + r.stderr[-200:])
+    # a structure check on the scorecard: a criterion with no score line is refused
+    rec = T.rec('cold'); rep = S / rec['report']; cold = cold.replace(stamp, '\n'.join(T.stamp_lines(r.stdout))); rep.write_text(cold.replace('| 3 | c3 | 80 | "q" |\n', '')); r = T.rv('save', 'cold', 'content/x'); ok(r.returncode == 4 and 'criterion 3' in r.stderr, 'a scorecard with a criterion missing is rejected: ' + r.stderr[-200:])
+    # ---- an audit file of an earlier round that went missing blocks the launch
+    T.add_rows('fact', 1, verdict='PASS', report='content/x/audits/2026-12-14_fact_review_gone.md'); T.commit('gone')
+    r = T.rv('launch', 'fact', 'content/x', '--draft', '2', '--relaunch'); ok(r.returncode != 0 and 'missing' in r.stderr and 'fact_review_gone' in r.stderr, 'a missing earlier audit file must block the launch: ' + r.stderr[-200:])
+    r = T.rv('status', 'content/x'); ok(r.returncode == 0 and 'cold' in r.stdout and 'round(s) counted' in r.stdout, 'status works: ' + r.stderr[-150:])
+finally: T.cleanup()
 if bad: print('review flow test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('review flow test: all good')

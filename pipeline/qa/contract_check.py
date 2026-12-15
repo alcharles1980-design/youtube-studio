@@ -213,6 +213,27 @@ def check_claims(v, spoken, add, stage='script'):
         f"CLAIMS: {total - bare} of {total} spoken numbers are in the ledger (scope: {scope}); {len(claims)} rows, {prim} on primary sources" + (f', {ex} made-up example(s)' if ex else ''))
 
 
+FIRST_CLAIM = re.compile(r"\b(for the first time|first full year|the first (?:year|quarter|time)|a record|record (?:high|low|year|sales|revenue)|never before|the largest|the biggest|all[- ]time high)\b", re.I)
+
+
+def check_first_claims(v, spoken, add, stage):
+    """N20 (video 2, 14 Dec 2026; INBOX i001): a "first / record / largest / never" sentence is true at ONE level the company reports (a full year) and can be false at
+    another (one quarter was already ahead in 2020). A ledger row that backs such a sentence records the finer level that contradicts it in `first_contradicted_at:`
+    (quarter, month, segment ...); the sentence must then say that unit aloud ("in a single quarter"). Otherwise: WARN at the script stage, FAIL from voice on."""
+    f = v / 'claims.yaml'
+    if not f.exists(): return
+    import yaml
+    try: claims = [c for c in ((yaml.safe_load(f.read_text()) or {}).get('claims') or []) if isinstance(c, dict)]
+    except (yaml.YAMLError, AttributeError): return
+    for sec, _, text in spoken:
+        for s_ in sentences(said(text)):
+            if not FIRST_CLAIM.search(s_): continue
+            for c in claims:
+                unit = str(c.get('first_contradicted_at') or '').strip().lower()
+                if unit and any(norm(sn) in norm(s_) or norm(s_) in norm(sn) for sn in (c.get('says') or []) if len(norm(sn).split()) >= 3) and not re.search(r'\b' + re.escape(unit) + r's?\b', s_, re.I):
+                    add('FAIL' if stage != 'script' else 'WARN', f'N20: "{s_[:100]}" is a first/record claim true by one level of detail only: row {c.get("id")} records that the {unit} figures contradict it. Say the unit aloud ("in a single {unit}") or drop the claim (channel/SCRIPT_FLAWS.md N20)')
+
+
 def check_value(v, add, stage):
     """What is ours (channel/VALUE.md) and whether each sourced row can be checked again (data/SOURCES.md)."""
     lvl = 'WARN' if stage == 'script' else 'FAIL'
@@ -328,7 +349,10 @@ def check_pictures_review(v, add):
     if r['state'] == 'none': add('FAIL', f'PICTURES-REVIEW: no pictures review in audits/ ({how}); a gate closes on a saved fresh report, never on the showrunner\'s own look')
     elif r['state'] not in ('current', 'current-spoken'): add('FAIL', f"PICTURES-REVIEW: {nm} is {r['state']}{': ' + r['note'] if r.get('note') else ''}: a pictures review of the screens as they are now is needed ({how})")
     elif r['verdict'] is not True: add('FAIL', f"PICTURES-REVIEW: {nm} is not a pass ({r['verdict_note']}): fix, then a new fresh review")
-    else: add('PASS', f"PICTURES-REVIEW: {nm} is a current pass")
+    else:
+        saved, why = versions.tool_saved(v, 'pictures', r['file'])
+        if saved: add('PASS', f"PICTURES-REVIEW: {nm} is a current pass")
+        else: add('FAIL', f'PICTURES-REVIEW: {why}')
 
 
 def check_sensitive_soon(v, add):
@@ -484,12 +508,15 @@ def check_reviewed(v, add, stage):
     elif s['state'] == 'unstamped': add(lvl, f'REVIEWED-VERSION: {nm} has no "Script sha:" line, so nobody can tell which script it read ({how})')
     elif s['state'] == 'stale': add(lvl, f"REVIEWED-VERSION: {nm} read script {s['stamp']}, but the script now is {s['now']}: the latest draft has no fact review (a fresh fact-checker, then a new review file)")
     elif s['state'] == 'noclaims': add(lvl, f'REVIEWED-VERSION: {nm} has no "Claims sha:" line, so nobody can tell which ledger it read ({how})')
-    elif s['state'] == 'stalescreen': add('FAIL' if stage in ('render', 'upload') else 'WARN', f"SCREEN-CHANGED: {nm} read the screens as {s['screen_stamp']}, but visuals/spec.py + hook_page.py are {s['screen_now']} now: a card was edited after the fact review read it (a fresh fact review of the screen text: python3 scripts/review.py launch fact ...)")
+    elif s['state'] == 'stalescreen': add('FAIL' if stage in ('render', 'upload') else 'WARN', f"SCREEN-CHANGED: {nm}: {s['note']}. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N")
     elif s['state'] == 'unchained': add(lvl, f"REVIEWED-VERSION: {nm}: {s['note']}")
     elif s['state'] == 'staleclaims': add(lvl, f"REVIEWED-VERSION: {nm} read claims.yaml {s['claims_stamp']}, but the ledger now is {s['claims_now']}: rows were edited after the review (the fact-checker opens them again, then a new review file)")
     elif s['verdict'] is None: add(lvl, f"REVIEWED-VERSION: {nm} carries no verdict: it must say \"Fact integrity: PASS\" or \"Fact integrity: FAIL\" ({s['verdict_note']})")
     elif s['verdict'] is False: add(lvl, f"REVIEWED-VERSION: {nm} read the current script and ledger but its verdict is not a pass ({s['verdict_note']}): fix, then a new review")
-    else: add('PASS', f"REVIEWED-VERSION: {nm} read the script ({s['now']}) and ledger ({s['claims_now']}) as they are now and says PASS")
+    else:
+        saved, why = versions.tool_saved(v, 'fact', s['file'])
+        if saved: add('PASS', f"REVIEWED-VERSION: {nm} read the script ({s['now']}) and ledger ({s['claims_now']}) as they are now and says PASS")
+        else: add(lvl, f'REVIEWED-VERSION: {why}')
     if s['file'] is not None and s['state'] == 'current' and s.get('note'): add('WARN', f"SCREEN-NOTE: {nm}: {s['note']}")
     if s['file'] is not None and (s['blob'] or s['revision']):
         ids, note = versions.ledger_changed(v, s['revision'], s['blob'])
@@ -508,7 +535,10 @@ def check_cold_viewer(v, add, stage):
         if r['state'] == 'none': add('FAIL', f'{key.upper()}: no {what} in audits/ ({how})')
         elif r['state'] not in ('current', 'current-spoken'): add('FAIL', f"{key.upper()}: {nm} is {r['state']} (it read script {r['stamp'] or 'unstamped'}; the script now is {r['now']}){': ' + r['note'] if r.get('note') else ''}: a {what} of the current version is needed ({how})")
         elif r['verdict'] is not True: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
-        else: add('PASS', f"{key.upper()}: {nm} is a current pass ({r['verdict_note']})")
+        else:
+            saved, why = versions.tool_saved(v, versions.KEY_KIND[key], r['file'])
+            if saved: add('PASS', f"{key.upper()}: {nm} is a current pass ({r['verdict_note']})")
+            else: add('FAIL', f'{key.upper()}: {why}')
 
 
 PLACEHOLDER_REASON = set('not no later pending undecided tbd tba todo to do yet now decided confirmed sure unsure unknown none'.split())
@@ -549,21 +579,35 @@ def check_gate4(v, add):
         if engine.albert_word(text): continue
         if mark == '~' and not re.search(r"\bAlbert\b[^.;]{0,40}\b(accepted|agreed|approved|decided|said|waived|confirmed|yes|ok)\b", text, re.I) and _reason_ok(text): continue
         open_.append(b.group(2)[:70])
-    # The rule "at most 3 rounds, then Albert decides" (setup review, 14 Dec 2026): more than three scored cold-review rounds in audits/ need his word in the
-    # one form on a box of section 4. An agent-written [~] reason cannot waive it (video 2 went through seven scored rounds and an agent closed the box).
-    rounds = len([p for p in (v / 'audits').glob('*scorecard*.md')]) if (v / 'audits').is_dir() else 0
-    round_fail = False
-    if rounds > 3 and found:
-        said = [engine.albert_word(engine.ASKED.sub('', b)) for b in _box_texts4(f)]
-        said = [w for w in said if w]
-        if not said:
-            round_fail = True
-            add('FAIL', f'GATE-4: {rounds} scored cold-review rounds are saved in audits/ and the rule is "at most 3 rounds, then Albert decides", but no box of status.md section 4 carries his word in the form {engine.ALBERT_FORM}. An agent-written [~] reason cannot waive it: ask Albert, then python3 scripts/approve.py record content/<folder> --box "<box text>" --words "<his words>"')
-        else: add('PASS', f'GATE-4: {rounds} scored rounds, and Albert\'s word is on the section 4 box ({said[0][0].isoformat()}: "{said[0][1][:50]}")')
+    round_fail = check_rounds(v, add, ('cold', 'viewer', 'opening'))
     if not found: add('FAIL', 'GATE-4: status.md has no "## 4." section (the script cold review), so gate 4 cannot be seen to be closed')
     elif open_ == [] and not _boxes4(f): add('FAIL', 'GATE-4: section 4 of status.md has no boxes')
     elif open_: add('FAIL', f'GATE-4: {len(open_)} box(es) of status.md section 4 (script cold review) are not ticked, not [~] with a real reason, and carry no word of Albert in the one form {engine.ALBERT_FORM} (a pending note, an "(asked <date>)" note or his words in another form do not count): ' + ' | '.join(open_))
     elif not round_fail: add('PASS', 'GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert\'s word in the form ' + engine.ALBERT_FORM)
+
+
+ROUND_LABEL = {'cold': 'GATE-4', 'viewer': 'ROUNDS-VIEWER', 'pictures': 'ROUNDS-PICTURES', 'opening': 'ROUNDS-OPENING'}
+
+
+def check_rounds(v, add, kinds):
+    """"At most 3 rounds, then Albert decides" for every scored gate (setup review round 2, R2/R3/R25): ONE function (pipeline/qa/versions.py round_check) that
+    scripts/review.py also uses. Rounds = the larger of the gate_log rows (rejected saves included) and the saved audit files, so renaming or deleting a file cannot
+    lower the count; the limit comes only from engine.round_limit(); one recorded yes-word of Albert's on the gate's rounds box, dated on or after the latest scored
+    round, allows exactly one more round. An agent-written [~] reason cannot waive it. -> True when a gate is over its limit."""
+    failed = False
+    for kind in kinds:
+        info = versions.round_check(v, kind); lab = ROUND_LABEL[kind]
+        if info['rounds'] <= info['limit']: continue
+        if info['ok']: add('PASS', f"{lab}: {info['rounds']} scored {kind} rounds, each beyond the limit of {info['limit']} allowed by a word of Albert's on the rounds box ({info['word'][0]}: \"{info['word'][1][:50]}\")")
+        else:
+            failed = True
+            add('FAIL', f"{lab}: {info['rounds']} scored {kind} rounds are counted (gate_log rows and saved audit files, the larger) and the rule is \"at most {info['limit']} rounds, then Albert decides\", but no word of his in the form {engine_form()} on the box of status.md section {info['box'][0]} that holds the rounds rule (\"{info['box'][1]}\") allows round {info['need']}. One word allows ONE more round; a [~] reason written by an agent cannot waive it: ask Albert, then python3 scripts/approve.py record content/<folder> --box \"{info['box'][1]}\" --words \"<his words>\" --source \"<where and when>\"")
+    return failed
+
+
+def engine_form():
+    sys.path.insert(0, str(REPO / 'scripts')); import engine
+    return engine.ALBERT_FORM
 
 
 def _box_texts4(f):
@@ -589,10 +633,10 @@ def main(folder, stage='render', as_json=False):
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
+        check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_pictures_review(v, add)
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

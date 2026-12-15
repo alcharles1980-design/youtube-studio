@@ -98,6 +98,21 @@ def supports(sentence, snippet):
     return bool(a and b and len(b.split()) >= 3 and (a in b or b in a))
 
 
+CLAUSE_SPLIT = re.compile(r',\s+(?:and|but|so|while|though|which|yet)\s+|;\s+|:\s+|\s+(?:\u2014|--)\s+')       # the parts of one sentence that can carry different claims
+STOP = set('the a an and or of to in on at is are was were be been it its that this for with by as from he his she her they their than then so but not no'.split())
+
+
+def _nearest_sensitive(rows, clause, word):
+    """The `sensitive: true` rows whose own words (fact, says, quote) hold the trouble word and share the most plain words with the clause: where the clause's `says` belongs."""
+    cw = {w for w in _n(clause).split() if w not in STOP and len(w) > 2}; scored = []
+    for r in rows:
+        if r.get('sensitive') is not True: continue
+        text = _n(' '.join([str(r.get('fact', '')), str(r.get('quote', ''))] + [str(x) for x in (r.get('says') or [])]))
+        if word[:6] not in text: continue
+        scored.append((-len(cw & set(text.split())), str(r.get('id'))))
+    return [i for _, i in sorted(scored)[:2]]
+
+
 ABBR = re.compile(r'\b(U\.S|U\.K|U\.N|Inc|Corp|Co|Ltd|St|Mr|Mrs|Ms|Dr|vs|No|approx|e\.g|i\.e)\.(?=\s+[a-z\d(])|\b(U\.S|U\.K)\.(?=\s)')
 
 
@@ -171,9 +186,21 @@ def main(folder, as_json=False):
         chapter = {}
         for sec, _, t in spoken: chapter.setdefault(sec, []).append(t)
         for sec, s_ in seen:
-            sup = [r for r in rows if any(supports(s_, sn) for sn in (r.get('says') or []))]
             tag = f'"{s_[:110]}"'
-            if not sup: add('FAIL', f'ACCUSATION-NO-ROW: no ledger row supports {tag}: it needs a claims.yaml row (kind: primary, with its saved source and the record\'s own words) whose `says` holds this sentence'); continue
+            # R23 (15 Dec 2026): the row must support the CLAUSE that carries the trouble word, not just any part of the sentence. A row for the fiscal year end ("Its financial
+            # year ends on 31 January 2027", c198) sits in the same sentence as "and the second is the board's investigation" but says nothing about the investigation.
+            clauses = [c for c in CLAUSE_SPLIT.split(s_) if re.search(LEGAL_ALL, c, re.I)] or [s_]
+            sup = []; missing = False
+            for c in clauses:
+                cs = [r for r in rows if any(supports(c, sn) for sn in (r.get('says') or []))]
+                if not cs:
+                    missing = True; w = re.search(LEGAL_ALL, c, re.I).group(0).lower()
+                    others = [str(r.get('id')) for r in rows if any(supports(s_, sn) for sn in (r.get('says') or []))]
+                    near = _nearest_sensitive(rows, c, w)
+                    add('FAIL', f'ACCUSATION-NO-ROW: no ledger row supports the clause "{c.strip()[:90]}" (it carries "{w}") of {tag}' + (f'; {", ".join(others)} covers only another part of the sentence' if others else '')
+                        + f'. Remedy (source-researcher): add the clause\'s words, exactly as the script has them, to the `says` of the sensitive row that holds this matter ({" or ".join(near) if near else "a primary row with its saved source"}), or give it a new primary row with `sensitive: true`; do not mark an unrelated row sensitive')
+                sup += [r for r in cs if r not in sup]
+            if missing: continue
             if not any(str(r.get('kind')) == 'primary' and r.get('saved') and (v / str(r['saved'])).exists() for r in sup):
                 add('FAIL', f'ACCUSATION-NO-SOURCE: {tag} rests on {", ".join(str(r.get("id")) for r in sup)}, but none is kind: primary with a saved source file that exists (a link alone can disappear)')
             if not any(r.get('sensitive') is True for r in sup): add('FAIL', f'ACCUSATION-NOT-SENSITIVE: {tag} rests on {", ".join(str(r.get("id")) for r in sup)}; no row says `sensitive: true`, so the re-check dates and the compliance list never see it')
