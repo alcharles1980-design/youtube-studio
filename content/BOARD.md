@@ -6,7 +6,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | Video | Stage (first open box) | Next step | Who | Boxes done / open / waived |
 |---|---|---|---|---|
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION... | Albert | 47 / 12 / 2 |
-| [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md) | **Albert approved the opening** (date; his own words only tick this box) (asked 14 Dec 2026, opening test v4 s... | Albert | 29 / 57 / 2 |
+| [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4. Script cold review (gate 4) | Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity... | Albert | 29 / 63 / 1 |
 
 ## Waiting on Albert now
 - [10 Dec 2026] (financial-promotion-check) Have you checked your own country's financial-promotion rules for this channel?
@@ -26,6 +26,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [13 Dec 2026] (rotate-two-keys) Rotate the two keys pasted in chat (Kie.ai and Gemini) and move them to the key store.
 - [13 Dec 2026] (switch-on-schedules) Switch on the daily engine pass and the monthly review?
 - [13 Dec 2026] (voice-weights-copy) Keep our own private copy of the voice's five weight files (3.2 GB)? Test a successor voice blind?
+- [14 Dec 2026] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard 85+ and fact integrity PASS; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here). Reopened 14 Dec 2026 (setup review): draft 5d scored 87 with fact integrity PASS, the fact check PASS and the viewer test PASS, but SEVEN scored rounds were run (80, 83, 83, then 86, 86, 86, 87 on drafts 5 to 5d) against the rule "at most 3 rounds, then Albert decides". The `[~]` that closed this box was written by an agent, not by Albert; his word is needed. Question for Albert: accept draft 5d (87, facts PASS) after seven rounds, or ask for something else? (video `2026-12-14-nvidia-jensen-huang`)
 - [14 Dec 2026] (analytics-connector) Connect the new channel to the analytics connector (read only), so numbers need no typing?
 - [14 Dec 2026] (audience-definition) Confirm or correct the working definition of the viewer in channel/CHANNEL.md.
 - [14 Dec 2026] (bundle-private-detail) What private detail may leave the repo in a handoff bundle (your first name, private repo and storage names, claude.ai links)?
@@ -50,6 +51,10 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 
 ## Legacy exceptions (an old approval box with no recorded words; Albert still has to answer: `ops/legacy_exceptions.yaml`)
 - pilot-opening-v5: 2026-12-12-buffett-real-engine, box "v5 opening test approved by Albert 13 Dec 2026", recorded by the setup-review builder (A), for the showrunner on 2026-12-14; ask `pilot-opening-words`
+
+To prepare and send to him next (not asked yet):
+- `2026-12-14-nvidia-jensen-huang`: Albert decides two open questions on chapter 7 (setup review, 14 Dec 2026; not yet put to him): (1) line 91 says "whether that relationship broke U.S. law or NVIDIA's own policies"; the 10-Q's own words are "whether such relationship resulted in any violation of U.S. law or [our policies]" (claims.yaml, the row for the 8 Nov 2026 investigation). He said "Keep that line" on 14 Dec about the chapter's neutral line (`memory/DECISIONS.md`), so the spoken text is NOT changed here: should it use the filing's own verb? (2) Is a media lawyer's read wanted before chapter 7 is published? (Chapter 7 is one self-contained block that can be left out.)
+- `2026-12-14-nvidia-jensen-huang`: Albert decides one thing on the brief (setup review, 14 Dec 2026; not yet put to him): the brief's third promise was reworded on 14 Dec by the showrunner after the viewer test marked it partly taught. Old: "...and which two dated things will show what happens next." New: "...and which two things will show what happens next (one has a date, the year-end; the other, the board's investigation, has none in any filing)." The reason given: no filing supports "two dated things". Does he accept the new promise? (`brief.md`; a changed promise is part of what the viewer test judges.)
 - (later, in order: 11 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 
