@@ -15,3 +15,4 @@ The loop: `learning/LOOP.md` section 6; the method: `evals/README.md`.
 | i004 | 2026-12-14 | confirmation review | reviewer | Audit file names carry the version in a fixed form (_draftNN[a-z]); check_repo fails on others | NEW |  | open |
 | i005 | 2026-12-14 | builder handoff (N2) | builder | assemble writes say from the exact job input; pre_albert compares a say hash in the job spec (the mtime rule for old files misfires after a clone) | NEW |  | open |
 | i006 | 2026-12-14 | audits/2026-12-14_fact_review_draft5c.md line 6 | fact-checker | Flag spec.py text matching phrases deleted from script.md since the last reviewed draft; stamp should cover spec.py; screen 'first' cards carry attribution (N20) | N20 / NEW |  | open |
+| i007 | 2026-12-14 | audits/2026-12-14_fact_review_draft5d.md line 6 | fact-checker | Add spec.py's sha to the stamp and REVIEWED-VERSION | NEW |  | open |

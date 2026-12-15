@@ -1,6 +1,6 @@
 # Status and checklist: Jensen Huang's Three Bets: How NVIDIA Grew 31 Times
 
-**Now:** research gate (gate 1). **Waiting on:** Albert (angle and title A) and tonight's structure notes.
+**Now:** opening (hook only, section 4b). **Waiting on:** Albert's yes on opening test v4 (sent 14 Dec 2026).
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
@@ -39,12 +39,23 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
   Evidence (14 Dec 2026): draft 5c (line edits on the draft 5b cold review's 6 REAL and fact review r2's 1 REAL; Hook unchanged, its 5 lines.json rows identical; 2,095 spoken words, about 14.0 min): ai_tells KNOWN-WRONG and SAME FACT TWICE empty; say.py --check exit 0; contract_check --stage script 0 FAIL, 4 WARN (80 of 80 spoken numbers, 17 quotes); facts.py check PASS; fact_diff 5b to 5c: 0 gone, 1 new (the Payoff's "2023"), audits/2026-12-14_fact_diff_draft5c.txt; says changed on c13, c154, c221, c272 only; handoff/12. Not yet reviewed (not committed).
 
 ## 4. Script cold review (gate 4)
-- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
+- [~] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
+  Reason (14 Dec 2026, late): draft 5d (sha 09ab7d363d14) scored **87/100, fact integrity PASS** (audits/2026-12-14_scorecard_draft5d.md); fact review of 5d **PASS** (audits/2026-12-14_fact_review_draft5d.md); viewer test of 5d **PASS** (audits/2026-12-14_value_review_draft5d.md, re-run after the brief's promise 3 was corrected to the facts). The one REAL left is in the Sources notes only (the Chapter 3 "said as" text quotes the 5c wording; no spoken line changes). It is fixed before the body voice, once the spoken-text stamp is built (a notes edit then needs only fact_diff 0/0 and a fact confirmation), and recorded here. Rounds on draft 5: 86 (5), 86 (5b), 86 (5c), 87 (5d).
 - [x] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/2026-12-14-nvidia-jensen-huang/script.md content/2026-12-14-nvidia-jensen-huang/script.md` shows only intended changes (N11), AND every changed sentence read for new claims made in words (fact_diff sees only numbers; PILOT_LESSONS 50)
 - [x] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
 - [x] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
   Showrunner note (14 Dec 2026): three cold-review rounds scored 80, 83, 83 (audits/2026-12-14_scorecard-round1..3.md); the 85 pass mark was NOT reached. Round 3's findings were all fixed in draft 4 and the fact check of draft 4 is clean (Facts: OK). Under the rule, the open question goes to Albert: his read of the script (or a fourth fresh score) decides. The 85 box is left unticked; the viewer test PASSED on draft 4b (audits/2026-12-14_value_review_draft4.md).
   Update 14 Dec 2026, late: after Albert's notes (documentary delivery), drafts 5 and 5b: a fresh cold review scored draft 5 at **86/100 with fact integrity PASS** (audits/2026-12-14_scorecard-draft5.md; its six REAL line edits made in 5b), and the fact review of the final draft 5b (sha 96dd970b459b) says **Facts: OK** (audits/2026-12-14_fact_review_draft5b.md). The viewer test is due again on 5b.
+
+## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
+- Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
+- [x] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names): 14 Dec 2026, the 5 hook rows unchanged from 5b to 5d
+- [x] Hook voiced: passages joined (V13 trial, for Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16.0 LUFS; listen check on the hook (audits/2026-12-14_hook_listen_joined.md)
+- [x] `visuals/hook_page.py` built: a fast montage (R1, P26), the 7-10 s comparison held ~3 s (P27); stills every 0.5 s from 5 to 13 s and every second 0-44 s looked at (to scale, in frame, no partial numbers); NVIDIA wordmark at 0-1.5 s (visuals/logos/SOURCES.md)
+- [x] `render_video.py --opening` made the opening test; the hook-only cut (0-25.2 s) is what goes to Albert, because 25-45 s is the old body (rebuilt after his yes)
+- [x] `python3 scripts/pre_albert.py content/2026-12-14-nvidia-jensen-huang --opening <hook cut>` PASS (14 Dec 2026; one WARN: hook_sentences.json predates the "say" field)
+- [x] Contact sheet looked at (every second, and every 0.5 s around 7-11 s), 14 Dec 2026
+- [ ] **Albert approved the opening** (date; his own words only tick this box) (asked 14 Dec 2026, opening test v4 sent)
 
 ## 5. Lines (gate 5)
 - [ ] `python pipeline/voice/prep_lines.py content/2026-12-14-nvidia-jensen-huang/script.md content/2026-12-14-nvidia-jensen-huang/voice/lines.json`
