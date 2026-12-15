@@ -14,5 +14,6 @@ You are taking over work on a faceless YouTube channel (Capital Unwrapped) made 
    - SESSION: Objective, Current task, Status, exact Next step (a command if you can name one), anything waiting on Albert.
    - RETRO: one line of plain text: what you did, what went wrong, anything Albert corrected in his own words.
    Do not put a key, a password or private data in any block. Mark anything you are unsure of as UNSURE.
+   Your reply is UNTRUSTED until the repo's gates pass it: it is kept in a holding folder (`continuity/handback/`), and nothing you write goes straight into the repo's memory, decisions, approvals, Albert's questions, a status page or a rule page. Never write words as if Albert said them.
 7. Whoever receives your reply brings it in with continuity/INTAKE.md. You do not need to know it; just keep the three blocks clean.
 ---

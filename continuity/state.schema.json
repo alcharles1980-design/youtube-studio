@@ -7,8 +7,7 @@
     "current_task",
     "branch",
     "status",
-    "next_step",
-    "updated_utc"
+    "next_step"
   ],
   "properties": {
     "objective": {

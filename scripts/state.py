@@ -5,22 +5,27 @@ Every hand-kept state file went stale on 14 Dec 2026 (a session file 15 hours an
 file times, which pass in a fresh clone. So the state is GENERATED from `scripts/engine.py` (each video's status.md, the topic
 list, ops/asks.yaml, ops/SCHEDULES.md) and git, and "fresh" means "equal to what `write` would produce now" (content), never a time.
 
-  python3 scripts/state.py show [--fetch]     what a newcomer reads FIRST: at most 60 lines (where we are, per video the stage and the
-                                              next command, what waits on Albert and for how long, other work copies, schedules,
-                                              where each file sent to Albert is stored, warnings). --fetch also asks GitHub whether
-                                              local main is behind.
-  python3 scripts/state.py write [--branch B] regenerates: sessions/active/<slug>.md and .state.json (this branch, or B),
-                                              the generated "Now" block at the top of projects/youtube-studio/STATE.md, content/BOARD.md.
-                                              Hand-kept text lives only under "## Notes (hand-kept)" in the session file and below the
-                                              Now block in STATE.md; the generator keeps it.
-  python3 scripts/state.py check [--branch B] exit 0 only when those files equal what `write` would produce now (the "generated at"
-                                              time, the commit hash and the machine-local blocks are ignored); else exit 1 listing the
-                                              stale files and "run: python3 scripts/state.py write".
+Contract C6: a tracked generated file holds NO clock time and NO commit id. Writing twice in a row, or after a commit that changes nothing
+the files read, changes no file. (`show` and the bundle may print the live time and commit; they write nothing tracked.)
+
+  python3 scripts/state.py show [--fetch]     what a newcomer reads FIRST: at most 60 lines (where we are, per video the stage and the next
+                                              step, what waits on Albert (what blocks work NOW first), what he said in the last 7 days, other
+                                              work copies, schedules, where each file sent to him is stored, warnings). --fetch also asks
+                                              GitHub whether local main is behind. Writes nothing.
+  python3 scripts/state.py write [--branch B] regenerates: sessions/active/<slug>.md and .state.json (this branch, or B), the generated
+                                              "Now" block at the top of projects/youtube-studio/STATE.md, content/BOARD.md. Hand-kept text
+                                              lives only under the notes heading of the session file and below the Now block in STATE.md.
+  python3 scripts/state.py check [--branch B] exit 0 only when those files equal, byte for byte, what `write` would produce now AND the
+                                              session file has an objective and a task; else exit 1 listing what is wrong and the command.
+  python3 scripts/state.py objective "<objective>" [--task "<task>"] [--branch B]
+                                              the one hand-set field: writes the Objective (and Current task) lines of this branch's session
+                                              file (under the notes heading), then regenerates. Albert's rule: every reply opens with
+                                              `Objective: ... | Task: ...`, read from that file.
   python3 scripts/state.py bundle [--full] [--project P] [--out F] [--external]   the handoff bundle (scripts/handoff.sh calls this).
   python3 scripts/state.py slug [BRANCH]      the one slug rule: '/' and ' ' become '-' (same as .claude/hooks/lib.sh).
-  python3 scripts/state.py scan FILE...       the key-pattern scan used by the bundle; exit 1 and name the file on a hit.
+  python3 scripts/state.py scan FILE...       the key scan used by the bundle (patterns: .githooks/secret-patterns.txt); exit 1 and name the file.
 """
-import datetime, json, os, pathlib, re, subprocess, sys
+import csv, datetime, io, json, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -31,20 +36,17 @@ SESSIONS = ROOT / 'sessions/active'
 STATE_MD = ROOT / 'projects/youtube-studio/STATE.md'
 SCHEMA = ROOT / 'continuity/state.schema.json'
 SCHEDULES = ROOT / 'ops/SCHEDULES.md'
+APPROVALS = ROOT / 'memory/APPROVALS.md'
+PATTERNS = ROOT / '.githooks/secret-patterns.txt'
+PRIVATE_TERMS = ROOT / 'continuity/private_terms.txt'
 CMD = 'python3 scripts/state.py write'
-NOTES = '## Notes (hand-kept)'
+NOTES = '## Notes (hand-kept; the generated part above wins, and these notes may be out of date)'
+NOTES_RX = r'^## Notes \(hand-kept[^\n]*$'      # also the old heading "## Notes (hand-kept)"
 NOW_BEGIN = '<!-- NOW:BEGIN generated by `python3 scripts/state.py write`; do not edit between the markers; hand-kept text goes below NOW:END -->'
 NOW_END = '<!-- NOW:END -->'
-VOL_BEGIN, VOL_END = '<!-- machine-local:begin (not checked) -->', '<!-- machine-local:end -->'
-VOLATILE_KEYS = ('commit', 'generated_et', 'updated_utc', 'last_commit', 'work_copies', 'recent_commits')
 STATUSES = ['planning', 'building', 'verifying', 'reviewing', 'blocked', 'waiting', 'done']
-
-# One list of key shapes for the bundle scan (the union of the pre-commit hook, tests/check_repo.py and the review's twelve shapes).
-KEY_PATTERNS = [r'-----BEGIN [A-Z ]*PRIVATE KEY', r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b', r'\bsk-[A-Za-z0-9_-]{20,}', r'\bhf_[A-Za-z0-9]{30,}',
-                r'\bghp_[A-Za-z0-9]{30,}', r'\bgithub_pat_[A-Za-z0-9_]{30,}', r'\bAIza[0-9A-Za-z_\-]{30,}', r'\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}',
-                r'\bsb_secret_[A-Za-z0-9_-]{16,}', r'(?i)\bbearer\s+[A-Za-z0-9._~+/=-]{24,}',
-                r'(?i)\b[A-Z0-9_]*(?:API_?KEY|SECRET|TOKEN|PASSWORD)\b\s*[:=]\s*["\']?[A-Za-z0-9._~+/=-]{20,}', r'(?i)\btoken=[A-Za-z0-9._~+/=-]{20,}',
-                r'\bxox[abprs]-[A-Za-z0-9-]{10,}']
+BUNDLE_WORDS = 15000
+OBJ_CMD = 'python3 scripts/state.py objective "<objective>" --task "<task>"'
 
 
 # ---------------------------------------------------------------- small helpers
@@ -54,8 +56,9 @@ def slug(branch):
 
 
 def git(*args, cwd=ROOT, timeout=30):
+    """git's answer, with times shown in US Eastern (the repo's one clock, scripts/clock.py): `--date=format-local` reads TZ."""
     try:
-        r = subprocess.run(['git', '-C', str(cwd), *args], capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(['git', '-C', str(cwd), *args], capture_output=True, text=True, timeout=timeout, env=dict(os.environ, TZ=str(clock.TZ)))
         return r.stdout.strip() if r.returncode == 0 else ''
     except (OSError, subprocess.TimeoutExpired):
         return ''
@@ -96,20 +99,31 @@ def schedules():
 
 # ---------------------------------------------------------------- the facts, read once
 def facts(branch=None):
+    """Everything the generated files and `show` say, read once. Which video may move, and what its next step is, comes from engine.moves():
+    nothing here decides it again (contract C1)."""
     branch = branch or branch_now()
     snap = engine.snapshot()
-    stops, (month, spent) = engine.brakes(snap)
-    held = {}
-    nxt = engine.next_action(snap, held, stopped={f for lvl, _, f in stops if lvl == 'STOP' and f})
-    if any(lvl == 'STOP' for lvl, _, _ in stops) and nxt['action'] in ('start', 'ask') and 'topic' in nxt:
-        nxt = dict(action='wait', why='a STOP brake is on: nothing new starts until it is cleared')
+    items, (month, spent) = engine.brake_items(snap)
+    mv = engine.moves(snap, items)
+    nxt = engine.next_action(snap, items=items)
     vids = []
     for v in snap['videos']:
-        cmd = command_in(v.get('next', '')) if v.get('who') == 'agent' else ''
-        vids.append(dict(folder=v['folder'], title=v['title'], stage=v['stage'], who=v['who'], agent=v.get('agent', ''), next=v.get('next', ''),
-                         command=cmd or ('python3 scripts/engine.py next' if v['who'] == 'agent' else ''), open=v.get('open', 0), sec=v['sec']))
-    return dict(branch=branch, snap=snap, stops=[m for lvl, m, _ in stops if lvl == 'STOP'], legacy=[m for lvl, m, _ in stops if m.startswith('legacy exception')], next=nxt, videos=vids, queue=snap['queue_albert'],
-                schedules=schedules(), month=month, spent=spent)
+        m = mv[v['folder']]
+        cmd = command_in(m['step']) if m['offer'] else ''
+        vids.append(dict(folder=v['folder'], title=v['title'], stage=v['stage'], who=v['who'], agent=v.get('agent', ''), step=m['step'], next=m['next'], held=m['held'], why=m['why'], offer=m['offer'],
+                         waits=bool(v.get('waits')), rework=m['rework'], box=v.get('box', ''), command=cmd or ('python3 scripts/engine.py next' if m['offer'] else ''), open=v.get('open', 0), sec=v['sec']))
+    return dict(branch=branch, snap=snap, items=items, moves=mv, stops=[i['message'] for i in items if i['level'] == 'STOP'], stop_items=[i for i in items if i['level'] == 'STOP'], next=nxt, videos=vids, queue=snap['queue_albert'], schedules=schedules(), month=month, spent=spent)
+
+
+def branch_stops(f):
+    """The STOP messages that matter on this branch: a video branch is told about the STOPs on its own video and about the ones that name no video, not about another video's."""
+    v = video_of_branch(f)
+    return [i['message'] for i in f['stop_items'] if not v or i['video'] in ('', v['folder'])]
+
+
+def covering_ask(f, v):
+    """The open question of Albert's that stands for the box a video is waiting on (same video and its `covers` phrase found in the box), else None."""
+    return next((a for a in f['queue'] if a['kind'] == 'ask' and a['video'] == v['folder'] and a['covers'] and a['covers'] in v['box']), None)
 
 
 def video_of_branch(f):
@@ -120,61 +134,81 @@ def video_of_branch(f):
 
 
 def hand_notes(sf):
-    """The hand-kept text of a session file (everything after the notes header), and the Key: value lines in it."""
+    """The hand-kept text of a session file (everything after the notes heading), and the Key: value lines in it."""
     if not sf.exists(): return None, {}
     t = sf.read_text()
-    m = re.search(r'^' + re.escape(NOTES) + r'[ \t]*$', t, re.M)      # the heading on a line of its own (the first line of the file mentions it in words)
+    m = re.search(NOTES_RX, t, re.M)      # the heading on a line of its own (the first line of the file mentions it in words)
     if not m: return None, {}
     body = t[m.end():].lstrip('\n')
     kv = {m.group(1).lower(): m.group(2).strip() for m in re.finditer(r'^(Objective|Current task|Status|Next step):[ \t]*(.+)$', body, re.M) if not m.group(2).strip().startswith('<')}      # an unfilled <placeholder> is not a value
     return body, kv
 
 
-NOTES_DEFAULT = ('Objective: <write one line: the whole chat\'s goal>\nCurrent task: <the step being worked on now>\nStatus: building\n'
+NOTES_DEFAULT = ('Objective: <write one line: the whole chat\'s goal. Set it with: ' + OBJ_CMD + '>\nCurrent task: <the step being worked on now>\nStatus: building\n'
                  'Next step: <the exact next command>\n\n(Anything you want the next AI to know that the engine cannot tell it: write it here. '
                  'Everything above this heading is rewritten by `python3 scripts/state.py write`.)\n')
+NOTES_VIDEO = ('(Notes that the engine cannot tell the next AI: facts about the subject, what a reviewer found, what must not be done. Everything above this heading is '
+               'rewritten by `python3 scripts/state.py write` from the status page; where the two disagree, the status page wins.)\n')
 
 
 def session_fields(f):
-    """-> dict(objective, current_task, status, next_step) for this branch: from the engine for a video branch, from the hand-kept notes otherwise."""
+    """-> dict(objective, current_task, status, next_step) for this branch. A video branch: the step, status and task come from the engine (held, waiting, building);
+    the objective is the hand-set one if there is one, else derived. Any other branch: from the hand-kept notes."""
     sf = SESSIONS / (slug(f['branch']) + '.md')
     _, kv = hand_notes(sf)
     v = video_of_branch(f)
     if v:
-        if v['who'] == 'nobody': status, step = 'done', 'Nothing: the video is complete. `python3 scripts/engine.py next` for the next topic.'
+        if v['held']: status, step = 'blocked', f"HELD by a STOP: {short(v['why'], 200)} Nothing is done on this video until it is cleared (python3 scripts/engine.py check)."
+        elif v['who'] == 'nobody': status, step = 'done', 'Nothing: the video is complete. `python3 scripts/engine.py next` for the next topic.'
         elif v['who'] == 'Albert':
-            status = 'waiting'; step = f"WAIT for Albert: {short(v['next'], 200)} When he answers, write his words into content/{v['folder']}/status.md in the form {engine.ALBERT_FORM}, then run `python3 scripts/engine.py next`."
-        else:
-            status = 'building'; step = (v['command'] + ' (stage: ' + v['stage'] + ')') if v['command'] != 'python3 scripts/engine.py next' else f"python3 scripts/engine.py next  (stage: {v['stage']}; then do the box named there)"
-        return dict(objective=f"Make the video \"{v['title']}\" (content/{v['folder']}/), from research to a render Albert approves; nothing is uploaded until he says so",
-                    current_task=f"{v['stage']}: " + short(v['next'], 160), status=status, next_step=step)
-    return dict(objective=kv.get('objective') or f"(no objective written: add an 'Objective:' line under \"{NOTES}\" in sessions/active/{slug(f['branch'])}.md)",
-                current_task=kv.get('current task') or '(not written: add a "Current task:" line under the notes heading)',
+            ca = covering_ask(f, v)
+            status = 'waiting'; step = f"WAIT for Albert: {short(ca['text'] if ca else v['step'], 200)}" + (f" (ask {ca['id']})" if ca else '') + f" When he answers, record his words with python3 scripts/approve.py record (the form {engine.ALBERT_FORM}), then run `python3 scripts/engine.py next`."
+        elif v['rework']: status, step = 'building', short(v['step'], 300)
+        elif v['waits']: status, step = 'waiting', f"WAIT: this step waits for a decision of Albert's: {short(v['step'], 200)}"
+        else: status = 'building'; step = (v['command'] + ' (stage: ' + v['stage'] + ')') if v['command'] != 'python3 scripts/engine.py next' else f"python3 scripts/engine.py next  (stage: {v['stage']}; then do the box named there)"
+        return dict(objective=kv.get('objective') or f"Make the video \"{v['title']}\" (content/{v['folder']}/), from research to a render Albert approves; nothing is uploaded until he says so",
+                    current_task=f"{v['stage']}: " + short(v['step'], 160), status=status, next_step=step)
+    return dict(objective=kv.get('objective') or f"(no objective written: run {OBJ_CMD})",
+                current_task=kv.get('current task') or f'(no task written: run {OBJ_CMD})',
                 status=kv.get('status') if kv.get('status') in STATUSES else 'building',
                 next_step=kv.get('next step') or 'python3 scripts/state.py show')
 
 
-def waiting_lines(f, cap=None):
-    q = f['queue'] if cap is None else f['queue'][:cap]
-    out = [engine.waiting_line(x) + (f" [video {x['video'][11:]}]" if x['video'] else '') for x in q]
-    if cap is not None and len(f['queue']) > cap: out.append(f"(+{len(f['queue']) - cap} more: ops/asks.yaml)")
+def objective_missing(f):
+    """True when the session file has no hand-set objective or task and the engine cannot derive one (a video branch with a video folder derives both)."""
+    if video_of_branch(f): return False
+    _, kv = hand_notes(SESSIONS / (slug(f['branch']) + '.md'))
+    return not (kv.get('objective') and kv.get('current task'))
+
+
+def waiting_lines(f, cap=None, video=None):
+    """Lines for Albert's open questions, what blocks work now first. For a video branch (`video` = its folder): its own questions first, then the rest."""
+    q = f['queue']
+    if video: q = [x for x in q if x['video'] == video] + [x for x in q if x['video'] != video]
+    out = [engine.waiting_line(x) + (f" [video {x['video'][11:]}]" if x['video'] else '') + f" [blocks: {x['blocks']}]" for x in (q if cap is None else q[:cap])]
+    if cap is not None and len(q) > cap: out.append(f"(+{len(q) - cap} more: ops/asks.yaml)")
     return out
 
 
-# ---------------------------------------------------------------- the generated files
-def build_session_md(f, commit, notes):
+# ---------------------------------------------------------------- the generated files (no clock time, no commit id: contract C6)
+def build_session_md(f, notes):
     sfd = session_fields(f)
-    L = [f'<!-- GENERATED by `{CMD}` from commit {commit} at {clock.stamp()}; do not edit above "{NOTES}". Check: `python3 scripts/state.py check` -->',
+    v = video_of_branch(f)
+    L = [f'<!-- GENERATED by `{CMD}`; do not edit above the notes heading. Check: `python3 scripts/state.py check` -->',
          f"Objective: {sfd['objective']}", f"Current task: {sfd['current_task']}", 'Project: youtube-studio', f"Branch: {f['branch']}",
-         f"Status: {sfd['status']}", '', '## Next step', f"- {sfd['next_step']}", '', '## Videos (from each status.md through scripts/engine.py)']
-    for v in f['videos']:
-        L.append(f"- {v['folder']}: {v['stage']} | {v['who'] if v['who'] != 'agent' else 'agent: ' + (v['agent'] or 'showrunner')} | {short(v['next'], 130)}")
-    L += ['', '## Blockers / needs Albert (oldest first; from ops/asks.yaml and the status pages)'] + [f'- {x}' for x in waiting_lines(f)]
-    if f['stops']: L += ['', '## STOP brakes (python3 scripts/engine.py check)'] + [f'- {short(m, 220)}' for m in f['stops']]
-    L += ['', '## In flight: scheduled tasks (ops/SCHEDULES.md)'] + [f"- {s['job']} | {s['where']} | {s['when']}" + (' | OFF' if s['off'] else '') for s in f['schedules']]
-    L += ['', VOL_BEGIN, '## Other work copies and the last 10 commits (this machine; not checked)']
-    L += [f'- {w}' for w in work_copies(f['branch'])] or ['- (no other work copies)']
-    L += ['', '```'] + (git('log', '-10', '--format=%h %ad %s', '--date=format-local:%d %b %H:%M', '--', '.', ':(exclude)sessions/active', ':(exclude)content/BOARD.md').splitlines() or ['(no git history here)']) + ['```', VOL_END, '', NOTES, notes if notes is not None else NOTES_DEFAULT]
+         f"Status: {sfd['status']}", '', '## Next step', f"- {sfd['next_step']}", '']
+    vline = lambda x: f"- {x['folder']}: {x['stage']} | " + (f"HELD by a STOP | {short(x['why'], 130)}" if x['held'] else (x['who'] if x['who'] != 'agent' else 'agent: ' + (x['agent'] or 'showrunner')) + f" | {short(x['next'], 130)}")
+    if v:
+        L += ['## This video (from its status.md through scripts/engine.py)', vline(v), f"- (other videos: {len(f['videos']) - 1}; `python3 scripts/state.py show`)", '']
+        L += ['## Blockers / needs Albert (this video first; what blocks work now first)'] + [f'- {x}' for x in waiting_lines(f, 6, v['folder'])]
+    else:
+        L += ['## Videos (from each status.md through scripts/engine.py)'] + [vline(x) for x in f['videos']] + ['']
+        L += ['## Blockers / needs Albert (what blocks work now first; from ops/asks.yaml and the status pages)'] + [f'- {x}' for x in waiting_lines(f, 10)]
+    bs = branch_stops(f)
+    if bs: L += ['', '## STOP brakes (python3 scripts/engine.py check)'] + [f'- {short(m, 220)}' for m in bs[:4]]
+    if v: L += ['', 'Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).']
+    else: L += ['', '## In flight: scheduled tasks (ops/SCHEDULES.md)'] + [f"- {s['job']} | {s['where']} | {s['when']}" + (' | OFF' if s['off'] else '') for s in f['schedules']]
+    L += ['', NOTES, notes if notes is not None else (NOTES_VIDEO if v else NOTES_DEFAULT)]
     return '\n'.join(L).rstrip('\n') + '\n'
 
 
@@ -195,25 +229,23 @@ def work_copies(here):
     return out
 
 
-def build_state_json(f, commit):
+def build_state_json(f):
     sfd = session_fields(f)
-    d = dict(generated_by=f'{CMD} (branch {f["branch"]})', commit=commit, generated_et=clock.stamp(), objective=sfd['objective'], current_task=sfd['current_task'],
-             project='youtube-studio', branch=f['branch'], last_commit=commit, status=sfd['status'], plan=[], results=[], next_step=sfd['next_step'],
-             blockers=[short(m, 200) for m in f['stops']], needs_albert=waiting_lines(f),
-             videos=[dict(folder=v['folder'], stage=v['stage'], who=v['who'], next=short(v['next'], 200), command=v['command']) for v in f['videos']],
+    d = dict(generated_by=f'{CMD} (branch {f["branch"]})', objective=sfd['objective'], current_task=sfd['current_task'], project='youtube-studio', branch=f['branch'], status=sfd['status'],
+             plan=[], results=[], next_step=sfd['next_step'], blockers=[short(m, 200) for m in branch_stops(f)], needs_albert=waiting_lines(f, video=(video_of_branch(f) or {}).get('folder')),
+             videos=[dict(folder=v['folder'], stage=v['stage'], who=v['who'], held=v['held'], next=short(v['next'], 200), command=v['command']) for v in f['videos']],
              schedules=[dict(job=s['job'], where=s['where'], when=s['when'], off=s['off']) for s in f['schedules']],
-             integrations_used=[], feeds_used=[], skill_candidates=[], work_copies=work_copies(f['branch']),
-             recent_commits=git('log', '-10', '--format=%h %s', '--', '.', ':(exclude)sessions/active', ':(exclude)content/BOARD.md').splitlines(),
-             updated_utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), updated_by='scripts/state.py')
+             integrations_used=[], feeds_used=[], skill_candidates=[], updated_by='scripts/state.py')
     return json.dumps(d, indent=2, ensure_ascii=False) + '\n'
 
 
-def build_now_block(f, commit):
-    L = [NOW_BEGIN, f'**Generated from commit {commit} at {clock.stamp()}.** Newcomer: run `python3 scripts/state.py show` first (this block is its short form).']
+def build_now_block(f):
+    L = [NOW_BEGIN, '**Generated by `python3 scripts/state.py write`.** Newcomer: run `python3 scripts/state.py show` first (this block is its short form).']
     for v in f['videos']:
-        who = 'complete' if v['who'] == 'nobody' else ('waiting on Albert' if v['who'] == 'Albert' else 'agent: ' + (v['agent'] or 'showrunner'))
+        who = 'HELD by a STOP' if v['held'] else ('complete' if v['who'] == 'nobody' else ('waiting on Albert' if v['who'] == 'Albert' else 'agent: ' + (v['agent'] or 'showrunner')))
         L.append(f"- **{v['title']}** (`{v['folder']}`): {v['stage']}; {who}.")
-    L.append(f"- Waiting on Albert, oldest first ({len(f['queue'])} open; full list `ops/asks.yaml`):")
+    now = sum(x['blocks'] == 'now' for x in f['queue'])
+    L.append(f"- Waiting on Albert ({len(f['queue'])} open, {now} block work now; full list `ops/asks.yaml`), what blocks work now first:")
     L += [f'  - {short(x, 150)}' for x in waiting_lines(f, 6)]
     if f['stops']: L += [f'- **STOP:** {short(m, 160)}' for m in f['stops']]
     L.append('- Schedules: ' + '; '.join(f"{s['job'].split(' (')[0]} ({'OFF' if s['off'] else s['when']})" for s in f['schedules']) + '.')
@@ -228,30 +260,15 @@ def apply_now(old, block):
     return block + '\n\n' + old
 
 
-def expected(branch=None, f=None):
+def expected(branch=None, f=None, notes=None):
     """-> {relative path: text} of every generated file for this branch, as `write` would produce now."""
     f = f or facts(branch)
-    commit = git('rev-parse', '--short', 'HEAD') or 'none'
     sl = slug(f['branch'])
-    notes, _ = hand_notes(SESSIONS / f'{sl}.md')
-    out = {f'sessions/active/{sl}.md': build_session_md(f, commit, notes), f'sessions/active/{sl}.state.json': build_state_json(f, commit),
-           'content/BOARD.md': engine.render_board(f['snap'])}
+    if notes is None: notes, _ = hand_notes(SESSIONS / f'{sl}.md')
+    out = {f'sessions/active/{sl}.md': build_session_md(f, notes), f'sessions/active/{sl}.state.json': build_state_json(f), 'content/BOARD.md': engine.render_board(f['snap'])}
     old = STATE_MD.read_text() if STATE_MD.exists() else '# YouTube Studio: current state\n'
-    out[str(STATE_MD.relative_to(ROOT))] = apply_now(old, build_now_block(f, commit))
+    out[str(STATE_MD.relative_to(ROOT))] = apply_now(old, build_now_block(f))
     return out
-
-
-def normal(rel, text):
-    """The part of a generated file that has to match: without the commit and time in the first line, machine-local blocks and time keys."""
-    if rel.endswith('.json'):
-        try: d = json.loads(text)
-        except ValueError: return text
-        for k in VOLATILE_KEYS: d.pop(k, None)
-        d['generated_by'] = re.sub(r'\s+', ' ', str(d.get('generated_by', '')))
-        return json.dumps(d, sort_keys=True)
-    t = re.sub(r'from commit \S+ at [^;>]*?(?=[;>.]|\s*-->)', 'from commit X at T', text)
-    t = re.sub(r'\*\*Generated from commit \S+ at [^*]*\*\*', '**Generated**', t)
-    return re.sub(re.escape(VOL_BEGIN) + r'.*?' + re.escape(VOL_END), '', t, flags=re.S)
 
 
 def validate_state(d):
@@ -273,9 +290,10 @@ def validate_state(d):
     return errs
 
 
-def write(branch=None):
+def write(branch=None, notes=None):
+    """Writes the generated files that differ from what is on disk; a file that is already right is not touched (so a second run changes nothing)."""
     f = facts(branch)
-    files = expected(branch, f)
+    files = expected(branch, f, notes)
     for rel, text in files.items():
         p = ROOT / rel
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -287,23 +305,52 @@ def write(branch=None):
     return 0
 
 
-def check(branch=None):
-    f = facts(branch)
-    stale = []
+def problems(branch=None, f=None):
+    """-> list of what is wrong with the generated state: stale or missing files, an invalid state.json, a missing objective or task."""
+    f = f or facts(branch)
+    out = []
     for rel, text in expected(branch, f).items():
         p = ROOT / rel
-        if not p.exists(): stale.append(f'{rel} (missing)'); continue
+        if not p.exists(): out.append(f'{rel} (missing)'); continue
         have = p.read_text()
-        if normal(rel, have) != normal(rel, text): stale.append(rel)
+        if have != text: out.append(rel)
         elif rel.endswith('.state.json'):
             bad = validate_state(json.loads(have))
-            if bad: stale.append(f'{rel} (not valid against the schema: {bad[0]})')
-    if not stale:
+            if bad: out.append(f'{rel} (not valid against the schema: {bad[0]})')
+    return out
+
+
+def check(branch=None):
+    f = facts(branch)
+    stale = problems(branch, f)
+    miss = objective_missing(f)
+    if not stale and not miss:
         print('state: generated files are current (' + slug(f['branch']) + ')'); return 0
-    print('state: STALE, these generated files no longer match the engine and git:')
-    for s in stale: print('  -', s)
-    print('run: python3 scripts/state.py write   (then commit the files)')
+    if stale:
+        print('state: STALE, these generated files no longer match the engine and git:')
+        for s in stale: print('  -', s)
+        print('run: python3 scripts/state.py write   (then commit the files)')
+    if miss:
+        print(f"state: the session file sessions/active/{slug(f['branch'])}.md has no objective or no task (Albert's rule: every reply opens with `Objective: ... | Task: ...`, read from it).")
+        print('run: ' + OBJ_CMD)
     return 1
+
+
+def set_objective(objective, task, branch=None):
+    """The one hand-set field. Edits the Objective (and Current task) lines under the notes heading of this branch's session file, then regenerates."""
+    f = facts(branch)
+    sf = SESSIONS / (slug(f['branch']) + '.md')
+    body, _ = hand_notes(sf)
+    if body is None: body = NOTES_VIDEO if video_of_branch(f) else NOTES_DEFAULT
+    def put(text, key, value):
+        line = f'{key}: {value}'
+        if re.search(rf'^{key}:[^\n]*$', text, re.M): return re.sub(rf'^{key}:[^\n]*$', lambda m: line, text, count=1, flags=re.M)
+        return line + '\n' + text
+    if task: body = put(body, 'Current task', task)
+    body = put(body, 'Objective', objective)
+    write(branch, notes=body)      # the session file first,
+    write(branch)                  # then everything that reads it (state.json)
+    return 0
 
 
 # ---------------------------------------------------------------- show
@@ -329,62 +376,106 @@ def voice_warning():
 
 
 def without_albert(f):
-    """Per video: open boxes that are not Albert's and sit in the stage he is blocking or an earlier one (later stages wait for his yes by
-    our order). For a video whose next step is an agent's, that step. -> [(video slug, text)]."""
+    """What can run with no word from Albert: per video, the step an agent may take now (engine.moves says `offer`), and open agent boxes ahead of his
+    box that do not wait for him. NOT listed: a held video; a box whose own words say it waits for his decision ('after Albert', 'Albert decides',
+    '(asked'); a box that an open question of his names (its `covers` phrase). -> [(video slug, text)]."""
     out = []
+    asks = [a for a in engine.load_asks() if a['status'] == 'open']
     for v in f['videos']:
-        if v['who'] == 'agent': out.append((v['folder'][11:], 'NEXT: ' + short(v['next'], 130))); continue
+        if v['held']: continue
+        if v['who'] == 'agent':
+            if v['offer']: out.append((v['folder'][11:], 'NEXT: ' + short(v['step'], 130)))
+            continue
         if v['who'] != 'Albert': continue
         try: _, boxes = engine.parse_status(ROOT / 'content' / v['folder'] / 'status.md')
         except OSError: continue
         first = next((b for b in boxes if b['state'] == 'open'), None)
         if not first: continue
         for b in boxes:
-            if b['state'] == 'open' and not b['albert'] and b['sec'] <= first['sec'] and not engine.ASKED.search(b['text']): out.append((v['folder'][11:], short(b['text'], 130)))
+            if b['state'] != 'open' or b['albert'] or b['sec'] > first['sec'] or engine.ASKED.search(b['text']) or engine.WAITS.search(b['text']): continue
+            if any(a.get('video') == v['folder'] and a.get('covers') and a['covers'] in b['text'] for a in asks): continue
+            out.append((v['folder'][11:], short(b['text'], 130)))
     return out
+
+
+def approvals_recent(days=7):
+    """Rows of memory/APPROVALS.md dated in the last `days` days, as shown to Albert: [(date, video, box, words, yes/no)] (read-only; the ledger's only writer is scripts/approve.py)."""
+    if not APPROVALS.exists(): return None
+    rows, cols = [], None
+    today = clock.today()
+    for line in APPROVALS.read_text().splitlines():
+        if not line.startswith('|'): continue
+        c = [x.strip() for x in line.strip().strip('|').split('|')]
+        if c and c[0].lower() == 'date': cols = [x.lower() for x in c]; continue
+        if set(''.join(c)) <= set('-: '): continue
+        d = engine.find_date(c[0], today)
+        if not d or not (0 <= (today - d).days < days): continue
+        pick = lambda name, i: c[next((k for k, n in enumerate(cols or []) if name in n), i)] if len(c) > i else ''
+        rows.append((d, pick('video', 1), pick('box', 2), pick('words', 3), pick('yes', 99) if cols and any('yes' in n for n in cols) else ''))
+    return rows
+
+
+def inbox_line():
+    p = ROOT / 'scripts/evals.py'
+    if not p.exists(): return 'evals inbox: not available (scripts/evals.py does not exist)'
+    try:
+        r = subprocess.run([sys.executable, str(p), 'inbox', '--count'], capture_output=True, text=True, timeout=30, cwd=str(ROOT))
+        first = (r.stdout.strip().splitlines() or [''])[0]
+        if r.returncode == 0 and first: return 'evals inbox: ' + short(first.replace('inbox: ', ''), 120)
+    except (OSError, subprocess.TimeoutExpired): pass
+    return 'evals inbox: not available (python3 scripts/evals.py inbox --count did not answer)'
 
 
 def show(fetch=False, branch=None):
     f = facts(branch)
     here = f['branch']
     today = clock.today()
-    commit = git('log', '-1', '--format=%h %s', '--date=format-local:%d %b %H:%M') or 'none'
+    commit = git('log', '-1', '--format=%h %s', '--date=format-local:%d %b %H:%M ET') or 'none'
+    ctime = git('log', '-1', '--format=%cd', '--date=format-local:%d %b %H:%M ET')
     W, L = [], []                # warnings, lines
     if fetch: git('fetch', '-q', 'origin', timeout=40)
     behind = git('rev-list', '--count', 'main..origin/main') if git('rev-parse', '--verify', '-q', 'origin/main') else ''
     if behind not in ('', '0') and here != 'main': W.append(f'local main is {behind} commit(s) behind origin/main' + ('' if fetch else ' (as last fetched; add --fetch to re-ask GitHub)'))
     dirty = [l for l in git('status', '--porcelain').splitlines() if not re.search(r'sessions/(ledger|logs)/', l)]
     if dirty: W.append(f'{len(dirty)} uncommitted file(s) in this work copy: commit them, or the next AI cannot see them')
-    st = check_quiet(branch)
+    st = problems(branch, f)
     if st: W.append('generated state is STALE (' + ', '.join(st[:3]) + '): run python3 scripts/state.py write')
+    if objective_missing(f): W.append(f'branch {here} has no objective or task written: run {OBJ_CMD}')
     for m in f['stops']: W.append('STOP: ' + short(m, 150))
-    sf = SESSIONS / (slug(here) + '.md')
-    if not sf.exists(): W.append(f'no session file for branch {here}: run python3 scripts/state.py write')
-    elif video_of_branch(f) is None and not here.startswith('video/') and 'no objective written' in session_fields(f)['objective']: W.append(f'branch {here} has no Objective written (sessions/active/{slug(here)}.md, under the notes heading)')
-    for m in f['legacy']: W.append(short(m, 160))
+    if not (SESSIONS / (slug(here) + '.md')).exists(): W.append(f'no session file for branch {here}: run python3 scripts/state.py write')
     vw = voice_warning()
     if vw: W.append(vw)
     W.append('automatic checks on GitHub are not read here: run bash scripts/ci_status.sh (red = unknown until you do)')
-    L.append(f'WHERE WE ARE  {clock.stamp()}  branch {here}  last commit {commit}')
+    L.append(f'WHERE WE ARE  {clock.stamp()}  branch {here}  last commit {commit}' + (f' ({ctime})' if ctime and ctime not in commit else ''))
     L.append(f'Objective: {short(session_fields(f)["objective"], 160)}')
-    L.append('NEXT (agent): ' + (f"{f['next']['action'].upper()}: " + short(f['next'].get('step') or f['next'].get('why', ''), 170)))
+    nxt = f['next']
+    L.append('NEXT (agent): ' + (f"{nxt['action'].upper()}: " + short(nxt.get('step') or nxt.get('why', ''), 170)))
     L.append('VIDEOS')
     for v in f['videos']:
-        who = 'complete' if v['who'] == 'nobody' else ('WAITING ON ALBERT' if v['who'] == 'Albert' else 'agent ' + (v['agent'] or 'showrunner'))
+        who = 'HELD by a STOP' if v['held'] else ('complete' if v['who'] == 'nobody' else ('WAITING ON ALBERT' if v['who'] == 'Albert' else 'agent ' + (v['agent'] or 'showrunner') + (' (waits on his decision)' if v['waits'] else '')))
         L.append(f"- {v['folder'][11:]}: {v['stage']} | {who}")
-        if v['who'] == 'agent': L.append(f"    next: {short(v['command'] if v['command'] != 'python3 scripts/engine.py next' else v['next'], 150)}")
-    L.append(f"WAITING ON ALBERT (oldest first; {len(f['queue'])} open, all in ops/asks.yaml)")
-    for q in f['queue'][:7]: L.append('- ' + short(engine.waiting_line(q, today), 150))
-    if len(f['queue']) > 7: L.append(f"- (+{len(f['queue']) - 7} more)")
+        if v['held']: L.append(f"    held: {short(v['why'], 140)}")
+        elif v['offer']: L.append(f"    next: {short(v['command'] if v['command'] != 'python3 scripts/engine.py next' else v['step'], 150)}")
+    q = f['queue']
+    nowq = [x for x in q if x['blocks'] == 'now']
+    rest = {b: sum(x['blocks'] == b for x in q) for b in engine.BLOCKS if b != 'now'}
+    L.append(f"WAITING ON ALBERT: {len(q)} open; {len(nowq)} block work NOW (oldest first), then {rest['first-upload']} before the first upload, {rest['later']} can wait (ops/asks.yaml)")
+    cap = 8 if len(nowq) > 8 else len(nowq)
+    for x in nowq[:cap]: L.append('- ' + short(engine.waiting_line(x, today), 150))
+    if len(nowq) > cap: L.append(f"- (+{len(nowq) - cap} more that block now)")
+    ar = approvals_recent()
+    L.append("RECORDED AS ALBERT'S WORDS IN THE LAST 7 DAYS (memory/APPROVALS.md)" + ('' if ar else ': ' + ('none' if ar is not None else 'file missing')))
+    for d, vid, box, w, yn in (ar or [])[-4:]: L.append(f"- {d.day} {engine.MONTHS[d.month - 1].capitalize()} | {short(vid, 24)} | {short(box, 40)} | {short(w, 50)}" + (f" ({yn})" if yn else ''))
+    if ar and len(ar) > 4: L.append(f'- (+{len(ar) - 4} older rows in memory/APPROVALS.md)')
+    L.append(inbox_line())
     wc = work_copies(here)
     wa = without_albert(f)
     L.append('CAN RUN WITHOUT ALBERT (before a turn ends, schedule your own wake-up for these)' + ('' if wa else ': nothing'))
-    L += [f'- {v}: {t}' for v, t in wa[:5]]
-    if len(wa) > 5: L.append(f'- (+{len(wa) - 5} more in the status pages)')
+    L += [f'- {v}: {t}' for v, t in wa[:4]]
+    if len(wa) > 4: L.append(f'- (+{len(wa) - 4} more in the status pages)')
     L.append('OTHER LIVE WORK COPIES' + ('' if wc else ': none'))
-    L += [f'- {short(w, 150)}' for w in wc[:4]]
-    L.append('SCHEDULES (ops/SCHEDULES.md)')
-    L += [f"- {s['job'].split(' (')[0]}: {'OFF' if s['off'] else s['when']} ({short(s['where'], 40)})" for s in f['schedules'][:8]]
+    L += [f'- {short(w, 150)}' for w in wc[:3]]
+    L.append('SCHEDULES: ' + '; '.join(f"{s['job'].split(' (')[0]} {'OFF' if s['off'] else s['when']}" for s in f['schedules'][:9]))
     med = []
     for v in f['videos']:
         m = stored_files(v['folder'])
@@ -394,7 +485,7 @@ def show(fetch=False, branch=None):
         elif v['who'] == 'Albert': W.append(f"{v['folder'][11:]}: sent to Albert but media.json lists no stored file (the file may exist only in /tmp)")
         else: med.append(f"- {v['folder'][11:]}: nothing stored yet (media.json files is empty)")
     L.append('FILES SENT TO ALBERT, WHERE STORED (media.json)' + ('' if med else ': none listed'))
-    L += med[:4]
+    L += med[:3]
     L.append('WARNINGS')
     L += [f'- {short(w, 160)}' for w in W]
     L.append('THEN READ: AGENTS.md; channel/AGENT_STANDARDS.md; the video\'s content/<folder>/status.md. Rules, not state.')
@@ -403,20 +494,24 @@ def show(fetch=False, branch=None):
     return 0
 
 
-def check_quiet(branch=None):
-    f = facts(branch)
+# ---------------------------------------------------------------- scan and bundle
+def load_patterns():
+    """The one shared list of key shapes: .githooks/secret-patterns.txt (the pre-commit hook, the hooks' ledger mask, the repo check and this bundle all read it).
+    FAILS CLOSED: a missing or empty list, or a pattern that does not compile, stops the caller (SystemExit naming the file) rather than letting a key through."""
+    rel = PATTERNS.relative_to(ROOT)
+    if not PATTERNS.is_file() or not PATTERNS.read_text().strip(): sys.exit(f'handoff: ABORTED, the shared list of key patterns {rel} is missing or empty, so keys cannot be checked. Restore it: git checkout -- {rel}')
     out = []
-    for rel, text in expected(branch, f).items():
-        p = ROOT / rel
-        if not p.exists() or normal(rel, p.read_text()) != normal(rel, text): out.append(rel)
+    for n, line in enumerate(PATTERNS.read_text().splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith('#'): continue
+        try: out.append(re.compile(line))
+        except re.error as e: sys.exit(f'handoff: ABORTED, {rel} line {n} is not a pattern ({e}), so keys cannot be checked reliably. Fix that line.')
     return out
 
 
-# ---------------------------------------------------------------- scan and bundle
-def scan_text(text):
-    """-> the pattern that matched (a string) or ''. Never returns the secret itself."""
-    for pat in KEY_PATTERNS:
-        if re.search(pat, text): return pat
+def scan_text(text, patterns=None):
+    """-> the pattern text that matched (never the secret itself) or ''."""
+    for rx in (patterns if patterns is not None else load_patterns()):
+        if rx.search(text): return rx.pattern
     return ''
 
 
@@ -426,13 +521,52 @@ def read(rel):
 
 
 def last_commit(rel):
-    t = git('log', '-1', '--format=%cd', '--date=format-local:%d %b %H:%M', '--', rel)
+    t = git('log', '-1', '--format=%cd', '--date=format-local:%d %b %H:%M ET', '--', rel)
     return t or 'not committed'
 
 
-def bundle(full=False, project='youtube-studio', out=None, external=False):
+def private_terms():
+    """The names --external replaces: continuity/private_terms.txt, one per line (lines starting with # are comments). Missing file: refuse (fail closed)."""
+    if not PRIVATE_TERMS.is_file(): sys.exit('handoff: ABORTED, continuity/private_terms.txt is missing, so --external cannot know what to replace. Restore it from git.')
+    return [l.strip() for l in PRIVATE_TERMS.read_text().splitlines() if l.strip() and not l.lstrip().startswith('#')]
+
+
+def externalise(parts):
+    """--external: drop lines that link to claude.ai artifacts or name the private storage account, and replace the owner's name and the names of his other
+    private repositories (continuity/private_terms.txt). Returns (new parts, {what: count}) so the header can say exactly what was removed (nothing is dropped silently)."""
+    counts = {}
+    terms = sorted(private_terms(), key=len, reverse=True)
+    drop = [('lines with claude.ai links', re.compile(r'claude\.ai/')), ('lines naming the private storage account (Greattests)', re.compile(r'Greattests'))]
+    out = []
+    for t, b, r in parts:
+        keep = []
+        for line in b.splitlines():
+            hit = next((k for k, rx in drop if rx.search(line)), None)
+            if hit: counts[hit] = counts.get(hit, 0) + 1; continue
+            for term in terms:
+                n = len(re.findall(re.escape(term), line))
+                if n:
+                    counts[f'"{term}" replaced'] = counts.get(f'"{term}" replaced', 0) + n
+                    line = re.sub(re.escape(term), '[owner]' if term == 'Albert' else '[private name]', line)
+            keep.append(line)
+        out.append((t, '\n'.join(keep) + '\n', r))
+    return out, counts
+
+
+def asks_for_bundle():
+    asks = [a for a in engine.load_asks() if a['status'] == 'open']
+    now = [a for a in asks if a['blocks'] == 'now']
+    L = ['Blocks work NOW (full):'] + [f"- ({a['id']}, " + (f"asked {a['asked']}" if a['asked'] else f"not asked yet, raised {a['raised']}") + f") {a['ask']} Why: {a['why']} Unblocks: {a['unblocks']} Our suggestion: {a['default']}" for a in now]
+    for b in ('first-upload', 'later'):
+        L += ['', {'first-upload': 'Needed before the first upload (one line each; the whole text is in ops/asks.yaml):', 'later': 'Can wait (one line each):'}[b]]
+        L += [f"- ({a['id']}) {short(a['ask'], 140)}" for a in asks if a['blocks'] == b]
+    return '\n'.join(L) + '\n'
+
+
+def bundle(full=False, project='youtube-studio', out=None, external=False, budget=BUNDLE_WORDS):
     if project and not (ROOT / 'projects' / project).is_dir():
         sys.exit(f'handoff: no project folder projects/{project}. Known: ' + ', '.join(sorted(p.name for p in (ROOT / 'projects').iterdir() if p.is_dir())))
+    patterns = load_patterns()      # fails closed before anything is built
     f = facts()
     here = f['branch']
     parts, missing, cut = [], [], []
@@ -448,13 +582,12 @@ def bundle(full=False, project='youtube-studio', out=None, external=False):
         parts.append((title, '\n'.join(lines) + '\n', rel))
 
     prompt = read('continuity/BOOTSTRAP_PROMPT.md') or 'MISSING: continuity/BOOTSTRAP_PROMPT.md'
-    import io, contextlib
     buf = io.StringIO()
+    import contextlib
     with contextlib.redirect_stdout(buf): show(False)
     parts.append(('TAKE-OVER INSTRUCTIONS (read first)', prompt.strip() + '\n', 'continuity/BOOTSTRAP_PROMPT.md'))
     parts.append(('STATE NOW (generated by `python3 scripts/state.py show`)', buf.getvalue(), 'generated'))
-    asks = [a for a in engine.load_asks() if a['status'] == 'open']
-    parts.append(('OPEN ASKS: what Albert has been asked and has not answered', '\n'.join(f"- ({a['id']}, asked {a['since']}) {a['ask']} Why: {a['why']} Unblocks: {a['unblocks']}" for a in asks) + '\n', 'ops/asks.yaml'))
+    parts.append(('OPEN ASKS: what Albert has been asked and has not answered', asks_for_bundle(), 'ops/asks.yaml'))
     mine = video_of_branch(f)
     live = [v for v in f['videos'] if v['who'] in ('agent', 'Albert') and v['sec'] <= 9] if not mine else [mine]
     for v in live: sec(f"VIDEO STATUS PAGE (the live checklist): {v['folder']}", f"content/{v['folder']}/status.md")
@@ -464,8 +597,8 @@ def bundle(full=False, project='youtube-studio', out=None, external=False):
     sec('RULES for every agent (AGENTS.md)', 'AGENTS.md')
     sec('REPLY STYLE and team rules (.claude/CLAUDE.md)', '.claude/CLAUDE.md')
     sec('DECISIONS (never re-decide; newest last)', 'memory/DECISIONS.md', None if full else 45, tail=True)
-    if external:
-        parts[:] = [(t, '\n'.join(l for l in b.splitlines() if not re.search(r'claude\.ai/artifact|Greattests|@\w+', l)) + '\n', r) for t, b, r in parts]
+    ext = {}
+    if external: parts, ext = externalise(parts)
     pointers = ['channel/QUALITY_STANDARD.md', 'channel/RULES.md', 'channel/SCRIPT_FLAWS.md', 'channel/CHECKLIST.md', 'channel/PRODUCTION_PROCESS.md', 'channel/BENCHMARK.md',
                 'channel/FIRST_CUT.md', 'channel/PILOT_LESSONS.md', 'channel/POLICY.md', 'channel/ENGINE.md', 'channel/TEAM.md', 'channel/VALUE.md', 'channel/PACKAGING.md',
                 'channel/CONTENT_GUIDE.md', 'channel/GROWTH.md', 'channel/LAUNCH.md', 'channel/EVIDENCE.md', 'data/SOURCES.md', 'evals/README.md', 'evals/INBOX.md',
@@ -484,29 +617,60 @@ def bundle(full=False, project='youtube-studio', out=None, external=False):
         n = git('rev-list', '--count', f'HEAD..{ref}')
         if n.isdigit() and int(n) > 0 and (ref.startswith(('video/', 'origin/video/', 'process/', 'origin/process/', 'fix/', 'origin/fix/'))): ahead.append(f'{ref} ({n} commits not in this branch)')
     if ahead: warn.append('other branches hold work this branch lacks: ' + '; '.join(ahead[:8]) + '. Their state: git show <branch>:content/<folder>/status.md')
-    parts.append(('RECENT COMMITS (US Eastern) AND UNCOMMITTED FILES', '```\n' + (git('log', '-15', '--format=%h %ad %s', '--date=format-local:%d %b %H:%M') or 'none') + '\n```\nUncommitted:\n```\n' + (git('status', '--short') or '(none)') + '\n```\n', 'git'))
+    parts.append(('RECENT COMMITS (US Eastern) AND UNCOMMITTED FILES', '```\n' + (git('log', '-15', '--format=%h %ad %s', '--date=format-local:%d %b %H:%M ET') or 'none') + '\n```\nUncommitted:\n```\n' + (git('status', '--short') or '(none)') + '\n```\n', 'git'))
     if missing: warn.append('MISSING sources: ' + ', '.join(missing))
     if cut: warn.append('CUT sources: ' + '; '.join(cut))
-    head = ['# HANDOFF BUNDLE', f'Generated {clock.stamp()} | branch `{here}` | commit `{git("log", "-1", "--format=%h %s") or "none"}` | mode: {"full" if full else "default (state and rules; pointers to the rest)"}',
-            'This file is a COPY. The repo is the truth. If you can read the repo, read it instead (start: `python3 scripts/state.py show`).', 'Everything is in US Eastern time (Albert\'s date).']
-    if warn: head += [''] + [f'WARNING: {w}' for w in warn]
-    head += ['', 'CONTENTS (words):'] + [f'{i}. {t} ({words(b)})' for i, (t, b, _) in enumerate(parts, 1)]
-    body = []
-    for i, (t, b, rel) in enumerate(parts, 1):
-        b = re.sub(r'(?m)^#{1,6} +', '#### ', b)      # headings inside a source never look like this bundle's own numbered sections
-        body += ['', '---', f'## {i}. {t}', f'_Source: {rel}' + (f' | last changed {last_commit(rel)}' if rel not in ('generated', 'git', 'pointers') else '') + '_', '', b.rstrip('\n')]
-    text = '\n'.join(head + body)
-    tail = '\n\n---\nEND OF BUNDLE ({w} words, {n} lines). If you cannot see this line, the paste was cut: say so before doing anything.\n'
-    n_lines = len((text + tail.format(w=0, n=0)).splitlines())
-    text += tail.format(w=words(text) + words(tail.format(w=0, n=0)), n=n_lines)      # the count covers the whole file, this line included
-    hit = scan_text(text)
+    if external: warn.append('EXTERNAL MODE removed: ' + ('; '.join(f'{n} {k}' for k, n in sorted(ext.items())) or 'nothing found to remove'))
+    keep_cut = []
+
+    def assemble():
+        head = ['# HANDOFF BUNDLE', f'Generated {clock.stamp()} | branch `{here}` | commit `{git("log", "-1", "--format=%h %s") or "none"}` | mode: {"full" if full else "default (state and rules; pointers to the rest)"}' + (' | EXTERNAL' if external else ''),
+                'This file is a COPY. The repo is the truth. If you can read the repo, read it instead (start: `python3 scripts/state.py show`).', 'Everything is in US Eastern time (Albert\'s date).']
+        if warn or keep_cut: head += [''] + [f'WARNING: {w}' for w in warn + keep_cut]
+        head += ['', 'CONTENTS (words):'] + [f'{i}. {t} ({words(b)})' for i, (t, b, _) in enumerate(parts, 1)]
+        body = []
+        for i, (t, b, rel) in enumerate(parts, 1):
+            b = re.sub(r'(?m)^#{1,6} +', '#### ', b)      # headings inside a source never look like this bundle's own numbered sections
+            body += ['', '---', f'## {i}. {t}', f'_Source: {rel}' + (f' | last changed {last_commit(rel)}' if rel not in ('generated', 'git', 'pointers') else '') + '_', '', b.rstrip('\n')]
+        text = '\n'.join(head + body)
+        if external:      # the headings and the fixed header lines carry the names too (only the bodies were cleaned above)
+            for term in sorted(private_terms(), key=len, reverse=True): text = re.sub(re.escape(term), '[owner]' if term == 'Albert' else '[private name]', text)
+        tail = '\n\n---\nEND OF BUNDLE ({w} words, {n} lines). If you cannot see this line, the paste was cut: say so before doing anything.\n'
+        n_lines = len((text + tail.format(w=0, n=0)).splitlines())
+        return text + tail.format(w=words(text) + words(tail.format(w=0, n=0)), n=n_lines)      # the count covers the whole file, this line included
+
+    text = assemble()
+    # A word budget the bundle keeps by itself (default mode): while it is over, the longest included page is cut, with a visible "CUT: read <path>" line;
+    # it never depends on the size of pages another change grows. State, take-over text, asks and the git list are never the ones cut.
+    fixed = {'continuity/BOOTSTRAP_PROMPT.md', 'generated', 'ops/asks.yaml', 'git', 'pointers'}
+    guard = 0
+    while not full and words(text) > budget and guard < 20:
+        guard += 1
+        cand = [(words(b), i) for i, (t, b, r) in enumerate(parts) if r not in fixed and not b.startswith('MISSING')]
+        if not cand: break
+        w, i = max(cand)
+        t, b, r = parts[i]
+        over = words(text) - budget
+        keep_words = max(200, w - over - 60)
+        if keep_words >= w: break
+        toks = b.split(' ')      # cut on whole lines: keep lines until the kept word count is reached
+        lines, kept, n = b.splitlines(), [], 0
+        for line in lines:
+            if n + len(line.split()) > keep_words: break
+            kept.append(line); n += len(line.split())
+        kept.append(f'CUT: read {r} (the first {n} of {w} words are here; the rest is in the file)')
+        parts[i] = (t, '\n'.join(kept) + '\n', r)
+        keep_cut.append(f'CUT: {r} was cut to {n} of {w} words to keep this bundle to {budget} words: read {r}')
+        text = assemble()
+    hit = scan_text(text, patterns)
     if hit:
-        src = next((rel for t, b, rel in parts if scan_text(b)), 'unknown')
-        sys.exit(f'handoff: ABORTED, a key-shaped string is in the source "{src}" (pattern {hit[:30]}). Nothing was written. Remove it from that file, then run again.')
+        src = next((rel for t, b, rel in parts if scan_text(b, patterns)), 'git status or git log output')
+        sys.exit(f'handoff: ABORTED, a key-shaped string is in the source "{src}" (pattern {hit[:30]}, from .githooks/secret-patterns.txt). Nothing was written. Remove it from that file, then run again.')
     target = pathlib.Path(out) if out else ROOT / 'HANDOFF_BUNDLE.md'
     target.write_text(text)
     print(f'Wrote {target} ({words(text)} words, about {int(words(text) * 1.3)} tokens; {"full" if full else "default; --full for everything"}).')
-    if not full and words(text) > 15000: print('WARNING: the default bundle is over 15,000 words: trim a source.', file=sys.stderr)
+    if ext: print('External mode removed: ' + '; '.join(f'{n} {k}' for k, n in sorted(ext.items())))
+    if not full and words(text) > budget: print(f'WARNING: the default bundle is over {budget} words even after cutting: trim a source.', file=sys.stderr)
     return 0
 
 
@@ -518,10 +682,15 @@ def main(a):
     if cmd == 'show': return show('--fetch' in rest, branch)
     if cmd == 'write': return write(branch)
     if cmd == 'check': return check(branch)
+    if cmd == 'objective':
+        positional = [x for i, x in enumerate(rest) if not x.startswith('--') and (i == 0 or rest[i - 1] not in ('--task', '--branch'))]
+        if not positional or not positional[0].strip(): print(f'usage: {OBJ_CMD}'); return 1
+        return set_objective(positional[0].strip(), (opt('--task') or '').strip(), branch)
     if cmd == 'slug': print(slug(rest[0] if rest else branch_now())); return 0
     if cmd == 'bundle': return bundle('--full' in rest, opt('--project') or 'youtube-studio', opt('--out'), '--external' in rest)
     if cmd == 'scan':
-        bad = [p for p in rest if scan_text(pathlib.Path(p).read_text(errors='ignore'))]
+        pats = load_patterns()
+        bad = [p for p in rest if scan_text(pathlib.Path(p).read_text(errors='ignore'), pats)]
         for p in bad: print(f'state: key-shaped string in {p}')
         return 1 if bad else 0
     print(__doc__); return 1
