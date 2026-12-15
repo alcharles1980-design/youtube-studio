@@ -50,4 +50,10 @@ Overall = the mean of 1-6. **The script passes at 85 or more, with fact integrit
 to send back and which stage they go to (outline, draft or line edit). After three rounds of fixes, stop and send the
 remaining issues to Albert instead of rewriting again.
 
-End with the scorecard table and a two-sentence verdict. Keep it under 1,000 words.
+End with the scorecard table and a two-sentence verdict. Keep the scored read under 1,000 words.
+
+**Part 1, before the scored read (added 14 Dec 2026, process audit row 3):** an exhaustive sweep, one flaw class at a time
+(SCRIPT_FLAWS A, B, C in order), listing EVERY instance with its line, not a sample: on video 2 three sampled rounds
+scored 80/83/83 and a later sweep found 38 REAL, including the same repeated date in six places. No word cap on Part 1.
+The showrunner attaches the outputs of `ai_tells.py` and `fact_diff.py` to your brief (you have no shell); if they are
+missing, say so in your first line. Start your report with "Script sha: <the sha the brief gives>".

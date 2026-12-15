@@ -53,9 +53,10 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 7 | Cold review | a fresh agent | `pipeline/qa/cold_review_prompt.md`; after every rewrite `fact_diff.py` | `audits/*scorecard*` | 85+ with facts PASS (at most 3 rounds, then Albert) |
 
 ## Phase 3. Pictures (gates 5-7b)
+**Order from 14 Dec 2026:** the hook's opening test (step 15) comes before the body pictures and body voice; see QUALITY_STANDARD section 2.
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
-| 7b | Viewer test (14 Dec 2026) | a fresh agent | `pipeline/qa/value_review_prompt.md`: the three "After watching" lines answered from the script alone; what is ours named | `audits/<date>_viewer_test.md` | Viewer test: PASS |
+| 7c | Viewer test (14 Dec 2026; numbered 7c from 14 Dec so it is not confused with gate 7b, the seam check) | a fresh agent | `pipeline/qa/value_review_prompt.md`: the three "After watching" lines answered from the script alone; what is ours named | `audits/<date>_viewer_test.md` | Viewer test: PASS |
 | 8 | Lines | Claude | `prep_lines.py script.md voice/lines.json`; `say.py --check`; one test line for each new name | `voice/lines.json` | every number, year and name reads right |
 | 9 | Backgrounds and spec | Claude | `pipeline/cf_image.py`; `visuals/spec.py` and `hook_page.py` (copied from the pilot and rewritten) | `visuals/` | R1 pace; a late step on each chapter's last line; first cards after each cut |
 | 10 | Picture review | Claude, then a fresh agent | `stills_prep.py` (on a zz- copy) and `render_video.py --stills`; `visual_review_prompt.md` | `audits/` | every REAL finding fixed and re-shot |

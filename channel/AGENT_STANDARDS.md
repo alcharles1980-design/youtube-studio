@@ -28,7 +28,7 @@ template and the agent files it touches.
 | Voice (voice-producer) | pipeline/voice/README.md, R13 | test lines for new names; passages voiced joined, not one sentence at a time (V13, on Albert's yes); listen_check 0 NUMBER?; hook_mix measured at -16 LUFS |
 | Opening and render (render-engineer) | engine README, FIRST_CUT | `pipeline/qa/pace_check.py opening-test.mp4 --opening` PASS (25+ a minute, no 4 s gap) BEFORE Albert sees it (P26); stills every 1-2 s looked at; full render: pace_check 15+ a minute, no 8 s gap; final_check, qa_report |
 | Package (packager), safety (compliance-officer) | PACKAGING.md, POLICY.md | package_check; safety_check |
-| Showrunner | ENGINE.md, TEAM.md, this page | every agent brief starts "Read channel/AGENT_STANDARDS.md and your agent file first"; `python3 scripts/pre_albert.py content/<folder> --opening|--render <video>` PASS, then stills looked at and the piece listened to, before ANYTHING is sent to Albert; a showrunner edit goes through fact_diff and the same fact review as anyone's |
+| Showrunner | ENGINE.md, TEAM.md, this page | every agent brief starts "Read channel/AGENT_STANDARDS.md and your agent file first"; `python3 scripts/pre_albert.py content/<folder> --opening|--render <video>` PASS, then stills looked at and the piece listened to, before ANYTHING is sent to Albert; a showrunner edit goes through fact_diff and the same fact review as anyone's; every reviewer brief carries the script sha and the outputs of the tools the reviewer cannot run (ai_tells, fact_diff, pace_check); reviews are of the CURRENT version only |
 
 ## 3. Albert's corrections that keep coming back (newest first)
 - 14 Dec 2026, opening v2: "too less, too slow, not interesting, not captivating. It needs heavy user engagement
@@ -41,3 +41,11 @@ template and the agent files it touches.
   pictures checked against the script after every change (R12).
 - Earlier: "you've missed all of this after telling me you've done several reviews": reviews check evidence, not
   completeness; a fresh agent reviews the fixes too.
+
+## 4. One target each (process audit row 15, 14 Dec 2026)
+- Loudness: aim -16 LUFS; an opening test within -16 +/- 1; a full render within -17 to -12 (BENCHMARK), reported against -16.
+- Pace: opening 25+ visible changes a minute, no 4 s stretch (pace_check --opening, on 45 s); body 15+, no 8 s stretch.
+- Script: 85+ with facts OK on the FINAL draft (a fact review stamped with the current script's sha).
+- "Listen" in any agent brief means the measured proxies (listen_check, pitch jump and gap at each join); the ear test
+  is Albert's (opening and watch-through).
+- The template's boxes (content/_template/status.md) are the one gate list; the other pages link to it.

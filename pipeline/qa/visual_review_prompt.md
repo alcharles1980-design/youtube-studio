@@ -41,3 +41,10 @@ Then give the three best improvement ideas, and a two-sentence verdict. Keep it 
 Also check (13 Dec 2026, Albert's v5 notes): any sentence of 4+ s with no new overlay, worst on the last line before a
 chapter break (P20); and at each chapter break, whether the old scene, the new scene's first card and the chapter label
 fade over each other (P21). Ask for stills 0.5 s either side of each break if they are not in the sheets.
+
+## Added 14 Dec 2026 (process audit rows 11 and 12)
+- Compare every drawn real person side by side with the approved reference drawing in the video's `visuals/refs/`
+  (`<name>_<age>.jpg`); a face that does not match is REAL (P24). The brief lists who approved each reference and when.
+- Check P22-P26: charts to scale and inside the frame, nothing within 3 vh of an edge, no placeholder numbers, and for an
+  opening the pace_check result the showrunner attaches (25+ visible changes a minute).
+- You cannot ask for more stills: if a moment you need is not in the sheets, say which, and mark it as not checked.

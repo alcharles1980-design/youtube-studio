@@ -19,6 +19,8 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   engagement captivation."): pace is measured on the rendered video, not the plan: `pipeline/qa/pace_check.py` on every
   opening test (25+ visible changes a minute, no stretch over 4 s without one) and on every full render (15+ a minute, no
   stretch over 8 s). The opening is a fast montage, not one chart growing.
+- Added 14 Dec 2026 (process audit row 7): after sentences are joined for the voice (V13), re-plan the picture steps from
+  the word timings, not one step per sentence, so joining never slows the pictures.
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a
