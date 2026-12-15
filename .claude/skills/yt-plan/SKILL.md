@@ -8,6 +8,7 @@ description: >-
 version: 1.0
 last_verified: 2026-12-11
 ---
+> **Capital Unwrapped (local change, 14 Dec 2026, Albert):** before using this skill for the channel, read `channel/AGENT_STANDARDS.md`; our rules (`channel/RULES.md`), flaw list and benchmark win over anything this skill says.
 
 # yt-plan
 
@@ -16,7 +17,7 @@ A plan that does not fit the week is a list of regrets. Ask two questions before
 
 ## Before you write
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
+1. Read `channel/voice.md` first (this repo's voice profile; it wins; changed 14 Dec 2026, setup review). Only if that file is missing, read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
    on camera, the words they never use, who they are talking to, what they will not claim. If it
    does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
    and write the file. A script in the wrong voice is worse than no script, because they have to

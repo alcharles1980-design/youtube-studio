@@ -8,6 +8,7 @@ description: >-
 version: 1.0
 last_verified: 2026-12-11
 ---
+> **Capital Unwrapped (local change, 14 Dec 2026, Albert):** before using this skill for the channel, read `channel/AGENT_STANDARDS.md`; our rules (`channel/RULES.md`), flaw list and benchmark win over anything this skill says.
 
 # yt-viral
 
