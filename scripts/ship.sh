@@ -1,0 +1,226 @@
+#!/usr/bin/env bash
+# The ONLY way work reaches main (setup review, 14 Dec 2026; rebuilt 15 Dec after two fresh reviews). Three pull requests were merged
+# on red one evening, one of them a second before its check run even existed, and GitHub cannot enforce a rule here (private repo,
+# free plan). So this script is the rule: a merge happens only after the validate-agent-team run FOR THIS EXACT COMMIT exists and has
+# finished green. It is a convention that the hooks back up, not a lock.
+#
+#   bash scripts/ship.sh "<title>" [--body-file FILE] [--no-merge] [--checks-changed "<reason>"]
+#   bash scripts/ship.sh --resume                  carry on from where a run stopped (waiting, merging, main's run); runs no local test
+#
+# Steps: 1 refuse on main, a dirty tree, or a missing jq;  2 list any change to the checks themselves (needs --checks-changed "<why>",
+# which goes into the pull request text);  3 run the local check ONCE (scripts/repo_ci.sh --test = every test), then state.py check,
+# the retro check and session.sh end, each one followed by a "no tracked file was written" test;  4 push (the pre-push hook is told
+# this exact commit was just tested and skips the repo test for it);  5 open the pull request;  6 wait for the run for that exact commit
+# (a MISSING run is not a pass; 15 minutes);  7 merge (merge commit, never squash, pinned to that commit) only on success;  8 wait for
+# main's run on the merge commit.
+# TIME: the local check takes about 2 minutes and the runs on GitHub 2 to 4 minutes each, so the whole thing can pass 10 minutes. Run
+# it in the background or with a timeout of 25 minutes. If it is cut off, every stop prints the command that carries on: --resume.
+# State for --resume is kept inside .git/ (untracked). Last line: "SHIPPED: PR N merged, main green at <sha>" or the reason (exit 1).
+# Test hooks (env): GH = the gh command (a stub in tests); SHIP_REPO = owner/repo; SHIP_TEST_CMD, SHIP_SESSION_CMD; SHIP_POLL, SHIP_TIMEOUT
+# (seconds). Each use of a test hook that skips a check prints one loud line (listed in integrations/SECRETS.md). No token is printed.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+GH="${GH:-gh}"
+POLL="${SHIP_POLL:-15}"; TIMEOUT="${SHIP_TIMEOUT:-900}"
+[ "$GH" = gh ] || echo "ship: !!! GH=$GH: this program stands in for gh (a test hook) !!!" >&2
+CHECK_NAME="validate-agent-team"
+RESUME_CMD="bash scripts/ship.sh --resume"
+die() { echo "ship: STOPPED: $*" >&2; exit 1; }
+loud() { echo "ship: !!! $* !!!" >&2; }
+
+TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --body-file) BODYFILE="${2:-}"; [ -f "$BODYFILE" ] || die "--body-file needs an existing file"; shift 2 ;;
+    --no-merge) MERGE=0; shift ;;
+    --resume) RESUME=1; shift ;;
+    --checks-changed) REASON="${2:-}"; [ -n "$REASON" ] || die "--checks-changed needs the reason in words"; REASON_SET=1; shift 2 ;;
+    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    -*) die "unknown option $1. Usage: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge] [--checks-changed \"why\"]   or   --resume" ;;
+    *) [ -z "$TITLE" ] && TITLE="$1" || die "one title only (quote it)"; shift ;;
+  esac
+done
+[ $RESUME = 1 ] || [ -n "$TITLE" ] || die "give a title: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge]   (or --resume)"
+command -v jq >/dev/null || die "jq is not installed (sudo apt-get install -y jq). Nothing was done."
+
+BRANCH=$(git branch --show-current)
+[ -n "$BRANCH" ] || die "no branch is checked out: switch to a branch first (git switch <branch>)"
+case "$BRANCH" in main|master) die "you are on $BRANCH. Work on a branch, then ship it." ;; esac
+[ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes to tracked files. Commit them first (git status)."
+SLUG=$(echo "$BRANCH" | tr '/ ' '--')
+GITDIR=$(git rev-parse --absolute-git-dir)
+STATE="$GITDIR/ship-state-$SLUG"; REASONF="$GITDIR/ship-reason-$SLUG"     # inside .git: never tracked
+
+REPO="${SHIP_REPO:-}"
+if [ -z "$REPO" ]; then
+  REPO=$(git remote get-url origin 2>/dev/null | sed -E 's#^(git@github\.com:|https://([^@/]*@)?github\.com/)##; s#\.git$##')
+  case "$REPO" in */*) ;; *) die "cannot read owner/repo from origin ($REPO). Set SHIP_REPO=owner/repo." ;; esac
+fi
+OWNER="${REPO%%/*}"
+git fetch -q origin main 2>/dev/null || true
+BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)
+[ -n "$BASE" ] || die "cannot find where this branch left main (no origin/main here and it could not be fetched). Check: git fetch origin main"
+
+# --- the checks themselves: a branch could change the check so that it always passes ---
+changed_checks() {
+  local f out=""
+  for f in .github/workflows/validate.yml scripts/repo_ci.sh tests/check_repo.py; do
+    git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
+  done
+  local old new
+  yml_lines() { awk '/^(test|ci_setup):/{p=1;print;next} /^[^ \t#]/{p=0} p'; }
+  old=$(git show "$BASE:.agent-team.yaml" 2>/dev/null | yml_lines); new=$( [ -f .agent-team.yaml ] && yml_lines < .agent-team.yaml )
+  [ "$old" = "$new" ] || out="$out .agent-team.yaml(test/ci_setup)"
+  echo "$out"
+}
+CHK=$(changed_checks)
+if [ -n "${CHK// /}" ]; then
+  [ $REASON_SET = 1 ] || [ ! -f "$REASONF" ] || { REASON=$(cat "$REASONF"); REASON_SET=1; }
+  echo "ship: !!! THIS BRANCH CHANGES THE CHECKS THAT JUDGE IT !!!" >&2
+  for f in $CHK; do echo "ship:     $f" >&2; done
+  echo "ship: the green run on GitHub comes from the branch's own copy of these files, so it proves nothing about them." >&2
+  [ $REASON_SET = 1 ] || die "say why, and have Albert or a fresh reviewer read the diff of those files: add  --checks-changed \"<reason>\"  (the reason goes into the pull request text)."
+  printf '%s' "$REASON" > "$REASONF"
+fi
+
+# --- state kept between runs (inside .git) ---
+state_get() { sed -n "s/^$1=//p" "$STATE" 2>/dev/null | tail -n 1; }
+state_set() { grep -v "^$1=" "$STATE" 2>/dev/null > "$STATE.new" || true; echo "$1=$2" >> "$STATE.new"; mv "$STATE.new" "$STATE"; }
+
+# wait_run SHA EVENT -> 0 green, 1 red, 2 timeout. A missing run (or a missing run for EVENT) keeps waiting; it never passes.
+WAIT_LAST=""
+wait_run() {
+  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v lastp=0 now
+  while :; do
+    json=$($GH api "repos/$REPO/actions/runs?head_sha=$sha&per_page=100" 2>/dev/null) || json=""
+    v=$(jq -r --arg n "$CHECK_NAME" --arg ev "$ev" '
+        [.workflow_runs[]? | select(.name == $n)] as $r
+        | if ($r | length) == 0 then "missing"
+          elif ([$r[] | select(.status == "completed" and .conclusion != "success")] | length) > 0 then "red"
+          elif ([$r[] | select(.event == $ev)] | length) == 0 then "missing"
+          elif ([$r[] | select(.status != "completed")] | length) > 0 then "pending"
+          else "green" end' <<<"$json" 2>/dev/null) || v="unreadable"
+    case "$v" in
+      green) return 0 ;;
+      red) return 1 ;;
+    esac
+    now=$(date +%s)
+    [ "$now" -lt "$end" ] || { WAIT_LAST="$v"; return 2; }
+    [ $((now - lastp)) -ge 60 ] && { echo "ship: still waiting (run state: $v)"; lastp=$now; }
+    sleep "$POLL"
+  done
+}
+red_hint() { echo "ship: STOPPED: $CHECK_NAME is RED for $1. See which step: bash scripts/ci_status.sh $REPO $BRANCH 3" >&2; }
+mins() { echo $(( (TIMEOUT + 59) / 60 )); }
+
+wait_main() {  # wait_main MSHA PR
+  local MSHA="$1" PR="$2" rc
+  echo "ship: waiting for main's run on $MSHA"
+  wait_run "$MSHA" push; rc=$?
+  [ $rc = 1 ] && { echo "MAIN RED at $MSHA: PR $PR is merged but main is red. Fix it now: bash scripts/ci_status.sh $REPO main 3" >&2; exit 1; }
+  [ $rc = 2 ] && die "PR $PR merged at $MSHA but main's run did not finish in $(mins) min (last state: $WAIT_LAST). Check main before anything else. Carry on waiting:  $RESUME_CMD"
+  state_set PHASE done
+  echo "SHIPPED: PR $PR merged, main green at $MSHA"; exit 0
+}
+find_pr() {  # the open pull request from this branch INTO MAIN (head and base both checked)
+  $GH api "repos/$REPO/pulls?head=$OWNER:$BRANCH&base=main&state=open" 2>/dev/null \
+    | jq -r --arg b "$BRANCH" '[.[]? | select(.base.ref == "main" and .head.ref == $b)][0] | if . then "\(.number) \(.head.sha)" else empty end' 2>/dev/null || true
+}
+merge_and_wait() {  # merge_and_wait PR SHA
+  local PR="$1" SHA="$2" rc RESP MSHA mg
+  mg=$($GH api "repos/$REPO/pulls/$PR" 2>/dev/null | jq -r 'if .mergeable == false then "false" else "ok" end' 2>/dev/null || true)
+  [ "$mg" != "false" ] || die "PR $PR has a merge conflict with main, so GitHub will not run its check. Merge main into the branch (git fetch origin main && git merge origin/main), fix the conflict, then ship again."
+  echo "ship: waiting for $CHECK_NAME on $SHA (up to $(mins) min)"
+  wait_run "$SHA" pull_request; rc=$?
+  [ $rc = 1 ] && { red_hint "$SHA"; exit 1; }
+  [ $rc = 2 ] && die "no finished $CHECK_NAME run for $SHA after $(mins) min (last state: $WAIT_LAST). Not merged. Look at the Actions tab; to carry on waiting:  $RESUME_CMD"
+  echo "ship: green for $SHA"
+  state_set PHASE green
+  if [ $MERGE = 0 ]; then echo "SHIPPED (not merged, --no-merge): PR $PR green at $SHA"; exit 0; fi
+  RESP=$($GH api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=merge -f sha="$SHA" 2>&1) || die "GitHub refused the merge of PR $PR: $(echo "$RESP" | head -c 300). To try again:  $RESUME_CMD"
+  MSHA=$(jq -r '.sha // empty' <<<"$RESP" 2>/dev/null)
+  [ -n "$MSHA" ] || die "merge answered with no commit sha: $(echo "$RESP" | head -c 300). Check PR $PR by hand."
+  state_set PHASE merged; state_set MSHA "$MSHA"
+  echo "ship: merged as $MSHA"
+  wait_main "$MSHA" "$PR"
+}
+
+# --- --resume: no local tests; re-read the exact commit and carry on waiting and merging ---
+if [ $RESUME = 1 ]; then
+  if [ "$(state_get PHASE)" = merged ] && [ -n "$(state_get MSHA)" ]; then
+    echo "ship: resuming: PR $(state_get PR) was merged; waiting for main's run"; wait_main "$(state_get MSHA)" "$(state_get PR)"
+  fi
+  found=$(find_pr); [ -n "$found" ] || die "no open pull request from $BRANCH into main, and nothing recorded as merged. Nothing to resume: run  bash scripts/ship.sh \"<title>\""
+  PR=${found% *}; PSHA=${found#* }
+  LOCAL=$(git rev-parse HEAD)
+  [ "$LOCAL" = "$PSHA" ] || die "this folder is at $LOCAL but PR $PR is at $PSHA. Push or pull so they match (the check must be for the exact commit), or run a full ship.sh."
+  echo "ship: resuming PR $PR at $PSHA (no local tests are run again)"
+  merge_and_wait "$PR" "$PSHA"
+fi
+
+# --- the local check, ONCE ---
+step_clean() {  # step_clean <what ran> <command>: nothing run here may write a tracked file (contract C9)
+  local ch; ch=$(git status --porcelain --untracked-files=no)
+  [ -z "$ch" ] || die "$1 changed tracked file(s):$(echo "$ch" | sed 's/^/ /' | tr '\n' ' ')  See it: git diff -- <file>. A check must not write a tracked file: if the change is real work, commit it and ship again; if not, the step that wrote it is wrong (re-run it by hand: $2)."
+}
+echo "ship: running the repo check once (everything; about 2 minutes)"
+TESTCMD="${SHIP_TEST_CMD:-bash scripts/repo_ci.sh --test}"
+[ -z "${SHIP_TEST_CMD:-}" ] || loud "SHIP_TEST_CMD is set: the repo check is replaced by: $SHIP_TEST_CMD"
+bash -c "$TESTCMD" || die "the repo check failed. Fix it (re-run: $TESTCMD)."
+step_clean "the repo check" "$TESTCMD"
+if [ -f scripts/state.py ]; then
+  python3 scripts/state.py check || die "state is stale: run python3 scripts/state.py write, commit, then ship again."
+  step_clean "state.py check" "python3 scripts/state.py check"
+else echo "ship: scripts/state.py is not in this copy: the state check was NOT run"; fi
+
+# The retro belongs to the work, so it goes in BEFORE the merge. A retro on this branch = a retro line added on this branch with real
+# content (task and outcome filled in), in a new retro file, in learning/retros/<branch>.jsonl, or naming this branch.
+if [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ]; then
+  OK=$(BASE="$BASE" BRANCH="$BRANCH" SLUG="$SLUG" python3 - <<'PY'
+import json, os, subprocess
+base, branch, slug = os.environ["BASE"], os.environ["BRANCH"], os.environ["SLUG"]
+g = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout
+new_files = set(g("diff", "--name-only", "--diff-filter=A", base, "HEAD", "--", "learning/retros").split())
+for f in g("diff", "--name-only", "--diff-filter=AM", base, "HEAD", "--", "learning/retros").split():
+    if not f.endswith(".jsonl"): continue
+    for line in g("diff", "-U0", base, "HEAD", "--", f).splitlines():
+        if not line.startswith("+") or line.startswith("+++"): continue
+        try: r = json.loads(line[1:])
+        except ValueError: continue
+        if not isinstance(r, dict) or not str(r.get("task", "")).strip() or not str(r.get("outcome", "")).strip(): continue
+        if f in new_files or f.endswith("/" + slug + ".jsonl") or r.get("branch") == branch: print("yes"); raise SystemExit
+PY
+)
+  [ "$OK" = yes ] || die "no retro on this branch (a retro line with a task and an outcome, added on this branch). Write it, commit it, ship again:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then  python3 scripts/learn.py"
+elif [ "${SHIP_NO_RETRO_CHECK:-0}" = 1 ]; then loud "SHIP_NO_RETRO_CHECK=1: the retro check is skipped"; fi
+SESSION_CMD="${SHIP_SESSION_CMD:-}"
+if [ -n "$SESSION_CMD" ]; then loud "SHIP_SESSION_CMD is set: the end-of-session checks are replaced by: $SESSION_CMD"
+elif [ -f scripts/session.sh ]; then SESSION_CMD="bash scripts/session.sh end"
+else echo "ship: scripts/session.sh is not in this copy: the end-of-session checks were NOT run"; fi
+if [ -n "$SESSION_CMD" ]; then
+  bash -c "$SESSION_CMD" || die "the end-of-session checks failed (above). Fix what they list, commit, ship again: $SESSION_CMD"
+  step_clean "the end-of-session checks" "$SESSION_CMD"
+fi
+
+SHA=$(git rev-parse HEAD)
+echo "ship: pushing $BRANCH ($SHA)"
+AGENT_TEAM_PREPUSH_TESTED="$SHA" git push -q origin "$BRANCH" || die "push failed. If a hook blocked it, read its message above; the same checks by hand: bash scripts/repo_ci.sh --test and bash tests/test_hooks.sh"
+
+BODY="$TITLE"; [ -n "$BODYFILE" ] && BODY=$(cat "$BODYFILE")
+[ -z "${CHK// /}" ] || BODY="$BODY
+
+CHECKS CHANGED by this branch:$CHK
+Reason: $REASON"
+BODY="$BODY
+
+Co-Authored-By: Claude <noreply@anthropic.com>"
+
+found=$(find_pr); PR=${found% *}
+if [ -z "$PR" ]; then
+  RESP=$($GH api "repos/$REPO/pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main -f body="$BODY" 2>&1) || die "could not open the pull request: $(echo "$RESP" | head -c 300)"
+  PR=$(jq -r '.number // empty' <<<"$RESP" 2>/dev/null)
+  [ -n "$PR" ] || die "no pull request number in GitHub's answer: $(echo "$RESP" | head -c 300)"
+fi
+state_set PR "$PR"; state_set SHA "$SHA"; state_set PHASE pushed
+echo "ship: pull request $PR  (if this run is cut off:  $RESUME_CMD)"
+merge_and_wait "$PR" "$SHA"

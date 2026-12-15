@@ -9,9 +9,17 @@ the scriptwriter and the showrunner edited claims `says` and the check compared 
                                                  "Revision:" and "Claims blob:" in the brief; the reviewer echoes them at the top
                                                  of the saved review. ("Claims blob:" is `git hash-object -w claims.yaml`: the
                                                  ledger as the reviewer saw it, kept in git's object store.)
-  (15 Dec 2026) "Spoken sha:" = sha of the spoken text alone (spoken_text(): what prep_lines.py voices). A fifth stamp line. Only the cold
+  (15 Dec 2026) "Spoken sha:" = sha of the spoken text alone (spoken_text(): what prep_lines.py voices). It is one of the stamp lines. Only the cold
   review (scorecard) judges the spoken text, so it stays current ('current-spoken') while that matches, even after a notes-only edit
   changes the Script sha. The viewer test reads the picture notes and the fact review judges Sources: both need the full Script sha.
+  (added 14 Dec 2026, setup review) "Screen sha:" = sha of what is drawn on screen: visuals/spec.py + visuals/hook_page.py together ('none' while
+  neither exists). Also a stamp line. A screen card was wrong on 14 Dec after its spoken line had been fixed; the fact review and the
+  pictures review read screen text, so each is 'stalescreen' when its Screen sha is not the screens now. A review with no Screen sha line
+  (old, or written before the screens existed) only gets a note. `scripts/review.py launch` stamps and checks all six lines.
+  python3 pipeline/qa/versions.py block KIND FOLDER   the stamp block for a review of that kind (cold|fact|viewer|pictures|opening|compliance): the lines a reviewer copies as the first lines
+                                                 of its report. The ONLY place that says which lines they are; no prompt names a number of lines (R22, 15 Dec 2026).
+  (15 Dec 2026, round 2) round_limit(), round_check(), tool_saved(), stamp_block() at the end of this file: the round rule and the evidence rule shared by
+  scripts/review.py and contract_check.py (a review counts only when its sha256 is in a gate_log row; contracts C3 and C5).
   python3 pipeline/qa/versions.py selftest       throw-away git repo test of the ledger comparison and the newest-file rule
   python3 pipeline/qa/versions.py check FOLDER   the newest audits/*fact_review*.md and *scorecard*.md: does the
                                                  "Script sha:" match the script now, does a fact review's "Claims sha:" match the
@@ -25,7 +33,7 @@ the scriptwriter and the showrunner edited claims `says` and the check compared 
 then the change time (a git clone gives every file the same time, so the time cannot lead).
 Imported by contract_check.py (REVIEWED-VERSION, LEDGER-CHANGED) and scripts/pre_albert.py.
 """
-import hashlib, os, pathlib, re, subprocess, sys
+import csv, datetime, hashlib, json, os, pathlib, re, subprocess, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 TRACKED = ['script.md', 'claims.yaml', 'visuals/spec.py', 'visuals/hook_page.py', 'voice/lines.json']
@@ -33,6 +41,9 @@ SHA = re.compile(r'^\W*Script sha:\s*([0-9a-f]{7,64})\b', re.I | re.M)
 CSHA = re.compile(r'^\W*Claims sha:\s*([0-9a-f]{7,64})\b', re.I | re.M)
 BLOB = re.compile(r'^\W*Claims blob:\s*([0-9a-f]{7,64})\b', re.I | re.M)
 SPOKEN = re.compile(r'^\W*Spoken sha:\s*([0-9a-f]{7,64})\b', re.I | re.M)
+SCREENSHA = re.compile(r'^\W*Screen sha:\s*([0-9a-f]{7,64}|none)\b', re.I | re.M)
+SCOPE = re.compile(r'^\W*Scope:\s*(full|changed-lines)(?:\s+of\s+(\S+?))?\W*$', re.I | re.M)
+BRIEFSHA = re.compile(r'^\W*Brief sha:\s*([0-9a-f]{7,64}|none)\b', re.I | re.M)
 REV = re.compile(r'^\W*Revision:\s*([0-9a-f]{6,40})\b', re.I | re.M)
 
 
@@ -63,6 +74,38 @@ def spoken_text(script_path):
 def spoken_sha(path):
     p = pathlib.Path(path)
     return hashlib.sha256(spoken_text(p).encode()).hexdigest()[:12] if p.is_file() else None
+
+
+def screen_sha(folder):
+    """Sha of the two files that draw things on screen (visuals/spec.py, visuals/hook_page.py), 12 hex; 'none' when neither exists."""
+    f = pathlib.Path(folder) / 'visuals'
+    parts = [(f / n).read_bytes() if (f / n).is_file() else None for n in ('spec.py', 'hook_page.py')]
+    if all(x is None for x in parts): return 'none'
+    return hashlib.sha256(b'\0'.join(x or b'' for x in parts)).hexdigest()[:12]
+
+
+def brief_sha(folder):
+    """Sha (12 hex) of the viewer's three promises: the numbered lines under "After watching, the viewer can explain" in brief.md; 'none' when there are none.
+    A reworded promise changes it, so a viewer test that passed on the old wording is stale (setup review 14 Dec 2026, post-mortem N14: the brief was reworded to make the test pass)."""
+    f = pathlib.Path(folder) / 'brief.md'
+    if not f.is_file(): return 'none'
+    out, on = [], False
+    for line in f.read_text().splitlines():
+        if re.search(r'After watching, the viewer can explain', line, re.I): on = True; continue
+        if on:
+            m = re.match(r'\s*\d+[.)]\s*(.+)', line)
+            if m: out.append(' '.join(m.group(1).split()))
+            elif out and (not line.strip() or line.startswith('#')): break
+    return hashlib.sha256('\n'.join(out).encode()).hexdigest()[:12] if out else 'none'
+
+
+def stamp_lines(folder):
+    """The six stamp lines, in the one fixed order a brief gives and a saved review echoes: [(label, value)]. (setup review, 14 Dec 2026)"""
+    folder = pathlib.Path(folder)
+    blob = git('hash-object', '-w', str((folder / 'claims.yaml').resolve())).stdout.strip() if (folder / 'claims.yaml').is_file() else ''
+    return [('Script sha', sha(folder / 'script.md')), ('Claims sha', sha(folder / 'claims.yaml')),
+            ('Revision', git('rev-parse', '--short', 'HEAD').stdout.strip()), ('Claims blob', blob),
+            ('Spoken sha', spoken_sha(folder / 'script.md')), ('Screen sha', screen_sha(folder))]
 
 
 def stamps(folder):
@@ -123,10 +166,18 @@ def verdict(key, text):
     if key in VIEWER:
         m = re.findall(r'^[^\w\n]*Viewer test:?\s*\W{0,3}(PASS|FIX FIRST)\b' + NOT_OPTIONS, text, re.I | re.M)     # anchored (F3)
         return (m[-1].upper() == 'PASS', 'Viewer test: ' + m[-1].upper()) if m else (None, 'no "Viewer test: PASS|FIX FIRST" line')
+    if key in OTHER_VERDICTS:        # added 14 Dec 2026 (setup review): one anchored line per review kind, the last one counts
+        label, good, bad = OTHER_VERDICTS[key]
+        m = re.findall(r'^[^\w\n]*' + label + r':?\s*\W{0,3}(' + good + '|' + bad + r')\b' + NOT_OPTIONS, text, re.I | re.M)
+        return (m[-1].upper() == good, f'{label}: ' + m[-1].upper()) if m else (None, f'no "{label}: {good}|{bad}" line')
     return None, ''
 
 
+# review kind -> (the words that start its verdict line, the pass word(s), the fail word(s)); the cold review, fact review and viewer test are read above
+OTHER_VERDICTS = {'pictures_review': ('Pictures review', 'PASS', 'FIX FIRST'), 'opening_review': ('Opening review', 'PASS', 'FIX FIRST'),
+                  'compliance_review': ('Verdict', 'CLEAR TO PUBLISH', 'FIX FIRST')}
 VIEWER = ('value_review', 'viewer_test')
+NO_SCREEN_LINE_OK_UNTIL = '2026-12-14'      # a review file dated after this day must carry a Screen sha line (R24)
 
 
 def review_status(folder, key='fact_review'):
@@ -141,9 +192,11 @@ def review_status(folder, key='fact_review'):
     f = newest(folder, VIEWER if k == 'value_review' else key)
     folder = pathlib.Path(folder)
     now, cnow, snow = sha(folder / 'script.md'), sha(folder / 'claims.yaml'), spoken_sha(folder / 'script.md')
-    if f is None: return dict(file=None, state='none', note='', spoken_stamp=None, spoken_now=snow, stamp=None, now=now, revision=None, claims_stamp=None, claims_now=cnow, blob=None, verdict=None, verdict_note='')
+    if f is None: return dict(file=None, state='none', scope=None, parent=None, screen_stamp=None, screen_now=screen_sha(folder), note='', spoken_stamp=None, spoken_now=snow, stamp=None, now=now, revision=None, claims_stamp=None, claims_now=cnow, blob=None, verdict=None, verdict_note='')
     text = f.read_text(errors='ignore')
     m, r, c, b = SHA.search(text), REV.search(text), CSHA.search(text), BLOB.search(text)
+    scp, bsh = SCOPE.search(text), BRIEFSHA.search(text)
+    scr = SCREENSHA.search(text); screen_stamp = scr.group(1).lower() if scr else None; screen_now = screen_sha(folder)
     stamp = m.group(1).lower() if m else None
     cs = c.group(1).lower() if c else None
     same = lambda a, z: bool(a and z and (z.startswith(a) or a.startswith(z)))
@@ -154,8 +207,32 @@ def review_status(folder, key='fact_review'):
         snote = f'full Script sha {stamp or "-"} is not the script now ({now}), but the Spoken sha {spoken_stamp} matches: only notes changed, the spoken text is the one reviewed'
     if state == 'current' and k == 'fact_review' and cnow:
         state = 'noclaims' if not cs else 'staleclaims' if not same(cs, cnow) else 'current'
+    screen_kinds = ('fact_review', 'pictures_review', 'opening_review')
+    day = (re.match(r'\d{4}-\d{2}-\d{2}', f.name) or [''])[0]
+    if k in screen_kinds and state == 'current' and screen_stamp not in (None, 'none') and screen_stamp != screen_now \
+            and not same(screen_stamp, screen_now):
+        state = 'stalescreen'; snote = f'Screen sha {screen_stamp} is not the screens now ({screen_now}): spec.py / hook_page.py changed after this review read them'
+    elif k in screen_kinds and state == 'current' and screen_stamp == 'none' and screen_now != 'none':
+        # R24 (15 Dec 2026): "none" means "no screen file existed when the review read the video". Once screens exist, that review never read them.
+        state = 'stalescreen'; snote = f'Screen sha is "none" (no screen file existed when this review read the video), but visuals/ holds screens now ({screen_now}): a review that has not read them is stale'
+    elif k in screen_kinds and state == 'current' and screen_stamp is None and day > NO_SCREEN_LINE_OK_UNTIL:
+        state = 'stalescreen'; snote = f'no "Screen sha:" line in a review dated {day}: the tool writes it on every review made after {NO_SCREEN_LINE_OK_UNTIL}, so nobody can tell which screens it read'
+    elif k in screen_kinds and state == 'current' and screen_stamp is None:
+        snote = 'no "Screen sha:" line: an old review, so nobody can tell which screen text it read'
+    scope, parent = (scp.group(1).lower(), scp.group(2)) if scp else ('full', None)          # an old report with no Scope line was a full read
+    if k == 'fact_review' and scope == 'changed-lines' and state == 'current':
+        pf = f.parent / parent if parent else None
+        ok = False
+        if pf and pf.is_file() and pf != f:
+            ps = SCOPE.search(pf.read_text(errors='ignore')); pv, _ = verdict('fact_review', pf.read_text(errors='ignore'))
+            ok = (not ps or ps.group(1).lower() == 'full') and pv is True
+        if not ok:
+            state = 'unchained'; snote = 'a changed-lines fact review counts only as a confirmation chained to a passing FULL review: its "Scope: changed-lines of <report>" line names none, or that report is not a full PASS'
+    if k == 'value_review' and state in ('current', 'current-spoken') and bsh and bsh.group(1).lower() not in ('none',) and bsh.group(1).lower() != brief_sha(folder):
+        state = 'stalebrief'; snote = f'the three promises in brief.md changed after this viewer test (Brief sha {bsh.group(1)}, now {brief_sha(folder)}): put the reworded promise to Albert as one line, then run the viewer test again'
+    elif k == 'value_review' and state == 'current' and not bsh: snote = snote or 'no "Brief sha:" line: an old viewer test, so nobody can tell which promises it was given'
     v, note = verdict(k, text)
-    return dict(file=f, state=state, note=snote, spoken_stamp=spoken_stamp, spoken_now=snow, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
+    return dict(file=f, state=state, scope=scope, parent=parent, screen_stamp=screen_stamp, screen_now=screen_now, note=snote, spoken_stamp=spoken_stamp, spoken_now=snow, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
                 blob=b.group(1).lower() if b else None, verdict=v, verdict_note=note)
 
 
@@ -195,6 +272,79 @@ def ledger_changed(folder, rev, blob=None):
     norm = lambda c, k: [' '.join(str(x).split()) for x in (c.get(k) if isinstance(c.get(k), list) else [c.get(k)] if c.get(k) else [])]
     ids = [i for i, c in b.items() if i not in a or any(norm(c, k) != norm(a[i], k) for k in ('says', 'quote'))]
     return ids, ''
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Review evidence and the round rule (setup review round 2, 15 Dec 2026; contracts C3 and C5). ONE place, imported by scripts/review.py
+# (launch and save) and by pipeline/qa/contract_check.py (the gates), so the two can never count differently.
+# ---------------------------------------------------------------------------------------------------------------------------------
+KEY_KIND = {'scorecard': 'cold', 'fact_review': 'fact', 'value_review': 'viewer', 'pictures_review': 'pictures', 'opening_review': 'opening', 'compliance_review': 'compliance'}
+sys.path.insert(0, str(REPO / 'scripts')); import engine      # the rounds rule and Albert's decision on it live in scripts/engine.py (final fixes G1): ONE place
+KIND_GLOBS, SCORED, ROUNDS_BOX, COUNTED_VERDICTS = engine.KIND_GLOBS, engine.SCORED, engine.ROUNDS_BOX, engine.COUNTED_VERDICTS
+
+
+def round_limit():
+    """The one number, "at most 3 rounds, then Albert decides" (`max_fix_rounds` in ops/engine.json). It is read ONLY through scripts/engine.py round_limit()
+    (contract C3, builder A2). Until that function lands in engine.py this falls back to a small reader of the same file, so there stays one number."""
+    sys.path.insert(0, str(REPO / 'scripts'))
+    try:
+        import engine
+        fn = getattr(engine, 'round_limit', None)
+    except ImportError: fn = None
+    if fn is None:
+        def fn():
+            try: return int(json.load(open(REPO / 'ops/engine.json')).get('max_fix_rounds', 3))
+            except (OSError, ValueError, TypeError): return 3
+    return int(fn())
+
+
+gate_rows, kind_files, kind_rows, round_dates = engine.gate_rows, engine.kind_files, engine.kind_rows, engine.round_dates
+
+
+def file_sha256(path):
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+
+
+def missing_round_files(folder, kind):
+    """Reports that gate_log rows name (not the rejected ones) and that are no longer on disk: an earlier round's audit file was moved or deleted."""
+    folder = pathlib.Path(folder); out = []
+    for r in kind_rows(folder, kind, ('PASS', 'FIX FIRST')):
+        rep = (r.get('report') or '').strip()
+        if not rep: continue
+        p = REPO / rep if rep.startswith('content/') else folder / rep
+        if not p.is_file(): out.append(rep)
+    return out
+
+
+def rounds_box_words(folder, kind):
+    """-> [(iso date, his words)]: the recorded yes-words on the rounds box of this gate (engine.decision_words: only words in memory/APPROVALS.md)."""
+    return sorted((w['date'].isoformat(), w['words']) for w in engine.decision_words(folder, ROUNDS_BOX[kind][0]) if w['yn'] == 'yes')
+
+
+round_check, gate_decision = engine.round_check, engine.gate_decision
+
+
+def tool_saved(folder, kind, path):
+    """-> (True | False, why). A review file is evidence ONLY when its sha256 is the `report_sha256` of a gate_log row (verdict PASS or FIX FIRST) written by
+    `review.py save` for this video and kind, under the file name the row names (contract C5). A report typed by hand, or changed after it was saved, is not. A folder outside this repo's
+    content/ (the golden-case fixtures in a temp folder) is outside the rule: nothing could have been saved for it."""
+    folder = pathlib.Path(folder).resolve()
+    try: folder.relative_to((REPO / 'content').resolve())
+    except ValueError: return True, 'outside content/'
+    h = file_sha256(path)
+    for r in kind_rows(folder, kind, ('PASS', 'FIX FIRST')):
+        rep = (r.get('report') or '').strip()
+        if (r.get('report_sha256') or '').strip().lower() == h and (not rep or pathlib.Path(rep).name == pathlib.Path(path).name): return True, ''     # same bytes under the name the tool saved them as
+    return False, (f'{pathlib.Path(path).name} was not saved through the tool: no {kind} row of evals/gate_log.csv for this video holds its sha256 ({h[:12]}...). '
+                   f'A report typed by hand, edited after it was saved, or saved before the sha256 column existed does not count: python3 scripts/review.py launch {kind} content/{folder.name} --draft N')
+
+
+def stamp_block(folder, kind, scope=None, parent=None):
+    """The stamp block for a review of this kind, as ["Label: value", ...]: the six stamp lines, the "Scope:" line, and for the viewer test the "Brief sha:" line.
+    The ONLY place that says which lines a reviewer copies: the prompts say "copy the stamp block the brief gives you as your first lines" and name no number."""
+    lines = stamp_lines(folder) + [('Scope', 'full' if scope in (None, 'full') else f'changed-lines of {parent}')]
+    if kind == 'viewer': lines.append(('Brief sha', brief_sha(folder)))
+    return [f'{l}: {v}' for l, v in lines]
 
 
 def selftest():
@@ -291,24 +441,61 @@ def selftest():
         chk('fact review needs the full sha', review_status(v2)['state'] == 'stale')
         sg.write_text(f'Script sha: {full}\nScore: 90/100, fact integrity PASS\n'); chk('old review without Spoken sha: full sha only', review_status(v2, 'scorecard')['state'] == 'stale')
         sc.write_text(base.replace('176', '177')); sg.write_text(f'Script sha: {full}\nSpoken sha: {sp}\nScore: 90/100, fact integrity PASS\n'); chk('spoken edit makes the scorecard stale', review_status(v2, 'scorecard')['state'] == 'stale')
+        # 14 Dec 2026 (setup review): the Screen sha
+        v3 = d / 'content' / '2026-01-03-w'; (v3 / 'audits').mkdir(parents=True); (v3 / 'visuals').mkdir(); (v3 / 'script.md').write_text('a'); (v3 / 'claims.yaml').write_text('claims: []\n')
+        chk('Screen sha is none while no screen file exists', screen_sha(v3) == 'none')
+        (v3 / 'visuals' / 'spec.py').write_text('x = 1\n'); sc1 = screen_sha(v3); chk('Screen sha of spec.py', len(sc1) == 12)
+        (v3 / 'visuals' / 'hook_page.py').write_text('y = 1\n'); sc2 = screen_sha(v3); chk('hook_page.py changes the Screen sha', sc2 != sc1)
+        chk('the stamp has six lines in a fixed order', [l for l, _ in stamp_lines(v3)] == ['Script sha', 'Claims sha', 'Revision', 'Claims blob', 'Spoken sha', 'Screen sha'])
+        s3, c3, p3 = sha(v3 / 'script.md'), sha(v3 / 'claims.yaml'), spoken_sha(v3 / 'script.md')
+        fr3 = v3 / 'audits' / '2026-01-03_fact_review_draft1.md'
+        fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScreen sha: {sc2}\nFact integrity: PASS\n'); chk('screens as reviewed: current', review_status(v3)['state'] == 'current')
+        (v3 / 'visuals' / 'spec.py').write_text('x = 2\n'); st3 = review_status(v3); chk('a screen card edited after the fact review: stalescreen', st3['state'] == 'stalescreen' and st3['note'])
+        fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScreen sha: none\nFact integrity: PASS\n'); st3 = review_status(v3)
+        chk('R24 a review stamped "Screen sha: none" is stale as soon as screen files exist', st3['state'] == 'stalescreen' and 'none' in st3['note'])
+        v4 = d / 'content' / '2026-01-05-n'; (v4 / 'audits').mkdir(parents=True); (v4 / 'script.md').write_text('a'); (v4 / 'claims.yaml').write_text('claims: []\n')
+        (v4 / 'audits' / '2026-01-05_fact_review_draft1.md').write_text(f'Script sha: {sha(v4 / "script.md")}\nClaims sha: {sha(v4 / "claims.yaml")}\nScreen sha: none\nFact integrity: PASS\n')
+        chk('R24 "Screen sha: none" while no screen file exists is current', review_status(v4)['state'] == 'current')
+        (v4 / 'visuals').mkdir(); (v4 / 'visuals' / 'spec.py').write_text('x = 1\n'); chk('R24 the same review is stale once spec.py exists', review_status(v4)['state'] == 'stalescreen')
+        (v4 / 'audits' / '2026-01-05_fact_review_draft1.md').rename(v4 / 'audits' / '2026-12-15_fact_review_draft1.md')
+        (v4 / 'audits' / '2026-12-15_fact_review_draft1.md').write_text(f'Script sha: {sha(v4 / "script.md")}\nClaims sha: {sha(v4 / "claims.yaml")}\nFact integrity: PASS\n')
+        st4 = review_status(v4); chk('R24 a review dated after 14 Dec with no Screen sha line is stale', st4['state'] == 'stalescreen' and 'no "Screen sha:" line' in st4['note'])
+        chk('stamp_block: six lines, Scope, and Brief sha for the viewer test', [x.split(':')[0] for x in stamp_block(v3, 'viewer')] == ['Script sha', 'Claims sha', 'Revision', 'Claims blob', 'Spoken sha', 'Screen sha', 'Scope', 'Brief sha'] and stamp_block(v3, 'fact')[-1] == 'Scope: full')
+        fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nFact integrity: PASS\n'); st3 = review_status(v3); chk('an old review with no Screen sha line: current, with a note', st3['state'] == 'current' and 'Screen sha' in st3['note'])
+        pr3 = v3 / 'audits' / '2026-01-03_pictures_review_draft1.md'; pr3.write_text(f'Script sha: {s3}\nScreen sha: {screen_sha(v3)}\nPictures review: FIX FIRST\n\nre-run\nPictures review: PASS\n')
+        chk('pictures review verdict, last line counts', review_status(v3, 'pictures_review')['verdict'] is True and review_status(v3, 'pictures_review')['state'] == 'current')
+        pr3.write_text(f'Script sha: {s3}\nPictures review: PASS or FIX FIRST\n'); chk('pictures review echoed option list is no verdict', review_status(v3, 'pictures_review')['verdict'] is None)
+        # post-mortem N10 and N14
+        fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScope: full\nFact integrity: PASS\n'); (v3 / 'audits' / '2026-01-02_fact_review_draft0.md').write_text('x')
+        fa = v3 / 'audits' / '2026-01-04_fact_review_draft2.md'
+        fa.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScope: changed-lines of {fr3.name}\nFact integrity: PASS\n'); chk('N10 changed-lines chained to a full PASS is current', review_status(v3)['state'] == 'current')
+        fa.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScope: changed-lines\nFact integrity: PASS\n'); chk('N10 changed-lines with no parent is unchained', review_status(v3)['state'] == 'unchained')
+        fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScope: changed-lines of x.md\nFact integrity: PASS\n'); fa.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nScope: changed-lines of {fr3.name}\nFact integrity: PASS\n')
+        chk('N10 a parent that is itself changed-lines is unchained', review_status(v3)['state'] == 'unchained'); fa.unlink(); fr3.write_text(f'Script sha: {s3}\nClaims sha: {c3}\nFact integrity: PASS\n')
+        (v3 / 'brief.md').write_text('# B\n\n**After watching, the viewer can explain:**\n1. How did it grow so fast in nine years?\n2. Why did the first chip nearly fail?\n3. What did each bet cost it?\n')
+        b1 = brief_sha(v3); vv = v3 / 'audits' / '2026-01-03_value_review_draft1.md'; vv.write_text(f'Script sha: {s3}\nBrief sha: {b1}\nViewer test: PASS\n')
+        chk('N14 viewer test with the same promises is current', review_status(v3, 'value_review')['state'] == 'current')
+        (v3 / 'brief.md').write_text((v3 / 'brief.md').read_text().replace('What did each bet cost it?', 'What was the price of each bet?'))
+        chk('N14 a reworded promise makes the viewer test stale', review_status(v3, 'value_review')['state'] == 'stalebrief' and brief_sha(v3) != b1)
         print('versions selftest:', 'PASS' if not bad else 'FAIL ' + '; '.join(bad)); return 0 if not bad else 1
     finally: REPO = keep; shutil.rmtree(d, ignore_errors=True)
 
 
 def main(a):
     if a == ['selftest']: return selftest()
+    if len(a) == 3 and a[0] == 'block' and a[1] in KIND_GLOBS:       # python3 pipeline/qa/versions.py block KIND FOLDER: the stamp block for that kind
+        print('\n'.join(stamp_block(a[2], a[1]))); return 0
     if len(a) != 2 or a[0] not in ('stamp', 'check'): sys.exit(__doc__)
     folder = pathlib.Path(a[1])
     if a[0] == 'stamp':
         for n, h in stamps(folder).items(): print(f'{n:22} {h or "(missing)"}')
-        blob = git('hash-object', '-w', str((folder / 'claims.yaml').resolve())).stdout.strip() if (folder / 'claims.yaml').is_file() else ''
-        print(f'\nScript sha: {sha(folder / "script.md")}\nClaims sha: {sha(folder / "claims.yaml")}')
-        print('Revision: ' + git('rev-parse', '--short', 'HEAD').stdout.strip() + f'\nClaims blob: {blob}\nSpoken sha: {spoken_sha(folder / "script.md")}')
+        print('')
+        for label, val in stamp_lines(folder): print(f'{label}: {val}')
         if claims_uncommitted(folder): print('\nWARN: claims.yaml has uncommitted changes: "Revision:" does not hold this ledger; the reviewer is bound to the "Claims blob:" line, so give it exactly that.')
-        print('\nPut these five lines in the reviewer\'s brief BEFORE launch; the reviewer echoes them at the top of the saved review.')
+        print('\nPut these six lines in the reviewer\'s brief BEFORE launch (or let `python3 scripts/review.py launch` do it); the reviewer echoes them at the top of the saved review.')
         return 0
     bad = 0
-    for key in ('fact_review', 'scorecard', 'value_review'):
+    for key in ('fact_review', 'scorecard', 'value_review', 'pictures_review'):
         s = review_status(folder, key)
         if s['state'] == 'none': print(f'{key}: no file in audits/'); bad += 1; continue
         print(f"{key}: {s['file'].name}: {s['state'].upper()} (stamp {s['stamp'] or '-'}, script now {s['now']}; claims stamp {s['claims_stamp'] or '-'}, now {s['claims_now']}; revision {s['revision'] or '-'}); verdict: {s['verdict_note'] or '-'} -> "

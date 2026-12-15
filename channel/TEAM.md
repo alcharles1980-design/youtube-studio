@@ -29,6 +29,9 @@ The general agents stay for everything that is not a production stage: **researc
 **reviewer** (repo and tool work), **archivist** (handover), **security-reviewer**, **integrator**, **skill-smith**
 (the coach uses its procedure for skills), **router** (it sends "run the engine" to the showrunner).
 
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+In the roster above, "8 Opening test" means status section 4b (the opening is no longer section 8); "9 Render" is still section 9. The viewer test (gate 4, `pipeline/qa/value_review_prompt.md`) has no row of its own: a fresh agent runs it, and it is part of stage 4 (Script review) (added 14 Dec 2026, setup review).
+
 ## 2. What makes this work (and what would break it)
 - **Few and narrow.** Our stages run one after another, so a specialist earns its place by focus, limits and a number
   it owns, not by speed. Several agents cost several times the tokens of one; do not add a sixteenth without a
@@ -42,6 +45,9 @@ The general agents stay for everything that is not a production stage: **researc
   in the same test loop. Nobody uploads, posts or deletes: that is Albert's (`.claude/hooks/publish_guard.py` backs it).
   One specialist, the scout, has no tool list and so inherits every tool: that is what lets it use the research
   connectors. The "Never" list in its file and the publish guard are what hold it.
+
+  (Dated lines, 14 Dec 2026 ET (setup review). The hooks did not fire in the cloud session of 14 Dec, so "`publish_guard.py` backs it" is not a guarantee. What is real: no command in the repo uploads, and `bash scripts/ship.sh "<title>"` is the only way work reaches main. The scout no longer inherits every tool: `.claude/agents/scout.md` now lists its tools (reading and writing files, search and fetch, and the seven NexLev research tools), so the two lines above are out of date on that point.)
+
 - **Same-day pointers (added 14 Dec 2026, self-improvement loop; on trial):** when a new correction or flaw turns up, the
   showrunner may add a same-day POINTER only (the flaw ID and one line) to `channel/AGENT_STANDARDS.md` section 3 and to the
   agent files it touches, so no agent repeats it before the coach has worked on it. The coach must lock the pointer with a
@@ -78,6 +84,8 @@ Five lines (six from 15 Dec 2026), so the next agent (or another AI, or a new ch
 6. **Suggestion:** <one change to a rule, check, prompt, agent or skill, with its flaw ID or NEW, and the evidence; or "none"> (from 15 Dec 2026; the coach reads these weekly, `evals/INBOX.md`, `learning/LOOP.md` section 6)
 A reviewer writes no file: it ends its report with these lines, and the showrunner saves the report in `audits/`,
 files the note and marks the boxes from it.
+
+(Correction, 14 Dec 2026 ET (setup review): the note has six lines; line 6 is the suggestion. The date "15 Dec 2026" above is 14 Dec 2026 ET.)
 
 ## 5. Getting it right the first time (the order of checks)
 Catch it on the cheapest thing that shows it: the outline before the script, the script before the lines, stills

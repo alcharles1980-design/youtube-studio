@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Albert's word, written down once, in one form, with a ledger (setup review, 14 Dec 2026, round 2 on 15 Dec; QUALITY_STANDARD "his own words only").
+
+On 14 Dec the pilot opening's approval was never written down and a box was closed with an agent-written reason. This tool is the only way
+his word reaches a status page:
+
+  python3 scripts/approve.py record content/<folder> --box "<text that matches ONE box of his>" --words "<Albert's exact words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no]
+      yes (the default): writes  **Albert (D Mon YYYY):** "his words"  on that box of status.md (the form scripts/engine.py albert_word reads; contract_check and
+      scripts/review.py read it too), ticks the box ([ ] -> [x]) and appends a row to memory/APPROVALS.md (an append-only ledger: date, video, box (our label),
+      his words, yes/no, source).
+      --no: writes  **Albert (D Mon YYYY, no):** "his words"  on the box, leaves it unticked, and adds a ledger row marked no (his refusal or his choice against).
+      Refuses: words with fewer than two letters; no --source; a box that is not one of Albert's (no **Albert** in it); a box that does not exist or matches more
+      than one; a yes made of "no", "not yet", "wait" and the like (record it with --no). "Yes" and "Do it" are real answers and are accepted.
+  A box that says "Albert decides" (the rounds box, "at most 3 rounds, then Albert decides") can be asked and recorded like a box marked **Albert**: yes = he accepts the work as it
+      stands (box ticked, no further round without a later word); no = rework, exactly ONE more round of each kind. The tool writes the rounds scored at that moment
+      beside the row in memory/APPROVALS.md ("[rounds when recorded: cold=7 viewer=4]"). A word typed by hand on a page counts for nothing (`check` fails it).
+  python3 scripts/approve.py ask content/<folder> --box "<text of ONE box of his>" --question "<the one question>"
+      marks that box "(asked <date>)" (an older question on it is replaced, never two open) and prints the exact message to send Albert: one box, one question,
+      one phone screen. Refuses a box that is not his, one that already carries his word, a question with more than one question mark, or one over 600 characters.
+      His answer is then written with `record` (post-mortem N16: on 14 Dec he was once asked four things at once). A question of his is not an approval.
+  python3 scripts/approve.py check [content/<folder> ...]
+      FAILS (exit 1) when (a) a status page carries Albert's word, in either form, that the ledger does not hold (so a word cannot be typed in by hand), or (b) the
+      ledger has a row whose words are no longer on the page or in the file its source column names. A row edited after the fact is caught by the repo-wide
+      append-only check (tests/test_append_only.py, contract C4), not here. Default: every content/*/status.md.
+  python3 scripts/approve.py list [content/<folder>] [--since DAYS]     the ledger rows (date, video, box, words); --since 7 = the last seven days
+  python3 scripts/approve.py --help
+
+Dates are Albert's day (scripts/clock.py). The words are his: never reword them; our own label for the box is marked as ours in the ledger."""
+import pathlib, re, sys
+DEFER = re.compile(r"^\W*(no|nope|not yet|not now|not sure|wait|later|hold on|hold|pending|maybe|undecided|no thanks|don't|do not|stop)\b[\s\S]{0,40}$", re.I)   # a short answer that starts with a refusal or a deferral ("not yet, wait") is not a yes either
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+import clock  # noqa: E402
+
+LEDGER = ROOT / 'memory/APPROVALS.md'
+HEAD = ('# Albert\'s approvals: an append-only ledger (setup review, 14 Dec 2026; rebuilt 15 Dec 2026)\n\n'
+        'One row each time Albert\'s own words approve, decide or refuse something on a video. Written by `python3 scripts/approve.py record`; '
+        '`approve.py check` fails when a status page carries his word that is not here, or a row\'s words are no longer where its source says. '
+        'Never edit or delete a row: add a correcting row (the repo-wide append-only check, tests/test_append_only.py, fails an edited row). '
+        'His words are character for character as the source holds them; the column "box (our label)" is OUR label for what he answered, not his; '
+        '"yes/no": yes = he approved or decided it, no = he refused or chose against it. A question of his is not an approval and is not here.\n\n'
+        '| date | video | box (our label) | his words | yes/no | source |\n|---|---|---|---|---|---|\n')
+MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+MON = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'
+# contract C2: yes = **Albert (15 Dec 2026):** "words"   no = **Albert (15 Dec 2026, no):** "words"
+FORM = re.compile(r'\*\*Albert \((\d{1,2}) ' + MON + r' (\d{4})(, no)?\):\*\*[ \t]*["“]([^"“”]+)["”]')
+
+
+def die(msg, code=2):
+    print('approve: ' + msg, file=sys.stderr); sys.exit(code)
+
+
+def eng():
+    import engine
+    return engine
+
+
+def norm(t): return ' '.join(str(t).lower().split())
+
+
+def squash(t): return ' '.join(str(t).split())
+
+
+def cell(t): return str(t).replace('|', '/').replace('\n', ' ').strip()
+
+
+def ledger_rows():
+    """The rows of memory/APPROVALS.md. The words come back WITHOUT the quotation marks the ledger puts around them (R9: the dedupe compared quoted with unquoted)."""
+    rows = []
+    for line in LEDGER.read_text().splitlines() if LEDGER.exists() else []:
+        if not line.startswith('| ') or line.startswith('| date') or set(line) <= set('|- '): continue
+        c = [x.strip() for x in line.strip().strip('|').split(' | ')]
+        if len(c) >= 6: rows.append(dict(date=c[0], video=c[1], box=c[2], words=c[3].strip('"“” '), yn=c[4], source=c[5]))
+    return rows
+
+
+def ledger_add(date, video, box, words, source, yn='yes'):
+    """Append one row (never edits an old one). -> False when the same date, video, words and answer are already there (one row per approval)."""
+    if any(r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn for r in ledger_rows()): return False
+    t = LEDGER.read_text() if LEDGER.exists() else HEAD
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER.write_text(t.rstrip('\n') + '\n' + f'| {date} | {cell(video)} | {cell(box)[:140]} | "{cell(words)}" | {yn} | {cell(source)} |\n')
+    return True
+
+
+def folder_of(arg):
+    p = pathlib.Path(arg)
+    if not p.is_absolute(): p = ROOT / p if (ROOT / p).is_dir() else ROOT / 'content' / p
+    if not (p / 'status.md').is_file(): die(f'{arg} has no status.md. Use content/<folder>.')
+    return p.resolve()
+
+
+def parse(a, valued, flags=()):
+    opt, pos, i = {}, [], 0
+    while i < len(a):
+        if a[i] in valued:
+            if i + 1 >= len(a): die(f'{a[i]} needs a value')
+            opt[a[i][2:]] = a[i + 1]; i += 2
+        elif a[i] in flags: opt[a[i][2:]] = True; i += 1
+        elif a[i].startswith('--'): die(f'unknown option {a[i]}. See: python3 scripts/approve.py --help')
+        else: pos.append(a[i]); i += 1
+    return opt, pos
+
+
+def boxes(lines, text):
+    hits = []
+    for n, line in enumerate(lines):
+        b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', line)
+        if b and norm(text) in norm(b.group(4)): hits.append(n)
+    return hits
+
+
+def record(a):
+    opt, pos = parse(a, ('--box', '--words', '--date', '--source'), ('--no',))
+    if len(pos) != 1 or not opt.get('box') or not opt.get('words'): die('usage: approve.py record content/<folder> --box "<box text>" --words "<his words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no]')
+    if not str(opt.get('source', '')).strip() or len(re.findall(r'\w', opt.get('source', ''))) < 6: die('--source is required: where and when he said it (for example "chat, 15 Dec 2026 09:40 ET"). Words with no source are not recorded.')
+    no = bool(opt.get('no'))
+    e = eng(); folder = folder_of(pos[0])
+    words = ' '.join(opt['words'].split()).replace('"', "'").replace('“', "'").replace('”', "'")
+    if len(re.findall(r'[^\W\d_]', words)) < 2: die(f'his words need at least two letters (got "{words}"): "..." or an empty answer is not a word of his.')
+    if not no and (e.NOT_A_YES.match(words) or DEFER.match(words)): die(f'"{words}" is a refusal or a deferral, not a yes: it is not recorded as his approval. Record it with --no (it is written **Albert (date, no):** and the box stays open).')
+    d = opt.get('date') or clock.day_text()
+    m = re.match(r'^(\d{1,2}) ' + MON + r' (\d{4})$', d)
+    if not m: die('--date is written like 14 Dec 2026')
+    import datetime
+    try: dd = datetime.date(int(m.group(3)), MONTHS.index(m.group(2)) + 1, int(m.group(1)))
+    except ValueError: die(f'{d} is not a real date')
+    if dd > clock.today(): die(f'{d} is in the future (today is {clock.day_text()}): his word cannot be dated ahead')
+    lines = (folder / 'status.md').read_text().split('\n'); hits = boxes(lines, opt['box'])
+    if len(hits) != 1:
+        print(f'approve: --box must match exactly one box; it matched {len(hits)}.', file=sys.stderr)
+        for n in hits[:8]: print(f'  line {n + 1}: {lines[n][:110]}', file=sys.stderr)
+        sys.exit(2)
+    n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
+    dsec = e.decision_sec(folder, b.group(4)); decision = dsec is not None      # the rounds box ("at most 3 rounds, then Albert decides"): an agent's box until the limit, his to decide after it (G1)
+    if not (e.ALBERT.search(b.group(4)) or decision): die(f'that box is not one of Albert\'s (no **Albert** in its text, and it does not say Albert decides): an agent does that work, and his word is not written on it. Line {n + 1}: {lines[n][:100]}')
+    form = f'**Albert ({d}{", no" if no else ""}):** "{words}"'
+    if any(norm(words) == norm(x.group(5)) and (x.group(4) is not None) == no for x in FORM.finditer(b.group(4))): die('that word is already on this box')
+    if no and b.group(2) in 'xX' and not decision: die('that box is already ticked with a yes: his "no" now is a change of mind. Tell the lead; nothing was changed.')
+    text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4))                                    # the question is answered
+    mark = 'x' if (not no and b.group(2) == ' ') else (' ' if (no and decision) else b.group(2))      # a no on the rounds box after his yes: rework, the box is open again
+    lines[n] = f'{b.group(1)}{mark}{b.group(3)}{text.rstrip()} {form}'
+    if not no and not e.albert_word(lines[n]): die('internal: the line written is not read back as his word; nothing was changed')
+    (folder / 'status.md').write_text('\n'.join(lines))
+    box = re.sub(r'[`*]', '', b.group(4))[:90]
+    if decision:
+        box = box[:60]      # the rounds scored when he said it: the engine reads them back, so a later round is told from an earlier one even on the same day
+        sec = dsec
+        box += ' [rounds when recorded: ' + ' '.join(f'{k}={v}' for k, v in sorted(e.rounds_snapshot(folder, sec).items())) + ']'
+    added = ledger_add(d, folder.name, box, words, opt['source'].strip(), 'no' if no else 'yes')
+    print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + (' (box ticked)' if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
+    return 0
+
+
+def ask(a):
+    opt, pos = parse(a, ('--box', '--question'))
+    if len(pos) != 1 or not opt.get('box') or not opt.get('question'): die('usage: approve.py ask content/<folder> --box "<box text>" --question "<the one question>"')
+    q = ' '.join(opt['question'].split())
+    if q.count('?') > 1: die('one question only: that is more than one. Albert reads on a phone; ask the others in later messages.')
+    if len(q) > 600: die(f'the question is {len(q)} characters: one phone screen is 600 or fewer. Say it shorter, put the detail in a file.')
+    e = eng(); folder = folder_of(pos[0]); lines = (folder / 'status.md').read_text().split('\n'); hits = boxes(lines, opt['box'])
+    if len(hits) != 1: die(f'--box must match exactly one box; it matched {len(hits)}.')
+    n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
+    if not (e.ALBERT.search(b.group(4)) or e.is_decision_box(folder, b.group(4))): die('that box is not one of Albert\'s (no **Albert** in it, and it does not say Albert decides): an agent does that work; nothing to ask.')
+    if e.albert_word(b.group(4)): die('that box already carries his word.')
+    text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4)).rstrip()
+    lines[n] = f'{b.group(1)}{b.group(2)}{b.group(3)}{text} (asked {clock.day_text()})'
+    (folder / 'status.md').write_text('\n'.join(lines))
+    print(f'marked "(asked {clock.day_text()})" on {folder.name}/status.md line {n + 1}.\n\nSend Albert exactly this:\n---\n{folder.name[11:]}: {re.sub(r"[`*]", "", text)[:90]}\n\n{q}\n\nReply with your own words; I write them down exactly.\n---')
+    return 0
+
+
+SOURCE_PATH = re.compile(r'(?:memory|channel|content|sessions|handoff)/[A-Za-z0-9_./-]+\.md')
+
+
+def row_places(r):
+    """The texts a ledger row's words must still be in: the video's status page and every file its source column names (and the archive a memory file rolls into)."""
+    out = []
+    page = ROOT / 'content' / r['video'] / 'status.md'
+    if page.is_file(): out.append(page)
+    for path in SOURCE_PATH.findall(r['source']):
+        f = ROOT / path
+        if f.is_file(): out.append(f)
+        if path.startswith('memory/') and (ROOT / 'memory/ARCHIVE.md').is_file(): out.append(ROOT / 'memory/ARCHIVE.md')
+    return out
+
+
+def row_problem(r):
+    """None when this ledger row holds up under approve.py's own check, else the reason (one reader for every tool that spends or acts on a recorded approval:
+    pipeline/spend_guard.py). The same words, date and answer must be on the matching page of that video's status.md in Albert's written form (a row typed into the
+    ledger alone is refused: use `approve.py record`); for a row with no video page (a project-level row) the words must still be in the file its source column names."""
+    page = ROOT / 'content' / r['video'] / 'status.md'
+    if page.is_file():
+        for m in FORM.finditer(page.read_text()):
+            if f'{m.group(1)} {m.group(2)} {m.group(3)}' == r['date'] and ('no' if m.group(4) else 'yes') == r['yn'] and norm(m.group(5)) == norm(r['words']): return None
+        return (f"the row of {r['date']} (\"{r['words'][:40]}\") is in memory/APPROVALS.md but its words are not on content/{r['video']}/status.md in the written form "
+                f"**Albert ({r['date']}):** \"...\": a row typed into the ledger alone is not an approval. Use: python3 scripts/approve.py record content/{r['video']} --box \"<box text>\" --words \"<his exact words>\" --source \"<where and when he said it>\"")
+    w = squash(r['words'])
+    if any(w in squash(p_.read_text()) for p_ in row_places(r)): return None
+    return f"the row of {r['date']} ({r['video']}) is not backed by its page or by the file its source column names: use python3 scripts/approve.py record"
+
+
+def check(a):
+    folders = [folder_of(x) for x in a] if a else [p.parent for p in sorted(ROOT.glob('content/*/status.md')) if not p.parent.name.startswith('_')]
+    rows = ledger_rows(); bad = []; n = 0
+    for f in folders:
+        text = (f / 'status.md').read_text()
+        for m in FORM.finditer(text):
+            n += 1; d = f'{m.group(1)} {m.group(2)} {m.group(3)}'; w = m.group(5).strip(); yn = 'no' if m.group(4) else 'yes'
+            if not any(r['video'] == f.name and r['date'] == d and r['yn'] == yn and norm(w) == norm(r['words']) for r in rows):
+                bad.append(f'{f.name}/status.md: **Albert ({d}{", no" if yn == "no" else ""}):** "{w[:60]}" is not in memory/APPROVALS.md (if it is his real word: python3 scripts/approve.py record ...; if not, take it off the page)')
+    for r in rows:                                     # the reverse check: a row whose words are no longer where its source says
+        if r['video'] not in [f.name for f in folders] and a: continue
+        places = row_places(r)
+        if not places: bad.append(f"memory/APPROVALS.md: the row of {r['date']} ({r['video']}, \"{r['words'][:40]}\") names no file that exists, so its words cannot be found again (source: {r['source'][:60]})"); continue
+        w = squash(r['words'])
+        if not any(w in squash(p.read_text()) for p in places):
+            names = [str(p.relative_to(ROOT)) for p in places]
+            bad.append(f"memory/APPROVALS.md: the row of {r['date']} ({r['video']}) holds \"{r['words'][:50]}\" but {' and '.join(names)[:120]} no longer carries those words: the page or the row was edited")
+    if bad:
+        print('FAIL: Albert\'s words and the ledger do not agree:'); [print('  ' + b) for b in bad]; return 1
+    print(f'approve check: {n} word(s) on {len(folders)} status page(s), all in memory/APPROVALS.md, and every one of its {len(rows)} rows is still found where its source says'); return 0
+
+
+def lst(a):
+    opt, pos = parse(a, ('--since',))
+    rows = ledger_rows()
+    if pos: rows = [r for r in rows if r['video'] == folder_of(pos[0]).name]
+    if opt.get('since'):
+        try: days = int(opt['since'])
+        except ValueError: die('--since is a number of days, like --since 7')
+        import datetime
+        limit = clock.today() - datetime.timedelta(days=days)
+        def day(r):
+            m = re.match(r'^(\d{1,2}) ' + MON + r' (\d{4})$', r['date'])
+            return datetime.date(int(m.group(3)), MONTHS.index(m.group(2)) + 1, int(m.group(1))) if m else datetime.date.min
+        rows = [r for r in rows if day(r) >= limit]
+    for r in rows: print(f"{r['date']}  {r['video'][:34]:34}  [{r['box'][:50]}]  {r['yn']}: \"{r['words'][:70]}\"")
+    print(f'{len(rows)} row(s)'); return 0
+
+
+def main(a):
+    if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
+    if a[0] == 'record': return record(a[1:])
+    if a[0] == 'ask': return ask(a[1:])
+    if a[0] == 'check': return check(a[1:])
+    if a[0] == 'list': return lst(a[1:])
+    die(f'unknown command {a[0]!r}. Commands: record, ask, check, list. See: python3 scripts/approve.py --help')
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

@@ -39,6 +39,8 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | F28 | The climax number left on screen only (added 14 Dec 2026, video 2 rounds 2-3) | "sales were almost double that quarter" with the $13.51bn only on a card | Speak the story's biggest number at its climax; move a lesser figure to screen to keep three a chapter. | cold review |
 | F29 | The same fact said twice in one line (added 14 Dec 2026, Albert on video 2's opening: "repeats the 2 dates, which is not very efficient or useful") | "215.9 billion dollars of sales for its fiscal 2026, the year to January 2026" | One date per line, in the viewer's terms ("in the year to January 2026"); a company's own label ("fiscal 2026") goes on screen, not in the voice. | known_wrong.tsv (`fiscal \d{4}, the year to`); cold review |
 
+Note, 14 Dec 2026 (setup review): the F12 row gives Albert's words as "just doesn't even seem natural". The saved record of that message (`content/2026-12-12-buffett-real-engine/audits/2026-12-12_flow_review.md`, line 18) reads "the coins arrive now, the storms arrive later... doesn't even seem natural". The word "just" is not in the saved record; read it as our paraphrase.
+
 ## B. Meaning slips: the sentence says something it doesn't mean
 
 | ID | Flaw | Wrong (real example) | Right |
@@ -108,7 +110,7 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | V10 | A number dropped or changed in a take | "$76 billion" for "a hundred and seventy-six"; the old listen check treated all numbers alike and missed it | listen_check.py now compares the numbers themselves |
 | V11 | A slurred or mis-said word that still transcribes right | 8:01 "Risks like that...": the picked take slurred "Risks" and "paid"; Whisper's confidence 0.64 / 0.63 against 0.92+ in the other takes (Albert, v5 watch-through) | `listen_check.py` now flags UNCLEAR? words (confidence under 0.60, content words); listen to each and swap the take |
 | V12 | A last word squeezed and a statement that doesn't fall | 9:23 "...as big as a railway": "railway" in 0.28 s, pitch flat at the full stop; several v5 statements end rising 30%+ | `listen_check.py` now flags RUSHED END? and ENDS RISING? / ENDS FLAT?; pick another take |
-| V13 | A sentence-by-sentence read: every sentence voiced as its own generation, so pitch and pace reset at each join and it sounds like lines pasted together, not a documentary narrator (Albert, 14 Dec 2026: "still feels like sentences being spoken and not joined up in a smooth delivery"; first raised 12-13 Dec 2026, R10, R13) | Video 2 opening v1: five hook sentences, five separate generations, a reset at each of the four joins | Voice whole passages (two to four sentences that belong together) in ONE generation, then split by word timings for the pictures (trial from 14 Dec 2026; standard once Albert says yes); write sentences that lean on each other (F12) | measure the pitch jump and gap at every join (audits/<date>_voice_trial_joined.md); Albert's ear on the opening test |
+| V13 | A sentence-by-sentence read: every sentence voiced as its own generation, so pitch and pace reset at each join and it sounds like lines pasted together, not a documentary narrator (Albert, 14 Dec 2026: "still feels like sentences being spoken and not joined up in a smooth delivery"; first raised 12-13 Dec 2026, R10, R13) | Video 2 opening v1: five hook sentences, five separate generations, a reset at each of the four joins | Voice whole passages (two to four sentences that belong together) in ONE generation, then split by word timings for the pictures (trial from 14 Dec 2026; standard once Albert says yes); write sentences that lean on each other (F12) | measure the pitch jump and gap at every join (audits/<date>_voice_trial_joined.md); Albert's ear on the opening test; added 15 Dec 2026 (coach): `python3 pipeline/qa/join_check.py content/<folder>` measures the gap and the pitch step at every hook join against the two reference reads in pipeline/qa/join_refs.json, one WARN line in `scripts/pre_albert.py --opening`, never a FAIL until Albert sets the standard (tests/test_join_check.py) |
 
 ## E. Pictures and render
 
@@ -143,6 +145,8 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
 | P26 | An opening that looks busy in the plan but barely moves on screen (Albert, 14 Dec 2026, on video 2's opening v2: "too less, too slow, not interesting, not captivating. It needs heavy user engagement captivation.") | The plan counted ~30 beats; the rendered opening showed 3 visible changes in 25 s and one 14.8 s stretch with no cut (pilot v6: 22 in 45 s) | Build the opening as a fast montage: a new picture or big graphic every 1-2 s, everything moving, the number made concrete and visual (R2); measure the RENDER, not the plan | `python3 pipeline/qa/pace_check.py opening-test.mp4 --opening` (25+ a minute, no gap over 4 s) and on the full render (15+ a minute, no gap over 8 s) |
 | P27 | Too fast to take in: a comparison or number cut away before the viewer can read it (Albert, 14 Dec 2026, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it") | 31 blocks stack, one block, a nine-year line: three pictures in 4 s, each carrying a new idea | Fast cuts for mood pictures; a picture that carries a number or comparison holds at least ~2.5 s, and long enough to read its words aloud at speaking speed. pace_check counts changes; this is the upper limit | Albert's watch; stills: any card with a number on screen under ~2.5 s |
 
+Full note, 14 Dec 2026, 21:20 ET (setup review: the one full copy on the rule pages; also in `memory/CORRECTIONS.md`): "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good the opening image should also feature the nvida logo too". The shorter quote in the P27 row above stops after "it"; other pages stop after "the rest is good". The 2.5 s hold is our reading of the first part, not a number he gave. Checked by `NUMBER_HOLDS` in `visuals/hook_page.py` and `pipeline/qa/opening_check.py`; `pace_check.py` only warns on runs of changes less than 0.8 s apart.
+
 ## How to review the pictures (after every script change, before every render)
 - At every chapter break, take stills 0.5 s before, at, and 0.5 s after the cut: no three layers fading together (P21), and the
   scene before it changes on its last line (P20).
@@ -169,6 +173,11 @@ the ones marked [auto]; the rest need a person or a fresh-context reviewer readi
    `pipeline/qa/cold_review_prompt.md`. Pass = 85 or more with fact integrity PASS. Fix every REAL finding and re-score,
    at most 3 rounds; after that the open findings go to Albert. A reviewer can be wrong too: check its fact claims against
    the source before changing the script (the pilot's $10,000 "fail" was the old note's error). Save each round in `audits/`.
+  (Added 14 Dec 2026 (setup review): `scripts/review.py launch` refuses the fourth scored round without Albert's word.)
 6. After edits: rebuild voice/lines.json, check that no overlay step is lost and that the on-screen words still match (P6, P7).
 7. Add any new flaw to this file the same session, with its example and, where it can be caught by code, a check in
    `ai_tells.py` or `fact_diff.py`, and its wrong wording in `pipeline/qa/known_wrong.tsv`.
+
+## Added 14 Dec 2026 (setup review)
+- IDs F, M, N, V and P are reserved for flaws on this page. Faults found by a review of the setup are written RF-n, so a search for an ID finds only the flaw.
+- The tables for F26 (4 cells), M20-M22 (5 cells in a 4-column table) and the section D header are malformed; read the Check column by the row's own text. The columns were not rewritten.

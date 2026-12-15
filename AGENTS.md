@@ -1,4 +1,4 @@
-# AGENTS.md: the universal entry point for ANY agent or LLM
+# AGENTS.md: youtube-studio (Capital Unwrapped), the entry point for ANY agent or LLM
 
 Claude, GPT/Codex, Gemini, Cursor, a new chat or a new teammate: start here. The file is plain markdown, so no special tooling is needed.
 
@@ -26,15 +26,18 @@ follow it"; with no hooks, run `bash scripts/session.sh start` and `end` yoursel
 backtest costs, A-E grades) do not apply to content: videos are judged only by QUALITY_STANDARD. Known tooling gaps
 (Shorts) are listed in projects/youtube-studio/ROADMAP.md.
 
-## Read in this order (about 5 minutes)
-0. `.agent-team.yaml` (if present): where THIS repo keeps its handover, decisions and checks. Use those files; don't create copies
-1. `continuity/PROTOCOL.md`: how work is handed over and resumed
-2. `sessions/active/<branch>.md`: what is in flight on this branch (objective, task, next step)
-3. `projects/<project>/PROJECT.md` (charter and standing rules), then `STATE.md` (current truth). Also the root `CLAUDE.md` if it exists: it holds this repo's own rules, and they apply to every model, not just Claude
-4. `memory/MEMORY.md` + `memory/DECISIONS.md`: learnings and decisions (never re-decide)
-5. `integrations/REGISTRY.md` + `data/CATALOG.md`: what we connect to and which data we use
-6. `.claude/skills/INDEX.md`: procedures that already exist (use them; don't reinvent)
-7. `learning/QUEUE.md` (run `python scripts/learn.py` to build it): open lessons. Check whether the skill you're about to use has unapplied lessons in its `LEARNINGS.md`
+## Read in this order (honest size: all of it is about 15,000 words, about an hour; added 14 Dec 2026, setup review)
+Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist then reads its own card and its stage row, not the whole list.
+0. **`python3 scripts/state.py show`** (generated, always current: the branch, the video in work, the next step, what waits on Albert).
+1. `sessions/active/<branch>.md`: what is in flight on this branch (objective, task, next step). Also `.agent-team.yaml` (where THIS repo keeps its handover, decisions and checks; don't create copies)
+2. `channel/AGENT_STANDARDS.md` and your agent card `.claude/agents/<name>.md` (every video task); `learning/agents/<name>.md` if it exists (your own past findings)
+3. `continuity/PROTOCOL.md` (a handover or a new chat); `projects/<project>/PROJECT.md`, then `STATE.md` (the project's rules and current truth); the root `CLAUDE.md` if it exists
+4. `memory/MEMORY.md` + `memory/DECISIONS.md`: learnings and decisions, never re-decide (before a decision or a change of a rule); older automatic lines are in `memory/ARCHIVE.md`; Albert's exact words, each with its source, are in `memory/CORRECTIONS.md`
+5. `integrations/REGISTRY.md` + `data/CATALOG.md` (only when a task touches a service or a data source)
+6. `.claude/skills/INDEX.md`: procedures that already exist (before doing a procedure by hand; the channel pages win over any skill)
+7. `learning/QUEUE.md` (run `python scripts/learn.py` to build it): open lessons (repo or process work, and at the end of a task)
+
+**In a cloud chat the Claude Code hooks do not run (found 14 Dec 2026, setup review).** Nothing here is enforced by a hook there. The commands are the enforcement: `python3 scripts/state.py show | write | check`, `python3 scripts/review.py launch | save`, `python3 scripts/approve.py ask | record`, `bash scripts/ship.sh "<title>"`, `python3 scripts/engine.py check`, and `bash scripts/session.sh start | end`. Run them yourself; the git hooks do run. The main chat is the showrunner (`.claude/agents/showrunner.md`); a sub-agent follows its own card, and the retro, session file and commit belong to the main chat.
 
 No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff.sh`). It contains all of the above in one file.
 
@@ -50,9 +53,9 @@ No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff
 - **Parallel work:** one chat = one branch = one worktree (`scripts/worktree.sh new <branch>`). Never run two chats in the same folder.
 - **Context budget:** keep AGENTS.md + .claude/CLAUDE.md under 200 lines and MEMORY.md under 150. Condense old lines rather than append forever.
 - **Log spend** in `sessions/costs.csv`, and add a provenance manifest (`scripts/manifest.py`) next to every research output.
-- **After every task: write a retro** (`python scripts/retro.py`, see `learning/LOOP.md`), then run `python scripts/learn.py`. The system learns only from retros. Fix urgent items (a failed skill, a repeated correction) before stopping.
+- **After every task: write a retro** (`python scripts/retro.py`, see `learning/LOOP.md`; main chat only, a sub-agent follows its card), then run `python scripts/learn.py`. The system learns only from retros. Fix urgent items (a failed skill, a repeated correction) before stopping.
 - **Open every reply with** `Objective: … | Task: …`.
-- **Before you stop:** update the session file, STATE.md, MEMORY (learnings) and DECISIONS, and commit to the working branch (never to main).
+- **Before you stop** (main chat only; a sub-agent follows its card): update the session file, STATE.md, MEMORY (learnings) and DECISIONS, and commit to the working branch (never to main).
 
 ## Vocabulary
 "the cycles bot" (never "grid bot") · "Kronos" (voice-to-text may write "Chronos") · "check" = flaw hunt labelled REAL/cosmetic/safe-but-noted · "the four lists" = the ADV lists $10bn/$5bn/$1bn/$500m · "gain" = the highest price in the next 24h · "special chart" = the saved levels-chart format.

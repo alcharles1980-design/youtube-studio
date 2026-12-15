@@ -1,5 +1,8 @@
 # What tests/check_repo.py and the tools it runs import beyond the standard library (CI installs these: .agent-team.yaml ci_setup).
 # A new third-party import in tests/ or in a tool the tests run must be added here, or CI goes red (15 Dec 2026: main was red for an evening).
+# tests/test_machinery_deps.py checks this list against the real imports, and the ci_setup line against the programs the tests call.
+-r requirements-agent-team.txt
 numpy>=1.26
 soundfile>=0.12
 num2words>=0.5
+pillow>=10.0           # tests/test_pipeline_pilot.py builds the pilot's body page (pipeline/render/engine/build.py, paths.prep_backgrounds)

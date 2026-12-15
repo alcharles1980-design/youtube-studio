@@ -46,6 +46,7 @@ The detail lives in these files; this page is the map and the order:
    no frame border, no overlap and no half-empty frame. A background is used at most twice.
 7. **Pace (R1).** At least 15 visual changes a minute (25+ in the first 45 s). Nothing still for more than 8 s. Long
    sentences get a second reveal partway through.
+  (Correction, 14 Dec 2026 (setup review): "25+ in the first 45 s" is a rate. `pipeline/qa/pace_check.py --opening` measures 25 or more visible changes a minute over the opening and no gap over 4 s; it does not count 25 changes inside 45 s. The approved pilot fails the newer 4 s gap rule (longest gap 6.2 s in its first 30 s). The band is Albert's to set: not decided.)
 8. **Punchy but flowing (R13).** A lively voice: four takes a line, picked together as one performance; gaps that
    follow the meaning; at most a 4% speed-up. Key words land with a punch. Effects are sparse and stay under the
    voice. No music until Albert picks a licensed track.
@@ -72,6 +73,10 @@ and the body voice; both had to be redone.
 (opening test), `scripts/pre_albert.py`, **Albert's approval of the opening** -> then the body: 5, 6, 7, 7b, 8 -> 10 (full
 render), 10b, 10d -> Albert's watch-through (13) -> 11, 11b, 12. Gate 9 therefore comes straight after gate 4, not after
 gate 8 for the whole video. `channel/PRODUCTION_PROCESS.md` shows it as Phase 2b.
+
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Gate 11 ends with Albert's approval, and gate 11b runs before it: read the order as 11 (up to the approval packet), 11b, Albert's approval, 12 (added 14 Dec 2026, setup review).
+
 | # | Stage | Done when | How |
 |---|---|---|---|
 | 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4); `content/<slug>/research/research.md` done (topic, titles, thumbnails, structure, our version) | **`yt-video-research` skill** (`pipeline/research/prevideo.py`), `research/`, NexLev, web |
@@ -95,8 +100,15 @@ gate 8 for the whole video. `channel/PRODUCTION_PROCESS.md` shows it as Phase 2b
 | 12 | Store | big files on Hugging Face (`media.json` updated); `python3 scripts/export_video.py index` (content/INDEX.md shows nothing missing from the standard folder); repo merged; `status.md` boxes ticked with dates | |
 | 13 | Albert's watch-through (after 10d, before packaging: PRODUCTION_PROCESS step 16) | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
 
+(Correction, 14 Dec 2026 ET (setup review): the render now picks the narration itself (`pipeline/qa/voice_check.py pick_narration`: `voice/hook_mix.wav` first); nobody copies `hook_mix.wav` into WORK by hand.)
+
 After **any** script change, go back to step 3, then do steps 4 and 7 again. A changed sentence can break a caption,
 a chart or a fact elsewhere.
+
+(Correction, 14 Dec 2026 (setup review): the rounds in row 4 are three SCORED rounds (`memory/DECISIONS.md`, 13 Dec 2026: "three-round scorecard cap"); ENGINE section 5 and `pipeline/qa/cold_review_prompt.md` say "three fix rounds": same rule. `python3 scripts/review.py launch` counts them and, from the fourth, refuses without Albert's word in the one written form. This replaces "no tool counts them" in ENGINE section 5.)
+
+
+**Dates (ours, 14 Dec 2026, awaiting Albert):** the repo's one clock is US Eastern (`scripts/clock.py`), because his notes in this repo are stamped in it. It says nothing about where he lives. A tool that needs today's date reads `scripts/clock.py`. About 25 lines written on the evening of 14 Dec 2026 ET carry "15 Dec 2026"; they keep their text, and a dated line beside the main ones says "14 Dec 2026 ET". A time from a tool is written with its zone ("UTC" or "ET").
 
 ## 3. Any other content (Shorts, thumbnails, titles, descriptions, posts)
 The same bar applies, sized to the piece:
@@ -139,6 +151,7 @@ yes (see `research/2026-12-13_writing-repos-review.md`).
 - Added 14 Dec 2026 (process audit row 17): an automatic check that only measures a rule Albert has already stated (pace
   for R1, loudness, a repeated date for F29, version stamps on reviews) is binding the day it is added; the blind
   before-and-after test above is for new style rules, voices and prompts.
+  (Marked, 14 Dec 2026 (setup review): this exception, "binding the day it is added", was written by us. No decision of Albert's is recorded for it in `memory/DECISIONS.md`: ours, awaiting his confirm-or-strike. The same holds for the opening-first order, the joined-voice trial, `scripts/pre_albert.py` and the one written form for his word.)
 
 ## 6. Definition of done for any video
 Every box in its `status.md` is ticked with a date. Both cold reviews and the listen-back checks are saved in `audits/`.

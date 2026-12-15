@@ -1,5 +1,5 @@
 # Where THIS repo keeps things (scripts/adapter.py). State, decisions and learnings use the template's default files.
 project: youtube-studio
 public: false
-ci_setup: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements-tests.txt     # the tests film short clips (ffmpeg) and read sound (numpy, soundfile); prep_lines needs num2words
-test: python3 tests/check_repo.py     # run by CI (scripts/repo_ci.sh) and the pre-push hook
+ci_setup: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq && pip install -q -r requirements-tests.txt     # the tests film short clips (ffmpeg) and read sound (numpy, soundfile); prep_lines needs num2words
+test: python3 tests/check_repo.py     # run by CI (scripts/repo_ci.sh), by scripts/ship.sh once (everything) and by the pre-push hook (scripts/repo_ci.sh --test --fast: skips tests/slow_tests.txt); runs every tests/test_*.py

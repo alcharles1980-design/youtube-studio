@@ -111,3 +111,7 @@ the engine, more than 15 specialists without a measured reason.
 - [ ] 30 videos on the chosen niche (Shorts + long), retro after each
 - [ ] Weekly /yt-retention and /yt-audit on real analytics; business tracker updated
 - [ ] Decide: scale, change niche, or add a second channel (same repo, `channel/<name>/`)
+
+## After the setup review (14 Dec 2026, ours)
+- Done tonight in this round: generated state, Albert's queue file, the rebuilt bundle and the intake procedure (see CHANGELOG).
+- Next: run a second cold-start and a bundle-only test after the five fix branches merge; copy the eleven reviews into `research/process/2026-12-14_setup_review/`; add `state.py check` to the checks on GitHub (builder D's `tests/check_repo.py`); decide with Albert the two bundle questions in `ops/asks.yaml`.

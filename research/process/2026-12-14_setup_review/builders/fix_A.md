@@ -1,0 +1,35 @@
+# Fix A: state generated from the engine and git (work copy /tmp/wt/A, branch fix/state)
+
+## Closed (review id -> change -> test)
+- 01 R1, R2, R3, R4, R7 / 11 K7, N6: `scripts/state.py write|check|show` generates sessions/active/<slug>.md + .state.json, the Now block of STATE.md, content/BOARD.md. `check` compares content (commit hash, time, machine-local block ignored), never file times. Stop hook now REGENERATES (and says so); session.sh end, session-start use it. Schema fixed (adds "waiting", generated fields); main.state.json validates. Tests: test_state_generated.py (write/check, hand notes kept, HEAD move not stale, future file times pass, changed status page is stale, session.sh end uses content, Stop hook heals), test_state_slug.py (one slug rule = lib.sh).
+- 01 R5 / 04: `show` prints where files sent to Albert are stored (media.json) and warns "sent to Albert but not stored" (test_state_show.py). Builder C must fill media.json.
+- 01 R6, R8, R9, R13, R14, R17(part): STATE.md refreshed; RUNBOOK/SCHEDULES list the structure-study task (08:10 UTC) and learning-loop; `show` lists every work copy (uncommitted, behind) and warns local main behind (with --fetch); CHANGELOG/ROADMAP entries.
+- 01 R10: DECISIONS rows for the 14 Dec decisions, each marked OURS / TRIAL / awaiting.
+- 01 R11 / 02 f17: engine lists one approval once and WARNS on duplicates (test_state_engine_start.py); the old box itself is builder E's.
+- 01 R12, 02 f1,2,3,5,6,7,9,10(part),11,13,14,15,19,20,21: bundle rebuilt (`state.py bundle`; handoff.sh is a wrapper, old bundler kept only for repos without the engine): ~14,100 words default (was 62,000), state + instructions first, live status page, AGENT_STANDARDS, .claude/CLAUDE.md, open asks, STOP/legacy warnings (via show), decisions (last 45 lines, cut marked), pointers with word counts, END line with word and line count, MISSING/CUT/other-branch/no-session-file warnings, ET times, unknown project exits 1, 13-shape key scan naming the source file, headings demoted so sections never clash, learn.py no longer run. `--full` = everything once (no duplicate POLICY). Test: test_state_bundle.py (12 key shapes built at run time).
+- 02 f3: BOOTSTRAP_PROMPT.md rewritten (content rules, three return blocks WORK/SESSION/RETRO, UNVERIFIED); continuity/INTAKE.md (11 steps; handback folder + INDEX); PROTOCOL.md additions (dated).
+- 02 f13 / TZ: engine.py has no machine clock; albert_word compares with US Eastern today (test under TZ=UTC with a patched 22:30 ET). "newer than status.md" now reads git commit times (test_engine_drift.py rewritten).
+- 04 f3, 08 f3: ops/legacy_exceptions.yaml (pilot 13 Dec box, linked to ask pilot-opening-words; no words invented): `engine check` STOP -> WARN; STOP on one video holds only that video (next, start work for others); if the ask is answered or missing it is a STOP again. `check --json`; exit 0 none / 3 only STOPs an open ask already names / 1 any other STOP.
+- 04 f4: `show` warns when ~/.claude/youtube/voice.md differs from channel/voice.md (read-only).
+- 08 f1: ops/asks.yaml, 37 asks (19 from the brief + 17 from review 08's page, each with a source; "brief" = not found in a repo file). Board and `next` list them oldest first (board shows date, next/show show days).
+- 08 f4: `show` section CAN RUN WITHOUT ALBERT; PROTOCOL rule: schedule your own wake-up before a turn ends.
+- 11 6.5: compared: mine covers session file, state.json, Now block, board, asks, check. NOT done: it also rewrites the status page's Now line (builder E's file) and refuses an empty Objective in a hook. `engine.py brief [FOLDER]` built in small form (direction, box, reads, last handoff, brakes); NOT built: the flaw table (flaws.yaml), approvals.yaml (6.6).
+- 06 start: `engine.py start` fills media.json folder.
+
+## Not closed
+- content/*/status.md edits (old section-8 box, template drift boxes, Now lines): E. media.json for NVIDIA: C. `show` cannot read GitHub checks (prints how). Review 02 f4/f8/f12 (retro.py --json-file, source: external; contract_check voice stage; test_hooks self-test): B / D. 02 f16 (--external mode drops lines by crude pattern only; Albert's answer pending). 08: no Albert-box dedupe between asks and status boxes beyond the `covers` phrase.
+- Unmerged generated numbers: the first line of generated files carries the commit they were made on; after the lead's merge run `python3 scripts/state.py write` once.
+
+## For another builder
+- D (tests/test_hooks.sh lines 52-54): the handoff test builds with project `quant-research-lab` (does not exist here; now exits 1) and greps "Decisions". Change to: `bash scripts/handoff.sh youtube-studio` then `python3 scripts/state.py bundle --out "$(mktemp)"` style temp output, assert the headings "TAKE-OVER", "STATE NOW", "OPEN ASKS", "DECISIONS" and the last line `END OF BUNDLE`; never `rm -f HANDOFF_BUNDLE.md` in the real root (use `--out`). Line 232 (recipe-studio fixture) still passes via the old bundler.
+- D (tests/check_repo.py): add `python3 scripts/state.py check` for each sessions/active/*.state.json's branch? (branch-specific: run `python3 scripts/state.py check --branch <name>` for the PR branch only), and `python3 scripts/engine.py check --json`: fail on exit_code 1, accept 0 and 3 (3 = STOP already waiting on Albert). Also the guard that searched the old engine message must read the JSON, not text. .gitignore: add `sessions/ledger/` (lib.sh ledger writes tracked files; R15).
+- E (AGENTS.md): line 0 of the reading order: "0. run `python3 scripts/state.py show` (at most 60 lines: where we are, what waits on Albert, other work copies); then the rest is background". The "about 5 minutes" claim is false: the reading order is ~15,000 words (about 1 hour); say "10 minutes for show, the rest on demand". Add: "Before a turn ends, if `show` lists CAN RUN WITHOUT ALBERT items, schedule your own wake-up (continuity/PROTOCOL.md)". Remove the duplicate "Albert approved the opening" box (nvidia status.md section 8, line ~88) with `[~]` and a pointer to 4b; mention the status Now line could be generated.
+- C: fill content/*/media.json `files` for every file sent to Albert and set nvidia's `folder` (the engine's start now does this for new videos).
+- B: retro.py `--json-file` and `source: external`; learn.py holding list.
+- Lead: after merging, `git rm` nothing: fix-state session files were removed; sessions for process-setup-review, main, video-nvidia-jensen-huang are generated. Run `python3 scripts/state.py write` on the final branch.
+
+## Albert decides (all in ops/asks.yaml)
+37 open asks; the two new bundle ones: may an outside AI write script lines; what private detail may leave in a bundle.
+
+## How to run
+`python3 scripts/state.py show` | `write` | `check` | `bundle [--full] [--out F] [--external]`; `bash scripts/handoff.sh youtube-studio`; `python3 scripts/engine.py check --json`; `engine.py brief nvidia`. Tests: `for t in tests/test_state_*.py tests/test_engine_drift.py; do TZ=UTC python3 $t; done` (each builds a scratch git repo from the tree, ~8 s). Old code: fails (no state.py / load_asks).

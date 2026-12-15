@@ -24,6 +24,7 @@ Without --out the files go to ./facts_out/. The rows printed are a start: the so
 for anything the script will say (a tagged figure can be restated, or mean something narrower than its label).
 SEC asks automated tools to name themselves with a contact address: set SEC_USER_AGENT, or sec_user_agent in data/sources.yaml."""
 import csv, datetime, gzip, hashlib, io, json, os, pathlib, signal, sys, time, urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'scripts')); import clock  # the repo's one clock (US Eastern), scripts/clock.py
 
 if hasattr(signal, 'SIGPIPE'): signal.signal(signal.SIGPIPE, signal.SIG_DFL)     # `| head` must not end in a traceback
 
@@ -205,7 +206,7 @@ def cmd_company(ticker, out_dir, years):
             n += 1
             print(f"  - id: e{n:02d}\n    says: []                      # e.g. \"{money(r['value'], r['unit']).replace('$', '').strip()} dollars\"\n    value: {r['value']}\n    unit: {r['unit']}\n    as_of: {r['period_end']}\n"
                   f"    source: \"{facts.get('entityName', hit['title'])}: {label.lower()} for the fiscal year ended {r['period_end']}, as reported in its {r['form']} filed {r['filed']} ({r['tag']})\"\n    url: {r['url']}\n"
-                  f"    kind: primary\n    retrieved: {datetime.date.today().isoformat()}\n    saved: research/data/{f.name}")
+                  f"    kind: primary\n    retrieved: {clock.today().isoformat()}\n    saved: research/data/{f.name}")
     rev = by.get('Revenue', [])
     if len(rev) > 1 and rev[0]['tag'] != rev[-1]['tag']: print('  (no sums of our own are suggested: the first and last revenue years come from different tags)')
     if len(rev) > 1 and rev[0]['tag'] == rev[-1]['tag']:
@@ -252,7 +253,7 @@ def cmd_series(spec, out_dir):
         print('NOTE: read data/SOURCES.md (FRED) before any FRED series goes on screen.')
     else: sys.exit('facts: series is one of treasury:debt, bls:<series id>, fred:<series id>')
     print(f'{man["source"]}: {man["rows"]} rows, {rows[0]["date"]} to {rows[-1]["date"]}, saved to {f} (+ manifest)\nlatest: {rows[-1]}')
-    print(f"\nRow for claims.yaml:\n  - id: e01\n    says: []\n    value: {rows[-1]['value']}\n    as_of: {rows[-1]['date']}\n    source: \"{man['source']}\"\n    url: {man['url']}\n    kind: primary\n    retrieved: {datetime.date.today().isoformat()}\n    saved: research/data/{f.name}")
+    print(f"\nRow for claims.yaml:\n  - id: e01\n    says: []\n    value: {rows[-1]['value']}\n    as_of: {rows[-1]['date']}\n    source: \"{man['source']}\"\n    url: {man['url']}\n    kind: primary\n    retrieved: {clock.today().isoformat()}\n    saved: research/data/{f.name}")
     return 0
 
 
@@ -281,7 +282,7 @@ def study_ready(folder):
     if not m: out.append('research/study.md part 3 has no date: the question and method are written before the result is seen')
     else:
         try:
-            if datetime.date.fromisoformat(m.group(1)) > datetime.date.today(): out.append(f'research/study.md part 3 is dated {m.group(1)}, a day that has not come yet')
+            if datetime.date.fromisoformat(m.group(1)) > clock.today(): out.append(f'research/study.md part 3 is dated {m.group(1)}, a day that has not come yet')
         except ValueError: out.append(f'research/study.md part 3: {m.group(1)} is not a date')
     return out
 

@@ -50,3 +50,30 @@ files each one, and each retro correction, in `evals/INBOX.md`. When Albert corr
 same-day pointer (flaw ID + one line) to `channel/AGENT_STANDARDS.md` section 3 and the affected agent files. The coach works
 the inbox weekly (a manual row in `ops/SCHEDULES.md`), and within 7 days of any pointer locks it with a check or a golden case
 (`evals/README.md`); a new style rule needs Albert's yes. Nothing is changed by an agent in its own file.
+
+## 7. Repeat lessons (added 14 Dec 2026, setup review)
+A lesson seen on two videos gets an automatic check or golden case, or is dropped on purpose with the reason written in `evals/INBOX.md`. `python3 scripts/evals.py lessons` lists the ones with no check, oldest first. `learn.py` now collects Suggestion lines, corrections and guardrail ideas into `evals/INBOX.md` itself (duplicates skipped); Albert's own corrections are kept word for word in `memory/CORRECTIONS.md`, and lines from any other source are tagged unverified.
+
+
+## 8. A lesson is a check that fails, or a thing dropped on purpose with a reason, by a date (round 2, 15 Dec 2026)
+Albert, 14 Dec 2026: "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." Three pilot lessons came back on video 2
+because a lesson held by words stayed words. What replaces that, all by `scripts/learn.py` and `scripts/evals.py`, no one needs to remember:
+- **Every correction in a retro carries a flaw id** (`retro.py --correction "P26: the opening is too slow"`; an id from `channel/SCRIPT_FLAWS.md` or `PILOT_LESSONS.md`, `PL<n>`, or `NEW`).
+  The same id on two tasks, or two corrections whose content words overlap strongly (a plain word-overlap score, `evals.similar`), is a REPEAT. A repeat goes to the queue as Urgent with the
+  line `repeated correction x<N>: <id>`: its check failed or does not exist. The fix is a test or a golden case that fails without it, then a line in `learning/RESOLVED.md`
+  (`- <id> :: <the check> :: <date>`). A flaw corrected again AFTER its fix is Urgent at once. A gate-log note "repeat-of: ..." whose flaw id no check names is Urgent too.
+- **Albert's words are filed as his only with proof.** `--correction-from` has no default; `albert` also needs `--source PATH:LINE` naming a repo file that quotes the words, and `learn.py`
+  checks they are there (`--verify-corrections` re-checks them all). Anything else goes to "What Albert said, in our words" or "Not from Albert" in `memory/CORRECTIONS.md`.
+- **Every `evals/INBOX.md` row has a due date (filed + 7 days) and one status:** open, check (the id of a test or golden case that fails without the fix, `evals.py inbox close`),
+  duplicate, or dropped (reason and who decided). An open row past its date is OVERDUE and Urgent in the queue. `python3 scripts/evals.py inbox --count` prints `inbox: N open, M overdue`.
+  A sentence in a prompt or an agent file is not a check. A lesson already a row (same flaw id, or strongly overlapping words) is not collected again.
+- **The lesson cards (`learning/agents/<agent>.md`) are generated** (`python3 scripts/evals.py cards --write`; at most 12 lines; the agent's own failures first, each with the command that now
+  prevents it or "no check yet"; the showrunner's own failures are in `learning/agent_failures.yaml`). `cards --check` and `lessons --check` fail when a committed file differs from a fresh build.
+- **Working lessons stay on the agents' reading path**: `memory/MEMORY.md` ("Learnings (auto)"). Older dated lines roll to `memory/ARCHIVE.md`, which MEMORY.md and AGENTS.md point to.
+
+### What would make the coach run (it never ran in two days)
+1. Its trigger lives in `scripts/learn.py`'s queue: an open INBOX row past its due date is Urgent there, so the Stop hook (`learn.py --check-urgent`, exit 3) and `session.sh end` stop the session until it is handled.
+2. The same count appears in the state summary (`python3 scripts/state.py show` prints `inbox: N open, M overdue`) so the showrunner sees it at every session start.
+3. The showrunner's one command: `python3 scripts/evals.py inbox`, then for each overdue row either close it with a real test (`inbox close iNNN --check ... --failed-without ...`) or ask the coach agent to write the golden case.
+4. The coach agent is started by the showrunner when `inbox` shows an OVERDUE row (the end-of-session check names it); nothing here schedules it.
+5. The coach never edits its own inbox status without an id: `inbox close` refuses an id that does not exist, so "done" cannot be said without a test.

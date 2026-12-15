@@ -1,5 +1,7 @@
 # Status and checklist: How Warren Buffett Turned Insurance Into $176 Billion
 
+(Dated line, 15 Dec 2026 ET (setup review): this page follows the 13 Dec 2026 template for its finished stages. Only the template boxes of stages not yet finished (package, safety, upload, after publishing) are added below; nothing is added to a finished section.)
+
 **Now:** v6 is final and is the channel's benchmark (channel/BENCHMARK.md). Albert watched it on 13 Dec 2026 ("really good"). QA report `audits/2026-12-13_qa_report_v6.md`: 0 CRITICAL, 0 HIGH. **Waiting on Albert since 13 Dec 2026:** (1) the wording of thumbnail A (gate 11b, below); (2) the YouTube channel being created (`channel/LAUNCH.md`); (3) Albert's final yes on the package at upload (UPLOAD.md; chapters are v6's).
 The boxes follow the template's checklist (rebuilt 13 Dec 2026 from the old 12 Dec list so it shows the final state). The
 pilot was made before gates 1, 1b, 7b, 9, 10b, 10d and 12 existed; where a gate came later, the box says what was done.
@@ -56,6 +58,8 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 
 ## 8. Opening test (gate 9)
 - [x] v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face render/v5-opening-test.mp4); the hook is unchanged since. `drafts/opening_test2_superseded/` is an earlier opening-test timing set (superseded; kept as history) [that test file was cleared from Hugging Face on 13 Dec 2026, step 18c; gone for good since the history was squashed that night]
+  Setup review, 14 Dec 2026 ET (added; the box above is unchanged): the words Albert used to approve v5 on 13 Dec 2026 were never recorded in the repo, so this box cannot be written in the one form `**Albert (D Mon YYYY):** "his words"`, and `python3 scripts/engine.py check` prints a STOP for it. Albert has been asked to confirm the approval in one line; when he does, record it with `python3 scripts/approve.py record content/2026-12-12-buffett-real-engine --box "v5 opening test approved" --words "<his exact words>"`. Nothing is ticked or closed for him.
+  (Dated correction, 15 Dec 2026 ET (final fixes): the command in the line above lacks its required flag. The full command is `python3 scripts/approve.py record content/2026-12-12-buffett-real-engine --box "v5 opening test approved" --words "<his exact words>" --source "<where and when he said it>"`. Nothing is ticked or recorded for him.)
 
 ## 9. Render and checks (gates 10-10d)
 - [x] v6 render: partial re-render from v5 (15 of 70 paragraphs filmed), 16:44
@@ -73,6 +77,7 @@ Final file: 16:44 (1004.4 s), 1920x1080, 30 fps.
 - [x] package_check.py: 0 FAIL, 2 WARN (title B scores 76; "buffett's alpha" is not in the first two lines: accepted)
 - [x] Upload extras (gate 11b, added 13 Dec 2026): `pipeline/publish/publish_prep.py` made `captions.srt` (271 captions from the voice timings; six checked against the v6 audio with Whisper) and the "Upload-day extras" block in UPLOAD.md. The end card holds 8.8 s (the new aim is 15-20 s: waived for the pilot, no v7)
 - [ ] **Albert decides** the wording of thumbnail A (compliance review, finding 1): "BUFFETT'S SECRET / $176 BILLION" beside title B's "Fortune" reads as his own wealth, but the $176 billion is Berkshire's float. Suggested: "BUFFETT'S BORROWED / $176 BILLION". Also his choice: a neutral face for the mascot on thumbnail B (finding 6) (asked 13 Dec 2026)
+- [ ] Platform rules read against this video (`channel/POLICY.md`, `channel/RIGHTS.md`): the altered-content answer matches the pictures (drawn real people named; AI-made pictures); no advice wording in title, thumbnails, description or pinned comment; children's setting still "not made for kids"; any logo, wordmark or drawn likeness has its row; any music has its licence written in `media.json`. The voice statement does not say "copies no real person" until Albert has answered `channel/RIGHTS.md` question 1 (where the reference voice came from). The opening's picture `omaha_street` was made through Kie.ai, not the recorded model (`channel/RIGHTS.md` row 5, question 6)
 - [ ] Safety and policy check (gate 11b): `pipeline/qa/safety_check.py` 13 Dec 2026: 0 FAIL, 5 WARN (answered below). Fresh-agent review `audits/2026-12-13_compliance_review.md`: "Fix first" on four package and document findings; three fixed the same day; finding 1 is the box above. Re-run both after Albert's decision: "Clear to publish"
 - [ ] Albert's final yes on the whole package, at upload time
 

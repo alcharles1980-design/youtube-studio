@@ -8,13 +8,13 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
 2. `python pipeline/voice/launch_job.py <prefix> voice/lines.json` (dry run: prints the cost), then add `--go`. Run FOUR
    jobs in parallel, one take each, each on its own prefix: `<prefix>` plain (the 1000+i take), then `<prefix>s2000
    --seeds 2000`, `<prefix>s3000 --seeds 3000`, `<prefix>s4000 --seeds 4000` (a three-seed job takes ~2.5 h and hits
-   the timeout: measured 13 Dec 2026, ~17 s a take). About $0.35 each, ~$1.40 for ~170 lines; log it in sessions/costs.csv. Untar both into take folders for step 3.
+   the timeout: measured 13 Dec 2026, ~17 s a take). About $0.35 each, ~$1.40 for ~170 lines. launch_job.py counts the worst case for the WHOLE round (4 x price x timeout = $2.40 at the defaults), refuses above $1.00 without `--albert-ok "<Albert's words>"`, refuses a body job before gate 4 is done and the opening approved (`--hook-only` voices the hook after gate 4), logs the estimate itself, and `--fetch JOB_ID PREFIX` / `--settle` fill the actual cost. Untar both into take folders for step 3.
 3. `python pick_takes.py lines.json PICK_DIR TAKE_DIR [TAKE_DIR ...]`: Whisper accuracy (numbers included), pitch
    kept close between neighbouring lines, statements ending falling, clean tails; best path over the whole read.
 4. Hook gaps: write `voice/hook_gaps.json` (one gap per hook line): ~0.18 s when the next line continues the thought,
    ~0.30-0.45 s where the story turns, ~0.3 s before the question. Without the file, assemble.py uses the same rule.
-5. `python assemble.py lines.json PICK_DIR/wav OUT N` (N = hook paragraphs, the same N as `HOOK_PARAGRAPHS` in
-   spec.py) -> hook.wav, body.wav, sentences.json, hook_sentences.json, body_sentences.json, hook_durs.json (mastered,
+5. `python assemble.py lines.json PICK_DIR/wav OUT` (the hook count is read from `HOOK_PARAGRAPHS` in spec.py and the Hook rows of
+   lines.json; they must agree; there is no default; an optional 4th argument must match them) -> hook.wav, body.wav, sentences.json, hook_sentences.json, body_sentences.json, hook_durs.json (`durs` per sentence, `pdurs` per paragraph; mastered,
    -16 LUFS). Optional hook speed-up: `ffmpeg -af atempo=1.04` at most, and divide hook_durs by the same factor.
 6. `python pipeline/qa/listen_check.py hook.wav hook_sentences.json` and `... body.wav body_sentences.json`: any NUMBER? line
    means a take said a wrong number: re-pick or re-voice it (0 allowed). Listen to every UNCLEAR?, RUSHED END? and ENDS
@@ -27,9 +27,13 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
    and a sparse effects list mixed with `python pipeline/audio/sfx.py hook_sfx.json hook.wav hook_mix.wav`
    (hits on the biggest numbers, a whoosh only where the story turns, nothing over sad or serious lines).
 
-8. For the opening test and the full render, copy `hook_mix.wav` over `WORK/voice/hook.wav` (the renderer reads hook.wav).
+8. No copying: the opening test and the full render both play `voice/hook_mix.wav` when it exists, else `voice/hook.wav`
+   (`pipeline/qa/voice_check.py pick_narration`, prints the sha256), and stop when a narration file's length and its timing file
+   (`hook_sentences.json`, `body_sentences.json`, `hook_durs.json`) differ by more than 0.5 s. Run `python3 pipeline/qa/voice_check.py content/<video>`
+   yourself after step 5.
 
-Pronunciation: names and abbreviations the voice says wrongly go in ONE place per engine: Chatterbox respellings in
+Pronunciation: names and abbreviations the voice says wrongly go in the VIDEO's own `content/<video>/voice/pronounce.json` (`{"respell": {...}, "after": {...}}`; a video voiced before 14 Dec 2026 may add `"splitter": "v1"` to keep its old sentence splitting, the Buffett pilot only;
+read by prep_lines.py; shared code keeps only general rules; codes such as H100 / B200 / 3M are spelled by the general rule); Chatterbox general respellings in
 `prep_lines.py` (`CB`), Kokoro respellings in the brand skill's `say.py` (`PRON`); never respell inside script.md.
 `listen_check.py` confirms them. New names on a new topic (e.g. Vanguard, Bogle, S&P, SPIVA, ETF): voice one test line
 each first.
@@ -62,3 +66,11 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
   (candidates named in the research: Qwen3-TTS and VoxCPM2, both reported as Apache 2.0; not tried by us). Either
   changes the channel's voice only through a blind test and his yes (QUALITY_STANDARD section 5).
 
+
+## Joined passages: a TRIAL (flaw V13; standard only on Albert's word)
+`pipeline/voice/assemble_joined.py` builds the hook from passages voiced as one piece (sentences 1-3, then 4-5) instead of one clip a sentence, cutting each
+passage at the quietest point between sentences and keeping the voice's own pause. Used for the NVIDIA hook (14 Dec 2026); until Albert says it is the standard,
+`assemble.py` is. Usage (see the file's docstring): `python pipeline/voice/assemble_joined.py voice/lines.json voice/hook_gaps.json OUT --passage A.wav:3:billion,before --passage B.wav:2:us`
+(`:N` = sentences in the passage; the optional word list = the transcript's last word of each sentence but the last). It records `say` for every sentence.
+Check: from the NVIDIA takes (`videos/2026-12-14-nvidia-jensen-huang/voice/hook_joined_inputs.tar` on Hugging Face) it gives hook_raw.wav byte for byte,
+the same sentence times and durations as the approved hook, and a master that differs from hook.wav by at most 0.009 in amplitude (the room-tone noise).

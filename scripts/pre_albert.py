@@ -9,7 +9,11 @@ rewritten the same day after the process audit, row 13, research/process/2026-12
 Paths: the repo root comes from this file, never from the current directory; the folder and the video may be relative
 (resolved from where you are; the folder falls back to the repo root) or absolute. A folder or video that is not there FAILs.
 Runs, in order, and stops the send on any FAIL:
-  1. freshness, by CONTENT where the files record it, by modification time (with a note) where they do not:
+  0. (14 Dec 2026, review 05) the narration agrees with its timing files within 0.5 s (voice_check.py); the declared NUMBER_HOLDS of the hook hold
+     2.5 s with no scene change inside (opening_check.py, flaw P27); the video's bytes (sha256) are listed in media.json AND on Hugging Face
+     (--offline skips the remote half with a WARN); `python3 scripts/state.py check` passes when that script exists (state files current);
+     the video was made from the files as they are now (render_video.py writes <video>.inputs.json with their sha256: content, never modification time)
+  1. freshness, by CONTENT where the files record it:
        opening: the hook files exist (voice/hook_durs.json, voice/hook_mix.wav, voice/hook_words.json, visuals/hook_page.py);
                 the voiced hook (voice/hook_sentences.json) has as many sentences as the lines of section Hook in voice/lines.json and
                 says the same words (text and spoken form), or, with no
@@ -25,13 +29,15 @@ Runs, in order, and stops the send on any FAIL:
      its REVIEWED-VERSION line not a failure; LEDGER-CHANGED rows are printed for the fact-checker;
   4. pace_check.py on the video: opening 25+ visible changes a minute, no 4 s stretch; full render 15+, no 8 s stretch (P26);
   5. loudness: opening -16 LUFS +/- 1; full render inside BENCHMARK's -17 to -12, and how far from -16 it is is said.
+  6. (opening, 15 Dec 2026) pipeline/qa/join_check.py on voice/hook.wav: the gap and pitch step at every sentence join (flaw V13), one WARN line, never a FAIL.
 What no script can judge is listed at the end: the showrunner looks at stills every 1-2 s and listens before sending.
 Exit 0 only when every check passes."""
 import json, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa'))
-import versions, opening_check
+import versions, opening_check, voice_check, join_check
+sys.path.insert(0, str(ROOT / 'scripts'))
 
 def run(cmd):
     p = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, cwd=ROOT, timeout=1800)
@@ -40,7 +46,7 @@ def run(cmd):
 def made_date(path):
     """The date a file was made, for a rule that starts on a day (review #6, 15 Dec 2026): for a file git tracks and has not changed, the date of
     its last commit (`git log -1 --format=%cs -- file`: a clone or a checkout gives every file today's modification time, which would turn an old
-    file into a new one); the modification time only when it is untracked, changed since the commit, or git cannot say."""
+    file into a new one); None ("date unknown") when it is untracked, changed since the commit, or git cannot say: never a file time."""
     import datetime
     p = pathlib.Path(path).resolve()
     try:
@@ -50,15 +56,67 @@ def made_date(path):
             d = versions.git('log', '-1', '--format=%cs', '--', str(p), cwd=p.parent).stdout.strip()
             if d: return datetime.date.fromisoformat(d)
     except (OSError, ValueError): pass
-    return datetime.date.fromtimestamp(p.stat().st_mtime)
+    return None      # untracked or changed since its commit: a file time says nothing in a fresh clone, so the date is unknown (review C: freshness is by content)
+
+def pace_verdict(opening, code, out):
+    """-> (bad line or None, note or None). The OPENING pace rule is a FAIL; the BODY rule (15 a minute, no 8 s gap) is a WARN carrying the measured number beside the
+    approved pilot's, until Albert sets the band (review C 8; pipeline/qa/pace_targets.json)."""
+    if not code: return None, None
+    if opening: return 'PACE: FAIL (see above)', None
+    pm = json.loads((ROOT / 'pipeline/qa/pace_targets.json').read_text())['pilot_measured']['body_after_45s']
+    got = re.search(r'(\d+ visible changes in [\d.]+ s = [\d.]+ a minute)', out)
+    return None, (f"WARN: body pace under the R1 numbers (15 a minute, no 8 s gap): this video {got.group(1) if got else 'see above'}; the approved pilot body measures "
+                  f"{pm['changes_per_minute']} a minute, longest gap {pm['longest_gap_s']} s. Albert sets the band; not a failure.")
+
+
+def media_check(folder, video, offline):
+    """The same bytes must be listed in media.json and be on Hugging Face (video 2 had NOTHING there). -> (bad lines, notes)."""
+    try: hf_folder = voice_check.media_folder(folder / 'media.json')
+    except SystemExit as e: return [f'{e}'], []
+    m = json.loads((folder / 'media.json').read_text()); digest = voice_check.sha256(video)
+    hit = [p for p, v in m.get('files', {}).items() if isinstance(v, dict) and v.get('sha256') == digest]
+    if not hit: return [f'MEDIA: {video.name} (sha256 {digest[:12]}) is not listed in media.json under files with that sha256: upload exactly this file to Hugging Face and list it as {{"what", "sha256", "size"}}'], []
+    if offline: return [], [f'WARN: --offline: {hit[0]} is listed in media.json but was NOT checked on Hugging Face']
+    try:
+        try: from huggingface_hub import HfApi
+        except ImportError: return [f'MEDIA: huggingface_hub is not installed, so Hugging Face could not be asked: pip install huggingface_hub, or run with --offline to skip this check with a warning'], []
+        info = HfApi().get_paths_info(m['repo_id'], [hf_folder + hit[0]], repo_type='dataset')
+    except Exception as e: return [f'MEDIA: could not ask Hugging Face ({type(e).__name__}): run again online, or with --offline to skip this check with a warning'], []
+    if not info: return [f'MEDIA: {hf_folder + hit[0]} is listed in media.json but is NOT on Hugging Face: upload it'], []
+    remote = getattr(getattr(info[0], 'lfs', None), 'sha256', None)
+    if remote != digest: return [f'MEDIA: the file on Hugging Face ({hf_folder + hit[0]}) has other bytes (sha256 {str(remote)[:12]}) than this video ({digest[:12]}): upload this one'], []
+    return [], [f'{video.name} is on Hugging Face as {hf_folder + hit[0]} with the same sha256']
+
 
 def norm(t): return ' '.join(re.sub(r"[^a-z0-9$%.' ]", ' ', t.lower().replace('’', "'")).split())
+
+class Tee:
+    """Print as usual and keep every line, so the run can be saved under the video's audits/ (post-mortem N17)."""
+    def __init__(self, real): self.real, self.buf = real, []
+    def write(self, x): self.buf.append(x); return self.real.write(x)
+    def flush(self): self.real.flush()
+
+
+def save_record(folder, video, mode, text, passed):
+    """audits/<date>_pre_albert_<opening|render>.md: the full output, the file's sha256, where it is stored, the contact sheet. A 'PASS' in status.md points here."""
+    from clock import today, stamp
+    try:
+        mj = json.loads((folder / 'media.json').read_text()); digest = voice_check.sha256(video) if video.is_file() else '(no file)'
+        hit = [p for p, v in mj.get('files', {}).items() if isinstance(v, dict) and v.get('sha256') == digest]
+        where = f"Hugging Face {mj.get('repo_id')} {mj.get('folder')}{hit[0]}" if hit else 'not listed in media.json'
+    except (OSError, ValueError): digest = voice_check.sha256(video) if video.is_file() else '(no file)'; where = 'no readable media.json'
+    sheet = next((str(c) for c in (video.with_name(video.stem + '-contact.jpg'), video.parent / 'opening-test-contact.jpg') if c.exists()), 'none found next to the video')
+    out = folder / 'audits' / f'{today().isoformat()}_pre_albert_{mode}.md'; out.parent.mkdir(exist_ok=True)
+    out.write_text(f"# pre_albert {mode}: {'PASS' if passed else 'FAIL'} ({stamp()})\n\n- video: {video}\n- sha256: {digest}\n- stored: {where}\n- contact sheet: {sheet}\n\n```\n{text}\n```\n")
+    return out
+
 
 def main():
     a = sys.argv[1:]
     usage = 'usage: python3 scripts/pre_albert.py content/<folder> --opening|--render VIDEO.mp4'
     if '--opening' not in a and '--render' not in a: sys.exit(usage + '\n\n' + __doc__)
     mode = '--opening' if '--opening' in a else '--render'; opening = mode == '--opening'
+    tee = Tee(sys.stdout); sys.stdout = tee
     if a.index(mode) + 1 >= len(a) or a[a.index(mode) + 1].startswith('--') or a[0].startswith('--'): sys.exit(f'PRE-ALBERT: {mode} needs a video file after it, and the folder comes first.\n{usage}')
     vpath = a[a.index(mode) + 1]
     video = pathlib.Path(vpath).resolve()                                         # a relative video path is read from where you are
@@ -66,8 +124,8 @@ def main():
     bad, notes = [], []
     if not folder.is_dir() or not (folder / 'script.md').exists(): sys.exit(f'PRE-ALBERT: FAIL - no script.md in {folder}')
     if not video.is_file(): bad.append(f'FRESH: the video {video} is not there')
-    script = folder / 'script.md'; st = script.stat().st_mtime
-    older = lambda p, ref: p.stat().st_mtime + 1 < ref.stat().st_mtime          # p is older than ref
+    script = folder / 'script.md'
+    offline = '--offline' in a
     # 1. freshness
     need = ['voice/hook_durs.json', 'voice/hook_mix.wav', 'voice/hook_words.json', 'visuals/hook_page.py'] if opening else ['voice/lines.json', 'voice/sentences.json', 'visuals/spec.py']
     for n in need:
@@ -84,19 +142,27 @@ def main():
                 import datetime
                 made = made_date(hs)
                 msg = f'voice/hook_sentences.json records no "say" (the spoken form that was voiced), so years and numbers read aloud are not compared (assemble.py records it from 15 Dec 2026): voice the hook again'
-                if made >= datetime.date(2026, 12, 15): bad.append('FRESH: ' + msg)
+                if made is None: bad.append('FRESH: ' + msg + ' (date unknown: git has no unchanged commit of this file, so it cannot be shown to predate 15 Dec 2026)')
+                elif made >= datetime.date(2026, 12, 15): bad.append('FRESH: ' + msg)
                 else: notes.append('WARN: ' + msg + f' (file made {made}, before 15 Dec 2026: a warning)')
             else: notes.append(f'hook voice compared with the {len(hook)} hook lines by content and spoken form: same')
         else:
-            notes.append('no voice/hook_sentences.json (or lines.json): hook files compared with script.md by modification time only')
-            for n in need:
-                if (folder / n).exists() and older(folder / n, script): bad.append(f'FRESH: {n} is older than script.md (made before the last edit)')
-        for n in need:
-            if video.is_file() and (folder / n).exists() and older(video, folder / n): bad.append(f'FRESH: the opening video is older than {n}: film it again')
-    else:
-        for n in need + ['script.md', 'visuals/hook_page.py']:
-            if video.is_file() and (folder / n).exists() and older(video, folder / n): bad.append(f'FRESH: the video is older than {n}: render again')
-        if (folder / 'visuals/spec.py').exists() and older(folder / 'visuals/spec.py', script): notes.append('visuals/spec.py is older than script.md (no content stamp: compared by modification time; contract_check checks the plan against the script)')
+            bad.append('FRESH: no voice/hook_sentences.json (or voice/lines.json): nothing says the hook voice matches the script; voice the hook (assemble.py / assemble_joined.py) so it records its sentences')
+    # what the video was made from, by content (a fresh clone has new modification times)
+    if video.is_file():
+        recf = pathlib.Path(str(video) + '.inputs.json')          # named for THIS film, never any record in the folder (review C 4)
+        rec = json.loads(recf.read_text()) if recf.exists() else None
+        if rec is None: bad.append(f"MADE-FROM: no {video.name}.inputs.json (render_video.py writes one per film with the sha256 of every input): film or render again with render_video.py so the video is tied to its inputs")
+        elif rec.get('mode') != ('opening' if opening else 'render'): bad.append(f"MADE-FROM: {recf.name} is a record of a {rec.get('mode')} film, not of this {'opening' if opening else 'render'}")
+        elif rec.get('film') != video.name or rec.get('film_sha256') != voice_check.sha256(video): bad.append(f"MADE-FROM: {recf.name} describes another film ({rec.get('film')}, sha256 {str(rec.get('film_sha256'))[:12]}), not these bytes ({voice_check.sha256(video)[:12]}): film again")
+        else:
+            was = rec['inputs']; now = voice_check.input_record(folder, 'opening' if opening else 'render')
+            for n in sorted(set(was) | set(now)):
+                if n not in was: bad.append(f'MADE-FROM: {n} exists now but the video was made without it: film again')
+                elif n not in now: bad.append(f'MADE-FROM: {n} was used for the video and is gone: restore it or film again')
+                elif was[n] != now[n]: bad.append(f'MADE-FROM: {n} changed after the video was made (sha256 differs): film it again')
+            for part, nr in sorted((rec.get('narration') or {}).items()): notes.append(f"narration used for the {part}: {nr['file']} (sha256 {nr['sha256'][:12]}), from {nr['from']}")
+            if not any(x.startswith('MADE-FROM') for x in bad): notes.append(f'{video.name} was made from exactly the current {len(now)} input files (by sha256, {recf.name})')
     for key, label, what in (('scorecard', 'SCORECARD', 'cold review (85+ and fact integrity PASS)'), ('value_review', 'VIEWER-TEST', 'viewer test (Viewer test: PASS)')):
         r = versions.review_status(folder, key); nm = r['file'].name if r['file'] else ''
         if r['state'] == 'none': bad.append(f'{label}: no {what} in audits/')
@@ -117,7 +183,8 @@ def main():
     except ValueError: cj = None; bad.append('CONTRACT: contract_check crashed: ' + out.strip()[-200:])
     if cj:
         fails = [m for l, m in cj['lines'] if l == 'FAIL']
-        if fails: bad.append(f"CONTRACT: {len(fails)} FAIL, first: {fails[0][:200]}")
+        for m in fails[:8]: bad.append(f"CONTRACT: {m[:260]}")           # every contract FAIL by name (a review not saved through the tool must be seen, not hidden behind a count)
+        if len(fails) > 8: bad.append(f"CONTRACT: and {len(fails) - 8} more FAIL lines: python3 pipeline/qa/contract_check.py <folder> --stage voice")
         for l, m in cj['lines']:
             if m.startswith('REVIEWED-VERSION') and l != 'PASS': bad.append(f'REVIEWED: {m[:220]}')
             if m.startswith('LEDGER-CHANGED') and l != 'PASS': notes.append(m[:300])
@@ -125,7 +192,9 @@ def main():
     if video.is_file():
         code, out = run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', video] + (['--opening'] if opening else []))
         print(out.strip())
-        if code: bad.append('PACE: FAIL (see above)')
+        pb, pn = pace_verdict(opening, code, out)
+        if pb: bad.append(pb)
+        if pn: notes.append(pn)
         # 5. loudness
         lufs = opening_check.loudness(video)
         if lufs is None: bad.append('LOUDNESS: not measured')
@@ -135,12 +204,37 @@ def main():
             if opening and abs(off) > 1: bad.append(f'LOUDNESS: {lufs} LUFS, {off:+.1f} from -16 (opening: -16 +/- 1)')
             elif not opening and not -17 <= lufs <= -12: bad.append(f'LOUDNESS: {lufs} LUFS, outside the benchmark range -17 to -12 ({off:+.1f} from -16)')
             elif not opening and abs(off) > 1: notes.append(f'loudness {lufs} LUFS is inside the benchmark range but {off:+.1f} from the -16 aim')
+    # 6. narration against its timing files (review 05 #3): a drift pads silently in the render
+    try: ok, vl = voice_check.check(folder, None, 'opening' if opening else 'render')
+    except SystemExit as e: ok, vl = False, [f'FAIL {e}']
+    for l in vl:
+        if l.startswith('FAIL'): bad.append('VOICE: ' + l[5:])
+        elif l.startswith('PASS') or l.startswith('NOTE'): notes.append(l[5:] if l.startswith('NOTE ') else l)
+    # 7. numbers and comparisons in the hook hold 2.5 s (flaw P27)
+    if video.is_file() and (folder / 'visuals/hook_page.py').exists():
+        ok, hl = opening_check.check_holds(video, folder)
+        if not ok: bad.append('P27: ' + ' | '.join(x.strip() for x in hl))
+        else: notes += [x.strip() for x in hl]
+    # 7b. sentence joins in the hook narration (flaw V13; coach 15 Dec 2026): a WARN line only, never a FAIL, until Albert sets the standard
+    if opening:
+        try: notes.append(join_check.for_folder(folder)[1].splitlines()[-1])
+        except Exception as e: notes.append(f'WARN join_check could not measure the hook joins ({type(e).__name__}: {e}) (V13)')
+    # 8. the same bytes on Hugging Face and in media.json (review 05 #12): nothing reaches Albert that exists on one machine only
+    if video.is_file():
+        mb, mn = media_check(folder, video, offline); bad += mb; notes += mn
+    # 9. the state files are current (scripts/state.py, written by another builder; exit 0 = current)
+    if (ROOT / 'scripts/state.py').exists():
+        code, out = run([sys.executable, ROOT / 'scripts/state.py', 'check'])
+        if code: bad.append('STATE: state files are stale: run python3 scripts/state.py write')
     print()
     for n in notes: print('NOTE', n)
     for b in bad: print('FAIL', b)
     print('Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,')
     print('nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).')
     print('PRE-ALBERT: PASS' if not bad else 'PRE-ALBERT: FAIL - do not send')
+    sys.stdout = tee.real
+    try: print('record saved:', save_record(folder, video, mode.lstrip('-'), ''.join(tee.buf), not bad))
+    except OSError as e: print(f'WARN: could not save the record under audits/ ({e})')
     sys.exit(0 if not bad else 1)
 
 if __name__ == '__main__':

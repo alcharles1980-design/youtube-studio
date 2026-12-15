@@ -8,3 +8,5 @@ Copy this file as `NN-<from>-to-<to>.md` (NN = 01, 02 ... in order). Five lines,
 4. **For the next stage:** <what it needs to know that the files do not say>
 5. **Definition of done met:** <yes / no, and if no, why it is handed over anyway>
 6. **Suggestion:** <one change to a rule, check, prompt, agent or skill, with its flaw ID or NEW, and the evidence; or "none"> (from 15 Dec 2026)
+
+(Dated line, 15 Dec 2026 ET: the note has six lines, and "15 Dec 2026" above is 14 Dec 2026 US Eastern; ours, awaiting Albert.)

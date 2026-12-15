@@ -6,6 +6,9 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 ## Albert's word on a status box (15 Dec 2026)
 - [ ] One written form, for every box of his, in every `status.md`: `**Albert (D Mon YYYY):** "his words"` (his own words in straight or curly quotes; the date like `14 Dec 2026`). Only that ticks his box or closes gate 4 on his say-so; `python3 scripts/engine.py check` and `contract_check.py` (GATE-4) both read exactly this form. Pending notes ("Waiting for Albert to say ...", "Albert's yes pending", "Ask Albert for his yes ...", "(asked <date>)") are not his word, and a `[~]` reason of "not", "later", "pending", "undecided", "tbd" or "todo" alone is not a reason.
 
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+(Dated line, 14 Dec 2026 ET (setup review): the heading above says 15 Dec 2026; that rule was written on the evening of 14 Dec 2026 ET. See `channel/QUALITY_STANDARD.md` section 2, "Dates".)
+
 ## Topic
 - [ ] Answers one money question a normal person has, or explains a big name in the news
 - [ ] Fits one of the nine winning formats (explain it simply, "if you don't understand X", the real math, what's happening now,
@@ -48,6 +51,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R12 After every script change: every caption, card, chart label and source checked against its sentence; check stills of every scene reviewed against SCRIPT_FLAWS.md section E and by a fresh agent (pipeline/qa/visual_review_prompt.md); every named person drawn and labelled correctly; REAL findings fixed and re-shot
 - [ ] Story outline (outline.md) reviewed before the script; script cold-review scorecard 85+ with fact integrity PASS; fact_diff.py after every rewrite shows only intended changes
 - [ ] R11 Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/; every REAL finding fixed; new flaws added to the list
+  (Added 14 Dec 2026 (setup review): at most 3 scored rounds, then Albert decides; `python3 scripts/review.py launch` refuses the fourth without his word in the one written form.)
 
 ## Packaging (gate 1 and gate 11, channel/PACKAGING.md)
 - [ ] Title A (Albert approved) and B from the research, both title.py 85+; thumbnail words 2-4 with the person's name on both, nothing else repeated from the paired title
@@ -64,7 +68,9 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 ## First 30 seconds: the opening test (RULES R2; done straight after gate 4, before the body pictures and voice: PRODUCTION_PROCESS Phase 2b, status.md section 4b)
 - [ ] `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS, the contact sheet looked at and the piece listened to, BEFORE Albert sees it; his yes on the opening comes before any body work
 - [ ] Not too fast either: a picture carrying a number or comparison holds ~2.5 s+ (P27, Albert 14 Dec 2026)
+  (Correction, 14 Dec 2026 (setup review): the ~2.5 s figure is our reading, not a number Albert gave. His v3 note is in full in `channel/SCRIPT_FLAWS.md` P27. Checked by `NUMBER_HOLDS` in `visuals/hook_page.py` and `pipeline/qa/opening_check.py`; `pace_check.py` only warns on very fast runs.)
 - [ ] `pipeline/qa/pace_check.py opening-test.mp4 --opening` PASS: 25+ visible changes a minute, no 4 s stretch without one; a fast montage that captivates (P26, Albert 14 Dec 2026)
+  (Correction, 14 Dec 2026 (setup review): "a fast montage" is our fix, not his wording. Albert, opening v2, his words: "The opening, the graphics, the animation is too less, too slow, not interesting, not captivating. It needs heavy user engagement captivation.")
 - [ ] Opens on a big number made concrete by 0:10, a surprise or a short story; twist and question by 0:30
 - [ ] Says why it matters to the viewer's own money
 - [ ] Says what the video will answer ("three reasons")
@@ -88,12 +94,14 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] One or two light jokes
 - [ ] No "wait for the end" teasing
 - [ ] Long videos 12-16 minutes (or the blueprint's range), nothing padded
+  (Dated line, 15 Dec 2026 ET (setup review): this page says 12-16, `channel/CONTENT_GUIDE.md` says 11-17; no saved word of Albert's gives 11-17. See `channel/CONTENT_GUIDE.md` section 5.)
 
 ## Look and sound
 - [ ] Simple, clean 2D animation and charts in our house style
 - [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
 - [ ] Documentary delivery, joined up and natural, not AI (Albert, 14 Dec 2026): passages read in one go, no pitch reset at
   each sentence join (V13); each line says a fact once (one date per line, F29)
+  (Correction, 14 Dec 2026 (setup review): his words are recorded in `content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md`, not in `memory/CORRECTIONS.md`. "Passages read in one go" (V13) is our trial and stays on trial until he says yes; this box is not his rule yet.)
 - [ ] Every chart to scale, inside the frame with headroom, making the voice's comparison (P22); no card clipped at an edge
   (P23); no placeholder or colour change on a number card (P25); real people from the approved reference drawings (P24)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)

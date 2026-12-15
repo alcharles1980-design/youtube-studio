@@ -12,10 +12,16 @@ Earnings       = views x RPM range (assumption, default $6-$14 per 1,000 views f
 Results also saved to out/<name>.csv
 """
 import argparse, csv, datetime as dt, json, os, statistics, subprocess, sys
+import pathlib
+try:    # the repo's one clock (US Eastern, scripts/clock.py); a copy outside the repo (the skill's) uses the same zone
+    sys.path.insert(0, next(str(p / 'scripts') for p in pathlib.Path(__file__).resolve().parents if (p / 'scripts/clock.py').is_file())); import clock
+except StopIteration:
+    import zoneinfo
+    class clock: today = staticmethod(lambda: dt.datetime.now(zoneinfo.ZoneInfo('America/New_York')).date())
 from concurrent.futures import ThreadPoolExecutor
 
 RPM_LOW, RPM_HIGH = 6.0, 14.0
-TODAY = dt.date.today()
+TODAY = clock.today()
 OUT = os.environ.get("YTR_OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "out"))
 os.makedirs(OUT, exist_ok=True)
 

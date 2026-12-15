@@ -56,7 +56,7 @@ Targets (from the research; ours to revise once there are real numbers):
 | L2 checked | its independent reviewer checks it; Albert spot-checks | 5 videos, golden cases all passing, no note from Albert at its gates | a problem of its making reaches Albert |
 | L3 trusted | Albert sees a summary | it stays while the numbers hold | the same: down one level, and a new golden case |
 On 13 Dec 2026 all 15 start at L0: none has made a video, and only three have golden cases so far (compliance-officer,
-source-researcher, fact-checker). Levels never touch Albert's five approvals: those stay his at every level. A level is changed by the coach with the
+source-researcher, fact-checker; 15 Dec 2026: six agents now have golden cases: scriptwriter, source-researcher, fact-checker, compliance-officer, showrunner, cold-reviewer). Levels never touch Albert's five approvals: those stay his at every level. A level is changed by the coach with the
 numbers shown, and by Albert's word; it is recorded in `memory/DECISIONS.md`.
 
 ## Where knowledge lives (so instructions stay short)
@@ -81,3 +81,17 @@ Set in each agent file's `model:` line: the most capable model where a wrong jud
 (sources, story, script, fact check, cold review, package, compliance, coach); a faster one where tools do most of the
 deciding (showrunner, scout, pictures, voice, render, checks, results). Revisit when the scorecard shows where the
 rework is.
+
+## New commands (added 14 Dec 2026, setup review)
+- `python3 scripts/evals.py inbox` lists the suggestions waiting, with their age in days; a pointer older than 7 days says OVERDUE. `inbox --count` prints one line. It never fails.
+- `python3 scripts/evals.py scorecard --by-video` shows the rounds each gate took per video, so a video that needed seven cold reviews shows it.
+- `python3 scripts/evals.py lessons` also lists the lessons with no automatic check or golden case, oldest first. A lesson seen on two videos gets a check, or is dropped on purpose with the reason written (`learning/LOOP.md` section 7).
+- `python3 scripts/evals.py cards --write` writes a short card for each agent, `learning/agents/<agent>.md` (at most 40 lines): its repeated mistakes and the checks that now catch them. Each agent reads its own card first.
+- Every review saved with `scripts/review.py save` adds its own row to `gate_log.csv` (kind, draft, round, score, verdict). Earlier rows were corrected on 14 Dec night; the old and new figures are in `GATE_LOG_CORRECTIONS.md`.
+
+## Round 2 additions (15 Dec 2026)
+- **`evals/INBOX.md` rows**: a due date (filed + 7 days) and one status: `open`, `check: golden:SET/CASE | test:tests/F.py (failed without the fix: ...)`, `duplicate: iNNN` or
+  `dropped: <reason>; decided by <who>`. `python3 scripts/evals.py inbox` (OVERDUE marks), `inbox --count` (`inbox: N open, M overdue`), `inbox close|dup|drop`. A row is handled ONLY
+  with the id of a test or golden case that fails without the fix; a sentence in a prompt is not one.
+- **`evals/gate_log.csv`** has a last column `report_sha256` (the sha256 of the saved report; empty where there is no saved file). Readers go by column name. Old rows: `evals/GATE_LOG_CORRECTIONS.md`.
+- **Generated files**: `python3 scripts/evals.py cards --write|--check` (learning/agents/*.md, at most 12 lines, no clock time) and `lessons --write|--check` (`evals/LESSONS_INDEX.md`).

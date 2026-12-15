@@ -4,7 +4,10 @@ A flow rewrite must change HOW a thing is said, never WHAT is claimed. This list
 percentage, date, name and quote that appears in one version of the spoken script but not the other, with the
 sentence it sits in, so a person (or the fact reviewer) can confirm each change was intended.
 
-usage:  python fact_diff.py OLD NEW   (also: python fact_diff.py selftest)
+usage:  python fact_diff.py OLD NEW [--screens FOLDER]   (also: python fact_diff.py selftest)
+        (added 14 Dec 2026, setup review) The last section lists text drawn on screen (visuals/spec.py, visuals/hook_page.py of FOLDER; default:
+        the folder of NEW when NEW is content/<folder>/script.md) that still holds words or figures the script no longer says: a screen card left behind
+        after a rewrite (INBOX i006; pilot lesson 31). It is a list to read, not a verdict, and it counts toward the exit code.
         OLD / NEW = a script.md path, or git:REV:path (e.g. git:HEAD~3:content/x/script.md)
 Exit code 1 if anything changed (so it can gate a pipeline); 0 if the facts are identical.
 """
@@ -104,7 +107,47 @@ def sources_quotes_not_spoken(md, min_words=4):
     return out
 
 
-def main(old, new):
+def _content_words(t):
+    STOP = {'the', 'a', 'an', 'of', 'to', 'and', 'in', 'on', 'at', 'it', 'that', 'is', 'was', 'for', 'by', 'with', 'as', 'he', 'his', 'they', 'their', 'its', 'be', 'had', 'have',
+            'from', 'this', 'what', 'you', 'but', 'so', 'or', 'not', 'are', 'were', 'than', 'then', 'there', 'which', 'who', 'one', 'out', 'up', 'all'}
+    return [w for w in _words(t) if w not in STOP]
+
+
+def deleted_phrases(old_md, new_md, n=3):
+    """-> (phrases, figures): word groups of n content words and figures (22.5, 31x, $6.9) the OLD spoken text has and the NEW one does not."""
+    oldt, newt = ' '.join(spoken(old_md)), ' '.join(spoken(new_md))
+    grams = lambda t: {' '.join(w[i:i + n]) for w in [_words(t)] for i in range(len(w) - n + 1)}
+    whole = ' ' + ' '.join(_words(new_md)) + ' '            # deleted from the script entirely (its Sources notes still hold it: then it is not "gone")
+    gone = {g for g in grams(oldt) - grams(newt) if len(_content_words(g)) >= 2 and f' {g} ' not in whole}
+    figs = lambda t: set(re.findall(r'(?<![\w.-])\d[\d,]*(?:\.\d+)?(?![\w-])', t.replace('$', ' ')))
+    allnew = figs(new_md)
+    return gone, {f for f in figs(oldt) - allnew if len(f.replace(',', '').replace('.', '')) >= 3 or '.' in f}
+
+
+def screen_leftovers(old_md, new_md, folder):
+    """On-screen text of FOLDER's spec.py / hook_page.py (its string literals) that holds a phrase or a figure the script deleted since OLD.
+    A literal that is still in the NEW spoken text word for word is not listed. -> [(file, line number, literal, why)]."""
+    import pathlib
+    gone, figs = deleted_phrases(old_md, new_md)
+    now = ' ' + ' '.join(_words(' '.join(spoken(new_md)))) + ' '
+    out = []
+    for name in ('spec.py', 'hook_page.py'):
+        f = pathlib.Path(folder) / 'visuals' / name
+        if not f.is_file(): continue
+        for no, line in enumerate(f.read_text(errors='ignore').splitlines(), 1):
+            for m in re.finditer(r"'([^'\n]{6,})'|\"([^\"\n]{6,})\"", line):
+                lit = m.group(1) or m.group(2); w = ' '.join(_words(lit))
+                if not w or w.replace(' ', '').isdigit() or ' * ' in lit or lit.lower().startswith('source'): continue
+                hit = next((g for g in sorted(gone) if f' {g} ' in f' {w} ' and f' {g} ' not in now), None)
+                why = f'holds the deleted words "{hit}"' if hit else None
+                if not why:
+                    fg = next((x for x in sorted(figs) if re.search(rf'(?<![\w.-]){re.escape(x)}(?![\w-])', lit)), None)
+                    if fg: why = f'holds the figure {fg}, which the script no longer says'
+                if why: out.append((name, no, lit[:90], why))
+    return out
+
+
+def main(old, new, screens=None):
     O, N = read(old), read(new)
     so, sn = set(sources(O)), set(sources(N))
     src_changed = sorted(so ^ sn)
@@ -130,10 +173,18 @@ def main(old, new):
     for frag, line in sq: rep.append(f'- WARN "{frag[:120]}": in `{line[:100]}`')
     if not sq: rep.append('- none')
     rep.append('')
+    rep.append('## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)')
+    import pathlib
+    folder = screens or (str(pathlib.Path(new).parent) if not new.startswith('git:') and pathlib.Path(new).parent.joinpath('visuals').is_dir() else None)
+    left = screen_leftovers(O, N, folder) if folder else []
+    for name, no, lit, why in left: rep.append(f'- {name}:{no} "{lit}": {why}')
+    if not folder: rep.append('- not checked: no folder with visuals/ (give --screens FOLDER)')
+    elif not left: rep.append('- none')
+    rep.append('')
     rep.append('Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");')
     rep.append('this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.')
     print('\n'.join(rep))
-    return 1 if (gone or added or src_changed) else 0
+    return 1 if (gone or added or src_changed or left) else 0
 
 
 def selftest():
@@ -147,8 +198,24 @@ def selftest():
     if ok('- Hook: said as "It sold" (c1)\n'): bad.append('a fragment under 4 words was flagged')
     if ok('- Hook: said as "It sold more ... Huang spoke for the company" (c1)\n'): bad.append('an ellipsis fragment with both pieces spoken was flagged')
     if ok('- Hook: said as "It sold more than it ever had before" and not "sold nothing at all today" (c1)\n'): bad.append('a later quote with no intro was flagged')
+    # on-screen text left behind (setup review, 14 Dec 2026)
+    import tempfile, pathlib
+    old_md = '# t\n\n## Hook\n[n] The chip was the very first GPU the world had seen in 1999.\n[n] It sold 215.9 billion dollars.\n'
+    new_md = '# t\n\n## Hook\n[n] The chip was a GPU.\n[n] It sold 215.9 billion dollars.\n'
+    with tempfile.TemporaryDirectory() as d:
+        (pathlib.Path(d) / 'visuals').mkdir(); (pathlib.Path(d) / 'visuals/spec.py').write_text("CARD = 'THE VERY FIRST GPU THE WORLD HAD SEEN'\nOK = 'It sold 215.9 billion dollars.'\nFIG = 'IN 1999'\n")
+        got = screen_leftovers(old_md, new_md, d)
+        if not any('very first gpu' in w.lower() or 'first gpu' in w.lower() for _, _, _, w in got): bad.append('a screen card with deleted words was not listed')
+        if any(l == 'OK' or 'It sold' in lit for _, l, lit, _ in got): bad.append('a screen card the script still says was listed')
+        if not any('1999' in w for _, _, _, w in got): bad.append('a screen card with a deleted figure was not listed')
+        if screen_leftovers(old_md, old_md, d): bad.append('nothing deleted, yet a card was listed')
     print('fact_diff selftest:', 'PASS' if not bad else 'FAIL ' + '; '.join(bad)); return 1 if bad else 0
 
 
 if __name__ == '__main__':
-    sys.exit(selftest() if sys.argv[1:] == ['selftest'] else main(sys.argv[1], sys.argv[2]))
+    a = sys.argv[1:]
+    if a == ['selftest']: sys.exit(selftest())
+    scr = None
+    if '--screens' in a: i = a.index('--screens'); scr = a[i + 1]; a = a[:i] + a[i + 2:]
+    if len(a) != 2: sys.exit(__doc__)
+    sys.exit(main(a[0], a[1], scr))

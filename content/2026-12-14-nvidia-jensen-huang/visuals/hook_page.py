@@ -7,6 +7,10 @@ Albert, opening test v2: "too less, too slow, not interesting, not captivating" 
 Facts on screen: 215.9 billion (year to Jan 2026), 6.9 billion (year to Jan 2017), 31 times, nine years, NV1 1995, 'Many nearly doomed us' (NVIDIA blog,
 26 May 2023), co-founder Jensen Huang, three bets. The official NVIDIA wordmark file only on the first picture (Albert's yes); no other logos, no photos of people (R6), nothing within 3 vh of an edge."""
 import json, sys, pathlib, shutil
+# Stretches that show a number or a comparison, in hook seconds (flaw P27: such a picture must hold 2.5 s+ with no full scene change inside;
+# pipeline/qa/opening_check.py --video-dir reads this list). From the shot starts T below, checked on opening v4 with pace_check.py --scenes.
+NUMBER_HOLDS = [(3.8, 7.02, '215.9 billion: the counter, then the same number huge (cut at 6.0 s)', {'same_figure': 'the cut at 6.0 s goes from the 215.9 counter to the same 215.9 full screen; this stretch was the same in v3, which Albert said was good (14 Dec 2026)'}),
+                (7.02, 10.345, '31 blocks beside the red 215.9 bar (31 times)')]
 VIDEO, WORK = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 REPO = VIDEO.parents[1]
 sys.path.insert(0, str(REPO / 'pipeline/render/engine'))
@@ -53,7 +57,7 @@ const portrait=(left,z)=>`<img src="bg/huang_63.jpg" style="position:absolute;le
 // word times in the voice (seconds from the hook's start)
 const W={year:0.32,jan:0.74,y2026:1.14,nv:2.52,sales:3.0,n215:3.8,bil:5.84,thirty:7.48,times:7.84,sold:8.62,nine:8.84,years:9.12,yet:10.28,under:11.18,very:12.02,chip:12.72,its:13.44,jensen:14.58,later:15.5,fail:16.34,many:17.24,nearly:17.6,doomed:18.08,us:18.44,so:19.18,three:19.68,take:20.26,failed:21.52,tosales:22.56,and:23.76};
 const T=[0,1.25,2.5,3.8,6.0,7.02,10.345,11.1,12.0,13.395,14.55,15.5,17.2,19.17,20.3,21.4,22.45,23.7];
-const TOT=D.reduce((a,b)=>a+b,0);T.push(TOT);
+const TOT=D.reduce((a,b)=>a+b,0);if(T[T.length-1]>=TOT)throw new Error('shot starts T run past the hook ('+TOT+' s): the voice was re-timed, re-time T and W');T.push(TOT);
 const SH=[
  // 1 data-centre hall, push-in, the year slammed as it is said
  (tt,d,t)=>{const p=tt/d;return bg('bg/packed_datacentre.jpg',p,1.0,1.34,0,0.12,0)+`<div style="position:absolute;left:90px;top:90px;width:660px;background:${INK};border-bottom:12px solid ${RED};padding:26px 32px 22px;opacity:${C(tt*8)};transform:translateY(${L(-40,0,E(tt*5))}px)"><img src="bg/nvidia_wordmark.svg" style="display:block;width:596px;height:auto;filter:invert(1)"></div>`+slam('YEAR TO JAN 2026',tt-0.3,{x:90,y:790,size:100,st:'ink',rot:-2})+src('Source: NVIDIA 10-K, fiscal 2026')},

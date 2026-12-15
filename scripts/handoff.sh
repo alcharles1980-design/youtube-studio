@@ -1,20 +1,36 @@
 #!/usr/bin/env bash
-# Builds HANDOFF_BUNDLE.md: one self-contained file that any LLM (even without repo access)
-# can read to continue the work. Usage: bash scripts/handoff.sh [project-folder-name]
+# Builds HANDOFF_BUNDLE.md: one self-contained file for an AI that has NO access to the repo (a phone chat, GPT, Gemini).
+# The work is done by `python3 scripts/state.py bundle` (one place, tested): state and instructions FIRST, then the rules,
+# the video's status page, the open asks and the decisions; every other page is a pointer with its word count.
+#   bash scripts/handoff.sh [project]            default bundle, at most ~15,000 words
+#   bash scripts/handoff.sh [project] --full     every standards page too (about 50,000 words: only for a tool with a big window)
+#   bash scripts/handoff.sh [project] --external drop lines naming private repos, storage and claude.ai links (ask Albert first: ops/asks.yaml bundle-private-detail)
+# It refuses (and writes nothing) when a key-shaped string is found, and says which source file holds it.
+# After it: send HANDOFF_BUNDLE.md and continuity/BOOTSTRAP_PROMPT.md. The other AI hands work back as described in continuity/INTAKE.md.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PROJECT="youtube-studio"; ARGS=()
+for a in "$@"; do case "$a" in --*) ARGS+=("$a");; *) PROJECT="$a";; esac; done
+if [ -f "$ROOT/scripts/engine.py" ] && [ -f "$ROOT/scripts/state.py" ] && [ -f "$ROOT/channel/CONTENT_GUIDE.md" ]; then
+  cd "$ROOT" && exec python3 scripts/state.py bundle --project "$PROJECT" "${ARGS[@]+"${ARGS[@]}"}"
+fi
+# ---- repos without the production engine (the shared template's other repos): the older bundle, kept as it was
+set -- "$PROJECT"
+
 PROJECT="${1:-}"
 BRANCH=$(git -C "$ROOT" branch --show-current 2>/dev/null || echo default)
 SLUG=$(echo "${BRANCH:-default}" | tr '/ ' '--')
 OUT="$ROOT/HANDOFF_BUNDLE.md"
+SRC=()
 sec() { # sec <title> <file> [max lines]
   [ -f "$2" ] || return 0
+  SRC+=("$2")
   printf '\n\n---\n## %s\n_Source: %s_\n\n' "$1" "${2#$ROOT/}"
   head -n "${3:-400}" "$2"
 }
 {
   echo "# HANDOFF BUNDLE"
-  echo "Generated $(date -u +%Y-%m-%dT%H:%MZ) · branch \`$BRANCH\` · last commit \`$(git -C "$ROOT" log -1 --format='%h %s' 2>/dev/null || echo none)\`"
+  echo "Generated $(python3 -c "import sys;sys.path.insert(0,'$ROOT/scripts');import clock;print(clock.stamp())" 2>/dev/null || echo unknown) · branch \`$BRANCH\` · last commit \`$(git -C "$ROOT" log -1 --format='%h %s' 2>/dev/null || echo none)\`"
   echo
   echo "Read in order. Rules first. If you can't access the repo, this file is the complete state."
   sec "RULES (non-negotiable)" "$ROOT/AGENTS.md"
@@ -46,8 +62,14 @@ sec() { # sec <title> <file> [max lines]
   printf '\n## Uncommitted changes\n```\n'; git -C "$ROOT" status --short 2>/dev/null | head -40; printf '```\n'
   sec "How to take over (paste with this bundle)" "$ROOT/continuity/BOOTSTRAP_PROMPT.md"
 } > "$OUT"
-# Safety: refuse to emit a bundle that contains something key-shaped
-if grep -Eq '(-----BEGIN [A-Z ]*PRIVATE KEY|\b(AKIA|PK|AK)[A-Z0-9]{16,}\b|sk-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,})' "$OUT"; then
-  rm -f "$OUT"; echo "ABORTED: secret-like string found in the bundle sources. Clean them first." >&2; exit 1
-fi
+# Safety: refuse to emit a bundle that contains something key-shaped. ONE list for the whole repo: .githooks/secret-patterns.txt (the pre-commit hook, the hooks,
+# the repo check and `python3 scripts/state.py bundle` read the same file). FAIL CLOSED: a missing or empty list, or a pattern grep cannot read, stops the bundle.
+PAT="$ROOT/.githooks/secret-patterns.txt"
+refuse() { rm -f "$OUT"; echo "ABORTED: $1" >&2; exit 1; }
+[ -s "$PAT" ] || refuse "the shared list of key patterns .githooks/secret-patterns.txt is missing or empty, so keys cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt"
+echo "" | grep -Eqf "$PAT"; [ $? -le 1 ] || refuse ".githooks/secret-patterns.txt has a pattern grep cannot read, so keys cannot be checked reliably. Fix that file."
+for f in "${SRC[@]}"; do
+  grep -Eqf "$PAT" "$f" && refuse "a key-shaped string is in the source ${f#$ROOT/} (patterns: .githooks/secret-patterns.txt). Nothing was written. Remove it from that file, then run again."
+done
+grep -Eqf "$PAT" "$OUT" && refuse "a key-shaped string is in the git log or status output that was added to the bundle (patterns: .githooks/secret-patterns.txt). Nothing was written."
 echo "Wrote ${OUT#$ROOT/} ($(wc -l < "$OUT") lines). Paste it into any LLM together with continuity/BOOTSTRAP_PROMPT.md."

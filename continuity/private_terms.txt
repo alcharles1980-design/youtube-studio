@@ -1,0 +1,12 @@
+# Names that `python3 scripts/state.py bundle --external` replaces before a handoff file goes to another company's AI (one per line; lines starting with # are comments).
+# Built (15 Dec 2026) from the names of the owner and of his other private repositories that appear in AGENTS.md, .claude/CLAUDE.md and memory/ in this repo.
+# The bundle says how many of each it replaced. Albert's answer to ask `bundle-private-detail` (ops/asks.yaml) decides whether this list stays, grows or goes.
+Albert
+quant-research-lab
+recipe-studio
+positive-minds-cms
+Positive Minds
+alpha-quant-analytics
+agent-team-template
+trade-stacks
+AQA

@@ -87,6 +87,8 @@ same session.
 | 57 | The repo's own check never ran in CI, the topics list said "Idea" for a finished video, and nothing said what the next step was across videos (found 13 Dec) | system review | `.agent-team.yaml` runs `tests/check_repo.py` in CI and before every push; `scripts/engine.py` reads every status.md; `content/BOARD.md` must be current to merge |
 | 58 | Old versions piled up on Hugging Face (phone copies of v3, v4, v5 and two test renders beside the final v6) and no step cleared them (Albert, 13 Dec: "you missed this") | Albert | process step 18c and a box in every status.md: `scripts/media_prune.py plan`, Albert's yes, then `apply --yes` |
 
+(Added 14 Dec 2026, setup review: the words "you missed this" are not in the saved record (status pages, DECISIONS, retros). Read them as our paraphrase of Albert's 13 Dec message, not his exact words.)
+
 ## 6. What the pilot taught about checking itself
 - **A writer's own pass misses meaning slips.** A fresh agent found 12 REAL problems in a script its writer had passed.
   Cold reviews are a gate, not a nicety.
@@ -124,6 +126,7 @@ same session.
   the point (here: small bar against big bar = 31 times). A bar that grows past the frame reads as a banner.
 - "still feels like sentences being spoken and not joined up in a smooth delivery": each sentence was voiced on its own, so
   the pitch and pace reset every line. Trial: voice whole passages in one generation (see the video's status, section 8).
+  (Correction (added 14 Dec 2026, setup review): section 8 of a status page is now a stub. The joined-voice trial is in the video's section 4b and section 7; the trial stays on trial until Albert says yes.)
 
 
 ## Video 2 (NVIDIA): the same lessons as numbered rows (added 14 Dec 2026)
@@ -142,3 +145,11 @@ them; the coach turns each into a check or a golden case.
 | 67 | A redrawn real person drifted to a different face (2023 Huang failed three times; P50 failed twice more) (video 2, pictures) | pictures reviews, rounds 1-4 | P24; show the approved reference drawing, never redraw a likeness from words twice | Gate 7 |
 | 68 | Reviewers were given stale files and reviewed an old version as if current (video 2) | the showrunner, on reading the reports | reviews are of the CURRENT version only; every reviewer brief carries the script's sha (`channel/AGENT_STANDARDS.md`, Showrunner row) | Manual |
 | 69 | Albert, 14 Dec: "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." (our reading: agents were not reading the repo's own rules first) | Albert | `channel/AGENT_STANDARDS.md`, read first by every agent; the "First, every run" line in each agent file; `.claude/hooks/user-prompt-submit.sh` logs corrections; `scripts/pre_albert.py` | Manual + gate |
+
+## Corrections added 14 Dec 2026 (setup review; the rows above stay as written)
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+- Row 64 (Albert's v3 note): the note is longer than the quote in that row; it is in full in `channel/SCRIPT_FLAWS.md` P27 and `memory/CORRECTIONS.md`. The 2.5 s hold is our reading, not a number he gave.
+- Row 69: it says `.claude/hooks/user-prompt-submit.sh` logs corrections. The hooks did not fire once in the cloud session of 14 Dec 2026, so that guard did not run. What does run: `python3 scripts/approve.py record` (writes his word in one form and into `memory/APPROVALS.md`) and `python3 scripts/state.py write` (where we are, regenerated).
+- Row 65 (a sweep that reads every line): the viewer test and the sweep are not the same thing; the sweep was manual.
+- Dates: work written "15 Dec 2026" on this page was done on 14 Dec 2026 US Eastern (ours, awaiting Albert; `channel/QUALITY_STANDARD.md` section 2, "Dates").
+- Row 69 again (15 Dec 2026 ET): Albert came back to this lesson three more times on 14 Dec 2026 (his exact words are in `memory/CORRECTIONS.md`), ending with a request for a review of the whole setup by several agents. The answer is the setup review of 14-15 Dec 2026 (`research/process/2026-12-14_setup_review/`). What now runs, each with a test that fails without it: a repeated flaw id blocks the end of a session (`tests/test_learn_flow.py`); every content agent reads its own lesson card first (`tests/test_agents_cards.py`); a review goes through `scripts/review.py` and counts its rounds (`tests/test_review_flow.py`, `tests/test_gate_decision.py`); a change reaches main only through `scripts/ship.sh` on a green check (`tests/test_machinery_ship.py`); the state pages are generated (`tests/test_state_generated.py`). Our reading, not his words: the lesson is closed only when a video is made with fewer repeats; the scorecard (`python3 scripts/evals.py scorecard --by-video`) is where that will show.

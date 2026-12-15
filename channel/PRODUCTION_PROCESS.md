@@ -15,6 +15,9 @@ numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; 
 
 Everything else Claude does and records in the repo, the same day.
 
+
+(Added 14 Dec 2026, setup review: these are the five gating approvals. The template also holds other yeses of his: the gate 4 decision after three scored rounds, V13 (joined voice) while it is a trial, the media and GitHub clear-outs (18c, 18d), the A/B start and his numbers after the upload. About thirteen touches a video in all.)
+
 **Who is first to handle each step (a specialist agent per stage), the contract checks between stages and the handoff
 note:** `channel/TEAM.md` (on trial). **How the agents are trained:** `evals/README.md`.
 
@@ -52,11 +55,17 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 6 | Own pass | Claude | `python3 pipeline/qa/ai_tells.py script.md` (all lists empty, KNOWN-WRONG included); read aloud; SCRIPT_FLAWS A-C | fixes | the checker is clean |
 | 7 | Cold review | a fresh agent | `pipeline/qa/cold_review_prompt.md`; after every rewrite `fact_diff.py` | `audits/*scorecard*` | 85+ with facts PASS (at most 3 rounds, then Albert) |
 
+Step numbers (added 14 Dec 2026, setup review): "4b" in this table is the structure-choices step; to avoid the clash with `status.md` section 4b (the opening), say "step 4s" for it. The viewer test's file is named `audits/<date>_value_review_<draft>.md` in practice; `versions.py` accepts `viewer_test` or `value_review`.
+
 ## Phase 2b. Hook and opening test (moved here 14 Dec 2026, process audit row 1; gates 5, 8 and 9 for the hook only)
 Straight after gate 4 (step 7) passes: only the hook (the first 45 s) goes through lines, voice, hook page and the opening
 test. Albert's yes on the opening comes BEFORE the body pictures and body voice are made, so a note on the opening never
 makes body work stale. Video 2's opening tests v1 to v3 came late and cost four picture rounds. The full render stays
 where it was (step 14, Phase 5). No step number changes.
+
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening test: `scripts/pre_albert.py --opening` already refuses an opening until a viewer test of the current script has passed (added 14 Dec 2026, setup review). Step 7c is listed under Phase 3 below only because it was added there; its place in time is before step 8 (hook only).
+
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
 | 8 (hook only) | Hook lines | Claude | `prep_lines.py` for the hook lines; `say.py --check`; one test line for each new name | the hook's `voice/lines.json` rows | every number, year and name reads right |
@@ -88,6 +97,8 @@ where it was (step 14, Phase 5). No step number changes.
 | 15b | Review pack (on trial, 13 Dec 2026) | qc-inspector | `python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`: the opening, one clip from every chapter at its riskiest moment, the riskiest of the rest, the end card | `review-pack.mp4` (sent, not kept in git), `audits/<date>_review_pack.md` | sent with the cut; **an addition to step 16, never in its place** |
 | 16 | Albert's watch-through | **Albert** | phone copy, upload copy and QA report sent | his notes | **approved**, or each note becomes a flaw, a check and a new version (`--chunks`; only changed lines re-voiced) |
 
+(Correction, 14 Dec 2026 ET (setup review): step 14 no longer needs the copy of `hook_mix.wav`; the render picks the narration itself (`pipeline/qa/voice_check.py pick_narration`).)
+
 ## Phase 6. Package, store, publish (gates 11-12)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
@@ -99,6 +110,9 @@ where it was (step 14, Phase 5). No step number changes.
 | 18e | Upload-day check (14 Dec 2026) | Claude | `python3 pipeline/qa/contract_check.py content/<folder> --stage upload` | the result in `status.md` | 0 FAIL: no figure past its re-check date; a changed figure goes to Albert |
 | 19 | Upload | **Albert** (until the API audit) | YouTube Studio: upload `upload-1080p.mp4`; title A; description; tags; thumbnail A; Education category; not made for kids; altered/synthetic label as UPLOAD.md says; add to the playlist; end screen; schedule or publish; then A/B Testing, "Title and thumbnail", with the two pairs from `metadata.json` | the video id in status.md | **Albert publishes** |
 | 19b | After-upload checks | Claude with Albert | the video's UPLOAD.md extras, "After publishing": audience still "not made for kids", captions track live, playlist, end screen, pinned comment, A/B test started | the video id in `status.md` | every line confirmed by Albert |
+
+
+Correction under step 19 (ours, proposed 14 Dec 2026, awaiting Albert; step 19 above keeps its words): title A and thumbnail A repeat each other's words, and our own lint `title.py` calls that pair a duplicate. `metadata.json` `ab_test` already pairs each thumbnail with the title it does not repeat. Proposed: upload with pair 1 from `ab_test`. If Advanced features are not granted, publish with pair 1 and write "no A/B test" in `status.md`. Nothing waits on this; the question is in `channel/LAUNCH.md` section 7.
 
 ## Phase 7. Learn (after publishing)
 | # | Step | Who | Do | Output | Done when |

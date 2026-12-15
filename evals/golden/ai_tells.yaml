@@ -43,3 +43,54 @@ cases:
   expect: 'FLAG: F29'
   about: a plain year one before the end year is still the same period
   lesson: 59
+- id: a10
+  text: "In the year to 25 January 2026, or fiscal 2026, sales rose."
+  expect: "FLAG: F29"
+  about: "a full date nested inside \"the year to ...\" (review 03 finding 11; setup review 14 Dec 2026)"
+  lesson: 59
+- id: a11
+  text: "In fiscal 2026, which ended in January 2026, sales rose."
+  expect: "FLAG: F29"
+  about: "\"which ended in <month year>\" after the fiscal label"
+  lesson: 59
+- id: a12
+  text: "NVIDIA's fiscal 2026 ended in January 2026, and that year sales were 215.9 billion dollars."
+  expect: "FLAG: F29"
+  about: "\"fiscal 2026 ended in January 2026\" says the period twice"
+  lesson: 59
+- id: a13
+  text: "In fiscal 2026. That is, the twelve months to January 2026, sales rose."
+  expect: "FLAG: F29"
+  about: "the second form opens the next sentence (\"That is, ...\")"
+  lesson: 59
+- id: a14
+  text: "For the year ended 25 January 2026 (fiscal 2026) revenue grew."
+  expect: "FLAG: F29"
+  about: "a bracketed fiscal label after the day-first period end"
+  lesson: 59
+- id: a15
+  text: "The year to January 2026. Fiscal 2026 was huge."
+  expect: "FLAG: F29"
+  about: "two sentences, the second opens with the other form of the same period"
+  lesson: 59
+- id: a16
+  text: "Fiscal 2026, the year that closed on 25 January 2026, was huge."
+  expect: "FLAG: F29"
+  about: "\"the year that closed on <full date>\""
+  lesson: 59
+- id: a17
+  text: "From 2025 to January 2026 it grew."
+  expect: "NONE"
+  about: "a range, not one period said twice"
+- id: a18
+  text: "The quarter ended in October 2026. In 2026 it grew."
+  expect: "NONE"
+  about: "a quarter end is not a fiscal year: no false alarm"
+- id: a19
+  text: "The year to January 2025 was good. Fiscal 2026 was better."
+  expect: "NONE"
+  about: "two different periods in two sentences"
+- id: a20
+  text: "In 2023, it signed on 5 March 2024."
+  expect: "NONE"
+  about: "a year and an unrelated full date"

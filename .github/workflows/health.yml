@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: '40 13 * * 1-5'   # 08:40 ET in winter (cron is UTC; 09:40 ET during DST)
   workflow_dispatch:
+  push:                       # one run after a merge that touches the check itself proves it works (it had never run by 15 Dec 2026)
+    branches: [main]
+    paths: ['.github/workflows/health.yml', 'data/feeds.yaml', 'scripts/check_feeds.py']
 permissions: { contents: read, issues: write }
 jobs:
   health:
@@ -27,10 +30,12 @@ jobs:
           python scripts/check_feeds.py > health.txt; echo "rc=$?" >> "$GITHUB_OUTPUT"
           cat health.txt
       - name: Raise or clear the alert
-        env: { GH_TOKEN: '${{ github.token }}' }
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_RC: ${{ steps.check.outputs.rc }}
         run: |
           N=$(gh issue list --label feed-health --state open --json number -q '.[0].number')
-          if [ "${{ steps.check.outputs.rc }}" != "0" ]; then
+          if [ "$CHECK_RC" != "0" ]; then
             BODY=$(printf 'Feed health failed at %s UTC\n\n```\n%s\n```\nFix guide: integrations/ cards and data/CATALOG.md' "$(date -u +%F' '%H:%M)" "$(cat health.txt)")
             gh label create feed-health --color d93f0b 2>/dev/null || true
             if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "Feed health: STALE/FAIL" --label feed-health --body "$BODY"; fi

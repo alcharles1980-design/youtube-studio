@@ -24,6 +24,7 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Added 14 Dec 2026 (Albert, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it
   the rest is good"; our reading: pace has a ceiling as well as a floor): a picture that carries a number or a comparison
   holds about 2.5 s or more, long enough to read aloud. See `channel/SCRIPT_FLAWS.md` P27.
+  (Added 14 Dec 2026 (setup review): his v3 note is in full in `channel/SCRIPT_FLAWS.md` P27. The 2.5 s hold is checked by `NUMBER_HOLDS` in `visuals/hook_page.py` and `pipeline/qa/opening_check.py`; "8 seconds" above is the body's longest still, and the opening's longest gap is 4 s.)
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a
@@ -47,6 +48,7 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Gap rule: before scripting, Gemini watches the top 1-2 videos on the topic (research/video-notes/watchrun.py; since 14 Dec 2026: `pipeline/research/watch_notes.py`);
   list what they get wrong, leave out or rush. The script fixes at least two of them, and the video says so
   ("most videos skip this part").
+  (Added 14 Dec 2026, setup review: the old `watchrun` script under research/video-notes is gone; use `pipeline/research/watch_notes.py`, named in the same line.)
 
 ## R5 Fair on anything contested
 - If economists or courts disagree (common ownership, tariffs, private equity, inflation causes), say it is
@@ -126,3 +128,4 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Added 14 Dec 2026 (Albert): "we need a smooth presentation, documentary style delivery that is natural and not AI".
   The narrator tells one joined-up story: sentences lean on each other in the writing (F12), and in the voice a passage
   that belongs together is read in one go, not sentence by sentence (V13). Albert's ear on the opening test decides.
+  (Added 14 Dec 2026 (setup review): his words are recorded in `content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md`, not in `memory/CORRECTIONS.md`. "Joined passages" (V13) is our trial, not his rule, until he says yes.)

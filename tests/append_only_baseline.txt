@@ -1,0 +1,5 @@
+# One-time exceptions to tests/test_append_only.py (contract C4, 15 Dec 2026): "<path> <sha256 of that file as it is on origin/main BEFORE the change that needs the exception>".
+# While origin/main's copy of the file still has exactly that hash, the file is not compared (tonight's corrections to old rows, and the new
+# report_sha256 column, land once). After that merge the hash no longer matches and the append-only rule holds for good: a line here that
+# no longer matches main is harmless and can be deleted. Taken with:  git fetch -q origin main; git show origin/main:<path> | sha256sum
+evals/gate_log.csv 78ec8c0a9112d330a50c3d20e956297cbd6d465f8c97daa48687b06e2fc5e520

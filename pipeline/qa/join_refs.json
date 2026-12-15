@@ -1,0 +1,15 @@
+{
+ "basis": "the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook",
+ "pasted": {
+  "what": "sentence-by-sentence read: NVIDIA opening v1 hook, five sentences voiced as five generations (content/2026-12-14-nvidia-jensen-huang/voice/trial_joined/old_hook.wav with old_hook_sentences.json; pre-change text)",
+  "measured": "2026-12-15, pipeline/qa/join_check.py",
+  "summary": {"joins": 4, "mean_gap_s": 0.41, "mean_abs_step_st": 5.56, "max_abs_step_st": 7.44, "mean_abs_level_step_st": 1.49},
+  "by_hand_2026_12_14": "audit 2026-12-14_voice_trial_joined.md (pyin, 1.0 s each side): gaps 0.20/0.40/0.30/0.42 (declared), jumps +4.1/+4.6/+6.0/+3.7 st, mean |jump| 4.6; sentence-median steps -2.8/+2.8/+1.2/-0.6 st"
+ },
+ "joined": {
+  "what": "joined read: NVIDIA hook trial, two passages each one generation, split by word times (content/2026-12-14-nvidia-jensen-huang/voice/hook.wav with hook_sentences.json, assemble_joined.py)",
+  "measured": "2026-12-15, pipeline/qa/join_check.py",
+  "summary": {"joins": 4, "mean_gap_s": 0.2, "mean_abs_step_st": 7.61, "max_abs_step_st": 14.1, "mean_abs_level_step_st": 0.65},
+  "by_hand_2026_12_14": "same audit: gaps 0.15/0.30/0.30/0.30 (declared), jumps +7.3/+5.9/+1.6/+1.1 st, mean |jump| 4.0; sentence-median steps +0.7/0.0/-0.5/+0.4 st"
+ }
+}

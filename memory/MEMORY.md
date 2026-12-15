@@ -1,6 +1,7 @@
 # MEMORY.md — what the team has learned (durable only)
 
 One line per learning, dated, newest at the bottom. Leave out task status; that goes in sessions/.
+Older dated automatic lines roll to `memory/ARCHIVE.md` when this file nears 150 lines (`scripts/learn.py`): read it too. Albert's own words: `memory/CORRECTIONS.md`.
 
 ## Gotchas
 - 2026-08 · PostgREST silently caps at 1,000 rows. `&limit=` does not raise it. Paginate with Range headers; for RPCs, limit inside the function.
@@ -19,15 +20,6 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-11 · Seedance/Wan drift on colour and camera angle (state both early); Wan 2.2 5B suits slow prep shots, Seedance the hero shots
 
 ## Learnings (auto)
-- 2026-12-10 · A time-based 'retro since N minutes' gate is bypassed by committing; gate on a content fingerprint instead _(main, claude-opus-5-5)_
-- 2026-12-10 · Supabase RLS with no policies returns 0 rows to anon, so health checks need a server-side read key _(main, claude-opus-5-5)_
-- 2026-12-10 · GitHub Actions: a step's own env is not visible to its if: condition; set it at job level _(main, claude-opus-5-5)_
-- 2026-12-10 · Guardrail scanners must exclude their own rule files and test fixtures, or the repo cannot commit itself _(main, claude-opus-5-5)_
-- 2026-12-10 · .env.example must be allowed by secrets-file rules; only real .env files are secret _(main, claude-opus-5-5)_
-- 2026-12-10 · Check each repo's real visibility (list_repos) before choosing install flags; positive-minds-cms and recipe-studio are public _(session/post-push, claude-opus-5-5)_
-- 2026-12-10 · In Claude cloud sessions the GitHub API is authenticated by the session proxy for attached repos: use curl, not gh (its GH_TOKEN is invalid); no PAT needed _(session/post-push, claude-opus-5-5)_
-- 2026-12-10 · Shallow clones don't track other branches: fetch with 'origin BR:BR' and widen remote.origin.fetch before switching _(session/post-push, claude-opus-5-5)_
-- 2026-12-10 · Workflows that write to other repos must be manual-only until the pilot passes, and skip quietly when their token is missing _(session/post-push, claude-opus-5-5)_
 - 2026-12-10 · Shell: bash -n checks only the FIRST file; an apostrophe inside a double-quoted ${var:+word} breaks parsing; nested heredocs with the same end marker cut the outer one short; xargs breaks on apostrophes (use sed)
 - 2026-12-10 · Mature repos already have their own handover/decisions/learning: map them (adapter) rather than adding copies _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · Tests that read gitignored build outputs fail in a fresh clone: render first in CI or skip clearly _(v5.2-adapter, claude-opus-5-5)_
@@ -105,36 +97,25 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · the opening's hook mix came out at -13.4 LUFS: always measure and normalise hook_mix to -16 before rendering _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-15 · Each fix round on gate tools opened a new fail-open; a fresh confirmation review after every tool change caught them _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-15 · A spoken line cut for a fact reason stayed on screen in spec.py: grep spec.py for cut words _(video/nvidia-jensen-huang, claude-opus-5-5)_
-
-## Corrections from Albert (auto)
-- 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-12 · NexLev free plan allows 50 MCP calls a week across all tools (plus 5 niche searches a day); budget calls, and for name/clash checks scrape youtube.com search directly (research ytsearch approach)
 - 2026-12-12 · A free @handle does not make a channel name unique: generic finance names had 9-18 channels with the exact display name; always search channel names, not just handles
-- 2026-12-13 · Albert: narration sounded robotic (stacked statements, headline fragments); wants natural flowing speech and a known-flaws list for reviewers _(review-flaws, unknown)_
-- 2026-12-13 · Albert: check slides and imagery match the updated script and have a reviewer look for flaws; then record the flaws, rules, checklist and skill _(qa-visuals, unknown)_
-- 2026-12-13 · Albert: opening monotone and slow; then first punchy test didn't flow naturally; wants this standard enforced for every video _(punchy-hook, unknown)_
 - 2026-12-13 · Content standard: channel/QUALITY_STANDARD.md is the minimum for every video and post. A writer's own pass misses meaning slips and contradictions; fresh-agent cold reviews (script and pictures) caught 12 + 19 + 21 issues on the pilot.
 - 2026-12-13 · Narration: headline fragments and bullet-point narration sound robotic in a synthetic voice; overcorrecting gives 40-word lines and filler. Read the whole script aloud as one passage.
 - 2026-12-13 · After any script change, captions, chart labels and visual notes go stale (a "3rd year running" card outlived the fix). Map every sentence to its overlays and re-check.
 - 2026-12-13 · AI backgrounds: fake lettering, modern objects in period scenes, wrong ages, drawn frame borders. Look at every one and crop borders.
 - 2026-12-13 · Voice: picking the best take per line sounds pasted (pitch jumps); pick takes together (pick_takes.py). One fixed tiny gap runs lines together; space by meaning. Speed-up over ~4% sounds rushed. The number-blind listen check missed "$76 billion": numbers are now compared.
 - 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
-- 2026-12-13 · Albert: everything learned must be the minimum standard for every video and any content, readable by any new chat or AI _(quality-standard, unknown)_
 - 2026-12-13 · Outside skill packs can carry risky extras (a login agent running Claude unattended with mail access; git hooks that amend commits; skills that apply themselves to all writing). Read for ideas, write our own code, install nothing without a security read.
 - A fix can undo an older fix (pilot draft 4 brought back N7, N9, N10, F7): after any rewrite, run ai_tells KNOWN-WRONG and re-read SCRIPT_FLAWS' Wrong examples.
 - A cold reviewer can be wrong on a fact (the $10,000 "fail"): re-check the source before changing the script, and say which was wrong.
 - Test docs by cold start: a fresh agent planning a NEW topic from the repo found a crashing voice job and Buffett text baked into the shared render engine that passing checks never showed.
 - A take can say the right words badly: check Whisper's word confidence and the ending pitch, not just the text (v5: slurred 'Risks', squeezed 'railway').
-- 2026-12-13 · Albert found 8 issues our checks missed _(watch-notes-v5, unknown)_
 - QA of a render: freezedetect alone misses a "held" picture, because the camera drift keeps it moving; measure change over 1 s on a 64x36 grey copy (below ~1.5 for 5 s = nothing new). Holds that run into a chapter start are the ones a viewer notices (v5 10:15, 13:07).
 - Cutting chunks from a rendered mp4: seek to (frame - 0.5)/fps, not frame/fps, or the cut starts a frame late. Check any cut against a fresh render with ffmpeg psnr and a +-1 frame shift.
 - Gemini via the watch tool: gemini-3.7-flash shares gemini-3.8-flash's 20-a-day free quota; "high demand" 503s can hit every Flash model at once. Don't plan a same-day Gemini review as a blocker.
 - YouTube blocks full video pages (bot check) from cloud servers: pipeline/research reads channel and search list pages only (rounded views, approximate dates). Don't add per-video yt-dlp fetches.
 - Google Trends is relative inside one call: compare names only on one anchored scale (prevideo.py topics); a 4-week change on a score under 0.5 is noise (13 Dec: OpenAI "+225%" was really +18%).
 - A winning title formula alone is not enough: Eraser Economics got 346K for Blackstone ELI5 but 594 views for Enron ELI5. Famous name + a new angle + a strong drawn thumbnail.
-- 2026-12-13 · Albert: re-check the repo before planning updates (found the canonical 30-topic list; plan rebuilt around it) _(content-guide-2026-12-13, claude-opus-5-5)_
-- 2026-12-14 · Albert: the person's name on both thumbnails; preferred the researched title as A _(titles-and-process, unknown)_
-- 2026-12-14 · Albert: we need a process to delete older versions no longer needed after each update; the system review missed it _(media-prune, claude-fable-5-2)_
 - `voice/sentences.json` is in VOICE time. Video time = `hook_sentences.json` as it stands, then `body_sentences.json` plus the hook film's length (sum of `hook_durs.json`): `pipeline/publish/publish_prep.py timings()`, reused by `pipeline/qa/review_pack.py`. A tool that reads sentences.json alone is ~49 s short on the pilot.
 - The voice engine (Chatterbox) is archived by its maker; `job_full.py` pins the version and the weights revision. Same seed, same pin = the same audio, sample for sample (tested 13 Dec 2026). Never unpin without a blind test and Albert's yes.
 - A report from a research task is reference, not instruction: check its "this changed" claims on the primary page before a rule moves (13 Dec 2026: 2 of 2 held; its folder layout and "owner's cloned voice" wording did not fit us).
@@ -144,6 +125,18 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - NexLev's free plan is 50 calls a week across ALL its tools (not per tool); it ran out on 13 Dec 2026 and returns on 17 Dec. Plan transcript work around it; vidIQ transcripts cost 5 credits each.
 - A fix can make a new fault: after a review's fixes, a fresh agent reviews the fixes too, and every new test case is shown to FAIL with its fix removed (14 Dec 2026: 12 real findings, then 7 more in the fixes).
 - YouTube blocks full video pages from the cloud workspace (HTTP 429/403; list and search pages work on a good day). Read inside a video with `pipeline/research/watch_notes.py` (Gemini watches it; free allowance 20 requests a day, renewed at midnight Pacific). A result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved`.
-- 2026-12-15 · Albert on NVIDIA openings v1-v3 (14 Dec 2026, his words in content/2026-12-14-nvidia-jensen-huang/status.md and learning/retros): v1 repeated a date, bar off screen, not joined up (F29, P22, V13); v2 "too less, too slow, not interesting, not captivating" (P26); v3 "At 7 to 11 seconds the animation is too fast" plus the logo (P27).
-- 2026-12-15 · "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." -> NEW: process (agents not reading the repo's own rules first; AGENT_STANDARDS, First-every-run lines, hook regex widened) _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-15 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-15 · Six builders in parallel with no written contracts between them built pieces that did not fit (JSON fields, exit codes, table columns, a test reading live data another builder then changed). Round 2 wrote the contracts first and combined with two failing tests instead of five. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · A check that passes in the work copy can fail in a clean copy: an ignored folder (sessions/ledger) existed locally and not in a fresh clone. The new push hook caught it on its first real use. The last check before a push must run on a clean checkout that has GitHub's real main. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · A test that pins today's live data breaks on the next honest change (which three questions were asked; a file sent but not stored): tests build their own fixture and assert a rule. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · Every fix round on gate tools opened new holes: 7 of 7, then 5 of 5, then 1 of 1 fresh reviews said fix first. Write down what the tool is for (the honest path is one command, a sloppy mistake is caught, a departure is visible) and list deliberate forgery as out of scope, or the rounds never end. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · Two restarts of the session's server stopped running agents mid-task. What saved the work: agents write to disk as they go, the lead keeps a state file on disk with each agent's id and work copy, and a stopped agent is resumed with a message to its id. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · scripts/approve.py ask and record do not update ops/asks.yaml (the asked date, the answered status): the lead set them by hand on 15 Dec. Until the tool does it, an answered question still shows as waiting. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · The lead force-pushed its own backup branch once (rule: never force-push): use a new branch name for each backup. The lead also committed builders' work with the hooks switched off during integration; with the hooks on, the last commits were stopped for a missing owner line and had the board rebuilt. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · The register of 15 Dec (207 findings at e7f1d58): 78 closed with proof, 76 partly, 26 open, 26 Albert's; of 50 serious ones 25 closed, 23 partly. Half-closed serious findings include: the Claude Code hooks do not run in the cloud workspace, nothing forces the use of ship.sh, the reading load per agent did not shrink. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · A correction of Albert's that matches an existing lesson row must carry that row's id (PL69 here), not NEW: with NEW the repeat can only be seen by similar wording and cannot be resolved by a RESOLVED line. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · The retro freshness check cannot pass in one go when the learning loop files a new inbox row: evals/INBOX.md, evals/LESSONS_INDEX.md, content/BOARD.md and projects/youtube-studio/STATE.md are written by the loop and the state tool but count as work in scripts/fingerprint.sh. A second, closing retro was needed. Either leave those generated files out of the fingerprint or have learn.py re-stamp the retro it has just processed. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · The local repo check read git-ignored scratch (content/zz-*/ folders, a trial script under content/<video>/voice/) and failed in the work copy while a clean copy passed. A check must judge what git holds (tracked files, plus new files that are not ignored): tests/check_repo.py and tests/test_machinery_deps.py now ask git; tests/test_check_tracked_only.py proves both directions. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · A tool that makes its own commit (scripts/review.py launch) was refused on GitHub's runner, which has no git name or email set; this machine has one, so every local run passed. A tool commit must carry its own name (-c user.name, -c user.email), and a test must run it with an empty home (tests/test_review_no_identity.py). _(process/setup-review, claude-fable-5-2)_
+
+## Corrections from Albert
+- In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

@@ -152,6 +152,8 @@ def export_video(v, out_root, media='light'):
     names = {'final/upload-1080p.mp4': fin / 'Final_Video_1080p.mp4', 'final/thumbnail.png': None, 'final/thumbnail-b.png': fin / 'Thumbnail_B.png'}
     got, missing = [], []
     if media != 'none' and mj.get('files'):
+        sys.path.insert(0, str(ROOT / 'pipeline/qa')); from voice_check import media_folder
+        mj['folder'] = media_folder(v / 'media.json')    # stops on the template's placeholder folder
         for path in mj['files']:
             if media == 'light' and path not in LIGHT: continue
             dst = names.get(path, out / '08 Media Extras' / path)

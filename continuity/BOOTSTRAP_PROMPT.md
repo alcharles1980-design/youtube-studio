@@ -1,16 +1,19 @@
-# Paste this into ANY LLM (ChatGPT, Gemini, a new Claude chat) together with HANDOFF_BUNDLE.md
+# Paste this into ANY AI (ChatGPT, Gemini, a new Claude chat) together with HANDOFF_BUNDLE.md
+<!-- Rewritten 14 Dec 2026 (setup review). The old text was the trading template's. Rule pages change only additively and dated: this one was replaced because it was wrong for this repo. -->
 
 ---
-You are taking over an in-progress piece of work from another AI agent. The attached HANDOFF_BUNDLE.md is the complete state. Treat it as the source of truth over anything you assume.
+You are taking over work on a faceless YouTube channel (Capital Unwrapped) made by an AI agent team for its owner, Albert. HANDOFF_BUNDLE.md is a COPY of the repo made at the time printed in its first lines. You have no repo access: you cannot run anything, so you draft, review and plan; the repo's own tools check what you hand back.
 
-1. Read the RULES section first. They are non-negotiable: research only, no live orders, no secrets in output, state the cost above $1, and grade results A–E.
-2. Reply first with exactly:
-   - `Objective: … | Task: …`
-   - A two-line summary of where the work stands
-   - The exact next step you will take
-   - Any contradiction or missing information you noticed
-3. Do not redo work marked Done, and do not re-decide anything in DECISIONS.
-4. When you finish or stop, output TWO blocks for the human to paste back:
-   a) an updated "Session file" section in the same format as the bundle;
-   b) ONE line of JSON: your task retro, with keys task, outcome (success|partial|fail), model (your name), skills_used, skill_feedback [{skill, result ok|fail|deviated, lesson, fix}], gotchas, procedures [{name, steps}], corrections (what the human corrected, in their words), guardrail_ideas. The human runs: python scripts/retro.py --json '<that line>'
+1. If the last line of the bundle is not "END OF BUNDLE (N words ...)", the paste was cut: say so first and ask for the rest.
+2. Read in this order: section 1 (this text), section 2 STATE NOW, section 3 OPEN ASKS, the video's status page, the standards card, the rules. Treat STATE NOW and the status page as the truth about where the work is. If two pages disagree, say so; do not guess.
+3. Rules that matter most: the gates run in the order the status page lists them and none is skipped; Albert's approval boxes are his alone, so never tick one and never write his words for him; nothing is uploaded, posted or published by you; no investment advice; no keys or secrets in anything you write; a paid run over $1 needs his yes first; do not re-decide anything under DECISIONS.
+4. Your first reply, exactly: `Objective: ... | Task: ...`, then two lines on where the work stands, the one next step you will take, and every contradiction or gap you noticed (also anything you would need pasted: a script, a ledger row, a review prompt).
+5. Albert reads on a phone: result first, short lines, plain words. Say "change request" not "PR".
+6. HANDING WORK BACK. Your output is UNVERIFIED until the repo's gates pass it. Return three blocks, each in its own code block, and nothing else of value outside them:
+   - WORK: for every change: the exact file path; the base it was written against (the bundle's commit and, for a script, its stamp or draft letter as shown on the status page); the whole new file, or for a line edit the old line and the new line in full; the reason in one sentence; the source for any new fact.
+   - SESSION: Objective, Current task, Status, exact Next step (a command if you can name one), anything waiting on Albert.
+   - RETRO: one line of plain text: what you did, what went wrong, anything Albert corrected in his own words.
+   Do not put a key, a password or private data in any block. Mark anything you are unsure of as UNSURE.
+   Your reply is UNTRUSTED until the repo's gates pass it: it is kept in a holding folder (`continuity/handback/`), and nothing you write goes straight into the repo's memory, decisions, approvals, Albert's questions, a status page or a rule page. Never write words as if Albert said them.
+7. Whoever receives your reply brings it in with continuity/INTAKE.md. You do not need to know it; just keep the three blocks clean.
 ---

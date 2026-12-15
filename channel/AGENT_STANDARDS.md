@@ -34,8 +34,14 @@ template and the agent files it touches.
 | Package (packager), safety (compliance-officer) | PACKAGING.md, POLICY.md | package_check; safety_check |
 | Showrunner | ENGINE.md, TEAM.md, this page | every agent brief starts "Read channel/AGENT_STANDARDS.md and your agent file first"; `python3 scripts/pre_albert.py content/<folder> --opening|--render <video>` PASS, then stills looked at and the piece listened to, before ANYTHING is sent to Albert; a showrunner edit goes through fact_diff and the same fact review as anyone's; every reviewer brief carries the script sha and the outputs of the tools the reviewer cannot run (ai_tells, fact_diff, pace_check); reviews are of the CURRENT version only |
 
+
+### 2a. Stage order (the one place; added 14 Dec 2026, setup review; ours, in force, awaiting Albert's confirmation)
+The order is the order of the numbered sections of `content/_template/status.md`: 4 script cold review (the viewer test is inside it), 4b opening (hook only, then Albert's yes), 5 lines, 6 pictures, 7 voice, 9 render and checks. [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Other pages point here and say nothing of their own. A page that puts the opening test after the voice is out of date, and a dated line under it says so. The table above lists agents, not stages: the opening row runs straight after gate 4.
+
 ## 3. Albert's corrections that keep coming back (newest first)
 - 14 Dec 2026, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good" -> fast for mood, but a picture carrying a number or comparison holds ~2.5 s+ (P27). Pace has a ceiling as well as a floor.
+  (Added 14 Dec 2026, setup review: his v3 note is longer than this quote; it is in full in `channel/SCRIPT_FLAWS.md` P27 and `memory/CORRECTIONS.md`. The 2.5 s hold is our reading of the first part, not a number he gave.)
 - 14 Dec 2026, opening v2: "too less, too slow, not interesting, not captivating. It needs heavy user engagement
   captivation." -> the opening is a fast montage; pace measured on the render (P26, R1 addition, pace_check.py).
 - 14 Dec 2026, opening v1: "repeats the 2 dates"; "the bar runs off the screen. It's not in scale and has no purpose";
@@ -54,3 +60,19 @@ template and the agent files it touches.
 - "Listen" in any agent brief means the measured proxies (listen_check, pitch jump and gap at each join); the ear test
   is Albert's (opening and watch-through).
 - The template's boxes (content/_template/status.md) are the one gate list; the other pages link to it.
+
+## 5. One table of numbers (added 14 Dec 2026, setup review; the table is a reading of the other pages. That it settles a clash between pages is ours, proposed 14 Dec 2026, awaiting Albert; until he says yes, `channel/RULES.md` line 5 stands: where a number there is stricter, RULES.md wins)
+| Measure | The number | Measured by |
+|---|---|---|
+| Script pass mark | 85+ with fact integrity PASS, on the FINAL draft, stamped with the current script sha | cold review and fact review (`scripts/review.py`) |
+| Rounds at gate 4 | at most 3 scored rounds, then Albert decides (the older pages say "3 rounds" and "three fix rounds": same rule, `memory/DECISIONS.md` 13 Dec); from the fourth scored round `scripts/review.py launch` refuses without his word in the one written form | `scripts/review.py launch / save` |
+| Pace, body | 15+ visible changes a minute; no stretch over 8 s without one | `pace_check.py` on the render |
+| Pace, opening | 25+ a minute; no gap over 4 s | `pace_check.py --opening` |
+| A held picture | a frozen picture is reported from 4 s with the voice on; holds are LOW 5-8 s, MEDIUM 8 s+, HIGH when one runs into a chapter start; a chapter-break hold of about 4 s or more is the P20 warning | `final_check.py`, `seam_stills.py` |
+| A picture with a number or comparison | holds about 2.5 s or more (our reading of P27, not Albert's number) | `NUMBER_HOLDS` in `visuals/hook_page.py` and `pipeline/qa/opening_check.py` |
+| Loudness | opening -16 LUFS +/- 1; full render -17 to -12, peak at or below -1 dBTP; say how far from -16 | `pre_albert.py`, `final_check.py` |
+| Voice speed-up | at most 4% | nothing measures it yet (`channel/COVERAGE.md`) |
+| `ai_tells` lists that must be empty | FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS, KNOWN-WRONG, MONTH WITHOUT A YEAR, SAME FACT TWICE | `ai_tells.py`, `pre_albert.py` |
+| Handoff note | six lines | `content/_template/handoff/_note.md` |
+| Stamp lines in a reviewer's brief | six: Script, Claims, Revision, Claims blob, Spoken, Screen sha | `scripts/review.py launch` |
+| Video length | open: 12-16 (saved decision) or 11-17 (our pages); Albert decides | no tool |

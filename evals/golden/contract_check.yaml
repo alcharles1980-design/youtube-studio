@@ -1508,7 +1508,7 @@ cases:
   - research/data/lab_summary.csv
   - research/data/lab_summary.manifest.json
   manifest_source: research_lab
-  expect: PASS
+  expect: 'FAIL: GATE-4'
   status: '## 4. Script cold review (gate 4)
 
     - [x] Cold review
@@ -1516,7 +1516,7 @@ cases:
     - [~] Viewer test: accepted exception. **Albert (14 Dec 2026):** "accepted, skip it"
 
     '
-  about: a [~] gate-4 box that carries Albert's word in the one form (**Albert (D Mon YYYY):** "words") counts as closed
+  about: 'a [~] gate-4 box that carries Albert''s word in the one form (**Albert (D Mon YYYY):** "words") counts as closed -- CHANGED 15 Dec 2026 (final fixes G1): a word TYPED on the page no longer counts, so this case now expects FAIL; the word counts only when scripts/approve.py record put it in memory/APPROVALS.md (the positive case is tests/test_gate_decision.py and tests/test_approve_flow.py)'
 - id: rv08
   stage: voice
   script:
@@ -2044,12 +2044,12 @@ cases:
   - research/data/lab_summary.csv
   - research/data/lab_summary.manifest.json
   manifest_source: research_lab
-  expect: PASS
+  expect: 'FAIL: GATE-4'
   status: |-
     ## 4. Script cold review (gate 4)
     - [x] Cold review
     - [ ] Viewer test: **Albert (14 Dec 2026):** "go ahead without it"
-  about: "an open box carrying Albert's word in the one form is closed"
+  about: 'an open box carrying Albert''s word in the one form is closed -- CHANGED 15 Dec 2026 (final fixes G1): a word TYPED on the page no longer counts, so this case now expects FAIL; the word counts only when scripts/approve.py record put it in memory/APPROVALS.md (the positive case is tests/test_gate_decision.py and tests/test_approve_flow.py)'
 - id: rv19
   stage: voice
   script:
@@ -2239,12 +2239,12 @@ cases:
   - research/data/lab_summary.csv
   - research/data/lab_summary.manifest.json
   manifest_source: research_lab
-  expect: PASS
+  expect: 'FAIL: GATE-4'
   status: |-
     ## 4. Script cold review (gate 4)
     - [x] Cold review
     - [~] Viewer test: **Albert (14 Dec 2026):** "skip it for this one"
-  about: "Albert's word in the one form closes the box (N4)"
+  about: 'Albert''s word in the one form closes the box (N4) -- CHANGED 15 Dec 2026 (final fixes G1): a word TYPED on the page no longer counts, so this case now expects FAIL; the word counts only when scripts/approve.py record put it in memory/APPROVALS.md (the positive case is tests/test_gate_decision.py and tests/test_approve_flow.py)'
 - id: rv24
   stage: voice
   script:
@@ -2395,12 +2395,12 @@ cases:
   - research/data/lab_summary.csv
   - research/data/lab_summary.manifest.json
   manifest_source: research_lab
-  expect: PASS
+  expect: 'FAIL: GATE-4'
   status: |-
     ## 4. Script cold review (gate 4)
     - [x] Cold review
     - [ ] Viewer test: **Albert (14 Dec 2026):** "go ahead without it"
-  about: 'a real approval, straight quotes'
+  about: 'a real approval, straight quotes -- CHANGED 15 Dec 2026 (final fixes G1): a word TYPED on the page no longer counts, so this case now expects FAIL; the word counts only when scripts/approve.py record put it in memory/APPROVALS.md (the positive case is tests/test_gate_decision.py and tests/test_approve_flow.py)'
 - id: g4b
   stage: voice
   script:
@@ -2473,12 +2473,12 @@ cases:
   - research/data/lab_summary.csv
   - research/data/lab_summary.manifest.json
   manifest_source: research_lab
-  expect: PASS
+  expect: 'FAIL: GATE-4'
   status: |-
     ## 4. Script cold review (gate 4)
     - [x] Cold review
     - [ ] Viewer test: **Albert (9 Dec 2026):** "y"
-  about: 'a real approval, one character, one-digit day'
+  about: 'a real approval, one character, one-digit day -- CHANGED 15 Dec 2026 (final fixes G1): a word TYPED on the page no longer counts, so this case now expects FAIL; the word counts only when scripts/approve.py record put it in memory/APPROVALS.md (the positive case is tests/test_gate_decision.py and tests/test_approve_flow.py)'
 - id: g4d
   stage: voice
   script:
@@ -2551,12 +2551,12 @@ cases:
   - research/data/lab_summary.csv
   - research/data/lab_summary.manifest.json
   manifest_source: research_lab
-  expect: PASS
+  expect: 'FAIL: GATE-4'
   status: |-
     ## 4. Script cold review (gate 4)
     - [x] Cold review
     - [ ] Viewer test (asked 14 Dec 2026) **Albert (14 Dec 2026):** "yes"
-  about: 'an asked note beside his word in the form does not hide it'
+  about: 'an asked note beside his word in the form does not hide it -- CHANGED 15 Dec 2026 (final fixes G1): a word TYPED on the page no longer counts, so this case now expects FAIL; the word counts only when scripts/approve.py record put it in memory/APPROVALS.md (the positive case is tests/test_gate_decision.py and tests/test_approve_flow.py)'
 - id: g4f
   stage: voice
   script:
@@ -3380,3 +3380,33 @@ cases:
 
     - [ ] Viewer test **Albert (1 Jan 2099):** "yes"'
   about: a date in the future is not his word (F2)
+- id: n20a
+  script:
+  - For the first time, the company's annual revenue passed 100 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - For the first time, the company's annual revenue passed 100 billion dollars
+    value: 100000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+    first_contradicted_at: quarter
+  expect: 'WARN: N20'
+  about: "INBOX i001 / N20, grader contract_check: a first-time claim backed by a row that records a finer level (quarter) contradicting it, with the unit not said, warns (fails from the voice stage)"
+- id: n20b
+  script:
+  - For the first time, in a single quarter, the company's revenue passed 100 billion dollars.
+  claims:
+  - id: c01
+    says:
+    - For the first time, in a single quarter, the company's revenue passed 100 billion dollars
+    value: 100000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025
+    kind: primary
+    retrieved: '2026-12-13'
+    first_contradicted_at: quarter
+  expect: PASS
+  about: "INBOX i001 / N20: the same line with the unit said aloud passes"

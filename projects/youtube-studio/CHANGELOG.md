@@ -41,3 +41,19 @@
 - Pilot: gate 11b run (compliance review saved in its audits/); a death tag removed; the description says the pictures are AI-made; two source lines completed; captions.srt added; thumbnail A's wording is with Albert. No re-render.
 - Voice: the reference clip `pipeline/voice/fenrir_ref.wav` is now in git and in the media dataset (a fresh clone could not voice a video before).
 
+
+## 2026-12-14 (late evening, setup review: state generated, handoff rebuilt)
+- `scripts/state.py` (`show`, `write`, `check`, `bundle`): the session file, state.json, the Now block of STATE.md and content/BOARD.md are generated from the engine and git; freshness is content, never file time. Stop hook, `session.sh end` and the session-start hook use it.
+- `ops/asks.yaml` (Albert's queue, oldest first, with days) and `ops/legacy_exceptions.yaml` (the pilot's opening box has no recorded words of his; visible, never invented). The engine's board lists both and shows every STOP brake.
+- `scripts/handoff.sh` now builds the bundle with `state.py bundle`: about 13,000 words (was 62,000), state and instructions first, the video's status page, an END line, a wider key scan; `--full` for everything. `continuity/BOOTSTRAP_PROMPT.md` rewritten for this repo; `continuity/INTAKE.md` says how work from another AI comes back.
+- Engine: `start` fills media.json's folder; two open boxes for one approval are warned about; dates use the US Eastern clock; "newer than status.md" reads git commit times.
+
+## 2026-12-15 (setup review, round 2: state and engine)
+- Generated files (session file, state.json, the Now block, the board) carry no clock time and no commit id: writing twice, or after an unrelated commit, changes nothing.
+- `ops/legacy_exceptions.yaml` and the code for it are removed. A ticked approval with no recorded words of Albert's is a STOP on that one video, listed through its ask (`pilot-opening-words`); other videos are not held.
+- `python3 scripts/engine.py check --json` follows the fixed contract (fields `level, code, video, box, message, listed, ask`; exit 0 / 3 / 1 / 2). One function, `engine.moves()`, says which video may move and what its next step is; a held video is offered nowhere.
+- Gate 4: `engine.round_limit()` reads `max_fix_rounds` (3); with more scored rounds than that the gate is open whatever the box says, and an agent's `[~]` never closes a box that is Albert's or that says he decides. His "no" (form `**Albert (D Mon YYYY, no):** "words"`) means: rework, then ask again.
+- `ops/asks.yaml` is ONE queue of 90 questions (from the old 37 and the 82 of the setup review), each with a plain question, why, `blocks` (now / first-upload / later), a suggested default marked "(ours)" and a repo source; only three carry an `asked` date (the ones really sent on 14 Dec).
+- `python3 scripts/state.py objective "<objective>" --task "<task>"` is the one hand-set field; `check` and the Stop hook insist on it. `show` lists the questions that block work now first, what he said in the last 7 days, and the evals inbox count.
+- Handoff bundle: key scan reads `.githooks/secret-patterns.txt` and fails closed; it keeps itself to 15,000 words by cutting the longest page with a visible "CUT: read <path>" line; `--external` says what it removed and replaces names from `continuity/private_terms.txt`; text from another AI lands only in `continuity/handback/`.
+

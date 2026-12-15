@@ -6,7 +6,7 @@
 set -euo pipefail
 SRC="$(git rev-parse --show-toplevel)"
 TPL="${1:?usage: upstream.sh /path/to/agent-team-template}"
-REPO=$(basename "$SRC"); B="upstream/$REPO-$(date +%F)"
+REPO=$(basename "$SRC"); B="upstream/$REPO-$(TZ=America/New_York date +%F)"
 git -C "$TPL" switch -c "$B"
 mkdir -p "$TPL/learning/from-projects"
 [ -f "$SRC/learning/UPSTREAM.md" ] && cp "$SRC/learning/UPSTREAM.md" "$TPL/learning/from-projects/$REPO.md"
@@ -14,7 +14,7 @@ for lf in "$SRC"/.claude/skills/*/LEARNINGS.md; do
   [ -e "$lf" ] || continue
   n=$(basename "$(dirname "$lf")")
   [ -d "$TPL/.claude/skills/$n" ] || continue        # project-only skills stay in the project
-  { echo; echo "## From $REPO ($(date +%F))"; grep '^- \[ \]' "$lf" || true; } >> "$TPL/.claude/skills/$n/LEARNINGS.md"
+  { echo; echo "## From $REPO ($(TZ=America/New_York date +%F))"; grep '^- \[ \]' "$lf" || true; } >> "$TPL/.claude/skills/$n/LEARNINGS.md"
 done
 git -C "$TPL" add -A
 git -C "$TPL" diff --cached --quiet && { echo "Nothing to upstream."; exit 0; }

@@ -24,7 +24,9 @@ The bar is `channel/BENCHMARK.md` (pilot v6).
 ## Scheduled jobs (cron, Actions, Workers)
 | Job | Schedule (ET) | Where | What it writes | If it fails |
 |---|---|---|---|---|
-| (none yet; scheduled publishing comes with the upload skill) | | | | |
+| structure study (nightly) | 03:10 (08:10 UTC) | Claude scheduled task, runs in the work copy /home/claude/youtube-studio-structure-study-A (branch structure-study-A) | `research/structure/notes/A` there (not merged) | the task's own message; whether it is still wanted is an open ask |
+| learning-loop (nightly) | ~02:17 (07:17 UTC) | GitHub Actions `learn.yml` | `learning/QUEUE.md`, report | GitHub failure email |
+| (all others) | `ops/SCHEDULES.md` is the register: a job not listed there does not officially exist | | | |
 
 ## Copy videos to other storage
 `python3 scripts/export_video.py library OUT` (or `video <folder> OUT`): the Master Library layout, with MANIFEST.csv to
@@ -43,5 +45,6 @@ Upload only after Albert approves the finished video and thumbnail. Public uploa
 | YouTube "confirm you're not a bot" | cloud IP blocked from video pages | the research tools read list pages only (pipeline/research/README.md) |
 | seam_stills.py "need WORK/hook_v.mp4 or hook_durs" | pages not built | run `render_video.py VIDEO WORK --stills` first |
 
-## Handing off to an AI without repo access
-`bash scripts/handoff.sh youtube-studio` builds HANDOFF_BUNDLE.md. It is never committed: rebuild it every time, and check its header commit matches `git log -1`.
+## Where we are, and handing off
+- **Start every session with `python3 scripts/state.py show`** (at most 60 lines, generated from the engine and git). `python3 scripts/state.py write` regenerates the session file, its state.json, the Now block of STATE.md and content/BOARD.md; `python3 scripts/state.py check` passes only when they are current in content (never by file time).
+- **AI without repo access:** `bash scripts/handoff.sh youtube-studio` builds HANDOFF_BUNDLE.md (about 13,000 words; `--full` for everything). It is never committed: rebuild it every time and check the commit in its header. The last line must read "END OF BUNDLE (N words ...)". Work that comes back goes through `continuity/INTAKE.md`.

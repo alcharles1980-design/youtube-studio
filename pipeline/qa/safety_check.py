@@ -14,6 +14,7 @@ Why each check exists (YouTube pages read 13 Dec 2026; links in channel/POLICY.m
 - YouTube can set a video to "made for kids" itself; that removes comments, end screens and personalised ads.
 - We never give advice and never promise returns (channel/POLICY.md "Money topics")."""
 import json, pathlib, re, sys
+from collections import OrderedDict
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'pipeline/publish'))
@@ -43,6 +44,16 @@ PERSONA = [rf"\b(i am|i'm|i was|i work(ed)? as) an? {ROLE}\b",
 PROMISE = [r"\bguaranteed\b", r"\bget rich\b", r"\brisk[- ]free\b", r"\bcan'?t lose\b", r"\bto the moon\b", r"\bpassive income\b",
            r"\bdouble your money\b", r"\bfinancial freedom\b", r"\bsecret they don'?t want you to know\b"]
 LEGAL = r"\b(fraud\w*|criminal\w*|crook\w*|thie(f|ves)|stole|stolen|steal\w*|scam\w*|con ?man|con artist|liar|lied|lying|guilty|convict\w*|charged|indict\w*|alleg\w*|accus\w*|ponzi|embezzl\w*|brib\w*|insider trading|launder\w*|swindl\w*|cheat\w*)\b"
+# (added 14 Dec 2026, setup review 10 finding F2) the wider list: matters about a named person or company that the record may not support. Seeing a sentence is
+# not a failure: each one must then meet the rules in main() section 5 (a ledger row with a saved primary source, sensitive: true, neutral attribution, no stronger word than the source).
+LEGAL_MORE = (r"\b(investigat\w*|probe[sd]?|probing|violat\w*|lawsuits?|sued|sues|suing|material weakness\w*|misconduct|allegations?|arrest\w*|sentenc\w*|illegal\w*|unlawful\w*|"
+              r"broke (the|u\.?s\.?|federal|securities|\w+) law|break (the|u\.?s\.?) law|fined|fines? of|a fine|misled|mislead\w*|defraud\w*|cooked (the|its|his|their) books|"
+              r"wrongdoing|liable|perjur\w*|subpoena\w*|whistleblow\w*|under oath)\b")
+# softer words that are often just the story (a CEO resigned, a claim settled, a firm went bankrupt): the sentence is SEEN and listed (WARN), but needs no ledger row
+LEGAL_WEAK = r"\b(resign\w*|reinstat\w*|settle[sd]?|settlements?|affairs?|fired|ousted|forced out|hid|hidden|conceal\w*|bankrupt\w*|insolven\w*|recall\w*)\b"
+LEGAL_ALL = "(?:" + LEGAL + ")|(?:" + LEGAL_MORE + ")"
+ATTRIBUTION = r"\b(the (filing|report|10-?[kq]|8-?k|release|ruling|complaint|court (said|ruled|found))|(filing|report|release|10-?[kq])['’]s|says|said|states?|stated|according to|reports?|reported|disclosed?|discloses|calls? (it|them)|ruled)\b"
+STRONG = r"\b(broke|break|breaks|violated|violates|illegal\w*|unlawful\w*|defraud\w*|misled|lied|fraud\w*|stole|criminal\w*|guilty|cooked|cheat\w*|crimes?)\b"
 SENSITIVE = r"\b(dead|death|dies|died|dying|funeral\w*|obituar\w*|passed away|passing of|tragedy|tragic|kill\w*|suicide|murder\w*|shoot\w*|shot|terror\w*|war|bomb\w*|rape\w*|abus\w*|drug\w*|cocaine|heroin|overdose\w*|sex\w*|nude\w*|porn\w*)\b"
 POLITICS = r"\b(democrat\w*|republican\w*|trump|biden|harris|obama|election\w*|tariffs?|left[- ]wing|right[- ]wing|liberals?|conservatives?|socialis\w*|communis\w*|immigra\w*|abortion)\b"
 OWN_VIEW = r"\b(our (own )?(arithmetic|view|sums|maths?|calculation|estimate|analysis|reading|take)|in our view|we (worked|added|ran|did) (it|the numbers|the sums|this|that)( out| up)?)\b"
@@ -69,8 +80,45 @@ def read_script(path):
     return spoken, '\n'.join(sources), text
 
 
+def ledger_rows(v):
+    f = v / 'claims.yaml'
+    if not f.exists(): return []
+    try:
+        import yaml
+        return [c for c in ((yaml.safe_load(f.read_text()) or {}).get('claims') or []) if isinstance(c, dict)]
+    except Exception: return []
+
+
+def _n(t): return ' '.join(re.sub(r"[^a-z0-9' ]+", ' ', str(t).lower().replace('\u2019', "'")).split())
+
+
+def supports(sentence, snippet):
+    """A ledger row's `says` snippet supports a spoken sentence when one holds the other (compared as lower-case words)."""
+    a, b = _n(sentence), _n(snippet)
+    return bool(a and b and len(b.split()) >= 3 and (a in b or b in a))
+
+
+CLAUSE_SPLIT = re.compile(r',\s+(?:and|but|so|while|though|which|yet)\s+|;\s+|:\s+|\s+(?:\u2014|--)\s+')       # the parts of one sentence that can carry different claims
+STOP = set('the a an and or of to in on at is are was were be been it its that this for with by as from he his she her they their than then so but not no'.split())
+
+
+def _nearest_sensitive(rows, clause, word):
+    """The `sensitive: true` rows whose own words (fact, says, quote) hold the trouble word and share the most plain words with the clause: where the clause's `says` belongs."""
+    cw = {w for w in _n(clause).split() if w not in STOP and len(w) > 2}; scored = []
+    for r in rows:
+        if r.get('sensitive') is not True: continue
+        text = _n(' '.join([str(r.get('fact', '')), str(r.get('quote', ''))] + [str(x) for x in (r.get('says') or [])]))
+        if word[:6] not in text: continue
+        scored.append((-len(cw & set(text.split())), str(r.get('id'))))
+    return [i for _, i in sorted(scored)[:2]]
+
+
+ABBR = re.compile(r'\b(U\.S|U\.K|U\.N|Inc|Corp|Co|Ltd|St|Mr|Mrs|Ms|Dr|vs|No|approx|e\.g|i\.e)\.(?=\s+[a-z\d(])|\b(U\.S|U\.K)\.(?=\s)')
+
+
 def sentences(par):
-    return [s.strip() for s in re.split(r'(?<=[.!?])["”\'’)\]]*\s+', par) if s.strip()]      # also after a closing quote mark
+    par = re.sub(r'\b(U)\.(S|K|N)\.', lambda m: f'{m.group(1)}\x00{m.group(2)}\x00', par)       # U.S. is not the end of a sentence
+    return [s.strip().replace('\x00', '.') for s in re.split(r'(?<=[.!?])["”\'’)\]]*\s+', par) if s.strip()]      # also after a closing quote mark
 
 
 def hits(patterns, text):
@@ -124,12 +172,53 @@ def main(folder, as_json=False):
     angle = re.search(r'\*\*Original angle[^*\n]*\*\*:?[ \t]*(.*)', brief)
     add('PASS' if angle and len(angle.group(1).strip()) > 20 else 'WARN', 'brief.md says what this video adds that others do not ("Original angle")')
 
-    # 5. accusations: every such word must match the court or regulator record (blueprint 6, RULES R5)
-    legal = hits(LEGAL, talk)
-    if legal:
-        add('WARN', f'{len(legal)} sentence(s) use accusation words: confirm each matches the record (convicted / charged / alleged / settled) and has a Sources line:')
-        for s in legal[:25]: add('WARN', f'   "{s[:150]}"')
-    else: add('PASS', 'no accusation words (fraud, stole, convicted, alleged ...) in the narration')
+    # 5. accusations: every such word must match the court or regulator record (blueprint 6, RULES R5).
+    # Setup review 10 (F2, 14 Dec 2026): the old list missed all nine sentences of chapter 7 (a board investigation of a named living person). Now every sentence with
+    # an accusation-type word (LEGAL_ALL: investigation, resigned, violation, lawsuit, material weakness, misconduct, probe, fined, sued ...) is SEEN, and each must have:
+    # a ledger row that supports it, with a saved primary source (ACCUSATION-NO-ROW / NO-SOURCE), `sensitive: true` on that row (NOT-SENSITIVE), neutral attribution
+    # in the sentence or its chapter (NO-ATTRIBUTION), and no word stronger than the source's (STRONGER: a WARN for Albert, never an edit).
+    rows = ledger_rows(v)
+    seen = [(sec, s_) for sec, _, t in spoken for s_ in sentences(t) if re.search(LEGAL_ALL, s_, re.I)]
+    weak = [s_ for sec, _, t in spoken for s_ in sentences(t) if re.search(LEGAL_WEAK, s_, re.I) and not re.search(LEGAL_ALL, s_, re.I)]
+    for s_ in weak: add('WARN', f'ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: "{s_[:130]}"')
+    if seen:
+        add('WARN', f'{len(seen)} sentence(s) carry accusation-type words (investigation, lawsuit, violation, resigned, fined ...): each is checked below against the ledger; the compliance review reads every one (RULES R5, POLICY)')
+        chapter = {}
+        for sec, _, t in spoken: chapter.setdefault(sec, []).append(t)
+        for sec, s_ in seen:
+            tag = f'"{s_[:110]}"'
+            # R23 (15 Dec 2026): the row must support the CLAUSE that carries the trouble word, not just any part of the sentence. A row for the fiscal year end ("Its financial
+            # year ends on 31 January 2027", c198) sits in the same sentence as "and the second is the board's investigation" but says nothing about the investigation.
+            clauses = [c for c in CLAUSE_SPLIT.split(s_) if re.search(LEGAL_ALL, c, re.I)] or [s_]
+            sup = []; missing = False
+            for c in clauses:
+                cs = [r for r in rows if any(supports(c, sn) for sn in (r.get('says') or []))]
+                if not cs:
+                    missing = True; w = re.search(LEGAL_ALL, c, re.I).group(0).lower()
+                    others = [str(r.get('id')) for r in rows if any(supports(s_, sn) for sn in (r.get('says') or []))]
+                    near = _nearest_sensitive(rows, c, w)
+                    add('FAIL', f'ACCUSATION-NO-ROW: no ledger row supports the clause "{c.strip()[:90]}" (it carries "{w}") of {tag}' + (f'; {", ".join(others)} covers only another part of the sentence' if others else '')
+                        + f'. Remedy (source-researcher): add the clause\'s words, exactly as the script has them, to the `says` of the sensitive row that holds this matter ({" or ".join(near) if near else "a primary row with its saved source"}), or give it a new primary row with `sensitive: true`; do not mark an unrelated row sensitive')
+                sup += [r for r in cs if r not in sup]
+            if missing: continue
+            if not any(str(r.get('kind')) == 'primary' and r.get('saved') and (v / str(r['saved'])).exists() for r in sup):
+                add('FAIL', f'ACCUSATION-NO-SOURCE: {tag} rests on {", ".join(str(r.get("id")) for r in sup)}, but none is kind: primary with a saved source file that exists (a link alone can disappear)')
+            if not any(r.get('sensitive') is True for r in sup): add('FAIL', f'ACCUSATION-NOT-SENSITIVE: {tag} rests on {", ".join(str(r.get("id")) for r in sup)}; no row says `sensitive: true`, so the re-check dates and the compliance list never see it')
+            if not re.search(ATTRIBUTION, s_, re.I) and not re.search(ATTRIBUTION, ' '.join(chapter.get(sec, [])), re.I):
+                add('FAIL', f'ACCUSATION-NO-ATTRIBUTION: {tag} says it in the channel\'s own voice, with no "the filing says" / "NVIDIA\'s report says" in the sentence or its chapter')
+            src_words = ' '.join(str(r.get('quote', '')) for r in sup).lower()      # the source's own words only (a row's `fact` is our paraphrase)
+            for w in sorted({m_.group(0).lower() for m_ in re.finditer(STRONG, s_, re.I)}):
+                if w[:5] not in src_words: add('WARN', f'ACCUSATION-STRONGER: {tag} says "{w}", a stronger word than its source\'s own ({", ".join(str(r.get("id")) for r in sup)}): Albert decides; the script is not edited by this check')
+    elif not weak: add('PASS', 'no accusation-type words (fraud, convicted, alleged, investigation, lawsuit, violation ...) in the narration')
+    # (b) every spoken sentence that rests on a sensitive row is listed with its source line, for the compliance officer and Albert to read one by one
+    listed = 0
+    for sec, _, t in spoken:
+        for s_ in sentences(t):
+            sup = [r for r in rows if r.get('sensitive') is True and any(supports(s_, sn) for sn in (r.get('says') or []))]
+            if sup:
+                listed += 1
+                add('WARN', f'SENSITIVE-SENTENCE: "{s_[:120]}" <- {", ".join(str(r.get("id")) for r in sup)}; source: {str(sup[0].get("source", ""))[:110]}')
+    if rows and not listed and any(r.get('sensitive') is True for r in rows): add('WARN', 'SENSITIVE-SENTENCE: the ledger has `sensitive: true` rows but no spoken sentence matches their `says`: check the ledger against the script')
 
     # 6. words that can limit ads, in the title, thumbnails and the first 30 seconds
     first = ' '.join(t for sec, _, t in spoken if sec.lower().startswith('hook'))
@@ -179,7 +268,16 @@ def main(folder, as_json=False):
     # 10. real photos, footage, logos, music (RULES R6, channel/POLICY.md "Copyright")
     notes = ' '.join(n for _, n, _ in spoken)
     ph = sorted({x.group(0).lower() for x in re.finditer(PHOTO, notes, re.I)})
-    if ph: add('WARN', f'visual notes mention {", ".join(ph)}: only drawn pictures, public documents and our own screenshots (R6); no logos')
+    # Logos (channel/POLICY.md section E, "Added 14 Dec 2026"): a logo is allowed where Albert says so for THIS video, as an official file from a named source, unaltered,
+    # listed in the video's visuals/logos/SOURCES.md. A file listed there is a NOTE; a logo file that is not listed, or a logo mentioned with none listed, stays a WARN.
+    lg = v / 'visuals/logos'; srcs = (lg / 'SOURCES.md').read_text() if (lg / 'SOURCES.md').is_file() else ''
+    listed = sorted(f.name for f in lg.iterdir() if f.is_file() and f.name != 'SOURCES.md' and f.name in srcs) if lg.is_dir() else []
+    unlisted = sorted(f.name for f in lg.iterdir() if f.is_file() and f.name != 'SOURCES.md' and f.name not in srcs) if lg.is_dir() else []
+    for f in listed: add('NOTE', f'logo file {f} is listed in visuals/logos/SOURCES.md: allowed where Albert asked for it for this video (POLICY section E); check his words are in that file, the file is the official one, unaltered, and only names the company')
+    for f in unlisted: add('WARN', f'logo file visuals/logos/{f} is not listed in visuals/logos/SOURCES.md (source, date fetched, Albert\'s words): not allowed until it is (POLICY section E)')
+    ph_other = [x for x in ph if not (listed and re.fullmatch(r'logos?', x))]
+    if ph_other: add('WARN', f'visual notes mention {", ".join(ph_other)}: only drawn pictures, public documents and our own screenshots (R6); a company logo only as POLICY section E allows')
+    elif ph and listed: add('NOTE', 'visual notes mention a logo, and a logo file is listed in visuals/logos/SOURCES.md (POLICY section E)')
     mj = json.load(open(v / 'media.json')) if (v / 'media.json').exists() else {}
     music = [f for f in mj.get('files', {}) if re.search(r'music|song|track|\.mp3', f, re.I)]
     if music: add('WARN', f'music files listed ({", ".join(music)}): licence recorded? AI-made music must be disclosed to YouTube')

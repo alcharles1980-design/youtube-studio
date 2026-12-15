@@ -1,0 +1,9 @@
+{
+  "_note": "ONE machine-readable list of the headings a reviewer's report must hold, per review kind, kept beside the prompts (setup review round 2, R4). scripts/review.py save refuses a report with a part cut out. Every heading name below is written in the prompt named in 'prompt' (tests/test_review_structure.py checks it). 'findings_line': the report has an anchored line 'Findings: N' and N equals the number of numbered findings under the 'Findings' heading. 'scorecard': the Scorecard section has one line per criterion 1..N, each with a score 0-100 (the last criterion, fact integrity, PASS or FAIL). 'numbered': under the named heading, items 1..count each have a line.",
+  "cold": {"prompt": "cold_review_prompt.md", "headings": ["Findings", "Scorecard"], "findings_line": true, "scorecard": 7},
+  "fact": {"prompt": "fact_review_prompt.md", "headings": ["Findings", "Items", "Tool runs"], "findings_line": true},
+  "viewer": {"prompt": "value_review_prompt.md", "headings": ["The three promises", "What is theirs", "What I would tell a friend", "Still fuzzy", "Could not use or check", "Table"], "findings_line": false},
+  "pictures": {"prompt": "visual_review_prompt.md", "headings": ["Findings", "Improvement ideas", "Verdict"], "findings_line": true},
+  "opening": {"prompt": "visual_review_prompt.md", "headings": ["Findings", "Improvement ideas", "Verdict"], "findings_line": true},
+  "compliance": {"prompt": "compliance_review_prompt.md", "headings": ["Answers", "Findings"], "findings_line": true, "numbered": {"heading": "Answers", "count": 9}}
+}
