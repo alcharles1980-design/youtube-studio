@@ -3,17 +3,17 @@
 "p": 0,
 "s": 0,
 "sec": "Hook",
-"vis": "Newsprint; one bar grows past the top of the frame, counter slams to $215.9 BILLION; tag FISCAL 2026 = THE YEAR TO JANUARY 2026. Source: NVIDIA 10-K, fiscal 2026.",
-"text": "NVIDIA reported 215.9 billion dollars of sales for its fiscal 2026, the year to January 2026.",
-"say": "NVIDIA reported two hundred and fifteen point nine billion dollars of sales for its fiscal twenty twenty-six, the year to January twenty twenty-six."
+"vis": "Newsprint; two bars to scale, both inside the frame: the right one grows as the counter lands on $215.9 BILLION; tag YEAR TO JAN 2026. Source: NVIDIA 10-K, fiscal 2026.",
+"text": "In the year to January 2026, NVIDIA's sales came to 215.9 billion dollars.",
+"say": "In the year to January twenty twenty-six, NVIDIA's sales came to two hundred and fifteen point nine billion dollars."
 },
 {
 "p": 1,
 "s": 0,
 "sec": "Hook",
-"vis": "A tiny bar appears beside it: $6.9 BILLION, FISCAL 2017; stamp 31x. Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum.",
-"text": "That's 31 times what the same company sold nine years earlier.",
-"say": "That's thirty-one times what the same company sold nine years earlier."
+"vis": "The small bar on the left fills in: $6.9 BILLION, NINE YEARS BEFORE (FISCAL 2017); stamp 31x. Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum.",
+"text": "That's 31 times what it sold nine years before.",
+"say": "That's thirty-one times what it sold nine years before."
 },
 {
 "p": 2,
@@ -612,8 +612,8 @@
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Cards drop in one by one: COST OF THE ENDED ARM DEAL $1.35B, FISCAL 2023; GAMING SALES \u221227%; INVENTORY CHARGES $2.17B; GROSS MARGIN 64.9% TO 56.9%. Source: NVIDIA 10-K, fiscal 2023.",
-"text": "NVIDIA counted the money it lost on the deal as a cost in its fiscal 2023, the year to January 2023.",
-"say": "NVIDIA counted the money it lost on the deal as a cost in its fiscal twenty twenty-three, the year to January twenty twenty-three."
+"text": "NVIDIA counted the money it lost on the deal as a cost in the year to January 2023.",
+"say": "NVIDIA counted the money it lost on the deal as a cost in the year to January twenty twenty-three."
 },
 {
 "p": 46,

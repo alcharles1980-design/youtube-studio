@@ -201,7 +201,7 @@ claims:
 - id: c13
   fact: NVIDIA lost money every year from its start in 1993 through the first three quarters of 1997.
   says:
-  - "The company had lost money every year since it started, and that run of losses ended only in the last months of 1997"
+  - "All this time, the company had lost money every year since it started, and that run of losses ended only in the last months of 1997"
   used_in:
   - outline
   as_of: '1997-09-30'
@@ -272,7 +272,7 @@ claims:
   says:
   - "bought 63 and 31 percent of everything NVIDIA sold"
   - "though far less than in 1997"
-  - "Back then, two board makers bought almost everything it sold"
+  - "when two board makers bought almost everything it sold"
   used_in:
   - outline
   value: 63
@@ -373,7 +373,7 @@ claims:
 - id: c25
   fact: NVIDIA began shipping the GeForce 256 in August 1999 and called it "the world's first GPU" (NVIDIA's own claim, in its 10-K).
   says:
-  - "In August 1999 came the GeForce 256"
+  - "later that year came the GeForce 256"
   - "the world's first GPU"
   used_in:
   - outline
@@ -430,7 +430,7 @@ claims:
 - id: c29
   fact: 'Our sum: sales grew about 12 times in the four fiscal years after the IPO (fiscal 1999 to fiscal 2003).'
   says:
-  - "From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times"
+  - "In the four years after it listed, NVIDIA's sales grew about 12 times"
   used_in:
   - outline
   value: 12.1
@@ -442,8 +442,8 @@ claims:
   fact: 'NVIDIA began putting CUDA in front of programmers in November 2006, on the GeForce 8 chip: the first way to write ordinary C programs for its GPUs.'
   says:
   - "In November 2006"
-  - "NVIDIA brought out its GeForce 8 chip with something called CUDA"
-  - "for the first time, write programs in the C language"
+  - "NVIDIA brought out its GeForce 8 chip together with CUDA"
+  - "For the first time, the company said, programmers could write programs for its graphics chips in the C language"
   - "it came after CUDA in 2006"
   used_in:
   - outline
@@ -471,7 +471,7 @@ claims:
   fact: 'Huang''s own words (2023) on what the CUDA bet cost: years of poor results and doubtful shareholders.'
   says:
   - "We suffered many years of poor performance. Our shareholders were skeptical of CUDA and preferred we improve profitability"
-  - "shareholders, Huang said, were skeptical"
+  - "as Huang said, shareholders were skeptical"
   used_in:
   - outline
   as_of: '2023-05-27'
@@ -767,7 +767,7 @@ claims:
 - id: c54
   fact: 'Our sum: research spending over the six fiscal years 2007-2012, about 4.86 billion dollars.'
   says:
-  - "its research bill ran far ahead of its profit"
+  - "what it spent on research ran far ahead of its profit"
   used_in:
   - outline
   value: 4861000000
@@ -778,7 +778,7 @@ claims:
 - id: c55
   fact: 'Our sum: total profit over the same six fiscal years 2007-2012, about 1.98 billion dollars (two loss years included).'
   says:
-  - "then its profit over the same six years"
+  - "and then its profit over the same years"
   - "in two of those years NVIDIA lost money"
   used_in:
   - outline
@@ -790,7 +790,7 @@ claims:
 - id: c56
   fact: 'Our sum: in fiscal 2007-2012 NVIDIA spent about 2.5 dollars on research for every dollar of profit.'
   says:
-  - "We added up NVIDIA's research spending from fiscal 2007 to 2012"
+  - "We added up NVIDIA's research spending over the six years to January 2012"
   - "about 2 dollars and 50 cents on research for every dollar of profit"
   - "NVIDIA's research bill was about two and a half times its profit"
   used_in:
@@ -819,7 +819,7 @@ claims:
   fact: That network won the 2012 ImageNet contest with a 15.3% top-5 error rate; the second-best entry had 26.2%.
   says:
   - "AlexNet won that year's ImageNet contest"
-  - "Its error rate was 15.3 percent, against 26.2 percent for the next best entry"
+  - "with an error rate of 15.3 percent, against 26.2 percent for the next best entry"
   used_in:
   - outline
   value: 15.3
@@ -1076,8 +1076,8 @@ claims:
 - id: c76
   fact: 'Sales in the nine months to 25 Oct 2026: 293.7 billion dollars.'
   says:
-  - "In the first nine months of its fiscal 2027, to October 2026, NVIDIA's sales reached 293.7 billion dollars"
-  - "That's already more than in the whole of fiscal 2026"
+  - "In the nine months to October 2026, NVIDIA's sales reached 293.7 billion dollars"
+  - "already more than in the whole of the year before"
   used_in:
   - outline
   value: 293681000000
@@ -1161,7 +1161,7 @@ claims:
 - id: c82
   fact: 'Our sum: data centres were about 90% of sales in fiscal 2026, against 12% in fiscal 2017.'
   says:
-  - "In fiscal 2026, 90 percent of NVIDIA's sales came from data centres"
+  - "in the year to January 2026, 90 percent of their company's sales came from data centres"
   used_in:
   - outline
   value: 89.7
@@ -1182,7 +1182,7 @@ claims:
 - id: c84
   fact: In fiscal 2026 one direct customer bought 22% of everything NVIDIA sold, and another 14%.
   says:
-  - "In fiscal 2026, two direct customers bought 22 and 14 percent of all its sales"
+  - "In the year to January 2026, two direct customers bought 22 and 14 percent of all its sales"
   used_in:
   - outline
   value: 22
@@ -1783,7 +1783,7 @@ claims:
 - id: c130
   fact: 'Our sum: 56 cents of every sales dollar was profit in fiscal 2026.'
   says:
-  - "in fiscal 2026 NVIDIA kept 56 cents of every dollar of sales as profit"
+  - "in the last of those years NVIDIA kept 56 cents of every dollar of sales as profit"
   used_in:
   - outline
   value: 55.6
@@ -1794,7 +1794,7 @@ claims:
 - id: c131
   fact: 'Our sum: sales fell 7% in fiscal 2020 (from 11.7 to 10.9 billion), the first of two years the line did not go up.'
   says:
-  - "in the fiscal year the deal was announced, NVIDIA's own sales fell"
+  - "in the fiscal year the deal was announced, NVIDIA's sales fell"
   used_in:
   - outline
   value: -6.8
@@ -1875,9 +1875,9 @@ claims:
 - id: c139
   fact: 'Our sum: cash spent on buybacks over the ten fiscal years 2017-2026, about 96.6 billion dollars (none in fiscal 2020-2022).'
   says:
-  - "It covers every fiscal year from 2017 to 2026"
-  - "Add up every year from fiscal 2017 to 2026, and NVIDIA spent 96.6 billion dollars buying back its own shares"
-  - "From fiscal 2017 to 2026, the money it spent on buybacks"
+  - "it covers the ten years to January 2026"
+  - "Over the same ten years, those buybacks added up to 96.6 billion dollars"
+  - "Over these ten years, NVIDIA spent"
   used_in:
   - outline
   value: 96600000000
@@ -1888,7 +1888,7 @@ claims:
 - id: c140
   fact: 'Our sum: over those ten years buybacks were about 1.5 times research spending.'
   says:
-  - "the money it spent on buybacks was about one and a half times its research bill"
+  - "NVIDIA spent about one and a half times as much on buybacks as on research"
   used_in:
   - outline
   value: 1.48
@@ -1909,8 +1909,8 @@ claims:
 - id: c142
   fact: On 8 Nov 2026 the board began an independent investigation of Huang's relationship with a former executive of a customer, Megaspeed, and whether it broke US law or NVIDIA's policies.
   says:
-  - "On 8 November 2026, NVIDIA's board began an independent investigation"
-  - "NVIDIA's 10-Q is its quarterly report to the US regulator"
+  - "On the 8th, NVIDIA's board began an independent investigation"
+  - "In the quarterly report NVIDIA later filed with the US regulator"
   - "the investigation concerns Huang's relationship with a former executive of a customer, and whether it broke U.S. law or NVIDIA's own policies"
   used_in:
   - outline
@@ -1928,7 +1928,7 @@ claims:
   fact: The board received and accepted Huang's resignation on 11 Nov 2026, citing his "lack of candor" about those relationships (the 10-Q's date).
   says:
   - "In November 2026, the man who made the three bets stepped down and came back"
-  - "The board accepted his resignation on 11 November 2026"
+  - "The board accepted his resignation on the 11th"
   used_in:
   - outline
   as_of: '2026-11-11'
@@ -1988,7 +1988,7 @@ claims:
 - id: c147
   fact: On 22 Nov 2026 the board reinstated Huang as President, CEO and director, effective immediately, saying it was satisfied about his candor and his ability to lead (the 10-Q's date).
   says:
-  - "Then, on 22 November 2026, NVIDIA's board voted unanimously to reinstate him"
+  - "Then, on the 22nd, the board voted unanimously to reinstate him"
   used_in:
   - outline
   as_of: '2026-11-22'
@@ -2087,7 +2087,7 @@ claims:
 - id: c154
   fact: NVIDIA reported material weaknesses in its internal control over financial reporting; the 10-Q's first two items are about tone at the top and senior managers not reporting relationships.
   says:
-  - "the company also reported weaknesses in its financial controls"
+  - "also reported weaknesses in NVIDIA's financial controls"
   used_in:
   - outline
   as_of: '2026-10-25'
@@ -2225,7 +2225,7 @@ claims:
 - id: c163
   fact: The 10-Q for the quarter to 25 Oct 2026 was signed on 9 Dec 2026, after a late-filing notice on 4 Dec.
   says:
-  - "In the 10-Q, which NVIDIA signed on 9 December 2026"
+  - "That same report, signed on 9 December 2026"
   used_in:
   - outline
   as_of: '2026-12-09'
@@ -2295,7 +2295,7 @@ claims:
 - id: c168
   fact: NVIDIA warns its position will be further harmed if customers develop their own solution.
   says:
-  - "It says those rules have already harmed its position"
+  - "The company says those rules have already harmed its position"
   - "Over the long term, it warns, the harm will grow in several cases"
   - "if customers develop their own internal solution"
   used_in:
@@ -2328,7 +2328,7 @@ claims:
   fact: 'NVIDIA''s own description (fiscal 2026 10-K): the GPU''s parallel processing, on tens of thousands of computing cores, is what deep learning needs.'
   says:
   - "NVIDIA calls that parallel processing"
-  - "the kind of AI that learns from large amounts of data"
+  - "AI that learns from large amounts of data"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2343,7 +2343,7 @@ claims:
 - id: c171
   fact: 'NVIDIA: its GPUs excel at parallel workloads such as training and running neural networks (fiscal 2026 10-K).'
   says:
-  - "Training an AI is the same many-sums-at-once work"
+  - "Training an AI is the same work of many small sums at once"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2419,7 +2419,6 @@ claims:
   fact: 'The 2012 paper: the network was too big for one graphics card, so they split it across two.'
   says:
   - "because the network was too big for one card, they split it across both"
-  - "Back in 2012, AlexNet had been too big for one graphics card, and its makers had split it across two"
   used_in:
   - outline
   as_of: '2012-12-31'
@@ -2593,7 +2592,7 @@ claims:
 - id: c189
   fact: 'Our sum: data centres were about 5% of sales in fiscal 2014.'
   says:
-  - "data centres still brought in only a small slice of NVIDIA's sales"
+  - "In the first full year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales"
   used_in:
   - outline
   value: 4.8
@@ -2684,8 +2683,7 @@ claims:
 - id: c198
   fact: Fiscal 2027 is a 53-week year ending on the last Sunday in January, that is Sunday 31 Jan 2027; its fourth quarter has 14 weeks.
   says:
-  - "the year still has a quarter to run"
-  - "That year ends on 31 January 2027"
+  - "Its financial year ends on 31 January 2027"
   used_in:
   - outline
   as_of: '2027-01-31'
@@ -2843,7 +2841,7 @@ claims:
 - id: c209
   fact: On 5 Mar 2000 NVIDIA agreed with Microsoft to develop graphics chips for a Microsoft product then under development; Microsoft was to pay 200 million dollars in advance in April 2000.
   says:
-  - "On 5 March 2000, Microsoft agreed to pay NVIDIA 200 million dollars in advance"
+  - "On 5 March 2000, it agreed to pay NVIDIA 200 million dollars in advance"
   - "for a licence to NVIDIA's technology"
   used_in:
   - outline
@@ -2928,7 +2926,7 @@ claims:
 - id: c215
   fact: 'Huang''s words that day: two transitions at once, accelerated computing and generative AI; supply being raised to meet "surging demand".'
   says:
-  - "Three months later, on 24 May 2023, Huang said the computer industry was going through"
+  - "Three months later, Huang said the computer industry was going through"
   - "two simultaneous transitions"
   - "accelerated computing and generative AI"
   used_in:
@@ -3145,7 +3143,7 @@ claims:
 - id: c231
   fact: '5 Apr 2016: NVIDIA unveiled the DGX-1, which it called the world''s first deep learning supercomputer: a complete system with hardware and software, on sale in the US from June 2016.'
   says:
-  - "On 5 April 2016, NVIDIA unveiled the DGX-1, a machine for deep learning"
+  - "on 5 April 2016, NVIDIA unveiled the DGX-1"
   - "the world's first deep learning supercomputer"
   - "the DGX-1 in 2016"
   used_in:
@@ -3161,7 +3159,7 @@ claims:
 - id: c232
   fact: Huang at the DGX-1 launch, 5 Apr 2016.
   says:
-  - "Huang, NVIDIA's co-founder and chief executive, said that day"
+  - "Huang said that day"
   - "Artificial intelligence is the most far-reaching technological advancement in our lifetime"
   used_in:
   - outline
@@ -3175,7 +3173,7 @@ claims:
 - id: c233
   fact: '11 Mar 2019: NVIDIA announced it would buy Mellanox for 125 dollars a share in cash, an enterprise value of about 6.9 billion dollars, during fiscal 2020, the year its sales fell 7% (c131).'
   says:
-  - "NVIDIA announced it had agreed to buy Mellanox"
+  - "NVIDIA announced that it had agreed to buy Mellanox"
   used_in:
   - outline
   value: 6900000000
@@ -3205,7 +3203,7 @@ claims:
 - id: c235
   fact: 'The fiscal 2026 10-K: Huang has been President, CEO and a director since NVIDIA began in 1993 (until the November 2026 events, c143-c148).'
   says:
-  - "with Huang still its chief executive"
+  - "Huang was still chief executive in November 2006"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -3219,7 +3217,7 @@ claims:
 - id: c236
   fact: '22 Feb 2023 (the fiscal 2023 results): Huang says AI is "at an inflection point" and he sees accelerated interest in generative AI from startups to major enterprises.'
   says:
-  - "On 22 February 2023, NVIDIA reported that year's results"
+  - "NVIDIA reported that year's results on 22 February 2023"
   - "its sales for the last three months were down on a year earlier"
   - "AI is at an inflection point"
   used_in:
@@ -3235,8 +3233,8 @@ claims:
 - id: c237
   fact: 'Same day: Huang names "generative AI and large language models", and NVIDIA''s H100 AI supercomputer "in full production".'
   says:
-  - "He pointed to generative AI and large language models, and said NVIDIA's new AI supercomputer was in full production"
-  - "That machine was built around the H100"
+  - "He pointed to generative AI and large language models, and said NVIDIA's AI supercomputer"
+  - "built around the H100"
   used_in:
   - outline
   as_of: '2023-02-22'
@@ -3292,9 +3290,9 @@ claims:
 - id: c241
   fact: 'Gaming sales in fiscal 2023 fell 27% to 9.07 billion dollars: partners were left with too much stock as the economy changed, so NVIDIA cut prices for them and shipped fewer chips.'
   says:
-  - "The partners who sell NVIDIA's gaming cards were left with too much stock as the economy changed"
-  - "So NVIDIA offered them special pricing and shipped them fewer chips"
-  - "its old business sagged"
+  - "As the economy changed, the partners who sell its gaming cards were left with too much stock"
+  - "so NVIDIA offered them special pricing and shipped them fewer chips"
+  - "its old business was sagging too"
   used_in:
   - outline
   value: 27
@@ -3398,8 +3396,8 @@ claims:
 - id: c249
   fact: '13 Sep 2020: NVIDIA and SoftBank announced a definitive agreement for NVIDIA to buy Arm from SoftBank (SoftBank Group and its Vision Fund) in a deal valued at 40 billion dollars, paid in NVIDIA shares and cash.'
   says:
-  - "On 13 September 2020, NVIDIA went after a deal far bigger than Mellanox"
-  - "It agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars"
+  - "NVIDIA then went after something far bigger than Mellanox"
+  - "On 13 September 2020, it agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars"
   used_in:
   - script
   value: 40000000000
@@ -3463,7 +3461,7 @@ claims:
 - id: c253
   fact: 'Our check: fiscal 2023 was the first year in NVIDIA''s market tables (which start in fiscal 2014) in which data-centre sales were bigger than gaming sales; that year data centres led by 5.9 billion dollars.'
   says:
-  - "data centres outsold gaming for the first time in NVIDIA's market figures"
+  - "for the first time in NVIDIA's market figures"
   used_in:
   - script
   value: 5938000000
@@ -3475,7 +3473,7 @@ claims:
 - id: c254
   fact: 'Mellanox in its own words (2019): a supplier of Ethernet and InfiniBand "interconnect" products (adapters, switches, software and chips) that link servers and storage and make data centres faster.'
   says:
-  - "Mellanox made the networking equipment that links computers inside a data centre"
+  - "which made the networking equipment that links computers inside a data centre"
   used_in:
   - script
   as_of: '2019-03-11'
@@ -3489,7 +3487,7 @@ claims:
 - id: c255
   fact: The 2012 paper published its GPU code at a web address named "cuda-convnet"; the paper's text never mentions CUDA otherwise and never calls the GTX 580 a gaming or consumer card.
   says:
-  - "published it under the name cuda-convnet"
+  - "published it as cuda-convnet"
   used_in:
   - script
   as_of: '2012-12-31'
@@ -3503,7 +3501,7 @@ claims:
 - id: c256
   fact: 'Plain gloss of a graphics "standard" (API), in the 1999 prospectus''s own words: Microsoft''s Direct3D is an application programming interface (API), a software standard that games are written to; NVIDIA''s drivers translate between that API and its chip.'
   says:
-  - "a standard is the set of software instructions that games are written for"
+  - "the industry's standard, the set of software instructions that games are written for"
   - "it was built for Microsoft's Direct3D"
   used_in:
   - script
@@ -3548,8 +3546,8 @@ claims:
 - id: c259
   fact: In 1993 Huang lived near that Denny's with his wife and children (NVIDIA blog, 2023).
   says:
-  - "Huang lived nearby with his wife and children"
-  - "The place suited them, he said"
+  - "Huang lived nearby, with his wife and children"
+  - "The place suited them because, as he put it"
   used_in:
   - script
   as_of: '1993-12-31'
@@ -3591,7 +3589,7 @@ claims:
 - id: c262
   fact: In fiscal 2023 NVIDIA began shipping its first Hopper chip, the H100, which it called ideal for large language models.
   says:
-  - "the H100, NVIDIA's new flagship chip"
+  - "the H100, its new flagship chip"
   - "in the year to January 2023"
   used_in:
   - script
@@ -3606,7 +3604,7 @@ claims:
 - id: c263
   fact: 'The date the Mellanox deal was announced: 11 March 2019 (the agreement had been signed the day before, 10 March 2019: c73).'
   says:
-  - "on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox"
+  - "In March 2019, NVIDIA announced that it had agreed to buy Mellanox"
   - "Mellanox in 2019"
   used_in:
   - script
@@ -3621,7 +3619,7 @@ claims:
 - id: c264
   fact: 'The period of the cloud-providers fact: the fourth (last) quarter of fiscal 2024, i.e. the quarter to 28 January 2024.'
   says:
-  - "By the last quarter of fiscal 2024"
+  - "By the three months to January 2024"
   used_in:
   - script
   as_of: '2024-01-28'
@@ -3635,7 +3633,7 @@ claims:
 - id: c265
   fact: 'The date NVIDIA and SoftBank called off the Arm purchase: 8 February 2022, "because of significant regulatory challenges" (amounts: c251).'
   says:
-  - "On 8 February 2022, the two sides called the deal off"
+  - "the two sides called it off on 8 February 2022"
   - "because of significant regulatory challenges"
   used_in:
   - script
@@ -3674,7 +3672,7 @@ claims:
 - id: c268
   fact: 'NVIDIA and Mellanox''s joint release, 11 Mar 2019: future data centres will be giant compute engines of tens of thousands of computers (compute nodes), designed together with the interconnects that join them.'
   says:
-  - "Nodes are computers, and fabrics are networks"
+  - "connect vast numbers of fast computers over intelligent networks"
   used_in:
   - outline
   as_of: '2019-03-11'
@@ -3688,8 +3686,7 @@ claims:
 - id: c269
   fact: 'Huang, 11 Mar 2019, on buying Mellanox: meeting the demand needs designs that connect vast numbers of fast computers over networking to form one giant data-centre-scale compute engine.'
   says:
-  - "Meeting that demand, he said, would take designs that"
-  - "connect vast numbers of fast computing nodes over intelligent networking fabrics"
+  - "Meeting that demand, he said, would take designs that connect vast numbers of fast computers over intelligent networks"
   used_in:
   - outline
   as_of: '2019-03-11'
@@ -3730,7 +3727,7 @@ claims:
 - id: c272
   fact: 'NVIDIA''s market figures (revenue by market platform, Datacenter shown apart from Gaming) go back to fiscal 2014, the earliest year in the market table of the fiscal 2016 10-K, the earliest such table we keep.'
   says:
-  - "which go back to fiscal 2014"
+  - "which go back to the year to January 2014"
   used_in:
   - script
   as_of: '2016-03-17'
