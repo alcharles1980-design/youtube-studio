@@ -1,0 +1,5 @@
+{
+ "respell": {"GEICO's": "Guy-co's", "GEICO": "Guy-co", "General Re": "General Ree"},
+ "after": {"Geicos": "Guy-co's"},
+ "splitter": "v1"
+}

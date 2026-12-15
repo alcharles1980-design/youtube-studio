@@ -19,7 +19,7 @@ def words(s):
         out.append(x)
     return out
 
-def nums(s):
+def nums_seq(s):
     """Every number as digits (13 Dec 2026: a take said "$76 billion" for "$176 billion" and the word check, which
     treats all numbers as '#', missed it). Spoken-out numbers in Whisper's text are rare; it writes digits."""
     s = re.sub(r'(\d)\s*,\s*(?=\d{3}\b)', r'\1', s)   # Whisper writes "$10 ,000"
@@ -29,19 +29,34 @@ def nums(s):
     s = re.sub(r'(\d+) dollars? and (\d{1,2}) cents?', lambda m: f'{m.group(1)}.{int(m.group(2)):02d}', s)   # "$11.50"
     s = s.replace(',', '')
     s = re.sub(r'(\d)\s*\.\s*(\d)', r'\1.\2', s)
-    return sorted(re.findall(r'\d+(?:\.\d+)?', s))
+    s = re.sub(r'(\d+(?:\.\d+)?)\s*(thousand|million|billion|trillion)\b', lambda m: format((Decimal(m.group(1)) * SCALE[m.group(2).lower()]).normalize(), 'f'), s, flags=re.I)
+    return re.findall(r'\d+(?:\.\d+)?', s)
+
+
+def nums(s):
+    """The numbers of a text as digits, sorted (the same numbers in any order)."""
+    return sorted(nums_seq(s))
 
 ONES = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
 TENS = {w: 10 * (i + 2) for i, w in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split())}
-NUMWORDS = set(ONES) | set(TENS) | {'hundred', 'thousand', 'and', 'point', 'oh', 'a'}
+ORD = {w: i + 1 for i, w in enumerate('first second third fourth fifth sixth seventh eighth ninth'.split())}
+ORD.update({w: 10 + i for i, w in enumerate('tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split())})
+ORD.update({'twentieth': 20, 'thirtieth': 30, 'fortieth': 40, 'fiftieth': 50, 'sixtieth': 60, 'seventieth': 70, 'eightieth': 80, 'ninetieth': 90})
+DEC = {w: 10 * (i + 2) for i, w in enumerate('twenties thirties forties fifties sixties seventies eighties nineties'.split())}   # "the nineties", "nineteen sixties"
+from decimal import Decimal
+SCALE = {'thousand': Decimal(10) ** 3, 'million': Decimal(10) ** 6, 'billion': Decimal(10) ** 9, 'trillion': Decimal(10) ** 12}
+NUMWORDS = set(ONES) | set(TENS) | set(ORD) | set(DEC) | {'hundred', 'thousand', 'million', 'billion', 'trillion', 'and', 'point', 'oh', 'a', 'half'}
 
 def _group(tk, i):
     """A group below 100 starting at tk[i]: (value, next index) or None. Tens + ones merge ('thirty one'); a teen or a lone ones/tens stands alone."""
     if i >= len(tk): return None
     if tk[i] in TENS:
         if i + 1 < len(tk) and tk[i + 1] in ONES and 1 <= ONES[tk[i + 1]] <= 9: return TENS[tk[i]] + ONES[tk[i + 1]], i + 2
+        if i + 1 < len(tk) and tk[i + 1] in ORD and 1 <= ORD[tk[i + 1]] <= 9: return TENS[tk[i]] + ORD[tk[i + 1]], i + 2      # "twenty second", "thirty first"
         return TENS[tk[i]], i + 1
     if tk[i] in ONES: return ONES[tk[i]], i + 1
+    if tk[i] in ORD: return ORD[tk[i]], i + 1
+    if tk[i] in DEC: return DEC[tk[i]], i + 1
     return None
 
 def _cardinal(tk, i):
@@ -50,10 +65,15 @@ def _cardinal(tk, i):
     n = len(tk)
     if tk[i] == 'a':
         if i + 1 < n and tk[i + 1] in ('hundred', 'thousand'): tk = tk[:i] + ['one'] + tk[i + 1:]
+        elif i + 1 < n and tk[i + 1] in ('million', 'billion', 'trillion'): return '1', i + 1       # "a million": the scale word stays in the text
         else: return None
     g = _group(tk, i)
     if g is None: return None
     val, j = g
+    if val >= 10 and val < 100 and j < n and tk[j] in DEC: return str(val * 100 + DEC[tk[j]]), j + 1      # "nineteen sixties" -> 1960
+    if 1 <= val <= 9 and tk[i] in ONES and j < n and tk[j] in TENS:
+        g3 = _group(tk, j)                                    # "one twenty-eight" for 128, "two fifty-six" for 256
+        if g3 and g3[0] >= 10 and g3[0] < 100: return str(val * 100 + g3[0]), g3[1]
     if j < n and tk[j] not in ('hundred', 'thousand'):     # a year: two pairs
         if val >= 10:
             if tk[j] == 'oh' and j + 1 < n and tk[j + 1] in ONES and 1 <= ONES[tk[j + 1]] <= 9: return str(val * 100 + ONES[tk[j + 1]]), j + 2
@@ -68,6 +88,7 @@ def _cardinal(tk, i):
         g2 = _group(tk, k)
         if g2 and (tk[j - 1] in ('hundred', 'thousand')) and g2[0] < 100: cur += g2[0]; j = g2[1]
     out = str(total + cur)
+    if j + 2 < n + 0 and tk[j:j + 3] == ['and', 'a', 'half']: return out + '.5', j + 3          # "three and a half"
     if j < n and tk[j] == 'point' and j + 1 < n and tk[j + 1] in ONES and ONES[tk[j + 1]] < 10:
         d = ''; j += 1
         while j < n and tk[j] in ONES and ONES[tk[j]] < 10: d += str(ONES[tk[j]]); j += 1
@@ -90,10 +111,14 @@ def words_to_digits(s):
                 else: break
             res, k, last = [], 0, i
             while k < len(words):
-                c = _cardinal(words, k) if words[k] not in ('and', 'point', 'oh') else None
+                if words[k] == 'point' and k + 1 < len(words) and words[k + 1] in ONES and ONES[words[k + 1]] < 10:     # "point seven nine" for 0.79
+                    d, m_ = '', k + 1
+                    while m_ < len(words) and words[m_] in ONES and ONES[words[m_]] < 10: d += str(ONES[words[m_]]); m_ += 1
+                    res.append((idx[k], idx[m_ - 1], '0.' + d)); k = m_; continue
+                c = _cardinal(words, k) if words[k] not in ('and', 'point', 'oh', 'half') else None
                 if c is None: k += 1; continue
                 txt, nk = c
-                if words[k:nk] in (['one'],): k = nk; continue          # the pronoun
+                if words[k:nk] in (['one'],) and not (nk < len(words) and words[nk] in SCALE and words[nk] != 'thousand'): k = nk; continue          # the pronoun (but "one million" is a number)
                 res.append((idx[k], idx[nk - 1], txt)); k = nk
             pos = i
             for a, b, txt in res:
@@ -103,14 +128,30 @@ def words_to_digits(s):
             out.append(toks[i]); i += 1
     return ''.join(out)
 
+CODE = re.compile(r"\b[A-Za-z]+-?\d+[A-Za-z]*\b")    # NV1, H100, DGX-1, GB200: product codes the voice spells out by the video's pronounce.json, not numbers said as numbers
+def _same(w, h):
+    """A script number and a heard one are the same number; a four-figure decade ('1990') is also heard as 'the nineties' ('90')."""
+    return w == h or (len(w) == 4 and w.endswith('0') and h == w[2:] and '.' not in w)
+
 def number_check(script_text, heard):
-    """NUMBER? gate (review 05 #2): every number the script says must be heard, whether the transcript wrote it as digits or as words.
-    Returns (bad, missing): the script's numbers (as digits, from the text with its number words turned into digits too) that the
-    transcript does not have in the same count. A number heard but not in the script is not a fault. Nothing heard as a number
-    when the script has one is a fault (a dropped number)."""
-    want = nums(words_to_digits(script_text))
-    hn = nums(words_to_digits(heard)); hn += [x.split('.')[0] for x in hn if '.' in x]   # "11 dollars and three eighths" heard as "$11.38"
-    missing = [x for x in sorted(set(want)) if want.count(x) > hn.count(x)]
+    """NUMBER? gate (review 05 #2, round 2): every number the script says must be heard, IN ORDER, whether the transcript wrote digits or words.
+    Words heard as numbers count (ordinals 'the eighth', decades 'the nineties', 'three and a half', 'a million', 'one twenty-eight' for 128).
+    Product codes that start with letters (NV1, H100, DGX-1) are not numbers said. Returns (bad, missing): the script's numbers that are not heard in the script's order
+    (swapped numbers fail: '31 percent in 13 days' for '13 percent in 31 days'), and a number of 10 or more that is heard more often than the script has it
+    (a doubled '31 31 times', listed as 'N (heard twice)'). A number heard but not in the script is otherwise not a fault; nothing heard when the script has one is."""
+    want = nums_seq(words_to_digits(CODE.sub(' ', script_text)))
+    hn = []
+    for x in nums_seq(words_to_digits(heard)):
+        if '.' in x: hn.append(x.split('.')[0])      # "11 dollars and three eighths" heard as "$11.38"
+        hn.append(x)
+    missing, pos = [], 0
+    for w in want:
+        k = next((i for i in range(pos, len(hn)) if _same(w, hn[i])), None)
+        if k is None: missing.append(w)
+        else: pos = k + 1
+    raw = nums_seq(words_to_digits(heard))
+    for x in sorted(set(want)):
+        if len(x.split('.')[0]) >= 2 and sum(1 for h in raw if _same(x, h)) > want.count(x) + 0 and x not in missing: missing.append(f'{x} (heard twice)')
     return bool(missing), missing
 
 UNSURE = 0.60   # Whisper word probability below this = listen to it (content words only: short function words are often unsure)
@@ -118,7 +159,8 @@ SMALL = set('a an and the of to in on at it its is was were be by for or as so i
 
 def end_fall(audio, t_end, sr=16000):
     """Pitch change over a statement's last ~0.25 s against the 0.4 s before it (negative = falls, as a statement should)."""
-    import numpy as np, librosa
+    try: import numpy as np, librosa
+    except ImportError: return None      # no pitch tool: the rising / flat statement flags are skipped
     a = audio[max(0, int((t_end - 0.9) * sr)):int(t_end * sr)]
     if len(a) < sr * 0.5: return None
     f0, _, _ = librosa.pyin(a, fmin=60, fmax=300, sr=sr)
@@ -128,7 +170,8 @@ def end_fall(audio, t_end, sr=16000):
     return float(np.median(f0[-k:]) / np.median(f0[:-k]) - 1)
 
 def main(wav, sj, out=None):
-    from faster_whisper import WhisperModel   # imported here so the number logic can be tested without the model
+    try: from faster_whisper import WhisperModel   # imported here so the number logic can be tested without the model
+    except ImportError: raise SystemExit('LISTEN CHECK: needs faster-whisper (pip install faster-whisper)')
     rows = json.load(open(sj))
     m = WhisperModel('small.en', device='cpu', compute_type='int8')
     import subprocess, numpy as np

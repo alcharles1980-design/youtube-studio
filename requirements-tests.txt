@@ -5,3 +5,4 @@
 numpy>=1.26
 soundfile>=0.12
 num2words>=0.5
+pillow>=10.0           # tests/test_pipeline_pilot.py builds the pilot's body page (pipeline/render/engine/build.py, paths.prep_backgrounds)

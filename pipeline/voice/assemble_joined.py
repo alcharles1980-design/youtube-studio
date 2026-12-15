@@ -55,8 +55,10 @@ def cut_points(a, sr, ws, ends):
 
 
 def whisper_words(a, sr):
-    import librosa
-    from faster_whisper import WhisperModel
+    try:
+        import librosa
+        from faster_whisper import WhisperModel
+    except ImportError as e: raise SystemExit(f'ASSEMBLE JOINED: needs librosa and faster-whisper to find where sentences end ({e}); pip install librosa faster-whisper')
     y = librosa.resample(a, orig_sr=sr, target_sr=16000)
     segs, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe(y, language='en', word_timestamps=True)
     return [(w.word, w.start, w.end) for s in segs for w in s.words]

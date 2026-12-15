@@ -1,4 +1,16 @@
-import json, subprocess, sys, os, tarfile
+import json, subprocess, sys, os, tarfile, time
+def safe_upload(upload, what, tries=3, wait=10, log=lambda m: print(m, flush=True), last=False):
+    """Call upload() up to `tries` times. A partial upload that still fails is logged and the job goes on (a paid job must not die on one transient
+    Hugging Face error: review C 14); the FINAL upload (last=True) raises after its retries, because the job's work is lost if it is not saved."""
+    for k in range(1, tries + 1):
+        try: upload(); return True
+        except Exception as e:
+            log(f'UPLOAD {what}: attempt {k} of {tries} failed ({type(e).__name__}: {str(e)[:120]})')
+            if k < tries: time.sleep(wait * k)
+    if last: raise OSError(f'UPLOAD {what}: failed {tries} times; the results are only on this job and will be lost')
+    msg = f'UPLOAD {what}: gave up after {tries} tries; the job went on (the next upload carries these lines too)'
+    log(msg)
+    return False
 # The voice engine is PINNED (13 Dec 2026): Resemble AI archived Chatterbox in 2026 and no longer maintains it, so nothing may
 # change under us. 0.1.7 (released 26 Mar 2026) and the weights revision below are what made the pilot's approved voice.
 # Change either only through a blind test and Albert's yes (QUALITY_STANDARD section 5; pipeline/voice/README.md "The pin").
@@ -36,6 +48,6 @@ for i,r in enumerate(rows):
         torchaudio.save(f'wav/{i:03d}.wav' if sd is None else f'wav/{i:03d}_{sd}.wav', w, m.sr); print(i, sd, flush=True)
     if (i+1)%25==0 and i+1<len(rows):   # a job that hits its timeout late still gives back what it made (review 05 #15)
         with tarfile.open('partial.tar','w') as t: t.add('wav')
-        upload_file(path_or_fileobj='partial.tar',path_in_repo=f'{PFX}/partial_{TAR}',repo_id=R,repo_type='dataset')
+        safe_upload(lambda: upload_file(path_or_fileobj='partial.tar',path_in_repo=f'{PFX}/partial_{TAR}',repo_id=R,repo_type='dataset'),'partial tar after line %d'%(i+1))
 with tarfile.open(TAR,'w') as t: t.add('wav')
-upload_file(path_or_fileobj=TAR,path_in_repo=f'{PFX}/{TAR}',repo_id=R,repo_type='dataset'); print('DONE')
+safe_upload(lambda: upload_file(path_or_fileobj=TAR,path_in_repo=f'{PFX}/{TAR}',repo_id=R,repo_type='dataset'),'final tar',tries=5,last=True); print('DONE')

@@ -1,27 +1,29 @@
 """Script -> lines.json for Chatterbox: split sentences, narrator normalisation (say.py), Chatterbox respellings, numbers to words.
 usage: python prep_lines.py script.md lines.json [--pronounce voice/pronounce.json]
 Per-video respellings live in the video's own voice/pronounce.json (default: voice/pronounce.json beside the script; optional):
-  {"respell": {"GEICO": "Guy-co"},      applied to the text before numbers become words (whole words)
-   "after":   {"NV one": "N-V one"}}    applied to the finished spoken text (plain replace)
+  {"respell": {"Siemens": "SEE-mens"},      applied to the text before numbers become words (whole words)
+   "after":   {"NV one": "N-V one"},    applied to the finished spoken text (plain replace)
+   "splitter": "v1"}                    OPTIONAL, only for a video voiced before 14 Dec 2026 (the Buffett pilot): the old sentence splitter (also splits after
+                                        a colon) and the old number rule (swallows a comma after a number), so its saved lines.json prepares byte for byte.
+                                        A new video leaves it out and gets the current behaviour (the template's file has none).
 This file holds only the general rules (Chatterbox misreadings that hit any video)."""
 import re, json, sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / '.claude/skills/capital-unwrapped-brand/scripts'))
 from say import normalize
 from num2words import num2words
-CB = {"GEICO's": "Guy-co's", "GEICO": "Guy-co", "General Re": "General Ree", "US": "U.S."}   # Chatterbox says "GE-ico"; "Re" / "US" can be read as "re" / "us"
-# GEICO / General Re are the Buffett video's names: they stay here only so that video's lines.json re-prepares byte for byte;
-# move them to content/2026-12-12-buffett-real-engine/voice/pronounce.json (review 05 #8). New names go in the video's own pronounce.json.
-PRON = {'respell': {}, 'after': {}}
+CB = {"US": "U.S."}   # Chatterbox can read "US" as "us". Company and product names go in the video's own voice/pronounce.json, never here.
+PRON = {'respell': {}, 'after': {}, 'splitter': 'v2'}
 def load_pron(path):
     """Read one video's pronounce.json into PRON (missing file = nothing extra)."""
-    PRON['respell'], PRON['after'] = {}, {}
+    PRON['respell'], PRON['after'], PRON['splitter'] = {}, {}, 'v2'
     if path and pathlib.Path(path).exists():
         d = json.load(open(path)); PRON['respell'].update(d.get('respell', {})); PRON['after'].update(d.get('after', {}))
+        if d.get('splitter', 'v2') not in ('v1', 'v2'): sys.exit(f'PREP LINES: {path}: "splitter" must be "v1" (old videos only) or "v2"')
+        PRON['splitter'] = d.get('splitter', 'v2')
 def say(t):
     t = normalize(t)
     for k, v in {**CB, **PRON['respell']}.items(): t = re.sub(r"\b" + re.escape(k) + r"(?!\w)", v, t)
-    t = t.replace("Geicos", "Guy-co's")
     t = re.sub(r'(\d+)(st|nd|rd|th)\b', lambda m: num2words(int(m.group(1)), to='ordinal'), t)
     def spoken(m):   # how a narrator says it: "a hundred and seventy-six", "the same hundred dollars"
         x = m.group(0).replace(',', '')
@@ -36,10 +38,12 @@ def say(t):
         if before in ('the', 'same', 'those', 'these', 'his', 'its', 'their', 'our', 'your'):
             return re.sub(r'^one (hundred|thousand)', r'\1', w)
         return re.sub(r'^one (hundred|thousand)', r'a \1', w)
-    t = re.sub(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?', spoken, t)   # a comma after a number stays a comma ("the NV1, came out")
+    if PRON['splitter'] == 'v1': t = re.sub(r'\d[\d,]*(?:\.\d+)?', spoken, t)   # old rule: a comma after a number is swallowed ("under a hundred the policies")
+    else: t = re.sub(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?', spoken, t)   # a comma after a number stays a comma ("the NV1, came out")
     for k, v in PRON['after'].items(): t = t.replace(k, v)
     return t
 SPLIT = r'(?<=[.?!])\s+(?=[A-Z0-9"])'   # not at a colon: "said:" + a quote is one sentence, and spec writers count it as one
+SPLIT_V1 = r'(?<=[.?!:])\s+(?=[A-Z0-9"])'   # the splitter before 14 Dec 2026 (splitter "v1": the Buffett pilot only)
 def prep(script_text):
     s = script_text.split('\n## Changes')[0].split('\n## Sources')[0]
     rows = []; sec = None; p = -1
@@ -48,7 +52,7 @@ def prep(script_text):
         m = re.match(r'\[([^\]]*)\]\s*(.*)', line)
         if m and sec:
             p += 1
-            for si, x in enumerate([x for x in re.split(SPLIT, m.group(2)) if x.strip()]):
+            for si, x in enumerate([x for x in re.split(SPLIT_V1 if PRON['splitter'] == 'v1' else SPLIT, m.group(2)) if x.strip()]):
                 rows.append({'p': p, 's': si, 'sec': sec, 'vis': m.group(1), 'text': x, 'say': say(x)})
     return rows
 def main(argv):

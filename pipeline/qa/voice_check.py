@@ -11,9 +11,10 @@ the pictures against the voice without any error. This check compares each narra
   python3 pipeline/qa/voice_check.py content/<video> [--work WORK] [--stage opening|render]
 Stage opening (default) checks the hook, and the body too when body.wav and body_sentences.json are both there; render needs both.
 Exit 1 on a mismatch, a missing file, or ffprobe failing. Prints the sha256 of every file it chose."""
-import hashlib, json, pathlib, subprocess, sys
+import difflib, hashlib, json, pathlib, re, subprocess, sys
 
 TOL = 0.5          # seconds
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import legacy_exceptions
 
 
 def wav_seconds(path):
@@ -42,6 +43,17 @@ def compare(label, wav_s, end_s, tol=TOL):
     return ok, f"{'PASS' if ok else 'FAIL'} {label}: narration {wav_s:.2f} s, timings end {end_s:.2f} s, difference {d:+.2f} s (limit {tol} s)" + ('' if ok else ': the voice and the timing file are from different runs; voice the part again (assemble.py) or restore the right wav')
 
 
+def compare_hook(label, wav_s, end_s, video, out):
+    """compare() for the hook, with the video's declared 'voice_length' exception (legacy_exceptions.py; the pilot's hook is 0.51 s long): the exception
+    allows exactly the declared difference (+/- 0.005 s) and prints a NOTE; any other difference still fails. -> (ok, line)"""
+    ok, line = compare(label, wav_s, end_s)
+    if ok: return ok, line
+    ex = legacy_exceptions.match(video, 'voice_length', part='hook')
+    if ex and abs((wav_s - end_s) - ex['allow_diff_s']) <= 0.005:
+        out.append(legacy_exceptions.note(ex)); return True, line.replace('FAIL', 'PASS', 1).split(': the voice')[0] + ' (declared exception)'
+    return ok, line
+
+
 def media_folder(media_json):
     """The folder on Hugging Face that media.json names, or a stop when it is still the template's placeholder (review 05 #12): every tool that reads it uses this."""
     mj = pathlib.Path(media_json)
@@ -64,7 +76,8 @@ def pick_narration(video, work=None, part='hook', download=True):
     mj = video / 'media.json'
     if not mj.exists(): return None
     m = json.load(open(mj)); folder = media_folder(mj)
-    from huggingface_hub import hf_hub_download
+    try: from huggingface_hub import hf_hub_download     # needed only to fetch a narration that is not on disk
+    except ImportError: raise SystemExit('VOICE CHECK: the narration is not on disk and huggingface_hub is not installed (pip install huggingface_hub) to fetch it')
     for n in names:
         try: return pathlib.Path(hf_hub_download(m['repo_id'], folder + 'voice/' + n, repo_type='dataset', local_dir=(work or video) / 'hf'))
         except Exception as e:
@@ -72,20 +85,75 @@ def pick_narration(video, work=None, part='hook', download=True):
     raise SystemExit(f'VOICE CHECK: no {part} narration on disk or on Hugging Face ({type(last).__name__}): run the voice step or fetch it')
 
 
-RECORD_FILES = {'opening': ['voice/hook_durs.json', 'voice/hook_words.json', 'voice/hook_sentences.json', 'voice/hook_mix.wav', 'voice/hook_punch.json', 'voice/hook_sfx.json', 'visuals/hook_page.py', 'script.md'],
-                'render': ['voice/lines.json', 'voice/sentences.json', 'voice/hook_sentences.json', 'voice/hook_mix.wav', 'voice/body.wav', 'visuals/spec.py', 'visuals/hook_page.py', 'script.md']}
+RECORD_FILES = {'opening': ['voice/hook_durs.json', 'voice/hook_words.json', 'voice/hook_sentences.json', 'voice/hook_punch.json', 'voice/hook_sfx.json', 'visuals/hook_page.py', 'script.md'],
+                'render': ['voice/lines.json', 'voice/sentences.json', 'voice/hook_sentences.json', 'voice/body_sentences.json', 'visuals/spec.py', 'visuals/hook_page.py', 'script.md']}
 
 
-def input_record(video_dir, mode):
-    """sha256 of every input file a rendered video is made from (the ones that exist). A fresh clone has new modification times, so freshness is
-    judged on content: render_video.py writes this record beside the video; scripts/pre_albert.py compares it with the files as they are now."""
+def narration_source(path, video, work=None):
+    """Where a chosen narration file came from, in words: the video folder, the WORK folder, or a Hugging Face download."""
+    p = pathlib.Path(path).resolve(); v = pathlib.Path(video).resolve()
+    if v in p.parents and 'hf' not in p.relative_to(v).parts[:1]: return 'the video folder (voice/)'
+    if work and pathlib.Path(work).resolve() in p.parents:
+        return 'Hugging Face (downloaded into WORK/hf)' if 'hf' in p.relative_to(pathlib.Path(work).resolve()).parts[:1] else 'the WORK folder (voice/)'
+    return 'Hugging Face (downloaded copy)' if 'hf' in p.parts else str(p.parent)
+
+
+def input_record(video_dir, mode, narration=None):
+    """sha256 of every input file a rendered video is made from (the ones that exist), and of the narration files actually chosen when they live in the
+    video folder (hook_mix.wav or hook.wav, body.wav). A fresh clone has new modification times, so freshness is judged on content: render_video.py writes
+    this record beside the video; scripts/pre_albert.py compares it with the files as they are now."""
     v = pathlib.Path(video_dir)
-    return {n: sha256(v / n) for n in RECORD_FILES[mode] if (v / n).exists()}
+    out = {n: sha256(v / n) for n in RECORD_FILES[mode] if (v / n).exists()}
+    for part in ('hook', 'body') if mode == 'render' else ('hook',):
+        p = (narration or {}).get(part) or pick_narration(v, None, part, download=False)
+        if p and pathlib.Path(p).is_file() and v.resolve() in pathlib.Path(p).resolve().parents: out[str(pathlib.Path(p).resolve().relative_to(v.resolve()))] = sha256(p)
+    return out
 
 
-def write_record(video_file, video_dir, mode):
-    rec = pathlib.Path(str(video_file) + '.inputs.json')
-    rec.write_text(json.dumps({'mode': mode, 'inputs': input_record(video_dir, mode)}, indent=1)); return rec
+def write_record(video_file, video_dir, mode, narration=None, work=None):
+    """Write <video_file>.inputs.json: named for the film, carrying THAT film's sha256 (pre_albert checks both), the sha256 of every input file, and the
+    narration actually used with where it came from (review C 4 and 13). `narration` = {'hook': Path, 'body': Path or None}."""
+    vf = pathlib.Path(video_file)
+    if not vf.is_file(): raise SystemExit(f'RECORD: {vf} is not there: write the inputs record after the video exists')
+    nar = {part: {'file': pathlib.Path(p).name, 'sha256': sha256(p), 'from': narration_source(p, video_dir, work)} for part, p in (narration or {}).items() if p and pathlib.Path(p).is_file()}
+    rec = pathlib.Path(str(vf) + '.inputs.json')
+    rec.write_text(json.dumps({'mode': mode, 'film': vf.name, 'film_sha256': sha256(vf), 'inputs': input_record(video_dir, mode, {k: v for k, v in (narration or {}).items() if v}), 'narration': nar}, indent=1)); return rec
+
+
+def _key(r, with_say):
+    n = lambda t: ' '.join(re.sub(r"[^a-z0-9$%.' ]", ' ', str(t).lower().replace('\u2019', "'")).split())
+    return n(r.get('text', '')) + ('|' + n(r.get('say', '')) if with_say else '')
+
+
+def stale_voice(video, part, voiced):
+    """Compare what was voiced (the rows of hook_sentences.json / body_sentences.json) with what the CURRENT script.md says: the spoken lines are rebuilt in memory
+    (pipeline/voice/prep_lines.py with the video's own pronounce.json) and set side by side with the voiced rows (text, and the spoken form when the voiced rows record it).
+    -> None when script.md is not there, else (changed, total, first_three) where changed counts voiced lines that no longer match (an added or removed line counts)."""
+    video = pathlib.Path(video); sp = video / 'script.md'
+    if not sp.exists(): return None
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'voice'))
+    import prep_lines, hookcount
+    prep_lines.load_pron(video / 'voice/pronounce.json'); cur = prep_lines.prep(sp.read_text())
+    h = hookcount.hook_count(video, rows=cur)
+    cur = [r for r in cur if (r['p'] < h) == (part == 'hook')]
+    with_say = bool(voiced) and all('say' in r for r in voiced)
+    a, b = [_key(r, with_say) for r in voiced], [_key(r, with_say) for r in cur]
+    ops = [o for o in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if o[0] != 'equal']
+    changed = sum(max(i2 - i1, j2 - j1) for _, i1, i2, j1, j2 in ops)
+    first = []
+    for _, i1, i2, j1, j2 in ops:
+        first += [('now: ' + cur[j].get('text', '')[:70]) for j in range(j1, j2)] + [('voiced, gone now: ' + voiced[i].get('text', '')[:70]) for i in range(i1 + (j2 - j1), i2)]
+    return changed, max(len(a), len(b)), first[:3]
+
+
+def stale_line(video, part, rows):
+    """-> (ok, line) for one part. A FAIL says: stale voice: N of M lines changed since voicing, and names the first three."""
+    try: r = stale_voice(video, part, rows)
+    except SystemExit as e: return False, f'FAIL {part}: stale-voice check could not run ({e})'
+    if r is None: return True, f'NOTE {part}: no script.md in the video folder, so the voice was not compared with the script'
+    n, m, first = r
+    if n == 0: return True, f'PASS {part} voice matches the current script ({m} lines, by text and by spoken form where the voiced rows record it)'
+    return False, f'FAIL {part}: stale voice: {n} of {m} lines changed since voicing; first: ' + ' | '.join(first) + ': voice the part again (the narration and its timing file were made from an older script)'
 
 
 def check(video, work=None, stage='opening', hook=None, body=None):
@@ -98,17 +166,19 @@ def check(video, work=None, stage='opening', hook=None, body=None):
         hs = v / 'hook_sentences.json'
         if not hs.exists(): out.append('FAIL hook: voice/hook_sentences.json is missing'); ok_all = False
         else:
-            ok, line = compare('hook', wav_seconds(hook), sentences_end(hs)); ok_all &= ok; out.append(line)
+            ok, line = stale_line(video, 'hook', json.load(open(hs))); ok_all &= ok; out.append(line)
+            ok, line = compare_hook('hook', wav_seconds(hook), sentences_end(hs), video, out); ok_all &= ok; out.append(line)
         hd = v / 'hook_durs.json'
         if hd.exists():
             durs = json.load(open(hd)).get('durs') or []
-            ok, line = compare('hook pictures (sum of hook_durs.json)', wav_seconds(hook), sum(durs)); ok_all &= ok; out.append(line)
+            ok, line = compare_hook('hook pictures (sum of hook_durs.json)', wav_seconds(hook), sum(durs), video, out); ok_all &= ok; out.append(line)
     body = body or pick_narration(video, work, 'body', download=False); bs = v / 'body_sentences.json'
     if body is None or not bs.exists():
         if stage == 'render': out.append('FAIL body: needs voice/body.wav and voice/body_sentences.json'); ok_all = False
         else: out.append('body not voiced yet (opening stage): body check skipped')
     else:
         out.append(f'body narration: {body} sha256 {sha256(body)[:16]}')
+        ok, line = stale_line(video, 'body', json.load(open(bs))); ok_all &= ok; out.append(line)
         ok, line = compare('body', wav_seconds(body), sentences_end(bs)); ok_all &= ok; out.append(line)
     return ok_all, out
 
