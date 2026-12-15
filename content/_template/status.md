@@ -74,7 +74,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 ## 8. Opening test (gate 9)
 - [ ] Before the opening test: stills of every hook chart at several moments: to scale, inside the frame, the voice's
   comparison visible, no placeholder number, one colour (P22, P25); opening loudness measured at -16 LUFS
-- [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening`; `python3 pipeline/qa/pace_check.py WORK/opening-test.mp4 --opening` PASS before Albert sees it (P26); **Albert approved the opening** (date)
+- [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening`; `python3 pipeline/qa/pace_check.py WORK/opening-test.mp4 --opening` PASS before Albert sees it (P26); then `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, pace, loudness); **Albert approved the opening** (date)
 
 ## 9. Render and checks (gates 10-10d)
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
