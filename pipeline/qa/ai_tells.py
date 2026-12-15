@@ -1,4 +1,4 @@
-"""Scan a script for AI-sounding writing. usage: python ai_tells.py script.md"""
+"""Scan a script for AI-sounding writing. usage: python ai_tells.py script.md  (spoken text only: the "[picture note] words" lines after the first ## heading)"""
 import re, sys, statistics as st
 PHRASES = [r"\bdelve", r"dive (into|deep)", r"game[- ]changer", r"in today'?s video", r"it'?s important to note", r"that said",
  r"\bultimately\b", r"let'?s (move on|take a look|dive|break)", r"here'?s (the thing|what most people miss|the kicker|the catch)",
@@ -7,8 +7,14 @@ PHRASES = [r"\bdelve", r"dive (into|deep)", r"game[- ]changer", r"in today'?s vi
  r"\bnot (just|only) .{0,40}\bbut\b", r"both can be true", r"not quite\.", r"so what (was|is)", r"\bthe answer\?", r"and that'?s (the|why)",
  r"\bin (their|his) words\b", r"one more thing", r"cuts both ways", r"when it hurt", r"keep that in mind", r"the big one",
  r"spoiler", r"you'?ve probably", r"\bwait\b", r"\bseamless", r"\bjourney\b", r"at the end of the day", r"\bin a nutshell"]
+if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"): sys.exit(__doc__)
 txt = open(sys.argv[1]).read().split("\n## Changes")[0].split("\n## Sources")[0]
-lines = [re.sub(r"\[[^\]]*\]", "", l).strip() for l in txt.splitlines() if l.strip() and not l.startswith("#")]
+# Rhythm numbers count ONLY spoken text (setup review, 14 Dec 2026): from the first "## " section on, the lines of the form "[picture note] spoken
+# words". The header note and anything before the first section is not spoken. A file with no such lines at all (a bare paragraph) is read whole.
+_m = re.search(r"^## ", txt, re.M)
+_body = txt[_m.start():] if _m else txt
+_said = [l for l in _body.splitlines() if l.startswith("[")]
+lines = [re.sub(r"\[[^\]]*\]", "", l).strip() for l in (_said or [x for x in txt.splitlines() if x.strip() and not x.startswith("#")]) if l.strip()]
 spoken = " ".join(lines)
 sents = [s for s in re.split(r"(?<=[.?!])\s+", spoken) if s]
 L = [len(s.split()) for s in sents]
@@ -166,41 +172,63 @@ _MN = {m: i for i, m in enumerate("January February March April May June July Au
 _DEXPR = [
     ('fiscal', rf"\bfiscal(?: year)? (\d{{4}})\b"),
     ('yearto', rf"\b(?:the )?(?:year|twelve months|12 months) (?:to|ended|ending) (?:the )?(?:\d{{1,2}} )?({_M})(?: \d{{1,2}},?)? (\d{{4}})\b"),
+    # setup review, 14 Dec 2026 (paraphrases the first F29 check missed): "which ended in January 2026", "the year that closed on 25 January 2026"
+    ('endmo', rf"\b(?:ended|ending|closed|closing|finished|ends)\s+(?:on |in )?(?:the )?(?:\d{{1,2}} )?({_M})(?: \d{{1,2}},?)? (\d{{4}})\b"),
     ('full', rf"\b(?:(\d{{1,2}}) ({_M})|({_M}) (\d{{1,2}})),? (\d{{4}})\b"),
     ('year', r"\b(?:in |during )?((?:19|20)\d\d)\b"),
 ]
-_GAP = re.compile(r"^\s*(?:[,:(\u2013\u2014-]\s*)?(?:(?:or|that is|which (?:is|was|ran|ended)|known as|meaning|i\.e\.)\s*,?\s*)?(?:the\s+)?$", re.I)
+# what may sit between the two expressions of one period: a comma, "or", "that is", "which was", "which", "that", a bracket, a dash
+_GAP = re.compile(r"^\s*(?:[,:(\u2013\u2014-]\s*)?(?:(?:or|and|that is|which (?:is|was|ran|ended)|which|that|known as|meaning|i\.e\.)\s*,?\s*)?(?:the\s+(?:year|period|twelve months)\s+(?:that|which)\s+)?(?:the\s+)?$", re.I)
+# the same gap across a full stop: the first sentence ends on its date, the next begins with a connector ("In fiscal 2026. That is, the twelve months to January 2026")
+_GAP2 = re.compile(r"^[\s.,;:!?]*(?:(?:in other words|that is|that is to say|meaning|or|so|which is|i\.e\.)\s*,?\s*)?(?:in |during |for |the )?(?:the\s+)?$", re.I)
 def _dates(s_):
     out = []
     for kind, pat in _DEXPR:
         for m in re.finditer(pat, s_, re.I):
             if kind == 'fiscal': key = ('fy', int(m.group(1)))
-            elif kind == 'yearto': key = ('end', _MN[m.group(1).title()], int(m.group(2)))
+            elif kind in ('yearto', 'endmo'): key = ('end', _MN[m.group(1).title()], int(m.group(2)))
             elif kind == 'full':
                 d, mo = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
                 key = ('day', int(d), _MN[mo.title()], int(m.group(5)))
             else: key = ('yr', int(m.group(1)))
             out.append((m.start(), m.end(), kind, key))
-    # a plain year inside another expression is not a separate date
-    out = [x for x in out if not (x[2] == 'year' and any(o[2] != 'year' and o[0] <= x[0] and x[1] <= o[1] for o in out))]
-    return sorted(out)
+    # an expression inside another one (a plain year or a full date inside "the year to 25 January 2026") is not a separate date; of two identical spans keep one
+    keep = []
+    for i, x in enumerate(out):
+        nested = any(j != i and o[0] <= x[0] and x[1] <= o[1] and ((o[0], o[1]) != (x[0], x[1]) or j < i) for j, o in enumerate(out))
+        if not nested: keep.append(x)
+    return sorted(keep)
+def _same_period(a, b):
+    ka, kb = a[3], b[3]; kinds = {a[2], b[2]}
+    if 'endmo' in kinds:      # "ended in January 2026" names the end of SOME period: only a fiscal year's own number makes it the same fact (not a plain year, not a quarter)
+        o = a if a[2] != 'endmo' else b; e = b if a[2] != 'endmo' else a
+        return o[2] == 'fiscal' and o[3][1] == e[3][2]
+    if 'yearto' in kinds and kinds & {'fiscal', 'year'} and kinds != {'yearto'}:
+        yt = ka if a[2] == 'yearto' else kb; other = kb if a[2] == 'yearto' else ka; okind = b[2] if a[2] == 'yearto' else a[2]
+        # a fiscal year is the SAME period only when its number is the year the period ends in (fiscal 2026 = the year to January 2026);
+        # a plain year is that end year or the year before it ("in 2025, the year to January 2026"), never the year after ("; in 2027")
+        return (okind == 'fiscal' and other[1] == yt[2]) or (okind == 'year' and other[1] in (yt[2], yt[2] - 1))
+    if kinds == {'yearto'} or kinds == {'full'}: return ka == kb
+    return False
 def same_fact_twice(s_):
     hits = []
     ds = _dates(s_)
     for a, b in zip(ds, ds[1:]):
-        if not _GAP.match(s_[a[1]:b[0]]): continue
-        ka, kb = a[3], b[3]; kinds = {a[2], b[2]}
-        if 'yearto' in kinds and kinds & {'fiscal', 'year'} and kinds != {'yearto'}:
-            yt = ka if a[2] == 'yearto' else kb; other = kb if a[2] == 'yearto' else ka; okind = b[2] if a[2] == 'yearto' else a[2]
-            # a fiscal year is the SAME period only when its number is the year the period ends in (fiscal 2026 = the year to January 2026);
-            # a plain year is that end year or the year before it ("in 2025, the year to January 2026"), never the year after ("; in 2027")
-            if (okind == 'fiscal' and other[1] == yt[2]) or (okind == 'year' and other[1] in (yt[2], yt[2] - 1)): hits.append((a, b))
-        elif kinds == {'yearto'} and ka == kb: hits.append((a, b))
-        elif kinds == {'full'} and ka == kb: hits.append((a, b))
+        if _GAP.match(s_[a[1]:b[0]]) and _same_period(a, b): hits.append((a, b))
     return hits
+def same_fact_across(s1, s2):
+    """The first sentence ends on a date expression and the next one opens with its second form ("The year to January 2026. Fiscal 2026 was huge.")."""
+    da, db = _dates(s1), _dates(s2)
+    if not da or not db: return None
+    a, b = da[-1], db[0]
+    if _GAP2.match(s1[a[1]:] + ' ' + s2[:b[0]]) and _same_period(a, b): return a, b
+    return None
 print("\nSAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)")
 for s_ in sents:
     for a, b in same_fact_twice(s_): print(f"  [F29] {s_[a[0]:b[1]]!r} in: {s_[:140]}")
+for s1, s2 in zip(sents, sents[1:]):
+    h = same_fact_across(s1, s2)
+    if h: print(f"  [F29] {(s1[h[0][0]:] + ' ' + s2[:h[1][1]])!r} across two sentences: {s1[:70]} | {s2[:70]}")
 print("\nKNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)")
 import os
 _kw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_wrong.tsv")

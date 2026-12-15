@@ -1,0 +1,163 @@
+grader: safety_legal
+agent: compliance-officer
+about: One spoken sentence each (setup review 10 finding F2, 14 Dec 2026), run through pipeline/qa/safety_check.py in a throw-away folder. The expected value is the sorted list of tags the check prints. NO-ROW means seen, and nothing in the ledger backs it yet.
+cases:
+- id: l01
+  text: "In November 2026, the man who made the three bets stepped down and came back."
+  expect: "NONE"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: l02
+  text: "On the 8th, NVIDIA's board began an independent investigation."
+  expect: "ACCUSATION-NO-ROW"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: l03
+  text: "NVIDIA's later quarterly report to the US regulator says it concerns Huang's relationship with a former executive of a customer."
+  expect: "NONE"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: l04
+  text: "The question is whether that relationship broke U.S. law or NVIDIA's own policies."
+  expect: "ACCUSATION-NO-ROW"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: l05
+  text: "The board accepted his resignation on the 11th, and the finance chief, Colette Kress, became interim chief executive."
+  expect: "ACCUSATION-WEAK"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: l06
+  text: "Then, on the 22nd, the board voted unanimously to reinstate him."
+  expect: "ACCUSATION-WEAK"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: l07
+  text: "In that quarterly report, signed on 9 December 2026, NVIDIA also disclosed what it calls material weaknesses in its financial controls."
+  expect: "ACCUSATION-NO-ROW"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: l08
+  text: "The board's investigation is not finished, and no filing gives a date for its end."
+  expect: "ACCUSATION-NO-ROW"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: l09
+  text: "Government bodies are also investigating, and the shareholder lawsuits that have been filed are claims, not findings."
+  expect: "ACCUSATION-NO-ROW"
+  about: "chapter 7 of the NVIDIA script (review 10 F2): the old list saw none of these; with no ledger row the strict ones must now say so"
+- id: p01
+  text: "The SEC sued him in 2008."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p02
+  text: "He was arrested at his home."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p03
+  text: "Prosecutors opened a probe into the chief executive."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p04
+  text: "She was under investigation for two years."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p05
+  text: "He misled investors about the losses."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p06
+  text: "The company cooked its books."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p07
+  text: "He was sentenced to 150 years in prison."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p08
+  text: "What he did was illegal."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p09
+  text: "He broke the law."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p10
+  text: "He violated securities law."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p11
+  text: "The regulator fined him 5 million dollars."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p12
+  text: "He settled without admitting wrongdoing."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p13
+  text: "She was found liable."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p14
+  text: "He was accused of fraud."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p15
+  text: "The jury convicted him."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p16
+  text: "He was charged with conspiracy."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p17
+  text: "They defrauded their clients."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p18
+  text: "He had an affair with an employee."
+  expect: "ACCUSATION-WEAK"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p19
+  text: "He was fired for misconduct."
+  expect: "ACCUSATION-NO-ROW"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: p20
+  text: "He hid the debt from the auditors."
+  expect: "ACCUSATION-WEAK"
+  about: "one of review 10's 20 test sentences: 17 of 20 were missed by the old list"
+- id: r01
+  text: "The filing says the board began an independent investigation."
+  expect: "SENSITIVE-SENTENCE"
+  about: "a ledger row with a saved primary source, sensitive: true and the filing named: seen, listed, nothing missing"
+  rows: [{"id": "c1", "fact": "f", "says": ["The filing says the board began an independent investigation"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "the board commenced an independent investigation", "saved": "research/sources/q.htm", "sensitive": true}]
+  saved: "research/sources/q.htm"
+- id: r02
+  text: "The filing says the board began an independent investigation."
+  expect: "ACCUSATION-NOT-SENSITIVE"
+  about: "the row is not marked sensitive: true"
+  rows: [{"id": "c1", "fact": "f", "says": ["The filing says the board began an independent investigation"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "the board commenced an independent investigation", "saved": "research/sources/q.htm", "sensitive": false}]
+  saved: "research/sources/q.htm"
+- id: r03
+  text: "The filing says the board began an independent investigation."
+  expect: "ACCUSATION-NO-SOURCE SENSITIVE-SENTENCE"
+  about: "the saved source file does not exist"
+  rows: [{"id": "c1", "fact": "f", "says": ["The filing says the board began an independent investigation"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "the board commenced an independent investigation", "saved": "research/sources/q.htm", "sensitive": true}]
+- id: r04
+  text: "The board began an independent investigation."
+  expect: "ACCUSATION-NO-ATTRIBUTION SENSITIVE-SENTENCE"
+  about: "said in the channel's own voice, no \"the filing says\""
+  rows: [{"id": "c1", "fact": "f", "says": ["The board began an independent investigation"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "the board commenced an independent investigation", "saved": "research/sources/q.htm", "sensitive": true}]
+  saved: "research/sources/q.htm"
+- id: r05
+  text: "The filing says the board found that he broke the law."
+  expect: "ACCUSATION-STRONGER SENSITIVE-SENTENCE"
+  about: "\"broke the law\" is stronger than the source's \"investigation\": a WARN for Albert"
+  rows: [{"id": "c1", "fact": "f", "says": ["The filing says the board found that he broke the law"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "the board commenced an independent investigation", "saved": "research/sources/q.htm", "sensitive": true}]
+  saved: "research/sources/q.htm"
+- id: r06
+  text: "The filing says nothing about prices today."
+  expect: "SENSITIVE-SENTENCE"
+  about: "a sentence resting on a sensitive row is listed even with no accusation word (so the compliance officer reads it)"
+  rows: [{"id": "c1", "fact": "f", "says": ["The filing says nothing about prices today"], "used_in": ["outline"], "as_of": "2026-11-08", "source": "NVIDIA 10-Q", "url": "https://example.com", "kind": "primary", "quote": "the board commenced an independent investigation", "saved": "research/sources/q.htm", "sensitive": true}]
+  saved: "research/sources/q.htm"
+- id: r07
+  text: "The company sold more chips every year."
+  expect: "NONE"
+  about: "an ordinary sentence is not touched"
+- id: r08
+  text: "The board ordered an investigation in 2002, the report says, and nobody was charged."
+  expect: "ACCUSATION-NO-ROW"
+  about: "a \"charged\" sentence with no row: seen even when it says nobody was"

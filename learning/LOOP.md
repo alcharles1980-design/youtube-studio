@@ -50,3 +50,7 @@ files each one, and each retro correction, in `evals/INBOX.md`. When Albert corr
 same-day pointer (flaw ID + one line) to `channel/AGENT_STANDARDS.md` section 3 and the affected agent files. The coach works
 the inbox weekly (a manual row in `ops/SCHEDULES.md`), and within 7 days of any pointer locks it with a check or a golden case
 (`evals/README.md`); a new style rule needs Albert's yes. Nothing is changed by an agent in its own file.
+
+## 7. Repeat lessons (added 14 Dec 2026, setup review)
+A lesson seen on two videos gets an automatic check or golden case, or is dropped on purpose with the reason written in `evals/INBOX.md`. `python3 scripts/evals.py lessons` lists the ones with no check, oldest first. `learn.py` now collects Suggestion lines, corrections and guardrail ideas into `evals/INBOX.md` itself (duplicates skipped); Albert's own corrections are kept word for word in `memory/CORRECTIONS.md`, and lines from any other source are tagged unverified.
+
