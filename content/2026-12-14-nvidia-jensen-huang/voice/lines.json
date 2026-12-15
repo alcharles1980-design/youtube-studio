@@ -212,16 +212,16 @@
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Red loss bars, 1993 to 1997; the 1997 bar red for its first three quarters only. Source: IPO prospectus.",
-"text": "All this time, the company had lost money every year since it started, and that run of losses ended only in the last months of 1997.",
-"say": "All this time, the company had lost money every year since it started, and that run of losses ended only in the last months of nineteen ninety-seven."
+"text": "The company had lost money in every year since it started, a run that ended only in the last months of 1997.",
+"say": "The company had lost money in every year since it started, a run that ended only in the last months of nineteen ninety-seven."
 },
 {
 "p": 18,
 "s": 0,
 "sec": "Chapter 1: Bet one, a chip for games",
 "vis": "Pie, 1997: STB 63%, DIAMOND 31%, the rest 6%. Source: IPO prospectus, Risk Factors.",
-"text": "That year, two companies that made graphics boards bought 63 and 31 percent of everything NVIDIA sold.",
-"say": "That year, two companies that made graphics boards bought sixty-three and thirty-one percent of everything NVIDIA sold."
+"text": "That year, two companies that made graphics boards bought 63 and 31 percent of everything NVIDIA sold, so nearly all of its sales hung on two buyers.",
+"say": "That year, two companies that made graphics boards bought sixty-three and thirty-one percent of everything NVIDIA sold, so nearly all of its sales hung on two buyers."
 },
 {
 "p": 19,
@@ -571,9 +571,9 @@
 "p": 45,
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
-"vis": "Two bars cross: gaming falling, data centre rising; tag FISCAL 2023, FIRST TIME IN NVIDIA'S MARKET FIGURES (THEY GO BACK TO FISCAL 2014). Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check.",
-"text": "Yet in the same year, for the first time in NVIDIA's market figures, which go back to the year to January 2014, data centres outsold gaming.",
-"say": "Yet in the same year, for the first time in NVIDIA's market figures, which go back to the year to January twenty fourteen, data centres outsold gaming."
+"vis": "Two bars cross: gaming falling, data centre rising; card FOR THE FIRST FULL YEAR, DATA CENTRES OUTSOLD GAMING, FISCAL 2023; stamp MARKET FIGURES GO BACK TO FISCAL 2014. Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check.",
+"text": "Yet that same year, data centres outsold gaming for the first full year in NVIDIA's sales by market, which in its annual reports start with the year to January 2014.",
+"say": "Yet that same year, data centres outsold gaming for the first full year in NVIDIA's sales by market, which in its annual reports start with the year to January twenty fourteen."
 },
 {
 "p": 46,
@@ -852,8 +852,8 @@
 "s": 0,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Date card: 9 DEC 2026, 10-Q SIGNED; our chart from chapter 5 returns unchanged, the 10-Q's sentence on misstatements beneath it. Source: NVIDIA 10-Q, signature page and Item 4.",
-"text": "That quarterly report, signed on 9 December 2026, also reported weaknesses in NVIDIA's financial controls.",
-"say": "That quarterly report, signed on nine December twenty twenty-six, also reported weaknesses in NVIDIA's financial controls."
+"text": "In that quarterly report, signed on 9 December 2026, NVIDIA also disclosed what it calls material weaknesses in its financial controls.",
+"say": "In that quarterly report, signed on nine December twenty twenty-six, NVIDIA also disclosed what it calls material weaknesses in its financial controls."
 },
 {
 "p": 72,
@@ -884,16 +884,24 @@
 "s": 0,
 "sec": "Payoff",
 "vis": "The opening bar returns; three bet cards in a row, the third one glowing.",
-"text": "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, for a buyer who had not yet arrived.",
-"say": "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, for a buyer who had not yet arrived."
+"text": "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, in losses, in research or in cash, before the sales came.",
+"say": "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, in losses, in research or in cash, before the sales came."
 },
 {
 "p": 74,
 "s": 1,
 "sec": "Payoff",
 "vis": "The opening bar returns; three bet cards in a row, the third one glowing.",
-"text": "When data-centre customers finally came, NVIDIA's sales beat even its own forecast, and over nine years they grew 31 times.",
-"say": "When data-centre customers finally came, NVIDIA's sales beat even its own forecast, and over nine years they grew thirty-one times."
+"text": "In 2023, one quarter's sales beat even NVIDIA's own forecast.",
+"say": "In twenty twenty-three, one quarter's sales beat even NVIDIA's own forecast."
+},
+{
+"p": 74,
+"s": 2,
+"sec": "Payoff",
+"vis": "The opening bar returns; three bet cards in a row, the third one glowing.",
+"text": "And over nine years, its yearly sales grew 31 times.",
+"say": "And over nine years, its yearly sales grew thirty-one times."
 },
 {
 "p": 75,

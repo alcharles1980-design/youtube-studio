@@ -200,7 +200,7 @@ claims:
 - id: c13
   fact: NVIDIA lost money every year from its start in 1993 through the first three quarters of 1997.
   says:
-  - "All this time, the company had lost money every year since it started, and that run of losses ended only in the last months of 1997"
+  - "The company had lost money in every year since it started, a run that ended only in the last months of 1997"
   used_in:
   - outline
   as_of: '1997-09-30'
@@ -1740,7 +1740,7 @@ claims:
   fact: 'Our sum: sales in fiscal 2026 were 31 times sales in fiscal 2017 (nine years).'
   says:
   - "That's 31 times what it sold nine years before"
-  - "over nine years they grew 31 times"
+  - "over nine years, its yearly sales grew 31 times"
   used_in:
   - outline
   value: 31.25
@@ -2086,7 +2086,7 @@ claims:
 - id: c154
   fact: NVIDIA reported material weaknesses in its internal control over financial reporting; the 10-Q's first two items are about tone at the top and senior managers not reporting relationships.
   says:
-  - "also reported weaknesses in NVIDIA's financial controls"
+  - "also disclosed what it calls material weaknesses in its financial controls"
   used_in:
   - outline
   as_of: '2026-10-25'
@@ -2867,7 +2867,7 @@ claims:
   quote: In addition, we sell a two-processor chipset for use in the Xbox video game console.
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-10k-fy2003-extract.txt
-  note: 'Same filing: "On February 6, 2003, NVIDIA and Microsoft announced that the companies had settled all issues related to pricing of the Microsoft X..." and fiscal 2003 "included $40,365 [thousand] in additional revenue related to our settlement of our arbitration with Microsoft regarding Xbox pricing."'
+  note: 'Same filing: "On February 6, 2003, NVIDIA and Microsoft announced that the companies had settled all issues related to pricing of the Microsoft X..." and fiscal 2003 "included $40,365 [thousand] in additional revenue related to our settlement of our arbitration with Microsoft regarding Xbox pricing." The same filing ties the 5 Mar 2000 agreement (c209) to the Xbox, in two places of the saved extract: "On March 5, 2000, we entered into an agreement with Microsoft in which we agreed to develop and sell graphics chips and to license certain technology to Microsoft and its licensees for use in the Xbox." and "On March 5, 2000, we entered into an agreement with Microsoft (the “Microsoft Agreement”) in which we agreed, under certain terms and conditions, to develop and sell processors for use in the Xbox video game console." The fiscal 2000 10-K (c209) says only "a product under development by Microsoft".'
 - id: c211
   fact: '24 May 2023: NVIDIA reported 7.19 billion dollars of sales for the quarter to 30 Apr 2023, down 13% on a year earlier.'
   says: []
@@ -2969,7 +2969,7 @@ claims:
   fact: 'Our sum: actual sales beat NVIDIA''s own forecast by about 23%.'
   says:
   - "more than even NVIDIA had forecast"
-  - "NVIDIA's sales beat even its own forecast"
+  - "one quarter's sales beat even NVIDIA's own forecast"
   used_in:
   - outline
   value: 23
@@ -3009,6 +3009,7 @@ claims:
   fact: 'Huang, 23 Aug 2023: "The race is on to adopt generative AI."'
   says:
   - "When the real figure came out on 23 August 2023"
+  - "In 2023, one quarter's sales beat even NVIDIA's own forecast"
   - "The race is on to adopt generative AI"
   used_in:
   - outline
@@ -3459,9 +3460,9 @@ claims:
   saved: research/sources/nvidia-10k-fy2023-extract.txt
   note: 'The same figure is in the 22 Feb 2023 results release (Fiscal 2023 Summary, GAAP: "Net income | $4,368 | $9,752 | Down 55%"; research/sources/nvidia-8k-2023-02-22-q4fy23-results.txt). Our own sum from the EDGAR pull is c133 (-55.2%). "Profit fell by more than half" is supported (55%). Same table: operating income "Down 58%" (c134).'
 - id: c253
-  fact: 'Our check: fiscal 2023 was the first year in NVIDIA''s market tables (which start in fiscal 2014) in which data-centre sales were bigger than gaming sales; that year data centres led by 5.9 billion dollars.'
+  fact: 'Our check: fiscal 2023 was the first FULL (fiscal) year in NVIDIA''s market tables (which start in fiscal 2014) in which data-centre sales were bigger than gaming sales; that year data centres led by 5.9 billion dollars. By quarter it happened earlier (c273, c274).'
   says:
-  - "for the first time in NVIDIA's market figures"
+  - "for the first full year in NVIDIA's sales by market"
   used_in:
   - script
   value: 5938000000
@@ -3469,7 +3470,7 @@ claims:
   as_of: '2023-01-29'
   kind: own
   calc: c67 - c72
-  note: 'Method: read the revenue-by-market table in each kept 10-K and compared Gaming with Datacenter / Data Center for every fiscal year it covers (million dollars, gaming vs data centre): FY2014 1,511 vs 199, FY2015 2,058 vs 317, FY2016 2,818 vs 339 (fiscal 2016 10-K, research/sources/nvidia-10k-fy2016-extract.txt); FY2017 4,060 vs 830, FY2018 5,513 vs 1,932, FY2019 6,246 vs 2,932 (fiscal 2019 10-K, nvidia-10k-fy2019-extract.txt); FY2020 5,518 vs 2,983, FY2021 7,759 vs 6,696 (fiscal 2021 10-K, nvidia-10k-fy2021-extract.txt); FY2022 12,462 vs 10,613, FY2023 9,067 vs 15,005 (fiscal 2024 10-K, nvidia-10k-fy2024-extract.txt). Gaming was bigger in all nine years FY2014-22 (closest: FY2021, by 1,063m); data centre first bigger in FY2023 (c67 - c72). Limit: before fiscal 2014 our copies have no separate data-centre line, so "for the first time" rests on fiscal 2014 onward; data centres were only about 5% of sales in fiscal 2014 (c189). Safest spoken form: "for the first time" is supported for the years NVIDIA reported the two markets apart; do not claim anything about years before fiscal 2014.'
+  note: 'Method: read the revenue-by-market table in each kept 10-K and compared Gaming with Datacenter / Data Center for every fiscal year it covers (million dollars, gaming vs data centre): FY2014 1,511 vs 199, FY2015 2,058 vs 317, FY2016 2,818 vs 339 (fiscal 2016 10-K, research/sources/nvidia-10k-fy2016-extract.txt); FY2017 4,060 vs 830, FY2018 5,513 vs 1,932, FY2019 6,246 vs 2,932 (fiscal 2019 10-K, nvidia-10k-fy2019-extract.txt); FY2020 5,518 vs 2,983, FY2021 7,759 vs 6,696 (fiscal 2021 10-K, nvidia-10k-fy2021-extract.txt); FY2022 12,462 vs 10,613, FY2023 9,067 vs 15,005 (fiscal 2024 10-K, nvidia-10k-fy2024-extract.txt). Gaming was bigger in all nine years FY2014-22 (closest: FY2021, by 1,063m); data centre first bigger in FY2023 (c67 - c72). Limit: before fiscal 2014 our copies have no separate data-centre line, so "for the first time" rests on fiscal 2014 onward; data centres were only about 5% of sales in fiscal 2014 (c189). Scope (14 Dec 2026, fact review draft 5b r2): the comparison is by FULL FISCAL YEAR only, annual tables FY2014-FY2023. By quarter, data centres were ahead earlier: the quarter to 26 Jul 2020 (Q2 FY2021) had data centre 1.75 billion dollars against gaming 1.65 billion (8-K 19 Aug 2020, accession 0001045810-20-000145, EX-99.1; research/sources/nvidia-8k-2020-08-19-q2fy21-results.txt; rows c273, c274). We have not checked whether that was the first such quarter, so claim nothing "first" by quarter. Never say "for the first time" without "full year"; supported spoken form: "for the first full year in NVIDIA''s sales by market". Do not claim anything about years before fiscal 2014.'
 - id: c254
   fact: 'Mellanox in its own words (2019): a supplier of Ethernet and InfiniBand "interconnect" products (adapters, switches, software and chips) that link servers and storage and make data centres faster.'
   says:
@@ -3727,7 +3728,7 @@ claims:
 - id: c272
   fact: 'NVIDIA''s market figures (revenue by market platform, Datacenter shown apart from Gaming) go back to fiscal 2014, the earliest year in the market table of the fiscal 2016 10-K, the earliest such table we keep.'
   says:
-  - "which go back to the year to January 2014"
+  - "which in its annual reports start with the year to January 2014"
   used_in:
   - script
   as_of: '2016-03-17'
@@ -3737,4 +3738,33 @@ claims:
   quote: 'Year Ended | January 31, 2016 | January 25, 2015 | January 26, 2014 | Revenue: | (In millions) | Gaming | $ | 2,818 | $ | 2,058 | $ | 1,511 | Professional Visualization | 750 | 795 | 789 | Datacenter | 339 | 317 | 199'
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-10k-fy2016-extract.txt
-  note: 'Made 14 Dec 2026 by the showrunner from the draft 3 fact review: say "in NVIDIA''s market figures, which go back to fiscal 2014", never "published since fiscal 2014" (nothing kept shows when NVIDIA began publishing them). Value-less so the year can be spoken. The crossover itself: c253.'
+  note: 'Made 14 Dec 2026 by the showrunner from the draft 3 fact review: say "in NVIDIA''s market figures, which go back to fiscal 2014", never "published since fiscal 2014" (nothing kept shows when NVIDIA began publishing them). Value-less so the year can be spoken. The crossover itself: c253. Checked 14 Dec 2026 (cold review draft 5b asked what this row supports): the fiscal 2015 10-K (filed 12 Mar 2015) has NO revenue-by-market table, only the GPU and Tegra Processor segments (research/sources/nvidia-10k-fy2015-market-search.txt); the fiscal 2016 10-K is the first 10-K with the table ("table summarizes information pertaining to our revenue by each of the specialized markets we serve"), and its earliest column is the year to 26 Jan 2014. So supported: "NVIDIA''s sales by market, as its annual reports give them, start with the year to January 2014" (or "the earliest we keep"). Not supported: that NVIDIA never published market figures for earlier years anywhere (quarterly releases and investor material not searched).'
+- id: c273
+  fact: 'Quarter to 26 Jul 2020 (Q2 fiscal 2021): data-centre sales were a record 1.75 billion dollars, more than gaming (1.65 billion, c274). Scope limit for c253: data centres outsold gaming in a quarter before fiscal 2023.'
+  says: []
+  used_in:
+  - script
+  value: 1750000000
+  unit: USD
+  as_of: '2020-07-26'
+  source: NVIDIA Corporation, Form 8-K filed 19 Aug 2020, accession 0001045810-20-000145, Exhibit 99.1, press release "NVIDIA Announces Financial Results for Second Quarter Fiscal 2021", dated 19 Aug 2020; Highlights, Data Center
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581020000145/q2fy21pr.htm
+  kind: primary
+  quote: Second-quarter revenue, which included Mellanox, was $1.75 billion, up 54 percent from the previous quarter and up 167 percent from a year earlier.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2020-08-19-q2fy21-results.txt
+  note: 'Same release, headline: "Record Data Center revenue of $1.75 billion, up 167 percent from a year earlier". Includes Mellanox (closed 27 Apr 2020). Not spoken: kept so nobody says "for the first time" without "full year" (c253).'
+- id: c274
+  fact: 'Quarter to 26 Jul 2020 (Q2 fiscal 2021): gaming sales were 1.65 billion dollars, less than data centre (c273).'
+  says: []
+  used_in:
+  - script
+  value: 1650000000
+  unit: USD
+  as_of: '2020-07-26'
+  source: NVIDIA Corporation, Form 8-K filed 19 Aug 2020, accession 0001045810-20-000145, Exhibit 99.1, press release "NVIDIA Announces Financial Results for Second Quarter Fiscal 2021", dated 19 Aug 2020; Highlights, Gaming
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581020000145/q2fy21pr.htm
+  kind: primary
+  quote: Second-quarter revenue was $1.65 billion, up 24 percent from the previous quarter and up 26 percent from a year earlier.
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2020-08-19-q2fy21-results.txt

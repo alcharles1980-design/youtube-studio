@@ -1,0 +1,10 @@
+NVIDIA Corporation, Annual Report on Form 10-K for fiscal 2015 (year to 25 Jan 2015), filed 12 Mar 2015, accession 0001045810-15-000036. URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581015000036/nvda-2015x10k.htm
+Retrieved 2026-12-14 by the source-researcher (curl, SEC User-Agent). Search result kept to show what the filing does NOT contain: a revenue-by-market table. In the plain-text conversion of the whole filing, the words below occur this many times (case-sensitive, exact):
+  "specialized markets we serve": 0
+  "revenue by each of the specialized markets": 0
+  "Professional Visualization": 0
+  "Datacenter": 0
+  "Gaming $": 0
+  "reporting segments": 9
+Context of the segment sentence (words unchanged):
+  Our two reporting segments - GPU and Tegra Processor - are based on a single underlying graphics architecture. From our 

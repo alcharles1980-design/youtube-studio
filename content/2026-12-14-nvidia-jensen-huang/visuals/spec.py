@@ -247,7 +247,7 @@ SPEC = [
  ]),
  dict(bg='chart_dc_vs_gaming', cam=(1.0, 1.04, 0, 0), steps=[                                                          # n40 (was P48) (chapter 3's last line; sweep fix: two bars to scale, c67 and c72)
    [{'k': 'kin', 't': 'FISCAL 2023'}, {'k': 'tag', 'a': 'GAMING', 'v': '$9.07B', 'x': 200, 'y': 320, 'frac': 0.2}, {'k': 'tag', 'a': 'DATA CENTRES', 'v': '$15.0B', 'x': 700, 'y': 120, 'red': True, 'frac': 0.3},
-    {'k': 'card', 'kick': 'FOR THE FIRST TIME', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1200, 'y': 300, 'frac': 0.4},
+    {'k': 'card', 'kick': 'FOR THE FIRST FULL YEAR', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1200, 'y': 300, 'frac': 0.4},
     {'k': 'stamp', 't': 'MARKET FIGURES GO BACK TO FISCAL 2014', 'c': 'red', 'x': 1220, 'y': 640, 'r': -2, 'frac': 0.7}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check', 'frac': 0.35}],
  ]),
  # ---------------- Chapter 4: The quarter it paid
