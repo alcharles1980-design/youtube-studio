@@ -9,7 +9,7 @@ Facts on screen: 215.9 billion (year to Jan 2026), 6.9 billion (year to Jan 2017
 import json, sys, pathlib, shutil
 # Stretches that show a number or a comparison, in hook seconds (flaw P27: such a picture must hold 2.5 s+ with no full scene change inside;
 # pipeline/qa/opening_check.py --video-dir reads this list). From the shot starts T below, checked on opening v4 with pace_check.py --scenes.
-NUMBER_HOLDS = [(3.8, 7.02, '215.9 billion: the counter, then the same number huge (cut at 6.0 s)'),
+NUMBER_HOLDS = [(3.8, 7.02, '215.9 billion: the counter, then the same number huge (cut at 6.0 s)', {'same_figure': 'the cut at 6.0 s goes from the 215.9 counter to the same 215.9 full screen; this stretch was the same in v3, which Albert said was good (14 Dec 2026)'}),
                 (7.02, 10.345, '31 blocks beside the red 215.9 bar (31 times)')]
 VIDEO, WORK = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 REPO = VIDEO.parents[1]
