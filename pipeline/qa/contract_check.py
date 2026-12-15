@@ -463,11 +463,28 @@ def check_reviewed(v, add, stage):
     elif s['file'] is not None: add('WARN', f'LEDGER-CHANGED: {nm} has no "Claims blob:" or "Revision:" line, so changed ledger rows cannot be listed')
 
 
+PLACEHOLDER_REASON = set('not no later pending undecided tbd tba todo to do yet now decided confirmed sure unsure unknown none'.split())
+
+
+def _reason_ok(text):
+    """A [~] box needs a stated reason: n/a / not applicable, or the text after the LAST reason word (because, reason, waived, skipped, exception,
+    accepted) that is more than negation / placeholder words ("not", "later", "pending", "undecided", "tbd", "todo": 15 Dec 2026, review #9; N16)."""
+    if re.search(r'\b(tbd|todo|to do)\b', text, re.I): return False
+    if re.search(r'n/a|not applicable', text, re.I): return True
+    kw = [*re.finditer(r'\b(because|reason|waived|skipped|exception|accepted)\b', text, re.I)]
+    if not kw: return False
+    tail = re.findall(r"[\w']+", text[kw[-1].end():].lower())
+    if tail and all(w in PLACEHOLDER_REASON for w in tail): return False                  # "waived: not yet", "because pending"
+    if kw[-1].group(1).lower() == 'reason': return bool(re.search(r'\breason\b[:\s-]+(?:\w+\W+){2,}\w+', text, re.I))     # the bare word "reason" is a blank to fill in (N16)
+    return True
+
+
 def check_gate4(v, add):
     """Nothing is spent on voice before gate 4 closes (process audit row 8): section 4 of status.md (up to the next ## heading of any kind)
-    must have boxes, and each is [x], or [~] with a stated reason, or carries Albert's own quoted words and a date (an exception he accepted;
-    the same ALBERT / ASKED / DATE rules as scripts/engine.py: an "(asked <date>)" note is not a date). A missing section 4, a missing
-    status.md or a section with no boxes FAILs."""
+    must have boxes, and each is [x], or [~] with a stated reason (_reason_ok), or carries Albert's own word in the ONE written form
+    `**Albert (D Mon YYYY):** "his words"` (engine.albert_word; the same test scripts/engine.py uses for a ticked approval: a pending note
+    such as `Waiting for Albert to say "approved"` or `Albert's "yes" pending` is not it, nor is an "(asked <date>)" note). A [~] box that says
+    Albert accepted / decided something needs the form too. A missing section 4, a missing status.md or a section with no boxes FAILs."""
     sys.path.insert(0, str(REPO / 'scripts'))
     import engine
     f = v / 'status.md'
@@ -480,16 +497,13 @@ def check_gate4(v, add):
         if not (b and sec == 4): continue
         text = engine.ASKED.sub('', b.group(2)); mark = b.group(1)
         if mark in 'xX': continue
-        # a reason is a statement: the bare word "reason" (a blank to fill in), "TBD" and "todo" are not one (N16)
-        if mark == '~' and not re.search(r'\b(tbd|todo|to do)\b', text, re.I) and (re.search(r'n/a|not applicable|exception|accepted|because|waived|skipped', text, re.I) or re.search(r'\breason\b[:\s-]+(?:\w+\W+){2,}\w+', text, re.I)): continue
-        # Albert's own words: his name, then the quote right after it (not "Albert's yes pending; the reviewer wrote "..."" (N4)); the date is searched OUTSIDE the quote
-        q = re.search(r'Albert(?:[\'\u2019]s)?(?:\s+\w+){0,6}[\s:,*]*["\u201c]([^"\u201d]{3,})["\u201d]', text)
-        if q and engine.DATE.search(text[:q.start(1)] + ' ' + text[q.end(1):]): continue
+        if engine.albert_word(text): continue
+        if mark == '~' and not re.search(r"\bAlbert\b[^.;]{0,40}\b(accepted|agreed|approved|decided|said|waived|confirmed|yes|ok)\b", text, re.I) and _reason_ok(text): continue
         open_.append(b.group(2)[:70])
     if not found: add('FAIL', 'GATE-4: status.md has no "## 4." section (the script cold review), so gate 4 cannot be seen to be closed')
     elif open_ == [] and not _boxes4(f): add('FAIL', 'GATE-4: section 4 of status.md has no boxes')
-    elif open_: add('FAIL', f'GATE-4: {len(open_)} box(es) of status.md section 4 (script cold review) are not ticked, not [~] with a reason, and carry no quoted word of Albert with a date: ' + ' | '.join(open_))
-    else: add('PASS', 'GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert\'s quoted word and a date')
+    elif open_: add('FAIL', f'GATE-4: {len(open_)} box(es) of status.md section 4 (script cold review) are not ticked, not [~] with a real reason, and carry no word of Albert in the one form {engine.ALBERT_FORM} (a pending note, an "(asked <date>)" note or his words in another form do not count): ' + ' | '.join(open_))
+    else: add('PASS', 'GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert\'s word in the form ' + engine.ALBERT_FORM)
 
 
 def _boxes4(f):

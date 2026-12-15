@@ -48,8 +48,8 @@ cases:
   key: value_review
   edit: sources
   stamp: new
-  expect: current-spoken
-  about: 'the viewer test follows the spoken text too'
+  expect: stale
+  about: 'the viewer test reads the picture notes: it needs the full Script sha (review #3, 15 Dec 2026), a Sources edit makes it stale'
 - id: s09
   key: value_review
   edit: spoken
@@ -74,3 +74,33 @@ cases:
   stamp: new
   expect: current
   about: 'a fact review of this exact script'
+- id: s13
+  key: value_review
+  edit: note
+  stamp: new
+  expect: stale
+  about: 'a picture-note edit makes the viewer test stale: it reads the picture notes (review #3)'
+- id: s14
+  key: scorecard
+  edit: header
+  stamp: spokenonly
+  expect: unstamped
+  about: 'a review with a Spoken sha but no Script sha is never upgraded to current-spoken (review #8)'
+- id: s15
+  key: value_review
+  edit: none
+  stamp: spokenonly
+  expect: unstamped
+  about: 'the same for the viewer test (review #8)'
+- id: s16
+  key: scorecard
+  edit: inner
+  stamp: new
+  expect: stale
+  about: 'a [bracket] inside the spoken words is voiced, so changing it re-stamps (review #4)'
+- id: s17
+  key: scorecard
+  edit: none
+  stamp: new
+  expect: current
+  about: 'nothing changed: current on the full sha (control for s16)'

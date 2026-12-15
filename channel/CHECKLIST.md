@@ -3,6 +3,9 @@
 Source: research/2026-12-11_faceless-finance-study.md and the Claude Doc
 https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video goes out; add lessons after each video.
 
+## Albert's word on a status box (15 Dec 2026)
+- [ ] One written form, for every box of his, in every `status.md`: `**Albert (D Mon YYYY):** "his words"` (his own words in straight or curly quotes; the date like `14 Dec 2026`). Only that ticks his box or closes gate 4 on his say-so; `python3 scripts/engine.py check` and `contract_check.py` (GATE-4) both read exactly this form. Pending notes ("Waiting for Albert to say ...", "Albert's yes pending", "Ask Albert for his yes ...", "(asked <date>)") are not his word, and a `[~]` reason of "not", "later", "pending", "undecided", "tbd" or "todo" alone is not a reason.
+
 ## Topic
 - [ ] Answers one money question a normal person has, or explains a big name in the news
 - [ ] Fits one of the nine winning formats (explain it simply, "if you don't understand X", the real math, what's happening now,

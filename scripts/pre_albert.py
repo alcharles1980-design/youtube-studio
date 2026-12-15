@@ -37,6 +37,21 @@ def run(cmd):
     p = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, cwd=ROOT, timeout=1800)
     return p.returncode, p.stdout + p.stderr
 
+def made_date(path):
+    """The date a file was made, for a rule that starts on a day (review #6, 15 Dec 2026): for a file git tracks and has not changed, the date of
+    its last commit (`git log -1 --format=%cs -- file`: a clone or a checkout gives every file today's modification time, which would turn an old
+    file into a new one); the modification time only when it is untracked, changed since the commit, or git cannot say."""
+    import datetime
+    p = pathlib.Path(path).resolve()
+    try:
+        tracked = versions.git('ls-files', '--error-unmatch', '--', str(p), cwd=p.parent)
+        clean = versions.git('status', '--porcelain', '--', str(p), cwd=p.parent)
+        if tracked.returncode == 0 and clean.returncode == 0 and not clean.stdout.strip():
+            d = versions.git('log', '-1', '--format=%cs', '--', str(p), cwd=p.parent).stdout.strip()
+            if d: return datetime.date.fromisoformat(d)
+    except (OSError, ValueError): pass
+    return datetime.date.fromtimestamp(p.stat().st_mtime)
+
 def norm(t): return ' '.join(re.sub(r"[^a-z0-9$%.' ]", ' ', t.lower().replace('’', "'")).split())
 
 def main():
@@ -67,7 +82,7 @@ def main():
             elif any('say' in x and norm(x['say']) != norm(y.get('say', '')) for x, y in zip(voiced, hook)): bad.append('FRESH: the spoken form ("say": years and numbers as read aloud) of the voiced hook differs from voice/lines.json: voice the hook again')
             elif not all('say' in x for x in voiced):
                 import datetime
-                made = datetime.date.fromtimestamp(hs.stat().st_mtime)
+                made = made_date(hs)
                 msg = f'voice/hook_sentences.json records no "say" (the spoken form that was voiced), so years and numbers read aloud are not compared (assemble.py records it from 15 Dec 2026): voice the hook again'
                 if made >= datetime.date(2026, 12, 15): bad.append('FRESH: ' + msg)
                 else: notes.append('WARN: ' + msg + f' (file made {made}, before 15 Dec 2026: a warning)')

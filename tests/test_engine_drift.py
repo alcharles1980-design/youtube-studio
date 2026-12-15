@@ -59,4 +59,17 @@ with tempfile.TemporaryDirectory() as d:
     # the pilot's recorded exception
     pil = d / '2026-12-12-buffett-real-engine'; pil.mkdir(exist_ok=True); (pil / 'status.md').write_text('# x\n')
     if not eng.drift_accepted(pil): fails.append('the pilot has no recorded drift exception')
+    # E. (15 Dec 2026, review #1/#2) a ticked Albert box needs his word in the ONE form; the same albert_word() that contract_check's gate 4 uses
+    ok = ['**Albert (14 Dec 2026):** "yes"', '**Albert (9 Dec 2026):** \u201cy\u201d', 'x **Albert (31 Dec 2026):** "go ahead, but quietly"']
+    no = ['Waiting for Albert to say "approved" (asked 14 Dec 2026)', 'Albert\'s "yes" pending, 14 Dec 2026', 'Ask Albert for his "yes" on 15 Dec 2026',
+          'Do not proceed until Albert writes "approved" on 15 Dec 2026', 'Albert to confirm', 'Albert said yes (2026-12-14)', '**Albert (14 Dec):** "yes"',
+          '**Albert (14 Dec 2026):** ""', '**Albert (31 Feb 2026):** "yes"', '**Albert (14 Dec 2026):** yes']
+    for t in ok:
+        if not eng.albert_word(t): fails.append(f'E: a real approval was not read: {t}')
+    for t in no:
+        if eng.albert_word(t): fails.append(f'E: a pending or free-form note was read as his word: {t}')
+    ev = d / '2026-01-03-albert'; ev.mkdir()
+    (ev / 'status.md').write_text('# x\n\n**Now:** start. **Waiting on:** Claude.\n\n## 0. Start\n- [x] **Albert said yes** to the topic (2026-12-14, "yes")\n- [x] **Albert said yes** to the title **Albert (14 Dec 2026):** "Title A"\n- [ ] more\n')
+    pr = eng.video_state(ev)['problems']
+    if len(pr) != 1 or 'to the topic' not in pr[0]: fails.append(f'E: the engine did not flag exactly the free-form ticked approval: {pr}')
 print('\n'.join(fails) if fails else 'engine drift test: all good'); sys.exit(1 if fails else 0)

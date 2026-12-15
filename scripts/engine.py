@@ -29,6 +29,17 @@ DEFAULTS = dict(wip_limit=2, video_budget_usd=5, month_budget_usd=40, max_fix_ro
                 start_without_asking=False, next_topic_asked='', last_policy_check='', policy_check_every_days=60, last_demand_scan='', demand_scan_every_days=31)
 ALBERT = re.compile(r"\*\*Albert|Albert's (final )?yes|by Albert\b", re.I)
 ASKED = re.compile(r'\(asked[^)]*\)', re.I)
+# ONE written form for Albert's own word on any box (15 Dec 2026, pre-merge review #1/#2): **Albert (14 Dec 2026):** "his words"
+# (straight or curly quotes, at least one character inside). A pending note ("Waiting for Albert to say "approved"", "Albert's "yes" pending",
+# "Ask Albert for his "yes" on 15 Dec") is NOT it. contract_check.check_gate4 and the ticked-approval check below both use albert_word().
+ALBERT_FORM = '**Albert (D Mon YYYY):** "his words"'
+ALBERT_WORD = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\):\*\*[ \t]*["\u201c]((?=[^"\u201c\u201d]*\S)[^"\u201c\u201d]+)["\u201d]')
+def albert_word(text):
+    """-> (datetime.date, his words) for the first **Albert (D Mon YYYY):** "words" in `text`, else None (also None for a date that does not exist)."""
+    for m in ALBERT_WORD.finditer(text):
+        try: return datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1))), m.group(4).strip()
+        except ValueError: continue
+    return None
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
 DATE = re.compile(r'\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?: (\d{4}))?\b|\b(\d{4})-(\d{2})-(\d{2})\b')
 ELI5 = re.compile(r"explained like you'?re (5|five)", re.I)
@@ -167,8 +178,8 @@ def video_state(v):
     if not st.exists(): return dict(out, who='agent', stage='no status.md', sec=0, next='copy content/_template/status.md', doc='content/_template/README.md', open=0, done=0, problems=[])
     now, boxes = parse_status(st)
     opened = [b for b in boxes if b['state'] == 'open']
-    # a ticked approval needs a date of its own: the "(asked <date>)" note an agent adds does not count
-    problems = [f'approval ticked with no date: "{b["text"][:70]}"' for b in boxes if b['albert'] and b['state'] == 'done' and not DATE.search(ASKED.sub('', b['text']))]
+    # a ticked approval needs Albert's own word in the one written form (ALBERT_FORM); the "(asked <date>)" note an agent adds, or a pending note, does not count
+    problems = [f'approval ticked without Albert\'s word in the form {ALBERT_FORM}: "{b["text"][:70]}"' for b in boxes if b['albert'] and b['state'] == 'done' and not albert_word(b['text'])]
     out['drift_missing'], out['drift_audits'] = status_drift(v, boxes)
     out.update(now=now, open=len(opened), done=sum(b['state'] == 'done' for b in boxes), waived=sum(b['state'] == 'waived' for b in boxes), problems=problems,
                upload_open=any(b['albert'] and b['state'] == 'open' and re.search(r'upload', b['text'], re.I) for b in boxes))

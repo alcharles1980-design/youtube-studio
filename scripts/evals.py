@@ -91,17 +91,20 @@ def grade_ai_tells(case):
 
 def grade_spoken_sha(case):
     """Review state after an edit to the script (15 Dec 2026): the review is stamped on the base script, then `edit` is applied.
-    edit: header | sources | changes | note (a picture note) = notes only; spoken = a spoken word changes. stamp: new (Script + Spoken sha)
-    or old (Script sha only). -> versions.review_status()['state'] (+ ' ' + the fact_diff Sources-quote list for kind fact_diff)."""
+    edit: header | sources | changes | note (the leading picture note) = notes only; spoken = a spoken word changes; inner = a [bracket] inside
+    the spoken words changes (prep_lines voices it, so it counts as spoken); none. stamp: new (Script + Spoken sha), old (Script sha only) or
+    spokenonly (Spoken sha with no Script sha). key: scorecard | value_review | fact_review. -> versions.review_status()['state'] only
+    (current, current-spoken, stale, unstamped ...; the fact_diff Sources-quote list has its own selftest, not a golden grader)."""
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import versions
     base = '# Title\n\nIntro line.\n\n## Hook\n[Drawn box.] It sold more than it ever had.\n\n## Sources\n- Hook: said as "It sold more than it ever had" (c1)\n\n## Changes\n- first\n'
-    edits = {'header': ('Intro line.', 'Intro line, edited.'), 'sources': ('(c1)', '(c1, re-read)'), 'changes': ('- first', '- first\n- second'), 'note': ('[Drawn box.]', '[Drawn box, red.]'), 'spoken': ('ever had.\n', 'ever had before.\n'), 'none': ('Title', 'Title')}
+    edits = {'header': ('Intro line.', 'Intro line, edited.'), 'sources': ('(c1)', '(c1, re-read)'), 'changes': ('- first', '- first\n- second'), 'note': ('[Drawn box.]', '[Drawn box, red.]'), 'spoken': ('ever had.\n', 'ever had before.\n'), 'inner': ('more than', 'more [x] than'), 'none': ('Title', 'Title')}
     with tempfile.TemporaryDirectory() as d:
         v = pathlib.Path(d) / 'content' / '2026-01-01-case'; (v / 'audits').mkdir(parents=True)
         (v / 'script.md').write_text(base); (v / 'claims.yaml').write_text('claims: []\n')
         key = case.get('key', 'scorecard'); ss, cs, sp = versions.sha(v / 'script.md'), versions.sha(v / 'claims.yaml'), versions.spoken_sha(v / 'script.md')
         head = {'scorecard': 'Score: 90/100, fact integrity PASS', 'value_review': 'Viewer test: PASS', 'fact_review': 'Fact integrity: PASS'}[key]
-        stamp = f'Script sha: {ss}\nClaims sha: {cs}\n' + (f'Spoken sha: {sp}\n' if case.get('stamp', 'new') == 'new' else '')
+        mode = case.get('stamp', 'new')
+        stamp = ('' if mode == 'spokenonly' else f'Script sha: {ss}\nClaims sha: {cs}\n') + (f'Spoken sha: {sp}\n' if mode in ('new', 'spokenonly') else '')
         (v / 'audits' / f'2026-01-01_{key}_draft1.md').write_text(stamp + head + '\n')
         a, b = edits[case.get('edit', 'none')]; (v / 'script.md').write_text(base.replace(a, b, 1))
         return versions.review_status(v, key)['state']

@@ -9,9 +9,9 @@ the scriptwriter and the showrunner edited claims `says` and the check compared 
                                                  "Revision:" and "Claims blob:" in the brief; the reviewer echoes them at the top
                                                  of the saved review. ("Claims blob:" is `git hash-object -w claims.yaml`: the
                                                  ledger as the reviewer saw it, kept in git's object store.)
-  (15 Dec 2026) "Spoken sha:" = sha of the spoken text alone (spoken_text(): what prep_lines.py voices). A fifth stamp line. The cold
-  review (scorecard) and the viewer test judge the spoken text, so they stay current ('current-spoken') while it matches, even
-  after a notes-only edit changes the Script sha. The fact review also judges Sources: it needs the full Script sha.
+  (15 Dec 2026) "Spoken sha:" = sha of the spoken text alone (spoken_text(): what prep_lines.py voices). A fifth stamp line. Only the cold
+  review (scorecard) judges the spoken text, so it stays current ('current-spoken') while that matches, even after a notes-only edit
+  changes the Script sha. The viewer test reads the picture notes and the fact review judges Sources: both need the full Script sha.
   python3 pipeline/qa/versions.py selftest       throw-away git repo test of the ledger comparison and the newest-file rule
   python3 pipeline/qa/versions.py check FOLDER   the newest audits/*fact_review*.md and *scorecard*.md: does the
                                                  "Script sha:" match the script now, does a fact review's "Claims sha:" match the
@@ -44,7 +44,7 @@ def sha(path):
 def spoken_text(script_path):
     """Exactly the spoken text of a script (15 Dec 2026): the same extraction as pipeline/voice/prep_lines.py: from the first "## "
     heading up to "## Changes" / "## Sources"; only lines of the form "[picture note] spoken words" count (the title, the intro and the
-    headings are not spoken); the picture note and any other [square-bracket] note are removed; whitespace normalised to single spaces.
+    headings are not spoken); only the LEADING picture note is removed; whatever follows it is kept as is, [square brackets] inside the spoken words included (prep_lines voices them, so any change to them must re-stamp); whitespace normalised to single spaces.
     A notes-only edit (header, Sources, Changes, picture notes) leaves it, and so the Spoken sha, unchanged. '' when the file is missing."""
     p = pathlib.Path(script_path)
     if not p.is_file(): return ''
@@ -56,7 +56,7 @@ def spoken_text(script_path):
     for line in s.splitlines():
         if line.startswith('## '): sec = line[3:]; continue
         m = re.match(r'\[([^\]]*)\]\s*(.*)', line)
-        if m and sec: out.append(re.sub(r'\[[^\]]*\]', ' ', m.group(2)))
+        if m and sec: out.append(m.group(2))      # as is: a [...] inside the spoken words is voiced by prep_lines, so it must change the stamp
     return ' '.join(' '.join(out).split())
 
 
@@ -90,30 +90,38 @@ def newest(folder, key):
     files = {p for k in keys for p in (pathlib.Path(folder) / 'audits').glob(f'*{k}*.md')}
     nat = lambda p: [(0, int(t), '') if t.isdigit() else (1, 0, t) for t in re.split(r'(\d+)', p.name)]
     date = lambda p: (re.match(r'\d{4}-\d{2}-\d{2}', p.name) or [''])[0]
-    def ver(p):                                   # the version number, not the word before it: round3 must not beat draft5
-        m = re.search(r'(?:draft|round|v)[-_ ]?(\d+)([a-z]?)', p.name)
-        return (int(m.group(1)), m.group(2)) if m else (-1, '')
+    def ver(p):         # the version number, not the word before it: round3 must not beat draft5. Number, then letter, then sub-version:
+        # draft5c < draft5c-r2 < draft5d. "round6" vs "draft5c" on the same day is compared by number (6 > 5): the word is not read; name rounds and drafts on one scale
+        m = re.search(r'(?:draft|round|v)[-_ ]?(\d+)([a-z]?)(?:[-_]r(\d+))?', p.name)
+        return (int(m.group(1)), m.group(2), int(m.group(3) or 0)) if m else (-1, '', 0)
     return max(files, key=lambda p: (date(p), ver(p), nat(p), p.stat().st_mtime)) if files else None
 
 
+NOT_OPTIONS = r'(?!\s*(?:or\b|\|))'          # "Fact integrity: PASS or FAIL" / "PASS | FAIL" in a template line is not a verdict
+
+
 def verdict(key, text):
-    """-> (True | False | None, what was read). None = no verdict written. A fact review says "Fact integrity: PASS|FAIL" (the old
-    "Facts: OK" and "Facts: PASS" count as PASS); a scorecard needs a score of 85 or more AND fact integrity PASS; the viewer test says
-    "Viewer test: PASS" (or FIX FIRST); the last such line of a file is the one that counts for the viewer test (a re-run is appended)."""
+    """-> (True | False | None, what was read). None = no verdict written. Only ANCHORED verdict lines are read (15 Dec 2026, review #5), and
+    the LAST such line wins (a re-run is appended): a fact review says "Fact integrity: PASS|FAIL" at the start of a line (bold marks allowed;
+    the old "Facts: OK" / "Facts: PASS" still count as PASS, on a line of their own or after a short heading); a scorecard needs an anchored
+    "Score: NN/100" line (else a loose reading, with a WARN) of 85 or more AND an anchored fact-integrity line (at the start of a line, or
+    after a short "Score: 86/100," / "Overall 79," lead) saying PASS; the viewer test says "Viewer test: PASS" (or FIX FIRST). A line that
+    goes on "or" / "|" after the word (an echoed option list) is never a verdict; neither is a mention in the middle of a sentence or a table row."""
     if key == 'fact_review':
-        m = ([*re.finditer(r'Fact integrity\W{0,6}(PASS|FAIL)\b', text, re.I)] or [*re.finditer(r'\bFacts?:\W*(OK|PASS|FAIL)\b', text, re.I)] or [None])[-1]   # the LAST verdict: a re-run is appended
-        if not m: return None, 'no "Fact integrity: PASS|FAIL" line'
-        return m.group(1).upper() in ('PASS', 'OK'), m.group(0).strip('* ')
+        m = ([*re.finditer(r'^[^\w\n]*Fact integrity:\s*(PASS|FAIL)\b' + NOT_OPTIONS, text, re.I | re.M)]
+             or [*re.finditer(r'^[^\n]{0,60}?\bFacts?:\s*\W*(OK|PASS|FAIL)\b' + NOT_OPTIONS, text, re.I | re.M)] or [None])[-1]
+        if not m: return None, 'no anchored "Fact integrity: PASS|FAIL" line'
+        return m.group(1).upper() in ('PASS', 'OK'), m.group(0).strip('*#> -')
     if key == 'scorecard':
         anch = re.findall(r'^\W*Score:?\W*(\d{2,3}(?:\.\d+)?)\s*/\s*100', text, re.I | re.M)     # the score line itself ("**Score: 83/100. ...")
         loose = [] if anch else (re.findall(r'(\d{2,3}(?:\.\d+)?)\s*/\s*100', text) or re.findall(r'Overall\W{0,30}(\d{2,3}(?:\.\d+)?)', text, re.I))
         sc = (anch or loose or [None])[-1]
-        fis = re.findall(r'Fact integrity\W{0,12}(PASS|FAIL)\b', text, re.I)
-        if not sc or not fis: return None, 'no score or no fact-integrity verdict' + (f' (score {sc})' if sc else '')
+        fis = re.findall(r'^[^\w\n]*(?:(?:Score:?\W*\d{2,3}(?:\.\d+)?\s*/\s*100|\d{2,3}(?:\.\d+)?\s*/\s*100|Overall\W{0,3}\d{2,3}(?:\.\d+)?)(?:[^\n]{0,80}?[,.;:])?\s+)?Fact integrity:?\s*\W{0,3}(PASS|FAIL)\b' + NOT_OPTIONS, text, re.I | re.M)
+        if not sc or not fis: return None, 'no score or no anchored fact-integrity verdict' + (f' (score {sc})' if sc else '')
         ok = float(sc) >= 85 and fis[-1].upper() == 'PASS'
         return ok, f'score {sc}, fact integrity {fis[-1].upper()}' + ('' if anch else ' (WARN: no anchored "Score: NN/100" line; read loosely)')
     if key in VIEWER:
-        m = re.findall(r'Viewer test\W{0,6}(PASS|FIX FIRST)', text, re.I)
+        m = re.findall(r'Viewer test\W{0,6}(PASS|FIX FIRST)\b' + NOT_OPTIONS, text, re.I)
         return (m[-1].upper() == 'PASS', 'Viewer test: ' + m[-1].upper()) if m else (None, 'no "Viewer test: PASS|FIX FIRST" line')
     return None, ''
 
@@ -124,9 +132,10 @@ VIEWER = ('value_review', 'viewer_test')
 def review_status(folder, key='fact_review'):
     """-> dict(file, state, stamp, now, revision, claims_stamp, claims_now, blob, verdict, verdict_note).
     state: 'none' (no such review), 'unstamped' (no Script sha), 'stale' (another script), 'noclaims' / 'staleclaims' (a fact review with no
-    Claims sha, or of another ledger), 'current', 'current-spoken' (scorecard and viewer test only, 15 Dec 2026: the full Script sha differs
-    but the "Spoken sha:" matches, so only notes changed, which nobody hears; `note` says so). A fact review judges the Sources section
-    too: it needs the full Script sha, whatever its Spoken sha. A review with no Spoken sha line is judged on the full sha alone.
+    Claims sha, or of another ledger), 'current', 'current-spoken' (the SCORECARD only, 15 Dec 2026: a stamped review whose full Script sha is
+    stale but whose "Spoken sha:" matches, so only notes changed, which nobody hears; `note` says so; never an unstamped review). The fact review
+    and the viewer test need the full Script sha: the fact review judges the Sources section, and the viewer test reads the picture notes.
+    A review with no Spoken sha line is judged on the full sha alone.
     verdict: True, False or None (see verdict())."""
     k = 'value_review' if key in VIEWER else key
     f = newest(folder, VIEWER if k == 'value_review' else key)
@@ -140,7 +149,7 @@ def review_status(folder, key='fact_review'):
     same = lambda a, z: bool(a and z and (z.startswith(a) or a.startswith(z)))
     state = 'unstamped' if not stamp else 'stale' if not same(stamp, now) else 'current'
     sp = SPOKEN.search(text); spoken_stamp = sp.group(1).lower() if sp else None; snote = ''
-    if state in ('stale', 'unstamped') and k in ('scorecard', 'value_review') and same(spoken_stamp, snow):
+    if state == 'stale' and k == 'scorecard' and same(spoken_stamp, snow):          # only the scorecard; never an unstamped review (no Script sha = which script it read is not recorded)
         state = 'current-spoken'
         snote = f'full Script sha {stamp or "-"} is not the script now ({now}), but the Spoken sha {spoken_stamp} matches: only notes changed, the spoken text is the one reviewed'
     if state == 'current' and k == 'fact_review' and cnow:
@@ -230,7 +239,8 @@ def selftest():
         chk('the later date wins over the later time', newest(v, 'scorecard') == b2)
         # N1: same date, the version number decides, not the word before it
         nv = lambda *n: [v / 'audits' / x for x in n]
-        for old, new in (('2026-01-03_scorecard-round3.md', '2026-01-03_scorecard-draft5.md'), ('2026-01-04_scorecard-draft5.md', '2026-01-04_scorecard-draft5b.md'), ('2026-01-05_scorecard-draft5b.md', '2026-01-05_scorecard-draft5b_r2.md')):
+        for old, new in (('2026-01-03_scorecard-round3.md', '2026-01-03_scorecard-draft5.md'), ('2026-01-04_scorecard-draft5.md', '2026-01-04_scorecard-draft5b.md'), ('2026-01-05_scorecard-draft5b.md', '2026-01-05_scorecard-draft5b_r2.md'),
+                         ('2026-01-06_scorecard-draft5c-r2.md', '2026-01-06_scorecard-draft5d.md'), ('2026-01-07_scorecard-draft5c.md', '2026-01-07_scorecard-draft5c-r2.md'), ('2026-01-08_scorecard-draft5c.md', '2026-01-08_scorecard-round6.md')):
             o_, n_ = v / 'audits' / old, v / 'audits' / new
             o_.write_text('x'); n_.write_text('x'); os.utime(n_, (1_000_000, 1_000_000)); os.utime(o_, (2_000_000, 2_000_000))   # the older version is the NEWER file
             chk(f'newest {old} vs {new}', newest(v, 'scorecard') == n_); o_.unlink(); n_.unlink()
@@ -251,13 +261,21 @@ def selftest():
         b2.write_text('Round 1 notes: 90/100 is the target.\n**Score: 80/100. Fact integrity: PASS.**\n'); chk('N7 anchored score beats a loose 90/100', review_status(v, 'scorecard')['verdict'] is False)
         b2.write_text('Fact integrity: FAIL\n\nre-run:\n# Score: 90/100, fact integrity PASS\n'); chk('N6 last fact verdict counts', review_status(v, 'scorecard')['verdict'] is True)
         b2.write_text('Score 90 of 100\n90/100 Fact integrity: PASS\n'); chk('N7 loose fallback warns', 'WARN' in review_status(v, 'scorecard')['verdict_note'])
-        a10.write_text(f'Fact integrity: FAIL\nScript sha: {ss}\n\nre-run: Fact integrity: PASS\n'); chk('N6 last fact-review verdict', review_status(v)['verdict'] is True)
+        a10.write_text(f'Fact integrity: FAIL\nScript sha: {ss}\n\nre-run:\nFact integrity: PASS\n'); chk('N6 last fact-review verdict', review_status(v)['verdict'] is True)
+        # 15 Dec 2026 review #5: only anchored verdict lines count; an echoed option list or a sentence mentioning the words is not a verdict
+        a10.write_text(f'Script sha: {ss}\nClaims sha: {cs}\nWrite one line: Fact integrity: PASS or FAIL\n'); chk('#5 template line "PASS or FAIL" is no verdict', review_status(v)['verdict'] is None)
+        a10.write_text(f'Script sha: {ss}\nClaims sha: {cs}\nFact integrity: PASS | FAIL\n'); chk('#5 "PASS | FAIL" is no verdict', review_status(v)['verdict'] is None)
+        a10.write_text(f'Script sha: {ss}\nClaims sha: {cs}\nFact integrity: FAIL\n\nThe earlier fact integrity: PASS was withdrawn.\n'); chk('#5 a sentence mentioning PASS does not override', review_status(v)['verdict'] is False)
+        a10.write_text(f'Script sha: {ss}\nClaims sha: {cs}\n**Fact integrity: PASS.**\n'); chk('#5 bold anchored line', review_status(v)['verdict'] is True)
+        b2.write_text('Score: 90/100. Fact integrity: PASS or FAIL\n'); chk('#5 scorecard echoed option list', review_status(v, 'scorecard')['verdict'] is None)
+        b2.write_text('Score: 90/100, fact integrity PASS\n\nWe said 80/100 earlier; fact integrity FAIL was a mistake.\n'); chk('#5 scorecard sentence is not a verdict', review_status(v, 'scorecard')['verdict'] is True)
         (v / 'audits' / '2026-01-01_value_review_x.md').write_text('Viewer test: FIX FIRST\n\nre-run: Viewer test PASS\n'); chk('viewer test re-run', review_status(v, 'value_review')['verdict'] is True)
         # 15 Dec 2026: Spoken sha. A notes-only edit keeps the cold review and viewer test current; a spoken edit, a fact review and an old review do not.
         v2 = d / 'content' / '2026-01-02-s'; (v2 / 'audits').mkdir(parents=True); sc = v2 / 'script.md'
         base = '# T\n\nintro\n\n## Hook\n[box x] It held 176 billion dollars.\n\n## Sources\n- a\n'
         sc.write_text(base); sp = spoken_sha(sc); chk('spoken text', spoken_text(sc) == 'It held 176 billion dollars.')
-        sc.write_text(base.replace('intro', 'intro two').replace('- a', '- a (re-read)').replace('[box [x]]', '[other note]')); chk('notes-only edit keeps the Spoken sha', spoken_sha(sc) == sp)
+        sc.write_text(base.replace('intro', 'intro two').replace('- a', '- a (re-read)').replace('[box x]', '[other note]')); chk('notes-only edit keeps the Spoken sha', spoken_sha(sc) == sp)
+        sc.write_text(base.replace('176 billion', '176 [x] billion')); chk('#4 a [..] inside the spoken words changes it', spoken_sha(sc) != sp and '[x]' in spoken_text(sc))
         sc.write_text(base.replace('176', '177')); chk('a spoken edit changes it', spoken_sha(sc) != sp)
         sc.write_text(base); full = sha(sc)
         (v2 / 'claims.yaml').write_text('claims: []\n'); cs2 = sha(v2 / 'claims.yaml')
@@ -266,7 +284,9 @@ def selftest():
         fr.write_text(f'Script sha: {full}\nSpoken sha: {sp}\nClaims sha: {cs2}\nFact integrity: PASS\n')
         sc.write_text(base.replace('- a', '- a (re-read)'))
         chk('scorecard current-spoken', review_status(v2, 'scorecard')['state'] == 'current-spoken' and review_status(v2, 'scorecard')['note'])
-        chk('viewer test current-spoken', review_status(v2, 'value_review')['state'] == 'current-spoken')
+        chk('viewer test needs the full sha (it reads picture notes)', review_status(v2, 'value_review')['state'] == 'stale')
+        unst = v2 / 'audits' / '2026-01-02_scorecard_u.md'; unst.write_text(f'Spoken sha: {sp}\nScore: 90/100, fact integrity PASS\n')
+        chk('unstamped is never upgraded', review_status(v2, 'scorecard')['state'] == 'unstamped'); unst.unlink()
         chk('fact review needs the full sha', review_status(v2)['state'] == 'stale')
         sg.write_text(f'Script sha: {full}\nScore: 90/100, fact integrity PASS\n'); chk('old review without Spoken sha: full sha only', review_status(v2, 'scorecard')['state'] == 'stale')
         sc.write_text(base.replace('176', '177')); sg.write_text(f'Script sha: {full}\nSpoken sha: {sp}\nScore: 90/100, fact integrity PASS\n'); chk('spoken edit makes the scorecard stale', review_status(v2, 'scorecard')['state'] == 'stale')
