@@ -43,6 +43,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [x] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
 - [x] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
   Showrunner note (14 Dec 2026): three cold-review rounds scored 80, 83, 83 (audits/2026-12-14_scorecard-round1..3.md); the 85 pass mark was NOT reached. Round 3's findings were all fixed in draft 4 and the fact check of draft 4 is clean (Facts: OK). Under the rule, the open question goes to Albert: his read of the script (or a fourth fresh score) decides. The 85 box is left unticked; the viewer test PASSED on draft 4b (audits/2026-12-14_value_review_draft4.md).
+  Update 14 Dec 2026, late: after Albert's notes (documentary delivery), drafts 5 and 5b: a fresh cold review scored draft 5 at **86/100 with fact integrity PASS** (audits/2026-12-14_scorecard-draft5.md; its six REAL line edits made in 5b), and the fact review of the final draft 5b (sha 96dd970b459b) says **Facts: OK** (audits/2026-12-14_fact_review_draft5b.md). The viewer test is due again on 5b.
 
 ## 5. Lines (gate 5)
 - [ ] `python pipeline/voice/prep_lines.py content/2026-12-14-nvidia-jensen-huang/script.md content/2026-12-14-nvidia-jensen-huang/voice/lines.json`
