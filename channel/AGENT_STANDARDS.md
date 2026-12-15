@@ -1,0 +1,43 @@
+# Agent standards card: read this first, every run (Albert, 14 Dec 2026)
+
+Albert, 14 Dec 2026: "Make sure as we're going along that we're updating all the skills and each independent agent to make
+sure that they have the right checklist to follow and they know what the standards are and the quality benchmarks and the
+rules. You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo."
+
+Every Capital Unwrapped agent (and the showrunner when it briefs one) reads this page before any work, then its own stage
+below. It points at the full pages; it does not replace them. A stage is not done until its checks here pass. When Albert
+corrects something, the correction is added to section 3 the same day and to the flaw list, the rules, the checklist, the
+template and the agent files it touches.
+
+## 1. The standard and the benchmark
+- Minimum standard: `channel/QUALITY_STANDARD.md` (gates in order). Rules: `channel/RULES.md` R1-R13. Known flaws:
+  `channel/SCRIPT_FLAWS.md` (A spoken style, B meaning, C facts, D voice, E pictures). Checklist: `channel/CHECKLIST.md`.
+- Benchmark: `channel/BENCHMARK.md` (pilot v6). Meet or beat: 85+ script score with facts PASS on the final draft; 15+
+  visible picture changes a minute, 25+ in the opening; 0 holds into a chapter; -16 LUFS; 0 number misreads; 0 known-wrong
+  wordings; Albert's notes on the first cut: aim for none.
+- How to match it first time: `channel/FIRST_CUT.md`; every past mistake: `channel/PILOT_LESSONS.md`.
+
+## 2. Every stage: what you must check before you hand off
+| Stage (agent) | Read first | Checks that must pass |
+|---|---|---|
+| Facts (source-researcher) | data/SOURCES.md, claims template | contract_check --stage script; facts.py check; dates get their own value-less row |
+| Story (story-editor) | blueprint, brief top (Albert's words) | three spoken figures a chapter; a turn per chapter; setbacks told as attempts (M20) |
+| Script (scriptwriter) | R10, R13, SCRIPT_FLAWS A-C, voice.md | ai_tells.py all must-be-empty lists empty; say.py --check; contract_check --stage script 0 FAIL; fact_diff after every rewrite; one fact once per line (F29); one storyteller, sentences that lean on each other (F12, V13) |
+| Reviews (cold-reviewer, fact-checker) | the prompt files only | 85+ and facts OK on the final draft; viewer test PASS |
+| Pictures (art-director) | R1, R6, R7, R12, SCRIPT_FLAWS E, refs/ | contract_check full 0 FAIL; stills looked at; charts to scale in frame (P22); nothing within 3 vh of an edge (P23); real people from approved reference drawings (P24); no placeholder numbers (P25); fresh pictures review |
+| Voice (voice-producer) | pipeline/voice/README.md, R13 | test lines for new names; passages voiced joined, not one sentence at a time (V13, on Albert's yes); listen_check 0 NUMBER?; hook_mix measured at -16 LUFS |
+| Opening and render (render-engineer) | engine README, FIRST_CUT | `pipeline/qa/pace_check.py opening-test.mp4 --opening` PASS (25+ a minute, no 4 s gap) BEFORE Albert sees it (P26); stills every 1-2 s looked at; full render: pace_check 15+ a minute, no 8 s gap; final_check, qa_report |
+| Package (packager), safety (compliance-officer) | PACKAGING.md, POLICY.md | package_check; safety_check |
+| Showrunner | ENGINE.md, TEAM.md, this page | every agent brief starts "Read channel/AGENT_STANDARDS.md and your agent file first"; nothing goes to Albert that fails a check on this page |
+
+## 3. Albert's corrections that keep coming back (newest first)
+- 14 Dec 2026, opening v2: "too less, too slow, not interesting, not captivating. It needs heavy user engagement
+  captivation." -> the opening is a fast montage; pace measured on the render (P26, R1 addition, pace_check.py).
+- 14 Dec 2026, opening v1: "repeats the 2 dates"; "the bar runs off the screen. It's not in scale and has no purpose";
+  "still feels like sentences being spoken and not joined up"; "we need a smooth presentation, documentary style delivery
+  that is natural and not AI" -> F29, P22, V13, R13 and R7 additions.
+- 13 Dec 2026: punchy but it must flow (R13); four takes picked together.
+- 12 Dec 2026: narration sounds like a person talking, not headlines (R10, F12); every script gets a cold review (R11);
+  pictures checked against the script after every change (R12).
+- Earlier: "you've missed all of this after telling me you've done several reviews": reviews check evidence, not
+  completeness; a fresh agent reviews the fixes too.
