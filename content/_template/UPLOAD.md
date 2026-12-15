@@ -7,13 +7,13 @@ narrator does not need it, and the description says the narration is synthetic a
 Category: Education. Audience: not made for kids. Paid promotion: none (unless there is one).
 
 
-## Before upload (added 14 Dec 2026, setup review)
-- Pair that goes live first: <pair 1 from metadata.json `ab_test`: a title and the thumbnail that does not repeat its words; Albert's word and the date>. Never title A with the thumbnail whose words repeat it.
-- If YouTube has not granted "Advanced features" yet: no A/B test and no pinned comment; publish with pair 1 and say so in status.md.
-- How the file reaches Albert: <the device he named; the link or route; the steps for that device, desktop-only steps marked (the A/B test is desktop only)>
+## Before upload (added 15 Dec 2026, setup review; the lines marked "ours" are proposals awaiting Albert and block nothing)
+- Pair that goes live first: <title and thumbnail, and Albert's word and the date>. Ours, proposed: pair 1 from `metadata.json` `ab_test`, the thumbnail that does not repeat the title's words (ask `pair1-fallback`).
+- If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
+- How the file reaches Albert: <the device he named; the route; steps for that device, desktop-only steps marked>
 - Dated facts read again today against their sources: <figures, date>
-- Altered-content answer and the voice statement: as `channel/RIGHTS.md` says (do not write "copies no real person" while its row 1 is open): <the answer given and why>
-- Reminders set after upload: 48 hours, 7 days, 28 days (`python3 scripts/scoreboard.py add <folder> 48h ...`)
+- Altered-content answer and voice statement: as `channel/RIGHTS.md` says; do not write "copies no real person" until Albert has answered its question 1: <the answer given and why>
+- Reminders after upload (ours, proposed; ask `upload-reminders`): 48 hours, 7 days, 28 days.
 
 ## Title
 A: <approved by Albert at the research gate; title.py score 85+>

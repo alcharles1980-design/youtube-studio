@@ -33,7 +33,8 @@ finished video to other storage: `content/README.md`.
 - `research/data/` : every pull of our own data, each with its manifest (`pipeline/facts/facts.py`; never edit a pull)
 - a `study.md` in `research/` : only if the video carries research of our own (copy `templates/video_study.md`; question and method before the result; the result is kept with `facts.py keep`)
 - `claims.yaml` (on trial): the claims ledger, filled BEFORE the outline and kept current to the final draft; its header is the field guide
-- `handoff/_note.md` (on trial): copy it for each handoff between stages (six lines; the old text said "five lines, six from 15 Dec 2026": that date is 14 Dec 2026 ET)
+- `handoff/_note.md` (on trial): copy it for each handoff between stages (five lines; six from 15 Dec 2026)
+  (Dated line, 15 Dec 2026 ET: the note has six lines; "15 Dec 2026" is 14 Dec 2026 US Eastern.)
 - `research/`, `voice/`, `audits/`, `drafts/`, `visuals/backgrounds/`: empty until their gate
 Opening test (gate 9): `python3 pipeline/render/engine/render_video.py content/<folder> WORK --opening`.
 Before the package goes to Albert (gate 11b): `python3 pipeline/publish/publish_prep.py content/<folder>` (captions and
@@ -103,7 +104,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 **Re-render**
 1. `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work --stills` and LOOK at the stills.
 2. `python pipeline/qa/seam_stills.py /tmp/work` (gate 7b, ~9 min): hold map 0 HIGH; look at every seam sheet.
-3. Copy `voice/hook_mix.wav` over `/tmp/work/voice/hook.wav` (the punches and effects), then
+3. (No copying: the render picks the narration itself, `voice/hook_mix.wav` first.) Then
    `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work --chunks` -> `master-1080p.mp4`,
    `upload-1080p.mp4` (under 400 MB), `phone-720p.mp4`, and `final_check.md`. A new version of an old video: seed the
    cache first (`chunks.py seed`, engine README) so only changed paragraphs are filmed (~80 min for all, minutes for a few).

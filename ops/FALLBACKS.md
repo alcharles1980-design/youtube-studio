@@ -2,7 +2,7 @@
 
 From review 08 (`research/process/2026-12-14_setup_review/08_channel_operation.md`, section 4) and review 10. "Never tested"
 means exactly that: the fallback is written down but nobody ran it. Where the fallback needs Albert, the question is
-in the last column. Dates are Albert's day (US Eastern).
+in the last column. Every "smallest fix" is ours, proposed 14 Dec 2026, awaiting Albert; none is a rule. Dates are US Eastern, the repo's clock (`scripts/clock.py`).
 
 | Depends on one... | What stops if it goes | Fallback written down | Tested? | Smallest fix, and who decides |
 |---|---|---|---|---|

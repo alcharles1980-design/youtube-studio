@@ -8,7 +8,7 @@ this page doesn't replace them, it says how to pass each one first time. The tar
 **Rule of thumb:** a problem costs minutes at the outline, an hour at the script, a voice job at the lines, and a render
 plus Albert's time after the cut. Push every check as early as it can go.
 
-Stage order from 14 Dec 2026 (added 14 Dec 2026, setup review); it replaces any order on this page that puts the opening test after the body voice: the script cold review (gate 4, with the viewer test inside it), then the opening test on the hook alone (status section 4b) and Albert's yes, and only then the body lines (5), pictures (6) and voice (7), then render and checks (9). The one list is `content/_template/status.md`. [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
 
 ## Before a sentence is written (gates 1-1b)
 - [ ] Research gate done: `yt-video-research` skill, `content/<slug>/research/research.md` complete (topic verdict, winning titles, thumbnails, structure, our version) and Albert has said yes to the topic, title and angle.
@@ -58,7 +58,7 @@ Stage order from 14 Dec 2026 (added 14 Dec 2026, setup review); it replaces any 
 
 ## Opening test, render and the cut Albert sees (gates 9-10d)
 - [ ] 45-second opening test (`render_video.py VIDEO WORK --opening`); Albert approves.
-  (Correction (added 14 Dec 2026, setup review): this opening test is not here in time. It runs straight after gate 4, before the lines, pictures and voice of the body above; see the stage order at the top of this page. Its checks: `python3 scripts/pre_albert.py content/<folder> --opening <file>`, then Albert's yes recorded with `python3 scripts/approve.py record ...`.)
+  (Correction, 14 Dec 2026 (setup review): this opening test is not here in time. It runs straight after gate 4, before the lines, pictures and voice of the body above; see the stage order at the top of this page. Its checks: `python3 scripts/pre_albert.py content/<folder> --opening <file>`, then Albert's yes recorded with `scripts/approve.py record` (usage at the top of `content/_template/status.md`).)
 - [ ] `render_video.py VIDEO WORK --chunks` (the final-file check runs at the end).
 - [ ] `final_check.py`: 0 CRITICAL, 0 HIGH. Its holds should match the seam check's; if one is new, find out why.
 - [ ] `qa_report.py` with the final check and both listen-backs: 0 CRITICAL, 0 HIGH. Answer every MEDIUM in `status.md`.

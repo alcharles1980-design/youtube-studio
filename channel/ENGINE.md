@@ -75,7 +75,7 @@ research gate (approval 1).
 | Package, safety | builder | `pipeline/qa/compliance_review_prompt.md` after `pipeline/qa/safety_check.py` |
 | Board, session, retro | router at the start of a pass; archivist at the end | |
 
-Stage order from 14 Dec 2026 (added 14 Dec 2026, setup review); it replaces any order on this page that puts the opening test after the body voice: the script cold review (gate 4, with the viewer test inside it), then the opening test on the hook alone (status section 4b) and Albert's yes, and only then the body lines (5), pictures (6) and voice (7), then render and checks (9). The one list is `content/_template/status.md`. [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
 
 **On trial since 13 Dec 2026: a specialist for each stage** (`channel/TEAM.md`): `next` prints `agent:` with the one to
 use (scout, source-researcher, story-editor, scriptwriter, cold-reviewer, fact-checker, voice-producer, art-director,
@@ -100,7 +100,7 @@ the template) are changed on their own small branch and merged before the other 
 
 ## 4. Albert's five approvals: what to send, on one phone screen each
 
-(Added 14 Dec 2026, setup review: these are the gating approvals. His other yeses are listed in `channel/PRODUCTION_PROCESS.md` under "Albert approves five times". The opening test is status section 4b, straight after gate 4. When he answers, the word is recorded with `python3 scripts/approve.py record content/<folder> --box "<box text>" --words "<his exact words>"`.)
+(Added 14 Dec 2026, setup review: these are the gating approvals. His other yeses are listed in `channel/PRODUCTION_PROCESS.md` under "Albert approves five times". The opening test is status section 4b, straight after gate 4. When he answers, the word is recorded with `scripts/approve.py record` (usage at the top of `content/_template/status.md`).)
 
 | Approval (box) | Send | Ask |
 |---|---|---|
@@ -152,6 +152,7 @@ A scheduled task can run one pass a day: it opens a fresh session, so the prompt
 
 Every scheduled job is listed in `ops/SCHEDULES.md` first. An unattended pass never asks a question and waits: it takes
 the next allowed step, or stops and reports.
+(Dated line, 14 Dec 2026 ET (setup review): `continuity/PROTOCOL.md` now says a session schedules its own next wake-up before a turn ends when `python3 scripts/state.py show` lists work that needs no one. That is one wake-up, not the daily pass above, which stays off until Albert switches it on. A wake-up does only steps the engine names for an agent, stops at every approval, never ticks Albert's box and never uploads. Section 9 is the list of what may run.)
 
 ## 8. When something is not covered
 Stop and tell Albert (QUALITY_STANDARD: "If a step cannot be done, stop and tell Albert. Do not skip it quietly").

@@ -46,7 +46,7 @@ The detail lives in these files; this page is the map and the order:
    no frame border, no overlap and no half-empty frame. A background is used at most twice.
 7. **Pace (R1).** At least 15 visual changes a minute (25+ in the first 45 s). Nothing still for more than 8 s. Long
    sentences get a second reveal partway through.
-  (Correction (added 14 Dec 2026, setup review): "25+ in the first 45 s" is a RATE. `pipeline/qa/pace_check.py --opening` measures 25 or more visible changes a minute over the opening (about 19 in 45 s), plus no gap over 4 s; it does not count 25 changes inside 45 s. The same words in `channel/BENCHMARK.md` and the template are read the same way. The approved pilot itself fails the newer "no gap over 4 s" rule (its first 30 s: longest gap 6.2 s). The band, floor and ceiling are Albert's to set: not decided.)
+  (Correction, 14 Dec 2026 (setup review): "25+ in the first 45 s" is a rate. `pipeline/qa/pace_check.py --opening` measures 25 or more visible changes a minute over the opening and no gap over 4 s; it does not count 25 changes inside 45 s. The approved pilot fails the newer 4 s gap rule (longest gap 6.2 s in its first 30 s). The band is Albert's to set: not decided.)
 8. **Punchy but flowing (R13).** A lively voice: four takes a line, picked together as one performance; gaps that
    follow the meaning; at most a 4% speed-up. Key words land with a punch. Effects are sparse and stay under the
    voice. No music until Albert picks a licensed track.
@@ -74,8 +74,8 @@ and the body voice; both had to be redone.
 render), 10b, 10d -> Albert's watch-through (13) -> 11, 11b, 12. Gate 9 therefore comes straight after gate 4, not after
 gate 8 for the whole video. `channel/PRODUCTION_PROCESS.md` shows it as Phase 2b.
 
-Stage order from 14 Dec 2026 (added 14 Dec 2026, setup review); it replaces any order on this page that puts the opening test after the body voice: the script cold review (gate 4, with the viewer test inside it), then the opening test on the hook alone (status section 4b) and Albert's yes, and only then the body lines (5), pictures (6) and voice (7), then render and checks (9). The one list is `content/_template/status.md`. [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
-Gate 11 ends with Albert's approval, and gate 11b runs before that approval: read the order as 11 (up to the approval packet), 11b, then Albert's approval, then 12 (added 14 Dec 2026, setup review).
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Gate 11 ends with Albert's approval, and gate 11b runs before it: read the order as 11 (up to the approval packet), 11b, Albert's approval, 12 (added 14 Dec 2026, setup review).
 
 | # | Stage | Done when | How |
 |---|---|---|---|
@@ -100,13 +100,15 @@ Gate 11 ends with Albert's approval, and gate 11b runs before that approval: rea
 | 12 | Store | big files on Hugging Face (`media.json` updated); `python3 scripts/export_video.py index` (content/INDEX.md shows nothing missing from the standard folder); repo merged; `status.md` boxes ticked with dates | |
 | 13 | Albert's watch-through (after 10d, before packaging: PRODUCTION_PROCESS step 16) | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
 
+(Correction, 14 Dec 2026 ET (setup review): the render now picks the narration itself (`pipeline/qa/voice_check.py pick_narration`: `voice/hook_mix.wav` first); nobody copies `hook_mix.wav` into WORK by hand.)
+
 After **any** script change, go back to step 3, then do steps 4 and 7 again. A changed sentence can break a caption,
 a chart or a fact elsewhere.
 
-(Gate 4 rounds, added 14 Dec 2026, setup review: "at most three fix rounds, then Albert decides" is enforced from the fourth scored round by `python3 scripts/review.py launch|save`, which asks for Albert's word in the one written form. The old rule that "no tool counts them" (ENGINE section 5) is replaced by this.)
+(Correction, 14 Dec 2026 (setup review): the rounds in row 4 are three SCORED rounds (`memory/DECISIONS.md`, 13 Dec 2026: "three-round scorecard cap"); ENGINE section 5 and `pipeline/qa/cold_review_prompt.md` say "three fix rounds": same rule. `python3 scripts/review.py launch` counts them and, from the fourth, refuses without Albert's word in the one written form. This replaces "no tool counts them" in ENGINE section 5.)
 
 
-**Dates are Albert's day, US Eastern** (added 14 Dec 2026, setup review). Every date written in this repo is the date where Albert is (US Eastern), not the date a tool prints from the UTC clock; a tool that needs today's date uses `scripts/clock.py`. Work done on the evening of 14 Dec 2026 (US Eastern) was written "15 Dec 2026" in about 25 places; read each of those as 14 Dec 2026 ET. Nothing was rewritten: where a page carries the later date, a note beside it says "(14 Dec 2026 ET)". A time from a tool is written with its zone ("UTC" or "ET").
+**Dates (ours, 14 Dec 2026, awaiting Albert):** the repo's one clock is US Eastern (`scripts/clock.py`), because his notes in this repo are stamped in it. It says nothing about where he lives. A tool that needs today's date reads `scripts/clock.py`. About 25 lines written on the evening of 14 Dec 2026 ET carry "15 Dec 2026"; they keep their text, and a dated line beside the main ones says "14 Dec 2026 ET". A time from a tool is written with its zone ("UTC" or "ET").
 
 ## 3. Any other content (Shorts, thumbnails, titles, descriptions, posts)
 The same bar applies, sized to the piece:
@@ -149,7 +151,7 @@ yes (see `research/2026-12-13_writing-repos-review.md`).
 - Added 14 Dec 2026 (process audit row 17): an automatic check that only measures a rule Albert has already stated (pace
   for R1, loudness, a repeated date for F29, version stamps on reviews) is binding the day it is added; the blind
   before-and-after test above is for new style rules, voices and prompts.
-  (Marked (added 14 Dec 2026, setup review): this exception, "binding the day it is added", was written by us on 14 Dec 2026. No decision of Albert's is recorded for it in `memory/DECISIONS.md`. It is OURS, awaiting Albert's confirm-or-strike. The same is true of the opening-first order, the joined-voice trial, `scripts/pre_albert.py` and the one written form for his word: each is ours until he says yes.)
+  (Marked, 14 Dec 2026 (setup review): this exception, "binding the day it is added", was written by us. No decision of Albert's is recorded for it in `memory/DECISIONS.md`: ours, awaiting his confirm-or-strike. The same holds for the opening-first order, the joined-voice trial, `scripts/pre_albert.py` and the one written form for his word.)
 
 ## 6. Definition of done for any video
 Every box in its `status.md` is ticked with a date. Both cold reviews and the listen-back checks are saved in `audits/`.

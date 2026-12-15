@@ -1,6 +1,6 @@
 # Coverage matrix: which rule or flaw has an automatic check (14 Dec 2026, setup review)
 
-Saved from review 07 (`research/process/2026-12-14_setup_review/07_rules_docs.md`, section 3), read at commit 16f6db0. It
+Saved from review 07 (`research/process/2026-12-14_setup_review/07_rules_docs.md`, section 3), read at commit 16f6db0 on 14 Dec 2026. Updated 15 Dec 2026 ET for the tools that exist in the work copy at commit 32c48c3 (the six builders' work combined, not yet on main): the P27 row and the "Tools added since" section at the end; every other row still describes 16f6db0. It
 answers one question for each rule (R), flaw (F, M, N, V, P) ID: **does a tool give a verdict, does only a reviewer's prompt
 mention it, or does it live in memory alone?** Today's coverage is a snapshot: re-run the review's `cov.py` after any new
 check and update the date. IDs F, M, N, V, P are reserved for flaws; review faults are written RF-n.
@@ -139,12 +139,12 @@ Key: A = an automatic check with a verdict; P = partial (a statistic, a tool tha
 | P24 | likeness drifts | - | - | visual l.46 | art-director | YES (reviewer memory) |
 | P25 | placeholder / colour-changing number card | - | - | visual l.48 | art-director | YES (agent memory) |
 | P26 | opening busy in plan, still on screen | A pace_check --opening; pre_albert | - | visual l.48 | render-eng, qc | no |
-| P27 | number picture shown too briefly | P pace_check WARN FAST (0.8 s, not 2.5 s) | test_pace_fast | visual l.50 | render-eng, qc | no |
+| P27 | number picture shown too briefly | P pace_check WARN FAST (0.8 s); A `NUMBER_HOLDS` in `visuals/hook_page.py` tested by `pipeline/qa/opening_check.py` (2.5 s, the hook only; added 15 Dec 2026) | test_pace_fast, tests/test_pipeline_holds.py | visual l.50 | render-eng, qc | no |
 
 ## The ten that would pay most to automate, in order (for the coach)
 Same order as review 07. Each is a check that a script can make; nothing here is decided or built yet.
 1. **R2 hook timing:** read the hook's word timings (voice/hook_words.json). The first number must come by 10 s and the main question (a "?" line or one marked `question: true`) by 30 s. This is the pilot's known miss (37 s).
-2. **P27 number-card hold:** in contract_check's render stage, any spec step whose text contains a digit and is on screen under 2.5 s is a FAIL (finding 7).
+2. **P27 number-card hold (done for the hook on 15 Dec 2026: `NUMBER_HOLDS`, `pipeline/qa/opening_check.py`; still open for the body):** in contract_check's render stage, any spec step whose text contains a digit and is on screen under 2.5 s is a FAIL (finding 7).
 3. **P13 background reuse:** count `bg` across spec.py and hook_page.py; FAIL over 2 (paper excepted). About 10 lines of code.
 4. **V9 / R13 speed-up:** assemble.py writes the atempo it used; pre_albert FAILs above 1.04.
 5. **V13 joins:** listen_check prints the pitch jump and gap at every sentence join, which is now measured by hand in audits/*voice_trial_joined.md.
@@ -153,3 +153,13 @@ Same order as review 07. Each is a check that a script can make; nothing here is
 8. **P22 / P23 frame edges:** build.py asserts every overlay box is at least 3 vh inside the frame and every bar height is at most the chart area (audit row 10 calls this "later"; it is the cheapest single check for two of Albert's 14 Dec notes).
 9. **N20 "first / record / never before":** ai_tells lists every such phrase. contract_check requires its claims row to carry `levels_checked: quarter, year` (i001 covers only the prompt).
 10. **M16 one firm, two names:** ai_tells flags a sentence that has both "they" and "the insurer / company / firm / bank" (heuristic: read aloud).
+
+## Tools added since the snapshot (15 Dec 2026 ET; in the work copy at 32c48c3, not yet on main)
+| Fault the pilots showed | Check now | Where |
+|---|---|---|
+| P27 number held too briefly in the opening | `NUMBER_HOLDS` read from the hook page and tested on the rendered hook | `pipeline/qa/opening_check.py` |
+| A review launched without the tool outputs its prompt needs; a report not in the one form; rounds not counted | `launch` refuses on a missing input and stamps six lines; `save` checks the report and logs the round; the fourth scored round of a gate needs Albert's word | `scripts/review.py` |
+| An approval box ticked with an agent-written reason; his words never recorded | `record` writes his word in one form and a ledger row; `check` fails on a word typed in by hand | `scripts/approve.py`, `memory/APPROVALS.md` |
+| State pages hours behind the work | `check` fails when the generated state files differ from what `write` would produce | `scripts/state.py` |
+| A video file that exists only on one machine | `pre_albert.py` refuses a file not listed in `media.json` with its sha256 and not on Hugging Face | `scripts/pre_albert.py` |
+
