@@ -572,8 +572,16 @@
 "s": 0,
 "sec": "Chapter 3: Bet three, the data centre",
 "vis": "Two bars cross: gaming falling, data centre rising; card FOR THE FIRST FULL YEAR, DATA CENTRES OUTSOLD GAMING, FISCAL 2023; stamp MARKET FIGURES GO BACK TO FISCAL 2014. Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check.",
-"text": "Yet that same year, data centres outsold gaming for the first full year in NVIDIA's sales by market, which in its annual reports start with the year to January 2014.",
-"say": "Yet that same year, data centres outsold gaming for the first full year in NVIDIA's sales by market, which in its annual reports start with the year to January twenty fourteen."
+"text": "Yet that same year, data centres outsold gaming.",
+"say": "Yet that same year, data centres outsold gaming."
+},
+{
+"p": 45,
+"s": 1,
+"sec": "Chapter 3: Bet three, the data centre",
+"vis": "Two bars cross: gaming falling, data centre rising; card FOR THE FIRST FULL YEAR, DATA CENTRES OUTSOLD GAMING, FISCAL 2023; stamp MARKET FIGURES GO BACK TO FISCAL 2014. Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check.",
+"text": "NVIDIA's annual reports give its sales by market back to the year to January 2014, and this was the first full year in those figures that data centres came out on top.",
+"say": "NVIDIA's annual reports give its sales by market back to the year to January twenty fourteen, and this was the first full year in those figures that data centres came out on top."
 },
 {
 "p": 46,
@@ -828,8 +836,16 @@
 "s": 1,
 "sec": "Chapter 7: November 2026, a dated report",
 "vis": "Date card: 8 NOV 2026, BOARD INVESTIGATION BEGINS; document crop: NVIDIA 10-Q for the quarter to 25 Oct 2026, the investigation sentence highlighted, the customer's name blanked; card 10-Q = QUARTERLY REPORT TO THE SEC. Source: NVIDIA 10-Q, signed 9 Dec 2026.",
-"text": "NVIDIA's later quarterly report to the US regulator says the investigation concerns Huang's relationship with a former executive of a customer, and whether that relationship broke U.S. law or NVIDIA's own policies.",
-"say": "NVIDIA's later quarterly report to the U.S. regulator says the investigation concerns Huang's relationship with a former executive of a customer, and whether that relationship broke U.S. law or NVIDIA's own policies."
+"text": "NVIDIA's later quarterly report to the US regulator says it concerns Huang's relationship with a former executive of a customer.",
+"say": "NVIDIA's later quarterly report to the U.S. regulator says it concerns Huang's relationship with a former executive of a customer."
+},
+{
+"p": 69,
+"s": 2,
+"sec": "Chapter 7: November 2026, a dated report",
+"vis": "Date card: 8 NOV 2026, BOARD INVESTIGATION BEGINS; document crop: NVIDIA 10-Q for the quarter to 25 Oct 2026, the investigation sentence highlighted, the customer's name blanked; card 10-Q = QUARTERLY REPORT TO THE SEC. Source: NVIDIA 10-Q, signed 9 Dec 2026.",
+"text": "The question is whether that relationship broke U.S. law or NVIDIA's own policies.",
+"say": "The question is whether that relationship broke U.S. law or NVIDIA's own policies."
 },
 {
 "p": 70,

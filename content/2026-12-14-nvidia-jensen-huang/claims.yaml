@@ -1910,7 +1910,7 @@ claims:
   says:
   - "On the 8th, NVIDIA's board began an independent investigation"
   - "NVIDIA's later quarterly report to the US regulator"
-  - "the investigation concerns Huang's relationship with a former executive of a customer, and whether that relationship broke U.S. law or NVIDIA's own policies"
+  - "it concerns Huang's relationship with a former executive of a customer. The question is whether that relationship broke U.S. law or NVIDIA's own policies"
   used_in:
   - outline
   as_of: '2026-11-08'
@@ -3462,7 +3462,7 @@ claims:
 - id: c253
   fact: 'Our check: fiscal 2023 was the first FULL (fiscal) year in NVIDIA''s market tables (which start in fiscal 2014) in which data-centre sales were bigger than gaming sales; that year data centres led by 5.9 billion dollars. By quarter it happened earlier (c273, c274).'
   says:
-  - "for the first full year in NVIDIA's sales by market"
+  - "this was the first full year in those figures that data centres came out on top"
   used_in:
   - script
   value: 5938000000
@@ -3728,7 +3728,7 @@ claims:
 - id: c272
   fact: 'NVIDIA''s market figures (revenue by market platform, Datacenter shown apart from Gaming) go back to fiscal 2014, the earliest year in the market table of the fiscal 2016 10-K, the earliest such table we keep.'
   says:
-  - "which in its annual reports start with the year to January 2014"
+  - "NVIDIA's annual reports give its sales by market back to the year to January 2014"
   used_in:
   - script
   as_of: '2016-03-17'
