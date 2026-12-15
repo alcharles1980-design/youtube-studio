@@ -103,6 +103,8 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - 2026-12-14 · redrawing a real person from a text prompt drifts to a different face; when a likeness fails twice, use the approved reference drawing itself _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · each picture fix round created new small faults (edge clipping, a likeness regression): check every changed step's still for edges and likeness before handing back _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · the opening's hook mix came out at -13.4 LUFS: always measure and normalise hook_mix to -16 before rendering _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-15 · Each fix round on gate tools opened a new fail-open; a fresh confirmation review after every tool change caught them _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-15 · A spoken line cut for a fact reason stayed on screen in spec.py: grep spec.py for cut words _(video/nvidia-jensen-huang, claude-opus-5-5)_
 
 ## Corrections from Albert (auto)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
@@ -143,7 +145,6 @@ One line per learning, dated, newest at the bottom. Leave out task status; that 
 - NexLev's free plan is 50 calls a week across ALL its tools (not per tool); it ran out on 13 Dec 2026 and returns on 17 Dec. Plan transcript work around it; vidIQ transcripts cost 5 credits each.
 - A fix can make a new fault: after a review's fixes, a fresh agent reviews the fixes too, and every new test case is shown to FAIL with its fix removed (14 Dec 2026: 12 real findings, then 7 more in the fixes).
 - YouTube blocks full video pages from the cloud workspace (HTTP 429/403; list and search pages work on a good day). Read inside a video with `pipeline/research/watch_notes.py` (Gemini watches it; free allowance 20 requests a day, renewed at midnight Pacific). A result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved`.
-- 2026-12-15 · "The opening repeats the 2 dates, which is not very efficient or useful. Also, the bar runs off the screen. It's not in scale and has no purpose, ends up looking like a banner on the right side. Also, the presentation still feels like sentences being spoken and not joined up in a smooth delivery." -> F29, P22, V13 _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-15 · "The opening, the graphics, the animation is too less, too slow, not interesting, not captivating. It needs heavy user engagement captivation." -> P26 _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-15 · "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good the opening image should also feature the nvida logo too" -> P27 (logo request recorded in status.md; POLICY default is no logos) _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-15 · Albert on NVIDIA openings v1-v3 (14 Dec 2026, his words in content/2026-12-14-nvidia-jensen-huang/status.md and learning/retros): v1 repeated a date, bar off screen, not joined up (F29, P22, V13); v2 "too less, too slow, not interesting, not captivating" (P26); v3 "At 7 to 11 seconds the animation is too fast" plus the logo (P27).
 - 2026-12-15 · "You're making a lot of mistakes that should not have happened. We've already gone over this already in our repo." -> NEW: process (agents not reading the repo's own rules first; AGENT_STANDARDS, First-every-run lines, hook regex widened) _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-15 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
