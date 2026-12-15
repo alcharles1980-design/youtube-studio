@@ -8,7 +8,9 @@ Blocks: connector tools that upload, publish, post, change or remove something o
 Asks:   code that would upload to or change things on YouTube (building an upload tool needs Albert's yes: ROADMAP).
 Allows: everything else, including reads, drafts, generated pictures and this repo's own tools.
 
-It is a second line, not the rule: a browser, a script it cannot read or a tool with an odd name can get past it.
+It is a second line, not the rule: a browser, a script it cannot read (one that builds the call from strings), a file written first
+and run later, or a tool with an odd name gets past any pattern, and Claude Code's hooks did not fire at all in the cloud session
+of 14 Dec 2026. The real barrier is that NO YouTube upload credential exists in this workspace (integrations/SECRETS.md).
 The rule is ENGINE.md section 5. A separate file from pre-tool-use.sh so a template update cannot overwrite it; no jq
 needed. Tested by tests/check_repo.py."""
 import datetime, json, os, pathlib, re, subprocess, sys
@@ -31,6 +33,15 @@ GET_FLAG = re.compile(r'\s(-G|--get)(\s|$)')
 UPLOAD_CODE = re.compile(r'(videos\(\)\.(insert|update|delete)|commentThreads\(\)\.insert|comments\(\)\.(insert|delete|update)|thumbnails\(\)\.set|playlistItems\(\)\.(insert|delete)|googleapis\.com/upload/youtube|uploadType=(resumable|multipart|media))')
 
 
+def mask(text):
+    """Key-shaped strings never reach the tracked ledger: same patterns as the git pre-commit (.githooks/secret-patterns.txt); without that file, any long token run."""
+    try:
+        pats = [l for l in (pathlib.Path(__file__).resolve().parents[2] / '.githooks/secret-patterns.txt').read_text().splitlines() if l.strip()]
+        return re.sub('|'.join(pats), '[masked]', text)
+    except Exception:
+        return re.sub(r'[A-Za-z0-9_+/=.-]{32,}', '[masked]', text)
+
+
 def ledger(event, detail):
     """Same file and columns as the ledger in .claude/hooks/lib.sh."""
     try:
@@ -39,7 +50,7 @@ def ledger(event, detail):
         f = root / 'sessions/ledger' / (re.sub(r'[/ ]', '-', branch) + '.csv')
         f.parent.mkdir(parents=True, exist_ok=True)
         if not f.exists(): f.write_text('utc,branch,event,detail\n')
-        clean = detail.replace('"', "'").replace('\n', ' ')[:200]
+        clean = mask(detail).replace('"', "'").replace('\n', ' ')[:200]
         with open(f, 'a') as h: h.write(f"{datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')},{f.stem},{event},\"{clean}\"\n")
     except Exception:
         pass                                   # the ledger is a record, never a reason to fail

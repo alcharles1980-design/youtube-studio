@@ -5,3 +5,16 @@ useDefault = true
 [allowlist]
 description = "guardrail self-tests"
 paths = ['''tests/test_hooks\.sh''']
+
+# Families the pre-commit hook (.githooks/secret-patterns.txt) also blocks, so the CI scan and the local hook agree.
+[[rules]]
+id = "xai-api-key"
+description = "xAI API key"
+regex = '''\bxai-[A-Za-z0-9]{20,}'''
+keywords = ["xai-"]
+
+[[rules]]
+id = "google-youtube-api-key"
+description = "Google / YouTube Data API key"
+regex = '''AIza[0-9A-Za-z_-]{30,}'''
+keywords = ["aiza"]

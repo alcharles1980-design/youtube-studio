@@ -10,10 +10,15 @@ lessons index is current; every claims ledger agrees with its script; the facts 
 self-tests; every blueprint has a version and an evidence block; the template keeps its value and structure fields; no
 saved pull of data has been edited.
 Exit 1 on any failure."""
-import csv, filecmp, json, pathlib, py_compile, re, runpy, subprocess, sys
+import csv, filecmp, json, pathlib, py_compile, re, runpy, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 fails = []
+T0 = T_LAP = time.time(); LAPS = []
+def lap(name):
+    """Record how long the part since the last lap took (the three slowest are printed at the end)."""
+    global T_LAP
+    LAPS.append((time.time() - T_LAP, name)); T_LAP = time.time()
 files = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True).stdout.split()
 
 for f in [f for f in files if f.endswith('.py')]:
@@ -42,7 +47,7 @@ for c in ['content/topics/2026-12-12_first-30-topics.csv', 'sessions/costs.csv',
     widths = {len(r) for r in csv.reader(open(ROOT / c)) if r}
     if len(widths) != 1: fails.append(f'uneven rows in {c}: {sorted(widths)}')
 
-KEY = re.compile(r'hf_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_\-]{30,}|sk-[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,}')
+KEY = re.compile('|'.join(l for l in (ROOT / '.githooks/secret-patterns.txt').read_text().splitlines() if l.strip()))   # one list for the pre-commit, the hooks, the ledger mask and this check
 for f in files:
     if f.endswith(('.md', '.py', '.json', '.sh', '.yaml', '.yml', '.txt', '.csv', '.tsv')) and not f.startswith('tests/'):
         try:
@@ -62,7 +67,12 @@ if r.returncode: fails.append('content/BOARD.md is stale: run python3 scripts/en
 # state of the work, not a fault in the repo: `engine.py check` reports those to the agent.
 r = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'check'], capture_output=True, text=True)
 if r.returncode not in (0, 1) or 'Traceback' in r.stderr: fails.append('scripts/engine.py check crashed:\n  ' + r.stderr.strip()[-600:])
-fails += [f'engine: {l[4:].strip()}' for l in r.stdout.splitlines() if l.startswith('STOP') and 'approval ticked with no date' in l]
+# Any STOP that nobody is waiting on is a fault in the files (team-design finding 3: the old message text this looked for had changed, so the check
+# stayed green while `engine.py next` said WAIT). Read from the engine's JSON when it gives it, never from one message's wording: tests/engine_stops.py.
+sys.path.insert(0, str(ROOT / 'tests')); import engine_stops
+rj_ = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'check', '--json'], capture_output=True, text=True)
+rn_ = subprocess.run([sys.executable, str(ROOT / 'scripts/engine.py'), 'next', '--json'], capture_output=True, text=True)
+fails += engine_stops.faults(engine_stops.parse(rj_.stdout, r.stdout), engine_stops.waiting(rn_.stdout))
 
 # The publish guard (channel/ENGINE.md section 5: publishing is Albert's alone) is wired in and does what it says.
 import os, shutil, tempfile
@@ -227,11 +237,21 @@ if rj.exists():                                                  # the agreement
 ev = (ROOT / 'channel/EVIDENCE.md').read_text()
 if len(re.findall(r'^\| \d+ \|', ev, re.M)) < 20: fails.append('channel/EVIDENCE.md lost its rows: every rule the channel depends on has one, with a grade')
 
-# The process audit's tools round (14 Dec 2026): version stamps, the opening-test measurements and the sfx re-level, the gate before
-# Albert and the engine's drift warnings each have a test that fails on the old code.
-for t_ in (['pipeline/qa/versions.py', 'selftest'], ['tests/test_opening_check.py'], ['tests/test_pre_albert.py'], ['tests/test_engine_drift.py'], ['tests/test_pace_fast.py']):
-    r = subprocess.run([sys.executable, str(ROOT / t_[0])] + t_[1:], capture_output=True, text=True, timeout=600)
-    if r.returncode: fails.append(f'{t_[0]} fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-500:])
+# Every tests/test_*.py runs, so a new test file can never be forgotten (14 Dec 2026: tests/test_spoken_text.py was run by nothing).
+# Each has its own time limit; any non-zero exit fails the check; the names are listed in the output with their times.
+lap('everything before the test files')
+r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/versions.py'), 'selftest'], capture_output=True, text=True, timeout=600)
+if r.returncode: fails.append('pipeline/qa/versions.py selftest fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-500:])
+TEST_FILES = sorted(p.name for p in (ROOT / 'tests').glob('test_*.py'))
+TEST_LIMIT = 600
+for t_ in TEST_FILES:
+    t1 = time.time()
+    try:
+        r = subprocess.run([sys.executable, str(ROOT / 'tests' / t_)], capture_output=True, text=True, timeout=TEST_LIMIT, cwd=ROOT)
+        if r.returncode: fails.append(f'tests/{t_} fails (exit {r.returncode}; run: python3 tests/{t_}):\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-500:])
+    except subprocess.TimeoutExpired:
+        fails.append(f'tests/{t_} did not finish in {TEST_LIMIT} s (run it by hand: python3 tests/{t_})')
+    LAPS.append((time.time() - t1, f'tests/{t_}')); T_LAP = time.time()
 
 # Lint (audit row 15, a FAILURE since 14 Dec 2026): the agent standards card, the agent files, the flaw lists, the prompts and the lists
 # of boxes must agree, so the card cannot name a check that no agent or list carries.
@@ -272,18 +292,28 @@ def handoff_day(line):
         if m.group(4): return datetime.date(int(m.group(4)), int(m.group(5)), int(m.group(6)))
         return datetime.datetime.strptime(f'{m.group(1)} {m.group(2)} {m.group(3) or 2026}', '%d %b %Y').date()
     except ValueError: return None
-def handoff_lint(name, text):
+# The 6-line rule is a content rule, not a calendar one (setup review, 14 Dec 2026: a cut-off date made a handoff's rule depend on which
+# clock the agent wrote its date by). Handoffs that predate the rule are named in tests/legacy_handoffs.txt; every other handoff has
+# the six numbered lines. Adding a name to that list is a visible change in the diff.
+LEGACY = {l.strip() for l in read_('tests/legacy_handoffs.txt').splitlines() if l.strip() and not l.startswith('#')}
+def handoff_lint(name, text, legacy=()):
     """-> the lint failure for one numbered handoff file's text, or ''."""
     day_ = handoff_day(text.splitlines()[0] if text else '')
-    if day_ is None: return f'LINT: {name} has no date on its first line, so its 6 numbered lines cannot be required (put the date, e.g. "14 Dec 2026", on line 1)'
-    if day_ >= datetime.date(2026, 12, 15) and len(re.findall(r'^\d\. \*\*', text, re.M)) < 6: return f'LINT: {name} (dated {day_}) has fewer than 6 numbered lines (Done, Checks run, Open doubts, For the next stage, Definition of done met, Suggestion)'
+    if day_ is None: return f'LINT: {name} has no date on its first line (put the date, e.g. "14 Dec 2026", on line 1: python3 -c "from scripts.clock import day_text; print(day_text())")'
+    if name not in legacy and len(re.findall(r'^\d\. \*\*', text, re.M)) < 6: return f'LINT: {name} has fewer than 6 numbered lines (Done, Checks run, Open doubts, For the next stage, Definition of done met, Suggestion)'
     return ''
-for t_, want_ in (('# Handoff 3 (15 Dec 2026)\n1. **Done**\n', 'fewer than 6'), ('# Handoff 3, 2026-12-16\n1. **Done**\n', 'fewer than 6'), ('# Handoff 3\n1. **Done**\n', 'no date'), ('# Handoff 3 (14 Dec 2026)\n1. **Done**\n', '')):
-    got_ = handoff_lint('case', t_)
-    if (want_ not in got_) if want_ else got_: fails.append(f'LINT selftest: handoff {t_.splitlines()[0]!r} gave {got_!r}, expected {want_ or "nothing"}')
+for t_, nm_, leg_, want_ in (('# Handoff 3 (15 Dec 2026)\n1. **Done**\n', 'new.md', (), 'fewer than 6'), ('# Handoff 3, 2026-12-16\n1. **Done**\n', 'new.md', (), 'fewer than 6'),
+                             ('# Handoff 3\n1. **Done**\n', 'new.md', (), 'no date'), ('# Handoff 3 (14 Dec 2026)\n1. **Done**\n', 'old.md', ('old.md',), ''),
+                             ('# Handoff 3 (14 Dec 2026)\n1. **Done**\n', 'new.md', (), 'fewer than 6')):
+    got_ = handoff_lint(nm_, t_, leg_)
+    if (want_ not in got_) if want_ else got_: fails.append(f'LINT selftest: handoff {t_.splitlines()[0]!r} ({nm_}) gave {got_!r}, expected {want_ or "nothing"}')
 for h_ in sorted((ROOT / 'content').glob('*/handoff/[0-9]*.md')):
-    r_ = handoff_lint(str(h_.relative_to(ROOT)), h_.read_text())
+    r_ = handoff_lint(str(h_.relative_to(ROOT)), h_.read_text(), LEGACY)
     if r_: fails.append(r_)
 
+lap('lint')
+slow = sorted(LAPS, reverse=True)[:3]
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
+print(f'tests run ({len(TEST_FILES)}): ' + ', '.join(TEST_FILES))
+print(f'took {time.time() - T0:.0f} s; slowest: ' + '; '.join(f'{n} {d:.1f} s' for d, n in slow))
 sys.exit(1 if fails else 0)

@@ -12,13 +12,22 @@ case "$cmd" in
   new)
     B="${2:?branch name}"; OBJ="${3:-<fill in>}"
     SLUG=$(echo "$B" | tr '/ ' '--')
+    # Two branch names that give one slug (a/b and a-b) would share one session file, ledger and retro file: refuse the second.
+    for other in $(git -C "$ROOT" for-each-ref --format='%(refname:short)' refs/heads); do
+      [ "$other" != "$B" ] && [ "$(echo "$other" | tr '/ ' '--')" = "$SLUG" ] && { echo "worktree: branch '$B' and existing branch '$other' share the slug '$SLUG' (one session file, one ledger). Pick a name that differs after '/' is read as '-'." >&2; exit 1; }
+    done
     DIR="$(dirname "$ROOT")/$REPO-$SLUG"
     git -C "$ROOT" worktree add -b "$B" "$DIR"
     mkdir -p "$DIR/sessions/active"
     OBJ="$OBJ" B="$B" python3 - "$ROOT/sessions/_template.md" "$DIR/sessions/active/$SLUG.md" <<'PY2'
-import os, sys, datetime
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(sys.argv[1])), "scripts"))
+try: from clock import today          # Albert's date (US Eastern)
+except ImportError:                    # a repo installed without clock.py: same rule, no dependency
+    import datetime, zoneinfo
+    today = lambda: datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York")).date()
 t = open(sys.argv[1]).read()
-t = t.replace("<the whole chat's goal, one line>", os.environ["OBJ"]).replace("<git branch>", os.environ["B"]).replace("<YYYY-MM-DD>", datetime.date.today().isoformat())
+t = t.replace("<the whole chat's goal, one line>", os.environ["OBJ"]).replace("<git branch>", os.environ["B"]).replace("<YYYY-MM-DD>", today().isoformat())
 open(sys.argv[2], "w").write(t)
 PY2
     echo "Worktree ready: $DIR"

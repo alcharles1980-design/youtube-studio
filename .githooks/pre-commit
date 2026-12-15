@@ -5,9 +5,12 @@ FAIL=0
 STAGED=$(git diff --cached --name-only --diff-filter=ACM)
 [ -z "$STAGED" ] && exit 0
 
-# 1. Secrets in staged content
-# tests/ holds deliberate fake keys to prove the guardrails work, so it is excluded from these two scans
-if git diff --cached -U0 -- . ':(exclude)tests' | grep -E '^\+' | grep -Eq '(-----BEGIN [A-Z ]*PRIVATE KEY|\b(AKIA|PK|AK)[A-Z0-9]{16,}\b|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{30,})'; then
+# 1. Secrets in staged content. The patterns live in .githooks/secret-patterns.txt (one extended regex per line: private keys, AWS, OpenAI,
+# Anthropic, xAI, Hugging Face, GitHub, JWT, Google/YouTube AIza, Supabase, Slack, Groq, and "api_key = '24+ characters'" assignments).
+# tests/ holds deliberate fake keys (built at run time) to prove the guardrails work, so it is excluded from this scan.
+PATTERNS="$(dirname "$0")/secret-patterns.txt"
+[ -s "$PATTERNS" ] || { echo "pre-commit: $PATTERNS is missing or empty, so secrets cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt"; exit 1; }
+if git diff --cached -U0 -- . ':(exclude)tests' | grep -E '^\+' | grep -Eqf "$PATTERNS"; then
   echo "pre-commit: secret-like string in staged changes. Use env/app_config (integrations/SECRETS.md)."; FAIL=1
 fi
 # 1b. Live trading endpoint in code (docs may mention it)
@@ -15,7 +18,7 @@ if git diff --cached -U0 -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)test
   echo "pre-commit: live Alpaca trading endpoint in code. Research only: use the paper-api or data hosts."; FAIL=1
 fi
 # 2. Forbidden files
-echo "$STAGED" | grep -v '\.example$' | grep -Eq '(^|/)\.env($|\.)|(^|/)\.mcp\.json$|settings\.local\.json$|\.pem$|\.key$' \
+echo "$STAGED" | grep -v '\.example$' | grep -Eq '(^|/)\.env($|\.)|(^|/)\.mcp\.json$|settings\.local\.json$|\.pem$|\.key$|(^|/)secrets/|(^|/)HANDOFF_BUNDLE\.md$' \
   && { echo "pre-commit: refusing to commit secrets file(s)."; FAIL=1; }
 # 3. Big files belong on Hugging Face, not git (data/CATALOG.md storage rule)
 while IFS= read -r f; do
@@ -34,6 +37,16 @@ while IFS= read -r f; do
   case "$f" in *.sh|.githooks/*) [ -f "$f" ] && grep -nE "\$\{[A-Za-z_]+:[-+][^}]*'[^}]*\}" "$f" | grep -v '^[0-9]*: *#' \
       && { echo "pre-commit: apostrophe inside \${…:+…} in $f (breaks bash parsing; reword)."; FAIL=1; } ;; esac
 done <<< "$STAGED"
+# 4c. content/BOARD.md is generated from the status pages: rebuild it and add it whenever a status page is in the commit
+# (14 Dec 2026: nine pushed commits carried a stale board, because it was left to memory).
+if echo "$STAGED" | grep -Eq '^content/[^/]+/status\.md$' && [ -f scripts/engine.py ]; then
+  if python3 scripts/engine.py board --write >/dev/null 2>/tmp/agent-team-board.err; then
+    git add content/BOARD.md 2>/dev/null || true
+    echo "pre-commit: content/BOARD.md rebuilt (a status page is in this commit)"
+  else
+    echo "pre-commit: could not rebuild content/BOARD.md: $(tail -n 2 /tmp/agent-team-board.err | tr '\n' ' ') Run: python3 scripts/engine.py board --write"; FAIL=1
+  fi
+fi
 # 5. Any state.json must keep the schema's required keys
 for f in $(echo "$STAGED" | grep '\.state\.json$'); do
   for k in $(jq -r '.required[]' continuity/state.schema.json 2>/dev/null); do
