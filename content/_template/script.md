@@ -31,7 +31,7 @@ Before voicing (from the repo root): `python pipeline/qa/ai_tells.py content/<fo
 
 ## Close
 [Two things to watch next, with dates.] <spoken line>
-[End card: the next video's title; the comment question; the education-only line. One paragraph, three sentences, so the end card stays up long enough for YouTube's end screen (aim 15-20 s, proposed: channel/GROWTH.md section 4).] <the line that sets up the next video, which must be the next in the launch order or already public>. <one question for the comments>? This video is for education only, not investment advice.
+[End card: the next video's title; the comment question; the education-only line. One paragraph, three sentences, so the end card stays up long enough for YouTube's end screen (aim 15-20 s, proposed: channel/GROWTH.md section 4).] The line that sets up the next video, which must be the next in the launch order or already public. One question for the comments? This video is for education only, not investment advice.
 
 ## Sources
 - <every number, with its source and date>

@@ -17,9 +17,9 @@
 | Look | Locked 12 Dec 2026: The Analyst D1 (15 faces), newsprint/ink/press red, Anton caps, label logo, highlighter thumbnails. channel/STYLE.md; skill .claude/skills/capital-unwrapped-brand |
 | Rules | **channel/QUALITY_STANDARD.md (the minimum standard and the order of work: read first)**; **channel/CONTENT_GUIDE.md (what to make: pillars, topics and launch order, winning titles and thumbnails; 13 Dec 2026)**; channel/PRODUCTION_PROCESS.md (every step, idea to published and back); channel/BENCHMARK.md (the pilot v6, the bar for every new video); channel/PACKAGING.md; channel/FIRST_CUT.md; channel/PILOT_LESSONS.md; channel/POLICY.md (platform and safety, read every time); channel/RULES.md (R1-R13); channel/SCRIPT_FLAWS.md (known flaws); channel/ENGINE.md (how agents run production continuously); channel/GROWTH.md (the target in numbers, the last 20 seconds, after-publishing rules); channel/LAUNCH.md (one-time channel setup) |
 
-(Added 14 Dec 2026, setup review: the words "simply enough for anyone interested in the stock market" are not in the saved record (status pages, DECISIONS, retros); `channel/CONTENT_GUIDE.md` line 11 holds them with no date or name. Treat them as our wording until he confirms them.)
+(Dated line, 15 Dec 2026 ET (setup review): the words "simply enough for anyone interested in the stock market" are not in the saved record; `channel/CONTENT_GUIDE.md` line 11 holds them with no date or name. Read them as our wording until he confirms.)
 
-(Added 14 Dec 2026, setup review: no saved word of Albert's gives "11-17" (status pages, `memory/DECISIONS.md`, retros). His saved decision of 12 Dec 2026 is "12-16 min". Read "(Albert, 13 Dec 2026)" next to 11-17 as our reading. Albert decides: one range for the channel, and whether a blueprint's range may go outside it.)
+(Dated line, 15 Dec 2026 ET (setup review): no saved word of Albert's gives "11-17"; his saved decision of 12 Dec 2026 is "12-16 min". The full note is in `channel/CONTENT_GUIDE.md` section 5; ask `video-length-range`.)
 
 ## What makes this channel hard to copy (the "original value" YouTube rewards)
 - Original data and analysis rather than reworded facts (for finance: results from Albert's quant research lab).

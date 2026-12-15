@@ -125,7 +125,7 @@ other. Same rule for both: the person's name is on both thumbnails (Albert, 13 D
 
 ## 5. Video shape
 - 11-17 minutes (almost every winner). This is the channel's range (section 1); CHANNEL.md, STRUCTURE.md and the brief said 12-16 until 14 Dec 2026 and now point here. A blueprint may give its own range (founders: up to 18; explainers: from 9). The pilot runs 16:44.
-  (Added 14 Dec 2026, setup review: no saved word of Albert's gives "11-17" (status pages, `memory/DECISIONS.md`, retros). His saved decision of 12 Dec 2026 is "12-16 min". Read "(Albert, 13 Dec 2026)" next to 11-17 as our reading. Albert decides: one range for the channel, and whether a blueprint's range may go outside it.)
+  (Dated line, 15 Dec 2026 ET (setup review): no saved word of Albert's gives "11-17" (status pages, `memory/DECISIONS.md`, retros). His saved decision of 12 Dec 2026 is "12-16 min". Read "(Albert, 13 Dec 2026)" beside 11-17 as our reading. Albert decides one range for the channel, and whether a blueprint's range may go outside it: ask `video-length-range`.)
 - The opening must make the story's stakes clear at once (BENCHMARK.md, FIRST_CUT.md, STRUCTURE.md).
 - Breakouts come one at a time: these channels' median video gets 2K-18K views; one hit carries the channel. Topic
   choice is the biggest lever, so pick topics with section 7, not by hunch.

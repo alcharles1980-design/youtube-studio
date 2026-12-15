@@ -16,7 +16,7 @@ numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; 
 Everything else Claude does and records in the repo, the same day.
 
 
-(Added 14 Dec 2026, setup review: these are the five gating approvals. The template also holds other yeses of his: the round-3 decision at gate 4, V13 (joined voice) while it is a trial, the media and GitHub clear-out lists (18c, 18d), the A/B start, and the numbers at 48 hours, 7 days and 28 days. About thirteen touches a video in all.)
+(Added 14 Dec 2026, setup review: these are the five gating approvals. The template also holds other yeses of his: the gate 4 decision after three scored rounds, V13 (joined voice) while it is a trial, the media and GitHub clear-outs (18c, 18d), the A/B start and his numbers after the upload. About thirteen touches a video in all.)
 
 **Who is first to handle each step (a specialist agent per stage), the contract checks between stages and the handoff
 note:** `channel/TEAM.md` (on trial). **How the agents are trained:** `evals/README.md`.
@@ -63,7 +63,7 @@ test. Albert's yes on the opening comes BEFORE the body pictures and body voice 
 makes body work stale. Video 2's opening tests v1 to v3 came late and cost four picture rounds. The full render stays
 where it was (step 14, Phase 5). No step number changes.
 
-Stage order from 14 Dec 2026 (added 14 Dec 2026, setup review); it replaces any order on this page that puts the opening test after the body voice: the script cold review (gate 4, with the viewer test inside it), then the opening test on the hook alone (status section 4b) and Albert's yes, and only then the body lines (5), pictures (6) and voice (7), then render and checks (9). The one list is `content/_template/status.md`. [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
 Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening test: `scripts/pre_albert.py --opening` already refuses an opening until a viewer test of the current script has passed (added 14 Dec 2026, setup review). Step 7c is listed under Phase 3 below only because it was added there; its place in time is before step 8 (hook only).
 
 | # | Step | Who | Do | Output | Done when |
@@ -97,6 +97,8 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | 15b | Review pack (on trial, 13 Dec 2026) | qc-inspector | `python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`: the opening, one clip from every chapter at its riskiest moment, the riskiest of the rest, the end card | `review-pack.mp4` (sent, not kept in git), `audits/<date>_review_pack.md` | sent with the cut; **an addition to step 16, never in its place** |
 | 16 | Albert's watch-through | **Albert** | phone copy, upload copy and QA report sent | his notes | **approved**, or each note becomes a flaw, a check and a new version (`--chunks`; only changed lines re-voiced) |
 
+(Correction, 14 Dec 2026 ET (setup review): step 14 no longer needs the copy of `hook_mix.wav`; the render picks the narration itself (`pipeline/qa/voice_check.py pick_narration`).)
+
 ## Phase 6. Package, store, publish (gates 11-12)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
@@ -110,7 +112,7 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | 19b | After-upload checks | Claude with Albert | the video's UPLOAD.md extras, "After publishing": audience still "not made for kids", captions track live, playlist, end screen, pinned comment, A/B test started | the video id in `status.md` | every line confirmed by Albert |
 
 
-Upload step (added 14 Dec 2026, setup review; replaces "title A; ... thumbnail A" in step 19 above): upload with pair 1 from `metadata.json` `ab_test` (title A with the thumbnail that does not repeat its words). Our own lint `title.py` calls title A beside thumbnail A a duplicate. If "Advanced features" are not yet granted, there is no A/B test: publish with pair 1 anyway and write that in `status.md` (`channel/LAUNCH.md` section 3). Which pair goes first is Albert's word (see the proposal list in `channel/LAUNCH.md`).
+Correction under step 19 (ours, proposed 14 Dec 2026, awaiting Albert; step 19 above keeps its words): title A and thumbnail A repeat each other's words, and our own lint `title.py` calls that pair a duplicate. `metadata.json` `ab_test` already pairs each thumbnail with the title it does not repeat. Proposed: upload with pair 1 from `ab_test`. If Advanced features are not granted, publish with pair 1 and write "no A/B test" in `status.md`. Nothing waits on this; the question is in `channel/LAUNCH.md` section 7.
 
 ## Phase 7. Learn (after publishing)
 | # | Step | Who | Do | Output | Done when |
