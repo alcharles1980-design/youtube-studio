@@ -8,5 +8,7 @@ Albert asked (14 Dec 2026, 22:42 ET) for a full review of the setup by several a
   code, the machinery, the rule pages, running the channel, security, rights and policy, the post-mortem).
 - `builders/`: what each builder did (`fix_*.md` round 1, `fix2_*.md` round 2) and the contracts round 2 was built to.
 - `premerge_reviews/`: the fresh review of each builder's round-1 work. All seven said "fix first".
+- `final_verification/`: five fresh verifiers on the combined round 2 (`ver_A` to `ver_E`; each named a few must-fix items), then one last reviewer on the final fixes (`ver_G`).
+- `REGISTER_STATUS.md`: what happened to each of the 207 findings (closed with proof, partly, open, Albert's), taken at commit e7f1d58, before the last fix pass.
 
 These files are a record. They quote scratch paths under /tmp that no longer exist. Nothing here is a rule: the rules are in `channel/`.

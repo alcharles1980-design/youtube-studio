@@ -20,15 +20,6 @@ Older dated automatic lines roll to `memory/ARCHIVE.md` when this file nears 150
 - 2026-12-11 · Seedance/Wan drift on colour and camera angle (state both early); Wan 2.2 5B suits slow prep shots, Seedance the hero shots
 
 ## Learnings (auto)
-- 2026-12-10 · A time-based 'retro since N minutes' gate is bypassed by committing; gate on a content fingerprint instead _(main, claude-opus-5-5)_
-- 2026-12-10 · Supabase RLS with no policies returns 0 rows to anon, so health checks need a server-side read key _(main, claude-opus-5-5)_
-- 2026-12-10 · GitHub Actions: a step's own env is not visible to its if: condition; set it at job level _(main, claude-opus-5-5)_
-- 2026-12-10 · Guardrail scanners must exclude their own rule files and test fixtures, or the repo cannot commit itself _(main, claude-opus-5-5)_
-- 2026-12-10 · .env.example must be allowed by secrets-file rules; only real .env files are secret _(main, claude-opus-5-5)_
-- 2026-12-10 · Check each repo's real visibility (list_repos) before choosing install flags; positive-minds-cms and recipe-studio are public _(session/post-push, claude-opus-5-5)_
-- 2026-12-10 · In Claude cloud sessions the GitHub API is authenticated by the session proxy for attached repos: use curl, not gh (its GH_TOKEN is invalid); no PAT needed _(session/post-push, claude-opus-5-5)_
-- 2026-12-10 · Shallow clones don't track other branches: fetch with 'origin BR:BR' and widen remote.origin.fetch before switching _(session/post-push, claude-opus-5-5)_
-- 2026-12-10 · Workflows that write to other repos must be manual-only until the pilot passes, and skip quietly when their token is missing _(session/post-push, claude-opus-5-5)_
 - 2026-12-10 · Shell: bash -n checks only the FIRST file; an apostrophe inside a double-quoted ${var:+word} breaks parsing; nested heredocs with the same end marker cut the outer one short; xargs breaks on apostrophes (use sed)
 - 2026-12-10 · Mature repos already have their own handover/decisions/learning: map them (adapter) rather than adding copies _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-10 · Tests that read gitignored build outputs fail in a fresh clone: render first in CI or skip clearly _(v5.2-adapter, claude-opus-5-5)_
@@ -134,6 +125,15 @@ Older dated automatic lines roll to `memory/ARCHIVE.md` when this file nears 150
 - NexLev's free plan is 50 calls a week across ALL its tools (not per tool); it ran out on 13 Dec 2026 and returns on 17 Dec. Plan transcript work around it; vidIQ transcripts cost 5 credits each.
 - A fix can make a new fault: after a review's fixes, a fresh agent reviews the fixes too, and every new test case is shown to FAIL with its fix removed (14 Dec 2026: 12 real findings, then 7 more in the fixes).
 - YouTube blocks full video pages from the cloud workspace (HTTP 429/403; list and search pages work on a good day). Read inside a video with `pipeline/research/watch_notes.py` (Gemini watches it; free allowance 20 requests a day, renewed at midnight Pacific). A result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved`.
+- 2026-12-15 · Six builders in parallel with no written contracts between them built pieces that did not fit (JSON fields, exit codes, table columns, a test reading live data another builder then changed). Round 2 wrote the contracts first and combined with two failing tests instead of five. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · A check that passes in the work copy can fail in a clean copy: an ignored folder (sessions/ledger) existed locally and not in a fresh clone. The new push hook caught it on its first real use. The last check before a push must run on a clean checkout that has GitHub's real main. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · A test that pins today's live data breaks on the next honest change (which three questions were asked; a file sent but not stored): tests build their own fixture and assert a rule. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · Every fix round on gate tools opened new holes: 7 of 7, then 5 of 5, then 1 of 1 fresh reviews said fix first. Write down what the tool is for (the honest path is one command, a sloppy mistake is caught, a departure is visible) and list deliberate forgery as out of scope, or the rounds never end. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · Two restarts of the session's server stopped running agents mid-task. What saved the work: agents write to disk as they go, the lead keeps a state file on disk with each agent's id and work copy, and a stopped agent is resumed with a message to its id. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · scripts/approve.py ask and record do not update ops/asks.yaml (the asked date, the answered status): the lead set them by hand on 15 Dec. Until the tool does it, an answered question still shows as waiting. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · The lead force-pushed its own backup branch once (rule: never force-push): use a new branch name for each backup. The lead also committed builders' work with the hooks switched off during integration; with the hooks on, the last commits were stopped for a missing owner line and had the board rebuilt. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · The register of 15 Dec (207 findings at e7f1d58): 78 closed with proof, 76 partly, 26 open, 26 Albert's; of 50 serious ones 25 closed, 23 partly. Half-closed serious findings include: the Claude Code hooks do not run in the cloud workspace, nothing forces the use of ship.sh, the reading load per agent did not shrink. _(process/setup-review, claude-fable-5-2)_
+- 2026-12-15 · A correction of Albert's that matches an existing lesson row must carry that row's id (PL69 here), not NEW: with NEW the repeat can only be seen by similar wording and cannot be resolved by a RESOLVED line. _(process/setup-review, claude-fable-5-2)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

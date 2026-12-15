@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch process/setup-review)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "setup review, round 2: fix the faults the fresh reviews found in round 1 (state and engine, asks queue, handoff bundle, review and learning loop, pipeline, machinery, docs)",
+  "current_task": "setup review: ship the fixes to main, then Albert's decisions",
   "project": "youtube-studio",
   "branch": "process/setup-review",
   "status": "building",
@@ -18,15 +18,15 @@
     "[asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. [video buffett-real-engine] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? [video nvidia-jensen-huang] [blocks: now]",
-    "[not asked yet; raised 14 Dec 2026] (script-gate4-rounds) Do you accept NVIDIA’s script as it stands (draft 5d: score 87, facts PASS, viewer test PASS)? It had seven scored review rounds (80, 83, 83, 86, 86, 86, 87) and four viewer-test rounds, where our rule allows three. [video nvidia-jensen-huang] [blocks: now]",
+    "[asked 15 Dec 2026] (script-gate4-rounds) Do you accept NVIDIA’s script as it stands (draft 5d: score 87, facts PASS, viewer test PASS)? It had seven scored review rounds (80, 83, 83, 86, 86, 86, 87) and four viewer-test rounds, where our rule allows three. [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 11 Dec 2026] (cadence) Publishing rhythm: two long videos a week on two fixed days (which days, what time?) until ten are public, or one long video and three Shorts? [blocks: first-upload]",
     "[not asked yet; raised 11 Dec 2026] (financial-promotion-check) Which country’s rules for promoting financial products apply to you? Have you checked them, and do you publish as yourself or as a company? [blocks: first-upload]",
+    "[asked 13 Dec 2026] (pilot-thumbnail-a) Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”? [video buffett-real-engine] [blocks: first-upload]",
     "[not asked yet; raised 13 Dec 2026] (channel-settings) Confirm the channel settings: not made for kids, category Education, English, hold doubtful comments for review, three playlists, automatic dubbing off. [blocks: first-upload]",
     "[not asked yet; raised 13 Dec 2026] (create-channel) Create the channel (Capital Unwrapped, @CapitalUnwrapped), phone-verify it and request “Advanced features” on the same day, then send us the handle. [blocks: first-upload]",
     "[not asked yet; raised 13 Dec 2026] (pilot-final-package) Give your final yes on the whole pilot package (video, title, thumbnails, description), after the three questions about thumbnails and titles and a fresh safety review. [video buffett-real-engine] [blocks: first-upload]",
     "[not asked yet; raised 13 Dec 2026] (pilot-go-live-pair) Which title and thumbnail pair goes live with the pilot, and do we publish anyway if the title and thumbnail test is not open yet? [blocks: first-upload]",
     "[not asked yet; raised 13 Dec 2026] (pilot-go-live-time) On which day and at what time does the pilot go public? [blocks: first-upload]",
-    "[not asked yet; raised 13 Dec 2026] (pilot-thumbnail-a) Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”? [video buffett-real-engine] [blocks: first-upload]",
     "[not asked yet; raised 13 Dec 2026] (pilot-thumbnail-b-face) Pilot thumbnail B: give the mascot a neutral face (not dollar-sign eyes) beside Buffett? [blocks: first-upload]",
     "[not asked yet; raised 13 Dec 2026] (rotate-two-keys) Will you replace the two keys that were pasted in chat (Kie.ai and Gemini) with new ones? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (analytics-connector) Connect the new channel to the read-only analytics tools on launch day, so the numbers need no typing? [blocks: first-upload]",
@@ -39,6 +39,7 @@
     "[not asked yet; raised 14 Dec 2026] (name-pronunciation) Do these names sound right in the test lines: Jensen Huang, CUDA, Mellanox, Kress? And how should Krizhevsky, Malachowsky and Priem be said? [video nvidia-jensen-huang] [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (no-signin-key) Agree that no YouTube sign-in key is ever kept where an agent can read it (only on your own device)? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (nvidia-logo) Keep the NVIDIA logo at the start of video 2 once we have read NVIDIA’s brand rules, or show the name in our own lettering? [video nvidia-jensen-huang] [blocks: first-upload]",
+    "[not asked yet; raised 14 Dec 2026] (pair1-fallback) If YouTube does not give us the title-and-thumbnail test, do we publish with pair 1 (the thumbnail that does not repeat the title's words) and write “no test” on the page? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (picture-key-store) May we store the picture-maker key in the private key store, so a fresh workspace can restore it? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (pilot-omaha-picture) One picture in the pilot opening (the Omaha street) was made by Kie.ai, not by the cleared picture model. Redraw it, or keep it and look up Kie.ai’s terms? [video buffett-real-engine] [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (pilot-title-a-float) Pilot title A puts Berkshire’s $176 billion beside Buffett’s name, like thumbnail A did. Keep it, knowing that? [blocks: first-upload]",
@@ -103,7 +104,8 @@
     "[not asked yet; raised 15 Dec 2026] (picture-models) May published pictures use only the picture model recorded as Apache 2.0 (klein4), and never klein9 or dev2? [blocks: later]",
     "[not asked yet; raised 15 Dec 2026] (reread-30-60-90) While a matter in a video is still open, may the analyst agent read its dated facts again at 30, 60 and 90 days? [video nvidia-jensen-huang] [blocks: later]",
     "[not asked yet; raised 15 Dec 2026] (rights-reread) May the rights register’s first four rows be re-read every 90 days, or when a licence page changes? [blocks: later]",
-    "[not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]"
+    "[not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]",
+    "[not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]"
   ],
   "videos": [
     {
@@ -117,10 +119,10 @@
     {
       "folder": "2026-12-14-nvidia-jensen-huang",
       "stage": "4. Script cold review (gate 4)",
-      "who": "agent",
+      "who": "Albert",
       "held": false,
-      "next": "Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-14-nvidia-jensen-huang --box \"<a phrase of the box>\" --question \"<one question>\"` (it writes \"(asked <date>)...",
-      "command": "python3 scripts/approve.py ask content/2026-12-14-nvidia-jensen-huang --box \"<a phrase of the box>\" --question \"<one question>\""
+      "next": "Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure...",
+      "command": ""
     }
   ],
   "schedules": [
