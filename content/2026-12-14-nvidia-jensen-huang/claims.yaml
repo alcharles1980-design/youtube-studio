@@ -57,7 +57,6 @@ claims:
   fact: 'Three co-founders, all in April 1993: Jen-Hsun (Jensen) Huang (President and CEO from the start), Chris A. Malachowsky and Curtis R. Priem (both from Sun Microsystems).'
   says:
   - "from the first day, Huang ran the company as its chief executive"
-  - "with Huang in charge"
   used_in:
   - outline
   as_of: '1993-04-05'
@@ -288,7 +287,7 @@ claims:
   fact: 'Huang''s own account (2023): NVIDIA had to give up an early Sega console contract and nearly went bankrupt; asking for help saved it.'
   says:
   - "NVIDIA had also won a key early contract to help Sega build a games console"
-  - "it came close to bankruptcy, which Sega's leaders helped it avoid"
+  - "It came close to bankruptcy, and Sega's leaders helped it avoid that"
   - "Years later, in 2023, Huang told graduates in Taipei"
   - "Confronting our mistake and, with humility, asking for help saved NVIDIA"
   used_in:
@@ -442,7 +441,7 @@ claims:
   fact: 'NVIDIA began putting CUDA in front of programmers in November 2006, on the GeForce 8 chip: the first way to write ordinary C programs for its GPUs.'
   says:
   - "In November 2006"
-  - "NVIDIA brought out its GeForce 8 chip together with CUDA"
+  - "brought out its GeForce 8 chip together with CUDA"
   - "For the first time, the company said, programmers could write programs for its graphics chips in the C language"
   - "it came after CUDA in 2006"
   used_in:
@@ -471,7 +470,7 @@ claims:
   fact: 'Huang''s own words (2023) on what the CUDA bet cost: years of poor results and doubtful shareholders.'
   says:
   - "We suffered many years of poor performance. Our shareholders were skeptical of CUDA and preferred we improve profitability"
-  - "as Huang said, shareholders were skeptical"
+  - "and shareholders, as Huang said, were skeptical"
   used_in:
   - outline
   as_of: '2023-05-27'
@@ -1783,7 +1782,7 @@ claims:
 - id: c130
   fact: 'Our sum: 56 cents of every sales dollar was profit in fiscal 2026.'
   says:
-  - "in the last of those years NVIDIA kept 56 cents of every dollar of sales as profit"
+  - "in the final one NVIDIA kept 56 cents of every dollar of sales as profit"
   used_in:
   - outline
   value: 55.6
@@ -1794,7 +1793,7 @@ claims:
 - id: c131
   fact: 'Our sum: sales fell 7% in fiscal 2020 (from 11.7 to 10.9 billion), the first of two years the line did not go up.'
   says:
-  - "in the fiscal year the deal was announced, NVIDIA's sales fell"
+  - "over the financial year in which the deal was announced, NVIDIA's sales fell"
   used_in:
   - outline
   value: -6.8
@@ -1910,8 +1909,8 @@ claims:
   fact: On 8 Nov 2026 the board began an independent investigation of Huang's relationship with a former executive of a customer, Megaspeed, and whether it broke US law or NVIDIA's policies.
   says:
   - "On the 8th, NVIDIA's board began an independent investigation"
-  - "In the quarterly report NVIDIA later filed with the US regulator"
-  - "the investigation concerns Huang's relationship with a former executive of a customer, and whether it broke U.S. law or NVIDIA's own policies"
+  - "NVIDIA's later quarterly report to the US regulator"
+  - "the investigation concerns Huang's relationship with a former executive of a customer, and whether that relationship broke U.S. law or NVIDIA's own policies"
   used_in:
   - outline
   as_of: '2026-11-08'
@@ -2225,7 +2224,7 @@ claims:
 - id: c163
   fact: The 10-Q for the quarter to 25 Oct 2026 was signed on 9 Dec 2026, after a late-filing notice on 4 Dec.
   says:
-  - "That same report, signed on 9 December 2026"
+  - "That quarterly report, signed on 9 December 2026"
   used_in:
   - outline
   as_of: '2026-12-09'
@@ -2241,7 +2240,7 @@ claims:
 - id: c164
   fact: NVIDIA itself says export rules have been shifting and expanding for three years and limit whom it can sell to.
   says:
-  - "three years of shifting and expanding export rules"
+  - "NVIDIA's annual report describes three years of shifting and expanding export rules"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -2296,7 +2295,7 @@ claims:
   fact: NVIDIA warns its position will be further harmed if customers develop their own solution.
   says:
   - "The company says those rules have already harmed its position"
-  - "Over the long term, it warns, the harm will grow in several cases"
+  - "Over the long term, it warns, the harm will grow, for example if buyers turn to competitors"
   - "if customers develop their own internal solution"
   used_in:
   - outline
@@ -2372,7 +2371,7 @@ claims:
 - id: c173
   fact: 'NVIDIA''s own one-line history (fiscal 2026 10-K): CUDA in 2006 opened the GPU''s parallel processing to other heavy computing work.'
   says:
-  - "It says that CUDA, launched in 2006, opened up its chips' parallel power"
+  - "It says that CUDA opened up its chips' parallel power"
   - "paving the way for the emergence of modern AI"
   used_in:
   - outline
@@ -3203,7 +3202,7 @@ claims:
 - id: c235
   fact: 'The fiscal 2026 10-K: Huang has been President, CEO and a director since NVIDIA began in 1993 (until the November 2026 events, c143-c148).'
   says:
-  - "Huang was still chief executive in November 2006"
+  - "In November 2006, NVIDIA, still led by Huang"
   used_in:
   - outline
   as_of: '2026-01-25'
@@ -3233,7 +3232,8 @@ claims:
 - id: c237
   fact: 'Same day: Huang names "generative AI and large language models", and NVIDIA''s H100 AI supercomputer "in full production".'
   says:
-  - "He pointed to generative AI and large language models, and said NVIDIA's AI supercomputer"
+  - "He pointed to generative AI and large language models"
+  - "NVIDIA's AI supercomputer was in full production, he said"
   - "built around the H100"
   used_in:
   - outline
@@ -3619,7 +3619,7 @@ claims:
 - id: c264
   fact: 'The period of the cloud-providers fact: the fourth (last) quarter of fiscal 2024, i.e. the quarter to 28 January 2024.'
   says:
-  - "By the three months to January 2024"
+  - "In the three months to January 2024"
   used_in:
   - script
   as_of: '2024-01-28'

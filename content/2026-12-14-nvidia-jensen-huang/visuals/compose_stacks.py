@@ -1,7 +1,7 @@
 """Round 2: coin stacks drawn IN PROPORTION (P79, P65, P66), because the picture maker cannot hit a ratio.
 Each coin = $3B: P79 nine months $293.7B = 98 coins, all of fiscal 2026 $215.9B = 72 (0.735 vs 0.735);
 P65/P66 buybacks $96.6B = 98 coins, research $65.1B = 66 (0.674 vs 0.674).
-usage: python compose_stacks.py   -> backgrounds/nine_months_v5.jpg, coin_stacks_v5.jpg (bases drawn by background_prompts.py)"""
+usage: python compose_stacks.py   -> backgrounds/nine_months_v6.jpg (v5 was cut by the frame, 14 Dec 2026), coin_stacks_v5.jpg (bases drawn by background_prompts.py)"""
 import pathlib
 from PIL import Image, ImageDraw, ImageFilter
 HERE = pathlib.Path(__file__).resolve().parent / 'backgrounds'
@@ -34,6 +34,6 @@ def compose(base_name, out, stacks):
     im.convert('RGB').save(HERE / out, quality=92)
 if __name__ == '__main__':
     # P79: tall = nine months (98 coins), short = all of fiscal 2026 (72); same coin size
-    compose('square_base_v2.jpg', 'nine_months_v5.jpg', [(235, 712, 98, 5.2, 78, 15), (505, 712, 72, 5.2, 78, 15)])
+    compose('square_base_v2.jpg', 'nine_months_v6.jpg', [(328, 651, 98, 3.9, 60, 11), (545, 651, 72, 3.9, 60, 11)])   # sweep fix: both stacks whole inside the frame, tops below the card
     # P65/P66: buybacks 98 coins, research 66; stacks at the left, cards to the right
     compose('coin_table_base_v2.jpg', 'coin_stacks_v5.jpg', [(215, 620, 98, 4.4, 62, 12), (380, 620, 66, 4.4, 62, 12)])

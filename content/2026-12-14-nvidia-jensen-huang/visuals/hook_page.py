@@ -28,23 +28,32 @@ const E=p=>p<=0?0:p>=1?1:1-Math.pow(1-p,3), C=p=>Math.min(1,Math.max(0,p)), B=p=
 function bg(img,p,z0,z1,fx,fy,dim){const z=L(z0,z1,p);return `<div style="position:absolute;inset:0;overflow:hidden"><img src="${img}" style="position:absolute;width:2112px;left:-96px;top:-63px;transform:translate(${fx*(z-1)*-900}px,${fy*(z-1)*-900}px) scale(${z});transform-origin:50% 50%">${dim?`<div style="position:absolute;inset:0;background:rgba(247,245,240,${dim})"></div>`:''}</div>`}
 function rain(t,p,n,x0,w,y1){let s='';for(let i=0;i<n;i++){const st=(i*0.071)%1*0.6;const q=C((p-st)*2.4);if(q<=0)continue;const y=L(-90,y1+((i*61)%160),q*q);const x=x0+((i*137)%w);s+=`<g transform="translate(${x} ${y}) rotate(${(t*200+i*40)%360})"><ellipse rx="30" ry="${9+9*Math.abs(Math.sin(t*7+i))}" fill="${YEL}" stroke="${INK}" stroke-width="5"/></g>`}return `<svg style="position:absolute;inset:0" width="1920" height="1080">${s}</svg>`}
 function gear(cx,cy,r,teeth,ang,fill){let d='';for(let i=0;i<teeth*2;i++){const a=i*Math.PI/teeth+ang;const rr=i%2?r:r*1.18;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${INK}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r*.35}" fill="${PAPER}" stroke="${INK}" stroke-width="7"/>`}
-const big=v=>v>=1e9?'$'+(n=>n>=29&&n<=34?35:n)(Math.round(v/1e9))+' BILLION':v>=1e6?'$'+(v/1e6).toFixed(0)+' MILLION':'$'+Math.round(v).toLocaleString();
+// one chart, two bars to scale (215.9 : 6.9), both inside the frame and the pair centred from the first frame (Albert's opening-test note and rule P22, 14 Dec 2026)
+const BASE=900,PXB=3.6,TX=960,TW=360,SX=560,SW=170;       // baseline y, pixels per $ billion, tall bar x/width, small bar x/width
+const GRID=`<div style="position:absolute;inset:0;background:${PAPER};background-image:linear-gradient(rgba(18,18,18,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(18,18,18,.05) 2px,transparent 2px);background-size:96px 96px"></div>`;
+const T0=(PUNCH.find(e=>e.hit&&e.t<D[0])||{t:D[0]*.34}).t;             // the counter lands on $215.9 BILLION here (the voice says it)
+const T1=(PUNCH.find(e=>e.txt&&e.t>=D[0]&&e.t<D[0]+D[1])||{t:D[0]+.3}).t-D[0];   // "31 times" in scene 1
+const Q=p=>1-Math.pow(1-C(p),4);
+function chart(tall,small,t){ // tall, small = 0..1 fill; small bar is 6.9/215.9 = 3.2% of the tall bar
+ const th=215.9*PXB*tall, sh=6.9*PXB*small;
+ return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080"><line x1="80" y1="${BASE}" x2="1840" y2="${BASE}" stroke="${INK}" stroke-width="6"/>
+ <rect x="${TX}" y="${BASE-th}" width="${TW}" height="${th}" fill="${RED}" stroke="${INK}" stroke-width="8"/>
+ ${small>0?`<rect x="${SX}" y="${BASE-sh}" width="${SW}" height="${sh}" fill="${YEL}" stroke="${INK}" stroke-width="6"/>`:`<rect x="${SX}" y="${BASE-25}" width="${SW}" height="25" fill="none" stroke="#85827B" stroke-width="5" stroke-dasharray="16 12"/>`}</svg>`}
 const S=[
- // 0: $215.9 BILLION, one bar grows past the top of the frame
- (p,t)=>{const v=215.9e9*E(p*2.4);const gr=E(p*2.2);const sl=B((p-0.45)*3.2);const flip=p>0.42;
-  return `<div style="position:absolute;inset:0;background:${PAPER};background-image:linear-gradient(rgba(18,18,18,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(18,18,18,.05) 2px,transparent 2px);background-size:96px 96px"></div>
-  <svg style="position:absolute;inset:0" width="1920" height="1080"><line x1="80" y1="1000" x2="1840" y2="1000" stroke="${INK}" stroke-width="6"/><rect x="1480" y="${1000-gr*1300}" width="300" height="${gr*1300}" fill="${flip?RED:YEL}" stroke="${INK}" stroke-width="8"/></svg>
-  <div class="card" style="left:90px;top:${L(-320,130,E(p*3))}px;transform:rotate(-2deg) scale(${flip?L(1.25,1,E((p-.42)*7)):1})"><div class="k">NVIDIA · SALES</div><div class="a" style="font-size:150px;margin-top:6px;color:${flip?RED:INK}">${flip?'$215.9 BILLION':big(v)}</div></div>
-  <div class="a" style="position:absolute;left:150px;top:560px;font-size:64px;background:${INK};color:#fff;padding:10px 30px;opacity:${E((p-.62)*5)};transform:rotate(-2deg) translateX(${L(-80,0,E((p-.62)*5))}px)">FISCAL 2026</div>
-  <div class="a" style="position:absolute;left:150px;top:690px;font-size:50px;background:${YEL};border:6px solid ${INK};padding:8px 26px;opacity:${E((p-.78)*5)};transform:rotate(-2deg)">= THE YEAR TO JANUARY 2026</div>
+ // 0: $215.9 BILLION: the tall bar grows to scale beside the empty slot of the small one; the card lands when the voice says the number
+ (p,t)=>{const u=C((t-0.3)/(T0-0.4)), g=u*u*(3-2*u);   // the tall bar rises through the whole first sentence and is full height as the voice says the number
+  return chart(g,0,t)+`
+  <div class="card" style="left:50px;top:110px;opacity:${C((t-T0)*14)};transform:rotate(-2deg) scale(${L(1.6,1,B((t-T0)*5))});transform-origin:30% 50%;white-space:nowrap"><div class="k">NVIDIA · SALES</div><div class="a" style="font-size:112px;margin-top:6px;color:${RED}">$215.9 BILLION</div></div>
+  <div class="a" style="position:absolute;left:${TX+TW/2}px;top:922px;transform:translateX(-50%) rotate(-1deg);font-size:46px;white-space:nowrap;background:${INK};color:#fff;padding:6px 22px;opacity:${E((t-1.2)*4)}">YEAR TO JAN 2026</div>
   <div class="src">Source: NVIDIA 10-K, fiscal 2026</div>`},
- // 1: 31 times: the tiny bar nine years earlier
- (p,t)=>{const tb=E((p-0.1)*4);const st=E((p-0.5)*5);
-  return `<div style="position:absolute;inset:0;background:${PAPER};background-image:linear-gradient(rgba(18,18,18,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(18,18,18,.05) 2px,transparent 2px);background-size:96px 96px"></div>
-  <svg style="position:absolute;inset:0" width="1920" height="1080"><line x1="80" y1="1000" x2="1840" y2="1000" stroke="${INK}" stroke-width="6"/><rect x="1480" y="-300" width="300" height="1300" fill="${RED}" stroke="${INK}" stroke-width="8"/><rect x="1060" y="${1000-42*tb}" width="150" height="${42*tb}" fill="${YEL}" stroke="${INK}" stroke-width="7"/></svg>
-  <div class="a" style="position:absolute;left:760px;top:${L(860,780,E((p-.1)*4))}px;opacity:${E((p-.1)*6)};font-size:96px">$6.9 BILLION</div><div class="k" style="position:absolute;left:1010px;top:${L(960,900,E((p-.15)*4))}px;opacity:${E((p-.15)*6)};font-size:34px">FISCAL 2017</div>
-  <div class="card" style="left:90px;top:130px;transform:rotate(-2deg)"><div class="k">FISCAL 2026</div><div class="a" style="font-size:120px;margin-top:6px;color:${RED}">$215.9 BILLION</div></div>
-  <div class="a" style="position:absolute;left:150px;top:470px;font-size:300px;color:${RED};border:16px solid ${RED};padding:0 50px;opacity:${st};transform:rotate(-7deg) scale(${L(2.4,1,st)})">31x</div>
+ // 1: the small bar nine years before fills in; 31x lands between the bars when the voice says it
+ (p,t)=>{const ti=t-D[0], sb=E(ti*3.2), st=E((ti-(T1-.22))/0.22), lab=E((ti-0.1)*4);
+  return chart(1,sb,t)+`
+  <div class="card" style="left:50px;top:110px;transform:rotate(-2deg);white-space:nowrap"><div class="k">NVIDIA · SALES</div><div class="a" style="font-size:112px;margin-top:6px;color:${RED}">$215.9 BILLION</div></div>
+  <div class="a" style="position:absolute;left:${TX+TW/2}px;top:922px;transform:translateX(-50%) rotate(-1deg);font-size:46px;white-space:nowrap;background:${INK};color:#fff;padding:6px 22px">YEAR TO JAN 2026</div>
+  <div class="a" style="position:absolute;left:${SX+SW/2}px;top:${L(830,770,lab)}px;transform:translateX(-50%);opacity:${lab};font-size:84px;white-space:nowrap">$6.9 BILLION</div>
+  <div class="a" style="position:absolute;left:${SX+SW/2}px;top:922px;transform:translateX(-50%) rotate(-1deg);font-size:46px;white-space:nowrap;background:${INK};color:#fff;padding:6px 22px;opacity:${lab}">YEAR TO JAN 2017</div>
+  <div class="a" style="position:absolute;left:${SX+SW/2+60}px;top:420px;font-size:170px;color:${RED};background:${PAPER};border:14px solid ${RED};padding:0 36px;white-space:nowrap;opacity:${st};transform:translateX(-50%) rotate(-7deg) scale(${L(2.4,1,st)})">31x</div>
   <div class="src">Source: NVIDIA 10-Ks, fiscal 2017 and 2026; our sum</div>`},
  // 2: the NV1 box, a red crack
  (p,t)=>{const cr=C((p-0.3)*2.4);const f=B((p-0.5)*3);
@@ -65,13 +74,13 @@ const S=[
 ];
 const starts=[];let acc=0;for(const d of D){starts.push(acc);acc+=d}window.TOTAL=acc;
 window.render=function(t){let i=0;while(i<D.length-1&&t>=starts[i+1])i++;const p=(t-starts[i])/D[i];
- let h=S[i](p,t);const into=t-starts[i];const X=0.25;if(i>0&&into<X){const q=into/X;h=`<div style="position:absolute;inset:0">${S[i-1](1,t)}</div><div style="position:absolute;inset:0;opacity:${q};transform:translateX(${(1-q)*70}px)">${h}</div>`}
+ let h=S[i](p,t);const into=t-starts[i];const X=0.25;if(i>0&&i!==1&&into<X){const q=into/X;h=`<div style="position:absolute;inset:0">${S[i-1](1,t)}</div><div style="position:absolute;inset:0;opacity:${q};transform:translateX(${(1-q)*70}px)">${h}</div>`}
  // punch layer: a short zoom punch on every key word, a shake on hits, and the key word slammed on screen
  let z=1,sx=0,sy=0,word='',wq=0,wt=0;for(let k=0;k<PUNCH.length;k++){const e=PUNCH[k];const dt=t-e.t;if(dt<0)break;
   if(dt<0.35){z+=0.06*Math.pow(1-dt/0.35,2);if(e.hit){sx=Math.sin(t*90)*14*(1-dt/0.35);sy=Math.cos(t*77)*10*(1-dt/0.35)}}
   if(e.txt){const nx=PUNCH.slice(k+1).find(x=>x.txt);const end=Math.min(e.t+(e.hold||1.8),nx?nx.t:1e9);if(t<end){word=e.txt;wt=dt;wq=t>end-0.2?(end-t)/0.2:1}}}
  h=`<div style="position:absolute;inset:0;transform:translate(${sx}px,${sy}px) scale(${z});transform-origin:50% 45%">${h}</div>`;
- if(word){const q=B(wt/0.25);h+=`<div class="a" style="position:absolute;left:50%;bottom:90px;transform:translateX(-50%) scale(${L(1.6,1,q)}) rotate(-2deg);opacity:${wq*C(wt/0.08)};font-size:118px;color:#fff;background:${INK};padding:10px 40px;border-bottom:12px solid ${RED};white-space:nowrap">${word}</div>`}
+ if(word&&word!=='31 TIMES'){   /* the 31x stamp carries this word; the slam would cover the small bar's label */const q=B(wt/0.25);h+=`<div class="a" style="position:absolute;left:50%;bottom:90px;transform:translateX(-50%) scale(${L(1.6,1,q)}) rotate(-2deg);opacity:${wq*C(wt/0.08)};font-size:118px;color:#fff;background:${INK};padding:10px 40px;border-bottom:12px solid ${RED};white-space:nowrap">${word}</div>`}
  document.getElementById('s').innerHTML=h;document.getElementById('grain').style.backgroundPosition=`${(t*977)%960}px ${(t*631)%540}px`;}
 </script></body></html>'''
 open(WORK/'hook.html','w').write(html.replace('FACES',json.dumps(F)).replace('PUNCHES',json.dumps(PUNCH)).replace('DURS',json.dumps(D)))
