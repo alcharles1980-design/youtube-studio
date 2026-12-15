@@ -14,3 +14,17 @@ Review 07 (finding 7 and section 5) and review 03 (finding 12) found rows that m
 
 Not corrected, listed for the record: the sweep row (38 REAL, charged to cold-reviewer) reads correctly in the audit; review 03 finding 13 suggests splitting "escaped from" and "missed by" columns, which a later change can add.
 Opening tests v2-v4 have no audit file of their own: the rows rest on status.md section 8 and 4b.
+
+## 15 Dec 2026 (round 2, builder Bb; contract C5)
+
+The header gained ONE new last column, `report_sha256`. Readers go by column name, so a file without it still reads. No old figure moved (rounds, first_pass, escaped
+and found_by are unchanged on every row). Rows changed, with the reason; line numbers are lines of the file:
+- lines 7 (sweep row): `report` was empty, now `audits/2026-12-14_sweep_documentary.md` (the file the note already named), and its hash was taken.
+- lines 24-47 (the 24 per-round rows: seven scorecards, nine fact reviews, four viewer tests, four pictures reviews): `report_sha256` = the sha256 of that audit file as it is in this
+  work copy, and the note ends "hash taken 15 Dec 2026" (the files were saved by the showrunner on 14 Dec, before the hash existed; the hash proves only that the file has
+  not changed since 15 Dec). Checked against the files: the seven scored cold rounds are 80, 83, 83, 86, 86, 86, 87 (round 3's "10 REAL" is "9-10" in its file, as its note says);
+  the fact, viewer and pictures verdicts and REAL counts match the first lines of their files.
+- lines 2-22 (the 21 hand-written summary rows): the note gained a bracket saying what the row rests on: "no saved file ..." (status.md, the retro, git log, or reports
+  that were never saved: the outline reads and the tool reviews) or "summary row: the per-round rows below carry the saved reports". `report_sha256` stays empty on them
+  and they never count as evidence of a review. The tool-review rows, the builder row and every Albert-note row rest on no saved file.
+No row was deleted or reordered.
