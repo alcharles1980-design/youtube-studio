@@ -27,7 +27,9 @@ mmss = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'
 def hook_seconds(work):
     v = work / 'hook_v.mp4'
     if v.exists():
-        return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True).stdout)
+        r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True, timeout=120)
+        if r.returncode != 0: raise SystemExit(f'SEAM STILLS: ffprobe could not read {v}: {r.stderr.strip()[:150]}')
+        return float(r.stdout)
     for d in (work / 'voice' / 'hook_durs.json', *(pathlib.Path(a) / 'voice' / 'hook_durs.json' for a in sys.argv if a.startswith('--video=') for a in [a[8:]])):
         if d.exists(): return sum(json.load(open(d))['durs'])
     raise SystemExit('need WORK/hook_v.mp4 or WORK/voice/hook_durs.json (render_video.py --stills copies it) or --video=VIDEO_DIR')
@@ -40,7 +42,9 @@ def holds(work, paras, total, H, reuse=False):
     probe = work / 'probe_5fps.mp4'
     if not (reuse and probe.exists()):
         subprocess.run([sys.executable, ENGINE / 'shoot.py', work / 'page.html', probe, '--probe', '6'], check=True, capture_output=True)
-    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', probe, '-vf', 'scale=64:36,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    rr = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', probe, '-vf', 'scale=64:36,format=gray', '-f', 'rawvideo', '-'], capture_output=True, timeout=1800)
+    if rr.returncode != 0 or not rr.stdout: raise SystemExit(f'SEAM STILLS: ffmpeg could not read {probe} ({rr.stderr.decode(errors="replace").strip()[:200]}): film the probe again')
+    raw = rr.stdout
     g = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64).astype(np.float32)
     ch = np.abs(g[5:] - g[:-5]).mean((1, 2))
     ch = np.array([np.median(ch[max(0, i - 2):i + 3]) for i in range(len(ch))])

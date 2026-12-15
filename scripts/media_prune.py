@@ -21,11 +21,14 @@ REPO = 'Greattests/youtube-studio-media'
 def plan(folder):
     from huggingface_hub import HfApi
     v = pathlib.Path(folder).resolve(); mj = v / 'media.json'
-    m = json.load(open(mj)); base = m.get('folder', f'videos/{v.name}/').rstrip('/') + '/'
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'pipeline/qa')); from voice_check import media_folder
+    m = json.load(open(mj)); base = media_folder(mj).rstrip('/') + '/'      # stops on the template's placeholder folder
     api = HfApi()
     live = {f.path[len(base):]: f.size for f in api.list_repo_tree(m.get('repo_id', REPO), path_in_repo=base.rstrip('/'), repo_type='dataset', recursive=True) if getattr(f, 'size', None) is not None}
     listed = set(m.get('files', {}))
-    has_final = any(p.startswith('final/upload') for p in live)
+    # render/ goes only when BOTH the upload copy and the master exist in final/ (and the master's size matches media.json when it records one): review 05 #25
+    msize = (m.get('files', {}).get('final/master-1080p.mp4') or {}); msize = msize.get('size') if isinstance(msize, dict) else None
+    has_final = any(p.startswith('final/upload') for p in live) and 'final/master-1080p.mp4' in live and (msize is None or live['final/master-1080p.mp4'] == msize)
     vers = {p: int(x.group(1)) for p in live if (x := re.match(r'previews/v(\d+)[-_.]', p))}
     newest = max(vers.values(), default=None)
     keep, drop, odd = [], [], []

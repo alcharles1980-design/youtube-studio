@@ -4,9 +4,16 @@ pace (pipeline/qa/pace_check.py --opening: 25+ visible changes a minute, no 4 s 
 ffmpeg ebur128) and a contact sheet of stills, one every second, to look at. render_video.py --opening calls this on
 the opening it just made; scripts/pre_albert.py uses the same loudness function.
 
-  python3 pipeline/qa/opening_check.py VIDEO [--sheet OUT.jpg]
-Prints the three results; exit 1 if pace fails or the loudness is outside -16 +/- 1 (or cannot be measured)."""
-import pathlib, re, subprocess, sys
+  python3 pipeline/qa/opening_check.py VIDEO [--sheet OUT.jpg] [--video-dir content/<folder>] [--holds-only]
+Prints the results; exit 1 if pace fails, the loudness is outside -16 +/- 1 (or cannot be measured), or a NUMBER HOLD fails.
+
+NUMBER HOLDS (flaw P27, Albert on opening v3, 14 Dec 2026: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it"):
+a picture that carries a number or a comparison must hold about 2.5 s. The hook page (VIDEO_DIR/visuals/hook_page.py) declares every such stretch,
+in the hook's own seconds:  NUMBER_HOLDS = [(t0, t1, 'what is shown'), ...]
+With --video-dir the check FAILS when (a) a declared hold is shorter than 2.5 s, (b) a full scene change (ffmpeg scene score >= 0.30, pace_check.py
+--scenes) falls inside a hold (more than 0.25 s from both ends), or (c) the hook page shows digits (the hook's words or the page's own text) and
+declares no NUMBER_HOLDS (an empty list counts as none). --holds-only runs just this check (the full render calls it on the master)."""
+import ast, json, pathlib, re, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 TARGET, TOL = -16.0, 1.0
@@ -31,7 +38,60 @@ def contact_sheet(path, out, cols=6, width=320):
     return out
 
 
-def main(video, sheet=None):
+EDGE = 0.25
+MIN_HOLD = json.load(open(HERE / 'pace_targets.json'))['number_hold_min_s']   # 2.5 s, the one file with the pace numbers
+DIGITS_IN_PAGE = re.compile(r'\b\d{1,3}(?:[.,]\d+)?\s*(?:%|x\b|X\b|times\b|billion|million|trillion|thousand)')
+
+
+def read_holds(hook_page):
+    """NUMBER_HOLDS from a hook page without running it (ast): a list of (t0, t1, what), or None when it is not declared."""
+    p = pathlib.Path(hook_page)
+    if not p.exists(): return None
+    try: tree = ast.parse(p.read_text())
+    except SyntaxError as e: raise SystemExit(f'NUMBER HOLDS: {p} does not parse ({e}): fix the hook page')
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'NUMBER_HOLDS' for t in node.targets):
+            try: return [tuple(x) for x in ast.literal_eval(node.value)]
+            except (ValueError, TypeError): raise SystemExit(f'NUMBER HOLDS: {p} NUMBER_HOLDS must be a plain list of (t0, t1, "what") with numbers, no calculations')
+    return None
+
+
+def page_shows_digits(video_dir):
+    """True when the hook says or shows a digit: a digit in the Hook lines of voice/lines.json (or hook_sentences.json), or number-like text in hook_page.py."""
+    v = pathlib.Path(video_dir)
+    if (v / 'voice/lines.json').exists(): texts = [r.get('text', '') for r in json.load(open(v / 'voice/lines.json')) if r.get('sec') == 'Hook']
+    elif (v / 'voice/hook_sentences.json').exists(): texts = [r.get('text', '') for r in json.load(open(v / 'voice/hook_sentences.json'))]
+    else: texts = []
+    if any(re.search(r'\d', t) for t in texts): return True
+    hp = v / 'visuals/hook_page.py'
+    return bool(hp.exists() and DIGITS_IN_PAGE.search(hp.read_text()))
+
+
+def hold_problems(holds, events, min_hold=MIN_HOLD, edge=EDGE):
+    """holds = [(t0, t1, what)], events = [(t, score)] of full scene changes. -> list of problem lines."""
+    out = []
+    for t0, t1, what in holds:
+        if t1 - t0 < min_hold - 1e-9: out.append(f'{what}: held {t1 - t0:.2f} s ({t0:g}-{t1:g} s), under {min_hold:g} s: hold it longer or do not cut away')
+        for t, sc in events:
+            if t0 + edge < t < t1 - edge: out.append(f'{what}: a full scene change at {t:.2f} s (score {sc:.2f}) inside the hold {t0:g}-{t1:g} s: the number is cut away before it can be read')
+    return out
+
+
+def check_holds(video, video_dir):
+    """-> (ok, lines). Reads NUMBER_HOLDS from VIDEO_DIR/visuals/hook_page.py and tests them on the rendered video (hook first, so hook seconds = video seconds)."""
+    holds = read_holds(pathlib.Path(video_dir) / 'visuals/hook_page.py')
+    if not holds:
+        if page_shows_digits(video_dir): return False, ['NUMBER HOLDS: FAIL - the hook shows numbers but visuals/hook_page.py declares no NUMBER_HOLDS = [(t0, t1, "what"), ...] (flaw P27): list every stretch that shows a number or comparison']
+        return True, ['NUMBER HOLDS: none declared and the hook shows no digits: nothing to check']
+    sys.path.insert(0, str(HERE)); import pace_check
+    ev = pace_check.scene_events(video, 0, max(t1 for _, t1, _ in holds) + 1)
+    probs = hold_problems(holds, ev)
+    return (not probs), ([f'NUMBER HOLDS: {len(holds)} declared, ' + ('all hold 2.5 s+ with no scene change inside: PASS' if not probs else f'{len(probs)} problem(s): FAIL')] + [f'  {x}' for x in probs])
+
+
+def main(video, sheet=None, video_dir=None, holds_only=False):
+    if holds_only:
+        ok, lines = check_holds(video, video_dir); print('\n'.join(lines)); return 0 if ok else 1
     sheet = sheet or pathlib.Path(video).with_name(pathlib.Path(video).stem + '-contact.jpg')
     p = subprocess.run([sys.executable, str(HERE / 'pace_check.py'), str(video), '--opening'], capture_output=True, text=True, timeout=900)
     print('\n'.join(x for x in (p.stdout.strip(), p.stderr.strip()) if x))
@@ -40,7 +100,10 @@ def main(video, sheet=None):
     print(f'LOUDNESS: {lufs} LUFS (target {TARGET:g} +/- {TOL:g}): ' + ('PASS' if loud_ok else 'FAIL'))
     contact_sheet(video, sheet)
     print(f'CONTACT SHEET (a still every second; look at every one): {sheet}')
-    ok = p.returncode == 0 and loud_ok
+    holds_ok = True
+    if video_dir:
+        holds_ok, lines = check_holds(video, video_dir); print('\n'.join(lines))
+    ok = p.returncode == 0 and loud_ok and holds_ok
     print('OPENING CHECK: ' + ('PASS' if ok else 'FAIL'))
     return 0 if ok else 1
 
@@ -48,4 +111,6 @@ def main(video, sheet=None):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: sys.exit(__doc__)
-    sys.exit(main(a[0], a[a.index('--sheet') + 1] if '--sheet' in a else None))
+    opt = lambda k: a[a.index(k) + 1] if k in a else None
+    if '--holds-only' in a and not opt('--video-dir'): sys.exit('--holds-only needs --video-dir content/<folder>')
+    sys.exit(main(a[0], opt('--sheet'), opt('--video-dir'), '--holds-only' in a))

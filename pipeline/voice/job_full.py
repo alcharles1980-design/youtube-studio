@@ -6,9 +6,15 @@ CB_VERSION=os.environ.get('CHATTERBOX_VERSION','0.1.7')
 CB_REPO=os.environ.get('CHATTERBOX_WEIGHTS','ResembleAI/chatterbox')   # or our own copy of the five files, once one exists
 CB_REV=os.environ.get('CHATTERBOX_REV','5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18')
 subprocess.run([sys.executable,'-m','pip','install','-q',f'chatterbox-tts=={CB_VERSION}','huggingface_hub'],check=True)
+# The log of every job now ends this block with `pip freeze`: read the exact versions of a SUCCESSFUL job there and pin the rest of this
+# install line to them (huggingface_hub is the one not fixed by chatterbox-tts; no earlier log recorded versions, pip ran with -q).
+print(subprocess.run([sys.executable,'-m','pip','freeze'],capture_output=True,text=True).stdout,flush=True)
 from huggingface_hub import hf_hub_download, upload_file
 R=os.environ.get('VOICE_REPO','Greattests/cu-tts-test'); PFX=os.environ.get('VOICE_PREFIX','v3')
-for f in [f'{PFX}/lines.json','fenrir_ref.wav']: hf_hub_download(R,f,repo_type='dataset',local_dir='.')
+for f in [f'{PFX}/lines.json',f'{PFX}/fenrir_ref.wav']: hf_hub_download(R,f,repo_type='dataset',local_dir='.')
+import hashlib, shutil
+shutil.copyfile(f'{PFX}/fenrir_ref.wav','fenrir_ref.wav')   # the clip uploaded with THIS job, not the latest at the dataset root
+if os.environ.get('REF_SHA256') and hashlib.sha256(open('fenrir_ref.wav','rb').read()).hexdigest()!=os.environ['REF_SHA256']: raise SystemExit('reference clip does not match the launcher\'s sha256: refusing to voice with another clip')
 import torch, torchaudio
 from chatterbox.tts import ChatterboxTTS
 torch.manual_seed(7)
@@ -28,5 +34,8 @@ for i,r in enumerate(rows):
         torch.manual_seed(1000+i if sd is None else sd+i)
         w=m.generate(r['say'], exaggeration=EX, cfg_weight=CFG)
         torchaudio.save(f'wav/{i:03d}.wav' if sd is None else f'wav/{i:03d}_{sd}.wav', w, m.sr); print(i, sd, flush=True)
+    if (i+1)%25==0 and i+1<len(rows):   # a job that hits its timeout late still gives back what it made (review 05 #15)
+        with tarfile.open('partial.tar','w') as t: t.add('wav')
+        upload_file(path_or_fileobj='partial.tar',path_in_repo=f'{PFX}/partial_{TAR}',repo_id=R,repo_type='dataset')
 with tarfile.open(TAR,'w') as t: t.add('wav')
 upload_file(path_or_fileobj=TAR,path_in_repo=f'{PFX}/{TAR}',repo_id=R,repo_type='dataset'); print('DONE')

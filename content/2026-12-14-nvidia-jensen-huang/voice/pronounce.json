@@ -1,0 +1,12 @@
+{
+ "respell": {},
+ "after": {
+  "three D": "three-D",
+  "NV one": "N-V one",
+  "RIVA a hundred and twenty-eight": "Riva one twenty-eight",
+  "GeForce two hundred and fifty-six": "GeForce two fifty-six",
+  "DGX-one": "D-G-X one",
+  "SGI's": "S-G-I's",
+  "cuda-convnet": "cuda conv-net"
+ }
+}

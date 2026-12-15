@@ -33,7 +33,8 @@ END_SKIP = 30.0                      # the end card is meant to hold: ignore the
 
 
 def probe(f):
-    r = subprocess.run(['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', f], capture_output=True, text=True, check=True)
+    r = subprocess.run(['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', f], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0: raise SystemExit(f'FINAL CHECK: ffprobe could not read {f}: {r.stderr.strip()[:200]}')
     return json.loads(r.stdout)
 
 
@@ -53,9 +54,12 @@ def run(video, expect_fps=30.0, expect_size='1920x1080', chapters=()):
     flt = (f'[0:v]split[v1][v2];[v2]fps=5,scale=64:36,format=gray[g];[v1]scale=480:-2,blackdetect=d={BLACK_MIN}:pix_th=0.08,freezedetect=n={FREEZE_NOISE}:d={FREEZE_MIN}[vo];'
            f'[0:a]silencedetect=n={SILENCE_DB}dB:d=0.35,astats=metadata=0:reset=0,ebur128=peak=true[ao]')
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', video, '-filter_complex', flt, '-map', '[vo]', '-map', '[ao]',
-                        '-f', 'null', '-', '-map', '[g]', '-f', 'rawvideo', 'pipe:1'], capture_output=True)
+                        '-f', 'null', '-', '-map', '[g]', '-f', 'rawvideo', 'pipe:1'], capture_output=True, timeout=3600)
     log = r.stderr.decode(errors='replace')
     g5 = np.frombuffer(r.stdout, np.uint8).reshape(-1, 36, 64).astype(np.float32)
+    # Fail closed (review 05 #18): an ffmpeg that stopped part-way gives short or empty arrays, no findings, and a false PASS.
+    if r.returncode != 0 or len(g5) / 5 < 0.9 * dur:
+        raise SystemExit(f'FINAL CHECK: ffmpeg could not read all of {video} (exit {r.returncode}, {len(g5) / 5:.0f} s of picture decoded of {dur:.0f} s): the file is damaged or incomplete; render it again. Last lines: ' + ' | '.join(log.strip().splitlines()[-2:])[:300])
     ch = np.abs(g5[5:] - g5[:-5]).mean((1, 2))                         # change over the last 1 s, 5 samples a second
     ch = np.array([np.median(ch[max(0, i - 2):i + 3]) for i in range(len(ch))])   # word pulses (0.6 s) smoothed out
     ct = np.arange(len(ch)) / 5 + 1.0

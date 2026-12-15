@@ -6,17 +6,20 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
             otherwise the hook only, and it says so ("HOOK ONLY"). -> WORK_DIR/opening-test.mp4 (+ opening-test-phone.mp4).
             Then it runs pipeline/qa/opening_check.py on it: pace_check --opening (25+ a minute, no 4 s gap), loudness
             (-16 LUFS +/- 1) and a contact sheet, a still every second -> WORK_DIR/opening-test-contact.jpg, and EXITS 1 if pace
-            or loudness fails (process audit rows 2, 14). Narration: VIDEO_DIR/voice/hook_mix.wav (with punches and effects)
-            if it exists, else WORK_DIR/voice/hook.wav, else voice/hook.wav from media.json storage. A few minutes on 2 CPUs.
+            or loudness fails (process audit rows 2, 14). Narration (the SAME files the full render uses, chosen by
+            pipeline/qa/voice_check.py pick_narration, no manual copy): VIDEO_DIR/voice/hook_mix.wav (punches and effects) if it
+            exists, else voice/hook.wav, else WORK_DIR/voice/hook.wav, else Hugging Face (media.json). Its length must agree
+            with the timing files (voice_check, 0.5 s) or the render stops. A few minutes on 2 CPUs.
   --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
 Afterwards it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
 Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{sentences.json,hook_durs.json};
-narration WORK_DIR/voice/{hook.wav,body.wav} (downloaded from VIDEO_DIR/media.json storage when missing).
+narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
 import json, sys, subprocess, pathlib, re, shutil
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent.parent / 'qa')); import voice_check
 video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); work.mkdir(parents=True, exist_ok=True)
 py = sys.executable
 def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run(list(map(str, a)), check=True)
@@ -43,14 +46,11 @@ hook_html = (work / 'hook.html').read_bytes(); hk = work / 'hook_v.html.last'
 if '--opening' in sys.argv:
     if not ((work / 'hook_v.mp4').exists() and hk.exists() and hk.read_bytes() == hook_html):
         run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
-    aud = video / 'voice/hook_mix.wav'
-    if not aud.exists(): aud = work / 'voice/hook.wav'
-    if not aud.exists():
-        from huggingface_hub import hf_hub_download
-        m = json.load(open(video / 'media.json'))
-        aud = pathlib.Path(hf_hub_download(m['repo_id'], m['folder'] + 'voice/hook.wav', repo_type='dataset', local_dir=work / 'hf'))
+    aud = voice_check.pick_narration(video, work, 'hook')
+    body_wav = voice_check.pick_narration(video, work, 'body', download=False)
+    ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\n'.join(lines))
+    if not ok: sys.exit('RENDER: the narration does not match its timing file (above): fix that before filming an opening')
     hd = dur(work / 'hook_v.mp4'); OPEN_S = 45.0
-    body_wav = next((f for f in (video / 'voice/body.wav', work / 'voice/body.wav') if f.exists()), None)
     page = work / 'page.html'
     if body_built and page.exists() and body_wav and hd < OPEN_S:        # the hook plus the first body paragraphs, 45 s in all
         n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = page.read_bytes() + str(n).encode()
@@ -71,17 +71,13 @@ if '--opening' in sys.argv:
     run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset',
         'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'opening-test-phone.mp4')
     print(f'opening test ({scope}, narration {aud.name}):', work / 'opening-test.mp4', work / 'opening-test-phone.mp4')
-    rc = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'opening-test.mp4', '--sheet', work / 'opening-test-contact.jpg']).returncode
+    voice_check.write_record(work / 'opening-test.mp4', video, 'opening')   # what this film was made from (pre_albert.py compares it by content)
+    rc = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'opening-test.mp4', '--sheet', work / 'opening-test-contact.jpg', '--video-dir', video]).returncode
     sys.exit(rc)
 
-vo = work / 'voice'; vo.mkdir(exist_ok=True)
-media = json.load(open(video / 'media.json'))
-for name in ('hook.wav', 'body.wav'):
-    if not (vo / name).exists():
-        from huggingface_hub import hf_hub_download
-        p = hf_hub_download(media['repo_id'], media['folder'] + 'voice/' + name, repo_type='dataset', local_dir=work / 'hf')
-        (vo / name).write_bytes(pathlib.Path(p).read_bytes())
-
+hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_check.pick_narration(video, work, 'body')   # one file each, the same ones the opening test used
+ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
+if not ok: sys.exit('RENDER: the narration does not match its timing file (above): voice the part again or restore the right wav')
 if not ((work / 'hook_v.mp4').exists() and '--chunks' in sys.argv and hk.exists() and hk.read_bytes() == hook_html):
     run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if '--chunks' in sys.argv:
@@ -93,7 +89,7 @@ else:
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
 run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy', work / 'all_v.mp4')
 hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
-run('ffmpeg', '-loglevel', 'error', '-y', '-i', vo / 'hook.wav', '-i', vo / 'body.wav', '-filter_complex',
+run('ffmpeg', '-loglevel', 'error', '-y', '-i', hook_wav, '-i', body_wav, '-filter_complex',
     f'[0:a]aresample=48000,apad,atrim=0:{hd}[h];[1:a]aresample=48000,apad[b];[h][b]concat=n=2:v=0:a=1,atrim=0:{total}[a]', '-map', '[a]', work / 'all_a.wav')
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'all_v.mp4', '-i', work / 'all_a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
     '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'master-1080p.mp4')
@@ -107,5 +103,9 @@ qa = HERE.parent.parent / 'qa' / 'final_check.py'
 sys.path.insert(0, str(HERE)); import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)
 hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', work / 'hook_v.mp4'], capture_output=True, text=True).stdout)
 json.dump([round(hook_s, 2)] + [round(hook_s + q['t0'], 2) for q in chunks.page_data(work / 'page.html')[1] if q.get('chapter')], open(work / 'chapters.json', 'w'))
-subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json'])
-print('done:', work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
+rc = subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json']).returncode
+rc_holds = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'master-1080p.mp4', '--holds-only', '--video-dir', video]).returncode   # P27: declared number holds in the hook
+rc = rc or rc_holds
+voice_check.write_record(work / 'master-1080p.mp4', video, 'render')
+print(('done:' if rc == 0 else 'FINISHED BUT A CHECK FAILED (final_check CRITICAL/HIGH or P27 number holds, above): do not send.'), work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
+sys.exit(rc)

@@ -3,7 +3,8 @@ new video (13 Dec 2026): edit SCENES below and nothing else; the pilot's hand-ma
 (content/2026-12-12-buffett-real-engine/visuals/hook_page.py) shows what a custom scene can add.
 usage: python hook_page.py VIDEO_DIR WORK_DIR  ->  WORK_DIR/hook.html (filmed by pipeline/render/engine/shoot.py; render_video.py
 runs it, and `render_video.py VIDEO WORK --opening` makes the opening test from it)
-Timings: VIDEO_DIR/voice/hook_durs.json (one duration per hook paragraph; HOOK_PARAGRAPHS in spec.py must match len(SCENES)).
+Timings: VIDEO_DIR/voice/hook_durs.json ('pdurs' = one duration per hook PARAGRAPH, which a paragraph of two sentences needs; older files have only 'durs' = one per
+sentence; HOOK_PARAGRAPHS in spec.py must match len(SCENES)).
 Punches: VIDEO_DIR/voice/hook_punch.json ([{t, txt?, hit?, hold?}]: key-word slams and zoom punches; optional).
 Pictures: background names from visuals/backgrounds/ (no .jpg). Every number on screen is sourced ('src') or says "example".
 
@@ -18,6 +19,10 @@ Scene types (all keys except 'type' optional unless marked *):
   question *text, f (Analyst face, default 'skeptical')                                  - the main question, by 0:30 (rule R2)
 Camera: every scene with a bg drifts from zoom z0 to z1 toward (fx, fy) (defaults 1.0 -> 1.12, centre); set 'cam': [z0, z1, fx, fy]."""
 import json, sys, pathlib
+# P27 (Albert, 14 Dec 2026: "the animation is too fast it doesnt let the view process it"): every stretch of the hook that shows a number or a
+# comparison, in hook seconds, as (t0, t1, 'what'). Each must hold 2.5 s or more with no full scene change inside, or opening_check.py FAILS. A hook that
+# shows digits and leaves this empty also FAILS. Fill it in from `python3 pipeline/qa/pace_check.py OPENING.mp4 --scenes` once the opening is filmed.
+NUMBER_HOLDS = []   # e.g. [(4.0, 7.2, '$176 billion counter and stamp')]
 VIDEO, WORK = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 REPO = VIDEO.parents[1]
 sys.path.insert(0, str(REPO / 'pipeline/render/engine'))
@@ -35,7 +40,7 @@ SCENES = [
 
 prep_backgrounds(VIDEO, WORK)
 FACES = {k: analyst(k, s=420, **LOCKED) for k in ['money', 'skeptical', 'shocked', 'thinking', 'calm', 'worried', 'smug', 'confused', 'sad', 'angry']}
-D = json.load(open(VIDEO / 'voice/hook_durs.json'))['durs']
+_hd = json.load(open(VIDEO / 'voice/hook_durs.json')); D = _hd.get('pdurs', _hd['durs'])   # one per hook paragraph
 assert len(D) == len(SCENES), f'{len(SCENES)} hook scenes but {len(D)} hook paragraphs in voice/hook_durs.json'
 _pp = VIDEO / 'voice/hook_punch.json'
 PUNCH = json.load(open(_pp)) if _pp.exists() else []

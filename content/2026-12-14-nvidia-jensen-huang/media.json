@@ -1,6 +1,33 @@
 {
   "storage": "Hugging Face dataset Greattests/youtube-studio-media (private)",
   "repo_id": "Greattests/youtube-studio-media",
-  "folder": "videos/<this folder name>/",
-  "files": {}
+  "folder": "videos/2026-12-14-nvidia-jensen-huang/",
+  "files": {
+    "voice/hook.wav": {
+      "what": "joined-passage hook narration, plain (-16 LUFS; 25.2 s; assemble_joined, takes v2nvjoin 000 and 001)",
+      "sha256": "e0f4fbb3b8b6cedabf10e0aa212eab05704a00cedf2447c0e30489023c7a6e9a",
+      "size": 2420858
+    },
+    "voice/hook_mix.wav": {
+      "what": "the same hook with the punches and effects (hook_sfx.json), normalised to -15.9 LUFS: the file the opening test plays",
+      "sha256": "b59f1b284231660dc67dff7de4f2b89f4f22253d502ee6d8371d5ea7096518b9",
+      "size": 4841638
+    },
+    "previews/opening-v4-hook.mp4": {
+      "what": "opening test v4 (hook only, 25 s) that Albert is judging, 14 Dec 2026",
+      "sha256": "507f199b28f642fb79d79d49905c684f81ccd48e4b468759aa50e4f9a9f0f857",
+      "size": 6103899
+    },
+    "voice/hook_joined_inputs.tar": {
+      "what": "inputs to rebuild the hook: the four takes of both passages (takes/), the picked pair (pick/), the passages text (lines.json), cut points (joins.json); see pipeline/voice/assemble_joined.py",
+      "sha256": "531c2e228e31dd7c70f121f46eb85a8bc1e58e3a653c70785416397603f82499",
+      "size": 12421120
+    },
+    "voice/stale/body_draft4.wav": {
+      "what": "STALE, not current: body narration made 14 Dec 07:10 from an earlier script draft (863.5 s); the script has changed since, re-voice before use",
+      "sha256": "277097c42ce868531f41e770d69e43028d5abd198e1aec9ae5b3b48dfdde7e15",
+      "size": 82896290
+    }
+  },
+  "note": "Uploaded 14 Dec 2026 (review 05 fix C). Entries are {what, sha256, size}: scripts/pre_albert.py will not pass a video unless its sha256 is listed here and the same bytes are on Hugging Face. The body narration is NOT current: voice/stale/body_draft4.wav is the first-draft voice kept only so it is not lost; the real body is voiced after the script is final. The rebuilt hook inputs (voice/hook_joined_inputs.tar) rebuild hook.wav with pipeline/voice/assemble_joined.py (README, Joined passages)."
 }

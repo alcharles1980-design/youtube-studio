@@ -2,5 +2,6 @@
   "storage": "Hugging Face dataset Greattests/youtube-studio-media (private)",
   "repo_id": "Greattests/youtube-studio-media",
   "folder": "videos/<this folder name>/",
-  "files": {}
+  "files": {},
+  "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
 }

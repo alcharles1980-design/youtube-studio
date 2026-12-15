@@ -7,7 +7,6 @@ import json, re, sys, difflib
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.claude', 'skills', 'capital-unwrapped-brand', 'scripts'))
 from say import normalize
-from faster_whisper import WhisperModel
 
 def words(s):
     """Canonical words: years spoken, other numbers -> '#', no dollar words, so formatting differences don't count."""
@@ -32,6 +31,88 @@ def nums(s):
     s = re.sub(r'(\d)\s*\.\s*(\d)', r'\1.\2', s)
     return sorted(re.findall(r'\d+(?:\.\d+)?', s))
 
+ONES = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
+TENS = {w: 10 * (i + 2) for i, w in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split())}
+NUMWORDS = set(ONES) | set(TENS) | {'hundred', 'thousand', 'and', 'point', 'oh', 'a'}
+
+def _group(tk, i):
+    """A group below 100 starting at tk[i]: (value, next index) or None. Tens + ones merge ('thirty one'); a teen or a lone ones/tens stands alone."""
+    if i >= len(tk): return None
+    if tk[i] in TENS:
+        if i + 1 < len(tk) and tk[i + 1] in ONES and 1 <= ONES[tk[i + 1]] <= 9: return TENS[tk[i]] + ONES[tk[i + 1]], i + 2
+        return TENS[tk[i]], i + 1
+    if tk[i] in ONES: return ONES[tk[i]], i + 1
+    return None
+
+def _cardinal(tk, i):
+    """One number from tk[i:]: (text, next index) or None. Handles 'two hundred and fifteen point nine', 'a hundred', and years
+    spoken as two pairs ('nineteen ninety five', 'twenty twenty six', 'twenty sixteen', 'nineteen oh five')."""
+    n = len(tk)
+    if tk[i] == 'a':
+        if i + 1 < n and tk[i + 1] in ('hundred', 'thousand'): tk = tk[:i] + ['one'] + tk[i + 1:]
+        else: return None
+    g = _group(tk, i)
+    if g is None: return None
+    val, j = g
+    if j < n and tk[j] not in ('hundred', 'thousand'):     # a year: two pairs
+        if val >= 10:
+            if tk[j] == 'oh' and j + 1 < n and tk[j + 1] in ONES and 1 <= ONES[tk[j + 1]] <= 9: return str(val * 100 + ONES[tk[j + 1]]), j + 2
+            g2 = _group(tk, j)
+            if g2 and g2[0] >= 10: return str(val * 100 + g2[0]), g2[1]
+    total, cur = 0, val
+    while j < n:
+        if tk[j] == 'hundred': cur *= 100; j += 1
+        elif tk[j] == 'thousand': total += cur * 1000; cur = 0; j += 1
+        else: break
+        k = j + 1 if (j < n and tk[j] == 'and' and j + 1 < n and _group(tk, j + 1)) else j      # "two hundred AND fifteen"
+        g2 = _group(tk, k)
+        if g2 and (tk[j - 1] in ('hundred', 'thousand')) and g2[0] < 100: cur += g2[0]; j = g2[1]
+    out = str(total + cur)
+    if j < n and tk[j] == 'point' and j + 1 < n and tk[j + 1] in ONES and ONES[tk[j + 1]] < 10:
+        d = ''; j += 1
+        while j < n and tk[j] in ONES and ONES[tk[j]] < 10: d += str(ONES[tk[j]]); j += 1
+        out += '.' + d
+    return out, j
+
+def words_to_digits(s):
+    """Spoken numbers in a transcript -> digits ('thirteen times' -> '13 times'; 'two hundred and fifteen point nine billion' -> '215.9 billion').
+    A bare 'one' is left alone (it is mostly the pronoun); 'a hundred' counts. Digits already there stay."""
+    s = re.sub(r'(?<=[A-Za-z])-(?=[A-Za-z])', ' ', s)
+    toks = re.findall(r"[A-Za-z']+|\d[\d,]*(?:\.\d+)?|[^\sA-Za-z\d]|\s+", s)
+    out, i = [], 0
+    while i < len(toks):
+        if toks[i].lower() in NUMWORDS and toks[i].lower() != 'and':
+            words, idx = [], []
+            j = i
+            while j < len(toks):       # a run of number words, spaces between; any punctuation ends it
+                if toks[j].isspace(): j += 1; continue
+                if toks[j].lower() in NUMWORDS: words.append(toks[j].lower()); idx.append(j); j += 1
+                else: break
+            res, k, last = [], 0, i
+            while k < len(words):
+                c = _cardinal(words, k) if words[k] not in ('and', 'point', 'oh') else None
+                if c is None: k += 1; continue
+                txt, nk = c
+                if words[k:nk] in (['one'],): k = nk; continue          # the pronoun
+                res.append((idx[k], idx[nk - 1], txt)); k = nk
+            pos = i
+            for a, b, txt in res:
+                out.append(''.join(toks[pos:a])); out.append(txt); pos = b + 1
+            out.append(''.join(toks[pos:j])); i = j
+        else:
+            out.append(toks[i]); i += 1
+    return ''.join(out)
+
+def number_check(script_text, heard):
+    """NUMBER? gate (review 05 #2): every number the script says must be heard, whether the transcript wrote it as digits or as words.
+    Returns (bad, missing): the script's numbers (as digits, from the text with its number words turned into digits too) that the
+    transcript does not have in the same count. A number heard but not in the script is not a fault. Nothing heard as a number
+    when the script has one is a fault (a dropped number)."""
+    want = nums(words_to_digits(script_text))
+    hn = nums(words_to_digits(heard)); hn += [x.split('.')[0] for x in hn if '.' in x]   # "11 dollars and three eighths" heard as "$11.38"
+    missing = [x for x in sorted(set(want)) if want.count(x) > hn.count(x)]
+    return bool(missing), missing
+
 UNSURE = 0.60   # Whisper word probability below this = listen to it (content words only: short function words are often unsure)
 SMALL = set('a an and the of to in on at it its is was were be by for or as so if but that this with from than then who which what how you he she they we his her their our'.split())
 
@@ -47,6 +128,7 @@ def end_fall(audio, t_end, sr=16000):
     return float(np.median(f0[-k:]) / np.median(f0[:-k]) - 1)
 
 def main(wav, sj, out=None):
+    from faster_whisper import WhisperModel   # imported here so the number logic can be tested without the model
     rows = json.load(open(sj))
     m = WhisperModel('small.en', device='cpu', compute_type='int8')
     import subprocess, numpy as np
@@ -62,8 +144,7 @@ def main(wav, sj, out=None):
         sim = difflib.SequenceMatcher(None, exp, got).ratio()
         # every number in the script must be heard (13 Dec 2026: spelled-out words the script keeps as words, "a hundred",
         # come back as digits, so extra heard numbers are not a fault; a missing or changed one is)
-        hn = nums(heard); hn += [x.split('.')[0] for x in hn if '.' in x]   # "11 dollars and three eighths" heard as "$11.38"
-        bad_num = bool(hn) and any(nums(r['text']).count(x) > hn.count(x) for x in set(nums(r['text'])))
+        bad_num, _missing = number_check(r['text'], heard)
         flags = []
         if bad_num: flags.append('NUMBER?')
         # 13 Dec 2026 (Albert's v5 watch-through): a slurred "Risks" came back as the right word, so the text check passed.
