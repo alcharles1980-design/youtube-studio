@@ -33,7 +33,7 @@ Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist
 1. `sessions/active/<branch>.md`: what is in flight on this branch (objective, task, next step). Also `.agent-team.yaml` (where THIS repo keeps its handover, decisions and checks; don't create copies)
 2. `channel/AGENT_STANDARDS.md` and your agent card `.claude/agents/<name>.md` (every video task); `learning/agents/<name>.md` if it exists (your own past findings)
 3. `continuity/PROTOCOL.md` (a handover or a new chat); `projects/<project>/PROJECT.md`, then `STATE.md` (the project's rules and current truth); the root `CLAUDE.md` if it exists
-4. `memory/MEMORY.md` + `memory/DECISIONS.md`: learnings and decisions, never re-decide (before a decision or a change of a rule)
+4. `memory/MEMORY.md` + `memory/DECISIONS.md`: learnings and decisions, never re-decide (before a decision or a change of a rule); older automatic lines are in `memory/ARCHIVE.md`; Albert's exact words, each with its source, are in `memory/CORRECTIONS.md`
 5. `integrations/REGISTRY.md` + `data/CATALOG.md` (only when a task touches a service or a data source)
 6. `.claude/skills/INDEX.md`: procedures that already exist (before doing a procedure by hand; the channel pages win over any skill)
 7. `learning/QUEUE.md` (run `python scripts/learn.py` to build it): open lessons (repo or process work, and at the end of a task)
