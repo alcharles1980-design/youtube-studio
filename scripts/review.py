@@ -264,7 +264,9 @@ def log_launch(kind, k, folder, draft, rnd, report):
     append_gate_row(rec, rnd, '', 'LAUNCHED', 0, '', f'launched {kind} review round {rnd} of draft {draft} (counted as a round whether or not it is saved)', report)
     add = versions.git('add', 'evals/gate_log.csv', cwd=ROOT)
     msg = f'review launch: {kind} round {rnd} for {folder.name}\n\nCo-Authored-By: Claude <noreply@anthropic.com>'
-    cm = versions.git('commit', '-q', '--only', '-m', msg, '--', 'evals/gate_log.csv', cwd=ROOT) if add.returncode == 0 else add
+    # The tool's own commit carries the repo's standard name for tool commits, so it works on a machine with no git name set
+    # (GitHub's runner, a fresh workspace): 15 Dec 2026, the launch was refused there and two tests failed only on GitHub.
+    cm = versions.git('-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '--only', '-m', msg, '--', 'evals/gate_log.csv', cwd=ROOT) if add.returncode == 0 else add
     if cm.returncode:
         f.write_text(before); versions.git('reset', '-q', '--', 'evals/gate_log.csv', cwd=ROOT)
         die('the launch record could not be committed, so nothing is launched: ' + (cm.stderr or cm.stdout).strip()[:200])
