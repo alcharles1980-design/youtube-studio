@@ -1,19 +1,60 @@
 #!/usr/bin/env bash
-# Git pre-push: for every tool and every person. Blocks pushes to main/master and runs the self-tests.
+# Git pre-push: for every tool and every person. Blocks pushes to main/master, then runs the repo's own test (and, when hooks/scripts
+# changed, the guardrail self-tests). A hook is a local guard: `git push --no-verify` skips it, so CI and scripts/ship.sh are the real gate.
 # Per-repo opt-out for repos that deploy from main (e.g. AQA's sweep):  git config agentteam.allowMainPush true
 ALLOW_MAIN=$(git config --get agentteam.allowMainPush || echo false)
 [ -f scripts/adapter.py ] && [ "$(python3 scripts/adapter.py get allow_main_push 2>/dev/null)" = "true" ] && ALLOW_MAIN=true
+PUSHED_REFS=$(mktemp); cat > "$PUSHED_REFS"; trap 'rm -f "$PUSHED_REFS"' EXIT
 while read -r local_ref local_sha remote_ref remote_sha; do
   [ "$ALLOW_MAIN" = "true" ] && continue
   case "$remote_ref" in
     refs/heads/main|refs/heads/master)
-      echo "pre-push: direct push to ${remote_ref#refs/heads/} is blocked. Push a branch and open a PR."; exit 1 ;;
+      echo "pre-push: direct push to ${remote_ref#refs/heads/} is blocked. Push a branch and ship it: bash scripts/ship.sh \"<title>\"."; exit 1 ;;
   esac
-done
-if [ -f tests/test_hooks.sh ]; then
-  # Git hands a hook its own GIT_DIR (an absolute path when the push comes from a linked worktree). The self-tests make
-  # scratch repositories; with that variable set, their "git init", "git config" and "git commit" land in THIS repository
-  # (14 Dec 2026: a push from a worktree set core.bare=true here and put test commits on the branch). Clear them first.
-  ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash tests/test_hooks.sh ) >/tmp/agent-team-tests.log 2>&1 || { echo "pre-push: self-tests failed (see /tmp/agent-team-tests.log)."; exit 1; }
+done < "$PUSHED_REFS"
+# What the push carries decides how much to run: the repo's own test (.agent-team.yaml "test": tests/check_repo.py, about 40 s) on
+# every push, and the guardrail self-tests (about 65 s) when the push touches a hook, a script, the settings or the self-test itself.
+# CI runs both on every push. Output of both goes to /tmp/agent-team-tests.log (the last lines are shown when one fails).
+# Git hands a hook its own GIT_DIR (an absolute path when the push comes from a linked worktree). The self-tests make
+# scratch repositories; with that variable set, their "git init", "git config" and "git commit" land in THIS repository
+# (14 Dec 2026: a push from a worktree set core.bare=true here and put test commits on the branch). Clear them first.
+LOG=/tmp/agent-team-tests.log; : > "$LOG"
+HOOKS_TOUCHED=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac     # a branch delete carries no code
+  if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
+    RANGE="$(git merge-base "$local_sha" origin/main 2>/dev/null || echo)"; [ -n "$RANGE" ] && RANGE="$RANGE..$local_sha"
+  else RANGE="$remote_sha..$local_sha"; fi
+  if [ -z "$RANGE" ] || ! CH=$(git diff --name-only "$RANGE" 2>/dev/null); then HOOKS_TOUCHED=1; continue; fi   # cannot tell: run everything
+  echo "$CH" | grep -Eq '^(\.githooks/|\.claude/hooks/|\.claude/settings\.json|scripts/[^/]*\.sh$|tests/test_hooks\.sh|\.github/workflows/)' && HOOKS_TOUCHED=1
+done < "$PUSHED_REFS"
+fail() { echo "pre-push: $1 FAILED. Last lines (full output: $LOG):"; tail -n 15 "$LOG"; echo "pre-push: fix it, or see the whole run with:  $2"; exit 1; }
+# The repo test runs on a CLEAN COPY of each commit being pushed (a detached worktree), not on this folder: an edited, untracked or
+# ignored file here must not make a red commit look green (14 Dec 2026: twelve red commits were catchable locally).
+repo_test_on() {  # repo_test_on <sha or "">: "" = this folder (the fallback when the commit cannot be checked out)
+  if [ -n "$1" ]; then
+    CLEAN=$(mktemp -d)/clean
+    if git worktree add -q --detach "$CLEAN" "$1" >>"$LOG" 2>&1; then
+      ( cd "$CLEAN" && unset $(git rev-parse --local-env-vars 2>/dev/null); bash scripts/repo_ci.sh --test ) >>"$LOG" 2>&1; rc=$?
+      git worktree remove --force "$CLEAN" >/dev/null 2>&1; rm -rf "$(dirname "$CLEAN")"; return $rc
+    fi
+    rm -rf "$(dirname "$CLEAN")"
+  fi
+  ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash scripts/repo_ci.sh --test ) >>"$LOG" 2>&1
+}
+if [ -f scripts/repo_ci.sh ] && [ -f .agent-team.yaml ]; then
+  echo "pre-push: running the repo test on a clean copy of what is pushed (about 40 s)" >&2
+  TESTED=""
+  while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
+    case " $TESTED " in *" $local_sha "*) continue ;; esac
+    TESTED="$TESTED $local_sha"
+    git cat-file -e "$local_sha^{commit}" 2>/dev/null || local_sha=""
+    repo_test_on "$local_sha" || fail "the repo test (on a clean copy of ${local_sha:-this folder})" "bash scripts/repo_ci.sh --test   (after: git stash -u, or in a fresh clone, to see what CI sees)"
+  done < "$PUSHED_REFS"
+fi
+if [ -f tests/test_hooks.sh ] && [ "$HOOKS_TOUCHED" = 1 ]; then
+  echo "pre-push: hooks, scripts or settings changed: running the guardrail self-tests (about 65 s)" >&2
+  ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash tests/test_hooks.sh ) >>"$LOG" 2>&1 || fail "the guardrail self-tests" "bash tests/test_hooks.sh"
 fi
 exit 0

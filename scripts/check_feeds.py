@@ -80,9 +80,19 @@ def check(f):
     return "FAIL", f"unknown kind {kind}"
 
 def main(argv):
+    if "-h" in argv or "--help" in argv:                 # help first: it must never run the checks (they call live APIs)
+        print(__doc__); return 0
+    unknown = [a for i, a in enumerate(argv) if a.startswith("-") and a not in ("--dry-run", "--only")]
+    if unknown:
+        print(f"check_feeds: unknown option {unknown[0]}. Options: --dry-run, --only FEED_ID, --help", file=sys.stderr); return 2
     feeds = load_feeds()
     if "--only" in argv:
-        want = argv[argv.index("--only") + 1]; feeds = [f for f in feeds if f["id"] == want]
+        i = argv.index("--only")
+        if i + 1 >= len(argv) or argv[i + 1].startswith("-"):
+            print("check_feeds: --only needs a feed id (python3 scripts/check_feeds.py --dry-run lists them)", file=sys.stderr); return 2
+        want = argv[i + 1]; feeds = [f for f in feeds if f["id"] == want]
+        if not feeds:
+            print(f"check_feeds: no feed with id {want} in data/feeds.yaml (python3 scripts/check_feeds.py --dry-run lists them)", file=sys.stderr); return 2
     if "--dry-run" in argv:
         for f in feeds: print(f"{f['id']:<22} {f['kind']:<9} max {f['max_age_hours']}h  {f['what']}")
         return 0

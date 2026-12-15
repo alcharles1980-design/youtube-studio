@@ -6,6 +6,8 @@
 set -uo pipefail
 REPO="${1:-$(git remote get-url origin 2>/dev/null | sed -E 's#(git@github.com:|https://github.com/)##; s#\.git$##')}"
 BRANCH="${2:-}"; N="${3:-8}"
+case "$REPO" in */*) ;; *) echo "ci_status: cannot read owner/repo from origin ('$REPO'): pass it, e.g. bash scripts/ci_status.sh alcharles1980-design/youtube-studio"; exit 1 ;; esac
+case "$(git remote get-url origin 2>/dev/null)" in /*|file:*|.*) [ -z "${1:-}" ] && { echo "ci_status: origin is a local path, not GitHub: pass owner/repo, e.g. bash scripts/ci_status.sh alcharles1980-design/youtube-studio"; exit 1; } ;; esac
 API="https://api.github.com/repos/$REPO"
 H=(-s -H "Accept: application/vnd.github+json"); [ -n "${GITHUB_TOKEN:-}" ] && H+=(-H "Authorization: Bearer $GITHUB_TOKEN")
 Q="per_page=$N"; [ -n "$BRANCH" ] && Q="$Q&branch=$BRANCH"

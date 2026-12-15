@@ -6,7 +6,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NAME="${1:?usage: package_skill.sh <skill-name>}"
 SRC="$ROOT/.claude/skills/$NAME"
 [ -f "$SRC/SKILL.md" ] || { echo "No SKILL.md in $SRC"; exit 1; }
-grep -Eq '(\b(AKIA|PK|AK)[A-Z0-9]{16,}\b|sk-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{30,})' -r "$SRC" && { echo "Secret-like string in skill. Aborting."; exit 1; }
+PATTERNS="$ROOT/.githooks/secret-patterns.txt"
+[ -s "$PATTERNS" ] || { echo "package_skill: $PATTERNS is missing, so secrets cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt"; exit 1; }
+grep -Eqf "$PATTERNS" -r "$SRC" && { echo "Secret-like string in skill. Aborting."; exit 1; }
 mkdir -p "$ROOT/dist"
 (cd "$SRC/.." && zip -qr "$ROOT/dist/$NAME.skill" "$NAME")
 echo "dist/$NAME.skill"

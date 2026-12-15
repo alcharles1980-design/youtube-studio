@@ -25,3 +25,10 @@ content/zz-*/
 
 # a facts pull made with no --out (pipeline/facts/facts.py): scratch, never committed
 facts_out/
+
+# secrets and key material (the pre-commit hook blocks these too; .env.example stays)
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/

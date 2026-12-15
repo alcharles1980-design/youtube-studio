@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Skip when ANTHROPIC_API_KEY is not set (review is opt-in)
         if: env.HAS_KEY != 'true'
-        run: echo "::notice::ANTHROPIC_API_KEY not set; PR review skipped"
+        run: echo "::warning::ANTHROPIC_API_KEY is not set, so this job is green but NO review happened. Albert can add the secret or delete this workflow."
       - uses: actions/checkout@v6
         if: env.HAS_KEY == 'true'
         with: { fetch-depth: 0 }

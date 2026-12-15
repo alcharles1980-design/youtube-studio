@@ -1,6 +1,10 @@
 # Runs on every push and PR, so checks apply to every contributor (any LLM, any tool, any person).
 name: validate-agent-team
 on: [push, pull_request]
+# A newer push to the same branch or pull request cancels the older run; runs on main are never cancelled (ship.sh waits for the run on each merge commit).
+concurrency:
+  group: validate-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
   pull-requests: read   # gitleaks lists the PR's commits on pull_request events

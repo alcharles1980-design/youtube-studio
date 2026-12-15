@@ -93,7 +93,7 @@ echo "KEY=" > "$G/.env.example"; git -C "$G" add .env.example
 # The template must be able to commit ITSELF with its own hooks (dogfood): no false positives on its own files
 D=$(mktemp -d); cp -R . "$D/self"; rm -rf "$D/self/.git"; git -C "$D/self" init -q
 git -C "$D/self" config core.hooksPath .githooks; git -C "$D/self" add -A
-(cd "$D/self" && git -c user.name=t -c user.email=t@t commit -qm self >/dev/null 2>/tmp/self_err) \
+(cd "$D/self" && git -c user.name=t -c user.email=t@t commit -qm "self" -m "Agent: scriptwriter" >/dev/null 2>/tmp/self_err) \
   && echo "ok   the template commits itself through its own hooks" || { echo "FAIL self-commit: $(cat /tmp/self_err)"; FAIL=1; }
 rm -rf "$D" /tmp/self_err
 OUT=$(echo "refs/heads/main 1 refs/heads/main 0" | (cd "$G" && bash .githooks/pre-push 2>&1)) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   git pre-push blocks main"
@@ -118,7 +118,7 @@ for d in projects/*/; do n=$(basename "$d"); [ "$n" = _template ] && continue
 done; echo "ok   every project chartered + registered"
 L=$(cat AGENTS.md .claude/CLAUDE.md | wc -l); [ "$L" -lt 200 ] && echo "ok   context budget ($L lines < 200)" || { echo "FAIL context budget $L"; FAIL=1; }
 [ "$(wc -l < memory/MEMORY.md)" -lt 150 ] || echo "warn MEMORY.md over 150 lines: learn.py queues a condense task"
-for f in .githooks/*; do bash -n "$f" || { echo "FAIL syntax $f"; FAIL=1; }; done
+for f in .githooks/*; do case "$f" in *.txt) continue;; esac; bash -n "$f" || { echo "FAIL syntax $f"; FAIL=1; }; done
 
 # --- v5.1: the learning loop, end to end, in a sandbox copy (never touches the real memory or skills) ---
 S=$(mktemp -d); cp -R . "$S/kit"; rm -rf "$S/kit/.git" "$S/kit/learning/retros"/*.jsonl "$S/kit/learning/processed.txt" "$S/kit/sessions/ledger"
@@ -245,6 +245,108 @@ CLAUDE_PROJECT_DIR="$M" bash "$M/.claude/hooks/session-start.sh" >/dev/null 2>&1
 [ "$(git -C "$M" config --get core.hooksPath)" = ".githooks" ] && echo "ok   session start switches the git hooks on in a fresh clone" || { echo "FAIL hooksPath not set"; FAIL=1; }
 rm -rf "$M"
 rm -rf "$S" "$I" "$J" /tmp/lt_err
+
+# --- Setup review, 14 Dec 2026 (machinery + security fixes). Every key below is built at run time: no key-shaped literal in a tracked file. ---
+rep() { printf '%s' "$2" | head -c "$1"; }
+fill() { head -c "$1" < /dev/zero | tr '\0' "${2:-a}"; }
+K_GOOGLE="AI""za$(fill 35 b)"; K_XAI="xa""i-$(fill 40 c)"; K_ANT="sk""-ant-$(fill 40 d)"; K_GEN="api""_key = '$(fill 28 e)'"; K_YA="ya""29.$(fill 40 f)"
+# pre-commit: the families the old regex missed (a Google / YouTube key was committed AND pushed on 14 Dec)
+N=$(mktemp -d); git -C "$N" init -q; git -C "$N" config user.email t@t; git -C "$N" config user.name t
+cp -R .githooks continuity "$N"/; git -C "$N" config core.hooksPath .githooks
+for kv in "google/YouTube AIza:$K_GOOGLE" "xAI:$K_XAI" "Anthropic sk-ant:$K_ANT" "generic api_key assignment:$K_GEN" "Google OAuth ya29:$K_YA"; do
+  printf 'k = "%s"\n' "${kv#*:}" > "$N/k.py"; [ "${kv%%:*}" = "generic api_key assignment" ] && printf '%s\n' "${kv#*:}" > "$N/k.py"
+  git -C "$N" add k.py
+  (cd "$N" && git commit -qm k >/dev/null 2>&1) && { echo "FAIL pre-commit let a ${kv%%:*} key through"; FAIL=1; } || echo "ok   pre-commit blocks a ${kv%%:*} key"
+  git -C "$N" reset -q
+done
+echo 'api_key = os.environ["X"]  # short or env reads are fine' > "$N/k.py"; git -C "$N" add k.py
+(cd "$N" && git commit -qm ok >/dev/null 2>&1) && echo "ok   pre-commit allows an env read" || { echo "FAIL pre-commit blocked an env read"; FAIL=1; }
+mkdir -p "$N/secrets"; echo x > "$N/secrets/a.txt"; git -C "$N" add -f secrets/a.txt
+(cd "$N" && git commit -qm sec >/dev/null 2>&1) && { echo "FAIL pre-commit allowed secrets/"; FAIL=1; } || echo "ok   pre-commit blocks secrets/"
+git -C "$N" reset -q; rm -f "$N/.githooks/secret-patterns.txt"; echo 'y = 2' > "$N/y.py"; git -C "$N" add y.py
+(cd "$N" && git commit -qm nopat >/dev/null 2>&1) && { echo "FAIL pre-commit passed with no pattern file (must fail closed)"; FAIL=1; } || echo "ok   pre-commit fails closed when secret-patterns.txt is missing"
+rm -rf "$N"
+# pre-tool-use: the same families in written files
+expect 2 - "${W}\"file_path\":\"a.py\",\"content\":\"K='$K_GOOGLE'\"}}" "blocks a Google/YouTube key written to a file"
+expect 2 - "${W}\"file_path\":\"a.py\",\"content\":\"$K_ANT\"}}"        "blocks an Anthropic key written to a file"
+# pre-tool-use: the bypasses both reviews listed (review 06 finding 8, review 09 finding 2)
+expect 2 - "${B}git push origin +feature\"}}"                          "blocks a + refspec force push"
+expect 2 - "${B}git -C /x push origin main\"}}"                        "blocks git -C ... push origin main"
+expect 2 - "${B}git push origin \\\"main\\\"\"}}"                      "blocks a quoted main"
+expect 2 - "${B}git push origin --delete main\"}}"                     "blocks --delete main"
+expect 2 - "${B}git push origin :main\"}}"                             "blocks :main"
+expect 2 - "${B}git push --mirror\"}}"                                 "blocks --mirror"
+expect 2 - "${B}git push --no-verify origin x\"}}"                     "blocks push --no-verify"
+expect 0 ask "${B}git commit --no-verify -m x\"}}"                     "asks on commit --no-verify"
+expect 2 - "${B}git config core.hooksPath /dev/null\"}}"               "blocks core.hooksPath changes"
+expect 2 - "${B}git -c core.hooksPath=/dev/null commit -m x\"}}"       "blocks -c core.hooksPath"
+expect 0 - "${B}git config core.hooksPath .githooks\"}}"               "allows core.hooksPath .githooks"
+expect 2 - "${B}gh api -X PUT repos/o/r/pulls/3/merge -f merge_method=merge\"}}"        "blocks a typed API merge"
+expect 2 - "${B}gh pr merge 3 --merge\"}}"                                              "blocks gh pr merge"
+expect 2 - "${B}gh api -X PATCH repos/o/r/git/refs/heads/main -f sha=abc\"}}"           "blocks a PATCH of main's ref"
+expect 2 - "${B}gh api -X PUT repos/o/r/contents/f.txt -f branch=main -f content=eA==\"}}" "blocks a contents PUT to main"
+expect 2 - "${B}curl -X PUT https://api.github.com/repos/o/r/pulls/3/merge\"}}"         "blocks a curl merge"
+expect 2 - "${B}gh api -X DELETE repos/o/r\"}}"                                         "blocks deleting the repository"
+expect 0 - "${B}git push -u origin fix/machinery\"}}"                                   "still allows a branch push"
+expect 0 - "${B}gh api repos/o/r/pulls -f title=x -f head=b -f base=main -f body=y\"}}"  "still allows opening a PR"
+expect 0 - "${B}gh api repos/o/r/contents/README.md\"}}"                                "still allows reading a file through the API"
+expect 0 - "${B}bash scripts/ship.sh \\\"title\\\"\"}}"                                  "allows scripts/ship.sh"
+expect 0 - "${B}grep -rn no-verify docs/\"}}"                                           "allows grep for the word no-verify"
+# the ledger is tracked by git: key-shaped text is masked before it is written (review 09 finding 9)
+LC=$(mktemp -d); git -C "$LC" init -q
+( export CLAUDE_PROJECT_DIR="$LC"; source .claude/hooks/lib.sh; ledger blocked "curl -H 'Authorization: Bearer $(fill 40 g)' https://x/$K_GOOGLE and $K_ANT"; ledger note "plain text stays" )
+if ! grep -rqE "$(fill 12 g)|$(fill 12 b)|$(fill 12 d)" "$LC/sessions/ledger" && grep -q 'plain text stays' "$LC"/sessions/ledger/*.csv && grep -q 'masked' "$LC"/sessions/ledger/*.csv; then echo "ok   ledger masks key-shaped strings"; else echo "FAIL ledger wrote a key: $(cat "$LC"/sessions/ledger/*.csv)"; FAIL=1; fi
+( export CLAUDE_PROJECT_DIR="$LC"; jq -n --arg c "curl -X POST https://www.googleapis.com/youtube/v3/videos -H 'x-goog-api-key: $K_GOOGLE'" '{tool_name:"Bash",tool_input:{command:$c}}' | python3 .claude/hooks/publish_guard.py 2>/dev/null )
+[ $? = 2 ] || true
+if ! grep -rqE "$(fill 12 b)" "$LC/sessions/ledger" 2>/dev/null; then echo "ok   publish_guard's ledger masks keys"; else echo "FAIL publish_guard ledger wrote a key"; FAIL=1; fi
+rm -rf "$LC"
+# pre-push runs the repo's own test, as .agent-team.yaml says (review 06 finding 2)
+PP=$(mktemp -d); git -C "$PP" init -q; cp -R .githooks scripts "$PP"/
+printf 'project: x\ntest: "echo REPO-TEST-RAN >> %s/ran; exit 7"\n' "$PP" > "$PP/.agent-team.yaml"
+OUT=$(echo "refs/heads/feat 1 refs/heads/feat 0" | (cd "$PP" && bash .githooks/pre-push 2>&1)); RC=$?
+[ $RC != 0 ] && grep -q REPO-TEST-RAN "$PP/ran" && echo "$OUT" | grep -q 'repo test' && echo "$OUT" | grep -q 'scripts/repo_ci.sh --test' \
+  && echo "ok   pre-push blocks when the repo test fails, and says how to see the output" || { echo "FAIL pre-push did not run/enforce the repo test: $OUT"; FAIL=1; }
+printf 'project: x\ntest: "true"\n' > "$PP/.agent-team.yaml"
+echo "refs/heads/feat 1 refs/heads/feat 0" | (cd "$PP" && bash .githooks/pre-push >/dev/null 2>&1) && echo "ok   pre-push passes when the repo test passes" || { echo "FAIL pre-push blocked a passing repo test"; FAIL=1; }
+echo "refs/heads/main 1 refs/heads/main 0" | (cd "$PP" && bash .githooks/pre-push >/dev/null 2>&1) && { echo "FAIL pre-push allowed main"; FAIL=1; } || echo "ok   pre-push still blocks main"
+rm -rf "$PP"
+# check_feeds --help prints help and runs nothing (review 06 finding 13); an unknown feed id is an error, not a silent pass
+OUT=$(env -u APCA_KEY python3 scripts/check_feeds.py --help 2>&1); echo "$OUT" | head -1 | grep -q 'health check' && ! echo "$OUT" | grep -qE '^(OK|STALE|FAIL|SKIP) ' && echo "ok   check_feeds --help prints help only" || { echo "FAIL check_feeds --help"; FAIL=1; }
+python3 scripts/check_feeds.py --only no_such_feed >/dev/null 2>&1; [ $? = 2 ] && echo "ok   check_feeds --only with an unknown id is an error" || { echo "FAIL check_feeds --only typo passes"; FAIL=1; }
+
+# pre-push tests a CLEAN COPY of the commit pushed, not this folder (post-mortem N2): a file deleted here but present in the commit must still fail
+CP=$(mktemp -d); git -C "$CP" init -q -b main; git -C "$CP" config user.email t@t; git -C "$CP" config user.name t
+cp -R .githooks scripts "$CP"/; printf 'project: x\ntest: "test ! -f bad.txt"\n' > "$CP/.agent-team.yaml"; echo oops > "$CP/bad.txt"
+git -C "$CP" add -A; git -C "$CP" -c core.hooksPath=/dev/null commit -qm base; SHA=$(git -C "$CP" rev-parse HEAD)
+rm "$CP/bad.txt"          # the working folder is "green"; the commit is red
+OUT=$(echo "refs/heads/feat $SHA refs/heads/feat 0000000000000000000000000000000000000000" | (cd "$CP" && bash .githooks/pre-push 2>&1)); RC=$?
+[ $RC != 0 ] && echo "$OUT" | grep -q 'clean copy' && echo "ok   pre-push runs the repo test on a clean copy of the pushed commit (a red commit cannot hide behind this folder)" || { echo "FAIL pre-push tested the dirty folder, not the commit: rc=$RC $OUT"; FAIL=1; }
+git -C "$CP" worktree list | grep -q clean && { echo "FAIL pre-push left its clean worktree behind"; FAIL=1; }
+rm -rf "$CP"
+# pre-commit rebuilds content/BOARD.md when a status page is in the commit (post-mortem N19)
+BD=$(mktemp -d); git -C "$BD" init -q; git -C "$BD" config user.email t@t; git -C "$BD" config user.name t
+cp -R .githooks continuity "$BD"/; git -C "$BD" config core.hooksPath .githooks; mkdir -p "$BD/scripts" "$BD/content/v1"
+printf 'import pathlib,sys\nif sys.argv[1:3] == ["board", "--write"]: pathlib.Path("content/BOARD.md").write_text("board of " + str(len(list(pathlib.Path("content").glob("*/status.md")))) + "\\n")\n' > "$BD/scripts/engine.py"
+echo "- [ ] a box" > "$BD/content/v1/status.md"; git -C "$BD" add -A
+(cd "$BD" && git commit -qm "status" >/dev/null 2>&1); git -C "$BD" show --stat --format= HEAD | grep -q 'content/BOARD.md' && grep -q 'board of 1' "$BD/content/BOARD.md" \
+  && echo "ok   pre-commit rebuilds and adds content/BOARD.md with a status page" || { echo "FAIL BOARD.md not rebuilt in the commit"; FAIL=1; }
+echo "x" > "$BD/notes.txt"; git -C "$BD" add notes.txt; (cd "$BD" && git commit -qm "other" >/dev/null 2>&1)
+git -C "$BD" show --stat --format= HEAD | grep -q 'BOARD.md' && { echo "FAIL BOARD.md added to a commit with no status page"; FAIL=1; } || echo "ok   pre-commit leaves the board alone without a status page"
+rm -rf "$BD"
+# commit-msg: owned content files need an Agent trailer (post-mortem N8)
+CM=$(mktemp -d); git -C "$CM" init -q; git -C "$CM" config user.email t@t; git -C "$CM" config user.name t
+cp -R .githooks "$CM"/; git -C "$CM" config core.hooksPath .githooks; mkdir -p "$CM/content/v1/visuals" "$CM/.claude/agents"; touch "$CM/.claude/agents/scriptwriter.md" "$CM/.claude/agents/showrunner.md"
+echo s > "$CM/content/v1/script.md"; git -C "$CM" add -A
+(cd "$CM" && git commit -qm "edit script" >/dev/null 2>&1) && { echo "FAIL commit-msg let script.md through with no Agent trailer"; FAIL=1; } || echo "ok   commit-msg refuses script.md with no Agent trailer"
+(cd "$CM" && git commit -qm "edit script" -m "Agent: showrunner" >/dev/null 2>&1) && { echo "FAIL commit-msg accepted Agent: showrunner"; FAIL=1; } || echo "ok   commit-msg refuses Agent: showrunner"
+(cd "$CM" && git commit -qm "edit script" -m "Agent: orchestrator" >/dev/null 2>&1) && { echo "FAIL commit-msg accepted Agent: orchestrator"; FAIL=1; } || echo "ok   commit-msg refuses Agent: orchestrator"
+(cd "$CM" && git commit -qm "edit script" -m "Agent: nobody" >/dev/null 2>&1) && { echo "FAIL commit-msg accepted an unknown agent"; FAIL=1; } || echo "ok   commit-msg refuses a name that is not a specialist"
+(cd "$CM" && git commit -qm "edit script" -m "Agent: scriptwriter" >/dev/null 2>&1) && echo "ok   commit-msg accepts Agent: scriptwriter" || { echo "FAIL commit-msg refused a valid trailer"; FAIL=1; }
+echo y > "$CM/content/v1/visuals/spec.py"; echo c > "$CM/content/v1/claims.yaml"; git -C "$CM" add -A
+(cd "$CM" && git commit -qm "spec" >/dev/null 2>&1) && { echo "FAIL commit-msg let spec.py / claims.yaml through"; FAIL=1; } || echo "ok   commit-msg also covers visuals/*.py and claims.yaml"
+git -C "$CM" reset -q; echo z > "$CM/other.txt"; git -C "$CM" add other.txt
+(cd "$CM" && git commit -qm "other file" >/dev/null 2>&1) && echo "ok   commit-msg leaves other commits alone" || { echo "FAIL commit-msg blocked an ordinary commit"; FAIL=1; }
+rm -rf "$CM"
 
 rm -rf "$TMP"; rm -f sessions/logs/*.log
 [ $FAIL = 0 ] && echo "ALL PASSED" || { echo "SOME FAILED"; exit 1; }
