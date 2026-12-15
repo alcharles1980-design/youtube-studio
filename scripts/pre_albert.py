@@ -29,13 +29,14 @@ Runs, in order, and stops the send on any FAIL:
      its REVIEWED-VERSION line not a failure; LEDGER-CHANGED rows are printed for the fact-checker;
   4. pace_check.py on the video: opening 25+ visible changes a minute, no 4 s stretch; full render 15+, no 8 s stretch (P26);
   5. loudness: opening -16 LUFS +/- 1; full render inside BENCHMARK's -17 to -12, and how far from -16 it is is said.
+  6. (opening, 15 Dec 2026) pipeline/qa/join_check.py on voice/hook.wav: the gap and pitch step at every sentence join (flaw V13), one WARN line, never a FAIL.
 What no script can judge is listed at the end: the showrunner looks at stills every 1-2 s and listens before sending.
 Exit 0 only when every check passes."""
 import json, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa'))
-import versions, opening_check, voice_check
+import versions, opening_check, voice_check, join_check
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 def run(cmd):
@@ -214,6 +215,10 @@ def main():
         ok, hl = opening_check.check_holds(video, folder)
         if not ok: bad.append('P27: ' + ' | '.join(x.strip() for x in hl))
         else: notes += [x.strip() for x in hl]
+    # 7b. sentence joins in the hook narration (flaw V13; coach 15 Dec 2026): a WARN line only, never a FAIL, until Albert sets the standard
+    if opening:
+        try: notes.append(join_check.for_folder(folder)[1].splitlines()[-1])
+        except Exception as e: notes.append(f'WARN join_check could not measure the hook joins ({type(e).__name__}: {e}) (V13)')
     # 8. the same bytes on Hugging Face and in media.json (review 05 #12): nothing reaches Albert that exists on one machine only
     if video.is_file():
         mb, mn = media_check(folder, video, offline); bad += mb; notes += mn

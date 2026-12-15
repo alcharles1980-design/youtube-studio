@@ -26,6 +26,7 @@ with tempfile.TemporaryDirectory() as d:
     expect('REVIEWED:' in out and 'no fact review' in out, f'no fact review did not fail:\n{out[-600:]}')
     expect('from -16' in out and 'LOUDNESS' in out, 'a loud opening did not fail on loudness with the distance from -16')
     expect('SAME FACT TWICE' not in out, 'a single date was flagged as said twice')
+    expect('join_check' in out and 'V13' in out and 'FAIL join_check' not in out, 'the opening packet does not print the join_check (V13) line, or made it a FAIL')   # coach, 15 Dec 2026
     (v / 'audits/2026-01-01_fact_review_draft1.md').write_text('# review\n')
     rc, out = gate(str(v), str(vid), '--opening', '/')
     expect('no "Script sha:" line' in out, 'an unstamped fact review did not fail')
@@ -87,7 +88,7 @@ with tempfile.TemporaryDirectory() as d:
     expect('voiced hook sentences' in out, 'a hook voiced with fewer sentences than the hook has lines did not fail')
     (v / 'voice/hook_sentences.json').write_text(json.dumps([dict(p=0, text=lines[0]['text'], say='y'), dict(p=0, text='A second hook line.', say='A second hook line.')]))
     rc, out = gate(str(v), str(vid), '--opening', '/')
-    expect('spoken form' in out, 'a hook voiced from another spoken form did not fail')
+    expect('FAIL FRESH: the spoken form' in out, 'a hook voiced from another spoken form did not fail (INBOX i005; the bare words "spoken form" also appear in voice_check\'s PASS line, so the test names the FAIL line)')
     # N2: a voiced hook with no "say" cannot be compared on the spoken form: a WARN before 15 Dec 2026, a FAIL from then on
     import time, datetime
     (v / 'voice/lines.json').write_text(json.dumps(lines)); hsj = v / 'voice/hook_sentences.json'; hsj.write_text(json.dumps([dict(p=0, text=lines[0]['text'])]))

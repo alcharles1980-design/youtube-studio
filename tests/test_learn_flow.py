@@ -108,9 +108,9 @@ try:
     # a repeat the gate log records ("repeat-of:"): Urgent while no check or golden case names the flaw id
     reset(); (S / 'scripts/zz_check.py').write_text('# Q77 is held by this check\n')
     (S / 'evals/gate_log.csv').write_text('date,video,section,agent,rounds,first_pass,escaped,found_by,note\n'
-        '2026-12-14,v,s,voice-producer,,,1,Albert,"opening v1: not joined up (V13); repeat-of: PL 24"\n2026-12-14,v,s,voice-producer,,,1,Albert,"opening: bad intro (Q77); repeat-of: PL 3"\n')
+        '2026-12-14,v,s,voice-producer,,,1,Albert,"opening v1: not joined up (Z98); repeat-of: PL 24"\n2026-12-14,v,s,voice-producer,,,1,Albert,"opening: bad intro (Q77); repeat-of: PL 3"\n')
     run('scripts/learn.py'); u = queue_urgent()
-    ok('repeated correction x2: V13' in u, 'a repeat-of row in the gate log whose flaw id no check names is Urgent: ' + u[:300])
+    ok('repeated correction x2: Z98' in u, 'a repeat-of row in the gate log whose flaw id no check names is Urgent: ' + u[:300])   # Z98 is made up: a real id (V13 until 15 Dec 2026) gets a check and stops being an example
     ok('Q77' not in u, 'a repeat-of row whose flaw id a check names is not Urgent')
     (S / 'evals/gate_log.csv').write_text('date,video,section,agent,rounds,first_pass,escaped,found_by,note\n')
 

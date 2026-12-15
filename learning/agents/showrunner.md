@@ -6,5 +6,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Your own failures first; eac
 - S4 (2026-12-14) body voice and pictures were made before Albert approved the opening, then went stale -> now prevented by: the voice launcher's stage guard (`pipeline/voice/launch_job.py`) and `python3 scripts/engine.py next`, which names the one step that may run now
 - S5 (2026-12-14) reviewers' reports were retyped and shortened by the showrunner before they were saved -> now prevented by: the reviewer writes its own file and `python3 scripts/review.py save` takes that file as written and records its sha256
 - S6 (2026-12-14) pull requests were merged into main before their check had finished (three on red) -> now prevented by: `bash scripts/ship.sh "<title>"` is the only way to main: it waits for the check on that exact commit and merges only on green
-- i008 NEW: pre_albert FRESH uses file mtimes, so in a fresh clone or worktree every opening looks stale and git -> no check yet
+- i008 NEW: pre_albert FRESH uses file mtimes, so in a fresh clone or worktree every opening looks stale and git -> check: test:tests/test_pipeline_round2.py
 - Albert 2026-12-14 NEW: NEW process: 'a lot of mistakes that should not have happened... already gone over this al -> no check yet
