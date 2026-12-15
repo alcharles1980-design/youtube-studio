@@ -3259,3 +3259,124 @@ cases:
     - [x] Cold review
     - [ ] Viewer test: Albert agreed on 14 Dec 2026
   about: 'the failure message names the one form'
+- id: g4x
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - id: r01
+    says:
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief:
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: 'FAIL: GATE-4'
+  status: '## 4. Script cold review (gate 4)
+
+    - [x] Cold review
+
+    - [~] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception
+    written here)'
+  about: a bare [~] on the full template line is not a reason (the template word "exception" once counted; F1)
+- id: g4y
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - id: r01
+    says:
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief:
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: 'FAIL: GATE-4'
+  status: '## 4. Script cold review (gate 4)
+
+    - [x] Cold review
+
+    - [ ] Viewer test **Albert (14 Dec 2026):** "not yet"'
+  about: his words that say no or not yet do not close a box (F2)
+- id: g4z
+  stage: voice
+  script:
+  - It held 176 billion dollars. It happened 1,181 times.
+  claims:
+  - id: c01
+    says:
+    - 176 billion dollars
+    value: 176000000000
+    as_of: '2025-12-31'
+    source: Annual report 2025 (invented for this test)
+    kind: primary
+    retrieved: '2026-12-13'
+    saved: research/data/edgar_TEST.csv
+  - id: r01
+    says:
+    - 1,181 times
+    value: 1181
+    kind: own
+    study: quant-research-lab EXP-0261 (invented for this test)
+    method: Index members, closes more than 10% below the close five sessions earlier, January 2025 to November 2026
+    as_of: '2026-11-30'
+    saved: research/data/lab_summary.csv
+  brief:
+  - Why an insurer holds money that is not its own
+  - How that money grew for 58 years
+  - What could shrink it from here
+  files:
+  - research/data/edgar_TEST.csv
+  - research/data/edgar_TEST.manifest.json
+  - research/data/lab_summary.csv
+  - research/data/lab_summary.manifest.json
+  manifest_source: research_lab
+  expect: 'FAIL: GATE-4'
+  status: '## 4. Script cold review (gate 4)
+
+    - [x] Cold review
+
+    - [ ] Viewer test **Albert (1 Jan 2099):** "yes"'
+  about: a date in the future is not his word (F2)

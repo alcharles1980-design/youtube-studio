@@ -33,12 +33,16 @@ ASKED = re.compile(r'\(asked[^)]*\)', re.I)
 # (straight or curly quotes, at least one character inside). A pending note ("Waiting for Albert to say "approved"", "Albert's "yes" pending",
 # "Ask Albert for his "yes" on 15 Dec") is NOT it. contract_check.check_gate4 and the ticked-approval check below both use albert_word().
 ALBERT_FORM = '**Albert (D Mon YYYY):** "his words"'
-ALBERT_WORD = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\):\*\*[ \t]*["\u201c]((?=[^"\u201c\u201d]*\S)[^"\u201c\u201d]+)["\u201d]')
+ALBERT_WORD = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\):\*\*[ \t]*["\u201c]((?=[^"\u201c\u201d]*[^\s"\u201c\u201d])[^"\u201c\u201d]+)["\u201d]')
+# Words that are a refusal or a deferral, not a yes (15 Dec 2026, confirmation review F2): the form with these does not tick a box.
+NOT_A_YES = re.compile(r"^\W*(no|nope|not yet|not now|wait|later|hold|hold on|pending|maybe|undecided|no thanks)\W*$", re.I)
 def albert_word(text):
     """-> (datetime.date, his words) for the first **Albert (D Mon YYYY):** "words" in `text`, else None (also None for a date that does not exist)."""
     for m in ALBERT_WORD.finditer(text):
-        try: return datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1))), m.group(4).strip()
+        try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
+        if d > datetime.date.today() or NOT_A_YES.match(m.group(4).strip()): continue      # a future date, or "no" / "not yet", is not his word for this box
+        return d, m.group(4).strip()
     return None
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
 DATE = re.compile(r'\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?: (\d{4}))?\b|\b(\d{4})-(\d{2})-(\d{2})\b')
@@ -104,7 +108,7 @@ def parse_status(path):
         b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
         if b and sec:
             boxes.append(dict(state={' ': 'open', '~': 'waived'}.get(b.group(1), 'done'), text=b.group(2).strip(),
-                              sec=sec[0], title=sec[1], label=sec[2], albert=bool(ALBERT.search(b.group(2)))))
+                              sec=sec[0], title=sec[1], label=sec[2], albert=bool(ALBERT.search(ALBERT_WORD.sub('', b.group(2))))))      # his recorded word inside an agent's box does not make it his box (F4)
     return now, boxes
 
 

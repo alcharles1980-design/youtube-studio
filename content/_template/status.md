@@ -37,7 +37,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] `python3 pipeline/qa/contract_check.py content/<folder> --stage script` (on trial): 0 FAIL **with `scope: all` in claims.yaml** (every spoken number has a row; each row's value agrees with its words; our own arithmetic worked out again; quotations are the source's words); every warning read: amounts written in words, new names
 
 ## 4. Script cold review (gate 4)
-- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any exception written here)
+- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here)
 - [ ] After every rewrite: `python pipeline/qa/fact_diff.py git:<rev>:content/<folder>/script.md content/<folder>/script.md` shows only intended changes (N11), AND every changed sentence read for new claims made in words (fact_diff sees only numbers; PILOT_LESSONS 50)
 - [ ] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/

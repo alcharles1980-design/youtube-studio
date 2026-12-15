@@ -496,6 +496,7 @@ def check_gate4(v, add):
         b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
         if not (b and sec == 4): continue
         text = engine.ASKED.sub('', b.group(2)); mark = b.group(1)
+        text = re.sub(r'\(any (exception|departure) written here\)', '', text, flags=re.I)     # the template's own wording is not a reason (F1)
         if mark in 'xX': continue
         if engine.albert_word(text): continue
         if mark == '~' and not re.search(r"\bAlbert\b[^.;]{0,40}\b(accepted|agreed|approved|decided|said|waived|confirmed|yes|ok)\b", text, re.I) and _reason_ok(text): continue

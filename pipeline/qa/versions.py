@@ -121,7 +121,7 @@ def verdict(key, text):
         ok = float(sc) >= 85 and fis[-1].upper() == 'PASS'
         return ok, f'score {sc}, fact integrity {fis[-1].upper()}' + ('' if anch else ' (WARN: no anchored "Score: NN/100" line; read loosely)')
     if key in VIEWER:
-        m = re.findall(r'Viewer test\W{0,6}(PASS|FIX FIRST)\b' + NOT_OPTIONS, text, re.I)
+        m = re.findall(r'^[^\w\n]*Viewer test:?\s*\W{0,3}(PASS|FIX FIRST)\b' + NOT_OPTIONS, text, re.I | re.M)     # anchored (F3)
         return (m[-1].upper() == 'PASS', 'Viewer test: ' + m[-1].upper()) if m else (None, 'no "Viewer test: PASS|FIX FIRST" line')
     return None, ''
 
@@ -269,7 +269,8 @@ def selftest():
         a10.write_text(f'Script sha: {ss}\nClaims sha: {cs}\n**Fact integrity: PASS.**\n'); chk('#5 bold anchored line', review_status(v)['verdict'] is True)
         b2.write_text('Score: 90/100. Fact integrity: PASS or FAIL\n'); chk('#5 scorecard echoed option list', review_status(v, 'scorecard')['verdict'] is None)
         b2.write_text('Score: 90/100, fact integrity PASS\n\nWe said 80/100 earlier; fact integrity FAIL was a mistake.\n'); chk('#5 scorecard sentence is not a verdict', review_status(v, 'scorecard')['verdict'] is True)
-        (v / 'audits' / '2026-01-01_value_review_x.md').write_text('Viewer test: FIX FIRST\n\nre-run: Viewer test PASS\n'); chk('viewer test re-run', review_status(v, 'value_review')['verdict'] is True)
+        (v / 'audits' / '2026-01-01_value_review_x.md').write_text('Viewer test: FIX FIRST\n\nre-run below\nViewer test: PASS\n'); chk('viewer test re-run', review_status(v, 'value_review')['verdict'] is True)
+        (v / 'audits' / '2026-01-01_value_review_x.md').write_text('Viewer test: FIX FIRST\nThe template says Viewer test: PASS when done\n'); chk('F3 a mid-sentence viewer mention is not a verdict', review_status(v, 'value_review')['verdict'] is False)
         # 15 Dec 2026: Spoken sha. A notes-only edit keeps the cold review and viewer test current; a spoken edit, a fact review and an old review do not.
         v2 = d / 'content' / '2026-01-02-s'; (v2 / 'audits').mkdir(parents=True); sc = v2 / 'script.md'
         base = '# T\n\nintro\n\n## Hook\n[box x] It held 176 billion dollars.\n\n## Sources\n- a\n'

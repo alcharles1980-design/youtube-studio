@@ -48,6 +48,8 @@ with tempfile.TemporaryDirectory() as d:
     # N12: the pilot's exemption stops at section 10: a missing package box is reported, a missing section 5-9 box is not
     pl = d / '2026-12-12-buffett-real-engine'; pl.mkdir(); pt = [l for l in lines if 'Pinned comment written' not in l and 'Branch `video/' not in l]
     (pl / 'status.md').write_text('\n'.join(l.replace('2026-01-01-case', pl.name) for l in pt) + '\n')
+    f4 = w / 'f4.md'; f4.write_text('## 6. Pictures\n- [ ] Hook voiced (**Albert (14 Dec 2026):** "use the calmer take")\n')
+    if any(b['albert'] for b in eng.parse_status(f4)[1]): fails.append('F4: his recorded word inside an agent box made it his box')
     _, pb = eng.parse_status(pl / 'status.md'); pm, _ = eng.status_drift(pl, pb)
     if not any('Pinned comment' in x for x in pm): fails.append('N12: the pilot exemption hid a missing box of section 10')
     if any('Branch' in x for x in pm): fails.append('N12: the pilot exemption no longer covers early sections')
@@ -60,7 +62,7 @@ with tempfile.TemporaryDirectory() as d:
     pil = d / '2026-12-12-buffett-real-engine'; pil.mkdir(exist_ok=True); (pil / 'status.md').write_text('# x\n')
     if not eng.drift_accepted(pil): fails.append('the pilot has no recorded drift exception')
     # E. (15 Dec 2026, review #1/#2) a ticked Albert box needs his word in the ONE form; the same albert_word() that contract_check's gate 4 uses
-    ok = ['**Albert (14 Dec 2026):** "yes"', '**Albert (9 Dec 2026):** \u201cy\u201d', 'x **Albert (31 Dec 2026):** "go ahead, but quietly"']
+    ok = ['**Albert (14 Dec 2026):** "yes"', '**Albert (9 Dec 2026):** \u201cy\u201d', 'x **Albert (13 Dec 2026):** "go ahead, but quietly"']
     no = ['Waiting for Albert to say "approved" (asked 14 Dec 2026)', 'Albert\'s "yes" pending, 14 Dec 2026', 'Ask Albert for his "yes" on 15 Dec 2026',
           'Do not proceed until Albert writes "approved" on 15 Dec 2026', 'Albert to confirm', 'Albert said yes (2026-12-14)', '**Albert (14 Dec):** "yes"',
           '**Albert (14 Dec 2026):** ""', '**Albert (31 Feb 2026):** "yes"', '**Albert (14 Dec 2026):** yes']
