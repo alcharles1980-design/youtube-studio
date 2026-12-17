@@ -12,6 +12,8 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           NAMES     every name in the script is one the voice has said before (pipeline/voice/known_names.txt) or has
                     a respelling; a new name needs one test take first
   voice   LINES     voice/lines.json still says what script.md says (the script was not changed after its lines were made)
+          DATES     (17 Dec 2026, flaw V14) no `say` in voice/lines.json has a bare number before a month ("twenty-two January"): dates read
+                    "the twenty-second of January"; a video on splitter v1 (the Buffett pilot) is left as voiced
   render  PICTURES  one picture-plan entry for every paragraph after the hook; no paragraph has more steps than sentences
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
@@ -409,6 +411,39 @@ def check_lines(v, spoken, add):
         add('FAIL', f'LINES: the script and voice/lines.json differ from word {i}: script "{" ".join(aw[max(0, i - 4):i + 6])}" / lines "{" ".join(bw[max(0, i - 4):i + 6])}". Run prep_lines.py again')
 
 
+_CARD = r'(?:(?:twenty|thirty)[- ](?:one|two|three|four|five|six|seven|eight|nine)|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)'
+_MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
+BARE_DATE = re.compile(r'(?<![\w-])(' + _CARD + r') (' + _MONTHS + r')\b', re.I)
+
+
+def bare_dates(text):
+    """Day numbers said as a bare cardinal right before a month ("twenty-two January", "five March") in one spoken line -> list of the phrases.
+    A number that ends a bigger one ("two thousand and five March", "a hundred and one January") is not a day and is left out."""
+    out = []
+    for m in BARE_DATE.finditer(text):
+        before = text[:m.start()].split()
+        if before and before[-1].lower().strip(',') in ('thousand', 'hundred', 'and', 'million', 'billion'): continue
+        out.append(m.group(0))
+    return out
+
+
+def check_dates(v, add):
+    """DATES (flaw V14, PILOT_LESSONS 76; Albert, 17 Dec 2026): every date in voice/lines.json `say` reads "the Nth of Month" or "Month the Nth".
+    A bare cardinal before the month ("twenty-two January") is rushed by the voice and heard as "twenty two", the month lost (NVIDIA full video v1:
+    9 dates). A video on splitter v1 (voice/pronounce.json; the Buffett pilot, voiced before 14 Dec 2026) keeps its lines as voiced: a NOTE, no FAIL."""
+    lines = load_lines(v)
+    if lines is None: return
+    pj = v / 'voice/pronounce.json'
+    try: splitter = json.load(open(pj)).get('splitter', 'v2') if pj.exists() else 'v2'
+    except ValueError: splitter = 'v2'
+    if splitter == 'v1': add('PASS', 'DATES: splitter v1 (a video voiced before 14 Dec 2026): its dates stay as voiced (V14 applies from video 2 on)'); return
+    bad = [(i, ph) for i, r in enumerate(lines) for ph in bare_dates(str(r.get('say', '')))]
+    if not bad: add('PASS', f'DATES: every date in voice/lines.json is said "the Nth of Month" ({len(lines)} lines read)')
+    else:
+        add('FAIL', f'DATES: {len(bad)} date(s) said as a bare number before the month (V14), e.g. ' + '; '.join(f'line {i + 1} "{ph}"' for i, ph in bad[:4]) +
+            ': run prep_lines.py again (spoken_dates gives "the twenty-second of January") and re-voice those lines')
+
+
 def strings(x, key=None):
     if isinstance(x, str):
         if key in TEXT_KEYS or key is None: yield x
@@ -648,7 +683,7 @@ def main(folder, stage='render', as_json=False):
     else:
         check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
-        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
+        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
         if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_plan_holds(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing

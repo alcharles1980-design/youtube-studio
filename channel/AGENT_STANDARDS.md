@@ -40,6 +40,7 @@ The order is the order of the numbered sections of `content/_template/status.md`
 Other pages point here and say nothing of their own. A page that puts the opening test after the voice is out of date, and a dated line under it says so. The table above lists agents, not stages: the opening row runs straight after gate 4.
 
 ## 3. Albert's corrections that keep coming back (newest first)
+- 17 Dec 2026, full video v1 (chat, 00:38 ET): eight dates heard as a bare number ("22nd jan said as twenty two", "5th march is said as five march" ...) and "10 mins approx a voice slip up error incomplete word" -> V14: a date is said "the twenty-second of January" (prep_lines.py; contract_check --stage voice DATES); listen to every date and every flagged name in the listen-back (PILOT_LESSONS 76, 77). His nine notes in full: `memory/CORRECTIONS.md`.
 - 14 Dec 2026, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it the rest is good" -> fast for mood, but a picture carrying a number or comparison holds ~2.5 s+ (P27). Pace has a ceiling as well as a floor.
   (Added 14 Dec 2026, setup review: his v3 note is longer than this quote; it is in full in `channel/SCRIPT_FLAWS.md` P27 and `memory/CORRECTIONS.md`. The 2.5 s hold is our reading of the first part, not a number he gave.)
 - 14 Dec 2026, opening v2: "too less, too slow, not interesting, not captivating. It needs heavy user engagement

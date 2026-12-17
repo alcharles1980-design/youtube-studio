@@ -92,3 +92,7 @@ Three steps were done by hand on 16 Dec 2026 (the tar download, the take-folder 
    `python3 pipeline/qa/listen_check.py voice/body.wav voice/body_sentences.json` (what to do with its flags: `channel/PILOT_LESSONS.md` row 75,
    a proposal awaiting Albert); `python3 pipeline/qa/contract_check.py content/<video> --stage render` (TIMINGS, HOLDS).
 Tests: `tests/test_pipeline_voice_tools.py`, `tests/test_pipeline_joined_body.py`.
+
+Dates (flaw V14, added 17 Dec 2026; Albert, NVIDIA full video v1): `prep_lines.py` says "22 January" as "the twenty-second of January" and "January 22" as
+"January the twenty-second" (`spoken_dates()`; not for splitter v1, the pilot). `contract_check.py --stage voice` DATES fails on a bare number before a
+month in `voice/lines.json`; in the listen-back, listen to every date. Test: `tests/test_pipeline_spoken_dates.py`.

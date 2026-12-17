@@ -68,6 +68,7 @@ Dated lines (15 Dec 2026 ET, setup review):
 - [ ] `python pipeline/voice/prep_lines.py content/<folder>/script.md content/<folder>/voice/lines.json`
 - [ ] `python3 pipeline/qa/contract_check.py content/<folder> --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
 - [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<folder>/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/<folder> --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
 - [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
@@ -94,6 +95,8 @@ Dated lines (15 Dec 2026 ET, setup review):
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to, take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 75; a PROPOSAL, ours, awaiting Albert, NOT IN FORCE: before the render, re-voice or re-pick every UNCLEAR? on a name or number and every rushed or flat ending on the last sentence of a paragraph or chapter; the other flags go to his watch as a list with times.)
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 73: joined body: `launch_job.py --fetch JOB_ID PREFIX --into DIR` downloads and unpacks the takes; `pick_takes.py` takes the take folders, not their wav/; `assemble_joined.py body` writes the combined sentences.json; the sequence is in pipeline/voice/README.md.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: every date in voice/lines.json `say` reads "the Nth of Month" or "Month the Nth", never "twenty-two January"; `contract_check.py --stage voice` DATES 0 FAIL; in the listen-back, listen to every date.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 77: the body listen-back saved in audits/ before the render; every flagged line holding a name, a product name or a date listened to in full for a cut-off or incomplete word.)
 - [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
 - [ ] Seam and hold check run again on pages built from the real voice timings
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)

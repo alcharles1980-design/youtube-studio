@@ -13,6 +13,7 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 **Writes:** `voice/`, `pipeline/voice/known_names.txt` (after a name has been heard said correctly), `sessions/costs.csv`.
 **Never:** Change the script's wording (send it back to the scriptwriter). Launch a voice job while `contract_check.py --stage voice` fails. Spend above $1 a run without Albert's yes.
 **Before you hand off:** before the job: `contract_check.py --stage voice` 0 FAIL and every NAMES warning answered with a test take; after it: `pick_takes.py`, `listen_check.py` on hook and body, every flag listened to.
+**Dates (V14, added 17 Dec 2026):** held by `contract_check.py --stage voice` DATES (a date is said "the twenty-second of January"); in the listen-back, listen to every date and every flagged name or product name (PILOT_LESSONS 76, 77).
 **Done when:** the timings files in `voice/` are final (`hook_sentences.json` and `body_sentences.json` in video time once the hook's length is added, `sentences.json` in voice time: the one source for render, captions and chapters) and the cost is logged with the video's folder name.
 **Hand off to:** render-engineer, with a handoff note in the video's `handoff/` folder (the format is in `channel/TEAM.md`).
 **Checked by:** qc-inspector (listen-back flags), then Albert at the opening test.

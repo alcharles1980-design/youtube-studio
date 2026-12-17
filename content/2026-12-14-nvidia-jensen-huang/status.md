@@ -130,6 +130,17 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/2026-12-14-nvidia-jensen-huang <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
 - [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
+- (Dated line, 17 Dec 2026 ET; not a tick of the box above) Albert's notes on full video v1 (chat, 17 Dec 2026 00:38 ET), his words:
+  2 mins 46 second - 22nd jan said as twenty two
+  3 mins 3 seconds - 5th march is said as five march
+  5 mins 50 seconds - 5th april said as five april
+  7 mins - 8th feb said as eight feb
+  7 mins 49 seconds - 22nd feb said as twenty two
+  8 mins 32 seconds - 23rd aug said as twenty three
+  10 mins approx a voice slip up error incomplete word
+  11 mins 52 seconds - 9th dec said as nine dec
+  12 mins 50 seconds - 31st jan said as thrity one
+  Filed as flaw V14 and PILOT_LESSONS 76 (dates) and 77 (the incomplete word near 10:00); cause and fix: `pipeline/voice/prep_lines.py` `spoken_dates()` ("22 January" is now said "the twenty-second of January"), `contract_check.py --stage voice` DATES fails on a bare number before a month; the nine dates and passage 57 ("CUDA") are being re-voiced.
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
 - [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
