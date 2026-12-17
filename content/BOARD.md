@@ -6,16 +6,14 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | Video | Stage (first open box) | Next step | Who | Boxes done / open / waived |
 |---|---|---|---|---|
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
-| [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md) | Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then ... | render-engineer | 32 / 57 / 1 |
+| [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]
-- [asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. (video `2026-12-12-buffett-real-engine`) [blocks: now]
 - [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
 - [not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
-- [asked 15 Dec 2026] (script-gate4-rounds) Do you accept NVIDIA’s script as it stands (draft 5d: score 87, facts PASS, viewer test PASS)? It had seven scored review rounds (80, 83, 83, 86, 86, 86, 87) and four viewer-test rounds, where our rule allows three. (video `2026-12-14-nvidia-jensen-huang`) [blocks: now]
 - [not asked yet; raised 11 Dec 2026] (cadence) Publishing rhythm: two long videos a week on two fixed days (which days, what time?) until ten are public, or one long video and three Shorts? [blocks: first-upload]
 - [not asked yet; raised 11 Dec 2026] (financial-promotion-check) Which country’s rules for promoting financial products apply to you? Have you checked them, and do you publish as yourself or as a company? [blocks: first-upload]
 - [asked 13 Dec 2026] (pilot-thumbnail-a) Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”? (video `2026-12-12-buffett-real-engine`) [blocks: first-upload]
@@ -30,7 +28,6 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 14 Dec 2026] (chapter7-lawyer) Do you want a media lawyer to read chapter 7 of the NVIDIA video before it is uploaded? (It can also go out without the chapter.) (video `2026-12-14-nvidia-jensen-huang`) [blocks: first-upload]
 - [not asked yet; raised 14 Dec 2026] (cloud-sessions-project-alone) Open the channel’s cloud chats on this project alone, so its own guards and rules load and your trading rules do not? [blocks: first-upload]
 - [not asked yet; raised 14 Dec 2026] (connector-actions) Set the connected YouTube tools’ upload, update, publish and reply actions (vidIQ, NexLev) to “ask every time” or off, until a guard that really runs exists? [blocks: first-upload]
-- [not asked yet; raised 14 Dec 2026] (dates-spoken-form) Should dates be said the way a narrator says them (“the fifth of March”) instead of “five March”? [blocks: first-upload]
 - [not asked yet; raised 14 Dec 2026] (end-card-next-video) Which video does NVIDIA’s end card point to as the next one? (video `2026-12-14-nvidia-jensen-huang`) [blocks: first-upload]
 - [not asked yet; raised 14 Dec 2026] (huang-photo-caricature) Was any photograph of Jensen Huang given to the picture model? And do you want a professional’s view on drawn caricatures of named people on thumbnails that earn money? [blocks: first-upload]
 - [not asked yet; raised 14 Dec 2026] (name-pronunciation) Do these names sound right in the test lines: Jensen Huang, CUDA, Mellanox, Kress? And how should Krizhevsky, Malachowsky and Priem be said? (video `2026-12-14-nvidia-jensen-huang`) [blocks: first-upload]
@@ -108,6 +105,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
+- 2026-12-14-nvidia-jensen-huang: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-17_listen_body.json (the body voice was listened to); audits/2026-12-17_listen_body.md (the body voice was listened to)) but the first open box is in section 6 (Pictures (gates 6-7b)): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done
 - (later, in order: 12 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 

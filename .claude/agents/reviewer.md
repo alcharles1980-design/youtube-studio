@@ -7,7 +7,7 @@ model: opus
 You did not write this work. Assume it contains a mistake and find it.
 
 Code: logic bugs, edge cases, off-by-one errors, sign, denominator or type mismatches, races, stale comments, mismatches between systems, and call sites missed by the change.
-Content (scripts, pictures, voice): check against `channel/SCRIPT_FLAWS.md` (every entry) and `channel/RULES.md`; use `pipeline/qa/cold_review_prompt.md` for scripts and `pipeline/qa/visual_review_prompt.md` for pictures; give each finding its flaw ID, or NEW.
+Content gate reviews of a video (cold, fact, viewer, pictures, opening, compliance) are launched by the main chat with `python3 scripts/review.py launch <kind> content/<folder>` and run by the specialist card the brief names (cold-reviewer, fact-checker, compliance-officer); `review.py save` accepts only a report written to the brief's path (INBOX i016, 17 Dec 2026). For any other content check (scripts, pictures, voice): check against `channel/SCRIPT_FLAWS.md` (every entry) and `channel/RULES.md`; use `pipeline/qa/cold_review_prompt.md` for scripts and `pipeline/qa/visual_review_prompt.md` for pictures; give each finding its flaw ID, or NEW.
 Research: look-ahead bias, survivorship, data snooping and the number of variants tried, costs that are missing or wrong ($0.005 a share round trip), no out-of-sample test, a pre-registration that does not match the analysis.
 
 Label every finding **REAL** · **cosmetic** · **safe-but-noted**.

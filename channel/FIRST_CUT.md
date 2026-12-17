@@ -49,12 +49,14 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
       - hold map: **0 HIGH** (no hold into a chapter); answer every MEDIUM (8 s+);
       - look at every seam sheet: the last second of each chapter ends on something new; a clean cut; the chapter title
         alone; no overlaps (P5, P19). Fix, rebuild `--stills`, run again.
+  (Added 17 Dec 2026, agent audit, PILOT_LESSONS 71: before `seam_stills.py`, `python3 pipeline/qa/plan_holds.py content/<folder>` on the plan, no filming: 0 FAIL (4.5 s into a chapter break). The hold numbers of every page and tool are in one table, `channel/AGENT_STANDARDS.md` section 3a.)
 
 ## Voice (gate 8): no take Albert would catch
 - [ ] Four takes a line at R13; `pick_takes.py` over all of them; hook gaps by meaning; at most 4% speed-up.
 - [ ] `listen_check.py` on hook and body: **0 NUMBER?**; listen to every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT?
       line, and swap the take where it sounds wrong (V11, V12). Fewer flags than the benchmark's 49.
 - [ ] Then run `seam_stills.py` again on pages built from the real timings, if it last ran on estimates.
+  (Added 17 Dec 2026, agent audit, PILOT_LESSONS 76-80: dates said "the twenty-second of January" (`contract_check.py --stage voice` DATES); the close listen `listen_check.py ... --close` and the full pass both saved in `audits/` and stamped (`contract_check.py --stage render` LISTEN-BODY); a retake only through `pipeline/voice/retake_passages.py`.)
 
 ## Opening test, render and the cut Albert sees (gates 9-10d)
 - [ ] 45-second opening test (`render_video.py VIDEO WORK --opening`); Albert approves.
@@ -64,6 +66,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] `qa_report.py` with the final check and both listen-backs: 0 CRITICAL, 0 HIGH. Answer every MEDIUM in `status.md`.
 - [ ] Compare with `BENCHMARK.md` row by row. Anything worse than v6 gets fixed or explained before Albert watches.
 - [ ] Send Albert the phone copy, the upload copy and the QA report.
+  (Corrected 17 Dec 2026, agent audit: replaces "Send Albert" for every agent: the showrunner sends it, and only through `python3 scripts/deliver.py` (Hugging Face, `media.json`, `scripts/pre_albert.py`; it refuses on a FAIL). Before the render: `render_video.py` refuses without LISTEN-BODY; one render per work folder, stopped only with `render_video.py --stop WORK`.)
 
 ## Packaging (gates 1 and 11): `channel/PACKAGING.md`
 - [ ] At gate 1: rival titles and thumbnails logged in `packaging.md`; title A approved by Albert, title B and both

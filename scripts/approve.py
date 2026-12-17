@@ -4,7 +4,10 @@
 On 14 Dec the pilot opening's approval was never written down and a box was closed with an agent-written reason. This tool is the only way
 his word reaches a status page:
 
-  python3 scripts/approve.py record content/<folder> --box "<text that matches ONE box of his>" --words "<Albert's exact words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no]
+  python3 scripts/approve.py record content/<folder> --box "<text that matches ONE box of his>" --words "<Albert's exact words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no] [--ask <id>] [--overtakes]
+      --ask <id>: also sets that ask in ops/asks.yaml to answered (today's date, his words, a pointer to the ledger row); an unknown id refuses before anything is written.
+      --overtakes: a yes is refused while an earlier unticked AGENT box of the same section is open (an approval must not jump the work in front of it); with --overtakes it is
+      recorded and each of those boxes gets a dated note "[~] overtaken by Albert's word <date>" (they are NOT ticked).
       yes (the default): writes  **Albert (D Mon YYYY):** "his words"  on that box of status.md (the form scripts/engine.py albert_word reads; contract_check and
       scripts/review.py read it too), ticks the box ([ ] -> [x]) and appends a row to memory/APPROVALS.md (an append-only ledger: date, video, box (our label),
       his words, yes/no, source).
@@ -112,7 +115,7 @@ def boxes(lines, text):
 
 
 def record(a):
-    opt, pos = parse(a, ('--box', '--words', '--date', '--source'), ('--no',))
+    opt, pos = parse(a, ('--box', '--words', '--date', '--source', '--ask'), ('--no', '--overtakes'))
     if len(pos) != 1 or not opt.get('box') or not opt.get('words'): die('usage: approve.py record content/<folder> --box "<box text>" --words "<his words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no]')
     if not str(opt.get('source', '')).strip() or len(re.findall(r'\w', opt.get('source', ''))) < 6: die('--source is required: where and when he said it (for example "chat, 15 Dec 2026 09:40 ET"). Words with no source are not recorded.')
     no = bool(opt.get('no'))
@@ -135,6 +138,13 @@ def record(a):
     n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
     dsec = e.decision_sec(folder, b.group(4)); decision = dsec is not None      # the rounds box ("at most 3 rounds, then Albert decides"): an agent's box until the limit, his to decide after it (G1)
     if not (e.ALBERT.search(b.group(4)) or decision): die(f'that box is not one of Albert\'s (no **Albert** in its text, and it does not say Albert decides): an agent does that work, and his word is not written on it. Line {n + 1}: {lines[n][:100]}')
+    ask_id = opt.get('ask')
+    if ask_id and not any(x['id'] == ask_id for x in e.load_asks()): die(f'--ask {ask_id}: no such id in ops/asks.yaml; nothing was changed.')
+    over = [] if no else earlier_open_agent_boxes(e, folder, b.group(4))
+    if over and not opt.get('overtakes'):
+        print(f'approve: {len(over)} earlier box(es) of the same section are still open and are the agents\' work, so his word would jump over them:', file=sys.stderr)
+        for t in over[:6]: print(f'  open: {t[:110]}', file=sys.stderr)
+        print('Do that work first, or record with --overtakes (they are then marked "[~] overtaken by Albert\'s word <date>", never ticked). Nothing was changed.', file=sys.stderr); sys.exit(2)
     form = f'**Albert ({d}{", no" if no else ""}):** "{words}"'
     if any(norm(words) == norm(x.group(5)) and (x.group(4) is not None) == no for x in FORM.finditer(b.group(4))): die('that word is already on this box')
     if no and b.group(2) in 'xX' and not decision: die('that box is already ticked with a yes: his "no" now is a change of mind. Tell the lead; nothing was changed.')
@@ -142,6 +152,9 @@ def record(a):
     mark = 'x' if (not no and b.group(2) == ' ') else (' ' if (no and decision) else b.group(2))      # a no on the rounds box after his yes: rework, the box is open again
     lines[n] = f'{b.group(1)}{mark}{b.group(3)}{text.rstrip()} {form}'
     if not no and not e.albert_word(lines[n]): die('internal: the line written is not read back as his word; nothing was changed')
+    for j, ln in enumerate(lines):
+        m2 = re.match(r'(\s*- \[ \] )(.*)$', ln)
+        if m2 and j != n and m2.group(2).strip() in [x.strip() for x in over]: lines[j] = f"{ln.rstrip()} [~] overtaken by Albert's word {d} (not ticked)"
     (folder / 'status.md').write_text('\n'.join(lines))
     box = re.sub(r'[`*]', '', b.group(4))[:90]
     if decision:
@@ -149,8 +162,30 @@ def record(a):
         sec = dsec
         box += ' [rounds when recorded: ' + ' '.join(f'{k}={v}' for k, v in sorted(e.rounds_snapshot(folder, sec).items())) + ']'
     added = ledger_add(d, folder.name, box, words, opt['source'].strip(), 'no' if no else 'yes')
+    if ask_id: close_ask(e, ask_id, words, d, folder.name)
     print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + (' (box ticked)' if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
     return 0
+
+
+def earlier_open_agent_boxes(e, folder, box_text):
+    """Texts of the open boxes BEFORE this one in the same section that are an agent's (not his, not the rounds box that is his to decide)."""
+    _, bx = e.parse_status(folder / 'status.md')
+    idx = next((i for i, x in enumerate(bx) if x['text'].strip() == box_text.strip()), None)
+    if idx is None: return []
+    return [x['text'] for x in bx[:idx] if x['label'] == bx[idx]['label'] and x['state'] == 'open' and not x['albert'] and not e.DECIDES.search(x['text'])]
+
+
+def close_ask(e, ask_id, words, d, video, source=None):
+    """Set the ask `ask_id` in ops/asks.yaml to answered: status, his words (answer), the day it was closed and where the words are kept. Same one-line-per-value form."""
+    path = e.ASKS; lines = path.read_text().split('\n'); out = []; inside = False; done = False
+    for ln in lines:
+        if ln.startswith('- id:'): inside = ln.split(':', 1)[1].strip().strip('"') == ask_id
+        if inside and re.match(r'  (answer|answered|answer_source):', ln): continue          # an older answer is replaced, never two
+        if inside and re.match(r'  status:', ln):
+            out += ['  status: "answered"', f'  answer: "{words.replace(chr(34), chr(39))}"', f'  answered: "{clock.today().isoformat()}"', f'  answer_source: "{source or f"memory/APPROVALS.md, {d}, {video}"}"']; done = True; continue
+        out.append(ln)
+    if not done: die(f'--ask {ask_id}: no status line found in ops/asks.yaml')
+    path.write_text('\n'.join(out)); print(f'ask {ask_id}: set to answered in ops/asks.yaml')
 
 
 def ask(a):

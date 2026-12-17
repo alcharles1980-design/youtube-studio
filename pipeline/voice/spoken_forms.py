@@ -5,7 +5,8 @@ Whisper "small" with no prompt writes a spoken "the twenty-second of January" as
 must show, and whether a heard text shows them:
   - a date in the script ("22 January 1999", "January 22") must be heard as an ordinal with the month: "the 22nd of January",
     "twenty-second of January", "January the 22nd". A bare "22 January" does not prove it (that is how the v1 mistake looked).
-  - a known name (pipeline/voice/known_names.txt) in the sentence must be heard as that word (case and a possessive 's ignored).
+  - a known name (pipeline/voice/known_names.txt) in the sentence must be heard as that word (case and a possessive 's ignored), or as a spelling variant listed in
+    VARIANTS below (CUDA: Kuda); a real mistake such as "cootie" is not a variant.
 Used by pipeline/voice/pick_takes.py (a take whose heard text shows every form is preferred) and pipeline/qa/listen_check.py --close
 (medium.en on the date and name sentences only; FORM? when a form is missing). Test: tests/test_pipeline_close_listen.py.
 usage: python3 pipeline/voice/spoken_forms.py "sentence" "heard text"      (prints the forms and what is missing)"""
@@ -49,6 +50,11 @@ def date_heard(day, month, heard):
     return bool(re.search(rf'\b{od}\s+of\s+{month}\b', h, re.I) or re.search(rf'\b{month},?\s+the\s+{od}\b', h, re.I))
 
 
+# Spelling variants a good medium.en listen writes for a name that WAS said right (17 Dec 2026: the close listen of video 2 wrote CUDA as "Kuda", Malachowsky as
+# "Malachowski", Krizhevsky as "Krzyzewski"; a human re-listen heard the right words). Only listed variants count; "cootie" (the real mistake, PILOT_LESSONS 77) is not one.
+VARIANTS = {'CUDA': {'kuda'}, 'Malachowsky': {'malachowski'}, 'Krizhevsky': {'krzyzewski'}}
+
+
 def known_names(path=None):
     f = pathlib.Path(path) if path else HERE / 'known_names.txt'
     if not f.exists(): return set()
@@ -82,7 +88,7 @@ def missing(text, heard, names=None):
         if kind == 'date':
             m = re.match(r'the (\d+)\w\w of (\w+)', what)
             if not date_heard(int(m.group(1)), m.group(2), heard): out.append(lab)
-        elif what.lower() not in hw: out.append(lab)
+        elif what.lower() not in hw and not (VARIANTS.get(what, set()) & hw): out.append(lab)
     return out
 
 

@@ -19,6 +19,9 @@ naming the repo file and line that quotes his words; learn.py checks the words a
 as "what Albert said, in our words" or, from anyone else, "Not from Albert" (memory/CORRECTIONS.md). A retro given as JSON that sets its own id, utc, branch or model
 is IMPORTED (another tool or model): its corrections are never filed as Albert's.
 (setup review, 14-15 Dec 2026; reviews 02 finding 4, 06 finding 6, B R16 and R17.) Any wrong argument prints one line saying what is allowed.
+--agent NAME (repeatable; 17 Dec 2026): the specialist(s) this task's lessons are about (a name in evals/levels.yaml). learn.py then files each --gotcha as an
+evals/INBOX.md row for that agent (the first named; the others are listed in the row), and a correction or guardrail idea with no "<agent>:" in front of its words
+goes to that agent too. Without --agent a gotcha goes to memory/MEMORY.md only, as before.
 """
 import argparse, json, re, subprocess, sys, uuid
 from datetime import datetime, timezone
@@ -90,6 +93,7 @@ def main():
     ap.add_argument("--skill", action="append", default=[]); ap.add_argument("--gotcha", action="append", default=[])
     ap.add_argument("--procedure", action="append", default=[]); ap.add_argument("--correction", action="append", default=[])
     ap.add_argument("--guardrail", action="append", default=[])
+    ap.add_argument("--agent", action="append", default=[], help="a specialist in evals/levels.yaml whose lessons these are (repeatable)")
     ap.add_argument("--time-lost", default=""); ap.add_argument("--went-well", default="")
     ap.error = lambda m: die(m + ". Allowed: --outcome success|partial|fail; see: python3 scripts/retro.py --help")
     a = ap.parse_args()
@@ -138,6 +142,12 @@ def main():
     r["correction_flaws"], r["correction_sources"] = flaws, srcs
     if refs: r["correction_refs"] = refs
     r["guardrail_ideas"] = r.get("guardrail_ideas", []) + a.guardrail
+    agents = list(dict.fromkeys((r.get("agents") or []) + a.agent))
+    if agents:
+        import evals
+        team = evals.specialists(); bad = [x for x in agents if x not in team]
+        if bad: die(f"--agent {bad[0]!r} is not a specialist in evals/levels.yaml (" + ", ".join(sorted(team)) + ")")
+        r["agents"] = agents
     if a.time_lost: r["time_lost_on"] = a.time_lost
     if a.went_well: r["went_well"] = a.went_well
     r.setdefault("id", uuid.uuid4().hex[:12])

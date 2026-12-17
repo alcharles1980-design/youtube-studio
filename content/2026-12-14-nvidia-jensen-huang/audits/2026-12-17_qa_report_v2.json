@@ -1,0 +1,477 @@
+{
+ "title": "NVIDIA v2",
+ "inputs": {
+  "file check": "final_check.json",
+  "listen-back": [
+   "2026-12-17_listen_body.json"
+  ]
+ },
+ "counts": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "MEDIUM": 38,
+  "LOW": 8
+ },
+ "items": [
+  {
+   "sev": "MEDIUM",
+   "t0": 27.3,
+   "t1": 27.3,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.96",
+   "what": "UNCLEAR? data RUSHED END? \"computers.\" 0.38s: script \"The second, CUDA, let programmers use that chip for far more than games, and the third was the data centre, a building full of computers.\" / heard \"The  second,  CUDA,  let  programmers  use  that  chip  for  far  more  than  games.  And  the  third  was  the  data  center,  a  building  full  of  computers.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 41.1,
+   "t1": 41.1,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? where: script \"NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic 3D graphics on personal computers.\" / heard \"NVIDIA  began  in  1993  in  a  Denny's  booth  where  three  friends  planned  a  chip  for  realistic  3D  graphics  on  personal  computers.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 75.9,
+   "t1": 75.9,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.94",
+   "what": "UNCLEAR? graphic: script \"Huang had designed microprocessors at AMD, and the other two had designed graphics systems at Sun Microsystems.\" / heard \"Huang  had  designed  microprocessors  at  AMD  and  the  other  two  had  designed  graphic  systems  at  Sun  Microsystems.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 165.1,
+   "t1": 165.1,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.95",
+   "what": "UNCLEAR? graphics: script \"Its shares began trading on 22 January 1999, and later that year came the GeForce 256, which NVIDIA called \"the world's first GPU\", short for graphics processing unit.\" / heard \"Its  shares  began  trading  on  the  22nd  of  January,  1999  and  later  that  year  came  the  GeForce  256,  which  NVIDIA  called  the  world's  first  GPU,  short  for  graphics  processing  unit.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 177.7,
+   "t1": 177.7,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"customer.\" 0.30s: script \"Then Microsoft, whose standard had beaten NVIDIA's, became a customer.\" / heard \"Then  Microsoft,  whose  standard  had  beaten  NVIDIA's,  became  a  customer.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 192.5,
+   "t1": 192.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? games ENDS RISING? pitch +27%: script \"The chips were for a product Microsoft was still developing, the Xbox games console.\" / heard \"The  chips  were  for  a  product  Microsoft  was  still  developing,  the  Xbox  games  console.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 225.0,
+   "t1": 225.0,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"CUDA.\" 0.26s: script \"In November 2006, NVIDIA, still led by Huang, brought out its GeForce 8 chip together with CUDA.\" / heard \"In  November  2006,  NVIDIA,  still  led  by  Huang,  brought  out  its  GeForce  8  chip  together  with  CUDA.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 231.6,
+   "t1": 231.6,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +10%: script \"For the first time, the company said, programmers could write programs for its graphics chips in the C language.\" / heard \"For  the  first  time,  the  company  said  programmers  could  write  programs  for  its  graphics  chips  in  the  C  language.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 274.0,
+   "t1": 274.0,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"profitability.\" 0.70s ENDS RISING? pitch +43%: script \"Our shareholders were skeptical of CUDA and preferred we improve profitability\".\" / heard \"Our  shareholders  were  skeptical  of  CUDA  and  preferred  we  improve  profitability.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 289.7,
+   "t1": 289.7,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.82",
+   "what": "UNCLEAR? Ilja: script \"They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now known as AlexNet.\" / heard \"They  were  Alex  Krzyzewski,  Ilja  Sutskever  and  Jeffrey  Hinton  and  their  network  is  now  known  as  AlexNet.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 309.5,
+   "t1": 309.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.93",
+   "what": "UNCLEAR? data: script \"In their paper, they said the results could improve \"by waiting for faster GPUs and bigger datasets to become available\".\" / heard \"In  their  paper,  they  said  the  results  could  improve  by  waiting  for  faster  GPUs  and  bigger  data  sets  to  become  available.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 330.8,
+   "t1": 330.8,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.95",
+   "what": "UNCLEAR? chips, parallel, paving: script \"It says that CUDA opened up its chips' parallel power, \"paving the way for the emergence of modern AI\".\" / heard \"It  says  that  CUDA  opened  up  its  chips  parallel  power  paving  the  way  for  the  emergence  of  modern  AI.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 338.1,
+   "t1": 338.1,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.86",
+   "what": "UNCLEAR? data: script \"The third bet was the data centre.\" / heard \"The  third  bet  was  the  data  center.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 347.3,
+   "t1": 347.3,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.95",
+   "what": "UNCLEAR? learning, built: script \"Then, on 5 April 2016, NVIDIA unveiled the DGX-1, which it billed as \"the world's first deep learning supercomputer\", built for AI that learns from large amounts of data.\" / heard \"Then  on  the  5th  of  April,  2016,  NVIDIA  unveiled  the  DGX1,  which  it  billed  as  the  world's  first  deep  learning  supercomputer  built  for  AI  that  learns  from  large  amounts  of  data.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 359.3,
+   "t1": 359.3,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +41%: script \"Huang said that day, \"Artificial intelligence is the most far-reaching technological advancement in our lifetime\".\" / heard \"Huang  said  that  day,  artificial  intelligence  is  the  most  far -reaching  technological  advancement  in  our  lifetime.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 366.7,
+   "t1": 366.7,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 0.96",
+   "what": "ENDS RISING? pitch +13%: script \"In March 2019, NVIDIA announced that it had agreed to buy Mellanox, which made the networking equipment that links computers inside a data centre.\" / heard \"In  March,  2019,  NVIDIA  announced  that  it  had  agreed  to  buy  Mellanox,  which  made  the  networking  equipment  that  links  computers  inside  a  data  center.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 382.4,
+   "t1": 382.4,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? over ENDS FLAT? pitch +0%: script \"And over the financial year in which the deal was announced, NVIDIA's sales fell.\" / heard \"And  over  the  financial  year  in  which  the  deal  was  announced,  NVIDIA's  sales  fell.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 388.1,
+   "t1": 388.1,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 0.92",
+   "what": "ENDS RISING? pitch +18%: script \"Huang explained the purchase at the time: AI and data science were \"fueling skyrocketing demand on the world's datacenters\".\" / heard \"Huang  explained  the  purchase  at  the  time,  AI  and  data  science  were  fueling  skyrocketing  demand  on  the  world's  data  centers.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 417.8,
+   "t1": 417.8,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.92",
+   "what": "UNCLEAR? because: script \"The two sides called it off on 8 February 2022, \"because of significant regulatory challenges\".\" / heard \"The  two  sides  called  it  off  on  the  8th  of  February,  2022  because  of  significant  regulatory  challenges.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 424.7,
+   "t1": 424.7,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.82",
+   "what": "UNCLEAR? arms: script \"SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its licence to use Arm's designs.\" / heard \"SoftBank  kept  part  of  the  money  NVIDIA  had  paid  upfront  and  NVIDIA  kept  its  license  to  use  arms  designs.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 431.3,
+   "t1": 431.3,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? when: script \"NVIDIA counted the money it lost on the deal as a cost in the year to January 2023, when its old business was sagging too.\" / heard \"NVIDIA  counted  the  money  it  lost  on  the  deal  as  a  cost  in  the  year  to  January,  2023  when  its  old  business  was  sagging  too.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 452.8,
+   "t1": 452.8,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.88",
+   "what": "UNCLEAR? data: script \"Yet that same year, data centres outsold gaming.\" / heard \"Yet  that  same  year,  data  centers  outsold  gaming.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 468.4,
+   "t1": 468.4,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.91",
+   "what": "UNCLEAR? years, results: script \"NVIDIA reported that year's results on 22 February 2023, and its sales for the last three months were down on a year earlier.\" / heard \"NVIDIA  reported  that  years  results  on  the  22nd  of  February,  2023  and  its  sales  for  the  last  three  months  were  down  on  a  year  earlier.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 511.7,
+   "t1": 511.7,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.93",
+   "what": "UNCLEAR? sales: script \"When the real figure came out on 23 August 2023, sales for those three months were 13.5 billion dollars.\" / heard \"When  the  real  figure  came  out  on  the  23rd  of  August,  2023  sales  for  those  three  months  were  $13 .5  billion.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 525.6,
+   "t1": 525.6,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +3%: script \"\"The race is on to adopt generative AI,\" Huang said as the figures came out.\" / heard \"The  race  is  on  to  adopt  generative  AI,  Huang  said  as  the  figures  came  out.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 559.3,
+   "t1": 559.3,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.88",
+   "what": "RUSHED END? \"Commission.\" 0.30s: script \"To find out, we built our own chart from the reports NVIDIA files with the US Securities and Exchange Commission.\" / heard \"To  find  out,  we  built  our  own  chart  from  the  report's  NVIDIA  files  with  the  U .S.  Securities  and  Exchange  Commission.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 603.1,
+   "t1": 603.1,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"skeptical.\" 0.36s: script \"Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit, and shareholders, as Huang said, were skeptical.\" / heard \"Back  in  the  CUDA  years,  NVIDIA's  research  bill  was  about  two  and  a  half  times  its  profit  and  shareholders,  as  Huang  said,  were  skeptical.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 611.0,
+   "t1": 611.0,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 0.95",
+   "what": "ENDS RISING? pitch +5%: script \"Over these ten years, NVIDIA spent about one and a half times as much on buybacks as on research.\" / heard \"Over  these  10  years,  NVIDIA  spent  about  one  and  a  half  times  as  much  on  buybacks  as  on  research.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 617.9,
+   "t1": 617.9,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? makers: script \"NVIDIA still depends on a few big buyers, though far less than in 1997, when two board makers bought almost everything it sold.\" / heard \"NVIDIA  still  depends  on  a  few  big  buyers,  though  far  less  than  in  1997,  when  two  board  makers  bought  almost  everything  it  sold.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 633.4,
+   "t1": 633.4,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +30%: script \"A direct customer can also be a manufacturer building computers for someone else, so the report alone can't tell us who those two are.\" / heard \"A  direct  customer  can  also  be  a  manufacturer  building  computers  for  someone  else,  so  the  report  alone  can't  tell  us  who  those  two  are.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 641.2,
+   "t1": 641.2,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "UNCLEAR? includes: script \"NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft and others.\" / heard \"NVIDIA's  own  list  of  competitors  includes  the  in -house  chip  teams  of  Alphabet,  Amazon,  Microsoft,  and  others.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 663.5,
+   "t1": 663.5,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +5%: script \"Over the long term, it warns, the harm will grow, for example if buyers turn to competitors, or \"if customers develop their own internal solution\".\" / heard \"Over  the  long  term,  it  warns,  the  harm  will  grow,  for  example,  if  buyers  turn  to  competitors  or  if  customers  develop  their  own  internal  solution.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 674.2,
+   "t1": 674.2,
+   "kind": "ENDS RISING",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS RISING? pitch +57%: script \"In November 2026, the man who made the three bets stepped down and came back.\" / heard \"In  November,  2026,  the  man  who  made  the  three  bets  stepped  down  and  came  back.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 679.5,
+   "t1": 679.5,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.84",
+   "what": "UNCLEAR? eighth,: script \"On the 8th, NVIDIA's board began an independent investigation.\" / heard \"On  the  eighth,  NVIDIA's  board  began  an  independent  investigation.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 683.7,
+   "t1": 683.7,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.93",
+   "what": "RUSHED END? \"customer.\" 0.40s: script \"NVIDIA's later quarterly report to the US regulator says it concerns Huang's relationship with a former executive of a customer.\" / heard \"NVIDIA's  later  quarterly  report  to  the  U .S.  regulator  says,  it  concerns  Huang's  relationship  with  a  former  executive  of  a  customer.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 697.6,
+   "t1": 697.6,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "RUSHED END? \"executive.\" 0.52s ENDS RISING? pitch +40%: script \"The board accepted his resignation on the 11th, and the finance chief, Colette Kress, became interim chief executive.\" / heard \"The  board  accepted  his  resignation  on  the  11th  and  the  finance  chief,  Colette  Kress,  became  interim  chief  executive.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 710.1,
+   "t1": 710.1,
+   "kind": "UNCLEAR WORD",
+   "source": "whisper",
+   "conf": "match 0.94",
+   "what": "UNCLEAR? material: script \"In that quarterly report, signed on 9 December 2026, NVIDIA also disclosed what it calls material weaknesses in its financial controls.\" / heard \"In  that  quarterly  report,  signed  on  the  9th  of  December,  2026,  NVIDIA  also  disclosed  what  it  calls  material  weaknesses  in  its  financial  controls.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "MEDIUM",
+   "t0": 769.2,
+   "t1": 769.2,
+   "kind": "RUSHED END",
+   "source": "whisper",
+   "conf": "match 0.95",
+   "what": "RUSHED END? \"investigation.\" 0.58s: script \"Its financial year ends on 31 January 2027, so the first thing to watch is the annual report that covers it, and the second is the board's investigation.\" / heard \"Its  financial  year  ends  on  the  31st  of  January,  2027,  so  the  first  thing  to  watch  is  the  annual  report  that  covers  it  and  the  second  is  the  board's  investigation.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 49.7,
+   "t1": 49.7,
+   "kind": "WORDS DIFFER",
+   "source": "whisper",
+   "conf": "match 0.78",
+   "what": "heard differently: script \"They were Jensen Huang, Chris Malachowsky and Curtis Priem.\" / heard \"They  were  Jensen  Huang,  Chris  Malachowski  and  Curtis  Priam.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 92.6,
+   "t1": 97.6,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 192.8,
+   "t1": 197.8,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 354.2,
+   "t1": 359.2,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.0 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 440.1,
+   "t1": 440.1,
+   "kind": "ENDS FLAT",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS FLAT? pitch +0%: script \"As the economy changed, the partners who sell its gaming cards were left with too much stock, so NVIDIA offered them special pricing and shipped them fewer chips.\" / heard \"As  the  economy  changed,  the  partners  who  sell  its  gaming  cards  were  left  with  too  much  stock  so  NVIDIA  offered  them  special  pricing  and  shipped  them  fewer  chips.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 458.6,
+   "t1": 465.8,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 7.2 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  },
+  {
+   "sev": "LOW",
+   "t0": 486.2,
+   "t1": 486.2,
+   "kind": "ENDS FLAT",
+   "source": "whisper",
+   "conf": "match 1.00",
+   "what": "ENDS FLAT? pitch +0%: script \"NVIDIA's AI supercomputer was in full production, he said, built around the H100, its new flagship chip.\" / heard \"NVIDIA's  AI  supercomputer  was  in  full  production,  he  said,  built  around  the  H100,  its  new  flagship  chip.\"",
+   "fix": "listen; re-voice the line from the other takes (pick_takes.py) if it is really there"
+  },
+  {
+   "sev": "LOW",
+   "t0": 691.8,
+   "t1": 697.4,
+   "kind": "HELD PICTURE",
+   "source": "file",
+   "conf": "measured",
+   "what": "nothing new on screen for 5.6 s (camera drift only) while the voice talks",
+   "fix": "add an overlay or picture change on that sentence, or confirm the hold is meant (P20)"
+  }
+ ]
+}

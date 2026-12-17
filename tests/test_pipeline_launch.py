@@ -81,6 +81,13 @@ with tempfile.TemporaryDirectory() as d:
     reset(); rec(T, '(box A)'); rc, out = srun(*big, *ap)
     expect(rc == 0 and 'dry run' in out, f'a good row (this video, $2.40, today) did not allow it:\n{out[-500:]}')
     reset(); rec(Y, '(box A)'); rc, out = srun(*big, *ap); expect(rc == 0, f'yesterday\'s row was refused:\n{out[-400:]}')
+    # 17 Dec 2026 (audit of video 2): --go runs contract_check.py --stage voice first and refuses on a FAIL; a dry run prints it. The fixture has no script.md, so the contract check fails.
+    # No network can be reached from here: a fake token and offline mode, so a launch that slipped past the refusal could not start a job.
+    safe = {'HF_TOKEN': 'invalid-test-token', 'HF_HUB_OFFLINE': '1', 'HF_HOME': str(d / 'nohf'), 'HOME': str(d / 'nohome')}
+    reset(); rec(T, '(box A)'); rc, out = srun(*big, *ap, '--go', env=safe)
+    expect(rc != 0 and 'CONTRACT' in out and 'REFUSED' in out and 'nothing was uploaded' in out, f'--go was not refused on a failing contract check:\n{out[-500:]}')
+    reset(); rec(T, '(box A)'); rc, out = srun(*big, *ap, env=safe)
+    expect(rc == 0 and 'CONTRACT (contract_check.py --stage voice)' in out and 'dry run' in out and 'REFUSED' in out, f'the dry run did not print the contract result and say --go would be refused:\n{out[-500:]}')
     reset(); rec(OLD, '(box A)'); rc, out = srun(*big, *ap); expect(rc != 0 and 'today and yesterday only' in out, f'a five-day-old row was accepted:\n{out[-400:]}')
     reset(); rec(T, '(box A)', video='2026-01-05-other'); rc, out = srun(*big, *ap); expect(rc != 0 and 'no row' in out, f'a row for ANOTHER video was accepted:\n{out[-400:]}')
     reset(); rec(T, '(box N)'); rc, out = srun(*big, '--approval', 'voice round'); expect(rc != 0 and 'names no spend' in out, f'a row whose box names no spend was accepted:\n{out[-400:]}')

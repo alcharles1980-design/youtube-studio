@@ -1,19 +1,19 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/nvidia-jensen-huang)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md): Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save opening ...`) on opening test v...",
+  "current_task": "6. Pictures (gates 6-7b): `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph...",
   "project": "youtube-studio",
   "branch": "video/nvidia-jensen-huang",
-  "status": "building",
+  "status": "blocked",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang (stage: 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md))",
-  "blockers": [],
+  "next_step": "HELD by a STOP: 2026-12-14-nvidia-jensen-huang: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-17_listen_body.json (the body voice was listened to); audits/2026-12-17_listen_body.md (the... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).",
+  "blockers": [
+    "2026-12-14-nvidia-jensen-huang: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-17_listen_body.json (the body voice was listened to); audits/2026-12-17_listen_body.md (the..."
+  ],
   "needs_albert": [
-    "[asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? [video nvidia-jensen-huang] [blocks: now]",
-    "[asked 15 Dec 2026] (script-gate4-rounds) Do you accept NVIDIA’s script as it stands (draft 5d: score 87, facts PASS, viewer test PASS)? It had seven scored review rounds (80, 83, 83, 86, 86, 86, 87) and four viewer-test rounds, where our rule allows three. [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (chapter7-lawyer) Do you want a media lawyer to read chapter 7 of the NVIDIA video before it is uploaded? (It can also go out without the chapter.) [video nvidia-jensen-huang] [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (end-card-next-video) Which video does NVIDIA’s end card point to as the next one? [video nvidia-jensen-huang] [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (name-pronunciation) Do these names sound right in the test lines: Jensen Huang, CUDA, Mellanox, Kress? And how should Krizhevsky, Malachowsky and Priem be said? [video nvidia-jensen-huang] [blocks: first-upload]",
@@ -36,7 +36,6 @@
     "[not asked yet; raised 14 Dec 2026] (analytics-connector) Connect the new channel to the read-only analytics tools on launch day, so the numbers need no typing? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (cloud-sessions-project-alone) Open the channel’s cloud chats on this project alone, so its own guards and rules load and your trading rules do not? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (connector-actions) Set the connected YouTube tools’ upload, update, publish and reply actions (vidIQ, NexLev) to “ask every time” or off, until a guard that really runs exists? [blocks: first-upload]",
-    "[not asked yet; raised 14 Dec 2026] (dates-spoken-form) Should dates be said the way a narrator says them (“the fifth of March”) instead of “five March”? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (huang-photo-caricature) Was any photograph of Jensen Huang given to the picture model? And do you want a professional’s view on drawn caricatures of named people on thumbnails that earn money? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (no-signin-key) Agree that no YouTube sign-in key is ever kept where an agent can read it (only on your own device)? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (pair1-fallback) If YouTube does not give us the title-and-thumbnail test, do we publish with pair 1 (the thumbnail that does not repeat the title's words) and write “no test” on the page? [blocks: first-upload]",
@@ -117,11 +116,11 @@
     },
     {
       "folder": "2026-12-14-nvidia-jensen-huang",
-      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
+      "stage": "6. Pictures (gates 6-7b)",
       "who": "agent",
-      "held": false,
-      "next": "Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save opening ...`) on opening test v4's hook cut: REAL findings fixed (not y...",
-      "command": "python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang"
+      "held": true,
+      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-17_listen_body.json (the...",
+      "command": ""
     }
   ],
   "schedules": [

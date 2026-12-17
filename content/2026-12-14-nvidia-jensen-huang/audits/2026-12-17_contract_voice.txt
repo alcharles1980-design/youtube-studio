@@ -1,0 +1,98 @@
+PASS  CLAIMS: c08 worked out again: 2.152e+06 (stated 2.1515e+06)
+PASS  CLAIMS: c29 worked out again: 12.07 (stated 12.1)
+PASS  CLAIMS: c51 worked out again: 18.04 (stated 18)
+PASS  CLAIMS: c52 worked out again: 27.32 (stated 27.3)
+PASS  CLAIMS: c53 worked out again: -18.82 (stated -18.8)
+PASS  CLAIMS: c54 worked out again: 4.861e+09 (stated 4.861e+09)
+PASS  CLAIMS: c55 worked out again: 1.983e+09 (stated 1.983e+09)
+PASS  CLAIMS: c56 worked out again: 2.451 (stated 2.45)
+PASS  CLAIMS: c78 worked out again: 98.69 (stated 98.7)
+PASS  CLAIMS: c81 worked out again: 92.89 (stated 92.9)
+PASS  CLAIMS: c82 worked out again: 89.72 (stated 89.7)
+PASS  CLAIMS: c83 worked out again: 12.01 (stated 12)
+PASS  CLAIMS: c126 worked out again: 31.25 (stated 31.25)
+PASS  CLAIMS: c127 worked out again: 46.59 (stated 46.6)
+PASS  CLAIMS: c128 worked out again: 72.07 (stated 72.1)
+PASS  CLAIMS: c129 worked out again: 24.11 (stated 24.1)
+PASS  CLAIMS: c130 worked out again: 55.6 (stated 55.6)
+PASS  CLAIMS: c131 worked out again: -6.811 (stated -6.8)
+PASS  CLAIMS: c132 worked out again: 0.2229 (stated 0.22)
+PASS  CLAIMS: c133 worked out again: -55.21 (stated -55.2)
+PASS  CLAIMS: c134 worked out again: -57.93 (stated -57.9)
+PASS  CLAIMS: c135 worked out again: 21.17 (stated 21.2)
+PASS  CLAIMS: c136 worked out again: 8.566 (stated 8.6)
+PASS  CLAIMS: c137 worked out again: 12.64 (stated 12.6)
+PASS  CLAIMS: c138 worked out again: 6.508e+10 (stated 6.51e+10)
+PASS  CLAIMS: c139 worked out again: 9.659e+10 (stated 9.66e+10)
+PASS  CLAIMS: c140 worked out again: 1.484 (stated 1.48)
+PASS  CLAIMS: c141 worked out again: 8.332e+10 (stated 8.33e+10)
+PASS  CLAIMS: c149 worked out again: 11 (stated 11)
+PASS  CLAIMS: c189 worked out again: 4.818 (stated 4.8)
+PASS  CLAIMS: c190 worked out again: 19.89 (stated 19.9)
+PASS  CLAIMS: c191 worked out again: 25.03 (stated 25)
+PASS  CLAIMS: c192 worked out again: 27.32 (stated 27.3)
+PASS  CLAIMS: c193 worked out again: 40.16 (stated 40.2)
+PASS  CLAIMS: c194 worked out again: 39.43 (stated 39.4)
+PASS  CLAIMS: c195 worked out again: 55.63 (stated 55.6)
+PASS  CLAIMS: c196 worked out again: 78.01 (stated 78)
+PASS  CLAIMS: c197 worked out again: 88.27 (stated 88.3)
+PASS  CLAIMS: c214 worked out again: 52.99 (stated 53)
+PASS  CLAIMS: c218 worked out again: 22.82 (stated 23)
+PASS  CLAIMS: c224 worked out again: 2.52 (stated 2.5)
+PASS  CLAIMS: c245 worked out again: 23.21 (stated 23)
+PASS  CLAIMS: c247 worked out again: 92.97 (stated 93)
+PASS  CLAIMS: c248 worked out again: 58.89 (stated 59)
+PASS  CLAIMS: c253 worked out again: 5.938e+09 (stated 5.938e+09)
+PASS  CLAIMS: c266 worked out again: 1.53 (stated 1.53)
+PASS  CLAIMS: c267 worked out again: 1.879 (stated 1.88)
+WARN  CLAIMS: 6 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "So how did three bets take that company from a failed first chip to sales that big, and what did eac"
+WARN     two: "That year, two companies that made graphics boards bought 63 and 31 percent of everything NVIDIA sol"
+WARN     two: "A direct customer can also be a manufacturer building computers for someone else, so the report alon"
+WARN     three: "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first"
+WARN     three: "Every figure in this video comes from a dated source shown on screen, and most of them come from NVI"
+PASS  QUOTES: 17 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 80 of 80 spoken numbers are in the ledger (scope: all); 274 rows, 227 on primary sources
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 46 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 227 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 26 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "NVIDIA's annual report now calls that win the "Big Bang" moment of AI."
+WARN     Alex: "They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now kn"
+WARN     Artificial: "Huang said that day, "Artificial intelligence is the most far-reaching technological advan"
+WARN     Bang: "NVIDIA's annual report now calls that win the "Big Bang" moment of AI."
+WARN     Big: "NVIDIA's annual report now calls that win the "Big Bang" moment of AI."
+WARN     Chris: "They were Jensen Huang, Chris Malachowsky and Curtis Priem."
+WARN     Commission: "To find out, we built our own chart from the reports NVIDIA files with the US Securities a"
+WARN     Confronting: "Years later, in 2023, Huang told graduates in Taipei, "Confronting our mistake and, with h"
+WARN     Curtis: "They were Jensen Huang, Chris Malachowsky and Curtis Priem."
+WARN     DGX-: "Then, on 5 April 2016, NVIDIA unveiled the DGX-1, which it billed as "the world's first de"
+WARN     Denny: "NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic "
+WARN     Direct: "By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL, "
+WARN     Exchange: "To find out, we built our own chart from the reports NVIDIA files with the US Securities a"
+WARN     GPUs: "In their paper, they said the results could improve "by waiting for faster GPUs and bigger"
+WARN     Geoffrey: "They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now kn"
+WARN     Ilya: "They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now kn"
+WARN     Microsystems: "Huang had designed microprocessors at AMD, and the other two had designed graphics systems"
+WARN     NV: "Their first chip, the NV1, came out in May 1995."
+WARN     PC: "By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL, "
+WARN     Portland: "He knew the chain from the inside, because at 15 his first job had been at a Denny's in Po"
+WARN     Securities: "To find out, we built our own chart from the reports NVIDIA files with the US Securities a"
+WARN     States: "On top of that, NVIDIA's annual report describes three years of shifting and expanding exp"
+WARN     Sun: "Huang had designed microprocessors at AMD, and the other two had designed graphics systems"
+WARN     U.S: "The question is whether that relationship broke U.S. law or NVIDIA's own policies."
+WARN     United: "On top of that, NVIDIA's annual report describes three years of shifting and expanding exp"
+WARN     University: "Then, in 2012, three researchers at the University of Toronto built a neural network, a pr"
+PASS  REVIEWED-VERSION: 2026-12-14_fact_review_draft5d.md read the script (09ab7d363d14) and ledger (6c3641b27336) as they are now and says PASS
+WARN  SCREEN-NOTE: 2026-12-14_fact_review_draft5d.md: no "Screen sha:" line: an old review, so nobody can tell which screen text it read
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob f14153d97c779d15b29302e3e9a172ada8498a91)
+PASS  LINES: voice/lines.json says what script.md says (119 lines)
+PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (119 lines read)
+PASS  GATE-4: 7 scored cold rounds, past the limit of 3: Albert accepted the work as it stands (2026-12-16: "Continue to Produce full video version ill review" on the rounds box)
+PASS  ROUNDS-VIEWER: 4 scored viewer rounds, past the limit of 3: Albert accepted the work as it stands (2026-12-16: "Continue to Produce full video version ill review" on the rounds box)
+PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
+PASS  SCORECARD: 2026-12-14_scorecard_draft5d.md is a current pass (score 87, fact integrity PASS)
+PASS  VALUE_REVIEW: 2026-12-14_value_review_draft5d.md is a current pass (Viewer test: PASS)
+PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (29 text(s) read)
+
+0 FAIL, 3 WARN  (stage: voice)

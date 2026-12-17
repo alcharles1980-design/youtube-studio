@@ -18,7 +18,7 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
           HOLDS     a picture held into a chapter break, estimated from the plan and the timings before filming
-                    (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 8 s+ into a break, WARN 5 s+; WARN 8 s+ elsewhere
+                    (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 4.5 s+ into a break, WARN 3.5 s+; WARN 8 s+ elsewhere
           LISTEN-BODY (17 Dec 2026, PILOT_LESSONS 79) the body's listen-back is SAVED: audits/*_listen_body.md (full pass) and, when the body
                     has a date or a known name, audits/*_listen_close.md (listen_check.py --close, medium.en), each stamped with the
                     current voice/body_sentences.json; FAIL when missing or stamped with older timings; WARN for each FORM? left in the
@@ -508,13 +508,31 @@ def check_pictures(v, spoken, raw, add):
 
 def check_plan_holds(v, add):
     """HOLDS (PILOT_LESSONS 71, P20; 16 Dec 2026): a picture held into a chapter break, estimated from the plan and the voice timings
-    before any filming (pipeline/qa/plan_holds.py): FAIL at 8 s+ into a break, WARN at 5 s+; WARN at 8 s+ anywhere else."""
+    before any filming (pipeline/qa/plan_holds.py): FAIL at 4.5 s+ into a break, WARN at 3.5 s+; WARN at 8 s+ anywhere else."""
     import plan_holds
     hs, note = plan_holds.from_folder(v)
     if note: add('WARN', 'HOLDS: ' + note); return
     bad = [(l, m) for l, m in plan_holds.lines(hs) if l in ('FAIL', 'WARN')]
     for l, m in bad: add(l, m)
-    if not bad: add('PASS', f'HOLDS: no picture in the plan holds 5 s+ into a chapter break or 8 s+ anywhere ({sum(h["level"] == "LOW" for h in hs)} LOW 5-8 s inside chapters: python3 pipeline/qa/plan_holds.py lists them)')
+    if not bad: add('PASS', f'HOLDS: no picture in the plan holds 3.5 s+ into a chapter break or 8 s+ anywhere ({sum(h["level"] == "LOW" for h in hs)} LOW 5-8 s inside chapters: python3 pipeline/qa/plan_holds.py lists them)')
+
+
+def answered_forms(v, forms, sha):
+    """17 Dec 2026: a FORM? line of the close listen that a person re-heard is answered in audits/<date>_listen_close_answers.yaml (the one-line-per-value records form of
+    ops/asks.yaml): `- t0: "7:23.2"`, `  heard: "<what the re-listen heard>"`, `  reason: "<why it is right>"` (10+ characters), optional `  sha: "<the 16 characters of the
+    body timings stamp>"` (when present it must be the current one, so an answer never outlives a re-voice). -> (times answered, FORM? lines still open)."""
+    files = sorted((v / 'audits').glob('*_listen_close_answers.yaml')) if (v / 'audits').is_dir() else []
+    ok = set()
+    if files:
+        sys.path.insert(0, str(REPO / 'scripts')); import engine
+        for a in engine.load_records(files[-1]):
+            if a.get('t0') and len(a.get('heard', '').strip()) >= 3 and len(a.get('reason', '').strip()) >= 10 and a.get('sha', sha) == sha: ok.add(a['t0'].strip())
+    done, left = [], []
+    for l in forms:
+        m = re.match(r'- (\d+:\d\d\.\d)', l)
+        if m and m.group(1) in ok: done.append(m.group(1))
+        else: left.append(l)
+    return done, left
 
 
 def check_listen_body(v, add):
@@ -541,8 +559,9 @@ def check_listen_body(v, add):
             continue
         f = cur[-1]
         forms = [l for l in f.read_text().splitlines() if l.startswith('- ') and 'FORM?' in l] if mode == 'close' else []
-        if forms: add('WARN', f'LISTEN-BODY: {f.name}: {len(forms)} date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or say why it stays: ' + '; '.join(x[2:80] for x in forms[:4]))
-        else: add('PASS', f'LISTEN-BODY: {f.name} is saved and stamped with the current body timings')
+        done, forms = answered_forms(v, forms, want)
+        if forms: add('WARN', f'LISTEN-BODY: {f.name}: {len(forms)} date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or answer each by ear in audits/<date>_listen_close_answers.yaml (t0, heard, reason): ' + '; '.join(x[2:80] for x in forms[:4]))
+        else: add('PASS', f'LISTEN-BODY: {f.name} is saved and stamped with the current body timings' + (f'; {len(done)} FORM? line(s) answered by ear in audits/ ({", ".join(done)})' if done else ''))
 
 
 def check_timings(v, add):
@@ -683,6 +702,33 @@ def check_rounds(v, add, kinds):
             failed = True
             add('FAIL', f"{lab}: ALBERT'S DECISION IS MISSING. {info['rounds']} scored {kind} rounds are counted (gate_log rows, launched ones included, and saved audit files, the larger) and the rule is \"at most {info['limit']} rounds, then Albert decides\". No recorded word of his on the rounds box of status.md section {info['box'][0]} (\"{info['box'][1]}\") accepts the work as it stands or allows round {info['need']}. A word typed by hand, a word dated before the latest round and a [~] reason written by an agent count for nothing. Ask him: python3 scripts/approve.py ask content/{v.name} --box \"at most {info['limit']} rounds, then Albert decides\" --question \"<one question>\"; then record his answer: python3 scripts/approve.py record content/{v.name} --box \"at most {info['limit']} rounds, then Albert decides\" --words \"<his words>\" --source \"<where and when>\"")
     return failed
+
+
+REFUSE_ALWAYS = ('LISTEN-BODY',)                       # a render of a body nobody listened to: no override
+REFUSE_UNLESS_ALBERT = ('ROUNDS-', 'PICTURES-REVIEW')   # a decision of his, or a pictures review, that is missing: filming goes on only for his own review, said in words
+
+
+def render_gate(folder, for_review=''):
+    """The check render_video.py runs before it films the body (17 Dec 2026, audit of video 2: the 40-minute render was filmed with LISTEN-BODY, ROUNDS-PICTURES and
+    PICTURES-REVIEW all failing, and v2 went to Albert that way). -> (refused, text lines, dated line for the showrunner or '').
+    LISTEN-BODY FAIL: refused always. ROUNDS-* / PICTURES-REVIEW FAIL: refused unless `for_review` (a reason of 15+ characters) is given, which also makes the dated line
+    the showrunner writes into status.md section 6 (the video is then marked as sent for Albert's review with those checks open)."""
+    import subprocess
+    p = subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve()), str(folder), '--stage', 'render', '--json'], capture_output=True, text=True, timeout=900)
+    try: rows = json.loads(p.stdout)['lines']
+    except (ValueError, KeyError): return True, [f'RENDER GATE: contract_check.py --stage render did not give its result ({(p.stdout + p.stderr)[-300:]}): not filming'], ''
+    fails = [m for l, m in rows if l == 'FAIL']
+    hard = [m for m in fails if m.startswith(REFUSE_ALWAYS)]
+    soft = [m for m in fails if m.startswith(REFUSE_UNLESS_ALBERT)]
+    out = [f'FAIL  {m[:300]}' for m in fails]
+    if hard: return True, out + [f'RENDER GATE: refused: {len(hard)} LISTEN-BODY FAIL (above). Save the body listen-back in audits/ first (listen_check.py, then --close); there is no override.'], ''
+    why = (for_review or '').strip()
+    if soft and len(why) < 15: return True, out + [f'RENDER GATE: refused: {len(soft)} decision / review FAIL (above). Get his word or the fresh review first; or film for HIS review only with --for-albert-review "<reason, 15+ characters>".'], ''
+    if soft:
+        sys.path.insert(0, str(REPO / 'scripts')); import clock
+        line = f'(Dated line, {clock.day_text()} ET, showrunner: filmed for Albert\'s own review with open checks, not as a finished cut) {why}. Open when filmed: ' + '; '.join(m.split(':')[0] for m in soft) + '. Write this line into section 6 of status.md.'
+        return False, out + ['RENDER GATE: filming allowed for his review only (--for-albert-review).', 'SHOWRUNNER: ' + line], line
+    return False, out + ['RENDER GATE: contract_check --stage render has no LISTEN-BODY, ROUNDS or PICTURES-REVIEW FAIL.'], ''
 
 
 def engine_form():

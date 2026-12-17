@@ -21,3 +21,8 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-10 · git core.hooksPath is per-clone config, not committed: switch it on at session start or fresh clones run without guardrails _(v5.2-adapter, claude-opus-5-5)_
 - 2026-12-12 · Upstream yt-* skills read ~/.claude/youtube/voice.md; repo keeps channel/voice.md, so run scripts/sync_voice.sh in a fresh workspace _(agent-team-setup, claude-opus-5-5)_
 - 2026-12-12 · A repo made from the template carries every other project's charters, feeds and cards; strip them in the first setup commit _(agent-team-setup, claude-opus-5-5)_
+- 2026-08 · (moved 17 Dec 2026 from MEMORY.md "Gotchas": trading-template data gotchas; no youtube-studio code calls PostgREST, Alpaca or pg_net)
+- 2026-08 · PostgREST silently caps at 1,000 rows. `&limit=` does not raise it. Paginate with Range headers; for RPCs, limit inside the function.
+- 2026-08 · Alpaca returns about 2,000 rows a page whatever `limit` says. Always follow `next_page_token` until it is null.
+- 2026-08 · Options trades API: `start=` is required, with no `end`/`feed`. The `c` field is a string, so guard it with Array.isArray.
+- 2026-08 · `pg_sleep` while waiting on `pg_net` took the DB offline. Fire, then poll in a later call.

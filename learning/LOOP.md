@@ -1,9 +1,9 @@
 # The learning loop: the system improves itself after EVERY task
 
 ```
- task done ──► RETRO (required) ──► learn.py (automatic) ──► QUEUE ──► skill-smith applies ──► tested skill v+1
+ task done ──► RETRO (required) ──► learn.py (automatic) ──► QUEUE + evals/INBOX.md ──► the coach, IN SESSION ──► a check or test
     ▲            │                     │                         │            │
-    │            │ gotchas ───────────►│ MEMORY.md               │            └─► PR (nightly, cloud)
+    │            │ gotchas ───────────►│ MEMORY.md (+ INBOX rows for retro.py --agent)
     │            │ skill feedback ────►│ skills/<s>/LEARNINGS.md │
     │            │ procedures ────────►│ BACKLOG (seen +1)       │
     │            │ Albert's corrections►│ MEMORY + QUEUE          │
@@ -28,12 +28,16 @@ Each retro is processed exactly once (its id goes in `learning/processed.txt`):
 | skill_feedback | `.claude/skills/<s>/LEARNINGS.md` | any `fail` → QUEUE **urgent**; 3+ unapplied lessons → QUEUE update |
 | procedures | `.claude/skills/BACKLOG.md` seen-count | seen 2+ times → QUEUE promote to skill |
 | corrections | MEMORY → "Corrections from Albert" | the same correction 2+ times → QUEUE urgent (a rule is missing) |
-| guardrail_ideas | QUEUE | always |
+| guardrail_ideas | `learning/GUARDRAIL_IDEAS.md` and one `evals/INBOX.md` row each (the line names its row) | the row's due date; a closed row = the idea is done |
+| agents (`retro.py --agent NAME`) | the owner of the retro's INBOX rows (gotchas, and corrections or ideas with no `<agent>:` in front) | as above |
 | scope: general | `learning/UPSTREAM.md` | flows back to the template repo (`scripts/upstream.sh`) |
 
-## 3. Apply: skill-smith works the QUEUE
-- **Urgent** items (a skill failed, or a repeated correction) are fixed in the SAME session. The Stop hook asks once.
-- Other items are batched: the nightly `learn.yml` workflow runs skill-smith in the cloud and opens a PR "learning: skill updates", or the work happens at `/learn` or in weekly maintenance.
+## 3. Apply: the queue is worked in session (said plainly, 17 Dec 2026)
+- **Nothing works this queue unattended.** `learn.yml` runs nightly, digests retros and, because the repo has no `ANTHROPIC_API_KEY` secret, only posts the QUEUE in a
+  GitHub issue; its skill-smith step never runs. The coach works the queue and `evals/INBOX.md` in a session (weekly, `ops/SCHEDULES.md`; at once when a row is OVERDUE).
+- **Urgent** items (a skill failed, a repeated correction, an overdue INBOX row) are fixed in the SAME session. The Stop hook asks once (in a cloud chat no hook runs: `bash scripts/session.sh end`).
+- **Batched** items wait for the coach's pass; `learn.py` prints how many there are and the oldest date (`... N batched (oldest YYYY-MM-DD)`), so an old pile is visible.
+- Guardrail ideas are one ledger: each line in `learning/GUARDRAIL_IDEAS.md` names its INBOX row; a closed row (check, duplicate, dropped) means done, and the queue lists only ideas with no row.
 - Every change is a version bump, a test case run, `last_verified` updated, the LEARNINGS lines marked `applied in vX`, and a changelog line.
 
 ## 4. Verify: the loop must not rot
@@ -65,7 +69,7 @@ because a lesson held by words stayed words. What replaces that, all by `scripts
 - **Albert's words are filed as his only with proof.** `--correction-from` has no default; `albert` also needs `--source PATH:LINE` naming a repo file that quotes the words, and `learn.py`
   checks they are there (`--verify-corrections` re-checks them all). Anything else goes to "What Albert said, in our words" or "Not from Albert" in `memory/CORRECTIONS.md`.
 - **Every `evals/INBOX.md` row has a due date (filed + 7 days) and one status:** open, check (the id of a test or golden case that fails without the fix, `evals.py inbox close`),
-  duplicate, or dropped (reason and who decided). An open row past its date is OVERDUE and Urgent in the queue. `python3 scripts/evals.py inbox --count` prints `inbox: N open, M overdue`.
+  duplicate, or dropped (reason and who decided). An open row past its date is OVERDUE and Urgent in the queue. `python3 scripts/evals.py inbox --count` prints `inbox: N open, M overdue, K due in 3 days`.
   A sentence in a prompt or an agent file is not a check. A lesson already a row (same flaw id, or strongly overlapping words) is not collected again.
 - **The lesson cards (`learning/agents/<agent>.md`) are generated** (`python3 scripts/evals.py cards --write`; at most 12 lines; the agent's own failures first, each with the command that now
   prevents it or "no check yet"; the showrunner's own failures are in `learning/agent_failures.yaml`). `cards --check` and `lessons --check` fail when a committed file differs from a fresh build.

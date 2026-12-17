@@ -1,0 +1,22 @@
+# Answers to the FORM? lines of audits/2026-12-17_listen_close.md (close listen, medium.en), written 17 Dec 2026 by the showrunner's re-listen (status.md section 9).
+# Read by pipeline/qa/contract_check.py (LISTEN-BODY). One line per value. `sha` = the body timings stamp of that report: after a re-voice the answers stop counting.
+
+- t0: "7:23.2"
+  heard: "NVIDIA reported that year's results on the 22nd of February, 2023"
+  reason: "re-heard on the finished v2 video (phone-720p, 7:42-7:58) with medium.en and word times: the 22nd of February 2023 is said ('the' 0.77 s, 'of' 0.96 s); the FORM? came from the close clip cut at the sentence edge"
+  sha: "93ef050f070eef68"
+
+- t0: "0:24.6"
+  heard: "Chris Malachowski"
+  reason: "a spelling variant of correct speech: medium.en writes Malachowsky as Malachowski; listed in pipeline/voice/spoken_forms.py VARIANTS"
+  sha: "93ef050f070eef68"
+
+- t0: "4:24.5"
+  heard: "Alex Krzyzewski"
+  reason: "a spelling variant of correct speech: medium.en writes Krizhevsky as Krzyzewski; listed in pipeline/voice/spoken_forms.py VARIANTS"
+  sha: "93ef050f070eef68"
+
+- t0: "8:25.9"
+  heard: "after Kuda in 2006"
+  reason: "a spelling variant of correct speech: medium.en writes CUDA as Kuda (the retaken passage 57 says CUDA; 'cootie' was the old fault and is not listed); VARIANTS in spoken_forms.py"
+  sha: "93ef050f070eef68"

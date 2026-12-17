@@ -17,13 +17,16 @@ usage:
   python3 scripts/evals.py inbox [--count]       the coach inbox: every row has a due date (filed + 7 days) and one status: open, check (the id of the test
                                                  or golden case that now catches it), duplicate (of another row) or dropped (reason + who decided).
                                                  An open row past its date is OVERDUE. Exit code 0 always (a date must never turn the automatic checks
-                                                 red by itself). --count prints ONE line: "inbox: N open, M overdue"
+                                                 red by itself). --count prints ONE line: "inbox: N open, M overdue, K due in 3 days" (scripts/state.py show prints it).
+                                                 The listing also names open rows no specialist owns (PROBLEM) and open rows whose flaw id has a fix in
+                                                 learning/RESOLVED.md dated on or after the row (CANDIDATE: reported, never closed by itself)
   python3 scripts/evals.py inbox close iNNN --check golden:SET/CASE|test:tests/FILE.py --failed-without "how you showed it fails without the fix"
   python3 scripts/evals.py inbox dup iNNN --of iMMM
   python3 scripts/evals.py inbox drop iNNN --reason "..." --by WHO
   python3 scripts/evals.py lessons [--write|--check]   (--check fails when evals/LESSONS_INDEX.md differs from a fresh build; it never writes)
   python3 scripts/evals.py cards [--write|--check]     one lesson card per agent (learning/agents/<agent>.md, at most 12 lines, no clock time);
-                                                 --check fails when a committed card differs from a fresh build
+                                                 --check fails when a committed card differs from a fresh build, or when an open INBOX row's agent
+                                                 is '-' or not a specialist in evals/levels.yaml (no card would show it)
   (reviews are logged by scripts/review.py save; `log` accepts every agent that has a file in .claude/agents/)
 
 A golden case is one line of YAML: the input, what must happen, and the lesson it came from. Code graders only here;
@@ -188,11 +191,14 @@ def _tool_ties(tool, n, flaws=()):
     return any(pat.search(t) or any(re.search(rf'\b{fl}\b', t) for fl in flaws) for t in texts)
 
 
+LOOP_FILES = ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py', 'test_learn_loop_owners.py')     # the learning loop itself: never counted as a check of a lesson
+
+
 def _named_by_any_tool(n):
     """The first tool or test file whose own text names pilot lesson n ('pilot lesson 31', 'PILOT_LESSONS 59, 60', 'PL 18')."""
     pat = re.compile(rf'(?:PILOT_LESSONS|pilot lessons?|\bPL)\W{{0,3}}(?:rows?\W{{0,3}})?(?:[\d,/ and-]*[^\d])?\b{n}\b', re.I)
     for f in list((ROOT / 'pipeline').glob('**/*.py')) + list((ROOT / 'scripts').glob('*.py')) + list((ROOT / 'tests').glob('*.py')):
-        if f.name == 'evals.py': continue
+        if f.name in LOOP_FILES: continue                     # the loop's own scripts and tests name lesson ids as examples; they hold no lesson
         if pat.search(f.read_text(errors='ignore')): return f.name
     return None
 
@@ -337,8 +343,20 @@ def similar(a, b):
     return (n >= 3 and r >= 0.5) or (n >= 2 and r >= 0.66)
 
 
+FLAW_RE = re.compile(r'\b(?:PL|[A-Z])\d{1,3}\b')                    # F29, P26, V14 ... and PL69 (a PILOT_LESSONS row; 17 Dec 2026: PL ids were missed)
+_PL_WORDS = re.compile(r'\bPILOT_LESSONS(?:\.md)?(?:\s+rows?)?\s+(\d{1,3})\b')
+
+
 def flaw_set(text):
-    return {m for m in re.findall(r'\b[A-Z]\d{1,3}\b', text or '') if m not in ('A1', 'A2', 'A3')}
+    """Every flaw id in a text: a letter and 1-3 digits (F29, N20) or PL<n>; the words 'PILOT_LESSONS 76' / 'PILOT_LESSONS.md row 76' count as PL76."""
+    t = _PL_WORDS.sub(lambda m: 'PL' + m.group(1), text or '')
+    return {m for m in FLAW_RE.findall(t) if m not in ('A1', 'A2', 'A3')}
+
+
+def _id_pattern(i):
+    """A regex that finds one flaw id in a file: PL76 also as 'PILOT_LESSONS 76' or 'PILOT_LESSONS.md row 76' (how the tools and tests name a lesson row)."""
+    if i.startswith('PL'): return re.compile(rf'\b{i}\b|\bPILOT_LESSONS(?:\.md)?(?:\s+rows?)?\s+{i[2:]}\b')
+    return re.compile(rf'\b{i}\b')
 
 
 def _due_of(date_s):
@@ -416,15 +434,74 @@ def find_existing(suggestion, flaw='NEW'):
     return None
 
 
-def inbox_add(source, agent, suggestion, flaw='NEW', status='open'):
-    """One new INBOX row (with its due date); None (nothing written) when the lesson is already a row (same words, same flaw id, or a strong word overlap). -> the new id."""
+def inbox_add(source, agent, suggestion, flaw='NEW', status='open', due=None, seen=''):
+    """One new INBOX row (with its due date: filed + 7 days unless `due` is given); None (nothing written) when the lesson is already a row (same words, same flaw id,
+    or a strong word overlap). -> the new id."""
     if find_existing(suggestion, flaw): return None
     pre, rows = _inbox_split()
     nxt = max([int(r['id'][1:]) for r in rows] + [0]) + 1
     today = clock.today().isoformat()
-    rows.append(dict(id=f'i{nxt:03d}', date=today, source=source, agent=agent, suggestion=suggestion.strip(), flaw=flaw, seen='', status=status, due=_due_of(today)))
+    rows.append(dict(id=f'i{nxt:03d}', date=today, source=source, agent=agent or '-', suggestion=suggestion.strip(), flaw=flaw, seen=seen, status=status, due=due or _due_of(today)))
     _inbox_write(pre, rows)
     return f'i{nxt:03d}'
+
+
+RESOLVED = ROOT / 'learning/RESOLVED.md'
+DUE_SOON_DAYS = 3
+
+
+def resolved_dates():
+    """learning/RESOLVED.md as {flaw id: the LATEST date a fix was recorded} (lines '- <id> :: <where> :: <date>'; a flaw fixed twice counts its later fix)."""
+    out = {}
+    for l in (RESOLVED.read_text().splitlines() if RESOLVED.exists() else []):
+        parts = [x.strip() for x in l[2:].split('::')] if l.startswith('- ') else []
+        if len(parts) >= 3 and re.fullmatch(r'\d{4}-\d\d-\d\d', parts[2]) and FLAW_RE.fullmatch(parts[0].upper()):
+            out[parts[0].upper()] = max(out.get(parts[0].upper(), ''), parts[2])
+    return out
+
+
+def duplicate_candidates(rows=None):
+    """Open rows whose flaw id has a fix in learning/RESOLVED.md dated on or after the row's own date: probably handled by that fix.
+    REPORTED only (inbox, learn.py's queue); a person closes them (inbox dup / close / drop), never this function. -> [(row, flaw id, fix date)]."""
+    fixed = resolved_dates(); out = []
+    for r in (rows if rows is not None else _inbox_rows()):
+        if status_kind(r['status']) != 'open': continue
+        for i in sorted(flaw_set(r['flaw'])):
+            if i in fixed and fixed[i] >= (r['date'] or '9999'): out.append((r, i, fixed[i])); break
+    return out
+
+
+def due_soon(today=None, days=DUE_SOON_DAYS, rows=None):
+    """Open rows not yet overdue whose due date falls within the next `days` days (today included). For the state summary (scripts/state.py reads
+    the `inbox --count` line, which now carries this count)."""
+    today = today or clock.today(); out = []
+    for r in (rows if rows is not None else _inbox_rows()):
+        if status_kind(r['status']) != 'open': continue
+        try: due = datetime.date.fromisoformat(r['due'] or _due_of(r['date']))
+        except ValueError: continue
+        if today <= due <= today + datetime.timedelta(days=days): out.append(r)
+    return out
+
+
+def specialists():
+    """The specialist agents: the names in evals/levels.yaml (an INBOX row, a retro's --agent and a card are owned by one of these)."""
+    import yaml
+    return set((yaml.safe_load(LEVELS.read_text()) or {}).get('agents') or {}) if LEVELS.exists() else set()
+
+
+def agent_of_text(text, default='-'):
+    """The agent a lesson names in front: 'showrunner: never ...' -> 'showrunner'; 'cold-reviewer and scriptwriter: ...' -> 'cold-reviewer'. Only a specialist
+    in evals/levels.yaml counts; anything else -> default."""
+    m = re.match(r'^\s*\[?([a-z][a-z-]*)\]?(?:\s+and\s+[a-z][a-z-]*)?\s*:', text or '')
+    return m.group(1) if m and m.group(1) in specialists() else default
+
+
+def agent_problems(rows=None):
+    """Open rows that no specialist owns: agent '-' or a name that is not in evals/levels.yaml. `cards --check` fails on any (17 Dec 2026: 14 rows sat with agent '-',
+    so no lesson card showed them and no agent ever read them). -> lines."""
+    team = specialists()
+    return [f"{r['id']}: open row with agent {r['agent'] or '-'!r}, which is not a specialist in evals/levels.yaml: give it the agent it is about (edit the agent column)"
+            for r in (rows if rows is not None else _inbox_rows()) if status_kind(r['status']) == 'open' and (r['agent'] or '-') not in team]
 
 
 def inbox_state(today=None):
@@ -457,14 +534,16 @@ def inbox_edit(rid, status):
 
 def inbox(count_only=False):
     """Open rows with their due date; an open row past its date is OVERDUE. Exit code 0 always: a date alone must never turn an automatic check red."""
-    today = clock.today(); openr, over, bad = inbox_state(today)
-    print(f'inbox: {len(openr)} open, {len(over)} overdue')
+    today = clock.today(); openr, over, bad = inbox_state(today); soon = due_soon(today)
+    print(f'inbox: {len(openr)} open, {len(over)} overdue, {len(soon)} due in {DUE_SOON_DAYS} days')
     if count_only: return 0
     over_ids = {r['id'] for r in over}
     for r in sorted(openr, key=lambda x: x['due'] or ''):
         due = r['due'] or _due_of(r['date'])
         print(f"  {r['id']}  due {due} {'OVERDUE ' if r['id'] in over_ids else ''}{r['agent']:16} {r['flaw'][:12]:12} {r['suggestion'][:90]}")
     for b in bad: print('  PROBLEM ' + b)
+    for b in agent_problems(): print('  PROBLEM ' + b)
+    for r, i, d in duplicate_candidates(): print(f"  CANDIDATE {r['id']}: {i} has a fix in learning/RESOLVED.md dated {d}, on or after this row ({r['date']}): if that fix covers it, `inbox dup` / `inbox close` it; if not, say why in the row")
     if over: print('  An overdue row gets a check (inbox close ... --check ... --failed-without ...), is marked a duplicate, or is dropped with the reason and who decided; never left.')
     return 0
 
@@ -549,15 +628,25 @@ def scorecard():
 # ---------- one lesson card per agent ----------
 def catchers(flaw):
     """The files that now name a flaw id as a check, a golden case or a gate: -> sorted file names, [] when only words hold it."""
-    ids = re.findall(r'\b[A-Z]\d{1,3}\b', flaw or '')
+    ids = sorted(flaw_set(flaw))
     if not ids: return None
+    pats = [_id_pattern(i) for i in ids]
     files = list((ROOT / 'pipeline/qa').glob('*.py')) + list((ROOT / 'scripts').glob('*.py')) + list(GOLD.glob('*.yaml')) + list((ROOT / 'tests').glob('*.py')) + list((ROOT / 'pipeline/qa').glob('*.tsv'))
     hit = set()
     for f in files:
-        if f.name in ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py'): continue          # the loop's own scripts mention ids in their help text; they catch nothing
+        if f.name in LOOP_FILES: continue          # the loop's own scripts mention ids in their help text; they catch nothing
         t = f.read_text(errors='ignore')
-        if any(re.search(rf'\b{i}\b', t) for i in ids): hit.add(f.name)
+        if any(p.search(t) for p in pats): hit.add(f.name)
     return sorted(hit)
+
+
+def clip(text, n):
+    """Text cut to at most n characters at a word boundary, with '...' when cut (17 Dec 2026: card lines were cut mid-word)."""
+    t = ' '.join((text or '').split())
+    if len(t) <= n: return t
+    cut = t[:n - 3].rstrip()
+    if ' ' in cut and not t[n - 3:n - 2].isspace(): cut = cut.rsplit(' ', 1)[0]
+    return cut.rstrip(' ,;:(') + '...'
 
 
 AGENT_FAILURES = ROOT / 'learning/agent_failures.yaml'
@@ -577,11 +666,11 @@ def _card_text(a, rows, ib, failures):
             fid = r['flaw'].split('(')[0].strip() or 'NEW'
             if kind == 'check': tail = f"check: {check_id(r['status']) or 'unreadable'}"
             else: tail = 'no check yet'
-            items.append(f"- {r['id']} {fid}: {r['suggestion'][:100].rstrip()} -> {tail}")
+            items.append(f"- {r['id']} {fid}: {clip(r['suggestion'], 100)} -> {tail}")
     for r in sorted(rows, key=lambda x: x['date']):
         if r['agent'] == a and int(r['escaped'] or 0) and r['found_by'] == 'Albert':
             c = catchers(r['note']); fid = ' '.join(sorted(flaw_set(r['note']))) or 'NEW'
-            items.append(f"- Albert {r['date']} {fid}: {r['note'][:90].rstrip()} -> " + ('no check yet' if not c else 'caught by: ' + ', '.join(c[:3])))
+            items.append(f"- Albert {r['date']} {fid}: {clip(r['note'], 90)} -> " + ('no check yet' if not c else 'caught by: ' + ', '.join(c[:3])))
     L = [f'# Lesson card: {a} (generated by `python3 scripts/evals.py cards --write`; do not edit by hand)',
          'Read with your row in `channel/AGENT_STANDARDS.md`. Your own failures first; each line ends with what catches it.']
     room = CARD_MAX_LINES - len(L)
@@ -607,8 +696,11 @@ def cards(write=False, check=False):
         if not f.is_file() or f.read_text() != text:
             changed.append(f'{a}.md')
             if write: outdir.mkdir(parents=True, exist_ok=True); f.write_text(text)
+    owners = agent_problems()
+    for b in owners: print('evals cards: ' + b)
     if check:
         if changed: print('lesson cards differ from a fresh build (' + ', '.join(changed) + '): run python3 scripts/evals.py cards --write'); return 1
+        if owners: print(f'{len(owners)} open INBOX row(s) have no specialist, so no lesson card shows them: fix the agent column in evals/INBOX.md'); return 1
         print(f'{len(fresh)} lesson cards are current'); return 0
     print(f'{"wrote" if write else "would write"} {len(changed)} of {len(fresh)} cards in learning/agents/ ({"unchanged cards are not touched" if write else "run with --write"})')
     return 0

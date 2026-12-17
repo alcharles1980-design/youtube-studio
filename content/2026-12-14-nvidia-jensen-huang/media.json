@@ -27,7 +27,32 @@
       "what": "STALE, not current: body narration made 14 Dec 07:10 from an earlier script draft (863.5 s); the script has changed since, re-voice before use",
       "sha256": "277097c42ce868531f41e770d69e43028d5abd198e1aec9ae5b3b48dfdde7e15",
       "size": 82896290
+    },
+    "previews/full-v2-upload-1080p.mp4": {
+      "what": "full video v2 (dates and CUDA re-voiced), 1080p upload copy, 17 Dec 2026; the film Albert watched",
+      "sha256": "80d06ab3a5a5182c629130a3721f71b78125c2dba9d39dfb5cadba8f5532691e",
+      "size": 390210559
+    },
+    "previews/full-v2-phone-720p.mp4": {
+      "what": "full video v2, 720p phone copy, 17 Dec 2026",
+      "sha256": "f8cf16463674b9d1a3252ce053943a11c8e0957390b79feebde667318d85d5e5",
+      "size": 50852290
+    },
+    "previews/full-v2-final_check.md": {
+      "what": "final-file check of full video v2 (WORK/final_check.md), 17 Dec 2026",
+      "sha256": "29ac6b1819feb55e7e38ed6672b248c3d70d9c50f0c0ced32d71d27010d449c7",
+      "size": 1267
+    },
+    "voice/body.wav": {
+      "what": "body narration, current (joined passages, dates and CUDA re-voiced 17 Dec 2026; the body of full video v2); body_sentences.json sha256 93ef050f070e",
+      "sha256": "7e67990aec09f9dd0115a1f621bb5774266ee28235b06c1a3d8eb0c07eedddb3",
+      "size": 75287430
+    },
+    "voice/picks/v2/": {
+      "what": "folder of 75 files (the picked passage wavs wav/000-072 and takes_v1.json, retake_takes.json) of the v2 voice; sha256 is that of the manifest \"path size sha256\" lines (sorted), per-file sha256 from Hugging Face",
+      "sha256": "240f52970d8bc63720cfb7cbbf63b34ea516c38a96a0cc11df1792dfa68811bb",
+      "size": 71950004
     }
   },
-  "note": "Uploaded 14 Dec 2026 (review 05 fix C). Entries are {what, sha256, size}: scripts/pre_albert.py will not pass a video unless its sha256 is listed here and the same bytes are on Hugging Face. The body narration is NOT current: voice/stale/body_draft4.wav is the first-draft voice kept only so it is not lost; the real body is voiced after the script is final. The rebuilt hook inputs (voice/hook_joined_inputs.tar) rebuild hook.wav with pipeline/voice/assemble_joined.py (README, Joined passages)."
+  "note": "Uploaded 14 Dec 2026 (review 05 fix C). Entries are {what, sha256, size}: scripts/pre_albert.py will not pass a video unless its sha256 is listed here and the same bytes are on Hugging Face. The body narration is NOT current: voice/stale/body_draft4.wav is the first-draft voice kept only so it is not lost; the real body is voiced after the script is final. The rebuilt hook inputs (voice/hook_joined_inputs.tar) rebuild hook.wav with pipeline/voice/assemble_joined.py (README, Joined passages). Updated 17 Dec 2026: full video v2 (previews/full-v2-*), the current body.wav and the v2 pick folder are listed; new previews go through scripts/deliver.py."
 }

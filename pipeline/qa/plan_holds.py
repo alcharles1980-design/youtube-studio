@@ -6,7 +6,8 @@ finished file, after a 40-minute render. This check needs no browser and no rend
 them: a new paragraph (new background), a step's objects at the start of their sentence, and a `frac` object that far into
 its sentence. The gap from one change to the next is the estimated time a picture stays on screen.
 
-  into a chapter break (the next change is a chapter's first paragraph): FAIL at 8 s or more, WARN at 5 s or more
+  into a chapter break (the next change is a chapter's first paragraph): FAIL at 4.5 s or more, WARN at 3.5 s or more (17 Dec 2026: final_check marks HIGH at 5.0 s
+  and the plan's estimate runs about 0.4 s off, so the old 8 s limit let a 5 s hold through)
   anywhere else: WARN at 8 s or more (final_check's MEDIUM); 5-8 s is listed as LOW (printed, not a warning)
 
 Not counted as a change: a source line (`src`), the R1 pulse inside a long sentence, and an object drawn again where the
@@ -20,7 +21,8 @@ usage: python3 pipeline/qa/plan_holds.py content/<folder>        exit 1 on a FAI
 Called by contract_check.py --stage render (HOLDS lines) and by render_video.py before it films the body."""
 import json, pathlib, runpy, sys
 
-FAIL_AT, WARN_AT, OTHER_WARN_AT = 8.0, 5.0, 8.0
+FAIL_AT, WARN_AT, OTHER_WARN_AT = 4.5, 3.5, 8.0      # FAIL_AT / WARN_AT: into a chapter break. LOW_AT: the list of 5-8 s holds inside a chapter
+LOW_AT = 5.0
 MAIN = ('big', 't', 'a', 'v', 'q', 'n', 'title', 'items', 'pct')   # the words that make it a new picture (a new kicker alone does not)
 WEAK = {'src'}                       # too small to read as a new picture
 END_SKIP = 30.0                      # the end card is meant to hold (final_check skips the last 30 s too)
@@ -58,7 +60,7 @@ def holds(spec, rows, hook_p, hook_s=0.0):
     for a, b in zip(ev, ev[1:] + [end]):
         if b > end - END_SKIP: continue
         span = b - a; into = any(abs(b - c) < 1e-3 for c in chap)
-        lvl = ('FAIL' if span >= FAIL_AT else 'WARN' if span >= WARN_AT else None) if into else ('WARN' if span >= OTHER_WARN_AT else 'LOW' if span >= WARN_AT else None)
+        lvl = ('FAIL' if span >= FAIL_AT else 'WARN' if span >= WARN_AT else None) if into else ('WARN' if span >= OTHER_WARN_AT else 'LOW' if span >= LOW_AT else None)
         if lvl: out.append(dict(level=lvl, t0=round(hook_s + a, 1), t1=round(hook_s + b, 1), span=round(span, 1), into_chapter=into))
     out.sort(key=lambda h: (['FAIL', 'WARN', 'LOW'].index(h['level']), -h['span']))
     return out

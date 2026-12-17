@@ -1,0 +1,13 @@
+# Pre-render seam and hold check
+
+Body page 788.3 s after a 25.2 s hook; 73 paragraphs, 8 chapter breaks.
+
+**Hold map: 0 HIGH, 0 MEDIUM, 4 LOW** (nothing new on screen for 5 s+, the same measure as final_check.py; HIGH = runs into a chapter start)
+
+| Sev. | Time | Span | Paragraph (spec index) | Fix |
+|---|---|---|---|---|
+| LOW | 1:32.8-1:37.8 | 5.0 s | 7 | add an overlay step or a `frac` reveal in that sentence (R1, P20) |
+| LOW | 3:13.0-3:18.0 | 5.0 s | 15 | add an overlay step or a `frac` reveal in that sentence (R1, P20) |
+| LOW | 7:38.8-7:46.0 | 7.2 s | 40 | add an overlay step or a `frac` reveal in that sentence (R1, P20) |
+| LOW | 11:55.0-12:00.8 | 5.8 s | 67 | add an overlay step or a `frac` reveal in that sentence (R1, P20) |
+seam 0
