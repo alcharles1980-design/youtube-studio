@@ -17,6 +17,7 @@ Status: building
 - 15 Dec 2026 (night 2, run from the scheduled task at 03:10 ET): 8 more parts written (22 of 34 done, 11 videos complete); 20 requests used, 5 failed tries when the model said it was busy. 12 parts left: one more night.
 
 - 16 Dec 2026 (night 3): only 3 more parts (25 of 34 done, 12 videos complete); the model was busy most of the night (19 failed tries). 9 parts left.
+- 17 Dec 2026 (night 4): 0 parts; the free model was busy all run ("spikes in demand", every try failed). Still 25 of 34 done, 9 left. Night 5 scheduled 18 Dec 08:10 UTC.
 
 ## Next step
 - After the allowance renews (08:00 UTC): `python3 pipeline/research/watch_notes.py run research/structure/sample_A.csv --out research/structure/notes/A --max 20` in this folder; commit and push; when 0 parts are left, step 2.
