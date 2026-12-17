@@ -114,6 +114,7 @@ try:
 
     # a repeat the gate log records ("repeat-of:"): Urgent while no check or golden case names the flaw id
     reset(); (S / 'scripts/zz_check.py').write_text('# Q77 is held by this check\n')
+    with open(S / 'channel/SCRIPT_FLAWS.md', 'a') as fh: fh.write('\n| Z98 | made-up flaw for this test | x | y | z |\n| Q77 | made-up flaw for this test | x | y | z |\n')   # since 17 Dec 2026 only ids that exist count
     (S / 'evals/gate_log.csv').write_text('date,video,section,agent,rounds,first_pass,escaped,found_by,note\n'
         '2026-12-14,v,s,voice-producer,,,1,Albert,"opening v1: not joined up (Z98); repeat-of: PL 24"\n2026-12-14,v,s,voice-producer,,,1,Albert,"opening: bad intro (Q77); repeat-of: PL 3"\n')
     run('scripts/learn.py'); u = queue_urgent()
@@ -135,18 +136,19 @@ try:
     (S / 'content/y/handoff/3-fact-checker-to-x.md').write_text('a\nSuggestion: caption font should be bigger on phones\n')
     r = run('scripts/learn.py'); t = inbox.read_text()
     ok('flag every first claim' not in t, 'a suggestion with an existing flaw id is not collected again')
-    ok('each first-time claim at quarter level' not in t, 'a reworded suggestion (strong word overlap) is not collected again')
+    ok(re.search(r'\| i003 \|[^\n]*each first-time claim at quarter level[^\n]*\| near i001 \|', t) and re.search(r'\| i001 \|[^\n]*\| seen \+1, near i003 \|', t),
+       'a reworded suggestion (word overlap only) is filed, marked near i001, and i001 is marked seen +1 (17 Dec 2026: never dropped on wording alone): ' + t[-700:])
     ok('caption font should be bigger' in t, 'a different suggestion is collected')
     new_row = [l for l in t.splitlines() if 'caption font' in l][0]
     due = new_row.strip().strip('|').split(' | ')[-1].strip()
     ok(re.fullmatch(r'\d{4}-\d\d-\d\d', due) and 6 <= (datetime.date.fromisoformat(due) - clock.today()).days <= 8, f'a new row gets a due date of filed + 7 days (got {due})')
-    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 2 open, 1 overdue, 0 due in 3 days', 'the new row is open and not overdue: ' + r.stdout.strip())
+    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 3 open, 1 overdue, 0 due in 3 days', 'the new rows are open and not overdue: ' + r.stdout.strip())
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'test:tests/nope.py', '--failed-without', 'removed it and the test failed'); ok(r.returncode != 0, 'close refuses a test file that does not exist')
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'golden:ai_tells/zzz99', '--failed-without', 'removed it and the case failed'); ok(r.returncode != 0, 'close refuses a golden case that does not exist')
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'test:tests/test_learn_flow.py'); ok(r.returncode != 0, 'close refuses a check with no "failed without the fix" line')
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'test:tests/test_learn_flow.py', '--failed-without', 'removed the feature, the test went red'); ok(r.returncode == 0, 'close accepts a real test with the proof line: ' + r.stderr[-120:])
     r = run('scripts/evals.py', 'inbox', 'drop', 'i001', '--reason', 'x'); ok(r.returncode != 0, 'drop needs the reason and who decided')
-    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 1 open, 0 overdue, 0 due in 3 days', 'a closed row is no longer open or overdue: ' + r.stdout.strip())
+    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 2 open, 0 overdue, 0 due in 3 days', 'a closed row is no longer open or overdue: ' + r.stdout.strip())
     inbox.write_text(inbox.read_text().replace('test:tests/test_learn_flow.py (failed', 'test:tests/gone.py (failed'))
     r = run('scripts/evals.py', 'inbox'); ok('PROBLEM' in r.stdout and 'i001' in r.stdout, 'a check row whose id does not exist is reported as a problem')
     run('scripts/learn.py'); ok('inbox: i001' in queue_urgent(), 'and it is Urgent in the queue')

@@ -7,7 +7,7 @@ folder from content/_template/, marks the topic's row and rewrites content/BOARD
 
 usage:
   python3 scripts/engine.py check [--json]         exit 0 no STOP; 3 every STOP is listed (an OPEN ask in ops/asks.yaml names that video AND its `covers` phrase is in that box); 1 a STOP that is not listed; 2 the engine itself failed (reason on stderr). Contract: ops/CONTRACT_check_json in this file's header below.
-  python3 scripts/engine.py brief [FOLDER]        the brief for the next step: Albert's direction, the box, what to read, the flaws page, the last handoff note
+  python3 scripts/engine.py brief [AGENT] [FOLDER]   the brief for the next step (FOLDER may be written content/<folder>/): Albert's direction, the box, what to read, the flaws page, the last handoff note
   python3 scripts/engine.py board [--write | --check] [--json]   every video: stage, next step, who; the topic queue
   python3 scripts/engine.py next [--json] [--free]   the one next action for an agent, and what is waiting on Albert now
                                                   (--free: leave out videos another agent holds on an unmerged video/ branch)
@@ -423,10 +423,15 @@ def doc_for(title):
 # the box text picks the one agent for THIS box; the section title alone names all three.
 OPENING_BOXES = [(r'hook lines|hook voiced|voiced|prep_lines|say\.py|listen_check|hook_gaps|hook_mix', 'voice-producer'),
                  (r'hook_page|montage|stills of every hook chart', 'art-director')]
+# Section 12's "Lessons written back" box writes MEMORY/DECISIONS/PILOT_LESSONS rows and runs the retro: the analyst may not write those, so it is the showrunner's (17 Dec 2026, review).
+BOX_OWNERS = [(r'lessons written back', 'showrunner')]
 
 
 def agent_for(title, text=''):
     t = title.lower()
+    if text:
+        mine = next((a for rx, a in BOX_OWNERS if re.search(rx, text, re.I)), '')
+        if mine: return mine
     if 'opening' in t and text:
         one = next((a for rx, a in OPENING_BOXES if re.search(rx, text, re.I)), 'render-engineer')
         return one
@@ -504,7 +509,7 @@ def stage_evidence(v):
     try: files = json.load(open(v / 'media.json')).get('files', {}) if (v / 'media.json').is_file() else {}
     except (ValueError, AttributeError): files = {}
     for k in sorted(files if isinstance(files, dict) else []):
-        if re.search(r'^voice/picks/', k): out.append((7, f'media.json {k} (picked voice takes)'))
+        if re.search(r'^voice/picks/(?!hook)', k): out.append((7, f'media.json {k} (picked voice takes)'))
         elif re.search(r'previews/full-|renders/full', k): out.append((9, f'media.json {k} (a full render)'))
         elif re.search(r'previews/opening', k): out.append((4.5, f'media.json {k} (an opening test)'))
     return out
@@ -514,7 +519,8 @@ def behind_work(v, first_open):
     """-> dict(label, title, files) when files of a later stage exist but the first open box is in an earlier section, else None."""
     ev = [(s, d) for s, d in stage_evidence(v) if first_open['sec'] < s]
     if not ev: return None
-    return dict(label=first_open['label'], title=first_open['title'], files=[d for _, d in ev][:4], later=max(s for s, _ in ev))
+    ev.sort(key=lambda x: -x[0])      # the latest section first, so the files shown are the furthest-ahead ones (17 Dec 2026 review)
+    return dict(label=first_open['label'], title=first_open['title'], files=[d for _, d in ev][:4], count=len(ev), later=ev[0][0])
 
 
 def video_state(v):
@@ -545,6 +551,8 @@ def video_state(v):
             problems.append(f'approval ticked without Albert\'s word in the form {ALBERT_FORM}: "{b["text"][:70]}"'); pboxes.append(b['text'])
     out['hand_words'] = hand_words(v)
     out['behind'] = behind_work(v, opened[0]) if opened else None
+    # (17 Dec 2026) the open boxes of that first open section, so an ask about any of them (e.g. the rounds decision that keeps the section's check failing) can list the STOP
+    out['behind_box'] = ' || '.join(b['text'] for b in opened if b['label'] == opened[0]['label']) if opened else ''
     keys = [re.sub(r'[^a-z0-9]+', ' ', m.group(0).lower()).strip() for b in boxes if b['albert'] and b['state'] == 'open' for m in [re.search(r'\*\*Albert[^*]*\*\*', ALBERT_WORD.sub('', b['text']))] if m]
     out['dup_approvals'] = sorted({k for k in keys if keys.count(k) > 1 and 'approv' in k})      # "Albert said yes" boxes differ by what they say yes to; an "approved the opening" named twice is one ask
     out['drift_missing'], out['drift_audits'] = status_drift(v, boxes)
@@ -838,7 +846,7 @@ def brake_items(snap, today=None):
         if v.get('due') and v['due'] < today.isoformat(): add('WARN', 'after-upload-due', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}", v['folder'], v.get('box', ''))
     for v in snap['videos']:
         b = v.get('behind')
-        if b: add('STOP', 'status-behind-the-work', f"{v['folder']}: status behind the work: {len(b['files'])} file(s) of a later stage exist ({'; '.join(b['files'][:2])}) but the first open box is in section {b['label']} ({b['title'][:50]}): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done", v['folder'])
+        if b: add('STOP', 'status-behind-the-work', f"{v['folder']}: status behind the work: {b.get('count', len(b['files']))} file(s) of a later stage exist ({'; '.join(b['files'][:2])}) but the first open box is in section {b['label']} ({b['title'][:50]}): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done", v['folder'], v.get('behind_box') or v.get('box', ''))
     for v in snap['videos']:
         for k in v.get('dup_approvals', []): add('WARN', 'duplicate-approval', f"{v['folder']}: two open boxes ask for the same approval (\"{k}\"): keep one, mark the other [~] with a pointer", v['folder'])
         if not v.get('open'): continue                      # a finished video is not kept up to date
@@ -865,7 +873,7 @@ def listed_ask(item, asks):
         # (17 Dec 2026) the status page lags the work only because a box waits on Albert's decision: listed by an open ask that names the
         # video and carries `stop: "status-behind-the-work"`. The video stays HELD; only the exit code says the STOP is known and asked.
         for a in asks:
-            if a['status'] == 'open' and a.get('stop') == 'status-behind-the-work' and a.get('video') == item['video']: return a['id']
+            if a['status'] == 'open' and a.get('stop') == 'status-behind-the-work' and a.get('video') == item['video'] and a.get('covers') and a['covers'] in item.get('box', ''): return a['id']
         return ''
     if item['level'] == 'STOP' and item.get('code') in ('month-budget', 'video-budget', 'wip-limit'):
         # (17 Dec 2026) a money or work-in-progress brake is Albert's to lift: listed by an open ask carrying `stop: "<this code>"` (and naming the video, when the
@@ -1008,7 +1016,7 @@ def brief(snap, args):
     No folder named: the video next_action() would offer (a held video is never offered). Under 800 words."""
     pos = [x for x in args if not x.startswith('--')]
     agent_arg = next((x for x in pos if (ROOT / '.claude/agents' / f'{x}.md').is_file()), '')      # `brief voice-producer [FOLDER]`
-    folders = [x for x in pos if x != agent_arg]
+    folders = [re.sub(r'^(\./)?content/', '', x).rstrip('/') for x in pos if x != agent_arg]      # `content/<folder>/` (tab-completed) is the same as `<folder>`
     items = brake_items(snap)[0]
     mv = moves(snap, items)
     if folders:
@@ -1020,7 +1028,10 @@ def brief(snap, args):
         if not vids: print('engine: no video has a step an agent can do now (name a folder to read its brief anyway)'); return 1
     v = vids[0]; m = mv[v['folder']]
     folder = CONTENT / v['folder']
-    L = [f"# Brief: {v['title']} ({v['folder']})", f"Stage: {v['stage']}   Agent: {v.get('agent') or agent_for(v['stage'])}"]
+    L = [f"# Brief: {v['title']} ({v['folder']})", f"Stage: {v['stage']}   Agent: {v.get('agent') or agent_for(v['stage'], v.get('box', ''))}"]
+    owner = agent_name(v.get('agent') or agent_for(v['stage'], v.get('box', '')))
+    if agent_arg and owner and agent_arg != owner:      # an agent was named whose box is not next: say whose step it is
+        L += ['', f'## NOT YOUR STEP: the next step of this video is {owner}\'s (stage {v["stage"]}), not {agent_arg}\'s', f'Read this brief for context only; the {agent_arg} card says what you own. Do not do the {owner}\'s box.']
     if m['held']:
         L += ['', '## HELD', f"A STOP is on this video, so there is no step to take: {m['why']}", 'Clear it (or ask Albert), then run `python3 scripts/engine.py next` again.']
     else:
@@ -1034,8 +1045,8 @@ def brief(snap, args):
     if les: L += ['', f'## Your lessons ({who}; learning/agents/{who}.md)'] + les
     ho = last_handoff(folder, who or None)
     L += ['', '## Last handoff note'] + ([f'{ho.name} (addressed to {who or "the next agent"}; first 20 lines)'] + ho.read_text().splitlines()[:20] if ho else ([f'none addressed to {who or "the next agent"} (the other notes are for other agents: read handoff/ only if you need them)'] if last_handoff(folder) else ['none yet (this video has no handoff note of its own)']))
-    stops = [i['message'] for i in items if i['level'] == 'STOP' and i['video'] in ('', v['folder'])]
-    L += ['', '## Brakes on this video'] + ([f'- STOP: {x}' for x in stops] or ['- none'])
+    stops = [i['message'] for i in items if i['level'] == 'STOP' and i['video'] in ('', v['folder']) and not (m['held'] and i['message'] == m['why'])]      # the STOP that holds the video was printed once, under HELD
+    L += ['', '## Brakes on this video'] + ([f'- STOP: {x}' for x in stops] or ['- the STOP above (HELD)' if m['held'] else '- none'])
     L += ['', '## Write only', f'- content/{v["folder"]}/ (your stage\'s files), then tick the box with the date and what the check found; never tick a box that is Albert\'s; save the note in handoff/.']
     while D and len(' '.join(L + D).split()) > 800 and len(D) > 3: D = D[:-2]      # keep it a brief: shorten only the quoted direction (never the lessons, handoff or brakes), say so
     if D and len(D) < len(b.read_text().splitlines()[:25]) + 2: D.append('[cut: the brief is limited to 800 words; read brief.md]')

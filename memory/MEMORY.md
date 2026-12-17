@@ -106,6 +106,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-17 · flaw_set missed PL ids, so lessons were filed 5 times and hidden from cards _(process/agent-audit-1217, unknown)_
 - 2026-12-17 · A script that takes the output name as its first argument wrote --help.md when an agent ran --help: refuse names starting with '-' _(process/agent-audit-1217, unknown)_
 - 2026-12-17 · This clone fetches only main: any tool reading refs/remotes/origin misses other branches; compare with git ls-remote _(process/orchestration-pm, unknown)_
+- 2026-12-17 · Write the retro as the very last step before the commit: any later generated-file write makes ship's 'retro for the work as it is now' fail _(process/orchestration-pm, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

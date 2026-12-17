@@ -26,11 +26,12 @@ follow it"; with no hooks, run `bash scripts/session.sh start` and `end` yoursel
 backtest costs, A-E grades) do not apply to content: videos are judged only by QUALITY_STANDARD. Known tooling gaps
 (Shorts) are listed in projects/youtube-studio/ROADMAP.md.
 
-## Read in this order (honest size: all of it is about 15,000 words, about an hour; added 14 Dec 2026, setup review)
+## Read in this order (honest size: all of it is about 22,000 words, about 90 minutes; measured 17 Dec 2026 (structure review), replacing the 14 Dec estimate of 15,000 words and an hour)
 Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist then reads its own card and its stage row, not the whole list.
 0. **`python3 scripts/state.py show`** (generated, always current: the branch, the video in work, the next step, what waits on Albert).
 1. `sessions/active/<branch>.md`: what is in flight on this branch (objective, task, next step). Also `.agent-team.yaml` (where THIS repo keeps its handover, decisions and checks; don't create copies)
 2. `channel/AGENT_STANDARDS.md` and your agent card `.claude/agents/<name>.md` (every video task); `learning/agents/<name>.md` if it exists (your own past findings)
+2b. `channel/CURRENT_RULES.md` (generated 17 Dec 2026 by `scripts/rules.py`, rebuilt by `scripts/state.py` write): every rule as it stands now, one line each, by stage, with its source and check; `python3 scripts/rules.py stage <stage>` prints yours. The source pages win on detail.
 3. `continuity/PROTOCOL.md` (a handover or a new chat); `projects/<project>/PROJECT.md`, then `STATE.md` (the project's rules and current truth); the root `CLAUDE.md` if it exists
 4. `memory/MEMORY.md` + `memory/DECISIONS.md`: learnings and decisions, never re-decide (before a decision or a change of a rule); older automatic lines are in `memory/ARCHIVE.md`; Albert's exact words, each with its source, are in `memory/CORRECTIONS.md`
 5. `integrations/REGISTRY.md` + `data/CATALOG.md` (only when a task touches a service or a data source)

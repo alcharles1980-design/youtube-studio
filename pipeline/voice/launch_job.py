@@ -53,12 +53,25 @@ def read_lines(path):
     return rows
 
 
-def contract_voice(video_dir):
+def contract_voice(video_dir, lines_file=None):
     """`contract_check.py <video> --stage voice` -> (exit code, its output). 17 Dec 2026 (audit of video 2): the lines can disagree with the script, or say a date as a bare
     number (V14), and the voice job was still paid for; the contract check before a voice job is no longer a box someone may forget."""
     import subprocess
-    p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(video_dir), '--stage', 'voice'], capture_output=True, text=True, timeout=900, cwd=ROOT)
+    extra = ['--lines', str(lines_file)] if lines_file else []      # 17 Dec 2026 review: the gate checks the file being voiced, not only voice/lines.json
+    p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(video_dir), '--stage', 'voice'] + extra, capture_output=True, text=True, timeout=900, cwd=ROOT)
     return p.returncode, (p.stdout + p.stderr).strip()
+
+
+def bare_date_hits(rows, video_dir):
+    """-> [(row, phrase)] for every bare-number date ("twenty-two January") in the `say` of the rows about to be voiced (V14). A video on splitter v1 keeps its lines as voiced."""
+    pj = pathlib.Path(video_dir) / 'voice/pronounce.json'
+    try: v1 = pj.exists() and json.load(open(pj)).get('splitter', 'v2') == 'v1'
+    except ValueError: v1 = False
+    if v1: return []
+    sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+    try: import contract_check
+    except ImportError: return []      # no checker here: the contract_check.py subprocess above fails too (script missing), so --go is refused anyway
+    return [(i, ph) for i, r in enumerate(rows) for ph in contract_check.bare_dates(str(r.get('say', '')))]
 
 
 def round_jobs(given=None):
@@ -226,7 +239,10 @@ def main(argv):
     print('MONEY: ' + spend_guard.check(c['worst_round'], video_dir.name, o.approval)[1])
     msg = check_money(c, o.approval, o.timeout, video_dir.name)
     if msg: sys.exit(msg)
-    crc, cout = contract_voice(video_dir)
+    crc, cout = contract_voice(video_dir, o.lines)
+    bare = bare_date_hits(rows, video_dir)
+    if bare:
+        crc = crc or 1; cout += '\n' + f'FAIL DATES: {len(bare)} line(s) of {o.lines} say a date as a bare number before the month (V14), e.g. ' + '; '.join(f'row {i} "{ph}"' for i, ph in bare[:4])
     cfail = [l for l in cout.splitlines() if l.startswith('FAIL') or 'contract_check:' in l]
     print('CONTRACT (contract_check.py --stage voice): ' + ('PASS' if not crc else f'{max(len(cfail), 1)} FAIL'))
     for l in cfail[:8]: print('  ' + l[:240])

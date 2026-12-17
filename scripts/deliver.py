@@ -4,8 +4,9 @@
 On video 2 the first full cut went to Albert from /tmp with nothing on Hugging Face, nothing in media.json and pre_albert.py not run. This is the one way a preview
 reaches him:
 
-  python3 scripts/deliver.py content/<folder> --file /path/to/file --name full-v3-phone-720p.mp4 [--what "<one line>"] [--for-albert-review "<reason, 15+ characters>"]
+  python3 scripts/deliver.py content/<folder> --file /path/to/file --name full-v3-phone-720p.mp4 [--what "<one line>"] [--for-albert-review "<reason, 15+ characters>"] [--dry-run]
 
+  0. Every argument is checked BEFORE anything is uploaded: only .mp4 (pre_albert) or .md/.json; the name's suffix must match the file's; the --for-albert-review reason is 15+ characters. --dry-run prints what would happen: no upload, no media.json write.
   1. --name must be full-vN-... or opening-vN-... (the version is in the name: v2 is never overwritten by v3). It is stored as previews/<name> in the video's folder of the
      private dataset named in media.json (default Greattests/youtube-studio-media, videos/<folder>/previews/).
   2. The file is uploaded and listed in media.json as {what, sha256, size} (the form scripts/pre_albert.py reads).
@@ -23,6 +24,7 @@ import clock  # noqa: E402
 
 NAME = re.compile(r'^(full|opening)-v\d+-[A-Za-z0-9][A-Za-z0-9._-]*$')
 DEFAULT_REPO = 'Greattests/youtube-studio-media'
+ALLOWED = ('.mp4', '.md', '.json')      # .mp4 goes through pre_albert.py; .md / .json are stored and listed only (17 Dec 2026 review)
 
 
 def die(msg, code=2):
@@ -56,12 +58,17 @@ def folder_of(arg):
     return p.resolve()
 
 
-def deliver(folder, file, name, what='', for_review='', upload=None, pre=None):
+def deliver(folder, file, name, what='', for_review='', upload=None, pre=None, dry_run=False):
     """-> (exit code, lines to print). `upload` and `pre` default to hf_upload and run_pre_albert (looked up at call time, so a test can replace them)."""
     upload = upload or hf_upload; pre = pre or run_pre_albert
     file = pathlib.Path(file)
     if not NAME.match(name): return 2, [f'deliver: --name "{name}" must look like full-v3-phone-720p.mp4 or opening-v5-hook.mp4 (full-vN-... or opening-vN-...: the version is in the name)']
     if not file.is_file(): return 2, [f'deliver: {file} is not a file']
+    ext, name_ext = file.suffix.lower(), pathlib.PurePosixPath(name).suffix.lower()
+    if ext not in ALLOWED: return 2, [f'deliver: {file.name} is a {ext or "no-extension"} file: only .mp4 (run through pre_albert.py) or .md / .json (stored and listed only) are delivered']
+    if name_ext != ext: return 2, [f'deliver: --name "{name}" ends {name_ext or "with no extension"} but the file is {ext}: the name\'s suffix must match the file\'s (a non-video must not be named like a film, a film must go through pre_albert.py)']
+    if for_review and len(for_review.strip()) < 15: return 2, ['deliver: --for-albert-review needs a reason of 15+ characters (checked before anything is uploaded)']
+    if for_review.strip().startswith('-'): return 2, ['deliver: --for-albert-review needs a reason in words, not another option']
     mj_path = folder / 'media.json'
     m = json.loads(mj_path.read_text())
     hf_folder = m.get('folder', '')
@@ -71,12 +78,14 @@ def deliver(folder, file, name, what='', for_review='', upload=None, pre=None):
     key = 'previews/' + name; remote = hf_folder + key
     if key in m.get('files', {}) and m['files'][key].get('sha256') != sha256(file): return 2, [f'deliver: {key} is already listed with other bytes: a new cut gets a new version number in its name (full-v{{N+1}}-...), never an overwrite']
     digest, size = sha256(file), file.stat().st_size
+    if dry_run:
+        return 0, [f'DRY RUN: would upload {file.name} ({size} bytes, sha256 {digest[:12]}) to {repo} {remote}, list it in media.json as {key}, ' + (f'then run pre_albert.py{" --opening" if name.startswith("opening-") else " --render"}.' if ext == '.mp4' else 'and stop (not a video: pre_albert.py is not run).') + ' Nothing was uploaded or written.']
     upload(file, repo, remote)
     m.setdefault('files', {})[key] = {'what': what or f'{name}: delivered {clock.day_text()}', 'sha256': digest, 'size': size}
     mj_path.write_text(json.dumps(m, indent=2, ensure_ascii=False) + '\n')
     out = [f'uploaded {name} ({size} bytes, sha256 {digest[:12]}) and listed it in {mj_path.relative_to(ROOT) if mj_path.is_relative_to(ROOT) else mj_path}']
     link = f'Hugging Face {repo} {remote}'
-    if file.suffix.lower() != '.mp4': return 0, out + [f'not a video: pre_albert.py not run. {link}']
+    if ext != '.mp4': return 0, out + [f'not a video: pre_albert.py not run. {link}']
     rc, text = pre(folder, file, name.startswith('opening-'))
     tail = [l for l in text.splitlines() if l.strip()][-12:]
     if rc == 0: return 0, out + ['pre_albert.py: PASS', link]
@@ -84,7 +93,6 @@ def deliver(folder, file, name, what='', for_review='', upload=None, pre=None):
     if not for_review:
         return 1, out + ['pre_albert.py: FAIL. NOT delivered (no path is given; the file is stored and listed, but it must not be sent):'] + ['  ' + l[:200] for l in fails] + \
                ['Fix what failed and deliver the next version, or, to send it for his review ONLY with the failures said in words: --for-albert-review "<reason>".']
-    if len(for_review.strip()) < 15: return 2, ['deliver: --for-albert-review needs a reason of 15+ characters']
     line = (f"(Dated line, {clock.day_text()} ET, showrunner: {name} sent for Albert's own review although pre_albert.py FAILED, not as a finished cut) {for_review.strip()}. "
             f"Failing: {'; '.join(l.strip()[:120] for l in fails[:4])}.")
     return 0, out + ['pre_albert.py: FAIL, allowed by --for-albert-review.', link, 'SHOWRUNNER: add this line to status.md section 6 before sending (this tool does not write status.md):', line]
@@ -94,10 +102,11 @@ def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
     opt, i = {}, 1
     while i < len(a):
-        if a[i] in ('--file', '--name', '--what', '--for-albert-review') and i + 1 < len(a): opt[a[i][2:]] = a[i + 1]; i += 2
+        if a[i] == '--dry-run': opt['dry-run'] = True; i += 1
+        elif a[i] in ('--file', '--name', '--what', '--for-albert-review') and i + 1 < len(a): opt[a[i][2:]] = a[i + 1]; i += 2
         else: die(f'unknown or incomplete option {a[i]}. See: python3 scripts/deliver.py --help')
     if not opt.get('file') or not opt.get('name'): die('usage: deliver.py content/<folder> --file X --name full-vN-... [--what "..."] [--for-albert-review "<reason>"]')
-    rc, lines = deliver(folder_of(a[0]), opt['file'], opt['name'], opt.get('what', ''), opt.get('for-albert-review', ''))
+    rc, lines = deliver(folder_of(a[0]), opt['file'], opt['name'], opt.get('what', ''), opt.get('for-albert-review', ''), dry_run=bool(opt.get('dry-run')))
     print('\n'.join(lines)); return rc
 
 

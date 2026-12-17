@@ -324,33 +324,80 @@ STOPWORDS = set('a an and are as at be been but by for from has have had if in i
                 'how why who whom about again very much many such like make made get got let said say says albert albert\'s found issue issues want wants need needs every always'.split())
 
 
+# words that say nothing about WHICH lesson a row is (17 Dec 2026, fresh review: "never", "check", "test", "lesson", "video" made unrelated short rows
+# match long ones); compared after stemming, so "checks" and "videos" go too
+STOPWORDS |= set('never ask asks check test lesson video after before register own nothing something add'.split())
+
+
 def _stem(w):
     for suf in ('ing', 'ed', 'ly', 'es', 's'):
         if w.endswith(suf) and len(w) - len(suf) >= 3: return w[:-len(suf)]
     return w
 
 
+_AGENTS = None
+
+
+def _agent_names():
+    """Every agent name (evals/levels.yaml and .claude/agents/): an agent's name says who owns a lesson, not what it is about."""
+    global _AGENTS
+    if _AGENTS is None:
+        try: _AGENTS = sorted(known_agents(), key=len, reverse=True)
+        except Exception: _AGENTS = []
+    return _AGENTS
+
+
 def content_words(t):
-    return {_stem(w) for w in re.findall(r'[a-z0-9]+', t.lower()) if len(w) > 2 and w not in STOPWORDS and not re.fullmatch(r'\d+', w)}
+    """The words that say what a lesson is about: no stop words, no agent names, no leading '<agent>:' (17 Dec 2026)."""
+    t = re.sub(r'^\s*\[?[a-z][a-z-]*\]?(?:\s+and\s+[a-z][a-z-]*)?\s*:', ' ', (t or '').lower())
+    for a in _agent_names(): t = re.sub(rf'(?<![a-z-]){re.escape(a)}(?![a-z-])', ' ', t)
+    out = set()
+    for w in re.findall(r'[a-z0-9]+', t):
+        if len(w) <= 2 or w in STOPWORDS or re.fullmatch(r'\d+', w): continue
+        st = _stem(w)
+        if st not in STOPWORDS and w.rstrip('s') not in STOPWORDS: out.add(st)
+    return out
 
 
 def similar(a, b):
     """The second net for repeats: a plain word-overlap score on content words (no outside service). Strong overlap = 3+ shared words that make up at least
-    half of the shorter text, or 2 shared that make up two thirds of it."""
+    half of the shorter text, or 2 shared that make up two thirds of it; AND (17 Dec 2026) at least a quarter of the LONGER text, so a short lesson
+    no longer matches a long unrelated row by sharing two or three common words."""
     A, B = content_words(a), content_words(b)
     if not A or not B: return False
     n = len(A & B); r = n / min(len(A), len(B))
-    return (n >= 3 and r >= 0.5) or (n >= 2 and r >= 0.66)
+    return ((n >= 3 and r >= 0.5) or (n >= 2 and r >= 0.66)) and n / max(len(A), len(B)) >= 0.25
 
 
-FLAW_RE = re.compile(r'\b(?:PL|[A-Z])\d{1,3}\b')                    # F29, P26, V14 ... and PL69 (a PILOT_LESSONS row; 17 Dec 2026: PL ids were missed)
+FLAW_RE = re.compile(r'\b(?:PL|[A-Z])\d{1,3}\b')                    # the SHAPE of an id: F29, P26, V14 ... and PL69 (a PILOT_LESSONS row)
 _PL_WORDS = re.compile(r'\bPILOT_LESSONS(?:\.md)?(?:\s+rows?)?\s+(\d{1,3})\b')
+_VALID = {}
+
+
+def valid_ids():
+    """The flaw ids that really exist (17 Dec 2026: R13, H100, H264, Q3, C6 were read as flaw ids): the ID column of channel/SCRIPT_FLAWS.md's tables
+    and PL<n> for every row n of channel/PILOT_LESSONS.md. Read once per process."""
+    if ROOT not in _VALID:
+        sf, pl = ROOT / 'channel/SCRIPT_FLAWS.md', ROOT / 'channel/PILOT_LESSONS.md'
+        ids = set(re.findall(r'^\|\s*\*{0,2}([A-Z]\d{1,3})\*{0,2}\s*\|', sf.read_text(), re.M)) if sf.exists() else set()
+        ids |= {'PL' + n for n in re.findall(r'^\| (\d{1,3}) \|', pl.read_text(), re.M)} if pl.exists() else set()
+        _VALID[ROOT] = ids
+    return _VALID[ROOT]
+
+
+def flaw_list(text):
+    """Every real flaw id in a text, in the order it is first MENTIONED (review.py and learn.py file a row under the first one named).
+    'PILOT_LESSONS 76' / 'PILOT_LESSONS.md row 76' count as PL76; a shape that is not in SCRIPT_FLAWS or PILOT_LESSONS (R13, H264) is not an id."""
+    t = _PL_WORDS.sub(lambda m: 'PL' + m.group(1), text or '')
+    ok, out = valid_ids(), []
+    for m in FLAW_RE.findall(t):
+        if m in ok and m not in out: out.append(m)
+    return out
 
 
 def flaw_set(text):
-    """Every flaw id in a text: a letter and 1-3 digits (F29, N20) or PL<n>; the words 'PILOT_LESSONS 76' / 'PILOT_LESSONS.md row 76' count as PL76."""
-    t = _PL_WORDS.sub(lambda m: 'PL' + m.group(1), text or '')
-    return {m for m in FLAW_RE.findall(t) if m not in ('A1', 'A2', 'A3')}
+    """flaw_list as a set."""
+    return set(flaw_list(text))
 
 
 def _id_pattern(i):
@@ -420,30 +467,61 @@ def check_exists(cid):
     return False
 
 
-def find_existing(suggestion, flaw='NEW'):
-    """The row that already holds this lesson: the same words, then the same flaw id (not NEW), then a strong word overlap. -> row or None."""
+def match_existing(suggestion, flaw='NEW'):
+    """-> (row, how) for the row that already holds this lesson, or (None, None). how:
+    'words'  the same words (any row): nothing is filed;
+    'flaw'   an OPEN row with the same flaw id: nothing is filed;
+    'closed' only a closed row has the flaw id: a new row is filed, marked "recurrence of iNNN" (17 Dec 2026: a lesson that comes back after its
+             row was closed was silently dropped);
+    'near'   only a strong word overlap (similar): a new row is filed, marked "near iNNN", and the near row gets "seen +1" (never dropped on wording alone)."""
     rows = _inbox_rows()
     for r in rows:
-        if _norm(r['suggestion']) == _norm(suggestion): return r
+        if _norm(r['suggestion']) == _norm(suggestion): return r, 'words'
     ids = flaw_set(flaw)
     if ids:
-        for r in rows:
-            if ids & flaw_set(r['flaw']): return r
+        hits = [r for r in rows if ids & flaw_set(r['flaw'])]
+        op = [r for r in hits if status_kind(r['status']) == 'open']
+        if op: return op[0], 'flaw'
+        if hits: return hits[-1], 'closed'
     for r in rows:
-        if similar(r['suggestion'], suggestion): return r
-    return None
+        if similar(r['suggestion'], suggestion): return r, 'near'
+    return None, None
+
+
+def find_existing(suggestion, flaw='NEW'):
+    """The row that holds this lesson so that nothing new is filed (same words, or an open row with the same flaw id) -> row or None."""
+    r, how = match_existing(suggestion, flaw)
+    return r if how in ('words', 'flaw') else None
 
 
 def inbox_add(source, agent, suggestion, flaw='NEW', status='open', due=None, seen=''):
-    """One new INBOX row (with its due date: filed + 7 days unless `due` is given); None (nothing written) when the lesson is already a row (same words, same flaw id,
-    or a strong word overlap). -> the new id."""
-    if find_existing(suggestion, flaw): return None
+    """One new INBOX row (with its due date: filed + 7 days unless `due` is given); None (nothing written) when the lesson is already a row (same words,
+    or an open row with the same flaw id). A closed row with the flaw id -> a new row 'recurrence of iNNN'; a word overlap only -> a new row 'near iNNN',
+    and the near row's seen column gets 'seen +1, near <new id>' (printed). -> the new id."""
+    hit, how = match_existing(suggestion, flaw)
+    if how in ('words', 'flaw'): return None
     pre, rows = _inbox_split()
-    nxt = max([int(r['id'][1:]) for r in rows] + [0]) + 1
+    nxt = f"i{max([int(r['id'][1:]) for r in rows] + [0]) + 1:03d}"
     today = clock.today().isoformat()
-    rows.append(dict(id=f'i{nxt:03d}', date=today, source=source, agent=agent or '-', suggestion=suggestion.strip(), flaw=flaw, seen=seen, status=status, due=due or _due_of(today)))
+    mark = {'closed': f"recurrence of {hit['id']}" if hit else '', 'near': f"near {hit['id']}" if hit else ''}.get(how or '', '')
+    if how == 'near':
+        for r in rows:
+            if r['id'] == hit['id']: r['seen'] = ((r['seen'] or '').rstrip('; ') + '; ' if r['seen'] else '') + f'seen +1, near {nxt}'
+        print(f"inbox: {nxt} filed; its words are near {hit['id']} (marked seen +1 there): check whether it is the same lesson")
+    if how == 'closed': print(f"inbox: {nxt} filed as a recurrence of {hit['id']} (that row is closed; the lesson came back)")
+    rows.append(dict(id=nxt, date=today, source=source, agent=agent or '-', suggestion=suggestion.strip(), flaw=flaw,
+                     seen='; '.join(x for x in (seen, mark) if x), status=status, due=due or _due_of(today)))
     _inbox_write(pre, rows)
-    return f'i{nxt:03d}'
+    return nxt
+
+
+def refresh_cards():
+    """Rebuild the lesson cards after the inbox changed, so `cards --check` stays green (17 Dec 2026: learn.py added rows and left the cards stale). -> changed names."""
+    outdir = ROOT / 'learning/agents'; changed = []
+    for a, text in build_cards().items():
+        f = outdir / f'{a}.md'
+        if not f.is_file() or f.read_text() != text: outdir.mkdir(parents=True, exist_ok=True); f.write_text(text); changed.append(f.name)
+    return changed
 
 
 RESOLVED = ROOT / 'learning/RESOLVED.md'
@@ -568,7 +646,8 @@ def inbox_cmd(a):
         why, by = opt('--reason'), opt('--by')
         if not why or not by: sys.exit('evals: dropping a row needs --reason "..." and --by WHO')
         inbox_edit(rid, f'dropped: {why.strip()}; decided by {by.strip()}')
-    print(f'{rid}: updated'); return 0
+    refresh_cards()
+    print(f'{rid}: updated (lesson cards rebuilt)'); return 0
 
 
 # ---------- the scoreboard ----------
@@ -649,34 +728,50 @@ def clip(text, n):
     return cut.rstrip(' ,;:(') + '...'
 
 
+# where a lesson says what is still MISSING ("..., but no test names the lesson", "Not built:", "QUESTION for Albert"): a card keeps that part
+_MISSING = re.compile(r'\b(?:but\b|not built|no test|no check|no rule|nothing (?:checks|ties|names)|idea(?: to test)?:|question for albert|not a check|not in force|open until|words only)', re.I)
+
+
+def clip_keep(text, n=160):
+    """clip(), but when the text says what is still missing and that part would be cut, the line keeps it: '<start>... <what is missing>'
+    (17 Dec 2026: i057 and i036 read as finished on their cards)."""
+    t = ' '.join((text or '').split())
+    if len(t) <= n: return t
+    m = _MISSING.search(t)
+    if not m or m.start() < n - 40: return clip(t, n)
+    tail = clip(t[m.start():], max(40, n // 2))
+    return clip(t[:m.start()], n - len(tail) - 1) + ' ' + tail
+
+
 AGENT_FAILURES = ROOT / 'learning/agent_failures.yaml'
-CARD_MAX_LINES, CARD_ITEMS = 12, 10
+CARD_MAX_LINES, CARD_ITEMS, CARD_CLIP = 12, 10, 160
 
 
 def _card_text(a, rows, ib, failures):
-    """One agent's lesson card, at most 12 lines and no clock time (nothing here reads the time of day): the agent's own failures first, then its open inbox rows,
-    then rows already caught by a check, then findings Albert made against its stage. Each line: the flaw id and what catches it, or 'no check yet'."""
-    items = []
+    """One agent's lesson card, at most 12 lines and no clock time (nothing here reads the time of day). Order (17 Dec 2026): the agent's own failures,
+    Albert's findings against its stage, its open inbox rows, then rows already caught by a check. When the card is full the caught-by-check rows go
+    first; Albert's findings and open rows are cut only after every checked row is gone. Each line: the flaw id and what catches it, or 'no check yet'."""
+    own, albert, opened, checked = [], [], [], []
     for f in failures:
-        if f.get('agent') == a: items.append(f"- {f['id']} ({f['date']}) {f['failure']} -> now prevented by: {f['prevented_by']}")
-    mine = [r for r in ib if r['agent'] == a]
-    for kind in ('open', 'check'):
-        for r in sorted(mine, key=lambda x: (x['date'], x['id'])):
-            if status_kind(r['status']) != kind: continue
-            fid = r['flaw'].split('(')[0].strip() or 'NEW'
-            if kind == 'check': tail = f"check: {check_id(r['status']) or 'unreadable'}"
-            else: tail = 'no check yet'
-            items.append(f"- {r['id']} {fid}: {clip(r['suggestion'], 100)} -> {tail}")
+        if f.get('agent') == a: own.append(f"- {f['id']} ({f['date']}) {f['failure']} -> now prevented by: {f['prevented_by']}")
     for r in sorted(rows, key=lambda x: x['date']):
         if r['agent'] == a and int(r['escaped'] or 0) and r['found_by'] == 'Albert':
-            c = catchers(r['note']); fid = ' '.join(sorted(flaw_set(r['note']))) or 'NEW'
-            items.append(f"- Albert {r['date']} {fid}: {clip(r['note'], 90)} -> " + ('no check yet' if not c else 'caught by: ' + ', '.join(c[:3])))
+            c = catchers(r['note']); fid = ' '.join(flaw_list(r['note'])) or 'NEW'
+            albert.append(f"- Albert {r['date']} {fid}: {clip_keep(r['note'], CARD_CLIP)} -> " + ('no check yet' if not c else 'caught by: ' + ', '.join(c[:3])))
+    for r in sorted((r for r in ib if r['agent'] == a), key=lambda x: (x['date'], x['id'])):
+        k = status_kind(r['status'])
+        if k not in ('open', 'check'): continue
+        fid = r['flaw'].split('(')[0].strip() or 'NEW'
+        if k == 'check': checked.append(f"- {r['id']} {fid}: {clip(r['suggestion'], 100)} -> check: {check_id(r['status']) or 'unreadable'}")
+        else: opened.append(f"- {r['id']} {fid}: {clip_keep(r['suggestion'], CARD_CLIP)} -> no check yet")
     L = [f'# Lesson card: {a} (generated by `python3 scripts/evals.py cards --write`; do not edit by hand)',
-         'Read with your row in `channel/AGENT_STANDARDS.md`. Your own failures first; each line ends with what catches it.']
+         'Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert\'s findings, then open rows, then rows a check now catches.']
     room = CARD_MAX_LINES - len(L)
+    first = own + albert + opened; items = first + checked
     if not items: L.append('- No open lessons against this stage.')
     elif len(items) <= room: L += items
-    else: L += items[:room - 1] + [f'- ... and {len(items) - room + 1} more: `evals/INBOX.md`, `learning/agent_failures.yaml`']
+    elif len(first) <= room - 1: L += first + checked[:room - 1 - len(first)] + [f'- ... and {len(items) - room + 1} more caught by a check: `evals/INBOX.md`']
+    else: L += first[:room - 1] + [f'- ... and {len(items) - room + 1} more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`']
     return '\n'.join(L[:CARD_MAX_LINES]) + '\n'
 
 

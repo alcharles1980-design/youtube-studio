@@ -29,8 +29,9 @@ def spoken_dates(t):
     def dm(m):
         lead = '' if (t[:m.start()].split() or [''])[-1].lower() == 'the' else 'the '
         return lead + num2words(int(m.group(1)), to='ordinal') + ' of ' + m.group(3)
-    t = re.sub(r'\b([12]?\d|3[01])(st|nd|rd|th)?(?: of)? (' + MONTHS + r')\b', dm, t)
-    t = re.sub(r'\b(' + MONTHS + r') ([12]?\d|3[01])(st|nd|rd|th)?\b(?!,? ?\d{3})(?! (?:' + MONTHS + '))',
+    DAY = r'(3[01]|[12]\d|[1-9])'     # 1-31 only: "0 March" is not a date (17 Dec 2026 review)
+    t = re.sub(r'(?<![\d.,])\b' + DAY + r'(st|nd|rd|th)?(?: of)? (' + MONTHS + r')\b', dm, t)
+    t = re.sub(r'\b(' + MONTHS + r') ' + DAY + r'(st|nd|rd|th)?\b(?![\d.,]\d)(?!,? ?\d{3})(?! (?:' + MONTHS + r'))(?! (?:times|years?|days?|weeks?|months?|people|percent|per|%))',
                lambda m: m.group(1) + ' the ' + num2words(int(m.group(2)), to='ordinal'), t)
     return t
 def say(t):

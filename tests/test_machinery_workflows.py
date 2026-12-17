@@ -57,9 +57,13 @@ if not any(st.get('uses', '').startswith('actions/checkout') and (st.get('with')
 
 # learn.yml: the only push is HEAD:refs/heads/learning/..., the name comes from a fixed prefix and the run number, and the AI is given no push
 lt = workflows['learn.yml'].read_text(); ld = docs['learn.yml']
-pushes = [l.strip() for script in runs(ld) for l in script.splitlines() if re.search(r'\bgit +push\b', l)]
-if not pushes or not all(re.fullmatch(r'git push -u origin "HEAD:refs/heads/\$B"', l) for l in pushes): fails.append(f'learn.yml: every push must be exactly: git push -u origin "HEAD:refs/heads/$B"  (found: {pushes})')
-if not any(re.search(r'^\s*B="learning/digest-\$GITHUB_RUN_NUMBER"', script, re.M) for script in runs(ld)): fails.append('learn.yml: the pushed branch name B must be built as "learning/digest-$GITHUB_RUN_NUMBER" (fixed prefix and the run number, nothing a person supplies)')
+# (17 Dec 2026 review) learn.yml no longer pushes or opens pull requests (GitHub refuses PRs from Actions on this repo): it may only read the repo and
+# open or update the 'learning' issue. Any push or `gh pr` comes back as a failure; contents must be read-only.
+allrun = '\n'.join(runs(ld))
+if re.search(r'\bgit +(push|commit)\b|\bgh +pr\b', allrun): fails.append('learn.yml: must not commit, push or open a pull request (it reports to the learning issue only)')
+perms = ld.get('permissions') or {}
+for job in ld['jobs'].values(): perms = {**perms, **(job.get('permissions') or {})}
+if perms.get('contents') != 'read': fails.append(f"learn.yml: permissions contents must be read (found {perms.get('contents')!r})")
 for st in [st for job in ld['jobs'].values() for st in job['steps']]:
     if 'claude-code-action' in st.get('uses', '') and re.search(r'git push|gh pr', str((st.get('with') or {}).get('claude_args', ''))): fails.append('learn.yml: the AI step must not be allowed git push or gh pr')
 

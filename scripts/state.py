@@ -283,6 +283,12 @@ def expected(branch=None, f=None, notes=None):
     sl = slug(f['branch'])
     if notes is None: notes, _ = hand_notes(SESSIONS / f'{sl}.md')
     out = {f'sessions/active/{sl}.md': build_session_md(f, notes), f'sessions/active/{sl}.state.json': build_state_json(f), 'content/BOARD.md': engine.render_board(f['snap'])}
+    # (17 Dec 2026 review) the generated current-rules view (scripts/rules.py) rides on write/check, so it is rebuilt with the other generated files and never goes stale silently
+    try:
+        import rules as _rules
+        out['channel/CURRENT_RULES.md'] = _rules.build()
+    except Exception as e:
+        raise SystemExit(f'state: scripts/rules.py build failed: {e}')
     for b, s in session_branches(f['branch']).items():
         if s == sl: continue
         fo = dict(f, branch=b); nb, _ = hand_notes(SESSIONS / f'{s}.md')

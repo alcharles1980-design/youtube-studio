@@ -1,57 +1,42 @@
-# Setup: repo Settings → Actions → General → tick "Allow GitHub Actions to create and approve pull requests".
-# Nightly learning loop in the cloud: digests every merged retro and posts the QUEUE. The skill-smith step runs ONLY if the
-# repo has an ANTHROPIC_API_KEY secret, and today it has none (17 Dec 2026): so this job digests and opens or updates an issue
-# with the QUEUE, and nothing applies the queue unattended. The coach works it in session (learning/LOOP.md section 3).
+# Nightly learning-loop REPORT (rewritten 17 Dec 2026). The old job committed the digest and opened a pull request; on 17 Dec it failed
+# ("GitHub Actions is not permitted to create or approve pull requests"), its issue fallback was skipped, and its `git add` left out evals/.
+# Now it changes nothing in the repo: it runs the digest as a dry run and, when there are new retros or Urgent items, opens or updates
+# ONE issue labelled `learning` with the output. The digest itself runs in session (`python3 scripts/learn.py`, learning/LOOP.md section 3).
+# No repo setting is needed (issues: write is enough). Text from the repo reaches the shell only through files and env, never ${{ }} in a script.
 name: learning-loop
 on:
   schedule:
     - cron: '17 7 * * *'     # ~02:17 ET nightly
   workflow_dispatch:
-permissions: { contents: write, pull-requests: write, issues: write }
+permissions:
+  contents: read
+  issues: write
 jobs:
   learn:
     runs-on: ubuntu-latest
-    env:
-      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v6
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 1 }
       - run: pip install -r requirements-agent-team.txt
-      - name: Digest retros
+      - name: Digest as a dry run (writes nothing in the repo)
         id: digest
         run: |
-          python scripts/learn.py | tee learn.txt
-          python scripts/skill_lint.py | tee -a learn.txt || true
-          if grep -q '^- none' learning/QUEUE.md && [ "$(grep -c '^- none' learning/QUEUE.md)" = 2 ]; then echo "work=no" >> "$GITHUB_OUTPUT"; else echo "work=yes" >> "$GITHUB_OUTPUT"; fi
-      - name: Apply with skill-smith (needs ANTHROPIC_API_KEY)
-        if: steps.digest.outputs.work == 'yes' && env.HAS_KEY == 'true'
-        uses: anthropics/claude-code-action@v1
-        with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          claude_args: --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git add:*),Bash(git commit:*),Bash(git switch:*),Bash(git status:*),Bash(git diff:*),Bash(python3 scripts/skill_lint.py),Bash(python3 scripts/learn.py:*),Bash(bash tests/test_hooks.sh)"
-          prompt: |
-            Act as the skill-smith agent (.claude/agents/skill-smith.md). Work learning/QUEUE.md: every Urgent item,
-            then at most 5 Batched items. Follow learning/LOOP.md section 3. Run python scripts/skill_lint.py and
-            bash tests/test_hooks.sh. Commit your changes on the branch you are on (git add, git commit; do NOT push and do NOT
-            open a PR: the next workflow step pushes it to a branch it names itself).
-            Never touch the cycles bot, live trading, or secrets.
-      - name: Commit digest (memory, backlog, lessons) on a branch + PR
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          git add -A memory .claude/skills learning ':!learning/QUEUE.md' ':!learning/REPORT.md' 2>/dev/null || true
-          # nothing staged AND no commit made by the step above (skill-smith commits locally and never pushes) = nothing to send
-          if git diff --cached --quiet && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then exit 0; fi
-          D=$(TZ=America/New_York date +%F)
-          B="learning/digest-$GITHUB_RUN_NUMBER"      # built here from a fixed prefix and the run number: never from text a person or an issue supplies
-          git switch -c "$B"
-          git diff --cached --quiet || git -c user.name=agent-team-bot -c user.email=bot@users.noreply.github.com commit -m "learning: digest retros $D"
-          git push -u origin "HEAD:refs/heads/$B"
-          gh pr create --title "learning: digest $D" --body "$(cat learn.txt; echo; cat learning/QUEUE.md)"
-      - name: No key → put the QUEUE in an issue
-        if: steps.digest.outputs.work == 'yes' && env.HAS_KEY != 'true'
-        env: { GH_TOKEN: '${{ github.token }}' }
+          set +e
+          python3 scripts/learn.py --check-urgent --dry-run > learn.txt 2>&1
+          rc=$?
+          set -e
+          cat learn.txt
+          # rc 3 = Urgent items; "N new retro(s)" with N > 0 = retros not yet digested in session
+          if [ "$rc" = 3 ] || grep -Eq 'learn: [1-9][0-9]* new retro' learn.txt; then echo "work=yes" >> "$GITHUB_OUTPUT"; else echo "work=no" >> "$GITHUB_OUTPUT"; fi
+          if [ "$rc" != 0 ] && [ "$rc" != 3 ]; then echo "learn.py failed (exit $rc)"; exit "$rc"; fi
+          { echo "Nightly dry run of \`python3 scripts/learn.py --check-urgent --dry-run\` (run $GITHUB_RUN_NUMBER). Nothing was committed: run \`python3 scripts/learn.py\` in a session."; echo; echo '```'; cat learn.txt; echo '```'; } > issue.md
+      - name: Open or update the learning issue
+        if: steps.digest.outputs.work == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh label create learning --color 0e8a16 2>/dev/null || true
           N=$(gh issue list --label learning --state open --json number -q '.[0].number')
-          if [ -n "$N" ]; then gh issue comment "$N" --body-file learning/QUEUE.md
-          else gh issue create --title "Learning queue: skills to update" --label learning --body-file learning/QUEUE.md; fi
+          if [ -n "$N" ]; then gh issue comment "$N" --body-file issue.md
+          else gh issue create --title "Learning loop: retros or urgent items waiting" --label learning --body-file issue.md; fi

@@ -29,6 +29,10 @@ his word reaches a status page:
       (17 Dec 2026) closes an ask whose box already carries his recorded word (the case `record` refuses: "that word is already on this box"). Closes ONLY when the ask
       names this video and a `covers` phrase, a ticked box of that video holds the phrase, and his word on it is in memory/APPROVALS.md (engine.albert_word with the video).
       Otherwise it refuses and changes nothing. It never writes on a status page or in the ledger; it sets the ask to answered with his ledger words.
+  python3 scripts/approve.py raise --id <id> --ask "<one question>" --why "<why>" --unblocks "<what moves>" [--video <folder> --covers "<box phrase>"] [--stop approval-without-words] [--blocks now|first-upload|later] [--default "(ours) ..."] [--source <repo path>]
+      (17 Dec 2026) writes a NEW open ask into ops/asks.yaml in the file's own form (the only way an ask is written, never by hand), reloads it with the engine's own reader to validate it
+      (restoring the file on a failure), refuses a repeated id, a straight quotation mark, more than one question, an unknown blocks or stop value, a default not marked (ours).
+      `record --ask <id>` (17 Dec 2026) now applies close()'s checks before any write: the ask is open, names THIS video, and its covers phrase is in THIS box.
   python3 scripts/approve.py list [content/<folder>] [--since DAYS]     the ledger rows (date, video, box, words); --since 7 = the last seven days
   python3 scripts/approve.py --help
 
@@ -143,7 +147,7 @@ def record(a):
     dsec = e.decision_sec(folder, b.group(4)); decision = dsec is not None      # the rounds box ("at most 3 rounds, then Albert decides"): an agent's box until the limit, his to decide after it (G1)
     if not (e.ALBERT.search(b.group(4)) or decision): die(f'that box is not one of Albert\'s (no **Albert** in its text, and it does not say Albert decides): an agent does that work, and his word is not written on it. Line {n + 1}: {lines[n][:100]}')
     ask_id = opt.get('ask')
-    if ask_id and not any(x['id'] == ask_id for x in e.load_asks()): die(f'--ask {ask_id}: no such id in ops/asks.yaml; nothing was changed.')
+    if ask_id: ask_problem(e, ask_id, folder, b.group(4))      # 17 Dec 2026 review: the same checks close() uses, BEFORE any write
     over = [] if no else earlier_open_agent_boxes(e, folder, b.group(4))
     if over and not opt.get('overtakes'):
         print(f'approve: {len(over)} earlier box(es) of the same section are still open and are the agents\' work, so his word would jump over them:', file=sys.stderr)
@@ -169,6 +173,21 @@ def record(a):
     if ask_id: close_ask(e, ask_id, words, d, folder.name)
     print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + (' (box ticked)' if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
     return 0
+
+
+def ask_problem(e, ask_id, folder, box_text):
+    """Refuse (die) unless ask `ask_id` may be answered by his word on THIS box of THIS video: it exists, is open, names this video and a covers phrase that is in the box,
+    and ops/asks.yaml has the status line close_ask will rewrite. Nothing has been written when this dies (17 Dec 2026 review: `record --ask` could overwrite his answer to another question)."""
+    ask = next((x for x in e.load_asks() if x['id'] == ask_id), None)
+    if ask is None: die(f'--ask {ask_id}: no such id in ops/asks.yaml; nothing was changed.')
+    if ask['status'] != 'open': die(f"--ask {ask_id}: that ask is already {ask['status']}; nothing was changed.")
+    if ask.get('video') != folder.name or not ask.get('covers'): die(f"--ask {ask_id}: that ask does not name {folder.name} and a covers phrase, so this box cannot stand for it; nothing was changed.")
+    if ask['covers'] not in box_text: die(f"--ask {ask_id}: its covers phrase \"{ask['covers'][:50]}\" is not in this box, so his word on it does not answer that question; nothing was changed.")
+    inside = False; found = False
+    for ln in e.ASKS.read_text().split('\n'):
+        if ln.startswith('- id:'): inside = ln.split(':', 1)[1].strip().strip('"') == ask_id
+        if inside and re.match(r'  status:', ln): found = True
+    if not found: die(f'--ask {ask_id}: no status line found in ops/asks.yaml; nothing was changed.')
 
 
 def earlier_open_agent_boxes(e, folder, box_text):
@@ -297,14 +316,49 @@ def close(a):
     die(f"no ticked box of {folder.name} holding \"{ask['covers'][:40]}\" carries his word that memory/APPROVALS.md also holds; nothing was changed. Ask him, then `record --ask {ask['id']}`.")
 
 
+STOPS = ('approval-without-words', 'month-budget', 'video-budget', 'wip-limit')
+
+
+def raise_ask(a):
+    """`approve.py raise`: write a NEW open ask into ops/asks.yaml in the file's own form (the only way an ask is written; never hand-edit asks), validated by reloading."""
+    opt, pos = parse(a, ('--id', '--ask', '--why', '--unblocks', '--video', '--covers', '--stop', '--blocks', '--default', '--source'))
+    if pos or not all(opt.get(k) for k in ('id', 'ask', 'why', 'unblocks')): die('usage: approve.py raise --id <id> --ask "<one question>" --why "<why>" --unblocks "<what moves>" [--video <folder> --covers "<box phrase>"] [--stop approval-without-words] [--blocks now|first-upload|later] [--default "(ours) ..."] [--source <repo path>]')
+    e = eng(); vals = {k: ' '.join(str(v).split()) for k, v in opt.items()}
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', vals['id']): die('--id is lower-case words joined by hyphens (like nvidia-opening-v4)')
+    for k, v in vals.items():
+        if '"' in v: die(f'--{k} holds a straight quotation mark: the file has no escapes, write curly quotes instead')
+    q = vals['ask']
+    if q.count('?') > 1: die('one question only: --ask holds more than one question mark.')
+    if len(q) > 600: die(f'--ask is {len(q)} characters: one phone screen is 600 or fewer.')
+    blocks = vals.get('blocks', 'later')
+    if blocks not in e.BLOCKS: die(f'--blocks must be one of {", ".join(e.BLOCKS)}')
+    if vals.get('stop') and vals['stop'] not in STOPS: die(f'--stop must be one of {", ".join(STOPS)}')
+    if vals.get('covers') and not vals.get('video'): die('--covers needs --video (the content folder the box is on)')
+    if vals.get('video') and not (ROOT / 'content' / vals['video'] / 'status.md').is_file(): die(f"--video {vals['video']}: no content/{vals['video']}/status.md")
+    default = vals.get('default', '(ours) no default: waiting for his answer')
+    if '(ours)' not in default.lower(): die('--default must be marked "(ours)": a suggestion, never his word')
+    path = e.ASKS; before = path.read_text() if path.exists() else ''
+    if any(x['id'] == vals['id'] for x in e.load_asks()): die(f"--id {vals['id']} already exists in ops/asks.yaml: one question per decision; nothing was changed.")
+    rec = [('id', vals['id']), ('ask', q), ('raised', clock.today().isoformat()), ('why', vals['why']), ('unblocks', vals['unblocks']), ('status', 'open'), ('blocks', blocks),
+           ('default', default), ('source', vals.get('source', 'ops/asks.yaml'))] + [(k, vals[k]) for k in ('video', 'covers', 'stop') if vals.get(k)]
+    block = '\n'.join(('- ' if i == 0 else '  ') + f'{k}: "{v}"' for i, (k, v) in enumerate(rec)) + '\n'
+    path.write_text(before.rstrip('\n') + '\n\n' + block)
+    try: e.load_asks()
+    except SystemExit as err:
+        path.write_text(before); die(f'the new ask does not load ({err}); ops/asks.yaml is unchanged.')
+    print(f"raised ask {vals['id']} in ops/asks.yaml (blocks: {blocks}). Not yet put to Albert: send it with `approve.py ask` on its box, then answer with `record --ask {vals['id']}`.")
+    return 0
+
+
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
     if a[0] == 'close': return close(a[1:])
+    if a[0] == 'raise': return raise_ask(a[1:])
     if a[0] == 'record': return record(a[1:])
     if a[0] == 'ask': return ask(a[1:])
     if a[0] == 'check': return check(a[1:])
     if a[0] == 'list': return lst(a[1:])
-    die(f'unknown command {a[0]!r}. Commands: record, ask, check, close, list. See: python3 scripts/approve.py --help')
+    die(f'unknown command {a[0]!r}. Commands: record, ask, check, close, raise, list. See: python3 scripts/approve.py --help')
 
 
 if __name__ == '__main__':

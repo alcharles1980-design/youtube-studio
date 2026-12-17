@@ -16,6 +16,7 @@ suggestion whose flaw id, or whose words (a plain word-overlap score), already m
 **Every open row has an owner** (17 Dec 2026): the `agent` column names the specialist in `evals/levels.yaml` the lesson is about, so it shows on that
 agent's lesson card; `evals.py cards --check` (in `tests/check_repo.py`) fails on an open row with `-` or another name. `learn.py` takes the owner from a leading
 `<agent>:` in the words, or from `retro.py --agent NAME`. An open row whose flaw id has a newer fix in `learning/RESOLVED.md` is listed as a CANDIDATE (never closed by itself).
+Backfilled rows i046-i069 (guardrail ideas and PILOT_LESSONS rows 55-68, filed 17 Dec 2026) were given 14 days (due 31 Dec 2026), not 7: a backlog, not new lessons.
 The coach works the list weekly (`ops/SCHEDULES.md`). The state summary prints `inbox: N open, M overdue, K due in 3 days` (`python3 scripts/evals.py inbox --count`).
 The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 

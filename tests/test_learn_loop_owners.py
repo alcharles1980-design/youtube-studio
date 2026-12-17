@@ -126,6 +126,8 @@ try:
     # ---- 9. gate-log repeats: a lesson held by either of its ids is not Urgent
     vid, row = 'V' + '77', '9' + '91'                 # built, so this file does not name them itself (catchers reads tests/)
     (S / 'scripts/zz_held.py').write_text(f'# {vid} is held here\n')
+    with open(S / 'channel/SCRIPT_FLAWS.md', 'a') as fh: fh.write(f'\n| {vid} | made-up flaw for this test | x | y | z |\n')      # only ids that exist count (17 Dec 2026)
+    with open(S / 'channel/PILOT_LESSONS.md', 'a') as fh: fh.write(f'\n| {row} | made-up lesson for this test | x | y |\n')
     (S / 'evals/gate_log.csv').write_text('date,video,section,agent,rounds,first_pass,escaped,found_by,note\n'
         f'2026-12-14,v,s,voice-producer,,,1,Albert,"opening: not joined ({vid}; PILOT_' f'LESSONS {row}); repeat-of: PL 24"\n')
     for f in (S / 'learning/retros').glob('*.jsonl'): f.unlink()
@@ -139,5 +141,5 @@ print('learn loop owners test: all good')
 
 # (17 Dec 2026 audit) review.py files a reviewer's Suggestion line with the loop's own id reader, so PL ids are read
 _rv = (ROOT / 'scripts/review.py').read_text() if 'ROOT' in dir() else open('scripts/review.py').read()
-assert 'evals.flaw_set(s)' in _rv and "re.search(r'\\b([A-Z]\\d{1,3})\\b', s)" not in _rv, 'review.py must use evals.flaw_set for Suggestion ids (PL ids)'
-print('review.py Suggestion ids use evals.flaw_set: ok')
+assert 'evals.flaw_list(s)' in _rv and "re.search(r'\\b([A-Z]\\d{1,3})\\b', s)" not in _rv, 'review.py must use evals.flaw_list for Suggestion ids (PL ids; the first id mentioned, 17 Dec 2026)'
+print('review.py Suggestion ids use evals.flaw_list: ok')

@@ -105,7 +105,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
-- 2026-12-14-nvidia-jensen-huang: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-17_listen_body.json (the body voice was listened to); audits/2026-12-17_listen_body.md (the body voice was listened to)) but the first open box is in section 6 (Pictures (gates 6-7b)): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done
+- 2026-12-14-nvidia-jensen-huang: status behind the work: 7 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictures (gates 6-7b)): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done
 - (later, in order: 12 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 

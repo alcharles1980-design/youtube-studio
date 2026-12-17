@@ -400,14 +400,18 @@ def check_names(v, spoken, add):
     else: add('PASS', 'NAMES: every name in the script has been voiced before or is listed')
 
 
+LINES_FILE = None      # 17 Dec 2026 review: set by `--lines FILE` (launch_job.py passes the file it is about to voice); None = voice/lines.json
+
+
 def load_lines(v):
-    f = v / 'voice/lines.json'
+    f = pathlib.Path(LINES_FILE) if LINES_FILE else v / 'voice/lines.json'
     return json.load(open(f)) if f.exists() else None
 
 
 def check_lines(v, spoken, add):
     lines = load_lines(v)
     if lines is None: add('WARN', 'LINES: no voice/lines.json yet (gate 5)'); return
+    if LINES_FILE and lines and all('full_row' in r for r in lines): add('WARN', f'LINES: {pathlib.Path(LINES_FILE).name} is a retake subset ({len(lines)} passages, each with full_row): not compared with the whole script (the dates are still checked)'); return
     a = norm(' '.join(t for _, _, t in spoken)); b = norm(' '.join(r['text'] for r in lines))
     if a == b: add('PASS', f'LINES: voice/lines.json says what script.md says ({len(lines)} lines)')
     else:
@@ -417,7 +421,7 @@ def check_lines(v, spoken, add):
 
 _CARD = r'(?:(?:twenty|thirty)[- ](?:one|two|three|four|five|six|seven|eight|nine)|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)'
 _MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
-BARE_DATE = re.compile(r'(?<![\w-])(' + _CARD + r') (' + _MONTHS + r')\b', re.I)
+BARE_DATE = re.compile(r'(?<![\w-])((?i:' + _CARD + r')) (' + _MONTHS + r')\b')   # 17 Dec 2026 review: month names are Capitalised and case-sensitive ("one may", "nine march" are plain English); only the number word ignores case
 
 
 def bare_dates(text):
@@ -777,7 +781,10 @@ def main(folder, stage='render', as_json=False):
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(description='Contract checks between stages (see the top of this file).', epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('folder'); ap.add_argument('--stage', choices=['script', 'voice', 'render', 'upload'], default='render'); ap.add_argument('--json', action='store_true')
+    ap.add_argument('folder'); ap.add_argument('--stage', choices=['script', 'voice', 'render', 'upload'], default='render'); ap.add_argument('--json', action='store_true'); ap.add_argument('--lines', default='', help='check THIS lines file instead of voice/lines.json (the file about to be voiced)')
     o = ap.parse_args()
+    if o.lines:
+        if not pathlib.Path(o.lines).is_file(): sys.exit(f'contract_check: --lines {o.lines} is not a file')
+        LINES_FILE = o.lines
     if not (pathlib.Path(o.folder) / 'script.md').exists(): sys.exit(f'contract_check: no script.md in {o.folder}')
     sys.exit(1 if main(o.folder, o.stage, o.json) else 0)

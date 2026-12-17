@@ -3,7 +3,7 @@ description: Run one pass of the production engine (next step for every video, s
 argument-hint: [board | next | check | pass]
 ---
 Follow `channel/ENGINE.md`. (Header and must-do list added 14 Dec 2026, setup review.) Default (`pass`): section 2, one full pass (the **main chat** is the showrunner: read `.claude/agents/showrunner.md` first; `next` prints `agent:`, the specialist for the step, `channel/TEAM.md`).
-1. `python3 scripts/engine.py check`. A STOP line: fix it or ask Albert; start nothing new.
+1. `python3 scripts/state.py show`, then `python3 scripts/pm.py check` (exit 1 = a REAL finding to route to the owner, not a stop), then `python3 scripts/engine.py check`. A STOP line: fix it or ask Albert; start nothing new.
 2. `python3 scripts/engine.py next` (`next --free` when another agent is working too). Do exactly what it names:
    - WORK or REVIEW: the one box, by the page it names; evidence in the video's `audits/`; tick the box with the date
      and the finding; a handoff note in `handoff/` when a stage ends; when a section is finished,

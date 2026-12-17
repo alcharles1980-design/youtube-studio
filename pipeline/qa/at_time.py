@@ -24,8 +24,19 @@ def at(folder, t):
     return i, tl[i]
 
 
+def past_end(folder, t):
+    """-> the video's length in seconds when T is beyond it, else None. Length = the last sentence's start + its duration (the review pack's timeline)."""
+    tl = review_pack.timeline(pathlib.Path(folder)); last = tl[-1]
+    end = last['t0'] + float(last.get('dur') or 0)
+    return end if t > end else None
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 3: raise SystemExit(__doc__)
     for x in sys.argv[2:]:
-        i, r = at(sys.argv[1], seconds(x))
+        try: ts = seconds(x)
+        except ValueError: print(f'at_time: "{x}" is not a time (write m:ss, h:mm:ss or seconds, like 2:46)', file=sys.stderr); sys.exit(2)
+        end = past_end(sys.argv[1], ts)
+        if end is not None: print(f'at_time: {x} is past the end (video is {review_pack.mmss(end)})', file=sys.stderr); sys.exit(2)
+        i, r = at(sys.argv[1], ts)
         print(f'{x} -> sentence {i} ({r["sec"]}) starts {review_pack.mmss(r["t0"])}: {r["text"]}')

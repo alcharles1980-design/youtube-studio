@@ -12,6 +12,7 @@
 ## Google Gemini (`gemini`)
 - Used by `claude-video` (bradautomates) to watch and describe video files. Key: workspace file `/home/claude/.env.gemini` and `~/.config/watch/.env`; move to Supabase and rotate (pasted in chat 10 Dec 2026).
 - Gotcha: video models returned 503 (overloaded) twice on 10 Dec 2026; retry later or use faster-whisper + frame grabs instead.
+- Gemini Flash returned 503 / quota errors 13 Dec 2026; `gemini_review` is untested (moved here from memory/MEMORY.md when it was trimmed, 17 Dec 2026).
 
 ## GitHub (`github`)
 - This repo; later a scheduled Action for publishing. In cloud sessions use the session's git proxy (no token needed).
