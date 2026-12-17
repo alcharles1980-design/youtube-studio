@@ -47,14 +47,14 @@ with tempfile.TemporaryDirectory() as d:
     b = eng.video_state(v).get('behind')
     expect(b and b['count'] == 1 and 'voice/picks/v2/' in b['files'][0], f'a body voice pick must count, the hook pick must not: {b}')
     # ---- 3. the full count, latest section first
-    (v / 'voice/body.wav').write_bytes(b'x')
+    (v / 'voice/body.wav').write_bytes(b'x')   # git-ignored: must NOT count (17 Dec 2026: evidence is tracked files only)
     for i in range(3): (v / 'audits' / f'2026-12-17_listen_body_{i}.md').write_text('x')
     (v / 'media.json').write_text(json.dumps({'files': {'previews/full-v2.mp4': {}, 'voice/picks/v2/': {}}}))
     b = eng.video_state(v).get('behind')
-    expect(b and b['count'] == 6, f'the count must be every file, not the 4 shown: {b}')
+    expect(b and b['count'] == 5, f'the count must be every tracked file (5; the ignored body.wav is not one), not the 4 shown: {b}')
     expect(b and 'full render' in b['files'][0] and len(b['files']) == 4, f'the latest section (the render, 9) must come first: {b}')
     msg = next(i['message'] for i in eng.brake_items(snapshot(v))[0] if i['code'] == 'status-behind-the-work')
-    expect(msg.split('status behind the work:')[1].strip().startswith('6 file(s)'), f'the STOP must say 6 files: {msg[:120]}')
+    expect(msg.split('status behind the work:')[1].strip().startswith('5 file(s)'), f'the STOP must say 5 files: {msg[:120]}')
     # ---- 4. listed only when covers is in the first open box
     item = next(i for i in eng.brake_items(snapshot(v))[0] if i['code'] == 'status-behind-the-work')
     expect(item['box'], 'the status-behind STOP must carry the first open box text')

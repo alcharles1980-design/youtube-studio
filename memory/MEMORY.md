@@ -110,6 +110,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-17 · A reviewer ran deliver.py on bad input with no dry run and uploaded a test file to HF: every tool that spends or uploads needs --dry-run, and reviewers use it _(process/review-1217-structure, unknown)_
 - 2026-12-17 · evals.similar divided by the shorter text and silently dropped lessons: measure overlap against the longer text too and never drop, mark near _(process/review-1217-structure, unknown)_
 - 2026-12-17 · Generated files must depend only on tracked files: an ignored voice/body.wav made content/BOARD.md differ on a clean clone _(process/review-1217-structure, unknown)_
+- 2026-12-17 · Run the slow tests (not --fast) before ship when a change touches engine evidence: the slow struct test pinned the old count _(process/review-1217-structure, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
