@@ -128,3 +128,5 @@ Correction under step 19 (ours, proposed 14 Dec 2026, awaiting Albert; step 19 a
 | 23 | Lessons into the system | Claude | new mistakes go to PILOT_LESSONS.md, SCRIPT_FLAWS.md and `known_wrong.tsv`, with a check where possible; decisions to `memory/DECISIONS.md`; retro (`scripts/retro.py`, `learn.py`) | updated docs | merged the same day |
 
 Shorts are on hold (Albert) and blocked until a 9:16 tool exists (ROADMAP "Before video 2").
+
+Added 17 Dec 2026 (orchestration and project management): no step was changed. Across videos, the **project-manager** (`channel/TEAM.md`) keeps the plan and Albert's queue in order: `python3 scripts/pm.py report` shows what is in production, what waits on Albert and for how long, what is overdue, spend against the budgets and open branches; `pm.py plan` names the next three videos and what each waits on (step 0b stays Albert's); the weekly sweep is `pm.py sweep`.

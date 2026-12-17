@@ -173,7 +173,7 @@ if "TOTAL = paras[-1]['t1'] + 4.0" not in (ROOT / 'pipeline/render/engine/build.
 # The team, the claims ledger and the training loop (channel/TEAM.md, evals/README.md; on trial since 13 Dec 2026).
 import yaml
 SPECIALISTS = ['showrunner', 'scout', 'source-researcher', 'story-editor', 'scriptwriter', 'fact-checker', 'cold-reviewer', 'art-director',
-               'voice-producer', 'render-engineer', 'qc-inspector', 'packager', 'compliance-officer', 'analyst', 'coach']
+               'voice-producer', 'render-engineer', 'qc-inspector', 'packager', 'compliance-officer', 'analyst', 'coach', 'project-manager']
 READ_ONLY = {'fact-checker', 'cold-reviewer', 'compliance-officer', 'qc-inspector'}      # reviewers report; they never edit
 team = (ROOT / 'channel/TEAM.md').read_text()
 try: levels = (yaml.safe_load((ROOT / 'evals/levels.yaml').read_text()) or {}).get('agents') or {}

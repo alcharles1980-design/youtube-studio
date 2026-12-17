@@ -14,6 +14,7 @@
 #   stop      OPTIONAL. `stop: "approval-without-words"` marks an ask that says: this box is ALREADY ticked and his words are missing. Only such an ask can make that STOP
 #             "listed" (exit 3 instead of 1); an ask that waits for his yes or no never lists a forged tick (final fixes G2, 15 Dec 2026).
 #   video     OPTIONAL content folder;  covers  OPTIONAL phrase of the status.md box this question stands for (so the box is listed once, and a STOP on that box is "listed")
+#             (17 Dec 2026, about `stop` above) it may also be "month-budget", "video-budget" or "wip-limit": the ask lists that brake's STOP (the video too, when `video` is set), so `engine.py check` exits 3 and pm.py does not call it unlisted.
 # When he answers: set status to answered, copy his words into answer, and write them where they belong (a status box in the form
 # **Albert (D Mon YYYY):** "his words" via scripts/approve.py, and a dated line in memory/DECISIONS.md).
 

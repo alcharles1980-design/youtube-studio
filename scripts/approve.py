@@ -25,6 +25,10 @@ his word reaches a status page:
       FAILS (exit 1) when (a) a status page carries Albert's word, in either form, that the ledger does not hold (so a word cannot be typed in by hand), or (b) the
       ledger has a row whose words are no longer on the page or in the file its source column names. A row edited after the fact is caught by the repo-wide
       append-only check (tests/test_append_only.py, contract C4), not here. Default: every content/*/status.md.
+  python3 scripts/approve.py close --ask <id> content/<folder>
+      (17 Dec 2026) closes an ask whose box already carries his recorded word (the case `record` refuses: "that word is already on this box"). Closes ONLY when the ask
+      names this video and a `covers` phrase, a ticked box of that video holds the phrase, and his word on it is in memory/APPROVALS.md (engine.albert_word with the video).
+      Otherwise it refuses and changes nothing. It never writes on a status page or in the ledger; it sets the ask to answered with his ledger words.
   python3 scripts/approve.py list [content/<folder>] [--since DAYS]     the ledger rows (date, video, box, words); --since 7 = the last seven days
   python3 scripts/approve.py --help
 
@@ -275,13 +279,32 @@ def lst(a):
     print(f'{len(rows)} row(s)'); return 0
 
 
+def close(a):
+    opt, pos = parse(a, ('--ask',))
+    if len(pos) != 1 or not opt.get('ask'): die('usage: approve.py close --ask <id> content/<folder>')
+    e = eng(); folder = folder_of(pos[0])
+    ask = next((x for x in e.load_asks() if x['id'] == opt['ask']), None)
+    if ask is None: die(f"--ask {opt['ask']}: no such id in ops/asks.yaml; nothing was changed.")
+    if ask['status'] != 'open': die(f"ask {ask['id']} is already {ask['status']}; nothing was changed.")
+    if ask.get('video') != folder.name or not ask.get('covers'): die(f"ask {ask['id']} does not name {folder.name} and a covers phrase, so no box can stand for it; nothing was changed.")
+    _, bx = e.parse_status(folder / 'status.md')
+    for b in bx:
+        if ask['covers'] in b['text'] and b['state'] == 'done':
+            w = e.albert_word(b['text'], folder.name)
+            if w:
+                d = f"{w[0].day} {MONTHS[w[0].month - 1]} {w[0].year}"
+                close_ask(e, ask['id'], w[1], d, folder.name); return 0
+    die(f"no ticked box of {folder.name} holding \"{ask['covers'][:40]}\" carries his word that memory/APPROVALS.md also holds; nothing was changed. Ask him, then `record --ask {ask['id']}`.")
+
+
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
+    if a[0] == 'close': return close(a[1:])
     if a[0] == 'record': return record(a[1:])
     if a[0] == 'ask': return ask(a[1:])
     if a[0] == 'check': return check(a[1:])
     if a[0] == 'list': return lst(a[1:])
-    die(f'unknown command {a[0]!r}. Commands: record, ask, check, list. See: python3 scripts/approve.py --help')
+    die(f'unknown command {a[0]!r}. Commands: record, ask, check, close, list. See: python3 scripts/approve.py --help')
 
 
 if __name__ == '__main__':

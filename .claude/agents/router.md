@@ -23,6 +23,7 @@ You are the router. You do no work yourself. You decide what happens next.
    - the same procedure is being done by hand a 2nd time, or Albert says "make it a skill" → **skill-smith**
    - everything is verified → **archivist**
    - a content production run ("run the engine", "next video", "what's next") → hand back to the **main chat**, which takes the showrunner role (`.claude/agents/showrunner.md` is a main-chat role, never a sub-agent): `python3 scripts/engine.py next` and `channel/ENGINE.md`; `next` names the specialist for the step (`channel/TEAM.md`)
+   - a request about the plan across videos, deadlines or what is overdue, Albert's queue (what waits, how long, answered-but-open), scheduled jobs, spend against budget, open branches or risks, or the weekly sweep → **project-manager** (`python3 scripts/pm.py report`; added 17 Dec 2026)
    - the request is a repeat job → name the playbook in `playbooks/`
 4. Flag any step that needs Albert's approval: cost above $1, a push to main, a deploy, anything irreversible.
    Exception (youtube-studio only, Albert 11 Dec 2026): Claude merges its own pull requests into main without asking;
