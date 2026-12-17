@@ -134,6 +134,8 @@ Older dated automatic lines roll to `memory/ARCHIVE.md` when this file nears 150
 - 2026-12-17 · PL73: launch_job.py --fetch logged cost but downloaded nothing; pick_takes.py wanted take folders not wav subfolders; sentences.json was joined by hand. Now fixed in the tools, sequence in pipeline/voice/README.md _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-17 · PL74: the pictures review ran 4 rounds against the limit of 3 and the render went ahead for Albert's review with that decision open; written as a dated fact in status.md section 6; no pictures-rounds ask exists in ops/asks.yaml yet _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-17 · PL75: listen_check marked 40 of 114 body sentences to listen to and no rule says what happens next; a proposal (ours, not in force) is PILOT_LESSONS 75 and INBOX i036 asks Albert _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-17 · A test that writes a fixed date ('15 Dec 2026') breaks two days later; tests must take today from scripts/clock.py _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-17 · A README that names a per-video file must write content/<video>/..., or the repo check reads it as a missing repo file _(video/nvidia-jensen-huang, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
