@@ -40,7 +40,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
   Setup review, 14 Dec 2026 ET: stale. Draft 5c was reviewed afterwards (cold 86, then draft 5d: cold 87, fact review PASS, viewer test PASS; section 4).
 
 ## 4. Script cold review (gate 4)
-- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here). (asked 15 Dec 2026)
+- [x] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here). **Albert (16 Dec 2026):** "Continue to Produce full video version ill review"
   (Dated line, 15 Dec 2026 ET (setup review): reopened. Draft 5d scored 87 with fact integrity PASS, the fact check PASS and the viewer test PASS, but SEVEN scored rounds were run (80, 83, 83, then 86, 86, 86, 87 on drafts 5 to 5d). The `[~]` that closed this box earlier was written by an agent, with the reason "draft 5d scored 87 ... the one REAL left is notes-only"; it is not his word. His word is needed: ask `script-gate4-rounds` in `ops/asks.yaml`. The rounds are three SCORED rounds (`memory/DECISIONS.md`, 13 Dec 2026); the box stays open until he answers.)
   Detail (14 Dec 2026, late): draft 5d (sha 09ab7d363d14) scored **87/100, fact integrity PASS** (audits/2026-12-14_scorecard_draft5d.md); fact review of 5d **PASS** (audits/2026-12-14_fact_review_draft5d.md); viewer test of 5d **PASS** (audits/2026-12-14_value_review_draft5d.md, re-run after the brief's promise 3 was corrected to the facts). The one REAL left is in the Sources notes only (the Chapter 3 "said as" text quotes the 5c wording; no spoken line changes). It is fixed before the body voice, once the spoken-text stamp is built (a notes edit then needs only fact_diff 0/0 and a fact confirmation), and recorded here. Rounds on draft 5: 86 (5), 86 (5b), 86 (5c), 87 (5d).
   Setup review, 14 Dec 2026 ET: one notes-only fix is still OPEN and belongs to the scriptwriter (nobody else changes `script.md`): (1) the Chapter 3 line of the Sources section still quotes the old wording of line 59; (2) the header of `script.md` says "draft 5c" on draft 5d's text; (3) there is no Changes entry for 5d. No spoken line changes (spoken-text fingerprint 8a4a9d404dff must stay the same: `python3 -c "import sys; sys.path.insert(0,'pipeline/qa'); import versions; print(versions.spoken_sha('content/2026-12-14-nvidia-jensen-huang/script.md'))"`). After the scriptwriter's edit: the fact confirmation on the new file (`python3 scripts/review.py launch fact content/2026-12-14-nvidia-jensen-huang`, then `save fact`; `contract_check` warns REVIEWED-VERSION until then) and the viewer test on the new file (`review.py launch viewer ...`, `save viewer`).
@@ -68,7 +68,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [x] `python3 scripts/pre_albert.py content/2026-12-14-nvidia-jensen-huang --opening <hook cut>` PASS (14 Dec 2026; one WARN: hook_sentences.json predates the "say" field)
 - [x] Contact sheet looked at (every second, and every 0.5 s around 7-11 s), 14 Dec 2026
 - [ ] Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save opening ...`) on opening test v4's hook cut: REAL findings fixed (not yet done)
-- [ ] **Albert approved the opening** (date; his own words only tick this box) (asked 14 Dec 2026, opening test v4 sent)
+- [x] **Albert approved the opening** (date; his own words only tick this box) **Albert (16 Dec 2026):** "Continue to Produce full video version ill review"
 
 ## 5. Lines (gate 5)
 - Stale (setup review, 14 Dec 2026): the body lines for draft 4 were prepared before Albert approved the opening; draft 5d changed the script. Redo `prep_lines.py` for the body after his yes on 4b; these boxes stay open.
@@ -90,6 +90,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
 
 ## 7. Voice (gate 8)
+- [x] **Albert** approves spend up to $5 on this video (body voice and full render) (added 16 Dec 2026) **Albert (16 Dec 2026):** "The approval covers spend upto $5"
 - Stale (setup review, 14 Dec 2026): the body voice (four jobs, about $1.20) was made on draft 4 before the opening was approved, so it is stale for 5d. After his yes on 4b: new body takes from the final script. Next: Albert's yes on opening v4, then 5, 6, 7 in order.
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
 - [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv

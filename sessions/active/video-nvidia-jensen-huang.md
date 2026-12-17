@@ -33,3 +33,10 @@ Done:
 - 14 Dec 2026: Albert's yes on angle (a) and title A; his direction is at the top of brief.md. Claims ledger: 248 rows at the gate, 82% primary, sources kept in `research/sources/`. Outline: seven chapters, revision 4 (fresh reads 66, 73, 77). Rival watched; gaps in `research/research.md` section 5.
 - 14 Dec 2026: folder made (`engine.py start 11`); NVIDIA's ten filed years pulled (`research/data/edgar_NVDA.csv`); the two 8-K press releases and the 10-Q saved in `research/sources/`; scout's research, packaging start, brief draft and handoff note written (YouTube list pages worked; Google Trends was blocked).
 - 14 Dec 2026: script drafts 1 to 5d (draft 5d scored 87, fact check PASS, viewer test PASS); opening tests v1 to v4 sent to Albert (v4, the hook only, waits for his yes).
+
+### Albert's words, 15 Dec 2026 (chat; the lead saw them)
+- 04:51 ET: "If all is fine then in 3 hours"
+- 04:51 ET: "Continue to Produce full video version ill review"
+- 04:52 ET: "The approval covers spend upto $5"
+Our reading (sent to him at 05:00 ET, he can say stop): accept script draft 5d as it stands (gate 4), use opening v4 (4b), make the body with the joined-up voice (the v4 method), spend up to $5 on this video, full video ready for his review by about 07:50 ET.
+- 16 Dec 2026, 20:33 ET: "Yes" (to: save his words as approvals: accept script draft 5d as it stands, use opening v4, allow up to $5 on this video)

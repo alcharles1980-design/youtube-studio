@@ -6,7 +6,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | Video | Stage (first open box) | Next step | Who | Boxes done / open / waived |
 |---|---|---|---|---|
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
-| [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4. Script cold review (gate 4) | Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity... | Albert | 29 / 59 / 1 |
+| [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md) | Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then ... | render-engineer | 32 / 57 / 1 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
