@@ -16,7 +16,7 @@ Status: building
 - [asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. [video nvidia-jensen-huang] [blocks: now]
 - [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
 - [not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? [video nvidia-jensen-huang] [blocks: now]
-- (+91 more: ops/asks.yaml)
+- (+92 more: ops/asks.yaml)
 
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 

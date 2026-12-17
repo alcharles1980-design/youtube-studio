@@ -31,6 +31,7 @@ way a new line reaches part 1.
 - 2026-12-14 · Albert: we need a process to delete older versions no longer needed after each update; the system review missed it _(media-prune, claude-fable-5-2)_
 - 2026-12-13 · Albert found 8 issues our checks missed _(watch-notes-v5, unknown)_
 - 2026-12-14 · Albert on NVIDIA openings v1-v3 (14 Dec 2026, his words in content/2026-12-14-nvidia-jensen-huang/status.md and learning/retros): v1 repeated a date, bar off screen, not joined up (F29, P22, V13); v2 "too less, too slow, not interesting, not captivating" (P26); v3 "At 7 to 11 seconds the animation is too fast" plus the logo (P27).
+- 2026-12-17 · flaw V14 · dates said as a bare number before the month ('twenty two', 'five march') and an incomplete word near 10:00 (PL77) _(retro says Albert; not filed as his exact words: these words are not in content/2026-12-14-nvidia-jensen-huang/status.md (checked word for word; whitespace aside))_ _(retro 0b6f48f25cae, video/nvidia-jensen-huang)_
 
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_

@@ -1,0 +1,128 @@
+# Listen-back check: 41 of 114 sentences to listen to (worst first)
+
+Stamp: sentences body_sentences.json sha256 93ef050f070eef68; model small.en; mode full
+78 sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).
+
+- 0:24.5 (0.78)
+  - script: They were Jensen Huang, Chris Malachowsky and Curtis Priem.
+  - heard:  They  were  Jensen  Huang,  Chris  Malachowski  and  Curtis  Priam.
+- 6:39.5 (0.82)
+  - script: UNCLEAR? arms | SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its licence to use Arm's designs.
+  - heard:  SoftBank  kept  part  of  the  money  NVIDIA  had  paid  upfront  and  NVIDIA  kept  its  license  to  use  arms  designs.
+- 4:24.5 (0.82)
+  - script: UNCLEAR? Ilja | They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now known as AlexNet.
+  - heard:  They  were  Alex  Krzyzewski,  Ilja  Sutskever  and  Jeffrey  Hinton  and  their  network  is  now  known  as  AlexNet.
+- 10:54.3 (0.84)
+  - script: UNCLEAR? eighth, | On the 8th, NVIDIA's board began an independent investigation.
+  - heard:  On  the  eighth,  NVIDIA's  board  began  an  independent  investigation.
+- 5:12.9 (0.86)
+  - script: UNCLEAR? data | The third bet was the data centre.
+  - heard:  The  third  bet  was  the  data  center.
+- 7:07.6 (0.88)
+  - script: UNCLEAR? data | Yet that same year, data centres outsold gaming.
+  - heard:  Yet  that  same  year,  data  centers  outsold  gaming.
+- 8:54.1 (0.88)
+  - script: RUSHED END? "Commission." 0.30s | To find out, we built our own chart from the reports NVIDIA files with the US Securities and Exchange Commission.
+  - heard:  To  find  out,  we  built  our  own  chart  from  the  report's  NVIDIA  files  with  the  U .S.  Securities  and  Exchange  Commission.
+- 7:23.2 (0.91)
+  - script: UNCLEAR? years, results | NVIDIA reported that year's results on 22 February 2023, and its sales for the last three months were down on a year earlier.
+  - heard:  NVIDIA  reported  that  years  results  on  the  22nd  of  February,  2023  and  its  sales  for  the  last  three  months  were  down  on  a  year  earlier.
+- 6:32.6 (0.92)
+  - script: UNCLEAR? because | The two sides called it off on 8 February 2022, "because of significant regulatory challenges".
+  - heard:  The  two  sides  called  it  off  on  the  8th  of  February,  2022  because  of  significant  regulatory  challenges.
+- 6:02.9 (0.92)
+  - script: ENDS RISING? pitch +18% | Huang explained the purchase at the time: AI and data science were "fueling skyrocketing demand on the world's datacenters".
+  - heard:  Huang  explained  the  purchase  at  the  time,  AI  and  data  science  were  fueling  skyrocketing  demand  on  the  world's  data  centers.
+- 4:44.3 (0.93)
+  - script: UNCLEAR? data | In their paper, they said the results could improve "by waiting for faster GPUs and bigger datasets to become available".
+  - heard:  In  their  paper,  they  said  the  results  could  improve  by  waiting  for  faster  GPUs  and  bigger  data  sets  to  become  available.
+- 10:58.5 (0.93)
+  - script: RUSHED END? "customer." 0.40s | NVIDIA's later quarterly report to the US regulator says it concerns Huang's relationship with a former executive of a customer.
+  - heard:  NVIDIA's  later  quarterly  report  to  the  U .S.  regulator  says,  it  concerns  Huang's  relationship  with  a  former  executive  of  a  customer.
+- 8:06.5 (0.93)
+  - script: UNCLEAR? sales | When the real figure came out on 23 August 2023, sales for those three months were 13.5 billion dollars.
+  - heard:  When  the  real  figure  came  out  on  the  23rd  of  August,  2023  sales  for  those  three  months  were  $13 .5  billion.
+- 11:25.0 (0.94)
+  - script: UNCLEAR? material | In that quarterly report, signed on 9 December 2026, NVIDIA also disclosed what it calls material weaknesses in its financial controls.
+  - heard:  In  that  quarterly  report,  signed  on  the  9th  of  December,  2026,  NVIDIA  also  disclosed  what  it  calls  material  weaknesses  in  its  financial  controls.
+- 0:50.7 (0.94)
+  - script: UNCLEAR? graphic | Huang had designed microprocessors at AMD, and the other two had designed graphics systems at Sun Microsystems.
+  - heard:  Huang  had  designed  microprocessors  at  AMD  and  the  other  two  had  designed  graphic  systems  at  Sun  Microsystems.
+- 9:45.8 (0.95)
+  - script: ENDS RISING? pitch +5% | Over these ten years, NVIDIA spent about one and a half times as much on buybacks as on research.
+  - heard:  Over  these  10  years,  NVIDIA  spent  about  one  and  a  half  times  as  much  on  buybacks  as  on  research.
+- 5:05.6 (0.95)
+  - script: UNCLEAR? chips, parallel, paving | It says that CUDA opened up its chips' parallel power, "paving the way for the emergence of modern AI".
+  - heard:  It  says  that  CUDA  opened  up  its  chips  parallel  power  paving  the  way  for  the  emergence  of  modern  AI.
+- 2:19.9 (0.95)
+  - script: UNCLEAR? graphics | Its shares began trading on 22 January 1999, and later that year came the GeForce 256, which NVIDIA called "the world's first GPU", short for graphics processing unit.
+  - heard:  Its  shares  began  trading  on  the  22nd  of  January,  1999  and  later  that  year  came  the  GeForce  256,  which  NVIDIA  called  the  world's  first  GPU,  short  for  graphics  processing  unit.
+- 12:24.0 (0.95)
+  - script: RUSHED END? "investigation." 0.58s | Its financial year ends on 31 January 2027, so the first thing to watch is the annual report that covers it, and the second is the board's investigation.
+  - heard:  Its  financial  year  ends  on  the  31st  of  January,  2027,  so  the  first  thing  to  watch  is  the  annual  report  that  covers  it  and  the  second  is  the  board's  investigation.
+- 5:22.1 (0.95)
+  - script: UNCLEAR? learning, built | Then, on 5 April 2016, NVIDIA unveiled the DGX-1, which it billed as "the world's first deep learning supercomputer", built for AI that learns from large amounts of data.
+  - heard:  Then  on  the  5th  of  April,  2016,  NVIDIA  unveiled  the  DGX1,  which  it  billed  as  the  world's  first  deep  learning  supercomputer  built  for  AI  that  learns  from  large  amounts  of  data.
+- 5:41.5 (0.96)
+  - script: ENDS RISING? pitch +13% | In March 2019, NVIDIA announced that it had agreed to buy Mellanox, which made the networking equipment that links computers inside a data centre.
+  - heard:  In  March,  2019,  NVIDIA  announced  that  it  had  agreed  to  buy  Mellanox,  which  made  the  networking  equipment  that  links  computers  inside  a  data  center.
+- 0:02.1 (0.96)
+  - script: UNCLEAR? data RUSHED END? "computers." 0.38s | The second, CUDA, let programmers use that chip for far more than games, and the third was the data centre, a building full of computers.
+  - heard:  The  second,  CUDA,  let  programmers  use  that  chip  for  far  more  than  games.  And  the  third  was  the  data  center,  a  building  full  of  computers.
+- 2:47.3 (1.00)
+  - script: UNCLEAR? games ENDS RISING? pitch +27% | The chips were for a product Microsoft was still developing, the Xbox games console.
+  - heard:  The  chips  were  for  a  product  Microsoft  was  still  developing,  the  Xbox  games  console.
+- 3:26.4 (1.00)
+  - script: ENDS RISING? pitch +10% | For the first time, the company said, programmers could write programs for its graphics chips in the C language.
+  - heard:  For  the  first  time,  the  company  said  programmers  could  write  programs  for  its  graphics  chips  in  the  C  language.
+- 4:08.8 (1.00)
+  - script: RUSHED END? "profitability." 0.70s ENDS RISING? pitch +43% | Our shareholders were skeptical of CUDA and preferred we improve profitability".
+  - heard:  Our  shareholders  were  skeptical  of  CUDA  and  preferred  we  improve  profitability.
+- 5:34.2 (1.00)
+  - script: ENDS RISING? pitch +41% | Huang said that day, "Artificial intelligence is the most far-reaching technological advancement in our lifetime".
+  - heard:  Huang  said  that  day,  artificial  intelligence  is  the  most  far -reaching  technological  advancement  in  our  lifetime.
+- 8:20.4 (1.00)
+  - script: ENDS RISING? pitch +3% | "The race is on to adopt generative AI," Huang said as the figures came out.
+  - heard:  The  race  is  on  to  adopt  generative  AI,  Huang  said  as  the  figures  came  out.
+- 10:08.2 (1.00)
+  - script: ENDS RISING? pitch +30% | A direct customer can also be a manufacturer building computers for someone else, so the report alone can't tell us who those two are.
+  - heard:  A  direct  customer  can  also  be  a  manufacturer  building  computers  for  someone  else,  so  the  report  alone  can't  tell  us  who  those  two  are.
+- 10:38.3 (1.00)
+  - script: ENDS RISING? pitch +5% | Over the long term, it warns, the harm will grow, for example if buyers turn to competitors, or "if customers develop their own internal solution".
+  - heard:  Over  the  long  term,  it  warns,  the  harm  will  grow,  for  example,  if  buyers  turn  to  competitors  or  if  customers  develop  their  own  internal  solution.
+- 10:49.0 (1.00)
+  - script: ENDS RISING? pitch +57% | In November 2026, the man who made the three bets stepped down and came back.
+  - heard:  In  November,  2026,  the  man  who  made  the  three  bets  stepped  down  and  came  back.
+- 11:12.5 (1.00)
+  - script: RUSHED END? "executive." 0.52s ENDS RISING? pitch +40% | The board accepted his resignation on the 11th, and the finance chief, Colette Kress, became interim chief executive.
+  - heard:  The  board  accepted  his  resignation  on  the  11th  and  the  finance  chief,  Colette  Kress,  became  interim  chief  executive.
+- 0:15.9 (1.00)
+  - script: UNCLEAR? where | NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic 3D graphics on personal computers.
+  - heard:  NVIDIA  began  in  1993  in  a  Denny's  booth  where  three  friends  planned  a  chip  for  realistic  3D  graphics  on  personal  computers.
+- 5:57.2 (1.00)
+  - script: UNCLEAR? over ENDS FLAT? pitch +0% | And over the financial year in which the deal was announced, NVIDIA's sales fell.
+  - heard:  And  over  the  financial  year  in  which  the  deal  was  announced,  NVIDIA's  sales  fell.
+- 6:46.1 (1.00)
+  - script: UNCLEAR? when | NVIDIA counted the money it lost on the deal as a cost in the year to January 2023, when its old business was sagging too.
+  - heard:  NVIDIA  counted  the  money  it  lost  on  the  deal  as  a  cost  in  the  year  to  January,  2023  when  its  old  business  was  sagging  too.
+- 9:52.8 (1.00)
+  - script: UNCLEAR? makers | NVIDIA still depends on a few big buyers, though far less than in 1997, when two board makers bought almost everything it sold.
+  - heard:  NVIDIA  still  depends  on  a  few  big  buyers,  though  far  less  than  in  1997,  when  two  board  makers  bought  almost  everything  it  sold.
+- 10:16.0 (1.00)
+  - script: UNCLEAR? includes | NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft and others.
+  - heard:  NVIDIA's  own  list  of  competitors  includes  the  in -house  chip  teams  of  Alphabet,  Amazon,  Microsoft,  and  others.
+- 2:32.5 (1.00)
+  - script: RUSHED END? "customer." 0.30s | Then Microsoft, whose standard had beaten NVIDIA's, became a customer.
+  - heard:  Then  Microsoft,  whose  standard  had  beaten  NVIDIA's,  became  a  customer.
+- 3:19.8 (1.00)
+  - script: RUSHED END? "CUDA." 0.26s | In November 2006, NVIDIA, still led by Huang, brought out its GeForce 8 chip together with CUDA.
+  - heard:  In  November  2006,  NVIDIA,  still  led  by  Huang,  brought  out  its  GeForce  8  chip  together  with  CUDA.
+- 6:54.9 (1.00)
+  - script: ENDS FLAT? pitch +0% | As the economy changed, the partners who sell its gaming cards were left with too much stock, so NVIDIA offered them special pricing and shipped them fewer chips.
+  - heard:  As  the  economy  changed,  the  partners  who  sell  its  gaming  cards  were  left  with  too  much  stock  so  NVIDIA  offered  them  special  pricing  and  shipped  them  fewer  chips.
+- 7:41.0 (1.00)
+  - script: ENDS FLAT? pitch +0% | NVIDIA's AI supercomputer was in full production, he said, built around the H100, its new flagship chip.
+  - heard:  NVIDIA's  AI  supercomputer  was  in  full  production,  he  said,  built  around  the  H100,  its  new  flagship  chip.
+- 9:37.9 (1.00)
+  - script: RUSHED END? "skeptical." 0.36s | Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit, and shareholders, as Huang said, were skeptical.
+  - heard:  Back  in  the  CUDA  years,  NVIDIA's  research  bill  was  about  two  and  a  half  times  its  profit  and  shareholders,  as  Huang  said,  were  skeptical.

@@ -16,7 +16,7 @@ Status: done
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]
 - [asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. [video nvidia-jensen-huang] [blocks: now]
-- (+91 more: ops/asks.yaml)
+- (+92 more: ops/asks.yaml)
 
 ## STOP brakes (python3 scripts/engine.py check)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words...

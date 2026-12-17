@@ -29,6 +29,7 @@ def from_listen(spec):
         f, sim = i['flags'], i['sim']
         if not i['heard'].strip(): sev, kind = 'LOW', 'NOT TRANSCRIBED'      # Whisper heard nothing (sound effects, a cut start)
         elif 'NUMBER?' in f or sim < 0.6: sev, kind = 'HIGH', 'WRONG WORDS' if sim < 0.6 and 'NUMBER?' not in f else 'NUMBER'
+        elif 'FORM?' in f: sev, kind = 'MEDIUM', 'SPOKEN FORM'      # 17 Dec 2026: a date or a name not heard as written (listen_check --close)
         elif 'UNCLEAR?' in f: sev, kind = 'MEDIUM', 'UNCLEAR WORD'
         elif 'RUSHED END?' in f: sev, kind = 'MEDIUM', 'RUSHED END'
         elif 'ENDS RISING?' in f: sev, kind = 'MEDIUM', 'ENDS RISING'

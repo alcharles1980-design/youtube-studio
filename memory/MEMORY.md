@@ -136,6 +136,8 @@ Older dated automatic lines roll to `memory/ARCHIVE.md` when this file nears 150
 - 2026-12-17 · PL75: listen_check marked 40 of 114 body sentences to listen to and no rule says what happens next; a proposal (ours, not in force) is PILOT_LESSONS 75 and INBOX i036 asks Albert _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-17 · A test that writes a fixed date ('15 Dec 2026') breaks two days later; tests must take today from scripts/clock.py _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-17 · A README that names a per-video file must write content/<video>/..., or the repo check reads it as a missing repo file _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-17 · Whisper small writes a spoken 'the twenty-second of January' as '22 January': use medium.en to prove a date's spoken form _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-17 · A close listen on a clip cut at the sentence edge can miss 'the ... of'; re-hear in the finished video before acting _(video/nvidia-jensen-huang, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

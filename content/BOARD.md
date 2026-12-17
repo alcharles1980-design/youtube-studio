@@ -53,6 +53,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (second-owner) Add a second owner (your own second Google account) to the channel, as a way back in if the first account is locked? [blocks: first-upload]
 - [not asked yet; raised 15 Dec 2026] (trademark-search) Before the channel name is claimed, may we search the trade mark registers (your country and the US) for “Capital Unwrapped”? [blocks: first-upload]
 - [not asked yet; raised 15 Dec 2026] (upload-reminders) After each upload, may we set three one-off reminders (48 hours, 7 days, 28 days) that ask you for the numbers? [blocks: first-upload]
+- [not asked yet; raised 17 Dec 2026] (nvidia-pictures-rounds) The NVIDIA video’s pictures had four review rounds (16, 13, 5 and 9 problems found) where our rule allows three. Do you accept the pictures as you saw them in full video v2, or do you want one more review round? (video `2026-12-14-nvidia-jensen-huang`) [blocks: first-upload]
 - [not asked yet; raised 12 Dec 2026] (voice-weights-copy) Keep our own private copy of the voice’s five weight files (3.2 GB) and test a successor voice blind? [blocks: later]
 - [not asked yet; raised 13 Dec 2026] (audit-pilot-v6) Audit the pilot v6 against the new standard (every fact sourced, four reviewers)? [blocks: later]
 - [not asked yet; raised 13 Dec 2026] (end-card-hold) Hold the end card for 15 to 20 seconds: yes? [blocks: later]

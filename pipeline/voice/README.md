@@ -96,3 +96,28 @@ Tests: `tests/test_pipeline_voice_tools.py`, `tests/test_pipeline_joined_body.py
 Dates (flaw V14, added 17 Dec 2026; Albert, NVIDIA full video v1): `prep_lines.py` says "22 January" as "the twenty-second of January" and "January 22" as
 "January the twenty-second" (`spoken_dates()`; not for splitter v1, the pilot). `contract_check.py --stage voice` DATES fails on a bare number before a
 month in `voice/lines.json`; in the listen-back, listen to every date. Test: `tests/test_pipeline_spoken_dates.py`.
+
+## Close listen, saved listen-back, retakes, video time (added 17 Dec 2026; NVIDIA v2 fix, PILOT_LESSONS 78-81)
+Albert watched full video v2 and had no more notes (17 Dec 2026, 02:18 ET); these are the steps the v2 fix did by hand, now tools.
+- **Whisper small cannot prove a date or a name** (PILOT_LESSONS 78). With no prompt it writes a spoken "the twenty-second of January" as
+  "22 January" and "CUDA" as "cootie". `pick_takes.py` now hears every take of a date line (and of a line where small missed a known name) again
+  with medium.en (env `PICK_CLOSE_MODEL`, '' to switch off) and keeps only takes heard saying the form (`spoken_forms.py`); it prints
+  `CLOSE-LISTEN: line N` where no take is, and `takes.json` carries `heard_close` and `forms_missing`. Then the close listen:
+  `python3 pipeline/qa/listen_check.py content/<video>/voice/body.wav content/<video>/voice/body_sentences.json content/<video>/audits/<date>_listen_close.md --close`
+  (medium.en on every date and known-name sentence, each cut out; FORM? when the form is missing: re-pick, re-voice, or answer it in status.md).
+- **Both reports are saved in the video's audits/** (PILOT_LESSONS 79), never left in /tmp: the full pass as `audits/<date>_listen_body.md`
+  and the close listen as `audits/<date>_listen_close.md`. Each starts with a Stamp line (the sentences file's sha256, the model, the mode).
+  `contract_check.py --stage render` LISTEN-BODY FAILs when either is missing or stamped with older timings (a re-assembled body needs both again).
+- **Retaking a few passages of a joined body** (PILOT_LESSONS 80; ~45 minutes on 17 Dec 2026, by hand):
+  1. `python3 pipeline/voice/retake_passages.py subset content/<video>/voice/body_joined_lines.json content/<video>/voice/retake_<name>_lines.json --rows 14,15 --grep CUDA`
+     (prints "subset row N = passage K"; each row keeps `full_row`).
+  2. Four jobs on the subset file (`launch_job.py <P> .../retake_<name>_lines.json`, seeds 2000 / 3000 / 4000 as in step 1 above), `--fetch ... --into`.
+  3. `python3 pipeline/voice/pick_takes.py .../retake_<name>_lines.json RETAKE_PICK <take folders>` (its wav/NNN.wav are numbered by the subset row).
+  4. `python3 pipeline/voice/retake_passages.py swap .../retake_<name>_lines.json FULL_PICK RETAKE_PICK NEW_PICK --lines content/<video>/voice/body_joined_lines.json`
+     (FULL_PICK = the previous full pick folder, copied, never written over; NEW_PICK/retake.json records each swap).
+  5. `assemble_joined.py body ... NEW_PICK/wav OUT`, copy into `voice/`, `voice_check.py`, both listen reports again, then the render (cached chunks re-used).
+  **Keep every pick folder on Hugging Face:** `Greattests/youtube-studio-media`, `videos/<folder>/voice/picks/<name>/` (wav/ and takes.json). On
+  17 Dec 2026 the previous full pick lived only in /tmp; a workspace reset would have meant re-voicing the whole body. No tool uploads it yet (INBOX i044).
+- **Albert's note times are video times** (PILOT_LESSONS 81): `voice/sentences.json` body rows start again at 0 (voice time, about the hook's
+  length behind the video). `python3 pipeline/qa/at_time.py content/<video> 2:46 3:03` names the sentence playing at each video time.
+Tests: `tests/test_pipeline_close_listen.py`, `tests/test_pipeline_retake.py`, `tests/test_pipeline_at_time.py`.

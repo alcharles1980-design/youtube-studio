@@ -97,6 +97,9 @@ Dated lines (15 Dec 2026 ET, setup review):
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 73: joined body: `launch_job.py --fetch JOB_ID PREFIX --into DIR` downloads and unpacks the takes; `pick_takes.py` takes the take folders, not their wav/; `assemble_joined.py body` writes the combined sentences.json; the sequence is in pipeline/voice/README.md.)
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: every date in voice/lines.json `say` reads "the Nth of Month" or "Month the Nth", never "twenty-two January"; `contract_check.py --stage voice` DATES 0 FAIL; in the listen-back, listen to every date.)
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 77: the body listen-back saved in audits/ before the render; every flagged line holding a name, a product name or a date listened to in full for a cut-off or incomplete word.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 78, V14: a date or a known name is proven by the close listen (medium.en), never by Whisper small's text; `pick_takes.py` keeps takes heard saying the form; `listen_check.py ... audits/<date>_listen_close.md --close`: every FORM? re-picked, re-voiced or answered here.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 79: both body listen reports saved in audits/ (`<date>_listen_body.md`, `<date>_listen_close.md`), stamped with the current voice/body_sentences.json; `contract_check.py --stage render` LISTEN-BODY 0 FAIL.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 80: a retake of a few passages goes through `pipeline/voice/retake_passages.py subset` / `swap` (pipeline/voice/README.md); the pick folders are kept on Hugging Face, `videos/<folder>/voice/picks/<name>/`.)
 - [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
 - [ ] Seam and hold check run again on pages built from the real voice timings
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
@@ -117,6 +120,7 @@ Dated lines (15 Dec 2026 ET, setup review):
 - [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace 15+, loudness), then stills looked at and the cut listened to, BEFORE it is sent to Albert
 - [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 81: his note times are VIDEO times; map each to its sentence with `python3 pipeline/qa/at_time.py content/<folder> m:ss ...`, never by voice/sentences.json t0.)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
 - [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering

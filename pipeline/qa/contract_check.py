@@ -19,6 +19,10 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
           HOLDS     a picture held into a chapter break, estimated from the plan and the timings before filming
                     (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 8 s+ into a break, WARN 5 s+; WARN 8 s+ elsewhere
+          LISTEN-BODY (17 Dec 2026, PILOT_LESSONS 79) the body's listen-back is SAVED: audits/*_listen_body.md (full pass) and, when the body
+                    has a date or a known name, audits/*_listen_close.md (listen_check.py --close, medium.en), each stamped with the
+                    current voice/body_sentences.json; FAIL when missing or stamped with older timings; WARN for each FORM? left in the
+                    close report (answer it: re-pick or re-voice, or say why it stays); a splitter v1 video (the pilot) is a PASS note
 
   voice+  NUMBERS   (also) every number visuals/hook_page.py draws is in the script or the ledger (the opening test comes before the body pictures)
   voice+  GATE-4    status.md section 4 (script cold review) has boxes and each is [x], [~] with a reason, or carries Albert's quoted words and
@@ -513,6 +517,34 @@ def check_plan_holds(v, add):
     if not bad: add('PASS', f'HOLDS: no picture in the plan holds 5 s+ into a chapter break or 8 s+ anywhere ({sum(h["level"] == "LOW" for h in hs)} LOW 5-8 s inside chapters: python3 pipeline/qa/plan_holds.py lists them)')
 
 
+def check_listen_body(v, add):
+    """LISTEN-BODY (17 Dec 2026; PILOT_LESSONS 79): the 16 Dec body listen-back was left in /tmp, so nobody could see that "CUDA" heard as
+    "cootie" had been flagged. A render counts only with both reports saved in audits/ and stamped (by content) with the body timings it plays."""
+    import listen_check
+    bs = v / 'voice/body_sentences.json'
+    if not bs.exists(): add('WARN', 'LISTEN-BODY: no voice/body_sentences.json yet'); return
+    pj = v / 'voice/pronounce.json'
+    try: splitter = json.load(open(pj)).get('splitter', 'v2') if pj.exists() else 'v2'
+    except ValueError: splitter = 'v2'
+    if splitter == 'v1': add('PASS', 'LISTEN-BODY: splitter v1 (a video voiced before 14 Dec 2026): its listen-back stays as filed (the rule applies from video 2 on)'); return
+    want = listen_check.sha16(bs); rows = json.load(open(bs))
+    need = [('full', '_listen_body.md', f'python3 pipeline/qa/listen_check.py content/{v.name}/voice/body.wav content/{v.name}/voice/body_sentences.json content/{v.name}/audits/<date>_listen_body.md')]
+    if listen_check.close_targets(rows):
+        need.append(('close', '_listen_close.md', f'python3 pipeline/qa/listen_check.py content/{v.name}/voice/body.wav content/{v.name}/voice/body_sentences.json content/{v.name}/audits/<date>_listen_close.md --close'))
+    for mode, suffix, cmd in need:
+        reps = sorted((v / 'audits').glob('*' + suffix)) if (v / 'audits').exists() else []
+        st = [(f, listen_check.read_stamp(f.read_text())) for f in reps]
+        cur = [f for f, x in st if x and x['sha'] == want and x['mode'] == mode]
+        if not cur:
+            why = 'none is saved in audits/' if not reps else f'{reps[-1].name} was run on other timings (or carries no stamp)'
+            add('FAIL', f'LISTEN-BODY: the {mode} listen-back of this body is not saved ({why}); a report left in /tmp counts for nothing: {cmd}')
+            continue
+        f = cur[-1]
+        forms = [l for l in f.read_text().splitlines() if l.startswith('- ') and 'FORM?' in l] if mode == 'close' else []
+        if forms: add('WARN', f'LISTEN-BODY: {f.name}: {len(forms)} date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or say why it stays: ' + '; '.join(x[2:80] for x in forms[:4]))
+        else: add('PASS', f'LISTEN-BODY: {f.name} is saved and stamped with the current body timings')
+
+
 def check_timings(v, add):
     lines, f = load_lines(v), v / 'voice/sentences.json'
     if lines is None or not f.exists(): add('WARN', 'TIMINGS: no voice/sentences.json yet (gate 8)'); return
@@ -684,7 +716,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_plan_holds(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
