@@ -312,7 +312,7 @@ DOCS = [('start', 'channel/PRODUCTION_PROCESS.md step 1; channel/ENGINE.md secti
 # Which specialist is first to handle a stage (channel/TEAM.md), matched on words in the status.md section title.
 AGENTS = [('start', 'showrunner'), ('research', 'scout, then source-researcher (the claims ledger)'), ('outline', 'story-editor'),
           ('cold review', 'cold-reviewer and fact-checker (fresh contexts)'), ('script', 'scriptwriter'), ('lines', 'voice-producer'),
-          ('pictures', 'art-director'), ('voice', 'voice-producer'), ('opening', 'render-engineer'), ('render', 'render-engineer, then qc-inspector'),
+          ('pictures', 'art-director'), ('voice', 'voice-producer'), ('opening', 'voice-producer (hook lines, hook voice), art-director (visuals/hook_page.py), then render-engineer (render, opening review)'), ('render', 'render-engineer, then qc-inspector'),
           ('package', 'packager, then compliance-officer (fresh context)'), ('store', 'render-engineer'), ('publish', 'analyst')]
 # Days after the upload at which an after-upload box falls due (matched on the box's words; anything else is due at once).
 DUE = [(r'48[- ]hours?|first 48', 2), (r'\b28[- ]days?\b', 28), (r'\b7[- ]days?\b', 7), (r'A/B result', 14), (r'lessons written back', 28)]
@@ -331,7 +331,7 @@ def load_records(path):
     for n, raw in enumerate(path.read_text().splitlines(), 1):
         line = raw.rstrip()
         if not line.strip() or line.lstrip().startswith('#'): continue
-        m = re.match(r'(- |  )([a-z_]+):\s*(.*)$', line)
+        m = re.match(r'(- |  )([a-z_][a-z_0-9]*):\s*(.*)$', line)
         if not m: sys.exit(f'engine: {path.relative_to(ROOT)} line {n} is not "- key: value" or "  key: value": {line[:60]}')
         if m.group(1) == '- ': out.append({})
         elif not out: sys.exit(f'engine: {path.relative_to(ROOT)} line {n}: a value before the first "- "')
@@ -419,8 +419,17 @@ def doc_for(title):
     return next((d for k, d in DOCS if k in t), 'channel/PRODUCTION_PROCESS.md')
 
 
-def agent_for(title):
+# Section 4b holds three agents' work (17 Dec 2026, audit of video 2: the whole section was mapped to render-engineer, so the hook voice and hook_page.py were nobody's):
+# the box text picks the one agent for THIS box; the section title alone names all three.
+OPENING_BOXES = [(r'hook lines|hook voiced|voiced|prep_lines|say\.py|listen_check|hook_gaps|hook_mix', 'voice-producer'),
+                 (r'hook_page|montage|stills of every hook chart', 'art-director')]
+
+
+def agent_for(title, text=''):
     t = title.lower()
+    if 'opening' in t and text:
+        one = next((a for rx, a in OPENING_BOXES if re.search(rx, text, re.I)), 'render-engineer')
+        return one
     return next((a for k, a in AGENTS if k in t), 'showrunner')
 
 
@@ -486,6 +495,28 @@ def now_mismatch(now, box):
     return text[:80]
 
 
+def stage_evidence(v):
+    """-> [(section number, plain description)]: files that only exist once a LATER stage has been done (17 Dec 2026, audit of video 2: the body was voiced, listened to,
+    rendered and uploaded while status.md still stood at section 4, so no status check saw a problem). Section numbers are the template's: 4.5 opening, 7 body voice, 9 render."""
+    out = []
+    for f in sorted((v / 'audits').glob('*listen_body*')) if (v / 'audits').is_dir() else []: out.append((7, f'audits/{f.name} (the body voice was listened to)'))
+    if (v / 'voice/body.wav').is_file(): out.append((7, 'voice/body.wav (the body voice exists)'))
+    try: files = json.load(open(v / 'media.json')).get('files', {}) if (v / 'media.json').is_file() else {}
+    except (ValueError, AttributeError): files = {}
+    for k in sorted(files if isinstance(files, dict) else []):
+        if re.search(r'^voice/picks/', k): out.append((7, f'media.json {k} (picked voice takes)'))
+        elif re.search(r'previews/full-|renders/full', k): out.append((9, f'media.json {k} (a full render)'))
+        elif re.search(r'previews/opening', k): out.append((4.5, f'media.json {k} (an opening test)'))
+    return out
+
+
+def behind_work(v, first_open):
+    """-> dict(label, title, files) when files of a later stage exist but the first open box is in an earlier section, else None."""
+    ev = [(s, d) for s, d in stage_evidence(v) if first_open['sec'] < s]
+    if not ev: return None
+    return dict(label=first_open['label'], title=first_open['title'], files=[d for _, d in ev][:4], later=max(s for s, _ in ev))
+
+
 def video_state(v):
     """One video's place in the process, read from its status.md. Nothing here depends on today's date (except the date of his words)."""
     st = v / 'status.md'
@@ -513,6 +544,7 @@ def video_state(v):
         if b['albert'] and b['state'] == 'done' and not albert_word(b['text'], v.name):
             problems.append(f'approval ticked without Albert\'s word in the form {ALBERT_FORM}: "{b["text"][:70]}"'); pboxes.append(b['text'])
     out['hand_words'] = hand_words(v)
+    out['behind'] = behind_work(v, opened[0]) if opened else None
     keys = [re.sub(r'[^a-z0-9]+', ' ', m.group(0).lower()).strip() for b in boxes if b['albert'] and b['state'] == 'open' for m in [re.search(r'\*\*Albert[^*]*\*\*', ALBERT_WORD.sub('', b['text']))] if m]
     out['dup_approvals'] = sorted({k for k in keys if keys.count(k) > 1 and 'approv' in k})      # "Albert said yes" boxes differ by what they say yes to; an "approved the opening" named twice is one ask
     out['drift_missing'], out['drift_audits'] = status_drift(v, boxes)
@@ -559,15 +591,15 @@ def video_state(v):
         except ValueError: base = _today()
         ad = find_date(am.group(0), base) if am else None
         if ad is None or ad <= no[0]:
-            return dict(out, who='agent', agent=agent_for(nxt['title']), rework=True, stage=stage, sec=nxt['sec'], doc=doc_for(nxt['title']),
+            return dict(out, who='agent', agent=agent_for(nxt['title'], nxt['text']), rework=True, stage=stage, sec=nxt['sec'], doc=doc_for(nxt['title']),
                         next=f"Albert said no on {no[0].day} {MONTHS[no[0].month - 1].capitalize()} {no[0].year}: rework, then ask again. His words: \"{no[1]}\". The box: {ASKED.sub('', nxt['text']).strip()}")
     if ASKED.search(nxt['text']):          # he has been asked: nothing for an agent to do on this video until he answers
         return dict(out, who='Albert', due=None, stage=stage, sec=nxt['sec'], next=nxt['text'], doc='channel/ENGINE.md section 4')
     if nxt['albert']:
         why = ' It has had more scored rounds than the limit allows: the decision is his.' if nxt.get('over_limit') else ''
-        return dict(out, who='agent', agent='showrunner (the packet), with ' + agent_for(nxt['title']), prepare=True, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4 (what to send, and what to ask)',
+        return dict(out, who='agent', agent='showrunner (the packet), with ' + agent_for(nxt['title'], nxt['text']), prepare=True, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4 (what to send, and what to ask)',
                     next='Prepare this for Albert and send it with `python3 scripts/approve.py ask content/' + v.name + ' --box "<a phrase of the box>" --question "<one question>"` (it writes "(asked <date>)" on the box): ' + nxt['text'] + why)
-    return dict(out, who='agent', agent=agent_for(nxt['title']), stage=stage, sec=nxt['sec'], next=nxt['text'], doc=doc_for(nxt['title']), waits=bool(WAITS.search(nxt['text'])))
+    return dict(out, who='agent', agent=agent_for(nxt['title'], nxt['text']), stage=stage, sec=nxt['sec'], next=nxt['text'], doc=doc_for(nxt['title']), waits=bool(WAITS.search(nxt['text'])))
 
 
 def launch_order():
@@ -805,6 +837,9 @@ def brake_items(snap, today=None):
         for p, bx in zip(v.get('problems', []), v.get('problem_boxes', [])): add('STOP', 'approval-without-words', f"{v['folder']}: {p} (only Albert's own words tick an approval)", v['folder'], bx)
         if v.get('due') and v['due'] < today.isoformat(): add('WARN', 'after-upload-due', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}", v['folder'], v.get('box', ''))
     for v in snap['videos']:
+        b = v.get('behind')
+        if b: add('STOP', 'status-behind-the-work', f"{v['folder']}: status behind the work: {len(b['files'])} file(s) of a later stage exist ({'; '.join(b['files'][:2])}) but the first open box is in section {b['label']} ({b['title'][:50]}): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done", v['folder'])
+    for v in snap['videos']:
         for k in v.get('dup_approvals', []): add('WARN', 'duplicate-approval', f"{v['folder']}: two open boxes ask for the same approval (\"{k}\"): keep one, mark the other [~] with a pointer", v['folder'])
         if not v.get('open'): continue                      # a finished video is not kept up to date
         if v.get('drift_missing'): add('WARN', 'template-drift', f"{v['folder']}: status.md lacks {len(v['drift_missing'])} box(es) the template has (first: \"{v['drift_missing'][0][:60]}\"): add them or mark them [~] n/a with the reason (a template change does not reach a live video by itself)", v['folder'])
@@ -826,6 +861,12 @@ def listed_ask(item, asks):
     """The id of the OPEN ask that makes a STOP 'listed' (the missing words are known and asked for), else ''. Only an approval ticked without his words can be listed,
     and only through an ask that carries `stop: "approval-without-words"` AND names the same video AND whose `covers` phrase is found in that box. An ask that
     merely waits for his yes or no does not list a forged tick (final fixes G2); a word typed by hand is never listed."""
+    if item['level'] == 'STOP' and item.get('code') == 'status-behind-the-work' and item['video']:
+        # (17 Dec 2026) the status page lags the work only because a box waits on Albert's decision: listed by an open ask that names the
+        # video and carries `stop: "status-behind-the-work"`. The video stays HELD; only the exit code says the STOP is known and asked.
+        for a in asks:
+            if a['status'] == 'open' and a.get('stop') == 'status-behind-the-work' and a.get('video') == item['video']: return a['id']
+        return ''
     if item['level'] != 'STOP' or item.get('code') != 'approval-without-words' or not item['video'] or not item['box']: return ''
     for a in asks:
         if a['status'] == 'open' and a.get('stop') == 'approval-without-words' and a.get('video') == item['video'] and a.get('covers') and a['covers'] in item['box']: return a['id']
@@ -931,16 +972,37 @@ def section_pointers(stage):
     return out
 
 
-def last_handoff(folder):
-    """The video's own newest handoff note (a file whose name does not start with an underscore: _note.md is the template's), else None."""
+def last_handoff(folder, agent=None):
+    """The video's own newest handoff note (a file whose name does not start with an underscore: _note.md is the template's), else None.
+    With `agent`: the newest note ADDRESSED to that agent (its file name ends -to-<agent>, or its first line says "to <agent>"), else None (17 Dec 2026: a note for someone else is not yours)."""
     ho = sorted(f for f in (folder / 'handoff').glob('*.md') if not f.name.startswith('_')) if (folder / 'handoff').is_dir() else []
+    if agent:
+        def mine(f):
+            first = f.read_text().split('\n', 1)[0].lower()
+            return bool(re.search(r'-to-' + re.escape(agent) + r'(?![a-z-])', f.stem.lower()) or re.search(r'\bto ' + re.escape(agent) + r'(?![a-z-])', first))
+        ho = [f for f in ho if mine(f)]
     return ho[-1] if ho else None
+
+
+def agent_name(text):
+    """The one specialist's name in an engine agent string ('showrunner (the packet), with art-director' -> 'showrunner'), if it has a card."""
+    for n in re.findall(r'[a-z]+(?:-[a-z]+)*', re.sub(r'\(.*?\)', '', text or '')):
+        if (ROOT / '.claude/agents' / f'{n}.md').is_file(): return n
+    return ''
+
+
+def lessons_for(agent, limit=12):
+    """-> lines of learning/agents/<agent>.md for the brief (the card's first `limit` lines), [] when there is none."""
+    f = ROOT / 'learning/agents' / f'{agent}.md'
+    return [l for l in f.read_text().splitlines() if l.strip()][:limit] if agent and f.is_file() else []
 
 
 def brief(snap, args):
     """The brief for the specialist who takes the next step of a video: everything a fresh agent needs in one print, read from the repo, nothing invented.
     No folder named: the video next_action() would offer (a held video is never offered). Under 800 words."""
-    folders = [x for x in args if not x.startswith('--')]
+    pos = [x for x in args if not x.startswith('--')]
+    agent_arg = next((x for x in pos if (ROOT / '.claude/agents' / f'{x}.md').is_file()), '')      # `brief voice-producer [FOLDER]`
+    folders = [x for x in pos if x != agent_arg]
     items = brake_items(snap)[0]
     mv = moves(snap, items)
     if folders:
@@ -960,25 +1022,40 @@ def brief(snap, args):
     L += ['', '## Read first', f"- {v.get('doc') or doc_for(v['stage'])}", '- the sections of the rule pages for this stage (not the whole pages):'] + [f'  - {x}' for x in section_pointers(v['stage'])]
     L += [f"- content/{v['folder']}/status.md (the live checklist); content/{v['folder']}/brief.md (Albert's direction for this video is at its top)"]
     b = folder / 'brief.md'
-    if b.exists(): L += ['', "## Albert's direction for this video (top of brief.md, verbatim)"] + b.read_text().splitlines()[:25]
-    ho = last_handoff(folder)
-    L += ['', '## Last handoff note'] + ([f'{ho.name} (first 20 lines)'] + ho.read_text().splitlines()[:20] if ho else ['none yet (this video has no handoff note of its own)'])
+    D = ['', "## Albert's direction for this video (top of brief.md, verbatim)"] + b.read_text().splitlines()[:25] if b.exists() else []
+    who = agent_arg or agent_name(v.get('agent') or agent_for(v['stage']))
+    les = lessons_for(who)
+    if les: L += ['', f'## Your lessons ({who}; learning/agents/{who}.md)'] + les
+    ho = last_handoff(folder, who or None)
+    L += ['', '## Last handoff note'] + ([f'{ho.name} (addressed to {who or "the next agent"}; first 20 lines)'] + ho.read_text().splitlines()[:20] if ho else ([f'none addressed to {who or "the next agent"} (the other notes are for other agents: read handoff/ only if you need them)'] if last_handoff(folder) else ['none yet (this video has no handoff note of its own)']))
     stops = [i['message'] for i in items if i['level'] == 'STOP' and i['video'] in ('', v['folder'])]
     L += ['', '## Brakes on this video'] + ([f'- STOP: {x}' for x in stops] or ['- none'])
     L += ['', '## Write only', f'- content/{v["folder"]}/ (your stage\'s files), then tick the box with the date and what the check found; never tick a box that is Albert\'s; save the note in handoff/.']
-    text = '\n'.join(L)
-    if len(text.split()) > 800:      # keep it a brief: cut the longest quoted block (the direction), say so
-        keep = []
-        for line in L:
-            keep.append(line)
-            if len(' '.join(keep).split()) > 700: keep.append('[cut: the brief is limited to 800 words; read the files named above]'); break
-        text = '\n'.join(keep)
+    while D and len(' '.join(L + D).split()) > 800 and len(D) > 3: D = D[:-2]      # keep it a brief: shorten only the quoted direction (never the lessons, handoff or brakes), say so
+    if D and len(D) < len(b.read_text().splitlines()[:25]) + 2: D.append('[cut: the brief is limited to 800 words; read brief.md]')
+    text = '\n'.join(L + D)
     print(text); return 1 if m['held'] else 0
+
+
+def ask_box_warns(asks):
+    """-> brake items: an ask is still OPEN but the status box it covers is already ticked (a word was recorded and the register not closed: `approve.py record --ask <id>`)."""
+    out = []
+    for a in asks:
+        if a['status'] != 'open' or not a.get('video') or not a.get('covers') or a.get('stop'): continue      # an ask with `stop:` is open BECAUSE its box was ticked without his words
+        st = CONTENT / a['video'] / 'status.md'
+        if not st.is_file(): continue
+        for b in parse_status(st)[1]:
+            if a['covers'] in b['text'] and b['state'] == 'done':
+                out.append(dict(level='WARN', code='ask-open-box-ticked', video=a['video'], box=b['text'],
+                                message=f"{a['video']}: ask {a['id']} is still open in ops/asks.yaml but its box is ticked (\"{a['covers'][:50]}\"): close it with `python3 scripts/approve.py record ... --ask {a['id']}` or set it answered"))
+                break
+    return out
 
 
 def run_check(snap, as_json):
     items, (month, spent) = brake_items(snap)
     asks = [a for a in load_asks()]
+    items = items + ask_box_warns(asks)
     out = []
     for i in items:
         ask = listed_ask(i, asks)

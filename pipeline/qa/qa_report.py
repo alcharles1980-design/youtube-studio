@@ -89,7 +89,9 @@ def write(out, items, title, inputs):
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; out = a[0]; items, inputs = [], {}
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--help") or a[0].startswith("-"): sys.exit(__doc__ or "usage: qa_report.py OUT_BASE inputs...")   # 17 Dec 2026: "--help" was taken as the output name and wrote --help.md
+    out = a[0]; items, inputs = [], {}
     k = 1
     while k < len(a):
         flag, val = a[k], a[k + 1]; k += 2

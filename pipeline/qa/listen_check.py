@@ -5,7 +5,8 @@ usage: python listen_check.py audio.wav sentences.json [out.md]   (also writes o
 sentences.json = [{"text":..., "t0":..., "dur":...}, ...] (from pipeline/voice/assemble.py: hook_sentences.json or body_sentences.json).
 
 Added 17 Dec 2026 (flaw V14, channel/PILOT_LESSONS.md rows 77-78):
-  --close   the close listen: only the sentences with a date or a known name (pipeline/voice/spoken_forms.py), each cut out and heard by
+  --close   the close listen: only the sentences with a date or a known name (pipeline/voice/spoken_forms.py), each cut out (1.0 s either side, or the
+            passage's edges) and heard by
             Whisper medium.en with no prompt; FORM? when the heard text does not show "the 22nd of January" or the name. Whisper small
             (the default pass) wrote a spoken "the twenty-second of January" as "22 January" and "CUDA" as "cootie", so its text proves
             neither. Save it as audits/<date>_listen_close.md.
@@ -203,8 +204,21 @@ def close_targets(rows, names=None):
     return [r for r in rows if spoken_forms.expected(r['text'], names)]
 
 
+CLOSE_PAD = 1.0      # seconds of the passage kept either side of a close clip (17 Dec 2026: 0.3 s cut "the ... of" off "the 22nd of February", a false FORM?)
+
+
+def close_window(r, rows, total_s, pad=CLOSE_PAD):
+    """-> (start, end) in seconds of the clip the close listen hears for sentence `r`: the sentence plus `pad` either side, but never past the audio or past the
+    edges of its own passage (the rows that share its `p`), so the neighbour's words are not heard as this sentence's."""
+    a, b = r['t0'] - pad, r['t0'] + r['dur'] + pad
+    same = [x for x in rows if x.get('p') is not None and x.get('p') == r.get('p')]
+    if same: a, b = max(a, min(x['t0'] for x in same)), min(b, max(x['t0'] + x['dur'] for x in same))
+    a, b = max(0.0, min(a, r['t0'])), min(total_s, max(b, r['t0'] + r['dur']))
+    return a, b
+
+
 def close_main(wav, sj, out=None):
-    """--close: each date / known-name sentence cut out (0.3 s either side) and heard by medium.en, no prompt; FORM? when a form is missing."""
+    """--close: each date / known-name sentence cut out (1.0 s of its passage either side) and heard by medium.en, no prompt; FORM? when a form is missing."""
     try: from faster_whisper import WhisperModel
     except ImportError: raise SystemExit('LISTEN CHECK: needs faster-whisper (pip install faster-whisper)')
     import subprocess, numpy as np
@@ -213,7 +227,8 @@ def close_main(wav, sj, out=None):
     pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     audio = np.frombuffer(pcm, np.float32); rep = []
     for r in tg:
-        a = audio[max(0, int((r['t0'] - 0.3) * 16000)):int((r['t0'] + r['dur'] + 0.3) * 16000)]
+        w0, w1 = close_window(r, rows, len(audio) / 16000)
+        a = audio[int(w0 * 16000):int(w1 * 16000)]
         segs, _ = m.transcribe(a, beam_size=5, language='en')
         heard = ' '.join(x.text for x in segs).strip()
         miss = spoken_forms.missing(r['text'], heard)

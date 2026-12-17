@@ -126,7 +126,7 @@ try:
     inbox.write_text('# Inbox\n\n| id | date | source | agent | suggestion | flaw ID | seen | status/decision |\n|---|---|---|---|---|---|---|---|\n'
                      '| i001 | 2026-01-01 | s | fact-checker | check every first-time claim at quarter and year level | N20 |  | open |\n'
                      '| i002 | 2026-01-01 | s | scout | something already handled | NEW |  | check: test:tests/test_learn_flow.py (failed without the fix: removed the feature, test went red) |\n')
-    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 1 open, 1 overdue', 'inbox --count is ONE line; an old open row (no due column yet) is overdue: ' + r.stdout.strip())
+    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 1 open, 1 overdue, 0 due in 3 days', 'inbox --count is ONE line; an old open row (no due column yet) is overdue: ' + r.stdout.strip())
     r = run('scripts/evals.py', 'inbox'); ok('OVERDUE' in r.stdout and 'i001' in r.stdout, 'inbox lists the overdue row')
     run('scripts/learn.py'); ok('i001' in queue_urgent() and 'OVERDUE' in queue_urgent(), 'an overdue inbox row is Urgent in the queue: ' + queue_urgent()[:200])
     (S / 'content/y/handoff').mkdir(parents=True)
@@ -140,13 +140,13 @@ try:
     new_row = [l for l in t.splitlines() if 'caption font' in l][0]
     due = new_row.strip().strip('|').split(' | ')[-1].strip()
     ok(re.fullmatch(r'\d{4}-\d\d-\d\d', due) and 6 <= (datetime.date.fromisoformat(due) - clock.today()).days <= 8, f'a new row gets a due date of filed + 7 days (got {due})')
-    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 2 open, 1 overdue', 'the new row is open and not overdue: ' + r.stdout.strip())
+    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 2 open, 1 overdue, 0 due in 3 days', 'the new row is open and not overdue: ' + r.stdout.strip())
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'test:tests/nope.py', '--failed-without', 'removed it and the test failed'); ok(r.returncode != 0, 'close refuses a test file that does not exist')
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'golden:ai_tells/zzz99', '--failed-without', 'removed it and the case failed'); ok(r.returncode != 0, 'close refuses a golden case that does not exist')
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'test:tests/test_learn_flow.py'); ok(r.returncode != 0, 'close refuses a check with no "failed without the fix" line')
     r = run('scripts/evals.py', 'inbox', 'close', 'i001', '--check', 'test:tests/test_learn_flow.py', '--failed-without', 'removed the feature, the test went red'); ok(r.returncode == 0, 'close accepts a real test with the proof line: ' + r.stderr[-120:])
     r = run('scripts/evals.py', 'inbox', 'drop', 'i001', '--reason', 'x'); ok(r.returncode != 0, 'drop needs the reason and who decided')
-    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 1 open, 0 overdue', 'a closed row is no longer open or overdue: ' + r.stdout.strip())
+    r = run('scripts/evals.py', 'inbox', '--count'); ok(r.stdout.strip() == 'inbox: 1 open, 0 overdue, 0 due in 3 days', 'a closed row is no longer open or overdue: ' + r.stdout.strip())
     inbox.write_text(inbox.read_text().replace('test:tests/test_learn_flow.py (failed', 'test:tests/gone.py (failed'))
     r = run('scripts/evals.py', 'inbox'); ok('PROBLEM' in r.stdout and 'i001' in r.stdout, 'a check row whose id does not exist is reported as a problem')
     run('scripts/learn.py'); ok('inbox: i001' in queue_urgent(), 'and it is Urgent in the queue')

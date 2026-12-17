@@ -1,6 +1,7 @@
 # Setup: repo Settings → Actions → General → tick "Allow GitHub Actions to create and approve pull requests".
-# Nightly learning loop in the cloud: digests every merged retro, then (if an API key is set) runs skill-smith
-# to apply the QUEUE and opens a PR "learning: skill updates". Without a key, it opens or updates an issue with the QUEUE.
+# Nightly learning loop in the cloud: digests every merged retro and posts the QUEUE. The skill-smith step runs ONLY if the
+# repo has an ANTHROPIC_API_KEY secret, and today it has none (17 Dec 2026): so this job digests and opens or updates an issue
+# with the QUEUE, and nothing applies the queue unattended. The coach works it in session (learning/LOOP.md section 3).
 name: learning-loop
 on:
   schedule:

@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as d:
     snap = dict(settings=dict(eng.DEFAULTS), wip=1, ready_to_upload=[], videos=[dict(st, spent=0)], formula=dict(of=0, eli5=0))
     snap['queue_albert'] = []; msgs = [m for lvl, m, _ in eng.brakes(snap)[0] if lvl == 'WARN']
     if not any('lacks 1 box' in m for m in msgs) or not any('newer than status.md' in m for m in msgs): fails.append(f'brakes() did not warn: {msgs}')
-    # A. section 4 ticked -> the next box is section 4b (the opening), named for the render-engineer; file order decides
+    # A. section 4 ticked -> the next box is section 4b (the opening), named for the voice-producer (its first box is the hook lines; 17 Dec 2026: the section was all render-engineer's before); file order decides
     w = d / '2026-01-02-open'; (w / 'audits').mkdir(parents=True)
     out, sec = [], None
     for l in lines:
@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as d:
         out.append(l.replace('- [ ]', '- [x]') if sec is not None and sec <= 4 else l)
     (w / 'status.md').write_text('\n'.join(out).replace('<stage>', 'script cold review (gate 4)').replace('<who / what>', 'Claude') + '\n')
     st4 = eng.video_state(w)
-    if not str(st4.get('stage', '')).startswith('4b.') or 'render-engineer' not in str(st4.get('agent')) or 'pening' not in st4.get('stage', ''): fails.append(f"section 4 ticked: next should be 4b / render-engineer / opening, got {st4.get('stage')} / {st4.get('agent')}")
+    if not str(st4.get('stage', '')).startswith('4b.') or 'voice-producer' not in str(st4.get('agent')) or 'pening' not in st4.get('stage', ''): fails.append(f"section 4 ticked: next should be 4b / voice-producer (hook lines first) / opening, got {st4.get('stage')} / {st4.get('agent')}")
     if any(b['sec'] == 4 and b['state'] == 'open' for b in eng.parse_status(w / 'status.md')[1]): fails.append('test setup: section 4 still has an open box')
     # 12. sections already passed are not reported as missing; a missing box in a later section is
     ln = [x for x in (w / 'status.md').read_text().splitlines() if 'Pinned comment written' not in x and 'Branch `video/' not in x]

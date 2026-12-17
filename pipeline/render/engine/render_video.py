@@ -1,10 +1,14 @@
 """Render a whole video from its folder: hook + body pictures, narration, final files.
-usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds]
+usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--for-albert-review "<reason>"]
+       python render_video.py --help
        python render_video.py --stop WORK_DIR    end the render running on WORK_DIR and every process it started (16 Dec 2026)
   One render per work folder (render_lock.py, PILOT_LESSONS 70): a second run on the same WORK_DIR refuses while the first
   is running; stop a render with --stop, never by killing render_video.py alone (its children keep writing).
   Before filming the body of a full render, pipeline/qa/plan_holds.py reads the plan and the timings (PILOT_LESSONS 71) and
-  stops on a picture held 8 s+ into a chapter break (--allow-plan-holds films anyway, and says so).
+  stops on a picture held 4.5 s+ into a chapter break (--allow-plan-holds films anyway, and says so).
+  Also before filming the body (17 Dec 2026): `contract_check.py --stage render` runs first. A LISTEN-BODY FAIL refuses always. A ROUNDS-* or PICTURES-REVIEW FAIL refuses
+  unless --for-albert-review "<reason, 15+ characters>" is given: the film is then for his own review only, and a dated line is printed for the showrunner to write
+  into status.md section 6. Not run for --stills or --opening.
   --stills  only build the pages and save check stills (two per scene) to WORK_DIR/stills: always look at these first.
   --opening the opening test (gate 9): the first 45 s that R1 measures: the hook plus the first body paragraphs when the body
             page exists (WORK_DIR/page.html) and its narration is on disk (VIDEO_DIR/voice/body.wav or WORK_DIR/voice/body.wav);
@@ -24,7 +28,10 @@ Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p
 Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
 import json, sys, subprocess, pathlib, re, shutil, atexit
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE)); import render_lock
+sys.path.insert(0, str(HERE))
+if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
+if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--for-albert-review "<reason>"]   (--help for the rest)')
+import render_lock
 if sys.argv[1:2] == ['--stop']:
     if len(sys.argv) < 3: sys.exit('usage: python render_video.py --stop WORK_DIR')
     render_lock.stop(pathlib.Path(sys.argv[2]).resolve()); sys.exit(0)
@@ -87,11 +94,16 @@ if '--opening' in sys.argv:
     rc = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'opening-test.mp4', '--sheet', work / 'opening-test-contact.jpg', '--video-dir', video]).returncode
     sys.exit(rc)
 
+import contract_check          # 17 Dec 2026: the gates a full render needs are checked BEFORE 40+ minutes of filming, not after (audit of video 2)
+_why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
+_refused, _gl, _line = contract_check.render_gate(video, _why)
+print('\n'.join(_gl), flush=True)
+if _refused: sys.exit('RENDER: refused by contract_check --stage render (above); nothing was filmed')
 import plan_holds          # PILOT_LESSONS 71: a hold into a chapter break is visible in the plan; do not spend 40+ minutes filming to find it
 _hs, _note = plan_holds.from_folder(video)
 for _l, _m in plan_holds.lines([h for h in _hs if h['level'] in ('FAIL', 'WARN')]): print(f'{_l:4}  {_m}', flush=True)
 if any(h['level'] == 'FAIL' for h in _hs):
-    if '--allow-plan-holds' not in sys.argv: sys.exit('RENDER: the plan holds a picture 8 s+ into a chapter break (above): fix visuals/spec.py, or film anyway with --allow-plan-holds')
+    if '--allow-plan-holds' not in sys.argv: sys.exit('RENDER: the plan holds a picture 4.5 s+ into a chapter break (above): fix visuals/spec.py, or film anyway with --allow-plan-holds')
     print('--allow-plan-holds: filming with the plan hold above', flush=True)
 hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_check.pick_narration(video, work, 'body')   # one file each, the same ones the opening test used
 ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))

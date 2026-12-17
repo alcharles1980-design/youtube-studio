@@ -53,6 +53,14 @@ def read_lines(path):
     return rows
 
 
+def contract_voice(video_dir):
+    """`contract_check.py <video> --stage voice` -> (exit code, its output). 17 Dec 2026 (audit of video 2): the lines can disagree with the script, or say a date as a bare
+    number (V14), and the voice job was still paid for; the contract check before a voice job is no longer a box someone may forget."""
+    import subprocess
+    p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/contract_check.py'), str(video_dir), '--stage', 'voice'], capture_output=True, text=True, timeout=900, cwd=ROOT)
+    return p.returncode, (p.stdout + p.stderr).strip()
+
+
 def round_jobs(given=None):
     """The number of jobs the round is counted as: R13's four, raised (never lowered) by --round-jobs. 0 or less is refused (review C 1)."""
     if given is not None and given < 1: raise SystemExit(f'REFUSED: --round-jobs {given}: a round has at least 1 job, and it is counted as at least {R13_JOBS} (R13, four takes a line). Leave the option out.')
@@ -218,7 +226,12 @@ def main(argv):
     print('MONEY: ' + spend_guard.check(c['worst_round'], video_dir.name, o.approval)[1])
     msg = check_money(c, o.approval, o.timeout, video_dir.name)
     if msg: sys.exit(msg)
-    if not o.go: print('dry run: add --go to upload and launch'); return
+    crc, cout = contract_voice(video_dir)
+    cfail = [l for l in cout.splitlines() if l.startswith('FAIL') or 'contract_check:' in l]
+    print('CONTRACT (contract_check.py --stage voice): ' + ('PASS' if not crc else f'{max(len(cfail), 1)} FAIL'))
+    for l in cfail[:8]: print('  ' + l[:240])
+    if crc and o.go: sys.exit('REFUSED: contract_check.py --stage voice has a FAIL, so nothing was uploaded and no job was started. Fix the lines or the script (python3 pipeline/qa/contract_check.py ' + str(video_dir) + ' --stage voice), then launch again.')
+    if not o.go: print('dry run: add --go to upload and launch' + ('' if not crc else ' (--go would be REFUSED: the contract check above fails)')); return
     H = hf(); api = H.HfApi(); get_token, hf_hub_download = H.get_token, H.hf_hub_download
     REF = HERE / 'fenrir_ref.wav'   # the channel voice's reference clip (in git since 13 Dec 2026; copies on Hugging Face)
     if not REF.exists():            # an old clone without it: fetch the copy the jobs use

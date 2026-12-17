@@ -501,8 +501,8 @@ def save(kind, folder, args=None):
     if sug:
         s = sug[-1].strip().strip('*')
         if s and not re.match(r'^(none|n/a|-)\.?$', s, re.I):
-            idm = re.search(r'\b([A-Z]\d{1,3})\b', s)
-            r_ = evals.inbox_add(source=f'{rec["report"]} (Suggestion line)', agent=rec['agent'], suggestion=s, flaw=(idm.group(1) if idm else 'NEW'))
+            ids = sorted(evals.flaw_set(s))   # the loop's own id reader: PL ids and "PILOT_LESSONS N" too (audit 17 Dec 2026)
+            r_ = evals.inbox_add(source=f'{rec["report"]} (Suggestion line)', agent=rec['agent'], suggestion=s, flaw=(ids[0] if ids else 'NEW'))
             added = f'INBOX {r_}' if r_ else 'INBOX: already there'
     rec['state'] = 'saved'; rec['saved'] = clock.stamp(); rec['verdict'] = verdict; rec['score'] = score; rec['real'] = real; rec['report_sha256'] = sha
     recf.write_text(json.dumps(rec, indent=2))

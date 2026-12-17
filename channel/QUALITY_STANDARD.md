@@ -101,6 +101,7 @@ Gate 11 ends with Albert's approval, and gate 11b runs before it: read the order
 | 13 | Albert's watch-through (after 10d, before packaging: PRODUCTION_PROCESS step 16) | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
 
 (Correction, 14 Dec 2026 ET (setup review): the render now picks the narration itself (`pipeline/qa/voice_check.py pick_narration`: `voice/hook_mix.wav` first); nobody copies `hook_mix.wav` into WORK by hand.)
+(Added 17 Dec 2026, agent audit: row 7b also runs `python3 pipeline/qa/plan_holds.py content/<folder>` first, with no filming (FAIL at 4.5 s into a chapter break; every hold number on the pages is in the one table, `channel/AGENT_STANDARDS.md` section 3a). Row 10: one render per work folder, stopped only with `render_video.py --stop WORK`; the render runs `contract_check --stage render` itself and refuses on LISTEN-BODY (both body listen reports saved and stamped). Row 10d: the cut and its report reach Albert only through `python3 scripts/deliver.py`. Row 13 (his notes into the rule pages the same day): the showrunner writes the PILOT_LESSONS / SCRIPT_FLAWS rows, the checklist and template lines and the pointers; the coach locks each with a check or a test and changes card text; the analyst only proposes (`channel/TEAM.md` section 2).)
 
 After **any** script change, go back to step 3, then do steps 4 and 7 again. A changed sentence can break a caption,
 a chart or a fact elsewhere.

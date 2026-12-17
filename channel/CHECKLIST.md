@@ -80,6 +80,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
 - [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 71) `python3 pipeline/qa/plan_holds.py content/<folder>` on the plan and the voice timings: 0 FAIL (no picture 8 s+ into a chapter break), every WARN fixed or answered, BEFORE any filming (render_video.py also stops on a FAIL)
+  (Corrected 17 Dec 2026, agent audit: replaces "no picture 8 s+ into a chapter break" in the line above: `plan_holds.py` now FAILs at 4.5 s into a chapter break and WARNs at 3.5 s. Every hold number of every page and tool: `channel/AGENT_STANDARDS.md` section 3a.)
 - [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 70) One render per work folder; to stop one: `python3 pipeline/render/engine/render_video.py --stop WORK`, never a kill of render_video.py alone (its children keep writing chunks)
 - [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 72) No notes-only edit to script.md (header, Sources, Changes) between the last review and the full render: it changes the script's sha and makes every saved review stale; it waits until after the render or goes in with the next scored draft
 
@@ -87,6 +88,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] final_check.py on the master: no held picture running into a chapter start (HIGH), holds of 8 s+ (MEDIUM) answered, no frozen picture over 6 s while the voice talks, no black, no dead air, audio and video the same length, loudness -17 to -12 LUFS
 - [ ] qa_report.py: one report in audits/ with no open CRITICAL or HIGH; it goes to Albert with the video
 - [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS, then stills looked at and the cut listened to, BEFORE it is sent to Albert
+  (Added 17 Dec 2026, agent audit: it is sent only by the showrunner through `python3 scripts/deliver.py content/<folder> --file F --name full-vN-...`, which uploads it, lists it in media.json, runs pre_albert and refuses on a FAIL. The main chat ticks each status box from the stage's handoff note as the work happens.)
 - [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6, or the reason written in status.md
 
 ## Body

@@ -31,6 +31,10 @@ The general agents stay for everything that is not a production stage: **researc
 
 Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
 In the roster above, "8 Opening test" means status section 4b (the opening is no longer section 8); "9 Render" is still section 9. The viewer test (gate 4, `pipeline/qa/value_review_prompt.md`) has no row of its own: a fresh agent runs it, and it is part of stage 4 (Script review) (added 14 Dec 2026, setup review).
+(Dated lines, 17 Dec 2026, agent audit (Albert, 03:47 ET: "ensure that all the various separate agents we have are up to date"). They correct the roster above where it differs:
+- Section 4b (the opening) is shared by three cards, the one shared section: **voice-producer** (hook lines, hook voice), **art-director** (`visuals/hook_page.py`), then **render-engineer** (the opening render, the opening review, the pre-Albert boxes). `scripts/engine.py` names the one agent for each 4b box. This replaces "8 Opening test" in the render-engineer row: section 8 has held no box since 14 Dec 2026. The render-engineer also owns process step 18d (tidy GitHub, status section 11); step 15 is the qc-inspector's.
+- Every other section has exactly one primary owner card (its **Owns:** line says `status.md section N`); a card that owns part of a section says so ("the claims box of status.md section 1", "the fact half", "the safety boxes"). `tests/test_card_ownership.py` checks this, and that every tool the template and `channel/CHECKLIST.md` cite is named on a card.
+- Row "4 Script review" and row "10 Safety and policy": "a review each (read-only)" now means: cold-reviewer, fact-checker and compliance-officer have Write and write ONLY the one report path their brief gives (`scripts/review.py save` rejects the review if any other file changed); the qc-inspector writes no file (its tools write into `audits/`).)
 
 ## 2. What makes this work (and what would break it)
 - **Few and narrow.** Our stages run one after another, so a specialist earns its place by focus, limits and a number
@@ -46,6 +50,8 @@ In the roster above, "8 Opening test" means status section 4b (the opening is no
   One specialist, the scout, has no tool list and so inherits every tool: that is what lets it use the research
   connectors. The "Never" list in its file and the publish guard are what hold it.
 
+  (Corrected 17 Dec 2026, agent audit: replaces "The three reviewers (cold-reviewer, fact-checker, compliance-officer) and the qc-inspector have no Write or Edit tool ... The cold-reviewer can only read" and "the repo check fails if a Write or Edit tool is ever added to any of the four". Since 15 Dec 2026 the three reviewers hold Write and write only their one report path (`review.py save` rejects any other change); none of the four holds Edit, and the repo check fails if one ever does; the qc-inspector holds no Write.)
+
   (Dated lines, 14 Dec 2026 ET (setup review). The hooks did not fire in the cloud session of 14 Dec, so "`publish_guard.py` backs it" is not a guarantee. What is real: no command in the repo uploads, and `bash scripts/ship.sh "<title>"` is the only way work reaches main. The scout no longer inherits every tool: `.claude/agents/scout.md` now lists its tools (reading and writing files, search and fetch, and the seven NexLev research tools), so the two lines above are out of date on that point.)
 
 - **Same-day pointers (added 14 Dec 2026, self-improvement loop; on trial):** when a new correction or flaw turns up, the
@@ -53,6 +59,8 @@ In the roster above, "8 Opening test" means status section 4b (the opening is no
   agent files it touches, so no agent repeats it before the coach has worked on it. The coach must lock the pointer with a
   check or a golden case within 7 days, or it is dropped. Any new style rule needs Albert's yes (QUALITY_STANDARD section 5).
   The showrunner changes nothing else in an agent file.
+- **Albert's notes into the rule pages the same day (gate 13; added 17 Dec 2026, agent audit):** the **showrunner** writes the `channel/PILOT_LESSONS.md` / `channel/SCRIPT_FLAWS.md` rows, the checklist and template lines and the pointers the same day; the **coach** locks each lesson with a check or a test and is the one who changes card text; the **analyst** only proposes (retro, handoff line 6).
+- **Every maker ends every task the same way (added 17 Dec 2026, agent audit):** a `handoff/NN-<from>-to-<to>.md` note with all six lines (section 4), the boxes done listed with their evidence, check reports saved in `audits/`, and a reply of at most 10 lines with the path. A stage is not done until its note exists; the main chat ticks the boxes from it as the work happens (on video 2, sections 5-9 stayed unticked while the video was rendered twice). Sub-agents never send anything to Albert: a cut reaches him only through `python3 scripts/deliver.py` (Hugging Face, `media.json`, `scripts/pre_albert.py`; it refuses on a FAIL).
 - **A reviewer is always a fresh context.** It sees the work and its sources, never the writer's reasoning. The writer
   never reviews its own work; a reviewer never edits.
 - **The engine decides the order, not an agent.** The showrunner reads `scripts/engine.py`; it cannot skip, reorder or
@@ -86,6 +94,7 @@ A reviewer writes no file: it ends its report with these lines, and the showrunn
 files the note and marks the boxes from it.
 
 (Correction, 14 Dec 2026 ET (setup review): the note has six lines; line 6 is the suggestion. The date "15 Dec 2026" above is 14 Dec 2026 ET.)
+(Correction, 17 Dec 2026, agent audit: replaces "A reviewer writes no file". The cold-reviewer, fact-checker and compliance-officer write their full report to the one path their brief gives and end it with these six lines; the showrunner runs `review.py save`, files the note and marks the boxes from it. The qc-inspector writes no file and ends its reply with the six lines.)
 
 ## 5. Getting it right the first time (the order of checks)
 Catch it on the cheapest thing that shows it: the outline before the script, the script before the lines, stills

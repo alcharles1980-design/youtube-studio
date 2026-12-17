@@ -28,6 +28,7 @@
     "correction_sources": { "type": "object", "description": "correction text -> who said it ('albert', which also needs a correction_refs entry, or another source)" },
     "correction_flaws": { "type": "object", "description": "correction text -> its flaw id: an id from channel/SCRIPT_FLAWS.md or PILOT_LESSONS.md, PL<n>, or NEW" },
     "correction_refs": { "type": "object", "description": "correction text -> 'path:line' of the repo file that quotes Albert's words (needed to file them as his exact words)" },
+    "agents": { "type": "array", "items": { "type": "string" }, "description": "the specialists (evals/levels.yaml) whose lessons these are: learn.py files the gotchas as evals/INBOX.md rows for them (retro.py --agent)" },
     "fingerprint": { "type": "string", "description": "Work-content fingerprint (scripts/fingerprint.sh) when the retro was written" }
   }
 }
