@@ -69,4 +69,39 @@ with tempfile.TemporaryDirectory() as d:
     try: aj.main_body([str(d / 'bad.json'), str(d / 'v/voice/lines.json'), str(d / 'wav'), str(d / 'o2')], words_fn=fake_words); expect(False, 'bad idx accepted')
     except SystemExit as e: expect('idx' in str(e), f'bad idx message: {e}')
 print('FAIL' if fails else 'PASS', *fails, sep='\n  ' if fails else ' ')
-sys.exit(1 if fails else 0)
+if fails: sys.exit(1)
+
+# 16 Dec 2026: a sentence-end name the transcript spells differently ("Priem" heard as "Priam") still cuts in the right place
+import importlib.util as _u, numpy as _np
+_s = _u.spec_from_file_location('aj', str(ROOT / 'pipeline/voice/assemble_joined.py')); _aj = _u.module_from_spec(_s); _s.loader.exec_module(_aj)
+_sr = 16000; _a = _np.concatenate([_np.sin(_np.arange(_sr) / 5.0) * .3, _np.zeros(_sr // 2), _np.sin(_np.arange(_sr) / 5.0) * .3]).astype('float32')
+_ws = [('Curtis', .2, .5), ('Priam.', .6, .95), ('Huang', 1.55, 1.9), ('lived', 2.0, 2.3)]
+_c = _aj.cut_points(_a, _sr, _ws, ['priem'])
+if not (len(_c) == 1 and .9 <= _c[0][0] <= 1.55): print('FAIL: a close spelling of the end word did not cut between the sentences:', _c); sys.exit(1)
+print('close spelling of a sentence-end name: cut found')
+# 16 Dec 2026: a year said as words ("nineteen ninety-five") that the transcript writes as digits
+_ws2 = [('May', .2, .5), ('1995.', .6, .95), ('NVIDIA', 1.55, 1.9), ('built', 2.0, 2.3)]
+_c2 = _aj.cut_points(_a, _sr, _ws2, [('ninetyfive', '1995')])
+if not (len(_c2) == 1 and .9 <= _c2[0][0] <= 1.55): print('FAIL: the written form of the end word was not used:', _c2); sys.exit(1)
+print('written form of a sentence-end number: cut found')
+# 16 Dec 2026: two words heard as one, spelt the US way ("data centre" heard as "datacenter")
+_ws3 = [('the', .2, .5), ('datacenter.', .6, .95), ('In', 1.55, 1.9), ('the', 2.0, 2.3)]
+_c3 = _aj.cut_points(_a, _sr, _ws3, [('centre', 'datacentre')])
+if not (len(_c3) == 1 and .9 <= _c3[0][0] <= 1.55): print('FAIL: two words heard as one were not matched:', _c3); sys.exit(1)
+print('two words heard as one: cut found')
+# 16 Dec 2026: one word heard as two ("year-end" heard as "year -end")
+_ws4 = [('last', .2, .4), ('year', .45, .7), ('-end.', .72, .95), ('Next', 1.55, 1.9), ('came', 2.0, 2.3)]
+_c4 = _aj.cut_points(_a, _sr, _ws4, [('yearend', 'lastyearend')])
+if not (len(_c4) == 1 and .9 <= _c4[0][0] <= 1.55): print('FAIL: one word heard as two was not matched:', _c4); sys.exit(1)
+print('one word heard as two: cut found')
+# 16 Dec 2026: no spelling matches ("billion dollars" heard as "$13.5 billion"): cut by word count at the clearest pause
+_ws5 = [('sales', .1, .3), ('were', .32, .5), ('$13.5', .52, .75), ('billion.', .77, .95), ('Next', 1.55, 1.9), ('came', 2.0, 2.3)]
+_c5 = _aj.cut_points(_a, _sr, _ws5, [('dollars', 'billiondollars')], [5, 2])
+if not (len(_c5) == 1 and .9 <= _c5[0][0] <= 1.55): print('FAIL: the word-count fallback did not cut at the pause:', _c5); sys.exit(1)
+print('word-count fallback: cut found')
+# 16 Dec 2026: the end word also appears earlier in the sentence ("six years to ... the same years."): the right one, not the first
+_ws6 = [('the', .05, .1), ('six', .12, .2), ('years', .22, .3), ('to', .32, .38), ('January', .4, .5), ('2012', .52, .6), ('the', .62, .66), ('same', .68, .75), ('years.', .77, .95), ('Divide', 1.55, 1.9), ('one', 2.0, 2.3)]
+_c6 = _aj.cut_points(_a, _sr, _ws6, [('years',)], [9, 2])
+if not (len(_c6) == 1 and .9 <= _c6[0][0] <= 1.55): print('FAIL: a repeated end word cut at its first appearance:', _c6); sys.exit(1)
+print('repeated end word: the right one')
+

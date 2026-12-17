@@ -46,11 +46,23 @@ def quiet(a, sr, t0, t1, rel_db=-35):
     i = i0 + int(np.argmin(db[i0:i1])); return i * .005, i * .005
 
 
-def cut_points(a, sr, ws, ends):
+def cut_points(a, sr, ws, ends, counts=None):
     """ws = [(word, start, end)] from Whisper; ends = the word that closes each sentence but the last. -> [(quiet_start, quiet_end)]"""
     cuts, pos = [], 0
     for e in ends:
-        i = next((i for i in range(pos, len(ws) - 1) if norm(ws[i][0]) == norm(e)), None)
+        forms = [norm(x) for x in (e if isinstance(e, tuple) else (e,)) if norm(x)]
+        heard = lambda i: {norm(ws[i][0]), norm(ws[i - 1][0] + ws[i][0]) if i > pos else norm(ws[i][0])}   # one word, or it with the one before ('year -end')
+        # the target word index from the word count, when known: of several matches ('years' twice in one passage, 16 Dec 2026) take the nearest
+        t = max(pos, min(len(ws) - 2, round(sum(counts[:len(cuts) + 1]) * len(ws) / sum(counts)) - 1)) if counts else None
+        pick = lambda c: (min(c, key=lambda k: abs(k - t)) if t is not None else c[0]) if c else None
+        i = pick([i for i in range(pos, len(ws) - 1) if heard(i) & set(forms)])
+        if i is None:   # a name the transcript spells differently ('Priem' heard as 'Priam', 16 Dec 2026): a close match
+            import difflib
+            i = pick([i for i in range(pos, len(ws) - 1) if any(len(f) >= 4 and difflib.SequenceMatcher(None, h, f).ratio() >= 0.75 for f in forms for h in heard(i))])
+        if i is None and counts:   # no spelling matched: count words to the sentence end, take the clearest pause within 3 words (16 Dec 2026)
+            cand = [k for k in range(max(pos, t - 3), min(len(ws) - 1, t + 4))]
+            i = max(cand, key=lambda k: ws[k + 1][1] - ws[k][2]) if cand else None
+            if i is not None: print(f'ASSEMBLE JOINED NOTE: end word {e!r} not heard; cut by word count after {ws[i][0]!r} (listen to this join)')
         if i is None: raise SystemExit(f'ASSEMBLE JOINED: the word {e!r} that should end a sentence was not heard in order in the passage (heard: {" ".join(w[0] for w in ws)[:200]}): give the transcript\'s word in --passage WAV:N:end,end')
         cuts.append(quiet(a, sr, ws[i][2] - 0.12, ws[i + 1][1] + 0.04)); pos = i + 1
     return cuts
@@ -97,8 +109,13 @@ def assemble(rows, gaps, passages, out, words_fn=whisper_words, master=True, nam
     for wav, n, ends in passages:
         a, sr = load(wav); sr0 = sr0 or sr
         if sr != sr0: raise SystemExit('ASSEMBLE JOINED: the passages have different sample rates')
-        want = ends or [norm(re.sub(r'[^\w\s]', '', rows[k0 + j]['say']).split()[-1]) for j in range(n - 1)]
-        cuts = cut_points(a, sr, words_fn(a, sr), want) if n > 1 else []
+        # each end word in its spoken form AND its written form ('ninetyfive' / '1995'): the transcript may write either (16 Dec 2026)
+        def _forms(r):   # the last word spoken and written, and the last two joined ('data centre' heard as 'datacenter')
+            sw = re.sub(r'[^\w\s]', '', r['say']).split(); tw = re.sub(r'[^\w\s.]', '', r.get('text') or r['say']).split()
+            return tuple(dict.fromkeys(norm(x) for x in (sw[-1], tw[-1], ''.join(sw[-2:]), ''.join(tw[-2:])) if norm(x)))
+        want = ends or [_forms(rows[k0 + j]) for j in range(n - 1)]
+        cnt = [len(re.sub(r'[^\w\s]', '', rows[k0 + j]['say']).split()) for j in range(n)]
+        cuts = cut_points(a, sr, words_fn(a, sr), want, cnt) if n > 1 else []
         pts = [0] + [x for c in cuts for x in c] + [len(a) / sr]
         for j in range(n):
             chunks.append(a[int(pts[2 * j] * sr): int(pts[2 * j + 1] * sr)])
