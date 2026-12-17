@@ -98,6 +98,7 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | 16 | Albert's watch-through | **Albert** | phone copy, upload copy and QA report sent | his notes | **approved**, or each note becomes a flaw, a check and a new version (`--chunks`; only changed lines re-voiced) |
 
 (Correction, 14 Dec 2026 ET (setup review): step 14 no longer needs the copy of `hook_mix.wav`; the render picks the narration itself (`pipeline/qa/voice_check.py pick_narration`).)
+(Added 17 Dec 2026, NVIDIA v2 fix, PILOT_LESSONS 78-81: step 12 ends with both body listen reports saved in the video's audits/ (`listen_check.py` full pass as `<date>_listen_body.md`, `--close` on medium.en as `<date>_listen_close.md`, stamped with the body timings); step 14 does not count until `contract_check.py --stage render` LISTEN-BODY has 0 FAIL. Step 16: his note times are video times (`pipeline/qa/at_time.py`); only changed passages are re-voiced, through `pipeline/voice/retake_passages.py` (pipeline/voice/README.md), with every pick folder kept on Hugging Face.)
 
 ## Phase 6. Package, store, publish (gates 11-12)
 | # | Step | Who | Do | Output | Done when |

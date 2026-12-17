@@ -12,3 +12,12 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-10 · In Claude cloud sessions the GitHub API is authenticated by the session proxy for attached repos: use curl, not gh (its GH_TOKEN is invalid); no PAT needed _(session/post-push, claude-opus-5-5)_
 - 2026-12-10 · Shallow clones don't track other branches: fetch with 'origin BR:BR' and widen remote.origin.fetch before switching _(session/post-push, claude-opus-5-5)_
 - 2026-12-10 · Workflows that write to other repos must be manual-only until the pilot passes, and skip quietly when their token is missing _(session/post-push, claude-opus-5-5)_
+- 2026-12-10 · Shell: bash -n checks only the FIRST file; an apostrophe inside a double-quoted ${var:+word} breaks parsing; nested heredocs with the same end marker cut the outer one short; xargs breaks on apostrophes (use sed)
+- 2026-12-10 · Mature repos already have their own handover/decisions/learning: map them (adapter) rather than adding copies _(v5.2-adapter, claude-opus-5-5)_
+- 2026-12-10 · Tests that read gitignored build outputs fail in a fresh clone: render first in CI or skip clearly _(v5.2-adapter, claude-opus-5-5)_
+- 2026-12-10 · Installs must not carry the template's own state (skill backlog, decisions, feeds) into a new repo _(v5.2-adapter, claude-opus-5-5)_
+- 2026-12-10 · gitleaks-action: on pull_request needs pull-requests: read (else 'Resource not accessible'); on push/PR it scans only that push's commits, so schedule a full-history scan _(v5.2-adapter)_
+- 2026-12-10 · Opt-in workflows must skip quietly when their secret is missing (seen twice: sync and claude-review) _(v5.2-adapter, claude-opus-5-5)_
+- 2026-12-10 · git core.hooksPath is per-clone config, not committed: switch it on at session start or fresh clones run without guardrails _(v5.2-adapter, claude-opus-5-5)_
+- 2026-12-12 · Upstream yt-* skills read ~/.claude/youtube/voice.md; repo keeps channel/voice.md, so run scripts/sync_voice.sh in a fresh workspace _(agent-team-setup, claude-opus-5-5)_
+- 2026-12-12 · A repo made from the template carries every other project's charters, feeds and cards; strip them in the first setup commit _(agent-team-setup, claude-opus-5-5)_

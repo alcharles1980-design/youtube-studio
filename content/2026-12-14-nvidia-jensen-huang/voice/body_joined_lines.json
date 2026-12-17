@@ -1,0 +1,700 @@
+[
+ {
+  "p": 5,
+  "say": "The first bet was a chip for games. The second, CUDA, let programmers use that chip for far more than games, and the third was the data centre, a building full of computers.",
+  "idx": [
+   5,
+   6
+  ],
+  "text": "The first bet was a chip for games. The second, CUDA, let programmers use that chip for far more than games, and the third was the data centre, a building full of computers.",
+  "sec": "Promise"
+ },
+ {
+  "p": 6,
+  "say": "Along the way, we'll do the sums ourselves, from NVIDIA's own filings.",
+  "idx": [
+   7
+  ],
+  "text": "Along the way, we'll do the sums ourselves, from NVIDIA's own filings.",
+  "sec": "Promise"
+ },
+ {
+  "p": 7,
+  "say": "NVIDIA began in nineteen ninety-three in a Denny's booth, where three friends planned a chip for realistic three-D graphics on personal computers.",
+  "idx": [
+   8
+  ],
+  "text": "NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic 3D graphics on personal computers.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 8,
+  "say": "They were Jensen Huang, Chris Malachowsky and Curtis Priem. Huang lived nearby, with his wife and children.",
+  "idx": [
+   9,
+   10
+  ],
+  "text": "They were Jensen Huang, Chris Malachowsky and Curtis Priem. Huang lived nearby, with his wife and children.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 9,
+  "say": "He knew the chain from the inside, because at fifteen his first job had been at a Denny's in Portland. I was a dishwasher, I was a busboy, I waited tables, he later recalled, before adding, No one can carry more coffee cups than I can.",
+  "idx": [
+   11,
+   12
+  ],
+  "text": "He knew the chain from the inside, because at 15 his first job had been at a Denny's in Portland. \"I was a dishwasher, I was a busboy, I waited tables,\" he later recalled, before adding, \"No one can carry more coffee cups than I can\".",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 10,
+  "say": "The place suited them because, as he put it, It had all the coffee you could drink and no one could chase you out.",
+  "idx": [
+   13
+  ],
+  "text": "The place suited them because, as he put it, \"It had all the coffee you could drink and no one could chase you out\".",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 11,
+  "say": "Huang had designed microprocessors at AMD, and the other two had designed graphics systems at Sun Microsystems. From the first day, Huang ran the company as its chief executive.",
+  "idx": [
+   14,
+   15
+  ],
+  "text": "Huang had designed microprocessors at AMD, and the other two had designed graphics systems at Sun Microsystems. From the first day, Huang ran the company as its chief executive.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 12,
+  "say": "Their first chip, the N-V one, came out in May nineteen ninety-five. NVIDIA built it so that its own way of drawing three-D would become the industry's standard, the set of software instructions that games are written for.",
+  "idx": [
+   16,
+   17
+  ],
+  "text": "Their first chip, the NV1, came out in May 1995. NVIDIA built it so that its own way of drawing 3D would become the industry's standard, the set of software instructions that games are written for.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 13,
+  "say": "It didn't work out that way. By the end of nineteen ninety-six, the PC industry had settled on Microsoft's Direct three-D and S-G-I's OpenGL, and N-V one sales fell away.",
+  "idx": [
+   18,
+   19
+  ],
+  "text": "It didn't work out that way. By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL, and NV1 sales fell away.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 14,
+  "say": "NVIDIA had also won a key early contract to help Sega build a games console. But the industry was changing fast, and NVIDIA had to give that contract up. It came close to bankruptcy, and Sega's leaders helped it avoid that.",
+  "idx": [
+   20,
+   21,
+   22
+  ],
+  "text": "NVIDIA had also won a key early contract to help Sega build a games console. But the industry was changing fast, and NVIDIA had to give that contract up. It came close to bankruptcy, and Sega's leaders helped it avoid that.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 15,
+  "say": "Years later, in twenty twenty-three, Huang told graduates in Taipei, Confronting our mistake and, with humility, asking for help saved NVIDIA.",
+  "idx": [
+   23
+  ],
+  "text": "Years later, in 2023, Huang told graduates in Taipei, \"Confronting our mistake and, with humility, asking for help saved NVIDIA\".",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 16,
+  "say": "Back then, NVIDIA switched to the standard that had beaten it. Its next chip, the Riva one twenty-eight, began shipping in August nineteen ninety-seven, and it was built for Microsoft's Direct three-D.",
+  "idx": [
+   24,
+   25
+  ],
+  "text": "Back then, NVIDIA switched to the standard that had beaten it. Its next chip, the RIVA 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 17,
+  "say": "The company had lost money in every year since it started, a run that ended only in the last months of nineteen ninety-seven.",
+  "idx": [
+   26
+  ],
+  "text": "The company had lost money in every year since it started, a run that ended only in the last months of 1997.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 18,
+  "say": "That year, two companies that made graphics boards bought sixty-three and thirty-one percent of everything NVIDIA sold, so nearly all of its sales hung on two buyers.",
+  "idx": [
+   27
+  ],
+  "text": "That year, two companies that made graphics boards bought 63 and 31 percent of everything NVIDIA sold, so nearly all of its sales hung on two buyers.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 19,
+  "say": "Its shares began trading on the twenty-second of January nineteen ninety-nine, and later that year came the GeForce two fifty-six, which NVIDIA called the world's first GPU, short for graphics processing unit.",
+  "idx": [
+   28
+  ],
+  "text": "Its shares began trading on 22 January 1999, and later that year came the GeForce 256, which NVIDIA called \"the world's first GPU\", short for graphics processing unit.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 20,
+  "say": "Then Microsoft, whose standard had beaten NVIDIA's, became a customer. On the fifth of March two thousand, it agreed to pay NVIDIA two hundred million dollars in advance, against chip purchases and for a licence to NVIDIA's technology. The chips were for a product Microsoft was still developing, the Xbox games console.",
+  "idx": [
+   29,
+   30,
+   31
+  ],
+  "text": "Then Microsoft, whose standard had beaten NVIDIA's, became a customer. On 5 March 2000, it agreed to pay NVIDIA 200 million dollars in advance, against chip purchases and for a licence to NVIDIA's technology. The chips were for a product Microsoft was still developing, the Xbox games console.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 21,
+  "say": "In the four years after it listed, NVIDIA's sales grew about twelve times, and the first bet had paid.",
+  "idx": [
+   32
+  ],
+  "text": "In the four years after it listed, NVIDIA's sales grew about 12 times, and the first bet had paid.",
+  "sec": "Chapter 1: Bet one, a chip for games"
+ },
+ {
+  "p": 22,
+  "say": "The second bet grew out of what made a graphics chip fast. Instead of working through one long sum step by step, it works out a great many small sums at the same time.",
+  "idx": [
+   33,
+   34
+  ],
+  "text": "The second bet grew out of what made a graphics chip fast. Instead of working through one long sum step by step, it works out a great many small sums at the same time.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 23,
+  "say": "NVIDIA calls that parallel processing, and plenty of jobs besides games can be split up the same way, if programmers can get at the chip.",
+  "idx": [
+   35
+  ],
+  "text": "NVIDIA calls that parallel processing, and plenty of jobs besides games can be split up the same way, if programmers can get at the chip.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 24,
+  "say": "In November two thousand six, NVIDIA, still led by Huang, brought out its GeForce eight chip together with CUDA. For the first time, the company said, programmers could write programs for its graphics chips in the C language.",
+  "idx": [
+   36,
+   37
+  ],
+  "text": "In November 2006, NVIDIA, still led by Huang, brought out its GeForce 8 chip together with CUDA. For the first time, the company said, programmers could write programs for its graphics chips in the C language.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 25,
+  "say": "While NVIDIA was building CUDA, what it spent on research ran far ahead of its profit. We added up NVIDIA's research spending over the six years to January twenty twelve, from its annual reports, and then its profit over the same years. Divide one by the other, and NVIDIA spent about two dollars and fifty cents on research for every dollar of profit.",
+  "idx": [
+   38,
+   39,
+   40
+  ],
+  "text": "While NVIDIA was building CUDA, what it spent on research ran far ahead of its profit. We added up NVIDIA's research spending over the six years to January 2012, from its annual reports, and then its profit over the same years. Divide one by the other, and NVIDIA spent about 2 dollars and 50 cents on research for every dollar of profit.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 26,
+  "say": "Those figures cover all of the company's research, not CUDA alone, and in two of those years NVIDIA lost money.",
+  "idx": [
+   41
+  ],
+  "text": "Those figures cover all of the company's research, not CUDA alone, and in two of those years NVIDIA lost money.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 27,
+  "say": "Huang remembered those years in the same Taipei speech: We suffered many years of poor performance. Our shareholders were skeptical of CUDA and preferred we improve profitability.",
+  "idx": [
+   42,
+   43
+  ],
+  "text": "Huang remembered those years in the same Taipei speech: \"We suffered many years of poor performance. Our shareholders were skeptical of CUDA and preferred we improve profitability\".",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 28,
+  "say": "Then, in twenty twelve, three researchers at the University of Toronto built a neural network, a program that learns to recognise images from examples.",
+  "idx": [
+   44
+  ],
+  "text": "Then, in 2012, three researchers at the University of Toronto built a neural network, a program that learns to recognise images from examples.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 29,
+  "say": "They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now known as AlexNet.",
+  "idx": [
+   45
+  ],
+  "text": "They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now known as AlexNet.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 30,
+  "say": "The team trained it on two NVIDIA graphics cards, and because the network was too big for one card, they split it across both.",
+  "idx": [
+   46
+  ],
+  "text": "The team trained it on two NVIDIA graphics cards, and because the network was too big for one card, they split it across both.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 31,
+  "say": "They wrote their own code for the training and published it as cuda conv-net. In their paper, they said the results could improve by waiting for faster GPUs and bigger datasets to become available.",
+  "idx": [
+   47,
+   48
+  ],
+  "text": "They wrote their own code for the training and published it as cuda-convnet. In their paper, they said the results could improve \"by waiting for faster GPUs and bigger datasets to become available\".",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 32,
+  "say": "AlexNet won that year's ImageNet contest with an error rate of fifteen point three percent, against twenty-six point two percent for the next best entry.",
+  "idx": [
+   49
+  ],
+  "text": "AlexNet won that year's ImageNet contest with an error rate of 15.3 percent, against 26.2 percent for the next best entry.",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 33,
+  "say": "NVIDIA's annual report now calls that win the Big Bang moment of AI. It says that CUDA opened up its chips' parallel power, paving the way for the emergence of modern AI.",
+  "idx": [
+   50,
+   51
+  ],
+  "text": "NVIDIA's annual report now calls that win the \"Big Bang\" moment of AI. It says that CUDA opened up its chips' parallel power, \"paving the way for the emergence of modern AI\".",
+  "sec": "Chapter 2: Bet two, a chip anyone could program"
+ },
+ {
+  "p": 34,
+  "say": "The third bet was the data centre. In the first full year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales.",
+  "idx": [
+   52,
+   53
+  ],
+  "text": "The third bet was the data centre. In the first full year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 35,
+  "say": "Then, on the fifth of April twenty sixteen, NVIDIA unveiled the D-G-X one, which it billed as the world's first deep learning supercomputer, built for AI that learns from large amounts of data.",
+  "idx": [
+   54
+  ],
+  "text": "Then, on 5 April 2016, NVIDIA unveiled the DGX-1, which it billed as \"the world's first deep learning supercomputer\", built for AI that learns from large amounts of data.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 36,
+  "say": "Huang said that day, Artificial intelligence is the most far-reaching technological advancement in our lifetime.",
+  "idx": [
+   55
+  ],
+  "text": "Huang said that day, \"Artificial intelligence is the most far-reaching technological advancement in our lifetime\".",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 37,
+  "say": "In March twenty nineteen, NVIDIA announced that it had agreed to buy Mellanox, which made the networking equipment that links computers inside a data centre.",
+  "idx": [
+   56
+  ],
+  "text": "In March 2019, NVIDIA announced that it had agreed to buy Mellanox, which made the networking equipment that links computers inside a data centre.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 38,
+  "say": "The price came to ninety-three percent of all the cash and securities NVIDIA had at its last year-end. And over the financial year in which the deal was announced, NVIDIA's sales fell.",
+  "idx": [
+   57,
+   58
+  ],
+  "text": "The price came to 93 percent of all the cash and securities NVIDIA had at its last year-end. And over the financial year in which the deal was announced, NVIDIA's sales fell.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 39,
+  "say": "Huang explained the purchase at the time: AI and data science were fueling skyrocketing demand on the world's datacenters.",
+  "idx": [
+   59
+  ],
+  "text": "Huang explained the purchase at the time: AI and data science were \"fueling skyrocketing demand on the world's datacenters\".",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 40,
+  "say": "Meeting that demand, he said, would take designs that connect vast numbers of fast computers over intelligent networks.",
+  "idx": [
+   60
+  ],
+  "text": "Meeting that demand, he said, would take designs that connect vast numbers of fast computers over intelligent networks.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 41,
+  "say": "NVIDIA then went after something far bigger than Mellanox. On the thirteenth of September twenty twenty, it agreed to buy the processor designer Arm from SoftBank, in a deal valued at forty billion dollars.",
+  "idx": [
+   61,
+   62
+  ],
+  "text": "NVIDIA then went after something far bigger than Mellanox. On 13 September 2020, it agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 42,
+  "say": "It never went through. The two sides called it off on the eighth of February twenty twenty-two, because of significant regulatory challenges. SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its licence to use Arm's designs.",
+  "idx": [
+   63,
+   64,
+   65
+  ],
+  "text": "It never went through. The two sides called it off on 8 February 2022, \"because of significant regulatory challenges\". SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its licence to use Arm's designs.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 43,
+  "say": "NVIDIA counted the money it lost on the deal as a cost in the year to January twenty twenty-three, when its old business was sagging too. As the economy changed, the partners who sell its gaming cards were left with too much stock, so NVIDIA offered them special pricing and shipped them fewer chips.",
+  "idx": [
+   66,
+   67
+  ],
+  "text": "NVIDIA counted the money it lost on the deal as a cost in the year to January 2023, when its old business was sagging too. As the economy changed, the partners who sell its gaming cards were left with too much stock, so NVIDIA offered them special pricing and shipped them fewer chips.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 44,
+  "say": "Its profit for the year fell by more than half.",
+  "idx": [
+   68
+  ],
+  "text": "Its profit for the year fell by more than half.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 45,
+  "say": "Yet that same year, data centres outsold gaming. NVIDIA's annual reports give its sales by market back to the year to January twenty fourteen, and this was the first full year in those figures that data centres came out on top.",
+  "idx": [
+   69,
+   70
+  ],
+  "text": "Yet that same year, data centres outsold gaming. NVIDIA's annual reports give its sales by market back to the year to January 2014, and this was the first full year in those figures that data centres came out on top.",
+  "sec": "Chapter 3: Bet three, the data centre"
+ },
+ {
+  "p": 46,
+  "say": "NVIDIA reported that year's results on the twenty-second of February twenty twenty-three, and its sales for the last three months were down on a year earlier.",
+  "idx": [
+   71
+  ],
+  "text": "NVIDIA reported that year's results on 22 February 2023, and its sales for the last three months were down on a year earlier.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 47,
+  "say": "In the same release, though, Huang said, AI is at an inflection point.",
+  "idx": [
+   72
+  ],
+  "text": "In the same release, though, Huang said, \"AI is at an inflection point\".",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 48,
+  "say": "He pointed to generative AI and large language models. NVIDIA's AI supercomputer was in full production, he said, built around the H one hundred, its new flagship chip.",
+  "idx": [
+   73,
+   74
+  ],
+  "text": "He pointed to generative AI and large language models. NVIDIA's AI supercomputer was in full production, he said, built around the H100, its new flagship chip.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 49,
+  "say": "Three months later, Huang said the computer industry was going through two simultaneous transitions, accelerated computing and generative AI.",
+  "idx": [
+   75
+  ],
+  "text": "Three months later, Huang said the computer industry was going through \"two simultaneous transitions\", accelerated computing and generative AI.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 50,
+  "say": "The same day, NVIDIA forecast eleven billion dollars of sales for its next quarter, far above the quarter it had just reported.",
+  "idx": [
+   76
+  ],
+  "text": "The same day, NVIDIA forecast 11 billion dollars of sales for its next quarter, far above the quarter it had just reported.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 51,
+  "say": "When the real figure came out on the twenty-third of August twenty twenty-three, sales for those three months were thirteen point five billion dollars. That was almost double the quarter before, and more than even NVIDIA had forecast.",
+  "idx": [
+   77,
+   78
+  ],
+  "text": "When the real figure came out on 23 August 2023, sales for those three months were 13.5 billion dollars. That was almost double the quarter before, and more than even NVIDIA had forecast.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 52,
+  "say": "The race is on to adopt generative AI, Huang said as the figures came out.",
+  "idx": [
+   79
+  ],
+  "text": "\"The race is on to adopt generative AI,\" Huang said as the figures came out.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 53,
+  "say": "The jump looked like an overnight success, but it came after CUDA in two thousand six, the D-G-X one in twenty sixteen and Mellanox in twenty nineteen.",
+  "idx": [
+   80
+  ],
+  "text": "The jump looked like an overnight success, but it came after CUDA in 2006, the DGX-1 in 2016 and Mellanox in 2019.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 54,
+  "say": "Training an AI is the same work of many small sums at once that graphics chips were built for.",
+  "idx": [
+   81
+  ],
+  "text": "Training an AI is the same work of many small sums at once that graphics chips were built for.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 55,
+  "say": "In the three months to January twenty twenty-four, the biggest buyers were large cloud providers, which use the computing power themselves and rent it out.",
+  "idx": [
+   82
+  ],
+  "text": "In the three months to January 2024, the biggest buyers were large cloud providers, which use the computing power themselves and rent it out.",
+  "sec": "Chapter 4: The quarter it paid"
+ },
+ {
+  "p": 56,
+  "say": "With that much money coming in, where does it all go?",
+  "idx": [
+   83
+  ],
+  "text": "With that much money coming in, where does it all go?",
+  "sec": "Chapter 5: Where the money goes"
+ },
+ {
+  "p": 57,
+  "say": "To find out, we built our own chart from the reports NVIDIA files with the U.S. Securities and Exchange Commission. It covers the ten years to January twenty twenty-six.",
+  "idx": [
+   84,
+   85
+  ],
+  "text": "To find out, we built our own chart from the reports NVIDIA files with the US Securities and Exchange Commission. It covers the ten years to January 2026.",
+  "sec": "Chapter 5: Where the money goes"
+ },
+ {
+  "p": 58,
+  "say": "Over those years, profit grew even faster than sales, and in the final one NVIDIA kept fifty-six cents of every dollar of sales as profit.",
+  "idx": [
+   86
+  ],
+  "text": "Over those years, profit grew even faster than sales, and in the final one NVIDIA kept 56 cents of every dollar of sales as profit.",
+  "sec": "Chapter 5: Where the money goes"
+ },
+ {
+  "p": 59,
+  "say": "It helped that NVIDIA now keeps more of each sale after the cost of making its chips. And its research spending has grown more slowly than its sales.",
+  "idx": [
+   87,
+   88
+  ],
+  "text": "It helped that NVIDIA now keeps more of each sale after the cost of making its chips. And its research spending has grown more slowly than its sales.",
+  "sec": "Chapter 5: Where the money goes"
+ },
+ {
+  "p": 60,
+  "say": "NVIDIA has also handed money back to its shareholders by buying its own shares from them, which is called a buyback.",
+  "idx": [
+   89
+  ],
+  "text": "NVIDIA has also handed money back to its shareholders by buying its own shares from them, which is called a buyback.",
+  "sec": "Chapter 5: Where the money goes"
+ },
+ {
+  "p": 61,
+  "say": "Over the same ten years, those buybacks added up to ninety-six point six billion dollars.",
+  "idx": [
+   90
+  ],
+  "text": "Over the same ten years, those buybacks added up to 96.6 billion dollars.",
+  "sec": "Chapter 5: Where the money goes"
+ },
+ {
+  "p": 62,
+  "say": "Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit, and shareholders, as Huang said, were skeptical. Over these ten years, NVIDIA spent about one and a half times as much on buybacks as on research.",
+  "idx": [
+   91,
+   92
+  ],
+  "text": "Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit, and shareholders, as Huang said, were skeptical. Over these ten years, NVIDIA spent about one and a half times as much on buybacks as on research.",
+  "sec": "Chapter 5: Where the money goes"
+ },
+ {
+  "p": 63,
+  "say": "NVIDIA still depends on a few big buyers, though far less than in nineteen ninety-seven, when two board makers bought almost everything it sold. In the year to January twenty twenty-six, two direct customers bought twenty-two and fourteen percent of all its sales.",
+  "idx": [
+   93,
+   94
+  ],
+  "text": "NVIDIA still depends on a few big buyers, though far less than in 1997, when two board makers bought almost everything it sold. In the year to January 2026, two direct customers bought 22 and 14 percent of all its sales.",
+  "sec": "Chapter 6: Who the money comes from"
+ },
+ {
+  "p": 64,
+  "say": "A direct customer can also be a manufacturer building computers for someone else, so the report alone can't tell us who those two are.",
+  "idx": [
+   95
+  ],
+  "text": "A direct customer can also be a manufacturer building computers for someone else, so the report alone can't tell us who those two are.",
+  "sec": "Chapter 6: Who the money comes from"
+ },
+ {
+  "p": 65,
+  "say": "NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft and others.",
+  "idx": [
+   96
+  ],
+  "text": "NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft and others.",
+  "sec": "Chapter 6: Who the money comes from"
+ },
+ {
+  "p": 66,
+  "say": "On top of that, NVIDIA's annual report describes three years of shifting and expanding export rules, which limit who it can serve outside the United States.",
+  "idx": [
+   97
+  ],
+  "text": "On top of that, NVIDIA's annual report describes three years of shifting and expanding export rules, which limit who it can serve outside the United States.",
+  "sec": "Chapter 6: Who the money comes from"
+ },
+ {
+  "p": 67,
+  "say": "The company says those rules have already harmed its position. Over the long term, it warns, the harm will grow, for example if buyers turn to competitors, or if customers develop their own internal solution.",
+  "idx": [
+   98,
+   99
+  ],
+  "text": "The company says those rules have already harmed its position. Over the long term, it warns, the harm will grow, for example if buyers turn to competitors, or \"if customers develop their own internal solution\".",
+  "sec": "Chapter 6: Who the money comes from"
+ },
+ {
+  "p": 68,
+  "say": "In November twenty twenty-six, the man who made the three bets stepped down and came back.",
+  "idx": [
+   100
+  ],
+  "text": "In November 2026, the man who made the three bets stepped down and came back.",
+  "sec": "Chapter 7: November 2026, a dated report"
+ },
+ {
+  "p": 69,
+  "say": "On the eighth, NVIDIA's board began an independent investigation. NVIDIA's later quarterly report to the U.S. regulator says it concerns Huang's relationship with a former executive of a customer. The question is whether that relationship broke U.S. law or NVIDIA's own policies.",
+  "idx": [
+   101,
+   102,
+   103
+  ],
+  "text": "On the 8th, NVIDIA's board began an independent investigation. NVIDIA's later quarterly report to the US regulator says it concerns Huang's relationship with a former executive of a customer. The question is whether that relationship broke U.S. law or NVIDIA's own policies.",
+  "sec": "Chapter 7: November 2026, a dated report"
+ },
+ {
+  "p": 70,
+  "say": "The board accepted his resignation on the eleventh, and the finance chief, Colette Kress, became interim chief executive.",
+  "idx": [
+   104
+  ],
+  "text": "The board accepted his resignation on the 11th, and the finance chief, Colette Kress, became interim chief executive.",
+  "sec": "Chapter 7: November 2026, a dated report"
+ },
+ {
+  "p": 71,
+  "say": "Then, on the twenty-second, the board voted unanimously to reinstate him.",
+  "idx": [
+   105
+  ],
+  "text": "Then, on the 22nd, the board voted unanimously to reinstate him.",
+  "sec": "Chapter 7: November 2026, a dated report"
+ },
+ {
+  "p": 72,
+  "say": "In that quarterly report, signed on the ninth of December twenty twenty-six, NVIDIA also disclosed what it calls material weaknesses in its financial controls. It says they did not change any of its past figures, so the numbers on our chart stand as filed.",
+  "idx": [
+   106,
+   107
+  ],
+  "text": "In that quarterly report, signed on 9 December 2026, NVIDIA also disclosed what it calls material weaknesses in its financial controls. It says they did not change any of its past figures, so the numbers on our chart stand as filed.",
+  "sec": "Chapter 7: November 2026, a dated report"
+ },
+ {
+  "p": 73,
+  "say": "The board's investigation is not finished, and no filing gives a date for its end. Government bodies are also investigating, and the shareholder lawsuits that have been filed are claims, not findings.",
+  "idx": [
+   108,
+   109
+  ],
+  "text": "The board's investigation is not finished, and no filing gives a date for its end. Government bodies are also investigating, and the shareholder lawsuits that have been filed are claims, not findings.",
+  "sec": "Chapter 7: November 2026, a dated report"
+ },
+ {
+  "p": 74,
+  "say": "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, in losses, in research or in cash, before the sales came. In twenty twenty-three, one quarter's sales beat even NVIDIA's own forecast. And over nine years, its yearly sales grew thirty-one times.",
+  "idx": [
+   110,
+   111,
+   112
+  ],
+  "text": "Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, in losses, in research or in cash, before the sales came. In 2023, one quarter's sales beat even NVIDIA's own forecast. And over nine years, its yearly sales grew 31 times.",
+  "sec": "Payoff"
+ },
+ {
+  "p": 75,
+  "say": "In the nine months to October twenty twenty-six, NVIDIA's sales reached two hundred and ninety-three point seven billion dollars, already more than in the whole of the year before. Its financial year ends on the thirty-first of January twenty twenty-seven, so the first thing to watch is the annual report that covers it, and the second is the board's investigation.",
+  "idx": [
+   113,
+   114
+  ],
+  "text": "In the nine months to October 2026, NVIDIA's sales reached 293.7 billion dollars, already more than in the whole of the year before. Its financial year ends on 31 January 2027, so the first thing to watch is the annual report that covers it, and the second is the board's investigation.",
+  "sec": "Payoff"
+ },
+ {
+  "p": 76,
+  "say": "In nineteen ninety-three, three friends sat in a Denny's booth and planned a graphics chip for personal computers, and in the year to January twenty twenty-six, ninety percent of their company's sales came from data centres.",
+  "idx": [
+   115
+  ],
+  "text": "In 1993, three friends sat in a Denny's booth and planned a graphics chip for personal computers, and in the year to January 2026, 90 percent of their company's sales came from data centres.",
+  "sec": "Payoff"
+ },
+ {
+  "p": 77,
+  "say": "Every figure in this video comes from a dated source shown on screen, and most of them come from NVIDIA's own filings. Which of the three bets do you think took the most nerve, the game chips, CUDA or the data centre? This video is for education only, not investment advice.",
+  "idx": [
+   116,
+   117,
+   118
+  ],
+  "text": "Every figure in this video comes from a dated source shown on screen, and most of them come from NVIDIA's own filings. Which of the three bets do you think took the most nerve, the game chips, CUDA or the data centre? This video is for education only, not investment advice.",
+  "sec": "Close"
+ }
+]

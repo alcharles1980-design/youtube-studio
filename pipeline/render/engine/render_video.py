@@ -1,5 +1,10 @@
 """Render a whole video from its folder: hook + body pictures, narration, final files.
-usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks]
+usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds]
+       python render_video.py --stop WORK_DIR    end the render running on WORK_DIR and every process it started (16 Dec 2026)
+  One render per work folder (render_lock.py, PILOT_LESSONS 70): a second run on the same WORK_DIR refuses while the first
+  is running; stop a render with --stop, never by killing render_video.py alone (its children keep writing).
+  Before filming the body of a full render, pipeline/qa/plan_holds.py reads the plan and the timings (PILOT_LESSONS 71) and
+  stops on a picture held 8 s+ into a chapter break (--allow-plan-holds films anyway, and says so).
   --stills  only build the pages and save check stills (two per scene) to WORK_DIR/stills: always look at these first.
   --opening the opening test (gate 9): the first 45 s that R1 measures: the hook plus the first body paragraphs when the body
             page exists (WORK_DIR/page.html) and its narration is on disk (VIDEO_DIR/voice/body.wav or WORK_DIR/voice/body.wav);
@@ -17,10 +22,15 @@ Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{s
 narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
-import json, sys, subprocess, pathlib, re, shutil
+import json, sys, subprocess, pathlib, re, shutil, atexit
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); import render_lock
+if sys.argv[1:2] == ['--stop']:
+    if len(sys.argv) < 3: sys.exit('usage: python render_video.py --stop WORK_DIR')
+    render_lock.stop(pathlib.Path(sys.argv[2]).resolve()); sys.exit(0)
 sys.path.insert(0, str(HERE.parent.parent / 'qa')); import voice_check
 video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); work.mkdir(parents=True, exist_ok=True)
+render_lock.acquire(work); atexit.register(render_lock.release, work)
 py = sys.executable
 def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run(list(map(str, a)), check=True)
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
@@ -77,6 +87,12 @@ if '--opening' in sys.argv:
     rc = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'opening-test.mp4', '--sheet', work / 'opening-test-contact.jpg', '--video-dir', video]).returncode
     sys.exit(rc)
 
+import plan_holds          # PILOT_LESSONS 71: a hold into a chapter break is visible in the plan; do not spend 40+ minutes filming to find it
+_hs, _note = plan_holds.from_folder(video)
+for _l, _m in plan_holds.lines([h for h in _hs if h['level'] in ('FAIL', 'WARN')]): print(f'{_l:4}  {_m}', flush=True)
+if any(h['level'] == 'FAIL' for h in _hs):
+    if '--allow-plan-holds' not in sys.argv: sys.exit('RENDER: the plan holds a picture 8 s+ into a chapter break (above): fix visuals/spec.py, or film anyway with --allow-plan-holds')
+    print('--allow-plan-holds: filming with the plan hold above', flush=True)
 hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_check.pick_narration(video, work, 'body')   # one file each, the same ones the opening test used
 ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
 if not ok: sys.exit('RENDER: the narration does not match its timing file (above): voice the part again or restore the right wav')

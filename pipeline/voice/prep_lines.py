@@ -21,9 +21,22 @@ def load_pron(path):
         d = json.load(open(path)); PRON['respell'].update(d.get('respell', {})); PRON['after'].update(d.get('after', {}))
         if d.get('splitter', 'v2') not in ('v1', 'v2'): sys.exit(f'PREP LINES: {path}: "splitter" must be "v1" (old videos only) or "v2"')
         PRON['splitter'] = d.get('splitter', 'v2')
+MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
+def spoken_dates(t):
+    """A day and month are said as a narrator says them: "22 January" -> "the twenty-second of January",
+    "January 22" -> "January the twenty-second". A bare cardinal ("twenty-two January") is rushed by the voice and heard
+    as "twenty two" with the month lost (NVIDIA v1, 9 dates; Albert 17 Dec 2026). "the" is not doubled after "the"."""
+    def dm(m):
+        lead = '' if (t[:m.start()].split() or [''])[-1].lower() == 'the' else 'the '
+        return lead + num2words(int(m.group(1)), to='ordinal') + ' of ' + m.group(3)
+    t = re.sub(r'\b([12]?\d|3[01])(st|nd|rd|th)?(?: of)? (' + MONTHS + r')\b', dm, t)
+    t = re.sub(r'\b(' + MONTHS + r') ([12]?\d|3[01])(st|nd|rd|th)?\b(?!,? ?\d{3})(?! (?:' + MONTHS + '))',
+               lambda m: m.group(1) + ' the ' + num2words(int(m.group(2)), to='ordinal'), t)
+    return t
 def say(t):
     t = normalize(t)
     for k, v in {**CB, **PRON['respell']}.items(): t = re.sub(r"\b" + re.escape(k) + r"(?!\w)", v, t)
+    if PRON['splitter'] != 'v1': t = spoken_dates(t)   # "22 January" -> "the twenty-second of January" (flaw V14, Albert 17 Dec 2026)
     t = re.sub(r'(\d+)(st|nd|rd|th)\b', lambda m: num2words(int(m.group(1)), to='ordinal'), t)
     def spoken(m):   # how a narrator says it: "a hundred and seventy-six", "the same hundred dollars"
         x = m.group(0).replace(',', '')

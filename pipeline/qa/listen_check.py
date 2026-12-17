@@ -2,8 +2,17 @@
 Catches mispronounced names, wrong years, swallowed words, and (13 Dec 2026) unclear words, rushed last words and
 statements that don't fall at the end. Free (faster-whisper, CPU). Every flag is a 'listen to this', not an automatic fail.
 usage: python listen_check.py audio.wav sentences.json [out.md]   (also writes out.json for qa_report.py)
-sentences.json = [{"text":..., "t0":..., "dur":...}, ...] (from pipeline/voice/assemble.py: hook_sentences.json or body_sentences.json)."""
-import json, re, sys, difflib
+sentences.json = [{"text":..., "t0":..., "dur":...}, ...] (from pipeline/voice/assemble.py: hook_sentences.json or body_sentences.json).
+
+Added 17 Dec 2026 (flaw V14, channel/PILOT_LESSONS.md rows 77-78):
+  --close   the close listen: only the sentences with a date or a known name (pipeline/voice/spoken_forms.py), each cut out and heard by
+            Whisper medium.en with no prompt; FORM? when the heard text does not show "the 22nd of January" or the name. Whisper small
+            (the default pass) wrote a spoken "the twenty-second of January" as "22 January" and "CUDA" as "cootie", so its text proves
+            neither. Save it as audits/<date>_listen_close.md.
+  Every report starts with a Stamp line (the sentences file's sha256, the model, the mode). The body's full report saved as
+  audits/<date>_listen_body.md and the close one as audits/<date>_listen_close.md, both stamped with the current body_sentences.json,
+  are what contract_check --stage render (LISTEN-BODY) asks for: a report left in /tmp counts for nothing (16 Dec 2026, PILOT_LESSONS 79)."""
+import json, re, sys, difflib, hashlib
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.claude', 'skills', 'capital-unwrapped-brand', 'scripts'))
 from say import normalize
@@ -169,6 +178,58 @@ def end_fall(audio, t_end, sr=16000):
     k = max(4, len(f0) // 3)
     return float(np.median(f0[-k:]) / np.median(f0[:-k]) - 1)
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voice'))
+import spoken_forms
+CLOSE_MODEL = 'medium.en'
+
+
+def stamp(sj, model, mode):
+    """The report's first line under the title: which timings it was run on (by content, never by file time), the model, the mode."""
+    return f"Stamp: sentences {os.path.basename(sj)} sha256 {hashlib.sha256(open(sj, 'rb').read()).hexdigest()[:16]}; model {model}; mode {mode}"
+
+
+def read_stamp(text):
+    """-> dict(sha=..., model=..., mode=...) from a saved report's text, or None when it carries no stamp (a report from before 17 Dec 2026)."""
+    m = re.search(r'^Stamp: sentences \S+ sha256 ([0-9a-f]{16}); model (\S+); mode (\w+)', text, re.M)
+    return dict(sha=m.group(1), model=m.group(2), mode=m.group(3)) if m else None
+
+
+def sha16(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:16]
+
+
+def close_targets(rows, names=None):
+    """The rows the close listen hears: every sentence with a date or a known name."""
+    return [r for r in rows if spoken_forms.expected(r['text'], names)]
+
+
+def close_main(wav, sj, out=None):
+    """--close: each date / known-name sentence cut out (0.3 s either side) and heard by medium.en, no prompt; FORM? when a form is missing."""
+    try: from faster_whisper import WhisperModel
+    except ImportError: raise SystemExit('LISTEN CHECK: needs faster-whisper (pip install faster-whisper)')
+    import subprocess, numpy as np
+    rows = json.load(open(sj)); tg = close_targets(rows)
+    m = WhisperModel(CLOSE_MODEL, device='cpu', compute_type='int8')
+    pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, np.float32); rep = []
+    for r in tg:
+        a = audio[max(0, int((r['t0'] - 0.3) * 16000)):int((r['t0'] + r['dur'] + 0.3) * 16000)]
+        segs, _ = m.transcribe(a, beam_size=5, language='en')
+        heard = ' '.join(x.text for x in segs).strip()
+        miss = spoken_forms.missing(r['text'], heard)
+        rep.append(dict(t0=round(r['t0'], 2), sim=round(difflib.SequenceMatcher(None, words(r['text']), words(heard)).ratio(), 3),
+                        flags=('FORM? ' + '; '.join(miss)) if miss else '', text=r['text'], heard=heard))
+    bad = [x for x in rep if x['flags']]
+    lines = [f"# Close listen ({CLOSE_MODEL}): {len(bad)} of {len(tg)} date / name sentences not heard in their spoken form\n", stamp(sj, CLOSE_MODEL, 'close'), '']
+    for x in sorted(rep, key=lambda x: (not x['flags'], x['t0'])):
+        lines.append(f"- {int(x['t0'] // 60)}:{x['t0'] % 60:04.1f} {x['flags'] or 'OK'}\n  - script: {x['text']}\n  - heard:  {x['heard']}")
+    txt = '\n'.join(lines); print(txt)
+    if out:
+        open(out, 'w').write(txt + '\n')
+        json.dump(rep, open(re.sub(r'\.md$', '', out) + '.json', 'w'), indent=1)
+    return len(bad)
+
+
 def main(wav, sj, out=None):
     try: from faster_whisper import WhisperModel   # imported here so the number logic can be tested without the model
     except ImportError: raise SystemExit('LISTEN CHECK: needs faster-whisper (pip install faster-whisper)')
@@ -209,7 +270,9 @@ def main(wav, sj, out=None):
             elif fall is not None and fall > -0.01 and last_in_para: flags.append(f'ENDS FLAT? pitch {fall:+.0%}')
         if sim < 0.85 or flags:
             rep.append((0.0 if bad_num else sim, ' '.join(f'{f}' for f in flags) + (' | ' if flags else '') + r['text'], heard.strip(), r['t0']))
-    lines = [f"# Listen-back check: {len(rep)} of {len(rows)} sentences to listen to (worst first)\n"]
+    nf = len(close_targets(rows))
+    lines = [f"# Listen-back check: {len(rep)} of {len(rows)} sentences to listen to (worst first)\n", stamp(sj, 'small.en', 'full'),
+             f"{nf} sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).", '']
     def rank(x):   # wrong words and numbers first, then rising statements and unclear words, then the rest
         sim, t, h, t0 = x
         return (sim, 0 if 'RISING' in t else 1, 0 if 'UNCLEAR' in t else 1, t0)
@@ -217,9 +280,11 @@ def main(wav, sj, out=None):
         lines.append(f"- {int(t0//60)}:{t0%60:04.1f} ({sim:.2f})\n  - script: {t}\n  - heard:  {h}")
     txt = '\n'.join(lines); print(txt)
     if out:
-        open(out, 'w').write(txt)
+        open(out, 'w').write(txt + '\n')
         json.dump([dict(t0=round(t0, 2), sim=round(sim, 3), flags=t.split(' | ')[0] if ' | ' in t else '', text=t.split(' | ')[-1], heard=h)
                    for sim, t, h, t0 in sorted(rep, key=rank)], open(re.sub(r'\.md$', '', out) + '.json', 'w'), indent=1)
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    args = [a for a in sys.argv[1:] if a != '--close']
+    if len(args) not in (2, 3): raise SystemExit(__doc__)
+    (close_main if '--close' in sys.argv[1:] else main)(*args)

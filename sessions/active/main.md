@@ -10,13 +10,13 @@ Status: done
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
-- 2026-12-14-nvidia-jensen-huang: 4. Script cold review (gate 4) | Albert | Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every RE...
+- 2026-12-14-nvidia-jensen-huang: 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md) | agent: render-engineer | Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save o...
 
 ## Blockers / needs Albert (what blocks work now first; from ops/asks.yaml and the status pages)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]
 - [asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. [video nvidia-jensen-huang] [blocks: now]
-- (+91 more: ops/asks.yaml)
+- (+92 more: ops/asks.yaml)
 
 ## STOP brakes (python3 scripts/engine.py check)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words...

@@ -1,0 +1,238 @@
+# Close listen (medium.en): 4 of 78 date / name sentences not heard in their spoken form
+
+Stamp: sentences body_sentences.json sha256 93ef050f070eef68; model medium.en; mode close
+
+- 0:24.6 FORM? name: Malachowsky
+  - script: They were Jensen Huang, Chris Malachowsky and Curtis Priem.
+  - heard:  They were Jensen Huang, Chris Malachowski, and Kurtis Priem.
+- 4:24.5 FORM? name: Krizhevsky
+  - script: They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now known as AlexNet.
+  - heard:  They were Alex Krzyzewski, Ilya Sutskever, and Jeffrey Hinton, and their network is  now known as AlexNet.
+- 7:23.2 FORM? date: the 22nd of February
+  - script: NVIDIA reported that year's results on 22 February 2023, and its sales for the last three months were down on a year earlier.
+  - heard:  NVIDIA reported that year's results on 22 February 2023 and its sales for the last  three months were down on a year earlier.
+- 8:25.9 FORM? name: CUDA
+  - script: The jump looked like an overnight success, but it came after CUDA in 2006, the DGX-1 in 2016 and Mellanox in 2019.
+  - heard:  The jump looked like an overnight success, but it came after Kuda in 2006, the DGX one in 2016, and Mellanox in 2019.
+- 0:02.1 OK
+  - script: The second, CUDA, let programmers use that chip for far more than games, and the third was the data centre, a building full of computers.
+  - heard:  The second, CUDA, let programmers use that chip for far more than games.  And the third was the data center, a building full of computers.
+- 0:10.2 OK
+  - script: Along the way, we'll do the sums ourselves, from NVIDIA's own filings.
+  - heard:  Along the way, we'll do the sums ourselves from NVIDIA's own filings.
+- 0:15.9 OK
+  - script: NVIDIA began in 1993 in a Denny's booth, where three friends planned a chip for realistic 3D graphics on personal computers.
+  - heard:  Nvidia began in 1993 in a Denny's booth, where three friends planned a chip for realistic 3D graphics on personal computers.
+- 0:28.1 OK
+  - script: Huang lived nearby, with his wife and children.
+  - heard:  Huang lived nearby with his wife and children.
+- 0:50.7 OK
+  - script: Huang had designed microprocessors at AMD, and the other two had designed graphics systems at Sun Microsystems.
+  - heard:  Huang had designed microprocessors at AMD, and the other two had designed graphics systems at Sun Microsystems.
+- 0:57.3 OK
+  - script: From the first day, Huang ran the company as its chief executive.
+  - heard:  From the first day, Huang ran the company as its chief executive.
+- 1:07.1 OK
+  - script: NVIDIA built it so that its own way of drawing 3D would become the industry's standard, the set of software instructions that games are written for.
+  - heard:  Nvidia built it so that its own way of drawing 3D would become the industry's standard,  the set of software instructions that games are written for.
+- 1:17.8 OK
+  - script: By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL, and NV1 sales fell away.
+  - heard:  By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL and NV1 sales fell away.
+- 1:27.6 OK
+  - script: NVIDIA had also won a key early contract to help Sega build a games console.
+  - heard:  Nvidia had also won a key early contract to help Sega build a games console.
+- 1:32.3 OK
+  - script: But the industry was changing fast, and NVIDIA had to give that contract up.
+  - heard:  But the industry was changing fast, and Nvidia had to give that contract up.
+- 1:37.1 OK
+  - script: It came close to bankruptcy, and Sega's leaders helped it avoid that.
+  - heard:  It came close to bankruptcy, and SEGA's leaders helped it avoid that.
+- 1:41.4 OK
+  - script: Years later, in 2023, Huang told graduates in Taipei, "Confronting our mistake and, with humility, asking for help saved NVIDIA".
+  - heard:  Years later, in 2023, Huang told graduates in Taipei,  confronting our mistake and, with humility, asking for help saved NVIDIA.
+- 1:50.5 OK
+  - script: Back then, NVIDIA switched to the standard that had beaten it.
+  - heard:  Back then, Nvidia switched to the standard that had beaten it.
+- 1:54.3 OK
+  - script: Its next chip, the RIVA 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.
+  - heard:  It's next chip, the Riva 128, began shipping in August 1997, and it was built for Microsoft's  Direct3D.
+- 2:08.9 OK
+  - script: That year, two companies that made graphics boards bought 63 and 31 percent of everything NVIDIA sold, so nearly all of its sales hung on two buyers.
+  - heard:  That year, two companies that made graphics boards bought 63 and 31 percent of everything  Nvidia sold, so nearly all of its sales hung on two buyers.
+- 2:19.9 OK
+  - script: Its shares began trading on 22 January 1999, and later that year came the GeForce 256, which NVIDIA called "the world's first GPU", short for graphics processing unit.
+  - heard:  It's shares began trading on the 22nd of January, 1999, and later that year came the Geforce 256, which NVIDIA called the world's first GPU, short for Graphics Processing Unit.
+- 2:32.5 OK
+  - script: Then Microsoft, whose standard had beaten NVIDIA's, became a customer.
+  - heard:  Then Microsoft, whose standard had beaten NVIDIA's, became a customer.
+- 2:37.3 OK
+  - script: On 5 March 2000, it agreed to pay NVIDIA 200 million dollars in advance, against chip purchases and for a licence to NVIDIA's technology.
+  - heard:  On the 5th of March 2000, it agreed to pay Nvidia $200 million in advance against chip purchases and for a license to Nvidia's technology.
+- 2:47.3 OK
+  - script: The chips were for a product Microsoft was still developing, the Xbox games console.
+  - heard:  The chips were for a product Microsoft was still developing, the Xbox Games console.
+- 2:52.9 OK
+  - script: In the four years after it listed, NVIDIA's sales grew about 12 times, and the first bet had paid.
+  - heard:  In the four years after it listed, Nvidia's sales grew about 12 times, and the first bet had paid.
+- 3:11.2 OK
+  - script: NVIDIA calls that parallel processing, and plenty of jobs besides games can be split up the same way, if programmers can get at the chip.
+  - heard:  Nvidia calls that parallel processing, and plenty of jobs besides games can be split  up the same way if programmers can get at the chip.
+- 3:19.8 OK
+  - script: In November 2006, NVIDIA, still led by Huang, brought out its GeForce 8 chip together with CUDA.
+  - heard:  In November 2006, Nvidia, still led by Huang, brought out its GeForce 8 chip together with CUDA.
+- 3:32.7 OK
+  - script: While NVIDIA was building CUDA, what it spent on research ran far ahead of its profit.
+  - heard:  While Nvidia was building CUDA, what it spent on research ran far ahead of its profit.
+- 3:38.4 OK
+  - script: We added up NVIDIA's research spending over the six years to January 2012, from its annual reports, and then its profit over the same years.
+  - heard:  We added up Nvidia's research spending over the six years to January 2012 from its annual reports and then its profit over the same years.
+- 3:47.5 OK
+  - script: Divide one by the other, and NVIDIA spent about 2 dollars and 50 cents on research for every dollar of profit.
+  - heard:  Divide one by the other and Nvidia spent about $2.50 on research for every dollar of profit.
+- 3:55.2 OK
+  - script: Those figures cover all of the company's research, not CUDA alone, and in two of those years NVIDIA lost money.
+  - heard:  Those figures cover all of the company's research, not CUDA alone, and in two of those years, NVIDIA lost money.
+- 4:02.6 OK
+  - script: Huang remembered those years in the same Taipei speech: "We suffered many years of poor performance.
+  - heard:  Huang remembered those years in the same Taipei speech we suffered many years of poor performance.
+- 4:08.8 OK
+  - script: Our shareholders were skeptical of CUDA and preferred we improve profitability".
+  - heard:  Our shareholders were skeptical of CUDA and preferred we improve profitability.
+- 4:14.6 OK
+  - script: Then, in 2012, three researchers at the University of Toronto built a neural network, a program that learns to recognise images from examples.
+  - heard:  Then, in 2012, three researchers at the University of Toronto built a neural network, a program  that learns to recognize images from examples.
+- 4:31.9 OK
+  - script: The team trained it on two NVIDIA graphics cards, and because the network was too big for one card, they split it across both.
+  - heard:  The team trained it on two Nvidia graphics cards, and because the network was too big for one card, they split it across both.
+- 4:51.4 OK
+  - script: AlexNet won that year's ImageNet contest with an error rate of 15.3 percent, against 26.2 percent for the next best entry.
+  - heard:  AlexNet won that year's ImageNet contest with an error rate of 15.3% against 26.2% for the next best entry.
+- 5:00.9 OK
+  - script: NVIDIA's annual report now calls that win the "Big Bang" moment of AI.
+  - heard:  NVIDIA's annual report now calls that win the big bang moment of AI.
+- 5:05.6 OK
+  - script: It says that CUDA opened up its chips' parallel power, "paving the way for the emergence of modern AI".
+  - heard:  It says that CUDA opened up its chip's parallel power, paving the way for the emergence of modern AI.
+- 5:15.4 OK
+  - script: In the first full year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales.
+  - heard:  In the first full year after AlexNet's win, Data Center still brought in only a small slice of NVIDIA's sales.
+- 5:22.1 OK
+  - script: Then, on 5 April 2016, NVIDIA unveiled the DGX-1, which it billed as "the world's first deep learning supercomputer", built for AI that learns from large amounts of data.
+  - heard:  Then, on the 5th of April, 2016, NVIDIA unveiled the DG-X1, which it billed as the world's  first deep-learning supercomputer, built for AI that learns from large amounts of  data.
+- 5:34.1 OK
+  - script: Huang said that day, "Artificial intelligence is the most far-reaching technological advancement in our lifetime".
+  - heard:  Huang said that day, artificial intelligence is the most far-reaching technological advancement  in our lifetime.
+- 5:41.5 OK
+  - script: In March 2019, NVIDIA announced that it had agreed to buy Mellanox, which made the networking equipment that links computers inside a data centre.
+  - heard:  In March 2019, Nvidia announced that it had agreed to buy Mellanox, which made the networking equipment that links computers inside a data center.
+- 5:50.8 OK
+  - script: The price came to 93 percent of all the cash and securities NVIDIA had at its last year-end.
+  - heard:  The price came to 93% of all the cash and securities Nvidia had at its last year-end.
+- 5:57.2 OK
+  - script: And over the financial year in which the deal was announced, NVIDIA's sales fell.
+  - heard:  And, over the financial year in which the deal was announced, Nvidia's sales fell.
+- 6:02.9 OK
+  - script: Huang explained the purchase at the time: AI and data science were "fueling skyrocketing demand on the world's datacenters".
+  - heard:  Huang explained the purchase at the time.  AI and data science were fueling skyrocketing demand on the world's data centers.
+- 6:18.0 OK
+  - script: NVIDIA then went after something far bigger than Mellanox.
+  - heard:  Nvidia then went after something far bigger than Mellanox.
+- 6:21.7 OK
+  - script: On 13 September 2020, it agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars.
+  - heard:  On the 13th of September 2020, it agreed to buy the processor designer ARM from Softbank in a deal valued at $40 billion.
+- 6:32.6 OK
+  - script: The two sides called it off on 8 February 2022, "because of significant regulatory challenges".
+  - heard:  The two sides called it off on the 8th of February 2022 because of significant regulatory challenges.
+- 6:39.5 OK
+  - script: SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its licence to use Arm's designs.
+  - heard:  Softbank kept part of the money Nvidia had paid up front, and Nvidia kept its license to use ARM's designs.
+- 6:46.1 OK
+  - script: NVIDIA counted the money it lost on the deal as a cost in the year to January 2023, when its old business was sagging too.
+  - heard:  Nvidia counted the money it lost on the deal as a cost in the year to January 2023, when  its old business was sagging to.
+- 6:54.9 OK
+  - script: As the economy changed, the partners who sell its gaming cards were left with too much stock, so NVIDIA offered them special pricing and shipped them fewer chips.
+  - heard:  As the economy changed, the partners who sell its gaming cards were left with too much stock,  so Nvidia offered them special pricing and shipped them fewer chips.
+- 7:11.5 OK
+  - script: NVIDIA's annual reports give its sales by market back to the year to January 2014, and this was the first full year in those figures that data centres came out on top.
+  - heard:  Nvidia's annual reports give its sales by market back to the year to January 2014,  and this was the first full year in those figures that data centers came out on top.
+- 7:31.9 OK
+  - script: In the same release, though, Huang said, "AI is at an inflection point".
+  - heard:  In the same release, though, Huang said, AI is at an inflection point.
+- 7:41.0 OK
+  - script: NVIDIA's AI supercomputer was in full production, he said, built around the H100, its new flagship chip.
+  - heard:  Nvidia's AI supercomputer was in full production, he said, built around the H100, its new flagship  chip.
+- 7:48.3 OK
+  - script: Three months later, Huang said the computer industry was going through "two simultaneous transitions", accelerated computing and generative AI.
+  - heard:  Three months later, Huang said the computer industry was going through two simultaneous  transitions, accelerated computing and generative AI.
+- 7:57.2 OK
+  - script: The same day, NVIDIA forecast 11 billion dollars of sales for its next quarter, far above the quarter it had just reported.
+  - heard:  The same day, Nvidia forecast $11 billion of sales for its next quarter, far above  the quarter it had just reported.
+- 8:06.5 OK
+  - script: When the real figure came out on 23 August 2023, sales for those three months were 13.5 billion dollars.
+  - heard:  When the real figure came out on the 23rd of August 2023, sales for those three months  were $13.5 billion.
+- 8:15.2 OK
+  - script: That was almost double the quarter before, and more than even NVIDIA had forecast.
+  - heard:  That was almost double the quarter before, and more than even Nvidia had forecast.
+- 8:20.4 OK
+  - script: "The race is on to adopt generative AI," Huang said as the figures came out.
+  - heard:  The race is on to adopt generative AI, Huang said as the figures came out.
+- 8:54.1 OK
+  - script: To find out, we built our own chart from the reports NVIDIA files with the US Securities and Exchange Commission.
+  - heard:  To find out, we built our own chart from the report's NVIDIA files with the U.S. Securities and Exchange Commission.
+- 9:04.9 OK
+  - script: Over those years, profit grew even faster than sales, and in the final one NVIDIA kept 56 cents of every dollar of sales as profit.
+  - heard:  Over those years, profit grew even faster than sales, and in the final one, Nvidia kept 56 cents of every dollar of sales as profit.
+- 9:13.3 OK
+  - script: It helped that NVIDIA now keeps more of each sale after the cost of making its chips.
+  - heard:  It helped that NVIDIA now keeps more of each sale after the cost of making its chips.
+- 9:23.6 OK
+  - script: NVIDIA has also handed money back to its shareholders by buying its own shares from them, which is called a buyback.
+  - heard:  Nvidia has also handed money back to its shareholders by buying its own shares from them, which is called a buyback.
+- 9:37.9 OK
+  - script: Back in the CUDA years, NVIDIA's research bill was about two and a half times its profit, and shareholders, as Huang said, were skeptical.
+  - heard:  Back in the CUDA years, Nvidia's research bill was about two and a half times its profit,  and shareholders, as Huang said, were skeptical.
+- 9:45.8 OK
+  - script: Over these ten years, NVIDIA spent about one and a half times as much on buybacks as on research.
+  - heard:  Over these 10 years, NVIDIA spent about one and a half times as much on buybacks as on research.
+- 9:52.8 OK
+  - script: NVIDIA still depends on a few big buyers, though far less than in 1997, when two board makers bought almost everything it sold.
+  - heard:  Nvidia still depends on a few big buyers, though far less than in 1997, when two board  makers bought almost everything it sold.
+- 10:16.0 OK
+  - script: NVIDIA's own list of competitors includes the in-house chip teams of Alphabet, Amazon, Microsoft and others.
+  - heard:  Nvidia's own list of competitors includes the in-house chip teams of Alphabet, Amazon,  Microsoft and others.
+- 10:24.0 OK
+  - script: On top of that, NVIDIA's annual report describes three years of shifting and expanding export rules, which limit who it can serve outside the United States.
+  - heard:  On top of that, Nvidia's annual report describes three years of shifting and expanding  export rules, which limit who it can serve outside the United States.
+- 10:54.3 OK
+  - script: On the 8th, NVIDIA's board began an independent investigation.
+  - heard:  On the 8th, NVIDIA's board began an independent investigation.
+- 10:58.5 OK
+  - script: NVIDIA's later quarterly report to the US regulator says it concerns Huang's relationship with a former executive of a customer.
+  - heard:  Nvidia's later quarterly report to the US regulator says it concerns Huang's relationship  with a former executive of a customer.
+- 11:06.2 OK
+  - script: The question is whether that relationship broke U.S. law or NVIDIA's own policies.
+  - heard:  The question is whether that relationship broke U.S. law or Nvidia's own policies.
+- 11:12.5 OK
+  - script: The board accepted his resignation on the 11th, and the finance chief, Colette Kress, became interim chief executive.
+  - heard:  The Board accepted his resignation on the 11th, and the Finance Chief Colette Kress became Interim Chief Executive.
+- 11:25.0 OK
+  - script: In that quarterly report, signed on 9 December 2026, NVIDIA also disclosed what it calls material weaknesses in its financial controls.
+  - heard:  In that quarterly report, signed on the 9th of December, 2026, NVIDIA also disclosed what it calls  material weaknesses in its financial controls.
+- 11:54.4 OK
+  - script: Whatever the board finds, the three bets are already in the filings, and each time NVIDIA paid first, in losses, in research or in cash, before the sales came.
+  - heard:  Whatever the board finds, the three bets are already in the filings, and each time Nvidia paid first, in losses, in research, or in cash, before the sales came.
+- 12:04.9 OK
+  - script: In 2023, one quarter's sales beat even NVIDIA's own forecast.
+  - heard:  In 2023, one-quarter sales beat even Nvidia's own forecast.
+- 12:13.8 OK
+  - script: In the nine months to October 2026, NVIDIA's sales reached 293.7 billion dollars, already more than in the whole of the year before.
+  - heard:  In the nine months to October 2026, Nvidia sales reached $293.7 billion, already more than in the whole of the year before.
+- 12:24.0 OK
+  - script: Its financial year ends on 31 January 2027, so the first thing to watch is the annual report that covers it, and the second is the board's investigation.
+  - heard:  It's financial year ends on the 31st of January 2027, so the first thing to watch  is the annual report that covers it, and the second is the board's investigation.
+- 12:46.6 OK
+  - script: Every figure in this video comes from a dated source shown on screen, and most of them come from NVIDIA's own filings.
+  - heard:  Every figure in this video comes from a dated source shown on screen, and most of them come from NVIDIA's own filings.
+- 12:53.5 OK
+  - script: Which of the three bets do you think took the most nerve, the game chips, CUDA or the data centre?
+  - heard:  Which of the three bets do you think took the most nerve? The game chips, CUDA, or the data center?

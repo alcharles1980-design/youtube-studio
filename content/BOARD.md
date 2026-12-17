@@ -6,7 +6,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | Video | Stage (first open box) | Next step | Who | Boxes done / open / waived |
 |---|---|---|---|---|
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
-| [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4. Script cold review (gate 4) | Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity... | Albert | 29 / 59 / 1 |
+| [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md) | Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then ... | render-engineer | 32 / 57 / 1 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -53,6 +53,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (second-owner) Add a second owner (your own second Google account) to the channel, as a way back in if the first account is locked? [blocks: first-upload]
 - [not asked yet; raised 15 Dec 2026] (trademark-search) Before the channel name is claimed, may we search the trade mark registers (your country and the US) for “Capital Unwrapped”? [blocks: first-upload]
 - [not asked yet; raised 15 Dec 2026] (upload-reminders) After each upload, may we set three one-off reminders (48 hours, 7 days, 28 days) that ask you for the numbers? [blocks: first-upload]
+- [not asked yet; raised 17 Dec 2026] (nvidia-pictures-rounds) The NVIDIA video’s pictures had four review rounds (16, 13, 5 and 9 problems found) where our rule allows three. Do you accept the pictures as you saw them in full video v2, or do you want one more review round? (video `2026-12-14-nvidia-jensen-huang`) [blocks: first-upload]
 - [not asked yet; raised 12 Dec 2026] (voice-weights-copy) Keep our own private copy of the voice’s five weight files (3.2 GB) and test a successor voice blind? [blocks: later]
 - [not asked yet; raised 13 Dec 2026] (audit-pilot-v6) Audit the pilot v6 against the new standard (every fact sourced, four reviewers)? [blocks: later]
 - [not asked yet; raised 13 Dec 2026] (end-card-hold) Hold the end card for 15 to 20 seconds: yes? [blocks: later]
@@ -125,6 +126,6 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 ## Brakes and settings (`ops/engine.json`)
 - Videos in production (an open box before the package stage): **1** of 2 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
-- Spend logged for 2026-12: **$4.47** (brake at $40 a month, $5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
+- Spend logged for 2026-12: **$5.78** (brake at $40 a month, $5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).

@@ -103,6 +103,8 @@ try:
     run('scripts/learn.py'); ok('repeated correction x2: P26' not in queue_urgent(), 'a flaw with a recorded fix is not Urgent for what happened before the fix')
     one('2026-12-15', 'opening slow again', 'P26', 'open3')
     run('scripts/learn.py'); ok('repeated correction x1: P26' in queue_urgent(), 'the same flaw again after its fix is Urgent')
+    (S / 'learning/RESOLVED.md').write_text('# Resolved\n- P26 :: pace_check floor :: 2026-12-14\n- P26 :: fixed again :: 2026-12-15\n')
+    run('scripts/learn.py'); ok('repeated correction x1: P26' not in queue_urgent(), 'a second, later fix line counts (the latest date; 17 Dec 2026, PL69 fixed twice)')
     (S / 'learning/RESOLVED.md').write_text('# Resolved\n'); reset()
     a, b, c = 'the chart labels are too small to read on a phone', 'on a phone the chart labels are far too small', 'add a gold border around every thumbnail'
     one('2026-12-13', a, 'NEW', 'n1'); one('2026-12-14', b, 'NEW', 'n2'); one('2026-12-14', c, 'NEW', 'n3')

@@ -3,3 +3,5 @@
 # CI installs only requirements-tests.txt: a test that reaches one of these would fail there, and the guard cannot see that, so keep this list short.
 playwright .claude/skills/capital-unwrapped-brand/scripts/brand.py a skill script no test runs; it needs a browser, which CI does not install
 huggingface_hub pipeline/hf_wan_launch.py imported inside main() after the money guard, only with --go; no test starts a job
+librosa pipeline/voice/pick_takes.py imported inside _speech_libs(), called after the take-folder check; the one test that runs pick_takes.py exits at that check (17 Dec 2026)
+faster_whisper pipeline/voice/pick_takes.py imported inside _speech_libs(), called after the take-folder check; the one test that runs pick_takes.py exits at that check (17 Dec 2026)

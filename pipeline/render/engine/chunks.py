@@ -9,7 +9,7 @@ usage (normally called by render_video.py --chunks):
       cut an earlier render's body into chunks keyed from OLD_WORK_DIR/page.html, so the next render reuses them
       (one re-encode at CRF 18: visually lossless). OLD_BODY.mp4 starts at the body's first frame.
   python chunks.py plan VIDEO_DIR WORK_DIR                -> which paragraphs would be re-filmed (cache WORK_DIR/chunks/)"""
-import json, re, sys, math, hashlib, pathlib, subprocess, concurrent.futures as cf
+import json, re, sys, os, math, hashlib, pathlib, subprocess, concurrent.futures as cf
 HERE = pathlib.Path(__file__).resolve().parent
 FPS = 30
 
@@ -58,9 +58,30 @@ def nframes(f):
 def enc(*a):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *map(str, a)], check=True)
 
+def film_chunk(page, cache, c, shoot=None, count=None):
+    """Film one chunk into the cache safely (PILOT_LESSONS 70, 16 Dec 2026: two runs wrote the same chunk names and one chunk
+    came out with zero frames, which a duration test passed). The film goes to a temp name unique to this process and chunk,
+    its frames are counted, and only a chunk with exactly n frames is renamed to its key; anything else is deleted and fails.
+    shoot(page, out, a, z) and count(file) can be replaced in a test. -> the cache file."""
+    shoot = shoot or (lambda pg, out, a, z: subprocess.run([sys.executable, HERE / 'shoot.py', pg, out, '--range', str(a), str(z)], check=True))
+    count = count or nframes
+    final = pathlib.Path(cache) / f"{c['key']}.mp4"
+    tmp = pathlib.Path(cache) / f"{c['key']}.{os.getpid()}.{c['i']}.part.mp4"
+    try:
+        shoot(page, tmp, c['a'], c['z'])
+        have = count(tmp) if tmp.exists() else 0
+        if have != c['n']: raise RuntimeError(f"chunk {c['i']}: filmed {have} frames, expected {c['n']}: not cached (film it again)")
+        os.replace(tmp, final)
+    finally:
+        if tmp.exists(): tmp.unlink()
+    return final
+
 def fit(src, n, dst):
     """Make a cached chunk exactly n frames (a shift of the timings can change a paragraph's length by a frame)."""
     have = nframes(src)
+    if have == 0:           # a broken cache file (16 Dec 2026): never pad nothing into a paragraph; delete it so the next run films it
+        pathlib.Path(src).unlink(missing_ok=True)
+        raise RuntimeError(f'{src}: a cached chunk with 0 frames (deleted): run the render again to film it')
     if have == n: return src
     enc('-i', src, '-vf', f'tpad=stop_mode=clone:stop={max(0, n - have)},trim=end_frame={n}', '-c:v', 'libx264', '-preset', 'veryfast',
         '-crf', '18', '-pix_fmt', 'yuv420p', '-r', FPS, dst)
@@ -73,7 +94,7 @@ def render(video, work):
     todo = [c for c in plan if not (cache / f"{c['key']}.mp4").exists()]
     print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
     def film(c):
-        subprocess.run([sys.executable, HERE / 'shoot.py', work / 'page.html', cache / f"{c['key']}.mp4", '--range', str(c['a']), str(c['z'])], check=True)
+        film_chunk(work / 'page.html', cache, c)
         return c['i']
     with cf.ThreadPoolExecutor(2) as ex:
         for i in ex.map(film, todo): print('filmed paragraph', i, flush=True)

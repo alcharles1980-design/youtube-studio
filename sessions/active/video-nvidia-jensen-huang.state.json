@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/nvidia-jensen-huang)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "4. Script cold review (gate 4): Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 ro...",
+  "current_task": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md): Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save opening ...`) on opening test v...",
   "project": "youtube-studio",
   "branch": "video/nvidia-jensen-huang",
-  "status": "waiting",
+  "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "WAIT for Albert: Do you accept NVIDIA’s script as it stands (draft 5d: score 87, facts PASS, viewer test PASS)? It had seven scored review rounds (80, 83, 83, 86, 86, 86, 87) and four viewer-test rounds, where our... (ask script-gate4-rounds) When he answers, record his words with python3 scripts/approve.py record (the form **Albert (D Mon YYYY):** \"his words\"), then run `python3 scripts/engine.py next`.",
+  "next_step": "python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang (stage: 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md))",
   "blockers": [],
   "needs_albert": [
     "[asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. [video nvidia-jensen-huang] [blocks: now]",
@@ -18,6 +18,7 @@
     "[not asked yet; raised 14 Dec 2026] (end-card-next-video) Which video does NVIDIA’s end card point to as the next one? [video nvidia-jensen-huang] [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (name-pronunciation) Do these names sound right in the test lines: Jensen Huang, CUDA, Mellanox, Kress? And how should Krizhevsky, Malachowsky and Priem be said? [video nvidia-jensen-huang] [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (nvidia-logo) Keep the NVIDIA logo at the start of video 2 once we have read NVIDIA’s brand rules, or show the name in our own lettering? [video nvidia-jensen-huang] [blocks: first-upload]",
+    "[not asked yet; raised 17 Dec 2026] (nvidia-pictures-rounds) The NVIDIA video’s pictures had four review rounds (16, 13, 5 and 9 problems found) where our rule allows three. Do you accept the pictures as you saw them in full video v2, or do you want one more review round? [video nvidia-jensen-huang] [blocks: first-upload]",
     "[not asked yet; raised 15 Dec 2026] (reread-30-60-90) While a matter in a video is still open, may the analyst agent read its dated facts again at 30, 60 and 90 days? [video nvidia-jensen-huang] [blocks: later]",
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
     "[asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]",
@@ -116,11 +117,11 @@
     },
     {
       "folder": "2026-12-14-nvidia-jensen-huang",
-      "stage": "4. Script cold review (gate 4)",
-      "who": "Albert",
+      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
+      "who": "agent",
       "held": false,
-      "next": "Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure...",
-      "command": ""
+      "next": "Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save opening ...`) on opening test v4's hook cut: REAL findings fixed (not y...",
+      "command": "python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang"
     }
   ],
   "schedules": [

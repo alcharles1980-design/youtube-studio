@@ -50,6 +50,7 @@ Dated lines (15 Dec 2026 ET, setup review):
 - [ ] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
   (Dated line, 15 Dec 2026 ET: this runs inside gate 4, before the opening test; `pre_albert.py --opening` needs it.)
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 72: after this review, no notes-only edit to script.md (header, Sources, Changes) before the full render: it changes the script's sha and makes every saved review stale. It waits until after the render, or goes in with the next scored draft.)
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
@@ -67,6 +68,7 @@ Dated lines (15 Dec 2026 ET, setup review):
 - [ ] `python pipeline/voice/prep_lines.py content/<folder>/script.md content/<folder>/voice/lines.json`
 - [ ] `python3 pipeline/qa/contract_check.py content/<folder> --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
 - [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/<folder>/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/<folder> --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
 - [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
@@ -79,7 +81,9 @@ Dated lines (15 Dec 2026 ET, setup review):
 - [ ] Captions, cards, chart labels and sources match the script sentence by sentence (rule R12); on-screen words still match after every script edit
 - [ ] `python3 pipeline/qa/contract_check.py content/<folder>` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; a quote card's words are the source's; the TIMINGS line only warns until the voice exists)
 - [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 74: at most 3 pictures rounds, then Albert decides. A render made for his review while that decision is open is written here as a dated fact ("rendered for Albert's review with the pictures-rounds decision still open; his watch is the review"); the ask stays open in ops/asks.yaml and nobody answers it for him.)
 - [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 71: first, with no filming, `python3 pipeline/qa/plan_holds.py content/<folder>`: 0 FAIL (no picture 8 s+ into a chapter break), each WARN fixed or answered below.)
 
 ## 7. Voice (gate 8)
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
@@ -89,6 +93,13 @@ Dated lines (15 Dec 2026 ET, setup review):
   word timings; pitch jump and gap at every sentence join measured and listed in audits/; no line says a fact twice (F29)
 - [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/): 0 NUMBER? lines (V10); every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to, take swapped where it sounds wrong (V11, V12); fewer flags than the benchmark (49)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 75; a PROPOSAL, ours, awaiting Albert, NOT IN FORCE: before the render, re-voice or re-pick every UNCLEAR? on a name or number and every rushed or flat ending on the last sentence of a paragraph or chapter; the other flags go to his watch as a list with times.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 73: joined body: `launch_job.py --fetch JOB_ID PREFIX --into DIR` downloads and unpacks the takes; `pick_takes.py` takes the take folders, not their wav/; `assemble_joined.py body` writes the combined sentences.json; the sequence is in pipeline/voice/README.md.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: every date in voice/lines.json `say` reads "the Nth of Month" or "Month the Nth", never "twenty-two January"; `contract_check.py --stage voice` DATES 0 FAIL; in the listen-back, listen to every date.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 77: the body listen-back saved in audits/ before the render; every flagged line holding a name, a product name or a date listened to in full for a cut-off or incomplete word.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 78, V14: a date or a known name is proven by the close listen (medium.en), never by Whisper small's text; `pick_takes.py` keeps takes heard saying the form; `listen_check.py ... audits/<date>_listen_close.md --close`: every FORM? re-picked, re-voiced or answered here.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 79: both body listen reports saved in audits/ (`<date>_listen_body.md`, `<date>_listen_close.md`), stamped with the current voice/body_sentences.json; `contract_check.py --stage render` LISTEN-BODY 0 FAIL.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 80: a retake of a few passages goes through `pipeline/voice/retake_passages.py subset` / `swap` (pipeline/voice/README.md); the pick folders are kept on Hugging Face, `videos/<folder>/voice/picks/<name>/`.)
 - [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
 - [ ] Seam and hold check run again on pages built from the real voice timings
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
@@ -100,6 +111,7 @@ Dated lines (15 Dec 2026 ET, setup review):
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
 - [ ] Full render (`render_video.py --chunks`, `voice/hook_mix.wav` copied over WORK/voice/hook.wav first)
   (Dated line, 15 Dec 2026 ET: the render now picks the narration itself, `voice/hook_mix.wav` first; nobody copies it by hand.)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 70 and 71: one render per work folder (a second one refuses while the first runs); stop one with `render_video.py --stop WORK`, never by killing render_video.py alone; the render stops before filming when the plan holds a picture 8 s+ into a chapter break.)
 - [ ] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync
 - [ ] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below
 - [ ] Watch-and-listen review (gate 10c, optional): run, or n/a
@@ -108,6 +120,7 @@ Dated lines (15 Dec 2026 ET, setup review):
 - [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace 15+, loudness), then stills looked at and the cut listened to, BEFORE it is sent to Albert
 - [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
+  (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 81: his note times are VIDEO times; map each to its sentence with `python3 pipeline/qa/at_time.py content/<folder> m:ss ...`, never by voice/sentences.json t0.)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
 - [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering

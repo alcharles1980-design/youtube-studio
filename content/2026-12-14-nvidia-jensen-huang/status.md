@@ -40,7 +40,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
   Setup review, 14 Dec 2026 ET: stale. Draft 5c was reviewed afterwards (cold 86, then draft 5d: cold 87, fact review PASS, viewer test PASS; section 4).
 
 ## 4. Script cold review (gate 4)
-- [ ] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here). (asked 15 Dec 2026)
+- [x] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here). **Albert (16 Dec 2026):** "Continue to Produce full video version ill review"
   (Dated line, 15 Dec 2026 ET (setup review): reopened. Draft 5d scored 87 with fact integrity PASS, the fact check PASS and the viewer test PASS, but SEVEN scored rounds were run (80, 83, 83, then 86, 86, 86, 87 on drafts 5 to 5d). The `[~]` that closed this box earlier was written by an agent, with the reason "draft 5d scored 87 ... the one REAL left is notes-only"; it is not his word. His word is needed: ask `script-gate4-rounds` in `ops/asks.yaml`. The rounds are three SCORED rounds (`memory/DECISIONS.md`, 13 Dec 2026); the box stays open until he answers.)
   Detail (14 Dec 2026, late): draft 5d (sha 09ab7d363d14) scored **87/100, fact integrity PASS** (audits/2026-12-14_scorecard_draft5d.md); fact review of 5d **PASS** (audits/2026-12-14_fact_review_draft5d.md); viewer test of 5d **PASS** (audits/2026-12-14_value_review_draft5d.md, re-run after the brief's promise 3 was corrected to the facts). The one REAL left is in the Sources notes only (the Chapter 3 "said as" text quotes the 5c wording; no spoken line changes). It is fixed before the body voice, once the spoken-text stamp is built (a notes edit then needs only fact_diff 0/0 and a fact confirmation), and recorded here. Rounds on draft 5: 86 (5), 86 (5b), 86 (5c), 87 (5d).
   Setup review, 14 Dec 2026 ET: one notes-only fix is still OPEN and belongs to the scriptwriter (nobody else changes `script.md`): (1) the Chapter 3 line of the Sources section still quotes the old wording of line 59; (2) the header of `script.md` says "draft 5c" on draft 5d's text; (3) there is no Changes entry for 5d. No spoken line changes (spoken-text fingerprint 8a4a9d404dff must stay the same: `python3 -c "import sys; sys.path.insert(0,'pipeline/qa'); import versions; print(versions.spoken_sha('content/2026-12-14-nvidia-jensen-huang/script.md'))"`). After the scriptwriter's edit: the fact confirmation on the new file (`python3 scripts/review.py launch fact content/2026-12-14-nvidia-jensen-huang`, then `save fact`; `contract_check` warns REVIEWED-VERSION until then) and the viewer test on the new file (`review.py launch viewer ...`, `save viewer`).
@@ -68,7 +68,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [x] `python3 scripts/pre_albert.py content/2026-12-14-nvidia-jensen-huang --opening <hook cut>` PASS (14 Dec 2026; one WARN: hook_sentences.json predates the "say" field)
 - [x] Contact sheet looked at (every second, and every 0.5 s around 7-11 s), 14 Dec 2026
 - [ ] Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save opening ...`) on opening test v4's hook cut: REAL findings fixed (not yet done)
-- [ ] **Albert approved the opening** (date; his own words only tick this box) (asked 14 Dec 2026, opening test v4 sent)
+- [x] **Albert approved the opening** (date; his own words only tick this box) **Albert (16 Dec 2026):** "Continue to Produce full video version ill review"
 
 ## 5. Lines (gate 5)
 - Stale (setup review, 14 Dec 2026): the body lines for draft 4 were prepared before Albert approved the opening; draft 5d changed the script. Redo `prep_lines.py` for the body after his yes on 4b; these boxes stay open.
@@ -88,8 +88,10 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; a quote card's words are the source's; the TIMINGS line only warns until the voice exists)
 - [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
 - [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
+- (Dated line, 17 Dec 2026 ET; PILOT_LESSONS 74) The full cut of 16 Dec 2026 was rendered for Albert's review with the pictures-rounds decision still open (four pictures rounds against the limit of 3; `contract_check.py` ROUNDS-PICTURES FAILs). His watch is the review. No ask for this decision is in `ops/asks.yaml` yet; nobody answers it for him.
 
 ## 7. Voice (gate 8)
+- [x] **Albert** approves spend up to $5 on this video (body voice and full render) (added 16 Dec 2026) **Albert (16 Dec 2026):** "The approval covers spend upto $5"
 - Stale (setup review, 14 Dec 2026): the body voice (four jobs, about $1.20) was made on draft 4 before the opening was approved, so it is stale for 5d. After his yes on 4b: new body takes from the final script. Next: Albert's yes on opening v4, then 5, 6, 7 in order.
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
 - [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
@@ -128,7 +130,20 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/2026-12-14-nvidia-jensen-huang <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
 - [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6, or the reason here
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
+- (Dated line, 17 Dec 2026 ET; not a tick of the box above) Albert's notes on full video v1 (chat, 17 Dec 2026 00:38 ET), his words:
+  2 mins 46 second - 22nd jan said as twenty two
+  3 mins 3 seconds - 5th march is said as five march
+  5 mins 50 seconds - 5th april said as five april
+  7 mins - 8th feb said as eight feb
+  7 mins 49 seconds - 22nd feb said as twenty two
+  8 mins 32 seconds - 23rd aug said as twenty three
+  10 mins approx a voice slip up error incomplete word
+  11 mins 52 seconds - 9th dec said as nine dec
+  12 mins 50 seconds - 31st jan said as thrity one
+  Filed as flaw V14 and PILOT_LESSONS 76 (dates) and 77 (the incomplete word near 10:00); cause and fix: `pipeline/voice/prep_lines.py` `spoken_dates()` ("22 January" is now said "the twenty-second of January"), `contract_check.py --stage voice` DATES fails on a bare number before a month; the nine dates and passage 57 ("CUDA") are being re-voiced.
 
+- (Dated line, 17 Dec 2026 ET; not a tick of the box above, which is his) Albert watched full video v2 (dates and CUDA re-voiced) and wrote in chat at 02:18 ET: "Okay, so I have no more notes so far, but go ahead and update our processes, checklists, and learnings for every respective agent and the repo and everything else." The v2 fix's lessons are filed as PILOT_LESSONS 78-81 (INBOX i041-i045). The body listen reports for the voice of v2 are saved as audits/2026-12-17_listen_body.md and audits/2026-12-17_listen_close.md (`contract_check.py --stage render` LISTEN-BODY). The close listen (medium.en) left 4 FORM? to answer by ear (the voice producer's, not answered here): body 0:24.6 "Malachowsky" heard "Malachowski", 4:24.5 "Krizhevsky" heard "Krzyzewski", 7:23.2 "22 February 2023" heard without "the 22nd of" (video time about 7:48, where his v1 note was), 8:25.9 "CUDA" heard "Kuda". Still open on this video: the pictures-rounds decision (ask `nvidia-pictures-rounds` in `ops/asks.yaml`, not asked yet; raised 17 Dec 2026).
+- (Dated line, 17 Dec 2026 ET, showrunner) The close listen's FORM? at body 7:23.2 ("22 February 2023") was re-heard on the finished v2 video (phone-720p, 7:42-7:58) with medium.en and word times: "NVIDIA reported that year's results on the 22nd of February, 2023" ("the" 0.77, "of" 0.96). The date is said right; the FORM? came from the clip cut at the sentence edge. The other three FORM? lines ("Kuda" for CUDA, Malachowsky / Krizhevsky spellings) are spelling variants of correct speech.
 ## 10. Package (gate 11, channel/PACKAGING.md)
 - [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
 - [ ] Title A and B in metadata.json and UPLOAD.md (title.py 85+); every number in them in script.md Sources

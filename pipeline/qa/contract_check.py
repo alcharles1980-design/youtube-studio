@@ -12,9 +12,17 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           NAMES     every name in the script is one the voice has said before (pipeline/voice/known_names.txt) or has
                     a respelling; a new name needs one test take first
   voice   LINES     voice/lines.json still says what script.md says (the script was not changed after its lines were made)
+          DATES     (17 Dec 2026, flaw V14) no `say` in voice/lines.json has a bare number before a month ("twenty-two January"): dates read
+                    "the twenty-second of January"; a video on splitter v1 (the Buffett pilot) is left as voiced
   render  PICTURES  one picture-plan entry for every paragraph after the hook; no paragraph has more steps than sentences
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
+          HOLDS     a picture held into a chapter break, estimated from the plan and the timings before filming
+                    (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 8 s+ into a break, WARN 5 s+; WARN 8 s+ elsewhere
+          LISTEN-BODY (17 Dec 2026, PILOT_LESSONS 79) the body's listen-back is SAVED: audits/*_listen_body.md (full pass) and, when the body
+                    has a date or a known name, audits/*_listen_close.md (listen_check.py --close, medium.en), each stamped with the
+                    current voice/body_sentences.json; FAIL when missing or stamped with older timings; WARN for each FORM? left in the
+                    close report (answer it: re-pick or re-voice, or say why it stays); a splitter v1 video (the pilot) is a PASS note
 
   voice+  NUMBERS   (also) every number visuals/hook_page.py draws is in the script or the ledger (the opening test comes before the body pictures)
   voice+  GATE-4    status.md section 4 (script cold review) has boxes and each is [x], [~] with a reason, or carries Albert's quoted words and
@@ -407,6 +415,39 @@ def check_lines(v, spoken, add):
         add('FAIL', f'LINES: the script and voice/lines.json differ from word {i}: script "{" ".join(aw[max(0, i - 4):i + 6])}" / lines "{" ".join(bw[max(0, i - 4):i + 6])}". Run prep_lines.py again')
 
 
+_CARD = r'(?:(?:twenty|thirty)[- ](?:one|two|three|four|five|six|seven|eight|nine)|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)'
+_MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December'
+BARE_DATE = re.compile(r'(?<![\w-])(' + _CARD + r') (' + _MONTHS + r')\b', re.I)
+
+
+def bare_dates(text):
+    """Day numbers said as a bare cardinal right before a month ("twenty-two January", "five March") in one spoken line -> list of the phrases.
+    A number that ends a bigger one ("two thousand and five March", "a hundred and one January") is not a day and is left out."""
+    out = []
+    for m in BARE_DATE.finditer(text):
+        before = text[:m.start()].split()
+        if before and before[-1].lower().strip(',') in ('thousand', 'hundred', 'and', 'million', 'billion'): continue
+        out.append(m.group(0))
+    return out
+
+
+def check_dates(v, add):
+    """DATES (flaw V14, PILOT_LESSONS 76; Albert, 17 Dec 2026): every date in voice/lines.json `say` reads "the Nth of Month" or "Month the Nth".
+    A bare cardinal before the month ("twenty-two January") is rushed by the voice and heard as "twenty two", the month lost (NVIDIA full video v1:
+    9 dates). A video on splitter v1 (voice/pronounce.json; the Buffett pilot, voiced before 14 Dec 2026) keeps its lines as voiced: a NOTE, no FAIL."""
+    lines = load_lines(v)
+    if lines is None: return
+    pj = v / 'voice/pronounce.json'
+    try: splitter = json.load(open(pj)).get('splitter', 'v2') if pj.exists() else 'v2'
+    except ValueError: splitter = 'v2'
+    if splitter == 'v1': add('PASS', 'DATES: splitter v1 (a video voiced before 14 Dec 2026): its dates stay as voiced (V14 applies from video 2 on)'); return
+    bad = [(i, ph) for i, r in enumerate(lines) for ph in bare_dates(str(r.get('say', '')))]
+    if not bad: add('PASS', f'DATES: every date in voice/lines.json is said "the Nth of Month" ({len(lines)} lines read)')
+    else:
+        add('FAIL', f'DATES: {len(bad)} date(s) said as a bare number before the month (V14), e.g. ' + '; '.join(f'line {i + 1} "{ph}"' for i, ph in bad[:4]) +
+            ': run prep_lines.py again (spoken_dates gives "the twenty-second of January") and re-voice those lines')
+
+
 def strings(x, key=None):
     if isinstance(x, str):
         if key in TEXT_KEYS or key is None: yield x
@@ -463,6 +504,45 @@ def check_pictures(v, spoken, raw, add):
             m = QUOTED.fullmatch(str(o.get('q', '')).strip())
             if m and qnorm(m.group(1) or m.group(2)) not in held:
                 add('FAIL', f'QUOTES: the quote card in paragraph {i + hook} shows "{(m.group(1) or m.group(2))[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
+
+
+def check_plan_holds(v, add):
+    """HOLDS (PILOT_LESSONS 71, P20; 16 Dec 2026): a picture held into a chapter break, estimated from the plan and the voice timings
+    before any filming (pipeline/qa/plan_holds.py): FAIL at 8 s+ into a break, WARN at 5 s+; WARN at 8 s+ anywhere else."""
+    import plan_holds
+    hs, note = plan_holds.from_folder(v)
+    if note: add('WARN', 'HOLDS: ' + note); return
+    bad = [(l, m) for l, m in plan_holds.lines(hs) if l in ('FAIL', 'WARN')]
+    for l, m in bad: add(l, m)
+    if not bad: add('PASS', f'HOLDS: no picture in the plan holds 5 s+ into a chapter break or 8 s+ anywhere ({sum(h["level"] == "LOW" for h in hs)} LOW 5-8 s inside chapters: python3 pipeline/qa/plan_holds.py lists them)')
+
+
+def check_listen_body(v, add):
+    """LISTEN-BODY (17 Dec 2026; PILOT_LESSONS 79): the 16 Dec body listen-back was left in /tmp, so nobody could see that "CUDA" heard as
+    "cootie" had been flagged. A render counts only with both reports saved in audits/ and stamped (by content) with the body timings it plays."""
+    import listen_check
+    bs = v / 'voice/body_sentences.json'
+    if not bs.exists(): add('WARN', 'LISTEN-BODY: no voice/body_sentences.json yet'); return
+    pj = v / 'voice/pronounce.json'
+    try: splitter = json.load(open(pj)).get('splitter', 'v2') if pj.exists() else 'v2'
+    except ValueError: splitter = 'v2'
+    if splitter == 'v1': add('PASS', 'LISTEN-BODY: splitter v1 (a video voiced before 14 Dec 2026): its listen-back stays as filed (the rule applies from video 2 on)'); return
+    want = listen_check.sha16(bs); rows = json.load(open(bs))
+    need = [('full', '_listen_body.md', f'python3 pipeline/qa/listen_check.py content/{v.name}/voice/body.wav content/{v.name}/voice/body_sentences.json content/{v.name}/audits/<date>_listen_body.md')]
+    if listen_check.close_targets(rows):
+        need.append(('close', '_listen_close.md', f'python3 pipeline/qa/listen_check.py content/{v.name}/voice/body.wav content/{v.name}/voice/body_sentences.json content/{v.name}/audits/<date>_listen_close.md --close'))
+    for mode, suffix, cmd in need:
+        reps = sorted((v / 'audits').glob('*' + suffix)) if (v / 'audits').exists() else []
+        st = [(f, listen_check.read_stamp(f.read_text())) for f in reps]
+        cur = [f for f, x in st if x and x['sha'] == want and x['mode'] == mode]
+        if not cur:
+            why = 'none is saved in audits/' if not reps else f'{reps[-1].name} was run on other timings (or carries no stamp)'
+            add('FAIL', f'LISTEN-BODY: the {mode} listen-back of this body is not saved ({why}); a report left in /tmp counts for nothing: {cmd}')
+            continue
+        f = cur[-1]
+        forms = [l for l in f.read_text().splitlines() if l.startswith('- ') and 'FORM?' in l] if mode == 'close' else []
+        if forms: add('WARN', f'LISTEN-BODY: {f.name}: {len(forms)} date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or say why it stays: ' + '; '.join(x[2:80] for x in forms[:4]))
+        else: add('PASS', f'LISTEN-BODY: {f.name} is saved and stamped with the current body timings')
 
 
 def check_timings(v, add):
@@ -635,8 +715,8 @@ def main(folder, stage='render', as_json=False):
     else:
         check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
-        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

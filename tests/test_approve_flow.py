@@ -40,9 +40,9 @@ try:
     ok(len(re.findall(r'^\| .* \| no \| ', led(), re.M)) == 1, 'a no is a ledger row marked no')
     r = ap('check', 'content/x'); ok(r.returncode == 0, 'check passes after the records: ' + (r.stdout + r.stderr)[-300:])
     # ---- the ledger: one row per approval (R9): the same record twice gives one row
-    r = subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "scripts"); import approve; a = approve.ledger_add("15 Dec 2026", "x", "box", "Yes", "src"); b = approve.ledger_add("15 Dec 2026", "x", "box", "Yes", "src"); print(a, b)'], cwd=S, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "scripts"); import approve, clock; T = clock.day_text(); a = approve.ledger_add(T, "x", "box", "Yes", "src"); b = approve.ledger_add(T, "x", "box", "Yes", "src"); print(a, b)'], cwd=S, capture_output=True, text=True)
     ok(r.stdout.strip() == 'False False', 'the row record() wrote is found again (words and answer match, whatever the box label): ' + r.stdout + r.stderr[-200:])
-    r = subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "scripts"); import approve; a = approve.ledger_add("15 Dec 2026", "x", "box", "Brand new words", "src"); b = approve.ledger_add("15 Dec 2026", "x", "box", "Brand new words", "src"); print(a, b)'], cwd=S, capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "scripts"); import approve, clock; T = clock.day_text(); a = approve.ledger_add(T, "x", "box", "Brand new words", "src"); b = approve.ledger_add(T, "x", "box", "Brand new words", "src"); print(a, b)'], cwd=S, capture_output=True, text=True)
     ok(r.stdout.strip() == 'True False', 'recording the same approval twice must give ONE row (the quotes in the ledger are stripped before comparing): ' + r.stdout + r.stderr[-200:])
     ok(led().count('Brand new words') == 1, 'one row, not two')
     # a row for a video with no page and no file named in its source can no longer be found: the reverse check says so; take the test rows out first
