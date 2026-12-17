@@ -48,7 +48,9 @@ with tempfile.TemporaryDirectory() as d:
     st = eng.video_state(v); expect(not st.get('behind'), f'no later files: nothing is behind: {st.get("behind")}')
     (v / 'voice/body.wav').write_bytes(b'x'); (v / 'audits/2026-12-17_listen_body.md').write_text('x')
     st = eng.video_state(v); b = st.get('behind')
-    expect(b and b['label'] == '4b' and any('body.wav' in f for f in b['files']), f'body.wav / a body listen report with section 4b open must be behind the work: {b}')
+    expect(b and b['label'] == '4b' and any('listen_body' in f for f in b['files']), f'a body listen report with section 4b open must be behind the work: {b}')
+    # (17 Dec 2026) an untracked voice/body.wav alone is NOT evidence (a clean clone would build a different board)
+    expect(not any('body.wav' in f and 'media.json' not in f for f in b['files']), f'an untracked body.wav must not count as evidence: {b}')
     items = eng.brake_items(snapshot(v))[0]
     stops = [i for i in items if i['code'] == 'status-behind-the-work']
     expect(len(stops) == 1 and stops[0]['level'] == 'STOP' and stops[0]['video'] == v.name and '4b' in stops[0]['message'], f'no STOP naming the lagging section: {stops}')
@@ -161,10 +163,14 @@ with tempfile.TemporaryDirectory() as d:
 
 
 # (17 Dec 2026) a status-behind-the-work STOP is listed only by an open ask with the same video and stop: "status-behind-the-work"
-_it = dict(level='STOP', code='status-behind-the-work', video='v-x', box='')
-expect(eng.listed_ask(_it, [dict(id='a1', status='open', stop='status-behind-the-work', video='v-x')]) == 'a1', 'status-behind STOP listed by its ask')
-expect(eng.listed_ask(_it, [dict(id='a1', status='open', stop='status-behind-the-work', video='other')]) == '', 'another video\'s ask does not list it')
-expect(eng.listed_ask(_it, [dict(id='a1', status='answered', stop='status-behind-the-work', video='v-x')]) == '', 'an answered ask does not list it')
-expect(eng.listed_ask(_it, [dict(id='a1', status='open', video='v-x')]) == '', 'an ask without the stop key does not list it')
+_it = dict(level='STOP', code='status-behind-the-work', video='v-x', box='**Albert decides** the pictures rounds (visual_review_prompt.md)')
+_ok = dict(id='a1', status='open', stop='status-behind-the-work', video='v-x', covers='visual_review_prompt.md')
+expect(eng.listed_ask(_it, [_ok]) == 'a1', 'status-behind STOP listed by its ask')
+expect(eng.listed_ask(_it, [dict(_ok, video='other')]) == '', 'another video\'s ask does not list it')
+expect(eng.listed_ask(_it, [dict(_ok, status='answered')]) == '', 'an answered ask does not list it')
+expect(eng.listed_ask(_it, [dict(id='a1', status='open', video='v-x', covers='visual_review_prompt.md')]) == '', 'an ask without the stop key does not list it')
+# (17 Dec 2026 review) the ask's `covers` phrase must be in the first open box's text, or the ask is about something else (same rule as approval-without-words)
+expect(eng.listed_ask(_it, [dict(_ok, covers='some other box')]) == '', 'an ask whose covers phrase is not in the first open box must not list it')
+expect(eng.listed_ask(_it, [{k: v for k, v in _ok.items() if k != 'covers'}]) == '', 'an ask with no covers phrase must not list it')
 print('status-behind listing: ok')
 print('\n'.join(fails) if fails else 'gate order test (audit of 17 Dec 2026): all good'); sys.exit(1 if fails else 0)

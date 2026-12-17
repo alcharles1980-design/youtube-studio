@@ -6,6 +6,8 @@
 #
 #   bash scripts/ship.sh "<title>" [--body-file FILE] [--no-merge] [--checks-changed "<reason>"]
 #   bash scripts/ship.sh --resume                  carry on from where a run stopped (waiting, merging, main's run); runs no local test
+#   bash scripts/ship.sh --preflight               every LOCAL step (retro fingerprint first, then the repo check, state, retro, session end); collects ALL failures and
+#                                                  lists them at the end; pushes nothing, opens nothing (17 Dec 2026: three rounds of fix-one-fail-one before a ship)
 #
 # Steps: 1 refuse on main, a dirty tree, or a missing jq;  2 list any change to the checks themselves (needs --checks-changed "<why>",
 # which goes into the pull request text);  3 run the local check ONCE (scripts/repo_ci.sh --test = every test), then state.py check,
@@ -26,27 +28,30 @@ POLL="${SHIP_POLL:-15}"; TIMEOUT="${SHIP_TIMEOUT:-900}"
 CHECK_NAME="validate-agent-team"
 RESUME_CMD="bash scripts/ship.sh --resume"
 die() { echo "ship: STOPPED: $*" >&2; exit 1; }
+# soft: a local-step failure. A real ship stops at the first one (die); --preflight records it and goes on, so ONE run lists every failure.
+soft() { if [ "$PREFLIGHT" = 1 ]; then FAILS+=("$*"); echo "ship: PREFLIGHT FAIL: $*" >&2; else die "$*"; fi; }
 loud() { echo "ship: !!! $* !!!" >&2; }
 
-TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0
+TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; FAILS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --body-file) BODYFILE="${2:-}"; [ -f "$BODYFILE" ] || die "--body-file needs an existing file"; shift 2 ;;
     --no-merge) MERGE=0; shift ;;
     --resume) RESUME=1; shift ;;
+    --preflight) PREFLIGHT=1; shift ;;
     --checks-changed) REASON="${2:-}"; [ -n "$REASON" ] || die "--checks-changed needs the reason in words"; REASON_SET=1; shift 2 ;;
-    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
     -*) die "unknown option $1. Usage: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge] [--checks-changed \"why\"]   or   --resume" ;;
     *) [ -z "$TITLE" ] && TITLE="$1" || die "one title only (quote it)"; shift ;;
   esac
 done
-[ $RESUME = 1 ] || [ -n "$TITLE" ] || die "give a title: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge]   (or --resume)"
+[ $RESUME = 1 ] || [ $PREFLIGHT = 1 ] || [ -n "$TITLE" ] || die "give a title: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge]   (or --resume)"
 command -v jq >/dev/null || die "jq is not installed (sudo apt-get install -y jq). Nothing was done."
 
 BRANCH=$(git branch --show-current)
 [ -n "$BRANCH" ] || die "no branch is checked out: switch to a branch first (git switch <branch>)"
 case "$BRANCH" in main|master) die "you are on $BRANCH. Work on a branch, then ship it." ;; esac
-[ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes to tracked files. Commit them first (git status)."
+[ -z "$(git status --porcelain --untracked-files=no)" ] || soft "uncommitted changes to tracked files. Commit them first (git status)."
 SLUG=$(echo "$BRANCH" | tr '/ ' '--')
 GITDIR=$(git rev-parse --absolute-git-dir)
 STATE="$GITDIR/ship-state-$SLUG"; REASONF="$GITDIR/ship-reason-$SLUG"     # inside .git: never tracked
@@ -79,8 +84,8 @@ if [ -n "${CHK// /}" ]; then
   echo "ship: !!! THIS BRANCH CHANGES THE CHECKS THAT JUDGE IT !!!" >&2
   for f in $CHK; do echo "ship:     $f" >&2; done
   echo "ship: the green run on GitHub comes from the branch's own copy of these files, so it proves nothing about them." >&2
-  [ $REASON_SET = 1 ] || die "say why, and have Albert or a fresh reviewer read the diff of those files: add  --checks-changed \"<reason>\"  (the reason goes into the pull request text)."
-  printf '%s' "$REASON" > "$REASONF"
+  [ $REASON_SET = 1 ] || soft "say why, and have Albert or a fresh reviewer read the diff of those files: add  --checks-changed \"<reason>\"  (the reason goes into the pull request text)."
+  [ $PREFLIGHT = 1 ] || printf '%s' "$REASON" > "$REASONF"      # a preflight writes nothing
 fi
 
 # --- state kept between runs (inside .git) ---
@@ -161,15 +166,25 @@ fi
 # --- the local check, ONCE ---
 step_clean() {  # step_clean <what ran> <command>: nothing run here may write a tracked file (contract C9)
   local ch; ch=$(git status --porcelain --untracked-files=no)
-  [ -z "$ch" ] || die "$1 changed tracked file(s):$(echo "$ch" | sed 's/^/ /' | tr '\n' ' ')  See it: git diff -- <file>. A check must not write a tracked file: if the change is real work, commit it and ship again; if not, the step that wrote it is wrong (re-run it by hand: $2)."
+  [ -z "$ch" ] || soft "$1 changed tracked file(s):$(echo "$ch" | sed 's/^/ /' | tr '\n' ' ')  See it: git diff -- <file>. A check must not write a tracked file: if the change is real work, commit it and ship again; if not, the step that wrote it is wrong (re-run it by hand: $2)."
 }
+# The retro fingerprint FIRST (17 Dec 2026): it costs a second and is the failure that ended three ships after the 2-minute tests. The same rule as session.sh end:
+# the newest retro line of this branch carries the fingerprint of the work as it is now, or nothing changed since the session started.
+if [ -f scripts/fingerprint.sh ] && [ -f .claude/hooks/lib.sh ] && [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ] && [ -f "learning/retros/$SLUG.jsonl" ]; then
+  FPNOW=$(bash scripts/fingerprint.sh "$PWD" 2>/dev/null)
+  FPSTART=$( ( source .claude/hooks/lib.sh; cat "$(marker_file)" 2>/dev/null ) || echo unknown)
+  FPRETRO=$(tail -n 1 "learning/retros/$SLUG.jsonl" 2>/dev/null | python3 -c "import sys,json
+try: print(json.loads(sys.stdin.read()).get('fingerprint',''))
+except Exception: print('')" 2>/dev/null)
+  [ "$FPNOW" = "$FPRETRO" ] || [ "$FPNOW" = "$FPSTART" ] || soft "the newest retro (learning/retros/$SLUG.jsonl) was written for different work than the repo holds now (retro fingerprint ${FPRETRO:-none}, now $FPNOW). Write the retro again for the work as it is:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then commit it."
+fi
 echo "ship: running the repo check once (everything; about 2 minutes)"
 TESTCMD="${SHIP_TEST_CMD:-bash scripts/repo_ci.sh --test}"
 [ -z "${SHIP_TEST_CMD:-}" ] || loud "SHIP_TEST_CMD is set: the repo check is replaced by: $SHIP_TEST_CMD"
-bash -c "$TESTCMD" || die "the repo check failed. Fix it (re-run: $TESTCMD)."
+bash -c "$TESTCMD" || soft "the repo check failed. Fix it (re-run: $TESTCMD)."
 step_clean "the repo check" "$TESTCMD"
 if [ -f scripts/state.py ]; then
-  python3 scripts/state.py check || die "state is stale: run python3 scripts/state.py write, commit, then ship again."
+  python3 scripts/state.py check || soft "state is stale: run python3 scripts/state.py write, commit, then ship again."
   step_clean "state.py check" "python3 scripts/state.py check"
 else echo "ship: scripts/state.py is not in this copy: the state check was NOT run"; fi
 
@@ -191,17 +206,23 @@ for f in g("diff", "--name-only", "--diff-filter=AM", base, "HEAD", "--", "learn
         if f in new_files or f.endswith("/" + slug + ".jsonl") or r.get("branch") == branch: print("yes"); raise SystemExit
 PY
 )
-  [ "$OK" = yes ] || die "no retro on this branch (a retro line with a task and an outcome, added on this branch). Write it, commit it, ship again:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then  python3 scripts/learn.py"
+  [ "$OK" = yes ] || soft "no retro on this branch (a retro line with a task and an outcome, added on this branch). Write it, commit it, ship again:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then  python3 scripts/learn.py"
 elif [ "${SHIP_NO_RETRO_CHECK:-0}" = 1 ]; then loud "SHIP_NO_RETRO_CHECK=1: the retro check is skipped"; fi
 SESSION_CMD="${SHIP_SESSION_CMD:-}"
 if [ -n "$SESSION_CMD" ]; then loud "SHIP_SESSION_CMD is set: the end-of-session checks are replaced by: $SESSION_CMD"
 elif [ -f scripts/session.sh ]; then SESSION_CMD="bash scripts/session.sh end"
 else echo "ship: scripts/session.sh is not in this copy: the end-of-session checks were NOT run"; fi
 if [ -n "$SESSION_CMD" ]; then
-  bash -c "$SESSION_CMD" || die "the end-of-session checks failed (above). Fix what they list, commit, ship again: $SESSION_CMD"
+  bash -c "$SESSION_CMD" || soft "the end-of-session checks failed (above). Fix what they list, commit, ship again: $SESSION_CMD"
   step_clean "the end-of-session checks" "$SESSION_CMD"
 fi
 
+if [ $PREFLIGHT = 1 ]; then
+  if [ ${#FAILS[@]} -eq 0 ]; then echo "PREFLIGHT OK: every local step passed; nothing was pushed (run: bash scripts/ship.sh \"<title>\")"; exit 0; fi
+  echo "PREFLIGHT FAILED: ${#FAILS[@]} failure(s); nothing was pushed:" >&2
+  i=0; for f in "${FAILS[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
+  exit 1
+fi
 SHA=$(git rev-parse HEAD)
 echo "ship: pushing $BRANCH ($SHA)"
 AGENT_TEAM_PREPUSH_TESTED="$SHA" git push -q origin "$BRANCH" || die "push failed. If a hook blocked it, read its message above; the same checks by hand: bash scripts/repo_ci.sh --test and bash tests/test_hooks.sh"

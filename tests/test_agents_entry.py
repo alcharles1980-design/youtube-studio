@@ -8,7 +8,7 @@ fails = []
 a = (ROOT / 'AGENTS.md').read_text()
 sec = a.split('## Read in this order', 1)[1].split('No file access?', 1)[0]
 if 'about 5 minutes' in sec: fails.append('reading order still promises "about 5 minutes"')
-if not re.search(r'about 15,000 words', sec): fails.append('reading order does not say how long it really is (about 15,000 words)')
+if not re.search(r'about 22,000 words', sec): fails.append('reading order does not say how long it really is (about 22,000 words, measured 17 Dec 2026; was 15,000)')      # structure review 17 Dec 2026
 first = re.search(r'^0\. (.*)$', sec, re.M)
 if not first or 'scripts/state.py show' not in first.group(1): fails.append('reading order step 0 is not `python3 scripts/state.py show`')
 if re.search(r'schedule your own wake-?up', a, re.I):      # G9: channel/ENGINE.md sections 7 and 9 (every scheduled job listed first; no unattended run on yet) win

@@ -112,7 +112,8 @@ resolved_file = L / "RESOLVED.md"
 resolved = {norm(l[2:].split("::")[0]) for l in (resolved_file.read_text().splitlines() if resolved_file.exists() else []) if l.startswith("- ")}
 
 def flaw_ids(text):
-    return sorted(evals.flaw_set(text))
+    """The real flaw ids in a text, in the order they are first mentioned (17 Dec 2026: was alphabetical, and any capital + digits counted)."""
+    return evals.flaw_list(text)
 
 def correction_flaw(r, text):
     """The flaw id the retro gives this correction (an existing id or NEW). An older retro gives none: the first id named in the words, else NEW."""
@@ -331,7 +332,9 @@ try:
         rid = evals.inbox_add(**it)
         if rid: added += 1
         if "(guardrail idea)" in it["source"]: idea_ids[it["suggestion"]] = rid or (evals.find_existing(it["suggestion"], it["flaw"]) or {}).get("id")
-    if added: changes.append("evals/INBOX.md")
+    if added:
+        changes.append("evals/INBOX.md")
+        if evals.refresh_cards(): changes.append("learning/agents/")      # a new row shows on its agent's card now, so `cards --check` stays green (17 Dec 2026)
     gi_ = L / "GUARDRAIL_IDEAS.md"
     if idea_ids and gi_.exists():                   # one ledger: each idea line names the INBOX row that tracks it
         out_ = []
@@ -447,17 +450,22 @@ ideas_done = ideas_tracked = 0; ideas_oldest = None
 if gi.exists():
     try: _ib = evals._inbox_rows()
     except Exception: _ib = []
+    _gi_out = []
     for l in gi.read_text().splitlines():
+        _gi_out.append(l)
         if not l.startswith("- [ ]"): continue
         d_ = (re.match(r"- \[ \] (\d{4}-\d\d-\d\d)", l) or [None, None])[1]
         tw = idea_twin(l[6:], _ib)
-        if tw and evals.status_kind(tw["status"]) != "open": ideas_done += 1; continue
+        if tw and evals.status_kind(tw["status"]) != "open":       # its INBOX row is closed: the idea is ticked, with what closed it (17 Dec 2026)
+            ideas_done += 1; _gi_out[-1] = "- [x]" + l[5:] + f" (done: {tw['id']} {evals.status_kind(tw['status'])})"; continue
         if tw:
             ideas_tracked += 1
             if d_: ideas_oldest = min(ideas_oldest or d_, d_)
             continue
         normal.append("guardrail idea not yet in evals/INBOX.md (file it with an owner and a due date): " + l[6:])
         if d_: normal_dates.append(d_)
+    _gi_txt = "\n".join(_gi_out) + "\n"
+    if _gi_txt != gi.read_text(): write(gi, _gi_txt)
     if ideas_tracked:
         normal.append(f"guardrail ideas: {ideas_tracked} open in evals/INBOX.md (oldest {ideas_oldest or '?'}): the coach works them there (`python3 scripts/evals.py inbox`)")
         if ideas_oldest: normal_dates.append(ideas_oldest)

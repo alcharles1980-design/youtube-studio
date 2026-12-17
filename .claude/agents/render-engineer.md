@@ -18,6 +18,7 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 **Checked by:** qc-inspector, then Albert (approvals 2 and 3).
 **Your numbers:** full re-renders per video (aim 1 or fewer); machine hours; paragraphs re-filmed.
 
+**The merge box (added 17 Dec 2026):** the section 11 box that merges the branch is not yours to run: name it in your handoff note for the main chat, which merges through `bash scripts/ship.sh "<title>"`.
 **Before the render counts (added 17 Dec 2026, PILOT_LESSONS 79):** `contract_check.py --stage render` LISTEN-BODY 0 FAIL: the body listen reports are saved in audits/ and stamped with the body timings you render.
 **End of every task (added 17 Dec 2026, agent audit):** write `handoff/NN-<you>-to-<next>.md` in the video folder, all six lines (`channel/TEAM.md` section 4), line 6 = Suggestion (flaw ID or NEW) or "none"; list the boxes done, each with its evidence, for the showrunner to tick; save any check report into the video's `audits/`; reply in at most 10 lines with the path. Sub-agents never send anything to Albert.
 

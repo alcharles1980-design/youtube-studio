@@ -11,7 +11,7 @@ fails = []
 if os.environ.get('C9_NESTED'): print('c9: nested run, skipped (the outer run is the test)'); sys.exit(0)
 
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
-LISTED = {'adapter.py', 'check_feeds.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'learn.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py'}
+LISTED = {'adapter.py', 'check_feeds.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py'}
 for f in ('scripts/session.sh', 'scripts/ship.sh'):
     for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
         if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')
@@ -47,6 +47,8 @@ try:
     run('learn.py --check-urgent --dry-run', py, 'scripts/learn.py', '--check-urgent', '--dry-run')
     run('learn.py --verify-corrections', py, 'scripts/learn.py', '--verify-corrections')
     run('approve.py check', py, 'scripts/approve.py', 'check')
+    run('pm.py check', py, 'scripts/pm.py', 'check')   # 17 Dec 2026: session.sh start runs it; it must write no tracked file
+    run('rules.py check', py, 'scripts/rules.py', 'check')
     run('skill_lint.py', py, 'scripts/skill_lint.py')
     run('adapter.py check', py, 'scripts/adapter.py', 'check')
     run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true'})

@@ -21,6 +21,9 @@ def check_showrunner(t, engine):
         if bad in t or bad in engine: f.append(f'a card or /engine still says "{bad}" (no such by-hand route; the commands exist)')
     if 'approve.py ask' not in engine or 'approve.py record' not in engine: f.append('/engine does not name approve.py ask and record')
     if re.search(r'add "\(asked <date>\)" to his\s+box, and move', engine): f.append('/engine: ASK step still says to hand-write "(asked <date>)"')
+    for name, text in (('showrunner', t), ('/engine', engine)):      # structure review 17 Dec 2026: the project manager's check sits between `state.py show` and `engine.py check`
+        a, b, c = (text.find(x) for x in ('scripts/state.py show', 'scripts/pm.py check', 'scripts/engine.py check'))
+        if not (0 <= a < b < c): f.append(f'{name}: the start must read state.py show, then pm.py check, then engine.py check, in that order (found at {a}, {b}, {c})')
     items = dict(re.findall(r'^(\d)\. (.*)$', t.split('## The orchestrator', 1)[-1], re.M))
     for i in '12345':
         if '`' not in items.get(i, '') or 'scripts/' not in items.get(i, ''): f.append(f'showrunner must-do item {i} names no command')

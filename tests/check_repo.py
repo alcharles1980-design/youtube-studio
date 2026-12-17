@@ -54,7 +54,8 @@ for d in DOCS:
         p = m.group(1)
         if p.startswith(('WORK/', '/tmp/', 'research/research.md', 'research/winners.csv', 'docs/', 'kb/', '.claude/skills/yt-x/')) or any(c in p for c in '<>*'): continue
         if p in ('learning/QUEUE.md', 'learning/REPORT.md'): continue   # built by scripts/learn.py and git-ignored: absent in a fresh clone and in CI
-        if not any((ROOT / base / p).exists() or (ROOT / pathlib.Path(d).parent / p).exists() for base in BASES):
+        # judged against what git holds (HELD), never .exists(): an ignored local file hid a dead path on 17 Dec 2026 (structure review)
+        if not any(held(pathlib.PurePosixPath(os.path.normpath(str(base + p))).as_posix()) or held(pathlib.PurePosixPath(os.path.normpath(str(pathlib.Path(d).parent / p))).as_posix()) for base in BASES):
             fails.append(f'missing file named in {d}: {p}')
 
 for c in ['content/topics/2026-12-12_first-30-topics.csv', 'sessions/costs.csv', 'business/scoreboard.csv', 'business/channel_snapshots.csv']:

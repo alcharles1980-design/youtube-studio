@@ -32,6 +32,8 @@ sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
 if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--for-albert-review "<reason>"]   (--help for the rest)')
 import render_lock
+_why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
+if _why.startswith('-'): sys.exit(f'RENDER: --for-albert-review needs a reason in words, and "{_why[:40]}" looks like another option (write --for-albert-review "<reason>" and put the other flags after it); nothing was filmed')   # 17 Dec 2026 review
 if sys.argv[1:2] == ['--stop']:
     if len(sys.argv) < 3: sys.exit('usage: python render_video.py --stop WORK_DIR')
     render_lock.stop(pathlib.Path(sys.argv[2]).resolve()); sys.exit(0)
@@ -95,12 +97,12 @@ if '--opening' in sys.argv:
     sys.exit(rc)
 
 import contract_check          # 17 Dec 2026: the gates a full render needs are checked BEFORE 40+ minutes of filming, not after (audit of video 2)
-_why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
 _refused, _gl, _line = contract_check.render_gate(video, _why)
 print('\n'.join(_gl), flush=True)
 if _refused: sys.exit('RENDER: refused by contract_check --stage render (above); nothing was filmed')
 import plan_holds          # PILOT_LESSONS 71: a hold into a chapter break is visible in the plan; do not spend 40+ minutes filming to find it
 _hs, _note = plan_holds.from_folder(video)
+if _note: print(f'PLAN HOLDS NOT CHECKED: {_note}', flush=True)      # 17 Dec 2026 review: a spec that does not load was swallowed silently
 for _l, _m in plan_holds.lines([h for h in _hs if h['level'] in ('FAIL', 'WARN')]): print(f'{_l:4}  {_m}', flush=True)
 if any(h['level'] == 'FAIL' for h in _hs):
     if '--allow-plan-holds' not in sys.argv: sys.exit('RENDER: the plan holds a picture 4.5 s+ into a chapter break (above): fix visuals/spec.py, or film anyway with --allow-plan-holds')

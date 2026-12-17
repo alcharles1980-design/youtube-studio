@@ -9,8 +9,15 @@ source "$(dirname "$0")/../.claude/hooks/lib.sh"
 SF=$(session_file)
 case "${1:-start}" in
   start)
+    # A fresh clone has core.hooksPath unset, so NO git hook runs (secret scan, status checks, BOARD rebuild) in a cloud chat (structure review, 17 Dec 2026): switch it on here and say so loudly.
+    if [ -d "$ROOT/.githooks" ] && [ "$(git -C "$ROOT" config --get core.hooksPath 2>/dev/null)" != ".githooks" ]; then
+      if git -C "$ROOT" config core.hooksPath .githooks 2>/dev/null; then echo "!!! GUARDRAILS WERE OFF: git core.hooksPath was unset, so no git hook would have run. Set it to .githooks for this clone now."
+      else echo "!!! GUARDRAILS ARE OFF: git core.hooksPath is unset and could not be set. Run: git config core.hooksPath .githooks"; fi
+    fi
     CLAUDE_PROJECT_DIR="$ROOT" bash "$ROOT/.claude/hooks/session-start.sh"
     command -v python3 >/dev/null && python3 "$ROOT/scripts/check_feeds.py" 2>/dev/null | grep -Ev '^(OK|SKIP)' || true
+    # the project manager's check: printed, never blocking (exit 1 = a REAL finding for the main chat to route)
+    if [ -f "$ROOT/scripts/pm.py" ]; then echo "=== python3 scripts/pm.py check ==="; timeout 90 python3 "$ROOT/scripts/pm.py" check 2>&1 | head -n 30; echo "(pm.py check exit: ${PIPESTATUS[0]}; printed, not blocking)"; fi
     ;;
   end)
     MISS=0

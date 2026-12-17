@@ -16,6 +16,7 @@ suggestion whose flaw id, or whose words (a plain word-overlap score), already m
 **Every open row has an owner** (17 Dec 2026): the `agent` column names the specialist in `evals/levels.yaml` the lesson is about, so it shows on that
 agent's lesson card; `evals.py cards --check` (in `tests/check_repo.py`) fails on an open row with `-` or another name. `learn.py` takes the owner from a leading
 `<agent>:` in the words, or from `retro.py --agent NAME`. An open row whose flaw id has a newer fix in `learning/RESOLVED.md` is listed as a CANDIDATE (never closed by itself).
+Backfilled rows i046-i069 (guardrail ideas and PILOT_LESSONS rows 55-68, filed 17 Dec 2026) were given 14 days (due 31 Dec 2026), not 7: a backlog, not new lessons.
 The coach works the list weekly (`ops/SCHEDULES.md`). The state summary prints `inbox: N open, M overdue, K due in 3 days` (`python3 scripts/evals.py inbox --count`).
 The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 
@@ -91,3 +92,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i068 | 2026-12-17 | channel/PILOT_LESSONS.md row 67 (backfilled 17 Dec 2026) | art-director | A redrawn real person drifted to a different face (P24): words only; idea: the picture plan names the approved reference drawing for every likeness and a check refuses a likeness drawn from words a second time | PL67 / P24 | seen | open | 2026-12-31 |
 | i069 | 2026-12-17 | channel/PILOT_LESSONS.md row 68 (backfilled 17 Dec 2026) | showrunner | Reviewers were given stale files and reviewed an old version | PL68 | seen | dropped: already held by the golden set contract_check (stale review stamps; evals/LESSONS_INDEX.md: test) and review.py launch stamping the sha; backfilled for the record; decided by coach (17 Dec 2026) | 2026-12-31 |
 | i070 | 2026-12-17 | retro ac12774cdbd5 (gotcha) | project-manager | This clone fetches only main: any tool reading refs/remotes/origin misses other branches; compare with git ls-remote | NEW |  | open | 2026-12-24 |
+| i071 | 2026-12-17 | review of check changes 17 Dec 2026 (ship gate) | coach | fingerprint.sh excludes evals/INBOX.md, so an inbox drop/dup made after the retro is not seen as new work: fingerprint only the status/decision column, or have retro.py run learn.py before fingerprinting and put INBOX back | NEW |  | open | 2026-12-24 |
