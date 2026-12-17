@@ -48,7 +48,9 @@ with tempfile.TemporaryDirectory() as d:
     st = eng.video_state(v); expect(not st.get('behind'), f'no later files: nothing is behind: {st.get("behind")}')
     (v / 'voice/body.wav').write_bytes(b'x'); (v / 'audits/2026-12-17_listen_body.md').write_text('x')
     st = eng.video_state(v); b = st.get('behind')
-    expect(b and b['label'] == '4b' and any('body.wav' in f for f in b['files']), f'body.wav / a body listen report with section 4b open must be behind the work: {b}')
+    expect(b and b['label'] == '4b' and any('listen_body' in f for f in b['files']), f'a body listen report with section 4b open must be behind the work: {b}')
+    # (17 Dec 2026) an untracked voice/body.wav alone is NOT evidence (a clean clone would build a different board)
+    expect(not any('body.wav' in f and 'media.json' not in f for f in b['files']), f'an untracked body.wav must not count as evidence: {b}')
     items = eng.brake_items(snapshot(v))[0]
     stops = [i for i in items if i['code'] == 'status-behind-the-work']
     expect(len(stops) == 1 and stops[0]['level'] == 'STOP' and stops[0]['video'] == v.name and '4b' in stops[0]['message'], f'no STOP naming the lagging section: {stops}')

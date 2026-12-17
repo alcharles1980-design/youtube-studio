@@ -505,7 +505,8 @@ def stage_evidence(v):
     rendered and uploaded while status.md still stood at section 4, so no status check saw a problem). Section numbers are the template's: 4.5 opening, 7 body voice, 9 render."""
     out = []
     for f in sorted((v / 'audits').glob('*listen_body*')) if (v / 'audits').is_dir() else []: out.append((7, f'audits/{f.name} (the body voice was listened to)'))
-    if (v / 'voice/body.wav').is_file(): out.append((7, 'voice/body.wav (the body voice exists)'))
+    # (17 Dec 2026) no untracked file counts as evidence: voice/body.wav is git-ignored, so a clean clone (the check on GitHub) would build a different board.
+    # The body voice counts when media.json records it (below) or a listen report is saved.
     try: files = json.load(open(v / 'media.json')).get('files', {}) if (v / 'media.json').is_file() else {}
     except (ValueError, AttributeError): files = {}
     for k in sorted(files if isinstance(files, dict) else []):
