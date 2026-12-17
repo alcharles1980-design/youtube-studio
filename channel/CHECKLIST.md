@@ -79,6 +79,9 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 ## Before the render (gate 7b)
 - [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
+- [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 71) `python3 pipeline/qa/plan_holds.py content/<folder>` on the plan and the voice timings: 0 FAIL (no picture 8 s+ into a chapter break), every WARN fixed or answered, BEFORE any filming (render_video.py also stops on a FAIL)
+- [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 70) One render per work folder; to stop one: `python3 pipeline/render/engine/render_video.py --stop WORK`, never a kill of render_video.py alone (its children keep writing chunks)
+- [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 72) No notes-only edit to script.md (header, Sources, Changes) between the last review and the full render: it changes the script's sha and makes every saved review stale; it waits until after the render or goes in with the next scored draft
 
 ## After the render (gates 10b-10d, 13 Dec 2026)
 - [ ] final_check.py on the master: no held picture running into a chapter start (HIGH), holds of 8 s+ (MEDIUM) answered, no frozen picture over 6 s while the voice talks, no black, no dead air, audio and video the same length, loudness -17 to -12 LUFS
@@ -105,6 +108,9 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] Every chart to scale, inside the frame with headroom, making the voice's comparison (P22); no card clipped at an edge
   (P23); no placeholder or colour change on a number card (P25); real people from the approved reference drawings (P24)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
+- [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 75; a PROPOSAL, ours, awaiting Albert, not in force) Before the render: re-voice or re-pick every UNCLEAR? on a name or number and every rushed or flat ending on the last sentence of a paragraph or chapter; the other flags go to Albert's watch as a list with times
+- [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 73) Joined body voice: `launch_job.py --fetch JOB_ID PREFIX --into DIR` (downloads and unpacks the takes), `pick_takes.py` on the take folders (not their wav/), `assemble_joined.py body` writes sentences.json; sequence in pipeline/voice/README.md
+- [ ] (added 17 Dec 2026 ET, PILOT_LESSONS 74) A render made while a rounds decision of Albert's is open is written as that fact in status.md (dated line: rendered for his review, the decision still open); the ask stays open and is never answered for him
 - [ ] Every chapter opens with a line that bridges from the last one (M19); seam sheets at each break (seam_stills.py): a clean cut, the last second ends on something new (P20, P21)
 - [ ] Every list of three or more read aloud: each item joined, none sounds like a new sentence (F26); one name per company in a sentence (M16); actions given to who does them (M17)
 - [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice

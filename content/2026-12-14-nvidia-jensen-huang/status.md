@@ -88,6 +88,7 @@ Who is first to handle each section: `channel/TEAM.md` (`engine.py next` names t
 - [ ] `python3 pipeline/qa/contract_check.py content/2026-12-14-nvidia-jensen-huang` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; a quote card's words are the source's; the TIMINGS line only warns until the voice exists)
 - [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
 - [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
+- (Dated line, 17 Dec 2026 ET; PILOT_LESSONS 74) The full cut of 16 Dec 2026 was rendered for Albert's review with the pictures-rounds decision still open (four pictures rounds against the limit of 3; `contract_check.py` ROUNDS-PICTURES FAILs). His watch is the review. No ask for this decision is in `ops/asks.yaml` yet; nobody answers it for him.
 
 ## 7. Voice (gate 8)
 - [x] **Albert** approves spend up to $5 on this video (body voice and full render) (added 16 Dec 2026) **Albert (16 Dec 2026):** "The approval covers spend upto $5"

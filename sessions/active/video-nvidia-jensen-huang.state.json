@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/nvidia-jensen-huang)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "4. Script cold review (gate 4): Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 ro...",
+  "current_task": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md): Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save opening ...`) on opening test v...",
   "project": "youtube-studio",
   "branch": "video/nvidia-jensen-huang",
-  "status": "waiting",
+  "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "WAIT for Albert: Do you accept NVIDIA’s script as it stands (draft 5d: score 87, facts PASS, viewer test PASS)? It had seven scored review rounds (80, 83, 83, 86, 86, 86, 87) and four viewer-test rounds, where our... (ask script-gate4-rounds) When he answers, record his words with python3 scripts/approve.py record (the form **Albert (D Mon YYYY):** \"his words\"), then run `python3 scripts/engine.py next`.",
+  "next_step": "python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang (stage: 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md))",
   "blockers": [],
   "needs_albert": [
     "[asked 14 Dec 2026] (nvidia-opening-v4) Is opening test v4 (the first 25 seconds only) for the NVIDIA video right? Say yes, or give notes. [video nvidia-jensen-huang] [blocks: now]",
@@ -116,11 +116,11 @@
     },
     {
       "folder": "2026-12-14-nvidia-jensen-huang",
-      "stage": "4. Script cold review (gate 4)",
-      "who": "Albert",
+      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
+      "who": "agent",
       "held": false,
-      "next": "Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure...",
-      "command": ""
+      "next": "Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang`, then `review.py save opening ...`) on opening test v4's hook cut: REAL findings fixed (not y...",
+      "command": "python3 scripts/review.py launch opening content/2026-12-14-nvidia-jensen-huang"
     }
   ],
   "schedules": [

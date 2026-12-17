@@ -15,6 +15,8 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   render  PICTURES  one picture-plan entry for every paragraph after the hook; no paragraph has more steps than sentences
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
+          HOLDS     a picture held into a chapter break, estimated from the plan and the timings before filming
+                    (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 8 s+ into a break, WARN 5 s+; WARN 8 s+ elsewhere
 
   voice+  NUMBERS   (also) every number visuals/hook_page.py draws is in the script or the ledger (the opening test comes before the body pictures)
   voice+  GATE-4    status.md section 4 (script cold review) has boxes and each is [x], [~] with a reason, or carries Albert's quoted words and
@@ -465,6 +467,17 @@ def check_pictures(v, spoken, raw, add):
                 add('FAIL', f'QUOTES: the quote card in paragraph {i + hook} shows "{(m.group(1) or m.group(2))[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
 
 
+def check_plan_holds(v, add):
+    """HOLDS (PILOT_LESSONS 71, P20; 16 Dec 2026): a picture held into a chapter break, estimated from the plan and the voice timings
+    before any filming (pipeline/qa/plan_holds.py): FAIL at 8 s+ into a break, WARN at 5 s+; WARN at 8 s+ anywhere else."""
+    import plan_holds
+    hs, note = plan_holds.from_folder(v)
+    if note: add('WARN', 'HOLDS: ' + note); return
+    bad = [(l, m) for l, m in plan_holds.lines(hs) if l in ('FAIL', 'WARN')]
+    for l, m in bad: add(l, m)
+    if not bad: add('PASS', f'HOLDS: no picture in the plan holds 5 s+ into a chapter break or 8 s+ anywhere ({sum(h["level"] == "LOW" for h in hs)} LOW 5-8 s inside chapters: python3 pipeline/qa/plan_holds.py lists them)')
+
+
 def check_timings(v, add):
     lines, f = load_lines(v), v / 'voice/sentences.json'
     if lines is None or not f.exists(): add('WARN', 'TIMINGS: no voice/sentences.json yet (gate 8)'); return
@@ -636,7 +649,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_plan_holds(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

@@ -181,3 +181,7 @@ Full note, 14 Dec 2026, 21:20 ET (setup review: the one full copy on the rule pa
 ## Added 14 Dec 2026 (setup review)
 - IDs F, M, N, V and P are reserved for flaws on this page. Faults found by a review of the setup are written RF-n, so a search for an ID finds only the flaw.
 - The tables for F26 (4 cells), M20-M22 (5 cells in a 4-column table) and the section D header are malformed; read the Check column by the row's own text. The columns were not rewritten.
+
+## Added 17 Dec 2026 ET (video 2 full cut, 16 Dec 2026; the rows above stay as written)
+- P20 (a picture held into a chapter break): now also caught from the plan, before any filming: `python3 pipeline/qa/plan_holds.py content/<folder>` (run by `contract_check.py --stage render`, HOLDS, and by `render_video.py` before the body is filmed): 8 s+ into a break FAILs, 5 s+ WARNs. A card re-drawn in the same place with only a new kicker is not a change (that is how 7:37 hid: `channel/PILOT_LESSONS.md` row 71). seam_stills.py and final_check.py stay the measures.
+- V12 (rushed or flat endings): what happens to listen_check's "to listen to" flags before a render is not decided; our proposal, not in force, is `channel/PILOT_LESSONS.md` row 75 (INBOX i036 asks Albert).

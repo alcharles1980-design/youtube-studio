@@ -20,15 +20,6 @@ Older dated automatic lines roll to `memory/ARCHIVE.md` when this file nears 150
 - 2026-12-11 · Seedance/Wan drift on colour and camera angle (state both early); Wan 2.2 5B suits slow prep shots, Seedance the hero shots
 
 ## Learnings (auto)
-- 2026-12-10 · Shell: bash -n checks only the FIRST file; an apostrophe inside a double-quoted ${var:+word} breaks parsing; nested heredocs with the same end marker cut the outer one short; xargs breaks on apostrophes (use sed)
-- 2026-12-10 · Mature repos already have their own handover/decisions/learning: map them (adapter) rather than adding copies _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-10 · Tests that read gitignored build outputs fail in a fresh clone: render first in CI or skip clearly _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-10 · Installs must not carry the template's own state (skill backlog, decisions, feeds) into a new repo _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-10 · gitleaks-action: on pull_request needs pull-requests: read (else 'Resource not accessible'); on push/PR it scans only that push's commits, so schedule a full-history scan _(v5.2-adapter)_
-- 2026-12-10 · Opt-in workflows must skip quietly when their secret is missing (seen twice: sync and claude-review) _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-10 · git core.hooksPath is per-clone config, not committed: switch it on at session start or fresh clones run without guardrails _(v5.2-adapter, claude-opus-5-5)_
-- 2026-12-12 · Upstream yt-* skills read ~/.claude/youtube/voice.md; repo keeps channel/voice.md, so run scripts/sync_voice.sh in a fresh workspace _(agent-team-setup, claude-opus-5-5)_
-- 2026-12-12 · A repo made from the template carries every other project's charters, feeds and cards; strip them in the first setup commit _(agent-team-setup, claude-opus-5-5)_
 
 - 2026-12-12 · `pip install kokoro` fails on Python 3.13 (spacy build); kokoro-onnx + GitHub model files works _(brand-setup, claude-opus-5-5)_
 - 2026-12-12 · Design canvases can be edited by Albert in the page: re-read canvas.json before every republish (a 409 conflict happened) _(brand-setup, claude-opus-5-5)_
@@ -137,6 +128,12 @@ Older dated automatic lines roll to `memory/ARCHIVE.md` when this file nears 150
 - 2026-12-15 · The retro freshness check cannot pass in one go when the learning loop files a new inbox row: evals/INBOX.md, evals/LESSONS_INDEX.md, content/BOARD.md and projects/youtube-studio/STATE.md are written by the loop and the state tool but count as work in scripts/fingerprint.sh. A second, closing retro was needed. Either leave those generated files out of the fingerprint or have learn.py re-stamp the retro it has just processed. _(process/setup-review, claude-fable-5-2)_
 - 2026-12-15 · The local repo check read git-ignored scratch (content/zz-*/ folders, a trial script under content/<video>/voice/) and failed in the work copy while a clean copy passed. A check must judge what git holds (tracked files, plus new files that are not ignored): tests/check_repo.py and tests/test_machinery_deps.py now ask git; tests/test_check_tracked_only.py proves both directions. _(process/setup-review, claude-fable-5-2)_
 - 2026-12-15 · A tool that makes its own commit (scripts/review.py launch) was refused on GitHub's runner, which has no git name or email set; this machine has one, so every local run passed. A tool commit must carry its own name (-c user.name, -c user.email), and a test must run it with an empty home (tests/test_review_no_identity.py). _(process/setup-review, claude-fable-5-2)_
+- 2026-12-17 · PL70: stopping a render by killing render_video.py alone left chunks.py, shoot.py, ffmpeg and Chrome writing; a second run wrote the same chunk names and two chunks broke (one 0-frame chunk passed an ffprobe duration test). Now: render_lock.py (one render per work folder), render_video.py --stop WORK, chunks cached only with the exact frame count _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-17 · PL71: a 9.4 s hold into the Chapter 4 break (7:37) was found only by final_check after a 40-minute render. Now: pipeline/qa/plan_holds.py estimates holds from spec.py and sentences.json before filming (contract_check HOLDS, render_video.py stops on a FAIL); a card re-drawn in place with only a new kicker is not a change _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-17 · PL72: a notes-only script.md fix (header, Sources line) changed the script sha and made every saved review stale right before the voice. Notes-only fixes wait until after the full render or go in with the next scored draft (checklist line; no script check) _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-17 · PL73: launch_job.py --fetch logged cost but downloaded nothing; pick_takes.py wanted take folders not wav subfolders; sentences.json was joined by hand. Now fixed in the tools, sequence in pipeline/voice/README.md _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-17 · PL74: the pictures review ran 4 rounds against the limit of 3 and the render went ahead for Albert's review with that decision open; written as a dated fact in status.md section 6; no pictures-rounds ask exists in ops/asks.yaml yet _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-17 · PL75: listen_check marked 40 of 114 body sentences to listen to and no rule says what happens next; a proposal (ours, not in force) is PILOT_LESSONS 75 and INBOX i036 asks Albert _(video/nvidia-jensen-huang, claude-opus-5-5)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

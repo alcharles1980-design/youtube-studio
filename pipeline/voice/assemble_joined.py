@@ -1,7 +1,8 @@
 """TRIAL (14 Dec 2026, video 2): assemble the HOOK from JOINED passages instead of one clip a sentence.
 Standard only on Albert's word (flaw V13); until then pipeline/voice/assemble.py is the standard. See README.md "Joined passages".
 
-usage (body, 15 Dec 2026): python assemble_joined.py body BODY_JOINED.json LINES.json PICK_DIR/wav OUT -> body.wav, body_sentences.json (voice time, from 0), body_joins.json, body_passages.json (`say` per passage)
+usage (body, 15 Dec 2026): python assemble_joined.py body BODY_JOINED.json LINES.json PICK_DIR/wav OUT -> body.wav, body_sentences.json (voice time, from 0), body_joins.json, body_passages.json (`say` per passage),
+       and sentences.json = hook_sentences.json (OUT's, else the video's voice/) + body_sentences.json (16 Dec 2026)
        Gaps after a passage use assemble.py's body rule; inside a passage the voice's own pause (0.30-0.50 s).
 usage (hook): python assemble_joined.py LINES.json GAPS.json OUT_DIR --passage WAV:N[:end,end,...] [--passage WAV:N ...]
   LINES.json  the video's voice/lines.json (the hook rows come first; the hook count is read from it and from visuals/spec.py)
@@ -166,6 +167,19 @@ def main_body(argv, words_fn=whisper_words):
     recs, durs, info = assemble(rows, None, passages, out, words_fn=words_fn, name='body')
     json.dump({'passages': [dict(passage=k, idx=j['idx'], say=j['say']) for k, j in enumerate(jr)]}, open(f'{out}/body_passages.json', 'w'), indent=0)
     print('body', round(sum(durs), 2), 'sentences', len(recs), 'passages', len(jr))
+    combine(out, pathlib.Path(lines).resolve().parent, base, recs)
+
+
+def combine(out, voice_dir, n_hook, body_recs):
+    """Write OUT/sentences.json = the hook's sentences then the body's (16 Dec 2026, PILOT_LESSONS 73: on video 2 it was joined by hand).
+    The hook comes from OUT/hook_sentences.json, else the video's voice/hook_sentences.json; it must hold exactly the hook's rows."""
+    src = next((f for f in (pathlib.Path(out) / 'hook_sentences.json', pathlib.Path(voice_dir) / 'hook_sentences.json') if f.exists()), None)
+    if src is None: print('NOTE: no hook_sentences.json in OUT or the voice folder: sentences.json not written (assemble the hook first, then run this again)'); return None
+    hook = json.load(open(src))
+    if len(hook) != n_hook: raise SystemExit(f'ASSEMBLE JOINED: {src} has {len(hook)} hook sentences but lines.json has {n_hook} hook rows: sentences.json not written')
+    json.dump(hook + list(body_recs), open(f'{out}/sentences.json', 'w'), indent=0)
+    print(f'sentences.json: {len(hook)} hook (from {src}) + {len(body_recs)} body sentences -> {out}/sentences.json')
+    return pathlib.Path(out) / 'sentences.json'
 
 
 def main(argv):

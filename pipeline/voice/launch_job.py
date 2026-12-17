@@ -3,7 +3,8 @@ usage: python pipeline/voice/launch_job.py PREFIX LINES.json [--status PATH] [--
        python pipeline/voice/launch_job.py --settle          (fill the actual cost of finished jobs in sessions/costs.csv)
       (full options) PREFIX LINES.json [--seeds 2000,3000,4000] [--only N] [--timeout 5400]
                                           [--go] [--approval "<words from the box column of ONE row of memory/APPROVALS.md>"] [--what "<video folder / note>"]
-       python pipeline/voice/launch_job.py --fetch JOB_ID PREFIX [--price-per-hour 0.40]     (after the job: actual cost -> sessions/costs.csv)
+       python pipeline/voice/launch_job.py --fetch JOB_ID PREFIX [--into DIR]   (after the job: actual cost -> sessions/costs.csv, and the takes
+                                          PREFIX/wav.tar or wav_seeds.tar downloaded and unpacked into DIR/wav/; default /tmp/cu_takes/PREFIX)
 Without --go it only prints what it would do and the worst-case cost (dry run). With --go it uploads LINES.json, job_full.py and
 fenrir_ref.wav to the private dataset Greattests/cu-tts-test under PREFIX/ and starts a t4-small job.
 R13 = four takes a line: FOUR jobs, one take each, each on its own prefix: PREFIX (no --seeds), PREFIXs2000 --seeds 2000, PREFIXs3000
@@ -146,8 +147,26 @@ def sha256(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
 
 
-def fetch(job_id, prefix, price=PRICE_H):
-    H = hf(); api = H.HfApi(); j = api.inspect_job(job_id=job_id)
+TARS = ('wav.tar', 'wav_seeds.tar')        # what job_full.py uploads under PREFIX/ (one take: wav.tar; --seeds: wav_seeds.tar)
+
+
+def unpack(tar_path, into):
+    """Unpack a voice job's tar into INTO (-> INTO/wav/NNN.wav, the take folder pick_takes.py wants). Only plain files and folders
+    inside INTO are taken (the tar is a download: no absolute paths, no '..', no links). -> the number of wav files."""
+    import tarfile
+    into = pathlib.Path(into); into.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(tar_path) as t:
+        for m in t.getmembers():
+            if m.name.startswith('/') or '..' in pathlib.PurePosixPath(m.name).parts or not (m.isfile() or m.isdir()):
+                raise SystemExit(f'FETCH: {tar_path} holds an unsafe entry {m.name!r}: not unpacked')
+        t.extractall(into, filter='data')
+    return len(list(into.glob('wav/*.wav')))
+
+
+def fetch(job_id, prefix, price=PRICE_H, into=None, H=None, costs_path=None):
+    """After a voice job: log its actual cost AND download and unpack its takes (16 Dec 2026, PILOT_LESSONS 73: --fetch used to log the
+    cost and download nothing; the takes are PREFIX/wav.tar or PREFIX/wav_seeds.tar in the dataset). -> (actual cost, take folder or None)."""
+    H = H or hf(); api = H.HfApi(); j = api.inspect_job(job_id=job_id)
     stage = getattr(j.status, 'stage', str(j.status))
     if stage not in ('COMPLETED', 'ERROR', 'CANCELED', 'TIMEOUT', 'FAILED'): raise SystemExit(f'FETCH: job {job_id} is {stage}, not finished: wait, then run again')
     dsec = getattr(getattr(j, 'durations', None), 'running_secs', None)
@@ -156,8 +175,18 @@ def fetch(job_id, prefix, price=PRICE_H):
     else: raise SystemExit('FETCH: the job record has no run time: work the actual cost out by hand and add it to sessions/costs.csv')
     actual = hours * price
     print(f'job {job_id} {stage}: {hours * 60:.0f} min, about ${actual:.2f}')
-    log_cost(f'voice job {prefix} ACTUAL ({stage}, {hours * 60:.0f} min, job {job_id})', '', actual, 'actual from the job record')
-    return actual
+    log_cost(f'voice job {prefix} ACTUAL ({stage}, {hours * 60:.0f} min, job {job_id})', '', actual, 'actual from the job record', path=costs_path)
+    into = pathlib.Path(into or f'/tmp/cu_takes/{prefix}')
+    names = list(TARS) + [f'partial_{t}' for t in TARS]           # a job that timed out leaves a partial tar
+    for name in names:
+        try: tar = H.hf_hub_download(REPO, f'{prefix}/{name}', repo_type='dataset')
+        except Exception: continue
+        n = unpack(tar, into)
+        print(f'takes: {prefix}/{name} -> {into}/wav ({n} wav files){"  PARTIAL: the job did not finish every line" if name.startswith("partial_") else ""}')
+        print(f'next: python pipeline/voice/pick_takes.py LINES.json PICK_DIR {into} [other take folders]   (the take folder, not its wav/ subfolder)')
+        return actual, into
+    print(f'FETCH: no {" / ".join(TARS)} under {prefix}/ in {REPO}: the job saved no takes (read its log)')
+    return actual, None
 
 
 def main(argv):
@@ -166,11 +195,12 @@ def main(argv):
     a.add_argument('--exag', default='0.65'); a.add_argument('--cfg', default='0.35'); a.add_argument('--round-jobs', type=int, default=None)
     a.add_argument('--status', default=''); a.add_argument('--hook-only', action='store_true'); a.add_argument('--settle', action='store_true')
     a.add_argument('--approval', default=''); a.add_argument('--what', default=''); a.add_argument('--fetch', default='')
+    a.add_argument('--into', default='')
     o = a.parse_args(argv)
     if o.settle: print('SETTLE: filled', settle(), 'actual cost(s) in', COSTS); return
     if o.fetch:
         if not o.prefix: sys.exit('usage: launch_job.py --fetch JOB_ID PREFIX')
-        fetch(o.fetch, o.prefix); return
+        fetch(o.fetch, o.prefix, into=o.into or None); return
     if not (o.prefix and o.lines): sys.exit(__doc__)
     jobs = round_jobs(o.round_jobs)
     rows = read_lines(o.lines)

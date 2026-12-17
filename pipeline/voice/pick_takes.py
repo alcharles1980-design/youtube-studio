@@ -11,8 +11,34 @@ Each TAKE_DIR holds wav/NNN.wav or wav/NNN_SEED.wav takes. For every line, each 
 The best path over all lines is chosen together (dynamic programming), not line by line, so neighbouring takes match.
 Writes OUT_DIR/wav/NNN.wav and OUT_DIR/takes.json (every take's scores and the pick)."""
 import json, os, re, sys, glob, difflib, shutil
-import numpy as np, soundfile as sf, librosa
-from faster_whisper import WhisperModel
+
+
+def take_dir_problem(d):
+    """Why D is not a take folder, or None. A take folder holds wav/NNN.wav; given its wav/ subfolder (16 Dec 2026, PILOT_LESSONS 73)
+    the old code found no takes and blamed the voice job."""
+    if not os.path.isdir(d): return f'{d} is not a folder'
+    if glob.glob(f'{d}/wav/*.wav'): return None
+    if glob.glob(f'{d}/[0-9][0-9][0-9]*.wav'):
+        return f'{d} is a wav folder, not a take folder: give its parent ({os.path.dirname(os.path.abspath(d))}), which holds wav/NNN.wav'
+    return f'{d} has no wav/NNN.wav takes (unpack the job\'s tar with launch_job.py --fetch JOB_ID PREFIX --into DIR, then give DIR)'
+
+
+if __name__ == '__main__' and len(sys.argv) >= 4:
+    _bad = [take_dir_problem(d) for d in sys.argv[3:]]
+    if any(_bad): raise SystemExit('PICK TAKES: ' + '; '.join(b for b in _bad if b))
+elif __name__ == '__main__': raise SystemExit(__doc__)
+
+import numpy as np, soundfile as sf
+
+
+def _speech_libs():
+    """librosa and faster-whisper, loaded only when takes are really scored (after the take-folder check above, which a test reaches)."""
+    global librosa, WhisperModel
+    import librosa
+    from faster_whisper import WhisperModel
+
+
+_speech_libs()
 
 LINES, OUT, DIRS = sys.argv[1], sys.argv[2], sys.argv[3:]
 OFF = int(os.environ.get('PICK_OFFSET', '0'))   # first row's index in the full lines.json, to pick a slice (e.g. two halves in parallel)

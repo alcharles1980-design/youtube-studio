@@ -76,3 +76,19 @@ Check: from the NVIDIA takes (`videos/2026-12-14-nvidia-jensen-huang/voice/hook_
 the same sentence times and durations as the approved hook, and a master that differs from hook.wav by at most 0.009 in amplitude (the room-tone noise).
 **Body from joined passages (15 Dec 2026):** the job voices `voice/body_joined_lines.json` (one row per passage; `say` is what is voiced, `idx` the lines.json rows it holds) as `wav/NNN.wav`, NNN = the passage number; `pick_takes.py` reads that file as it is (it only needs `text`). Then
 `python pipeline/voice/assemble_joined.py body voice/body_joined_lines.json voice/lines.json PICK_DIR/wav OUT` -> `body.wav` (-16 LUFS), `body_sentences.json` (voice time, from 0; per-sentence `say`), `body_joins.json`, `body_passages.json`. Sentences are cut at the quietest point by Whisper word times; the voice's own pause is kept inside a passage (0.30-0.50 s); after a passage the gap is assemble.py's body rule. `voice_check.py` reads the result unchanged. Test: `tests/test_pipeline_joined_body.py`.
+
+## Joined body: the full command sequence (added 16 Dec 2026, from video 2's first joined body; PILOT_LESSONS 73)
+Three steps were done by hand on 16 Dec 2026 (the tar download, the take-folder path, the combined timings); the tools now do them.
+1. `python3 pipeline/voice/launch_job.py <P> voice/body_joined_lines.json --status content/<video>/status.md` (dry run), then `--go`; R13: the
+   same for `<P>s2000 --seeds 2000`, `<P>s3000 --seeds 3000`, `<P>s4000 --seeds 4000`.
+2. After each job: `python3 pipeline/voice/launch_job.py --fetch JOB_ID <P> --into /tmp/cu_takes/<P>`: logs the actual cost AND downloads
+   `<P>/wav.tar` (or `wav_seeds.tar`; a `partial_` tar after a timeout, flagged PARTIAL) from Greattests/cu-tts-test and unpacks it to
+   `/tmp/cu_takes/<P>/wav/NNN.wav`.
+3. `python3 pipeline/voice/pick_takes.py voice/body_joined_lines.json PICK /tmp/cu_takes/<P> /tmp/cu_takes/<P>s2000 ...`: give the take
+   folders, never their `wav/` subfolders (it now refuses a wav folder and names the parent).
+4. `python3 pipeline/voice/assemble_joined.py body voice/body_joined_lines.json voice/lines.json PICK/wav OUT` -> body.wav,
+   body_sentences.json, and `sentences.json` = the hook's `hook_sentences.json` (OUT's, else the video's `voice/`) + the body's rows.
+5. Copy body.wav, body_sentences.json and sentences.json into `content/<video>/voice/`; `python3 pipeline/qa/voice_check.py content/<video>`;
+   `python3 pipeline/qa/listen_check.py voice/body.wav voice/body_sentences.json` (what to do with its flags: `channel/PILOT_LESSONS.md` row 75,
+   a proposal awaiting Albert); `python3 pipeline/qa/contract_check.py content/<video> --stage render` (TIMINGS, HOLDS).
+Tests: `tests/test_pipeline_voice_tools.py`, `tests/test_pipeline_joined_body.py`.

@@ -18,7 +18,7 @@ async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0):
             await b.close(); return
         N = int(await pg.evaluate('TOTAL') * FPS); i, n = part; a, z = N * i // n, N * (i + 1) // n
         if rng: a, z = rng
-        tmp = str(out) + '.tmp.mp4'
+        tmp = f'{out}.{os.getpid()}.tmp.mp4'          # unique per process: two runs never write the same temp file (16 Dec 2026, PILOT_LESSONS 70)
         k = probe or 1
         ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS / k), '-i', '-', '-c:v', 'libx264']
                               + (['-vf', 'scale=320:-2'] if probe else []) + ['-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)

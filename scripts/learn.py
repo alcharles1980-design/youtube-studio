@@ -353,11 +353,13 @@ for lf in list(SKILLS.glob("*/LEARNINGS.md")) + list((L / "external-skills").glo
 
 clusters = correction_clusters()
 def resolved_on(i):
-    """The date learning/RESOLVED.md gives for a flaw id ('- P26 :: <where> :: <date>'), else None."""
+    """The date learning/RESOLVED.md gives for a flaw id ('- P26 :: <where> :: <date>'), else None. A flaw fixed again has a later line:
+    the LATEST date counts (17 Dec 2026: only the first line was read, so a second fix of PL69 was never seen)."""
+    dates = []
     for l in (resolved_file.read_text().splitlines() if resolved_file.exists() else []):
         parts = [x.strip() for x in l[2:].split("::")] if l.startswith("- ") else []
-        if len(parts) >= 2 and parts[0].upper() == i.upper(): return parts[2] if len(parts) > 2 and re.match(r"\d{4}-\d\d-\d\d", parts[2]) else "0000-00-00"
-    return None
+        if len(parts) >= 2 and parts[0].upper() == i.upper(): dates.append(parts[2] if len(parts) > 2 and re.match(r"\d{4}-\d\d-\d\d", parts[2]) else "0000-00-00")
+    return max(dates) if dates else None
 for tasks, texts, ids, by_words, rids in sorted(clusters, key=lambda c: -len(c[0])):
     fixed = [resolved_on(i) for i in ids if resolved_on(i)]
     since = max(fixed) if fixed else None                       # a lesson with a recorded fix counts only what happened AFTER the fix
