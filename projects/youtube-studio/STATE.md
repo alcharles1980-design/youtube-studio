@@ -12,7 +12,7 @@
   - (+86 more: ops/asks.yaml)
 - **STOP:** 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 1...
 - **STOP:** 2026-12-14-nvidia-jensen-huang: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-17_listen_body.json (the body voice was listened to)...
-- Schedules: secret-scan-full-history (Sun 04:23); feed-health (weekdays 08:40); weekly maintenance (Sun); engine pass (OFF); monthly review (OFF); coach weekly (weekly); learning-loop (nightly ~02:17 (07:17 UTC)); structure study (nightly 03:10 (08:10 UTC)).
+- Schedules: secret-scan-full-history (Sun 04:23); feed-health (weekdays 08:40); weekly maintenance (Sun); engine pass (OFF); monthly review (OFF); coach weekly (weekly); weekly PM sweep (weekly); learning-loop (nightly ~02:17 (07:17 UTC)); structure study (nightly 03:10 (08:10 UTC)).
 <!-- NOW:END -->
 
 # YouTube Studio: current state

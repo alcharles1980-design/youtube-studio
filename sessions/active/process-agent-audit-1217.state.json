@@ -162,6 +162,12 @@
       "off": false
     },
     {
+      "job": "weekly PM sweep (manual until scheduled jobs are switched on; added 17 Dec 2026)",
+      "where": "the project-manager agent, started by hand (or by the weekly maintenance run)",
+      "when": "weekly",
+      "off": false
+    },
+    {
       "job": "learning-loop",
       "where": "GitHub Actions `learn.yml`",
       "when": "nightly ~02:17 (07:17 UTC)",

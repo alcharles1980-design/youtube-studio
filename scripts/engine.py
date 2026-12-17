@@ -867,6 +867,12 @@ def listed_ask(item, asks):
         for a in asks:
             if a['status'] == 'open' and a.get('stop') == 'status-behind-the-work' and a.get('video') == item['video']: return a['id']
         return ''
+    if item['level'] == 'STOP' and item.get('code') in ('month-budget', 'video-budget', 'wip-limit'):
+        # (17 Dec 2026) a money or work-in-progress brake is Albert's to lift: listed by an open ask carrying `stop: "<this code>"` (and naming the video, when the
+        # brake is about one video), so state.py, `check` and pm.py agree that it is known and asked. The video, if any, stays HELD.
+        for a in asks:
+            if a['status'] == 'open' and a.get('stop') == item['code'] and (not a.get('video') or a.get('video') == item['video']): return a['id']
+        return ''
     if item['level'] != 'STOP' or item.get('code') != 'approval-without-words' or not item['video'] or not item['box']: return ''
     for a in asks:
         if a['status'] == 'open' and a.get('stop') == 'approval-without-words' and a.get('video') == item['video'] and a.get('covers') and a['covers'] in item['box']: return a['id']

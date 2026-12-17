@@ -9,7 +9,7 @@ Run: python3 tests/test_agents_cards.py (exit 1 on a failure)."""
 import pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ['showrunner', 'scout', 'source-researcher', 'story-editor', 'scriptwriter', 'fact-checker', 'cold-reviewer', 'art-director',
-           'voice-producer', 'render-engineer', 'qc-inspector', 'packager', 'compliance-officer', 'analyst', 'coach']
+           'voice-producer', 'render-engineer', 'qc-inspector', 'packager', 'compliance-officer', 'analyst', 'coach', 'project-manager']
 def card(n): return (ROOT / '.claude/agents' / f'{n}.md').read_text()
 def check_showrunner(t, engine):
     f = []
