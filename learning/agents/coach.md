@@ -4,4 +4,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i031 NEW: builder: split channel/SCRIPT_FLAWS.md by stage and make `engine.py brief` name sections, so a specialist reads its stage and not 12,000 to 21,000 words (the... -> no check yet
 - i046 NEW: CI: run shellcheck on .claude/hooks and scripts (no shellcheck in any workflow and none installed here) -> no check yet
 - i055 NEW: card conflicts to settle (register S-177): story-editor and metadata.json, the scriptwriter's lists, hook boxes owned twice, the analyst's missing tool... -> no check yet
+- i071 NEW: fingerprint.sh excludes evals/INBOX.md, so an inbox drop/dup made after the retro is not seen as new work: fingerprint only the status/decision column, or... -> no check yet
 - i038 PL69: Are you self learning and updating our rules and checklists as we make these mistakes ?? -> check: test:tests/test_lessons_inbox.py
