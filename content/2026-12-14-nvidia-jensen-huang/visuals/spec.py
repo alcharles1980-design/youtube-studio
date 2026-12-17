@@ -250,8 +250,9 @@ SPEC = [
    [{'k': 'kin', 't': 'FISCAL 2023'}, {'k': 'tag', 'a': 'GAMING', 'v': '$9.07B', 'x': 200, 'y': 320, 'frac': 0.2}, {'k': 'tag', 'a': 'DATA CENTRES', 'v': '$15.0B', 'x': 700, 'y': 120, 'red': True, 'frac': 0.3},
     {'k': 'card', 'kick': 'THAT SAME YEAR', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1200, 'y': 300, 'frac': 0.4}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check', 'frac': 0.35}],
    [{'k': 'tag', 'a': 'GAMING', 'v': '$9.07B', 'x': 200, 'y': 320}, {'k': 'tag', 'a': 'DATA CENTRES', 'v': '$15.0B', 'x': 700, 'y': 120, 'red': True},
-    {'k': 'card', 'kick': 'FOR THE FIRST FULL YEAR', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1200, 'y': 300, 'frac': 0.5},
-    {'k': 'stamp', 't': 'IN ITS ANNUAL REPORTS, FROM FISCAL 2014', 'c': 'red', 'x': 1220, 'y': 640, 'r': -2, 'frac': 0.15}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check'}],
+    {'k': 'card', 'kick': 'FOR THE FIRST FULL YEAR', 'big': 'DATA CENTRES<br>OUTSOLD GAMING', 'x': 1200, 'y': 300, 'frac': 0.45},
+    {'k': 'stamp', 't': 'IN ITS ANNUAL REPORTS, FROM FISCAL 2014', 'c': 'red', 'x': 1220, 'y': 640, 'r': -2, 'frac': 0.15},
+    {'k': 'stamp', 't': 'DATA CENTRES CAME OUT ON TOP', 'c': 'ink', 'x': 1180, 'y': 860, 'r': -3, 'frac': 0.8}, {'k': 'src', 't': 'Source: NVIDIA 10-Ks, fiscal 2016 to 2023; our check'}],
  ]),
  # ---------------- Chapter 4: The quarter it paid
  dict(bg='filing_on_desk_v2', cam=(1.0, 1.12, -0.2, 0), chapter=(4, 'THE QUARTER IT PAID'), steps=[            # n41 (was P49)
