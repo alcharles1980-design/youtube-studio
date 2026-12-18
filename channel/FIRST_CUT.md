@@ -49,14 +49,14 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
       - hold map: **0 HIGH** (no hold into a chapter); answer every MEDIUM (8 s+);
       - look at every seam sheet: the last second of each chapter ends on something new; a clean cut; the chapter title
         alone; no overlaps (P5, P19). Fix, rebuild `--stills`, run again.
-  (Added 17 Dec 2026, agent audit, PILOT_LESSONS 71: before `seam_stills.py`, `python3 pipeline/qa/plan_holds.py content/<folder>` on the plan, no filming: 0 FAIL (4.5 s into a chapter break). The hold numbers of every page and tool are in one table, `channel/AGENT_STANDARDS.md` section 3a.)
+  (Added 17 Dec 2026, agent audit: PL71 -> `plan_holds.py` before `seam_stills.py`, no filming (contract_check); hold numbers: `channel/AGENT_STANDARDS.md` section 3a.)
 
 ## Voice (gate 8): no take Albert would catch
 - [ ] Four takes a line at R13; `pick_takes.py` over all of them; hook gaps by meaning; at most 4% speed-up.
 - [ ] `listen_check.py` on hook and body: **0 NUMBER?**; listen to every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT?
       line, and swap the take where it sounds wrong (V11, V12). Fewer flags than the benchmark's 49.
 - [ ] Then run `seam_stills.py` again on pages built from the real timings, if it last ran on estimates.
-  (Added 17 Dec 2026, agent audit, PILOT_LESSONS 76-80: dates said "the twenty-second of January" (`contract_check.py --stage voice` DATES); the close listen `listen_check.py ... --close` and the full pass both saved in `audits/` and stamped (`contract_check.py --stage render` LISTEN-BODY); a retake only through `pipeline/voice/retake_passages.py`.)
+  (Added 17 Dec 2026, agent audit: V14, PL76-80 -> dates said in full, close listen, retakes only via `retake_passages.py` (contract_check).)
 
 ## Opening test, render and the cut Albert sees (gates 9-10d)
 - [ ] 45-second opening test (`render_video.py VIDEO WORK --opening`); Albert approves.

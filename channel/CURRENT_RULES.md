@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 253. Left out on purpose: 3. Could not place: 0.
+Rules: 256. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -29,7 +29,7 @@ Rules: 253. Left out on purpose: 3. Could not place: 0.
 (key `script`; 84 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
-- **R5** Fair on anything contested -> RU:R5 +2
+- **R5** Fair on anything contested -> RU:R5 +1
 - **R10** Narration sounds like a person talking, not ... -> RU:R10 +5
 - **F1** Headline fragment: a "sentence" ... -> "176 billion dollars ... [contract_check] -> SF:F1
 - **F2** Announcer cue or label -> "Let's put some ... [ai_tells] -> SF:F2
@@ -113,14 +113,16 @@ Rules: 253. Left out on purpose: 3. Could not place: 0.
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
 
 ## 4. Script cold review (gate 4)
-(key `cold-review`; 7 rules)
+(key `cold-review`; 9 rules)
 - **R11** Every script gets a cold review against ... (later: at most 3 scored rounds, then Albert decides ...) -> RU:R11 +1
 - **PL65** Three cold-review rounds (80, 83, 83) read ... [no check] -> PL:PL65
 - **PL66** A showrunner edit widened what a source ... [no check] -> PL:PL66
+- Reviews (cold-reviewer, fact-checker, compliance-officer, viewer test, pictures review): 85+ and facts OK on the final draft; viewer test PASS ... -> AS:[Every stage: what]
 - Earlier: "you've missed all of this after telling ... -> AS:[Albert's corrections that]
 - Story outline (outline.md) reviewed before the script; script ... -> CL:[Rules (channel/RULES.md, from]
 - Row 65 (a sweep that reads every line) ... -> PL:[Corrections added 14]
 - Row 69 again (15 Dec 2026 ET): Albert ... -> PL:[Corrections added 14]
+- these are the five gating approvals. The template ... -> PP:[]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 (key `opening`; 4 rules)
@@ -158,7 +160,7 @@ Rules: 253. Left out on purpose: 3. Could not place: 0.
 - **P17** A counter animation that ... -> Start the count ... [no check] -> SF:P17 +1
 - **P18** A named person's card ... -> Draw the named ... [no check] -> SF:P18
 - **P19** A stamp running past ... -> Check every changed ... [seam_stills] -> SF:P19
-- **P20** A picture that sits ... -> A new step ... (later: plan_holds.py now FAILs at 4.5 s into a ...) [contract_check] -> SF:P20 +4
+- **P20** A picture that sits ... -> A new step ... (later: plan_holds.py now FAILs at 4.5 s into a ...) [contract_check] -> SF:P20 +5
 - **P21** A muddy transition: the ... -> Clean cut at ... [final_check] -> SF:P21 +1
 - **P22** A chart not to ... -> Every chart drawn ... [no check] -> RU:[R7 Visual language] +3
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
@@ -185,7 +187,7 @@ Rules: 253. Left out on purpose: 3. Could not place: 0.
 - **V10** A number dropped or ... -> listen_check.py now compares ... [no check] -> SF:V10 +1
 - **V11** A slurred or mis-said ... -> listen_check.py now flags ... [no check] -> SF:V11 +2
 - **V12** A last word squeezed ... -> listen_check.py now flags ... [no check] -> SF:V12 +1
-- **V13** A sentence-by-sentence read: every ... -> Voice whole passages ... (later: his words are recorded in content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md, not in ...) [join_check] -> RU:[R1 Pace: the] +5
+- **V13** A sentence-by-sentence read: every ... -> Voice whole passages ... (later: his words are recorded in content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md, not in ...) [join_check] -> RU:[R1 Pace: the] +4
 - **V14** A date said as ... -> A date is ... [contract_check] -> SF:V14 +6
 - **PL28** False number flags ("a hundred" for 100 ... [no check] -> PL:PL28
 - **PL69** Albert, 14 Dec: "You're making a lot ... [test_lessons_inbox] -> PL:PL69
@@ -196,7 +198,7 @@ Rules: 253. Left out on purpose: 3. Could not place: 0.
 
 ## 8. Opening test (gate 9)
 (key `opening-test`; 7 rules)
-- **P26** An opening that looks ... -> Build the opening ... (later: "a fast montage" is our fix, not his ...) [pre_albert] -> SF:P26 +4
+- **P26** An opening that looks ... -> Build the opening ... [pre_albert] -> SF:P26 +3
 - python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4 PASS, the contact ... -> CL:[First 30 seconds]
 - Opens on a big number made concrete by ... -> CL:[First 30 seconds]
 - Says why it matters to the viewer's own ... -> CL:[First 30 seconds]
@@ -205,9 +207,10 @@ Rules: 253. Left out on purpose: 3. Could not place: 0.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 11 rules)
+(key `render`; 12 rules)
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
+- Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - final_check.py on the master: no held picture running ... -> CL:[After the render]
 - qa_report.py: one report in audits/ with no open ... -> CL:[After the render]
 - python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4 PASS, then stills ... (later: it is sent only by the showrunner through ...) -> CL:[After the render]
@@ -305,7 +308,7 @@ Rules: 253. Left out on purpose: 3. Could not place: 0.
 - IDs F, M, N, V and P are ... -> SF:[Added 14 Dec]
 
 ## Left out on purpose
-- not in force: Before the render: re-voice or re-pick every UNCLEAR? on ... -> CL:[Look and sound]
+- not in force: PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? ... -> CL:[Look and sound]
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 

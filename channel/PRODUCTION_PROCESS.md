@@ -16,7 +16,7 @@ numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; 
 Everything else Claude does and records in the repo, the same day.
 
 
-(Added 14 Dec 2026, setup review: these are the five gating approvals. The template also holds other yeses of his: the gate 4 decision after three scored rounds, V13 (joined voice) while it is a trial, the media and GitHub clear-outs (18c, 18d), the A/B start and his numbers after the upload. About thirteen touches a video in all.)
+(Added 14 Dec 2026, setup review: these are the five gating approvals. The template also holds other yeses of his: the gate 4 decision after three scored rounds, the joined voice while it is a trial, the media and GitHub clear-outs (18c, 18d), the A/B start and his numbers after the upload. About thirteen touches a video in all.)
 
 **Who is first to handle each step (a specialist agent per stage), the contract checks between stages and the handoff
 note:** `channel/TEAM.md` (on trial). **How the agents are trained:** `evals/README.md`.
@@ -69,8 +69,8 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
 | 8 (hook only) | Hook lines | Claude | `prep_lines.py` for the hook lines; `say.py --check`; one test line for each new name | the hook's `voice/lines.json` rows | every number, year and name reads right |
-| 12 (hook only) | Hook voice | Claude | the hook's lines voiced (passages joined where Albert said yes, V13), `pick_takes.py`, `hook_gaps.json`, `hook_mix` measured at -16 LUFS; `listen_check.py` on the hook | the hook's audio | 0 NUMBER?; every flag listened to |
-| 9 (hook only) | Hook page | Claude | `visuals/hook_page.py`, a fast montage (R1, P26); a number or comparison picture holds ~2.5 s or more (P27) | `visuals/hook_page.py` | contract_check 0 FAIL for the hook |
+| 12 (hook only) | Hook voice | Claude | the hook's lines voiced (passages joined where Albert said yes (joined voice: join_check)), `pick_takes.py`, `hook_gaps.json`, `hook_mix` measured at -16 LUFS; `listen_check.py` on the hook | the hook's audio | 0 NUMBER?; every flag listened to |
+| 9 (hook only) | Hook page | Claude | `visuals/hook_page.py`, R1, P26, P27 (pre_albert, opening_check) | `visuals/hook_page.py` | contract_check 0 FAIL for the hook |
 | 13 | Opening test | Claude, **Albert approves** | `render_video.py VIDEO WORK --opening` (punches and effects: `hook_punch.json`, `sfx.py`); `python3 pipeline/qa/pace_check.py <opening-test.mp4> --opening` PASS; `python3 scripts/pre_albert.py content/<folder> --opening`; stills every 1-2 s looked at and the piece listened to | an opening test file | **Albert approves the opening** (approval 2) |
 
 ## Phase 3. Pictures (gates 5-7b)
@@ -79,7 +79,7 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 |---|---|---|---|---|---|
 | 7c | Viewer test (14 Dec 2026; numbered 7c from 14 Dec so it is not confused with gate 7b, the seam check) | a fresh agent | `pipeline/qa/value_review_prompt.md`: the three "After watching" lines answered from the script alone; what is ours named | `audits/<date>_viewer_test.md` | Viewer test: PASS |
 | 8 | Lines | Claude | `prep_lines.py script.md voice/lines.json`; `say.py --check`; one test line for each new name | `voice/lines.json` | every number, year and name reads right |
-| 9 | Backgrounds and spec | Claude | `pipeline/cf_image.py`; `visuals/spec.py` and `hook_page.py` (copied from the pilot and rewritten) | `visuals/` | R1 pace; a late step on each chapter's last line; first cards after each cut |
+| 9 | Backgrounds and spec | Claude | `pipeline/cf_image.py`; `visuals/spec.py` and `hook_page.py` (from the pilot) | `visuals/` | R1 (RULES); a late step on each chapter's last line; first cards after each cut |
 | 10 | Picture review | Claude, then a fresh agent | `stills_prep.py` (on a zz- copy) and `render_video.py --stills`; `visual_review_prompt.md` | `audits/` | every REAL finding fixed and re-shot |
 | 11 | Seam and hold check | Claude | `python3 pipeline/qa/seam_stills.py WORK` | `WORK/seams/` | 0 HIGH; every seam sheet looked at |
 
@@ -98,7 +98,7 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | 16 | Albert's watch-through | **Albert** | phone copy, upload copy and QA report sent | his notes | **approved**, or each note becomes a flaw, a check and a new version (`--chunks`; only changed lines re-voiced) |
 
 (Correction, 14 Dec 2026 ET (setup review): step 14 no longer needs the copy of `hook_mix.wav`; the render picks the narration itself (`pipeline/qa/voice_check.py pick_narration`).)
-(Added 17 Dec 2026, NVIDIA v2 fix, PILOT_LESSONS 78-81: step 12 ends with both body listen reports saved in the video's audits/ (`listen_check.py` full pass as `<date>_listen_body.md`, `--close` on medium.en as `<date>_listen_close.md`, stamped with the body timings); step 14 does not count until `contract_check.py --stage render` LISTEN-BODY has 0 FAIL. Step 16: his note times are video times (`pipeline/qa/at_time.py`); only changed passages are re-voiced, through `pipeline/voice/retake_passages.py` (pipeline/voice/README.md), with every pick folder kept on Hugging Face.)
+(Added 17 Dec 2026, NVIDIA v2 fix: PL78-81 -> listen reports in `audits/`; LISTEN-BODY 0 FAIL; `at_time.py`; `retake_passages.py` (contract_check).)
 (Corrected 17 Dec 2026, agent audit: replaces step 14's "copy `hook_mix.wav` over WORK/voice/hook.wav": never copy it; the render picks `voice/hook_mix.wav` itself (the 14 Dec line above). Before step 14 films anything: `python3 pipeline/qa/plan_holds.py content/<folder>` 0 FAIL (4.5 s into a chapter break; every hold number in `channel/AGENT_STANDARDS.md` section 3a), and `render_video.py` runs `contract_check --stage render` itself and refuses on LISTEN-BODY. One render per work folder; stop one only with `render_video.py --stop WORK`. Step 16: the cut and the QA report reach Albert only through `python3 scripts/deliver.py` (Hugging Face, `media.json`, `scripts/pre_albert.py`; it refuses on a FAIL); no sub-agent sends anything to him.)
 (Added 17 Dec 2026, agent audit: who does each step, where the "Who" column says "Claude". Phase 2b is shared: the voice-producer does steps 8 and 12 for the hook, the art-director step 9 for the hook (`visuals/hook_page.py`), the render-engineer step 13. The render-engineer does steps 13-14, 18, 18c and 18d; the qc-inspector step 15 and 15b; the packager step 17, the compliance-officer the review in 17b; the analyst steps 20-22c. Step 23 (and gate 13, Albert's notes the same day): the showrunner writes the PILOT_LESSONS / SCRIPT_FLAWS rows and the pointers the same day, the coach locks each lesson with a check or a test and changes card text, the analyst only proposes. Every step ends with a `handoff/` note; the showrunner ticks the status boxes from it as the work happens. Owners are checked by `tests/test_card_ownership.py`.)
 (Added 17 Dec 2026, structure review: the analyst's steps are 18e, 19b and 20-22c, not only 20-22c; step 23 (lessons written back, status section 12) is the showrunner's box, the analyst only proposes. The router sends a published video's numbers or comments to the analyst and an agent card, skill, prompt or check change to the coach.)

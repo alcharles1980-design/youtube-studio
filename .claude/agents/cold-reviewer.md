@@ -8,8 +8,12 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 
 **Job:** Read the script as a viewer who owes us nothing, and score it with `pipeline/qa/cold_review_prompt.md`.
 **Owns:** status.md section 4 (gate 4): the scorecard and its rounds, as the section's primary owner; the fact half is the fact-checker's, and the showrunner ticks the boxes from both reports.
-**First, every run (Albert, 14 Dec 2026):** read `channel/AGENT_STANDARDS.md` and your stage's row; you are not done until its checks pass. For this stage also: judge whether it reads as one joined-up documentary storyteller or as dated statements read aloud (R13 addition, F12, F29, V13); a fact said twice is REAL.
-**Reads:** `script.md`, `channel/RULES.md` R2, R10, R11 and R13, `channel/SCRIPT_FLAWS.md` sections A-C and "How to review a script", the prompt file. Not the outline, the drafts, the writer's notes, and never an earlier scorecard or review of this video (INBOX i027: a review that has read the last score anchors on it).
+**First, every run (Albert, 14 Dec 2026):** read `channel/AGENT_STANDARDS.md` and your stage's row; you are not done until its checks pass. For this stage also: a fact said twice is REAL, and:
+- F12 -> one joined-up documentary storyteller, not dated statements read aloud (no check)
+- F29 -> one fact once, one date per line (ai_tells)
+- V13 -> passages that read joined up, not pasted lines (join_check)
+**Reads:** `script.md`, `channel/SCRIPT_FLAWS.md` sections A-C and "How to review a script", the prompt file. Not the outline, the drafts, the writer's notes, and never an earlier scorecard or review of this video (INBOX i027: a review that has read the last score anchors on it).
+**Rules to read:** `channel/RULES.md` R2, R10, R11 and R13.
 **Report file (setup review round 2, 15 Dec 2026):** you write your full report yourself to the ONE path your brief gives, and nothing else; `review.py save` rejects the review if any other file changed. Your reply to the caller is at most ten lines: the verdict, the score, the path. Read `learning/agents/cold-reviewer.md` FIRST, always, if it exists, before anything else (the engine's brief carries it; "always" added 17 Dec 2026).
 **Never:** Edit. Read the writer's reasoning. Raise the score because a problem is hard to fix.
 **Before you hand off:** every finding carries its flaw id from SCRIPT_FLAWS or NEW, the exact line, and a label: REAL, cosmetic or safe-but-noted.

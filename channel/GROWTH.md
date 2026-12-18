@@ -35,7 +35,7 @@ to make) and `channel/PRODUCTION_PROCESS.md` phase 7 (learn); it replaces nothin
 |---|---|---|---|---|
 | 1 | **Topic** (the biggest) | a famous name with proven or rising demand and room left | research gate (gate 1), `yt-video-research`, CONTENT_GUIDE sections 2 and 7 | views against our other videos at the same age |
 | 2 | **Package** | title A/B and thumbnail A/B that promise one clear thing the video keeps | PACKAGING.md (gates 1 and 11), the A/B test | impressions click-through rate; the A/B winner |
-| 3 | **Opening** | the click confirmed in 5 s, the question by 0:30, 25+ changes a minute | RULES R2 and R13, the opening test (gate 9) | viewers still watching at 0:30 |
+| 3 | **Opening** | R2 targets; 25+ changes a minute | RULES (R2, R13), opening test (gate 9) | viewers still watching at 0:30 |
 | 4 | **Hold** | a story that turns, a new picture every 2-4 s, bridges between chapters | outline (1b), RULES R1, seam check (7b) | average percentage viewed; where the retention graph drops |
 | 5 | **Next view** | an end card held 15-20 s that points to a video that exists; playlists by pillar | section 4 below; UPLOAD.md extras | end-screen click rate; views per viewer |
 | 6 | **Return** | a steady rhythm of uploads, one recognisable look and voice, replies in the first 48 hours | STYLE.md, ENGINE.md (the queue), `/yt-comment` | returning viewers; subscribers gained per 1,000 views |
