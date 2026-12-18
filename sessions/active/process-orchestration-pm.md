@@ -19,10 +19,6 @@ Status: building
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
 - (+89 more: ops/asks.yaml)
 
-## STOP brakes (python3 scripts/engine.py check)
-- 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words...
-- 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the...
-
 ## In flight: 9 scheduled tasks (2 OFF, 7 on); the list: `python3 scripts/state.py show` or ops/SCHEDULES.md
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
