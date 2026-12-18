@@ -1,6 +1,6 @@
 # Coverage matrix: which rule or flaw has an automatic check (14 Dec 2026, setup review)
 
-Saved from review 07 (`research/process/2026-12-14_setup_review/07_rules_docs.md`, section 3), read at commit 16f6db0 on 14 Dec 2026. Updated 15 Dec 2026 ET for the tools that exist in the work copy at commit 32c48c3 (the six builders' work combined, not yet on main): the P27 row and the "Tools added since" section at the end; every other row still describes 16f6db0. It
+Saved from review 07 (`research/process/2026-12-14_setup_review/07_rules_docs.md`, section 3), read at commit 16f6db0 on 14 Dec 2026. Updated 15 Dec 2026 ET for the tools that exist in the work copy at commit 32c48c3 (the six builders' work combined, not yet on main): the new-tool row and the "Tools added since" section at the end; every other row still describes 16f6db0. It
 answers one question for each rule (R), flaw (F, M, N, V, P) ID: **does a tool give a verdict, does only a reviewer's prompt
 mention it, or does it live in memory alone?** Today's coverage is a snapshot: re-run the review's `cov.py` after any new
 check and update the date. IDs F, M, N, V, P are reserved for flaws; review faults are written RF-n.
@@ -8,9 +8,9 @@ check and update the date. IDs F, M, N, V, P are reserved for flaws; review faul
 Read it as: "memory only" rows are where the same mistake can come back unseen. The coach (`evals/README.md`) takes the
 ordered list at the end, most valuable first, and turns each into a check or a golden case.
 
-Key: A = an automatic check with a verdict; P = partial (a statistic, a tool that improves the result without giving a verdict, or numbers only); K = known_wrong.tsv, which catches only an exact earlier wording. "cold (A)" means the cold prompt's general "check every entry in sections A, B and C"; "visual (E)" means the same for section E. Golden cases: only F29 (evals/golden/ai_tells.yaml a01-a09) has flaw-level golden cases. contract_check.yaml and safety_check.yaml test tool behaviour; their IDs clash with flaw IDs (finding 10).
+Key: A = an automatic check with a verdict; P = partial (a statistic, a tool that improves the result without giving a verdict, or numbers only); K = known_wrong.tsv, which catches only an exact earlier wording. "cold (A)" means the cold prompt's general "check every entry in sections A, B and C"; "visual (E)" means the same for section E. Golden cases: only one flaw (evals/golden/ai_tells.yaml a01-a09) has flaw-level golden cases. contract_check.yaml and safety_check.yaml test tool behaviour; their IDs clash with flaw IDs (finding 10).
 
-**Counts:** A 36 · P 27 · K (exact wording only) 11 · **nothing automatic, so the rule rests on a reviewer's or agent's memory: 52 of 126 (41%)**. Of those 52, 45 are covered only by the prompts' general "every entry in section X", and 7 are named only in an agent file or as one line of a prompt (M20, M21, N17, P22-P25). The section-D voice flaws have no reviewer prompt at all.
+**Counts:** A 36 · P 27 · K (exact wording only) 11 · **nothing automatic, so the rule rests on a reviewer's or agent's memory: 52 of 126 (41%)**. Of those 52, 45 are covered only by the prompts' general "every entry in section X", and 7 are named only in an agent file or as one line of a prompt (the M, N and P ids in the table below). The section-D voice flaws have no reviewer prompt at all.
 
 | ID | What it says (six words) | Automatic check (tool: message) | Golden case | Reviewer prompt line | Agent file | Rests on memory alone? |
 |---|---|---|---|---|---|---|
@@ -139,18 +139,18 @@ Key: A = an automatic check with a verdict; P = partial (a statistic, a tool tha
 | P24 | likeness drifts | - | - | visual l.46 | art-director | YES (reviewer memory) |
 | P25 | placeholder / colour-changing number card | - | - | visual l.48 | art-director | YES (agent memory) |
 | P26 | opening busy in plan, still on screen | A pace_check --opening; pre_albert | - | visual l.48 | render-eng, qc | no |
-| P27 | number picture shown too briefly | P pace_check WARN FAST (0.8 s); A `NUMBER_HOLDS` in `visuals/hook_page.py` tested by `pipeline/qa/opening_check.py` (2.5 s, the hook only; added 15 Dec 2026) | test_pace_fast, tests/test_pipeline_holds.py | visual l.50 | render-eng, qc | no |
+| P27 | number card hold | P pace_check WARN FAST; A `NUMBER_HOLDS` (opening_check, hook only; 15 Dec 2026) | test_pace_fast, tests/test_pipeline_holds.py | visual l.50 | render-eng, qc | no |
 
 ## The ten that would pay most to automate, in order (for the coach)
 Same order as review 07. Each is a check that a script can make; nothing here is decided or built yet.
-1. **R2 hook timing:** read the hook's word timings (voice/hook_words.json). The first number must come by 10 s and the main question (a "?" line or one marked `question: true`) by 30 s. This is the pilot's known miss (37 s).
-2. **P27 number-card hold (done for the hook on 15 Dec 2026: `NUMBER_HOLDS`, `pipeline/qa/opening_check.py`; still open for the body):** in contract_check's render stage, any spec step whose text contains a digit and is on screen under 2.5 s is a FAIL (finding 7).
+1. **R2 hook timing:** read voice/hook_words.json for the hook's timings (RULES); the pilot missed at 37 s.
+2. **P27 number-card hold:** done for the hook 15 Dec 2026 (`NUMBER_HOLDS`); open for the body in contract_check's render stage (finding 7).
 3. **P13 background reuse:** count `bg` across spec.py and hook_page.py; FAIL over 2 (paper excepted). About 10 lines of code.
 4. **V9 / R13 speed-up:** assemble.py writes the atempo it used; pre_albert FAILs above 1.04.
 5. **V13 joins:** listen_check prints the pitch jump and gap at every sentence join, which is now measured by hand in audits/*voice_trial_joined.md.
 6. **F27 attribution tic:** ai_tells counts "says / by our arithmetic / according to" per 1,000 words and flags more than N.
-7. **F6 / F26 spoken lists:** ai_tells flags ": a, b, c" and three-item "X, Y, or Z" lists in spoken lines so they get read aloud. They are named in Albert's v5 notes.
-8. **P22 / P23 frame edges:** build.py asserts every overlay box is at least 3 vh inside the frame and every bar height is at most the chart area (audit row 10 calls this "later"; it is the cheapest single check for two of Albert's 14 Dec notes).
+7. **F6 / F26 spoken lists:** ai_tells flags ": a, b, c" and three-item lists in spoken lines so they get read aloud (Albert's v5 notes).
+8. **P22 / P23 frame edges:** build.py asserts every box and bar sits inside the frame (audit row 10; cheapest check).
 9. **N20 "first / record / never before":** ai_tells lists every such phrase. contract_check requires its claims row to carry `levels_checked: quarter, year` (i001 covers only the prompt).
 10. **M16 one firm, two names:** ai_tells flags a sentence that has both "they" and "the insurer / company / firm / bank" (heuristic: read aloud).
 

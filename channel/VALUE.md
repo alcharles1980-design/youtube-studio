@@ -18,7 +18,7 @@ This page adds to RULES R3, R4, R5 and R9; it replaces none of them.
 | 1 | **A promise kept.** Three things the viewer will be able to explain after watching, each one a question a viewer would really ask | `brief.md`, "After watching"; each has its chapter in `outline.md` | the viewer test (section 3) |
 | 2 | **Our own data.** At least one chart, table or timeline built from figures we pulled ourselves from a primary source | `research/data/` with a manifest; ledger rows whose `saved` names the file (`data/SOURCES.md`) | `contract_check.py` VALUE; `facts.py check` |
 | 3 | **Our own analysis.** At least one sum nobody handed us (a growth rate, a share, a before-and-after), shown step by step on screen and said as ours | `claims.yaml`, a row of `kind: own` with its `calc` | `contract_check.py` works it out again |
-| 4 | **The mechanism, properly.** The core "how it works" in steps a newcomer can follow, and two things the top videos on the topic got wrong, skipped or rushed (rule R4) | `research/research.md` section 5; `outline.md` | cold review; the viewer test |
+| 4 | **The mechanism, properly.** The R4 mechanism and two things the top videos got wrong (RULES) | `research/research.md` section 5; `outline.md` | cold review; the viewer test |
 | 5 | **What to watch next.** Two dated things that will show how the story continues, from primary sources | the close; ledger rows with `as_of` and `stale_after` | fact check; the upload-day check (`channel/POLICY.md`, third read, B) |
 Always, as before: sources on screen with dates (R3), both sides of anything contested (R5), never advice.
 "One of each" is the starting bar (14 Dec 2026). Tune it after videos 2 and 3; never below one.

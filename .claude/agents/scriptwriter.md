@@ -8,8 +8,13 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 
 **Job:** Write `script.md` from the outline: natural speech (RULES R10, R13), every fact from the ledger, our own analysis said as ours.
 **Owns:** `script.md` and `drafts/`; status.md section 3 (gates 2-3; process steps 5-7).
-**First, every run (Albert, 14 Dec 2026):** read `channel/AGENT_STANDARDS.md` and your stage's row; you are not done until its checks pass. For this stage also: one fact once per line, one date per line in the viewer's terms (F29); one storyteller: sentences lean on each other, no runs of flat dated statements, no label-then-list, no glossary asides (F12, F14, V13; Albert 14 Dec 2026). Read `learning/agents/scriptwriter.md` FIRST, always, if it exists, before the rest of this reading (your own past findings and the check that now catches each; added 14 Dec 2026, setup review; "first" corrected 17 Dec 2026: the engine's brief carries it).
-**Reads:** `outline.md`, `claims.yaml`, `channel/RULES.md` R2-R5, R9, R10 and R13, `channel/SCRIPT_FLAWS.md` sections A-C (every Wrong example) and the dated additions at its end, `channel/FIRST_CUT.md` section "Writing the script", `channel/voice.md`, the pillar blueprint, `channel/POLICY.md` (never advise; the narrator is never a person or an expert).
+**First, every run (Albert, 14 Dec 2026):** read `channel/AGENT_STANDARDS.md` and your stage's row; you are not done until its checks pass. Read `learning/agents/scriptwriter.md` FIRST, always, if it exists, before the rest of this reading (your own past findings and the check that now catches each; added 14 Dec 2026, setup review; "first" corrected 17 Dec 2026: the engine's brief carries it). For this stage also (Albert 14 Dec 2026):
+- F29 -> one fact once per line, one date per line in the viewer's terms (ai_tells)
+- F12 -> one storyteller: no label-then-list, no glossary asides (no check)
+- F14 -> no runs of flat dated statements, vary length and openers (ai_tells)
+- V13 -> sentences lean on each other, ready to voice as passages (join_check)
+**Reads:** `outline.md`, `claims.yaml`, `channel/SCRIPT_FLAWS.md` sections A-C (every Wrong example) and the dated additions at its end, `channel/FIRST_CUT.md` section "Writing the script", `channel/voice.md`, the pillar blueprint, `channel/POLICY.md` (never advise; the narrator is never a person or an expert).
+**Rules to read:** `channel/RULES.md` R2-R5, R9, R10 and R13.
 **Writes:** `script.md`, `drafts/`.
 **Never:** Change `claims.yaml` (ask the source-researcher). State a number, date or quote with no ledger row. Tell the viewer what to do with their money. Put a real person's invented words in quote marks.
 **Before you hand off:** the script's own title line and draft line name THIS draft (change both with every draft; INBOX i029: video 2's script said draft 5c on draft 5d); `python3 pipeline/qa/ai_tells.py` (KNOWN-WRONG empty); `say.py --check`; `python3 pipeline/qa/contract_check.py content/<folder> --stage script`: 0 FAIL; after any rewrite `fact_diff.py` shows only intended changes.

@@ -6,6 +6,8 @@ The source pages (RULES, SCRIPT_FLAWS, PILOT_LESSONS, CHECKLIST, AGENT_STANDARDS
 
   python3 scripts/rules.py build           write channel/CURRENT_RULES.md
   python3 scripts/rules.py check           exit 1 when the file differs from what build would make (compared by content)
+  python3 scripts/rules.py lint [--write-baseline]   one record per rule (channel/ONE_RECORD.md): FAIL on copied record text in a non-record page
+  python3 scripts/rules.py pointers <page|--stage S>  print the pointer lines (id -> action (check)) for the ids a page cites, or a stage holds
   python3 scripts/rules.py stage <name>    print one stage's section (name: start research outline script cold-review opening lines
                                            pictures voice opening-test render package store publish every; or the status.md number)
 
@@ -405,6 +407,187 @@ def render(root, titles, body, counts, left, unplaced):
     return '\n'.join(out)
 
 
+# ---------------------------------------------------------------- one record per rule (17 Dec 2026; channel/ONE_RECORD.md)
+BASELINE = 'channel/archive/one_record_baseline.txt'
+RECORD_PAGES = {'channel/RULES.md', 'channel/SCRIPT_FLAWS.md', 'channel/PILOT_LESSONS.md', 'channel/CURRENT_RULES.md', 'channel/ONE_RECORD.md',
+                'memory/APPROVALS.md', 'evals/INBOX.md'}      # records, generated view, work items; memory/CORRECTIONS.md part 1 is handled by line
+SCAN = ('channel/*.md', 'content/_template/*.md', 'content/_template/**/*.md', 'memory/MEMORY.md', 'memory/CORRECTIONS.md', '.claude/agents/*.md',
+        'learning/agents/*.md', 'AGENTS.md', '.claude/CLAUDE.md', 'continuity/*.md', 'projects/*/*.md', '.claude/skills/*/SKILL.md')
+LONG_WORDS = 30            # a line that cites a record id and runs past this is a restatement, not a pointer (pointer = id, <=12 words, check name, owner)
+COPY_WORDS = 20            # more than this many words of a record's wording in one line = a copy, not a pointer
+SHINGLE = 4
+
+
+def _words(t): return re.findall(r"[a-z0-9$%.'-]+", re.sub(r'[`*_]', '', t.lower()))
+
+
+def records(root):
+    """-> {id: record text}: R1..R13 (the whole rule section), flaw rows and their dated bullets, lesson rows (PLn)."""
+    rec = {}
+    p = root / 'channel/RULES.md'
+    if p.is_file():
+        cur = None
+        for line in p.read_text().splitlines():
+            m = re.match(r'##\s+(R\d+)\b', line)
+            if m: cur = m.group(1); rec[cur] = line; continue
+            if re.match(r'##\s', line): cur = None
+            elif cur: rec[cur] += ' ' + line
+    p = root / 'channel/SCRIPT_FLAWS.md'
+    if p.is_file():
+        for line in p.read_text().splitlines():
+            c = cells_of(line) if line.startswith('|') else []
+            if c and re.fullmatch(r'[A-Z]\d{1,3}', c[0]): rec[c[0]] = rec.get(c[0], '') + ' ' + ' '.join(c)
+            else:
+                m = re.match(r'\s*-\s+([A-Z]\d{1,3})\b', line)
+                if m: rec[m.group(1)] = rec.get(m.group(1), '') + ' ' + line
+    p = root / 'channel/PILOT_LESSONS.md'
+    if p.is_file():
+        for line in p.read_text().splitlines():
+            c = cells_of(line) if line.startswith('|') else []
+            if c and re.fullmatch(r'\d{1,3}', c[0]): rec['PL' + c[0]] = rec.get('PL' + c[0], '') + ' ' + ' '.join(c)
+    return rec
+
+
+def _covered(lw, rw):
+    """number of words of the line lw that sit inside a run of >= SHINGLE words also found, in order, in the record rw."""
+    grams = {tuple(rw[i:i + SHINGLE]) for i in range(len(rw) - SHINGLE + 1)}
+    hit = set()
+    for i in range(len(lw) - SHINGLE + 1):
+        if tuple(lw[i:i + SHINGLE]) in grams: hit.update(range(i, i + SHINGLE))
+    return len(hit)
+
+
+def copies_in(line, rec, words_cache):
+    """-> [(id, covered words, ratio)] for the records this line copies (cited id, or the line is mostly that record)."""
+    lw = _words(line)
+    if len(lw) <= COPY_WORDS: return []
+    if len(lw) <= LONG_WORDS and not ids_in(line): pass
+    cited = set(ids_in(line)) & set(rec)
+    out = []
+    for i, rw in words_cache.items():
+        cov = _covered(lw, rw)
+        if cov <= COPY_WORDS and not (cov >= 12 and cov >= 0.5 * max(len(lw), len(rw))): continue
+        ratio = cov / max(len(lw), len(rw))
+        if i in cited or ratio >= 0.5 or cov > COPY_WORDS: out.append((i, cov, round(ratio, 2)))
+    if not out and cited and len(lw) > LONG_WORDS: out.append((sorted(cited)[0], 0, 0.0))      # restated in its own words
+    return sorted(out, key=lambda x: -x[1])[:1]
+
+
+def scan_files(root):
+    seen = []
+    for g in SCAN:
+        for f in sorted(root.glob(g)):
+            rel = str(f.relative_to(root))
+            if not f.is_file() or rel in RECORD_PAGES or '/archive/' in rel or rel in seen: continue
+            seen.append(rel)
+    return seen
+
+
+def line_key(rel, line): return f'{rel}\t{hashlib.sha1(" ".join(line.split()).encode()).hexdigest()[:12]}'
+
+
+def corrections_part2_start(text_lines):
+    """CORRECTIONS.md part 1 (Albert's exact words) is a record: scan only from 'What Albert said, in our words' on."""
+    for n, l in enumerate(text_lines):
+        if l.startswith('## What Albert said, in our words'): return n
+    return len(text_lines)
+
+
+def lint_scan(root):
+    rec = records(root)
+    cache = {i: _words(t) for i, t in rec.items()}
+    found = []
+    for rel in scan_files(root):
+        lines = (root / rel).read_text(errors='ignore').splitlines()
+        start = corrections_part2_start(lines) if rel == 'memory/CORRECTIONS.md' else 0
+        for n, line in enumerate(lines, 1):
+            if n <= start: continue
+            for i, cov, ratio in copies_in(line, rec, cache):
+                found.append((rel, n, i, cov, ratio, line))
+    return found
+
+
+PTR = re.compile(r'((?:(?:PL\d+|PILOT_LESSONS \d+|[A-Z]\d{1,3})(?:,\s*)?)+) -> ([^;]*)')
+
+
+def pointer_problems(root, rec):
+    """A pointer's parenthesised check must be one the record's id really has (generated, so it cannot drift): -> [(file, line, text)]."""
+    enf = Enforcers(root); bad = []
+    for rel in scan_files(root):
+        for n, line in enumerate((root / rel).read_text(errors='ignore').splitlines(), 1):
+            for m in PTR.finditer(line):
+                ids = [i for i in ids_in(m.group(1)) if i in rec]
+                tail = re.findall(r'\(([\w .-]+)\)', m.group(2))
+                if not ids or not tail: continue
+                chk = tail[-1].strip(); allowed = set()
+                for i in ids: allowed |= {e.replace('.py', '') for e in enf.of(i)}
+                rules_only = all(re.fullmatch(r'R\d+', i) for i in ids)
+                ok = (chk == 'RULES' and rules_only) or (chk == 'no check' and not allowed) or chk in allowed
+                if not ok: bad.append((rel, n, f'{m.group(1)} -> ... ({chk}): the record has {sorted(allowed)[:4] or "no check"}'))
+    return bad
+
+
+def lint(root=ROOT, write=False):
+    root = pathlib.Path(root)
+    found = lint_scan(root)
+    bp = root / BASELINE
+    base = set(l for l in bp.read_text().splitlines() if l and not l.startswith('#')) if bp.is_file() else set()
+    if write:
+        bp.parent.mkdir(parents=True, exist_ok=True)
+        bp.write_text('# Lines that still copy a record (channel/ONE_RECORD.md); phase 2 migrates each and empties this file. file<TAB>sha1 of the line.\n'
+                      + ''.join(line_key(r, l) + '\n' for r, n, i, c, ra, l in found))
+        print(f'wrote {BASELINE}: {len(found)} lines'); return 0
+    keys = {line_key(r, l) for r, n, i, c, ra, l in found}
+    bad = [f for f in found if line_key(f[0], f[5]) not in base]
+    stale = sorted(base - keys)
+    per = {}
+    for r, n, i, c, ra, l in found: per[r] = per.get(r, 0) + 1
+    for r, n, i, c, ra, l in bad:
+        print(f'FAIL {r}:{n}: copies {i} ({c} words, overlap {ra}): {" ".join(l.split())[:90]}... -> keep a pointer: "{i} -> <12 words> (<check>)"')
+    pb = pointer_problems(root, records(root))
+    for rel, n, t in pb: print(f'FAIL {rel}:{n}: pointer names a check the record does not have: {t}')
+    for k in stale: print(f'FAIL stale baseline entry (migrated or changed; remove it with: rules.py lint --write-baseline): {k}')
+    print(f'lint: {len(found)} copying lines in {len(per)} pages, {len(found) - len(bad)} baselined, {len(bad)} new, {len(stale)} stale baseline entries, {len(pb)} pointers with a wrong check name')
+    for r, c in sorted(per.items(), key=lambda x: -x[1]): print(f'  {c:3d} {r}')
+    return 1 if bad or stale or pb else 0
+
+
+# ---------------------------------------------------------------- pointers: generated from the record
+def short_action(t, n=12):
+    t = re.sub(r'\([^()]*\)', '', clean(t)); t = re.sub(r'\s+', ' ', t).strip(' ;,.:')
+    return clip(t, n).replace(' ...', '')
+
+
+def pointer_for(i, prim, enf):
+    u = prim.get(i)
+    if u is None: return None
+    if u.kind == 'flaw': right = u.cells[3] if len(u.cells) > 3 else ''; what = short_action(right or u.text)
+    elif u.kind == 'lesson': what = short_action(u.cells[3] if len(u.cells) > 3 and u.cells[3] else u.text)
+    else: what = short_action(u.text)
+    chk = 'RULES' if re.fullmatch(r'R\d+', i) else (enf.of(i)[:1] or [''])[0].replace('.py', '')
+    return f'{i} -> {what} ({chk or "no check"})'
+
+
+def pointers(argv):
+    root = ROOT
+    units, prim, groups, order = build_model(root)
+    enf = Enforcers(root)
+    if argv and argv[0] == '--stage':
+        for u in sorted((u for u in units if u.own_id and u.stage == (argv[1] if len(argv) > 1 else '') and u.kind in ('rule', 'flaw', 'lesson')), key=lambda u: u.own_id):
+            print(pointer_for(u.own_id, prim, enf))
+        return 0
+    if not argv: print('usage: rules.py pointers <page> | --stage <stage>'); return 2
+    p = root / argv[0]
+    if not p.is_file(): print(f'no such page: {argv[0]}'); return 2
+    head, seen = '', set()
+    for line in p.read_text().splitlines():
+        if line.startswith('## '): head = line; continue
+        for i in ids_in(line):
+            if i in prim and (head, i) not in seen:
+                seen.add((head, i)); print(f'{head[:40]:40s} {pointer_for(i, prim, enf)}')
+    return 0
+
+
 def stage_text(text, name):
     key = name.lower().strip().replace(' ', '-').replace('_', '-')
     heads = [(m.start(), m.group(1)) for m in re.finditer(r'^## (.*)$', text, re.M)]
@@ -419,6 +602,8 @@ def stage_text(text, name):
 
 
 def main(argv):
+    if argv and argv[0] == 'lint': return lint(write='--write-baseline' in argv)
+    if argv and argv[0] == 'pointers': return pointers(argv[1:])
     if not argv or argv[0] not in ('build', 'check', 'stage'):
         print(__doc__); return 2
     cmd = argv[0]; target = ROOT / OUT
