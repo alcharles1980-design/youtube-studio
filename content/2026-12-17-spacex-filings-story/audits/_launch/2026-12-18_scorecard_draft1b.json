@@ -43,6 +43,7 @@
   },
   "ignored": {},
   "launched": "2026-12-18 02:08 ET",
-  "state": "launched",
-  "albert_word": null
+  "state": "rejected",
+  "albert_word": null,
+  "why": "something other than the report changed since launch (in the working tree or in a commit): content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_fact_draft1b_round1.txt, content/2026-12-17-spacex-filings-story/audits/2026-12-18_contract_check_fact_draft1b_round1.txt, content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_fact_draft1b_round1.txt, content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_review_draft1b.md, content/2026-12-17-spacex-filings-story/audits/2026-12-18_facts_check_fact_draft1b_round1.txt, evals/INBOX.md .... A reviewer writes its report and nothing else."
 }

@@ -2,3 +2,4 @@
 Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's findings, then open rows, then rows a check now catches. Each line: id -> what is still missing -> its check; the wording is in the record (`channel/ONE_RECORD.md`).
 - i073 NEW -> but here none existed, and nothing flagged it before this stage. Evidence: `brief.md` and... -> no check yet
 - i074 NEW -> but no growth thread a viewer could follow. -> no check yet
+- i076 F1 -> NEW. The card's "Before you hand off" could add "every chapter time = its... -> no check yet

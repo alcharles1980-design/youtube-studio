@@ -120,6 +120,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-17 · A third video in production pushed the generated session notes heading past line 27 on other branches' files: don't repeat a STOP that the Videos list already shows _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · ship.sh counts a cancelled run (superseded by a later push) as RED; re-run it with gh run rerun, then ship --resume. ship should ignore a cancelled run when a later run of the same event succeeded _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · The story-editor sub-agent had no shell: the main chat must run its card's checks (title.py, contract_check) after it _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · Launching two gate reviews at once makes the first one invalid (its launch files change under it): launch, finish and save one review before launching the next; review.py could exempt sibling launch files _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · review.py save logged '0 REAL' for a fact review that listed 5 REAL findings: its REAL count parser missed the fact report's format _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · An approved outline's spine (first it was NASA) can be false: the source-researcher should check every causal claim in the outline before the script, not only figures _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

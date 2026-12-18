@@ -112,6 +112,11 @@
       "what": "original source document (text extract kept in git: research/sources/texas-governor-2026-spacex-grimes-county.txt; url in claims.yaml)",
       "sha256": "0606b9560ac11d44419287e12d2f8c1bda4f7f2337f5325d972d94a240d0e5a4",
       "size": 94134
+    },
+    "sources/spacex-2009-03-31-form-d.xml": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2009-03-31-form-d.txt; url in claims.yaml)",
+      "sha256": "b873a8c7f27e53eccc2e9c3b1a01bccfd39e31173ab16e499e3c7ada6a32523b",
+      "size": 14611
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
