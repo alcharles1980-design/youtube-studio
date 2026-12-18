@@ -261,6 +261,20 @@ for r in new:
         ideas.append(f"- [ ] {day_of(r)} · {gi} {tag}")
         inbox_new.append(dict(source=f"retro {r['id']} (guardrail idea)", agent=evals.agent_of_text(gi, own), suggestion=gi.strip()[:400], flaw=(flaw_ids(gi)[:1] or ["NEW"])[0]))
 
+# (17 Dec 2026, one record per rule) a learning line must not restate a record: one that rules.py lint would flag (an id cited in a
+# long line) keeps its lesson but loses the id citations, so an automatic MEMORY line can never break `rules.py lint` / handoff_check.
+def _one_record_safe(lines):
+    try:
+        import rules as _r
+        rec = _r.records(ROOT); cache = {i: _r._words(t) for i, t in rec.items()}
+    except Exception: return lines
+    out = []
+    for ln in lines:
+        if _r.copies_in(ln, rec, cache):
+            ln = re.sub(r'\s*\(?\b(?:PILOT_LESSONS \d+|PL\d+|[A-Z]\d{1,3})\b\)?,?', '', ln)
+        out.append(ln)
+    return out
+mem_lines = _one_record_safe(mem_lines)
 if mem_lines: append_under(MEMORY, "Learnings (auto)", mem_lines, mem_keys, fuzzy=True)
 for part in (H_EXACT, H_OURS, H_NOT):
     got = [(l, w) for p_, l, w in corr_lines if p_ == part]
