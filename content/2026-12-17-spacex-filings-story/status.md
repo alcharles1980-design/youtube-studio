@@ -1,6 +1,6 @@
 # Status and checklist: The SpaceX IPO Explained Like You're 5
 
-**Now:** research gate (gate 1). **Waiting on:** Claude.
+**Now:** outline approved and read cold; the scriptwriter writes the script (gate 2). **Waiting on:** Claude.
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
@@ -17,13 +17,13 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - The showrunner ticks each box the same turn the work is done, from the stage's `handoff/` note (the evidence); status never lags the work. A cut reaches Albert only through `python3 scripts/deliver.py` (Hugging Face, media.json, pre_albert; it refuses on a FAIL).
 
 ## 0. Start
-- [ ] Branch `video/spacex-filings-story` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1)
+- [x] Branch `video/spacex-filings-story` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this "Now" line set (process step 1) (17 Dec 2026: pushed, commit 72982ac; session file sessions/active/video-spacex-filings-story.md)
 
 ## 1. Topic and research (gate 1)
-- [ ] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure of the winners, our version)
-- [ ] Top 1-2 rival videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed by our angle (rule R4)
-- [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win
-- [ ] **Albert said yes** to the topic, title A and the angle (date)
+- [~] Research gate run (`yt-video-research` skill, `pipeline/research/prevideo.py`): research/research.md filled (demand, winning titles, thumbnails, structure of the winners, our version) (17 Dec 2026: research/topics/2026-12-17_video3/REPORT.md (demand, winners, outliers, titles); prevideo.py study and research.md not run: the gate-1 report holds the evidence)
+- [x] Top 1-2 rival videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed by our angle (rule R4) (17 Dec 2026: How They Make Billions and arcane global transcripts read via NexLev; gaps fixed: dated story, cash/capex view, backlog, expansion (REPORT.md, outline.md))
+- [~] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win ([~] 18 Dec 2026: deferred to the package stage; Albert 18 Dec 01:21 ET "The title can be decided later." Candidates and lint scores: research/topics/2026-12-17_video3/REPORT.md and outline.md)
+- [x] **Albert said yes** to the topic, title A and the angle (date) **Albert (18 Dec 2026):** "Okay, outline is approved. The title can be decided later. So go ahead and proceed."
   - (Dated line, 17 Dec 2026 23:06 ET, chat) Albert chose the topic and angle, his words: "Lets go with  SpaceX, told as a company story from its own filings to present day lets also include its expansion plans and business growth etc etc". Title A is not yet chosen, so this box stays open until he picks it (scout proposals: research/topics/2026-12-17_video3/REPORT.md).
   - (Dated line, 18 Dec 2026 00:57 ET, chat) Albert: "Have we included revenue numbers and growth 7 chapters is fine too": 7 chapters kept; a revenue-growth thread added to chapters 3-6 (rows c98-c120).
 - [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget
@@ -35,9 +35,9 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3) (17 Dec 2026: 100 rows, 83 primary, 14 own sums, 3 press leads never used for a figure; evidence handoff/01-source-researcher-to-story-editor.md, audits/2026-12-17_source-researcher_*)
 
 ## 2. Story outline (gate 1b)
-- [ ] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending)
-- [ ] Structure choices recorded in outline.md and in `metadata.json` (`structure`): the codebook's words, the blueprint version, one planned change
-- [ ] A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written
+- [x] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending) (18 Dec 2026: outline.md, 7 chapters; Albert 18 Dec 01:21 ET: "Okay, outline is approved. The title can be decided later.")
+- [x] Structure choices recorded in outline.md and in `metadata.json` (`structure`): the codebook's words, the blueprint version, one planned change (18 Dec 2026: outline.md structure table and metadata.json structure (blueprint 1-company-stories.md))
+- [x] A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written (18 Dec 2026: audits/2026-12-18_outline_cold_read.md (PASS with fixes F1-F3) and _r2.md (fixes confirmed; N1 fixed in revision 3b))
 
 ## 3. Script (gates 2-3)
 - [ ] Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2)
@@ -58,6 +58,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
   (PILOT_LESSONS 72 -> no notes-only edit to script.md before the full render (no check))
   (Held by a check: `pre_albert.py` refuses reviews with a stale script sha; no box needed.)
+- [ ] **fact-checker** PL21 -> a fact a reviewer fails is re-checked at its source first; say which side was wrong (no check) (added 18 Dec 2026, pre-flight)
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
@@ -82,6 +83,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
 - [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
   (Dated line, 15 Dec 2026 ET: "25+ in the first 45 s" is a rate, 25 a minute over the opening, as `pace_check.py --opening` measures it.)
+- [ ] **art-director** PL39 -> this video's figures and words live only in its own visuals/spec.py, never in the engine's scene kinds (no check) (added 18 Dec 2026, pre-flight)
 - [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8; rule R6)
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
 - [ ] Check stills (`render_video.py --stills`, `stills_prep.py`) of every scene and each chapter break; P20, P21 -> clean cuts (contract_check)
@@ -98,6 +100,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
 - [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
 - [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
+- [ ] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight)
 - [ ] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by
   word timings; pitch jump and gap at every sentence join measured and listed in audits/; no line says a fact twice (F29)
 - [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
@@ -134,6 +137,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync
 - [ ] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below
 - [ ] Watch-and-listen review (gate 10c, optional): run, or n/a
+- [ ] **qc-inspector** PL47 -> a watch-and-listen (gate 10c) finding counts only once checked at its time in the cut (no check) (added 18 Dec 2026, pre-flight)
 - [ ] QA report (`pipeline/qa/qa_report.py content/2026-12-17-spacex-filings-story/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
 - [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/2026-12-17-spacex-filings-story <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
 - [ ] `python3 scripts/pre_albert.py content/2026-12-17-spacex-filings-story --render WORK/final.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace 15+, loudness), then stills looked at and the cut listened to, BEFORE it is sent to Albert

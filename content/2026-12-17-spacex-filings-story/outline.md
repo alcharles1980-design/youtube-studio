@@ -1,4 +1,4 @@
-# Story outline: SpaceX, told from its own filings (working title; title A is still Albert's to pick)   (gate 1b: story-editor, 18 Dec 2026, revision 2: a revenue-growth thread added for Albert's 00:57 ET note "Have we included revenue numbers and growth 7 chapters is fine too"; still BEFORE any script sentence)
+# Story outline: SpaceX, told from its own filings (working title; title A is still Albert's to pick)   (gate 1b: story-editor, 18 Dec 2026, revision 2: a revenue-growth thread added for Albert's 00:57 ET note "Have we included revenue numbers and growth 7 chapters is fine too"; revision 3, 18 Dec 2026: the outline cold read's REAL findings F1-F3 fixed, 7 chapters kept as Albert approved, see "Revision 3" at the end; still BEFORE any script sentence)
 
 Built only from `claims.yaml` (c01-c97; x01-x03 are never used), with a row id beside every number. Albert's direction
 (17 Dec 2026 23:06 ET, chat): "SpaceX, told as a company story from its own filings to present day lets also include its
@@ -26,9 +26,9 @@ How this differs from the two earlier videos (never reuse a storyline):
 | type, blueprint, version | A (company story) · `channel/blueprints/1-company-stories.md`, **version 1** |
 | hook_type | **big_number**: $19.6 billion spent on building in one quarter (c71), more than the $14.6 billion SpaceX took in (c51) |
 | order | **now_then_back**: a 30-second open on the third quarter of 2026 and a 30-second money picture, then 2002 to December 2026 in time order |
-| chapters, and where the main turn lands | **7** chapters plus the open and an ending. Main turn (the flip, chapter 3's last beat) at about 6:45 of 14:00 = **48%** |
+| chapters, and where the main turn lands | **7** chapters plus the open and an ending. Main turn (the flip, chapter 3's last beat) at about 6:35 of 13:46 spoken = **48%** (revision 3: times now follow the word budget at 155 words a minute) |
 | ending_type | **answer_callback**: the main question answered in one sentence, then the 2006 NASA line (planted in chapter 1) beside the 2026 IPO line |
-| title_formula, minutes | not chosen yet (the three options are below; Albert picks) · **14 minutes** (about 2,170 spoken words) |
+| title_formula, minutes | not chosen yet (the three options are below; Albert picks) · **about 14 minutes**: 13:46 spoken (about 2,135 words at 155 a minute), about 14:05 with the end card |
 | **The one planned change from the blueprint, and why** | **The "history parallel" beat (another company that did this before, blueprint 12:30) is replaced by a chapter on SpaceX's own expansion plans and growth, in the company's own words (chapter 6).** Why: Albert asked for the expansion plans and business growth. The ledger has no other company's figures, so a parallel would need new rows and would push the plans out. The blueprint's grade is D, so one reasoned change is welcome. |
 
 **Not counted as a change:**
@@ -46,28 +46,28 @@ How this differs from the two earlier videos (never reuse a storyline):
 - **The wrong idea most viewers hold:** that SpaceX lives on its rockets. Chapter 3 corrects it. By 2025 the rocket business
   was losing money while it paid for Starship research, and Starlink earned the profit (c27, c34, c29).
 - **A second question, opened in the money picture:** "Which of the three businesses pays for the others?" Chapter 3 answers it
-  for 2025, and chapter 5 answers it for 2026.
+  for 2025; chapter 5 shows the 2026 evidence and the ending says the answer (revision 3, F2).
 
-## Opening (0:00-1:00)
+## Opening (0:00-0:50, about 130 words)
 | Time | Beat | Spoken figure | Screen only |
 |---|---|---|---|
 | 0-10 s | **Hook (big number).** In the three months to 30 September 2026, SpaceX spent **$19.6 billion** on building (capital spending), more than the **$14.6 billion** it took in from customers that quarter (c71, c51). | $19.6 billion (c71) · $14.6 billion (c51) | "Capital spending, by segment" (c70, c71). "Building" is our plain word for capital spending; the release gives it by business only, so do not list what was built. |
-| 10-20 s | **The contrast.** In March 2006, on an atoll in the Pacific, its first rocket failed **about 30 seconds** after lift-off (c03). | about 30 seconds (c03) | Kwajalein Atoll, March 2006 (month and year only) |
+| 10-20 s | **The contrast.** In March 2006, on an atoll in the Pacific, its first rocket failed **about 30 seconds** after lift-off (c03). | about 30 seconds (c03; **the only time this figure is spoken**, revision 3, F3) | Kwajalein Atoll, March 2006 (month and year only) |
 | 20-30 s | **The main question,** out loud (above). No roadmap is read out as a list. | none | "From SpaceX's own filings, NASA and the FAA" (the credibility line) |
-| 30-60 s | **The money picture (blueprint 0:45, kept).** Three businesses: rockets, Starlink internet, and AI. In that quarter the rockets were about one dollar in eight of sales, Starlink about a third, and AI about half (c65, c64). Then the second question: "which one pays for the others?" | none (the shares are said in words, not as percentages) | 12% · 36% · 52% as three bars (c65, c64; OURS) |
+| 30-50 s | **The money picture (blueprint 0:45, kept; about 20 seconds).** Three businesses: rockets, Starlink internet, and AI. In that quarter the rockets were about one dollar in eight of sales, Starlink about a third, and AI about half (c65, c64). Then the second question: "which one pays for the others?" | none (the shares are said in words, not as percentages) | 12% · 36% · 52% as three bars (c65, c64; OURS) |
 The open holds back the rival's "rockets lost $7 million" beat (gate-1 report, rival 1): Q3's -$7 million (c55) is screen only, in chapter 5.
 
 ## Chapters
 | # | Chapter (time) | Turn (from -> to) | Bridge line in (M19) | Last line + its new picture (P20) | Opens question (re-hook) | Spoken figures (ids) |
 |---|---|---|---|---|---|---|
-| 1 | **Paid only when it worked** (2002-Sep 2008) · 1:00-3:45 | A young company signs a NASA deal that pays only for success -> three attempts fail, then the fourth reaches orbit | (the rewind) "To see how that happened, go back to 14 March 2002, when Space Exploration Technologies was incorporated, with Elon Musk as its founder." (c01, c02) | "On 28 September 2008, on the fourth try, Falcon 1 reached orbit." Picture: a timeline with three red crosses and one green tick (c06) | Orbit is not a customer, so who will pay? | about 30 seconds (c03, recalled) · $278 million (c10) · about 300 km (c04) |
-| 2 | **A customer, then a rocket that comes back** (Dec 2008-2020) · 3:45-5:15 | A rocket that worked once -> a NASA delivery service, then a rocket that lands and flies again | "But reaching orbit once pays no wages. A customer does, and a few months later NASA became one." (c12, its words "only a few months after") | "By 2026, one Falcon 9 first stage had flown 34 times." Picture: one booster with 34 flight marks (c16) | So what do you do with a rocket you can fly again and again? | $1.6 billion (c13) · 12 flights (c13) · 34 times (c16) |
-| 3 | **The dish pays** (2019-2025) · 5:15-7:30 | A rocket company -> a satellite-internet business whose profit pays while its rockets lose money (**the flip, 48%**) | "Its answer started in 2019, when SpaceX launched its first Starlink satellites, internet from space, and in 2020 it switched the service on for customers." (c18) | "In 2025 Starlink made $4.4 billion from operations, while the rocket business, paying for Starship, lost money." Picture: two 2025 bars, Starlink +$4.4bn in green and rockets -$657m in red (c29, c27) | Then why did SpaceX still need outside money? | $3.9 billion -> $11.4 billion (c30, c29; one pair) · $4.4 billion (c29) · $3.0 billion (c34) |
-| 4 | **A bigger bill, and the public pays** (2025-Jun 2026) · 7:30-9:30 | The dish can pay for the rocket -> a third business costs more than the dish earns, so SpaceX goes public | "But the prospectus SpaceX published in June 2026 held a third business, and it cost more than the dish earned." (c44, c35, c31; the 424B4 is dated 11-12 Jun, c36) | "On 15 June 2026 the deal closed, and about $85.7 billion of new cash arrived." Picture: our three-figure step, base deal $75.0bn -> $86.25bn with the extra shares -> $85.7bn received (c36, c62, c38) | What did it do with the money? | $6.4 billion (c31) · $12.7 billion (c32) · $85.7 billion (c38) |
-| 5 | **Who pays now: the third quarter of 2026** (Jul-Sep 2026) · 9:30-11:30 · **CLIMAX** | "The IPO money is a cushion" -> the dish now covers the running losses, but the building runs about $10 billion a quarter ahead of the business, paid from the IPO and the bonds | "So by the end of June SpaceX held about $100 billion in cash and marketable securities, and the next quarter shows what it did with it." (c78, c79; the CFO's words in c82 note) | "For every dollar the AI business brought in that quarter, SpaceX spent about $2.18 building it." Picture: three bars of building spend per dollar of sales: Starlink 0.29, rockets 0.91, AI 2.18 (c73) | What is all that building for? | $705 million (c66, OURS) · about $10 billion (c77, OURS) · $2.18 (c73, OURS) |
-| 6 | **What SpaceX says it is building** (Aug 2026 onward; plans to 2029) · 11:30-12:50 · **the planned change** | Sales growing fast, but spending growing faster -> what is signed (the backlog) and what is only planned, in SpaceX's own words | "But SpaceX does not spend like this without a plan, and its filings say what the plan is, and how much work is already signed." (c39, c83) | The prospectus's own words: "We expect to begin deploying our orbital AI compute satellites as early as 2028." Picture: a satellite drawn in dashed lines, a plan and not a result (c90) | Is that a strength or a risk? | $13.7 billion -> $27.1 billion (c51 quote, nine-month columns; one pair) · $28.4 billion -> $63.0 billion (c84, c83) · $51.3 billion (c50) |
-| 7 | **The other side, and what the filings do not say** (Oct-Dec 2026) · 12:50-13:35 | A growth story -> the same filings give material both ways, and some things they leave unsaid | "But the same filings can be read two ways, and they leave some questions open." | "SpaceX says it will keep to its 'stand-alone strategy and mission'." (c49 note) Picture: SpaceX alone on the timeline at 7 December 2026, with the Tesla line struck through | (the ending answers the main question) | 20.9% (c23) · 82.3% (c40) · 35 against 44 launches (c97; one pair) |
-| - | **Ending** · 13:35-14:05, then the end card 15-20 s | the main question is answered | (from chapter 7) "So, who pays for SpaceX?" | NASA's 2006 line beside the IPO's 2026 line (c10, c39) | none | none new |
+| 1 | **Paid only when it worked** (2002-Sep 2008) · 0:50-3:02 | A young company signs a NASA deal that pays only for success -> three attempts fail, then the fourth reaches orbit | (the rewind) "To see how that happened, go back to 14 March 2002, when Space Exploration Technologies was incorporated, with Elon Musk as its founder." (c01, c02) | "On 28 September 2008, on the fourth try, Falcon 1 reached orbit." Picture: a timeline with three red crosses and one green tick (c06) | Orbit is not a customer, so who will pay? | $278 million (c10) · about 300 km (c04) (revision 3, F3: the first flight is "the rocket we began with", no number) |
+| 2 | **A customer, then a rocket that comes back** (Dec 2008-2020) · 3:02-4:31 | A rocket that worked once -> a NASA delivery service, then a rocket that lands and flies again | "But reaching orbit once pays no wages. A customer does, and a few months later NASA became one." (c12, its words "only a few months after") | "By 2026, one Falcon 9 first stage had flown 34 times." Picture: one booster with 34 flight marks (c16) | So what do you do with a rocket you can fly again and again? | $1.6 billion (c13) · 12 flights (c13) · 34 times (c16) |
+| 3 | **The dish pays** (2019-2025) · 4:31-6:35 | A rocket company -> a satellite-internet business whose profit pays while its rockets lose money (**the flip, 48%**) | "Its answer started in 2019, when SpaceX launched its first Starlink satellites, internet from space, and in 2020 it switched the service on for customers." (c18) | "In 2025 Starlink made $4.4 billion from operations, while the rocket business, paying for Starship, lost money." Picture: two 2025 bars, Starlink +$4.4bn in green and rockets -$657m in red (c29, c27) | Then why did SpaceX still need outside money? | $3.9 billion -> $11.4 billion (c30, c29; one pair) · $4.4 billion (c29) · $3.0 billion (c34) |
+| 4 | **A bigger bill, and the public pays** (2025-Jun 2026) · 6:35-8:37 | The dish can pay for the rocket -> a third business costs more than the dish earns, so SpaceX goes public | "But the prospectus SpaceX published in June 2026 held a third business, and it cost more than the dish earned." (c44, c35, c31; the 424B4 is dated 11-12 Jun, c36) | "On 15 June 2026 the deal closed, and about $85.7 billion of new cash arrived." Picture: our three-figure step, base deal $75.0bn -> $86.25bn with the extra shares -> $85.7bn received (c36, c62, c38) | What did it do with the money? | $6.4 billion (c31) · $12.7 billion (c32) · $85.7 billion (c38) |
+| 5 | **The third quarter of 2026: where the money went** (Jul-Sep 2026) · 8:37-10:29 · **CLIMAX** | "The IPO money is a cushion" -> the business now covers its running losses from inside, but the building runs about $10 billion a quarter ahead of what the business brings in, and the cash pile falls by about as much (evidence only; who pays is said in the ending, revision 3, F2) | "So by the end of June SpaceX held about $100 billion in cash and marketable securities, and the next quarter shows what it did with it." (c78, c79; the CFO's words in c82 note) | "For every dollar the AI business brought in that quarter, SpaceX spent about $2.18 building it." Picture: three bars of building spend per dollar of sales: Starlink 0.29, rockets 0.91, AI 2.18 (c73) | What is all that building for? | $705 million (c66, OURS) · about $10 billion (c77, OURS) · $2.18 (c73, OURS) |
+| 6 | **What SpaceX says it is building** (Aug 2026 onward; plans to 2029) · 10:29-12:06 · **the planned change** | Sales growing fast, but spending growing faster -> three things the filings say the spending buys: work already signed, a bigger rocket that flies Starlink, and computers in orbit (revision 3, F1: three items, the rest on screen) | "But SpaceX does not spend like this without a plan, and its filings say what the plan is, and how much work is already signed." (c39, c83) | The prospectus's own words: "We expect to begin deploying our orbital AI compute satellites as early as 2028." Picture: a satellite drawn in dashed lines, a plan and not a result (c90) | Is that a strength or a risk? | $13.7 billion -> $27.1 billion (c99, c98; one pair) · $28.4 billion -> $63.0 billion (c84, c83; one pair) |
+| 7 | **What could go wrong, in the filings' own words** (Oct-Dec 2026) · 12:06-13:14 | A growth story told in SpaceX's own plans -> the same filings name what could go wrong, and a merger with Tesla is weighed and then dropped -> SpaceX goes on "stand-alone", with three questions its filings leave open (revision 3: a real turn) | "But the same filings also list what could go wrong." (c41) | "What the filings do not say: who that one customer is, how the IPO money is split, and why the Tesla talks ended." Picture: three open boxes on a filing page, each holding one question (c23, c39, c49) | So, who has paid for SpaceX? | 20.9% (c23) · 82.3% (c40) · 35 against 44 launches (c97; one pair) |
+| - | **Ending** · 13:14-13:46, then the end card 15-20 s | the main question is answered | (from chapter 7) "So, who pays for SpaceX?" | NASA's 2006 line beside the IPO's 2026 line (c10, c39) | none | none new |
 
 **The revenue-growth thread (revision 2; one chart that grows across four chapters).** A viewer should be able to say how
 big SpaceX's sales are, how fast they grew, and which business grew. It is told in three places, plus the opening:
@@ -75,9 +75,9 @@ big SpaceX's sales are, how fast they grew, and which business grew. It is told 
 |---|---|---|---|
 | Open (0-10 s) | the latest quarter's sales | $14.6 billion (c51) | - |
 | Ch. 3, beat 3 (just before the flip) | **the business grows, 2023-2025, by segment** (SpaceX's own businesses, before xAI) | Starlink $3.9bn -> $11.4bn (c30, c29; one pair) | Chart by year: Starlink sales $3.9bn / $7.6bn / $11.4bn (c30, c29); Starlink operating income $0.47bn / $2.0bn / $4.4bn (c30, c29); rockets sales $3.6bn / $3.8bn / $4.1bn (c28, c27); "2.9 times" (c68, OURS) |
-| Ch. 4, beat 1 (right after the recast line, said once) | **the group total**, now with xAI and X counted in | none new (the voice says "sales grew every year, but in 2025 the group lost money from operations", c26) | Group sales $10.4bn / $14.0bn / $18.7bn (c25, c24; labelled "recast to include xAI and X", c44); "1.8 times in two years" (c69, OURS); AI's 2025 sales $3.2bn (c31); **pending row R6: about 34% a year, OURS** |
-| Ch. 5, beat 1 | **the present day**: the quarter and the nine months | none new (the chapter's three stay $705m, about $10bn, $2.18) | Q3 $14.6bn, up 161% from $5.6bn (c51); the mix as the opening's bars (c64, c65); **pending rows R6:** nine months $27.1bn vs $13.7bn and by segment: Starlink $12.8bn vs $8.2bn, AI $10.9bn vs $2.3bn, rockets $3.3bn vs $3.3bn (quotes in c51, c53, c54, c52) |
-| Ch. 6, beat 0 (opens the chapter) | **growth against spend**: sales almost doubled, building spend rose about three and a half times | $13.7bn -> $27.1bn, nine months 2025 -> 2026 (c51 quote; one pair) | Building spend, nine months: $13.8bn -> $48.1bn (c71 quote); **pending rows R6: OURS 3.5 times; OURS sales +97%** |
+| Ch. 4, beat 1 (right after the recast line, said once) | **the group total**, now with xAI and X counted in | none new (the voice says "sales grew every year, but in 2025 the group lost money from operations", c26) | Group sales $10.4bn / $14.0bn / $18.7bn (c25, c24; labelled "recast to include xAI and X", c44); "1.8 times in two years" (c69, OURS); AI's 2025 sales $3.2bn (c31); about 34% a year (c112, OURS) |
+| Ch. 5, beat 1 | **the present day**: the quarter and the nine months | none new (the chapter's three stay $705m, about $10bn, $2.18) | Q3 $14.6bn, up 161% from $5.6bn (c51); the mix as the opening's bars (c64, c65) |
+| Ch. 6, beat 0 (opens the chapter) | **growth against spend**: sales almost doubled, building spend rose about three and a half times | $13.7bn -> $27.1bn, nine months 2025 -> 2026 (c99, c98; one pair) | Building spend, nine months: $13.8bn -> $48.1bn (c107, c106); "3.5 times" (c119, OURS); "sales +97%" (c115, OURS); by segment, nine months 2026 vs 2025: Starlink $12.8bn vs $8.2bn (c102, c103; +57%, c117), AI $10.9bn vs $2.3bn (c104, c105; 4.8 times, c118), rockets $3.3bn vs $3.3bn (c100, c101; +2%, c116). Revision 3: the nine-month segment view moves here from ch. 5 (said once, where the pair is spoken). |
 Why the group total waits for chapter 4: the 2023-2025 group figures include xAI and X (c44), which the story meets only in
 chapter 4. Chapter 3 therefore shows SpaceX's own segments; chapter 4 adds the group line straight after the recast sentence,
 so the recast is still said once.
@@ -89,13 +89,13 @@ showrunner or scout to put in brief.md.
    spend).
 2. How it got here, each step dated: the failed launches, the NASA deals, reusable rockets, Starlink, xAI and the IPO ->
    chapters 1 to 4.
-3. What it is spending on and planning next, what is signed and what is only planned, and what the filings do not say ->
-   chapters 5, 6 and 7.
+3. What it is spending on and planning next, what is signed and what is only planned, what could go wrong and what the filings
+   do not say -> chapters 5, 6 and 7.
 
 **Our own data (the exhibit):**
 - **The segment chart, chapters 3 to 6 (the revenue-growth thread above).** It has 2023-2025 by segment (c27, c28, c29, c30,
   c31), the recast group total (c24, c25), Q3 2026 by segment (c52-c56), the nine months against a year earlier (pending R6),
-  and capital spending by segment (c32, c70, c71).
+  and capital spending by segment (c32, c70, c71); the nine months against a year earlier now have rows (c98-c107, c115-c119).
 - **The dated timeline, chapters 1, 2 and 4.** It is built from FAA, NASA and SEC records (c01, c03-c07, c09, c12, c14-c18,
   c35, c37).
 - Chapter 7 brings the timeline back.
@@ -103,26 +103,29 @@ showrunner or scout to put in brief.md.
 **Our own sums (each shown step by step):**
 - money picture: c64, c65;
 - chapter 3: c68 on screen (Starlink 2.9 times);
-- chapter 4: c69 on screen (group 1.8 times), and the proposed group growth a year (R6); **c62** (it settles "75 against
+- chapter 4: c69 on screen (group 1.8 times); **c62** (it settles "75 against
   86": $75.0bn base, c36; $86.25bn gross, c62; $85.675bn net, c38) and c63 on screen;
 - chapter 5: **c66** (the climax sum, equal to the filing's own total), **c76 -> c77**, c82, c72, **c73**;
-- chapter 6: the proposed nine-month sales growth and building-spend growth (R6), and c85.
+- chapter 4: c112 (34% a year) on screen;
+- chapter 6: c115 (+97%), c119 (3.5 times), c116-c118 (by segment), and c85.
 
 **Midpoint flip (48%):** the rocket company had become a satellite-internet business that builds its own rockets. Starlink made
 $4.4bn in 2025 while the rocket business lost money paying for Starship (c29, c27, c34).
-**Climax:** chapter 5. The dish covers the running costs ($705m left over in nine months, c66). The building is paid from outside
-money: about $10bn a quarter beyond what the business brought in (c77).
-**Fair counterpoint (R5):** chapter 7 sets out the case each way from the filings alone. No outside opinion is quoted, because
-none has a row.
+**Climax:** chapter 5 shows the evidence: $705m left over in nine months once Starlink's profit met the other losses (c66), and
+building about $10bn a quarter beyond what the business brought in (c77), with the cash pile down by about as much (c82). The
+words "who pays" (Starlink's customers; shareholders and lenders) are said only in the ending (revision 3, F2).
+**Fair counterpoint (R5):** chapter 7 gives the good news in one sentence, then what could go wrong, from the filings alone. No
+outside opinion is quoted, because none has a row.
 
 ## Chapter detail (**bold** = spoken figure; any other number is screen only)
 
-### Chapter 1. Paid only when it worked (2002-Sep 2008) · about 2:45, 350 words
+### Chapter 1. Paid only when it worked (2002-Sep 2008) · about 2:12, 340 words
 Setbacks are told as attempts, with the cost (M20).
 1. **Start.** SpaceX was incorporated on 14 March 2002 in Delaware (c01). Musk is its founder, and is today its CEO, chief
    technical officer and chairman (c02; say "today", because the row dates from 2026).
-2. **Attempt one, March 2006, Kwajalein Atoll.** The first Falcon 1 failed **about 30 seconds** into flight; the FAA put it down to
-   a fuel leak (c03). Cost: no orbit, on the first try. Say the month and year only (c03 note).
+2. **Attempt one, March 2006, Kwajalein Atoll.** This is the rocket we began with: the voice says so and gives no figure (the
+   "about 30 seconds" of c03 is spoken once only, in the hook; revision 3, F3). The FAA put the failure down to a fuel leak (c03).
+   Cost: no orbit, on the first try. Say the month and year only (c03 note).
 3. **The deal, August 2006.** NASA signed its first funded commercial cargo agreement (COTS) with SpaceX on 18 August 2006 (c09).
    It was worth **$278 million**, "to be paid in increments upon successful milestone completion" (c10).
    **PLANT for the ending:** NASA paid only when each step worked. Put the quoted words on screen.
@@ -138,7 +141,8 @@ Setbacks are told as attempts, with the cost (M20).
 
 ### Chapter 2. A customer, then a rocket that comes back (Dec 2008-2020) · about 1:30, 230 words
 1. **The customer.** On 23 December 2008, "only a few months after" that flight, NASA gave SpaceX a cargo contract worth **$1.6
-   billion** for **12 flights** to the space station with its Dragon capsule (c12, c13).
+   billion** for **12 flights** to the space station with its Dragon capsule (c12, c13). One line keeps the "who pays" thread
+   moving (cold read F8): NASA now paid for deliveries, not for milestones (c13 against c10).
 2. **Screen:** in all, NASA paid SpaceX $396 million under the earlier milestone deal (c11).
 3. **Milestones, one line each:**
    - Falcon 9 first flew on 4 June 2010 (c14).
@@ -188,79 +192,79 @@ Setbacks are told as attempts, with the cost (M20).
    no amounts given for each (c39).
 5. **Screen:** $25bn of bonds sold on 26 June 2026, to repay a bridge loan (c45, c46, c63 OURS).
 
-### Chapter 5. Who pays now: the third quarter of 2026 · about 2:00, 300 words · CLIMAX
+### Chapter 5. The third quarter of 2026: where the money went · about 1:52, 290 words · CLIMAX
+**Revision 3 (F2):** this chapter shows the evidence and never says who pays. No sentence here has a payer as its subject with
+"pays" or "paid for" ("Starlink pays...", "shareholders pay..."); the payers are named only in the ending.
 1. **Sales.** $14.6bn in the quarter, up 161% from $5.6bn a year earlier (c51; recalled from the hook, so screen).
    The mix is the opening picture again (c64, c65). Voice, no figure: AI's sales grew fastest, Starlink's kept climbing and the
-   rockets' stood still.
-   Screen, once rows R6 exist: the nine months to September against a year earlier, $27.1bn vs $13.7bn, and by segment
-   (quotes in c51, c52, c53, c54). The spoken version of this comparison is chapter 6's opening.
+   rockets' stood still. (The nine-month comparison is chapter 6's, revision 3.)
    Screen: the rocket business lost $7m (c55). That figure was the rival's beat; we only show it.
-2. **Who pays the running costs (our sum).** Over the nine months to September, Starlink made $5.2bn from operations. That was
-   more than the rocket and AI losses put together, $1.2bn + $3.3bn. **$705 million** was left, which matches the filing's own
-   total (c59, c60, c61, c66 OURS, c58).
-   Screen: AI made an operating profit in the third quarter for the first time in the figures SpaceX has published, after $1.2bn
-   of Cursor share-based pay in its costs (c57). Say "for the first time in the figures it has published".
-3. **Who pays for the building (our sum).**
+2. **The running costs (our sum).** Over the nine months to September, Starlink made $5.2bn from operations; the rockets lost
+   $1.2bn and AI lost $3.3bn (screen). Put together, **$705 million** was left, which matches the filing's own total (c59, c60,
+   c61, c66 OURS, c58).
+   Screen only (revision 3b, N1; spoken once, in ch. 7 beat 1): AI made an operating profit in the third quarter for the first
+   time in the figures SpaceX has published, after $1.2bn of share-based pay for Cursor, an AI coding company SpaceX bought in
+   August, in its costs (c57, c47). The voice says nothing about it here; the words it would have used go to walking through
+   the $705m sum, so the chapter stays at 290 words and no time changes.
+3. **The building (our sum).**
    - The quarter's building spend was $19.6bn, 84% of it on AI (c71, c72; recalled, so screen).
    - Cash from the business was $9.6bn (c76 OURS, screen).
-   - The gap was **about $10 billion** (c77 OURS), paid from the IPO and bond money.
-   - The check: cash plus marketable securities fell by $10.15bn in the quarter (c82 OURS, screen).
+   - The gap was **about $10 billion** (c77 OURS).
+   - The check: cash plus marketable securities, the money raised in June among it, fell by $10.15bn in the quarter (c82 OURS,
+     screen; c78, c79, c80, c81). The voice: "and the cash pile fell by about as much".
    **Never say "cash fell from $93.5bn to $51.3bn" (c80 note).**
 4. **Per dollar.** For every dollar of AI sales, SpaceX spent **$2.18** building (c73 OURS). Screen: Starlink $0.29, rockets
-   $0.91. This is the last line and picture.
-5. **The main question answered here, in one line:** the dish now pays the running costs, and shareholders and lenders pay for
-   the building.
+   $0.91. This is the last line and picture; the re-hook is "What is all that building for?"
 
-### Chapter 6. What SpaceX says it is building · about 1:20, 320 words · THE PLANNED CHANGE
+### Chapter 6. What SpaceX says it is building · about 1:37, 250 words · THE PLANNED CHANGE
 Everything here is said as SpaceX's plan or expectation ("SpaceX says...", "aims"), never as our prediction.
+**Revision 3 (F1):** the tension, then three plan items, one per picture. The voice tells them as one line of thought (signed work
+pays for itself; the rocket carries the dish; the AI spend points to orbit), never as a list. Everything else is on the item's
+screen panel, at most three lines a panel, not read out.
 0. **Growth against spend (the tension; opens the chapter, after the bridge).** In the first nine months of 2026, sales almost
-   doubled, from **$13.7 billion to $27.1 billion** against the same months of 2025 (c51 quote, nine-month columns; one spoken
-   pair). Spending on building grew faster. Screen: $13.8bn -> $48.1bn over the same months (c71 quote), "about 3.5 times"
-   and "sales +97%" (OURS, rows R6). Then: what is that spending meant to buy? The plan follows.
-1. **Signed work (growth that already exists).** The backlog, work contracted but not yet done, grew from **$28.4 billion** at
-   the end of 2025 to **$63.0 billion** at the end of September 2026 (c84, c83).
-   Screen: 2.2 times (c85, OURS); about 67% is expected within a year (c83).
-2. **Rockets.**
-   - Starship Flight 14, in the third quarter, was its first orbital flight and its first paying mission, carrying 26 of the new
-     Starlink satellites (c87; the release gives no date).
-   - V3 is designed for 100 tonnes, with an aim to cut the cost of reaching orbit by 99% or more (c88, screen).
-   - A new spaceport, Starbase, Louisiana, is aiming for a first launch in 2029 (c91).
-3. **Starlink.**
-   - 13.6 million consumer subscribers, up from 7.2 million a year earlier, each paying $69 a month on average against $83 a year
-     earlier (c86, screen). Say in words that subscribers grew while revenue per user fell.
-   - A deal to buy 800 MHz spectrum for Starlink Mobile, closing in the first half of 2027 (c95).
-4. **AI.**
-   - Cursor, bought on 14 August 2026 at an implied $60bn, paid in shares (c47, screen; never "paid $60bn in cash").
-   - 1.7 GW of computing capacity (c94, screen) and $14.1bn of cloud contracts (c96, screen).
-   - On 1 December, a lease with an Apollo-managed fund for AI chip equipment of up to **$51.3 billion**, at about 8.28% (c50).
-   - Terafab, a chip plant: the Texas Governor announced a first phase of more than $16.8bn and 3,000 jobs in Grimes County (c92;
-     say "Texas announced"). The prospectus describes it with Tesla, aiming at "1 terawatt per year of compute hardware" (c93).
-   - Orbital AI computing satellites "as early as 2028" (c90). This is the last line and picture.
+   doubled, from **$13.7 billion to $27.1 billion** against the same months of 2025 (c99, c98; one spoken pair). Spending on
+   building grew faster. Screen: $13.8bn -> $48.1bn over the same months (c107, c106), "about 3.5 times" (c119, OURS) and
+   "sales +97%" (c115, OURS); the segment bars from the growth-thread table. Then: what is that spending meant to buy?
+1. **Work already signed.** The backlog, work contracted but not yet done, grew from **$28.4 billion** at the end of 2025 to
+   **$63.0 billion** at the end of September 2026 (c84, c83).
+   Panel: 2.2 times (c85, OURS); about 67% expected within a year (c83); $14.1bn of cloud contracts signed in Q2 (c96).
+2. **A bigger rocket that flies the dish.** Starship Flight 14, in the third quarter, was its first orbital flight and its first
+   paying mission, carrying the new, bigger Starlink satellites (c87; the release gives no date; say no count).
+   Panel: 26 Starlink V3 satellites (c87); V3 designed for 100 tonnes, aiming to cut the cost to orbit by 99% or more (c88);
+   Starbase, Louisiana, first launch aimed for 2029 (c91).
+3. **Computers in orbit.** Most of the building money goes to AI (recalled from ch. 5, no figure), and the plan ends in orbit:
+   orbital AI computing satellites "as early as 2028" (c90). This is the last line and picture.
+   Panel (before the last line): a lease for AI chip equipment of up to $51.3bn at about 8.28% (c50); 1.7 GW of computing
+   (c94); Terafab, a chip plant, "Texas announced" a first phase of more than $16.8bn (c92).
+**Taken out of the voice in revision 3:** Cursor (now a screen note in ch. 5, c47; never "paid $60bn in cash"), subscribers and
+revenue per user (c86: said in words in ch. 7), the spectrum deal (c95: the ending's "what to watch"), Terafab's terawatt quote
+(c93), the Apollo lease's spoken $51.3bn (c50: panel only).
 
-### Chapter 7. The other side, and what the filings do not say · about 0:45, 185 words
-Give the case each way in one breath per side, and keep the filings' own words.
-- **For (screen figures):**
-  - Starlink's quarterly operating profit was $2.4bn, against $1.2bn a year earlier (c56).
-  - AI had its first profitable quarter in the published figures (c57).
-  - The backlog grew 2.2 times (c85).
-- **Against:**
-  - One customer the filing does not name was **20.9%** of 2025 revenue (c23; never guess who).
-  - Musk holds about **82.3%** of the votes, and the prospectus itself lists dependence on him as a risk (c40, c41).
-  - SpaceX flew **35** launches in the quarter against **44** a year before (c97).
-  - Screen: revenue per Starlink user is falling (c86).
-- **Settled (dated, no more than the 8-K says):**
-  - A board committee was formed to weigh a combination with Tesla (announced 20 Oct, c48).
-  - On 7 Dec the parties were "unable to reach agreement on price and other terms" and the committee was dissolved (c49).
-  - The 180-day lock-up's last release was 8 Dec; the share counts are "up to", with no dollar figure (c42; never the press's
-    $102bn, x02).
-- **Not in the filings (said plainly):**
-  - how much of the IPO money goes to each use (c39);
-  - who Customer A is (c23);
-  - why the Tesla talks ended, beyond "price and other terms" (c49);
-  - any SpaceX figure for Terafab: Texas gave that one (c92);
-  - the date of Flight 14 (c87 note).
+### Chapter 7. What could go wrong, in the filings' own words (Oct-Dec 2026) · about 1:08, 175 words
+**Revision 3 (F1, and cold read F4):** a real turn, not a balance sheet. Setback: the filings' own warnings. Decision: a board
+committee weighs a merger with Tesla. Result: no deal; SpaceX goes on "stand-alone", and three questions stay open. Keep the
+filings' own words.
+1. **The good news, one sentence, no spoken figure (R5).** Starlink's quarterly profit kept growing and AI turned its first
+   profit in the published figures. Screen: Starlink Q3 operating profit $2.4bn against $1.2bn a year earlier (c56); AI's first
+   profitable quarter (c57); backlog 2.2 times (c85).
+2. **The setback: what the filings themselves warn of.**
+   - One customer the filing does not name was **20.9%** of 2025 revenue (c23; never guess who).
+   - Musk holds about **82.3%** of the votes, and the prospectus itself lists dependence on him as a risk (c40, c41).
+   - SpaceX flew **35** launches in the quarter against **44** a year before (c97, note).
+   - In words, no figure: Starlink's subscribers grew while what each one pays fell (c86).
+3. **The decision and its result (dated, no more than the 8-K says).**
+   - On 20 October a board committee was formed to weigh combining with Tesla (c48).
+   - On 7 December the parties were "unable to reach agreement on price and other terms", the committee was dissolved, and SpaceX
+     goes on stand-alone (c49, its note's words "stand-alone strategy and mission").
+   - Screen: the 180-day lock-up's last release was 8 December; share counts "up to", no dollar figure (c42; never the press's
+     $102bn, x02).
+4. **The last line: what the filings do not say.** Who that one customer is (c23), how the IPO money is split between its uses
+   (c39), and why the Tesla talks ended, beyond "price and other terms" (c49). Picture: three open boxes on a filing page.
+   Screen footnote only: no SpaceX figure for Terafab (Texas gave it, c92); no date for Flight 14 (c87 note).
+   Re-hook into the ending: "So, who has paid for SpaceX?"
 
-### Ending · about 0:30, 70 words, then the end card
+### Ending · about 0:33, 85 words, then the end card
+**Revision 3 (F2):** the only place the main question is answered out loud.
 1. **The answer in one sentence (the scriptwriter words it):**
    - first NASA paid, and only when each step worked;
    - from 2020 Starlink's customers paid, and by 2026 Starlink covered the running losses of the rockets and AI;
@@ -268,7 +272,8 @@ Give the case each way in one breath per side, and keep the filings' own words.
      c66, c77, c90).
 2. **Dated "what to watch" (one breath):**
    - 12 June 2027, when all of Musk's shares leave lock-up (c43);
-   - the first half of 2027, when the spectrum deal is due to close (c95);
+   - the first half of 2027, when a deal to buy airwaves for Starlink's phone service is due to close (c95; first mentioned here
+     since revision 3);
    - the next quarterly results, whose date SpaceX has not yet announced (c51 note; check before upload).
 3. **Last image (the callback to chapter 1's plant):** NASA's 2006 words, "to be paid in increments upon successful milestone
    completion" (c10), beside the prospectus's 2026 words, "to fund our growth strategy" (c39). Say them once, with no comment.
@@ -306,7 +311,10 @@ packaging stage's question. Our view: these three titles keep the company as the
 
 ## Checks before writing (story-editor, manual: no shell in this session, see the handoff)
 - [x] Every chapter turns (from -> to named) and has at most three spoken figures. Chapter 7's "35 against 44" counts as one pair;
-      so do chapter 3's "$3.9bn to $11.4bn" and chapter 6's "$13.7bn to $27.1bn" (revision 2).
+      so do chapter 3's "$3.9bn to $11.4bn" and chapter 6's "$13.7bn to $27.1bn" (revision 2). Revision 3: ch. 1 has two
+      ($278m, 300 km), ch. 6 two pairs (no spoken $51.3bn).
+- [x] No figure is spoken twice and the main answer is spoken once (revision 3: "about 30 seconds" in the hook only; the payers
+      named in the ending only).
 - [x] Revenue and growth (revision 2): the opening's quarter, chapter 3's segment growth 2023-2025, chapter 4's group total
       (after the recast line), chapter 5's quarter and nine months, chapter 6's growth against spend. Pending rows: R6.
 - [x] Every chapter has a bridge line in, and a last line that carries a new picture. The bridges are "but", "so" or
@@ -318,23 +326,25 @@ packaging stage's question. Our view: these three titles keep the company as the
 - [x] The three "after watching" lines (proposed; brief.md is still the template), our data and our sums each have their place.
 - [x] The structure choices are copied to `metadata.json` `structure`, with exactly one planned change.
 - [x] Neutral on Musk; no predictions (plans said as SpaceX's); no advice.
-- [x] Word budget: 14 minutes x 155 = about 2,170 words. Draft about 2,600, then cut restatements first.
+- [x] Word budget (revision 3, F1): every time in the chapter table is the words at 155 a minute, so words and seconds agree.
+      The script's final cut must land within about 5% of each chapter's words, or the flip moves.
 
-  | Part | Words |
-  |---|---|
-  | Open and money picture | 130 |
-  | Ch. 1 | 350 (was 380) |
-  | Ch. 2 | 230 (was 240) |
-  | Ch. 3 | 320 (was 300; the growth chart beat) |
-  | Ch. 4 | 315 (was 300; the group line) |
-  | Ch. 5 | 300 |
-  | Ch. 6 | 320 (was 280; growth against spend) |
-  | Ch. 7 | 185 (was 200) |
-  | Ending | 70 |
-  Revision 2 keeps the draft total at about 2,220 before cuts (was 2,200) and the runtime at about 14 minutes: the growth
-  thread adds about 75 spoken words, paid for by chapters 1, 2 and 7; its yearly values are screen only.
-- [ ] The chapter count is 7: the template says 3-6, and video 2 ran 7. If the fresh read finds it too dense, merge chapter 7
-      into chapter 6's end (the counterpoint) and move the "settled" lines to the ending.
+  | Part | Words | Time | Runs |
+  |---|---|---|---|
+  | Open and money picture | 130 | 0:50 | 0:00-0:50 |
+  | Ch. 1 | 340 (was 350; the repeated 30 seconds gone) | 2:12 | 0:50-3:02 |
+  | Ch. 2 | 230 | 1:29 | 3:02-4:31 |
+  | Ch. 3 | 320 | 2:04 | 4:31-6:35 (the flip at 6:35) |
+  | Ch. 4 | 315 | 2:02 | 6:35-8:37 |
+  | Ch. 5 | 290 (was 300; the answer line gone) | 1:52 | 8:37-10:29 |
+  | Ch. 6 | 250 (was 320; three items) | 1:37 | 10:29-12:06 |
+  | Ch. 7 | 175 (was 185; a turn) | 1:08 | 12:06-13:14 |
+  | Ending | 85 (was 70; carries the answer alone) | 0:33 | 13:14-13:46 |
+  | Total | 2,135 | 13:46 | then the end card, about 14:05 |
+  The flip: 6:35 / 13:46 = 395 s / 826 s = 47.8%, about **48%** (pre-flip words 1,020 of 2,135). Draft at most about 2,500,
+  then cut restatements first.
+- [x] The chapter count is 7, as Albert approved ("7 chapters is fine too", 18 Dec 2026 00:57 ET). The cold read's merge
+      suggestion (F4) is not taken; chapter 7 has its own turn instead (revision 3).
 - [ ] A fresh agent reads this outline and names the main question, each chapter's turn and the ending (status.md section 2;
       the showrunner launches it).
 
@@ -365,3 +375,21 @@ packaging stage's question. Our view: these three titles keep the company as the
    it, the chart shows Starlink and rockets by year plus the group total line, with no AI bars before 2025.
 
 - (Dated note, 18 Dec 2026, showrunner) The growth rows asked for above now exist: c98-c107 (nine-month revenue by segment and capex), c108-c111 (AI and group revenue by year), OURS c112-c120 (34.1%/yr 2023-25, +97.5% nine months, capex 3.47x). Cite these in the script.
+
+## Revision 3 (18 Dec 2026, story-editor): the outline cold read's findings
+Source: `audits/2026-12-18_outline_cold_read.md`. Albert approved the outline and kept 7 chapters (18 Dec 2026 00:57 ET).
+- (18 Dec 2026) **F1 REAL, fixed.** Ch. 6 cut from 320 to 250 words: the growth-against-spend tension, then three items (the
+  backlog, Starship flying Starlink, orbital compute); everything else on three small screen panels, and Cursor, subscribers,
+  spectrum and the terawatt quote moved or dropped (listed under ch. 6). Ch. 7 given a turn (warnings -> the Tesla committee ->
+  no deal, stand-alone) ending on what the filings do not say, 175 words. Every time in the chapter table re-computed from the
+  words at 155 a minute: 2,135 words, 13:46 spoken, the flip at 6:35 = 48%.
+- (18 Dec 2026) **F2 REAL, fixed.** Ch. 5's answer line removed and its title and beat names changed; ch. 5 shows $705m, about
+  $10bn and the cash fall as evidence, with no payer named. The ending alone says who paid.
+- (18 Dec 2026) **F3 REAL, fixed.** "About 30 seconds" is spoken in the hook only; ch. 1 says "the rocket we began with".
+- (18 Dec 2026) F4 cosmetic: not merged (Albert keeps 7); answered by ch. 7's turn. F8 safe-but-noted: one line added in ch. 2
+  (NASA now paid for deliveries). F5, F6, F7: left to the scriptwriter (F5: "AI, a business it bought this year" is a clause
+  worth adding; F7: the recast stays one sentence).
+- (18 Dec 2026) The R6 placeholders are replaced by the new rows (c98-c107, c112, c115-c119).
+- (18 Dec 2026, revision 3b) **N1 REAL, fixed** (`audits/2026-12-18_outline_cold_read_r2.md`): AI's first operating profit
+  (c57) is now screen only in ch. 5 and spoken once, in ch. 7 beat 1, where it serves the good-news side. Ch. 5 stays at 290
+  words (the freed words go to the $705m sum), so no time and no flip percentage changes.

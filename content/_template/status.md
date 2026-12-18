@@ -56,6 +56,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
   (PILOT_LESSONS 72 -> no notes-only edit to script.md before the full render (no check))
   (Held by a check: `pre_albert.py` refuses reviews with a stale script sha; no box needed.)
+- [ ] **fact-checker** PL21 -> a fact a reviewer fails is re-checked at its source first; say which side was wrong (no check) (added 18 Dec 2026, pre-flight)
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
@@ -80,6 +81,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
 - [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
   (Dated line, 15 Dec 2026 ET: "25+ in the first 45 s" is a rate, 25 a minute over the opening, as `pace_check.py --opening` measures it.)
+- [ ] **art-director** PL39 -> this video's figures and words live only in its own visuals/spec.py, never in the engine's scene kinds (no check) (added 18 Dec 2026, pre-flight)
 - [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8; rule R6)
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
 - [ ] Check stills (`render_video.py --stills`, `stills_prep.py`) of every scene and each chapter break; P20, P21 -> clean cuts (contract_check)
@@ -96,6 +98,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
 - [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
 - [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
+- [ ] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight)
 - [ ] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by
   word timings; pitch jump and gap at every sentence join measured and listed in audits/; no line says a fact twice (F29)
 - [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
@@ -132,6 +135,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync
 - [ ] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below
 - [ ] Watch-and-listen review (gate 10c, optional): run, or n/a
+- [ ] **qc-inspector** PL47 -> a watch-and-listen (gate 10c) finding counts only once checked at its time in the cut (no check) (added 18 Dec 2026, pre-flight)
 - [ ] QA report (`pipeline/qa/qa_report.py content/<folder>/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
 - [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
 - [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace 15+, loudness), then stills looked at and the cut listened to, BEFORE it is sent to Albert
