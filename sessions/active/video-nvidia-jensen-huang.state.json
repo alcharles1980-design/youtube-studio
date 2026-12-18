@@ -23,7 +23,6 @@
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
     "[asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]",
     "[asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]",
-    "[asked 18 Dec 2026] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard 85+ and fact integrity PASS; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here) Albert (18 Dec 2026, no): \"Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rule of 5 review rounds without my additional approval\" [video spacex-filings-story] [blocks: now]",
     "[not asked yet; raised 11 Dec 2026] (cadence) Publishing rhythm: two long videos a week on two fixed days (which days, what time?) until ten are public, or one long video and three Shorts? [blocks: first-upload]",
     "[not asked yet; raised 11 Dec 2026] (financial-promotion-check) Which country’s rules for promoting financial products apply to you? Have you checked them, and do you publish as yourself or as a company? [blocks: first-upload]",
     "[asked 13 Dec 2026] (pilot-thumbnail-a) Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”? [video buffett-real-engine] [blocks: first-upload]",
@@ -128,7 +127,7 @@
       "stage": "4. Script cold review (gate 4)",
       "who": "agent",
       "held": false,
-      "next": "Albert said no on 18 Dec 2026: rework, then ask again. His words: \"Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rule of 5 review rounds without my addition...",
+      "next": "Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three \"after watching\" lines answered from the script alone; what is ours named; nothing that reads as advice; saved i...",
       "command": "python3 scripts/engine.py next"
     }
   ],
