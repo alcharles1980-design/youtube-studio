@@ -7,6 +7,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 |---|---|---|---|---|
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
+| [The SpaceX IPO Explained Like You're 5](2026-12-17-spacex-filings-story/) | 0. Start | Branch `video/spacex-filings-story` made and pushed (the push is the claim: channel/ENGINE.md section 3) and s... | showrunner | 0 / 94 / 0 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -101,28 +102,27 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (rights-reread) May the rights register’s first four rows be re-read every 90 days, or when a licence page changes? [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]
-- Which topic starts next? The launch order says #31: The SpaceX IPO Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
 - 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictures (gates 6-7b)): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done
-- (later, in order: 12 more approval(s) of his on the videos above; each video's `status.md` lists them)
+- (later, in order: 22 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 
-## Next topics (launch order, `channel/CONTENT_GUIDE.md` section 6): 15 not started
+## Next topics (launch order, `channel/CONTENT_GUIDE.md` section 6): 14 not started
 | Order | # | Pillar | Title |
 |---|---|---|---|
-| 1 | 31 | A | The SpaceX IPO Explained Like You're 5 |
-| 2 | 16 | C | How Bernie Madoff Stole $65 Billion, Explained Like You're 5 |
-| 3 | 1 | A | How BlackRock Controls $10 Trillion, Explained Like You're 5 |
-| 4 | 33 | A | Berkshire After Buffett, Explained Like You're 5 |
-| 5 | 10 | C | How Lehman Brothers Broke the World, Explained Like You're 5 |
-| 6 | 2 | A | How Costco Makes Money Selling $1.50 Hot Dogs |
-| 7 | 32 | B | How Sam Altman Built OpenAI, Explained Like You're 5 |
-| 8 | 3 | C | How Enron Fooled Wall Street, Explained Like You're 5 |
+| 1 | 16 | C | How Bernie Madoff Stole $65 Billion, Explained Like You're 5 |
+| 2 | 1 | A | How BlackRock Controls $10 Trillion, Explained Like You're 5 |
+| 3 | 33 | A | Berkshire After Buffett, Explained Like You're 5 |
+| 4 | 10 | C | How Lehman Brothers Broke the World, Explained Like You're 5 |
+| 5 | 2 | A | How Costco Makes Money Selling $1.50 Hot Dogs |
+| 6 | 32 | B | How Sam Altman Built OpenAI, Explained Like You're 5 |
+| 7 | 3 | C | How Enron Fooled Wall Street, Explained Like You're 5 |
+| 8 | 34 | A | The ENTIRE History of Apple in 15 Minutes |
 
 ## Brakes and settings (`ops/engine.json`)
-- Videos in production (an open box before the package stage): **1** of 2 allowed.
+- Videos in production (an open box before the package stage): **2** of 2 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
 - Spend logged for 2026-12: **$5.78** (brake at $40 a month, $5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").

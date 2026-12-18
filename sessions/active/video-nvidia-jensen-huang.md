@@ -10,7 +10,7 @@ Status: blocked
 
 ## This video (from its status.md through scripts/engine.py)
 - 2026-12-14-nvidia-jensen-huang: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_che...
-- (other videos: 1; `python3 scripts/state.py show`)
+- (other videos: 2; `python3 scripts/state.py show`)
 
 ## Blockers / needs Albert (this video first; what blocks work now first)
 - [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]

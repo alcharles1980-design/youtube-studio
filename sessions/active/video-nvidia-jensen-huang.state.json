@@ -121,6 +121,14 @@
       "held": true,
       "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_check...",
       "command": ""
+    },
+    {
+      "folder": "2026-12-17-spacex-filings-story",
+      "stage": "0. Start",
+      "who": "agent",
+      "held": false,
+      "next": "Branch `video/spacex-filings-story` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this \"Now\" line set (process step 1)",
+      "command": "bash scripts/session.sh start"
     }
   ],
   "schedules": [
