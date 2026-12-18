@@ -343,7 +343,8 @@ try:
     added = 0; idea_ids = {}
     for it in inbox_new:
         if DRY:
-            if not any(evals._norm(r["suggestion"]) == evals._norm(it["suggestion"]) for r in evals._inbox_rows()): added += 1
+            # the same test inbox_add uses (18 Dec 2026: the dry run counted a row the real run skips by flaw id, so handoff_check never passed)
+            if evals.match_existing(it["suggestion"], it["flaw"])[1] not in ("words", "flaw"): added += 1
             continue
         rid = evals.inbox_add(**it)
         if rid: added += 1
