@@ -1712,3 +1712,17 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
   stale_after: '2027-01-15'
   note: 'Table row: "Starlink consumer ARPU ($ per month) $69 $66 $83 $67 $84" (Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025). "Fell" is true only against a year earlier: say "lower than a year before".'
+- id: c132
+  fact: What the AI segment (xAI and X, acquired Feb 2026) sells, as the prospectus describes it - ads on its X platform, and "AI solutions and infrastructure" (subscriptions, data licensing, API access to Grok models), to consumers and businesses.
+  says: []
+  used_in: [outline]
+  value: null
+  unit: null
+  as_of: '2026-06-11'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; MD&A, Components of Results of Operations, Revenue - AI
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: AI segment generates revenue from (i) the sale of ad products displayed on its X platform, and (ii) providing AI solutions and infrastructure, which includes subscription-related offerings, data licensing arrangements, and API access to Grok models. Both services are offered to consumer and enterprise customers.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Quote checked word for word against the saved text (lines 5386-5388; only line breaks differ). as_of is the prospectus date (as c02), not 2025-12-31 as proposed - the segment was acquired in Feb 2026, so this describes it as filed. Definition in the same file (line 311): the AI segment "includes our AI compute, Grok, and X". No split of sales between advertising and the rest is spoken. Not spoken yet: when draft 3i speaks it, set says to the exact spoken words (proposed: "Its sales come from advertising on X, and from subscriptions, data deals and access to its Grok AI models") and used_in to [script]. Proposed spoken place: chapter 4, after "What made the difference was the AI business."'
