@@ -117,6 +117,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-17 · learn.py wrote a MEMORY line citing an id that broke rules.py lint, found by the new handoff_check: automatic writers must pass the same checks as hand edits _(process/handoff-ready, unknown)_
 - 2026-12-17 · A launch-order topic can go stale (SpaceX 'IPO explained' after the IPO happened): re-check every planned topic against today's news at gate 1 _(video/topic-3-research, unknown)_
 - 2026-12-17 · NexLev tool output starts with a summary line before the JSON: strip it before saving a .json or the pre-commit jq check blocks the commit _(video/topic-3-research, unknown)_
+- 2026-12-18 · a rule added to other pages must be a one-line pointer to its record (rules.py lint), never a copy; run rules.py lint before ship _(rule/five-review-rounds, unknown)_
+- 2026-12-18 · make a rule change in its own worktree while a review runs: review.py save rejects a review when another file in the video worktree changed _(rule/five-review-rounds, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
