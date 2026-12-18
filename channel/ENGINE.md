@@ -144,7 +144,7 @@ the channel exists; until then the board says nothing can be uploaded) · `start
 `last_policy_check` and `last_demand_scan` with their intervals. These are starting values (13 Dec 2026): Albert
 changes them by saying so; record it in `memory/DECISIONS.md`.
 
-(Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ET: "Lets make a standing rule of 5 review rounds without my additional approval"): the limit is now **5 scored rounds**, then Albert decides, for every scored review (cold, viewer, pictures, opening): `max_fix_rounds` 5 in `ops/engine.json`. Rounds 4 and 5 run without asking him; from the sixth, `scripts/review.py launch` refuses without his word. Where this page says 3 rounds, read 5.)
+- R11 -> 18 Dec 2026: at most 5 scored rounds, then Albert decides (RULES)
 
 ## 7. Running without anyone watching (off until Albert switches it on)
 A scheduled task can run one pass a day: it opens a fresh session, so the prompt must stand alone:
