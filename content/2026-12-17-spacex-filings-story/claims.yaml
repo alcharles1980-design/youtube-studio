@@ -577,7 +577,7 @@ claims:
 # ---------------------------------------------------------------- 6. After the IPO: debt, Cursor, Apollo, Tesla
 - id: c45
   fact: SpaceX sold 25 billion dollars of bonds in five series on 26 June 2026 (7.0 + 6.0 + 6.0 + 2.5 + 3.5bn; 5.35% to 6.65%; due 2031 to 2056), to repay a bridge loan.
-  says: ["In late June it also sold bonds", "SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes", "along with the buyers of its bonds"]
+  says: ["Later that month, it also sold bonds", "SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes", "along with the buyers of its bonds"]
   used_in: [script]
   value: 7000000000
   unit: USD
