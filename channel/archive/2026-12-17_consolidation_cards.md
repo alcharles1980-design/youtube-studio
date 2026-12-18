@@ -1,6 +1,6 @@
 # Consolidation archive, part 2: the cards and memory pages, 17 Dec 2026 (one record per rule; channel/ONE_RECORD.md)
 
-Every line below was replaced on its page by pointer lines (`<id> -> <action> (<check>)`), by a shorter line with no copied record text, or (in `learning/agents/`, which `python3 scripts/evals.py cards --write` generates) by the new pointer-shaped card lines. It is copied here BYTE FOR BYTE from the page as it stood on origin/main (d6cd249), with its old line number, so no history is lost (Albert: do not overwrite existing rules, only improve and add). Format: `<line number> | <the old line, exactly>`; the part after the first ` | ` is the line. Same format and same check as `channel/archive/2026-12-17_consolidation.md` (`tests/test_one_record.py`, against `git show d6cd249:<file>`). `.claude/CLAUDE.md` is not migrated here: Albert edits that file, so its one line stays in the baseline.
+Every line below was replaced on its page by pointer lines (`<id> -> <action> (<check>)`), by a shorter line with no copied record text, or (in `learning/agents/`, which `python3 scripts/evals.py cards --write` generates) by the new pointer-shaped card lines. It is copied here BYTE FOR BYTE from the page as it stood on origin/main (d6cd249), with its old line number, so no history is lost (Albert: do not overwrite existing rules, only improve and add). Format: `<line number> | <the old line, exactly>`; the part after the first ` | ` is the line. Same format and same check as `channel/archive/2026-12-17_consolidation.md` (`tests/test_one_record.py`, against `git show d6cd249:<file>`). `.claude/CLAUDE.md` line 39 was migrated on 17 Dec 2026 21:00 ET, so the baseline is empty.
 
 ## .claude/agents/art-director.md
 
@@ -198,3 +198,9 @@ Every line below was replaced on its page by pointer lines (`<id> -> <action> (<
 ## projects/youtube-studio/STATE.md
 
 34 | - **Video 2, NVIDIA** (`content/2026-12-14-nvidia-jensen-huang`, topic 11, "Jensen Huang's Three Bets: How NVIDIA Grew 31 Times"): script draft 5d scored 87 with the fact check and the viewer test PASS, but that took SEVEN scored rounds against the rule "at most 3 rounds, then Albert decides"; an agent closed gate 4, and the engine now holds it open until Albert decides (ask `script-gate4-rounds`). One notes-only finding is left in Sources. Opening test v4 (hook only) was sent to Albert on 14 Dec and waits for his yes. Then: lines, body voice in joined passages (trial V13, standard only on his word), pictures re-timed, render.
+
+## .claude/CLAUDE.md
+
+Archived verbatim, so the gate order in it is the old line's wording and not a rule: the gate order is in channel/QUALITY_STANDARD.md [stage-order: archived copy, correction 17 Dec 2026].
+
+39 | - **Content quality:** `channel/QUALITY_STANDARD.md` is the minimum standard for every video and every piece of content (Albert, 13 Dec 2026). Follow its gates in order: script cold review, picture cold review, R13 voice with four takes picked together, opening test for Albert, then the full render. Write every new flaw into `channel/SCRIPT_FLAWS.md` and `channel/PILOT_LESSONS.md` the same session. Benchmark: `channel/BENCHMARK.md` (pilot v6); how to match it first time: `channel/FIRST_CUT.md`; seam and hold check before every render (`pipeline/qa/seam_stills.py`).

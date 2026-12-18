@@ -21,6 +21,8 @@ the files read, changes no file. (`show` and the bundle may print the live time 
                                               the one hand-set field: writes the Objective (and Current task) lines of this branch's session
                                               file (under the notes heading), then regenerates. Albert's rule: every reply opens with
                                               `Objective: ... | Task: ...`, read from that file.
+  python3 scripts/state.py objective "<objective>" --task "<task>" --next "<exact command>"   also writes the Next step line of the notes
+  python3 scripts/state.py next "<exact command>" [--branch B]   only the Next step line (what a newcomer runs first; never a <placeholder>, never the bare `state.py show`)
   python3 scripts/state.py bundle [--full] [--project P] [--out F] [--external]   the handoff bundle (scripts/handoff.sh calls this).
   python3 scripts/state.py slug [BRANCH]      the one slug rule: '/' and ' ' become '-' (same as .claude/hooks/lib.sh).
   python3 scripts/state.py scan FILE...       the key scan used by the bundle (patterns: .githooks/secret-patterns.txt); exit 1 and name the file.
@@ -365,7 +367,7 @@ def check(branch=None):
     return 1
 
 
-def set_objective(objective, task, branch=None):
+def set_objective(objective, task, branch=None, next_step=None):
     """The one hand-set field. Edits the Objective (and Current task) lines under the notes heading of this branch's session file, then regenerates."""
     f = facts(branch)
     sf = SESSIONS / (slug(f['branch']) + '.md')
@@ -376,7 +378,8 @@ def set_objective(objective, task, branch=None):
         if re.search(rf'^{key}:[^\n]*$', text, re.M): return re.sub(rf'^{key}:[^\n]*$', lambda m: line, text, count=1, flags=re.M)
         return line + '\n' + text
     if task: body = put(body, 'Current task', task)
-    body = put(body, 'Objective', objective)
+    if next_step: body = put(body, 'Next step', next_step)
+    if objective: body = put(body, 'Objective', objective)
     write(branch, notes=body)      # the session file first,
     write(branch)                  # then everything that reads it (state.json)
     return 0
@@ -455,7 +458,7 @@ def inbox_line():
     return 'evals inbox: not available (python3 scripts/evals.py inbox --count did not answer)'
 
 
-def show(fetch=False, branch=None):
+def show(fetch=False, branch=None, bundle=False):
     f = facts(branch)
     here = f['branch']
     today = clock.today()
@@ -472,9 +475,10 @@ def show(fetch=False, branch=None):
     if objective_missing(f): W.append(f'branch {here} has no objective or task written: run {OBJ_CMD}')
     for m in f['stops']: W.append('STOP: ' + short(m, 150))
     if not (SESSIONS / (slug(here) + '.md')).exists(): W.append(f'no session file for branch {here}: run python3 scripts/state.py write')
-    vw = voice_warning()
-    if vw: W.append(vw)
-    W.append('automatic checks on GitHub are not read here: run bash scripts/ci_status.sh (red = unknown until you do)')
+    if not bundle:      # machine-local lines (this computer's ~/.claude voice copy, GitHub's checks) mean nothing to the AI that reads a bundle elsewhere
+        vw = voice_warning()
+        if vw: W.append(vw)
+        W.append('automatic checks on GitHub are not read here: run bash scripts/ci_status.sh (red = unknown until you do)')
     L.append(f'WHERE WE ARE  {clock.stamp()}  branch {here}  last commit {commit}' + (f' ({ctime})' if ctime and ctime not in commit else ''))
     L.append(f'Objective: {short(session_fields(f)["objective"], 160)}')
     nxt = f['next']
@@ -594,6 +598,35 @@ def asks_for_bundle():
     return '\n'.join(L) + '\n'
 
 
+def trim_status(text, stop_boxes, keep_words):
+    """Cut a video's status page to about keep_words WITHOUT losing what a newcomer must act on (cold-start review, 17 Dec 2026: a plain cut from the top dropped
+    the section that holds the first open box and the STOP). Always kept: the header, the section with the first open box, every section holding a STOP's box.
+    Dropped first: finished sections (every box ticked), then sections with no box (answers, files, spend), then later open sections from the end.
+    A dropped section leaves its heading and a one-line pointer. -> the new text (the same text when nothing more can be dropped)."""
+    box_rx = re.compile(r'^\s*- \[( |x|X)\]', re.M)
+    pieces = re.split(r'(?m)^(?=## )', text)
+    head, secs = pieces[0], pieces[1:]
+    info = []
+    for s in secs:
+        bx = box_rx.findall(s); info.append(dict(text=s, open=' ' in bx, boxes=bool(bx), keep=False, dropped=False))
+    first_open = next((i for i, x in enumerate(info) if x['open']), None)
+    if first_open is not None: info[first_open]['keep'] = True
+    for sb in stop_boxes:
+        key = ' '.join(sb.split())[:60]
+        for x in info:
+            if key and key in ' '.join(x['text'].split()): x['keep'] = True
+    def total(): return words(head) + sum(words(x['text']) for x in info)
+    order = [i for i, x in enumerate(info) if x['boxes'] and not x['open']] + [i for i, x in enumerate(info) if not x['boxes']] + [i for i in range(len(info) - 1, -1, -1) if info[i]['open']]
+    for i in order:
+        if total() <= keep_words: break
+        x = info[i]
+        if x['keep'] or x['dropped'] or '\n[cut: ' in x['text']: continue
+        title = x['text'].splitlines()[0]
+        why = 'finished, every box ticked' if x['boxes'] and not x['open'] else ('no box in it' if not x['boxes'] else 'a later open section; the first open step and any STOP are above')
+        x['text'] = title + f'\n[cut: {why}; read it in the status page]\n\n'; x['dropped'] = True
+    return head + ''.join(x['text'] for x in info)
+
+
 def bundle(full=False, project='youtube-studio', out=None, external=False, budget=BUNDLE_WORDS):
     if project and not (ROOT / 'projects' / project).is_dir():
         sys.exit(f'handoff: no project folder projects/{project}. Known: ' + ', '.join(sorted(p.name for p in (ROOT / 'projects').iterdir() if p.is_dir())))
@@ -615,7 +648,7 @@ def bundle(full=False, project='youtube-studio', out=None, external=False, budge
     prompt = read('continuity/BOOTSTRAP_PROMPT.md') or 'MISSING: continuity/BOOTSTRAP_PROMPT.md'
     buf = io.StringIO()
     import contextlib
-    with contextlib.redirect_stdout(buf): show(False)
+    with contextlib.redirect_stdout(buf): show(False, bundle=True)
     parts.append(('TAKE-OVER INSTRUCTIONS (read first)', prompt.strip() + '\n', 'continuity/BOOTSTRAP_PROMPT.md'))
     parts.append(('STATE NOW (generated by `python3 scripts/state.py show`)', buf.getvalue(), 'generated'))
     parts.append(('OPEN ASKS: what Albert has been asked and has not answered', asks_for_bundle(), 'ops/asks.yaml'))
@@ -684,6 +717,11 @@ def bundle(full=False, project='youtube-studio', out=None, external=False, budge
         over = words(text) - budget
         keep_words = max(200, w - over - 60)
         if keep_words >= w: break
+        if r.endswith('/status.md'):      # a status page is cut by section, never from the top: the open step and the STOP stay
+            nb = trim_status(b, [x['box'] for x in f['stop_items'] if x['video'] == r.split('/')[1] and x['box']] + [v['box'] for v in f['videos'] if v['folder'] == r.split('/')[1] and v['box']], keep_words)
+            if nb == b: fixed.add(r); continue
+            parts[i] = (t, nb, r); keep_cut.append(f'CUT: {r} lost its finished sections (the open step and any STOP are kept): {words(b)} to {words(nb)} words; read {r}')
+            text = assemble(); continue
         toks = b.split(' ')      # cut on whole lines: keep lines until the kept word count is reached
         lines, kept, n = b.splitlines(), [], 0
         for line in lines:
@@ -713,10 +751,13 @@ def main(a):
     if cmd == 'show': return show('--fetch' in rest, branch)
     if cmd == 'write': return write(branch)
     if cmd == 'check': return check(branch)
-    if cmd == 'objective':
-        positional = [x for i, x in enumerate(rest) if not x.startswith('--') and (i == 0 or rest[i - 1] not in ('--task', '--branch'))]
-        if not positional or not positional[0].strip(): print(f'usage: {OBJ_CMD}'); return 1
-        return set_objective(positional[0].strip(), (opt('--task') or '').strip(), branch)
+    if cmd in ('objective', 'next'):
+        positional = [x for i, x in enumerate(rest) if not x.startswith('--') and (i == 0 or rest[i - 1] not in ('--task', '--branch', '--next'))]
+        if not positional or not positional[0].strip(): print(f'usage: {OBJ_CMD} [--next "<exact command>"]   or   python3 scripts/state.py next "<exact command>"'); return 1
+        nxt = positional[0].strip() if cmd == 'next' else (opt('--next') or '').strip()
+        if nxt and re.search(r'<[^>\n]+>', nxt): print('state: a next step must be a real command or file, not a <placeholder>.'); return 1
+        if cmd == 'next': return set_objective(None, '', branch, nxt)
+        return set_objective(positional[0].strip(), (opt('--task') or '').strip(), branch, nxt or None)
     if cmd == 'slug': print(slug(rest[0] if rest else branch_now())); return 0
     if cmd == 'bundle': return bundle('--full' in rest, opt('--project') or 'youtube-studio', opt('--out'), '--external' in rest)
     if cmd == 'scan':

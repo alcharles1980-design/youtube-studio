@@ -43,6 +43,13 @@ except Exception: print('')" 2>/dev/null)
     chk "no urgent learning items"             "[ $U -ne 3 ]"
     END_CMD=$(adapter session_end)
     if [ -n "$END_CMD" ]; then chk "repo's own hand-off check ($END_CMD)" "(cd '$ROOT' && bash -c \"$END_CMD\" >/dev/null 2>&1)"; fi
+    # the one HANDOFF-READY check (17 Dec 2026, Albert 21:00 ET): state, engine, pm, rules, evals, session, bundle, docs, pushed. It writes no tracked file (C9).
+    # state and clean are already checked above/below, so they are skipped here; during a ship (SHIP_RUNNING=1) "pushed" is skipped because ship pushes next.
+    if [ -f "$ROOT/scripts/handoff_check.py" ]; then
+      HC_OUT=$(python3 "$ROOT/scripts/handoff_check.py" --root "$ROOT" --skip state,clean 2>&1); HC_RC=$?
+      chk "HANDOFF-READY (python3 scripts/handoff_check.py)" "[ $HC_RC -eq 0 ]"
+      [ $HC_RC -ne 0 ] && echo "$HC_OUT" | grep -E 'FAIL|NOT handoff' | sed 's/^/      /'
+    fi
     chk "nothing uncommitted"                 "[ -z \"\$(git -C '$ROOT' status --porcelain -- . ':!sessions/ledger' ':!sessions/logs')\" ]"
     # the ledger is an untracked work log (sessions/ledger is git-ignored); where it is still tracked, `end` does not write it, so a clean tree stays clean
     git -C "$ROOT" check-ignore -q "sessions/ledger/$SLUG.csv" 2>/dev/null && ledger session_end_manual "missing=$MISS"

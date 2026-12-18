@@ -694,7 +694,24 @@ def waiting_line(q, today=None):
         d = 'asked ' + day(q['asked'])
         if today: n = (today - q['asked']).days; d += f", {n} day{'' if n == 1 else 's'}"
     else: d = 'not asked yet' + (f"; raised {day(q['raised'])}" if q.get('raised') else '')
-    return f"[{d}] " + (f"({q['id']}) " if q['id'] else '') + q['text']
+    return f"[{d}] " + (f"({q['id']}) " if q['id'] else '') + q['text'] + (f" -> clears a STOP{' on ' + q['video'][11:] if q.get('video') else ''}: {q['clears']}" if q.get('clears') else '')
+
+
+STOP_CLEARED_BY = {      # who ends each kind of STOP (cold-start review, 17 Dec 2026: a listed ask must read as blocking, with who clears it)
+    'status-behind-the-work': 'Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files)',
+    'approval-without-words': 'Albert gives his own words; an agent records them with python3 scripts/approve.py record',
+    'month-budget': 'Albert decides (lifts or keeps the brake)', 'video-budget': 'Albert decides (lifts or keeps the brake)', 'wip-limit': 'Albert decides, or an agent finishes a video',
+}
+
+
+def mark_stop_asks(queue, items, asks):
+    """An open ask that LISTS a current STOP blocks work now, whatever its `blocks:` field says. Sets blocks='now' and `clears` (who ends the STOP); keeps the order."""
+    for q in queue:
+        if q['kind'] != 'ask': continue
+        for i in items:
+            if i['level'] == 'STOP' and listed_ask(i, asks) == q['id']:
+                q['blocks'] = 'now'; q['clears'] = STOP_CLEARED_BY.get(i['code'], 'Albert decides'); break
+    return sorted(queue, key=lambda x: (BLOCKS.index(x['blocks']), x['since'] is None, x['since'] or datetime.date.max, x['asked'] is None, x['id'] or x['video']))
 
 
 def snapshot():
@@ -714,11 +731,13 @@ def snapshot():
     queue_albert = albert_queue(albert)
     # Which topic comes next is Albert's to say (PRODUCTION_PROCESS step 0b) unless he has told the engine to follow the launch order.
     ask_topic = queue[0] if queue and len(wip) < s['wip_limit'] and not s['start_without_asking'] else None
-    return dict(settings=s, videos=vids, queue=queue, started=sorted(started), wip=len(wip), month=month, spent=spent,
+    snap = dict(settings=s, videos=vids, queue=queue, started=sorted(started), wip=len(wip), month=month, spent=spent,
                 formula=dict(eli5=eli5, of=len(upcoming)), albert=albert, queue_albert=queue_albert, ask_topic=ask_topic,
                 to_ask=[(v['folder'], t) for v in vids for t in v.get('albert_to_ask', [])],
                 albert_later=sum(v.get('albert_later', 0) for v in vids),
                 ready_to_upload=[v['folder'] for v in vids if v.get('upload_open') and v['sec'] >= 10])
+    snap['queue_albert'] = mark_stop_asks(queue_albert, brake_items(snap)[0], load_asks())
+    return snap
 
 
 def held_by_others():
@@ -1026,7 +1045,7 @@ def brief(snap, args):
     else:
         act = next_action(snap, items=items)
         vids = [v for v in snap['videos'] if v['folder'] == act.get('folder')] if act['action'] in ('work', 'ask', 'review') else []
-        if not vids: print('engine: no video has a step an agent can do now (name a folder to read its brief anyway)'); return 1
+        if not vids: print('engine: no video has a step an agent can do now (name a folder to read its brief anyway). Example:  ' + f"python3 scripts/engine.py brief {agent_arg or 'art-director'} {snap['videos'][-1]['folder'] if snap['videos'] else '<folder>'}"); return 1
     v = vids[0]; m = mv[v['folder']]
     folder = CONTENT / v['folder']
     L = [f"# Brief: {v['title']} ({v['folder']})", f"Stage: {v['stage']}   Agent: {v.get('agent') or agent_for(v['stage'], v.get('box', ''))}"]
@@ -1128,7 +1147,9 @@ def main(a):
         if held: print('HELD BY ANOTHER AGENT (video/ branches on the remote with work not yet in main): ' + ', '.join(f'{k} (last commit {v})' for k, v in sorted(held.items())))
         if note: print('NOTE:', note)
         print('WAITING ON ALBERT NOW (blocks-now first, then oldest first):' + ('' if snap['queue_albert'] or snap['ask_topic'] else ' nothing'))
-        for q in snap['queue_albert']: print('  - ' + waiting_line(q, _today()) + (f" (video {q['video']})" if q['video'] else '') + f" [blocks: {q['blocks']}]")
+        for q in [x for x in snap['queue_albert'] if x['blocks'] == 'now']: print('  - ' + waiting_line(q, _today()) + (f" (video {q['video']})" if q['video'] else '') + f" [blocks: {q['blocks']}]")
+        _rest = sum(x['blocks'] != 'now' for x in snap['queue_albert'])
+        if _rest: print(f"  ({_rest} more that do not block work now: python3 scripts/state.py show, or ops/asks.yaml)")
         if snap['ask_topic']: print(f"  - which topic starts next (the launch order says #{snap['ask_topic']['id']}: {snap['ask_topic']['title']})")
         if snap['albert_later']: print(f"  (later, in order: {snap['albert_later']} more approval(s) of his)")
         for i in items: print(f"{i['level']}: {i['message']}")

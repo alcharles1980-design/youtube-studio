@@ -213,7 +213,7 @@ if [ -n "$SESSION_CMD" ]; then loud "SHIP_SESSION_CMD is set: the end-of-session
 elif [ -f scripts/session.sh ]; then SESSION_CMD="bash scripts/session.sh end"
 else echo "ship: scripts/session.sh is not in this copy: the end-of-session checks were NOT run"; fi
 if [ -n "$SESSION_CMD" ]; then
-  bash -c "$SESSION_CMD" || soft "the end-of-session checks failed (above). Fix what they list, commit, ship again: $SESSION_CMD"
+  SHIP_RUNNING=1 bash -c "$SESSION_CMD" || soft "the end-of-session checks failed (above). Fix what they list, commit, ship again: $SESSION_CMD"
   step_clean "the end-of-session checks" "$SESSION_CMD"
 fi
 

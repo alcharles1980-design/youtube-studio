@@ -51,7 +51,7 @@ sec() { # sec <title> <file> [max lines]
   for f in channel/ENGINE.md channel/VALUE.md channel/EVIDENCE.md data/SOURCES.md channel/TEAM.md evals/README.md channel/GROWTH.md channel/LAUNCH.md channel/POLICY.md content/BOARD.md channel/PRODUCTION_PROCESS.md channel/QUALITY_STANDARD.md channel/PACKAGING.md channel/CONTENT_GUIDE.md channel/BENCHMARK.md channel/FIRST_CUT.md channel/PILOT_LESSONS.md channel/RULES.md channel/SCRIPT_FLAWS.md channel/CHECKLIST.md channel/POLICY.md; do
     [ -f "$ROOT/$f" ] && sec "Content standard: $f (minimum for every video and post)" "$ROOT/$f" 400
   done
-  python3 "$ROOT/scripts/learn.py" >/dev/null 2>&1 || true
+  # (read-only: the bundle never runs learn.py for real; run it yourself at the end of a task)
   sec "Open learning items (fix urgent ones first)" "$ROOT/learning/QUEUE.md" 60
   sec "Decisions (never re-decide)" "$ROOT/memory/DECISIONS.md"
   sec "Learnings and gotchas" "$ROOT/memory/MEMORY.md"

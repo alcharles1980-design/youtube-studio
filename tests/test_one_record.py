@@ -63,4 +63,12 @@ else:
         ok(n <= len(cache[page]) and cache[page][n - 1] == txt, f'archived line {page}:{n} is not byte-identical to the page at {BASE}')
         n_checked += 1
     ok(n_checked >= 30, f'the archive holds the replaced lines ({n_checked} checked)')
+# (17 Dec 2026) learn.py writes MEMORY lines that cannot break the lint: a long learning line that cites an id loses the id, keeps its lesson
+_src = (ROOT / 'scripts/learn.py').read_text()
+ok('mem_lines = _one_record_safe(mem_lines)' in _src, 'learn.py must pass automatic MEMORY lines through _one_record_safe before writing')
+_rec = rules.records(ROOT); _cache = {k: rules._words(t) for k, t in _rec.items()}
+_ln = '- 2026-12-17 · A long learning line that cites PL71 and keeps talking about render stills and stale thresholds and archive lines and more words to pass thirty words easily here now with a few more words added at the end'
+ok(rules.copies_in(_ln, _rec, _cache), 'fixture: a long id-citing learning line is a lint hit')
+_fixed = re.sub(r'\s*\(?\b(?:PILOT_LESSONS \d+|PL\d+|[A-Z]\d{1,3})\b\)?,?', '', _ln)
+ok(not rules.copies_in(_fixed, _rec, _cache) and 'render stills' in _fixed, 'stripping the id keeps the lesson and clears the lint')
 print('one record test: all good' if not fails else f'{len(fails)} failure(s)'); sys.exit(1 if fails else 0)
