@@ -1,0 +1,10 @@
+# Handoff: scriptwriter to source-researcher (18 Dec 2026, draft 3i held)
+
+1. **Done:** no draft 3i yet. The viewer test of draft 3h (audits/2026-12-18_value_review_draft3h.md, FIX FIRST) asks for one spoken sentence in chapter 4 on what the AI business sells. No row in claims.yaml supports that: c31, c44 and c111 name the segment ("xAI and X") and its figures only, and c54's note (Cursor, "new cloud services agreements") is a note on Q3 2026, not a quoted line. As the brief says, I did not edit claims.yaml or script.md (draft 3h stands, unchanged). The proposed row is in drafts/claims_proposed_draft3i.yaml (c132, 424B4 MD&A "Revenue - AI": ads on X, plus subscriptions, data licensing and API access to Grok models; no figure).
+2. **Checks run:** the proposed quote is in the saved source (research/sources/spacex-2026-06-12-424b4.txt, lines 5386-5388), checked with research/tools/norm.py: True. contract_check, ai_tells, say.py and fact_diff were not run, because the script did not change.
+3. **Open doubts:** the 424B4 is dated June 2026 and covers 2025. In Q3 2026 SI sales also include Cursor and cloud services deals (c54 note). The sentence below is worded to fit 2025, which is where chapter 4 sits.
+4. **For the next stage:** the source-researcher adds c132 (or rewords it) to claims.yaml and runs check_quotes.py. After that the scriptwriter makes draft 3i with this one sentence after "What made the difference was the AI business.": "Its sales come from advertising on X, and from subscriptions, data deals and access to its Grok AI models." Then contract_check, ai_tells, say.py --check and fact_diff 3h to 3i.
+5. **Definition of done met:** no (blocked on a ledger row; the brief says to stop here).
+6. **Suggestion:** NEW. When the source-researcher builds a ledger, add one row per business segment saying what it sells, quoted from the filing's revenue-recognition note. A viewer cannot follow "which business pays for which" without it.
+
+Boxes for the showrunner (evidence): none ticked; drafts/claims_proposed_draft3i.yaml is the evidence that the step was stopped and why.
