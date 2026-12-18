@@ -7,3 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i079 NEW -> NEW: contract_check should read a `says` list from a proposal file, so a scriptwriter... -> no check yet
 - i083 NEW -> NEW. `contract_check` could take `--says FILE`, so a scriptwriter can prove 0 FAIL without... -> no check yet
 - i084 NEW -> NEW: keep the Changes log out of script.md, because the cold reviewer reads earlier... -> no check yet
+- i095 NEW -> i083. -> no check yet
+- i096 NEW -> NEW - the approval-word check in engine.py should not fire on evidence notes in... -> no check yet
+- ... and 2 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

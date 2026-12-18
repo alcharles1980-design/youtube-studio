@@ -1,15 +1,16 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/spacex-filings-story)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "3. Script (gates 2-3): Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2)",
+  "current_task": "4. Script cold review (gate 4): Albert said no on 18 Dec 2026: rework, then ask again. His words: \"Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rul...",
   "project": "youtube-studio",
   "branch": "video/spacex-filings-story",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/engine.py next  (stage: 3. Script (gates 2-3); then do the box named there)",
+  "next_step": "Albert said no on 18 Dec 2026: rework, then ask again. His words: \"Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rule of 5 review rounds without my additional approval\". The box: Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: score...",
   "blockers": [],
   "needs_albert": [
+    "[asked 18 Dec 2026] Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard 85+ and fact integrity PASS; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here) Albert (18 Dec 2026, no): \"Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rule of 5 review rounds without my additional approval\" [video spacex-filings-story] [blocks: now]",
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
     "[asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]",
     "[asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]",
@@ -122,10 +123,10 @@
     },
     {
       "folder": "2026-12-17-spacex-filings-story",
-      "stage": "3. Script (gates 2-3)",
+      "stage": "4. Script cold review (gate 4)",
       "who": "agent",
       "held": false,
-      "next": "Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2)",
+      "next": "Albert said no on 18 Dec 2026: rework, then ask again. His words: \"Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rule of 5 review rounds without my addition...",
       "command": "python3 scripts/engine.py next"
     }
   ],
