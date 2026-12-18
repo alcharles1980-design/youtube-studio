@@ -25,6 +25,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win
 - [ ] **Albert said yes** to the topic, title A and the angle (date)
   - (Dated line, 17 Dec 2026 23:06 ET, chat) Albert chose the topic and angle, his words: "Lets go with  SpaceX, told as a company story from its own filings to present day lets also include its expansion plans and business growth etc etc". Title A is not yet chosen, so this box stays open until he picks it (scout proposals: research/topics/2026-12-17_video3/REPORT.md).
+  - (Dated line, 18 Dec 2026 00:57 ET, chat) Albert: "Have we included revenue numbers and growth 7 chapters is fine too": 7 chapters kept; a revenue-growth thread added to chapters 3-6 (rows c98-c120).
 - [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget
 - [ ] Type and blueprint named in brief.md; the blueprint's Evidence block and the rows for this type in `channel/EVIDENCE.md` read (what is proven, what is a guess)
 - [ ] The rival videos studied in step 4 coded into `research/structure/videos.csv` with the codebook (`python3 pipeline/research/structure_study.py add <file>`)

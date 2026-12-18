@@ -1279,3 +1279,322 @@ claims:
   source: None primary; gate-1 rival video used it (not a source, R9)
   kind: secondary
   retrieved: '2026-12-17'
+
+# ---------------------------------------------------------------- 11. Revenue-growth thread (added 18 Dec 2026 for the outline: nine months 2026 vs 2025, 2023-2025 growth, AI revenue 2023-2024)
+- id: c98
+  fact: 'Group revenue, nine months to 30 Sep 2026: 27.083bn dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 27083000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Condensed Consolidated Statements of Operations
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Revenue $ 14,575 $ 5,576 $ 27,083 $ 13,714
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (Statements of Operations).'
+- id: c99
+  fact: 'Group revenue, nine months to 30 Sep 2025: 13.714bn dollars (recast, includes xAI and X).'
+  says: []
+  used_in:
+  - outline
+  value: 13714000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Condensed Consolidated Statements of Operations
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Revenue $ 14,575 $ 5,576 $ 27,083 $ 13,714
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (Statements of Operations).'
+- id: c100
+  fact: Space (rockets) revenue, nine months to 30 Sep 2026.
+  says: []
+  used_in:
+  - outline
+  value: 3348000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Space 1,767 1,666 3,348 3,277
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c101
+  fact: Space (rockets) revenue, nine months to 30 Sep 2025.
+  says: []
+  used_in:
+  - outline
+  value: 3277000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Space 1,767 1,666 3,348 3,277
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c102
+  fact: Connectivity (Starlink) revenue, nine months to 30 Sep 2026.
+  says: []
+  used_in:
+  - outline
+  value: 12796000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Connectivity 5,248 3,097 12,796 8,159
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c103
+  fact: Connectivity (Starlink) revenue, nine months to 30 Sep 2025.
+  says: []
+  used_in:
+  - outline
+  value: 8159000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Connectivity 5,248 3,097 12,796 8,159
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c104
+  fact: SI (AI) revenue, nine months to 30 Sep 2026.
+  says: []
+  used_in:
+  - outline
+  value: 10939000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: SI 7,560 813 10,939 2,278
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c105
+  fact: SI (AI) revenue, nine months to 30 Sep 2025.
+  says: []
+  used_in:
+  - outline
+  value: 2278000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: SI 7,560 813 10,939 2,278
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c106
+  fact: 'Capital spending (purchases of property, plant and equipment), nine months to 30 Sep 2026: 48.069bn.'
+  says: []
+  used_in:
+  - outline
+  value: 48069000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Condensed Consolidated Statements of Cash Flows
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: (48,069) (13,846)
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Row "Purchases of property, plant, and equipment", columns nine months 2026, nine months 2025 (Statements of Cash Flows). Segment capex totals agree (Q3 release: $48,069 / $13,846).'
+- id: c107
+  fact: 'Capital spending, nine months to 30 Sep 2025: 13.846bn.'
+  says: []
+  used_in:
+  - outline
+  value: 13846000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Condensed Consolidated Statements of Cash Flows
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: (48,069) (13,846)
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Row "Purchases of property, plant, and equipment", columns nine months 2026, nine months 2025 (Statements of Cash Flows). Segment capex totals agree (Q3 release: $48,069 / $13,846).'
+- id: c108
+  fact: 'AI segment (xAI and X) revenue 2024: 2.620bn.'
+  says: []
+  used_in:
+  - outline
+  value: 2620000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, MD&A, AI segment 2024 vs 2023 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $2,620 $2,961 $(341) (11.5)%
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: AI segment table, 2024 vs 2023 (columns 2024, 2023, change, % change). AI revenue FELL 11.5% in 2024.
+- id: c109
+  fact: 'AI segment (xAI and X) revenue 2023: 2.961bn.'
+  says: []
+  used_in:
+  - outline
+  value: 2961000000
+  unit: USD
+  as_of: '2023-12-31'
+  source: SpaceX 424B4, MD&A, AI segment 2024 vs 2023 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $2,620 $2,961 $(341) (11.5)%
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: AI segment table, 2024 vs 2023 (columns 2024, 2023, change, % change). AI revenue FELL 11.5% in 2024.
+- id: c110
+  fact: 'Group revenue 2024 (recast): 14.015bn.'
+  says: []
+  used_in:
+  - outline
+  value: 14015000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, Consolidated Statements of Operations
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $18,674 $14,015 $10,387
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: Columns 2025, 2024, 2023.
+- id: c111
+  fact: 'AI segment revenue 2025: 3.201bn.'
+  says: []
+  used_in:
+  - outline
+  value: 3201000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: In 2025, our AI segment generated revenue of $3,201 million
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c112
+  fact: OURS - group revenue growth per year 2023-2025 (compound) = (18.674 / 10.387) ** 0.5 - 1 = 34.1% a year.
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: (c24 / c25) ** (1 / 2) - 1
+  value: 0.3408
+  unit: fraction a year
+  as_of: '2025-12-31'
+  note: 'Agrees with the outline (34.1%). Year by year: c113, c114. Recast group incl. xAI and X.'
+- id: c113
+  fact: OURS - group revenue growth 2024 = 14.015 / 10.387 - 1 = 34.9%.
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: c110 / c25 - 1
+  value: 0.3493
+  unit: fraction
+  as_of: '2024-12-31'
+  note: The prospectus states 34.9% itself (2024 vs 2023 table).
+- id: c114
+  fact: OURS - group revenue growth 2025 = 18.674 / 14.015 - 1 = 33.2%.
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: c24 / c110 - 1
+  value: 0.3324
+  unit: fraction
+  as_of: '2025-12-31'
+  note: The prospectus states 33.2% itself.
+- id: c115
+  fact: OURS - group revenue, nine months 2026 vs 2025 = 27.083 / 13.714 - 1 = +97.5% (about double).
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: c98 / c99 - 1
+  value: 0.9748
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: Agrees with the outline (+97%).
+- id: c116
+  fact: OURS - Space revenue, nine months 2026 vs 2025 = +2.2%.
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: c100 / c101 - 1
+  value: 0.0217
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 10-Q states 2.2%.
+- id: c117
+  fact: OURS - Starlink revenue, nine months 2026 vs 2025 = +56.8%.
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: c102 / c103 - 1
+  value: 0.5683
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 10-Q states 56.8%.
+- id: c118
+  fact: OURS - AI (SI) revenue, nine months 2026 vs 2025 = +380% (4.8 times).
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: c104 / c105 - 1
+  value: 3.802
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 10-Q states 380.2%. Includes Cursor from 14 Aug ($608m).
+- id: c119
+  fact: OURS - capital spending, nine months 2026 vs 2025 = 48.069 / 13.846 = 3.47 times.
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: c106 / c107
+  value: 3.472
+  unit: times
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Outline says 3.5x: agrees (3.47 rounds to 3.5).'
+- id: c120
+  fact: OURS - AI revenue 2025 vs 2023 = 3.201 / 2.961 - 1 = +8.1% over two years (it fell 11.5% in 2024 first).
+  says: []
+  used_in:
+  - outline
+  kind: own
+  calc: c111 / c109 - 1
+  value: 0.0811
+  unit: fraction
+  as_of: '2025-12-31'
