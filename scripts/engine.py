@@ -255,10 +255,13 @@ def gate_decision(folder, sec, new_round=False):
     kinds = [k for k, (s, _) in ROUNDS_BOX.items() if s == sec]; limit = round_limit()
     dates = {k: round_dates(folder, k) for k in kinds}
     words = decision_words(folder, sec)
-    latest = max([x for k in kinds for x in dates[k]] or [''])
     def at(w, k): return w['counts'].get(k, sum(1 for x in dates[k] if x <= w['date'].isoformat()))
     last = words[-1] if words else None
-    accepted = bool(last and last['yn'] == 'yes' and last['date'].isoformat() >= latest and all(len(dates[k]) <= at(last, k) for k in kinds))
+    # 18 Dec 2026: his yes decides the kinds that had reached the limit when he said it (`decided`); a kind of the same section still under its
+    # limit (video 3: the viewer test had 0 rounds when he accepted the script after 5 cold rounds) runs as normal and does not undo his yes.
+    decided = [k for k in kinds if last and at(last, k) >= limit] or kinds
+    latest = max([x for k in decided for x in dates[k]] or [''])
+    accepted = bool(last and last['yn'] == 'yes' and last['date'].isoformat() >= latest and all(len(dates[k]) <= at(last, k) for k in decided))
     allowed = {}
     for k in kinds:
         al = limit
@@ -269,9 +272,9 @@ def gate_decision(folder, sec, new_round=False):
             if a >= al: al = a + 1
         allowed[k] = al
     n = {k: len(dates[k]) for k in kinds}
-    blocked = [k for k in kinds if not accepted and (n[k] > limit or (n[k] == limit and not _passed(folder, k))) and n[k] >= allowed[k]]
-    rework = (not accepted) and any(n[k] >= limit and n[k] < allowed[k] for k in kinds)
-    return dict(sec=sec, kinds=kinds, rounds=n, allowed=allowed, accepted=accepted, blocked=blocked, rework=rework, word=last, box=decision_text(folder, sec), limit=limit)
+    blocked = [k for k in kinds if not (accepted and k in decided) and (n[k] > limit or (n[k] == limit and not _passed(folder, k))) and n[k] >= allowed[k]]
+    rework = any(not (accepted and k in decided) and n[k] >= limit and n[k] < allowed[k] for k in kinds)
+    return dict(sec=sec, kinds=kinds, rounds=n, allowed=allowed, accepted=accepted, blocked=blocked, rework=rework, word=last, box=decision_text(folder, sec), limit=limit, decided=decided)
 
 
 def round_check(folder, kind, new_round=False):
@@ -280,7 +283,7 @@ def round_check(folder, kind, new_round=False):
     sec = ROUNDS_BOX[kind][0]; d = gate_decision(folder, sec)
     n = d['rounds'][kind] + (1 if new_round else 0); limit = d['limit']; w = d['word']
     word = (w['date'].isoformat(), w['words']) if w else None
-    if new_round and d['accepted']: ok = False
+    if new_round and d['accepted'] and kind in d['decided']: ok = False
     elif n <= limit: ok = True
     elif new_round: ok = n <= d['allowed'][kind]
     else: ok = d['accepted'] or n <= d['allowed'][kind]
