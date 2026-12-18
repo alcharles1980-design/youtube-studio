@@ -1,0 +1,84 @@
+sentences 139, words 2193, mean 15.8, sd 5.9, short(<=5) 3, long(>=25) 8
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+   Its own filings, with NASA's and the FAA's records,
+    new money was for deliveries, so it depended on flying again and again.
+    to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule,
+   It named AI computing first, then launch and satellites,
+    is SpaceX's chief executive, its chief technical officer and the chairman of its board.
+   then NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   Raising that money was hard, and the same history says SpaceX went through financial struggles. | Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job had been. | Her answer was finding
+   One customer, which the filing does not name, brought in 20.9 percent of SpaceX's revenue in 2025. | Today Musk is SpaceX's chief executive, its chief technical officer and the chairman of its board. | The prospectus sai
+   In the first nine months of 2026, Starlink's profit more than covered the running losses of the other two businesses. | Since June 2026, it has been the shareholders who bought into the share sale, along with the buyers 
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['private']: Before any NASA money, there was private money....
+  ['steps']: The money came in steps, though....
+  ['programme']: Eventually it put in over half of the money for that program...
+  ['history']: A history of the programme published by NASA says that besid...
+  ['second', 'stage']: Soon its second stage ran into a problem controlling its rol...
+  ['capsule', 'dragon']: On 23 December 2008, NASA gave SpaceX a contract worth 1.6 b...
+  ['capsule', 'dragon']: The milestone money was helping to pay for two vehicles, the...
+  ['dragon']: Almost two years on, a Dragon capsule berthed at the space s...
+  ['stage']: By 2017, according to its prospectus, SpaceX was routinely r...
+  ['research']: It lost money in 2025, a year in which it spent 3 billion do...
+  ["group's"]: That is why the group's earlier sales look bigger than Space...
+  ['group', 'whole']: From here on, every figure we give is for the whole group....
+  ['operations', 'whole']: Even so, in the last of those years, the group as a whole lo...
+  ['earlier']: SpaceX used that money to pay off in full a bridge loan take...
+  ['during']: By our arithmetic, its spending on building ran about 10 bil...
+  ['backlog']: Customers have signed up for jobs SpaceX has been paid or pr...
+  ['board', 'committee']: Then, on 20 October 2026, SpaceX announced that its board ha...
+  ['video']: Every figure in this video comes from a dated source shown o...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.37  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 5  [ear rule: one breath; keep few]
+  distinct first words: 0.60  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors, then NASA, milestone b
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 48 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  4 (1.8 per 1k words): , keeping, , using, , handing, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spent billion dollars on; so who has paid; who has paid for; has paid for spacex; from billion dollars to; billion dollars to billion; shares to the public; in the third quarter; the first nine months; first nine months of; quarter on its own
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  In late June it also sold bonds.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
