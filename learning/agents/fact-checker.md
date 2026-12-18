@@ -4,5 +4,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i075 N19 -> have contract_check list every spoken claim word drawn from a row's quote beside the... -> no check yet
 - i088 NEW -> contract_check should compare each card's words with its row's "fact" and flag a scope... -> no check yet
 - i092 NEW -> have contract_check compare every card label that claims attribution ("", "THEIR WORDS") with its... -> no check yet
+- i094 NEW -> when fact_diff shows 0 gone / 0 new and only the Screen sha changed... -> no check yet
 - i001 N20 -> check: golden:contract_check/n20a
 - i007 NEW -> check: test:tests/check_repo.py
