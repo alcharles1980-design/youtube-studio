@@ -1,0 +1,1052 @@
+Second Quarter 2007 Quarterly Launch Report                                                                                                   1
+
+
+Introduction
+The Second Quarter 2007 Quarterly Launch Report features launch results from the first quarter
+of 2007 (January-March 2007) and forecasts for the second quarter of 2007 (April-June 2007) and
+the third quarter of 2007 (July-September 2007). This report contains information on worldwide
+commercial, civil, and military orbital and commercial suborbital space launch events. Projected
+launches have been identified from open sources, including industry references, company
+manifests, periodicals, and government sources. Projected launches are subject to change.
+This report highlights commercial launch activities, classifying commercial launches as one or
+both of the following:
+• Internationally-competed launch events (i.e., launch opportunities considered
+  available in principle to competitors in the international launch services market);
+• Any launches licensed by the Office of Commercial Space Transportation of the Federal
+  Aviation Administration under 49 United States Code Subtitle IX, Chapter 701 (formerly the
+  Commercial Space Launch Act).
+
+
+
+
+Contents
+First Quarter 2007 Highlights . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .2
+Vehicle Use . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .3
+Commercial Launch Events by Country . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Commercial vs. Non-commercial Launch Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Orbital vs. Suborbital Launch Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+Launch Successes vs. Failures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+Payload Use . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+Payload Mass Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+Commercial Launch Trends . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .7
+Commercial Launch History . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .8
+Special Report: 10th Annual Commercial Space Transportation Conference . . . . . . . . . . . .SR-1
+Appendix A: First Quarter 2007 Orbital and Suborbital Launch Events . . . . . . . . . . . . . . . .A-1
+Appendix B: Second Quarter 2007 Projected Orbital and Suborbital Launch Events . . . . . .B-1
+Appendix C: Third Quarter 2007 Projected Orbital and Suborbital Launch Events . . . . . . . .C-1
+
+
+
+
+  Cover (photo courtesy of Carleton Bailie for United Launch Alliance, copyright © 2007): A
+  United Launch Alliance Delta 2 vehicle lifts off from Cape Canaveral Air Force Station
+  (CCAFS) in Florida on February 17, 2007 carrying the five-satellite THEMIS science mission
+  on behalf of NASA.
+Second Quarter 2007 Quarterly Launch Report                                                            2
+
+
+ First Quarter 2007 Highlights
+ On January 11, China demonstrated a major new military space capability, successfully testing
+ an anti-satellite weapon that destroyed the aging Chinese weather satellite Fengyun 1C with a
+ kinetic “kill vehicle” launched via ballistic missile. The test, which created considerable orbital
+ debris, drew formal protests from the United States, Australia, Canada, Japan, South Korea, and
+ other nations.
+ On January 22, Indian naval vessels retrieved Space Recovery Experiment (SRE) 1, the first
+ Indian spacecraft designed to return to Earth. The successful operation and recovery of SRE 1,
+ launched on January 10 aboard a Polar Satellite Launch Vehicle (PSLV), marked a significant
+ advance for the Indian space program, since recoverable spacecraft are a prerequisite for
+ manned spaceflight.
+ In January, Russian military officals announced plans to close the Svobody Cosmodrome, a
+ little-used spaceport located in the Russian Far East. The site, a former missile base, has been
+ in operation as a spaceport since the mid-1990s but has hosted only a handful of launches. It
+ will be closed later in 2007.
+ On January 30, a Sea Launch Zenit 3SL rocket exploded upon liftoff, destroying the vehicle and
+ its payload, the NSS 8 communications satellite, as well as damaging the Odyssey Launch
+ platform. The failure was Sea Launch’s second since commencing commercial launch service
+ in 1999. An investigation by Russian and Ukrainian authorities identified contamination by a
+ foreign object in an engine turbopump as the likely cause of the failure. Sea Launch has begun
+ its own review, but results of this internal investigation have not yet been finalized. In the wake
+ of the failure, several payloads slated for Sea Launch have migrated to other launch providers,
+ including Arianespace. However, Sea Launch expects to resume service later in 2007.
+ On February 1, the National Aeronautics and Space Administration (NASA) announced the
+ signing of Space Act agreements with two companies, Transformational Space (t/Space) of
+ Virginia and PlanetSpace of Chicago. Although the agreements do not include funding, they
+ provide both companies access to NASA expertise and establish milestones by which each com-
+ pany can gauge its progress. Both t/Space and PlanetSpace are in the early stages of developing
+ orbital transport systems.
+ In February, Iran reportedly conducted a test launch of a suborbital sounding rocket. Iranian
+ officials have declared their intent to launch a vehicle into space in 2007, but the country’s
+ progress toward that goal is unclear.
+ On February 21, NASA and space tourism company Virgin Galactic signed a memorandum of
+ understanding to cooperate on developing various technologies including spacesuits, thermal
+ protection systems, hybrid propulsion systems, and hypersonic vehicles. The agreement did not
+ provide for joint astronaut training or flights aboard Virgin Galactic’s SpaceShipTwo vehicle,
+ which is scheduled to enter service in 2009.
+ On February 26, a sudden hailstorm damaged the external tank of Shuttle Atlantis, which had
+ been rolled out in anticipation of a March launch. The storm left divots in the foam insulation
+ of the shuttle’s external tank and slightly damaged about two dozen shuttle tiles, delaying the
+ launch until at least June.
+ In March, a liquid oxygen leak occurred during a fueling test of a Delta 4 Heavy rocket. The
+ leak caused cracks in the launch pad used by that vehicle and delayed its next launch from April
+ to the summer of 2007.
+ On March 20, Space Exploration Technologies (SpaceX) conducted the second launch of its
+ Falcon 1 rocket from Kwajalein Atoll in the Pacific Ocean. The vehicle, which carried a test
+ payload, lifted off successfully and climbed to an altitude of approximately 300 kilometers.
+ However, about five minutes into the flight the second stage of the rocket experienced a roll
+ control anomaly and failed to achieve orbit. A SpaceX investigation concluded the anomaly was
+ caused by vibrations in the fuel tank that caused the liquid fuel to slosh back and forth during
+ the second stage burn until it interfered with the trajectory of the vehicle. Although the rocket
+ did not reach orbit, SpaceX considered the flight a success and estimated it had demonstrated
+ the viability of about 90 percent of the technologies used in the vehicle. The company will
+ proceed with its first operational mission, the launch of the TacSat 1 experimental satellite on
+ behalf of the Department of Defense, later this year.
+Second Quarter 2007 Quarterly Launch Report                                                                                                          3
+
+
+Vehicle Use
+(January 2007 – September 2007)
+ Figure 1: First Quarter 2007               Figure 2: Second Quarter 2007                           Figure 3: Third Quarter 2007
+           Total Launch Vehicle                       Total Projected                                         Total Projected
+           Use                                        Launch Vehicle Use                                      Launch Vehicle Use
+
+
+
+                   USA (33%)                                    USA (25%)                                            USA (35%)
+    Atlas 5            1                      Atlas 5               1                                  Atlas 5           1
+    Delta 2            1                      Delta 2                       2                          Delta 2                               4
+    Falcon             1                     Minotaur               1                                  Delta 4           1
+                    CHINA (11%)              Pegasus                1                                 Falcon 1           1
+Long March             1                      Shuttle               1                                  Shuttle           1
+                   EUROPE(11%)                                  CHINA (17%)                                          CHINA (17%)
+   Ariane 5            1                                                                            Long March                               4
+                                           Long March                                       4
+                   INDIA (11%)                                                                                       EUROPE (4%)
+                                                                EUROPE (4%)
+     PSLV              1
+                                             Ariane 5               1                                 Ariane 5           1
+                   JAPAN (11%)
+                                                                INDIA (8%)                                           INDIA (9%)
+      H 2A             1
+                                               PSLV                         2                           GSLV                     2
+                   MULTI (11%)
+                                                                IRAN (4%)                                            JAPAN (4%)
+  Zenit 3SL            1
+                                              Shahab                1                                    H 2A            1
+                   RUSSIA (11%)
+     Soyuz             1                                                                                             RUSSIA (30%)
+                                                                RUSSIA (42%)
+                                                                                                      Kosmos             1
+                                               Dnepr                                3
+                                                                                                        Proton                   2
+              0    1       2   3   4   5
+                                               Proton                       2
+                                                                                                        Soyuz                                4
+                                                 Shtil              1
+                                               Soyuz                                3
+                                               Zenit 2              1                                            0   1       2       3   4       5
+
+
+
+                                                         0      1       2       3       4       5
+
+
+
+
+                  Total = 9                                  Total = 24                                          Total = 23
+
+Figures 1-3 show the total number of orbital and commercial suborbital launches of each launch
+vehicle and the resulting market share that occurred in the first quarter of 2007. They also project this
+information for the second quarter of 2007 and third quarter of 2007. The launches are grouped by the
+country in which the primary vehicle manufacturer is based. Exceptions to this grouping are launches
+performed by Sea Launch, which are designated as multinational.
+
+Note: Percentages for these and subsequent figures may not add up to 100 percent due to rounding of
+individual values.
+Second Quarter 2007 Quarterly Launch Report                                                                     4
+
+
+Commercial Launch Events by Country
+(January 2007 – September 2007)
+  Figure 4: First Quarter 2007         Figure 5: Second Quarter 2007        Figure 6: Third Quarter 2007
+            Commercial Launch                    Projected Commercial                 Projected Commercial
+            Events by Country                    Launch Events by                     Launch Events by
+                                                 Country                              Country
+                                                        USA
+                                                        11% (1)              Russia                   USA
+                                                                             57% (4)                  29% (2)
+                                                                  Europe
+                                                                   11%
+                                                                    (1)
+
+                                                                    India
+                                                                     11%
+                                                                      (1)
+
+
+                                                                                                      Europe
+   Multi                    Europe     Russia                                                         14% (1)
+   50% (1)                  50% (1)    66% (6)
+
+
+              Total = 2                           Total = 9                            Total = 7
+
+ Figures 4-6 show all commercial orbital and suborbital launch events that occurred in the first
+ quarter of 2007 and that are projected for the second quarter of 2007 and third quarter of 2007.
+
+
+
+Commercial vs. Non-Commercial Launch Events
+(January 2007 – September 2007)
+  Figure 7: First Quarter 2007         Figure 8: Second Quarter 2007        Figure 9: Third Quarter 2007
+            Commercial vs.                       Projected Commercial                 Projected Commercial
+            Non-Commercial                       vs. Non-Commercial                   vs. Non-Commercial
+            Launch Events                        Launch Events                        Launch Events
+                          Commercial                          Commercial                            Commercial
+                          22% (2)                             38% (9)                               30% (7)
+
+
+
+
+   Non-commercial                      Non-commercial                       Non-commercial
+   78% (7)                             63% (15)                             70% (16)
+
+
+              Total = 9                          Total = 24                            Total = 23
+
+ Figures 7-9 show commercial vs. non-commercial orbital and suborbital launch events that occurred in
+ the first quarter of 2007 and that are projected for the second quarter of 2007 and third quarter of 2007.
+Second Quarter 2007 Quarterly Launch Report                                                                   5
+
+
+Orbital vs. Commercial Suborbital Launch Events
+(January 2007 – September 2007)
+  Figure 10: First Quarter 2007    Figure 11: Second Quarter 2007    Figure 12: Third Quarter 2007
+             Commercial Suborbital            Projected Commercial              Projected Commercial
+             vs. Orbital Launch               Suborbital vs. Orbital            Suborbital vs. Orbital
+             Events                           Launch Events                     Launch Events
+
+                   Commercial                             Commercial                           Commercial
+                   Suborbital 0% (0)                      Suborbital 0% (0)                    Suborbital 0% (0)
+
+
+
+
+   Orbital                              Orbital                               Orbital
+   100% (9)                             100% (24)                             100% (23)
+
+               Total = 9                            Total = 24                            Total = 23
+
+ Figures 10-12 show orbital vs. FAA-licensed commercial suborbital launch events (or their
+ international equivalents) that occurred in the first quarter of 2007 and that are projected for the second
+ quarter of 2007 and third quarter of 2007.
+
+
+
+Launch Successes vs. Failures
+(January 2007 – March 2007)
+
+                                       Figure 13: First Quarter 2007
+                                                  Launch Successes
+                                                  vs. Failures
+
+                                       Failures 22% (2)
+
+
+
+
+                                                                 Successes
+                                                                 78% (7)
+
+
+                                                    Total = 9
+
+ Figure 13 shows orbital and commercial suborbital launch successes vs. failures for the period from
+ January 2007 to March 2007. Partially-successful orbital launch events are those where the launch
+ vehicle fails to deploy its payload to the appropriate orbit, but the payload is able to reach a useable
+ orbit via its own propulsion systems. Cases in which the payload does not reach a useable orbit or would
+ use all of its fuel to do so are considered failures.
+Second Quarter 2007 Quarterly Launch Report                                                                                                                            6
+
+
+Payload Use (Orbital Launches Only)
+(January 2007 – September 2007)
+ Figure 14: First Quarter 2007                          Figure 15: Second Quarter 2007                            Figure 16: Third Quarter 2007
+            Payload Use                                            Projected Payload Use                                     Projected Payload Use
+
+
+                                 Classified                                       Test                                      Scientific         Classified
+                                 2 (9%)                           Scientific             Classified                                            2 (6%)
+                                                                                  1 (2%)                                    4 (13%)
+          Scientific                                              5 (11%)                2 (5%)
+          5 (22%)                             Comm.
+                                              3 (13%)                                                  Comm.
+                                                                                                       14 (32%)   Remote
+                                                        Remote                                                    Sensing
+                                                        Sensing                                                   6 (19%)
+Remote
+Sensing                                                 6 (14%)
+1 (4%)
+ Nav.                                                   Nav.
+ 1 (4%)                                                 1 (2%)
+    ISS                                                                                                             Nav.
+    1 (4% )                                               ISS                                                                                               Comm.
+                                                                                                                    1 (3%)
+                                                          3 (7%)                                                                                            14 (45%)
+                                          Dev.                                                        Crewed             ISS
+                                          10 (43% )                                                   1 (2%)             2 (6%)
+                                                                                  Dev.                                            Dev. Crewed
+                                                                                  11 (25% )                                       1 (3%) 1 (3%)
+
+
+
+
+                       Total = 23                                          Total = 44                                                Total = 31
+
+ Figures 14-16 show total payload use (commercial and government), actual for the first quarter of 2007
+ and projected for the second quarter of 2007 and third quarter of 2007. The total number of payloads
+ launched may not equal the total number of launches due to multi-manifesting, i.e., the launching of
+ more than one payload by a single launch vehicle.
+
+Payload Mass Class (Orbital Launches Only)
+(January 2007 – September 2007)
+  Figure 17: First Quarter 2007                         Figure 18: Second Quarter 2007                            Figure 19: Third Quarter 2007
+             Payload Mass Class                                    Projected Payload                                         Projected Payload
+                                                                   Mass Class                                                Mass Class
+
+                   Large                                                        Heavy                                                 Heavy
+                   3 (13%)                                                      2 (5%)                                                1 (3%)
+                                                             Large                                                     Large
+                                              Micro                                                   Micro            4 (13%)                              Small
+                                                             6 (14%)                                  16 (36%)
+ Intermediate                                 5 (22%)                                                                                                       11 (35%)
+ 1 (4%)
+
+                                                        Inter-
+ Medium                                                 mediate
+ 2 (9%)                                                 3 (7%)
+
+
+
+
+                                                         Medium
+                                                         7 (16%)
+                                                                                                                  Intermediate
+                                                                                                                  9 (29%)
+                             Small                                                 Small                                                       Medium
+                             12 (52%)                                              10 (23%)                                                    6 (19%)
+
+
+
+
+                       Total = 23                                              Total = 44                                            Total = 31
+
+ Figures 17-19 show total payloads by mass class (commercial and government), actual for the first
+ quarter of 2007 and projected for the second quarter of 2007 and third quarter of 2007. The total number
+ of payloads launched may not equal the total number of launches due to multi-manifesting, i.e., the
+ launching of more than one payload by a single launch vehicle. Payload mass classes are defined as
+ Micro: 0 to 91 kilograms (0 to 200 lbs.); Small: 92 to 907 kilograms (201 to 2,000 lbs.); Medium: 908 to
+ 2,268 kilograms (2,001 to 5,000 lbs.); Intermediate: 2,269 to 4,536 kilograms (5,001 to 10,000 lbs.); Large:
+ 4,537 to 9,072 kilograms (10,001 to 20,000 lbs.); and Heavy: over 9,072 kilograms (20,000 lbs.).
+Second Quarter 2007 Quarterly Launch Report                                                                            7
+
+
+Commercial Launch Trends (Orbital Launches Only)
+(April 2006 – March 2007)
+       Figure 20: Commercial Launch                     Figure 21: Estimated Commercial
+                  Events, Last 12 Months                           Launch Revenue, Last 12 Months
+                              USA                                                    USA
+                              11% (2)                                                11% ($140M)
+                                                     Russia
+                                                     23% ($293.5M)
+      Russia
+      42% (8)
+
+                                           Europe
+                                           21% (4)
+
+
+
+
+                                                     Multi                                          Europe
+                                                     27% ($350M)                                    38% ($490M)
+                              Multi
+                              26% (5)
+
+
+                     Total = 19                                        Total = $1,273.5M
+
+  Figure 20 shows commercial orbital launch          Figure 21 shows estimated commercial launch
+  events for the period of April 2006 to March       revenue for orbital launches for the period of
+  2007 by country.                                   April 2006 to March 2007 by country.
+
+
+
+
+Commercial Launch Trends (Suborbital Launches and Experimental Permits)
+(April 2006 – March 2007)
+
+  Figure 22: FAA-Licensed Commercial Suborbital         Figure 23: FAA Experimental Permit Flights,
+             Launch Events, Last 12 Months                         Last 12 Months
+                                                        Flight Date   Operator    Vehicle        Launch Site
+                                                        10/19/2006    Armadillo    Pixel    Las Cruces International
+                                                                      Aerospace                   Airport, NM
+
+
+                                                        10/20/2006    Armadillo    Pixel    Las Cruces International
+                                                                      Aerospace                   Airport, NM
+
+
+                                                        10/21/2006    Armadillo    Pixel    Las Cruces International
+                                                                      Aerospace                   Airport, NM
+
+
+                                                        10/21/2006    Armadillo    Pixel    Las Cruces International
+                                                                      Aerospace                   Airport, NM
+
+
+                                                        10/21/2006    Armadillo    Pixel    Las Cruces International
+                                                                      Aerospace                   Airport, NM
+
+
+                                                        11/13/2006      Blue      Goddard West Texas Launch Site,
+                                                                        Origin                     TX
+
+                                                         3/22/2007      Blue      Goddard West Texas Launch Site,
+                      Total = 0                                         Origin                     TX
+
+ Figure 22 shows FAA-licensed commercial             Figure 23 shows suborbital flights conducted
+ suborbital launch events for the period of April    under FAA experimental permits for the period
+ 2006 to March 2007 by country.                      of April 2006 to March 2007.
+Second Quarter 2007 Quarterly Launch Report                                                     8
+
+
+Commercial Launch History
+(January 2002 – December 2006)
+
+ Figure 24: Commercial Launch Events by Country, Last Five Years
+
+                                                                   12
+     USA
+     Europe
+                                                                   10
+     Multinational                                                 8
+     Russia
+                                                                   6
+                                                                   4
+                                                                   2
+                                                                   0    Figure 24 shows commercial
+                                                                        launch events by country for
+                      2002    2003      2004      2005     2006         the last five full calendar
+                                                                        years.
+
+
+
+ Figure 25: Estimated Commercial Launch Revenue (in $ millions) by
+            Country, Last Five Years
+                                                               $1,250
+      USA
+                                                               $1,000
+      Europe
+      Multinational                                            $750
+      Russia
+                                                               $500
+                                                               $250
+                                                                        Figure 25 shows estimated
+                                                               $0       commercial launch revenue
+                      2002   2003      2004      2005     2006          by country for the last five
+                                                                        full calendar years.
+                                                                               SR-1
+
+
+   10th Annual Commercial Space Transportation Conference
+      Space Transporation: Competing in a Global Market
+
+Introduction                                 Ten      years    later,    international
+                                             partnerships    and      communications
+On February 6 and 7, 2007, the Federal       satellite launch demand remain key
+Aviation Administration Office of            subjects. However, they have been
+Commercial     Space      Transportation     joined by other important topics:
+                       th
+(FAA/AST) held its 10 Annual Space           government initiatives to commercialize
+Transportation Conference at the             space, the emergence of commercial
+Sheraton Crystal City Hotel just outside     space tourism, new approaches to
+Washington DC in Northern Virginia.          vehicle design, and the growth of
+The conference brought together              commercial spaceports.
+industry leaders, policy makers, and
+scholars to discuss the opportunities,       These themes and their global
+challenges, and trends shaping the           implications were the focus of this year’s
+commercial space industry.                   event. In her opening remarks this year,
+                                             Associate Administrator Patricia Grace
+Much has changed since the first             Smith reflected on how the past year had
+commercial        space     transportation   taken her to Asia, Europe, and South
+conference was held in 1998. That year,      America to survey the worldwide space
+introductory remarks by FAA Associate        industry. “[Here] in the United States,”
+Administrator for Commercial Space           she said, “we believe space is surely not
+Transportation Patricia Grace Smith          the final frontier,” but rather “the front
+discussed new agreements to jointly          door to…a future with private human
+market U.S. and Russian vehicles             spaceflight as an economic driver, a
+following the Cold War, and highlighted      future with some of the most astute
+the role of the booming telecom sector in    business persons coming from the
+driving the commercial launch market.1       industry sector.”2
+
+                                             In the past decade, the commercial space
+                                             transportation industry has broadened to
+                                             include not only launch services, but
+                                             also    space     tourism,    technology
+                                             competitions, and the ability to address
+                                             government       civil    and    military
+                                             imperatives through entrepreneurship.
+                                             Having grown in scope, the commercial
+                                             space transportation sector is seeking
+                                             business models, regulatory frameworks,
+                                             and mission definitions worthy of its
+FAA Associate Administrator for Commercial
+                                             competitive international horizons. The
+Space Transportation Patricia Grace Smith
+opens the conference                         10th Annual Space Transportation
+                                             Conference provided a forum to discuss
+                                                                                   SR-2
+
+
+
+these needs and other issues relevant to         propellant ratios, before the industry
+the future of the industry.                      could     achieve     order-of-magnitude
+                                                 decreases in launch costs. These
+Major Themes                                     technical obstacles keep price elasticity
+                                                 near zero, limiting demand by making
+Innovation: A Path to Accessibility              launches prohibitively expensive for
+                                                 many potential customers. Dr. Elias
+A keynote address by Dr. Antonio Elias           contended that although new vehicles
+kicked off the conference by framing             developed for space tourism might offer
+commercial       space    transportation         a stepping-stone toward lower launch
+alongside similarly high-tech global             costs, greater economic incentives were
+industries. Dr. Elias, Executive Vice            needed to make space access more
+President and General Manager of the             affordable     in    the     international
+Advanced Programs Group at Orbital               commercial marketplace.
+Sciences Corporation, observed that
+innovation in space has not kept pace            Perspectives from Established and New
+with, for example, innovation in the             Players Alike
+computer industry. Over the past several
+decades, worldwide competition and               The first panel discussion following Dr.
+demand for higher performance have               Elias’ speech featured respondents from
+powered the phenomenon known as                  international       companies        and
+Moore’s Law, whereby computing                   organizations, including Mr. Clay
+power—as measured by the number of               Mowry of Arianespace; Dr. Jurgen
+transistors in a given circuit—doubles           Drescher of the German Aerospace
+every 18 to 24 months. While the                 Center (DLR); Dr. Yoshifumi Inatani of
+computer industry has steadily advanced          the Japan Aerospace Exploration
+beyond limits once thought impossible            Agency (JAXA); and Ms. Janice Starzyk
+to exceed, the launch industry has               of International Launch Services (ILS).
+struggled against its own physical               Respondents discussed their launch
+barriers for decades without comparable          schedules and profiled their business
+breakthroughs.                                   activities, which serve a mix of
+                                                 government and corporate clients.
+
+                                                 As a counterpoint to these longtime
+                                                 players, Mr. Lon Levin, Chief Strategic
+                                                 Officer of Transformational Space LLC
+                                                 (t/Space)—a company formed in 2004—
+                                                 addressed attendees over lunch. He
+                                                 praised the National Aeronautics and
+                                                 Space Administration (NASA) plan to
+                                                 privatize re-supply flights to the
+                                                 International Space Station (ISS)
+Dr. Antonio Elias delivers the keynote address   through the agency’s Commercial
+                                                 Orbital Transportation Services (COTS)
+Dr. Elias said it was necessary to               initiative. Mr. Levin, whose company
+overcome fundamental hurdles, such as            was a finalist in the 2006 COTS
+improving specific impulse and mass-to-
+                                                                                SR-3
+
+
+competition, said that COTS is “the right   could service the ISS once the Space
+way to commercialize space” and             Shuttle is retired. NASA is also
+expected the initiative to be “the          providing technical support (though not
+template for how we will commercialize      funds) to other companies that are
+space now and in the future.” Mr. Levin     developing orbital transport systems,
+also     assessed     American      space   such as PlanetSpace and t/Space. Stone
+competitiveness more generally. While       said discussions of similar agreements
+“we have a great economic system that       with additional companies are ongoing.5
+can assure our dominance,” he said, U.S.
+companies should use “this system to get    COTS and other commercialization
+into space as quick as possible” by         efforts are earning attention from large
+setting aside “the grandeur of space” and   industry players as well. The United
+focusing “a bit more on the business.”3     Launch Alliance (ULA), a joint venture
+                                            between Lockheed Martin and Boeing to
+Space Commercialization Initiatives         provide launch services to the U.S.
+                                            government, is studying how to human-
+Both large and small companies              rate its Atlas 5 booster by 2010 “in the
+generally view the idea of transitioning    event a passenger vehicle becomes
+certain NASA functions to the private       available,” said George Sowers, the
+sector with favor; they see it as a         company’s Vice President for Business
+potential source of business and an         Development and Advanced Programs.6
+incentive to innovate. For its part, NASA
+is content to play the role of investor,    Space Tourism
+said panelist Dennis Stone, Assistant
+Manager of the Commercial Crew and
+Cargo Program Office at the Johnson
+Space Center. One caveat, Stone said, is
+that the agency must adhere to what he
+informally called “the Griffin Doctrine”
+in sponsoring private enterprise: the
+condition that “when a government
+undertakes a mission it has to be able to
+control its destiny to achieve that
+                                            Ms. Anousheh Ansari receives recognition
+mission.” If that condition is satisfied,   from Associate Administrator Patricia Grace
+Stone said, “We will consider               Smith
+purchasing services from the commercial
+sector if they are available. NASA will     The second day of the conference
+consider helping fund the development       dawned with a thought-provoking
+of those commercial services so that they   presentation by Ms. Anousheh Ansari,
+will be available to buy.”4                 the fourth—and first female—space
+                                            tourist. Ms. Ansari flew to the ISS
+Already through COTS, NASA has              aboard a Soyuz rocket on September 18,
+awarded nearly $500 million to              2006, and remained in orbit blogging,
+Rocketplane Kistler (RpK) and Space         videoconferencing, and experiencing life
+Exploration Technologies (SpaceX) to        as an astronaut until returning to the
+foster the development of vehicles that     Earth on September 29. Two years prior
+                                                                              SR-4
+
+
+to her spaceflight, Ms. Ansari sponsored    Panelists noted that the conversation
+the Ansari X Prize, which awarded $10       about commercial space tourism has
+million to Scaled Composites for            shifted in recent years from questions of
+successfully performing two private         technical and commercial viability to
+manned       spaceflights    aboard   its   concerns about public perceptions of
+SpaceShipOne vehicle within a two-          risk. Spaceflight remains an inherently
+week period in 2004. Ms. Ansari             risky venture whose safety has not been
+reiterated the importance of prizes in      tested and improved over decades of
+stimulating entrepreneurship in space.      constant trial and error, as is true for
+She concluded her remarks with              commercial aviation. Although the
+reflections on how her time in orbit had    public is supportive of private
+given her greater perspective on our        spaceflight, its confidence could be
+shared destiny as common inhabitants of     shaken by an accident, which would
+planet Earth, and inspired her to devote    likely impact not merely the company
+herself to solving global problems.         responsible but the space tourism
+                                            industry as a whole. “The first time we
+Safety and Risk in Vehicle Design           hurt somebody on board, we’re done,”
+                                            cautioned Mr. Herrington.7
+Space tourism was a recurring theme
+throughout the conference. Mr. Alex Tai,    This raised the question: when can a
+Vice President of Operations at Sir         launch vehicle be considered safe
+Richard Branson’s Virgin Galactic,          enough to fly commercial passengers?
+discussed plans to commence space           Each panelist had a slightly different
+tourism flights aboard SpaceShipTwo—        answer. Mr. Tai said that Virgin Galactic
+an adaptation of SpaceShipOne for           didn’t have a specific milestone for
+commercial use—beginning in 2009.           number of flights SpaceShipTwo would
+XCOR Aerospace President Jeff               need to conduct before entering
+Greason reported on the progress of that    commercial service. Virgin does not
+company’s planned Xerus suborbital          want to pressure “engineers to react to
+space tourism vehicle, while RpK Vice       unnecessary time scales,” he said. “This
+President John Herrington reviewed the      vehicle will come out when it’s
+development of the Rocketplane XP           absolutely ready to provide a safety level
+vehicle.                                    which is suitable for investment and for
+                                            the public.”8
+
+                                            Mr. Herrington noted that RpK’s
+                                            business plan calls for a 1-in-10,000
+                                            chance of vehicle failure. Herrington
+                                            faced more daunting odds in his previous
+                                            career as a NASA astronaut, where his
+                                            odds of dying in a shuttle accident were
+                                            1-in-400. “To me, that was an acceptable
+                                            risk to do something I had been
+Mr. John Herrington discusses the
+                                            dreaming about since I was a kid,” he
+Rocketplane XP vehicle                      said. “Is that acceptable to us from a
+                                                                                   SR-5
+
+
+business perspective? The answer to that     And in April 2007, two months after the
+is no.”9                                     10th   Annual     Commercial      Space
+                                             Transportation Conference, voters in
+Mr. Greason agreed that one failure per      Doña Ana County in southern New
+ten thousand flights was a minimal           Mexico approved a sales tax increase to
+benchmark for any passenger vehicle out      pay for improvements to Spaceport
+of “simple economic self-interest.”          America—another sign that commercial
+Without that level of safety, he noted,      spaceports have arrived in the economic
+“the vehicle doesn’t pay for itself before   mainstream.12
+it crashes.” For practical reasons as well
+as an inherent desire for safety, Greason    While      these     developments   are
+said, XCOR Aerospace engineers are           encouraging, the conference’s spaceport
+doing their “very, very best to get the      panelists cautioned about the potential
+vehicle that safe, and to do enough tests    for launch sites to become victims of
+to convince ourselves that it is that        their own success. As spaceports
+safe.”10                                     prosper, respondents explained, so do
+                                             their adjacent residential and business
+In the end, though, panelists concluded      areas. But as these nearby homes and
+that safety metrics alone may not be         businesses multiply, they begin to
+enough to win over the public. Mr.           encroach on the spaceport, crowding
+George Whitesides, Executive Director        airspace, complicating operations, and
+of the National Space Society,               creating safety issues.
+commented on the tendency of
+customers to use “proxy judgments” in
+deciding whether to fly. “Will the owner
+fly? Will they fly their kids? Will the
+project engineers fly?” asked Mr.
+Whitesides, who has signed up to be
+among the first passengers aboard
+SpaceShipTwo. These are the qualitative
+grounds on which passengers are likely
+to base their final decisions to fly,
+regardless of a vehicle’s numeric safety
+odds.11
+                                             Mr. Stu Witt discusses the status of Mojave
+Spaceport Developments                       Airport and Spaceport
+
+As commercial space tourism has              According to Mr. Stu Witt, manager of
+evolved into a reality, so have              Mojave     Airport   and    Spaceport,
+commercial spaceports. In June 2006,         encroachment is a growing concern at
+the Oklahoma Spaceport received an           that site. Several commercial space
+FAA license. Also in 2006, Spaceport         ventures have invested in facilities at
+America received $100 million from the       Mojave thanks partly to its sparse
+New Mexico legislature on the heels of       population and uncongested airspace.
+an agreement with Virgin Galactic to         Now, however, economic growth fueled
+serve as that company’s operations base.     by these ventures is bringing more
+                                                                                     SR-6
+
+
+development to the surrounding area,        innovation, space commercialization,
+which could compromise the very             space tourism, vehicle safety, and
+qualities that attracted companies to       smarter     spaceport    development—
+Mojave in the first place. “As ridiculous   underscored an industry that has matured
+as it sounds, houses kill airports, and     in the past decade. Whereas ten years
+businesses kill airports,” said Mr. Witt,   ago, commercial space transportation
+citing the experiences of small urban       was mainly about satellite launches,
+airports like the one in Santa Monica,      today it has broadened to include new
+California. “Everyone wants to be near      markets, initiatives, technologies, and
+the economic engine, which is the           infrastructure needs.
+airport, and if you allow that to happen,
+over 50 or 100 years, you don’t have an
+airport. Someone will close you
+down.”13
+
+Mr. Rick Homans, Director of Economic
+Development for the state of New
+Mexico, said that Spaceport America is
+seeking to avoid the encroachment
+problem by placing limits on
+development around to the spaceport out     Attendees listen to a panel discussion
+to a radius of 32 kilometers (20 miles).
+“We don’t want to see a whole lot of        As a sign of this maturity, dialogue
+commercial development around the           within the industry overall has shifted
+spaceport,” he said. “From our              from questions of commercial viability
+perspective what that does is take away     to issues of practical implementation.
+one of our strong assets, which is the      Now       that     commercial       space
+lack of population, the lack of             transportation is an established business,
+development. We want to keep it really      conference panelists and attendees were
+focused on operations and on                focused on how to pursue that business
+experimental flights, and have the          in the most successful ways. As Deputy
+economic development take place in the      Associate Administrator for Commercial
+communities.”14                             Space Transportation Dr. George Nield
+                                            put it, referencing earlier remarks by
+Conclusion                                  Associate Administrator Smith: “After
+                                            generations of hope, we are now doing
+The themes of the 10th Annual Space         what we hoped for.”15
+Transportation Conference—technical
+                                                                                               SR-7
+
+
+Endnotes
+
+1
+  Remarks by Patricia Grace Smith, Acting Associate Administrator for Commercial Space Transportation,
+at the 1st Annual Commercial Space Transportation Forecast Conference. Federal Aviation Administration,
+2/10/1998. Viewable at http://www.faa.gov/about/office_org/headquarters_offices/ast/media/98feb10-
+11.htm. Last accessed 5/3/2007.
+2
+  “The Excellent Question of Passarola Rising: Remarks by Patricia Grace Smith, Associate Administrator,
+Office of Commercial Space Transportation, Federal Aviation Administration, at the Tenth Annual FAA
+Commercial Space Transportation Conference.” Federal Aviation Administration, 2/6/2007. Viewable at
+http://www.faa.gov/about/office_org/headquarters_offices/ast/about/media/PGSAST2007single.pdf. Last
+accessed 5/3/2007.
+3
+  Foust, Jeff. “Current Issues in NewSpace.” The Space Review, 3/5/2007. Viewable at
+http://www.thespacereview.com/article/823/1. Last accessed 5/3/2007.
+4
+  Ibid.
+5
+  Ibid.
+6
+  Ibid.
+7
+  Ibid.
+8
+  Ibid.
+9
+  Ibid.
+10
+   Ibid.
+11
+   Ibid.
+12
+   Kaufman, Marc. “N.M. County Passes Tax Increase to Fund Spaceport.” The Washington Post, 4/6/2007.
+Viewable at http://www.washingtonpost.com/wp-dyn/content/article/2007/04/05/AR2007040501905.html
+13
+   Foust, Jeff. “Current Issues in NewSpace.” The Space Review, 3/5/2007. Viewable at
+http://www.thespacereview.com/article/823/1. Last accessed 5/3/2007.
+14
+   Ibid.
+15
+   “Space Travelers Attend FAA Conference.” FAA press release, 2/2007. Viewable at
+http://www.faa.gov/news/conferences_events/commercial_space/10/media/2007%20Post%20Conference%
+20Information.doc. Last accessed 5/3/2007.
+Second Quarter 2007 Quarterly Launch Report                                                                                                        A-1
+
+                          First Quarter 2007 Orbital and Suborbital Launch Events
+       Date              Vehicle           Site                   Payload or Mission Operator                     Use               Vehicle    L M
+                                                                                                                                     Price
+   1/10/2007             PSLV              Satish Dhawan          Cartosat 2           ISRO                       Remote Sensing     $20M      S S
+                                           Space Center
+
+                                                                  LAPAN-TUBSAT         LPAN                       Development                     S
+                                                                  PehuenSat            Universidad Nacional del   Development                     S
+                                                                                       Comahue
+
+                                                                  SRE 1                ISRO                       Development                     S
+
+   1/18/2007             Soyuz             Baikonur               Progress ISS 24P     Roscosmos                  ISS                 $40M     S S
+
+   1/30/2007 \/       + Zenit 3SL          Odyssey Launch      * NSS 8                 SES New Skies              Communications      $70M     F F
+                                           Platform
+
+       2/3/2007          Long March 3A     Xichang                Beidou 2A            CNSA                       Navigation          $50M     S S
+                                                                  (Compass 1)
+
+   2/17/2007             Delta 2 7925-10   CCAFS                  THEMIS 1             NASA                       Scientific          $50M     S S
+                                                                  THEMIS 2             NASA                       Scientific                     S
+                                                                  THEMIS 3             NASA                       Scientific                     S
+                                                                  THEMIS 4             NASA                       Scientific                     S
+                                                                  THEMIS 5             NASA                       Scientific                     S
+
+   2/24/2007             H 2A TBA          Tanegashima            IGS 3B               Japanese Defense           Classified          $85M     S S
+                                                                                       Agency
+                                                                  IGS Optical 3        Japanese Defense           Classified                      S
+                                                                  Verification         Agency
+
+       3/8/2007          Atlas 5 401       CCAFS                  Orbital Express 1A   DARPA                      Development         $75M     S S
+
+                                                                  CFESat               USAF                       Development                     S
+                                                                  FalconSat 3          USAF Academy               Development                     S
+                                                                  MIDSTAR 1            US Naval Academy           Development                     S
+                                                                  Orbital Express 1B   DARPA                      Development                     S
+
+                                                                  Space Test          USAF                        Development                     S
+                                                                  Program Satellite 1
+
+   3/11/2007 \/          Ariane 5 ECA      Kourou                Skynet 5A             UK MoD                     Communications     $140M     S S
+                                                               * Insat 4B              ISRO                       Communications                 S
+
+   3/20/2007             Falcon 1          Kwajalein Island       Falcon Demosat       DARPA                      Development         $7M      F F
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch. Appendix includes suborbital
+    launches only when such launches are commercial.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+    Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                  Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+                  proprietary reasons until shortly before the launch date.
+Second Quarter 2007 Quarterly Launch Report                                                                                                      B-1
+
+
+               Second Quarter 2007 Projected Orbital and Suborbital Launch Events
+        Date           Vehicle            Site                  Payload or Mission    Operator                          Use                Vehicle
+                                                                                                                                            Price
+        4/7/2007       Soyuz              Baikonur              Soyuz ISS 14S         Roscosmos                         ISS                 $40M
+
+       4/10/2007 \/    Proton M           Baikonur            * Anik F3               Telesat Canada                    Communications      $70M
+
+       4/11/2007       Long March 2C      Taiyuan               Haiyang 1B            CNSA                              Remote Sensing     $22.5M
+
+       4/14/2007       Long March 3A      Xichang               Beidou 2B             CNSA                              Navigation          $50M
+
+       4/17/2007 \/    Dnepr 1            Baikonur              Egyptsat              National Authority for Remote     Remote Sensing     $9.5M
+                                                                                      Sensing and Space Sciences
+                                                                AeroCube 2            Aerospace Corporation             Development
+                                                                CAPE-1                University of Louisiana           Development
+                                                                CTSB 1                Boeing                            Development
+                                                                Libertad 1            Universidad de Sergio Arboleda    Development
+
+                                                              * MAST                  Stanford University            Development
+                                                                Polysat 3             Cal Poly Aerospace Engineering Development
+
+                                                                Polysat 4             Cal Poly Aerospace Engineering Development
+
+                                                                SaudiComsat 3         Space Research Institute          Communications
+                                                                SaudiComsat 4         Space Research Institute          Communications
+                                                                SaudiComsat 5         Space Research Institute          Communications
+                                                                SaudiComsat 6         Space Research Institute          Communications
+                                                                SaudiComsat 7         Space Research Institute          Communications
+                                                                Saudisat 3            Space Research Institute          Scientific
+
+       4/23/2007 \/    PSLV               Satish Dhawan         AGILE                 Agenzia Spaziale Italiana (ASI)   Scientific          $20M
+                                          Space Center
+                                                                AAM                   ISRO                              Development
+
+       4/24/2007       Minotaur           Wallops Flight        NFIRE                 Missile Defense Agency            Development        $14.5M
+                                          Facility
+
+       4/25/2007       Pegasus XL         VAFB                  AIM Explorer          NASA                              Scientific          $16M
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch. Appendix includes suborbital
+    launches only when such launches are commercial.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+    Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+                proprietary reasons until shortly before the launch date.
+Second Quarter 2007 Quarterly Launch Report                                                                                                        B-2
+
+            Second Quarter 2007 Orbital and Suborbital Launch Events (Continued)
+        Date            Vehicle            Site                 Payload or Mission    Operator                        Use                  Vehicle
+                                                                                                                                            Price
+        5/3/2007 \/     Ariane 5 ECA       Kourou             * Astra 1L              SES Astra                       Communications       $140M
+                                                              * Galaxy 17             Intelsat                        Communications
+
+       5/12/2007        Soyuz              Baikonur             Progress ISS 25P      Roscosmos                       ISS                   $40M
+
+       5/19/2007        Long March 3B      Xichang              Nigcomsat 1           China Aerospace Corporation     Communications        $60M
+
+
+       5/21/2007 \/     Soyuz              Baikonur           * Globalstar            Globalstar                      Communications        $40M
+                                                                Replacement 1
+                                                              * Globalstar            Globalstar                      Communications
+                                                                Replacement 2
+                                                              * Globalstar            Globalstar                      Communications
+                                                                Replacement 3
+                                                              * Globalstar            Globalstar                      Communications
+                                                                Replacement 4
+
+       5/24/2007 \/   + Delta 2 7420       VAFB                 Cosmo-Skymed 1        ASI                             Remote Sensing        $50M
+
+         5/2007         Long March 4B      Taiyuan              CBERS/Ziyuan 2B       CAST                            Remote Sensing        $50M
+
+         5/2007 \/      Dnepr 1            Baikonur           * Genesis 2             Bigelow Aerospace               Development          $9.5M
+
+        5/1/2007 \/     Dnepr 1            Baikonur           * TerraSAR X            Infoterra                       Remote Sensing       $9.5M
+
+        6/8/2007        Shuttle Atlantis   KSC                  STS 117               NASA                            Crewed                 N/A
+                                                                ISS 13A               NASA                            ISS
+
+       6/14/2007        Atlas 5 401        CCAFS                NRO L-30              NRO                             Classified            $75M
+
+       6/20/2007        Shtil              Barents Sea          Kompass 3             Izmiran and Lebedev Physical    Scientific           $1.5M
+                                                                                      Institute
+                                                                Sumbandila            University of Stellenbosch      Development
+
+       6/30/2007        Delta 2 7925H      CCAFS                Dawn                  JPL                             Scientific            $50M
+
+       6/30/2007        PSLV               Satish Dhawan        Oceansat 2            ISRO                            Remote Sensing        $20M
+                                           Space Center
+
+         6/2007 \/    + Proton M           Baikonur           * DirecTV 10            DirecTV                         Communications        $70M
+
+        2Q/2007         Zenit 2            Baikonur             Kosmos TBA 2          Russian MoD                     Classified           $37.5M
+
+        2Q/2007         Shahab 3           Iran - TBA           Safir                 Iran - TBA                      Test                  TBA
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch. Appendix includes suborbital
+    launches only when such launches are commercial.
+  + Denotes FAA-licensed launch.
+
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+    Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+                proprietary reasons until shortly before the launch date.
+Second Quarter 2007 Quarterly Launch Report                                                                                                       C-1
+
+                Third Quarter 2007 Projected Orbital and Suborbital Launch Events
+        Date            Vehicle           Site                  Payload or Mission   Operator                        Use                  Vehicle
+                                                                                                                                           Price
+        7/1/2007 \/     Kosmos 3M         Plesetsk              SAR Lupe 2           German MoD                      Classified            $12M
+
+        7/2/2007        Atlas 5 421       CCAFS                 WGS 1                US Department of Defense        Communications        $75M
+                                                                                     (DoD)
+
+        7/7/2007 \/     Proton M          Baikonur           * Sirius 4              SES Sirius                      Communications        $70M
+
+         7/2007         GSLV              Satish Dhawan      * Insat 4C R            ISRO                            Communications        $40M
+                                          Space Center
+
+         7/2007         Soyuz             Baikonur           * Globalstar            Globalstar                      Communications        $40M
+                                                               Replacement 5
+                                                             * Globalstar            Globalstar                      Communications
+                                                               Replacement 6
+                                                             * Globalstar            Globalstar                      Communications
+                                                               Replacement 7
+                                                             * Globalstar            Globalstar                      Communications
+                                                               Replacement 8
+
+        8/3/2007        Delta 2 7925H     CCAFS                 Mars Phoenix Lander UA Department of Planetary       Scientific            $50M
+                                                                                    Sciences
+
+        8/9/2007        Shuttle Endeavour KSC                   STS 118              NASA                            Crewed                 N/A
+
+                                                                JEM RMS              NASA                            ISS
+
+       8/16/2007        Soyuz             Baikonur              Progress ISS 26P     Roscosmos                       ISS                   $40M
+
+         8/2007         H 2A 202          Tanegashima           Selene 1             Japan Aerospace Exploration     Scientific            $85M
+                                                                                     Agency (JAXA)
+
+         8/2007 \/      Ariane 5 ECA      Kourou             * Spaceway 3            Hughes Communications           Communications       $140M
+                                                             * BSAT 3A               Broadcasting Satellite System   Communications
+                                                                                     Corporation (BSAT)
+
+       9/14/2007        Soyuz             Baikonur              Foton M3             European Space Agency (ESA) Scientific                $40M
+
+
+         9/2007         Long March 3A     Xichang               Chang'e 1            CNSA                            Scientific            $50M
+
+         9/2007         GSLV Mark 2       Satish Dhawan         Gsat 4               ISRO                            Communications        TBA
+                                          Space Center
+                                                             * Insat 4D              ISRO                            Communications
+
+         9/2007         Delta 2 7925-10   CCAFS                 Navstar GPS 2RM-4    USAF                            Navigation            $50M
+
+         9/2007         Falcon 1          VAFB                 TacSat 1              DoD                             Development           $7M
+                                                             * Celestis 5            Celestis                        Other
+
+        3Q/2007         Delta 4 Heavy     CCAFS                 DSP 23               USAF                            Classified           $155M
+
+        3Q/2007 \/    + Delta 2 7420      VAFB               * GeoEye 1              GeoEye                          Remote Sensing        $50M
+
+        3Q/2007 \/      Proton M          Baikonur           * JCSAT 11              Japan Satellite Systems (JSAT) Communications         $70M
+
+
+        3Q/2007 \/      Soyuz             Baikonur              Radarsat 2           MacDonald, Dettwiler, and       Remote Sensing        $40M
+                                                                                     Associates
+
+        3Q/2007 \/    + Delta 2 7925-10   VAFB               * Worldview 1           DigitalGlobe                    Remote Sensing        $50M
+
+        3Q/2007         Long March 3A     Xichang            * Sinosat 3             Sino-Satellite Communications   Communications        $50M
+
+        3Q/2007         Long March 3B     Xichang               Zhongxing 6B         Chinese Telecommunications      Communications        $60M
+                                                                                     Broadcasting Satellite
+                                                                                     Corporation
+
+        3Q/2007         Long March 2C     Xichang               HJ 1A                CNSA                            Remote Sensing       $22.5M
+                                                                HJ 1B                CNSA                            Remote Sensing
+                                                                HJ 1C                CNSA                            Remote Sensing
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch. Appendix includes suborbital
+    launches only when such launches are commercial.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+    Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+               Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+               proprietary reasons until shortly before the launch date.
+

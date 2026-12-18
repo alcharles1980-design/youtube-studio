@@ -30,8 +30,8 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] The rival videos studied in step 4 coded into `research/structure/videos.csv` with the codebook (`python3 pipeline/research/structure_study.py add <file>`)
   (Dated line, 15 Dec 2026 ET: the rivals are studied in the research gate, step 2 of `channel/PRODUCTION_PROCESS.md`; step 4 there is the structure step.)
 - [ ] brief.md (channel/VALUE.md): three "After watching" lines, our own data, our own analysis, two gaps of the top videos
-- [ ] Our own data pulled and kept (`python3 pipeline/facts/facts.py ... --out content/2026-12-17-spacex-filings-story`; `facts.py check content/2026-12-17-spacex-filings-story` passes); `data/SOURCES.md` says it may be shown
-- [ ] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3)
+- [~] Our own data pulled and kept (`python3 pipeline/facts/facts.py ... --out content/2026-12-17-spacex-filings-story`; `facts.py check content/2026-12-17-spacex-filings-story` passes); `data/SOURCES.md` says it may be shown ([~] 17 Dec 2026: no 10-K yet so facts.py has no yearly XBRL for SPCX; filings read by hand, research/own_sums.py + own_sums.csv, originals on HF per media.json)
+- [x] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3) (17 Dec 2026: 100 rows, 83 primary, 14 own sums, 3 press leads never used for a figure; evidence handoff/01-source-researcher-to-story-editor.md, audits/2026-12-17_source-researcher_*)
 
 ## 2. Story outline (gate 1b)
 - [ ] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending)

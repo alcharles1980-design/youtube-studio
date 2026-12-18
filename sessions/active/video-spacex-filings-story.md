@@ -21,7 +21,7 @@ Status: building
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
-Next step: source-researcher builds claims.yaml from SpaceX's S-1/424B4, 10-Qs and 8-Ks: python3 scripts/engine.py brief source-researcher 2026-12-17-spacex-filings-story
+Next step: story-editor writes the outline: python3 scripts/engine.py brief story-editor 2026-12-17-spacex-filings-story
 Objective: build a faceless YouTube channel business
 Current task: video 3: SpaceX from its own filings, start to today
 (Notes that the engine cannot tell the next AI: facts about the subject, what a reviewer found, what must not be done. Everything above this heading is rewritten by `python3 scripts/state.py write` from the status page; where the two disagree, the status page wins.)

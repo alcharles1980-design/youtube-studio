@@ -1,0 +1,1045 @@
+Fourth Quarter 2007 Quarterly Launch Report                                                                                                 1
+
+
+Introduction
+The Fourth Quarter 2007 Quarterly Launch Report features launch results from the third quarter
+of 2007 (July-September 2007) and forecasts for the fourth quarter of 2007 (October-December
+2007) and the first quarter of 2008 (January-March 2008). This report contains information on
+worldwide commercial, civil, and military orbital and commercial suborbital space launch events.
+Projected launches have been identified from open sources, including industry contacts, company
+manifests, periodicals, and government sources. Projected launches are subject to change.
+This report highlights commercial launch activities, classifying commercial launches as one or
+both of the following:
+• Internationally-competed launch events (i.e., launch opportunities considered
+  available in principle to competitors in the international launch services market);
+• Any launches licensed by the Office of Commercial Space Transportation of the Federal
+  Aviation Administration under 49 United States Code Subtitle IX, Chapter 701 (formerly the
+  Commercial Space Launch Act).
+
+
+
+
+Contents
+Third Quarter 2007 Highlights . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .2
+Vehicle Use . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .3
+Commercial Launch Events by Country . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Commercial vs. Non-commercial Launch Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Orbital vs. Suborbital Launch Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+Launch Successes vs. Failures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+Payload Use . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+Payload Mass Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+Commercial Launch Trends . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .7
+Commercial Launch History . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .8
+Special Report: U.S. Spaceport Outlook 2007 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .SR-1
+Appendix A: Third Quarter 2007 Orbital and Suborbital Launch Events . . . . . . . . . . . . . . . .A-1
+Appendix B: Fourth Quarter 2007 Projected Orbital and Suborbital Launch Events . . . . . .B-1
+Appendix C: First Quarter 2008 Projected Orbital and Suborbital Launch Events . . . . . . . .C-1
+
+
+
+
+  Cover (photo by Carleton Bailie courtesy of the The Boeing Company, copyright © 2007): A
+  Boeing Delta 2 rocket lifts off from Vandenberg Air Force Base on September 18, 2007
+  carrying the commerical imaging satellite Worldview 1 operated by DigitalGlobe.
+Fourth Quarter 2007 Quarterly Launch Report                                                        2
+
+
+ Third Quarter 2007 Highlights
+ On July 16, the National Aeronautics and Space Administration (NASA) signed a contract with
+ Pratt and Whitney Rocketdyne for development of a new engine that will power the upper stages
+ of NASA’s planned Ares 1 and Ares 5 launch vehicles. The contract provides for developing and
+ testing of the J-2X engine, successor to the J-2 engines used decades ago in the Saturn 1 and
+ Saturn 5 rockets. The J-2X rocket is planned for use in the Ares 1 rocket, which will launch the
+ Orion crew exploration vehicle, as well as the Ares 5, a heavy-lift booster designed for lunar
+ missions. The $1.2-billion contract runs through 2012 and includes the delivery of multiple test
+ engines; engines for mission use will be procured under a different contract.
+ In a separate transaction, on August 28, NASA announced its selection of The Boeing Company
+ to manufacture the upper stage of the Ares 1 crew launch vehicle. (The upper stage will feature
+ engines built by Pratt and Whitney Rocketdyne under the July 16 contract.) The Boeing
+ contract, valued at $514.7 million, provides for design and manufacture of test units and six
+ production stages. Boeing will produce between two and six upper stages per year during
+ regular production, depending on NASA needs. If all options of the cost-plus-performance
+ contract are exercised through 2017, Boeing could produce as many as 23 Ares upper stages.
+ On July 20, Northrop Grumman Corporation announced plans to acquire Scaled Composites
+ LLC, the Mojave, California-based developer of the SpaceShipOne vehicle that captured the
+ Ansari X Prize in 2004. Northrop Grumman, which had previously held a 40 percent stake in
+ Scaled Composites, had increased its ownership to 100 percent earlier in July. Both companies
+ stated that the acquisition would have no effect on Scaled Composites’s arrangement to provide
+ a fleet of SpaceShipTwo vehicles for the suborbital space tourism firm Virgin Galactic.
+ On July 26, 2007, a nitrous oxide flash explosion at Mojave killed three Scaled Composites
+ employees and injured three others. The accident has prompted Mojave Air and Spaceport and
+ Scaled Composites officials to review preventive safety procedures at the launch facility.
+ On September 6, a Proton rocket carrying the Japanese communications satellite JCSAT 11
+ failed to reach orbit when the booster’s second-stage engines failed to ignite, causing it to crash
+ in Kazakh territory downrange from the Baikonur launch site. The provider for the commercial
+ mission, International Launch Services (ILS), declared a launch anomaly and reported that a
+ Russian State Commission had been convened to investigate the malfunction. The precise
+ failure cause is still being determined.
+ On September 7, NASA took the first step toward terminating its agreement with Rocketplane
+ Kistler (RpK) to develop commercial orbital transportation services (COTS) to the International
+ Space Station (ISS). The $207-million NASA award to RpK, announced in 2006, was
+ contingent upon RpK raising $500 million in private funds to support the development of its
+ K-1 launch vehicle. However, so far in 2007, RpK has missed two deadlines to demonstrate to
+ NASA that it had secured this funding, prompting the agency to give RpK a 30-day notice of
+ award termination. Although NASA will have the option of canceling its agreement at the end
+ of these 30 days, agency and RpK officials have maintained the possibility of RpK continuing
+ with its COTS program should the company raise the necessary money within this period.
+ On September 13, the X Prize Foundation and the internet search engine company Google
+ unveiled the $30-million Google Lunar X Prize competition. Under the terms of the competi-
+ tion, Google will award $20 million to the first company to develop privately a lunar rover that
+ can soft-land on the Moon, rove at least 500 meters, and return a series of high-resolution
+ images and videos. A $5-million prize will be awarded to the second company to achive the feat.
+ The remaining $5 million will fund bonus prizes, such as discovering lunar water ice. The X
+ Prize Foundation will administer the competition, whose cash prize will expire at the end of
+ 2014.
+ On September 28, the space tourism company Space Adventures announced its next visitor to
+ the ISS: Richard Garriott, CEO of the North American division of the computer gaming
+ company NCSoft and the son of former astronaut Owen Garriott. Richard Garriott is slated to
+ fly to the ISS aboard a Soyuz vehicle in October 2008. He will be the sixth space tourist to visit
+ the ISS.
+Fourth Quarter 2007 Quarterly Launch Report                                                                                                                      3
+
+
+Vehicle Use
+(July 2007 – March 2008)
+ Figure 1: Third Quarter 2007                        Figure 2: Fourth Quarter 2007                             Figure 3: First Quarter 2008
+           Total Launch Vehicle                                Total Projected                                           Total Projected
+           Use                                                 Launch Vehicle Use                                        Launch Vehicle Use
+
+
+
+                     USA (27%)                                         USA (25%)                                                  USA (59%)
+   Delta 2                           3                  Atlas 5                    2                              Atlas 5                    2
+   Shuttle           1                                  Delta 2                    2                              Delta 2                            3
+                     CHINA (13%)                        Delta 4            1                                      Delta 4                    2
+ong March                    2                          Shuttle                    2                             Falcon 1                    2
+                     EUROPE (7%)                                                                                  Shuttle            1
+                                                                       CHINA (18%)
+  Ariane 5           1
+                                                     Long March                                        5                         EUROPE (12%)
+                     INDIA (7%)                                                                                  Ariane 5                    2
+                                                                       EUROPE (14%)
+    GSLV             1
+                                                       Ariane 5                                4                                 INDIA (6%)
+                     JAPAN (7%)                                                                                    PSLV              1
+     H 2A            1                                                 INDIA (7%)
+                                                         GSLV              1                                                      MULTI (12%)
+                     RUSSIA (40%)                                                                               Zenit 3SL            1
+  Kosmos                     2                           PSLV              1
+                                                                                                               Zenit 3SLB            1
+   Proton                    2                                         JAPAN (4%)
+                                                                                                                                  RUSSIA (12%)
+   Soyuz                     2                            H 2A             1
+                                                                                                                   Proton            1
+                                                                       MULTI (4%)                                  Soyuz             1
+             0   1       2       3       4   5   6    Zenit 3SL            1
+                                                                       RUSSIA (29%)
+                                                                                                                            0    1       2       3       4   5   6
+                                                         Dnepr             1
+                                                       Kosmos              1
+                                                         Proton            1
+                                                           Shtil           1
+                                                         Soyuz                                 4
+
+
+                                                                   0   1       2       3   4       5       6
+
+
+
+
+                 Total = 15                                        Total = 28                                                   Total = 17
+
+Figures 1-3 show the total number of orbital and commercial suborbital launches of each launch
+vehicle and the resulting market share that occurred in the third quarter of 2007. They also project this
+information for the fourth quarter of 2007 and first quarter of 2008. The launches are grouped by the
+country in which the primary vehicle manufacturer is based. Exceptions to this grouping are launches
+performed by Sea Launch, which are designated as multinational.
+
+Note: Percentages for these and subsequent figures may not add up to 100 percent due to rounding of
+individual values.
+Fourth Quarter 2007 Quarterly Launch Report                                                                         4
+
+
+Commercial Launch Events by Country
+(July 2007 – March 2008)
+  Figure 4: Third Quarter 2007          Figure 5: Fourth Quarter 2007          Figure 6: First Quarter 2008
+            Commercial Launch                     Projected Commercial                   Projected Commercial
+            Events by Country                     Launch Events by                       Launch Events by
+                                                  Country                                Country
+                            USA                              USA                  Russia                  USA
+                            20% (1)                          9% (1)               14% (1)                 43% (3)
+
+
+
+
+                                 Eur.
+                                 20%
+                                 (1)
+                                                                      Europe
+  Russia                                Russia                         37%
+  60% (3)                                                                      Multi
+                                        46% (5)                         (4)    29% (2)
+                                                    Multi                                   Eur.
+                                                    9% (1)                                  14% (1)
+
+
+              Total = 5                           Total = 11                                Total = 7
+
+ Figures 4-6 show all commercial orbital and suborbital launch events that occurred in the third
+ quarter of 2007 and that are projected for the fourth quarter of 2007 and first quarter of 2008.
+
+
+
+Commercial vs. Non-Commercial Launch Events
+(July 2007 – March 2008)
+  Figure 7: Third Quarter 2007          Figure 8: Fourth Quarter 2007          Figure 9: First Quarter 2008
+            Commercial vs.                        Projected Commercial                   Projected Commercial
+            Non-Commercial                        vs. Non-Commercial                     vs. Non-Commercial
+            Launch Events                         Launch Events                          Launch Events
+                          Commercial                           Commercial                                Commercial
+                          33% (5)                              39% (11)                                  41% (7)
+
+
+
+
+   Non-commercial                       Non-commercial                         Non-commercial
+   67% (10)                             61% (17)                               59% (10)
+
+             Total = 15                           Total = 28                                Total = 17
+
+ Figures 7-9 show commercial vs. non-commercial orbital and suborbital launch events that occurred in
+ the third quarter of 2007 and that are projected for the fourth quarter of 2007 and first quarter of 2008.
+Fourth Quarter 2007 Quarterly Launch Report                                                                  5
+
+
+Orbital vs. Commercial Suborbital Launch Events
+(July 2007 – March 2008)
+  Figure 10: Third Quarter 2007    Figure 11: Fourth Quarter 2007    Figure 12: First Quarter 2008
+             Commercial Suborbital            Projected Commercial              Projected Commercial
+             vs. Orbital Launch               Suborbital vs. Orbital            Suborbital vs. Orbital
+             Events                           Launch Events                     Launch Events
+
+                    Commercial                                                                 Commercial
+                    Suborbital 0% (0)                     Commercial
+                                                          Suborbital 0% (0)                    Suborbital 0% (0)
+
+
+
+
+   Orbital                              Orbital                               Orbital
+   100% (15)                            100% (28)                             100% (17)
+
+               Total = 15                           Total = 28                            Total = 17
+
+ Figures 10-12 show orbital vs. FAA-licensed commercial suborbital launch events (or their
+ international equivalents) that occurred in the third quarter of 2007 and that are projected for the fourth
+ quarter of 2007 and first quarter of 2008.
+
+
+
+Launch Successes vs. Failures
+(July 2007 – September 2007)
+
+                                        Figure 13: Third Quarter 2007
+                                                   Launch Successes
+                                                   vs. Failures
+                                        Failures 7% (1)
+
+
+
+
+                                                                 Successes
+                                                                 93% (14)
+
+                                                    Total = 15
+
+ Figure 13 shows orbital and commercial suborbital launch successes vs. failures for the period from
+ July 2007 to September 2007. Partially-successful orbital launch events are those where the launch
+ vehicle fails to deploy its payload to the appropriate orbit, but the payload is able to reach a useable
+ orbit via its own propulsion systems. Cases in which the payload does not reach a useable orbit or would
+ use all of its fuel to do so are considered failures.
+Fourth Quarter 2007 Quarterly Launch Report                                                                                                                       6
+
+
+Payload Use (Orbital Launches Only)
+(July 2007 – March 2008)
+ Figure 14: Third Quarter 2007                            Figure 15: Fourth Quarter 2007                          Figure 16: First Quarter 2008
+            Payload Use                                              Projected Payload Use                                   Projected Payload Use
+
+                              Classified
+                              1 (5%)                                       Scientific                                            Scientific
+                                                                           2 (4%)        Classified
+                                                            Remote                       4 (9%)                       Remote     1 (6%)          Classified
+ Scientific                                                 Sensing                                                   Sensing                    3 (17%)
+ 9 (41%)                                                    7 (15%)                                                   2 (11%)
+                                                Comm.
+                                                6 (28%)                                                Comm.
+                                                                                                       15 (33%)
+                                                                                                                  Nav.
+                                                                                                                  1 (6%)
+                                                          Nav.
+                                                          4 (9%)
+                                                                                                                  ISS
+                                                          Meteor.                                                 2 (11%)
+                                                          1 (2%)
+
+                                            Crewed
+                                            1 (5%)
+                                                             ISS                                                                                        Comm.
+                                       ISS                   5 (11% )                                                  Dev.                             6 (33%)
+              Remote                   2 (9%)                                 Dev.         Crewed
+                            Nav.                                                                                       2 (11%)   Crewed
+              Sensing                                                         6 (13% )     2 (4%)
+                            1 (5%)                                                                                               1 (6%)
+              2 (9%)
+
+
+                    Total = 22                                              Total = 46                                           Total = 18
+
+ Figures 14-16 show total payload use (commercial and government), actual for the third quarter of 2007
+ and projected for the fourth quarter of 2007 and first quarter of 2008. The total number of payloads
+ launched may not equal the total number of launches due to multi-manifesting, i.e., the launching of
+ more than one payload by a single launch vehicle.
+
+Payload Mass Class (Orbital Launches Only)
+(July 2007 – March 2008)
+  Figure 17: Third Quarter 2007                            Figure 18: Fourth Quarter 2007                         Figure 19: First Quarter 2008
+             Payload Mass Class                                       Projected Payload                                      Projected Payload
+                                                                      Mass Class                                             Mass Class
+                         Heavy                                                                                                   TBA          Small
+                                                                        Heavy                                                    1 (6%)
+                         1 (5%)                                         5 (11%)             Micro                                             2 (21%)
+                                                                                                                      Heavy
+                                                                                            5 (11%)                   3 (17%)
+    Large                                  Micro
+    6 (27%)                                5 (23%)          Large
+                                                            7 (15%)
+
+
+
+
+                                                Small
+                                                3 (14%)                                                                                                  Medium
+  Inter-                                                   Inter-                                     Small                                              5 (28%)
+  mediate                                                  mediate                                    14 (30%)
+  3 (14%)                                                  12 (26%)                                                 Large
+                                                                                                                    5 (28%)
+                             Medium                                                      Medium                                                Intermediate
+                             4 (18%)                                                     3 (7%)                                                2 (11%)
+
+
+
+                        Total = 22                                          Total = 46                                           Total = 18
+
+ Figures 17-19 show total payloads by mass class (commercial and government), actual for the third
+ quarter of 2007 and projected for the fourth quarter of 2007 and first quarter of 2008. The total number of
+ payloads launched may not equal the total number of launches due to multi-manifesting, i.e., the
+ launching of more than one payload by a single launch vehicle. Payload mass classes are defined as
+ Micro: 0 to 91 kilograms (0 to 200 lbs.); Small: 92 to 907 kilograms (201 to 2,000 lbs.); Medium: 908 to
+ 2,268 kilograms (2,001 to 5,000 lbs.); Intermediate: 2,269 to 4,536 kilograms (5,001 to 10,000 lbs.); Large:
+ 4,537 to 9,072 kilograms (10,001 to 20,000 lbs.); and Heavy: over 9,072 kilograms (20,000 lbs.).
+Fourth Quarter 2007 Quarterly Launch Report                                                                        7
+
+
+Commercial Launch Trends (Orbital Launches Only)
+(October 2006 – September 2007)
+       Figure 20: Commercial Launch                         Figure 21: Estimated Commercial
+                  Events, Last 12 Months                               Launch Revenue, Last 12 Months
+                                  USA                                                 USA
+                                  9% (2)                                              7% ($100M)
+                                                           Russia
+                                                            33%
+   Russia                                                ($482.5M)
+   55% (12)
+                                               Europe
+                                               23% (5)
+
+
+
+
+                                              India
+                                              5% (1)                                                 Europe
+                                                            Multi                                    49% ($700M)
+                                                            10%
+                                     Multi                  (140M)
+                                     9% (2)                                India
+                                                                            1%
+                                                                          ($20M)
+
+                     Total = 22                                             Total = $1442.5M
+
+  Figure 20 shows commercial orbital launch              Figure 21 shows estimated commercial launch
+  events for the period of October 2006 to               revenue for orbital launches for the period of
+  September 2007 by country.                             October 2006 to September 2007 by country.
+
+
+
+
+Commercial Launch Trends (Suborbital Launches and Experimental Permits)
+(October 2006 – September 2007)
+  Figure 22: FAA-Licensed Commercial Suborbital             Figure 23: FAA Experimental Permit Flights,
+             Launch Events (or Their International                     Last 12 Months
+             Equivalents), Last 12 Months
+                                                            Flight Date   Operator    Vehicle      Launch Site
+                                                                          Armadillo           Las Cruces International
+                                                             10/19/2006                Pixel
+                                                                          Aerospace                 Airport, NM
+                                                                          Armadillo           Las Cruces International
+                                                             10/20/2006                Pixel
+                                                                          Aerospace                 Airport, NM
+                                                                          Armadillo           Las Cruces International
+                                                             10/21/2006                Pixel
+                                                                          Aerospace                 Airport, NM
+                                                                          Armadillo           Las Cruces International
+                                                             10/21/2006                Pixel
+                                                                          Aerospace                 Airport, NM
+                                                                          Armadillo           Las Cruces International
+                                                             10/21/2006                Pixel
+                                                                          Aerospace                 Airport, NM
+                                                                             Blue             West Texas Launch Site,
+                                                             11/13/2006               Goddard
+                                                                            Origin                      TX
+                                                                             Blue             West Texas Launch Site,
+                                                             3/22/2007                Goddard
+                                                                            Origin                      TX
+                                                                             Blue             West Texas Launch Site,
+                                                             4/19/2007                Goddard
+                                                                            Origin                      TX
+                                                                          Armadillo
+   USA 100% (1)                                               6/2/2007                 Pixel    Oklahoma Spaceport, OK
+                                                                          Aerospace
+                                                                          Armadillo
+                                                              6/2/2007                 Pixel    Oklahoma Spaceport, OK
+                      Total = 1                                           Aerospace
+
+
+ Figure 22 shows FAA-licensed commercial                 Figure 23 shows suborbital flights conducted
+ suborbital launch events (or their international        under FAA experimental permits for the period
+ equivalents) for the period of October 2006 to          of October 2006 to September 2007.
+ September 2007 by country.
+Fourth Quarter 2007 Quarterly Launch Report                                                   8
+
+
+Commercial Launch History
+(January 2002 – December 2006)
+
+ Figure 24: Commercial Launch Events by Country, Last Five Years
+
+                                                                   12
+     USA
+     Europe
+                                                                   10
+     Multinational                                                 8
+     Russia
+                                                                   6
+                                                                   4
+                                                                   2
+                                                                   0    Figure 24 shows commercial
+                                                                        launch events by country for
+                      2002    2003      2004      2005     2006         the last five full calendar
+                                                                        years.
+
+
+
+ Figure 25: Estimated Commercial Launch Revenue (in $ millions) by
+            Country, Last Five Years
+                                                               $1,250
+      USA
+                                                               $1,000
+      Europe
+      Multinational                                            $750
+      Russia
+                                                               $500
+                                                               $250
+                                                                        Figure 25 shows estimated
+                                                               $0       commercial launch revenue
+                      2002   2003      2004      2005     2006          by country for the last five
+                                                                        full calendar years.
+                                                                                           SR-1
+
+
+
+                         U.S. Spaceport Outlook 2007
+
+
+
+Introduction                                 Washington in Washington; Spaceport
+                                             Sheboygan in Wisconsin; and
+The majority of U.S. space traffic still     Chugwater Spaceport in Wyoming.
+revolves around the six federal launch
+sites: Cape Canaveral Air Force Station      This special report focuses on the six
+(CCAFS) and Kennedy Space Center             FAA-licensed non-federal spaceports.
+(KSC) in Florida; Vandenberg Air Force       Issuance of a spaceport license is an
+Base (VAFB) and Edwards Air Force            indication that the FAA has formally
+Base (AFB) in California; Wallops            determined that a “launch or re-entry site
+Flight Facility (WFF) in Virginia; and       will not jeopardize public health and
+Reagan Test Site on Kwajalein Island.        safety, property, U.S. national security
+At the same time, the emergence of           or foreign policy interests, or
+entrepreneurial space ventures has           international obligations of the United
+fostered demand for a separate class of      States.” Since all U.S. commercial
+space facilities devoted to commercial       spaceports will eventually be required to
+orbital and suborbital launches. The         meet this standard, it is instructive to
+introduction of new vehicles tailored to     examine recent developments at those
+the commercial market and the arrival of     spaceports that already have.
+space tourism as a reality have
+demonstrated the robustness of the           In preparing this report, personnel at
+commercial space sector, as well as its      each FAA-licensed non-federal launch
+need for launch sites that can               site were queried about the challenges
+accommodate its distinct requirements.       facing their spaceport and commercial
+                                             spaceports in general. Their responses
+As a result, non-federal commercial          are aggregated and discussed in the first
+spaceports have taken on new                 section of this report.
+prominence. Since 1996, six have been
+licensed by the Federal Aviation             The second section of the report, in turn,
+Administration Office of Commercial          reviews recent developments at each of
+Space Transportation (FAA/AST). One          these six spaceports. By discussing
+other, Blue Origin West Texas Launch         spaceport challenges and recent
+Site, hosted the first experimental permit   developments together, the report is
+for a reusable suborbital rocket in          intended to provide industry with a
+September 2006. Additionally, eight          snapshot of the U.S. commercial
+more non-federal spaceports have been        spaceport outlook thus far in 2007.
+proposed and may be in development:
+Spaceport Alabama in Alabama; Cecil          Spaceport Challenges
+Field Spaceport in Florida; Spaceport
+America in New Mexico; South Texas           Each FAA-licensed non-federal
+Spaceport in Texas; West Texas               spaceport was asked to describe the
+Spaceport, also in Texas; Spaceport          challenges facing both its facility and the
+                                                                                         SR-2
+
+
+
+commercial spaceport sector in general.       Similarly, Space Adventures and Prodea
+This section summarizes the feedback          Systems have discussed plans for
+received, which fell into four main           commercial spaceport projects in the
+categories: financial concerns,               United Arab Emirates and in Singapore
+international competition concerns,           near Changi International Airport. While
+flight tempo concerns, and                    some respondents indicated that overseas
+encroachment concerns.                        spaceports could function as rivals,
+                                              however, others saw them playing a
+Financial Concerns                            more complementary role: a global
+                                              network of commercial spaceports could
+Several respondents noted that although       also eventually facilitate suborbital
+states and other entities have been           spaceflight as a mode of international
+relatively supportive of funding              passenger transit.
+spaceport initiatives, financial resources
+remain a concern. Since suborbital space      Flight Tempo Concerns
+tourism ventures remain nascent, the
+first spaceport to host a fully operational   A third common sentiment was that
+space tourism venture may acquire a           although vehicle development remains
+financial position allowing it to outstrip    steady, routine commercial spaceflight—
+the development of other commercial           particularly in the suborbital tourism
+spaceports. While respondents were            sector—is not yet a reality. As one
+confident of the prospects of all             respondent noted, “out of 14 firms
+spaceports in the long run, in the shorter    engaged in RLV development, none are
+term competition for financial                flying people to space or have made
+resources—or simply a lack of funding         plans to do so in this year or next.” The
+at the level needed to quickly develop        limited number of fully operational
+new capabilities—was a concern. In the        RLVs translates into a limited number of
+words of one respondent: “We, like all        planned launches in the short term. Since
+launch facilities and sites, could use        the pace of spaceport development is
+additional funding to develop enhanced        ultimately a reflection of market
+capability needed to support emerging         demand, only so much spaceport
+space access vehicles and systems.”           development can take place until a
+                                              consistent launch market arises.
+International Competition Concerns            Although spaceports anticipate increased
+                                              demand for their services and are
+In addition to financial crunches, some       creating infrastructure accordingly,
+respondents noted that the emergence of       respondents expected infrastructure
+overseas commercial spaceports could          development tempos to remain level
+create a more competitive environment.        until flight tempos materialize and then
+The space tourism company Space               increase.
+Adventures currently offers its full-
+duration flights to the International         Encroachment Concerns
+Space Station (ISS) on Russian vehicles
+because of their cost-effectiveness—but       Finally, respondents agreed that
+this may limit the market for similar         spaceports must avoid becoming victims
+efforts based in the United States.           of their own success through the
+                                                                                           SR-3
+
+
+
+encroachment of commercial and               of ITT Federal Service Corporation.
+residential development. Spaceports are
+purposely located in sparsely populated      As of the third quarter 2007, California
+areas with similarly unpopulated flight      Spaceport and SSI had been awarded a
+corridors to reduce risk to inhabitants on   number of new contracts. In March, SSI
+the ground in case of a mishap.              was awarded the Minotaur IV Launch
+However, because people tend to favor        Services Space Based Surveillance
+housing as close to their place of work as   System (SBSS) Launch Task Order. This
+possible, there is a risk that as a          contract enables California Spaceport to
+spaceport becomes more successful and        play an ongoing role in the “swords to
+employs more people, those people will       plowshares” project of transitioning
+move into the vicinity of the spaceport,     retired Peacekeeper missiles into launch
+causing logistical, safety, and regulatory   vehicles for SBSS satellites. It enables
+difficulties. Respondents observed that      California Spaceport to modify its
+careful city planning in conjunction with    facilities, including upgrades to its clean
+local and state governments will be          rooms and payload integration
+needed to avoid this potential obstacle to   infrastructure, rocket gantry
+future spaceport operations.                 improvements, inert solid ground testing
+                                             equipment, and new pad electrical and
+Key Spaceport Developments in                mechanical interfaces.
+2007
+                                             This contract was followed by two other
+FAA-licensed non-federal spaceports          significant business developments. In
+were also asked to review new                June, NASA awarded SSI an indefinite
+developments at their respective             delivery/indefinite quantity contract to
+facilities since the beginning of 2007.      perform payload processing services for
+Three of these six spaceports are co-        NASA missions launching from VAFB.
+located with federal launch sites:           In July, SSI’s contract to process
+California Spaceport (at VAFB); the          National Reconnaissance Office (NRO)
+spaceport operated by Space Florida (at      satellites was extended from October
+CCAFS); and the Mid-Atlantic Regional        2010 to October 2015.
+Spaceport (at WFF). The remaining
+three are the Kodiak Launch Complex          Also in July, SSI’s Satellite Operations
+near Kodiak, Alaska; the dual-use            Team was presented with ITT’s 2007
+Mojave Air and Space Port in California;     Gold Circle of Quality Award.
+and the Oklahoma Spaceport near Burns
+Flat, Oklahoma.                              Space Florida
+
+California Spaceport                         Space Florida, created on May 30, 2006,
+                                             consolidates Florida’s space and
+California Spaceport at Vandenberg Air       aerospace entities and coordinates all
+Force Base became the first commercial       space-related issues in Florida. At
+spaceport licensed by the FAA on             FAA/AST’s 10th Annual Space
+September 19, 1996. It is operated and       Transportation Conference in February
+managed by Spaceport Systems                 2007, Bill McCarthy, Director of
+International (SSI), a limited partnership   Spaceport Operations and Planning for
+                                                                                        SR-4
+
+
+
+Space Florida, noted that “Florida has an   On April 26, Space Florida sponsored
+unmatched full service transportation       Dr. Stephen Hawking’s historic zero-
+infrastructure for supporting commercial    gravity flight from KSC. The same day,
+aerospace projects. A conservative          Space Florida announced the renaming
+estimate might say that Florida has         of its microgravity center to honor the
+somewhere on the order of $6                acclaimed cosmologist and theoretical
+billion…worth of transportation             physicist. The new name will be the
+infrastructure specifically related to      Stephen Hawking Microgravity
+space.”                                     Education and Research Center.
+
+On March 1, 2007, Space Florida             Mid-Atlantic Regional Spaceport
+launched its Strategic Business Plan,
+which provides a blueprint for space-       Mid-Atlantic Regional Spaceport
+enabled economic development in             (MARS) followed its inaugural Minotaur
+Florida. Objectives of the plan include:    launch of Tacsat-2 in December 2006
+                                            with a second successful Minotaur
+•   Identifying opportunities to
+                                            deployment, this time of the NFIRE
+    encourage existing small business
+                                            satellite, on April 26, 2007.
+    ventures and new business
+    opportunities to expand and diversify
+                                            MARS is in the process of constructing a
+    into Florida’s aerospace enterprise.
+                                            $4-million logistics and processing
+•   Claiming a large share of the
+                                            facility at WFF that includes high bay
+    emerging global market for
+                                            and clean room environments. In 2006,
+    horizontal launches, including
+                                            MARS began Phase 2 construction of a
+    suborbital tourism, transportation
+                                            30,000-square-meter (100,000-square-
+    and cargo, and orbital payload
+                                            foot) high bay within the facility. In
+    delivery.
+                                            conjunction with WFF, MARS has also
+•   Capturing a larger share of the         constructed a mobile Liquid Fueling
+    supply chain for space vehicles and     Facility capable of supporting a wide
+    related equipment.                      range of liquid-fueled and hybrid
+•   Broadening the state’s presence in      rockets.
+    the space industry beyond launch
+    activity to include the research and    During the first half of 2007, MARS
+    development, design, manufacturing,     made significant upgrades to the thermal
+    assembly, testing, launch, and          and environmental systems on the Pad 0-
+    servicing of space vehicles.            B Gantry. With new heaters and duct
+                                            systems, the pad will maintain needed
+Space Florida issued a release              temperature and humidity levels inside
+welcoming the decision by the United        the enclosure surrounding the vehicle.
+States Air Force (USAF) in April to
+allow Space Exploration Technologies        The spaceport plans to continue building
+(SpaceX) to use Launch Complex-40 at        its reputation for small- to medium-sized
+CCAFS, with which Space Florida is co-      low Earth orbit (LEO) mid-inclination
+located. SpaceX’s plans to deploy its       launches, to support further
+Falcon vehicles at CCAFS is expected to     operationally responsive space (ORS)
+bring new jobs and economic                 missions for the Department of Defense
+development to the spaceport.
+                                                                                           SR-5
+
+
+
+(DoD), and to eventually host cargo           staged from KLC since its inception in
+delivery and space tourism flights.           1998 to 12. On May 25, the Missile
+                                              Defense Agency (MDA) performed a
+Kodiak Launch Complex                         test using a Strategic Targets System
+                                              (STARS) rocket. On September 28, a
+The Kodiak Launch Complex (KLC) is            mock warhead fired from KLC was
+the first licensed launch site not co-        successfully intercepted by an anti-
+located with a federal facility. It is also   missile interceptor launched from
+the first new U.S. launch site built since    VAFB.
+the 1960s. Today, it is self-sustaining
+through launch revenues and receives no       Mojave Air and Space Port
+state funding: the state of Alaska
+provides tax-free status and has              Mojave Airport in Mojave, California,
+contributed the land on which the             became the first inland launch site
+spaceport resides.                            licensed by the FAA on June 17, 2004,
+                                              allowing Mojave Air and Space Port to
+A 2006 report on the economic impact          support suborbital launches of reusable
+of the Alaska Aerospace Development           launch vehicles (RLVs).
+Corporation (AADC) on Kodiak Island
+and the State of Alaska enumerated            Mojave has seen considerable job
+positive economic trends generated by         creation in the RLV sector over the last
+the spaceport. Among the impacts:             three years. The facility itself has added
+                                              hundreds of jobs in four sectors:
+                                              aviation, space, rail, and renewable
+•   AADC functions as an important
+                                              energy. Infrastructure upgrades have
+    producer of high-wage jobs in
+                                              facilitated this impressive job growth:
+    Kodiak, counterbalancing declines in
+                                              following the construction of three
+    other industries.
+                                              taxiways, which were completed in
+•   The KLC creates 45 direct and 72          2006, Mojave expects to begin
+    indirect jobs in Kodiak.
+                                              construction of a looped water system in
+•   AADC has a significant positive           October this year. The new supply
+    impact on the Kodiak economy              system will provide water to hangar
+    through local purchases of goods and      areas and other portions of the facility.
+    services, spending $6.7 million with      Additionally, Mojave is in the process of
+    82 Kodiak businesses in 2005.             upgrading its Automated Weather
+•   AADC spending has an overall              Observing System (AWOS).
+    impact of $24 million on the Kodiak
+    economy.                                  On July 26, 2007, a nitrous oxide flash
+                                              explosion at Mojave killed three Scaled
+In 2006, the KLC Range Safety and             Composites employees and injured three
+Telemetry System (RSTS) was further           others. In the wake of this tragic
+upgraded with the addition of eight new       industrial accident, Mojave Air and
+redundant antenna links. These                Spaceport and Scaled Composites are
+improvements have facilitated two             reviewing preventive safety procedures.
+launches so far in 2007, bringing the         Unrelated to this incident, Mojave has
+total number of successful launches           also been considering plans for a crash
+                                                                                     SR-6
+
+
+
+fire rescue response facility that would    Conclusions and Outlook
+provide immediate support for RLVs
+that land with technical difficulties or    Overall, respondents from all six FAA-
+crew medical emergencies.                   licensed non-federal spaceports
+                                            generally held a positive view of
+Oklahoma Spaceport                          prospects for their respective launch
+                                            sites. Although commercial spaceports
+After seven years of development, in        are still in their infancy, the steady
+June 2006, the Oklahoma Spaceport           growth in the number of vehicles under
+became the sixth commercial spaceport       development that aim to serve both the
+licensed by the FAA in June 2006. The       commercial orbital and reusable
+Oklahoma state legislature created the      suborbital launch sector promise
+Oklahoma Space Industry Development         significant markets. This growth,
+Authority (OSIDA) in 1999. Currently,       combined with the ongoing spaceport
+the state of Oklahoma provides one          infrastructure improvements described
+hundred percent of the operational          for each spaceport, indicate that the
+funding for OSIDA. However, the             outlook for U.S. commercial spaceports
+spaceport expects to be financially         is strong and poised to expand in the
+independent in the future, particularly     next five to ten years.
+now that it holds a commercial launch
+site operator license.
+
+In addition to hosting Rocketplane
+Global, Inc. as it develops its
+Rocketplane XP suborbital spaceplane,
+Oklahoma Spaceport also provides a
+venue for Armadillo Aerospace test
+flights. On June 2, 2007, Armadillo
+launched the first flight under the new
+experimental permit rules from a
+licensed spaceport. This flight was under
+a complete Lunar Lander Challenge
+Level 1 (LLC1) operational profile.
+Representatives from the X Prize
+Foundation and FAA/AST observed the
+flight.
+
+On July 13, the Oklahoma State
+Legislature approved $2 million in
+funding for upgraded security fencing
+and control tower improvements.
+Planners list enhancing the facility’s
+operational control room and hosting
+phased-array radar tests among future
+spaceport development steps.
+Fourth Quarter 2007 Quarterly Launch Report                                                                                                   A-1
+
+
+                         Third Quarter 2007 Orbital and Suborbital Launch Events
+        Date            Vehicle           Site                  Payload or Mission Operator                   Use                  Vehicle   L M
+                                                                                                                                    Price
+        7/2/2007 \/     Kosmos 3M         Plesetsk              SAR Lupe 2          German Ministry of        Classified            $12M     S S
+                                                                                    Defense (MoD)
+
+        7/5/2007        Long March 3B     Xichang             * Chinasat 6B         China Satellite           Communications        $60M     S S
+                                                                                    Communications
+                                                                                    Corporation (China
+                                                                                    Satcom)
+
+        7/7/2007 \/     Proton M          Baikonur            * DIRECTV 10          DIRECTV                   Communications        $70M     S S
+
+        8/2/2007        Soyuz             Baikonur              Progress ISS 26P    Russian Federal Space     ISS                   $40M     S S
+                                                                                    Agency (Roscosmos)
+
+        8/4/2007        Delta 2 7925H     Cape Canaveral        Phoenix             University of Arizona     Scientific            $50M     S S
+                                          Air Force Station                         Department of Planetary
+                                          (CCAFS)                                   Sciences
+
+        8/8/2007        Shuttle Endeavour Kennedy Space         STS 118             National Aeronautics and ISS                     N/A     S S
+                                          Center (KSC)                              Space Administration
+                                                                                    (NASA)
+                                                                ISS 13A.1           NASA                      Crewed                            S
+
+       8/14/2007 \/     Ariane 5 ECA      Kourou              * Spaceway 3          Hughes Communications Communications           $140M     S S
+
+
+
+                                                              * BSAT 3A             BSAT                      Communications                    S
+
+        9/2/2007        GSLV              Satish Dhawan       * Insat 4C R          Indian Space Research     Communications        $40M     S S
+                                          Space Center                              Organization (ISRO)
+
+        9/6/2007 \/     Proton M          Baikonur            * JCSAT 11            JSAT                      Communications        $70M     F F
+
+       9/11/2007        Kosmos 3M         Plesetsk              Kosmos 2429         Russian MoD               Navigation            $12M     S S
+
+       9/14/2007        Soyuz             Baikonur              Foton M3            European Space Agency     Scientific            $40M     S S
+                                                                                    (ESA)
+                                                                YES 2               ESA                       Scientific                        S
+
+       9/14/2007        H 2A 2022         Tanegashima           Kaguya              Japan Aerospace           Scientific            $85M     S S
+                                                                                    Exploration Agency
+                                                                                    (JAXA)
+                                                                µLabSat 2           JAXA                      Scientific                        S
+                                                                µLabSat 2 Subsat    JAXA                      Scientific                        S
+                                                                RSAT                JAXA                      Scientific                        S
+                                                                VRAD                JAXA                      Scientific                        S
+
+       9/18/2007 \/   + Delta 2 7925-10   Vandenberg Air      * WorldView 1         DigitalGlobe              Remote Sensing        $50M     S S
+                                          Force Base
+                                          (VAFB)
+
+       9/19/2007        Long March 4B     Taiyuan               CBERS/Ziyuan 2B     China Academy of Space Remote Sensing           $50M     S S
+                                                                                    Technology (CAST)
+
+
+
+       9/27/2007        Delta 2 7925H     CCAFS                 Dawn                NASA                      Scientific            $50M     S S
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch. Appendix includes suborbital
+    launches only when such launches are commercial.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+    Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                Ariane 5 payloads are usually multiple manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed
+                for proprietary reasons until shortly before the launch date.
+Fourth Quarter 2007 Quarterly Launch Report                                                                                                   B-1
+
+
+               Fourth Quarter 2007 Projected Orbital and Suborbital Launch Events
+        Date            Vehicle           Site                  Payload or Mission   Operator                        Use                  Vehicle
+                                                                                                                                           Price
+       10/9/2007        Atlas 5 421       CCAFS                 WGS 1                US Department of Defense        Communications        $75M
+                                                                                     (DoD)
+
+  10/10/2007            Soyuz             Baikonur              Soyuz ISS 15S        Roscosmos                       ISS                   $40M
+
+  10/17/2007            Delta 2 7925-10   CCAFS                 Navstar GPS 2RM-4    US Air Force (USAF)             Navigation            $50M
+
+
+
+  10/21/2007 \/         Soyuz             Baikonur           * Globalstar            Globalstar                      Communications        $40M
+                                                               Replacement 5
+                                                             * Globalstar            Globalstar                      Communications
+                                                               Replacement 6
+                                                             * Globalstar            Globalstar                      Communications
+                                                               Replacement 7
+                                                             * Globalstar            Globalstar                      Communications
+                                                               Replacement 8
+
+  10/23/2007            Shuttle Discovery KSC                   STS 120              NASA                            Crewed                 N/A
+
+                                                                ISS 10A              NASA                            ISS
+
+        10/2007         PSLV              Satish Dhawan         Cartosat 2A          ISRO                            Remote Sensing        $20M
+                                          Space Center
+                                                                AAUsat 2             Aalborg University              Development
+                                                                CanX-2               University of Toronto           Development
+                                                                Cute 1.7 + APD 2     Tokyo Institute of Technology   Development
+                                                                Delfi C3             Delft University                Development
+                                                                Polaris              Israeli MoD                     Classified
+
+        10/2007 \/      Dnepr 1           Baikonur              THEOS                Thai Geo-Informatics and Space Remote Sensing         $9.5M
+                                                                                     Technology Development
+                                                                                     Agency (GISTDA)
+
+
+
+        10/2007 \/      Ariane 5 GS       Kourou             * Optus D2              Singtel/Optus                   Communications       $140M
+                                                             * Intelsat 11           Intelsat                        Communications
+
+       11/1/2007 \/     Kosmos 3M         Plesetsk              SAR Lupe 3           German MoD                      Classified            $12M
+
+       11/2/2007        Delta 4 Heavy     CCAFS                 DSP 23               USAF                            Classified           $155M
+
+        11/2007         Atlas 5 401       CCAFS                 NRO L-24             National Reconnaissance Office Classified             $75M
+                                                                                     (NRO)
+
+        11/2007 \/    + Zenit 3SL         Odyssey Launch     * Thuraya 3             Thuraya Satellite               Communications        $70M
+                                          Platform                                   Communications Company
+
+        11/2007 \/      Ariane 5 ECA      Kourou                RASCOM 1             Regional African Satellite      Communications       $140M
+                                                                                     Communications Organization
+                                                                                     (RASCOM)
+                                                             * Horizons 2            Intelsat                        Communications
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch. Appendix includes suborbital
+    launches only when such launches are commercial.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+    Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                Ariane 5 payloads are usually multiple manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed
+                for proprietary reasons until shortly before the launch date.
+Fourth Quarter 2007 Quarterly Launch Report                                                                                                   B-2
+
+
+                   Fourth Quarter Orbital and Suborbital Launch Events (Continued)
+        Date           Vehicle            Site                  Payload or Mission    Operator                          Use               Vehicle
+                                                                                                                                           Price
+       12/5/2007 \/    Delta 2 7420       VAFB                  Cosmo-Skymed 2        Agenzia Spaziale Italiana (ASI)   Remote Sensing     $50M
+
+
+
+       12/6/2007       Shuttle Atlantis   KSC                   STS 122             NASA                                Crewed              N/A
+                                                                Columbus Laboratory ESA                                 ISS
+
+                                                                ISS 1E                NASA                              ISS
+
+  12/23/2007           Soyuz              Baikonur              Progress ISS 27P      Roscosmos                         ISS                $40M
+
+        12/2007 \/     Soyuz              Baikonur            * RADARSAT 2            Telesat Canada                    Remote Sensing     $40M
+
+        4Q/2007        Long March 3A      Xichang               Chang'e 1             China National Space              Scientific         $50M
+                                                                                      Administration (CNSA)
+        4Q/2007        Long March 2C      Xichang               HJ 1A                 CNSA                              Remote Sensing    $22.5M
+                                                                HJ 1B                 CNSA                              Remote Sensing
+                                                                HJ 1C                 CNSA                              Remote Sensing
+
+        4Q/2007 \/     Shtil              Barents Sea           Sumbandila            University of Stellenbosch        Development        $1.5M
+
+        4Q/2007        H 2A               Tanegashima           WINDS                 JAXA                              Development        $85M
+
+        4Q/2007        Long March 2D      Jiuquan               SJ 9                  CNSA                              Scientific          TBA
+
+        4Q/2007        GSLV Mark 2        Satish Dhawan       * Insat 4D              ISRO                              Communications      TBA
+                                          Space Center
+
+        4Q/2007        Proton (SL-12)     Baikonur              Glonass K R7          Russian MoD                       Navigation        $72.5M
+                                                                Glonass K R8          Russian MoD                       Navigation
+                                                                Glonass K R9          Russian MoD                       Navigation
+
+        4Q/2007 \/     Ariane 5           Kourou              * Star One C2           Star One                          Communications     $70M
+
+
+        4Q/2007        Long March 4B      Taiyuan               Fengyun 3A            China Meteorological              Meteorological     $50M
+                                                                                      Administration
+
+        4Q/2007 \/     Ariane 5           Kourou                Skynet 5B             Paradigm Secure                   Communications     $70M
+                                                                                      Communications
+
+        4Q/2007        Long March 3B      Xichang             * APStar 6B             APT Satellite                     Communications     $60M
+                                                              * Chinasat 9            Chinese Telecommunications        Communications
+                                                                                      Broadcasting Satellite
+                                                                                      Corporation
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch. Appendix includes suborbital
+    launches only when such launches are commercial.
+  + Denotes FAA-licensed launch.
+
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+    Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                Ariane 5 payloads are usually multiple manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed
+                for proprietary reasons until shortly before the launch date.
+Fourth Quarter 2007 Quarterly Launch Report                                                                                                  C-1
+
+
+                   First Quarter 2008 Projected Orbital and Suborbital Launch Events
+        Date           Vehicle           Site                  Payload or Mission   Operator                        Use                  Vehicle
+                                                                                                                                          Price
+       1/25/2008       Delta 4 Heavy     CCAFS                 NRO L-26             NRO                             Classified           $155M
+
+       1/28/2008       Atlas 5 411       VAFB                  NRO L-28             NRO                             Classified            $75M
+
+         1/2008        Ariane 5 ES-ATV   Kourou                ATV 1                ESA                             ISS                  $100M
+
+
+
+         1/2008 \/   + Atlas 5 421       CCAFS              * ICO G1                ICO Global Communications       Communications        $70M
+
+         1/2008 \/     Zenit 3SL         Odyssey Launch     * DirecTV 11            DIRECTV                         Communications        $70M
+                                         Platform
+
+        2/5/2008       Delta 2 7920H     CCAFS                 GLAST                NASA                            Scientific            $50M
+
+       2/14/2008       Shuttle Endeavour KSC                   STS 123              JAXA                            ISS                    N/A
+
+                                                               Kibo                 NASA                            Crewed
+
+       2/21/2008       Delta 2           VAFB                  STSS Block 2010      Missile Defense Agency (MDA)    Classified            $50M
+                                                               Risk Reduction
+
+         3/2008        Soyuz             Baikonur              GIOVE B              ESA                             Navigation            $40M
+
+         3/2008 \/     Zenit 3SLB        Baikonur           * Amos 3                SpaceCom Limited                Communications        TBA
+
+        1Q/2008 \/     Proton M          Baikonur           * Thor 5                Telenor AS                      Communications        $70M
+
+        1Q/2008 \/     Ariane 5          Kourou             * Superbird 7           Space Communications            Communications        $70M
+                                                                                    Corporation
+
+        1Q/2008        PSLV              Satish Dhawan         Oceansat 2           ISRO                            Remote Sensing        $20M
+                                         Space Center
+
+        1Q/2008 \/   + Delta 2 7420      VAFB               * GeoEye 1              GeoEye                          Remote Sensing        $50M
+
+        1Q/2008        Delta 4 Medium-   CCAFS                 WGS 2                DoD                             Communications        $90M
+                       Plus (5,4)
+
+        1Q/2008        Falcon 1          Kwajalein Island   * Flight 3              Space Exploration Technologies Development            $7M
+                                                                                    Corporation (SpaceX)
+
+
+
+        1Q/2008 \/   + Falcon 1          Kwajalein Island      RazakSAT             Malaysia National Space Agency Development            $7M
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch. Appendix includes suborbital
+    launches only when such launches are commercial.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+    Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+               Ariane 5 payloads are usually multiple manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed
+               for proprietary reasons until shortly before the launch date.
+

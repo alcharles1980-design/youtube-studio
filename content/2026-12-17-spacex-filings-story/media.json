@@ -2,6 +2,117 @@
   "storage": "Hugging Face dataset Greattests/youtube-studio-media (private)",
   "repo_id": "Greattests/youtube-studio-media",
   "folder": "videos/2026-12-17-spacex-filings-story/",
-  "files": {},
+  "files": {
+    "sources/faa-2008-year-in-review.pdf": {
+      "what": "original source document (text extract kept in git: research/sources/faa-2008-year-in-review.txt; url in claims.yaml)",
+      "sha256": "75397807a4bdad504cf913690bca202f9515655674f365cf63a10fa53dd52950",
+      "size": 1508429
+    },
+    "sources/faa-2q2006-quarterly-report.pdf": {
+      "what": "original source document (text extract kept in git: research/sources/faa-2q2006-quarterly-report.txt; url in claims.yaml)",
+      "sha256": "b5d26feb224f82a2fc488f755dd31874431273a37b2a8a52642d51f7fcbeee82",
+      "size": 1947056
+    },
+    "sources/faa-2q2007-quarterly-report.pdf": {
+      "what": "original source document (text extract kept in git: research/sources/faa-2q2007-quarterly-report.txt; url in claims.yaml)",
+      "sha256": "2ad8f9e06ead3bab501f266791f6f60f51578de710c335c21786a622111a2a53",
+      "size": 388878
+    },
+    "sources/faa-4q2007-quarterly-report.pdf": {
+      "what": "original source document (text extract kept in git: research/sources/faa-4q2007-quarterly-report.txt; url in claims.yaml)",
+      "sha256": "30841a1a8a13f9f6c9b5fa09a75fc34df826cc548345db6abf2174ffedf1f78b",
+      "size": 258453
+    },
+    "sources/nasa-sp-2014-617-cots.pdf": {
+      "what": "original source document (text extract kept in git: research/sources/nasa-sp-2014-617-cots.txt; url in claims.yaml)",
+      "sha256": "f81fae21b098bb978f7f4fc545ad11c21f37dc0ffbe3648fee8a7780163ed73f",
+      "size": 15491358
+    },
+    "sources/spacex-2026-06-12-424b4.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-06-12-424b4.txt; url in claims.yaml)",
+      "sha256": "376c81c097f6a3f2b52f1fc5fb9f2d86254dd058941b6cd76bfc3a46ab8dda10",
+      "size": 11954095
+    },
+    "sources/spacex-2026-06-15-8k.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-06-15-8k.txt; url in claims.yaml)",
+      "sha256": "6d8846bdbb8e45dfc7ed794c9b5a9276f3116e0b9da93b0202f4a7a13dff2037",
+      "size": 42012
+    },
+    "sources/spacex-2026-06-22-8k-notes.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-06-22-8k-notes.txt; url in claims.yaml)",
+      "sha256": "4f7ba07ef514bd8cc3db5ecd43e188db60a1da4e9cd3309c4916f32c09ef72af",
+      "size": 28518
+    },
+    "sources/spacex-2026-06-23-8k-pricing.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-06-23-8k-pricing.txt; url in claims.yaml)",
+      "sha256": "4d622f2aac6ae1014ab40c622725b4c5823b12d2242480412896f83a0301a13d",
+      "size": 25630
+    },
+    "sources/spacex-2026-06-26-8k-closing.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-06-26-8k-closing.txt; url in claims.yaml)",
+      "sha256": "c775b67210873588a10ec7508d3c9ccd1e2392bb419d78bd9e1bb594440ccb4e",
+      "size": 41094
+    },
+    "sources/spacex-2026-08-04-10q-q2.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-08-04-10q-q2.txt; url in claims.yaml)",
+      "sha256": "ebd5c883a654a89741ee0d19628658ca667aea1335ec032d07fa601837ef8fbc",
+      "size": 2272042
+    },
+    "sources/spacex-2026-08-04-8k-results.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-08-04-8k-results.txt; url in claims.yaml)",
+      "sha256": "b51c1aaf71fb0e69f984790424a99760b21fe36ae14d878b0d1052a74ec91fb9",
+      "size": 26263
+    },
+    "sources/spacex-2026-08-04-ex99-1-q2-release.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-08-04-ex99-1-q2-release.txt; url in claims.yaml)",
+      "sha256": "5c28255f7a15cdc1c6b78c267dc58d75203c355c80dc0075f925c301d0e8fe75",
+      "size": 33654
+    },
+    "sources/spacex-2026-08-14-8k.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-08-14-8k.txt; url in claims.yaml)",
+      "sha256": "3841185c46bbeaa23b5575981600ef812c632e00c0588ddf4a9e0ae840b3bd9d",
+      "size": 28910
+    },
+    "sources/spacex-2026-10-20-8k-results.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-10-20-8k-results.txt; url in claims.yaml)",
+      "sha256": "1af97e9bbdeef0ef3e39aa5b36f43a2616d889af319bbf68ac1141041bb41ea3",
+      "size": 26278
+    },
+    "sources/spacex-2026-10-20-ex99-1-q3-release.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt; url in claims.yaml)",
+      "sha256": "d389a0dbbc1b971a087d3432ebfbac149db60f1e850daa4a728f536cc4050b63",
+      "size": 849266
+    },
+    "sources/spacex-2026-10-22-10q-q3.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-10-22-10q-q3.txt; url in claims.yaml)",
+      "sha256": "7bd3bb3ae60092c43ede0f1aa17998b321b5d6438fdbf22b695d348f672d5957",
+      "size": 2366742
+    },
+    "sources/spacex-2026-10-26-8k.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-10-26-8k.txt; url in claims.yaml)",
+      "sha256": "3468f2599fab29b6b11769ae00d5e03fbba82fb106b979ba5f081f3db9806b8c",
+      "size": 26254
+    },
+    "sources/spacex-2026-11-06-8k.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-11-06-8k.txt; url in claims.yaml)",
+      "sha256": "0426afabb68024a25f8fecb8b81397689500275e964d5beae0c4c93c4bf004c6",
+      "size": 23290
+    },
+    "sources/spacex-2026-12-04-8k.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-12-04-8k.txt; url in claims.yaml)",
+      "sha256": "14520039c25b1c2b8038c8aae4ffc160d45c9b0905bdf688d6313867f96b377d",
+      "size": 24778
+    },
+    "sources/spacex-2026-12-07-8k.htm": {
+      "what": "original source document (text extract kept in git: research/sources/spacex-2026-12-07-8k.txt; url in claims.yaml)",
+      "sha256": "98c9dec997906272abdbb681e4bf105a7873c8531872525c74b7b56bca8167e0",
+      "size": 24565
+    },
+    "sources/texas-governor-2026-spacex-grimes-county.htm": {
+      "what": "original source document (text extract kept in git: research/sources/texas-governor-2026-spacex-grimes-county.txt; url in claims.yaml)",
+      "sha256": "0606b9560ac11d44419287e12d2f8c1bda4f7f2337f5325d972d94a240d0e5a4",
+      "size": 94134
+    }
+  },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
 }
