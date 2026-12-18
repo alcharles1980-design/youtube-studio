@@ -44,6 +44,9 @@ try:
     # his yes dated today: accepted as it stands; no further round
     r = ap('--words', 'TEST ONLY not Albert: accept it'); ok(r.returncode == 0, 'record yes: ' + r.stderr[-150:]); T.commit('yes')
     r = launch('--relaunch'); ok(r.returncode == 3 and 'accepted' in r.stderr, 'after his yes no round is launched without a later word: ' + r.stderr[-200:])
+    # 18 Dec 2026: his yes decides only the kinds that had reached the limit; the viewer test (0 rounds) of the same section still runs
+    r = T.rv('launch', 'viewer', 'content/x', '--draft', '5'); ok(r.returncode == 0, 'after his yes on the cold rounds, the viewer test (no round yet) still launches: rc %s %s' % (r.returncode, r.stderr[-200:]))
+    r = launch('--relaunch'); ok(r.returncode == 3, 'a viewer round after his yes does not reopen the cold review: rc %s' % r.returncode)
     # his no: ONE more round, then a new word
     r = ap('--words', 'TEST ONLY not Albert: redo it', '--no'); ok(r.returncode == 0, 'record no: ' + r.stderr[-150:]); T.commit('no')
     r = launch('--relaunch'); ok(r.returncode == 0, 'one more round after his no: ' + r.stderr[-200:])
