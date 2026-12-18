@@ -124,6 +124,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-18 · review.py save logged '0 REAL' for a fact review that listed 5 REAL findings: its REAL count parser missed the fact report's format _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · An approved outline's spine (first it was NASA) can be false: the source-researcher should check every causal claim in the outline before the script, not only figures _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · Each fix round surfaced new wording repeats and scope slips; a self re-read against the full scorecard before relaunching caught most but not all: budget a scored review per draft, not per fix _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · a rule added to other pages must be a one-line pointer to its record (rules.py lint), never a copy; run rules.py lint before ship _(rule/five-review-rounds, unknown)_
+- 2026-12-18 · make a rule change in its own worktree while a review runs: review.py save rejects a review when another file in the video worktree changed _(rule/five-review-rounds, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

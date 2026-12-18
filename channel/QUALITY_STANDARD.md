@@ -108,6 +108,8 @@ a chart or a fact elsewhere.
 
 (Correction, 14 Dec 2026 (setup review): the rounds in row 4 are three SCORED rounds (`memory/DECISIONS.md`, 13 Dec 2026: "three-round scorecard cap"); ENGINE section 5 and `pipeline/qa/cold_review_prompt.md` say "three fix rounds": same rule. `python3 scripts/review.py launch` counts them and, from the fourth, refuses without Albert's word in the one written form. This replaces "no tool counts them" in ENGINE section 5.)
 
+- R11 -> 18 Dec 2026: at most 5 scored rounds, then Albert decides (RULES)
+
 
 **Dates (ours, 14 Dec 2026, awaiting Albert):** the repo's one clock is US Eastern (`scripts/clock.py`), because his notes in this repo are stamped in it. It says nothing about where he lives. A tool that needs today's date reads `scripts/clock.py`. About 25 lines written on the evening of 14 Dec 2026 ET carry "15 Dec 2026"; they keep their text, and a dated line beside the main ones says "14 Dec 2026 ET". A time from a tool is written with its zone ("UTC" or "ET").
 
