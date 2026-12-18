@@ -5,3 +5,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i029 NEW -> scriptwriter: change the script's own title and draft line with every draft -> no check yet
 - i078 NEW -> NEW - contract_check compares a spoken loss with a negative `value` and always fails.... -> no check yet
 - i079 NEW -> NEW: contract_check should read a `says` list from a proposal file, so a scriptwriter... -> no check yet
+- i083 NEW -> NEW. `contract_check` could take `--says FILE`, so a scriptwriter can prove 0 FAIL without... -> no check yet
+- i084 NEW -> NEW: keep the Changes log out of script.md, because the cold reviewer reads earlier... -> no check yet

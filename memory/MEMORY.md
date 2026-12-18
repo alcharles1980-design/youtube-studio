@@ -123,6 +123,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-18 · Launching two gate reviews at once makes the first one invalid (its launch files change under it): launch, finish and save one review before launching the next; review.py could exempt sibling launch files _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · review.py save logged '0 REAL' for a fact review that listed 5 REAL findings: its REAL count parser missed the fact report's format _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · An approved outline's spine (first it was NASA) can be false: the source-researcher should check every causal claim in the outline before the script, not only figures _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · Each fix round surfaced new wording repeats and scope slips; a self re-read against the full scorecard before relaunching caught most but not all: budget a scored review per draft, not per fix _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

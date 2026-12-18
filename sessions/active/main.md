@@ -17,7 +17,7 @@ Status: done
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
-- (+89 more: ops/asks.yaml)
+- (+90 more: ops/asks.yaml)
 
 ## In flight: 9 scheduled tasks (2 OFF, 7 on); the list: `python3 scripts/state.py show` or ops/SCHEDULES.md
 

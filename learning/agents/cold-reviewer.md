@@ -5,5 +5,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i027 NEW -> cold-reviewer and scriptwriter: a cold review never reads earlier scorecards or the writer's note -> no check yet
 - i066 PL65 -> no check makes the sweep happen on the final draft -> no check yet
 - i082 NEW -> NEW. Extend ai_tells.py's SAME FACT TWICE to flag nearby sentences that repeat a number... -> no check yet
+- i085 NEW -> NEW: add an ATTRIBUTION check to contract_check or fact_diff: for each spoken quote, the... -> no check yet
+- i086 NEW -> NEW. ai_tells.py's SAME FACT TWICE only catches two date forms side by side, and... -> no check yet
 - i002 NEW -> check: test:tests/test_review_flow.py
 - i015 N6 -> check: test:tests/check_repo.py

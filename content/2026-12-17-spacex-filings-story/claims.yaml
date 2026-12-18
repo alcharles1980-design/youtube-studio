@@ -29,7 +29,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c02
   fact: The prospectus names Elon Musk as founder, CEO, Chief Technical Officer and Chairman.
-  says: ["Today Musk is SpaceX's chief executive, its chief technical officer and the chairman of its board", "Then, in June 2026, SpaceX published its prospectus"]
+  says: ["At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board", "Then, in June 2026, SpaceX published its prospectus"]
   used_in: [script]
   as_of: '2026-06-11'
   source: SpaceX final prospectus (424B4), filed 12 Jun 2026; cover page
@@ -186,7 +186,7 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
 - id: c15
   fact: Dragon berthed with the International Space Station on 25 May 2012; Dragon was the first commercial spacecraft to deliver cargo to and from the station (prospectus).
-  says: ["a Dragon capsule berthed at the space station", "the first commercial spacecraft to deliver cargo there and bring cargo back"]
+  says: ["the capsule berthed at the space station", "SpaceX counts Dragon as the first commercial spacecraft to deliver cargo there and bring cargo back"]
   used_in: [script]
   as_of: '2012-05-25'
   source: NASA/SP-2014-617 (2014), chapter 5 (photo caption); SpaceX 424B4, Prospectus Summary ("Launched by Falcon 9 in 2012, our Dragon spacecraft became the first commercial spacecraft to deliver cargo to and from the International Space Station")
@@ -197,7 +197,7 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
 - id: c16
   fact: In December 2015 SpaceX first landed a rocket launched to space back on Earth; by 2017 it was routinely reusing Falcon 9 first stages; by 31 Mar 2026 one first stage had flown 34 times.
-  says: ["In December 2015, SpaceX launched a rocket to space and then landed it back on Earth", "what many deemed impossible", "By 2017, according to its prospectus, SpaceX was routinely recovering and reusing the first stage of its Falcon 9", "By March 2026, one first stage had been reflown 34 times"]
+  says: ["In December 2015, SpaceX launched a rocket to space and then landed it back on Earth", "what many deemed impossible", "By 2017, according to its prospectus, SpaceX was routinely recovering and reusing the first stage of its Falcon 9", "As of March 2026, one had been reflown 34 times"]
   used_in: [script]
   value: 34
   unit: flights of one booster
@@ -224,7 +224,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c18
   fact: First Starlink satellite launch 2019; service to customers from 2020.
-  says: ["SpaceX began launching cargo of its own in 2019", "Service for customers was switched on in 2020", "Within three years of that first launch, SpaceX says, it had solved the satellites' technical and production problems", "By its own account, it had the largest constellation of its kind in low orbit"]
+  says: ["SpaceX began launching cargo of its own in 2019", "Service for customers was switched on in 2020", "Within three years of that first launch, SpaceX says, it had solved the satellites' technical and production problems and had the largest constellation of its kind in low orbit"]
   used_in: [script]
   as_of: '2020-12-31'
   source: SpaceX 424B4, Prospectus Summary
@@ -290,7 +290,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c23
   fact: One customer, not named, was 20.9% of revenue in 2025 (24.2% in 2024, 25.2% in 2023), across all three segments.
-  says: ["brought in 20.9 percent of SpaceX's revenue in 2025"]
+  says: ["One customer accounted for 20.9 percent of SpaceX's revenue in 2025"]
   used_in: [script]
   value: 20.9
   unit: percent
@@ -346,7 +346,7 @@ claims:
   note: 'Net results: "Net income (loss) $(4,276) $(528) $(4,937) $791 $(4,628)" (Q1 2026, Q1 2025, 2025, 2024, 2023).'
 - id: c27
   fact: Space segment revenue 2023 3.557bn, 2024 3.796bn, 2025 4.086bn; operating result 2023 -1m, 2024 +21m, 2025 -657m.
-  says: ["That profit alone was more than the rocket business brought in from all of its sales that year", "the rocket business's sales grew slowly"]
+  says: ["That profit alone was more than the rocket business brought in from all of its sales that year", "the rocket business's sales grew slowly", "Of those two, the rockets were the part losing money"]
   used_in: [script]
   value: 4086000000
   unit: USD
@@ -439,7 +439,7 @@ claims:
   note: 'Row "Purchases of property, plant, and equipment", columns 2025, 2024, 2023.'
 - id: c34
   fact: Space segment Starship research spending - Space funded 3.004bn of R&D in 2025 for Starship (930m in Q1 2026).
-  says: ["It lost money in 2025, a year in which it spent 3 billion dollars on research for Starship, its next-generation rocket", "the rocket whose research cost so much in 2025"]
+  says: ["In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket", "the rocket whose research cost so much in 2025"]
   used_in: [script]
   value: 3004000000
   unit: USD
@@ -491,7 +491,7 @@ claims:
   saved: research/sources/spacex-2026-06-15-8k.txt
 - id: c38
   fact: Net cash SpaceX received from the IPO - 85.675bn dollars (cash flow statement; the prospectus estimated 74.4bn, or 85.7bn with the extra shares).
-  says: ["When it closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs", "Since June 2026, it has been the shareholders who bought into the share sale"]
+  says: ["When it closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs", "Since June 2026, the new money has come from the shareholders who bought into the share sale"]
   used_in: [script]
   value: 85675000000
   unit: USD
@@ -504,7 +504,7 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
 - id: c39
   fact: What the IPO money is for, in the prospectus's words - AI compute, launch infrastructure and vehicles, satellite constellations, general purposes; no amounts per use.
-  says: ["As for the money, the prospectus said it would fund the company's growth", "It named AI computing first, then launch and satellites, but gave no amount for any of them", "In 2026, SpaceX's prospectus said the money from its share sale was", "to fund our growth strategy"]
+  says: ["As for the money, the prospectus said it would fund the company's growth", "AI computing came first in its list, then launch and satellites", "how the money from the share sale will be split", "In 2026, SpaceX's prospectus said the money from its share sale was", "to fund our growth strategy"]
   used_in: [script]
   as_of: '2026-06-11'
   source: SpaceX 424B4, Use of Proceeds
@@ -657,7 +657,7 @@ claims:
 # ---------------------------------------------------------------- 7. Present day: the third quarter of 2026 (results release 20 Oct 2026 and 10-Q 22 Oct 2026)
 - id: c51
   fact: Q3 2026 revenue 14.575bn dollars, up 161% from 5.576bn a year earlier.
-  says: ["more than the 14.6 billion it took in from customers", "Sales in the third quarter had grown fast against a year earlier"]
+  says: ["more than the 14.6 billion it took in from customers", "Third-quarter sales were far higher than a year earlier"]
   used_in: [script]
   value: 14575000000
   unit: USD
@@ -857,7 +857,7 @@ claims:
   stale_after: '2027-01-15'
 - id: c66
   fact: OURS - who paid for what, nine months 2026 - Starlink's operating income 5.211bn against the combined operating losses of rockets and AI, 1.211 + 3.295 = 4.506bn; what was left is the group's 705m.
-  says: ["What was left over came to 705 million dollars, which matches the total SpaceX itself reported", "We used SpaceX's own figures for the first nine months of 2026", "In the first nine months of 2026, Starlink's profit more than covered the running losses of the other two businesses"]
+  says: ["What was left over, a small operating profit of 705 million dollars, matches the total SpaceX reported", "We used SpaceX's own figures for the first nine months of 2026"]
   used_in: [script]
   kind: own
   calc: c59 + c60 + c61
@@ -1112,7 +1112,7 @@ claims:
   note: '"Consumer subscribers" excludes enterprise and government contracts (release Note 2). Table: "Starlink consumer subscribers (# in millions, as of period end) 13.6 12.0 7.2"; ARPU "$69 $66 $83". Revenue per user fell while users grew: say both.'
 - id: c87
   fact: Starship Flight 14 in Q3 2026 was the first orbital Starship flight and first revenue-generating Starship mission, carrying 26 Starlink V3 satellites (about 10x a Falcon 9 Starlink launch's downlink capacity).
-  says: ["it made its first orbital flight, carrying a new generation of Starlink satellites", "According to SpaceX, that was also Starship's first paying mission"]
+  says: ["Starship made its first orbital flight in the same three months in which the cash pile shrank, carrying a new generation of Starlink satellites", "According to SpaceX, that was also Starship's first paying mission"]
   used_in: [script]
   value: 26
   unit: satellites
@@ -1283,7 +1283,7 @@ claims:
 # ---------------------------------------------------------------- 11. Revenue-growth thread (added 18 Dec 2026 for the outline: nine months 2026 vs 2025, 2023-2025 growth, AI revenue 2023-2024)
 - id: c98
   fact: 'Group revenue, nine months to 30 Sep 2026: 27.083bn dollars.'
-  says: ["Over the first three quarters of 2026, its sales almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion"]
+  says: ["Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion"]
   used_in: [script]
   value: 27083000000
   unit: USD
@@ -1513,7 +1513,7 @@ claims:
   note: The prospectus states 33.2% itself.
 - id: c115
   fact: OURS - group revenue, nine months 2026 vs 2025 = 27.083 / 13.714 - 1 = +97.5% (about double).
-  says: ["its sales almost doubled"]
+  says: ["they almost doubled"]
   used_in: [script]
   kind: own
   calc: c98 / c99 - 1
@@ -1589,7 +1589,7 @@ claims:
   note: Sign flip only; the source, quote and saved copy are c31's (SpaceX 424B4, Prospectus Summary).
 - id: c122
   fact: OURS - Q3 2026 capital spending minus operating cash flow = 19.593 - 9.631 = 9.962bn (the size of c77's gap).
-  says: ["By our arithmetic, its spending on building ran about 10 billion dollars ahead of the cash the business brought in during that quarter"]
+  says: ["By our arithmetic, its spending on building ran about 10 billion dollars ahead of the cash its operations produced that quarter", "With building now running ahead of the cash the business itself produces"]
   used_in: [script]
   kind: own
   calc: c71 - c76
@@ -1614,7 +1614,7 @@ claims:
   note: 'No primary source we hold gives the amount of Musk''s own money or its date (the prospectus says nothing on early funding). Say "his own money and private investors", never a figure.'
 - id: c124
   fact: Under COTS SpaceX financed about 454 million dollars of its own, over half the total, against NASA's 396 million (c11).
-  says: ["Eventually it put in over half of the money for that programme itself"]
+  says: ["Eventually SpaceX itself put in over half of the total"]
   used_in: [script]
   value: 454000000
   unit: USD
@@ -1638,7 +1638,7 @@ claims:
   note: NASA's own words agree ("over half of the total amount").
 - id: c126
   fact: NASA's first COTS milestones were financial - by March 2009 SpaceX had met three financial milestones proving it could raise its share of the money.
-  says: ["The first steps were financial: SpaceX had to show it could raise its own part of the cost", "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule"]
+  says: ["The first steps were financial, with SpaceX showing it could raise its own part of the cost", "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule"]
   used_in: [script]
   as_of: '2009-03-31'
   source: NASA/SP-2014-617 (2014), chapter 5, Financial Milestones
