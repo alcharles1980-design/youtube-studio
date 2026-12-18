@@ -18,14 +18,27 @@ def repo(td, branch='feat/x'):
     return d
 
 
-SESSION = 'Objective: build\nCurrent task: do it\n\n## Next step\n- python3 scripts/state.py show\n\n## Videos\n'
+SESSION = 'Objective: build\nCurrent task: do it\n\n## Next step\n- bash scripts/ship.sh "Title"\n\n## Videos\n\n## Notes (hand-kept; x)\nNext step: bash scripts/ship.sh "Title"\n'
 with tempfile.TemporaryDirectory() as td:
     d = repo(td); sf = d / 'sessions/active/feat-x.md'
     ok(hc.check_session(d)[0] is False, 'session: no file fails')
     sf.write_text(SESSION.replace('Objective: build\n', '')); ok(hc.check_session(d)[0] is False, 'session: no Objective fails')
-    sf.write_text(SESSION.replace('- python3 scripts/state.py show', '- <exact command>')); ok(hc.check_session(d)[0] is False, 'session: placeholder next step fails')
-    sf.write_text(SESSION.replace('- python3 scripts/state.py show\n', '')); ok(hc.check_session(d)[0] is False, 'session: empty next step fails')
+    sf.write_text(SESSION.replace('- bash scripts/ship.sh "Title"', '- <exact command>')); ok(hc.check_session(d)[0] is False, 'session: placeholder next step fails')
+    sf.write_text(SESSION.replace('- bash scripts/ship.sh "Title"\n', '')); ok(hc.check_session(d)[0] is False, 'session: empty next step fails')
+    sf.write_text(SESSION.replace('Next step: bash scripts/ship.sh "Title"', 'Next step: <the exact next command>')); ok(hc.check_session(d)[0] is False, 'session: a placeholder in the hand-kept notes Next step fails')
+    GEN = SESSION.replace('- bash scripts/ship.sh "Title"', '- python3 scripts/state.py show')
+    sf.write_text(GEN.replace('Next step: bash scripts/ship.sh "Title"', 'Next step: python3 scripts/state.py show')); ok(hc.check_session(d)[0] is False, 'session: the bare generic state.py show is no next step')
+    sf.write_text(GEN.replace('\n## Notes (hand-kept; x)\nNext step: bash scripts/ship.sh "Title"\n', '')); ok(hc.check_session(d)[0] is False, 'session: generic generated step and no notes step fails')
+    sf.write_text(GEN); ok(hc.check_session(d)[0] is True, 'session: generic generated step is fine when the notes carry a real one')
     sf.write_text(SESSION); ok(hc.check_session(d)[0] is True, 'session: good file passes')
+    # learn: unprocessed retros or files learn.py would change fail; only the two git-ignored reports (dated) pass; no learn.py is n/a
+    ok(hc.check_learn(d)[0] is None, 'learn: no learn.py is n/a')
+    (d / 'scripts').mkdir(exist_ok=True)
+    for line, want in (('learn: 2 new retro(s) | 0 urgent | DRY RUN changed: memory/MEMORY.md, learning/processed.txt', False), ('learn: 0 new retro(s) | 0 urgent | DRY RUN changed: nothing', True),
+                       ('learn: 0 new retro(s) | 0 urgent | DRY RUN changed: learning/QUEUE.md, learning/REPORT.md', True), ('learn: 0 new retro(s) | 0 urgent | DRY RUN changed: memory/MEMORY.md', False)):
+        (d / 'scripts/learn.py').write_text(f'print({line!r})\n'); ok(hc.check_learn(d)[0] is want, f'learn: {line[7:60]} -> {want}')
+    (d / 'scripts/learn.py').write_text('import sys; sys.exit(1)\n'); ok(hc.check_learn(d)[0] is False, 'learn: a failing learn.py --dry-run fails')
+    (d / 'scripts/learn.py').unlink(); (d / 'scripts').rmdir()
     # clean
     git(d, 'add', '-A'); git(d, 'commit', '-qm', 'a'); ok(hc.check_clean(d)[0] is True, 'clean: committed tree passes')
     (d / 'new.txt').write_text('x'); ok(hc.check_clean(d)[0] is False, 'clean: an untracked file fails')
@@ -57,8 +70,13 @@ with tempfile.TemporaryDirectory() as td:
     (d / 'scripts/pm.py').write_text('import sys; sys.exit(1)\n'); ok(hc.check_pm(d)[0] is False, 'pm: exit 1 (a REAL finding) fails')
     (d / 'scripts/state.py').write_text('import sys; sys.exit(1)\n'); ok(hc.check_state(d)[0] is False, 'state: a stale state fails')
     # skipping and before-push
-    res = dict((n, o) for n, o, _ in hc.run(d, skip=('state', 'engine', 'pm', 'rules', 'evals', 'session', 'clean', 'bundle', 'docs'), before_push=True)); ok(res['pushed'] is None, 'before-push skips pushed')
+    res = dict((n, o) for n, o, _ in hc.run(d, skip=('state', 'engine', 'pm', 'rules', 'evals', 'learn', 'session', 'clean', 'bundle', 'docs'), before_push=True)); ok(res['pushed'] is None, 'before-push skips pushed')
 
+# start only READS (cold-start review, 17 Dec 2026): the start hook never runs learn.py for real, and learn.py's dry run counts only files whose content would differ
+ss = (ROOT / '.claude/hooks/session-start.sh').read_text()
+ok(all('--dry-run' in l for l in ss.splitlines() if 'learn.py' in l and not l.lstrip().startswith('#') and 'echo' not in l.split('learn.py')[0]), 'session-start.sh runs learn.py only with --dry-run')
+ok('read_text() == text' in (ROOT / 'scripts/learn.py').read_text(), 'learn.py write() records a change only when content differs')
+ok('learn.py' not in ''.join(l for l in (ROOT / 'scripts/handoff.sh').read_text().splitlines() if 'python3' in l and not l.lstrip().startswith('#')), 'handoff.sh never runs learn.py for real')
 # wiring, read from the files (each fails if the wire is cut)
 se = (ROOT / 'scripts/session.sh').read_text(); ok('handoff_check.py' in se and 'HANDOFF-READY' in se, 'session.sh end runs handoff_check.py')
 sh = (ROOT / 'scripts/ship.sh').read_text(); ok('SHIP_RUNNING=1 bash -c "$SESSION_CMD"' in sh, 'ship.sh tells the session check a ship is running')

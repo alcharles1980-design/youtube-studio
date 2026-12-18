@@ -36,7 +36,16 @@ try:
     # session.sh start must switch the hooks on (a fresh clone has core.hooksPath unset)
     ck = lambda: subprocess.run(['git', '-C', str(d), 'config', '--get', 'core.hooksPath'], capture_output=True, text=True, env=env).stdout.strip()
     subprocess.run(['git', '-C', str(d), 'config', '--unset', 'core.hooksPath'], env=env, capture_output=True)
+    gs = lambda: subprocess.run(['git', '-C', str(d), 'status', '--porcelain', '--', '.', ':!sessions/ledger', ':!sessions/logs', ':!sessions/active'], capture_output=True, text=True, env=env).stdout
+    # an UNPROCESSED retro in the clone: a start that ran learn.py for real would file it into memory/ and learning/processed.txt (cold-start review, 17 Dec 2026)
+    subprocess.run([sys.executable, 'scripts/retro.py', '--json-file', '-'], cwd=d, env=env, input='{"task": "fresh clone probe", "outcome": "success", "day": "2026-12-17", "gotchas": ["A start must only read: it never files lessons."]}', capture_output=True, text=True)
+    import hashlib
+    hashes = lambda: {str(x.relative_to(d)): hashlib.md5(x.read_bytes()).hexdigest() for sub in ('learning', 'memory') for x in (d / sub).rglob('*') if x.is_file() and x.name not in ('QUEUE.md', 'REPORT.md')}
+    before_hash = hashes(); before_start = gs()      # file CONTENT as well as git status: a file already modified shows the same ' M' before and after
     run('session.sh start', ['bash', 'scripts/session.sh', 'start'], (0,))
+    new_dirt = sorted(set(gs().splitlines()) - set(before_start.splitlines())) + [k for k, v in hashes().items() if before_hash.get(k) != v]
+    if new_dirt: print('FAIL session.sh start changed tracked files: ' + ' '.join(new_dirt)[:300]); fails.append('session.sh start wrote a tracked file (a start must only READ): ' + ' '.join(new_dirt)[:300])
+    else: print('ok   session.sh start wrote no tracked file')
     if ck() != '.githooks': print('FAIL session.sh start did not set core.hooksPath'); fails.append('session.sh start did not set core.hooksPath to .githooks')
     else: print('ok   session.sh start set core.hooksPath=.githooks')
     run('state.py show', [sys.executable, 'scripts/state.py', 'show'], (0,))

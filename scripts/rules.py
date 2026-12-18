@@ -8,7 +8,7 @@ The source pages (RULES, SCRIPT_FLAWS, PILOT_LESSONS, CHECKLIST, AGENT_STANDARDS
   python3 scripts/rules.py check           exit 1 when the file differs from what build would make (compared by content)
   python3 scripts/rules.py lint [--write-baseline]   one record per rule (channel/ONE_RECORD.md): FAIL on copied record text in a non-record page
   python3 scripts/rules.py pointers <page|--stage S>  print the pointer lines (id -> action (check)) for the ids a page cites, or a stage holds
-  python3 scripts/rules.py stage <name>    print one stage's section (name: start research outline script cold-review opening lines
+  python3 scripts/rules.py stage <name> [--full]    print one stage's section (--full: and each rule's whole text) (name: start research outline script cold-review opening lines
                                            pictures voice opening-test render package store publish every; or the status.md number)
 
 What it does:
@@ -614,10 +614,17 @@ def main(argv):
         if not target.is_file() or target.read_text() != text:
             print(f'{OUT} differs from a fresh build: run python3 scripts/rules.py build'); return 1
         print(f'{OUT} is current'); return 0
-    if len(argv) < 2: print('usage: rules.py stage <name>'); return 2
+    if len(argv) < 2: print('usage: rules.py stage <name> [--full]'); return 2
     s = stage_text(text, argv[1])
     if s is None: print('no such stage; use one of: ' + ' '.join(KEYS)); return 2
-    print(s, end=''); return 0
+    print(s, end='')
+    if '--full' in argv:       # whole rules (cold-start review, 17 Dec 2026): each rule's full text from its source page, not the clipped one-liner above
+        mk = re.search(r'\(key `([^`]+)`', s); key = mk.group(1) if mk else argv[1]
+        units, prim, groups, order = build_model(ROOT)
+        print('\n### Full text (from the source pages; they win on detail)')
+        for u in sorted((u for u in units if u.own_id and u.stage == key and u.kind in ('rule', 'flaw', 'lesson') and not u.out), key=lambda u: (u.src, u.line)):
+            print(f'- **{u.own_id}** ({u.src}:{u.line}) {u.full()}')
+    return 0
 
 
 if __name__ == '__main__':

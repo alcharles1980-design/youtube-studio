@@ -64,6 +64,8 @@ def line_key(line):
     return l.split(" · ", 1)[1] if re.match(r"\d{4}-\d{2}-\d{2} · ", l) else l
 
 def write(path, text):
+    # a file counts as changed only when its content would differ (--dry-run then answers "would anything change?" truthfully; handoff_check.py reads that answer)
+    if path.exists() and path.read_text() == text: return
     changes.append(str(path.relative_to(ROOT)))
     if not DRY:
         path.parent.mkdir(parents=True, exist_ok=True); path.write_text(text)

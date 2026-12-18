@@ -6,6 +6,7 @@
   Then `python3 scripts/state.py show` (where we are, what waits on Albert), `python3 scripts/engine.py next` (the one step to do now), `python3 scripts/pm.py report` (the whole operation), `python3 scripts/rules.py stage <stage>` (the rules for your stage).
 - **Another AI that can read the repo but has no Claude Code (GPT, Gemini, Cursor):** read `AGENTS.md`. No hook runs for you, so you run the commands yourself: `bash scripts/session.sh start`, `python3 scripts/state.py show`, `python3 scripts/engine.py next`, and at the end `bash scripts/session.sh end`.
 - **An AI with no repo access (a phone chat):** `bash scripts/handoff.sh` builds `HANDOFF_BUNDLE.md` (it ends with "END OF BUNDLE (N words"); paste it with `continuity/BOOTSTRAP_PROMPT.md`. What comes back is intake: `continuity/INTAKE.md`.
+- **How long things take (measured 17 Dec 2026):** `python3 tests/check_repo.py --fast` about 3 minutes; `python3 tests/check_repo.py` (everything) longer; `bash scripts/ship.sh "<title>"` about 15-30 minutes including GitHub's checks (`--preflight` runs every local step only, no push).
 - **Ship rules:** work on a branch, never main; `bash scripts/ship.sh "<title>"` runs every check, pushes, opens the change request and merges when GitHub is green (`bash scripts/ship.sh --preflight` checks without pushing). Albert's approvals are his alone: `python3 scripts/approve.py raise|ask|record|close`. Final cuts for his review: `python3 scripts/deliver.py`.
 - **Before you stop, every time:** `bash scripts/session.sh end` (ship.sh runs it too). It runs `python3 scripts/handoff_check.py`: state current, no unlisted STOP, no REAL project-manager finding, rules and lessons current, the session file has an objective, task and exact next step, nothing uncommitted, branch pushed, the handoff bundle builds, and these pages name every command.
 
@@ -34,7 +35,7 @@ task done → RETRO (required) → learn.py → QUEUE → skill-smith → tested
 - **Capture:** a retro after every task. The Stop hook won't let Claude finish without one. Skill use and your corrections are logged automatically.
 - **Digest:** `scripts/learn.py` routes lessons: gotchas → MEMORY, skill feedback → each skill's LEARNINGS.md, repeated procedures → new-skill candidates, repeated corrections → new rules.
 - **Apply:** urgent items (a failed skill, a correction made twice) are fixed in the same session. The rest are applied nightly by `learn.yml`, which opens a PR.
-- **Verify:** skill lint plus 74 self-tests in CI; `/metrics` shows retro coverage and whether corrections are falling.
+- **Verify:** skill lint plus 78 test files (`ls tests/test_*.py | wc -l`) and the 74 shell self-tests of `tests/test_hooks.sh` in CI; `/metrics` shows retro coverage and whether corrections are falling.
 - **Upstream:** general lessons from project repos flow back here, then out to every repo.
 Full design: `learning/LOOP.md`.
 
@@ -44,7 +45,7 @@ AGENTS.md · GEMINI.md              universal entry point for ANY LLM
 .claude/  CLAUDE.md · settings.json
           hooks/ (8)               start · prompt (objective + correction detector) · pre/post-tool (guardrails, skill log)
                                    pre-compact · subagent-stop · stop (session → retro → urgent gate) · session-end (learn)
-          agents/ (28 here: 15 channel specialists + 13 template)  router planner researcher builder verifier reviewer archivist data-auditor
+          agents/ (29 here: 16 channel specialists + 13 template; count with `ls .claude/agents/*.md | wc -l`)  router planner researcher builder verifier reviewer archivist data-auditor
                                    quant-validator security-reviewer ui-tester skill-smith integrator
           skills/ (23 here)        INDEX · BACKLOG · research writing design check handover retro skill-authoring
                                    integration-onboarding data-feed-onboarding agent-team-protocol
@@ -58,7 +59,7 @@ learning/                          LOOP.md · retro.schema.json · retros/ · QU
 continuity/  projects/  integrations/  data/  ops/  sessions/  memory/  playbooks/  templates/
 scripts/                           install · worktree · session · handoff · retro · learn · skill_lint · upstream
                                    check_feeds · metrics · manifest · package_skill
-tests/test_hooks.sh                74 self-tests (guardrails, git hooks, continuity, installer, the learning loop end to end)
+tests/test_*.py + test_hooks.sh    78 test files and 74 shell self-tests (guardrails, git hooks, continuity, installer, the learning loop end to end)
 ```
 
 ## Repos that already have their own system

@@ -7,7 +7,7 @@ Exit 0 = ready; 1 = at least one check failed (each failure names the file or co
 the bundle is built in a temp folder; every other step only reads. session.sh end runs it (so ship.sh does too); with --before-push
 (ship.sh sets SHIP_RUNNING=1) the "pushed" check is skipped because ship pushes right after.
 
-Checks (names for --skip): state, engine, pm, rules, evals, session, clean, pushed, bundle, docs.
+Checks (names for --skip): state, engine, pm, rules, evals, learn, session, clean, pushed, bundle, docs.
 It calls the repo's own tools instead of re-implementing them, and the one record of "what ready means" is this file."""
 import sys, os, re, subprocess, tempfile, json, pathlib, shutil
 
@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ['README.md', 'AGENTS.md', 'continuity/BOOTSTRAP_PROMPT.md']
 # what a newcomer needs, as the text each page must contain (state, engine, project manager, rules, ship, session, this check)
 COMMANDS = ['state.py show', 'session.sh start', 'session.sh end', 'engine.py next', 'pm.py report', 'ship.sh', 'rules.py stage', 'handoff_check.py']
-ALL = ['state', 'engine', 'pm', 'rules', 'evals', 'session', 'clean', 'pushed', 'bundle', 'docs']
+ALL = ['state', 'engine', 'pm', 'rules', 'evals', 'learn', 'session', 'clean', 'pushed', 'bundle', 'docs']
 
 
 def sh(root, *cmd, timeout=300):
@@ -83,8 +83,29 @@ def check_session(root):
         return False, f'{sf.relative_to(root)} lacks an "Objective:" or "Current task:" line. Fix: python3 scripts/state.py objective "<objective>" --task "<task>"'
     m = re.search(r'(?ms)^## Next step\s*\n(.*?)(?=^## |\Z)', t)
     body = '\n'.join(l for l in (m.group(1).splitlines() if m else []) if re.search(r'[A-Za-z]', l)).strip()
-    if len(body) < 8 or '<exact' in body: return False, f'{sf.relative_to(root)} has no exact "## Next step" (a command or a named file; now: {body[:60]!r}). Fix: python3 scripts/state.py write, and say the step in the notes'
-    return True, f'session file has an objective, a task and a next step ({body.splitlines()[0][:60]})'
+    fix = 'python3 scripts/state.py next "<the exact command>" (or objective ... --next), e.g. bash scripts/ship.sh "<title>"'
+    # the hand-kept notes carry their own "Next step:" line; a <placeholder> in either place fails (17 Dec 2026, cold-start review: the generated part alone is always "state.py show")
+    nm = re.search(r'(?m)^Next step:[ \t]*(.*)$', t.split('## Notes (hand-kept', 1)[1] if '## Notes (hand-kept' in t else '')
+    notes_next = nm.group(1).strip() if nm else None
+    ph = re.compile(r'<[^>\n]+>')
+    if len(body) < 8 or ph.search(body): return False, f'{sf.relative_to(root)} has no exact "## Next step" (now: {body[:60]!r}). Fix: {fix}'
+    if notes_next is not None and (not notes_next or ph.search(notes_next)): return False, f'{sf.relative_to(root)}: the notes "Next step:" line is a placeholder or empty ({notes_next[:50]!r}). Fix: {fix}'
+    steps = [re.sub(r'^[-*]\s*', '', l.strip()) for l in body.splitlines()]
+    if all(re.fullmatch(r'(python3? )?scripts/state\.py show', s) for s in steps) and not (notes_next and not re.fullmatch(r'(python3? )?scripts/state\.py show', notes_next)):
+        return False, f'{sf.relative_to(root)}: the only next step is the generic "python3 scripts/state.py show", which tells a newcomer nothing about THIS work. Fix: {fix}'
+    return True, f'session file has an objective, a task and a next step ({(notes_next or body.splitlines()[0])[:60]})'
+
+
+def check_learn(root):
+    """No unprocessed retro and no file learn.py would change (cold-start review, 17 Dec 2026): a ship must not leave lessons unfiled. Reads only (learn.py --dry-run)."""
+    if not have(root, 'scripts/learn.py'): return None, 'scripts/learn.py is not in this copy (n/a)'
+    rc, out = sh(root, sys.executable, str(root / 'scripts/learn.py'), '--dry-run')
+    m = re.search(r'learn: (\d+) new retro\(s\).*changed: (.*)$', out, re.M)
+    if rc not in (0, 3) or not m: return False, f'learn.py --dry-run failed (exit {rc}): {tail(out)}. Fix: python3 scripts/learn.py'
+    n = int(m.group(1)); changed = [c.strip() for c in m.group(2).split(',') if c.strip() and c.strip() != 'nothing']
+    real = [c for c in changed if c not in ('learning/QUEUE.md', 'learning/REPORT.md')]      # the two git-ignored reports carry the day's date: they alone are not unfiled lessons
+    if n or real: return False, f'learn.py has unprocessed work: {n} new retro(s), would change {", ".join(real) or "the learning reports"}. Fix: python3 scripts/learn.py, then commit learning/processed.txt and memory/MEMORY.md'
+    return True, 'every retro is processed; learn.py would change no tracked file'
 
 
 def check_clean(root):
@@ -134,7 +155,7 @@ def check_docs(root):
     return True, f'README.md, AGENTS.md and BOOTSTRAP_PROMPT.md name all {len(COMMANDS)} commands a newcomer needs'
 
 
-FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, evals=check_evals, session=check_session,
+FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, evals=check_evals, learn=check_learn, session=check_session,
              clean=check_clean, pushed=check_pushed, bundle=check_bundle, docs=check_docs)
 
 

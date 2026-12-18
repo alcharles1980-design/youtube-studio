@@ -46,7 +46,10 @@ if [ ! -f "$ROOT/.env" ] && grep -q '^  - id:' "$ROOT/data/feeds.yaml" 2>/dev/nu
 fi
 ledger session_start "$(grep -m1 '^Objective:' "$SF" 2>/dev/null | cut -d: -f2- | trim)"
 if command -v python3 >/dev/null; then
-  python3 "$ROOT/scripts/learn.py" >/dev/null 2>&1
+  # START ONLY READS (17 Dec 2026, cold-start review: running learn.py for real here dirtied a newcomer's tree). It writes at `session.sh end` / the session-end hook.
+  LEARN_OUT=$(python3 "$ROOT/scripts/learn.py" --check-urgent --dry-run 2>&1); LEARN_RC=$?
+  echo "Learning loop (read-only at start): $(echo "$LEARN_OUT" | head -n 1 | cut -c1-240)"
+  [ $LEARN_RC -eq 3 ] && echo "URGENT learning items: run python3 scripts/learn.py (it writes) and fix them in this session."
   [ -f "$ROOT/learning/QUEUE.md" ] && grep -q '\*\*' "$ROOT/learning/QUEUE.md" && { echo "=== Learning queue (urgent first) ==="; head -n 20 "$ROOT/learning/QUEUE.md"; echo; }
 fi
 echo "Reminder: open every reply with 'Objective: ... | Task: ...' from the session file."
