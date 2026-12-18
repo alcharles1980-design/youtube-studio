@@ -55,6 +55,8 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 6 | Own pass | Claude | `python3 pipeline/qa/ai_tells.py script.md` (all lists empty, KNOWN-WRONG included); read aloud; SCRIPT_FLAWS A-C | fixes | the checker is clean |
 | 7 | Cold review | a fresh agent | `pipeline/qa/cold_review_prompt.md`; after every rewrite `fact_diff.py` | `audits/*scorecard*` | 85+ with facts PASS (at most 3 rounds, then Albert) |
 
+(Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ET: "Lets make a standing rule of 5 review rounds without my additional approval"): the limit is now **5 scored rounds**, then Albert decides, for every scored review (cold, viewer, pictures, opening): `max_fix_rounds` 5 in `ops/engine.json`. Rounds 4 and 5 run without asking him; from the sixth, `scripts/review.py launch` refuses without his word. Where this page says 3 rounds, read 5.)
+
 Step numbers (added 14 Dec 2026, setup review): "4b" in this table is the structure-choices step; to avoid the clash with `status.md` section 4b (the opening), say "step 4s" for it. The viewer test's file is named `audits/<date>_value_review_<draft>.md` in practice; `versions.py` accepts `viewer_test` or `value_review`.
 
 ## Phase 2b. Hook and opening test (moved here 14 Dec 2026, process audit row 1; gates 5, 8 and 9 for the hook only)

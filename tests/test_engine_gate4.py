@@ -1,5 +1,5 @@
 """Gate 4 and Albert's word (round 2, finding 14; contracts C2 and C3).
- - `engine.round_limit()` is the one number (ops/engine.json max_fix_rounds, pinned here to 3).
+ - `engine.round_limit()` is the one number (ops/engine.json max_fix_rounds, pinned here to 5 since 18 Dec 2026; the fixture repo still uses 3).
  - A `[~]` an agent wrote never closes a box that is Albert's or that says he decides.
  - With more scored rounds than the limit, the gate-4 rounds box is open whatever it says, until his own word dated on or after the last round accepts it.
  - Rounds are counted from evals/gate_log.csv AND the saved scorecard files: the larger; renaming an audit file cannot lower the count.
@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import state_fixture as fx
 fails = []
 REAL = json.loads((fx.ROOT / 'ops/engine.json').read_text())
-if REAL.get('max_fix_rounds') != 3: fails.append(f"ops/engine.json says max_fix_rounds {REAL.get('max_fix_rounds')!r}: the rule is \"at most 3 rounds, then Albert decides\" (3)")
+if REAL.get('max_fix_rounds') != 5: fails.append(f"ops/engine.json says max_fix_rounds {REAL.get('max_fix_rounds')!r}: the rule is \"at most 5 rounds, then Albert decides\" (5; Albert, 18 Dec 2026; was 3)")
 BOX = 'Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here)'
 SEC = '/'.join(['content', fx.SECOND])
 

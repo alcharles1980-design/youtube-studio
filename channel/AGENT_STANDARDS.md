@@ -88,3 +88,5 @@ Four pages give four numbers for a held picture; they measure different things, 
 | Handoff note | six lines | `content/_template/handoff/_note.md` |
 | Stamp lines in a reviewer's brief | six: Script, Claims, Revision, Claims blob, Spoken, Screen sha | `scripts/review.py launch` |
 | Video length | open: 12-16 (saved decision) or 11-17 (our pages); Albert decides | no tool |
+
+(Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ET: "Lets make a standing rule of 5 review rounds without my additional approval"): the limit is now **5 scored rounds**, then Albert decides, for every scored review (cold, viewer, pictures, opening): `max_fix_rounds` 5 in `ops/engine.json`. Rounds 4 and 5 run without asking him; from the sixth, `scripts/review.py launch` refuses without his word. Where this page says 3 rounds, read 5.)

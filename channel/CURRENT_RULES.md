@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 256. Left out on purpose: 3. Could not place: 0.
+Rules: 259. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -26,7 +26,7 @@ Rules: 256. Left out on purpose: 3. Could not place: 0.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 84 rules)
+(key `script`; 85 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -111,6 +111,7 @@ Rules: 256. Left out on purpose: 3. Could not place: 0.
 - Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - One or two light jokes -> CL:[Body]
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
+- 32 ET: "Lets make a standing rule of ... -> PP:[Phase 2. Script]
 
 ## 4. Script cold review (gate 4)
 (key `cold-review`; 9 rules)
@@ -125,11 +126,12 @@ Rules: 256. Left out on purpose: 3. Could not place: 0.
 - these are the five gating approvals. The template ... -> PP:[]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
-(key `opening`; 4 rules)
+(key `opening`; 5 rules)
 - **R2** Hook: a huge number made concrete, then ... -> RU:R2 +1
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [opening_check] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
+- 32 ET: "Lets make a standing rule of ... -> RU:[R11 Every script]
 
 ## 5. Lines (gate 5)
 (key `lines`; 0 rules)
@@ -263,7 +265,7 @@ Rules: 256. Left out on purpose: 3. Could not place: 0.
 - no step was changed. Across videos, the project-manager ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 42 rules)
+(key `every`; 43 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -295,6 +297,7 @@ Rules: 256. Left out on purpose: 3. Could not place: 0.
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
 - the Claude Code hooks, publish_guard.py included, did not ... -> EN:[The brakes (the]
 - python3 scripts/review.py launch|save counts the scored rounds from ... -> EN:[The brakes (the]
+- 32 ET: "Lets make a standing rule of ... -> EN:[Settings: `ops/engine.json`]
 - continuity/PROTOCOL.md now says a session schedules its own ... -> EN:[Running without anyone]
 - voice-producer (hook lines and hook voice), art-director (visuals/hook_page.py) ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, orchestration and project management) ... -> EN:[Working while Albert]
