@@ -96,3 +96,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i072 | 2026-12-18 | retro 18144ef586b2 (gotcha) | showrunner | a rule added to other pages must be a one-line pointer to its record (rules.py lint), never a copy; run rules.py lint before ship | NEW |  | open | 2026-12-25 |
 | i073 | 2026-12-18 | retro 18144ef586b2 (gotcha) | showrunner | make a rule change in its own worktree while a review runs: review.py save rejects a review when another file in the video worktree changed | NEW |  | open | 2026-12-25 |
 | i074 | 2026-12-18 | retro 18144ef586b2 (correction) | showrunner | Lets make a standing rule of 5 review rounds without my additional approval | NEW |  | open | 2026-12-25 |
+| i075 | 2026-12-18 | retro ef6c929828ac (gotcha) | showrunner | his yes on the gate-4 rounds box blocked the never-run viewer test: a decision on one review kind must not close another kind of the same section | NEW |  | open | 2026-12-25 |
