@@ -1,25 +1,28 @@
-# Brief: The SpaceX IPO Explained Like You're 5
+# Brief: SpaceX, told from its own filings (working title; title A is still Albert's to pick: "The title can be decided later", 18 Dec 2026)
 
-- **Type and blueprint:** <A company story | B founder or investor | C money disaster | M markets explained | E economy news> · `channel/blueprints/<file>`, version <n> (its Evidence block read: what is proven, what is a guess)
-- **Format:** Long (16:9, 11-17 min unless the blueprint says otherwise) | Short (9:16, 30-60 s; blocked until the 9:16 tool exists, QUALITY_STANDARD section 3)
-- **The one question it answers:**
-- **Viewer:** (from channel/voice.md)
+- **Type and blueprint:** A company story · `channel/blueprints/1-company-stories.md`, version 1. Its Evidence block read (18 Dec 2026): it rests on 2 hit videos (Costco/WSJ, BlackRock/More Perfect Union), no ordinary videos, neither a faceless explainer: grade D, "examples, not a comparison". Coded twice: big-number opening 2 of 2, step-by-step mechanism 2 of 2, no fair other side 2 of 2 (we add one); ending and turn position could not be coded reliably. Open questions it names, which this video tests: does open-on-today-then-rewind (`now_then_back`) hold better than in-order, and does a money-in, money-out picture before any history keep viewers past 2:00. `channel/EVIDENCE.md` row 13 (blueprints per type) is grade D and row 10 (twist near the middle, 3-minute chapters) is grade D, so structure choices are guesses to be tested, not rules. The one planned change from the blueprint is in `outline.md` (the "history parallel" beat becomes chapter 6, SpaceX's own expansion plans).
+- **Format:** Long (16:9), about 14 minutes (13:46 spoken), 7 chapters (Albert, 18 Dec 2026: "7 chapters is fine too").
+- **The one question it answers:** Who has paid for SpaceX at each step, from the first failed rocket to December 2026, and what is that money building now?
+- **Viewer:** the adult with a salary and a phone, no jargon (`channel/voice.md`); has heard SpaceX is "worth a fortune" after the June 2026 IPO and wants to know where the money comes from and where it goes.
 
-**After watching, the viewer can explain:** (three questions a viewer would really ask; channel/VALUE.md)
-1. <...>
-2. <...>
-3. <...>
+**After watching, the viewer can explain:** (channel/VALUE.md; proposed by the story editor in `outline.md`, adapted)
+1. How SpaceX makes its money today, how fast each business grew, and which business pays for which (rockets, Starlink, AI): money picture, chapters 3 to 6.
+2. How it got here, each step dated: the failed launches, the NASA deals, reusable rockets, Starlink, xAI and the IPO: chapters 1 to 4.
+3. What it is spending on and planning next, what is signed and what is only planned, what could go wrong and what the filings do not say: chapters 5 to 7.
 
-- **Why now / evidence it works:** (from `research/research.md`, made with the yt-video-research skill: topic verdict, top rival videos with links and their multiple of the channel average)
-- **Original angle (what we add that others don't):**
-- **Our own data:** <what we pull ourselves, from which primary source, with which command (`data/SOURCES.md`); the chart, table or timeline it becomes; may it be shown?>
-- **Our own analysis:** <the sum nobody handed us; it becomes a `kind: own` row in claims.yaml and is shown step by step>
-- **Our own research (optional; Albert, 14 Dec 2026):** <a result from the research lab (its EXP number), or a study run for this video: copy `templates/video_study.md` to `research/study.md` and write the question and method BEFORE the result; rules in `data/SOURCES.md`, "Our own research">
-- **Two things the top videos got wrong, skipped or rushed (rule R4):** <1> · <2>
-- **Realistic AI footage?** yes/no (yes = tick YouTube's altered/synthetic box)
-- **Budget:** $ (above $1 a run needs Albert's OK)
+- **Why now / evidence it works:** `research/topics/2026-12-17_video3/REPORT.md` (gate-1 report; `research/research.md` was not made, status.md section 1 says why). Demand: arcane global "How does SpaceX make money?" 2.19M views (3,100 times its channel's usual); How They Make Billions "The Real Reason SpaceX Makes Billions (It's Not Rockets)" 1.42M (276 times); Casual Finance "The SpaceX IPO... It's Worse Than You Think" 1.7M is named in the blueprint as proof. The topic is hot (June 2026 IPO, first full-quarter operating profit, December news). Albert chose it on 17 Dec 2026, 23:06 ET.
+- **Original angle (what we add that others don't):** (Albert, 17 Dec 2026 23:06 ET: "SpaceX, told as a company story from its own filings to present day lets also include its expansion plans and business growth etc etc".) A dated documentary built only from SpaceX's own filings, NASA and FAA records, with one thread no rival has: **who pays for SpaceX has changed three times.** NASA paid only when a step worked (c10). From 2020 Starlink's customers paid, and for the nine months of 2026 Starlink's operating income covered the combined operating losses of rockets and AI (c66). Since June 2026 shareholders and lenders pay for the building, which runs about $10 billion a quarter ahead of what the business brings in (c77). Plus growth (group sales +34% a year 2023-2025; nine months of 2026 about double) and SpaceX's own stated expansion plans, said as its plans, not ours. Neutral on Musk; no predictions; no advice.
+- **Our own data:** the segment chart, chapters 3 to 6 (2023-2025 by segment, the recast group total, Q3 2026, nine months 2026 against 2025, capital spending by segment); the dated timeline, chapters 1, 2 and 4 (FAA, NASA, SEC records). Source: SpaceX's S-1 and two 10-Qs, read by hand because no 10-K exists yet (so `facts.py` has no yearly XBRL for it: status.md section 1, `[~]`). Rows: `claims.yaml` c01-c120; sums `research/own_sums.py` + `own_sums.csv`; originals on Hugging Face per `media.json`. May be shown: figures a company's own filing states (`data/SOURCES.md`, 14 Dec 2026).
+- **Our own analysis:** (a) who pays at each step: Starlink operating income $5.211bn against rockets' and AI's combined operating losses $4.506bn, nine months 2026 (c66, equals the filing's own total, c58-c61); building spend against what the business brings in, about $10bn a quarter (c76 -> c77); (b) growth against spend, nine months 2026 against 2025: sales +97% (c115, $13.714bn -> $27.083bn), building spend 3.47 times (c119, $13.846bn -> $48.069bn), by business: rockets +2.2% (c116), Starlink +56.8% (c117), AI 4.8 times (c118); (c) group growth 34.1% a year 2023-2025 (c112; 34.9% in 2024, c113; 33.2% in 2025, c114); AI revenue only +8.1% over two years (c120); (d) the IPO raise, $75.0bn base, $86.25bn with every extra share (c62; settles "75 against 86" in the press). Each is a `kind: own` row in claims.yaml and shown step by step.
+- **Our own research (optional):** none run; `research/own_sums.py` is the check on the sums.
+- **Two things the top videos got wrong, skipped or rushed (rule R4):**
+  1. **No dated story, no setbacks told as events.** How They Make Billions (1.42M, 12.8 min, transcript read 18 Dec 2026) wraps the money in a Moscow-trip anecdote and covers the three failed Falcon 1 launches and the 2008 survival in about 40 seconds with no dates or sums; arcane global (2.19M, 9.9 min) is a 2018-era script (Falcon Heavy, "BFR") with no filing, no figures from SpaceX, only estimates from Musk's remarks. We tell the milestones in order, each dated from FAA, NASA and SEC records.
+  2. **No cash, no building spend, no what-the-filings-do-not-say; they stop before the news.** How They Make Billions says rockets lost $7 million and Tesla merger committees "decided nothing", but never sets the $19.6bn quarter of building against the $14.6bn it took in as one funding story, and has no expansion plans in SpaceX's own words; arcane global has no numbers about profit at all and predates the IPO. We show who pays at each step, growth against spend, and the plans as the filing words them.
+- **Realistic AI footage?** no (charts, filing screenshots, non-realistic illustrations; `metadata.json` contains_synthetic_media false; narration is synthetic and the description says so).
+- **Budget:** $5 a video; spent so far $0 (NexLev transcripts and search were free reads; no vidIQ credits used).
 
 ## Facts and sources
 The facts live in `claims.yaml` (the claims ledger), each with its source. This table is only for leads not yet checked.
 | Fact / number | Source |
 |---|---|
+| (none open: all leads are rows c01-c120; c-rows from press are leads, never used for a figure, x01-x03) | `claims.yaml` |
