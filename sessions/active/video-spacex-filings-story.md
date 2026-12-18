@@ -21,7 +21,7 @@ Status: building
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
-Next step: story-editor writes the outline: python3 scripts/engine.py brief story-editor 2026-12-17-spacex-filings-story
+Next step: Albert approves the outline and picks title A; then scriptwriter: python3 scripts/engine.py brief scriptwriter 2026-12-17-spacex-filings-story
 Objective: build a faceless YouTube channel business
 Current task: video 3: SpaceX from its own filings, start to today
 (Notes that the engine cannot tell the next AI: facts about the subject, what a reviewer found, what must not be done. Everything above this heading is rewritten by `python3 scripts/state.py write` from the status page; where the two disagree, the status page wins.)
