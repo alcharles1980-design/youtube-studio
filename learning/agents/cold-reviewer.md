@@ -4,5 +4,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i016 NEW -> reviewer.md line 10: the first builder routed a video's gate 4 to cold-reviewer and... -> no check yet
 - i027 NEW -> cold-reviewer and scriptwriter: a cold review never reads earlier scorecards or the writer's note -> no check yet
 - i066 PL65 -> no check makes the sweep happen on the final draft -> no check yet
+- i082 NEW -> NEW. Extend ai_tells.py's SAME FACT TWICE to flag nearby sentences that repeat a number... -> no check yet
 - i002 NEW -> check: test:tests/test_review_flow.py
 - i015 N6 -> check: test:tests/check_repo.py
