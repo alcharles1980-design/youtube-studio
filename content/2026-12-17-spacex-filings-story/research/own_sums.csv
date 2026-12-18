@@ -22,6 +22,8 @@ c117,c102 / c103 - 1,0.568329,0.5683,OK,"OURS - Starlink revenue, nine months 20
 c118,c104 / c105 - 1,3.80202,3.802,OK,"OURS - AI (SI) revenue, nine months 2026 vs 2025 = +380% (4.8 times)."
 c119,c106 / c107,3.47169,3.472,OK,"OURS - capital spending, nine months 2026 vs 2025 = 48.069 / 13.846 = 3.47 times."
 c120,c111 / c109 - 1,0.0810537,0.0811,OK,OURS - AI revenue 2025 vs 2023 = 3.201 / 2.961 - 1 = +8.1% over two years (it fell 11.5% in 2024 first).
+c121,-1 * c31,6.355e+09,6355000000,OK,"AI segment loss from operations in 2025, as a size (6.355bn dollars); the loss itself is c31."
+c122,c71 - c76,9.962e+09,9962000000,OK,OURS - Q3 2026 capital spending minus operating cash flow = 19.593 - 9.631 = 9.962bn (the size of c77's gap).
 side,Space share of Q3 2026 revenue (1767/14575),0.121235,,ours,"inputs quoted in claims rows c51-c86, c32, c33"
 side,"Starlink capex per $ of revenue, Q3 2026 (1543/5248)",0.294017,,ours,"inputs quoted in claims rows c51-c86, c32, c33"
 side,"Rockets capex per $ of revenue, Q3 2026 (1606/1767)",0.908885,,ours,"inputs quoted in claims rows c51-c86, c32, c33"

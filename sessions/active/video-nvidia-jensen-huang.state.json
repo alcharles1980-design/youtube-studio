@@ -124,11 +124,11 @@
     },
     {
       "folder": "2026-12-17-spacex-filings-story",
-      "stage": "0. Start",
+      "stage": "3. Script (gates 2-3)",
       "who": "agent",
       "held": false,
-      "next": "Branch `video/spacex-filings-story` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this \"Now\" line set (process step 1)",
-      "command": "bash scripts/session.sh start"
+      "next": "Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2)",
+      "command": "python3 scripts/engine.py next"
     }
   ],
   "schedules": [
