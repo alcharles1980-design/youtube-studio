@@ -118,6 +118,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-17 · A launch-order topic can go stale (SpaceX 'IPO explained' after the IPO happened): re-check every planned topic against today's news at gate 1 _(video/topic-3-research, unknown)_
 - 2026-12-17 · NexLev tool output starts with a summary line before the JSON: strip it before saving a .json or the pre-commit jq check blocks the commit _(video/topic-3-research, unknown)_
 - 2026-12-17 · A third video in production pushed the generated session notes heading past line 27 on other branches' files: don't repeat a STOP that the Videos list already shows _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · ship.sh counts a cancelled run (superseded by a later push) as RED; re-run it with gh run rerun, then ship --resume. ship should ignore a cancelled run when a later run of the same event succeeded _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · The story-editor sub-agent had no shell: the main chat must run its card's checks (title.py, contract_check) after it _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
