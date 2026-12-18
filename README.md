@@ -1,5 +1,14 @@
 # youtube-studio: the Capital Unwrapped channel, made end to end by AI agents
 
+## Quick start for a newcomer (added 17 Dec 2026; every task ends handoff-ready: `python3 scripts/handoff_check.py`)
+- **Another Claude user (Claude Code):** `git clone` the repo, then `bash scripts/session.sh start` (it switches the git hooks on and prints where things stand). Do NOT run `scripts/install.sh` here: it installs the template into a different repo.
+  Keys live where `integrations/SECRETS.md` says (never the values; ask Albert for access, never paste one): Hugging Face `HF_TOKEN`, Kie.ai and Cloudflare images in `~/.config/...`, Gemini; YouTube upload credentials are nowhere here on purpose. Big media (voice, renders) are in the private Hugging Face media dataset, not git: `projects/youtube-studio/RUNBOOK.md`.
+  Then `python3 scripts/state.py show` (where we are, what waits on Albert), `python3 scripts/engine.py next` (the one step to do now), `python3 scripts/pm.py report` (the whole operation), `python3 scripts/rules.py stage <stage>` (the rules for your stage).
+- **Another AI that can read the repo but has no Claude Code (GPT, Gemini, Cursor):** read `AGENTS.md`. No hook runs for you, so you run the commands yourself: `bash scripts/session.sh start`, `python3 scripts/state.py show`, `python3 scripts/engine.py next`, and at the end `bash scripts/session.sh end`.
+- **An AI with no repo access (a phone chat):** `bash scripts/handoff.sh` builds `HANDOFF_BUNDLE.md` (it ends with "END OF BUNDLE (N words"); paste it with `continuity/BOOTSTRAP_PROMPT.md`. What comes back is intake: `continuity/INTAKE.md`.
+- **Ship rules:** work on a branch, never main; `bash scripts/ship.sh "<title>"` runs every check, pushes, opens the change request and merges when GitHub is green (`bash scripts/ship.sh --preflight` checks without pushing). Albert's approvals are his alone: `python3 scripts/approve.py raise|ask|record|close`. Final cuts for his review: `python3 scripts/deliver.py`.
+- **Before you stop, every time:** `bash scripts/session.sh end` (ship.sh runs it too). It runs `python3 scripts/handoff_check.py`: state current, no unlisted STOP, no REAL project-manager finding, rules and lessons current, the session file has an objective, task and exact next step, nothing uncommitted, branch pushed, the handoff bundle builds, and these pages name every command.
+
 A faceless YouTube channel on companies, the people behind them and money disasters, built to earn views, subscribers and
 advertising income. Everything from topic research to the upload package is made in this repo and checked at fixed gates.
 - **Any agent or person starts at `AGENTS.md`.** The process is `channel/PRODUCTION_PROCESS.md`; the bar is `channel/QUALITY_STANDARD.md`.

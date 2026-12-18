@@ -1,2 +1,1 @@
 # Lines that still copy a record (channel/ONE_RECORD.md); phase 2 migrates each and empties this file. file<TAB>sha1 of the line.
-.claude/CLAUDE.md	a24e610b1d3d

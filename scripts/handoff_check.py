@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""HANDOFF-READY check (Albert, 17 Dec 2026 21:00 ET): after every task, everything is updated for a new AI, a new Claude user or a new chat.
+
+  python3 scripts/handoff_check.py [--root DIR] [--skip NAME[,NAME]] [--before-push] [--json]
+
+Exit 0 = ready; 1 = at least one check failed (each failure names the file or command to fix). It WRITES NO TRACKED FILE (contract C9):
+the bundle is built in a temp folder; every other step only reads. session.sh end runs it (so ship.sh does too); with --before-push
+(ship.sh sets SHIP_RUNNING=1) the "pushed" check is skipped because ship pushes right after.
+
+Checks (names for --skip): state, engine, pm, rules, evals, session, clean, pushed, bundle, docs.
+It calls the repo's own tools instead of re-implementing them, and the one record of "what ready means" is this file."""
+import sys, os, re, subprocess, tempfile, json, pathlib, shutil
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DOCS = ['README.md', 'AGENTS.md', 'continuity/BOOTSTRAP_PROMPT.md']
+# what a newcomer needs, as the text each page must contain (state, engine, project manager, rules, ship, session, this check)
+COMMANDS = ['state.py show', 'session.sh start', 'session.sh end', 'engine.py next', 'pm.py report', 'ship.sh', 'rules.py stage', 'handoff_check.py']
+ALL = ['state', 'engine', 'pm', 'rules', 'evals', 'session', 'clean', 'pushed', 'bundle', 'docs']
+
+
+def sh(root, *cmd, timeout=300):
+    try:
+        r = subprocess.run(list(cmd), cwd=root, capture_output=True, text=True, timeout=timeout)
+        return r.returncode, (r.stdout or '') + (r.stderr or '')
+    except subprocess.TimeoutExpired:
+        return 124, f'timed out after {timeout}s'
+    except OSError as e:
+        return 127, str(e)
+
+
+def tail(out, n=3): return ' | '.join(l.strip() for l in out.strip().splitlines()[-n:])[:300]
+
+
+def have(root, rel): return (root / rel).is_file()
+
+
+def branch_of(root):
+    rc, out = sh(root, 'git', 'branch', '--show-current')
+    return out.strip() if rc == 0 else ''
+
+
+def c_tool(root, rel, args, okcodes, label, fix):
+    if not have(root, rel): return None, f'{rel} is not in this copy (n/a)'
+    rc, out = sh(root, sys.executable, str(root / rel), *args)
+    return rc in okcodes, (f'{label}: ok' if rc in okcodes else f'{label} failed (exit {rc}): {tail(out)}. Fix: {fix}')
+
+
+def check_state(root): return c_tool(root, 'scripts/state.py', ['check'], (0,), 'generated state is current', 'python3 scripts/state.py write, then commit')
+
+
+def check_engine(root):      # exit 3 = every STOP is listed by an open ask: fine; 1 = an UNLISTED STOP; 2 = the engine failed
+    return c_tool(root, 'scripts/engine.py', ['check'], (0, 3), 'no unlisted STOP', 'python3 scripts/engine.py check, then list it in ops/asks.yaml (approve.py raise) or fix it')
+
+
+def check_pm(root): return c_tool(root, 'scripts/pm.py', ['check'], (0,), 'pm.py check has 0 REAL', 'python3 scripts/pm.py check, then route each REAL finding (python3 scripts/pm.py report)')
+
+
+def check_rules(root):
+    a = c_tool(root, 'scripts/rules.py', ['check'], (0,), 'CURRENT_RULES.md current', 'python3 scripts/rules.py build')
+    if a[0] is not True: return a
+    b = c_tool(root, 'scripts/rules.py', ['lint'], (0,), 'rules lint clean (one record per rule)', 'python3 scripts/rules.py lint, then replace the copy with a pointer line (channel/ONE_RECORD.md)')
+    return b
+
+
+def check_evals(root):
+    for args, what, fix in ((['cards', '--check'], 'lesson cards current', 'python3 scripts/evals.py cards --write'), (['lessons', '--check'], 'lessons index current', 'python3 scripts/evals.py lessons --write')):
+        r = c_tool(root, 'scripts/evals.py', args, (0,), what, fix)
+        if r[0] is not True: return r
+    return True, 'lesson cards and lessons index are current'
+
+
+def session_file(root):
+    b = branch_of(root) or 'default'
+    return root / 'sessions' / 'active' / (re.sub(r'[/ ]', '-', b) + '.md')
+
+
+def check_session(root):
+    sf = session_file(root)
+    if not sf.is_file(): return False, f'no session file {sf.relative_to(root)}. Fix: python3 scripts/state.py write'
+    t = sf.read_text()
+    obj = re.search(r'(?m)^Objective:\s*(\S.*)$', t); task = re.search(r'(?m)^Current task:\s*(\S.*)$', t)
+    if not obj or not task or '<' in obj.group(1)[:1] or '<' in task.group(1)[:1]:
+        return False, f'{sf.relative_to(root)} lacks an "Objective:" or "Current task:" line. Fix: python3 scripts/state.py objective "<objective>" --task "<task>"'
+    m = re.search(r'(?ms)^## Next step\s*\n(.*?)(?=^## |\Z)', t)
+    body = '\n'.join(l for l in (m.group(1).splitlines() if m else []) if re.search(r'[A-Za-z]', l)).strip()
+    if len(body) < 8 or '<exact' in body: return False, f'{sf.relative_to(root)} has no exact "## Next step" (a command or a named file; now: {body[:60]!r}). Fix: python3 scripts/state.py write, and say the step in the notes'
+    return True, f'session file has an objective, a task and a next step ({body.splitlines()[0][:60]})'
+
+
+def check_clean(root):
+    rc, out = sh(root, 'git', 'status', '--porcelain', '--', '.', ':!sessions/ledger', ':!sessions/logs')
+    if rc != 0: return False, f'git status failed: {tail(out)}'
+    if out.strip(): return False, 'uncommitted work: ' + ' '.join(l.strip() for l in out.strip().splitlines()[:6]) + '. Fix: commit it (bash scripts/ship.sh "<title>")'
+    return True, 'nothing uncommitted'
+
+
+def check_pushed(root):
+    rc, out = sh(root, 'git', 'remote')
+    if rc != 0 or not out.strip(): return None, 'no git remote in this copy (n/a)'
+    b = branch_of(root)
+    if not b: return False, 'detached HEAD: check out a branch, then push it'
+    rc, up = sh(root, 'git', 'rev-parse', '--verify', '-q', f'{b}@{{u}}')
+    head = sh(root, 'git', 'rev-parse', 'HEAD')[1].strip()
+    if rc == 0 and up.strip() == head: return True, f'branch {b} is pushed (HEAD equals its upstream)'
+    for ref in ('origin/main', 'origin/master'):
+        if sh(root, 'git', 'rev-parse', '--verify', '-q', ref)[0] == 0 and sh(root, 'git', 'merge-base', '--is-ancestor', 'HEAD', ref)[0] == 0:
+            return True, f'HEAD is already in {ref} (merged)'
+    return False, f'branch {b} is not pushed and not merged. Fix: bash scripts/ship.sh "<title>" (or git push -u origin {b})'
+
+
+def check_bundle(root):
+    if not have(root, 'scripts/state.py') or not have(root, 'scripts/handoff.sh'): return None, 'no bundle tool in this copy (n/a)'
+    d = tempfile.mkdtemp(prefix='handoff_check_')
+    try:
+        out = pathlib.Path(d) / 'B.md'
+        rc, msg = sh(root, sys.executable, str(root / 'scripts/state.py'), 'bundle', '--out', str(out))
+        if rc != 0 or not out.is_file(): return False, f'the handoff bundle did not build (exit {rc}): {tail(msg)}. Fix: bash scripts/handoff.sh (it names the source file holding a key-shaped string)'
+        last = out.read_text().rstrip().splitlines()[-1]
+        m = re.match(r'END OF BUNDLE \((\d+) words', last)
+        if not m: return False, f'the bundle does not end with "END OF BUNDLE (N words": {last[:80]!r}'
+        return True, f'bundle builds and ends complete ({m.group(1)} words)'
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+
+def check_docs(root):
+    missing = []
+    for rel in DOCS:
+        p = root / rel
+        if not p.is_file(): missing.append(f'{rel} (file missing)'); continue
+        t = p.read_text()
+        miss = [c for c in COMMANDS if c not in t]
+        if miss: missing.append(f'{rel} lacks: ' + ', '.join(miss))
+    if missing: return False, 'newcomer pages do not name every command: ' + '; '.join(missing) + '. Fix: add the command to each page (README quick start, AGENTS.md, continuity/BOOTSTRAP_PROMPT.md)'
+    return True, f'README.md, AGENTS.md and BOOTSTRAP_PROMPT.md name all {len(COMMANDS)} commands a newcomer needs'
+
+
+FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, evals=check_evals, session=check_session,
+             clean=check_clean, pushed=check_pushed, bundle=check_bundle, docs=check_docs)
+
+
+def run(root, skip=(), before_push=False):
+    res = []
+    for name in ALL:
+        if name in skip or (name == 'pushed' and before_push):
+            res.append((name, None, 'skipped' + (' (ship.sh pushes next)' if name == 'pushed' and before_push else ''))); continue
+        ok, msg = FUNCS[name](root); res.append((name, ok, msg))
+    return res
+
+
+def main(argv):
+    root = ROOT; skip = []; before = os.environ.get('SHIP_RUNNING') == '1'
+    a = list(argv)
+    while a:
+        x = a.pop(0)
+        if x == '--root': root = pathlib.Path(a.pop(0)).resolve()
+        elif x == '--skip': skip += a.pop(0).split(',')
+        elif x == '--before-push': before = True
+        elif x == '--json': pass
+        else: print(__doc__); return 2
+    res = run(root, skip, before)
+    if '--json' in argv: print(json.dumps([dict(check=n, ok=o, message=m) for n, o, m in res]))
+    else:
+        print('HANDOFF-READY check (every task ends ready for a new AI, user or chat):')
+        for n, o, m in res: print(f"  {'ok  ' if o else ('--  ' if o is None else 'FAIL')} {n}: {m}")
+    bad = [n for n, o, _ in res if o is False]
+    if not bad:
+        if '--json' not in argv: print('HANDOFF-READY.')
+        return 0
+    if '--json' not in argv: print(f'NOT handoff-ready: {len(bad)} failing ({", ".join(bad)}).', file=sys.stderr)
+    return 1
+
+
+if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

@@ -38,7 +38,9 @@ Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist
 6. `.claude/skills/INDEX.md`: procedures that already exist (before doing a procedure by hand; the channel pages win over any skill)
 7. `learning/QUEUE.md` (run `python scripts/learn.py` to build it): open lessons (repo or process work, and at the end of a task)
 
-**In a cloud chat the Claude Code hooks do not run (found 14 Dec 2026, setup review).** Nothing here is enforced by a hook there. The commands are the enforcement: `python3 scripts/state.py show | write | check`, `python3 scripts/review.py launch | save`, `python3 scripts/approve.py ask | record`, `bash scripts/ship.sh "<title>"`, `python3 scripts/engine.py check`, and `bash scripts/session.sh start | end`. Run them yourself; the git hooks do run. The main chat is the showrunner (`.claude/agents/showrunner.md`); a sub-agent follows its own card, and the retro, session file and commit belong to the main chat.
+**In a cloud chat the Claude Code hooks do not run (found 14 Dec 2026, setup review).** Nothing here is enforced by a hook there. The commands are the enforcement: `python3 scripts/state.py show | write | check`, `python3 scripts/review.py launch | save`, `python3 scripts/approve.py ask | record`, `bash scripts/ship.sh "<title>"`, `python3 scripts/engine.py check`, and `bash scripts/session.sh start | end` (end runs `python3 scripts/handoff_check.py`). Run them yourself; the git hooks do run. The main chat is the showrunner (`.claude/agents/showrunner.md`); a sub-agent follows its own card, and the retro, session file and commit belong to the main chat.
+
+**Newcomer commands in one line (added 17 Dec 2026):** `bash scripts/session.sh start`, `python3 scripts/state.py show`, `python3 scripts/engine.py next`, `python3 scripts/pm.py report`, `python3 scripts/rules.py stage <stage>`, `bash scripts/ship.sh "<title>"`, and last `bash scripts/session.sh end` (it runs `python3 scripts/handoff_check.py`).
 
 No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff.sh`). It contains all of the above in one file.
 
@@ -56,6 +58,7 @@ No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff
 - **Log spend** in `sessions/costs.csv`, and add a provenance manifest (`scripts/manifest.py`) next to every research output.
 - **After every task: write a retro** (`python scripts/retro.py`, see `learning/LOOP.md`; main chat only, a sub-agent follows its card), then run `python scripts/learn.py`. The system learns only from retros. Fix urgent items (a failed skill, a repeated correction) before stopping.
 - **Open every reply with** `Objective: … | Task: …`.
+- **Every task ends handoff-ready (Albert, 17 Dec 2026 21:00 ET: "We always need to ensure after every action task is completed that everything is updated for a new user, a new AI, a new chat session, etc. to continue development."):** run `python3 scripts/handoff_check.py`; `bash scripts/session.sh end` and `bash scripts/ship.sh` run it and fail without it. New-user quick start: README.md top.
 - **Before you stop** (main chat only; a sub-agent follows its card): update the session file, STATE.md, MEMORY (learnings) and DECISIONS, and commit to the working branch (never to main).
 
 ## Vocabulary

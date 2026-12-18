@@ -9,3 +9,4 @@ test_c9_clean_tree.py            # [150] runs every check in a scratch copy and 
 test_check_tracked_only.py        # [62] clones the repo and runs the lints twice
 test_review_1217_struct.py       # [48] ship --preflight, hooks, fingerprint order in scratch copies
 test_review_1217_loop.py         # [22] learning-loop fixes in scratch copies
+test_fresh_clone.py               # [60] clones the repo into /tmp and runs a newcomer's commands
