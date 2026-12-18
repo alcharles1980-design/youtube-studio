@@ -2,5 +2,6 @@
 Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's findings, then open rows, then rows a check now catches. Each line: id -> what is still missing -> its check; the wording is in the record (`channel/ONE_RECORD.md`).
 - i006 N20 -> Flag spec.py text matching phrases deleted from script.md since the last reviewed draft; stamp... -> no check yet
 - i075 N19 -> have contract_check list every spoken claim word drawn from a row's quote beside the... -> no check yet
+- i088 NEW -> contract_check should compare each card's words with its row's "fact" and flag a scope... -> no check yet
 - i001 N20 -> check: golden:contract_check/n20a
 - i007 NEW -> check: test:tests/check_repo.py
