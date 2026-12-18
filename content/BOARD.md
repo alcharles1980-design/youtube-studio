@@ -7,7 +7,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 |---|---|---|---|---|
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
-| [The SpaceX IPO Explained Like You're 5](2026-12-17-spacex-filings-story/) | 4. Script cold review (gate 4) | N11 -> fact_diff.py after every rewrite shows only intended changes; read every changed sentence for new claim... | cold-reviewer and fact-checker (fresh contexts) | 19 / 76 / 3 |
+| [The SpaceX IPO Explained Like You're 5](2026-12-17-spacex-filings-story/) | 4. Script cold review (gate 4) | Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines an... | cold-reviewer and fact-checker (fresh contexts) | 22 / 73 / 3 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
