@@ -51,6 +51,7 @@ Overall = the mean of 1-6. **The script passes at 85 or more, with fact integrit
 to send back and which stage they go to (outline, draft or line edit). After three rounds of fixes, stop and send the
 remaining issues to Albert instead of rewriting again.
 (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ET: "Lets make a standing rule of 5 review rounds without my additional approval"): the limit is now **5 scored rounds**, then Albert decides, for every scored review (cold, viewer, pictures, opening): `max_fix_rounds` 5 in `ops/engine.json`. Rounds 4 and 5 run without asking him; from the sixth, `scripts/review.py launch` refuses without his word. Where this page says 3 rounds, read 5.)
+- R11 -> 18 Dec 2026 20:12 ET: at most 7 scored rounds, then Albert decides (RULES)
 
 End with the scorecard table and a two-sentence verdict. Keep the scored read under 1,000 words.
 

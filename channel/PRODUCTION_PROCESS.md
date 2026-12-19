@@ -55,7 +55,7 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 6 | Own pass | Claude | `python3 pipeline/qa/ai_tells.py script.md` (all lists empty, KNOWN-WRONG included); read aloud; SCRIPT_FLAWS A-C | fixes | the checker is clean |
 | 7 | Cold review | a fresh agent | `pipeline/qa/cold_review_prompt.md`; after every rewrite `fact_diff.py` | `audits/*scorecard*` | 85+ with facts PASS (at most 3 rounds, then Albert) |
 
-- R11 -> 18 Dec 2026: at most 5 scored rounds, then Albert decides (RULES)
+- R11 -> 18 Dec 2026: at most 7 scored rounds, then Albert decides (RULES)
 
 Step numbers (added 14 Dec 2026, setup review): "4b" in this table is the structure-choices step; to avoid the clash with `status.md` section 4b (the opening), say "step 4s" for it. The viewer test's file is named `audits/<date>_value_review_<draft>.md` in practice; `versions.py` accepts `viewer_test` or `value_review`.
 

@@ -108,6 +108,7 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Every flaw Albert or a reviewer finds that is not on the list gets added, with its example, in the same session.
   Then the same mistake is caught automatically the next time.
 - (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ET: "Lets make a standing rule of 5 review rounds without my additional approval"): the limit is now **5 scored rounds**, then Albert decides, for every scored review (cold, viewer, pictures, opening): `max_fix_rounds` 5 in `ops/engine.json`. Rounds 4 and 5 run without asking him; from the sixth, `scripts/review.py launch` refuses without his word. Where this page says 3 rounds, read 5.)
+- (Dated line, 18 Dec 2026 20:12 ET (Albert, chat: "Change the rule you can do 7 rounds without my go ahead automatically"): the limit is now **7 scored rounds**, then Albert decides (`max_fix_rounds` 7). Rounds 6 and 7 run without asking him; from the eighth, `scripts/review.py launch` refuses without his word. This replaces the 5 above.)
 
 ## R12 The pictures are checked against the script after every change, then by a fresh reviewer (Albert, 12 Dec 2026)
 - After any script change, every on-screen word (captions, cards, stamps, chart labels, source lines, the hook page,
