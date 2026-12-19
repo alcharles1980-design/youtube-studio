@@ -12,6 +12,7 @@ usage (normally called by render_video.py --chunks):
 import json, re, sys, os, math, hashlib, pathlib, subprocess, concurrent.futures as cf
 HERE = pathlib.Path(__file__).resolve().parent
 FPS = 30
+KEY_VERSION = 'key-v2-prevbeats'
 
 def page_data(page):
     h = pathlib.Path(page).read_text()
@@ -44,7 +45,16 @@ def chunk_plan(page, bgdir):
         mine = rel(dict(P, t1=t1), t0)
         bs = [rel(b, t0) for b in beats if b.get('para') == i]
         imgs = sorted({x['bg'] for x in [P] + ([paras[i - 1]] if i else []) if x.get('bg')})
-        key = hashlib.sha256(json.dumps([th, mine, prev, bs, [(b, file_hash(f'{bgdir}/{b}.jpg')) for b in imgs]], sort_keys=True).encode()).hexdigest()[:20]
+        # the cross-fade draws the previous paragraph too (page_tmpl.html render()): at a chapter start its whole scene (overlays,
+        # rain, drip: those read its beats and its start), elsewhere its background, whose 0.6 s beat pulse reads its last beats.
+        # KEY_VERSION: a cache made under an older formula is never reused (19 Dec 2026).
+        pb = []
+        if i:
+            pt0 = paras[i - 1]['t0']
+            pbeats = [b for b in beats if b.get('para') == i - 1]
+            if P.get('chapter'): pb = [round((pt0 - t0) * FPS), [rel(b, t0) for b in pbeats]]
+            else: pb = [[rel(b, t0) for b in pbeats if b['t0'] > t0 - 0.6 - 1.0 / FPS]]
+        key = hashlib.sha256(json.dumps([KEY_VERSION, th, mine, prev, pb, bs, [(b, file_hash(f'{bgdir}/{b}.jpg')) for b in imgs]], sort_keys=True).encode()).hexdigest()[:20]
         # frame f shows time f/FPS: a paragraph owns the frames from the first at or after its start
         a = math.ceil(t0 * FPS - 1e-6)
         z = math.ceil(t1 * FPS - 1e-6) if i + 1 < len(paras) else int(total * FPS)
