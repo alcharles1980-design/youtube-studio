@@ -31,9 +31,11 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] brief.md (channel/VALUE.md): three "After watching" lines, our own data, our own analysis, two gaps of the top videos
 - [ ] Our own data pulled and kept (`python3 pipeline/facts/facts.py ... --out content/<folder>`; `facts.py check content/<folder>` passes); `data/SOURCES.md` says it may be shown
 - [ ] Claims ledger started (`claims.yaml`, on trial; source-researcher): a row for every number, date and quote the outline will use, each with a dated source, primary wherever one exists (channel/TEAM.md section 3)
+- [ ] **source-researcher** R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
 
 ## 2. Story outline (gate 1b)
 - [ ] outline.md filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending)
+- [ ] **story-editor** R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
 - [ ] Structure choices recorded in outline.md and in `metadata.json` (`structure`): the codebook's words, the blueprint version, one planned change
 - [ ] A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written
 
@@ -54,6 +56,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] N11 -> fact_diff.py after every rewrite shows only intended changes; read every changed sentence for new claims in words (contract_check); PILOT_LESSONS 50
 - [ ] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/
   (Dated line, 15 Dec 2026 ET: this runs inside gate 4, before the opening test; `pre_albert.py --opening` needs it.)
+- [ ] **cold-reviewer** R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/
   (PILOT_LESSONS 72 -> no notes-only edit to script.md before the full render (no check))
   (Held by a check: `pre_albert.py` refuses reviews with a stale script sha; no box needed.)

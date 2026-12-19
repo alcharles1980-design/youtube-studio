@@ -21,6 +21,7 @@ way a new line reaches part 1.
 - 2026-12-17 · full video v1, chat 17 Dec 2026 00:38 ET (his nine notes, one per line in the source, joined here) · flaw V14, PL76, PL77 · "2 mins 46 second - 22nd jan said as twenty two 3 mins 3 seconds - 5th march is said as five march 5 mins 50 seconds - 5th april said as five april 7 mins - 8th feb said as eight feb 7 mins 49 seconds - 22nd feb said as twenty two 8 mins 32 seconds - 23rd aug said as twenty three 10 mins approx a voice slip up error incomplete word 11 mins 52 seconds - 9th dec said as nine dec 12 mins 50 seconds - 31st jan said as thrity one" · source: content/2026-12-14-nvidia-jensen-huang/status.md line 134
 - 2026-12-18 · flaw NEW · "Lets make a standing rule of 5 review rounds without my additional approval" · source: memory/DECISIONS.md line 100 _(retro 18144ef586b2, rule/five-review-rounds)_
 - 2026-12-18 · flaw NEW · "Change the rule you can do 7 rounds without my go ahead automatically" · source: memory/DECISIONS.md line 103 _(retro a103dc87aa77, rule/seven-review-rounds)_
+- 2026-12-18 · flaw NEW · "Note an updated rule i also want the content to cover all the ways the businesses make money currently and future plans and options" · source: memory/DECISIONS.md line 103 _(retro 3bd05b44291c, rule/r14-money-plans-deals)_
 
 ## What Albert said, in our words (his exact words were not saved)
 - 2026-12-10 · too much information every response; answer the simple question asked _(v5.2-adapter, claude-opus-5-5)_
