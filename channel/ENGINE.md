@@ -192,9 +192,11 @@ Nothing here relaxes a gate, a check, a brake or an approval: the same checks ru
   pictures (section 6) are built: neither uses the other, and the section 7 box "Seam and hold check run again on pages built from the real
   voice timings" fits the pictures to the voice afterwards. `scripts/engine.py` `PARALLEL` lets voice files exist while section 6 is open; a
   render while it is open is still "status behind the work".
-- **Reviews side by side.** The fact review of the screens and the pictures review run at the same time, beside the voice. `scripts/review.py save`
-  rejects a review only when a file it READS changed while it ran (the video's text and research files, and for pictures and opening its visuals/
-  and voice/; channel/; pipeline/qa/); other work beside it is listed as a NOTE.
+- **Reviews side by side.** The fact review of the screens and the pictures review run at the same time, beside the voice. `scripts/review.py`
+  (`kind_reads`) refuses a launch, or rejects a save, only for a file the review READS: in the video folder the text files, research/ and
+  voice/lines.json for every kind, visuals/ for fact, pictures, opening and compliance, voice/ for the opening, the package (UPLOAD.md, media.json,
+  packaging.md, thumbnail/) for compliance, never audits/, handoff/ or visuals/parts/; and channel/ and pipeline/qa/. Committed, uncommitted and
+  git-ignored changes count alike; anything else is listed as a NOTE.
 - **One batch of fixes, then one re-review.** Collect every finding of a round from every reviewer, hand each owner all of theirs at once, then
   launch one re-review. A small fix to the script or the screens is confirmed by a changed-lines fact review (`review.py launch fact ... --scope
   changed-lines`, chained to the last full PASS); a full fact review runs before the render.

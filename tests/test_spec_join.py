@@ -68,6 +68,19 @@ if few != SPEC[:K]: refused(lambda v: (write_part(v, '01', 'a', 0, K - 1, few), 
 nobg = [dict(e, bg='no_such_picture') if i == 2 else e for i, e in enumerate(SPEC[:K])]
 refused(lambda v: (write_part(v, '01', 'a', 0, K - 1, nobg), write_part(v, '02', 'b', K, N - 1)), 'no_such_picture')
 refused(lambda v: None, 'no part files', 'join')
+# a line of code after the point where the parts begin would be dropped by a join: refused with its line number
+def after_cut(v):
+    write_part(v, '01', 'a', 0, K - 1); write_part(v, '02', 'b', K, N - 1)
+    sp = v / 'visuals/spec.py'; sp.write_text(sp.read_text() + 'EXTRA = 1\n')
+refused(after_cut, 'a join would drop it')
+# the join writes files only, never the git index other agents share (review of 19 Dec 2026, finding 4)
+t2, v2 = fresh(); write_part(v2, '01', 'a', 0, K - 1); write_part(v2, '02', 'b', K, N - 1)
+g = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=t2, capture_output=True, text=True)
+g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'parts')
+r = run('join', v2); staged = g('diff', '--cached', '--name-only').stdout.strip()
+ok(r.returncode == 0 and staged == '' and not list((v2 / 'visuals/parts').glob('0*.py')) and 'step_done.sh' in r.stdout,
+   'join must remove the part files without staging anything, and print the step_done command: ' + repr(staged) + (r.stdout + r.stderr)[-200:])
+shutil.rmtree(t2)
 
 if fails:
     print('spec_join test fails:'); [print('  ' + f) for f in fails]; sys.exit(1)

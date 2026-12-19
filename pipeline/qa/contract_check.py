@@ -435,10 +435,18 @@ def check_joined_lines(v, spoken, rows, add):
     order = [i for r in rows for i in r['idx']]
     if any(not isinstance(i, int) or not 0 <= i < len(full) for i in order): add('FAIL', f'LINES: {name} names a row that voice/lines.json does not have (it has rows 0-{len(full) - 1})'); return
     if order != list(range(order[0], order[0] + len(order))): add('FAIL', f'LINES: {name} does not cover one unbroken run of voice/lines.json rows in order (a row skipped, repeated or out of order near row {next((x for x, y in zip(order, range(order[0], order[0] + len(order))) if x != y), order[-1])})'); return
+    # the run must be a whole part of the video: the hook, the body or both (19 Dec 2026 review: a file missing the body's last passages passed)
+    sys.path.insert(0, str(REPO / 'pipeline/voice')); from hookcount import hook_count
+    try: hook_p = hook_count(v, rows=full)
+    except Exception as e: add('FAIL', f'LINES: {name}: the hook cannot be found to check the joined file covers a whole part ({e})'); return
+    first_body = next((i for i, r in enumerate(full) if r['p'] >= hook_p), len(full))
+    whole = {(0, first_body - 1): 'the hook', (first_body, len(full) - 1): 'the body', (0, len(full) - 1): 'the whole script'}
+    part = whole.get((order[0], order[-1]))
+    if not part: add('FAIL', f'LINES: {name} joins rows {order[0]}-{order[-1]}, which is not a whole part of the video (hook rows 0-{first_body - 1}, body rows {first_body}-{len(full) - 1}): a passage is missing; for a retake of some passages, give each a full_row'); return
     bad = [k for k, r in enumerate(rows) if norm(r.get('text', '')) != norm(' '.join(full[i]['text'] for i in r['idx'])) or
            ('say' in r and norm(r['say']) != norm(' '.join(full[i].get('say', full[i]['text']) for i in r['idx'])))]
     if bad: add('FAIL', f'LINES: {len(bad)} passage(s) of {name} do not say exactly the rows they join, first passage {bad[0]} (rows {rows[bad[0]]["idx"]}): rebuild the joined file from voice/lines.json'); return
-    add('PASS', f'LINES: {name} joins rows {order[0]}-{order[-1]} of voice/lines.json into {len(rows)} passages, each saying exactly its rows; voice/lines.json says what script.md says')
+    add('PASS', f'LINES: {name} joins rows {order[0]}-{order[-1]} of voice/lines.json ({part}) into {len(rows)} passages, each saying exactly its rows; voice/lines.json says what script.md says')
 
 
 _CARD = r'(?:(?:twenty|thirty)[- ](?:one|two|three|four|five|six|seven|eight|nine)|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)'

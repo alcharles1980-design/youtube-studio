@@ -127,8 +127,8 @@ def check_pushed(root):
     head = sh(root, 'git', 'rev-parse', 'HEAD')[1].strip()
     if rc == 0 and up.strip() == head: return True, f'branch {b} is pushed (HEAD equals its upstream)'
     # (18 Dec 2026) a branch pushed without an upstream (a worktree, or `git push origin <b>`) is still pushed: ask the remote itself
-    rc2, ls = sh(root, 'git', 'ls-remote', '--heads', 'origin', b)
-    if rc2 == 0 and ls.split() and ls.split()[0] == head: return True, f'branch {b} is pushed (origin has HEAD; no upstream set)'
+    rc2, ls = sh(root, 'git', 'ls-remote', 'origin', f'refs/heads/{b}')      # the exact ref (a bare name would also match refs/heads/x/<b>)
+    if rc2 == 0 and any(l.split()[:2] == [head, f'refs/heads/{b}'] for l in ls.splitlines() if l.strip()): return True, f'branch {b} is pushed (origin has HEAD; no upstream set)'
     for ref in ('origin/main', 'origin/master'):
         if sh(root, 'git', 'rev-parse', '--verify', '-q', ref)[0] == 0 and sh(root, 'git', 'merge-base', '--is-ancestor', 'HEAD', ref)[0] == 0:
             return True, f'HEAD is already in {ref} (merged)'

@@ -124,7 +124,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - Row 65 (a sweep that reads every line) ... -> PL:[Corrections added 14]
 - Row 69 again (15 Dec 2026 ET): Albert ... -> PL:[Corrections added 14]
 - these are the five gating approvals. The template ... -> PP:[]
-- 12 ET (Albert, chat: "Change the rule you ... -> RU:[R11 Every script]
+- "Change the rule you can do 7 rounds ... -> RU:[R11 Every script]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 (key `opening`; 5 rules)
@@ -132,7 +132,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [opening_check] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
-- 32 ET: "Lets make a standing rule of ... -> RU:[R11 Every script]
+- "Lets make a standing rule of 5 review ... -> RU:[R11 Every script]
 
 ## 5. Lines (gate 5)
 (key `lines`; 0 rules)
@@ -177,7 +177,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 
 ## 7. Voice (gate 8)
 (key `voice`; 21 rules)
-- **R13** Punchy, but it must flow (Albert, 13 ... -> RU:R13 +5
+- **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
 - **V1** Years read as plain ... -> say.py (done) [no check] -> SF:V1 +1
 - **V2** Names and abbreviations misread -> PRON list in ... [no check] -> SF:V2
 - **V3** Numbers read like a ... -> prep_lines.py: "a hundred ... [no check] -> SF:V3
@@ -264,7 +264,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - After upload: audience still "not made for kids" ... -> CL:[Ending and after]
 - Numbers logged at 48 hours, 7 days and ... -> CL:[Ending and after]
 - no step was changed. Across videos, the project-manager ... -> PP:[Phase 7. Learn]
-- 45 ET: "comprehensively review these processes and optimize ... -> PP:[Phase 7. Learn]
+- "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
 (key `every`; 42 rules)

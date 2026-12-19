@@ -68,6 +68,7 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
 
 
 ## Joined passages: a TRIAL (flaw V13; standard only on Albert's word)
+(Added 19 Dec 2026: his word came, 04:28 ET: joined passages are the STANDARD for every voice, "perfectly seamless" (channel/RULES.md R13); this section's trial wording is history.)
 `pipeline/voice/assemble_joined.py` builds the hook from passages voiced as one piece (sentences 1-3, then 4-5) instead of one clip a sentence, cutting each
 passage at the quietest point between sentences and keeping the voice's own pause. Used for the NVIDIA hook (14 Dec 2026); until Albert says it is the standard,
 `assemble.py` is. Usage (see the file's docstring): `python pipeline/voice/assemble_joined.py voice/lines.json voice/hook_gaps.json OUT --passage A.wav:3:billion,before --passage B.wav:2:us`
