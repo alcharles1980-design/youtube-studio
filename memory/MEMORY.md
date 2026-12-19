@@ -126,6 +126,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · NEW: the voice stage depended on the screens: any spec.py edit made the fact review stalescreen, which un-accepted the scorecard and refused the voice. A scorecard Albert accepted now stays current when only the screens moved _(ops/fast-pipeline, unknown)_
 - 2026-12-19 · NEW: a body-only joined-passage file was compared with the whole script from word 0 and refused; it is now checked against the lines.json rows it joins (never pass it with full_row) _(ops/fast-pipeline, unknown)_
 - 2026-12-19 · NEW: two pick_takes halves (3.2 GB each) plus a repo test run on the 8 GB machine: the kernel killed a process. Check free -m before heavy work beside a pick _(ops/fast-pipeline, unknown)_
+- 2026-12-19 · NEW: the stamp check compared the Screen sha for every kind: a viewer test was rejected (round used) because the pictures were fixed beside it. Only kinds that read visuals compare screens _(ops/fast-pipeline, unknown)_
+- 2026-12-19 · NEW: git add of a whole folder (audits/) swept in another agent's new files; with parallel agents add only named files (step_done --add) _(ops/fast-pipeline, unknown)_
+- 2026-12-19 · NEW: a process change used on a video branch before it ships needs the same files copied there (identical), or the video branch's own checks (engine STOP, tests) fail its pushes _(ops/fast-pipeline, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
