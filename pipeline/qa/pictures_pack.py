@@ -12,14 +12,15 @@ usage:
 Steps (each an existing tool):
   1. a check copy content/zz-<folder>-pics (git-ignored; text files, voice/*.json, visuals/*.py, backgrounds linked;
      never status.md, approvals or media)
-  2. timings: the recorded voice's when the body is voiced (stills_prep.recorded); otherwise stills_prep.py timings
+  2. timings: the recorded voice's when the body is voiced (stills_prep.recorded), with any sentence changed since the recording
+     estimated at its paragraph's pace (prefilm.hybrid; listed at the top of map.md); otherwise stills_prep.py timings
      (estimates), keeping the recorded hook timings when the hook is voiced
   3. render_video.py COPY WORK --stills     4. stills_prep.py sheets COPY WORK OUT (map.md says which timings)
   5. the hook every 0.5 s (shoot.py) on sheets of 12     6. seam_stills.py WORK OUT/seams; break_N.jpg copies
   7. the check copy is removed (--keep-copy keeps it), and the launch line is printed"""
 import json, pathlib, shutil, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice'))
+sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 from stills_prep import recorded
 from hookcount import hook_count
 
@@ -86,6 +87,15 @@ def main(a):
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
     make_copy(p)
+    est_notes = []
+    if p['timings'] == 'recorded':
+        # (19 Dec 2026) a rewrite after the voice round: unchanged sentences keep their recorded lengths, changed or new ones are estimated
+        # at their paragraph's recorded pace (the same hybrid as prefilm.py), so build.py sees the new sentence counts
+        from prefilm import hybrid
+        lines = json.loads((p['copy'] / 'voice/lines.json').read_text()); rec = json.loads((p['copy'] / 'voice/sentences.json').read_text())
+        rows, est_notes = hybrid(lines, rec, p['hook'])
+        (p['copy'] / 'voice/sentences.json').write_text(json.dumps(rows, indent=0))
+        if est_notes: print(f"  {len(est_notes)} sentence(s) changed since the recording, estimated: {[(list(k), w) for k, d, w in est_notes]}")
     if p['timings'] == 'estimates':
         real_hook = (p['video'] / 'voice/hook_durs.json').read_text() if p['hook_real'] else None
         run([sys.executable, ROOT / 'pipeline/qa/stills_prep.py', 'timings', p['copy']])
@@ -95,6 +105,10 @@ def main(a):
     out.mkdir(parents=True)
     run([sys.executable, ROOT / 'pipeline/render/engine/render_video.py', p['copy'], work, '--stills'], log=out / 'render_stills.log')
     run([sys.executable, ROOT / 'pipeline/qa/stills_prep.py', 'sheets', p['copy'], work, out])
+    if est_notes:
+        m = out / 'map.md'; t = m.read_text().split('\n')
+        t.insert(3, 'Estimated (changed since the recording; real lengths come with the retake): ' + ', '.join(f'P{k[0]} S{k[1]} ({w})' for k, d, w in est_notes))
+        m.write_text('\n'.join(t))
     hd = sum(json.load(open(p['copy'] / 'voice/hook_durs.json'))['durs'])
     ts = [str(round(x * 0.5, 2)) for x in range(1, int(hd / 0.5) + 1)]
     run([sys.executable, ROOT / 'pipeline/render/engine/shoot.py', work / 'hook.html', work / 'hook05', '--stills', *ts], log=work / 'hook05.log')
