@@ -18,7 +18,7 @@ claims:
 # ---------------------------------------------------------------- 1. The beginning (2002-2008)
 - id: c01
   fact: SpaceX was founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on 14 March 2002 (moved to Texas on 14 Feb 2024).
-  says: ["go back to 14 March 2002", "Space Exploration Technologies was incorporated, with Elon Musk as its founder"]
+  says: ["Space Exploration Technologies was incorporated, with Elon Musk as its founder", "story starts on 14 March 2002"]
   used_in: [script]
   as_of: '2002-03-14'
   source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Prospectus Summary, Corporate Information
@@ -29,7 +29,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c02
   fact: The prospectus names Elon Musk as founder, CEO, Chief Technical Officer and Chairman.
-  says: ["At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board", "Then, in June 2026, SpaceX published its prospectus"]
+  says: ["Then, in June 2026, SpaceX published its prospectus", "Musk, its chief executive"]
   used_in: [script]
   as_of: '2026-06-11'
   source: SpaceX final prospectus (424B4), filed 12 Jun 2026; cover page
@@ -52,7 +52,7 @@ claims:
   note: Date row and a number (30 seconds). Local date may be 24 March; say "March 2006". The cause line is in the same paragraph ("thought to have been caused by a fuel leak").
 - id: c04
   fact: Second Falcon 1 launch, March 2007 (FAA dates it 20 March), reached about 300 km but the second stage had a roll control problem and did not reach orbit.
-  says: ["Falcon 1's next attempt, in March 2007, climbed to about 300 kilometres"]
+  says: ["A second try, in March 2007, climbed to about 300 kilometres but still missed orbit"]
   used_in: [script]
   value: 300
   unit: km
@@ -66,7 +66,7 @@ claims:
   note: 'Next sentences in the source: "lifted off successfully and climbed to an altitude of approximately 300 kilometers. However, about five minutes into the flight the second stage of the rocket experienced a roll control anomaly and failed to achieve orbit."'
 - id: c05
   fact: Third Falcon 1 launch, August 2008 (FAA table dates it 3 Aug 2008), failed - the spent first stage hit the second stage after separation.
-  says: ["A third try came in August 2008"]
+  says: ["August 2008 brought a third failure"]
   used_in: [script]
   as_of: '2008-08-03'
   source: US FAA, Commercial Space Transportation 2008 Year in Review (Jan 2009), SpaceX section and Table 1
@@ -101,7 +101,7 @@ claims:
   saved: research/sources/faa-2008-year-in-review.txt
 - id: c08
   fact: Gwynne Shotwell (President) on the hard years, as quoted by NASA - her biggest challenge was finding investors and customers before the rockets had proven themselves.
-  says: ["I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it", "the same history says SpaceX went through financial struggles"]
+  says: ["I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it"]
   used_in: [script]
   as_of: '2014-01-01'
   source: NASA/SP-2014-617 (2014), chapter 5, quoting a NASA interview with Gwynne Shotwell
@@ -176,8 +176,8 @@ claims:
 # ---------------------------------------------------------------- 2. Turning points (2010-2020)
 - id: c14
   fact: First Falcon 9 launch, 4 June 2010, from Cape Canaveral.
-  says: ["Falcon 9 first flew on 4 June 2010"]
-  used_in: [script]
+  says: []
+  used_in: [outline]
   as_of: '2010-06-04'
   source: NASA/SP-2014-617 (2014), chapter 5
   url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
@@ -187,7 +187,7 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
 - id: c15
   fact: Dragon berthed with the International Space Station on 25 May 2012; Dragon was the first commercial spacecraft to deliver cargo to and from the station (prospectus).
-  says: ["the capsule berthed at the space station", "SpaceX counts Dragon as the first commercial spacecraft to deliver cargo there and bring cargo back"]
+  says: ["SpaceX counts Dragon as the first commercial spacecraft to deliver cargo to the space station and bring cargo back"]
   used_in: [script]
   as_of: '2012-05-25'
   source: NASA/SP-2014-617 (2014), chapter 5 (photo caption); SpaceX 424B4, Prospectus Summary ("Launched by Falcon 9 in 2012, our Dragon spacecraft became the first commercial spacecraft to deliver cargo to and from the International Space Station")
@@ -198,7 +198,7 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
 - id: c16
   fact: In December 2015 SpaceX first landed a rocket launched to space back on Earth; by 2017 it was routinely reusing Falcon 9 first stages; by 31 Mar 2026 one first stage had flown 34 times.
-  says: ["In December 2015, SpaceX launched a rocket to space and then landed it back on Earth", "what many deemed impossible", "By 2017, by SpaceX's own account, it was routinely recovering and reusing the first stage of its Falcon 9", "As of March 2026, one had been reflown 34 times"]
+  says: ["As of March 2026, one had been reflown 34 times", "In December 2015, SpaceX launched a rocket to space and landed it back on Earth", "by 2017, by SpaceX's own account, it was routinely reusing Falcon 9's first stage"]
   used_in: [script]
   value: 34
   unit: flights of one booster
@@ -212,8 +212,8 @@ claims:
   note: 'Same passage: "As of March 31, 2026, our Falcon 9 rockets have demonstrated the ability to refly a first-stage 34 times." "what many deemed impossible" is the company''s own claim: say it as theirs. 18 Dec 2026: "refly ... 34 times" can be read as 34 reflights (35 flights); keep the filing''s verb ("reflown 34 times"), not "flown 34 times".'
 - id: c17
   fact: Dragon first flew people to the station in 2020; since 2020 it has flown 78 crew members from 20 countries (to 31 Mar 2026).
-  says: ["Later, Dragon carried people as well"]
-  used_in: [script]
+  says: []
+  used_in: [outline]
   value: 78
   unit: crew members
   as_of: '2026-03-31'
@@ -225,7 +225,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c18
   fact: First Starlink satellite launch 2019; service to customers from 2020.
-  says: ["SpaceX began launching cargo of its own in 2019", "Service for customers was switched on in 2020", "Within three years of that first launch, SpaceX says, it had solved the satellites' technical and production problems and had the largest constellation of its kind in low orbit"]
+  says: ["SpaceX began launching cargo of its own in 2019", "Service for customers was switched on in 2020", "within three years of that first launch, SpaceX says, it had the largest constellation of its kind in low orbit"]
   used_in: [script]
   as_of: '2020-12-31'
   source: SpaceX 424B4, Prospectus Summary
@@ -251,7 +251,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c20
   fact: In 2025 SpaceX completed 170 missions and launched over 80 percent of the world's mass to orbit (company's own figures).
-  says: ["by SpaceX's own count, that year it launched most of everything the world sent to orbit, measured by weight"]
+  says: ["By SpaceX's own count, that year it also launched most of everything the world sent to orbit, by weight"]
   used_in: [script]
   value: 170
   unit: missions
@@ -479,7 +479,7 @@ claims:
   note: The ~$75bn in the press is this base deal. With the underwriters' extra shares (c37) the raise was about $86.25bn gross (c62, ours). Both reports were "right"; say which one.
 - id: c37
   fact: The IPO closed on 15 June 2026 with 638,888,888 shares at 135 dollars, including all 83,333,333 extra shares the underwriters had the option to buy.
-  says: ["Days after publishing that prospectus, SpaceX sold shares to the public", "The banks running the sale bought every extra share they had the right to buy"]
+  says: ["Days after publishing that prospectus, SpaceX sold shares to the public"]
   used_in: [script]
   value: 638888888
   unit: shares
@@ -516,7 +516,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c40
   fact: After the IPO Musk holds about 82.4% of the votes (82.3% with the extra shares sold), mostly through 10-vote Class B shares; SpaceX is a "controlled company".
-  says: ["The prospectus said that once the shares were sold, he would hold about 82.3 percent of the votes"]
+  says: ["The prospectus said that once the shares were sold, Musk, its chief executive, would hold about 82.3 percent of the votes"]
   used_in: [script]
   value: 82.3
   unit: percent of voting power
@@ -566,7 +566,7 @@ claims:
   note: '"What to watch next" row. Schedule line: "June 12, 2027 (366th day after the date of this prospectus) Up to 6.4 billion shares of Class A common stock, representing all shares held by Mr. Musk".'
 - id: c44
   fact: All past years in the prospectus are recast to include xAI and X, because the deals were between companies under common control.
-  says: ["Because the companies were under common control, as the filing puts it, SpaceX redrew every past year to include xAI and X"]
+  says: ["Because the companies were under common control, SpaceX redrew every past year to include xAI and X"]
   used_in: [script]
   as_of: '2026-06-11'
   source: SpaceX 424B4, Basis of Presentation
@@ -578,7 +578,7 @@ claims:
 # ---------------------------------------------------------------- 6. After the IPO: debt, Cursor, Apollo, Tesla
 - id: c45
   fact: SpaceX sold 25 billion dollars of bonds in five series on 26 June 2026 (7.0 + 6.0 + 6.0 + 2.5 + 3.5bn; 5.35% to 6.65%; due 2031 to 2056), to repay a bridge loan.
-  says: ["eleven days after the share sale closed, it also sold bonds", "SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes", "along with the buyers of its bonds"]
+  says: ["eleven days after the share sale closed, it also sold bonds", "along with the buyers of its bonds", "SpaceX used that money to pay off in full a bridge loan taken out earlier that year"]
   used_in: [script]
   value: 7000000000
   unit: USD
@@ -606,7 +606,7 @@ claims:
   note: 6.0 + 6.0 + 2.5 + 3.5 = 18.0 billion (filing figures added; the sum is trivially checkable).
 - id: c47
   fact: SpaceX bought Cursor (Anysphere) on 14 Aug 2026 at an implied equity value of 60 billion dollars, paid in SpaceX shares (389,289,254 shares to holders).
-  says: ["a maker of AI coding software it bought in August with its own shares"]
+  says: ["an AI coding company it bought in August"]
   used_in: [script]
   value: 60000000000
   unit: USD
@@ -620,7 +620,7 @@ claims:
   note: 'Q3 release: GAAP purchase consideration $42.5bn; $23.4bn of equity awards for later service; Cursor added $608m of revenue to 30 Sep. Say "valued at 60 billion" (implied), not "paid 60 billion in cash". Spoken "a maker of AI coding software" rests on the 424B4 (Business, Collaboration with Cursor; saved research/sources/spacex-2026-06-12-424b4.txt lines 8110-8113): "Cursor develops and operates an AI-native integrated development environment that enables professional software developers and engineering teams to write, edit, review, and refactor code using LLM-powered agents and workflows integrated via its proprietary model harness."'
 - id: c48
   fact: Board special committee to weigh a combination with Tesla, announced on the 20 Oct 2026 earnings call (10-Q); Tesla's board formed one too.
-  says: ["on 20 October 2026, SpaceX announced that its board had set up a special committee to look at combining with Tesla"]
+  says: ["Then, on 20 October 2026, SpaceX said its board had set up a special committee to look at combining with Tesla"]
   used_in: [script]
   as_of: '2026-10-20'
   source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), MD&A
@@ -631,7 +631,7 @@ claims:
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
 - id: c49
   fact: On 7 Dec 2026 SpaceX said the parties could not agree on price and other terms; the committee stopped and was dissolved; SpaceX continues stand-alone.
-  says: ["On 7 December 2026, SpaceX said the two sides were", "unable to reach agreement on price and other terms", "Afterwards its board dissolved the committee, and the company said it would carry on with its stand-alone strategy"]
+  says: ["On 7 December 2026, SpaceX said the two sides were", "unable to reach agreement on price and other terms", "and that it would carry on with its stand-alone strategy"]
   used_in: [script]
   as_of: '2026-12-07'
   source: SpaceX Form 8-K filed 7 Dec 2026 (accession 0001628280-26-077534), Item 8.01
@@ -858,7 +858,7 @@ claims:
   stale_after: '2027-01-15'
 - id: c66
   fact: OURS - who paid for what, nine months 2026 - Starlink's operating income 5.211bn against the combined operating losses of rockets and AI, 1.211 + 3.295 = 4.506bn; what was left is the group's 705m.
-  says: ["What was left over, a small operating profit of 705 million dollars, matches the total SpaceX reported", "We used SpaceX's own figures for the first nine months of 2026"]
+  says: ["What was left over was a small operating profit of 705 million dollars", "using SpaceX's own figures for the first nine months of 2026"]
   used_in: [script]
   kind: own
   calc: c59 + c60 + c61
@@ -1141,7 +1141,7 @@ claims:
   note: 'Same summary: "we aim to reduce the cost to reach orbit by 99% or more relative to the historical average launch cost". An aim, not a result.'
 - id: c89
   fact: Plan - Starlink V3 satellites designed for 1 Tbps downlink each; up to 60 per Starship launch.
-  says: ["SpaceX plans to carry up to 60 of the satellites on each Starship launch"]
+  says: ["SpaceX expects each Starship launch to carry up to 60 of them"]
   used_in: [script]
   value: 60
   unit: satellites per launch
@@ -1576,7 +1576,7 @@ claims:
 # ---------------------------------------------------------------- 13. Who paid first (18 Dec 2026, after the draft 1b fact review: "first it was NASA" is not supported)
 - id: c123
   fact: NASA's own history says Musk used his own resources and led private funding rounds through Silicon Valley contacts to go ahead with the COTS agreement. No amounts or dates are given.
-  says: ["A history of the programme published by NASA says that besides his own resources, Musk turned to colleagues in Silicon Valley to lead later rounds of funding", "First it was its founder and private investors"]
+  says: ["First it was its founder and private investors"]
   used_in: [script]
   as_of: '2009-03-31'
   source: NASA, NASA/SP-2014-617 (2014), chapter 5, Financial Milestones
@@ -1612,7 +1612,7 @@ claims:
   note: NASA's own words agree ("over half of the total amount").
 - id: c126
   fact: Some of the early COTS milestones were financial (NASA placed them early in the programme) - by March 2009 SpaceX had met three financial milestones proving it could contribute its promised share of the money needed to finish developing Falcon 9 and Dragon. The book gives no order of the milestones, so never "first".
-  says: ["Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost", "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule"]
+  says: ["The milestone money helped pay for the Falcon 9 rocket and the Dragon capsule", "some of them were proof that SpaceX could raise its own part of the cost"]
   used_in: [script]
   as_of: '2009-03-31'
   source: NASA/SP-2014-617 (2014), chapter 5, Financial Milestones
@@ -1624,8 +1624,8 @@ claims:
   note: 'Same chapter, why: "NASA placed these financial markers early in the program to allow the space agency to exit the agreement early". So "paid only when something worked" is wrong; "paid as each agreed milestone was completed" is right (c10''s words). "early", never "first" (fact reviews of drafts 3o round 20, finding 3, and 3q round 21, finding 11): the book calls the early benchmarks "financing rounds and design reviews" (saved file lines 5574-5576), sets "the first SpaceX System Requirements Review" for early December 2006 (lines 7953-7954) and has the financial milestones done only "By March 2009" (line 5402), so it gives no order.'
 - id: c127
   fact: Other COTS milestones were paper reviews (requirements, design, readiness) and tests, steps on the way to three demonstration missions.
-  says: ["Others were design reviews and tests on the way to demonstration flights"]
-  used_in: [script]
+  says: []
+  used_in: [outline]
   as_of: '2012-05-31'
   source: NASA/SP-2014-617 (2014), chapter 5, Technical Milestones
   url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
@@ -1635,8 +1635,8 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
 - id: c128
   fact: The COTS agreement ran six years; 18 milestones were added with the 118 million dollars of extra funds; the demonstration flights were C1 on 8 Dec 2010 and the final one (C2+) 22-31 May 2012. NASA's milestone money therefore did not stop in 2008.
-  says: ["Unlike the milestone payments, which carried on through 2012"]
-  used_in: [script]
+  says: []
+  used_in: [outline]
   as_of: '2012-05-31'
   source: NASA/SP-2014-617 (2014), chapters 5 and 6, and its timeline
   url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
@@ -1736,8 +1736,8 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line is (424B4, Revenue - Space): "(ii) Launch and Development for the development of spacecraft and provision of launch and mission services for government agency space programs utilizing Falcon 9, Falcon Heavy, Starship, and Dragon". The filing says "government agency space programs"; it does not say NASA alone.'
 - id: c135
   fact: Connectivity (Starlink) line "Consumer" - monthly subscriptions from households and other consumer plans - brought in 3.121bn dollars in Q3 2026 (1.986bn a year earlier).
-  says: ["from Starlink's consumers"]
-  used_in: [script]
+  says: []
+  used_in: [outline]
   value: 3121000000
   unit: USD
   as_of: '2026-09-30'
@@ -1751,8 +1751,8 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). Scope (Q3 release definitions): consumer subscribers "includes both personal (e.g., residential and roam) and business (e.g., local priority and global priority) subscription plans" - so "households" alone is narrower than the line; say "consumer subscriptions" or "mostly households" only with that caveat.'
 - id: c136
   fact: Connectivity (Starlink) line "Enterprise & Government", which includes Starlink Mobile (phone service through carriers), brought in 2.127bn dollars in Q3 2026 (1.111bn a year earlier).
-  says: ["Starlink's consumers, businesses and governments"]
-  used_in: [script]
+  says: []
+  used_in: [outline]
   value: 2127000000
   unit: USD
   as_of: '2026-09-30'
@@ -1941,7 +1941,7 @@ claims:
   note: '"over" 6bn: say "more than 6 billion dollars". The value is a floor. Contract value over several years, not one quarter''s revenue. Was in c96''s note only; c96 unchanged.'
 - id: c150
   fact: New launch orders signed in Q3 2026 - three more NASA crew missions to the space station, 18 National Security Space Launch missions, three commercial Starfall missions, and a contract to land a payload on the Moon with Starship. No values given.
-  says: ["Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship"]
+  says: ["Among its new orders in the third quarter was a contract to land a payload on the Moon with Starship"]
   used_in: [script]
   as_of: '2026-09-30'
   source: SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), Space Business Highlights

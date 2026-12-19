@@ -37,3 +37,13 @@
 
 Boxes for the showrunner to tick, each with its evidence:
 - **Claims ledger covers draft 3v:** `audits/2026-12-19_source-researcher_checks_draft3v.txt` (0 FAIL on the check copy).
+
+## Addendum, draft 3w (19 Dec 2026, Albert's "Trim to 16 mins")
+
+1. **Done:** 26 of the 27 rows in drafts/says_proposed_draft3w.yaml applied. Six rows had their says emptied and are back to used_in [outline]: c14, c17, c127, c128, c135, c136.
+   - **Rejected: c48.** The draft says "on 20 October 2026, SpaceX's board set up a special committee". The 10-Q (line 1429) says only that the committee was announced on the 20 October earnings call ("As announced on our earnings call on October 20, 2026, our board of directors has formed a special committee"); it gives no date for forming it. Fix in the script: "Then, on 20 October 2026, SpaceX said its board had set up a special committee to look at combining with Tesla." The c48 row keeps its 3v says until the script line changes.
+2. **Checks** (on a 3w check copy; `audits/2026-12-19_source-researcher_checks_draft3w.txt`):
+   - check_quotes: 0 missing.
+   - own_sums: 0 disagree.
+   - contract_check: 4 FAIL, all from the c48 line, plus 4 WARN. It reaches 0 FAIL once the line above is changed and c48's says is set to match it.
+3. **For the fact-checker:** LEDGER-CHANGED now lists 46 rows.
