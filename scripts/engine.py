@@ -38,7 +38,7 @@ GUIDE = ROOT / 'channel/CONTENT_GUIDE.md'
 SETTINGS = ROOT / 'ops/engine.json'
 BOARD = CONTENT / 'BOARD.md'
 COSTS = ROOT / 'sessions/costs.csv'
-DEFAULTS = dict(wip_limit=2, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=5, formula_share_warn=0.5, channel_created=False,
+DEFAULTS = dict(wip_limit=2, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=7, formula_share_warn=0.5, channel_created=False,
                 start_without_asking=False, next_topic_asked='', last_policy_check='', policy_check_every_days=60, last_demand_scan='', demand_scan_every_days=31)
 ALBERT = re.compile(r"\*\*Albert|Albert's (final )?yes|by Albert\b", re.I)
 ASKED = re.compile(r'\(asked[^)]*\)', re.I)

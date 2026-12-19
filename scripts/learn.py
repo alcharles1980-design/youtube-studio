@@ -409,7 +409,8 @@ def resolved_on(i):
         if len(parts) >= 2 and parts[0].upper() == i.upper(): dates.append(parts[2] if len(parts) > 2 and re.match(r"\d{4}-\d\d-\d\d", parts[2]) else "0000-00-00")
     return max(dates) if dates else None
 for tasks, texts, ids, by_words, rids in sorted(clusters, key=lambda c: -len(c[0])):
-    fixed = [resolved_on(i) for i in ids if resolved_on(i)]
+    # 18 Dec 2026: a NEW-only cluster (no flaw id) could never be resolved; a RESOLVED line '- NEW:<retro id> :: <where> :: <date>' naming any of its retros now counts
+    fixed = [resolved_on(i) for i in list(ids) + [f"NEW:{r}" for r in rids] if resolved_on(i)]
     since = max(fixed) if fixed else None                       # a lesson with a recorded fix counts only what happened AFTER the fix
     n_tasks = len({t for t in tasks if since is None or t[1] > since})
     if n_tasks >= (1 if since else 2):
