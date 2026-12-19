@@ -24,3 +24,4 @@
 - [ ] 2026-12-15 · builder: scripts/approve.py record should close the matching question in ops/asks.yaml and ask should write its asked date (final verifier, medium) -> evals/INBOX.md i030 _(process/setup-review, claude-fable-5-2)_
 - [ ] 2026-12-15 · builder: split channel/SCRIPT_FLAWS.md by stage and make `engine.py brief` name sections, so a specialist reads its stage and not 12,000 to 21,000 words (the reading load did not shrink in this review) -> evals/INBOX.md i031 _(process/setup-review, claude-fable-5-2)_
 - [x] 2026-12-17 · render-engineer: never stop a render by killing render_video.py alone; use render_video.py --stop WORK (PILOT_LESSONS 70) -> evals/INBOX.md i032 _(video/nvidia-jensen-huang, claude-opus-5-5)_ (done: i032 check)
+- [ ] 2026-12-19 · contract_check FAILs PICTURES while parts are unjoined; step_done --add keeps another agent's unfinished file out of a commit -> evals/INBOX.md i087 _(ops/fast-pipeline, unknown)_

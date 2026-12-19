@@ -122,6 +122,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-18 · his yes on the gate-4 rounds box blocked the never-run viewer test: a decision on one review kind must not close another kind of the same section _(fix/accept-scope-and-live-handover, unknown)_
 - 2026-12-18 · after the round limit, every one-line fix made the scorecard stale and the voice gate demanded another scored round: acceptance must be honoured by the gate, with a current fact review as the guard _(fix/scorecard-honours-acceptance, unknown)_
 - 2026-12-19 · a push-per-step rule plus a check run on every branch push used ~1,090 Actions minutes in two days on a private repo: check where a new frequent action triggers paid work before adopting it _(ops/actions-minutes, unknown)_
+- 2026-12-19 · NEW: a check copy that holds status.md carries Albert's words under another folder name; approve.py check (pre-commit) then blocks every commit. Copy only what the checks read; approve.py skips content/zz-* _(ops/fast-pipeline, unknown)_
+- 2026-12-19 · NEW: the voice stage depended on the screens: any spec.py edit made the fact review stalescreen, which un-accepted the scorecard and refused the voice. A scorecard Albert accepted now stays current when only the screens moved _(ops/fast-pipeline, unknown)_
+- 2026-12-19 · NEW: a body-only joined-passage file was compared with the whole script from word 0 and refused; it is now checked against the lines.json rows it joins (never pass it with full_row) _(ops/fast-pipeline, unknown)_
+- 2026-12-19 · NEW: two pick_takes halves (3.2 GB each) plus a repo test run on the 8 GB machine: the kernel killed a process. Check free -m before heavy work beside a pick _(ops/fast-pipeline, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
