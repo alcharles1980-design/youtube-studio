@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 259. Left out on purpose: 3. Could not place: 0.
+Rules: 260. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -253,7 +253,7 @@ Rules: 259. Left out on purpose: 3. Could not place: 0.
 - (none placed)
 
 ## 12. Publish and learn (process phases 6-7)
-(key `publish`; 10 rules)
+(key `publish`; 11 rules)
 - Results (analyst): numbers logged with scoreboard.py add, report read; each retention drop tied ... -> AS:[Every stage: what]
 - Closes with what to watch next, or the ... -> CL:[Ending and after]
 - Asks one specific question for the comments -> CL:[Ending and after]
@@ -264,6 +264,7 @@ Rules: 259. Left out on purpose: 3. Could not place: 0.
 - After upload: audience still "not made for kids" ... -> CL:[Ending and after]
 - Numbers logged at 48 hours, 7 days and ... -> CL:[Ending and after]
 - no step was changed. Across videos, the project-manager ... -> PP:[Phase 7. Learn]
+- 45 ET: "comprehensively review these processes and optimize ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
 (key `every`; 42 rules)

@@ -182,9 +182,9 @@ Two conditions before any unattended run is switched on: the brakes must be comm
 
 ## 10. Faster production: parallel work (added 19 Dec 2026; Albert, 04:45 ET: "comprehensively review these processes and optimize them starting from now"; tested on the SpaceX body)
 Nothing here relaxes a gate, a check, a brake or an approval: the same checks run, more of them at the same time.
-- **Pictures in parts.** The lead art-director writes `visuals/spec.py`'s header (helpers, constants), `visuals/parts/README.md` (each part's body
+- **Pictures in parts.** The lead art-director writes `visuals/spec.py`'s header (helpers, constants), `content/<folder>/visuals/parts/README.md` (each part's body
   indexes, its background allowance, the house rules) and the backgrounds and charts; three or four art-directors then each write one
-  `visuals/parts/NN_name.py` (`RANGE = (first, last)`, `ENTRIES = [...]`), checking it alone with `python3 scripts/spec_join.py check content/<folder> NN`
+  `content/<folder>/visuals/parts/NN_name.py` (`RANGE = (first, last)`, `ENTRIES = [...]`), checking it alone with `python3 scripts/spec_join.py check content/<folder> NN`
   and looking at `python3 scripts/spec_join.py stills content/<folder> NN`. The lead joins them with `python3 scripts/spec_join.py join content/<folder>`
   (one literal SPEC; the part files go). Until then `contract_check` FAILs PICTURES: every check reads spec.py's text. SpaceX: four parts in about
   six minutes, against an hour or more for one art-director.

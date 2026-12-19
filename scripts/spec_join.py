@@ -25,9 +25,10 @@ Why one spec.py at the end: every check reads spec.py's TEXT (versions.py's Scre
 fact_diff.py's on-screen words; review_pack.py; evals.py). A part left unjoined would be a screen no check reads, so contract_check
 FAILs PICTURES while any part file is left in visuals/parts/.
 """
-import ast, datetime, io, json, os, pathlib, re, runpy, shutil, subprocess, sys, tokenize
+import ast, io, json, os, pathlib, re, runpy, shutil, subprocess, sys, tokenize
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts')); import clock  # noqa: E402  (the repo's one clock: tests/test_clock_use.py)
 PART_GLOB = '[0-9][0-9]_*.py'
 MARK = '# ==== BODY PICTURE PLAN: joined by scripts/spec_join.py'
 
@@ -274,7 +275,7 @@ def cmd_join(v, dry):
             nxt = max(nxt, b + 1)
         if nxt != len(cnt): errs.append(f'the parts end at body index {nxt - 1}, but the body has {len(cnt)} paragraphs (0-{len(cnt) - 1}): a part is missing')
     if errs: die('not joined; fix these first:\n  ' + '\n  '.join(errs), 1)
-    got.sort(key=lambda g: g[2][0]); day = datetime.date.today().isoformat()
+    got.sort(key=lambda g: g[2][0]); day = clock.today().isoformat()
     body = [f'{MARK} on {day} from visuals/parts/ ({len(got)} parts, {len(cnt)} entries). Edit this file from now on;',
             '#      the part files are in git history (git log --diff-filter=D -- visuals/parts/). ====', '']
     for f, nn, (a, b), ents, own in got:
