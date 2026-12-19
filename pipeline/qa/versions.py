@@ -232,6 +232,17 @@ def review_status(folder, key='fact_review'):
         state = 'stalebrief'; snote = f'the three promises in brief.md changed after this viewer test (Brief sha {bsh.group(1)}, now {brief_sha(folder)}): put the reworded promise to Albert as one line, then run the viewer test again'
     elif k == 'value_review' and state == 'current' and not bsh: snote = snote or 'no "Brief sha:" line: an old viewer test, so nobody can tell which promises it was given'
     v, note = verdict(k, text)
+    # 18 Dec 2026 (Albert, 22:13 ET, "Yes" to: accept the script once the round limit is used, and let the voice check honour that when the
+    # last score was 85+ and every later change passed a fact check): a stale scorecard that PASSED counts as current ('current-accepted')
+    # when his recorded yes on the gate-4 rounds box decides the cold review AND the fact review of the script as it is now is current and PASS.
+    if k == 'scorecard' and state == 'stale' and v is True:
+        try:
+            d = engine.gate_decision(folder, '4'); fr = review_status(folder, 'fact_review')
+            if d['accepted'] and 'cold' in d.get('decided', []) and fr['state'] == 'current' and fr['verdict'] is True:
+                state = 'current-accepted'
+                snote = f"scorecard read script {stamp}, not the script now ({now}); Albert accepted the script ({d['word']['date']}: \"{d['word']['words'][:60]}\") after the round limit, and the fact review of the script now ({fr['file'].name}) is current and PASS"
+        except Exception as e:
+            snote = f'acceptance not checked: {e}'
     return dict(file=f, state=state, scope=scope, parent=parent, screen_stamp=screen_stamp, screen_now=screen_now, note=snote, spoken_stamp=spoken_stamp, spoken_now=snow, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
                 blob=b.group(1).lower() if b else None, verdict=v, verdict_note=note)
 
@@ -500,7 +511,7 @@ def main(a):
         if s['state'] == 'none': print(f'{key}: no file in audits/'); bad += 1; continue
         print(f"{key}: {s['file'].name}: {s['state'].upper()} (stamp {s['stamp'] or '-'}, script now {s['now']}; claims stamp {s['claims_stamp'] or '-'}, now {s['claims_now']}; revision {s['revision'] or '-'}); verdict: {s['verdict_note'] or '-'} -> "
               + {True: 'PASS', False: 'NOT A PASS', None: 'NOT FOUND'}[s['verdict']])
-        bad += s['state'] not in ('current', 'current-spoken') or s['verdict'] is not True
+        bad += s['state'] not in ('current', 'current-spoken', 'current-accepted') or s['verdict'] is not True
         if s['note']: print('  NOTE: ' + s['note'])
         if key == 'fact_review' and (s['blob'] or s['revision']):
             ids, note = ledger_changed(folder, s['revision'], s['blob'])
