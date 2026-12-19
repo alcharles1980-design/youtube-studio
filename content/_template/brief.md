@@ -17,7 +17,7 @@
 - **Our own research (optional; Albert, 14 Dec 2026):** <a result from the research lab (its EXP number), or a study run for this video: copy `templates/video_study.md` to `research/study.md` and write the question and method BEFORE the result; rules in `data/SOURCES.md`, "Our own research">
 - **Two things the top videos got wrong, skipped or rushed (rule R4):** <1> · <2>
 - **Realistic AI footage?** yes/no (yes = tick YouTube's altered/synthetic box)
-- **Budget:** $ (above $1 a run needs Albert's OK)
+- **Budget:** $ (above $3 a run needs Albert's OK; $1 until 19 Dec 2026)
 
 ## Facts and sources
 The facts live in `claims.yaml` (the claims ledger), each with its source. This table is only for leads not yet checked.

@@ -18,7 +18,7 @@ evals/gate_log.csv (column report_sha256) and contract_check counts a report onl
   python3 scripts/review.py save KIND content/<folder> [--sha HEX]
       Checks the report the reviewer wrote at the launch record's path: the stamp block as launched, the headings in pipeline/qa/report_headings.json (a part cut
       out is refused; "Findings: N" equals the numbered findings), the verdict line, no MISSING INPUTS, no written form of Albert's word (his word comes only through
-      approve.py), and that nothing else changed since launch (the working tree, the commits since launch HEAD, git-ignored files under the video folder). Then logs the
+      approve.py), and that nothing the review reads changed since launch (the video's files outside audits/ and handoff/, channel/, pipeline/qa/; the working tree, the commits since launch HEAD, git-ignored files under the video folder; 19 Dec 2026: other changes are listed, not rejected, so production and reviews can run side by side). Then logs the
       round with the report's sha256, files the "Suggestion:" line, and prints PASS, FIX FIRST or NEEDS ALBERT. A report that fails a check is moved to
       audits/_rejected/, is logged as a rejected round, and counts as a round. --sha: the first characters of the sha256 the reviewer reported; save refuses on a mismatch.
   python3 scripts/review.py status content/<folder>      rounds, newest report and pending launches for every kind
@@ -207,6 +207,26 @@ def run_tool(tool, folder, label, date, args):
     return write_output(out, body), ''
 
 
+def cut_frames(cut, outdir):
+    """Stills of the cut every 0.5 s on labelled sheets of 12, made by the launcher so the reviewer needs no shell (19 Dec 2026: the opening
+    reviewer, which has no shell, could not take stills from the cut). -> the sheet paths, in time order."""
+    outdir.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(cut), '-vf', 'fps=2,scale=480:-2', '-q:v', '4', str(outdir / 'f_%04d.jpg')], capture_output=True, text=True, timeout=600)
+    fs = sorted(outdir.glob('f_*.jpg'))
+    if r.returncode or not fs: die('could not take stills from the cut (ffmpeg): ' + (r.stderr.strip()[-200:] or 'no frames'))
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.load_default(size=26) if hasattr(ImageFont, 'load_default') else None
+    sheets = []
+    for n in range(0, len(fs), 12):
+        tiles = [(f, Image.open(f)) for f in fs[n:n + 12]]; w, h = tiles[0][1].size
+        img = Image.new('RGB', (w * 4, h * 3), 'white')
+        for k, (f, t) in enumerate(tiles):
+            img.paste(t, ((k % 4) * w, (k // 4) * h))
+            ImageDraw.Draw(img).text(((k % 4) * w + 6, (k // 4) * h + 4), f'{(int(f.stem[2:]) - 1) * 0.5:.1f} s', fill='red', font=font, stroke_width=3, stroke_fill='white')
+        sh = outdir / f'cut_every_0.5s_{n // 12:02d}.jpg'; img.save(sh, quality=85); sheets.append(str(sh))
+    return sheets
+
+
 # ---------- launch ----------
 def parse_flags(a):
     args, pos, i = {'attach': []}, [], 0
@@ -332,7 +352,8 @@ def launch(kind, folder, args):
                agent=k['agent'], log_agent=k['log_agent'], section=k['label'], stamp=versions.stamp_block(folder, kind, scope, parent), scope=scope, parent=parent,
                frozen=(str(frozen / rel(folder)) if frozen else None), script_sha=versions.sha(folder / 'script.md'), script_blob=blob,
                tools=tools, attach=[str(pathlib.Path(a).resolve()) for a in args['attach']], cut=(str(pathlib.Path(args['cut']).resolve()) if args.get('cut') else None),
-               head=head_sha(), tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None))
+               head=head_sha(), tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None),
+               frames=(cut_frames(pathlib.Path(args['cut']).resolve(), pathlib.Path('/tmp/review') / rid / 'frames') if args.get('cut') else []))
     recf = audits(folder) / '_launch' / (rpath.stem + '.json'); recf.parent.mkdir(parents=True, exist_ok=True)
     recf.write_text(json.dumps(rec, indent=2))
     print(brief(rec, folder))
@@ -355,10 +376,11 @@ def brief(rec, folder):
     L += [f'   - {n}: {p}' for n, p in rec['tools'].items()] or ['   - (this review needs no tool output)']
     for a in rec['attach']: L.append(f'   - attached: {a}')
     if rec['cut']: L.append(f'   - the opening cut: {rec["cut"]}')
+    for f in rec.get('frames') or []: L.append(f'   - stills of the cut every 0.5 s (Read each sheet): {f}')
     heads = ', '.join(f'"{h}"' for h in req['headings'])
     L += ['', f'4. Put your verdict on its own line at the start of a line: {k["verdict"]}. Add "Suggestion: <one idea that would make the next review or the checks better>" as a last line.',
-          f'   Your report has a heading for each of: {heads} (a line starting with ## and the name).' + (' Number every finding 1., 2., ... and put the line "Findings: N" (N = how many) after them.' if req.get('findings_line') else ''),
-          f'5. Write your full report yourself to {rec["report"]} and change nothing else. `review.py save` rejects the review if any other file changed.',
+          f'   Your report has a heading for each of: {heads} (a line starting with ## and the name).' + (' Number every finding 1., 2., ... and put the line "Findings: N" after them (N = ALL numbered findings, of every class), then the line "REAL: N" (how many of them are REAL).' if req.get('findings_line') else ''),
+          f'5. Write your full report yourself to {rec["report"]} and change nothing else. `review.py save` rejects the review if a file it reads changed while you read (other work beside it is only noted).',
           '6. If any input above is missing or cannot be read: stop, write the stamp block and then the line "MISSING INPUTS: <what>", give NO score and NO verdict.',
           '7. Your reply to the caller is at most ten lines: the verdict, the score, the path.', '',
           f'Then the showrunner runs: python3 scripts/review.py save {rec["kind"]} content/{folder.name}']
@@ -368,6 +390,9 @@ def brief(rec, folder):
 
 # ---------- save ----------
 def count_real(text):
+    # 19 Dec 2026: the brief asks for a line "REAL: N"; when it is there it wins (the heuristics below miscounted 3/2/0 as 4/0/2 on 18-19 Dec)
+    said = re.findall(r'^[^\w\n]*REAL:\s*(\d+)\b', text, re.M)
+    if said: return int(said[-1])
     head = '\n'.join(text.splitlines()[:25])
     m = re.search(r'(\d+)\s*REAL\b', head) or re.search(r'REAL\s*\((\d+)\)', head)
     if m: return int(m.group(1))
@@ -484,7 +509,19 @@ def save(kind, folder, args=None):
         dg = versions.git('diff', '--name-only', rec['head'], 'HEAD', cwd=ROOT)
         if dg.returncode: reject(rec, rpath, 'git cannot compare the launch commit with HEAD: ' + dg.stderr.strip()[:100], folder)
         changed |= {p for p in dg.stdout.splitlines() if p and not ok(p)}
-    if changed: reject(rec, rpath, 'something other than the report changed since launch (in the working tree or in a commit): ' + ', '.join(sorted(changed)[:6]) + (' ...' if len(changed) > 6 else '') + '. A reviewer writes its report and nothing else.', folder)
+    # 19 Dec 2026 (Albert: "comprehensively review these processes and optimize them"): reviews and production now run side by side, so only a
+    # change to what a review READS rejects it: the video's files that this kind reads (text files and research/ for every kind; visuals/
+    # (not visuals/parts/, drafts until joined) and voice/ for the pictures and opening reviews; the package for compliance), the rule
+    # pages (channel/) and the review prompts and checks (pipeline/qa/). Anything else (memory/, evals/, learning/, sessions/, the
+    # board, another video's folder, the scripts) is listed as a NOTE and does not reject. The script, ledger and screens are pinned by the stamp.
+    vid = rel(folder) + '/'
+    text_reads = ('script.md', 'claims.yaml', 'brief.md', 'outline.md', 'metadata.json', 'research/')
+    reads = {'pictures': text_reads + ('visuals/', 'voice/'), 'opening': text_reads + ('visuals/', 'voice/'),
+             'compliance': text_reads + ('packaging.md', 'thumbnail/', 'visuals/')}.get(kind, text_reads)
+    guarded = lambda p: (p.startswith(vid) and p[len(vid):].startswith(reads) and not p.startswith(vid + 'visuals/parts/')) or p.startswith(('channel/', 'pipeline/qa/'))
+    others = sorted(p for p in changed if not guarded(p)); changed = {p for p in changed if guarded(p)}
+    if changed: reject(rec, rpath, 'something this review reads changed since launch (the video\'s files, channel/ or pipeline/qa/, in the working tree or in a commit): ' + ', '.join(sorted(changed)[:6]) + (' ...' if len(changed) > 6 else '') + '. A reviewer writes its report and nothing else; launch it again on the current files.', folder)
+    if others: print('NOTE: other files changed while the review ran (work beside it, not read by it; not a rejection): ' + ', '.join(others[:6]) + (' ...' if len(others) > 6 else ''))
     ig_old, ig_now = rec.get('ignored') or {}, ignored_listing(folder)
     ig = sorted(p for p in set(ig_old) | set(ig_now) if ig_old.get(p) != ig_now.get(p))
     if ig: reject(rec, rpath, 'a git-ignored file under the video folder changed since launch (git does not see these): ' + ', '.join(ig[:6]) + (' ...' if len(ig) > 6 else ''), folder)

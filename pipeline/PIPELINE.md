@@ -1,6 +1,6 @@
 # Production pipeline: topic → uploaded video
 
-Every stage runs inside Claude. Costs are per video; anything above $1 a run needs Albert's OK first.
+Every stage runs inside Claude. Costs are per video; anything above $3 a run (Albert, 19 Dec 2026; it was $1) needs Albert's OK first.
 **The order of work is `channel/PRODUCTION_PROCESS.md` and the gates are `channel/QUALITY_STANDARD.md`: where a row below
 differs, they win. This page lists the tool and the cost of each stage.** Running the stages continuously: `channel/ENGINE.md`.
 

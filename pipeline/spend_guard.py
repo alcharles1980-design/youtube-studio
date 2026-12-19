@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """The ONE money guard for every paid job (final fixes G14, G15, G16; 15 Dec 2026). Albert's rule: "A compute run that costs up to $1 may go ahead. Anything above $1:
-state the cost and wait for approval."
+state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update the limit to $3 going forward": the limit is ops/engine.json run_limit_usd (now $3).
 
   worst case of a run = price per hour x timeout x jobs (a job with no timeout is refused: nothing bounds its cost).
   A run needs a RECORDED approval when
-    - its worst case is above $1.00, or
+    - its worst case is above the per-run limit (ops/engine.json run_limit_usd: $3 from 19 Dec 2026; $1 before), or
     - this launch's worst case added to what sessions/costs.csv already logs for the video, or for the month, would pass a budget in ops/engine.json
-      (video_budget_usd, month_budget_usd): many launches under $1 are not unlimited.
+      (video_budget_usd, month_budget_usd): many launches under the limit are not unlimited.
   The logged spend is read by scripts/engine.py's own functions (video_spend, month_spend): one way of counting, and no environment variable or flag can point it at
   another file. The three numbers are always printed: logged for the video, logged for the month, this launch's worst case.
   A recorded approval is a row of memory/APPROVALS.md for THIS video, answered yes, dated today or yesterday (scripts/clock.py), whose box text names a spend ($) at or above
@@ -17,7 +17,15 @@ usage (a check, never starts anything): python3 pipeline/spend_guard.py FLAVOR T
 import datetime, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-LIMIT = 1.00
+def _run_limit():
+    """Albert's per-run limit (19 Dec 2026, 05:02 ET: "Update the limit to $3 going forward"; it was $1): ops/engine.json run_limit_usd, read
+    through scripts/engine.py settings() like the budgets (its DEFAULTS hold the same $3). One number for every launcher; no environment override."""
+    import engine
+    try: v = float(engine.settings()['run_limit_usd'])
+    except (ValueError, KeyError, TypeError) as e: raise SystemExit(f'REFUSED: ops/engine.json run_limit_usd is not a number ({type(e).__name__}): the money guard needs Albert\'s per-run limit')
+    if v <= 0: raise SystemExit(f'REFUSED: ops/engine.json run_limit_usd is {v}: it must be above 0')
+    return v
+LIMIT = _run_limit()
 PRICE_H = {'t4-small': 0.40, 'a100-large': 2.50}        # Hugging Face Jobs, dollars an hour (a100-large: the lead's figure, about $2.50)
 MAX_TIMEOUT = 4 * 3600
 

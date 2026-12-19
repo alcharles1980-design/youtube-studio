@@ -207,6 +207,9 @@ def build_session_md(f, notes):
         L += ['## Videos (from each status.md through scripts/engine.py)'] + [vline(x) for x in f['videos']] + ['']
         L += ['## Blockers / needs Albert (what blocks work now first; from ops/asks.yaml and the status pages)'] + [f'- {x}' for x in waiting_lines(f, 3)]
     bs = branch_stops(f)
+    # (17 Dec 2026) a STOP whose video already shows "HELD by a STOP" with its reason in the Videos list above is not printed twice,
+    # so a third video in production keeps the notes heading inside NOTES_LINE_MAX
+    if not v: bs = [m for m in bs if not any(x['held'] and m.startswith(x['folder']) for x in f['videos'])]
     if bs: L += ['', '## STOP brakes (python3 scripts/engine.py check)'] + [f'- {short(m, 220)}' for m in bs[:2]]
     if v: L += ['', 'Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).']
     else:
@@ -522,7 +525,7 @@ def show(fetch=False, branch=None, bundle=False):
     L.append('WARNINGS')
     L += [f'- {short(w, 160)}' for w in W]
     L += ['NEVER', '- upload or publish anything;', "- tick a box or write a word of Albert's except through scripts/approve.py, with his exact words;",
-          '- run a paid job above $1 without a recorded approval;', '- edit .claude/settings.json or .claude/CLAUDE.md.']
+          f"- run a paid job above ${engine.settings()['run_limit_usd']:g} without a recorded approval;", '- edit .claude/settings.json or .claude/CLAUDE.md.']
     L.append('THEN READ: AGENTS.md; channel/AGENT_STANDARDS.md; the video\'s content/<folder>/status.md. Rules, not state.')
     if len(L) > 60: L = L[:59] + ['(cut at 60 lines; the full lists are in ops/asks.yaml and content/BOARD.md)']
     print('\n'.join(L))
