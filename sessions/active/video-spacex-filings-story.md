@@ -24,7 +24,7 @@ Status: blocked
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
-Next step: save the reviews when they hand back: python3 scripts/review.py save fact content/2026-12-17-spacex-filings-story ; python3 scripts/review.py save pictures content/2026-12-17-spacex-filings-story ; then, on a fact PASS, launch the voice retake (content/2026-12-17-spacex-filings-story/drafts/retake_plan_3r.md, retake_3s_lines.json, --timeout 1500)
+Next step: save the reviews when they hand back (python3 scripts/review.py save fact|pictures content/2026-12-17-spacex-filings-story); then WAIT for Albert's rounds word (ops/asks.yaml spacex-viewer-round-8) before the voice retake (voice/retake_3t_lines.json, --timeout 1500)
 Objective: build a faceless YouTube channel business
 Current task: SpaceX: finish the body under the parallel process (draft 3s: fact PASS r23; pictures r4 running; voice retake of 7 passages waits on Albert's rounds decision)
 (Notes that the engine cannot tell the next AI: facts about the subject, what a reviewer found, what must not be done. Everything above this heading is rewritten by `python3 scripts/state.py write` from the status page; where the two disagree, the status page wins.)

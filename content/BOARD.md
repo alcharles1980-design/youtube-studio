@@ -109,7 +109,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 
 To prepare and send to him next (not asked yet):
 - `2026-12-17-spacex-filings-story`: Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard 85+ and fact integrity PASS; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure written here) Albert (18 Dec 2026, no): "Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rule of 5 review rounds without my additional approval" Albert (18 Dec 2026): "I accept draft 3H, and you can film an opening clip for me." Albert (18 Dec 2026, no): "Change the rule you can do 7 rounds without my go ahead automatically" Albert (18 Dec 2026): "Yes"
-- (later, in order: 18 more approval(s) of his on the videos above; each video's `status.md` lists them)
+- (later, in order: 19 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 
 ## Next topics (launch order, `channel/CONTENT_GUIDE.md` section 6): 14 not started
