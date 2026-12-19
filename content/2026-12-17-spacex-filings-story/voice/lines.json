@@ -635,9 +635,17 @@
 "p": 38,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Q3 2026 SALES $14.6B, UP 161% FROM $5.6B; the opening's three bars return, ROCKETS 12%, STARLINK 36%, AI 52%; each bar opens into its lines, Q3 2026: ROCKETS = LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B / STARLINK = CONSUMER $3.1B + BUSINESS AND GOVERNMENT (INCL. PHONE SERVICE) $2.1B; SMALL PRINT: INCLUDES $0.77B OF STARLINK KITS (THE DISH) / AI = ADS ON X $0.54B + COMPUTING, SUBSCRIPTIONS, GROK AND CURSOR $7.0B. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3.",
+"vis": "Q3 2026 SALES $14.6B, UP 161% FROM $5.6B; the opening's three bars return, ROCKETS 12%, STARLINK 36%, AI 52%; with the second sentence each bar opens into its lines, Q3 2026, held through that sentence (about 6-8 s): ROCKETS = LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B / STARLINK = CONSUMER $3.1B + BUSINESS AND GOVERNMENT (INCL. PHONE SERVICE) $2.1B (keep the phone words: R14, c136's footnote); SMALL PRINT under both Starlink lines, not one: INCLUDES $0.77B OF DISH KITS (the 10-Q does not split them between the two lines, c137) / AI = ADS ON X $0.54B + COMPUTING, SUBSCRIPTIONS, GROK AND CURSOR $7.0B. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3.",
 "text": "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest.",
 "say": "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest."
+},
+{
+"p": 38,
+"s": 1,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Q3 2026 SALES $14.6B, UP 161% FROM $5.6B; the opening's three bars return, ROCKETS 12%, STARLINK 36%, AI 52%; with the second sentence each bar opens into its lines, Q3 2026, held through that sentence (about 6-8 s): ROCKETS = LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B / STARLINK = CONSUMER $3.1B + BUSINESS AND GOVERNMENT (INCL. PHONE SERVICE) $2.1B (keep the phone words: R14, c136's footnote); SMALL PRINT under both Starlink lines, not one: INCLUDES $0.77B OF DISH KITS (the 10-Q does not split them between the two lines, c137) / AI = ADS ON X $0.54B + COMPUTING, SUBSCRIPTIONS, GROK AND CURSOR $7.0B. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3.",
+"text": "Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads on X and AI services.",
+"say": "Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads on X and AI services."
 },
 {
 "p": 39,
@@ -691,7 +699,7 @@
 "p": 42,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card under the cash bar: CASH, NOT PROFIT: INCLUDES MONEY CUSTOMERS PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
+"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card at the right, beside the building bar: CASH, NOT PROFIT: INCLUDES MONEY PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
 "text": "Building was a different matter, and the third quarter on its own shows how different.",
 "say": "Building was a different matter, and the third quarter on its own shows how different."
 },
@@ -699,7 +707,7 @@
 "p": 42,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card under the cash bar: CASH, NOT PROFIT: INCLUDES MONEY CUSTOMERS PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
+"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card at the right, beside the building bar: CASH, NOT PROFIT: INCLUDES MONEY PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
 "text": "By our arithmetic, its spending on building ran about 10 billion dollars ahead of the cash its operations produced that quarter.",
 "say": "By our arithmetic, its spending on building ran about ten billion dollars ahead of the cash its operations produced that quarter."
 },
@@ -707,7 +715,7 @@
 "p": 42,
 "s": 2,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card under the cash bar: CASH, NOT PROFIT: INCLUDES MONEY CUSTOMERS PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
+"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card at the right, beside the building bar: CASH, NOT PROFIT: INCLUDES MONEY PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
 "text": "That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out.",
 "say": "That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out."
 },
@@ -747,7 +755,7 @@
 "p": 45,
 "s": 0,
 "sec": "Chapter 6: What SpaceX says it is building",
-"vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); segment bars small below: ROCKETS +2%, STARLINK +57%, AI 4.8x. Source: SpaceX Q3 2026 10-Q and release; our sums.",
+"vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); no segment bars (not drawn since draft 3s; each business's Q3 sales are at the line on the third quarter's sales). Source: SpaceX Q3 2026 10-Q and release; our sums.",
 "text": "The spending was racing ahead, but so were sales.",
 "say": "The spending was racing ahead, but so were sales."
 },
@@ -755,7 +763,7 @@
 "p": 45,
 "s": 1,
 "sec": "Chapter 6: What SpaceX says it is building",
-"vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); segment bars small below: ROCKETS +2%, STARLINK +57%, AI 4.8x. Source: SpaceX Q3 2026 10-Q and release; our sums.",
+"vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); no segment bars (not drawn since draft 3s; each business's Q3 sales are at the line on the third quarter's sales). Source: SpaceX Q3 2026 10-Q and release; our sums.",
 "text": "Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion.",
 "say": "Over the first three quarters of twenty twenty-six, they almost doubled against the same months a year before, from thirteen point seven billion dollars to twenty-seven point one billion."
 },
@@ -763,7 +771,7 @@
 "p": 45,
 "s": 2,
 "sec": "Chapter 6: What SpaceX says it is building",
-"vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); segment bars small below: ROCKETS +2%, STARLINK +57%, AI 4.8x. Source: SpaceX Q3 2026 10-Q and release; our sums.",
+"vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); no segment bars (not drawn since draft 3s; each business's Q3 sales are at the line on the third quarter's sales). Source: SpaceX Q3 2026 10-Q and release; our sums.",
 "text": "Spending on building, though, grew much faster than that.",
 "say": "Spending on building, though, grew much faster than that."
 },
@@ -939,7 +947,7 @@
 "p": 53,
 "s": 0,
 "sec": "Chapter 7: Good news, then what could go wrong",
-"vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then a subscriber line rising beside MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026). Source: SpaceX Q3 2026 release.",
+"vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then three bars, STARLINK'S MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026); no subscriber line (the voice says the subscribers grew, with no figure). Source: SpaceX Q3 2026 release.",
 "text": "Two softer spots show up in the latest results.",
 "say": "Two softer spots show up in the latest results."
 },
@@ -947,7 +955,7 @@
 "p": 53,
 "s": 1,
 "sec": "Chapter 7: Good news, then what could go wrong",
-"vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then a subscriber line rising beside MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026). Source: SpaceX Q3 2026 release.",
+"vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then three bars, STARLINK'S MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026); no subscriber line (the voice says the subscribers grew, with no figure). Source: SpaceX Q3 2026 release.",
 "text": "SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025.",
 "say": "SpaceX made thirty-five launches in the third quarter of twenty twenty-six, down from forty-four in the same quarter of twenty twenty-five."
 },
@@ -955,7 +963,7 @@
 "p": 53,
 "s": 2,
 "sec": "Chapter 7: Good news, then what could go wrong",
-"vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then a subscriber line rising beside MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026). Source: SpaceX Q3 2026 release.",
+"vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then three bars, STARLINK'S MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026); no subscriber line (the voice says the subscribers grew, with no figure). Source: SpaceX Q3 2026 release.",
 "text": "And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
 "say": "And while Starlink kept adding consumer subscribers, each one paid less on average than a year before."
 },
@@ -1003,7 +1011,7 @@
 "p": 57,
 "s": 0,
 "sec": "Payoff",
-"vis": "The opening counter returns small in a corner; four panels light in turn: MUSK AND PRIVATE INVESTORS, FROM 2002 / NASA, MILESTONE BY MILESTONE, 2006-2012 / STARLINK'S CUSTOMERS / SHAREHOLDERS AND BOND BUYERS, FROM JUNE 2026. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release and 10-Q; 8-K 26 Jun 2026; our sums.",
+"vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "So who has paid for SpaceX?",
 "say": "So who has paid for SpaceX?"
 },
@@ -1011,7 +1019,7 @@
 "p": 57,
 "s": 1,
 "sec": "Payoff",
-"vis": "The opening counter returns small in a corner; four panels light in turn: MUSK AND PRIVATE INVESTORS, FROM 2002 / NASA, MILESTONE BY MILESTONE, 2006-2012 / STARLINK'S CUSTOMERS / SHAREHOLDERS AND BOND BUYERS, FROM JUNE 2026. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release and 10-Q; 8-K 26 Jun 2026; our sums.",
+"vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery.",
 "say": "First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery."
 },
@@ -1019,7 +1027,7 @@
 "p": 57,
 "s": 2,
 "sec": "Payoff",
-"vis": "The opening counter returns small in a corner; four panels light in turn: MUSK AND PRIVATE INVESTORS, FROM 2002 / NASA, MILESTONE BY MILESTONE, 2006-2012 / STARLINK'S CUSTOMERS / SHAREHOLDERS AND BOND BUYERS, FROM JUNE 2026. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release and 10-Q; 8-K 26 Jun 2026; our sums.",
+"vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "After that came the millions paying for Starlink.",
 "say": "After that came the millions paying for Starlink."
 },
@@ -1027,7 +1035,7 @@
 "p": 57,
 "s": 3,
 "sec": "Payoff",
-"vis": "The opening counter returns small in a corner; four panels light in turn: MUSK AND PRIVATE INVESTORS, FROM 2002 / NASA, MILESTONE BY MILESTONE, 2006-2012 / STARLINK'S CUSTOMERS / SHAREHOLDERS AND BOND BUYERS, FROM JUNE 2026. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release and 10-Q; 8-K 26 Jun 2026; our sums.",
+"vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "Since June 2026, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds.",
 "say": "Since June twenty twenty-six, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds."
 },
@@ -1035,7 +1043,7 @@
 "p": 57,
 "s": 4,
 "sec": "Payoff",
-"vis": "The opening counter returns small in a corner; four panels light in turn: MUSK AND PRIVATE INVESTORS, FROM 2002 / NASA, MILESTONE BY MILESTONE, 2006-2012 / STARLINK'S CUSTOMERS / SHAREHOLDERS AND BOND BUYERS, FROM JUNE 2026. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release and 10-Q; 8-K 26 Jun 2026; our sums.",
+"vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference.",
 "say": "With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference."
 },

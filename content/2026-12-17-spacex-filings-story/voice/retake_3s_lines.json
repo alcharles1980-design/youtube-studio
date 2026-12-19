@@ -13,12 +13,24 @@
   "full_row": 6
  },
  {
+  "p": 36,
+  "say": "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest. Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads on X and AI services.",
+  "idx": [
+   79,
+   80
+  ],
+  "text": "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest. Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads on X and AI services.",
+  "sec": "Chapter 5: The third quarter of 2026",
+  "para": 38,
+  "full_row": 36
+ },
+ {
   "p": 40,
   "say": "Building was a different matter, and the third quarter on its own shows how different. By our arithmetic, its spending on building ran about ten billion dollars ahead of the cash its operations produced that quarter. That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out.",
   "idx": [
-   86,
    87,
-   88
+   88,
+   89
   ],
   "text": "Building was a different matter, and the third quarter on its own shows how different. By our arithmetic, its spending on building ran about 10 billion dollars ahead of the cash its operations produced that quarter. That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out.",
   "sec": "Chapter 5: The third quarter of 2026",
@@ -29,9 +41,9 @@
   "p": 45,
   "say": "SpaceX calls this its backlog. This backlog grew from twenty-eight point four billion dollars at the end of twenty twenty-five to sixty-three billion nine months later. Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship.",
   "idx": [
-   98,
    99,
-   100
+   100,
+   101
   ],
   "text": "SpaceX calls this its backlog. This backlog grew from 28.4 billion dollars at the end of 2025 to 63 billion nine months later. Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship.",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -42,9 +54,9 @@
   "p": 46,
   "say": "For the rockets, the filings point to Starship, the rocket whose research cost so much in twenty twenty-five. Starship made its first orbital flight in that same quarter, carrying a new generation of Starlink satellites. According to SpaceX, that was also Starship's first mission to bring in revenue.",
   "idx": [
-   101,
    102,
-   103
+   103,
+   104
   ],
   "text": "For the rockets, the filings point to Starship, the rocket whose research cost so much in 2025. Starship made its first orbital flight in that same quarter, carrying a new generation of Starlink satellites. According to SpaceX, that was also Starship's first mission to bring in revenue.",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -55,10 +67,10 @@
   "p": 48,
   "say": "For AI, much of the money goes into computing power on the ground, and by the end of September twenty twenty-six, SpaceX reported one point seven gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment and lease it to SpaceX. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight.",
   "idx": [
-   105,
    106,
    107,
-   108
+   108,
+   109
   ],
   "text": "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -69,8 +81,8 @@
   "p": 50,
   "say": "They also set out what could go wrong. One customer of the AI business accounted for thirty-four point five percent of SpaceX's revenue in that quarter.",
   "idx": [
-   112,
-   113
+   113,
+   114
   ],
   "text": "They also set out what could go wrong. One customer of the AI business accounted for 34.5 percent of SpaceX's revenue in that quarter.",
   "sec": "Chapter 7: Good news, then what could go wrong",
