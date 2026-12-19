@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 264. Left out on purpose: 3. Could not place: 0.
+Rules: 265. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -22,7 +22,7 @@ Rules: 264. Left out on purpose: 3. Could not place: 0.
 ## 2. Story outline (gate 1b)
 (key `outline`; 4 rules)
 - **R8** Clean structure and ending -> RU:R8 +1
-- **R14** Every company story covers how it makes ... -> RU:R14 +1
+- **R14** Every company story covers how it makes ... -> RU:R14 +2
 - Long videos 12-16 minutes (or the blueprint's range) ... (later: this page says 12-16, channel/CONTENT_GUIDE.md says 11-17; no ...) -> CL:[Body]
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
@@ -114,10 +114,11 @@ Rules: 264. Left out on purpose: 3. Could not place: 0.
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
 
 ## 4. Script cold review (gate 4)
-(key `cold-review`; 10 rules)
+(key `cold-review`; 11 rules)
 - **R11** Every script gets a cold review against ... (later: at most 3 scored rounds, then Albert decides ...) -> RU:R11 +1
 - **PL65** Three cold-review rounds (80, 83, 83) read ... [no check] -> PL:PL65
 - **PL66** A showrunner edit widened what a source ... [no check] -> PL:PL66
+- **PL84** Albert accepted the viewer test as it ... [no check] -> PL:PL84
 - Reviews (cold-reviewer, fact-checker, compliance-officer, viewer test, pictures review): 85+ and facts OK on the final draft; viewer test PASS ... -> AS:[Every stage: what]
 - Earlier: "you've missed all of this after telling ... -> AS:[Albert's corrections that]
 - Story outline (outline.md) reviewed before the script; script ... -> CL:[Rules (channel/RULES.md, from]
