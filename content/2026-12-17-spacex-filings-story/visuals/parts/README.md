@@ -1,3 +1,5 @@
+JOINED into visuals/spec.py on 2026-12-19 by scripts/spec_join.py (59 entries): edit spec.py from now on; the notes below are history.
+
 # visuals/parts: the body's picture plan, built by four art-directors in parallel (19 Dec 2026)
 
 `visuals/spec.py` (header, helpers, `SPEC = build_spec()`) joins the four files `parts/NN_name.py` in file-name order. Each part file holds:

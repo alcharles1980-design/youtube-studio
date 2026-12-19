@@ -21,7 +21,7 @@ Status: building
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
-Next step: lead art-director: python3 scripts/spec_join.py join content/content/2026-12-17-spacex-filings-story (tool from ops/fast-pipeline), then the pictures review and a fact review of the screens in parallel
+Next step: python3 scripts/review.py launch fact content/2026-12-17-spacex-filings-story --draft 3o (screens changed) and the pictures review with the hook and chapter-break sheets, in parallel with the body voice
 Objective: build a faceless YouTube channel business
 Current task: SpaceX video: opening v1 with Albert
 (Notes that the engine cannot tell the next AI: facts about the subject, what a reviewer found, what must not be done. Everything above this heading is rewritten by `python3 scripts/state.py write` from the status page; where the two disagree, the status page wins.)

@@ -60,8 +60,8 @@ def cots(stage):   # NASA $278M + $118M added = $396M (c123/c124); SpaceX $454M 
     axis(d, base); return im
 def starlink_sales(stage):   # c68: 3.869 -> 11.387 (script 3.9, 7.6, 11.4)
     im, d = screen(); title(d, 'STARLINK SALES, DOLLARS BILLION'); sub(d, 'Over the two years to 2025'); base = 880; px = 520 / 11.4
-    for i, (y, v, t) in enumerate([('2023', 3.9, '$3.9B'), ('2024', 7.6, ''), ('2025', 11.4, '$11.4B')]):
-        x = 360 + i * 430; vbar(d, x, base, v, px, 300, RED if i == 2 else YEL, top=(t if stage >= 1 else None), size=82); label_box(d, x + 150, base + 26, y)
+    for i, (y, v, t) in enumerate([('2023', 3.9, '$3.9B'), ('2024', 7.6, '$7.6B'), ('2025', 11.4, '$11.4B')]):
+        x = 360 + i * 430; vbar(d, x, base, v, px, 300, RED if i == 2 else YEL, top=t, size=82); label_box(d, x + 150, base + 26, y)
     axis(d, base); return im
 def starlink_profit(stage):   # c-rows: profit 0.47, 2.0, 4.4; rocket sales 2025 4.1
     im, d = screen(); title(d, 'STARLINK OPERATING PROFIT, DOLLARS BILLION'); sub(d, 'Same scale for every bar'); px = 1000 / 4.6; x0 = 420
@@ -270,6 +270,10 @@ CH.update(attempts=(attempts, 2), reasons=(reasons, 3), compute=(compute, 1), wo
 def p01_faa(stage):   # Part 1: the FAA's words on Falcon 1's fourth flight (script Chapter 1 last line)
     return plate([(130, 260, 1660, 520, 'FAA, 2008 YEAR IN REVIEW', ['FIRST SUCCESSFUL ORBITAL FLIGHT OF A', 'PRIVATELY DEVELOPED AND OPERATED', 'LIQUID-FUELLED ROCKET'], ['Falcon 1, 28 September 2008'], YEL)], 'FALCON 1 REACHED ORBIT')
 CH.update(p01_faa=(p01_faa, 1))
+
+def lead_risk(stage):   # Part 4 (lead fix): the risk factor's first words, on a plate so it replaces the voting pie cleanly
+    return plate([(130, 280, 1660, 420, 'RISK FACTORS, SPACEX 424B4', ['"WE ARE HIGHLY DEPENDENT ON THE', 'CONTINUED SERVICE AND PERFORMANCE', 'OF MR. MUSK"'], [], YEL)], 'ONE OF THE RISKS THE PROSPECTUS LISTS')
+CH.update(lead_risk=(lead_risk, 1))
 if __name__ == '__main__':
     for n in (sys.argv[1:] or CH):
         fn, k = CH[n]
