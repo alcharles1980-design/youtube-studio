@@ -84,6 +84,7 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | 9 | Backgrounds and spec | Claude | `pipeline/cf_image.py`; `visuals/spec.py` and `hook_page.py` (from the pilot) | `visuals/` | R1 (RULES); a late step on each chapter's last line; first cards after each cut |
 | 10 | Picture review | Claude, then a fresh agent | `stills_prep.py` (on a zz- copy) and `render_video.py --stills`; `visual_review_prompt.md` | `audits/` | every REAL finding fixed and re-shot |
 | 11 | Seam and hold check | Claude | `python3 pipeline/qa/seam_stills.py WORK` | `WORK/seams/` | 0 HIGH; every seam sheet looked at |
+(Added 19 Dec 2026: rows 10-11 in one command, `python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_review_rN`: the check copy, the recorded timings once the body is voiced (estimates before), stills, map, the hook every 0.5 s, the chapter breaks and the seam sheets; it prints the `review.py launch pictures` line.)
 
 ## Phase 4. Voice and opening (gates 8-9)
 | # | Step | Who | Do | Output | Done when |
@@ -98,6 +99,7 @@ Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening te
 | 15 | QA report | Claude | `qa_report.py` with the final check and both listen-backs; compare with BENCHMARK.md row by row | `audits/<date>_qa_report_<v>.md` | 0 CRITICAL, 0 HIGH; every MEDIUM answered |
 | 15b | Review pack (on trial, 13 Dec 2026) | qc-inspector | `python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`: the opening, one clip from every chapter at its riskiest moment, the riskiest of the rest, the end card | `review-pack.mp4` (sent, not kept in git), `audits/<date>_review_pack.md` | sent with the cut; **an addition to step 16, never in its place** |
 | 16 | Albert's watch-through | **Albert** | phone copy, upload copy and QA report sent | his notes | **approved**, or each note becomes a flaw, a check and a new version (`--chunks`; only changed lines re-voiced) |
+(Added 19 Dec 2026: as soon as the body voice exists, `python3 pipeline/render/engine/prefilm.py start content/<folder> WORK/full_v1` films every paragraph into the chunk cache while reviews and retakes run; row 14's render on the same work folder then re-films only the changed paragraphs.)
 
 (Correction, 14 Dec 2026 ET (setup review): step 14 no longer needs the copy of `hook_mix.wav`; the render picks the narration itself (`pipeline/qa/voice_check.py pick_narration`).)
 (Added 17 Dec 2026, NVIDIA v2 fix: PL78-81 -> listen reports in `audits/`; LISTEN-BODY 0 FAIL; `at_time.py`; `retake_passages.py` (contract_check).)

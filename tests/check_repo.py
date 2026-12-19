@@ -283,6 +283,12 @@ lap('everything before the test files')
 r = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/versions.py'), 'selftest'], capture_output=True, text=True, timeout=600)
 if r.returncode: fails.append('pipeline/qa/versions.py selftest fails:\n  ' + (r.stdout + r.stderr).strip().replace('\n', '\n  ')[-500:])
 TEST_FILES = sorted(p.name for p in (ROOT / 'tests').glob('test_*.py') if held(p))
+# A test file run as a script must run its tests: pytest-style `def test_` functions with no `__main__` runner pass without running
+# (19 Dec 2026: tests/test_chunks_key.py did exactly that until a runner was added).
+for t_ in TEST_FILES:
+    src_ = (ROOT / 'tests' / t_).read_text(errors='replace')
+    if re.search(r'(?m)^def test_\w+\(', src_) and '__main__' not in src_:
+        fails.append(f'tests/{t_} defines test_ functions but has no `if __name__ == "__main__":` runner: check_repo runs it as a script, so its tests never run')
 SLOW = {l.split('#')[0].strip() for l in (ROOT / 'tests/slow_tests.txt').read_text().splitlines()} - {''} if (ROOT / 'tests/slow_tests.txt').exists() else set()
 SKIPPED = [t_ for t_ in TEST_FILES if FAST and t_ in SLOW]
 for t_ in sorted(SLOW - set(TEST_FILES)): fails.append(f'tests/slow_tests.txt names {t_}, which is not a test file in tests/')

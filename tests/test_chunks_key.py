@@ -48,3 +48,13 @@ def test_timeline_shift_leaves_keys():
 
 def test_key_version_tag():
     assert chunks.KEY_VERSION
+
+
+if __name__ == '__main__':
+    # tests/check_repo.py runs every test file as a script (19 Dec 2026: this file had no runner, so it passed without running)
+    fails = []
+    for name, fn in sorted(globals().items()):
+        if name.startswith('test_') and callable(fn):
+            try: fn()
+            except AssertionError as e: fails.append(f'{name}: {e or "assertion failed"}')
+    print('\n'.join(fails) if fails else 'chunks key test: all good'); sys.exit(1 if fails else 0)
