@@ -1924,7 +1924,7 @@ claims:
   quote: The addition of Terafab, a chip manufacturing initiative with Tesla and Intel, aims to further extend our vertical integration to chip design and manufacturing to alleviate potential future chip shortages at SpaceX, optimize compute performance, and potentially reduce overall compute costs. In connection with such collaboration, we have agreed with Tesla on a general framework for the future development of Terafab. Any specific projects undertaken pursuant to this framework will be subject to separate negotiations and agreements (including any development timelines, milestones and capital expenditures) and have not yet been determined.
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-06-12-424b4.txt
-  note: 'Quote changed 19 Dec 2026 for script draft 3t: saved file lines 874-880, one passage with no page break, so the whole spoken sentence rests on the quote - "a chip manufacturing initiative with Tesla and Intel" (a plan to make chips, with Tesla and Intel; "aims"), "have not yet been determined" (no projects had been decided). "When SpaceX sold its shares" dates it to the prospectus of 11 Jun 2026 (as_of; the sale closed 15 Jun 2026, c37), hence "had". The dates on the card, from the same prospectus, lines 1027-1032, the row''s quote until draft 3t - "We announced a collaboration with Tesla in March 2026 to build the Terafab initiative with a long-term goal of producing one terawatt of compute hardware each year. In connection with such collaboration, we have agreed with Tesla on a general framework for the future development of Terafab. Intel joined the project in April 2026 and is expected to contribute its expertise in designing, fabricating, and packaging ultra-high performance chips to help Terafab scale." There the "Any specific projects ..." sentence crosses a page break (lines 1032-1036). Adds the partners and dates to c93 (c93 unchanged). A plan, not a built plant: card wording "A PLAN; PROJECTS NOT YET DETERMINED", dated June 2026. Since then, on 6 Aug 2026, Texas announced the first phase of the Terafab project in Grimes County (c92; the Texas Governor, not a SpaceX filing): never say the projects are undecided today.'
+  note: 'Quote changed 19 Dec 2026 for script draft 3t: saved file lines 874-880, one passage with no page break, so the whole spoken sentence rests on the quote - "a chip manufacturing initiative with Tesla and Intel" (a plan to make chips, with Tesla and Intel; "aims"), "have not yet been determined" (no projects had been decided). "When SpaceX sold its shares" dates it to the prospectus of 11 Jun 2026 (as_of; the sale closed 15 Jun 2026, c37), hence "had". The dates on the card, from the same prospectus, lines 1027-1036, the row''s quote until draft 3t - "We announced a collaboration with Tesla in March 2026 to build the Terafab initiative with a long-term goal of producing one terawatt of compute hardware each year. In connection with such collaboration, we have agreed with Tesla on a general framework for the future development of Terafab. Intel joined the project in April 2026 and is expected to contribute its expertise in designing, fabricating, and packaging ultra-high performance chips to help Terafab scale." There the "Any specific projects ..." sentence crosses a page break (lines 1032-1036). Adds the partners and dates to c93 (c93 unchanged). A plan, not a built plant: on screen since draft 3t the kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL, JUN 2026 and the stamp NO PROJECTS DECIDED (JUN 2026) (never the older stamp NO PROJECTS DECIDED YET, which says it of today). Note corrected 19 Dec 2026 (fact review of draft 3u, finding 2: old card wording and line range). Since then, on 6 Aug 2026, Texas announced the first phase of the Terafab project in Grimes County (c92; the Texas Governor, not a SpaceX filing): never say the projects are undecided today.'
 - id: c149
   fact: In Q2 2026 SpaceX was awarded over 6bn dollars of multi-year US government contracts for Starshield, mainly two big Space Force contracts for satellite communications and sensing constellations in low Earth orbit.
   says: []
@@ -1982,3 +1982,77 @@ claims:
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
   stale_after: '2027-01-15'
   note: 'The table after "Consolidated revenue from significant customers is as follows:" (saved file lines 585-586, "Concentration of risk"), columns three months 2026, three months 2025, nine months 2026, nine months 2025 (lines 590-591); the Customer B row is line 593 (34.5% and 24.2% for 2026; "*" for both 2025 periods, the footnote on line 595), the segment sentence line 596. "SI" is the AI segment renamed: "the Super Intelligence (“SI”) segment (formerly known as the AI segment)" (Note 1, line 503), hence "of the AI business". Customer A, all three segments, line 592: 16.6% of the quarter, 23.9% a year earlier, 17.3% and 21.6% for the nine months. The filing does NOT name either customer: never name or guess one (N13), and never tie Customer B to a customer named elsewhere (for example in c141). "that quarter" in the script is the third quarter of 2026 (chapter 7, line 72). Replaces 2025''s 20.9% (c23) in the voice; c23 keeps its row, unspoken. stale_after: the 2026 annual report will give a newer figure. Row proposed by the scriptwriter (drafts/claims_proposed_draft3r.yaml); quote re-read against the saved file by the source-researcher, 19 Dec 2026.'
+# ---------------------------------------------------------------- 16. Rows for script draft 3v (19 Dec 2026): what "building" and "investments" mean, the pile as a spoken figure (drafts/ch5_6_plan_3v.md, NEW-1 to NEW-5)
+# says is [] until draft 3v is in script.md (a "says" not in the script fails the check); the planned words are in says_planned: move them into says, word for word as the script has them, when 3v lands.
+- id: c153
+  fact: The Q3 2026 10-Q says the rise in capital spending (building spend) in the nine months to 30 Sep 2026, up 34.223bn on the same months of 2025, was related to the build out of data centers and related infrastructure, and of space launch facilities and related infrastructure.
+  says: []
+  says_planned: ["By building, we mean things that last for years: data centres full of AI computers, rockets and launch sites, and Starlink satellites"]
+  used_in: [outline]
+  value: 34223000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Management's Discussion and Analysis, Cash flows, investing activities
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: an increase in capital expenditures of $34,223 million related to the build out of data centers and related infrastructure as well as space launch facilities and related infrastructure
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Saved file line 1863 (one paragraph). The sentence is about the NINE MONTHS to 30 Sep 2026 against the same months of 2025 (34,223 = 48,069 - 13,846, c106 and its 2025 row), not Q3 alone: never say "in the third quarter" with these words. It names data centres and launch sites only; satellites and ground stations come from c154 (the prospectus), hence the planned sentence rests on both rows. The 34.2bn itself is not planned for the voice. Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-1).'
+- id: c154
+  fact: The prospectus says SpaceX has spent heavily on, and expects to increase substantially, capital expenditures on its satellite constellations, launch vehicles, ground stations, manufacturing facilities and programs, including Terafab, AI compute infrastructure, data centers and other supporting infrastructure. A stated plan (R14), dated June 2026.
+  says: []
+  says_planned: ["By building, we mean things that last for years: data centres full of AI computers, rockets and launch sites, and Starlink satellites"]
+  used_in: [outline]
+  as_of: '2026-06-11'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Risk Factors ("Our business requires substantial capital expenditures ...")
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: we have incurred significant capital expenditures and expect to increase our capital expenditures substantially in the future in connection with the design, development, and deployment of our satellite constellations, launch vehicles, ground stations, manufacturing facilities, and programs, including Terafab, AI compute infrastructure, data centers, and other supporting infrastructure.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file lines 2699-2703 (risk factor heading lines 2696-2698). A risk factor and a plan ("expect to increase"), dated to the prospectus: say it as what SpaceX spends on, never as a forecast of ours. "rockets" is our plain word for "launch vehicles", "launch sites" rests on c153 ("space launch facilities"), "data centres full of AI computers" on "AI compute infrastructure, data centers". Terafab is in the list but has no amount in any SpaceX filing (c148, c92). Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-2).'
+- id: c155
+  fact: SpaceX's marketable securities at 30 Sep 2026 (38.561bn, c81) were government securities 38.487bn and corporate debt securities 74m at fair value (cost 38.508bn and 74m); a further 283m of government and 14m of corporate debt were long-term, outside that total.
+  says: []
+  says_planned: ["money parked in government bonds, which it can sell within days"]
+  used_in: [outline]
+  value: 38487000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes to the financial statements, Note 7 - Financial Instruments
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Marketable securities Government securities II 38,508 — (21) 38,487 Corporate debt securities II 74 — — 74
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Note 7 heading saved file line 691; table columns Level, Cost, Unrealized Gain, Unrealized Loss, Fair Value (line 696); "Marketable securities" line 702, Government securities line 704, Corporate debt securities line 705. 38,487 + 74 = 38,561 = c81 (the balance sheet). Plan wording "$38.5bn of the $38.6bn" holds. "government bonds" is our plain word for "government securities" (the note does not say which government or whether bills, notes or bonds); "which it can sell within days" is our plain reading of Level II marketable securities, not the filing''s words: say it as ours, never in quotation marks. Separately, 3,601m of government securities sit inside cash and cash equivalents (line 700), not in this total. Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-3).'
+- id: c156
+  fact: SpaceX's CFO said it ended Q2 2026 (30 Jun 2026) with 100bn dollars of cash, cash equivalents and marketable securities (our sum of c78 + c79 = 100.009bn agrees).
+  says: []
+  says_planned: ["about 100 billion dollars"]
+  used_in: [outline]
+  value: 100000000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Q2 2026 results release (Ex. 99.1 to 8-K of 4 Aug 2026, accession 0001628280-26-052515), CFO Commentary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052515/earningsreleaseq22608042.htm
+  kind: primary
+  quote: We ended the second quarter with $100 billion of cash, cash equivalents, and marketable securities, and $47.5 billion in backlog.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-08-04-ex99-1-q2-release.txt
+  note: 'Saved file line 7 (the release''s text sits on one line). The 10-Q balance sheet gives 93,522 + 6,487 = 100,009 million (c78, c79), which the CFO rounds to 100bn; c82 starts from the same total. Never say "in the bank" alone: 6.5bn of it was marketable securities. Spoken as the starting point of the "pile" (plan step 1, NEW-4). Not stale: a fixed date.'
+- id: c157
+  fact: OURS - the backlog at 30 Sep 2026 (62.959bn, c83) equals about 4.3 quarters of sales at the Q3 2026 rate (14.575bn, c51).
+  says: []
+  says_planned: ["about four quarters of sales"]
+  used_in: [outline]
+  kind: own
+  calc: c83 / c51
+  value: 4.3196
+  unit: quarters
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Arithmetic: 62,959 / 14,575 = 4.3196 quarters (about a year of sales at the Q3 rate). Ours, said as ours ("at the rate of the third quarter"). Caveats for the script: the backlog is not all due within a year (about 67% is, c83); 17.52bn of it is already deferred revenue (paid or billed, c83); the backlog leaves out amounts billed and recognised as delivered (10-Q line 584), so it is not the whole of future sales; quarterly sales are not the same kind of figure as a backlog total, so "about four quarters" is a size comparison, never a forecast. Optional in the plan (NEW-5).'
