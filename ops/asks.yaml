@@ -1015,14 +1015,14 @@
 
 # (19 Dec 2026) asked in the chat at 07:26 and 08:07 ET (SendUserMessage); `approve.py ask` refuses this box because it already carries his earlier words.
 - id: "spacex-viewer-round-8"
-  ask: "The viewer test used all 7 automatic rounds on the SpaceX script; the 7th found 4 real gaps, now fixed in draft 3r. Run an 8th viewer test on the fixed script (about 15 minutes, no cost, beside the voice and the render)?"
+  ask: "The viewer test and the pictures review have each used all 7 automatic rounds on the SpaceX video. The viewer test's 4 real gaps are fixed (draft 3r, now 3t); the pictures review's last 2 real faults are being fixed now. Accept both as they stand once fixed, or allow one more round of each (no cost)?"
   raised: "2026-12-19"
   asked: "2026-12-19"
-  why: "Seven rounds without a pass is the limit you set (18 Dec 2026); only your word allows another round or accepts the script as it stands."
-  unblocks: "The SpaceX video moves past gate 4: the voice re-take of 3r and the final render."
+  why: "Seven rounds without a pass is the limit you set (18 Dec 2026); only your word allows another round or accepts the work as it stands. One recorded answer on the rounds box covers every kind: yes accepts as it stands, no allows exactly one more round of each kind (scripts/approve.py). (19 Dec 2026, 12:25 ET: widened from the viewer test alone, asked 08:50 ET, after pictures review round 7 also ended FIX FIRST.)"
+  unblocks: "The SpaceX video moves past gate 4 (the voice re-take of 3t; the launch guard needs the R14 box closed) and past the pictures gate, then the final render."
   status: "open"
   blocks: "now"
-  default: "(ours) Yes, one more viewer test: it runs beside the voice re-take and the render, so it adds no waiting."
+  default: "(ours) One more round of each: the viewer test adds about 20 minutes before the voice re-take (the R14 box needs its pass); the pictures round runs beside the voice and the render."
   source: "content/2026-12-17-spacex-filings-story/audits/_rejected/2026-12-19_value_review_draft3q.md"
   video: "2026-12-17-spacex-filings-story"
   covers: "at most 3 rounds, then Albert decides"
