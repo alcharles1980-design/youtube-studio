@@ -304,13 +304,14 @@ _PART_03 = [
    [CV('ops9', 1, 0.35),
     stamp('OUR ARITHMETIC', 'red', x=1250, y=215, r=-2, frac=0.72)],
  ]),
- # 38 = p42 "Building was a different matter, ..." / "By our arithmetic, its spending on building ran about 10 billion ahead ..." (2 sentences)
+ # 38 = p42 "Building was a different matter, ..." / "By our arithmetic, its spending on building ran about 10 billion ahead ..." (3 sentences)
  dict(bg='data_centre_hall', cam=SLOW, steps=[
    [src('Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums'),
     tag('THE THIRD QUARTER', 'ON ITS OWN', 300, 330, frac=0.15)],
    [CV('gap', 1, 0.04),
     stamp('OUR ARITHMETIC', 'red', x=130, y=300, r=-2, frac=0.3),
     stamp('ABOUT $10B AHEAD', 'ink', x=130, y=410, r=-2, frac=0.52)],
+   [CV('gap', 2, 0.3)],
  ]),
  # 39 = p43 "During those same three months, its cash and the investments ... fell by about as much." / "Already, the pile ... was shrinking."
  dict(bg=CH('cash', 0), cam=NOCAM, steps=[

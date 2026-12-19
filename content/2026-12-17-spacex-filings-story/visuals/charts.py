@@ -147,6 +147,10 @@ def gap(stage):   # Q3 2026: cash from the business 9.631, building spend 19.593
         dashed(d, (720, base - 9.631 * px), (1020, base - 9.631 * px), INK, 4); dashed(d, (720, base - 19.593 * px), (1020, base - 19.593 * px), RED, 4)
         d.line((760, base - 19.593 * px + 6, 760, base - 9.631 * px - 6), fill=RED, width=7)
         txt(d, (880, base - 15.8 * px), 'ABOUT', F(INTER, 28), RED, 'ma'); txt(d, (880, base - 15.8 * px + 34), '-$10B', F(ANTON, 66), RED, 'ma'); txt(d, (880, base - 15.8 * px + 112), 'GAP', F(INTER, 28), RED, 'ma')
+    if stage >= 2:
+        d.rectangle((1422, 412, 1812, 842), fill=(210, 208, 202)); d.rectangle((1410, 400, 1800, 830), fill=YEL, outline=INK, width=7)
+        txt(d, (1435, 425), 'CASH, NOT PROFIT', F(INTER, 30), RED, sp=2)
+        for k, l in enumerate(['INCLUDES MONEY', 'PAID UP FRONT;', 'LEAVES OUT', 'EQUIPMENT', 'WEARING OUT']): txt(d, (1435, 480 + k * 62), l, F(ANTON, 48), INK)
     axis(d, base); return im
 def cash(stage):   # cash + marketable securities 100.009 -> 89.855
     im, d = screen(); title(d, 'CASH AND MARKETABLE SECURITIES, DOLLARS BILLION'); sub(d, 'End of June 2026 and end of September 2026'); base = 880; px = 500 / 100
@@ -217,7 +221,7 @@ def reuse(stage):    # over 540 of about 650 orbital launches on reused rockets;
         txt(d, (130, 960), '34 REFLIGHTS', F(ANTON, 60), RED, 'la')
     return im
 CH = dict(cots=(cots, 2), starlink_sales=(starlink_sales, 2), starlink_profit=(starlink_profit, 2), rocket_sales=(rocket_sales, 2), two2025=(two2025, 2), group_sales=(group_sales, 2),
-          ai_vs_starlink=(ai_vs_starlink, 3), ipo=(ipo, 3), q3=(q3, 2), q3seg=(q3seg, 2), ops9=(ops9, 2), gap=(gap, 2), cash=(cash, 2), perdollar=(perdollar, 3), nine=(nine, 4),
+          ai_vs_starlink=(ai_vs_starlink, 3), ipo=(ipo, 3), q3=(q3, 2), q3seg=(q3seg, 2), ops9=(ops9, 2), gap=(gap, 3), cash=(cash, 2), perdollar=(perdollar, 3), nine=(nine, 4),
           backlog=(backlog, 3), launches=(launches, 2), revsub=(revsub, 3), good=(good, 3), reuse=(reuse, 2))
 
 def plate(boxes, ttl=None, subt=None):
