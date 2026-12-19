@@ -15,7 +15,7 @@ msg="${1:?usage: bash scripts/step_done.sh \"<what this step did>\" [--next \"<c
 next=""; agent=""; adds=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --next) next="${2:-}"; shift 2 ;;
+    --next) next="${2:?step_done: --next needs the command}"; shift 2 ;;
     --add) adds+=("${2:?step_done: --add needs a path}"); shift 2 ;;
     --agent) agent="${2:?step_done: --agent needs a name}"; shift 2 ;;
     *) echo "step_done: unknown option $1" >&2; exit 2 ;;
@@ -27,11 +27,17 @@ branch=$(git rev-parse --abbrev-ref HEAD)
 python3 scripts/learn.py >/dev/null 2>&1 || echo "step_done: learn.py reported a problem (run it alone to see)" >&2
 [ -n "$next" ] && python3 scripts/state.py next "$next" >/dev/null 2>&1
 python3 scripts/state.py write >/dev/null 2>&1 || { echo "step_done: state.py write failed" >&2; exit 1; }
+pre=$(git diff --cached --name-only)          # what was staged before this step (a refused commit gives back only what step_done staged)
+undo() { git diff --cached --name-only | grep -vxF -e "$pre" -e '' | while IFS= read -r f; do git reset -q -- "$f"; done; }
 if [ ${#adds[@]} -gt 0 ]; then
-  for p in "${adds[@]}"; do git add -A -- "$p" || { echo "step_done: could not add $p" >&2; exit 1; }; done
+  for p in "${adds[@]}"; do
+    if [ -e "$p" ] || git ls-files --error-unmatch -- "$p" >/dev/null 2>&1; then git add -A -- "$p" || { echo "step_done: could not add $p" >&2; undo; exit 1; }
+    else echo "step_done: nothing at $p (not in the tree and not tracked): skipped" >&2; fi
+  done
   for p in sessions projects content/BOARD.md channel/CURRENT_RULES.md learning evals memory .claude/skills; do [ -e "$p" ] && git add -A -- "$p"; done
 else
   git add -A -- . ':(exclude,glob)content/*/visuals/parts/[0-9][0-9]_*.py'
+  git add -u -- 'content/*/visuals/parts/*'      # committed parts that were changed or removed (a join) go in; new drafts stay out
 fi
 left=$( { git ls-files --others --exclude-standard -- 'content/*/visuals/parts/*'; git diff --name-only -- 'content/*/visuals/parts/*'; } | grep -E '/visuals/parts/[0-9][0-9]_[^/]*\.py$' | sort -u || true)
 [ -n "$left" ] && echo "step_done: part drafts left out of this commit (a builder is still writing; --add one when it hands back):" && echo "$left" | sed 's/^/  /'
@@ -40,7 +46,7 @@ if ! git diff --cached --quiet; then
 "
   git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "step: $msg
 
-${trailer}Co-Authored-By: Claude <noreply@anthropic.com>" || { echo "step_done: commit refused (read the hook message above)" >&2; git reset -q; exit 1; }
+${trailer}Co-Authored-By: Claude <noreply@anthropic.com>" || { echo "step_done: commit refused (read the hook message above); what this step staged is unstaged again" >&2; undo; exit 1; }
 fi
 git -c push.negotiate=true push -q origin "$branch" 2>&1 | tail -2 || true
 if [ "$(git rev-parse HEAD)" != "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" ]; then echo "step_done: push did not reach origin" >&2; exit 1; fi

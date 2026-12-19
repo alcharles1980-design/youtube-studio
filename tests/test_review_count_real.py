@@ -11,6 +11,7 @@ for text, want, why in (
     ('REAL: 2\n...\nREAL: 3\n', 3, 'the last REAL: N line wins (a corrected count is appended)'),
     ('## REAL (2)\n1. a\n2. b\n', 2, 'an old report with "REAL (2)" in its head is still read'),
     ('# x\n- REAL one\n- REAL two\n- cosmetic three\n', 2, 'with no count line, REAL list lines are counted as before'),
+    ('1. REAL: 2024 revenue is wrong on the chart\nFindings: 1\nREAL: 1\n', 1, 'a finding that starts "REAL: 2024 ..." is not a count of 2024'),
 ):
     got = rv.count_real(text)
     if got != want: fails.append(f'{why}: got {got}, want {want}')

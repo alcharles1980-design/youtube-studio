@@ -65,6 +65,10 @@ def split_spec(text, path='spec.py'):
                 isinstance(node, (ast.Assign, ast.AnnAssign)) and any(isinstance(t, ast.Name) and t.id == 'SPEC' for t in (node.targets if isinstance(node, ast.Assign) else [node.target]))):
             cut = node.lineno - 1 - len([d for d in getattr(node, 'decorator_list', [])]); break
     if cut is None: die(f'{path}: no top-level `def build_spec` or `SPEC = ...` line: the header must end where the parts begin')
+    if not joined:
+        after = [n for n in tree.body if n.lineno - 1 >= cut and not (isinstance(n, ast.FunctionDef) and n.name == 'build_spec')
+                 and not (isinstance(n, (ast.Assign, ast.AnnAssign)) and any(isinstance(t, ast.Name) and t.id == 'SPEC' for t in (n.targets if isinstance(n, ast.Assign) else [n.target])))]
+        if after: die(f'{path}: line {after[0].lineno} comes after the point where the parts begin (`def build_spec` / `SPEC =`), so a join would drop it: move it above that line')
     lines = text.splitlines(keepends=True)
     return ''.join(lines[:cut]), joined
 
@@ -294,18 +298,18 @@ def cmd_join(v, dry):
     if dry:
         tmp.unlink(); print(f'DRY RUN: would join {len(got)} parts into {len(cnt)} entries ({len(new.splitlines())} lines in spec.py) and remove ' + ', '.join(f.name for f, *_ in got)); return
     os.replace(tmp, sp)
-    for f, *_ in got:
-        tracked = subprocess.run(['git', 'ls-files', '--error-unmatch', str(f)], cwd=v, capture_output=True).returncode == 0
-        if tracked: subprocess.run(['git', 'rm', '-q', '--cached', str(f)], cwd=v, check=True)
-        f.unlink()
+    for f, *_ in got: f.unlink()          # files only: the join never writes the git index, which other agents share (19 Dec 2026 review, finding 4)
     rd = v / 'visuals/parts/README.md'
     if rd.exists() and not rd.read_text().startswith('JOINED'): rd.write_text(f'JOINED into visuals/spec.py on {day} by scripts/spec_join.py ({len(cnt)} entries): edit spec.py from now on; the notes below are history.\n\n' + rd.read_text())
-    print(f'JOINED {len(got)} parts into visuals/spec.py: SPEC has {len(cnt)} entries (one per body paragraph). The part files are removed.')
-    print(f'Next: python3 pipeline/qa/contract_check.py content/{v.name}, the stills (render_video.py ... --stills) and the pictures review.')
+    print(f'JOINED {len(got)} parts into visuals/spec.py: SPEC has {len(cnt)} entries (one per body paragraph). The part files are removed (not yet committed).')
+    print(f'Commit it (the showrunner): bash scripts/step_done.sh "joined the picture parts into spec.py" --add content/{v.name}/visuals/spec.py --add content/{v.name}/visuals/parts --agent art-director')
+    print(f'Then: python3 pipeline/qa/contract_check.py content/{v.name} --stage render, the stills (render_video.py ... --stills) and the pictures review.')
 
 
 def cmd_status(v):
     ns0, _, joined = header_ns(v); hook = ns0['HOOK_PARAGRAPHS']; cnt = counts(v, hook)
+    literal = not joined and not parts_of(v) and not re.search(r'^def build_spec\b', (v / 'visuals/spec.py').read_text(), re.M)
+    if literal: print(f'{v.name}: spec.py is one plan written in a single file (no parts): nothing to join; check it with python3 pipeline/qa/contract_check.py content/{v.name} --stage render'); return
     print(f'{v.name}: {len(cnt)} body paragraphs (script paragraphs {hook}-{hook + len(cnt) - 1}); spec.py ' + ('JOINED' if joined else 'not joined yet'))
     have = set()
     for f in parts_of(v):

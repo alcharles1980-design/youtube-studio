@@ -18,7 +18,8 @@ evals/gate_log.csv (column report_sha256) and contract_check counts a report onl
   python3 scripts/review.py save KIND content/<folder> [--sha HEX]
       Checks the report the reviewer wrote at the launch record's path: the stamp block as launched, the headings in pipeline/qa/report_headings.json (a part cut
       out is refused; "Findings: N" equals the numbered findings), the verdict line, no MISSING INPUTS, no written form of Albert's word (his word comes only through
-      approve.py), and that nothing the review reads changed since launch (the video's files outside audits/ and handoff/, channel/, pipeline/qa/; the working tree, the commits since launch HEAD, git-ignored files under the video folder; 19 Dec 2026: other changes are listed, not rejected, so production and reviews can run side by side). Then logs the
+      approve.py), and that nothing the review reads changed since launch (19 Dec 2026: the video's files of kind_reads(KIND), never audits/, handoff/ or visuals/parts/;
+      channel/; pipeline/qa/; in the working tree, the commits since launch HEAD and git-ignored files; anything else is a NOTE; launch uses the same rule; other changes are listed, not rejected, so production and reviews can run side by side). Then logs the
       round with the report's sha256, files the "Suggestion:" line, and prints PASS, FIX FIRST or NEEDS ALBERT. A report that fails a check is moved to
       audits/_rejected/, is logged as a rejected round, and counts as a round. --sha: the first characters of the sha256 the reviewer reported; save refuses on a mismatch.
   python3 scripts/review.py status content/<folder>      rounds, newest report and pending launches for every kind
@@ -134,11 +135,36 @@ def ignored_listing(folder):
     return out
 
 
+# 19 Dec 2026 (Albert: "comprehensively review these processes and optimize them"): reviews, pictures and the voice run side by side, so only a
+# change to what a review READS stops its launch or rejects its save. What each kind reads in the video folder (its prompt names these files):
+TEXT_READS = ('script.md', 'claims.yaml', 'brief.md', 'outline.md', 'metadata.json', 'research/', 'voice/lines.json')
+EXTRA_READS = {'fact': ('visuals/',), 'pictures': ('visuals/',), 'opening': ('visuals/', 'voice/'),
+               'compliance': ('visuals/', 'packaging.md', 'thumbnail/', 'UPLOAD.md', 'media.json')}
+NEVER_READ = ('audits/', 'handoff/', 'visuals/parts/')       # other agents' reports and notes; picture parts are drafts until joined (scripts/spec_join.py)
+
+
+def kind_reads(kind):
+    """-> the video-relative paths (prefixes) a review of this kind reads: the text files, its own extra files and the files its KINDS entry needs.
+    The pictures review reads voice/lines.json (how the lines split), not the voice takes made beside it: the section 7 seam and hold box fits the
+    pictures to the real timings. The opening review hears the hook, so it reads voice/."""
+    return TEXT_READS + EXTRA_READS.get(kind, ()) + tuple(KINDS[kind].get('needs', []))
+
+
+def reads_path(folder, kind, p):
+    """True when the repo-relative path p is something a review of this kind reads: channel/, pipeline/qa/, or a file of the video folder in kind_reads."""
+    if p.startswith(('channel/', 'pipeline/qa/')): return True
+    vid = rel(folder) + '/'
+    if not p.startswith(vid): return False
+    r = p[len(vid):]
+    return not r.startswith(NEVER_READ) and r.startswith(kind_reads(kind))
+
+
 def uncommitted(folder, kind):
-    """Files the reviewer reads that have an uncommitted change: the whole video folder outside audits/, the prompt and the other files its brief names."""
-    aud = rel(audits(folder)) + '/'
+    """Files the reviewer reads that have an uncommitted change: the video's files this kind reads (reads_path), the prompt and the other files its brief names.
+    Another agent's unfinished file in the folder (a picture part, a handoff note, the voice takes) does not stop the launch (19 Dec 2026)."""
+    vid = rel(folder) + '/'
     paths = [folder, ROOT / KINDS[kind]['prompt']] + [ROOT / p for p in KINDS[kind]['reads'] if (ROOT / p).exists()]
-    return sorted({p for _, p in porcelain_paths(*paths) if not p.startswith(aud)})
+    return sorted({p for _, p in porcelain_paths(*paths) if not p.startswith(vid) or reads_path(folder, kind, p)})
 
 
 # ---------- tool outputs ----------
@@ -211,7 +237,8 @@ def cut_frames(cut, outdir):
     """Stills of the cut every 0.5 s on labelled sheets of 12, made by the launcher so the reviewer needs no shell (19 Dec 2026: the opening
     reviewer, which has no shell, could not take stills from the cut). -> the sheet paths, in time order."""
     outdir.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(cut), '-vf', 'fps=2,scale=480:-2', '-q:v', '4', str(outdir / 'f_%04d.jpg')], capture_output=True, text=True, timeout=600)
+    try: r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(cut), '-vf', 'fps=2,scale=480:-2', '-q:v', '4', str(outdir / 'f_%04d.jpg')], capture_output=True, text=True, timeout=600)
+    except subprocess.TimeoutExpired: die('taking stills from the cut took over 10 minutes: nothing was launched')
     fs = sorted(outdir.glob('f_*.jpg'))
     if r.returncode or not fs: die('could not take stills from the cut (ffmpeg): ' + (r.stderr.strip()[-200:] or 'no frames'))
     from PIL import Image, ImageDraw, ImageFont
@@ -347,13 +374,14 @@ def launch(kind, folder, args):
     report = report_name(folder, kind, draft, date)
     rpath = audits(folder) / report
     blob = versions.git('hash-object', '-w', str(folder / 'script.md')).stdout.strip()
+    frames = cut_frames(pathlib.Path(args['cut']).resolve(), pathlib.Path('/tmp/review') / rid / 'frames') if args.get('cut') else []   # before the round is counted: a cut ffmpeg cannot read stops the launch with no round used
     log_launch(kind, k, folder, draft, rnd, rel(rpath))      # the round is counted NOW, saved or not (final fixes G4); HEAD recorded below is the commit after it
     rec = dict(kind=kind, key=k['key'], video=folder.name, draft=draft, round=rnd, scored_rounds_before=rounds_before, report=rel(rpath), prompt=k['prompt'],
                agent=k['agent'], log_agent=k['log_agent'], section=k['label'], stamp=versions.stamp_block(folder, kind, scope, parent), scope=scope, parent=parent,
                frozen=(str(frozen / rel(folder)) if frozen else None), script_sha=versions.sha(folder / 'script.md'), script_blob=blob,
                tools=tools, attach=[str(pathlib.Path(a).resolve()) for a in args['attach']], cut=(str(pathlib.Path(args['cut']).resolve()) if args.get('cut') else None),
                head=head_sha(), tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None),
-               frames=(cut_frames(pathlib.Path(args['cut']).resolve(), pathlib.Path('/tmp/review') / rid / 'frames') if args.get('cut') else []))
+               frames=frames)
     recf = audits(folder) / '_launch' / (rpath.stem + '.json'); recf.parent.mkdir(parents=True, exist_ok=True)
     recf.write_text(json.dumps(rec, indent=2))
     print(brief(rec, folder))
@@ -391,7 +419,7 @@ def brief(rec, folder):
 # ---------- save ----------
 def count_real(text):
     # 19 Dec 2026: the brief asks for a line "REAL: N"; when it is there it wins (the heuristics below miscounted 3/2/0 as 4/0/2 on 18-19 Dec)
-    said = re.findall(r'^[^\w\n]*REAL:\s*(\d+)\b', text, re.M)
+    said = re.findall(r'^[^\w\n]*REAL:\s*(\d+)[^\w\n]*$', text, re.M)      # the count on a line of its own ("- REAL: 2024 revenue" is a finding, not a count)
     if said: return int(said[-1])
     head = '\n'.join(text.splitlines()[:25])
     m = re.search(r'(\d+)\s*REAL\b', head) or re.search(r'REAL\s*\((\d+)\)', head)
@@ -509,25 +537,15 @@ def save(kind, folder, args=None):
         dg = versions.git('diff', '--name-only', rec['head'], 'HEAD', cwd=ROOT)
         if dg.returncode: reject(rec, rpath, 'git cannot compare the launch commit with HEAD: ' + dg.stderr.strip()[:100], folder)
         changed |= {p for p in dg.stdout.splitlines() if p and not ok(p)}
-    # 19 Dec 2026 (Albert: "comprehensively review these processes and optimize them"): reviews and production now run side by side, so only a
-    # change to what a review READS rejects it: the video's files that this kind reads (text files and research/ for every kind; visuals/
-    # (not visuals/parts/, drafts until joined) for the fact, pictures, opening and compliance reviews, voice/lines.json for pictures, voice/ for opening, the
-    # package for compliance), the rule
-    # pages (channel/) and the review prompts and checks (pipeline/qa/). Anything else (memory/, evals/, learning/, sessions/, the
-    # board, another video's folder, the scripts) is listed as a NOTE and does not reject. The script, ledger and screens are pinned by the stamp.
-    vid = rel(folder) + '/'
-    text_reads = ('script.md', 'claims.yaml', 'brief.md', 'outline.md', 'metadata.json', 'research/')
-    # the pictures review reads the plan and how the lines split, not the voice takes (they run beside it; the section 7 seam and hold box
-    # fits the pictures to the real timings); the opening review hears the hook's voice
-    reads = {'pictures': text_reads + ('visuals/', 'voice/lines.json'), 'opening': text_reads + ('visuals/', 'voice/'), 'fact': text_reads + ('visuals/',),
-             'compliance': text_reads + ('packaging.md', 'thumbnail/', 'visuals/')}.get(kind, text_reads)      # a fact review reads the screen text too
-    guarded = lambda p: (p.startswith(vid) and p[len(vid):].startswith(reads) and not p.startswith(vid + 'visuals/parts/')) or p.startswith(('channel/', 'pipeline/qa/'))
+    guarded = lambda p: reads_path(folder, kind, p)      # only what this kind reads rejects it (kind_reads); the rest is a NOTE
     others = sorted(p for p in changed if not guarded(p)); changed = {p for p in changed if guarded(p)}
     if changed: reject(rec, rpath, 'something this review reads changed since launch (the video\'s files, channel/ or pipeline/qa/, in the working tree or in a commit): ' + ', '.join(sorted(changed)[:6]) + (' ...' if len(changed) > 6 else '') + '. A reviewer writes its report and nothing else; launch it again on the current files.', folder)
-    if others: print('NOTE: other files changed while the review ran (work beside it, not read by it; not a rejection): ' + ', '.join(others[:6]) + (' ...' if len(others) > 6 else ''))
     ig_old, ig_now = rec.get('ignored') or {}, ignored_listing(folder)
-    ig = sorted(p for p in set(ig_old) | set(ig_now) if ig_old.get(p) != ig_now.get(p))
-    if ig: reject(rec, rpath, 'a git-ignored file under the video folder changed since launch (git does not see these): ' + ', '.join(ig[:6]) + (' ...' if len(ig) > 6 else ''), folder)
+    ig_all = sorted(p for p in set(ig_old) | set(ig_now) if ig_old.get(p) != ig_now.get(p))
+    ig = [p for p in ig_all if guarded(p)]; others += [p for p in ig_all if not guarded(p)]
+    others = [p for p in others if not p.startswith(rel(audits(folder)) + '/')]      # other reviews' outputs in audits/: expected, never listed
+    if ig: reject(rec, rpath, 'a git-ignored file this review reads changed since launch (git does not see these): ' + ', '.join(ig[:6]) + (' ...' if len(ig) > 6 else ''), folder)
+    if others: print('NOTE: other files changed while the review ran (work beside it, not read by it; not a rejection): ' + ', '.join(others[:6]) + (' ...' if len(others) > 6 else ''))
     flagged = [l for l in lines[len(want):] if ALBERT_CLAIM.search(l)]
     sc = re.findall(r'^\W*Score:?\W*(\d{2,3}(?:\.\d+)?)\s*/\s*100', text, re.I | re.M)
     score = sc[-1] if sc else ''

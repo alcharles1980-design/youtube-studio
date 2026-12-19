@@ -95,7 +95,7 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     bad = approval_problem(video, approval, worst, rows, today, verify)
     if bad is None: return None, nums
     return ("REFUSED: " + '; '.join(why) + f", and there is no recorded approval ({bad}).\n"
-            "Albert's rule: \"A compute run that costs up to $1 may go ahead. Anything above $1: state the cost and wait for approval.\"", nums)
+            f"Albert's rule: a paid run up to ${LIMIT:g} may go ahead; above ${LIMIT:g}, state the cost and wait for his approval (\"Update the limit to $3 going forward\", 19 Dec 2026; it was $1).", nums)
 
 
 if __name__ == '__main__':
