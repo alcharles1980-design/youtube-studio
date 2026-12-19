@@ -169,7 +169,7 @@ def main():
         elif r['state'] == 'unstamped': bad.append(f'{label}: {nm} has no "Script sha:" line: which script it read is not recorded (stamp at launch: versions.py stamp)')
         elif r['state'] == 'stale': bad.append(f"{label}: {nm} read script {r['stamp']}, not the current {r['now']}: the final draft has no {what}")
         elif r['verdict'] is not True: bad.append(f"{label}: {nm} is not a pass ({r['verdict_note']})")
-        if r['state'] in ('current', 'current-spoken'):
+        if r['state'] in ('current', 'current-spoken', 'current-accepted'):
             notes.append(f"{label.capitalize()} review file {nm} accepted on the " + (f"full Script sha {r['stamp']}" if r['state'] == 'current' else f"SPOKEN sha {r['spoken_stamp']} ({r['note']})"))
     # 2. ai_tells
     code, out = run([sys.executable, ROOT / 'pipeline/qa/ai_tells.py', script])
