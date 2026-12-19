@@ -1,14 +1,14 @@
 {
  "mode": "opening",
  "film": "opening-test-phone.mp4",
- "film_sha256": "c03bdd0135691d1f042985143121b9be63ae1f3155c079eaae30960efc3bab5e",
+ "film_sha256": "f58215d83d53af55f480737b948cc026c6ed26c2f294499bee88d6f2ac0acb7c",
  "inputs": {
   "voice/hook_durs.json": "e279116e9163f1b1f9c59e98cdd5e1eb85c7f0b5336f35dd6f94cfd7997e73e8",
   "voice/hook_words.json": "747249725537c8fb4ca62db31a06b6391391e63a62f53fab39b7dfeef1a1831e",
   "voice/hook_sentences.json": "109a482ec2b90f4397707e7c2dbeac9777f444819b3c5bb0c231e44fb2a20b46",
   "voice/hook_punch.json": "2a1858af99dd09556d4d479de47471d6831a4ef14e9e8a8ea668ef1df80c2272",
   "voice/hook_sfx.json": "f06e0f18bf9683fa7685820993cea1a000a9eb0111a2080292f842c0001e328b",
-  "visuals/hook_page.py": "3b8538aca86139db48a075db58e730a0088d43d24c0fbd4882ed5f0c3715008a",
+  "visuals/hook_page.py": "5dead53a02ed9be55aeede16376b56d61925c31eeba1c7e987f07b8a3848b6da",
   "script.md": "06907713904d2b9f83ffc976fdadc1b9d8e57e667ff2d549ab58c61dfb7ab4b8",
   "voice/hook_mix.wav": "a3a1ba8ac95ad2b6b95e811dab81bb962a04ef50ec8ee72d8e8fb84f11961767"
  },

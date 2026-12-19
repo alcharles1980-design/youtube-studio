@@ -13,12 +13,14 @@ September 2026 (SpaceX Q3 2026 results release, 20 Oct 2026); first rocket faile
 (FAA, 2Q 2006 launch report); filings, NASA, FAA records."""
 import json, sys, pathlib
 # Stretches that show a number or a comparison, in hook seconds (P27: each holds 2.5 s+ with no full scene change inside). ESTIMATED timings (see above).
-NUMBER_HOLDS = [(2.84, 5.68, '$19.6 billion counter and red bar, to scale'),
-                (5.68, 8.30, '$14.6 billion yellow bar beside it, same scale'),
-                (8.30, 10.91, 'the same two bars larger: spent more than taken in'),
-                (10.91, 13.47, 'KWAJALEIN ATOLL, MARCH 2006: the rocket over the atoll'),
-                (13.47, 16.16, '30 SECONDS: the stopwatch ring fills to 30'),
-                (26.68, 29.36, 'the small $19.6 billion and $14.6 billion cards beside the question')]
+NUMBER_HOLDS = [(2.9, 8.2, '$19.6 billion counter lands on "nineteen point six" (3.7-5.1 s), red bar to scale; SPENT ON BUILDING slams on "building" (6.4 s)'),
+                (8.2, 10.91, '$14.6 billion yellow bar lands on "fourteen point six" (8.2-9.1 s) beside the red bar, same scale; SPENT MORE / THAN IT TOOK IN after "billion" (9.2 s)'),
+                (10.91, 15.2, 'MARCH 2006 (on "March 2006" 11.4 s), KWAJALEIN ATOLL (on "Pacific atoll" 12.9 s), ITS FIRST ROCKET (14.4 s): the rocket over the atoll'),
+                (15.2, 17.82, 'FAILED stamp on "failed" (15.3 s), then the stopwatch ring fills to 30 on "about 30 seconds" (15.6-16.7 s)'),
+                (26.7, 29.36, 'the small $19.6 billion and $14.6 billion cards beside the question')]
+# 19 Dec 2026: shot starts are ABSOLUTE seconds fitted to word times (faster-whisper medium.en on voice/hook_mix.wav): 19.6 3.68-5.14, billion 5.14, building 6.44,
+# 14.6 8.24-9.06, billion 9.06, March 2006 11.4-12.7, atoll 13.1-13.9, failed 15.28, 30 15.88, filings 18.26, NASA 19.24, FAA 20.0, records 20.74, follow 21.82, money 22.28,
+# paid 23.64, each step 25.14, and what 27.0, building 27.44. Re-fit if the voice is re-timed.
 # Fitted 18 Dec 2026 to voice/hook_durs.json pdurs [10.915, 6.908, 5.145, 6.396]; re-fit if the voice is re-timed (the page prints the holds it computes).
 VIDEO, WORK = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 REPO = VIDEO.parents[1]
@@ -38,12 +40,12 @@ assert len(D) == 4, f'4 hook paragraphs expected, got {len(D)}'
 _pp = VIDEO / 'voice/hook_punch.json'
 PUNCH = json.load(open(_pp)) if _pp.exists() else []
 # shots: (paragraph, start fraction, end fraction, function name)
-SHOTS = [(0, 0.00, 0.11, 'open'), (0, 0.11, 0.26, 'quarter'), (0, 0.26, 0.52, 'spent'), (0, 0.52, 0.76, 'taken'), (0, 0.76, 1.00, 'gap'),
-         (1, 0.00, 0.37, 'atoll'), (1, 0.37, 0.76, 'thirty'), (1, 0.76, 1.00, 'failed'),
-         (2, 0.00, 0.52, 'docs'), (2, 0.52, 1.00, 'records'),
-         (3, 0.00, 0.30, 'paid'), (3, 0.30, 0.58, 'building'), (3, 0.58, 1.00, 'question')]
+SHOTS = [(0, 0.0, 0, 'open'), (0, 0.8, 0, 'quarter'), (0, 2.9, 0, 'spent'), (0, 8.2, 0, 'taken'),
+         (1, 10.915, 0, 'atoll'), (1, 15.2, 0, 'thirty'),
+         (2, 17.8226, 0, 'docs'), (2, 20.9, 0, 'records'),
+         (3, 22.9676, 0, 'paid'), (3, 24.9, 0, 'steps'), (3, 26.7, 0, 'question')]   # (paragraph, ABSOLUTE start s, unused, name)
 PS = [sum(D[:i]) for i in range(4)]
-T = [PS[p] + a * D[p] for p, a, b, f in SHOTS] + [sum(D)]
+T = [a for p, a, b, f in SHOTS] + [sum(D)]
 _c = []   # computed holds, for the printed comparison
 html = r'''<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +69,7 @@ function slam(txt,d,o){if(d<0)return '';const q=B(d*6),st=o.st||'ink';
 const src=t=>`<div class="src">${t}</div>`, srcd=t=>`<div class="srcd">${t}</div>`;
 const wordmark=(tt)=>`<div style="position:absolute;left:90px;top:90px;background:${INK};border-bottom:12px solid ${RED};padding:16px 40px 8px;opacity:${C(tt*8)};transform:translateY(${L(-40,0,E(tt*5))}px)"><div class="a" style="font-size:150px;letter-spacing:14px;color:#fff">SpaceX</div></div>`;
 // chart geometry, shared by the bar shots (to scale: 19.6 : 14.6; PX px per $1 billion; every bar inside the frame, 3 vh from the edges)
-const BASE=880,PX=26,XA=880,XB=1300,BW=320;
+const BASE=880,PX=32,XA=880,XB=1300,BW=320;
 const axis=()=>`<line x1="90" y1="${BASE}" x2="1830" y2="${BASE}" stroke="${INK}" stroke-width="6"/>`;
 const bar=(x,v,f,col)=>{const h=v*PX*f;return `<rect x="${x}" y="${BASE-h}" width="${BW}" height="${h}" fill="${col}" stroke="${INK}" stroke-width="8"/>`};
 const lab=(x,t)=>`<div class="a" style="position:absolute;left:${x+BW/2}px;top:${BASE+28}px;transform:translateX(-50%);font-size:44px;white-space:nowrap;background:${INK};color:#fff;padding:6px 20px">${t}</div>`;
@@ -77,48 +79,42 @@ const SH={
  // P0 shot 2: the period
  quarter:(tt,d,t)=>bg('spacex_pad_dawn',0.4+tt/d*0.6,1.18,1.45,0.2,0.2,0)+wordmark(1)+slam('THREE MONTHS TO',tt-0.05,{x:90,y:420,size:104,st:'paper',rot:-1})+slam('SEPTEMBER 2026',tt-0.45,{x:90,y:560,size:130,st:'hl',rot:1}),
  // P0 shot 3: HELD: the counter lands on $19.6 within ~0.5 s, the red bar rises to scale
- spent:(tt,d,t)=>{const v=19.6*Q(tt/0.55),g=Q(tt/(d*0.8));
+ spent:(tt,d,t)=>{const a=t-3.68,v=a<0?0:19.6*Q(a/1.4),g=a<0?0:Q(a/1.4);
   return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${bar(XA,19.6,g,RED)}</svg>
   <div class="k" style="position:absolute;left:90px;top:130px">SPACEX · JULY TO SEPTEMBER 2026</div>
-  <div class="a" style="position:absolute;left:80px;top:195px;font-size:230px;color:${RED};white-space:nowrap">$${v.toFixed(1)}</div>
-  <div class="a" style="position:absolute;left:96px;top:450px;font-size:110px;color:${INK}">BILLION</div>
-  ${slam('SPENT ON BUILDING',tt-0.5,{x:90,y:610,size:84,st:'ink',rot:-1})}${lab(XA,'SPENT')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
+  ${a<0?'':`<div class="a" style="position:absolute;left:80px;top:195px;font-size:230px;color:${RED};white-space:nowrap">$${v.toFixed(1)}</div>`}
+  ${t<5.14?'':`<div class="a" style="position:absolute;left:96px;top:450px;font-size:110px;color:${INK}">BILLION</div>`}
+  ${slam('SPENT ON BUILDING',t-6.44,{x:90,y:610,size:84,st:'ink',rot:-1})}${a<0?'':lab(XA,'SPENT')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
  // P0 shot 4: HELD: the same scale, the yellow bar beside it (14.6), clearly shorter
- taken:(tt,d,t)=>{const v=14.6*Q(tt/0.6),g=Q(tt/0.9);
-  return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${bar(XA,19.6,1,RED)}${bar(XB,14.6,g,YEL)}<line x1="${XB-20}" y1="${BASE-19.6*PX}" x2="${XB+BW+20}" y2="${BASE-19.6*PX}" stroke="${RED}" stroke-width="5" stroke-dasharray="14 10" opacity="${C((tt-0.8)*4)}"/></svg>
+ taken:(tt,d,t)=>{const a=t-8.24,v=a<0?0:14.6*Q(a/0.82),g=a<0?0:Q(a/0.82);
+  return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${bar(XA,19.6,1,RED)}${bar(XB,14.6,g,YEL)}<line x1="${XB-20}" y1="${BASE-19.6*PX}" x2="${XB+BW+20}" y2="${BASE-19.6*PX}" stroke="${RED}" stroke-width="5" stroke-dasharray="14 10" opacity="${C((t-9.3)*4)}"/></svg>
   <div class="k" style="position:absolute;left:90px;top:130px">TAKEN IN FROM CUSTOMERS</div>
-  <div class="a" style="position:absolute;left:80px;top:195px;font-size:230px;color:${INK};white-space:nowrap">$${v.toFixed(1)}</div>
-  <div class="a" style="position:absolute;left:96px;top:450px;font-size:110px;color:${INK}">BILLION</div>
-  <div class="a" style="position:absolute;left:96px;top:610px;font-size:84px;background:${RED};color:#fff;padding:8px 30px;border:6px solid ${INK};opacity:${C((tt-1.0)*5)};transform:rotate(-2deg)">LESS THAN SPENT</div>${lab(XA,'SPENT')}${lab(XB,'TAKEN IN')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
- // P0 shot 5: HELD: the same two bars, bigger (same 19.6 : 14.6 ratio, 32 px per $1 billion), the sentence's point in words
- gap:(tt,d,t)=>{const P=32,g=Q(tt/0.5),b=(x,v,col)=>`<rect x="${x}" y="${BASE-v*P}" width="${BW}" height="${v*P}" fill="${col}" stroke="${INK}" stroke-width="8"/>`;
-  return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${b(1000,19.6,RED)}${b(1440,14.6,YEL)}<line x1="980" y1="${BASE-19.6*P}" x2="1790" y2="${BASE-19.6*P}" stroke="${RED}" stroke-width="5" stroke-dasharray="14 10"/></svg>
-  <div class="a" style="position:absolute;left:1000px;top:${BASE-19.6*P-70}px;font-size:60px;color:${RED};width:320px;text-align:center">$19.6B</div><div class="a" style="position:absolute;left:1440px;top:${BASE-14.6*P-70}px;font-size:60px;color:${INK};width:320px;text-align:center">$14.6B</div>
-  ${slam('SPENT MORE',tt-0.05,{x:90,y:150,size:150,st:'red',rot:-2})}${slam('THAN IT TOOK IN',tt-0.45,{x:90,y:350,size:110,st:'ink',rot:1})}${lab(1000,'SPENT')}${lab(1440,'TAKEN IN')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
+  ${a<0?'':`<div class="a" style="position:absolute;left:80px;top:195px;font-size:230px;color:${INK};white-space:nowrap">$${v.toFixed(1)}</div>`}
+  ${t<9.06?'':`<div class="a" style="position:absolute;left:96px;top:450px;font-size:110px;color:${INK}">BILLION</div>`}
+  ${slam('SPENT MORE',t-9.2,{x:90,y:610,size:110,st:'red',rot:-2})}${slam('THAN IT TOOK IN',t-9.65,{x:90,y:745,size:84,st:'ink',rot:1})}${lab(XA,'SPENT')}${a<0?'':lab(XB,'TAKEN IN')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
  // P1 shot 1: dark: the small rocket over the atoll; tag; HELD
- atoll:(tt,d,t)=>bg('atoll_rocket_dusk',tt/d,1.0,1.35,0,0.15,0.08)+slam('KWAJALEIN ATOLL',tt-0.15,{x:90,y:110,size:104,st:'ink',rot:-1})+slam('MARCH 2006',tt-0.6,{x:90,y:250,size:130,st:'hl',rot:1})+srcd('Source: FAA, 2Q 2006 launch report'),
+ atoll:(tt,d,t)=>bg('atoll_rocket_dusk_v3',tt/d,1.0,1.35,0,0.15,0.08)+slam('MARCH 2006',t-11.4,{x:90,y:110,size:130,st:'hl',rot:1})+slam('KWAJALEIN ATOLL',t-12.9,{x:90,y:270,size:104,st:'ink',rot:-1})+slam('ITS FIRST ROCKET',t-14.4,{x:90,y:420,size:84,st:'paper',rot:1})+srcd('Source: FAA, 2Q 2006 launch report'),
  // P1 shot 2: HELD: a stopwatch ring fills to 30 seconds over the sea and debris
- thirty:(tt,d,t)=>{const u=Q(tt/(d*0.85)),n=Math.round(30*u),r=190,cc=2*Math.PI*r;
-  return bg('sea_debris_dark',tt/d,1.0,1.25,0.2,0,0.35)+`<svg style="position:absolute;left:1240px;top:150px" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="${r}" fill="rgba(18,18,18,.85)" stroke="#fff" stroke-width="10"/><circle cx="280" cy="280" r="${r}" fill="none" stroke="${RED}" stroke-width="26" stroke-dasharray="${cc*u/1} ${cc}" transform="rotate(-90 280 280)"/><rect x="250" y="40" width="60" height="30" fill="#fff"/></svg>
+ thirty:(tt,d,t)=>{const u=C((t-15.6)/1.1),n=Math.round(30*Q(u)),r=190,cc=2*Math.PI*r,f=C((t-15.28)*4);
+  return bg('sea_debris_dark',tt/d,1.0,1.25,0.2,0,0.35)+`<svg style="position:absolute;left:1240px;top:150px" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="${r}" fill="rgba(18,18,18,.85)" stroke="#fff" stroke-width="10"/><circle cx="280" cy="280" r="${r}" fill="none" stroke="${RED}" stroke-width="26" stroke-dasharray="${cc*Q(u)} ${cc}" transform="rotate(-90 280 280)"/><rect x="250" y="40" width="60" height="30" fill="#fff"/></svg>
   <div class="a" style="position:absolute;left:1240px;top:320px;width:560px;text-align:center;font-size:190px;color:#fff">${n}</div>
-  <div class="a" style="position:absolute;left:1240px;top:520px;width:560px;text-align:center;font-size:52px;color:#fff">SECONDS</div>`+slam('ABOUT 30 SECONDS',tt-0.1,{x:90,y:130,size:104,st:'ink',rot:-1})+slam('AFTER LIFT-OFF',tt-0.55,{x:90,y:270,size:104,st:'paper',rot:1})+srcd('Source: FAA, 2Q 2006 launch report')},
- // P1 shot 3: the failure, stamped (no number)
- failed:(tt,d,t)=>{const st=E(tt*4);return bg('sea_debris_dark',0.5+tt/d*0.5,1.25,1.6,-0.1,0.15,0.1)+`<div class="a" style="position:absolute;left:260px;top:340px;font-size:240px;color:${RED};background:${PAPER};border:14px solid ${RED};padding:6px 50px;opacity:${C(st*3)};transform:rotate(-6deg) scale(${L(2.4,1,st)})">FAILED</div>`},
+  <div class="a" style="position:absolute;left:1240px;top:520px;width:560px;text-align:center;font-size:52px;color:#fff">SECONDS</div>`+slam('ABOUT 30 SECONDS',t-15.58,{x:90,y:130,size:104,st:'ink',rot:-1})+slam('AFTER LIFT-OFF',t-16.6,{x:90,y:270,size:104,st:'paper',rot:1})
+  +`<div class="a" style="position:absolute;left:90px;top:560px;font-size:230px;color:${RED};background:${PAPER};border:14px solid ${RED};padding:6px 50px;opacity:${C(f*3)};transform:rotate(-5deg) scale(${L(2.4,1,E(f))});transform-origin:0 50%">FAILED</div>`+srcd('Source: FAA, 2Q 2006 launch report')},
  // P2 shot 1: the filing desk; three document covers slam in one by one
- docs:(tt,d,t)=>{const cv=(i,x,y,t1,col,rot)=>{const q=B((tt-i*0.55)*2.6);return tt<i*0.55?'':`<div class="card" style="left:${x}px;top:${L(y+700,y,q)}px;width:480px;padding:30px;opacity:${C((tt-i*0.55)*10)};transform:rotate(${rot}deg)"><div class="k">DOCUMENT</div><div class="a" style="font-size:84px;margin-top:8px;color:${col}">${t1}</div></div>`};
-  return bg('filings_desk',tt/d,1.0,1.3,-0.2,0.1,0.05)+cv(0,90,160,'SEC FILINGS',INK,-3)+cv(1,700,330,'NASA',RED,2)+cv(2,1280,160,'FAA',INK,-2)},
- // P2 shot 2: the stamp
- records:(tt,d,t)=>{const st=E(tt*3.5);return bg('filings_desk',0.5+tt/d*0.5,1.3,1.7,0.3,0.1,0.25)+`<div class="a" style="position:absolute;left:150px;top:230px;font-size:150px;color:#fff;background:${INK};border-bottom:14px solid ${RED};padding:10px 50px;opacity:${C(st*3)};transform:rotate(-3deg) scale(${L(1.8,1,st)})">FROM THEIR OWN</div><div class="a" style="position:absolute;left:260px;top:450px;font-size:190px;color:${RED};background:${PAPER};border:14px solid ${RED};padding:6px 50px;opacity:${C((tt-0.4)*6)};transform:rotate(-5deg) scale(${L(1.8,1,C((tt-0.4)*4))})">RECORDS</div>`},
+ docs:(tt,d,t)=>{const cv=(t0,x,y,t1,col,rot)=>{const u=t-t0;if(u<0)return '';const q=B(u*2.6);return `<div class="card" style="left:${x}px;top:${L(y+700,y,q)}px;width:480px;padding:30px;opacity:${C(u*10)};transform:rotate(${rot}deg)"><div class="k" style="font-size:36px">DOCUMENT</div><div class="a" style="font-size:84px;margin-top:8px;color:${col}">${t1}</div></div>`};
+  return bg('filings_desk',tt/d,1.0,1.3,-0.2,0.1,0.05)+cv(18.2,90,160,'SEC FILINGS',INK,-3)+cv(19.2,700,330,'NASA',RED,2)+cv(19.95,1280,160,'FAA',INK,-2)},
+ // P2 shot 2: THE PAPER TRAIL on "records", then FOLLOW THE MONEY stamped on "follow" (hook_punch.json 21.78 s), gone at the shot end (22.97 s)
+ records:(tt,d,t)=>{const u=C((t-20.9)/0.3),w=C((t-21.8)/0.3);return bg('filings_desk',tt/d,1.3,1.7,0.3,0.1,0.25)+`<div class="a" style="position:absolute;left:150px;top:150px;font-size:130px;color:#fff;background:${INK};border-bottom:14px solid ${RED};padding:10px 50px;opacity:${C(u*3)};transform:rotate(-3deg) scale(${L(1.8,1,E(u))})">THE PAPER TRAIL</div>`
+  +(t<21.8?'':`<div class="a" style="position:absolute;left:150px;top:420px;font-size:170px;color:${RED};background:${PAPER};border:14px solid ${RED};padding:6px 50px;white-space:nowrap;opacity:${C(w*3)};transform:rotate(-4deg) scale(${L(1.8,1,E(w))})">FOLLOW THE MONEY</div>`)},
  // P3 shots: the question in four beats
- paid:(tt,d,t)=>bg('dish_rooftops_v2',tt/d,1.0,1.3,0.3,0,0.05)+slam('WHO HAS PAID',tt-0.05,{x:90,y:110,size:150,st:'hl',rot:-1})+slam('FOR SPACEX?',tt-0.5,{x:90,y:300,size:150,st:'ink',rot:1}),
- steps:(tt,d,t)=>{let s='';for(let i=0;i<5;i++){const q=B((tt-0.1-i*0.25)*3);if(tt<0.1+i*0.25)continue;s+=`<div style="position:absolute;left:${130+i*300}px;top:${L(1100,740-i*95,C(q))}px;width:270px;height:${200+i*95}px;background:${i%2?'#fff':YEL};border:6px solid ${INK};box-shadow:10px 10px 0 rgba(18,18,18,.18)"></div>`}
-  return GRID+s+slam('AT EACH STEP',tt-0.05,{x:90,y:110,size:150,st:'ink',rot:-1})+slam('SINCE ITS FIRST DAYS',tt-0.55,{x:90,y:290,size:100,st:'paper',rot:1})},
- building:(tt,d,t)=>bg('factory_cranes',tt/d,1.0,1.3,-0.2,0.1,0)+slam('AND WHAT IS IT',tt-0.05,{x:90,y:110,size:110,st:'paper',rot:-1})+slam('BUILDING?',tt-0.5,{x:90,y:270,size:190,st:'red',rot:1}),
+ paid:(tt,d,t)=>bg('dish_rooftops_v2',tt/d,1.0,1.3,0.3,0,0.05)+slam('WHO HAS PAID',t-23.0,{x:90,y:110,size:150,st:'hl',rot:-1})+slam('FOR SPACEX?',t-23.86,{x:90,y:300,size:150,st:'ink',rot:1}),
+ steps:(tt,d,t)=>{let s='';for(let i=0;i<5;i++){const q=B((tt-i*0.3)*3);if(tt<i*0.3)continue;s+=`<div style="position:absolute;left:${130+i*300}px;top:${L(1100,740-i*95,C(q))}px;width:270px;height:${200+i*95}px;background:${i%2?'#fff':YEL};border:6px solid ${INK};box-shadow:10px 10px 0 rgba(18,18,18,.18)"></div>`}
+  return GRID+s+slam('AT EACH STEP',t-25.0,{x:90,y:110,size:150,st:'ink',rot:-1})+slam('SINCE ITS FIRST DAYS',t-25.76,{x:90,y:290,size:100,st:'paper',rot:1})},
  // P3 last shot: HELD: the main question card, the Analyst, the two figures small in the corners
  question:(tt,d,t)=>GRID+`<div class="a" style="position:absolute;left:110px;top:${L(-300,330,B(tt*2.6))}px;font-size:160px;max-width:1150px">WHAT IS IT BUILDING WITH ALL THAT MONEY?</div>
   <div style="position:absolute;right:150px;top:${L(1300,330,B((tt-0.2)*2.6))}px;transform:scale(1.5);transform-origin:top right">${FACE.skeptical}</div>
-  <div class="card" style="left:90px;top:${L(-200,90,E(tt*3))}px;padding:14px 26px;transform:rotate(-2deg)"><div class="k" style="font-size:22px">SPENT ON BUILDING</div><div class="a" style="font-size:64px">$19.6 BILLION</div></div>
-  <div class="card" style="right:90px;top:${L(-200,90,E((tt-0.2)*3))}px;padding:14px 26px;transform:rotate(2deg)"><div class="k" style="font-size:22px">TAKEN IN</div><div class="a" style="font-size:64px">$14.6 BILLION</div></div>`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026'),
+  <div class="card" style="left:90px;top:${L(-200,90,E(tt*3))}px;padding:14px 26px;transform:rotate(-2deg)"><div class="k" style="font-size:38px;letter-spacing:3px">SPENT ON BUILDING</div><div class="a" style="font-size:64px">$19.6 BILLION</div></div>
+  <div class="card" style="right:90px;top:${L(-200,90,E((tt-0.2)*3))}px;padding:14px 26px;transform:rotate(2deg)"><div class="k" style="font-size:38px;letter-spacing:3px">TAKEN IN</div><div class="a" style="font-size:64px">$14.6 BILLION</div></div>`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026'),
 };
 window.TOTAL=D.reduce((a,b)=>a+b,0);
 window.render=function(t){let i=0;while(i<SHOTN.length-1&&t>=T[i+1])i++;const tt=t-T[i],d=T[i+1]-T[i];
@@ -133,6 +129,6 @@ open(WORK / 'hook.html', 'w').write(html.replace('FACES', json.dumps(F)).replace
 _seg = {s[3]: (T[i], T[i + 1]) for i, s in enumerate(SHOTS)}
 print('hook page:', len(SHOTS), 'shots,', round(sum(D), 1), 's', '(ESTIMATED timings)' if EST else '(from hook_durs.json)')
 print('shot starts:', {k: round(v[0], 2) for k, v in _seg.items()})
-for k in ('spent', 'taken', 'gap', 'atoll', 'thirty', 'question'):
+for k in ('spent', 'taken', 'atoll', 'thirty', 'question'):
     print(f'  hold {k}: {_seg[k][0]:.2f}-{_seg[k][1]:.2f} ({_seg[k][1]-_seg[k][0]:.2f} s)' + ('  <-- under 2.5 s' if _seg[k][1] - _seg[k][0] < 2.5 else ''))
 print('declared NUMBER_HOLDS:', [(a, b) for a, b, *_ in NUMBER_HOLDS])
