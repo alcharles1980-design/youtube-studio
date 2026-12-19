@@ -511,13 +511,15 @@ def save(kind, folder, args=None):
         changed |= {p for p in dg.stdout.splitlines() if p and not ok(p)}
     # 19 Dec 2026 (Albert: "comprehensively review these processes and optimize them"): reviews and production now run side by side, so only a
     # change to what a review READS rejects it: the video's files that this kind reads (text files and research/ for every kind; visuals/
-    # (not visuals/parts/, drafts until joined) for the fact, pictures, opening and compliance reviews, voice/ for pictures and opening, the
+    # (not visuals/parts/, drafts until joined) for the fact, pictures, opening and compliance reviews, voice/lines.json for pictures, voice/ for opening, the
     # package for compliance), the rule
     # pages (channel/) and the review prompts and checks (pipeline/qa/). Anything else (memory/, evals/, learning/, sessions/, the
     # board, another video's folder, the scripts) is listed as a NOTE and does not reject. The script, ledger and screens are pinned by the stamp.
     vid = rel(folder) + '/'
     text_reads = ('script.md', 'claims.yaml', 'brief.md', 'outline.md', 'metadata.json', 'research/')
-    reads = {'pictures': text_reads + ('visuals/', 'voice/'), 'opening': text_reads + ('visuals/', 'voice/'), 'fact': text_reads + ('visuals/',),
+    # the pictures review reads the plan and how the lines split, not the voice takes (they run beside it; the section 7 seam and hold box
+    # fits the pictures to the real timings); the opening review hears the hook's voice
+    reads = {'pictures': text_reads + ('visuals/', 'voice/lines.json'), 'opening': text_reads + ('visuals/', 'voice/'), 'fact': text_reads + ('visuals/',),
              'compliance': text_reads + ('packaging.md', 'thumbnail/', 'visuals/')}.get(kind, text_reads)      # a fact review reads the screen text too
     guarded = lambda p: (p.startswith(vid) and p[len(vid):].startswith(reads) and not p.startswith(vid + 'visuals/parts/')) or p.startswith(('channel/', 'pipeline/qa/'))
     others = sorted(p for p in changed if not guarded(p)); changed = {p for p in changed if guarded(p)}
