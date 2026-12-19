@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i086 NEW -> NEW. ai_tells.py's SAME FACT TWICE only catches two date forms side by side, and... -> no check yet
 - i087 M14 -> have `review.py launch` strip the "## Changes" section from the frozen script.md given to... -> no check yet
 - i093 NEW -> NEW. fact_diff's "SOURCES QUOTES NOT IN THE SCRIPT" warns only on notes introduced with... -> no check yet
-- ... and 11 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 12 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
