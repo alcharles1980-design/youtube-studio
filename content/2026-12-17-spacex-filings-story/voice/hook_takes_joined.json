@@ -1,0 +1,198 @@
+[
+ {
+  "line": 0,
+  "pick": "/tmp/cu_takes/spxjs3000/wav/000_3000.wav",
+  "acc": 0.965,
+  "clar": 0.77,
+  "lastw": 0.32,
+  "med": 148.2,
+  "live": 4.32,
+  "endr": 0.99,
+  "tail": 0.19,
+  "heard": "In the three months to September 2026, SpaceX spent $19.6 billion on building things, more  than the $14.6 billion it took in from customers.  Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after  liftoff.",
+  "heard_close": null,
+  "forms_missing": [],
+  "all": [
+   {
+    "acc": 0.965,
+    "clar": 0.68,
+    "lastw": 0.26,
+    "med": 140.3,
+    "live": 3.94,
+    "endr": 1.15,
+    "tail": 0.08,
+    "heard": "In the three months to September 2026, SpaceX spent $19.6 billion on building things, more  than the $14.6 billion it took in from customers. Back in March 2006 on a Pacific Atoll, its  first rocket had failed about 30 seconds after liftoff.",
+    "path": "/tmp/cu_takes/spxjs2000/wav/000_2000.wav"
+   },
+   {
+    "acc": 0.965,
+    "clar": 0.77,
+    "lastw": 0.32,
+    "med": 148.2,
+    "live": 4.32,
+    "endr": 0.99,
+    "tail": 0.19,
+    "heard": "In the three months to September 2026, SpaceX spent $19.6 billion on building things, more  than the $14.6 billion it took in from customers.  Back in March 2006, on a Pacific Atoll, its first rocket had failed about 30 seconds after  liftoff.",
+    "path": "/tmp/cu_takes/spxjs3000/wav/000_3000.wav"
+   },
+   {
+    "acc": 0.965,
+    "clar": 0.71,
+    "lastw": 0.3,
+    "med": 144.4,
+    "live": 3.32,
+    "endr": 0.93,
+    "tail": 0.25,
+    "heard": "In the three months to September 2026, SpaceX spent $19.6 billion on building things, more  than the $14.6 billion it took in from customers. Back in March 2006, on a Pacific Atoll, its  first rocket had failed about 30 seconds after liftoff.",
+    "path": "/tmp/cu_takes/spxjs4000/wav/000_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 1,
+  "pick": "/tmp/cu_takes/spxjs3000/wav/001_3000.wav",
+  "acc": 1.0,
+  "clar": 0.95,
+  "lastw": 0.13,
+  "med": 149.0,
+  "live": 4.64,
+  "endr": 1.0,
+  "tail": 0.26,
+  "heard": "Its own filings, with NASA's and the FAA's records, let us follow the money.  So who has paid for SpaceX at each step since its first days, and what is it building with  all that money?",
+  "heard_close": null,
+  "forms_missing": [],
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.87,
+    "lastw": 0.11,
+    "med": 151.6,
+    "live": 4.02,
+    "endr": 0.92,
+    "tail": 0.06,
+    "heard": "Its own filings with NASA's and the FAA's records, let us follow the money.  So who has paid for SpaceX at each step since its first days, and what is it building with  all that money?",
+    "path": "/tmp/cu_takes/spxj/wav/001.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.94,
+    "lastw": 0.12,
+    "med": 151.2,
+    "live": 4.59,
+    "endr": 1.89,
+    "tail": 0.22,
+    "heard": "Its own filings, with NASA's and the FAA's records, let us follow the money.  So who has paid for SpaceX at each step since its first days,  and what is it building with all that money?",
+    "path": "/tmp/cu_takes/spxjs2000/wav/001_2000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.13,
+    "med": 149.0,
+    "live": 4.64,
+    "endr": 1.0,
+    "tail": 0.26,
+    "heard": "Its own filings, with NASA's and the FAA's records, let us follow the money.  So who has paid for SpaceX at each step since its first days, and what is it building with  all that money?",
+    "path": "/tmp/cu_takes/spxjs3000/wav/001_3000.wav"
+   },
+   {
+    "acc": 1.0,
+    "clar": 0.95,
+    "lastw": 0.12,
+    "med": 134.7,
+    "live": 5.28,
+    "endr": 2.12,
+    "tail": 0.45,
+    "heard": "Its own filings, with NASA's and the FAA's records, let us follow the money.  So who has paid for SpaceX at each step since its first days and what is it building with all that money?",
+    "path": "/tmp/cu_takes/spxjs4000/wav/001_4000.wav"
+   }
+  ]
+ },
+ {
+  "line": 2,
+  "pick": "/tmp/cu_takes/spxj/wav/002.wav",
+  "acc": 1.0,
+  "clar": 0.82,
+  "lastw": 0.1,
+  "med": 137.8,
+  "live": 6.8,
+  "endr": 1.0,
+  "tail": 0.05,
+  "heard": "SpaceX today runs three businesses",
+  "heard_close": null,
+  "forms_missing": [],
+  "all": [
+   {
+    "acc": 1.0,
+    "clar": 0.82,
+    "lastw": 0.1,
+    "med": 137.8,
+    "live": 6.8,
+    "endr": 1.0,
+    "tail": 0.05,
+    "heard": "SpaceX today runs three businesses",
+    "path": "/tmp/cu_takes/spxj/wav/002.wav"
+   }
+  ]
+ },
+ {
+  "line": 3,
+  "pick": "/tmp/cu_takes/spxjs2000/wav/003_2000.wav",
+  "acc": 0.917,
+  "clar": 0.6,
+  "lastw": 0.19,
+  "med": 143.1,
+  "live": 3.69,
+  "endr": 0.72,
+  "tail": 0.16,
+  "heard": "It's rockets, the Starlink Internet service and, newest of all, artificial intelligence.",
+  "heard_close": null,
+  "forms_missing": [],
+  "all": [
+   {
+    "acc": 0.917,
+    "clar": 0.38,
+    "lastw": 0.185,
+    "med": 130.9,
+    "live": 3.54,
+    "endr": 0.63,
+    "tail": 0.21,
+    "heard": "It's Rockets, the Starlink Internet service and, newest of all, artificial intelligence.",
+    "path": "/tmp/cu_takes/spxj/wav/003.wav"
+   },
+   {
+    "acc": 0.917,
+    "clar": 0.6,
+    "lastw": 0.19,
+    "med": 143.1,
+    "live": 3.69,
+    "endr": 0.72,
+    "tail": 0.16,
+    "heard": "It's rockets, the Starlink Internet service and, newest of all, artificial intelligence.",
+    "path": "/tmp/cu_takes/spxjs2000/wav/003_2000.wav"
+   },
+   {
+    "acc": 0.917,
+    "clar": 0.54,
+    "lastw": 0.185,
+    "med": 145.2,
+    "live": 4.71,
+    "endr": 0.67,
+    "tail": 0.15,
+    "heard": "It's rockets, the Starlink Internet service and, newest of all, artificial intelligence.",
+    "path": "/tmp/cu_takes/spxjs3000/wav/003_3000.wav"
+   },
+   {
+    "acc": 0.917,
+    "clar": 0.4,
+    "lastw": 0.17,
+    "med": 147.7,
+    "live": 2.86,
+    "endr": 0.8,
+    "tail": 0.09,
+    "heard": "It's Rockets, the Starlink Internet service and, newest of all, artificial intelligence.",
+    "path": "/tmp/cu_takes/spxjs4000/wav/003_4000.wav"
+   }
+  ]
+ }
+]

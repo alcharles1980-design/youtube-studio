@@ -1,0 +1,42 @@
+[
+{
+"p": 0,
+"s": 0,
+"sec": "Hook",
+"vis": "Number scene: a counter climbs to $19.6 BILLION, tag SPENT ON BUILDING, Q3 2026; beside it a smaller bar to scale, $14.6 BILLION TAKEN IN. Source: SpaceX Q3 2026 results release, 20 Oct 2026.",
+"text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more than the 14.6 billion it took in from customers.",
+"say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars on building things, more than the fourteen point six billion it took in from customers.",
+"t0": 0.0,
+"dur": 10.915
+},
+{
+"p": 1,
+"s": 0,
+"sec": "Hook",
+"vis": "Dark scene: a small drawn rocket over a Pacific atoll, a puff of fire low over the sea; tag KWAJALEIN ATOLL, MARCH 2006. Source: FAA, 2Q 2006 launch report.",
+"text": "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.",
+"say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+"t0": 10.915,
+"dur": 6.908
+},
+{
+"p": 2,
+"s": 0,
+"sec": "Hook",
+"vis": "Card: three stacked document covers, SEC FILINGS / NASA / FAA; stamp FROM THEIR OWN RECORDS.",
+"text": "Its own filings, with NASA's and the FAA's records, let us follow the money.",
+"say": "Its own filings, with NASA's and the FAA's records, let us follow the money.",
+"t0": 17.823,
+"dur": 5.145
+},
+{
+"p": 3,
+"s": 0,
+"sec": "Hook",
+"vis": "Question card; Analyst 09 skeptical; the rocket and the counter small in the corners.",
+"text": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
+"say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
+"t0": 22.968,
+"dur": 6.396
+}
+]
