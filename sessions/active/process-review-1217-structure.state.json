@@ -125,10 +125,10 @@
     },
     {
       "folder": "2026-12-17-spacex-filings-story",
-      "stage": "4. Script cold review (gate 4)",
+      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
       "who": "agent",
       "held": false,
-      "next": "Albert said no on 18 Dec 2026: rework, then ask again. His words: \"Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rule of 5 review rounds without my addition...",
+      "next": "Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)",
       "command": "python3 scripts/engine.py next"
     }
   ],
