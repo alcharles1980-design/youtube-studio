@@ -124,7 +124,7 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
 - id: c10
   fact: The COTS agreement was worth 278 million dollars, paid in steps as milestones were met.
-  says: ["worth 278 million dollars", "NASA would pay as each agreed milestone was completed", "then NASA, milestone by milestone", "NASA's own history describes the 2006 deal as money", "to be paid in increments upon successful milestone completion"]
+  says: ["worth 278 million dollars", "NASA would pay as each agreed milestone was completed", "then NASA, milestone by milestone"]
   used_in: [script]
   value: 278000000
   unit: USD
@@ -290,8 +290,8 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c23
   fact: One customer, not named, was 20.9% of revenue in 2025 (24.2% in 2024, 25.2% in 2023), across all three segments.
-  says: ["One customer accounted for 20.9 percent of SpaceX's revenue in 2025"]
-  used_in: [script]
+  says: []
+  used_in: [outline]
   value: 20.9
   unit: percent
   as_of: '2025-12-31'
@@ -301,7 +301,7 @@ claims:
   quote: Customer A 20.9% 24.2% 25.2% Revenue from this customer relates to all three segments.
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-06-12-424b4.txt
-  note: The filing does NOT name Customer A. Never say it is NASA or the US government.
+  note: The filing does NOT name Customer A. Never say it is NASA or the US government. Not spoken since script draft 3r (19 Dec 2026) - the risks line now gives the newer, larger Q3 2026 figure, Customer B at 34.5% (c152; fact review of draft 3q, round 21, finding 2).
 # ---------------------------------------------------------------- 4. Money over time (all recast to include xAI and X)
 - id: c24
   fact: Group revenue (recast incl. xAI and X) 2023 10.387bn, 2024 14.015bn, 2025 18.674bn dollars.
@@ -504,7 +504,7 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
 - id: c39
   fact: What the IPO money is for, in the prospectus's words - AI compute, launch infrastructure and vehicles, satellite constellations, general purposes; no amounts per use.
-  says: ["As for the money, the prospectus said it would fund the company's growth", "AI computing came first in its list, then launch and satellites", "how the money from the share sale will be split", "In 2026, SpaceX's prospectus said the money from its share sale was", "to fund our growth strategy"]
+  says: ["As for the money, the prospectus said it would fund the company's growth", "AI computing came first in its list, then launch and satellites", "how the money from the share sale will be split"]
   used_in: [script]
   as_of: '2026-06-11'
   source: SpaceX 424B4, Use of Proceeds
@@ -642,18 +642,18 @@ claims:
   note: 'Next sentence: "SpaceX will continue to focus on executing its stand-alone strategy and mission." Say no more than this: no reasons beyond "price and other terms" (N2).'
 - id: c50
   fact: On 1 Dec 2026 SpaceX signed a master lease with an Apollo-managed entity for GPU pods and related equipment, up to about 51.3 billion dollars of purchases, roughly five-year terms, about 8.28% weighted-average rate.
-  says: []
-  used_in: [outline]
+  says: ["has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX"]
+  used_in: [script]
   value: 51300000000
   unit: USD
   as_of: '2026-12-01'
   source: SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm
   kind: primary
-  quote: which the Lessor will purchase for an aggregate purchase price of up to approximately $51.3 billion.
+  quote: the Lessor will acquire and lease to the Company certain graphics processing unit pods and related equipment (the “Equipment”) for use at data centers selected by the Company, which the Lessor will purchase for an aggregate purchase price of up to approximately $51.3 billion.
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-12-04-8k.txt
-  note: 'Same 8-K: "an interest component accruing at a weighted-average rate of approximately 8.28% over the term of the Leases"; initial rent 15% (about $7.7bn if all equipment is bought). The 26 Oct 8-K had expected about $40bn of principal: the deal grew.'
+  note: 'Same 8-K: "an interest component accruing at a weighted-average rate of approximately 8.28% over the term of the Leases"; initial rent 15% (about $7.7bn if all equipment is bought). The 26 Oct 8-K had expected about $40bn of principal: the deal grew. Quote widened 19 Dec 2026 (script draft 3r) to the whole sentence (saved file line 50), so it holds what is spoken - "has agreed to buy ... and lease it to SpaceX" is "the Lessor will acquire and lease to the Company" under the Master Lease signed 1 Dec 2026 (c147). "AI computing equipment" is our plain word for "graphics processing unit pods and related equipment ... for use at data centers": the Q3 10-Q measures the SI (AI) segment''s compute by its GPUs (research/sources/spacex-2026-10-22-10q-q3.txt lines 1483-1484, "In our SI segment, we use nameplate compute as a key business metric" and "the number of GPUs installed in our data centers"; line 159 lists "GPUs" among what the SI compute infrastructure needs). Never "chips" alone (beside Terafab it reads as chip-making) and never "Apollo lent".'
 # ---------------------------------------------------------------- 7. Present day: the third quarter of 2026 (results release 20 Oct 2026 and 10-Q 22 Oct 2026)
 - id: c51
   fact: Q3 2026 revenue 14.575bn dollars, up 161% from 5.576bn a year earlier.
@@ -1112,7 +1112,7 @@ claims:
   note: '"Consumer subscribers" excludes enterprise and government contracts (release Note 2). Table: "Starlink consumer subscribers (# in millions, as of period end) 13.6 12.0 7.2"; ARPU "$69 $66 $83". Revenue per user fell while users grew: say both.'
 - id: c87
   fact: Starship Flight 14 in Q3 2026 was the first orbital Starship flight and first revenue-generating Starship mission, carrying 26 Starlink V3 satellites (about 10x a Falcon 9 Starlink launch's downlink capacity).
-  says: ["Starship made its first orbital flight in the same three months in which the cash pile shrank, carrying a new generation of Starlink satellites", "According to SpaceX, that was also Starship's first mission to bring in revenue"]
+  says: ["Starship made its first orbital flight in that same quarter, carrying a new generation of Starlink satellites", "According to SpaceX, that was also Starship's first mission to bring in revenue"]
   used_in: [script]
   value: 26
   unit: satellites
@@ -1610,7 +1610,7 @@ claims:
   as_of: '2012-05-31'
   note: NASA's own words agree ("over half of the total amount").
 - id: c126
-  fact: NASA's first COTS milestones were financial - by March 2009 SpaceX had met three financial milestones proving it could raise its share of the money.
+  fact: Some of the early COTS milestones were financial (NASA placed them early in the programme) - by March 2009 SpaceX had met three financial milestones proving it could contribute its promised share of the money needed to finish developing Falcon 9 and Dragon. The book gives no order of the milestones, so never "first".
   says: ["Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost", "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule"]
   used_in: [script]
   as_of: '2009-03-31'
@@ -1620,7 +1620,7 @@ claims:
   quote: By March 2009, SpaceX had completed the three financial milestones that proved the company could contribute its promised share of the funding needed to finish development of the Falcon 9 and Dragon vehicles.
   retrieved: '2026-12-18'
   saved: research/sources/nasa-sp-2014-617-cots.txt
-  note: 'Same chapter, why: "NASA placed these financial markers early in the program to allow the space agency to exit the agreement early". So "paid only when something worked" is wrong; "paid as each agreed milestone was completed" is right (c10''s words).'
+  note: 'Same chapter, why: "NASA placed these financial markers early in the program to allow the space agency to exit the agreement early". So "paid only when something worked" is wrong; "paid as each agreed milestone was completed" is right (c10''s words). "early", never "first" (fact reviews of drafts 3o round 20, finding 3, and 3q round 21, finding 11): the book calls the early benchmarks "financing rounds and design reviews" (saved file lines 5574-5576), sets "the first SpaceX System Requirements Review" for early December 2006 (lines 7953-7954) and has the financial milestones done only "By March 2009" (line 5402), so it gives no order.'
 - id: c127
   fact: Other COTS milestones were paper reviews (requirements, design, readiness) and tests, steps on the way to three demonstration missions.
   says: ["Others were design reviews and tests on the way to demonstration flights"]
@@ -1645,7 +1645,7 @@ claims:
   saved: research/sources/nasa-sp-2014-617-cots.txt
   note: 'Same book: "The C1 mission on December 8, 2010, tested the Dragon''s ability to be launched, maneuver in orbit, reenter, and be recovered"; timeline "5/22/2012 – 5/31/2012 SpaceX C2+ final COTS demonstration mission"; "Over the six-year course of the company''s Space Act Agreement, NASA contributed both financial and technical assistance". The book gives no year-by-year payment schedule: say "through 2012", not exact payment dates.'
 - id: c129
-  fact: SpaceX filed notices of private (Regulation D) share sales with the SEC from August 2002 - before any NASA award - and again in 2005, 2007 and August 2008. They are paper filings; the amounts are not online.
+  fact: SpaceX filed notices of private (Regulation D) share sales with the SEC from August 2002 - five months after it was incorporated (c01), four years before the first funded agreements of NASA's COTS competition (c09) - and again in 2005, 2007 and August 2008. They are paper filings; their contents (amounts, buyers) are not online.
   says: ["Before any NASA money, there was private money", "SpaceX filed its first notice of a private share sale with the SEC in August 2002"]
   used_in: [script]
   as_of: '2002-08-19'
@@ -1655,7 +1655,7 @@ claims:
   quote: 2002-08-19 | REGDEX | 9999999997-02-047442 | 9999999997-02-047442.paper | 06
   retrieved: '2026-12-18'
   saved: research/sources/spacex-edgar-regd-filing-list.txt
-  note: 'A notice shows a private offering was made, not how much or from whom. Supports "private money came first" (August 2002 against NASA''s first award in August 2006, c09) without a figure.'
+  note: 'We hold only the notice''s line in the SEC''s index (saved file line 11); the paper itself is not online, so its amount, its buyers and the kind of security are unknown to us, not absent from it. Say "not online", never "no amount" or "no buyer named" (fact reviews of draft 3o, round 20, finding 4, and of 3q, round 21, findings 10 and 11). "Before any NASA money, there was private money" rests on NASA''s own history, that Musk founded SpaceX in 2002 "using his know-how and capital from a previous venture, PayPal" (NASA SP-2014-617, chapter 5; research/sources/nasa-sp-2014-617-cots.txt lines 4979-4983), so private money came with the founding; this notice (19 Aug 2002) is the first Regulation D notice in the index, four years before the first funded agreements of NASA''s COTS competition (18 Aug 2006, c09). c09 says "first" only of the COTS competition: never write "NASA''s first award".'
 - id: c130
   fact: A 2009 SEC Form D shows a 60 million dollar private share offering, 15.025 million sold by its filing on 31 Mar 2009 (first sale 18 Mar 2009).
   says: []
@@ -1902,8 +1902,8 @@ claims:
   note: 'Same section: "We have partnerships with approximately 30 MNOs on six continents, covering an area that is home to approximately 1.9 billion people. We charge MNOs either a fixed fee or a per-mobile user fee-based amount, which is typically passed through to the customer via the carrier as an “add-on” feature." Plans (same section, development, no date): "We are developing more comprehensive satellite-to-mobile services, including broadband data and IoT connectivity". Revenue sits in c136 (footnote). MNO = mobile network operator.'
 - id: c147
   fact: The lessor in the 51.3bn dollar GPU equipment lease of 1 Dec 2026 (c50) is "an entity managed by an affiliate of Apollo Global Management, Inc." (the commitment letter was announced 26 Oct 2026). Value-less; the amount is c50.
-  says: []
-  used_in: [outline]
+  says: ["Since then, an entity managed by an Apollo affiliate"]
+  used_in: [script]
   as_of: '2026-12-01'
   source: SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm
@@ -1911,7 +1911,7 @@ claims:
   quote: entered into a binding commitment letter to enter into a master finance lease with an entity managed by an affiliate of Apollo Global Management, Inc. (the “Lessor”). On December 1, 2026, the Company entered into the definitive Master Equipment Lease Agreement (the “Master Lease”) with the Lessor.
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-12-04-8k.txt
-  note: 'Screen wording that matches the filing: "a fund managed by an Apollo affiliate" or "an Apollo-managed entity". Do not say "Apollo lent" or "Apollo bought the chips": the lessor buys the equipment and leases it to SpaceX (finance lease).'
+  note: 'Screen wording that matches the filing: "a fund managed by an Apollo affiliate" or "an Apollo-managed entity". Do not say "Apollo lent" or "Apollo bought the chips": the lessor buys the equipment and leases it to SpaceX (finance lease). "Since then" in the script (draft 3r) follows "by the end of September 2026": the commitment letter came on 26 Oct 2026 (same 8-K, "As previously announced on October 26, 2026") and the Master Lease on 1 Dec 2026, both after 30 Sep 2026.'
 - id: c148
   fact: Terafab - SpaceX announced a collaboration with Tesla in March 2026 (a general framework agreed), aiming long term at one terawatt of compute hardware a year; Intel joined in April 2026. Specific projects, timelines and spending are still to be negotiated (not yet determined).
   says: []
@@ -1940,8 +1940,8 @@ claims:
   note: '"over" 6bn: say "more than 6 billion dollars". The value is a floor. Contract value over several years, not one quarter''s revenue. Was in c96''s note only; c96 unchanged.'
 - id: c150
   fact: New launch orders signed in Q3 2026 - three more NASA crew missions to the space station, 18 National Security Space Launch missions, three commercial Starfall missions, and a contract to land a payload on the Moon with Starship. No values given.
-  says: []
-  used_in: [outline]
+  says: ["Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship"]
+  used_in: [script]
   as_of: '2026-09-30'
   source: SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), Space Business Highlights
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
@@ -1950,7 +1950,7 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
   stale_after: '2027-01-15'
-  note: 'Full bullet; c97 quotes its first part only (c97 unchanged). The release gives no dollar value for these orders. "Starfall" is not explained in the release: leave it out or explain it from another filing first.'
+  note: 'Full bullet; c97 quotes its first part only (c97 unchanged). The release gives no dollar value for these orders. "Starfall" is not explained in the release: leave it out or explain it from another filing first (draft 3r leaves it out; no other saved source names it). Spoken since draft 3r as an order ("a contract to land a payload on the Moon"), never as a landing; "land a payload on the Moon" is the plain wording of "deliver a payload to the lunar surface". "in the third quarter" reads the bullet as one of the Q3 release''s Space Business Highlights (saved file lines 354-361); the bullet itself gives no signing date.'
 # ---------------------------------------------------------------- 14. Rows for script draft 3q (19 Dec 2026): cash is not profit (viewer test of draft 3p: profit and cash never told apart)
 - id: c151
   fact: What separates SpaceX's cash from operations from its profit - its cash flow statement starts from the net loss, adds back costs that use no cash (depreciation and amortization, share-based pay) and counts the rise in deferred revenue (upfront payments from customers). Nine months to 30 Sep 2026 - net loss 413m, depreciation and amortization +8.934bn, share-based compensation +3.833bn, deferred revenue +4.922bn, operating cash 13.097bn.
@@ -1965,3 +1965,19 @@ claims:
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
   stale_after: '2027-01-15'
   note: 'Value-less: no figure is spoken; the quarter''s cash is c76. Quote: saved file line 1861 (MD&A, nine months); the $4,518m in it is the change against the same nine months of 2025 (4,922 - 404), not a balance. Cash flow statement, same file, lines 425-444 (nine months 2026): "Net loss $ (413)", "Depreciation and amortization 8,934", "Share-based compensation 3,833", "Deferred revenue 4,922", "Net cash provided by operating activities $ 13,097". Q2 10-Q (research/sources/spacex-2026-08-04-10q-q2.txt, lines 422-440), six months: net loss (4,817), 5,290, 1,470, 2,169, 3,466. So the third quarter alone ("that quarter" in the script; ours, not spoken): depreciation and amortization 3,644, share-based compensation 2,363, deferred revenue +2,753, operating cash 9,631 (= c76). The 10-Q states the quarter''s profit directly: income from operations 2,791 and net income 4,404 (lines 275 and 285), both well below the 9,631 of cash. "equipment wearing out" is the plain word for depreciation, most of the D&A: line 636, "Depreciation expense for the three and nine months ended September 30, 2026 was $3,351 million and $8,415 million"; the rest is amortization of intangible assets, $293m and $519m (line 669); 3,351 + 293 = 3,644. Share-based pay, the other cost that uses no cash, is not named in the script.'
+# ---------------------------------------------------------------- 15. Rows for script draft 3r (19 Dec 2026): the latest customer concentration (fact review of draft 3q, round 21, finding 2)
+- id: c152
+  fact: In the three months to 30 Sep 2026 one customer, not named (the 10-Q's "Customer B"), whose revenue relates to the SI (AI) segment, was 34.5% of SpaceX's consolidated revenue (24.2% of the nine months; not more than 10% in either 2025 period).
+  says: ["One customer of the AI business accounted for 34.5 percent of SpaceX's revenue in that quarter"]
+  used_in: [script]
+  value: 34.5
+  unit: percent
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes to the financial statements, Note 3 - Revenue, Concentration of risk
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Customer B 34.5 % * 24.2 % * ______________ * Customer did not represent more than 10% of consolidated revenue for the period. Revenue from Customer A relates to all three segments and revenue from Customer B relates to the SI segment.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'The table after "Consolidated revenue from significant customers is as follows:" (saved file lines 585-586, "Concentration of risk"), columns three months 2026, three months 2025, nine months 2026, nine months 2025 (lines 590-591); the Customer B row is line 593 (34.5% and 24.2% for 2026; "*" for both 2025 periods, the footnote on line 595), the segment sentence line 596. "SI" is the AI segment renamed: "the Super Intelligence (“SI”) segment (formerly known as the AI segment)" (Note 1, line 503), hence "of the AI business". Customer A, all three segments, line 592: 16.6% of the quarter, 23.9% a year earlier, 17.3% and 21.6% for the nine months. The filing does NOT name either customer: never name or guess one (N13), and never tie Customer B to a customer named elsewhere (for example in c141). "that quarter" in the script is the third quarter of 2026 (chapter 7, line 72). Replaces 2025''s 20.9% (c23) in the voice; c23 keeps its row, unspoken. stale_after: the 2026 annual report will give a newer figure. Row proposed by the scriptwriter (drafts/claims_proposed_draft3r.yaml); quote re-read against the saved file by the source-researcher, 19 Dec 2026.'
