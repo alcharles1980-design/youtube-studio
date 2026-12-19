@@ -2,7 +2,7 @@
   "wip_limit": 2,
   "video_budget_usd": 5,
   "month_budget_usd": 40,
-  "max_fix_rounds": 5,
+  "max_fix_rounds": 7,
   "formula_share_warn": 0.5,
   "channel_created": false,
   "start_without_asking": false,

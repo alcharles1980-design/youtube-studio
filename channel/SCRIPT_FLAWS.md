@@ -176,6 +176,7 @@ Full note, 14 Dec 2026, 21:20 ET (setup review: the one full copy on the rule pa
    the source before changing the script (the pilot's $10,000 "fail" was the old note's error). Save each round in `audits/`.
   (Added 14 Dec 2026 (setup review): `scripts/review.py launch` refuses the fourth scored round without Albert's word.)
   (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ET: "Lets make a standing rule of 5 review rounds without my additional approval"): the limit is now **5 scored rounds**, then Albert decides, for every scored review (cold, viewer, pictures, opening): `max_fix_rounds` 5 in `ops/engine.json`. Rounds 4 and 5 run without asking him; from the sixth, `scripts/review.py launch` refuses without his word. Where this page says 3 rounds, read 5.)
+  - R11 -> 18 Dec 2026 20:12 ET: at most 7 scored rounds, then Albert decides (RULES)
 6. After edits: rebuild voice/lines.json, check that no overlay step is lost and that the on-screen words still match (P6, P7).
 7. Add any new flaw to this file the same session, with its example and, where it can be caught by code, a check in
    `ai_tells.py` or `fact_diff.py`, and its wrong wording in `pipeline/qa/known_wrong.tsv`.
