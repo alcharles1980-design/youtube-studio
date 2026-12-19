@@ -87,6 +87,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Dated line, 15 Dec 2026 ET: "25+ in the first 45 s" is a rate, 25 a minute over the opening, as `pace_check.py --opening` measures it.)
 - [ ] **art-director** PL39 -> this video's figures and words live only in its own visuals/spec.py, never in the engine's scene kinds (no check) (added 18 Dec 2026, pre-flight)
 - [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8; rule R6)
+  (Dated line, 19 Dec 2026 09:02 ET, showrunner: R6's card route for Musk and Shotwell. No approved references exist to draw them from (P24), so each name card sits on the public document that names the person (the 424B4 for Musk, c02; NASA's history for Shotwell, c08), never beside an empty room (pictures review round 3, finding 5). Albert may ask for drawn likenesses later.)
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
 - [ ] Check stills (`render_video.py --stills`, `stills_prep.py`) of every scene and each chapter break; P20, P21 -> clean cuts (contract_check)
 - [ ] Captions, cards, chart labels and sources match the script sentence by sentence (rule R12); on-screen words still match after every script edit
