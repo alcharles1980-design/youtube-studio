@@ -138,6 +138,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · A template change re-films every chunk (template hash in every key): land shared-engine fixes in one batch before the pre-film _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · contract_check refused a viewer test Albert had accepted while the engine allowed it (PL84, fixed) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Pre-push lint: hand-off notes need a date on line 1 and 6 bold labels; agents wrote them without _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · plan_holds passed a hold the seam check caught: a tag drawn under a full-frame cover and a half-faded stamp do not count as new on screen _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

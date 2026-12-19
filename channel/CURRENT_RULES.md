@@ -159,7 +159,7 @@ Rules: 265. Left out on purpose: 3. Could not place: 0.
 - **P12** Half-empty paper frame: a ... -> Give every paper ... [no check] -> SF:P12 +1
 - **P13** Same background used again ... -> At most twice ... [no check] -> SF:P13
 - **P14** A chart that undercuts ... -> Linear scale unless ... [no check] -> SF:P14
-- **P15** Text wrapping badly or ... -> Shorten or widen ... [no check] -> SF:P15
+- **P15** Text wrapping badly or ... -> Shorten or widen ... [no check] -> SF:P15 +2
 - **P16** A source line that ... -> Primary source first ... [no check] -> SF:P16
 - **P17** A counter animation that ... -> Start the count ... [no check] -> SF:P17 +1
 - **P18** A named person's card ... -> Draw the named ... [no check] -> SF:P18

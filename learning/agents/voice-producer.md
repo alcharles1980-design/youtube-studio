@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i109 NEW -> NEW: launch_job.py --hook-only cannot take a joined-hook file, so joined hooks need dummy rows... -> no check yet
 - i128 NEW -> NEW: add launch_job.py `--hook-joined` so joined hooks need no dummy rows; evidence: this run's... -> no check yet
 - i141 NEW -> NEW: a tool that builds body_joined_lines.json from lines.json; evidence: the 63-passage file here. -> no check yet
-- ... and 6 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 7 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

@@ -150,6 +150,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **art-director** PILOT_LESSONS 82 -> no drawn frame shows at a scene start or on a cover (border_check)
 - [ ] **scriptwriter** PILOT_LESSONS 83 -> picture notes match the screens before a viewer test (note_screen)
 - [ ] **showrunner** PILOT_LESSONS 84 -> his accept on the rounds box lets the voice stage move (no check)
+- [ ] **art-director** PILOT_LESSONS 85 -> a hold fix draws above any cover; the seam check proves it (seam_stills)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
 - [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
