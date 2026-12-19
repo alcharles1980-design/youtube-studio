@@ -381,7 +381,7 @@ _PART_03 = [
    [*DROP(0.02), stamp('', 'ink', 3000, 3000), stamp('', 'ink', 3010, 3000), kin('TERAFAB: A CHIP PLAN WITH TESLA AND INTEL, JUN 2026', 0.05),
     stamp('NO PROJECTS DECIDED (JUN 2026)', 'ink', x=130, y=700, r=-2, frac=0.65),
     src('Source: SpaceX 424B4 (11 Jun 2026)')],
-   [stamp('', 'ink', 3000, 3000), stamp('', 'ink', 3010, 3000), BG('orbit_satellite'), kin('IN ORBIT: A PLAN', 0.05),
+   [stamp('', 'ink', 3000, 3000), stamp('', 'ink', 3010, 3000), BG('orbit_satellite_v2'), kin('IN ORBIT: A PLAN', 0.05),
     stamp('FURTHER OUT', 'ink', x=130, y=760, r=-2, frac=0.05)],
    [quote('"We expect to begin deploying our orbital AI compute satellites as early as 2028"', 'SpaceX prospectus (424B4)', 0.1), stamp("SPACEX'S OWN WORDS", 'ink', x=130, y=880, r=-2, frac=0.5), CV('orbit_plan', 0, 0.62), stamp('AS EARLY AS 2028', 'red', x=130, y=700, r=-2, frac=0.8)],
  ]),
