@@ -16,17 +16,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 
 ## Learnings (auto)
 
-- 2026-12-12 · `pip install kokoro` fails on Python 3.13 (spacy build); use kokoro-onnx + the GitHub model files _(brand-setup, handover-and-brand-skill)_
-- 2026-12-12 · Design canvases can be edited by Albert in the page: re-read canvas.json before every republish (a 409 conflict happened) _(brand-setup, claude-opus-5-5)_
-- 2026-12-12 · Re-running a generator that writes a whole canvas folder overwrites hand-made files; generate per board _(brand-setup, claude-opus-5-5)_
-- 2026-12-13 · Gemini (the watch route): whole long videos time out, so send 5-minute parts (--start/--end); the free allowance is 20 requests a day, shared by gemini-3.7-flash and 3.8-flash, renewed at midnight Pacific; 'high demand' 503s can hit every Flash model at once, so never plan a same-day Gemini review as a blocker; Gemini 3.6 Flash reviewing v5 found 0 of Albert's 4 notes and made 3 false slips: not a gate _(video-notes, final-qa, v6)_
 - 2026-12-14 · YouTube blocks this cloud workspace: yt-dlp gets 429 and then a bot check after ~30 searches, and full video pages return 429/403 (channel and search list pages work on a good day). pipeline/research reads list pages only (rounded views, youtubetab:approximate_date); add no per-video yt-dlp fetches. Read inside a video with `pipeline/research/watch_notes.py` (Gemini, see above); a result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved` _(video-notes, content-guide-2026-12-13, albert-decisions-and-transcripts)_
-- 2026-12-13 · A 3-seed voice job is ~2.5 h and hits the timeout: one seed per job; worker restarts kill long local jobs: split CPU work into slices _(buffett-v5, unknown)_
-- 2026-12-13 · chunk keys must compare times in frames; 1 ms jitter made 49 of 70 paragraphs look changed _(v6, unknown)_
-- 2026-12-13 · final_check chapter times must come from the render, not metadata.json _(v6, unknown)_
-- 2026-12-13 · A cold-start reviewer found seam_stills failed on a fresh work folder (needed hook_durs) and the template checklist ordered voice before pictures _(benchmark-v6, unknown)_
-- 2026-12-13 · Empty yt-dlp search = failed request, not zero demand; retry _(content-guide-2026-12-13, claude-opus-5-5)_
-- 2026-12-13 · Crowding counts (videos over 500K) change with search wording; use 2-3 phrasings _(content-guide-2026-12-13, claude-opus-5-5)_
 - 2026-12-14 · Account skill needs its scripts bundled; prevideo.py now writes to $YTR_REPO, the repo, or the current folder _(skill-yt-video-research-account, claude-opus-5-5)_
 - 2026-12-14 · A new decision (content mix) left the old numbers in 5 other files; grep for the old figure after any decision _(repo-audit, unknown)_
 - 2026-12-14 · HF download cache files are read-only: copy with copyfile and chmod _(video-folders, unknown)_
@@ -58,8 +48,6 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-14 · each picture fix round created new small faults (edge clipping, a likeness regression): check every changed step's still for edges and likeness before handing back _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · the opening's hook mix came out at -13.4 LUFS: always measure and normalise hook_mix to -16 before rendering _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-15 · A spoken line cut for a fact reason stayed on screen in spec.py: grep spec.py for cut words _(video/nvidia-jensen-huang, claude-opus-5-5)_
-- 2026-12-13 · NexLev free plan: 50 MCP calls a week across ALL its tools (not per tool; plus 5 niche searches a day); it ran out on 13 Dec 2026 and returned on 17 Dec. Budget calls and plan transcript work around it; for name/clash checks scrape youtube.com search directly; vidIQ transcripts cost 5 credits each.
-- 2026-12-12 · A free @handle does not make a channel name unique: generic finance names had 9-18 channels with the exact display name; always search channel names, not just handles
 - 2026-12-13 · Content standard: channel/QUALITY_STANDARD.md is the minimum for every video and post. A writer's own pass misses meaning slips and contradictions; fresh-agent cold reviews (script and pictures) caught 12 (one a self-contradiction) + 19 + 21 issues on the pilot.
 - 2026-12-13 · Narration: headline fragments and bullet-point narration sound robotic in a synthetic voice; overcorrecting gives 40-word lines and filler. Read the whole script aloud as one passage.
 - 2026-12-13 · After any script change, captions, chart labels and visual notes go stale (a "3rd year running" card outlived the fix). Map every sentence to its overlays and re-check.
@@ -138,6 +126,14 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · NEW: the stamp check compared the Screen sha for every kind: a viewer test was rejected (round used) because the pictures were fixed beside it. Only kinds that read visuals compare screens _(ops/fast-pipeline, unknown)_
 - 2026-12-19 · NEW: git add of a whole folder (audits/) swept in another agent's new files; with parallel agents add only named files (step_done --add) _(ops/fast-pipeline, unknown)_
 - 2026-12-19 · NEW: a process change used on a video branch before it ships needs the same files copied there (identical), or the video branch's own checks (engine STOP, tests) fail its pushes _(ops/fast-pipeline, unknown)_
+- 2026-12-19 · stills_prep.py timings overwrote recorded body timings in the pictures pack (924 s estimated against 834.7 s recorded): refused since 19 Dec; pipeline/qa/pictures_pack.py builds the pack with the recorded timings and hybrid estimates for changed sentences _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · the full suite on GitHub takes about 16 minutes; ship.sh waited 15 and stopped a green ship of PR 122; SHIP_TIMEOUT default is now 30 minutes _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · after the cross-fade fix the chunk cache key missed the previous paragraph's beats: a changed chapter-end overlay would have left a stale chapter-start chunk; key v2 _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · a pytest-style test file with no __main__ runner passes without running under check_repo (tests/test_chunks_key.py): check_repo now fails such a file _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · a paragraph left with only a picture note (no spoken words) breaks build.py (steps = sentences): fold its card into a neighbouring paragraph _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · approve.py ask refuses a rounds box that already carries any word of Albert's, so a second round-limit hit cannot be filed with the tool; the ask went into ops/asks.yaml by hand with stop: status-behind-the-work _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · the viewer test reads no visuals: items drawn on screen but missing from the script's picture notes (or noted but never drawn) are invisible to it; keep notes and spec in step _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · a pre-push failure printed only its last line through step_done; the full output is in a /tmp log named by the hook _(video/spacex-filings-story, claude-opus-5-5)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

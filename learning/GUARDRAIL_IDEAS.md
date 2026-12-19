@@ -26,3 +26,6 @@
 - [x] 2026-12-17 · render-engineer: never stop a render by killing render_video.py alone; use render_video.py --stop WORK (PILOT_LESSONS 70) -> evals/INBOX.md i032 _(video/nvidia-jensen-huang, claude-opus-5-5)_ (done: i032 check)
 - [ ] 2026-12-19 · contract_check FAILs PICTURES while parts are unjoined; step_done --add keeps another agent's unfinished file out of a commit -> evals/INBOX.md i087 _(ops/fast-pipeline, unknown)_
 - [ ] 2026-12-19 · tests/test_review_screens_kind.py, tests/test_joined_lines.py, tests/test_spec_join.py (index untouched by join) -> evals/INBOX.md i091 _(ops/fast-pipeline, unknown)_
+- [ ] 2026-12-19 · approve.py ask: accept a new ask on a rounds box when the rounds counted since his latest word reach the limit again -> evals/INBOX.md i160 _(video/spacex-filings-story, claude-opus-5-5)_
+- [ ] 2026-12-19 · step_done.sh: print the pre-push hook's failing lines, not only its last line -> evals/INBOX.md i161 _(video/spacex-filings-story, claude-opus-5-5)_
+- [ ] 2026-12-19 · contract_check: a NOTE-SCREEN diff (screen strings missing from the paragraph's note, note items never drawn), as the pictures reviewer suggested -> evals/INBOX.md i162 _(video/spacex-filings-story, claude-opus-5-5)_

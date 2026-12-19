@@ -26,3 +26,15 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-08 · Alpaca returns about 2,000 rows a page whatever `limit` says. Always follow `next_page_token` until it is null.
 - 2026-08 · Options trades API: `start=` is required, with no `end`/`feed`. The `c` field is a string, so guard it with Array.isArray.
 - 2026-08 · `pg_sleep` while waiting on `pg_net` took the DB offline. Fire, then poll in a later call.
+- 2026-12-12 · `pip install kokoro` fails on Python 3.13 (spacy build); use kokoro-onnx + the GitHub model files _(brand-setup, handover-and-brand-skill)_
+- 2026-12-12 · Design canvases can be edited by Albert in the page: re-read canvas.json before every republish (a 409 conflict happened) _(brand-setup, claude-opus-5-5)_
+- 2026-12-12 · Re-running a generator that writes a whole canvas folder overwrites hand-made files; generate per board _(brand-setup, claude-opus-5-5)_
+- 2026-12-12 · A free @handle does not make a channel name unique: generic finance names had 9-18 channels with the exact display name; always search channel names, not just handles
+- 2026-12-13 · Gemini (the watch route): whole long videos time out, so send 5-minute parts (--start/--end); the free allowance is 20 requests a day, shared by gemini-3.7-flash and 3.8-flash, renewed at midnight Pacific; 'high demand' 503s can hit every Flash model at once, so never plan a same-day Gemini review as a blocker; Gemini 3.6 Flash reviewing v5 found 0 of Albert's 4 notes and made 3 false slips: not a gate _(video-notes, final-qa, v6)_
+- 2026-12-13 · A 3-seed voice job is ~2.5 h and hits the timeout: one seed per job; worker restarts kill long local jobs: split CPU work into slices _(buffett-v5, unknown)_
+- 2026-12-13 · chunk keys must compare times in frames; 1 ms jitter made 49 of 70 paragraphs look changed _(v6, unknown)_
+- 2026-12-13 · final_check chapter times must come from the render, not metadata.json _(v6, unknown)_
+- 2026-12-13 · A cold-start reviewer found seam_stills failed on a fresh work folder (needed hook_durs) and the template checklist ordered voice before pictures _(benchmark-v6, unknown)_
+- 2026-12-13 · Empty yt-dlp search = failed request, not zero demand; retry _(content-guide-2026-12-13, claude-opus-5-5)_
+- 2026-12-13 · Crowding counts (videos over 500K) change with search wording; use 2-3 phrasings _(content-guide-2026-12-13, claude-opus-5-5)_
+- 2026-12-13 · NexLev free plan: 50 MCP calls a week across ALL its tools (not per tool; plus 5 niche searches a day); it ran out on 13 Dec 2026 and returned on 17 Dec. Budget calls and plan transcript work around it; for name/clash checks scrape youtube.com search directly; vidIQ transcripts cost 5 credits each.
