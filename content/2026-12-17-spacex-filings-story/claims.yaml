@@ -1810,7 +1810,7 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line holds: c132 (subscriptions, data licensing, API access to Grok) plus cloud compute and Cursor; the drivers are c140. The 10-Q gives no split inside this line (cloud vs Cursor vs Grok): never put a figure on cloud alone.'
 - id: c140
   fact: SpaceX's own reason for Q3 2026 AI (SI) sales growth - mainly new cloud services agreements coming into use, the Cursor acquisition, and more use of Grok. No figure.
-  says: ["SpaceX gives three main reasons", "New contracts renting computing power to AI firms such as Anthropic had started, more people were using Grok, and it now owned Cursor"]
+  says: ["SpaceX gives three main reasons", "New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor"]
   used_in: [script]
   as_of: '2026-09-30'
   source: SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), SI Business Highlights
@@ -1823,7 +1823,7 @@ claims:
   note: 'The Q3 release and the Q3 10-Q do not name the cloud customers. The counterparty named in a filing is Anthropic (c141, prospectus, May 2026). Saying "Anthropic among them" joins the two filings: true (the Anthropic agreements ramped from May-June 2026 and run to May 2029) but the Q3 documents do not say which agreements were "new" in Q3 - say "renting computing power to other AI companies, such as Anthropic", not "Anthropic drove the growth".'
 - id: c141
   fact: In May 2026 SpaceX (through xAI) signed Cloud Services Agreements with Anthropic PBC giving it compute capacity at COLOSSUS and COLOSSUS II; Anthropic agreed to pay 1.25bn dollars a month through May 2029 (reduced fee during the May-June 2026 ramp); after the first three months either side may end the agreements on 90 days' notice.
-  says: ["AI firms such as Anthropic"]
+  says: ["the AI firm Anthropic"]
   used_in: [script]
   value: 1250000000
   unit: USD a month
