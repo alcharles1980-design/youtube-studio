@@ -87,6 +87,18 @@ def pace_into_map(work, out):
                  + ('  Fix the slow stretches BEFORE the full render (art-director).' if res['fail'] else ''))
     m.write_text('\n'.join(t)); print(t[1]); return res
 
+def info_into_map(video, out):
+    """(19 Dec 2026, PILOT_LESSONS 89) the information check (pipeline/qa/info_check.py) on the check copy's plan and timings, written into map.md's header
+    next to the pace verdict: a blank document page or a screen with nothing to read is found BEFORE the full render. FAIL on the line if any."""
+    m = pathlib.Path(out) / 'map.md'
+    if not m.exists(): return None
+    r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/info_check.py', video, '--quiet'], capture_output=True, text=True)
+    lines = [l for l in r.stdout.splitlines() if l.startswith(('FAIL', 'WARN'))]
+    fails = [l for l in lines if l.startswith('FAIL')]
+    head = (f'INFO FAIL ({len(fails)} screens with a blank document page, nothing to read or only a few words: python3 pipeline/qa/info_check.py content/<folder>): '
+            + ' | '.join(l.split('INFO-CHECK', 1)[1].strip()[:90] for l in fails[:4]) + '  Fix BEFORE the full render (art-director).') if fails else 'INFO PASS (something to read on every screen, no blank document page)'
+    t = m.read_text().split('\n'); t.insert(2, head); m.write_text('\n'.join(t)); print(head); return not fails
+
 def main(a):
     flags = {x for x in a if x.startswith('--') and x != '--work'}
     work = None
@@ -130,6 +142,7 @@ def main(a):
     run([sys.executable, ROOT / 'pipeline/qa/seam_stills.py', work, out / 'seams', f"--video={p['copy']}"], log=out / 'seams.log')
     for f in sorted((out / 'seams').glob('seam_*.jpg')): shutil.copy(f, out / f"break_{f.stem[5:]}.jpg")
     pace_into_map(work, out)
+    info_into_map(p['copy'], out)
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')

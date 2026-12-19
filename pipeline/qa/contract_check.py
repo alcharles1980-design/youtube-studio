@@ -20,6 +20,9 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           NOTE-SCREEN (19 Dec 2026, PILOT_LESSONS 83; WARN only until its false-positive rate is known) a script picture note that says an item is "not drawn"
                     while its number is on screen, an on-screen figure the note and the words never give, a note figure not on screen
                     (pipeline/qa/note_screen.py, which has the detail; a FAIL there shows here as a WARN)
+          INFO-CHECK (19 Dec 2026, PILOT_LESSONS 89, R15) FAIL: a document page of grey placeholder lines with no words beyond its header (doc(), p31_note1()) on
+                    screen; WARN: nothing to read for 1 s+, only 4 words or fewer for 4.5 s+, a paragraph changing the picture far less often than NVIDIA's median
+                    (pipeline/qa/info_check.py; the NVIDIA benchmark has 0 DOCPAGE and 8 WARN-level hits, so only DOCPAGE is a FAIL)
           HOLDS     a picture held into a chapter break, estimated from the plan and the timings before filming
                     (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 4.5 s+ into a break, WARN 3.5 s+; WARN 8 s+ elsewhere
           LISTEN-BODY (17 Dec 2026, PILOT_LESSONS 79) the body's listen-back is SAVED: audits/*_listen_body.md (full pass) and, when the body
@@ -564,6 +567,24 @@ def check_note_screen(v, add):
     if not bad: add('PASS', 'NOTE-SCREEN: no picture note says "not drawn" for a figure that is drawn, and every figure drawn is in the note or the words')
 
 
+def check_info(v, add):
+    """INFO-CHECK (PILOT_LESSONS 89, R15; 19 Dec 2026): something to read on every screen, no blank document pages (pipeline/qa/info_check.py).
+    DOCPAGE is a FAIL (0 hits on the NVIDIA benchmark). EMPTY and THIN are WARN: the NVIDIA benchmark itself shows 8 of them (a drawn scene for its first
+    1-3 s, a few kin-only paragraphs), so a FAIL would refuse the bar; the pictures review reads the WARNs. PACE is a WARN too."""
+    import info_check
+    f = v / 'visuals/spec.py'
+    if not f.exists() or not (v / 'voice/sentences.json').exists(): return
+    try:
+        spec = runpy.run_path(str(f)); res, _ = info_check.analyse(v, spec)
+    except Exception as e: add('WARN', f'INFO-CHECK: could not run: {type(e).__name__}: {str(e)[:100]}'); return
+    docs = [r for r in res if r[1] == 'DOCPAGE']; soft = [r for r in res if r[1] in ('EMPTY', 'THIN')]
+    for _, c, t, m in docs[:12]: add('FAIL', f'INFO-CHECK DOCPAGE {info_check.mmss(t)}: {m}')
+    if len(docs) > 12: add('FAIL', f'INFO-CHECK: and {len(docs) - 12} more document pages: python3 pipeline/qa/info_check.py content/{v.name}')
+    for _, c, t, m in soft[:8]: add('WARN', f'INFO-CHECK {c} {info_check.mmss(t)}: {m}')
+    if len(soft) > 8: add('WARN', f'INFO-CHECK: and {len(soft) - 8} more screens with little or nothing to read: python3 pipeline/qa/info_check.py content/{v.name}')
+    if not res: add('PASS', 'INFO-CHECK: something to read on every screen and no blank document page')
+
+
 def check_plan_holds(v, add):
     """HOLDS (PILOT_LESSONS 71, P20; 16 Dec 2026): a picture held into a chapter break, estimated from the plan and the voice timings
     before any filming (pipeline/qa/plan_holds.py): FAIL at 4.5 s+ into a break, WARN at 3.5 s+; WARN at 8 s+ anywhere else."""
@@ -845,7 +866,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
