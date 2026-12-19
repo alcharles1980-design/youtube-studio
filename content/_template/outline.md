@@ -39,6 +39,14 @@ Use the codebook's words (`research/structure/codebook.yaml`). Copy these into `
 - Climax: the biggest answer; the main question closes:
 - Fair counterpoint (rule R5): who disagrees and why:
 
+## Money, plans and deals (rule R14, Albert 18 Dec 2026; fill from claims.yaml, one line each)
+| Kind | Item (as the filings name it) | Latest size and date | claims row | Where it is told (chapter, spoken or card) or why it is left out |
+|---|---|---|---|---|
+| Revenue line | | | | |
+| Future plan or option (the company's own words, dated) | | | | |
+| Investment, acquisition or stake | | | | |
+| Partnership, big contract or lease (name the partner) | | | | |
+
 ## Ending
 - The callback, image or consequence it lands on (planted in the first third):
 - No recap, no moral, no "the future looks bright". The education-only line.
@@ -49,5 +57,6 @@ Use the codebook's words (`research/structure/codebook.yaml`). Copy these into `
 - [ ] Each fact has a primary source and date (its row in claims.yaml; script.md Sources)
 - [ ] The three "after watching" lines, our own data and our own sum each have their place (channel/VALUE.md)
 - [ ] Structure choices filled in above and copied to metadata.json
+- R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
 - [ ] Word budget: minutes x 150-170 words (punchy explainer pace); draft ~20% over, then cut restatements first
 - [ ] A fresh agent read this outline and could say the main question, the turn of each chapter and the ending

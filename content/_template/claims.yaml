@@ -34,5 +34,10 @@
 #              [Hook, Promise]. It must be "all" before the script is reviewed; the voice and render stages fail without it
 # Amounts written in words ("half of his savings", "five dollars") are listed by the check as warnings: give each real
 # figure a row whose says holds those words.
+#
+# R14 (Albert, 18 Dec 2026): besides the story's facts, keep one row for EVERY revenue line or segment the latest filing reports
+# (size and date), every stated future plan or option (the company's words, dated), and every investment, acquisition, partnership,
+# big contract or lease the filings name (partner named). Group them under a heading "Money, plans and deals". The viewer test fails
+# a script that leaves one out without a reason in outline.md.
 scope: all        # while drafting, a list of the script sections covered so far, e.g. [Hook, Promise]
 claims: []
