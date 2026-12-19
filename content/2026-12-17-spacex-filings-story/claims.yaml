@@ -1705,8 +1705,8 @@ claims:
 # The six lines (c133-c136, c138, c139) add up to total revenue 14,575 (c51): 1,130 + 637 + 3,121 + 2,127 + 538 + 7,022.
 - id: c133
   fact: Space segment line "Launch Services" (Falcon 9 and Falcon Heavy launches for commercial and government customers) brought in 1.130bn dollars in Q3 2026 (1.000bn a year earlier).
-  says: []
-  used_in: [outline]
+  says: ["Those sales came from launches"]
+  used_in: [script]
   value: 1130000000
   unit: USD
   as_of: '2026-09-30'
@@ -1720,8 +1720,8 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line is (424B4, Revenue - Space): "(i) Launch Services for the deployment of payloads to their intended orbits for both commercial and government customers utilizing Falcon 9 and Falcon Heavy".'
 - id: c134
   fact: Space segment line "Launch & Development" (spacecraft and launch and mission services for government agency space programmes, using Falcon, Starship and Dragon) brought in 637 million dollars in Q3 2026 (666m a year earlier).
-  says: []
-  used_in: [outline]
+  says: ["and government space programmes"]
+  used_in: [script]
   value: 637000000
   unit: USD
   as_of: '2026-09-30'
@@ -1735,8 +1735,8 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line is (424B4, Revenue - Space): "(ii) Launch and Development for the development of spacecraft and provision of launch and mission services for government agency space programs utilizing Falcon 9, Falcon Heavy, Starship, and Dragon". The filing says "government agency space programs"; it does not say NASA alone.'
 - id: c135
   fact: Connectivity (Starlink) line "Consumer" - monthly subscriptions from households and other consumer plans - brought in 3.121bn dollars in Q3 2026 (1.986bn a year earlier).
-  says: []
-  used_in: [outline]
+  says: ["from Starlink's consumers"]
+  used_in: [script]
   value: 3121000000
   unit: USD
   as_of: '2026-09-30'
@@ -1750,8 +1750,8 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). Scope (Q3 release definitions): consumer subscribers "includes both personal (e.g., residential and roam) and business (e.g., local priority and global priority) subscription plans" - so "households" alone is narrower than the line; say "consumer subscriptions" or "mostly households" only with that caveat.'
 - id: c136
   fact: Connectivity (Starlink) line "Enterprise & Government", which includes Starlink Mobile (phone service through carriers), brought in 2.127bn dollars in Q3 2026 (1.111bn a year earlier).
-  says: []
-  used_in: [outline]
+  says: ["Starlink's consumers, businesses and governments"]
+  used_in: [script]
   value: 2127000000
   unit: USD
   as_of: '2026-09-30'
@@ -1780,8 +1780,8 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). Same note: "All products revenue is attributable to the Connectivity segment." What is sold (424B4, Revenue - Connectivity): "(ii) the sale of the Starlink Kit (inclusive of the terminal)". The 10-Q does not split the 771m between the Consumer and Enterprise & Government lines: never add it to them.'
 - id: c138
   fact: SI (AI) segment line "Advertising" (ads on X) brought in 538 million dollars in Q3 2026 (454m a year earlier).
-  says: []
-  used_in: [outline]
+  says: ["and from ads on X"]
+  used_in: [script]
   value: 538000000
   unit: USD
   as_of: '2026-09-30'
@@ -1795,8 +1795,8 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What it is: c132 ("the sale of ad products displayed on its X platform"). Nine-month advertising fell (1,323 to 1,248).'
 - id: c139
   fact: SI (AI) segment line "SI Solutions & Infrastructure" (cloud computing for other AI firms, subscriptions, data licensing, Grok API access, and Cursor from 14 Aug 2026) brought in 7.022bn dollars in Q3 2026 (359m a year earlier).
-  says: []
-  used_in: [outline]
+  says: ["ads on X and AI services"]
+  used_in: [script]
   value: 7022000000
   unit: USD
   as_of: '2026-09-30'
@@ -1807,7 +1807,7 @@ claims:
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-10-22-10q-q3.txt
   stale_after: '2027-01-15'
-  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line holds: c132 (subscriptions, data licensing, API access to Grok) plus cloud compute and Cursor; the drivers are c140. The 10-Q gives no split inside this line (cloud vs Cursor vs Grok): never put a figure on cloud alone.'
+  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line holds: c132 (subscriptions, data licensing, API access to Grok) plus cloud compute and Cursor; the drivers are c140. The 10-Q gives no split inside this line (cloud vs Cursor vs Grok): never put a figure on cloud alone. Spoken since script draft 3s (no figure) as "AI services": SI is the AI segment renamed (Note 1, line 503), and the 10-Q says the line is "providing SI solutions and infrastructure, which includes subscription-related offerings for Grok, Cursor, and X products, data licensing arrangements, and API access to Grok models, as well as the sale of cloud services" (saved file line 1537). The X subscriptions and data licensing in it are not AI services in the narrow sense; the plain word follows the segment''s own label.'
 - id: c140
   fact: SpaceX's own reason for Q3 2026 AI (SI) sales growth - mainly new cloud services agreements coming into use, the Cursor acquisition, and more use of Grok. No figure.
   says: ["SpaceX gives three main reasons", "New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor"]
