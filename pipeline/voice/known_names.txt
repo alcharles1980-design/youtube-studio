@@ -76,3 +76,11 @@ Taipei
 Alphabet
 Amazon
 Microsoft
+xAI
+Grok
+Anthropic
+Cursor
+EchoStar
+T-Mobile
+Starlink
+SpaceX

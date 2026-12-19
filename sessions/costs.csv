@@ -43,3 +43,5 @@ utc,branch,project,service,what,est_usd,actual_usd,approved_by
 2026-12-19T04:13:49Z,video/spacex-filings-story,youtube-studio,huggingface,"voice job spxhs3000 ACTUAL (COMPLETED, 2 min, job 6b2601d0b24e6835cb599b3f)",,0.01,actual from the job record
 2026-12-19T04:13:50Z,video/spacex-filings-story,youtube-studio,huggingface,"voice job spxjs4000 ACTUAL (COMPLETED, 2 min, job 6b2601d3b24e6835cb599b4d)",,0.02,actual from the job record
 2026-12-19T04:13:52Z,video/spacex-filings-story,youtube-studio,huggingface,"voice job spxhs4000 ACTUAL (COMPLETED, 2 min, job 6b2601d6b24e6835cb599b56)",,0.01,actual from the job record
+2026-12-19T09:36:46Z,video/spacex-filings-story,youtube-studio,huggingface,"voice job 2026-12-17-spacex-filings-story spxnames (6 lines x 1 take, t4-small, timeout 30 min, job 6b26502db24e6835cb5a75f5; worst case round $0.80)",0.04,,Claude (round worst case under $1 and inside the budgets)
+2026-12-19T09:40:48Z,video/spacex-filings-story,youtube-studio,huggingface,"voice job spxnames ACTUAL (COMPLETED, 2 min, job 6b26502db24e6835cb5a75f5)",,0.02,actual from the job record
