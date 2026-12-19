@@ -133,3 +133,5 @@ Correction under step 19 (ours, proposed 14 Dec 2026, awaiting Albert; step 19 a
 Shorts are on hold (Albert) and blocked until a 9:16 tool exists (ROADMAP "Before video 2").
 
 Added 17 Dec 2026 (orchestration and project management): no step was changed. Across videos, the **project-manager** (`channel/TEAM.md`) keeps the plan and Albert's queue in order: `python3 scripts/pm.py report` shows what is in production, what waits on Albert and for how long, what is overdue, spend against the budgets and open branches; `pm.py plan` names the next three videos and what each waits on (step 0b stays Albert's); the weekly sweep is `pm.py sweep`.
+
+Added 19 Dec 2026 (Albert, 04:45 ET: "comprehensively review these processes and optimize them starting from now"): no gate was removed; more of them now run at the same time. Pictures are built in parts by several art-directors and joined (`scripts/spec_join.py`), the body voice runs beside the pictures, the fact and pictures reviews run side by side, and each round's findings are fixed in one batch before one re-review (`channel/ENGINE.md` section 10). A paid run up to $3 goes ahead (Albert, 19 Dec 2026; it was $1).

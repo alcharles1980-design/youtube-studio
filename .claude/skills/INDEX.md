@@ -22,9 +22,9 @@
 | yt-audit | whole-channel audit and first fixes | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
 | yt-edit | edit list from a raw transcript | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
 | yt-comment | triage and reply to comments in voice | youtube-studio | 1.0 (upstream a2feb21, MIT) | 2026-12-11 |
-| capital-unwrapped-brand | anything that must look or sound like Capital Unwrapped (thumbnail, face, voice, kit); template for another brand | youtube-studio | 1.14.0 | 2026-12-13 |
+| capital-unwrapped-brand | anything that must look or sound like Capital Unwrapped (thumbnail, face, voice, kit); template for another brand | youtube-studio | 1.14.1 | 2026-12-13 |
 | yt-video-research | BEFORE every new video (gate 1): topic from search demand, winning titles, thumbnails and structure, then our version (also a claude.ai account skill: dist/yt-video-research.skill) | youtube-studio | 1.3 | 2026-12-14 |
-| agent-team-protocol | working without hooks (claude.ai chat, other LLMs) | all | 1.1.0 | 2026-12-09 |
+| agent-team-protocol | working without hooks (claude.ai chat, other LLMs) | all | 1.1.1 | 2026-12-09 |
 
 In a cloud workspace the HOME copies (`~/.claude/skills/yt-*`, `~/.claude/youtube/voice.md`) can load instead of the copies here, without the 14 Dec banner: the channel pages win over any skill (setup review, 14 Dec 2026). Versions in this table are checked against each skill by `tests/test_agents_skills.py`.
 

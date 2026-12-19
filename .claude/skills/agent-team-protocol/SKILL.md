@@ -1,7 +1,7 @@
 ---
 name: agent-team-protocol
 description: How to work in any of Albert's repos that use the agent-team structure when Claude Code hooks are NOT running, e.g. a claude.ai chat on his phone, a cloud session, or a non-Claude tool. Use at the start and end of any work in quant-research-lab, AQA, positive-minds-cms, recipe-studio or another repo with an AGENTS.md, and whenever Albert says resume, pick up, handover or continue.
-version: 1.1.0
+version: 1.1.1
 last_verified: 2026-12-09
 ---
 # Working the agent-team way without hooks
@@ -16,7 +16,7 @@ In a claude.ai chat, nothing runs by itself. Do by hand what the hooks would do.
 
 ## During (= PreToolUse / PostToolUse hooks)
 - Never call `api.alpaca.markets` (live). Never push to main or force-push. Never write a key. No `pg_sleep`.
-- State the cost of any compute; above $1 needs Albert's OK. Deploys and destructive SQL also need his OK.
+- State the cost of any compute; above $3 needs Albert's OK ($1 until 19 Dec 2026). Deploys and destructive SQL also need his OK.
 - After editing code, run it or syntax-check it. Treat exactly 1,000 or 2,000 rows as truncated until proven otherwise.
 - Use the agent roles as hats, in order: planner → researcher → builder → verifier → reviewer (in a fresh context, or a subagent if available) → archivist.
 

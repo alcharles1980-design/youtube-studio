@@ -34,6 +34,8 @@ The archivist adds a line at the end of each session when a procedure was done b
 | Outline gate | 1× (last 2026-12-14) | ? | from retro | candidate |
 | pictures | 1× (last 2026-12-14) | ? | from retro | candidate |
 | picture review loop | 1× (last 2026-12-14) | ? | from retro | candidate |
+| Parallel picture parts | 1× (last 2026-12-19) | ? | from retro | candidate |
+| Parallel review round | 1× (last 2026-12-19) | ? | from retro | candidate |
 
 ## Done
 - Removed 17 Dec 2026 (coach): full-sweep (AQA release), adv-list-report, supabase-safe-bulk-write, alpaca-paginated-pull. Copied from the trading template in the first commit (d6276c1); no youtube-studio retro ever named them.

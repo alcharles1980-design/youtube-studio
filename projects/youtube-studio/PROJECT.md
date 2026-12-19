@@ -15,7 +15,7 @@
 - Out (for now): on-camera content, live streams, sponsorship sales, the recipe Reels (they live in recipe-studio).
 
 ## Constraints
-- Spend: up to $1 a run may go ahead; above $1 state the cost and wait for Albert's OK.
+- Spend: up to $3 a run may go ahead (Albert, 19 Dec 2026; it was $1); above $3 state the cost and wait for Albert's OK.
 - Platform rules in `channel/POLICY.md` (original value, AI disclosure, no investment advice, licensed music only).
 - Albert works from an Android phone: every deliverable must be viewable on a phone.
 - Never commit keys (integrations/SECRETS.md).

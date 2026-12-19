@@ -47,6 +47,10 @@ In the roster above, "8 Opening test" means status section 4b (the opening is no
 - **Few and narrow.** Our stages run one after another, so a specialist earns its place by focus, limits and a number
   it owns, not by speed. Several agents cost several times the tokens of one; do not add a sixteenth without a
   measured reason (evals/README.md, "split or merge").
+  (Added 19 Dec 2026, Albert: "optimize them starting from now"; `channel/ENGINE.md` section 10.) Where stages do not depend on each other they now
+  run side by side: picture parts by several art-directors at once (one card, several runs; `scripts/spec_join.py`), the body voice beside the
+  pictures, the fact and pictures reviews together. No new agent was added; the parallel runs share the folder, so each writes only its own files
+  and runs no git command that writes, and the showrunner commits each hand-back (`step_done.sh --add ... --agent ...`).
 - **Least privilege, set in the agent file.** The three reviewers (cold-reviewer, fact-checker, compliance-officer)
   and the qc-inspector have no Write or Edit tool: they return a review and the caller saves it in `audits/`. The
   cold-reviewer can only read. The other three keep a shell, because they must run the checks; their files tell them

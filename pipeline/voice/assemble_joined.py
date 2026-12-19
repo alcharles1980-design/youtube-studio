@@ -1,5 +1,6 @@
 """TRIAL (14 Dec 2026, video 2): assemble the HOOK from JOINED passages instead of one clip a sentence.
-Standard only on Albert's word (flaw V13); until then pipeline/voice/assemble.py is the standard. See README.md "Joined passages".
+Standard only on Albert's word (flaw V13); until then pipeline/voice/assemble.py is the standard. (19 Dec 2026: his word came; joined passages
+are the standard, channel/RULES.md R13.) See README.md "Joined passages".
 
 usage (body, 15 Dec 2026): python assemble_joined.py body BODY_JOINED.json LINES.json PICK_DIR/wav OUT -> body.wav, body_sentences.json (voice time, from 0), body_joins.json, body_passages.json (`say` per passage),
        and sentences.json = hook_sentences.json (OUT's, else the video's voice/) + body_sentences.json (16 Dec 2026)

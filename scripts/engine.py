@@ -38,7 +38,7 @@ GUIDE = ROOT / 'channel/CONTENT_GUIDE.md'
 SETTINGS = ROOT / 'ops/engine.json'
 BOARD = CONTENT / 'BOARD.md'
 COSTS = ROOT / 'sessions/costs.csv'
-DEFAULTS = dict(wip_limit=2, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=7, formula_share_warn=0.5, channel_created=False,
+DEFAULTS = dict(wip_limit=2, run_limit_usd=3, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=7, formula_share_warn=0.5, channel_created=False,
                 start_without_asking=False, next_topic_asked='', last_policy_check='', policy_check_every_days=60, last_demand_scan='', demand_scan_every_days=31)
 ALBERT = re.compile(r"\*\*Albert|Albert's (final )?yes|by Albert\b", re.I)
 ASKED = re.compile(r'\(asked[^)]*\)', re.I)
@@ -519,9 +519,16 @@ def stage_evidence(v):
     return out
 
 
+# Sections that may run side by side (19 Dec 2026, Albert: "comprehensively review these processes and optimize them starting from now"):
+# the body voice (7) needs only the lines (5) and the approved opening (4b), not the pictures (6), and the pictures are re-fitted to the real
+# voice timings afterwards (the section 7 seam and hold box). So voice evidence is not "ahead of the work" while the first open box is in 6.
+PARALLEL = {7: {6}}
+
+
 def behind_work(v, first_open):
-    """-> dict(label, title, files) when files of a later stage exist but the first open box is in an earlier section, else None."""
-    ev = [(s, d) for s, d in stage_evidence(v) if first_open['sec'] < s]
+    """-> dict(label, title, files) when files of a later stage exist but the first open box is in an earlier section, else None.
+    A later stage that may run beside the open one (PARALLEL) is not behind."""
+    ev = [(s, d) for s, d in stage_evidence(v) if first_open['sec'] < s and first_open['sec'] not in PARALLEL.get(s, set())]
     if not ev: return None
     ev.sort(key=lambda x: -x[0])      # the latest section first, so the files shown are the furthest-ahead ones (17 Dec 2026 review)
     return dict(label=first_open['label'], title=first_open['title'], files=[d for _, d in ev][:4], count=len(ev), later=ev[0][0])
@@ -838,7 +845,7 @@ def render_board(snap):
     L += ['', '## Brakes and settings (`ops/engine.json`)',
           f"- Videos in production (an open box before the package stage): **{snap['wip']}** of {s['wip_limit']} allowed.",
           f"- A new topic starts: **{'on the launch order, without asking' if s['start_without_asking'] else 'only when Albert says which'}** (`start_without_asking`).",
-          f"- Spend logged for {snap['month'] or 'no month yet'}: **${snap['spent']:.2f}** (brake at ${s['month_budget_usd']} a month, ${s['video_budget_usd']} a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).",
+          f"- Spend logged for {snap['month'] or 'no month yet'}: **${snap['spent']:.2f}** (a paid run above ${float(s['run_limit_usd']):g} needs his recorded yes; brake at ${s['month_budget_usd']} a month, ${s['video_budget_usd']} a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).",
           f"- Title mix of the next {f['of']} topics: **{f['eli5']} use \"Explained Like You're 5\"**" + (' (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix")' if f['of'] and f['eli5'] / f['of'] > s['formula_share_warn'] else '') + '.',
           f"- Last policy re-check: {s['last_policy_check'] or 'never'} (every {s['policy_check_every_days']} days). Last demand scan: {s['last_demand_scan'] or 'never'} (every {s['demand_scan_every_days']} days).", '']
     return '\n'.join(L)
