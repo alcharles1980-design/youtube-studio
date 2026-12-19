@@ -1611,7 +1611,7 @@ claims:
   note: NASA's own words agree ("over half of the total amount").
 - id: c126
   fact: NASA's first COTS milestones were financial - by March 2009 SpaceX had met three financial milestones proving it could raise its share of the money.
-  says: ["The first steps were financial, with SpaceX showing it could raise its own part of the cost", "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule"]
+  says: ["Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost", "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule"]
   used_in: [script]
   as_of: '2009-03-31'
   source: NASA/SP-2014-617 (2014), chapter 5, Financial Milestones

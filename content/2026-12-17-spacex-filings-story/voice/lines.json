@@ -115,7 +115,7 @@
 "p": 10,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
-"vis": "A path of stepping stones labelled FINANCE, DESIGN REVIEWS, TESTS, DEMO FLIGHTS; a coin drops as each stone lights up; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\". Source: NASA SP-2014-617, chapter 5.",
+"vis": "A path of stepping stones to DEMO FLIGHTS, with stones labelled FINANCE, DESIGN REVIEWS and TESTS along the way; FINANCE sits among the early stones and no stone is marked first (NASA gives no order); a coin drops as each stone lights up; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\". Source: NASA SP-2014-617, chapter 5.",
 "text": "The money came in steps, though: NASA would pay as each agreed milestone was completed.",
 "say": "The money came in steps, though: NASA would pay as each agreed milestone was completed."
 },
@@ -123,15 +123,15 @@
 "p": 10,
 "s": 1,
 "sec": "Chapter 1: Paid step by step",
-"vis": "A path of stepping stones labelled FINANCE, DESIGN REVIEWS, TESTS, DEMO FLIGHTS; a coin drops as each stone lights up; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\". Source: NASA SP-2014-617, chapter 5.",
-"text": "The first steps were financial, with SpaceX showing it could raise its own part of the cost.",
-"say": "The first steps were financial, with SpaceX showing it could raise its own part of the cost."
+"vis": "A path of stepping stones to DEMO FLIGHTS, with stones labelled FINANCE, DESIGN REVIEWS and TESTS along the way; FINANCE sits among the early stones and no stone is marked first (NASA gives no order); a coin drops as each stone lights up; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\". Source: NASA SP-2014-617, chapter 5.",
+"text": "Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost.",
+"say": "Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost."
 },
 {
 "p": 10,
 "s": 2,
 "sec": "Chapter 1: Paid step by step",
-"vis": "A path of stepping stones labelled FINANCE, DESIGN REVIEWS, TESTS, DEMO FLIGHTS; a coin drops as each stone lights up; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\". Source: NASA SP-2014-617, chapter 5.",
+"vis": "A path of stepping stones to DEMO FLIGHTS, with stones labelled FINANCE, DESIGN REVIEWS and TESTS along the way; FINANCE sits among the early stones and no stone is marked first (NASA gives no order); a coin drops as each stone lights up; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\". Source: NASA SP-2014-617, chapter 5.",
 "text": "Others were design reviews and tests on the way to demonstration flights.",
 "say": "Others were design reviews and tests on the way to demonstration flights."
 },
@@ -850,7 +850,7 @@
 {
 "p": 50,
 "s": 0,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Chapter card 7; panel: STARLINK Q3 OPERATING PROFIT $2.4B vs $1.2B A YEAR EARLIER; AI: FIRST QUARTERLY OPERATING PROFIT IN ITS PUBLISHED FIGURES, +$431M; BACKLOG 2.2x. Source: SpaceX Q3 2026 release; 10-Q.",
 "text": "There is good news in the same filings, too.",
 "say": "There is good news in the same filings, too."
@@ -858,7 +858,7 @@
 {
 "p": 50,
 "s": 1,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Chapter card 7; panel: STARLINK Q3 OPERATING PROFIT $2.4B vs $1.2B A YEAR EARLIER; AI: FIRST QUARTERLY OPERATING PROFIT IN ITS PUBLISHED FIGURES, +$431M; BACKLOG 2.2x. Source: SpaceX Q3 2026 release; 10-Q.",
 "text": "Starlink's profit in the third quarter was well above a year earlier.",
 "say": "Starlink's profit in the third quarter was well above a year earlier."
@@ -866,7 +866,7 @@
 {
 "p": 50,
 "s": 2,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Chapter card 7; panel: STARLINK Q3 OPERATING PROFIT $2.4B vs $1.2B A YEAR EARLIER; AI: FIRST QUARTERLY OPERATING PROFIT IN ITS PUBLISHED FIGURES, +$431M; BACKLOG 2.2x. Source: SpaceX Q3 2026 release; 10-Q.",
 "text": "And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
 "say": "And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published."
@@ -874,7 +874,7 @@
 {
 "p": 51,
 "s": 0,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "A risk page with a red margin line; a faceless customer silhouette, tag CUSTOMER A, NOT NAMED: 20.9% OF 2025 REVENUE. Source: SpaceX 424B4, Concentration of risk.",
 "text": "They also set out what could go wrong.",
 "say": "They also set out what could go wrong."
@@ -882,7 +882,7 @@
 {
 "p": 51,
 "s": 1,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "A risk page with a red margin line; a faceless customer silhouette, tag CUSTOMER A, NOT NAMED: 20.9% OF 2025 REVENUE. Source: SpaceX 424B4, Concentration of risk.",
 "text": "One customer accounted for 20.9 percent of SpaceX's revenue in 2025.",
 "say": "One customer accounted for twenty point nine percent of SpaceX's revenue in twenty twenty-five."
@@ -890,7 +890,7 @@
 {
 "p": 52,
 "s": 0,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Name card ELON MUSK, AT THE SHARE SALE (JUNE 2026): CEO, CHIEF TECHNICAL OFFICER, CHAIRMAN; a voting pie, 82.3% shaded, tag PROSPECTUS: AFTER THE SALE; the risk factor's first words on a card. Source: SpaceX 424B4, cover page and Risk Factors.",
 "text": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board.",
 "say": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board."
@@ -898,7 +898,7 @@
 {
 "p": 52,
 "s": 1,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Name card ELON MUSK, AT THE SHARE SALE (JUNE 2026): CEO, CHIEF TECHNICAL OFFICER, CHAIRMAN; a voting pie, 82.3% shaded, tag PROSPECTUS: AFTER THE SALE; the risk factor's first words on a card. Source: SpaceX 424B4, cover page and Risk Factors.",
 "text": "The prospectus said that once the shares were sold, he would hold about 82.3 percent of the votes.",
 "say": "The prospectus said that once the shares were sold, he would hold about eighty-two point three percent of the votes."
@@ -906,7 +906,7 @@
 {
 "p": 52,
 "s": 2,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Name card ELON MUSK, AT THE SHARE SALE (JUNE 2026): CEO, CHIEF TECHNICAL OFFICER, CHAIRMAN; a voting pie, 82.3% shaded, tag PROSPECTUS: AFTER THE SALE; the risk factor's first words on a card. Source: SpaceX 424B4, cover page and Risk Factors.",
 "text": "Elsewhere it lists the company's dependence on him as a risk.",
 "say": "Elsewhere it lists the company's dependence on him as a risk."
@@ -914,7 +914,7 @@
 {
 "p": 53,
 "s": 0,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then a subscriber line rising beside MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026). Source: SpaceX Q3 2026 release.",
 "text": "Two softer spots show up in the latest results.",
 "say": "Two softer spots show up in the latest results."
@@ -922,7 +922,7 @@
 {
 "p": 53,
 "s": 1,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then a subscriber line rising beside MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026). Source: SpaceX Q3 2026 release.",
 "text": "SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025.",
 "say": "SpaceX made thirty-five launches in the third quarter of twenty twenty-six, down from forty-four in the same quarter of twenty twenty-five."
@@ -930,7 +930,7 @@
 {
 "p": 53,
 "s": 2,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Launch tally marks: Q3 2025, 44 / Q3 2026, 35; then a subscriber line rising beside MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026). Source: SpaceX Q3 2026 release.",
 "text": "And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
 "say": "And while Starlink kept adding consumer subscribers, each one paid less on average than a year before."
@@ -938,7 +938,7 @@
 {
 "p": 54,
 "s": 0,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Board-room drawing, empty chairs; tag SPECIAL COMMITTEE: SPACEX + TESLA?, 20 OCT 2026. Source: SpaceX 10-Q, Q3 2026.",
 "text": "Then, on 20 October 2026, SpaceX announced that its board had set up a special committee to look at combining with Tesla.",
 "say": "Then, on the twentieth of October twenty twenty-six, SpaceX announced that its board had set up a special committee to look at combining with Tesla."
@@ -946,7 +946,7 @@
 {
 "p": 55,
 "s": 0,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "The committee's chairs pushed in; stamp DISSOLVED, 7 DEC 2026; the 8-K's words on a card; small print 180-DAY LOCK-UP: LAST RELEASE 8 DEC 2026, SHARE COUNTS \"UP TO\". Source: SpaceX 8-K, 7 Dec 2026; 424B4.",
 "text": "On 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\".",
 "say": "On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms."
@@ -954,7 +954,7 @@
 {
 "p": 55,
 "s": 1,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "The committee's chairs pushed in; stamp DISSOLVED, 7 DEC 2026; the 8-K's words on a card; small print 180-DAY LOCK-UP: LAST RELEASE 8 DEC 2026, SHARE COUNTS \"UP TO\". Source: SpaceX 8-K, 7 Dec 2026; 424B4.",
 "text": "Afterwards its board dissolved the committee, and the company said it would carry on with its stand-alone strategy.",
 "say": "Afterwards its board dissolved the committee, and the company said it would carry on with its stand-alone strategy."
@@ -962,7 +962,7 @@
 {
 "p": 56,
 "s": 0,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Three open boxes on a filing page, each with a question mark: WHO IS CUSTOMER A? HOW IS THE IPO MONEY SPLIT? WHICH TERMS, BEYOND PRICE, BLOCKED THE TESLA DEAL? Small print: NO SPACEX FIGURE FOR TERAFAB (TEXAS GAVE IT); NO DATE FOR FLIGHT 14. Source: SpaceX 424B4; 8-K 7 Dec 2026.",
 "text": "The filings leave three questions open.",
 "say": "The filings leave three questions open."
@@ -970,7 +970,7 @@
 {
 "p": 56,
 "s": 1,
-"sec": "Chapter 7: What could go wrong, in the filings' own words",
+"sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Three open boxes on a filing page, each with a question mark: WHO IS CUSTOMER A? HOW IS THE IPO MONEY SPLIT? WHICH TERMS, BEYOND PRICE, BLOCKED THE TESLA DEAL? Small print: NO SPACEX FIGURE FOR TERAFAB (TEXAS GAVE IT); NO DATE FOR FLIGHT 14. Source: SpaceX 424B4; 8-K 7 Dec 2026.",
 "text": "They don't say who that one customer is, how the money from the share sale will be split, or which terms, beyond price, the two sides could not agree on.",
 "say": "They don't say who that one customer is, how the money from the share sale will be split, or which terms, beyond price, the two sides could not agree on."
