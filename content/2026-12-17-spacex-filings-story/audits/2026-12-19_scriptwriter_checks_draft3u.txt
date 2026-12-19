@@ -1,0 +1,98 @@
+# scriptwriter checks, draft 3u (notes only), 19 Dec 2026
+Script sha: 91d8a2a13495
+Claims sha: 7d15f9283162
+Revision: accafd9
+Spoken sha: 405cf30cb30a
+Screen sha: 28a7a7e1edca
+Spoken sha of draft 3t (before): 405cf30cb30a
+
+## note_screen, draft 3t (before)
+5 FAIL, 0 WARN (p5 x3: $1,767M, $5,248M, $7,560M; p46 x2: $14.1B, $6B called not drawn)
+
+## note_screen, draft 3u (after)
+NOTE-SCREEN: 0 FAIL, 0 WARN (58 body paragraphs read)
+
+## contract_check --stage script
+WARN  CLAIMS: 12 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     two: "A third try came in August 2008. Just after the two stages separated, the spent first stage struck t"
+WARN     two: "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule,"
+WARN     three: "To see how the whole group was doing, we added up what each of its three businesses made or lost fro"
+WARN     nine: "Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put tog"
+WARN     three: "During those same three months, its cash and the investments it could quickly sell fell by about as "
+WARN     two: "Two softer spots show up in the latest results. SpaceX made 35 launches in the third quarter of 2026"
+WARN     three: "The filings leave three questions open. They don't say who that one customer is, how the money from "
+WARN     two: "The filings leave three questions open. They don't say who that one customer is, how the money from "
+WARN     four: "Four things come next. SpaceX's next quarterly results come first, though it has not yet announced t"
+WARN  NAMES: 24 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half, which raises another"
+WARN     Apollo: "Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 bi"
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "In December 2015, SpaceX launched a rocket to space and then landed it back on Earth, a fe"
+WARN     Elon: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Exploration: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     FAA: "Its own filings, with NASA's and the FAA's records, let us follow the money."
+WARN     Falcon: "Its first rocket was Falcon 1, the one we began with, and that first failure, the FAA thou"
+WARN     Intel: "When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla "
+WARN     Louisiana: "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starshi"
+WARN     Mobile: "After those, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for"
+WARN     Moon: "Among the launch orders SpaceX signed in the third quarter was a contract to land a payloa"
+WARN     Musk: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     NASA: "Its own filings, with NASA's and the FAA's records, let us follow the money."
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     SEC: "SpaceX filed its first notice of a private share sale with the SEC in August 2002."
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job ha"
+WARN     Silicon: "A history of the programme published by NASA says that besides his own resources, Musk tur"
+WARN     Space: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Starship: "In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket."
+WARN     Technologies: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Terafab: "When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla "
+WARN     Tesla: "When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla "
+WARN     Valley: "A history of the programme published by NASA says that besides his own resources, Musk tur"
+WARN  REVIEWED-VERSION: 2026-12-19_fact_review_draft3t.md read script 600673c96685, but the script now is 91d8a2a13495: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+0 FAIL, 3 WARN  (stage: script)
+
+## ai_tells (must-be-empty lists)
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it no
+  Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its o
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+
+## say.py --check: exit 0; output differs from draft 3t only in the header line (draft name)
+
+# Fact diff: content/2026-12-17-spacex-filings-story/drafts/script_draft3t.md -> content/2026-12-17-spacex-filings-story/script.md
+
+0 fact mentions gone, 0 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added: - Also named as drawn: p4, p17, p20, p25 (bar order 2023, 2025, 2024), p27, p33, p35, p36, p39 (cloud, then Grok, then Cursor), p42, p44, p48, p51, p52, p55, p57.
+- removed: - Chapter 6: "Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion" (c99, c98; c115 ours, +97.5%); "Spending on b
+- added: - Chapter 6: "Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion" (c99, c98; c115 ours, +97.5%); "Spending on b
+- added: - Hook: Q3 2026 capital spending $19.593bn, said "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things" (c71, Q3 2026 release, 8-K of 20 Oct 2026; "building" is 
+- removed: - Hook: Q3 2026 capital spending $19.593bn, said "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things" (c71, Q3 2026 release, 8-K of 20 Oct 2026; "building" is 
+- added: - Left for the source-researcher: c148's note still gives the card wording "A PLAN; PROJECTS NOT YET DETERMINED" (screen: NO PROJECTS DECIDED (JUN 2026)).
+- added: - Sources: the hook line no longer says a chapter 6 card uses the Texas Governor's release; chapter 6 names c148's quote (424B4 874-880) and note (the dates, 1027-1036) the right way round, drops the 
+- added: - p46 (line 66): the Q2 2026 CONTRACTS card, CLOUD $14.1B, STARSHIELD OVER $6B (c96, c149), is drawn; the note no longer says "not drawn", and says the card has no line to the backlog (fact review 26,
+- added: - p49 (line 69): the Terafab step is the kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL, JUN 2026 and the stamp NO PROJECTS DECIDED (JUN 2026); the Texas panel (MAR 2026, APR 2026, TEXAS ... $16.8B) an
+- added: - p5: the dollar figures on the bars ($1,767M, $5,248M, $7,560M), the Analyst and the red question stamp. p6: the Corporate information page from the start. p31: the Note 1 page, the MERGER tag and th
+- added: Draft 3u (19 Dec 2026): notes only; the spoken words are draft 3t's, unchanged (Spoken sha 405cf30cb30a before and after). PILOT_LESSONS 83: the picture notes now match visuals/spec.py and charts.py a
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX counted 1.7 ": in `- Chapter 6 (finding 7, OUTLINE): what the AI money buys today is spoken: "For AI, much of the money`
+- WARN "In late June it also sold bonds, and used the money to pay off a bridge loan in full, with anything left over for genera": in `- Chapter 5 (cold review 1, 5, 14): one period per comparison: the nine-month sum ends "Running the `
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
