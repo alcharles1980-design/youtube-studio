@@ -70,7 +70,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] `python3 scripts/pre_albert.py content/2026-12-17-spacex-filings-story --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace, loudness)
   (Dated line, 15 Dec 2026 ET: `pre_albert.py` also refuses a video file that is not listed in `media.json` with its sha256 and not on Hugging Face.)
 - [ ] Contact sheet (`WORK/opening-test-contact.jpg`, a still every second) looked at, and the piece listened to once, before it is sent
-- [ ] **Albert approved the opening** (date; his own words only tick this box)
+- [ ] **Albert approved the opening** (date; his own words only tick this box) (asked 19 Dec 2026)
 
 ## 5. Lines (gate 5)
 - [ ] `python pipeline/voice/prep_lines.py content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/voice/lines.json`
