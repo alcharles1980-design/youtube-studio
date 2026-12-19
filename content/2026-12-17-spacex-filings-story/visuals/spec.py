@@ -34,8 +34,8 @@ NOCAM = (1.0, 1.0, 0, 0)       # charts: no camera move (the chart must not crop
 SLOW = (1.0, 1.08, 0, 0)       # drawn scenes: gentle push-in
 SLOWER = (1.0, 1.05, 0.2, 0.1)
 # ---- charts.py: what each chart picture is (name -> stages). Drawn to scale, labelled, >= 90 px inside the frame.
-#   cots(2) starlink_sales(2) starlink_profit(2) rocket_sales(2) two2025(2) group_sales(2) ai_vs_starlink(3) ipo(3) q3(2) q3seg(2) ops9(2) gap(2) cash(2)
-#   perdollar(3) nine(4) backlog(3) launches(2) revsub(3) good(3) reuse(2) attempts(2) reasons(3) compute(1) words(2) payers(3)
+#   cots(2) starlink_sales(3) starlink_profit(2) rocket_sales(2) two2025(2) group_sales(2) ai_vs_starlink(3) ipo(3) q3(2) q3seg(3) ops9(2) gap(2) cash(2)
+#   perdollar(3) nine(4) backlog(5) launches(2) revsub(3) good(3) reuse(2) attempts(2) reasons(3) compute(3) words(2) payers(3)
 # ---- overlay helpers (positions keep every overlay >= 32 px inside every edge; the chapter band covers y > 910 for the first 3 s)
 def kin(t, frac=None):                  return _f({'k': 'kin', 't': t}, frac)
 def src(t, frac=None):                  return _f({'k': 'src', 't': t}, frac)
@@ -70,7 +70,7 @@ _RANGE_01 = (0, 17)
 _PART_01 = [
  # 0 Promise, 1 sentence: three blocks fill in as named
  dict(bg=P, cam=SLOW, steps=[
-   [kin('SPACEX TODAY: THREE BUSINESSES'), blocks(['ROCKETS', 'STARLINK', 'AI']), src('Source: SpaceX 424B4, 11 Jun 2026; Q3 2026 release')],
+   [kin('SPACEX TODAY: THREE BUSINESSES'), blocks(['ROCKETS'], 0.25), blocks(['ROCKETS', 'STARLINK'], 0.5), blocks(['ROCKETS', 'STARLINK', 'AI'], 0.78), src('Source: SpaceX 424B4, 11 Jun 2026; Q3 2026 release')],
  ]),
  # 1 Promise, 2 sentences: Q3 2026 sales split (12% / 36% / 52%, ledger c64-c65: $1.77B, $5.25B, $7.56B)
  dict(bg=P, cam=SLOW, steps=[
@@ -95,7 +95,7 @@ _PART_01 = [
  # 5 NASA agreement 18 Aug 2006, $278 million
  dict(bg='nasa_table', cam=SLOW, steps=[
    [card('NASA + SPACEX', '18 AUG 2006', 110, 300), tag('NASA AGREEMENT', '$278 MILLION', 900, 620, frac=0.6), src('Source: NASA SP-2014-617, chapters 3 and 5')],
-   [kin('A WAY TO CARRY CARGO TO ORBIT'), stamp('A COMMERCIAL WAY TO ORBIT', 'ink', 110, 700, -2, frac=0.55)],
+   [kin('A WAY TO CARRY CARGO TO ORBIT')],
  ]),
  # 6 stepping stones; the quote; steps FINANCE, DESIGN REVIEWS, DEMO FLIGHTS
  dict(bg='stepping_stones', cam=SLOW, steps=[
@@ -130,28 +130,28 @@ _PART_01 = [
  # 11 timeline: three crosses, one tick; FAA words (chapter 1 last line: late step)
  dict(bg=CH('attempts', 0), cam=NOCAM, steps=[
    [CV('attempts', 1, 0.55), src('Source: NASA SP-2014-617; FAA, 2008 Year in Review')],
-   [CV('p01_faa', 0, frac=0.3), stamp('FALCON 1, 28 SEPTEMBER 2008', 'red', 130, 850, -2, frac=0.75), src('Source: FAA, 2008 Year in Review')],
+   [CV('p01_faa', 0, frac=0.3), stamp('AT THE FOURTH TRY', 'red', 130, 850, -2, frac=0.75), src('Source: FAA, 2008 Year in Review')],
  ]),
  # 12 Ch2 start, 2 sentences: payslip, then NASA offers work
  dict(bg='payslip_desk', cam=(1.0, 1.1, 0.3, 0.2), chapter=(2, CH_TITLES[2]), steps=[
-   [card('REACHING ORBIT ONCE', "DOESN'T PAY WAGES", 110, 300, frac=0.15), src('Source: NASA SP-2014-617, chapter 6')],
+   [card('REACHING ORBIT ONCE', "DOESN'T PAY WAGES", 110, 300, frac=0.45), src('Source: NASA SP-2014-617, chapter 6')],
    [card('ONLY MONTHS LATER', 'NASA OFFERS WORK', 110, 300), stamp('REGULAR WORK PAYS', 'red', 1000, 650, 3, frac=0.5)],
  ]),
  # 13 contract card, 23 Dec 2008, $1.6 billion, 12 flights
- dict(bg='dragon_capsule_orbit', cam=SLOW, steps=[
+ dict(bg='dragon_a', cam=SLOW, steps=[
    [card('CARGO TO THE SPACE STATION, 23 DEC 2008', '$1.6 BILLION', 110, 300), tag('DRAGON CAPSULE', '12 FLIGHTS', 110, 650, red=True, frac=0.55), kin('A NASA CONTRACT', frac=0.2), stamp('CARGO FLIGHTS ON DRAGON', 'red', 900, 880, -2, frac=0.75), src('Source: NASA SP-2014-617, chapter 6')],
  ]),
  # 14 split: milestones vs deliveries
  dict(bg='nasa_table', cam=(1.0, 1.1, 0.4, 0.2), steps=[
    [split2('2006: PAID PER MILESTONE', '2008: PAID PER DELIVERY'), stamp('THROUGH 2012', 'ink', 110, 760, -2, frac=0.3),
-    note('In all, NASA paid $396M under the 2006 agreement; 18 milestones added', big=False, frac=0.6), src('Source: NASA SP-2014-617, chapters 5 and 6')],
+    note('In all, NASA paid $396M under the 2006 agreement; 18 milestones added', big=True, frac=0.6), src('Source: NASA SP-2014-617, chapters 5 and 6')],
  ]),
  # 15 Falcon 9 and Dragon: 4 sentences
  dict(bg='falcon9_pad_day_v2', cam=SLOW, steps=[
    [card('ROCKET', 'FALCON 9', 110, 300), card('CAPSULE', 'DRAGON', 110, 560, frac=0.3), kin('DEVELOPED WITH NASA MONEY'), src('Source: NASA SP-2014-617; SpaceX 424B4'), stamp('BOTH CAME GOOD', 'red', 1050, 700, -3, frac=0.65)],
    [tag('FIRST FLIGHT', '4 JUNE 2010', 1150, 200)],
-   [BG('dragon_capsule_orbit'), stamp('BERTHED AT THE STATION: 25 MAY 2012', 'red', 110, 720, -2), note("SpaceX: first commercial spacecraft to deliver cargo to and from the station", frac=0.5)],
-   [BG('dragon_docked'), stamp('78 CREW MEMBERS FROM 20 COUNTRIES, BY 31 MAR 2026', 'red', 110, 860, -2)],
+   [BG('dragon_b'), stamp('BERTHED AT THE STATION: 25 MAY 2012', 'red', 110, 720, -2), note("SpaceX: first commercial spacecraft to deliver cargo to and from the station", frac=0.5)],
+   [BG('dragon_c'), stamp('78 CREW MEMBERS FROM 20 COUNTRIES, BY 31 MAR 2026', 'red', 110, 860, -2)],
  ]),
  # 16 landing, December 2015
  dict(bg='booster_landing', cam=SLOW, steps=[
@@ -161,8 +161,8 @@ _PART_01 = [
  # 17 reuse (chapter 2 last line: late step)
  dict(bg='booster_landing', cam=(1.0, 1.1, 0.3, 0.1), steps=[
    [kin('A ROCKET THAT LANDS CAN FLY AGAIN')],
-   [tag('REUSED ROUTINELY', 'BY 2017', 110, 700), src("Source: SpaceX 424B4, Business (SpaceX's own account)")],
-   [CV('reuse', 1, frac=0.1), kin('LAUNCHES TO 31 MARCH 2026', 0.1)],
+   [kin("SPACEX'S OWN ACCOUNT: REUSED ROUTINELY", 0.5), tag('REUSED ROUTINELY', 'BY 2017', 110, 700), src("Source: SpaceX 424B4, Business (SpaceX's own account)")],
+   [CV('reuse', 1, frac=0.1), kin('LAUNCHES TO 31 MARCH 2026', 0.1), stamp('ONE BOOSTER, 34 FLIGHTS', 'red', 1150, 545, -2, frac=0.6)],
  ]),
 ]
 
@@ -196,14 +196,14 @@ _PART_02 = [
    [quote('"the largest LEO constellation in existence"', "SpaceX's own words, 424B4, Prospectus Summary", 0.1), stamp('WITHIN 3 YEARS OF FIRST LAUNCH', 'ink', x=620, y=800, r=-3, frac=0.62)]]),
  # 20 / p24: dish on a farmhouse roof; subscribers; four customer kinds
  dict(bg='dish_rooftops_v2', cam=SLOW, steps=[
-   [tag('SUBSCRIBERS, 31 MAR 2026', 'ABOUT 10.3 MILLION', 110, 90, frac=0.05), note('ABOUT 9,600 SATELLITES, 164 COUNTRIES AND MARKETS', big=False, frac=0.3),
+   [tag('SUBSCRIBERS, 31 MAR 2026', 'ABOUT 10.3 MILLION', 110, 90, frac=0.05), note('ABOUT 9,600 SATELLITES, 164 COUNTRIES AND MARKETS', big=True, frac=0.3),
     stamp('A SUBSCRIPTION PAYS EVERY MONTH', 'red', x=110, y=790, r=-2, frac=0.6), src('Source: SpaceX 424B4, Business, Connectivity')],
    [tag('STARLINK SELLS TO', 'HOMES', 110, 330), tag('E.G. UNITED AIRLINES, CARNIVAL, MAERSK', 'AIRLINES, SHIPS', 650, 330, frac=0.25),
     tag('ALSO', 'GOVERNMENTS', 110, 560, frac=0.5), tag('THROUGH CARRIERS SUCH AS T-MOBILE', 'PHONES', 800, 560, frac=0.75)]]),
  # 21 / p25: the growth chart begins
  dict(bg=CH('starlink_sales', 0), cam=NOCAM, steps=[
    [stamp('GROWING FAST', 'ink', x=110, y=300, r=-3), src('Source: SpaceX 424B4; our sum')],
-   [CV('starlink_sales', 1, 0.3), stamp('2.9x, OUR ARITHMETIC', 'red', x=110, y=430, r=-3, frac=0.7)]]),
+   [CV('starlink_sales', 1, 0.55), CV('starlink_sales', 2, 0.82), stamp('2.9x, OUR ARITHMETIC', 'red', x=110, y=430, r=-3, frac=0.92)]]),
  # 22 / p26: profit bars, then the rocket business's sales beside them
  dict(bg=CH('starlink_profit', 0), cam=NOCAM, steps=[
    [stamp('FASTER THAN SALES', 'ink', x=1180, y=250, r=-3, frac=0.05), card('STARLINK, 2025', 'MADE $4.4 BILLION', 420, 700, frac=0.55), src(_p02_424)],
@@ -268,24 +268,23 @@ _PART_03 = [
    [src('Source: SpaceX 8-Ks of 23 and 26 Jun 2026; 10-Q Q3 2026'),
     card('THE SHARE SALE CLOSED', '15 JUN 2026', x=70, y=170, frac=0.15),
     stamp('11 DAYS AFTER THE CLOSE', 'red', x=1180, y=250, r=-3, frac=0.55),
-    card('SOLD: BONDS', '$25B OF BONDS', x=70, y=400, frac=0.8)],
-   [card('BRIDGE LOAN ($20B)', 'REPAID IN FULL', x=70, y=630, frac=0.25),
-    note('THE REST: FEES AND GENERAL PURPOSES', big=False, frac=0.7)],
+    card('SOLD', '$25B OF BONDS', x=70, y=400, frac=0.8)],
+   [card('BRIDGE LOAN ($20B)', 'REPAID IN FULL', x=70, y=740, frac=0.25),
+    note('THE REST: FEES AND GENERAL PURPOSES', big=True, frac=0.7)],
  ]),
  # 34 = p38 "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest." (1 sentence)
  dict(bg=CH('q3', 0), cam=NOCAM, steps=[
    [src('Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3'),
     CV('q3', 1, 0.1),
-    stamp('UP 161%', 'red', x=1400, y=600, r=-3, big=True, frac=0.38),
-    CV('q3seg', 0, 0.58),
-    stamp('AI GREW FASTEST', 'ink', x=1000, y=880, r=-2, frac=0.64)],
+    CV('q3seg', 0, 0.5),
+    CV('q3seg', 1, 0.72),
+    CV('q3seg', 2, 0.84)],
  ]),
  # 35 = p39 "SpaceX gives three main reasons." / "New contracts renting computing power ... Cursor ..." (2 sentences)
  dict(bg=P, cam=NOCAM, steps=[
    [src('Source: SpaceX Q3 2026 release; 424B4, Business; 8-K 14 Aug 2026'),
     tag('SPACEX GIVES', 'THREE REASONS', 520, 380, frac=0.1)],
    [CV('reasons', 0),
-    stamp('$1.25B A MONTH', 'ink', x=1050, y=860, r=-3, frac=0.2),
     CV('reasons', 1, 0.42),
     CV('reasons', 2, 0.62)],
  ]),
@@ -318,7 +317,7 @@ _PART_03 = [
    [src('Source: SpaceX 10-Qs; our sum'),
     tag('JULY TO SEPTEMBER', 'SAME 3 MONTHS', 1050, 380, frac=0.3),
     CV('cash', 1, 0.72)],
-   [stamp('THE PILE IS SHRINKING', 'red', x=1000, y=250, r=-2, frac=0.1)],
+   [stamp('THE PILE WAS SHRINKING', 'red', x=1000, y=250, r=-2, frac=0.1)],
  ]),
  # 40 = p44 "Most of that building was for AI." / "For every dollar of AI sales that quarter, ... 2 dollars and 18 cents ..." (chapter 5 last)
  dict(bg=CH('gap', 1), cam=NOCAM, steps=[
@@ -334,8 +333,7 @@ _PART_03 = [
     tag('JANUARY TO SEPTEMBER 2026', 'SALES + SPENDING', 150, 250, frac=0.15)],
    [stamp('ALMOST DOUBLED: +97%', 'red', x=1150, y=330, r=-2, frac=0.2),
     CV('nine', 1, 0.45)],
-   [CV('nine', 2),
-    stamp('ABOUT 3.5x, OUR SUM', 'ink', x=1150, y=560, r=-2, frac=0.3)],
+   [CV('nine', 2)],
  ]),
  # 42 = p46 "SpaceX's filings also show work lined up ahead." / "That is work customers have signed up for ..." / "SpaceX calls this its backlog." / "This backlog grew from 28.4 ... to 63 ..."
  dict(bg=P, cam=NOCAM, steps=[
@@ -344,17 +342,21 @@ _PART_03 = [
    [card('CUSTOMERS SIGNED UP', 'NOT YET DONE', x=110, y=560, frac=0.15),
     stamp('SOME ALREADY PAID FOR', 'ink', x=1000, y=480, r=-3, frac=0.55)],
    [stamp('BACKLOG', 'red', x=1150, y=560, r=-4, big=True)],
-   [CV('backlog', 0, 0.15),
-    CV('backlog', 1, 0.62),
-    stamp('NEW IN Q3: 3 STARFALL MISSIONS', 'ink', x=1000, y=560, r=-2, frac=0.45), stamp('AND A STARSHIP MOON LANDING', 'ink', x=1000, y=690, r=-2, frac=0.6), src('Source: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4; our sum')],
+   [stamp('', 'ink', 3000, 3000), stamp('', 'ink', 3010, 3000),   # clear the stamps of steps 1-2 (the facts panel needs that corner)
+    CV('backlog', 0, 0.1),
+    CV('backlog', 1, 0.45),
+    CV('backlog', 2, 0.75)],
+   [    CV('backlog', 3, 0.05),
+    CV('backlog', 4, 0.5),
+    src('Source: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4; our sum')],
  ]),
  # 43 = p47 "For the rockets, the filings point to Starship ..." / "Starship made its first orbital flight ..." / "According to SpaceX, that was also Starship's first mission to bring in revenue."
  dict(bg='starship_launch', cam=SLOW, steps=[
    [src('Source: SpaceX Q3 2026 release; 424B4'),
     kin('STARSHIP: 2025 RESEARCH BILL', 0.12)],
-   [stamp('FIRST ORBITAL FLIGHT', 'red', x=110, y=300, r=-2, frac=0.12),
+   [kin('STARSHIP, THIRD QUARTER OF 2026', 0.05), stamp('FIRST ORBITAL FLIGHT', 'red', x=110, y=300, r=-2, frac=0.12),
     tag('STARLINK V3 ON BOARD', '26 SATELLITES', 1150, 300, frac=0.6), note('STARLINK V3 (PLAN): UP TO 60 PER STARSHIP LAUNCH', frac=0.5)],
-   [stamp('FIRST REVENUE MISSION', 'ink', x=110, y=430, r=-2),
+   [stamp('SPACEX SAYS: FIRST REVENUE MISSION', 'ink', x=110, y=430, r=-2),
     note('STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE', frac=0.4)],
  ]),
  # 44 = p48 "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana ... first launch targeted for 2029."
@@ -364,32 +366,35 @@ _PART_03 = [
     stamp('DESIGNED FOR THOUSANDS OF FLIGHTS A YEAR', 'ink', x=520, y=300, r=-2, frac=0.45),
     tag('FIRST LAUNCH TARGETED', '2029', 1250, 640, frac=0.72)],
  ]),
- # 45 = p49 "For AI, much of the money goes into computing power on the ground ... 1.7 gigawatts" / "Further out, ... satellites" / "In the words of its prospectus ..." (chapter 6 last)
+ # 45 = p49 (4 sentences) "For AI, much of the money goes into computing power on the ground ... 1.7 gigawatts" / "Further out, ... satellites" / "In the words of its prospectus ..." (chapter 6 last)
  dict(bg='data_centre_hall', cam=SLOW, steps=[
-   [src('Source: SpaceX 424B4; Q3 2026 release'),
+   [src('Source: SpaceX Q3 2026 release; 424B4'),
     kin('COMPUTING POWER ON THE GROUND', 0.1),
     CV('compute', 0, 0.55)],
-   [BG('orbit_satellite'),
+   [CV('compute', 1, 0.05),
+    CV('compute', 2, 0.4),
+    src('Source: SpaceX 424B4; 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release; Texas Governor, 6 Aug 2026')],
+   [BG('orbit_satellite'), kin('IN ORBIT: A PLAN', 0.05),
     stamp('FURTHER OUT', 'ink', x=130, y=760, r=-2, frac=0.05)],
-   [quote('"We expect to begin deploying our orbital AI compute satellites as early as 2028"', 'SpaceX prospectus (424B4)', 0.1),
-    stamp('A PLAN, NOT A RESULT', 'red', x=130, y=880, r=-2, frac=0.6)],
+   [quote('"We expect to begin deploying our orbital AI compute satellites as early as 2028"', 'SpaceX prospectus (424B4)', 0.1), stamp("SPACEX'S OWN WORDS", 'ink', x=130, y=880, r=-2, frac=0.6)],
  ]),
 ]
 
-# ---- part 04_ch7_payoff_close.py: body indexes 46-58 (script paragraphs 50-62)
+# ---- part 04_ch7_payoff_close.py: body indexes 46-57 (script paragraphs 50-61)
 # Part 4: Chapter 7 (WHAT COULD GO WRONG), the Payoff and the Close (end card)
-_RANGE_04 = (46, 58)
+_RANGE_04 = (46, 57)
 _PART_04 = [
  # 46 = script p50 "There is good news in the same filings, too." / "Starlink's profit ..." / "And in that quarter on its own, the AI business ..."
  dict(bg=CH('good', 0), cam=NOCAM, chapter=(7, CH_TITLES[7]), steps=[
    [stamp('IN THE SAME FILINGS', 'ink', 1130, 200, -3, frac=0.15), src(SRC_Q3)],
    [CV('good', 1), src(SRC_Q3)],
-   [CV('good', 2), stamp('A FIRST FOR AI', 'red', 1380, 760, -3, frac=0.55), src(SRC_Q3)],
+   [CV('good', 2), card('A FIRST FOR AI', 'IN ITS PUBLISHED FIGURES', 1060, 800, frac=0.55), src(SRC_Q3)],
  ]),
- # 47 = p51 "They also set out what could go wrong." / "One customer accounted for 20.9 percent of SpaceX's revenue in 2025."
+ # 47 = p51 "They also set out what could go wrong." / "One customer of the AI business accounted for 34.5 percent of SpaceX's revenue in that quarter." (Customer B, c152)
  dict(bg='risk_page', cam=SLOW, steps=[
-   [stamp('WHAT COULD GO WRONG', 'red', 130, 330, -3, True, frac=0.3), src(SRC_424)],
-   [card('CUSTOMER A, NOT NAMED', '20.9% OF 2025 REVENUE', 130, 600), src(SRC_424)],
+   [stamp('WHAT COULD GO WRONG', 'red', 130, 330, -3, True, frac=0.3), src('Source: SpaceX 10-Q Q3 2026, Concentration of risk')],
+   [stamp('', 'ink', 3000, 3000), stamp('', 'ink', 3010, 3000),
+    CV('customer_b', 0, 0.2), src('Source: SpaceX 10-Q Q3 2026, Concentration of risk')],
  ]),
  # 48 = p52 "At the share sale, Musk was ... chief executive ..." / "The prospectus said ... 82.3 percent of the votes." / "Elsewhere it lists ... dependence ... as a risk."
  dict(bg='boardroom_empty', cam=SLOW, steps=[
@@ -415,15 +420,15 @@ _PART_04 = [
  # 52 = p56 "The filings leave three questions open." / "They don't say who that one customer is, how the money ..., or which terms ..."
  dict(bg='stepping_stones', cam=SLOW, steps=[
    [kin('THREE QUESTIONS THE FILINGS LEAVE OPEN', 0.15), src('Source: SpaceX 424B4; 8-K 7 Dec 2026')],
-   [card('QUESTION 1', 'WHO IS CUSTOMER A?', 110, 250, frac=0.1), card('QUESTION 2', 'HOW IS THE IPO MONEY SPLIT?', 110, 500, frac=0.45), card('QUESTION 3', 'WHICH TERMS, BEYOND PRICE, BLOCKED THE TESLA DEAL?', 110, 750, frac=0.75), src('Source: SpaceX 424B4; 8-K 7 Dec 2026')],
+   [card('QUESTION 1', 'WHO IS CUSTOMER B?', 110, 250, frac=0.1), card('QUESTION 2', 'HOW IS THE IPO MONEY SPLIT?', 110, 500, frac=0.45), card('QUESTION 3', 'WHICH TERMS, BEYOND PRICE, BLOCKED THE TESLA DEAL?', 110, 750, frac=0.75), src('Source: SpaceX 424B4; 8-K 7 Dec 2026')],
  ]),
  # 53 = p57 (PAYOFF) "So who has paid for SpaceX?" / founder + private / "After that came the millions paying for Starlink." / "Since June 2026 ... shareholders ... bonds." / "With building now running ahead ..."
  dict(bg=CH('payers', 0), cam=NOCAM, chapter=(0, 'THE PAYOFF'), steps=[
-   [kin('SO WHO HAS PAID FOR SPACEX?', 0.15), src('Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release and 10-Q; 8-K 26 Jun 2026; our sums')],
+   [kin('SO WHO HAS PAID FOR SPACEX?', 0.45), src('Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums')],
    [stamp('PRIVATE MONEY, THEN NASA', 'ink', 900, 200, -2, frac=0.2), CV('payers', 1, 0.55)],
    [CV('payers', 2)],
    [CV('payers', 3, 0.1), stamp('BONDS: $25B, 26 JUN 2026', 'ink', 130, 235, -2, frac=0.75)],
-   [CV('payers', 4, 0.1), stamp('BUILDING RAN AHEAD OF CASH FROM THE BUSINESS', 'ink', 700, 800, -2, frac=0.1), stamp('OUR READING: THE SHARE SALE PAYS THE DIFFERENCE', 'red', 640, 905, -2, frac=0.45), src('Source: SpaceX Q3 2026 release; our sums')],
+   [CV('payers', 4, 0.1), stamp('BUILDING RAN AHEAD OF CASH FROM THE BUSINESS', 'ink', 700, 800, -2, frac=0.1), stamp('OUR READING: THE SHARE SALE PAYS THE DIFFERENCE', 'red', 640, 905, -2, frac=0.45), src('Source: SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; our sums')],
  ]),
  # 54 = p58 "Four things come next." / "SpaceX's next quarterly results come first, ... date." / "After those, in the first half of 2027, ... airwaves ..."
  dict(bg='calendar_desk', cam=SLOW, steps=[
@@ -433,21 +438,16 @@ _PART_04 = [
  ]),
  # 55 = p59 "On 12 June 2027, the lock-up on Musk's own shares ... comes to an end."
  dict(bg='padlocked_certificates', cam=SLOW, steps=[
-   [card('12 JUNE 2027', "MUSK'S SHARES LEAVE THE LOCK-UP", 130, 250, frac=0.1), stamp("MUSK'S LOCK-UP ENDS", 'red', 130, 560, -3, True, frac=0.5), src(SRC_424)],
+   [card('12 JUNE 2027', "MUSK'S SHARES LEAVE THE LOCK-UP", 130, 250, frac=0.1), src(SRC_424)],
  ]),
  # 56 = p60 "Last, SpaceX assumes ... end of November that year ... EchoStar, paid for mostly in its own shares."
  dict(bg='radio_tower_field', cam=SLOW, steps=[
    [card('BY 30 NOV 2027 (SPACEX\'S ASSUMPTION)', 'ECHOSTAR AIRWAVES PURCHASE', 110, 250, frac=0.1), tag('ECHOSTAR DEBT PAID OFF', 'UP TO $8.5B', 120, 500, frac=0.45), tag('IN SPACEX SHARES', 'ABOUT $11.1B', 120, 740, frac=0.65), src('Source: SpaceX 10-Q Q3 2026, Spectrum Transaction')],
  ]),
- # 57 = p61 "NASA's own history describes the 2006 deal ..." / "In 2026, SpaceX's prospectus said ... 'to fund our growth strategy'."
- dict(bg=CH('words', 0), cam=NOCAM, steps=[
-   [src('Source: NASA SP-2014-617, chapter 5; SpaceX 424B4, Use of Proceeds')],
-   [CV('words', 1), src('Source: NASA SP-2014-617, chapter 5; SpaceX 424B4, Use of Proceeds')],
- ]),
- # 58 = p62 (CLOSE, end card) "Every figure ... dated source ..." / "Which turn in SpaceX's story surprised you most ...?" / "This video is for education only, not investment advice."
+ # 57 = p61 (CLOSE) "Every figure ... dated source ..." / "Which turn ... surprised you most ...?" / "This video is for education only ..." (3 steps: the words card, then the end card)
  dict(bg=P, cam=SLOW, steps=[
-   [endcard(NO_NEXT, 'calm'), stamp('EVERY FIGURE HAS A DATED SOURCE', 'ink', 130, 400, -2, frac=0.55)],
-   [card('YOUR TURN', 'WHICH TURN SURPRISED YOU MOST?', 130, 520)],
+   [CV('words', 1, 0.08), src('Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026)')],
+   DROP() + [endcard(NO_NEXT, 'calm'), card('YOUR TURN', 'WHICH TURN SURPRISED YOU MOST?', 130, 520, frac=0.3)],
    [stamp('FOR EDUCATION ONLY', 'red', 130, 840, -2)],
  ]),
 ]

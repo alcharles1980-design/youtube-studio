@@ -58,10 +58,12 @@ def cots(stage):   # NASA $278M + $118M added = $396M (c11); SpaceX $454M (c125 
         vbar(d, 1090, base, 454, px, 330, RED, top='$454M', inner=('SPACEX', WHITE, 56)); label_box(d, 1255, base + 26, 'SPACEX')
         dashed(d, (370, base - 454 * px), (1480, base - 454 * px), INK, 4); txt(d, (1255, 255), '53%, OUR ARITHMETIC', F(ANTON, 58), RED, 'mm')
     axis(d, base); return im
-def starlink_sales(stage):   # c68: 3.869 -> 11.387 (script 3.9, 7.6, 11.4)
+def starlink_sales(stage):   # c68: 3.869 -> 11.387 (script 3.9, 7.6, 11.4); stage 0 axes only, 1 the 2023 bar, 2 all three
     im, d = screen(); title(d, 'STARLINK SALES, DOLLARS BILLION'); sub(d, 'Over the two years to 2025'); base = 880; px = 520 / 11.4
     for i, (y, v, t) in enumerate([('2023', 3.9, '$3.9B'), ('2024', 7.6, '$7.6B'), ('2025', 11.4, '$11.4B')]):
-        x = 360 + i * 430; vbar(d, x, base, v, px, 300, RED if i == 2 else YEL, top=t, size=82); label_box(d, x + 150, base + 26, y)
+        x = 360 + i * 430
+        if stage >= (1 if i == 0 else 2): vbar(d, x, base, v, px, 300, RED if i == 2 else YEL, top=t, size=82)
+        label_box(d, x + 150, base + 26, y)
     axis(d, base); return im
 def starlink_profit(stage):   # c-rows: profit 0.47, 2.0, 4.4; rocket sales 2025 4.1
     im, d = screen(); title(d, 'STARLINK OPERATING PROFIT, DOLLARS BILLION'); sub(d, 'Same scale for every bar'); px = 1000 / 4.6; x0 = 420
@@ -110,21 +112,24 @@ def ipo(stage):   # base 75.0, with the extra shares 86.25 (our sum), received a
     items = [('BASE DEAL', 75.0, '$75.0B', YEL), ('WITH THE EXTRA SHARES (OUR SUM)', 86.25, '$86.25B', WHITE), ('RECEIVED AFTER COSTS', 85.7, '$85.7B', RED)]
     for i, (n, v, t, c) in enumerate(items):
         x = 230 + i * 520
-        if stage >= i: vbar(d, x, base, v, px, 330, c, top=t, size=84); label_box(d, x + 165, base + 26, n if i != 1 else 'EXTRA SHARES (OUR SUM)', 36 if i == 1 else 40, INK)
+        if stage >= i: vbar(d, x, base, v, px, 330, c, top=t, size=84); label_box(d, x + 165, base + 26, n, 34 if i == 1 else 40, INK)
     axis(d, base); return im
 def q3(stage):    # Q3 2026 sales 14.6 (14.575) up 161% from 5.6
     im, d = screen(); title(d, 'SALES, JULY TO SEPTEMBER, DOLLARS BILLION'); sub(d, 'Third quarter of 2026 against a year earlier'); base = 880; px = 520 / 14.6
     vbar(d, 420, base, 5.6, px, 330, YEL, top='$5.6B'); label_box(d, 585, base + 26, '2025')
-    if stage >= 1: vbar(d, 1020, base, 14.575, px, 330, RED, top='$14.6B'); label_box(d, 1185, base + 26, '2026')
-    axis(d, base); return im
+    if stage >= 1:
+        vbar(d, 1020, base, 14.575, px, 330, RED, top='$14.6B'); label_box(d, 1185, base + 26, '2026')
+        txt(d, (1440, 470), '+161%', F(ANTON, 150), RED, 'la'); txt(d, (1440, 640), 'ALL SALES, OUR SUM', F(INTER, 32), GREY, 'la')
+    axis(d, base, 130, 1790); return im
 def q3seg(stage):    # segments Q3 2026: space 1.767 (launches 1.13 + gov 0.64), starlink 5.248 (consumer 3.1 + business/gov 2.1; kits 0.77), AI 7.560 (ads 0.54 + other 7.0)
-    im, d = screen(); title(d, 'SALES BY BUSINESS, JULY TO SEPTEMBER 2026'); sub(d, 'Share of $14.6B, drawn to scale'); px = 1000 / 52; x0 = 350
+    im, d = screen(); title(d, 'SALES BY BUSINESS, JULY TO SEPTEMBER 2026'); sub(d, 'Share of $14.6B, drawn to scale'); px = 800 / 52; x0 = 350
     rows = [('AI', 52, '52%', RED, 'ADS ON X $0.54B + COMPUTING, SUBSCRIPTIONS, GROK AND CURSOR $7.0B'),
             ('STARLINK', 36, '36%', YEL, 'CONSUMER $3.1B + BUSINESS AND GOVERNMENT $2.1B (INCLUDES $0.77B OF DISH KITS)'),
             ('ROCKETS', 12, '12%', WHITE, 'LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B')]
     for i, (n, v, t, c, lines) in enumerate(rows):
         y = 250 + i * 250; txt(d, (x0 - 24, y + 50), n, F(ANTON, 58), INK, 'rm'); hbar(d, x0, y, v, px, 100, c, t, size=70)
-        if stage >= 1: txt(d, (x0, y + 118), lines, F(INTER, 30), GREY)
+        if i == 0 and stage >= 1: txt(d, (x0 + 52 * px + 190, y + 50), 'GREW FASTEST', F(ANTON, 60), RED, 'lm')
+        if stage >= 2: txt(d, (x0 + 18, y + 118), lines, F(INTER, 33), INK)
     d.line((x0, 230, x0, 960), fill=INK, width=7); return im
 def ops9(stage):   # nine months 2026: Starlink +5.211, rockets -1.211, AI -3.295 -> +0.705
     im, d = screen(); title(d, 'OPERATING RESULTS, JANUARY TO SEPTEMBER 2026'); sub(d, 'Dollars billion, our sum from SpaceX figures'); base = 800; px = 420 / 5.211
@@ -184,11 +189,15 @@ def backlog(stage):   # 28.4 -> 63.0 (2.2x); ~67% within a year; 14.1 cloud; Sta
     vbar(d, 190, base, 28.4, px, 280, YEL, top='$28.4B'); label_box(d, 330, base + 26, '31 DEC 2025', 36)
     if stage >= 1:
         vbar(d, 560, base, 63.0, px, 280, RED, top='$63.0B'); label_box(d, 700, base + 26, '30 SEP 2026', 36); txt(d, (900, 250), '2.2x', F(ANTON, 110), RED, 'la'); txt(d, (1150, 290), 'OUR SUM', F(INTER, 30), GREY)
-    if stage >= 2:
-        L = [(['ABOUT 67% EXPECTED AS', 'REVENUE WITHIN A YEAR'], 400), (['$14.1B OF CLOUD CONTRACTS', 'SIGNED IN Q2 2026'], 550), (['STARSHIELD: OVER $6B OF MULTI-YEAR', 'US GOVERNMENT CONTRACTS (Q2 2026)'], 700), (['NEW ORDERS Q3: 3 NASA CREW MISSIONS,', '18 NATIONAL SECURITY LAUNCHES'], 850)]
-        L = [(a, y + 20) for a, y in L]
-        for s, y in L:
-            d.rectangle((900, y, 1790, y + 120), fill=WHITE, outline=INK, width=5); txt(d, (925, y + 34), s[0], F(INTER, 30), INK, 'lm'); txt(d, (925, y + 80), s[1], F(INTER, 30), INK, 'lm')
+    if stage >= 2:   # R14 money and partners, compact (the note's three boxes)
+        for k, (a, b) in enumerate([('ABOUT 67% EXPECTED AS', 'REVENUE WITHIN A YEAR'), ('$14.1B OF CLOUD CONTRACTS', 'SIGNED IN Q2 2026'), ('STARSHIELD: OVER $6B OF MULTI-YEAR', 'US GOVERNMENT CONTRACTS (Q2 2026)')]):
+            y = 394 + k * 102; d.rectangle((900, y, 1790, y + 92), fill=WHITE, outline=INK, width=5); txt(d, (925, y + 24), a, F(INTER, 32), INK, 'lm'); txt(d, (925, y + 65), b, F(INTER, 32), INK, 'lm')
+    if stage >= 3:   # new orders in Q3 2026 (an ORDER for the Moon, never a landing; stage 4 lights it as the voice names it)
+        d.rectangle((900, 700, 1790, 1012), fill=WHITE, outline=INK, width=6); txt(d, (925, 718), 'NEW ORDERS IN Q3 2026', F(INTER, 32), RED, sp=3)
+        txt(d, (925, 758), '3 NASA CREW MISSIONS', F(ANTON, 40), INK); txt(d, (925, 806), '18 NATIONAL SECURITY LAUNCHES', F(ANTON, 40), INK)
+    if stage >= 4:
+        d.rectangle((915, 868, 1775, 1000), fill=YEL, outline=INK, width=5)
+        for k, l in enumerate(['A CONTRACT TO LAND A PAYLOAD', 'ON THE MOON WITH STARSHIP']): txt(d, (940, 886 + k * 48), l, F(ANTON, 40), INK)
     axis(d, base, 130, 830); return im
 def launches(stage):    # Q3 2025: 44 launches, Q3 2026: 35
     im, d = screen(); title(d, 'LAUNCHES IN THE THIRD QUARTER'); sub(d, 'Same quarter, a year apart'); base = 880; px = 520 / 44
@@ -201,12 +210,12 @@ def revsub(stage):    # monthly revenue per consumer subscriber: 83 (Q3 2025), 6
         if stage >= i: x = 260 + i * 460; vbar(d, x, base, v, px, 300, c, top=f'${v}'); label_box(d, x + 150, base + 26, n)
     axis(d, base); return im
 def good(stage):    # Starlink Q3 operating profit 2.4 vs 1.2 a year earlier; AI +431M
-    im, d = screen(); title(d, 'STARLINK OPERATING PROFIT, JULY TO SEPTEMBER'); sub(d, 'Dollars billion, third quarter of 2026 against 2025'); base = 880; px = 520 / 2.4
-    vbar(d, 330, base, 1.2, px, 300, YEL, top='$1.2B'); label_box(d, 480, base + 26, 'Q3 2025')
-    if stage >= 1: vbar(d, 820, base, 2.4, px, 300, GREEN, top='$2.4B', topcol=INK); label_box(d, 970, base + 26, 'Q3 2026')
-    axis(d, base, 130, 1250)
+    im, d = screen(); title(d, 'STARLINK OPERATING PROFIT, JULY TO SEPTEMBER'); sub(d, 'Dollars billion, third quarter of 2026 against 2025'); base = 810; px = 450 / 2.4
+    vbar(d, 280, base, 1.2, px, 300, YEL, top='$1.2B'); label_box(d, 430, base + 26, 'Q3 2025')
+    if stage >= 1: vbar(d, 700, base, 2.4, px, 300, GREEN, top='$2.4B', topcol=INK); label_box(d, 850, base + 26, 'Q3 2026')
+    axis(d, base, 130, 1000)
     if stage >= 2:
-        d.rectangle((1330, 400, 1790, 700), fill=WHITE, outline=INK, width=7); txt(d, (1560, 440), 'AI BUSINESS', F(INTER, 34), RED, 'ma', 3); txt(d, (1560, 500), '+$431M', F(ANTON, 100), GREEN, 'ma'); txt(d, (1560, 625), 'FIRST QUARTERLY', F(INTER, 28), INK, 'ma'); txt(d, (1560, 660), 'OPERATING PROFIT', F(INTER, 28), INK, 'ma')
+        d.rectangle((1330, 400, 1790, 760), fill=WHITE, outline=INK, width=7); txt(d, (1560, 440), 'AI BUSINESS', F(INTER, 34), RED, 'ma', 3); txt(d, (1560, 500), '+$431M', F(ANTON, 100), GREEN, 'ma'); txt(d, (1560, 625), 'FIRST OPERATING PROFIT', F(INTER, 28), INK, 'ma'); txt(d, (1560, 662), "IN SPACEX'S PUBLISHED", F(INTER, 28), INK, 'ma'); txt(d, (1560, 699), 'FIGURES', F(INTER, 28), INK, 'ma')
     return im
 def reuse(stage):    # over 540 of about 650 orbital launches on reused rockets; one booster reflown 34 times
     im, d = screen(); px = 1100 / 650; x0 = 330
@@ -220,9 +229,9 @@ def reuse(stage):    # over 540 of about 650 orbital launches on reused rockets;
             r, c = divmod(i, 17); x = 150 + c * 98; y = 670 + r * 140; d.rounded_rectangle((x, y, x + 74, y + 100), 14, fill=WHITE, outline=INK, width=5); txt(d, (x + 37, y + 50), str(i + 1), F(ANTON, 42), INK, 'mm')
         txt(d, (130, 960), '34 REFLIGHTS', F(ANTON, 60), RED, 'la')
     return im
-CH = dict(cots=(cots, 2), starlink_sales=(starlink_sales, 2), starlink_profit=(starlink_profit, 2), rocket_sales=(rocket_sales, 2), two2025=(two2025, 2), group_sales=(group_sales, 2),
-          ai_vs_starlink=(ai_vs_starlink, 3), ipo=(ipo, 3), q3=(q3, 2), q3seg=(q3seg, 2), ops9=(ops9, 2), gap=(gap, 3), cash=(cash, 2), perdollar=(perdollar, 3), nine=(nine, 4),
-          backlog=(backlog, 3), launches=(launches, 2), revsub=(revsub, 3), good=(good, 3), reuse=(reuse, 2))
+CH = dict(cots=(cots, 2), starlink_sales=(starlink_sales, 3), starlink_profit=(starlink_profit, 2), rocket_sales=(rocket_sales, 2), two2025=(two2025, 2), group_sales=(group_sales, 2),
+          ai_vs_starlink=(ai_vs_starlink, 3), ipo=(ipo, 3), q3=(q3, 2), q3seg=(q3seg, 3), ops9=(ops9, 2), gap=(gap, 3), cash=(cash, 2), perdollar=(perdollar, 3), nine=(nine, 4),
+          backlog=(backlog, 5), launches=(launches, 2), revsub=(revsub, 3), good=(good, 3), reuse=(reuse, 2))
 
 def plate(boxes, ttl=None, subt=None):
     """text boxes: (x, y, w, h, kicker, big_lines, small_lines, fill). Sizes: kicker 34, big 56, small 36 (phone legible)."""
@@ -250,11 +259,21 @@ def reasons(stage):    # SpaceX's own reasons for Q3 growth
     if stage >= 1: b.append((130, 720, 820, 200, 'ALSO', ['MORE USE OF GROK'], [], YEL))
     if stage >= 2: b.append((1000, 250, 790, 420, 'CURSOR, BOUGHT 14 AUG 2026', ['VALUED AT $60B,', 'PAID IN SPACEX SHARES'], ['$608M OF SALES TO 30 SEP'], WHITE))
     return plate(b, "SPACEX'S OWN REASONS", 'Third quarter of 2026')
-def compute(stage):
-    b = [(130, 230, 1660, 290, 'NAMEPLATE COMPUTE, 30 SEP 2026', ['1.7 GIGAWATTS'], ["SPACEX'S COUNT", 'UP FROM 0.6 GW A YEAR EARLIER'], WHITE),
-         (130, 550, 800, 400, 'CHIP EQUIPMENT LEASE, 1 DEC 2026', ['UP TO $51.3B'], ['FROM AN APOLLO-MANAGED ENTITY', 'AT AN AVERAGE RATE OF ABOUT 8.28%'], WHITE),
-         (990, 550, 800, 400, 'TERAFAB, WITH TESLA (MAR 2026)', ['AND INTEL (APR 2026)', 'A PLAN'], ['PROJECTS NOT YET DETERMINED', 'TEXAS: A FIRST PHASE, $16.8B+'], YEL)]
+def compute(stage):   # stage 0: the count; 1: + the GPU equipment lease (under the lease sentence); 2: + Terafab and Texas
+    b = [(130, 230, 1660, 290, 'NAMEPLATE COMPUTE, 30 SEP 2026', ['1.7 GIGAWATTS'], ["SPACEX'S COUNT", 'UP FROM 0.6 GW A YEAR EARLIER'], WHITE)]
+    if stage >= 1:
+        b.append((130, 550, 800, 440, 'GPU EQUIPMENT LEASE, 1 DEC 2026', ['UP TO $51.3B'], ['FROM AN APOLLO-MANAGED ENTITY', 'AT AN AVERAGE RATE OF ABOUT 8.28%', 'IT BUYS IT, THEN LEASES IT TO SPACEX'], WHITE))
+    if stage >= 2:
+        b.append((990, 550, 800, 440, 'TERAFAB, WITH TESLA (MAR 2026)', ['AND INTEL (APR 2026)', 'A PLAN'], ['PROJECTS NOT YET DETERMINED', 'TEXAS: A FIRST PHASE, $16.8B+'], YEL))
     return plate(b, 'BUILDING THE COMPUTING')
+def customer_b(stage):   # the 10-Q's "Customer B": a faceless silhouette (ours, not a person) and the card; 34.5% of revenue, Jul-Sep 2026 (c152)
+    im, d = screen(); title(d, 'ONE CUSTOMER, JULY TO SEPTEMBER 2026')
+    d.ellipse((260, 300, 460, 500), fill=GREY, outline=INK, width=7); d.pieslice((140, 520, 580, 960), 180, 360, fill=GREY, outline=INK, width=7)
+    txt(d, (360, 400), '?', F(ANTON, 130), WHITE, 'mm')
+    d.rectangle((762, 262, 1790, 862), fill=(210, 208, 202)); d.rectangle((750, 250, 1778, 850), fill=WHITE, outline=INK, width=7)
+    txt(d, (785, 290), "CUSTOMER B (THE FILING'S LABEL)", F(INTER, 36), RED, sp=2); txt(d, (785, 345), 'NOT NAMED', F(INTER, 36), GREY)
+    txt(d, (785, 430), 'A CUSTOMER OF THE AI BUSINESS', F(ANTON, 56), INK); txt(d, (785, 540), '34.5%', F(ANTON, 190), RED); txt(d, (785, 760), "OF SPACEX'S REVENUE, JULY TO SEPTEMBER 2026", F(ANTON, 44), INK)
+    return im
 def words(stage):
     b = [(130, 260, 800, 520, "NASA'S HISTORY OF THE 2006 DEAL", ['"TO BE PAID IN INCREMENTS', 'UPON SUCCESSFUL', 'MILESTONE COMPLETION"'], ['NASA SP-2014-617, chapter 5'], WHITE)]
     if stage >= 1: b.append((990, 260, 800, 520, 'SPACEX PROSPECTUS, 2026', ['"TO FUND OUR', 'GROWTH STRATEGY"'], ['Use of Proceeds, share sale'], YEL))
@@ -268,11 +287,11 @@ def payers(stage):   # stage 0 = empty staircase; stage s = first s+1 steps show
         txt(d, (x + 190, y + 78), steps[i][0], F(ANTON, 50 if len(steps[i][0]) < 16 else (42 if len(steps[i][0]) < 20 else 34)), INK, 'mm'); txt(d, (x + 190, y + 165), steps[i][1], F(INTER, 28), GREY, 'mm')
     if stage >= 4:
         px = 9; txt(d, (130, 170), 'JULY TO SEPTEMBER 2026', F(INTER, 30), GREY, 'la')
-        d.rectangle((130, 220, 130 + 19.6 * px * 2, 270), fill=RED, outline=INK, width=6); txt(d, (130 + 19.6 * px * 2 + 14, 245), '$19.6B BUILDING', F(ANTON, 40), INK, 'lm')
-        d.rectangle((130, 300, 130 + 9.6 * px * 2, 350), fill=YEL, outline=INK, width=6); txt(d, (130 + 9.6 * px * 2 + 14, 325), '$9.6B CASH FROM THE BUSINESS (OUR SUM)', F(ANTON, 34), INK, 'lm')
+        d.rectangle((130, 220, 130 + 19.6 * px * 2, 270), fill=RED, outline=INK, width=6); txt(d, (130 + 19.6 * px * 2 + 14, 245), '$19.6B BUILDING, JUL-SEP 2026', F(ANTON, 40), INK, 'lm')
+        d.rectangle((130, 300, 130 + 9.6 * px * 2, 350), fill=YEL, outline=INK, width=6); txt(d, (130 + 9.6 * px * 2 + 14, 325), '$9.6B CASH FROM THE BUSINESS, JUL-SEP 2026 (OUR SUM)', F(ANTON, 34), INK, 'lm')
         txt(d, (130, 385), 'GAP ABOUT $10B', F(ANTON, 44), RED, 'la')
     return im
-CH.update(attempts=(attempts, 2), reasons=(reasons, 3), compute=(compute, 1), words=(words, 2), payers=(payers, 5))
+CH.update(attempts=(attempts, 2), reasons=(reasons, 3), compute=(compute, 3), words=(words, 2), payers=(payers, 5))
 
 def p01_faa(stage):   # Part 1: the FAA's words on Falcon 1's fourth flight (script Chapter 1 last line)
     return plate([(130, 260, 1660, 520, 'FAA, 2008 YEAR IN REVIEW', ['FIRST SUCCESSFUL ORBITAL FLIGHT OF A', 'PRIVATELY DEVELOPED AND OPERATED', 'LIQUID-FUELLED ROCKET'], ['Falcon 1, 28 September 2008'], YEL)], 'FALCON 1 REACHED ORBIT')
@@ -280,7 +299,7 @@ CH.update(p01_faa=(p01_faa, 1))
 
 def lead_risk(stage):   # Part 4 (lead fix): the risk factor's first words, on a plate so it replaces the voting pie cleanly
     return plate([(130, 280, 1660, 420, 'RISK FACTORS, SPACEX 424B4', ['"WE ARE HIGHLY DEPENDENT ON THE', 'CONTINUED SERVICE AND PERFORMANCE', 'OF MR. MUSK"'], [], YEL)], 'ONE OF THE RISKS THE PROSPECTUS LISTS')
-CH.update(lead_risk=(lead_risk, 1))
+CH.update(lead_risk=(lead_risk, 1), customer_b=(customer_b, 1))
 if __name__ == '__main__':
     for n in (sys.argv[1:] or CH):
         fn, k = CH[n]
