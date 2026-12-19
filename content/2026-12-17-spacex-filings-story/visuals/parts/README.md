@@ -2,6 +2,7 @@
 
 `visuals/spec.py` (header, helpers, `SPEC = build_spec()`) joins the four files `parts/NN_name.py` in file-name order. Each part file holds:
 ```python
+RANGE = (0, 17)   # first and last body index of this part (checked and used by scripts/spec_join.py); NO import line
 # one comment line per paragraph naming its script paragraph and sentences
 ENTRIES = [
  dict(bg=..., cam=..., steps=[[...], [...]]),   # index 0

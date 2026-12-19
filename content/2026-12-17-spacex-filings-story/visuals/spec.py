@@ -1,6 +1,6 @@
 # Picture plan for the BODY of the SpaceX video (script draft 3o). HEADER written by the lead art-director, 19 Dec 2026.
 # The 59 entries (one per script paragraph after the hook, in order) live in visuals/parts/NN_*.py; see parts/README.md for the ranges.
-# Shared helpers below are the ONLY place figures/colours/covers are defined; parts import them with:  from spec import *   (see README).
+# Shared helpers below are the ONLY place figures/colours/covers are defined; parts use them directly (no import; see parts/README.md).
 # Steps: step i appears with sentence i; an overlay with 'frac' appears that far into its sentence. Engine limits (page_tmpl.html):
 #   cards: last 3 kept per paragraph (a COVER is a card); stamps: last 2; quote, kin, name, src, note, face: 1 each; tags: all.
 import pathlib, runpy

@@ -266,6 +266,10 @@ def payers(stage):   # who has paid, stage 0..3 = steps shown 2, 3, 4 (and the g
         d.rectangle((130, 300, 130 + 14.6 * px * 2, 360), fill=YEL, outline=INK, width=6); txt(d, (130 + 14.6 * px * 2 + 14, 330), '$14.6B TAKEN IN', F(ANTON, 40), INK, 'lm')
     return im
 CH.update(attempts=(attempts, 2), reasons=(reasons, 3), compute=(compute, 1), words=(words, 2), payers=(payers, 3))
+
+def p01_faa(stage):   # Part 1: the FAA's words on Falcon 1's fourth flight (script Chapter 1 last line)
+    return plate([(130, 260, 1660, 520, 'FAA, 2008 YEAR IN REVIEW', ['FIRST SUCCESSFUL ORBITAL FLIGHT OF A', 'PRIVATELY DEVELOPED AND OPERATED', 'LIQUID-FUELLED ROCKET'], ['Falcon 1, 28 September 2008'], YEL)], 'FALCON 1 REACHED ORBIT')
+CH.update(p01_faa=(p01_faa, 1))
 if __name__ == '__main__':
     for n in (sys.argv[1:] or CH):
         fn, k = CH[n]
