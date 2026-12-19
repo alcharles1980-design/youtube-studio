@@ -130,9 +130,11 @@ def q3seg(stage):    # Q3 2026: stage 0 the three bars; 1 + AI GREW FASTEST; 2 +
     if stage >= 1: txt(d, (x0 + 52 * px + 190, ys[0] + bh / 2), 'GREW FASTEST', F(ANTON, 56), RED, 'lm')
     L = x0 + 18; small = lambda y, s: txt(d, (L + 30, y), s, F(INTER, 28), GREY)
     if stage >= 2: txt(d, (L, ys[2] + bh + 18), 'LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B', F(INTER, 34), INK)
-    if stage >= 3:
-        txt(d, (L, ys[1] + bh + 16), 'CONSUMER $3.1B', F(INTER, 34), INK); small(ys[1] + bh + 56, 'INCLUDES $0.77B OF DISH KITS')
-        txt(d, (L, ys[1] + bh + 100), 'BUSINESS AND GOVERNMENT (INCL. PHONE SERVICE) $2.1B', F(INTER, 34), INK); small(ys[1] + bh + 140, 'INCLUDES $0.77B OF DISH KITS')
+    if stage >= 3:   # ONE note spanning both Starlink lines: the 10-Q does not split the $771m between them (c137), so it is not drawn under each
+        txt(d, (L + 20, ys[1] + bh + 16), 'CONSUMER $3.1B', F(INTER, 34), INK)
+        txt(d, (L + 20, ys[1] + bh + 62), 'BUSINESS AND GOVERNMENT (INCL. PHONE SERVICE) $2.1B', F(INTER, 34), INK)
+        d.line((L, ys[1] + bh + 18, L, ys[1] + bh + 98), fill=RED, width=6); d.line((L, ys[1] + bh + 18, L + 10, ys[1] + bh + 18), fill=RED, width=6); d.line((L, ys[1] + bh + 98, L + 10, ys[1] + bh + 98), fill=RED, width=6)
+        txt(d, (L + 20, ys[1] + bh + 112), 'THE TWO LINES TOGETHER INCLUDE $0.77B OF DISH KITS (NOT SPLIT)', F(INTER, 28), RED)
     if stage >= 4: txt(d, (L, ys[0] + bh + 18), 'ADS ON X $0.54B + COMPUTING, SUBSCRIPTIONS, GROK AND CURSOR $7.0B', F(INTER, 34), INK)
     d.line((x0, 215, x0, 960), fill=INK, width=7); return im
 def ops9(stage):   # nine months 2026: Starlink +5.211, rockets -1.211, AI -3.295 -> +0.705
