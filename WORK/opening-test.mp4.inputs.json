@@ -1,0 +1,22 @@
+{
+ "mode": "opening",
+ "film": "opening-test.mp4",
+ "film_sha256": "7c9b43da82e3d76c18fda9c2e152e1899c1636c51867aec47dff29eb2db415e8",
+ "inputs": {
+  "voice/hook_durs.json": "e279116e9163f1b1f9c59e98cdd5e1eb85c7f0b5336f35dd6f94cfd7997e73e8",
+  "voice/hook_words.json": "747249725537c8fb4ca62db31a06b6391391e63a62f53fab39b7dfeef1a1831e",
+  "voice/hook_sentences.json": "109a482ec2b90f4397707e7c2dbeac9777f444819b3c5bb0c231e44fb2a20b46",
+  "voice/hook_punch.json": "2a1858af99dd09556d4d479de47471d6831a4ef14e9e8a8ea668ef1df80c2272",
+  "voice/hook_sfx.json": "f06e0f18bf9683fa7685820993cea1a000a9eb0111a2080292f842c0001e328b",
+  "visuals/hook_page.py": "3b8538aca86139db48a075db58e730a0088d43d24c0fbd4882ed5f0c3715008a",
+  "script.md": "06907713904d2b9f83ffc976fdadc1b9d8e57e667ff2d549ab58c61dfb7ab4b8",
+  "voice/hook_mix.wav": "a3a1ba8ac95ad2b6b95e811dab81bb962a04ef50ec8ee72d8e8fb84f11961767"
+ },
+ "narration": {
+  "hook": {
+   "file": "hook_mix.wav",
+   "sha256": "a3a1ba8ac95ad2b6b95e811dab81bb962a04ef50ec8ee72d8e8fb84f11961767",
+   "from": "the video folder (voice/)"
+  }
+ }
+}
