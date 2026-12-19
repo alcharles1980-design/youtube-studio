@@ -220,7 +220,7 @@ def review_status(folder, key='fact_review'):
     elif k in screen_kinds and state == 'current' and screen_stamp is None:
         snote = 'no "Screen sha:" line: an old review, so nobody can tell which screen text it read'
     scope, parent = (scp.group(1).lower(), scp.group(2)) if scp else ('full', None)          # an old report with no Scope line was a full read
-    if k == 'fact_review' and scope == 'changed-lines' and state == 'current':
+    if k == 'fact_review' and scope == 'changed-lines' and state in ('current', 'stalescreen'):      # 19 Dec 2026: a broken chain is said even when the screens also moved
         pf = f.parent / parent if parent else None
         ok = False
         if pf and pf.is_file() and pf != f:
