@@ -166,12 +166,13 @@ claims:
   value: 1600000000
   unit: USD
   as_of: '2008-12-23'
-  source: NASA/SP-2014-617 (2014), chapter 6
+  source: NASA/SP-2014-617 (2014), chapter 8, Legacy (the same figures in its own words in chapter 6, Collaboration)
   url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
   kind: primary
   quote: SpaceX was awarded a contract worth $1.6 billion for 12 CRS delivery flights using its capsule-shaped Dragon spacecraft.
   retrieved: '2026-12-17'
   saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: 'Source corrected 19 Dec 2026 (fact review of draft 3s, round 25, finding 3) - the quote is saved file lines 9211-9214, in chapter 8 (which starts at line 9117), not chapter 6. Chapter 6 gives the same contract in its own words, so screen source lines naming chapter 6 stay right - lines 8361-8366, "SpaceX was contracted to deliver the specified quantity of upmass (cargo to ISS) over 12 missions for a total price of $1.6 billion", and the photo caption at lines 8162-8163, "SpaceX was contracted for 12 missions".'
 # ---------------------------------------------------------------- 2. Turning points (2010-2020)
 - id: c14
   fact: First Falcon 9 launch, 4 June 2010, from Cape Canaveral.
@@ -1914,16 +1915,16 @@ claims:
   note: 'Screen wording that matches the filing: "a fund managed by an Apollo affiliate" or "an Apollo-managed entity". Do not say "Apollo lent" or "Apollo bought the chips": the lessor buys the equipment and leases it to SpaceX (finance lease). "Since then" in the script (draft 3r) follows "by the end of September 2026": the commitment letter came on 26 Oct 2026 (same 8-K, "As previously announced on October 26, 2026") and the Master Lease on 1 Dec 2026, both after 30 Sep 2026.'
 - id: c148
   fact: Terafab - SpaceX announced a collaboration with Tesla in March 2026 (a general framework agreed), aiming long term at one terawatt of compute hardware a year; Intel joined in April 2026. Specific projects, timelines and spending are still to be negotiated (not yet determined).
-  says: []
-  used_in: [outline]
+  says: ["When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided"]
+  used_in: [script]
   as_of: '2026-06-11'
-  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Prospectus Summary, our strategy
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Prospectus Summary, Our Leading Capabilities, AI Compute Infrastructure (the quote) and Our AI Compute Infrastructure Advantage and Growth Strategy (the dates, in the note)
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
   kind: primary
-  quote: We announced a collaboration with Tesla in March 2026 to build the Terafab initiative with a long-term goal of producing one terawatt of compute hardware each year. In connection with such collaboration, we have agreed with Tesla on a general framework for the future development of Terafab. Intel joined the project in April 2026 and is expected to contribute its expertise in designing, fabricating, and packaging ultra-high performance chips to help Terafab scale.
+  quote: The addition of Terafab, a chip manufacturing initiative with Tesla and Intel, aims to further extend our vertical integration to chip design and manufacturing to alleviate potential future chip shortages at SpaceX, optimize compute performance, and potentially reduce overall compute costs. In connection with such collaboration, we have agreed with Tesla on a general framework for the future development of Terafab. Any specific projects undertaken pursuant to this framework will be subject to separate negotiations and agreements (including any development timelines, milestones and capital expenditures) and have not yet been determined.
   retrieved: '2026-12-18'
   saved: research/sources/spacex-2026-06-12-424b4.txt
-  note: 'Next sentence (crosses a page break, so in the note): "Any specific projects undertaken pursuant to this framework will be subject to separate negotiations and agreements (including any development timelines, milestones and capital expenditures) and have not yet been determined." Adds the partners and dates to c93 (c93 unchanged). A plan, not a built plant: card wording "A PLAN; PROJECTS NOT YET DETERMINED".'
+  note: 'Quote changed 19 Dec 2026 for script draft 3t: saved file lines 874-880, one passage with no page break, so the whole spoken sentence rests on the quote - "a chip manufacturing initiative with Tesla and Intel" (a plan to make chips, with Tesla and Intel; "aims"), "have not yet been determined" (no projects had been decided). "When SpaceX sold its shares" dates it to the prospectus of 11 Jun 2026 (as_of; the sale closed 15 Jun 2026, c37), hence "had". The dates on the card, from the same prospectus, lines 1027-1032, the row''s quote until draft 3t - "We announced a collaboration with Tesla in March 2026 to build the Terafab initiative with a long-term goal of producing one terawatt of compute hardware each year. In connection with such collaboration, we have agreed with Tesla on a general framework for the future development of Terafab. Intel joined the project in April 2026 and is expected to contribute its expertise in designing, fabricating, and packaging ultra-high performance chips to help Terafab scale." There the "Any specific projects ..." sentence crosses a page break (lines 1032-1036). Adds the partners and dates to c93 (c93 unchanged). A plan, not a built plant: card wording "A PLAN; PROJECTS NOT YET DETERMINED", dated June 2026. Since then, on 6 Aug 2026, Texas announced the first phase of the Terafab project in Grimes County (c92; the Texas Governor, not a SpaceX filing): never say the projects are undecided today.'
 - id: c149
   fact: In Q2 2026 SpaceX was awarded over 6bn dollars of multi-year US government contracts for Starshield, mainly two big Space Force contracts for satellite communications and sensing constellations in low Earth orbit.
   says: []
