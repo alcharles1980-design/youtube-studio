@@ -130,7 +130,7 @@ _PART_01 = [
  # 11 timeline: three crosses, one tick; FAA words (chapter 1 last line: late step)
  dict(bg=CH('attempts', 0), cam=NOCAM, steps=[
    [CV('attempts', 1, 0.55), src('Source: NASA SP-2014-617; FAA, 2008 Year in Review')],
-   [CV('p01_faa', 0, frac=0.3), stamp('FALCON 1 REACHED ORBIT', 'ink', 130, 850, -2, frac=0.35), stamp('AT THE FOURTH TRY', 'red', 1050, 880, -2, frac=0.8), src('Source: FAA, 2008 Year in Review')],
+   [CV('p01_faa', 0, frac=0.3), stamp('FALCON 1 REACHED ORBIT', 'ink', 130, 850, -2, frac=0.35), stamp('AT THE FOURTH TRY', 'red', 1050, 880, -2, frac=0.8), *DROP(0.7), CV('attempts', 1, 0.7), src('Source: FAA, 2008 Year in Review')],
  ]),
  # 12 Ch2 start, 2 sentences: payslip, then NASA offers work
  dict(bg=P, cam=NOCAM, chapter=(2, CH_TITLES[2]), steps=[
