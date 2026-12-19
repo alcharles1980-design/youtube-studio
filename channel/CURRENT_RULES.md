@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 268. Left out on purpose: 3. Could not place: 0.
+Rules: 269. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -27,11 +27,12 @@ Rules: 268. Left out on purpose: 3. Could not place: 0.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 84 rules)
+(key `script`; 85 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
 - **R10** Narration sounds like a person talking, not ... -> RU:R10 +5
+- **R15** Every screen informs, and every number is ... -> RU:R15 +4
 - **F1** Headline fragment: a "sentence" ... -> "176 billion dollars ... [contract_check] -> SF:F1
 - **F2** Announcer cue or label -> "Let's put some ... [ai_tells] -> SF:F2
 - **F3** Filler phrase -> Cut it and ... [ai_tells] -> SF:F3

@@ -145,3 +145,16 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   sourced; contested or unfinished ones said as such (R5).
 - Where it is checked: the claims ledger has a row for each item (source-researcher); the outline lists them and where each is told (story-editor);
   the viewer test lists them and names any the ledger has that the script leaves out (an item left out without a reason = FIX FIRST).
+
+## R15 Every screen informs, and every number is explained for a viewer with no finance background (Albert, 19 Dec 2026, 17:52 ET)
+From Albert's notes on the SpaceX full video v1 (his exact words: memory/CORRECTIONS.md, 19 Dec 2026).
+- **Something to read on screen at every moment:** an infographic, a chart, a card with a figure and what it means, a labelled diagram. A drawn
+  scene alone is a backdrop, never the whole picture; it carries a card or chart within the first second.
+- **No blank document pages:** a page shown as a document carries the words that matter from it (a quote, a figure, a highlighted line), never
+  grey placeholder lines alone.
+- **Every number lands with context:** what it measures, compared with what, and why it matters to the story, in plain words, before or right
+  after it is said. A run of figures without a sentence that ties them together fails.
+- **Plain words for every term:** "building" says what is built; "investments" says in what; a time word ("months later") names its date.
+- **The benchmark is the NVIDIA full video v2:** its picture density and pace (about 26 changes a minute on the fixed pace check) are the bar.
+- Where it is checked: the scriptwriter's context check and the cold review (every number has its context); the art-director's checks
+  (infographic on every step, no blank page); the pace check on the pictures pack before filming; the pictures review.
