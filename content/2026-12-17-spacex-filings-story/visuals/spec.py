@@ -343,7 +343,8 @@ _PART_03 = [
    [src('Source: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026); Q2 and Q3 2026 releases; our sum'),
     card("IN SPACEX'S FILINGS", 'WORK AHEAD', x=110, y=280, frac=0.1)],
    [card('CUSTOMERS SIGNED UP', 'NOT YET DONE', x=110, y=560, frac=0.15),
-    stamp('SOME ALREADY PAID FOR', 'ink', x=1000, y=480, r=-3, frac=0.55)],
+    stamp('SOME ALREADY PAID FOR', 'ink', x=1000, y=480, r=-3, frac=0.5),
+    card('Q2 2026 CONTRACTS', 'CLOUD $14.1B, STARSHIELD OVER $6B', x=880, y=130, frac=0.55)],
    [stamp('BACKLOG', 'red', x=1150, y=620, r=-4, big=True)],
    [stamp('', 'ink', 3000, 3000), stamp('', 'ink', 3010, 3000),   # clear the stamps of steps 1-2 (the facts panel needs that corner)
     CV('backlog', 0, 0.1),
@@ -369,14 +370,17 @@ _PART_03 = [
     stamp('DESIGNED FOR THOUSANDS OF FLIGHTS A YEAR', 'ink', x=520, y=300, r=-2, frac=0.45),
     tag('FIRST LAUNCH TARGETED', '2029', 1250, 640, frac=0.72)],
  ]),
- # 45 = p49 (4 sentences) "For AI, much of the money goes into computing power on the ground ... 1.7 gigawatts" / "Further out, ... satellites" / "In the words of its prospectus ..." (chapter 6 last)
+ # 45 = p49 (5 sentences; the third is Terafab) "For AI, much of the money goes into computing power on the ground ... 1.7 gigawatts" / "Further out, ... satellites" / "In the words of its prospectus ..." (chapter 6 last)
  dict(bg='data_centre_hall', cam=SLOW, steps=[
    [src('Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026)'),
     kin('COMPUTING POWER ON THE GROUND', 0.1),
     card('NAMEPLATE COMPUTE, 30 SEP 2026', '1.7 GIGAWATTS', 110, 330, frac=0.55), note("SPACEX'S COUNT; UP FROM 0.6 GW A YEAR EARLIER", frac=0.6)],
    [note(' ', big=False), CV('compute', 1, 0.05),
-    CV('compute', 2, 0.4),
-    src('Source: SpaceX 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release; Texas Governor, 6 Aug 2026')],
+    stamp('THE LESSOR BUYS,<br>SPACEX LEASES', 'red', x=1010, y=700, r=-3, frac=0.5),
+    src('Source: SpaceX 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release')],
+   [*DROP(0.02), stamp('', 'ink', 3000, 3000), stamp('', 'ink', 3010, 3000), kin('TERAFAB: A CHIP PLAN WITH TESLA AND INTEL, JUN 2026', 0.05),
+    stamp('NO PROJECTS DECIDED YET', 'ink', x=130, y=700, r=-2, frac=0.65),
+    src('Source: SpaceX 424B4 (11 Jun 2026)')],
    [BG('orbit_satellite'), kin('IN ORBIT: A PLAN', 0.05),
     stamp('FURTHER OUT', 'ink', x=130, y=760, r=-2, frac=0.05)],
    [quote('"We expect to begin deploying our orbital AI compute satellites as early as 2028"', 'SpaceX prospectus (424B4)', 0.1), stamp("SPACEX'S OWN WORDS", 'ink', x=130, y=880, r=-2, frac=0.5), CV('orbit_plan', 0, 0.62), stamp('AS EARLY AS 2028', 'red', x=130, y=700, r=-2, frac=0.8)],

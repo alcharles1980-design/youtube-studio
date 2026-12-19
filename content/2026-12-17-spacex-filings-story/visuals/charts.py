@@ -265,12 +265,10 @@ def reasons(stage):    # SpaceX's own reasons for Q3 growth
     if stage >= 1: b.append((130, 720, 820, 200, 'ALSO', ['MORE USE OF GROK'], [], YEL))
     if stage >= 2: b.append((1000, 250, 790, 420, 'CURSOR, BOUGHT 14 AUG 2026', ['VALUED AT $60B,', 'PAID IN SPACEX SHARES'], ['$608M OF SALES TO 30 SEP'], WHITE))
     return plate(b, "SPACEX'S OWN REASONS", 'Third quarter of 2026')
-def compute(stage):   # stage 0: the count; 1: + the GPU equipment lease (under the lease sentence); 2: + Terafab and Texas
+def compute(stage):   # stage 0: the count; 1: + the GPU equipment lease (under the lease sentence)
     b = [(130, 230, 1660, 290, 'NAMEPLATE COMPUTE, 30 SEP 2026', ['1.7 GIGAWATTS'], ["SPACEX'S COUNT", 'UP FROM 0.6 GW A YEAR EARLIER'], WHITE)]
     if stage >= 1:
         b.append((130, 550, 800, 440, 'GPU EQUIPMENT LEASE, 1 DEC 2026', ['UP TO $51.3B'], ['FROM AN APOLLO-MANAGED ENTITY', 'AT AN AVERAGE RATE OF ABOUT 8.28%', 'IT BUYS IT, THEN LEASES IT TO SPACEX'], WHITE))
-    if stage >= 2:
-        b.append((990, 550, 800, 440, 'TERAFAB, WITH TESLA (MAR 2026)', ['AND INTEL (APR 2026)', 'A PLAN'], ['PROJECTS NOT YET DETERMINED', 'TEXAS: A FIRST PHASE, $16.8B+'], YEL))
     return plate(b, 'BUILDING THE COMPUTING')
 def customer_b(stage):   # the 10-Q's "Customer B": a faceless silhouette (ours, not a person) and the card; 34.5% of revenue, Jul-Sep 2026 (c152). Right side left free for the Analyst.
     im, d = screen(); title(d, 'ONE CUSTOMER, JULY TO SEPTEMBER 2026')
@@ -347,7 +345,7 @@ def payers(stage):   # stage 0 = empty staircase; stage s = first s+1 steps show
         d.rectangle((130, 300, 130 + 9.6 * px * 2, 350), fill=YEL, outline=INK, width=6); txt(d, (130 + 9.6 * px * 2 + 14, 325), '$9.6B CASH FROM THE BUSINESS, JUL-SEP 2026 (OUR SUM)', F(ANTON, 34), INK, 'lm')
         txt(d, (130, 385), 'GAP ABOUT $10B', F(ANTON, 44), RED, 'la')
     return im
-CH.update(attempts=(attempts, 2), reasons=(reasons, 3), compute=(compute, 3), words=(words, 2), payers=(payers, 5))
+CH.update(attempts=(attempts, 2), reasons=(reasons, 3), compute=(compute, 2), words=(words, 2), payers=(payers, 5))
 
 def p01_faa(stage):   # Part 1: the FAA's words on Falcon 1's fourth flight (script Chapter 1 last line)
     return plate([(130, 260, 1660, 520, 'FAA, 2008 YEAR IN REVIEW', ['FIRST SUCCESSFUL ORBITAL FLIGHT OF A', 'PRIVATELY DEVELOPED AND OPERATED', 'LIQUID-FUELLED ROCKET'], ['Falcon 1, 28 September 2008'], YEL)], 'FALCON 1 REACHED ORBIT')
