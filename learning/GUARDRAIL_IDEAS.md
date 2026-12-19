@@ -29,3 +29,5 @@
 - [ ] 2026-12-19 · approve.py ask: accept a new ask on a rounds box when the rounds counted since his latest word reach the limit again -> evals/INBOX.md i160 _(video/spacex-filings-story, claude-opus-5-5)_
 - [ ] 2026-12-19 · step_done.sh: print the pre-push hook's failing lines, not only its last line -> evals/INBOX.md i161 _(video/spacex-filings-story, claude-opus-5-5)_
 - [ ] 2026-12-19 · contract_check: a NOTE-SCREEN diff (screen strings missing from the paragraph's note, note items never drawn), as the pictures reviewer suggested -> evals/INBOX.md i162 _(video/spacex-filings-story, claude-opus-5-5)_
+- [ ] 2026-12-19 · border_check.py in contract_check --stage render and the art-director's stage checks -> evals/INBOX.md i181 _(video/spacex-filings-story, unknown)_
+- [ ] 2026-12-19 · contract_check check_cold_viewer honours Albert's accept via versions.round_check -> evals/INBOX.md i182 _(video/spacex-filings-story, unknown)_

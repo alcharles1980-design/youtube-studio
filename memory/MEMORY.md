@@ -134,6 +134,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · approve.py ask refuses a rounds box that already carries any word of Albert's, so a second round-limit hit cannot be filed with the tool; the ask went into ops/asks.yaml by hand with stop: status-behind-the-work _(video/spacex-filings-story, claude-opus-5-5)_
 - 2026-12-19 · the viewer test reads no visuals: items drawn on screen but missing from the script's picture notes (or noted but never drawn) are invisible to it; keep notes and spec in step _(video/spacex-filings-story, claude-opus-5-5)_
 - 2026-12-19 · a pre-push failure printed only its last line through step_done; the full output is in a /tmp log named by the hook _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · Drawn backgrounds kept the generator's paper margin and frame line; the body camera starts at zoom 1.0, so it showed for 20-25% of each drawn scene; 7 pictures rounds missed it (stills later in each step). border_check.py _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · A template change re-films every chunk (template hash in every key): land shared-engine fixes in one batch before the pre-film _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · contract_check refused a viewer test Albert had accepted while the engine allowed it (PL84, fixed) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pre-push lint: hand-off notes need a date on line 1 and 6 bold labels; agents wrote them without _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

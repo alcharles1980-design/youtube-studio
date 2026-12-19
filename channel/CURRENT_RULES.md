@@ -22,7 +22,7 @@ Rules: 265. Left out on purpose: 3. Could not place: 0.
 ## 2. Story outline (gate 1b)
 (key `outline`; 4 rules)
 - **R8** Clean structure and ending -> RU:R8 +1
-- **R14** Every company story covers how it makes ... -> RU:R14 +2
+- **R14** Every company story covers how it makes ... -> RU:R14 +3
 - Long videos 12-16 minutes (or the blueprint's range) ... (later: this page says 12-16, channel/CONTENT_GUIDE.md says 11-17; no ...) -> CL:[Body]
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
@@ -118,7 +118,7 @@ Rules: 265. Left out on purpose: 3. Could not place: 0.
 - **R11** Every script gets a cold review against ... (later: at most 3 scored rounds, then Albert decides ...) -> RU:R11 +1
 - **PL65** Three cold-review rounds (80, 83, 83) read ... [no check] -> PL:PL65
 - **PL66** A showrunner edit widened what a source ... [no check] -> PL:PL66
-- **PL84** Albert accepted the viewer test as it ... [no check] -> PL:PL84
+- **PL84** Albert accepted the viewer test as it ... [no check] -> PL:PL84 +1
 - Reviews (cold-reviewer, fact-checker, compliance-officer, viewer test, pictures review): 85+ and facts OK on the final draft; viewer test PASS ... -> AS:[Every stage: what]
 - Earlier: "you've missed all of this after telling ... -> AS:[Albert's corrections that]
 - Story outline (outline.md) reviewed before the script; script ... -> CL:[Rules (channel/RULES.md, from]
@@ -169,7 +169,7 @@ Rules: 265. Left out on purpose: 3. Could not place: 0.
 - **P22** A chart not to ... -> Every chart drawn ... [no check] -> RU:[R7 Visual language] +3
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
-- **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82
+- **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]

@@ -121,6 +121,9 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 79 -> both body listen reports saved in audits/, stamped with the current body_sentences.json (contract_check)
 - [ ] PILOT_LESSONS 80 -> retake a few passages with retake_passages.py subset and swap; keep every pick folder on Hugging Face (test_pipeline_retake)
 - [ ] PILOT_LESSONS 81 -> his note times are VIDEO times: map them with at_time.py (at_time)
+- [ ] PILOT_LESSONS 82 -> no drawn frame shows at a scene start or on a cover (border_check)
+- [ ] PILOT_LESSONS 83 -> picture notes match the screens before a viewer test (no check)
+- [ ] PILOT_LESSONS 84 -> his accept on the rounds box lets the voice stage move (no check)
 - [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
 - [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)
 - [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice
