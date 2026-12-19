@@ -333,7 +333,7 @@ _PART_03 = [
  # 41 = p45 "The spending was racing ahead, but so were sales." / "Over the first three quarters of 2026 ... 13.7 ... 27.1" / "Spending on building, though, grew much faster" (chapter 6 first)
  dict(bg='factory_cranes', cam=SLOW, chapter=(6, CH_TITLES[6]), steps=[
    [src('Source: SpaceX Q3 2026 10-Q and release; our sums'),
-    tag('JANUARY TO SEPTEMBER 2026', 'SALES + SPENDING', 150, 250, frac=0.6)],
+    tag('JANUARY TO SEPTEMBER 2026', 'SALES + SPENDING', 150, 250, frac=0.15)],
    [stamp('ALMOST DOUBLED: +97%', 'red', x=130, y=400, r=-2, frac=0.47),
     CV('nine', 1, 0.45)],
    [CV('nine', 2)],
@@ -393,7 +393,7 @@ _RANGE_04 = (46, 57)
 _PART_04 = [
  # 46 = script p50 "There is good news in the same filings, too." / "Starlink's profit ..." / "And in that quarter on its own, the AI business ..."
  dict(bg=P, cam=NOCAM, chapter=(7, CH_TITLES[7]), steps=[
-   [CV('good', 0, 0.62), stamp('IN THE SAME FILINGS', 'ink', 1130, 200, -3, frac=0.7), src(SRC_Q3, 0.62)],
+   [CV('good', 0, 0.15), stamp('IN THE SAME FILINGS', 'ink', 1130, 200, -3, frac=0.7), src(SRC_Q3, 0.15)],
    [CV('good', 1), src(SRC_Q3)],
    [CV('good', 2), src(SRC_Q3)],
  ]),
