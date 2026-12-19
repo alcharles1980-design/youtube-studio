@@ -98,18 +98,19 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Held by a check: `plan_holds.py` in `contract_check --stage render` (HOLDS); numbers: `channel/AGENT_STANDARDS.md` section 3a.)
 
 ## 7. Voice (gate 8)
-- [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
-- [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
-- [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
-- [ ] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight)
-- [ ] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by
+- [x] One test line voiced for each new name or hard word before the full voice job (process step 8) (19 Dec 2026: voice/names_test_lines.json, job 6b26502db24e6835cb5a75f5, $0.02; medium.en heard xAI, Grok, Anthropic, Cursor, EchoStar, T-Mobile, Starlink, SpaceX right; added to known_names.txt; xAI as letters X-A-I, Albert to hear it)
+- [x] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv (19 Dec 2026: four jobs spxb, spxbs2000, spxbs3000, spxbs4000 on the 63-passage file, each 63 takes; actual $0.35 in total (estimate worst case $2.40, approval recorded 19 Dec), logged in sessions/costs.csv)
+- [x] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7) (19 Dec 2026: pick_takes.py in two halves (PICK_OFFSET 0 and 32), one pick per passage; accuracy, pitch, falling statements as in the tool; CLOSE-LISTEN lines 53 and 54 (the dates 20 October and 7 December) answered by the close listen; picks in HF videos/2026-12-17-spacex-filings-story/voice/picks/body_3o_full/)
+- [x] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight) (19 Dec 2026: done as two halves, PICK_OFFSET 0 and 32; the halves ran at once once and one was killed for memory, re-run alone)
+- [x] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by (19 Dec 2026: 63 joined passages, 4 seeds each; audits/2026-12-19_body_joins.md lists all 132 joins: inside a passage 70 joins, mean gap 0.23 s (joined reference 0.20), worst gap 0.46 s, worst edge pitch step 17.5 st at 9:29.7 (proxy only: join_check calls the whole file pasted-like by pitch, joined-like by gap); between passages worst gap 1.24 s; the ear test is Albert's; F29 not re-checked, the script is the scriptwriter's)
   word timings; pitch jump and gap at every sentence join measured and listed in audits/; no line says a fact twice (F29)
 - [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/); V10, V11, V12 -> 0 NUMBER? lines, every flagged line listened to (no check); flags below the benchmark (49)
+  (19 Dec 2026, NOT ticked yet: first body pass done on the 3o voice, stamp b0d5d07606108fe4: audits/2026-12-19_listen_body.md = 43 of 133 flagged (benchmark 49), 0 NUMBER?, 14 UNCLEAR?, 14 RUSHED END?, 14 ENDS RISING, 3 ENDS FLAT; every flagged line read against what Whisper heard: all come back word for word, flags are boundary and pitch proxies, none heard by ear (no ears here). audits/2026-12-19_listen_close.md: 3 FORM? of 66, answered in audits/2026-12-19_listen_close_answers.yaml (SpaceX heard as Space X; two clips cut wrong, re-heard on 20 s windows). Both reports go stale when the paragraph-10 passage (row 15, draft 3p) is retaken: re-run both then, and tick this box.)
   (PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop))
   (17 Dec 2026, agent audit: no box for this line: it is a proposal until Albert says yes.)
   (PILOT_LESSONS 73 -> joined body: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools))
-- [ ] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box
+- [x] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box (19 Dec 2026: assemble_joined.py body -> voice/body.wav 834.67 s (13 min 55 s), body_sentences.json (133 sentences), sentences.json, body_joins.json, body_passages.json; voice_check: timings match (+0.02 s); it FAILs "1 of 133 lines changed" because draft 3p reworded row 15, retake pending)
   (V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check))
   (Held by a check: DATES in `contract_check.py --stage voice`; `launch_job.py` refuses on it.)
   (PILOT_LESSONS 77 -> body listen-back saved in audits/; flagged names, product names and dates listened to in full (listen_check))
@@ -120,7 +121,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Held by a check: LISTEN-BODY; `render_video.py` refuses to film without it.)
   (PILOT_LESSONS 80 -> retake with retake_passages.py subset and swap; keep every pick folder on Hugging Face (test_pipeline_retake))
   (Held by a check: `retake_passages.py swap` never overwrites a pick; the Hugging Face pick folders have no check yet (INBOX i044): the box below.)
-- [ ] **voice-producer** PILOT_LESSONS 80 -> every pick folder is on Hugging Face `videos/2026-12-17-spacex-filings-story/voice/picks/<name>/` and listed in media.json (no check: i044)
+- [x] **voice-producer** PILOT_LESSONS 80 -> every pick folder is on Hugging Face `videos/2026-12-17-spacex-filings-story/voice/picks/<name>/` and listed in media.json (no check: i044) (19 Dec 2026: uploaded to Greattests/youtube-studio-media videos/2026-12-17-spacex-filings-story/voice/picks/body_3o_full/ and listed in media.json)
 - [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
 - [ ] Seam and hold check run again on pages built from the real voice timings
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-17-spacex-filings-story` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)

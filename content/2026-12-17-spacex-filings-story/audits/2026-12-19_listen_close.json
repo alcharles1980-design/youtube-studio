@@ -1,0 +1,464 @@
+[
+ {
+  "t0": 0.0,
+  "sim": 0.941,
+  "flags": "",
+  "text": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.",
+  "heard": "SpaceX today runs three businesses.  It's Rockets, the Starlink Internet Service,  and newest of all, Artificial Intelligence."
+ },
+ {
+  "t0": 13.86,
+  "sim": 0.962,
+  "flags": "",
+  "text": "Starlink brought in more than a third and the AI business about half, which raises another question: which of the three pays for the others?",
+  "heard": "every eight. Starlink brought in more than a third and the AI business about half, which  raises another question, which of the three pays for the others?"
+ },
+ {
+  "t0": 23.29,
+  "sim": 0.83,
+  "flags": "",
+  "text": "To see how a company with a failed rocket came to spend on that scale, go back to 14 March 2002.",
+  "heard": "see how a company with a failed rocket came to spend on that scale. Go back to the 14th of March  2002. That was the day Space..."
+ },
+ {
+  "t0": 38.98,
+  "sim": 0.919,
+  "flags": "FORM? name: SpaceX",
+  "text": "SpaceX filed its first notice of a private share sale with the SEC in August 2002.",
+  "heard": "Space X filed its first notice of a private share sale with the SEC in August 2002."
+ },
+ {
+  "t0": 53.29,
+  "sim": 0.919,
+  "flags": "",
+  "text": "Months later, on 18 August 2006, NASA signed an agreement with SpaceX worth 278 million dollars.",
+  "heard": "Months later, on the 18th of August 2006, NASA signed an agreement with SpaceX worth $278 million."
+ },
+ {
+  "t0": 62.29,
+  "sim": 1.0,
+  "flags": "",
+  "text": "This was meant to help SpaceX develop a commercial way of carrying cargo into orbit.",
+  "heard": "This was meant to help SpaceX develop a commercial way of carrying cargo into orbit."
+ },
+ {
+  "t0": 72.78,
+  "sim": 0.739,
+  "flags": "",
+  "text": "The first steps were financial, with SpaceX showing it could raise its own part of the cost.",
+  "heard": "was completed. The first steps were financial, with SpaceX showing it could raise its own  part of the cost. Others were designed to make the most of the cost."
+ },
+ {
+  "t0": 82.78,
+  "sim": 0.96,
+  "flags": "",
+  "text": "NASA later added more to the deal, but NASA's money did not cover the whole cost, and SpaceX still had to find the rest.",
+  "heard": "NASA later added more to the deal, but NASA's money did not cover the whole cost, and SpaceX  still had to find the rest. Eventually SpaceX-"
+ },
+ {
+  "t0": 90.68,
+  "sim": 0.952,
+  "flags": "",
+  "text": "Eventually SpaceX itself put in over half of the total.",
+  "heard": "rest. Eventually SpaceX itself put in over half of the total."
+ },
+ {
+  "t0": 104.25,
+  "sim": 0.909,
+  "flags": "",
+  "text": "Raising that money was hard, and the same history says SpaceX went through financial struggles.",
+  "heard": "Raising that money was hard, and the same history says SpaceX went through financial  struggles.  Gwynne Shotwell s-"
+ },
+ {
+  "t0": 109.31,
+  "sim": 0.909,
+  "flags": "",
+  "text": "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job had been.",
+  "heard": "struggles. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer  what her hardest job had been. Her answer"
+ },
+ {
+  "t0": 154.63,
+  "sim": 0.909,
+  "flags": "",
+  "text": "Then, on 28 September 2008, on the fourth try, Falcon 1 reached orbit.",
+  "heard": "Then, on the 28th of September 2008, on the fourth try, Falcon 1 reached orbit."
+ },
+ {
+  "t0": 179.01,
+  "sim": 0.947,
+  "flags": "",
+  "text": "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.",
+  "heard": "On the 23rd of December 2008, NASA gave SpaceX a contract worth $1.6 billion for 12 cargo  flights to the space station using Dragon, the company's capsule."
+ },
+ {
+  "t0": 207.2,
+  "sim": 0.783,
+  "flags": "",
+  "text": "Falcon 9 first flew on 4 June 2010.",
+  "heard": "came good. Falcon 9 first flew on the 4th of June 2010."
+ },
+ {
+  "t0": 211.1,
+  "sim": 0.0,
+  "flags": "FORM? name: SpaceX",
+  "text": "Almost two years on, the capsule berthed at the space station, and SpaceX counts Dragon as the first commercial spacecraft to deliver cargo there and bring cargo back.",
+  "heard": "in 2010."
+ },
+ {
+  "t0": 227.47,
+  "sim": 0.966,
+  "flags": "",
+  "text": "In December 2015, SpaceX launched a rocket to space and then landed it back on Earth, a feat the company itself describes as \"what many deemed impossible\".",
+  "heard": "of success. In December 2015, SpaceX launched a rocket to space and then landed it back on Earth,  a feat the company itself describes as what many deemed impossible."
+ },
+ {
+  "t0": 239.37,
+  "sim": 1.0,
+  "flags": "",
+  "text": "By 2017, by SpaceX's own account, it was routinely recovering and reusing the first stage of its Falcon 9.",
+  "heard": "By 2017, by SpaceX's own account, it was routinely recovering and reusing the first stage of its Falcon 9."
+ },
+ {
+  "t0": 256.48,
+  "sim": 0.952,
+  "flags": "",
+  "text": "SpaceX began launching cargo of its own in 2019, the first Starlink satellites, which beam internet down from space.",
+  "heard": "to carry. SpaceX began launching cargo of its own in 2019, the first Starlink  satellites which beam internet down from space."
+ },
+ {
+  "t0": 267.34,
+  "sim": 0.933,
+  "flags": "",
+  "text": "Within three years of that first launch, SpaceX says, it had solved the satellites' technical and production problems and had the largest constellation of its kind in low orbit.",
+  "heard": "2020. Within three years of that first launch, SpaceX says it had solved the  satellite's technical and production problems and had the largest  constellation of its kind in low orbit."
+ },
+ {
+  "t0": 277.93,
+  "sim": 0.96,
+  "flags": "",
+  "text": "Starlink went on to win millions of subscribers, and unlike a launch, which is paid for once, a subscription brings money in every month.",
+  "heard": "Starlink went on to win millions of subscribers.  And unlike a launch, which is paid for once,  a subscription brings money in every month.  Besides home."
+ },
+ {
+  "t0": 295.49,
+  "sim": 0.737,
+  "flags": "",
+  "text": "Starlink grew into a big business fast.",
+  "heard": "Starlink grew into a big business fast over the two years to"
+ },
+ {
+  "t0": 305.87,
+  "sim": 1.0,
+  "flags": "",
+  "text": "Its profit grew even faster than its sales, and in 2025 Starlink made 4.4 billion dollars from running its business.",
+  "heard": "Its profit grew even faster than its sales, and in 2025, Starlink made $4.4 billion from running its business."
+ },
+ {
+  "t0": 320.75,
+  "sim": 1.0,
+  "flags": "",
+  "text": "Launches kept coming too, and by SpaceX's own count, that year it launched most of everything the world sent to orbit, measured by weight.",
+  "heard": "launches kept coming too, and by SpaceX's own count, that year, it launched most of  everything the world sent to orbit, measured by weight."
+ },
+ {
+  "t0": 346.24,
+  "sim": 0.833,
+  "flags": "",
+  "text": "It's easy to think of SpaceX as a rocket company.",
+  "heard": "it's easy to think of SpaceX as a rocket company.  By 2025,"
+ },
+ {
+  "t0": 361.42,
+  "sim": 0.913,
+  "flags": "",
+  "text": "Then, in June 2026, SpaceX published its prospectus, the document a company files before selling shares to the public.",
+  "heard": "Then, in June 2026, SpaceX published its prospectus, the document, a company files  before selling shares to the public.  It showed a third..."
+ },
+ {
+  "t0": 372.12,
+  "sim": 0.933,
+  "flags": "",
+  "text": "On 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.",
+  "heard": "On the 2nd of February, 2026, SpaceX had bought XAI, an artificial intelligence company that also owned the social network X."
+ },
+ {
+  "t0": 382.01,
+  "sim": 0.898,
+  "flags": "",
+  "text": "Because the companies were under common control, as the filing puts it, SpaceX redrew every past year to include xAI and X.",
+  "heard": "Because the companies were under common control, as the filing puts it, SpaceX redrew every  past year to include XAI and X.  That is why the groups"
+ },
+ {
+  "t0": 389.41,
+  "sim": 0.882,
+  "flags": "",
+  "text": "That is why the group's earlier sales look bigger than SpaceX's own were at the time.",
+  "heard": "and X. That is why the group's earlier sales lived bigger than SpaceX's own were at the time."
+ },
+ {
+  "t0": 393.77,
+  "sim": 0.923,
+  "flags": "",
+  "text": "From here on, every figure for SpaceX as a whole includes them.",
+  "heard": "the time. From here on, every figure for SpaceX as a whole includes them."
+ },
+ {
+  "t0": 414.54,
+  "sim": 0.913,
+  "flags": "",
+  "text": "That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models.",
+  "heard": "business. That year, its sales came from advertising on X and from subscriptions,  data deals, and access to its Grok AI models. That business lost"
+ },
+ {
+  "t0": 422.63,
+  "sim": 0.971,
+  "flags": "",
+  "text": "That business lost 6.4 billion dollars on its operations in 2025, more than Starlink's whole profit.",
+  "heard": "models. That business lost $6.4 billion on its operations in 2025, more than Starlink's  whole profit."
+ },
+ {
+  "t0": 429.95,
+  "sim": 1.0,
+  "flags": "",
+  "text": "Days after publishing that prospectus, SpaceX sold shares to the public, handing part of the company to outside investors in return for their cash.",
+  "heard": "Days after publishing that prospectus, SpaceX sold shares to the public,  handing part of the company to outside investors in return for their cash."
+ },
+ {
+  "t0": 442.64,
+  "sim": 0.864,
+  "flags": "",
+  "text": "When it closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs.",
+  "heard": "right to buy. When it closed on the 15th of June, 2026, about $85.7 billion of new cash  reached SpaceX after costs."
+ },
+ {
+  "t0": 460.61,
+  "sim": 0.898,
+  "flags": "",
+  "text": "So SpaceX went into the summer with that cash in hand, and eleven days after the share sale closed, it also sold bonds.",
+  "heard": "So, SpaceX went into the summer with that cash in hand,  and 11 days after the share sale closed,  it also sold bonds.  SpaceX used that."
+ },
+ {
+  "t0": 468.06,
+  "sim": 1.0,
+  "flags": "",
+  "text": "SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes.",
+  "heard": "SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes."
+ },
+ {
+  "t0": 481.55,
+  "sim": 0.769,
+  "flags": "",
+  "text": "SpaceX gives three main reasons.",
+  "heard": "SpaceX gives three main reasons new contracts rent"
+ },
+ {
+  "t0": 484.05,
+  "sim": 0.988,
+  "flags": "",
+  "text": "New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor, a maker of AI coding software it bought in August with its own shares.",
+  "heard": "reasons. New contracts renting computing power to other companies, such as the AI  firm Anthropic, had started, more people were using Grok, and it now owned Cursor,  a maker of AI coding software it bought in August with its own shares."
+ },
+ {
+  "t0": 504.95,
+  "sim": 1.0,
+  "flags": "",
+  "text": "We used SpaceX's own figures for the first nine months of 2026.",
+  "heard": "We used SpaceX's own figures for the first nine months of 2026."
+ },
+ {
+  "t0": 509.54,
+  "sim": 0.766,
+  "flags": "",
+  "text": "Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put together.",
+  "heard": "Across those nine months, Starlink's profit was bigger than the losses of the rockets  and AI put together.  What was left over was the loss of the rocket's profit."
+ },
+ {
+  "t0": 515.3,
+  "sim": 0.941,
+  "flags": "",
+  "text": "What was left over, a small operating profit of 705 million dollars, matches the total SpaceX reported.",
+  "heard": "put together. What was left over, a small operating profit of $705 million, matches  the total SpaceX reported."
+ },
+ {
+  "t0": 547.7,
+  "sim": 0.914,
+  "flags": "",
+  "text": "For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for the AI business.",
+  "heard": "For every dollar of AI sales that quarter, SpaceX spent about $2.18 building for the AI business."
+ },
+ {
+  "t0": 572.84,
+  "sim": 0.842,
+  "flags": "",
+  "text": "SpaceX's filings also show work lined up ahead.",
+  "heard": "SpaceX's filings also show work lined up ahead, that is work"
+ },
+ {
+  "t0": 576.14,
+  "sim": 0.93,
+  "flags": "",
+  "text": "That is work customers have signed up for, some of it already paid for, that SpaceX has not yet done.",
+  "heard": "lined up ahead. That is work customers have signed up for, some of it already paid for,  that SpaceX has not yet done."
+ },
+ {
+  "t0": 582.85,
+  "sim": 0.714,
+  "flags": "",
+  "text": "SpaceX calls this its backlog.",
+  "heard": "yet done.  SpaceX calls this its backlog.  This backlog"
+ },
+ {
+  "t0": 600.92,
+  "sim": 0.902,
+  "flags": "",
+  "text": "Starship made its first orbital flight in the same three months in which the cash pile shrank, carrying a new generation of Starlink satellites.",
+  "heard": "Starship made its first orbital flight in the same three months in which the  cache pile shrank, carrying a new generation of Starlink satellites.  According to Space..."
+ },
+ {
+  "t0": 608.39,
+  "sim": 0.963,
+  "flags": "",
+  "text": "According to SpaceX, that was also Starship's first mission to bring in revenue.",
+  "heard": "satellites. According to SpaceX, that was also Starship's first mission to bring in revenue."
+ },
+ {
+  "t0": 613.39,
+  "sim": 1.0,
+  "flags": "",
+  "text": "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029.",
+  "heard": "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029."
+ },
+ {
+  "t0": 623.49,
+  "sim": 0.968,
+  "flags": "",
+  "text": "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity.",
+  "heard": "For AI, much of the money goes into computing power on the ground, and by the end of September  2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity. Further out,"
+ },
+ {
+  "t0": 634.93,
+  "sim": 0.769,
+  "flags": "",
+  "text": "Further out, SpaceX wants to put AI computers on satellites.",
+  "heard": "capacity. Further out, SpaceX wants to put AI computers on satellites. In the words of its"
+ },
+ {
+  "t0": 649.55,
+  "sim": 0.8,
+  "flags": "",
+  "text": "Starlink's profit in the third quarter was well above a year earlier.",
+  "heard": "filings too. Starlink's profit in the third quarter was well above a year  earlier and in that quarter"
+ },
+ {
+  "t0": 653.49,
+  "sim": 0.96,
+  "flags": "",
+  "text": "And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
+  "heard": "year earlier, and in that quarter on its own, the AI business made an operating profit  for the first time in the figures SpaceX has published."
+ },
+ {
+  "t0": 663.7,
+  "sim": 0.889,
+  "flags": "",
+  "text": "One customer accounted for 20.9 percent of SpaceX's revenue in 2025.",
+  "heard": "could go wrong. One customer accounted for 20.9% of SpaceX's revenue in 2025."
+ },
+ {
+  "t0": 669.78,
+  "sim": 0.927,
+  "flags": "",
+  "text": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board.",
+  "heard": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and  the chairman of its board.  The prospectus said..."
+ },
+ {
+  "t0": 689.34,
+  "sim": 0.902,
+  "flags": "",
+  "text": "SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025.",
+  "heard": "latest results.  SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter  of 2025.  And while Starlink..."
+ },
+ {
+  "t0": 696.26,
+  "sim": 0.919,
+  "flags": "",
+  "text": "And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
+  "heard": "2025. And while Starlink kept adding consumer subscribers, each one paid less on average than a year before."
+ },
+ {
+  "t0": 702.2,
+  "sim": 0.941,
+  "flags": "",
+  "text": "Then, on 20 October 2026, SpaceX announced that its board had set up a special committee to look at combining with Tesla.",
+  "heard": "Then, on the 20th of October 2026, SpaceX announced that its board had set up a special  committee to look at combining with Tesla."
+ },
+ {
+  "t0": 710.92,
+  "sim": 0.875,
+  "flags": "",
+  "text": "On 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\".",
+  "heard": "On the 7th of December, 2026, SpaceX said the two sides were unable to reach agreement on  price and other terms. Afterwards, its board"
+ },
+ {
+  "t0": 736.94,
+  "sim": 0.706,
+  "flags": "",
+  "text": "So who has paid for SpaceX?",
+  "heard": "So who has paid for SpaceX?  First, it was its found."
+ },
+ {
+  "t0": 746.05,
+  "sim": 0.941,
+  "flags": "",
+  "text": "After that came the millions paying for Starlink.",
+  "heard": "delivery. After that came the millions paying for Starlink."
+ },
+ {
+  "t0": 767.36,
+  "sim": 0.757,
+  "flags": "",
+  "text": "SpaceX's next quarterly results come first, though it has not yet announced their date.",
+  "heard": "come next.  SpaceX's next quarterly results come first, though it has not yet announced their date.  After those, it has announced their date."
+ },
+ {
+  "t0": 772.63,
+  "sim": 0.941,
+  "flags": "",
+  "text": "After those, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service.",
+  "heard": "announced their date. After those, in the first half of 2027, SpaceX expects to close  a deal to buy airwaves for its Starlink mobile service."
+ },
+ {
+  "t0": 780.94,
+  "sim": 0.889,
+  "flags": "",
+  "text": "On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end.",
+  "heard": "On the 12th of June, 2027, the lockup on Musk's own shares,  the agreement that has kept them from being sold, comes to an end."
+ },
+ {
+  "t0": 789.84,
+  "sim": 0.981,
+  "flags": "",
+  "text": "Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.",
+  "heard": "SpaceX assumes that by the end of November that year it will close a  second Airwaves purchase from EchoStar, paid for mostly in its own shares."
+ },
+ {
+  "t0": 807.41,
+  "sim": 0.974,
+  "flags": "",
+  "text": "In 2026, SpaceX's prospectus said the money from its share sale was \"to fund our growth strategy\".",
+  "heard": "completion. In 2026, SpaceX's prospectus said the money from its share sale was to  fund our growth strategy."
+ },
+ {
+  "t0": 815.73,
+  "sim": 0.917,
+  "flags": "",
+  "text": "Every figure in this video comes from a dated source shown on screen, and most of them come from SpaceX's own filings.",
+  "heard": "Every figure in this video comes from a dated source shown on screen, and most of them  come from SpaceX's own filings.  Which turn in space..."
+ },
+ {
+  "t0": 823.24,
+  "sim": 0.0,
+  "flags": "FORM? name: SpaceX; name: Starlink",
+  "text": "Which turn in SpaceX's story surprised you most, the failed launches, Starlink or the spending on AI?",
+  "heard": "filings."
+ }
+]

@@ -122,6 +122,10 @@
       "what": "SpaceX opening test v1, phone 720p",
       "sha256": "023de7b83ffe59d157c930a51ec97dc16933f29b2e454737de4620ab6e5dda73",
       "size": 2366953
+    },
+    "voice/picks/body_3o_full/": {
+      "what": "body voice pick folder for draft 3o: wav/NNN.wav = one picked take per joined passage (63), takes.json and takes_32.json (two PICK_OFFSET halves); the previous pick, kept before the paragraph-10 retake (PL80)",
+      "files": 63
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
