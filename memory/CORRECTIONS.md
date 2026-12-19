@@ -39,6 +39,7 @@ way a new line reaches part 1.
   - v3: P27 -> too fast at 7 to 11 s, and the logo (opening_check)
 - 2026-12-17 · V14, PL77 -> dates said as a bare number, and an incomplete word near 10:00 (listen_check)
   _(retro says Albert; not filed as his exact words: these words are not in content/2026-12-14-nvidia-jensen-huang/status.md (checked word for word; whitespace aside))_ _(retro 0b6f48f25cae, video/nvidia-jensen-huang)_
+- 2026-12-19 · SpaceX full video v1 delivered (chat, 16:58 ET) · flaw PL86, PL87, PL88 · "Ok I will watch and review whilst I do this ensure all learnings, optimizations and improvements are incorporated and our processes are optimized for faster working / You missed several things already and worked inefficiently"
 
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_

@@ -213,3 +213,14 @@ Nothing here relaxes a gate, a check, a brake or an approval: the same checks ru
 - **Fixes wait in copies, not in the video folder, while a review reads it:** the scriptwriter drafts in `drafts/`, the art-director works in a `content/zz-<name>-art/` copy (its own backgrounds, the new script, hybrid timings), and the showrunner lands both when the review is saved. Then one round of fact, pictures and viewer reviews runs side by side.
 - **A paragraph needs spoken words:** a paragraph left with only a picture note breaks the render (build.py: steps = sentences). Fold its picture into a neighbouring paragraph instead (19 Dec 2026, the SpaceX bookend card).
 - **The full suite on GitHub takes about 16 minutes:** `ship.sh` now waits up to 30 minutes for a run (`SHIP_TIMEOUT`), and a whole ship takes 35-40 minutes.
+
+## Added 19 Dec 2026, 17:05 ET: the faster order after the SpaceX test (Albert: "ensure all learnings, optimizations and improvements are incorporated and our processes are optimized for faster working"; ours, additive)
+The SpaceX body re-filmed all 58 paragraphs three times in one afternoon (about 2.5 hours) and missed faults that a tool could have found first. From now on, in this order:
+1. **Voice before the final pictures review.** The pictures review, seam check and pace check run on the REAL voice timings. On estimates, a hold that only shows on the real timings is found after the render.
+2. **Every automatic picture check passes before any filming:** border_check, note_screen, plan_holds, and the pack's seam and pace checks on its probe. The pack is the dress rehearsal; the render is filmed once.
+3. **No pre-film while a review that can change the shared engine is open.** A template change re-films every chunk. Shared-engine fixes land in one batch, then the pre-film or render.
+4. **Picture notes in script.md follow every pictures fix batch** (scriptwriter, note_screen 0 FAIL) before any viewer test or fact review. The viewer test reads notes, not screens.
+5. **A hold fix is proven by the seam measure,** not by plan_holds. A change too small for a 64x36 thumbnail (a stamp, a tag under a cover) does not count.
+6. **Albert's rounds words go on the box of the kind he answered:** viewer on the section-4 rounds box, pictures on the section-6 pictures box. One more round is recorded with --no. Ask per kind, in one message.
+7. **Disk:** render_video.py and pictures_pack.py refuse to start under 6 GB free. Remove your own old renders in /tmp and WORK when a video is delivered.
+8. **Lint before push:** run `python3 tests/check_repo.py --no-tests` (about 2 minutes) before step_done when hand-off notes, cards or rule pages changed. Two pushes failed today on lints after 16-minute test runs.
