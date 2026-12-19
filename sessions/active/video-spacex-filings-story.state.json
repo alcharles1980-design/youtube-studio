@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/spacex-filings-story)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md): Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)",
+  "current_task": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md): Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<o...",
   "project": "youtube-studio",
   "branch": "video/spacex-filings-story",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/engine.py next  (stage: 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md); then do the box named there)",
+  "next_step": "python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<one question>\" (stage: 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md))",
   "blockers": [],
   "needs_albert": [
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
@@ -125,8 +125,8 @@
       "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
       "who": "agent",
       "held": false,
-      "next": "Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)",
-      "command": "python3 scripts/engine.py next"
+      "next": "Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<one question>\"` (it writes \"(asked <date>...",
+      "command": "python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<one question>\""
     }
   ],
   "schedules": [
