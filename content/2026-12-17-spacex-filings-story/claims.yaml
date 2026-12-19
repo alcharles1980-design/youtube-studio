@@ -1951,3 +1951,17 @@ claims:
   saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
   stale_after: '2027-01-15'
   note: 'Full bullet; c97 quotes its first part only (c97 unchanged). The release gives no dollar value for these orders. "Starfall" is not explained in the release: leave it out or explain it from another filing first.'
+# ---------------------------------------------------------------- 14. Rows for script draft 3q (19 Dec 2026): cash is not profit (viewer test of draft 3p: profit and cash never told apart)
+- id: c151
+  fact: What separates SpaceX's cash from operations from its profit - its cash flow statement starts from the net loss, adds back costs that use no cash (depreciation and amortization, share-based pay) and counts the rise in deferred revenue (upfront payments from customers). Nine months to 30 Sep 2026 - net loss 413m, depreciation and amortization +8.934bn, share-based compensation +3.833bn, deferred revenue +4.922bn, operating cash 13.097bn.
+  says: ["That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out"]
+  used_in: [script]
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), MD&A, Liquidity and Capital Resources, Operating Activities; and Consolidated Statements of Cash Flows
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: This increase was primarily driven by higher net income exclusive of non-cash items and an increase in working capital for deferred revenue of $4,518 million from upfront payments from our Space and Connectivity customers
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Value-less: no figure is spoken; the quarter''s cash is c76. Quote: saved file line 1861 (MD&A, nine months); the $4,518m in it is the change against the same nine months of 2025 (4,922 - 404), not a balance. Cash flow statement, same file, lines 425-444 (nine months 2026): "Net loss $ (413)", "Depreciation and amortization 8,934", "Share-based compensation 3,833", "Deferred revenue 4,922", "Net cash provided by operating activities $ 13,097". Q2 10-Q (research/sources/spacex-2026-08-04-10q-q2.txt, lines 422-440), six months: net loss (4,817), 5,290, 1,470, 2,169, 3,466. So the third quarter alone ("that quarter" in the script; ours, not spoken): depreciation and amortization 3,644, share-based compensation 2,363, deferred revenue +2,753, operating cash 9,631 (= c76). The 10-Q states the quarter''s profit directly: income from operations 2,791 and net income 4,404 (lines 275 and 285), both well below the 9,631 of cash. "equipment wearing out" is the plain word for depreciation, most of the D&A: line 636, "Depreciation expense for the three and nine months ended September 30, 2026 was $3,351 million and $8,415 million"; the rest is amortization of intangible assets, $293m and $519m (line 669); 3,351 + 293 = 3,644. Share-based pay, the other cost that uses no cash, is not named in the script.'
