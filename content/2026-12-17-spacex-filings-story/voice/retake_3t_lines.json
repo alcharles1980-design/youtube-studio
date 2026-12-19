@@ -65,14 +65,15 @@
  },
  {
   "p": 48,
-  "say": "For AI, much of the money goes into computing power on the ground, and by the end of September twenty twenty-six, SpaceX reported one point seven gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment and lease it to SpaceX. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight.",
+  "say": "For AI, much of the money goes into computing power on the ground, and by the end of September twenty twenty-six, SpaceX reported one point seven gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment and lease it to SpaceX. When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight.",
   "idx": [
    106,
    107,
    108,
-   109
+   109,
+   110
   ],
-  "text": "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
+  "text": "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX. When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
   "sec": "Chapter 6: What SpaceX says it is building",
   "para": 49,
   "full_row": 48
@@ -81,8 +82,8 @@
   "p": 50,
   "say": "They also set out what could go wrong. One customer of the AI business accounted for thirty-four point five percent of SpaceX's revenue in that quarter.",
   "idx": [
-   113,
-   114
+   114,
+   115
   ],
   "text": "They also set out what could go wrong. One customer of the AI business accounted for 34.5 percent of SpaceX's revenue in that quarter.",
   "sec": "Chapter 7: Good news, then what could go wrong",

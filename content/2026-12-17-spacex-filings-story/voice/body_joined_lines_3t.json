@@ -535,14 +535,15 @@
  },
  {
   "p": 48,
-  "say": "For AI, much of the money goes into computing power on the ground, and by the end of September twenty twenty-six, SpaceX reported one point seven gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment and lease it to SpaceX. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight.",
+  "say": "For AI, much of the money goes into computing power on the ground, and by the end of September twenty twenty-six, SpaceX reported one point seven gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment and lease it to SpaceX. When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight.",
   "idx": [
    106,
    107,
    108,
-   109
+   109,
+   110
   ],
-  "text": "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
+  "text": "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX. When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
   "sec": "Chapter 6: What SpaceX says it is building",
   "para": 49
  },
@@ -550,9 +551,9 @@
   "p": 49,
   "say": "There is good news in the same filings, too. Starlink's profit in the third quarter was well above a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
   "idx": [
-   110,
    111,
-   112
+   112,
+   113
   ],
   "text": "There is good news in the same filings, too. Starlink's profit in the third quarter was well above a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -562,8 +563,8 @@
   "p": 50,
   "say": "They also set out what could go wrong. One customer of the AI business accounted for thirty-four point five percent of SpaceX's revenue in that quarter.",
   "idx": [
-   113,
-   114
+   114,
+   115
   ],
   "text": "They also set out what could go wrong. One customer of the AI business accounted for 34.5 percent of SpaceX's revenue in that quarter.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -573,9 +574,9 @@
   "p": 51,
   "say": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board. The prospectus said that once the shares were sold, he would hold about eighty-two point three percent of the votes. Elsewhere it lists the company's dependence on him as a risk.",
   "idx": [
-   115,
    116,
-   117
+   117,
+   118
   ],
   "text": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board. The prospectus said that once the shares were sold, he would hold about 82.3 percent of the votes. Elsewhere it lists the company's dependence on him as a risk.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -585,9 +586,9 @@
   "p": 52,
   "say": "Two softer spots show up in the latest results. SpaceX made thirty-five launches in the third quarter of twenty twenty-six, down from forty-four in the same quarter of twenty twenty-five. And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
   "idx": [
-   118,
    119,
-   120
+   120,
+   121
   ],
   "text": "Two softer spots show up in the latest results. SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025. And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -597,7 +598,7 @@
   "p": 53,
   "say": "Then, on the twentieth of October twenty twenty-six, SpaceX announced that its board had set up a special committee to look at combining with Tesla.",
   "idx": [
-   121
+   122
   ],
   "text": "Then, on 20 October 2026, SpaceX announced that its board had set up a special committee to look at combining with Tesla.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -607,8 +608,8 @@
   "p": 54,
   "say": "On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. Afterwards its board dissolved the committee, and the company said it would carry on with its stand-alone strategy.",
   "idx": [
-   122,
-   123
+   123,
+   124
   ],
   "text": "On 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\". Afterwards its board dissolved the committee, and the company said it would carry on with its stand-alone strategy.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -618,8 +619,8 @@
   "p": 55,
   "say": "The filings leave three questions open. They don't say who that one customer is, how the money from the share sale will be split, or which terms, beyond price, the two sides could not agree on.",
   "idx": [
-   124,
-   125
+   125,
+   126
   ],
   "text": "The filings leave three questions open. They don't say who that one customer is, how the money from the share sale will be split, or which terms, beyond price, the two sides could not agree on.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -629,8 +630,8 @@
   "p": 56,
   "say": "So who has paid for SpaceX? First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery.",
   "idx": [
-   126,
-   127
+   127,
+   128
   ],
   "text": "So who has paid for SpaceX? First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery.",
   "sec": "Payoff",
@@ -640,9 +641,9 @@
   "p": 57,
   "say": "After that came the millions paying for Starlink. Since June twenty twenty-six, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds. With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference.",
   "idx": [
-   128,
    129,
-   130
+   130,
+   131
   ],
   "text": "After that came the millions paying for Starlink. Since June 2026, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds. With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference.",
   "sec": "Payoff",
@@ -652,9 +653,9 @@
   "p": 58,
   "say": "Four things come next. SpaceX's next quarterly results come first, though it has not yet announced their date. After those, in the first half of twenty twenty-seven, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service.",
   "idx": [
-   131,
    132,
-   133
+   133,
+   134
   ],
   "text": "Four things come next. SpaceX's next quarterly results come first, though it has not yet announced their date. After those, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service.",
   "sec": "Payoff",
@@ -664,7 +665,7 @@
   "p": 59,
   "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end.",
   "idx": [
-   134
+   135
   ],
   "text": "On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end.",
   "sec": "Payoff",
@@ -674,7 +675,7 @@
   "p": 60,
   "say": "Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.",
   "idx": [
-   135
+   136
   ],
   "text": "Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.",
   "sec": "Payoff",
@@ -684,9 +685,9 @@
   "p": 61,
   "say": "Every figure in this video comes from a dated source shown on screen, and most of them come from SpaceX's own filings. Which turn in SpaceX's story surprised you most, the failed launches, Starlink or the spending on AI? This video is for education only, not investment advice.",
   "idx": [
-   136,
    137,
-   138
+   138,
+   139
   ],
   "text": "Every figure in this video comes from a dated source shown on screen, and most of them come from SpaceX's own filings. Which turn in SpaceX's story surprised you most, the failed launches, Starlink or the spending on AI? This video is for education only, not investment advice.",
   "sec": "Close",
