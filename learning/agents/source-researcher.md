@@ -2,3 +2,4 @@
 Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's findings, then open rows, then rows a check now catches. Each line: id -> what is still missing -> its check; the wording is in the record (`channel/ONE_RECORD.md`).
 - i052 NEW -> facts.py keep refuses overwrites, an untouched study page and an ungraded lab result without... -> no check yet
 - i072 NEW -> nothing checks that a quote is really in the saved file. Evidence: this ledger... -> no check yet
+- i112 NEW -> NEW - check_quotes.py misses quotes that cross a hyphenated line break in the saved... -> no check yet
