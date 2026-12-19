@@ -31,6 +31,9 @@ with tempfile.TemporaryDirectory() as td:
     sf.write_text(GEN.replace('\n## Notes (hand-kept; x)\nNext step: bash scripts/ship.sh "Title"\n', '')); ok(hc.check_session(d)[0] is False, 'session: generic generated step and no notes step fails')
     sf.write_text(GEN); ok(hc.check_session(d)[0] is True, 'session: generic generated step is fine when the notes carry a real one')
     sf.write_text(SESSION); ok(hc.check_session(d)[0] is True, 'session: good file passes')
+    W = SESSION.replace('## Next step\n- bash scripts/ship.sh "Title"', 'Status: waiting\n\n## Next step\n- WAIT for Albert: the opening (ask x) When he answers, record his words in the form **Albert (D Mon YYYY):** "<his exact words>"')
+    sf.write_text(W); ok(hc.check_session(d)[0] is True, 'session: a video waiting on Albert passes (the <...> is the form of his words, not a missing command)')
+    sf.write_text(W.replace('Status: waiting', 'Status: building')); ok(hc.check_session(d)[0] is False, 'session: the same placeholder while building still fails')
     # learn: unprocessed retros or files learn.py would change fail; only the two git-ignored reports (dated) pass; no learn.py is n/a
     ok(hc.check_learn(d)[0] is None, 'learn: no learn.py is n/a')
     (d / 'scripts').mkdir(exist_ok=True)
