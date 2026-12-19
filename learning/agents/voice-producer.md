@@ -7,6 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i044 PL80 -> Not built: a rule line in the README and checklist only; idea: retake_passages.py swap... -> no check yet
 - i057 PL56 -> but no test names the lesson: a test that a fresh copy without the... -> no check yet
 - i109 NEW -> NEW: launch_job.py --hook-only cannot take a joined-hook file, so joined hooks need dummy rows... -> no check yet
+- i128 NEW -> NEW: add launch_job.py `--hook-joined` so joined hooks need no dummy rows; evidence: this run's... -> no check yet
 - i034 PL73 -> check: test:tests/test_pipeline_voice_tools.py
-- i039 PL76 -> check: test:tests/test_pipeline_spoken_dates.py
-- ... and 3 more caught by a check: `evals/INBOX.md`
+- ... and 4 more caught by a check: `evals/INBOX.md`
