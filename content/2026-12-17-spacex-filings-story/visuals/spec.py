@@ -31,8 +31,8 @@ def CH(name, stage):   # background name of a chart picture, for dict(bg=CH('cot
 def BG(name):          # a background used as a cover's picture (e.g. a drawn scene swapped in mid-paragraph)
     return COVER(IMG(name))
 NOCAM = (1.0, 1.0, 0, 0)       # charts: no camera move (the chart must not crop or drift)
-SLOW = (1.0, 1.08, 0, 0)       # drawn scenes: gentle push-in
-SLOWER = (1.0, 1.05, 0.2, 0.1)
+SLOW = (1.09, 1.15, 0, 0)      # drawn scenes: gentle push-in; z0 1.09 keeps every drawn picture's frame line and paper margin outside the 40-727 crop (pictures review r7 finding 11; needs z >= 1.077 at the bottom)
+SLOWER = (1.09, 1.13, 0.2, 0)
 # ---- charts.py: what each chart picture is (name -> stages). Drawn to scale, labelled, >= 90 px inside the frame.
 #   cots(2) starlink_sales(3) starlink_profit(2) rocket_sales(2) two2025(2) group_sales(2) ai_vs_starlink(3) ipo(3) q3(2) q3seg(5) ops9(2) gap(2) cash(2)
 #   perdollar(3) nine(4) backlog(5) launches(3) revsub(3) good(3) reuse(2) attempts(2) reasons(3) compute(3) words(2) payers(3)
@@ -89,7 +89,7 @@ _PART_01 = [
    [card('SEC NOTICE: PRIVATE SHARE SALE', 'AUGUST 2002', 110, 300), note('A PAPER FILING: NO AMOUNT ONLINE'), src('Source: SEC EDGAR, SpaceX filing index (Regulation D notices)')],
  ]),
  # 4 atoll again: Falcon 1, attempt 1; fuel leak
- dict(bg='atoll_rocket_dusk_v4', cam=(1.0, 1.1, 0.2, 0.1), steps=[
+ dict(bg='atoll_rocket_dusk_v4', cam=(1.09, 1.17, 0.2, 0), steps=[
    [tag('FALCON 1', 'ATTEMPT 1', 110, 330, red=True), stamp('X', 'red', 1000, 330, -4, big=True), kin('FAA: THOUGHT TO BE A FUEL LEAK', frac=0.55), src('Source: FAA, 2Q 2006 launch report')],
  ]),
  # 5 NASA agreement 18 Aug 2006, $278 million
@@ -142,7 +142,7 @@ _PART_01 = [
    [card('CARGO TO THE SPACE STATION, 23 DEC 2008', '$1.6 BILLION', 110, 300), tag('DRAGON CAPSULE', '12 FLIGHTS', 110, 650, red=True, frac=0.55), kin('A NASA CONTRACT', frac=0.2), stamp('CARGO FLIGHTS ON DRAGON', 'red', 900, 880, -2, frac=0.75), src('Source: NASA SP-2014-617, chapter 6')],
  ]),
  # 14 split: milestones vs deliveries
- dict(bg='nasa_table', cam=(1.0, 1.1, 0.4, 0.2), steps=[
+ dict(bg='nasa_table', cam=(1.09, 1.17, 0.4, 0), steps=[
    [split2('2006: PAID PER MILESTONE', '2008: PAID PER DELIVERY'), stamp('THROUGH 2012', 'ink', 1300, 870, -2, frac=0.3),
     tag('NASA PAID UNDER THE 2006 AGREEMENT', '$396M; 18 MILESTONES ADDED', 110, 700, frac=0.6), src('Source: NASA SP-2014-617, chapters 5 and 6')],
  ]),
@@ -159,7 +159,7 @@ _PART_01 = [
    [tag('LANDED UPRIGHT', 'DECEMBER 2015', 110, 700), quote('what many deemed impossible', "SpaceX's own words, 424B4 Prospectus Summary", 0.62)],
  ]),
  # 17 reuse (chapter 2 last line: late step)
- dict(bg='booster_landing', cam=(1.0, 1.1, 0.3, 0.1), steps=[
+ dict(bg='booster_landing', cam=(1.09, 1.17, 0.3, 0), steps=[
    [kin('A ROCKET THAT LANDS CAN FLY AGAIN')],
    [kin("SPACEX'S OWN ACCOUNT: REUSED ROUTINELY", 0.5), tag('REUSED ROUTINELY', 'BY 2017', 110, 700), src("Source: SpaceX 424B4 (11 Jun 2026), Business (SpaceX's own account)")],
    [CV('reuse', 1, frac=0.1), kin('LAUNCHES TO 31 MARCH 2026', 0.1), stamp('ONE BOOSTER, REFLOWN 34 TIMES', 'red', 1000, 520, -2, frac=0.6)],
