@@ -89,4 +89,4 @@ Four pages give four numbers for a held picture; they measure different things, 
 | Stamp lines in a reviewer's brief | six: Script, Claims, Revision, Claims blob, Spoken, Screen sha | `scripts/review.py launch` |
 | Video length | open: 12-16 (saved decision) or 11-17 (our pages); Albert decides | no tool |
 
-- R11 -> 18 Dec 2026: at most 5 scored rounds, then Albert decides (RULES)
+- R11 -> 18 Dec 2026: at most 7 scored rounds, then Albert decides (RULES)

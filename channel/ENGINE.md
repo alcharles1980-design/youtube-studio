@@ -144,7 +144,7 @@ the channel exists; until then the board says nothing can be uploaded) · `start
 `last_policy_check` and `last_demand_scan` with their intervals. These are starting values (13 Dec 2026): Albert
 changes them by saying so; record it in `memory/DECISIONS.md`.
 
-- R11 -> 18 Dec 2026: at most 5 scored rounds, then Albert decides (RULES)
+- R11 -> 18 Dec 2026: at most 7 scored rounds, then Albert decides (RULES)
 
 ## 7. Running without anyone watching (off until Albert switches it on)
 A scheduled task can run one pass a day: it opens a fresh session, so the prompt must stand alone:
