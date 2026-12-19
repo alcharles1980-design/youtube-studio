@@ -523,8 +523,13 @@ def save(kind, folder, args=None):
     v, vnote = versions.verdict(k['key'], text)
     if v is None: reject(rec, rpath, f'no verdict line in the anchored form ({vnote}). It must say: {k["verdict"]}, at the start of a line.', folder)
     now = versions.stamp_lines(folder)
-    if [x for l, x in now if l != 'Revision'] != [s.split(': ', 1)[1] for s in rec['stamp'][:len(now)] if not s.startswith('Revision')]:
-        reject(rec, rpath, 'the script, ledger or screens changed after launch: this review read an older version. Launch it again on the current one.', folder)
+    # 19 Dec 2026: the screens count only for the kinds that read them (EXTRA_READS); a cold review or viewer test is not rejected because the
+    # pictures were fixed beside it (on 19 Dec a SpaceX viewer test was thrown away, a round used, for exactly that)
+    skip = {'Revision'} | (set() if 'visuals/' in EXTRA_READS.get(kind, ()) else {'Screen sha'})
+    launched = dict(x.split(': ', 1) for x in rec['stamp'][:len(now)] if ': ' in x)
+    moved = [l for l, x in now if l not in skip and launched.get(l) != x]
+    if moved:
+        reject(rec, rpath, f'the {" and ".join(m.replace(" sha", "") for m in moved).lower()} changed after launch (' + ', '.join(moved) + '): this review read an older version. Launch it again on the current one.', folder)
     # what changed since launch: commits, the working tree, and git-ignored files under the video folder
     ok_prefix = (rel(audits(folder) / '_launch') + '/', rel(audits(folder) / '_rejected') + '/')
     allowed = {rec['report'], 'evals/gate_log.csv'} | set(rec['tools'].values())

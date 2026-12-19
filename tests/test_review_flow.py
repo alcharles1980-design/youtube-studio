@@ -65,6 +65,10 @@ try:
     st = c / 'status.md'; old_st = st.read_text(); st.write_text(old_st + '\nextra\n'); (c / 'visuals/parts/09_draft.py').write_text('x\n')
     r = T.rv('launch', 'fact', 'content/x', '--draft', '1', '--relaunch'); ok(r.returncode == 0, 'an uncommitted status page or picture part (not read by a fact review) must not stop its launch: ' + r.stderr[-200:])
     st.write_text(old_st); (c / 'visuals/parts/09_draft.py').unlink()
+    # 19 Dec 2026: the screens moved beside a fact review (it reads them): rejected; the same beside a viewer test (it does not): saved
+    relaunch(); sp = c / 'visuals/spec.py'; old_sp = sp.read_text(); sp.write_text(old_sp + '\n# moved\n'); T.commit('screens moved')
+    r = save(good()); ok(r.returncode == 4 and 'screen' in r.stderr, 'a fact review must be rejected when the screens moved after launch: ' + r.stderr[-200:])
+    sp.write_text(old_sp); T.commit('screens back')
     # ---- a good save: a claim about Albert is flagged, not refused; the gate_log row carries the sha256
     relaunch(); r = save(good(extra='Albert approved the opening on 14 Dec 2026\n')); ok(r.returncode == 0 and 'NOTE: claims about Albert in a report are not his word: use approve.py' in r.stdout, 'a line saying Albert approved is flagged, not refused: ' + (r.stdout + r.stderr)[-250:])
     row = T.rows()[-1]; import hashlib
