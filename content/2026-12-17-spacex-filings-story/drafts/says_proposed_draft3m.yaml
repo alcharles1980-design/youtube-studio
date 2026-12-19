@@ -1,0 +1,6 @@
+# Proposed "says" changes for claims.yaml, script draft 3m (18 Dec 2026, round-6 cold review fixes), from the scriptwriter.
+# Each listed row's says is REPLACED by this list; every other row keeps its says. Apply with drafts/apply_says.py
+# (source-researcher). "eleven days" is our count of days between c37's closing (15 Jun 2026) and c45's notes (26 Jun 2026).
+says:
+  c16: ["In December 2015, SpaceX launched a rocket to space and then landed it back on Earth", "what many deemed impossible", "By 2017, by SpaceX's own account, it was routinely recovering and reusing the first stage of its Falcon 9", "As of March 2026, one had been reflown 34 times"]
+  c45: ["eleven days after the share sale closed, it also sold bonds", "SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes", "along with the buyers of its bonds"]
