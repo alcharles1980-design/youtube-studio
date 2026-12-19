@@ -11,7 +11,8 @@ body each on their own clock). A chunk reads times relative to its own paragraph
 the final render will film it; only the changed paragraphs and the ones right after them film again at the end.
 Needs the recorded body voice (voice/sentences.json from the voice round). The background filmer holds the work folder's render
 lock (render_lock.py), so a final render on the same folder refuses until the pre-film ends or is stopped. It never writes in the
-video folder: its copy is content/zz-<folder>-prefilm (git-ignored, never status.md), removed when the filming ends."""
+video folder: its copy is content/zz-<folder>-prefilm (git-ignored, never status.md), removed when the filming ends.
+It fills WORK/chunks/ only (no joined body file: about 2.3 GB for a 14-minute body). Watch the disk: `df -h /`."""
 import json, os, pathlib, shutil, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT / 'pipeline/voice'))
@@ -104,8 +105,16 @@ def film(copy, work):
     copy, work = pathlib.Path(copy), pathlib.Path(work)
     render_lock.acquire(work, argv=sys.argv)
     try:
-        import chunks
-        chunks.render(copy, work)
+        import chunks, concurrent.futures as cf
+        # film into the cache only: no body_v.mp4 (a 2.3 GB join nobody uses; the final render joins its own), 19 Dec 2026
+        cache = work / 'chunks'; cache.mkdir(exist_ok=True)
+        plan = chunks.chunk_plan(work / 'page.html', copy / 'visuals/backgrounds')
+        todo = [c for c in plan if not (cache / f"{c['key']}.mp4").exists()]
+        print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
+        def one(c):
+            chunks.film_chunk(work / 'page.html', cache, c); return c['i']
+        with cf.ThreadPoolExecutor(2) as ex:
+            for i in ex.map(one, todo): print('filmed paragraph', i, flush=True)
         print('PREFILM DONE', flush=True)
     finally:
         shutil.rmtree(copy, ignore_errors=True)
