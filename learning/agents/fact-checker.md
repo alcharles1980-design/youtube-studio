@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i105 NEW -> NEW - have fact_diff skip the "## Changes" section when it lists SOURCES QUOTES... -> no check yet
 - i108 NEW -> NEW - have contract_check compare each says phrase's key words with the row's quote... -> no check yet
 - i110 NEW -> but not its quote, so the quote always travels with the claim it backs. -> no check yet
-- ... and 6 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 7 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
