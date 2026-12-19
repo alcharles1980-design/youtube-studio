@@ -17,7 +17,7 @@ NUMBER_HOLDS = [(2.9, 8.2, '$19.6 billion counter lands on "nineteen point six" 
                 (8.2, 10.91, '$14.6 billion yellow bar lands on "fourteen point six" (8.2-9.1 s) beside the red bar, same scale; SPENT MORE / THAN IT TOOK IN after "billion" (9.2 s)'),
                 (10.91, 15.2, 'MARCH 2006 (on "March 2006" 11.4 s), KWAJALEIN ATOLL (on "Pacific atoll" 12.9 s), ITS FIRST ROCKET (14.4 s): the rocket over the atoll'),
                 (15.2, 17.82, 'FAILED stamp on "failed" (15.3 s), then the stopwatch ring fills to 30 on "about 30 seconds" (15.6-16.7 s)'),
-                (26.7, 29.36, 'the small $19.6 billion and $14.6 billion cards beside the question')]
+                (26.8, 29.36, 'the small $19.6 billion and $14.6 billion cards beside the question')]
 # 19 Dec 2026: shot starts are ABSOLUTE seconds fitted to word times (faster-whisper medium.en on voice/hook_mix.wav): 19.6 3.68-5.14, billion 5.14, building 6.44,
 # 14.6 8.24-9.06, billion 9.06, March 2006 11.4-12.7, atoll 13.1-13.9, failed 15.28, 30 15.88, filings 18.26, NASA 19.24, FAA 20.0, records 20.74, follow 21.82, money 22.28,
 # paid 23.64, each step 25.14, and what 27.0, building 27.44. Re-fit if the voice is re-timed.
@@ -43,7 +43,7 @@ PUNCH = json.load(open(_pp)) if _pp.exists() else []
 SHOTS = [(0, 0.0, 0, 'open'), (0, 0.8, 0, 'quarter'), (0, 2.9, 0, 'spent'), (0, 8.2, 0, 'taken'),
          (1, 10.915, 0, 'atoll'), (1, 15.2, 0, 'thirty'),
          (2, 17.8226, 0, 'docs'), (2, 20.9, 0, 'records'),
-         (3, 22.9676, 0, 'paid'), (3, 24.9, 0, 'steps'), (3, 26.7, 0, 'question')]   # (paragraph, ABSOLUTE start s, unused, name)
+         (3, 22.9676, 0, 'paid'), (3, 24.25, 0, 'steps'), (3, 26.8, 0, 'question')]   # (paragraph, ABSOLUTE start s, unused, name)
 PS = [sum(D[:i]) for i in range(4)]
 T = [a for p, a, b, f in SHOTS] + [sum(D)]
 _c = []   # computed holds, for the printed comparison
@@ -97,7 +97,7 @@ const SH={
  atoll:(tt,d,t)=>bg('atoll_rocket_dusk_v3',tt/d,1.0,1.35,0,0.15,0.08)+slam('MARCH 2006',t-11.4,{x:90,y:110,size:130,st:'hl',rot:1})+slam('KWAJALEIN ATOLL',t-12.9,{x:90,y:270,size:104,st:'ink',rot:-1})+slam('ITS FIRST ROCKET',t-14.4,{x:90,y:420,size:84,st:'paper',rot:1})+srcd('Source: FAA, 2Q 2006 launch report'),
  // P1 shot 2: HELD: a stopwatch ring fills to 30 seconds over the sea and debris
  thirty:(tt,d,t)=>{const u=C((t-15.6)/1.1),n=Math.round(30*Q(u)),r=190,cc=2*Math.PI*r,f=C((t-15.28)*4);
-  return bg('sea_debris_dark',tt/d,1.0,1.25,0.2,0,0.35)+`<svg style="position:absolute;left:1240px;top:150px" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="${r}" fill="rgba(18,18,18,.85)" stroke="#fff" stroke-width="10"/><circle cx="280" cy="280" r="${r}" fill="none" stroke="${RED}" stroke-width="26" stroke-dasharray="${cc*Q(u)} ${cc}" transform="rotate(-90 280 280)"/><rect x="250" y="40" width="60" height="30" fill="#fff"/></svg>
+  return bg('sea_debris_dark_v2',tt/d,1.0,1.25,0.2,0,0.35)+`<svg style="position:absolute;left:1240px;top:150px" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="${r}" fill="rgba(18,18,18,.85)" stroke="#fff" stroke-width="10"/><circle cx="280" cy="280" r="${r}" fill="none" stroke="${RED}" stroke-width="26" stroke-dasharray="${cc*Q(u)} ${cc}" transform="rotate(-90 280 280)"/><rect x="250" y="40" width="60" height="30" fill="#fff"/></svg>
   <div class="a" style="position:absolute;left:1240px;top:320px;width:560px;text-align:center;font-size:190px;color:#fff">${n}</div>
   <div class="a" style="position:absolute;left:1240px;top:520px;width:560px;text-align:center;font-size:52px;color:#fff">SECONDS</div>`+slam('ABOUT 30 SECONDS',t-15.58,{x:90,y:130,size:104,st:'ink',rot:-1})+slam('AFTER LIFT-OFF',t-16.6,{x:90,y:270,size:104,st:'paper',rot:1})
   +`<div class="a" style="position:absolute;left:90px;top:560px;font-size:230px;color:${RED};background:${PAPER};border:14px solid ${RED};padding:6px 50px;opacity:${C(f*3)};transform:rotate(-5deg) scale(${L(1.5,1,E(f))});transform-origin:0 50%">FAILED</div>`+srcd('Source: FAA, 2Q 2006 launch report')},
@@ -109,14 +109,15 @@ const SH={
   +(t<21.8?'':`<div class="a" style="position:absolute;left:150px;top:420px;font-size:170px;color:${RED};background:${PAPER};border:14px solid ${RED};padding:6px 50px;white-space:nowrap;opacity:${C(w*3)};transform:rotate(-4deg) scale(${L(1.25,1,E(w))})">FOLLOW THE MONEY</div>`)},
  // P3 shots: the question in four beats
  paid:(tt,d,t)=>bg('dish_rooftops_v2',tt/d,1.0,1.3,0.3,0,0.05)+slam('WHO HAS PAID',t-23.0,{x:90,y:110,size:150,st:'hl',rot:-1})+slam('FOR SPACEX?',t-23.86,{x:90,y:300,size:150,st:'ink',rot:1}),
- // Stepping stones (20 Dec 2026, review r2 finding 1): dated labels only from claims.yaml rows: 2002 PRIVATE MONEY = c129 (Reg D notice Aug 2002),
- // 2006 NASA DEAL = c09 (first funded COTS agreement 18 Aug 2006), 2008 FIRST ORBIT = c06 (Falcon 1 reached orbit 28 Sep 2008), 2026 SHARE SALE = c36/c37 (IPO priced 11 Jun, closed 15 Jun 2026).
- // Each stone scales/fades in from inside the frame on the words "at each step ... first days"; the path is centred, nothing within 3 vh of an edge.
- steps:(tt,d,t)=>{const ST=[['2002','PRIVATE MONEY',25.0,INK],['2006','NASA DEAL',25.4,RED],['2008','FIRST ORBIT',25.75,INK],['2026','SHARE SALE',26.1,RED]];let s='',pts=[];
-  ST.forEach((z,i)=>{const x=130+i*400,y=640-i*70,w=340,h=230;pts.push([x+w/2,y+h/2]);const u=C((t-z[2])/0.3);if(u<=0)return;
-   s+=`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${i%2?'#fff':YEL};border:6px solid ${INK};box-shadow:10px 10px 0 rgba(18,18,18,.18);opacity:${C(u*3)};transform:scale(${L(0.6,1,B(u))});text-align:center;padding-top:18px"><div class="a" style="font-size:96px;color:${z[3]}">${z[0]}</div><div class="a" style="font-size:44px;margin-top:8px">${z[1]}</div></div>`});
-  let path='';for(let i=0;i<3;i++){const u=C((t-ST[i+1][2]+0.15)/0.2);if(u>0)path+=`<line x1="${pts[i][0]+170}" y1="${pts[i][1]}" x2="${L(pts[i][0]+170,pts[i+1][0]-170,u)}" y2="${L(pts[i][1],pts[i+1][1],u)}" stroke="${INK}" stroke-width="8" stroke-dasharray="16 12"/>`}
-  return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${path}</svg>`+s+slam('AT EACH STEP',t-25.0,{x:90,y:110,size:150,st:'ink',rot:-1})+slam('SINCE ITS FIRST DAYS',t-25.76,{x:90,y:290,size:100,st:'paper',rot:1})+src('Sources: SEC filings; NASA; SpaceX 424B4')},
+ // Payers path (19 Dec 2026, opening review r3 finding 1): NO years (none is spoken). Who has paid, in order, each from claims.yaml:
+ // PRIVATE MONEY = c129 (Reg D private share-sale notices from Aug 2002) / c123 (NASA history: Musk's own money and Silicon Valley-led rounds);
+ // NASA = c09 (first funded COTS agreement) / c124 (NASA's 396 million); CUSTOMERS = c51 (Q3 2026 revenue 14.575bn from customers);
+ // SHARE BUYERS = c36 / c37 (the June 2026 IPO, shares sold at 135 dollars). Built fast from the question's "paid" to "each step" and held whole 1.5 s+ before the question card.
+ steps:(tt,d,t)=>{const ST=[['PRIVATE MONEY',24.3,INK],['NASA',24.55,RED],['CUSTOMERS',24.8,INK],['SHARE BUYERS',25.05,RED]];let s='',pts=[];
+  ST.forEach((z,i)=>{const x=110+i*430,y=600-i*60,w=380,h=210;pts.push([x+w/2,y+h/2]);const u=C((t-z[1])/0.25);if(u<=0)return;
+   s+=`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${i%2?'#fff':YEL};border:6px solid ${INK};box-shadow:10px 10px 0 rgba(18,18,18,.18);opacity:${C(u*3)};transform:scale(${L(0.6,1,B(u))});display:flex;align-items:center;justify-content:center;text-align:center"><div class="a" style="font-size:54px;line-height:1.05;color:${z[2]}">${z[0]}</div></div>`});
+  let path='';for(let i=0;i<3;i++){const u=C((t-ST[i+1][1]+0.1)/0.15);if(u>0)path+=`<line x1="${pts[i][0]+190}" y1="${pts[i][1]}" x2="${L(pts[i][0]+190,pts[i+1][0]-190,u)}" y2="${L(pts[i][1],pts[i+1][1],u)}" stroke="${INK}" stroke-width="8" stroke-dasharray="16 12"/>`}
+  return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${path}</svg>`+s+slam('AT EACH STEP',t-24.75,{x:90,y:110,size:150,st:'ink',rot:-1})+slam('SINCE ITS FIRST DAYS',t-25.25,{x:90,y:290,size:100,st:'paper',rot:1})+src('Sources: SEC filings; NASA; SpaceX Q3 2026 results; SpaceX 424B4')},
  // P3 last shot: HELD: the main question card, the Analyst, the two figures small in the corners
  question:(tt,d,t)=>GRID+`<div class="a" style="position:absolute;left:110px;top:${L(290,330,E(tt*3))}px;opacity:${C(tt*6)};font-size:160px;max-width:1150px">WHAT IS IT BUILDING WITH ALL THAT MONEY?</div>
   <div style="position:absolute;right:150px;top:${L(380,330,E((tt-0.2)*3))}px;opacity:${C((tt-0.2)*6)};transform:scale(1.5);transform-origin:top right">${FACE.skeptical}</div>
