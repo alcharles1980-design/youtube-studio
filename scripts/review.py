@@ -151,8 +151,11 @@ def kind_reads(kind):
 
 
 def reads_path(folder, kind, p):
-    """True when the repo-relative path p is something a review of this kind reads: channel/, pipeline/qa/, or a file of the video folder in kind_reads."""
-    if p.startswith(('channel/', 'pipeline/qa/')): return True
+    """True when the repo-relative path p is something a review of this kind reads: channel/, pipeline/qa/, or a file of the video folder in kind_reads.
+    pipeline/qa/*.py (tool code) counts only for a kind that runs tools at launch (KINDS tools): a kind with no tools reads the prompts
+    and the headings there, never the code (19 Dec 2026: a SpaceX viewer test, tools=[], was rejected because a stills tool changed)."""
+    if p.startswith('channel/'): return True
+    if p.startswith('pipeline/qa/'): return not p.endswith('.py') or bool(KINDS[kind].get('tools'))
     vid = rel(folder) + '/'
     if not p.startswith(vid): return False
     r = p[len(vid):]
