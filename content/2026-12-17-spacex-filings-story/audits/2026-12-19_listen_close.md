@@ -1,19 +1,19 @@
-# Close listen (medium.en): 3 of 66 date / name sentences not heard in their spoken form
+# Close listen (medium.en): 3 of 69 date / name sentences not heard in their spoken form
 
-Stamp: sentences body_sentences.json sha256 b0d5d07606108fe4; model medium.en; mode close
+Stamp: sentences body_sentences.json sha256 276248b73bfe0aa4; model medium.en; mode close
 
 - 0:39.0 FORM? name: SpaceX
   - script: SpaceX filed its first notice of a private share sale with the SEC in August 2002.
   - heard:  Space X filed its first notice of a private share sale with the SEC in August 2002.
-- 3:31.1 FORM? name: SpaceX
-  - script: Almost two years on, the capsule berthed at the space station, and SpaceX counts Dragon as the first commercial spacecraft to deliver cargo there and bring cargo back.
-  - heard:  in 2010.
-- 13:43.2 FORM? name: SpaceX; name: Starlink
+- 11:13.2 FORM? name: SpaceX
+  - script: Further out, SpaceX wants to put AI computers on satellites.
+  - heard:  been decided.
+- 14:05.8 FORM? name: SpaceX; name: Starlink
   - script: Which turn in SpaceX's story surprised you most, the failed launches, Starlink or the spending on AI?
   - heard:  filings.
 - 0:00.0 OK
   - script: SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.
-  - heard:  SpaceX today runs three businesses.  It's Rockets, the Starlink Internet Service,  and newest of all, Artificial Intelligence.
+  - heard:  SpaceX today runs three businesses.  It's rockets, the Starlink Internet Service,  and newest of all, artificial intelligence.
 - 0:13.9 OK
   - script: Starlink brought in more than a third and the AI business about half, which raises another question: which of the three pays for the others?
   - heard:  every eight. Starlink brought in more than a third and the AI business about half, which  raises another question, which of the three pays for the others?
@@ -26,177 +26,186 @@ Stamp: sentences body_sentences.json sha256 b0d5d07606108fe4; model medium.en; m
 - 1:02.3 OK
   - script: This was meant to help SpaceX develop a commercial way of carrying cargo into orbit.
   - heard:  This was meant to help SpaceX develop a commercial way of carrying cargo into orbit.
-- 1:12.8 OK
-  - script: The first steps were financial, with SpaceX showing it could raise its own part of the cost.
-  - heard:  was completed. The first steps were financial, with SpaceX showing it could raise its own  part of the cost. Others were designed to make the most of the cost.
-- 1:22.8 OK
+- 1:12.9 OK
+  - script: Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost.
+  - heard:  was completed. Some of the early steps were financial, with SpaceX showing it could raise  its own part of the cost. Others were desi-
+- 1:22.0 OK
   - script: NASA later added more to the deal, but NASA's money did not cover the whole cost, and SpaceX still had to find the rest.
   - heard:  NASA later added more to the deal, but NASA's money did not cover the whole cost, and SpaceX  still had to find the rest. Eventually SpaceX-
-- 1:30.7 OK
+- 1:29.9 OK
   - script: Eventually SpaceX itself put in over half of the total.
   - heard:  rest. Eventually SpaceX itself put in over half of the total.
-- 1:44.2 OK
+- 1:43.5 OK
   - script: Raising that money was hard, and the same history says SpaceX went through financial struggles.
-  - heard:  Raising that money was hard, and the same history says SpaceX went through financial  struggles.  Gwynne Shotwell s-
-- 1:49.3 OK
+  - heard:  Raising that money was hard, and the same history says SpaceX went through financial struggles.  Gwynne Shotwell
+- 1:48.5 OK
   - script: Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job had been.
   - heard:  struggles. Gwynne Shotwell, SpaceX's president, later told a NASA interviewer  what her hardest job had been. Her answer
-- 2:34.6 OK
+- 2:33.9 OK
   - script: Then, on 28 September 2008, on the fourth try, Falcon 1 reached orbit.
   - heard:  Then, on the 28th of September 2008, on the fourth try, Falcon 1 reached orbit.
-- 2:59.0 OK
+- 2:58.2 OK
   - script: On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.
-  - heard:  On the 23rd of December 2008, NASA gave SpaceX a contract worth $1.6 billion for 12 cargo  flights to the space station using Dragon, the company's capsule.
-- 3:27.2 OK
+  - heard:  On the 23rd of December 2008,  NASA gave SpaceX a contract worth $1.6 billion  for 12 cargo flights to the space station  using Dragon, the company's capsule.
+- 3:26.4 OK
   - script: Falcon 9 first flew on 4 June 2010.
   - heard:  came good. Falcon 9 first flew on the 4th of June 2010.
-- 3:47.5 OK
+- 3:30.3 OK
+  - script: Almost two years on, the capsule berthed at the space station, and SpaceX counts Dragon as the first commercial spacecraft to deliver cargo there and bring cargo back.
+  - heard:  2010 almost two years on the capsule birthed at the space station and  SpaceX counts dragon as the first commercial spacecraft to deliver cargo there and bring cargo back later dragon
+- 3:46.7 OK
   - script: In December 2015, SpaceX launched a rocket to space and then landed it back on Earth, a feat the company itself describes as "what many deemed impossible".
   - heard:  of success. In December 2015, SpaceX launched a rocket to space and then landed it back on Earth,  a feat the company itself describes as what many deemed impossible.
-- 3:59.4 OK
+- 3:58.6 OK
   - script: By 2017, by SpaceX's own account, it was routinely recovering and reusing the first stage of its Falcon 9.
   - heard:  By 2017, by SpaceX's own account, it was routinely recovering and reusing the first stage of its Falcon 9.
-- 4:16.5 OK
+- 4:15.7 OK
   - script: SpaceX began launching cargo of its own in 2019, the first Starlink satellites, which beam internet down from space.
   - heard:  to carry. SpaceX began launching cargo of its own in 2019, the first Starlink  satellites which beam internet down from space.
-- 4:27.3 OK
+- 4:26.6 OK
   - script: Within three years of that first launch, SpaceX says, it had solved the satellites' technical and production problems and had the largest constellation of its kind in low orbit.
-  - heard:  2020. Within three years of that first launch, SpaceX says it had solved the  satellite's technical and production problems and had the largest  constellation of its kind in low orbit.
-- 4:37.9 OK
+  - heard:  2020. Within three years of that first launch, SpaceX says it had solved the satellite's  technical and production problems and had the largest constellation of its kind in low orbit.
+- 4:37.2 OK
   - script: Starlink went on to win millions of subscribers, and unlike a launch, which is paid for once, a subscription brings money in every month.
-  - heard:  Starlink went on to win millions of subscribers.  And unlike a launch, which is paid for once,  a subscription brings money in every month.  Besides home.
-- 4:55.5 OK
+  - heard:  Starlink went on to win millions of subscribers, and unlike a launch which is paid for once,  a subscription brings money in every month.  Besides homes?
+- 4:54.7 OK
   - script: Starlink grew into a big business fast.
   - heard:  Starlink grew into a big business fast over the two years to
-- 5:05.9 OK
+- 5:05.1 OK
   - script: Its profit grew even faster than its sales, and in 2025 Starlink made 4.4 billion dollars from running its business.
   - heard:  Its profit grew even faster than its sales, and in 2025, Starlink made $4.4 billion from running its business.
-- 5:20.8 OK
+- 5:20.0 OK
   - script: Launches kept coming too, and by SpaceX's own count, that year it launched most of everything the world sent to orbit, measured by weight.
-  - heard:  launches kept coming too, and by SpaceX's own count, that year, it launched most of  everything the world sent to orbit, measured by weight.
-- 5:46.2 OK
+  - heard:  Launches kept coming too, and by SpaceX's own count, that year, it launched most of  everything the world sent to orbit, measured by weight.
+- 5:45.5 OK
   - script: It's easy to think of SpaceX as a rocket company.
   - heard:  it's easy to think of SpaceX as a rocket company.  By 2025,
-- 6:01.4 OK
+- 6:00.7 OK
   - script: Then, in June 2026, SpaceX published its prospectus, the document a company files before selling shares to the public.
   - heard:  Then, in June 2026, SpaceX published its prospectus, the document, a company files  before selling shares to the public.  It showed a third...
-- 6:12.1 OK
+- 6:11.4 OK
   - script: On 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.
   - heard:  On the 2nd of February, 2026, SpaceX had bought XAI, an artificial intelligence company that also owned the social network X.
-- 6:22.0 OK
+- 6:21.2 OK
   - script: Because the companies were under common control, as the filing puts it, SpaceX redrew every past year to include xAI and X.
   - heard:  Because the companies were under common control, as the filing puts it, SpaceX redrew every  past year to include XAI and X.  That is why the groups
-- 6:29.4 OK
+- 6:28.6 OK
   - script: That is why the group's earlier sales look bigger than SpaceX's own were at the time.
   - heard:  and X. That is why the group's earlier sales lived bigger than SpaceX's own were at the time.
-- 6:33.8 OK
+- 6:33.0 OK
   - script: From here on, every figure for SpaceX as a whole includes them.
   - heard:  the time. From here on, every figure for SpaceX as a whole includes them.
-- 6:54.5 OK
+- 6:53.8 OK
   - script: That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models.
-  - heard:  business. That year, its sales came from advertising on X and from subscriptions,  data deals, and access to its Grok AI models. That business lost
-- 7:02.6 OK
+  - heard:  business. That year, its sales came from advertising on x, and from subscriptions,  data deals, and access to its grok AI models. That business lost
+- 7:01.9 OK
   - script: That business lost 6.4 billion dollars on its operations in 2025, more than Starlink's whole profit.
   - heard:  models. That business lost $6.4 billion on its operations in 2025, more than Starlink's  whole profit.
-- 7:09.9 OK
+- 7:09.2 OK
   - script: Days after publishing that prospectus, SpaceX sold shares to the public, handing part of the company to outside investors in return for their cash.
   - heard:  Days after publishing that prospectus, SpaceX sold shares to the public,  handing part of the company to outside investors in return for their cash.
-- 7:22.6 OK
+- 7:21.9 OK
   - script: When it closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs.
-  - heard:  right to buy. When it closed on the 15th of June, 2026, about $85.7 billion of new cash  reached SpaceX after costs.
-- 7:40.6 OK
+  - heard:  right to buy. When it closed on the 15th of June, 2026, about $85.7 billion of new  cash reached SpaceX after costs.
+- 7:39.9 OK
   - script: So SpaceX went into the summer with that cash in hand, and eleven days after the share sale closed, it also sold bonds.
   - heard:  So, SpaceX went into the summer with that cash in hand,  and 11 days after the share sale closed,  it also sold bonds.  SpaceX used that.
-- 7:48.1 OK
+- 7:47.3 OK
   - script: SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes.
-  - heard:  SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes.
-- 8:01.6 OK
+  - heard:  sold bonds.  SpaceX used that money to pay off in full a bridge loan taken out earlier that year,  with anything left over for general purposes.
+- 8:00.5 OK
+  - script: Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads on X and AI services.
+  - heard:  Those sales came from launches and government space programs, from Starlink's consumers, businesses, and governments, and from ads on X and AI services.
+- 8:10.3 OK
   - script: SpaceX gives three main reasons.
   - heard:  SpaceX gives three main reasons new contracts rent
-- 8:04.1 OK
+- 8:12.8 OK
   - script: New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor, a maker of AI coding software it bought in August with its own shares.
-  - heard:  reasons. New contracts renting computing power to other companies, such as the AI  firm Anthropic, had started, more people were using Grok, and it now owned Cursor,  a maker of AI coding software it bought in August with its own shares.
-- 8:24.9 OK
+  - heard:  reasons. New contracts renting computing power to other companies such as the AI  firm Anthropic had started, more people were using Grok and it now owned Cursor,  a maker of AI coding software it bought in August with its own shares.
+- 8:33.7 OK
   - script: We used SpaceX's own figures for the first nine months of 2026.
   - heard:  We used SpaceX's own figures for the first nine months of 2026.
-- 8:29.5 OK
+- 8:38.3 OK
   - script: Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put together.
-  - heard:  Across those nine months, Starlink's profit was bigger than the losses of the rockets  and AI put together.  What was left over was the loss of the rocket's profit.
-- 8:35.3 OK
+  - heard:  Across those nine months, Starlink's profit was bigger than the losses of the rockets  and AI put together.  What was left over
+- 8:44.1 OK
   - script: What was left over, a small operating profit of 705 million dollars, matches the total SpaceX reported.
   - heard:  put together. What was left over, a small operating profit of $705 million, matches  the total SpaceX reported.
-- 9:07.7 OK
+- 9:25.2 OK
   - script: For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for the AI business.
   - heard:  For every dollar of AI sales that quarter, SpaceX spent about $2.18 building for the AI business.
-- 9:32.8 OK
+- 9:50.3 OK
   - script: SpaceX's filings also show work lined up ahead.
-  - heard:  SpaceX's filings also show work lined up ahead, that is work
-- 9:36.1 OK
+  - heard:  SpaceX's filings also show work lined up ahead.  That is work...
+- 9:53.6 OK
   - script: That is work customers have signed up for, some of it already paid for, that SpaceX has not yet done.
   - heard:  lined up ahead. That is work customers have signed up for, some of it already paid for,  that SpaceX has not yet done.
-- 9:42.9 OK
+- 10:00.3 OK
   - script: SpaceX calls this its backlog.
-  - heard:  yet done.  SpaceX calls this its backlog.  This backlog
-- 10:00.9 OK
-  - script: Starship made its first orbital flight in the same three months in which the cash pile shrank, carrying a new generation of Starlink satellites.
-  - heard:  Starship made its first orbital flight in the same three months in which the  cache pile shrank, carrying a new generation of Starlink satellites.  According to Space...
-- 10:08.4 OK
+  - heard:  yet done.  SpaceX calls this its Backlog.  This backlog grew for a long time.
+- 10:10.9 OK
+  - script: Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship.
+  - heard:  months later. Among the launch orders, SpaceX signed in the third quarter was  a contract to land a payload on the moon with Starship.
+- 10:24.0 OK
+  - script: Starship made its first orbital flight in that same quarter, carrying a new generation of Starlink satellites.
+  - heard:  2025.  Starship made its first orbital flight in that same quarter carrying a new generation  of Starlink satellites, according to SpaceX.
+- 10:29.8 OK
   - script: According to SpaceX, that was also Starship's first mission to bring in revenue.
   - heard:  satellites. According to SpaceX, that was also Starship's first mission to bring in revenue.
-- 10:13.4 OK
+- 10:35.0 OK
   - script: Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029.
   - heard:  Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029.
-- 10:23.5 OK
+- 10:45.1 OK
   - script: For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity.
-  - heard:  For AI, much of the money goes into computing power on the ground, and by the end of September  2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity. Further out,
-- 10:34.9 OK
-  - script: Further out, SpaceX wants to put AI computers on satellites.
-  - heard:  capacity. Further out, SpaceX wants to put AI computers on satellites. In the words of its
-- 10:49.5 OK
+  - heard:  For AI, much of the money goes into computing power on the ground, and by the end of September  2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity.
+- 10:55.8 OK
+  - script: Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX.
+  - heard:  capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about  51.3 billion dollars of AI computing equipment and lease it to SpaceX. When SpaceX sold its
+- 11:05.5 OK
+  - script: When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided.
+  - heard:  SpaceX. When SpaceX sold its shares, it also had a plan, called TerraFab, to make chips  with Tesla and Intel, though no projects had been decided.
+- 11:27.5 OK
   - script: Starlink's profit in the third quarter was well above a year earlier.
-  - heard:  filings too. Starlink's profit in the third quarter was well above a year  earlier and in that quarter
-- 10:53.5 OK
+  - heard:  filings too. Starlink's profit in the third quarter was well above a year earlier and in that quarter
+- 11:31.5 OK
   - script: And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.
   - heard:  year earlier, and in that quarter on its own, the AI business made an operating profit  for the first time in the figures SpaceX has published.
-- 11:03.7 OK
-  - script: One customer accounted for 20.9 percent of SpaceX's revenue in 2025.
-  - heard:  could go wrong. One customer accounted for 20.9% of SpaceX's revenue in 2025.
-- 11:09.8 OK
+- 11:41.6 OK
+  - script: One customer of the AI business accounted for 34.5 percent of SpaceX's revenue in that quarter.
+  - heard:  wrong. One customer of the AI business accounted for 34.5% of SpaceX's revenue in that quarter.
+- 11:48.0 OK
   - script: At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board.
-  - heard:  At the share sale, Musk was SpaceX's chief executive, its chief technical officer and  the chairman of its board.  The prospectus said...
-- 11:29.3 OK
+  - heard:  At the share sale, Musk was SpaceX's chief executive,  its chief technical officer and the chairman of its board.  The prospectus said.
+- 12:07.6 OK
   - script: SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025.
   - heard:  latest results.  SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter  of 2025.  And while Starlink...
-- 11:36.3 OK
+- 12:14.5 OK
   - script: And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.
-  - heard:  2025. And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.
-- 11:42.2 OK
+  - heard:  And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.
+- 12:20.5 OK
   - script: Then, on 20 October 2026, SpaceX announced that its board had set up a special committee to look at combining with Tesla.
   - heard:  Then, on the 20th of October 2026, SpaceX announced that its board had set up a special  committee to look at combining with Tesla.
-- 11:50.9 OK
+- 12:29.2 OK
   - script: On 7 December 2026, SpaceX said the two sides were "unable to reach agreement on price and other terms".
-  - heard:  On the 7th of December, 2026, SpaceX said the two sides were unable to reach agreement on  price and other terms. Afterwards, its board
-- 12:16.9 OK
+  - heard:  On the 7th of December 2026, SpaceX said the two sides were unable to reach agreement on  price and other terms. Afterwards, its board
+- 12:55.2 OK
   - script: So who has paid for SpaceX?
   - heard:  So who has paid for SpaceX?  First, it was its found.
-- 12:26.0 OK
+- 13:04.3 OK
   - script: After that came the millions paying for Starlink.
-  - heard:  delivery. After that came the millions paying for Starlink.
-- 12:47.4 OK
+  - heard:  delivery. After that, came the millions paying for Starlink. Since June 2020,
+- 13:25.6 OK
   - script: SpaceX's next quarterly results come first, though it has not yet announced their date.
   - heard:  come next.  SpaceX's next quarterly results come first, though it has not yet announced their date.  After those, it has announced their date.
-- 12:52.6 OK
+- 13:30.9 OK
   - script: After those, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service.
   - heard:  announced their date. After those, in the first half of 2027, SpaceX expects to close  a deal to buy airwaves for its Starlink mobile service.
-- 13:00.9 OK
+- 13:39.2 OK
   - script: On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end.
-  - heard:  On the 12th of June, 2027, the lockup on Musk's own shares,  the agreement that has kept them from being sold, comes to an end.
-- 13:09.8 OK
+  - heard:  On the 12th of June, 2027, the lockup on Musk's own shares, the agreement that has  kept them from being sold, comes to an end.
+- 13:48.1 OK
   - script: Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.
   - heard:  SpaceX assumes that by the end of November that year it will close a  second Airwaves purchase from EchoStar, paid for mostly in its own shares.
-- 13:27.4 OK
-  - script: In 2026, SpaceX's prospectus said the money from its share sale was "to fund our growth strategy".
-  - heard:  completion. In 2026, SpaceX's prospectus said the money from its share sale was to  fund our growth strategy.
-- 13:35.7 OK
+- 13:58.2 OK
   - script: Every figure in this video comes from a dated source shown on screen, and most of them come from SpaceX's own filings.
-  - heard:  Every figure in this video comes from a dated source shown on screen, and most of them  come from SpaceX's own filings.  Which turn in space...
+  - heard:  Every figure in this video comes from a dated source shown on screen and most of them come  from SpaceX's own filings.

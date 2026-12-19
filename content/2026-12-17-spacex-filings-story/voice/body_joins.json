@@ -71,863 +71,884 @@
  },
  {
   "sentence": 11,
-  "speech_s": 4.41,
-  "gap_after": 0.3,
-  "how": "own pause 0.265 s -> 0.300 s",
-  "boundary_t": 72.48
+  "speech_s": 4.44,
+  "gap_after": 0.38,
+  "how": "own pause 0.38 s -> 0.380 s",
+  "boundary_t": 72.51
  },
  {
   "sentence": 12,
-  "speech_s": 4.96,
-  "gap_after": 0.35,
-  "how": "own pause 0.35 s -> 0.350 s",
-  "boundary_t": 77.74
+  "speech_s": 4.555,
+  "gap_after": 0.3,
+  "how": "own pause 0.09 s -> 0.300 s",
+  "boundary_t": 77.445
  },
  {
   "sentence": 13,
-  "speech_s": 4.095,
+  "speech_s": 3.681,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 82.185
+  "boundary_t": 81.426
  },
  {
   "sentence": 14,
   "speech_s": 7.42,
   "gap_after": 0.475,
   "how": "own pause 0.475 s -> 0.475 s",
-  "boundary_t": 90.205
+  "boundary_t": 89.446
  },
  {
   "sentence": 15,
   "speech_s": 3.43,
   "gap_after": 0.405,
   "how": "own pause 0.405 s -> 0.405 s",
-  "boundary_t": 94.11
+  "boundary_t": 93.351
  },
  {
   "sentence": 16,
   "speech_s": 9.13,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 103.645
+  "boundary_t": 102.886
  },
  {
   "sentence": 17,
   "speech_s": 4.745,
   "gap_after": 0.315,
   "how": "own pause 0.315 s -> 0.315 s",
-  "boundary_t": 108.99
+  "boundary_t": 108.231
  },
  {
   "sentence": 18,
   "speech_s": 5.706,
   "gap_after": 0.3,
   "how": "passages joined, gap by meaning 0.3",
-  "boundary_t": 115.011
+  "boundary_t": 114.252
  },
  {
   "sentence": 19,
   "speech_s": 7.18,
   "gap_after": 0.3,
   "how": "own pause 0.28 s -> 0.300 s",
-  "boundary_t": 122.491
+  "boundary_t": 121.732
  },
  {
   "sentence": 20,
   "speech_s": 6.185,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 128.976
+  "boundary_t": 128.217
  },
  {
   "sentence": 21,
   "speech_s": 1.885,
   "gap_after": 0.375,
   "how": "own pause 0.375 s -> 0.375 s",
-  "boundary_t": 131.461
+  "boundary_t": 130.702
  },
  {
   "sentence": 22,
   "speech_s": 5.905,
   "gap_after": 0.3,
   "how": "own pause 0.055 s -> 0.300 s",
-  "boundary_t": 137.741
+  "boundary_t": 136.982
  },
  {
   "sentence": 23,
   "speech_s": 4.468,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 142.51
+  "boundary_t": 141.751
  },
  {
   "sentence": 24,
   "speech_s": 3.12,
   "gap_after": 0.34,
   "how": "own pause 0.34 s -> 0.340 s",
-  "boundary_t": 146.23
+  "boundary_t": 145.471
  },
  {
   "sentence": 25,
   "speech_s": 7.46,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 154.029
+  "boundary_t": 153.27
  },
  {
   "sentence": 26,
   "speech_s": 6.52,
   "gap_after": 0.485,
   "how": "own pause 0.485 s -> 0.485 s",
-  "boundary_t": 161.149
+  "boundary_t": 160.39
  },
  {
   "sentence": 27,
   "speech_s": 7.431,
   "gap_after": 1.35,
   "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 169.065
+  "boundary_t": 168.307
  },
  {
   "sentence": 28,
   "speech_s": 3.2,
   "gap_after": 0.3,
   "how": "own pause 0.2 s -> 0.300 s",
-  "boundary_t": 173.615
+  "boundary_t": 172.857
  },
  {
   "sentence": 29,
   "speech_s": 4.491,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 178.406
+  "boundary_t": 177.648
  },
  {
   "sentence": 30,
   "speech_s": 10.79,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 189.797
+  "boundary_t": 189.038
  },
  {
   "sentence": 31,
   "speech_s": 8.261,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 198.657
+  "boundary_t": 197.899
  },
  {
   "sentence": 32,
   "speech_s": 7.645,
   "gap_after": 0.3,
   "how": "own pause 0.205 s -> 0.300 s",
-  "boundary_t": 206.902
+  "boundary_t": 206.143
  },
  {
   "sentence": 33,
   "speech_s": 3.602,
   "gap_after": 0.3,
   "how": "passages joined, gap by meaning 0.3",
-  "boundary_t": 210.804
+  "boundary_t": 210.045
  },
  {
   "sentence": 34,
   "speech_s": 9.94,
   "gap_after": 0.3,
   "how": "own pause 0.28 s -> 0.300 s",
-  "boundary_t": 221.044
+  "boundary_t": 220.285
  },
  {
   "sentence": 35,
   "speech_s": 2.091,
   "gap_after": 0.75,
   "how": "passages joined, gap by meaning 0.75",
-  "boundary_t": 223.435
+  "boundary_t": 222.676
  },
  {
   "sentence": 36,
   "speech_s": 2.98,
   "gap_after": 0.3,
   "how": "own pause 0.27 s -> 0.300 s",
-  "boundary_t": 227.165
+  "boundary_t": 226.406
  },
  {
   "sentence": 37,
   "speech_s": 8.543,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 236.008
+  "boundary_t": 235.249
  },
  {
   "sentence": 38,
   "speech_s": 2.35,
   "gap_after": 0.415,
   "how": "own pause 0.415 s -> 0.415 s",
-  "boundary_t": 238.958
+  "boundary_t": 238.199
  },
  {
   "sentence": 39,
   "speech_s": 7.165,
   "gap_after": 0.315,
   "how": "own pause 0.315 s -> 0.315 s",
-  "boundary_t": 246.538
+  "boundary_t": 245.779
  },
  {
   "sentence": 40,
   "speech_s": 4.443,
   "gap_after": 1.35,
   "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 251.296
+  "boundary_t": 250.537
  },
  {
   "sentence": 41,
   "speech_s": 3.535,
   "gap_after": 0.3,
   "how": "own pause 0.15 s -> 0.300 s",
-  "boundary_t": 256.181
+  "boundary_t": 255.422
  },
  {
   "sentence": 42,
   "speech_s": 7.359,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 263.84
+  "boundary_t": 263.081
  },
  {
   "sentence": 43,
   "speech_s": 2.6,
   "gap_after": 0.3,
   "how": "own pause 0.21 s -> 0.300 s",
-  "boundary_t": 267.04
+  "boundary_t": 266.281
  },
  {
   "sentence": 44,
   "speech_s": 9.985,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 277.325
+  "boundary_t": 276.566
  },
  {
   "sentence": 45,
   "speech_s": 8.18,
   "gap_after": 0.3,
   "how": "own pause 0.19 s -> 0.300 s",
-  "boundary_t": 286.105
+  "boundary_t": 285.346
  },
  {
   "sentence": 46,
   "speech_s": 8.481,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 294.886
+  "boundary_t": 294.128
  },
  {
   "sentence": 47,
   "speech_s": 2.57,
   "gap_after": 0.3,
   "how": "own pause 0.23 s -> 0.300 s",
-  "boundary_t": 298.056
+  "boundary_t": 297.298
  },
  {
   "sentence": 48,
   "speech_s": 6.91,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 305.267
+  "boundary_t": 304.508
  },
  {
   "sentence": 49,
   "speech_s": 8.83,
   "gap_after": 0.43,
   "how": "own pause 0.43 s -> 0.430 s",
-  "boundary_t": 314.697
+  "boundary_t": 313.938
  },
  {
   "sentence": 50,
   "speech_s": 5.027,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 320.153
+  "boundary_t": 319.395
  },
  {
   "sentence": 51,
   "speech_s": 8.422,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 329.176
+  "boundary_t": 328.417
  },
  {
   "sentence": 52,
   "speech_s": 3.89,
   "gap_after": 0.34,
   "how": "own pause 0.34 s -> 0.340 s",
-  "boundary_t": 333.666
+  "boundary_t": 332.907
  },
  {
   "sentence": 53,
   "speech_s": 6.09,
   "gap_after": 0.3,
   "how": "own pause 0.155 s -> 0.300 s",
-  "boundary_t": 340.096
+  "boundary_t": 339.337
  },
  {
   "sentence": 54,
   "speech_s": 5.24,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 345.636
+  "boundary_t": 344.878
  },
  {
   "sentence": 55,
   "speech_s": 2.87,
   "gap_after": 0.3,
   "how": "own pause 0.155 s -> 0.300 s",
-  "boundary_t": 349.106
+  "boundary_t": 348.348
  },
  {
   "sentence": 56,
   "speech_s": 6.765,
   "gap_after": 0.3,
   "how": "own pause 0.105 s -> 0.300 s",
-  "boundary_t": 356.171
+  "boundary_t": 355.413
  },
  {
   "sentence": 57,
   "speech_s": 3.596,
   "gap_after": 1.35,
   "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 360.067
+  "boundary_t": 359.308
  },
  {
   "sentence": 58,
   "speech_s": 7.94,
   "gap_after": 0.495,
   "how": "own pause 0.495 s -> 0.495 s",
-  "boundary_t": 369.357
+  "boundary_t": 368.598
  },
  {
   "sentence": 59,
   "speech_s": 1.513,
   "gap_after": 0.75,
   "how": "passages joined, gap by meaning 0.75",
-  "boundary_t": 371.365
+  "boundary_t": 370.607
  },
  {
   "sentence": 60,
   "speech_s": 9.292,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 381.408
+  "boundary_t": 380.649
  },
  {
   "sentence": 61,
   "speech_s": 7.1,
   "gap_after": 0.3,
   "how": "own pause 0.2 s -> 0.300 s",
-  "boundary_t": 389.108
+  "boundary_t": 388.349
  },
  {
   "sentence": 62,
   "speech_s": 4.065,
   "gap_after": 0.3,
   "how": "own pause 0.095 s -> 0.300 s",
-  "boundary_t": 393.473
+  "boundary_t": 392.714
  },
  {
   "sentence": 63,
   "speech_s": 3.924,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 397.697
+  "boundary_t": 396.938
  },
  {
   "sentence": 64,
   "speech_s": 7.63,
   "gap_after": 0.34,
   "how": "own pause 0.34 s -> 0.340 s",
-  "boundary_t": 405.927
+  "boundary_t": 405.168
  },
  {
   "sentence": 65,
   "speech_s": 4.739,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 411.006
+  "boundary_t": 410.247
  },
  {
   "sentence": 66,
   "speech_s": 2.63,
   "gap_after": 0.3,
   "how": "own pause 0.21 s -> 0.300 s",
-  "boundary_t": 414.236
+  "boundary_t": 413.477
  },
  {
   "sentence": 67,
   "speech_s": 7.77,
   "gap_after": 0.32,
   "how": "own pause 0.32 s -> 0.320 s",
-  "boundary_t": 422.306
+  "boundary_t": 421.547
  },
  {
   "sentence": 68,
   "speech_s": 6.729,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 429.355
+  "boundary_t": 428.596
  },
  {
   "sentence": 69,
   "speech_s": 8.28,
   "gap_after": 0.3,
   "how": "own pause 0.155 s -> 0.300 s",
-  "boundary_t": 438.235
+  "boundary_t": 437.476
  },
  {
   "sentence": 70,
   "speech_s": 3.775,
   "gap_after": 0.33,
   "how": "own pause 0.33 s -> 0.330 s",
-  "boundary_t": 442.31
+  "boundary_t": 441.551
  },
  {
   "sentence": 71,
   "speech_s": 8.262,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 450.902
+  "boundary_t": 450.143
  },
  {
   "sentence": 72,
   "speech_s": 3.52,
   "gap_after": 0.3,
   "how": "own pause 0.285 s -> 0.300 s",
-  "boundary_t": 455.022
+  "boundary_t": 454.263
  },
  {
   "sentence": 73,
   "speech_s": 3.937,
   "gap_after": 1.35,
   "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 459.259
+  "boundary_t": 458.5
  },
  {
   "sentence": 74,
   "speech_s": 7.15,
   "gap_after": 0.3,
   "how": "own pause 0.12 s -> 0.300 s",
-  "boundary_t": 467.759
+  "boundary_t": 467.0
  },
  {
   "sentence": 75,
   "speech_s": 6.989,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 475.048
+  "boundary_t": 474.29
  },
  {
   "sentence": 76,
-  "speech_s": 5.299,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 480.947
+  "speech_s": 5.165,
+  "gap_after": 0.41,
+  "how": "own pause 0.41 s -> 0.410 s",
+  "boundary_t": 480.055
  },
  {
   "sentence": 77,
-  "speech_s": 2.2,
-  "gap_after": 0.3,
-  "how": "own pause 0.25 s -> 0.300 s",
-  "boundary_t": 483.747
+  "speech_s": 9.265,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 489.73
  },
  {
   "sentence": 78,
-  "speech_s": 13.787,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 497.834
+  "speech_s": 2.2,
+  "gap_after": 0.3,
+  "how": "own pause 0.25 s -> 0.300 s",
+  "boundary_t": 492.53
  },
  {
   "sentence": 79,
-  "speech_s": 6.15,
-  "gap_after": 0.37,
-  "how": "own pause 0.37 s -> 0.370 s",
-  "boundary_t": 504.584
+  "speech_s": 13.787,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 506.617
  },
  {
   "sentence": 80,
-  "speech_s": 3.986,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 508.941
+  "speech_s": 6.15,
+  "gap_after": 0.37,
+  "how": "own pause 0.37 s -> 0.370 s",
+  "boundary_t": 513.367
  },
  {
   "sentence": 81,
-  "speech_s": 5.46,
-  "gap_after": 0.3,
-  "how": "own pause 0.18 s -> 0.300 s",
-  "boundary_t": 515.001
+  "speech_s": 3.986,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 517.723
  },
  {
   "sentence": 82,
-  "speech_s": 6.815,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 522.115
+  "speech_s": 5.46,
+  "gap_after": 0.3,
+  "how": "own pause 0.18 s -> 0.300 s",
+  "boundary_t": 523.783
  },
  {
   "sentence": 83,
-  "speech_s": 4.23,
-  "gap_after": 0.3,
-  "how": "own pause 0.21 s -> 0.300 s",
-  "boundary_t": 526.945
+  "speech_s": 6.815,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 530.898
  },
  {
   "sentence": 84,
-  "speech_s": 6.843,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 534.088
+  "speech_s": 4.24,
+  "gap_after": 0.3,
+  "how": "own pause 0.165 s -> 0.300 s",
+  "boundary_t": 535.738
  },
  {
   "sentence": 85,
-  "speech_s": 6.2,
+  "speech_s": 7.125,
   "gap_after": 0.3,
-  "how": "own pause 0.29 s -> 0.300 s",
-  "boundary_t": 540.888
+  "how": "own pause 0.265 s -> 0.300 s",
+  "boundary_t": 543.163
  },
  {
   "sentence": 86,
-  "speech_s": 3.075,
+  "speech_s": 8.113,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 544.263
+  "boundary_t": 551.576
  },
  {
   "sentence": 87,
-  "speech_s": 2.535,
+  "speech_s": 6.2,
   "gap_after": 0.3,
-  "how": "own pause 0.25 s -> 0.300 s",
-  "boundary_t": 547.398
+  "how": "own pause 0.29 s -> 0.300 s",
+  "boundary_t": 558.376
  },
  {
   "sentence": 88,
-  "speech_s": 7.88,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 555.578
+  "speech_s": 3.075,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 561.751
  },
  {
   "sentence": 89,
-  "speech_s": 2.55,
+  "speech_s": 2.535,
   "gap_after": 0.3,
-  "how": "own pause 0.245 s -> 0.300 s",
-  "boundary_t": 559.478
+  "how": "own pause 0.25 s -> 0.300 s",
+  "boundary_t": 564.886
  },
  {
   "sentence": 90,
-  "speech_s": 9.59,
-  "gap_after": 0.3,
-  "how": "own pause 0.185 s -> 0.300 s",
-  "boundary_t": 569.368
+  "speech_s": 7.88,
+  "gap_after": 1.35,
+  "how": "passages joined, gap by meaning 1.35",
+  "boundary_t": 573.066
  },
  {
   "sentence": 91,
-  "speech_s": 2.568,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 572.236
+  "speech_s": 2.55,
+  "gap_after": 0.3,
+  "how": "own pause 0.245 s -> 0.300 s",
+  "boundary_t": 576.966
  },
  {
   "sentence": 92,
-  "speech_s": 3.0,
+  "speech_s": 9.59,
   "gap_after": 0.3,
-  "how": "own pause 0.145 s -> 0.300 s",
-  "boundary_t": 575.836
+  "how": "own pause 0.185 s -> 0.300 s",
+  "boundary_t": 586.856
  },
  {
   "sentence": 93,
-  "speech_s": 6.409,
-  "gap_after": 0.3,
-  "how": "passages joined, gap by meaning 0.3",
-  "boundary_t": 582.545
+  "speech_s": 2.568,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 589.724
  },
  {
   "sentence": 94,
-  "speech_s": 2.73,
+  "speech_s": 3.0,
   "gap_after": 0.3,
-  "how": "own pause 0.18 s -> 0.300 s",
-  "boundary_t": 585.575
+  "how": "own pause 0.145 s -> 0.300 s",
+  "boundary_t": 593.324
  },
  {
   "sentence": 95,
-  "speech_s": 8.087,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 593.962
+  "speech_s": 6.409,
+  "gap_after": 0.3,
+  "how": "passages joined, gap by meaning 0.3",
+  "boundary_t": 600.033
  },
  {
   "sentence": 96,
-  "speech_s": 5.885,
-  "gap_after": 0.47,
-  "how": "own pause 0.47 s -> 0.470 s",
-  "boundary_t": 600.447
+  "speech_s": 2.645,
+  "gap_after": 0.395,
+  "how": "own pause 0.395 s -> 0.395 s",
+  "boundary_t": 602.978
  },
  {
   "sentence": 97,
-  "speech_s": 7.145,
-  "gap_after": 0.33,
-  "how": "own pause 0.33 s -> 0.330 s",
-  "boundary_t": 608.062
+  "speech_s": 7.175,
+  "gap_after": 0.3,
+  "how": "own pause 0.255 s -> 0.300 s",
+  "boundary_t": 610.548
  },
  {
   "sentence": 98,
-  "speech_s": 4.401,
+  "speech_s": 6.352,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 612.792
+  "boundary_t": 617.2
  },
  {
   "sentence": 99,
-  "speech_s": 9.499,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 622.892
+  "speech_s": 5.89,
+  "gap_after": 0.3,
+  "how": "own pause 0.29 s -> 0.300 s",
+  "boundary_t": 623.69
  },
  {
   "sentence": 100,
-  "speech_s": 11.14,
+  "speech_s": 5.515,
   "gap_after": 0.3,
-  "how": "own pause 0.25 s -> 0.300 s",
-  "boundary_t": 634.632
+  "how": "own pause 0.19 s -> 0.300 s",
+  "boundary_t": 629.505
  },
  {
   "sentence": 101,
-  "speech_s": 3.92,
-  "gap_after": 0.3,
-  "how": "own pause 0.165 s -> 0.300 s",
-  "boundary_t": 638.852
+  "speech_s": 4.555,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 634.36
  },
  {
   "sentence": 102,
-  "speech_s": 6.668,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 645.819
+  "speech_s": 9.499,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 644.459
  },
  {
   "sentence": 103,
-  "speech_s": 2.08,
+  "speech_s": 10.48,
   "gap_after": 0.3,
-  "how": "own pause 0.255 s -> 0.300 s",
-  "boundary_t": 649.249
+  "how": "own pause 0.245 s -> 0.300 s",
+  "boundary_t": 655.539
  },
  {
   "sentence": 104,
-  "speech_s": 3.64,
+  "speech_s": 9.31,
   "gap_after": 0.3,
-  "how": "own pause 0.1 s -> 0.300 s",
-  "boundary_t": 653.189
+  "how": "own pause 0.22 s -> 0.300 s",
+  "boundary_t": 665.149
  },
  {
   "sentence": 105,
-  "speech_s": 6.927,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 660.417
+  "speech_s": 7.505,
+  "gap_after": 0.3,
+  "how": "own pause 0.24 s -> 0.300 s",
+  "boundary_t": 672.954
  },
  {
   "sentence": 106,
-  "speech_s": 2.385,
+  "speech_s": 3.56,
   "gap_after": 0.3,
-  "how": "own pause 0.225 s -> 0.300 s",
-  "boundary_t": 663.402
+  "how": "own pause 0.24 s -> 0.300 s",
+  "boundary_t": 676.814
  },
  {
   "sentence": 107,
-  "speech_s": 5.484,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 669.185
+  "speech_s": 6.69,
+  "gap_after": 1.35,
+  "how": "passages joined, gap by meaning 1.35",
+  "boundary_t": 683.804
  },
  {
   "sentence": 108,
-  "speech_s": 7.05,
+  "speech_s": 2.08,
   "gap_after": 0.3,
-  "how": "own pause 0.2 s -> 0.300 s",
-  "boundary_t": 676.835
+  "how": "own pause 0.255 s -> 0.300 s",
+  "boundary_t": 687.234
  },
  {
   "sentence": 109,
-  "speech_s": 5.42,
+  "speech_s": 3.64,
   "gap_after": 0.3,
-  "how": "own pause 0.245 s -> 0.300 s",
-  "boundary_t": 682.555
+  "how": "own pause 0.1 s -> 0.300 s",
+  "boundary_t": 691.174
  },
  {
   "sentence": 110,
-  "speech_s": 3.162,
+  "speech_s": 6.927,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 686.018
+  "boundary_t": 698.401
  },
  {
   "sentence": 111,
-  "speech_s": 2.42,
+  "speech_s": 2.315,
   "gap_after": 0.3,
-  "how": "own pause 0.09 s -> 0.300 s",
-  "boundary_t": 689.038
+  "how": "own pause 0.17 s -> 0.300 s",
+  "boundary_t": 701.316
  },
  {
   "sentence": 112,
-  "speech_s": 6.62,
-  "gap_after": 0.3,
-  "how": "own pause 0.26 s -> 0.300 s",
-  "boundary_t": 695.958
+  "speech_s": 5.836,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 707.452
  },
  {
   "sentence": 113,
-  "speech_s": 5.343,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 701.6
+  "speech_s": 7.05,
+  "gap_after": 0.3,
+  "how": "own pause 0.2 s -> 0.300 s",
+  "boundary_t": 715.102
  },
  {
   "sentence": 114,
-  "speech_s": 8.122,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 710.323
+  "speech_s": 5.42,
+  "gap_after": 0.3,
+  "how": "own pause 0.245 s -> 0.300 s",
+  "boundary_t": 720.822
  },
  {
   "sentence": 115,
-  "speech_s": 7.045,
-  "gap_after": 0.355,
-  "how": "own pause 0.355 s -> 0.355 s",
-  "boundary_t": 717.968
+  "speech_s": 3.162,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 724.284
  },
  {
   "sentence": 116,
-  "speech_s": 5.144,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 723.467
+  "speech_s": 2.42,
+  "gap_after": 0.3,
+  "how": "own pause 0.09 s -> 0.300 s",
+  "boundary_t": 727.305
  },
  {
   "sentence": 117,
-  "speech_s": 2.075,
-  "gap_after": 0.385,
-  "how": "own pause 0.385 s -> 0.385 s",
-  "boundary_t": 726.142
+  "speech_s": 6.62,
+  "gap_after": 0.3,
+  "how": "own pause 0.26 s -> 0.300 s",
+  "boundary_t": 734.225
  },
  {
   "sentence": 118,
-  "speech_s": 9.065,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 735.592
+  "speech_s": 5.343,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 739.867
  },
  {
   "sentence": 119,
-  "speech_s": 1.78,
-  "gap_after": 0.3,
-  "how": "own pause 0.24 s -> 0.300 s",
-  "boundary_t": 738.722
+  "speech_s": 8.122,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 748.589
  },
  {
   "sentence": 120,
-  "speech_s": 6.726,
-  "gap_after": 0.3,
-  "how": "passages joined, gap by meaning 0.3",
-  "boundary_t": 745.748
+  "speech_s": 7.045,
+  "gap_after": 0.355,
+  "how": "own pause 0.355 s -> 0.355 s",
+  "boundary_t": 756.234
  },
  {
   "sentence": 121,
-  "speech_s": 2.785,
-  "gap_after": 0.375,
-  "how": "own pause 0.375 s -> 0.375 s",
-  "boundary_t": 748.833
+  "speech_s": 5.144,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 761.733
  },
  {
   "sentence": 122,
-  "speech_s": 7.19,
-  "gap_after": 0.3,
-  "how": "own pause 0.18 s -> 0.300 s",
-  "boundary_t": 756.398
+  "speech_s": 2.075,
+  "gap_after": 0.385,
+  "how": "own pause 0.385 s -> 0.385 s",
+  "boundary_t": 764.408
  },
  {
   "sentence": 123,
-  "speech_s": 8.385,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 765.083
+  "speech_s": 9.065,
+  "gap_after": 1.35,
+  "how": "passages joined, gap by meaning 1.35",
+  "boundary_t": 773.858
  },
  {
   "sentence": 124,
-  "speech_s": 1.38,
+  "speech_s": 1.78,
   "gap_after": 0.3,
-  "how": "own pause 0.085 s -> 0.300 s",
-  "boundary_t": 767.063
+  "how": "own pause 0.24 s -> 0.300 s",
+  "boundary_t": 776.988
  },
  {
   "sentence": 125,
-  "speech_s": 4.97,
+  "speech_s": 6.726,
   "gap_after": 0.3,
-  "how": "own pause 0.12 s -> 0.300 s",
-  "boundary_t": 772.333
+  "how": "passages joined, gap by meaning 0.3",
+  "boundary_t": 784.015
  },
  {
   "sentence": 126,
-  "speech_s": 7.709,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 780.341
+  "speech_s": 2.785,
+  "gap_after": 0.375,
+  "how": "own pause 0.375 s -> 0.375 s",
+  "boundary_t": 787.1
  },
  {
   "sentence": 127,
-  "speech_s": 8.293,
-  "gap_after": 0.6,
-  "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 789.235
+  "speech_s": 7.19,
+  "gap_after": 0.3,
+  "how": "own pause 0.18 s -> 0.300 s",
+  "boundary_t": 794.665
  },
  {
   "sentence": 128,
-  "speech_s": 8.793,
+  "speech_s": 8.385,
   "gap_after": 0.6,
   "how": "passages joined, gap by meaning 0.6",
-  "boundary_t": 798.627
+  "boundary_t": 803.349
  },
  {
   "sentence": 129,
-  "speech_s": 7.875,
-  "gap_after": 0.305,
-  "how": "own pause 0.305 s -> 0.305 s",
-  "boundary_t": 807.102
+  "speech_s": 1.38,
+  "gap_after": 0.3,
+  "how": "own pause 0.085 s -> 0.300 s",
+  "boundary_t": 805.329
  },
  {
   "sentence": 130,
-  "speech_s": 6.975,
-  "gap_after": 1.35,
-  "how": "passages joined, gap by meaning 1.35",
-  "boundary_t": 814.382
+  "speech_s": 4.97,
+  "gap_after": 0.3,
+  "how": "own pause 0.12 s -> 0.300 s",
+  "boundary_t": 810.599
  },
  {
   "sentence": 131,
-  "speech_s": 7.055,
-  "gap_after": 0.45,
-  "how": "own pause 0.45 s -> 0.450 s",
-  "boundary_t": 822.787
+  "speech_s": 7.709,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 818.608
  },
  {
   "sentence": 132,
-  "speech_s": 6.66,
-  "gap_after": 0.435,
-  "how": "own pause 0.435 s -> 0.435 s",
-  "boundary_t": 829.897
+  "speech_s": 8.293,
+  "gap_after": 0.6,
+  "how": "passages joined, gap by meaning 0.6",
+  "boundary_t": 827.501
  },
  {
   "sentence": 133,
+  "speech_s": 8.793,
+  "gap_after": 1.35,
+  "how": "passages joined, gap by meaning 1.35",
+  "boundary_t": 836.894
+ },
+ {
+  "sentence": 134,
+  "speech_s": 7.055,
+  "gap_after": 0.45,
+  "how": "own pause 0.45 s -> 0.450 s",
+  "boundary_t": 845.299
+ },
+ {
+  "sentence": 135,
+  "speech_s": 6.66,
+  "gap_after": 0.435,
+  "how": "own pause 0.435 s -> 0.435 s",
+  "boundary_t": 852.409
+ },
+ {
+  "sentence": 136,
   "speech_s": 3.716,
   "gap_after": 0.6,
   "how": "end",
-  "boundary_t": 834.048
+  "boundary_t": 856.56
  }
 ]

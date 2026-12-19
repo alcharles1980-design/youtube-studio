@@ -53,7 +53,7 @@
 15,
 16
 ],
-"say": "The money came in steps, though: NASA would pay as each agreed milestone was completed. The first steps were financial, with SpaceX showing it could raise its own part of the cost. Others were design reviews and tests on the way to demonstration flights."
+"say": "The money came in steps, though: NASA would pay as each agreed milestone was completed. Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost. Others were design reviews and tests on the way to demonstration flights."
 },
 {
 "passage": 7,
@@ -294,220 +294,217 @@
 {
 "passage": 36,
 "idx": [
-79
+79,
+80
 ],
-"say": "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest."
+"say": "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest. Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads on X and AI services."
 },
 {
 "passage": 37,
 "idx": [
-80,
-81
+81,
+82
 ],
 "say": "SpaceX gives three main reasons. New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor, a maker of AI coding software it bought in August with its own shares."
 },
 {
 "passage": 38,
 "idx": [
-82,
-83
+83,
+84
 ],
 "say": "To see how the whole group was doing, we added up what each of its three businesses made or lost from its operations. We used SpaceX's own figures for the first nine months of twenty twenty-six."
 },
 {
 "passage": 39,
 "idx": [
-84,
-85
+85,
+86
 ],
 "say": "Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put together. What was left over, a small operating profit of seven hundred and five million dollars, matches the total SpaceX reported."
 },
 {
 "passage": 40,
 "idx": [
-86,
-87
+87,
+88,
+89
 ],
-"say": "Building was a different matter, and the third quarter on its own shows how different. By our arithmetic, its spending on building ran about ten billion dollars ahead of the cash its operations produced that quarter."
+"say": "Building was a different matter, and the third quarter on its own shows how different. By our arithmetic, its spending on building ran about ten billion dollars ahead of the cash its operations produced that quarter. That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out."
 },
 {
 "passage": 41,
 "idx": [
-88,
-89
+90,
+91
 ],
 "say": "During those same three months, its cash and the investments it could quickly sell fell by about as much. Already, the pile built up by the share sale was shrinking."
 },
 {
 "passage": 42,
 "idx": [
-90,
-91
+92,
+93
 ],
 "say": "Most of that building was for AI. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for the AI business."
 },
 {
 "passage": 43,
 "idx": [
-92,
-93,
-94
+94,
+95,
+96
 ],
 "say": "The spending was racing ahead, but so were sales. Over the first three quarters of twenty twenty-six, they almost doubled against the same months a year before, from thirteen point seven billion dollars to twenty-seven point one billion. Spending on building, though, grew much faster than that."
 },
 {
 "passage": 44,
 "idx": [
-95,
-96
+97,
+98
 ],
 "say": "SpaceX's filings also show work lined up ahead. That is work customers have signed up for, some of it already paid for, that SpaceX has not yet done."
 },
 {
 "passage": 45,
 "idx": [
-97,
-98
-],
-"say": "SpaceX calls this its backlog. This backlog grew from twenty-eight point four billion dollars at the end of twenty twenty-five to sixty-three billion nine months later."
-},
-{
-"passage": 46,
-"idx": [
 99,
 100,
 101
 ],
-"say": "For the rockets, the filings point to Starship, the rocket whose research cost so much in twenty twenty-five. Starship made its first orbital flight in the same three months in which the cash pile shrank, carrying a new generation of Starlink satellites. According to SpaceX, that was also Starship's first mission to bring in revenue."
+"say": "SpaceX calls this its backlog. This backlog grew from twenty-eight point four billion dollars at the end of twenty twenty-five to sixty-three billion nine months later. Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship."
+},
+{
+"passage": 46,
+"idx": [
+102,
+103,
+104
+],
+"say": "For the rockets, the filings point to Starship, the rocket whose research cost so much in twenty twenty-five. Starship made its first orbital flight in that same quarter, carrying a new generation of Starlink satellites. According to SpaceX, that was also Starship's first mission to bring in revenue."
 },
 {
 "passage": 47,
 "idx": [
-102
+105
 ],
 "say": "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for twenty twenty-nine."
 },
 {
 "passage": 48,
 "idx": [
-103,
-104,
-105
+106,
+107,
+108,
+109,
+110
 ],
-"say": "For AI, much of the money goes into computing power on the ground, and by the end of September twenty twenty-six, SpaceX reported one point seven gigawatts of nameplate computing capacity. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight."
+"say": "For AI, much of the money goes into computing power on the ground, and by the end of September twenty twenty-six, SpaceX reported one point seven gigawatts of nameplate computing capacity. Since then, an entity managed by an Apollo affiliate has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment and lease it to SpaceX. When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided. Further out, SpaceX wants to put AI computers on satellites. In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight."
 },
 {
 "passage": 49,
 "idx": [
-106,
-107,
-108
+111,
+112,
+113
 ],
 "say": "There is good news in the same filings, too. Starlink's profit in the third quarter was well above a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published."
 },
 {
 "passage": 50,
 "idx": [
-109,
-110
+114,
+115
 ],
-"say": "They also set out what could go wrong. One customer accounted for twenty point nine percent of SpaceX's revenue in twenty twenty-five."
+"say": "They also set out what could go wrong. One customer of the AI business accounted for thirty-four point five percent of SpaceX's revenue in that quarter."
 },
 {
 "passage": 51,
 "idx": [
-111,
-112,
-113
+116,
+117,
+118
 ],
 "say": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board. The prospectus said that once the shares were sold, he would hold about eighty-two point three percent of the votes. Elsewhere it lists the company's dependence on him as a risk."
 },
 {
 "passage": 52,
 "idx": [
-114,
-115,
-116
+119,
+120,
+121
 ],
 "say": "Two softer spots show up in the latest results. SpaceX made thirty-five launches in the third quarter of twenty twenty-six, down from forty-four in the same quarter of twenty twenty-five. And while Starlink kept adding consumer subscribers, each one paid less on average than a year before."
 },
 {
 "passage": 53,
 "idx": [
-117
+122
 ],
 "say": "Then, on the twentieth of October twenty twenty-six, SpaceX announced that its board had set up a special committee to look at combining with Tesla."
 },
 {
 "passage": 54,
 "idx": [
-118,
-119
+123,
+124
 ],
 "say": "On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. Afterwards its board dissolved the committee, and the company said it would carry on with its stand-alone strategy."
 },
 {
 "passage": 55,
 "idx": [
-120,
-121
+125,
+126
 ],
 "say": "The filings leave three questions open. They don't say who that one customer is, how the money from the share sale will be split, or which terms, beyond price, the two sides could not agree on."
 },
 {
 "passage": 56,
 "idx": [
-122,
-123
+127,
+128
 ],
 "say": "So who has paid for SpaceX? First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery."
 },
 {
 "passage": 57,
 "idx": [
-124,
-125,
-126
+129,
+130,
+131
 ],
 "say": "After that came the millions paying for Starlink. Since June twenty twenty-six, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds. With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference."
 },
 {
 "passage": 58,
 "idx": [
-127,
-128,
-129
+132,
+133,
+134
 ],
 "say": "Four things come next. SpaceX's next quarterly results come first, though it has not yet announced their date. After those, in the first half of twenty twenty-seven, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service."
 },
 {
 "passage": 59,
 "idx": [
-130
+135
 ],
 "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end."
 },
 {
 "passage": 60,
 "idx": [
-131
+136
 ],
 "say": "Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares."
 },
 {
 "passage": 61,
 "idx": [
-132,
-133
-],
-"say": "NASA's own history describes the two thousand six deal as money to be paid in increments upon successful milestone completion. In twenty twenty-six, SpaceX's prospectus said the money from its share sale was to fund our growth strategy."
-},
-{
-"passage": 62,
-"idx": [
-134,
-135,
-136
+137,
+138,
+139
 ],
 "say": "Every figure in this video comes from a dated source shown on screen, and most of them come from SpaceX's own filings. Which turn in SpaceX's story surprised you most, the failed launches, Starlink or the spending on AI? This video is for education only, not investment advice."
 }

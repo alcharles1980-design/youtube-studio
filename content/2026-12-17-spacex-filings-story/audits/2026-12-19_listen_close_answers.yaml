@@ -1,17 +1,17 @@
-# Answers to the FORM? lines of audits/2026-12-19_listen_close.md (close listen, medium.en), written 19 Dec 2026 by the voice-producer (a re-transcription with word times on 20 s windows; no ears here, so Albert's ear stays the last word).
-# Read by pipeline/qa/contract_check.py (LISTEN-BODY). `sha` = the body timings stamp of that report: after the paragraph-10 retake the answers stop counting and are redone.
+# Answers to the FORM? lines of audits/2026-12-19_listen_close.md (close listen, medium.en), redone 19 Dec 2026 by the voice-producer after the draft-3t retake (the earlier answers were for timings b0d5d07606108fe4).
+# Read by pipeline/qa/contract_check.py (LISTEN-BODY). `sha` = the body timings stamp of that report. No ears here: Albert's ear stays the last word.
 
 - t0: "0:39.0"
   heard: "Space X filed its first notice of a private share sale with the SEC"
-  reason: "medium.en writes SpaceX as two words (Space X); the name is said as SpaceX, same spelling variant in the approved hook; the sentence text otherwise comes back word for word"
-  sha: "b0d5d07606108fe4"
+  reason: "medium.en writes SpaceX as two words (Space X); the name is said as SpaceX, same spelling variant in the approved hook; the rest of the sentence comes back word for word"
+  sha: "276248b73bfe0aa4"
 
-- t0: "3:31.1"
-  heard: "Almost two years on, the capsule berthed at the space station, and SpaceX counts Dragon as the first commercial spacecraft"
-  reason: "the close clip returned only the tail of the sentence before; re-heard on 206-226 s with medium.en, VAD off: the whole sentence is said and SpaceX comes through"
-  sha: "b0d5d07606108fe4"
+- t0: "11:13.2"
+  heard: "When SpaceX sold its shares, it also had a plan, called TerraFab, to make chips with Tesla and Intel, though no projects had been decided. Further out, SpaceX wants to put AI computers on satellites."
+  reason: "the close clip returned only 'been decided.'; re-heard on 665-685 s with medium.en, VAD off: the whole sentence is said and SpaceX comes through. Also heard in that window: Terafab as 'TerraFab' (a spelling variant; to be confirmed by Albert's ear), Tesla, Intel; Apollo was heard right in the retake pick (heard_close)"
+  sha: "276248b73bfe0aa4"
 
-- t0: "13:43.2"
+- t0: "14:05.8"
   heard: "Which turn in SpaceX's story surprised you most? The failed launches, Starlink, or the spending on AI?"
-  reason: "the close clip returned one word ('filings'); re-heard on 822-832 s with medium.en, VAD off: SpaceX's and Starlink both come through"
-  sha: "b0d5d07606108fe4"
+  reason: "the close clip returned one word ('filings'); re-heard on 838-858 s with medium.en, VAD off: SpaceX's and Starlink both come through"
+  sha: "276248b73bfe0aa4"
