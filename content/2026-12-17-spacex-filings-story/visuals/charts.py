@@ -121,16 +121,20 @@ def q3(stage):    # Q3 2026 sales 14.6 (14.575) up 161% from 5.6
         vbar(d, 1020, base, 14.575, px, 330, RED, top='$14.6B'); label_box(d, 1185, base + 26, '2026')
         txt(d, (1440, 470), '+161%', F(ANTON, 150), RED, 'la'); txt(d, (1440, 640), 'ALL SALES, OUR SUM', F(INTER, 32), GREY, 'la')
     axis(d, base, 130, 1790); return im
-def q3seg(stage):    # segments Q3 2026: space 1.767 (launches 1.13 + gov 0.64), starlink 5.248 (consumer 3.1 + business/gov 2.1; kits 0.77), AI 7.560 (ads 0.54 + other 7.0)
-    im, d = screen(); title(d, 'SALES BY BUSINESS, JULY TO SEPTEMBER 2026'); sub(d, 'Share of $14.6B, drawn to scale'); px = 800 / 52; x0 = 350
-    rows = [('AI', 52, '52%', RED, 'ADS ON X $0.54B + COMPUTING, SUBSCRIPTIONS, GROK AND CURSOR $7.0B'),
-            ('STARLINK', 36, '36%', YEL, 'CONSUMER $3.1B + BUSINESS AND GOVERNMENT $2.1B (INCLUDES $0.77B OF DISH KITS)'),
-            ('ROCKETS', 12, '12%', WHITE, 'LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B')]
-    for i, (n, v, t, c, lines) in enumerate(rows):
-        y = 250 + i * 250; txt(d, (x0 - 24, y + 50), n, F(ANTON, 58), INK, 'rm'); hbar(d, x0, y, v, px, 100, c, t, size=70)
-        if i == 0 and stage >= 1: txt(d, (x0 + 52 * px + 190, y + 50), 'GREW FASTEST', F(ANTON, 60), RED, 'lm')
-        if stage >= 2: txt(d, (x0 + 18, y + 118), lines, F(INTER, 33), INK)
-    d.line((x0, 230, x0, 960), fill=INK, width=7); return im
+def q3seg(stage):    # Q3 2026: stage 0 the three bars; 1 + AI GREW FASTEST; 2 + rockets' lines; 3 + Starlink's lines (the kits' small print under BOTH, c137); 4 + AI's lines (R14, c133-c139)
+    im, d = screen(); title(d, 'SALES BY BUSINESS, JULY TO SEPTEMBER 2026'); sub(d, 'Share of $14.6B, drawn to scale'); px = 800 / 52; x0 = 350; bh = 80
+    ys = (235, 420, 745)   # AI, STARLINK, ROCKETS (bar tops)
+    rows = [('AI', 52, '52%', RED, ys[0]), ('STARLINK', 36, '36%', YEL, ys[1]), ('ROCKETS', 12, '12%', WHITE, ys[2])]
+    for n, v, t, col, y in rows:
+        txt(d, (x0 - 24, y + bh / 2), n, F(ANTON, 58), INK, 'rm'); hbar(d, x0, y, v, px, bh, col, t, size=64)
+    if stage >= 1: txt(d, (x0 + 52 * px + 190, ys[0] + bh / 2), 'GREW FASTEST', F(ANTON, 56), RED, 'lm')
+    L = x0 + 18; small = lambda y, s: txt(d, (L + 30, y), s, F(INTER, 28), GREY)
+    if stage >= 2: txt(d, (L, ys[2] + bh + 18), 'LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B', F(INTER, 34), INK)
+    if stage >= 3:
+        txt(d, (L, ys[1] + bh + 16), 'CONSUMER $3.1B', F(INTER, 34), INK); small(ys[1] + bh + 56, 'INCLUDES $0.77B OF DISH KITS')
+        txt(d, (L, ys[1] + bh + 100), 'BUSINESS AND GOVERNMENT (INCL. PHONE SERVICE) $2.1B', F(INTER, 34), INK); small(ys[1] + bh + 140, 'INCLUDES $0.77B OF DISH KITS')
+    if stage >= 4: txt(d, (L, ys[0] + bh + 18), 'ADS ON X $0.54B + COMPUTING, SUBSCRIPTIONS, GROK AND CURSOR $7.0B', F(INTER, 34), INK)
+    d.line((x0, 215, x0, 960), fill=INK, width=7); return im
 def ops9(stage):   # nine months 2026: Starlink +5.211, rockets -1.211, AI -3.295 -> +0.705
     im, d = screen(); title(d, 'OPERATING RESULTS, JANUARY TO SEPTEMBER 2026'); sub(d, 'Dollars billion, our sum from SpaceX figures'); base = 800; px = 420 / 5.211
     top = base - 5.211 * px
@@ -230,7 +234,7 @@ def reuse(stage):    # over 540 of about 650 orbital launches on reused rockets;
         txt(d, (130, 960), '34 REFLIGHTS', F(ANTON, 60), RED, 'la')
     return im
 CH = dict(cots=(cots, 2), starlink_sales=(starlink_sales, 3), starlink_profit=(starlink_profit, 2), rocket_sales=(rocket_sales, 2), two2025=(two2025, 2), group_sales=(group_sales, 2),
-          ai_vs_starlink=(ai_vs_starlink, 3), ipo=(ipo, 3), q3=(q3, 2), q3seg=(q3seg, 3), ops9=(ops9, 2), gap=(gap, 3), cash=(cash, 2), perdollar=(perdollar, 3), nine=(nine, 4),
+          ai_vs_starlink=(ai_vs_starlink, 3), ipo=(ipo, 3), q3=(q3, 2), q3seg=(q3seg, 5), ops9=(ops9, 2), gap=(gap, 3), cash=(cash, 2), perdollar=(perdollar, 3), nine=(nine, 4),
           backlog=(backlog, 5), launches=(launches, 2), revsub=(revsub, 3), good=(good, 3), reuse=(reuse, 2))
 
 def plate(boxes, ttl=None, subt=None):

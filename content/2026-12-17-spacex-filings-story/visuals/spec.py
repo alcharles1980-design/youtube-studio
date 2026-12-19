@@ -34,7 +34,7 @@ NOCAM = (1.0, 1.0, 0, 0)       # charts: no camera move (the chart must not crop
 SLOW = (1.0, 1.08, 0, 0)       # drawn scenes: gentle push-in
 SLOWER = (1.0, 1.05, 0.2, 0.1)
 # ---- charts.py: what each chart picture is (name -> stages). Drawn to scale, labelled, >= 90 px inside the frame.
-#   cots(2) starlink_sales(3) starlink_profit(2) rocket_sales(2) two2025(2) group_sales(2) ai_vs_starlink(3) ipo(3) q3(2) q3seg(3) ops9(2) gap(2) cash(2)
+#   cots(2) starlink_sales(3) starlink_profit(2) rocket_sales(2) two2025(2) group_sales(2) ai_vs_starlink(3) ipo(3) q3(2) q3seg(5) ops9(2) gap(2) cash(2)
 #   perdollar(3) nine(4) backlog(5) launches(2) revsub(3) good(3) reuse(2) attempts(2) reasons(3) compute(3) words(2) payers(3)
 # ---- overlay helpers (positions keep every overlay >= 32 px inside every edge; the chapter band covers y > 910 for the first 3 s)
 def kin(t, frac=None):                  return _f({'k': 'kin', 't': t}, frac)
@@ -272,13 +272,15 @@ _PART_03 = [
    [card('BRIDGE LOAN ($20B)', 'REPAID IN FULL', x=70, y=740, frac=0.25),
     note('THE REST: FEES AND GENERAL PURPOSES', big=True, frac=0.7)],
  ]),
- # 34 = p38 "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest." (1 sentence)
+ # 34 = p38 "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest." (2 sentences)
  dict(bg=CH('q3', 0), cam=NOCAM, steps=[
    [src('Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3'),
     CV('q3', 1, 0.1),
     CV('q3seg', 0, 0.5),
-    CV('q3seg', 1, 0.72),
-    CV('q3seg', 2, 0.84)],
+    CV('q3seg', 1, 0.8)],
+   [CV('q3seg', 2, 0.04),
+    CV('q3seg', 3, 0.3),
+    CV('q3seg', 4, 0.68)],
  ]),
  # 35 = p39 "SpaceX gives three main reasons." / "New contracts renting computing power ... Cursor ..." (2 sentences)
  dict(bg=P, cam=NOCAM, steps=[
