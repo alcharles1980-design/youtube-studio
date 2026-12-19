@@ -40,7 +40,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c03
   fact: First Falcon 1 launch failed about 30 seconds into flight, from Kwajalein Atoll, March 2006 (FAA dates it 25 March; a fuel leak and fire).
-  says: ["Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off", "That first failure, the FAA thought, had been caused by a fuel leak"]
+  says: ["Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off", "That first failure, the FAA thought, had been caused by a fuel leak", "Its first rocket was Falcon 1, the one that failed in March 2006"]
   used_in: [script]
   as_of: '2006-03-25'
   source: US Federal Aviation Administration, Office of Commercial Space Transportation, Second Quarter 2006 Quarterly Launch Report
@@ -643,7 +643,7 @@ claims:
   note: 'Next sentence: "SpaceX will continue to focus on executing its stand-alone strategy and mission." Say no more than this: no reasons beyond "price and other terms" (N2).'
 - id: c50
   fact: On 1 Dec 2026 SpaceX signed a master lease with an Apollo-managed entity for GPU pods and related equipment, up to about 51.3 billion dollars of purchases, roughly five-year terms, about 8.28% weighted-average rate.
-  says: ["has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX"]
+  says: ["has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX", "SpaceX pays rent on it over about five years"]
   used_in: [script]
   value: 51300000000
   unit: USD
@@ -878,8 +878,8 @@ claims:
   as_of: '2025-12-31'
 - id: c68
   fact: OURS - Starlink revenue grew about 2.9 times from 2023 to 2025 (3.869bn to 11.387bn); group revenue about 1.8 times (10.387bn to 18.674bn).
-  says: []
-  used_in: [outline]
+  says: ["Almost tripling its sales in two years"]
+  used_in: [script]
   kind: own
   calc: c29 / c30
   value: 2.943
@@ -973,8 +973,8 @@ claims:
   saved: research/sources/spacex-2026-08-04-10q-q2.txt
 - id: c76
   fact: OURS - Q3 2026 operating cash flow = 13,097 - 3,466 = 9.631bn.
-  says: []
-  used_in: [outline]
+  says: ["Over the same three months, its operations brought in 9.6 billion dollars of cash"]
+  used_in: [script]
   kind: own
   calc: c74 - c75
   value: 9631000000
@@ -1061,7 +1061,7 @@ claims:
 # ---------------------------------------------------------------- 9. Growth and expansion plans (company's own expectations: say them as plans, never as predictions of ours)
 - id: c83
   fact: Backlog (work contracted, not yet done) - 28.377bn at 31 Dec 2025, 47.461bn at 30 Jun 2026, 62.959bn at 30 Sep 2026; about 67% expected within a year.
-  says: ["to 63 billion nine months later"]
+  says: ["to 63 billion nine months later", "SpaceX expects only about two thirds of it to turn into sales within a year"]
   used_in: [script]
   value: 62959000000
   unit: USD
@@ -1141,8 +1141,8 @@ claims:
   note: 'Same summary: "we aim to reduce the cost to reach orbit by 99% or more relative to the historical average launch cost". An aim, not a result.'
 - id: c89
   fact: Plan - Starlink V3 satellites designed for 1 Tbps downlink each; up to 60 per Starship launch.
-  says: []
-  used_in: [outline]
+  says: ["SpaceX plans to carry up to 60 of the satellites on each Starship launch"]
+  used_in: [script]
   value: 60
   unit: satellites per launch
   as_of: '2026-06-11'
@@ -1201,7 +1201,7 @@ claims:
   saved: research/sources/spacex-2026-06-12-424b4.txt
 - id: c94
   fact: Nameplate AI compute 1.7 GW at 30 Sep 2026 (1.4 GW at 30 Jun; 0.6 GW a year earlier), building COLOSSUS II.
-  says: ["by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity"]
+  says: ["SpaceX reported 1.7 gigawatts of computing capacity by the end of September 2026, up from 0.6 gigawatts a year earlier"]
   used_in: [script]
   value: 1.7
   unit: GW
@@ -1824,7 +1824,7 @@ claims:
   note: 'The Q3 release and the Q3 10-Q do not name the cloud customers. The counterparty named in a filing is Anthropic (c141, prospectus, May 2026). Saying "Anthropic among them" joins the two filings: true (the Anthropic agreements ramped from May-June 2026 and run to May 2029) but the Q3 documents do not say which agreements were "new" in Q3 - say "renting computing power to other AI companies, such as Anthropic", not "Anthropic drove the growth".'
 - id: c141
   fact: In May 2026 SpaceX (through xAI) signed Cloud Services Agreements with Anthropic PBC giving it compute capacity at COLOSSUS and COLOSSUS II; Anthropic agreed to pay 1.25bn dollars a month through May 2029 (reduced fee during the May-June 2026 ramp); after the first three months either side may end the agreements on 90 days' notice.
-  says: ["the AI firm Anthropic"]
+  says: ["the AI firm Anthropic", "Anthropic agreed to pay 1.25 billion dollars a month, though either side may end the deal after the first three months"]
   used_in: [script]
   value: 1250000000
   unit: USD a month
@@ -1986,9 +1986,8 @@ claims:
 # says is [] until draft 3v is in script.md (a "says" not in the script fails the check); the planned words are in says_planned: move them into says, word for word as the script has them, when 3v lands.
 - id: c153
   fact: The Q3 2026 10-Q says the rise in capital spending (building spend) in the nine months to 30 Sep 2026, up 34.223bn on the same months of 2025, was related to the build out of data centers and related infrastructure, and of space launch facilities and related infrastructure.
-  says: []
-  says_planned: ["By building, we mean things that last for years: data centres full of AI computers, rockets and launch sites, and Starlink satellites"]
-  used_in: [outline]
+  says: ["By building, we mean things that last for years: data centres full of AI computers, rockets and launch sites, and Starlink satellites"]
+  used_in: [script]
   value: 34223000000
   unit: USD
   as_of: '2026-09-30'
@@ -2002,9 +2001,8 @@ claims:
   note: 'Saved file line 1863 (one paragraph). The sentence is about the NINE MONTHS to 30 Sep 2026 against the same months of 2025 (34,223 = 48,069 - 13,846, c106 and its 2025 row), not Q3 alone: never say "in the third quarter" with these words. It names data centres and launch sites only; satellites and ground stations come from c154 (the prospectus), hence the planned sentence rests on both rows. The 34.2bn itself is not planned for the voice. Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-1).'
 - id: c154
   fact: The prospectus says SpaceX has spent heavily on, and expects to increase substantially, capital expenditures on its satellite constellations, launch vehicles, ground stations, manufacturing facilities and programs, including Terafab, AI compute infrastructure, data centers and other supporting infrastructure. A stated plan (R14), dated June 2026.
-  says: []
-  says_planned: ["By building, we mean things that last for years: data centres full of AI computers, rockets and launch sites, and Starlink satellites"]
-  used_in: [outline]
+  says: ["By building, we mean things that last for years: data centres full of AI computers, rockets and launch sites, and Starlink satellites", "For Starlink, building means more of those new satellites and the ground stations that talk to them"]
+  used_in: [script]
   as_of: '2026-06-11'
   source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Risk Factors ("Our business requires substantial capital expenditures ...")
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
@@ -2015,9 +2013,8 @@ claims:
   note: 'Saved file lines 2699-2703 (risk factor heading lines 2696-2698). A risk factor and a plan ("expect to increase"), dated to the prospectus: say it as what SpaceX spends on, never as a forecast of ours. "rockets" is our plain word for "launch vehicles", "launch sites" rests on c153 ("space launch facilities"), "data centres full of AI computers" on "AI compute infrastructure, data centers". Terafab is in the list but has no amount in any SpaceX filing (c148, c92). Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-2).'
 - id: c155
   fact: SpaceX's marketable securities at 30 Sep 2026 (38.561bn, c81) were government securities 38.487bn and corporate debt securities 74m at fair value (cost 38.508bn and 74m); a further 283m of government and 14m of corporate debt were long-term, outside that total.
-  says: []
-  says_planned: ["money parked in government bonds, which it can sell within days"]
-  used_in: [outline]
+  says: ["Those investments were almost all money parked in government bonds, which it can sell within days"]
+  used_in: [script]
   value: 38487000000
   unit: USD
   as_of: '2026-09-30'
@@ -2031,9 +2028,8 @@ claims:
   note: 'Note 7 heading saved file line 691; table columns Level, Cost, Unrealized Gain, Unrealized Loss, Fair Value (line 696); "Marketable securities" line 702, Government securities line 704, Corporate debt securities line 705. 38,487 + 74 = 38,561 = c81 (the balance sheet). Plan wording "$38.5bn of the $38.6bn" holds. "government bonds" is our plain word for "government securities" (the note does not say which government or whether bills, notes or bonds); "which it can sell within days" is our plain reading of Level II marketable securities, not the filing''s words: say it as ours, never in quotation marks. Separately, 3,601m of government securities sit inside cash and cash equivalents (line 700), not in this total. Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-3).'
 - id: c156
   fact: SpaceX's CFO said it ended Q2 2026 (30 Jun 2026) with 100bn dollars of cash, cash equivalents and marketable securities (our sum of c78 + c79 = 100.009bn agrees).
-  says: []
-  says_planned: ["about 100 billion dollars"]
-  used_in: [outline]
+  says: ["by the end of June 2026, it had about 100 billion dollars in cash and in investments it could quickly sell"]
+  used_in: [script]
   value: 100000000000
   unit: USD
   as_of: '2026-06-30'
@@ -2046,9 +2042,8 @@ claims:
   note: 'Saved file line 7 (the release''s text sits on one line). The 10-Q balance sheet gives 93,522 + 6,487 = 100,009 million (c78, c79), which the CFO rounds to 100bn; c82 starts from the same total. Never say "in the bank" alone: 6.5bn of it was marketable securities. Spoken as the starting point of the "pile" (plan step 1, NEW-4). Not stale: a fixed date.'
 - id: c157
   fact: OURS - the backlog at 30 Sep 2026 (62.959bn, c83) equals about 4.3 quarters of sales at the Q3 2026 rate (14.575bn, c51).
-  says: []
-  says_planned: ["about four quarters of sales"]
-  used_in: [outline]
+  says: ["By our arithmetic, that is about four quarters of sales at the rate of the third quarter"]
+  used_in: [script]
   kind: own
   calc: c83 / c51
   value: 4.3196
@@ -2056,3 +2051,101 @@ claims:
   as_of: '2026-09-30'
   stale_after: '2027-01-15'
   note: 'Arithmetic: 62,959 / 14,575 = 4.3196 quarters (about a year of sales at the Q3 rate). Ours, said as ours ("at the rate of the third quarter"). Caveats for the script: the backlog is not all due within a year (about 67% is, c83); 17.52bn of it is already deferred revenue (paid or billed, c83); the backlog leaves out amounts billed and recognised as delivered (10-Q line 584), so it is not the whole of future sales; quarterly sales are not the same kind of figure as a backlog total, so "about four quarters" is a size comparison, never a forecast. Optional in the plan (NEW-5).'
+- id: c160
+  fact: Q3 2026 capital spending of the Connectivity (Starlink) segment, 1.543bn dollars (c70's table, Connectivity row).
+  says: []
+  used_in: [script]
+  value: 1543000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Quarter Financial Highlights (Capex)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Connectivity 1,543 1,367 1,007 4,242 2,951
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Saved file lines 154-170: the Capex block, columns Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025 (Connectivity row lines 163-168); also line 487-488 "Connectivity Capex $1,543". Input to c158; not spoken itself (the recap card shows $1.5B). Added 19 Dec 2026 by the source-researcher so c158 rests on a sourced row.'
+- id: c161
+  fact: Q3 2026 capital spending of the Space (rockets) segment, 1.606bn dollars (c70's table, Space row).
+  says: []
+  used_in: [script]
+  value: 1606000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Quarter Financial Highlights (Capex)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Capex Space $1,606 $1,174 $1,113 $3,832 $2,818
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Saved file lines 154-162 (Capex block, Space row; also line 348 "Space Capex"). Input to c159; not spoken itself (the recap card shows $1.6B). Added 19 Dec 2026 by the source-researcher.'
+- id: c158
+  fact: OURS - in Q3 2026 Starlink (Connectivity) spent about 0.29 dollars on building (capex) for every dollar of its revenue (1,543 / 5,248).
+  says: ["For Starlink, the same sum comes to about 29 cents for every dollar of its sales"]
+  used_in: [script]
+  kind: own
+  calc: c160 / c53 * 100
+  value: 29.4
+  unit: US cents of capex per USD of revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Arithmetic: 1,543 / 5,248 = 0.29402, 29.4 cents (spoken "about 29 cents"). Same sum as c73 (AI, 2.18) for the comparison R15/R16 ask for. Proposed by the scriptwriter (drafts/claims_proposed_draft3v.yaml); calc changed by the source-researcher, 19 Dec 2026, from a typed 1543000000 to c160 so it rests on a sourced row.'
+- id: c159
+  fact: OURS - in Q3 2026 the rockets (Space) spent about 0.91 dollars on building (capex) for every dollar of their revenue (1,606 / 1,767).
+  says: ["and for the rockets about 91 cents"]
+  used_in: [script]
+  kind: own
+  calc: c161 / c52 * 100
+  value: 90.9
+  unit: US cents of capex per USD of revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Arithmetic: 1,606 / 1,767 = 0.90888, 90.9 cents (spoken "about 91 cents"). Proposed by the scriptwriter; calc changed by the source-researcher, 19 Dec 2026, from typed numbers to c161 / c52.'
+- id: c162
+  fact: OUR READING - much of the next year's sales is already signed. About 67% of the 62.959bn backlog (c83), 42.2bn, is expected as sales within a year; that is about 72% of four quarters at the Q3 2026 rate (4 x 14.575bn = 58.3bn, c51).
+  says: ["Much of next year's sales is already signed, then"]
+  used_in: [script]
+  kind: own
+  calc: c83 * 0.67 / (c51 * 4) * 100
+  value: 72.4
+  unit: percent of four quarters of sales at the Q3 2026 rate
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'OUR READING, not the filing''s words (scriptwriter handoff 44, line 3). The 0.67 is the 10-Q''s "Approximately 67% is expected to be recognized within one year" (c83 quote). Caveats: four times the Q3 rate is a size yardstick, not a forecast of next year''s sales; part of the backlog is deferred revenue already paid or billed (17.52bn, c83). "Much of" holds on either reading (42.2bn of about 58bn). Never in quotation marks.'
+- id: c163
+  fact: OUR READING - because SpaceX leases the AI equipment (c50) rather than buying it, less leaves the cash pile at once - an initial rent of 15% of each tranche (about 7.7bn of 51.3bn if all is bought), then quarterly rent over about five years.
+  says: ["so less comes out of the cash pile straight away"]
+  used_in: [script]
+  as_of: '2026-12-01'
+  source: SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm
+  kind: primary
+  quote: Before each tranche of Equipment is acquired, the Company must make an initial rent payment equal to 15% of that tranche (approximately $7.7 billion in total, out of $51.3 billion, if all the Equipment is acquired).
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-12-04-8k.txt
+  note: 'OUR READING, not the filing''s words (scriptwriter handoff 44, line 3). Saved file line 51, which also gives "a term of approximately five years" and quarterly rent of one-nineteenth of the financed cost plus interest. Value-less: the amounts are c50 and this quote. The reading compares with paying the whole price on delivery; the lease still costs about 8.28% interest (c50 note) and is a debt-like obligation, so never say it is cheaper.'
+- id: c164
+  fact: OUR READING - with about 82.3% of the votes (c40), Musk alone could decide any vote of the shareholders; the prospectus says he "will have the power to control the outcome of matters requiring shareholder approval".
+  says: ["With that many, he alone could decide any vote of the shareholders"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: SpaceX 424B4 (filed 12 Jun 2026, accession 0001628280-26-042639), Prospectus Summary (Our Controlled Company Status, preceding paragraph)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: As a result, Mr. Musk will have the power to control the outcome of matters requiring shareholder approval, including election of all our directors, and to control our business and affairs.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'OUR READING in plain words of the filing''s sentence (saved file lines 1216-1217; the same words again at lines 12350-12351, Description of capital stock). Value-less: the 82.3% is c40. "any vote" stays within "matters requiring shareholder approval"; the filing does not list exceptions in this sentence. Never in quotation marks.'
+- id: c165
+  fact: OUR READING - Customer B was 34.5% of Q3 2026 revenue (c152), so if it left, about a third of the company's sales (at that quarter's mix) would go with it.
+  says: ["If that one customer left, about a third of the company's sales would go with it"]
+  used_in: [script]
+  kind: own
+  calc: c152
+  value: 34.5
+  unit: percent of Q3 2026 revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'OUR READING, not the filing''s words (scriptwriter handoff 44, line 3): a what-if on one quarter''s share, not a forecast and not a claim that the customer will leave. 34.5% is "about a third" (33.3%, within 4%). Customer B is not named in the filing: never name or guess it (c152 note).'

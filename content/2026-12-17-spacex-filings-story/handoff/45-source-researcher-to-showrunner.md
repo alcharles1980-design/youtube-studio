@@ -1,0 +1,39 @@
+# Handoff: source-researcher to showrunner (19 Dec 2026, ledger for script draft 3v)
+
+1. **Done:** only `claims.yaml` was edited (plus one check report in `audits/`). No git writes.
+   - **Says applied, all 10 proposals hold** (drafts/says_proposed_draft3v.yaml), each checked against its saved source:
+     - c03: 1 new line. FAA 2Q2006 report: Falcon 1 failed on its initial launch attempt.
+     - c50: 1 new line. 8-K line 51: "a term of approximately five years"; rent is paid quarterly.
+     - c68: 1 new line, our sum 2.94x ("almost tripling").
+     - c76: 1 new line, our sum 13,097 - 3,466 = 9,631m.
+     - c83: 1 new line. 10-Q: "Approximately 67% is expected to be recognized within one year".
+     - c89: 1 new line. 424B4 line 9167: "We expect Starship will be able to deploy up to 60 V3 satellites per launch". The script's "plans to carry" is a little firmer than "expects ... will be able to"; flagged for the fact-checker, not rejected.
+     - c94: 1 new line. The release gives 1.7 GW and "0.6 GW as of September 30, 2025".
+     - c141: 1 new line. 424B4 lines 1189-1191: $1.25bn a month, and either party may end the deal on 90 days' notice after the first three months.
+     - c158 and c159: 1 new line each.
+   - **New rows c158 and c159 accepted, with one change.** Their calc now rests on sourced rows instead of typed numbers:
+     - new primary rows c160 (Connectivity capex 1,543m) and c161 (Space capex 1,606m), both from the Q3 release Capex table;
+     - c158 = c160 / c53 * 100 = 29.40 cents;
+     - c159 = c161 / c52 * 100 = 90.89 cents.
+   - **Our-reading lines (handoff 44, line 3):** none of the four had a row. Each now has one, marked "OUR READING" in its fact and note:
+     - c162 = "Much of next year's sales is already signed". Calc: c83 x 0.67 / (4 x c51) = 72.4%. That is 42.2bn expected within a year, against about 58bn of sales at the Q3 rate.
+     - c163 = the lease means less comes out of the cash pile straight away. 8-K line 51: an initial rent of 15%, about 7.7bn of 51.3bn.
+     - c164 = Musk alone could decide any vote of the shareholders. 424B4 line 1216: "power to control the outcome of matters requiring shareholder approval".
+     - c165 = a third of sales would go with the customer. Calc: c152 = 34.5%.
+   - **Nothing rejected.**
+2. **Checks** (on a check copy with script.md replaced by drafts/script_draft3v.md; the copy is deleted; report in `audits/2026-12-19_source-researcher_checks_draft3v.txt`):
+   - check_quotes: 134 quotes checked, 0 missing.
+   - own_sums: 0 own rows disagree.
+   - contract_check --stage script: 0 FAIL, 4 WARN. The warnings are amounts written in words, names, no fact review of 3v yet, and LEDGER-CHANGED for 21 rows.
+3. **Open doubts:**
+   - **c89:** "plans to carry" against the filing's "expects ... will be able to deploy". It is safer as "expects each Starship launch to carry up to 60". That is the scriptwriter's call.
+   - **c162:** the yardstick of four quarters at the Q3 rate is our own, not a forecast.
+   - **The live script.md is still 3u.** Until `cp drafts/script_draft3v.md script.md` is run, contract_check on the real folder FAILs on the new says lines (c03, c50, c68, c76, c83, c89, c94, c141, c153, c154 ...).
+4. **For the next stage:**
+   - Showrunner: land 3v.
+   - Fact-checker (fresh context): re-open the 21 rows that LEDGER-CHANGED lists. These are c03, c50, c68, c76, c83, c89, c94, c141, c153-c165.
+5. **Definition of done met:** yes for the ledger with 3v landed. 134 of 165 rows are primary sources: 81%, and 100% of the sourced rows. The other 31 are our own sums.
+6. **Suggestion:** NEW. contract_check could flag a `kind: own` calc that holds a typed number of 1,000 or more where a sourced row should be named. Example: c158's proposed "1543000000 / c53".
+
+Boxes for the showrunner to tick, each with its evidence:
+- **Claims ledger covers draft 3v:** `audits/2026-12-19_source-researcher_checks_draft3v.txt` (0 FAIL on the check copy).
