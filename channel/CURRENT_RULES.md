@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 258. Left out on purpose: 3. Could not place: 0.
+Rules: 259. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -20,8 +20,9 @@ Rules: 258. Left out on purpose: 3. Could not place: 0.
 - steps 2b (the claims ledger) and 15b (the ... -> PP:[]
 
 ## 2. Story outline (gate 1b)
-(key `outline`; 3 rules)
+(key `outline`; 4 rules)
 - **R8** Clean structure and ending -> RU:R8 +1
+- **R14** Every company story covers how it makes ... -> RU:R14 +1
 - Long videos 12-16 minutes (or the blueprint's range) ... (later: this page says 12-16, channel/CONTENT_GUIDE.md says 11-17; no ...) -> CL:[Body]
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
@@ -105,11 +106,11 @@ Rules: 258. Left out on purpose: 3. Could not place: 0.
 - **PL14** Most fixes were structural, so the script ... [no check] -> PL:PL14
 - **PL21** A reviewer "failed" a correct fact (the ... [no check] -> PL:PL21
 - **PL39** The pilot's numbers and words written into ... [no check] -> PL:PL39
+- One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]
 - Worked example with real numbers, or two people ... -> CL:[Body]
 - Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
-- One or two light jokes -> CL:[Body]
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
 
 ## 4. Script cold review (gate 4)

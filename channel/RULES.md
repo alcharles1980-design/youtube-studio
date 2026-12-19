@@ -131,3 +131,14 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   The narrator tells one joined-up story: sentences lean on each other in the writing (F12), and in the voice a passage
   that belongs together is read in one go, not sentence by sentence (V13). Albert's ear on the opening test decides.
   (Added 14 Dec 2026 (setup review): his words are recorded in `content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md`, not in `memory/CORRECTIONS.md`. "Joined passages" (V13) is our trial, not his rule, until he says yes.)
+
+## R14 Every company story covers how it makes money now, its future plans and options, and its investments and partnerships (Albert, 18 Dec 2026)
+- Albert, chat 18 Dec 2026 20:14 ET: "Note an updated rule i also want the content to cover all the ways the businesses make money currently and future plans and options" / "Along with various investments and partnerships they have made" / "Update our template rules and checklists".
+- **Every way the business makes money today**: each revenue line or segment the filings report (what it sells, to whom, and its size in the latest
+  period), not only the biggest one. A line left out needs a written reason in outline.md (e.g. too small to matter, under 2% of sales).
+- **Future plans and options**: what the company says it will do next (products, capacity, markets, spending plans), each said as the company's
+  plan or claim with its date, never as a forecast of ours (no investment advice).
+- **Investments and partnerships**: the acquisitions, stakes, joint ventures, big contracts, leases and partners the filings name, each dated and
+  sourced; contested or unfinished ones said as such (R5).
+- Where it is checked: the claims ledger has a row for each item (source-researcher); the outline lists them and where each is told (story-editor);
+  the viewer test lists them and names any the ledger has that the script leaves out (an item left out without a reason = FIX FIRST).

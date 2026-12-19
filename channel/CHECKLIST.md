@@ -34,6 +34,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 
 ## Structure
 - [ ] Every box in the structure checklist at the end of channel/STRUCTURE.md
+- R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
 
 ## Rules (channel/RULES.md, from the top videos, 12 Dec 2026)
 - [ ] R1 Visual beat list written: at least 15 beats a minute (25+ in the opening 45 s); no static shot over 8 s
