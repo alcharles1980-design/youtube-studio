@@ -1,11 +1,11 @@
-"""The hook of the SpaceX video: a fast documentary montage, 14 shots over the 4 hook paragraphs (v1, 18 Dec 2026).
+"""The hook of the SpaceX video: a fast documentary montage, 13 shots over the 4 hook paragraphs (v1, 18 Dec 2026).
 usage: python hook_page.py VIDEO_DIR WORK_DIR  ->  WORK_DIR/hook.html (film it with pipeline/render/engine/shoot.py; render_video.py does)
 Pattern: content/2026-12-14-nvidia-jensen-huang/visuals/hook_page.py (Albert's notes on the NVIDIA opening: not too slow, not too fast at 7-11 s,
 bars to scale and inside the frame, the company's name in the opening image). Here:
 - the SpaceX name is OUR lettering (Anton on an ink band), no logo file; no photos of real people, no real person on screen at all;
 - every bar is to scale (19.6 : 14.6) and sits inside the frame (nothing within 3 vh = 32 px of an edge);
-- TIMINGS: shot starts are FRACTIONS of each paragraph, so they follow voice/hook_durs.json ('pdurs', one per hook paragraph) when it exists.
-  If it does not exist yet (18 Dec 2026: the voice is being made), paragraph lengths are ESTIMATED from word counts (2.65 words/s + 0.3 s), and
+- TIMINGS: shot starts are FRACTIONS of each paragraph, so they follow voice/hook_durs.json ('pdurs', one per hook paragraph); first fitted 18 Dec 2026 to the real voice.
+  If it does not exist, paragraph lengths are ESTIMATED from word counts (2.65 words/s + 0.3 s), and
   NUMBER_HOLDS below are from those estimates: RE-FIT THEM and the SH fractions to the real timings once hook_durs.json exists (the page prints
   the holds it computes, and a WARNING when they differ from the declared list).
 Facts on screen (all from script.md hook + claims.yaml): $19.6 billion spent on building things and $14.6 billion taken in, three months to
@@ -13,12 +13,13 @@ September 2026 (SpaceX Q3 2026 results release, 20 Oct 2026); first rocket faile
 (FAA, 2Q 2006 launch report); filings, NASA, FAA records."""
 import json, sys, pathlib
 # Stretches that show a number or a comparison, in hook seconds (P27: each holds 2.5 s+ with no full scene change inside). ESTIMATED timings (see above).
-NUMBER_HOLDS = [(2.92, 5.84, '$19.6 billion counter and red bar, to scale'),
-                (5.84, 8.54, '$14.6 billion yellow bar beside it, same scale'),
-                (8.54, 11.24, 'the same two bars larger: spent more than taken in'),
-                (11.24, 13.93, 'KWAJALEIN ATOLL, MARCH 2006: the rocket over the atoll'),
-                (13.93, 16.62, '30 SECONDS: the stopwatch ring fills to 30'),
-                (33.11, 37.43, 'the small $19.6 billion and $14.6 billion cards beside the question')]
+NUMBER_HOLDS = [(2.84, 5.68, '$19.6 billion counter and red bar, to scale'),
+                (5.68, 8.30, '$14.6 billion yellow bar beside it, same scale'),
+                (8.30, 10.91, 'the same two bars larger: spent more than taken in'),
+                (10.91, 13.47, 'KWAJALEIN ATOLL, MARCH 2006: the rocket over the atoll'),
+                (13.47, 16.16, '30 SECONDS: the stopwatch ring fills to 30'),
+                (26.68, 29.36, 'the small $19.6 billion and $14.6 billion cards beside the question')]
+# Fitted 18 Dec 2026 to voice/hook_durs.json pdurs [10.915, 6.908, 5.145, 6.396]; re-fit if the voice is re-timed (the page prints the holds it computes).
 VIDEO, WORK = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 REPO = VIDEO.parents[1]
 sys.path.insert(0, str(REPO / 'pipeline/render/engine'))
@@ -38,9 +39,9 @@ _pp = VIDEO / 'voice/hook_punch.json'
 PUNCH = json.load(open(_pp)) if _pp.exists() else []
 # shots: (paragraph, start fraction, end fraction, function name)
 SHOTS = [(0, 0.00, 0.11, 'open'), (0, 0.11, 0.26, 'quarter'), (0, 0.26, 0.52, 'spent'), (0, 0.52, 0.76, 'taken'), (0, 0.76, 1.00, 'gap'),
-         (1, 0.00, 0.36, 'atoll'), (1, 0.36, 0.72, 'thirty'), (1, 0.72, 1.00, 'failed'),
+         (1, 0.00, 0.37, 'atoll'), (1, 0.37, 0.76, 'thirty'), (1, 0.76, 1.00, 'failed'),
          (2, 0.00, 0.52, 'docs'), (2, 0.52, 1.00, 'records'),
-         (3, 0.00, 0.22, 'paid'), (3, 0.22, 0.45, 'steps'), (3, 0.45, 0.68, 'building'), (3, 0.68, 1.00, 'question')]
+         (3, 0.00, 0.30, 'paid'), (3, 0.30, 0.58, 'building'), (3, 0.58, 1.00, 'question')]
 PS = [sum(D[:i]) for i in range(4)]
 T = [PS[p] + a * D[p] for p, a, b, f in SHOTS] + [sum(D)]
 _c = []   # computed holds, for the printed comparison

@@ -1,4 +1,0 @@
-24 visible changes in 37.4 s = 38.5 a minute (target 25+)
-longest stretch without a change: 3.9 s (target <= 4 s)
-PACE: PASS
-NUMBER HOLDS: 6 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
