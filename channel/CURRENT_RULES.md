@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 263. Left out on purpose: 3. Could not place: 0.
+Rules: 264. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -139,12 +139,12 @@ Rules: 263. Left out on purpose: 3. Could not place: 0.
 - (none placed)
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 35 rules)
+(key `pictures`; 36 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
 - **R12** The pictures are checked against the script ... -> RU:R12 +1
-- **P1** Fake lettering in AI ... -> Look at every ... [no check] -> SF:P1 +1
+- **P1** Fake lettering in AI ... -> Look at every ... [border_check] -> SF:P1 +1
 - **P2** Half-empty frame -> Look at every ... [no check] -> SF:P2
 - **P3** Wrong-era objects or people -> Look at period ... [no check] -> SF:P3
 - **P4** Style reference copied -> One reference plus ... [no check] -> SF:P4
@@ -168,6 +168,7 @@ Rules: 263. Left out on purpose: 3. Could not place: 0.
 - **P22** A chart not to ... -> Every chart drawn ... [no check] -> RU:[R7 Visual language] +3
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
+- **PL82** Row 29 came back. 23 of 26 ... [no check] -> PL:PL82
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]

@@ -792,6 +792,25 @@ def _boxes4(f):
     return n
 
 
+def check_borders(v, add):
+    """BORDER (19 Dec 2026, PILOT_LESSONS 29): no drawn frame (cream margin, ink line) shows at the screen's edge at a paragraph's start zoom (border_check.py)."""
+    if not (v / 'visuals/spec.py').exists() or not (v / 'visuals/backgrounds').is_dir(): return
+    pj = v / 'voice/pronounce.json'
+    try: splitter = json.load(open(pj)).get('splitter', 'v2') if pj.exists() else 'v2'
+    except ValueError: splitter = 'v2'
+    if splitter == 'v1': add('PASS', 'BORDER: splitter v1 (a video made before 14 Dec 2026, the approved pilot): not checked, the rule applies from video 2 on'); return
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import border_check
+        fails, notes, n = border_check.run(v)
+    except Exception as e:
+        add('WARN', f'BORDER: border_check.py could not run ({type(e).__name__}: {str(e)[:120]})'); return
+    if not fails: add('PASS', f'BORDER: no drawn frame shows at the edge at any paragraph start zoom ({n} picture/camera combinations)'); return
+    for f in fails[:12]:
+        where = f"paragraph {f['para']} cover {f['bg']}" if f.get('cover') else f"paragraph {f['para']} {f['bg']} at zoom {f['zlow']}, hidden from z0 {f['need']}"
+        add('FAIL', f"BORDER: {where}: {f['kind']} at the {f['edge']} edge")
+    if len(fails) > 12: add('FAIL', f'BORDER: and {len(fails) - 12} more: python3 pipeline/qa/border_check.py content/{v.name}')
+
+
 def main(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
     add = lambda lvl, msg: out.append((lvl, msg)) if (lvl, msg) not in out else None
@@ -801,7 +820,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
