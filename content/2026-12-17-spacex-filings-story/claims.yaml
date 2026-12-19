@@ -1112,7 +1112,7 @@ claims:
   note: '"Consumer subscribers" excludes enterprise and government contracts (release Note 2). Table: "Starlink consumer subscribers (# in millions, as of period end) 13.6 12.0 7.2"; ARPU "$69 $66 $83". Revenue per user fell while users grew: say both.'
 - id: c87
   fact: Starship Flight 14 in Q3 2026 was the first orbital Starship flight and first revenue-generating Starship mission, carrying 26 Starlink V3 satellites (about 10x a Falcon 9 Starlink launch's downlink capacity).
-  says: ["Starship made its first orbital flight in the same three months in which the cash pile shrank, carrying a new generation of Starlink satellites", "According to SpaceX, that was also Starship's first paying mission"]
+  says: ["Starship made its first orbital flight in the same three months in which the cash pile shrank, carrying a new generation of Starlink satellites", "According to SpaceX, that was also Starship's first mission to bring in revenue"]
   used_in: [script]
   value: 26
   unit: satellites
