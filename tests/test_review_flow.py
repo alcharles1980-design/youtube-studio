@@ -52,6 +52,10 @@ try:
     (c / 'ignored').mkdir(exist_ok=True); (c / 'ignored/a.wav').write_text('1')
     relaunch(); (c / 'ignored/a.wav').write_text('changed')
     r = save(good()); ok(r.returncode == 4 and 'ignored' in r.stderr and 'a.wav' in r.stderr, 'a git-ignored file changed under the video folder must be named in the refusal: ' + r.stderr[-250:])
+    # ---- 19 Dec 2026: work beside a review (a file it does not read, another agent's handoff note, a draft part of the pictures) is listed, never a rejection
+    relaunch(); (S / 'elsewhere.md').write_text('work beside the review\n'); (c / 'handoff').mkdir(exist_ok=True); (c / 'handoff/01-x-to-y.md').write_text('note\n')
+    (c / 'visuals/parts').mkdir(parents=True, exist_ok=True); (c / 'visuals/parts/02_ch3.py').write_text('dict(),\n'); T.commit('work beside the review')
+    r = save(good()); ok(r.returncode == 0 and 'NOTE: other files changed' in r.stdout and 'handoff/01-x-to-y.md' in r.stdout, 'work beside a review must not reject it, and must be listed: ' + (r.stdout + r.stderr)[-300:])
     # ---- a good save: a claim about Albert is flagged, not refused; the gate_log row carries the sha256
     relaunch(); r = save(good(extra='Albert approved the opening on 14 Dec 2026\n')); ok(r.returncode == 0 and 'NOTE: claims about Albert in a report are not his word: use approve.py' in r.stdout, 'a line saying Albert approved is flagged, not refused: ' + (r.stdout + r.stderr)[-250:])
     row = T.rows()[-1]; import hashlib

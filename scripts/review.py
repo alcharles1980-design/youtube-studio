@@ -18,7 +18,7 @@ evals/gate_log.csv (column report_sha256) and contract_check counts a report onl
   python3 scripts/review.py save KIND content/<folder> [--sha HEX]
       Checks the report the reviewer wrote at the launch record's path: the stamp block as launched, the headings in pipeline/qa/report_headings.json (a part cut
       out is refused; "Findings: N" equals the numbered findings), the verdict line, no MISSING INPUTS, no written form of Albert's word (his word comes only through
-      approve.py), and that nothing else changed since launch (the working tree, the commits since launch HEAD, git-ignored files under the video folder). Then logs the
+      approve.py), and that nothing the review reads changed since launch (the video's files outside audits/ and handoff/, channel/, pipeline/qa/; the working tree, the commits since launch HEAD, git-ignored files under the video folder; 19 Dec 2026: other changes are listed, not rejected, so production and reviews can run side by side). Then logs the
       round with the report's sha256, files the "Suggestion:" line, and prints PASS, FIX FIRST or NEEDS ALBERT. A report that fails a check is moved to
       audits/_rejected/, is logged as a rejected round, and counts as a round. --sha: the first characters of the sha256 the reviewer reported; save refuses on a mismatch.
   python3 scripts/review.py status content/<folder>      rounds, newest report and pending launches for every kind
@@ -484,7 +484,19 @@ def save(kind, folder, args=None):
         dg = versions.git('diff', '--name-only', rec['head'], 'HEAD', cwd=ROOT)
         if dg.returncode: reject(rec, rpath, 'git cannot compare the launch commit with HEAD: ' + dg.stderr.strip()[:100], folder)
         changed |= {p for p in dg.stdout.splitlines() if p and not ok(p)}
-    if changed: reject(rec, rpath, 'something other than the report changed since launch (in the working tree or in a commit): ' + ', '.join(sorted(changed)[:6]) + (' ...' if len(changed) > 6 else '') + '. A reviewer writes its report and nothing else.', folder)
+    # 19 Dec 2026 (Albert: "comprehensively review these processes and optimize them"): reviews and production now run side by side, so only a
+    # change to what a review READS rejects it: the video's files that this kind reads (text files and research/ for every kind; visuals/
+    # (not visuals/parts/, drafts until joined) and voice/ for the pictures and opening reviews; the package for compliance), the rule
+    # pages (channel/) and the review prompts and checks (pipeline/qa/). Anything else (memory/, evals/, learning/, sessions/, the
+    # board, another video's folder, the scripts) is listed as a NOTE and does not reject. The script, ledger and screens are pinned by the stamp.
+    vid = rel(folder) + '/'
+    text_reads = ('script.md', 'claims.yaml', 'brief.md', 'outline.md', 'metadata.json', 'research/')
+    reads = {'pictures': text_reads + ('visuals/', 'voice/'), 'opening': text_reads + ('visuals/', 'voice/'),
+             'compliance': text_reads + ('packaging.md', 'thumbnail/', 'visuals/')}.get(kind, text_reads)
+    guarded = lambda p: (p.startswith(vid) and p[len(vid):].startswith(reads) and not p.startswith(vid + 'visuals/parts/')) or p.startswith(('channel/', 'pipeline/qa/'))
+    others = sorted(p for p in changed if not guarded(p)); changed = {p for p in changed if guarded(p)}
+    if changed: reject(rec, rpath, 'something this review reads changed since launch (the video\'s files, channel/ or pipeline/qa/, in the working tree or in a commit): ' + ', '.join(sorted(changed)[:6]) + (' ...' if len(changed) > 6 else '') + '. A reviewer writes its report and nothing else; launch it again on the current files.', folder)
+    if others: print('NOTE: other files changed while the review ran (work beside it, not read by it; not a rejection): ' + ', '.join(others[:6]) + (' ...' if len(others) > 6 else ''))
     ig_old, ig_now = rec.get('ignored') or {}, ignored_listing(folder)
     ig = sorted(p for p in set(ig_old) | set(ig_now) if ig_old.get(p) != ig_now.get(p))
     if ig: reject(rec, rpath, 'a git-ignored file under the video folder changed since launch (git does not see these): ' + ', '.join(ig[:6]) + (' ...' if len(ig) > 6 else ''), folder)
