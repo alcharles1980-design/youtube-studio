@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/spacex-filings-story)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "5. Lines (gate 5): `python pipeline/voice/prep_lines.py content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/voice/lines.json`",
+  "current_task": "6. Pictures (gates 6-7b): Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped",
   "project": "youtube-studio",
   "branch": "video/spacex-filings-story",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python pipeline/voice/prep_lines.py content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/voice/lines.json (stage: 5. Lines (gate 5))",
+  "next_step": "python3 scripts/engine.py next  (stage: 6. Pictures (gates 6-7b); then do the box named there)",
   "blockers": [],
   "needs_albert": [
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
@@ -122,11 +122,11 @@
     },
     {
       "folder": "2026-12-17-spacex-filings-story",
-      "stage": "5. Lines (gate 5)",
+      "stage": "6. Pictures (gates 6-7b)",
       "who": "agent",
       "held": false,
-      "next": "`python pipeline/voice/prep_lines.py content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/voice/lines.json`",
-      "command": "python pipeline/voice/prep_lines.py content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/voice/lines.json"
+      "next": "Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped",
+      "command": "python3 scripts/engine.py next"
     }
   ],
   "schedules": [

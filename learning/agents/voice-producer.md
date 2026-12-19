@@ -8,5 +8,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i057 PL56 -> but no test names the lesson: a test that a fresh copy without the... -> no check yet
 - i109 NEW -> NEW: launch_job.py --hook-only cannot take a joined-hook file, so joined hooks need dummy rows... -> no check yet
 - i128 NEW -> NEW: add launch_job.py `--hook-joined` so joined hooks need no dummy rows; evidence: this run's... -> no check yet
-- i034 PL73 -> check: test:tests/test_pipeline_voice_tools.py
-- ... and 4 more caught by a check: `evals/INBOX.md`
+- i141 NEW -> NEW: a tool that builds body_joined_lines.json from lines.json; evidence: the 63-passage file here. -> no check yet
+- ... and 5 more caught by a check: `evals/INBOX.md`
