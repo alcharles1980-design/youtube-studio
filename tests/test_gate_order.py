@@ -57,6 +57,12 @@ with tempfile.TemporaryDirectory() as d:
     expect(eng.moves(snapshot(v))[v.name]['held'], 'a video behind its work must be held (no step offered)')
     v2 = make(d, '2026-01-03-ahead', upto=7.0); (v2 / 'voice/body.wav').write_bytes(b'x')
     expect(not eng.video_state(v2).get('behind'), 'a video whose open box is at the voice stage or later is not behind a body.wav')
+    # (19 Dec 2026) the body voice may run beside the pictures: voice evidence with the first open box in section 6 is not behind
+    vp = make(d, '2026-01-06-parallel', upto=5.0); (vp / 'audits/2026-12-19_listen_body.md').write_text('x')
+    bp = eng.video_state(vp).get('behind'); fo = eng.video_state(vp).get('box', '')
+    expect(not bp, f'a body listen report while the pictures (section 6) are open must not be behind (voice beside pictures): {bp} {fo}')
+    (vp / 'media.json').write_text(json.dumps({'files': {'previews/full-v1-phone-720p.mp4': {'sha256': 'a', 'size': 1}}}))
+    bq = eng.video_state(vp).get('behind'); expect(bq and any('full-v1' in f for f in bq['files']), f'a full render while the pictures are open is still behind: {bq}')
     v3 = make(d, '2026-01-04-render', upto=6.0); (v3 / 'media.json').write_text(json.dumps({'files': {'previews/full-v2-phone-720p.mp4': {'sha256': 'a', 'size': 1}}}))
     b3 = eng.video_state(v3).get('behind'); expect(b3 and any('full-v2' in f for f in b3['files']), f'a full render in media.json with section 7 open must be behind: {b3}')
     # ---- 3. the brief

@@ -47,7 +47,7 @@ No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff
 ## Non-negotiable rules (for every model)
 - **Research only. No live orders.** Alpaca use is paper or market data only. Never change the cycles bot's settings; the owner (Albert) applies them himself.
 - **Never paste or commit secrets.** Keys live in Supabase `app_config` or in env vars (`integrations/SECRETS.md`).
-- **Compute:** a run up to $1 may go ahead. Above $1, state the cost and wait for approval.
+- **Compute:** a run up to $3 may go ahead (Albert, 19 Dec 2026: "Update the limit to $3 going forward"; it was $1; `ops/engine.json` `run_limit_usd`). Above $3, state the cost and wait for approval.
 - **Backtest costs:** $0.005 a share round trip.
 - **Silent truncation is the #1 bug.** Paginate every API to the end and check row counts.
 - **Verify behaviour by running the code,** not by reading it.

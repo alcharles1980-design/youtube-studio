@@ -6,10 +6,10 @@ Branch: video/nvidia-jensen-huang
 Status: blocked
 
 ## Next step
-- HELD by a STOP: 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
+- HELD by a STOP: 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
 
 ## This video (from its status.md through scripts/engine.py)
-- 2026-12-14-nvidia-jensen-huang: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_che...
+- 2026-12-14-nvidia-jensen-huang: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_che...
 - (other videos: 1; `python3 scripts/state.py show`)
 
 ## Blockers / needs Albert (this video first; what blocks work now first)
@@ -19,7 +19,7 @@ Status: blocked
 - (+89 more: ops/asks.yaml)
 
 ## STOP brakes (python3 scripts/engine.py check)
-- 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the...
+- 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the...
 
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 

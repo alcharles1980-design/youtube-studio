@@ -61,7 +61,7 @@ function chapterBand(c,a){if(a>3.0)return '';const q=E(a/0.4)*(1-E((a-2.5)/0.5))
 function endcard(o,a){const q=E(a/0.6);return `<div style="position:absolute;inset:0;background:${PAPER}"></div><div style="position:absolute;left:110px;top:100px;opacity:${q}">${LOGO}</div><div class="panel" style="left:110px;top:360px;width:980px;height:540px;padding:40px;opacity:${q}"><div class="k">NEXT VIDEO</div><div class="a" style="font-size:80px;margin-top:20px">${o.next}</div></div><div style="position:absolute;left:1180px;top:${L(1150,560,B(a/0.6))}px">${FACE[o.f||'calm']}</div><div style="position:absolute;left:110px;bottom:60px;font:700 34px Inter;color:#55524B">Educational only. Not investment advice.</div>`}
 function state(pi,t){const st={cards:[],stamps:[],chaps:[]};for(const b of BEATS){if(b.para!==pi||b.t0>t)continue;for(const o of b.add){const a=t-b.t0;
   if(o.k==='card')st.cards.push([o,a]);else if(o.k==='stamp')st.stamps.push([o,a]);else if(o.k==='chap')st.chaps.push([o,a]);else if(o.k==='tag'){(st.tags=st.tags||[]).push([o,a])}else if(o.k==='jar'){(st.jars=st.jars||[]).push([o,a])}else st[o.k]=[o,a];}}return st}
-window.render=function(t){let pi=0;while(pi<PARAS.length-1&&t>=PARAS[pi+1].t0)pi++;const P=PARAS[pi];
+function scene(pi,t){const P=PARAS[pi];
  let h=bgHTML(pi,t);if(P.rain)h+=rain(t,P.t0);if(P.drip)h+=drip(t);const st=state(pi,t);
  if(st.paper)h+=paperCard(st.paper[0],st.paper[1]);if(st.endcard){h+=endcard(st.endcard[0],st.endcard[1]);}
  if(st.scale)h+=scale(st.scale[0],st.scale[1]);
@@ -77,7 +77,10 @@ window.render=function(t){let pi=0;while(pi<PARAS.length-1&&t>=PARAS[pi+1].t0)pi
  if(st.quote)h+=quote(st.quote[0],st.quote[1]);if(st.name)h+=namecard(st.name[0],st.name[1]);if(st.face)h+=face(st.face[0],st.face[1]);
  if(st.src)h+=`<div class="src">${st.src[0].t}</div>`;if(st.note)h+=`<div class="note" style="${st.note[0].big?'font-size:34px;font-weight:700;bottom:420px;left:110px;background:#fff;border:5px solid #121212;padding:18px 26px':''}">${st.note[0].t}</div>`;
  if(P.chapter)h+=chapterBand(P.chapter,t-P.t0);
- // crossfade from previous paragraph
- const into=t-P.t0;if(pi>0&&into<0.3&&into>=0){const q=into/0.3;h=`<div style="position:absolute;inset:0">${bgHTML(pi-1,t)}</div><div style="position:absolute;inset:0;opacity:${q}">${h}</div>`}
+ return h}
+window.render=function(t){let pi=0;while(pi<PARAS.length-1&&t>=PARAS[pi+1].t0)pi++;const P=PARAS[pi];
+ let h=scene(pi,t);
+ // crossfade from previous paragraph. At a chapter break the outgoing side is the whole previous scene (its covers and overlays, as on screen at the end of the paragraph), not just its base picture (P21, 19 Dec 2026); elsewhere unchanged.
+ const into=t-P.t0;if(pi>0&&into<0.3&&into>=0){const q=into/0.3;h=`<div style="position:absolute;inset:0">${P.chapter?scene(pi-1,t):bgHTML(pi-1,t)}</div><div style="position:absolute;inset:0;opacity:${q}">${h}</div>`}
  document.getElementById('s').innerHTML=h;document.getElementById('grain').style.backgroundPosition=`${(t*977)%960}px ${(t*631)%540}px`;}
 </script></body></html>

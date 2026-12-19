@@ -411,12 +411,42 @@ def load_lines(v):
 def check_lines(v, spoken, add):
     lines = load_lines(v)
     if lines is None: add('WARN', 'LINES: no voice/lines.json yet (gate 5)'); return
+    if LINES_FILE and lines and all(isinstance(r.get('idx'), list) and r['idx'] for r in lines) and not all('full_row' in r for r in lines):
+        check_joined_lines(v, spoken, lines, add); return
     if LINES_FILE and lines and all('full_row' in r for r in lines): add('WARN', f'LINES: {pathlib.Path(LINES_FILE).name} is a retake subset ({len(lines)} passages, each with full_row): not compared with the whole script (the dates are still checked)'); return
     a = norm(' '.join(t for _, _, t in spoken)); b = norm(' '.join(r['text'] for r in lines))
     if a == b: add('PASS', f'LINES: voice/lines.json says what script.md says ({len(lines)} lines)')
     else:
         aw, bw = a.split(), b.split(); i = next((k for k, (x, y) in enumerate(zip(aw, bw)) if x != y), min(len(aw), len(bw)))
         add('FAIL', f'LINES: the script and voice/lines.json differ from word {i}: script "{" ".join(aw[max(0, i - 4):i + 6])}" / lines "{" ".join(bw[max(0, i - 4):i + 6])}". Run prep_lines.py again')
+
+
+def check_joined_lines(v, spoken, rows, add):
+    """LINES for a JOINED-passage file (19 Dec 2026: the SpaceX body file, voice/body_joined_lines.json, was refused because it was compared with the
+    whole script from word 0, hook included). Each passage names the voice/lines.json rows it joins (`idx`). It passes when voice/lines.json says what
+    script.md says, the passages cover one unbroken run of its rows in order (no row twice, none skipped), and each passage's text and spoken form
+    are exactly its rows' text and spoken form, joined."""
+    f = v / 'voice/lines.json'
+    full = json.load(open(f)) if f.exists() else None
+    name = pathlib.Path(LINES_FILE).name
+    if full is None: add('FAIL', f'LINES: {name} joins rows of voice/lines.json, which does not exist'); return
+    a = norm(' '.join(t for _, _, t in spoken)); b = norm(' '.join(r['text'] for r in full))
+    if a != b: add('FAIL', f'LINES: {name} is joined from voice/lines.json, but voice/lines.json no longer says what script.md says: run prep_lines.py again, then rebuild the joined file'); return
+    order = [i for r in rows for i in r['idx']]
+    if any(not isinstance(i, int) or not 0 <= i < len(full) for i in order): add('FAIL', f'LINES: {name} names a row that voice/lines.json does not have (it has rows 0-{len(full) - 1})'); return
+    if order != list(range(order[0], order[0] + len(order))): add('FAIL', f'LINES: {name} does not cover one unbroken run of voice/lines.json rows in order (a row skipped, repeated or out of order near row {next((x for x, y in zip(order, range(order[0], order[0] + len(order))) if x != y), order[-1])})'); return
+    # the run must be a whole part of the video: the hook, the body or both (19 Dec 2026 review: a file missing the body's last passages passed)
+    sys.path.insert(0, str(REPO / 'pipeline/voice')); from hookcount import hook_count
+    try: hook_p = hook_count(v, rows=full)
+    except Exception as e: add('FAIL', f'LINES: {name}: the hook cannot be found to check the joined file covers a whole part ({e})'); return
+    first_body = next((i for i, r in enumerate(full) if r['p'] >= hook_p), len(full))
+    whole = {(0, first_body - 1): 'the hook', (first_body, len(full) - 1): 'the body', (0, len(full) - 1): 'the whole script'}
+    part = whole.get((order[0], order[-1]))
+    if not part: add('FAIL', f'LINES: {name} joins rows {order[0]}-{order[-1]}, which is not a whole part of the video (hook rows 0-{first_body - 1}, body rows {first_body}-{len(full) - 1}): a passage is missing; for a retake of some passages, give each a full_row'); return
+    bad = [k for k, r in enumerate(rows) if norm(r.get('text', '')) != norm(' '.join(full[i]['text'] for i in r['idx'])) or
+           ('say' in r and norm(r['say']) != norm(' '.join(full[i].get('say', full[i]['text']) for i in r['idx'])))]
+    if bad: add('FAIL', f'LINES: {len(bad)} passage(s) of {name} do not say exactly the rows they join, first passage {bad[0]} (rows {rows[bad[0]]["idx"]}): rebuild the joined file from voice/lines.json'); return
+    add('PASS', f'LINES: {name} joins rows {order[0]}-{order[-1]} of voice/lines.json ({part}) into {len(rows)} passages, each saying exactly its rows; voice/lines.json says what script.md says')
 
 
 _CARD = r'(?:(?:twenty|thirty)[- ](?:one|two|three|four|five|six|seven|eight|nine)|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty)'
@@ -464,6 +494,11 @@ def strings(x, key=None):
 def check_pictures(v, spoken, raw, add):
     f = v / 'visuals/spec.py'
     if not f.exists(): add('WARN', 'PICTURES: no visuals/spec.py yet (gate 6)'); return
+    # 19 Dec 2026 (parallel parts, scripts/spec_join.py): every check reads spec.py's TEXT (the Screen sha that makes reviews go stale, fact_diff,
+    # the review pack), so a picture plan still split into visuals/parts/ files is screens no check reads: it must be joined before anything is filmed.
+    left = sorted(x.name for x in (v / 'visuals/parts').glob('[0-9][0-9]_*.py')) if (v / 'visuals/parts').is_dir() else []
+    if left or re.search(r'^def build_spec\b', f.read_text(), re.M):
+        add('FAIL', f'PICTURES: the picture plan is still in parts ({", ".join(left[:4]) or "spec.py builds itself from visuals/parts/"}): join them first, python3 scripts/spec_join.py join content/{v.name}')
     try: spec = runpy.run_path(str(f))
     except Exception as e: add('FAIL', f'PICTURES: visuals/spec.py does not load: {type(e).__name__}: {str(e)[:100]}'); return
     S, hook = spec.get('SPEC', []), spec.get('HOOK_PARAGRAPHS', 0)

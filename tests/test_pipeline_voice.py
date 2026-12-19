@@ -67,8 +67,9 @@ with tempfile.TemporaryDirectory() as d:
     # ---- launch_job money rules
     import launch_job as lj
     c = lj.costs(139, 1, 5400, 4); expect(abs(c['worst_job'] - 0.60) < 1e-9 and abs(c['worst_round'] - 2.40) < 1e-9, f'worst case wrong: {c}')
-    expect('REFUSED' in (lj.check_money(c, '', 5400, 'v', rows=[]) or ''), 'a $2.40 round was not refused without a recorded approval (the recorded-approval rules are in tests/test_pipeline_launch.py)')
-    c2 = lj.costs(20, 1, 1800, 1); expect(lj.check_money(c2, '', 1800, 'v', rows=[]) is None, f'a $0.20 job was refused: {c2}')
+    cb = lj.costs(139, 1, 7200, 4)      # $3.20: above the $3 limit (19 Dec 2026; a $2.40 round now goes ahead, tests/test_pipeline_launch.py)
+    expect('REFUSED' in (lj.check_money(cb, '', 7200, 'zz-no-such-video', rows=[]) or ''), 'a $3.20 round was not refused without a recorded approval (the recorded-approval rules are in tests/test_pipeline_launch.py)')
+    c2 = lj.costs(20, 1, 1800, 1); expect(lj.check_money(c2, '', 1800, 'zz-no-such-video', rows=[]) is None, f'a $0.20 job was refused: {c2}')
     (d / 'e.json').write_text('[]'); rc, out = run(ROOT / 'pipeline/voice/launch_job.py', 'p', d / 'e.json'); expect(rc != 0 and 'no sentences' in out, f'an empty lines file was not refused: {out}')
     (d / 'ph.json').write_text(json.dumps([dict(p=0, say='<the spoken line>')])); rc, out = run(ROOT / 'pipeline/voice/launch_job.py', 'p', d / 'ph.json'); expect(rc != 0 and 'placeholder' in out, f'a placeholder lines file was not refused: {out}')
     (d / 'vid/voice').mkdir(parents=True); okj = d / 'vid/voice/ok.json'   # the status page must sit in the video's own folder (review C 15)

@@ -88,7 +88,10 @@ def check_session(root):
     nm = re.search(r'(?m)^Next step:[ \t]*(.*)$', t.split('## Notes (hand-kept', 1)[1] if '## Notes (hand-kept' in t else '')
     notes_next = nm.group(1).strip() if nm else None
     ph = re.compile(r'<[^>\n]+>')
-    if len(body) < 8 or ph.search(body): return False, f'{sf.relative_to(root)} has no exact "## Next step" (now: {body[:60]!r}). Fix: {fix}'
+    # (19 Dec 2026) a video waiting on Albert: the generated step is "WAIT for Albert: <the ask> ... record his words with approve.py (the form ...)";
+    # the angle brackets there are the form his words will take, not a missing command, and waiting for his answer IS the exact next step
+    waiting = re.search(r'(?m)^Status:\s*waiting\b', t) and re.match(r'-?\s*WAIT\b', body)
+    if len(body) < 8 or (ph.search(body) and not waiting): return False, f'{sf.relative_to(root)} has no exact "## Next step" (now: {body[:60]!r}). Fix: {fix}'
     if notes_next is not None and (not notes_next or ph.search(notes_next)): return False, f'{sf.relative_to(root)}: the notes "Next step:" line is a placeholder or empty ({notes_next[:50]!r}). Fix: {fix}'
     steps = [re.sub(r'^[-*]\s*', '', l.strip()) for l in body.splitlines()]
     if all(re.fullmatch(r'(python3? )?scripts/state\.py show', s) for s in steps) and not (notes_next and not re.fullmatch(r'(python3? )?scripts/state\.py show', notes_next)):
@@ -123,6 +126,9 @@ def check_pushed(root):
     rc, up = sh(root, 'git', 'rev-parse', '--verify', '-q', f'{b}@{{u}}')
     head = sh(root, 'git', 'rev-parse', 'HEAD')[1].strip()
     if rc == 0 and up.strip() == head: return True, f'branch {b} is pushed (HEAD equals its upstream)'
+    # (18 Dec 2026) a branch pushed without an upstream (a worktree, or `git push origin <b>`) is still pushed: ask the remote itself
+    rc2, ls = sh(root, 'git', 'ls-remote', 'origin', f'refs/heads/{b}')      # the exact ref (a bare name would also match refs/heads/x/<b>)
+    if rc2 == 0 and any(l.split()[:2] == [head, f'refs/heads/{b}'] for l in ls.splitlines() if l.strip()): return True, f'branch {b} is pushed (origin has HEAD; no upstream set)'
     for ref in ('origin/main', 'origin/master'):
         if sh(root, 'git', 'rev-parse', '--verify', '-q', ref)[0] == 0 and sh(root, 'git', 'merge-base', '--is-ancestor', 'HEAD', ref)[0] == 0:
             return True, f'HEAD is already in {ref} (merged)'

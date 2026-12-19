@@ -260,7 +260,7 @@ def row_problem(r):
 
 
 def check(a):
-    folders = [folder_of(x) for x in a] if a else [p.parent for p in sorted(ROOT.glob('content/*/status.md')) if not p.parent.name.startswith('_')]
+    folders = [folder_of(x) for x in a] if a else [p.parent for p in sorted(ROOT.glob('content/*/status.md')) if not p.parent.name.startswith(('_', 'zz'))]   # zz-*: git-ignored check copies (19 Dec 2026)
     rows = ledger_rows(); bad = []; n = 0
     for f in folders:
         text = (f / 'status.md').read_text()

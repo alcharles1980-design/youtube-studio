@@ -1,7 +1,7 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.14.0
+version: 1.14.1
 last_verified: 2026-12-13
 ---
 > **Capital Unwrapped (local change, 14 Dec 2026, Albert):** before using this skill for the channel, read `channel/AGENT_STANDARDS.md`; our rules (`channel/RULES.md`), flaw list and benchmark win over anything this skill says.
@@ -156,7 +156,7 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
    (before any content work), then `projects/youtube-studio/STATE.md` ("Next step") and the newest file in `sessions/active/`.
    No repo access? Ask Albert for `HANDOFF_BUNDLE.md` (`bash scripts/handoff.sh youtube-studio`).
 2. Start every reply with `Objective: ... | Task: ...`. Work on a branch; in this repo Claude merges its own PRs.
-3. Never paste or commit keys; keys belong in Supabase `app_config`. Spend over $1 a run needs Albert's yes.
+3. Never paste or commit keys; keys belong in Supabase `app_config`. Spend over $3 a run needs Albert's yes ($1 until 19 Dec 2026).
 4. Record each new decision in `memory/DECISIONS.md` and STATE.md; change the identity only when Albert asks,
    then update this skill's table and scripts in the same PR.
 

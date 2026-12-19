@@ -12,11 +12,12 @@ R13 = four takes a line: FOUR jobs, one take each, each on its own prefix: PREFI
 STAGE GUARD (post-mortem 6.4): a BODY voice job is refused while the video's gate 4 (script cold review, status.md section 4) has an open box or Albert has not
 approved the opening (section 4b); `--hook-only` voices only the hook rows and needs gate 4 done. The state is read from content/<video>/status.md (found from the
 lines file, or --status PATH) with scripts/engine.py's parse_status. On 14 Dec 2026 four body jobs (~$1.20) ran with gate 4 open and 94 of 139 lines no longer matched.
-MONEY (review 05 #13; Albert's rule: "A compute run that costs up to $1 may go ahead. Anything above $1: state the cost and wait for approval"):
+MONEY (review 05 #13; Albert's rule: "A compute run that costs up to $1 may go ahead. Anything above $1: state the cost and wait for approval"; raised on 19 Dec 2026,
+05:02 ET: "Update the limit to $3 going forward" - the limit is ops/engine.json run_limit_usd, read by pipeline/spend_guard.py):
 the worst case (price x timeout x jobs) is worked out BEFORE anything is uploaded, and counted for the WHOLE voice round: R13 is four takes a
 line, so FOUR jobs (R13_JOBS). The number of jobs is not the caller's to choose: it is that fixed number, and --round-jobs can only raise it
 (0 or less is refused). Whether four jobs are one run or four is Albert's to say; until he does, the round is one run (14 Dec 2026).
-Above $1.00 the launcher needs a RECORDED approval, not free text: --approval "<words>" must match ONE row of memory/APPROVALS.md for THIS
+Above the per-run limit (spend_guard.LIMIT, $3 from 19 Dec 2026) the launcher needs a RECORDED approval, not free text: --approval "<words>" must match ONE row of memory/APPROVALS.md for THIS
 video whose box text names a spend at or above the worst case and whose date is today or yesterday (scripts/clock.py, US Eastern). With no such
 row it refuses and prints the approve.py lines the showrunner uses after Albert answers. The row must also hold up under scripts/approve.py's own check (the same words on that video's status.md in his written form): a row typed into the ledger alone is refused. There is no environment override of the ledger or the costs file. The launch is also refused when this launch's worst case plus the spend already logged for the video or the month would pass the budgets in ops/engine.json (pipeline/spend_guard.py; the three numbers are printed). This file never writes to memory/APPROVALS.md.
 An empty, placeholder or unvoiced lines file is refused. A row goes into sessions/costs.csv at launch (estimate) and at --fetch (actual).
@@ -101,7 +102,7 @@ def approval_howto(video, worst, timeout, jobs):
 
 
 def check_money(c, approval, timeout, video='', rows=None, today=None, verify=None, spent=None):
-    """Exit text when the money rule forbids the launch, else None. Above $1, or past the video or month budget (what sessions/costs.csv already logs plus this launch's worst case),
+    """Exit text when the money rule forbids the launch, else None. Above the per-run limit, or past the video or month budget (what sessions/costs.csv already logs plus this launch's worst case),
     only a recorded approval (spend_guard.approval_problem) lets it go. The three numbers are printed by main()."""
     if timeout < 60 or timeout > MAX_TIMEOUT: return f'REFUSED: --timeout {timeout} s: between 60 s and {MAX_TIMEOUT} s (4 h)'
     if c['est_min'] * 1.2 > timeout / 60: return 'WILL NOT FINISH before the timeout: use one seed per job, each on its own prefix, or raise --timeout.'
@@ -151,7 +152,7 @@ def settle(path=None):
     return n
 
 
-def log_cost(what, est, actual='', approved='Claude (under $1)', branch=None, path=None):
+def log_cost(what, est, actual='', approved=f'Claude (under ${LIMIT:g})', branch=None, path=None):
     """Append one row to sessions/costs.csv (the file the cost brake in scripts/engine.py reads)."""
     path = pathlib.Path(path or COSTS); new = not path.exists() or path.stat().st_size == 0
     if branch is None:
@@ -261,7 +262,7 @@ def main(argv):
     cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {o.prefix}/job_full.py --repo-type dataset --local-dir /work && cd /work && python {o.prefix}/job_full.py']
     job = api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=env, secrets={'HF_TOKEN': get_token()}, timeout=o.timeout)
     log_cost(f"{o.what or 'voice job'} {video_dir.name} {o.prefix} ({n} lines x {takes} take, {FLAVOR}, timeout {o.timeout // 60} min, job {job.id}; worst case round ${c['worst_round']:.2f})", c['est'], '',
-             ('recorded approval: ' + o.approval) if o.approval else 'Claude (round worst case under $1 and inside the budgets)')
+             ('recorded approval: ' + o.approval) if o.approval else f'Claude (round worst case under ${LIMIT:g} and inside the budgets)')
     print('job', job.id, f"; estimate logged in sessions/costs.csv; when it finishes: python pipeline/voice/launch_job.py --fetch {job.id} {o.prefix}")
 
 
