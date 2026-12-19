@@ -21,7 +21,7 @@ Status: building
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
-Next step: scriptwriter: draft 3j 'In 2025, its sales came from ...'; source-researcher: c132 says/used_in
+Next step: python3 scripts/review.py launch viewer content/2026-12-17-spacex-filings-story --draft 3j
 Objective: build a faceless YouTube channel business
 Current task: video 3: SpaceX from its own filings, start to today
 (Notes that the engine cannot tell the next AI: facts about the subject, what a reviewer found, what must not be done. Everything above this heading is rewritten by `python3 scripts/state.py write` from the status page; where the two disagree, the status page wins.)
