@@ -79,8 +79,8 @@ with tempfile.TemporaryDirectory() as d:
     st.write_text(stat(' ', ' ')); rc, out = run(L, 'p', okj, '--status', st, '--hook-only'); expect(rc != 0 and 'gate 4' in out, f'a hook job with gate 4 open was not refused: {out}')
     st.write_text(stat('x', ' ')); rc, out = run(L, 'p', okj, '--status', st, '--timeout', '1800'); expect(rc != 0 and 'approved the opening' in out, f'a body job before the opening was approved was not refused: {out}')
     rc, out = run(L, 'p', okj, '--status', st, '--hook-only', '--timeout', '1800'); expect(rc == 0 and '3 lines' in out, f'--hook-only after gate 4 should voice only the 3 hook rows: {out}')
-    st.write_text(stat('x', 'x')); rc, out = run(L, 'p', okj, '--status', st)
-    expect(rc != 0 and 'REFUSED' in out and 'whole voice round' in out, f'the standard round (4 x 90 min) was not refused: {out}')
+    st.write_text(stat('x', 'x')); rc, out = run(L, 'p', okj, '--status', st, '--timeout', '14400')   # 19 Dec 2026: the run limit is $3, so the 4 x 90 min round ($2.40) now goes ahead; 4 x 4 h ($6.40) must not
+    expect(rc != 0 and 'REFUSED' in out and 'whole voice round' in out, f'a round over the $3 limit (4 x 4 h) was not refused: {out}')
     rc, out = run(L, 'p', okj, '--status', st, '--timeout', '1800'); expect(rc == 0 and 'dry run' in out, f'a cheap dry run failed: {out}')
     lj.log_cost('test job', 0.2, '', 'Albert: ok', path=d / 'costs.csv'); lj.log_cost('test job ACTUAL', '', 0.11, 'actual', path=d / 'costs.csv')      # a path argument, never an environment variable (G14)
     rowsc = (d / 'costs.csv').read_text().strip().splitlines(); expect(rowsc[0].startswith('utc,branch') and len(rowsc) == 3 and rowsc[1].split(',')[-3] == '0.20' and rowsc[2].split(',')[-2] == '0.11', f'cost rows: {rowsc}')

@@ -7,7 +7,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 |---|---|---|---|---|
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
-| [The SpaceX IPO Explained Like You're 5](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: approval ... | HELD by a STOP: nobody works on it | 50 / 47 / 3 |
+| [The SpaceX IPO Explained Like You're 5](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s (19 Dec 202... | art-director | 52 / 48 / 3 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -103,7 +103,6 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
-- 2026-12-17-spacex-filings-story: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "**cold-reviewer** R14 -> cover all revenue lines, future plans, invest" (only Albert's own words tick an approval)
 - 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictures (gates 6-7b)): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done
 - (later, in order: 19 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).

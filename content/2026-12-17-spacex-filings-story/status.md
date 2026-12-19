@@ -1,6 +1,6 @@
 # Status and checklist: The SpaceX IPO Explained Like You're 5
 
-**Now:** outline approved and read cold; the scriptwriter writes the script (gate 2). **Waiting on:** Claude.
+**Now:** draft 3t; reviews done (Albert accepted after 8 rounds, 19 Dec 2026 13:52 ET); voice re-take being picked, then pictures review round 8 and the full render. **Waiting on:** Claude.
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
@@ -55,7 +55,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] N11 -> fact_diff.py after every rewrite shows only intended changes; read every changed sentence for new claims in words (contract_check); PILOT_LESSONS 50 (18 Dec 2026: a fact_diff for every rewrite 3c->3d->3e->3f->3g->3h, audits/2026-12-18_scriptwriter_fact_diff_*.txt; every changed sentence read by a fresh fact-checker each time, last audits/2026-12-18_fact_review_draft3h.md PASS)
 - [x] Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three "after watching" lines answered from the script alone; what is ours named; nothing that reads as advice; saved in audits/ (18 Dec 2026: round 2 on draft 3j, audits/2026-12-18_value_review_draft3j.md: Viewer test PASS; round 1 FIX FIRST fixed by the c132 sentence)
   (Dated line, 15 Dec 2026 ET: this runs inside gate 4, before the opening test; `pre_albert.py --opening` needs it.)
-- [x] **cold-reviewer** R14 -> cover all revenue lines, future plans, investments and partnerships (RULES) (added 19 Dec 2026 from the template, where it was added 18 Dec 2026: the viewer test of draft 3q, round 7, found R14 gaps (c150 Moon order, c147 lease) fixed in draft 3r; open until a viewer test passes on 3r or Albert accepts) (19 Dec 2026 13:55 ET, showrunner: closed by Albert's word on the rounds box, 13:52 ET "Yes lets proceed" (memory/APPROVALS.md), accepting the viewer test as it stands. Evidence: viewer r7 R14 gaps (c150, c147) fixed in 3r; viewer r8 (audits/2026-12-19_value_review_draft3t.md) flagged only c96 and c149, which are on screen on the p46 card "Q2 2026 CONTRACTS / CLOUD $14.1B, STARSHIELD OVER $6B" (fact r26 PASS checked it); its picture note is stale and is being fixed; Starfall (c150) dropped with its reason in claims.yaml)
+- [x] **cold-reviewer** R14 -> cover all revenue lines, future plans, investments and partnerships (RULES) (added 19 Dec 2026 from the template, where it was added 18 Dec 2026: the viewer test of draft 3q, round 7, found R14 gaps (c150 Moon order, c147 lease) fixed in draft 3r; open until a viewer test passes on 3r or Albert accepts) (19 Dec 2026 13:55 ET, showrunner: closed under the rounds box's recorded word of 13:52 ET "Yes lets proceed" (memory/APPROVALS.md), accepting the viewer test as it stands. Evidence: viewer r7 R14 gaps (c150, c147) fixed in 3r; viewer r8 (audits/2026-12-19_value_review_draft3t.md) flagged only c96 and c149, which are on screen on the p46 card "Q2 2026 CONTRACTS / CLOUD $14.1B, STARSHIELD OVER $6B" (fact r26 PASS checked it); its picture note is stale and is being fixed; Starfall (c150) dropped with its reason in claims.yaml)
 - [x] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/ (18 Dec 2026: draft 3h, round 6, audits/2026-12-18_fact_review_draft3h.md: Fact integrity PASS, 0 REAL; script sha 75434a332fba)
   (PILOT_LESSONS 72 -> no notes-only edit to script.md before the full render (no check))
   (Held by a check: `pre_albert.py` refuses reviews with a stale script sha; no box needed.)
@@ -149,6 +149,9 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
   (PILOT_LESSONS 81 -> his note times are VIDEO times: map them with at_time.py (at_time))
 - [ ] **showrunner** PILOT_LESSONS 81 -> his note times mapped with at_time.py, map saved in audits/ with his notes (at_time); no check reads it, so it is a box
+- [x] **art-director** PILOT_LESSONS 82 -> no drawn frame shows at a scene start or on a cover (border_check) (19 Dec 2026: border_check 0 FAIL of 30; cams start at 1.09; P49 cover cropped)
+- [ ] **scriptwriter** PILOT_LESSONS 83 -> picture notes match the screens before a viewer test (no check) (open: p46/p49 notes and Sources lag the screens; fixed with the next draft)
+- [x] **showrunner** PILOT_LESSONS 84 -> his accept on the rounds box lets the voice stage move (no check) (19 Dec 2026: contract_check --stage voice 0 FAIL after his accept)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
 - [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
