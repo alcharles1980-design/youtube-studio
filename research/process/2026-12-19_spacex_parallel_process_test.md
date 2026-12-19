@@ -45,3 +45,17 @@ pipeline/PIPELINE.md (all 19 Dec 2026); each mistake is also a retro (learning/r
 - approve.py ask refuses a rounds box that already carries any word of Albert's, so a second round-limit hit is filed by hand in
   ops/asks.yaml (with stop: status-behind-the-work).
 - The viewer test reads no visuals, so R14 items that are on screen only must also be in the script's picture notes.
+
+## Added 19 Dec 2026, 12:30 ET (the last automatic rounds)
+- Fact review round 26 (draft 3t): PASS, 0 REAL. Pictures review round 7: FIX FIRST, 2 REAL. Pictures REAL by round are now
+  13, 10, 7, 7, 5, 5, 2, and the reviews cost nothing in money. Both the viewer test and the pictures review have reached the
+  7-round limit, so one word from Albert on the rounds box decides both (yes accepts, no allows one more round of each).
+- Running the pre-film beside the pictures review saved no time this round. Finding 2 was an engine bug (page_tmpl.html drew
+  a blank note as a white chip), and the template's hash is in every chunk key, so all 58 filmed paragraphs went stale. That is
+  about 50 minutes of filming again; the money cost is nil.
+  - Lesson: the pre-film pays only when the next review will not change the shared engine.
+  - Engine faults show up in the pictures review, so run it before the pre-film when time allows. If not, keep both, and
+    expect a full re-film whenever an engine fix lands. Shared-engine fixes should land in one batch.
+- The two fix agents ran side by side in about 5 minutes (render-engineer: 1 line + test; art-director: 7 findings + 2
+  painted-out backgrounds) because no review was open, so they could edit in place. While a review is open, fixes still go
+  to copies.
