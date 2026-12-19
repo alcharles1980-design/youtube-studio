@@ -1810,7 +1810,7 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line holds: c132 (subscriptions, data licensing, API access to Grok) plus cloud compute and Cursor; the drivers are c140. The 10-Q gives no split inside this line (cloud vs Cursor vs Grok): never put a figure on cloud alone.'
 - id: c140
   fact: SpaceX's own reason for Q3 2026 AI (SI) sales growth - mainly new cloud services agreements coming into use, the Cursor acquisition, and more use of Grok. No figure.
-  says: ["SpaceX puts that mainly down to renting computing power to AI firms such as Anthropic, and to more use of Grok", "It also points to Cursor"]
+  says: ["SpaceX gives three main reasons", "New contracts renting computing power to AI firms such as Anthropic had started, more people were using Grok, and it now owned Cursor"]
   used_in: [script]
   as_of: '2026-09-30'
   source: SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), SI Business Highlights
