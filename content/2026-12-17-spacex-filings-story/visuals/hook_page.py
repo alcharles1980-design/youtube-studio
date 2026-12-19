@@ -111,9 +111,9 @@ const SH={
  paid:(tt,d,t)=>bg('dish_rooftops_v2',tt/d,1.0,1.3,0.3,0,0.05)+slam('WHO HAS PAID',t-23.0,{x:90,y:110,size:150,st:'hl',rot:-1})+slam('FOR SPACEX?',t-23.86,{x:90,y:300,size:150,st:'ink',rot:1}),
  // Payers path (19 Dec 2026, opening review r3 finding 1): NO years (none is spoken). Who has paid, in order, each from claims.yaml:
  // PRIVATE MONEY = c129 (Reg D private share-sale notices from Aug 2002) / c123 (NASA history: Musk's own money and Silicon Valley-led rounds);
- // NASA = c09 (first funded COTS agreement) / c124 (NASA's 396 million); CUSTOMERS = c51 (Q3 2026 revenue 14.575bn from customers);
+ // NASA = c09 (first funded COTS agreement) / c124 (NASA's 396 million); STARLINK CUSTOMERS = c21 / c86 (Starlink's paying customers);
  // SHARE BUYERS = c36 / c37 (the June 2026 IPO, shares sold at 135 dollars). Built fast from the question's "paid" to "each step" and held whole 1.5 s+ before the question card.
- steps:(tt,d,t)=>{const ST=[['PRIVATE MONEY',24.3,INK],['NASA',24.55,RED],['CUSTOMERS',24.8,INK],['SHARE BUYERS',25.05,RED]];let s='',pts=[];
+ steps:(tt,d,t)=>{const ST=[['PRIVATE MONEY',24.3,INK],['NASA',24.55,RED],['STARLINK CUSTOMERS',24.8,INK],['SHARE BUYERS',25.05,RED]];let s='',pts=[];
   ST.forEach((z,i)=>{const x=110+i*430,y=600-i*60,w=380,h=210;pts.push([x+w/2,y+h/2]);const u=C((t-z[1])/0.25);if(u<=0)return;
    s+=`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${i%2?'#fff':YEL};border:6px solid ${INK};box-shadow:10px 10px 0 rgba(18,18,18,.18);opacity:${C(u*3)};transform:scale(${L(0.6,1,B(u))});display:flex;align-items:center;justify-content:center;text-align:center"><div class="a" style="font-size:54px;line-height:1.05;color:${z[2]}">${z[0]}</div></div>`});
   let path='';for(let i=0;i<3;i++){const u=C((t-ST[i+1][1]+0.1)/0.15);if(u>0)path+=`<line x1="${pts[i][0]+190}" y1="${pts[i][1]}" x2="${L(pts[i][0]+190,pts[i+1][0]-190,u)}" y2="${L(pts[i][1],pts[i+1][1],u)}" stroke="${INK}" stroke-width="8" stroke-dasharray="16 12"/>`}
