@@ -107,7 +107,12 @@
     ]
   },
   "launched": "2026-12-19 05:44 ET",
-  "state": "launched",
+  "state": "saved",
   "albert_word": null,
-  "frames": []
+  "frames": [],
+  "saved": "2026-12-19 06:14 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 13,
+  "report_sha256": "bca2a30b2b4731aaf14ae4e7710f1059488bd7c7cf158f7e7a61ce782eb74b64"
 }
