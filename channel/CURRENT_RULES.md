@@ -168,7 +168,7 @@ Rules: 264. Left out on purpose: 3. Could not place: 0.
 - **P22** A chart not to ... -> Every chart drawn ... [no check] -> RU:[R7 Visual language] +3
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
-- **PL82** Row 29 came back. 23 of 26 ... [no check] -> PL:PL82
+- **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]
