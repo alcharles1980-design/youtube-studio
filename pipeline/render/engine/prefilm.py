@@ -138,6 +138,11 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['start'] and len(a) == 3: start(a[1], a[2])
     elif a[:1] == ['status'] and len(a) == 2: status(a[1])
-    elif a[:1] == ['stop'] and len(a) == 2: render_lock.stop(pathlib.Path(a[1]).resolve())
+    elif a[:1] == ['stop'] and len(a) == 2:
+        w = pathlib.Path(a[1]).resolve(); render_lock.stop(w)
+        # a stopped filmer never reaches its `finally`: remove its check copy here (19 Dec 2026)
+        try: cp = json.loads((w / 'prefilm.json').read_text()).get('copy', '')
+        except (OSError, ValueError): cp = ''
+        if cp and pathlib.Path(cp).name.startswith('zz-') and pathlib.Path(cp).exists(): shutil.rmtree(cp, ignore_errors=True); print('removed the check copy', cp)
     elif a[:1] == ['_film'] and len(a) == 3: film(a[1], a[2])
     else: print(__doc__); sys.exit(2)
