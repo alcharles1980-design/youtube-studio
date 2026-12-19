@@ -124,10 +124,10 @@
     },
     {
       "folder": "2026-12-17-spacex-filings-story",
-      "stage": "4. Script cold review (gate 4)",
+      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
       "who": "agent",
       "held": false,
-      "next": "Viewer test (`pipeline/qa/value_review_prompt.md`, a fresh agent): each of the three \"after watching\" lines answered from the script alone; what is ours named; nothing that reads as advice; saved i...",
+      "next": "Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)",
       "command": "python3 scripts/engine.py next"
     }
   ],
