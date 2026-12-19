@@ -297,7 +297,7 @@ def vote_pie(stage):   # 424B4 after the sale: Musk about 82.3% of the votes (c-
     import math
     im, d = screen(); title(d, 'PROSPECTUS: VOTES AFTER THE SHARE SALE (ABOUT)'); cx, cy, r = 1250, 520, 330
     d.pieslice((cx - r, cy - r, cx + r, cy + r), -90, -90 + 360 * 0.823, fill=RED, outline=INK, width=8); d.pieslice((cx - r, cy - r, cx + r, cy + r), -90 + 360 * 0.823, 270, fill=WHITE, outline=INK, width=8)
-    txt(d, (cx - 40, cy + 20), '82.3%', F(ANTON, 150), WHITE, 'mm')
+    txt(d, (cx + 20, cy + 110), '82.3%', F(ANTON, 150), WHITE, 'mm')
     txt(d, (130, 330), "MUSK'S SHARE OF THE VOTES", F(ANTON, 54), RED); txt(d, (130, 410), 'ALL OTHER HOLDERS: 17.7%', F(ANTON, 54), INK)
     return im
 def orbit_plan(stage):   # P49 S3: the satellite as a plan, dashed, and a 2026 to 2028 strip (no result drawn)

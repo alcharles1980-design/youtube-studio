@@ -151,7 +151,7 @@ _PART_01 = [
    [card('ROCKET', 'FALCON 9', 110, 300), card('CAPSULE', 'DRAGON', 110, 560, frac=0.3), kin('DEVELOPED PARTLY WITH NASA MONEY'), src('Source: NASA SP-2014-617; SpaceX 424B4 (11 Jun 2026)'), stamp('BOTH CAME GOOD', 'red', 1050, 700, -3, frac=0.65)],
    [tag('FIRST FLIGHT', '4 JUNE 2010', 1150, 200)],
    [BG('dragon_b'), stamp('BERTHED AT THE STATION: 25 MAY 2012', 'red', 110, 720, -2), note("SpaceX: first commercial spacecraft to deliver cargo to and from the station", frac=0.5)],
-   [BG('dragon_c'), stamp('FIRST CREW FLIGHT 2020', 'ink', 110, 720, -2), stamp('78 CREW FROM 20 COUNTRIES (424B4, JUN 2026)', 'red', 110, 860, -2)],
+   [BG('dragon_c'), stamp('', 'ink', 3000, 3000), stamp('FIRST CREW FLIGHT 2020', 'ink', 110, 720, -2)],
  ]),
  # 16 landing, December 2015
  dict(bg='booster_landing', cam=SLOW, steps=[
@@ -206,7 +206,7 @@ _PART_02 = [
    [CV('starlink_sales', 1, 0.45), CV('starlink_sales', 2, 0.82)]]),
  # 22 / p26: profit bars, then the rocket business's sales beside them
  dict(bg=CH('starlink_profit', 0), cam=NOCAM, steps=[
-   [stamp('FASTER THAN SALES', 'ink', x=1180, y=250, r=-3, frac=0.05), stamp('SALES 2.9x IN TWO YEARS, OUR ARITHMETIC', 'red', x=1070, y=345, r=-3, frac=0.1), card('STARLINK, 2025', 'MADE $4.4 BILLION', 420, 700, frac=0.55), src(_p02_424)],
+   [stamp('FASTER THAN SALES', 'ink', x=1180, y=250, r=-3, frac=0.05), stamp('STARLINK SALES 2.9x,<br>OUR ARITHMETIC', 'red', x=1070, y=352, r=-3, frac=0.1), card('STARLINK, 2025', 'MADE $4.4 BILLION', 420, 700, frac=0.55), src(_p02_424)],
    [CV('starlink_profit', 1, 0.1), stamp('MORE THAN ALL ROCKET SALES', 'red', x=1000, y=860, r=-2, frac=0.5)]]),
  # 23 / p27: world map, launch arcs
  dict(bg='world_map_arcs', cam=SLOW, steps=[
@@ -225,8 +225,8 @@ _PART_02 = [
  # 26 / p30: chapter 4; the prospectus lands; a third block
  dict(bg=P, cam=NOCAM, chapter=(4, CH_TITLES[4]), steps=[
    [CV('doc', 3, 0.12), card('PUBLISHED, JUNE 2026', 'PROSPECTUS', 1330, 90, frac=0.15), src(SRC_424, 0.15), stamp('FILED BEFORE SELLING SHARES', 'ink', x=900, y=470, r=-3, frac=0.5),
-    blocks(['ROCKETS', 'STARLINK'], 0.78)],
-   [blocks(['ROCKETS', 'STARLINK', 'AI']), stamp('A THIRD BUSINESS', 'red', x=500, y=860, r=-3, frac=0.3)]]),
+    *DROP(0.66), blocks(['ROCKETS', 'STARLINK'], 0.72)],
+   [*DROP(0.02), blocks(['ROCKETS', 'STARLINK', 'AI']), stamp('A THIRD BUSINESS', 'red', x=500, y=860, r=-3, frac=0.3)]]),
  # 27 / p31: the merger
  dict(bg='exchange_hall', cam=SLOW, steps=[
    [tag('MERGER', '2 FEB 2026', 110, 170, frac=0.05), split2('SPACEX', 'XAI', 0.3), stamp('ALSO OWNED THE SOCIAL NETWORK X', 'red', x=420, y=720, r=-3, frac=0.68),
@@ -254,7 +254,7 @@ _PART_02 = [
  dict(bg='prospectus_page', cam=SLOW, steps=[
    [kin('WHAT THE MONEY IS FOR', 0.1), tag('NO AMOUNT GIVEN', 'FOR EACH USE', 1150, 200, frac=0.55), src('Source: SpaceX 424B4 (11 Jun 2026), Use of Proceeds')],
    [card('FIRST IN ITS LIST', 'AI COMPUTING', 60, 330), card('THEN', 'LAUNCH', 60, 550, frac=0.35), card('THEN', 'SATELLITES', 60, 770, frac=0.65),
-    stamp('AND GENERAL PURPOSES', 'ink', x=900, y=830, r=-3, frac=0.85)]]),
+    stamp('AND GENERAL PURPOSES', 'ink', x=900, y=830, r=-3, frac=0.5)]]),
 ]
 
 # ---- part 03_ch5_ch6.py: body indexes 33-45 (script paragraphs 37-49)
@@ -349,7 +349,7 @@ _PART_03 = [
     CV('backlog', 0, 0.1),
     CV('backlog', 1, 0.45),
     CV('backlog', 2, 0.75)],
-   [    CV('backlog', 3, 0.05),
+   [    CV('backlog', 3, 0.3),
     CV('backlog', 4, 0.5),
     src('Source: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4 (11 Jun 2026); Q2 and Q3 2026 releases; our sum')],
  ]),
