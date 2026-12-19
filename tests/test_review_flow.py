@@ -10,7 +10,7 @@ def ok(c, m):
 T = Scratch(); S, c = T.S, T.c
 try:
     # ---- launch refusals (R6): every uncommitted change in the video folder outside audits/, and in the files the reviewer is told to read
-    for f, what in (('script.md', 'script'), ('status.md', 'status page (outside audits/)'), ('metadata.json', 'metadata')):
+    for f, what in (('script.md', 'script'), ('metadata.json', 'metadata')):
         p = c / f; old = p.read_text(); p.write_text(old + '\nextra\n')
         r = T.rv('launch', 'fact', 'content/x', '--draft', '1'); ok(r.returncode != 0 and 'uncommitted' in r.stderr and f in r.stderr, f'launch must refuse an uncommitted {what}: ' + r.stderr[-150:])
         p.write_text(old)
@@ -49,13 +49,26 @@ try:
     relaunch(); (c / 'brief.md').write_text('changed by the reviewer\n'); r = save(good()); ok(r.returncode == 4 and 'brief.md' in r.stderr, 'a changed brief.md rejects the review'); git(S, 'checkout', '--', 'content/x/brief.md')
     relaunch(); (S / 'channel/SCRIPT_FLAWS.md').write_text((S / 'channel/SCRIPT_FLAWS.md').read_text() + '\nsneaked\n'); T.commit('sneak')
     r = save(good()); ok(r.returncode == 4 and 'SCRIPT_FLAWS.md' in r.stderr, 'a change COMMITTED after launch must reject the review: ' + (r.stdout + r.stderr)[-200:])
-    (c / 'ignored').mkdir(exist_ok=True); (c / 'ignored/a.wav').write_text('1')
-    relaunch(); (c / 'ignored/a.wav').write_text('changed')
-    r = save(good()); ok(r.returncode == 4 and 'ignored' in r.stderr and 'a.wav' in r.stderr, 'a git-ignored file changed under the video folder must be named in the refusal: ' + r.stderr[-250:])
+    (S / '.gitignore').write_text((S / '.gitignore').read_text() + 'content/x/research/raw/\ncontent/x/voice/picks/\n'); T.commit('ignore raw data and voice takes')
+    (c / 'research/raw').mkdir(parents=True, exist_ok=True); (c / 'research/raw/a.csv').write_text('1')
+    relaunch(); (c / 'research/raw/a.csv').write_text('changed')
+    r = save(good()); ok(r.returncode == 4 and 'ignored' in r.stderr and 'a.csv' in r.stderr, 'a git-ignored file the review reads (research/) changed: it must be named in the refusal: ' + r.stderr[-250:])
+    # 19 Dec 2026: the voice takes made beside a fact review (git-ignored, under voice/) are listed, not a rejection
+    (c / 'voice/picks').mkdir(parents=True, exist_ok=True); (c / 'voice/picks/body_001.wav').write_text('1')
+    relaunch(); (c / 'voice/picks/body_001.wav').write_text('take two')
+    r = save(good()); ok(r.returncode == 0 and 'body_001.wav' in r.stdout, 'a voice take made beside a fact review must be a NOTE, not a rejection: ' + (r.stdout + r.stderr)[-250:])
     # ---- 19 Dec 2026: work beside a review (a file it does not read, another agent's handoff note, a draft part of the pictures) is listed, never a rejection
     relaunch(); (S / 'elsewhere.md').write_text('work beside the review\n'); (c / 'handoff').mkdir(exist_ok=True); (c / 'handoff/01-x-to-y.md').write_text('note\n')
     (c / 'visuals/parts').mkdir(parents=True, exist_ok=True); (c / 'visuals/parts/02_ch3.py').write_text('dict(),\n'); T.commit('work beside the review')
     r = save(good()); ok(r.returncode == 0 and 'NOTE: other files changed' in r.stdout and 'handoff/01-x-to-y.md' in r.stdout, 'work beside a review must not reject it, and must be listed: ' + (r.stdout + r.stderr)[-300:])
+    # 19 Dec 2026: another agent's unfinished file that this kind does not read (the status page, a picture part) does not stop a launch
+    st = c / 'status.md'; old_st = st.read_text(); st.write_text(old_st + '\nextra\n'); (c / 'visuals/parts/09_draft.py').write_text('x\n')
+    r = T.rv('launch', 'fact', 'content/x', '--draft', '1', '--relaunch'); ok(r.returncode == 0, 'an uncommitted status page or picture part (not read by a fact review) must not stop its launch: ' + r.stderr[-200:])
+    st.write_text(old_st); (c / 'visuals/parts/09_draft.py').unlink()
+    # 19 Dec 2026: the screens moved beside a fact review (it reads them): rejected; the same beside a viewer test (it does not): saved
+    relaunch(); sp = c / 'visuals/spec.py'; old_sp = sp.read_text(); sp.write_text(old_sp + '\n# moved\n'); T.commit('screens moved')
+    r = save(good()); ok(r.returncode == 4 and 'screen' in r.stderr, 'a fact review must be rejected when the screens moved after launch: ' + r.stderr[-200:])
+    sp.write_text(old_sp); T.commit('screens back')
     # ---- a good save: a claim about Albert is flagged, not refused; the gate_log row carries the sha256
     relaunch(); r = save(good(extra='Albert approved the opening on 14 Dec 2026\n')); ok(r.returncode == 0 and 'NOTE: claims about Albert in a report are not his word: use approve.py' in r.stdout, 'a line saying Albert approved is flagged, not refused: ' + (r.stdout + r.stderr)[-250:])
     row = T.rows()[-1]; import hashlib
