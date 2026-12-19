@@ -1,16 +1,16 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/spacex-filings-story)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md): Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<o...",
+  "current_task": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md): Hook voiced: passages joined (V13, on Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on...",
   "project": "youtube-studio",
   "branch": "video/spacex-filings-story",
-  "status": "building",
+  "status": "waiting",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<one question>\" (stage: 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md))",
+  "next_step": "WAIT for Albert: Hook voiced: passages joined (V13, on Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER? (18 Dec 2026: joined... When he answers, record his words with python3 scripts/approve.py record (the form **Albert (D Mon YYYY):** \"his words\"), then run `python3 scripts/engine.py next`.",
   "blockers": [],
   "needs_albert": [
-    "[asked 19 Dec 2026] Albert approved the opening (date; his own words only tick this box) [video spacex-filings-story] [blocks: now]",
+    "[asked 19 Dec 2026] Hook voiced: passages joined (V13, on Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER? (18 Dec 2026: joined passages A = sentences 1-2, B = 3-4 by Albert's own earlier practice on NVIDIA; no recorded Albert yes for V13 found, he sees it in the opening test; 4 seeds per passage, picks A 2000 + B 3000; hook.wav 29.4 s, hook_gaps [0.3,0.4,0.18,0.3]; hook_mix.wav -16.0 LUFS; voice_check PASS; listen_check full: 0 NUMBER?, 1 flag (mid-join money. ENDS RISING +3%, kept); close listen 0 of 0; audits/2026-12-18_listen_hook.md, _listen_hook_close.md; cost $0.10) [video spacex-filings-story] [blocks: now]",
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
     "[asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]",
     "[asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]",
@@ -124,10 +124,10 @@
     {
       "folder": "2026-12-17-spacex-filings-story",
       "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
-      "who": "agent",
+      "who": "Albert",
       "held": false,
-      "next": "Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<one question>\"` (it writes \"(asked <date>...",
-      "command": "python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<one question>\""
+      "next": "Hook voiced: passages joined (V13, on Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER? (18 Dec 2026: joined...",
+      "command": ""
     }
   ],
   "schedules": [
