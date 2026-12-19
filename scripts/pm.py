@@ -40,7 +40,9 @@ def ask_hygiene(asks, boxes, today):
     seen, texts, dup_ids = {}, {}, set()
     for a in asks:
         v, c = a.get('video', ''), a.get('covers', '')
-        if v and c:
+        # an ask with `stop:` is open BECAUSE of its box (engine.ask_box_warns skips it the same way): a forged tick, or a rounds box his
+        # earlier words ticked that the round limit has opened again for a new decision (19 Dec 2026, the SpaceX viewer test's 8th round)
+        if v and c and not a.get('stop'):
             for b in boxes.get(v, []):
                 if c in b['text'] and b['state'] == 'done' and b.get('recorded'):
                     out['answered_open'].append((a['id'], f"his word is recorded on the box \"{c[:50]}\" ({v}) but the ask is still open: close it: python3 scripts/approve.py close --ask {a['id']} content/{v}")); break

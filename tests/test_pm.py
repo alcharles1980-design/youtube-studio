@@ -32,6 +32,8 @@ d = clean(); d['hygiene'] = pm.ask_hygiene([ASK('a1', video='v', covers='opening
 ok('ask-answered-still-open' not in codes(d), 'a box ticked with no recorded word was counted as answered')
 d = clean(); d['hygiene'] = pm.ask_hygiene([ASK('a1', video='v', covers='opening approved')], {'v': [dict(state='open', text='opening approved', recorded=False)]}, T)
 ok('ask-answered-still-open' not in codes(d), 'an open box was counted as answered')
+d = clean(); d['hygiene'] = pm.ask_hygiene([ASK('a1', video='v', covers='then Albert decides', stop='status-behind-the-work')], {'v': [dict(state='done', text='at most 3 rounds, then Albert decides **Albert (18 Dec 2026):** "yes"', recorded=True)]}, T)
+ok('ask-answered-still-open' not in codes(d), 'an ask with stop: (a rounds box opened again by the round limit) was counted as answered (19 Dec 2026)')
 d = clean(); d['brakes'] = [dict(level='STOP', code='wip-limit', message='3 in production', ask='', listed=False)]
 ok('engine-stop-unlisted' in codes(d, 'REAL'), 'an unlisted STOP is not REAL')
 d = clean(); d['brakes'] = [dict(level='STOP', code='approval-without-words', message='x', ask='a1', listed=True)]
