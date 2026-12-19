@@ -205,9 +205,9 @@ def backlog(stage):   # 28.4 -> 63.0 (2.2x); ~67% within a year; 14.1 cloud; Sta
         d.rectangle((920, 680, 1770, 960), fill=YEL, outline=INK, width=5)
         for k, l in enumerate(['A CONTRACT TO LAND A', 'PAYLOAD ON THE MOON', 'WITH STARSHIP']): txt(d, (950, 730 + k * 78), l, F(ANTON, 60), INK, 'lm')
     axis(d, base, 130, 830); return im
-def launches(stage):    # Q3 2025: 44 launches, Q3 2026: 35
+def launches(stage):    # Q3 2025: 44 launches, Q3 2026: 35. Stage 0 = empty axis; 1 = the 35 bar (said first); 2 = plus the 44 bar ("down from 44")
     im, d = screen(); title(d, 'LAUNCHES IN THE THIRD QUARTER'); sub(d, 'Same quarter, a year apart'); base = 880; px = 520 / 44
-    vbar(d, 420, base, 44, px, 330, YEL, top='44'); label_box(d, 585, base + 26, 'Q3 2025')
+    if stage >= 2: vbar(d, 420, base, 44, px, 330, YEL, top='44'); label_box(d, 585, base + 26, 'Q3 2025')
     if stage >= 1: vbar(d, 1020, base, 35, px, 330, RED, top='35'); label_box(d, 1185, base + 26, 'Q3 2026')
     axis(d, base); return im
 def revsub(stage):    # monthly revenue per consumer subscriber: 83 (Q3 2025), 66 (Q2 2026), 69 (Q3 2026)
@@ -237,7 +237,7 @@ def reuse(stage):    # over 540 of about 650 orbital launches on reused rockets;
     return im
 CH = dict(cots=(cots, 2), starlink_sales=(starlink_sales, 3), starlink_profit=(starlink_profit, 2), rocket_sales=(rocket_sales, 2), two2025=(two2025, 2), group_sales=(group_sales, 2),
           ai_vs_starlink=(ai_vs_starlink, 3), ipo=(ipo, 3), q3=(q3, 2), q3seg=(q3seg, 5), ops9=(ops9, 2), gap=(gap, 3), cash=(cash, 2), perdollar=(perdollar, 3), nine=(nine, 4),
-          backlog=(backlog, 5), launches=(launches, 2), revsub=(revsub, 3), good=(good, 3), reuse=(reuse, 2))
+          backlog=(backlog, 5), launches=(launches, 3), revsub=(revsub, 3), good=(good, 3), reuse=(reuse, 2))
 
 def plate(boxes, ttl=None, subt=None):
     """text boxes: (x, y, w, h, kicker, big_lines, small_lines, fill). Sizes: kicker 34, big 56, small 36 (phone legible)."""
@@ -350,6 +350,16 @@ CH.update(attempts=(attempts, 2), reasons=(reasons, 3), compute=(compute, 2), wo
 def p01_faa(stage):   # Part 1: the FAA's words on Falcon 1's fourth flight (script Chapter 1 last line)
     return plate([(130, 260, 1660, 520, 'FAA, 2008 YEAR IN REVIEW', ['FIRST SUCCESSFUL ORBITAL FLIGHT OF A', 'PRIVATELY DEVELOPED AND OPERATED', 'LIQUID-FUELLED ROCKET'], ['Falcon 1, 28 September 2008'], YEL)], 'FALCON 1 REACHED ORBIT')
 CH.update(p01_faa=(p01_faa, 1))
+
+def p31_note1(stage):   # P31: the 424B4's Note 1 as a document page (the merger of 2 Feb 2026 was a private company's filing note, not a market scene)
+    im, d = screen()
+    d.rectangle((430, 270, 1530, 880), fill=(210, 208, 202)); d.rectangle((414, 254, 1514, 864), fill=WHITE, outline=INK, width=7)
+    txt(d, (470, 284), 'SPACEX 424B4 PROSPECTUS, 11 JUN 2026', F(INTER, 34), RED, sp=2); txt(d, (470, 336), 'NOTE 1', F(ANTON, 56), INK)
+    d.line((470, 452, 1458, 452), fill=INK, width=5)
+    for k in range(9):
+        y = 485 + k * 38; w = 988 - (k * 53 % 260); d.rectangle((470, y, 470 + w, y + 16), fill=(222, 220, 214))
+    return im
+CH.update(p31_note1=(p31_note1, 1))
 
 def lead_risk(stage):   # Part 4 (lead fix): the risk factor's first words, on a plate so it replaces the voting pie cleanly
     return plate([(130, 280, 1660, 420, 'RISK FACTORS, SPACEX 424B4', ['"WE ARE HIGHLY DEPENDENT ON THE', 'CONTINUED SERVICE AND PERFORMANCE', 'OF MR. MUSK"'], [], YEL)], 'ONE OF THE RISKS THE PROSPECTUS LISTS')
