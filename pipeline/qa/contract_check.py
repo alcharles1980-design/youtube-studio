@@ -672,7 +672,13 @@ def check_cold_viewer(v, add, stage):
         r = versions.review_status(v, key); nm = r['file'].name if r['file'] else ''
         if r['state'] == 'none': add('FAIL', f'{key.upper()}: no {what} in audits/ ({how})')
         elif r['state'] not in ('current', 'current-spoken', 'current-accepted'): add('FAIL', f"{key.upper()}: {nm} is {r['state']} (it read script {r['stamp'] or 'unstamped'}; the script now is {r['now']}){': ' + r['note'] if r.get('note') else ''}: a {what} of the current version is needed ({how})")
-        elif r['verdict'] is not True: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
+        elif r['verdict'] is not True:
+            # 19 Dec 2026 (SpaceX, viewer round 8): past the round limit, Albert's recorded yes on the rounds box accepts the work as it stands
+            # (versions.round_check 'accepted', the same answer engine.gate_decision gives); before this, the voice guard refused what he accepted.
+            info = versions.round_check(v, versions.KEY_KIND[key])
+            if info['rounds'] > info['limit'] and info.get('ok') and info.get('accepted'):
+                add('PASS', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}), but Albert accepted the work as it stands after {info['rounds']} rounds (his recorded word on the rounds box)")
+            else: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
         else:
             saved, why = versions.tool_saved(v, versions.KEY_KIND[key], r['file'])
             if saved: add('PASS', f"{key.upper()}: {nm} is a current pass ({r['verdict_note']})")
