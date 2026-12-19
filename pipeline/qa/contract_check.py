@@ -17,6 +17,9 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   render  PICTURES  one picture-plan entry for every paragraph after the hook; no paragraph has more steps than sentences
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
+          NOTE-SCREEN (19 Dec 2026, PILOT_LESSONS 83; WARN only until its false-positive rate is known) a script picture note that says an item is "not drawn"
+                    while its number is on screen, an on-screen figure the note and the words never give, a note figure not on screen
+                    (pipeline/qa/note_screen.py, which has the detail; a FAIL there shows here as a WARN)
           HOLDS     a picture held into a chapter break, estimated from the plan and the timings before filming
                     (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 4.5 s+ into a break, WARN 3.5 s+; WARN 8 s+ elsewhere
           LISTEN-BODY (17 Dec 2026, PILOT_LESSONS 79) the body's listen-back is SAVED: audits/*_listen_body.md (full pass) and, when the body
@@ -545,6 +548,22 @@ def check_pictures(v, spoken, raw, add):
                 add('FAIL', f'QUOTES: the quote card in paragraph {i + hook} shows "{(m.group(1) or m.group(2))[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
 
 
+def check_note_screen(v, add):
+    """NOTE-SCREEN (PILOT_LESSONS 83; 19 Dec 2026): the picture notes in script.md against the text the picture plan draws (pipeline/qa/note_screen.py).
+    Run as a WARN, not a FAIL, until it has been measured on more videos: its FAIL lines show here as WARN, its WARN lines as a note."""
+    import note_screen
+    f = v / 'visuals/spec.py'
+    if not f.exists(): return
+    try:
+        spoken, _, _ = read_script(v / 'script.md'); spec = runpy.run_path(str(f))
+        res = note_screen.analyse(spoken, spec, spec.get('HOOK_PARAGRAPHS', 0))
+    except Exception as e: add('WARN', f'NOTE-SCREEN: could not run: {type(e).__name__}: {str(e)[:100]}'); return
+    bad = [r for r in res if r[0] == 'FAIL']
+    for _, p, m in bad[:12]: add('WARN', f'NOTE-SCREEN: p{p}: {m}')
+    if len(bad) > 12: add('WARN', f'NOTE-SCREEN: and {len(bad) - 12} more: python3 pipeline/qa/note_screen.py content/{v.name}')
+    if not bad: add('PASS', 'NOTE-SCREEN: no picture note says "not drawn" for a figure that is drawn, and every figure drawn is in the note or the words')
+
+
 def check_plan_holds(v, add):
     """HOLDS (PILOT_LESSONS 71, P20; 16 Dec 2026): a picture held into a chapter break, estimated from the plan and the voice timings
     before any filming (pipeline/qa/plan_holds.py): FAIL at 4.5 s+ into a break, WARN at 3.5 s+; WARN at 8 s+ anywhere else."""
@@ -826,7 +845,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

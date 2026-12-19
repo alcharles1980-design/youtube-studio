@@ -148,7 +148,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (PILOT_LESSONS 81 -> his note times are VIDEO times: map them with at_time.py (at_time))
 - [ ] **showrunner** PILOT_LESSONS 81 -> his note times mapped with at_time.py, map saved in audits/ with his notes (at_time); no check reads it, so it is a box
 - [ ] **art-director** PILOT_LESSONS 82 -> no drawn frame shows at a scene start or on a cover (border_check)
-- [ ] **scriptwriter** PILOT_LESSONS 83 -> picture notes match the screens before a viewer test (no check)
+- [ ] **scriptwriter** PILOT_LESSONS 83 -> picture notes match the screens before a viewer test (note_screen)
 - [ ] **showrunner** PILOT_LESSONS 84 -> his accept on the rounds box lets the voice stage move (no check)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
