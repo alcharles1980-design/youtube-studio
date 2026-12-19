@@ -121,6 +121,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-18 · make a rule change in its own worktree while a review runs: review.py save rejects a review when another file in the video worktree changed _(rule/five-review-rounds, unknown)_
 - 2026-12-18 · his yes on the gate-4 rounds box blocked the never-run viewer test: a decision on one review kind must not close another kind of the same section _(fix/accept-scope-and-live-handover, unknown)_
 - 2026-12-18 · after the round limit, every one-line fix made the scorecard stale and the voice gate demanded another scored round: acceptance must be honoured by the gate, with a current fact review as the guard _(fix/scorecard-honours-acceptance, unknown)_
+- 2026-12-19 · a push-per-step rule plus a check run on every branch push used ~1,090 Actions minutes in two days on a private repo: check where a new frequent action triggers paid work before adopting it _(ops/actions-minutes, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

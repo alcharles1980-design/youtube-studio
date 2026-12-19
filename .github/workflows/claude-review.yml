@@ -2,9 +2,12 @@
 # Needs the repo secret ANTHROPIC_API_KEY (API usage is billed per review).
 # Copy this file into a project repo's .github/workflows/ to switch it on.
 name: claude-review
+# Switched off (Albert, 19 Dec 2026 02:16 ET, "Lets do option 1 and 2"): no ANTHROPIC_API_KEY is set, so every run only printed "no review
+# happened" and used Actions minutes. It runs only when started by hand now; to switch it back on, restore the pull_request trigger below and add the key.
 on:
-  pull_request:
-    types: [opened, synchronize]
+  workflow_dispatch:
+#  pull_request:
+#    types: [opened, synchronize]
 jobs:
   review:
     runs-on: ubuntu-latest
