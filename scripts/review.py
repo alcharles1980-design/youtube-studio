@@ -511,13 +511,14 @@ def save(kind, folder, args=None):
         changed |= {p for p in dg.stdout.splitlines() if p and not ok(p)}
     # 19 Dec 2026 (Albert: "comprehensively review these processes and optimize them"): reviews and production now run side by side, so only a
     # change to what a review READS rejects it: the video's files that this kind reads (text files and research/ for every kind; visuals/
-    # (not visuals/parts/, drafts until joined) and voice/ for the pictures and opening reviews; the package for compliance), the rule
+    # (not visuals/parts/, drafts until joined) for the fact, pictures, opening and compliance reviews, voice/ for pictures and opening, the
+    # package for compliance), the rule
     # pages (channel/) and the review prompts and checks (pipeline/qa/). Anything else (memory/, evals/, learning/, sessions/, the
     # board, another video's folder, the scripts) is listed as a NOTE and does not reject. The script, ledger and screens are pinned by the stamp.
     vid = rel(folder) + '/'
     text_reads = ('script.md', 'claims.yaml', 'brief.md', 'outline.md', 'metadata.json', 'research/')
-    reads = {'pictures': text_reads + ('visuals/', 'voice/'), 'opening': text_reads + ('visuals/', 'voice/'),
-             'compliance': text_reads + ('packaging.md', 'thumbnail/', 'visuals/')}.get(kind, text_reads)
+    reads = {'pictures': text_reads + ('visuals/', 'voice/'), 'opening': text_reads + ('visuals/', 'voice/'), 'fact': text_reads + ('visuals/',),
+             'compliance': text_reads + ('packaging.md', 'thumbnail/', 'visuals/')}.get(kind, text_reads)      # a fact review reads the screen text too
     guarded = lambda p: (p.startswith(vid) and p[len(vid):].startswith(reads) and not p.startswith(vid + 'visuals/parts/')) or p.startswith(('channel/', 'pipeline/qa/'))
     others = sorted(p for p in changed if not guarded(p)); changed = {p for p in changed if guarded(p)}
     if changed: reject(rec, rpath, 'something this review reads changed since launch (the video\'s files, channel/ or pipeline/qa/, in the working tree or in a commit): ' + ', '.join(sorted(changed)[:6]) + (' ...' if len(changed) > 6 else '') + '. A reviewer writes its report and nothing else; launch it again on the current files.', folder)
