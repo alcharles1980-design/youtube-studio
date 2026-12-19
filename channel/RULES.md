@@ -158,3 +158,11 @@ From Albert's notes on the SpaceX full video v1 (his exact words: memory/CORRECT
 - **The benchmark is the NVIDIA full video v2:** its picture density and pace (about 26 changes a minute on the fixed pace check) are the bar.
 - Where it is checked: the scriptwriter's context check and the cold review (every number has its context); the art-director's checks
   (infographic on every step, no blank page); the pace check on the pictures pack before filming; the pictures review.
+
+## R16 Every financial number is followed by its summary: what it means and why it matters (Albert, 19 Dec 2026, 18:01 ET; a standing rule for all videos)
+His exact words: memory/CORRECTIONS.md (19 Dec 2026, 18:01 ET).
+- After a financial figure (or a short run of related figures), the narration says in one plain sentence **what this means** and **why it is important**
+  to the story, for a viewer with no finance background. No figure is left without it.
+- On screen, the same summary appears as a short line on the card or chart (for example "MEANS: building costs more than the business earns").
+- Where it is checked: the scriptwriter's linters and the cold review (a financial number with no summary sentence next to it is REAL); the
+  pictures review (a figure card with no meaning line); R15 covers context, R16 the summary.

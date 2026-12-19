@@ -157,6 +157,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **art-director** PILOT_LESSONS 89 -> something to read on every screen, no blank pages (info_check)
 - [ ] **scriptwriter** PILOT_LESSONS 90 -> every number with its context, in plain words (no check)
 - [ ] **art-director** PILOT_LESSONS 91 -> picture pace at the NVIDIA bar, checked on the pack (no check)
+- [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (no check)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
 - [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
