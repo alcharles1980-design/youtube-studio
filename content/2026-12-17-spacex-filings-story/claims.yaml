@@ -605,8 +605,8 @@ claims:
   note: 6.0 + 6.0 + 2.5 + 3.5 = 18.0 billion (filing figures added; the sum is trivially checkable).
 - id: c47
   fact: SpaceX bought Cursor (Anysphere) on 14 Aug 2026 at an implied equity value of 60 billion dollars, paid in SpaceX shares (389,289,254 shares to holders).
-  says: []
-  used_in: [outline]
+  says: ["a maker of AI coding software it bought in August with its own shares"]
+  used_in: [script]
   value: 60000000000
   unit: USD
   as_of: '2026-08-14'
@@ -616,7 +616,7 @@ claims:
   quote: converted into the right to receive an aggregate of 389,289,254 shares of the Company’s Class A common stock, based on an implied equity value of Cursor of $60.0 billion
   retrieved: '2026-12-17'
   saved: research/sources/spacex-2026-08-14-8k.txt
-  note: 'Q3 release: GAAP purchase consideration $42.5bn; $23.4bn of equity awards for later service; Cursor added $608m of revenue to 30 Sep. Say "valued at 60 billion" (implied), not "paid 60 billion in cash".'
+  note: 'Q3 release: GAAP purchase consideration $42.5bn; $23.4bn of equity awards for later service; Cursor added $608m of revenue to 30 Sep. Say "valued at 60 billion" (implied), not "paid 60 billion in cash". Spoken "a maker of AI coding software" rests on the 424B4 (Business, Collaboration with Cursor; saved research/sources/spacex-2026-06-12-424b4.txt lines 8110-8113): "Cursor develops and operates an AI-native integrated development environment that enables professional software developers and engineering teams to write, edit, review, and refactor code using LLM-powered agents and workflows integrated via its proprietary model harness."'
 - id: c48
   fact: Board special committee to weigh a combination with Tesla, announced on the 20 Oct 2026 earnings call (10-Q); Tesla's board formed one too.
   says: ["on 20 October 2026, SpaceX announced that its board had set up a special committee to look at combining with Tesla"]
@@ -1810,8 +1810,8 @@ claims:
   note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line holds: c132 (subscriptions, data licensing, API access to Grok) plus cloud compute and Cursor; the drivers are c140. The 10-Q gives no split inside this line (cloud vs Cursor vs Grok): never put a figure on cloud alone.'
 - id: c140
   fact: SpaceX's own reason for Q3 2026 AI (SI) sales growth - mainly new cloud services agreements coming into use, the Cursor acquisition, and more use of Grok. No figure.
-  says: []
-  used_in: [outline]
+  says: ["SpaceX puts that mainly down to renting computing power to AI firms such as Anthropic, and to more use of Grok", "It also points to Cursor"]
+  used_in: [script]
   as_of: '2026-09-30'
   source: SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), SI Business Highlights
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
@@ -1823,8 +1823,8 @@ claims:
   note: 'The Q3 release and the Q3 10-Q do not name the cloud customers. The counterparty named in a filing is Anthropic (c141, prospectus, May 2026). Saying "Anthropic among them" joins the two filings: true (the Anthropic agreements ramped from May-June 2026 and run to May 2029) but the Q3 documents do not say which agreements were "new" in Q3 - say "renting computing power to other AI companies, such as Anthropic", not "Anthropic drove the growth".'
 - id: c141
   fact: In May 2026 SpaceX (through xAI) signed Cloud Services Agreements with Anthropic PBC giving it compute capacity at COLOSSUS and COLOSSUS II; Anthropic agreed to pay 1.25bn dollars a month through May 2029 (reduced fee during the May-June 2026 ramp); after the first three months either side may end the agreements on 90 days' notice.
-  says: []
-  used_in: [outline]
+  says: ["AI firms such as Anthropic"]
+  used_in: [script]
   value: 1250000000
   unit: USD a month
   as_of: '2026-05-03'
@@ -1838,8 +1838,8 @@ claims:
   note: 'Same passage (424B4 lines 1185-1190): "Pursuant to these agreements, the customer has agreed to pay us $1.25 billion per month through May 2029, with capacity ramping in May and June 2026 at a reduced fee. After the initial three-month period, the agreements may be terminated by either party upon 90 days’ notice." Financial statements note (line 19197): "On May 3, 2026, the Company entered into a cloud services agreement with Anthropic PBC". Say it plainly and neutrally, with the notice term beside the money: the 1.25bn a month is not guaranteed to May 2029. Do not multiply it out to a contract total (the filing gives none and either side can end it). Disclosure for the fact-checker: this row was written by an Anthropic model; the wording is the filing''s own.'
 - id: c142
   fact: EchoStar spectrum purchase (AWS-4, H-Block and AWS-3 licences for Starlink) - total price about 19.6bn dollars, about 11.1bn of it in SpaceX shares (about 261.8m Class A shares at a fixed 42.40 dollars) and up to 8.5bn by paying off EchoStar debt. Agreed 7 Sep 2025, amended 5 Nov 2025; FCC approved 12 May 2026; licences held in a trust since 22 May 2026.
-  says: []
-  used_in: [outline]
+  says: ["from EchoStar, paid for mostly in its own shares"]
+  used_in: [script]
   value: 19600000000
   unit: USD
   as_of: '2026-09-30'
@@ -1853,8 +1853,8 @@ claims:
   note: 'Same 10-Q (Notes, Spectrum Transactions): "On September 7, 2025, the Company entered into a License Purchase Agreement ... with Spectrum Business Trust 2025-1, a Nevada Business Trust (“Trust”) and EchoStar Corporation"; "The Spectrum Transaction was approved by the Federal Communications Commission (“FCC”) on May 12, 2026, and the Spectrum Transfer Closing occurred on May 22, 2026." Payments to the trust so far: 856m at 30 Sep 2026. Never speak "19.6 billion" next to the hook''s capital-spending 19.6bn (c71): a different number with the same digits (story-editor audit). Closing date: c143.'
 - id: c143
   fact: SpaceX assumes the EchoStar spectrum purchase closes on 30 Nov 2027 (and in no case later than 30 Nov 2028, when it may owe 827m dollars more). A planning assumption in the filing, not a promise. Date row, no value.
-  says: []
-  used_in: [outline]
+  says: ["Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares"]
+  used_in: [script]
   as_of: '2027-11-30'
   source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), MD&A, Material Cash Commitments - Spectrum Transaction
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
@@ -1866,8 +1866,8 @@ claims:
   note: 'Next sentence: "The Company may need to make additional payments totaling $827 million if the Spectrum Acquisition Closing occurs at November 30, 2028." The credit agreement runs "through at least November 30, 2027, but in no event later than November 30, 2028". Say "SpaceX expects it to close by the end of November 2027" or "by its own assumption"; the as_of is the assumed future date.'
 - id: c144
   fact: Starlink sells to businesses ("Enterprise Solutions") across industries including construction, farming, retail, telecom, hospitality, aviation (airlines), maritime (ships) and land mobility; named customers include United Airlines, Carnival, Maersk and John Deere.
-  says: []
-  used_in: [outline]
+  says: ["Besides homes, it sells to airlines, shipping firms, other businesses and governments"]
+  used_in: [script]
   as_of: '2026-06-11'
   source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Business, Connectivity, Enterprise Solutions
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
@@ -1878,8 +1878,8 @@ claims:
   note: 'The sentence opens "We offer Starlink’s high-speed," (the saved text breaks "high-speed" across a line, so the quote starts after it). Same section (crosses a page break, so in the note): "Our enterprise customers include companies such as United Airlines, Carnival, Maersk, and John Deere, among others." Q3 release: "reaching over 3,800 aircraft equipped with Starlink as of" 30 Sep 2026 (line 502). Q2 release: "signed a major agreement with American Airlines". Size of the line: c136.'
 - id: c145
   fact: Starlink sells to governments ("Government Solutions") - e.g. FEMA, NOAA, and the governments of the Philippines, Jamaica and Ecuador - and, separately, runs Starshield, a secure network built for US government and national security customers.
-  says: []
-  used_in: [outline]
+  says: ["other businesses and governments"]
+  used_in: [script]
   as_of: '2026-06-11'
   source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Business, Connectivity, Government Solutions
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
@@ -1890,8 +1890,8 @@ claims:
   note: 'Same passage: "Separately with Starshield, we have leveraged our commercial LEO satellite constellation engineering learnings and operational experiences to develop a secure, dedicated satellite network designed specifically for United States Government customers and national security applications." Starshield contracts: c149.'
 - id: c146
   fact: Starlink Mobile - satellite service to ordinary phones, sold through mobile carriers (T-Mobile in the US and about 30 operators on six continents); SpaceX charges the carriers a fixed fee or a fee per mobile user, usually passed on to the customer as an add-on.
-  says: []
-  used_in: [outline]
+  says: ["reaches ordinary phones through carriers such as T-Mobile"]
+  used_in: [script]
   as_of: '2026-06-11'
   source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Business, Connectivity, Starlink Mobile
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
