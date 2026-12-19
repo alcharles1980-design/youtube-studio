@@ -21,7 +21,7 @@ Status: building
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
-Next step: python3 scripts/review.py launch fact content/2026-12-17-spacex-filings-story --draft 3o (screens changed) and the pictures review with the hook and chapter-break sheets, in parallel with the body voice
+Next step: full fact review of draft 3p and pictures review round 2 (changed entries 3,4,6,7,11,12,15,16,17,25,28,30,32,33,35,38,44-47,51,53,55-57 and all 8 breaks), in parallel
 Objective: build a faceless YouTube channel business
 Current task: SpaceX video: opening v1 with Albert
 (Notes that the engine cannot tell the next AI: facts about the subject, what a reviewer found, what must not be done. Everything above this heading is rewritten by `python3 scripts/state.py write` from the status page; where the two disagree, the status page wins.)
