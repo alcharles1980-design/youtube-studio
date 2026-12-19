@@ -133,8 +133,8 @@ _PART_01 = [
    [CV('p01_faa', 0, frac=0.3), stamp('AT THE FOURTH TRY', 'red', 130, 850, -2, frac=0.75), src('Source: FAA, 2008 Year in Review')],
  ]),
  # 12 Ch2 start, 2 sentences: payslip, then NASA offers work
- dict(bg=CH('payslip', 0), cam=NOCAM, chapter=(2, CH_TITLES[2]), steps=[
-   [card('REACHING ORBIT ONCE', "DOESN'T PAY WAGES", 110, 300, frac=0.45), src('Source: NASA SP-2014-617, chapter 6')],
+ dict(bg=P, cam=NOCAM, chapter=(2, CH_TITLES[2]), steps=[
+   [CV('payslip', 0, 0.2), card('REACHING ORBIT ONCE', "DOESN'T PAY WAGES", 110, 300, frac=0.45), src('Source: NASA SP-2014-617, chapter 6')],
    [card('ONLY MONTHS LATER', 'NASA OFFERS WORK', 110, 300), stamp('REGULAR WORK PAYS', 'red', 1000, 650, 3, frac=0.5)],
  ]),
  # 13 contract card, 23 Dec 2008, $1.6 billion, 12 flights
@@ -203,10 +203,10 @@ _PART_02 = [
  # 21 / p25: the growth chart begins
  dict(bg=CH('starlink_sales', 0), cam=NOCAM, steps=[
    [stamp('GROWING FAST', 'ink', x=110, y=300, r=-3), src('Source: SpaceX 424B4 (11 Jun 2026); our sum')],
-   [CV('starlink_sales', 1, 0.45), CV('starlink_sales', 2, 0.82), stamp('2.9x, OUR ARITHMETIC', 'red', x=110, y=430, r=-3, frac=0.92)]]),
+   [CV('starlink_sales', 1, 0.45), CV('starlink_sales', 2, 0.82)]]),
  # 22 / p26: profit bars, then the rocket business's sales beside them
  dict(bg=CH('starlink_profit', 0), cam=NOCAM, steps=[
-   [stamp('FASTER THAN SALES', 'ink', x=1180, y=250, r=-3, frac=0.05), card('STARLINK, 2025', 'MADE $4.4 BILLION', 420, 700, frac=0.55), src(_p02_424)],
+   [stamp('FASTER THAN SALES', 'ink', x=1180, y=250, r=-3, frac=0.05), stamp('SALES 2.9x IN TWO YEARS, OUR ARITHMETIC', 'red', x=1070, y=345, r=-3, frac=0.1), card('STARLINK, 2025', 'MADE $4.4 BILLION', 420, 700, frac=0.55), src(_p02_424)],
    [CV('starlink_profit', 1, 0.1), stamp('MORE THAN ALL ROCKET SALES', 'red', x=1000, y=860, r=-2, frac=0.5)]]),
  # 23 / p27: world map, launch arcs
  dict(bg='world_map_arcs', cam=SLOW, steps=[
@@ -223,8 +223,8 @@ _PART_02 = [
    [card('OUR READING', 'SATELLITE INTERNET', 900, 180, frac=0.1)],
    [CV('two2025', 1), card('OUR READING', 'SATELLITE INTERNET', 900, 180, frac=0.12), stamp('IN 2025, THE ROCKETS LOST MONEY', 'red', x=900, y=520, r=-2, frac=0.45)]]),
  # 26 / p30: chapter 4; the prospectus lands; a third block
- dict(bg=CH('doc', 3), cam=NOCAM, chapter=(4, CH_TITLES[4]), steps=[
-   [card('PUBLISHED, JUNE 2026', 'PROSPECTUS', 1330, 90, frac=0.15), src(SRC_424, 0.15), stamp('FILED BEFORE SELLING SHARES', 'ink', x=900, y=470, r=-3, frac=0.5),
+ dict(bg=P, cam=NOCAM, chapter=(4, CH_TITLES[4]), steps=[
+   [CV('doc', 3, 0.12), card('PUBLISHED, JUNE 2026', 'PROSPECTUS', 1330, 90, frac=0.15), src(SRC_424, 0.15), stamp('FILED BEFORE SELLING SHARES', 'ink', x=900, y=470, r=-3, frac=0.5),
     blocks(['ROCKETS', 'STARLINK'], 0.78)],
    [blocks(['ROCKETS', 'STARLINK', 'AI']), stamp('A THIRD BUSINESS', 'red', x=500, y=860, r=-3, frac=0.3)]]),
  # 27 / p31: the merger
@@ -276,9 +276,9 @@ _PART_03 = [
  dict(bg=CH('q3', 0), cam=NOCAM, steps=[
    [src('Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3'),
     CV('q3', 1, 0.1),
-    CV('q3seg', 0, 0.5),
-    CV('q3seg', 1, 0.8)],
-   [CV('q3seg', 2, 0.04),
+    stamp('AI GREW FASTEST', 'red', x=1360, y=240, r=-3, frac=0.6)],
+   [CV('q3seg', 0, 0.02),
+    CV('q3seg', 2, 0.04),
     CV('q3seg', 3, 0.3),
     CV('q3seg', 4, 0.68),
     src('Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3. The two Starlink lines together include $0.77B of dish kits (not split)')],
@@ -334,7 +334,7 @@ _PART_03 = [
  dict(bg='factory_cranes', cam=SLOW, chapter=(6, CH_TITLES[6]), steps=[
    [src('Source: SpaceX Q3 2026 10-Q and release; our sums'),
     tag('JANUARY TO SEPTEMBER 2026', 'SALES + SPENDING', 150, 250, frac=0.6)],
-   [stamp('ALMOST DOUBLED: +97%', 'red', x=130, y=400, r=-2, frac=0.2),
+   [stamp('ALMOST DOUBLED: +97%', 'red', x=130, y=400, r=-2, frac=0.47),
     CV('nine', 1, 0.45)],
    [CV('nine', 2)],
  ]),
@@ -426,8 +426,8 @@ _PART_04 = [
    [card('QUESTION 1', 'WHO IS CUSTOMER B?', 110, 250, frac=0.1), card('QUESTION 2', 'HOW IS THE SHARE-SALE MONEY SPLIT?', 110, 465, frac=0.45), card('QUESTION 3', 'WHICH TERMS, BEYOND PRICE, STOPPED A TESLA COMBINATION?', 110, 725, frac=0.75), src('Source: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026); 8-K 7 Dec 2026')],
  ]),
  # 53 = p57 (PAYOFF) "So who has paid for SpaceX?" / founder + private / "After that came the millions paying for Starlink." / "Since June 2026 ... shareholders ... bonds." / "With building now running ahead ..."
- dict(bg=CH('payers', 0), cam=NOCAM, chapter=(0, 'THE PAYOFF'), steps=[
-   [kin('SO WHO HAS PAID FOR SPACEX?', 0.7), src('Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums')],
+ dict(bg=P, cam=NOCAM, chapter=(0, 'THE PAYOFF'), steps=[
+   [CV('payers', 0, 0.35), kin('SO WHO HAS PAID FOR SPACEX?', 0.7), src('Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums')],
    [stamp('PRIVATE MONEY, THEN NASA', 'ink', 900, 200, -2, frac=0.2), CV('payers', 1, 0.55)],
    [CV('payers', 2)],
    [CV('payers', 3, 0.1), stamp('BONDS: $25B, 26 JUN 2026', 'ink', 130, 235, -2, frac=0.75)],

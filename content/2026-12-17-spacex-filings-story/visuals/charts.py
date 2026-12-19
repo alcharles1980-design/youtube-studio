@@ -121,17 +121,16 @@ def q3(stage):    # Q3 2026 sales 14.6 (14.575) up 161% from 5.6
         vbar(d, 1020, base, 14.575, px, 330, RED, top='$14.6B'); label_box(d, 1185, base + 26, '2026')
         txt(d, (1440, 470), '+161%', F(ANTON, 150), RED, 'la'); txt(d, (1440, 672), 'ALL SALES, OUR SUM', F(INTER, 32), GREY, 'la')
     axis(d, base, 130, 1790); return im
-def q3seg(stage):    # Q3 2026: stage 0 the three bars; 1 + AI GREW FASTEST; 2 + rockets' clause; 3 + Starlink's; 4 + AI's (type >= 4% of the frame; the dish-kit footnote is in the source line, c137)
+def q3seg(stage):    # Q3 2026: stage 0 the three bars; 1 same as 0 (spare); 2 + rockets' clause; 3 + Starlink's; 4 + AI's (type >= 4% of the frame; the dish-kit footnote is in the source line, c137)
     im, d = screen(); title(d, 'SALES BY BUSINESS, JULY TO SEPTEMBER 2026'); sub(d, 'Share of $14.6B, drawn to scale'); px = 800 / 52; x0 = 350; bh = 70
     ys = (225, 465, 735)   # AI, STARLINK, ROCKETS (bar tops)
     rows = [('AI', 52, '52%', RED, ys[0]), ('STARLINK', 36, '36%', YEL, ys[1]), ('ROCKETS', 12, '12%', WHITE, ys[2])]
     for n, v, t, col, y in rows:
         txt(d, (x0 - 24, y + bh / 2), n, F(ANTON, 58), INK, 'rm'); hbar(d, x0, y, v, px, bh, col, t, size=60)
-    if stage >= 1: txt(d, (x0 + 52 * px + 190, ys[0] + bh / 2), 'GREW FASTEST', F(ANTON, 56), RED, 'lm')
     L = x0 + 18; f = F(INTER, 44)
-    if stage >= 2: txt(d, (L, ys[2] + bh + 14), 'LAUNCHES $1.13B + GOVERNMENT PROGRAMMES $0.64B', f, INK)
+    if stage >= 2: txt(d, (L, ys[2] + bh + 14), 'LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B', f, INK)
     if stage >= 3:
-        txt(d, (L, ys[1] + bh + 14), 'CONSUMER $3.1B', f, INK); txt(d, (L, ys[1] + bh + 66), 'BUSINESS, GOVERNMENT, PHONES $2.1B', f, INK)
+        txt(d, (L, ys[1] + bh + 14), 'CONSUMER $3.1B', f, INK); txt(d, (L, ys[1] + bh + 66), 'BUSINESS, GOVERNMENT, PHONE SERVICE $2.1B', f, INK)
     if stage >= 4:
         txt(d, (L, ys[0] + bh + 14), 'ADS ON X $0.54B', f, INK); txt(d, (L, ys[0] + bh + 66), 'COMPUTING, SUBSCRIPTIONS, GROK, CURSOR $7.0B', f, INK)
     d.line((x0, 205, x0, 975), fill=INK, width=7); return im
@@ -285,9 +284,9 @@ def customer_b(stage):   # the 10-Q's "Customer B": a faceless silhouette (ours,
 def doc(stage):   # a public document page (R6: a card, no drawn person; also the page alone for scenes that were offices). 0 424B4 Corporate Information; 1 424B4 cover + risk factors; 2 NASA history ch.5; 3 424B4 summary; 4 risk page (10-Q); 5 committee page (10-Q)
     im, d = screen()
     kick, head, sub2 = [('SPACEX 424B4 PROSPECTUS, 11 JUN 2026', 'CORPORATE INFORMATION', ''), ('SPACEX 424B4 PROSPECTUS, 11 JUN 2026', 'COVER PAGE AND RISK FACTORS', ''), ('NASA SP-2014-617', 'COMMERCIAL ORBITAL TRANSPORTATION SERVICES', 'CHAPTER 5'),
-                        ('SPACEX 424B4 PROSPECTUS, 11 JUN 2026', 'PROSPECTUS SUMMARY', ''), ('SPACEX 10-Q, Q3 2026', 'CONCENTRATION OF RISK', ''), ('SPACEX 10-Q, Q3 2026', 'NOTES TO THE FINANCIAL STATEMENTS', '')][stage]
+                        ('SPACEX 424B4 PROSPECTUS, 11 JUN 2026', 'PROSPECTUS SUMMARY', ''), ('SPACEX 10-Q, Q3 2026', 'CONCENTRATION OF RISK', ''), ('SPACEX 10-Q, Q3 2026', "MANAGEMENT'S DISCUSSION AND ANALYSIS", '')][stage]
     d.rectangle((430, 270, 1530, 880), fill=(210, 208, 202)); d.rectangle((414, 254, 1514, 864), fill=WHITE, outline=INK, width=7)
-    txt(d, (470, 284), kick, F(INTER, 34), RED, sp=2); txt(d, (470, 336), head, F(ANTON, 56 if stage != 2 else 44), INK)
+    txt(d, (470, 284), kick, F(INTER, 34), RED, sp=2); txt(d, (470, 336), head, F(ANTON, 56 if stage not in (2, 5) else 44), INK)
     if sub2: txt(d, (470, 405), sub2, F(INTER, 32), GREY)
     d.line((470, 452, 1458, 452), fill=INK, width=5)
     if stage == 4: d.line((446, 254, 446, 864), fill=RED, width=10)
@@ -317,10 +316,12 @@ def orbit_plan(stage):   # P49 S3: the satellite as a plan, dashed, and a 2026 t
     return im
 def payslip(stage):   # P16: a payslip and a contract as documents (no figures)
     im, d = screen()
-    for x0, kick, k2 in ((960, 'PAYSLIP', 'WAGES'), (1420, 'NASA CONTRACT', 'COTS, 2006')):
+    for x0, kick, k2 in ((960, 'PAYSLIP', 'WAGES'), (1420, 'NASA CONTRACT', 'CARGO FLIGHTS, DEC 2008')):
         d.rectangle((x0 + 16, 216, x0 + 436, 876), fill=(210, 208, 202)); d.rectangle((x0, 200, x0 + 420, 860), fill=WHITE, outline=INK, width=7)
-        txt(d, (x0 + 34, 236), kick, F(ANTON, 52), RED); txt(d, (x0 + 34, 306), k2, F(INTER, 30), GREY); d.line((x0 + 34, 352, x0 + 386, 352), fill=INK, width=5)
-        for k in range(11): d.rectangle((x0 + 34, 390 + k * 40, x0 + 34 + 352 - (k * 61 % 130), 404 + k * 40), fill=(222, 220, 214))
+        txt(d, (x0 + 34, 236), kick, F(ANTON, 52), RED)
+        for j, part in enumerate(k2.split(', ', 1) if ',' in k2 else [k2]): txt(d, (x0 + 34, 304 + j * 40), part + (',' if j == 0 and ',' in k2 else ''), F(INTER, 30), GREY)
+        d.line((x0 + 34, 392, x0 + 386, 392), fill=INK, width=5)
+        for k in range(10): d.rectangle((x0 + 34, 420 + k * 40, x0 + 34 + 352 - (k * 61 % 130), 434 + k * 40), fill=(222, 220, 214))
     return im
 def calendar(stage):   # P58: a wall-calendar page, no dates drawn
     im, d = screen(); x0, y0, w_, h_ = 460, 250, 1000, 700
