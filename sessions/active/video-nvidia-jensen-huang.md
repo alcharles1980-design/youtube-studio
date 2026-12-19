@@ -6,20 +6,20 @@ Branch: video/nvidia-jensen-huang
 Status: blocked
 
 ## Next step
-- HELD by a STOP: 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
+- HELD by a STOP: 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
 
 ## This video (from its status.md through scripts/engine.py)
-- 2026-12-14-nvidia-jensen-huang: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_che...
-- (other videos: 2; `python3 scripts/state.py show`)
+- 2026-12-14-nvidia-jensen-huang: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_che...
+- (other videos: 1; `python3 scripts/state.py show`)
 
 ## Blockers / needs Albert (this video first; what blocks work now first)
 - [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
 - [not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? [video nvidia-jensen-huang] [blocks: now]
 - [not asked yet; raised 17 Dec 2026] (nvidia-pictures-rounds) The NVIDIA video’s pictures had four review rounds (16, 13, 5 and 9 problems found) where our rule allows three. Do you accept the pictures as you saw them in full video v2, or do you want one more review round? -> clears a STOP on nvidia-jensen-huang: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video nvidia-jensen-huang] [blocks: now]
-- (+87 more: ops/asks.yaml)
+- (+89 more: ops/asks.yaml)
 
 ## STOP brakes (python3 scripts/engine.py check)
-- 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the...
+- 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the...
 
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 

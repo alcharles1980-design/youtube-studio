@@ -44,13 +44,18 @@ with tempfile.TemporaryDirectory() as d:
     # ---- 15. another video's status page does not clear this one
     other = video('2026-01-05-other', hook + body)
     rc, out = run('p', lines, '--status', other / 'status.md', '--timeout', '1800'); expect(rc != 0 and "not this video's own status page" in out, f'another video\'s status page was accepted: {out[-300:]}')
-    # ---- 3. above $1 only a RECORDED approval passes, and it must hold up under approve.py's own check (G14); budgets cap many small launches (G15)
+    # ---- 19 Dec 2026 (Albert, 05:02 ET: "Update the limit to $3 going forward"): the limit is ops/engine.json run_limit_usd, $3 in this repo
+    import spend_guard
+    expect(abs(spend_guard.LIMIT - 3) < 1e-9 and json.load(open(ROOT / 'ops/engine.json')).get('run_limit_usd') == 3, f'the per-run limit is not $3 from ops/engine.json: {spend_guard.LIMIT}')
+    expect(lj.check_money(lj.costs(139, 1, 5400, 4), '', 5400, 'zz-no-such-video', rows=[], spent=(0.0, 0.0, 5.0, 40.0)) is None, 'a $2.40 round must go ahead without asking under the $3 limit')
+    expect('REFUSED' in (lj.check_money(lj.costs(139, 1, 7200, 4), '', 7200, 'zz-no-such-video', rows=[], spent=(0.0, 0.0, 5.0, 40.0)) or ''), 'a $3.20 round must still need a recorded approval')
+    # ---- 3. above the limit (here $1, the scratch repo's) only a RECORDED approval passes, and it must hold up under approve.py's own check (G14); budgets cap many small launches (G15)
     # Everything here runs in a SCRATCH COPY of the repo (its own memory/APPROVALS.md, sessions/costs.csv and ops/engine.json): no environment variable or flag can swap a ledger.
     import shutil
     S = d / 'repo'
     for rel in ('scripts/approve.py', 'scripts/engine.py', 'scripts/clock.py', 'pipeline/spend_guard.py'): (S / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / rel, S / rel)
     shutil.copytree(ROOT / 'pipeline/voice', S / 'pipeline/voice', ignore=shutil.ignore_patterns('*.wav', '*.mp4', '__pycache__', '*.json'))
-    (S / 'ops').mkdir(); (S / 'ops/engine.json').write_text(json.dumps(dict(video_budget_usd=5, month_budget_usd=40, max_fix_rounds=3)))
+    (S / 'ops').mkdir(); (S / 'ops/engine.json').write_text(json.dumps(dict(run_limit_usd=1, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=3)))   # the mechanism at a $1 limit (the real one is $3 from 19 Dec 2026: below)
     (S / 'sessions').mkdir(); (S / 'memory').mkdir(); LED = S / 'memory/APPROVALS.md'; COST = S / 'sessions/costs.csv'
     today = clock.today(); T = clock.day_text(today); Y = clock.day_text(today - datetime.timedelta(days=1)); OLD = clock.day_text(today - datetime.timedelta(days=5))
     SPEND = ('\n## 12. Spend (fixture)\n- [ ] **Albert approves the voice-round spend of up to $2.40** (box A)\n- [ ] **Albert approves the voice-round spend of up to $2.40** again (box AA)\n'

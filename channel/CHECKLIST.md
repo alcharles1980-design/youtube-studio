@@ -108,6 +108,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] Documentary delivery, joined up and natural, not AI (Albert, 14 Dec 2026): passages read in one go, no pitch reset at
   each sentence join (V13); each line says a fact once (one date per line, F29)
   (V13 -> passages read in one go is our trial, not his rule yet (join_check); his words: handoff/10-sweep-to-scriptwriter.md)
+  (Added 19 Dec 2026: Albert made joined passages the STANDARD, "It should be perfectly seamless" (RULES R13, dated line); the trial wording above is history.)
 - [ ] Every chart to scale, inside the frame with headroom, making the voice's comparison (P22); no card clipped at an edge
   (P23); no placeholder or colour change on a number card (P25); real people from the approved reference drawings (P24)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)

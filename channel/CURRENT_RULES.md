@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 259. Left out on purpose: 3. Could not place: 0.
+Rules: 260. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -124,7 +124,7 @@ Rules: 259. Left out on purpose: 3. Could not place: 0.
 - Row 65 (a sweep that reads every line) ... -> PL:[Corrections added 14]
 - Row 69 again (15 Dec 2026 ET): Albert ... -> PL:[Corrections added 14]
 - these are the five gating approvals. The template ... -> PP:[]
-- 12 ET (Albert, chat: "Change the rule you ... -> RU:[R11 Every script]
+- "Change the rule you can do 7 rounds ... -> RU:[R11 Every script]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 (key `opening`; 5 rules)
@@ -132,7 +132,7 @@ Rules: 259. Left out on purpose: 3. Could not place: 0.
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [opening_check] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
-- 32 ET: "Lets make a standing rule of ... -> RU:[R11 Every script]
+- "Lets make a standing rule of 5 review ... -> RU:[R11 Every script]
 
 ## 5. Lines (gate 5)
 (key `lines`; 0 rules)
@@ -177,7 +177,7 @@ Rules: 259. Left out on purpose: 3. Could not place: 0.
 
 ## 7. Voice (gate 8)
 (key `voice`; 21 rules)
-- **R13** Punchy, but it must flow (Albert, 13 ... -> RU:R13 +5
+- **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
 - **V1** Years read as plain ... -> say.py (done) [no check] -> SF:V1 +1
 - **V2** Names and abbreviations misread -> PRON list in ... [no check] -> SF:V2
 - **V3** Numbers read like a ... -> prep_lines.py: "a hundred ... [no check] -> SF:V3
@@ -253,7 +253,7 @@ Rules: 259. Left out on purpose: 3. Could not place: 0.
 - (none placed)
 
 ## 12. Publish and learn (process phases 6-7)
-(key `publish`; 10 rules)
+(key `publish`; 11 rules)
 - Results (analyst): numbers logged with scoreboard.py add, report read; each retention drop tied ... -> AS:[Every stage: what]
 - Closes with what to watch next, or the ... -> CL:[Ending and after]
 - Asks one specific question for the comments -> CL:[Ending and after]
@@ -264,6 +264,7 @@ Rules: 259. Left out on purpose: 3. Could not place: 0.
 - After upload: audience still "not made for kids" ... -> CL:[Ending and after]
 - Numbers logged at 48 hours, 7 days and ... -> CL:[Ending and after]
 - no step was changed. Across videos, the project-manager ... -> PP:[Phase 7. Learn]
+- "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
 (key `every`; 42 rules)

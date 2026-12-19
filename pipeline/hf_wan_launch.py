@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Starts the Wan video test on an a100-large Hugging Face job (about $2.50 an hour). Guarded (final fixes G16, 15 Dec 2026) by the ONE money guard, pipeline/spend_guard.py:
-worst case = price x timeout; above $1, or past a budget in ops/engine.json, it needs a recorded approval (memory/APPROVALS.md row for the video named by --video,
+worst case = price x timeout; above the per-run limit (ops/engine.json run_limit_usd, $3 from 19 Dec 2026), or past a budget in ops/engine.json, it needs a recorded approval (memory/APPROVALS.md row for the video named by --video,
 default youtube-studio, that scripts/approve.py's own check holds for); no --timeout means refused. Without --go it only prints the numbers and starts nothing.
 usage: python3 pipeline/hf_wan_launch.py --timeout 2700 [--video youtube-studio] [--approval "box words"] [--go]"""
 import argparse, pathlib, sys

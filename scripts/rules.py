@@ -368,7 +368,7 @@ def line_for(lead, live, key, enf, pr):
 
 
 def strip_layer(t):
-    t = re.sub(r'^(?:\(?(?:Added|Corrected|Correction|Dated line)[^:"\u201c]{0,120}:\s*)', '', t).strip(' ()')
+    t = re.sub(r'^(?:\(?(?:Added|Corrected|Correction|Dated line)(?:[^:"\u201c]|(?<=\d):(?=\d)){0,120}:\s*)', '', t).strip(' ()')      # a time (04:45) is not the end of the prefix (19 Dec 2026)
     m = REPLACES.match(t) or REPLACES.search(t)
     if m:                                    # a replacing line: show the new rule, not the old words it quotes
         after = t[m.end():]

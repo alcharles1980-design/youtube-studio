@@ -8,7 +8,7 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
 2. `python pipeline/voice/launch_job.py <prefix> voice/lines.json` (dry run: prints the cost), then add `--go`. Run FOUR
    jobs in parallel, one take each, each on its own prefix: `<prefix>` plain (the 1000+i take), then `<prefix>s2000
    --seeds 2000`, `<prefix>s3000 --seeds 3000`, `<prefix>s4000 --seeds 4000` (a three-seed job takes ~2.5 h and hits
-   the timeout: measured 13 Dec 2026, ~17 s a take). About $0.35 each, ~$1.40 for ~170 lines. launch_job.py counts the worst case for the WHOLE round (4 x price x timeout = $2.40 at the defaults), refuses above $1.00 without `--albert-ok "<Albert's words>"`, refuses a body job before gate 4 is done and the opening approved (`--hook-only` voices the hook after gate 4), logs the estimate itself, and `--fetch JOB_ID PREFIX` / `--settle` fill the actual cost. Untar both into take folders for step 3.
+   the timeout: measured 13 Dec 2026, ~17 s a take). About $0.35 each, ~$1.40 for ~170 lines. launch_job.py counts the worst case for the WHOLE round (4 x price x timeout = $2.40 at the defaults), refuses above the per-run limit ($3 from 19 Dec 2026, `ops/engine.json` `run_limit_usd`; it was $1.00) without a recorded approval (`--approval`), refuses a body job before gate 4 is done and the opening approved (`--hook-only` voices the hook after gate 4), logs the estimate itself, and `--fetch JOB_ID PREFIX` / `--settle` fill the actual cost. Untar both into take folders for step 3.
 3. `python pick_takes.py lines.json PICK_DIR TAKE_DIR [TAKE_DIR ...]`: Whisper accuracy (numbers included), pitch
    kept close between neighbouring lines, statements ending falling, clean tails; best path over the whole read.
 4. Hook gaps: write `voice/hook_gaps.json` (one gap per hook line): ~0.18 s when the next line continues the thought,
@@ -68,6 +68,7 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
 
 
 ## Joined passages: a TRIAL (flaw V13; standard only on Albert's word)
+(Added 19 Dec 2026: his word came, 04:28 ET: joined passages are the STANDARD for every voice, "perfectly seamless" (channel/RULES.md R13); this section's trial wording is history.)
 `pipeline/voice/assemble_joined.py` builds the hook from passages voiced as one piece (sentences 1-3, then 4-5) instead of one clip a sentence, cutting each
 passage at the quietest point between sentences and keeping the voice's own pause. Used for the NVIDIA hook (14 Dec 2026); until Albert says it is the standard,
 `assemble.py` is. Usage (see the file's docstring): `python pipeline/voice/assemble_joined.py voice/lines.json voice/hook_gaps.json OUT --passage A.wav:3:billion,before --passage B.wav:2:us`

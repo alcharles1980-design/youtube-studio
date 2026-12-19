@@ -6,7 +6,7 @@
  G12 every `approve.py record ... --words` shown on a page or card has --source; `state.py show` ends with a NEVER block of at most 4 lines
  G13 every question id a page names in `ask `id`` is in ops/asks.yaml (or is the one the lead adds from asks_from_G.yaml)
 Run: python3 tests/test_final_fixes_pages.py"""
-import pathlib, re, subprocess, sys
+import json, pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 fails = []
 rd = lambda p: (ROOT / p).read_text()
@@ -36,7 +36,8 @@ else:
         if not l.startswith('- '): break
         blk.append(l)
     if not 1 <= len(blk) <= 4: fails.append(f'G12: the NEVER block has {len(blk)} lines (1 to 4 wanted)')
-    for need in ('upload', 'scripts/approve.py', '$1', 'settings.json'):
+    lim = json.load(open(ROOT / 'ops/engine.json')).get('run_limit_usd', 3)      # Albert's per-run limit ($3 from 19 Dec 2026; it was $1)
+    for need in ('upload', 'scripts/approve.py', f'${lim:g}', 'settings.json'):
         if not any(need in l for l in blk): fails.append(f'G12: the NEVER block does not mention {need}')
 ids = set(re.findall(r'^- id: "([^"]+)"', rd('ops/asks.yaml'), re.M)); PENDING = set()       # the lead adds it from /tmp/setup_review/asks_from_G.yaml; remove it here then
 for f in [ROOT / 'channel', ROOT / 'content/_template', *ROOT.glob('content/2026-*')]:

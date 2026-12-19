@@ -23,9 +23,9 @@ ask() {
 }
 
 if [ "$TOOL" = "Bash" ]; then
-  # Paid compute and deploys: approval needed (standing rule: state the cost if it is above $1)
+  # Paid compute and deploys: approval needed (standing rule: state the cost if it is above $3; $1 until 19 Dec 2026)
   grep -Eq '(hf jobs|huggingface-cli .*jobs|modal run|runpod|--gpu|a100|h100)' <<<"$CMD" \
-    && ask "Paid compute. State the estimated cost; runs above \$1 need Albert's OK."
+    && ask "Paid compute. State the estimated cost; runs above \$3 need Albert's OK."
   grep -Eq '(wrangler (deploy|publish)|netlify deploy --prod|supabase (db push|functions deploy))' <<<"$CMD" \
     && ask "Production deploy. Confirm that verifier and reviewer have passed."
   grep -Eqi '(drop table|truncate table|delete from [a-z_]+ *;)' <<<"$CMD" \

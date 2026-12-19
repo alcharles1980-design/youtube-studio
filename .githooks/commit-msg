@@ -12,7 +12,7 @@ MSG="$1"
 git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1 && exit 0
 git rev-parse -q --verify REVERT_HEAD >/dev/null 2>&1 && exit 0
 head -n 1 "$MSG" | grep -Eq '^(Merge |Revert ")' && exit 0
-OWNED=$(git diff --cached --name-only 2>/dev/null | grep -E '^content/[^/]+/(script\.md|claims\.yaml|visuals/[^/]+\.py)$')
+OWNED=$(git diff --cached --name-only 2>/dev/null | grep -E '^content/[^/]+/(script\.md|claims\.yaml|visuals/([^/]+/)*[^/]+\.py)$')   # 19 Dec 2026: visuals/parts/*.py too
 [ -z "$OWNED" ] && exit 0
 NAME=$(grep -E '^Agent: *[A-Za-z0-9_-]+ *$' "$MSG" | tail -n 1 | sed -E 's/^Agent: *//; s/ *$//')
 if [ -z "$NAME" ]; then

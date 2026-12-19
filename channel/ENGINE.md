@@ -123,7 +123,7 @@ the repo the same day (QUALITY_STANDARD section 1, item 11).
 |---|---|
 | A gate fails | fix and re-run; after `max_fix_rounds` (3) at a review gate, stop and send the open issues to Albert (QUALITY_STANDARD gate 4). The agent counts the rounds (the `drafts/` and `audits/` files show them); no tool counts them |
 | A tool fails twice on the same step | stop that video, write the blocker in its **Now** line, move on; never loop |
-| Money | each paid run up to $1 may go ahead (standing rule); `engine.py check` also shows a STOP at `video_budget_usd` ($5) for one video and `month_budget_usd` ($40) for the calendar month. Every run is logged in `sessions/costs.csv` with the video's folder name in `what` (that is how a row counts for a video) |
+| Money | each paid run up to $3 may go ahead (standing rule; Albert, 19 Dec 2026 05:02 ET: "Update the limit to $3 going forward"; it was $1; the number is `ops/engine.json` `run_limit_usd`, read by `pipeline/spend_guard.py`); `engine.py check` also shows a STOP at `video_budget_usd` ($5) for one video and `month_budget_usd` ($40) for the calendar month. Every run is logged in `sessions/costs.csv` with the video's folder name in `what` (that is how a row counts for a video) |
 | Anything public or permanent | uploading, publishing, posting comments, changing channel settings, deleting media: **Albert only** (old media: `scripts/media_prune.py` plans, he says yes to the list, then it deletes exactly that list). Where Claude Code hooks run, `.claude/hooks/publish_guard.py` blocks connector tools and API calls that would do it (tested in `tests/check_repo.py`); it is a second line and can be got past (a browser, an odd tool name), so everywhere this line is the rule |
 | Approvals | a ticked approval with no date of its own is a STOP (`engine.py check`). The check catches the slip; it cannot prove who typed a date, so the rule stands on its own: only Albert's words tick his box |
 | Safety | any FAIL in `pipeline/qa/safety_check.py`, or "Fix first" from the compliance review, stops the video before the package goes to Albert |
@@ -149,7 +149,7 @@ changes them by saying so; record it in `memory/DECISIONS.md`.
 ## 7. Running without anyone watching (off until Albert switches it on)
 A scheduled task can run one pass a day: it opens a fresh session, so the prompt must stand alone:
 > In the repo alcharles1980-design/youtube-studio, read AGENTS.md and channel/ENGINE.md, then run one pass of the
-> production engine (ENGINE.md section 2). Stop at every brake and every approval. Spend nothing above $1 a run.
+> production engine (ENGINE.md section 2). Stop at every brake and every approval. Spend nothing above $3 a run (Albert's limit from 19 Dec 2026; it was $1).
 > Finish with one phone-sized message: what moved, what is waiting on Albert, what was spent.
 
 Every scheduled job is listed in `ops/SCHEDULES.md` first. An unattended pass never asks a question and waits: it takes
@@ -179,3 +179,37 @@ Two conditions before any unattended run is switched on: the brakes must be comm
 - (Added 17 Dec 2026, structure review; corrects "close with `approve.py record --ask <id>`" in the project-manager line above.) An answered ask whose box already holds his recorded word is closed with `python3 scripts/approve.py close --ask <id> content/<folder>`; `record ... --ask <id>` is for writing his words and closing in one step.
 - (Added 17 Dec 2026, structure review; extends section 2 steps 1-2.) Start every pass with `python3 scripts/state.py show`, then `python3 scripts/pm.py check` (the project manager's check; exit 1 is a REAL finding to route, not a stop), then `python3 scripts/engine.py check`. `bash scripts/session.sh start` sets `core.hooksPath` to `.githooks` when it is unset (a fresh clone has none) so the git hooks run in a cloud chat too; it also runs `pm.py check`.
 - (Added 17 Dec 2026, structure review.) Section 12's box "Lessons written back ..." is the showrunner's (`engine.BOX_OWNERS`): the analyst proposes, the showrunner writes the rows. `engine.py brief <agent> content/<folder>/` is accepted and, when the named agent's box is not next, says whose step it is. A "status behind the work" STOP counts as listed only when an open ask names the video, carries `stop: "status-behind-the-work"` and its `covers` phrase is in the first open box. Only `voice/picks/<name>` where the name does not start with `hook` counts as body voice in that check; the STOP counts every later-stage file and shows the furthest-ahead first.
+
+## 10. Faster production: parallel work (added 19 Dec 2026; Albert, 04:45 ET: "comprehensively review these processes and optimize them starting from now"; tested on the SpaceX body)
+Nothing here relaxes a gate, a check, a brake or an approval: the same checks run, more of them at the same time.
+- **Pictures in parts.** The lead art-director writes `visuals/spec.py`'s header (helpers, constants), `content/<folder>/visuals/parts/README.md` (each part's body
+  indexes, its background allowance, the house rules) and the backgrounds and charts; three or four art-directors then each write one
+  `content/<folder>/visuals/parts/NN_name.py` (`RANGE = (first, last)`, `ENTRIES = [...]`), checking it alone with `python3 scripts/spec_join.py check content/<folder> NN`
+  and looking at `python3 scripts/spec_join.py stills content/<folder> NN`. The lead joins them with `python3 scripts/spec_join.py join content/<folder>`
+  (one literal SPEC; the part files go). Until then `contract_check` FAILs PICTURES: every check reads spec.py's text. SpaceX: four parts in about
+  six minutes, against an hour or more for one art-director.
+- **Voice beside pictures.** Once section 5 (lines) is done and Albert has approved the opening (4b), the body voice (section 7) may run while the
+  pictures (section 6) are built: neither uses the other, and the section 7 box "Seam and hold check run again on pages built from the real
+  voice timings" fits the pictures to the voice afterwards. `scripts/engine.py` `PARALLEL` lets voice files exist while section 6 is open; a
+  render while it is open is still "status behind the work".
+- **Reviews side by side.** The fact review of the screens and the pictures review run at the same time, beside the voice. `scripts/review.py`
+  (`kind_reads`) refuses a launch, or rejects a save, only for a file the review READS: in the video folder the text files, research/ and
+  voice/lines.json for every kind, visuals/ for fact, pictures, opening and compliance, voice/ for the opening, the package (UPLOAD.md, media.json,
+  packaging.md, thumbnail/) for compliance, never audits/, handoff/ or visuals/parts/; and channel/ and pipeline/qa/. Committed, uncommitted and
+  git-ignored changes count alike; anything else is listed as a NOTE.
+- **One batch of fixes, then one re-review.** Collect every finding of a round from every reviewer, hand each owner all of theirs at once, then
+  launch one re-review. A small fix to the script or the screens is confirmed by a changed-lines fact review (`review.py launch fact ... --scope
+  changed-lines`, chained to the last full PASS); a full fact review runs before the render.
+- **Commits.** A sub-agent working beside others writes only its own files and runs no git command that writes. The showrunner commits each hand-back
+  with `bash scripts/step_done.sh "<what>" --add <its files> --agent <owner>`: only those files and the state the step rebuilds go in, so another
+  agent's unfinished file never does. Without `--add`, step_done commits everything except draft part files.
+- **Reviewers need no shell.** For the opening review the launcher puts stills of the cut every 0.5 s on sheets (`review.py` `cut_frames`); for the
+  pictures review the showrunner attaches the map, the sheets, the hook every 0.5 s and both sides of every chapter break (named `hook...`, `break...`).
+- **Money.** A paid run up to $3 goes ahead (above); the video budget ($5) and the month budget ($40) still stop a run that would pass them.
+**Added 19 Dec 2026 (the SpaceX body, first test of the parallel process; ours, additive):**
+- **Pre-film the render while the reviews run.** As soon as the body voice exists: `python3 pipeline/render/engine/prefilm.py start content/<folder> WORK/full_v1`. It films every paragraph into the chunk cache in the background (hybrid timings: recorded lengths for unchanged sentences, estimates for the changed ones) and holds the render lock. The final render, `render_video.py content/<folder> WORK/full_v1 --chunks`, then re-films only the changed paragraphs (minutes, not about 80). `prefilm.py status WORK/full_v1`; `prefilm.py stop WORK/full_v1`.
+- **The pictures pack in one command:** `python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_review_rN` (check copy, the recorded timings once the body is voiced, stills, map, the hook every 0.5 s, the chapter breaks) prints the exact `review.py launch pictures` line. `stills_prep.py timings` now refuses to overwrite a recorded voice's timings (round 2's pack had been built on word-count estimates, 924 s against the recorded 834.7 s).
+- **Never change `channel/` or `pipeline/qa/` in a video's work folder while one of its reviews is launched and not saved:** the save rejects the review and the round still counts (19 Dec 2026: a viewer test round was lost this way). Rule and tool work goes in an `ops/` worktree and is merged in between reviews. Tool code (`pipeline/qa/*.py`) no longer voids a review that runs no tools (the viewer test).
+- **Fixes wait in copies, not in the video folder, while a review reads it:** the scriptwriter drafts in `drafts/`, the art-director works in a `content/zz-<name>-art/` copy (its own backgrounds, the new script, hybrid timings), and the showrunner lands both when the review is saved. Then one round of fact, pictures and viewer reviews runs side by side.
+- **A paragraph needs spoken words:** a paragraph left with only a picture note breaks the render (build.py: steps = sentences). Fold its picture into a neighbouring paragraph instead (19 Dec 2026, the SpaceX bookend card).
+- **The full suite on GitHub takes about 16 minutes:** `ship.sh` now waits up to 30 minutes for a run (`SHIP_TIMEOUT`), and a whole ship takes 35-40 minutes.

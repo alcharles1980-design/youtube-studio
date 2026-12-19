@@ -131,6 +131,9 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   The narrator tells one joined-up story: sentences lean on each other in the writing (F12), and in the voice a passage
   that belongs together is read in one go, not sentence by sentence (V13). Albert's ear on the opening test decides.
   (Added 14 Dec 2026 (setup review): his words are recorded in `content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md`, not in `memory/CORRECTIONS.md`. "Joined passages" (V13) is our trial, not his rule, until he says yes.)
+- Added 19 Dec 2026 (Albert, chat 04:28 ET; recorded with scripts/approve.py on the SpaceX video's status page, branch video/spacex-filings-story): joined passages (V13) are the STANDARD for every voice, hook and
+  body: "let's go ahead and do it, and I'll see how it comes out." / "It should be perfectly seamless". Every sentence join inside a passage is
+  measured (pitch jump and gap, listed in audits/), and a join a listener can hear is fixed before anything is sent to him.
 
 ## R14 Every company story covers how it makes money now, its future plans and options, and its investments and partnerships (Albert, 18 Dec 2026)
 - Albert, chat 18 Dec 2026 20:14 ET: "Note an updated rule i also want the content to cover all the ways the businesses make money currently and future plans and options" / "Along with various investments and partnerships they have made" / "Update our template rules and checklists".

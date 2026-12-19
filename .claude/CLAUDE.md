@@ -40,7 +40,7 @@ Each chat or branch has its own session file, `sessions/active/<branch>.md`. Che
 - **The engine (Albert, 13 Dec 2026):** when Albert says "run the engine" or "run production", follow `channel/ENGINE.md`: `python3 scripts/engine.py check`, then `next`, one box at a time. Stop at every brake and at every approval of his. Never upload, publish, post, or tick a box that is his.
 - **This repo (youtube-studio): Claude merges its own pull requests into main itself, without asking** (Albert, 11 Dec 2026). Work still goes on a branch first; never push straight to main.
 - Research only: **no live orders, ever.** Alpaca use is paper or data only. Claude never changes the cycles bot's settings; Albert applies them himself.
-- A compute run that costs up to $1 may go ahead. Anything above $1: state the cost and wait for approval.
+- A compute run that costs up to $3 may go ahead (Albert, 19 Dec 2026: "Update the limit to $3 going forward"; it was $1). Anything above $3: state the cost and wait for approval.
 - Backtest cost: $0.005 a share round trip, at any share price.
 - Never commit secrets. Keys live in Supabase `app_config`, so reference them and never paste them.
 - Silent truncation is the #1 failure class. Paginate everything: PostgREST caps at 1,000 rows, and Alpaca returns about 2,000 rows a page, so follow `next_page_token` until it is null.
