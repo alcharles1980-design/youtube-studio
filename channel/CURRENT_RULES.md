@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 260. Left out on purpose: 3. Could not place: 0.
+Rules: 263. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -139,7 +139,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - (none placed)
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 34 rules)
+(key `pictures`; 35 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -174,6 +174,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - Each chapter: bridge line in, a late step ... -> CL:[Before the render]
 - Delivers points in the order promised, each with ... -> CL:[Body]
 - Every number is right, dated and sourced; every ... -> CL:[Body]
+- rows 10-11 in one command, python3 pipeline/qa/pictures_pack.py content/<folder> ... -> PP:[Phase 3. Pictures]
 
 ## 7. Voice (gate 8)
 (key `voice`; 21 rules)
@@ -210,7 +211,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 12 rules)
+(key `render`; 13 rules)
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
@@ -218,6 +219,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - qa_report.py: one report in audits/ with no open ... -> CL:[After the render]
 - python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4 PASS, then stills ... (later: it is sent only by the showrunner through ...) -> CL:[After the render]
 - Compared row by row with channel/BENCHMARK.md: nothing worse ... -> CL:[After the render]
+- as soon as the body voice exists, python3 ... -> PP:[Phase 5. Render]
 - step 14 no longer needs the copy of ... -> PP:[Phase 5. Render]
 - never copy it; the render picks voice/hook_mix.wav itself ... -> PP:[Phase 5. Render]
 - who does each step, where the "Who" column ... -> PP:[Phase 5. Render]
@@ -267,7 +269,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 42 rules)
+(key `every`; 43 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -306,6 +308,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - in the project-manager line above.) An answered ask ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, structure review; extends section ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, structure review.) Section 12's ... -> EN:[Working while Albert]
+- Added 19 Dec 2026 (the SpaceX body, first ... -> EN:[Faster production: parallel]
 - Dates: work written "15 Dec 2026" on this ... -> PL:[Corrections added 14]
 - channel/GROWTH.md. The one-time channel setup: channel/LAUNCH.md. Added 13 ... -> PP:[]
 - the skeleton, what is ours, followed every time) ... -> PP:[]

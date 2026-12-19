@@ -10,7 +10,8 @@
   "next_step": "Albert picks the video 3 topic (SpaceX recommended; backups Madoff, Costco): then python3 scripts/engine.py next",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
-    "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f..."
+    "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
+    "2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-19_listen_body.json (the body voice was listened to); audits/2026-12-19_listen_body.md (the..."
   ],
   "needs_albert": [
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
@@ -18,6 +19,7 @@
     "[not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 17 Dec 2026] (nvidia-pictures-rounds) The NVIDIA video’s pictures had four review rounds (16, 13, 5 and 9 problems found) where our rule allows three. Do you accept the pictures as you saw them in full video v2, or do you want one more review round? -> clears a STOP on nvidia-jensen-huang: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video nvidia-jensen-huang] [blocks: now]",
+    "[asked 19 Dec 2026] (spacex-viewer-round-8) The viewer test used all 7 automatic rounds on the SpaceX script; the 7th found 4 real gaps, now fixed in draft 3r. Run an 8th viewer test on the fixed script (about 15 minutes, no cost, beside the voice and the render)? -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]",
     "[not asked yet; raised 11 Dec 2026] (cadence) Publishing rhythm: two long videos a week on two fixed days (which days, what time?) until ten are public, or one long video and three Shorts? [blocks: first-upload]",
     "[not asked yet; raised 11 Dec 2026] (financial-promotion-check) Which country’s rules for promoting financial products apply to you? Have you checked them, and do you publish as yourself or as a company? [blocks: first-upload]",
     "[asked 13 Dec 2026] (pilot-thumbnail-a) Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”? [video buffett-real-engine] [blocks: first-upload]",
@@ -123,11 +125,11 @@
     },
     {
       "folder": "2026-12-17-spacex-filings-story",
-      "stage": "6. Pictures (gates 6-7b)",
+      "stage": "4. Script cold review (gate 4)",
       "who": "agent",
-      "held": false,
-      "next": "Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped",
-      "command": "python3 scripts/engine.py next"
+      "held": true,
+      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-19_listen_body.json (th...",
+      "command": ""
     }
   ],
   "schedules": [

@@ -11,12 +11,13 @@ Status: building
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
 - 2026-12-14-nvidia-jensen-huang: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_che...
+- 2026-12-17-spacex-filings-story: 4. Script cold review (gate 4) | HELD by a STOP | 2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-19_listen_body.json (...
 
 ## Blockers / needs Albert (what blocks work now first; from ops/asks.yaml and the status pages)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
-- [asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
-- (+89 more: ops/asks.yaml)
+- [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
+- (+88 more: ops/asks.yaml)
 
 ## In flight: 9 scheduled tasks (2 OFF, 7 on); the list: `python3 scripts/state.py show` or ops/SCHEDULES.md
 

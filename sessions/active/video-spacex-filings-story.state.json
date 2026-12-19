@@ -1,15 +1,18 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/spacex-filings-story)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "6. Pictures (gates 6-7b): Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped",
+  "current_task": "4. Script cold review (gate 4): Albert said no on 18 Dec 2026: rework, then ask again. His words: \"Run one more scored review on draft 3c (my recommendation). [...] Lets make a standing rul...",
   "project": "youtube-studio",
   "branch": "video/spacex-filings-story",
-  "status": "building",
+  "status": "blocked",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/engine.py next  (stage: 6. Pictures (gates 6-7b); then do the box named there)",
-  "blockers": [],
+  "next_step": "HELD by a STOP: 2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-19_listen_body.json (the body voice was listened to); audits/2026-12-19_listen_body.md (the... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).",
+  "blockers": [
+    "2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-19_listen_body.json (the body voice was listened to); audits/2026-12-19_listen_body.md (the..."
+  ],
   "needs_albert": [
+    "[asked 19 Dec 2026] (spacex-viewer-round-8) The viewer test used all 7 automatic rounds on the SpaceX script; the 7th found 4 real gaps, now fixed in draft 3r. Run an 8th viewer test on the fixed script (about 15 minutes, no cost, beside the voice and the render)? -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]",
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
     "[asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]",
@@ -115,16 +118,16 @@
       "stage": "6. Pictures (gates 6-7b)",
       "who": "agent",
       "held": true,
-      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status behind the work: 6 file(s) of a later stage exist (media.json previews/full-v2-final_check...",
+      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check...",
       "command": ""
     },
     {
       "folder": "2026-12-17-spacex-filings-story",
-      "stage": "6. Pictures (gates 6-7b)",
+      "stage": "4. Script cold review (gate 4)",
       "who": "agent",
-      "held": false,
-      "next": "Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped",
-      "command": "python3 scripts/engine.py next"
+      "held": true,
+      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (audits/2026-12-19_listen_body.json (th...",
+      "command": ""
     }
   ],
   "schedules": [
