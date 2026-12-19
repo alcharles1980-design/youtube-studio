@@ -1,0 +1,7 @@
+# say.py test line, draft 3l new names (scriptwriter, 18 Dec 2026). Text normalised only; the voice-producer voices one take and listens before the names go into pipeline/voice/known_names.txt.
+IN:  Anthropic, Cursor, EchoStar, T-Mobile, Grok and Starshield.
+OUT: Anthropic, Cursor, EchoStar, T-Mobile, Grok and Starshield.
+IN:  Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.
+OUT: Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.
+IN:  Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.
+OUT: Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.
