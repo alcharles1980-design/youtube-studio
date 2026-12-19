@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i036 PL75, V12 -> no rule says what happens next. Proposal, ours, not in force: re-voice or re-pick... -> no check yet
 - i044 PL80 -> Not built: a rule line in the README and checklist only; idea: retake_passages.py swap... -> no check yet
 - i057 PL56 -> but no test names the lesson: a test that a fresh copy without the... -> no check yet
+- i109 NEW -> NEW: launch_job.py --hook-only cannot take a joined-hook file, so joined hooks need dummy rows... -> no check yet
 - i034 PL73 -> check: test:tests/test_pipeline_voice_tools.py
 - i039 PL76 -> check: test:tests/test_pipeline_spoken_dates.py
-- i040 PL77 -> check: test:tests/test_pipeline_close_listen.py
-- ... and 2 more caught by a check: `evals/INBOX.md`
+- ... and 3 more caught by a check: `evals/INBOX.md`
