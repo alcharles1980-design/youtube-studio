@@ -71,6 +71,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Dated line, 15 Dec 2026 ET: `pre_albert.py` also refuses a video file that is not listed in `media.json` with its sha256 and not on Hugging Face.)
 - [x] Contact sheet (`WORK/opening-test-contact.jpg`, a still every second) looked at, and the piece listened to once, before it is sent (19 Dec 2026: WORK/opening-test-contact.jpg looked at by the showrunner after each render; the audio was checked by listen_check and a whisper word-timing pass, not by ear (no ears here); Albert then watched it)
 - [x] **Albert approved the opening** (date; his own words only tick this box) **Albert (19 Dec 2026):** "Approved"
+- [x] **Albert approves the voice-round spend of up to $2.40 (4 jobs x timeout 90 min)** (the body voice round; added 19 Dec 2026 by the showrunner from launch_job.py's approval steps) **Albert (19 Dec 2026):** "Update the limit to $3 going forward"
 
 ## 5. Lines (gate 5)
 - [x] `python pipeline/voice/prep_lines.py content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/voice/lines.json` (19 Dec 2026: re-run on draft 3o (script sha e51573baea51): 137 rows, byte-identical to the 18 Dec lines.json, so no row changed)
