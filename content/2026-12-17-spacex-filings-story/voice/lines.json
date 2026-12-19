@@ -691,7 +691,7 @@
 "p": 42,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
+"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card under the cash bar: CASH, NOT PROFIT: INCLUDES MONEY CUSTOMERS PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
 "text": "Building was a different matter, and the third quarter on its own shows how different.",
 "say": "Building was a different matter, and the third quarter on its own shows how different."
 },
@@ -699,9 +699,17 @@
 "p": 42,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
+"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card under the cash bar: CASH, NOT PROFIT: INCLUDES MONEY CUSTOMERS PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
 "text": "By our arithmetic, its spending on building ran about 10 billion dollars ahead of the cash its operations produced that quarter.",
 "say": "By our arithmetic, its spending on building ran about ten billion dollars ahead of the cash its operations produced that quarter."
+},
+{
+"p": 42,
+"s": 2,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card under the cash bar: CASH, NOT PROFIT: INCLUDES MONEY CUSTOMERS PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
+"text": "That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out.",
+"say": "That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out."
 },
 {
 "p": 43,
