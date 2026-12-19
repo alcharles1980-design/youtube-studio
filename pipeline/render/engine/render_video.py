@@ -31,14 +31,16 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
 if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--for-albert-review "<reason>"]   (--help for the rest)')
-import render_lock
+import render_lock, diskcheck
 _why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
 if _why.startswith('-'): sys.exit(f'RENDER: --for-albert-review needs a reason in words, and "{_why[:40]}" looks like another option (write --for-albert-review "<reason>" and put the other flags after it); nothing was filmed')   # 17 Dec 2026 review
 if sys.argv[1:2] == ['--stop']:
     if len(sys.argv) < 3: sys.exit('usage: python render_video.py --stop WORK_DIR')
     render_lock.stop(pathlib.Path(sys.argv[2]).resolve()); sys.exit(0)
 sys.path.insert(0, str(HERE.parent.parent / 'qa')); import voice_check
-video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); work.mkdir(parents=True, exist_ok=True)
+video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
+diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
+work.mkdir(parents=True, exist_ok=True)
 render_lock.acquire(work); atexit.register(render_lock.release, work)
 py = sys.executable
 def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run(list(map(str, a)), check=True)

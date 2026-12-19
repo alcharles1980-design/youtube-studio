@@ -23,9 +23,16 @@ exit code unless --fast-fail is given. Pace has a floor (25 a minute) and a ceil
 import argparse, json, pathlib, re, subprocess, sys
 TARGETS = json.load(open(pathlib.Path(__file__).resolve().parent / 'pace_targets.json'))   # the one file with the pass/fail numbers (N12)
 
+# Same page, same answer at any size or frame rate (19 Dec 2026, SpaceX: the 1080p/30 fps file read 6.2 a minute, its 320 px/5 fps probe 14.6).
+# Cause: ffmpeg's scene score compares each frame with the one before, so at 30 fps a card or bar growing over a second moves ~3% a frame and never
+# crosses the threshold, while at 5 fps the same build moves ~15% a frame and does. Every measure here therefore first resamples to SAMPLE_FPS and
+# SAMPLE_W, the rate and size of the pictures pack's probe, which the thresholds were set on; any input then gives the same number.
+SAMPLE_FPS = 5
+SAMPLE_W = 320
+
 def scene_times(path, start, dur, th=TARGETS['scene_threshold']):
     cmd = ['ffmpeg', '-hide_banner', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + [
-        '-i', path, '-vf', f"scale=320:-2,select='gt(scene,{th})',showinfo", '-f', 'null', '-']
+        '-i', path, '-vf', f"fps={SAMPLE_FPS},scale={SAMPLE_W}:-2,select='gt(scene,{th})',showinfo", '-f', 'null', '-']
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=900); err = r.stderr
     if r.returncode != 0: sys.exit(f'PACE: ffmpeg could not read {path} (exit {r.returncode}): {err.strip()[-200:]}')
     return [float(x) for x in re.findall(r'pts_time:([\d.]+)', err)]
@@ -36,7 +43,7 @@ CLUSTER = 0.20       # frames of one cut that follow each other (the after-shock
 def scene_events(path, start=0.0, dur=None, th=CUT_SCORE):
     """-> [(time, score)] of full scene changes: ffmpeg's scene score per frame, frames within CLUSTER s of each other merged into one change (time of the first, score of the strongest)."""
     cmd = ['ffmpeg', '-hide_banner', '-ss', str(start)] + (['-t', str(dur)] if dur else []) + [
-        '-i', str(path), '-vf', "scale=320:-2,select='gt(scene,0.02)',metadata=print:file=-", '-f', 'null', '-']
+        '-i', str(path), '-vf', f"fps={SAMPLE_FPS},scale={SAMPLE_W}:-2,select='gt(scene,0.02)',metadata=print:file=-", '-f', 'null', '-']
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
     if r.returncode != 0: sys.exit(f'PACE: ffmpeg could not read {path} (exit {r.returncode}): {r.stderr.strip()[-200:]}')
     ev = [(float(a), float(b)) for a, b in re.findall(r'pts_time:([\d.]+)\s*\n?\s*lavfi\.scene_score=([\d.]+)', r.stdout)]
@@ -67,6 +74,14 @@ def length(path):
     r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not r.stdout.strip(): sys.exit(f'PACE: ffprobe could not read {path}: {r.stderr.strip()[:150]}')
     return float(r.stdout.strip())
+
+def summarise(text, code):
+    """-> dict(fail, head, slow) from pace_check's printed output (used by pictures_pack.py for map.md's header)."""
+    m = re.search(r'([\d.]+) a minute', text); lg = re.search(r'longest stretch without a change: ([\d.]+) s', text)
+    slow = re.findall(r'SLOW: ([\d.]+) s from ([\d.]+) s', text)
+    top = ', '.join(f'{g} s from {t} s' for g, t in sorted(slow, key=lambda x: -float(x[0]))[:5])
+    return dict(fail=code != 0, head=f"{m.group(1) if m else '?'} changes a minute, longest still stretch {lg.group(1) if lg else '?'} s",
+                slow=f"{len(slow)} stretches over {TARGETS['body']['max_gap_s']:g} s" + (f"; worst: {top}" if top else ''))
 
 def main():
     ap = argparse.ArgumentParser()

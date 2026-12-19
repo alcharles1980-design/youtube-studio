@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 from stills_prep import recorded
 from hookcount import hook_count
+import diskcheck, pace_check
 
 COPY_FILES = ('script.md', 'claims.yaml', 'metadata.json')
 
@@ -74,6 +75,18 @@ def hook_sheets(work, out):
         img.save(out / f'hook_every_0.5s_{n // 12:02d}.jpg', quality=88)
     return len(fs)
 
+def pace_into_map(work, out):
+    """(19 Dec 2026) run the pace check on the pack's own probe of the page and write the verdict into map.md's header, so slow stretches are found
+    BEFORE the full render. The probe is the BODY only (the hook is not in it): the body numbers apply. A FAIL goes on the first line."""
+    probe = pathlib.Path(work) / 'probe_5fps.mp4'; m = pathlib.Path(out) / 'map.md'
+    if not probe.exists() or not m.exists(): return None
+    r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe], capture_output=True, text=True)
+    res = pace_check.summarise(r.stdout, r.returncode)
+    t = m.read_text().split('\n')
+    t.insert(1, ('PACE FAIL (body, the page as filmed, ' if res['fail'] else 'PACE PASS (body, the page as filmed, ') + res['head'] + '): ' + res['slow']
+                 + ('  Fix the slow stretches BEFORE the full render (art-director).' if res['fail'] else ''))
+    m.write_text('\n'.join(t)); print(t[1]); return res
+
 def main(a):
     flags = {x for x in a if x.startswith('--') and x != '--work'}
     work = None
@@ -86,6 +99,7 @@ def main(a):
              else 'word-count ESTIMATES (no body voice yet)' + ('; the hook keeps its recorded timings' if p['hook_real'] else '')))
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
+    diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
     make_copy(p)
     est_notes = []
     if p['timings'] == 'recorded':
@@ -115,6 +129,7 @@ def main(a):
     print(hook_sheets(work, out), 'hook stills every 0.5 s')
     run([sys.executable, ROOT / 'pipeline/qa/seam_stills.py', work, out / 'seams', f"--video={p['copy']}"], log=out / 'seams.log')
     for f in sorted((out / 'seams').glob('seam_*.jpg')): shutil.copy(f, out / f"break_{f.stem[5:]}.jpg")
+    pace_into_map(work, out)
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')
