@@ -238,7 +238,10 @@ def review_status(folder, key='fact_review'):
     if k == 'scorecard' and state == 'stale' and v is True:
         try:
             d = engine.gate_decision(folder, '4'); fr = review_status(folder, 'fact_review')
-            if d['accepted'] and 'cold' in d.get('decided', []) and fr['state'] == 'current' and fr['verdict'] is True:
+            # 19 Dec 2026: 'stalescreen' counts too. That state is only given when the fact review read the script and ledger as they are now
+            # and only the screens moved since; the scorecard never read screens, and the screens are re-checked before filming (check_reviewed
+            # FAILs stalescreen at render). Without this, every picture edit stopped the voice (the SpaceX body voice, refused at 05:20 ET).
+            if d['accepted'] and 'cold' in d.get('decided', []) and fr['state'] in ('current', 'stalescreen') and fr['verdict'] is True:
                 state = 'current-accepted'
                 snote = f"scorecard read script {stamp}, not the script now ({now}); Albert accepted the script ({d['word']['date']}: \"{d['word']['words'][:60]}\") after the round limit, and the fact review of the script now ({fr['file'].name}) is current and PASS"
         except Exception as e:
