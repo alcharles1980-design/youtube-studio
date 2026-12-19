@@ -114,7 +114,9 @@ def film(copy, work):
 
 def status(work):
     work = pathlib.Path(work).resolve(); import chunks
-    meta = json.loads((work / 'prefilm.json').read_text()) if (work / 'prefilm.json').exists() else {}
+    if not (work / 'prefilm.json').exists():
+        sys.exit(f'PREFILM: no {work}/prefilm.json: this work folder was not started by prefilm.py start (its keys need the video folder)')
+    meta = json.loads((work / 'prefilm.json').read_text())
     lock = render_lock.read(work); running = bool(lock and render_lock.alive(lock.get('pid')))
     bg = pathlib.Path(meta.get('video', '')) / 'visuals/backgrounds'
     plan = chunks.chunk_plan(work / 'page.html', bg) if (work / 'page.html').exists() else []
