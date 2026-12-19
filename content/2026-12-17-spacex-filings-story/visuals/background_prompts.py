@@ -12,6 +12,7 @@ STYLE = ("Storybook editorial illustration, ink outlines with flat warm watercol
          "16:9 frame. No text, no letters, no words, no signs. ")
 # The style reference keeps every video in the same drawn look. Use a picture with no people in it, or its people get copied.
 REF = REPO / 'channel/brand/style-ref-background.jpg'   # a copy of the pilot's study.jpg (no people in it)
+_F1 = ("A slim two-stage rocket drawn as a straight smooth narrow white tube about fifteen times taller than it is wide, a lower stage and a slightly narrower upper stage joined at one thin dark ring, a small pointed nose cone, a flat plain bottom, nothing attached to its sides, completely finless, no wings, no legs, no flared skirt, no windows, no markings. ")
 BG = {
  'example_office': "A small 1950s office: a wooden desk with a rotary telephone and a lamp, filing cabinets, a window onto a city street.",
  'spacex_pad_dawn': "A tall white two-stage rocket standing upright on a launch pad at dawn, a steel launch tower beside it, flat coastal land, pale orange sky, calm sea in the distance. No people. Rocket centred, plenty of sky above.",
@@ -54,6 +55,12 @@ BG = {
  'padlocked_certificates': "A neat stack of cream share certificates with ornate borders and blank centres, tied up with a heavy steel chain and a big brass padlock, lying on a wooden desk, a lamp and a window with soft light behind. No readable words. No people.",
  'dragon_docked': "A small cone-shaped white space capsule, a rounded cone with a flat blunt end, docked nose-first against the end of a long white space station module with big blue solar panels, the blue curve of the Earth below, black starry sky. No writing. No people.",
  'filings_desk': "A wide wooden desk covered with tall stacks of blank official document folders, binders and envelopes, a desk lamp, a magnifying glass, a window with soft light. No text on the documents. No people.",
+ # ---- 19 Dec 2026 (pictures review round 7, finding 3; body only): Falcon 1 slim, two-stage, finless; Starship as the ship on its booster. Drawn with klein4 (free allowance, $0), 3-4 candidates each, one picked and looked at.
+ #      atoll_rocket_dusk_v4 is the BODY copy of the atoll scene (P8); the opening keeps atoll_rocket_dusk_v3 (Albert approved it 19 Dec 2026 03:56 ET).
+ 'atoll_rocket_dusk_v4': _F1 + "Just after lift-off high over a tiny tropical Pacific atoll at dusk, small orange flame and smoke under it, turquoise sea, palm trees on a thin ring of sand, dark blue evening sky. No people.",
+ 'rocket_high_sky_v2': _F1 + "Climbing high above the dark blue Pacific Ocean, the curve of the Earth visible, a thin white smoke trail below it, deep blue sky fading to near black at the top. No people.",
+ 'stages_separate_v2': "Both pointing straight up, vertical. Two smooth plain white narrow rocket stages in the dark blue sky just after separating, a tall narrow tube-shaped lower stage with a flat plain bottom and a shorter narrower upper stage with a pointed nose directly above it, aligned on one vertical line, with a small gap and tiny puffs of white gas between them, both perfectly finless with nothing attached to the sides, no wings, no flared base, no windows, blue ocean far below. No people.",  # 4th candidate of 4 was picked
+ 'starship_launch_v2': "Two tall stainless-steel rockets stacked: a very tall wide silver booster at the bottom, and on top of it a shorter silver spaceship with a pointed nose and two small flaps near the nose, both smooth shiny cylinders with a flat plain bottom, no fins or legs at the bottom of the booster, of the same width joined together at one ring, lifting off at dawn from a coastal pad with a huge cloud of orange flame and white smoke at the base, a steel launch tower beside it, pale orange sky. No writing. No people.",  # the picked one has small fins at the booster's base; a second round (4 candidates, grid fins + ship flaps) drew a single finned rocket or a jet beside it, none better, v2 kept
 }
 if __name__ == '__main__':
     sys.path.insert(0, str(REPO / 'pipeline'))

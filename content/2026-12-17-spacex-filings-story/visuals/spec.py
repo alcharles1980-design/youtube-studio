@@ -89,7 +89,7 @@ _PART_01 = [
    [card('SEC NOTICE: PRIVATE SHARE SALE', 'AUGUST 2002', 110, 300), note('A PAPER FILING: NO AMOUNT ONLINE'), src('Source: SEC EDGAR, SpaceX filing index (Regulation D notices)')],
  ]),
  # 4 atoll again: Falcon 1, attempt 1; fuel leak
- dict(bg='atoll_rocket_dusk_v3', cam=(1.0, 1.1, 0.2, 0.1), steps=[
+ dict(bg='atoll_rocket_dusk_v4', cam=(1.0, 1.1, 0.2, 0.1), steps=[
    [tag('FALCON 1', 'ATTEMPT 1', 110, 330, red=True), stamp('X', 'red', 1000, 330, -4, big=True), kin('FAA: THOUGHT TO BE A FUEL LEAK', frac=0.55), src('Source: FAA, 2Q 2006 launch report')],
  ]),
  # 5 NASA agreement 18 Aug 2006, $278 million
@@ -117,13 +117,13 @@ _PART_01 = [
    [*DROP(), quote('I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it', 'Gwynne Shotwell, NASA interview, 15 Jan 2013'), stamp('IN HER OWN WORDS', 'ink', 700, 800, -2, frac=0.5)],
  ]),
  # 9 Falcon 1 attempt 2, March 2007, about 300 km, roll problem
- dict(bg='rocket_high_sky', cam=SLOW, steps=[
+ dict(bg='rocket_high_sky_v2', cam=SLOW, steps=[
    [tag('FALCON 1, MARCH 2007', 'ATTEMPT 2', 110, 330, red=True), src('Source: FAA, 2Q 2007 launch report')],
    [tag('CLIMBED TO', 'ABOUT 300 KM', 1100, 760)],
    [kin('SECOND STAGE: A ROLL PROBLEM'), stamp('NO ORBIT', 'red', 1250, 420, -4, frac=0.5)],
  ]),
  # 10 attempt 3, August 2008, stages collide
- dict(bg='stages_separate', cam=SLOW, steps=[
+ dict(bg='stages_separate_v2', cam=SLOW, steps=[
    [tag('FALCON 1', 'ATTEMPT 3', 110, 330, red=True), kin('AUGUST 2008'), src('Source: FAA, 2008 Year in Review')],
    [stamp('FIRST STAGE STRUCK THE SECOND', 'ink', 110, 800, -2), stamp('NO ORBIT', 'red', 1250, 300, 3, frac=0.5), face('sad', 0.5)],
  ]),
@@ -355,7 +355,7 @@ _PART_03 = [
     src('Source: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4 (11 Jun 2026); Q2 and Q3 2026 releases; our sum')],
  ]),
  # 43 = p47 "For the rockets, the filings point to Starship ..." / "Starship made its first orbital flight ..." / "According to SpaceX, that was also Starship's first mission to bring in revenue."
- dict(bg='starship_launch', cam=SLOW, steps=[
+ dict(bg='starship_launch_v2', cam=SLOW, steps=[
    [src('Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026)'),
     kin('STARSHIP: 2025 RESEARCH BILL', 0.12)],
    [kin('STARSHIP, THIRD QUARTER OF 2026', 0.05), stamp('FIRST ORBITAL FLIGHT', 'red', x=110, y=300, r=-2, frac=0.12),
