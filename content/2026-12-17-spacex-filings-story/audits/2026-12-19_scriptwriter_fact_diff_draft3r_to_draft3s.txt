@@ -1,0 +1,34 @@
+# python3 pipeline/qa/fact_diff.py git:HEAD:content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/script.md  (HEAD 2067b63 = draft 3r; new = draft 3s; exit 1 = something changed)
+# Fact diff: git:HEAD:content/2026-12-17-spacex-filings-story/script.md -> content/2026-12-17-spacex-filings-story/script.md
+
+0 fact mentions gone, 2 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **name** `AI`: Starlink brought in more than a third and the AI business about half, which raises another question: which of the three pays for the others?
+- **name** `Starlink`: SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added: - Chapter 5, the third quarter's sales (p38; finding 4, R14): added "Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads
+- added: - Chapter 5: "went into the summer with that cash in hand" (c78, c79, $100.009bn at 30 Jun 2026, no figure spoken); "and eleven days after the share sale closed, it also sold bonds" (our count of days
+- removed: - Chapter 5: "went into the summer with that cash in hand" (c78, c79, $100.009bn at 30 Jun 2026, no figure spoken); "and eleven days after the share sale closed, it also sold bonds" (our count of days
+- added: - Chapter 6: "Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion" (c99, c98; c115 ours, +97.5%); "Spending on b
+- removed: - Chapter 6: "Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion" (c99, c98; c115 ours, +97.5%); "Spending on b
+- removed: - Chapter 7: "Starlink's profit in the third quarter was well above a year earlier" (c56 quote: Connectivity operating income $2,367m in Q3 2026 against $1,190m in Q3 2025); "in that quarter on its ow
+- added: - Chapter 7: "Starlink's profit in the third quarter was well above a year earlier" (c56 quote: Connectivity operating income $2,367m in Q3 2026 against $1,190m in Q3 2025); "in that quarter on its ow
+- removed: - Close: "most of them come from SpaceX's own filings" (126 of 152 rows are primary, counting the proposed c152; most of those are SpaceX's SEC filings and releases); the education-only line. Since dr
+- added: - Close: "most of them come from SpaceX's own filings" (126 of 152 rows are primary; most of those are SpaceX's SEC filings and releases); the education-only line. Since draft 3r the first sentence, "
+- added: - Picture notes made to match what is drawn (finding 14; none of these is an R14 item): p42, the CASH, NOT PROFIT card sits beside the building bar, in the drawn words; p45, the nine-month segment bar
+- added: - Sources only: c152 and the primary count are no longer called proposed; c47's note now holds the 424B4's Cursor description; segment growth (c116-c118) is no longer said to be on screen.
+- added: Draft 3s (19 Dec 2026): pictures review of draft 3q, round 2 (audits/2026-12-19_pictures_review_draft3q.md), findings 4 and 14, and the Sources caught up with the ledger (handoff/35-source-researcher-
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX counted 1.7 ": in `- Chapter 6 (finding 7, OUTLINE): what the AI money buys today is spoken: "For AI, much of the money`
+- WARN "In late June it also sold bonds, and used the money to pay off a bridge loan in full, with anything left over for genera": in `- Chapter 5 (cold review 1, 5, 14): one period per comparison: the nine-month sum ends "Running the `
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
