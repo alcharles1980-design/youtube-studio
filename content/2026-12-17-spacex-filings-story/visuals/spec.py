@@ -379,7 +379,7 @@ _PART_03 = [
     stamp('THE LESSOR BUYS,<br>SPACEX LEASES', 'red', x=1010, y=700, r=-3, frac=0.5),
     src('Source: SpaceX 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release')],
    [*DROP(0.02), stamp('', 'ink', 3000, 3000), stamp('', 'ink', 3010, 3000), kin('TERAFAB: A CHIP PLAN WITH TESLA AND INTEL, JUN 2026', 0.05),
-    stamp('NO PROJECTS DECIDED YET', 'ink', x=130, y=700, r=-2, frac=0.65),
+    stamp('NO PROJECTS DECIDED (JUN 2026)', 'ink', x=130, y=700, r=-2, frac=0.65),
     src('Source: SpaceX 424B4 (11 Jun 2026)')],
    [BG('orbit_satellite'), kin('IN ORBIT: A PLAN', 0.05),
     stamp('FURTHER OUT', 'ink', x=130, y=760, r=-2, frac=0.05)],
