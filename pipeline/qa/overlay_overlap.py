@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Enforces PILOT_LESSONS 98 (pictures r9/r10, 19 Dec 2026: overlays covered titles, cards and source lines).
 """overlay_overlap.py: no stamp may overlap another drawn text box (written 19 Dec 2026; pictures review rounds 9 and 10 found the same fault in 7 + 12 places).
 
 usage: python3 pipeline/qa/overlay_overlap.py content/<folder> [--json]      exit 1 on any FAIL

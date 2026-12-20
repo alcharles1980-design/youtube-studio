@@ -16,14 +16,6 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 
 ## Learnings (auto)
 
-- 2026-12-14 · A file that CI compares (content/BOARD.md) must not depend on today's date: put anything dated in engine.py next/check, and keep the board to what the files say. _(system-review, claude-fable-5-2)_
-- 2026-12-14 · A guard that reads tool names must split camelCase and read words in any order (insert_video, uploadVideo); run it over every real connector tool name in the session (196 names -> exactly the 8 that publish). _(system-review, claude-fable-5-2)_
-- 2026-12-14 · YouTube 2026: from 1 Feb 2027 the Partner Programme needs 8,000 watch hours; the 16 Jul 2026 clarification names AI personas on finance as unable to earn. We never advise and the narrator never poses as a person or expert (channel/POLICY.md re-check). _(system-review, claude-fable-5-2)_
-- 2026-12-14 · A storage review must list what is actually in the store, not only what the repo says: superseded previews and test renders had no clean-up step _(media-prune, claude-fable-5-2)_
-- 2026-12-14 · Agreement between two coders is overstated if a field both left blank counts as agreement _(structure-and-value, unknown)_
-- 2026-12-14 · Recording an owner's decision: quote his words as his, and mark our reading and our own conditions as ours. Four pages had our conditions under 'Albert, 14 Dec 2026' _(albert-decisions-and-transcripts, unknown)_
-- 2026-12-14 · Rewriting a catalogue row dropped a protection that was in the old row (graded lab results only): diff the old text for conditions before replacing it _(albert-decisions-and-transcripts, unknown)_
-- 2026-12-14 · A glob like name.* matches name.v2.* too: --replace could delete another kept result _(albert-decisions-and-transcripts, unknown)_
 - 2026-12-14 · A daily allowance counts requests, not successes: a runner must count failed tries against its limit _(albert-decisions-and-transcripts, unknown)_
 - 2026-12-14 · engine.py start ignored an unknown option (--dry) and started a video for real; unknown options must stop a command _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · A subagent that calls WebFetch on a link it was only given in its prompt stops and waits for the owner's approval: give agents kept copies or the shell route for official pages, and tell them not to use WebFetch _(video/nvidia-jensen-huang, unknown)_
@@ -135,6 +127,13 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · Sources section behind the text (PL95) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Changes section leaked scores to fresh reviewers (PL96) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Pictures built on a moving draft; fact review reading visuals serialises the voice behind pictures (PL97) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Overlays covered text for two picture rounds (PL98) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Stale lines.json broke the pack (PL99) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Fact fixes introduced new errors (PL100) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Template tilts r=0 stamps (PL101) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Digits in panel ids read as numbers (PL102) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Repeat short answers not recordable (PL103) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Review rounds found new classes each time; make each REAL class a check (PL104) _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

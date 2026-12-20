@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 276. Left out on purpose: 4. Could not place: 0.
+Rules: 283. Left out on purpose: 4. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -29,7 +29,7 @@ Rules: 276. Left out on purpose: 4. Could not place: 0.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 88 rules)
+(key `script`; 91 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -112,6 +112,9 @@ Rules: 276. Left out on purpose: 4. Could not place: 0.
 - **PL39** The pilot's numbers and words written into ... [no check] -> PL:PL39
 - **PL95** The script's Sources section fell 25-69 places ... [no check] -> PL:PL95 +1
 - **PL96** The script's own '## Changes' section carried ... [no check] -> PL:PL96 +1
+- **PL100** Each fact-fix round brought new errors (r28 ... [no check] -> PL:PL100 +1
+- **PL102** A panel id with digits (cust345) was ... [no check] -> PL:PL102 +1
+- **PL103** approve.py could not record the same short ... [approve] -> PL:PL103 +1
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]
@@ -144,11 +147,11 @@ Rules: 276. Left out on purpose: 4. Could not place: 0.
 - "Lets make a standing rule of 5 review ... -> RU:[R11 Every script]
 
 ## 5. Lines (gate 5)
-(key `lines`; 0 rules)
-- (none placed)
+(key `lines`; 1 rules)
+- **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 37 rules)
+(key `pictures`; 40 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -179,6 +182,9 @@ Rules: 276. Left out on purpose: 4. Could not place: 0.
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
 - **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [no check] -> CL:[Look and sound]
+- **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1
+- **PL101** The page template reads stamp r=0 as ... [no check] -> PL:PL101 +1
+- **PL104** Ten pictures rounds and four fact rounds ... [no check] -> PL:PL104 +1
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]

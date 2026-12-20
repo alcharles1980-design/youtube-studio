@@ -163,6 +163,13 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **scriptwriter** PILOT_LESSONS 95 -> the Sources section is rebuilt with every draft (no check)
 - [ ] **scriptwriter** PILOT_LESSONS 96 -> no earlier verdict in what a fresh reviewer reads (no check)
 - [ ] **showrunner** PILOT_LESSONS 97 -> pictures start only on a script Albert accepted (no check)
+- [ ] **showrunner** PILOT_LESSONS 98 -> no overlay over text, edges, Analyst or charts (overlay_overlap)
+- [ ] **showrunner** PILOT_LESSONS 99 -> pack refuses stale lines.json (pictures_pack)
+- [ ] **showrunner** PILOT_LESSONS 100 -> every fix sentence quotes its source line first (no check)
+- [ ] **showrunner** PILOT_LESSONS 101 -> flat stamps use r=-0.1 (no check)
+- [ ] **showrunner** PILOT_LESSONS 102 -> no digits in panel or card ids (no check)
+- [ ] **showrunner** PILOT_LESSONS 103 -> repeat short answers recorded with --again (approve)
+- [ ] **showrunner** PILOT_LESSONS 104 -> each REAL review class becomes a check before next round (no check)
 - [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (no check)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)

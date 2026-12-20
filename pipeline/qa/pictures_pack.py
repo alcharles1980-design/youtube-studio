@@ -27,10 +27,22 @@ import diskcheck, pace_check
 
 COPY_FILES = ('script.md', 'claims.yaml', 'metadata.json')
 
+def lines_stale(video, rows):
+    """'' when voice/lines.json holds exactly the sentences script.md gives today, else a short reason (19 Dec 2026, SpaceX: a stale file failed deep in build.py)."""
+    import prep_lines
+    prep_lines.load_pron(video / 'voice/pronounce.json')
+    want = [r['text'] for r in prep_lines.prep((video / 'script.md').read_text())]
+    have = [r.get('text') for r in rows]
+    if len(want) != len(have): return f'{len(have)} sentences in lines.json, {len(want)} in the script'
+    diff = [i for i, (a, b) in enumerate(zip(want, have)) if a != b]
+    return f'{len(diff)} sentence(s) differ, first at row {diff[0]}' if diff else ''
+
 def plan(video):
     """-> dict: the check copy's path, the timings choice and why, the hook count."""
     video = pathlib.Path(video).resolve(); voice = video / 'voice'
     rows = json.load(open(voice / 'lines.json'))
+    stale = lines_stale(video, rows)
+    if stale: sys.exit(f'PICTURES PACK: voice/lines.json is stale against script.md ({stale}). Rebuild it first: python3 pipeline/voice/prep_lines.py {video}/script.md {voice}/lines.json (PILOT_LESSONS 99)')
     H = hook_count(video, rows=rows)
     why = recorded(voice, H)
     hook_real = (voice / 'hook_durs.json').exists() and any((voice / n).exists() for n in ('hook.wav', 'hook_mix.wav'))
