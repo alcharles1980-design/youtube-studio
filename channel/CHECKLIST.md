@@ -144,6 +144,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 102 -> no digits in panel or card ids (no check)
 - [ ] PILOT_LESSONS 103 -> repeat short answers recorded with --again (approve)
 - [ ] PILOT_LESSONS 104 -> each REAL review class becomes a check before next round (no check)
+- [ ] PILOT_LESSONS 105 -> card source line comes from its claims rows (no check)
 - [ ] R16 -> every financial number followed by what it means and why it matters (no check)
 - [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
 - [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)

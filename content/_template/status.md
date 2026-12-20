@@ -170,6 +170,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **showrunner** PILOT_LESSONS 102 -> no digits in panel or card ids (no check)
 - [ ] **showrunner** PILOT_LESSONS 103 -> repeat short answers recorded with --again (approve)
 - [ ] **showrunner** PILOT_LESSONS 104 -> each REAL review class becomes a check before next round (no check)
+- [ ] **art-director** PILOT_LESSONS 105 -> card source line comes from its claims rows (no check)
 - [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (no check)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)

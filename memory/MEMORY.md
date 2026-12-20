@@ -134,6 +134,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · Digits in panel ids read as numbers (PL102) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Repeat short answers not recordable (PL103) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Review rounds found new classes each time; make each REAL class a check (PL104) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Card source lines named documents without the figure (PL105) _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
