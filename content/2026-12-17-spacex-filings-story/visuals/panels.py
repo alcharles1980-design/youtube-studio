@@ -154,9 +154,8 @@ def load_content():
         means='ROCKETS BROUGHT IN ABOUT ONE DOLLAR IN EVERY EIGHT OF THE SALES')
     add('founded', 'doc', [1], kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='CORPORATE INFORMATION',
         quote='We were founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on March 14, 2002', gloss='INCORPORATED = THE COMPANY WAS LEGALLY CREATED')
-    add('sec', 'doc', [1], kick='SEC EDGAR, SPACEX FILING INDEX', head='REGULATION D NOTICE, AUGUST 2002',
-        quote='SpaceX filed its first notice of a private share sale with the SEC in August 2002. A paper filing: no amount is shown online.',
-        gloss='PRIVATE SALE = SHARES SOLD TO CHOSEN INVESTORS, NOT TO THE PUBLIC')
+    add('sec', 'cols', [2], title='AUGUST 2002: A NOTICE TO THE SEC', sub='SEC EDGAR, SpaceX filing index; our summary',
+        items=[('IN PLAIN WORDS', 'SPACEX FILED ITS FIRST NOTICE OF A PRIVATE SHARE SALE', 'A PAPER FILING: NO AMOUNT IS SHOWN ONLINE', Y), ('A PRIVATE SALE =', 'SHARES SOLD TO CHOSEN INVESTORS', 'NOT TO THE PUBLIC', W)])
     add('f1a', 'cols', [1, 2, 3], title='FALCON 1, ATTEMPT 1', sub='SpaceX\'s first rocket',
         items=[('WHEN', 'MARCH 2006', 'ON A PACIFIC ATOLL', W), ('WHAT HAPPENED', 'FAILED', 'ABOUT 30 SECONDS AFTER LIFT-OFF', Y), ('THE CAUSE, THE FAA THOUGHT', 'A FUEL LEAK', 'FAA, 2Q 2006 LAUNCH REPORT', W)])
     add('nasa06', 'flow', [1, 2, 3], title='18 AUGUST 2006: THE NASA AGREEMENT', sub="NASA SP-2014-617; months after the first failed launch",
@@ -235,8 +234,8 @@ def load_content():
         means='ALL THAT RESEARCH MONEY WENT INTO A ROCKET THAT HAD NOT YET BROUGHT IN REVENUE')
     add('reading', 'flow', [1, 2], title='OUR READING OF THE FIGURES, 2025', sub='Our reading, not SpaceX\'s words',
         items=[('IT HAD BECOME', 'A SATELLITE-INTERNET BUSINESS', 'STARLINK, THE PART MAKING MONEY', Y), ('THAT ALSO', 'BUILDS ITS OWN ROCKETS', 'THE ROCKETS WERE THE PART LOSING MONEY', W)])
-    add('prospectus', 'doc', [1], kick='SPACEX 424B4 PROSPECTUS, JUNE 2026', head='WHAT A PROSPECTUS IS',
-        quote='The document a company files before selling shares to the public', gloss='SPACEX PUBLISHED ONE IN JUNE 2026')
+    add('prospectus', 'cols', [2], title='WHAT A PROSPECTUS IS', sub='SpaceX 424B4; our summary',
+        items=[('IN PLAIN WORDS', 'THE DOCUMENT A COMPANY FILES BEFORE SELLING SHARES TO THE PUBLIC', 'OUR SUMMARY, NOT A QUOTE', Y), ('SPACEX PUBLISHED ONE', 'JUNE 2026', 'THE 424B4 PROSPECTUS', W)])
     add('prosp_flow', 'flow', [1, 2, 3], title='HOW SHARES GET SOLD', sub='The order of events',
         items=[('FIRST', 'FILE A PROSPECTUS', 'THE DOCUMENT SHOWS THE BUSINESS', W), ('THEN', 'SELL SHARES', 'TO THE PUBLIC', Y), ('SPACEX\'S WAS', 'JUNE 2026', 'AND IT SHOWED A THIRD BUSINESS', W)])
     add('merge', 'flow', [1, 2, 3], title='2 FEBRUARY 2026: SPACEX BOUGHT XAI', sub='SpaceX 424B4, Note 1',
