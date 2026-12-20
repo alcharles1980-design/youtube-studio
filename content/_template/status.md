@@ -162,6 +162,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **scriptwriter** PILOT_LESSONS 94 -> every plain-word gloss has a ledger row and source (no check)
 - [ ] **scriptwriter** PILOT_LESSONS 95 -> the Sources section is rebuilt with every draft (no check)
 - [ ] **scriptwriter** PILOT_LESSONS 96 -> no earlier verdict in what a fresh reviewer reads (no check)
+- [ ] **showrunner** PILOT_LESSONS 97 -> pictures start only on a script Albert accepted (no check)
 - [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (no check)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)

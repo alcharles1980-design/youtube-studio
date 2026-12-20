@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 275. Left out on purpose: 3. Could not place: 0.
+Rules: 276. Left out on purpose: 4. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -148,7 +148,7 @@ Rules: 275. Left out on purpose: 3. Could not place: 0.
 - (none placed)
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 36 rules)
+(key `pictures`; 37 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -178,6 +178,7 @@ Rules: 275. Left out on purpose: 3. Could not place: 0.
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
+- **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [no check] -> CL:[Look and sound]
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]
@@ -329,6 +330,7 @@ Rules: 275. Left out on purpose: 3. Could not place: 0.
 ## Left out on purpose
 - not in force: PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? ... -> CL:[Look and sound]
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
+- not in force: SpaceX v2: pictures rebuilt on draft 3x while the ... -> PL:PL97
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 
 ## Could not place
