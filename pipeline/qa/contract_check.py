@@ -538,6 +538,12 @@ def check_pictures(v, spoken, raw, add):
                 if val not in have: missing.setdefault(core, (i + hook, text))
     for core, (p, text) in sorted(missing.items()): add('FAIL', f'NUMBERS: {core} is drawn on screen in paragraph {p} ("{text[:60]}") but is not in the script, its Sources or the ledger')
     if not missing: add('PASS', 'NUMBERS: every number drawn on screen is in the script, its Sources or the ledger')
+    # PILOT_LESSONS 106 (20 Dec 2026): a document-page card's highlighted text must be the source's own words (pipeline/qa/docpage_quotes.py)
+    if (v / 'visuals/panels.py').exists() and (v / 'research/sources').is_dir():
+        try:
+            sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import docpage_quotes
+            for sev, msg in docpage_quotes.check(v): add(sev, msg)
+        except Exception as e: add('WARN', f'DOCPAGE: could not run docpage_quotes.py ({type(e).__name__}: {str(e)[:80]})')
     # a quote card that shows words in quotation marks: the words must be spoken in the script or held in a ledger row's quote
     held = qnorm(' / '.join(t for _, _, t in spoken)) + ' / '
     if ledger:

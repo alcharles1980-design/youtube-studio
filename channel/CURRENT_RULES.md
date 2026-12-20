@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 284. Left out on purpose: 5. Could not place: 0.
+Rules: 285. Left out on purpose: 5. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -29,7 +29,7 @@ Rules: 284. Left out on purpose: 5. Could not place: 0.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 92 rules)
+(key `script`; 93 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -116,6 +116,7 @@ Rules: 284. Left out on purpose: 5. Could not place: 0.
 - **PL102** A panel id with digits (cust345) was ... [no check] -> PL:PL102 +1
 - **PL103** approve.py could not record the same short ... [approve] -> PL:PL103 +1
 - **PL105** PILOT_LESSONS 105 -> card source line comes from ... [no check] -> CL:[Look and sound]
+- **PL106** Document-page cards (styled as a filing) highlighted ... [contract_check] -> PL:PL106 +1
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]
