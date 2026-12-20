@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i084 NEW -> NEW: keep the Changes log out of script.md, because the cold reviewer reads earlier... -> no check yet
 - i095 NEW -> i083. -> no check yet
 - i096 NEW -> NEW - the approval-word check in engine.py should not fire on evidence notes in... -> no check yet
-- ... and 13 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 18 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

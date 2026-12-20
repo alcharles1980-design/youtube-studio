@@ -1,15 +1,16 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 271. Left out on purpose: 3. Could not place: 0.
+Rules: 275. Left out on purpose: 3. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
 - (none placed)
 
 ## 1. Topic and research (gate 1)
-(key `research`; 9 rules)
+(key `research`; 10 rules)
 - **R9** Research is not copying -> RU:R9 +1
+- **PL94** Plain-word glosses were written from general knowledge ... [no check] -> PL:PL94 +1
 - Facts (source-researcher): contract_check --stage script; facts.py check; dates get their own value-less row -> AS:[Every stage: what]
 - Topic (scout): prevideo.py no "NO DATA"; 10 title candidates linted 85+ (title.py); top ... -> AS:[Every stage: what]
 - Answers one money question a normal person has ... -> CL:[Topic]
@@ -20,14 +21,15 @@ Rules: 271. Left out on purpose: 3. Could not place: 0.
 - steps 2b (the claims ledger) and 15b (the ... -> PP:[]
 
 ## 2. Story outline (gate 1b)
-(key `outline`; 4 rules)
+(key `outline`; 5 rules)
 - **R8** Clean structure and ending -> RU:R8 +1
 - **R14** Every company story covers how it makes ... -> RU:R14 +3
+- **PL93** A period word drifted: chapter 5 said ... [no check] -> PL:PL93 +1
 - Long videos 12-16 minutes (or the blueprint's range) ... (later: this page says 12-16, channel/CONTENT_GUIDE.md says 11-17; no ...) -> CL:[Body]
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 86 rules)
+(key `script`; 88 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -108,6 +110,8 @@ Rules: 271. Left out on purpose: 3. Could not place: 0.
 - **PL14** Most fixes were structural, so the script ... [no check] -> PL:PL14
 - **PL21** A reviewer "failed" a correct fact (the ... [no check] -> PL:PL21
 - **PL39** The pilot's numbers and words written into ... [no check] -> PL:PL39
+- **PL95** The script's Sources section fell 25-69 places ... [no check] -> PL:PL95 +1
+- **PL96** The script's own '## Changes' section carried ... [no check] -> PL:PL96 +1
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]

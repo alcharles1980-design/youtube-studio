@@ -16,13 +16,6 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 
 ## Learnings (auto)
 
-- 2026-12-14 · Account skill needs its scripts bundled; prevideo.py now writes to $YTR_REPO, the repo, or the current folder _(skill-yt-video-research-account, claude-opus-5-5)_
-- 2026-12-14 · A new decision (content mix) left the old numbers in 5 other files; grep for the old figure after any decision _(repo-audit, unknown)_
-- 2026-12-14 · HF download cache files are read-only: copy with copyfile and chmod _(video-folders, unknown)_
-- 2026-12-14 · The pilot's thumbnail A repeats the title and has 8 words: the new lint caught it _(packaging, unknown)_
-- 2026-12-14 · A template scene kind with fixed words leaks one video's text into the next; carry-forward lets later steps omit data but the first step must have it _(before-video-2, unknown)_
-- 2026-12-14 · fact_diff sees only numbers; a rewrite added an unsourced word claim that passed every check until a fresh fact review _(folder-audit, unknown)_
-- 2026-12-14 · export_video.py built content/content/<folder> from a relative path and still reported nothing missing _(folder-audit, unknown)_
 - 2026-12-14 · A file that CI compares (content/BOARD.md) must not depend on today's date: put anything dated in engine.py next/check, and keep the board to what the files say. _(system-review, claude-fable-5-2)_
 - 2026-12-14 · A guard that reads tool names must split camelCase and read words in any order (insert_video, uploadVideo); run it over every real connector tool name in the session (196 names -> exactly the 8 that publish). _(system-review, claude-fable-5-2)_
 - 2026-12-14 · YouTube 2026: from 1 Feb 2027 the Partner Programme needs 8,000 watch hours; the 16 Jul 2026 clarification names AI personas on finance as unable to earn. We never advise and the narrator never poses as a person or expert (channel/POLICY.md re-check). _(system-review, claude-fable-5-2)_
@@ -137,6 +130,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · Screens without information and numbers without context passed 8 pictures rounds and 8 viewer rounds: no rule asked for them (PL89, PL90) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Pace target 15 let a slow video pass; NVIDIA is the bar (PL91) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Regenerating voice/lines.json in the folder voided a running viewer test (PL92) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Period drift between chapters (PL93) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Glosses written without sources (PL94) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Sources section behind the text (PL95) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Changes section leaked scores to fresh reviewers (PL96) _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
