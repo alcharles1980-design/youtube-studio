@@ -101,7 +101,7 @@ claims:
   saved: research/sources/faa-2008-year-in-review.txt
 - id: c08
   fact: Gwynne Shotwell (President) on the hard years, as quoted by NASA - her biggest challenge was finding investors and customers before the rockets had proven themselves.
-  says: ["I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it", "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors"]
+  says: ["I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it", "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves"]
   used_in: [script]
   as_of: '2014-01-01'
   source: NASA/SP-2014-617 (2014), chapter 5, quoting a NASA interview with Gwynne Shotwell
@@ -2231,12 +2231,12 @@ claims:
   source: SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-26-052535), Notes, Financial Instruments
   url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm
   kind: primary
-  quote: Marketable securities Government securities II 6,487
+  quote: short-term marketable securities of $6,487 million as of June 30, 2026
   retrieved: '2026-12-19'
   saved: research/sources/spacex-2026-08-04-10q-q2.txt
-  says: ["Those loans could be turned back into cash within days"]
+  says: ["SpaceX's filings count those holdings as short-term securities, one of its main sources of cash"]
   used_in: [script]
-  note: "Q2 10-Q saved lines 696-701 (fair value table: Cash 23,886; Money market funds 65,625; Government securities level I 4,011 inside cash equivalents; Marketable securities - Government securities level II 6,487 = c79). \"government bonds\" is our plain word for \"government securities\"; \"sell within days\" is our reading of level II marketable securities (as c155). Table re-read by the source-researcher, 19 Dec 2026. Draft 3y \"Those loans could be turned back into cash within days\": our reading of level II marketable securities (as c155), not the filing's words; \"lent to governments\" as c155's note."
+  note: "Quote since script draft 3z (fact review r28): the Q2 10-Q, saved line 1701, lists these short-term marketable securities among SpaceX's \"primary sources of liquidity\" (the Q3 10-Q line 1821 says the same at 30 Sep: $38,561 million). The fair value table (\"Marketable securities Government securities II 6,487\") is at lines 696-701. Q2 10-Q saved lines 696-701 (fair value table: Cash 23,886; Money market funds 65,625; Government securities level I 4,011 inside cash equivalents; Marketable securities - Government securities level II 6,487 = c79). \"government bonds\" is our plain word for \"government securities\"; \"sell within days\" is our reading of level II marketable securities (as c155). Table re-read by the source-researcher, 19 Dec 2026. Draft 3y \"Those loans could be turned back into cash within days\": our reading of level II marketable securities (as c155), not the filing's words; \"lent to governments\" as c155's note."
 - id: c173
   fact: OURS - nameplate AI compute 1.7 GW at 30 Sep 2026 against 0.6 GW a year earlier (c94) = about 2.8 times.
   kind: own
