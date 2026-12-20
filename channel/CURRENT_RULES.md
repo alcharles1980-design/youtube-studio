@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 286. Left out on purpose: 6. Could not place: 0.
+Rules: 287. Left out on purpose: 6. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -231,11 +231,12 @@ Rules: 286. Left out on purpose: 6. Could not place: 0.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 15 rules)
+(key `render`; 16 rules)
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
 - **PL86** The disk filled at 15:19 mid-render (old ... [no check] -> PL:PL86 +1
 - **PL88** pace_check said 6.2 changes a minute (longest ... [no check] -> PL:PL88 +1
+- **PL108** The SpaceX v2 render was started in ... [test_render_fg] -> PL:PL108 +1
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - final_check.py on the master: no held picture running ... -> CL:[After the render]
 - qa_report.py: one report in audits/ with no open ... -> CL:[After the render]

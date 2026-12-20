@@ -251,3 +251,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i227 | 2026-12-20 | retro d46f988a39ae (gotcha) | art-director | Doc-page cards showed our words under a filing label (PL106) | PL106 |  | open | 2026-12-27 |
 | i228 | 2026-12-20 | content/2026-12-17-spacex-filings-story/audits/2026-12-20_fact_review_draft4_r5.md (Suggestion line) | fact-checker | have docpage_quotes.py match each quote against the saved file named by the card's label (a label-to-file map), not against all sources pooled, and include panels.py and charts.py in the Screen sha, so a card-only change shows in the stamp. | NEW |  | open | 2026-12-27 |
 | i229 | 2026-12-20 | retro 61c8eed04413 (gotcha) | showrunner | Screen sha misses panels.py/charts.py (PL107) | PL107 |  | open | 2026-12-27 |
+| i230 | 2026-12-20 | retro f442532e552f (gotcha) | render-engineer | Background render stopped after reply ended, twice (PL108) | PL108 |  | open | 2026-12-27 |

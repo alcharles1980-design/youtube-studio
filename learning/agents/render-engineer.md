@@ -2,5 +2,6 @@
 Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's findings, then open rows, then rows a check now catches. Each line: id -> what is still missing -> its check; the wording is in the record (`channel/ONE_RECORD.md`).
 - Albert 2026-12-14 P26, PL62 -> opening v2: too less, too slow, not captivating; pace counted on the plan, not... -> caught by: pre_albert.py, test_gate_order.py
 - i129 NEW -> NEW: deliver.py on a phone copy runs pre_albert on a file whose sha differs... -> no check yet
+- i230 PL108 -> Background render stopped after reply ended, twice -> no check yet
 - i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
 - i033 PL71, P20 -> check: test:tests/test_pipeline_plan_holds.py
