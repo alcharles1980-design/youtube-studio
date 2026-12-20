@@ -154,7 +154,7 @@ Rules: 290. Left out on purpose: 8. Could not place: 0.
 - **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 43 rules)
+(key `pictures`; 42 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -190,7 +190,6 @@ Rules: 290. Left out on purpose: 8. Could not place: 0.
 - **PL101** The page template reads stamp r=0 as ... [no check] -> PL:PL101 +1
 - **PL104** Ten pictures rounds and four fact rounds ... [no check] -> PL:PL104 +1
 - **PL109** PILOT_LESSONS 109 -> content fills the frame, no ... [contract_check] -> CL:[Look and sound]
-- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [pace_check] -> CL:[Look and sound]
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]
@@ -234,12 +233,13 @@ Rules: 290. Left out on purpose: 8. Could not place: 0.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 16 rules)
+(key `render`; 17 rules)
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
 - **PL86** The disk filled at 15:19 mid-render (old ... [no check] -> PL:PL86 +1
 - **PL88** pace_check said 6.2 changes a minute (longest ... [no check] -> PL:PL88 +1
 - **PL108** The SpaceX v2 render was started in ... [test_render_fg] -> PL:PL108 +1
+- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [pace_check] -> CL:[Look and sound]
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - final_check.py on the master: no held picture running ... -> CL:[After the render]
 - qa_report.py: one report in audits/ with no open ... -> CL:[After the render]
