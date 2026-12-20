@@ -111,6 +111,30 @@ def info_into_map(video, out):
             + ' | '.join(l.split('INFO-CHECK', 1)[1].strip()[:90] for l in fails[:4]) + '  Fix BEFORE the full render (art-director).') if fails else 'INFO PASS (something to read on every screen, no blank document page)'
     t = m.read_text().split('\n'); t.insert(2, head); m.write_text('\n'.join(t)); print(head); return not fails
 
+def frame_into_map(video, work, out):
+    """(20 Dec 2026, R17, PILOT_LESSONS 109 and 110) the frame-fill check (pipeline/qa/frame_fill.py) on the pack's own body and hook stills, written into map.md's header
+    as a FRAME line next to PACE and INFO; the full per-still report goes to OUT/frame_fill.txt (first line 'video: <name>', which contract_check reads).
+    Skipped (None) when the tool or the stills are missing. A FAIL names how many stills are bare or half-empty."""
+    m = pathlib.Path(out) / 'map.md'
+    if not m.exists() or not (ROOT / 'pipeline/qa/frame_fill.py').exists(): return None
+    import frame_fill
+    nf, nw, n, lines = frame_fill.run(video, pathlib.Path(work))
+    if not n: return None
+    (pathlib.Path(out) / 'frame_fill.txt').write_text(f'video: {pathlib.Path(video).name.removeprefix("zz-").removesuffix("-pics")}\n' + '\n'.join(lines) + '\n')
+    head = (f'FRAME FAIL ({nf} of {n} stills have over 45% bare background or a card over 40% empty; {nw} more WARN: python3 pipeline/qa/frame_fill.py content/<folder> <pack>; '
+            f'full list {pathlib.Path(out).name}/frame_fill.txt). Fill every frame with a picture (R17; art-director).') if nf else (
+            f'FRAME PASS ({n} stills, no frame over 45% bare, no card over 40% empty; {nw} WARN)')
+    t = m.read_text().split('\n'); t.insert(3, head); m.write_text('\n'.join(t)); print(head); return not nf
+
+def variety_into_map(video, out):
+    """(20 Dec 2026, R17) the variety check (pipeline/qa/variety_check.py) on the picture plan, as a VARIETY line in map.md's header."""
+    m = pathlib.Path(out) / 'map.md'
+    if not m.exists() or not (ROOT / 'pipeline/qa/variety_check.py').exists() or not (pathlib.Path(video) / 'visuals/spec.py').exists(): return None
+    import variety_check
+    fails, lines = variety_check.run(video)
+    head = (f'VARIETY FAIL ({len(fails)} problems: ' + ' | '.join(l.split('VARIETY', 2)[-1].strip()[:80] for l in lines if l.startswith('FAIL'))[:300] + '; python3 pipeline/qa/variety_check.py content/<folder>)') if fails else 'VARIETY PASS (no layout over twice in a row, none over a quarter of the video)'
+    t = m.read_text().split('\n'); t.insert(4, head); m.write_text('\n'.join(t)); print(head); return not fails
+
 def main(a):
     flags = {x for x in a if x.startswith('--') and x != '--work'}
     work = None
@@ -155,6 +179,8 @@ def main(a):
     for f in sorted((out / 'seams').glob('seam_*.jpg')): shutil.copy(f, out / f"break_{f.stem[5:]}.jpg")
     pace_into_map(work, out)
     info_into_map(p['copy'], out)
+    frame_into_map(p['copy'], work, out)
+    variety_into_map(p['copy'], out)
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')
