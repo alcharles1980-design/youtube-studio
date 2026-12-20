@@ -2289,3 +2289,77 @@ claims:
   - after paying its own running costs, Starlink was left with a profit
   used_in:
   - script
+# ---------------------------------------------------------------- chart-only figures (card_sources.py, 20 Dec 2026)
+- id: c177
+  fact: Space segment (rockets) revenue 2024 3.796bn (2025 4.086bn, up 7.6%).
+  says: []
+  used_in: [chart rocket_sales]
+  value: 3796000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, 11 Jun 2026, MD&A, Space segment 2025 vs 2024 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $4,086 $3,796 $290 7.6%
+  retrieved: '2026-12-20'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file lines 6055-6059 (columns 2025, 2024, $ change, % change). The same 3,796 heads the 2024 vs 2023 table (c28, line 6499). Drawn as "$3.8B" on the chart rocket_sales; not spoken. Added by the source-researcher, 20 Dec 2026 (card_sources.py).'
+- id: c178
+  fact: Connectivity (Starlink) income from operations 2023 469m (2024 2.006bn).
+  says: []
+  used_in: [chart starlink_profit]
+  value: 469000000
+  unit: USD
+  as_of: '2023-12-31'
+  source: SpaceX 424B4, 11 Jun 2026, MD&A, Connectivity segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: December 31, 2024 increased by $1,537 million to $2,006 million compared to $469 million for the year ended
+  retrieved: '2026-12-20'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file line 4865 (the sentence starts on line 4863, "Connectivity income from operations for the year ended", before a page break, and ends "December 31, 2023."). Drawn as "$0.47B" on the chart starlink_profit; recast group figures (header). Operating income, not net profit (c176). Added by the source-researcher, 20 Dec 2026.'
+- id: c179
+  fact: Connectivity (Starlink) income from operations 2024 2.006bn.
+  says: []
+  used_in: [chart starlink_profit]
+  value: 2006000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, 11 Jun 2026, MD&A, Connectivity segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Connectivity income from operations for 2025 increased by $2,417 million to $4,423 million compared to $2,006
+  retrieved: '2026-12-20'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file line 4861. Drawn as "$2.0B" on starlink_profit, which card_sources.py had matched by coincidence to c169 (a ratio of 1.989); this row is the real one. Added by the source-researcher, 20 Dec 2026.'
+- id: c180
+  fact: OURS - cash and cash equivalents plus marketable securities at 30 Sep 2026 = 51.294bn + 38.561bn = 89.855bn.
+  says: []
+  used_in: [chart cash]
+  kind: own
+  calc: c80 + c81
+  value: 89855000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Drawn as "$89.9B" on the chart cash. Inputs also in the Q3 10-Q balance sheet (research/sources/spacex-2026-10-22-10q-q3.txt lines 175-176) and its liquidity sentence (line 1821: "total cash and cash equivalents of $51,294 million, and short-term marketable securities of $38,561 million"). The 10-Q gives no total: our sum. Added by the source-researcher, 20 Dec 2026.'
+- id: c181
+  fact: OURS - cash and cash equivalents plus marketable securities at 30 Jun 2026 = 93.522bn + 6.487bn = 100.009bn.
+  says: []
+  used_in: [chart cash]
+  kind: own
+  calc: c78 + c79
+  value: 100009000000
+  unit: USD
+  as_of: '2026-06-30'
+  note: 'Drawn as "$100.0B" on the chart cash (Q2 10-Q balance sheet, c78, c79; the CFO''s rounded 100bn is c156). Fixed date, not stale. Added by the source-researcher, 20 Dec 2026.'
+- id: c182
+  fact: OURS - holders other than Musk had about 17.7% of the votes after the share sale (100 - 82.3, c40).
+  says: []
+  used_in: [chart vote_pie]
+  kind: own
+  calc: 100 - c40
+  value: 17.7
+  unit: percent of voting power
+  as_of: '2026-06-15'
+  note: 'The prospectus states only Musk''s share (approximately 82.3% with the extra shares sold, c40); 17.7% is our subtraction and is "about" like its input. The chart''s source line should then say "our arithmetic" beside the 424B4. Added by the source-researcher, 20 Dec 2026.'
