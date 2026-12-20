@@ -362,24 +362,25 @@
  },
  {
   "p": 33,
-  "say": "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest. It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year.",
+  "say": "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest. It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year. Altogether, by the end of June twenty twenty-six, it had about a hundred billion dollars.",
   "idx": [
    69,
-   70
+   70,
+   71
   ],
-  "text": "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest. It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year.",
+  "text": "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest. It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year. Altogether, by the end of June 2026, it had about 100 billion dollars.",
   "sec": "Chapter 5: The third quarter of 2026",
   "para": 37
  },
  {
   "p": 34,
-  "say": "Altogether, by the end of June twenty twenty-six, it had about a hundred billion dollars in cash and in money it had lent to governments. SpaceX's filings count those holdings as short-term securities, one of its main sources of cash. Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet.",
+  "say": "About ninety-three point five billion of that was cash or close to it, and the rest, about six point five billion, was short-term securities, money it had lent to governments. Its filings list both among its main sources of cash. Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet.",
   "idx": [
-   71,
    72,
-   73
+   73,
+   74
   ],
-  "text": "Altogether, by the end of June 2026, it had about 100 billion dollars in cash and in money it had lent to governments. SpaceX's filings count those holdings as short-term securities, one of its main sources of cash. Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet.",
+  "text": "About 93.5 billion of that was cash or close to it, and the rest, about 6.5 billion, was short-term securities, money it had lent to governments. Its filings list both among its main sources of cash. Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet.",
   "sec": "Chapter 5: The third quarter of 2026",
   "para": 37
  },
@@ -387,9 +388,9 @@
   "p": 35,
   "say": "Start with the money coming in. Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest. Those sales came from launches and government space programmes, from Starlink, and from ads on X and AI services.",
   "idx": [
-   74,
    75,
-   76
+   76,
+   77
   ],
   "text": "Start with the money coming in. Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest. Those sales came from launches and government space programmes, from Starlink, and from ads on X and AI services.",
   "sec": "Chapter 5: The third quarter of 2026",
@@ -399,12 +400,12 @@
   "p": 36,
   "say": "Behind that growth, SpaceX gives three main reasons. It had started renting computing power to other companies, such as the AI firm Anthropic. More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August. Anthropic agreed to pay one point two five billion dollars a month, though either side may end the deal after the first three months. If it ran its full course, that would be about fifteen billion dollars a year. Part of what SpaceX builds for AI, it rents straight out to other companies.",
   "idx": [
-   77,
    78,
    79,
    80,
    81,
-   82
+   82,
+   83
   ],
   "text": "Behind that growth, SpaceX gives three main reasons. It had started renting computing power to other companies, such as the AI firm Anthropic. More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August. Anthropic agreed to pay 1.25 billion dollars a month, though either side may end the deal after the first three months. If it ran its full course, that would be about 15 billion dollars a year. Part of what SpaceX builds for AI, it rents straight out to other companies.",
   "sec": "Chapter 5: The third quarter of 2026",
@@ -414,9 +415,9 @@
   "p": 37,
   "say": "Over the first nine months of twenty twenty-six, we added up what each business made or lost from its day-to-day running. Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars. So Starlink was the only one of the three paying its running costs.",
   "idx": [
-   83,
    84,
-   85
+   85,
+   86
   ],
   "text": "Over the first nine months of 2026, we added up what each business made or lost from its day-to-day running. Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of 705 million dollars. So Starlink was the only one of the three paying its running costs.",
   "sec": "Chapter 5: The third quarter of 2026",
@@ -426,9 +427,9 @@
   "p": 38,
   "say": "Profit leaves something out, though, because SpaceX was also spending heavily on building. By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites. Most of that building was for AI.",
   "idx": [
-   86,
    87,
-   88
+   88,
+   89
   ],
   "text": "Profit leaves something out, though, because SpaceX was also spending heavily on building. By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites. Most of that building was for AI.",
   "sec": "Chapter 5: The third quarter of 2026",
@@ -438,11 +439,11 @@
   "p": 39,
   "say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building, the figure we started with. Its operations brought in nine point six billion dollars of cash, after paying its running costs. By our arithmetic, building ran about ten billion dollars ahead of that cash. Cash is not the same as profit, partly because it counts money some customers paid up front. Either way, the business could not yet cover its building on its own.",
   "idx": [
-   89,
    90,
    91,
    92,
-   93
+   93,
+   94
   ],
   "text": "In the third quarter alone, SpaceX spent 19.6 billion dollars on building, the figure we started with. Its operations brought in 9.6 billion dollars of cash, after paying its running costs. By our arithmetic, building ran about 10 billion dollars ahead of that cash. Cash is not the same as profit, partly because it counts money some customers paid up front. Either way, the business could not yet cover its building on its own.",
   "sec": "Chapter 5: The third quarter of 2026",
@@ -452,9 +453,9 @@
   "p": 40,
   "say": "Instead, the difference came out of the pile. During those same three months, its cash and the money it had lent to governments fell by about as much. Already, the pile built up by the share sale was shrinking.",
   "idx": [
-   94,
    95,
-   96
+   96,
+   97
   ],
   "text": "Instead, the difference came out of the pile. During those same three months, its cash and the money it had lent to governments fell by about as much. Already, the pile built up by the share sale was shrinking.",
   "sec": "Chapter 5: The third quarter of 2026",
@@ -464,10 +465,10 @@
   "p": 41,
   "say": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for the AI business. For Starlink, the same sum comes to about twenty-nine cents for every dollar of its sales, and for the rockets about ninety-one cents. So the AI business, far more than the rockets or Starlink, is where the pile is going.",
   "idx": [
-   97,
    98,
    99,
-   100
+   100,
+   101
   ],
   "text": "Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for the AI business. For Starlink, the same sum comes to about 29 cents for every dollar of its sales, and for the rockets about 91 cents. So the AI business, far more than the rockets or Starlink, is where the pile is going.",
   "sec": "Chapter 5: The third quarter of 2026",
@@ -477,9 +478,9 @@
   "p": 42,
   "say": "This was not one unusual quarter. Over the first three quarters of twenty twenty-six, sales almost doubled against the same months a year before, from thirteen point seven billion dollars to twenty-seven point one billion. Spending on building grew much faster, and the gap between them was getting wider, not closing.",
   "idx": [
-   101,
    102,
-   103
+   103,
+   104
   ],
   "text": "This was not one unusual quarter. Over the first three quarters of 2026, sales almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion. Spending on building grew much faster, and the gap between them was getting wider, not closing.",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -489,12 +490,12 @@
   "p": 43,
   "say": "SpaceX also has sales already lined up, which it calls its backlog. Backlog means work customers have signed up for, and sometimes already paid for, that it has not yet done. This backlog grew from twenty-eight point four billion dollars at the end of twenty twenty-five to sixty-three billion nine months later. About two thirds of it, SpaceX expects, will count as sales within twelve months. Much of the coming year's sales is already signed. Among its new orders in the third quarter was a contract to land cargo on the Moon with Starship.",
   "idx": [
-   104,
    105,
    106,
    107,
    108,
-   109
+   109,
+   110
   ],
   "text": "SpaceX also has sales already lined up, which it calls its backlog. Backlog means work customers have signed up for, and sometimes already paid for, that it has not yet done. This backlog grew from 28.4 billion dollars at the end of 2025 to 63 billion nine months later. About two thirds of it, SpaceX expects, will count as sales within twelve months. Much of the coming year's sales is already signed. Among its new orders in the third quarter was a contract to land cargo on the Moon with Starship.",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -504,9 +505,9 @@
   "p": 44,
   "say": "For the rockets, the filings point to Starship, the rocket whose research cost so much in twenty twenty-five. Starship made its first orbital flight in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation. According to SpaceX, that was also Starship's first mission to bring in revenue.",
   "idx": [
-   110,
    111,
-   112
+   112,
+   113
   ],
   "text": "For the rockets, the filings point to Starship, the rocket whose research cost so much in 2025. Starship made its first orbital flight in the third quarter of 2026, carrying 26 Starlink satellites of a new generation. According to SpaceX, that was also Starship's first mission to bring in revenue.",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -516,9 +517,9 @@
   "p": 45,
   "say": "SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for twenty twenty-nine. For Starlink, building means more of those new satellites and the ground stations that talk to them. Each Starship launch, SpaceX expects, will carry up to sixty of those satellites.",
   "idx": [
-   113,
    114,
-   115
+   115,
+   116
   ],
   "text": "SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029. For Starlink, building means more of those new satellites and the ground stations that talk to them. Each Starship launch, SpaceX expects, will carry up to 60 of those satellites.",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -528,12 +529,12 @@
   "p": 46,
   "say": "For AI, building means data centres full of chips, counted in gigawatts of power. SpaceX reported one point seven gigawatts of computing capacity by the end of September twenty twenty-six, up from point six gigawatts a year earlier. Within a year, its computing power had nearly tripled. Since then, an investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment. Afterwards it will lease that equipment to SpaceX. Rent on it runs over about five years, interest included, so less comes out of the cash pile straight away.",
   "idx": [
-   116,
    117,
    118,
    119,
    120,
-   121
+   121,
+   122
   ],
   "text": "For AI, building means data centres full of chips, counted in gigawatts of power. SpaceX reported 1.7 gigawatts of computing capacity by the end of September 2026, up from 0.6 gigawatts a year earlier. Within a year, its computing power had nearly tripled. Since then, an investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI computing equipment. Afterwards it will lease that equipment to SpaceX. Rent on it runs over about five years, interest included, so less comes out of the cash pile straight away.",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -543,11 +544,11 @@
   "p": 47,
   "say": "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel. In August twenty twenty-six, Texas announced its first phase, a project of more than sixteen point eight billion dollars, so the chip plan had become real. Further out, SpaceX wants to put AI computers on satellites in orbit. In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight. Rockets, satellites and computers are where the money is going, and AI takes by far the most.",
   "idx": [
-   122,
    123,
    124,
    125,
-   126
+   126,
+   127
   ],
   "text": "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel. In August 2026, Texas announced its first phase, a project of more than 16.8 billion dollars, so the chip plan had become real. Further out, SpaceX wants to put AI computers on satellites in orbit. In the words of its prospectus, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\". Rockets, satellites and computers are where the money is going, and AI takes by far the most.",
   "sec": "Chapter 6: What SpaceX says it is building",
@@ -557,10 +558,10 @@
   "p": 48,
   "say": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published. So the business that pays for the others was still growing, and the biggest spender had, for one quarter, covered its own running costs.",
   "idx": [
-   127,
    128,
    129,
-   130
+   130,
+   131
   ],
   "text": "There is good news in the same filings, too. Starlink's operating profit in the third quarter was about double a year earlier. And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published. So the business that pays for the others was still growing, and the biggest spender had, for one quarter, covered its own running costs.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -570,9 +571,9 @@
   "p": 49,
   "say": "They also set out what could go wrong. One customer of the AI business, unnamed in the filing, accounted for thirty-four point five percent of SpaceX's sales in that quarter. If that one customer left, about a third of the company's sales would go with it.",
   "idx": [
-   131,
    132,
-   133
+   133,
+   134
   ],
   "text": "They also set out what could go wrong. One customer of the AI business, unnamed in the filing, accounted for 34.5 percent of SpaceX's sales in that quarter. If that one customer left, about a third of the company's sales would go with it.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -582,8 +583,8 @@
   "p": 50,
   "say": "The prospectus said that once the shares were sold, Musk, SpaceX's chief executive, would control about eighty-two percent of the shareholder votes, enough to decide them on his own. Elsewhere it lists the company's dependence on him as a risk.",
   "idx": [
-   134,
-   135
+   135,
+   136
   ],
   "text": "The prospectus said that once the shares were sold, Musk, SpaceX's chief executive, would control about 82 percent of the shareholder votes, enough to decide them on his own. Elsewhere it lists the company's dependence on him as a risk.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -593,9 +594,9 @@
   "p": 51,
   "say": "Two softer spots show up in the latest results. SpaceX made thirty-five launches in the third quarter of twenty twenty-six, down from forty-four in the same quarter of twenty twenty-five. And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
   "idx": [
-   136,
    137,
-   138
+   138,
+   139
   ],
   "text": "Two softer spots show up in the latest results. SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025. And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -605,8 +606,8 @@
   "p": 52,
   "say": "Then, on the twentieth of October twenty twenty-six, SpaceX said its board had set up a special committee to look at combining with Tesla. Tesla is the electric-car maker Musk also runs.",
   "idx": [
-   139,
-   140
+   140,
+   141
   ],
   "text": "Then, on 20 October 2026, SpaceX said its board had set up a special committee to look at combining with Tesla. Tesla is the electric-car maker Musk also runs.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -616,8 +617,8 @@
   "p": 53,
   "say": "But on the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms. Going forward, it would carry on as a separate company.",
   "idx": [
-   141,
-   142
+   142,
+   143
   ],
   "text": "But on 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\". Going forward, it would carry on as a separate company.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -627,9 +628,9 @@
   "p": 54,
   "say": "The filings leave three questions open. They don't say who that one customer is, or which terms, beyond price, the two sides could not agree on. Nor do they say how the share-sale money will be split between AI, launch and satellites.",
   "idx": [
-   143,
    144,
-   145
+   145,
+   146
   ],
   "text": "The filings leave three questions open. They don't say who that one customer is, or which terms, beyond price, the two sides could not agree on. Nor do they say how the share-sale money will be split between AI, launch and satellites.",
   "sec": "Chapter 7: Good news, then what could go wrong",
@@ -639,12 +640,12 @@
   "p": 55,
   "say": "So who has paid for SpaceX? First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery. After that came the millions of people paying for Starlink. Since June twenty twenty-six, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds. For its AI computers, an Apollo-linked investor is buying the equipment. With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference.",
   "idx": [
-   146,
    147,
    148,
    149,
    150,
-   151
+   151,
+   152
   ],
   "text": "So who has paid for SpaceX? First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery. After that came the millions of people paying for Starlink. Since June 2026, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds. For its AI computers, an Apollo-linked investor is buying the equipment. With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference.",
   "sec": "Payoff",
@@ -654,8 +655,8 @@
   "p": 56,
   "say": "Three things will show whether that can last. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.",
   "idx": [
-   152,
-   153
+   153,
+   154
   ],
   "text": "Three things will show whether that can last. SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.",
   "sec": "Payoff",
@@ -665,8 +666,8 @@
   "p": 57,
   "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them.",
   "idx": [
-   154,
-   155
+   155,
+   156
   ],
   "text": "On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end. After that, he is free to sell some of them.",
   "sec": "Payoff",
@@ -676,9 +677,9 @@
   "p": 58,
   "say": "And during twenty twenty-seven, SpaceX plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. Payment for one of them will be mostly in SpaceX shares rather than cash. Each of those will show who is paying for SpaceX next.",
   "idx": [
-   156,
    157,
-   158
+   158,
+   159
   ],
   "text": "And during 2027, SpaceX plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones. Payment for one of them will be mostly in SpaceX shares rather than cash. Each of those will show who is paying for SpaceX next.",
   "sec": "Payoff",
@@ -688,9 +689,9 @@
   "p": 59,
   "say": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings. This video is for education only, not investment advice. Who do you think will pay for SpaceX's next step?",
   "idx": [
-   159,
    160,
-   161
+   161,
+   162
   ],
   "text": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings. This video is for education only, not investment advice. Who do you think will pay for SpaceX's next step?",
   "sec": "Close",

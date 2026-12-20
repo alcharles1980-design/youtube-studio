@@ -195,7 +195,7 @@
 "p": 14,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
-"vis": "FALCON 1: FOUR TRIES, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), then ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. Source: NASA SP-2014-617; FAA 2008 Year in Review.",
+"vis": "Tag FALCON 1: FOUR TRIES; the four-tries chart as a cover, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), then ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; stamp AT THE FOURTH TRY. Source: NASA SP-2014-617; FAA 2008 Year in Review.",
 "text": "Only on the fourth try, on 28 September 2008, did Falcon 1 reach orbit.",
 "say": "Only on the fourth try, on the twenty-eighth of September two thousand eight, did Falcon one reach orbit."
 },
@@ -555,7 +555,7 @@
 "p": 37,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B, CASH + SHORT-TERM SECURITIES (small print: A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B = CASH $93.5B + SHORT-TERM SECURITIES $6.5B (small print: BOTH A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
 "text": "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest.",
 "say": "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest."
 },
@@ -563,7 +563,7 @@
 "p": 37,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B, CASH + SHORT-TERM SECURITIES (small print: A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B = CASH $93.5B + SHORT-TERM SECURITIES $6.5B (small print: BOTH A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
 "text": "It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year.",
 "say": "It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year."
 },
@@ -571,23 +571,31 @@
 "p": 37,
 "s": 2,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B, CASH + SHORT-TERM SECURITIES (small print: A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
-"text": "Altogether, by the end of June 2026, it had about 100 billion dollars in cash and in money it had lent to governments.",
-"say": "Altogether, by the end of June twenty twenty-six, it had about a hundred billion dollars in cash and in money it had lent to governments."
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B = CASH $93.5B + SHORT-TERM SECURITIES $6.5B (small print: BOTH A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"text": "Altogether, by the end of June 2026, it had about 100 billion dollars.",
+"say": "Altogether, by the end of June twenty twenty-six, it had about a hundred billion dollars."
 },
 {
 "p": 37,
 "s": 3,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B, CASH + SHORT-TERM SECURITIES (small print: A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
-"text": "SpaceX's filings count those holdings as short-term securities, one of its main sources of cash.",
-"say": "SpaceX's filings count those holdings as short-term securities, one of its main sources of cash."
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B = CASH $93.5B + SHORT-TERM SECURITIES $6.5B (small print: BOTH A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"text": "About 93.5 billion of that was cash or close to it, and the rest, about 6.5 billion, was short-term securities, money it had lent to governments.",
+"say": "About ninety-three point five billion of that was cash or close to it, and the rest, about six point five billion, was short-term securities, money it had lent to governments."
 },
 {
 "p": 37,
 "s": 4,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B, CASH + SHORT-TERM SECURITIES (small print: A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B = CASH $93.5B + SHORT-TERM SECURITIES $6.5B (small print: BOTH A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"text": "Its filings list both among its main sources of cash.",
+"say": "Its filings list both among its main sources of cash."
+},
+{
+"p": 37,
+"s": 5,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B = CASH $93.5B + SHORT-TERM SECURITIES $6.5B (small print: BOTH A MAIN SOURCE OF CASH, 10-Q) (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
 "text": "Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet.",
 "say": "Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet."
 },
@@ -755,7 +763,7 @@
 "p": 43,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "The pile gauge comes back large: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B, the drop shaded the same red as the gap, with the tag ABOUT THE SAME SIZE AS THE GAP; then the September pile splits in two: CASH $51.3B and GOVERNMENT BONDS $38.5B (+ $0.07B COMPANY DEBT), tag CAN BE SOLD WITHIN DAYS; stamp THE PILE WAS SHRINKING; MEANS line on screen: \"MEANS: THE SHARE-SALE MONEY IS PAYING THE GAP\". Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum.",
+"vis": "The pile gauge comes back large: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B, the drop shaded the same red as the gap, with the tag ABOUT THE SAME SIZE AS THE GAP; then the September pile splits in two: CASH $51.3B and GOVERNMENT BONDS $38.5B (+ $0.07B COMPANY DEBT), tag SHORT-TERM SECURITIES, A MAIN SOURCE OF CASH (10-Q); stamp THE PILE WAS SHRINKING; MEANS line on screen: \"MEANS: THE SHARE-SALE MONEY IS PAYING THE GAP\". Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum.",
 "text": "Instead, the difference came out of the pile.",
 "say": "Instead, the difference came out of the pile."
 },
@@ -763,7 +771,7 @@
 "p": 43,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "The pile gauge comes back large: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B, the drop shaded the same red as the gap, with the tag ABOUT THE SAME SIZE AS THE GAP; then the September pile splits in two: CASH $51.3B and GOVERNMENT BONDS $38.5B (+ $0.07B COMPANY DEBT), tag CAN BE SOLD WITHIN DAYS; stamp THE PILE WAS SHRINKING; MEANS line on screen: \"MEANS: THE SHARE-SALE MONEY IS PAYING THE GAP\". Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum.",
+"vis": "The pile gauge comes back large: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B, the drop shaded the same red as the gap, with the tag ABOUT THE SAME SIZE AS THE GAP; then the September pile splits in two: CASH $51.3B and GOVERNMENT BONDS $38.5B (+ $0.07B COMPANY DEBT), tag SHORT-TERM SECURITIES, A MAIN SOURCE OF CASH (10-Q); stamp THE PILE WAS SHRINKING; MEANS line on screen: \"MEANS: THE SHARE-SALE MONEY IS PAYING THE GAP\". Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum.",
 "text": "During those same three months, its cash and the money it had lent to governments fell by about as much.",
 "say": "During those same three months, its cash and the money it had lent to governments fell by about as much."
 },
@@ -771,7 +779,7 @@
 "p": 43,
 "s": 2,
 "sec": "Chapter 5: The third quarter of 2026",
-"vis": "The pile gauge comes back large: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B, the drop shaded the same red as the gap, with the tag ABOUT THE SAME SIZE AS THE GAP; then the September pile splits in two: CASH $51.3B and GOVERNMENT BONDS $38.5B (+ $0.07B COMPANY DEBT), tag CAN BE SOLD WITHIN DAYS; stamp THE PILE WAS SHRINKING; MEANS line on screen: \"MEANS: THE SHARE-SALE MONEY IS PAYING THE GAP\". Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum.",
+"vis": "The pile gauge comes back large: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B, the drop shaded the same red as the gap, with the tag ABOUT THE SAME SIZE AS THE GAP; then the September pile splits in two: CASH $51.3B and GOVERNMENT BONDS $38.5B (+ $0.07B COMPANY DEBT), tag SHORT-TERM SECURITIES, A MAIN SOURCE OF CASH (10-Q); stamp THE PILE WAS SHRINKING; MEANS line on screen: \"MEANS: THE SHARE-SALE MONEY IS PAYING THE GAP\". Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum.",
 "text": "Already, the pile built up by the share sale was shrinking.",
 "say": "Already, the pile built up by the share sale was shrinking."
 },
@@ -1131,7 +1139,7 @@
 "p": 55,
 "s": 0,
 "sec": "Chapter 7: Good news, then what could go wrong",
-"vis": "Plain paper; the 8-K's words on a quote card, \"the parties were unable to reach agreement on price and other terms\" (SPACEX 8-K, 7 DEC 2026); kin 7 DECEMBER 2026; stamp COMMITTEE DISSOLVED; card SPACEX SAYS: STAND-ALONE STRATEGY CONTINUES; the Analyst, skeptical (the lock-up's last release is not drawn). Source: SpaceX 8-K, 7 Dec 2026.",
+"vis": "Plain paper; the dissolution quote as a cover, the 8-K's words \"the parties were unable to reach agreement on price and other terms\" (SPACEX 8-K, 7 DEC 2026); then the committee-dissolved cards, 7 DECEMBER 2026: COMMITTEE DISSOLVED and SPACEX CARRIES ON AS A SEPARATE COMPANY (its stand-alone strategy); the Analyst, skeptical (the lock-up's last release is not drawn). Source: SpaceX 8-K, 7 Dec 2026.",
 "text": "But on 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\".",
 "say": "But on the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms."
 },
@@ -1139,7 +1147,7 @@
 "p": 55,
 "s": 1,
 "sec": "Chapter 7: Good news, then what could go wrong",
-"vis": "Plain paper; the 8-K's words on a quote card, \"the parties were unable to reach agreement on price and other terms\" (SPACEX 8-K, 7 DEC 2026); kin 7 DECEMBER 2026; stamp COMMITTEE DISSOLVED; card SPACEX SAYS: STAND-ALONE STRATEGY CONTINUES; the Analyst, skeptical (the lock-up's last release is not drawn). Source: SpaceX 8-K, 7 Dec 2026.",
+"vis": "Plain paper; the dissolution quote as a cover, the 8-K's words \"the parties were unable to reach agreement on price and other terms\" (SPACEX 8-K, 7 DEC 2026); then the committee-dissolved cards, 7 DECEMBER 2026: COMMITTEE DISSOLVED and SPACEX CARRIES ON AS A SEPARATE COMPANY (its stand-alone strategy); the Analyst, skeptical (the lock-up's last release is not drawn). Source: SpaceX 8-K, 7 Dec 2026.",
 "text": "Going forward, it would carry on as a separate company.",
 "say": "Going forward, it would carry on as a separate company."
 },
@@ -1275,7 +1283,7 @@
 "p": 61,
 "s": 0,
 "sec": "Close",
-"vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the end card with the card YOUR TURN: WHICH TURN SURPRISED YOU MOST? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
+"vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the education-only card, then the end card with the card YOUR TURN: WHO PAYS FOR SPACEX'S NEXT STEP? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
 "text": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings.",
 "say": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings."
 },
@@ -1283,7 +1291,7 @@
 "p": 61,
 "s": 1,
 "sec": "Close",
-"vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the end card with the card YOUR TURN: WHICH TURN SURPRISED YOU MOST? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
+"vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the education-only card, then the end card with the card YOUR TURN: WHO PAYS FOR SPACEX'S NEXT STEP? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
 "text": "This video is for education only, not investment advice.",
 "say": "This video is for education only, not investment advice."
 },
@@ -1291,7 +1299,7 @@
 "p": 61,
 "s": 2,
 "sec": "Close",
-"vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the end card with the card YOUR TURN: WHICH TURN SURPRISED YOU MOST? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
+"vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the education-only card, then the end card with the card YOUR TURN: WHO PAYS FOR SPACEX'S NEXT STEP? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
 "text": "Who do you think will pay for SpaceX's next step?",
 "say": "Who do you think will pay for SpaceX's next step?"
 }
