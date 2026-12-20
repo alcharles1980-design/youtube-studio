@@ -46,3 +46,10 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
 - 2026-12-13 · Outside skill packs can carry risky extras (a login agent running Claude unattended with mail access; git hooks that amend commits; skills that apply themselves to all writing). Read for ideas, write our own code, install nothing without a security read.
 - 2026-12-14 · YouTube blocks this cloud workspace: yt-dlp gets 429 and then a bot check after ~30 searches, and full video pages return 429/403 (channel and search list pages work on a good day). pipeline/research reads list pages only (rounded views, youtubetab:approximate_date); add no per-video yt-dlp fetches. Read inside a video with `pipeline/research/watch_notes.py` (Gemini, see above); a result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved` _(video-notes, content-guide-2026-12-13, albert-decisions-and-transcripts)_
+- 2026-12-14 · Account skill needs its scripts bundled; prevideo.py now writes to $YTR_REPO, the repo, or the current folder _(skill-yt-video-research-account, claude-opus-5-5)_
+- 2026-12-14 · A new decision (content mix) left the old numbers in 5 other files; grep for the old figure after any decision _(repo-audit, unknown)_
+- 2026-12-14 · HF download cache files are read-only: copy with copyfile and chmod _(video-folders, unknown)_
+- 2026-12-14 · The pilot's thumbnail A repeats the title and has 8 words: the new lint caught it _(packaging, unknown)_
+- 2026-12-14 · A template scene kind with fixed words leaks one video's text into the next; carry-forward lets later steps omit data but the first step must have it _(before-video-2, unknown)_
+- 2026-12-14 · fact_diff sees only numbers; a rewrite added an unsourced word claim that passed every check until a fresh fact review _(folder-audit, unknown)_
+- 2026-12-14 · export_video.py built content/content/<folder> from a relative path and still reported nothing missing _(folder-audit, unknown)_

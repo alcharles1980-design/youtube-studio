@@ -134,6 +134,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · Glosses written without sources (PL94) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Sources section behind the text (PL95) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Changes section leaked scores to fresh reviewers (PL96) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pictures built on a moving draft; fact review reading visuals serialises the voice behind pictures (PL97) _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
