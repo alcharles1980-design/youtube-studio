@@ -87,8 +87,9 @@ def ledger_rows():
 
 
 def ledger_add(date, video, box, words, source, yn='yes'):
-    """Append one row (never edits an old one). -> False when the same date, video, words and answer are already there (one row per approval)."""
-    if any(r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn for r in ledger_rows()): return False
+    """Append one row (never edits an old one). -> False when the same date, video, words, answer and source are already there (one row per approval;
+    the source tells two same-day answers with the same words apart, --again, 19 Dec 2026)."""
+    if any(r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn and norm(r.get('source', source)) == norm(source) for r in ledger_rows()): return False
     t = LEDGER.read_text() if LEDGER.exists() else HEAD
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     LEDGER.write_text(t.rstrip('\n') + '\n' + f'| {date} | {cell(video)} | {cell(box)[:140]} | "{cell(words)}" | {yn} | {cell(source)} |\n')
