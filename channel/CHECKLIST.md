@@ -148,6 +148,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 106 -> filing-page highlights are word for word from the source (docpage_quotes)
 - [ ] PILOT_LESSONS 107 -> after any card change, run a fresh fact review by hand (no check)
 - [ ] PILOT_LESSONS 108 -> renders run in the foreground through render_fg.sh (test_render_fg)
+- [ ] PILOT_LESSONS 109 -> content fills the frame, no half-empty cards (no check)
 - [ ] R16 -> every financial number followed by what it means and why it matters (no check)
 - [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
 - [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)
