@@ -33,6 +33,8 @@ def BG(name):          # a background used as a cover's picture (e.g. a drawn sc
 NOCAM = (1.0, 1.0, 0, 0)       # charts: no camera move (the chart must not crop or drift)
 SLOW = (1.09, 1.15, 0, 0)      # drawn scenes: gentle push-in; z0 1.09 keeps every drawn picture's frame line and paper margin outside the 40-727 crop (pictures review r7 finding 11; needs z >= 1.077 at the bottom)
 SLOWER = (1.09, 1.13, 0.2, 0)
+PUSH = (1.09, 1.22, 0, 0); PULL = (1.22, 1.09, 0, 0); PANR = (1.12, 1.24, 1.0, 0); PANL = (1.12, 1.24, -1.0, 0); RISE_C = (1.1, 1.22, 0, -1.0); TILT_C = (1.1, 1.22, 0, 1.0)   # R17 motion variety (20 Dec 2026)
+CAMS = [PUSH, PANR, PULL, PANL, RISE_C, TILT_C, SLOW]
 # ---- charts.py: what each chart picture is (name -> stages). Drawn to scale, labelled, >= 90 px inside the frame.
 #   cots(2) starlink_sales(3) starlink_profit(2) rocket_sales(2) two2025(2) group_sales(2) ai_vs_starlink(3) ipo(3) q3(2) q3seg(5) ops9(2) gap(2) cash(2)
 #   perdollar(3) nine(4) backlog(5) launches(3) revsub(3) good(3) reuse(2) attempts(2) reasons(3) compute(3) words(2) payers(3)
@@ -74,21 +76,21 @@ def M(t, frac=None):              # R16 "what it means" line for a chart picture
 _RANGE_01 = (0, 17)
 _PART_01 = [
  # 0 / P4 (1 sentence): the three businesses, one added every ~2.5 s
- dict(bg=P, cam=NOCAM, steps=[
+ dict(bg='rocket_engines', cam=CAMS[0], steps=[
    [PN('three', 0), PN('three', 1, 0.33), PN('three', 2, 0.66), src('Source: SpaceX 424B4, 11 Jun 2026; Q3 2026 release')],
  ]),
  # 1 / P5 (3): the sales split builds one bar per phrase, then the question
- dict(bg=P, cam=NOCAM, steps=[
+ dict(bg='spaceport_coast', cam=CAMS[1], steps=[
    [PN('sales3', 0), src('Source: SpaceX Q3 2026 release; our sums'), stamp('ONE DOLLAR IN EVERY EIGHT', 'red', 130, 918, -1, frac=0.5)],
    [PN('sales3', 1), PN('sales3', 2, 0.55)],
    [PN('sales3', 3, 0.1), PN('whopays', 0, 0.55), stamp('OUR ARITHMETIC', 'ink', 1300, 918, -1, frac=0.8)],
  ]),
  # 2 / P6 (1): chapter 1 opens: the filing's own words, then who and when
- dict(bg=P, cam=NOCAM, chapter=(1, CH_TITLES[1]), steps=[
+ dict(bg='blueprints_desk', cam=CAMS[2], chapter=(1, CH_TITLES[1]), steps=[
    [PN('founded', 0, 0.09), src('Source: SpaceX 424B4 (11 Jun 2026), Corporate Information'), PN('start', 0, 0.55), PN('start', 1, 0.78)],
  ]),
  # 3 / P7 (2): private money first, then the SEC notice with its words
- dict(bg='piggy_bank_table', cam=SLOW, steps=[
+ dict(bg='piggy_bank_table', cam=CAMS[3], steps=[
    [card('BEFORE ANY NASA MONEY', 'PRIVATE MONEY', 110, 300), tag('PRIVATE MONEY FIRST', 'BEFORE ANY NASA MONEY', 700, 620, frac=0.3)],
    [PN('sec', 0), PN('regd', 0, 0.55), src('Source: SEC EDGAR, SpaceX filing index (Regulation D notices)'), stamp('NO AMOUNT SHOWN ONLINE', 'red', 130, 918, -1, frac=0.7), tag('SEC', 'THE US MARKETS REGULATOR', 700, 120, frac=0.2)],
  ]),
@@ -98,13 +100,13 @@ _PART_01 = [
    [PN('f1a', 2, 0.0), stamp('FIRST ROCKET, FIRST FAILURE', 'red', 900, 918, -1, frac=0.55), tag('FAA', 'LICENSES US LAUNCHES', 110, 120, frac=0.2)],
  ]),
  # 5 / P9 (3): the NASA agreement in three boxes, what it was for, the gap in 2006
- dict(bg='nasa_table', cam=SLOW, steps=[
+ dict(bg='nasa_table', cam=CAMS[5], steps=[
    [card('NASA + SPACEX', '18 AUG 2006', 110, 300), PN('nasa06', 0, 0.2), PN('nasa06', 1, 0.45), PN('nasa06', 2, 0.72), src('Source: NASA SP-2014-617, chapters 3 and 5')],
    [PN('purpose', 0), PN('purpose', 1, 0.55)],
    [PN('tl06', 0, 0.02), PN('tl06', 1, 0.45)],
  ]),
  # 6 / P10 (1): the milestone words, then what the milestones were
- dict(bg='stepping_stones', cam=SLOW, steps=[
+ dict(bg='stepping_stones', cam=CAMS[6], steps=[
    [PN('incr', 0, 0.02), src('Source: NASA SP-2014-617, chapter 5'), PN('steps', 0, 0.4), PN('steps', 1, 0.7)],
  ]),
  # 7 / P11 (1): the coin stacks and the share, then who carried the cost
@@ -112,7 +114,7 @@ _PART_01 = [
    [src('Source: NASA SP-2014-617, chapters 5 and 6; our sum'), CV('cots', 1, 0.3), PN('carried', 0, 0.55), PN('carried', 1, 0.8)],
  ]),
  # 8 / P12 (3): hard to raise; Shotwell and her hardest job; her words
- dict(bg='open_book_desk', cam=SLOW, steps=[
+ dict(bg='open_book_desk', cam=CAMS[0], steps=[
    [card('RAISING IT', 'WAS HARD', 110, 300), tag('NASA SP-2014-617', 'CHAPTER 5', 110, 560, frac=0.2), src('Source: NASA SP-2014-617, chapter 5')],
    [PN('who', 0, 0.02), PN('hardest', 0, 0.35), PN('hardest', 1, 0.7)],
    [PN('shotwell', 0, 0.02), PN('shotq', 0, 0.45), stamp('IN HER OWN WORDS', 'red', 130, 918, -1, frac=0.6)],
@@ -131,26 +133,26 @@ _PART_01 = [
    [stamp('28 SEPTEMBER 2008', 'ink', 1250, 918, -1, frac=0.2), PN('p01_faa', 0, 0.1), PN('priv', 0, 0.42), CV('attempts', 1, 0.72), stamp('AT THE FOURTH TRY', 'red', 130, 918, -1, frac=0.8), src('Source: NASA SP-2014-617; FAA, 2008 Year in Review')],
  ]),
  # 12 / P16 (2): chapter 2 opens: wages and work
- dict(bg=P, cam=NOCAM, chapter=(2, CH_TITLES[2]), steps=[
+ dict(bg='ledger_stack', cam=CAMS[1], chapter=(2, CH_TITLES[2]), steps=[
    [PN('wages', 0, 0.25), src('Source: NASA SP-2014-617, chapter 6')],
    [PN('wages', 1), PN('wages', 2, 0.5)],
  ]),
  # 13 / P17 (1): the cargo contract
- dict(bg='dragon_a', cam=SLOW, steps=[
+ dict(bg='dragon_a', cam=CAMS[2], steps=[
    [card('NASA CONTRACT, 23 DEC 2008', '$1.6 BILLION', 110, 300), PN('cargo', 0, 0.3), PN('cargo', 1, 0.55), PN('cargo', 2, 0.78), src('Source: NASA SP-2014-617, chapter 6')],
  ]),
  # 14 / P18 (2): two ways of being paid; steady income
  dict(bg='nasa_table', cam=(1.09, 1.17, 0.4, 0), steps=[
-   [split2('2006: PAID PER MILESTONE', '2008: PAID PER DELIVERY'), PN('payhow', 0, 0.3), PN('payhow', 1, 0.65), src('Source: NASA SP-2014-617, chapters 5 and 6')],
+   [CV('attempts', 0, 0.4), split2('2006: PAID PER MILESTONE', '2008: PAID PER DELIVERY'), PN('payhow', 0, 0.3), PN('payhow', 1, 0.65), src('Source: NASA SP-2014-617, chapters 5 and 6')],
    [PN('steady', 0, 0.02), PN('steady', 1, 0.35), PN('steady', 2, 0.65)],
  ]),
  # 15 / P19 (2): two vehicles; Dragon at the station
- dict(bg='falcon9_pad_day_v2', cam=SLOW, steps=[
-   [card('ROCKET', 'FALCON 9', 110, 300), card('CAPSULE', 'DRAGON', 110, 560, frac=0.15), PN('two_veh', 0, 0.3), PN('two_veh', 1, 0.5), PN('two_veh', 2, 0.75), src('Source: NASA SP-2014-617; SpaceX 424B4 (11 Jun 2026)')],
+ dict(bg='falcon9_pad_day_v2', cam=CAMS[4], steps=[
+   [CV('attempts', 0, 0.4), card('ROCKET', 'FALCON 9', 110, 300), card('CAPSULE', 'DRAGON', 110, 560, frac=0.15), PN('two_veh', 0, 0.3), PN('two_veh', 1, 0.5), PN('two_veh', 2, 0.75), src('Source: NASA SP-2014-617; SpaceX 424B4 (11 Jun 2026)')],
    [BG('dragon_b'), card('AT THE STATION', 'DRAGON', 110, 640), PN('berth', 0, 0.35), PN('berth', 1, 0.7)],
  ]),
  # 16 / P20 (1): a different kind of success; the landing
- dict(bg='booster_landing', cam=SLOW, steps=[
+ dict(bg='booster_landing', cam=CAMS[5], steps=[
    [card('A DIFFERENT KIND OF SUCCESS', 'LANDED UPRIGHT', 110, 600), tag('DECEMBER 2015', 'THE LANDING', 110, 820, frac=0.15), PN('landing', 0, 0.3), PN('landed', 0, 0.55), PN('landed', 1, 0.78), src('Source: SpaceX 424B4 (11 Jun 2026), Prospectus Summary')],
  ]),
  # 17 / P21 (2): land it, fly it again; 34 flights
@@ -164,16 +166,16 @@ _RANGE_02 = (18, 32)
 _p02_424 = SRC_424
 _PART_02 = [
  # 18 / P22 (2): chapter 3 opens
- dict(bg=P, cam=NOCAM, chapter=(3, CH_TITLES[3]), steps=[
+ dict(bg='dish_roof_close', cam=CAMS[0], chapter=(3, CH_TITLES[3]), steps=[
    [PN('carry', 0, 0.14), PN('carry', 1, 0.6), tag('WHAT DOES IT CARRY?', 'CHAPTER 3', 110, 560, frac=0.2), src(_p02_424, 0.1)],
    [tag('FIRST STARLINK LAUNCH', '2019', 1250, 230), PN('starlink_what', 0, 0.2), PN('starlink_what', 1, 0.45), PN('starlink_what', 2, 0.75)],
  ]),
  # 19 / P23 (1): 2020, the claim
- dict(bg='sky_satellites', cam=SLOW, steps=[
+ dict(bg='sky_satellites', cam=CAMS[1], steps=[
    [PN('tl_starlink', 0, 0.0), PN('tl_starlink', 1, 0.3), PN('constellation', 0, 0.5), PN('lead3', 0, 0.66), PN('lead3', 1, 0.78), PN('lead3', 2, 0.9), src('Source: SpaceX 424B4 (11 Jun 2026), Business')],
  ]),
  # 20 / P24 (3): subscribers and why a subscription is different; who buys; Starshield
- dict(bg='dish_rooftops_v2', cam=SLOW, steps=[
+ dict(bg='dish_rooftops_v2', cam=CAMS[2], steps=[
    [tag('SUBSCRIBERS, 31 MAR 2026', 'ABOUT 10.3 MILLION', 110, 90), PN('sub_vs_launch', 0, 0.3), PN('sub_vs_launch', 1, 0.6), src('Source: SpaceX 424B4 (11 Jun 2026), Business, Connectivity')],
    [PN('customers', 0), PN('customers', 1, 0.25), PN('customers', 2, 0.5), PN('customers', 3, 0.75)],
    [PN('starshield', 0, 0.1)],
@@ -183,37 +185,37 @@ _PART_02 = [
    [tag('GROWING FAST', 'STARLINK SALES', 130, 300), CV('starlink_sales', 1, 0.25), CV('starlink_sales', 2, 0.5), PN('growth', 0, 0.68), PN('growth', 1, 0.82), PN('growth', 2, 0.93), src('Source: SpaceX 424B4 (11 Jun 2026); our sum')],
  ]),
  # 22 / P26 (3): profit step by step; against the rocket business; the part that pays
- dict(bg=CH('starlink_profit', 0), cam=NOCAM, steps=[
-   [tag('FASTER THAN SALES', 'STARLINK SALES 2.9x, OUR ARITHMETIC', 700, 700, frac=0.05), PN('opdef', 0, 0.3), PN('opdef', 1, 0.5), PN('opdef', 2, 0.72), src(_p02_424)],
+ dict(bg='airliner_clouds', cam=CAMS[3], steps=[
+   [tag('PROFIT GREW FASTER THAN SALES', 'SALES GREW 2.9x, OUR ARITHMETIC', 700, 700, frac=0.05), PN('opdef', 0, 0.3), PN('opdef', 1, 0.5), PN('opdef', 2, 0.72), src(_p02_424)],
    [CV('starlink_profit', 1, 0.05)],
    [PN('payrest', 0, 0.05)],
  ]),
  # 23 / P27 (1): launches by weight
- dict(bg='world_map_arcs', cam=SLOW, steps=[
+ dict(bg='world_map_arcs', cam=CAMS[4], steps=[
    [tag("SPACEX'S OWN COUNT, 2025", '170 MISSIONS', 110, 330, frac=0.0), PN('launch_share', 0, 0.12), PN('launch_share', 1, 0.42), PN('launch_share', 2, 0.7), src('Source: SpaceX 424B4 (11 Jun 2026), Business')],
  ]),
  # 24 / P28 (3): slow rocket sales; the Starship research bill; no revenue yet
- dict(bg=CH('rocket_sales', 0), cam=NOCAM, steps=[
-   [tag('GROWING SLOWLY', 'THE ROCKET BUSINESS', 330, 225, frac=0.05), src(_p02_424)],
+ dict(bg='factory_cranes', cam=CAMS[5], steps=[
+   [CV('rocket_sales', 0, 0.4), tag('GROWING SLOWLY', 'THE ROCKET BUSINESS', 330, 225, frac=0.05), src(_p02_424)],
    [PN('starship', 0), PN('starship', 1, 0.45), stamp('$3B IS ABOUT 74% OF $4.1B ROCKET SALES: OUR ARITHMETIC', 'ink', 130, 918, -1, frac=0.7)],
-   [CV('rocket_sales', 1, 0.0), stamp('NO REVENUE MISSION YET', 'red', 1130, 450, -2, frac=0.5), M('MONEY SPENT BEFORE ANY REVENUE', 0.2)],
+   [CV('rocket_sales', 1, 0.0), stamp('NO REVENUE MISSION YET', 'red', 1130, 450, -2, frac=0.5)],
  ]),
  # 25 / P29 (2): our reading; the rockets lose money
  dict(bg=CH('two2025', 0), cam=NOCAM, steps=[
    [tag('A ROCKET COMPANY?', 'OR SOMETHING ELSE?', 900, 400, frac=0.1), src(_p02_424), PN('reading', 0, 0.35), PN('reading', 1, 0.65)],
-   [CV('two2025', 1, 0.02), stamp('IN 2025, THE ROCKETS LOST MONEY', 'red', 900, 520, -2, frac=0.45), M('THE ROCKETS WERE THE PART LOSING MONEY', 0.1)],
+   [CV('two2025', 1, 0.02), stamp('IN 2025, THE ROCKETS LOST MONEY', 'red', 900, 520, -2, frac=0.45)],
  ]),
  # 26 / P30 (2): chapter 4 opens: the prospectus defined; the third business
- dict(bg=P, cam=NOCAM, chapter=(4, CH_TITLES[4]), steps=[
+ dict(bg='prospectus_page', cam=CAMS[6], chapter=(4, CH_TITLES[4]), steps=[
    [PN('prospectus', 0, 0.09), src(SRC_424, 0.1), PN('prosp_flow', 0, 0.5), PN('prosp_flow', 1, 0.68), PN('prosp_flow', 2, 0.85)],
    [PN('three', 2, 0.02)],
  ]),
  # 27 / P31 (1): the merger builds in three boxes
- dict(bg=P, cam=NOCAM, steps=[
+ dict(bg='deal_table', cam=CAMS[0], steps=[
    [tag('MERGER', '2 FEB 2026', 110, 80, frac=0.0), PN('merge', 0, 0.05), PN('merge', 1, 0.33), PN('merge', 2, 0.66), src('Source: SpaceX 424B4 (11 Jun 2026), Note 1')],
  ]),
  # 28 / P32 (2): the filing's words, then and now, from here on
- dict(bg=P, cam=NOCAM, steps=[
+ dict(bg='boardroom_empty', cam=CAMS[1], steps=[
    [PN('recast', 0, 0.02), src('Source: SpaceX 424B4 (11 Jun 2026), Basis of Presentation'), PN('thennow', 0, 0.4), PN('thennow', 1, 0.65), stamp('BOTH UNDER THE SAME OWNER: COMMON CONTROL', 'ink', 130, 918, -1, frac=0.85)],
    [PN('fromhere', 0, 0.1)],
  ]),
@@ -224,20 +226,20 @@ _PART_02 = [
    [PN('notsame', 0, 0.02), PN('notsame', 1, 0.5)],
  ]),
  # 30 / P34 (4): the AI business: sources, loss, the group
- dict(bg=CH('ai_vs_starlink', 0), cam=NOCAM, steps=[
-   [tag('THE AI BUSINESS', '2025', 900, 300, frac=0.1), src(_p02_424)],
+ dict(bg='datacentre_dusk', cam=CAMS[2], steps=[
+   [CV('ai_vs_starlink', 0, 0.4), tag('THE AI BUSINESS', '2025', 900, 300, frac=0.1), src(_p02_424)],
    [PN('ai_sources', 0), PN('ai_sources', 1, 0.25), PN('ai_sources', 2, 0.5), PN('ai_sources', 3, 0.75)],
    [CV('ai_vs_starlink', 1, 0.05), CV('ai_vs_starlink', 2, 0.5)],
    [PN('aisank', 0, 0.02), PN('aisank', 1, 0.5)],
  ]),
  # 31 / P35 (3): what a share sale is; the cash; far more than the business brings in
- dict(bg='exchange_hall', cam=SLOW, steps=[
+ dict(bg='exchange_hall', cam=CAMS[3], steps=[
    [tag('SOLD DAYS AFTER THE PROSPECTUS', '$135 A SHARE', 1000, 620, frac=0.0), PN('shares', 0, 0.2), PN('shares', 1, 0.45), PN('shares', 2, 0.7), src('Source: SpaceX 424B4 (11 Jun 2026) cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums')],
    [CV('ipo', 0, 0.05), CV('ipo', 1, 0.35), CV('ipo', 2, 0.65)],
    [PN('cash_more', 0, 0.05), PN('times46', 0, 0.5), stamp('$85.7B IS ABOUT 4.6x 2025 GROUP SALES ($18.7B): OUR ARITHMETIC', 'ink', 130, 918, -1, frac=0.6)],
  ]),
  # 32 / P36 (2): what the money is for
- dict(bg='prospectus_page', cam=SLOW, steps=[
+ dict(bg='prospectus_page', cam=CAMS[4], steps=[
    [tag('WHAT THE MONEY IS FOR', 'THE SHARE SALE CASH', 110, 560), PN('use_of', 0, 0.15), src('Source: SpaceX 424B4 (11 Jun 2026), Use of Proceeds')],
    [PN('use_of', 1, 0.0), PN('use_of', 2, 0.33), PN('use_of', 3, 0.66)],
  ]),
@@ -248,7 +250,7 @@ _p03_Q3 = 'Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3; our sums'
 _RANGE_03 = (33, 45)
 _PART_03 = [
  # 33 / P37 (6): chapter 5 opens: bonds, the bridge loan, the pile, the question
- dict(bg=P, cam=NOCAM, chapter=(5, CH_TITLES[5]), steps=[
+ dict(bg='bond_certificates', cam=CAMS[5], chapter=(5, CH_TITLES[5]), steps=[
    [src('Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release; 10-Q Q2 2026'), card('THE SHARE SALE CLOSED', '15 JUN 2026', 70, 170, frac=0.1), PN('bonds', 0, 0.5), PN('bonds', 1, 0.75)],
    [PN('bridge', 0, 0.02), PN('bridge', 1, 0.35), PN('bridge', 2, 0.68)],
    [CV('cash', 0, 0.05), PN('pile', 0, 0.5)],
@@ -257,13 +259,13 @@ _PART_03 = [
    [PN('ask', 0, 0.1), PN('ask', 1, 0.55)],
  ]),
  # 34 / P38 (3): sales a year apart; the table's first row
- dict(bg=CH('q3', 0), cam=NOCAM, steps=[
-   [tag('FIRST', 'THE MONEY COMING IN', 700, 300, frac=0.05), src(_p03_Q3)],
+ dict(bg='mission_control', cam=CAMS[6], steps=[
+   [CV('q3', 0, 0.4), tag('FIRST', 'THE MONEY COMING IN', 700, 300, frac=0.05), src(_p03_Q3)],
    [CV('q3', 1, 0.05), PN('tbl', 0, 0.6)],
    [CV('q3seg', 3, 0.1), CV('q3seg', 4, 0.55)],
  ]),
  # 35 / P39 (6): three reasons, Anthropic, rented out
- dict(bg='data_centre_hall', cam=SLOW, steps=[
+ dict(bg='data_centre_hall', cam=CAMS[0], steps=[
    [tag('SPACEX GIVES', 'THREE REASONS', 520, 380), PN('three_reasons', 0, 0.35), src('Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026), Business; 8-K 14 Aug 2026')],
    [PN('three_reasons', 1, 0.3)],
    [PN('three_reasons', 2, 0.3)],
@@ -278,40 +280,40 @@ _PART_03 = [
    [PN('onlystar', 0, 0.05)],
  ]),
  # 37 / P41 (3): what building means; the table's third row
- dict(bg='factory_cranes', cam=SLOW, steps=[
+ dict(bg='factory_cranes', cam=CAMS[1], steps=[
    [card('PROFIT LEAVES SOMETHING OUT', 'BUILDING', 110, 300), PN('build_def', 0, 0.35), src('Source: SpaceX 10-Q Q3 2026 (MD&A, cash flows); 424B4, Risk Factors; Q3 2026 release; our sum')],
    [PN('build_def', 1, 0.25), PN('build_def', 2, 0.55)],
    [PN('tbl', 2, 0.1)],
  ]),
  # 38 / P42 (5): cash in against building out; cash is not profit; cannot cover
- dict(bg='data_centre_hall', cam=SLOW, steps=[
+ dict(bg='data_centre_hall', cam=CAMS[2], steps=[
    [card('JULY TO SEPTEMBER 2026', 'BUILDING: $19.6B', 70, 300), CV('gap', 0, 0.3), tag('THE NUMBER', 'WE STARTED WITH', 110, 200, frac=0.7), src('Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums')],
    [PN('cashin', 0, 0.05), CV('gap', 1, 0.5)],
-   [PN('ahead10', 0, 0.05), CV('gap', 2, 0.5), stamp('OUR ARITHMETIC', 'red', 130, 918, -1, frac=0.3), stamp('ABOUT $10B AHEAD', 'ink', 1100, 918, -1, frac=0.55)],
+   [PN('ahead10', 0, 0.05), CV('gap', 2, 0.5)],
    [PN('cashnote', 0, 0.05), PN('cashnote', 1, 0.55)],
    [PN('cantcover', 0, 0.1)],
  ]),
  # 39 / P43 (3): the pile fell by about the gap; what it is made of; shrinking
- dict(bg=CH('cash', 0), cam=NOCAM, steps=[
-   [tag('INSTEAD', 'THE DIFFERENCE CAME OUT OF THE PILE', 700, 300, frac=0.1), src('Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum')],
+ dict(bg='vault_door', cam=CAMS[3], steps=[
+   [CV('cash', 0, 0.4), tag('INSTEAD', 'THE DIFFERENCE CAME OUT OF THE PILE', 700, 300, frac=0.1), src('Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum')],
    [CV('cash', 1, 0.1), stamp('ABOUT THE SAME SIZE AS THE GAP', 'red', 1000, 918, -1, frac=0.5), PN('bondsheld', 0, 0.7)],
    [PN('bondsheld', 1, 0.05), PN('shrink', 0, 0.5)],
  ]),
  # 40 / P44 (4): building per dollar of sales
- dict(bg=CH('gap', 1), cam=NOCAM, steps=[
+ dict(bg='hourglass_coins', cam=CAMS[4], steps=[
    [tag('NOW', 'BUILDING AGAINST WHAT EACH SELLS', 600, 300, frac=0.1), src('Source: SpaceX Q3 2026 release; our sums')],
    [PN('tbl', 3, 0.05), CV('perdollar', 2, 0.55), stamp('EVERY $1 OF AI SALES', 'ink', 1200, 918, -1, frac=0.8)],
    [CV('perdollar', 0, 0.03), PN('cents', 0, 0.3), PN('cents', 1, 0.65)],
    [PN('twice', 0, 0.05), CV('perdollar', 2, 0.55), stamp('THE OTHER TWO SPENT LESS THAN THEY SOLD', 'ink', 130, 918, -1, frac=0.7)],
  ]),
  # 41 / P45 (3): chapter 6 opens: not one quarter; sales and building across nine months
- dict(bg=P, cam=NOCAM, chapter=(6, CH_TITLES[6]), steps=[
+ dict(bg='power_pylons', cam=CAMS[5], chapter=(6, CH_TITLES[6]), steps=[
    [card('NOT ONE UNUSUAL QUARTER', 'JAN-SEP 2026', 70, 170, frac=0.15), src('Source: SpaceX Q3 2026 10-Q and release; our sums')],
-   [CV('nine', 1, 0.03), PN('sales2', 0, 0.4), CV('nine', 1, 0.75), stamp('SALES ALMOST DOUBLED: +97%', 'red', 130, 918, -1, frac=0.8)],
-   [PN('pulling', 0, 0.05), PN('pulling', 1, 0.35), CV('nine', 2, 0.6), stamp('BUILDING SPEND: ABOUT 3.5x', 'red', 900, 918, -1, frac=0.7)],
+   [CV('nine', 1, 0.03), PN('sales2', 0, 0.4), CV('nine', 1, 0.75)],
+   [PN('pulling', 0, 0.05), PN('pulling', 1, 0.35), CV('nine', 2, 0.6)],
  ]),
  # 42 / P46 (6): the backlog
- dict(bg=P, cam=NOCAM, steps=[
+ dict(bg='cash_stacks', cam=CAMS[6], steps=[
    [tag('SALES', 'ALREADY LINED UP', 110, 300, frac=0.1), PN('backlog_def', 0, 0.4), src('Source: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4 (11 Jun 2026); our sums')],
    [PN('backlog_def', 0, 0.05), CV('backlog', 0, 0.55)],
    [CV('backlog', 1, 0.05), PN('grew', 0, 0.35), CV('backlog', 2, 0.7)],
@@ -320,19 +322,19 @@ _PART_03 = [
    [CV('backlog', 4, 0.1)],
  ]),
  # 43 / P47 (3): what each business is building; Starship
- dict(bg='starship_launch_v2', cam=SLOW, steps=[
-   [tag('WHAT IS BEING BUILT', 'ROCKETS', 110, 300), PN('three_builds', 0, 0.3), PN('starship', 0, 0.6), PN('starship', 1, 0.8), src('Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026)')],
+ dict(bg='starship_launch_v2', cam=CAMS[0], steps=[
+   [tag('WHAT IS BEING BUILT', 'ROCKETS', 110, 300), PN('three_builds', 0, 0.3), PN('three_builds', 1, 0.55), PN('three_builds', 2, 0.8), src('Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026)')],
    [PN('flight', 0, 0.05), PN('flight', 1, 0.5)],
    [PN('flight', 2, 0.05)],
  ]),
  # 44 / P48 (3): Louisiana; Starlink's building
- dict(bg='spaceport_coast', cam=SLOW, steps=[
+ dict(bg='spaceport_coast', cam=CAMS[1], steps=[
    [tag('STARBASE, LOUISIANA', '(PLAN)', 110, 300), PN('louisiana', 0, 0.15), PN('louisiana', 1, 0.4), PN('louisiana', 2, 0.65), src('Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026)')],
    [PN('v3', 0, 0.1)],
    [PN('v3', 1, 0.1)],
  ]),
  # 45 / P49 (11): the AI building
- dict(bg='data_centre_hall', cam=SLOW, steps=[
+ dict(bg='data_centre_hall', cam=CAMS[2], steps=[
    [card('WHAT IS BEING BUILT', 'AI', 110, 300), src('Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026)')],
    [PN('gw', 0, 0.05), PN('gw', 1, 0.5)],
    [CV('compute', 1, 0.05)],
@@ -342,7 +344,7 @@ _PART_03 = [
    [PN('terafab', 0, 0.05)],
    [PN('terafab', 1, 0.05), PN('tx', 0, 0.55)],
    [CV('orbit_plan', 0, 0.05)],
-   [PN('orbitq', 0, 0.05), CV('orbit_plan', 0, 0.55), stamp("SPACEX'S OWN WORDS", 'ink', 130, 918, -1, frac=0.3)],
+   [PN('orbitq', 0, 0.05), CV('orbit_plan', 0, 0.55)],
    [PN('tbl', 2, 0.05), stamp('MEANS: MOST OF THE MONEY GOES TO AI', 'red', 700, 918, -1, frac=0.5)],
  ]),
 ]
@@ -350,7 +352,7 @@ _PART_03 = [
 # ---- chapter 7, payoff, close
 _PART_04 = [
  # 46 / P50 (4): chapter 7 opens: good news
- dict(bg=P, cam=NOCAM, chapter=(7, CH_TITLES[7]), steps=[
+ dict(bg='sunrise_earth', cam=CAMS[3], chapter=(7, CH_TITLES[7]), steps=[
    [CV('good', 0, 0.3), stamp('IN THE SAME FILINGS', 'ink', 130, 918, -1, frac=0.7), src(SRC_Q3, 0.15)],
    [CV('good', 1, 0.05), src(SRC_Q3)],
    [CV('good', 2, 0.05), PN('aifirst', 0, 0.3), src(SRC_Q3)],
@@ -363,34 +365,34 @@ _PART_04 = [
    [PN('onethird', 0, 0.05)],
  ]),
  # 48 / P52 (2): Musk's votes
- dict(bg=P, cam=SLOW, steps=[
+ dict(bg='bell_podium', cam=CAMS[4], steps=[
    [CV('vote_pie', 0, 0.05), card('ELON MUSK, AT THE SHARE SALE (JUNE 2026)', 'CEO, CHAIRMAN', 130, 740, frac=0.2), PN('alone', 0, 0.6), src(SRC_424)],
    [CV('lead_risk', 0, 0.05), CV('doc', 1, 0.5)],
  ]),
  # 49 / P53 (3): two softer spots
- dict(bg=CH('launches', 0), cam=NOCAM, steps=[
-   [tag('TWO SOFTER SPOTS', 'IN THE LATEST RESULTS', 700, 300, frac=0.15), src(SRC_Q3)],
-   [CV('launches', 1, 0.05), PN('l35', 0, 0.3), PN('l35', 1, 0.6), CV('launches', 2, 0.85)],
+ dict(bg='station_earth', cam=CAMS[5], steps=[
+   [CV('launches', 0, 0.4), tag('TWO SOFTER SPOTS', 'IN THE LATEST RESULTS', 700, 300, frac=0.15), src(SRC_Q3)],
+   [CV('launches', 1, 0.05), CV('launches', 2, 0.42), PN('l35', 0, 0.82)],
    [CV('revsub', 0, 0.02), CV('revsub', 2, 0.55), M('EACH SUBSCRIBER PAID LESS ON AVERAGE', 0.3)],
  ]),
  # 50 / P54 (2): the Tesla committee
- dict(bg=CH('doc', 5), cam=NOCAM, steps=[
+ dict(bg='deal_table', cam=CAMS[6], steps=[
    [tag('20 OCTOBER 2026', 'SPECIAL COMMITTEE', 120, 300, frac=0.0), PN('committee', 0, 0.3), PN('committee', 1, 0.65), src('Source: SpaceX 10-Q, Q3 2026')],
    [PN('committee', 2, 0.05), tag('TESLA', 'ELECTRIC CARS; MUSK IS ALSO ITS CHIEF EXECUTIVE', 120, 760, frac=0.3)],
  ]),
  # 51 / P55 (2): dissolved
- dict(bg=P, cam=SLOW, steps=[
+ dict(bg='car_factory', cam=CAMS[0], steps=[
    [PN('dissq', 0, 0.02), PN('dissolved', 0, 0.4), PN('dissolved', 1, 0.72), src('Source: SpaceX 8-K, 7 Dec 2026')],
    [PN('dissolved', 2, 0.1)],
  ]),
  # 52 / P56 (3): three questions
- dict(bg='stepping_stones', cam=SLOW, steps=[
+ dict(bg='stepping_stones', cam=CAMS[1], steps=[
    [tag('THREE QUESTIONS', 'THE FILINGS LEAVE OPEN', 110, 300), src('Source: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026); 8-K 7 Dec 2026')],
    [PN('three_q', 0, 0.05), PN('three_q', 1, 0.55)],
    [PN('three_q', 2, 0.05), stamp('THE FILINGS DO NOT SAY', 'red', 130, 918, -1, frac=0.5)],
  ]),
  # 53 / P57 (6): the payoff staircase
- dict(bg=P, cam=NOCAM, chapter=(0, 'THE PAYOFF'), steps=[
+ dict(bg='milestone_path', cam=CAMS[2], chapter=(0, 'THE PAYOFF'), steps=[
    [CV('payers', 0, 0.35), kin('SO WHO HAS PAID FOR SPACEX?', 0.7), src('Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums')],
    [CV('payers', 0, 0.05), PN('founders', 0, 0.2), PN('founders', 1, 0.55), CV('payers', 1, 0.85)],
    [PN('starl', 0, 0.05), CV('payers', 2, 0.6)],
@@ -399,23 +401,23 @@ _PART_04 = [
    [CV('payers', 4, 0.05), PN('gap10', 0, 0.4), PN('gap10', 1, 0.7), src('Source: SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; our sums')],
  ]),
  # 54 / P58 (2): three things to watch
- dict(bg=CH('calendar', 0), cam=NOCAM, steps=[
-   [tag('THREE THINGS', 'TO WATCH', 110, 250, frac=0.1), src(SRC_Q3)],
+ dict(bg='calendar_desk', cam=CAMS[3], steps=[
+   [CV('calendar', 0, 0.4), tag('THREE THINGS', 'TO WATCH', 110, 250, frac=0.1), src(SRC_Q3)],
    [PN('watch3', 0, 0.1), stamp('MEANS: WATCH THE PILE', 'red', 130, 918, -1, frac=0.5)],
  ]),
  # 55 / P59 (2): the lock-up ends
- dict(bg='padlocked_certificates', cam=SLOW, steps=[
+ dict(bg='padlocked_certificates', cam=CAMS[4], steps=[
    [card('12 JUNE 2027', "MUSK'S SHARES LEAVE THE LOCK-UP", 130, 250, frac=0.0), PN('lockup', 0, 0.4), stamp('LOCK-UP ENDS', 'red', 130, 918, -1, frac=0.85), src(SRC_424)],
    [PN('lockup', 1, 0.1)],
  ]),
  # 56 / P60 (3): the airwaves purchases
- dict(bg='radio_tower_field', cam=SLOW, steps=[
+ dict(bg='radio_tower_field', cam=CAMS[5], steps=[
    [card('AIRWAVES', 'RADIO FREQUENCIES TO REACH PHONES', 110, 250, frac=0.0), PN('air2', 0, 0.45), src('Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction')],
    [PN('air2', 1, 0.1)],
    [PN('whonext', 0, 0.05), card('WHO PAYS NEXT?', 'EACH ONE WILL SHOW', 130, 520, frac=0.5)],
  ]),
  # 57 / P61 (3): the closing words, then the end card
- dict(bg=P, cam=SLOW, steps=[
+ dict(bg='sunrise_earth', cam=CAMS[6], steps=[
    [CV('words', 0, 0.03), CV('words', 1, 0.5), src('Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026)')],
    [PN('edu', 0, 0.03)],
    DROP() + [endcard(NO_NEXT, 'calm'), card('YOUR TURN', "WHO PAYS FOR SPACEX'S NEXT STEP?", 130, 520, frac=0.3), stamp('THANKS FOR WATCHING', 'ink', 130, 840, -2, frac=0.6), src(' ')],

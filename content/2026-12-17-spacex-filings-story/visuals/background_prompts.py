@@ -62,6 +62,41 @@ BG = {
  'stages_separate_v2': "Both pointing straight up, vertical. Two smooth plain white narrow rocket stages in the dark blue sky just after separating, a tall narrow tube-shaped lower stage with a flat plain bottom and a shorter narrower upper stage with a pointed nose directly above it, aligned on one vertical line, with a small gap and tiny puffs of white gas between them, both perfectly finless with nothing attached to the sides, no wings, no flared base, no windows, blue ocean far below. No people.",  # 4th candidate of 4 was picked
  'starship_launch_v2': "Two tall stainless-steel rockets stacked: a very tall wide silver booster at the bottom, and on top of it a shorter silver spaceship with a pointed nose and two small flaps near the nose, both smooth shiny cylinders with a flat plain bottom, no fins or legs at the bottom of the booster, of the same width joined together at one ring, lifting off at dawn from a coastal pad with a huge cloud of orange flame and white smoke at the base, a steel launch tower beside it, pale orange sky. No writing. No people.",  # the picked one has small fins at the booster's base; a second round (4 candidates, grid fins + ship flaps) drew a single finned rocket or a jet beside it, none better, v2 kept
 }
+
+# ---- 20 Dec 2026 (R17, Albert's v2 notes): documentary scenes so every step sits on a full-frame picture. House storybook look kept; no text, no people, no logos.
+BG.update({
+ 'dish_roof_close': "Close view of one small white flat satellite dish mounted on a tiled red rooftop, warm sunrise light, a clear sky with a few thin clouds, distant hills, a chimney beside it. No people. Full-bleed.",
+ 'ship_dish_sea': "A large cargo ship at sea under a bright sky seen from slightly above, containers stacked on deck, a small white flat dish on the bridge roof, white wake behind it. No people.",
+ 'airliner_clouds': "A white passenger aeroplane flying above a sea of bright clouds at sunset seen from the side, a small smooth bump on top of the fuselage, orange and pink sky. No people, no markings.",
+ 'phone_valley': "A smartphone lying on a flat rock in a green mountain valley with a wide open sky above, tiny satellites like dots in the blue sky, soft daylight. The phone screen shows only a simple signal-bars symbol. No people, no words.",
+ 'cash_stacks': "Neat stacks of banknote bundles piled high on a wide wooden table in a bank room, a few gold coins in front, window light, the notes show no numbers or words. No people.",
+ 'bond_certificates': "A tidy fan of blank cream certificates with red ribbons and wax seals lying on a polished bank counter, a brass desk lamp, a leather ledger beside them. No writing at all. No people.",
+ 'texas_fab_site': "A huge new factory under construction on flat dry Texas land: giant white building shells, tall yellow cranes, a water tower, long straight roads, big sky, late afternoon. No people, no signs.",
+ 'chip_wafers': "Shiny round silicon wafers on a clean conveyor inside a bright white laboratory hall, glowing blue light reflecting on them, robotic arms above. No people, no text.",
+ 'gpu_racks': "Rows of tall black server racks in a long corridor with thousands of small blue and green lights, cables overhead, cool light. No people, no text.",
+ 'datacentre_dusk': "A giant windowless data centre building at dusk with large cooling fans on the roof, high-voltage power lines and pylons leading to it, orange sky. No people, no signs.",
+ 'power_pylons': "A line of tall steel power pylons marching across a wide plain towards the sun low on the horizon, bright wires, warm light. No people.",
+ 'moon_lander': "A boxy cargo lander standing on the grey cratered surface of the Moon, the blue Earth small in a black sky behind it, long shadows. No people, no flags, no markings.",
+ 'catch_tower': "A very tall steel launch tower at dawn with two big steel arms reaching out holding a huge white rocket booster upright, a pale orange sky, calm sea behind. No people, no lettering.",
+ 'mission_control': "A dim control room with rows of empty desks and large blank screens glowing blue on the front wall. No people, no text on the screens.",
+ 'launch_night': "A white rocket lifting off at night from a coastal pad, a long bright orange flame and a column of white smoke lighting the clouds, stars above, dark sea. No people, no lettering.",
+ 'field_camp_dish': "A small desert field camp with two plain olive tents and a white flat dish on a tripod, a dusty track, long evening light. No people, no flags, no markings.",
+ 'car_factory': "A bright car assembly line with rows of unpainted car bodies hanging from rails and orange robot arms, a polished floor. No people, no logos.",
+ 'deal_table': "A long meeting table with two chairs facing each other, a single stack of blank papers in the middle and two pens, a window with city light behind, empty room. No people, no writing.",
+ 'bell_podium': "A big brass bell on a small podium on a stock exchange balcony overlooking a busy trading hall, golden light. No people, no text on screens.",
+ 'balance_scale': "A big old brass balance scale on a wooden table, one pan holding a stack of gold coins and the other pan holding a small model rocket, a soft window light. No writing.",
+ 'hourglass_coins': "A large hourglass on a desk with gold coins instead of sand, most of them already fallen to the bottom half, warm lamp light, dark wood. No people, no writing.",
+ 'blueprints_desk': "A wide drafting table covered in rolled and unrolled blue technical drawings of rockets, a ruler, a compass and a mug, warm lamp light. The drawings show only lines, no words or numbers.",
+ 'station_earth': "A white space station with long solar panels in orbit above the bright blue Earth with white clouds, black sky, sunlight glinting. No people, no flags, no markings.",
+ 'louisiana_coast': "A flat green marshy coast with winding creeks, a new rocket launch tower and a white rocket on a pad far away, low evening light, egrets in the water. No people, no signs.",
+ 'map_texas': "A warm vintage paper map of the state of Texas drawn as a simple outline with faint rivers and a single big red pin near the middle-east, soft shadows, a compass rose. No words, no letters, no numbers anywhere.",
+ 'map_pacific': "A vintage paper map of the central Pacific Ocean with a tiny ring-shaped atoll marked by a single red pin, dotted route lines, soft shadows, a compass rose. No words, no letters, no numbers anywhere.",
+ 'ledger_stack': "A tall stack of old accounting ledger books and a brass adding machine on a wide desk, green banker's lamp, warm light. The pages show no writing. No people.",
+ 'sunrise_earth': "The curve of the Earth at sunrise seen from orbit, a thin bright blue atmosphere line, a few small satellites glinting, deep black space. No people, no text.",
+ 'rocket_engines': "Close view of the bottom of a giant white rocket booster with a cluster of many dark engine nozzles, steel scaffolding and a floodlit factory hall around it. No people, no text.",
+ 'milestone_path': "A winding dirt road climbing a hill with five flat stone milestones, each topped with a gold coin, golden morning light, a tiny rocket on the hilltop. No writing on the stones.",
+})
+
 if __name__ == '__main__':
     sys.path.insert(0, str(REPO / 'pipeline'))
     from cf_image import gen

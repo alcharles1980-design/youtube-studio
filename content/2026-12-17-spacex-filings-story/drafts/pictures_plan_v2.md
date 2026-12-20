@@ -50,3 +50,10 @@ On panels (`means=`): sales3, nasa06, silicon, cargo, payhow, sub_vs_launch, opd
 
 ## 8. Results (final pack, draft 3za; numbers in the hand-off note)
 Whole body, v1: 14.6 changes a minute, 40 stretches over 8 s, longest 18.2 s. v2: see handoff/46-art-director-to-showrunner.md.
+
+## R17 rebuild (v3, 20 Dec 2026)
+- Every step sits on a full-frame scene (visuals/scenes.py SCENE_MAP, 156 names; charts washed, panels dimmed); cards are sized to their words (banner, cols, tiles, rows, flow, doc, table).
+- Variety: variety_check PASS (max layout 21%, max motion 17%, no run over 2). Seven cams rotate over scene entries.
+- 30 new scenes (background_prompts.py, free klein4, $0); frames cropped so border_check passes (8 older scenes also cropped 6%; originals in /tmp/bg_orig).
+- r11 fixes: y918 stamps in P42/P45/P49 removed, top stamps P28/P29 removed, P26 tag, P47 three_builds, P53 step 1.
+- Not yet run: full pictures_pack (disk 4.4 GB free, guard needs 6), frame_fill.py, pace/seam read.

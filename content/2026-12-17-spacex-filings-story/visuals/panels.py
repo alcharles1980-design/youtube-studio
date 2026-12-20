@@ -21,15 +21,16 @@ def wrap(d, s, font, w):
 
 THEMES = {'paper': ((247, 245, 240), (236, 234, 229), None), 'butter': ((255, 238, 176), (244, 224, 150), None), 'ink': ((24, 24, 24), (44, 44, 44), True)}
 def _start(C, spec, with_title=True):
-    """A new screen in the panel's theme (paper, butter or ink: a different tint from the panel before it makes the change visible to the viewer and to pace_check)."""
+    """A new screen: the panel's scene (scenes.py) as the backdrop, the title and sub-line as caption chips on it (R17: never a bare grid)."""
     from PIL import Image, ImageDraw
-    bg, grid, dark = THEMES[spec.get('theme', 'paper')]
-    im = Image.new('RGB', (1920, 1080), bg); d = ImageDraw.Draw(im)
-    for x in range(0, 1920, 96): d.line((x, 0, x, 1080), fill=grid, width=2)
-    for y in range(0, 1080, 96): d.line((0, y, 1920, y), fill=grid, width=2)
+    import scenes
+    dark = THEMES[spec.get('theme', 'paper')][2]
+    im = scenes.backdrop(C.CUR[0] or 'x', 'dimdeep' if dark else 'dim'); d = ImageDraw.Draw(im)
     if with_title:
-        C.txt(d, (130, 105), spec['title'], C.F(C.INTER, 40), C.YEL if dark else C.RED, sp=4)
-        if spec.get('sub'): C.txt(d, (130, 160), spec['sub'], C.F(C.INTER, 32), (210, 208, 202) if dark else C.GREY)
+        f = C.F(C.INTER, 40); t = spec['title']; w = sum(d.textlength(ch, font=f) + 4 for ch in t)
+        d.rectangle((110, 92, 110 + w + 40, 92 + 62), fill=C.INK); C.txt(d, (130, 105), t, f, C.YEL, sp=4)
+        if spec.get('sub'):
+            f2 = C.F(C.INTER, 32); w2 = d.textlength(spec['sub'], font=f2); d.rectangle((110, 154, 110 + w2 + 40, 154 + 50), fill=(247, 245, 240)); C.txt(d, (130, 162), spec['sub'], f2, C.GREY)
     return im, d
 
 def _means(C, d, spec, n, N, y=832):
@@ -54,47 +55,101 @@ def _box(C, d, x, y, w, h, fill, kick, big, small, bigmax=76, dark=False):
     if small:
         for l in wrap(d, small, C.F(C.INTER, 40), w - 50): C.txt(d, (x + 26, yy), l, C.F(C.INTER, 40), sc); yy += 50
 
+def _box_h(C, d, w, kick, big, small, bigmax=76):
+    """The height this card needs for its words (R17: a card is sized to its words, with no empty half)."""
+    yy = 22
+    if kick: yy += 46 * len(wrap(d, kick, C.F(C.INTER, 36), w - 50)) + 6
+    if big:
+        size = bigmax
+        while size > 36 and (len(wrap(d, big, C.F(C.ANTON, size), w - 50)) * (size + 14) > 520 * 0.55 or max(d.textlength(t, font=C.F(C.ANTON, size)) for t in big.split(' ')) > w - 50): size -= 4
+        yy += (size + 14) * len(wrap(d, big, C.F(C.ANTON, size), w - 50)) + 6
+    if small: yy += 50 * len(wrap(d, small, C.F(C.INTER, 40), w - 50))
+    return yy + 26
+def _anchor(spec, hmax, top=250, bottom=800):
+    """Vertical place of a card block: top, middle or low, by the panel's name, so neighbouring panels do not share one layout."""
+    import hashlib
+    k = int(hashlib.md5(str(spec.get('title', '')).encode()).hexdigest()[:4], 16) % 3
+    return [top, (top + bottom - hmax) // 2, bottom - hmax][k]
+
 def _it(it): return (list(it) + [None, None, None, None])[:4]
+
+def _hv(spec, mod):
+    import hashlib
+    return int(hashlib.md5((spec.get('title', '') + '|v').encode()).hexdigest()[4:8], 16) % mod
+
+def banner(spec, n):
+    """A lower-third / upper-left documentary caption: one statement at a time, large (R17 variety: not another row of boxes)."""
+    C = _env(); im, d = _start(C, spec)
+    items = spec['items']; N = len(items); kick, big, small, fill = _it(items[min(n, N) - 1])
+    W = 1500; fb = C.F(C.ANTON, 120); bl = wrap(d, big or '', fb, W - 90)
+    while len(bl) > 2 and fb.size > 70: fb = C.F(C.ANTON, fb.size - 8); bl = wrap(d, big or '', fb, W - 90)
+    sl = wrap(d, small or '', C.F(C.INTER, 44), W - 90)
+    h = 40 + (52 if kick else 0) + len(bl) * (fb.size + 14) + 18 + len(sl) * 56 + 30
+    low = _hv(spec, 2) == 0; y = 880 - h if low else 250
+    if spec.get('means') and n >= N: y = min(y, 740 - h + 60) if low else y
+    d.rectangle((142, y + 14, 142 + W, y + h + 14), fill=(30, 30, 30)); d.rectangle((130, y, 130 + W, y + h), fill=C.INK, outline=C.RED, width=7); d.rectangle((130, y, 156, y + h), fill=C.YEL)
+    yy = y + 24
+    if kick: C.txt(d, (190, yy), kick, C.F(C.INTER, 38), C.YEL, sp=2); yy += 52
+    for l in bl: C.txt(d, (190, yy), l, fb, C.WHITE); yy += fb.size + 14
+    yy += 8
+    for l in sl: C.txt(d, (190, yy), l, C.F(C.INTER, 44), (222, 220, 214)); yy += 56
+    f = spec.get('foot')
+    if f and n >= N: C.txt(d, (130, min(y + h + 30, 940)), f, C.F(C.ANTON, 56), C.YEL)
+    _means(C, d, spec, n, N, y=(y + h + 30 if y + h + 30 + 120 < 1040 else y - 130)); return im
 
 def cols(spec, n):
     C = _env(); im, d = _start(C, spec)
-    items = spec['items']; N = len(items); gap = 30; w = (1660 - (N - 1) * gap) // N; y, h = 250, 520 if not spec.get('means') else 540
+    items = spec['items']; N = len(items); gap = 30; w = (1660 - (N - 1) * gap) // N
+    hs = [_box_h(C, d, w, *_it(it)[:3], bigmax=84 if N <= 2 else 70) for it in items]; h = max(280, max(hs)); stag = (spec.get('_tiles') or _hv(spec, 3) == 1) and N >= 2; off = 60 if stag else 0
+    y = _anchor(spec, h + off * (N - 1), 250, 800 if not spec.get('means') else 760)
     for i, it in enumerate(items[:n]):
         kick, big, small, fill = _it(it)
-        _box(C, d, 130 + i * (w + gap), y, w, 520, fill or C.WHITE, kick, big, small, bigmax=84 if N <= 2 else 70, dark=(i == n - 1))
+        _box(C, d, 130 + i * (w + gap), y + off * i, w, h, fill or C.WHITE, kick, big, small, bigmax=84 if N <= 2 else 70, dark=(i == n - 1))
+    yb = y + h + off * (N - 1)
     f = spec.get('foot')
-    if f and n >= spec.get('foot_at', N): C.txt(d, (130, 850), f, C.F(C.ANTON, 58), C.RED)
-    _means(C, d, spec, n, N); return im
+    if f and n >= spec.get('foot_at', N): C.txt(d, (130, min(yb + 40, 930)), f, C.F(C.ANTON, 58), C.RED)
+    _means(C, d, spec, n, N, y=min(yb + 40, 832)); return im
 
 def rows(spec, n):
+    """Stacked statements, each row sized to its words (kicker, wrapped big text, gloss); a row is as wide as its longest line needs (R17: no empty half)."""
     C = _env(); im, d = _start(C, spec)
-    items = spec['items']; N = len(items); gap = 24; avail = 580 if spec.get('means') else 660; h = min(200, (avail - (N - 1) * gap) // N); y0 = 235
+    items = spec['items']; N = len(items); W = 1660 if N > 1 else 1500; pad = 50
+    for size in (64, 58, 52, 46, 42):
+        fb = C.F(C.ANTON, size); fs = C.F(C.INTER, 36); hs = []
+        for it in items:
+            kick, big, small, fill = _it(it)
+            hs.append(24 + (44 if kick else 0) + len(wrap(d, big or '', fb, W - 2 * pad - 40)) * (size + 10) + (len(wrap(d, small or '', fs, W - 2 * pad - 40)) * 46 + 8 if small else 0) + 22)
+        gap = 22
+        if sum(hs) + gap * (N - 1) <= (560 if spec.get('means') else 640): break
+    tot = sum(hs) + gap * (N - 1); y0 = max(240, _anchor(spec, tot, 240, 840 if not spec.get('means') else 760)); left = 130 if _hv(spec, 2) == 0 else 1790 - W
+    yy = y0
     for i, it in enumerate(items[:n]):
-        kick, big, small, fill = _it(it)
-        yy = y0 + i * (h + gap); d.rectangle((142, yy + 12, 1802, yy + h + 12), fill=(210, 208, 202)); dk = (i == n - 1); kc, bc, sc = (C.YEL, C.WHITE, (222, 220, 214)) if dk else (C.RED, C.INK, C.GREY)
-        d.rectangle((130, yy, 1790, yy + h), fill=C.INK if dk else (fill or C.WHITE), outline=C.RED if dk else C.INK, width=7)
-        d.rectangle((130, yy, 168, yy + h), fill=C.RED, outline=C.INK, width=7)
-        if h >= 170:
-            if kick: C.txt(d, (200, yy + 14), kick, C.F(C.INTER, 32), kc, sp=1)
-            C.txt(d, (200, yy + 52), big, C.F(C.ANTON, 62 if len(big) < 30 else 50), bc)
-            if small: C.txt(d, (200, yy + h - 52), small, C.F(C.INTER, 34), sc)
-        else:   # compact: kicker and big on one line, the gloss to the right of the big text
-            bf = C.F(C.ANTON, 54 if len(big) < 34 else 44)
-            if kick: C.txt(d, (200, yy + 10), kick, C.F(C.INTER, 28), kc, sp=1)
-            C.txt(d, (200, yy + h - 14), big, bf, bc, 'ls')
-            if small: C.txt(d, (1770, yy + h - 14), small, C.F(C.INTER, 30), sc, 'rs')
+        kick, big, small, fill = _it(it); h = hs[i]; dk = (i == n - 1); kc, bc, sc = (C.YEL, C.WHITE, (222, 220, 214)) if dk else (C.RED, C.INK, C.GREY)
+        d.rectangle((left + 12, yy + 12, left + W + 12, yy + h + 12), fill=(30, 30, 30)); d.rectangle((left, yy, left + W, yy + h), fill=C.INK if dk else (fill or C.WHITE), outline=C.RED if dk else C.INK, width=7)
+        d.rectangle((left, yy, left + 30, yy + h), fill=C.RED, outline=C.INK, width=7)
+        ty = yy + 20
+        if kick: C.txt(d, (left + pad + 10, ty), kick, C.F(C.INTER, 32), kc, sp=1); ty += 44
+        for l in wrap(d, big or '', fb, W - 2 * pad - 40): C.txt(d, (left + pad + 10, ty), l, fb, bc); ty += size + 10
+        if small:
+            ty += 4
+            for l in wrap(d, small, fs, W - 2 * pad - 40): C.txt(d, (left + pad + 10, ty), l, fs, sc); ty += 46
+        yy += h + gap
     f = spec.get('foot')
-    if f and n >= N: C.txt(d, (130, 905), f, C.F(C.ANTON, 50), C.RED)
-    _means(C, d, spec, n, N, y=835); return im
+    if f and n >= N: C.txt(d, (130, min(yy + 10, 940)), f, C.F(C.ANTON, 50), C.RED)
+    _means(C, d, spec, n, N, y=min(yy + 10, 832)); return im
 
 def doc(spec, n):
     C = _env(); im, d = _start(C, spec, False)
-    x0, y0, x1, y1 = 300, 215, 1620, 905
-    d.rectangle((x0 + 16, y0 + 16, x1 + 16, y1 + 16), fill=(210, 208, 202)); d.rectangle((x0, y0, x1, y1), fill=C.WHITE, outline=C.INK, width=7)
+    import hashlib
+    f = C.F(C.INTER, 42); wd = 1180; lines = wrap(d, spec['quote'], f, wd - 100)
+    hh = 176 + 64 * len(lines) + (210 if spec.get('gloss') else 40); hh = max(hh, 470)
+    k = int(hashlib.md5(spec['head'].encode()).hexdigest()[:4], 16) % 3
+    x0 = [120, (1920 - wd) // 2, 1920 - wd - 120][k]; y0 = (1080 - hh) // 2 - 10; x1, y1 = x0 + wd, y0 + hh
+    d.rectangle((x0 + 16, y0 + 16, x1 + 16, y1 + 16), fill=(30, 30, 30)); d.rectangle((x0, y0, x1, y1), fill=C.WHITE, outline=C.INK, width=7)
     C.txt(d, (x0 + 40, y0 + 26), spec['kick'], C.F(C.INTER, 32), C.RED, sp=2); C.txt(d, (x0 + 40, y0 + 76), spec['head'], C.F(C.ANTON, 52), C.INK)
     d.line((x0 + 40, y0 + 150, x1 - 40, y0 + 150), fill=C.INK, width=5)
-    yy = y0 + 176; f = C.F(C.INTER, 42)
-    for l in wrap(d, spec['quote'], f, x1 - x0 - 100):
+    yy = y0 + 176
+    for l in lines:
         wlen = d.textlength(l, font=f); d.rectangle((x0 + 44, yy - 2, x0 + 56 + wlen, yy + 54), fill=C.YEL); C.txt(d, (x0 + 50, yy), l, f, C.INK); yy += 64
     if spec.get('gloss'):
         gy = y1 - 190
@@ -105,15 +160,16 @@ def doc(spec, n):
 
 def flow(spec, n):
     C = _env(); im, d = _start(C, spec)
-    items = spec['items']; N = len(items); aw = 110; w = (1660 - (N - 1) * aw) // N; y, h = 270, 500
+    items = spec['items']; N = len(items); aw = 110; w = (1660 - (N - 1) * aw) // N
+    h = max(300, max(_box_h(C, d, w, *_it(it)[:3], bigmax=70) for it in items)); y = _anchor(spec, h, 270, 780 if not spec.get('means') else 740)
     for i, it in enumerate(items[:n]):
         kick, big, small, fill = _it(it)
         x = 130 + i * (w + aw); _box(C, d, x, y, w, h, fill or C.WHITE, kick, big, small, bigmax=70, dark=(i == n - 1))
         if i > 0:
             cy = y + h // 2; d.line((x - aw + 14, cy, x - 30, cy), fill=C.RED, width=14); d.polygon([(x - 34, cy - 30), (x - 4, cy), (x - 34, cy + 30)], fill=C.RED)
     f = spec.get('foot')
-    if f and n >= N: C.txt(d, (130, 850), f, C.F(C.ANTON, 56), C.RED)
-    _means(C, d, spec, n, N); return im
+    if f and n >= N: C.txt(d, (130, min(y + h + 40, 930)), f, C.F(C.ANTON, 56), C.RED)
+    _means(C, d, spec, n, N, y=min(y + h + 40, 832)); return im
 
 
 def table(spec, n):
@@ -135,7 +191,8 @@ def table(spec, n):
             if on and note: C.txt(d, (x + cw // 2, y + 108), note, C.F(C.INTER, 28), C.YEL, 'mm')
     return im
 KINDS_EXTRA = dict(table=table)
-KINDS = dict(cols=cols, rows=rows, doc=doc, flow=flow, table=table)
+def tiles(spec, n): return cols(dict(spec, _tiles=True), n)
+KINDS = dict(cols=cols, rows=rows, doc=doc, flow=flow, table=table, banner=banner, tiles=tiles)
 PANELS = {}      # name -> (kind, spec, [items shown at each stage])
 _n = [0]
 def add(name, kind, stages, **spec):
@@ -154,7 +211,7 @@ def load_content():
         means='ROCKETS BROUGHT IN ABOUT ONE DOLLAR IN EVERY EIGHT OF THE SALES')
     add('founded', 'doc', [1], kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='CORPORATE INFORMATION',
         quote='We were founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on March 14, 2002', gloss='INCORPORATED = THE COMPANY WAS LEGALLY CREATED')
-    add('sec', 'cols', [2], title='AUGUST 2002: A NOTICE TO THE SEC', sub='SEC EDGAR, SpaceX filing index; our summary',
+    add('sec', 'rows', [2], title='AUGUST 2002: A NOTICE TO THE SEC', sub='SEC EDGAR, SpaceX filing index; our summary',
         items=[('IN PLAIN WORDS', 'SPACEX FILED ITS FIRST NOTICE OF A PRIVATE SHARE SALE', 'A PAPER FILING: NO AMOUNT IS SHOWN ONLINE', Y), ('A PRIVATE SALE =', 'SHARES SOLD TO CHOSEN INVESTORS', 'NOT TO THE PUBLIC', W)])
     add('f1a', 'cols', [1, 2, 3], title='FALCON 1, ATTEMPT 1', sub='SpaceX\'s first rocket',
         items=[('WHEN', 'MARCH 2006', 'ON A PACIFIC ATOLL', W), ('WHAT HAPPENED', 'FAILED', 'ABOUT 30 SECONDS AFTER LIFT-OFF', Y), ('THE CAUSE, THE FAA THOUGHT', 'A FUEL LEAK', 'FAA, 2Q 2006 LAUNCH REPORT', W)])
@@ -187,10 +244,10 @@ def load_content():
         items=[('TRIES 1 TO 3', 'FAILED', 'MARCH 2006, MARCH 2007, AUGUST 2008', Y), ('TRY 4', 'ORBIT', '28 SEPTEMBER 2008', W), ('PRIVATELY DEVELOPED', 'BUILT BY A COMPANY', 'NOT BY A GOVERNMENT', W)])
     add('wages', 'cols', [1, 2, 3], title='ONE ORBIT IS NOT A BUSINESS', sub='Late 2008',
         items=[('REACHING ORBIT ONCE', 'PAYS NO WAGES', 'ONE SUCCESS BRINGS NO REGULAR INCOME', Y), ('REGULAR WORK', 'DOES', 'PAYS THE STAFF EVERY MONTH', W), ('ONLY MONTHS LATER', 'NASA OFFERED SOME', 'A CARGO CONTRACT (NEXT)', W)])
-    add('cargo', 'cols', [1, 2, 3], title='23 DECEMBER 2008: THE NASA CARGO CONTRACT', sub="NASA SP-2014-617, chapter 6; cargo to the space station",
+    add('cargo', 'tiles', [1, 2, 3], title='23 DECEMBER 2008: THE NASA CARGO CONTRACT', sub="NASA SP-2014-617, chapter 6; cargo to the space station",
         items=[('WORTH', '$1.6 BILLION', 'A CONTRACT FOR WORK DONE', Y), ('FOR', '12 FLIGHTS', 'CARGO TO THE SPACE STATION', W), ('USING', 'DRAGON', 'THE COMPANY\'S CAPSULE', W)],
         means='REGULAR WORK: NASA PAYING SPACEX TO CARRY CARGO')
-    add('payhow', 'cols', [1, 2], title='TWO WAYS NASA PAID', sub='NASA SP-2014-617, chapters 5 and 6',
+    add('payhow', 'rows', [1, 2], title='TWO WAYS NASA PAID', sub='NASA SP-2014-617, chapters 5 and 6',
         items=[('2006 AGREEMENT', 'PAID PER MILESTONE', 'CARRIED ON THROUGH 2012. NASA PAID $396M; 18 MILESTONES ADDED', W), ('2008 CONTRACT', 'PAID PER DELIVERY', 'THE NEW MONEY WAS FOR DELIVERIES', Y)],
         means='THE NEW MONEY DEPENDED ON FLYING AGAIN AND AGAIN')
     add('two_veh', 'flow', [1, 2, 3], title='WHAT THE MILESTONE MONEY HELPED BUILD', sub='Two vehicles',
@@ -215,12 +272,12 @@ def load_content():
         quote='the largest LEO constellation in existence', gloss='LEO = LOW EARTH ORBIT; A CONSTELLATION = A GROUP OF SATELLITES')
     add('three_years', 'flow', [1, 2, 3], title='WITHIN THREE YEARS OF THE FIRST LAUNCH', sub='SpaceX says',
         items=[('SOLVED', 'TECHNICAL PROBLEMS', 'OF THE SATELLITES', W), ('AND SOLVED', 'PRODUCTION PROBLEMS', 'BUILDING THEM', Y), ('RESULT', 'LARGEST OF ITS KIND', 'CONSTELLATION IN LOW ORBIT', W)])
-    add('sub_vs_launch', 'cols', [1, 2], title='WHY A SUBSCRIPTION IS DIFFERENT', sub="SpaceX 424B4; a launch against a dish",
+    add('sub_vs_launch', 'tiles', [1, 2], title='WHY A SUBSCRIPTION IS DIFFERENT', sub="SpaceX 424B4; a launch against a dish",
         items=[('A LAUNCH', 'PAID FOR ONCE', '', W), ('A SUBSCRIPTION', 'MONEY IN EVERY MONTH', 'ABOUT 10.3 MILLION SUBSCRIBERS, 31 MARCH 2026', Y)],
         means='A SUBSCRIPTION BRINGS MONEY IN EVERY MONTH; A LAUNCH IS PAID FOR ONCE')
-    add('customers', 'cols', [1, 2, 3, 4], title='WHO BUYS STARLINK', sub='Besides homes',
+    add('customers', 'rows', [1, 2, 3, 4], title='WHO BUYS STARLINK', sub='Besides homes',
         items=[('CUSTOMER 1', 'HOMES', 'THE DISH ON THE ROOF', W), ('CUSTOMER 2', 'AIRLINES, SHIPS', 'E.G. UNITED AIRLINES, CARNIVAL, MAERSK', Y), ('CUSTOMER 3', 'GOVERNMENTS', 'AND OTHER BUSINESSES', W), ('CUSTOMER 4', 'PHONES', 'THROUGH CARRIERS SUCH AS T-MOBILE', W)])
-    add('growth', 'cols', [1, 2, 3], title='STARLINK SALES, 2023 TO 2025', sub='Sales = the money customers paid; SpaceX 424B4 and our arithmetic',
+    add('growth', 'rows', [1, 2, 3], title='STARLINK SALES, 2023 TO 2025', sub='Sales = the money customers paid; SpaceX 424B4 and our arithmetic',
         items=[('2023', '$3.9B', 'STARLINK SALES', W), ('2025', '$11.4B', 'STARLINK SALES', Y), ('OUR ARITHMETIC', 'ABOUT 2.9 TIMES', 'IN TWO YEARS', W)],
         means='STARLINK GREW INTO A BIG BUSINESS FAST')
     add('opdef', 'flow', [1, 2, 3], title='STARLINK, 2025: SALES AND PROFIT', sub="SpaceX 424B4; profit from running it = operating profit",
@@ -229,12 +286,12 @@ def load_content():
     add('launch_share', 'cols', [1, 2, 3], title='SPACEX\'S LAUNCHES, 2025', sub='SpaceX\'s own count, 424B4',
         items=[('MISSIONS', '170', 'LAUNCHES IN 2025', W), ('MEASURED BY', 'WEIGHT', 'HOW MUCH WENT TO ORBIT', Y), ('SPACEX\'S SHARE', 'OVER 80%', 'OF THE WORLD\'S MASS TO ORBIT', W)],
         means='SPACEX LAUNCHED MOST OF EVERYTHING THE WORLD SENT TO ORBIT, BY WEIGHT')
-    add('starship', 'cols', [1, 2], title='THE NEXT-GENERATION ROCKET', sub="SpaceX 424B4, rocket business, 2025",
+    add('starship', 'tiles', [1, 2], title='THE NEXT-GENERATION ROCKET', sub="SpaceX 424B4, rocket business, 2025",
         items=[('NAME', 'STARSHIP', 'SPACEX\'S NEXT-GENERATION ROCKET', W), ('RESEARCH SPENT, 2025', '$3 BILLION', 'ON A ROCKET THAT HAD NOT YET FLOWN A REVENUE MISSION', Y)],
         means='ALL THAT RESEARCH MONEY WENT INTO A ROCKET THAT HAD NOT YET BROUGHT IN REVENUE')
     add('reading', 'flow', [1, 2], title='OUR READING OF THE FIGURES, 2025', sub='Our reading, not SpaceX\'s words',
-        items=[('IT HAD BECOME', 'A SATELLITE-INTERNET BUSINESS', 'STARLINK, THE PART MAKING MONEY', Y), ('THAT ALSO', 'BUILDS ITS OWN ROCKETS', 'THE ROCKETS WERE THE PART LOSING MONEY', W)])
-    add('prospectus', 'cols', [2], title='WHAT A PROSPECTUS IS', sub='SpaceX 424B4; our summary',
+        items=[('IT HAD BECOME', 'A SATELLITE-INTERNET BUSINESS', 'STARLINK, THE PART MAKING MONEY', Y), ('THAT ALSO', 'BUILDS ITS OWN ROCKETS', 'THE ROCKETS WERE THE PART LOSING MONEY', W)], means='THE ROCKETS WERE THE PART LOSING MONEY')
+    add('prospectus', 'rows', [2], title='WHAT A PROSPECTUS IS', sub='SpaceX 424B4; our summary',
         items=[('IN PLAIN WORDS', 'THE DOCUMENT A COMPANY FILES BEFORE SELLING SHARES TO THE PUBLIC', 'OUR SUMMARY, NOT A QUOTE', Y), ('SPACEX PUBLISHED ONE', 'JUNE 2026', 'THE 424B4 PROSPECTUS', W)])
     add('prosp_flow', 'flow', [1, 2, 3], title='HOW SHARES GET SOLD', sub='The order of events',
         items=[('FIRST', 'FILE A PROSPECTUS', 'THE DOCUMENT SHOWS THE BUSINESS', W), ('THEN', 'SELL SHARES', 'TO THE PUBLIC', Y), ('SPACEX\'S WAS', 'JUNE 2026', 'AND IT SHOWED A THIRD BUSINESS', W)])
@@ -250,14 +307,14 @@ def load_content():
     add('cagr', 'cols', [1, 2, 3], title='THE GROUP\'S SALES, 2023 TO 2025', sub='Our arithmetic from the 424B4',
         items=[('2023', '$10.4B', 'GROUP SALES', W), ('2025', '$18.7B', 'GROUP SALES', Y), ('OUR ARITHMETIC', 'ABOUT 34% A YEAR', 'IN TWO YEARS, ABOUT 1.8 TIMES', W)],
         means='THE GROUP\'S SALES GREW ABOUT 34 PERCENT A YEAR FROM 2023 TO 2025')
-    add('ai_sources', 'cols', [1, 2, 3, 4], title='WHERE THE AI BUSINESS\'S SALES CAME FROM', sub='2025, SpaceX 424B4',
+    add('ai_sources', 'rows', [1, 2, 3, 4], title='WHERE THE AI BUSINESS\'S SALES CAME FROM', sub='2025, SpaceX 424B4',
         items=[('SOURCE 1', 'ADVERTISING ON X', '', W), ('SOURCE 2', 'SUBSCRIPTIONS', '', Y), ('SOURCE 3', 'DATA DEALS', '', W), ('SOURCE 4', 'GROK ACCESS', 'ACCESS TO ITS GROK AI MODELS', W)])
     add('shares', 'flow', [1, 2, 3], title='A SHARE SALE, IN PLAIN WORDS', sub='What changed hands',
         items=[('SPACEX GIVES', 'PART OF THE COMPANY', 'SHARES', W), ('OUTSIDE INVESTORS GIVE', 'THEIR CASH', 'IN RETURN FOR THE SHARES', Y), ('THE BANKS RUNNING THE SALE', 'BOUGHT EVERY EXTRA SHARE', 'THEY HAD THE RIGHT TO BUY', W)])
     add('use_of', 'rows', [1, 2, 3, 4], title='WHAT THE SHARE-SALE MONEY IS FOR', sub='424B4, Use of Proceeds',
         items=[('THE PROSPECTUS SAID', 'TO FUND THE COMPANY\'S GROWTH', 'NO AMOUNT GIVEN FOR EACH USE', W), ('FIRST IN ITS LIST', 'AI COMPUTING', '', Y), ('THEN', 'LAUNCH', '', W), ('THEN', 'SATELLITES', 'AND GENERAL PURPOSES', W)])
 
-    add('who', 'cols', [1], title='WHO IS TELLING THIS', sub='NASA interview, 15 January 2013',
+    add('who', 'banner', [1], title='WHO IS TELLING THIS', sub='NASA interview, 15 January 2013',
         items=[('PRESIDENT OF SPACEX', 'GWYNNE SHOTWELL', 'LATER TOLD A NASA INTERVIEWER WHAT HER HARDEST JOB HAD BEEN', Y)])
 
     # ======== v2b (draft 3w, 19 Dec 2026): panels for the changed chapters 1-4 sentences and for chapters 5-7 ========
@@ -269,17 +326,17 @@ def load_content():
     add('steady', 'flow', [1, 2, 3], title='HOW THE 2008 CONTRACT PAID', sub='Paid per delivery',
         items=[('THE ROCKETS WORK', 'FLIGHTS HAPPEN', 'CARGO REACHES THE STATION', W), ('NASA PAYS', 'PER DELIVERY', 'FOR EACH FLIGHT', Y), ('RESULT', 'STEADY INCOME', 'AS LONG AS THE ROCKETS WORKED', W)],
         means='STEADY INCOME, IF THE ROCKETS WORK')
-    add('payhow', 'cols', [1, 2], title='TWO WAYS NASA PAID', sub='NASA SP-2014-617, chapters 5 and 6',
+    add('payhow', 'rows', [1, 2], title='TWO WAYS NASA PAID', sub='NASA SP-2014-617, chapters 5 and 6',
         items=[('2006 AGREEMENT', 'PAID PER MILESTONE', 'CARRIED ON THROUGH 2012. NASA PAID $396M; 18 MILESTONES ADDED', W), ('2008 CONTRACT', 'PAID PER DELIVERY', 'THE NEW MONEY WAS FOR DELIVERIES', Y)])
     add('tl06', 'cols', [1, 2], title='MARCH TO AUGUST 2006', sub="NASA SP-2014-617; FAA, 2Q 2006",
         items=[('MAR 2006', 'FAILED LAUNCH', 'FALCON 1, ATTEMPT 1', W), ('18 AUG 2006', 'NASA DEAL: $278 MILLION', 'MONEY PAID ONE STEP AT A TIME', Y)], means='NASA MONEY, PAID STEP BY STEP')
     add('steps', 'rows', [1, 2], title='THE MILESTONES: WHAT NASA PAID FOR', sub='NASA paid as each agreed step was completed',
         items=[('EACH AGREED MILESTONE', 'PAID WHEN IT IS COMPLETED', 'NOT BEFORE', Y), ('SOME OF THEM', 'PROOF SPACEX COULD RAISE ITS OWN PART OF THE COST', 'THE FINANCIAL MILESTONES', W)])
-    add('carried', 'cols', [1, 2], title='PAYING FOR THE DEVELOPMENT, 2006 AGREEMENT', sub='NASA SP-2014-617; our sums',
+    add('carried', 'tiles', [1, 2], title='PAYING FOR THE DEVELOPMENT, 2006 AGREEMENT', sub='NASA SP-2014-617; our sums',
         items=[('NASA, AFTER ADDING MORE', '$396M', '$278M, PLUS $118M ADDED', W), ('SPACEX ITSELF', '$454M', '53% OF THE TOTAL, OUR ARITHMETIC', Y)], means='SPACEX PAID MOST OF IT ITSELF')
     add('hardest', 'cols', [1, 2], title='SHOTWELL\'S HARDEST JOB', sub='Gwynne Shotwell, SpaceX\'s president, to a NASA interviewer',
         items=[('HER HARDEST JOB, PART 1', 'FINDING INVESTORS', 'PEOPLE WILLING TO PUT MONEY IN', Y), ('PART 2', 'PERSUADING CUSTOMERS TO BUY LAUNCHES', 'BEFORE THE ROCKETS HAD PROVED THEMSELVES', W)])
-    add('try2', 'cols', [1, 2, 3], title='FALCON 1, ATTEMPT 2', sub='A second try',
+    add('try2', 'rows', [1, 2, 3], title='FALCON 1, ATTEMPT 2', sub='A second try',
         items=[('WHEN', 'MARCH 2007', 'FAA, 2Q 2007 LAUNCH REPORT', W), ('CLIMBED TO', 'ABOUT 300 KM', '', Y), ('RESULT', 'STILL MISSED ORBIT', '', W)])
     add('try3', 'cols', [1, 2], title='FALCON 1, ATTEMPT 3', sub='A third failure',
         items=[('WHEN', 'AUGUST 2008', 'FAA, 2008 YEAR IN REVIEW', W), ('RESULT', 'A THIRD FAILURE', 'THE SPENT FIRST STAGE STRUCK THE SECOND', Y)])
@@ -289,13 +346,13 @@ def load_content():
         items=[('SPACEX COUNTS DRAGON AS THE', 'FIRST COMMERCIAL SPACECRAFT', 'TO DELIVER CARGO TO THE STATION', Y), ('AND TO', 'BRING CARGO BACK', 'DRAGON RETURNS WITH CARGO', W)])
     add('lead3', 'cols', [1, 2, 3], title='STARLINK, FROM LAUNCH TO LARGEST', sub='SpaceX 424B4',
         items=[('2019', 'FIRST LAUNCH', '', W), ('2020', 'SERVICE FOR CUSTOMERS', 'CUSTOMERS START TO PAY', Y), ('WITHIN 3 YEARS OF FIRST LAUNCH', 'LARGEST OF ITS KIND', 'CONSTELLATION IN LOW ORBIT, SPACEX SAYS', W)])
-    add('growth', 'cols', [1, 2, 3], title='STARLINK SALES, 2023 TO 2025', sub='Sales = the money customers paid; SpaceX 424B4 and our arithmetic',
+    add('growth', 'rows', [1, 2, 3], title='STARLINK SALES, 2023 TO 2025', sub='Sales = the money customers paid; SpaceX 424B4 and our arithmetic',
         items=[('2023', '$3.9B', 'STARLINK SALES', W), ('2025', '$11.4B', 'STARLINK SALES', Y), ('OUR ARITHMETIC', 'ABOUT 2.9 TIMES', 'IN TWO YEARS', W)], means='SALES ALMOST TRIPLED')
     add('opdef', 'flow', [1, 2, 3], title='STARLINK, 2025: SALES AND PROFIT', sub="SpaceX 424B4; profit from running it = operating profit",
         items=[('SALES', '$11.4B', 'WHAT CUSTOMERS PAID', W), ('MINUS', 'COSTS OF RUNNING IT', '', Y), ('OPERATING PROFIT', '$4.4B', 'WHAT WAS LEFT', W)])
     add('payrest', 'cols', [1], title='THE PART THAT PAYS', sub='Our reading of the figures',
         items=[('STARLINK, 2025', 'THE PART OF SPACEX THAT COULD PAY FOR THE REST', 'ITS PROFIT WAS MORE THAN ALL ROCKET SALES', Y)], means='STARLINK CAN PAY FOR THE REST')
-    add('starship', 'cols', [1, 2], title='THE NEXT-GENERATION ROCKET', sub="SpaceX 424B4, rocket business, 2025",
+    add('starship', 'tiles', [1, 2], title='THE NEXT-GENERATION ROCKET', sub="SpaceX 424B4, rocket business, 2025",
         items=[('NAME', 'STARSHIP', 'SPACEX\'S NEXT-GENERATION ROCKET', W), ('RESEARCH SPENT, 2025', '$3 BILLION', 'ON A ROCKET THAT HAD NOT YET FLOWN A REVENUE MISSION', Y)], means='MONEY SPENT BEFORE ANY REVENUE')
     add('notsame', 'cols', [1, 2], title='SALES AGAINST MONEY MADE', sub="SpaceX 424B4, the group, 2025; our arithmetic",
         items=[('SALES', 'GROWING', 'ABOUT 34% A YEAR, 2023 TO 2025', W), ('OPERATING RESULT', 'A LOSS', 'GROWING SALES ARE NOT THE SAME AS MAKING MONEY', Y)], means='SALES UP, BUT STILL A LOSS')
@@ -328,13 +385,13 @@ def load_content():
         items=[('STARLINK, A PROFIT OF', '+$5.2B', 'MADE FROM RUNNING ITS BUSINESS', Y), ('ROCKETS AND AI, LOSSES OF', '-$1.2B AND -$3.3B', 'PUT TOGETHER, SMALLER THAN STARLINK\'S PROFIT', W)])
     add('onlystar', 'cols', [1], title='WHO PAYS ITS OWN WAY', sub="SpaceX Q3 2026 release, nine months; our arithmetic",
         items=[('LEFT OVER', '+$705 MILLION', 'A SMALL OPERATING PROFIT FOR THE WHOLE GROUP, MATCHING SPACEX\'S OWN TOTAL', Y)], means='ONLY STARLINK PAYS ITS WAY')
-    add('build_def', 'cols', [1, 2, 3], title='WHAT "BUILDING" MEANS', sub='Things that last for years',
+    add('build_def', 'tiles', [1, 2, 3], title='WHAT "BUILDING" MEANS', sub='Things that last for years',
         items=[('BUILDING 1', 'DATA CENTRES', 'FULL OF AI COMPUTERS', W), ('BUILDING 2', 'ROCKETS AND LAUNCH SITES', '', Y), ('BUILDING 3', 'STARLINK SATELLITES', '', W)], means='BUILDING = THINGS THAT LAST FOR YEARS')
     add('cashnote', 'cols', [1, 2], title='CASH IS NOT PROFIT', sub='SpaceX 10-Qs',
         items=[('CASH INCLUDES', 'MONEY CUSTOMERS PAID UP FRONT', '', Y), ('AND LEAVES OUT', 'COSTS THAT USE NO CASH', 'LIKE EQUIPMENT WEARING OUT', W)])
     add('cantcover', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub="SpaceX 10-Qs; Q3 2026 release; our arithmetic",
         items=[('THE BUSINESS', 'COULD NOT YET COVER ITS BUILDING', 'ABOUT $10B SHORT OF THE CASH IT NEEDED', Y)], means='THE BUSINESS CAN\'T YET PAY FOR ITS BUILDING')
-    add('bondsheld', 'cols', [1, 2], title='WHAT THE SEPTEMBER PILE WAS MADE OF', sub="30 Sep 2026; Q3 2026 release (cash); 10-Q Q3 2026, Note 7",
+    add('bondsheld', 'rows', [1, 2], title='WHAT THE SEPTEMBER PILE WAS MADE OF', sub="30 Sep 2026; Q3 2026 release (cash); 10-Q Q3 2026, Note 7",
         items=[('CASH', '$51.3B', 'A MAIN SOURCE OF MONEY TO SPEND', W), ('GOVERNMENT BONDS', '$38.5B', 'SHORT-TERM SECURITIES, ALSO A MAIN SOURCE', Y)])
     add('shrink', 'cols', [1], title='THE PILE, 30 JUNE TO 30 SEPTEMBER', sub="SpaceX 10-Q Q2 2026; Q3 2026 release; our arithmetic",
         items=[('THE PILE BUILT UP BY THE SHARE SALE', 'WAS SHRINKING', 'DOWN ABOUT $10B IN THREE MONTHS', Y)], means='THE SHARE-SALE MONEY IS PAYING THE GAP')
@@ -342,7 +399,7 @@ def load_content():
         items=[('THE AI BUSINESS', 'SPENT MORE THAN TWICE WHAT IT SOLD', 'THE OTHER TWO SPENT LESS THAN THEY SOLD', Y)], means='AI BUILDS MORE THAN TWICE WHAT IT SELLS')
     add('pulling', 'cols', [1, 2], title='JANUARY TO SEPTEMBER, 2025 AGAINST 2026', sub="SpaceX 10-Q Q3 2026; Q3 2026 release; our arithmetic",
         items=[('SALES', 'ALMOST DOUBLED', '$13.7B TO $27.1B', W), ('BUILDING', 'GREW MUCH FASTER', '$13.8B TO $48.1B', Y)], means='BUILDING IS PULLING AHEAD OF SALES')
-    add('backlog_def', 'cols', [1], title='BACKLOG', sub='SpaceX\'s word for sales already lined up',
+    add('backlog_def', 'banner', [1], title='BACKLOG', sub='SpaceX\'s word for sales already lined up',
         items=[('BACKLOG =', 'WORK CUSTOMERS HAVE SIGNED UP FOR', 'SOME OF IT ALREADY PAID FOR, THAT SPACEX HAS NOT YET DONE', Y)])
     add('grew', 'cols', [1], title='THE BACKLOG, NINE MONTHS', sub='SpaceX 424B4 (31 Dec 2025); 10-Q Q3 2026 (30 Sep 2026)',
         items=[('BACKLOG GREW', '$28.4B TO $63B', 'FROM THE END OF 2025 TO NINE MONTHS LATER', Y)])
@@ -352,19 +409,19 @@ def load_content():
         items=[('ROCKETS', 'STARSHIP', 'THE ROCKET WHOSE RESEARCH COST SO MUCH IN 2025', W), ('STARLINK', 'NEW SATELLITES', 'AND THE GROUND STATIONS THAT TALK TO THEM', Y), ('AI', 'DATA CENTRES', 'FULL OF CHIPS', W)])
     add('flight', 'cols', [1, 2, 3], title='STARSHIP, THIRD QUARTER OF 2026', sub="SpaceX Q3 2026 release; 424B4 (Starship V3 plan)",
         items=[('FIRST', 'ORBITAL FLIGHT', 'IN THE SAME QUARTER', W), ('CARRYING', 'A NEW GENERATION OF STARLINK SATELLITES', '26 STARLINK V3 SATELLITES', Y), ('ACCORDING TO SPACEX', 'FIRST MISSION THAT BROUGHT IN REVENUE', 'STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE', W)])
-    add('louisiana', 'cols', [1, 2, 3], title='BEYOND STARSHIP ITSELF', sub='Plans, SpaceX Q3 2026 release',
+    add('louisiana', 'tiles', [1, 2, 3], title='BEYOND STARSHIP ITSELF', sub='Plans, SpaceX Q3 2026 release',
         items=[('PLAN', 'A NEW SPACEPORT IN LOUISIANA', 'STARBASE', W), ('DESIGNED FOR', 'THOUSANDS OF STARSHIP FLIGHTS A YEAR', '', Y), ('FIRST LAUNCH TARGETED', '2029', '', W)])
     add('v3', 'cols', [1, 2], title='WHAT STARLINK BUILDS', sub='Plans, SpaceX Q3 2026 release; 424B4',
         items=[('NEW SATELLITES (STARLINK V3, A PLAN)', 'UP TO 60 PER STARSHIP LAUNCH', 'SPACEX EXPECTS', Y), ('ALSO', 'GROUND STATIONS', 'THE DISHES THAT TALK TO THE SATELLITES', W)])
-    add('gw', 'cols', [1, 2], title='BUILDING FOR AI', sub="Computing capacity in gigawatts; SpaceX Q3 2026 release",
+    add('gw', 'rows', [1, 2], title='BUILDING FOR AI', sub="Computing capacity in gigawatts; SpaceX Q3 2026 release",
         items=[('30 SEPTEMBER 2025', '0.6 GW', 'A YEAR EARLIER', W), ('30 SEPTEMBER 2026', '1.7 GW', 'NEARLY TRIPLED IN A YEAR (OUR ARITHMETIC)', Y)])
     add('lease', 'flow', [1, 2, 3], title='RENTING THE EQUIPMENT', sub='SpaceX 8-K, 1 December 2026 (filed 4 December)',
         items=[('AN APOLLO-MANAGED ENTITY', 'BUYS THE EQUIPMENT', 'UP TO ABOUT $51.3B OF AI COMPUTING EQUIPMENT', W), ('THEN', 'LEASES IT TO SPACEX', '', Y), ('SPACEX', 'PAYS RENT OVER ABOUT 5 YEARS', 'AVERAGE RATE ABOUT 8.28%', W)], means='RENT, NOT ALL THE CASH AT ONCE')
     add('terafab', 'cols', [1, 2], title='TERAFAB', sub='SpaceX 424B4 (June 2026); Texas, August 2026',
         items=[('A CHIP PLAN WITH TESLA AND INTEL', 'TERAFAB', 'MAKE CHIPS', Y), ('AUGUST 2026: TEXAS ANNOUNCED ITS FIRST PHASE', 'OVER $16.8 BILLION', 'THE CHIP PLAN HAD BECOME A NAMED PROJECT', W)])
-    add('three_q', 'rows', [1, 2, 3], title='THREE QUESTIONS THE FILINGS LEAVE OPEN', sub='SpaceX 10-Q Q3 2026; 424B4; 8-K 7 Dec 2026',
+    add('three_q', 'cols', [1, 2, 3], title='THREE QUESTIONS THE FILINGS LEAVE OPEN', sub='SpaceX 10-Q Q3 2026; 424B4; 8-K 7 Dec 2026',
         items=[('QUESTION 1', 'WHO IS CUSTOMER B?', '', Y), ('QUESTION 2', 'WHICH TERMS, BEYOND PRICE, STOPPED A TESLA COMBINATION?', '', W), ('QUESTION 3', 'HOW IS THE SHARE-SALE MONEY SPLIT?', 'BETWEEN AI, LAUNCH AND SATELLITES', W)])
-    add('committee', 'cols', [1, 2, 3], title='20 OCTOBER 2026', sub='SpaceX 10-Q, Q3 2026, MD&A',
+    add('committee', 'rows', [1, 2, 3], title='20 OCTOBER 2026', sub='SpaceX 10-Q, Q3 2026, MD&A',
         items=[('THE BOARD', 'SET UP A SPECIAL COMMITTEE', '', W), ('TO LOOK AT', 'COMBINING WITH TESLA', '', Y), ('A POSSIBLE COMBINATION', 'TWO COMPANIES JOINING', '', W)])
     add('dissq', 'doc', [1], kick='SPACEX 8-K, 7 DEC 2026', head='THE TWO SIDES SAID',
         quote='the parties were unable to reach agreement on price and other terms', gloss='NO DEAL ON THE PRICE OR OTHER TERMS')
@@ -386,7 +443,7 @@ def load_content():
         quote='We expect to begin deploying our orbital AI compute satellites as early as 2028', gloss='ORBITAL = IN ORBIT AROUND THE EARTH')
     add('watch3', 'rows', [1, 2, 3], title='THREE THINGS WILL SHOW WHETHER THIS CAN LAST', sub='SpaceX Q3 2026 release; 424B4; 10-Q',
         items=[('WATCH 1', 'NEXT QUARTERLY RESULTS: DATE NOT YET ANNOUNCED', 'IS THE PILE STILL SHRINKING?', Y), ('WATCH 2', '12 JUNE 2027: THE LOCK-UP ON MUSK\'S SHARES ENDS', 'AFTER IT, HE IS FREE TO SELL SOME', W), ('WATCH 3', 'DURING 2027: TWO AIRWAVES PURCHASES', 'WHO PAYS NEXT?', W)], means='WATCH THE PILE')
-    add('air2', 'rows', [1, 2], title='TWO AIRWAVES PURCHASES, 2027', sub='AIRWAVES = RADIO FREQUENCIES TO REACH PHONES; SpaceX Q3 2026 release; 10-Q',
+    add('air2', 'tiles', [1, 2], title='TWO AIRWAVES PURCHASES, 2027', sub='AIRWAVES = RADIO FREQUENCIES TO REACH PHONES; SpaceX Q3 2026 release; 10-Q',
         items=[('FIRST HALF OF 2027', 'AIRWAVES DEAL FOR STARLINK MOBILE', 'EXPECTED TO CLOSE', Y), ('BY 30 NOV 2027 (SPACEX\'S ASSUMPTION)', 'ECHOSTAR AIRWAVES PURCHASE', 'ECHOSTAR DEBT PAID OFF: UP TO $8.5B; IN SPACEX SHARES: ABOUT $11.1B', W)])
     add('whonext', 'cols', [1], title='EACH OF THOSE WILL SHOW', sub='',
         items=[('WHO IS PAYING FOR SPACEX', 'NEXT', 'PAYMENT FOR ONE OF THEM MOSTLY IN SPACEX SHARES, NOT CASH', Y)])
@@ -407,9 +464,9 @@ def load_content():
         items=[('12 MONTHS x $1.25B', 'ABOUT $15B A YEAR', 'ANTHROPIC, AGREED MAY 2026', Y), ('IF IT RAN ITS FULL COURSE', 'OUR ARITHMETIC', 'EITHER SIDE MAY END IT AFTER THE FIRST 3 MONTHS', W)], means='ABOUT $15B A YEAR, IF IT RUNS ITS COURSE')
     add('tx', 'cols', [1], title='TERAFAB, AUGUST 2026', sub='Office of the Texas Governor, 6 Aug 2026',
         items=[('TEXAS ANNOUNCED ITS FIRST PHASE', 'OVER $16.8B', 'THE CHIP PLAN HAD BECOME A NAMED PROJECT', Y)])
-    add('aifirst', 'cols', [1], title='THE AI BUSINESS, JULY TO SEPTEMBER 2026', sub='SpaceX Q3 2026 release',
+    add('aifirst', 'banner', [1], title='THE AI BUSINESS, JULY TO SEPTEMBER 2026', sub='SpaceX Q3 2026 release',
         items=[('OPERATING PROFIT, FIRST TIME', '+$431 MILLION', 'IN THE FIGURES SPACEX HAS PUBLISHED', Y)], means='AI COVERED ITS RUNNING COSTS, FOR ONE QUARTER')
-    add('custb', 'cols', [1], title='ONE CUSTOMER OF THE AI BUSINESS', sub='SpaceX 10-Q Q3 2026, Concentration of risk',
+    add('custb', 'banner', [1], title='ONE CUSTOMER OF THE AI BUSINESS', sub='SpaceX 10-Q Q3 2026, Concentration of risk',
         items=[('UNNAMED IN THE FILING', '34.5% OF SPACEX\'S SALES', 'JULY TO SEPTEMBER 2026', Y)])
     add('buyers', 'cols', [1, 2], title='SINCE JUNE 2026', sub="SpaceX 424B4; 8-K 26 Jun 2026; our arithmetic",
         items=[('NEW MONEY FROM', 'BUYERS OF THE SHARES', 'THE SHARE SALE', Y), ('AND FROM', 'BUYERS OF ITS BONDS', '$25B SOLD 26 JUNE 2026', W)])
@@ -418,22 +475,22 @@ def load_content():
 
     add('cents', 'cols', [1, 2], title='BUILDING PER $1 OF SALES, Q3 2026', sub='Our arithmetic; SpaceX Q3 2026 release',
         items=[('STARLINK', 'ABOUT 29 CENTS', 'FOR EVERY DOLLAR OF ITS SALES', Y), ('THE ROCKETS', 'ABOUT 91 CENTS', 'FOR EVERY DOLLAR OF THEIR SALES', W)], means='THE OTHER TWO SPENT LESS THAN THEY SOLD')
-    add('sales2', 'cols', [1], title='JANUARY TO SEPTEMBER', sub="SpaceX 10-Q Q3 2026; our arithmetic",
+    add('sales2', 'banner', [1], title='JANUARY TO SEPTEMBER', sub="SpaceX 10-Q Q3 2026; our arithmetic",
         items=[('SALES, FIRST THREE QUARTERS OF 2026', '$13.7B TO $27.1B', 'ALMOST DOUBLE THE SAME MONTHS A YEAR BEFORE', Y)])
-    add('founders', 'cols', [1, 2], title='WHO PAID FIRST', sub='SEC filing index; NASA SP-2014-617',
+    add('founders', 'tiles', [1, 2], title='WHO PAID FIRST', sub='SEC filing index; NASA SP-2014-617',
         items=[('FIRST', 'ITS FOUNDER AND PRIVATE INVESTORS', 'FROM 2002', Y), ('THEN', 'NASA', 'MILESTONE BY MILESTONE, LATER DELIVERY BY DELIVERY', W)])
     add('starl', 'cols', [1], title='AFTER THAT', sub='SpaceX 424B4; Q3 2026 release',
         items=[('THE MONEY CAME FROM', 'MILLIONS OF PEOPLE PAYING FOR STARLINK', 'EVERY MONTH', Y)])
-    add('edu', 'cols', [1], title='BEFORE YOU GO', sub='Capital Unwrapped',
+    add('edu', 'banner', [1], title='BEFORE YOU GO', sub='Capital Unwrapped',
         items=[('THIS VIDEO IS FOR EDUCATION ONLY', 'NOT INVESTMENT ADVICE', 'EVERY FIGURE HERE COMES FROM A DATED SOURCE SHOWN ON SCREEN', Y)])
 
-    add('l35', 'cols', [1, 2], title='LAUNCHES, JULY TO SEPTEMBER', sub='SpaceX Q3 2026 release',
+    add('l35', 'tiles', [1, 2], title='LAUNCHES, JULY TO SEPTEMBER', sub='SpaceX Q3 2026 release',
         items=[('Q3 2026', '35 LAUNCHES', 'THE THIRD QUARTER OF 2026', Y), ('DOWN FROM', '44 LAUNCHES', 'THE SAME THREE MONTHS A YEAR EARLIER', W)])
 
     add('priv', 'cols', [1], title='FALCON 1, REACHING ORBIT', sub='FAA, 2008 Year in Review',
         items=[('PRIVATELY DEVELOPED', 'BUILT BY A COMPANY', 'NOT BY A GOVERNMENT', Y)])
 
-    add('cashin', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub='SpaceX 10-Qs for Q2 and Q3 2026; our arithmetic',
+    add('cashin', 'banner', [1], title='JULY TO SEPTEMBER 2026', sub='SpaceX 10-Qs for Q2 and Q3 2026; our arithmetic',
         items=[('CASH IN FROM THE BUSINESS', '$9.6 BILLION', 'AFTER PAYING ITS RUNNING COSTS', Y)])
     add('ahead10', 'cols', [1], title='BUILDING AGAINST THAT CASH', sub="SpaceX 10-Qs; Q3 2026 release; our arithmetic",
         items=[('BUILDING RAN', 'ABOUT $10B AHEAD', 'OF THE CASH THE BUSINESS PRODUCED', Y)], means='BUILDING OUTRAN THE CASH BY ABOUT $10B')

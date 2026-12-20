@@ -13,10 +13,10 @@ ANTON = '/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
 INTER = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
 INK, RED, YEL, PAPER, GREY, GREEN, WHITE = (18, 18, 18), (200, 50, 42), (255, 210, 63), (247, 245, 240), (85, 82, 75), (46, 125, 50), (255, 255, 255)
 def F(p, s): return ImageFont.truetype(p, s)
+CUR = [None]    # the chart or panel being drawn (set by regen.py): its scene is the backdrop (R17)
 def screen():
-    im = Image.new('RGB', (1920, 1080), PAPER); d = ImageDraw.Draw(im)
-    for x in range(0, 1920, 96): d.line((x, 0, x, 1080), fill=(236, 234, 229), width=2)
-    for y in range(0, 1080, 96): d.line((0, y, 1920, y), fill=(236, 234, 229), width=2)
+    import scenes
+    im = scenes.backdrop(CUR[0] or 'x', 'wash'); d = ImageDraw.Draw(im)
     return im, d
 def save(name, im):
     bg = Image.new('RGB', (2112, 1188), PAPER); bg.paste(im, (96, 63)); bg.save(HERE / f'ch_{name}.jpg', quality=93)
@@ -108,7 +108,7 @@ def ai_vs_starlink(stage):   # AI 2025: sales 3.2, operating loss -6.4; Starlink
         hbar(d, zero, 640, 4.4, px, 100, GREEN, '+$4.4B', GREEN, size=60); txt(d, (zero - 40, 690), 'STARLINK PROFIT', F(ANTON, 54), INK, 'rm')
     return im
 def ipo(stage):   # base 75.0, with the extra shares 86.25 (our sum), received after costs 85.7
-    im, d = screen(); title(d, 'THE SHARE SALE, DOLLARS BILLION'); sub(d, 'At $135 a share, 11 June 2026 prospectus; closed 15 June 2026'); base = 880; px = 560 / 86.25
+    im, d = screen(); title(d, 'THE SHARE SALE, DOLLARS BILLION'); sub(d, 'At $135 a share, 11 June 2026 prospectus; closed 15 June 2026'); base = 880; px = 470 / 86.25
     items = [('BASE DEAL', 75.0, '$75.0B', YEL), ('WITH THE EXTRA SHARES (OUR SUM)', 86.25, '$86.25B', WHITE), ('RECEIVED AFTER COSTS', 85.7, '$85.7B', RED)]
     for i, (n, v, t, c) in enumerate(items):
         x = 230 + i * 520
@@ -123,7 +123,7 @@ def q3(stage):    # Q3 2026 sales 14.6 (14.575) up 161% from 5.6
     axis(d, base, 130, 1790); return im
 def q3seg(stage):    # Q3 2026: stage 0 the three bars; 1 same as 0 (spare); 2 + rockets' clause; 3 + Starlink's; 4 + AI's (type >= 4% of the frame; the dish-kit footnote is in the source line, c137)
     im, d = screen(); title(d, 'SALES BY BUSINESS, JULY TO SEPTEMBER 2026'); sub(d, 'Share of $14.6B, drawn to scale'); px = 800 / 52; x0 = 350; bh = 70
-    ys = (225, 465, 735)   # AI, STARLINK, ROCKETS (bar tops)
+    ys = (290, 505, 750)   # AI, STARLINK, ROCKETS (bar tops)
     rows = [('AI', 52, '52%', RED, ys[0]), ('STARLINK', 36, '36%', YEL, ys[1]), ('ROCKETS', 12, '12%', WHITE, ys[2])]
     for n, v, t, col, y in rows:
         txt(d, (x0 - 24, y + bh / 2), n, F(ANTON, 58), INK, 'rm'); hbar(d, x0, y, v, px, bh, col, t, size=60)
@@ -133,7 +133,7 @@ def q3seg(stage):    # Q3 2026: stage 0 the three bars; 1 same as 0 (spare); 2 +
         txt(d, (L, ys[1] + bh + 14), 'CONSUMER $3.1B', f, INK); txt(d, (L, ys[1] + bh + 66), 'BUSINESS, GOVERNMENT, PHONE SERVICE $2.1B', f, INK)
     if stage >= 4:
         txt(d, (L, ys[0] + bh + 14), 'ADS ON X $0.54B', f, INK); txt(d, (L, ys[0] + bh + 66), 'COMPUTING, SUBSCRIPTIONS, GROK, CURSOR $7.0B', f, INK)
-    d.line((x0, 205, x0, 975), fill=INK, width=7); return im
+    d.line((x0, 270, x0, 975), fill=INK, width=7); return im
 def ops9(stage):   # nine months 2026: Starlink +5.211, rockets -1.211, AI -3.295 -> +0.705
     im, d = screen(); title(d, 'OPERATING RESULTS, JANUARY TO SEPTEMBER 2026'); sub(d, 'Dollars billion, our sum from SpaceX figures'); base = 800; px = 420 / 5.211
     top = base - 5.211 * px
@@ -287,6 +287,7 @@ def doc(stage):   # a public document page WITH ITS REAL WORDS (v2, 19 Dec 2026:
          dict(kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='SPACEX\'S OWN WORDS', quote='In December 2015, we achieved what many deemed impossible: landing a rocket launched to space back on Earth.', gloss='A ROCKET THAT LANDS CAN FLY AGAIN'),
          dict(kick='SPACEX 10-Q, Q3 2026, CONCENTRATION OF RISK', head='ONE CUSTOMER, NOT NAMED', quote='revenue from Customer B relates to the SI segment', gloss='ONE BUYER: 34.5% OF REVENUE, JUL-SEP 2026'),
          dict(kick='SPACEX 10-Q, Q3 2026', head='THE BOARD\'S WORDS', quote='our board of directors has formed a special committee to evaluate a potential combination between SpaceX and Tesla, Inc.', gloss='A COMBINATION = TWO COMPANIES JOINING')][stage]
+    CUR[0] = f'doc{stage}'
     return panels.doc(S, 1)
 def vote_pie(stage):   # 424B4 after the sale: Musk about 82.3% of the votes (c-row), the rest 17.7%
     import math
