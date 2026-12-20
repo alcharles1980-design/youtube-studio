@@ -3,28 +3,25 @@ Objective: build a faceless YouTube channel business
 Current task: 6. Pictures (gates 6-7b): spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s (19 Dec 2026: NOT ticked. Opening: pace_check --opening on...
 Project: youtube-studio
 Branch: video/spacex-filings-story
-Status: blocked
+Status: building
 
 ## Next step
-- HELD by a STOP: 2026-12-17-spacex-filings-story: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-v1-1080p.mp4 (a full render); media.json previews/full-v1-phone-720p.mp4 (a full... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
+- python3 scripts/engine.py next  (stage: 6. Pictures (gates 6-7b); then do the box named there)
 
 ## This video (from its status.md through scripts/engine.py)
-- 2026-12-17-spacex-filings-story: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-17-spacex-filings-story: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-v1-1080p.mp...
+- 2026-12-17-spacex-filings-story: 6. Pictures (gates 6-7b) | agent: art-director | spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s (19 Dec 2026: NOT ticked. Op...
 - (other videos: 2; `python3 scripts/state.py show`)
 
 ## Blockers / needs Albert (this video first; what blocks work now first)
-- [asked 19 Dec 2026] (spacex-v1-watch) Watch SpaceX full video v1 (phone copy sent 19 Dec 2026 ~16:55 ET) and send notes with times; the pace check finds 40 stretches over 8 s (P57, P47-48, P61 the longest): fix those with your notes, or keep as is? -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
-- (+88 more: ops/asks.yaml)
-
-## STOP brakes (python3 scripts/engine.py check)
-- 2026-12-17-spacex-filings-story: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-v1-1080p.mp4 (a full render); media.json previews/full-v1-phone-720p.mp4 (a full render)) but the fir...
+- [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
+- (+87 more: ops/asks.yaml)
 
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
-Next step: WAIT for Albert's watch notes on full-v1 (ops/asks.yaml spacex-v1-watch). Then one fix round: his notes + the slow stretches (pace_check on the pack; P57, P47-48, P61, P5-6, P32-33 longest), art-director in visuals/spec.py, scriptwriter notes, pictures pack (must show PACE PASS), render with --chunks, deliver full-v2
+Next step: python3 scripts/review.py save fact content/2026-12-17-spacex-filings-story && python3 scripts/review.py save pictures content/2026-12-17-spacex-filings-story
 Objective: build a faceless YouTube channel business
 Current task: SpaceX: finish the body under the parallel process (draft 3s: fact PASS r23; pictures r4 running; voice retake of 7 passages waits on Albert's rounds decision)
 (Notes that the engine cannot tell the next AI: facts about the subject, what a reviewer found, what must not be done. Everything above this heading is rewritten by `python3 scripts/state.py write` from the status page; where the two disagree, the status page wins.)
