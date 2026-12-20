@@ -175,6 +175,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **showrunner** PILOT_LESSONS 107 -> after any card change, run a fresh fact review by hand (no check)
 - [ ] **render-engineer** PILOT_LESSONS 108 -> renders run in the foreground through render_fg.sh (test_render_fg)
 - [ ] **art-director** PILOT_LESSONS 109 -> content fills the frame, no half-empty cards (no check)
+- [ ] **art-director** PILOT_LESSONS 110 -> pace from full screens, not one card at a time (no check)
 - [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (no check)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)

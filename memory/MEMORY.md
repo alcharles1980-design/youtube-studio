@@ -16,12 +16,6 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 
 ## Learnings (auto)
 
-- 2026-12-14 · A daily allowance counts requests, not successes: a runner must count failed tries against its limit _(albert-decisions-and-transcripts, unknown)_
-- 2026-12-14 · engine.py start ignored an unknown option (--dry) and started a video for real; unknown options must stop a command _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · A subagent that calls WebFetch on a link it was only given in its prompt stops and waits for the owner's approval: give agents kept copies or the shell route for official pages, and tell them not to use WebFetch _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · The topic's own note said 'CEO exit Nov 2026 (re-check)': the research gate found live investigations and a reinstated CEO in NVIDIA's filings. Read the company's latest 8-Ks and 10-Q before any title is proposed _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · The first outline was a list of figures after chapter 2: no person, no decision, no cause for bet three. Ask the source-researcher for the MOMENT and the CAUSE in the company's own dated words before the outline is written, and cap spoken figures at three a chapter _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · A chapter about a living person must not sit under a question like 'what could undo it', and a quoted judgement without its subject reads as insinuation: state once what the filing says, with its status words beside it _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · The archive-session job archived a video's session file at its first merge; it now leaves a session whose Status is not done _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · Old EDGAR .txt filings carry the SEC's public key in their header and trip the secret scanner: cut the header when keeping a copy _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · contract_check refuses a spoken date on a row whose value is an amount: give dates their own value-less row _(video/nvidia-jensen-huang, unknown)_
@@ -139,6 +133,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-20 · Screen sha misses panels.py/charts.py (PL107) _(video/spacex-filings-story, unknown)_
 - 2026-12-20 · Background render stopped after reply ended, twice (PL108) _(video/spacex-filings-story, unknown)_
 - 2026-12-20 · Half-empty cards and bare frame not caught by any check (PL109) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Pace reached by one-card reveals on empty dark grid (PL110) _(video/spacex-filings-story, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

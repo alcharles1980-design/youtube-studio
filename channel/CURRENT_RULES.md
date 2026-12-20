@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 288. Left out on purpose: 7. Could not place: 0.
+Rules: 289. Left out on purpose: 8. Could not place: 0.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -154,7 +154,7 @@ Rules: 288. Left out on purpose: 7. Could not place: 0.
 - **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 41 rules)
+(key `pictures`; 42 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -189,6 +189,7 @@ Rules: 288. Left out on purpose: 7. Could not place: 0.
 - **PL101** The page template reads stamp r=0 as ... [no check] -> PL:PL101 +1
 - **PL104** Ten pictures rounds and four fact rounds ... [no check] -> PL:PL104 +1
 - **PL109** PILOT_LESSONS 109 -> content fills the frame, no ... [no check] -> CL:[Look and sound]
+- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [no check] -> CL:[Look and sound]
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]
@@ -345,6 +346,7 @@ Rules: 288. Left out on purpose: 7. Could not place: 0.
 - not in force: Card source lines named a document that does not ... -> PL:PL105
 - not in force: The fact review's Screen sha covers spec.py and hook_page.py ... -> PL:PL107
 - not in force: SpaceX v2 at 4:06: fixed-size cards with text pinned ... -> PL:PL109
+- not in force: SpaceX v2: the pace count (39 a minute) was ... -> PL:PL110
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 
 ## Could not place
