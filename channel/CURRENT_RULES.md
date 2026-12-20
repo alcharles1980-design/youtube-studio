@@ -113,9 +113,9 @@ Rules: 290. Left out on purpose: 8. Could not place: 0.
 - **PL95** The script's Sources section fell 25-69 places ... [no check] -> PL:PL95 +1
 - **PL96** The script's own '## Changes' section carried ... [no check] -> PL:PL96 +1
 - **PL100** Each fact-fix round brought new errors (r28 ... [no check] -> PL:PL100 +1
-- **PL102** A panel id with digits (cust345) was ... [no check] -> PL:PL102 +1
+- **PL102** A panel id with digits (cust345) was ... [card_sources] -> PL:PL102 +1
 - **PL103** approve.py could not record the same short ... [approve] -> PL:PL103 +1
-- **PL105** PILOT_LESSONS 105 -> card source line comes from ... [no check] -> CL:[Look and sound]
+- **PL105** PILOT_LESSONS 105 -> card source line comes from ... [card_sources] -> CL:[Look and sound]
 - **PL106** Document-page cards (styled as a filing) highlighted ... [contract_check] -> PL:PL106 +1
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
@@ -189,8 +189,8 @@ Rules: 290. Left out on purpose: 8. Could not place: 0.
 - **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1
 - **PL101** The page template reads stamp r=0 as ... [no check] -> PL:PL101 +1
 - **PL104** Ten pictures rounds and four fact rounds ... [no check] -> PL:PL104 +1
-- **PL109** PILOT_LESSONS 109 -> content fills the frame, no ... [no check] -> CL:[Look and sound]
-- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [no check] -> CL:[Look and sound]
+- **PL109** PILOT_LESSONS 109 -> content fills the frame, no ... [contract_check] -> CL:[Look and sound]
+- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [pace_check] -> CL:[Look and sound]
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]

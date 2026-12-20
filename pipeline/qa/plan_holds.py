@@ -21,7 +21,8 @@ usage: python3 pipeline/qa/plan_holds.py content/<folder>        exit 1 on a FAI
 Called by contract_check.py --stage render (HOLDS lines) and by render_video.py before it films the body."""
 import json, pathlib, runpy, sys
 
-FAIL_AT, WARN_AT, OTHER_WARN_AT = 4.5, 3.5, 8.0      # FAIL_AT / WARN_AT: into a chapter break. LOW_AT: the list of 5-8 s holds inside a chapter
+FAIL_AT, WARN_AT, OTHER_WARN_AT = 4.5, 3.5, 5.0      # FAIL_AT / WARN_AT: into a chapter break. LOW_AT: the list of 5-8 s holds inside a chapter
+# (20 Dec 2026, Albert 04:46 ET: body still limit 8 s -> 5 s; OTHER_WARN_AT follows pace_targets.json body.max_gap_s.)
 LOW_AT = 5.0
 MAIN = ('big', 't', 'a', 'v', 'q', 'n', 'title', 'items', 'pct')   # the words that make it a new picture (a new kicker alone does not)
 WEAK = {'src'}                       # too small to read as a new picture

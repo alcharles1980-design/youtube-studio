@@ -37,13 +37,13 @@ hs = levels(*fixture([dict(CARD, kick='NEW KICKER', frac=0.5)]))
 expect(('FAIL', 10.0, True) in hs, f'a card re-drawn in place with the same words is not a change (video 2, 7:37): {hs}')
 hs = levels(*fixture([dict(CARD, big='B', frac=0.6)]))
 expect(not any(l == 'FAIL' for l, _, _ in hs) and ('WARN', 4.0, True) in hs, f'a card with new words in the same place is a change (10 s cut to 4 s): {hs}')
-# inside a chapter: 9 s WARN, 6 s LOW (listed, not a warning)
+# inside a chapter: 9 s and 6 s WARN (the body still limit is 5 s since 20 Dec 2026, Albert 04:46 ET)
 spec, rows = fixture([{'k': 'stamp', 't': 'END', 'x': 1, 'y': 1, 'frac': 0.9}], last_dur=10.0)
 hs = levels(spec, rows)
 expect(('WARN', 9.0, False) in hs, f'a 9 s hold inside a chapter should WARN: {hs}')
 spec, rows = fixture([{'k': 'stamp', 't': 'END', 'x': 1, 'y': 1, 'frac': 0.6}], last_dur=10.0)
 hs = levels(spec, rows)
-expect(('LOW', 6.0, False) in hs, f'a 6 s hold inside a chapter should be LOW: {hs}')
+expect(('WARN', 6.0, False) in hs, f'a 6 s hold inside a chapter should WARN (limit 5 s): {hs}')
 
 # through the folder and contract_check's render stage
 with tempfile.TemporaryDirectory() as d:

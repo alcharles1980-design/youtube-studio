@@ -25,6 +25,7 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   the rest is good"; our reading: pace has a ceiling as well as a floor): a picture that carries a number or a comparison
   holds about 2.5 s or more, long enough to read aloud. See `channel/SCRIPT_FLAWS.md` P27.
   (Added 14 Dec 2026 (setup review): his v3 note is in full in `channel/SCRIPT_FLAWS.md` P27. The 2.5 s hold is checked by `NUMBER_HOLDS` in `visuals/hook_page.py` and `pipeline/qa/opening_check.py`; "8 seconds" above is the body's longest still, and the opening's longest gap is 4 s.)
+- (Dated addition, 20 Dec 2026 04:46 ET, Albert: "Yes raise the minimum to 30 / And tighten the 8 second limit down to 5".) Body: at least 30 picture changes a minute on the stricter count (a change moves 25%+ of the frame), and nothing still for more than 5 seconds; it replaces the 8 s line above for the body. Numbers live in pipeline/qa/pace_targets.json.
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a
