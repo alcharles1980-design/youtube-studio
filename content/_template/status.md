@@ -172,6 +172,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **showrunner** PILOT_LESSONS 104 -> each REAL review class becomes a check before next round (no check)
 - [ ] **art-director** PILOT_LESSONS 105 -> card source line comes from its claims rows (no check)
 - [ ] **art-director** PILOT_LESSONS 106 -> filing-page highlights are word for word from the source (docpage_quotes)
+- [ ] **showrunner** PILOT_LESSONS 107 -> after any card change, run a fresh fact review by hand (no check)
 - [ ] **scriptwriter** R16 -> every financial number followed by what it means and why it matters (no check)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
