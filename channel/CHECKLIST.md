@@ -131,6 +131,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 89 -> something to read on every screen, no blank pages (info_check)
 - [ ] PILOT_LESSONS 90 -> every number with its context, in plain words (no check)
 - [ ] PILOT_LESSONS 91 -> picture pace at the NVIDIA bar, checked on the pack (no check)
+- [ ] PILOT_LESSONS 92 -> nothing written into a video folder while its review runs (no check)
 - [ ] R16 -> every financial number followed by what it means and why it matters (no check)
 - [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
 - [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)

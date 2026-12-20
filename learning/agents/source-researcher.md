@@ -4,3 +4,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i072 NEW -> nothing checks that a quote is really in the saved file. Evidence: this ledger... -> no check yet
 - i112 NEW -> NEW - check_quotes.py misses quotes that cross a hyphenated line break in the saved... -> no check yet
 - i150 NEW -> NEW. `contract_check.py` LEDGER-CHANGED should also list, on a line of its own, rows whose... -> no check yet
+- i195 NEW -> NEW. `contract_check.py` should accept a `says_planned` field and check its words once the script... -> no check yet
+- i197 NEW -> NEW. contract_check could flag a `kind: own` calc that holds a typed number of... -> no check yet
