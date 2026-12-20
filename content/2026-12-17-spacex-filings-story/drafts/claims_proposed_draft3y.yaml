@@ -1,0 +1,47 @@
+new_rows:
+- id: c173
+  fact: OURS - nameplate AI compute 1.7 GW at 30 Sep 2026 against 0.6 GW a year earlier (c94) = about 2.8 times.
+  kind: own
+  calc: c94 / 0.6
+  value: 2.833
+  unit: times
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  says:
+  - its computing power had nearly tripled
+  why: 'Cold review round 9, finding 15 (R15/R16). Check c94''s value unit (GW): if c94 holds 1.7 as GW, calc is c94 / 0.6.'
+- id: c174
+  fact: OURS - Anthropic's 1.25bn dollars a month (c141) x 12 = 15bn a year, if the agreements run (either side may end them after the first three months on 90 days' notice).
+  kind: own
+  calc: c141 * 12
+  value: 15000000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  says:
+  - If it ran its full course, that would be about 15 billion dollars a year
+  why: 'Cold review round 9, finding 1: replaces c168 (the comparison with AI''s Q3 sales led viewers to take Anthropic for the unnamed Customer B).'
+- id: c175
+  fact: Musk is also Chief Executive Officer of Tesla (since Oct 2008); Tesla makes electric vehicles and energy storage (424B4).
+  source: 'SpaceX 424B4, 11 Jun 2026: Management (Directors and Executive Officers) and Certain Relationships (Transactions with Tesla)'
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Mr. Musk is also the Technoking of Tesla and has served as Chief Executive Officer of Tesla since October 2008.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Same 424B4, saved file line 11828: "Tesla designs, develops, manufactures, sells, and leases fully electric vehicles and energy generation and storage systems". "electric-car maker" is our plain word for it.'
+  says:
+  - Tesla is the electric-car maker Musk also runs
+  why: 'Cold review round 9, finding 5 (R15; PL94: a gloss has a row).'
+- id: c176
+  fact: 'Definition used for every spoken "profit" from operations: income (loss) from operations = revenue minus total costs and expenses (the 424B4 summary income statement), said as "after paying its own running costs".'
+  source: SpaceX 424B4, 11 Jun 2026, Summary consolidated financial data (Revenue; Total costs and expenses; Income (loss) from operations)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Income (loss) from operations
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: Saved file lines 1600-1616. A gloss row (PL94), value-less.
+  says:
+  - after paying its own running costs, Starlink was left with a profit
+  why: 'Cold review round 9, finding 4 (R15: profit explained once).'
