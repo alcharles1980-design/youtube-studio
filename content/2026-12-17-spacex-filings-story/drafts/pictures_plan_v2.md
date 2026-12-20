@@ -17,33 +17,24 @@ Why the count fell short even though the plan listed 21 overlay events a minute 
 3. **A drawn scene always has a card or tag in its first second** (tag/card at frac None), then a panel cover takes over within 2-4 s.
 4. **Pace target = NVIDIA: 26 visible changes a minute;** a new full-frame picture or chart stage every 2.5-4 s inside a sentence of 6 s or more; two or more per sentence of 8 s or more.
 5. **R16 "MEANS:" lines** on the panels that carry a financial figure, written only from the script's own words (list below).
-6. Stretches over 8 s named by the fixed pace check (P57, P47-48, P61, P5-6, P32-33): P5-6 and P32-33 are rebuilt here; P47-48, P57 and P61 are chapters 5-7 and wait for script draft 3v.
+6. Stretches over 8 s named by the fixed pace check (P57, P47-48, P61, P5-6, P32-33): P5-6 and P32-33 are rebuilt here; P47-48, P57 and P61 (chapters 5-7) were rebuilt in the second pass against drafts 3w, 3x and finally 3y (accepted by Albert, 19 Dec 2026).
 
-## 3. Paragraph by paragraph (chapters 1-4, body indexes 0-32 = script P4-P36)
-Each entry: v1 problem -> v2 build (panels named; stage = spoken item).
-- P4 three blocks of little text -> `three` panel, 3 stages at 0, 33, 66% (ROCKETS / STARLINK / AI with a plain line each).
-- P5 one bar then three -> `sales3` rows panel builds the three bars phrase by phrase, then the question; MEANS line.
-- P6 grey 424B4 page -> scene with the date card at once, then the 424B4 sentence on the page (`founded`), Musk name card.
-- P7 piggy bank with a word -> card at once, then the SEC notice page with its words (`sec`).
-- P8 one scene with a tag -> tag at once, then `f1a` three stages (when, what, the cause).
-- P9 card and tag -> `nasa06` flow in three stages, `purpose` rows.
-- P10 stepping stones -> `incr` quote page, `steps` rows (finance / design reviews and tests / demonstration flights).
-- P11 chart with two stamps (7.9 s still) -> `rest` rows, cots chart stage, `silicon` flow (Musk's resources, Silicon Valley, over half); MEANS line.
-- P12 (2:13-2:25, 25 s of one desk with a grey page) -> `struggle` quote page; Shotwell name card; `hardest` two boxes; `shotwell` quote page.
-- P13-P14 -> attempts chart, `roll` and `sep` flow (three steps of what went wrong).
-- P15 -> chart stage, the FAA words page, `tally`.
-- P16 (empty payslip) -> `wages` three stages.
-- P17-P18 -> `cargo` three boxes; `payhow` two boxes; MEANS lines.
-- P19 (24.9 s on one scene) -> `two_veh`, `f9first`, `berth`, a crew picture with a kicker.
-- P20-P21 -> `landing` quote page; `reuse_how` flow; the 34-times chart.
-- P22-P25 -> `carry`, `starlink_what`, `tl_starlink`, `constellation`, `three_years`, `sub_vs_launch`, `customers` (four stages), the growth chart in two stages.
-- P26-P29 -> `opdef` (sales minus costs = profit), the rocket bar, `launch_share`, `starship`, `reading`; MEANS lines.
-- P30-P36 -> `prospectus` (what it is), `prosp_flow`, `merge` (three boxes), `recast` filing words, `thennow`, `fromhere`, `cagr`, `ai_sources`, `shares`, `use_of`.
+## 3. Paragraph by paragraph (whole video, body indexes 0-57 = script P4-P61, built against draft 3y)
+Each entry: v1 problem -> v2 build (panels named; stage = spoken item). Rule used from the second pass: **every sentence over 7 s gets two or more visible changes (two covers or panel stages), over 11 s three; checked by a scan of the estimated sentence lengths and then by the pace probe.**
+- P4-P36 (chapters 1-4): as built in pass one (panels `three`, `sales3`, `founded`, `sec`, `f1a`, `nasa06`, `incr`, `steps`, `silicon`, `struggle`, `shotwell`, `roll`, `sep`, `cargo`, `payhow`, `two_veh`, `landing`, `reuse_how`, `starlink_what`, `customers`, `growth`, `opdef`, `launch_share`, `starship`, `prospectus`, `merge`, `recast`, `cagr`, `ai_sources`, `shares`, `use_of`). Second pass for 3y: one-sentence paragraphs P11, P15, P20, P23, P25 now carry all their stages inside the one sentence (stages at about 0.3 / 0.55 / 0.8); P5 gains `whopays`, P7 `regd`, P12 `shotq` (Shotwell's words as a quote page), P24 `starshield`, P35 `times46` (the 4.6x bar); the SEC and FAA small prints are tags.
+- P37 chapter 5: bonds -> bridge loan -> the pile (`pile`, two stages: about $100B, then the loans turn back into cash within days) -> the two questions (`ask`).
+- P38-P40: sales a year apart, the table `tbl` row by row (SALES, OPERATING RESULT, BUILDING SPEND, BUILDING PER $1), three reasons `three_reasons` (one stage per sentence), Anthropic (`anthropic`, then `half3`: 3 x $1.25B = $3.75B against $7.56B = about half), `rentout`, the balance of Starlink against the other two.
+- P41-P44: `build_def`, the gap chart (`gap`), `cashnote`, `cantcover`, the pile falling (`cash`, `bondsheld`, `shrink`), building per $1 (`tbl` row, `perdollar`, `cents`, `twice`).
+- P45-P49 chapter 6: nine months (`nine`, `sales2`, `pulling`), the backlog (`backlog_def`, `backlog`, `quarters`), what each business builds (`three_builds`, `starship`, `flight`), Louisiana and V3 (`louisiana`, `v3`), AI (`gw`, `compute`, `appol`, `lease`, `terafab` with the Texas stage, `tx`, `orbit_plan`, `orbitq`, the recap `tbl` row).
+- P50-P56 chapter 7: good news (`good`, `aifirst`, `pays4`), Customer B (`customer_b`, `custb`, `onethird`), Musk's votes (`vote_pie`, `alone`, `lead_risk`), softer spots (`launches`, `revsub`), the Tesla committee (`committee`), dissolved (`dissolved`), three questions (`three_q`).
+- P57 payoff: staircase `payers` 0-4 with `founders`, `starl`, `buyers`, `appol`, `gap10`.
+- P58-P61 close: `watch3`, `lockup`, `air2`, `whonext`, the words page, `edu`, the end card with YOUR TURN.
 
-## 4. R16 MEANS lines added (chapters 1-4; script words only)
-sales3 (P5), nasa06 (P9), silicon (P11), cargo (P17), payhow (P18), sub_vs_launch (P24), opdef (P26), launch_share (P27), starship (P28), cagr (P33).
-**Cards that still need a MEANS line once draft 3v lands (they carry a figure but the current script has no summary sentence to quote):** the existing charts `starlink_sales` (P25), `starlink_profit` (P26 rockets bar), `rocket_sales` (P28), `two2025` (P29), `group_sales` (P33, loss), `ai_vs_starlink` (P34), `ipo` (P35, three stages); and every figure card in chapters 5-7 (q3, q3seg, ops9, gap, cash, perdollar, nine, backlog, launches, revsub, good, reuse, compute, payers).
+## 4. R16 MEANS lines (whole video; script words only)
+On panels (`means=`): sales3, nasa06, silicon, cargo, payhow, sub_vs_launch, opdef, launch_share, starship, cagr, pile, rentout, build_def, cantcover, shrink, twice, cents, pulling, quarters, lease, onlystar, pays4, aifirst, onethird, alone, times46, half3, gap10, watch3. On the older charts the line is the red top stamp `M()`: starlink_sales, rocket_sales, gap, perdollar, tbl, orbit_plan recap. The hook has its two lines (hook_page.py): "MEANS: SPENDING FASTER THAN CUSTOMERS PAY", then "MEANS: THE GAP WAS PAID FROM ELSEWHERE" (its second line is keyed to the end of the first hook paragraph; re-fit with the real hook timings).
 
-## 5. New screen words that are glosses, not claims (definitions without figures; need no claims row but are listed for the fact check)
-"INCORPORATED = THE COMPANY WAS LEGALLY CREATED"; "PRIVATE SALE = SHARES SOLD TO CHOSEN INVESTORS, NOT TO THE PUBLIC"; "A MILESTONE = AN AGREED JOB, PAID WHEN IT IS DONE"; "COMMERCIAL = SOLD AS A SERVICE"; "FINANCIAL STRUGGLES = MONEY WAS HARD TO RAISE"; "LEO = LOW EARTH ORBIT; A CONSTELLATION = A GROUP OF SATELLITES"; "A RISK FACTOR = A WARNING THE COMPANY MUST GIVE BUYERS OF ITS SHARES"; "A COMBINATION = TWO COMPANIES JOINING"; "OPERATING PROFIT = what was left after the costs of running it"; one-line plain descriptions in `three` ("LAUNCHES FOR CUSTOMERS", "THE INTERNET SERVICE"), `starlink_what` ("FROM SPACE TO THE GROUND"), `reuse_how` ("INSTEAD OF BEING THROWN AWAY"), `two_veh` ("GOES ON TOP OF THE ROCKET"), `nasa06` ("THE US SPACE AGENCY").
-Rows that may want a claims row: none with a figure. The `shares` panel's "SHARES"/"THEIR CASH" and `thennow`'s "SALES AS SPACEX'S OWN WERE AT THE TIME" restate script sentences P35 and P32. `reading` restates P29 ("on our reading of the figures").
+## 5. Screen words that are glosses, not claims (for the fact check; none carries a number not in the script or ledger)
+"INCORPORATED = THE COMPANY WAS LEGALLY CREATED"; "PRIVATE SALE = SHARES SOLD TO CHOSEN INVESTORS, NOT TO THE PUBLIC"; "A MILESTONE = AN AGREED JOB, PAID WHEN IT IS DONE"; "COMMERCIAL = SOLD AS A SERVICE"; "ORBITAL = IN ORBIT AROUND THE EARTH"; "HER FOCUS: KEEPING THE COMPANY ALIVE"; "SEC = THE US MARKETS REGULATOR"; "FAA = LICENSES US LAUNCHES"; "TESLA: ELECTRIC CARS; MUSK IS ALSO ITS CHIEF EXECUTIVE" (c171); "AIRWAVES = RADIO FREQUENCIES TO REACH PHONES"; "SALES ARE NOT PROFIT" (whopays); "AFTER THAT / THE MONEY CAME FROM MILLIONS OF PEOPLE PAYING FOR STARLINK" restates P57. Our-arithmetic figures shown: 1.8x, 34% a year, 4.6x, about 74% of rocket sales ($3B of $4.1B), about 3x (1.7 / 0.6 GW, "nearly tripled"), $3.75B against $7.56B (about half), about $10B gap, 4 quarters of backlog, 3.5x, 97%.
+
+## 6. Results (the final pack, see the hand-off note for the numbers)
+Whole body, v1: 14.6 changes a minute, 40 stretches over 8 s, longest 18.2 s. v2 against 3y: see handoff/46-art-director-to-showrunner.md.

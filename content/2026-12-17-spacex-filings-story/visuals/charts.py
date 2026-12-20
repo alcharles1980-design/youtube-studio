@@ -279,18 +279,15 @@ def customer_b(stage):   # the 10-Q's "Customer B": a faceless silhouette (ours,
     txt(d, (645, 430), 'A CUSTOMER OF THE AI BUSINESS', F(ANTON, 52), INK); txt(d, (645, 520), '34.5%', F(ANTON, 160), RED)
     txt(d, (645, 735), "OF SPACEX'S REVENUE,", F(ANTON, 42), INK); txt(d, (645, 785), 'JULY TO SEPTEMBER 2026', F(ANTON, 42), INK)
     return im
-def doc(stage):   # a public document page (R6: a card, no drawn person; also the page alone for scenes that were offices). 0 424B4 Corporate Information; 1 424B4 cover + risk factors; 2 NASA history ch.5; 3 424B4 summary; 4 risk page (10-Q); 5 committee page (10-Q)
-    im, d = screen()
-    kick, head, sub2 = [('SPACEX 424B4 PROSPECTUS, 11 JUN 2026', 'CORPORATE INFORMATION', ''), ('SPACEX 424B4 PROSPECTUS, 11 JUN 2026', 'COVER PAGE AND RISK FACTORS', ''), ('NASA SP-2014-617', 'COMMERCIAL ORBITAL TRANSPORTATION SERVICES', 'CHAPTER 5'),
-                        ('SPACEX 424B4 PROSPECTUS, 11 JUN 2026', 'PROSPECTUS SUMMARY', ''), ('SPACEX 10-Q, Q3 2026', 'CONCENTRATION OF RISK', ''), ('SPACEX 10-Q, Q3 2026', "MANAGEMENT'S DISCUSSION AND ANALYSIS", '')][stage]
-    d.rectangle((430, 270, 1530, 880), fill=(210, 208, 202)); d.rectangle((414, 254, 1514, 864), fill=WHITE, outline=INK, width=7)
-    txt(d, (470, 284), kick, F(INTER, 34), RED, sp=2); txt(d, (470, 336), head, F(ANTON, 56 if stage not in (2, 5) else 44), INK)
-    if sub2: txt(d, (470, 405), sub2, F(INTER, 32), GREY)
-    d.line((470, 452, 1458, 452), fill=INK, width=5)
-    if stage == 4: d.line((446, 254, 446, 864), fill=RED, width=10)
-    for k in range(9):
-        y = 485 + k * 38; w = 988 - (k * 53 % 260); d.rectangle((470, y, 470 + w, y + 16), fill=(222, 220, 214))
-    return im
+def doc(stage):   # a public document page WITH ITS REAL WORDS (v2, 19 Dec 2026: no grey placeholder lines; panels.doc). 0 424B4 Corporate Information; 1 424B4 risk factor; 2 NASA history ch.5; 3 424B4 landing words; 4 10-Q Customer B; 5 10-Q special committee
+    import panels
+    S = [dict(kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='CORPORATE INFORMATION', quote='We were founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on March 14, 2002', gloss='INCORPORATED = THE COMPANY WAS LEGALLY CREATED'),
+         dict(kick='SPACEX 424B4 PROSPECTUS, RISK FACTORS', head='ONE OF THE RISKS IT LISTS', quote='We are highly dependent on the continued service and performance of Mr. Musk, whose leadership, vision, and expertise are critical to the development of our technologies and the execution of our business strategy.', gloss='A RISK FACTOR = A WARNING THE COMPANY MUST GIVE BUYERS OF ITS SHARES'),
+         dict(kick='NASA SP-2014-617, CHAPTER 5', head='THE 2006 AGREEMENT', quote='In August of 2006 NASA awarded SpaceX its COTS Space Act Agreement worth $278 million, to be paid in increments upon successful milestone completion', gloss='A MILESTONE = AN AGREED JOB, PAID WHEN IT IS DONE'),
+         dict(kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='SPACEX\'S OWN WORDS', quote='In December 2015, we achieved what many deemed impossible: landing a rocket launched to space back on Earth.', gloss='A ROCKET THAT LANDS CAN FLY AGAIN'),
+         dict(kick='SPACEX 10-Q, Q3 2026, CONCENTRATION OF RISK', head='ONE CUSTOMER, NOT NAMED', quote='Customer B 34.5 %. Revenue from Customer B relates to the SI segment.', gloss='ONE BUYER: 34.5% OF REVENUE, JUL-SEP 2026'),
+         dict(kick='SPACEX 10-Q, Q3 2026', head='THE BOARD\'S WORDS', quote='our board of directors has formed a special committee to evaluate a potential combination between SpaceX and Tesla, Inc.', gloss='A COMBINATION = TWO COMPANIES JOINING')][stage]
+    return panels.doc(S, 1)
 def vote_pie(stage):   # 424B4 after the sale: Musk about 82.3% of the votes (c-row), the rest 17.7%
     import math
     im, d = screen(); title(d, 'PROSPECTUS: VOTES AFTER THE SHARE SALE (ABOUT)'); cx, cy, r = 1250, 520, 330
@@ -312,15 +309,8 @@ def orbit_plan(stage):   # P49 S3: the satellite as a plan, dashed, and a 2026 t
     for x, t in ((760, '2026'), (1700, '2028')): d.line((x, 855, x, 905), fill=W_, width=6); txt(d, (x, 950), t, F(ANTON, 54), W_, 'mm')
     txt(d, (1700, 830), 'AS EARLY AS', F(INTER, 30), (255, 210, 63), 'mm')
     return im
-def payslip(stage):   # P16: a payslip and a contract as documents (no figures)
-    im, d = screen()
-    for x0, kick, k2 in ((960, 'PAYSLIP', 'WAGES'), (1420, 'NASA CONTRACT', 'CARGO FLIGHTS, DEC 2008')):
-        d.rectangle((x0 + 16, 216, x0 + 436, 876), fill=(210, 208, 202)); d.rectangle((x0, 200, x0 + 420, 860), fill=WHITE, outline=INK, width=7)
-        txt(d, (x0 + 34, 236), kick, F(ANTON, 52), RED)
-        for j, part in enumerate(k2.split(', ', 1) if ',' in k2 else [k2]): txt(d, (x0 + 34, 304 + j * 40), part + (',' if j == 0 and ',' in k2 else ''), F(INTER, 30), GREY)
-        d.line((x0 + 34, 392, x0 + 386, 392), fill=INK, width=5)
-        for k in range(10): d.rectangle((x0 + 34, 420 + k * 40, x0 + 34 + 352 - (k * 61 % 130), 434 + k * 40), fill=(222, 220, 214))
-    return im
+def payslip(stage):   # P16 (v2): the wages plate, real words
+    import panels; return panels.draw('wages', 0)
 def calendar(stage):   # P58: a wall-calendar page, no dates drawn
     im, d = screen(); x0, y0, w_, h_ = 460, 250, 1000, 700
     d.rectangle((x0 + 16, y0 + 16, x0 + w_ + 16, y0 + h_ + 16), fill=(210, 208, 202)); d.rectangle((x0, y0, x0 + w_, y0 + h_), fill=WHITE, outline=INK, width=7); d.rectangle((x0, y0, x0 + w_, y0 + 110), fill=RED, outline=INK, width=7)
@@ -351,19 +341,14 @@ def p01_faa(stage):   # Part 1: the FAA's words on Falcon 1's fourth flight (scr
     return plate([(130, 260, 1660, 520, 'FAA, 2008 YEAR IN REVIEW', ['FIRST SUCCESSFUL ORBITAL FLIGHT OF A', 'PRIVATELY DEVELOPED AND OPERATED', 'LIQUID-FUELLED ROCKET'], ['Falcon 1, 28 September 2008'], YEL)], 'FALCON 1 REACHED ORBIT')
 CH.update(p01_faa=(p01_faa, 1))
 
-def p31_note1(stage):   # P31: the 424B4's Note 1 as a document page (the merger of 2 Feb 2026 was a private company's filing note, not a market scene)
-    im, d = screen()
-    d.rectangle((430, 270, 1530, 880), fill=(210, 208, 202)); d.rectangle((414, 254, 1514, 864), fill=WHITE, outline=INK, width=7)
-    txt(d, (470, 284), 'SPACEX 424B4 PROSPECTUS, 11 JUN 2026', F(INTER, 34), RED, sp=2); txt(d, (470, 336), 'NOTE 1', F(ANTON, 56), INK)
-    d.line((470, 452, 1458, 452), fill=INK, width=5)
-    for k in range(9):
-        y = 485 + k * 38; w = 988 - (k * 53 % 260); d.rectangle((470, y, 470 + w, y + 16), fill=(222, 220, 214))
-    return im
+def p31_note1(stage):   # P31 (v2): the filing's own words, not a grey page
+    import panels; return panels.draw('recast', 0)
 CH.update(p31_note1=(p31_note1, 1))
 
 def lead_risk(stage):   # Part 4 (lead fix): the risk factor's first words, on a plate so it replaces the voting pie cleanly
     return plate([(130, 280, 1660, 420, 'RISK FACTORS, SPACEX 424B4', ['"WE ARE HIGHLY DEPENDENT ON THE', 'CONTINUED SERVICE AND PERFORMANCE', 'OF MR. MUSK"'], [], YEL)], 'ONE OF THE RISKS THE PROSPECTUS LISTS')
 CH.update(lead_risk=(lead_risk, 1), customer_b=(customer_b, 1), doc=(doc, 6), vote_pie=(vote_pie, 1), orbit_plan=(orbit_plan, 1), payslip=(payslip, 1), calendar=(calendar, 1))
+import panels; panels.register(CH)    # v2 information panels (visuals/panels.py)
 if __name__ == '__main__':
     for n in (sys.argv[1:] or CH):
         fn, k = CH[n]

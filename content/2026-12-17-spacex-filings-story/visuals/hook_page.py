@@ -84,7 +84,7 @@ const SH={
   <div class="k" style="position:absolute;left:90px;top:130px">SPACEX · JULY TO SEPTEMBER 2026</div>
   ${a<0?'':`<div class="a" style="position:absolute;left:80px;top:195px;font-size:230px;color:${RED};white-space:nowrap">$${v.toFixed(1)}</div>`}
   ${t<5.14?'':`<div class="a" style="position:absolute;left:96px;top:450px;font-size:110px;color:${INK}">BILLION</div>`}
-  ${slam('SPENT ON BUILDING',t-6.44,{x:90,y:610,size:84,st:'ink',rot:-1})}${lab(XA,'SPENT')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
+  ${slam('SPENT ON BUILDING',t-6.44,{x:90,y:610,size:84,st:'ink',rot:-1})}${slam('DATA CENTRES, ROCKETS,',t-7.3,{x:90,y:740,size:44,st:'paper',rot:0})}${slam('SATELLITES',t-7.5,{x:90,y:810,size:44,st:'paper',rot:0})}${lab(XA,'SPENT')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
  // P0 shot 4: HELD: the same scale, the yellow bar beside it (14.6), clearly shorter
  taken:(tt,d,t)=>{const a=t-8.24,v=a<0?0:14.6*Q(a/0.82),g=a<0?0:Q(a/0.82);
   return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${bar(XA,19.6,1,RED)}${bar(XB,14.6,g,YEL)}<line x1="${XB-20}" y1="${BASE-19.6*PX}" x2="${XB+BW+20}" y2="${BASE-19.6*PX}" stroke="${RED}" stroke-width="5" stroke-dasharray="14 10" opacity="${C((t-9.3)*4)}"/></svg>
@@ -92,7 +92,7 @@ const SH={
   <div class="a" style="position:absolute;left:${XA}px;width:${BW}px;text-align:center;top:${BASE-19.6*PX+40}px;font-size:100px;color:#fff">$19.6</div><div class="a" style="position:absolute;left:${XA}px;width:${BW}px;text-align:center;top:${BASE-19.6*PX+150}px;font-size:48px;color:#fff">BILLION</div>
   ${a<0?'':`<div class="a" style="position:absolute;left:${XB}px;width:${BW}px;text-align:center;top:${BASE-14.6*PX+40}px;font-size:100px;color:${INK};white-space:nowrap">$${v.toFixed(1)}</div>`}
   ${t<9.06?'':`<div class="a" style="position:absolute;left:${XB}px;width:${BW}px;text-align:center;top:${BASE-14.6*PX+150}px;font-size:48px;color:${INK}">BILLION</div>`}
-  ${slam('SPENT MORE',t-9.2,{x:90,y:330,size:110,st:'red',rot:-2})}${slam('THAN IT TOOK IN',t-9.65,{x:90,y:480,size:84,st:'ink',rot:1})}${lab(XA,'SPENT')}${a<0?'':lab(XB,'TAKEN IN')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
+  ${slam('SPENT MORE',t-9.2,{x:90,y:330,size:110,st:'red',rot:-2})}${slam('THAN IT TOOK IN',t-9.65,{x:90,y:480,size:84,st:'ink',rot:1})}${t<D[0]-2.4?slam('MEANS: SPENDING FASTER',t-10.0,{x:90,y:640,size:56,st:'hl',rot:0})+slam('THAN CUSTOMERS PAY',t-10.2,{x:90,y:730,size:56,st:'hl',rot:0}):slam('MEANS: THE GAP WAS PAID',t-(D[0]-2.4),{x:90,y:640,size:56,st:'hl',rot:0})+slam('FROM ELSEWHERE',t-(D[0]-2.2),{x:90,y:730,size:56,st:'hl',rot:0})}${lab(XA,'SPENT')}${a<0?'':lab(XB,'TAKEN IN')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
  // P1 shot 1: dark: the small rocket over the atoll; tag; HELD
  atoll:(tt,d,t)=>bg('atoll_rocket_dusk_v3',tt/d,1.0,1.35,0,0.15,0.08)+slam('MARCH 2006',t-11.4,{x:90,y:110,size:130,st:'hl',rot:1})+slam('KWAJALEIN ATOLL',t-12.9,{x:90,y:270,size:104,st:'ink',rot:-1})+slam('ITS FIRST ROCKET',t-14.4,{x:90,y:420,size:84,st:'paper',rot:1})+srcd('Source: FAA, 2Q 2006 launch report'),
  // P1 shot 2: HELD: a stopwatch ring fills to 30 seconds over the sea and debris

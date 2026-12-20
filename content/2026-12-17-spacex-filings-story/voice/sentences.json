@@ -4,10 +4,20 @@
 "s": 0,
 "sec": "Hook",
 "vis": "Number scene: a counter climbs to $19.6 BILLION, tag SPENT ON BUILDING, Q3 2026; beside it a smaller bar to scale, $14.6 BILLION TAKEN IN. Source: SpaceX Q3 2026 results release, 20 Oct 2026.",
-"text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more than the 14.6 billion it took in from customers.",
-"say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars on building things, more than the fourteen point six billion it took in from customers.",
+"text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.",
+"say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites.",
 "t0": 0.0,
-"dur": 10.915
+"dur": 7.724
+},
+{
+"p": 0,
+"s": 1,
+"sec": "Hook",
+"vis": "Number scene: a counter climbs to $19.6 BILLION, tag SPENT ON BUILDING, Q3 2026; beside it a smaller bar to scale, $14.6 BILLION TAKEN IN; MEANS line on screen: \"MEANS: SPENDING FASTER THAN CUSTOMERS PAY\"; the counter's tag now reads SPENT ON DATA CENTRES, ROCKETS, SATELLITES; MEANS line: \"MEANS: THE GAP WAS PAID FROM ELSEWHERE\". Source: SpaceX Q3 2026 results release, 20 Oct 2026.",
+"text": "That was more than the 14.6 billion dollars its customers paid it, so the difference had to come from somewhere else.",
+"say": "That was more than the fourteen point six billion dollars its customers paid it, so the difference had to come from somewhere else.",
+"t0": 7.724,
+"dur": 8.46
 },
 {
 "p": 1,
@@ -16,7 +26,7 @@
 "vis": "Dark scene: a small drawn rocket over a Pacific atoll, a puff of fire low over the sea; tag KWAJALEIN ATOLL, MARCH 2006. Source: FAA, 2Q 2006 launch report.",
 "text": "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.",
 "say": "Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
-"t0": 10.915,
+"t0": 16.184,
 "dur": 6.908
 },
 {
@@ -24,10 +34,10 @@
 "s": 0,
 "sec": "Hook",
 "vis": "Card: three stacked document covers, SEC FILINGS / NASA / FAA; stamp FROM THEIR OWN RECORDS.",
-"text": "Its own filings, with NASA's and the FAA's records, let us follow the money.",
-"say": "Its own filings, with NASA's and the FAA's records, let us follow the money.",
-"t0": 17.823,
-"dur": 5.145
+"text": "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money.",
+"say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money.",
+"t0": 23.092,
+"dur": 7.356
 },
 {
 "p": 3,
@@ -36,7 +46,7 @@
 "vis": "Question card; Analyst 09 skeptical; the rocket and the counter small in the corners.",
 "text": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
 "say": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
-"t0": 22.968,
+"t0": 30.448,
 "dur": 6.396
 },
 {
@@ -64,70 +74,80 @@
 "s": 1,
 "sec": "Promise",
 "vis": "Three bars, SALES, JULY TO SEPTEMBER 2026: ROCKETS 12%, STARLINK 36%, AI 52%, each with its dollar figure; tag OUR ARITHMETIC. Source: SpaceX Q3 2026 release; our sums.",
-"text": "Starlink brought in more than a third and the AI business about half, which raises another question: which of the three pays for the others?",
-"say": "Starlink brought in more than a third and the AI business about half, which raises another question: which of the three pays for the others?",
+"text": "Starlink brought in more than a third and the AI business about half.",
+"say": "Starlink brought in more than a third and the AI business about half.",
 "t0": 13.855,
-"dur": 9.438
+"dur": 4.145
+},
+{
+"p": 5,
+"s": 2,
+"sec": "Promise",
+"vis": "Bars, SALES, JULY TO SEPTEMBER 2026: first ROCKETS 12% $1,767M; then STARLINK 36% $5,248M and AI 52% $7,560M join it, each to scale; stamp OUR ARITHMETIC; the Analyst, thinking; then the red stamp WHICH PAYS FOR THE OTHERS; MEANS line on screen: \"MEANS: THE NEWEST BUSINESS SELLS THE MOST\". Source: SpaceX Q3 2026 release; our sums.",
+"text": "The newest of the three businesses was already the biggest seller, and that raises another question: which of the three pays for the others?",
+"say": "The newest of the three businesses was already the biggest seller, and that raises another question: which of the three pays for the others?",
+"t0": 18.0,
+"dur": 7.652
 },
 {
 "p": 6,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
 "vis": "Chapter card 1, PAID STEP BY STEP; card DELAWARE, INCORPORATED, 14 MARCH 2002; then the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, CORPORATE INFORMATION) with the name SPACE EXPLORATION TECHNOLOGIES, the name card ELON MUSK, FOUNDER, and the stamp INCORPORATED 14 MARCH 2002; no drawn person (R6). Source: SpaceX 424B4 (11 Jun 2026), Corporate Information.",
-"text": "To see how a company with a failed rocket came to spend on that scale, go back to 14 March 2002.",
-"say": "To see how a company with a failed rocket came to spend on that scale, go back to the fourteenth of March two thousand two.",
-"t0": 23.293,
-"dur": 6.325
-},
-{
-"p": 6,
-"s": 1,
-"sec": "Chapter 1: Paid step by step",
-"vis": "Chapter card 1, PAID STEP BY STEP; card DELAWARE, INCORPORATED, 14 MARCH 2002; then the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, CORPORATE INFORMATION) with the name SPACE EXPLORATION TECHNOLOGIES, the name card ELON MUSK, FOUNDER, and the stamp INCORPORATED 14 MARCH 2002; no drawn person (R6). Source: SpaceX 424B4 (11 Jun 2026), Corporate Information.",
-"text": "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its founder.",
-"say": "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its founder.",
-"t0": 29.618,
-"dur": 5.854
+"text": "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder.",
+"say": "SpaceX's story starts on the fourteenth of March two thousand two, the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder.",
+"t0": 25.652,
+"dur": 9.931
 },
 {
 "p": 7,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
 "vis": "A drawn piggy bank on a table; kin PRIVATE MONEY FIRST; card SEC NOTICE: PRIVATE SHARE SALE, AUGUST 2002; small print A PAPER FILING: NO AMOUNT ONLINE. Source: SEC EDGAR, SpaceX filing index (Regulation D notices, 2002-2008).",
-"text": "Before any NASA money, there was private money.",
-"say": "Before any NASA money, there was private money.",
-"t0": 35.472,
-"dur": 3.51
+"text": "Before any NASA money, there was private money, some of it Musk's own.",
+"say": "Before any NASA money, there was private money, some of it Musk's own.",
+"t0": 35.583,
+"dur": 4.781
 },
 {
 "p": 7,
 "s": 1,
 "sec": "Chapter 1: Paid step by step",
 "vis": "A drawn piggy bank on a table; kin PRIVATE MONEY FIRST; card SEC NOTICE: PRIVATE SHARE SALE, AUGUST 2002; small print A PAPER FILING: NO AMOUNT ONLINE. Source: SEC EDGAR, SpaceX filing index (Regulation D notices, 2002-2008).",
-"text": "SpaceX filed its first notice of a private share sale with the SEC in August 2002.",
-"say": "SpaceX filed its first notice of a private share sale with the SEC in August two thousand two.",
-"t0": 38.982,
-"dur": 5.985
+"text": "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public.",
+"say": "In August two thousand two, SpaceX told the SEC, the U.S. markets regulator, that it was raising money privately, from investors rather than the public.",
+"t0": 40.364,
+"dur": 9.195
 },
 {
 "p": 8,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
 "vis": "The atoll again; the small rocket from the opening, a red cross beside it; tag FALCON 1, ATTEMPT 1. Source: FAA, 2Q 2006 launch report.",
-"text": "Its first rocket was Falcon 1, the one we began with, and that first failure, the FAA thought, had been caused by a fuel leak.",
-"say": "Its first rocket was Falcon one, the one we began with, and that first failure, the FAA thought, had been caused by a fuel leak.",
-"t0": 44.967,
-"dur": 8.325
+"text": "Its first rocket was Falcon 1, the one that failed in March 2006.",
+"say": "Its first rocket was Falcon one, the one that failed in March two thousand six.",
+"t0": 49.559,
+"dur": 5.517
+},
+{
+"p": 8,
+"s": 1,
+"sec": "Chapter 1: Paid step by step",
+"vis": "The atoll again, redrawn: a white rocket lifting off it on a plume of fire; tag FALCON 1, ATTEMPT 1 in red and a red cross; kin FAA: THOUGHT TO BE A FUEL LEAK; date card FAILED: MARCH 2006; small print under FAA: LICENSES US LAUNCHES. Source: FAA, 2Q 2006 launch report.",
+"text": "The FAA thought that first failure had been caused by a fuel leak.",
+"say": "The FAA thought that first failure had been caused by a fuel leak.",
+"t0": 55.076,
+"dur": 4.781
 },
 {
 "p": 9,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
 "vis": "Card NASA + SPACEX, 18 AUG 2006; tag NASA AGREEMENT, $278 MILLION; kin A WAY TO CARRY CARGO TO ORBIT. Source: NASA SP-2014-617, chapters 3 and 5.",
-"text": "Months later, on 18 August 2006, NASA signed an agreement with SpaceX worth 278 million dollars.",
-"say": "Months later, on the eighteenth of August two thousand six, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars.",
-"t0": 53.292,
-"dur": 9.0
+"text": "Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.",
+"say": "Later that year, on the eighteenth of August, NASA signed an agreement with SpaceX worth two hundred and seventy-eight million dollars.",
+"t0": 59.857,
+"dur": 8.089
 },
 {
 "p": 9,
@@ -136,108 +156,68 @@
 "vis": "Card NASA + SPACEX, 18 AUG 2006; tag NASA AGREEMENT, $278 MILLION; kin A WAY TO CARRY CARGO TO ORBIT. Source: NASA SP-2014-617, chapters 3 and 5.",
 "text": "This was meant to help SpaceX develop a commercial way of carrying cargo into orbit.",
 "say": "This was meant to help SpaceX develop a commercial way of carrying cargo into orbit.",
-"t0": 62.292,
+"t0": 67.946,
 "dur": 5.778
 },
 {
+"p": 9,
+"s": 2,
+"sec": "Chapter 1: Paid step by step",
+"vis": "A timeline strip, MAR 2006: FAILED LAUNCH -> 18 AUG 2006: NASA DEAL, so the gap between them reads; card NASA + SPACEX, 18 AUG 2006; tag NASA AGREEMENT, $278 MILLION; kin A WAY TO CARRY CARGO TO ORBIT; MEANS line on screen: \"MEANS: NASA MONEY, PAID STEP BY STEP\". Source: NASA SP-2014-617, chapters 3 and 5.",
+"text": "From then on, NASA's money would help pay for SpaceX's next rockets.",
+"say": "From then on, NASA's money would help pay for SpaceX's next rockets.",
+"t0": 73.724,
+"dur": 4.622
+},
+{
 "p": 10,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
 "vis": "Drawn stepping stones; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\"; stamp PAID AS EACH STEP IS DONE; cards EARLY STEPS: FINANCE (stamp SPACEX RAISES ITS OWN PART), OTHERS: DESIGN REVIEWS, TESTS, and ON THE WAY TO: DEMO FLIGHTS; no step is marked first (NASA gives no order). Source: NASA SP-2014-617, chapter 5.",
-"text": "The money came in steps, though: NASA would pay as each agreed milestone was completed.",
-"say": "The money came in steps, though: NASA would pay as each agreed milestone was completed.",
-"t0": 68.07,
-"dur": 4.82
-},
-{
-"p": 10,
-"s": 1,
-"sec": "Chapter 1: Paid step by step",
-"vis": "Drawn stepping stones; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\"; stamp PAID AS EACH STEP IS DONE; cards EARLY STEPS: FINANCE (stamp SPACEX RAISES ITS OWN PART), OTHERS: DESIGN REVIEWS, TESTS, and ON THE WAY TO: DEMO FLIGHTS; no step is marked first (NASA gives no order). Source: NASA SP-2014-617, chapter 5.",
-"text": "Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost.",
-"say": "Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost.",
-"t0": 72.89,
-"dur": 4.855
-},
-{
-"p": 10,
-"s": 2,
-"sec": "Chapter 1: Paid step by step",
-"vis": "Drawn stepping stones; the quote on a card: \"TO BE PAID IN INCREMENTS UPON SUCCESSFUL MILESTONE COMPLETION\"; stamp PAID AS EACH STEP IS DONE; cards EARLY STEPS: FINANCE (stamp SPACEX RAISES ITS OWN PART), OTHERS: DESIGN REVIEWS, TESTS, and ON THE WAY TO: DEMO FLIGHTS; no step is marked first (NASA gives no order). Source: NASA SP-2014-617, chapter 5.",
-"text": "Others were design reviews and tests on the way to demonstration flights.",
-"say": "Others were design reviews and tests on the way to demonstration flights.",
-"t0": 77.745,
-"dur": 4.281
+"text": "NASA paid as each agreed milestone was completed, and some of them were proof that SpaceX could raise its own part of the cost.",
+"say": "NASA paid as each agreed milestone was completed, and some of them were proof that SpaceX could raise its own part of the cost.",
+"t0": 78.346,
+"dur": 8.827
 },
 {
 "p": 11,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
 "vis": "Two bars to the same scale, PAYING FOR THE DEVELOPMENT, 2006 AGREEMENT: NASA $278M + $118M ADDED = $396M, SPACEX $454M, 53%, OUR ARITHMETIC; stamps NASA ADDED MORE, then SILICON VALLEY and LATER ROUNDS. Source: NASA SP-2014-617, chapters 5 and 6; our sum.",
-"text": "NASA later added more to the deal, but NASA's money did not cover the whole cost, and SpaceX still had to find the rest.",
-"say": "NASA later added more to the deal, but NASA's money did not cover the whole cost, and SpaceX still had to find the rest.",
-"t0": 82.026,
-"dur": 7.895
-},
-{
-"p": 11,
-"s": 1,
-"sec": "Chapter 1: Paid step by step",
-"vis": "Two bars to the same scale, PAYING FOR THE DEVELOPMENT, 2006 AGREEMENT: NASA $278M + $118M ADDED = $396M, SPACEX $454M, 53%, OUR ARITHMETIC; stamps NASA ADDED MORE, then SILICON VALLEY and LATER ROUNDS. Source: NASA SP-2014-617, chapters 5 and 6; our sum.",
-"text": "Eventually SpaceX itself put in over half of the total.",
-"say": "Eventually SpaceX itself put in over half of the total.",
-"t0": 89.921,
-"dur": 3.835
-},
-{
-"p": 11,
-"s": 2,
-"sec": "Chapter 1: Paid step by step",
-"vis": "Two bars to the same scale, PAYING FOR THE DEVELOPMENT, 2006 AGREEMENT: NASA $278M + $118M ADDED = $396M, SPACEX $454M, 53%, OUR ARITHMETIC; stamps NASA ADDED MORE, then SILICON VALLEY and LATER ROUNDS. Source: NASA SP-2014-617, chapters 5 and 6; our sum.",
-"text": "A history of the programme published by NASA says that besides his own resources, Musk turned to colleagues in Silicon Valley to lead later rounds of funding.",
-"say": "A history of the programme published by NASA says that besides his own resources, Musk turned to colleagues in Silicon Valley to lead later rounds of funding.",
-"t0": 93.756,
-"dur": 9.73
+"text": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much.",
+"say": "NASA later added more to the deal, but in the end SpaceX put in over half of the total itself, which is why raising money mattered so much.",
+"t0": 87.173,
+"dur": 10.299
 },
 {
 "p": 12,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
 "vis": "An open book on a desk; kin FINANCIAL STRUGGLES; then the book's page (NASA SP-2014-617, COMMERCIAL ORBITAL TRANSPORTATION SERVICES, CHAPTER 5) with the name card GWYNNE SHOTWELL, PRESIDENT OF SPACEX; no drawn person (R6); stamps FINDING INVESTORS and PERSUADING CUSTOMERS; then her words on a quote card, GWYNNE SHOTWELL, NASA INTERVIEW, 15 JAN 2013, with the stamp IN HER OWN WORDS. Source: NASA SP-2014-617, chapter 5, interview of 15 Jan 2013.",
-"text": "Raising that money was hard, and the same history says SpaceX went through financial struggles.",
-"say": "Raising that money was hard, and the same history says SpaceX went through financial struggles.",
-"t0": 103.486,
-"dur": 5.06
+"text": "Raising it was hard.",
+"say": "Raising it was hard.",
+"t0": 97.472,
+"dur": 1.471
 },
 {
 "p": 12,
 "s": 1,
 "sec": "Chapter 1: Paid step by step",
 "vis": "An open book on a desk; kin FINANCIAL STRUGGLES; then the book's page (NASA SP-2014-617, COMMERCIAL ORBITAL TRANSPORTATION SERVICES, CHAPTER 5) with the name card GWYNNE SHOTWELL, PRESIDENT OF SPACEX; no drawn person (R6); stamps FINDING INVESTORS and PERSUADING CUSTOMERS; then her words on a quote card, GWYNNE SHOTWELL, NASA INTERVIEW, 15 JAN 2013, with the stamp IN HER OWN WORDS. Source: NASA SP-2014-617, chapter 5, interview of 15 Jan 2013.",
-"text": "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job had been.",
-"say": "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job had been.",
-"t0": 108.546,
-"dur": 6.006
+"text": "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors.",
+"say": "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors.",
+"t0": 98.943,
+"dur": 6.253
 },
 {
 "p": 12,
 "s": 2,
-"sec": "Chapter 1: Paid step by step",
-"vis": "An open book on a desk; kin FINANCIAL STRUGGLES; then the book's page (NASA SP-2014-617, COMMERCIAL ORBITAL TRANSPORTATION SERVICES, CHAPTER 5) with the name card GWYNNE SHOTWELL, PRESIDENT OF SPACEX; no drawn person (R6); stamps FINDING INVESTORS and PERSUADING CUSTOMERS; then her words on a quote card, GWYNNE SHOTWELL, NASA INTERVIEW, 15 JAN 2013, with the stamp IN HER OWN WORDS. Source: NASA SP-2014-617, chapter 5, interview of 15 Jan 2013.",
-"text": "Her answer was finding investors, and persuading customers to buy launches before the rockets had proved themselves.",
-"say": "Her answer was finding investors, and persuading customers to buy launches before the rockets had proved themselves.",
-"t0": 114.552,
-"dur": 7.48
-},
-{
-"p": 12,
-"s": 3,
 "sec": "Chapter 1: Paid step by step",
 "vis": "An open book on a desk; kin FINANCIAL STRUGGLES; then the book's page (NASA SP-2014-617, COMMERCIAL ORBITAL TRANSPORTATION SERVICES, CHAPTER 5) with the name card GWYNNE SHOTWELL, PRESIDENT OF SPACEX; no drawn person (R6); stamps FINDING INVESTORS and PERSUADING CUSTOMERS; then her words on a quote card, GWYNNE SHOTWELL, NASA INTERVIEW, 15 JAN 2013, with the stamp IN HER OWN WORDS. Source: NASA SP-2014-617, chapter 5, interview of 15 Jan 2013.",
 "text": "In her words, \"I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it\".",
 "say": "In her words, I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it.",
-"t0": 122.032,
-"dur": 6.785
+"t0": 105.196,
+"dur": 8.092
 },
 {
 "p": 13,
@@ -246,7 +226,7 @@
 "vis": "A drawn rocket high in the sky; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT. Source: FAA, 2Q 2007 launch report.",
 "text": "Meanwhile the rockets kept failing.",
 "say": "Meanwhile the rockets kept failing.",
-"t0": 128.817,
+"t0": 113.288,
 "dur": 2.26
 },
 {
@@ -254,60 +234,30 @@
 "s": 1,
 "sec": "Chapter 1: Paid step by step",
 "vis": "A drawn rocket high in the sky; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT. Source: FAA, 2Q 2007 launch report.",
-"text": "Falcon 1's next attempt, in March 2007, climbed to about 300 kilometres.",
-"say": "Falcon one's next attempt, in March two thousand seven, climbed to about three hundred kilometres.",
-"t0": 131.077,
-"dur": 6.205
-},
-{
-"p": 13,
-"s": 2,
-"sec": "Chapter 1: Paid step by step",
-"vis": "A drawn rocket high in the sky; tag FALCON 1, MARCH 2007: ATTEMPT 2; tag CLIMBED TO ABOUT 300 KM; kin SECOND STAGE: A ROLL PROBLEM; stamp NO ORBIT. Source: FAA, 2Q 2007 launch report.",
-"text": "Soon its second stage ran into a problem controlling its roll, and it never reached orbit.",
-"say": "Soon its second stage ran into a problem controlling its roll, and it never reached orbit.",
-"t0": 137.282,
-"dur": 5.069
+"text": "A second try, in March 2007, climbed to about 300 kilometres but still missed orbit, and a third, in August 2008, failed too.",
+"say": "A second try, in March two thousand seven, climbed to about three hundred kilometres but still missed orbit, and a third, in August two thousand eight, failed too.",
+"t0": 115.548,
+"dur": 12.656
 },
 {
 "p": 14,
 "s": 0,
 "sec": "Chapter 1: Paid step by step",
 "vis": "Two stages drawn apart; tag FALCON 1: ATTEMPT 3; kin AUGUST 2008; stamps FIRST STAGE STRUCK THE SECOND and NO ORBIT. Source: FAA, 2008 Year in Review.",
-"text": "A third try came in August 2008.",
-"say": "A third try came in August two thousand eight.",
-"t0": 142.351,
-"dur": 3.46
-},
-{
-"p": 14,
-"s": 1,
-"sec": "Chapter 1: Paid step by step",
-"vis": "Two stages drawn apart; tag FALCON 1: ATTEMPT 3; kin AUGUST 2008; stamps FIRST STAGE STRUCK THE SECOND and NO ORBIT. Source: FAA, 2008 Year in Review.",
-"text": "Just after the two stages separated, the spent first stage struck the second one, and once again there was no orbit.",
-"say": "Just after the two stages separated, the spent first stage struck the second one, and once again there was no orbit.",
-"t0": 145.811,
-"dur": 8.06
+"text": "Only on the fourth try, on 28 September 2008, did Falcon 1 reach orbit.",
+"say": "Only on the fourth try, on the twenty-eighth of September two thousand eight, did Falcon one reach orbit.",
+"t0": 128.204,
+"dur": 6.621
 },
 {
 "p": 15,
 "s": 0,
-"sec": "Chapter 1: Paid step by step",
-"vis": "FALCON 1: FOUR TRIES, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), then ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; then the FAA's words on a plate, FAA, 2008 YEAR IN REVIEW: FIRST SUCCESSFUL ORBITAL FLIGHT OF A PRIVATELY DEVELOPED AND OPERATED LIQUID-FUELLED ROCKET; stamp AT THE FOURTH TRY. Source: NASA SP-2014-617; FAA 2008 Year in Review.",
-"text": "Then, on 28 September 2008, on the fourth try, Falcon 1 reached orbit.",
-"say": "Then, on the twenty-eighth of September two thousand eight, on the fourth try, Falcon one reached orbit.",
-"t0": 153.87,
-"dur": 7.005
-},
-{
-"p": 15,
-"s": 1,
 "sec": "Chapter 1: Paid step by step",
 "vis": "FALCON 1: FOUR TRIES, attempts 1 to 3 crossed out (MARCH 2006, MARCH 2007, AUGUST 2008), then ATTEMPT 4, 28 SEPTEMBER 2008, ticked: ORBIT; then the FAA's words on a plate, FAA, 2008 YEAR IN REVIEW: FIRST SUCCESSFUL ORBITAL FLIGHT OF A PRIVATELY DEVELOPED AND OPERATED LIQUID-FUELLED ROCKET; stamp AT THE FOURTH TRY. Source: NASA SP-2014-617; FAA 2008 Year in Review.",
 "text": "According to the FAA, it was the first successful orbital flight of a privately developed and operated liquid-fuelled rocket.",
 "say": "According to the FAA, it was the first successful orbital flight of a privately developed and operated liquid-fuelled rocket.",
-"t0": 160.875,
-"dur": 8.781
+"t0": 134.824,
+"dur": 6.988
 },
 {
 "p": 16,
@@ -316,7 +266,7 @@
 "vis": "Chapter card 2; two papers side by side, arriving together: a PAYSLIP (WAGES) and a NASA CONTRACT (CARGO FLIGHTS, DEC 2008); cards REACHING ORBIT ONCE: DOESN'T PAY WAGES, then ONLY MONTHS LATER: NASA OFFERS WORK; stamp REGULAR WORK PAYS. Source: NASA SP-2014-617, chapter 6.",
 "text": "Reaching orbit once doesn't pay anyone's wages, though.",
 "say": "Reaching orbit once doesn't pay anyone's wages, though.",
-"t0": 169.657,
+"t0": 141.813,
 "dur": 3.5
 },
 {
@@ -326,7 +276,7 @@
 "vis": "Chapter card 2; two papers side by side, arriving together: a PAYSLIP (WAGES) and a NASA CONTRACT (CARGO FLIGHTS, DEC 2008); cards REACHING ORBIT ONCE: DOESN'T PAY WAGES, then ONLY MONTHS LATER: NASA OFFERS WORK; stamp REGULAR WORK PAYS. Source: NASA SP-2014-617, chapter 6.",
 "text": "Regular work does, and only a few months later, NASA offered some.",
 "say": "Regular work does, and only a few months later, NASA offered some.",
-"t0": 173.156,
+"t0": 145.312,
 "dur": 5.091
 },
 {
@@ -336,7 +286,7 @@
 "vis": "Contract card CARGO TO THE SPACE STATION, 23 DEC 2008: $1.6 BILLION, 12 FLIGHTS; a drawn Dragon capsule. Source: NASA SP-2014-617, chapter 6.",
 "text": "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.",
 "say": "On the twenty-third of December two thousand eight, NASA gave SpaceX a contract worth one point six billion dollars for twelve cargo flights to the space station, using Dragon, the company's capsule.",
-"t0": 178.248,
+"t0": 150.404,
 "dur": 11.39
 },
 {
@@ -344,100 +294,70 @@
 "s": 0,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
 "vis": "Split card: 2006, PAID PER MILESTONE, THROUGH 2012 / 2008, PAID PER DELIVERY; small print: IN ALL, NASA PAID $396M UNDER THE 2006 AGREEMENT; 18 MILESTONES ADDED. Source: NASA SP-2014-617, chapters 5 and 6.",
-"text": "Unlike the milestone payments, which carried on through 2012, this new money was for deliveries, so it depended on flying again and again.",
-"say": "Unlike the milestone payments, which carried on through twenty twelve, this new money was for deliveries, so it depended on flying again and again.",
-"t0": 189.638,
-"dur": 8.861
+"text": "Unlike the milestone payments, this new money was for deliveries, so it depended on flying again and again.",
+"say": "Unlike the milestone payments, this new money was for deliveries, so it depended on flying again and again.",
+"t0": 161.794,
+"dur": 6.621
+},
+{
+"p": 18,
+"s": 1,
+"sec": "Chapter 2: A customer, then a rocket that comes back",
+"vis": "Split card: 2006: PAID PER MILESTONE / 2008: PAID PER DELIVERY; stamp THROUGH 2012; tag NASA PAID UNDER THE 2006 AGREEMENT: $396M; 18 MILESTONES ADDED; MEANS line on screen: \"MEANS: STEADY INCOME, IF THE ROCKETS WORK\". Source: NASA SP-2014-617, chapters 5 and 6.",
+"text": "As long as the rockets worked, that meant steady income.",
+"say": "As long as the rockets worked, that meant steady income.",
+"t0": 168.415,
+"dur": 3.678
 },
 {
 "p": 19,
 "s": 0,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
 "vis": "Two vehicle cards, ROCKET: FALCON 9 and CAPSULE: DRAGON; kin DEVELOPED PARTLY WITH NASA MONEY; stamp BOTH CAME GOOD; a rocket on the pad, tag FIRST FLIGHT, 4 JUNE 2010; then Dragon at the station, stamp BERTHED AT THE STATION: 25 MAY 2012, small print SPACEX: FIRST COMMERCIAL SPACECRAFT TO DELIVER CARGO TO AND FROM THE STATION; then Dragon with a crew, stamp FIRST CREW FLIGHT 2020 (the 78-crew count is not drawn). Source: NASA SP-2014-617; SpaceX 424B4 (11 Jun 2026).",
-"text": "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule, and both came good.",
-"say": "The milestone money was helping to pay for two vehicles, the Falcon nine rocket and the Dragon capsule, and both came good.",
-"t0": 198.499,
-"dur": 7.945
+"text": "The milestone money helped pay for the Falcon 9 rocket and the Dragon capsule, and within a few years both were flying.",
+"say": "The milestone money helped pay for the Falcon nine rocket and the Dragon capsule, and within a few years both were flying.",
+"t0": 172.093,
+"dur": 8.092
 },
 {
 "p": 19,
 "s": 1,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
 "vis": "Two vehicle cards, ROCKET: FALCON 9 and CAPSULE: DRAGON; kin DEVELOPED PARTLY WITH NASA MONEY; stamp BOTH CAME GOOD; a rocket on the pad, tag FIRST FLIGHT, 4 JUNE 2010; then Dragon at the station, stamp BERTHED AT THE STATION: 25 MAY 2012, small print SPACEX: FIRST COMMERCIAL SPACECRAFT TO DELIVER CARGO TO AND FROM THE STATION; then Dragon with a crew, stamp FIRST CREW FLIGHT 2020 (the 78-crew count is not drawn). Source: NASA SP-2014-617; SpaceX 424B4 (11 Jun 2026).",
-"text": "Falcon 9 first flew on 4 June 2010.",
-"say": "Falcon nine first flew on the fourth of June twenty ten.",
-"t0": 206.444,
-"dur": 3.901
-},
-{
-"p": 19,
-"s": 2,
-"sec": "Chapter 2: A customer, then a rocket that comes back",
-"vis": "Two vehicle cards, ROCKET: FALCON 9 and CAPSULE: DRAGON; kin DEVELOPED PARTLY WITH NASA MONEY; stamp BOTH CAME GOOD; a rocket on the pad, tag FIRST FLIGHT, 4 JUNE 2010; then Dragon at the station, stamp BERTHED AT THE STATION: 25 MAY 2012, small print SPACEX: FIRST COMMERCIAL SPACECRAFT TO DELIVER CARGO TO AND FROM THE STATION; then Dragon with a crew, stamp FIRST CREW FLIGHT 2020 (the 78-crew count is not drawn). Source: NASA SP-2014-617; SpaceX 424B4 (11 Jun 2026).",
-"text": "Almost two years on, the capsule berthed at the space station, and SpaceX counts Dragon as the first commercial spacecraft to deliver cargo there and bring cargo back.",
-"say": "Almost two years on, the capsule berthed at the space station, and SpaceX counts Dragon as the first commercial spacecraft to deliver cargo there and bring cargo back.",
-"t0": 210.345,
-"dur": 10.24
-},
-{
-"p": 19,
-"s": 3,
-"sec": "Chapter 2: A customer, then a rocket that comes back",
-"vis": "Two vehicle cards, ROCKET: FALCON 9 and CAPSULE: DRAGON; kin DEVELOPED PARTLY WITH NASA MONEY; stamp BOTH CAME GOOD; a rocket on the pad, tag FIRST FLIGHT, 4 JUNE 2010; then Dragon at the station, stamp BERTHED AT THE STATION: 25 MAY 2012, small print SPACEX: FIRST COMMERCIAL SPACECRAFT TO DELIVER CARGO TO AND FROM THE STATION; then Dragon with a crew, stamp FIRST CREW FLIGHT 2020 (the 78-crew count is not drawn). Source: NASA SP-2014-617; SpaceX 424B4 (11 Jun 2026).",
-"text": "Later, Dragon carried people as well.",
-"say": "Later, Dragon carried people as well.",
-"t0": 220.585,
-"dur": 2.841
+"text": "Dragon, by SpaceX's count, was the first commercial spacecraft to deliver cargo to the space station and bring cargo back.",
+"say": "Dragon, by SpaceX's count, was the first commercial spacecraft to deliver cargo to the space station and bring cargo back.",
+"t0": 180.185,
+"dur": 7.356
 },
 {
 "p": 20,
 "s": 0,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
 "vis": "A booster drawn landing upright on a pad, legs out; tag DECEMBER 2015; the quote on a card. Source: SpaceX 424B4, Prospectus Summary.",
-"text": "Before that, though, came a different kind of success.",
-"say": "Before that, though, came a different kind of success.",
-"t0": 223.426,
-"dur": 3.28
-},
-{
-"p": 20,
-"s": 1,
-"sec": "Chapter 2: A customer, then a rocket that comes back",
-"vis": "A booster drawn landing upright on a pad, legs out; tag DECEMBER 2015; the quote on a card. Source: SpaceX 424B4, Prospectus Summary.",
-"text": "In December 2015, SpaceX launched a rocket to space and then landed it back on Earth, a feat the company itself describes as \"what many deemed impossible\".",
-"say": "In December twenty fifteen, SpaceX launched a rocket to space and then landed it back on Earth, a feat the company itself describes as what many deemed impossible.",
-"t0": 226.706,
-"dur": 9.143
+"text": "In December 2015, SpaceX launched a rocket to space and landed its first stage back on Earth.",
+"say": "In December twenty fifteen, SpaceX launched a rocket to space and landed its first stage back on Earth.",
+"t0": 187.541,
+"dur": 6.621
 },
 {
 "p": 21,
 "s": 0,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
 "vis": "The landing booster again; kin A ROCKET THAT LANDS CAN FLY AGAIN, then SPACEX'S OWN ACCOUNT: REUSED ROUTINELY; tag REUSED ROUTINELY, BY 2017; then a chart, SPACEX'S OWN COUNT: ABOUT 650 ORBITAL LAUNCHES, OVER 540 ON REUSED ROCKETS, with kin LAUNCHES TO 31 MARCH 2026, and 34 numbered cards, ONE BOOSTER, FLOWN AGAIN AND AGAIN: 34 REFLIGHTS; stamp ONE BOOSTER, REFLOWN 34 TIMES. Source: SpaceX 424B4 (11 Jun 2026), Business.",
-"text": "A rocket that lands can be used again.",
-"say": "A rocket that lands can be used again.",
-"t0": 235.849,
-"dur": 2.765
+"text": "A rocket that lands can be used again, and by 2017, SpaceX says, it was routinely reusing Falcon 9's first stage.",
+"say": "A rocket that lands can be used again, and by twenty seventeen, SpaceX says, it was routinely reusing Falcon nine's first stage.",
+"t0": 194.162,
+"dur": 8.092
 },
 {
 "p": 21,
 "s": 1,
-"sec": "Chapter 2: A customer, then a rocket that comes back",
-"vis": "The landing booster again; kin A ROCKET THAT LANDS CAN FLY AGAIN, then SPACEX'S OWN ACCOUNT: REUSED ROUTINELY; tag REUSED ROUTINELY, BY 2017; then a chart, SPACEX'S OWN COUNT: ABOUT 650 ORBITAL LAUNCHES, OVER 540 ON REUSED ROCKETS, with kin LAUNCHES TO 31 MARCH 2026, and 34 numbered cards, ONE BOOSTER, FLOWN AGAIN AND AGAIN: 34 REFLIGHTS; stamp ONE BOOSTER, REFLOWN 34 TIMES. Source: SpaceX 424B4 (11 Jun 2026), Business.",
-"text": "By 2017, by SpaceX's own account, it was routinely recovering and reusing the first stage of its Falcon 9.",
-"say": "By twenty seventeen, by SpaceX's own account, it was routinely recovering and reusing the first stage of its Falcon nine.",
-"t0": 238.614,
-"dur": 7.48
-},
-{
-"p": 21,
-"s": 2,
 "sec": "Chapter 2: A customer, then a rocket that comes back",
 "vis": "The landing booster again; kin A ROCKET THAT LANDS CAN FLY AGAIN, then SPACEX'S OWN ACCOUNT: REUSED ROUTINELY; tag REUSED ROUTINELY, BY 2017; then a chart, SPACEX'S OWN COUNT: ABOUT 650 ORBITAL LAUNCHES, OVER 540 ON REUSED ROCKETS, with kin LAUNCHES TO 31 MARCH 2026, and 34 numbered cards, ONE BOOSTER, FLOWN AGAIN AND AGAIN: 34 REFLIGHTS; stamp ONE BOOSTER, REFLOWN 34 TIMES. Source: SpaceX 424B4 (11 Jun 2026), Business.",
 "text": "As of March 2026, one had been reflown 34 times.",
 "say": "As of March twenty twenty-six, one had been reflown thirty-four times.",
-"t0": 246.094,
-"dur": 5.793
+"t0": 202.254,
+"dur": 4.046
 },
 {
 "p": 22,
@@ -446,7 +366,7 @@
 "vis": "Chapter card 3, THE DISH PAYS; a stack of flat satellites spills from a rocket fairing; kin WHAT DOES IT CARRY?; tag FIRST STARLINK LAUNCH, 2019; stamp BEAMS INTERNET DOWN. Source: SpaceX 424B4 (11 Jun 2026).",
 "text": "A rocket that can fly that often still needs something to carry.",
 "say": "A rocket that can fly that often still needs something to carry.",
-"t0": 251.887,
+"t0": 206.3,
 "dur": 3.835
 },
 {
@@ -456,7 +376,7 @@
 "vis": "Chapter card 3, THE DISH PAYS; a stack of flat satellites spills from a rocket fairing; kin WHAT DOES IT CARRY?; tag FIRST STARLINK LAUNCH, 2019; stamp BEAMS INTERNET DOWN. Source: SpaceX 424B4 (11 Jun 2026).",
 "text": "SpaceX began launching cargo of its own in 2019, the first Starlink satellites, which beam internet down from space.",
 "say": "SpaceX began launching cargo of its own in twenty nineteen, the first Starlink satellites, which beam internet down from space.",
-"t0": 255.722,
+"t0": 210.135,
 "dur": 7.959
 },
 {
@@ -464,20 +384,10 @@
 "s": 0,
 "sec": "Chapter 3: The dish pays",
 "vis": "A sky filling with satellites; tag CUSTOMER SERVICE ON, 2020; SpaceX's words on a quote card, \"the largest LEO constellation in existence\"; stamp WITHIN 3 YEARS OF FIRST LAUNCH. Source: SpaceX 424B4, Business.",
-"text": "Service for customers was switched on in 2020.",
-"say": "Service for customers was switched on in twenty twenty.",
-"t0": 263.681,
-"dur": 2.9
-},
-{
-"p": 23,
-"s": 1,
-"sec": "Chapter 3: The dish pays",
-"vis": "A sky filling with satellites; tag CUSTOMER SERVICE ON, 2020; SpaceX's words on a quote card, \"the largest LEO constellation in existence\"; stamp WITHIN 3 YEARS OF FIRST LAUNCH. Source: SpaceX 424B4, Business.",
-"text": "Within three years of that first launch, SpaceX says, it had solved the satellites' technical and production problems and had the largest constellation of its kind in low orbit.",
-"say": "Within three years of that first launch, SpaceX says, it had solved the satellites' technical and production problems and had the largest constellation of its kind in low orbit.",
-"t0": 266.581,
-"dur": 10.585
+"text": "Service for customers was switched on in 2020, and within three years SpaceX says it had the largest group of satellites of its kind in low orbit.",
+"say": "Service for customers was switched on in twenty twenty, and within three years SpaceX says it had the largest group of satellites of its kind in low orbit.",
+"t0": 218.094,
+"dur": 10.299
 },
 {
 "p": 24,
@@ -486,7 +396,7 @@
 "vis": "Dishes on rooftops; tag SUBSCRIBERS, 31 MAR 2026: ABOUT 10.3 MILLION; small print ABOUT 9,600 SATELLITES, 164 COUNTRIES AND MARKETS; stamp A SUBSCRIPTION PAYS EVERY MONTH; then four tags in turn: STARLINK SELLS TO HOMES / AIRLINES, SHIPS (E.G. UNITED AIRLINES, CARNIVAL, MAERSK) / ALSO GOVERNMENTS / PHONES, THROUGH CARRIERS SUCH AS T-MOBILE. Source: SpaceX 424B4, Business, Connectivity.",
 "text": "Starlink went on to win millions of subscribers, and unlike a launch, which is paid for once, a subscription brings money in every month.",
 "say": "Starlink went on to win millions of subscribers, and unlike a launch, which is paid for once, a subscription brings money in every month.",
-"t0": 277.166,
+"t0": 228.393,
 "dur": 8.48
 },
 {
@@ -496,38 +406,38 @@
 "vis": "Dishes on rooftops; tag SUBSCRIBERS, 31 MAR 2026: ABOUT 10.3 MILLION; small print ABOUT 9,600 SATELLITES, 164 COUNTRIES AND MARKETS; stamp A SUBSCRIPTION PAYS EVERY MONTH; then four tags in turn: STARLINK SELLS TO HOMES / AIRLINES, SHIPS (E.G. UNITED AIRLINES, CARNIVAL, MAERSK) / ALSO GOVERNMENTS / PHONES, THROUGH CARRIERS SUCH AS T-MOBILE. Source: SpaceX 424B4, Business, Connectivity.",
 "text": "Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
 "say": "Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
-"t0": 285.646,
+"t0": 236.873,
 "dur": 9.081
+},
+{
+"p": 24,
+"s": 2,
+"sec": "Chapter 3: The dish pays",
+"vis": "Dishes on rooftops; tag SUBSCRIBERS, 31 MAR 2026: ABOUT 10.3 MILLION; small print ABOUT 9,600 SATELLITES, 164 COUNTRIES AND MARKETS; stamp A SUBSCRIPTION PAYS EVERY MONTH; then four tags in turn: STARLINK SELLS TO HOMES / AIRLINES, SHIPS (E.G. UNITED AIRLINES, CARNIVAL, MAERSK) / ALSO GOVERNMENTS / PHONES, THROUGH CARRIERS SUCH AS T-MOBILE; a card STARSHIELD: A SECURE NETWORK FOR US NATIONAL SECURITY joins the customer cards with the last sentence (c145). Source: SpaceX 424B4, Business, Connectivity.",
+"text": "It also runs a secure version, Starshield, for US national security.",
+"say": "It also runs a secure version, Starshield, for U.S. national security.",
+"t0": 245.954,
+"dur": 4.293
 },
 {
 "p": 25,
 "s": 0,
 "sec": "Chapter 3: The dish pays",
 "vis": "The growth chart begins: STARLINK SALES bars, 2023 $3.9B, 2024 $7.6B, 2025 $11.4B; stamp GROWING FAST (the 2.9x is on the next picture). Source: SpaceX 424B4.",
-"text": "Starlink grew into a big business fast.",
-"say": "Starlink grew into a big business fast.",
-"t0": 294.728,
-"dur": 2.87
-},
-{
-"p": 25,
-"s": 1,
-"sec": "Chapter 3: The dish pays",
-"vis": "The growth chart begins: STARLINK SALES bars, 2023 $3.9B, 2024 $7.6B, 2025 $11.4B; stamp GROWING FAST (the 2.9x is on the next picture). Source: SpaceX 424B4.",
-"text": "Over the two years to 2025, its sales went from 3.9 billion dollars to 11.4 billion.",
-"say": "Over the two years to twenty twenty-five, its sales went from three point nine billion dollars to eleven point four billion.",
-"t0": 297.598,
-"dur": 7.51
+"text": "Its sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025, so Starlink was no longer a side project.",
+"say": "Its sales almost tripled in two years, from three point nine billion dollars in twenty twenty-three to eleven point four billion in twenty twenty-five, so Starlink was no longer a side project.",
+"t0": 250.248,
+"dur": 11.77
 },
 {
 "p": 26,
 "s": 0,
 "sec": "Chapter 3: The dish pays",
 "vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES. Source: SpaceX 424B4; our sum.",
-"text": "Its profit grew even faster than its sales, and in 2025 Starlink made 4.4 billion dollars from running its business.",
-"say": "Its profit grew even faster than its sales, and in twenty twenty-five Starlink made four point four billion dollars from running its business.",
-"t0": 305.108,
-"dur": 9.26
+"text": "In 2025, after paying its own running costs, Starlink was left with a profit of 4.4 billion dollars.",
+"say": "In twenty twenty-five, after paying its own running costs, Starlink was left with a profit of four point four billion dollars.",
+"t0": 262.018,
+"dur": 6.565
 },
 {
 "p": 26,
@@ -536,18 +446,28 @@
 "vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES. Source: SpaceX 424B4; our sum.",
 "text": "That profit alone was more than the rocket business brought in from all of its sales that year.",
 "say": "That profit alone was more than the rocket business brought in from all of its sales that year.",
-"t0": 314.368,
+"t0": 268.583,
 "dur": 5.627
+},
+{
+"p": 26,
+"s": 2,
+"sec": "Chapter 3: The dish pays",
+"vis": "STARLINK OPERATING PROFIT bars, $0.47B, $2.0B, $4.4B; stamps FASTER THAN SALES and STARLINK SALES 2.9x, OUR ARITHMETIC; card STARLINK, 2025: MADE $4.4 BILLION; then ROCKETS 2025, $4.1B, ALL OF ITS SALES, on the same scale; stamp MORE THAN ALL ROCKET SALES; MEANS line on screen: \"MEANS: STARLINK CAN PAY FOR THE REST\"; small print under the profit bar: PROFIT = SALES MINUS RUNNING COSTS (c174). Source: SpaceX 424B4; our sum.",
+"text": "Here was the part of SpaceX that could pay for the rest.",
+"say": "Here was the part of SpaceX that could pay for the rest.",
+"t0": 274.21,
+"dur": 3.751
 },
 {
 "p": 27,
 "s": 0,
 "sec": "Chapter 3: The dish pays",
 "vis": "World map with launch arcs; small print 170 MISSIONS IN 2025; OVER 80% OF THE WORLD'S MASS TO ORBIT (SPACEX'S OWN FIGURES). Source: SpaceX 424B4, Business.",
-"text": "Launches kept coming too, and by SpaceX's own count, that year it launched most of everything the world sent to orbit, measured by weight.",
-"say": "Launches kept coming too, and by SpaceX's own count, that year it launched most of everything the world sent to orbit, measured by weight.",
-"t0": 319.995,
-"dur": 9.022
+"text": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year.",
+"say": "Counting by weight, SpaceX says it launched most of what the world sent to orbit that year.",
+"t0": 277.961,
+"dur": 6.253
 },
 {
 "p": 28,
@@ -556,7 +476,7 @@
 "vis": "ROCKET SALES bars, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET. Source: SpaceX 424B4.",
 "text": "Yet for all those launches, the rocket business's sales grew slowly.",
 "say": "Yet for all those launches, the rocket business's sales grew slowly.",
-"t0": 329.017,
+"t0": 284.214,
 "dur": 4.23
 },
 {
@@ -564,50 +484,40 @@
 "s": 1,
 "sec": "Chapter 3: The dish pays",
 "vis": "ROCKET SALES bars, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET. Source: SpaceX 424B4.",
-"text": "In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket.",
-"say": "In twenty twenty-five it spent three billion dollars on research for Starship, its next-generation rocket.",
-"t0": 333.247,
-"dur": 6.39
+"text": "In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket, close to three quarters of what the whole rocket business sold that year.",
+"say": "In twenty twenty-five it spent three billion dollars on research for Starship, its next-generation rocket, close to three quarters of what the whole rocket business sold that year.",
+"t0": 288.444,
+"dur": 10.767
 },
 {
 "p": 28,
 "s": 2,
 "sec": "Chapter 3: The dish pays",
 "vis": "ROCKET SALES bars, $3.6B, $3.8B, $4.1B; stamp GROWING SLOWLY; card STARSHIP RESEARCH, 2025: $3 BILLION; then the 2025 OPERATING RESULT, -$657M in red; stamp NO REVENUE MISSION YET. Source: SpaceX 424B4.",
-"text": "All of that research money went into a rocket that had not yet flown a mission that brought in revenue.",
-"say": "All of that research money went into a rocket that had not yet flown a mission that brought in revenue.",
-"t0": 339.637,
-"dur": 5.84
+"text": "All of it went into a rocket that had not yet flown a mission that brought in revenue.",
+"say": "All of it went into a rocket that had not yet flown a mission that brought in revenue.",
+"t0": 299.211,
+"dur": 6.922
 },
 {
 "p": 29,
 "s": 0,
 "sec": "Chapter 3: The dish pays",
 "vis": "Two 2025 bars side by side: STARLINK +$4.4B in green, ROCKETS -$657M in red; stamp A ROCKET COMPANY?; card OUR READING: SATELLITE INTERNET; stamp IN 2025, THE ROCKETS LOST MONEY. Source: SpaceX 424B4.",
-"text": "It's easy to think of SpaceX as a rocket company.",
-"say": "It's easy to think of SpaceX as a rocket company.",
-"t0": 345.478,
-"dur": 3.17
+"text": "By 2025, on our reading of the figures, SpaceX had become a satellite-internet business that builds its own rockets.",
+"say": "By twenty twenty-five, on our reading of the figures, SpaceX had become a satellite-internet business that builds its own rockets.",
+"t0": 306.134,
+"dur": 7.356
 },
 {
 "p": 29,
 "s": 1,
 "sec": "Chapter 3: The dish pays",
 "vis": "Two 2025 bars side by side: STARLINK +$4.4B in green, ROCKETS -$657M in red; stamp A ROCKET COMPANY?; card OUR READING: SATELLITE INTERNET; stamp IN 2025, THE ROCKETS LOST MONEY. Source: SpaceX 424B4.",
-"text": "By 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets.",
-"say": "By twenty twenty-five, on our reading of the figures, it had become a satellite-internet business that builds its own rockets.",
-"t0": 348.648,
-"dur": 7.065
-},
-{
-"p": 29,
-"s": 2,
-"sec": "Chapter 3: The dish pays",
-"vis": "Two 2025 bars side by side: STARLINK +$4.4B in green, ROCKETS -$657M in red; stamp A ROCKET COMPANY?; card OUR READING: SATELLITE INTERNET; stamp IN 2025, THE ROCKETS LOST MONEY. Source: SpaceX 424B4.",
 "text": "Of those two, the rockets were the part losing money.",
 "say": "Of those two, the rockets were the part losing money.",
-"t0": 355.713,
-"dur": 4.946
+"t0": 313.49,
+"dur": 3.678
 },
 {
 "p": 30,
@@ -616,7 +526,7 @@
 "vis": "Chapter card 4; the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, PROSPECTUS SUMMARY), card PUBLISHED, JUNE 2026: PROSPECTUS, stamp FILED BEFORE SELLING SHARES; then the page drops away for the blocks ROCKETS and STARLINK, and a third block, AI, joins them; stamp A THIRD BUSINESS. Source: SpaceX 424B4, 11 Jun 2026.",
 "text": "Then, in June 2026, SpaceX published its prospectus, the document a company files before selling shares to the public.",
 "say": "Then, in June twenty twenty-six, SpaceX published its prospectus, the document a company files before selling shares to the public.",
-"t0": 360.658,
+"t0": 317.167,
 "dur": 8.435
 },
 {
@@ -626,7 +536,7 @@
 "vis": "Chapter card 4; the prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, PROSPECTUS SUMMARY), card PUBLISHED, JUNE 2026: PROSPECTUS, stamp FILED BEFORE SELLING SHARES; then the page drops away for the blocks ROCKETS and STARLINK, and a third block, AI, joins them; stamp A THIRD BUSINESS. Source: SpaceX 424B4, 11 Jun 2026.",
 "text": "It showed a third business.",
 "say": "It showed a third business.",
-"t0": 369.093,
+"t0": 325.602,
 "dur": 2.263
 },
 {
@@ -636,7 +546,7 @@
 "vis": "Merger card: SPACEX + XAI (WHICH OWNED X), 2 FEB 2026. Source: SpaceX 424B4, Note 1.",
 "text": "On 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.",
 "say": "On the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.",
-"t0": 371.357,
+"t0": 327.866,
 "dur": 9.892
 },
 {
@@ -644,50 +554,50 @@
 "s": 0,
 "sec": "Chapter 4: A third business, and a share sale",
 "vis": "The filing's words on a quote card, \"retrospectively recast for all periods presented\"; cards THEN: SPACEX ALONE and NOW: WITH XAI AND X; stamp EVERY FIGURE FOR SPACEX AS A WHOLE INCLUDES XAI AND X. Source: SpaceX 424B4, Basis of Presentation.",
-"text": "Because the companies were under common control, as the filing puts it, SpaceX redrew every past year to include xAI and X.",
-"say": "Because the companies were under common control, as the filing puts it, SpaceX redrew every past year to include xAI and X.",
-"t0": 381.249,
-"dur": 7.4
+"text": "Because the deals were between companies under the same control, SpaceX rewrote its past figures as if the three had always been one company.",
+"say": "Because the deals were between companies under the same control, SpaceX rewrote its past figures as if the three had always been one company.",
+"t0": 337.758,
+"dur": 8.827
 },
 {
 "p": 32,
 "s": 1,
 "sec": "Chapter 4: A third business, and a share sale",
 "vis": "The filing's words on a quote card, \"retrospectively recast for all periods presented\"; cards THEN: SPACEX ALONE and NOW: WITH XAI AND X; stamp EVERY FIGURE FOR SPACEX AS A WHOLE INCLUDES XAI AND X. Source: SpaceX 424B4, Basis of Presentation.",
-"text": "That is why the group's earlier sales look bigger than SpaceX's own were at the time.",
-"say": "That is why the group's earlier sales look bigger than SpaceX's own were at the time.",
-"t0": 388.649,
-"dur": 4.365
-},
-{
-"p": 32,
-"s": 2,
-"sec": "Chapter 4: A third business, and a share sale",
-"vis": "The filing's words on a quote card, \"retrospectively recast for all periods presented\"; cards THEN: SPACEX ALONE and NOW: WITH XAI AND X; stamp EVERY FIGURE FOR SPACEX AS A WHOLE INCLUDES XAI AND X. Source: SpaceX 424B4, Basis of Presentation.",
 "text": "From here on, every figure for SpaceX as a whole includes them.",
 "say": "From here on, every figure for SpaceX as a whole includes them.",
-"t0": 393.014,
-"dur": 4.524
+"t0": 346.585,
+"dur": 4.414
 },
 {
 "p": 33,
 "s": 0,
 "sec": "Chapter 4: A third business, and a share sale",
 "vis": "The group line joins the chart: GROUP SALES $10.4B, $14.0B, $18.7B, labelled RECAST TO INCLUDE XAI AND X; tags 1.8x IN TWO YEARS and ABOUT 34% A YEAR, OUR ARITHMETIC; then GROUP OPERATING RESULT 2025: -$2.6B. Source: SpaceX 424B4; our sums.",
-"text": "Counted that way, by our arithmetic, the group's sales grew by about 34 percent a year from 2023 to 2025.",
-"say": "Counted that way, by our arithmetic, the group's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five.",
-"t0": 397.538,
-"dur": 7.97
+"text": "Counted that way, by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025.",
+"say": "Counted that way, by our arithmetic, SpaceX's sales grew by about thirty-four percent a year from twenty twenty-three to twenty twenty-five.",
+"t0": 350.999,
+"dur": 7.724
 },
 {
 "p": 33,
 "s": 1,
 "sec": "Chapter 4: A third business, and a share sale",
 "vis": "The group line joins the chart: GROUP SALES $10.4B, $14.0B, $18.7B, labelled RECAST TO INCLUDE XAI AND X; tags 1.8x IN TWO YEARS and ABOUT 34% A YEAR, OUR ARITHMETIC; then GROUP OPERATING RESULT 2025: -$2.6B. Source: SpaceX 424B4; our sums.",
-"text": "Even so, in the last of those years, the group as a whole lost money on its operations.",
-"say": "Even so, in the last of those years, the group as a whole lost money on its operations.",
-"t0": 405.508,
-"dur": 5.339
+"text": "Even so, in the last of those years, SpaceX as a whole lost money on its operations.",
+"say": "Even so, in the last of those years, SpaceX as a whole lost money on its operations.",
+"t0": 358.723,
+"dur": 6.253
+},
+{
+"p": 33,
+"s": 2,
+"sec": "Chapter 4: A third business, and a share sale",
+"vis": "The chart GROUP SALES, $10.4B, $14.0B, $18.7B, recast to include xAI and X; tags 1.8x IN TWO YEARS and ABOUT 34% A YEAR, each OUR ARITHMETIC; then the group's 2025 operating result, -$2.6B, with the stamp THE GROUP LOST MONEY; MEANS line on screen: \"MEANS: SALES UP, BUT STILL A LOSS\". Source: SpaceX 424B4; our sums.",
+"text": "Growing sales were not the same as making money.",
+"say": "Growing sales were not the same as making money.",
+"t0": 364.976,
+"dur": 3.31
 },
 {
 "p": 34,
@@ -696,7 +606,7 @@
 "vis": "The AI business, 2025, drawn to Starlink's scale: SALES $3.2B, then OPERATING LOSS -$6.4B, then STARLINK PROFIT +$4.4B; stamp THE AI BUSINESS; cards SALES CAME FROM ADS ON X / AND FROM SUBSCRIPTIONS / AND FROM DATA DEALS, GROK; stamp MORE THAN STARLINK'S WHOLE PROFIT (AI's 2025 building spend is not drawn). Source: SpaceX 424B4.",
 "text": "What made the difference was the AI business.",
 "say": "What made the difference was the AI business.",
-"t0": 410.847,
+"t0": 368.286,
 "dur": 2.93
 },
 {
@@ -706,7 +616,7 @@
 "vis": "The AI business, 2025, drawn to Starlink's scale: SALES $3.2B, then OPERATING LOSS -$6.4B, then STARLINK PROFIT +$4.4B; stamp THE AI BUSINESS; cards SALES CAME FROM ADS ON X / AND FROM SUBSCRIPTIONS / AND FROM DATA DEALS, GROK; stamp MORE THAN STARLINK'S WHOLE PROFIT (AI's 2025 building spend is not drawn). Source: SpaceX 424B4.",
 "text": "That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models.",
 "say": "That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models.",
-"t0": 413.777,
+"t0": 371.216,
 "dur": 8.09
 },
 {
@@ -714,10 +624,20 @@
 "s": 2,
 "sec": "Chapter 4: A third business, and a share sale",
 "vis": "The AI business, 2025, drawn to Starlink's scale: SALES $3.2B, then OPERATING LOSS -$6.4B, then STARLINK PROFIT +$4.4B; stamp THE AI BUSINESS; cards SALES CAME FROM ADS ON X / AND FROM SUBSCRIPTIONS / AND FROM DATA DEALS, GROK; stamp MORE THAN STARLINK'S WHOLE PROFIT (AI's 2025 building spend is not drawn). Source: SpaceX 424B4.",
-"text": "That business lost 6.4 billion dollars on its operations in 2025, more than Starlink's whole profit.",
-"say": "That business lost six point four billion dollars on its operations in twenty twenty-five, more than Starlink's whole profit.",
-"t0": 421.867,
-"dur": 7.329
+"text": "Overall, that business lost 6.4 billion dollars on its operations, more than Starlink's whole profit.",
+"say": "Overall, that business lost six point four billion dollars on its operations, more than Starlink's whole profit.",
+"t0": 379.306,
+"dur": 6.46
+},
+{
+"p": 34,
+"s": 3,
+"sec": "Chapter 4: A third business, and a share sale",
+"vis": "The AI business, 2025, drawn to Starlink's scale: SALES $3.2B, then OPERATING LOSS -$6.4B, then STARLINK PROFIT +$4.4B; stamp THE AI BUSINESS; cards SALES CAME FROM ADS ON X / AND FROM SUBSCRIPTIONS / AND FROM DATA DEALS, GROK; stamp MORE THAN STARLINK'S WHOLE PROFIT (AI's 2025 building spend is not drawn); MEANS line on screen: \"MEANS: AI'S LOSS SANK THE GROUP\". Source: SpaceX 424B4.",
+"text": "One loss on that scale was enough to leave SpaceX as a whole losing money.",
+"say": "One loss on that scale was enough to leave SpaceX as a whole losing money.",
+"t0": 385.766,
+"dur": 5.7
 },
 {
 "p": 35,
@@ -726,7 +646,7 @@
 "vis": "Price tag $135 A SHARE; a stock-exchange board lights up; then our three-step card: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM) -> RECEIVED AFTER COSTS $85.7B. Source: SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
 "text": "Days after publishing that prospectus, SpaceX sold shares to the public, handing part of the company to outside investors in return for their cash.",
 "say": "Days after publishing that prospectus, SpaceX sold shares to the public, handing part of the company to outside investors in return for their cash.",
-"t0": 429.196,
+"t0": 391.466,
 "dur": 8.58
 },
 {
@@ -734,20 +654,20 @@
 "s": 1,
 "sec": "Chapter 4: A third business, and a share sale",
 "vis": "Price tag $135 A SHARE; a stock-exchange board lights up; then our three-step card: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM) -> RECEIVED AFTER COSTS $85.7B. Source: SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
-"text": "The banks running the sale bought every extra share they had the right to buy.",
-"say": "The banks running the sale bought every extra share they had the right to buy.",
-"t0": 437.776,
-"dur": 4.105
+"text": "When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs.",
+"say": "When the sale closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs.",
+"t0": 400.046,
+"dur": 8.58
 },
 {
 "p": 35,
 "s": 2,
 "sec": "Chapter 4: A third business, and a share sale",
 "vis": "Price tag $135 A SHARE; a stock-exchange board lights up; then our three-step card: BASE DEAL $75.0B -> WITH THE EXTRA SHARES $86.25B (OUR SUM) -> RECEIVED AFTER COSTS $85.7B. Source: SpaceX 424B4 cover; 8-K of 15 Jun 2026; Q3 2026 release; our sums.",
-"text": "When it closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs.",
-"say": "When it closed on the fifteenth of June twenty twenty-six, about eighty-five point seven billion dollars of new cash reached SpaceX after costs.",
-"t0": 441.881,
-"dur": 8.862
+"text": "That was about 4.6 times what SpaceX as a whole sold in 2025, money it could now spend on growing.",
+"say": "That was about four point six times what SpaceX as a whole sold in twenty twenty-five, money it could now spend on growing.",
+"t0": 408.626,
+"dur": 8.223
 },
 {
 "p": 36,
@@ -756,7 +676,7 @@
 "vis": "Use-of-money card, in the prospectus's order: AI COMPUTING, LAUNCH, SATELLITES, GENERAL PURPOSES; tag NO AMOUNT GIVEN FOR EACH. Source: SpaceX 424B4, Use of Proceeds.",
 "text": "As for the money, the prospectus said it would fund the company's growth.",
 "say": "As for the money, the prospectus said it would fund the company's growth.",
-"t0": 450.743,
+"t0": 416.849,
 "dur": 3.82
 },
 {
@@ -766,7 +686,7 @@
 "vis": "Use-of-money card, in the prospectus's order: AI COMPUTING, LAUNCH, SATELLITES, GENERAL PURPOSES; tag NO AMOUNT GIVEN FOR EACH. Source: SpaceX 424B4, Use of Proceeds.",
 "text": "AI computing came first in its list, then launch and satellites.",
 "say": "AI computing came first in its list, then launch and satellites.",
-"t0": 454.563,
+"t0": 420.669,
 "dur": 5.287
 },
 {
@@ -774,160 +694,290 @@
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Chapter card 5; a drawn vault door; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS AFTER THE CLOSE; card SOLD: $25B OF BONDS; card BRIDGE LOAN ($20B): REPAID IN FULL; small print THE REST: FEES AND GENERAL PURPOSES. Source: SpaceX 8-Ks of 23 and 26 Jun 2026; 10-Q Q3 2026.",
-"text": "So SpaceX went into the summer with that cash in hand, and eleven days after the share sale closed, it also sold bonds.",
-"say": "So SpaceX went into the summer with that cash in hand, and eleven days after the share sale closed, it also sold bonds.",
-"t0": 459.85,
-"dur": 7.45
+"text": "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest.",
+"say": "Eleven days after the share sale closed, SpaceX also sold bonds, borrowing from investors who will be paid back later, with interest.",
+"t0": 425.956,
+"dur": 8.092
 },
 {
 "p": 37,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Chapter card 5; a drawn vault door; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS AFTER THE CLOSE; card SOLD: $25B OF BONDS; card BRIDGE LOAN ($20B): REPAID IN FULL; small print THE REST: FEES AND GENERAL PURPOSES. Source: SpaceX 8-Ks of 23 and 26 Jun 2026; 10-Q Q3 2026.",
-"text": "SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes.",
-"say": "SpaceX used that money to pay off in full a bridge loan taken out earlier that year, with anything left over for general purposes.",
-"t0": 467.3,
-"dur": 7.59
+"text": "It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year.",
+"say": "It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year.",
+"t0": 434.048,
+"dur": 7.356
+},
+{
+"p": 37,
+"s": 2,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B, CASH + INVESTMENTS IT CAN SELL QUICKLY (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"text": "Altogether, by the end of June 2026, it had about 100 billion dollars in cash and in money it had lent to governments.",
+"say": "Altogether, by the end of June twenty twenty-six, it had about a hundred billion dollars in cash and in money it had lent to governments.",
+"t0": 441.404,
+"dur": 9.195
+},
+{
+"p": 37,
+"s": 3,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B, CASH + INVESTMENTS IT CAN SELL QUICKLY (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"text": "Those loans could be turned back into cash within days.",
+"say": "Those loans could be turned back into cash within days.",
+"t0": 450.599,
+"dur": 3.678
+},
+{
+"p": 37,
+"s": 4,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Chapter card 5; card THE SHARE SALE CLOSED: 15 JUN 2026; stamp 11 DAYS LATER; a flow diagram: BONDS SOLD $25B, BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST -> arrow -> BRIDGE LOAN ($20B): REPAID IN FULL; small print ANYTHING LEFT: GENERAL PURPOSES; then a gauge at the left, THE PILE, 30 JUNE 2026: ABOUT $100B, CASH + INVESTMENTS IT CAN SELL QUICKLY (it stays on screen, small, until the pile falls); then a bar across the top that stays for the chapter: WHERE IS THE MONEY GOING? CAN THE BUSINESS PAY ITS OWN WAY?; MEANS line on screen: \"MEANS: A PILE OF ABOUT $100B TO SPEND\"; the bridge-loan box reads STOP-GAP (BRIDGE) LOAN ($20B); the gauge reads CASH + GOVERNMENT BONDS; the gauge reads CASH + MONEY LENT TO GOVERNMENTS (GOVERNMENT SECURITIES). Source: SpaceX 8-Ks of 23 and 26 Jun 2026; Q2 2026 release (CFO); 10-Q Q2 2026.",
+"text": "Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet.",
+"say": "Everything that follows tracks that pile of money: where it is going, and whether the business can pay its own way yet.",
+"t0": 454.277,
+"dur": 8.092
 },
 {
 "p": 38,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Q3 2026 SALES, a year apart: $5.6B (Q3 2025) and $14.6B (Q3 2026), +161%, ALL SALES; stamp AI GREW FASTEST; then, with the second sentence, three bars by business, ROCKETS 12%, STARLINK 36%, AI 52%, each opening into its lines as the voice names it: LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B / CONSUMER $3.1B; BUSINESS, GOVERNMENT, PHONE SERVICE $2.1B / ADS ON X $0.54B; COMPUTING, SUBSCRIPTIONS, GROK, CURSOR $7.0B; the dish kits in the source line, covering both Starlink lines: THE TWO STARLINK LINES TOGETHER INCLUDE $0.77B OF DISH KITS (NOT SPLIT). Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3.",
-"text": "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest.",
-"say": "Third-quarter sales were far higher than a year earlier, and the AI business grew fastest.",
-"t0": 474.89,
-"dur": 5.575
+"text": "Start with the money coming in.",
+"say": "Start with the money coming in.",
+"t0": 462.369,
+"dur": 2.207
 },
 {
 "p": 38,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Q3 2026 SALES, a year apart: $5.6B (Q3 2025) and $14.6B (Q3 2026), +161%, ALL SALES; stamp AI GREW FASTEST; then, with the second sentence, three bars by business, ROCKETS 12%, STARLINK 36%, AI 52%, each opening into its lines as the voice names it: LAUNCHES $1.13B + GOVERNMENT SPACE PROGRAMMES $0.64B / CONSUMER $3.1B; BUSINESS, GOVERNMENT, PHONE SERVICE $2.1B / ADS ON X $0.54B; COMPUTING, SUBSCRIPTIONS, GROK, CURSOR $7.0B; the dish kits in the source line, covering both Starlink lines: THE TWO STARLINK LINES TOGETHER INCLUDE $0.77B OF DISH KITS (NOT SPLIT). Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3.",
-"text": "Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads on X and AI services.",
-"say": "Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads on X and AI services.",
-"t0": 480.465,
-"dur": 9.865
+"text": "Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest.",
+"say": "Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest.",
+"t0": 464.576,
+"dur": 7.724
+},
+{
+"p": 38,
+"s": 2,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "The question bar stays; bars SALES, JULY TO SEPTEMBER, a year apart, to scale: $5.6B (Q3 2025) and $14.6B (Q3 2026), tag +161%, card SAME 3 MONTHS, A YEAR APART; then a three-column table appears, ROCKETS | STARLINK | AI, which grows one row at a time through the chapter; its first row, SALES, Q3 2026: $1.77B | $5.25B | $7.56B, the AI cell lit GREW FASTEST; then each cell opens into its lines as the voice names them: LAUNCHES + GOVERNMENT SPACE PROGRAMMES / CONSUMERS; BUSINESSES AND GOVERNMENTS / ADS ON X + AI SERVICES. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3.",
+"text": "Those sales came from launches and government space programmes, from Starlink, and from ads on X and AI services.",
+"say": "Those sales came from launches and government space programmes, from Starlink, and from ads on X and AI services.",
+"t0": 472.3,
+"dur": 6.988
 },
 {
 "p": 39,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Two cards side by side, tag SPACEX'S OWN REASONS: CLOUD CONTRACTS, E.G. ANTHROPIC (MAY 2026): $1.25B A MONTH TO MAY 2029, EITHER SIDE MAY END THEM ON 90 DAYS' NOTICE AFTER THE FIRST THREE MONTHS / CURSOR, BOUGHT 14 AUG 2026: VALUED AT $60B, PAID IN SPACEX SHARES; $608M OF SALES TO 30 SEP; a third small tag, MORE USE OF GROK. Source: SpaceX Q3 2026 release; 424B4, Business; 8-K 14 Aug 2026.",
-"text": "SpaceX gives three main reasons.",
-"say": "SpaceX gives three main reasons.",
-"t0": 490.33,
-"dur": 2.5
+"text": "Behind that growth, SpaceX gives three main reasons.",
+"say": "Behind that growth, SpaceX gives three main reasons.",
+"t0": 479.288,
+"dur": 2.942
 },
 {
 "p": 39,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Two cards side by side, tag SPACEX'S OWN REASONS: CLOUD CONTRACTS, E.G. ANTHROPIC (MAY 2026): $1.25B A MONTH TO MAY 2029, EITHER SIDE MAY END THEM ON 90 DAYS' NOTICE AFTER THE FIRST THREE MONTHS / CURSOR, BOUGHT 14 AUG 2026: VALUED AT $60B, PAID IN SPACEX SHARES; $608M OF SALES TO 30 SEP; a third small tag, MORE USE OF GROK. Source: SpaceX Q3 2026 release; 424B4, Business; 8-K 14 Aug 2026.",
-"text": "New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor, a maker of AI coding software it bought in August with its own shares.",
-"say": "New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor, a maker of AI coding software it bought in August with its own shares.",
-"t0": 492.83,
-"dur": 14.387
+"text": "It had started renting computing power to other companies, such as the AI firm Anthropic.",
+"say": "It had started renting computing power to other companies, such as the AI firm Anthropic.",
+"t0": 482.23,
+"dur": 5.517
+},
+{
+"p": 39,
+"s": 2,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Tag SPACEX GIVES THREE REASONS; three cards light in the order spoken: RENTING OUT COMPUTING POWER; MORE USE OF GROK; CURSOR, BOUGHT AUG 2026, PAID IN SPACEX SHARES; then the first card opens: ANTHROPIC, AGREED MAY 2026: ABOUT $1.25B A MONTH, TO MAY 2029, with small print EITHER SIDE MAY END IT AFTER THE FIRST 3 MONTHS, ON 90 DAYS' NOTICE; then the tag 12 x $1.25B = ABOUT $15B A YEAR, IF IT RUNS ITS COURSE, OUR ARITHMETIC (no bar against AI's sales since draft 3y: the cold review found it led viewers to take Anthropic for the unnamed customer of chapter 7); then a diagram, SPACEX'S DATA CENTRES -> RENTED -> OTHER AI COMPANIES, with the stamp WHAT IT BUILDS, IT ALSO RENTS OUT; MEANS line on screen: \"MEANS: IT RENTS OUT WHAT IT BUILDS\". Source: SpaceX Q3 2026 release; 424B4, Business; 10-Q Q3 2026; 8-K 14 Aug 2026.",
+"text": "More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August.",
+"say": "More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August.",
+"t0": 487.747,
+"dur": 6.988
+},
+{
+"p": 39,
+"s": 3,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Tag SPACEX GIVES THREE REASONS; three cards light in the order spoken: RENTING OUT COMPUTING POWER; MORE USE OF GROK; CURSOR, BOUGHT AUG 2026, PAID IN SPACEX SHARES; then the first card opens: ANTHROPIC, AGREED MAY 2026: ABOUT $1.25B A MONTH, TO MAY 2029, with small print EITHER SIDE MAY END IT AFTER THE FIRST 3 MONTHS, ON 90 DAYS' NOTICE; then the tag 12 x $1.25B = ABOUT $15B A YEAR, IF IT RUNS ITS COURSE, OUR ARITHMETIC (no bar against AI's sales since draft 3y: the cold review found it led viewers to take Anthropic for the unnamed customer of chapter 7); then a diagram, SPACEX'S DATA CENTRES -> RENTED -> OTHER AI COMPANIES, with the stamp WHAT IT BUILDS, IT ALSO RENTS OUT; MEANS line on screen: \"MEANS: IT RENTS OUT WHAT IT BUILDS\". Source: SpaceX Q3 2026 release; 424B4, Business; 10-Q Q3 2026; 8-K 14 Aug 2026.",
+"text": "Anthropic agreed to pay 1.25 billion dollars a month, though either side may end the deal after the first three months.",
+"say": "Anthropic agreed to pay one point two five billion dollars a month, though either side may end the deal after the first three months.",
+"t0": 494.735,
+"dur": 8.827
+},
+{
+"p": 39,
+"s": 4,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Tag SPACEX GIVES THREE REASONS; three cards light in the order spoken: RENTING OUT COMPUTING POWER; MORE USE OF GROK; CURSOR, BOUGHT AUG 2026, PAID IN SPACEX SHARES; then the first card opens: ANTHROPIC, AGREED MAY 2026: ABOUT $1.25B A MONTH, TO MAY 2029, with small print EITHER SIDE MAY END IT AFTER THE FIRST 3 MONTHS, ON 90 DAYS' NOTICE; then the tag 12 x $1.25B = ABOUT $15B A YEAR, IF IT RUNS ITS COURSE, OUR ARITHMETIC (no bar against AI's sales since draft 3y: the cold review found it led viewers to take Anthropic for the unnamed customer of chapter 7); then a diagram, SPACEX'S DATA CENTRES -> RENTED -> OTHER AI COMPANIES, with the stamp WHAT IT BUILDS, IT ALSO RENTS OUT; MEANS line on screen: \"MEANS: IT RENTS OUT WHAT IT BUILDS\". Source: SpaceX Q3 2026 release; 424B4, Business; 10-Q Q3 2026; 8-K 14 Aug 2026.",
+"text": "If it ran its full course, that would be about 15 billion dollars a year.",
+"say": "If it ran its full course, that would be about fifteen billion dollars a year.",
+"t0": 503.562,
+"dur": 5.517
+},
+{
+"p": 39,
+"s": 5,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Tag SPACEX GIVES THREE REASONS; three cards light in the order spoken: RENTING OUT COMPUTING POWER; MORE USE OF GROK; CURSOR, BOUGHT AUG 2026, PAID IN SPACEX SHARES; then the first card opens: ANTHROPIC, AGREED MAY 2026: ABOUT $1.25B A MONTH, TO MAY 2029, with small print EITHER SIDE MAY END IT AFTER THE FIRST 3 MONTHS, ON 90 DAYS' NOTICE; then the tag 12 x $1.25B = ABOUT $15B A YEAR, IF IT RUNS ITS COURSE, OUR ARITHMETIC (no bar against AI's sales since draft 3y: the cold review found it led viewers to take Anthropic for the unnamed customer of chapter 7); then a diagram, SPACEX'S DATA CENTRES -> RENTED -> OTHER AI COMPANIES, with the stamp WHAT IT BUILDS, IT ALSO RENTS OUT; MEANS line on screen: \"MEANS: IT RENTS OUT WHAT IT BUILDS\". Source: SpaceX Q3 2026 release; 424B4, Business; 10-Q Q3 2026; 8-K 14 Aug 2026.",
+"text": "Part of what SpaceX builds for AI, it rents straight out to other companies.",
+"say": "Part of what SpaceX builds for AI, it rents straight out to other companies.",
+"t0": 509.079,
+"dur": 5.149
 },
 {
 "p": 40,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Our sum, step by step: kin OPERATING RESULTS, JAN-SEPT 2026; blocks STARLINK +$5.2B, ROCKETS -$1.2B, AI -$3.3B; stamp SPACEX'S OWN FIGURES; tag OUR ARITHMETIC: ADDED UP (the total comes with the next line). Source: SpaceX Q3 2026 release; our sum.",
-"text": "To see how the whole group was doing, we added up what each of its three businesses made or lost from its operations.",
-"say": "To see how the whole group was doing, we added up what each of its three businesses made or lost from its operations.",
-"t0": 507.217,
-"dur": 6.52
+"text": "Over the first nine months of 2026, we added up what each business made or lost from its day-to-day running.",
+"say": "Over the first nine months of twenty twenty-six, we added up what each business made or lost from its day-to-day running.",
+"t0": 514.228,
+"dur": 7.724
 },
 {
 "p": 40,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Our sum, step by step: kin OPERATING RESULTS, JAN-SEPT 2026; blocks STARLINK +$5.2B, ROCKETS -$1.2B, AI -$3.3B; stamp SPACEX'S OWN FIGURES; tag OUR ARITHMETIC: ADDED UP (the total comes with the next line). Source: SpaceX Q3 2026 release; our sum.",
-"text": "We used SpaceX's own figures for the first nine months of 2026.",
-"say": "We used SpaceX's own figures for the first nine months of twenty twenty-six.",
-"t0": 513.737,
-"dur": 4.586
+"text": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of 705 million dollars.",
+"say": "Starlink's profit was bigger than the losses of the rockets and AI put together, which left a small operating profit of seven hundred and five million dollars.",
+"t0": 521.952,
+"dur": 9.931
+},
+{
+"p": 40,
+"s": 2,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "The table gains its second row, OPERATING RESULT, JAN-SEPT 2026 (WHAT EACH BUSINESS MADE OR LOST FROM RUNNING IT): -$1.2B | +$5.2B | -$3.3B, stamp SPACEX'S OWN FIGURES; then a balance: Starlink's green +$5.2B on one side, the rockets' and AI's red -$1.2B and -$3.3B on the other, the green side lower; then the result, +$705M, MATCHES SPACEX'S OWN TOTAL; stamps OUR ARITHMETIC and ONLY STARLINK PAYS ITS WAY; MEANS line on screen: \"MEANS: ONLY STARLINK PAYS ITS WAY\"; the stamp ONLY STARLINK PAYS ITS WAY becomes ONLY STARLINK IN PROFIT, JAN-SEPT 2026, and the MEANS line reads \"MEANS: SO FAR IN 2026, ONLY STARLINK MAKES MONEY\". Source: SpaceX Q3 2026 release; our sum.",
+"text": "So Starlink was the only one of the three paying its running costs.",
+"say": "So Starlink was the only one of the three paying its running costs.",
+"t0": 531.883,
+"dur": 4.781
 },
 {
 "p": 41,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "A chart of the three, STARLINK +$5.2B, ROCKETS -$1.2B, AI -$3.3B; stamp ROCKETS + AI LOSSES; then the group's small green bar, +$705M, MATCHES SPACEX'S OWN TOTAL; stamp OUR ARITHMETIC. Source: SpaceX Q3 2026 release; our sum.",
-"text": "Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put together.",
-"say": "Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put together.",
-"t0": 518.323,
-"dur": 5.76
+"text": "Profit leaves something out, though, because SpaceX was also spending heavily on building.",
+"say": "Profit leaves something out, though, because SpaceX was also spending heavily on building.",
+"t0": 536.664,
+"dur": 4.781
 },
 {
 "p": 41,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "A chart of the three, STARLINK +$5.2B, ROCKETS -$1.2B, AI -$3.3B; stamp ROCKETS + AI LOSSES; then the group's small green bar, +$705M, MATCHES SPACEX'S OWN TOTAL; stamp OUR ARITHMETIC. Source: SpaceX Q3 2026 release; our sum.",
-"text": "What was left over, a small operating profit of 705 million dollars, matches the total SpaceX reported.",
-"say": "What was left over, a small operating profit of seven hundred and five million dollars, matches the total SpaceX reported.",
-"t0": 524.083,
-"dur": 7.415
+"text": "By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites.",
+"say": "By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites.",
+"t0": 541.445,
+"dur": 8.46
+},
+{
+"p": 41,
+"s": 2,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Kin WHAT \"BUILDING\" MEANS; tag THINGS THAT LAST FOR YEARS; three drawn icons, each with its words, fill in as the voice names them: DATA CENTRES FULL OF AI COMPUTERS / ROCKETS AND LAUNCH SITES / STARLINK SATELLITES; the filing's words on a quote card, \"BUILD OUT OF DATA CENTERS ... AS WELL AS SPACE LAUNCH FACILITIES\", 10-Q, NINE MONTHS TO SEP 2026; then the table gains its third row, BUILDING SPEND, Q3 2026: $1.6B | $1.5B | $16.4B, TOTAL $19.6B, the AI cell lit 84% OF IT; stamp OUR ARITHMETIC on the 84%; MEANS line on screen: \"MEANS: BUILDING = THINGS THAT LAST FOR YEARS\". Source: SpaceX 10-Q Q3 2026 (MD&A, cash flows); 424B4, Risk Factors; Q3 2026 release; our sum.",
+"text": "Most of that building was for AI.",
+"say": "Most of that building was for AI.",
+"t0": 549.905,
+"dur": 2.575
 },
 {
 "p": 42,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card at the right, beside the building bar: CASH, NOT PROFIT: INCLUDES MONEY PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
-"text": "Building was a different matter, and the third quarter on its own shows how different.",
-"say": "Building was a different matter, and the third quarter on its own shows how different.",
-"t0": 531.498,
-"dur": 4.54
+"text": "In the third quarter alone, SpaceX spent 19.6 billion dollars on building, the figure we started with.",
+"say": "In the third quarter alone, SpaceX spent nineteen point six billion dollars on building, the figure we started with.",
+"t0": 552.48,
+"dur": 6.988
 },
 {
 "p": 42,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card at the right, beside the building bar: CASH, NOT PROFIT: INCLUDES MONEY PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
-"text": "By our arithmetic, its spending on building ran about 10 billion dollars ahead of the cash its operations produced that quarter.",
-"say": "By our arithmetic, its spending on building ran about ten billion dollars ahead of the cash its operations produced that quarter.",
-"t0": 536.038,
-"dur": 7.425
+"text": "Its operations brought in 9.6 billion dollars of cash, after paying its running costs.",
+"say": "Its operations brought in nine point six billion dollars of cash, after paying its running costs.",
+"t0": 559.468,
+"dur": 5.885
 },
 {
 "p": 42,
 "s": 2,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Our second sum, JULY TO SEPTEMBER 2026: CASH FROM THE BUSINESS $9.6B (OUR SUM) against BUILDING SPEND $19.6B, 84% OF IT ON AI; GAP ABOUT -$10B; tag OUR ARITHMETIC; then a small card at the right, beside the building bar: CASH, NOT PROFIT: INCLUDES MONEY PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT, NO FIGURE. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
-"text": "That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out.",
-"say": "That cash is not profit: it includes money customers paid up front, and leaves out costs that use no cash, like equipment wearing out.",
-"t0": 543.463,
-"dur": 8.713
+"text": "By our arithmetic, building ran about 10 billion dollars ahead of that cash.",
+"say": "By our arithmetic, building ran about ten billion dollars ahead of that cash.",
+"t0": 565.353,
+"dur": 4.781
+},
+{
+"p": 42,
+"s": 3,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Two bars side by side, JULY TO SEPTEMBER 2026: CASH IN FROM THE BUSINESS $9.6B and BUILDING OUT $19.6B; the gap between them shaded red, ABOUT $10B; stamp OUR ARITHMETIC; then a yellow card beside the cash bar: CASH, NOT PROFIT: INCLUDES MONEY PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT; then the stamp THE BUSINESS COULD NOT YET COVER ITS BUILDING; MEANS line on screen: \"MEANS: THE BUSINESS CAN'T YET PAY FOR ITS BUILDING\"; a tag THE NUMBER WE STARTED WITH on the $19.6B bar; the tag JULY TO SEPTEMBER 2026 stays on the chart; small print under CASH IN: AFTER PAYING RUNNING COSTS; INCLUDES MONEY PAID UP FRONT. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
+"text": "Cash is not the same as profit, partly because it counts money some customers paid up front.",
+"say": "Cash is not the same as profit, partly because it counts money some customers paid up front.",
+"t0": 570.134,
+"dur": 6.253
+},
+{
+"p": 42,
+"s": 4,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "Two bars side by side, JULY TO SEPTEMBER 2026: CASH IN FROM THE BUSINESS $9.6B and BUILDING OUT $19.6B; the gap between them shaded red, ABOUT $10B; stamp OUR ARITHMETIC; then a yellow card beside the cash bar: CASH, NOT PROFIT: INCLUDES MONEY PAID UP FRONT; LEAVES OUT EQUIPMENT WEARING OUT; then the stamp THE BUSINESS COULD NOT YET COVER ITS BUILDING; MEANS line on screen: \"MEANS: THE BUSINESS CAN'T YET PAY FOR ITS BUILDING\"; a tag THE NUMBER WE STARTED WITH on the $19.6B bar; the tag JULY TO SEPTEMBER 2026 stays on the chart; small print under CASH IN: AFTER PAYING RUNNING COSTS; INCLUDES MONEY PAID UP FRONT. Source: SpaceX 10-Qs for Q2 and Q3 2026; Q3 2026 release; our sums.",
+"text": "Either way, the business could not yet cover its building on its own.",
+"say": "Either way, the business could not yet cover its building on its own.",
+"t0": 576.387,
+"dur": 4.781
 },
 {
 "p": 43,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "A chart, CASH AND MARKETABLE SECURITIES: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B; tag JULY TO SEPTEMBER: SAME 3 MONTHS; stamp THE PILE WAS SHRINKING. Source: SpaceX 10-Qs for Q2 and Q3 2026; our sum.",
-"text": "During those same three months, its cash and the investments it could quickly sell fell by about as much.",
-"say": "During those same three months, its cash and the investments it could quickly sell fell by about as much.",
-"t0": 552.176,
-"dur": 6.5
+"text": "Instead, the difference came out of the pile.",
+"say": "Instead, the difference came out of the pile.",
+"t0": 581.168,
+"dur": 2.942
 },
 {
 "p": 43,
 "s": 1,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "A chart, CASH AND MARKETABLE SECURITIES: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B; tag JULY TO SEPTEMBER: SAME 3 MONTHS; stamp THE PILE WAS SHRINKING. Source: SpaceX 10-Qs for Q2 and Q3 2026; our sum.",
+"text": "During those same three months, its cash and the money it had lent to governments fell by about as much.",
+"say": "During those same three months, its cash and the money it had lent to governments fell by about as much.",
+"t0": 584.11,
+"dur": 7.356
+},
+{
+"p": 43,
+"s": 2,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "The pile gauge comes back large: 30 JUNE $100.0B -> 30 SEPTEMBER $89.9B, DOWN $10.15B, the drop shaded the same red as the gap, with the tag ABOUT THE SAME SIZE AS THE GAP; then the September pile splits in two: CASH $51.3B and GOVERNMENT BONDS $38.5B (+ $0.07B COMPANY DEBT), tag CAN BE SOLD WITHIN DAYS; stamp THE PILE WAS SHRINKING; MEANS line on screen: \"MEANS: THE SHARE-SALE MONEY IS PAYING THE GAP\". Source: SpaceX 10-Qs for Q2 and Q3 2026 (Note 7); our sum.",
 "text": "Already, the pile built up by the share sale was shrinking.",
 "say": "Already, the pile built up by the share sale was shrinking.",
-"t0": 558.676,
-"dur": 3.675
+"t0": 591.466,
+"dur": 4.046
 },
 {
 "p": 44,
 "s": 0,
 "sec": "Chapter 5: The third quarter of 2026",
 "vis": "Three bars, BUILDING SPEND PER DOLLAR OF SALES, Q3 2026: STARLINK $0.29, ROCKETS $0.91, AI $2.18; tag OUR ARITHMETIC. Source: SpaceX Q3 2026 release; our sums.",
-"text": "Most of that building was for AI.",
-"say": "Most of that building was for AI.",
-"t0": 562.351,
-"dur": 2.835
+"text": "Now set that building against what each business sells.",
+"say": "Now set that building against what each business sells.",
+"t0": 595.512,
+"dur": 3.956
 },
 {
 "p": 44,
@@ -936,88 +986,118 @@
 "vis": "Three bars, BUILDING SPEND PER DOLLAR OF SALES, Q3 2026: STARLINK $0.29, ROCKETS $0.91, AI $2.18; tag OUR ARITHMETIC. Source: SpaceX Q3 2026 release; our sums.",
 "text": "For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for the AI business.",
 "say": "For every dollar of AI sales that quarter, SpaceX spent about two dollars and eighteen cents building for the AI business.",
-"t0": 565.186,
+"t0": 599.468,
 "dur": 9.23
 },
 {
+"p": 44,
+"s": 2,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "The table gains its last row, BUILDING PER $1 OF SALES, Q3 2026, drawn as bars against a dashed line at $1.00: ROCKETS $0.91 | STARLINK $0.29, then AI $2.18 in red, far past the line; stamps OUR ARITHMETIC and EVERY $1 OF AI SALES; MEANS line on screen: \"MEANS: AI BUILDS MORE THAN TWICE WHAT IT SELLS\"; MEANS line now reads \"MEANS: THE PILE IS GOING TO AI\". Source: SpaceX Q3 2026 release; our sums.",
+"text": "For Starlink, the same sum comes to about 29 cents for every dollar of its sales, and for the rockets about 91 cents.",
+"say": "For Starlink, the same sum comes to about twenty-nine cents for every dollar of its sales, and for the rockets about ninety-one cents.",
+"t0": 608.698,
+"dur": 10.109
+},
+{
+"p": 44,
+"s": 3,
+"sec": "Chapter 5: The third quarter of 2026",
+"vis": "The table gains its last row, BUILDING PER $1 OF SALES, Q3 2026, drawn as bars against a dashed line at $1.00: ROCKETS $0.91 | STARLINK $0.29, then AI $2.18 in red, far past the line; stamps OUR ARITHMETIC and EVERY $1 OF AI SALES; MEANS line on screen: \"MEANS: AI BUILDS MORE THAN TWICE WHAT IT SELLS\"; MEANS line now reads \"MEANS: THE PILE IS GOING TO AI\". Source: SpaceX Q3 2026 release; our sums.",
+"text": "So the AI business, far more than the rockets or Starlink, is where the pile is going.",
+"say": "So the AI business, far more than the rockets or Starlink, is where the pile is going.",
+"t0": 618.807,
+"dur": 7.472
+},
+{
 "p": 45,
 "s": 0,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); no segment bars (not drawn since draft 3s; each business's Q3 sales are at the line on the third quarter's sales). Source: SpaceX Q3 2026 10-Q and release; our sums.",
-"text": "The spending was racing ahead, but so were sales.",
-"say": "The spending was racing ahead, but so were sales.",
-"t0": 574.416,
-"dur": 2.85
+"text": "This was not one unusual quarter.",
+"say": "This was not one unusual quarter.",
+"t0": 626.279,
+"dur": 2.207
 },
 {
 "p": 45,
 "s": 1,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); no segment bars (not drawn since draft 3s; each business's Q3 sales are at the line on the third quarter's sales). Source: SpaceX Q3 2026 10-Q and release; our sums.",
-"text": "Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion.",
-"say": "Over the first three quarters of twenty twenty-six, they almost doubled against the same months a year before, from thirteen point seven billion dollars to twenty-seven point one billion.",
-"t0": 577.266,
-"dur": 9.89
+"text": "Over the first three quarters of 2026, sales almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion.",
+"say": "Over the first three quarters of twenty twenty-six, sales almost doubled against the same months a year before, from thirteen point seven billion dollars to twenty-seven point one billion.",
+"t0": 628.486,
+"dur": 10.666
 },
 {
 "p": 45,
 "s": 2,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Chapter card 6; two bars for January to September: SALES $13.7B -> $27.1B (+97%, OUR SUM); BUILDING SPEND $13.8B -> $48.1B (ABOUT 3.5x, OUR SUM); no segment bars (not drawn since draft 3s; each business's Q3 sales are at the line on the third quarter's sales). Source: SpaceX Q3 2026 10-Q and release; our sums.",
-"text": "Spending on building, though, grew much faster than that.",
-"say": "Spending on building, though, grew much faster than that.",
-"t0": 587.156,
-"dur": 3.168
+"text": "Spending on building grew much faster, and the gap between them was getting wider, not closing.",
+"say": "Spending on building grew much faster, and the gap between them was getting wider, not closing.",
+"t0": 639.152,
+"dur": 5.885
 },
 {
 "p": 46,
 "s": 0,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Cards IN SPACEX'S FILINGS: WORK AHEAD and CUSTOMERS SIGNED UP: NOT YET DONE; stamps SOME ALREADY PAID FOR and BACKLOG; then the backlog bars, 31 DEC 2025 $28.4B -> 30 SEP 2026 $63.0B, 2.2x (OUR SUM); a box ABOUT 67% EXPECTED AS REVENUE WITHIN A YEAR; then NEW ORDERS IN Q3 2026: 3 NASA CREW MISSIONS, 18 NATIONAL SECURITY LAUNCHES, and A CONTRACT TO LAND A PAYLOAD ON THE MOON WITH STARSHIP, lit as the voice names it (an order, never drawn as a landing); Starfall left out (no filing explains it). Not drawn now, kept here because they are R14 items (big contracts; each needs a readable beat of its own, or a spoken line): $14.1B OF CLOUD CONTRACTS SIGNED IN Q2 2026 (c96); STARSHIELD: OVER $6B OF MULTI-YEAR US GOVERNMENT CONTRACTS, Q2 2026 (c149). Source: SpaceX 10-Q Q3 2026; Q3 2026 release; our sum (the two R14 boxes: Q2 2026 release).",
-"text": "SpaceX's filings also show work lined up ahead.",
-"say": "SpaceX's filings also show work lined up ahead.",
-"t0": 590.324,
-"dur": 3.3
+"text": "SpaceX also has sales already lined up, which it calls its backlog.",
+"say": "SpaceX also has sales already lined up, which it calls its backlog.",
+"t0": 645.037,
+"dur": 4.414
 },
 {
 "p": 46,
 "s": 1,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Cards IN SPACEX'S FILINGS: WORK AHEAD and CUSTOMERS SIGNED UP: NOT YET DONE; stamps SOME ALREADY PAID FOR and BACKLOG; then the backlog bars, 31 DEC 2025 $28.4B -> 30 SEP 2026 $63.0B, 2.2x (OUR SUM); a box ABOUT 67% EXPECTED AS REVENUE WITHIN A YEAR; then NEW ORDERS IN Q3 2026: 3 NASA CREW MISSIONS, 18 NATIONAL SECURITY LAUNCHES, and A CONTRACT TO LAND A PAYLOAD ON THE MOON WITH STARSHIP, lit as the voice names it (an order, never drawn as a landing); Starfall left out (no filing explains it). Not drawn now, kept here because they are R14 items (big contracts; each needs a readable beat of its own, or a spoken line): $14.1B OF CLOUD CONTRACTS SIGNED IN Q2 2026 (c96); STARSHIELD: OVER $6B OF MULTI-YEAR US GOVERNMENT CONTRACTS, Q2 2026 (c149). Source: SpaceX 10-Q Q3 2026; Q3 2026 release; our sum (the two R14 boxes: Q2 2026 release).",
-"text": "That is work customers have signed up for, some of it already paid for, that SpaceX has not yet done.",
-"say": "That is work customers have signed up for, some of it already paid for, that SpaceX has not yet done.",
-"t0": 593.624,
-"dur": 6.709
+"text": "Backlog means work customers have signed up for, and sometimes already paid for, that it has not yet done.",
+"say": "Backlog means work customers have signed up for, and sometimes already paid for, that it has not yet done.",
+"t0": 649.451,
+"dur": 6.988
 },
 {
 "p": 46,
 "s": 2,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Cards IN SPACEX'S FILINGS: WORK AHEAD and CUSTOMERS SIGNED UP: NOT YET DONE; stamps SOME ALREADY PAID FOR and BACKLOG; then the backlog bars, 31 DEC 2025 $28.4B -> 30 SEP 2026 $63.0B, 2.2x (OUR SUM); a box ABOUT 67% EXPECTED AS REVENUE WITHIN A YEAR; then NEW ORDERS IN Q3 2026: 3 NASA CREW MISSIONS, 18 NATIONAL SECURITY LAUNCHES, and A CONTRACT TO LAND A PAYLOAD ON THE MOON WITH STARSHIP, lit as the voice names it (an order, never drawn as a landing); Starfall left out (no filing explains it). Not drawn now, kept here because they are R14 items (big contracts; each needs a readable beat of its own, or a spoken line): $14.1B OF CLOUD CONTRACTS SIGNED IN Q2 2026 (c96); STARSHIELD: OVER $6B OF MULTI-YEAR US GOVERNMENT CONTRACTS, Q2 2026 (c149). Source: SpaceX 10-Q Q3 2026; Q3 2026 release; our sum (the two R14 boxes: Q2 2026 release).",
-"text": "SpaceX calls this its backlog.",
-"say": "SpaceX calls this its backlog.",
-"t0": 600.333,
-"dur": 3.04
+"text": "This backlog grew from 28.4 billion dollars at the end of 2025 to 63 billion nine months later.",
+"say": "This backlog grew from twenty-eight point four billion dollars at the end of twenty twenty-five to sixty-three billion nine months later.",
+"t0": 656.439,
+"dur": 7.724
 },
 {
 "p": 46,
 "s": 3,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Cards IN SPACEX'S FILINGS: WORK AHEAD and CUSTOMERS SIGNED UP: NOT YET DONE; stamps SOME ALREADY PAID FOR and BACKLOG; then the backlog bars, 31 DEC 2025 $28.4B -> 30 SEP 2026 $63.0B, 2.2x (OUR SUM); a box ABOUT 67% EXPECTED AS REVENUE WITHIN A YEAR; then NEW ORDERS IN Q3 2026: 3 NASA CREW MISSIONS, 18 NATIONAL SECURITY LAUNCHES, and A CONTRACT TO LAND A PAYLOAD ON THE MOON WITH STARSHIP, lit as the voice names it (an order, never drawn as a landing); Starfall left out (no filing explains it). Not drawn now, kept here because they are R14 items (big contracts; each needs a readable beat of its own, or a spoken line): $14.1B OF CLOUD CONTRACTS SIGNED IN Q2 2026 (c96); STARSHIELD: OVER $6B OF MULTI-YEAR US GOVERNMENT CONTRACTS, Q2 2026 (c149). Source: SpaceX 10-Q Q3 2026; Q3 2026 release; our sum (the two R14 boxes: Q2 2026 release).",
-"text": "This backlog grew from 28.4 billion dollars at the end of 2025 to 63 billion nine months later.",
-"say": "This backlog grew from twenty-eight point four billion dollars at the end of twenty twenty-five to sixty-three billion nine months later.",
-"t0": 603.373,
-"dur": 7.475
+"text": "About two thirds of it, SpaceX expects, will count as sales within twelve months.",
+"say": "About two thirds of it, SpaceX expects, will count as sales within twelve months.",
+"t0": 664.163,
+"dur": 5.149
 },
 {
 "p": 46,
 "s": 4,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Cards IN SPACEX'S FILINGS: WORK AHEAD and CUSTOMERS SIGNED UP: NOT YET DONE; stamps SOME ALREADY PAID FOR and BACKLOG; then the backlog bars, 31 DEC 2025 $28.4B -> 30 SEP 2026 $63.0B, 2.2x (OUR SUM); a box ABOUT 67% EXPECTED AS REVENUE WITHIN A YEAR; then NEW ORDERS IN Q3 2026: 3 NASA CREW MISSIONS, 18 NATIONAL SECURITY LAUNCHES, and A CONTRACT TO LAND A PAYLOAD ON THE MOON WITH STARSHIP, lit as the voice names it (an order, never drawn as a landing); Starfall left out (no filing explains it). Not drawn now, kept here because they are R14 items (big contracts; each needs a readable beat of its own, or a spoken line): $14.1B OF CLOUD CONTRACTS SIGNED IN Q2 2026 (c96); STARSHIELD: OVER $6B OF MULTI-YEAR US GOVERNMENT CONTRACTS, Q2 2026 (c149). Source: SpaceX 10-Q Q3 2026; Q3 2026 release; our sum (the two R14 boxes: Q2 2026 release).",
-"text": "Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship.",
-"say": "Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship.",
-"t0": 610.848,
-"dur": 6.952
+"text": "Much of the coming year's sales is already signed.",
+"say": "Much of the coming year's sales is already signed.",
+"t0": 669.312,
+"dur": 3.31
+},
+{
+"p": 46,
+"s": 5,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin SALES ALREADY LINED UP; a definition card, BACKLOG: SIGNED BY CUSTOMERS, NOT YET DONE (SOME ALREADY PAID); bars 31 DEC 2025 $28.4B -> 30 SEP 2026 $63.0B, 2.2x (OUR SUM); then a ruler of quarterly sales beside it, $63.0B = ABOUT 4 QUARTERS OF SALES AT THE Q3 RATE ($14.6B), stamp OUR ARITHMETIC; box ABOUT 67% EXPECTED AS SALES WITHIN A YEAR; then NEW ORDERS IN Q3 2026: 3 NASA CREW MISSIONS, 18 NATIONAL SECURITY LAUNCHES, and A CONTRACT TO LAND A PAYLOAD ON THE MOON WITH STARSHIP, lit as the voice names it (an order, never drawn as a landing); MEANS line on screen: \"MEANS: MUCH OF NEXT YEAR'S SALES ALREADY SIGNED\"; the ruler reads ABOUT A YEAR OF SALES AT THE Q3 PACE. Source: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4 (11 Jun 2026); our sums.",
+"text": "Among its new orders in the third quarter was a contract to land cargo on the Moon with Starship.",
+"say": "Among its new orders in the third quarter was a contract to land cargo on the Moon with Starship.",
+"t0": 672.622,
+"dur": 6.988
 },
 {
 "p": 47,
@@ -1026,7 +1106,7 @@
 "vis": "Starship lifting off; kin STARSHIP: 2025 RESEARCH BILL, then STARSHIP, THIRD QUARTER OF 2026; stamp FIRST ORBITAL FLIGHT; tag STARLINK V3 ON BOARD: 26 SATELLITES; small print STARLINK V3 (PLAN): UP TO 60 PER STARSHIP LAUNCH; stamp SPACEX SAYS: FIRST REVENUE MISSION; small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE (the 99% cost aim is not drawn). Source: SpaceX Q3 2026 release; 424B4.",
 "text": "For the rockets, the filings point to Starship, the rocket whose research cost so much in 2025.",
 "say": "For the rockets, the filings point to Starship, the rocket whose research cost so much in twenty twenty-five.",
-"t0": 617.8,
+"t0": 679.61,
 "dur": 6.19
 },
 {
@@ -1034,10 +1114,10 @@
 "s": 1,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "Starship lifting off; kin STARSHIP: 2025 RESEARCH BILL, then STARSHIP, THIRD QUARTER OF 2026; stamp FIRST ORBITAL FLIGHT; tag STARLINK V3 ON BOARD: 26 SATELLITES; small print STARLINK V3 (PLAN): UP TO 60 PER STARSHIP LAUNCH; stamp SPACEX SAYS: FIRST REVENUE MISSION; small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE (the 99% cost aim is not drawn). Source: SpaceX Q3 2026 release; 424B4.",
-"text": "Starship made its first orbital flight in that same quarter, carrying a new generation of Starlink satellites.",
-"say": "Starship made its first orbital flight in that same quarter, carrying a new generation of Starlink satellites.",
-"t0": 623.99,
-"dur": 5.815
+"text": "Starship made its first orbital flight in the third quarter of 2026, carrying 26 Starlink satellites of a new generation.",
+"say": "Starship made its first orbital flight in the third quarter of twenty twenty-six, carrying twenty-six Starlink satellites of a new generation.",
+"t0": 685.8,
+"dur": 7.685
 },
 {
 "p": 47,
@@ -1046,7 +1126,7 @@
 "vis": "Starship lifting off; kin STARSHIP: 2025 RESEARCH BILL, then STARSHIP, THIRD QUARTER OF 2026; stamp FIRST ORBITAL FLIGHT; tag STARLINK V3 ON BOARD: 26 SATELLITES; small print STARLINK V3 (PLAN): UP TO 60 PER STARSHIP LAUNCH; stamp SPACEX SAYS: FIRST REVENUE MISSION; small print STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE (the 99% cost aim is not drawn). Source: SpaceX Q3 2026 release; 424B4.",
 "text": "According to SpaceX, that was also Starship's first mission to bring in revenue.",
 "say": "According to SpaceX, that was also Starship's first mission to bring in revenue.",
-"t0": 629.805,
+"t0": 693.485,
 "dur": 5.155
 },
 {
@@ -1054,60 +1134,140 @@
 "s": 0,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "A spaceport drawn on a coastline; tag STARBASE, LOUISIANA, FIRST LAUNCH TARGETED 2029. Source: SpaceX Q3 2026 release.",
-"text": "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029.",
-"say": "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for twenty twenty-nine.",
-"t0": 634.96,
-"dur": 10.099
+"text": "SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029.",
+"say": "SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for twenty twenty-nine.",
+"t0": 698.64,
+"dur": 8.46
+},
+{
+"p": 48,
+"s": 1,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "A spaceport drawn on a coastline; kin STARBASE, LOUISIANA (PLAN); stamp DESIGNED FOR THOUSANDS OF FLIGHTS A YEAR; tag FIRST LAUNCH TARGETED: 2029; then kin WHAT IS BEING BUILT: STARLINK; a drawn Starship fairing opening on a stack of satellites, card STARLINK V3 (PLAN): UP TO 60 PER STARSHIP LAUNCH; small print ALSO: GROUND STATIONS. Source: SpaceX Q3 2026 release; 424B4.",
+"text": "For Starlink, building means more of those new satellites and the ground stations that talk to them.",
+"say": "For Starlink, building means more of those new satellites and the ground stations that talk to them.",
+"t0": 707.1,
+"dur": 6.253
+},
+{
+"p": 48,
+"s": 2,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "A spaceport drawn on a coastline; kin STARBASE, LOUISIANA (PLAN); stamp DESIGNED FOR THOUSANDS OF FLIGHTS A YEAR; tag FIRST LAUNCH TARGETED: 2029; then kin WHAT IS BEING BUILT: STARLINK; a drawn Starship fairing opening on a stack of satellites, card STARLINK V3 (PLAN): UP TO 60 PER STARSHIP LAUNCH; small print ALSO: GROUND STATIONS. Source: SpaceX Q3 2026 release; 424B4.",
+"text": "Each Starship launch, SpaceX expects, will carry up to 60 of those satellites.",
+"say": "Each Starship launch, SpaceX expects, will carry up to sixty of those satellites.",
+"t0": 713.353,
+"dur": 4.781
 },
 {
 "p": 49,
 "s": 0,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "A drawn data-centre hall; kin COMPUTING POWER ON THE GROUND; card NAMEPLATE COMPUTE, 30 SEP 2026: 1.7 GIGAWATTS, small print SPACEX'S COUNT; UP FROM 0.6 GW A YEAR EARLIER; with the lease sentence, a box GPU EQUIPMENT LEASE, 1 DEC 2026: UP TO $51.3B, FROM AN APOLLO-MANAGED ENTITY, AT AN AVERAGE RATE OF ABOUT 8.28%, IT BUYS IT, THEN LEASES IT TO SPACEX (never \"chip\": beside Terafab it reads as chip-making); with the Terafab sentence (since draft 3t; a step of its own), a box TERAFAB, WITH TESLA (MAR 2026) AND INTEL (APR 2026): A PLAN; AT THE SHARE SALE, JUNE 2026: PROJECTS NOT YET DETERMINED, and small print TEXAS ANNOUNCED A FIRST PHASE, 6 AUG 2026: MORE THAN $16.8B (dated, so it does not contradict the voice's June); then, in orbit, a satellite drawn in dashed lines, a plan and not a result, kin IN ORBIT: A PLAN, stamp FURTHER OUT; then the quote card, stamp SPACEX'S OWN WORDS, a strip from 2026 to 2028 and the stamp AS EARLY AS 2028. Source: SpaceX 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release; Texas Governor, 6 Aug 2026.",
-"text": "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX reported 1.7 gigawatts of nameplate computing capacity.",
-"say": "For AI, much of the money goes into computing power on the ground, and by the end of September twenty twenty-six, SpaceX reported one point seven gigawatts of nameplate computing capacity.",
-"t0": 645.059,
-"dur": 10.78
+"text": "For AI, building means data centres full of chips, counted in gigawatts of power.",
+"say": "For AI, building means data centres full of chips, counted in gigawatts of power.",
+"t0": 718.134,
+"dur": 5.149
 },
 {
 "p": 49,
 "s": 1,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "A drawn data-centre hall; kin COMPUTING POWER ON THE GROUND; card NAMEPLATE COMPUTE, 30 SEP 2026: 1.7 GIGAWATTS, small print SPACEX'S COUNT; UP FROM 0.6 GW A YEAR EARLIER; with the lease sentence, a box GPU EQUIPMENT LEASE, 1 DEC 2026: UP TO $51.3B, FROM AN APOLLO-MANAGED ENTITY, AT AN AVERAGE RATE OF ABOUT 8.28%, IT BUYS IT, THEN LEASES IT TO SPACEX (never \"chip\": beside Terafab it reads as chip-making); with the Terafab sentence (since draft 3t; a step of its own), a box TERAFAB, WITH TESLA (MAR 2026) AND INTEL (APR 2026): A PLAN; AT THE SHARE SALE, JUNE 2026: PROJECTS NOT YET DETERMINED, and small print TEXAS ANNOUNCED A FIRST PHASE, 6 AUG 2026: MORE THAN $16.8B (dated, so it does not contradict the voice's June); then, in orbit, a satellite drawn in dashed lines, a plan and not a result, kin IN ORBIT: A PLAN, stamp FURTHER OUT; then the quote card, stamp SPACEX'S OWN WORDS, a strip from 2026 to 2028 and the stamp AS EARLY AS 2028. Source: SpaceX 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release; Texas Governor, 6 Aug 2026.",
-"text": "Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX.",
-"say": "Since then, an entity managed by an Apollo affiliate has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment and lease it to SpaceX.",
-"t0": 655.839,
-"dur": 9.61
+"text": "SpaceX reported 1.7 gigawatts of computing capacity by the end of September 2026, up from 0.6 gigawatts a year earlier.",
+"say": "SpaceX reported one point seven gigawatts of computing capacity by the end of September twenty twenty-six, up from point six gigawatts a year earlier.",
+"t0": 723.283,
+"dur": 8.827
 },
 {
 "p": 49,
 "s": 2,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "A drawn data-centre hall; kin COMPUTING POWER ON THE GROUND; card NAMEPLATE COMPUTE, 30 SEP 2026: 1.7 GIGAWATTS, small print SPACEX'S COUNT; UP FROM 0.6 GW A YEAR EARLIER; with the lease sentence, a box GPU EQUIPMENT LEASE, 1 DEC 2026: UP TO $51.3B, FROM AN APOLLO-MANAGED ENTITY, AT AN AVERAGE RATE OF ABOUT 8.28%, IT BUYS IT, THEN LEASES IT TO SPACEX (never \"chip\": beside Terafab it reads as chip-making); with the Terafab sentence (since draft 3t; a step of its own), a box TERAFAB, WITH TESLA (MAR 2026) AND INTEL (APR 2026): A PLAN; AT THE SHARE SALE, JUNE 2026: PROJECTS NOT YET DETERMINED, and small print TEXAS ANNOUNCED A FIRST PHASE, 6 AUG 2026: MORE THAN $16.8B (dated, so it does not contradict the voice's June); then, in orbit, a satellite drawn in dashed lines, a plan and not a result, kin IN ORBIT: A PLAN, stamp FURTHER OUT; then the quote card, stamp SPACEX'S OWN WORDS, a strip from 2026 to 2028 and the stamp AS EARLY AS 2028. Source: SpaceX 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release; Texas Governor, 6 Aug 2026.",
-"text": "When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided.",
-"say": "When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided.",
-"t0": 665.449,
-"dur": 7.805
+"text": "Within a year, its computing power had nearly tripled.",
+"say": "Within a year, its computing power had nearly tripled.",
+"t0": 732.11,
+"dur": 3.31
 },
 {
 "p": 49,
 "s": 3,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "A drawn data-centre hall; kin COMPUTING POWER ON THE GROUND; card NAMEPLATE COMPUTE, 30 SEP 2026: 1.7 GIGAWATTS, small print SPACEX'S COUNT; UP FROM 0.6 GW A YEAR EARLIER; with the lease sentence, a box GPU EQUIPMENT LEASE, 1 DEC 2026: UP TO $51.3B, FROM AN APOLLO-MANAGED ENTITY, AT AN AVERAGE RATE OF ABOUT 8.28%, IT BUYS IT, THEN LEASES IT TO SPACEX (never \"chip\": beside Terafab it reads as chip-making); with the Terafab sentence (since draft 3t; a step of its own), a box TERAFAB, WITH TESLA (MAR 2026) AND INTEL (APR 2026): A PLAN; AT THE SHARE SALE, JUNE 2026: PROJECTS NOT YET DETERMINED, and small print TEXAS ANNOUNCED A FIRST PHASE, 6 AUG 2026: MORE THAN $16.8B (dated, so it does not contradict the voice's June); then, in orbit, a satellite drawn in dashed lines, a plan and not a result, kin IN ORBIT: A PLAN, stamp FURTHER OUT; then the quote card, stamp SPACEX'S OWN WORDS, a strip from 2026 to 2028 and the stamp AS EARLY AS 2028. Source: SpaceX 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release; Texas Governor, 6 Aug 2026.",
-"text": "Further out, SpaceX wants to put AI computers on satellites.",
-"say": "Further out, SpaceX wants to put AI computers on satellites.",
-"t0": 673.254,
-"dur": 3.86
+"text": "Since then, an investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI computing equipment.",
+"say": "Since then, an investment vehicle linked to the firm Apollo Global Management has agreed to buy up to about fifty-one point three billion dollars of AI computing equipment.",
+"t0": 735.42,
+"dur": 10.299
 },
 {
 "p": 49,
 "s": 4,
 "sec": "Chapter 6: What SpaceX says it is building",
 "vis": "A drawn data-centre hall; kin COMPUTING POWER ON THE GROUND; card NAMEPLATE COMPUTE, 30 SEP 2026: 1.7 GIGAWATTS, small print SPACEX'S COUNT; UP FROM 0.6 GW A YEAR EARLIER; with the lease sentence, a box GPU EQUIPMENT LEASE, 1 DEC 2026: UP TO $51.3B, FROM AN APOLLO-MANAGED ENTITY, AT AN AVERAGE RATE OF ABOUT 8.28%, IT BUYS IT, THEN LEASES IT TO SPACEX (never \"chip\": beside Terafab it reads as chip-making); with the Terafab sentence (since draft 3t; a step of its own), a box TERAFAB, WITH TESLA (MAR 2026) AND INTEL (APR 2026): A PLAN; AT THE SHARE SALE, JUNE 2026: PROJECTS NOT YET DETERMINED, and small print TEXAS ANNOUNCED A FIRST PHASE, 6 AUG 2026: MORE THAN $16.8B (dated, so it does not contradict the voice's June); then, in orbit, a satellite drawn in dashed lines, a plan and not a result, kin IN ORBIT: A PLAN, stamp FURTHER OUT; then the quote card, stamp SPACEX'S OWN WORDS, a strip from 2026 to 2028 and the stamp AS EARLY AS 2028. Source: SpaceX 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026); Q3 2026 release; Texas Governor, 6 Aug 2026.",
+"text": "Afterwards it will lease that equipment to SpaceX.",
+"say": "Afterwards it will lease that equipment to SpaceX.",
+"t0": 745.719,
+"dur": 2.942
+},
+{
+"p": 49,
+"s": 5,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin WHAT IS BEING BUILT: AI; a drawn data-centre hall; card COMPUTING POWER, 30 SEP 2026: 1.7 GIGAWATTS, UP FROM 0.6 GW A YEAR EARLIER, small print SPACEX'S COUNT, IN GIGAWATTS OF POWER; then a flow diagram, AN APOLLO-MANAGED ENTITY BUYS THE EQUIPMENT (UP TO $51.3B, 1 DEC 2026) -> LEASES IT TO SPACEX -> SPACEX PAYS RENT OVER ABOUT 5 YEARS, small print AVERAGE RATE ABOUT 8.28%, stamp NOT ALL PAID AT ONCE; then kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL (424B4, JUN 2026); then a satellite drawn in dashed lines over the Earth, ORBITAL AI COMPUTE SATELLITE: A PLAN, the quote card with the stamp SPACEX'S OWN WORDS and a strip from 2026 to 2028 marked AS EARLY AS 2028; last, the recap table ROCKETS | STARLINK | AI with BUILDING SPEND, Q3 2026: $1.6B | $1.5B | $16.4B and each column's projects (STARSHIP, LOUISIANA / V3 SATELLITES / DATA CENTRES, LEASED COMPUTERS, CHIPS, ORBIT), the AI column lit BY FAR THE MOST; MEANS line on screen: \"MEANS: RENT, NOT ALL THE CASH AT ONCE\"; MEANS line on screen: \"MEANS: MOST OF THE MONEY GOES TO AI\"; the lease panel's flow box reads APOLLO GLOBAL MANAGEMENT (INVESTMENT FIRM): AN ENTITY IT MANAGES BUYS THE EQUIPMENT, and a box RENT OVER ABOUT 5 YEARS, INTEREST INCLUDED; with the gigawatt line, a tag ABOUT 2.8x IN A YEAR, OUR ARITHMETIC (c173); with the Terafab Texas line, a card TEXAS, AUG 2026: TERAFAB FIRST PHASE, MORE THAN $16.8B (c92, Texas Governor's release) and the MEANS line \"MEANS: THE CHIP PLAN BECAME A PROJECT\". Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).",
+"text": "Rent on it runs over about five years, interest included, so less comes out of the cash pile straight away.",
+"say": "Rent on it runs over about five years, interest included, so less comes out of the cash pile straight away.",
+"t0": 748.661,
+"dur": 7.356
+},
+{
+"p": 49,
+"s": 6,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin WHAT IS BEING BUILT: AI; a drawn data-centre hall; card COMPUTING POWER, 30 SEP 2026: 1.7 GIGAWATTS, UP FROM 0.6 GW A YEAR EARLIER, small print SPACEX'S COUNT, IN GIGAWATTS OF POWER; then a flow diagram, AN APOLLO-MANAGED ENTITY BUYS THE EQUIPMENT (UP TO $51.3B, 1 DEC 2026) -> LEASES IT TO SPACEX -> SPACEX PAYS RENT OVER ABOUT 5 YEARS, small print AVERAGE RATE ABOUT 8.28%, stamp NOT ALL PAID AT ONCE; then kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL (424B4, JUN 2026); then a satellite drawn in dashed lines over the Earth, ORBITAL AI COMPUTE SATELLITE: A PLAN, the quote card with the stamp SPACEX'S OWN WORDS and a strip from 2026 to 2028 marked AS EARLY AS 2028; last, the recap table ROCKETS | STARLINK | AI with BUILDING SPEND, Q3 2026: $1.6B | $1.5B | $16.4B and each column's projects (STARSHIP, LOUISIANA / V3 SATELLITES / DATA CENTRES, LEASED COMPUTERS, CHIPS, ORBIT), the AI column lit BY FAR THE MOST; MEANS line on screen: \"MEANS: RENT, NOT ALL THE CASH AT ONCE\"; MEANS line on screen: \"MEANS: MOST OF THE MONEY GOES TO AI\"; the lease panel's flow box reads APOLLO GLOBAL MANAGEMENT (INVESTMENT FIRM): AN ENTITY IT MANAGES BUYS THE EQUIPMENT, and a box RENT OVER ABOUT 5 YEARS, INTEREST INCLUDED; with the gigawatt line, a tag ABOUT 2.8x IN A YEAR, OUR ARITHMETIC (c173); with the Terafab Texas line, a card TEXAS, AUG 2026: TERAFAB FIRST PHASE, MORE THAN $16.8B (c92, Texas Governor's release) and the MEANS line \"MEANS: THE CHIP PLAN BECAME A PROJECT\". Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).",
+"text": "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel.",
+"say": "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel.",
+"t0": 756.017,
+"dur": 5.149
+},
+{
+"p": 49,
+"s": 7,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin WHAT IS BEING BUILT: AI; a drawn data-centre hall; card COMPUTING POWER, 30 SEP 2026: 1.7 GIGAWATTS, UP FROM 0.6 GW A YEAR EARLIER, small print SPACEX'S COUNT, IN GIGAWATTS OF POWER; then a flow diagram, AN APOLLO-MANAGED ENTITY BUYS THE EQUIPMENT (UP TO $51.3B, 1 DEC 2026) -> LEASES IT TO SPACEX -> SPACEX PAYS RENT OVER ABOUT 5 YEARS, small print AVERAGE RATE ABOUT 8.28%, stamp NOT ALL PAID AT ONCE; then kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL (424B4, JUN 2026); then a satellite drawn in dashed lines over the Earth, ORBITAL AI COMPUTE SATELLITE: A PLAN, the quote card with the stamp SPACEX'S OWN WORDS and a strip from 2026 to 2028 marked AS EARLY AS 2028; last, the recap table ROCKETS | STARLINK | AI with BUILDING SPEND, Q3 2026: $1.6B | $1.5B | $16.4B and each column's projects (STARSHIP, LOUISIANA / V3 SATELLITES / DATA CENTRES, LEASED COMPUTERS, CHIPS, ORBIT), the AI column lit BY FAR THE MOST; MEANS line on screen: \"MEANS: RENT, NOT ALL THE CASH AT ONCE\"; MEANS line on screen: \"MEANS: MOST OF THE MONEY GOES TO AI\"; the lease panel's flow box reads APOLLO GLOBAL MANAGEMENT (INVESTMENT FIRM): AN ENTITY IT MANAGES BUYS THE EQUIPMENT, and a box RENT OVER ABOUT 5 YEARS, INTEREST INCLUDED; with the gigawatt line, a tag ABOUT 2.8x IN A YEAR, OUR ARITHMETIC (c173); with the Terafab Texas line, a card TEXAS, AUG 2026: TERAFAB FIRST PHASE, MORE THAN $16.8B (c92, Texas Governor's release) and the MEANS line \"MEANS: THE CHIP PLAN BECAME A PROJECT\". Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).",
+"text": "In August 2026, Texas announced its first phase, a project of more than 16.8 billion dollars, so the chip plan had become real.",
+"say": "In August twenty twenty-six, Texas announced its first phase, a project of more than sixteen point eight billion dollars, so the chip plan had become real.",
+"t0": 761.166,
+"dur": 9.563
+},
+{
+"p": 49,
+"s": 8,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin WHAT IS BEING BUILT: AI; a drawn data-centre hall; card COMPUTING POWER, 30 SEP 2026: 1.7 GIGAWATTS, UP FROM 0.6 GW A YEAR EARLIER, small print SPACEX'S COUNT, IN GIGAWATTS OF POWER; then a flow diagram, AN APOLLO-MANAGED ENTITY BUYS THE EQUIPMENT (UP TO $51.3B, 1 DEC 2026) -> LEASES IT TO SPACEX -> SPACEX PAYS RENT OVER ABOUT 5 YEARS, small print AVERAGE RATE ABOUT 8.28%, stamp NOT ALL PAID AT ONCE; then kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL (424B4, JUN 2026); then a satellite drawn in dashed lines over the Earth, ORBITAL AI COMPUTE SATELLITE: A PLAN, the quote card with the stamp SPACEX'S OWN WORDS and a strip from 2026 to 2028 marked AS EARLY AS 2028; last, the recap table ROCKETS | STARLINK | AI with BUILDING SPEND, Q3 2026: $1.6B | $1.5B | $16.4B and each column's projects (STARSHIP, LOUISIANA / V3 SATELLITES / DATA CENTRES, LEASED COMPUTERS, CHIPS, ORBIT), the AI column lit BY FAR THE MOST; MEANS line on screen: \"MEANS: RENT, NOT ALL THE CASH AT ONCE\"; MEANS line on screen: \"MEANS: MOST OF THE MONEY GOES TO AI\"; the lease panel's flow box reads APOLLO GLOBAL MANAGEMENT (INVESTMENT FIRM): AN ENTITY IT MANAGES BUYS THE EQUIPMENT, and a box RENT OVER ABOUT 5 YEARS, INTEREST INCLUDED; with the gigawatt line, a tag ABOUT 2.8x IN A YEAR, OUR ARITHMETIC (c173); with the Terafab Texas line, a card TEXAS, AUG 2026: TERAFAB FIRST PHASE, MORE THAN $16.8B (c92, Texas Governor's release) and the MEANS line \"MEANS: THE CHIP PLAN BECAME A PROJECT\". Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).",
+"text": "Further out, SpaceX wants to put AI computers on satellites in orbit.",
+"say": "Further out, SpaceX wants to put AI computers on satellites in orbit.",
+"t0": 770.729,
+"dur": 4.414
+},
+{
+"p": 49,
+"s": 9,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin WHAT IS BEING BUILT: AI; a drawn data-centre hall; card COMPUTING POWER, 30 SEP 2026: 1.7 GIGAWATTS, UP FROM 0.6 GW A YEAR EARLIER, small print SPACEX'S COUNT, IN GIGAWATTS OF POWER; then a flow diagram, AN APOLLO-MANAGED ENTITY BUYS THE EQUIPMENT (UP TO $51.3B, 1 DEC 2026) -> LEASES IT TO SPACEX -> SPACEX PAYS RENT OVER ABOUT 5 YEARS, small print AVERAGE RATE ABOUT 8.28%, stamp NOT ALL PAID AT ONCE; then kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL (424B4, JUN 2026); then a satellite drawn in dashed lines over the Earth, ORBITAL AI COMPUTE SATELLITE: A PLAN, the quote card with the stamp SPACEX'S OWN WORDS and a strip from 2026 to 2028 marked AS EARLY AS 2028; last, the recap table ROCKETS | STARLINK | AI with BUILDING SPEND, Q3 2026: $1.6B | $1.5B | $16.4B and each column's projects (STARSHIP, LOUISIANA / V3 SATELLITES / DATA CENTRES, LEASED COMPUTERS, CHIPS, ORBIT), the AI column lit BY FAR THE MOST; MEANS line on screen: \"MEANS: RENT, NOT ALL THE CASH AT ONCE\"; MEANS line on screen: \"MEANS: MOST OF THE MONEY GOES TO AI\"; the lease panel's flow box reads APOLLO GLOBAL MANAGEMENT (INVESTMENT FIRM): AN ENTITY IT MANAGES BUYS THE EQUIPMENT, and a box RENT OVER ABOUT 5 YEARS, INTEREST INCLUDED; with the gigawatt line, a tag ABOUT 2.8x IN A YEAR, OUR ARITHMETIC (c173); with the Terafab Texas line, a card TEXAS, AUG 2026: TERAFAB FIRST PHASE, MORE THAN $16.8B (c92, Texas Governor's release) and the MEANS line \"MEANS: THE CHIP PLAN BECAME A PROJECT\". Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).",
 "text": "In the words of its prospectus, \"We expect to begin deploying our orbital AI compute satellites as early as 2028\".",
 "say": "In the words of its prospectus, We expect to begin deploying our orbital AI compute satellites as early as twenty twenty-eight.",
-"t0": 677.114,
-"dur": 8.04
+"t0": 775.143,
+"dur": 7.724
+},
+{
+"p": 49,
+"s": 10,
+"sec": "Chapter 6: What SpaceX says it is building",
+"vis": "Kin WHAT IS BEING BUILT: AI; a drawn data-centre hall; card COMPUTING POWER, 30 SEP 2026: 1.7 GIGAWATTS, UP FROM 0.6 GW A YEAR EARLIER, small print SPACEX'S COUNT, IN GIGAWATTS OF POWER; then a flow diagram, AN APOLLO-MANAGED ENTITY BUYS THE EQUIPMENT (UP TO $51.3B, 1 DEC 2026) -> LEASES IT TO SPACEX -> SPACEX PAYS RENT OVER ABOUT 5 YEARS, small print AVERAGE RATE ABOUT 8.28%, stamp NOT ALL PAID AT ONCE; then kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL (424B4, JUN 2026); then a satellite drawn in dashed lines over the Earth, ORBITAL AI COMPUTE SATELLITE: A PLAN, the quote card with the stamp SPACEX'S OWN WORDS and a strip from 2026 to 2028 marked AS EARLY AS 2028; last, the recap table ROCKETS | STARLINK | AI with BUILDING SPEND, Q3 2026: $1.6B | $1.5B | $16.4B and each column's projects (STARSHIP, LOUISIANA / V3 SATELLITES / DATA CENTRES, LEASED COMPUTERS, CHIPS, ORBIT), the AI column lit BY FAR THE MOST; MEANS line on screen: \"MEANS: RENT, NOT ALL THE CASH AT ONCE\"; MEANS line on screen: \"MEANS: MOST OF THE MONEY GOES TO AI\"; the lease panel's flow box reads APOLLO GLOBAL MANAGEMENT (INVESTMENT FIRM): AN ENTITY IT MANAGES BUYS THE EQUIPMENT, and a box RENT OVER ABOUT 5 YEARS, INTEREST INCLUDED; with the gigawatt line, a tag ABOUT 2.8x IN A YEAR, OUR ARITHMETIC (c173); with the Terafab Texas line, a card TEXAS, AUG 2026: TERAFAB FIRST PHASE, MORE THAN $16.8B (c92, Texas Governor's release) and the MEANS line \"MEANS: THE CHIP PLAN BECAME A PROJECT\". Source: SpaceX Q3 2026 release; 424B4 (11 Jun 2026); 8-K 1 Dec 2026 (filed 4 Dec 2026).",
+"text": "Rockets, satellites and computers are where the money is going, and AI takes by far the most.",
+"say": "Rockets, satellites and computers are where the money is going, and AI takes by far the most.",
+"t0": 782.867,
+"dur": 6.253
 },
 {
 "p": 50,
@@ -1116,7 +1276,7 @@
 "vis": "Chapter card 7; STARLINK OPERATING PROFIT, JULY TO SEPTEMBER: $1.2B (Q3 2025), then $2.4B (Q3 2026); stamp IN THE SAME FILINGS; then a box, AI BUSINESS: +$431M, FIRST OPERATING PROFIT IN SPACEX'S PUBLISHED FIGURES (the backlog's 2.2x is not drawn here). Source: SpaceX Q3 2026 release; 10-Q.",
 "text": "There is good news in the same filings, too.",
 "say": "There is good news in the same filings, too.",
-"t0": 685.154,
+"t0": 789.12,
 "dur": 2.38
 },
 {
@@ -1124,10 +1284,10 @@
 "s": 1,
 "sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Chapter card 7; STARLINK OPERATING PROFIT, JULY TO SEPTEMBER: $1.2B (Q3 2025), then $2.4B (Q3 2026); stamp IN THE SAME FILINGS; then a box, AI BUSINESS: +$431M, FIRST OPERATING PROFIT IN SPACEX'S PUBLISHED FIGURES (the backlog's 2.2x is not drawn here). Source: SpaceX Q3 2026 release; 10-Q.",
-"text": "Starlink's profit in the third quarter was well above a year earlier.",
-"say": "Starlink's profit in the third quarter was well above a year earlier.",
-"t0": 687.534,
-"dur": 3.94
+"text": "Starlink's operating profit in the third quarter was about double a year earlier.",
+"say": "Starlink's operating profit in the third quarter was about double a year earlier.",
+"t0": 791.5,
+"dur": 3.903
 },
 {
 "p": 50,
@@ -1136,8 +1296,18 @@
 "vis": "Chapter card 7; STARLINK OPERATING PROFIT, JULY TO SEPTEMBER: $1.2B (Q3 2025), then $2.4B (Q3 2026); stamp IN THE SAME FILINGS; then a box, AI BUSINESS: +$431M, FIRST OPERATING PROFIT IN SPACEX'S PUBLISHED FIGURES (the backlog's 2.2x is not drawn here). Source: SpaceX Q3 2026 release; 10-Q.",
 "text": "And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
 "say": "And in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published.",
-"t0": 691.474,
+"t0": 795.403,
 "dur": 7.527
+},
+{
+"p": 50,
+"s": 3,
+"sec": "Chapter 7: Good news, then what could go wrong",
+"vis": "Chapter card 7, on plain paper; then the chart STARLINK OPERATING PROFIT, JULY TO SEPTEMBER: $1.2B (Q3 2025), and the stamp IN THE SAME FILINGS; then $2.4B (Q3 2026) beside it; then a box, AI BUSINESS: +$431M, FIRST OPERATING PROFIT IN SPACEX'S PUBLISHED FIGURES (the backlog's 2.2x is not drawn here); the Q3 2026 Starlink bar carries the tag ABOUT 2x, OUR ARITHMETIC; MEANS line \"MEANS: STARLINK GROWING; AI COVERED ITS COSTS FOR ONE QUARTER\". Source: SpaceX Q3 2026 release; 10-Q.",
+"text": "So the business that pays for the others was still growing, and the biggest spender had, for one quarter, covered its own running costs.",
+"say": "So the business that pays for the others was still growing, and the biggest spender had, for one quarter, covered its own running costs.",
+"t0": 802.93,
+"dur": 7.205
 },
 {
 "p": 51,
@@ -1146,7 +1316,7 @@
 "vis": "The 10-Q's page (SPACEX 10-Q, Q3 2026, CONCENTRATION OF RISK) with a red margin line; stamp WHAT COULD GO WRONG; then a faceless silhouette with a question mark (ours, not a person) and the card CUSTOMER B (THE FILING'S LABEL), NOT NAMED, A CUSTOMER OF THE AI BUSINESS: 34.5% OF SPACEX'S REVENUE, JULY TO SEPTEMBER 2026. Source: SpaceX 10-Q Q3 2026, Concentration of risk.",
 "text": "They also set out what could go wrong.",
 "say": "They also set out what could go wrong.",
-"t0": 699.001,
+"t0": 810.135,
 "dur": 2.615
 },
 {
@@ -1154,40 +1324,40 @@
 "s": 1,
 "sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "The 10-Q's page (SPACEX 10-Q, Q3 2026, CONCENTRATION OF RISK) with a red margin line; stamp WHAT COULD GO WRONG; then a faceless silhouette with a question mark (ours, not a person) and the card CUSTOMER B (THE FILING'S LABEL), NOT NAMED, A CUSTOMER OF THE AI BUSINESS: 34.5% OF SPACEX'S REVENUE, JULY TO SEPTEMBER 2026. Source: SpaceX 10-Q Q3 2026, Concentration of risk.",
-"text": "One customer of the AI business accounted for 34.5 percent of SpaceX's revenue in that quarter.",
-"say": "One customer of the AI business accounted for thirty-four point five percent of SpaceX's revenue in that quarter.",
-"t0": 701.616,
-"dur": 6.436
+"text": "One customer of the AI business, unnamed in the filing, accounted for 34.5 percent of SpaceX's sales in that quarter.",
+"say": "One customer of the AI business, unnamed in the filing, accounted for thirty-four point five percent of SpaceX's sales in that quarter.",
+"t0": 812.75,
+"dur": 7.191
+},
+{
+"p": 51,
+"s": 2,
+"sec": "Chapter 7: Good news, then what could go wrong",
+"vis": "The 10-Q's page (SPACEX 10-Q, Q3 2026, CONCENTRATION OF RISK) with a red margin line; stamp WHAT COULD GO WRONG; then, under the title ONE CUSTOMER, JULY TO SEPTEMBER 2026, a faceless silhouette with a question mark (ours, not a person) and the card CUSTOMER B (THE FILING'S LABEL), NOT NAMED, A CUSTOMER OF THE AI BUSINESS: 34.5% OF SPACEX'S REVENUE, JULY TO SEPTEMBER 2026; the Analyst, worried; MEANS line on screen: \"MEANS: A THIRD OF SALES FROM ONE CUSTOMER\". Source: SpaceX 10-Q Q3 2026, Concentration of risk.",
+"text": "If that one customer left, about a third of the company's sales would go with it.",
+"say": "If that one customer left, about a third of the company's sales would go with it.",
+"t0": 819.941,
+"dur": 5.23
 },
 {
 "p": 52,
 "s": 0,
 "sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "The prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, COVER PAGE AND RISK FACTORS) with the name card ELON MUSK, AT THE SHARE SALE (JUNE 2026): CEO, CHIEF TECHNICAL OFFICER, CHAIRMAN; no drawn person (R6); then a pie, PROSPECTUS: VOTES AFTER THE SHARE SALE (ABOUT): MUSK'S SHARE OF THE VOTES 82.3%, ALL OTHER HOLDERS: 17.7% (our complement of 82.3%); then the risk factor's first words on a plate. Source: SpaceX 424B4, cover page and Risk Factors.",
-"text": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board.",
-"say": "At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board.",
-"t0": 708.052,
-"dur": 7.35
+"text": "The prospectus said that once the shares were sold, Musk, SpaceX's chief executive, would control about 82 percent of the shareholder votes, enough to decide them on his own.",
+"say": "The prospectus said that once the shares were sold, Musk, SpaceX's chief executive, would control about eighty-two percent of the shareholder votes, enough to decide them on his own.",
+"t0": 825.171,
+"dur": 10.666
 },
 {
 "p": 52,
 "s": 1,
 "sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "The prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, COVER PAGE AND RISK FACTORS) with the name card ELON MUSK, AT THE SHARE SALE (JUNE 2026): CEO, CHIEF TECHNICAL OFFICER, CHAIRMAN; no drawn person (R6); then a pie, PROSPECTUS: VOTES AFTER THE SHARE SALE (ABOUT): MUSK'S SHARE OF THE VOTES 82.3%, ALL OTHER HOLDERS: 17.7% (our complement of 82.3%); then the risk factor's first words on a plate. Source: SpaceX 424B4, cover page and Risk Factors.",
-"text": "The prospectus said that once the shares were sold, he would hold about 82.3 percent of the votes.",
-"say": "The prospectus said that once the shares were sold, he would hold about eighty-two point three percent of the votes.",
-"t0": 715.402,
-"dur": 5.72
-},
-{
-"p": 52,
-"s": 2,
-"sec": "Chapter 7: Good news, then what could go wrong",
-"vis": "The prospectus page (SPACEX 424B4 PROSPECTUS, 11 JUN 2026, COVER PAGE AND RISK FACTORS) with the name card ELON MUSK, AT THE SHARE SALE (JUNE 2026): CEO, CHIEF TECHNICAL OFFICER, CHAIRMAN; no drawn person (R6); then a pie, PROSPECTUS: VOTES AFTER THE SHARE SALE (ABOUT): MUSK'S SHARE OF THE VOTES 82.3%, ALL OTHER HOLDERS: 17.7% (our complement of 82.3%); then the risk factor's first words on a plate. Source: SpaceX 424B4, cover page and Risk Factors.",
 "text": "Elsewhere it lists the company's dependence on him as a risk.",
 "say": "Elsewhere it lists the company's dependence on him as a risk.",
-"t0": 721.122,
-"dur": 3.762
+"t0": 835.837,
+"dur": 4.046
 },
 {
 "p": 53,
@@ -1196,7 +1366,7 @@
 "vis": "Stamp TWO SOFTER SPOTS; launch bars, LAUNCHES IN THE THIRD QUARTER: Q3 2025, 44 / Q3 2026, 35; then three bars, STARLINK'S MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026); no subscriber line (the voice says the subscribers grew, with no figure). Source: SpaceX Q3 2026 release.",
 "text": "Two softer spots show up in the latest results.",
 "say": "Two softer spots show up in the latest results.",
-"t0": 724.885,
+"t0": 839.884,
 "dur": 2.72
 },
 {
@@ -1206,7 +1376,7 @@
 "vis": "Stamp TWO SOFTER SPOTS; launch bars, LAUNCHES IN THE THIRD QUARTER: Q3 2025, 44 / Q3 2026, 35; then three bars, STARLINK'S MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026); no subscriber line (the voice says the subscribers grew, with no figure). Source: SpaceX Q3 2026 release.",
 "text": "SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025.",
 "say": "SpaceX made thirty-five launches in the third quarter of twenty twenty-six, down from forty-four in the same quarter of twenty twenty-five.",
-"t0": 727.605,
+"t0": 842.604,
 "dur": 6.92
 },
 {
@@ -1216,7 +1386,7 @@
 "vis": "Stamp TWO SOFTER SPOTS; launch bars, LAUNCHES IN THE THIRD QUARTER: Q3 2025, 44 / Q3 2026, 35; then three bars, STARLINK'S MONTHLY REVENUE PER CONSUMER SUBSCRIBER: $83 (Q3 2025), $66 (Q2 2026), $69 (Q3 2026); no subscriber line (the voice says the subscribers grew, with no figure). Source: SpaceX Q3 2026 release.",
 "text": "And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
 "say": "And while Starlink kept adding consumer subscribers, each one paid less on average than a year before.",
-"t0": 734.524,
+"t0": 849.523,
 "dur": 5.943
 },
 {
@@ -1224,30 +1394,40 @@
 "s": 0,
 "sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "The 10-Q's page (SPACEX 10-Q, Q3 2026, MANAGEMENT'S DISCUSSION AND ANALYSIS); kin 20 OCTOBER 2026; tag SPECIAL COMMITTEE: SPACEX + TESLA?; stamp A POSSIBLE COMBINATION. Source: SpaceX 10-Q, Q3 2026, MD&A.",
-"text": "Then, on 20 October 2026, SpaceX announced that its board had set up a special committee to look at combining with Tesla.",
-"say": "Then, on the twentieth of October twenty twenty-six, SpaceX announced that its board had set up a special committee to look at combining with Tesla.",
-"t0": 740.467,
-"dur": 8.722
+"text": "Then, on 20 October 2026, SpaceX said its board had set up a special committee to look at combining with Tesla.",
+"say": "Then, on the twentieth of October twenty twenty-six, SpaceX said its board had set up a special committee to look at combining with Tesla.",
+"t0": 855.466,
+"dur": 8.827
+},
+{
+"p": 54,
+"s": 1,
+"sec": "Chapter 7: Good news, then what could go wrong",
+"vis": "The 10-Q's page (SPACEX 10-Q, Q3 2026, MANAGEMENT'S DISCUSSION AND ANALYSIS); kin 20 OCTOBER 2026; tag SPECIAL COMMITTEE: SPACEX + TESLA?; stamp A POSSIBLE COMBINATION; small print under TESLA: ELECTRIC CARS; MUSK IS ALSO ITS CHIEF EXECUTIVE (c171). Source: SpaceX 10-Q, Q3 2026, MD&A.",
+"text": "Tesla is the electric-car maker Musk also runs.",
+"say": "Tesla is the electric-car maker Musk also runs.",
+"t0": 864.293,
+"dur": 2.942
 },
 {
 "p": 55,
 "s": 0,
 "sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Plain paper; the 8-K's words on a quote card, \"the parties were unable to reach agreement on price and other terms\" (SPACEX 8-K, 7 DEC 2026); kin 7 DECEMBER 2026; stamp COMMITTEE DISSOLVED; card SPACEX SAYS: STAND-ALONE STRATEGY CONTINUES (the lock-up's last release is not drawn). Source: SpaceX 8-K, 7 Dec 2026.",
-"text": "On 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\".",
-"say": "On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms.",
-"t0": 749.189,
-"dur": 7.4
+"text": "But on 7 December 2026, SpaceX said the two sides were \"unable to reach agreement on price and other terms\".",
+"say": "But on the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreement on price and other terms.",
+"t0": 867.235,
+"dur": 8.46
 },
 {
 "p": 55,
 "s": 1,
 "sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Plain paper; the 8-K's words on a quote card, \"the parties were unable to reach agreement on price and other terms\" (SPACEX 8-K, 7 DEC 2026); kin 7 DECEMBER 2026; stamp COMMITTEE DISSOLVED; card SPACEX SAYS: STAND-ALONE STRATEGY CONTINUES (the lock-up's last release is not drawn). Source: SpaceX 8-K, 7 Dec 2026.",
-"text": "Afterwards its board dissolved the committee, and the company said it would carry on with its stand-alone strategy.",
-"say": "Afterwards its board dissolved the committee, and the company said it would carry on with its stand-alone strategy.",
-"t0": 756.589,
-"dur": 5.744
+"text": "Going forward, it would carry on as a separate company.",
+"say": "Going forward, it would carry on as a separate company.",
+"t0": 875.695,
+"dur": 3.678
 },
 {
 "p": 56,
@@ -1256,7 +1436,7 @@
 "vis": "Stepping stones again; kin THREE QUESTIONS THE FILINGS LEAVE OPEN; cards QUESTION 1: WHO IS CUSTOMER B? / QUESTION 2: HOW IS THE SHARE-SALE MONEY SPLIT? / QUESTION 3: WHICH TERMS, BEYOND PRICE, STOPPED A TESLA COMBINATION? (no small print). Source: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026); 8-K 7 Dec 2026.",
 "text": "The filings leave three questions open.",
 "say": "The filings leave three questions open.",
-"t0": 762.333,
+"t0": 879.373,
 "dur": 2.46
 },
 {
@@ -1264,10 +1444,20 @@
 "s": 1,
 "sec": "Chapter 7: Good news, then what could go wrong",
 "vis": "Stepping stones again; kin THREE QUESTIONS THE FILINGS LEAVE OPEN; cards QUESTION 1: WHO IS CUSTOMER B? / QUESTION 2: HOW IS THE SHARE-SALE MONEY SPLIT? / QUESTION 3: WHICH TERMS, BEYOND PRICE, STOPPED A TESLA COMBINATION? (no small print). Source: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026); 8-K 7 Dec 2026.",
-"text": "They don't say who that one customer is, how the money from the share sale will be split, or which terms, beyond price, the two sides could not agree on.",
-"say": "They don't say who that one customer is, how the money from the share sale will be split, or which terms, beyond price, the two sides could not agree on.",
-"t0": 764.793,
-"dur": 10.415
+"text": "They don't say who that one customer is, or which terms, beyond price, the two sides could not agree on.",
+"say": "They don't say who that one customer is, or which terms, beyond price, the two sides could not agree on.",
+"t0": 881.833,
+"dur": 8.2
+},
+{
+"p": 56,
+"s": 2,
+"sec": "Chapter 7: Good news, then what could go wrong",
+"vis": "Stepping stones again; kin THREE QUESTIONS THE FILINGS LEAVE OPEN; cards QUESTION 1: WHO IS CUSTOMER B? / QUESTION 2: HOW IS THE SHARE-SALE MONEY SPLIT? / QUESTION 3: WHICH TERMS, BEYOND PRICE, STOPPED A TESLA COMBINATION? (no small print). Source: SpaceX 10-Q Q3 2026; 424B4 (11 Jun 2026); 8-K 7 Dec 2026.",
+"text": "Nor do they say how the share-sale money will be split between AI, launch and satellites.",
+"say": "Nor do they say how the share-sale money will be split between AI, launch and satellites.",
+"t0": 890.033,
+"dur": 6.56
 },
 {
 "p": 57,
@@ -1276,7 +1466,7 @@
 "vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "So who has paid for SpaceX?",
 "say": "So who has paid for SpaceX?",
-"t0": 775.208,
+"t0": 896.593,
 "dur": 2.08
 },
 {
@@ -1286,7 +1476,7 @@
 "vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery.",
 "say": "First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery.",
-"t0": 777.288,
+"t0": 898.673,
 "dur": 7.026
 },
 {
@@ -1294,10 +1484,10 @@
 "s": 2,
 "sec": "Payoff",
 "vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
-"text": "After that came the millions paying for Starlink.",
-"say": "After that came the millions paying for Starlink.",
-"t0": 784.315,
-"dur": 3.16
+"text": "After that came the millions of people paying for Starlink.",
+"say": "After that came the millions of people paying for Starlink.",
+"t0": 905.7,
+"dur": 3.387
 },
 {
 "p": 57,
@@ -1306,7 +1496,7 @@
 "vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "Since June 2026, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds.",
 "say": "Since June twenty twenty-six, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds.",
-"t0": 787.475,
+"t0": 909.087,
 "dur": 7.49
 },
 {
@@ -1314,40 +1504,40 @@
 "s": 4,
 "sec": "Payoff",
 "vis": "A staircase of four steps lights in turn: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, and the stamp OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
+"text": "For its AI computers, an Apollo-linked investor is buying the equipment.",
+"say": "For its AI computers, an Apollo-linked investor is buying the equipment.",
+"t0": 916.577,
+"dur": 3.726
+},
+{
+"p": 57,
+"s": 5,
+"sec": "Payoff",
+"vis": "A staircase of four steps lights in turn, under the kin SO WHO HAS PAID FOR SPACEX: PRIVATE MONEY, FROM 2002 / NASA, MILESTONES, DELIVERIES (with the stamp PRIVATE MONEY, THEN NASA) / STARLINK CUSTOMERS, EVERY MONTH / SHARE AND BOND BUYERS, FROM JUNE 2026, with the stamp BONDS: $25B, 26 JUN 2026; then the third quarter's pair, $19.6B BUILDING against $9.6B CASH FROM THE BUSINESS (OUR SUM), GAP ABOUT $10B, JUL-SEP 2026, with the stamps BUILDING RAN AHEAD OF CASH FROM THE BUSINESS and OUR READING: THE SHARE SALE PAYS THE DIFFERENCE. Source: SEC filing index; NASA SP-2014-617; SpaceX Q3 2026 release; 10-Qs for Q2 and Q3 2026; 8-K 26 Jun 2026; our sums.",
 "text": "With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference.",
 "say": "With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference.",
-"t0": 794.965,
-"dur": 8.985
+"t0": 920.303,
+"dur": 9.822
 },
 {
 "p": 58,
 "s": 0,
 "sec": "Payoff",
 "vis": "A blank wall-calendar page; kin FOUR THINGS COME NEXT; card NEXT QUARTERLY RESULTS: DATE NOT YET ANNOUNCED, stamp COMES FIRST; then card FIRST HALF OF 2027: AIRWAVES DEAL FOR STARLINK MOBILE, stamp EXPECTED TO CLOSE. Source: SpaceX Q3 2026 release.",
-"text": "Four things come next.",
-"say": "Four things come next.",
-"t0": 803.949,
-"dur": 1.68
+"text": "Three things will show whether that can last.",
+"say": "Three things will show whether that can last.",
+"t0": 930.124,
+"dur": 2.942
 },
 {
 "p": 58,
 "s": 1,
 "sec": "Payoff",
 "vis": "A blank wall-calendar page; kin FOUR THINGS COME NEXT; card NEXT QUARTERLY RESULTS: DATE NOT YET ANNOUNCED, stamp COMES FIRST; then card FIRST HALF OF 2027: AIRWAVES DEAL FOR STARLINK MOBILE, stamp EXPECTED TO CLOSE. Source: SpaceX Q3 2026 release.",
-"text": "SpaceX's next quarterly results come first, though it has not yet announced their date.",
-"say": "SpaceX's next quarterly results come first, though it has not yet announced their date.",
-"t0": 805.629,
-"dur": 5.27
-},
-{
-"p": 58,
-"s": 2,
-"sec": "Payoff",
-"vis": "A blank wall-calendar page; kin FOUR THINGS COME NEXT; card NEXT QUARTERLY RESULTS: DATE NOT YET ANNOUNCED, stamp COMES FIRST; then card FIRST HALF OF 2027: AIRWAVES DEAL FOR STARLINK MOBILE, stamp EXPECTED TO CLOSE. Source: SpaceX Q3 2026 release.",
-"text": "After those, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service.",
-"say": "After those, in the first half of twenty twenty-seven, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service.",
-"t0": 810.899,
-"dur": 8.309
+"text": "SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.",
+"say": "SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.",
+"t0": 933.066,
+"dur": 6.621
 },
 {
 "p": 59,
@@ -1356,47 +1546,77 @@
 "vis": "Padlocked share certificates (drawn); card 12 JUNE 2027: MUSK'S SHARES LEAVE THE LOCK-UP; stamp LOCK-UP ENDS. Source: SpaceX 424B4, Shares Eligible for Future Sale.",
 "text": "On 12 June 2027, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end.",
 "say": "On the twelfth of June twenty twenty-seven, the lock-up on Musk's own shares, the agreement that has kept them from being sold, comes to an end.",
-"t0": 819.208,
+"t0": 939.687,
 "dur": 8.893
+},
+{
+"p": 59,
+"s": 1,
+"sec": "Payoff",
+"vis": "Padlocked share certificates (drawn); card 12 JUNE 2027: MUSK'S SHARES LEAVE THE LOCK-UP; stamp LOCK-UP ENDS; tag AFTER IT: FREE TO SELL. Source: SpaceX 424B4, Shares Eligible for Future Sale.",
+"text": "After that, he is free to sell some of them.",
+"say": "After that, he is free to sell some of them.",
+"t0": 948.58,
+"dur": 3.42
 },
 {
 "p": 60,
 "s": 0,
 "sec": "Payoff",
 "vis": "A radio tower in a field (drawn); card BY 30 NOV 2027 (SPACEX'S ASSUMPTION): ECHOSTAR AIRWAVES PURCHASE; tags ECHOSTAR DEBT PAID OFF: UP TO $8.5B and IN SPACEX SHARES: ABOUT $11.1B (no total on the card: its $19.6B would echo the hook's different $19.6B, M9; the agreement and FCC dates are not drawn). Source: SpaceX 10-Q Q3 2026, Spectrum Transaction.",
-"text": "Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.",
-"say": "Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.",
-"t0": 828.101,
-"dur": 10.143
+"text": "And during 2027, SpaceX plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones.",
+"say": "And during twenty twenty-seven, SpaceX plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones.",
+"t0": 952.0,
+"dur": 8.092
+},
+{
+"p": 60,
+"s": 1,
+"sec": "Payoff",
+"vis": "A radio tower in a field (drawn); card AIRWAVES = RADIO FREQUENCIES TO REACH PHONES; then two cards: FIRST HALF OF 2027: AIRWAVES DEAL FOR STARLINK MOBILE, EXPECTED TO CLOSE (c95), and BY 30 NOV 2027 (SPACEX'S ASSUMPTION): ECHOSTAR AIRWAVES PURCHASE, tags ECHOSTAR DEBT PAID OFF: UP TO $8.5B and IN SPACEX SHARES: ABOUT $11.1B (c142, c143; no total on the card: its $19.6B would echo the hook's different $19.6B, M9); then the question card WHO PAYS NEXT?. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.",
+"text": "Payment for one of them will be mostly in SpaceX shares rather than cash.",
+"say": "Payment for one of them will be mostly in SpaceX shares rather than cash.",
+"t0": 960.092,
+"dur": 5.149
+},
+{
+"p": 60,
+"s": 2,
+"sec": "Payoff",
+"vis": "A radio tower in a field (drawn); card AIRWAVES = RADIO FREQUENCIES TO REACH PHONES; then two cards: FIRST HALF OF 2027: AIRWAVES DEAL FOR STARLINK MOBILE, EXPECTED TO CLOSE (c95), and BY 30 NOV 2027 (SPACEX'S ASSUMPTION): ECHOSTAR AIRWAVES PURCHASE, tags ECHOSTAR DEBT PAID OFF: UP TO $8.5B and IN SPACEX SHARES: ABOUT $11.1B (c142, c143; no total on the card: its $19.6B would echo the hook's different $19.6B, M9); then the question card WHO PAYS NEXT?. Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Spectrum Transaction.",
+"text": "Each of those will show who is paying for SpaceX next.",
+"say": "Each of those will show who is paying for SpaceX next.",
+"t0": 965.241,
+"dur": 4.046
 },
 {
 "p": 61,
 "s": 0,
 "sec": "Close",
 "vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the end card with the card YOUR TURN: WHICH TURN SURPRISED YOU MOST? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
-"text": "Every figure in this video comes from a dated source shown on screen, and most of them come from SpaceX's own filings.",
-"say": "Every figure in this video comes from a dated source shown on screen, and most of them come from SpaceX's own filings.",
-"t0": 838.244,
-"dur": 7.505
+"text": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings.",
+"say": "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings.",
+"t0": 969.287,
+"dur": 6.253
 },
 {
 "p": 61,
 "s": 1,
 "sec": "Close",
 "vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the end card with the card YOUR TURN: WHICH TURN SURPRISED YOU MOST? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
-"text": "Which turn in SpaceX's story surprised you most, the failed launches, Starlink or the spending on AI?",
-"say": "Which turn in SpaceX's story surprised you most, the failed launches, Starlink or the spending on AI?",
-"t0": 845.749,
-"dur": 7.095
+"text": "This video is for education only, not investment advice.",
+"say": "This video is for education only, not investment advice.",
+"t0": 975.54,
+"dur": 3.31
 },
 {
 "p": 61,
 "s": 2,
 "sec": "Close",
 "vis": "First picture, for the first sentence: NASA's 2006 words on the left (NASA'S HISTORY OF THE 2006 DEAL), the prospectus's 2026 words on the right (SPACEX PROSPECTUS, 2026), no comment (the card that closed the Payoff until draft 3r). Then, for the other two sentences, the end card with the card YOUR TURN: WHICH TURN SURPRISED YOU MOST? and the stamp THANKS FOR WATCHING; no next video is named. Held 15-20 s. Source: NASA SP-2014-617, chapter 5 (2014); SpaceX 424B4, Use of Proceeds (11 Jun 2026).",
-"text": "This video is for education only, not investment advice.",
-"say": "This video is for education only, not investment advice.",
-"t0": 852.844,
-"dur": 4.316
+"text": "Who do you think will pay for SpaceX's next step?",
+"say": "Who do you think will pay for SpaceX's next step?",
+"t0": 978.85,
+"dur": 3.678
 }
 ]
