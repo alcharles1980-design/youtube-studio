@@ -1,0 +1,1827 @@
+{
+  "kind": "cold",
+  "key": "scorecard",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3x",
+  "round": 9,
+  "scored_rounds_before": 8,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_scorecard_draft3x.md",
+  "prompt": "pipeline/qa/cold_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: ceece67433fc",
+    "Claims sha: 5446164a8534",
+    "Revision: 33188b7",
+    "Claims blob: 7196eb2952133ed50b9ec63944b9a48e0f8b6d2c",
+    "Spoken sha: 8c40a0e0fbeb",
+    "Screen sha: 1a9b7e6ef16a",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-19_cold_3x/content/2026-12-17-spacex-filings-story",
+  "script_sha": "ceece67433fc",
+  "script_blob": "0df7696ef920c8f85db7cf91f631e4e39b2c30c1",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_ai_tells_cold_draft3x_round9.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_fact_diff_cold_draft3x_round9.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "33188b7a0bccab08305a0b78d49266395a92ed58",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_doc_0.jpg": [
+      " M",
+      "00d652c9e65e80e6"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_doc_1.jpg": [
+      " M",
+      "ac2bc5331f33ef51"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_doc_2.jpg": [
+      " M",
+      "ca3ff894e8731eec"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_doc_3.jpg": [
+      " M",
+      "d30abb4d22430fe5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_doc_4.jpg": [
+      " M",
+      "2e5684fb8c00dbaa"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_doc_5.jpg": [
+      " M",
+      "e1d663fb2a8aea94"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_p31_note1_0.jpg": [
+      " M",
+      "84bac34f01345458"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payslip_0.jpg": [
+      " M",
+      "6131a23af9133d33"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_doc_0.jpg": [
+      " M",
+      "11b778a20837f079"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_doc_1.jpg": [
+      " M",
+      "e6a5737def67fbbf"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_doc_2.jpg": [
+      " M",
+      "1a212042619b761c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_doc_3.jpg": [
+      " M",
+      "e0aa010fa98d9bb4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_doc_4.jpg": [
+      " M",
+      "c5ea551e0b5d3672"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_doc_5.jpg": [
+      " M",
+      "864c86a570cba42b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_p31_note1_0.jpg": [
+      " M",
+      "8fd398edcffe8d7a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payslip_0.jpg": [
+      " M",
+      "89031760d906b177"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/charts.py": [
+      " M",
+      "0e538e878b462f6d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/spec.py": [
+      " M",
+      "f051cc80703fb762"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_ai_tells_cold_draft3x_round9.txt": [
+      "??",
+      "5b17b08b2c59cf7f"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_fact_diff_cold_draft3x_round9.txt": [
+      "??",
+      "a97c16a852d22ea0"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/old_script_9b74f22ba5.md": [
+      "??",
+      "adb0e92ee9c6d719"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_ai_sources_0.jpg": [
+      "??",
+      "48d205eb99026317"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_ai_sources_1.jpg": [
+      "??",
+      "c2bdfc22c8f5bdbc"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_ai_sources_2.jpg": [
+      "??",
+      "4b004392dd979da4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_ai_sources_3.jpg": [
+      "??",
+      "7c571ade5a12fe28"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_aisank_0.jpg": [
+      "??",
+      "3b0755483489ff51"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_aisank_1.jpg": [
+      "??",
+      "8ba038a910d42779"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_alone_0.jpg": [
+      "??",
+      "44a9e149d03ff3df"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_anthropic_0.jpg": [
+      "??",
+      "6c6c155192762b8d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_anthropic_1.jpg": [
+      "??",
+      "049ac02a8c92141d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_ask_0.jpg": [
+      "??",
+      "0555a1fe423eed6f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_ask_1.jpg": [
+      "??",
+      "dcd0f00ed2e6eca4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_backlog_def_0.jpg": [
+      "??",
+      "1122ed29fe5453e9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_balance_0.jpg": [
+      "??",
+      "9010076a4bb17955"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_balance_1.jpg": [
+      "??",
+      "d2c723139abfb1a8"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_berth_0.jpg": [
+      "??",
+      "299d3b3da2f756db"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_berth_1.jpg": [
+      "??",
+      "dadd92d3e4517d2b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_bonds_0.jpg": [
+      "??",
+      "412c71df39e3dce3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_bonds_1.jpg": [
+      "??",
+      "8a2368485917082b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_bondsheld_0.jpg": [
+      "??",
+      "447a8899df5ef002"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_bondsheld_1.jpg": [
+      "??",
+      "c620dbb4c7b26fb2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_bridge_0.jpg": [
+      "??",
+      "f837eeb0908551ca"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_bridge_1.jpg": [
+      "??",
+      "baa3ece50ddcb509"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_bridge_2.jpg": [
+      "??",
+      "7a63c68184881c1f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_build_def_0.jpg": [
+      "??",
+      "4063bd785a459f42"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_build_def_1.jpg": [
+      "??",
+      "52944fd86d15b3f3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_build_def_2.jpg": [
+      "??",
+      "60535a8399c77c7d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cagr_0.jpg": [
+      "??",
+      "81bc09647555a8ea"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cagr_1.jpg": [
+      "??",
+      "55acae237e232623"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cagr_2.jpg": [
+      "??",
+      "2a89fa57dd195e50"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cantcover_0.jpg": [
+      "??",
+      "29ef44d42640769d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cargo_0.jpg": [
+      "??",
+      "1e87a605b5602d3f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cargo_1.jpg": [
+      "??",
+      "41dc1303053648c2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cargo_2.jpg": [
+      "??",
+      "53d6106dc049df5b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_carried_0.jpg": [
+      "??",
+      "6c5783b4bcddf40a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_carried_1.jpg": [
+      "??",
+      "dc2a0cd406a2046e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_carry_0.jpg": [
+      "??",
+      "58ab0d858aceeb0d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_carry_1.jpg": [
+      "??",
+      "ad98ff26e7b682e9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cash_more_0.jpg": [
+      "??",
+      "6b4ce71d9f809e10"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cashnote_0.jpg": [
+      "??",
+      "bf4ccb63bfa0f64c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cashnote_1.jpg": [
+      "??",
+      "1b0d079f7d2fab2b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_committee_0.jpg": [
+      "??",
+      "44d19986167efb4d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_committee_1.jpg": [
+      "??",
+      "c0c6874c612f0b23"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_committee_2.jpg": [
+      "??",
+      "deea13706bd15cb2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_constellation_0.jpg": [
+      "??",
+      "30d28b6b82bd52aa"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_customers_0.jpg": [
+      "??",
+      "3315e78f077f1988"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_customers_1.jpg": [
+      "??",
+      "a045cbb908c3157c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_customers_2.jpg": [
+      "??",
+      "dacc9fbec8064886"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_customers_3.jpg": [
+      "??",
+      "786b490ed53ab81c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_dissolved_0.jpg": [
+      "??",
+      "776ab18425ac1ae4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_dissolved_1.jpg": [
+      "??",
+      "170dd5c910fe74e2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_dissolved_2.jpg": [
+      "??",
+      "b30712cb62866153"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_f1a_0.jpg": [
+      "??",
+      "790a791775450441"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_f1a_1.jpg": [
+      "??",
+      "3c3a7d627ee5257e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_f1a_2.jpg": [
+      "??",
+      "ecb20a4c4705a024"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_f9first_0.jpg": [
+      "??",
+      "9de391451a7b9703"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_flight_0.jpg": [
+      "??",
+      "7b13c12c6f627244"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_flight_1.jpg": [
+      "??",
+      "f81d07b483f52e57"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_flight_2.jpg": [
+      "??",
+      "8e5ffacefcf6124b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_founded_0.jpg": [
+      "??",
+      "54b53cdfe890fc35"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_fromhere_0.jpg": [
+      "??",
+      "7a6961ec5cd400bb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_growth_0.jpg": [
+      "??",
+      "8d7894869df36d96"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_growth_1.jpg": [
+      "??",
+      "28afe22fed945c9b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_growth_2.jpg": [
+      "??",
+      "cf63bf1eca4d21ad"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_gw_0.jpg": [
+      "??",
+      "d9eb4575916317f3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_gw_1.jpg": [
+      "??",
+      "42e6678b7f25bedb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_gw_2.jpg": [
+      "??",
+      "2814b5a797b9d2df"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_hardest_0.jpg": [
+      "??",
+      "75bb873718388098"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_hardest_1.jpg": [
+      "??",
+      "211db6ace477d8f8"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_incr_0.jpg": [
+      "??",
+      "5f04dd0addc33db9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_landed_0.jpg": [
+      "??",
+      "9e50d93f284b285f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_landed_1.jpg": [
+      "??",
+      "583cdcbf6e94f9b4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_landing_0.jpg": [
+      "??",
+      "0bbade7aed760d0c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_launch_share_0.jpg": [
+      "??",
+      "ee4c87a07568947d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_launch_share_1.jpg": [
+      "??",
+      "70114b2f16d334fb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_launch_share_2.jpg": [
+      "??",
+      "27f4faf0503aadfe"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_lead3_0.jpg": [
+      "??",
+      "a4dfc60c6119af4e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_lead3_1.jpg": [
+      "??",
+      "56056d3da9329451"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_lead3_2.jpg": [
+      "??",
+      "f07f636ca193e55c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_lease_0.jpg": [
+      "??",
+      "770809c3b061befc"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_lease_1.jpg": [
+      "??",
+      "3e93a75f580f8edc"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_lease_2.jpg": [
+      "??",
+      "a8994735558d894e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_louisiana_0.jpg": [
+      "??",
+      "6bfa05c485d1c301"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_louisiana_1.jpg": [
+      "??",
+      "000e0a51bc1fe834"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_louisiana_2.jpg": [
+      "??",
+      "b261d19b98f24cb3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_merge_0.jpg": [
+      "??",
+      "247c149dcf8fb420"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_merge_1.jpg": [
+      "??",
+      "2965411c53d61e3d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_merge_2.jpg": [
+      "??",
+      "5a711fa07ed03c13"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_nasa06_0.jpg": [
+      "??",
+      "afe13250fb3a5548"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_nasa06_1.jpg": [
+      "??",
+      "1c8066e795f70b4e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_nasa06_2.jpg": [
+      "??",
+      "ff2dd9fc751a2a61"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_next4_0.jpg": [
+      "??",
+      "4e24bf32b4998642"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_next4_1.jpg": [
+      "??",
+      "82c4436462a4beee"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_next4_2.jpg": [
+      "??",
+      "afb6b12a1acbd664"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_next4_3.jpg": [
+      "??",
+      "987d9d2002a677dd"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_notsame_0.jpg": [
+      "??",
+      "65ec4029ccf51da4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_notsame_1.jpg": [
+      "??",
+      "560a68fe30a19e76"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_onethird_0.jpg": [
+      "??",
+      "93b36274ab30f211"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_onlystar_0.jpg": [
+      "??",
+      "246cba144ff93513"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_opdef_0.jpg": [
+      "??",
+      "4b799b116f6c8478"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_opdef_1.jpg": [
+      "??",
+      "19c227f212adb9bf"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_opdef_2.jpg": [
+      "??",
+      "3f6f9436aed15843"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payhow_0.jpg": [
+      "??",
+      "d0e64dd11d734faf"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payhow_1.jpg": [
+      "??",
+      "6ff38885797f910d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payrest_0.jpg": [
+      "??",
+      "8927e17b0a3a2a28"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_pile_0.jpg": [
+      "??",
+      "e0de5f9fd32cdb37"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_prosp_flow_0.jpg": [
+      "??",
+      "1787e518c9082433"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_prosp_flow_1.jpg": [
+      "??",
+      "089765367bef73d4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_prosp_flow_2.jpg": [
+      "??",
+      "da9b325675afc4bb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_prospectus_0.jpg": [
+      "??",
+      "d7ec4c903fc87dd5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_pulling_0.jpg": [
+      "??",
+      "2ecc16b535855ecc"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_pulling_1.jpg": [
+      "??",
+      "79a631c4b5afe650"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_purpose_0.jpg": [
+      "??",
+      "09b703960cb87423"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_purpose_1.jpg": [
+      "??",
+      "a89fd529229ea3c4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_quarters_0.jpg": [
+      "??",
+      "13b814ea3ea845fb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_quarters_1.jpg": [
+      "??",
+      "68012290b302ceb2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reading_0.jpg": [
+      "??",
+      "170b5eaa5941b15c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reading_1.jpg": [
+      "??",
+      "0db7bd51db02db9f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_recast_0.jpg": [
+      "??",
+      "db61695bd0221f4c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_rentout_0.jpg": [
+      "??",
+      "a13fe9aeaf2df7af"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_rentout_1.jpg": [
+      "??",
+      "4821e0263d371fea"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_rentout_2.jpg": [
+      "??",
+      "fad269500d8e2a88"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_rest_0.jpg": [
+      "??",
+      "ccca399fe426e919"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_rest_1.jpg": [
+      "??",
+      "c4809e6a45be9537"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reuse_how_0.jpg": [
+      "??",
+      "ee40bb7d6e266a7e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reuse_how_1.jpg": [
+      "??",
+      "fd646885d72b108f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reuse_how_2.jpg": [
+      "??",
+      "76491b5c1e5b461f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_roll_0.jpg": [
+      "??",
+      "75b1ca33cc93da25"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_roll_1.jpg": [
+      "??",
+      "888445a347d4ae42"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sales3_0.jpg": [
+      "??",
+      "a9c0b203c61c88c0"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sales3_1.jpg": [
+      "??",
+      "06cdceab5febb73a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sales3_2.jpg": [
+      "??",
+      "419a0755e9f3a63b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sales3_3.jpg": [
+      "??",
+      "1247089b8d4a5d7d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sec_0.jpg": [
+      "??",
+      "6d21a5b7692e815f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sep_0.jpg": [
+      "??",
+      "58d09803f48e85f7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sep_1.jpg": [
+      "??",
+      "36d8ab5330be33e3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sep_2.jpg": [
+      "??",
+      "de01b17d99747247"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_shares_0.jpg": [
+      "??",
+      "7c8c9e5b0f94b1be"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_shares_1.jpg": [
+      "??",
+      "9e41fad40eb0b583"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_shares_2.jpg": [
+      "??",
+      "2ca7038052c20445"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_shotwell_0.jpg": [
+      "??",
+      "04fe82d50bcd34ad"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_shrink_0.jpg": [
+      "??",
+      "b7eab80ef964fa80"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_silicon_0.jpg": [
+      "??",
+      "a75d5628a58d61ac"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_silicon_1.jpg": [
+      "??",
+      "2183ebbf5a4882a3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_silicon_2.jpg": [
+      "??",
+      "a2c40c164b125552"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_starlink_what_0.jpg": [
+      "??",
+      "85d3c5c6385df86f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_starlink_what_1.jpg": [
+      "??",
+      "3961c5562fb0860a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_starlink_what_2.jpg": [
+      "??",
+      "3cd3949dc0aaae8a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_starship_0.jpg": [
+      "??",
+      "01988713bdec702f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_starship_1.jpg": [
+      "??",
+      "55fc2c9177b2175d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_start_0.jpg": [
+      "??",
+      "8a7b5bf70ed79a72"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_start_1.jpg": [
+      "??",
+      "88e49dcd8a2e10a0"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_steady_0.jpg": [
+      "??",
+      "991b285d433fafdb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_steady_1.jpg": [
+      "??",
+      "6e33912b598b2ec6"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_steady_2.jpg": [
+      "??",
+      "c784883aba4de616"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_steps_0.jpg": [
+      "??",
+      "35ed1dcc204dfac5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_steps_1.jpg": [
+      "??",
+      "985ff8b7f939663d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_steps_2.jpg": [
+      "??",
+      "daeed285f54d5b35"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_struggle_0.jpg": [
+      "??",
+      "85f9ff4efd81f63a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sub_vs_launch_0.jpg": [
+      "??",
+      "fa2f40ddd385398b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_sub_vs_launch_1.jpg": [
+      "??",
+      "88b904d87c42343a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tally_0.jpg": [
+      "??",
+      "e151ddf5130a9fa0"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tally_1.jpg": [
+      "??",
+      "a0a2d7f49c74acd5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tally_2.jpg": [
+      "??",
+      "4da92d9f2624b735"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tbl_0.jpg": [
+      "??",
+      "2bed04fa067ac094"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tbl_1.jpg": [
+      "??",
+      "633a9ab0b46067f3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tbl_2.jpg": [
+      "??",
+      "bc075909ef59eb97"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tbl_3.jpg": [
+      "??",
+      "990c7a4013902917"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_terafab_0.jpg": [
+      "??",
+      "21a1913a678bc49b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_terafab_1.jpg": [
+      "??",
+      "df2c9e8fc0df3331"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_thennow_0.jpg": [
+      "??",
+      "8e6b1a696d7acfd5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_thennow_1.jpg": [
+      "??",
+      "536c5374c43d7f4b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_0.jpg": [
+      "??",
+      "5e916d883ad35da4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_1.jpg": [
+      "??",
+      "41841dd69c515b53"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_2.jpg": [
+      "??",
+      "49c80a0194397f30"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_builds_0.jpg": [
+      "??",
+      "42aba13b784ed58f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_builds_1.jpg": [
+      "??",
+      "d27a6a0629ba767e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_builds_2.jpg": [
+      "??",
+      "fc94c03769d1dab6"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_q_0.jpg": [
+      "??",
+      "5580758b2f599c14"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_q_1.jpg": [
+      "??",
+      "cad3ef5dd0a6d56d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_q_2.jpg": [
+      "??",
+      "b702ebe75a6e32e4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_reasons_0.jpg": [
+      "??",
+      "fef4d42264dcd473"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_reasons_1.jpg": [
+      "??",
+      "e18edb49c9cd508e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_reasons_2.jpg": [
+      "??",
+      "6631e00cd4fed965"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_years_0.jpg": [
+      "??",
+      "ad50c6dc03fe452e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_years_1.jpg": [
+      "??",
+      "a0022b9c90679fce"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_three_years_2.jpg": [
+      "??",
+      "8a0302ef5465cb33"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tl06_0.jpg": [
+      "??",
+      "d27841b1288e5b68"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tl06_1.jpg": [
+      "??",
+      "fcf646188df169ed"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tl_starlink_0.jpg": [
+      "??",
+      "fc80ad3d8e9c7985"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_tl_starlink_1.jpg": [
+      "??",
+      "21a3e680a25b7e66"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_try2_0.jpg": [
+      "??",
+      "3e811fb734619224"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_try2_1.jpg": [
+      "??",
+      "0ed86dcd3a8a0848"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_try2_2.jpg": [
+      "??",
+      "8fce9c630443755d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_try3_0.jpg": [
+      "??",
+      "d232a9103d8fee1d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_try3_1.jpg": [
+      "??",
+      "72c5e2c9bb5871ae"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_twice_0.jpg": [
+      "??",
+      "7f37e8c1791c19bc"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_two_veh_0.jpg": [
+      "??",
+      "bc7ea96ae92592a7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_two_veh_1.jpg": [
+      "??",
+      "b5d6b260b067db3a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_two_veh_2.jpg": [
+      "??",
+      "f54d6ddab8f2bb70"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_use_of_0.jpg": [
+      "??",
+      "97e6fa2d0a55ff4f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_use_of_1.jpg": [
+      "??",
+      "732b295c8fb29c98"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_use_of_2.jpg": [
+      "??",
+      "0991da720d1c8749"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_use_of_3.jpg": [
+      "??",
+      "d88ca8661478c2ed"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_v3_0.jpg": [
+      "??",
+      "01448fd04caa8df7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_v3_1.jpg": [
+      "??",
+      "f37a6f311d1e23c4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_wages_0.jpg": [
+      "??",
+      "52720a32d92c1487"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_wages_1.jpg": [
+      "??",
+      "2a1e5ecc3a4af71c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_wages_2.jpg": [
+      "??",
+      "802a14ad9ae645b6"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_who_0.jpg": [
+      "??",
+      "d7e01ac526ed856c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_ai_sources_0.jpg": [
+      "??",
+      "275020e774852bfa"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_ai_sources_1.jpg": [
+      "??",
+      "e2e57c81ef43627a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_ai_sources_2.jpg": [
+      "??",
+      "505d4f7936288d5f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_ai_sources_3.jpg": [
+      "??",
+      "e58a2154572374f7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_aisank_0.jpg": [
+      "??",
+      "a04314fe7ab18410"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_aisank_1.jpg": [
+      "??",
+      "9d20b62c2a1be0d5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_alone_0.jpg": [
+      "??",
+      "d221e4790f0c9f67"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_anthropic_0.jpg": [
+      "??",
+      "377fcdd905b38132"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_anthropic_1.jpg": [
+      "??",
+      "e9ecb8b08c72badd"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_ask_0.jpg": [
+      "??",
+      "1a505d09cde80eda"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_ask_1.jpg": [
+      "??",
+      "4b1b99bc135ee0ed"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_backlog_def_0.jpg": [
+      "??",
+      "08ce3e6adced9874"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_balance_0.jpg": [
+      "??",
+      "861be941582c851e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_balance_1.jpg": [
+      "??",
+      "fabd375ab1d31fbb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_berth_0.jpg": [
+      "??",
+      "b237182839093b64"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_berth_1.jpg": [
+      "??",
+      "b3e9313e7b9348a7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_bonds_0.jpg": [
+      "??",
+      "22850407cf927818"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_bonds_1.jpg": [
+      "??",
+      "db0328948d3ae75e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_bondsheld_0.jpg": [
+      "??",
+      "52a7e295a6ba31e1"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_bondsheld_1.jpg": [
+      "??",
+      "4b83797d4c201d42"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_bridge_0.jpg": [
+      "??",
+      "23bf64f7d0c091a4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_bridge_1.jpg": [
+      "??",
+      "751d7b1113867a9d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_bridge_2.jpg": [
+      "??",
+      "c38ed5e38cafff92"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_build_def_0.jpg": [
+      "??",
+      "c3557d324617c4c3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_build_def_1.jpg": [
+      "??",
+      "6647659d1cec0920"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_build_def_2.jpg": [
+      "??",
+      "32d0bc7edd0048e6"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cagr_0.jpg": [
+      "??",
+      "f182f925cf614cc5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cagr_1.jpg": [
+      "??",
+      "e493f97c738f9435"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cagr_2.jpg": [
+      "??",
+      "33d83c7edb67c102"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cantcover_0.jpg": [
+      "??",
+      "654d94c382561621"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cargo_0.jpg": [
+      "??",
+      "1d237da7194f0cfa"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cargo_1.jpg": [
+      "??",
+      "d45634682bb8ba5d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cargo_2.jpg": [
+      "??",
+      "48891d9a69a4e3f0"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_carried_0.jpg": [
+      "??",
+      "d0c6b025852fd767"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_carried_1.jpg": [
+      "??",
+      "dce164ac6c536831"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_carry_0.jpg": [
+      "??",
+      "049e3664cecea875"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_carry_1.jpg": [
+      "??",
+      "988fe00ecf8c0e83"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cash_more_0.jpg": [
+      "??",
+      "5a1318e524798361"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cashnote_0.jpg": [
+      "??",
+      "d14ed6465ad9cbb2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cashnote_1.jpg": [
+      "??",
+      "b2c5c76f7d8ed4e2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_committee_0.jpg": [
+      "??",
+      "5ed1e4c9e8d5107f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_committee_1.jpg": [
+      "??",
+      "93543f986b96526d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_committee_2.jpg": [
+      "??",
+      "78b0da2e0a8c8892"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_constellation_0.jpg": [
+      "??",
+      "d582bcfa8b8ecd05"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_customers_0.jpg": [
+      "??",
+      "d69eb2354024f450"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_customers_1.jpg": [
+      "??",
+      "b75104dfcd41402e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_customers_2.jpg": [
+      "??",
+      "10be21d61210b06b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_customers_3.jpg": [
+      "??",
+      "f901714ebc80b4fb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_dissolved_0.jpg": [
+      "??",
+      "078685490c424bff"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_dissolved_1.jpg": [
+      "??",
+      "2d11585b1368407c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_dissolved_2.jpg": [
+      "??",
+      "f3370773d525f192"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_f1a_0.jpg": [
+      "??",
+      "51088ed5627b5ad2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_f1a_1.jpg": [
+      "??",
+      "29e67d50eb767c35"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_f1a_2.jpg": [
+      "??",
+      "961457a3baf96246"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_f9first_0.jpg": [
+      "??",
+      "2b8c9be037bfe586"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_flight_0.jpg": [
+      "??",
+      "cba1e4602b2beda5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_flight_1.jpg": [
+      "??",
+      "8a412a786e0337bd"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_flight_2.jpg": [
+      "??",
+      "9a66133c2cd4d608"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_founded_0.jpg": [
+      "??",
+      "13d4cd51e204bc8f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_fromhere_0.jpg": [
+      "??",
+      "098e8c316a894a6a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_growth_0.jpg": [
+      "??",
+      "d030314d16d78d8d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_growth_1.jpg": [
+      "??",
+      "c239346e79576f7b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_growth_2.jpg": [
+      "??",
+      "a1d8ce48040df4e4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gw_0.jpg": [
+      "??",
+      "a5c35602caf8990a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gw_1.jpg": [
+      "??",
+      "fffda42a9dc38e70"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_gw_2.jpg": [
+      "??",
+      "91ce2117dd63445c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_hardest_0.jpg": [
+      "??",
+      "9db3157199a03e58"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_hardest_1.jpg": [
+      "??",
+      "5995be36c05f45f3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_incr_0.jpg": [
+      "??",
+      "bfd7ca899706eb6a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_landed_0.jpg": [
+      "??",
+      "4fe4dc9a908f573e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_landed_1.jpg": [
+      "??",
+      "73d3faa066f0d0fb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_landing_0.jpg": [
+      "??",
+      "b01363f83f5e0872"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_launch_share_0.jpg": [
+      "??",
+      "97102f2f87a728c2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_launch_share_1.jpg": [
+      "??",
+      "a1e95eb66bb3c43a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_launch_share_2.jpg": [
+      "??",
+      "91ddab73436802ee"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lead3_0.jpg": [
+      "??",
+      "ad12d94bfa370d77"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lead3_1.jpg": [
+      "??",
+      "e4f5d09a2d2d38f6"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lead3_2.jpg": [
+      "??",
+      "b2a90ae9e7b30780"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lease_0.jpg": [
+      "??",
+      "0896a92c39a47f70"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lease_1.jpg": [
+      "??",
+      "bb63d0d15c82e4ff"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_lease_2.jpg": [
+      "??",
+      "dc40cc2c9bfc2345"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_louisiana_0.jpg": [
+      "??",
+      "24ad820b43468b5f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_louisiana_1.jpg": [
+      "??",
+      "763311796179ce7d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_louisiana_2.jpg": [
+      "??",
+      "15a0226f88837b60"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_merge_0.jpg": [
+      "??",
+      "253278eda577b065"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_merge_1.jpg": [
+      "??",
+      "558975cbe4c0fc06"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_merge_2.jpg": [
+      "??",
+      "d0488a14ffaa170a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_nasa06_0.jpg": [
+      "??",
+      "c344b757fd683c7d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_nasa06_1.jpg": [
+      "??",
+      "0698f76de47e4622"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_nasa06_2.jpg": [
+      "??",
+      "1837a87a08a62315"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_next4_0.jpg": [
+      "??",
+      "50819a5642c67780"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_next4_1.jpg": [
+      "??",
+      "8f4b78a1c941c173"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_next4_2.jpg": [
+      "??",
+      "f848140da629cd60"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_next4_3.jpg": [
+      "??",
+      "777df7dbe367c889"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_notsame_0.jpg": [
+      "??",
+      "086e7b4eede48dfa"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_notsame_1.jpg": [
+      "??",
+      "7de4c483e50618be"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_onethird_0.jpg": [
+      "??",
+      "c54200050e8ead8b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_onlystar_0.jpg": [
+      "??",
+      "e48e54284a4dabd1"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_opdef_0.jpg": [
+      "??",
+      "b0d3f824a0799d60"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_opdef_1.jpg": [
+      "??",
+      "f1bd00a5d1d155e8"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_opdef_2.jpg": [
+      "??",
+      "c9f34bed32f9941a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payhow_0.jpg": [
+      "??",
+      "73ad8eb28e86d8df"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payhow_1.jpg": [
+      "??",
+      "a58ce671bd9ce04d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payrest_0.jpg": [
+      "??",
+      "de7eeca21fe01a8e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_pile_0.jpg": [
+      "??",
+      "1ad9d78e6f74d78f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_prosp_flow_0.jpg": [
+      "??",
+      "4757fc2311c4fe91"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_prosp_flow_1.jpg": [
+      "??",
+      "31ace1e6083de81c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_prosp_flow_2.jpg": [
+      "??",
+      "1bd557fc8c19a918"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_prospectus_0.jpg": [
+      "??",
+      "82e6d124d0156c3c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_pulling_0.jpg": [
+      "??",
+      "6d60b2aa5b61b393"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_pulling_1.jpg": [
+      "??",
+      "c08eb50a8ae4da06"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_purpose_0.jpg": [
+      "??",
+      "cc962e5a6283c643"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_purpose_1.jpg": [
+      "??",
+      "3a3a177c1cf27e9a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_quarters_0.jpg": [
+      "??",
+      "7429fdf658479cb4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_quarters_1.jpg": [
+      "??",
+      "a5e3e0a625ba83e9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reading_0.jpg": [
+      "??",
+      "e878377c372927ee"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reading_1.jpg": [
+      "??",
+      "5f44fb0682be362f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_recast_0.jpg": [
+      "??",
+      "6a23044b8c6ce32f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_rentout_0.jpg": [
+      "??",
+      "69a6163e50d26d26"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_rentout_1.jpg": [
+      "??",
+      "8ad327e6297ffce2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_rentout_2.jpg": [
+      "??",
+      "da48ff70ff0290ce"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_rest_0.jpg": [
+      "??",
+      "9d58c702b635989a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_rest_1.jpg": [
+      "??",
+      "94c3daceca3cc836"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reuse_how_0.jpg": [
+      "??",
+      "312630754a2cb513"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reuse_how_1.jpg": [
+      "??",
+      "b0c65590310a3d56"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reuse_how_2.jpg": [
+      "??",
+      "51721d1c5aac0e13"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_roll_0.jpg": [
+      "??",
+      "03c59015cc0b912f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_roll_1.jpg": [
+      "??",
+      "fe3c2c3f034d4bb4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sales3_0.jpg": [
+      "??",
+      "e6800b03c282bf18"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sales3_1.jpg": [
+      "??",
+      "38f117f5ef90648f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sales3_2.jpg": [
+      "??",
+      "593e79b65fa24d75"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sales3_3.jpg": [
+      "??",
+      "0e23c1414a342d52"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sec_0.jpg": [
+      "??",
+      "25ada93b75a76715"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sep_0.jpg": [
+      "??",
+      "ce4fbb01d1be2f09"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sep_1.jpg": [
+      "??",
+      "33d17f38bb828ba3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sep_2.jpg": [
+      "??",
+      "9638efa38c5bd663"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_shares_0.jpg": [
+      "??",
+      "9386773538d9e702"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_shares_1.jpg": [
+      "??",
+      "fbdcb8004bc8ddff"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_shares_2.jpg": [
+      "??",
+      "5a83032b01a5ca70"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_shotwell_0.jpg": [
+      "??",
+      "2b8041bf3f36ca54"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_shrink_0.jpg": [
+      "??",
+      "251f94bfbb45b66e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_silicon_0.jpg": [
+      "??",
+      "d93bcaa687574d24"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_silicon_1.jpg": [
+      "??",
+      "b71394a93d1edb4d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_silicon_2.jpg": [
+      "??",
+      "be953b1d2d02ccb8"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starlink_what_0.jpg": [
+      "??",
+      "36e45e1b642740b7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starlink_what_1.jpg": [
+      "??",
+      "746956b3622abbf4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starlink_what_2.jpg": [
+      "??",
+      "aef443af46a6b7e5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starship_0.jpg": [
+      "??",
+      "a01c5ec94cce52fb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_starship_1.jpg": [
+      "??",
+      "f808c9937e388ae2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_start_0.jpg": [
+      "??",
+      "e086add9a6c14505"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_start_1.jpg": [
+      "??",
+      "40c1abe404bd799c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_steady_0.jpg": [
+      "??",
+      "6ba4df5c9db331f4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_steady_1.jpg": [
+      "??",
+      "b72d6b742ce50397"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_steady_2.jpg": [
+      "??",
+      "48ab79132b5e2087"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_steps_0.jpg": [
+      "??",
+      "0a6d04c64ea16a72"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_steps_1.jpg": [
+      "??",
+      "7887f1815f9ca7f2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_steps_2.jpg": [
+      "??",
+      "8f8daf8f44d1acb2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_struggle_0.jpg": [
+      "??",
+      "44585c2b0fbfa78e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sub_vs_launch_0.jpg": [
+      "??",
+      "36a44dd8a06531d1"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_sub_vs_launch_1.jpg": [
+      "??",
+      "6033d25d8e4b3fcc"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tally_0.jpg": [
+      "??",
+      "9f2eb92a3b06d044"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tally_1.jpg": [
+      "??",
+      "eae43fa0da987da9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tally_2.jpg": [
+      "??",
+      "2317861a14d8523c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_0.jpg": [
+      "??",
+      "ee1167f19871d5e5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_1.jpg": [
+      "??",
+      "94a9215151bb3daa"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_2.jpg": [
+      "??",
+      "5de6550abd40ab63"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tbl_3.jpg": [
+      "??",
+      "4962cbbad24917aa"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_terafab_0.jpg": [
+      "??",
+      "fde664b524831a6a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_terafab_1.jpg": [
+      "??",
+      "49d4b96cb1ae3daf"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_thennow_0.jpg": [
+      "??",
+      "e6f0cfa6a141ae2d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_thennow_1.jpg": [
+      "??",
+      "cdfc6e247a23a13f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_0.jpg": [
+      "??",
+      "262a6b0611b08557"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_1.jpg": [
+      "??",
+      "8dc532bfe76410f4"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_2.jpg": [
+      "??",
+      "054e70b61d193f4e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_builds_0.jpg": [
+      "??",
+      "1124c205bb1dc6e9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_builds_1.jpg": [
+      "??",
+      "d7af76d19614a187"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_builds_2.jpg": [
+      "??",
+      "3c7117d41a9ea0ca"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_q_0.jpg": [
+      "??",
+      "2a4f13e20392e070"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_q_1.jpg": [
+      "??",
+      "36db85b34a1edd39"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_q_2.jpg": [
+      "??",
+      "334eeb60b54344d7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_0.jpg": [
+      "??",
+      "ed988b62dcbddfd3"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_1.jpg": [
+      "??",
+      "b383f094e5596645"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_reasons_2.jpg": [
+      "??",
+      "5141ae8028c3e412"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_years_0.jpg": [
+      "??",
+      "1a17f28dccf57afe"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_years_1.jpg": [
+      "??",
+      "838dacbaec152a1f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_three_years_2.jpg": [
+      "??",
+      "6aba6b20c2c55d91"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tl06_0.jpg": [
+      "??",
+      "853dfa66bd935225"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tl06_1.jpg": [
+      "??",
+      "24367ad3278cc0f5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tl_starlink_0.jpg": [
+      "??",
+      "18aa19f3815c07f5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_tl_starlink_1.jpg": [
+      "??",
+      "7e2e81cbf89bee0c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_try2_0.jpg": [
+      "??",
+      "6f0adb79c8853668"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_try2_1.jpg": [
+      "??",
+      "cdbf2f0257ec4eed"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_try2_2.jpg": [
+      "??",
+      "9d60262b14e670b8"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_try3_0.jpg": [
+      "??",
+      "061a4bc83ea22aff"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_try3_1.jpg": [
+      "??",
+      "0752f64248aa3f55"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_twice_0.jpg": [
+      "??",
+      "b2f4f8ac527b510c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_two_veh_0.jpg": [
+      "??",
+      "84f430426893cb72"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_two_veh_1.jpg": [
+      "??",
+      "7a91b8ae38d5d85a"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_two_veh_2.jpg": [
+      "??",
+      "b604b03c093f4072"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_use_of_0.jpg": [
+      "??",
+      "607e8e0e4197bbed"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_use_of_1.jpg": [
+      "??",
+      "d2b978a0813aed19"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_use_of_2.jpg": [
+      "??",
+      "2397a491c64c27b5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_use_of_3.jpg": [
+      "??",
+      "067851423613afb1"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_v3_0.jpg": [
+      "??",
+      "6ffddc97df204bac"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_v3_1.jpg": [
+      "??",
+      "20130c5fb67bea2d"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_wages_0.jpg": [
+      "??",
+      "08c74ba83b78adc9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_wages_1.jpg": [
+      "??",
+      "f30209b474b1237e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_wages_2.jpg": [
+      "??",
+      "b2bdbe102e4a1d46"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_who_0.jpg": [
+      "??",
+      "44bc8dbc0b974375"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/panels.py": [
+      "??",
+      "71269ca1beddadd9"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-17-spacex-filings-story/voice/body.wav": [
+      82289170,
+      1797707996560856429
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook.wav": [
+      2820694,
+      1797654132365372007
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook_mix.wav": [
+      5641310,
+      1797654152024043111
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3w_lines.py": [
+      1752,
+      1797724266522937903
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_retake_lines.py": [
+      1719,
+      1797698039037444608
+    ]
+  },
+  "launched": "2026-12-19 19:10 ET",
+  "state": "saved",
+  "albert_word": "2026-12-19 Yes go ahead",
+  "frames": [],
+  "saved": "2026-12-19 19:20 ET",
+  "verdict": "FIX FIRST",
+  "score": "79",
+  "real": 21,
+  "report_sha256": "e47b0466bcab9be01d197def06b8fe6982677e78b6647703880aaee4de6d5422"
+}

@@ -1,0 +1,66 @@
+(compared with the script as the previous review (content/2026-12-17-spacex-filings-story/audits/2026-12-19_value_review_draft3w.md) saw it)
+# Fact diff: /home/claude/youtube-studio-video-spacex-filings/content/2026-12-17-spacex-filings-story/audits/_launch/old_script_9b74f22ba5.md -> /home/claude/youtube-studio-video-spacex-filings/content/2026-12-17-spacex-filings-story/script.md
+
+12 fact mentions gone, 17 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `2006`: Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.
+- **date** `August 2006`: Later that same year, on 18 August 2006, NASA signed an agreement with SpaceX worth 278 million dollars.
+- **name** `Apollo`: Since then, an entity managed by an Apollo affiliate has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX.
+- **name** `Dragon`: On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule.
+- **name** `NASA`: Its own filings, with records from NASA and the FAA, let us follow the money.
+- **name** `Only Starlink`: Only Starlink, of the three businesses, was paying its own way.
+- **name** `Suddenly SpaceX`: Suddenly SpaceX had far more cash than its businesses brought in, money it could spend on growing.
+- **absolute** `all` x2: So who has paid for SpaceX at each step since its first days, and what is it building with all that money?
+- **absolute** `first`: Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.
+- **absolute** `only` x2: From then on, NASA's money would help pay for SpaceX's next rockets, but only one step at a time.
+
+## New (in the new version, not the old)
+- **number** `19.6 billion`: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites, more than the 14.6 billion it took in fr
+- **number** `2025`: Over the two years to 2025, its sales went from 3.9 billion dollars to 11.4 billion.
+- **number** `4.6`: That was about 4.6 times what the whole group sold in 2025, money it could now spend on growing.
+- **name** `AI` x2: Starlink brought in more than a third and the AI business about half.
+- **name** `Apollo Global Management`: Since then, an entity managed by an affiliate of the investment firm Apollo Global Management has agreed to buy up to about 51.3 billion dollars of AI computing
+- **name** `July`: Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest.
+- **name** `September`: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites, more than the 14.6 billion it took in fr
+- **name** `SpaceX` x3: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites, more than the 14.6 billion it took in fr
+- **name** `Starlink` x2: SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.
+- **name** `Starshield`: It also runs a secure version, Starshield, for US national security.
+- **name** `US` x3: SpaceX filed its first notice of a private share sale with the SEC, the US markets regulator, in August 2002.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added: - 1 (ch. 5 vs ch. 7): p41 scoped to the nine months ("So far that year, Starlink was the only one of the three making money from its running"); "pay its own way" now means only covering the building (
+- removed: - Chapter 1: incorporated 14 Mar 2002, Delaware (c01, 424B4); "Before any NASA money, there was private money" and the first notice of a private share sale in August 2002 (c129, SEC EDGAR filing index
+- added: - Chapter 1: incorporated 14 Mar 2002, Delaware, said "SpaceX's story starts on 14 March 2002" (c01, 424B4); "Before any NASA money, there was private money" and the first notice of a private share sa
+- added: - Chapter 2: "only a few months later" (c12: "only a few months after the first successful flight of the SpaceX Falcon 1 rocket"); 23 Dec 2008, $1.6 billion, 12 delivery flights with Dragon (c12, c13)
+- removed: - Chapter 2: "only a few months later" (c12: "only a few months after the first successful flight of the SpaceX Falcon 1 rocket"); 23 Dec 2008, $1.6 billion, 12 delivery flights with Dragon (c12, c13)
+- removed: - Chapter 3: first Starlink satellites 2019, service to customers 2020 (c18); "which beam internet down from space" is our plain gloss; "Within three years of that first launch, SpaceX says, it had so
+- added: - Chapter 3: first Starlink satellites 2019, service to customers 2020 (c18); "which beam internet down from space" is our plain gloss; "Within three years of that first launch, SpaceX says, it had th
+- added: - Chapter 4: the prospectus (424B4) dated 11 Jun 2026, said "in June 2026" (c02, c36); "It showed a third business" (c35: xAI acquired 2 Feb 2026); xAI owned X (c35, c44); "Both companies had the same
+- removed: - Chapter 4: the prospectus (424B4) dated 11 Jun 2026, said "in June 2026" (c02, c36); "It showed a third business" (c35: xAI acquired 2 Feb 2026); xAI owned X (c35, c44); "under common control, as th
+- added: - Chapter 5: "by the end of June 2026, it had about 100 billion dollars in cash and in government bonds it could sell within days" (c156: the CFO's "$100 billion of cash, cash equivalents, and marketa
+- removed: - Chapter 5: "went into the summer with that cash in hand" (c78, c79, $100.009bn at 30 Jun 2026, no figure spoken); "and eleven days after the share sale closed, it also sold bonds" (our count of days
+- removed: - Chapter 6: "Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion" (c99, c98; c115 ours, +97.5%); "Spending on b
+- added: - Chapter 6: "This was not one unusual quarter. Over the first three quarters of 2026, sales almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion" (c99, c98;
+- added: - Chapter 7: "Starlink's operating profit in the third quarter was about double a year earlier" (c169, ours: 2,367 / 1,190 = 1.99, since draft 3x; c56 quote: Connectivity operating income $2,367m in Q
+- removed: - Chapter 7: "Starlink's profit in the third quarter was well above a year earlier" (c56 quote: Connectivity operating income $2,367m in Q3 2026 against $1,190m in Q3 2025); "in that quarter on its ow
+- added: - Close: "Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings" (126 of 152 rows are primary; most of those are SpaceX's SEC filings and releases); the educat
+- removed: - Close: "most of them come from SpaceX's own filings" (126 of 152 rows are primary; most of those are SpaceX's SEC filings and releases); the education-only line. Since draft 3r the first sentence, "
+- added: - Hook: Q3 2026 capital spending $19.593bn, said "In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites" (c71, Q3 2026 release, 8-K of 
+- removed: - Hook: Q3 2026 capital spending $19.593bn, said "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things" (c71, Q3 2026 release, 8-K of 20 Oct 2026; "building" is 
+- added: - Payoff: "First it was its founder and private investors" (c123, c129: Musk's own resources and private rounds; Regulation D notices from 2002); "then NASA, milestone by milestone and later delivery 
+- removed: - Payoff: "First it was its founder and private investors" (c123, c129: Musk's own resources and private rounds; Regulation D notices from 2002); "then NASA, milestone by milestone and later delivery 
+- added: - Quotes, word for word as spoken (each inside its row's quote): "I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it" (c08); "We expect to 
+- removed: - Quotes, word for word as spoken (each inside its row's quote): "I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it" (c08); "what many dee
+- added: - Viewer test: Starshield told in ch. 3 (c145); the Anthropic payments given their scale; EchoStar and airwaves glossed; reasons for c149, c96, c137 and Starfall (c150) added to outline.md (R14 left-o
+- added: Draft 3x (19 Dec 2026): every REAL finding of cold review round 8 (audits/2026-12-19_scorecard_draft3w.md, 79/100, 14 REAL) and viewer test round 9 (audits/_rejected/2026-12-19_value_review_draft3w.md
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX counted 1.7 ": in `- Chapter 6 (finding 7, OUTLINE): what the AI money buys today is spoken: "For AI, much of the money`
+- WARN "In late June it also sold bonds, and used the money to pay off a bridge loan in full, with anything left over for genera": in `- Chapter 5 (cold review 1, 5, 14): one period per comparison: the nine-month sum ends "Running the `
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
