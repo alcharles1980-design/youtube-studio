@@ -1,17 +1,22 @@
-# Answers to the FORM? lines of audits/2026-12-19_listen_close.md (close listen, medium.en), redone 19 Dec 2026 by the voice-producer after the draft-3t retake (the earlier answers were for timings b0d5d07606108fe4).
-# Read by pipeline/qa/contract_check.py (LISTEN-BODY). `sha` = the body timings stamp of that report. No ears here: Albert's ear stays the last word.
-
-- t0: "0:39.0"
-  heard: "Space X filed its first notice of a private share sale with the SEC"
-  reason: "medium.en writes SpaceX as two words (Space X); the name is said as SpaceX, same spelling variant in the approved hook; the rest of the sentence comes back word for word"
-  sha: "276248b73bfe0aa4"
-
-- t0: "11:13.2"
-  heard: "When SpaceX sold its shares, it also had a plan, called TerraFab, to make chips with Tesla and Intel, though no projects had been decided. Further out, SpaceX wants to put AI computers on satellites."
-  reason: "the close clip returned only 'been decided.'; re-heard on 665-685 s with medium.en, VAD off: the whole sentence is said and SpaceX comes through. Also heard in that window: Terafab as 'TerraFab' (a spelling variant; to be confirmed by Albert's ear), Tesla, Intel; Apollo was heard right in the retake pick (heard_close)"
-  sha: "276248b73bfe0aa4"
-
-- t0: "14:05.8"
-  heard: "Which turn in SpaceX's story surprised you most? The failed launches, Starlink, or the spending on AI?"
-  reason: "the close clip returned one word ('filings'); re-heard on 838-858 s with medium.en, VAD off: SpaceX's and Starlink both come through"
-  sha: "276248b73bfe0aa4"
+# Answers to the FORM? lines of audits/2026-12-19_listen_close.md (close listen, medium.en), draft 4 (3za) voice, body timings 3ce7d48e2ffcafc7. voice-producer, 19 Dec 2026. No ears here: Albert's ear stays the last word.
+# The close clip returned wrong or empty text for these five (a cut-window artefact); each was re-heard with medium.en, VAD off, on the sentence plus 3 s either side, and Starlink also on the raw pick and all four takes.
+- t0: "6:37.8"
+  heard: "When the sale closed on the 15th of June 2026, about $85.7 billion of new cash reached SpaceX after costs. That was about 4.6 times what SpaceX asked for."
+  reason: "date said 'the 15th of June' and SpaceX comes through on the wider window; the close clip had returned only 'their cash.'"
+  sha: "3ce7d48e2ffcafc7"
+- t0: "12:23.0"
+  heard: "Separately, SpaceX has a plan called TerraFab to make chips with Tesla and Intel."
+  reason: "SpaceX and Terafab heard as one word (medium.en spells it TerraFab, a spelling variant); the close clip had returned only 'straight away.'"
+  sha: "3ce7d48e2ffcafc7"
+- t0: "12:56.7"
+  heard: "Starlink's operating profit in the third quarter was about double a year earlier."
+  reason: "heard 'Starlink's' on the sentence alone, on the raw pick passage and on all four takes; 'Starlings' appeared only when the window began mid-word after the previous sentence"
+  sha: "3ce7d48e2ffcafc7"
+- t0: "13:49.1"
+  heard: "SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025."
+  reason: "SpaceX heard right on the wider window; the close clip returned 'this video.'"
+  sha: "3ce7d48e2ffcafc7"
+- t0: "15:48.4"
+  heard: "Payment for one of them will be mostly in SpaceX shares rather than cash."
+  reason: "SpaceX heard right on the wider window; the close clip returned 'Thanks for watching!'"
+  sha: "3ce7d48e2ffcafc7"
