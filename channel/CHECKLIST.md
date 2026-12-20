@@ -151,6 +151,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 109 -> content fills the frame, no half-empty cards (no check)
 - [ ] PILOT_LESSONS 110 -> pace from full screens, not one card at a time (no check)
 - [ ] R16 -> every financial number followed by what it means and why it matters (no check)
+- [ ] R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (no check)
 - [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
 - [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)
 - [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice

@@ -166,3 +166,18 @@ His exact words: memory/CORRECTIONS.md (19 Dec 2026, 18:01 ET).
 - On screen, the same summary appears as a short line on the card or chart (for example "MEANS: building costs more than the business earns").
 - Where it is checked: the scriptwriter's linters and the cold review (a financial number with no summary sentence next to it is REAL); the
   pictures review (a figure card with no meaning line); R15 covers context, R16 the summary.
+
+## R17 Documentary pictures, not presentation slides: variety and a full frame (Albert, 20 Dec 2026, 03:55 ET; a standing rule for all videos)
+His exact words: memory/CORRECTIONS.md (20 Dec 2026, 03:55 ET). From his notes on SpaceX full video v2.
+- **No spare space:** every frame is filled edge to edge with relevant imagery. A card or chart sits ON a picture (a scene, a photo-style
+  image, a drawn diagram, a map), never on a bare background; a card is sized to its words, with no empty half.
+- **Documentary imagery:** relevant photo-style scenes, drawings, maps, archive-style documents and animated diagrams carry the story; cards
+  and charts are the captions on top, not the whole picture. Real people stay drawn (R8 and the house rules); scenes and objects may be
+  photo-style generated images (licensed for commercial use).
+- **Variety:** no picture type, card layout or motion repeats so often that it becomes a pattern. Mix full-frame scenes, maps, diagrams,
+  charts, document close-ups, counters and camera moves; the same layout may not run more than twice in a row, and no one layout or motion
+  may carry more than a quarter of the video.
+- **Pace comes from full screens:** a picture change is a new picture or a new movement inside a full frame, never one small card added to
+  an empty background (PILOT_LESSONS 110).
+- Where it is checked: frame-fill and variety checks on the pictures pack (pipeline/qa/frame_fill.py, pipeline/qa/variety_check.py, added
+  20 Dec 2026); the pictures review (a bare background, a half-empty card or a repeated pattern is REAL); Albert's watch.
