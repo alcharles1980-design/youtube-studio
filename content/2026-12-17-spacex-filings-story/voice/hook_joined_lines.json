@@ -1,22 +1,25 @@
 [
  {
   "p": 0,
-  "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars on building things, more than the fourteen point six billion it took in from customers. Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
+  "say": "In the three months to September twenty twenty-six, SpaceX spent nineteen point six billion dollars building data centres, rockets and satellites. That was more than the fourteen point six billion dollars its customers paid it, so the difference had to come from somewhere else. Back in March two thousand six, on a Pacific atoll, its first rocket had failed about thirty seconds after lift-off.",
   "idx": [
    0,
-   1
+   1,
+   2
   ],
-  "text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more than the 14.6 billion it took in from customers. Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.",
-  "sec": "Hook"
+  "text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites. That was more than the 14.6 billion dollars its customers paid it, so the difference had to come from somewhere else. Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.",
+  "sec": "Hook",
+  "para": 0
  },
  {
   "p": 1,
-  "say": "Its own filings, with NASA's and the FAA's records, let us follow the money. So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
+  "say": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator, let us follow the money. So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
   "idx": [
-   2,
-   3
+   3,
+   4
   ],
-  "text": "Its own filings, with NASA's and the FAA's records, let us follow the money. So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
-  "sec": "Hook"
+  "text": "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money. So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
+  "sec": "Hook",
+  "para": 3
  }
 ]

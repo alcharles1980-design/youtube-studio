@@ -705,12 +705,23 @@ def check_reviewed(v, add, stage):
     elif s['file'] is not None: add('WARN', f'LEDGER-CHANGED: {nm} has no "Claims blob:" or "Revision:" line, so changed ledger rows cannot be listed')
 
 
+def _accepted_after(v, key, nm):
+    """True when the rounds box carries Albert's recorded yes (round_check 'accepted', past the limit) dated on or after the review file's date (YYYY-MM-DD prefix)."""
+    info = versions.round_check(v, versions.KEY_KIND[key])
+    word = info.get('word') or ('', '')
+    return bool(info.get('ok') and info.get('accepted') and info['rounds'] > info['limit'] and nm[:10] and word[0] >= nm[:10])
+
+
 def check_cold_viewer(v, add, stage):
     """From the voice stage on (setup review, 14 Dec 2026; review 02 finding 7) the script also needs a CURRENT PASSING cold review (85+, fact integrity PASS;
     stays current while the spoken text is the one reviewed) and viewer test, not only the fact review: voice money is not spent on a script nobody scored."""
     for key, what, how in (('scorecard', 'cold review', 'python3 scripts/review.py launch cold content/<folder> --draft N'), ('value_review', 'viewer test', 'python3 scripts/review.py launch viewer content/<folder> --draft N')):
         r = versions.review_status(v, key); nm = r['file'].name if r['file'] else ''
         if r['state'] == 'none': add('FAIL', f'{key.upper()}: no {what} in audits/ ({how})')
+        elif r['state'] not in ('current', 'current-spoken', 'current-accepted') and _accepted_after(v, key, nm):
+            # 19 Dec 2026 (SpaceX 3y): Albert was asked "accept the script with these fixes in, or one more round?" and said "Accept". His yes on the
+            # rounds box, dated on or after this review, accepts the fixed draft without another scored round. The fact review is NOT waived (check_reviewed).
+            add('PASS', f"{key.upper()}: {nm} read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)")
         elif r['state'] not in ('current', 'current-spoken', 'current-accepted'): add('FAIL', f"{key.upper()}: {nm} is {r['state']} (it read script {r['stamp'] or 'unstamped'}; the script now is {r['now']}){': ' + r['note'] if r.get('note') else ''}: a {what} of the current version is needed ({how})")
         elif r['verdict'] is not True:
             # 19 Dec 2026 (SpaceX, viewer round 8): past the round limit, Albert's recorded yes on the rounds box accepts the work as it stands
