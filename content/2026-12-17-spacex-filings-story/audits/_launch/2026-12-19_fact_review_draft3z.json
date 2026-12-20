@@ -1,0 +1,97 @@
+{
+  "kind": "fact",
+  "key": "fact_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3z",
+  "round": 29,
+  "scored_rounds_before": 28,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_fact_review_draft3z.md",
+  "prompt": "pipeline/qa/fact_review_prompt.md",
+  "agent": "fact-checker",
+  "log_agent": "fact-checker",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 62aea94c33b0",
+    "Claims sha: 0e7131365034",
+    "Revision: 5ae4005",
+    "Claims blob: 44819636cbc71cea6bd67c5aa121d7938529068a",
+    "Spoken sha: 825dcd16feef",
+    "Screen sha: 1b9ef5ea628c",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-19_fact_3z/content/2026-12-17-spacex-filings-story",
+  "script_sha": "62aea94c33b0",
+  "script_blob": "89974433735b00a1f5cb475d56469464c582bb51",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_ai_tells_fact_draft3z_round29.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_fact_diff_fact_draft3z_round29.txt",
+    "contract_script": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_contract_check_fact_draft3z_round29.txt",
+    "facts_check": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_facts_check_fact_draft3z_round29.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "5ae4005f03a262381ee698530945072ccb92bdb0",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_ai_tells_fact_draft3z_round29.txt": [
+      "??",
+      "451abb0b0e12f00c"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_contract_check_fact_draft3z_round29.txt": [
+      "??",
+      "09ca63117135d3a4"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_fact_diff_fact_draft3z_round29.txt": [
+      "??",
+      "74234f998de1e7c4"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_facts_check_fact_draft3z_round29.txt": [
+      "??",
+      "0d06172473b0afd2"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/old_script_e8dfcb3f44.md": [
+      "??",
+      "2ccc99de7334b550"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-17-spacex-filings-story/voice/body.wav": [
+      82289170,
+      1797707996560856429
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook.wav": [
+      2820694,
+      1797654132365372007
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook_mix.wav": [
+      5641310,
+      1797654152024043111
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3w_lines.py": [
+      1752,
+      1797727396443093356
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3y_lines.py": [
+      1752,
+      1797727396446392352
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3z_lines.py": [
+      1752,
+      1797729976329434448
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_retake_lines.py": [
+      1719,
+      1797698039037444608
+    ]
+  },
+  "launched": "2026-12-19 21:17 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-19 21:21 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 3,
+  "report_sha256": "cd8109a83b63b1f383bdf522894986517051daadaf317c5ac143a85c2ec07755"
+}
