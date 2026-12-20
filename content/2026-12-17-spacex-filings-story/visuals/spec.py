@@ -128,7 +128,7 @@ _PART_01 = [
  ]),
  # 11 / P15 (1): orbit at last; the FAA's words and the score
  dict(bg=CH('attempts', 1), cam=NOCAM, steps=[
-   [stamp('28 SEPTEMBER 2008', 'ink', 1250, 918, -1, frac=0.2), PN('p01_faa', 0, 0.1), PN('priv', 0, 0.42), stamp('AT THE FOURTH TRY', 'red', 130, 918, -1, frac=0.78), src('Source: NASA SP-2014-617; FAA, 2008 Year in Review')],
+   [stamp('28 SEPTEMBER 2008', 'ink', 1250, 918, -1, frac=0.2), PN('p01_faa', 0, 0.1), PN('priv', 0, 0.42), CV('attempts', 1, 0.72), stamp('AT THE FOURTH TRY', 'red', 130, 918, -1, frac=0.8), src('Source: NASA SP-2014-617; FAA, 2008 Year in Review')],
  ]),
  # 12 / P16 (2): chapter 2 opens: wages and work
  dict(bg=P, cam=NOCAM, chapter=(2, CH_TITLES[2]), steps=[
@@ -307,14 +307,14 @@ _PART_03 = [
  # 41 / P45 (3): chapter 6 opens: not one quarter; sales and building across nine months
  dict(bg=P, cam=NOCAM, chapter=(6, CH_TITLES[6]), steps=[
    [card('NOT ONE UNUSUAL QUARTER', 'JAN-SEP 2026', 70, 170, frac=0.15), src('Source: SpaceX Q3 2026 10-Q and release; our sums')],
-   [CV('nine', 1, 0.03), PN('sales2', 0, 0.4), stamp('SALES ALMOST DOUBLED: +97%', 'red', 130, 918, -1, frac=0.8)],
+   [CV('nine', 1, 0.03), PN('sales2', 0, 0.4), CV('nine', 1, 0.75), stamp('SALES ALMOST DOUBLED: +97%', 'red', 130, 918, -1, frac=0.8)],
    [PN('pulling', 0, 0.05), PN('pulling', 1, 0.35), CV('nine', 2, 0.6), stamp('BUILDING SPEND: ABOUT 3.5x', 'red', 900, 918, -1, frac=0.7)],
  ]),
  # 42 / P46 (6): the backlog
  dict(bg=P, cam=NOCAM, steps=[
    [tag('SALES', 'ALREADY LINED UP', 110, 300, frac=0.1), PN('backlog_def', 0, 0.4), src('Source: SpaceX Q3 2026 release (8-K, 20 Oct 2026); 10-Q Q3 2026; 424B4 (11 Jun 2026); our sums')],
    [PN('backlog_def', 0, 0.05), CV('backlog', 0, 0.55)],
-   [CV('backlog', 1, 0.05), CV('backlog', 2, 0.55)],
+   [CV('backlog', 1, 0.05), PN('grew', 0, 0.35), CV('backlog', 2, 0.7)],
    [PN('quarters', 1, 0.1), CV('backlog', 3, 0.5)],
    [PN('quarters', 0, 0.1), PN('quarters', 1, 0.6)],
    [CV('backlog', 4, 0.1)],
@@ -353,7 +353,7 @@ _PART_04 = [
  dict(bg=P, cam=NOCAM, chapter=(7, CH_TITLES[7]), steps=[
    [CV('good', 0, 0.3), stamp('IN THE SAME FILINGS', 'ink', 130, 918, -1, frac=0.7), src(SRC_Q3, 0.15)],
    [CV('good', 1, 0.05), src(SRC_Q3)],
-   [CV('good', 2, 0.05), PN('aifirst', 0, 0.5), src(SRC_Q3)],
+   [CV('good', 2, 0.05), PN('aifirst', 0, 0.3), src(SRC_Q3)],
    [PN('pays4', 0, 0.05), PN('pays4', 1, 0.5)],
  ]),
  # 47 / P51 (3): what could go wrong: one customer

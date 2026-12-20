@@ -345,6 +345,8 @@ def load_content():
         items=[('SALES', 'ALMOST DOUBLED', '$13.7B TO $27.1B', W), ('BUILDING', 'GREW MUCH FASTER', '$13.8B TO $48.1B', Y)], means='BUILDING IS PULLING AHEAD OF SALES')
     add('backlog_def', 'cols', [1], title='BACKLOG', sub='SpaceX\'s word for sales already lined up',
         items=[('BACKLOG =', 'WORK CUSTOMERS HAVE SIGNED UP FOR', 'SOME OF IT ALREADY PAID FOR, THAT SPACEX HAS NOT YET DONE', Y)])
+    add('grew', 'cols', [1], title='THE BACKLOG, NINE MONTHS', sub='SpaceX Q3 2026 10-Q',
+        items=[('BACKLOG GREW', '$28.4B TO $63B', 'FROM THE END OF 2025 TO NINE MONTHS LATER', Y)])
     add('quarters', 'cols', [1, 2], title='HOW BIG IS THE BACKLOG?', sub='Our arithmetic',
         items=[('$63.0B', 'ABOUT 4 QUARTERS OF SALES', 'AT THE THIRD QUARTER\'S RATE OF $14.6B', W), ('BUT SPACEX EXPECTS', 'ABOUT 67% WITHIN A YEAR', 'TO TURN INTO SALES', Y)], means='MUCH OF NEXT YEAR\'S SALES ALREADY SIGNED')
     add('three_builds', 'cols', [1, 2, 3], title='EACH BUSINESS BUILDS SOMETHING DIFFERENT', sub='SpaceX filings',
