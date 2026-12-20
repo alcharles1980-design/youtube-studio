@@ -513,6 +513,9 @@ def stage_evidence(v):
     try: files = json.load(open(v / 'media.json')).get('files', {}) if (v / 'media.json').is_file() else {}
     except (ValueError, AttributeError): files = {}
     for k in sorted(files if isinstance(files, dict) else []):
+        # (19 Dec 2026) a cut Albert watched and sent back for rework is not work ahead of the open box: media.json marks it
+        # "superseded": "<date>: <his words, as in memory/CORRECTIONS.md>" (SpaceX v1, his 17:52 ET notes). It stays on record; it is no longer evidence.
+        if isinstance(files[k], dict) and str(files[k].get('superseded', '')).strip(): continue
         if re.search(r'^voice/picks/(?!hook)', k): out.append((7, f'media.json {k} (picked voice takes)'))
         elif re.search(r'previews/full-|renders/full', k): out.append((9, f'media.json {k} (a full render)'))
         elif re.search(r'previews/opening', k): out.append((4.5, f'media.json {k} (an opening test)'))
