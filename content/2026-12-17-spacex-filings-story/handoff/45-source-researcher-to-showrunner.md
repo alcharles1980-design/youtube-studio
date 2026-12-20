@@ -47,3 +47,28 @@ Boxes for the showrunner to tick, each with its evidence:
    - own_sums: 0 disagree.
    - contract_check: 4 FAIL, all from the c48 line, plus 4 WARN. It reaches 0 FAIL once the line above is changed and c48's says is set to match it.
 3. **For the fact-checker:** LEDGER-CHANGED now lists 46 rows.
+
+## Addendum, draft 3x (19 Dec 2026)
+
+1. **Done:**
+   - **New rows:** c166-c170 added. Our sums worked out again:
+     - c166 = 3,004 / 4,086 = 0.735;
+     - c167 = 85,675 / 18,674 = 4.59;
+     - c168 = 3 x 1,250 / 7,560 = 0.496;
+     - c169 = 2,367 / 1,190 = 1.99. Its calc now names the new sourced row c172, Q3 2025 Connectivity operating income.
+     - c170 was checked against the Q2 10-Q table, lines 696-701.
+   - **New source:** c171, Apollo's own 10-K, "a high-growth, global alternative asset manager". The saved excerpt is `research/sources/apollo-2026-02-25-10k-excerpt.txt`. It backs "investment firm".
+   - **Says applied** for every row in drafts/says_proposed_draft3x.yaml except two phrases.
+   - **Rejected phrases (not in the ledger):**
+     - c45, "a short-term loan": the bridge loan was dated 2 Mar 2026 and matures 2 Sep 2027 (424B4 line 4200), about 18 months. Suggested: "It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year".
+     - c83, "two thirds of it to arrive within twelve months": the filing says "recognized", meaning counted as sales, and 17.5bn of the backlog is already paid or billed, so "arrive" reads as cash arriving. Suggested: "SpaceX expects about two thirds of it to count as sales within twelve months".
+   - **The four phrases now have source lines:**
+     - c44: the 424B4 (line 14948) says Musk "had a controlling financial interest in the Company, xAI and X".
+     - c147: "investment firm" is backed by c171.
+     - c95: the 424B4 defines spectrum as frequencies (line 503) and says Starlink Mobile reaches "everyday smartphones" (line 515).
+     - c142: the 424B4 (line 2125) says SpaceX is buying "its AWS-4 and H-block spectrum licenses" from EchoStar.
+   - **Flag:** for c56, "profit" means operating income. "operating profit" is safer.
+2. **Checks** (check copy, `audits/2026-12-19_source-researcher_checks_draft3x.txt`):
+   - check_quotes: 137 quotes, 0 missing.
+   - own_sums: 0 disagree.
+   - contract_check: 0 FAIL, 4 WARN. The two rejected sentences pass only because neither holds a digit. Each needs the wording change above, then its says added.

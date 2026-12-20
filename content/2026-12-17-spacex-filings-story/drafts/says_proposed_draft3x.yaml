@@ -1,0 +1,47 @@
+# Proposed "says" changes for claims.yaml, script draft 3x (19 Dec 2026), from the scriptwriter: cold review round 8 (audits/2026-12-19_scorecard_draft3w.md) and viewer test round 9 (audits/_rejected/2026-12-19_value_review_draft3w.md).
+# NOT applied by the scriptwriter: the source-researcher applies them (drafts/apply_says.py). Each list REPLACES the row's says.
+# New rows c166-c170 are in drafts/claims_proposed_draft3x.yaml. Rows needing a note or a source check, not only says:
+#   c44 - "the same controlling owner" is our plain word for "common control" (the 424B4's basis of presentation); please add the passage that says who controlled both, or tell the scriptwriter to fall back to "under the same control".
+#   c147 - "the investment firm Apollo Global Management" needs a source line describing Apollo as an investment firm (c147 holds only the name).
+#   c95 / c146 - "Those are the radio frequencies its satellites need to reach ordinary phones": our plain gloss of spectrum licences for Starlink Mobile (c95, c146); please confirm.
+#   c142 - "another holder of airwaves licences": EchoStar sells spectrum licences (c142); our plain gloss.
+#   c151 - the long cash-not-profit sentence is cut to "That cash is not the same as profit" (cold review finding 27); the row's note keeps the cash flow lines.
+says:
+  c02: ["Then, in June 2026, SpaceX published its prospectus", "Musk, SpaceX's chief executive"]
+  c03: ["Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off", "The FAA, which licenses US rocket launches, thought that first failure had been caused by a fuel leak", "Its first rocket was Falcon 1, the one that failed in March 2006"]
+  c09: ["Later that year, on 18 August, NASA signed an agreement with SpaceX"]
+  c10: ["worth 278 million dollars", "NASA paid as each agreed milestone was completed", "then NASA, milestone by milestone"]
+  c40: ["The prospectus said that once the shares were sold, Musk, SpaceX's chief executive, would hold about 82.3 percent of the votes"]
+  c44: ["Both companies had the same controlling owner, so SpaceX redrew every past year to include xAI and X"]
+  c45: ["Eleven days after the share sale closed, SpaceX also sold bonds", "along with the buyers of its bonds", "It used that money to pay off in full a short-term loan taken out earlier that year"]
+  c51: ["more than the 14.6 billion it took in from customers", "Sales in the third quarter, July to September, were far higher than a year earlier"]
+  c56: ["Starlink's profit in the third quarter was about double a year earlier"]
+  c66: ["What was left over was a small operating profit of 705 million dollars", "We used SpaceX's own figures for the first nine months of 2026"]
+  c50: ["has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX", "SpaceX pays rent over about five years"]
+  c163: ["Less comes out of the cash pile straight away"]
+  c15: ["Dragon, by SpaceX's count, was the first commercial spacecraft to deliver cargo to the space station and bring cargo back"]
+  c20: ["Counting by weight, SpaceX says it launched most of everything the world sent to orbit that year"]
+  c71: ["In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites", "In the third quarter alone, SpaceX spent 19.6 billion dollars on building"]
+  c76: ["In the third quarter alone, SpaceX spent 19.6 billion dollars on building, the figure we started with, while its operations brought in 9.6 billion dollars of cash"]
+  c82: ["its cash and government bonds fell by about as much"]
+  c83: ["to 63 billion nine months later", "SpaceX expects about two thirds of it to arrive within twelve months"]
+  c89: ["Each Starship launch, SpaceX expects, will carry up to 60 of those satellites"]
+  c98: ["Over the first three quarters of 2026, sales almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion"]
+  c115: ["sales almost doubled"]
+  c122: ["By our arithmetic, building ran about 10 billion dollars ahead of the cash the business produced", "With building now running ahead of the cash the business itself produces"]
+  c124: ["in the end SpaceX put in over half of the total itself"]
+  c129: ["Before any NASA money, there was private money", "SpaceX filed its first notice of a private share sale with the SEC, the US markets regulator, in August 2002"]
+  c140: ["SpaceX gives three main reasons", "It had started renting computing power to other companies, such as the AI firm Anthropic. More people were also using Grok, and it now owned Cursor"]
+  c142: ["EchoStar, another holder of airwaves licences, and SpaceX will pay mostly in its own shares"]
+  c143: ["Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase"]
+  c147: ["Since then, an entity managed by an affiliate of the investment firm Apollo Global Management"]
+  c151: ["That cash is not the same as profit"]
+  c153: ["By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites"]
+  c154: ["By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites", "For Starlink, building means more of those new satellites and the ground stations that talk to them"]
+  c155: ["its cash and government bonds fell by about as much"]
+  c156: ["by the end of June 2026, it had about 100 billion dollars in cash and in government bonds it could sell within days"]
+  c157: ["By our arithmetic, that is about a year's worth of sales at the third quarter's pace"]
+  c162: ["Much of the coming year's sales is already signed"]
+  c164: ["With that many, he alone could decide the outcome of shareholder votes"]
+  c145: ["other businesses and governments", "It also runs a secure version, Starshield, for US national security"]
+  c95: ["in the first half of 2027, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service", "Those are the radio frequencies its satellites need to reach ordinary phones"]
