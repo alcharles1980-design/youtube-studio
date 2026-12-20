@@ -72,3 +72,27 @@ Boxes for the showrunner to tick, each with its evidence:
    - check_quotes: 137 quotes, 0 missing.
    - own_sums: 0 disagree.
    - contract_check: 0 FAIL, 4 WARN. The two rejected sentences pass only because neither holds a digit. Each needs the wording change above, then its says added.
+
+## Addendum, draft 3y (19 Dec 2026)
+
+1. **Done:**
+   - **New rows:** c173-c176 added.
+     - c173 = 1.7 / 0.6 = 2.83;
+     - c174 = 1.25bn x 12 = 15bn, said only if the deal runs its full course;
+     - c175: quote checked at 424B4 lines 10782-10783;
+     - c176: quote checked at lines 1600-1616.
+   - **used_in:** c157 and c168 are back to [outline].
+   - **Says applied** for every row except two.
+   - **Glosses, each with its source line now in the row's note:**
+     - c44: lines 14948-14951, "retrospective combination ... for all periods presented".
+     - c147: the 8-K, "an entity managed by an affiliate of Apollo"; "Apollo-linked" keeps that scope.
+     - c155, c170, c82: "lent to governments" is our plain word for "Government securities". The filing does not name the governments, and 74m of the 38,561m is corporate debt.
+     - c151: the quote names upfront payments from customers (deferred revenue).
+     - Also noted: c16 (booster landing, line 9699) and c148 (the Q3 10-Q still names Terafab).
+   - **Rejected:**
+     - **c156**, "about 100 billion dollars in cash, plus money it had lent to governments". The CFO's 100bn already includes the 6.5bn of securities: cash and cash equivalents were 93.5bn. "plus" makes the total about 106.5bn. Change to: "by the end of June 2026, it had about 100 billion dollars in cash and in money it had lent to governments".
+     - **c129**, "that it was selling part of the company privately". We hold only the index line of the 2002 Regulation D notice, so the kind of security is unknown. Change to: "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public".
+2. **Checks** (check copy; `audits/2026-12-19_source-researcher_checks_draft3y.txt`):
+   - check_quotes: 139 quotes, 0 missing.
+   - own_sums: 0 disagree.
+   - contract_check: 5 FAIL, all from these two sentences. After the two wording changes, add those lines as the says of c156 and c129, and the check reaches 0 FAIL.
