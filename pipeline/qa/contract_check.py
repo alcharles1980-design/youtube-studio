@@ -543,7 +543,7 @@ def check_pictures(v, spoken, raw, add):
     for core, (p, text) in sorted(missing.items()): add('FAIL', f'NUMBERS: {core} is drawn on screen in paragraph {p} ("{text[:60]}") but is not in the script, its Sources or the ledger')
     if not missing: add('PASS', 'NUMBERS: every number drawn on screen is in the script, its Sources or the ledger')
     # PILOT_LESSONS 106 (20 Dec 2026): a document-page card's highlighted text must be the source's own words (pipeline/qa/docpage_quotes.py)
-    if (v / 'visuals/panels.py').exists() and (v / 'research/sources').is_dir():
+    if (r17_video(v) or (v / 'visuals/panels.py').exists()) and (v / 'research/sources').is_dir():
         try:
             sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import docpage_quotes
             for sev, msg in docpage_quotes.check(v): add(sev, msg)
@@ -595,11 +595,18 @@ def check_info(v, add):
     if not res: add('PASS', 'INFO-CHECK: something to read on every screen and no blank document page')
 
 
+R17_FROM = '2026-12-17'   # (20 Dec 2026, Albert 04:52 ET: the rules apply from now onwards) R17 / PL102-110 checks run on every video whose folder date is on or after this day.
+def r17_video(v):
+    """True for a video the R17 picture rules govern: its folder starts with a date on or after R17_FROM (the Buffett pilot and NVIDIA, published before, are not re-judged)."""
+    m = re.match(r'(\d{4}-\d{2}-\d{2})-', pathlib.Path(v).name)
+    return bool(m) and m.group(1) >= R17_FROM
+
+
 def check_frame_variety(v, add):
     """FRAME / VARIETY (R17; PILOT_LESSONS 109 and 110; 20 Dec 2026), wired like DOCPAGE: only for a video built with the panel system (visuals/panels.py), so older videos are untouched.
     VARIETY (pipeline/qa/variety_check.py) reads visuals/spec.py: a FAIL blocks. FRAME reads the newest pictures pack of THIS video (WORK/pictures_*/frame_fill.txt, written by
     pictures_pack.py, first line 'video: <name>'): a FAIL blocks; no pack yet is a note, not a FAIL."""
-    if not (v / 'visuals/panels.py').exists() or not (v / 'visuals/spec.py').exists(): return
+    if not (v / 'visuals/spec.py').exists() or not (r17_video(v) or (v / 'visuals/panels.py').exists()): return
     here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
     if (here / 'variety_check.py').exists():
         try:
@@ -620,7 +627,7 @@ def check_frame_variety(v, add):
     if (here / 'frame_fill.py').exists():
         packs = sorted((here.parents[1] / 'WORK').glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
         mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
-        if not mine: add('WARN', 'FRAME: no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)'); return
+        if not mine: add('FAIL' if r17_video(v) else 'WARN', 'FRAME: no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)'); return
         rows = mine.read_text().splitlines()[1:]; bad = [r for r in rows if r.startswith('FAIL FRAME-FILL ')]
         for r in bad[:6]: add('FAIL', 'FRAME ' + r.replace('FAIL FRAME-FILL ', '', 1)[:200])
         if len(bad) > 6: add('FAIL', f'FRAME: and {len(bad) - 6} more stills over the limit: {mine.parent.name}/frame_fill.txt')

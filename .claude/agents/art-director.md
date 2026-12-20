@@ -39,3 +39,8 @@ PL83 -> picture notes match what is drawn, never "not drawn" wrongly (note_scree
 
 **Information check (added 19 Dec 2026):** run `python3 pipeline/qa/info_check.py content/<folder>` before every pictures round:
 PL89 -> something to read on every screen, no blank pages (info_check)
+**First time right (added 20 Dec 2026, Albert 04:52 ET):** the pack must PASS PACE (30+ a minute, no still over 5 s), INFO, FRAME and VARIETY before any hand-off; contract_check blocks the render on them.
+R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
+PILOT_LESSONS 105 -> card source line comes from its claims rows (card_sources)
+PILOT_LESSONS 106 -> filing-page highlights are word for word from the source (docpage_quotes)
+PILOT_LESSONS 98 -> no overlay over text, edges, Analyst or charts (overlay_overlap)
