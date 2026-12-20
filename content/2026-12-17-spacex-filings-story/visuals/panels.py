@@ -149,7 +149,7 @@ def load_content():
     Y, W = C.YEL, C.WHITE
     add('three', 'cols', [1, 2, 3], title='SPACEX TODAY: THREE BUSINESSES', sub='The same company, three ways of making money',
         items=[('BUSINESS 1', 'ROCKETS', 'LAUNCHES FOR CUSTOMERS', W), ('BUSINESS 2', 'STARLINK', 'THE INTERNET SERVICE', Y), ('NEWEST OF ALL', 'AI', 'ARTIFICIAL INTELLIGENCE', W)])
-    add('sales3', 'rows', [1, 2, 3, 4], title='WHERE THE SALES CAME FROM, JULY TO SEPTEMBER 2026', sub='Sales = the money customers paid SpaceX',
+    add('sales3', 'rows', [1, 2, 3, 4], title='WHERE THE SALES CAME FROM, JULY TO SEPTEMBER 2026', sub="SpaceX Q3 2026 release; our sums; sales = money customers paid",
         items=[('ROCKETS', '12%  $1,767M', 'ABOUT ONE DOLLAR IN EVERY EIGHT', W), ('STARLINK', '36%  $5,248M', 'MORE THAN A THIRD', Y), ('AI', '52%  $7,560M', 'ABOUT HALF', W), ('THE QUESTION', 'WHICH OF THE THREE PAYS FOR THE OTHERS?', 'OUR ARITHMETIC, FROM SPACEX\'S OWN FIGURES', (250, 232, 228))],
         means='ROCKETS BROUGHT IN ABOUT ONE DOLLAR IN EVERY EIGHT OF THE SALES')
     add('founded', 'doc', [1], kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='CORPORATE INFORMATION',
@@ -159,7 +159,7 @@ def load_content():
         gloss='PRIVATE SALE = SHARES SOLD TO CHOSEN INVESTORS, NOT TO THE PUBLIC')
     add('f1a', 'cols', [1, 2, 3], title='FALCON 1, ATTEMPT 1', sub='SpaceX\'s first rocket',
         items=[('WHEN', 'MARCH 2006', 'ON A PACIFIC ATOLL', W), ('WHAT HAPPENED', 'FAILED', 'ABOUT 30 SECONDS AFTER LIFT-OFF', Y), ('THE CAUSE, THE FAA THOUGHT', 'A FUEL LEAK', 'FAA, 2Q 2006 LAUNCH REPORT', W)])
-    add('nasa06', 'flow', [1, 2, 3], title='18 AUGUST 2006: THE NASA AGREEMENT', sub='Months after the first failed launch',
+    add('nasa06', 'flow', [1, 2, 3], title='18 AUGUST 2006: THE NASA AGREEMENT', sub="NASA SP-2014-617; months after the first failed launch",
         items=[('NASA', 'THE CUSTOMER', 'THE US SPACE AGENCY', W), ('SIGNED AN AGREEMENT WORTH', '$278 MILLION', 'FOR CARGO TO ORBIT', Y), ('SPACEX', 'THE SUPPLIER', 'TO DEVELOP THE WAY TO DO IT', W)],
         means='NASA WAS PAYING SPACEX TO DEVELOP A COMMERCIAL WAY OF CARRYING CARGO INTO ORBIT')
     add('purpose', 'rows', [1, 2], title='WHAT THE NASA MONEY WAS FOR', sub='SpaceX and NASA, 2006',
@@ -188,7 +188,7 @@ def load_content():
         items=[('TRIES 1 TO 3', 'FAILED', 'MARCH 2006, MARCH 2007, AUGUST 2008', Y), ('TRY 4', 'ORBIT', '28 SEPTEMBER 2008', W), ('PRIVATELY DEVELOPED', 'BUILT BY A COMPANY', 'NOT BY A GOVERNMENT', W)])
     add('wages', 'cols', [1, 2, 3], title='ONE ORBIT IS NOT A BUSINESS', sub='Late 2008',
         items=[('REACHING ORBIT ONCE', 'PAYS NO WAGES', 'ONE SUCCESS BRINGS NO REGULAR INCOME', Y), ('REGULAR WORK', 'DOES', 'PAYS THE STAFF EVERY MONTH', W), ('ONLY MONTHS LATER', 'NASA OFFERED SOME', 'A CARGO CONTRACT (NEXT)', W)])
-    add('cargo', 'cols', [1, 2, 3], title='23 DECEMBER 2008: THE NASA CARGO CONTRACT', sub='Cargo to the space station',
+    add('cargo', 'cols', [1, 2, 3], title='23 DECEMBER 2008: THE NASA CARGO CONTRACT', sub="NASA SP-2014-617, chapter 6; cargo to the space station",
         items=[('WORTH', '$1.6 BILLION', 'A CONTRACT FOR WORK DONE', Y), ('FOR', '12 FLIGHTS', 'CARGO TO THE SPACE STATION', W), ('USING', 'DRAGON', 'THE COMPANY\'S CAPSULE', W)],
         means='REGULAR WORK: NASA PAYING SPACEX TO CARRY CARGO')
     add('payhow', 'cols', [1, 2], title='TWO WAYS NASA PAID', sub='NASA SP-2014-617, chapters 5 and 6',
@@ -216,21 +216,21 @@ def load_content():
         quote='the largest LEO constellation in existence', gloss='LEO = LOW EARTH ORBIT; A CONSTELLATION = A GROUP OF SATELLITES')
     add('three_years', 'flow', [1, 2, 3], title='WITHIN THREE YEARS OF THE FIRST LAUNCH', sub='SpaceX says',
         items=[('SOLVED', 'TECHNICAL PROBLEMS', 'OF THE SATELLITES', W), ('AND SOLVED', 'PRODUCTION PROBLEMS', 'BUILDING THEM', Y), ('RESULT', 'LARGEST OF ITS KIND', 'CONSTELLATION IN LOW ORBIT', W)])
-    add('sub_vs_launch', 'cols', [1, 2], title='WHY A SUBSCRIPTION IS DIFFERENT', sub='A launch against a dish',
+    add('sub_vs_launch', 'cols', [1, 2], title='WHY A SUBSCRIPTION IS DIFFERENT', sub="SpaceX 424B4; a launch against a dish",
         items=[('A LAUNCH', 'PAID FOR ONCE', '', W), ('A SUBSCRIPTION', 'MONEY IN EVERY MONTH', 'ABOUT 10.3 MILLION SUBSCRIBERS, 31 MARCH 2026', Y)],
         means='A SUBSCRIPTION BRINGS MONEY IN EVERY MONTH; A LAUNCH IS PAID FOR ONCE')
     add('customers', 'cols', [1, 2, 3, 4], title='WHO BUYS STARLINK', sub='Besides homes',
         items=[('CUSTOMER 1', 'HOMES', 'THE DISH ON THE ROOF', W), ('CUSTOMER 2', 'AIRLINES, SHIPS', 'E.G. UNITED AIRLINES, CARNIVAL, MAERSK', Y), ('CUSTOMER 3', 'GOVERNMENTS', 'AND OTHER BUSINESSES', W), ('CUSTOMER 4', 'PHONES', 'THROUGH CARRIERS SUCH AS T-MOBILE', W)])
-    add('growth', 'cols', [1, 2, 3], title='STARLINK SALES, 2023 TO 2025', sub='Sales = the money customers paid; SpaceX 424B4 and our sum',
+    add('growth', 'cols', [1, 2, 3], title='STARLINK SALES, 2023 TO 2025', sub='Sales = the money customers paid; SpaceX 424B4 and our arithmetic',
         items=[('2023', '$3.9B', 'STARLINK SALES', W), ('2025', '$11.4B', 'STARLINK SALES', Y), ('OUR ARITHMETIC', 'ABOUT 2.9 TIMES', 'IN TWO YEARS', W)],
         means='STARLINK GREW INTO A BIG BUSINESS FAST')
-    add('opdef', 'flow', [1, 2, 3], title='STARLINK, 2025: SALES AND PROFIT', sub='Profit from running the business = operating profit',
+    add('opdef', 'flow', [1, 2, 3], title='STARLINK, 2025: SALES AND PROFIT', sub="SpaceX 424B4; profit from running it = operating profit",
         items=[('SALES', '$11.4B', 'WHAT CUSTOMERS PAID', W), ('MINUS', 'COSTS OF RUNNING IT', '', Y), ('OPERATING PROFIT', '$4.4B', 'WHAT WAS LEFT', W)],
         means='STARLINK\'S PROFIT ALONE WAS MORE THAN ALL THE ROCKET BUSINESS\'S SALES THAT YEAR')
     add('launch_share', 'cols', [1, 2, 3], title='SPACEX\'S LAUNCHES, 2025', sub='SpaceX\'s own count, 424B4',
         items=[('MISSIONS', '170', 'LAUNCHES IN 2025', W), ('MEASURED BY', 'WEIGHT', 'HOW MUCH WENT TO ORBIT', Y), ('SPACEX\'S SHARE', 'OVER 80%', 'OF THE WORLD\'S MASS TO ORBIT', W)],
         means='SPACEX LAUNCHED MOST OF EVERYTHING THE WORLD SENT TO ORBIT, BY WEIGHT')
-    add('starship', 'cols', [1, 2], title='THE NEXT-GENERATION ROCKET', sub='Rocket business, 2025',
+    add('starship', 'cols', [1, 2], title='THE NEXT-GENERATION ROCKET', sub="SpaceX 424B4, rocket business, 2025",
         items=[('NAME', 'STARSHIP', 'SPACEX\'S NEXT-GENERATION ROCKET', W), ('RESEARCH SPENT, 2025', '$3 BILLION', 'ON A ROCKET THAT HAD NOT YET FLOWN A REVENUE MISSION', Y)],
         means='ALL THAT RESEARCH MONEY WENT INTO A ROCKET THAT HAD NOT YET BROUGHT IN REVENUE')
     add('reading', 'flow', [1, 2], title='OUR READING OF THE FIGURES, 2025', sub='Our reading, not SpaceX\'s words',
@@ -262,7 +262,7 @@ def load_content():
         items=[('PRESIDENT OF SPACEX', 'GWYNNE SHOTWELL', 'LATER TOLD A NASA INTERVIEWER WHAT HER HARDEST JOB HAD BEEN', Y)])
 
     # ======== v2b (draft 3w, 19 Dec 2026): panels for the changed chapters 1-4 sentences and for chapters 5-7 ========
-    add('sales3', 'rows', [1, 2, 3, 4], title='WHERE THE SALES CAME FROM, JULY TO SEPTEMBER 2026', sub='Sales = the money customers paid SpaceX',
+    add('sales3', 'rows', [1, 2, 3, 4], title='WHERE THE SALES CAME FROM, JULY TO SEPTEMBER 2026', sub="SpaceX Q3 2026 release; our sums; sales = money customers paid",
         items=[('ROCKETS', '12%  $1,767M', 'ABOUT ONE DOLLAR IN EVERY EIGHT', W), ('STARLINK', '36%  $5,248M', 'MORE THAN A THIRD', Y), ('AI', '52%  $7,560M', 'ABOUT HALF: THE BIGGEST SELLER', W), ('THE QUESTION', 'WHICH OF THE THREE PAYS FOR THE OTHERS?', 'OUR ARITHMETIC, FROM SPACEX\'S OWN FIGURES', (250, 232, 228))],
         means='THE NEWEST BUSINESS SELLS THE MOST', theme='butter')
     add('start', 'cols', [1, 2], title='14 MARCH 2002', sub='Where SpaceX\'s story starts',
@@ -272,7 +272,7 @@ def load_content():
         means='STEADY INCOME, IF THE ROCKETS WORK')
     add('payhow', 'cols', [1, 2], title='TWO WAYS NASA PAID', sub='NASA SP-2014-617, chapters 5 and 6',
         items=[('2006 AGREEMENT', 'PAID PER MILESTONE', 'CARRIED ON THROUGH 2012. NASA PAID $396M; 18 MILESTONES ADDED', W), ('2008 CONTRACT', 'PAID PER DELIVERY', 'THE NEW MONEY WAS FOR DELIVERIES', Y)])
-    add('tl06', 'cols', [1, 2], title='MARCH TO AUGUST 2006', sub='The gap between the failure and the deal',
+    add('tl06', 'cols', [1, 2], title='MARCH TO AUGUST 2006', sub="NASA SP-2014-617; FAA, 2Q 2006",
         items=[('MAR 2006', 'FAILED LAUNCH', 'FALCON 1, ATTEMPT 1', W), ('18 AUG 2006', 'NASA DEAL: $278 MILLION', 'MONEY PAID ONE STEP AT A TIME', Y)], means='NASA MONEY, PAID STEP BY STEP')
     add('steps', 'rows', [1, 2], title='THE MILESTONES: WHAT NASA PAID FOR', sub='NASA paid as each agreed step was completed',
         items=[('EACH AGREED MILESTONE', 'PAID WHEN IT IS COMPLETED', 'NOT BEFORE', Y), ('SOME OF THEM', 'PROOF SPACEX COULD RAISE ITS OWN PART OF THE COST', 'THE FINANCIAL MILESTONES', W)])
@@ -290,31 +290,31 @@ def load_content():
         items=[('SPACEX COUNTS DRAGON AS THE', 'FIRST COMMERCIAL SPACECRAFT', 'TO DELIVER CARGO TO THE STATION', Y), ('AND TO', 'BRING CARGO BACK', 'DRAGON RETURNS WITH CARGO', W)])
     add('lead3', 'cols', [1, 2, 3], title='STARLINK, FROM LAUNCH TO LARGEST', sub='SpaceX 424B4',
         items=[('2019', 'FIRST LAUNCH', '', W), ('2020', 'SERVICE FOR CUSTOMERS', 'CUSTOMERS START TO PAY', Y), ('WITHIN 3 YEARS OF FIRST LAUNCH', 'LARGEST OF ITS KIND', 'CONSTELLATION IN LOW ORBIT, SPACEX SAYS', W)])
-    add('growth', 'cols', [1, 2, 3], title='STARLINK SALES, 2023 TO 2025', sub='Sales = the money customers paid; SpaceX 424B4 and our sum',
+    add('growth', 'cols', [1, 2, 3], title='STARLINK SALES, 2023 TO 2025', sub='Sales = the money customers paid; SpaceX 424B4 and our arithmetic',
         items=[('2023', '$3.9B', 'STARLINK SALES', W), ('2025', '$11.4B', 'STARLINK SALES', Y), ('OUR ARITHMETIC', 'ABOUT 2.9 TIMES', 'IN TWO YEARS', W)], means='SALES ALMOST TRIPLED')
-    add('opdef', 'flow', [1, 2, 3], title='STARLINK, 2025: SALES AND PROFIT', sub='Profit from running the business = operating profit',
+    add('opdef', 'flow', [1, 2, 3], title='STARLINK, 2025: SALES AND PROFIT', sub="SpaceX 424B4; profit from running it = operating profit",
         items=[('SALES', '$11.4B', 'WHAT CUSTOMERS PAID', W), ('MINUS', 'COSTS OF RUNNING IT', '', Y), ('OPERATING PROFIT', '$4.4B', 'WHAT WAS LEFT', W)])
     add('payrest', 'cols', [1], title='THE PART THAT PAYS', sub='Our reading of the figures',
         items=[('STARLINK, 2025', 'THE PART OF SPACEX THAT COULD PAY FOR THE REST', 'ITS PROFIT WAS MORE THAN ALL ROCKET SALES', Y)], means='STARLINK CAN PAY FOR THE REST')
-    add('starship', 'cols', [1, 2], title='THE NEXT-GENERATION ROCKET', sub='Rocket business, 2025',
+    add('starship', 'cols', [1, 2], title='THE NEXT-GENERATION ROCKET', sub="SpaceX 424B4, rocket business, 2025",
         items=[('NAME', 'STARSHIP', 'SPACEX\'S NEXT-GENERATION ROCKET', W), ('RESEARCH SPENT, 2025', '$3 BILLION', 'ON A ROCKET THAT HAD NOT YET FLOWN A REVENUE MISSION', Y)], means='MONEY SPENT BEFORE ANY REVENUE')
-    add('notsame', 'cols', [1, 2], title='SALES AGAINST MONEY MADE', sub='The group, 2025',
+    add('notsame', 'cols', [1, 2], title='SALES AGAINST MONEY MADE', sub="SpaceX 424B4, the group, 2025; our arithmetic",
         items=[('SALES', 'GROWING', 'ABOUT 34% A YEAR, 2023 TO 2025', W), ('OPERATING RESULT', 'A LOSS', 'GROWING SALES ARE NOT THE SAME AS MAKING MONEY', Y)], means='SALES UP, BUT STILL A LOSS')
     add('aisank', 'flow', [1, 2], title='THE AI BUSINESS AND THE GROUP', sub='2025, SpaceX 424B4',
         items=[('THE AI BUSINESS', 'LOST $6.4 BILLION', 'MORE THAN STARLINK\'S WHOLE PROFIT', Y), ('BECAUSE OF IT', 'THE WHOLE GROUP LOST MONEY', '', W)], means='AI\'S LOSS SANK THE GROUP')
-    add('cash_more', 'cols', [1], title='AFTER THE SHARE SALE', sub='15 June 2026',
+    add('cash_more', 'cols', [1], title='AFTER THE SHARE SALE', sub="SpaceX Q3 2026 release; 15 June 2026",
         items=[('NEW CASH, AFTER COSTS', 'ABOUT $85.7 BILLION', 'FAR MORE THAN ITS BUSINESSES BROUGHT IN: MONEY IT COULD SPEND ON GROWING', Y)], means='FAR MORE CASH THAN THE BUSINESS MAKES')
-    add('bonds', 'flow', [1, 2], title='ELEVEN DAYS AFTER THE SHARE SALE CLOSED', sub='SpaceX 8-Ks of 23 and 26 June 2026',
+    add('bonds', 'flow', [1, 2], title='ELEVEN DAYS AFTER THE SHARE SALE CLOSED', sub="SpaceX 8-Ks of 15 and 26 June 2026; our arithmetic",
         items=[('15 JUNE 2026', 'THE SHARE SALE CLOSED', 'OUTSIDE INVESTORS BOUGHT SHARES', W), ('11 DAYS LATER', 'BONDS SOLD: $25B', 'BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST', Y)])
     add('bridge', 'flow', [1, 2, 3], title='WHAT THE BOND MONEY DID', sub='SpaceX 8-Ks of 23 and 26 June 2026; 10-Q Q2 2026',
         items=[('BONDS SOLD', '$25 BILLION', 'JUNE 2026', Y), ('PAID OFF', 'A BRIDGE LOAN ($20B)', 'TAKEN OUT EARLIER THAT YEAR', W), ('RESULT', 'REPAID IN FULL', 'ANYTHING LEFT: GENERAL PURPOSES', W)])
     add('pile', 'cols', [1, 2, 3], title='THE PILE, END OF JUNE 2026', sub='SpaceX Q2 2026 release; 10-Q Q2 2026',
         items=[('THE PILE', 'ABOUT $100 BILLION', 'CASH AND MONEY LENT TO GOVERNMENTS', Y), ('ABOUT $93.5B', 'CASH, OR CLOSE TO IT', '', W), ('ABOUT $6.5B', 'SHORT-TERM SECURITIES', 'MONEY IT HAD LENT TO GOVERNMENTS', Y)])
-    add('bothcash', 'cols', [1], title='WHAT ITS FILINGS SAY', sub='SpaceX 10-Q Q2 2026',
+    add('bothcash', 'cols', [1], title='WHAT ITS FILINGS SAY', sub="SpaceX 10-Q Q2 2026; Q2 2026 release",
         items=[('THE FILINGS LIST BOTH', 'AMONG ITS MAIN SOURCES OF CASH', 'THE CASH AND THE SHORT-TERM SECURITIES', Y)], means='A PILE OF ABOUT $100B TO SPEND')
     add('ask', 'rows', [1, 2], title='EVERYTHING THAT FOLLOWS TRACKS THAT PILE', sub='Chapter 5',
         items=[('QUESTION 1', 'WHERE IS THE MONEY GOING?', '', Y), ('QUESTION 2', 'CAN THE BUSINESS PAY ITS OWN WAY YET?', '', W)])
-    add('tbl', 'table', [1, 2, 3, 4], title='THE THREE BUSINESSES, SIDE BY SIDE', sub='SpaceX\'s own figures; our sums',
+    add('tbl', 'table', [1, 2, 3, 4], title='THE THREE BUSINESSES, SIDE BY SIDE', sub="SpaceX Q3 2026 release; 10-Q; our sums",
         heads=['ROCKETS', 'STARLINK', 'AI'], rows=[('SALES, Q3 2026', ['$1.77B', '$5.25B', '$7.56B'], 2, 'GREW FASTEST'),
         ('OPERATING RESULT, JAN-SEP 2026 (MADE OR LOST FROM RUNNING IT)', ['-$1.2B', '+$5.2B', '-$3.3B'], 1, 'ONLY ONE IN THE GREEN'),
         ('BUILDING SPEND, Q3 2026 (TOTAL $19.6B)', ['$1.6B', '$1.5B', '$16.4B'], 2, '84% OF IT'),
@@ -325,39 +325,39 @@ def load_content():
         items=[('ANTHROPIC, AGREED MAY 2026', '$1.25 BILLION A MONTH', 'TO MAY 2029', Y), ('BUT', 'EITHER SIDE MAY END IT', 'AFTER THE FIRST 3 MONTHS, ON 90 DAYS\' NOTICE', W)])
     add('rentout', 'flow', [1, 2, 3], title='BUILT FOR AI, RENTED OUT', sub='SpaceX 424B4, Business',
         items=[('SPACEX\'S', 'DATA CENTRES', 'BUILT FOR AI', W), ('RENTED', 'COMPUTING POWER', 'STRAIGHT OUT', Y), ('TO', 'OTHER AI COMPANIES', 'SUCH AS ANTHROPIC', W)], means='IT RENTS OUT WHAT IT BUILDS')
-    add('balance', 'cols', [1, 2], title='STARLINK AGAINST THE OTHER TWO', sub='Operating result, January to September 2026',
+    add('balance', 'cols', [1, 2], title='STARLINK AGAINST THE OTHER TWO', sub="SpaceX Q3 2026 release, nine months; our arithmetic",
         items=[('STARLINK, A PROFIT OF', '+$5.2B', 'MADE FROM RUNNING ITS BUSINESS', Y), ('ROCKETS AND AI, LOSSES OF', '-$1.2B AND -$3.3B', 'PUT TOGETHER, SMALLER THAN STARLINK\'S PROFIT', W)])
-    add('onlystar', 'cols', [1], title='WHO PAYS ITS OWN WAY', sub='Operating result, January to September 2026',
+    add('onlystar', 'cols', [1], title='WHO PAYS ITS OWN WAY', sub="SpaceX Q3 2026 release, nine months; our arithmetic",
         items=[('LEFT OVER', '+$705 MILLION', 'A SMALL OPERATING PROFIT FOR THE WHOLE GROUP, MATCHING SPACEX\'S OWN TOTAL', Y)], means='ONLY STARLINK PAYS ITS WAY')
     add('build_def', 'cols', [1, 2, 3], title='WHAT "BUILDING" MEANS', sub='Things that last for years',
         items=[('BUILDING 1', 'DATA CENTRES', 'FULL OF AI COMPUTERS', W), ('BUILDING 2', 'ROCKETS AND LAUNCH SITES', '', Y), ('BUILDING 3', 'STARLINK SATELLITES', '', W)], means='BUILDING = THINGS THAT LAST FOR YEARS')
     add('cashnote', 'cols', [1, 2], title='CASH IS NOT PROFIT', sub='SpaceX 10-Qs',
         items=[('CASH INCLUDES', 'MONEY CUSTOMERS PAID UP FRONT', '', Y), ('AND LEAVES OUT', 'COSTS THAT USE NO CASH', 'LIKE EQUIPMENT WEARING OUT', W)])
-    add('cantcover', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub='Our arithmetic',
+    add('cantcover', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub="SpaceX 10-Qs; Q3 2026 release; our arithmetic",
         items=[('THE BUSINESS', 'COULD NOT YET COVER ITS BUILDING', 'ABOUT $10B SHORT OF THE CASH IT NEEDED', Y)], means='THE BUSINESS CAN\'T YET PAY FOR ITS BUILDING')
-    add('bondsheld', 'cols', [1, 2], title='WHAT THE SEPTEMBER PILE WAS MADE OF', sub='30 September 2026; SpaceX 10-Q, Note 7',
+    add('bondsheld', 'cols', [1, 2], title='WHAT THE SEPTEMBER PILE WAS MADE OF', sub="30 Sep 2026; Q3 2026 release (cash); 10-Q Q3 2026, Note 7",
         items=[('CASH', '$51.3B', 'A MAIN SOURCE OF MONEY TO SPEND', W), ('GOVERNMENT BONDS', '$38.5B', 'SHORT-TERM SECURITIES, ALSO A MAIN SOURCE', Y)])
-    add('shrink', 'cols', [1], title='THE PILE, 30 JUNE TO 30 SEPTEMBER', sub='Our sum',
+    add('shrink', 'cols', [1], title='THE PILE, 30 JUNE TO 30 SEPTEMBER', sub="SpaceX 10-Q Q2 2026; Q3 2026 release; our arithmetic",
         items=[('THE PILE BUILT UP BY THE SHARE SALE', 'WAS SHRINKING', 'DOWN ABOUT $10B IN THREE MONTHS', Y)], means='THE SHARE-SALE MONEY IS PAYING THE GAP')
-    add('twice', 'cols', [1], title='BUILDING AGAINST SALES, Q3 2026', sub='Our arithmetic',
+    add('twice', 'cols', [1], title='BUILDING AGAINST SALES, Q3 2026', sub="SpaceX Q3 2026 release; our arithmetic",
         items=[('THE AI BUSINESS', 'SPENT MORE THAN TWICE WHAT IT SOLD', 'THE OTHER TWO SPENT LESS THAN THEY SOLD', Y)], means='AI BUILDS MORE THAN TWICE WHAT IT SELLS')
-    add('pulling', 'cols', [1, 2], title='JANUARY TO SEPTEMBER, 2025 AGAINST 2026', sub='Our sums',
+    add('pulling', 'cols', [1, 2], title='JANUARY TO SEPTEMBER, 2025 AGAINST 2026', sub="SpaceX 10-Q Q3 2026; Q3 2026 release; our arithmetic",
         items=[('SALES', 'ALMOST DOUBLED', '$13.7B TO $27.1B', W), ('BUILDING', 'GREW MUCH FASTER', '$13.8B TO $48.1B', Y)], means='BUILDING IS PULLING AHEAD OF SALES')
     add('backlog_def', 'cols', [1], title='BACKLOG', sub='SpaceX\'s word for sales already lined up',
         items=[('BACKLOG =', 'WORK CUSTOMERS HAVE SIGNED UP FOR', 'SOME OF IT ALREADY PAID FOR, THAT SPACEX HAS NOT YET DONE', Y)])
     add('grew', 'cols', [1], title='THE BACKLOG, NINE MONTHS', sub='SpaceX 424B4 (31 Dec 2025); 10-Q Q3 2026 (30 Sep 2026)',
         items=[('BACKLOG GREW', '$28.4B TO $63B', 'FROM THE END OF 2025 TO NINE MONTHS LATER', Y)])
-    add('quarters', 'cols', [1, 2], title='HOW BIG IS THE BACKLOG?', sub='Our arithmetic',
+    add('quarters', 'cols', [1, 2], title='HOW BIG IS THE BACKLOG?', sub="SpaceX 10-Q Q3 2026; Q3 2026 release; our arithmetic",
         items=[('$63.0B', 'ABOUT 4 QUARTERS OF SALES', 'AT THE THIRD QUARTER\'S RATE OF $14.6B', W), ('BUT SPACEX EXPECTS', 'ABOUT 67% WITHIN A YEAR', 'TO TURN INTO SALES', Y)], means='MUCH OF NEXT YEAR\'S SALES ALREADY SIGNED')
     add('three_builds', 'cols', [1, 2, 3], title='EACH BUSINESS BUILDS SOMETHING DIFFERENT', sub='SpaceX filings',
         items=[('ROCKETS', 'STARSHIP', 'THE ROCKET WHOSE RESEARCH COST SO MUCH IN 2025', W), ('STARLINK', 'NEW SATELLITES', 'AND THE GROUND STATIONS THAT TALK TO THEM', Y), ('AI', 'DATA CENTRES', 'FULL OF CHIPS', W)])
-    add('flight', 'cols', [1, 2, 3], title='STARSHIP, THIRD QUARTER OF 2026', sub='SpaceX Q3 2026 release',
+    add('flight', 'cols', [1, 2, 3], title='STARSHIP, THIRD QUARTER OF 2026', sub="SpaceX Q3 2026 release; 424B4 (Starship V3 plan)",
         items=[('FIRST', 'ORBITAL FLIGHT', 'IN THE SAME QUARTER', W), ('CARRYING', 'A NEW GENERATION OF STARLINK SATELLITES', '26 STARLINK V3 SATELLITES', Y), ('ACCORDING TO SPACEX', 'FIRST MISSION THAT BROUGHT IN REVENUE', 'STARSHIP V3 (PLAN): 100 TONNES TO ORBIT, FULLY REUSABLE', W)])
     add('louisiana', 'cols', [1, 2, 3], title='BEYOND STARSHIP ITSELF', sub='Plans, SpaceX Q3 2026 release',
         items=[('PLAN', 'A NEW SPACEPORT IN LOUISIANA', 'STARBASE', W), ('DESIGNED FOR', 'THOUSANDS OF STARSHIP FLIGHTS A YEAR', '', Y), ('FIRST LAUNCH TARGETED', '2029', '', W)])
     add('v3', 'cols', [1, 2], title='WHAT STARLINK BUILDS', sub='Plans, SpaceX Q3 2026 release; 424B4',
         items=[('NEW SATELLITES (STARLINK V3, A PLAN)', 'UP TO 60 PER STARSHIP LAUNCH', 'SPACEX EXPECTS', Y), ('ALSO', 'GROUND STATIONS', 'THE DISHES THAT TALK TO THE SATELLITES', W)])
-    add('gw', 'cols', [1, 2], title='BUILDING FOR AI', sub='Computing capacity, counted in gigawatts of power; SpaceX\'s count',
+    add('gw', 'cols', [1, 2], title='BUILDING FOR AI', sub="Computing capacity in gigawatts; SpaceX Q3 2026 release",
         items=[('30 SEPTEMBER 2025', '0.6 GW', 'A YEAR EARLIER', W), ('30 SEPTEMBER 2026', '1.7 GW', 'NEARLY TRIPLED IN A YEAR (OUR ARITHMETIC)', Y)])
     add('lease', 'flow', [1, 2, 3], title='RENTING THE EQUIPMENT', sub='SpaceX 8-K, 1 December 2026 (filed 4 December)',
         items=[('AN APOLLO-MANAGED ENTITY', 'BUYS THE EQUIPMENT', 'UP TO ABOUT $51.3B OF AI COMPUTING EQUIPMENT', W), ('THEN', 'LEASES IT TO SPACEX', '', Y), ('SPACEX', 'PAYS RENT OVER ABOUT 5 YEARS', 'AVERAGE RATE ABOUT 8.28%', W)], means='RENT, NOT ALL THE CASH AT ONCE')
@@ -374,14 +374,14 @@ def load_content():
     add('next4', 'rows', [1, 2, 3, 4], title='FOUR THINGS COME NEXT', sub='SpaceX Q3 2026 release; 10-Q; 424B4',
         items=[('FIRST', 'NEXT QUARTERLY RESULTS: DATE NOT YET ANNOUNCED', '', Y), ('THEN, FIRST HALF OF 2027', 'AIRWAVES DEAL FOR STARLINK MOBILE', 'EXPECTED TO CLOSE', W), ('12 JUNE 2027', 'MUSK\'S SHARES LEAVE THE LOCK-UP', '', W), ('BY 30 NOV 2027', 'ECHOSTAR AIRWAVES PURCHASE', 'SPACEX\'S ASSUMPTION', W)])
 
-    add('onethird', 'cols', [1], title='IF THAT ONE CUSTOMER LEFT', sub='SpaceX 10-Q Q3 2026, Concentration of risk',
+    add('onethird', 'cols', [1], title='IF THAT ONE CUSTOMER LEFT', sub="SpaceX 10-Q Q3 2026, Concentration of risk; our reading",
         items=[('34.5% OF REVENUE, JULY TO SEPTEMBER 2026', 'ABOUT A THIRD OF THE COMPANY\'S SALES WOULD GO WITH IT', '', Y)], means='A THIRD OF SALES FROM ONE CUSTOMER')
     add('alone', 'cols', [1], title='ABOUT 82.3% OF THE VOTES', sub='SpaceX 424B4, after the share sale',
         items=[('WITH THAT MANY, MUSK', 'ALONE COULD DECIDE ANY VOTE OF THE SHAREHOLDERS', '', Y)], means='HE ALONE CONTROLS THE VOTES')
 
-    add('pays4', 'cols', [1, 2], title='WHAT THE GOOD NEWS SHOWS', sub='SpaceX Q3 2026 release; 10-Q',
+    add('pays4', 'cols', [1, 2], title='WHAT THE GOOD NEWS SHOWS', sub="SpaceX Q3 2026 release; 10-Q; our arithmetic",
         items=[('THE BUSINESS THAT PAYS FOR THE OTHERS', 'STARLINK, STILL GROWING', 'ITS PROFIT ABOUT DOUBLE A YEAR EARLIER', Y), ('THE BIGGEST SPENDER', 'COVERED ITS RUNNING COSTS', 'AI, FOR ONE QUARTER: JULY TO SEPTEMBER 2026', W)], means='STARLINK GROWING; AI COVERED ITS COSTS FOR ONE QUARTER')
-    add('appol', 'flow', [1, 2], title='FOR ITS AI COMPUTERS', sub='SpaceX 8-K, 1 December 2026',
+    add('appol', 'flow', [1, 2], title='FOR ITS AI COMPUTERS', sub="SpaceX 8-K filed 4 Dec 2026 (lease signed 1 Dec)",
         items=[('AN APOLLO-LINKED INVESTOR', 'BUYS THE EQUIPMENT', 'UP TO ABOUT $51.3B', Y), ('THEN', 'LEASES IT TO SPACEX', 'SO SPACEX PAYS RENT, NOT ALL AT ONCE', W)])
     add('orbitq', 'doc', [1], kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='ORBITAL AI COMPUTE SATELLITES',
         quote='We expect to begin deploying our orbital AI compute satellites as early as 2028', gloss='ORBITAL = IN ORBIT AROUND THE EARTH')
@@ -402,7 +402,7 @@ def load_content():
         quote='I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it', gloss='HER FOCUS: KEEPING THE COMPANY ALIVE')
     add('starshield', 'cols', [1], title='STARSHIELD', sub='SpaceX 424B4, Business',
         items=[('A SECURE VERSION OF STARLINK', 'FOR US NATIONAL SECURITY', '', Y)])
-    add('times46', 'cols', [1], title='THE SHARE SALE CASH AGAINST A YEAR OF SALES', sub='Our arithmetic; SpaceX 424B4; 8-K',
+    add('times46', 'cols', [1], title='THE SHARE SALE CASH AGAINST A YEAR OF SALES', sub="SpaceX 424B4; Q3 2026 release; our arithmetic",
         items=[('$85.7B RECEIVED', 'ABOUT 4.6x', '2025 SALES OF SPACEX AS A WHOLE: $18.7B', Y)], means='FAR MORE CASH THAN A YEAR OF SALES')
     add('yearly', 'cols', [1, 2], title='ONE CONTRACT, OVER A YEAR', sub='Our arithmetic; SpaceX 424B4 and 10-Q',
         items=[('12 MONTHS x $1.25B', 'ABOUT $15B A YEAR', 'ANTHROPIC, AGREED MAY 2026', Y), ('IF IT RAN ITS FULL COURSE', 'OUR ARITHMETIC', 'EITHER SIDE MAY END IT AFTER THE FIRST 3 MONTHS', W)], means='ABOUT $15B A YEAR, IF IT RUNS ITS COURSE')
@@ -412,14 +412,14 @@ def load_content():
         items=[('OPERATING PROFIT, FIRST TIME', '+$431 MILLION', 'IN THE FIGURES SPACEX HAS PUBLISHED', Y)], means='AI COVERED ITS RUNNING COSTS, FOR ONE QUARTER')
     add('custb', 'cols', [1], title='ONE CUSTOMER OF THE AI BUSINESS', sub='SpaceX 10-Q Q3 2026, Concentration of risk',
         items=[('UNNAMED IN THE FILING', '34.5% OF SPACEX\'S SALES', 'JULY TO SEPTEMBER 2026', Y)])
-    add('buyers', 'cols', [1, 2], title='SINCE JUNE 2026', sub='SpaceX 424B4; 8-K 26 Jun 2026',
+    add('buyers', 'cols', [1, 2], title='SINCE JUNE 2026', sub="SpaceX 424B4; 8-K 26 Jun 2026; our arithmetic",
         items=[('NEW MONEY FROM', 'BUYERS OF THE SHARES', 'THE SHARE SALE', Y), ('AND FROM', 'BUYERS OF ITS BONDS', '$25B SOLD 26 JUNE 2026', W)])
-    add('gap10', 'cols', [1, 2], title='JULY TO SEPTEMBER 2026', sub='Our reading of SpaceX\'s figures',
+    add('gap10', 'cols', [1, 2], title='JULY TO SEPTEMBER 2026', sub="Our arithmetic, from SpaceX's 10-Qs and Q3 2026 release",
         items=[('BUILDING RAN AHEAD OF', 'THE CASH THE BUSINESS PRODUCES', 'ABOUT $10B', Y), ('OUR READING', 'THE SHARE SALE CASH PAYS THE DIFFERENCE', '', W)], means='THE SHARE-SALE CASH PAYS THE GAP')
 
     add('cents', 'cols', [1, 2], title='BUILDING PER $1 OF SALES, Q3 2026', sub='Our arithmetic; SpaceX Q3 2026 release',
         items=[('STARLINK', 'ABOUT 29 CENTS', 'FOR EVERY DOLLAR OF ITS SALES', Y), ('THE ROCKETS', 'ABOUT 91 CENTS', 'FOR EVERY DOLLAR OF THEIR SALES', W)], means='THE OTHER TWO SPENT LESS THAN THEY SOLD')
-    add('sales2', 'cols', [1], title='JANUARY TO SEPTEMBER', sub='Our sums; SpaceX Q3 2026 release',
+    add('sales2', 'cols', [1], title='JANUARY TO SEPTEMBER', sub="SpaceX 10-Q Q3 2026; our arithmetic",
         items=[('SALES, FIRST THREE QUARTERS OF 2026', '$13.7B TO $27.1B', 'ALMOST DOUBLE THE SAME MONTHS A YEAR BEFORE', Y)])
     add('founders', 'cols', [1, 2], title='WHO PAID FIRST', sub='SEC filing index; NASA SP-2014-617',
         items=[('FIRST', 'ITS FOUNDER AND PRIVATE INVESTORS', 'FROM 2002', Y), ('THEN', 'NASA', 'MILESTONE BY MILESTONE, LATER DELIVERY BY DELIVERY', W)])
@@ -436,7 +436,7 @@ def load_content():
 
     add('cashin', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub='SpaceX 10-Qs for Q2 and Q3 2026; our arithmetic',
         items=[('CASH IN FROM THE BUSINESS', '$9.6 BILLION', 'AFTER PAYING ITS RUNNING COSTS', Y)])
-    add('ahead10', 'cols', [1], title='BUILDING AGAINST THAT CASH', sub='Our arithmetic',
+    add('ahead10', 'cols', [1], title='BUILDING AGAINST THAT CASH', sub="SpaceX 10-Qs; Q3 2026 release; our arithmetic",
         items=[('BUILDING RAN', 'ABOUT $10B AHEAD', 'OF THE CASH THE BUSINESS PRODUCED', Y)], means='BUILDING OUTRAN THE CASH BY ABOUT $10B')
 
 def register(CH):

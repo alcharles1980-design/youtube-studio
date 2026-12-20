@@ -244,7 +244,7 @@ _PART_02 = [
 ]
 
 # ---- chapters 5-6 (script draft 3w)
-_p03_Q3 = 'Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3'
+_p03_Q3 = 'Source: SpaceX Q3 2026 release; 10-Q Q3 2026, Note 3; our sums'
 _RANGE_03 = (33, 45)
 _PART_03 = [
  # 33 / P37 (6): chapter 5 opens: bonds, the bridge loan, the pile, the question
