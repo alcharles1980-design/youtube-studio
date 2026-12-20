@@ -99,6 +99,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at (19 Dec 2026: r8 hold map 0 HIGH, 0 MEDIUM, 30 LOW (WORK/pictures_review_r8/seams.log; seam sheets in WORK/pictures_review_r8/seams); plan_holds.py now 0 FAIL, 0 WARN, 32 LOW (5-8 s inside chapters, none into a chapter break))
   (PILOT_LESSONS 71 -> plan_holds.py on the plan before any filming: 0 FAIL, each WARN answered (contract_check))
   (Held by a check: `plan_holds.py` in `contract_check --stage render` (HOLDS); numbers: `channel/AGENT_STANDARDS.md` section 3a.)
+(Dated line, 20 Dec 2026 ET, showrunner: full-v2-phone-720p.mp4 sent for Albert's own review although pre_albert.py FAILED, not as a finished cut) Albert asked for v2 tonight; pictures r11 found 6 REAL overlap/label faults, fixing next
 
 ## 7. Voice (gate 8)
 - [x] One test line voiced for each new name or hard word before the full voice job (process step 8) (19 Dec 2026: voice/names_test_lines.json, job 6b26502db24e6835cb5a75f5, $0.02; medium.en heard xAI, Grok, Anthropic, Cursor, EchoStar, T-Mobile, Starlink, SpaceX right; added to known_names.txt; xAI as letters X-A-I, Albert to hear it)

@@ -138,6 +138,11 @@
       "sha256": "08b5d7ed86bd28a79fba3fd5312ab104946f1637e12abb52935eefa5477ad25f",
       "size": 36301791,
       "superseded": "19 Dec 2026: Albert watched v1 and asked for rework: \"Go ahead and make a new better version\" (memory/CORRECTIONS.md, 17:52 ET)"
+    },
+    "previews/full-v2-phone-720p.mp4": {
+      "what": "SpaceX full video v2 (draft 4), phone copy 720p",
+      "sha256": "8b14f604b3090a2aa7beac079d6fc7cac4cbb9ec17dc98d50a6f5ec5263fc352",
+      "size": 43851830
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
