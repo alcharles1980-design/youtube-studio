@@ -306,7 +306,7 @@ def load_content():
         items=[('NEW CASH, AFTER COSTS', 'ABOUT $85.7 BILLION', 'FAR MORE THAN ITS BUSINESSES BROUGHT IN: MONEY IT COULD SPEND ON GROWING', Y)], means='FAR MORE CASH THAN THE BUSINESS MAKES')
     add('bonds', 'flow', [1, 2], title='ELEVEN DAYS AFTER THE SHARE SALE CLOSED', sub='SpaceX 8-Ks of 23 and 26 June 2026',
         items=[('15 JUNE 2026', 'THE SHARE SALE CLOSED', 'OUTSIDE INVESTORS BOUGHT SHARES', W), ('11 DAYS LATER', 'BONDS SOLD: $25B', 'BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST', Y)])
-    add('bridge', 'flow', [1, 2, 3], title='WHAT THE BOND MONEY DID', sub='SpaceX 8-Ks and Q2 2026 release',
+    add('bridge', 'flow', [1, 2, 3], title='WHAT THE BOND MONEY DID', sub='SpaceX 8-Ks of 23 and 26 June 2026; 10-Q Q2 2026',
         items=[('BONDS SOLD', '$25 BILLION', 'JUNE 2026', Y), ('PAID OFF', 'A BRIDGE LOAN ($20B)', 'TAKEN OUT EARLIER THAT YEAR', W), ('RESULT', 'REPAID IN FULL', 'ANYTHING LEFT: GENERAL PURPOSES', W)])
     add('pile', 'cols', [1, 2, 3], title='THE PILE, END OF JUNE 2026', sub='SpaceX Q2 2026 release; 10-Q Q2 2026',
         items=[('THE PILE', 'ABOUT $100 BILLION', 'CASH AND MONEY LENT TO GOVERNMENTS', Y), ('ABOUT $93.5B', 'CASH, OR CLOSE TO IT', '', W), ('ABOUT $6.5B', 'SHORT-TERM SECURITIES', 'MONEY IT HAD LENT TO GOVERNMENTS', Y)])
@@ -345,7 +345,7 @@ def load_content():
         items=[('SALES', 'ALMOST DOUBLED', '$13.7B TO $27.1B', W), ('BUILDING', 'GREW MUCH FASTER', '$13.8B TO $48.1B', Y)], means='BUILDING IS PULLING AHEAD OF SALES')
     add('backlog_def', 'cols', [1], title='BACKLOG', sub='SpaceX\'s word for sales already lined up',
         items=[('BACKLOG =', 'WORK CUSTOMERS HAVE SIGNED UP FOR', 'SOME OF IT ALREADY PAID FOR, THAT SPACEX HAS NOT YET DONE', Y)])
-    add('grew', 'cols', [1], title='THE BACKLOG, NINE MONTHS', sub='SpaceX Q3 2026 10-Q',
+    add('grew', 'cols', [1], title='THE BACKLOG, NINE MONTHS', sub='SpaceX 424B4 (31 Dec 2025); 10-Q Q3 2026 (30 Sep 2026)',
         items=[('BACKLOG GREW', '$28.4B TO $63B', 'FROM THE END OF 2025 TO NINE MONTHS LATER', Y)])
     add('quarters', 'cols', [1, 2], title='HOW BIG IS THE BACKLOG?', sub='Our arithmetic',
         items=[('$63.0B', 'ABOUT 4 QUARTERS OF SALES', 'AT THE THIRD QUARTER\'S RATE OF $14.6B', W), ('BUT SPACEX EXPECTS', 'ABOUT 67% WITHIN A YEAR', 'TO TURN INTO SALES', Y)], means='MUCH OF NEXT YEAR\'S SALES ALREADY SIGNED')
@@ -434,7 +434,7 @@ def load_content():
     add('priv', 'cols', [1], title='FALCON 1, REACHING ORBIT', sub='FAA, 2008 Year in Review',
         items=[('PRIVATELY DEVELOPED', 'BUILT BY A COMPANY', 'NOT BY A GOVERNMENT', Y)])
 
-    add('cashin', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub='SpaceX 10-Q Q3 2026',
+    add('cashin', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub='SpaceX 10-Qs for Q2 and Q3 2026; our arithmetic',
         items=[('CASH IN FROM THE BUSINESS', '$9.6 BILLION', 'AFTER PAYING ITS RUNNING COSTS', Y)])
     add('ahead10', 'cols', [1], title='BUILDING AGAINST THAT CASH', sub='Our arithmetic',
         items=[('BUILDING RAN', 'ABOUT $10B AHEAD', 'OF THE CASH THE BUSINESS PRODUCED', Y)], means='BUILDING OUTRAN THE CASH BY ABOUT $10B')
