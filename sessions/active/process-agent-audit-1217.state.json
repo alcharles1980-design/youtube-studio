@@ -102,7 +102,8 @@
     "[not asked yet; raised 15 Dec 2026] (reread-30-60-90) While a matter in a video is still open, may the analyst agent read its dated facts again at 30, 60 and 90 days? [video nvidia-jensen-huang] [blocks: later]",
     "[not asked yet; raised 15 Dec 2026] (rights-reread) May the rights register’s first four rows be re-read every 90 days, or when a licence page changes? [blocks: later]",
     "[not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]",
-    "[not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]"
+    "[not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]",
+    "[asked 20 Dec 2026] (oss-video-tools-review) Review of open-source video tools (HyperFrames, motion-graphics skill packs, explainer-video techniques, Claude Shorts, Whisper/FFmpeg helpers) per research/tools/2026-12-20_oss_video_tools_brief.md: report, then a proof test (one NVIDIA moment three ways + one test Short) for your approval. [blocks: later]"
   ],
   "videos": [
     {

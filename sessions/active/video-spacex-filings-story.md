@@ -16,7 +16,7 @@ Status: building
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
 - [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
-- (+87 more: ops/asks.yaml)
+- (+88 more: ops/asks.yaml)
 
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
