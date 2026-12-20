@@ -1,4 +1,5 @@
-"""pace_check gives the same answer for the same page at any frame rate or size (19 Dec 2026, SpaceX: 6.2 a minute at 1080p/30 vs 14.6 at 320 px/5 fps).
+"""(PILOT_LESSONS 110, 20 Dec 2026: also the stricter count, a small card added to an unchanged frame does not count.)
+pace_check gives the same answer for the same page at any frame rate or size (19 Dec 2026, SpaceX: 6.2 a minute at 1080p/30 vs 14.6 at 320 px/5 fps).
 Builds a synthetic page: hard cuts every 6 s plus a slow 'bar growing' build in each scene, at 30 fps/640 px and at 5 fps/320 px.
 Also tests the disk preflight and the pack's map.md header. Run: python3 tests/test_pace_invariant.py"""
 import pathlib, subprocess, sys, tempfile, types
@@ -30,8 +31,23 @@ def test_slow_build_counts_the_same():
         d = pathlib.Path(d); res = []
         for fps in (30, 5):
             f = d / f'v{fps}.mp4'; make(f, fps, 480)
-            res.append(len(pace_check.scene_times(str(f), 0, 30, 0.01)))
+            res.append(len(pace_check.scene_times(str(f), 0, 30, 0.01, min_move=0)))
         assert res[0] == res[1], res
+
+def test_small_card_does_not_count():
+    """PILOT_LESSONS 110: a page with a small card appearing every 2 s on an unchanged frame is 0 changes; a full cut every 10 s still counts; --all-changes keeps the old count."""
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / 'cards.mp4'; w, h = 480, 270
+        cards = ''.join(f",drawbox=x=20+{i * 110}:y=60:w=100:h=100:color=red:t=fill:enable='gte(t,{2 + i * 2})'" for i in range(4))      # four small cards (about 8% of the frame each)
+        vf = f"color=c=0xe8e4d8:s={w}x{h}:r=10:d=10[a];color=c=0x203040:s={w}x{h}:r=10:d=10[b];[a][b]concat=n=2:v=1:a=0{cards}[o]"
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-filter_complex', vf, '-map', '[o]', '-pix_fmt', 'yuv420p', '-t', '20', str(f)], capture_output=True, text=True); assert r.returncode == 0, r.stderr[-300:]
+        old = pace_check.scene_times(str(f), 0, 20, min_move=0); new = pace_check.scene_times(str(f), 0, 20)
+        assert len(old) >= 4, f'the small cards should be seen by the old count: {old}'
+        assert len(new) == 1 and 9 < new[0] < 11, f'only the full cut at 10 s counts: {new}'
+        p = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/pace_check.py'), str(f)], capture_output=True, text=True)
+        assert '1 visible changes' in p.stdout, p.stdout[:200]
+        q = subprocess.run([sys.executable, str(ROOT / 'pipeline/qa/pace_check.py'), str(f), '--all-changes'], capture_output=True, text=True)
+        assert f'{len(old)} visible changes (ALL' in q.stdout, q.stdout[:200]
 
 def test_summarise():
     out = '234 visible changes in 890.6 s = 15.8 a minute (target 15+)\nlongest stretch without a change: 18.0 s (target <= 8 s)\n  SLOW: 8.4 s from 29.4 s\n  SLOW: 18.0 s from 807.2 s\nPACE: FAIL\n'

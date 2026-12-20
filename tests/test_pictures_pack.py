@@ -14,7 +14,8 @@ def rows(n_hook, n_body):
 with tempfile.TemporaryDirectory() as d:
     v = pathlib.Path(d) / 'content' / '2099-01-01-test'; (v / 'voice').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(parents=True)
     (v / 'visuals/spec.py').write_text('HOOK_PARAGRAPHS = 2\nSPEC = []\n'); (v / 'voice/lines.json').write_text(json.dumps(rows(2, 2)))
-    (v / 'script.md').write_text('x'); (v / 'status.md').write_text('boxes'); (v / 'media.json').write_text('{}')
+    (v / 'script.md').write_text('# T\n\n## Hook\n\n[x] Hook 0.\n\n[x] Hook 1.\n\n## Chapter 1\n\n[x] Body 0.\n\n[x] Body 1.\n')  # matches rows(2, 2): the stale-lines guard (19 Dec 2026) reads it
+    (v / 'status.md').write_text('boxes'); (v / 'media.json').write_text('{}')
     p = pp.plan(v); expect(p['timings'] == 'estimates' and not p['hook_real'], f'unvoiced: {p}')
     expect(p['copy'].name == 'zz-2099-01-01-test-pics', f'copy name: {p["copy"]}')
     (v / 'voice/hook_durs.json').write_text('{"durs": [1, 1]}'); (v / 'voice/hook.wav').write_text('')

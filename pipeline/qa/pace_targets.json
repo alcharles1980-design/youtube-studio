@@ -1,6 +1,8 @@
 {
  "note": "The ONE place the pace pass/fail numbers live (post-mortem N12). pace_check.py and opening_check.py read it. The band is Albert's to set: nothing here was changed on 14 Dec 2026, the numbers are R1's as the code had them. 'pilot_measured' is what pace_check.py reports on the approved pilot (v6 phone copy, scene threshold 0.08), so he can set the band against it.",
  "scene_threshold": 0.08,
+ "min_move_share": 0.25,
+ "min_move_note": "PILOT_LESSONS 110, 20 Dec 2026 (Albert 04:27 ET: use a stricter pace count): a visible change counts only if at least this share of the frame's pixels differ (by more than 30 grey levels) between the frame 2 before and the frame 3 after it (5 fps, 160 px). One small card added to an unchanged frame moves under 25% and does not count; it does not reset the still timer either. Measured on SpaceX v2 probe: 632 changes (39.0 a minute) became 508 (31.3).",
  "opening": {
   "min_changes_per_minute": 25,
   "max_gap_s": 4.0
