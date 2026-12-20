@@ -83,6 +83,6 @@ A new version re-voices only the changed lines (one job, four seeds) and re-rend
 - Pictures follow R17 from the first draft: a full-frame scene under every step, cards sized to their words, varied layouts and motion (variety_check), no bare background (frame_fill).
 - Pace bar: 30+ changes a minute on the stricter count and no still over 5 s in the body (pace_targets.json; R1 dated addition).
 - Card source lines come from the claims rows (card_sources); filing-page highlights are the filing's own words (docpage_quotes); no digits in ids.
-PILOT_LESSONS 97 -> pictures start only on a script Albert accepted (no check)
+PILOT_LESSONS 97 -> pictures start only on a script Albert accepted (test_script_accepted)
 - contract_check blocks the render on every one of these for any video dated 2026-12-17 or later (tests/test_r17_scope.py).
 PILOT_LESSONS 108 -> full renders only via scripts/render_fg.sh, in the foreground (test_render_fg)

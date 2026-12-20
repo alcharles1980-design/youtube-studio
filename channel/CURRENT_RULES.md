@@ -112,7 +112,7 @@ Rules: 290. Left out on purpose: 8. Could not place: 0.
 - **PL39** The pilot's numbers and words written into ... [no check] -> PL:PL39
 - **PL95** The script's Sources section fell 25-69 places ... [no check] -> PL:PL95 +1
 - **PL96** The script's own '## Changes' section carried ... [no check] -> PL:PL96 +1
-- **PL100** Each fact-fix round brought new errors (r28 ... [no check] -> PL:PL100 +1
+- **PL100** Each fact-fix round brought new errors (r28 ... [contract_check] -> PL:PL100 +1
 - **PL102** A panel id with digits (cust345) was ... [card_sources] -> PL:PL102 +1
 - **PL103** approve.py could not record the same short ... [approve] -> PL:PL103 +1
 - **PL105** PILOT_LESSONS 105 -> card source line comes from ... [card_sources] -> CL:[Look and sound]
@@ -185,7 +185,7 @@ Rules: 290. Left out on purpose: 8. Could not place: 0.
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
-- **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [no check] -> CL:[Look and sound]
+- **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [contract_check] -> CL:[Look and sound]
 - **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1
 - **PL101** The page template reads stamp r=0 as ... [no check] -> PL:PL101 +1
 - **PL104** Ten pictures rounds and four fact rounds ... [no check] -> PL:PL104 +1
@@ -239,7 +239,7 @@ Rules: 290. Left out on purpose: 8. Could not place: 0.
 - **PL86** The disk filled at 15:19 mid-render (old ... [no check] -> PL:PL86 +1
 - **PL88** pace_check said 6.2 changes a minute (longest ... [no check] -> PL:PL88 +1
 - **PL108** The SpaceX v2 render was started in ... [test_render_fg] -> PL:PL108 +1
-- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [pace_check] -> CL:[Look and sound]
+- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [contract_check] -> CL:[Look and sound]
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - final_check.py on the master: no held picture running ... -> CL:[After the render]
 - qa_report.py: one report in audits/ with no open ... -> CL:[After the render]

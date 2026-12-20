@@ -135,9 +135,25 @@ def variety_into_map(video, out):
     head = (f'VARIETY FAIL ({len(fails)} problems: ' + ' | '.join(l.split('VARIETY', 2)[-1].strip()[:80] for l in lines if l.startswith('FAIL'))[:300] + '; python3 pipeline/qa/variety_check.py content/<folder>)') if fails else 'VARIETY PASS (no layout over twice in a row, none over a quarter of the video)'
     t = m.read_text().split('\n'); t.insert(4, head); m.write_text('\n'.join(t)); print(head); return not fails
 
+def guard_accepted(video, allow=None):
+    """(PILOT_LESSONS 97, 20 Dec 2026) refuse (exit 2) to build pictures unless gate 4 is closed for the CURRENT script: Albert's recorded yes, or a current passing cold review and
+    viewer test (contract_check.script_accepted). Videos dated 2026-12-17 or later only. --allow-unaccepted "<reason of 15+ characters>" goes ahead and prints the reason: for opening tests only."""
+    import contract_check
+    if not contract_check.r17_video(video): return True
+    ok, why = contract_check.script_accepted(video)
+    if ok: print(f'script accepted: {why}'); return True
+    if allow is not None:
+        if len(allow.strip()) < 15: print('PICTURES PACK: --allow-unaccepted needs a reason of 15+ characters (opening tests only).', file=sys.stderr); sys.exit(2)
+        print(f'PICTURES PACK: WARNING, going ahead on an unaccepted script (--allow-unaccepted, opening tests only): {allow.strip()}'); return False
+    print(f'PICTURES PACK: refused. Pictures start only on a script Albert accepted (PILOT_LESSONS 97): {why}.\n'
+          'Get his yes on the gate-4 rounds box (python3 scripts/approve.py ask / record) or a current passing cold review and viewer test, then run again. '
+          'For an opening test only: --allow-unaccepted "<reason, 15+ characters>".', file=sys.stderr); sys.exit(2)
+
 def main(a):
-    flags = {x for x in a if x.startswith('--') and x != '--work'}
+    flags = {x for x in a if x.startswith('--') and x not in ('--work', '--allow-unaccepted')}
     work = None
+    allow = None
+    if '--allow-unaccepted' in a: i = a.index('--allow-unaccepted'); allow = a[i + 1] if i + 1 < len(a) else ''; a = a[:i] + a[i + 2:]
     if '--work' in a: i = a.index('--work'); work = a[i + 1]; a = a[:i] + a[i + 2:]
     pos = [x for x in a if not x.startswith('--')]
     if len(pos) != 2: sys.exit(__doc__)
@@ -147,6 +163,7 @@ def main(a):
              else 'word-count ESTIMATES (no body voice yet)' + ('; the hook keeps its recorded timings' if p['hook_real'] else '')))
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
+    guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
     make_copy(p)
     est_notes = []
