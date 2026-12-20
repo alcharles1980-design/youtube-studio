@@ -995,8 +995,8 @@ claims:
   note: 'Our own "free cash flow" style sum: not a company figure; say "our arithmetic". Capex here is the segment capex total (c71), which equals the cash-flow line "Purchases of property, plant, and equipment" for Q3 (48,069 - 28,476 = 19,593).'
 - id: c78
   fact: Cash and cash equivalents 93.522bn plus marketable securities 6.487bn at 30 Jun 2026.
-  says: []
-  used_in: [outline]
+  says: ["About 93.5 billion of that was cash or close to it"]
+  used_in: [script]
   value: 93522000000
   unit: USD
   as_of: '2026-06-30'
@@ -2028,7 +2028,7 @@ claims:
   note: "Note 7 heading saved file line 691; table columns Level, Cost, Unrealized Gain, Unrealized Loss, Fair Value (line 696); \"Marketable securities\" line 702, Government securities line 704, Corporate debt securities line 705. 38,487 + 74 = 38,561 = c81 (the balance sheet). Plan wording \"$38.5bn of the $38.6bn\" holds. \"government bonds\" is our plain word for \"government securities\" (the note does not say which government or whether bills, notes or bonds); \"which it can sell within days\" is our plain reading of Level II marketable securities, not the filing's words: say it as ours, never in quotation marks. Separately, 3,601m of government securities sit inside cash and cash equivalents (line 700), not in this total. Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-3). Draft 3y gloss \"the money it had lent to governments\": our plain word for the 10-Q's \"Government securities\" (debt that governments issue, so holding it is lending to them). The filing does not say which governments or agencies; do not name the US Treasury."
 - id: c156
   fact: SpaceX's CFO said it ended Q2 2026 (30 Jun 2026) with 100bn dollars of cash, cash equivalents and marketable securities (our sum of c78 + c79 = 100.009bn agrees).
-  says: ["by the end of June 2026, it had about 100 billion dollars in cash and in money it had lent to governments"]
+  says: ["by the end of June 2026, it had about 100 billion dollars"]
   used_in: [script]
   value: 100000000000
   unit: USD
@@ -2234,7 +2234,7 @@ claims:
   quote: short-term marketable securities of $6,487 million as of June 30, 2026
   retrieved: '2026-12-19'
   saved: research/sources/spacex-2026-08-04-10q-q2.txt
-  says: ["SpaceX's filings count those holdings as short-term securities, one of its main sources of cash"]
+  says: ["the rest, about 6.5 billion, was short-term securities, money it had lent to governments", "Its filings list both among its main sources of cash"]
   used_in: [script]
   note: "Quote since script draft 3z (fact review r28): the Q2 10-Q, saved line 1701, lists these short-term marketable securities among SpaceX's \"primary sources of liquidity\" (the Q3 10-Q line 1821 says the same at 30 Sep: $38,561 million). The fair value table (\"Marketable securities Government securities II 6,487\") is at lines 696-701. Q2 10-Q saved lines 696-701 (fair value table: Cash 23,886; Money market funds 65,625; Government securities level I 4,011 inside cash equivalents; Marketable securities - Government securities level II 6,487 = c79). \"government bonds\" is our plain word for \"government securities\"; \"sell within days\" is our reading of level II marketable securities (as c155). Table re-read by the source-researcher, 19 Dec 2026. Draft 3y \"Those loans could be turned back into cash within days\": our reading of level II marketable securities (as c155), not the filing's words; \"lent to governments\" as c155's note."
 - id: c173
