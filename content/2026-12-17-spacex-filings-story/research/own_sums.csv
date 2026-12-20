@@ -26,6 +26,19 @@ c121,-1 * c31,6.355e+09,6355000000,OK,"AI segment loss from operations in 2025, 
 c122,c71 - c76,9.962e+09,9962000000,OK,OURS - Q3 2026 capital spending minus operating cash flow = 19.593 - 9.631 = 9.962bn (the size of c77's gap).
 c125,c124 / (c124 + c11),0.534118,0.5341,OK,OURS - SpaceX's share of the COTS development money = 454 / (454 + 396) = 53%.
 c157,c83 / c51,4.31966,4.3196,OK,"OURS - the backlog at 30 Sep 2026 (62.959bn, c83) equals about 4.3 quarters of sales at the Q3 2026 rate (14.575bn, c51)."
+c158,c160 / c53 * 100,29.4017,29.4,OK,"OURS - in Q3 2026 Starlink (Connectivity) spent about 0.29 dollars on building (capex) for every dollar of its revenue (1,543 / 5,248)."
+c159,c161 / c52 * 100,90.8885,90.9,OK,"OURS - in Q3 2026 the rockets (Space) spent about 0.91 dollars on building (capex) for every dollar of their revenue (1,606 / 1,767)."
+c162,c83 * 0.67 / (c51 * 4) * 100,72.3543,72.4,OK,"OUR READING - much of the next year's sales is already signed. About 67% of the 62.959bn backlog (c83), 42.2bn, is expected as sales within a year; that is about 72% of four quarters at the Q3 2026 rate (4 x 14.575bn = 58.3bn, c51)."
+c165,c152,34.5,34.5,OK,"OUR READING - Customer B was 34.5% of Q3 2026 revenue (c152), so if it left, about a third of the company's sales (at that quarter's mix) would go with it."
+c166,c34 / c27,0.735193,0.7352,OK,"OURS - Starship research in 2025 (c34, 3,004m) was about 74% of the Space segment's 2025 revenue (c27, 4,086m)."
+c167,c38 / c24,4.58793,4.588,OK,"OURS - the share sale's net cash (c38, 85.675bn) was about 4.6 times the group's 2025 revenue (c24, 18.674bn)."
+c168,c141 * 3 / c54,0.496032,0.496,OK,"OURS - three months of Anthropic's payments (c141, 1.25bn a month) = 3.75bn, about 50% of the AI (SI) segment's Q3 2026 revenue (c54, 7.56bn). Q3 is after the May-June ramp at a reduced fee (c141), so the full fee applies."
+c169,c56 / c172,1.98908,1.989,OK,"OURS - Starlink (Connectivity) operating income Q3 2026 2,367m against Q3 2025 1,190m (c56 quote) = about 2.0 times."
+c173,c94 / 0.6,2.83333,2.833,OK,OURS - nameplate AI compute 1.7 GW at 30 Sep 2026 against 0.6 GW a year earlier (c94) = about 2.8 times.
+c174,c141 * 12,1.5e+10,15000000000,OK,"OURS - Anthropic's 1.25bn dollars a month (c141) x 12 = 15bn a year, if the agreements run (either side may end them after the first three months on 90 days' notice)."
+c180,c80 + c81,8.9855e+10,89855000000,OK,OURS - cash and cash equivalents plus marketable securities at 30 Sep 2026 = 51.294bn + 38.561bn = 89.855bn.
+c181,c78 + c79,1.00009e+11,100009000000,OK,OURS - cash and cash equivalents plus marketable securities at 30 Jun 2026 = 93.522bn + 6.487bn = 100.009bn.
+c182,100 - c40,17.7,17.7,OK,"OURS - holders other than Musk had about 17.7% of the votes after the share sale (100 - 82.3, c40)."
 side,Space share of Q3 2026 revenue (1767/14575),0.121235,,ours,"inputs quoted in claims rows c51-c86, c32, c33"
 side,"Starlink capex per $ of revenue, Q3 2026 (1543/5248)",0.294017,,ours,"inputs quoted in claims rows c51-c86, c32, c33"
 side,"Rockets capex per $ of revenue, Q3 2026 (1606/1767)",0.908885,,ours,"inputs quoted in claims rows c51-c86, c32, c33"
