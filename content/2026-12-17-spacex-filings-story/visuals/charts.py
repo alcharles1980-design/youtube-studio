@@ -30,8 +30,8 @@ def txt(d, xy, s, font, fill=INK, anchor='la', sp=0):
         x = x - (w / 2 if anchor[0] == 'm' else w if anchor[0] == 'r' else 0); anchor = 'l' + anchor[1]
         for c in s: d.text((x, y), c, font=font, fill=fill, anchor=anchor); x += d.textlength(c, font=font) + sp
     else: d.text((x, y), s, font=font, fill=fill, anchor=anchor)
-def title(d, s, x=130, y=105): txt(d, (x, y), s, F(INTER, 40), RED, sp=4)
-def sub(d, s, x=130, y=160): txt(d, (x, y), s, F(INTER, 32), GREY)
+def title(d, s, x=130, y=118): txt(d, (x, y), s, F(INTER, 40), RED, sp=4)
+def sub(d, s, x=130, y=172): txt(d, (x, y), s, F(INTER, 32), GREY)
 def label_box(d, cx, y, s, size=46, bg=INK, fg=WHITE):
     f = F(ANTON, size); w = d.textlength(s, font=f); h = size + 26; d.rectangle((cx - w / 2 - 18, y, cx + w / 2 + 18, y + h), fill=bg); d.text((cx, y + h / 2 + 2), s, font=f, fill=fg, anchor='mm')
 def vbar(d, x, base, v, px, w, col, top=None, topcol=INK, inner=None, size=74):
@@ -225,7 +225,7 @@ def good(stage):    # Starlink Q3 operating profit 2.4 vs 1.2 a year earlier; AI
     return im
 def reuse(stage):    # over 540 of about 650 orbital launches on reused rockets; one booster reflown 34 times
     im, d = screen(); px = 1100 / 650; x0 = 330
-    txt(d, (130, 535), "SPACEX'S OWN COUNT", F(INTER, 32), GREY)
+    txt(d, (130, 118), "ORBITAL LAUNCHES, SPACEX'S OWN COUNT", F(INTER, 40), RED, sp=4); txt(d, (130, 172), 'Launches to 31 March 2026', F(INTER, 32), GREY); txt(d, (130, 535), "ORBITAL LAUNCHES: ALL, AND ON REUSED ROCKETS", F(INTER, 32), GREY)
     txt(d, (x0 - 24, 295), 'ALL', F(ANTON, 56), INK, 'rm'); hbar(d, x0, 245, 650, px, 100, YEL, 'ABOUT 650', INK, 66) if False else None
     d.rectangle((x0, 245, x0 + 650 * px, 345), fill=YEL, outline=INK, width=7); txt(d, (x0 + 650 * px - 22, 295), 'ABOUT 650', F(ANTON, 64), INK, 'rm')
     txt(d, (x0 - 24, 455), 'REUSED', F(ANTON, 50), INK, 'rm'); d.rectangle((x0, 405, x0 + 540 * px, 505), fill=RED, outline=INK, width=7); txt(d, (x0 + 540 * px - 22, 455), 'OVER 540', F(ANTON, 64), WHITE, 'rm')

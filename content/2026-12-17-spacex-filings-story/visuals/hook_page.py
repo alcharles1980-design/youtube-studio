@@ -79,14 +79,14 @@ const SH={
  // P0 shot 2: the period
  quarter:(tt,d,t)=>bg('spacex_pad_dawn',0.4+tt/d*0.6,1.18,1.45,0.2,0.2,0)+wordmark(1)+slam('THREE MONTHS TO',tt-0.05,{x:90,y:420,size:104,st:'paper',rot:-1})+slam('SEPTEMBER 2026',tt-0.45,{x:90,y:560,size:130,st:'hl',rot:1}),
  // P0 shot 3: HELD: the counter lands on $19.6 within ~0.5 s, the red bar rises to scale
- spent:(tt,d,t)=>{const a=t-3.68,v=a<0?0:19.6*Q(a/1.4),g=a<0?0.12*C((t-3.0)/0.68):0.12+0.88*Q(a/1.4);
+ spent:(tt,d,t)=>{const a=t-3.68,v=a<0?0:19.6*Q(a/0.3),g=a<0?0.12*C((t-3.0)/0.68):0.12+0.88*Q(a/0.3);
   return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${bar(XA,19.6,g,RED)}</svg>
   <div class="k" style="position:absolute;left:90px;top:130px">SPACEX · JULY TO SEPTEMBER 2026</div>
   ${a<0?'':`<div class="a" style="position:absolute;left:80px;top:195px;font-size:230px;color:${RED};white-space:nowrap">$${v.toFixed(1)}</div>`}
   ${t<5.14?'':`<div class="a" style="position:absolute;left:96px;top:450px;font-size:110px;color:${INK}">BILLION</div>`}
   ${slam('SPENT ON BUILDING',t-6.44,{x:90,y:610,size:84,st:'ink',rot:-1})}${slam('DATA CENTRES, ROCKETS,',t-7.3,{x:90,y:740,size:44,st:'paper',rot:0})}${slam('SATELLITES',t-7.5,{x:90,y:810,size:44,st:'paper',rot:0})}${lab(XA,'SPENT')}`+src('Source: SpaceX Q3 2026 results release, 20 Oct 2026')},
  // P0 shot 4: HELD: the same scale, the yellow bar beside it (14.6), clearly shorter
- taken:(tt,d,t)=>{const a=t-8.24,v=a<0?0:14.6*Q(a/0.82),g=a<0?0:Q(a/0.82);
+ taken:(tt,d,t)=>{const a=t-8.24,v=a<0?0:14.6*Q(a/0.3),g=a<0?0:Q(a/0.3);
   return GRID+`<svg style="position:absolute;inset:0" width="1920" height="1080">${axis()}${bar(XA,19.6,1,RED)}${bar(XB,14.6,g,YEL)}<line x1="${XB-20}" y1="${BASE-19.6*PX}" x2="${XB+BW+20}" y2="${BASE-19.6*PX}" stroke="${RED}" stroke-width="5" stroke-dasharray="14 10" opacity="${C((t-9.3)*4)}"/></svg>
   <div class="k" style="position:absolute;left:90px;top:130px">TAKEN IN FROM CUSTOMERS</div>
   <div class="a" style="position:absolute;left:${XA}px;width:${BW}px;text-align:center;top:${BASE-19.6*PX+40}px;font-size:100px;color:#fff">$19.6</div><div class="a" style="position:absolute;left:${XA}px;width:${BW}px;text-align:center;top:${BASE-19.6*PX+150}px;font-size:48px;color:#fff">BILLION</div>
