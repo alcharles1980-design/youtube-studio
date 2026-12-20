@@ -30,8 +30,8 @@ def txt(d, xy, s, font, fill=INK, anchor='la', sp=0):
         x = x - (w / 2 if anchor[0] == 'm' else w if anchor[0] == 'r' else 0); anchor = 'l' + anchor[1]
         for c in s: d.text((x, y), c, font=font, fill=fill, anchor=anchor); x += d.textlength(c, font=font) + sp
     else: d.text((x, y), s, font=font, fill=fill, anchor=anchor)
-def title(d, s, x=130, y=118): txt(d, (x, y), s, F(INTER, 40), RED, sp=4)
-def sub(d, s, x=130, y=172): txt(d, (x, y), s, F(INTER, 32), GREY)
+def title(d, s, x=130, y=150): txt(d, (x, y), s, F(INTER, 40), RED, sp=4)
+def sub(d, s, x=130, y=202): txt(d, (x, y), s, F(INTER, 32), GREY)
 def label_box(d, cx, y, s, size=46, bg=INK, fg=WHITE):
     f = F(ANTON, size); w = d.textlength(s, font=f); h = size + 26; d.rectangle((cx - w / 2 - 18, y, cx + w / 2 + 18, y + h), fill=bg); d.text((cx, y + h / 2 + 2), s, font=f, fill=fg, anchor='mm')
 def vbar(d, x, base, v, px, w, col, top=None, topcol=INK, inner=None, size=74):
@@ -63,7 +63,7 @@ def starlink_sales(stage):   # c68: 3.869 -> 11.387 (script 3.9, 7.6, 11.4); sta
     for i, (y, v, t) in enumerate([('2023', 3.9, '$3.9B'), ('2024', 7.6, '$7.6B'), ('2025', 11.4, '$11.4B')]):
         x = 360 + i * 430
         if stage >= (0 if i == 0 else (1 if i == 2 else 2)): vbar(d, x, base, v, px, 300, RED if i == 2 else YEL, top=t, size=82)
-        label_box(d, x + 150, base + 26, y)
+        if stage >= (0 if i == 0 else (1 if i == 2 else 2)): label_box(d, x + 150, base + 26, y)
     axis(d, base); return im
 def starlink_profit(stage):   # c-rows: profit 0.47, 2.0, 4.4; rocket sales 2025 4.1
     im, d = screen(); title(d, 'STARLINK OPERATING PROFIT, DOLLARS BILLION'); sub(d, 'Same scale for every bar'); px = 1000 / 4.6; x0 = 420
@@ -225,7 +225,7 @@ def good(stage):    # Starlink Q3 operating profit 2.4 vs 1.2 a year earlier; AI
     return im
 def reuse(stage):    # over 540 of about 650 orbital launches on reused rockets; one booster reflown 34 times
     im, d = screen(); px = 1100 / 650; x0 = 330
-    txt(d, (130, 118), "ORBITAL LAUNCHES, SPACEX'S OWN COUNT", F(INTER, 40), RED, sp=4); txt(d, (130, 172), 'Launches to 31 March 2026', F(INTER, 32), GREY); txt(d, (130, 535), "ORBITAL LAUNCHES: ALL, AND ON REUSED ROCKETS", F(INTER, 32), GREY)
+    txt(d, (130, 150), "ORBITAL LAUNCHES, SPACEX'S OWN COUNT", F(INTER, 40), RED, sp=4); txt(d, (130, 202), 'Launches to 31 March 2026', F(INTER, 32), GREY); txt(d, (130, 535), "ORBITAL LAUNCHES: ALL, AND ON REUSED ROCKETS", F(INTER, 32), GREY)
     txt(d, (x0 - 24, 295), 'ALL', F(ANTON, 56), INK, 'rm'); hbar(d, x0, 245, 650, px, 100, YEL, 'ABOUT 650', INK, 66) if False else None
     d.rectangle((x0, 245, x0 + 650 * px, 345), fill=YEL, outline=INK, width=7); txt(d, (x0 + 650 * px - 22, 295), 'ABOUT 650', F(ANTON, 64), INK, 'rm')
     txt(d, (x0 - 24, 455), 'REUSED', F(ANTON, 50), INK, 'rm'); d.rectangle((x0, 405, x0 + 540 * px, 505), fill=RED, outline=INK, width=7); txt(d, (x0 + 540 * px - 22, 455), 'OVER 540', F(ANTON, 64), WHITE, 'rm')
@@ -282,7 +282,7 @@ def customer_b(stage):   # the 10-Q's "Customer B": a faceless silhouette (ours,
 def doc(stage):   # a public document page WITH ITS REAL WORDS (v2, 19 Dec 2026: no grey placeholder lines; panels.doc). 0 424B4 Corporate Information; 1 424B4 risk factor; 2 NASA history ch.5; 3 424B4 landing words; 4 10-Q Customer B; 5 10-Q special committee
     import panels
     S = [dict(kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='CORPORATE INFORMATION', quote='We were founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on March 14, 2002', gloss='INCORPORATED = THE COMPANY WAS LEGALLY CREATED'),
-         dict(kick='SPACEX 424B4 PROSPECTUS, RISK FACTORS', head='ONE OF THE RISKS IT LISTS', quote='We are highly dependent on the continued service and performance of Mr. Musk, whose leadership, vision, and expertise are critical to the development of our technologies and the execution of our business strategy.', gloss='A RISK FACTOR = A WARNING THE COMPANY MUST GIVE BUYERS OF ITS SHARES'),
+         dict(kick='SPACEX 424B4 PROSPECTUS, RISK FACTORS', head='ONE OF THE RISKS IT LISTS', quote='We are highly dependent on the continued service and performance of Mr. Musk, whose leadership, vision, and expertise are critical to the development of our technologies and the execution of our business strategy.', gloss='A RISK FACTOR = A WARNING TO SHARE BUYERS'),
          dict(kick='NASA SP-2014-617, CHAPTER 5', head='THE 2006 AGREEMENT', quote='In August of 2006 NASA awarded SpaceX its COTS Space Act Agreement worth $278 million, to be paid in increments upon successful milestone completion', gloss='A MILESTONE = AN AGREED JOB, PAID WHEN IT IS DONE'),
          dict(kick='SPACEX 424B4 PROSPECTUS, 11 JUN 2026', head='SPACEX\'S OWN WORDS', quote='In December 2015, we achieved what many deemed impossible: landing a rocket launched to space back on Earth.', gloss='A ROCKET THAT LANDS CAN FLY AGAIN'),
          dict(kick='SPACEX 10-Q, Q3 2026, CONCENTRATION OF RISK', head='ONE CUSTOMER, NOT NAMED', quote='Customer B 34.5 %. Revenue from Customer B relates to the SI segment.', gloss='ONE BUYER: 34.5% OF REVENUE, JUL-SEP 2026'),

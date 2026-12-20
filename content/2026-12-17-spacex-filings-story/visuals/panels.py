@@ -308,8 +308,10 @@ def load_content():
         items=[('15 JUNE 2026', 'THE SHARE SALE CLOSED', 'OUTSIDE INVESTORS BOUGHT SHARES', W), ('11 DAYS LATER', 'BONDS SOLD: $25B', 'BORROWED FROM INVESTORS, PAID BACK LATER WITH INTEREST', Y)])
     add('bridge', 'flow', [1, 2, 3], title='WHAT THE BOND MONEY DID', sub='SpaceX 8-Ks and Q2 2026 release',
         items=[('BONDS SOLD', '$25 BILLION', 'JUNE 2026', Y), ('PAID OFF', 'A BRIDGE LOAN ($20B)', 'TAKEN OUT EARLIER THAT YEAR', W), ('RESULT', 'REPAID IN FULL', 'ANYTHING LEFT: GENERAL PURPOSES', W)])
-    add('pile', 'cols', [1, 2], title='THE PILE, 30 JUNE 2026', sub='Cash and money lent to governments; SpaceX Q2 2026 release',
-        items=[('THE PILE', 'ABOUT $100 BILLION', 'CASH + MONEY LENT TO GOVERNMENTS', Y), ('THOSE LOANS', 'SHORT-TERM SECURITIES', 'ONE OF ITS MAIN SOURCES OF CASH', W)], means='A PILE OF ABOUT $100B TO SPEND')
+    add('pile', 'cols', [1, 2, 3], title='THE PILE, END OF JUNE 2026', sub='SpaceX Q2 2026 release; 10-Q Q2 2026',
+        items=[('THE PILE', 'ABOUT $100 BILLION', 'CASH AND MONEY LENT TO GOVERNMENTS', Y), ('ABOUT $93.5B', 'CASH, OR CLOSE TO IT', '', W), ('ABOUT $6.5B', 'SHORT-TERM SECURITIES', 'MONEY IT HAD LENT TO GOVERNMENTS', Y)])
+    add('bothcash', 'cols', [1], title='WHAT ITS FILINGS SAY', sub='SpaceX 10-Q Q2 2026',
+        items=[('THE FILINGS LIST BOTH', 'AMONG ITS MAIN SOURCES OF CASH', 'THE CASH AND THE SHORT-TERM SECURITIES', Y)], means='A PILE OF ABOUT $100B TO SPEND')
     add('ask', 'rows', [1, 2], title='EVERYTHING THAT FOLLOWS TRACKS THAT PILE', sub='Chapter 5',
         items=[('QUESTION 1', 'WHERE IS THE MONEY GOING?', '', Y), ('QUESTION 2', 'CAN THE BUSINESS PAY ITS OWN WAY YET?', '', W)])
     add('tbl', 'table', [1, 2, 3, 4], title='THE THREE BUSINESSES, SIDE BY SIDE', sub='SpaceX\'s own figures; our sums',
@@ -319,7 +321,7 @@ def load_content():
         ('BUILDING PER $1 OF SALES, Q3 2026', ['$0.91', '$0.29', '$2.18'], 2, 'OVER 2x ITS SALES')])
     add('three_reasons', 'cols', [1, 2, 3], title='SPACEX GIVES THREE REASONS', sub='For the third-quarter jump in sales',
         items=[('REASON 1', 'RENTING OUT COMPUTING POWER', 'NEW CONTRACTS WITH OTHER COMPANIES', W), ('REASON 2', 'MORE USE OF GROK', '', Y), ('REASON 3', 'CURSOR', 'BOUGHT AUG 2026, PAID IN SPACEX SHARES', W)])
-    add('anthropic', 'cols', [1, 2], title='ONE OF THE COMPUTING CONTRACTS', sub='SpaceX 10-Q Q3 2026; 8-K 14 Aug 2026',
+    add('anthropic', 'cols', [1, 2], title='ONE OF THE COMPUTING CONTRACTS', sub='SpaceX 424B4 prospectus (11 Jun 2026), Business',
         items=[('ANTHROPIC, AGREED MAY 2026', '$1.25 BILLION A MONTH', 'TO MAY 2029', Y), ('BUT', 'EITHER SIDE MAY END IT', 'AFTER THE FIRST 3 MONTHS, ON 90 DAYS\' NOTICE', W)])
     add('rentout', 'flow', [1, 2, 3], title='BUILT FOR AI, RENTED OUT', sub='SpaceX 424B4, Business',
         items=[('SPACEX\'S', 'DATA CENTRES', 'BUILT FOR AI', W), ('RENTED', 'COMPUTING POWER', 'STRAIGHT OUT', Y), ('TO', 'OTHER AI COMPANIES', 'SUCH AS ANTHROPIC', W)], means='IT RENTS OUT WHAT IT BUILDS')
@@ -334,7 +336,7 @@ def load_content():
     add('cantcover', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub='Our arithmetic',
         items=[('THE BUSINESS', 'COULD NOT YET COVER ITS BUILDING', 'ABOUT $10B SHORT OF THE CASH IT NEEDED', Y)], means='THE BUSINESS CAN\'T YET PAY FOR ITS BUILDING')
     add('bondsheld', 'cols', [1, 2], title='WHAT THE SEPTEMBER PILE WAS MADE OF', sub='30 September 2026; SpaceX 10-Q, Note 7',
-        items=[('CASH', '$51.3B', '', W), ('GOVERNMENT BONDS', '$38.5B', 'SHORT-TERM SECURITIES, A MAIN SOURCE OF CASH', Y)])
+        items=[('CASH', '$51.3B', 'A MAIN SOURCE OF MONEY TO SPEND', W), ('GOVERNMENT BONDS', '$38.5B', 'SHORT-TERM SECURITIES, ALSO A MAIN SOURCE', Y)])
     add('shrink', 'cols', [1], title='THE PILE, 30 JUNE TO 30 SEPTEMBER', sub='Our sum',
         items=[('THE PILE BUILT UP BY THE SHARE SALE', 'WAS SHRINKING', 'DOWN ABOUT $10B IN THREE MONTHS', Y)], means='THE SHARE-SALE MONEY IS PAYING THE GAP')
     add('twice', 'cols', [1], title='BUILDING AGAINST SALES, Q3 2026', sub='Our arithmetic',
@@ -426,6 +428,14 @@ def load_content():
 
     add('l35', 'cols', [1, 2], title='LAUNCHES, JULY TO SEPTEMBER', sub='SpaceX Q3 2026 release',
         items=[('Q3 2026', '35 LAUNCHES', 'THE THIRD QUARTER OF 2026', Y), ('DOWN FROM', '44 LAUNCHES', 'THE SAME THREE MONTHS A YEAR EARLIER', W)])
+
+    add('priv', 'cols', [1], title='FALCON 1, REACHING ORBIT', sub='FAA, 2008 Year in Review',
+        items=[('PRIVATELY DEVELOPED', 'BUILT BY A COMPANY', 'NOT BY A GOVERNMENT', Y)])
+
+    add('cashin', 'cols', [1], title='JULY TO SEPTEMBER 2026', sub='SpaceX 10-Q Q3 2026',
+        items=[('CASH IN FROM THE BUSINESS', '$9.6 BILLION', 'AFTER PAYING ITS RUNNING COSTS', Y)])
+    add('ahead10', 'cols', [1], title='BUILDING AGAINST THAT CASH', sub='Our arithmetic',
+        items=[('BUILDING RAN', 'ABOUT $10B AHEAD', 'OF THE CASH THE BUSINESS PRODUCED', Y)], means='BUILDING OUTRAN THE CASH BY ABOUT $10B')
 
 def register(CH):
     load_content(); CH.update(ch_entries())
