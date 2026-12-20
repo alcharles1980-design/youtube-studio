@@ -123,7 +123,12 @@
     ]
   },
   "launched": "2026-12-19 20:18 ET",
-  "state": "launched",
+  "state": "saved",
   "albert_word": "2026-12-19 Go ahead and make a new better version",
-  "frames": []
+  "frames": [],
+  "saved": "2026-12-19 20:23 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 12,
+  "report_sha256": "6b6d8a099cccfdf7167b7c6c59f6626a32e169d9f97bf2f0a69fb7241a5c5cc1"
 }
