@@ -134,6 +134,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-21 · Main added two single-coder SpaceX rows to videos.csv; compare A after the merge gives 11 against 11, so findings_A.md no longer matches a re-run _(structure-study-A, claude-opus-5-5)_
 - 2026-12-21 · agree --write replaced the earlier round's reliability.json: a round-based record must append; judging on the last round alone hid that chapters fails pooled (21/28) _(structure-study-A, claude-opus-5-5)_
 - 2026-12-21 · Resolving lesson files in a merge by keeping both sides duplicated lines and reopened done ideas: take main's side, then append only the branch's new lines _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Calling every gap in a findings table a lead ignored the tool's own lead rule (2x agreement tolerance, 30 points); read the Reading column before grading _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · A reliability rule picked after seeing the counts must say so and what the alternative would change _(structure-study-A, claude-opus-5-5)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

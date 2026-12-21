@@ -95,3 +95,8 @@ beats change.
   `pipeline/research/structure_study.py`; test `tests/test_structure_reliability.py`). Pooled, **chapters is 21 of 28 (75%):
   not reliable**, so the chapters lead (EVIDENCE row 29) is withdrawn; the question-time lead stands (24 of 28). Four leads
   remain, all D. `findings_A.md` was re-run (11 against 11, with main's two single-coder rows) and carries the same note.
+- **Correction 2 (21 Dec 2026, second fresh review; appended):** the pooled rule was chosen after the counts were seen. The
+  stricter "fail a field if any round failed it" would also stop comparing question_stated_s (6/10 on 14 Dec), twist_pct
+  (5/9) and ending_type (7/9), and would withdraw EVIDENCE row 27. By the study's own lead rule only row 25 (the big-number
+  hook) is a lead; rows 26-28 are descriptions (gaps under twice the agreement tolerance, or under 30 points). All stay D;
+  the planned change rests on row 25. A coder from another model on the type A videos would settle the rule question.

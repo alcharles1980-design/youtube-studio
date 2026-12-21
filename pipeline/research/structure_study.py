@@ -93,6 +93,9 @@ def cmd_validate(path=None):
     print(f'{len(rows)} rows, {bad} problem(s)'); return 1 if bad else 0
 
 
+# Added 21 Dec 2026 (second fresh review): this rule was chosen AFTER the counts were seen. The stricter any-round rule
+# would also stop comparing question_stated_s (6/10 on 14 Dec), twist_pct (5/9) and ending_type (7/9), and would
+# withdraw EVIDENCE row 27 (question time). A coder from another model on the type A videos would settle it.
 POOL_RULE = ('A field is judged on the double-coded videos of every round pooled (agreements summed over videos coded '
              'by both coders, across rounds): under 80% pooled, it is not compared. Chosen 21 Dec 2026 over "fail if any '
              'round failed": that rule lets one small round veto a field for ever, while pooling keeps the same 80% bar on '

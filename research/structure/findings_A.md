@@ -31,3 +31,7 @@ Limits: views depend on the topic, the title and the thumbnail before they depen
 - The first version of this file (commit 85e89c9e: 9 breakouts, 11 ordinary, two coders only) is the basis of the step 4 lines in `channel/blueprints/1-company-stories.md` and `channel/EVIDENCE.md` rows 25-29. This re-run also holds main's two single-coder SpaceX breakouts (11 against 11).
 - That version called 17 of 17 fields reliable because `agree --write` had replaced the 14 Dec round (10 hits: question_stated_s 6/10, chapters 6/10, twist_pct 5/9, ending_type 7/9 failed). Both rounds are now kept in `reliability.json` and judged pooled: **chapters 21 of 28 (75%) is not reliable** and is no longer compared; question_stated_s 24/28 (86%), twist_pct 22/27 (81%) and ending_type 25/27 (93%) pass pooled.
 - "37%" in the first version meant 37 percentage points (67% against 30%); the generator now says points.
+
+## Correction 2 (21 Dec 2026, second fresh review; appended)
+- question_stated_s failed the 14 Dec round (6 of 10); it is compared only because fields are judged pooled (24 of 28). The stricter any-round rule would not compare it, and EVIDENCE row 27 would be withdrawn too.
+- By this file's own lead rule, only hook_type is read as a lead. hook_first_number_s (gap 3 s against a tolerance of 10 s), question_stated_s (9 s against 15 s) and roadmap (24 points, under 30) are descriptions, not leads, in both the 9-against-11 and the 11-against-11 runs. EVIDENCE rows 26-28 stay grade D as descriptions.

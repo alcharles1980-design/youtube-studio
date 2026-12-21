@@ -8,3 +8,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i282 NEW -> agree --write replaced the earlier round's reliability.json: a round-based record must append; judging on... -> no check yet
 - i283 NEW -> Resolving lesson files in a merge by keeping both sides duplicated lines and reopened... -> no check yet
 - i284 NEW -> tests/test_structure_reliability.py: every round on record recomputes from its coders' files, pooled = sum, agree... -> no check yet
+- i285 NEW -> Calling every gap in a findings table a lead ignored the tool's own lead... -> no check yet
+- i286 NEW -> A reliability rule picked after seeing the counts must say so and what the... -> no check yet
