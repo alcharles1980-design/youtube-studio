@@ -14,7 +14,8 @@
   ],
   "max_gap_s": 6.0,
   "per_paragraph_fail_below": 3.0,
-  "per_paragraph_warn_below": 4.0
+  "per_paragraph_warn_below": 8.0,
+  "raised_20261220": "R18a's per-paragraph target raised from 4 to 8 (Albert, 20 Dec 2026 21:42 ET: 'increase the rule to 8 as a minimum'; R19a). Under 8 is a WARN for older videos and SpaceX v4; a FAIL (r19.count) for strict R19 videos."
  },
  "archive": {
   "required_fields": [
@@ -187,5 +188,71 @@
   "upload_phrase": "altered or synthetic content",
   "scene_tag": "realistic",
   "upload_line": "Tick YouTube's \"altered or synthetic content\" box: this video has realistic AI-generated scenes or clips."
+ },
+ "r19": {
+  "note": "The ONE place every R19 number lives (Albert, 20 Dec 2026, 21:42 ET: option B, about 16 different images a paragraph, minimum 8, visibly different pictures). R19a (unique_images.py), R19b near_copy.py, R19c scene_similarity.py and R19d shot_kind.py read it. The thresholds are first values: tune them HERE.",
+  "scope": {
+   "strict_from": "2026-12-21",
+   "r19_from_version": {
+    "2026-12-17-spacex-filings-story": "v5"
+   },
+   "note": "Strict (FAIL) for folders dated 2026-12-21 or later, and for the SpaceX folder only when its visuals/imagery.json says version v5 or later (SpaceX v4, rendering on 20 Dec 2026, is never failed). Opt in: 'R19: strict' in status.md or {'r19': 'strict'} in visuals/imagery.json. Every other video: WARN only."
+  },
+  "count": {
+   "avg_fail_below": 8,
+   "paragraph_fail_below": 6,
+   "target": 16,
+   "warn_below": 16,
+   "min_front_hold_s": 2.5,
+   "note": "R19a: different images a paragraph. Shown through multi-image layouts, never by cutting faster: the front picture may not change sooner than min_front_hold_s (= pace_targets.json number_hold_min_s) after the last change."
+  },
+  "near_copy": {
+   "phash_max_distance": 10,
+   "dhash_max_distance": 10,
+   "hash_size": 8,
+   "note": "R19b: Hamming distance out of 64 bits; a pair within either threshold is a near-copy (a crop, a recolour, the same picture re-drawn). Numpy/PIL pHash (32x32 DCT) and dHash (9x8); imagehash is not needed."
+  },
+  "scene": {
+   "model": "facebook/dinov2-small",
+   "licence": "Apache-2.0",
+   "same_scene_window_s": 30,
+   "same_scene_max_cosine": 0.85,
+   "type_threshold": 0.6,
+   "min_types": 12,
+   "max_type_share": 0.15,
+   "cache_dir": ".cache/r19_embeddings",
+   "calibration": "NOT CALIBRATED on real pictures yet (20 Dec 2026): 0.85 is the starting value from the brief, 0.6 the type-cluster cut. Calibrate on SpaceX v4's pictures with the real model (python3 pipeline/qa/scene_similarity.py content/<folder> --embed) and record here the cosine of pairs Albert calls 'the same scene' versus 'different'.",
+   "note": "R19c: DINOv2-small embeddings (CLS token, L2-normalised), cached by image sha256 in cache_dir (untracked). Pairs shown within same_scene_window_s must stay under same_scene_max_cosine; the pictures cluster greedily (time order, centroid cosine >= type_threshold) into scene types: at least min_types, none over max_type_share."
+  },
+  "shot": {
+   "framing": [
+    "wide",
+    "medium",
+    "close"
+   ],
+   "place": [
+    "inside",
+    "outside"
+   ],
+   "angle": [
+    "aerial",
+    "ground"
+   ],
+   "kind": [
+    "photo",
+    "illustration",
+    "map",
+    "document",
+    "chart"
+   ],
+   "tone": [
+    "warm",
+    "cool"
+   ],
+   "max_same_combo_run": 2,
+   "min_framings_per_chapter": 3,
+   "min_kinds_per_chapter": 3,
+   "note": "R19d: labels written by the art-director in the picture plan (channel/SOURCES_YAML.md, 'shots'). The same framing+kind combination at most max_same_combo_run in a row; each chapter uses at least 3 framings and 3 kinds."
+  }
  }
 }

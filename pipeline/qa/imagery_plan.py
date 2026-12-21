@@ -29,6 +29,11 @@ def load_yaml(path):
 
 
 def r18_video(v):
+    """R18 strict, or R19 strict (R19 builds on R18, 20 Dec 2026: a video under R19 is also under R18)."""
+    return _r18_own(v) or r19_video(v)
+
+
+def _r18_own(v):
     v = pathlib.Path(v); t = targets()['scope']
     m = re.match(r'(\d{4}-\d{2}-\d{2})-', v.name)
     if m and m.group(1) >= t['strict_from']: return True
@@ -42,20 +47,42 @@ def r18_video(v):
     return False
 
 
+def r19_video(v):
+    """True when R19 (visibly different pictures, about twice as many; channel/RULES.md R19, Albert 20 Dec 2026 21:42 ET) is STRICT for this video: folder dated r19.scope.strict_from (2026-12-21) or later;
+    a folder named in r19.scope.r19_from_version whose visuals/imagery.json "version" is that version or later (SpaceX: v5; v4 is NOT strict); or an opt-in ('R19: strict' in status.md, or {"r19": "strict"} in
+    visuals/imagery.json). Every other video: WARN only."""
+    v = pathlib.Path(v); t = targets().get('r19', {}).get('scope', {})
+    m = re.match(r'(\d{4}-\d{2}-\d{2})-', v.name)
+    if m and t.get('strict_from') and m.group(1) >= t['strict_from']: return True
+    st = v / 'status.md'
+    if st.exists() and re.search(r'^\s*R19:\s*strict\b', st.read_text(), re.M | re.I): return True
+    im = v / 'visuals/imagery.json'; d = {}
+    if im.exists():
+        try: d = json.loads(im.read_text())
+        except ValueError: d = {}
+    if str(d.get('r19', '')).lower() == 'strict': return True
+    need = (t.get('r19_from_version') or {}).get(v.name)
+    if need:
+        num = lambda x: int(re.sub(r'\D', '', str(x)) or 0)
+        return num(d.get('version', 0)) >= num(need)
+    return False
+
+
 def lines_of(fails, warns, info):
     return [f'FAIL {m}' for m in fails] + [f'WARN {m}' for m in warns] + [info]
 
 
-def run_cli(name, run, argv=None):
+def run_cli(name, run, argv=None, rule='R18', strict_fn=None, extra=None):
+    """extra(args, video) -> kwargs for run() (a check's own options); rule/strict_fn name the rule whose scope decides FAIL or WARN (R19 checks pass 'R19', r19_video)."""
     a = sys.argv[1:] if argv is None else argv
     pos = [x for x in a if not x.startswith('--')]
     if len(pos) < 1: sys.exit(f'usage: python3 pipeline/qa/{name}.py content/<folder> [--quiet]')
-    v = pathlib.Path(pos[0]); strict = r18_video(v)
-    fails, warns, info = run(v)
-    if not strict: warns = [f'(advisory, R18 is not strict for this video) {m}' for m in fails] + warns; fails = []
+    v = pathlib.Path(pos[0]); strict = (strict_fn or r18_video)(v)
+    fails, warns, info = run(v, **(extra(a, v) if extra else {}))
+    if not strict: warns = [f'(advisory, {rule} is not strict for this video) {m}' for m in fails] + warns; fails = []
     for l in lines_of(fails, warns, info):
         if '--quiet' not in a or l.startswith(('FAIL', 'WARN')): print(l)
-    print(f'{name.upper()}: {"FAIL" if fails else "PASS"} ({len(fails)} FAIL, {len(warns)} WARN; R18 {"strict" if strict else "advisory"})')
+    print(f'{name.upper()}: {"FAIL" if fails else "PASS"} ({len(fails)} FAIL, {len(warns)} WARN; {rule} {"strict" if strict else "advisory"})')
     return 1 if fails else 0
 
 
@@ -134,3 +161,32 @@ def derive(v):
 def narration_end(steps):
     ends = [s['t0'] + s['dur'] for s in steps if s.get('t0') is not None and s.get('dur') is not None]
     return max(ends) if ends else None
+
+
+# ---------------------------------------------------------------- R19 helpers (20 Dec 2026)
+IMAGE_EXT = ('.jpg', '.jpeg', '.png', '.webp')
+IMAGE_DIRS = ('visuals/backgrounds', 'visuals/images', 'visuals/pictures')
+
+
+def image_path(v, name):
+    """The picture file of a plan image name (visuals/backgrounds|images|pictures/<name>.jpg|png|webp), or None when it is not on this disk (media lives on Hugging Face)."""
+    v = pathlib.Path(v)
+    for d in IMAGE_DIRS:
+        for ext in ('',) + IMAGE_EXT:
+            f = v / d / (name + ext)
+            if f.is_file(): return f
+    return None
+
+
+def picture_list(steps, exempt=None):
+    """Every distinct picture of the plan once, in order of first use: [{'name', 'p', 'j', 't0', 'dur', 'chapter', 'order'}]. The plain 'paper' page (R18a exempt_images) is left out."""
+    exempt = set(targets()['unique']['exempt_images'] if exempt is None else exempt); seen = {}; order = 0
+    for s in sorted(steps, key=lambda s: (s['t0'] if s.get('t0') is not None else 1e9, s.get('p', 0), s.get('j', 0))):
+        for im in s.get('images', []):
+            if im in exempt or im in seen: continue
+            seen[im] = {'name': im, 'p': s.get('p'), 'j': s.get('j'), 't0': s.get('t0'), 'dur': s.get('dur'), 'chapter': s.get('chapter'), 'order': order}; order += 1
+    return list(seen.values())
+
+
+def when(pic):
+    return f'{pic["t0"]:.1f} s' if pic.get('t0') is not None else f'picture {pic["order"] + 1}'

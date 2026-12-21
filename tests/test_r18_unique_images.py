@@ -10,7 +10,7 @@ def steps(spec):  # [(p, t0, dur, [images])]
     return [{'p': p, 'j': i, 't0': t0, 'dur': d, 'images': ims} for i, (p, t0, d, ims) in enumerate(spec)]
 
 
-GOOD = steps([(0, 0, 3, ['a']), (0, 3, 3, ['b']), (0, 6, 3, ['c']), (0, 9, 3, ['d']), (1, 12, 3, ['e']), (1, 15, 3, ['f']), (1, 18, 3, ['g']), (1, 21, 3, ['h'])])
+GOOD = steps([(pp, 24 * pp + 3 * k, 3, [f'i{pp}_{k}']) for pp in (0, 1) for k in range(8)])        # 8 different images a paragraph (R19a raised the target from 4 to 8, 20 Dec 2026)
 
 
 def test_pass():

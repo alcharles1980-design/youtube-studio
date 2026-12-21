@@ -195,3 +195,9 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 170 -> no pictures, video or audio in git; media goes to Hugging Face (test_hooks)
 - [ ] PILOT_LESSONS 171 -> under 6 GB free, ship and render stop at once and name what to clear (test_ship_fast)
 - [ ] PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast)
+
+## Visibly different pictures, R19 (added 20 Dec 2026, PILOT_LESSONS 180-183; Albert 21:42 ET)
+- [ ] PILOT_LESSONS 180 -> 8+ different images a paragraph, no near-copies (near_copy)
+- [ ] PILOT_LESSONS 181 -> different scenes, not one scene re-drawn: embeddings checked (scene_similarity)
+- [ ] PILOT_LESSONS 182 -> every picture labelled; framing and kind rotate (shot_kind)
+- [ ] PILOT_LESSONS 183 -> R19 strict from 2026-12-21 and SpaceX v5 only; v4 gets WARN (test_r19_count)

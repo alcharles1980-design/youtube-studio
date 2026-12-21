@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 312. Left out on purpose: 9. Could not place: 7.
+Rules: 316. Left out on purpose: 9. Could not place: 7.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -156,13 +156,14 @@ Rules: 312. Left out on purpose: 9. Could not place: 7.
 - **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 54 rules)
+(key `pictures`; 58 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
 - **R12** The pictures are checked against the script ... -> RU:R12 +1
 - **R17** Documentary pictures, not presentation slides: variety and ... -> RU:R17 +1
 - **R18** Documentary imagery: varied, moving, real; text that ... -> RU:R18 +1
+- **R19** Visibly different pictures, about twice as many ... -> RU:R19 +2
 - **P1** Fake lettering in AI ... -> Look at every ... [border_check] -> SF:P1 +1
 - **P2** Half-empty frame -> Look at every ... [no check] -> SF:P2
 - **P3** Wrong-era objects or people -> Look at period ... [no check] -> SF:P3
@@ -200,6 +201,9 @@ Rules: 312. Left out on purpose: 9. Could not place: 7.
 - **PL151** Scenes of real things (rockets, Dragon, factories) ... [archive_sources] -> PL:PL151
 - **PL152** Backgrounds sat still for seconds (a parked ... [no check] -> PL:PL152
 - **PL170** A video branch committed its background images ... [no check] -> PL:PL170 +1
+- **PL180** Albert, after SpaceX v3 and v4: 4 ... [near_copy] -> PL:PL180 +1
+- **PL181** A picture in a different file can ... [scene_similarity] -> PL:PL181 +1
+- **PL182** Pictures came in the same framing and ... [shot_kind] -> PL:PL182 +1
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - R18a -> no scene image used twice, a ... -> CL:[Documentary imagery, R18]

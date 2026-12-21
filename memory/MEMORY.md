@@ -134,6 +134,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-20 · The repo's object store is 7.8 GB (SpaceX backgrounds); a --no-hardlinks clone in a test no longer fits the workspace disk: use --local clones _(tools/imagery-rules, unknown)_
 - 2026-12-20 · Pointer lines must name a check file that mentions the lesson id; a new check file needs a 'Holds PILOT_LESSONS N' line _(tools/imagery-rules, unknown)_
 - 2026-12-20 · The SpaceX branch's unpushed background-image history reached 7.9 GB and a push through the proxy failed: sync process files to main on a media-free branch; keep images on Hugging Face _(tools/process-sync, unknown)_
+- 2026-12-20 · spend test test_video_total_over_five already failed before this work (the $5 vs $7.50 limit change); thresholds 0.85 and 0.6 are not yet calibrated on real pictures _(ops/overnight-engine, claude-sonnet-5-5)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

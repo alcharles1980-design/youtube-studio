@@ -61,3 +61,8 @@ fade over each other (P21).
 - a background that looks still, or one layout type used three times in a row or filling a fifth of the video (R18c, R18d);
 - text overlapping other text, running out of its card or off the page: REAL, name the sheet and step (R18e);
 - a realistic AI scene that shows something that never happened, with no sign in the brief that the altered-content label will be ticked (R18i).
+
+**R19 visibly different pictures (added 20 Dec 2026, Albert 21:42 ET; `channel/RULES.md` R19):** also check, from the contact sheets and the pack's map.md header (COUNT, NEARCOPY, SCENES, SHOTS lines):
+- any two pictures near each other that are the same scene in a new style, or one picture edited slightly into another (REAL; name both; R19b, R19c);
+- fewer than about 8 different pictures in a paragraph, or a stretch where the front picture changes faster than every 2.5 s (R19a);
+- a long run of one framing or kind (wide photo after wide photo) or a chapter with fewer than 3 framings or 3 kinds (R19d).

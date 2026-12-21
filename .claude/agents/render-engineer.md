@@ -40,3 +40,7 @@ PILOT_LESSONS 119 -> low on disk: `python3 scripts/media_prune.py clean` (dry ru
 R18c -> motion: the frame-difference pass on the pack's probe film shows no region still over 2 s (motion_check --probe)
 R18e -> text fits: the pack's textfit.json shows every text box inside its container and clear of other text; a FAIL names the paragraph, the step and both texts (text_fit)
 R18h -> a cloud render (Hugging Face CPU Jobs, split by chunk, cpu-upgrade) is accepted only when its final_check equals a local render's; record it in visuals/jobs.yaml and sessions/costs.csv (spend_check)
+
+**Visibly different pictures, R19 (added 20 Dec 2026, Albert 21:42 ET; numbers: `channel/imagery_targets.json` "r19"):**
+R19c -> run `python3 pipeline/qa/scene_similarity.py content/<folder> --embed` (DINOv2 small, CPU or inside the GPU batch job) so the embeddings are cached before precheck; the model is in models_allowed.yaml (scene_similarity)
+R19a -> more pictures come through multi-image layouts, never by cutting faster than 2.5 s (unique_images)

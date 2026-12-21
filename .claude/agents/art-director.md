@@ -53,3 +53,10 @@ R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in a row 
 R18f -> at most 10 AI clips, only on scenes tagged key_moment (clips_check); R18g -> models only from channel/models_allowed.yaml, every job in sessions/costs.csv (spend_check)
 R18i -> realistic AI scenes or clips: set ai_disclosure and the UPLOAD.md altered-content line (ai_disclosure)
 The pack's map.md header must show UNIQUE, ARCHIVE, MOTION, LAYOUT and TEXTFIT PASS before any hand-off.
+
+**Visibly different pictures, R19 (added 20 Dec 2026, Albert 21:42 ET; numbers: `channel/imagery_targets.json` "r19"; labels: `channel/SOURCES_YAML.md` "shots"):**
+R19a -> 8+ different images a paragraph on average, none under 6, aim 16, through multi-image layouts, never by cutting faster than 2.5 s (unique_images)
+R19b -> no two pictures within 10 of 64 hash bits (near_copy)
+R19c -> different scenes: nothing above cosine 0.85 within 30 s, 12+ scene types, none over 15% (scene_similarity)
+R19d -> you write the shot labels (framing, place, angle, kind, tone) for every picture; same framing+kind at most 2 in a row, 3+ framings and kinds a chapter (shot_kind)
+The pack's map.md header must show COUNT, NEARCOPY, SCENES and SHOTS PASS before any hand-off.
