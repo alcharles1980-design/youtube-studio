@@ -67,3 +67,20 @@ beats change.
   notes are made with our own watch route, `python3 pipeline/research/watch_notes.py run research/structure/sample_A.csv
   --out research/structure/notes/A` (34 parts of up to ten minutes; the free allowance is 20 a day, so two nights).
   The connectors (NexLev, vidIQ) are used only when he asks.
+
+## What exists (21 Dec 2026; added, the 14 Dec list above is kept as written)
+- **Watch notes for all 18 company-story videos** (34 of 34 parts, finished 21 Dec after eight nights; the free model was
+  busy on several): `research/structure/notes/A/`.
+- **Steps 2 and 3 done for type A** (commit 85e89c9e): two coders, 17 of 17 fields reliable
+  (`research/structure/reliability.json`, coders' files in `research/structure/coders/`), agreed rows merged into
+  `research/structure/videos.csv`, comparison in `research/structure/findings_A.md`: 9 breakouts (the 7 sampled plus the
+  two 12 Dec hits, which have no ordinary videos from their own channels) against 11 ordinary videos.
+- **Caveat:** both coders were the same model reading the same watch notes, so the agreement overstates how reliable the
+  coding is. A coder of another model, or a person, on a few videos would test it.
+- **Step 4 done (21 Dec):** five leads went into `channel/blueprints/1-company-stories.md` as dated Evidence lines and into
+  `channel/EVIDENCE.md` rows 25-29, all grade D (none passes a simple exact test, p 0.18 to 1.0): big-number hook 6/9
+  against 3/10; first number at a median 3 s against 6 s; question stated at 21 s against 30 s; spoken roadmap 3/9 against
+  1/11; chapters 6 against 4. One planned change for the next company-story video: the first spoken sentence carries the
+  big number, said by 0:03. Blueprint version unchanged (1): no beat changed.
+- **Next: step 5** on our own company-story videos (`structure_study.py ours` after each is published); about five before
+  any grade moves.

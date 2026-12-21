@@ -46,6 +46,12 @@ its grade (Albert set the standard); the grade says how hard to hold it when our
 | 22 | The path to earning: 1,000 subscribers and 8,000 watch hours | YouTube's own announcement (read 13 Dec) | B (a fact, dated) | re-read every 60 days (`ops/engine.json`) |
 | 23 | Ad income per 1,000 views of $4-11 in this niche | third-party estimates | C | our own, once earning |
 | 24 | Two or three long videos a week | not decided, no evidence. YouTube says it does not punish gaps (second-hand) | D | Albert's decision; quality first |
+| | **Leads from the company-story study (added 21 Dec 2026; leads, not rules; `research/structure/findings_A.md`)** | | | |
+| 25 | Company stories: the hook opens on a big number | 6 of 9 breakouts against 3 of 10 ordinary (same channels only 4 of 7 against 3 of 10; exact test p 0.18). Coded twice, but by the same model from the same notes | D | the planned change for the next company-story video (first number by 0:03); retention at 30 s over 5 videos |
+| 26 | Company stories: the first number comes within about 3 s | median 3 s against 6 s (9 and 10 videos; p 0.25) | D | the same planned change; retention at 30 s |
+| 27 | Company stories: the question is stated by about 0:20 | median 21 s against 30 s (8 and 11 videos; p 0.51) | D | outline timings against retention at 60 s |
+| 28 | Company stories: a spoken roadmap | 3 of 9 against 1 of 11 (p 0.28); most videos of both kinds have none, and row 9 leans the other way | D | row 9's test; not on the same video as row 25's change |
+| 29 | Company stories: more chapters (about 6, not 4) | median 6 against 4 (7 and 9 videos with chapters; p 1.0) | D | chapter count against percentage viewed at 5 videos |
 
 ## How a grade moves
 - **Up to C:** the pattern holds across dozens of videos or channels.

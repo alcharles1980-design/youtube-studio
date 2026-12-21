@@ -8,6 +8,14 @@
 - **Open questions to test on our own videos:** does opening on today and rewinding (now_then_back) hold better than telling it in order? Does the money-in, money-out picture before any history keep viewers past 2:00?
 - **What is ours for this type** (our own data, our own sum): `channel/VALUE.md` section 2. Where each fact comes from and what may be shown: `data/SOURCES.md`.
 - **Next:** the first full study: 18 company-story videos from four faceless channels, 7 breakouts and 11 ordinary (`research/structure/sample_A.csv`), as soon as transcripts can be read (`research/structure/README.md`).
+- **21 Dec 2026: the first comparison is done** (`research/structure/findings_A.md`, commit 85e89c9e): 9 breakouts (the 7 above plus the two 12 Dec hits, which have no ordinary videos from their own channels) against 11 ordinary videos, coded twice, 17 of 17 fields reliable. **Caveat:** both coders were the same model reading the same watch notes, so the agreement overstates how reliable the coding is. Five leads, each **grade D** in `channel/EVIDENCE.md` (rows 25-29); none passes a simple exact test (p 0.18 to 1.0), and views depend on topic, title and thumbnail first:
+  - Evidence (21 Dec 2026): the hook opens on a big number in 6 of 9 breakouts against 3 of 10 ordinary videos (same four channels only: 4 of 7 against 3 of 10).
+  - Evidence (21 Dec 2026): the first number is spoken at a median 3 s in breakouts against 6 s in ordinary videos.
+  - Evidence (21 Dec 2026): the question is stated at a median 21 s against 30 s (this blueprint's promise beat is at 0:20).
+  - Evidence (21 Dec 2026): a spoken roadmap in 3 of 9 breakouts against 1 of 11 ordinary videos; most videos of both kinds have none (EVIDENCE row 9 leans the other way).
+  - Evidence (21 Dec 2026): more chapters, a median 6 against 4 (7 and 9 videos with chapters).
+  - Not different: the mechanism is explained step by step in almost all (9 of 9, 9 of 11); both end by answering the opening question (7 of 8, 10 of 11); no direct advice and no early sponsor in any.
+- **Planned change for the next company-story video (21 Dec 2026; one only):** the first spoken sentence carries the big number, said by 0:03 (the hook beat already opens on a number; this tightens it to the breakouts' median). Record it as `planned_change` in `metadata.json`. The beats and the version are unchanged: these are evidence lines, not new beats. Do not run EVIDENCE row 9's "no roadmap card" change on the same video.
 
 **Goal:** the story behind a company people are talking about: how it got here, what could break it, what to watch next.
 **Length:** 12-16 min. **Proven by:** Hedge Fund Explained "Wall Street Is Selling Tech Stocks. Here's Why." (1.3M views,
