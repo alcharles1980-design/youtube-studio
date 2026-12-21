@@ -31,6 +31,8 @@ FLAT_SHARE = 0.08        # share of a block's pixels allowed to deviate
 FAIL_BARE, WARN_BARE = 0.45, 0.30
 FAIL_CARD_EMPTY, WARN_CARD_EMPTY = 0.40, 0.25
 CARD_MIN = 0.015         # a card is at least this share of the frame
+PANEL_MIN = 0.20         # PANEL-FILL (21 Dec 2026, pictures review r13 finding 7): a light paper or white document panel is at least this share of the frame
+FAIL_PANEL_BARE, WARN_PANEL_BARE = 0.50, 0.40    # the largest empty rectangle inside such a panel, as a share of the panel's box
 
 def _empty(g, fill, xs, ys):
     """Empty share of a card whose flat fill has grey level `fill` and whose block box is xs x ys: 1 - (the box around everything inside that is not the fill) / (the card box).
@@ -52,6 +54,34 @@ def _framed(g, fill, xs, ys):
         out.append((np.abs(g[a, x0:x1] - fill) > INK_DEV, np.abs(g[b, x0:x1] - fill) > INK_DEV, np.abs(g[y0:y1, c] - fill) > INK_DEV, np.abs(g[y0:y1, e] - fill) > INK_DEV))
     if not out: return True      # the card touches the frame edge: its frame is the picture's edge
     return all(max(o[k].mean() for o in out) >= FRAME_SHARE for k in range(4))
+
+def _max_rect(m):
+    """Area (in blocks) of the largest all-True axis-aligned rectangle in a boolean grid."""
+    H, W = m.shape; h = np.zeros(W, int); best = 0
+    for y in range(H):
+        h = np.where(m[y], h + 1, 0); st = []
+        for x in range(W + 1):
+            cur = h[x] if x < W else 0; start = x
+            while st and st[-1][1] >= cur:
+                s0, hh = st.pop(); best = max(best, hh * (x - s0)); start = s0
+            st.append((start, cur))
+    return best
+
+def panel_bare(img):
+    """-> [(x0, y0, x1, y1, empty)] for every light flat panel (white document card, paper chart panel) of at least PANEL_MIN of the frame: `empty` = the largest rectangle of
+    flat light blocks inside its box / the box. Words, bars, numbers and drawings break flat blocks, so only a real blank area counts; the thin gaps between lines do not."""
+    if not isinstance(img, Image.Image): img = Image.open(img)
+    im = img.convert('RGB').resize((960, 540), Image.BILINEAR); g = np.asarray(im).astype(np.int16).mean(axis=2)
+    H, W = 540 // BLOCK, 960 // BLOCK
+    gb = g[:H * BLOCK, :W * BLOCK].reshape(H, BLOCK, W, BLOCK).transpose(0, 2, 1, 3).reshape(H, W, -1)
+    med = np.median(gb, axis=2)
+    cand = ((np.abs(gb - med[..., None]) > FLAT_DEV).mean(axis=2) <= 0.02) & (gb.std(axis=2) <= 3) & (med >= 225)
+    lab, n = ndimage.label(ndimage.binary_closing(cand, np.ones((3, 3)), iterations=2)); out = []
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        ys, xs = sl; box = (ys.stop - ys.start) * (xs.stop - xs.start)
+        if box < PANEL_MIN * H * W or min(ys.stop - ys.start, xs.stop - xs.start) < 8: continue
+        out.append((xs.start * BLOCK * 2, ys.start * BLOCK * 2, xs.stop * BLOCK * 2, ys.stop * BLOCK * 2, float(_max_rect(cand[sl] & (lab[sl] == i)) / box)))
+    return out
 
 def analyse(img):
     """-> dict(bare, cards=[(x0, y0, x1, y1, empty)], flat) for a PIL image or an array path."""
@@ -89,7 +119,7 @@ def analyse(img):
             if not _framed(g, c0.mean(), xs, ys): continue                                # a plain wall or sky has no frame line
             empty = _empty(g, c0.mean(), xs, ys)
             cards.append((xs.start * BLOCK * 2, ys.start * BLOCK * 2, xs.stop * BLOCK * 2, ys.stop * BLOCK * 2, float(empty)))
-    return dict(bare=float(bare.mean()), flat=float(flat.mean()), cards=cards)
+    return dict(bare=float(bare.mean()), flat=float(flat.mean()), cards=cards, panels=panel_bare(img))
 
 def verdict(r):
     """-> ('FAIL'|'WARN'|'PASS', [reasons])"""
@@ -99,6 +129,9 @@ def verdict(r):
     for x0, y0, x1, y1, e in r['cards']:
         if e > FAIL_CARD_EMPTY: lvl = 'FAIL'; why.append(f'a card at ({x0},{y0}) is {e:.0%} empty (over {FAIL_CARD_EMPTY:.0%})')
         elif e > WARN_CARD_EMPTY and lvl != 'FAIL': lvl = 'WARN'; why.append(f'a card at ({x0},{y0}) is {e:.0%} empty (over {WARN_CARD_EMPTY:.0%})')
+    for x0, y0, x1, y1, e in r.get('panels', []):
+        if e >= FAIL_PANEL_BARE: lvl = 'FAIL'; why.append(f'a paper panel at ({x0},{y0}) has an empty area of {e:.0%} of its size (over {FAIL_PANEL_BARE:.0%}; centre it and size it to its words)')
+        elif e >= WARN_PANEL_BARE and lvl != 'FAIL': lvl = 'WARN'; why.append(f'a paper panel at ({x0},{y0}) has an empty area of {e:.0%} of its size (over {WARN_PANEL_BARE:.0%})')
     return lvl, why
 
 def find_stills(pack):
@@ -126,7 +159,7 @@ def run(video, pack, quiet=False):
         nf += lvl == 'FAIL'; nw += lvl == 'WARN'
         if lvl != 'PASS' or not quiet:
             lines.append(f"{lvl} FRAME-FILL {f.parent.name}/{f.stem[6:]}s: bare {r['bare']:.0%}, cards {len(r['cards'])}" + (' ; ' + '; '.join(why) if why else ''))
-    lines.append(f'FRAME-FILL: {"FAIL" if nf else "PASS"}: {len(fs)} stills, {nf} FAIL, {nw} WARN (bare over {FAIL_BARE:.0%} or a card over {FAIL_CARD_EMPTY:.0%} empty fails; R17, PILOT_LESSONS 109)')
+    lines.append(f'FRAME-FILL: {"FAIL" if nf else "PASS"}: {len(fs)} stills, {nf} FAIL, {nw} WARN (bare over {FAIL_BARE:.0%} a card over {FAIL_CARD_EMPTY:.0%} empty or a paper panel with a {FAIL_PANEL_BARE:.0%} blank rectangle fails; R17, PILOT_LESSONS 109)')
     return nf, nw, len(fs), lines
 
 def main(a):
@@ -136,3 +169,5 @@ def main(a):
     print('\n'.join(lines)); sys.exit(1 if nf else 0)
 
 if __name__ == '__main__': main(sys.argv[1:])
+
+# Holds PILOT_LESSONS 133 (channel/PILOT_LESSONS.md row 133, pictures review r13, 20 Dec 2026): the panel-fill measure is that lesson's check.

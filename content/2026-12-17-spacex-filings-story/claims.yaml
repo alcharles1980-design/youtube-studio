@@ -2377,3 +2377,51 @@ claims:
   retrieved: '2026-12-20'
   saved: research/sources/spacex-2026-06-12-424b4.txt
   note: 'Saved file lines 6147-6155 (columns 2025, 2024, $ change, % change; heading "Connectivity" at line 6138). The same 7,599 heads the 2024 vs 2023 table (c30, line 6589). Drawn as "$7.6B" on the chart starlink_sales; not spoken. Fixed date, not stale. Added by the source-researcher, 20 Dec 2026 (fact review r35 finding 2: card_sources.py had matched $7.6B to c54, AI Q3 2026 sales 7,560).'
+# ---------------------------------------------------------------- 17. Screen-only rows (21 Dec 2026): archive photo dates in captions and a chart share (contract_check NUMBERS, pre_albert after the full v4 render)
+- id: c184
+  fact: The NASA archive photo iss047e050792 (a Dragon cargo craft approaching the space station, SPX-8) was taken on 10 Apr 2016, per NASA's own image record.
+  says: []
+  used_in: [screen p19 caption "DRAGON CARGO CRAFT, 2016"]
+  as_of: '2016-04-10'
+  source: NASA Image and Video Library, record iss047e050792, "SPX-8 Dragon Approach and Retreat Monitoring" (date_created and description)
+  url: https://images.nasa.gov/details/iss047e050792
+  kind: primary
+  quote: ISS047e050792 (04/10/2016) --- The SpaceX Dragon cargo craft approaches to be grappled by the International Space Station Expedition 47 crew.
+  retrieved: '2026-12-21'
+  saved: research/sources/nasa-image-iss047e050792.txt
+  note: 'Value-less date row: the year 2016 is drawn on screen only (photo caption, picture listed in visuals/sources.yaml), never spoken. NASA''s record also gives date_created 2016-04-10T00:00:00Z (saved text line 7; raw API answer beside it, .json). Fixed date, not stale. Added by the source-researcher, 21 Dec 2026.'
+- id: c185
+  fact: The NASA archive photo KSC-20180206-PH_KLS02_0042 shows the Falcon Heavy demonstration flight lifting off on 6 Feb 2018, per NASA's own image record.
+  says: []
+  used_in: [screen p53 caption "ARCHIVE PHOTO: FALCON HEAVY, FEB 2018"]
+  as_of: '2018-02-06'
+  source: NASA Image and Video Library, record KSC-20180206-PH_KLS02_0042, "SpaceX Falcon Heavy Demo Flight - Liftoff" (date_created and description)
+  url: https://images.nasa.gov/details/KSC-20180206-PH_KLS02_0042
+  kind: primary
+  quote: 'date_created: 2018-02-06T00:00:00Z'
+  retrieved: '2026-12-21'
+  saved: research/sources/nasa-image-ksc-20180206-ph-kls02-0042.txt
+  note: 'Value-less date row: "FEB 2018" is drawn on screen only (photo caption), never spoken. The description (saved text line 8) reads "A SpaceX Falcon Heavy rocket begins its demonstration flight with liftoff at 3:45 p.m. EST from from Launch Complex 39A at NASA''s Kennedy Space Center in Florida." The record''s date field (line 7) is the quote. Fixed date, not stale. Added by the source-researcher, 21 Dec 2026.'
+- id: c186
+  fact: The NASA archive photo iss067e014471 (the Crew Dragon Endurance docked at the space station, seen from Crew Dragon Endeavour) was taken on 12 Apr 2022, per NASA's own image record.
+  says: []
+  used_in: [screen p19 caption "CREW DRAGON, 2022 (NOT THE FIRST CREW FLIGHT)"]
+  as_of: '2022-04-12'
+  source: NASA Image and Video Library, record iss067e014471 (date_created and description)
+  url: https://images.nasa.gov/details/iss067e014471
+  kind: primary
+  quote: iss067e014471 (April 12, 2022) --- The SpaceX Dragon Endurance crew ship is pictured from a window aboard the SpaceX Dragon Endeavour crew ship.
+  retrieved: '2026-12-21'
+  saved: research/sources/nasa-image-iss067e014471.txt
+  note: 'Value-less date row: the year 2022 is drawn on screen only (photo caption), never spoken. NASA''s record also gives date_created 2022-04-12T00:00:00Z (saved text line 6). Fixed date, not stale. Added by the source-researcher, 21 Dec 2026.'
+- id: c187
+  fact: OURS - all sales other than the one unnamed AI-business customer (Customer B) were 65.5% of SpaceX's consolidated revenue in the three months to 30 Sep 2026 (100 - 34.5, c152).
+  says: []
+  used_in: [screen p51 split card "65.5%" "ALL OTHER SALES, Q3 2026 (OUR SUM)"]
+  kind: own
+  calc: 100 - c152
+  value: 65.5
+  unit: percent
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'The 10-Q states only Customer B''s 34.5% (c152); 65.5% is our subtraction. It includes Customer A (16.6% of the quarter, c152 note), so "all other sales" is not "all other customers each small". The card already labels it OUR SUM. Added by the source-researcher, 21 Dec 2026.'

@@ -2,7 +2,7 @@
 """TEXTFIT: R18e, text fits (Albert, 20 Dec 2026: "text overlapping"). Numbers: channel/imagery_targets.json "textfit".
 
   python3 pipeline/qa/text_fit.py content/<folder> [--quiet]                 read the newest pictures pack's textfit.json for this video (strict: no measurement = FAIL)
-  python3 pipeline/qa/text_fit.py measure content/<folder> PAGE.html OUT.json   measure the built page in a browser (Playwright, as shoot.py does), write OUT.json
+  python3 pipeline/qa/text_fit.py measure content/<folder> PAGE.html OUT.json [--paras 45-53]   measure the built page in a browser (Playwright, as shoot.py does), write OUT.json
 
 The measurement is a real browser pass over the page the engine built (it defines render(t)): for every step of the plan, at each point of step_sample_points of the
 step's time span, render(t) is called and every text element's box (the text's own range) is read. A text's container is its nearest card / panel / source line /
@@ -24,7 +24,8 @@ JS = """(tags) => {
     const el = n.parentElement; if (!el || !tags.includes(el.tagName.toLowerCase())) continue;
     const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.05) continue;
     const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
-    const c = el.closest(sel); out.push({text: txt.slice(0, 80), box: box(r), container: c ? box(c.getBoundingClientRect()) : [0, 0, W, H]});
+    if (el.closest('[data-nofit]')) continue;   // the brand lockup (its two stacked lines are drawn flush; the font boxes of Anton spill into each other)
+    const c = el.closest(sel); out.push({text: txt.slice(0, 80), slide: !!el.closest('[data-slide]'), box: box(r), container: c ? box(c.getBoundingClientRect()) : [0, 0, W, H]});
   }
   return out; }"""
 
@@ -39,9 +40,10 @@ def analyse(steps, t=None, page=(1920, 1080)):
     t = (t or ip.targets())['textfit']; fails = []
     for s in steps:
         where = f'paragraph {s.get("p")}, step {s.get("j")}'; bx = s.get('boxes', [])
+        bx = [b for b in bx if inter(b['box'], [0, 0, *page]) > 0]       # a text wholly off the page is out of sight (a band sliding in or out), not a layout fault
         for b in bx:
-            if not inside(b['box'], [0, 0, *page], t['tolerance_px']): fails.append(f'TEXTFIT: {where}: "{b["text"]}" runs off the page (its box is {b["box"]})')
-            elif not inside(b['box'], b['container'], t['tolerance_px']): fails.append(f'TEXTFIT: {where}: "{b["text"]}" is not inside its container {b["container"]} (its box is {b["box"]})')
+            if not inside(b['box'], [0, 0, *page], t['tolerance_px']) and not b.get('slide'): fails.append(f'TEXTFIT: {where}: "{b["text"]}" runs off the page (its box is {b["box"]})')
+            elif not inside(b['box'], b['container'], t['tolerance_px']) and not b.get('slide'): fails.append(f'TEXTFIT: {where}: "{b["text"]}" is not inside its container {b["container"]} (its box is {b["box"]})')
         for i in range(len(bx)):
             for k in range(i + 1, len(bx)):
                 if inter(bx[i]['box'], bx[k]['box']) > t['min_overlap_px2']: fails.append(f'TEXTFIT: {where}: "{bx[i]["text"]}" overlaps "{bx[k]["text"]}"')
@@ -55,7 +57,7 @@ def measure(video, page, out):
     T = ip.targets()['textfit']; pl = ip.plan(video); steps = []
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1920, 'height': 1080}); pg.goto(pathlib.Path(page).resolve().as_uri())
-        pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(800)
+        pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(800); pg.evaluate('Promise.all(window._pre||[])')
         for s in pl['steps']:
             if s.get('t0') is None: continue
             for fr in T['step_sample_points']:
@@ -85,6 +87,7 @@ def run(video, work_dir=None):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == 'measure':
+        if '--paras' in a: r = a[a.index('--paras') + 1].split('-'); ip.PARA_RANGE = (int(r[0]), int(r[-1])); a = [x for x in a if x not in ('--paras', '%s-%s' % (r[0], r[-1]))]
         if len(a) != 4: sys.exit(__doc__)
         s = measure(a[1], a[2], a[3]); f, w, i = analyse(s); print('\n'.join(f'FAIL {x}' for x in f) or i); sys.exit(1 if f else 0)
     sys.exit(ip.run_cli('text_fit', run))

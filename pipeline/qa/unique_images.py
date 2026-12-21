@@ -29,7 +29,7 @@ def analyse(steps, t=None, r19=False):
     timed = sorted((s for s in steps if s.get('t0') is not None and s.get('images')), key=lambda s: s['t0'])
     longest = 0.0
     if timed:
-        end = ip.narration_end(timed); change_times = [0.0]; prev = None
+        end = ip.narration_end(timed); change_times = [timed[0]['t0']]; prev = None
         for s in timed:
             front = s['images'][-1]
             if front != prev: change_times.append(s['t0'])

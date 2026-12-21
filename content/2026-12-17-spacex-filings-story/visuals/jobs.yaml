@@ -1,0 +1,162 @@
+jobs:
+- id: sx4img122019000
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.38
+  actual_usd: 0.13
+  note: 31 pictures + depth (Depth Anything V2 Small), job 6b286c4d1ba84414f28816e0
+- id: sx4img122019001
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.38
+  actual_usd: 0.15
+  note: 30 pictures + depth (Depth Anything V2 Small), job 6b286c4e1ba84414f28816e2
+- id: sx4depth12201906
+  kind: depth
+  model: Depth Anything V2 Small
+  hardware: cpu-upgrade
+  est_usd: 0.01
+  actual_usd: 0.0
+  note: 3 archive pictures, job 6b286dadb24e6835cb5cb64a
+- id: sx4img122019130
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.29
+  actual_usd: 0.08
+  note: 9 pictures + depth (Depth Anything V2 Small), job 6b286f62b24e6835cb5cb94a
+- id: sx4img122020180
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.25
+  actual_usd: 0.08
+  note: 1 pictures + depth (Depth Anything V2 Small), job 6b287e591ba84414f28821a7
+- id: sx4depth12202050
+  kind: depth
+  model: Depth Anything V2 Small
+  hardware: cpu-upgrade
+  est_usd: 0.01
+  actual_usd: 0.001
+  note: 6 archive pictures, job 6b28865f1ba84414f28824e1
+- id: sx4img122020560
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.55
+  actual_usd: 0.25
+  note: 71 pictures + depth (Depth Anything V2 Small), job 6b28874e1ba84414f288259e
+- id: sx4img122020561
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.55
+  actual_usd: 0.2
+  note: 71 pictures + depth (Depth Anything V2 Small), job 6b28874e1ba84414f28825a0
+- id: sx4img122020560
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.41
+  actual_usd: 0.23
+  note: 40 pictures + depth (Depth Anything V2 Small), job 6b28876bb24e6835cb5cc832
+- id: sx4img122020561
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.41
+  actual_usd: 0.34
+  note: 39 pictures + depth (Depth Anything V2 Small), job 6b28876b1ba84414f28825aa
+- id: sx4img122021060
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.47
+  actual_usd: 0.21
+  note: 53 pictures + depth (Depth Anything V2 Small), job 6b28898e1ba84414f28826b6
+- id: sx4img122021061
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.47
+  actual_usd: 0.2
+  note: 53 pictures + depth (Depth Anything V2 Small), job 6b28898eb24e6835cb5cc9cd
+- id: sx4img122021062
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.47
+  actual_usd: 0.19
+  note: 52 pictures + depth (Depth Anything V2 Small), job 6b28898fb24e6835cb5cc9cf
+- id: sx4img122021490
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.39
+  actual_usd: 0.14
+  note: 33 pictures + depth (Depth Anything V2 Small), job 6b2893d21ba84414f2882b7b
+- id: sx4img122021491
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.39
+  actual_usd: 0.17
+  note: 33 pictures + depth (Depth Anything V2 Small), job 6b2893d3b24e6835cb5ccfc3
+- id: sx4img122021492
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.39
+  actual_usd: 0.15
+  note: 33 pictures + depth (Depth Anything V2 Small), job 6b2893f21ba84414f2882b81
+- id: sx4img122022380
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.28
+  actual_usd: 0.13
+  note: 6 pictures + depth (Depth Anything V2 Small), job 6b289f551ba84414f28830a4
+- id: sx4img122022381
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.28
+  actual_usd: 0.07
+  note: 6 pictures + depth (Depth Anything V2 Small), job 6b289f921ba84414f28830b9
+- id: sx4img122023200
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.29
+  actual_usd: 0.1
+  note: 10 pictures + depth (Depth Anything V2 Small), job 6b28a9121ba84414f28836b8
+- id: sx4img122023230
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.27
+  actual_usd: 0.08
+  note: 5 pictures + depth (Depth Anything V2 Small), job 6b28aa06b24e6835cb5cdefa
+- id: sx4img122100230
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.26
+  actual_usd: 0.08
+  note: 3 pictures + depth (Depth Anything V2 Small), job 6b28b7dab24e6835cb5cee29
+- id: sx4img122100420
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.25
+  actual_usd: 0.05
+  note: 1 pictures + depth (Depth Anything V2 Small), job 6b28bc891ba84414f28847e4
+- id: sx4img122101390
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.25
+  actual_usd: 0.06
+  note: 1 pictures + depth (Depth Anything V2 Small), job 6b28c9d1b24e6835cb5cff85

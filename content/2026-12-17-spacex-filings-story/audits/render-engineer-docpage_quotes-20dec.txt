@@ -1,0 +1,2 @@
+PASS  DOCPAGE: all 16 document-page cards highlight the source's own words
+DOCPAGE-QUOTES: 0 FAIL

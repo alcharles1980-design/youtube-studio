@@ -19,6 +19,21 @@ def wrap(d, s, font, w):
     return out
 
 
+def _tl(d, s, font, sp=0):
+    """Width of s as txt() draws it: letter-spaced text is wider than textlength (pictures review r13 finding 4: kickers ran into the card edge)."""
+    return d.textlength(s, font=font) + sp * len(s)
+def _wrapk(d, s, font, w, sp):
+    out, cur = [], ''
+    for word in s.split(' '):
+        t = (cur + ' ' + word).strip()
+        if _tl(d, t, font, sp) <= w or not cur: cur = t
+        else: out.append(cur); cur = word
+    if cur: out.append(cur)
+    return out
+def _ex(C, size):
+    """Ink of Anton hangs below the nominal line by this much: whatever sits under a headline starts after it (finding 3: subtitle printed over the headline)."""
+    return max(0, C.F(C.ANTON, size).getbbox('$Ag')[3] - size)
+
 THEMES = {'paper': ((247, 245, 240), (236, 234, 229), None), 'butter': ((255, 238, 176), (244, 224, 150), None), 'ink': ((24, 24, 24), (44, 44, 44), True)}
 def _start(C, spec, with_title=True):
     """A new screen: the panel's scene (scenes.py) as the backdrop, the title and sub-line as caption chips on it (R17: never a bare grid)."""
@@ -45,7 +60,7 @@ def _lay(C, d, w, kick, big, small, bigmax=76):
     out = []; yy = 22; nw = 0
     if kick:
         f = C.F(C.INTER, 36)
-        for l in wrap(d, kick, f, w - 50): out.append((l, f, 'k', yy)); yy += 46; nw = max(nw, d.textlength(l, font=f))
+        for l in _wrapk(d, kick, f, w - 50, 1): out.append((l, f, 'k', yy)); yy += 46; nw = max(nw, _tl(d, l, f, 1))
         yy += 6
     if big:
         size = bigmax
@@ -71,7 +86,7 @@ def _anchor(spec, hmax, top=250, bottom=800):
     """Vertical place of a card block: top, middle or low, by the panel's name, so neighbouring panels do not share one layout."""
     import hashlib
     k = int(hashlib.md5(str(spec.get('title', '')).encode()).hexdigest()[:4], 16) % 3
-    return [top, (top + bottom - hmax) // 2, bottom - hmax][k]
+    return max(top, [top, (top + bottom - hmax) // 2, bottom - hmax][k])      # never above the top limit (r13: a tall box rose over the title chip)
 
 def _it(it): return (list(it) + [None, None, None, None])[:4]
 
@@ -86,7 +101,7 @@ def banner(spec, n):
     W = 1500; fb = C.F(C.ANTON, 120); bl = wrap(d, big or '', fb, W - 90)
     while len(bl) > 2 and fb.size > 70: fb = C.F(C.ANTON, fb.size - 8); bl = wrap(d, big or '', fb, W - 90)
     sl = wrap(d, small or '', C.F(C.INTER, 44), W - 90)
-    W = min(1500, int(max([d.textlength(l, font=fb) for l in bl] + [d.textlength(l, font=C.F(C.INTER, 44)) for l in sl] + [d.textlength(kick or '', font=C.F(C.INTER, 38))])) + 110)
+    W = min(1500, int(max([d.textlength(l, font=fb) for l in bl] + [d.textlength(l, font=C.F(C.INTER, 44)) for l in sl] + [_tl(d, kick or '', C.F(C.INTER, 38), 2)])) + 110)
     h = 40 + (52 if kick else 0) + len(bl) * (fb.size + 14) + 18 + len(sl) * 56 + 30
     low = _hv(spec, 2) == 0; y = 880 - h if low else 250
     if spec.get('means') and n >= N: y = min(y, 740 - h + 60) if low else y
@@ -131,13 +146,13 @@ def rows(spec, n):
         kick, big, small, fill = _it(it)
         for l in wrap(d, big or '', fb, W - 2 * pad - 40): lw_ = max(lw_, d.textlength(l, font=fb))
         for l in wrap(d, small or '', fs, W - 2 * pad - 40): lw_ = max(lw_, d.textlength(l, font=fs))
-        lw_ = max(lw_, d.textlength(kick or '', font=C.F(C.INTER, 32)))
+        lw_ = max(lw_, _tl(d, kick or '', C.F(C.INTER, 32), 1))
     Wall = min(W, int(lw_) + 2 * pad + 50); W = Wall
     tot = sum(hs) + gap * (N - 1); y0 = max(240, _anchor(spec, tot, 240, 840 if not spec.get('means') else 760)); left = 130 if _hv(spec, 2) == 0 else 1790 - W
     yy = y0
     for i, it in enumerate(items[:n]):
         kick, big, small, fill = _it(it); h = hs[i]; dk = (i == n - 1); kc, bc, sc = (C.YEL, C.WHITE, (222, 220, 214)) if dk else (C.RED, C.INK, C.GREY)
-        rw = int(max([d.textlength(l, font=fb) for l in wrap(d, big or '', fb, W - 2 * pad - 40)] + [d.textlength(l, font=fs) for l in wrap(d, small or '', fs, W - 2 * pad - 40)] + [d.textlength(kick or '', font=C.F(C.INTER, 32))])) + 2 * pad + 50; rw = min(W, rw)
+        rw = int(max([d.textlength(l, font=fb) for l in wrap(d, big or '', fb, W - 2 * pad - 40)] + [d.textlength(l, font=fs) for l in wrap(d, small or '', fs, W - 2 * pad - 40)] + [_tl(d, kick or '', C.F(C.INTER, 32), 1)])) + 2 * pad + 50; rw = min(W, rw)
         d.rectangle((left + 12, yy + 12, left + rw + 12, yy + h + 12), fill=(30, 30, 30)); d.rectangle((left, yy, left + rw, yy + h), fill=C.INK if dk else (fill or C.WHITE), outline=C.RED if dk else C.INK, width=7)
         d.rectangle((left, yy, left + 30, yy + h), fill=C.RED, outline=C.INK, width=7)
         ty = yy + 20
@@ -152,18 +167,21 @@ def rows(spec, n):
     _means(C, d, spec, n, N, y=min(yy + 10, 832)); return im
 
 def doc(spec, n):
+    """A document card sized to its words and centred (pictures review r13 finding 7: a fixed 470 px card in one corner left 70% blank). The quote is set as large as fits."""
     C = _env(); im, d = _start(C, spec, False)
-    import hashlib
-    f = C.F(C.INTER, 42); wd = 1180; lines = wrap(d, spec['quote'], f, wd - 100)
-    hh = 176 + 64 * len(lines) + (210 if spec.get('gloss') else 40); hh = max(hh, 470)
-    k = int(hashlib.md5(spec['head'].encode()).hexdigest()[:4], 16) % 3
-    x0 = [120, (1920 - wd) // 2, 1920 - wd - 120][k]; y0 = (1080 - hh) // 2 - 10; x1, y1 = x0 + wd, y0 + hh
+    wd = 1400; gl = 210 if spec.get('gloss') else 40
+    for sz in (66, 60, 54, 48, 44, 42):
+        f = C.F(C.INTER, sz); lines = wrap(d, spec['quote'], f, wd - 100); hh = 176 + (sz + 22) * len(lines) + gl
+        if hh <= 800: break
+    need = max([d.textlength(l, font=f) for l in lines] + [_tl(d, spec['kick'], C.F(C.INTER, 32), 2) + 20, d.textlength(spec['head'], font=C.F(C.ANTON, 52)), d.textlength(spec.get('gloss') or '', font=C.F(C.ANTON, 44)) * (0.55 if spec.get('gloss') else 0)])
+    wd = max(1000, min(wd, int(need) + 140)); lines = wrap(d, spec['quote'], f, wd - 100)
+    x0 = (1920 - wd) // 2; y0 = (1080 - hh) // 2 - 10; x1, y1 = x0 + wd, y0 + hh
     d.rectangle((x0 + 16, y0 + 16, x1 + 16, y1 + 16), fill=(30, 30, 30)); d.rectangle((x0, y0, x1, y1), fill=C.WHITE, outline=C.INK, width=7)
     C.txt(d, (x0 + 40, y0 + 26), spec['kick'], C.F(C.INTER, 32), C.RED, sp=2); C.txt(d, (x0 + 40, y0 + 76), spec['head'], C.F(C.ANTON, 52), C.INK)
     d.line((x0 + 40, y0 + 150, x1 - 40, y0 + 150), fill=C.INK, width=5)
     yy = y0 + 176
     for l in lines:
-        wlen = d.textlength(l, font=f); d.rectangle((x0 + 44, yy - 2, x0 + 56 + wlen, yy + 54), fill=C.YEL); C.txt(d, (x0 + 50, yy), l, f, C.INK); yy += 64
+        wlen = d.textlength(l, font=f); d.rectangle((x0 + 44, yy - 2, x0 + 56 + wlen, yy + sz + 12), fill=C.YEL); C.txt(d, (x0 + 50, yy), l, f, C.INK); yy += sz + 22
     if spec.get('gloss'):
         gy = y1 - 190
         d.rectangle((x0 + 40, gy, x1 - 40, y1 - 30), fill=(250, 232, 228), outline=C.RED, width=5)
@@ -174,13 +192,17 @@ def doc(spec, n):
 def flow(spec, n):
     C = _env(); im, d = _start(C, spec)
     items = spec['items']; N = len(items); aw = 110; w = (1660 - (N - 1) * aw) // N
-    fit = [_fit(C, d, w, it, 70) for it in items]; h = max(f[1] for f in fit); y = _anchor(spec, h, 270, 780 if not spec.get('means') else 740)
+    lim = (780 if not spec.get('means') else 740) - 270
+    for bm in (70, 62, 54, 48, 42):
+        fit = [_fit(C, d, w, it, bm) for it in items]; h = max(f[1] for f in fit)
+        if h <= lim: break
+    y = _anchor(spec, h, 270, 780 if not spec.get('means') else 740)
     x = 130 + (1660 - (sum(f[0] for f in fit) + aw * (N - 1))) // 2
     for i, it in enumerate(items[:n]):
         kick, big, small, fill = _it(it); wi, hi = fit[i]
         if i > 0:
             cy = y + h // 2; d.line((x + 14, cy, x + aw - 30, cy), fill=C.RED, width=14); d.polygon([(x + aw - 34, cy - 30), (x + aw - 4, cy), (x + aw - 34, cy + 30)], fill=C.RED); x += aw
-        _box(C, d, x, y + (h - hi) // 2, wi, hi, fill or C.WHITE, kick, big, small, bigmax=70, dark=(i == n - 1)); x += wi
+        _box(C, d, x, y + (h - hi) // 2, wi, hi, fill or C.WHITE, kick, big, small, bigmax=bm, dark=(i == n - 1)); x += wi
     f = spec.get('foot')
     if f and n >= N: C.txt(d, (130, min(y + h + 40, 930)), f, C.F(C.ANTON, 56), C.RED)
     _means(C, d, spec, n, N, y=min(y + h + 40, 832)); return im
@@ -196,13 +218,14 @@ def bignum(spec, n):
         if len(bl) <= 2 and max(d.textlength(l, font=fb) for l in bl) <= W - 100: break
         size -= 10
     fb = C.F(C.ANTON, size); bl = wrap(d, big or '', fb, W - 100); fs = C.F(C.INTER, 46); sl = wrap(d, small or '', fs, W - 100)
-    nw = int(max([d.textlength(l, font=fb) for l in bl] + [d.textlength(l, font=fs) for l in sl] + [d.textlength(kick or '', font=C.F(C.INTER, 40))])) + 120
-    h = 36 + (56 if kick else 0) + len(bl) * (size + 8) + (12 + len(sl) * 58 if sl else 0) + 34; x = (1920 - nw) // 2 if _hv(spec, 2) else 130; y = 300 if _hv(spec, 3) != 1 else 420
+    nw = int(max([d.textlength(l, font=fb) for l in bl] + [d.textlength(l, font=fs) for l in sl] + [_tl(d, kick or '', C.F(C.INTER, 40), 2)])) + 120
+    ex = _ex(C, size) if sl else 0; h = 36 + (56 if kick else 0) + len(bl) * (size + 8) + ex + (12 + len(sl) * 58 if sl else 0) + 34; x = (1920 - nw) // 2 if _hv(spec, 2) else 130; y = 300 if _hv(spec, 3) != 1 else 420
     if spec.get('means') and n >= N: y = min(y, 600 - h // 2)
     d.rectangle((x + 14, y + 14, x + nw + 14, y + h + 14), fill=(20, 20, 20)); d.rectangle((x, y, x + nw, y + h), fill=C.INK, outline=C.YEL, width=8)
     yy = y + 24
     if kick: C.txt(d, (x + 50, yy), kick, C.F(C.INTER, 40), C.YEL, sp=2); yy += 56
     for l in bl: C.txt(d, (x + 50, yy), l, fb, C.WHITE); yy += size + 8
+    yy += ex
     for l in sl: C.txt(d, (x + 50, yy + 12), l, fs, (222, 220, 214)); yy += 58
     _means(C, d, spec, n, N, y=min(y + h + 40, 832)); return im
 
@@ -223,15 +246,21 @@ def split(spec, n):
 def timeline(spec, n):
     """A line with a dot for each step, the words above and below it in turn (R17 layout variety)."""
     C = _env(); im, d = _start(C, spec)
-    items = spec['items']; N = len(items); w = (1660 - 40 * (N - 1)) // N + 120; ly = 560
-    fit = [_fit(C, d, min(w, 620), it, 64) for it in items]
+    items = spec['items']; N = len(items); w = (1660 - 40 * (N - 1)) // N + 120
+    lim = 800 if spec.get('means') else 980      # r13: the lower boxes end above the MEANS bar, the upper ones start below the title chip (y 230)
+    for bm in (64, 56, 50, 44):
+        fit = [_fit(C, d, min(w, 620), it, bm) for it in items]
+        up = max([f[1] for i, f in enumerate(fit) if i % 2 == 0] or [0]); dn = max([f[1] for i, f in enumerate(fit) if i % 2] or [0])
+        lo, hi_ = 230 + 70 + up, lim - 70 - dn
+        if lo <= hi_: break
+    ly = max(lo, min(560, hi_))
     d.rectangle((120, ly - 8, 1800, ly + 8), fill=C.INK)
     for i, it in enumerate(items[:n]):
         kick, big, small, fill = _it(it); wi, hi = fit[i]; cx = 130 + (i * 1660) // max(1, N - 1) if N > 1 else 960
         cx = max(130 + wi // 2, min(1790 - wi // 2, cx)); up = (i % 2 == 0)
         by = ly - 70 - hi if up else ly + 70
         d.line((cx, ly, cx, ly - 70 if up else ly + 70), fill=C.RED, width=8); d.ellipse((cx - 22, ly - 22, cx + 22, ly + 22), fill=C.YEL, outline=C.INK, width=7)
-        _box(C, d, cx - wi // 2, by, wi, hi, fill or C.WHITE, kick, big, small, bigmax=64, dark=(i == n - 1))
+        _box(C, d, cx - wi // 2, by, wi, hi, fill or C.WHITE, kick, big, small, bigmax=bm, dark=(i == n - 1))
     _means(C, d, spec, n, N, y=832); return im
 
 def table(spec, n):
@@ -478,7 +507,7 @@ def load_content():
     add('gw', 'rows', [1, 2], title='BUILDING FOR AI', sub="Computing capacity in gigawatts; SpaceX Q3 2026 release",
         items=[('30 SEPTEMBER 2025', '0.6 GW', 'A YEAR EARLIER', W), ('30 SEPTEMBER 2026', '1.7 GW', 'NEARLY TRIPLED IN A YEAR (OUR ARITHMETIC)', Y)])
     add('lease', 'timeline', [1, 2, 3], title='RENTING THE EQUIPMENT', sub='SpaceX 8-K, 1 December 2026 (filed 4 December)',
-        items=[('AN APOLLO-MANAGED ENTITY', 'BUYS THE EQUIPMENT', 'UP TO ABOUT $51.3B OF AI COMPUTING EQUIPMENT', W), ('THEN', 'LEASES IT TO SPACEX', '', Y), ('SPACEX', 'PAYS RENT OVER ABOUT 5 YEARS', 'AVERAGE RATE ABOUT 8.28%', W)], means='RENT, NOT ALL THE CASH AT ONCE')
+        items=[('AN APOLLO-LINKED ENTITY', 'BUYS THE EQUIPMENT', 'UP TO ABOUT $51.3B OF AI COMPUTING EQUIPMENT', W), ('THEN', 'LEASES IT TO SPACEX', '', Y), ('SPACEX', 'PAYS RENT OVER ABOUT 5 YEARS', 'AVERAGE RATE ABOUT 8.28%', W)], means='RENT, NOT ALL THE CASH AT ONCE')
     add('terafab', 'cols', [1, 2], title='TERAFAB', sub='SpaceX 424B4 (June 2026); Texas, August 2026',
         items=[('A CHIP PLAN WITH TESLA AND INTEL', 'TERAFAB', 'MAKE CHIPS', Y), ('AUGUST 2026: TEXAS ANNOUNCED ITS FIRST PHASE', 'OVER $16.8 BILLION', 'THE CHIP PLAN HAD BECOME A NAMED PROJECT', W)])
     add('three_q', 'cols', [1, 2, 3], title='THREE QUESTIONS THE FILINGS LEAVE OPEN', sub='SpaceX 10-Q Q3 2026; 424B4; 8-K 7 Dec 2026',

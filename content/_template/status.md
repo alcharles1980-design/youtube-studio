@@ -66,7 +66,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
 - [ ] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)
 - [ ] Hook voiced: passages joined (V13, on Albert's yes), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
-- [ ] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (no check)
+- [ ] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)
 - [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening` made `WORK/opening-test.mp4`
 - [ ] Fresh opening review (`python3 scripts/review.py launch opening content/<folder>`, then `review.py save opening content/<folder>`): REAL findings fixed
 - [ ] `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace, loudness)

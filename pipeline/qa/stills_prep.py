@@ -45,6 +45,14 @@ def timings(video, H=None, wps=2.6, force=False):
     json.dump({'lines': [r['text'] for r in rows if r['p'] < H], 'durs': hook, 'pdurs': [pd[p] for p in sorted(pd)]}, open(d / 'hook_durs.json', 'w'))
     print(f"estimated: hook {t['h']:.1f} s, body {t['b']:.1f} s")
 
+def plain_card(v, words=lambda img: img):
+    """(20 Dec 2026, pictures review r13 finding 13) a picture card's 'big' is HTML (an <img> in a cover): the words it shows, never the markup."""
+    v = str(v)
+    if '<' not in v: return v
+    m = re.findall(r'bg/([\w.-]+?)\.jpg', v)
+    if m: return 'PICTURE ' + ', '.join(words(x) for x in m)
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]*>', ' ', v)).strip() or '(picture)'
+
 def sheets(video, work, out):
     video, work, out = map(pathlib.Path, (video, work, out)); out.mkdir(parents=True, exist_ok=True)
     sp = importlib.util.spec_from_file_location('spec', video / 'visuals/spec.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
@@ -54,7 +62,22 @@ def sheets(video, work, out):
     lines = ['# MAP: every sentence and the overlays that appear with it (overlays stay up to the end of the paragraph)', '',
              'Timings: ' + ('the RECORDED body voice (voice/sentences.json from the voice round).' if rec else
                             'word-count ESTIMATES (2.6 words a second, `stills_prep.py timings`): every length and hold below is approximate.'), '']
-    def label(o): return ' '.join(str(o.get(k)) for k in ('k', 't', 'kick', 'big', 'q', 'n', 'a', 'b', 'title') if o.get(k) not in (None, ''))
+    _PN = {}
+    try:      # the words of each information panel (visuals/panels.py), so a picture card prints what is on it
+        sys.path.insert(0, str(video / 'visuals')); import panels as _pm, charts as _cm; _pm.load_content(); _PN.update(_pm.PANELS)
+    except Exception: pass
+    def _words(img):
+        mm = re.match(r'(?:cv|ch)_(\w+?)_(\d+)$', img)
+        if not mm: return img
+        nm, st = mm.group(1), int(mm.group(2))
+        if nm not in _PN: return f'chart {nm} stage {st}'
+        kind, sp, stages = _PN[nm]; k = len(stages); n = stages[st % k]
+        if kind == 'doc': return f"{nm}: {sp.get('head', '')}: {sp.get('quote', '')}"
+        if kind == 'table': return f"{nm}: {sp.get('title', '')}"
+        its = sp.get('items', [])[:n]; last = its[-1] if its else ()
+        return f"{nm}: " + ' / '.join(str(x) for x in list(last)[:3] if isinstance(x, str) and x)
+    _plain = lambda v: plain_card(v, _words)
+    def label(o): return ' '.join(_plain(o.get(k)) for k in ('k', 't', 'kick', 'big', 'q', 'n', 'a', 'b', 'title') if o.get(k) not in (None, ''))
     for r in rows:
         if r['p'] < H: lines.append(f"HOOK P{r['p']}: {r['text']}"); continue
         st = SPEC[r['p'] - H]['steps']; i = r['s']

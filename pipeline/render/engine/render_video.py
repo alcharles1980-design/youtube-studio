@@ -181,6 +181,13 @@ json.dump([round(hook_s, 2)] + [round(hook_s + q['t0'], 2) for q in chunks.page_
 rc = subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json']).returncode
 rc_holds = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'master-1080p.mp4', '--holds-only', '--video-dir', video]).returncode   # P27: declared number holds in the hook
 rc = rc or rc_holds
+# PILOT_LESSONS 163 (21 Dec 2026): the pace of the FINISHED render, body only, so a delivered cut that still has a 5 s+ stretch is flagged here, before delivery
+_end = None
+try: _end = max(float(r_['t0']) + float(r_['dur']) for r_ in json.load(open(video / 'voice/sentences.json'))) + 0.3
+except (OSError, ValueError, KeyError): pass
+sys.path.insert(0, str(HERE.parent.parent / 'qa')); import pace_probe
+_fail, _txt = pace_probe.finished_pace(work / 'phone-720p.mp4', hook_s, _end); print(_txt)
+if _fail: print('PACE FAIL on the finished render (PILOT_LESSONS 163): still stretches over the limit, see above; do not deliver. Fix visuals/, film the paragraph with shoot.py --probe 6 --range, check with pace_check, render again.'); rc = rc or 1
 for f_ in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'):
     voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work)   # what each file was made from (pre_albert.py compares it by content)
 _prog('render exited ' + str(rc), 4 if rc == 0 else 3)      # a failed final check is not FINISHED (review 7 row 9)

@@ -121,6 +121,11 @@ A golden case with the lesson's number is the proof. The last list is the coach'
 | 113 | SpaceX v3: fact-safe generic scenes became ~80% of stills (office, scale x9, hourglass x7); variety_check counted only layouts | tool named: overlay_overlap.py |
 | 114 | SpaceX v3: subject scenes matched by keyword only showed Dragon in 2006-08, Starlink in 2008, a finished Louisiana tower and Terafab, a signed agreeme | tool named: scene_events.py |
 | 115 | The pictures pack's check copy took only visuals/*.py, so after scene_plan.json was added the pack drew and judged other scenes than the video (VARIET | tool named: pictures_pack.py |
+| 130 | SpaceX v3 draft 4: a chart's second bar or later bars were drawn only after the scene had changed (launches 44 vs 35, revenue per subscriber), so the  | tool named: chart_complete.py |
+| 131 | SpaceX v3 draft 4: the big-number card printed its subtitle over the headline (Anton ink hangs about 0.3 of its size below the line) on three cards, a | tool named: card_overlap.py |
+| 132 | SpaceX v3 draft 4: the pace cutaway showed a bare scene for 1.5-2.5 s between steps, taking every card away (a card blink), so a number card was up fo | words only |
+| 133 | SpaceX v3 draft 4: half-empty paper panels (a document card in one corner, a plate on a big paper panel) counted as filled because frame_fill measured | tool named: frame_fill.py |
+| 134 | map.md printed the raw HTML of a picture card (`card </div><div style=...`), so four cards in five could not be checked from the map | tool named: test_map_card_words.py |
 | 116 | Full renders (40+ minutes) were filmed before Albert had seen any picture or a stretch of the film, so a look he would reject cost a whole render | tool named: contract_check.py |
 | 117 | A look at the whole film needed a full 1080p render (the same cost as the final) | tool named: render_fg.sh, render_video.py |
 | 118 | Fresh reviews were launched, and rounds spent, on defects the automatic checks find in two minutes | tool named: review.py |
@@ -220,6 +225,7 @@ A golden case with the lesson's number is the proof. The last list is the coach'
 - 101: The page template reads stamp r=0 as its default -4 degree tilt, so 'flat' MEANS stamps tilted and were clippe (words only)
 - 104: Ten pictures rounds and four fact rounds: each fresh review found a new class of fault because the rule lived  (words only)
 - 107: The fact review's Screen sha covers spec.py and hook_page.py only, so 31 card changes in panels.py/charts.py d (words only)
+- 132: SpaceX v3 draft 4: the pace cutaway showed a bare scene for 1.5-2.5 s between steps, taking every card away (a (words only)
 - 152: Backgrounds sat still for seconds (a parked picture) (tool not tied: motion_check.py)
 - 156: New rules written only as words are skipped (Albert: "why can't you build them in as checks also?") (words only)
 - 170: A video branch committed its background images and its history reached 7.9 GB; a push through the proxy failed (tool not tied: test_hooks.sh)
