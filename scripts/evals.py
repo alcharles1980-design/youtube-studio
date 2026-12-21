@@ -184,7 +184,7 @@ def run(quiet=False):
 def _tool_ties(tool, n, flaws=()):
     """True when the tool's own source (or a test that names it) says the lesson number ('PILOT_LESSONS 59', 'lesson 31', 'PL 18', 'rows 59, 60') or one of
     the flaw ids the lesson's guard column gives (F29, P26 ...)."""
-    f = next(iter(list(ROOT.glob(f'pipeline/**/{tool}')) + list(ROOT.glob(f'scripts/{tool}')) + list(ROOT.glob(f'.claude/**/{tool}'))), None)
+    f = next(iter(sorted(ROOT.glob(f'pipeline/**/{tool}')) + sorted(ROOT.glob(f'scripts/{tool}')) + sorted(ROOT.glob(f'.claude/**/{tool}'))), None)   # sorted (20 Dec 2026): glob order differs between machines
     if f is None or not f.is_file() or f.suffix not in ('.py', '.sh'): return f is not None and f.suffix in ('.tsv', '.yaml', '.yml')      # a data file (known_wrong.tsv) holds its lessons by being a list
     texts = [f.read_text(errors='ignore')] + [t.read_text(errors='ignore') for t in ROOT.glob('tests/*.py') if f.stem in t.read_text(errors='ignore')]
     pat = re.compile(rf'(?:PILOT_LESSONS|pilot lessons?|lessons?|\bPL|rows?)\W{{0,3}}(?:[\d,/ and-]*[^\d])?\b{n}\b', re.I)
@@ -197,7 +197,7 @@ LOOP_FILES = ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py', 'test_le
 def _named_by_any_tool(n):
     """The first tool or test file whose own text names pilot lesson n ('pilot lesson 31', 'PILOT_LESSONS 59, 60', 'PL 18')."""
     pat = re.compile(rf'(?:PILOT_LESSONS|pilot lessons?|\bPL)\W{{0,3}}(?:rows?\W{{0,3}})?(?:[\d,/ and-]*[^\d])?\b{n}\b', re.I)
-    for f in list((ROOT / 'pipeline').glob('**/*.py')) + list((ROOT / 'scripts').glob('*.py')) + list((ROOT / 'tests').glob('*.py')):
+    for f in sorted((ROOT / 'pipeline').glob('**/*.py')) + sorted((ROOT / 'scripts').glob('*.py')) + sorted((ROOT / 'tests').glob('*.py')):   # sorted (20 Dec 2026): the first match decided the index, and glob order differed on GitHub
         if f.name in LOOP_FILES: continue                     # the loop's own scripts and tests name lesson ids as examples; they hold no lesson
         if pat.search(f.read_text(errors='ignore')): return f.name
     return None

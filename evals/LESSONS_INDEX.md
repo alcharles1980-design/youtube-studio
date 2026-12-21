@@ -34,7 +34,7 @@ A golden case with the lesson's number is the proof. The last list is the coach'
 | 26 | A slurred word ("Risks", 8:01) that still transcribed right (v5) | tool not tied: listen_check.py |
 | 27 | A squeezed last word that didn't fall ("railway", 9:23) (v5) | tool not tied: listen_check.py |
 | 28 | False number flags ("a hundred" for 100, "$11 .50", ".79", "$10 ,000") buried the real ones (v5-v6) | tool not tied: listen_check.py |
-| 29 | Fake lettering, drawn frame borders, modern objects in 1951/1976 scenes, wrong ages (v2-v4) | tool named: contract_check.py |
+| 29 | Fake lettering, drawn frame borders, modern objects in 1951/1976 scenes, wrong ages (v2-v4) | tool named: border_check.py |
 | 30 | The wrong man labelled as Buffett; pie labels that disagreed with the voice (v3) | words only |
 | 31 | Captions left on screen after the script changed ("3rd year running" card) (v3) | tool named: fact_diff.py |
 | 32 | Cards hidden under the headline strip; stamps over each other or past the edge (v3, v5, v6 draft) | words only |
@@ -105,26 +105,26 @@ A golden case with the lesson's number is the proof. The last list is the coach'
 | 97 | SpaceX v2: pictures rebuilt on draft 3x while the script was still changing; 19 paragraphs re-cut after 3y was accepted (~40 min lost), and the fact r | tool named: contract_check.py |
 | 98 | Pictures r9 and r10: MEANS stamps and other overlays covered titles, kickers, cards and source lines (7+ screens, two rounds); no script could see an  | tool named: contract_check.py |
 | 99 | A stale voice/lines.json made the pictures pack fail deep in build.py with a step-count error, and agents worked round it with /tmp wrappers | tool named: pictures_pack.py |
-| 100 | Each fact-fix round brought new errors (r28 fixes -> r29: cash split, Anthropic source, a note): fixes were written from memory of the finding, not fr | tool named: fix_quotes.py |
+| 100 | Each fact-fix round brought new errors (r28 fixes -> r29: cash split, Anthropic source, a note): fixes were written from memory of the finding, not fr | tool named: contract_check.py |
 | 101 | The page template reads stamp r=0 as its default -4 degree tilt, so 'flat' MEANS stamps tilted and were clipped at the top edge | words only |
-| 102 | A panel id with digits (cust345) was read by contract_check NUMBERS as an on-screen number | tool named: contract_check.py |
+| 102 | A panel id with digits (cust345) was read by contract_check NUMBERS as an on-screen number | tool named: card_sources.py |
 | 103 | approve.py could not record the same short answer ('Yes') to a new question on one day, so Albert's word was nearly lost | tool named: approve.py |
 | 104 | Ten pictures rounds and four fact rounds: each fresh review found a new class of fault because the rule lived only in words | words only |
-| 105 | Card source lines named a document that does not hold the card's figure (grew, cashin, bridge; anthropic in r29): written from the topic, not from the | tool named: contract_check.py |
+| 105 | Card source lines named a document that does not hold the card's figure (grew, cashin, bridge; anthropic in r29): written from the topic, not from the | tool named: card_sources.py |
 | 106 | Document-page cards (styled as a filing) highlighted our own summary words under the filing's label (sec, prospectus, Customer B page) | tool named: contract_check.py |
 | 107 | The fact review's Screen sha covers spec.py and hook_page.py only, so 31 card changes in panels.py/charts.py did not mark the fact review stale; docpa | words only |
 | 108 | The SpaceX v2 render was started in the background and the workspace stopped it after the reply ended, twice (about 1 hour lost) | tool named: test_render_fg.py |
 | 109 | SpaceX v2 at 4:06: fixed-size cards with text pinned to the top left half of each card and the bottom third of the frame as bare grid; info_check only | tool named: contract_check.py |
 | 110 | SpaceX v2: the pace count (39 a minute) was reached by revealing small cards one at a time on a dark grid, so many screens open nearly empty and the d | tool named: contract_check.py |
-| 111 | SpaceX v3: the automatic scene-variant pool put a crash scene (Falcon 1 wreck) behind "both came good" and behind Starship, implying a crash no source | tool named: contract_check.py |
+| 111 | SpaceX v3: the automatic scene-variant pool put a crash scene (Falcon 1 wreck) behind "both came good" and behind Starship, implying a crash no source | tool named: card_sources.py |
 | 112 | SpaceX v3: scenes with a subject (satellites, data centres, a car factory) sat on the "neutral" backup list, and each list change reshuffled backups o | tool named: scene_events.py |
-| 113 | SpaceX v3: fact-safe generic scenes became ~80% of stills (office, scale x9, hourglass x7); variety_check counted only layouts | tool named: variety_check.py |
+| 113 | SpaceX v3: fact-safe generic scenes became ~80% of stills (office, scale x9, hourglass x7); variety_check counted only layouts | tool named: overlay_overlap.py |
 | 114 | SpaceX v3: subject scenes matched by keyword only showed Dragon in 2006-08, Starlink in 2008, a finished Louisiana tower and Terafab, a signed agreeme | tool named: scene_events.py |
 | 115 | The pictures pack's check copy took only visuals/*.py, so after scene_plan.json was added the pack drew and judged other scenes than the video (VARIET | tool named: pictures_pack.py |
 | 116 | Full renders (40+ minutes) were filmed before Albert had seen any picture or a stretch of the film, so a look he would reject cost a whole render | tool named: contract_check.py |
 | 117 | A look at the whole film needed a full 1080p render (the same cost as the final) | tool named: render_fg.sh, render_video.py |
 | 118 | Fresh reviews were launched, and rounds spent, on defects the automatic checks find in two minutes | tool named: review.py |
-| 119 | The disk (about 3 GB free) filled with final mp4s, previews and old pictures-review folders that Hugging Face already holds, and a render died on it | tool named: media_prune.py |
+| 119 | The disk (about 3 GB free) filled with final mp4s, previews and old pictures-review folders that Hugging Face already holds, and a render died on it | tool named: deliver.py |
 | 150 | SpaceX v3: the same few scenes and layouts came back again and again; Albert asked for more diverse images, animation and changing backgrounds | tool named: layout_variety.py, unique_images.py |
 | 151 | Scenes of real things (rockets, Dragon, factories) were all generated; no real archive picture and no licence record | tool named: archive_sources.py, licences_allowed.yaml |
 | 152 | Backgrounds sat still for seconds (a parked picture) | tool not tied: motion_check.py |
