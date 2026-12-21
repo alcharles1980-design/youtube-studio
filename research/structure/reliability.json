@@ -1,78 +1,78 @@
 {
- "videos": 10,
- "date": "2026-12-14",
+ "videos": 18,
+ "date": "2026-12-21",
  "sources": [
-  "research/structure/coders/2026-12-14_hits_A.json",
-  "research/structure/coders/2026-12-14_hits_B.json"
+  "research/structure/coders/2026-12-21_A_A.json",
+  "research/structure/coders/2026-12-21_A_B.json"
  ],
  "fields": {
   "hook_type": [
-   10,
-   10
+   17,
+   18
   ],
   "hook_first_number_s": [
-   9,
-   10
+   17,
+   18
   ],
   "question_stated_s": [
-   6,
-   10
+   18,
+   18
   ],
   "roadmap": [
-   10,
-   10
+   18,
+   18
   ],
   "first_context_s": [
-   10,
-   10
+   18,
+   18
   ],
   "chapters": [
-   6,
-   10
+   15,
+   18
   ],
   "order": [
-   9,
-   10
+   17,
+   18
   ],
   "mechanism_explained": [
-   9,
-   10
+   18,
+   18
   ],
   "analogy": [
-   10,
-   10
+   17,
+   18
   ],
   "twist_pct": [
-   5,
-   9
+   17,
+   18
   ],
   "other_side": [
-   9,
-   10
+   16,
+   18
   ],
   "numbers_sourced": [
-   10,
-   10
+   17,
+   18
   ],
   "ending_type": [
-   7,
-   9
+   18,
+   18
   ],
   "direct_advice": [
-   10,
-   10
+   18,
+   18
   ],
   "sponsor_early": [
-   10,
-   10
+   18,
+   18
   ],
   "presenter": [
-   8,
-   10
+   18,
+   18
   ],
   "visual_style": [
-   10,
-   10
+   17,
+   18
   ]
  }
 }
