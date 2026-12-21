@@ -147,13 +147,14 @@ if '--chunks' in sys.argv:
     if _path == 'cloud':
         sys.path.insert(0, str(HERE.parent)); import cloud_render
         _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade')
-        _busy = 0      # rc 4 = another cloud call (the CLI wait) holds the lock: sleep and ask again, not a stop (cloud review 1 row 10)
+        _busy = 0; _held = _rc != 4      # rc 4 = another cloud call (the CLI wait) holds the lock: sleep and ask again, not a stop. Until a call has had the lock, ask with launch=True (cloud review 1 row 10, review 2 row 6)
         while _rc in (3, 4):
             if _rc == 4:
                 _busy += 1
                 if _busy > 60: _rc = 2; break
                 __import__('time').sleep(20)
-            _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade', launch=False)      # the saved run is continued, never launched again (review 1)
+            _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade', launch=not _held)      # the saved run is continued, never launched again (review 1)
+            if _rc != 4: _held = True
         if _rc: sys.exit(f'RENDER: the cloud step stopped (exit {_rc}); nothing was filmed locally instead. Run it again, or choose the local path: python3 {HERE.relative_to(HERE.parents[2])}/render_video.py {video} {work} --chunks --path local')
         _os.environ['YS_NO_LOCAL_FILM'] = '1'
     run(py, HERE / 'chunks.py', 'render', video, work)

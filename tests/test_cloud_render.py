@@ -179,7 +179,7 @@ def test_unknown_stage_and_not_found_never_close_the_run_only_abandon_does():
     with contextlib.redirect_stdout(buf): C.status(w)
     assert 'cannot be found' in buf.getvalue() or 'UNKNOWN' in buf.getvalue()
     rc = C.abandon(api, w, _rec(w)['tag']); rec = _rec(w)
-    assert rec['state'] == 'closed' and rec['closed_reason'] == 'abandoned' and api.cancelled and rc == 1
+    assert rec['state'] == 'closed' and rec['closed_reason'] == 'abandoned' and not api.cancelled and rc == 1      # a job the hub has lost is not cancelled (review 2 row 1)
     assert sum('ACTUAL' in r['what'] for r in ROWS) == 1, 'the job we could not see is charged once, at its worst case'
 
 def test_wait_limit_stops_the_loop_but_does_not_close():

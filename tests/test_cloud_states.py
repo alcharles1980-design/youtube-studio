@@ -19,7 +19,9 @@ HUB_LOG = []      # (virtual time, method) of every call that reached the api
 
 class Api(T.FakeApi):
     def __init__(s): super().__init__('RUNNING'); s.out = {}; s.crash_after_create = None
-    def cancel_job(s, *, job_id): super().cancel_job(job_id=job_id); HUB_LOG.append((T.VT[0], 'cancel_job')); s.out[job_id] = 'CANCELED'
+    def cancel_job(s, *, job_id):
+        if s.out.get(job_id) == 'NOTFOUND': raise RuntimeError('404 Client Error: job not found')      # a job the hub lost cannot be cancelled
+        super().cancel_job(job_id=job_id); HUB_LOG.append((T.VT[0], 'cancel_job')); s.out[job_id] = 'CANCELED'
     def create_repo(s, *a, **k): HUB_LOG.append((T.VT[0], 'create_repo'))
     def upload_file(s, **k): HUB_LOG.append((T.VT[0], 'upload_file')); return super().upload_file(**k)
     def list_jobs_hardware(s): HUB_LOG.append((T.VT[0], 'list_jobs_hardware')); return super().list_jobs_hardware()
@@ -111,7 +113,7 @@ def _check_rate(outcomes):
     """hub calls per second stay under the cap: in any 60 s of the virtual clock, at most HUB_CALLS_PER_MIN calls reached the api"""
     ts = [t for t, m in HUB_LOG]
     for i, t in enumerate(ts):
-        n = sum(1 for u in ts[i:] if u < t + 60); assert n <= C.HUB_CALLS_PER_MIN, ('more hub calls in a minute than the cap', n, outcomes)
+        n = sum(1 for u in ts[i:] if u < t + 60); assert n <= 30, ('more hub calls in a minute than the cap', n, outcomes)
     HUB_LOG.clear()
 
 

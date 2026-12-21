@@ -15,7 +15,7 @@ def _acts(): return [r for r in ROWS if 'ACTUAL' in r['what']]
 
 class HubApi(FakeApi):
     """a hub that can lose a reply (the job exists, the call raises), hide jobs from the list, fail the list, refuse a cancel, or not confirm one"""
-    def __init__(s, stage='RUNNING'): super().__init__(stage); s.hide = False; s.lose_reply = False; s.fail_list = False; s.cancel_fails = False; s.cancel_confirms = True; s.list_calls = 0
+    def __init__(s, stage='RUNNING'): super().__init__(stage); s.hide = False; s.lose_reply = False; s.fail_list = False; s.cancel_fails = False; s.cancel_confirms = True; s.list_calls = 0; s.vanished = set()      # ids the hub has lost: list omits them, inspect and cancel answer 404
     def run_job(s, **k):
         j = super().run_job(**k)
         if s.lose_reply: raise ConnectionError('reply lost after the job was created')
@@ -23,8 +23,12 @@ class HubApi(FakeApi):
     def list_jobs(s, labels=None, **k):
         s.list_calls += 1
         if s.fail_list: raise OSError('429 too many requests')
-        return [] if s.hide else super().list_jobs(labels=labels)
+        return [] if s.hide else [j for j in super().list_jobs(labels=labels) if j.id not in s.vanished]
+    def inspect_job(s, *, job_id):
+        if job_id in s.vanished: raise RuntimeError('404 Client Error: job not found')
+        return super().inspect_job(job_id=job_id)
     def cancel_job(s, *, job_id):
+        if job_id in s.vanished: raise RuntimeError('404 Client Error: job not found')
         if s.cancel_fails: raise RuntimeError('503')
         s.cancelled.append(job_id)
         if s.cancel_confirms: s.canceled_ids.add(job_id)
@@ -59,12 +63,40 @@ def test_V1_row1_a_failing_download_does_not_busy_loop_and_gives_up_naming_fetch
     assert _rec(w)['state'] == 'open' and len(api.launched) == 1
 
 
-def test_V1_row1_hub_calls_per_minute_have_a_hard_cap_in_code():
-    calls = []; api = Throttled = C.throttled(FakeApi()); t0 = T.VT[0]; real = api._api.create_repo
-    api._api.create_repo = lambda *a, **k: calls.append(T.VT[0])
-    for _ in range(C.HUB_CALLS_PER_MIN * 3): api.create_repo()
-    for i, t in enumerate(calls): assert sum(1 for u in calls[i:] if u < t + 60) <= C.HUB_CALLS_PER_MIN
-    assert T.VT[0] - t0 >= 100, 'three minutes of calls took at least two minutes of waiting'
+class CountingApi(HubApi):
+    """every call that reaches the hub is logged with the virtual time"""
+    LOG = []
+    def __init__(s, stage='RUNNING'):
+        super().__init__(stage)
+        for n in ('create_repo', 'upload_file', 'run_job', 'list_jobs', 'inspect_job', 'cancel_job', 'list_jobs_hardware'):
+            f = getattr(s, n); setattr(s, n, (lambda f, n: lambda *a, **k: (CountingApi.LOG.append(T.VT[0]), f(*a, **k))[1])(f, n))
+
+
+def _burst(mutation=None):
+    """8 jobs started and fetched through run() on a RAW api, every call (downloads too) logged at the hub. -> the most calls in any 60 s of the virtual clock, and the hub calls in all"""
+    import huggingface_hub
+    ROWS.clear(); CountingApi.LOG.clear(); w, v = T.make_page(8); api = CountingApi('COMPLETED'); pre = []
+    def dl(repo, path, repo_type=None, local_dir=None):
+        CountingApi.LOG.append(T.VT[0]); k = int(path.rsplit('_', 1)[1].split('.')[0]); return T.make_tar(_rec(w)['jobs'][k]['chunks'])
+    pairs = [(huggingface_hub, 'hf_hub_download', dl)]
+    if mutation == 'no_wrap': pairs.append((C, 'throttled', lambda a: a))
+    if mutation == 'cap89': pairs.append((C, 'HUB_CALLS_PER_MIN', 89))
+    if mutation == 'download_unwrapped': pairs.append((C.Throttled, 'hf_hub_download', lambda self, *a, **k: C._hf_download(*a, **k)))
+    with Patched(*pairs), contextlib.redirect_stdout(io.StringIO()):
+        for _ in range(4):
+            if C.run(v, w, 8, None, 'cpu-upgrade', api=api) != 3: break
+    ts = CountingApi.LOG; return max(sum(1 for u in ts[i:] if u < t + 60) for i, t in enumerate(ts)), len(ts)
+
+
+def test_V2_row3_the_hub_call_cap_holds_through_run_on_a_raw_api_downloads_included():
+    assert C.HUB_CALLS_PER_MIN <= 30, 'the cap is a literal number here, not the constant it is checked against'
+    top, total = _burst(); assert total > 40, ('the burst must be big enough to need the cap', total)
+    assert top <= 30, ('hub calls in one minute', top)
+
+
+def test_V2_row3_mutations_of_the_cap_must_fail_the_burst_check():
+    for m in ('no_wrap', 'cap89', 'download_unwrapped'):
+        top, total = _burst(m); assert top > 30, ('mutation %s was not caught: only %d calls in a minute' % (m, top))
 
 
 def test_V1_row2_a_half_launched_record_with_every_chunk_cached_launches_nothing_and_closes():
@@ -80,7 +112,7 @@ def test_V1_row2_only_the_jobs_that_still_need_filming_are_launched_and_the_budg
     seen = []
     with Patched((C, 'guard', lambda est, worst, n, tooling=False, spend_now=0.0: (seen.append((est, worst, n, spend_now)), (False, ['REFUSED: test']))[1])):
         assert C.run(v, w, 2, None, 'cpu-upgrade', api=api) == 2 and not api.launched, 'a refusing budget stops the continue before any launch'
-    assert seen and seen[0][2] == 1 and seen[0][3] == -rec['estimate'], seen      # one job left; its own ESTIMATE is taken out of the month
+    assert seen and seen[0][2] == 1 and abs(seen[0][3] + rec['estimate'] / 2) < 1e-9, seen      # one job left; its own ESTIMATE is taken out of the month
     assert C.run(v, w, 2, None, 'cpu-upgrade', api=api, wait=False) == 3 and len(api.launched) == 1
     assert [j['stage'] for j in _rec(w)['jobs']] == ['SCHEDULING', 'NOT_NEEDED']
 
@@ -351,10 +383,52 @@ def test_P6_row9_a_list_error_is_caught_and_the_state_is_saved():
     assert _rec(w)['state'] == 'open'
 
 
-def test_P6_row10_the_continue_checks_the_month_with_its_own_estimate_taken_out():
-    api = HubApi(); w, v, rec = _half_launched(api); seen = []
-    with Patched((C, 'guard', lambda est, worst, n, tooling=False, spend_now=0.0: (seen.append(spend_now), (True, ['ok']))[1])), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 2, None, 'cpu-upgrade', api=api, wait=False)
-    assert seen == [-rec['estimate']]
+def test_P6_row10_and_V2_row4_the_continue_takes_out_only_the_estimate_of_the_jobs_it_launches():
+    api = HubApi(); w, v, rec = _half_launched(api, n=3); share = rec['estimate'] / 3; seen = []
+    rec = _rec(w); rec['jobs'][0]['job_id'] = 'job-already'; rec['jobs'][0]['stage'] = 'RUNNING'; C.save_run(w, rec)      # job 0 exists: its ESTIMATE stays in the month
+    _cache_all(w, rec['jobs'][1]['chunks'])      # job 1 is not needed: its ESTIMATE was replaced by a $0 ACTUAL, so it must not be taken off again
+    with Patched((C, 'guard', lambda est, worst, n, tooling=False, spend_now=0.0: (seen.append((n, spend_now)), (True, ['ok']))[1])), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 3, None, 'cpu-upgrade', api=api, wait=False)
+    assert len(seen) == 1 and seen[0][0] == 1 and abs(seen[0][1] + share) < 1e-9, (seen, share)
+
+
+def test_V2_row1_and_2_abandon_closes_a_job_the_hub_has_lost_and_charges_its_worst_case():
+    ROWS.clear(); w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=1); api.vanished.add('job0000000000000000')
+    with contextlib.redirect_stdout(io.StringIO()):
+        C.wait_for(api, w, seconds=0); assert _rec(w)['jobs'][0]['stage'] == 'NOT_FOUND'
+        C.abandon(api, w, _rec(w)['tag'])
+    r = _rec(w); a = _acts()
+    assert r['state'] == 'closed' and r['closed_reason'] == 'abandoned', r['state']
+    assert len(a) == 1 and a[0]['actual'] == C._worst_of(r, r['jobs'][0]) > 0, a
+    assert not C.failures_file(w).exists()
+
+
+def test_V2_row2_abandon_of_a_job_the_hub_shows_finished_does_not_cancel_or_charge_the_worst_case():
+    ROWS.clear(); w, v = T.make_page(); api = HubApi('RUNNING'); _start(w, v, api, n=1); api.stage = 'COMPLETED'; api.cancel_fails = True      # the record still says RUNNING
+    with T._hf(T.make_tar(_rec(w)['jobs'][0]['chunks'])), contextlib.redirect_stdout(io.StringIO()): C.abandon(api, w, _rec(w)['tag'])
+    r = _rec(w); assert r['state'] == 'closed' and len(_acts()) == 1 and _acts()[0]['actual'] < C._worst_of(r, r['jobs'][0]) and not api.cancelled
+    assert all(s == 'ok' for s in r['jobs'][0]['chunk_status'].values())
+
+
+def test_V2_row6_render_video_keeps_launch_true_until_a_call_has_had_the_lock_and_the_cli_answers_4():
+    t = (T.ROOT / 'pipeline/render/engine/render_video.py').read_text(); assert 'launch=not _held' in t and "_held = _rc != 4" in t
+    src = pathlib.Path(C.__file__).read_text(); assert 'sys.exit(4)' in src and 'sys.exit(2)      #' not in src.split("elif a[0] in ('status'")[1].split('with locked')[1][:80]
+
+
+def test_V2_row8_a_failed_upload_leaves_no_temp_folder_and_a_download_leaves_no_tar():
+    w, v = T.make_page(); api = HubApi(); base = pathlib.Path(tempfile.gettempdir()); before = sorted(p.name for p in base.iterdir())
+    real = api.upload_file
+    def up(**k):
+        if k['path_in_repo'].endswith('.tar'): raise OSError('upload failed')
+        return real(**k)
+    api.upload_file = up
+    with contextlib.redirect_stdout(io.StringIO()): assert _start(w, v, api, n=1) == 1
+    assert sorted(p.name for p in base.iterdir()) == before, 'no empty folder and no bundle tar left in the temp folder'
+    api.upload_file = real; api.stage = 'COMPLETED'; api.launched.clear()
+    with contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api, wait=False)
+    r = _rec(w); tf = pathlib.Path(w / '_cloud' / 'cloud' / r['tag']); tf.mkdir(parents=True, exist_ok=True); tarp = T.make_tar(r['jobs'][0]['chunks']); dst = tf / 'chunks_0.tar'; import shutil; shutil.copy(tarp, dst)
+    import huggingface_hub
+    with Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: str(dst))), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert not dst.exists()
 
 
 if __name__ == '__main__':
