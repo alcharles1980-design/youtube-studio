@@ -4,7 +4,7 @@ SCHEDULING, RUNNING), plus an unknown raw stage string, a job the API cannot fin
 After every call: at most one launch phase per invocation and no launch in the wait calls; no chunk held by two live jobs; none launched while a live job holds it; none launched in a call that meets a
 failed job; spend rows once; no chunk launched more often than 1 + its recorded failures; at the end every chunk is done, or recorded in cloud_failures.json twice for the same reason.
 Run: python3 tests/test_cloud_states.py [--quick]"""
-import itertools, json, os, pathlib, random, sys, tempfile
+import itertools, json, os, pathlib, random, shutil, sys, tempfile
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T
@@ -55,7 +55,7 @@ def snapshot(w):
             out[jid] = ([c['key'] for c in st['jobs'][k]], not (m.get('settled') and (m.get('stage') not in (None, 'COMPLETED') or m.get('bad') or m.get('bad_keys'))))
     return out
 
-def scenario(shape, outcomes, plan_calls, crash=None):
+def _scenario(shape, outcomes, plan_calls, crash=None):
     n_runs, jobs_per = shape; ROWS.clear(); w, v = T.make_page(6); api = Api(); per = 6 // n_runs; _, all_chunks = C.todo(v, w); launches = {}; phases_seen = []
     C.UNKNOWN_LIMIT = 10 ** 6
     with T.Patched((C, 'poll', (lambda orig: lambda a, tag, ids, seconds=540, **k: orig(a, tag, ids, seconds=0, sleep=lambda s: None))(C.poll)), (C, 'fetch_job', fake_fetch(api))):
@@ -109,6 +109,21 @@ def scenario(shape, outcomes, plan_calls, crash=None):
             assert done or any(f.get(c['key'], []).count(r) >= 2 for r in set(f.get(c['key'], []))), ('chunk neither done nor reported twice', outcomes, c['key'], f.get(c['key']), rcs)
             assert launches.get(c['key'], 0) <= 1 + len(f.get(c['key'], [])), ('launched more often than it failed', outcomes, c['key'], launches.get(c['key']), f.get(c['key']))
 
+TMP_LIMIT_MB = 100      # 21 Dec 2026: the test once held every scenario's folder until exit and filled the disk (2.9 GB in 10 minutes); each scenario's files are now deleted when it ends
+PEAK = [0.0]
+
+def tmp_mb():
+    return sum(f.stat().st_size for f in pathlib.Path(T._BASE).rglob('*') if f.is_file()) / 1e6
+
+def scenario(*a, **k):
+    """one scenario, then every temp folder it made is deleted; the test measures its own temp size and fails past TMP_LIMIT_MB"""
+    before = set(os.listdir(T._BASE))
+    try:
+        _scenario(*a, **k); PEAK[0] = max(PEAK[0], tmp_mb())
+        assert tmp_mb() < TMP_LIMIT_MB, f'the test holds {tmp_mb():.0f} MB of temp files (limit {TMP_LIMIT_MB} MB)'
+    finally:
+        for x in set(os.listdir(T._BASE)) - before: shutil.rmtree(pathlib.Path(T._BASE) / x, ignore_errors=True)
+
 def main(quick=False):
     rnd = random.Random(5); n = 0
     shapes = [((2, 2), [tuple(rnd.choice(OUTCOMES) for _ in range(4)) for _ in range(700)]), ((3, 1), list(itertools.product(OUTCOMES, repeat=3))), ((3, 2), [tuple(rnd.choice(OUTCOMES) for _ in range(6)) for _ in range(250)])]
@@ -126,4 +141,4 @@ if __name__ == '__main__':
     import time; t = time.time()
     try: n = main(quick='--quick' in sys.argv)
     except AssertionError as e: print('FAIL', str(e)[:1500]); sys.exit(1)
-    print(f'cloud states test: all good ({n} scenarios, {time.time()-t:.0f} s)')
+    print(f'cloud states test: all good ({n} scenarios, {time.time()-t:.0f} s, peak temp {PEAK[0]:.1f} MB)')
