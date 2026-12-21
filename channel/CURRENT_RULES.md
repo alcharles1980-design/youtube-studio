@@ -398,7 +398,7 @@ Dated or rule lines the script could not give a stage (heuristic parsing); read 
 - PILOT_LESSONS 210 -> every glyph is in the bundled fonts (glyphs.py check in the plan gate ... -> CHECKLIST.md:215 (Visibly different pictures, R19 (added 20 ...)
 - PILOT_LESSONS 211 -> ship status read from GitHub (ship_state.jq, ship.sh) -> CHECKLIST.md:216 (Visibly different pictures, R19 (added 20 ...)
 - PILOT_LESSONS 213 -> local films with the pinned playwright (test_chunks_key, test_local_render_smoke) -> CHECKLIST.md:218 (Visibly different pictures, R19 (added 20 ...)
-- PILOT_LESSONS 214 -> the cloud path is off unless YS_CLOUD_EXPERIMENTAL=1 (test_render_path_switch) -> CHECKLIST.md:219 (Visibly different pictures, R19 (added 20 ...)
+- PILOT_LESSONS 214 -> the cloud path is off unless YS_CLOUD_EXPERIMENTAL=1 -> CHECKLIST.md:219 (Visibly different pictures, R19 (added 20 ...)
 - Text overlapped other text or ran out of its card; it reached a review each time -> PILOT_LESSONS.md:244 (Video 3 (SpaceX), Albert's watch of ...)
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:245 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:246 (Video 3 (SpaceX), Albert's watch of ...)

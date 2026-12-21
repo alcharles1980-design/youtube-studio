@@ -7,6 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i254 PL117 -> A look at the whole film was a second 1080p render -> no check yet
 - i256 PL119 -> Disk filled by files already on Hugging Face -> no check yet
 - i260 PL153 -> Text overlapped or overflowed cards and reached a review -> no check yet
-- i313 PL213 -> Pinned render environment: chunks filmed with an unpinned Playwright shared a cache with the... -> no check yet
 - i315 NEW -> Seven review rounds on the cloud orchestrator each found a new double charge; patching... -> no check yet
+- i316 NEW -> A branch passed its own tests and preflight yet broke every local hook film... -> no check yet
 - ... and 19 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
