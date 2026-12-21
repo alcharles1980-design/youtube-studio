@@ -135,6 +135,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-21 · A branch passed its own tests and preflight yet broke every local hook film (preloadFor undefined): only a real smoke film caught it; tests/test_local_render_smoke.py now films a real hook _(ops/hf-phase1, unknown)_
 - 2026-12-21 · Full exhaustive state tests left ~24 GB of /tmp folders; tests must clean up their own temp dirs _(ops/hf-phase1, unknown)_
 - 2026-12-21 · A full test run once wrote 600 MB per 30 s of temp files and nearly filled the disk; tests now clean per scenario with a size guard, and check_repo refuses under 6 GB _(ops/hf-phase1, unknown)_
+- 2026-12-21 · A clean three-way merge of an engine file can still be wrong: shoot.py merged without conflict but kept the old window._pre wait that main's per-chunk preloadFor replaced (test_chapter_loading caught it); take main's engine files unless the video-specific change is outside the changed lines. Use main's sync commit (5cddbff6) as the merge base, not the branch's old merge base: 78 conflicts became 20. _(video/spacex-v4-pub, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
