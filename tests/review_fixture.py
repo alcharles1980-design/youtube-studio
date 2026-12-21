@@ -1,6 +1,6 @@
 """Shared helpers for tests/test_review_*.py and tests/test_approve_*.py (round 2, 15 Dec 2026): a scratch git repo copied from this one, with its OWN small
 evals/gate_log.csv (the header of the real file plus report_sha256) so no test reads live data another change can alter."""
-import csv, json, pathlib, re, shutil, subprocess, sys, tempfile
+import csv, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'content/2026-12-14-nvidia-jensen-huang'
 HEADER = ['date', 'video', 'section', 'agent', 'rounds', 'first_pass', 'escaped', 'found_by', 'note', 'kind', 'draft', 'round', 'score', 'verdict', 'real', 'who', 'report', 'report_sha256']
@@ -24,7 +24,9 @@ class Scratch:
         (c / 'metadata.json').write_text('{}'); (c / 'UPLOAD.md').write_text('x\n')
         (S / '.gitignore').write_text('content/x/ignored/\n')
         git(S, 'init', '-q'); git(S, 'add', '-A'); git(S, 'commit', '-qm', 's')
-    def rv(self, *a): return sh([sys.executable, 'scripts/review.py', *a], self.S)
+    def rv(self, *a, precheck=False):
+        env = dict(os.environ); env.pop('YS_TEST_NO_PRECHECK', None) if precheck else env.update(YS_TEST_NO_PRECHECK='1')     # 20 Dec 2026: review.py launch needs a precheck stamp; fixtures skip it unless a test asks (precheck=True)
+        return sh([sys.executable, 'scripts/review.py', *a], self.S, env=env)
     def ap(self, *a): return sh([sys.executable, 'scripts/approve.py', *a], self.S)
     def commit(self, msg='c'): git(self.S, 'add', '-A'); return git(self.S, 'commit', '-qm', msg)
     def rec(self, kind):

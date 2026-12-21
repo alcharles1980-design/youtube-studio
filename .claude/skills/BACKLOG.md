@@ -36,6 +36,9 @@ The archivist adds a line at the end of each session when a procedure was done b
 | picture review loop | 1× (last 2026-12-14) | ? | from retro | candidate |
 | Parallel picture parts | 1× (last 2026-12-19) | ? | from retro | candidate |
 | Parallel review round | 1× (last 2026-12-19) | ? | from retro | candidate |
+| pre-film the chunk cache with prefilm.py while reviews and retakes run | 1× (last 2026-12-19) | ? | from retro | candidate |
+| build the pictures-review pack (check copy, timings, stills, hook every 0.5 s, breaks) | 1× (last 2026-12-19) | ? | from retro | candidate |
+| land fixes from drafts/ and a zz- art copy after a review is saved | 1× (last 2026-12-19) | ? | from retro | candidate |
 
 ## Done
 - Removed 17 Dec 2026 (coach): full-sweep (AQA release), adv-list-report, supabase-safe-bulk-write, alpaca-paginated-pull. Copied from the trading template in the first commit (d6276c1); no youtube-studio retro ever named them.

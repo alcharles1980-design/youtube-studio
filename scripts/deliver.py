@@ -107,7 +107,14 @@ def main(a):
         else: die(f'unknown or incomplete option {a[i]}. See: python3 scripts/deliver.py --help')
     if not opt.get('file') or not opt.get('name'): die('usage: deliver.py content/<folder> --file X --name full-vN-... [--what "..."] [--for-albert-review "<reason>"]')
     rc, lines = deliver(folder_of(a[0]), opt['file'], opt['name'], opt.get('what', ''), opt.get('for-albert-review', ''), dry_run=bool(opt.get('dry-run')))
-    print('\n'.join(lines)); return rc
+    print('\n'.join(lines))
+    if rc == 0 and not opt.get('dry-run'):      # 20 Dec 2026 (PILOT_LESSONS 119): after a delivery, say what the local disk could give back (a dry run; never deletes)
+        try:
+            import media_prune
+            total, n = media_prune.clean(out=lambda *_: None)
+            if n: print(f'DISK: {total / 1e9:.1f} GB in {n} local file(s)/folder(s) is verified on Hugging Face and could be removed: python3 scripts/media_prune.py clean   (add --apply to delete)')
+        except Exception as e: print(f'DISK: cleanup suggestion skipped ({type(e).__name__}: {str(e)[:80]})')
+    return rc
 
 
 if __name__ == '__main__':

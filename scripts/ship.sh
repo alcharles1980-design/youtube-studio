@@ -13,17 +13,18 @@
 # which goes into the pull request text);  3 run the local check ONCE (scripts/repo_ci.sh --test = every test), then state.py check,
 # the retro check and session.sh end, each one followed by a "no tracked file was written" test;  4 push (the pre-push hook is told
 # this exact commit was just tested and skips the repo test for it);  5 open the pull request;  6 wait for the run for that exact commit
-# (a MISSING run is not a pass; 15 minutes);  7 merge (merge commit, never squash, pinned to that commit) only on success;  8 wait for
+# (a MISSING run is not a pass; 30 minutes, SHIP_TIMEOUT);  7 merge (merge commit, never squash, pinned to that commit) only on success;  8 wait for
 # main's run on the merge commit.
-# TIME: the local check takes about 2 minutes and the runs on GitHub 2 to 4 minutes each, so the whole thing can pass 10 minutes. Run
-# it in the background or with a timeout of 25 minutes. If it is cut off, every stop prints the command that carries on: --resume.
+# TIME: the local check takes about 2 minutes and the runs on GitHub 2 to 4 minutes each, so the whole thing can pass 10 minutes.
+# (19 Dec 2026: the run on GitHub now takes about 16 minutes each, so a ship takes 35-40 minutes in all.) Run
+# it in the background or with a timeout of 45 minutes (was 25 before 19 Dec 2026). If it is cut off, every stop prints the command that carries on: --resume.
 # State for --resume is kept inside .git/ (untracked). Last line: "SHIPPED: PR N merged, main green at <sha>" or the reason (exit 1).
 # Test hooks (env): GH = the gh command (a stub in tests); SHIP_REPO = owner/repo; SHIP_TEST_CMD, SHIP_SESSION_CMD; SHIP_POLL, SHIP_TIMEOUT
 # (seconds). Each use of a test hook that skips a check prints one loud line (listed in integrations/SECRETS.md). No token is printed.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 GH="${GH:-gh}"
-POLL="${SHIP_POLL:-15}"; TIMEOUT="${SHIP_TIMEOUT:-900}"
+POLL="${SHIP_POLL:-15}"; TIMEOUT="${SHIP_TIMEOUT:-1800}"   # 30 min (19 Dec 2026: the full suite on GitHub took 16 min and a 15-min wait stopped a green ship)
 [ "$GH" = gh ] || echo "ship: !!! GH=$GH: this program stands in for gh (a test hook) !!!" >&2
 CHECK_NAME="validate-agent-team"
 RESUME_CMD="bash scripts/ship.sh --resume"

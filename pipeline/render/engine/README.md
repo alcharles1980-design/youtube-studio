@@ -40,3 +40,7 @@ A later step of the same kind may leave them out (carried forward). Fields:
 - `endcard`: next; optional f (the Analyst's face)
 The only fixed words left in `page_tmpl.html` are the end card's 'NEXT VIDEO' and 'Educational only. Not investment advice.'
 The starter `content/_template/visuals/spec.py` shows every kind.
+
+- 19 Dec 2026 (pictures review round 7, finding 2): a `note` whose text is empty or only spaces draws nothing, but it still replaces the earlier note, so `note(' ', big=False)` clears a note without leaving an empty white chip. The template changed, so every chunk key changed (re-run the pre-film). Test: `tests/test_page_tmpl_blank_note.py`.
+
+- 19 Dec 2026 (render-engineer): disk preflight. `render_video.py` (before the lock) and `pictures_pack.py` refuse to start under 6 GB free and list the largest folders in WORK/ and /tmp (`diskcheck.py`; also `python3 pipeline/render/engine/diskcheck.py WORK`). The SpaceX render died at 15:19 with the disk full. Nothing is deleted by it.

@@ -1,15 +1,16 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 260. Left out on purpose: 3. Could not place: 0.
+Rules: 309. Left out on purpose: 9. Could not place: 5.
 
 ## 0. Start
 (key `start`; 0 rules)
 - (none placed)
 
 ## 1. Topic and research (gate 1)
-(key `research`; 9 rules)
+(key `research`; 10 rules)
 - **R9** Research is not copying -> RU:R9 +1
+- **PL94** Plain-word glosses were written from general knowledge ... [no check] -> PL:PL94 +1
 - Facts (source-researcher): contract_check --stage script; facts.py check; dates get their own value-less row -> AS:[Every stage: what]
 - Topic (scout): prevideo.py no "NO DATA"; 10 title candidates linted 85+ (title.py); top ... -> AS:[Every stage: what]
 - Answers one money question a normal person has ... -> CL:[Topic]
@@ -20,18 +21,21 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - steps 2b (the claims ledger) and 15b (the ... -> PP:[]
 
 ## 2. Story outline (gate 1b)
-(key `outline`; 4 rules)
+(key `outline`; 5 rules)
 - **R8** Clean structure and ending -> RU:R8 +1
-- **R14** Every company story covers how it makes ... -> RU:R14 +1
+- **R14** Every company story covers how it makes ... -> RU:R14 +3
+- **PL93** A period word drifted: chapter 5 said ... [no check] -> PL:PL93 +1
 - Long videos 12-16 minutes (or the blueprint's range) ... (later: this page says 12-16, channel/CONTENT_GUIDE.md says 11-17; no ...) -> CL:[Body]
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 84 rules)
+(key `script`; 95 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
 - **R10** Narration sounds like a person talking, not ... -> RU:R10 +5
+- **R15** Every screen informs, and every number is ... -> RU:R15 +4
+- **R16** Every financial number is followed by its ... -> RU:R16 +1
 - **F1** Headline fragment: a "sentence" ... -> "176 billion dollars ... [contract_check] -> SF:F1
 - **F2** Announcer cue or label -> "Let's put some ... [ai_tells] -> SF:F2
 - **F3** Filler phrase -> Cut it and ... [ai_tells] -> SF:F3
@@ -40,7 +44,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - **F6** List read out after ... -> "whole businesses, like ... [no check] -> SF:F6
 - **F7** Clipped parallel pair (AI ... -> "So the coins ... [known_wrong.tsv] -> SF:F7 +1
 - **F8** Forced triplet or "not ... -> Two items, or ... [no check] -> SF:F8
-- **F9** Section jump with no ... -> "Warren Buffett, the ... [no check] -> SF:F9
+- **F9** Section jump with no ... -> "Warren Buffett, the ... [test_speedup_precheck] -> SF:F9
 - **F10** A sentence too long ... -> Split at the ... [no check] -> SF:F10
 - **F11** Voice switches person in ... -> "...and you might ... [no check] -> SF:F11
 - **F12** Bullet-point narration: a run ... -> "Every January, a ... [no check] -> RU:[R13 Punchy, but] +1
@@ -106,6 +110,15 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - **PL14** Most fixes were structural, so the script ... [no check] -> PL:PL14
 - **PL21** A reviewer "failed" a correct fact (the ... [no check] -> PL:PL21
 - **PL39** The pilot's numbers and words written into ... [no check] -> PL:PL39
+- **PL95** The script's Sources section fell 25-69 places ... [no check] -> PL:PL95 +1
+- **PL96** The script's own '## Changes' section carried ... [no check] -> PL:PL96 +1
+- **PL100** Each fact-fix round brought new errors (r28 ... [contract_check] -> PL:PL100 +1
+- **PL102** A panel id with digits (cust345) was ... [card_sources] -> PL:PL102 +1
+- **PL103** approve.py could not record the same short ... [approve] -> PL:PL103 +1
+- **PL105** PILOT_LESSONS 105 -> card source line comes from ... [card_sources] -> CL:[Look and sound]
+- **PL106** Document-page cards (styled as a filing) highlighted ... [contract_check] -> PL:PL106 +1
+- **PL111** PILOT_LESSONS 111 -> event scenes only where the ... [card_sources] -> CL:[Look and sound]
+- **PL112** SpaceX v3: scenes with a subject (satellites ... [scene_events] -> PL:PL112 +1
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]
@@ -114,10 +127,14 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
 
 ## 4. Script cold review (gate 4)
-(key `cold-review`; 10 rules)
+(key `cold-review`; 14 rules)
 - **R11** Every script gets a cold review against ... (later: at most 3 scored rounds, then Albert decides ...) -> RU:R11 +1
 - **PL65** Three cold-review rounds (80, 83, 83) read ... [no check] -> PL:PL65
 - **PL66** A showrunner edit widened what a source ... [no check] -> PL:PL66
+- **PL84** Albert accepted the viewer test as it ... [no check] -> PL:PL84 +1
+- **PL87** Albert's "Yes" to "run pictures round 8?" ... [no check] -> PL:PL87 +1
+- **PL92** The showrunner had the voice-producer regenerate voice/lines.json ... [no check] -> PL:PL92 +1
+- **PL107** PILOT_LESSONS 107 -> after any card change, run ... [no check] -> CL:[Look and sound]
 - Reviews (cold-reviewer, fact-checker, compliance-officer, viewer test, pictures review): 85+ and facts OK on the final draft; viewer test PASS ... -> AS:[Every stage: what]
 - Earlier: "you've missed all of this after telling ... -> AS:[Albert's corrections that]
 - Story outline (outline.md) reviewed before the script; script ... -> CL:[Rules (channel/RULES.md, from]
@@ -135,16 +152,18 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - "Lets make a standing rule of 5 review ... -> RU:[R11 Every script]
 
 ## 5. Lines (gate 5)
-(key `lines`; 0 rules)
-- (none placed)
+(key `lines`; 1 rules)
+- **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 34 rules)
+(key `pictures`; 53 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
 - **R12** The pictures are checked against the script ... -> RU:R12 +1
-- **P1** Fake lettering in AI ... -> Look at every ... [no check] -> SF:P1 +1
+- **R17** Documentary pictures, not presentation slides: variety and ... -> RU:R17 +1
+- **R18** Documentary imagery: varied, moving, real; text that ... -> RU:R18 +1
+- **P1** Fake lettering in AI ... -> Look at every ... [border_check] -> SF:P1 +1
 - **P2** Half-empty frame -> Look at every ... [no check] -> SF:P2
 - **P3** Wrong-era objects or people -> Look at period ... [no check] -> SF:P3
 - **P4** Style reference copied -> One reference plus ... [no check] -> SF:P4
@@ -158,7 +177,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - **P12** Half-empty paper frame: a ... -> Give every paper ... [no check] -> SF:P12 +1
 - **P13** Same background used again ... -> At most twice ... [no check] -> SF:P13
 - **P14** A chart that undercuts ... -> Linear scale unless ... [no check] -> SF:P14
-- **P15** Text wrapping badly or ... -> Shorten or widen ... [no check] -> SF:P15
+- **P15** Text wrapping badly or ... -> Shorten or widen ... [no check] -> SF:P15 +2
 - **P16** A source line that ... -> Primary source first ... [no check] -> SF:P16
 - **P17** A counter animation that ... -> Start the count ... [no check] -> SF:P17 +1
 - **P18** A named person's card ... -> Draw the named ... [no check] -> SF:P18
@@ -168,18 +187,35 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - **P22** A chart not to ... -> Every chart drawn ... [no check] -> RU:[R7 Visual language] +3
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
+- **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
+- **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [contract_check] -> CL:[Look and sound]
+- **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1
+- **PL101** The page template reads stamp r=0 as ... [no check] -> PL:PL101 +1
+- **PL104** Ten pictures rounds and four fact rounds ... [no check] -> PL:PL104 +1
+- **PL109** PILOT_LESSONS 109 -> content fills the frame, no ... [contract_check] -> CL:[Look and sound]
+- **PL113** SpaceX v3: fact-safe generic scenes became ~80% ... [overlay_overlap] -> PL:PL113 +1
+- **PL114** SpaceX v3: subject scenes matched by keyword ... [scene_events] -> PL:PL114 +1
+- **PL115** The pictures pack's check copy took only ... [pictures_pack] -> PL:PL115 +1
+- **PL150** SpaceX v3: the same few scenes and ... [unique_images] -> PL:PL150
+- **PL151** Scenes of real things (rockets, Dragon, factories) ... [archive_sources] -> PL:PL151
+- **PL152** Backgrounds sat still for seconds (a parked ... [no check] -> PL:PL152
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
+- R18a -> no scene image used twice, a ... -> CL:[Documentary imagery, R18]
+- R18b -> every archive item has a visuals/sources.yaml ... -> CL:[Documentary imagery, R18]
+- R18c -> every background moves; no region still ... -> CL:[Documentary imagery, R18]
 - seam_stills.py: hold map 0 HIGH; every MEDIUM answered ... -> CL:[Before the render]
 - Each chapter: bridge line in, a late step ... -> CL:[Before the render]
 - Delivers points in the order promised, each with ... -> CL:[Body]
 - Every number is right, dated and sourced; every ... -> CL:[Body]
+- rows 10-11 in one command, python3 pipeline/qa/pictures_pack.py content/<folder> ... -> PP:[Phase 3. Pictures]
+- step 8b, before row 10. -> PP:[Phase 3. Pictures]
 
 ## 7. Voice (gate 8)
 (key `voice`; 21 rules)
 - **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
 - **V1** Years read as plain ... -> say.py (done) [no check] -> SF:V1 +1
-- **V2** Names and abbreviations misread -> PRON list in ... [no check] -> SF:V2
+- **V2** Names and abbreviations misread -> PRON list in ... [test_r18_clips_check] -> SF:V2
 - **V3** Numbers read like a ... -> prep_lines.py: "a hundred ... [no check] -> SF:V3
 - **V4** Words dropped or changed -> pipeline/qa/listen_check.py [listen_check] -> SF:V4 +3
 - **V5** Even pauses -> assemble.py pause rules [no check] -> SF:V5
@@ -210,14 +246,24 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 12 rules)
+(key `render`; 22 rules)
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
+- **PL86** The disk filled at 15:19 mid-render (old ... [no check] -> PL:PL86 +1
+- **PL88** pace_check said 6.2 changes a minute (longest ... [no check] -> PL:PL88 +1
+- **PL108** The SpaceX v2 render was started in ... [test_render_fg] -> PL:PL108 +1
+- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [contract_check] -> CL:[Look and sound]
+- **PL116** Full renders (40+ minutes) were filmed before ... [contract_check] -> PL:PL116 +1
+- **PL117** A look at the whole film needed ... [test_speedup_draft_clean] -> PL:PL117 +1
+- **PL118** Fresh reviews were launched, and rounds spent ... [precheck] -> PL:PL118 +1
+- **PL119** The disk (about 3 GB free) filled ... [deliver] -> PL:PL119 +1
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
+- R18f/g/h -> at most 10 AI clips, key ... -> CL:[Documentary imagery, R18]
 - final_check.py on the master: no held picture running ... -> CL:[After the render]
 - qa_report.py: one report in audits/ with no open ... -> CL:[After the render]
 - python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4 PASS, then stills ... (later: it is sent only by the showrunner through ...) -> CL:[After the render]
 - Compared row by row with channel/BENCHMARK.md: nothing worse ... -> CL:[After the render]
+- as soon as the body voice exists, python3 ... -> PP:[Phase 5. Render]
 - step 14 no longer needs the copy of ... -> PP:[Phase 5. Render]
 - never copy it; the render picks voice/hook_mix.wav itself ... -> PP:[Phase 5. Render]
 - who does each step, where the "Who" column ... -> PP:[Phase 5. Render]
@@ -253,7 +299,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - (none placed)
 
 ## 12. Publish and learn (process phases 6-7)
-(key `publish`; 11 rules)
+(key `publish`; 12 rules)
 - Results (analyst): numbers logged with scoreboard.py add, report read; each retention drop tied ... -> AS:[Every stage: what]
 - Closes with what to watch next, or the ... -> CL:[Ending and after]
 - Asks one specific question for the comments -> CL:[Ending and after]
@@ -263,11 +309,12 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - Retention checked at 7 days (/yt-retention); the lesson ... -> CL:[Ending and after]
 - After upload: audience still "not made for kids" ... -> CL:[Ending and after]
 - Numbers logged at 48 hours, 7 days and ... -> CL:[Ending and after]
+- R18i -> a realistic AI scene or clip ... -> CL:[Documentary imagery, R18]
 - no step was changed. Across videos, the project-manager ... -> PP:[Phase 7. Learn]
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 42 rules)
+(key `every`; 43 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -306,6 +353,7 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 - in the project-manager line above.) An answered ask ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, structure review; extends section ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, structure review.) Section 12's ... -> EN:[Working while Albert]
+- Added 19 Dec 2026 (the SpaceX body, first ... -> EN:[Faster production: parallel]
 - Dates: work written "15 Dec 2026" on this ... -> PL:[Corrections added 14]
 - channel/GROWTH.md. The one-time channel setup: channel/LAUNCH.md. Added 13 ... -> PP:[]
 - the skeleton, what is ours, followed every time) ... -> PP:[]
@@ -314,8 +362,18 @@ Rules: 260. Left out on purpose: 3. Could not place: 0.
 ## Left out on purpose
 - not in force: PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? ... -> CL:[Look and sound]
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
+- not in force: SpaceX v2: pictures rebuilt on draft 3x while the ... -> PL:PL97
+- not in force: Card source lines named a document that does not ... -> PL:PL105
+- not in force: The fact review's Screen sha covers spec.py and hook_page.py ... -> PL:PL107
+- not in force: SpaceX v2 at 4:06: fixed-size cards with text pinned ... -> PL:PL109
+- not in force: SpaceX v2: the pace count (39 a minute) was ... -> PL:PL110
+- not in force: SpaceX v3: the automatic scene-variant pool put a crash ... -> PL:PL111
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 
 ## Could not place
 Dated or rule lines the script could not give a stage (heuristic parsing); read them on their pages.
-- (none)
+- R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:191 (Documentary imagery, R18 (added 20 Dec ...)
+- R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:192 (Documentary imagery, R18 (added 20 Dec ...)
+- Text overlapped other text or ran out of its card; it reached a review each time -> PILOT_LESSONS.md:244 (Video 3 (SpaceX), Albert's watch of ...)
+- AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:245 (Video 3 (SpaceX), Albert's watch of ...)
+- Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:246 (Video 3 (SpaceX), Albert's watch of ...)

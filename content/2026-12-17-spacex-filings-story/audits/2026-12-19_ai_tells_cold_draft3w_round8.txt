@@ -1,0 +1,92 @@
+sentences 153, words 2563, mean 16.8, sd 6.8, short(<=5) 6, long(>=25) 17
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+   Its own filings, with records from NASA and the FAA,
+    new money was for deliveries, so it depended on flying again and again.
+   shipping firms, other businesses and governments,
+   and from subscriptions, data deals and access to its Grok AI models.
+    came first in its list, then launch and satellites.
+    government space programmes, from Starlink, and from ads on X and AI services.
+   had started, more people were using Grok, and it now owned Cursor,
+    centres full of AI computers, rockets and launch sites, and Starlink satellites.
+   called Terafab, to make chips with Tesla and Intel,
+   Rockets, satellites and computers,
+   then, are where the money is going, and AI takes by far the most.
+   then NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   What was left over was a small operating profit of 705 million dollars. | Only Starlink, of the three businesses, was paying its own way. | Profit leaves something out, though, because SpaceX was also spending heavily on
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+   August 2008 brought a third failure.
+
+FILLER / LABELS (F2, F3)
+  [\bin other words\b] Part of what SpaceX builds for AI, in other words, it rents straight out to other companies.
+
+SAME OPENER TWICE RUNNING (F4)
+  That year, its sales came from advertising on X, and from subscription | That business lost 6.4 billion dollars on its operations in 2025, more
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['private']: Before any NASA money, there was private money....
+  ['itself']: NASA later added more to the deal, but eventually SpaceX its...
+  ['raising']: Even with NASA's help, then, SpaceX carried most of the cost...
+  ['dragon']: The milestone money helped pay for the Falcon 9 rocket and t...
+  ['anthropic', 'companies']: New contracts renting computing power to other companies, su...
+  ['operations']: Set against that, over the same three months, its operations...
+  ['investments']: During those same three months, its cash and the investments...
+  ['cents', 'dollar', 'spent']: For every dollar of AI sales that quarter, SpaceX spent abou...
+  ['backlog']: The filings also show sales already lined up: SpaceX's backl...
+  ['means']: For Starlink, building means more of those new satellites an...
+  ['gigawatts']: For AI, building means data centres full of chips, counted i...
+  ['computing']: SpaceX reported 1.7 gigawatts of computing capacity by the e...
+  ['equipment']: Since then, an entity managed by an Apollo affiliate has agr...
+  ['customer']: One customer of the AI business accounted for 34.5 percent o...
+  ['price', 'sides', 'terms']: On 7 December 2026, SpaceX said the two sides were "unable t...
+  ['paying']: After that came the millions paying for Starlink....
+  ['airwaves', 'close']: Then, in the first half of 2027, SpaceX expects to close a d...
+  ['comes']: On 12 June 2027, the lock-up on Musk's own shares, the agree...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.41  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 14  [ear rule: one breath; keep few]
+  distinct first words: 0.61  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors, then NASA, milestone b
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 46 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  7 (2.7 per 1k words): , keeping, , using, , shipping, , handing, , borrowing, , using, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spent billion dollars on; so who has paid; who has paid for; has paid for spacex; and the ai business; to the space station; from billion dollars to; billion dollars to billion; on our reading of; our reading of the; reading of the figures; shares to the public; about billion dollars of; investments it could quickly; it could quickly sell
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it no
+  Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its o
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

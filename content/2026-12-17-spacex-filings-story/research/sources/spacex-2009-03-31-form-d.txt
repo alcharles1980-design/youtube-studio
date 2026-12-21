@@ -1,0 +1,11 @@
+SEC Form D (notice of exempt offering), SPACE EXPLORATION TECHNOLOGIES CORP, filed 2009-03-31, accession 0001181412-09-000003
+Source: https://www.sec.gov/Archives/edgar/data/1181412/000118141209000003/primary_doc.xml (fields extracted from the XML, 18 Dec 2026)
+
+entityName: SPACE EXPLORATION TECHNOLOGIES CORP
+dateOfFirstSale: 
+value: None, 2009-03-18
+isEquityType: true
+totalOfferingAmount: 60000000
+totalAmountSold: 15025000
+totalRemaining: 44975000
+signatureDate: 2009-03-30

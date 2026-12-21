@@ -1,0 +1,24 @@
+# Proposed "says" changes for claims.yaml, script draft 3r (19 Dec 2026), from the scriptwriter: the viewer test of draft 3q, round 7
+# (audits/_rejected/2026-12-19_value_review_draft3q.md; filed there for a tool fault, its findings stand), 4 REAL, and fact review round 21
+# (audits/2026-12-19_fact_review_draft3q.md), findings 2, 3 and 8.
+# NOT applied to claims.yaml (the showrunner's brief: no edit to script.md or claims.yaml while the 3q reviews run). Each listed row's
+# says is REPLACED by this list; every other row keeps its says. Apply with drafts/apply_says.py, or by hand line by line, when 3r goes
+# into script.md, together with the new row c152 (drafts/claims_proposed_draft3r.yaml). With both applied to a check copy,
+# contract_check --stage script gives 0 FAIL (drafts/checks_draft3r.txt).
+# - c150: line 66, the Moon contract as an order ("a contract to deliver a payload to the lunar surface with Starship", Q3 release
+#   359-361); Starfall left out (no saved filing explains it; c150's note).
+# - c50 and c147: line 69, the lease (8-K of 4 Dec 2026: "the Lessor will acquire and lease to the Company certain graphics processing
+#   unit pods and related equipment ... for an aggregate purchase price of up to approximately $51.3 billion"; lessor "an entity managed
+#   by an affiliate of Apollo Global Management, Inc."; signed 1 Dec 2026, so "Since then" after the end of September 2026).
+# - c87: line 67, "in that same quarter" replaces "in the same three months in which the cash pile shrank" (F29).
+# - c10 and c39: line 85's spoken words are cut (F29), so their two quoted phrases leave the says (the card keeps the words).
+# - c23: line 73 no longer says 2025's 20.9% (c152 replaces it), so its says empties; please set its used_in back to [outline] by hand
+#   (apply_says.py sets [script] on every listed row).
+says:
+  c150: ["Among the launch orders SpaceX signed in the third quarter was a contract to land a payload on the Moon with Starship"]
+  c50: ["has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX"]
+  c147: ["Since then, an entity managed by an Apollo affiliate"]
+  c87: ["Starship made its first orbital flight in that same quarter, carrying a new generation of Starlink satellites", "According to SpaceX, that was also Starship's first mission to bring in revenue"]
+  c10: ["worth 278 million dollars", "NASA would pay as each agreed milestone was completed", "then NASA, milestone by milestone"]
+  c39: ["As for the money, the prospectus said it would fund the company's growth", "AI computing came first in its list, then launch and satellites", "how the money from the share sale will be split"]
+  c23: []

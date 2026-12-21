@@ -1,0 +1,3 @@
+27 visible changes in 29.3 s = 55.2 a minute (target 25+)
+longest stretch without a change: 2.7 s (target <= 4 s)
+PACE: PASS

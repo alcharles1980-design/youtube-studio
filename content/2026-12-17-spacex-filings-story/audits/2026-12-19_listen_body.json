@@ -1,0 +1,254 @@
+[
+ {
+  "t0": 600.81,
+  "sim": 0.0,
+  "flags": "NUMBER? UNCLEAR? rockets",
+  "text": "For Starlink, the same sum comes to about 29 cents for every dollar of its sales, and for the rockets about 91 cents.",
+  "heard": "For  Starlink,  the  same  sum  comes  to  about  $0 .29  for  every  dollar  of  its  sales,  and  for  the  rockets  about  $0 .91."
+ },
+ {
+  "t0": 742.95,
+  "sim": 0.897,
+  "flags": "UNCLEAR? TerraFab",
+  "text": "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel.",
+  "heard": "Separately,  SpaceX  has  a  plan  called  TerraFab  to  make  chips  with  Tesla  and  Intel.  In"
+ },
+ {
+  "t0": 593.32,
+  "sim": 0.914,
+  "flags": "RUSHED END? \"business.\" 0.40s",
+  "text": "For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for the AI business.",
+  "heard": "For  every  dollar  of  AI  sales  that  quarter,  SpaceX  spent  about  $2 .18  building  for  the  AI  business."
+ },
+ {
+  "t0": 432.22,
+  "sim": 0.927,
+  "flags": "ENDS RISING? pitch +16%",
+  "text": "It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year.",
+  "heard": "It  used  that  money  to  pay  off  in  full,  a  stopgap  loan,  a  bridge  loan,  taken  out  earlier  that  year."
+ },
+ {
+  "t0": 705.49,
+  "sim": 0.929,
+  "flags": "RUSHED END? \"power.\" 0.26s",
+  "text": "For AI, building means data centres full of chips, counted in gigawatts of power.",
+  "heard": "For  AI,  building  means  data  centers  full  of  chips,  counted  in  gigawatts  of  power."
+ },
+ {
+  "t0": 853.36,
+  "sim": 0.941,
+  "flags": "UNCLEAR? maker ENDS RISING? pitch +13%",
+  "text": "Tesla is the electric-car maker Musk also runs.",
+  "heard": "is  the  electric  car  maker  Musk  also  runs."
+ },
+ {
+  "t0": 132.56,
+  "sim": 0.95,
+  "flags": "ENDS RISING? pitch +16%",
+  "text": "According to the FAA, it was the first successful orbital flight of a privately developed and operated liquid-fuelled rocket.",
+  "heard": "According  to  the  FAA,  it  was  the  first  successful  orbital  flight  of  a  privately  developed  and  operated  liquid -fueled  rocket."
+ },
+ {
+  "t0": 538.19,
+  "sim": 0.957,
+  "flags": "RUSHED END? \"satellites.\" 0.52s",
+  "text": "By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites.",
+  "heard": "By  building,  we  mean  things  that  last  for  years,  like  data  centers  full  of  AI  computers,  rockets  and  launch  sites,  and  Starlink  satellites."
+ },
+ {
+  "t0": 563.07,
+  "sim": 0.96,
+  "flags": "RUSHED END? \"Cash\" 0.00s",
+  "text": "By our arithmetic, building ran about 10 billion dollars ahead of that cash.",
+  "heard": "By  our  arithmetic,  building  ran  about  $10  billion  ahead  of  that  cash.  Cash"
+ },
+ {
+  "t0": 909.1,
+  "sim": 0.966,
+  "flags": "RUSHED END? \"difference.\" 0.40s",
+  "text": "With building now running ahead of the cash the business itself produces, on our reading of the figures, it is the share sale's cash that is paying the difference.",
+  "heard": "With  building  now  running  ahead  of  the  cash  the  business  itself  produces,  on  our  reading  of  the  figures,  it  is  the  share  sales  cash  that  is  paying  the  difference."
+ },
+ {
+  "t0": 465.08,
+  "sim": 0.976,
+  "flags": "UNCLEAR? -September,",
+  "text": "Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest.",
+  "heard": "Sales  in  the  third  quarter,  July -September,  were  far  higher  than  a  year  earlier,  and  the  AI  business  grew  fastest."
+ },
+ {
+  "t0": 389.21,
+  "sim": 0.98,
+  "flags": "UNCLEAR? When",
+  "text": "Days after publishing that prospectus, SpaceX sold shares to the public, handing part of the company to outside investors in return for their cash.",
+  "heard": "Days  after  publishing  that  prospectus,  SpaceX  sold  shares  to  the  public,  handing  part  of  the  company  to  outside  investors  in  return  for  their  cash.  When"
+ },
+ {
+  "t0": 55.56,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +29%",
+  "text": "The FAA thought that first failure had been caused by a fuel leak.",
+  "heard": "The  FAA  thought  that  first  failure  had  been  caused  by  a  fuel  leak."
+ },
+ {
+  "t0": 323.01,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +5%",
+  "text": "It showed a third business.",
+  "heard": "It  showed  a  third  business."
+ },
+ {
+  "t0": 547.13,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +7%",
+  "text": "Most of that building was for AI.",
+  "heard": "Most  of  that  building  was  for  AI."
+ },
+ {
+  "t0": 699.7,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"satellites.\" 0.46s ENDS RISING? pitch +11%",
+  "text": "Each Starship launch, SpaceX expects, will carry up to 60 of those satellites.",
+  "heard": "Each  Starship  launch,  SpaceX  expects,  will  carry  up  to  60  of  those  satellites."
+ },
+ {
+  "t0": 920.6,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +89%",
+  "text": "SpaceX's next quarterly results, on a date not yet announced, will show whether the pile is still shrinking.",
+  "heard": "SpaceX's  next  quarterly  results,  on  a  date  not  yet  announced,  will  show  whether  the  pile  is  still  shrinking."
+ },
+ {
+  "t0": 0.0,
+  "sim": 1.0,
+  "flags": "UNCLEAR? internet",
+  "text": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.",
+  "heard": "SpaceX  today  runs  three  businesses,  its  rockets,  the  Starlink  internet  service,  and,  newest  of  all,  artificial  intelligence."
+ },
+ {
+  "t0": 142.18,
+  "sim": 1.0,
+  "flags": "UNCLEAR? though.",
+  "text": "Reaching orbit once doesn't pay anyone's wages, though.",
+  "heard": "Reaching  orbit  once  doesn't  pay  anyone's  wages  though."
+ },
+ {
+  "t0": 219.04,
+  "sim": 1.0,
+  "flags": "UNCLEAR? orbit.",
+  "text": "Service for customers was switched on in 2020, and within three years SpaceX says it had the largest group of satellites of its kind in low orbit.",
+  "heard": "Service  for  customers  was  switched  on  in  2020,  and  within  three  years,  SpaceX  says  it  had  the  largest  group  of  satellites  of  its  kind  in  low  orbit."
+ },
+ {
+  "t0": 335.12,
+  "sim": 1.0,
+  "flags": "UNCLEAR? figures",
+  "text": "Because the deals were between companies under the same control, SpaceX rewrote its past figures as if the three had always been one company.",
+  "heard": "Because  the  deals  were  between  companies  under  the  same  control,  SpaceX  rewrote  its  past  figures  as  if  the  three  had  always  been  one  company."
+ },
+ {
+  "t0": 638.67,
+  "sim": 1.0,
+  "flags": "UNCLEAR? means",
+  "text": "Backlog means work customers have signed up for, and sometimes already paid for, that it has not yet done.",
+  "heard": "Backlog  means  work  customers  have  signed  up  for,  and  sometimes  already  paid  for,  that  it  has  not  yet  done."
+ },
+ {
+  "t0": 897.03,
+  "sim": 1.0,
+  "flags": "UNCLEAR? share",
+  "text": "Since June 2026, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds.",
+  "heard": "Since  June  2026,  the  new  money  has  come  from  the  shareholders  who  bought  into  the  share  sale,  along  with  the  buyers  of  its  bonds."
+ },
+ {
+  "t0": 939.02,
+  "sim": 1.0,
+  "flags": "UNCLEAR? during",
+  "text": "And during 2027, SpaceX plans to close two purchases of airwaves, the radio frequencies its satellites need to reach ordinary phones.",
+  "heard": "And  during  2027,  SpaceX  plans  to  close  two  purchases  of  airwaves,  the  radio  frequencies  its  satellites  need  to  reach  ordinary  phones."
+ },
+ {
+  "t0": 236.47,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"-Mobile.\" 0.20s",
+  "text": "Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
+  "heard": "Besides  homes,  it  sells  to  airlines,  shipping  firms,  other  businesses  and  governments,  and  reaches  ordinary  phones  through  carriers  such  as  T -Mobile."
+ },
+ {
+  "t0": 298.08,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"revenue.\" 0.38s ENDS FLAT? pitch -0%",
+  "text": "All of it went into a rocket that had not yet flown a mission that brought in revenue.",
+  "heard": "All  of  it  went  into  a  rocket  that  had  not  yet  flown  a  mission  that  brought  in  revenue."
+ },
+ {
+  "t0": 310.17,
+  "sim": 1.0,
+  "flags": "ENDS FLAT? pitch +1%",
+  "text": "Of those two, the rockets were the part losing money.",
+  "heard": "Of  those  two,  the  rockets  were  the  part  losing  money."
+ },
+ {
+  "t0": 356.72,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"operations.\" 0.52s",
+  "text": "Even so, in the last of those years, SpaceX as a whole lost money on its operations.",
+  "heard": "Even  so,  in  the  last  of  those  years,  SpaceX  as  a  whole  lost  money  on  its  operations."
+ },
+ {
+  "t0": 418.28,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"satellites.\" 0.48s",
+  "text": "AI computing came first in its list, then launch and satellites.",
+  "heard": "AI  computing  came  first  in  its  list,  then  launch  and  satellites."
+ },
+ {
+  "t0": 443.1,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"governments.\" 0.36s",
+  "text": "About 93.5 billion of that was cash or close to it, and the rest, about 6.5 billion, was short-term securities, money it had lent to governments.",
+  "heard": "About  $93 .5  billion  of  that  was  cash  or  close  to  it,  and  the  rest,  about  $6 .5  billion,  was  short -term  securities,  money  it  had  lent  to  governments."
+ },
+ {
+  "t0": 488.03,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"August.\" 0.26s",
+  "text": "More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August.",
+  "heard": "More  people  were  also  using  Grok,  and  it  now  owned  Cursor,  an  AI  coding  company  it  bought  in  August."
+ },
+ {
+  "t0": 672.92,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"generation.\" 0.50s",
+  "text": "Starship made its first orbital flight in the third quarter of 2026, carrying 26 Starlink satellites of a new generation.",
+  "heard": "Starship  made  its  first  orbital  flight  in  the  third  quarter  of  2026,  carrying  26  Starlink  satellites  of  a  new  generation."
+ },
+ {
+  "t0": 680.23,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"revenue.\" 0.34s",
+  "text": "According to SpaceX, that was also Starship's first mission to bring in revenue.",
+  "heard": "According  to  SpaceX,  that  was  also  Starship's  first  mission  to  bring  in  revenue."
+ },
+ {
+  "t0": 864.88,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"company.\" 0.36s",
+  "text": "Going forward, it would carry on as a separate company.",
+  "heard": "Going  forward,  it  would  carry  on  as  a  separate  company."
+ },
+ {
+  "t0": 886.44,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"delivery.\" 0.36s",
+  "text": "First it was its founder and private investors, then NASA, milestone by milestone and later delivery by delivery.",
+  "heard": "First,  it  was  its  founder  and  private  investors.  Then  NASA,  milestone  by  milestone,  and  later  delivery  by  delivery."
+ },
+ {
+  "t0": 904.61,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"equipment.\" 0.34s",
+  "text": "For its AI computers, an Apollo-linked investor is buying the equipment.",
+  "heard": "For  its  AI  computers,  an  Apollo -linked  investor  is  buying  the  equipment."
+ }
+]

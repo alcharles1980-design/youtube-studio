@@ -1,0 +1,59 @@
+new_rows:
+- id: c166
+  fact: OURS - Starship research in 2025 (c34, 3,004m) was about 74% of the Space segment's 2025 revenue (c27, 4,086m).
+  kind: own
+  calc: c34 / c27
+  value: 0.7352
+  unit: fraction
+  as_of: '2025-12-31'
+  stale_after: '2027-01-15'
+  says:
+  - close to three quarters of what the whole rocket business sold that year
+  why: 'Cold review round 8, finding 9 (R15: compared with what).'
+- id: c167
+  fact: OURS - the share sale's net cash (c38, 85.675bn) was about 4.6 times the group's 2025 revenue (c24, 18.674bn).
+  kind: own
+  calc: c38 / c24
+  value: 4.588
+  unit: times
+  as_of: '2026-06-15'
+  stale_after: '2027-01-15'
+  says:
+  - That was about 4.6 times what the whole group sold in 2025
+  why: Cold review round 8, finding 9.
+- id: c168
+  fact: OURS - three months of Anthropic's payments (c141, 1.25bn a month) = 3.75bn, about 50% of the AI (SI) segment's Q3 2026 revenue (c54, 7.56bn). Q3 is after the May-June ramp at a reduced fee (c141), so the full fee applies.
+  kind: own
+  calc: c141 * 3 / c54
+  value: 0.496
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  says:
+  - Three months of those payments come to about half of what the whole AI business sold in the third quarter
+  why: Cold review round 8, finding 9; viewer test round 9 (R16).
+- id: c169
+  fact: OURS - Starlink (Connectivity) operating income Q3 2026 2,367m against Q3 2025 1,190m (c56 quote) = about 2.0 times.
+  kind: own
+  calc: c56 / 1190000000
+  value: 1.989
+  unit: times
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  says:
+  - about double a year earlier
+  why: Cold review round 8, finding 9.
+- id: c170
+  fact: 'SpaceX''s marketable securities at 30 Jun 2026 (6,487m, c79) were all government securities (Q2 10-Q, Note on financial instruments: "Government securities II 6,487").'
+  value: 6487000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-26-052535), Notes, Financial Instruments
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm
+  kind: primary
+  quote: Marketable securities Government securities II 6,487
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-08-04-10q-q2.txt
+  says:
+  - in cash and in government bonds it could sell within days
+  why: 'Cold review round 8, finding 8: the June pile glossed where it is first said (saved file lines 699-701; the source-researcher should check the table and set retrieved).'

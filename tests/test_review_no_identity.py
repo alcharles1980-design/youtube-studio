@@ -11,6 +11,7 @@ T = Scratch(); S = T.S
 home = tempfile.mkdtemp()                                   # an empty home: no ~/.gitconfig
 env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
 env.update(HOME=home, XDG_CONFIG_HOME=home, GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+env['YS_TEST_NO_PRECHECK'] = '1'   # 20 Dec 2026: launch needs a precheck stamp; this test is about git identity, not the precheck (test_speedup_precheck covers that)
 who = sh(['git', 'config', 'user.name'], S, env=env)
 if who.stdout.strip(): fails.append('setup: this scratch repo still sees a git name: ' + who.stdout.strip())
 r = sh([sys.executable, 'scripts/review.py', 'launch', 'fact', 'content/x', '--draft', '1'], S, env=env)

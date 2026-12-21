@@ -1,0 +1,37 @@
+[
+ {
+  "sentence": 1,
+  "speech_s": 9.485,
+  "gap_after": 0.155,
+  "how": "own pause 0.155 s -> 0.155 s",
+  "boundary_t": 9.485
+ },
+ {
+  "sentence": 2,
+  "speech_s": 6.82,
+  "gap_after": 0.46,
+  "how": "own pause 0.46 s -> 0.460 s",
+  "boundary_t": 16.46
+ },
+ {
+  "sentence": 3,
+  "speech_s": 6.849,
+  "gap_after": 0.4,
+  "how": "passages joined, gap by meaning 0.4",
+  "boundary_t": 23.769
+ },
+ {
+  "sentence": 4,
+  "speech_s": 6.18,
+  "gap_after": 0.3,
+  "how": "own pause 0.225 s -> 0.300 s",
+  "boundary_t": 30.349
+ },
+ {
+  "sentence": 5,
+  "speech_s": 5.304,
+  "gap_after": 0.3,
+  "how": "end",
+  "boundary_t": 35.953
+ }
+]

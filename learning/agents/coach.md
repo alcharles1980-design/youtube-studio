@@ -5,4 +5,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i046 NEW -> CI: run shellcheck on.claude/hooks and scripts -> no check yet
 - i055 NEW -> card conflicts to settle: story-editor and metadata.json, the scriptwriter's lists, hook boxes owned twice... -> no check yet
 - i071 NEW -> fingerprint.sh excludes evals/INBOX.md, so an inbox drop/dup made after the retro is not seen... -> no check yet
+- i077 V4 -> NEW. Give each "tool not proven" voice flaw a golden case in `evals/golden/` with... -> no check yet
 - i038 PL69 -> check: test:tests/test_lessons_inbox.py

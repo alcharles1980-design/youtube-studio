@@ -1,0 +1,15 @@
+# Proposed "says" change for claims.yaml, script draft 3t (19 Dec 2026), from the scriptwriter: pictures review of draft 3s, round 6
+# (audits/2026-12-19_pictures_review_draft3s_r4.md), finding 1: the Terafab card gets a spoken sentence at p49 (R14). No figure is spoken.
+# NOT applied to claims.yaml (the showrunner's brief: the source-researcher applies it). c148's says is REPLACED by this list (it was []);
+# apply_says.py also sets used_in to [script]. No new row is needed: c148 holds Tesla (March 2026), Intel (April 2026) and, in its note,
+# "Any specific projects ... have not yet been determined"; c93 holds "1 terawatt per year of compute hardware" ("to make chips").
+# "When SpaceX sold its shares" dates the sentence to the prospectus (c148 as_of 2026-06-11): on 6 Aug 2026 Texas announced the project's
+# first phase (c92), so the undecided projects are never said of today. c92 stays unspoken (on the card, dated).
+# Optional, for the source-researcher: the 424B4's Business overview holds all three facts in one passage with no page break, saved file
+# research/sources/spacex-2026-06-12-424b4.txt lines 874-878: "The addition of Terafab, a chip manufacturing initiative with Tesla and Intel,
+# aims to further extend our vertical integration to chip design and manufacturing ... In connection with such collaboration, we have agreed
+# with Tesla on a general framework for the future development of Terafab. Any specific projects undertaken pursuant to this framework will be
+# subject to separate negotiations and agreements (including any development timelines, milestones and capital expenditures) and have not yet
+# been determined." It could go in c148's note (or its quote), so the spoken "no projects had been decided" rests on a quote, not on a note.
+says:
+  c148: ["When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla and Intel, though no projects had been decided"]

@@ -1,13 +1,15 @@
 {
  "note": "The ONE place the pace pass/fail numbers live (post-mortem N12). pace_check.py and opening_check.py read it. The band is Albert's to set: nothing here was changed on 14 Dec 2026, the numbers are R1's as the code had them. 'pilot_measured' is what pace_check.py reports on the approved pilot (v6 phone copy, scene threshold 0.08), so he can set the band against it.",
  "scene_threshold": 0.08,
+ "min_move_share": 0.25,
+ "min_move_note": "PILOT_LESSONS 110, 20 Dec 2026 (Albert 04:27 ET: use a stricter pace count): a visible change counts only if at least this share of the frame's pixels differ (by more than 30 grey levels) between the frame 2 before and the frame 3 after it (5 fps, 160 px). One small card added to an unchanged frame moves under 25% and does not count; it does not reset the still timer either. Measured on SpaceX v2 probe: 632 changes (39.0 a minute) became 508 (31.3).",
  "opening": {
   "min_changes_per_minute": 25,
   "max_gap_s": 4.0
  },
  "body": {
-  "min_changes_per_minute": 15,
-  "max_gap_s": 8.0
+  "min_changes_per_minute": 30,
+  "max_gap_s": 5.0
  },
  "number_hold_min_s": 2.5,
  "pilot_measured": {
@@ -34,5 +36,6 @@
   "body 15 a minute / 8 s gap": "R1 as the code had it; NOT met by the approved pilot body (4.9 a minute, longest gap 32.5 s, v6 phone copy, 14 Dec 2026): hence WARN",
   "number_hold_min_s 2.5": "Albert's note on NVIDIA opening v3, 14 Dec 2026 (\"At 7 to 11 seconds the animation is too fast...\"): 2.5 s is the builder's reading of it",
   "scene cut-off 0.30 (pace_check.CUT_SCORE)": "tuned on TWO files only, NVIDIA opening v3 and v4 (the files being judged); never measured on the pilot (it declares no holds) or on a third video: treat as a guess until it is"
- }
+ },
+ "body_note": "20 Dec 2026 04:46 ET, Albert: \"Yes raise the minimum to 30 / And tighten the 8 second limit down to 5\" (was 15 a minute and 8 s)."
 }

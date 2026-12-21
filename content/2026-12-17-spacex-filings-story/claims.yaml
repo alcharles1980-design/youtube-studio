@@ -1,0 +1,2379 @@
+# The claims ledger (on trial since 13 Dec 2026; channel/TEAM.md, source-researcher). One row for every number, date and
+# quoted line the script will say. Rule: nothing goes into the script without a row here. The row comes first.
+# Checked by `python3 pipeline/qa/contract_check.py content/<folder> --stage script`; worked example: the pilot's claims.yaml.
+# Field meanings: content/_template/claims.yaml (header). Format followed: the NVIDIA video's ledger.
+#
+# SpaceX video (2026-12-17-spacex-filings-story), built 17 Dec 2026 by the source-researcher before any outline or script.
+# Every row carries "fact" (plain words, for the story-editor) and says: [] with used_in: [outline] until the script exists.
+# Quotes were read from the saved copies in research/sources/ (the .txt beside each .htm/.pdf is our text extraction);
+# research/tools/check_quotes.py proves each quote is in its saved file (table bars and dot leaders ignored).
+# Table rows are quoted as the row reads across; the column order is in the row's "note".
+# IMPORTANT for every 2023-2025 figure: the prospectus RECASTS all past years to include xAI (and X, ex-Twitter) because
+# the xAI merger was between companies under common control (row c43). "SpaceX's 2023 revenue" here is the combined group.
+# Dates: each spoken date has its own value-less row (Albert, 14 Dec 2026). Falcon 1 dates are US/UTC dates as the FAA
+# wrote them; local Kwajalein dates can differ by a day: say the month and year, not the day (row notes).
+# Ids are stable from here on: never reuse one. Sums of ours (kind: own) are worked out again by research/own_sums.py.
+scope: all   # no script yet; every row is outline material (used_in: outline)
+claims:
+# ---------------------------------------------------------------- 1. The beginning (2002-2008)
+- id: c01
+  fact: SpaceX was founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on 14 March 2002 (moved to Texas on 14 Feb 2024).
+  says: ["the day Space Exploration Technologies, SpaceX's full name, was incorporated, with Elon Musk as its founder", "story starts on 14 March 2002"]
+  used_in: [script]
+  as_of: '2002-03-14'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Prospectus Summary, Corporate Information
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: We were founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on March 14, 2002 and reincorporated as a Texas corporation on February 14, 2024.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c02
+  fact: The prospectus names Elon Musk as founder, CEO, Chief Technical Officer and Chairman.
+  says: ["Then, in June 2026, SpaceX published its prospectus", "Musk, SpaceX's chief executive"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: SpaceX final prospectus (424B4), filed 12 Jun 2026; cover page
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Elon Musk, our founder, Chief Executive Officer, Chief Technical Officer and Chairman of our board
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c03
+  fact: First Falcon 1 launch failed about 30 seconds into flight, from Kwajalein Atoll, March 2006 (FAA dates it 25 March; a fuel leak and fire).
+  says: ["Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off", "The FAA thought that first failure had been caused by a fuel leak", "Its first rocket was Falcon 1, the one that failed in March 2006", "the FAA, the US launch regulator"]
+  used_in: [script]
+  as_of: '2006-03-25'
+  source: US Federal Aviation Administration, Office of Commercial Space Transportation, Second Quarter 2006 Quarterly Launch Report
+  url: https://www.faa.gov/about/office_org/headquarters_offices/ast/media/2Q2006_Quarterly_Report.pdf
+  kind: primary
+  quote: On March 25, the Falcon 1 vehicle, developed and operated by Space Exploration Technologies Corporation (SpaceX), failed approximately 30 seconds into its initial launch attempt from Kwajalein Atoll in the Pacific Ocean.
+  retrieved: '2026-12-17'
+  saved: research/sources/faa-2q2006-quarterly-report.txt
+  note: Date row and a number (30 seconds). Local date may be 24 March; say "March 2006". The cause line is in the same paragraph ("thought to have been caused by a fuel leak").
+- id: c04
+  fact: Second Falcon 1 launch, March 2007 (FAA dates it 20 March), reached about 300 km but the second stage had a roll control problem and did not reach orbit.
+  says: ["A second try, in March 2007, climbed to about 300 kilometres but still missed orbit"]
+  used_in: [script]
+  value: 300
+  unit: km
+  as_of: '2007-03-20'
+  source: US FAA, Office of Commercial Space Transportation, Second Quarter 2007 Quarterly Launch Report
+  url: https://www.faa.gov/about/office_org/headquarters_offices/ast/media/2Q2007_Quarterly_Report.pdf
+  kind: primary
+  quote: On March 20, Space Exploration Technologies (SpaceX) conducted the second launch of its Falcon 1 rocket from Kwajalein Atoll in the Pacific Ocean.
+  retrieved: '2026-12-17'
+  saved: research/sources/faa-2q2007-quarterly-report.txt
+  note: 'Next sentences in the source: "lifted off successfully and climbed to an altitude of approximately 300 kilometers. However, about five minutes into the flight the second stage of the rocket experienced a roll control anomaly and failed to achieve orbit."'
+- id: c05
+  fact: Third Falcon 1 launch, August 2008 (FAA table dates it 3 Aug 2008), failed - the spent first stage hit the second stage after separation.
+  says: ["and a third, in August 2008, failed too"]
+  used_in: [script]
+  as_of: '2008-08-03'
+  source: US FAA, Commercial Space Transportation 2008 Year in Review (Jan 2009), SpaceX section and Table 1
+  url: https://www.faa.gov/about/office_org/headquarters_offices/ast/media/2008%20Year%20in%20Review.pdf
+  kind: primary
+  quote: nominal until an error in stage separation timing caused the expended first stage to collide with the second shortly after separation, preventing the craft from attaining orbit.
+  retrieved: '2026-12-17'
+  saved: research/sources/faa-2008-year-in-review.txt
+  note: US date 2 Aug 2008 in many accounts; FAA table "03-Aug-08 Falcon 1 Jumpstart, et al. LEO Failure". Say "August 2008".
+- id: c06
+  fact: After three failed attempts, Falcon 1 reached orbit on its fourth launch, 28 September 2008, from Kwajalein in the Marshall Islands.
+  says: ["Only on the fourth try, on 28 September 2008, did Falcon 1 reach orbit", "Its first rocket was Falcon 1"]
+  used_in: [script]
+  as_of: '2008-09-28'
+  source: NASA, "Commercial Orbital Transportation Services - A New Era in Spaceflight", NASA/SP-2014-617 (2014), chapter 5
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: After three failed attempts to reach orbit, the Falcon 1’s first successful launch occurred on September 28, 2008, from the remote island of Kwajalein in the Marshall Islands.
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: Confirmed by the FAA 2008 Year in Review table ("28-Sep-08 Falcon 1 Flight 4 LEO Success"). NASA's own timeline in the same book mislabels it "First launch"; do not use that line.
+- id: c07
+  fact: The fourth launch was the first successful orbital flight of a privately developed and operated liquid-fuelled rocket (FAA's words); the prospectus says the same of SpaceX ("first private company").
+  says: ["the first successful orbital flight of a privately developed and operated liquid-fuelled rocket"]
+  used_in: [script]
+  as_of: '2008-09-28'
+  source: US FAA, Commercial Space Transportation 2008 Year in Review, SpaceX section; also SpaceX 424B4, Business
+  url: https://www.faa.gov/about/office_org/headquarters_offices/ast/media/2008%20Year%20in%20Review.pdf
+  kind: primary
+  quote: marking the first successful orbital flight of a privately-developed and operated liquid-fueled rocket.
+  retrieved: '2026-12-17'
+  saved: research/sources/faa-2008-year-in-review.txt
+- id: c08
+  fact: Gwynne Shotwell (President) on the hard years, as quoted by NASA - her biggest challenge was finding investors and customers before the rockets had proven themselves.
+  says: ["I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it", "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselves"]
+  used_in: [script]
+  as_of: '2014-01-01'
+  source: NASA/SP-2014-617 (2014), chapter 5, quoting a NASA interview with Gwynne Shotwell
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: 'The book does not date the struggle to a year; it says "SpaceX did experience financial struggles". Do not say "nearly went bankrupt in 2008": no primary source here says it (N2, N13).'
+- id: c09
+  fact: NASA signed its first funded COTS Space Act Agreement with SpaceX on 18 August 2006.
+  says: ["Later that year, on 18 August, NASA signed an agreement with SpaceX"]
+  used_in: [script]
+  as_of: '2006-08-18'
+  source: NASA/SP-2014-617 (2014), chapter 3
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: On August 18, 2006, SpaceX and RpK signed the first funded Space Act Agreements of the COTS competition.
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+- id: c10
+  fact: The COTS agreement was worth 278 million dollars, paid in steps as milestones were met.
+  says: ["worth 278 million dollars", "NASA paid as each agreed milestone was completed", "then NASA, milestone by milestone", "This was meant to help SpaceX develop a commercial way of carrying cargo into orbit"]
+  used_in: [script]
+  value: 278000000
+  unit: USD
+  as_of: '2006-08-18'
+  source: NASA/SP-2014-617 (2014), chapter 5, Milestones
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: In August of 2006 NASA awarded SpaceX its COTS Space Act Agreement worth $278 million, to be paid in increments upon successful milestone completion
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+- id: c11
+  fact: NASA paid SpaceX 396 million dollars in all under COTS (the 278 million plus 118 million of added funds).
+  says: ["NASA later added more to the deal"]
+  used_in: [script]
+  value: 396000000
+  unit: USD
+  as_of: '2012-12-31'
+  source: NASA/SP-2014-617 (2014), chapter 5
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: While the COTS office distributed a total of $396 million to the company (the original $278 million agreement plus $118 million in augmentation funds)
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+- id: c12
+  fact: NASA awarded the Commercial Resupply Services contracts on 23 December 2008, a few months after Falcon 1's first success.
+  says: ["On 23 December 2008", "only a few months later"]
+  used_in: [script]
+  as_of: '2008-12-23'
+  source: NASA/SP-2014-617 (2014), chapter 6
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: ISS awarded the CRS contract on December 23, 2008— only a few months after the first successful flight of the SpaceX Falcon 1 rocket
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+- id: c13
+  fact: SpaceX's CRS contract was worth 1.6 billion dollars for 12 cargo flights to the space station with Dragon.
+  says: ["a contract worth 1.6 billion dollars for 12 cargo flights to the space station", "this new money was for deliveries, so it depended on flying again and again"]
+  used_in: [script]
+  value: 1600000000
+  unit: USD
+  as_of: '2008-12-23'
+  source: NASA/SP-2014-617 (2014), chapter 8, Legacy (the same figures in its own words in chapter 6, Collaboration)
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: SpaceX was awarded a contract worth $1.6 billion for 12 CRS delivery flights using its capsule-shaped Dragon spacecraft.
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: 'Source corrected 19 Dec 2026 (fact review of draft 3s, round 25, finding 3) - the quote is saved file lines 9211-9214, in chapter 8 (which starts at line 9117), not chapter 6. Chapter 6 gives the same contract in its own words, so screen source lines naming chapter 6 stay right - lines 8361-8366, "SpaceX was contracted to deliver the specified quantity of upmass (cargo to ISS) over 12 missions for a total price of $1.6 billion", and the photo caption at lines 8162-8163, "SpaceX was contracted for 12 missions".'
+# ---------------------------------------------------------------- 2. Turning points (2010-2020)
+- id: c14
+  fact: First Falcon 9 launch, 4 June 2010, from Cape Canaveral.
+  says: []
+  used_in: [outline]
+  as_of: '2010-06-04'
+  source: NASA/SP-2014-617 (2014), chapter 5
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: On June 4, 2010, less than two years after the Falcon 1 launch, SpaceX successfully launched the 227 foot Falcon 9 rocket
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+- id: c15
+  fact: Dragon berthed with the International Space Station on 25 May 2012; Dragon was the first commercial spacecraft to deliver cargo to and from the station (prospectus).
+  says: ["Dragon, by SpaceX's count, was the first commercial spacecraft to deliver cargo to the space station and bring cargo back"]
+  used_in: [script]
+  as_of: '2012-05-25'
+  source: NASA/SP-2014-617 (2014), chapter 5 (photo caption); SpaceX 424B4, Prospectus Summary ("Launched by Falcon 9 in 2012, our Dragon spacecraft became the first commercial spacecraft to deliver cargo to and from the International Space Station")
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: the Dragon spacecraft successfully berthed with the International Space Station on May 25, 2012.
+  retrieved: '2026-12-17'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+- id: c16
+  fact: In December 2015 SpaceX first landed a rocket launched to space back on Earth; by 2017 it was routinely reusing Falcon 9 first stages; by 31 Mar 2026 one first stage had flown 34 times.
+  says: ["As of March 2026, one had been reflown 34 times", "In December 2015, SpaceX launched a rocket to space and landed its first stage back on Earth", "by 2017, SpaceX says, it was routinely reusing Falcon 9's first stage"]
+  used_in: [script]
+  value: 34
+  unit: flights of one booster
+  as_of: '2026-03-31'
+  source: SpaceX 424B4, Prospectus Summary, Our Unparalleled Launch Capabilities
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: 'In December 2015, we achieved what many deemed impossible: landing a rocket launched to space back on Earth.'
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: "Same passage: \"As of March 31, 2026, our Falcon 9 rockets have demonstrated the ability to refly a first-stage 34 times.\" \"what many deemed impossible\" is the company's own claim: say it as theirs. 18 Dec 2026: \"refly ... 34 times\" can be read as 34 reflights (35 flights); keep the filing's verb (\"reflown 34 times\"), not \"flown 34 times\". Draft 3y \"landed its first stage back on Earth\": 424B4 saved line 9699, \"In December 2015, Falcon 9 achieved the first vertical landing of an orbital-class booster\" (the booster is the first stage)."
+- id: c17
+  fact: Dragon first flew people to the station in 2020; since 2020 it has flown 78 crew members from 20 countries (to 31 Mar 2026).
+  says: []
+  used_in: [outline]
+  value: 78
+  unit: crew members
+  as_of: '2026-03-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Since 2020, our Dragon spacecraft has safely flown 78 crewmembers from 20 countries.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c18
+  fact: First Starlink satellite launch 2019; service to customers from 2020.
+  says: ["SpaceX began launching cargo of its own in 2019", "Service for customers was switched on in 2020", "within three years SpaceX says it had the largest group of satellites of its kind in low orbit"]
+  used_in: [script]
+  as_of: '2020-12-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Within three years of our first satellite launch in 2019, we solved the technical and production challenges of the satellites and had deployed the largest LEO constellation in existence.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Quote widened 18 Dec 2026 for script draft 1. Same summary, for the service year: "Since activating service for customers in 2020, Starlink has rapidly expanded global access to high-speed internet".'
+# ---------------------------------------------------------------- 3. The scale reached (prospectus, to 31 Mar 2026)
+- id: c19
+  fact: About 650 orbital launches to 31 Mar 2026, over 540 of them on a flight-proven (reused) Falcon.
+  says: []
+  used_in: [outline]
+  value: 650
+  unit: orbital launches
+  as_of: '2026-03-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: We have completed approximately 650 orbital space launches, and over 540 of those launches were completed by a flight-proven Falcon rocket.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c20
+  fact: In 2025 SpaceX completed 170 missions and launched over 80 percent of the world's mass to orbit (company's own figures).
+  says: ["Counting by weight, SpaceX says it launched most of what the world sent to orbit that year"]
+  used_in: [script]
+  value: 170
+  unit: missions
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Business
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: In 2025 alone, SpaceX completed 170 missions across Falcon and Starship vehicles
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Same paragraph: "We launched over 2,200 metric tons, representing over 80% of mass to orbit for the world in 2025."'
+- id: c21
+  fact: About 9,600 Starlink satellites, about 10.3 million Starlink subscribers in 164 countries and markets (31 Mar 2026), up about 105% from 5.0 million a year before.
+  says: ["Starlink went on to win millions of subscribers", "After that came the millions of people paying for Starlink"]
+  used_in: [script]
+  value: 10300000
+  unit: subscribers
+  as_of: '2026-03-31'
+  source: SpaceX 424B4, Business (Starlink Consumer Broadband)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: we had approximately 10.3 million Starlink Subscribers, up approximately 105% from 5.0 million subscribers a year prior.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c22
+  fact: Over 22,000 full-time employees (31 Mar 2026).
+  says: []
+  used_in: [outline]
+  value: 22000
+  unit: employees
+  as_of: '2026-03-31'
+  source: SpaceX 424B4, Business, Human Capital
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: As of March 31, 2026, we employed over 22,000 full-time employees worldwide
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c23
+  fact: One customer, not named, was 20.9% of revenue in 2025 (24.2% in 2024, 25.2% in 2023), across all three segments.
+  says: []
+  used_in: [outline]
+  value: 20.9
+  unit: percent
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Notes to the financial statements, Concentration of risk
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Customer A 20.9% 24.2% 25.2% Revenue from this customer relates to all three segments.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: The filing does NOT name Customer A. Never say it is NASA or the US government. Not spoken since script draft 3r (19 Dec 2026) - the risks line now gives the newer, larger Q3 2026 figure, Customer B at 34.5% (c152; fact review of draft 3q, round 21, finding 2).
+# ---------------------------------------------------------------- 4. Money over time (all recast to include xAI and X)
+- id: c24
+  fact: Group revenue (recast incl. xAI and X) 2023 10.387bn, 2024 14.015bn, 2025 18.674bn dollars.
+  says: []
+  used_in: [outline]
+  value: 18674000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Consolidated Statements of Operations, years ended 31 Dec 2025, 2024, 2023
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $18,674 $14,015 $10,387
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: Columns 2025, 2024, 2023. Row values for c25, c26 are the other two columns.
+- id: c25
+  fact: Group revenue 2023 (recast).
+  says: []
+  used_in: [outline]
+  value: 10387000000
+  unit: USD
+  as_of: '2023-12-31'
+  source: SpaceX 424B4, Consolidated Statements of Operations
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $18,674 $14,015 $10,387
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c26
+  fact: Group operating result (recast) 2025 -2.589bn, 2024 +466m; net result 2025 -4.937bn, 2024 +791m, 2023 -4.628bn.
+  says: ["in the last of those years, SpaceX as a whole lost money on its operations"]
+  used_in: [script]
+  value: -2589000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, MD&A, 2025 vs 2024 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Income (loss) from operations (2,589) 466
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Net results: "Net income (loss) $(4,276) $(528) $(4,937) $791 $(4,628)" (Q1 2026, Q1 2025, 2025, 2024, 2023).'
+- id: c27
+  fact: Space segment revenue 2023 3.557bn, 2024 3.796bn, 2025 4.086bn; operating result 2023 -1m, 2024 +21m, 2025 -657m.
+  says: ["That profit alone was more than the rocket business brought in from all of its sales that year", "the rocket business's sales grew slowly", "Of those two, the rockets were the part losing money"]
+  used_in: [script]
+  value: 4086000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, MD&A, Space segment tables
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: In 2025, our Space segment generated revenue of $4,086 million, loss from operations of $(657) million
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: '2024 vs 2023 table: "Revenue $3,796 $3,557 $239 6.7%" and "Income (loss) from operations $21 $(1)".'
+- id: c28
+  fact: Space segment revenue 2023.
+  says: []
+  used_in: [outline]
+  value: 3557000000
+  unit: USD
+  as_of: '2023-12-31'
+  source: SpaceX 424B4, MD&A, Space segment 2024 vs 2023 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $3,796 $3,557 $239 6.7%
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c29
+  fact: Connectivity (Starlink) revenue 2025 11.387bn, up 49.8%; operating income 4.423bn, up 120.4%.
+  says: ["Its sales almost tripled in two years, from 3.9 billion dollars in 2023 to 11.4 billion in 2025", "In 2025, after paying its own running costs, Starlink was left with a profit of 4.4 billion dollars", "By 2025, on our reading of the figures, SpaceX had become a satellite-internet business that builds its own rockets"]
+  used_in: [script]
+  value: 11387000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: generated revenue of $11,387 million, income from operations of $4,423 million, and Segment Adjusted EBITDA of $7,168 million in 2025, representing year-over-year growth of 49.8%, 120.4%, and 86.2%, respectively
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c30
+  fact: Connectivity revenue 2023 3.869bn (2024 7.599bn); operating income 2023 469m, 2024 2.006bn.
+  says: ["from 3.9 billion dollars in 2023"]
+  used_in: [script]
+  value: 3869000000
+  unit: USD
+  as_of: '2023-12-31'
+  source: SpaceX 424B4, MD&A, Connectivity 2024 vs 2023 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $7,599 $3,869 $3,730 96.4%
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c31
+  fact: AI segment (xAI and X) 2025 revenue 3.201bn and operating loss 6.355bn.
+  says: ["What made the difference was the AI business"]
+  used_in: [script]
+  value: -6355000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: In 2025, our AI segment generated revenue of $3,201 million, loss from operations of $(6,355) million
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c32
+  fact: Capital spending 2025 by segment - Space 3.832bn, Connectivity 4.178bn, AI 12.727bn (total 20.737bn).
+  says: []
+  used_in: [outline]
+  value: 12727000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: In 2025, capital expenditures for our Space segment was $3,832 million, for our Connectivity segment was $4,178 million and for our AI segment was $12,727 million.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c33
+  fact: Total purchases of property, plant and equipment 2025 20.737bn (2024 11.163bn, 2023 4.415bn).
+  says: []
+  used_in: [outline]
+  value: 20737000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Consolidated Statements of Cash Flows
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: (20,737) (11,163) (4,415)
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Row "Purchases of property, plant, and equipment", columns 2025, 2024, 2023.'
+- id: c34
+  fact: Space segment Starship research spending - Space funded 3.004bn of R&D in 2025 for Starship (930m in Q1 2026).
+  says: ["In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket", "the rocket whose research cost so much in 2025"]
+  used_in: [script]
+  value: 3004000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: our Space segment funded $930 million and $3,004 million in research and development expense during the three months ended March 31, 2026 and the year ended December 31, 2025, respectively, for our next-generation Starship launch vehicle program.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+# ---------------------------------------------------------------- 5. xAI, the IPO and its terms
+- id: c35
+  fact: SpaceX acquired xAI (which owned X) effective 2 February 2026.
+  says: ["On 2 February 2026, SpaceX had bought xAI", "It showed a third business"]
+  used_in: [script]
+  as_of: '2026-02-02'
+  source: SpaceX 424B4, Notes to the financial statements, Note 1 Nature of Business
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: On February 2, 2026, the Company completed its acquisition of X.AI Holdings Corp. (“xAI”), pursuant to which xAI became a wholly-owned subsidiary of the Company (“xAI Merger”).
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c36
+  fact: IPO priced at 135 dollars a share; 555,555,555 shares offered; base deal 74,999,999,925 dollars (about 75 billion).
+  says: []
+  used_in: [outline]
+  value: 74999999925
+  unit: USD
+  as_of: '2026-06-11'
+  source: SpaceX 424B4, cover page (price table)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Initial public offering price $135.00 $74,999,999,925
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: The ~$75bn in the press is this base deal. With the underwriters' extra shares (c37) the raise was about $86.25bn gross (c62, ours). Both reports were "right"; say which one.
+- id: c37
+  fact: The IPO closed on 15 June 2026 with 638,888,888 shares at 135 dollars, including all 83,333,333 extra shares the underwriters had the option to buy.
+  says: ["Days after publishing that prospectus, SpaceX sold shares to the public"]
+  used_in: [script]
+  value: 638888888
+  unit: shares
+  as_of: '2026-06-15'
+  source: SpaceX Form 8-K filed 15 Jun 2026 (accession 0001628280-26-043288), Item 8.01
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026043288/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: On June 15, 2026, the Company completed its IPO of 638,888,888 shares of the Company’s Class A Common Stock, at an offering price of $135.00 per share, which includes the exercise in full by the Underwriters (as defined below) of their option to purchase from the Company an additional 83,333,333 shares of Class A Common Stock
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-15-8k.txt
+- id: c38
+  fact: Net cash SpaceX received from the IPO - 85.675bn dollars (cash flow statement; the prospectus estimated 74.4bn, or 85.7bn with the extra shares).
+  says: ["When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs", "Since June 2026, the new money has come from the shareholders who bought into the share sale"]
+  used_in: [script]
+  value: 85675000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Exhibit 99.1 to 8-K of 20 Oct 2026), Consolidated Statements of Cash Flows, nine months to 30 Sep 2026
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Proceeds from IPO, net of underwriting commissions and offering costs 85,675
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+- id: c39
+  fact: What the IPO money is for, in the prospectus's words - AI compute, launch infrastructure and vehicles, satellite constellations, general purposes; no amounts per use.
+  says: ["As for the money, the prospectus said it would fund the company's growth", "AI computing came first in its list, then launch and satellites", "how the share-sale money will be split between AI, launch and satellites"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: SpaceX 424B4, Use of Proceeds
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: We intend to use the net proceeds from this offering to fund our growth strategy, including the expansion of our AI compute infrastructure, enhancements to our launch infrastructure and launch vehicles, increases in the scale and capacity of our satellite constellations, and any remaining amounts for general corporate purposes.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c40
+  fact: After the IPO Musk holds about 82.4% of the votes (82.3% with the extra shares sold), mostly through 10-vote Class B shares; SpaceX is a "controlled company".
+  says: ["Musk, SpaceX's chief executive, would control about 82 percent of the shareholder votes"]
+  used_in: [script]
+  value: 82.3
+  unit: percent of voting power
+  as_of: '2026-06-15'
+  source: SpaceX 424B4, cover page
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: will hold approximately 82.4% of the voting power of our common stock (or approximately 82.3% if the underwriters exercise their option to purchase additional shares of Class A common stock in full)
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: The option was exercised in full (c37), so 82.3% is the figure after the IPO closed, as estimated in the prospectus. A later filing may differ.
+- id: c41
+  fact: The prospectus lists dependence on Musk as a risk.
+  says: ["Elsewhere it lists the company's dependence on him as a risk"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: SpaceX 424B4, Risk Factors
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: We are highly dependent on the continued service and performance of Mr. Musk, whose leadership, vision, and expertise are critical to the development of our technologies and the execution of our business strategy.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c42
+  fact: The 180-day lock-up ended on 8 December 2026 (the last release of shares under it); releases had come in steps from August.
+  says: []
+  used_in: [outline]
+  as_of: '2026-12-08'
+  source: SpaceX 424B4, Shares Eligible for Future Sale (release schedule)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: December 8, 2026 (180th day after the date of this prospectus) Up to (i) 328.4 million shares of Class A common stock if the Additional Release Shares were released on the First Earnings Release Date or (ii) up to 797.6 million shares
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: The schedule says "up to"; no filing we read says how many shares were actually sold. Do not say "102 billion dollars of shares were unlocked" (press figure, row x02).
+- id: c43
+  fact: All of Musk's shares (up to 6.4 billion) stay locked until 12 June 2027; 7.8 billion shares, about 60% of all shares, are locked for over a year.
+  says: ["On 12 June 2027, the lock-up on Musk's own shares"]
+  used_in: [script]
+  as_of: '2027-06-12'
+  source: SpaceX 424B4, Shares Eligible for Future Sale
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Together, the shares subject to these restrictions for over one year include an aggregate of 7.8 billion shares (including 100% of the shares owned by Mr. Musk), representing approximately 60% of our shares outstanding (after giving effect to this offering).
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  stale_after: '2027-06-12'
+  note: '"What to watch next" row. Schedule line: "June 12, 2027 (366th day after the date of this prospectus) Up to 6.4 billion shares of Class A common stock, representing all shares held by Mr. Musk".'
+- id: c44
+  fact: All past years in the prospectus are recast to include xAI and X, because the deals were between companies under common control.
+  says: ["Because the deals were between companies under the same control, SpaceX rewrote its past figures as if the three had always been one company"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: SpaceX 424B4, Basis of Presentation
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: The consolidated financial statements of SpaceX have been retrospectively recast for all periods presented to include (i) the historical results of X.AI Holdings Corp., which was acquired by SpaceX, effective February 2, 2026 (the “xAI Merger”), and X Holdings Corp. (“X Holdings”), which was acquired by xAI, effective March 28, 2025 (the “X Merger”), because these transactions were between entities under common control
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+# ---------------------------------------------------------------- 6. After the IPO: debt, Cursor, Apollo, Tesla
+  note: "Draft 3x (19 Dec 2026) \"Both companies had the same controlling owner\": 424B4 saved lines 14948-14949, \"The Mergers have been accounted for as reorganizations of entities under common control as Mr. Elon Musk had a controlling financial interest in the Company, xAI and X through his majority voting interest in each such entity\" (again at lines 19981-19982). Checked by the source-researcher. Draft 3y gloss \"rewrote its past figures as if the three had always been one company\": 424B4 saved lines 14950-14951, \"The Company's consolidated financial statements have been prepared to reflect the retrospective combination of the net assets of the entities at their historical carrying amounts for all periods presented\"; \"under the same control\" = lines 14948-14949 (Musk's controlling financial interest in all three). Checked 19 Dec 2026."
+- id: c45
+  fact: SpaceX sold 25 billion dollars of bonds in five series on 26 June 2026 (7.0 + 6.0 + 6.0 + 2.5 + 3.5bn; 5.35% to 6.65%; due 2031 to 2056), to repay a bridge loan.
+  says: ["Eleven days after the share sale closed, SpaceX also sold bonds", "It used that money to pay off in full a stop-gap loan, a bridge loan, taken out earlier that year", "along with the buyers of its bonds"]
+  used_in: [script]
+  value: 7000000000
+  unit: USD
+  as_of: '2026-06-26'
+  source: SpaceX Form 8-K filed 26 Jun 2026 (accession 0001628280-26-045763), Item 8.01
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026045763/spcx-closing8xkjune2026.htm
+  kind: primary
+  quote: the Company issued $7.0 billion aggregate principal amount of its 5.350% Senior Notes due 2031
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-26-8k-closing.txt
+  note: 'Value is the first series; the others in the same sentence: $6.0bn 5.650% 2033, $6.0bn 5.875% 2036, $2.5bn 6.600% 2046, $3.5bn 6.650% 2056. Use of money: "to repay the outstanding borrowings under its bridge loan facility in full" (8-K of 23 Jun 2026). Not ONLY the bridge loan: the 8-K says repay the bridge loan in full, "to pay related fees and expenses, and any remaining amount for general corporate purposes" ($25bn of bonds against a $20,000m bridge loan, 10-Q). Done: Q3 10-Q, "The Company accounted for the repayment of the SpaceX Bridge Loan as an extinguishment of debt" ($20,000m bridge loan of March 2026). Total: c63 (ours).'
+- id: c46
+  fact: Bond series 2 to 5 (for the total in c63).
+  says: []
+  used_in: [outline]
+  value: 18000000000
+  unit: USD
+  as_of: '2026-06-26'
+  source: SpaceX Form 8-K filed 26 Jun 2026, Item 8.01
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026045763/spcx-closing8xkjune2026.htm
+  kind: primary
+  quote: $6.0 billion aggregate principal amount of its 5.650% Senior Notes due 2033 (the “2033 Notes”), $6.0 billion aggregate principal amount of its 5.875% Senior Notes due 2036 (the “2036 Notes”), $2.5 billion aggregate principal amount of its 6.600% Senior Notes due 2046 (the “2046 Notes”), and $3.5 billion aggregate principal amount of its 6.650% Senior Notes due 2056
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-26-8k-closing.txt
+  note: 6.0 + 6.0 + 2.5 + 3.5 = 18.0 billion (filing figures added; the sum is trivially checkable).
+- id: c47
+  fact: SpaceX bought Cursor (Anysphere) on 14 Aug 2026 at an implied equity value of 60 billion dollars, paid in SpaceX shares (389,289,254 shares to holders).
+  says: ["an AI coding company it bought in August"]
+  used_in: [script]
+  value: 60000000000
+  unit: USD
+  as_of: '2026-08-14'
+  source: SpaceX Form 8-K filed 14 Aug 2026 (accession 0001628280-26-056945), Item 2.01
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026056945/spcx-20260814.htm
+  kind: primary
+  quote: converted into the right to receive an aggregate of 389,289,254 shares of the Company’s Class A common stock, based on an implied equity value of Cursor of $60.0 billion
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-08-14-8k.txt
+  note: 'Q3 release: GAAP purchase consideration $42.5bn; $23.4bn of equity awards for later service; Cursor added $608m of revenue to 30 Sep. Say "valued at 60 billion" (implied), not "paid 60 billion in cash". Spoken "a maker of AI coding software" rests on the 424B4 (Business, Collaboration with Cursor; saved research/sources/spacex-2026-06-12-424b4.txt lines 8110-8113): "Cursor develops and operates an AI-native integrated development environment that enables professional software developers and engineering teams to write, edit, review, and refactor code using LLM-powered agents and workflows integrated via its proprietary model harness."'
+- id: c48
+  fact: Board special committee to weigh a combination with Tesla, announced on the 20 Oct 2026 earnings call (10-Q); Tesla's board formed one too.
+  says: ["Then, on 20 October 2026, SpaceX said its board had set up a special committee to look at combining with Tesla"]
+  used_in: [script]
+  as_of: '2026-10-20'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), MD&A
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: As announced on our earnings call on October 20, 2026, our board of directors has formed a special committee to evaluate a potential combination between SpaceX and Tesla, Inc. ("Tesla").
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+- id: c49
+  fact: On 7 Dec 2026 SpaceX said the parties could not agree on price and other terms; the committee stopped and was dissolved; SpaceX continues stand-alone.
+  says: ["On 7 December 2026, SpaceX said the two sides were", "unable to reach agreement on price and other terms", "It would carry on as a separate company"]
+  used_in: [script]
+  as_of: '2026-12-07'
+  source: SpaceX Form 8-K filed 7 Dec 2026 (accession 0001628280-26-077534), Item 8.01
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm
+  kind: primary
+  quote: Following discussions, the parties were unable to reach agreement on price and other terms. Accordingly, the special committee has determined to discontinue its evaluation of a potential combination with Tesla, and the board of directors has dissolved the special committee.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-12-07-8k.txt
+  note: 'Next sentence: "SpaceX will continue to focus on executing its stand-alone strategy and mission." Say no more than this: no reasons beyond "price and other terms" (N2).'
+- id: c50
+  fact: On 1 Dec 2026 SpaceX signed a master lease with an Apollo-managed entity for GPU pods and related equipment, up to about 51.3 billion dollars of purchases, roughly five-year terms, about 8.28% weighted-average rate.
+  says: ["has agreed to buy up to about 51.3 billion dollars of AI computing equipment", "Rent on it runs over about five years", "It will lease that equipment to SpaceX"]
+  used_in: [script]
+  value: 51300000000
+  unit: USD
+  as_of: '2026-12-01'
+  source: SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm
+  kind: primary
+  quote: the Lessor will acquire and lease to the Company certain graphics processing unit pods and related equipment (the “Equipment”) for use at data centers selected by the Company, which the Lessor will purchase for an aggregate purchase price of up to approximately $51.3 billion.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-12-04-8k.txt
+  note: 'Same 8-K: "an interest component accruing at a weighted-average rate of approximately 8.28% over the term of the Leases"; initial rent 15% (about $7.7bn if all equipment is bought). The 26 Oct 8-K had expected about $40bn of principal: the deal grew. Quote widened 19 Dec 2026 (script draft 3r) to the whole sentence (saved file line 50), so it holds what is spoken - "has agreed to buy ... and lease it to SpaceX" is "the Lessor will acquire and lease to the Company" under the Master Lease signed 1 Dec 2026 (c147). "AI computing equipment" is our plain word for "graphics processing unit pods and related equipment ... for use at data centers": the Q3 10-Q measures the SI (AI) segment''s compute by its GPUs (research/sources/spacex-2026-10-22-10q-q3.txt lines 1483-1484, "In our SI segment, we use nameplate compute as a key business metric" and "the number of GPUs installed in our data centers"; line 159 lists "GPUs" among what the SI compute infrastructure needs). Never "chips" alone (beside Terafab it reads as chip-making) and never "Apollo lent".'
+# ---------------------------------------------------------------- 7. Present day: the third quarter of 2026 (results release 20 Oct 2026 and 10-Q 22 Oct 2026)
+- id: c51
+  fact: Q3 2026 revenue 14.575bn dollars, up 161% from 5.576bn a year earlier.
+  says: ["That was more than the 14.6 billion dollars its customers paid it", "Sales in the third quarter, July to September, were far higher than a year earlier"]
+  used_in: [script]
+  value: 14575000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Quarter Financial Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Total $14,575 $7,814 $5,576 $27,083 $13,714
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Revenue table, columns Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025. Bullet: "Revenues of $14.6 billion, up 161% from $5.6 billion". Replaced as "latest quarter" by the Q4 2026 release (expected late Jan 2027; date not announced in any filing we read).'
+- id: c52
+  fact: Q3 2026 revenue by segment - Space 1.767bn, Connectivity (Starlink) 5.248bn, SI (the old AI segment, xAI) 7.560bn.
+  says: []
+  used_in: [outline]
+  value: 1767000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue Space $1,767 $962 $1,666 $3,348 $3,277
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: Value = Space Q3 2026. "SI" (Super Intelligence) is the segment "previously reported as Artificial Intelligence (AI)" (release, Note 2).
+- id: c53
+  fact: Q3 2026 Connectivity revenue.
+  says: []
+  used_in: [outline]
+  value: 5248000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Connectivity 5,248 4,291 3,097 12,796 8,159
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+- id: c54
+  fact: Q3 2026 SI (AI) revenue.
+  says: []
+  used_in: [outline]
+  value: 7560000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: SI 7,560 2,561 813 10,939 2,278
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: SI revenue includes Cursor from 14 Aug ($608m to 30 Sep) and "new cloud services agreements" (release). A year earlier SI was $813m.
+- id: c55
+  fact: Q3 2026 operating result by segment - Space -7m, Connectivity +2.367bn, SI +431m; total +2.791bn.
+  says: []
+  used_in: [outline]
+  value: -7000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Income (Loss) from Operations Space $(7) $(542) $259 $(1,211) $(181)
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: Value = Space Q3 2026 (a loss of 7 million). Space R&D that quarter was $1,225m (Space table), mostly Starship.
+- id: c56
+  fact: Q3 2026 Connectivity operating income.
+  says: ["Starlink's operating profit in the third quarter was about double a year earlier"]
+  used_in: [script]
+  value: 2367000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Connectivity 2,367 1,656 1,190 5,211 3,147
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+- id: c57
+  fact: Q3 2026 SI operating income (first positive quarter in the table; it includes 1.2bn of Cursor share-based pay as a cost).
+  says: ["in that quarter on its own, the AI business made an operating profit for the first time in the figures SpaceX has published", "the biggest spender had, for one quarter, covered its own running costs"]
+  used_in: [script]
+  value: 431000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: SI 431 (1,257) (1,722) (3,295) (4,182)
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: '"first positive" holds only for the quarters this table and the prospectus show (Q1 2026 -2,469; 2023-2025 all losses). Say "for the first time in the figures it has published" (N20).'
+- id: c58
+  fact: Q3 2026 group operating income 2.791bn; nine months 705m against -1.216bn a year earlier. Net income Q3 4.404bn (helped by 873m interest income, 1,025m other income and a 390m tax benefit).
+  says: []
+  used_in: [outline]
+  value: 2791000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights and Statements of Operations
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Total $2,791 $(143) $(273) $705 $(1,216)
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+- id: c59
+  fact: Nine months to 30 Sep 2026 operating result by segment - Space -1.211bn, Connectivity +5.211bn, SI -3.295bn.
+  says: []
+  used_in: [outline]
+  value: 5211000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights (nine-months column)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Connectivity 2,367 1,656 1,190 5,211 3,147
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: Value = Connectivity, nine months 2026 (4th column). Space -1,211 and SI -3,295 are in rows c55 and c57's quotes (4th column).
+- id: c60
+  fact: Nine-months 2026 Space operating loss (for c66).
+  says: []
+  used_in: [outline]
+  value: -1211000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights (nine-months column)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Income (Loss) from Operations Space $(7) $(542) $259 $(1,211) $(181)
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+- id: c61
+  fact: Nine-months 2026 SI operating loss (for c66).
+  says: []
+  used_in: [outline]
+  value: -3295000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights (nine-months column)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: SI 431 (1,257) (1,722) (3,295) (4,182)
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+# ---------------------------------------------------------------- 8. Our own sums (kind: own; worked again by research/own_sums.py)
+- id: c62
+  fact: OURS - IPO raise including the extra shares, gross - 638,888,888 shares x 135 dollars = about 86.25 billion.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c37 * 135
+  value: 86249999880
+  unit: USD
+  as_of: '2026-06-15'
+  note: '135 is the price per share in c36 and c37. Settles the gate-1 report''s "75 vs 85": 75.0bn = base deal (c36); 86.25bn = with all extra shares (gross); 85.675bn = net cash received (c38).'
+- id: c63
+  fact: OURS - total bonds sold 26 June 2026 = 25.0 billion dollars.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c45 + c46
+  value: 25000000000
+  unit: USD
+  as_of: '2026-06-26'
+- id: c64
+  fact: OURS - Starlink's share of Q3 2026 revenue = 5,248 / 14,575 = 36%.
+  says: ["Starlink brought in more than a third"]
+  used_in: [script]
+  kind: own
+  calc: c53 / c51
+  value: 0.3601
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+- id: c65
+  fact: OURS - AI (SI) share of Q3 2026 revenue = 7,560 / 14,575 = 52%; rockets (Space) 1,767 / 14,575 = 12%.
+  says: ["the rockets brought in about one dollar in every eight", "the AI business about half"]
+  used_in: [script]
+  kind: own
+  calc: c54 / c51
+  value: 0.5187
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+- id: c66
+  fact: OURS - who paid for what, nine months 2026 - Starlink's operating income 5.211bn against the combined operating losses of rockets and AI, 1.211 + 3.295 = 4.506bn; what was left is the group's 705m.
+  says: ["which left a small operating profit of 705 million dollars", "Over the first nine months of 2026, we added up what each business made or lost"]
+  used_in: [script]
+  kind: own
+  calc: c59 + c60 + c61
+  value: 705000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: Equals the reported nine-month total (c58 quote, 4th column), so the arithmetic is checked against the filing. Operating income only; it is not cash (see c70-c72).
+- id: c67
+  fact: OURS - Starlink's share of 2025 revenue (recast group) = 11,387 / 18,674 = 61%.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c29 / c24
+  value: 0.6098
+  unit: fraction
+  as_of: '2025-12-31'
+- id: c68
+  fact: OURS - Starlink revenue grew about 2.9 times from 2023 to 2025 (3.869bn to 11.387bn); group revenue about 1.8 times (10.387bn to 18.674bn).
+  says: ["Its sales almost tripled in two years"]
+  used_in: [script]
+  kind: own
+  calc: c29 / c30
+  value: 2.943
+  unit: times
+  as_of: '2025-12-31'
+- id: c69
+  fact: OURS - group revenue 2023 to 2025, times.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c24 / c25
+  value: 1.798
+  unit: times
+  as_of: '2025-12-31'
+- id: c70
+  fact: Q3 2026 capital spending by segment - Space 1.606bn, Connectivity 1.543bn, SI 16.444bn; total 19.593bn.
+  says: []
+  used_in: [outline]
+  value: 16444000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights (Capex)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: SI 16,444 15,828 4,760 39,995 8,077 Total $19,593 $18,369 $6,880 $48,069 $13,846
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Value = SI Q3 2026. Space row: "Capex Space $1,606 $1,174 $1,113 $3,832 $2,818".'
+- id: c71
+  fact: Q3 2026 total capital spending.
+  says: ["In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites", "In the third quarter alone, SpaceX spent 19.6 billion dollars on building"]
+  used_in: [script]
+  value: 19593000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Third Quarter Financial Highlights (Capex)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Total $19,593 $18,369 $6,880 $48,069 $13,846
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+- id: c72
+  fact: OURS - AI's share of Q3 2026 capital spending = 16,444 / 19,593 = 84%.
+  says: ["Most of that building was for AI"]
+  used_in: [script]
+  kind: own
+  calc: c70 / c71
+  value: 0.8393
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+- id: c73
+  fact: OURS - in Q3 2026 the AI segment spent about 2.18 dollars on building (capex) for every dollar of AI revenue (16,444 / 7,560).
+  says: ["SpaceX spent about 2 dollars and 18 cents building for the AI business"]
+  used_in: [script]
+  kind: own
+  calc: c70 / c54
+  value: 2.175
+  unit: USD capex per USD revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: Starlink in the same quarter, 1,543 / 5,248 = 0.29; rockets 1,606 / 1,767 = 0.91 (own_sums.py prints all three).
+- id: c74
+  fact: Operating cash flow - first half 2026 3.466bn (10-Q Q2); nine months 13.097bn (10-Q Q3).
+  says: []
+  used_in: [outline]
+  value: 13097000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Consolidated Statements of Cash Flows (nine months); also 10-Q filed 22 Oct 2026
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Net cash provided by operating activities $13,097 $4,120
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+- id: c75
+  fact: Operating cash flow, six months to 30 Jun 2026.
+  says: []
+  used_in: [outline]
+  value: 3466000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-26-052535), Statements of Cash Flows
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm
+  kind: primary
+  quote: Net cash provided by operating activities $ 3,466 $ 351
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-08-04-10q-q2.txt
+- id: c76
+  fact: OURS - Q3 2026 operating cash flow = 13,097 - 3,466 = 9.631bn.
+  says: ["Its operations brought in 9.6 billion dollars of cash, after paying its running costs"]
+  used_in: [script]
+  kind: own
+  calc: c74 - c75
+  value: 9631000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+- id: c77
+  fact: OURS - Q3 2026 cash from operations minus capital spending = 9.631 - 19.593 = about -9.96bn (a gap filled from the IPO and bond money).
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c76 - c71
+  value: -9962000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Our own "free cash flow" style sum: not a company figure; say "our arithmetic". Capex here is the segment capex total (c71), which equals the cash-flow line "Purchases of property, plant, and equipment" for Q3 (48,069 - 28,476 = 19,593).'
+- id: c78
+  fact: Cash and cash equivalents 93.522bn plus marketable securities 6.487bn at 30 Jun 2026.
+  says: ["About 93.5 billion of that was cash or close to it"]
+  used_in: [script]
+  value: 93522000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Jun 2026, Condensed Consolidated Balance Sheets
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm
+  kind: primary
+  quote: Cash and cash equivalents $ 93,522 $ 24,747 Marketable securities 6,487
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-08-04-10q-q2.txt
+- id: c79
+  fact: Marketable securities at 30 Jun 2026.
+  says: []
+  used_in: [outline]
+  value: 6487000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Jun 2026, Condensed Consolidated Balance Sheets
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm
+  kind: primary
+  quote: Marketable securities 6,487
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-08-04-10q-q2.txt
+- id: c80
+  fact: Cash and cash equivalents 51.294bn plus marketable securities 38.561bn at 30 Sep 2026.
+  says: []
+  used_in: [outline]
+  value: 51294000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Consolidated Balance Sheets
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Cash and cash equivalents $51,294 $24,747 Marketable securities 38,561
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Never say "cash fell from 93.5 to 51.3 billion" alone: 38.6bn moved into marketable securities (N7). Use c82.'
+- id: c81
+  fact: Marketable securities at 30 Sep 2026.
+  says: []
+  used_in: [outline]
+  value: 38561000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Consolidated Balance Sheets
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Marketable securities 38,561
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+- id: c82
+  fact: OURS - cash plus marketable securities fell by about 10.15bn in Q3 2026 (100.009bn to 89.855bn).
+  says: ["its cash and the money it had lent to governments fell by about as much"]
+  used_in: [script]
+  kind: own
+  calc: (c80 + c81) - (c78 + c79)
+  value: -10154000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: "The CFO's Q2 words agree with the starting point (\"We ended the second quarter with $100 billion of cash, cash equivalents, and marketable securities\", Q2 release). Draft 3y \"its cash and the money it had lent to governments\": cash and cash equivalents plus marketable securities, which at 30 Sep 2026 were 38,487m government and 74m corporate debt (c155) - \"governments\" covers all but 0.2% of the securities."
+- id: c83
+  fact: Backlog (work contracted, not yet done) - 28.377bn at 31 Dec 2025, 47.461bn at 30 Jun 2026, 62.959bn at 30 Sep 2026; about 67% expected within a year.
+  says: ["to 63 billion nine months later", "About two thirds of it, SpaceX expects, will count as sales within twelve months", "Backlog means work customers have signed up for, and sometimes already paid for, that it has not yet done"]
+  used_in: [script]
+  value: 62959000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, Notes (Backlog)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Backlog totaled $62,959 million as of September 30, 2026, of which $17,520 million was recognized as deferred revenue at September 30, 2026. Approximately 67% is expected to be recognized within one year
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+- id: c84
+  fact: Backlog at 31 Dec 2025 (for c85).
+  says: ["This backlog grew from 28.4 billion dollars at the end of 2025"]
+  used_in: [script]
+  value: 28377000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Notes to the financial statements (Backlog)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Backlog totaled $28,377 million as of December 31, 2025
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c85
+  fact: OURS - backlog grew about 2.2 times in nine months (28.4bn to 63.0bn).
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c83 / c84
+  value: 2.219
+  unit: times
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+- id: c86
+  fact: Starlink consumer subscribers 13.6 million at 30 Sep 2026 (7.2 million a year earlier); consumer ARPU 69 dollars a month (83 a year earlier).
+  says: ["while Starlink kept adding consumer subscribers"]
+  used_in: [script]
+  value: 13600000
+  unit: subscribers
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Connectivity Segment Operating and Financial Data
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: As of September 30, 2026, reached 13.6 million Starlink consumer subscribers, up 1.6 million sequentially driven by growth in developed markets
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: '"Consumer subscribers" excludes enterprise and government contracts (release Note 2). Table: "Starlink consumer subscribers (# in millions, as of period end) 13.6 12.0 7.2"; ARPU "$69 $66 $83". Revenue per user fell while users grew: say both.'
+- id: c87
+  fact: Starship Flight 14 in Q3 2026 was the first orbital Starship flight and first revenue-generating Starship mission, carrying 26 Starlink V3 satellites (about 10x a Falcon 9 Starlink launch's downlink capacity).
+  says: ["Starship made its first orbital flight in the third quarter of 2026, carrying 26 Starlink satellites of a new generation", "According to SpaceX, that was also Starship's first mission to bring in revenue", "All of it went into a rocket that had not yet flown a mission that brought in revenue"]
+  used_in: [script]
+  value: 26
+  unit: satellites
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Space Business Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Completed Starship Flight 14, our first orbital Starship flight, delivering 26 Starlink V3 satellites to our broadband constellation, representing approximately 10x the downlink capacity added by a Falcon 9 Starlink launch
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  note: 'First paying mission: release headline bullet "Successfully launched our first revenue-generating Starship mission, delivering 26 Starlink V3 satellites". The release does not give Flight 14''s date. The prospectus (Jun 2026) had said "We expect Starship to commence payload delivery to orbit in the second half of 2026" - both facts may be stated side by side (N13).'
+- id: c88
+  fact: Plan - Starship V3 designed to carry 100 metric tons to orbit fully reused; aim to cut the cost to orbit by 99% or more versus the historical average.
+  says: []
+  used_in: [outline]
+  value: 100
+  unit: metric tons
+  as_of: '2026-06-11'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Starship V3 is designed to deliver 100 metric tons to Earth’s orbit in a fully reusable configuration
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Same summary: "we aim to reduce the cost to reach orbit by 99% or more relative to the historical average launch cost". An aim, not a result.'
+- id: c89
+  fact: Plan - Starlink V3 satellites designed for 1 Tbps downlink each; up to 60 per Starship launch.
+  says: ["Each Starship launch, SpaceX expects, will carry up to 60 of those satellites"]
+  used_in: [script]
+  value: 60
+  unit: satellites per launch
+  as_of: '2026-06-11'
+  source: SpaceX 424B4, Prospectus Summary (Starlink Consumer Broadband)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: We expect that a single Starship launch will be capable of deploying up to 60 V3 satellites to LEO
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c90
+  fact: Plan - orbital AI compute satellites "as early as 2028" (company's expectation).
+  says: ["We expect to begin deploying our orbital AI compute satellites as early as 2028"]
+  used_in: [script]
+  as_of: '2028-01-01'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: We expect to begin deploying our orbital AI compute satellites as early as 2028.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c91
+  fact: Plan - Starbase, Louisiana, a new spaceport for thousands of Starship flights a year, first launch targeted for 2029.
+  says: ["SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029"]
+  used_in: [script]
+  as_of: '2029-01-01'
+  source: SpaceX Q3 2026 results release, Space Business Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Announced the planned development of Starbase, Louisiana, our next-generation spaceport designed to support thousands of Starship flights a year, with the first launch targeted for 2029
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+- id: c92
+  fact: Terafab - SpaceX chip plant in Grimes County, Texas; first phase a capital investment of more than 16.8 billion dollars and 3,000 new jobs; 100-million-square-foot facility; 30 million dollar Texas Enterprise Fund grant (announced 6 Aug 2026).
+  says: ["In August 2026, Texas announced its first phase, a project of more than 16.8 billion dollars"]
+  used_in: [script]
+  value: 16800000000
+  unit: USD
+  as_of: '2026-08-06'
+  source: Office of the Texas Governor, "Governor Abbott Announces SpaceX Expansion In Grimes County", 6 Aug 2026
+  url: https://gov.texas.gov/news/post/governor-abbott-announces-spacex-expansion-in-grimes-county
+  kind: primary
+  quote: The first phase of the Terafab project represents a capital investment of more than $16.8 billion and will create 3,000 new jobs.
+  retrieved: '2026-12-17'
+  saved: research/sources/texas-governor-2026-spacex-grimes-county.txt
+  note: 'A state government release (primary for the grant and the announced figure; the figure is SpaceX''s plan, "more than"). No SpaceX SEC filing we read gives the dollar amount or Grimes County; the prospectus describes Terafab "together with Tesla" and says Intel joined in April 2026, with projects "not yet determined". Say "Texas announced".'
+- id: c93
+  fact: Terafab in the prospectus - a chip manufacturing initiative with Tesla (Intel joined April 2026), aiming at a facility "capable of producing 1 terawatt per year of compute hardware".
+  says: []
+  used_in: [outline]
+  as_of: '2026-06-11'
+  source: SpaceX 424B4, Business
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: through our Terafab initiative together with Tesla to build a manufacturing facility capable of producing 1 terawatt per year of compute hardware
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c94
+  fact: Nameplate AI compute 1.7 GW at 30 Sep 2026 (1.4 GW at 30 Jun; 0.6 GW a year earlier), building COLOSSUS II.
+  says: ["SpaceX reported 1.7 gigawatts of computing capacity by the end of September 2026, up from 0.6 gigawatts a year earlier"]
+  used_in: [script]
+  value: 1.7
+  unit: GW
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, SI Business Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Expanded nameplate compute to 1.7 GW as of September 30, 2026, up from 1.4 GW as of June 30, 2026 and 0.6 GW as of September 30, 2025
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+- id: c95
+  fact: Starlink Mobile - agreement on 8 Oct 2026 to buy up to 14 MHz of paired 800 MHz spectrum licences across the US; expected to close in the first half of 2027.
+  says: ["during 2027, SpaceX plans to close two purchases of airwaves", "the radio frequencies its satellites need to reach ordinary phones"]
+  used_in: [script]
+  as_of: '2026-10-08'
+  source: SpaceX Q3 2026 results release, Other Key Business Developments
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: On October 8, 2026, SpaceX entered into an agreement to acquire a nationwide low-band spectrum license portfolio of up to 14 megahertz of paired spectrum in the 800 MHz band.
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-06-30'
+  note: "Draft 3x gloss \"Those are the radio frequencies its satellites need to reach ordinary phones\": the release (saved line 506) says the 800 MHz licences are \"to advance our Starlink Mobile strategy\"; the 424B4 defines spectrum as \"the range of electromagnetic frequencies used for wireless communication\" (line 503), says Starlink Mobile depends \"on access to radio frequency spectrum\" (lines 1131-1132) and is \"cellular connectivity directly to everyday smartphones\" (line 515). Our plain words, never quoted."
+- id: c96
+  fact: Q2 2026 - cloud services agreements worth 14.1bn of contracted sales; over 6bn of multi-year US government Starshield contracts.
+  says: []
+  used_in: [outline]
+  value: 14100000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Q2 2026 results release (Ex. 99.1 to 8-K of 4 Aug 2026, accession 0001628280-26-052515)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052515/earningsreleaseq22608042.htm
+  kind: primary
+  quote: Closed multiple industry-leading Cloud Services Agreements resulting in $14.1 billion of contracted sales
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-08-04-ex99-1-q2-release.txt
+  note: '"industry-leading" is the company''s word. Starshield: "Awarded over $6 billion in multi-year U.S. government contracts for Starshield".'
+- id: c97
+  fact: Q3 2026 Space - 12 customer launches and 23 internal (35 in all) in the quarter; NASA Roman Space Telescope launched; new orders incl. 3 NASA crew missions and 18 national security launches.
+  says: ["SpaceX made 35 launches in the third quarter of 2026, down from 44 in the same quarter of 2025"]
+  used_in: [script]
+  value: 35
+  unit: launches
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release, Space Business Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Grew our customer launch pipeline, including signing three additional NASA ISS Crew missions, 18 National Security Space Launch missions
+  retrieved: '2026-12-17'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Launch table: "Total launches (#) 35 38 44 113 128" - fewer launches than a year earlier (44). The 10-Q counts 33 Falcon + 2 Starship in the quarter.'
+# ---------------------------------------------------------------- 11. Revenue-growth thread (added 18 Dec 2026 for the outline: nine months 2026 vs 2025, 2023-2025 growth, AI revenue 2023-2024)
+- id: c98
+  fact: 'Group revenue, nine months to 30 Sep 2026: 27.083bn dollars.'
+  says: ["Over the first three quarters of 2026, sales almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion"]
+  used_in: [script]
+  value: 27083000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Condensed Consolidated Statements of Operations
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Revenue $ 14,575 $ 5,576 $ 27,083 $ 13,714
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (Statements of Operations).'
+- id: c99
+  fact: 'Group revenue, nine months to 30 Sep 2025: 13.714bn dollars (recast, includes xAI and X).'
+  says: ["from 13.7 billion dollars"]
+  used_in: [script]
+  value: 13714000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Condensed Consolidated Statements of Operations
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Revenue $ 14,575 $ 5,576 $ 27,083 $ 13,714
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (Statements of Operations).'
+- id: c100
+  fact: Space (rockets) revenue, nine months to 30 Sep 2026.
+  says: []
+  used_in: [outline]
+  value: 3348000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Space 1,767 1,666 3,348 3,277
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c101
+  fact: Space (rockets) revenue, nine months to 30 Sep 2025.
+  says: []
+  used_in: [outline]
+  value: 3277000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Space 1,767 1,666 3,348 3,277
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c102
+  fact: Connectivity (Starlink) revenue, nine months to 30 Sep 2026.
+  says: []
+  used_in: [outline]
+  value: 12796000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Connectivity 5,248 3,097 12,796 8,159
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c103
+  fact: Connectivity (Starlink) revenue, nine months to 30 Sep 2025.
+  says: []
+  used_in: [outline]
+  value: 8159000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Connectivity 5,248 3,097 12,796 8,159
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c104
+  fact: SI (AI) revenue, nine months to 30 Sep 2026.
+  says: []
+  used_in: [outline]
+  value: 10939000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: SI 7,560 813 10,939 2,278
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c105
+  fact: SI (AI) revenue, nine months to 30 Sep 2025.
+  says: []
+  used_in: [outline]
+  value: 2278000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, revenue by segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: SI 7,560 813 10,939 2,278
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Columns: Q3 2026, Q3 2025, nine months 2026, nine months 2025 (revenue by segment note).'
+- id: c106
+  fact: 'Capital spending (purchases of property, plant and equipment), nine months to 30 Sep 2026: 48.069bn.'
+  says: []
+  used_in: [outline]
+  value: 48069000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Condensed Consolidated Statements of Cash Flows
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: (48,069) (13,846)
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Row "Purchases of property, plant, and equipment", columns nine months 2026, nine months 2025 (Statements of Cash Flows). Segment capex totals agree (Q3 release: $48,069 / $13,846).'
+- id: c107
+  fact: 'Capital spending, nine months to 30 Sep 2025: 13.846bn.'
+  says: []
+  used_in: [outline]
+  value: 13846000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Condensed Consolidated Statements of Cash Flows
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: (48,069) (13,846)
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Row "Purchases of property, plant, and equipment", columns nine months 2026, nine months 2025 (Statements of Cash Flows). Segment capex totals agree (Q3 release: $48,069 / $13,846).'
+- id: c108
+  fact: 'AI segment (xAI and X) revenue 2024: 2.620bn.'
+  says: []
+  used_in: [outline]
+  value: 2620000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, MD&A, AI segment 2024 vs 2023 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $2,620 $2,961 $(341) (11.5)%
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: AI segment table, 2024 vs 2023 (columns 2024, 2023, change, % change). AI revenue FELL 11.5% in 2024.
+- id: c109
+  fact: 'AI segment (xAI and X) revenue 2023: 2.961bn.'
+  says: []
+  used_in: [outline]
+  value: 2961000000
+  unit: USD
+  as_of: '2023-12-31'
+  source: SpaceX 424B4, MD&A, AI segment 2024 vs 2023 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $2,620 $2,961 $(341) (11.5)%
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: AI segment table, 2024 vs 2023 (columns 2024, 2023, change, % change). AI revenue FELL 11.5% in 2024.
+- id: c110
+  fact: 'Group revenue 2024 (recast): 14.015bn.'
+  says: []
+  used_in: [outline]
+  value: 14015000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, Consolidated Statements of Operations
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $18,674 $14,015 $10,387
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: Columns 2025, 2024, 2023.
+- id: c111
+  fact: 'AI segment revenue 2025: 3.201bn.'
+  says: []
+  used_in: [outline]
+  value: 3201000000
+  unit: USD
+  as_of: '2025-12-31'
+  source: SpaceX 424B4, Prospectus Summary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: In 2025, our AI segment generated revenue of $3,201 million
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+- id: c112
+  fact: OURS - group revenue growth per year 2023-2025 (compound) = (18.674 / 10.387) ** 0.5 - 1 = 34.1% a year.
+  says: ["by our arithmetic, SpaceX's sales grew by about 34 percent a year from 2023 to 2025"]
+  used_in: [script]
+  kind: own
+  calc: (c24 / c25) ** (1 / 2) - 1
+  value: 0.3408
+  unit: fraction a year
+  as_of: '2025-12-31'
+  note: 'Agrees with the outline (34.1%). Year by year: c113, c114. Recast group incl. xAI and X.'
+- id: c113
+  fact: OURS - group revenue growth 2024 = 14.015 / 10.387 - 1 = 34.9%.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c110 / c25 - 1
+  value: 0.3493
+  unit: fraction
+  as_of: '2024-12-31'
+  note: The prospectus states 34.9% itself (2024 vs 2023 table).
+- id: c114
+  fact: OURS - group revenue growth 2025 = 18.674 / 14.015 - 1 = 33.2%.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c24 / c110 - 1
+  value: 0.3324
+  unit: fraction
+  as_of: '2025-12-31'
+  note: The prospectus states 33.2% itself.
+- id: c115
+  fact: OURS - group revenue, nine months 2026 vs 2025 = 27.083 / 13.714 - 1 = +97.5% (about double).
+  says: ["sales almost doubled"]
+  used_in: [script]
+  kind: own
+  calc: c98 / c99 - 1
+  value: 0.9748
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: Agrees with the outline (+97%).
+- id: c116
+  fact: OURS - Space revenue, nine months 2026 vs 2025 = +2.2%.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c100 / c101 - 1
+  value: 0.0217
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 10-Q states 2.2%.
+- id: c117
+  fact: OURS - Starlink revenue, nine months 2026 vs 2025 = +56.8%.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c102 / c103 - 1
+  value: 0.5683
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 10-Q states 56.8%.
+- id: c118
+  fact: OURS - AI (SI) revenue, nine months 2026 vs 2025 = +380% (4.8 times).
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c104 / c105 - 1
+  value: 3.802
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 10-Q states 380.2%. Includes Cursor from 14 Aug ($608m).
+- id: c119
+  fact: OURS - capital spending, nine months 2026 vs 2025 = 48.069 / 13.846 = 3.47 times.
+  says: ["Spending on building grew much faster"]
+  used_in: [script]
+  kind: own
+  calc: c106 / c107
+  value: 3.472
+  unit: times
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Outline says 3.5x: agrees (3.47 rounds to 3.5).'
+- id: c120
+  fact: OURS - AI revenue 2025 vs 2023 = 3.201 / 2.961 - 1 = +8.1% over two years (it fell 11.5% in 2024 first).
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c111 / c109 - 1
+  value: 0.0811
+  unit: fraction
+  as_of: '2025-12-31'
+
+# ---------------------------------------------------------------- 12. Rows for script draft 1 (18 Dec 2026): sizes of losses, so a spoken positive number can match
+- id: c121
+  fact: AI segment loss from operations in 2025, as a size (6.355bn dollars); the loss itself is c31.
+  says: ["Overall, that business lost 6.4 billion dollars on its operations"]
+  used_in: [script]
+  kind: own
+  calc: -1 * c31
+  value: 6355000000
+  unit: USD
+  as_of: '2025-12-31'
+  note: Sign flip only; the source, quote and saved copy are c31's (SpaceX 424B4, Prospectus Summary).
+- id: c122
+  fact: OURS - Q3 2026 capital spending minus operating cash flow = 19.593 - 9.631 = 9.962bn (the size of c77's gap).
+  says: ["By our arithmetic, building ran about 10 billion dollars ahead of that cash", "With building now running ahead of the cash the business itself produces"]
+  used_in: [script]
+  kind: own
+  calc: c71 - c76
+  value: 9962000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: Spoken as "about 10 billion dollars ahead"; inputs c71 (Q3 release) and c76 (ours, from c74 and c75, the 10-Qs).
+
+# ---------------------------------------------------------------- 13. Who paid first (18 Dec 2026, after the draft 1b fact review: "first it was NASA" is not supported)
+- id: c123
+  fact: NASA's own history says Musk used his own resources and led private funding rounds through Silicon Valley contacts to go ahead with the COTS agreement. No amounts or dates are given.
+  says: ["First it was its founder and private investors", "some of it Musk's own"]
+  used_in: [script]
+  as_of: '2009-03-31'
+  source: NASA, NASA/SP-2014-617 (2014), chapter 5, Financial Milestones
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: In addition to his own resources, Musk was able to turn to his network of colleagues in Silicon Valley to lead the subsequent rounds of financing that made it possible to forge ahead with the COTS agreement.
+  retrieved: '2026-12-18'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: 'No primary source we hold gives the amount of Musk''s own money or its date (the prospectus says nothing on early funding). Say "his own money and private investors", never a figure.'
+- id: c124
+  fact: Under COTS SpaceX financed about 454 million dollars of its own, over half the total, against NASA's 396 million (c11).
+  says: ["in the end SpaceX put in over half of the total itself"]
+  used_in: [script]
+  value: 454000000
+  unit: USD
+  as_of: '2012-05-31'
+  source: NASA/SP-2014-617 (2014), chapter 5
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: While the COTS office distributed a total of $396 million to the company (the original $278 million agreement plus $118 million in augmentation funds), SpaceX financed approximately $454 million, over half of the total amount, to make the program a success.
+  retrieved: '2026-12-18'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: '"SpaceX financed" does not say from whom (Musk, investors, launch customers): keep "SpaceX put in".'
+- id: c125
+  fact: OURS - SpaceX's share of the COTS development money = 454 / (454 + 396) = 53%.
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c124 / (c124 + c11)
+  value: 0.5341
+  unit: fraction
+  as_of: '2012-05-31'
+  note: NASA's own words agree ("over half of the total amount").
+- id: c126
+  fact: Some of the early COTS milestones were financial (NASA placed them early in the programme) - by March 2009 SpaceX had met three financial milestones proving it could contribute its promised share of the money needed to finish developing Falcon 9 and Dragon. The book gives no order of the milestones, so never "first".
+  says: ["The milestone money helped pay for the Falcon 9 rocket and the Dragon capsule", "some of them were proof that SpaceX could raise its own part of the cost"]
+  used_in: [script]
+  as_of: '2009-03-31'
+  source: NASA/SP-2014-617 (2014), chapter 5, Financial Milestones
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: By March 2009, SpaceX had completed the three financial milestones that proved the company could contribute its promised share of the funding needed to finish development of the Falcon 9 and Dragon vehicles.
+  retrieved: '2026-12-18'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: 'Same chapter, why: "NASA placed these financial markers early in the program to allow the space agency to exit the agreement early". So "paid only when something worked" is wrong; "paid as each agreed milestone was completed" is right (c10''s words). "early", never "first" (fact reviews of drafts 3o round 20, finding 3, and 3q round 21, finding 11): the book calls the early benchmarks "financing rounds and design reviews" (saved file lines 5574-5576), sets "the first SpaceX System Requirements Review" for early December 2006 (lines 7953-7954) and has the financial milestones done only "By March 2009" (line 5402), so it gives no order.'
+- id: c127
+  fact: Other COTS milestones were paper reviews (requirements, design, readiness) and tests, steps on the way to three demonstration missions.
+  says: []
+  used_in: [outline]
+  as_of: '2012-05-31'
+  source: NASA/SP-2014-617 (2014), chapter 5, Technical Milestones
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: Paper-based milestones (System Requirements Reviews, Preliminary Design Reviews, Critical Design Reviews, and Demonstrated Readiness Reviews) and other technical milestones (for example engine tests and a cargo integration demonstration) took place as intermediate steps to the three primary COTS demonstration missions.
+  retrieved: '2026-12-18'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+- id: c128
+  fact: The COTS agreement ran six years; 18 milestones were added with the 118 million dollars of extra funds; the demonstration flights were C1 on 8 Dec 2010 and the final one (C2+) 22-31 May 2012. NASA's milestone money therefore did not stop in 2008.
+  says: []
+  used_in: [outline]
+  as_of: '2012-05-31'
+  source: NASA/SP-2014-617 (2014), chapters 5 and 6, and its timeline
+  url: https://www.nasa.gov/sites/default/files/files/SP-2014-617.pdf
+  kind: primary
+  quote: Eighteen milestones were added to the SpaceX Space Act Agreement
+  retrieved: '2026-12-18'
+  saved: research/sources/nasa-sp-2014-617-cots.txt
+  note: 'Same book: "The C1 mission on December 8, 2010, tested the Dragon''s ability to be launched, maneuver in orbit, reenter, and be recovered"; timeline "5/22/2012 – 5/31/2012 SpaceX C2+ final COTS demonstration mission"; "Over the six-year course of the company''s Space Act Agreement, NASA contributed both financial and technical assistance". The book gives no year-by-year payment schedule: say "through 2012", not exact payment dates.'
+- id: c129
+  fact: SpaceX filed notices of private (Regulation D) share sales with the SEC from August 2002 - five months after it was incorporated (c01), four years before the first funded agreements of NASA's COTS competition (c09) - and again in 2005, 2007 and August 2008. They are paper filings; their contents (amounts, buyers) are not online.
+  says: ["Before any NASA money, there was private money", "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money privately, from investors rather than the public"]
+  used_in: [script]
+  as_of: '2002-08-19'
+  source: SEC EDGAR filing list for Space Exploration Technologies Corp (CIK 1181412), REGDEX filings
+  url: https://data.sec.gov/submissions/CIK0001181412.json
+  kind: primary
+  quote: 2002-08-19 | REGDEX | 9999999997-02-047442 | 9999999997-02-047442.paper | 06
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-edgar-regd-filing-list.txt
+  note: 'We hold only the notice''s line in the SEC''s index (saved file line 11); the paper itself is not online, so its amount, its buyers and the kind of security are unknown to us, not absent from it. Say "not online", never "no amount" or "no buyer named" (fact reviews of draft 3o, round 20, finding 4, and of 3q, round 21, findings 10 and 11). "Before any NASA money, there was private money" rests on NASA''s own history, that Musk founded SpaceX in 2002 "using his know-how and capital from a previous venture, PayPal" (NASA SP-2014-617, chapter 5; research/sources/nasa-sp-2014-617-cots.txt lines 4979-4983), so private money came with the founding; this notice (19 Aug 2002) is the first Regulation D notice in the index, four years before the first funded agreements of NASA''s COTS competition (18 Aug 2006, c09). c09 says "first" only of the COTS competition: never write "NASA''s first award".'
+- id: c130
+  fact: A 2009 SEC Form D shows a 60 million dollar private share offering, 15.025 million sold by its filing on 31 Mar 2009 (first sale 18 Mar 2009).
+  says: []
+  used_in: [outline]
+  value: 15025000
+  unit: USD
+  as_of: '2009-03-30'
+  source: SEC Form D, Space Exploration Technologies Corp, filed 31 Mar 2009, accession 0001181412-09-000003
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000118141209000003/primary_doc.xml
+  kind: primary
+  quote: 'totalAmountSold: 15025000'
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2009-03-31-form-d.txt
+  note: 'Same form: "totalOfferingAmount: 60000000". A 2010 Form D (filed 9 Nov 2010) shows $50.2m sold of $50.6m. Neither names the buyers.'
+- id: c131
+  fact: Starlink consumer revenue per user (ARPU) was 69 dollars a month in Q3 2026, up 5% from Q2 (66 dollars) but below 83 dollars a year earlier.
+  says: ["each one paid less on average than a year before"]
+  used_in: [script]
+  value: 69
+  unit: USD a month
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Connectivity Business Highlights and table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Starlink consumer monthly ARPU improved 5% sequentially to $69
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Table row: "Starlink consumer ARPU ($ per month) $69 $66 $83 $67 $84" (Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025). "Fell" is true only against a year earlier: say "lower than a year before".'
+- id: c132
+  fact: What the AI segment (xAI and X, acquired Feb 2026) sells, as the prospectus describes it - ads on its X platform, and "AI solutions and infrastructure" (subscriptions, data licensing, API access to Grok models), to consumers and businesses.
+  says:
+  - That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models.
+  used_in: [script]
+  value: null
+  unit: null
+  as_of: '2026-06-11'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; MD&A, Components of Results of Operations, Revenue - AI
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: AI segment generates revenue from (i) the sale of ad products displayed on its X platform, and (ii) providing AI solutions and infrastructure, which includes subscription-related offerings, data licensing arrangements, and API access to Grok models. Both services are offered to consumer and enterprise customers.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Quote checked word for word against the saved text (lines 5386-5388; only line breaks differ). as_of is the prospectus date (as c02), not 2025-12-31 as proposed - the segment was acquired in Feb 2026, so this describes it as filed. Definition in the same file (line 311): the AI segment "includes our AI compute, Grok, and X". No split of sales between advertising and the rest is spoken. Not spoken yet: when draft 3i speaks it, set says to the exact spoken words (proposed: "Its sales come from advertising on X, and from subscriptions, data deals and access to its Grok AI models") and used_in to [script]. Spoken in draft 3j, chapter 4, after "What made the difference was the AI business." ("That year" = 2025). Scope: the prospectus describes the business through 2025 only; by Q3 2026 most growth in AI (now SI) sales came from new cloud services agreements and Cursor (c54; Q3 release: "primarily driven by the activation of new cloud services agreements, the acquisition of Cursor, and increased Grok adoption"), so the sentence stays in the past and tied to 2025.'
+# ---------------------------------------------------------------- 12. R14 coverage (added 18 Dec 2026 by the source-researcher from audits/2026-12-18_r14_coverage.md): revenue lines, plans, investments and partnerships
+# Q3 2026 revenue lines are the 10-Q's Note 3 table "Revenue disaggregated by type and segment" (millions of dollars; columns: Q3 2026, Q3 2025, 9M 2026, 9M 2025).
+# The six lines (c133-c136, c138, c139) add up to total revenue 14,575 (c51): 1,130 + 637 + 3,121 + 2,127 + 538 + 7,022.
+- id: c133
+  fact: Space segment line "Launch Services" (Falcon 9 and Falcon Heavy launches for commercial and government customers) brought in 1.130bn dollars in Q3 2026 (1.000bn a year earlier).
+  says: ["Those sales came from launches"]
+  used_in: [script]
+  value: 1130000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Note 3 - Revenue, Revenue disaggregated by type and segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Launch Services $ 1,130 $ 1,000 $ 2,108 $ 2,056
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line is (424B4, Revenue - Space): "(i) Launch Services for the deployment of payloads to their intended orbits for both commercial and government customers utilizing Falcon 9 and Falcon Heavy".'
+- id: c134
+  fact: Space segment line "Launch & Development" (spacecraft and launch and mission services for government agency space programmes, using Falcon, Starship and Dragon) brought in 637 million dollars in Q3 2026 (666m a year earlier).
+  says: ["and government space programmes"]
+  used_in: [script]
+  value: 637000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Note 3 - Revenue, Revenue disaggregated by type and segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Launch & Development 637 666 1,240 1,221
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line is (424B4, Revenue - Space): "(ii) Launch and Development for the development of spacecraft and provision of launch and mission services for government agency space programs utilizing Falcon 9, Falcon Heavy, Starship, and Dragon". The filing says "government agency space programs"; it does not say NASA alone.'
+- id: c135
+  fact: Connectivity (Starlink) line "Consumer" - monthly subscriptions from households and other consumer plans - brought in 3.121bn dollars in Q3 2026 (1.986bn a year earlier).
+  says: []
+  used_in: [outline]
+  value: 3121000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Note 3 - Revenue, Revenue disaggregated by type and segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Consumer 3,121 1,986 7,754 5,198
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). Scope (Q3 release definitions): consumer subscribers "includes both personal (e.g., residential and roam) and business (e.g., local priority and global priority) subscription plans" - so "households" alone is narrower than the line; say "consumer subscriptions" or "mostly households" only with that caveat.'
+- id: c136
+  fact: Connectivity (Starlink) line "Enterprise & Government", which includes Starlink Mobile (phone service through carriers), brought in 2.127bn dollars in Q3 2026 (1.111bn a year earlier).
+  says: []
+  used_in: [outline]
+  value: 2127000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Note 3 - Revenue, Revenue disaggregated by type and segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Enterprise & Government(1) 2,127 1,111 5,042 2,961
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). Footnote (1) in the same table: "Enterprise & Government revenue includes revenue from Starlink Mobile service offerings." Who it covers (Q3 release definitions): "managed enterprise and government customers with contracts in domains including aviation, maritime, land mobility, fixed sites, and government entities".'
+- id: c137
+  fact: Products revenue - all of it Connectivity, i.e. the Starlink Kit (dish and terminal) - was 771 million dollars in Q3 2026 (430m a year earlier). It is part of the Connectivity lines above, not a seventh line.
+  says: []
+  used_in: [outline]
+  value: 771000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Note 3 - Revenue, Revenue disaggregated by products and services
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Products $ 771 $ 430 $ 1,612 $ 1,185
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). Same note: "All products revenue is attributable to the Connectivity segment." What is sold (424B4, Revenue - Connectivity): "(ii) the sale of the Starlink Kit (inclusive of the terminal)". The 10-Q does not split the 771m between the Consumer and Enterprise & Government lines: never add it to them.'
+- id: c138
+  fact: SI (AI) segment line "Advertising" (ads on X) brought in 538 million dollars in Q3 2026 (454m a year earlier).
+  says: ["and from ads on X"]
+  used_in: [script]
+  value: 538000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Note 3 - Revenue, Revenue disaggregated by type and segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Advertising 538 454 1,248 1,323
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What it is: c132 ("the sale of ad products displayed on its X platform"). Nine-month advertising fell (1,323 to 1,248).'
+- id: c139
+  fact: SI (AI) segment line "SI Solutions & Infrastructure" (cloud computing for other AI firms, subscriptions, data licensing, Grok API access, and Cursor from 14 Aug 2026) brought in 7.022bn dollars in Q3 2026 (359m a year earlier).
+  says: ["ads on X and AI services"]
+  used_in: [script]
+  value: 7022000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Note 3 - Revenue, Revenue disaggregated by type and segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: SI Solutions & Infrastructure 7,022 359 9,691 955
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Table row, millions (Q3 2026, Q3 2025, 9M 2026, 9M 2025). What the line holds: c132 (subscriptions, data licensing, API access to Grok) plus cloud compute and Cursor; the drivers are c140. The 10-Q gives no split inside this line (cloud vs Cursor vs Grok): never put a figure on cloud alone. Spoken since script draft 3s (no figure) as "AI services": SI is the AI segment renamed (Note 1, line 503), and the 10-Q says the line is "providing SI solutions and infrastructure, which includes subscription-related offerings for Grok, Cursor, and X products, data licensing arrangements, and API access to Grok models, as well as the sale of cloud services" (saved file line 1537). The X subscriptions and data licensing in it are not AI services in the narrow sense; the plain word follows the segment''s own label.'
+- id: c140
+  fact: SpaceX's own reason for Q3 2026 AI (SI) sales growth - mainly new cloud services agreements coming into use, the Cursor acquisition, and more use of Grok. No figure.
+  says: ["SpaceX gives three main reasons", "It had started renting computing power to other companies, such as the AI firm Anthropic. More people were also using Grok, and it now owned Cursor"]
+  used_in: [script]
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), SI Business Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: SI revenues were $7.6 billion, up 195% sequentially and 830% year-over-year, primarily driven by the activation of new cloud services agreements, the acquisition of Cursor, and increased Grok adoption across enterprise customers and consumers
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'The Q3 release and the Q3 10-Q do not name the cloud customers. The counterparty named in a filing is Anthropic (c141, prospectus, May 2026). Saying "Anthropic among them" joins the two filings: true (the Anthropic agreements ramped from May-June 2026 and run to May 2029) but the Q3 documents do not say which agreements were "new" in Q3 - say "renting computing power to other AI companies, such as Anthropic", not "Anthropic drove the growth".'
+- id: c141
+  fact: In May 2026 SpaceX (through xAI) signed Cloud Services Agreements with Anthropic PBC giving it compute capacity at COLOSSUS and COLOSSUS II; Anthropic agreed to pay 1.25bn dollars a month through May 2029 (reduced fee during the May-June 2026 ramp); after the first three months either side may end the agreements on 90 days' notice.
+  says: ["the AI firm Anthropic", "Anthropic agreed to pay 1.25 billion dollars a month, though either side may end the deal after the first three months"]
+  used_in: [script]
+  value: 1250000000
+  unit: USD a month
+  as_of: '2026-05-03'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Business (compute infrastructure)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: in May 2026, we entered into Cloud Services Agreements with Anthropic PBC (“Anthropic”), an AI research and development public benefit corporation, with respect to access to compute capacity across COLOSSUS and COLOSSUS II.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  stale_after: '2027-01-15'
+  note: 'Same passage (424B4 lines 1185-1190): "Pursuant to these agreements, the customer has agreed to pay us $1.25 billion per month through May 2029, with capacity ramping in May and June 2026 at a reduced fee. After the initial three-month period, the agreements may be terminated by either party upon 90 days’ notice." Financial statements note (line 19197): "On May 3, 2026, the Company entered into a cloud services agreement with Anthropic PBC". Say it plainly and neutrally, with the notice term beside the money: the 1.25bn a month is not guaranteed to May 2029. Do not multiply it out to a contract total (the filing gives none and either side can end it). Disclosure for the fact-checker: this row was written by an Anthropic model; the wording is the filing''s own.'
+- id: c142
+  fact: EchoStar spectrum purchase (AWS-4, H-Block and AWS-3 licences for Starlink) - total price about 19.6bn dollars, about 11.1bn of it in SpaceX shares (about 261.8m Class A shares at a fixed 42.40 dollars) and up to 8.5bn by paying off EchoStar debt. Agreed 7 Sep 2025, amended 5 Nov 2025; FCC approved 12 May 2026; licences held in a trust since 22 May 2026.
+  says: ["Payment for one of them will be mostly in SpaceX shares rather than cash"]
+  used_in: [script]
+  value: 19600000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), MD&A, Material Cash Commitments - Spectrum Transaction
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: The total consideration for the acquisition of the Spectrum Licenses is approximately $19.6 billion, consisting of (i) approximately $11.1 billion in equity, payable through the issuance of approximately 261.8 million shares of the Company’s Class A common stock at a fixed value of $42.40 per share, and (ii) up to $8.5 billion related to the payoff of designated EchoStar debt, with any shortfall below $8.5 billion to be paid in cash.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: "Same 10-Q (Notes, Spectrum Transactions): \"On September 7, 2025, the Company entered into a License Purchase Agreement ... with Spectrum Business Trust 2025-1, a Nevada Business Trust (“Trust”) and EchoStar Corporation\"; \"The Spectrum Transaction was approved by the Federal Communications Commission (“FCC”) on May 12, 2026, and the Spectrum Transfer Closing occurred on May 22, 2026.\" Payments to the trust so far: 856m at 30 Sep 2026. Never speak \"19.6 billion\" next to the hook's capital-spending 19.6bn (c71): a different number with the same digits (story-editor audit). Closing date: c143. Draft 3x \"EchoStar, another holder of airwaves licences\": the 424B4 (saved line 2125) says SpaceX agreed \"with EchoStar to purchase its AWS-4 and H-block spectrum licenses\", so EchoStar held them. Our plain words."
+- id: c143
+  fact: SpaceX assumes the EchoStar spectrum purchase closes on 30 Nov 2027 (and in no case later than 30 Nov 2028, when it may owe 827m dollars more). A planning assumption in the filing, not a promise. Date row, no value.
+  says: ["And during 2027, SpaceX plans to close two purchases of airwaves"]
+  used_in: [script]
+  as_of: '2027-11-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), MD&A, Material Cash Commitments - Spectrum Transaction
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Total payments expected to be made under the Spectrum Credit Agreement are $1,241 million in 2026, of which $856 million was paid as of September 30, 2026, and $828 million in 2027, assuming an expected closing date of November 30, 2027.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-11-30'
+  note: 'Next sentence: "The Company may need to make additional payments totaling $827 million if the Spectrum Acquisition Closing occurs at November 30, 2028." The credit agreement runs "through at least November 30, 2027, but in no event later than November 30, 2028". Say "SpaceX expects it to close by the end of November 2027" or "by its own assumption"; the as_of is the assumed future date.'
+- id: c144
+  fact: Starlink sells to businesses ("Enterprise Solutions") across industries including construction, farming, retail, telecom, hospitality, aviation (airlines), maritime (ships) and land mobility; named customers include United Airlines, Carnival, Maersk and John Deere.
+  says: ["Besides homes, it sells to airlines, shipping firms, other businesses and governments"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Business, Connectivity, Enterprise Solutions
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: low-latency, reliable internet services to enterprise customers across industries including construction, agriculture, retail, telecom, hospitality, aviation, maritime, and land mobility.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'The sentence opens "We offer Starlink’s high-speed," (the saved text breaks "high-speed" across a line, so the quote starts after it). Same section (crosses a page break, so in the note): "Our enterprise customers include companies such as United Airlines, Carnival, Maersk, and John Deere, among others." Q3 release: "reaching over 3,800 aircraft equipped with Starlink as of" 30 Sep 2026 (line 502). Q2 release: "signed a major agreement with American Airlines". Size of the line: c136.'
+- id: c145
+  fact: Starlink sells to governments ("Government Solutions") - e.g. FEMA, NOAA, and the governments of the Philippines, Jamaica and Ecuador - and, separately, runs Starshield, a secure network built for US government and national security customers.
+  says: ["other businesses and governments", "It also runs a secure version, Starshield, for US national security"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Business, Connectivity, Government Solutions
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: For our government customers, we provide high-speed, resilient connectivity for public services, social impact, humanitarian efforts, and disaster response in even the most remote and challenging environments.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Same passage: "Separately with Starshield, we have leveraged our commercial LEO satellite constellation engineering learnings and operational experiences to develop a secure, dedicated satellite network designed specifically for United States Government customers and national security applications." Starshield contracts: c149.'
+- id: c146
+  fact: Starlink Mobile - satellite service to ordinary phones, sold through mobile carriers (T-Mobile in the US and about 30 operators on six continents); SpaceX charges the carriers a fixed fee or a fee per mobile user, usually passed on to the customer as an add-on.
+  says: ["reaches ordinary phones through carriers such as T-Mobile"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Business, Connectivity, Starlink Mobile
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: We partner with MNOs including major wireless carriers like T-Mobile in the United States, and other international operators including One NZ, Optus, Telstra, Rogers, KDDI, Salt, Entel, Kyivstar, and VMO2.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Same section: "We have partnerships with approximately 30 MNOs on six continents, covering an area that is home to approximately 1.9 billion people. We charge MNOs either a fixed fee or a per-mobile user fee-based amount, which is typically passed through to the customer via the carrier as an “add-on” feature." Plans (same section, development, no date): "We are developing more comprehensive satellite-to-mobile services, including broadband data and IoT connectivity". Revenue sits in c136 (footnote). MNO = mobile network operator.'
+- id: c147
+  fact: The lessor in the 51.3bn dollar GPU equipment lease of 1 Dec 2026 (c50) is "an entity managed by an affiliate of Apollo Global Management, Inc." (the commitment letter was announced 26 Oct 2026). Value-less; the amount is c50.
+  says: ["an Apollo-linked investor is buying the equipment"]
+  used_in: [script]
+  as_of: '2026-12-01'
+  source: SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm
+  kind: primary
+  quote: entered into a binding commitment letter to enter into a master finance lease with an entity managed by an affiliate of Apollo Global Management, Inc. (the “Lessor”). On December 1, 2026, the Company entered into the definitive Master Equipment Lease Agreement (the “Master Lease”) with the Lessor.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-12-04-8k.txt
+  note: "Screen wording that matches the filing: \"a fund managed by an Apollo affiliate\" or \"an Apollo-managed entity\". Do not say \"Apollo lent\" or \"Apollo bought the chips\": the lessor buys the equipment and leases it to SpaceX (finance lease). \"Since then\" in the script (draft 3r) follows \"by the end of September 2026\": the commitment letter came on 26 Oct 2026 (same 8-K, \"As previously announced on October 26, 2026\") and the Master Lease on 1 Dec 2026, both after 30 Sep 2026. Draft 3x \"the investment firm Apollo Global Management\": \"investment firm\" is our plain word for Apollo's own description, \"a high-growth, global alternative asset manager and a retirement services provider\" (row c171, Apollo 10-K for 2025). The SpaceX filings themselves only name it. Draft 3y \"an Apollo-linked investor is buying the equipment\": holds - the 8-K of 4 Dec says the Lessor is \"an entity managed by an affiliate of Apollo Global Management, Inc.\" and \"will acquire and lease to the Company\" the equipment (c50); the 26 Oct 8-K says \"an entity managed by Apollo Global Management, Inc.\". \"linked\" keeps that scope (managed by, not Apollo itself); never \"Apollo is buying\"."
+- id: c148
+  fact: Terafab - SpaceX announced a collaboration with Tesla in March 2026 (a general framework agreed), aiming long term at one terawatt of compute hardware a year; Intel joined in April 2026. Specific projects, timelines and spending are still to be negotiated (not yet determined).
+  says: ["SpaceX has a plan, called Terafab, to make chips with Tesla and Intel"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Prospectus Summary, Our Leading Capabilities, AI Compute Infrastructure (the quote) and Our AI Compute Infrastructure Advantage and Growth Strategy (the dates, in the note)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: The addition of Terafab, a chip manufacturing initiative with Tesla and Intel, aims to further extend our vertical integration to chip design and manufacturing to alleviate potential future chip shortages at SpaceX, optimize compute performance, and potentially reduce overall compute costs. In connection with such collaboration, we have agreed with Tesla on a general framework for the future development of Terafab. Any specific projects undertaken pursuant to this framework will be subject to separate negotiations and agreements (including any development timelines, milestones and capital expenditures) and have not yet been determined.
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: "Quote changed 19 Dec 2026 for script draft 3t: saved file lines 874-880, one passage with no page break, so the whole spoken sentence rests on the quote - \"a chip manufacturing initiative with Tesla and Intel\" (a plan to make chips, with Tesla and Intel; \"aims\"), \"have not yet been determined\" (no projects had been decided). \"When SpaceX sold its shares\" dates it to the prospectus of 11 Jun 2026 (as_of; the sale closed 15 Jun 2026, c37), hence \"had\". The dates on the card, from the same prospectus, lines 1027-1036, the row's quote until draft 3t - \"We announced a collaboration with Tesla in March 2026 to build the Terafab initiative with a long-term goal of producing one terawatt of compute hardware each year. In connection with such collaboration, we have agreed with Tesla on a general framework for the future development of Terafab. Intel joined the project in April 2026 and is expected to contribute its expertise in designing, fabricating, and packaging ultra-high performance chips to help Terafab scale.\" There the \"Any specific projects ...\" sentence crosses a page break (lines 1032-1036). Adds the partners and dates to c93 (c93 unchanged). A plan, not a built plant: on screen since draft 3t the kin TERAFAB: A CHIP PLAN WITH TESLA AND INTEL, JUN 2026 and the stamp NO PROJECTS DECIDED (JUN 2026) (never the older stamp NO PROJECTS DECIDED YET, which says it of today). Note corrected 19 Dec 2026 (fact review of draft 3u, finding 2: old card wording and line range). Since then, on 6 Aug 2026, Texas announced the first phase of the Terafab project in Grimes County (c92; the Texas Governor, not a SpaceX filing): never say the projects are undecided today. Draft 3y present tense \"SpaceX has a plan\": the Q3 10-Q (Oct 2026, saved line 159, forward-looking statements) still names Terafab, and Texas announced its first phase in Aug 2026 (c92)."
+- id: c149
+  fact: In Q2 2026 SpaceX was awarded over 6bn dollars of multi-year US government contracts for Starshield, mainly two big Space Force contracts for satellite communications and sensing constellations in low Earth orbit.
+  says: []
+  used_in: [outline]
+  value: 6000000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Q2 2026 results release (Ex. 99.1 to 8-K of 4 Aug 2026, accession 0001628280-26-052515), Connectivity Business Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052515/earningsreleaseq22608042.htm
+  kind: primary
+  quote: Awarded over $6 billion in multi-year U.S. government contracts for Starshield, our secure satellite network designed specifically for government customers and national security applications, primarily from two major Space Force contracts for LEO-based communications and sensing constellations
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-08-04-ex99-1-q2-release.txt
+  note: '"over" 6bn: say "more than 6 billion dollars". The value is a floor. Contract value over several years, not one quarter''s revenue. Was in c96''s note only; c96 unchanged.'
+- id: c150
+  fact: New launch orders signed in Q3 2026 - three more NASA crew missions to the space station, 18 National Security Space Launch missions, three commercial Starfall missions, and a contract to land a payload on the Moon with Starship. No values given.
+  says: ["Among its new orders in the third quarter was a contract to land cargo on the Moon with Starship"]
+  used_in: [script]
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1 to 8-K of 20 Oct 2026), Space Business Highlights
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Grew our customer launch pipeline, including signing three additional NASA ISS Crew missions, 18 National Security Space Launch missions, three commercial Starfall missions, as well as a contract to deliver a payload to the lunar surface with Starship
+  retrieved: '2026-12-18'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Full bullet; c97 quotes its first part only (c97 unchanged). The release gives no dollar value for these orders. "Starfall" is not explained in the release: leave it out or explain it from another filing first (draft 3r leaves it out; no other saved source names it). Spoken since draft 3r as an order ("a contract to land a payload on the Moon"), never as a landing; "land a payload on the Moon" is the plain wording of "deliver a payload to the lunar surface". "in the third quarter" reads the bullet as one of the Q3 release''s Space Business Highlights (saved file lines 354-361); the bullet itself gives no signing date.'
+# ---------------------------------------------------------------- 14. Rows for script draft 3q (19 Dec 2026): cash is not profit (viewer test of draft 3p: profit and cash never told apart)
+- id: c151
+  fact: What separates SpaceX's cash from operations from its profit - its cash flow statement starts from the net loss, adds back costs that use no cash (depreciation and amortization, share-based pay) and counts the rise in deferred revenue (upfront payments from customers). Nine months to 30 Sep 2026 - net loss 413m, depreciation and amortization +8.934bn, share-based compensation +3.833bn, deferred revenue +4.922bn, operating cash 13.097bn.
+  says: ["Cash is not the same as profit, partly because it counts money some customers paid up front"]
+  used_in: [script]
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), MD&A, Liquidity and Capital Resources, Operating Activities; and Consolidated Statements of Cash Flows
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: This increase was primarily driven by higher net income exclusive of non-cash items and an increase in working capital for deferred revenue of $4,518 million from upfront payments from our Space and Connectivity customers
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: "Value-less: no figure is spoken; the quarter's cash is c76. Quote: saved file line 1861 (MD&A, nine months); the $4,518m in it is the change against the same nine months of 2025 (4,922 - 404), not a balance. Cash flow statement, same file, lines 425-444 (nine months 2026): \"Net loss $ (413)\", \"Depreciation and amortization 8,934\", \"Share-based compensation 3,833\", \"Deferred revenue 4,922\", \"Net cash provided by operating activities $ 13,097\". Q2 10-Q (research/sources/spacex-2026-08-04-10q-q2.txt, lines 422-440), six months: net loss (4,817), 5,290, 1,470, 2,169, 3,466. So the third quarter alone (\"that quarter\" in the script; ours, not spoken): depreciation and amortization 3,644, share-based compensation 2,363, deferred revenue +2,753, operating cash 9,631 (= c76). The 10-Q states the quarter's profit directly: income from operations 2,791 and net income 4,404 (lines 275 and 285), both well below the 9,631 of cash. \"equipment wearing out\" is the plain word for depreciation, most of the D&A: line 636, \"Depreciation expense for the three and nine months ended September 30, 2026 was $3,351 million and $8,415 million\"; the rest is amortization of intangible assets, $293m and $519m (line 669); 3,351 + 293 = 3,644. Share-based pay, the other cost that uses no cash, is not named in the script. Draft 3y \"after paying its running costs\" (c76) for cash from operations, and \"it counts money some customers paid up front\": the quote (MD&A, line 1861) names \"deferred revenue ... from upfront payments from our Space and Connectivity customers\" as a driver. Checked 19 Dec 2026."
+- id: c152
+  fact: In the three months to 30 Sep 2026 one customer, not named (the 10-Q's "Customer B"), whose revenue relates to the SI (AI) segment, was 34.5% of SpaceX's consolidated revenue (24.2% of the nine months; not more than 10% in either 2025 period).
+  says: ["One customer of the AI business, unnamed in the filing, accounted for 34.5 percent of SpaceX's sales in that quarter"]
+  used_in: [script]
+  value: 34.5
+  unit: percent
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes to the financial statements, Note 3 - Revenue, Concentration of risk
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Customer B 34.5 % * 24.2 % * ______________ * Customer did not represent more than 10% of consolidated revenue for the period. Revenue from Customer A relates to all three segments and revenue from Customer B relates to the SI segment.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'The table after "Consolidated revenue from significant customers is as follows:" (saved file lines 585-586, "Concentration of risk"), columns three months 2026, three months 2025, nine months 2026, nine months 2025 (lines 590-591); the Customer B row is line 593 (34.5% and 24.2% for 2026; "*" for both 2025 periods, the footnote on line 595), the segment sentence line 596. "SI" is the AI segment renamed: "the Super Intelligence (“SI”) segment (formerly known as the AI segment)" (Note 1, line 503), hence "of the AI business". Customer A, all three segments, line 592: 16.6% of the quarter, 23.9% a year earlier, 17.3% and 21.6% for the nine months. The filing does NOT name either customer: never name or guess one (N13), and never tie Customer B to a customer named elsewhere (for example in c141). "that quarter" in the script is the third quarter of 2026 (chapter 7, line 72). Replaces 2025''s 20.9% (c23) in the voice; c23 keeps its row, unspoken. stale_after: the 2026 annual report will give a newer figure. Row proposed by the scriptwriter (drafts/claims_proposed_draft3r.yaml); quote re-read against the saved file by the source-researcher, 19 Dec 2026.'
+# ---------------------------------------------------------------- 16. Rows for script draft 3v (19 Dec 2026): what "building" and "investments" mean, the pile as a spoken figure (drafts/ch5_6_plan_3v.md, NEW-1 to NEW-5)
+# says is [] until draft 3v is in script.md (a "says" not in the script fails the check); the planned words are in says_planned: move them into says, word for word as the script has them, when 3v lands.
+- id: c153
+  fact: The Q3 2026 10-Q says the rise in capital spending (building spend) in the nine months to 30 Sep 2026, up 34.223bn on the same months of 2025, was related to the build out of data centers and related infrastructure, and of space launch facilities and related infrastructure.
+  says: ["By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites", "building data centres, rockets and satellites"]
+  used_in: [script]
+  value: 34223000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Management's Discussion and Analysis, Cash flows, investing activities
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: an increase in capital expenditures of $34,223 million related to the build out of data centers and related infrastructure as well as space launch facilities and related infrastructure
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: 'Saved file line 1863 (one paragraph). The sentence is about the NINE MONTHS to 30 Sep 2026 against the same months of 2025 (34,223 = 48,069 - 13,846, c106 and its 2025 row), not Q3 alone: never say "in the third quarter" with these words. It names data centres and launch sites only; satellites and ground stations come from c154 (the prospectus), hence the planned sentence rests on both rows. The 34.2bn itself is not planned for the voice. Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-1).'
+- id: c154
+  fact: The prospectus says SpaceX has spent heavily on, and expects to increase substantially, capital expenditures on its satellite constellations, launch vehicles, ground stations, manufacturing facilities and programs, including Terafab, AI compute infrastructure, data centers and other supporting infrastructure. A stated plan (R14), dated June 2026.
+  says: ["By building, we mean things that last for years, like data centres full of AI computers, rockets and launch sites, and Starlink satellites", "For Starlink, building means more of those new satellites and the ground stations that talk to them"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639; Risk Factors ("Our business requires substantial capital expenditures ...")
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: we have incurred significant capital expenditures and expect to increase our capital expenditures substantially in the future in connection with the design, development, and deployment of our satellite constellations, launch vehicles, ground stations, manufacturing facilities, and programs, including Terafab, AI compute infrastructure, data centers, and other supporting infrastructure.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file lines 2699-2703 (risk factor heading lines 2696-2698). A risk factor and a plan ("expect to increase"), dated to the prospectus: say it as what SpaceX spends on, never as a forecast of ours. "rockets" is our plain word for "launch vehicles", "launch sites" rests on c153 ("space launch facilities"), "data centres full of AI computers" on "AI compute infrastructure, data centers". Terafab is in the list but has no amount in any SpaceX filing (c148, c92). Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-2).'
+- id: c155
+  fact: SpaceX's marketable securities at 30 Sep 2026 (38.561bn, c81) were government securities 38.487bn and corporate debt securities 74m at fair value (cost 38.508bn and 74m); a further 283m of government and 14m of corporate debt were long-term, outside that total.
+  says: ["its cash and the money it had lent to governments fell by about as much"]
+  used_in: [script]
+  value: 38487000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes to the financial statements, Note 7 - Financial Instruments
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Marketable securities Government securities II 38,508 — (21) 38,487 Corporate debt securities II 74 — — 74
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  stale_after: '2027-01-15'
+  note: "Note 7 heading saved file line 691; table columns Level, Cost, Unrealized Gain, Unrealized Loss, Fair Value (line 696); \"Marketable securities\" line 702, Government securities line 704, Corporate debt securities line 705. 38,487 + 74 = 38,561 = c81 (the balance sheet). Plan wording \"$38.5bn of the $38.6bn\" holds. \"government bonds\" is our plain word for \"government securities\" (the note does not say which government or whether bills, notes or bonds); \"which it can sell within days\" is our plain reading of Level II marketable securities, not the filing's words: say it as ours, never in quotation marks. Separately, 3,601m of government securities sit inside cash and cash equivalents (line 700), not in this total. Re-read word for word by the source-researcher, 19 Dec 2026 (plan NEW-3). Draft 3y gloss \"the money it had lent to governments\": our plain word for the 10-Q's \"Government securities\" (debt that governments issue, so holding it is lending to them). The filing does not say which governments or agencies; do not name the US Treasury."
+- id: c156
+  fact: SpaceX's CFO said it ended Q2 2026 (30 Jun 2026) with 100bn dollars of cash, cash equivalents and marketable securities (our sum of c78 + c79 = 100.009bn agrees).
+  says: ["by the end of June 2026, it had about 100 billion dollars"]
+  used_in: [script]
+  value: 100000000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Q2 2026 results release (Ex. 99.1 to 8-K of 4 Aug 2026, accession 0001628280-26-052515), CFO Commentary
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052515/earningsreleaseq22608042.htm
+  kind: primary
+  quote: We ended the second quarter with $100 billion of cash, cash equivalents, and marketable securities, and $47.5 billion in backlog.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-08-04-ex99-1-q2-release.txt
+  note: 'Saved file line 7 (the release''s text sits on one line). The 10-Q balance sheet gives 93,522 + 6,487 = 100,009 million (c78, c79), which the CFO rounds to 100bn; c82 starts from the same total. Never say "in the bank" alone: 6.5bn of it was marketable securities. Spoken as the starting point of the "pile" (plan step 1, NEW-4). Not stale: a fixed date.'
+- id: c157
+  fact: OURS - the backlog at 30 Sep 2026 (62.959bn, c83) equals about 4.3 quarters of sales at the Q3 2026 rate (14.575bn, c51).
+  says: []
+  used_in: [outline]
+  kind: own
+  calc: c83 / c51
+  value: 4.3196
+  unit: quarters
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Arithmetic: 62,959 / 14,575 = 4.3196 quarters (about a year of sales at the Q3 rate). Ours, said as ours ("at the rate of the third quarter"). Caveats for the script: the backlog is not all due within a year (about 67% is, c83); 17.52bn of it is already deferred revenue (paid or billed, c83); the backlog leaves out amounts billed and recognised as delivered (10-Q line 584), so it is not the whole of future sales; quarterly sales are not the same kind of figure as a backlog total, so "about four quarters" is a size comparison, never a forecast. Optional in the plan (NEW-5).'
+- id: c160
+  fact: Q3 2026 capital spending of the Connectivity (Starlink) segment, 1.543bn dollars (c70's table, Connectivity row).
+  says: []
+  used_in: [script]
+  value: 1543000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Quarter Financial Highlights (Capex)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Connectivity 1,543 1,367 1,007 4,242 2,951
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Saved file lines 154-170: the Capex block, columns Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025 (Connectivity row lines 163-168); also line 487-488 "Connectivity Capex $1,543". Input to c158; not spoken itself (the recap card shows $1.5B). Added 19 Dec 2026 by the source-researcher so c158 rests on a sourced row.'
+- id: c161
+  fact: Q3 2026 capital spending of the Space (rockets) segment, 1.606bn dollars (c70's table, Space row).
+  says: []
+  used_in: [script]
+  value: 1606000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Quarter Financial Highlights (Capex)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Capex Space $1,606 $1,174 $1,113 $3,832 $2,818
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  stale_after: '2027-01-15'
+  note: 'Saved file lines 154-162 (Capex block, Space row; also line 348 "Space Capex"). Input to c159; not spoken itself (the recap card shows $1.6B). Added 19 Dec 2026 by the source-researcher.'
+- id: c158
+  fact: OURS - in Q3 2026 Starlink (Connectivity) spent about 0.29 dollars on building (capex) for every dollar of its revenue (1,543 / 5,248).
+  says: ["For Starlink, the same sum comes to about 29 cents for every dollar of its sales"]
+  used_in: [script]
+  kind: own
+  calc: c160 / c53 * 100
+  value: 29.4
+  unit: US cents of capex per USD of revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Arithmetic: 1,543 / 5,248 = 0.29402, 29.4 cents (spoken "about 29 cents"). Same sum as c73 (AI, 2.18) for the comparison R15/R16 ask for. Proposed by the scriptwriter (drafts/claims_proposed_draft3v.yaml); calc changed by the source-researcher, 19 Dec 2026, from a typed 1543000000 to c160 so it rests on a sourced row.'
+- id: c159
+  fact: OURS - in Q3 2026 the rockets (Space) spent about 0.91 dollars on building (capex) for every dollar of their revenue (1,606 / 1,767).
+  says: ["and for the rockets about 91 cents"]
+  used_in: [script]
+  kind: own
+  calc: c161 / c52 * 100
+  value: 90.9
+  unit: US cents of capex per USD of revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Arithmetic: 1,606 / 1,767 = 0.90888, 90.9 cents (spoken "about 91 cents"). Proposed by the scriptwriter; calc changed by the source-researcher, 19 Dec 2026, from typed numbers to c161 / c52.'
+- id: c162
+  fact: OUR READING - much of the next year's sales is already signed. About 67% of the 62.959bn backlog (c83), 42.2bn, is expected as sales within a year; that is about 72% of four quarters at the Q3 2026 rate (4 x 14.575bn = 58.3bn, c51).
+  says: ["Much of the coming year's sales is already signed"]
+  used_in: [script]
+  kind: own
+  calc: c83 * 0.67 / (c51 * 4) * 100
+  value: 72.4
+  unit: percent of four quarters of sales at the Q3 2026 rate
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'OUR READING, not the filing''s words (scriptwriter handoff 44, line 3). The 0.67 is the 10-Q''s "Approximately 67% is expected to be recognized within one year" (c83 quote). Caveats: four times the Q3 rate is a size yardstick, not a forecast of next year''s sales; part of the backlog is deferred revenue already paid or billed (17.52bn, c83). "Much of" holds on either reading (42.2bn of about 58bn). Never in quotation marks.'
+- id: c163
+  fact: OUR READING - because SpaceX leases the AI equipment (c50) rather than buying it, less leaves the cash pile at once - an initial rent of 15% of each tranche (about 7.7bn of 51.3bn if all is bought), then quarterly rent over about five years.
+  says: ["Less comes out of the cash pile straight away"]
+  used_in: [script]
+  as_of: '2026-12-01'
+  source: SpaceX Form 8-K filed 4 Dec 2026 (accession 0001628280-26-077444), Item 2.03
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm
+  kind: primary
+  quote: Before each tranche of Equipment is acquired, the Company must make an initial rent payment equal to 15% of that tranche (approximately $7.7 billion in total, out of $51.3 billion, if all the Equipment is acquired).
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-12-04-8k.txt
+  note: 'OUR READING, not the filing''s words (scriptwriter handoff 44, line 3). Saved file line 51, which also gives "a term of approximately five years" and quarterly rent of one-nineteenth of the financed cost plus interest. Value-less: the amounts are c50 and this quote. The reading compares with paying the whole price on delivery; the lease still costs about 8.28% interest (c50 note) and is a debt-like obligation, so never say it is cheaper.'
+- id: c164
+  fact: OUR READING - with about 82.3% of the votes (c40), Musk alone could decide any vote of the shareholders; the prospectus says he "will have the power to control the outcome of matters requiring shareholder approval".
+  says: ["enough to decide them on his own"]
+  used_in: [script]
+  as_of: '2026-06-11'
+  source: SpaceX 424B4 (filed 12 Jun 2026, accession 0001628280-26-042639), Prospectus Summary (Our Controlled Company Status, preceding paragraph)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: As a result, Mr. Musk will have the power to control the outcome of matters requiring shareholder approval, including election of all our directors, and to control our business and affairs.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'OUR READING in plain words of the filing''s sentence (saved file lines 1216-1217; the same words again at lines 12350-12351, Description of capital stock). Value-less: the 82.3% is c40. "any vote" stays within "matters requiring shareholder approval"; the filing does not list exceptions in this sentence. Never in quotation marks.'
+- id: c165
+  fact: OUR READING - Customer B was 34.5% of Q3 2026 revenue (c152), so if it left, about a third of the company's sales (at that quarter's mix) would go with it.
+  says: ["If that one customer left, about a third of the company's sales would go with it"]
+  used_in: [script]
+  kind: own
+  calc: c152
+  value: 34.5
+  unit: percent of Q3 2026 revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'OUR READING, not the filing''s words (scriptwriter handoff 44, line 3): a what-if on one quarter''s share, not a forecast and not a claim that the customer will leave. 34.5% is "about a third" (33.3%, within 4%). Customer B is not named in the filing: never name or guess it (c152 note).'
+- id: c171
+  fact: Apollo Global Management (parent of the lessor's manager in c147) describes itself as a global alternative asset manager and retirement services provider - the basis for "investment firm".
+  says: ["the firm Apollo Global Management"]
+  used_in: [script]
+  as_of: '2025-12-31'
+  source: Apollo Global Management, Inc., Form 10-K for the year to 31 Dec 2025, filed 25 Feb 2026 (accession 0001858681-26-000013), Part I, Business
+  url: https://www.sec.gov/Archives/edgar/data/1858681/000185868126000013/apo-20251231.htm
+  kind: primary
+  quote: Apollo is a high-growth, global alternative asset manager and a retirement services provider.
+  retrieved: '2026-12-19'
+  saved: research/sources/apollo-2026-02-25-10k-excerpt.txt
+  note: 'Value-less. "investment firm" is our plain word for "alternative asset manager". Added by the source-researcher, 19 Dec 2026 (draft 3x).'
+- id: c172
+  fact: Q3 2025 Connectivity (Starlink) operating income, 1.190bn dollars (third column of c56's row).
+  says: []
+  used_in: [script]
+  value: 1190000000
+  unit: USD
+  as_of: '2025-09-30'
+  source: SpaceX Q3 2026 results release (Ex. 99.1, 8-K 20 Oct 2026), Third Quarter Financial Highlights (operating income by segment)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Connectivity 2,367 1,656 1,190 5,211 3,147
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-20-ex99-1-q3-release.txt
+  note: 'Columns Q3 2026, Q2 2026, Q3 2025, 9M 2026, 9M 2025 (as c56). Input to c169 so its calc rests on a sourced row.'
+- id: c166
+  fact: OURS - Starship research in 2025 (c34, 3,004m) was about 74% of the Space segment's 2025 revenue (c27, 4,086m).
+  kind: own
+  calc: c34 / c27
+  value: 0.7352
+  unit: fraction
+  as_of: '2025-12-31'
+  stale_after: '2027-01-15'
+  says:
+  - close to three quarters of what the whole rocket business sold that year
+  used_in:
+  - script
+  note: 'Arithmetic: 3,004 / 4,086 = 0.7352 ("close to three quarters").'
+- id: c167
+  fact: OURS - the share sale's net cash (c38, 85.675bn) was about 4.6 times the group's 2025 revenue (c24, 18.674bn).
+  kind: own
+  calc: c38 / c24
+  value: 4.588
+  unit: times
+  as_of: '2026-06-15'
+  stale_after: '2027-01-15'
+  says: ["That was about 4.6 times what SpaceX as a whole sold in 2025"]
+  used_in: [script]
+  note: 'Arithmetic: 85,675 / 18,674 = 4.588.'
+- id: c168
+  fact: OURS - three months of Anthropic's payments (c141, 1.25bn a month) = 3.75bn, about 50% of the AI (SI) segment's Q3 2026 revenue (c54, 7.56bn). Q3 is after the May-June ramp at a reduced fee (c141), so the full fee applies.
+  kind: own
+  calc: c141 * 3 / c54
+  value: 0.496
+  unit: fraction
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  says: []
+  used_in: [outline]
+  note: 'Arithmetic: 3 x 1,250 / 7,560 = 0.496 ("about half"). The fee as agreed (c141); the filings do not say what Anthropic actually paid in Q3, and the SI segment''s Q3 cloud customers are not named (c140 note). Q3 falls after the May-June ramp at a reduced fee.'
+- id: c169
+  fact: OURS - Starlink (Connectivity) operating income Q3 2026 2,367m against Q3 2025 1,190m (c56 quote) = about 2.0 times.
+  kind: own
+  calc: c56 / c172
+  value: 1.989
+  unit: times
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  says:
+  - about double a year earlier
+  used_in:
+  - script
+  note: 'Arithmetic: 2,367 / 1,190 = 1.989 ("about double"). Operating income, not net profit: the release gives no segment net profit; "profit" in the script means this.'
+- id: c170
+  fact: 'SpaceX''s marketable securities at 30 Jun 2026 (6,487m, c79) were all government securities (Q2 10-Q, Note on financial instruments: "Government securities II 6,487").'
+  value: 6487000000
+  unit: USD
+  as_of: '2026-06-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-26-052535), Notes, Financial Instruments
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm
+  kind: primary
+  quote: short-term marketable securities of $6,487 million as of June 30, 2026
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-08-04-10q-q2.txt
+  says: ["the rest, about 6.5 billion, was short-term securities, money it had lent to governments", "Its filings list both among its main sources of cash"]
+  used_in: [script]
+  note: "Quote since script draft 3z (fact review r28): the Q2 10-Q, saved line 1701, lists these short-term marketable securities among SpaceX's \"primary sources of liquidity\" (the Q3 10-Q line 1821 says the same at 30 Sep: $38,561 million). The fair value table (\"Marketable securities Government securities II 6,487\") is at lines 696-701. Q2 10-Q saved lines 696-701 (fair value table: Cash 23,886; Money market funds 65,625; Government securities level I 4,011 inside cash equivalents; Marketable securities - Government securities level II 6,487 = c79). \"government bonds\" is our plain word for \"government securities\"; \"sell within days\" is our reading of level II marketable securities (as c155). Table re-read by the source-researcher, 19 Dec 2026. Draft 3y \"Those loans could be turned back into cash within days\": our reading of level II marketable securities (as c155), not the filing's words; \"lent to governments\" as c155's note."
+- id: c173
+  fact: OURS - nameplate AI compute 1.7 GW at 30 Sep 2026 against 0.6 GW a year earlier (c94) = about 2.8 times.
+  kind: own
+  calc: c94 / 0.6
+  value: 2.833
+  unit: times
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  says:
+  - its computing power had nearly tripled
+  used_in:
+  - script
+  note: 'Arithmetic: 1.7 / 0.6 = 2.83 ("nearly tripled"); the 0.6 GW is in c94''s quote.'
+- id: c174
+  fact: OURS - Anthropic's 1.25bn dollars a month (c141) x 12 = 15bn a year, if the agreements run (either side may end them after the first three months on 90 days' notice).
+  kind: own
+  calc: c141 * 12
+  value: 15000000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  says:
+  - If it ran its full course, that would be about 15 billion dollars a year
+  used_in:
+  - script
+  note: 'Arithmetic: 1.25bn x 12 = 15bn a year, the agreed fee, said as conditional ("if it ran its full course"); either side may end it after the first three months on 90 days'' notice (c141). Not a contract total; Anthropic is never tied to the unnamed Customer B (c152).'
+- id: c175
+  fact: Musk is also Chief Executive Officer of Tesla (since Oct 2008); Tesla makes electric vehicles and energy storage (424B4).
+  source: 'SpaceX 424B4, 11 Jun 2026: Management (Directors and Executive Officers) and Certain Relationships (Transactions with Tesla)'
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Mr. Musk is also the Technoking of Tesla and has served as Chief Executive Officer of Tesla since October 2008.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Same 424B4, saved file line 11828: "Tesla designs, develops, manufactures, sells, and leases fully electric vehicles and energy generation and storage systems". "electric-car maker" is our plain word for it. Quote at saved lines 10782-10783. Checked 19 Dec 2026.'
+  says:
+  - Tesla is the electric-car maker Musk also runs
+  used_in:
+  - script
+- id: c176
+  fact: 'Definition used for every spoken "profit" from operations: income (loss) from operations = revenue minus total costs and expenses (the 424B4 summary income statement), said as "after paying its own running costs".'
+  source: SpaceX 424B4, 11 Jun 2026, Summary consolidated financial data (Revenue; Total costs and expenses; Income (loss) from operations)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Income (loss) from operations
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file lines 1600-1616 (Revenue; Total costs and expenses; Income (loss) from operations: 18,674 - 21,263 = -2,589 for 2025, = c26). "running costs" is our plain word for total costs and expenses, which include research, share-based pay and depreciation. A gloss row (PL94), value-less.'
+  says:
+  - after paying its own running costs, Starlink was left with a profit
+  used_in:
+  - script
+# ---------------------------------------------------------------- chart-only figures (card_sources.py, 20 Dec 2026)
+- id: c177
+  fact: Space segment (rockets) revenue 2024 3.796bn (2025 4.086bn, up 7.6%).
+  says: []
+  used_in: [chart rocket_sales]
+  value: 3796000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, 11 Jun 2026, MD&A, Space segment 2025 vs 2024 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $4,086 $3,796 $290 7.6%
+  retrieved: '2026-12-20'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file lines 6055-6059 (columns 2025, 2024, $ change, % change). The same 3,796 heads the 2024 vs 2023 table (c28, line 6499). Drawn as "$3.8B" on the chart rocket_sales; not spoken. Added by the source-researcher, 20 Dec 2026 (card_sources.py).'
+- id: c178
+  fact: Connectivity (Starlink) income from operations 2023 469m (2024 2.006bn).
+  says: []
+  used_in: [chart starlink_profit]
+  value: 469000000
+  unit: USD
+  as_of: '2023-12-31'
+  source: SpaceX 424B4, 11 Jun 2026, MD&A, Connectivity segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: December 31, 2024 increased by $1,537 million to $2,006 million compared to $469 million for the year ended
+  retrieved: '2026-12-20'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file line 4865 (the sentence starts on line 4863, "Connectivity income from operations for the year ended", before a page break, and ends "December 31, 2023."). Drawn as "$0.47B" on the chart starlink_profit; recast group figures (header). Operating income, not net profit (c176). Added by the source-researcher, 20 Dec 2026.'
+- id: c179
+  fact: Connectivity (Starlink) income from operations 2024 2.006bn.
+  says: []
+  used_in: [chart starlink_profit]
+  value: 2006000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, 11 Jun 2026, MD&A, Connectivity segment
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Connectivity income from operations for 2025 increased by $2,417 million to $4,423 million compared to $2,006
+  retrieved: '2026-12-20'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file line 4861. Drawn as "$2.0B" on starlink_profit, which card_sources.py had matched by coincidence to c169 (a ratio of 1.989); this row is the real one. Added by the source-researcher, 20 Dec 2026.'
+- id: c180
+  fact: OURS - cash and cash equivalents plus marketable securities at 30 Sep 2026 = 51.294bn + 38.561bn = 89.855bn.
+  says: []
+  used_in: [chart cash]
+  kind: own
+  calc: c80 + c81
+  value: 89855000000
+  unit: USD
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  note: 'Drawn as "$89.9B" on the chart cash. Inputs also in the Q3 10-Q balance sheet (research/sources/spacex-2026-10-22-10q-q3.txt lines 175-176) and its liquidity sentence (line 1821: "total cash and cash equivalents of $51,294 million, and short-term marketable securities of $38,561 million"). The 10-Q gives no total: our sum. Added by the source-researcher, 20 Dec 2026.'
+- id: c181
+  fact: OURS - cash and cash equivalents plus marketable securities at 30 Jun 2026 = 93.522bn + 6.487bn = 100.009bn.
+  says: []
+  used_in: [chart cash]
+  kind: own
+  calc: c78 + c79
+  value: 100009000000
+  unit: USD
+  as_of: '2026-06-30'
+  note: 'Drawn as "$100.0B" on the chart cash (Q2 10-Q balance sheet, c78, c79; the CFO''s rounded 100bn is c156). Fixed date, not stale. Added by the source-researcher, 20 Dec 2026.'
+- id: c182
+  fact: OURS - holders other than Musk had about 17.7% of the votes after the share sale (100 - 82.3, c40).
+  says: []
+  used_in: [chart vote_pie]
+  kind: own
+  calc: 100 - c40
+  value: 17.7
+  unit: percent of voting power
+  as_of: '2026-06-15'
+  note: 'The prospectus states only Musk''s share (approximately 82.3% with the extra shares sold, c40); 17.7% is our subtraction and is "about" like its input. The chart''s source line should then say "our arithmetic" beside the 424B4. Added by the source-researcher, 20 Dec 2026.'
+- id: c183
+  fact: Connectivity (Starlink) revenue 2024 7.599bn (2025 11.387bn, up 49.8%).
+  says: []
+  used_in: [chart starlink_sales]
+  value: 7599000000
+  unit: USD
+  as_of: '2024-12-31'
+  source: SpaceX 424B4, 11 Jun 2026, MD&A, Connectivity 2025 vs 2024 table
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Revenue $11,387 $7,599 $3,788 49.8%
+  retrieved: '2026-12-20'
+  saved: research/sources/spacex-2026-06-12-424b4.txt
+  note: 'Saved file lines 6147-6155 (columns 2025, 2024, $ change, % change; heading "Connectivity" at line 6138). The same 7,599 heads the 2024 vs 2023 table (c30, line 6589). Drawn as "$7.6B" on the chart starlink_sales; not spoken. Fixed date, not stale. Added by the source-researcher, 20 Dec 2026 (fact review r35 finding 2: card_sources.py had matched $7.6B to c54, AI Q3 2026 sales 7,560).'

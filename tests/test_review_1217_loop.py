@@ -111,7 +111,7 @@ if shutil.which('git') and (ROOT / '.git').exists():
     tmp = pathlib.Path(tempfile.mkdtemp()); C = tmp / 'c'
     try:
         g = lambda *a, cwd=C: subprocess.run(['git', *a], cwd=cwd, capture_output=True, text=True, timeout=300)
-        g('clone', '-q', '--no-hardlinks', str(ROOT), str(C), cwd=tmp)
+        g('clone', '-q', '--local', str(ROOT), str(C), cwd=tmp)   # 20 Dec 2026: --local (hardlinked objects; they never change): a --no-hardlinks copy of the 7.8 GB object store no longer fits on the workspace disk
         g('checkout', '-q', subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip())
         st = subprocess.run(['git', 'status', '--porcelain', '-uall'], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
         for l in st:                                  # the working copy as it is now (in CI: nothing)

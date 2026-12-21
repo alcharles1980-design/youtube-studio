@@ -131,6 +131,11 @@ def stage_problem(status_path, hook_only):
     _, boxes = engine.parse_status(sp)
     g4 = [b for b in boxes if b['label'] == '4' and b['state'] == 'open']
     if g4: return f"STAGE GUARD: gate 4 (script cold review) still has {len(g4)} open box(es), first: {g4[0]['text'][:90]!r}: finish it before voicing anything"
+    # (19 Dec 2026) the rounds rule, as the engine reads it: a review kind of gate 4 at its round limit without Albert's decision holds the script,
+    # whatever the boxes say (a tick cannot stand in for his word; the SpaceX viewer test reached 7 rounds on 19 Dec)
+    try: gd = engine.gate_decision(sp.parent, '4')
+    except Exception as e: return f'STAGE GUARD: the rounds rule could not be read ({type(e).__name__}: {e}): a voice job is not launched without it'
+    if gd.get('blocked'): return f"STAGE GUARD: gate 4's {', '.join(gd['blocked'])} review reached its round limit without Albert's decision: ask him (ops/asks.yaml) and record his words with scripts/approve.py before voicing anything"
     if hook_only: return None
     op = [b for b in boxes if b['label'] == '4b' and 'approved the opening' in b['text']]
     if not op or op[0]['state'] != 'done': return 'STAGE GUARD: Albert has not approved the opening (status.md 4b): a body voice job waits for it; use --hook-only for the hook'

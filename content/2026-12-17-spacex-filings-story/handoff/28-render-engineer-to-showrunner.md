@@ -1,0 +1,10 @@
+# Handoff: render-engineer to showrunner (18 Dec 2026, section 4b opening render)
+
+1. **Done:** `render_video.py ... --opening` ran with no override (the render gate did not refuse). WORK/opening-test.mp4 (hook only, 29.3 s, hook_mix.wav, 83 MB, sha256 7c9b43da82e3...), phone copy WORK/opening-test-phone.mp4 (1280x720, 3.0 MB, sha c03bdd013569), WORK/opening-test-contact.jpg. WORK is git-ignored big media.
+2. **Checks:** pace_check --opening PASS (27 changes, 55.2 a minute, longest 2.7 s); loudness -16.0 LUFS PASS; NUMBER HOLDS 6 PASS; opening_check PASS; hook voice and timings PASS (+0.02 s). Contact sheet looked at, 29 stills: nothing clipped, bars to scale in frame, lettering legible, rocket at top of pad image is cropped as the art-director said, no blot seen.
+3. **Open doubts:** `pre_albert.py --opening` = FAIL (audits/2026-12-18_pre_albert_opening.md), none a picture fault: (a) SCORECARD stale (read script 5510e0816d86, now 06907713904d: needs a cold review of the current draft); (b) MEDIA: opening-test.mp4 not yet listed in media.json (upload via deliver.py, not done: it would be refused while (a) stands; dry-run of the phone copy as opening-v1-phone-720p.mp4 is fine). WARN join_check joined-like (Albert's V13 standard still open). Slam words not synced to spoken words (art-director's note); needs an ear check by a person. Not nominal 45 s: hook only, body not voiced.
+4. **Next:** showrunner gets the cold review of the current script, then `python3 scripts/deliver.py content/2026-12-17-spacex-filings-story --file WORK/opening-test.mp4 --name opening-v1.mp4` (use --for-albert-review "<reason>" if the joined-voice ask is still open). Not pushed-merged: merge is the showrunner's via ship.sh.
+5. **Definition of done met:** render and checks yes; delivery no (blocked as in 3).
+6. **Suggestion:** NEW: deliver.py on a phone copy runs pre_albert on a file whose sha differs from opening-test.mp4's inputs record; say which file to deliver.
+
+Boxes for the showrunner: 4b "opening rendered" and "opening checked (pace, loudness, holds, contact sheet)" with this evidence; "pre-Albert" stays open.

@@ -1,0 +1,108 @@
+FAIL  CLAIMS: c02 says "Today Musk is SpaceX's chief executive, its chief technical officer and the chairman of its board" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c15 says "a Dragon capsule berthed at the space station" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c16 says "By March 2026, one first stage had been reflown 34 times" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c18 says "By its own account, it had the largest constellation of its kind in low orbit" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c23 says "brought in 20.9 percent of SpaceX's revenue in 2025" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c34 says "It lost money in 2025, a year in which it spent 3 billion dollars on research for Starship, its next-generation rocket" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c38 says "Since June 2026, it has been the shareholders who bought into the share sale" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c39 says "It named AI computing first, then launch and satellites, but gave no amount for any of them" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c51 says "Sales in the third quarter had grown fast against a year earlier" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c66 says "What was left over came to 705 million dollars, which matches the total SpaceX itself reported" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c66 says "In the first nine months of 2026, Starlink's profit more than covered the running losses of the other two businesses" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c87 says "it made its first orbital flight, carrying a new generation of Starlink satellites" but no spoken paragraph of the script does (the script changed, or the wording differs)
+WARN  CLAIMS: x01 rests on a secondary source (Press reports (NPR, Renaissance Capital, CBS) as s): find the primary one
+WARN  CLAIMS: x02 rests on a secondary source (Press, as summarised in the gate-1 report; not rea): find the primary one
+WARN  CLAIMS: x03 rests on a secondary source (None primary; gate-1 rival video used it (not a so): find the primary one
+FAIL  CLAIMS: c98 says "Over the first three quarters of 2026, its sales almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c115 says "its sales almost doubled" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c122 says "By our arithmetic, its spending on building ran about 10 billion dollars ahead of the cash the business brought in during that quarter" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c124 says "Eventually it put in over half of the money for that programme itself" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c126 says "The first steps were financial: SpaceX had to show it could raise its own part of the cost" but no spoken paragraph of the script does (the script changed, or the wording differs)
+FAIL  CLAIMS: c127 says "Others were design reviews and tests on the way to demonstration flights" but no spoken paragraph of the script does (the script changed, or the wording differs)
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+PASS  CLAIMS: c121 worked out again: 6.355e+09 (stated 6.355e+09)
+PASS  CLAIMS: c122 worked out again: 9.962e+09 (stated 9.962e+09)
+PASS  CLAIMS: c125 worked out again: 0.5341 (stated 0.5341)
+FAIL  CLAIMS: "2026" has no row in the ledger: "A rocket that lands can be used again. By 2017, according to its prospectus, SpaceX was routinely recovering a"
+FAIL  CLAIMS: "34" has no row in the ledger: "A rocket that lands can be used again. By 2017, according to its prospectus, SpaceX was routinely recovering a"
+FAIL  CLAIMS: "2025" has no row in the ledger: "Yet for all those launches, the rocket business's sales grew slowly. In 2025 it spent 3 billion dollars on res"
+FAIL  CLAIMS: "3 billion" has no row in the ledger: "Yet for all those launches, the rocket business's sales grew slowly. In 2025 it spent 3 billion dollars on res"
+FAIL  CLAIMS: "705 million" has no row in the ledger: "Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put together. Wha"
+FAIL  CLAIMS: "10 billion" has no row in the ledger: "Building was a different matter, and the third quarter on its own shows how different. By our arithmetic, its "
+FAIL  CLAIMS: "2026" has no row in the ledger: "The spending was racing ahead, but so were sales. Over the first three quarters of 2026, they almost doubled a"
+FAIL  CLAIMS: "27.1 billion" has no row in the ledger: "The spending was racing ahead, but so were sales. Over the first three quarters of 2026, they almost doubled a"
+FAIL  CLAIMS: "20.9 percent" has no row in the ledger: "They also set out what could go wrong. One customer accounted for 20.9 percent of SpaceX's revenue in 2025."
+FAIL  CLAIMS: "2025" has no row in the ledger: "They also set out what could go wrong. One customer accounted for 20.9 percent of SpaceX's revenue in 2025."
+FAIL  CLAIMS: "2026" has no row in the ledger: "So who has paid for SpaceX? First it was its founder and private investors, then NASA, milestone by milestone "
+WARN  CLAIMS: 15 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     half: "NASA later added more to the deal, but SpaceX still had to find the rest. Eventually SpaceX itself p"
+WARN     two: "A third try came in August 2008. Just after the two stages separated, the spent first stage struck t"
+WARN     two: "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule,"
+WARN     three: "To see how the whole group was doing, we added up what each of its three businesses made or lost fro"
+WARN     nine: "Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put tog"
+WARN     three: "During those same three months, its cash and the investments it could quickly sell fell by about as "
+WARN     three quarters: "The spending was racing ahead, but so were sales. Over the first three quarters of 2026, they almost"
+WARN     doubled: "The spending was racing ahead, but so were sales. Over the first three quarters of 2026, they almost"
+WARN     three: "For the rockets, the filings point to Starship, the rocket whose research cost so much in 2025. Star"
+WARN     two: "Two softer spots show up in the latest results. SpaceX made 35 launches in the third quarter of 2026"
+WARN     three: "The filings leave three questions open. They don't say who that one customer is, how the money from "
+WARN     three: "Three things come next. SpaceX's next quarterly results come first, though it has not yet announced "
+PASS  QUOTES: 6 quotation(s) in the script are in the ledger, word for word
+FAIL  CLAIMS: 76 of 87 spoken numbers are in the ledger (scope: all); 134 rows, 105 on primary sources
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 26 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+WARN  SOURCES: x01 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+WARN  SOURCES: x02 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+WARN  SOURCES: x03 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+PASS  VALUE: 105 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 22 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half, which raises another"
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "In December 2015, SpaceX launched a rocket to space and then landed it back on Earth, a fe"
+WARN     Elon: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Exploration: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     FAA: "Its own filings, with NASA's and the FAA's records, let us follow the money."
+WARN     Falcon: "Its first rocket was Falcon 1, the one we began with, and that first failure, the FAA thou"
+WARN     Louisiana: "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starshi"
+WARN     Mobile: "After those, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for"
+WARN     Musk: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     NASA: "Its own filings, with NASA's and the FAA's records, let us follow the money."
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     SEC: "SpaceX filed its first notice of a private share sale with the SEC in August 2002."
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job ha"
+WARN     Silicon: "A history of the programme published by NASA says that besides his own resources, Musk tur"
+WARN     Space: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     SpaceX: "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building thing"
+WARN     Starlink: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest"
+WARN     Starship: "In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket."
+WARN     Technologies: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Tesla: "Then, on 20 October 2026, SpaceX announced that its board had set up a special committee t"
+WARN     Valley: "A history of the programme published by NASA says that besides his own resources, Musk tur"
+WARN  REVIEWED-VERSION: 2026-12-18_fact_review_draft1b.md read script 131c40c23dab, but the script now is cf84ac5d30ad: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  LEDGER-CHANGED: 51 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 65908a53d968b90017d03d0d2b51c63a6654a594): the fact-checker re-opens c02, c04, c07, c08, c10, c11, c14, c15, c16, c18, c26, c27, c32, c34, c35, c37, c38, c39, c40, c41, c43, c44, c45, c48, c49, c51, c56, c57, c66, c72, c73, c84, c86, c87, c91, c94, c97, c98, c112, c115, c119, c122, c123, c124, c125, c126, c127, c128, c129, c130, c131
+
+30 FAIL, 10 WARN  (stage: script)

@@ -1,0 +1,23 @@
+# Proposed NEW claims row for claims.yaml, script draft 3r (19 Dec 2026), from the scriptwriter, for the source-researcher.
+# Why: fact review round 21 of draft 3q (audits/2026-12-19_fact_review_draft3q.md, finding 2, REAL) found that 2025's 20.9% for one
+# customer (c23) understates the dependence: in the Q3 2026 10-Q, Customer B, which "relates to the SI segment" (the AI business), was
+# 34.5% of consolidated revenue in the quarter. Draft 3r (drafts/script_draft3r.md, line 73) says: "In that quarter, one customer of the
+# AI business accounted for 34.5 percent of SpaceX's revenue." No row holds it. claims.yaml was NOT edited (the showrunner's brief).
+# The quote was read from the saved copy (research/sources/spacex-2026-10-22-10q-q3.txt, lines 593-596, Note 3, Concentration of risk)
+# and found there with research/tools/norm.py, the same way check_quotes.py reads it. "c152" is the next free id (claims.yaml ends at c151).
+# Starfall (c150): no row is asked for. The showrunner chose to leave Starfall out, because no saved filing explains it (it appears only
+# in the Q3 release, line 360). If a SpaceX filing or SpaceX's own page ever explains it, a row could bring it back.
+- id: c152
+  fact: In the three months to 30 Sep 2026 one customer, not named (the 10-Q's "Customer B"), whose revenue relates to the SI (AI) segment, was 34.5% of SpaceX's consolidated revenue (24.2% of the nine months; under 10% in both 2025 periods).
+  says: ["One customer of the AI business accounted for 34.5 percent of SpaceX's revenue in that quarter"]
+  used_in: [script]
+  value: 34.5
+  unit: percent
+  as_of: '2026-09-30'
+  source: SpaceX Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026 (accession 0001628280-26-066880), Notes, Concentration of risk
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Customer B 34.5 % * 24.2 % * ______________ * Customer did not represent more than 10% of consolidated revenue for the period. Revenue from Customer A relates to all three segments and revenue from Customer B relates to the SI segment.
+  retrieved: '2026-12-19'
+  saved: research/sources/spacex-2026-10-22-10q-q3.txt
+  note: 'Table "Consolidated revenue from significant customers", columns three months 2026, three months 2025, nine months 2026, nine months 2025 (line 590); the Customer B row is line 593, the segment sentence line 596. Customer A, all three segments, line 592: 16.6% of the quarter, 23.9% a year earlier, 17.3% and 21.6% for the nine months. The filing does NOT name either customer: never name or guess one (N13). "that quarter" in the script is the third quarter of 2026 (chapter 7, line 72). Replaces 2025''s 20.9% (c23) in the voice; c23''s says then empties.'

@@ -1,0 +1,49 @@
+{
+  "kind": "cold",
+  "key": "scorecard",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "1b",
+  "round": 1,
+  "scored_rounds_before": 0,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_scorecard_draft1b.md",
+  "prompt": "pipeline/qa/cold_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 131c40c23dab",
+    "Claims sha: ba924a1f69b6",
+    "Revision: dfc95c9",
+    "Claims blob: 65908a53d968b90017d03d0d2b51c63a6654a594",
+    "Spoken sha: 88366ff95f34",
+    "Screen sha: 4ab36934f413",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-18_cold_1b/content/2026-12-17-spacex-filings-story",
+  "script_sha": "131c40c23dab",
+  "script_blob": "d947effe83bb5b02a880ddf9ab4abad8e8c5b4e9",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_cold_draft1b_round1.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_cold_draft1b_round1.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "dfc95c910ff7246d35ffb47f7772cf19efcb5b9b",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_cold_draft1b_round1.txt": [
+      "??",
+      "a11c5f0a6f24091b"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_cold_draft1b_round1.txt": [
+      "??",
+      "28d6f64bd31f377e"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-18 02:08 ET",
+  "state": "rejected",
+  "albert_word": null,
+  "why": "something other than the report changed since launch (in the working tree or in a commit): content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_fact_draft1b_round1.txt, content/2026-12-17-spacex-filings-story/audits/2026-12-18_contract_check_fact_draft1b_round1.txt, content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_fact_draft1b_round1.txt, content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_review_draft1b.md, content/2026-12-17-spacex-filings-story/audits/2026-12-18_facts_check_fact_draft1b_round1.txt, evals/INBOX.md .... A reviewer writes its report and nothing else."
+}

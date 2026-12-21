@@ -1,0 +1,66 @@
+"""R18g / R18h spend_check: passing and failing spend and jobs (pytest)."""
+import pathlib, sys, json
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "pipeline/qa"))
+
+import spend_check as s
+
+ROWS = [{'branch': 'video/t', 'what': 'job J1 Z-Image-Turbo batch', 'est_usd': '0.5', 'actual_usd': '0.6', 'approved_by': 'Claude'}]
+JOB = {'id': 'J1', 'kind': 'image', 'model': 'Z-Image-Turbo'}
+
+
+def test_pass():
+    assert not s.analyse([JOB], ROWS)[0]
+
+
+def test_model_not_allowed_and_job_not_logged():
+    f, _, _ = s.analyse([dict(JOB, model='Midjourney'), dict(JOB, id='J2')], ROWS)
+    assert any('Midjourney' in x for x in f) and any('job J2 has no row' in x for x in f)
+
+
+def test_run_over_three_dollars():
+    big = [dict(ROWS[0], actual_usd='3.5', what='job J1 big')]
+    assert any('over the $3 a run' in x for x in s.analyse([JOB], big)[0])
+    assert not s.analyse([JOB], [dict(big[0], approved_by='Albert')])[0]          # his word on the row
+
+
+def test_video_total_over_five():
+    rows = [dict(ROWS[0], actual_usd='2.4', what=f'job J1 part {i}') for i in range(2)]
+    assert not s.analyse([JOB], rows)[0]
+    rows.append(dict(ROWS[0], actual_usd='2.5', what='job J1 part 3'))
+    assert any('over $5' in x for x in s.analyse([JOB], rows)[0])
+    word = '**Albert (20 Dec 2026):** "Yes, go to $7 on this video"'
+    assert not s.analyse([JOB], rows, word)[0]
+
+
+def test_cloud_render_equals_local_checks():
+    cr = {'id': 'R1', 'kind': 'cloud-render', 'hardware': 'cpu-upgrade', 'final_check': 'PASS'}
+    rows = ROWS + [dict(ROWS[0], what='job R1 cloud render')]
+    assert not s.analyse([cr], rows)[0]
+    assert any('final_check' in x for x in s.analyse([dict(cr, final_check='FAIL')], rows)[0])
+    assert any('allowed' in x for x in s.analyse([dict(cr, hardware='a100-large')], rows)[0])
+
+
+def test_rows_of_this_video_only():
+    rows = [{'branch': 'video/other', 'what': 'x', 'actual_usd': '9'}, {'branch': 'video/t', 'what': 'y', 'actual_usd': '1'}]
+    assert len(s.video_rows(rows, '2099-01-01-t')) == 1
+
+
+if __name__ == "__main__":
+    # check_repo runs test files as scripts: run every test_ function, giving tmp_path a fresh folder (20 Dec 2026).
+    import inspect, pathlib as _pl, tempfile as _tf, traceback as _tb
+    _fails = 0
+    for _n, _f in sorted(globals().items()):
+        if _n.startswith("test_") and callable(_f):
+            try:
+                if "tmp_path" in inspect.signature(_f).parameters:
+                    with _tf.TemporaryDirectory() as _d:
+                        _f(tmp_path=_pl.Path(_d))
+                else:
+                    _f()
+            except Exception:
+                _fails += 1
+                print(f"FAIL {_n}")
+                _tb.print_exc()
+    print(f"{__file__}: {_fails} failure(s)" if _fails else f"{__file__}: all good")
+    raise SystemExit(1 if _fails else 0)

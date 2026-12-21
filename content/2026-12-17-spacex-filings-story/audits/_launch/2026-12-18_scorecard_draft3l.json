@@ -1,0 +1,53 @@
+{
+  "kind": "cold",
+  "key": "scorecard",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3l",
+  "round": 6,
+  "scored_rounds_before": 5,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_scorecard_draft3l.md",
+  "prompt": "pipeline/qa/cold_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: d8f5ce90cd25",
+    "Claims sha: 8f188545466d",
+    "Revision: b964300",
+    "Claims blob: fa5d8cd452ab3974683adf3a05462297ee13b577",
+    "Spoken sha: dd1dd4bdffa0",
+    "Screen sha: 4ab36934f413",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-18_cold_3l/content/2026-12-17-spacex-filings-story",
+  "script_sha": "d8f5ce90cd25",
+  "script_blob": "6901cde6cf429526f9399b199e08fb8f5ae7d35e",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_cold_draft3l_round6.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_cold_draft3l_round6.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "b964300e8a6c065a1e9f803063ad812922cb5eaa",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_cold_draft3l_round6.txt": [
+      "??",
+      "4d9bb014818b37de"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_cold_draft3l_round6.txt": [
+      "??",
+      "474fd268f045fc4a"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-18 21:16 ET",
+  "state": "saved",
+  "albert_word": "2026-12-18 Change the rule you can do 7 rounds without my go ahead automatically",
+  "saved": "2026-12-18 21:23 ET",
+  "verdict": "PASS",
+  "score": "85",
+  "real": 5,
+  "report_sha256": "fe2d9ed14da1f9d8ed9c519a47989652fe90cac3cc90b29caadf01698589073e"
+}

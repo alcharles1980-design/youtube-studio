@@ -1,0 +1,67 @@
+(compared with the script as the previous review (content/2026-12-17-spacex-filings-story/audits/2026-12-18_scorecard_draft3a.md) saw it)
+# Fact diff: /home/claude/youtube-studio-video-spacex-filings/content/2026-12-17-spacex-filings-story/audits/_launch/old_script_9dde13f36e.md -> /home/claude/youtube-studio-video-spacex-filings/content/2026-12-17-spacex-filings-story/script.md
+
+9 fact mentions gone, 3 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `2026`: In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more than the 14.6 billion it took in from customers.
+- **name** `AI`: Starlink brought in more than a third and the AI business about half, which raises another question: which of the three pays for the others?
+- **name** `SpaceX`: In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more than the 14.6 billion it took in from customers.
+- **name** `Starlink`: SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.
+- **name** `Today Musk`: Today Musk is SpaceX's chief executive, its chief technical officer and the chairman of its board.
+- **absolute** `all`: So who has paid for SpaceX at each step since its first days, and what is it building with all that money?
+- **absolute** `first` x2: Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.
+- **absolute** `none`: None of this means the business was standing still.
+
+## New (in the new version, not the old)
+- **name** `Eventually SpaceX`: Eventually SpaceX itself put in over half of the total.
+- **name** `Musk`: A history of the programme published by NASA says that besides his own resources, Musk turned to colleagues in Silicon Valley to lead later rounds of funding.
+- **name** `NASA`: Its own filings, with NASA's and the FAA's records, let us follow the money.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - "Eventually SpaceX itself put in over half of the total".
+- added:   - "In her words" (finding 16).
+- added:   - "The spending was racing ahead, but so were sales" (finding 10).
+- added:   - "Third-quarter sales were far higher than a year earlier" (finding 21).
+- added:   - "the plan reaches all the way to orbit" is cut (finding 8).
+- added:   - Starlink's service line comes before "within three years", with one attribution (findings 13, 14).
+- added:   - The Payoff drops the nine-month Starlink line (finding 6).
+- added:   - The backlog is defined in its own sentence (finding 11).
+- added:   - The milestone steps are joined (finding 22).
+- added:   - The open questions are said once, in chapter 7. The customer line no longer says "which the filing does not name" (finding 17), and chapter 4 no longer says "gave no amount" (finding 5).
+- added:   - The rocket loss is said only in the flip line, "Its famous rocket business was the part losing money", with "In 2025 it spent 3 billion dollars on research for Starship" before it (finding 4).
+- added: - "brought in" now means sales only. Chapter 5 says "the cash its operations produced that quarter" and the Payoff says "the cash the business itself produces" (finding 1).
+- added: - Chapter 1 (c127): "After those came design reviews and tests" -> "Others were design reviews and tests" (NASA gives no order).
+- added: - Chapter 1: incorporated 14 Mar 2002, Delaware (c01, 424B4); "Before any NASA money, there was private money" and the first notice of a private share sale in August 2002 (c129, SEC EDGAR filing index
+- removed: - Chapter 1: incorporated 14 Mar 2002, Delaware (c01, 424B4); "Before any NASA money, there was private money" and the first notice of a private share sale in August 2002 (c129, SEC EDGAR filing index
+- removed: - Chapter 2: "only a few months later" (c12: "only a few months after the first successful flight of the SpaceX Falcon 1 rocket"); 23 Dec 2008, $1.6 billion, 12 delivery flights with Dragon (c12, c13)
+- added: - Chapter 2: "only a few months later" (c12: "only a few months after the first successful flight of the SpaceX Falcon 1 rocket"); 23 Dec 2008, $1.6 billion, 12 delivery flights with Dragon (c12, c13)
+- added: - Chapter 2: "the capsule berthed at the space station, and SpaceX counts Dragon as the first commercial spacecraft ..." (finding 2). The second "Dragon capsule" becomes "the capsule", and "As of Marc
+- added: - Chapter 3 (c27): "Its famous rocket business was the part losing money" -> "Of those two, the rockets were the part losing money" (in the recast 2025 figures AI lost far more).
+- added: - Chapter 3: first Starlink satellites 2019, service to customers 2020 (c18); "which beam internet down from space" is our plain gloss; "Within three years of that first launch, SpaceX says, it had so
+- removed: - Chapter 3: first Starlink satellites 2019, service to customers 2020 (c18); "which beam internet down from space" is our plain gloss; "Within three years of that first launch, SpaceX says, it had so
+- added: - Chapter 5: "To see how the whole group was doing" and "matches the total SpaceX reported" (finding 3). "What was left over, a small operating profit of 705 million dollars, matches ..." says it once
+- removed: - Chapter 5: "went into the summer with that cash in hand" (c78, c79, $100.009bn at 30 Jun 2026, no figure spoken); "In late June it also sold bonds. SpaceX used that money to pay off in full a bridge
+- added: - Chapter 5: "went into the summer with that cash in hand" (c78, c79, $100.009bn at 30 Jun 2026, no figure spoken); "In late June it also sold bonds. SpaceX used that money to pay off in full a bridge
+- added: - Chapter 7: "At the share sale, Musk was SpaceX's chief executive ..." (finding 9).
+- added: - Chapter 7: "Starlink's profit in the third quarter was well above a year earlier" (c56 quote: Connectivity operating income $2,367m in Q3 2026 against $1,190m in Q3 2025); "in that quarter on its ow
+- removed: - Chapter 7: "Starlink's profit in the third quarter was well above a year earlier" (c56 quote: Connectivity operating income $2,367m in Q3 2026 against $1,190m in Q3 2025); "in that quarter on its ow
+- added: - Cosmetic:
+- added: - Each repeat is now said once:
+- added: - New says for the source-researcher: drafts/says_proposed_draft3b.yaml (18 rows).
+- added: - Not taken: finding 19 ("installed"), because the source-researcher asked for "nameplate". Finding 18's one-sentence calendar is not taken, to keep it to one date per line. "In late June" stays witho
+- removed: - Payoff: "First it was its founder and private investors" (c123, c129, c130: Musk's own resources and private rounds; Regulation D notices from 2002; a 2009 Form D of a $60m offering, $15.025m sold, 
+- added: - Payoff: "First it was its founder and private investors" (c123, c129, c130: Musk's own resources and private rounds; Regulation D notices from 2002; a 2009 Form D of a $60m offering, $15.025m sold, 
+- added: - Payoff: "Since June 2026, the new money has come from the shareholders who bought into the share sale, along with the buyers of its bonds." The bond buyers are not said to pay for the building (c45)
+- added: Draft 3b (18 Dec 2026): every REAL finding (9) of the round-3 cold review of draft 3a (audits/2026-12-18_scorecard_draft3a.md), and the cosmetic findings 10, 11, 13-17 and 20-22.
+- added: Draft 3c (18 Dec 2026), two line edits held by the source-researcher:
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX counted 1.7 ": in `- Chapter 6 (finding 7, OUTLINE): what the AI money buys today is spoken: "For AI, much of the money`
+- WARN "In late June it also sold bonds, and used the money to pay off a bridge loan in full, with anything left over for genera": in `- Chapter 5 (cold review 1, 5, 14): one period per comparison: the nine-month sum ends "Running the `
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

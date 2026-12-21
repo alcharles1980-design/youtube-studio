@@ -1,0 +1,15 @@
+# Proposed "says" changes for claims.yaml, script draft 3l (18 Dec 2026, R14 additions), from the scriptwriter. Each listed
+# row's says is REPLACED by this list; every other row keeps its says. Apply with drafts/apply_says.py (source-researcher).
+# None of these phrases holds a number.
+# Also asked: widen c47's note with the 424B4 description of Cursor (424B4 lines 8110-8112): "Cursor develops and operates
+# an AI-native integrated development environment that enables professional software developers and engineering teams to
+# write, edit, review, and refactor code using LLM-powered agents" (backs the spoken "a maker of AI coding software").
+says:
+  c140: ["SpaceX puts that mainly down to renting computing power to AI firms such as Anthropic, and to more use of Grok", "It also points to Cursor"]
+  c141: ["AI firms such as Anthropic"]
+  c47: ["a maker of AI coding software it bought in August with its own shares"]
+  c144: ["Besides homes, it sells to airlines, shipping firms, other businesses and governments"]
+  c145: ["other businesses and governments"]
+  c146: ["reaches ordinary phones through carriers such as T-Mobile"]
+  c143: ["Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares"]
+  c142: ["from EchoStar, paid for mostly in its own shares"]

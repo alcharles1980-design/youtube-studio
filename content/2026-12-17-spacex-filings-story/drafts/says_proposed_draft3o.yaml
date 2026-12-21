@@ -1,0 +1,6 @@
+# Proposed "says" changes for claims.yaml, script draft 3o (18 Dec 2026, fact review of draft 3n, 1 REAL), from the scriptwriter.
+# Each listed row's says is REPLACED by this list; every other row keeps its says. Apply with drafts/apply_says.py
+# (source-researcher). c140: "AI firms such as Anthropic" -> "other companies, such as the AI firm Anthropic" (the filings say third-party customers); c141 follows (its says held the old phrase).
+says:
+  c140: ["SpaceX gives three main reasons", "New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor"]
+  c141: ["the AI firm Anthropic"]
