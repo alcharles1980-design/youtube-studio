@@ -7,7 +7,7 @@ R = pathlib.Path(__file__).resolve().parents[1]
 
 def test_wrapper():
     s = (R / 'scripts/render_fg.sh').read_text()
-    assert 'SLICE' in s and '--stop' in s and 'exit 3' in s and '--chunks' in s and 'kill -0' in s
+    assert 'SLICE' in s and 'watchdog.py run render' in s and '--stop "$W"' not in s and 'exit 3' in s and '--chunks' in s and 'kill -0' in s
     assert subprocess.run(['bash', '-n', str(R / 'scripts/render_fg.sh')]).returncode == 0
 
 def test_card_names_it():

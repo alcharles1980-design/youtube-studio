@@ -1,4 +1,4 @@
-"""Exhaustive state-machine test of cloud_render.run() (pass 4 R1, pass 5 N2). Job outcomes come from the REAL stage values of huggingface_hub (JobStage: COMPLETED, CANCELED, ERROR, DELETED,
+"""Exhaustive state-machine test of cloud_render.run() (hf_rev4_R1, hf_rev5_N2). Job outcomes come from the REAL stage values of huggingface_hub (JobStage: COMPLETED, CANCELED, ERROR, DELETED,
 SCHEDULING, RUNNING), plus an unknown raw stage string, a job the API cannot find, and a COMPLETED job whose chunks have the wrong frame count, the wrong playwright, or whose fetch fails.
 2 and 3 open runs, every combination (a sample for the biggest shape), run() called in invocations the way render_video calls it (launch=True once, then launch=False while it answers 3).
 After every call: at most one launch phase per invocation and no launch in the wait calls; no chunk held by two live jobs; none launched while a live job holds it; none launched in a call that meets a

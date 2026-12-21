@@ -22,6 +22,8 @@ for line in (ROOT / 'channel/PILOT_LESSONS.md').read_text().splitlines():
         lessons[int(m.group(1))] = cells
 inbox = (ROOT / 'evals/INBOX.md').read_text()
 rows = [l for l in inbox.splitlines() if re.match(r'\| i\d+ \|', l)]
+_ids = [re.match(r'\| (i\d+) \|', l).group(1) for l in rows]
+for _i in sorted({x for x in _ids if _ids.count(x) > 1}): fails.append(f'evals/INBOX.md: id {_i} is used by two rows (inbox_add matches by id; review 8 row F)')
 check = (ROOT / 'channel/CHECKLIST.md').read_text() + (ROOT / 'content/_template/status.md').read_text()
 for n, cells in sorted(lessons.items()):
     pat = re.compile(rf'\bPL{n}\b|PILOT_LESSONS(?:\.md)?(?: row)? {n}\b')

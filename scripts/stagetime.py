@@ -22,7 +22,7 @@ def rows():
 
 
 def _write(rs):
-    LOG.parent.mkdir(parents=True, exist_ok=True); tmp = LOG.with_name(f'.{LOG.name}.{os.getpid()}.tmp')      # write a temp file, flush to disk, then rename (pass 5 N6)
+    LOG.parent.mkdir(parents=True, exist_ok=True); tmp = LOG.with_name(f'.{LOG.name}.{os.getpid()}.tmp')      # write a temp file, flush to disk, then rename (hf_rev5_N6)
     with open(tmp, 'w', newline='') as f:
         w = csv.DictWriter(f, COLS); w.writeheader(); [w.writerow(r) for r in rs]; f.flush(); os.fsync(f.fileno())
     os.replace(tmp, LOG)

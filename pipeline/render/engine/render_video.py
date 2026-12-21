@@ -61,7 +61,8 @@ if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own 
     import os; os.environ['YS_DRAFT'] = 'dsf'
     work = work / 'draft720'; work.mkdir(exist_ok=True)
     if (work.parent / 'voice').is_dir() and not (work / 'voice').exists(): (work / 'voice').symlink_to(work.parent / 'voice')
-py = sys.executable
+py = sys.executable      # builds the pages (no browser)
+import fingerprint; film_py = fingerprint.require_render_env()      # the python that FILMS: the pinned render venv, the same as the chunks, so the hook key and the film match (review 8 row A)
 sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress as _progress      # PROGRESS.json steps of the whole render (PILOT_LESSONS 212, review 12)
 def _prog(note, n): _progress.write(work, 'render', n, 4, note)
 _prog('started', 0)
@@ -81,15 +82,15 @@ if (video / 'voice/hook_durs.json').exists(): shutil.copy(video / 'voice/hook_du
 if '--stills' in sys.argv:
     hook_d = sum(json.load(open(video / 'voice/hook_durs.json'))['durs'])
     paras = json.loads(re.search(r', PARAS=(\[.*?\]), FACE=', (work / 'page.html').read_text(), re.S).group(1))
-    run(py, HERE / 'shoot.py', work / 'hook.html', work / 'stills/hook', '--stills', *[round(x, 2) for x in (2, hook_d * .3, hook_d * .6, hook_d - .5)])
+    run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'stills/hook', '--stills', *[round(x, 2) for x in (2, hook_d * .3, hook_d * .6, hook_d - .5)])
     ts = [round(p['t0'] + (p['t1'] - p['t0']) * f, 2) for p in paras for f in (.35, .9)]
-    run(py, HERE / 'shoot.py', work / 'page.html', work / 'stills/body', '--stills', *ts)
+    run(film_py, HERE / 'shoot.py', work / 'page.html', work / 'stills/body', '--stills', *ts)
     print('stills in', work / 'stills'); sys.exit()
 
-import fingerprint; hook_html = fingerprint.hook_fingerprint(work, os.environ.get('YS_DRAFT', '')); hk = work / 'hook_v.html.last'      # keyed like a chunk: pictures, fonts, noise, shoot.py, env (review 7 row 3)
+hook_html = fingerprint.hook_fingerprint(work, os.environ.get('YS_DRAFT', ''), film_py); hk = work / 'hook_v.html.last'      # keyed like a chunk: pictures, fonts, noise, shoot.py, env (review 7 row 3)
 if '--opening' in sys.argv:
     if not ((work / 'hook_v.mp4').exists() and hk.exists() and hk.read_bytes() == hook_html):
-        run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
+        run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
     aud = voice_check.pick_narration(video, work, 'hook')
     body_wav = voice_check.pick_narration(video, work, 'body', download=False)
     ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\n'.join(lines))
@@ -97,9 +98,9 @@ if '--opening' in sys.argv:
     hd = dur(work / 'hook_v.mp4'); OPEN_S = 45.0
     page = work / 'page.html'
     if body_built and page.exists() and body_wav and hd < OPEN_S:        # the hook plus the first body paragraphs, 45 s in all
-        n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = page.read_bytes() + str(n).encode()
+        n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = page.read_bytes() + str(n).encode() + json.dumps(fingerprint.env_actual(film_py), sort_keys=True).encode()
         if not (bv.exists() and bk.exists() and bk.read_bytes() == key):
-            run(py, HERE / 'shoot.py', page, bv, '--range', 0, n); bk.write_bytes(key)
+            run(film_py, HERE / 'shoot.py', page, bv, '--range', 0, n); bk.write_bytes(key)
         (work / 'opening_parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{bv}'\n")
         run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'opening_parts.txt', '-c', 'copy', work / 'opening_v.mp4')
         vid, total, scope = work / 'opening_v.mp4', dur(work / 'opening_v.mp4'), f'hook {hd:.1f} s + first body paragraphs to {OPEN_S:g} s'
@@ -139,7 +140,7 @@ hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_che
 ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
 if not ok: sys.exit('RENDER: the narration does not match its timing file (above): voice the part again or restore the right wav')
 if not ((work / 'hook_v.mp4').exists() and '--chunks' in sys.argv and hk.exists() and hk.read_bytes() == hook_html):
-    run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
+    run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if '--chunks' in sys.argv:
     # --path local|cloud (PILOT_LESSONS 209; Albert, 21 Dec 2026): the default is ops/engine.json default_path ("local"). cloud films the missing chunks on Hugging Face CPU Jobs and
     # the join, the checks and the copies below run here as always. A cloud failure STOPS the render with the local command: it never falls back by itself (not approved).
@@ -153,7 +154,7 @@ if '--chunks' in sys.argv:
     run(py, HERE / 'chunks.py', 'render', video, work)
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")
 else:
-    procs = [subprocess.Popen([py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
+    procs = [subprocess.Popen([film_py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
     assert all(p.wait() == 0 for p in procs), 'body render failed'
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
 _prog('join the hook and the body', 1)

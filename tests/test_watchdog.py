@@ -28,6 +28,23 @@ def test_one_boot_change_is_one_restart_row():
     for _ in range(3): watchdog.check()
     assert sum(r['event'] == 'restart' for r in watchdog.rows()) == 1
 
+def test_restart_then_run_again_is_recorded():
+    """review 8 row C: render, killed by a restart, then render_fg (watchdog run) again: the restart and the stopped step are recorded before the new start row"""
+    fresh(); watchdog.log('render', 'start', pid=999998); watchdog.log('render', 'sample', pid=999998, rss=1500, hwm=1600)
+    pathlib.Path(f'{d}/boot').write_text('dddddddd-4444\n')
+    assert watchdog.run('render', [sys.executable, '-c', 'pass'], interval=0.2) == 0
+    ev = [(r['step'], r['event']) for r in watchdog.rows()]
+    assert ('render', 'restart') in ev and ('render', 'stopped') in ev, ev
+    assert ev.index(('render', 'restart')) < len(ev) - 1 - ev[::-1].index(('render', 'start'))
+    assert sum(r['event'] == 'restart' for r in watchdog.rows()) == 1 and not watchdog.open_steps(watchdog.rows())
+
+def test_old_open_step_under_a_new_boot_row_is_still_a_restart():
+    fresh(); watchdog.log('render', 'start', pid=999997)
+    pathlib.Path(f'{d}/boot').write_text('eeeeeeee-5555\n'); watchdog.log('-', 'sample')      # a later row already carries the new boot
+    out = watchdog.check()
+    assert any(l.startswith('RESTART') and "'render'" in l for l in out), out
+    assert not watchdog.check() or not any(l.startswith('RESTART') for l in watchdog.check())
+
 def test_dead_pid_is_stopped_not_running():
     fresh(); p = subprocess.Popen([sys.executable, '-c', 'pass']); p.wait()
     watchdog.log('stills', 'start', pid=p.pid)

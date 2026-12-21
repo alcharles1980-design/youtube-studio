@@ -4,6 +4,7 @@ import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _t
 import subprocess, sys, pathlib, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent; ENG = ROOT / 'pipeline/render/engine'
 sys.path.insert(0, str(ENG)); import fingerprint, fonts
+sys.path.insert(0, str(ROOT / 'tests'))
 VIDEO = ROOT / 'content/2026-12-12-buffett-real-engine'
 
 def _hook_work():
@@ -32,8 +33,24 @@ def test_hook_key_follows_its_inputs():
         (w / 'bg' / named).write_bytes((w / 'bg' / named).read_bytes() + b'x'); k1 = fingerprint.hook_fingerprint(w); assert k1 != k0, 'a changed hook picture must re-film the hook'
         (w / 'noise.png').write_bytes(b'other'); assert fingerprint.hook_fingerprint(w) != k1, 'noise.png is an input'
         f = next((w / 'fonts').glob('*.ttf'), None) or next((w / 'fonts').glob('*'))
+        svg = w / 'bg/nvidia_wordmark.svg'; svg.write_text('<svg/>'); h = (w / 'hook.html'); h.write_text(h.read_text() + '<img src="bg/nvidia_wordmark.svg">')      # review 8 row B
+        k3 = fingerprint.hook_fingerprint(w); svg.write_text('<svg>other</svg>'); assert fingerprint.hook_fingerprint(w) != k3, 'an svg picture is an input'
         k2 = fingerprint.hook_fingerprint(w); f.write_bytes(f.read_bytes() + b'x'); assert fingerprint.hook_fingerprint(w) != k2, 'a font is an input'
     finally: shutil.rmtree(w, ignore_errors=True)
+
+def test_hook_key_names_the_filming_python():
+    """review 8 row A: the key carries the playwright of the python that films; render_video films the hook with the pinned render python"""
+    py = fingerprint.render_python()
+    if not py: print('skip: no render python'); return
+    w = _hook_work()
+    try: assert fingerprint.hook_fingerprint(w, '', py) != fingerprint.hook_fingerprint(w, '', sys.executable), 'a different filming python must give a different key'
+    finally: shutil.rmtree(w, ignore_errors=True)
+    src = (ENG / 'render_video.py').read_text(); assert "run(py, HERE / 'shoot.py'" not in src and 'Popen([py, HERE' not in src, 'every film uses film_py'
+
+def test_chunk_key_covers_svg_in_a_beat():
+    import test_chunks_key as t
+    B, P = t.paras(); B[1]['add'].append(dict(k='cover', html='<img src="bg/logo_mark.svg">'))
+    assert 'logo_mark.svg' in fingerprint.beat_images(B, P, 1)
 
 if __name__ == '__main__':
     fails = []
