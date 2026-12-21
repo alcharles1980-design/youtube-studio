@@ -1,0 +1,21 @@
+# Proposed "says" changes for claims.yaml, script draft 3s (19 Dec 2026), from the scriptwriter: pictures review of draft 3q, round 2
+# (audits/2026-12-19_pictures_review_draft3q.md), finding 4: one spoken sentence at p38 names the Q3 2026 revenue lines on the card,
+# "Those sales came from launches and government space programmes, from Starlink's consumers, businesses and governments, and from ads
+# on X and AI services." No figure is spoken; each row below backs the words that name its line.
+# NOT applied to claims.yaml (the showrunner's brief: the source-researcher applies it). Each listed row's says is REPLACED by this list
+# (all were []); apply_says.py also sets used_in to [script]. c137 (the dish kits) stays as it is: the kits are on the card's small
+# print only, never spoken. With this file applied to a check copy, contract_check --stage script gives 0 FAIL (audits/2026-12-19_scriptwriter_checks_draft3s.txt).
+# The plain words, against the 10-Q's line names (Note 3, revenue by type and segment; the six lines add up to $14,575m, c51):
+#   c133 "Launch Services"                -> "launches"
+#   c134 "Launch & Development"           -> "government space programmes" (the 424B4: for "government agency space programs")
+#   c135 "Consumer"                       -> "Starlink's consumers"
+#   c136 "Enterprise & Government"        -> "businesses and governments" (it also holds Starlink Mobile, c146)
+#   c138 "Advertising"                    -> "ads on X"
+#   c139 "SI Solutions & Infrastructure"  -> "AI services" (the 424B4's "AI solutions and infrastructure", c132; never "computing" alone)
+says:
+  c133: ["Those sales came from launches"]
+  c134: ["and government space programmes"]
+  c135: ["from Starlink's consumers"]
+  c136: ["Starlink's consumers, businesses and governments"]
+  c138: ["and from ads on X"]
+  c139: ["ads on X and AI services"]

@@ -1,9 +1,13 @@
 """Prepare the picture review (gate 7): estimated timings, sentence-to-overlay MAP and labelled contact sheets.
 usage:
-  python pipeline/qa/stills_prep.py timings VIDEO_DIR [HOOK_PARAGRAPHS] [WORDS_PER_S=2.6]
+  python pipeline/qa/stills_prep.py timings VIDEO_DIR [HOOK_PARAGRAPHS] [WORDS_PER_S=2.6] [--force-estimate]
       the hook count comes from the video's own spec.py / lines.json (no default); an argument must agree with them
       writes estimated VIDEO_DIR/voice/sentences.json and hook_durs.json from voice/lines.json. Use it only on a
       check copy (content/zz-<name>/, git-ignored), never on the real video folder once it has been voiced.
+      It refuses when the folder already holds a recorded body voice's timings (voice/body.wav, voice/body_sentences.json,
+      or body rows in voice/sentences.json that carry "say"): a check copy of a voiced video keeps the REAL timings
+      (copy voice/*.json and skip `timings`). --force-estimate overrides (19 Dec 2026: the SpaceX pictures review r2 pack
+      was built on 2.6 words/s estimates, a 924 s body against the recorded 834.7 s, so every hold read ~10% long).
   python pipeline/qa/stills_prep.py sheets VIDEO_DIR WORK_DIR OUT_DIR
       after `render_video.py VIDEO_DIR WORK_DIR --stills`: writes OUT_DIR/map.md (every sentence with the overlay step
       that appears on it), early_NN.jpg and late_NN.jpg (six scenes a sheet, labelled P<paragraph>) and hook.jpg, the
@@ -12,10 +16,22 @@ import json, re, sys, pathlib, importlib.util
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'voice')); from hookcount import hook_count
 
-def timings(video, H=None, wps=2.6):
+def recorded(d, H):
+    """What in voice folder d shows a recorded body voice (19 Dec 2026): its files, or body rows of sentences.json with "say"."""
+    d = pathlib.Path(d); why = [n for n in ('body.wav', 'body_sentences.json') if (d / n).exists()]
+    try: old = json.load(open(d / 'sentences.json')) if (d / 'sentences.json').exists() else []
+    except (ValueError, OSError): old = []
+    if any(isinstance(r, dict) and 'say' in r and r.get('p', -1) >= H for r in old): why.append('sentences.json (body rows with "say")')
+    return why
+
+def timings(video, H=None, wps=2.6, force=False):
     d = pathlib.Path(video) / 'voice'; rows = json.load(open(d / 'lines.json'))
     if not rows: sys.exit('STILLS PREP: voice/lines.json has no sentences: run prep_lines.py first')
     H = hook_count(video, rows=rows, override=H)
+    why = recorded(d, H)
+    if why and not force:
+        sys.exit(f"STILLS PREP: {d} already holds a recorded body voice's timings ({', '.join(why)}); estimated timings would "
+                 "overwrite them. Use the real voice/sentences.json and hook_durs.json (skip `timings`), or pass --force-estimate.")
     recs, t, hook = [], {'h': 0.0, 'b': 0.0}, []
     for i, r in enumerate(rows):
         dur = round(len(r['say'].split()) / wps, 3); part = 'h' if r['p'] < H else 'b'
@@ -34,7 +50,10 @@ def sheets(video, work, out):
     sp = importlib.util.spec_from_file_location('spec', video / 'visuals/spec.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
     H, SPEC = m.HOOK_PARAGRAPHS, m.SPEC
     rows = json.load(open(video / 'voice/sentences.json'))
-    lines = ['# MAP: every sentence and the overlays that appear with it (overlays stay up to the end of the paragraph)', '']
+    rec = any('say' in r and r.get('p', -1) >= H for r in rows)       # which timings this map shows (19 Dec 2026)
+    lines = ['# MAP: every sentence and the overlays that appear with it (overlays stay up to the end of the paragraph)', '',
+             'Timings: ' + ('the RECORDED body voice (voice/sentences.json from the voice round).' if rec else
+                            'word-count ESTIMATES (2.6 words a second, `stills_prep.py timings`): every length and hold below is approximate.'), '']
     def label(o): return ' '.join(str(o.get(k)) for k in ('k', 't', 'kick', 'big', 'q', 'n', 'a', 'b', 'title') if o.get(k) not in (None, ''))
     for r in rows:
         if r['p'] < H: lines.append(f"HOOK P{r['p']}: {r['text']}"); continue
@@ -73,6 +92,7 @@ def sheets(video, work, out):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a and a[0] == 'timings': timings(a[1], *(int(a[2]),) if len(a) > 2 else (), *(float(a[3]),) if len(a) > 3 else ())
+    force = '--force-estimate' in a; a = [x for x in a if x != '--force-estimate']
+    if a and a[0] == 'timings': timings(a[1], *(int(a[2]),) if len(a) > 2 else (), *(float(a[3]),) if len(a) > 3 else (), force=force)
     elif a and a[0] == 'sheets': sheets(a[1], a[2], a[3])
     else: print(__doc__)

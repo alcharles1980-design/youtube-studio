@@ -3,3 +3,10 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - Albert 2026-12-14 F29, PL59 -> opening v1: the opening repeats the 2 dates -> caught by: ai_tells.py, ai_tells.yaml, known_wrong.tsv
 - i009 NEW -> have contract_check name the value-less row that can carry a spoken year when a... -> no check yet
 - i029 NEW -> scriptwriter: change the script's own title and draft line with every draft -> no check yet
+- i078 NEW -> NEW - contract_check compares a spoken loss with a negative `value` and always fails.... -> no check yet
+- i079 NEW -> NEW: contract_check should read a `says` list from a proposal file, so a scriptwriter... -> no check yet
+- i083 NEW -> NEW. `contract_check` could take `--says FILE`, so a scriptwriter can prove 0 FAIL without... -> no check yet
+- i084 NEW -> NEW: keep the Changes log out of script.md, because the cold reviewer reads earlier... -> no check yet
+- i095 NEW -> i083. -> no check yet
+- i096 NEW -> NEW - the approval-word check in engine.py should not fire on evidence notes in... -> no check yet
+- ... and 18 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

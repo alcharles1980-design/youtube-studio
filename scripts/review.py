@@ -151,8 +151,11 @@ def kind_reads(kind):
 
 
 def reads_path(folder, kind, p):
-    """True when the repo-relative path p is something a review of this kind reads: channel/, pipeline/qa/, or a file of the video folder in kind_reads."""
-    if p.startswith(('channel/', 'pipeline/qa/')): return True
+    """True when the repo-relative path p is something a review of this kind reads: channel/, pipeline/qa/, or a file of the video folder in kind_reads.
+    pipeline/qa/*.py (tool code) counts only for a kind that runs tools at launch (KINDS tools): a kind with no tools reads the prompts
+    and the headings there, never the code (19 Dec 2026: a SpaceX viewer test, tools=[], was rejected because a stills tool changed)."""
+    if p.startswith('channel/'): return True
+    if p.startswith('pipeline/qa/'): return not p.endswith('.py') or bool(KINDS[kind].get('tools'))
     vid = rel(folder) + '/'
     if not p.startswith(vid): return False
     r = p[len(vid):]
@@ -259,7 +262,7 @@ def parse_flags(a):
     args, pos, i = {'attach': []}, [], 0
     while i < len(a):
         x = a[i]
-        if x in ('--draft', '--cut', '--old', '--attach', '--sha'):
+        if x in ('--draft', '--cut', '--old', '--attach', '--sha', '--skip-precheck'):
             if i + 1 >= len(a): die(f'{x} needs a value')
             if x == '--attach': args['attach'].append(a[i + 1])
             else: args[x[2:]] = a[i + 1]
@@ -302,13 +305,13 @@ def refuse_round(kind, folder, info, k):
     print('Only a word on that box counts: a word on another box, or an agent-written [~] reason, does not. Then launch again.', file=sys.stderr); sys.exit(3)
 
 
-def log_launch(kind, k, folder, draft, rnd, report):
+def log_launch(kind, k, folder, draft, rnd, report, pre=''):
     """Append this launch's row (verdict LAUNCHED) to evals/gate_log.csv and commit that one file. A launch that prepares a brief counts as a round whether or not it is
     saved, so a review cannot be launched, thrown away and launched again without the count moving. If the commit is refused the launch is refused and the file is put back.
     (Deleting commits by rewriting history is deliberate and out of scope: see pipeline/qa/README.md.)"""
     f = ROOT / 'evals/gate_log.csv'; before = f.read_text() if f.exists() else ''
     rec = dict(video=folder.name, section=k['label'], log_agent=k['log_agent'], kind=kind, draft=draft, agent=k['agent'])
-    append_gate_row(rec, rnd, '', 'LAUNCHED', 0, '', f'launched {kind} review round {rnd} of draft {draft} (counted as a round whether or not it is saved)', report)
+    append_gate_row(rec, rnd, '', 'LAUNCHED', 0, '', f'launched {kind} review round {rnd} of draft {draft} (counted as a round whether or not it is saved)' + (f'; precheck: {pre[:160]}' if pre else ''), report)
     add = versions.git('add', 'evals/gate_log.csv', cwd=ROOT)
     msg = f'review launch: {kind} round {rnd} for {folder.name}\n\nCo-Authored-By: Claude <noreply@anthropic.com>'
     # The tool's own commit carries the repo's standard name for tool commits, so it works on a machine with no git name set
@@ -317,6 +320,20 @@ def log_launch(kind, k, folder, draft, rnd, report):
     if cm.returncode:
         f.write_text(before); versions.git('reset', '-q', '--', 'evals/gate_log.csv', cwd=ROOT)
         die('the launch record could not be committed, so nothing is launched: ' + (cm.stderr or cm.stdout).strip()[:200])
+
+
+def precheck_gate(kind, folder, args):
+    """(20 Dec 2026, PILOT_LESSONS 118) a review is not launched until scripts/precheck.py has a PASS for the video as committed now: the automatic checks are run first, so a fresh reviewer's
+    round is never spent on what a script finds in two minutes. --skip-precheck "<reason, 15+ characters>" goes ahead; the reason is printed and written into the gate_log row and the launch record.
+    -> the text recorded in the launch record."""
+    if os.environ.get('YS_TEST_NO_PRECHECK'): return 'skipped (test environment)'
+    import precheck
+    ok, why = precheck.stamp_ok(folder, kind)
+    skip = args.get('skip-precheck')
+    if ok: return why
+    if skip is None: die(why + '\nOr, to go ahead without it: --skip-precheck "<reason, 15+ characters>" (logged in the launch record and gate_log.csv).')
+    if len(skip.strip()) < 15 or skip.strip().startswith('-'): die('--skip-precheck needs a reason in words, 15+ characters')
+    return f'SKIPPED by --skip-precheck: {skip.strip()}'
 
 
 def launch(kind, folder, args):
@@ -331,6 +348,7 @@ def launch(kind, folder, args):
         names = ' '.join(a.lower() for a in att)
         if kind == 'pictures' and not ('hook' in names and 'break' in names):
             die('a pictures review always sees the hook every 0.5 s and both sides of every chapter break (post-mortem N11: the fresh reviews never saw the hook). Make the stills (render_video.py --stills / pipeline/qa/stills_prep.py), name the sheets so that one path holds "hook" and one holds "break", and attach both.')
+    pre = precheck_gate(kind, folder, args); print('PRECHECK: ' + pre)
     dirty = uncommitted(folder, kind)
     if dirty: die('uncommitted changes in files the reviewer reads (' + ', '.join(dirty[:6]) + (' ...' if len(dirty) > 6 else '') + '). A reviewer reads the exact commit, not a moving file, and the tools read the same version: commit them first (post-mortem N21).')
     gone = versions.missing_round_files(folder, kind)
@@ -375,12 +393,12 @@ def launch(kind, folder, args):
     rpath = audits(folder) / report
     blob = versions.git('hash-object', '-w', str(folder / 'script.md')).stdout.strip()
     frames = cut_frames(pathlib.Path(args['cut']).resolve(), pathlib.Path('/tmp/review') / rid / 'frames') if args.get('cut') else []   # before the round is counted: a cut ffmpeg cannot read stops the launch with no round used
-    log_launch(kind, k, folder, draft, rnd, rel(rpath))      # the round is counted NOW, saved or not (final fixes G4); HEAD recorded below is the commit after it
+    log_launch(kind, k, folder, draft, rnd, rel(rpath), pre)      # the round is counted NOW, saved or not (final fixes G4); HEAD recorded below is the commit after it
     rec = dict(kind=kind, key=k['key'], video=folder.name, draft=draft, round=rnd, scored_rounds_before=rounds_before, report=rel(rpath), prompt=k['prompt'],
                agent=k['agent'], log_agent=k['log_agent'], section=k['label'], stamp=versions.stamp_block(folder, kind, scope, parent), scope=scope, parent=parent,
                frozen=(str(frozen / rel(folder)) if frozen else None), script_sha=versions.sha(folder / 'script.md'), script_blob=blob,
                tools=tools, attach=[str(pathlib.Path(a).resolve()) for a in args['attach']], cut=(str(pathlib.Path(args['cut']).resolve()) if args.get('cut') else None),
-               head=head_sha(), tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None),
+               head=head_sha(), precheck=pre, tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None),
                frames=frames)
     recf = audits(folder) / '_launch' / (rpath.stem + '.json'); recf.parent.mkdir(parents=True, exist_ok=True)
     recf.write_text(json.dumps(rec, indent=2))

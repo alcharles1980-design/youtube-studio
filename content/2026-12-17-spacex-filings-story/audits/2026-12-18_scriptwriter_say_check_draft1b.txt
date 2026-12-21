@@ -1,0 +1,128 @@
+         3 | ...from outline.md revision 3b (Albert approved it 18... -> from outline.md revision 3b (Albert approved it 18
+        18 | ...n 3b (Albert approved it 18 Dec 2026, 01:21 ET; 7 ch... -> n 3b (Albert approved it 18 Dec twenty twenty-six, 01:21 ET; 7 ch
+     2026, | ...lbert approved it 18 Dec 2026, 01:21 ET; 7 chapters) an... -> lbert approved it 18 Dec twenty twenty-six, 01:21 ET; 7 chapters) an
+        01 | ...approved it 18 Dec 2026, 01:21 ET; 7 chapters) and c... -> approved it 18 Dec twenty twenty-six, 01:21 ET; 7 chapters) and c
+        21 | ...roved it 18 Dec 2026, 01:21 ET; 7 chapters) and clai... -> roved it 18 Dec twenty twenty-six, 01:21 ET; 7 chapters) and clai
+        ET | ...ed it 18 Dec 2026, 01:21 ET; 7 chapters) and claims.... -> ed it 18 Dec twenty twenty-six, 01:21 ET; 7 chapters) and claims.
+         7 | ...t 18 Dec 2026, 01:21 ET; 7 chapters) and claims.yam... -> t 18 Dec twenty twenty-six, 01:21 ET; 7 chapters) and claims.yam
+        01 | ...pters) and claims.yaml (c01-c120; x01-x03 are never... -> pters) and claims.yaml (c01-c120; x01-x03 are never
+       120 | ...s) and claims.yaml (c01-c120; x01-x03 are never used)... -> s) and claims.yaml (c01-c120; x01-x03 are never used)
+        01 | ...claims.yaml (c01-c120; x01-x03 are never used). One... -> claims.yaml (c01-c120; x01-x03 are never used). One
+        03 | ...ims.yaml (c01-c120; x01-x03 are never used). One par... -> ims.yaml (c01-c120; x01-x03 are never used). One par
+         4 | ...oken words`. The Hook is 4 paragraphs (HOOK_PARAGRA... -> oken words`. The Hook is 4 paragraphs (HOOK_PARAGRA
+         4 | ...raphs (HOOK_PARAGRAPHS = 4 in visuals/spec.py). Dat... -> raphs (HOOK_PARAGRAPHS = 4 in visuals/spec.py). Dat
+        14 | ....py). Dates are written "14 March 2002"; the voice s... -> .py). Dates are written 14 March two thousand two; the voice s
+      2002 | ...es are written "14 March 2002"; the voice says them as... -> es are written 14 March two thousand two; the voice says them as
+        14 | ...e fourteenth of March" (V14). Section times are set... -> e fourteenth of March (V14). Section times are set
+         1 | ...set after voicing. Draft 1 is the first draft: noth... -> set after voicing. Draft 1 is the first draft: noth
+     2026, | ...hree months to September 2026, SpaceX spent 19.6 billio... -> hree months to September twenty twenty-six, SpaceX spent 19.6 billio
+      19.6 | ...ember 2026, SpaceX spent 19.6 billion dollars on build... -> ember twenty twenty-six, SpaceX spent 19.6 billion dollars on build
+      14.6 | ...ng things, more than the 14.6 billion it took in from... -> ng things, more than the 14.6 billion it took in from
+     2006, | ...ustomers.  Back in March 2006, on a Pacific atoll, its... -> ustomers.  Back in March two thousand six, on a Pacific atoll, its
+        30 | ...rocket had failed about 30 seconds after lift-off.... -> rocket had failed about 30 seconds after lift-off.
+      NASA | ....  Its own filings, with NASA's and the FAA's records,... -> .  Its own filings, with NASA's and the FAA's records,
+       FAA | ...ngs, with NASA's and the FAA's records, let us follow... -> ngs, with NASA's and the FAA's records, let us follow
+        AI | ...ore than a third and the AI business about half, whi... -> ore than a third and the AI business about half, whi
+        14 | ...n that scale, go back to 14 March 2002. That was the... -> n that scale, go back to 14 March two thousand two. That was the
+      2002 | ...ale, go back to 14 March 2002. That was the day Space... -> ale, go back to 14 March two thousand two. That was the day Space
+        1, | ...first rocket was Falcon 1, the one we began with. T... -> first rocket was Falcon 1, the one we began with. T
+       FAA | ...That first failure, the FAA thought, had been caused... -> That first failure, the FAA thought, had been caused
+        18 | ...leak.  Months later, on 18 August 2006, NASA signed... -> leak.  Months later, on 18 August two thousand six, NASA signed
+     2006, | ...nths later, on 18 August 2006, NASA signed an agreement... -> nths later, on 18 August two thousand six, NASA signed an agreement
+      NASA | ...ater, on 18 August 2006, NASA signed an agreement with... -> ater, on 18 August two thousand six, NASA signed an agreement with
+       278 | ...eement with SpaceX worth 278 million dollars. It was... -> eement with SpaceX worth 278 million dollars. It was
+      NASA | ...was a condition, though. NASA would hand it over in st... -> was a condition, though. NASA would hand it over in st
+         1 | ...worked.  A second Falcon 1 lifted off in March 2007... -> worked.  A second Falcon 1 lifted off in March two thousand seven
+      2007 | ...on 1 lifted off in March 2007 and climbed to about 300... -> on 1 lifted off in March two thousand seven and climbed to about 300
+       300 | ...007 and climbed to about 300 kilometres. Then its sec... -> 007 and climbed to about 300 kilometres. Then its sec
+      2008 | ...third try came in August 2008. Just after the two stag... -> third try came in August two thousand eight. Just after the two stag
+      NASA | ...Money was tight as well. NASA's own history of the pro... -> Money was tight as well. NASA's own history of the pro
+      NASA | ...president, later told a NASA interviewer what her har... -> president, later told a NASA interviewer what her har
+        28 | ...g through it".  Then, on 28 September 2008, on the f... -> g through it.  Then, on 28 September two thousand eight, on the f
+     2008, | ....  Then, on 28 September 2008, on the fourth try, Falco... -> .  Then, on 28 September two thousand eight, on the fourth try, Falco
+         1 | ...n the fourth try, Falcon 1 reached orbit. According... -> n the fourth try, Falcon 1 reached orbit. According
+       FAA | ...orbit. According to the FAA, it was the first succes... -> orbit. According to the FAA, it was the first succes
+      NASA | ...only a few months later, NASA became one.  On 23 Decem... -> only a few months later, NASA became one.  On 23 Decem
+        23 | ...er, NASA became one.  On 23 December 2008, NASA gave... -> er, NASA became one.  On 23 December two thousand eight, NASA gave
+     2008, | ...ame one.  On 23 December 2008, NASA gave SpaceX a contr... -> ame one.  On 23 December two thousand eight, NASA gave SpaceX a contr
+      NASA | ...e.  On 23 December 2008, NASA gave SpaceX a contract w... -> e.  On 23 December two thousand eight, NASA gave SpaceX a contract w
+       1.6 | ...SpaceX a contract worth 1.6 billion dollars for 12 c... -> SpaceX a contract worth 1.6 billion dollars for 12 c
+        12 | ...1.6 billion dollars for 12 cargo flights to the spa... -> 1.6 billion dollars for 12 cargo flights to the spa
+      NASA | ...ny's capsule.  This time NASA was buying deliveries ra... -> ny's capsule.  This time NASA was buying deliveries ra
+        9, | ...Its next rocket, Falcon 9, flew for the first time... -> Its next rocket, Falcon 9, flew for the first time
+         4 | ...ew for the first time on 4 June 2010.  On 25 May 20... -> ew for the first time on 4 June twenty ten.  On 25 May 20
+      2010 | ...the first time on 4 June 2010.  On 25 May 2012, a Drag... -> the first time on 4 June twenty ten.  On 25 May twenty twelve, a Drag
+        25 | ...time on 4 June 2010.  On 25 May 2012, a Dragon capsu... -> time on 4 June twenty ten.  On 25 May twenty twelve, a Dragon capsu
+     2012, | ...4 June 2010.  On 25 May 2012, a Dragon capsule berthed... -> 4 June twenty ten.  On 25 May twenty twelve, a Dragon capsule berthed
+     2015, | ...le as well.  In December 2015, SpaceX landed a rocket t... -> le as well.  In December twenty fifteen, SpaceX landed a rocket t
+     2017, | ...n be flown again, and by 2017, SpaceX says, it was rout... -> n be flown again, and by twenty seventeen, SpaceX says, it was rout
+         9 | ...irst stage of its Falcon 9.  By March 2026, one Fal... -> irst stage of its Falcon 9.  By March twenty twenty-six, one Fal
+     2026, | ...its Falcon 9.  By March 2026, one Falcon 9 first stage... -> its Falcon 9.  By March twenty twenty-six, one Falcon 9 first stage
+         9 | ...y March 2026, one Falcon 9 first stage had flown 34... -> y March twenty twenty-six, one Falcon 9 first stage had flown 34
+        34 | ...9 first stage had flown 34 times.   A rocket that c... -> 9 first stage had flown 34 times.   A rocket that c
+     2019, | ...hing cargo of its own in 2019, the first Starlink satel... -> hing cargo of its own in twenty nineteen, the first Starlink satel
+     2020, | ...omers was switched on in 2020, and Starlink went on to... -> omers was switched on in twenty twenty, and Starlink went on to
+     2025, | ...s. Over the two years to 2025, its sales went from 3.9... -> s. Over the two years to twenty twenty-five, its sales went from 3.9
+       3.9 | ...025, its sales went from 3.9 billion dollars to 11.4... -> 025, its sales went from 3.9 billion dollars to 11.4
+      11.4 | ...m 3.9 billion dollars to 11.4 billion.  Its profit gre... -> m 3.9 billion dollars to 11.4 billion.  Its profit gre
+      2025 | ...r than its sales, and in 2025 Starlink made 4.4 billio... -> r than its sales, and in twenty twenty-five Starlink made 4.4 billio
+       4.4 | ...nd in 2025 Starlink made 4.4 billion dollars from run... -> nd in twenty twenty-five Starlink made 4.4 billion dollars from run
+     2025, | ...y grew. It lost money in 2025, a year in which it spent... -> y grew. It lost money in twenty twenty-five, a year in which it spent
+       3.0 | ...a year in which it spent 3.0 billion dollars on resea... -> a year in which it spent 3.0 billion dollars on resea
+     2025, | ...as a rocket company. By 2025, on our reading of the fi... -> as a rocket company. By twenty twenty-five, on our reading of the fi
+     2026, | ...ing money.   But in June 2026, SpaceX published its pro... -> ing money.   But in June twenty twenty-six, SpaceX published its pro
+         2 | ...han Starlink earned.  On 2 February 2026, SpaceX ha... -> han Starlink earned.  On 2 February twenty twenty-six, SpaceX ha
+     2026, | ...k earned.  On 2 February 2026, SpaceX had bought xAI, a... -> k earned.  On 2 February twenty twenty-six, SpaceX had bought xAI, a
+     2025, | ...grew every year. But in 2025, the group as a whole los... -> grew every year. But in twenty twenty-five, the group as a whole los
+        AI | ...e the difference was the AI business. That business... -> e the difference was the AI business. That business
+       6.4 | ...ness. That business lost 6.4 billion dollars on its o... -> ness. That business lost 6.4 billion dollars on its o
+     2025, | ...ars on its operations in 2025, more than Starlink's who... -> ars on its operations in twenty twenty-five, more than Starlink's who
+      12.7 | ...t on building that year, 12.7 billion dollars went to... -> t on building that year, 12.7 billion dollars went to
+        AI | ...billion dollars went to AI.  So SpaceX sold shares... -> billion dollars went to AI.  So SpaceX sold shares
+        AI | ...mpany's growth. It named AI computing first, then la... -> mpany's growth. It named AI computing first, then la
+        15 | ...When the sale closed on 15 June 2026, about 85.7 bi... -> When the sale closed on 15 June twenty twenty-six, about 85.7 bi
+     2026, | ...e sale closed on 15 June 2026, about 85.7 billion dolla... -> e sale closed on 15 June twenty twenty-six, about 85.7 billion dolla
+      85.7 | ...d on 15 June 2026, about 85.7 billion dollars of new c... -> d on 15 June twenty twenty-six, about 85.7 billion dollars of new c
+        AI | ...a year earlier, and the AI business grew fastest.... -> a year earlier, and the AI business grew fastest.
+      2026 | ...the first nine months of 2026.  Starlink made a profit... -> the first nine months of twenty twenty-six.  Starlink made a profit
+        AI | ...t, while the rockets and AI both made losses. Put St... -> t, while the rockets and AI both made losses. Put St
+       705 | ...gainst those losses, and 705 million dollars was left... -> gainst those losses, and 705 million dollars was left
+        10 | ...ng on building ran about 10 billion dollars ahead of... -> ng on building ran about 10 billion dollars ahead of
+        AI | ...of that building was for AI. For every dollar the AI... -> of that building was for AI. For every dollar the AI
+        AI | ...AI. For every dollar the AI business brought in that... -> AI. For every dollar the AI business brought in that
+         2 | ...rter, SpaceX spent about 2 dollars and 18 cents bui... -> rter, SpaceX spent about 2 dollars and 18 cents bui
+        18 | ...pent about 2 dollars and 18 cents building for it.... -> pent about 2 dollars and 18 cents building for it.
+     2026, | ...first three quarters of 2026, they almost doubled agai... -> first three quarters of twenty twenty-six, they almost doubled agai
+      13.7 | ...nths a year before, from 13.7 billion dollars to 27.1... -> nths a year before, from 13.7 billion dollars to 27.1
+      27.1 | ...13.7 billion dollars to 27.1 billion. Its spending on... -> 13.7 billion dollars to 27.1 billion. Its spending on
+      28.4 | ...t yet done. It grew from 28.4 billion dollars at the e... -> t yet done. It grew from 28.4 billion dollars at the e
+      2025 | ...on dollars at the end of 2025 to 63 billion nine month... -> on dollars at the end of twenty twenty-five to 63 billion nine month
+        63 | ...rs at the end of 2025 to 63 billion nine months late... -> rs at the end of twenty twenty-five to 63 billion nine months late
+      2025 | ...research cost so much in 2025. In the same quarter tha... -> research cost so much in twenty twenty-five. In the same quarter tha
+      2029 | ...irst launch targeted for 2029.  Most of it goes to AI,... -> irst launch targeted for twenty twenty-nine.  Most of it goes to AI,
+        AI | ...029.  Most of it goes to AI, and there the plan reac... -> 029.  Most of it goes to AI, and there the plan reac
+        AI | ...bit. SpaceX wants to put AI computers on satellites,... -> bit. SpaceX wants to put AI computers on satellites,
+        AI | ...in deploying our orbital AI compute satellites as ea... -> in deploying our orbital AI compute satellites as ea
+      2028 | ...e satellites as early as 2028".   There is good news i... -> e satellites as early as twenty twenty-eight.   There is good news i
+        AI | ...d that same quarter, the AI business made an operati... -> d that same quarter, the AI business made an operati
+      20.9 | ...oes not name, brought in 20.9 percent of SpaceX's reve... -> oes not name, brought in 20.9 percent of SpaceX's reve
+      2025 | ...t of SpaceX's revenue in 2025.  After the share sale,... -> t of SpaceX's revenue in twenty twenty-five.  After the share sale,
+      82.3 | ...re of the votes at about 82.3 percent, and it lists th... -> re of the votes at about 82.3 percent, and it lists th
+        35 | ...as a risk.  SpaceX flew 35 launches in the third qu... -> as a risk.  SpaceX flew 35 launches in the third qu
+     2026, | ...in the third quarter of 2026, against 44 a year before... -> in the third quarter of twenty twenty-six, against 44 a year before
+        44 | ...quarter of 2026, against 44 a year before. Starlink'... -> quarter of twenty twenty-six, against 44 a year before. Starlink'
+        20 | ...one paid fell.  Then, on 20 October 2026, SpaceX sai... -> one paid fell.  Then, on 20 October twenty twenty-six, SpaceX sai
+     2026, | ...ll.  Then, on 20 October 2026, SpaceX said its board ha... -> ll.  Then, on 20 October twenty twenty-six, SpaceX said its board ha
+         7 | ...ombining with Tesla.  On 7 December 2026, SpaceX sa... -> ombining with Tesla.  On 7 December twenty twenty-six, SpaceX sa
+     2026, | ...th Tesla.  On 7 December 2026, SpaceX said the two side... -> th Tesla.  On 7 December twenty twenty-six, SpaceX said the two side
+      NASA | ...for SpaceX? First it was NASA, which paid only when ea... -> for SpaceX? First it was NASA, which paid only when ea
+     2026, | ...nine months to September 2026, Starlink's profit covere... -> nine months to September twenty twenty-six, Starlink's profit covere
+        AI | ...osses of the rockets and AI together. Since June 202... -> osses of the rockets and AI together. Since June 202
+     2026, | ...AI together. Since June 2026, shareholders and lenders... -> AI together. Since June twenty twenty-six, shareholders and lenders
+     2027, | ...en, in the first half of 2027, SpaceX expects to close... -> en, in the first half of twenty twenty-seven, SpaceX expects to close
+        12 | ...link Mobile service.  On 12 June 2027, the lock-up t... -> link Mobile service.  On 12 June twenty twenty-seven, the lock-up t
+     2027, | ...ile service.  On 12 June 2027, the lock-up that has kep... -> ile service.  On 12 June twenty twenty-seven, the lock-up that has kep
+     2006, | ...old comes to an end.  In 2006, NASA's money was "to be... -> old comes to an end.  In two thousand six, NASA's money was to be
+      NASA | ...mes to an end.  In 2006, NASA's money was "to be paid... -> mes to an end.  In two thousand six, NASA's money was to be paid
+     2026, | ...ilestone completion". In 2026, the money from the share... -> ilestone completion. In twenty twenty-six, the money from the share
+        AI | ...rlink or the spending on AI? This video is for educa... -> rlink or the spending on AI? This video is for educa

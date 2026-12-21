@@ -1,0 +1,26 @@
+(compared with the script as the previous review (content/2026-12-17-spacex-filings-story/audits/2026-12-19_pictures_review_draft3z.md) saw it)
+# Fact diff: /home/claude/youtube-studio-video-spacex-filings/content/2026-12-17-spacex-filings-story/audits/_launch/old_script_8997443373.md -> /home/claude/youtube-studio-video-spacex-filings/content/2026-12-17-spacex-filings-story/script.md
+
+0 fact mentions gone, 2 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **number** `6.5 billion`: About 93.5 billion of that was cash or close to it, and the rest, about 6.5 billion, was short-term securities, money it had lent to governments.
+- **number** `93.5 billion`: About 93.5 billion of that was cash or close to it, and the rest, about 6.5 billion, was short-term securities, money it had lent to governments.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - "About 93.5 billion of that was cash or close to it, and the rest, about 6.5 billion, was short-term securities, money it had lent to governments." <- c78 (SpaceX Form 10-Q for the quarter to 30 J
+- removed:   - "Altogether, by the end of June 2026, it had about 100 billion dollars in cash and in money it had lent to governments." <- c156 (SpaceX Q2 2026 results release (Ex. 99.1 to 8-K of 4 Aug 2026, acc
+- added:   - "Altogether, by the end of June 2026, it had about 100 billion dollars." <- c156 (SpaceX Q2 2026 results release (Ex. 99.1 to 8-K of 4 Aug 2026, accession 0001628280-26-052: "We ended the second q
+- added:   - "Its filings list both among its main sources of cash." <- c170 (SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-26: "short-term marketable securities of $6
+- removed:   - "SpaceX's filings count those holdings as short-term securities, one of its main sources of cash." <- c170 (SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

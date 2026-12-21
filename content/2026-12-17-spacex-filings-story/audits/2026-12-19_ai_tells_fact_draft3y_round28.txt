@@ -1,0 +1,87 @@
+sentences 162, words 2657, mean 16.4, sd 5.7, short(<=5) 3, long(>=25) 8
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+    dollars building data centres, rockets and satellites.
+   Its own filings, with records from NASA and from the FAA,
+    new money was for deliveries, so it depended on flying again and again.
+   shipping firms, other businesses and governments,
+   and from subscriptions, data deals and access to its Grok AI models.
+    came first in its list, then launch and satellites.
+    government space programmes, from Starlink, and from ads on X and AI services.
+    centres full of AI computers, rockets and launch sites, and Starlink satellites.
+   called Terafab, to make chips with Tesla and Intel.
+   money will be split between AI, launch and satellites.
+   then NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['raising']: NASA later added more to the deal, but in the end SpaceX put...
+  ['flying']: Unlike the milestone payments, this new money was for delive...
+  ['dragon']: The milestone money helped pay for the Falcon 9 rocket and t...
+  ['stage']: In December 2015, SpaceX launched a rocket to space and land...
+  ['anthropic']: It had started renting computing power to other companies, s...
+  ['cents', 'dollar']: For every dollar of AI sales that quarter, SpaceX spent abou...
+  ['backlog']: SpaceX also has sales already lined up, which it calls its b...
+  ['backlog']: Backlog means work customers have signed up for, and sometim...
+  ['means']: For Starlink, building means more of those new satellites an...
+  ['gigawatts', 'power']: For AI, building means data centres full of chips, counted i...
+  ['equipment']: Since then, an investment vehicle linked to the firm Apollo ...
+  ['computers']: Further out, SpaceX wants to put AI computers on satellites ...
+  ['operating']: Starlink's operating profit in the third quarter was about d...
+  ['customer']: One customer of the AI business, unnamed in the filing, acco...
+  ["company's"]: If that one customer left, about a third of the company's sa...
+  ['tesla']: Then, on 20 October 2026, SpaceX said its board had set up a...
+  ['whether']: Three things will show whether that can last....
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.35  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 5  [flag >= 5]
+  spoken sentences over 25 words: 8  [ear rule: one breath; keep few]
+  distinct first words: 0.60  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors, then NASA, milestone b
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 47 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  6 (2.3 per 1k words): , keeping, , using, , shipping, , handing, , borrowing, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spacex spent billion dollars; was more than the; so who has paid; who has paid for; has paid for spacex; and the ai business; pays for the others; pay for spacex's next; to the space station; its own running costs; spent billion dollars on; on our reading of; our reading of the; reading of the figures; shares to the public
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.
+  Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest.
+  More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

@@ -209,7 +209,7 @@ def cmd_check(v, nn):
     fails = [m for l, m in res if l == 'FAIL']
     for l, m in res: print(f'{l:4}  {m}')
     if not res: print(f'PASS  {f.name}: RANGE {rng}, {len(ents)} entries, every check above passed')
-    elif not fails: print(f'PASS  {f.name}: no FAIL (WARNs above are estimates: look at them in the stills)')
+    elif not fails: print(f'PASS  {f.name}: nothing failed (WARNs above are estimates: look at them in the stills)')
     sys.exit(1 if fails else 0)
 
 

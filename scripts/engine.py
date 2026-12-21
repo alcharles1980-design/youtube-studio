@@ -513,6 +513,9 @@ def stage_evidence(v):
     try: files = json.load(open(v / 'media.json')).get('files', {}) if (v / 'media.json').is_file() else {}
     except (ValueError, AttributeError): files = {}
     for k in sorted(files if isinstance(files, dict) else []):
+        # (19 Dec 2026) a cut Albert watched and sent back for rework is not work ahead of the open box: media.json marks it
+        # "superseded": "<date>: <his words, as in memory/CORRECTIONS.md>" (SpaceX v1, his 17:52 ET notes). It stays on record; it is no longer evidence.
+        if isinstance(files[k], dict) and str(files[k].get('superseded', '')).strip(): continue
         if re.search(r'^voice/picks/(?!hook)', k): out.append((7, f'media.json {k} (picked voice takes)'))
         elif re.search(r'previews/full-|renders/full', k): out.append((9, f'media.json {k} (a full render)'))
         elif re.search(r'previews/opening', k): out.append((4.5, f'media.json {k} (an opening test)'))
@@ -673,8 +676,15 @@ def month_spend(month=None):
 
 def video_spend(folder):
     """Dollars logged for one video: cost rows whose `what` or `branch` names its folder or its slug."""
-    keys = (folder, folder[11:])
-    return round(sum(dollars(r) for r in cost_rows() if any(k and k in (r.get('what', '') + ' ' + r.get('branch', '')) for k in keys)), 2)
+    # 19 Dec 2026: keys match as whole names (a test video "vid" matched every "video/..." branch), and an estimate row whose job has an
+    # ACTUAL row is not counted twice (the actual replaces it).
+    keys = [re.compile(r'(?<![\w])' + re.escape(k) + r'(?![\w])') for k in (folder, folder[11:]) if k]
+    rows = [r for r in cost_rows() if any(k.search(r.get('what', '') + ' ' + r.get('branch', '')) for k in keys)]
+    done = {m.group(1) for r in rows if 'ACTUAL' in r.get('what', '') for m in [re.search(r'job ([0-9a-f]{16,})', r['what'])] if m}
+    def counted(r):
+        m = re.search(r'job ([0-9a-f]{16,})', r.get('what', ''))
+        return not (m and m.group(1) in done and not r.get('actual_usd') and 'ACTUAL' not in r.get('what', ''))
+    return round(sum(dollars(r) for r in rows if counted(r)), 2)
 
 
 def albert_queue(from_status):

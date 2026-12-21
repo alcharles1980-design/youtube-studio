@@ -1,0 +1,22 @@
+# Proposed new rows, script draft 3v (19 Dec 2026), from the scriptwriter. NOT in claims.yaml: the source-researcher adds them.
+# Both figures are already in c73's note ("Starlink in the same quarter, 1,543 / 5,248 = 0.29; rockets 1,606 / 1,767 = 0.91").
+# c70's value holds only the AI figure; c70's quote/note hold the Space and Connectivity capex; c52/c53 hold segment revenue.
+new_rows:
+- id: c158
+  fact: OURS - in Q3 2026 Starlink (Connectivity) spent about 0.29 dollars on building (capex) for every dollar of its revenue (1,543 / 5,248).
+  kind: own
+  calc: 1543000000 / c53 * 100
+  value: 29.4
+  unit: US cents of capex per USD of revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  why: R15/R16 - the AI figure (c73, 2.18) needs its comparison spoken.
+- id: c159
+  fact: OURS - in Q3 2026 the rockets (Space) spent about 0.91 dollars on building (capex) for every dollar of their revenue (1,606 / 1,767).
+  kind: own
+  calc: 1606000000 / 1767000000 * 100
+  value: 90.9
+  unit: US cents of capex per USD of revenue
+  as_of: '2026-09-30'
+  stale_after: '2027-01-15'
+  why: R15/R16 - the AI figure (c73, 2.18) needs its comparison spoken.

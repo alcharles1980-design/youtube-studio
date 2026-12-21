@@ -1,0 +1,77 @@
+{
+  "kind": "viewer",
+  "key": "value_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3q",
+  "round": 7,
+  "scored_rounds_before": 6,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_value_review_draft3q.md",
+  "prompt": "pipeline/qa/value_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Viewer test",
+  "stamp": [
+    "Script sha: 146e7f49c396",
+    "Claims sha: fd75f6f9ba1f",
+    "Revision: 6f6e88b",
+    "Claims blob: c660cc92421a2b1ec03a57692c92d43fd59ce1b4",
+    "Spoken sha: 1f3912e939ca",
+    "Screen sha: 76bd71fdb0a2",
+    "Scope: full",
+    "Brief sha: f951289ba9e8"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-19_viewer_3q/content/2026-12-17-spacex-filings-story",
+  "script_sha": "146e7f49c396",
+  "script_blob": "8fa122c7379992c5f0e010855a61d28639dc470c",
+  "tools": {},
+  "attach": [],
+  "cut": null,
+  "head": "6f6e88b88eea3d8c20f8b71faa4ac0e714a06044",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_ai_tells_fact_draft3q_round21.txt": [
+      "??",
+      "5051f4192152af68"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_contract_check_fact_draft3q_round21.txt": [
+      "??",
+      "e87686fd8d44709e"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_fact_diff_fact_draft3q_round21.txt": [
+      "??",
+      "3783d93f9fa8132f"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_facts_check_fact_draft3q_round21.txt": [
+      "??",
+      "0d06172473b0afd2"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/2026-12-19_fact_review_draft3q.json": [
+      "??",
+      "42ab6a34f00317d7"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/old_script_ec3645a982.md": [
+      "??",
+      "d7b93e5d67c14ce8"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-17-spacex-filings-story/voice/body.wav": [
+      80128030,
+      1797679837287182558
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook.wav": [
+      2820694,
+      1797654132365372007
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook_mix.wav": [
+      5641310,
+      1797654152024043111
+    ]
+  },
+  "launched": "2026-12-19 07:10 ET",
+  "state": "rejected",
+  "albert_word": null,
+  "frames": [],
+  "why": "something this review reads changed since launch (the video's files, channel/ or pipeline/qa/, in the working tree or in a commit): pipeline/qa/pictures_pack.py, pipeline/qa/stills_prep.py. A reviewer writes its report and nothing else; launch it again on the current files."
+}

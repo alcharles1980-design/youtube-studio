@@ -4,7 +4,7 @@
 On 14 Dec the pilot opening's approval was never written down and a box was closed with an agent-written reason. This tool is the only way
 his word reaches a status page:
 
-  python3 scripts/approve.py record content/<folder> --box "<text that matches ONE box of his>" --words "<Albert's exact words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no] [--ask <id>] [--overtakes]
+  python3 scripts/approve.py record content/<folder> --box "<text that matches ONE box of his>" --words "<Albert's exact words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no] [--ask <id>] [--overtakes] [--again]
       --ask <id>: also sets that ask in ops/asks.yaml to answered (today's date, his words, a pointer to the ledger row); an unknown id refuses before anything is written.
       --overtakes: a yes is refused while an earlier unticked AGENT box of the same section is open (an approval must not jump the work in front of it); with --overtakes it is
       recorded and each of those boxes gets a dated note "[~] overtaken by Albert's word <date>" (they are NOT ticked).
@@ -86,9 +86,10 @@ def ledger_rows():
     return rows
 
 
-def ledger_add(date, video, box, words, source, yn='yes'):
-    """Append one row (never edits an old one). -> False when the same date, video, words and answer are already there (one row per approval)."""
-    if any(r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn for r in ledger_rows()): return False
+def ledger_add(date, video, box, words, source, yn='yes', again=False):
+    """Append one row (never edits an old one). -> False when the same date, video, words, answer and source are already there (one row per approval;
+    with again=True (record --again, 19 Dec 2026) the source also has to match, so a same-day repeat of a short answer gets its own row)."""
+    if any(r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn and (not again or norm(r.get('source', source)) == norm(source)) for r in ledger_rows()): return False
     t = LEDGER.read_text() if LEDGER.exists() else HEAD
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     LEDGER.write_text(t.rstrip('\n') + '\n' + f'| {date} | {cell(video)} | {cell(box)[:140]} | "{cell(words)}" | {yn} | {cell(source)} |\n')
@@ -123,7 +124,7 @@ def boxes(lines, text):
 
 
 def record(a):
-    opt, pos = parse(a, ('--box', '--words', '--date', '--source', '--ask'), ('--no', '--overtakes'))
+    opt, pos = parse(a, ('--box', '--words', '--date', '--source', '--ask'), ('--no', '--overtakes', '--again'))
     if len(pos) != 1 or not opt.get('box') or not opt.get('words'): die('usage: approve.py record content/<folder> --box "<box text>" --words "<his words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no]')
     if not str(opt.get('source', '')).strip() or len(re.findall(r'\w', opt.get('source', ''))) < 6: die('--source is required: where and when he said it (for example "chat, 15 Dec 2026 09:40 ET"). Words with no source are not recorded.')
     no = bool(opt.get('no'))
@@ -154,7 +155,8 @@ def record(a):
         for t in over[:6]: print(f'  open: {t[:110]}', file=sys.stderr)
         print('Do that work first, or record with --overtakes (they are then marked "[~] overtaken by Albert\'s word <date>", never ticked). Nothing was changed.', file=sys.stderr); sys.exit(2)
     form = f'**Albert ({d}{", no" if no else ""}):** "{words}"'
-    if any(norm(words) == norm(x.group(5)) and (x.group(4) is not None) == no for x in FORM.finditer(b.group(4))): die('that word is already on this box')
+    # --again (19 Dec 2026, PILOT_LESSONS 103): he can give the same short answer ("Yes") to two different questions on one day; the ledger row's source tells them apart.
+    if not opt.get('again') and any(norm(words) == norm(x.group(5)) and (x.group(4) is not None) == no for x in FORM.finditer(b.group(4))): die('that word is already on this box (if he really said it again, to a new question, add --again)')
     if no and b.group(2) in 'xX' and not decision: die('that box is already ticked with a yes: his "no" now is a change of mind. Tell the lead; nothing was changed.')
     text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4))                                    # the question is answered
     mark = 'x' if (not no and b.group(2) == ' ') else (' ' if (no and decision) else b.group(2))      # a no on the rounds box after his yes: rework, the box is open again
@@ -169,7 +171,7 @@ def record(a):
         box = box[:60]      # the rounds scored when he said it: the engine reads them back, so a later round is told from an earlier one even on the same day
         sec = dsec
         box += ' [rounds when recorded: ' + ' '.join(f'{k}={v}' for k, v in sorted(e.rounds_snapshot(folder, sec).items())) + ']'
-    added = ledger_add(d, folder.name, box, words, opt['source'].strip(), 'no' if no else 'yes')
+    added = ledger_add(d, folder.name, box, words, opt['source'].strip(), 'no' if no else 'yes', again=bool(opt.get('again')))
     if ask_id: close_ask(e, ask_id, words, d, folder.name)
     print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + (' (box ticked)' if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
     return 0

@@ -1,0 +1,138 @@
+{
+  "kind": "pictures",
+  "key": "pictures_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3z",
+  "round": 10,
+  "scored_rounds_before": 9,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_pictures_review_draft3z.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "art-director",
+  "section": "6. Pictures",
+  "stamp": [
+    "Script sha: 62aea94c33b0",
+    "Claims sha: 0e7131365034",
+    "Revision: 5fd5e4c",
+    "Claims blob: 44819636cbc71cea6bd67c5aa121d7938529068a",
+    "Spoken sha: 825dcd16feef",
+    "Screen sha: 1b9ef5ea628c",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-19_pictures_3z/content/2026-12-17-spacex-filings-story",
+  "script_sha": "62aea94c33b0",
+  "script_blob": "89974433735b00a1f5cb475d56469464c582bb51",
+  "tools": {
+    "contract_render": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_contract_check_render_pictures_draft3z_round10.txt"
+  },
+  "attach": [
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/map.md",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/break_1.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/break_2.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/break_3.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/break_4.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/break_5.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/break_6.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/break_7.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/break_8.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_00.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_01.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_02.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_03.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_04.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_05.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_06.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_07.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_08.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/early_09.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/hook.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/hook_every_0.5s_00.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/hook_every_0.5s_01.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/hook_every_0.5s_02.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/hook_every_0.5s_03.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/hook_every_0.5s_04.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_00.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_01.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_02.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_03.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_04.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_05.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_06.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_07.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_08.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v2a/late_09.jpg"
+  ],
+  "cut": null,
+  "head": "5fd5e4cd229bdd08c942d2b48c6ba0ccbab83f1b",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_ai_tells_fact_draft3z_round29.txt": [
+      "??",
+      "451abb0b0e12f00c"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_contract_check_fact_draft3z_round29.txt": [
+      "??",
+      "09ca63117135d3a4"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_contract_check_render_pictures_draft3z_round10.txt": [
+      "??",
+      "c588edc5d630e725"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_fact_diff_fact_draft3z_round29.txt": [
+      "??",
+      "74234f998de1e7c4"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_facts_check_fact_draft3z_round29.txt": [
+      "??",
+      "0d06172473b0afd2"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/2026-12-19_fact_review_draft3z.json": [
+      "??",
+      "a25c48bc1b6e3961"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/old_script_e8dfcb3f44.md": [
+      "??",
+      "2ccc99de7334b550"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-17-spacex-filings-story/voice/body.wav": [
+      82289170,
+      1797707996560856429
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook.wav": [
+      2820694,
+      1797654132365372007
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook_mix.wav": [
+      5641310,
+      1797654152024043111
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3w_lines.py": [
+      1752,
+      1797727396443093356
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3y_lines.py": [
+      1752,
+      1797727396446392352
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3z_lines.py": [
+      1752,
+      1797729976329434448
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_retake_lines.py": [
+      1719,
+      1797698039037444608
+    ]
+  },
+  "launched": "2026-12-19 21:17 ET",
+  "state": "saved",
+  "albert_word": "2026-12-19 Yes run it",
+  "frames": [],
+  "saved": "2026-12-19 21:21 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 8,
+  "report_sha256": "f03c449c8ba9c4bec550433c9118921abb63cfb4d6875944788e54e5201f2d1a"
+}

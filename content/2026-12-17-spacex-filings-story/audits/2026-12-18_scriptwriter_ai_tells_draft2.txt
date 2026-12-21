@@ -1,0 +1,78 @@
+sentences 131, words 2107, mean 16.1, sd 5.8, short(<=5) 2, long(>=25) 10
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+   Its own filings, with NASA's and the FAA's records,
+    is also its chief executive, its chief technical officer and the chairman of its board.
+    new money was for deliveries, so it depended on flying again and again.
+   AI computing was named first, then launch and satellites,
+    brought in that quarter, SpaceX spent about 2 dollars and 18 cents building for it.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   That business lost 6.4 billion dollars on its operations in 2025, more than Starlink's whole profit. | Selling shares meant handing part of the company to outside investors in return for their cash. | In the sale itself,
+   After that came the millions paying for Starlink, whose profit, through September 2026, was carrying the running losses of the other two businesses. | Since June 2026, it has been the shareholders who bought into the sha
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['private']: Before any NASA money, there was private money....
+  ['history']: Besides his own money, NASA's history says, Musk turned to c...
+  ['second']: A second Falcon 1 lifted off in March 2007 and climbed to ab...
+  ['second', 'stage']: Soon its second stage ran into a problem controlling its rol...
+  ['dragon']: Almost two years on, a Dragon capsule berthed at the space s...
+  ['stage']: A rocket that lands can be used again, and by 2017, SpaceX s...
+  ['bought']: It showed a third business, one SpaceX had only just bought....
+  ['group', "group's", 'whole']: That is why the group's earlier sales look bigger than Space...
+  ['operations', 'whole']: Even so, in the last of those years, the group as a whole lo...
+  ['still']: None of this means the business was standing still....
+  ['backlog']: Customers have signed up for jobs SpaceX has been paid or pr...
+  ['board', 'committee']: Then, on 20 October 2026, SpaceX said its board had set up a...
+  ['agreement']: On 12 June 2027, the lock-up on Musk's own shares, the agree...
+  ['video']: Every figure in this video comes from a dated source shown o...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.36  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 7  [ear rule: one breath; keep few]
+  distinct first words: 0.60  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors, then NASA, one milesto
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 47 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  4 (1.9 per 1k words): , proving, , keeping, , using, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spent billion dollars on; so who has paid; who has paid for; has paid for spacex; and the ai business; spacex says it was; from billion dollars to; billion dollars to billion; in the third quarter; above a year earlier; a year earlier and; quarter on its own; business brought in that; brought in that quarter; the same three months
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  In late June it also sold bonds, and used the money to pay off a bridge loan in full, with anything left over for general purposes.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

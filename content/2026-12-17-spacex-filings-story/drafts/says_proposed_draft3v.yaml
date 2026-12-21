@@ -1,0 +1,15 @@
+# Proposed "says" changes for claims.yaml, script draft 3v (19 Dec 2026), from the scriptwriter (Albert's v1 notes, R15, R16).
+# NOT applied to claims.yaml: the source-researcher applies these (drafts/apply_says.py). Each list REPLACES the row's says.
+# c153-c157 were applied directly to claims.yaml by the scriptwriter (the showrunner allowed says edits on those five rows only).
+# New rows c158 and c159 (own sums from c70 and c52, already in c73's note) are in drafts/claims_proposed_draft3v.yaml.
+says:
+  c03: ["Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off", "That first failure, the FAA thought, had been caused by a fuel leak", "Its first rocket was Falcon 1, the one that failed in March 2006"]
+  c68: ["Almost tripling its sales in two years"]
+  c76: ["Over the same three months, its operations brought in 9.6 billion dollars of cash"]
+  c83: ["to 63 billion nine months later", "SpaceX expects only about two thirds of it to turn into sales within a year"]
+  c89: ["SpaceX plans to carry up to 60 of the satellites on each Starship launch"]
+  c94: ["SpaceX reported 1.7 gigawatts of computing capacity by the end of September 2026, up from 0.6 gigawatts a year earlier"]
+  c141: ["the AI firm Anthropic", "Anthropic agreed to pay 1.25 billion dollars a month, though either side may end the deal after the first three months"]
+  c50: ["has agreed to buy up to about 51.3 billion dollars of AI computing equipment and lease it to SpaceX", "SpaceX pays rent on it over about five years"]
+  c158: ["For Starlink, the same sum comes to about 29 cents for every dollar of its sales"]
+  c159: ["and for the rockets about 91 cents"]

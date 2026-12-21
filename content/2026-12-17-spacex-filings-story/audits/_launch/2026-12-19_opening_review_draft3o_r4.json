@@ -1,0 +1,62 @@
+{
+  "kind": "opening",
+  "key": "opening_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3o",
+  "round": 4,
+  "scored_rounds_before": 3,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_opening_review_draft3o_r4.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "render-engineer",
+  "section": "4b. Opening",
+  "stamp": [
+    "Script sha: 06907713904d",
+    "Claims sha: 0d177b930cbd",
+    "Revision: 33baa7f",
+    "Claims blob: 53bf3959520a28f234fbac426e1f52e25e9ff317",
+    "Spoken sha: e35209679a5b",
+    "Screen sha: 67374f36e34b",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-19_opening_3o/content/2026-12-17-spacex-filings-story",
+  "script_sha": "06907713904d",
+  "script_blob": "7883b939ca931ca4a93c0a4f47839ff61f249ebb",
+  "tools": {
+    "contract_voice": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_contract_check_voice_opening_draft3o_round4.txt",
+    "pace_opening": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_pace_check_opening_opening_draft3o_round4.txt"
+  },
+  "attach": [],
+  "cut": "/home/claude/youtube-studio-video-spacex-filings/WORK/opening-test.mp4",
+  "head": "33baa7f720f7f7f5617fd4f23c7c48b9104675d5",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_contract_check_voice_opening_draft3o_round4.txt": [
+      "??",
+      "5fe2863f4917b4c4"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-19_pace_check_opening_opening_draft3o_round4.txt": [
+      "??",
+      "a1cf6269be411141"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-17-spacex-filings-story/voice/hook.wav": [
+      2820694,
+      1797654132365372007
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook_mix.wav": [
+      5641310,
+      1797654152024043111
+    ]
+  },
+  "launched": "2026-12-19 01:15 ET",
+  "state": "saved",
+  "albert_word": null,
+  "saved": "2026-12-19 01:18 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "a7ff3d91866a6b54c0d0e344e261691c60d2457098d083a6c07c3b33c77f6838"
+}

@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""R18 shared helpers (Albert, 20 Dec 2026): the targets, the scope test and the video's imagery plan. Every R18 check in pipeline/qa reads these.
+
+  targets()           channel/imagery_targets.json (the ONE place every R18 number lives)
+  r18_video(v)        True when R18 is STRICT (FAIL) for this video: folder date >= scope.strict_from, or listed in scope.opt_in_videos (SpaceX after v3), or the video
+                      opts in (the line 'R18: strict' in status.md, or {"r18": "strict"} in visuals/imagery.json). Everything else is advisory (WARN).
+  plan(v)             {'steps': [...], 'layouts': [...], 'source': ..., 'notes': [...]} the picture plan in ONE shape:
+        steps    [{'p': paragraph, 'j': step, 't0': s or None, 'dur': s or None, 'chapter': 'Chapter 1: ...', 'images': [names], 'motion': kind, 'static_ok': bool, 'real_subjects': [..]}]
+        layouts  [{'p': paragraph, 't0': s or None, 'dur': s or None, 'type': a name from layout.named_types}]
+    Read from visuals/imagery_plan.json when the video has one (the new GPU image pipeline writes it: STUB until that exists), else DERIVED from visuals/spec.py,
+    visuals/scenes.py and voice/sentences.json (the SpaceX way). Nothing is imported from outside the video except the existing qa tools.
+  run_cli(name, run)  the shared command line of a check: `python3 pipeline/qa/<name>.py content/<folder> [--quiet]`; prints lines, exit 1 on a FAIL when R18 is strict.
+A check's `run(video, ...)` returns (fails, warns, info): lists of messages and one summary string."""
+import json, pathlib, re, runpy, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+TARGETS_FILE = ROOT / 'channel/imagery_targets.json'
+
+
+def targets(): return json.loads(TARGETS_FILE.read_text())
+
+
+def load_yaml(path):
+    import yaml
+    p = pathlib.Path(path)
+    return yaml.safe_load(p.read_text()) if p.exists() else None
+
+
+def r18_video(v):
+    v = pathlib.Path(v); t = targets()['scope']
+    m = re.match(r'(\d{4}-\d{2}-\d{2})-', v.name)
+    if m and m.group(1) >= t['strict_from']: return True
+    if v.name in t.get('opt_in_videos', []): return True
+    st = v / 'status.md'
+    if st.exists() and re.search(r'^\s*R18:\s*strict\b', st.read_text(), re.M | re.I): return True
+    im = v / 'visuals/imagery.json'
+    if im.exists():
+        try: return str(json.loads(im.read_text()).get('r18', '')).lower() == 'strict'
+        except ValueError: return False
+    return False
+
+
+def lines_of(fails, warns, info):
+    return [f'FAIL {m}' for m in fails] + [f'WARN {m}' for m in warns] + [info]
+
+
+def run_cli(name, run, argv=None):
+    a = sys.argv[1:] if argv is None else argv
+    pos = [x for x in a if not x.startswith('--')]
+    if len(pos) < 1: sys.exit(f'usage: python3 pipeline/qa/{name}.py content/<folder> [--quiet]')
+    v = pathlib.Path(pos[0]); strict = r18_video(v)
+    fails, warns, info = run(v)
+    if not strict: warns = [f'(advisory, R18 is not strict for this video) {m}' for m in fails] + warns; fails = []
+    for l in lines_of(fails, warns, info):
+        if '--quiet' not in a or l.startswith(('FAIL', 'WARN')): print(l)
+    print(f'{name.upper()}: {"FAIL" if fails else "PASS"} ({len(fails)} FAIL, {len(warns)} WARN; R18 {"strict" if strict else "advisory"})')
+    return 1 if fails else 0
+
+
+# ---------------------------------------------------------------- the plan
+def tag_of(v, scene):
+    return scene_tags(v).get(scene) or {}
+
+
+def scene_tags(v):
+    """-> {scene: tag dict} from visuals/scenes.py SCENE_TAGS, else visuals/scene_tags.json, else {}."""
+    v = pathlib.Path(v); f = v / 'visuals/scenes.py'
+    if f.exists():
+        try:
+            tags = runpy.run_path(str(f)).get('SCENE_TAGS')
+            if tags: return dict(tags)
+        except Exception: pass
+    j = v / 'visuals/scene_tags.json'
+    return json.loads(j.read_text()) if j.exists() else {}
+
+
+def alias_layout(name, t=None):
+    t = (t or targets())['layout']
+    if name in t['named_types']: return name
+    return t['aliases'].get(name) or t['aliases'].get(name.split('+')[0]) or None
+
+
+def plan(v):
+    v = pathlib.Path(v)
+    f = v / 'visuals/imagery_plan.json'
+    if f.exists():
+        d = json.loads(f.read_text()); steps = d.get('steps', [])
+        layouts = d.get('layouts') or [{'p': s.get('p'), 't0': s.get('t0'), 'dur': s.get('dur'), 'type': s['layout']} for s in steps if s.get('layout')]
+        return {'steps': steps, 'layouts': layouts, 'source': 'visuals/imagery_plan.json', 'notes': []}
+    if (v / 'visuals/spec.py').exists(): return derive(v)
+    return {'steps': [], 'layouts': [], 'source': None, 'notes': ['no visuals/imagery_plan.json and no visuals/spec.py']}
+
+
+def derive(v):
+    """The plan of a spec.py video (the SpaceX way): scenes shown by scene_events.shown, timings from voice/sentences.json, layouts from variety_check, motion from the camera tuple."""
+    import variety_check, scene_events
+    v = pathlib.Path(v); notes = []
+    m = runpy.run_path(str(v / 'visuals/spec.py')); spec = m.get('SPEC') or m.get('S') or []; hook = m.get('HOOK_PARAGRAPHS', 0)
+    scf = v / 'visuals/scenes.py'; ns = runpy.run_path(str(scf)) if scf.exists() else {}
+    tags = ns.get('SCENE_TAGS') or {}
+    rows = {}
+    sj = v / 'voice/sentences.json'
+    if sj.exists():
+        for r in json.loads(sj.read_text()):
+            if 't0' in r and 'dur' in r: rows[(r['p'], r['s'])] = r
+    else: notes.append('no voice/sentences.json: times are unknown, so the gap and screen-time checks are skipped')
+    bgd = v / 'visuals/backgrounds'
+    scenes = {p.stem for p in bgd.glob('*.jpg') if not p.stem.startswith(('ch_', 'cv_'))} if bgd.exists() else set()
+    kinds = variety_check.panel_kinds(v)
+    try: shown = scene_events.shown(v, spec, hook, ns)
+    except Exception as e: shown = []; notes.append(f'scene_events.shown failed ({type(e).__name__}: {str(e)[:80]})')
+    by = {}
+    for p, j, sc, how in shown: by.setdefault((p, j), []).append(sc)
+    prefixes = tuple(targets()['motion']['exempt_background_prefixes'])
+    steps, layouts = [], []
+    for i, e in enumerate(spec):
+        p = i + hook; sts = e.get('steps') or [[]]
+        mot = variety_check.motion(e.get('cam')); bg = str(e.get('bg', ''))
+        exempt = bg.startswith(prefixes) or (mot == 'static' and any(isinstance(o, dict) and o.get('k') == 'card' and re.search(r'\d', str(o.get('big', '') or o.get('t', ''))) for st in sts for o in st))
+        moving_els = sum(1 for st in sts if st) >= 2
+        kind = 'camera' if mot != 'static' else ('elements' if moving_els else 'static')
+        for j, st in enumerate(sts):
+            r = rows.get((p, j)); ims = list(dict.fromkeys(by.get((p, j), [])))
+            subj = sorted({(tags.get(s) or {}).get('real_subject') for s in ims} - {None})
+            steps.append({'p': p, 'j': j, 't0': r['t0'] if r else None, 'dur': r['dur'] if r else None, 'chapter': (r or rows.get((p, 0)) or {}).get('sec'), 'images': ims,
+                          'motion': kind, 'static_ok': bool(exempt), 'real_subjects': subj})
+        lay = variety_check.layout(e, kinds, scenes); first = rows.get((p, 0)); tot = sum(rows[(p, j)]['dur'] for j in range(len(sts)) if (p, j) in rows)
+        layouts.append({'p': p, 't0': first['t0'] if first else None, 'dur': tot if first else None, 'type': alias_layout(lay) or f'?{lay}'})
+    return {'steps': steps, 'layouts': layouts, 'source': 'derived from visuals/spec.py', 'notes': notes}
+
+
+def narration_end(steps):
+    ends = [s['t0'] + s['dur'] for s in steps if s.get('t0') is not None and s.get('dur') is not None]
+    return max(ends) if ends else None

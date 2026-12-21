@@ -1,0 +1,119 @@
+{
+  "kind": "pictures",
+  "key": "pictures_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "4",
+  "round": 12,
+  "scored_rounds_before": 11,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-20_pictures_review_draft4_r2.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "art-director",
+  "section": "6. Pictures",
+  "stamp": [
+    "Script sha: f5277baf9362",
+    "Claims sha: 463c45bccbc1",
+    "Revision: 5139fcb8",
+    "Claims blob: 5a5b4bb819f2e51f82168c64e258a43f994405b4",
+    "Spoken sha: ffa225f5754f",
+    "Screen sha: 0c7894756911",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-20_pictures_4/content/2026-12-17-spacex-filings-story",
+  "script_sha": "f5277baf9362",
+  "script_blob": "92c2e109f6645288cf19c188dbb96e6538492413",
+  "tools": {
+    "contract_render": "content/2026-12-17-spacex-filings-story/audits/2026-12-20_contract_check_render_pictures_draft4_round12.txt"
+  },
+  "attach": [
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/map.md",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/break_1.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/break_2.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/break_3.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/break_4.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/break_5.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/break_6.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/break_7.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/break_8.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_00.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_01.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_02.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_03.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_04.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_05.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_06.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_07.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_08.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/early_09.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/hook.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/hook_every_0.5s_00.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/hook_every_0.5s_01.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/hook_every_0.5s_02.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/hook_every_0.5s_03.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/hook_every_0.5s_04.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/hook_every_0.5s_05.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_00.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_01.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_02.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_03.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_04.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_05.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_06.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_07.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_08.jpg",
+    "/home/claude/youtube-studio-video-spacex-filings/WORK/pictures_v3/late_09.jpg"
+  ],
+  "cut": null,
+  "head": "5139fcb85d32d599ffe96363f86d80e0e8fa2349",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-20_contract_check_render_pictures_draft4_round12.txt": [
+      "??",
+      "708ff491b5996cc3"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-17-spacex-filings-story/voice/body.wav": [
+      93040162,
+      1797739662393512215
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook.wav": [
+      3482106,
+      1797737854116834272
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook_mix.wav": [
+      6964134,
+      1797737888037406742
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3w_lines.py": [
+      1752,
+      1797727396443093356
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3y_lines.py": [
+      1752,
+      1797727396446392352
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3z_lines.py": [
+      1752,
+      1797729976329434448
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_3za_lines.py": [
+      1757,
+      1797733419113028818
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/make_retake_lines.py": [
+      1719,
+      1797698039037444608
+    ]
+  },
+  "launched": "2026-12-20 09:17 ET",
+  "state": "saved",
+  "albert_word": "2026-12-20 Yes and I will sleep now so build out the whole of v3 dont wait for me to see the preview",
+  "frames": [],
+  "saved": "2026-12-20 09:28 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 7,
+  "report_sha256": "f60988975c1930858798131c13b7585067d392164281d08e119c90352cf96230"
+}

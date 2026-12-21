@@ -5,6 +5,7 @@ number with no source, a picture that did not match its line, a script changed a
 usage: python3 pipeline/qa/contract_check.py content/<folder> [--stage script|voice|render|upload] [--json]
 Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not exist yet is skipped with a note.
 
+  script  FIX-QUOTES (PILOT_LESSONS 100; videos from 2026-12-17) every sentence changed since the script the latest fact review read has a drafts/changes_log.md entry quoting its source line, found word for word in research/sources (pipeline/qa/fix_quotes.py)
   script  CLAIMS    every number spoken in the script is covered by a row of claims.yaml (the claims ledger); every row
                     has a dated source; rows that are our own arithmetic are worked out again from the rows they use
           QUOTES    words in quotation marks are the source's own words: some row's "quote" holds them (a real person is
@@ -17,6 +18,23 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   render  PICTURES  one picture-plan entry for every paragraph after the hook; no paragraph has more steps than sentences
           NUMBERS   every number drawn on screen (visuals/spec.py) is also in the script or the ledger
           TIMINGS   voice/sentences.json (the one source of timings) still matches the lines
+          NOTE-SCREEN (19 Dec 2026, PILOT_LESSONS 83; WARN only until its false-positive rate is known) a script picture note that says an item is "not drawn"
+                    while its number is on screen, an on-screen figure the note and the words never give, a note figure not on screen
+                    (pipeline/qa/note_screen.py, which has the detail; a FAIL there shows here as a WARN)
+          INFO-CHECK (19 Dec 2026, PILOT_LESSONS 89, R15) FAIL: a document page of grey placeholder lines with no words beyond its header (doc(), p31_note1()) on
+                    screen; WARN: nothing to read for 1 s+, only 4 words or fewer for 4.5 s+, a paragraph changing the picture far less often than NVIDIA's median
+                    (pipeline/qa/info_check.py; the NVIDIA benchmark has 0 DOCPAGE and 8 WARN-level hits, so only DOCPAGE is a FAIL)
+          PACE / OVERLAP (20 Dec 2026, videos from 2026-12-17) FAIL: the newest pictures pack's map.md says PACE FAIL (the stricter count; no pack or no PACE line also FAILs); overlay_overlap.py finds a stamp over
+                    another box, the source line, the Analyst or an edge
+          SCRIPT-ACCEPTED (PILOT_LESSONS 97; videos from 2026-12-17) FAIL: gate 4 not closed for the current script (no recorded yes of Albert's, no current passing cold review and viewer test)
+          FRAME / VARIETY (20 Dec 2026, R17, PILOT_LESSONS 109 and 110; only a video with visuals/panels.py) FAIL: a still over 45% bare background or with a card over 40%
+                    empty (pictures pack's frame_fill.txt, pipeline/qa/frame_fill.py); a layout over twice in a row or over 25% of the video, a camera move over 25%
+                    (visuals/spec.py, pipeline/qa/variety_check.py); CARD-SOURCES (PILOT_LESSONS 105, 102): a figure with no claims row, a source line that names
+                    none of its row's documents, an own sum without 'our arithmetic', a digit in a panel/chart id (pipeline/qa/card_sources.py)
+          R18 (20 Dec 2026, Albert 16:08 ET; strict = FAIL for videos dated 2026-12-21 or later and the opt-in videos (SpaceX after v3), WARN for older ones; channel/imagery_targets.json)
+                    UNIQUE (unique_images.py), ARCHIVE (archive_sources.py), MOTION (motion_check.py), LAYOUT (layout_variety.py), TEXTFIT (text_fit.py, the pack's browser measurement),
+                    CLIPS (clips_check.py), SPEND (spend_check.py), DISCLOSURE (ai_disclosure.py, R18i)
+  SCENE-EVENTS  an event scene (SCENE_TAGS in visuals/scenes.py) only where the spoken words name that event (pipeline/qa/scene_events.py, PILOT_LESSONS 111)
           HOLDS     a picture held into a chapter break, estimated from the plan and the timings before filming
                     (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 4.5 s+ into a break, WARN 3.5 s+; WARN 8 s+ elsewhere
           LISTEN-BODY (17 Dec 2026, PILOT_LESSONS 79) the body's listen-back is SAVED: audits/*_listen_body.md (full pass) and, when the body
@@ -532,6 +550,12 @@ def check_pictures(v, spoken, raw, add):
                 if val not in have: missing.setdefault(core, (i + hook, text))
     for core, (p, text) in sorted(missing.items()): add('FAIL', f'NUMBERS: {core} is drawn on screen in paragraph {p} ("{text[:60]}") but is not in the script, its Sources or the ledger')
     if not missing: add('PASS', 'NUMBERS: every number drawn on screen is in the script, its Sources or the ledger')
+    # PILOT_LESSONS 106 (20 Dec 2026): a document-page card's highlighted text must be the source's own words (pipeline/qa/docpage_quotes.py)
+    if (r17_video(v) or (v / 'visuals/panels.py').exists()) and (v / 'research/sources').is_dir():
+        try:
+            sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import docpage_quotes
+            for sev, msg in docpage_quotes.check(v): add(sev, msg)
+        except Exception as e: add('WARN', f'DOCPAGE: could not run docpage_quotes.py ({type(e).__name__}: {str(e)[:80]})')
     # a quote card that shows words in quotation marks: the words must be spoken in the script or held in a ledger row's quote
     held = qnorm(' / '.join(t for _, _, t in spoken)) + ' / '
     if ledger:
@@ -544,6 +568,180 @@ def check_pictures(v, spoken, raw, add):
             if m and qnorm(m.group(1) or m.group(2)) not in held:
                 add('FAIL', f'QUOTES: the quote card in paragraph {i + hook} shows "{(m.group(1) or m.group(2))[:70]}" in quotation marks, but those words are not in the script or in a ledger row\'s quote')
 
+
+def check_note_screen(v, add):
+    """NOTE-SCREEN (PILOT_LESSONS 83; 19 Dec 2026): the picture notes in script.md against the text the picture plan draws (pipeline/qa/note_screen.py).
+    Run as a WARN, not a FAIL, until it has been measured on more videos: its FAIL lines show here as WARN, its WARN lines as a note."""
+    import note_screen
+    f = v / 'visuals/spec.py'
+    if not f.exists(): return
+    try:
+        spoken, _, _ = read_script(v / 'script.md'); spec = runpy.run_path(str(f))
+        res = note_screen.analyse(spoken, spec, spec.get('HOOK_PARAGRAPHS', 0))
+    except Exception as e: add('WARN', f'NOTE-SCREEN: could not run: {type(e).__name__}: {str(e)[:100]}'); return
+    bad = [r for r in res if r[0] == 'FAIL']
+    for _, p, m in bad[:12]: add('WARN', f'NOTE-SCREEN: p{p}: {m}')
+    if len(bad) > 12: add('WARN', f'NOTE-SCREEN: and {len(bad) - 12} more: python3 pipeline/qa/note_screen.py content/{v.name}')
+    if not bad: add('PASS', 'NOTE-SCREEN: no picture note says "not drawn" for a figure that is drawn, and every figure drawn is in the note or the words')
+
+
+def check_info(v, add):
+    """INFO-CHECK (PILOT_LESSONS 89, R15; 19 Dec 2026): something to read on every screen, no blank document pages (pipeline/qa/info_check.py).
+    DOCPAGE is a FAIL (0 hits on the NVIDIA benchmark). EMPTY and THIN are WARN: the NVIDIA benchmark itself shows 8 of them (a drawn scene for its first
+    1-3 s, a few kin-only paragraphs), so a FAIL would refuse the bar; the pictures review reads the WARNs. PACE is a WARN too."""
+    import info_check
+    f = v / 'visuals/spec.py'
+    if not f.exists() or not (v / 'voice/sentences.json').exists(): return
+    try:
+        spec = runpy.run_path(str(f)); res, _ = info_check.analyse(v, spec)
+    except Exception as e: add('WARN', f'INFO-CHECK: could not run: {type(e).__name__}: {str(e)[:100]}'); return
+    docs = [r for r in res if r[1] == 'DOCPAGE']; soft = [r for r in res if r[1] in ('EMPTY', 'THIN')]
+    for _, c, t, m in docs[:12]: add('FAIL', f'INFO-CHECK DOCPAGE {info_check.mmss(t)}: {m}')
+    if len(docs) > 12: add('FAIL', f'INFO-CHECK: and {len(docs) - 12} more document pages: python3 pipeline/qa/info_check.py content/{v.name}')
+    for _, c, t, m in soft[:8]: add('WARN', f'INFO-CHECK {c} {info_check.mmss(t)}: {m}')
+    if len(soft) > 8: add('WARN', f'INFO-CHECK: and {len(soft) - 8} more screens with little or nothing to read: python3 pipeline/qa/info_check.py content/{v.name}')
+    if not res: add('PASS', 'INFO-CHECK: something to read on every screen and no blank document page')
+
+
+WORK_DIR = REPO / 'WORK'   # where pictures packs are written (a test points it elsewhere)
+R17_FROM = '2026-12-17'   # (20 Dec 2026, Albert 04:52 ET: the rules apply from now onwards) R17 / PL102-110 checks run on every video whose folder date is on or after this day.
+def r17_video(v):
+    """True for a video the R17 picture rules govern: its folder starts with a date on or after R17_FROM (the Buffett pilot and NVIDIA, published before, are not re-judged)."""
+    m = re.match(r'(\d{4}-\d{2}-\d{2})-', pathlib.Path(v).name)
+    return bool(m) and m.group(1) >= R17_FROM
+
+
+def r18_video(v):
+    """True when R18 (documentary imagery: unique, real, moving, varied, fitting, fast; channel/RULES.md R18, 20 Dec 2026) is STRICT for this video: folder dated 2026-12-21 or later, a video in
+    channel/imagery_targets.json scope.opt_in_videos (SpaceX after v3), or one that opts in (status.md 'R18: strict' or visuals/imagery.json). Otherwise the R18 lines are WARN only."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import imagery_plan
+    return imagery_plan.r18_video(v)
+
+
+R18_CHECKS = [('UNIQUE', 'unique_images'), ('ARCHIVE', 'archive_sources'), ('MOTION', 'motion_check'), ('LAYOUT', 'layout_variety'), ('TEXTFIT', 'text_fit'), ('CLIPS', 'clips_check'), ('SPEND', 'spend_check'), ('DISCLOSURE', 'ai_disclosure')]
+def check_r18(v, add, stage='render'):
+    """R18 (Albert, 20 Dec 2026): the seven imagery checks, one pipeline/qa file each (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check).
+    Strict videos (r18_video): every finding is a FAIL. Other videos with a picture plan: one advisory WARN line. A video with no picture plan is skipped."""
+    here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
+    if not ((v / 'visuals/spec.py').exists() or (v / 'visuals/imagery_plan.json').exists()): return
+    strict = r18_video(v); found = []
+    for label, mod in R18_CHECKS:
+        try:
+            m = __import__(mod); kw = {'stage': stage} if mod in ('archive_sources', 'ai_disclosure') else {}
+            if mod == 'motion_check':
+                pk = newest_pack(v); pr = (pk.parent / (pk.name + '_work') / 'probe_5fps.mp4') if pk else None
+                kw = {'probe': pr if pr and pr.exists() else None}
+            fails, warns, info = m.run(v, **kw)
+        except Exception as e: add('WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        if strict:
+            for f in fails[:6]: add('FAIL', f[:230])
+            if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
+            if not fails: add('PASS', info[:200])
+        else: found += fails
+    if not strict and found: add('WARN', f'R18 (advisory: this video is not under the strict rule): {len(found)} finding(s) from the imagery checks, e.g. {found[0][:150]} (python3 scripts/precheck.py content/{v.name} --stage render)')
+
+
+def script_accepted(v):
+    """(PILOT_LESSONS 97; 20 Dec 2026) -> (ok, why): gate 4 is closed for the CURRENT script: Albert's recorded yes (engine.gate_decision '4' accepted), or a current passing cold review and
+    viewer test (check_cold_viewer's own judgement, which also honours his yes past the round limit). Pictures start only on such a script."""
+    sys.path.insert(0, str(REPO / 'scripts')); import engine
+    v = pathlib.Path(v).resolve()
+    try:
+        d = engine.gate_decision(v, '4')
+        if d.get('accepted'): return True, f"Albert accepted the script ({d['word']['date']}, his recorded yes on the gate-4 rounds box)"
+    except Exception: pass
+    out = []; check_cold_viewer(v, lambda l, m: out.append((l, m)), 'render')
+    bad = [m for l, m in out if l == 'FAIL']
+    return (False, '; '.join(m[:160] for m in bad[:2])) if bad else (True, 'a current passing cold review and viewer test')
+
+
+def check_script_accepted(v, add):
+    """SCRIPT-ACCEPTED (PILOT_LESSONS 97): the pictures stage only runs on a script Albert accepted or one with a current passing cold review and viewer test. Videos from R17_FROM on."""
+    if not r17_video(v): return
+    ok, why = script_accepted(v)
+    add('PASS' if ok else 'FAIL', f'SCRIPT-ACCEPTED: {why}' if ok else f'SCRIPT-ACCEPTED: gate 4 is not closed for the current script, so pictures should not have started ({why})')
+
+
+def check_fix_quotes(v, add):
+    """FIX-QUOTES (PILOT_LESSONS 100): each sentence changed since the script the latest fact review read has a changes_log.md entry that quotes its source line, found in research/sources."""
+    if not r17_video(v) or not (here := pathlib.Path(__file__).resolve().parent / 'fix_quotes.py').exists(): return
+    try:
+        sys.path.insert(0, str(here.parent)); import fix_quotes
+        fails, notes, n = fix_quotes.check(v)
+        for f in fails[:8]: add('FAIL', 'FIX-QUOTES: ' + f[:230])
+        if len(fails) > 8: add('FAIL', f'FIX-QUOTES: and {len(fails) - 8} more: python3 pipeline/qa/fix_quotes.py content/{v.name}')
+        if not fails: add('PASS', f'FIX-QUOTES: {n} changed sentence(s) since the reviewed script, each with a quoted source line found in research/sources' if n else 'FIX-QUOTES: ' + notes[0])
+    except Exception as e: add('WARN', f'FIX-QUOTES: could not run ({type(e).__name__}: {str(e)[:80]})')
+
+
+def newest_pack(v):
+    """-> the newest pictures pack folder of THIS video (WORK/pictures_*/frame_fill.txt whose first line is 'video: <name>'), or None."""
+    packs = sorted(WORK_DIR.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
+    mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
+    return mine.parent if mine else None
+
+
+def check_pace_overlap(v, add):
+    """PACE and OVERLAP in the render gate (20 Dec 2026, Albert: the checks must block; PILOT_LESSONS 110, 98), for videos from R17_FROM only.
+    PACE: the newest pictures pack of this video carries a 'PACE FAIL' / 'PACE PASS' header line in map.md (pictures_pack.py; the stricter count of pace_check.py): a FAIL blocks, and so does
+    no pack or a pack with no PACE line. OVERLAP: pipeline/qa/overlay_overlap.py on visuals/spec.py: any FAIL blocks."""
+    if not r17_video(v): return
+    pack = newest_pack(v)
+    if not pack: add('FAIL', 'PACE: no pictures pack of this video yet, so its pace was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)')
+    else:
+        m = (pack / 'map.md'); line = next((l for l in m.read_text().splitlines()[:8] if re.match(r'PACE (FAIL|PASS)', l)), None) if m.exists() else None
+        if not line: add('FAIL', f'PACE: {pack.name}/map.md has no PACE line (the pack did not measure its pace)')
+        elif line.startswith('PACE FAIL'): add('FAIL', f'PACE ({pack.name}): {line[:200]}')
+        else: add('PASS', f'PACE ({pack.name}): {line[:160]}')
+    here = pathlib.Path(__file__).resolve().parent
+    if (here / 'overlay_overlap.py').exists() and (v / 'visuals/spec.py').exists():
+        try:
+            sys.path.insert(0, str(here)); import overlay_overlap
+            bad = [r for r in overlay_overlap.check(v) if r[0] == 'FAIL']
+            for _, w, msg in bad[:6]: add('FAIL', f'OVERLAP {w}: {msg}'[:230])
+            if len(bad) > 6: add('FAIL', f'OVERLAP: and {len(bad) - 6} more: python3 pipeline/qa/overlay_overlap.py content/{v.name}')
+            if not bad: add('PASS', 'OVERLAP: no stamp overlaps another box, the source line, the Analyst or an edge')
+        except Exception as e: add('WARN', f'OVERLAP: could not run overlay_overlap.py ({type(e).__name__}: {str(e)[:80]})')
+
+
+def check_frame_variety(v, add):
+    """FRAME / VARIETY (R17; PILOT_LESSONS 109 and 110; 20 Dec 2026), wired like DOCPAGE: only for a video built with the panel system (visuals/panels.py), so older videos are untouched.
+    VARIETY (pipeline/qa/variety_check.py) reads visuals/spec.py: a FAIL blocks. FRAME reads the newest pictures pack of THIS video (WORK/pictures_*/frame_fill.txt, written by
+    pictures_pack.py, first line 'video: <name>'): a FAIL blocks; no pack yet is a note, not a FAIL."""
+    if not (v / 'visuals/spec.py').exists() or not (r17_video(v) or (v / 'visuals/panels.py').exists()): return
+    here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
+    if (here / 'variety_check.py').exists():
+        try:
+            import variety_check
+            fails, lines = variety_check.run(v)
+            for l in lines:
+                if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:220])
+            if not fails: add('PASS', 'VARIETY: no layout over twice in a row, none over a quarter of the video')
+        except Exception as e: add('WARN', f'VARIETY: could not run variety_check.py ({type(e).__name__}: {str(e)[:80]})')
+    if (here / 'card_sources.py').exists() and (v / 'claims.yaml').exists():      # PILOT_LESSONS 105 and 102
+        try:
+            import card_sources
+            fails, lines = card_sources.run(v, quiet=True)
+            for l in lines:
+                if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:230])
+            if not fails: add('PASS', 'CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row\'s document; no digit in a picture id')
+        except Exception as e: add('WARN', f'CARD-SOURCES: could not run card_sources.py ({type(e).__name__}: {str(e)[:80]})')
+    if (here / 'scene_events.py').exists() and (r17_video(v) or (v / 'visuals/scenes.py').exists()):      # PILOT_LESSONS 111
+        try:
+            import scene_events
+            fails, lines = scene_events.run(v, quiet=True)
+            for l in lines:
+                if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:230])
+            if not fails: add('PASS', 'SCENE-EVENTS: every event scene sits only where the spoken words name that event')
+        except Exception as e: add('WARN', f'SCENE-EVENTS: could not run scene_events.py ({type(e).__name__}: {str(e)[:80]})')
+    if (here / 'frame_fill.py').exists():
+        packs = sorted(WORK_DIR.glob('pictures_*/frame_fill.txt'), key=lambda f: f.stat().st_mtime, reverse=True)
+        mine = next((f for f in packs if f.read_text().split('\n', 1)[0] == f'video: {v.name}'), None)
+        if not mine: add('FAIL' if r17_video(v) else 'WARN', 'FRAME: no pictures pack with a frame_fill.txt for this video yet (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)'); return
+        rows = mine.read_text().splitlines()[1:]; bad = [r for r in rows if r.startswith('FAIL FRAME-FILL ')]
+        for r in bad[:6]: add('FAIL', 'FRAME ' + r.replace('FAIL FRAME-FILL ', '', 1)[:200])
+        if len(bad) > 6: add('FAIL', f'FRAME: and {len(bad) - 6} more stills over the limit: {mine.parent.name}/frame_fill.txt')
+        if not bad: add('PASS', f'FRAME: no still over 45% bare or with a card over 40% empty ({mine.parent.name})')
 
 def check_plan_holds(v, add):
     """HOLDS (PILOT_LESSONS 71, P20; 16 Dec 2026): a picture held into a chapter break, estimated from the plan and the voice timings
@@ -665,14 +863,31 @@ def check_reviewed(v, add, stage):
     elif s['file'] is not None: add('WARN', f'LEDGER-CHANGED: {nm} has no "Claims blob:" or "Revision:" line, so changed ledger rows cannot be listed')
 
 
+def _accepted_after(v, key, nm):
+    """True when the rounds box carries Albert's recorded yes (round_check 'accepted', past the limit) dated on or after the review file's date (YYYY-MM-DD prefix)."""
+    info = versions.round_check(v, versions.KEY_KIND[key])
+    word = info.get('word') or ('', '')
+    return bool(info.get('ok') and info.get('accepted') and info['rounds'] > info['limit'] and nm[:10] and word[0] >= nm[:10])
+
+
 def check_cold_viewer(v, add, stage):
     """From the voice stage on (setup review, 14 Dec 2026; review 02 finding 7) the script also needs a CURRENT PASSING cold review (85+, fact integrity PASS;
     stays current while the spoken text is the one reviewed) and viewer test, not only the fact review: voice money is not spent on a script nobody scored."""
     for key, what, how in (('scorecard', 'cold review', 'python3 scripts/review.py launch cold content/<folder> --draft N'), ('value_review', 'viewer test', 'python3 scripts/review.py launch viewer content/<folder> --draft N')):
         r = versions.review_status(v, key); nm = r['file'].name if r['file'] else ''
         if r['state'] == 'none': add('FAIL', f'{key.upper()}: no {what} in audits/ ({how})')
+        elif r['state'] not in ('current', 'current-spoken', 'current-accepted') and _accepted_after(v, key, nm):
+            # 19 Dec 2026 (SpaceX 3y): Albert was asked "accept the script with these fixes in, or one more round?" and said "Accept". His yes on the
+            # rounds box, dated on or after this review, accepts the fixed draft without another scored round. The fact review is NOT waived (check_reviewed).
+            add('PASS', f"{key.upper()}: {nm} read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)")
         elif r['state'] not in ('current', 'current-spoken', 'current-accepted'): add('FAIL', f"{key.upper()}: {nm} is {r['state']} (it read script {r['stamp'] or 'unstamped'}; the script now is {r['now']}){': ' + r['note'] if r.get('note') else ''}: a {what} of the current version is needed ({how})")
-        elif r['verdict'] is not True: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
+        elif r['verdict'] is not True:
+            # 19 Dec 2026 (SpaceX, viewer round 8): past the round limit, Albert's recorded yes on the rounds box accepts the work as it stands
+            # (versions.round_check 'accepted', the same answer engine.gate_decision gives); before this, the voice guard refused what he accepted.
+            info = versions.round_check(v, versions.KEY_KIND[key])
+            if info['rounds'] > info['limit'] and info.get('ok') and info.get('accepted'):
+                add('PASS', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}), but Albert accepted the work as it stands after {info['rounds']} rounds (his recorded word on the rounds box)")
+            else: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
         else:
             saved, why = versions.tool_saved(v, versions.KEY_KIND[key], r['file'])
             if saved: add('PASS', f"{key.upper()}: {nm} is a current pass ({r['verdict_note']})")
@@ -744,10 +959,28 @@ def check_rounds(v, add, kinds):
 
 
 REFUSE_ALWAYS = ('LISTEN-BODY',)                       # a render of a body nobody listened to: no override
-REFUSE_UNLESS_ALBERT = ('ROUNDS-', 'PICTURES-REVIEW')   # a decision of his, or a pictures review, that is missing: filming goes on only for his own review, said in words
+REFUSE_UNLESS_ALBERT = ('ROUNDS-', 'PICTURES-REVIEW', 'PREVIEW-SENT')   # a decision of his, or a pictures review, that is missing: filming goes on only for his own review, said in words
 
 
-def render_gate(folder, for_review=''):
+_MONTHS = 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec'
+PREVIEW_LINE = re.compile(r'preview[^\n]{0,60}\bsent to Albert', re.I)
+PREVIEW_DATE = re.compile(rf'\b\d{{1,2}} (?:{_MONTHS}) 20\d\d\b|\b20\d\d-\d\d-\d\d\b')
+
+
+def preview_sent(v):
+    """PREVIEW-SENT (20 Dec 2026, Albert's speed-up plan, PILOT_LESSONS 116; videos from R17_FROM): -> (ok, why). A FULL render needs a DATED line in the video's status.md recording that the
+    preview (scripts/preview.py: contact sheet of every scene still plus one 2-minute 720p sample) was sent to Albert: any line with a date and 'preview ... sent to Albert'. Not asked of other videos."""
+    v = pathlib.Path(v)
+    if not r17_video(v): return True, 'not a video from ' + R17_FROM
+    f = v / 'status.md'
+    if not f.exists(): return False, 'no status.md to hold the dated line'
+    for line in f.read_text().splitlines():
+        if PREVIEW_LINE.search(line) and PREVIEW_DATE.search(line) and 'not sent' not in line.lower(): return True, 'status.md: ' + line.strip()[:140]
+    return False, ('no dated line in status.md saying the preview was sent to Albert. Make it: python3 scripts/preview.py content/' + v.name
+                   + ', send him the contact sheet and the sample, then write the dated line it prints into status.md section 6')
+
+
+def render_gate(folder, for_review='', draft=False):
     """The check render_video.py runs before it films the body (17 Dec 2026, audit of video 2: the 40-minute render was filmed with LISTEN-BODY, ROUNDS-PICTURES and
     PICTURES-REVIEW all failing, and v2 went to Albert that way). -> (refused, text lines, dated line for the showrunner or '').
     LISTEN-BODY FAIL: refused always. ROUNDS-* / PICTURES-REVIEW FAIL: refused unless `for_review` (a reason of 15+ characters) is given, which also makes the dated line
@@ -757,6 +990,9 @@ def render_gate(folder, for_review=''):
     try: rows = json.loads(p.stdout)['lines']
     except (ValueError, KeyError): return True, [f'RENDER GATE: contract_check.py --stage render did not give its result ({(p.stdout + p.stderr)[-300:]}): not filming'], ''
     fails = [m for l, m in rows if l == 'FAIL']
+    if not draft:       # a draft (720p, draft720 work folder, never delivered) needs no preview; a FULL render does
+        ok, why = preview_sent(pathlib.Path(folder).resolve())
+        if not ok: fails.append(f'PREVIEW-SENT: {why}')
     hard = [m for m in fails if m.startswith(REFUSE_ALWAYS)]
     soft = [m for m in fails if m.startswith(REFUSE_UNLESS_ALBERT)]
     out = [f'FAIL  {m[:300]}' for m in fails]
@@ -792,16 +1028,35 @@ def _boxes4(f):
     return n
 
 
+def check_borders(v, add):
+    """BORDER (19 Dec 2026, PILOT_LESSONS 29): no drawn frame (cream margin, ink line) shows at the screen's edge at a paragraph's start zoom (border_check.py)."""
+    if not (v / 'visuals/spec.py').exists() or not (v / 'visuals/backgrounds').is_dir(): return
+    pj = v / 'voice/pronounce.json'
+    try: splitter = json.load(open(pj)).get('splitter', 'v2') if pj.exists() else 'v2'
+    except ValueError: splitter = 'v2'
+    if splitter == 'v1': add('PASS', 'BORDER: splitter v1 (a video made before 14 Dec 2026, the approved pilot): not checked, the rule applies from video 2 on'); return
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import border_check
+        fails, notes, n = border_check.run(v)
+    except Exception as e:
+        add('WARN', f'BORDER: border_check.py could not run ({type(e).__name__}: {str(e)[:120]})'); return
+    if not fails: add('PASS', f'BORDER: no drawn frame shows at the edge at any paragraph start zoom ({n} picture/camera combinations)'); return
+    for f in fails[:12]:
+        where = f"paragraph {f['para']} cover {f['bg']}" if f.get('cover') else f"paragraph {f['para']} {f['bg']} at zoom {f['zlow']}, hidden from z0 {f['need']}"
+        add('FAIL', f"BORDER: {where}: {f['kind']} at the {f['edge']} edge")
+    if len(fails) > 12: add('FAIL', f'BORDER: and {len(fails) - 12} more: python3 pipeline/qa/border_check.py content/{v.name}')
+
+
 def main(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
     add = lambda lvl, msg: out.append((lvl, msg)) if (lvl, msg) not in out else None
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add)
+        check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_pace_overlap(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

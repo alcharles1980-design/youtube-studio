@@ -1,0 +1,225 @@
+# Scriptwriter checks, script draft 3p (19 Dec 2026). Script sha d7b93e5d67c1, spoken sha 3cc54fe1bf2b (3o: 06907713904d / e35209679a5b).
+# Saved in drafts/ (not audits/) because the showrunner's brief limited writes to script.md, claims.yaml, drafts/ and prep_lines' output.
+
+## python3 pipeline/qa/contract_check.py content/2026-12-17-spacex-filings-story --stage script  (exit 0)
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+PASS  CLAIMS: c121 worked out again: 6.355e+09 (stated 6.355e+09)
+PASS  CLAIMS: c122 worked out again: 9.962e+09 (stated 9.962e+09)
+PASS  CLAIMS: c125 worked out again: 0.5341 (stated 0.5341)
+WARN  CLAIMS: 12 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     two: "A third try came in August 2008. Just after the two stages separated, the spent first stage struck t"
+WARN     two: "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule,"
+WARN     three: "To see how the whole group was doing, we added up what each of its three businesses made or lost fro"
+WARN     nine: "Across those nine months, Starlink's profit was bigger than the losses of the rockets and AI put tog"
+WARN     three: "During those same three months, its cash and the investments it could quickly sell fell by about as "
+WARN     two: "Two softer spots show up in the latest results. SpaceX made 35 launches in the third quarter of 2026"
+WARN     three: "The filings leave three questions open. They don't say who that one customer is, how the money from "
+WARN     two: "The filings leave three questions open. They don't say who that one customer is, how the money from "
+WARN     four: "Four things come next. SpaceX's next quarterly results come first, though it has not yet announced t"
+PASS  QUOTES: 6 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 87 of 87 spoken numbers are in the ledger (scope: all); 150 rows, 124 on primary sources
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 26 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 124 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 20 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half, which raises another"
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "In December 2015, SpaceX launched a rocket to space and then landed it back on Earth, a fe"
+WARN     Elon: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Exploration: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     FAA: "Its own filings, with NASA's and the FAA's records, let us follow the money."
+WARN     Falcon: "Its first rocket was Falcon 1, the one we began with, and that first failure, the FAA thou"
+WARN     Louisiana: "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starshi"
+WARN     Mobile: "After those, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for"
+WARN     Musk: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     NASA: "Its own filings, with NASA's and the FAA's records, let us follow the money."
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     SEC: "SpaceX filed its first notice of a private share sale with the SEC in August 2002."
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job ha"
+WARN     Silicon: "A history of the programme published by NASA says that besides his own resources, Musk tur"
+WARN     Space: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Starship: "In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket."
+WARN     Technologies: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Tesla: "Then, on 20 October 2026, SpaceX announced that its board had set up a special committee t"
+WARN     Valley: "A history of the programme published by NASA says that besides his own resources, Musk tur"
+WARN  REVIEWED-VERSION: 2026-12-19_fact_review_draft3o_r7.md read script 06907713904d, but the script now is d7b93e5d67c1: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  LEDGER-CHANGED: 1 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 53bf3959520a28f234fbac426e1f52e25e9ff317): the fact-checker re-opens c126
+
+0 FAIL, 4 WARN  (stage: script)
+
+## python3 pipeline/qa/ai_tells.py content/2026-12-17-spacex-filings-story/script.md  (exit 0)
+sentences 137, words 2278, mean 16.6, sd 6.6, short(<=5) 5, long(>=25) 13
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+   Its own filings, with NASA's and the FAA's records,
+   Its first rocket was Falcon 1, the one we began with, and that first failure,
+    new money was for deliveries, so it depended on flying again and again.
+    to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule,
+   shipping firms, other businesses and governments,
+   and from subscriptions, data deals and access to its Grok AI models.
+    came first in its list, then launch and satellites.
+   had started, more people were using Grok, and it now owned Cursor,
+    was SpaceX's chief executive, its chief technical officer and the chairman of its board.
+   then NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   Months later, on 18 August 2006, NASA signed an agreement with SpaceX worth 278 million dollars. | This was meant to help SpaceX develop a commercial way of carrying cargo into orbit. | The money came in steps, though: N
+   Raising that money was hard, and the same history says SpaceX went through financial struggles. | Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job had been. | Her answer was finding
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+  That year, its sales came from advertising on X, and from subscription | That business lost 6.4 billion dollars on its operations in 2025, more
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['brought']: Of the sales in those three months, the rockets brought in a...
+  ['private']: Before any NASA money, there was private money....
+  ['august']: SpaceX filed its first notice of a private share sale with t...
+  ['steps']: The money came in steps, though: NASA would pay as each agre...
+  ['history']: A history of the programme published by NASA says that besid...
+  ['second', 'stage']: Soon its second stage ran into a problem controlling its rol...
+  ['capsule', 'dragon']: On 23 December 2008, NASA gave SpaceX a contract worth 1.6 b...
+  ['capsule', 'dragon']: The milestone money was helping to pay for two vehicles, the...
+  ['dragon']: Almost two years on, the capsule berthed at the space statio...
+  ['launch']: Within three years of that first launch, SpaceX says, it had...
+  ['research']: In 2025 it spent 3 billion dollars on research for Starship,...
+  ["group's"]: That is why the group's earlier sales look bigger than Space...
+  ['earlier']: SpaceX used that money to pay off in full a bridge loan take...
+  ['spending']: The spending was racing ahead, but so were sales....
+  ['backlog']: SpaceX calls this its backlog....
+  ['board', 'committee']: Then, on 20 October 2026, SpaceX announced that its board ha...
+  ['paying']: After that came the millions paying for Starlink....
+  ['airwaves', 'close']: After those, in the first half of 2027, SpaceX expects to cl...
+  ['video']: Every figure in this video comes from a dated source shown o...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.40  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 3  [flag >= 5]
+  spoken sentences over 25 words: 10  [ear rule: one breath; keep few]
+  distinct first words: 0.61  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors, then NASA, milestone b
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 48 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  5 (2.2 per 1k words): , keeping, , using, , shipping, , handing, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spent billion dollars on; so who has paid; who has paid for; has paid for spacex; and the ai business; from billion dollars to; billion dollars to billion; on our reading of; our reading of the; reading of the figures; shares to the public; a year earlier and; quarter on its own; ahead of the cash; in the third quarter
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it no
+  Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its o
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+
+## python3 pipeline/qa/fact_diff.py git:HEAD:content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/script.md  (exit 1 = something changed; HEAD = draft 3o)
+# Fact diff: git:HEAD:content/2026-12-17-spacex-filings-story/script.md -> content/2026-12-17-spacex-filings-story/script.md
+
+1 fact mentions gone, 0 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **absolute** `first`: Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off.
+
+## New (in the new version, not the old)
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added: - Chapter 1 (fact review of draft 3o, round 20, finding 3, REAL, N2/N16; audits/2026-12-19_fact_review_draft3o_r7.md): "The first steps were financial, with SpaceX showing it could raise its own part 
+- added: - Chapter 1: incorporated 14 Mar 2002, Delaware (c01, 424B4); "Before any NASA money, there was private money" and the first notice of a private share sale in August 2002 (c129, SEC EDGAR filing index
+- removed: - Chapter 1: incorporated 14 Mar 2002, Delaware (c01, 424B4); "Before any NASA money, there was private money" and the first notice of a private share sale in August 2002 (c129, SEC EDGAR filing index
+- added: - Chapter 7 heading (pictures review of draft 3o, round 1, finding 5, P6; OUTLINE): "What could go wrong, in the filings' own words" -> "Good news, then what could go wrong" (option B). The outline gi
+- added: Draft 3p (19 Dec 2026): Albert accepted draft 3o after the round limit; only the two changes below, each as small as it can be; no new fact:
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- WARN "For AI, much of the money goes into computing power on the ground, and by the end of September 2026, SpaceX counted 1.7 ": in `- Chapter 6 (finding 7, OUTLINE): what the AI money buys today is spoken: "For AI, much of the money`
+- WARN "In late June it also sold bonds, and used the money to pay off a bridge loan in full, with anything left over for genera": in `- Chapter 5 (cold review 1, 5, 14): one period per comparison: the nine-month sum ends "Running the `
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
+
+## python3 .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-17-spacex-filings-story/script.md  (exit 0); diff against draft 3o's read-back:
+34,36c34,36
+<          3 | ...r voicing. This is draft 3o; earlier drafts (1 to 3... -> r voicing. This is draft 3o; earlier drafts (1 to 3
+<          1 | ...raft 3o; earlier drafts (1 to 3n) are in drafts/.... -> raft 3o; earlier drafts (1 to 3n) are in drafts/.
+<          3 | ...3o; earlier drafts (1 to 3n) are in drafts/.   In t... -> 3o; earlier drafts (1 to 3n) are in drafts/.   In t
+---
+>          3 | ...r voicing. This is draft 3p; earlier drafts (1 to 3... -> r voicing. This is draft 3p; earlier drafts (1 to 3
+>          1 | ...raft 3p; earlier drafts (1 to 3o) are in drafts/.... -> raft 3p; earlier drafts (1 to 3o) are in drafts/.
+>          3 | ...3p; earlier drafts (1 to 3o) are in drafts/.   In t... -> 3p; earlier drafts (1 to 3o) are in drafts/.   In t
+
+## python3 pipeline/voice/prep_lines.py content/2026-12-17-spacex-filings-story/script.md content/2026-12-17-spacex-filings-story/voice/lines.json  -> 137 sentences; rows that differ from draft 3o's lines.json:
+row 14 (p 10, s 0): vis | The money came in steps, though: NASA would pay as each agreed milestone was completed.
+row 15 (p 10, s 1): vis,text,say | Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost.
+row 16 (p 10, s 2): vis | Others were design reviews and tests on the way to demonstration flights.
+row 106 (p 50, s 0): sec | There is good news in the same filings, too.
+row 107 (p 50, s 1): sec | Starlink's profit in the third quarter was well above a year earlier.
+row 108 (p 50, s 2): sec | And in that quarter on its own, the AI business made an operating profit for the first time in the f
+row 109 (p 51, s 0): sec | They also set out what could go wrong.
+row 110 (p 51, s 1): sec | One customer accounted for twenty point nine percent of SpaceX's revenue in twenty twenty-five.
+row 111 (p 52, s 0): sec | At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman o
+row 112 (p 52, s 1): sec | The prospectus said that once the shares were sold, he would hold about eighty-two point three perce
+row 113 (p 52, s 2): sec | Elsewhere it lists the company's dependence on him as a risk.
+row 114 (p 53, s 0): sec | Two softer spots show up in the latest results.
+row 115 (p 53, s 1): sec | SpaceX made thirty-five launches in the third quarter of twenty twenty-six, down from forty-four in 
+row 116 (p 53, s 2): sec | And while Starlink kept adding consumer subscribers, each one paid less on average than a year befor
+row 117 (p 54, s 0): sec | Then, on the twentieth of October twenty twenty-six, SpaceX announced that its board had set up a sp
+row 118 (p 55, s 0): sec | On the seventh of December twenty twenty-six, SpaceX said the two sides were unable to reach agreeme
+row 119 (p 55, s 1): sec | Afterwards its board dissolved the committee, and the company said it would carry on with its stand-
+row 120 (p 56, s 0): sec | The filings leave three questions open.
+row 121 (p 56, s 1): sec | They don't say who that one customer is, how the money from the share sale will be split, or which t
+
+## python3 pipeline/qa/join_check.py content/2026-12-17-spacex-filings-story  (the voiced hook; unchanged by this draft)
+WARN join_check: joined-like. A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook

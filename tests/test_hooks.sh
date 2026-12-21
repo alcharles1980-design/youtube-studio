@@ -7,6 +7,10 @@ unset $(git rev-parse --local-env-vars 2>/dev/null)
 export CLAUDE_PROJECT_DIR=$(mktemp -d)   # sandbox: guardrail tests must not write to the real ledger
 H=.claude/hooks/pre-tool-use.sh
 FAIL=0
+# Copy the working folder WITHOUT its git-ignored files (19 Dec 2026: a full `cp -R .` copied WORK/ (5.9 GB of renders and chunk
+# caches) into /tmp and filled the disk, so the self-commit test failed with "No space left on device"). Tracked files plus untracked
+# files that are not ignored: exactly what `git add -A` could see in the copy.
+copy_tree() { mkdir -p "$1"; git ls-files -z -co --exclude-standard | tar --null --ignore-failed-read -T - -cf - 2>/dev/null | tar -xf - -C "$1"; }
 FAKEPK="PK""ABCDEFGHIJKLMNOPQRST"      # built at run time: no whole key-shaped string is left in this tracked file (G20 scan)
 expect() { # expect <exit> <decision|-> <json> <label>
   OUT=$(echo "$3" | bash $H 2>/dev/null); CODE=$?
@@ -94,7 +98,7 @@ git -C "$G" reset -q; rm -f "$G/trap.sh"
 echo "KEY=" > "$G/.env.example"; git -C "$G" add .env.example
 (cd "$G" && git commit -qm ex >/dev/null 2>&1) && echo "ok   git pre-commit allows .env.example" || { echo "FAIL pre-commit blocked .env.example"; FAIL=1; }
 # The template must be able to commit ITSELF with its own hooks (dogfood): no false positives on its own files
-D=$(mktemp -d); cp -R . "$D/self"; rm -rf "$D/self/.git"; git -C "$D/self" init -q
+D=$(mktemp -d); copy_tree "$D/self"; rm -rf "$D/self/.git"; git -C "$D/self" init -q
 git -C "$D/self" config core.hooksPath .githooks; git -C "$D/self" add -A
 (cd "$D/self" && git -c user.name=t -c user.email=t@t commit -qm "self" -m "Agent: scriptwriter" >/dev/null 2>/tmp/self_err) \
   && echo "ok   the template commits itself through its own hooks" || { echo "FAIL self-commit: $(cat /tmp/self_err)"; FAIL=1; }
@@ -124,7 +128,7 @@ L=$(cat AGENTS.md .claude/CLAUDE.md | wc -l); [ "$L" -lt 200 ] && echo "ok   con
 for f in .githooks/*; do case "$f" in *.txt|*/__pycache__) continue;; *.py) python3 -c "import ast,sys; ast.parse(open(sys.argv[1]).read())" "$f" || { echo "FAIL syntax $f"; FAIL=1; }; continue;; esac; bash -n "$f" || { echo "FAIL syntax $f"; FAIL=1; }; done
 
 # --- v5.1: the learning loop, end to end, in a sandbox copy (never touches the real memory or skills) ---
-S=$(mktemp -d); cp -R . "$S/kit"; rm -rf "$S/kit/.git" "$S/kit/learning/retros"/*.jsonl "$S/kit/learning/processed.txt" "$S/kit/sessions/ledger"
+S=$(mktemp -d); copy_tree "$S/kit"; rm -rf "$S/kit/.git" "$S/kit/learning/retros"/*.jsonl "$S/kit/learning/processed.txt" "$S/kit/sessions/ledger"
 # the sandbox must not read the live repo's own lessons (a repeated V13 in the real gate_log is an urgent item of the real repo, not of this test): keep only the log's header
 head -n 1 "$S/kit/evals/gate_log.csv" > "$S/kit/evals/gate_log.new" && mv "$S/kit/evals/gate_log.new" "$S/kit/evals/gate_log.csv"
 SK="$S/kit"

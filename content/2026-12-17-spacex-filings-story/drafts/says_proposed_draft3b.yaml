@@ -1,0 +1,21 @@
+# Proposed "says" changes for claims.yaml, script draft 3b (18 Dec 2026), from the scriptwriter. Each listed row's says is
+# REPLACED by this list; every other row keeps the says applied for draft 3a.
+says:
+  c02: ["At the share sale, Musk was SpaceX's chief executive, its chief technical officer and the chairman of its board", "Then, in June 2026, SpaceX published its prospectus"]
+  c15: ["the capsule berthed at the space station", "SpaceX counts Dragon as the first commercial spacecraft to deliver cargo there and bring cargo back"]
+  c16: ["In December 2015, SpaceX launched a rocket to space and then landed it back on Earth", "what many deemed impossible", "By 2017, according to its prospectus, SpaceX was routinely recovering and reusing the first stage of its Falcon 9", "As of March 2026, one had been reflown 34 times"]
+  c18: ["SpaceX began launching cargo of its own in 2019", "Service for customers was switched on in 2020", "Within three years of that first launch, SpaceX says, it had solved the satellites' technical and production problems and had the largest constellation of its kind in low orbit"]
+  c23: ["One customer accounted for 20.9 percent of SpaceX's revenue in 2025"]
+  c27: ["That profit alone was more than the rocket business brought in from all of its sales that year", "the rocket business's sales grew slowly", "Its famous rocket business was the part losing money"]
+  c34: ["In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket", "the rocket whose research cost so much in 2025"]
+  c38: ["When it closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs", "Since June 2026, the new money has come from the shareholders who bought into the share sale"]
+  c39: ["As for the money, the prospectus said it would fund the company's growth", "AI computing came first in its list, then launch and satellites", "how the money from the share sale will be split", "In 2026, SpaceX's prospectus said the money from its share sale was", "to fund our growth strategy"]
+  c51: ["more than the 14.6 billion it took in from customers", "Third-quarter sales were far higher than a year earlier"]
+  c66: ["What was left over, a small operating profit of 705 million dollars, matches the total SpaceX reported", "We used SpaceX's own figures for the first nine months of 2026"]
+  c87: ["Starship made its first orbital flight in the same three months in which the cash pile shrank, carrying a new generation of Starlink satellites", "According to SpaceX, that was also Starship's first paying mission"]
+  c98: ["Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion"]
+  c115: ["they almost doubled"]
+  c122: ["By our arithmetic, its spending on building ran about 10 billion dollars ahead of the cash its operations produced that quarter", "With building now running ahead of the cash the business itself produces"]
+  c124: ["Eventually SpaceX itself put in over half of the total"]
+  c126: ["The first steps were financial, with SpaceX showing it could raise its own part of the cost", "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule"]
+  c127: ["After those came design reviews and tests on the way to demonstration flights"]

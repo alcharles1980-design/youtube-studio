@@ -1,0 +1,40 @@
+c62 | c37 * 135 | 8.625e+10 | 86249999880 | OK
+c63 | c45 + c46 | 2.5e+10 | 25000000000 | OK
+c64 | c53 / c51 | 0.360069 | 0.3601 | OK
+c65 | c54 / c51 | 0.518696 | 0.5187 | OK
+c66 | c59 + c60 + c61 | 7.05e+08 | 705000000 | OK
+c67 | c29 / c24 | 0.609778 | 0.6098 | OK
+c68 | c29 / c30 | 2.94314 | 2.943 | OK
+c69 | c24 / c25 | 1.79782 | 1.798 | OK
+c72 | c70 / c71 | 0.839279 | 0.8393 | OK
+c73 | c70 / c54 | 2.17513 | 2.175 | OK
+c76 | c74 - c75 | 9.631e+09 | 9631000000 | OK
+c77 | c76 - c71 | -9.962e+09 | -9962000000 | OK
+c82 | (c80 + c81) - (c78 + c79) | -1.0154e+10 | -10154000000 | OK
+c85 | c83 / c84 | 2.21866 | 2.219 | OK
+c112 | (c24 / c25) ** (1 / 2) - 1 | 0.34083 | 0.3408 | OK
+c113 | c110 / c25 - 1 | 0.349283 | 0.3493 | OK
+c114 | c24 / c110 - 1 | 0.33243 | 0.3324 | OK
+c115 | c98 / c99 - 1 | 0.974843 | 0.9748 | OK
+c116 | c100 / c101 - 1 | 0.0216662 | 0.0217 | OK
+c117 | c102 / c103 - 1 | 0.568329 | 0.5683 | OK
+c118 | c104 / c105 - 1 | 3.80202 | 3.802 | OK
+c119 | c106 / c107 | 3.47169 | 3.472 | OK
+c120 | c111 / c109 - 1 | 0.0810537 | 0.0811 | OK
+c121 | -1 * c31 | 6.355e+09 | 6355000000 | OK
+c122 | c71 - c76 | 9.962e+09 | 9962000000 | OK
+c125 | c124 / (c124 + c11) | 0.534118 | 0.5341 | OK
+side | Space share of Q3 2026 revenue (1767/14575) | 0.121235 |  | ours
+side | Starlink capex per $ of revenue, Q3 2026 (1543/5248) | 0.294017 |  | ours
+side | Rockets capex per $ of revenue, Q3 2026 (1606/1767) | 0.908885 |  | ours
+side | Group capex per $ of revenue, Q3 2026 (19593/14575) | 1.34429 |  | ours
+side | Q3 2026 revenue vs Q3 2025 (14575/5576 - 1; company says 161%) | 1.61388 |  | ours
+side | Nine-month revenue 2026 vs 2025 (27083/13714 - 1) | 0.974843 |  | ours
+side | Q2 2026 own cash flow minus capex ((3466-1047) - 18369), $m | -15950 |  | ours
+side | Q1 2026 own cash flow minus capex (1047 - 10107), $m | -9060 |  | ours
+side | AI share of nine-month 2026 capex (39995/48069) | 0.832033 |  | ours
+side | AI share of 2025 capex (12727/20737) | 0.613734 |  | ours
+side | Starlink consumer subscribers, 30 Sep 2026 vs a year earlier (13.6/7.2) | 1.88889 |  | ours
+side | Years from founding (2002) to first orbit (2008) | 6 |  | ours
+side | Years from founding (2002) to the IPO (2026) | 24 |  | ours
+0 own row(s) disagree

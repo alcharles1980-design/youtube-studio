@@ -10,15 +10,16 @@
   "next_step": "bash scripts/ship.sh \"Faster production: parallel picture parts, voice beside pictures, reviews side by side; $3 run limit\" --checks-changed \"review.py, contract_check, engine, step_done, commit-msg hook and tests change\"",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
-    "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f..."
+    "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
+    "2026-12-17-spacex-filings-story: status behind the work: 1 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictur..."
   ],
   "needs_albert": [
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
-    "[asked 14 Dec 2026] (joined-voice-standard) Voicing the video in whole passages (read in one go, not sentence by sentence) is still a trial. Make it the standard way from now on? [blocks: now]",
     "[asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (chapter7-wording) Chapter 7 of the NVIDIA video (the investigation): use the filing’s own verb (“resulted in any violation of law”) instead of “broke U.S. law”, and add one sentence with the board’s reason for taking him back and that no filing reports a charge? [video nvidia-jensen-huang] [blocks: now]",
     "[not asked yet; raised 17 Dec 2026] (nvidia-pictures-rounds) The NVIDIA video’s pictures had four review rounds (16, 13, 5 and 9 problems found) where our rule allows three. Do you accept the pictures as you saw them in full video v2, or do you want one more review round? -> clears a STOP on nvidia-jensen-huang: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video nvidia-jensen-huang] [blocks: now]",
+    "[not asked yet; raised 20 Dec 2026] (spacex-v4-preview) SpaceX v4 preview: a sheet of the new scenes and one 2-minute sample (made with the R18 imagery: NASA archive, GPU images, motion, new layouts), sent before the full v4 render. Is the new look right? -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]",
     "[not asked yet; raised 11 Dec 2026] (cadence) Publishing rhythm: two long videos a week on two fixed days (which days, what time?) until ten are public, or one long video and three Shorts? [blocks: first-upload]",
     "[not asked yet; raised 11 Dec 2026] (financial-promotion-check) Which country’s rules for promoting financial products apply to you? Have you checked them, and do you publish as yourself or as a company? [blocks: first-upload]",
     "[asked 13 Dec 2026] (pilot-thumbnail-a) Pilot thumbnail A: use “BUFFETT’S BORROWED / $176 BILLION” instead of “BUFFETT’S SECRET / $176 BILLION”? [video buffett-real-engine] [blocks: first-upload]",
@@ -48,7 +49,6 @@
     "[not asked yet; raised 14 Dec 2026] (second-copy-location) Where should the second copy of each finished video live: your Drive, or the private YouTube upload itself? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (upload-device) Will you upload from your phone or from a computer? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (voice-ai-disclosure) Are you content to tell YouTube the voice “copies no real person” before we know what the voice (Kokoro “am_fenrir”) was built from? Where did that reference voice come from? [blocks: first-upload]",
-    "[not asked yet; raised 14 Dec 2026] (voice-round-cost) The voice is made in four jobs started together (about $1.20 to $1.40, $2.40 at worst). Does your $1 limit apply to each job, or to the whole voice step? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (voice-switch-if-unclear) If the voice’s licences turn out unclear, switch now to a voice with a clean record (your own recording, or a blind-tested successor)? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (yt-ai-question) For videos with AI drawings of real people in imagined scenes, answer “Yes” to YouTube’s question about realistic AI content, to be safe? [blocks: first-upload]",
     "[not asked yet; raised 15 Dec 2026] (body-pace-band) The approved Buffett video has about 5 picture changes a minute in its body, but our written rule says 15. What should the rule for the body be? [blocks: first-upload]",
@@ -121,6 +121,14 @@
       "who": "agent",
       "held": true,
       "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check...",
+      "command": ""
+    },
+    {
+      "folder": "2026-12-17-spacex-filings-story",
+      "stage": "6. Pictures (gates 6-7b)",
+      "who": "agent",
+      "held": true,
+      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 1 file(s) of a later stage exist (media.json previews/full-v3-phone-720p...",
       "command": ""
     }
   ],

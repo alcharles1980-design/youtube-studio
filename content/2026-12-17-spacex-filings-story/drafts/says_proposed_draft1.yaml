@@ -1,0 +1,86 @@
+# Proposed "says" for claims.yaml, script draft 1 (18 Dec 2026), from the scriptwriter.
+# The scriptwriter may not change claims.yaml (agent card): the source-researcher (or the showrunner) applies these
+# with drafts/apply_says.py, then runs contract_check --stage script. Each entry: id -> the words exactly as they stand
+# in script.md. Rows NOT listed keep says: [] and used_in: [outline] (screen only or unused).
+# new_rows: rows the ledger needs because contract_check compares a spoken loss (a positive number) with a negative
+# value and cannot match them (c31, c77): proposed, for the source-researcher to write.
+says:
+  c01: ["go back to 14 March 2002", "Space Exploration Technologies was incorporated, with Elon Musk as its founder"]
+  c02: ["Today Musk is also its chief executive, its chief technical officer and the chairman of its board", "But in June 2026, SpaceX published its prospectus"]
+  c03: ["Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off", "That first failure, the FAA thought, had been caused by a fuel leak"]
+  c04: ["A second Falcon 1 lifted off in March 2007 and climbed to about 300 kilometres"]
+  c05: ["A third try came in August 2008"]
+  c06: ["on 28 September 2008, on the fourth try, Falcon 1 reached orbit", "Its first rocket was Falcon 1"]
+  c07: ["the first successful orbital flight of a privately developed liquid-fuelled rocket"]
+  c08: ["I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it", "SpaceX went through financial struggles"]
+  c09: ["on 18 August 2006, NASA signed an agreement with SpaceX"]
+  c10: ["worth 278 million dollars", "In 2006, NASA's money was", "to be paid in increments upon successful milestone completion", "NASA would hand it over in steps, and only as each milestone was met"]
+  c12: ["On 23 December 2008", "only a few months later"]
+  c13: ["a contract worth 1.6 billion dollars for 12 cargo flights to the space station"]
+  c14: ["Its next rocket, Falcon 9, flew for the first time on 4 June 2010"]
+  c15: ["On 25 May 2012, a Dragon capsule berthed at the space station", "the first commercial spacecraft to deliver cargo there and bring cargo back"]
+  c16: ["In December 2015, SpaceX landed a rocket that had been launched to space back on Earth", "what many deemed impossible", "by 2017, SpaceX says, it was routinely recovering and reusing the first stage of its Falcon 9", "By March 2026, one Falcon 9 first stage had flown 34 times"]
+  c17: ["Later, Dragon carried people as well"]
+  c18: ["SpaceX began launching cargo of its own in 2019", "Service for customers was switched on in 2020", "Within three years of that first launch, SpaceX says, it had solved the technical and production challenges of the satellites"]
+  c20: ["by SpaceX's own count, that year it launched most of everything the world sent to orbit, measured by weight"]
+  c21: ["Starlink went on to win millions of subscribers"]
+  c23: ["brought in 20.9 percent of SpaceX's revenue in 2025"]
+  c26: ["the group as a whole lost money on its operations"]
+  c27: ["That was more than the rocket business brought in from all of its sales that year", "By contrast, the rocket business barely grew"]
+  c29: ["Over the two years to 2025, its sales went from 3.9 billion dollars to 11.4 billion", "in 2025 Starlink made 4.4 billion dollars from running its business", "By 2025, on our reading of the figures, it had become a satellite-internet business that builds its own rockets"]
+  c30: ["its sales went from 3.9 billion dollars"]
+  c31: ["What made the difference was the AI business"]
+  c32: ["12.7 billion dollars went to AI"]
+  c34: ["It lost money in 2025, a year in which it spent 3.0 billion dollars on research for Starship, its next-generation rocket", "the rocket whose research cost so much in 2025"]
+  c35: ["On 2 February 2026, SpaceX had bought xAI"]
+  c37: ["Banks running the sale bought every extra share they had the right to buy"]
+  c38: ["When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs", "Since June 2026, shareholders and lenders have paid for the building"]
+  c39: ["In 2026, the money from the share sale was raised", "to fund our growth strategy", "It named AI computing first, then launch and satellites, but gave no amount for any of them"]
+  c40: ["the prospectus put Musk's share of the votes at about 82.3 percent"]
+  c41: ["it lists the company's dependence on him as a risk"]
+  c43: ["On 12 June 2027, the lock-up that has kept all of Musk's own shares from being sold comes to an end"]
+  c44: ["Because the companies were under common control, as the filing puts it, SpaceX redrew every past year to include xAI and X", "Counted that way, the group's sales grew every year. But in 2025"]
+  c45: ["Later that month it sold bonds and used the money to repay a bridge loan in full"]
+  c48: ["on 20 October 2026, SpaceX said its board had set up a special committee to look at combining with Tesla"]
+  c49: ["On 7 December 2026, SpaceX said the two sides were", "unable to reach agreement on price and other terms", "Its board dissolved the committee, and SpaceX said it would carry on with its stand-alone strategy"]
+  c51: ["more than the 14.6 billion it took in from customers", "Sales in that quarter were far above a year earlier"]
+  c57: ["the AI business made an operating profit for the first time in the figures SpaceX has published"]
+  c64: ["Starlink brought in more than a third"]
+  c65: ["the rockets brought in about one dollar in every eight", "the AI business about half"]
+  c66: ["705 million dollars was left over, which matches the total SpaceX itself reported", "We used SpaceX's own figures for the first nine months of 2026", "in the nine months to September 2026, Starlink's profit covered the running losses of the rockets and AI together"]
+  c71: ["In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things"]
+  c72: ["Most of that building was for AI", "Most of it goes to AI"]
+  c73: ["SpaceX spent about 2 dollars and 18 cents building for it"]
+  c77: ["By our arithmetic, its spending on building ran about 10 billion dollars ahead of that cash"]
+  c82: ["its cash and the investments it could quickly sell fell by about as much"]
+  c83: ["to 63 billion nine months later"]
+  c84: ["It grew from 28.4 billion dollars at the end of 2025"]
+  c86: ["Starlink's consumer subscribers kept growing, but the average each one paid fell"]
+  c87: ["it made its first orbital flight, carrying a new generation of Starlink satellites", "SpaceX says that was also Starship's first paying mission"]
+  c90: ["We expect to begin deploying our orbital AI compute satellites as early as 2028"]
+  c91: ["SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, with the first launch targeted for 2029"]
+  c95: ["in the first half of 2027, SpaceX expects to close a deal to buy airwaves for its Starlink Mobile service"]
+  c97: ["SpaceX flew 35 launches in the third quarter of 2026, against 44 a year before"]
+  c98: ["Over the first three quarters of 2026, they almost doubled against the same months a year before, from 13.7 billion dollars to 27.1 billion"]
+  c99: ["from 13.7 billion dollars"]
+  c115: ["they almost doubled"]
+  c119: ["Its spending on building grew much faster still"]
+new_rows:
+  - id: c121
+    why: "contract_check compares the spoken 6.4 billion (a loss) with c31's value -6,355,000,000 and cannot match a negative value; this row holds the size of the loss"
+    fact: AI segment loss from operations in 2025, as a size (6.355bn dollars).
+    says: ["That business lost 6.4 billion dollars on its operations in 2025"]
+    value: 6355000000
+    unit: USD
+    as_of: '2025-12-31'
+    kind: own
+    calc: "-1 * c31"
+  - id: c122
+    why: "the same for c77 (value -9,962,000,000): the size of the third-quarter gap between building spend and operating cash"
+    fact: OURS - Q3 2026 capital spending minus operating cash flow = 19.593 - 9.631 = 9.962bn (the size of c77's gap).
+    says: []
+    value: 9962000000
+    unit: USD
+    as_of: '2026-09-30'
+    kind: own
+    calc: "c71 - c76"

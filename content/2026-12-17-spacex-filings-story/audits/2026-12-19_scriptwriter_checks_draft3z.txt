@@ -1,0 +1,168 @@
+# scriptwriter checks, draft 3z (3y + fact review r28's two line fixes), 19 Dec 2026. Check copy content/zz-spacex-3z with claims.yaml as it is (c08 and c170 updated by the scriptwriter); deleted afterwards.
+script.md              62aea94c33b0
+claims.yaml            0e7131365034
+visuals/spec.py        e6e9895ad257
+## contract_check --stage script
+WARN  CLAIMS: 10 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     three: "Over the first nine months of 2026, we added up what each business made or lost from its day-to-day "
+WARN     three: "Instead, the difference came out of the pile. During those same three months, its cash and the money"
+WARN     two: "Two softer spots show up in the latest results. SpaceX made 35 launches in the third quarter of 2026"
+WARN     three: "The filings leave three questions open. They don't say who that one customer is, or which terms, bey"
+WARN     two: "The filings leave three questions open. They don't say who that one customer is, or which terms, bey"
+WARN     three: "Three things will show whether that can last. SpaceX's next quarterly results, on a date not yet ann"
+WARN  NAMES: 25 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half."
+WARN     Apollo-linked: "For its AI computers, an Apollo-linked investor is buying the equipment."
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "In December 2015, SpaceX launched a rocket to space and landed its first stage back on Ear"
+WARN     Elon: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Exploration: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     FAA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Falcon: "Its first rocket was Falcon 1, the one that failed in March 2006."
+WARN     Global: "Since then, an investment vehicle linked to the firm Apollo Global Management has agreed t"
+WARN     Intel: "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel."
+WARN     Louisiana: "SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, w"
+WARN     Management: "Since then, an investment vehicle linked to the firm Apollo Global Management has agreed t"
+WARN     Moon: "Among its new orders in the third quarter was a contract to land cargo on the Moon with St"
+WARN     Musk: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     NASA: "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us "
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     SEC: "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money p"
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job ha"
+WARN     Space: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Starshield: "It also runs a secure version, Starshield, for US national security."
+WARN     Starship: "In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket, c"
+WARN     Technologies: "SpaceX's story starts on 14 March 2002, the day Space Exploration Technologies, SpaceX's f"
+WARN     Terafab: "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel."
+WARN     Tesla: "Separately, SpaceX has a plan, called Terafab, to make chips with Tesla and Intel."
+WARN     Texas: "In August 2026, Texas announced its first phase, a project of more than 16.8 billion dolla"
+WARN  REVIEWED-VERSION: no fact review in audits/ (python3 pipeline/qa/versions.py stamp content/<folder> BEFORE launching the reviewer; put its six lines ("Script sha:", "Claims sha:", "Revision:", "Claims blob:", "Spoken sha:", "Screen sha:") in the brief; the reviewer echoes them at the top of the saved review. Better: python3 scripts/review.py launch fact content/<folder> --draft N does it all and saves the tool outputs too)
+
+0 FAIL, 3 WARN  (stage: script)
+exit 0
+## check_quotes
+139 quotes checked, 0 missing
+exit 0
+## ai_tells
+sentences 162, words 2674, mean 16.5, sd 5.8, short(<=5) 3, long(>=25) 9
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+    dollars building data centres, rockets and satellites.
+   Its own filings, with records from NASA and from the FAA,
+    new money was for deliveries, so it depended on flying again and again.
+   shipping firms, other businesses and governments,
+   and from subscriptions, data deals and access to its Grok AI models.
+    came first in its list, then launch and satellites.
+    government space programmes, from Starlink, and from ads on X and AI services.
+    centres full of AI computers, rockets and launch sites, and Starlink satellites.
+   called Terafab, to make chips with Tesla and Intel.
+   money will be split between AI, launch and satellites.
+   then NASA, milestone by milestone and later delivery by delivery.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['raising']: NASA later added more to the deal, but in the end SpaceX put...
+  ['flying']: Unlike the milestone payments, this new money was for delive...
+  ['dragon']: The milestone money helped pay for the Falcon 9 rocket and t...
+  ['stage']: In December 2015, SpaceX launched a rocket to space and land...
+  ['anthropic']: It had started renting computing power to other companies, s...
+  ['cents', 'dollar']: For every dollar of AI sales that quarter, SpaceX spent abou...
+  ['backlog']: SpaceX also has sales already lined up, which it calls its b...
+  ['backlog']: Backlog means work customers have signed up for, and sometim...
+  ['means']: For Starlink, building means more of those new satellites an...
+  ['gigawatts', 'power']: For AI, building means data centres full of chips, counted i...
+  ['equipment']: Since then, an investment vehicle linked to the firm Apollo ...
+  ['computers']: Further out, SpaceX wants to put AI computers on satellites ...
+  ['operating']: Starlink's operating profit in the third quarter was about d...
+  ['customer']: One customer of the AI business, unnamed in the filing, acco...
+  ["company's"]: If that one customer left, about a third of the company's sa...
+  ['tesla']: Then, on 20 October 2026, SpaceX said its board had set up a...
+  ['whether']: Three things will show whether that can last....
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.35  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 5  [flag >= 5]
+  spoken sentences over 25 words: 9  [ear rule: one breath; keep few]
+  distinct first words: 0.60  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was its founder and private investors, then NASA, milestone b
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 47 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  6 (2.2 per 1k words): , keeping, , using, , shipping, , handing, , borrowing, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spacex spent billion dollars; was more than the; so who has paid; who has paid for; has paid for spacex; and the ai business; pays for the others; pay for spacex's next; to the space station; its own running costs; spent billion dollars on; on our reading of; our reading of the; reading of the figures; shares to the public
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  Later that year, on 18 August, NASA signed an agreement with SpaceX worth 278 million dollars.
+  Sales in the third quarter, July to September, were far higher than a year earlier, and the AI business grew fastest.
+  More people were also using Grok, and it now owned Cursor, an AI coding company it bought in August.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
+exit 0
+## say.py --check
+exit 0
+## fact_diff 3y (script.md) -> 3z
+# Fact diff: content/2026-12-17-spacex-filings-story/script.md -> content/zz-spacex-3z/script.md
+
+0 fact mentions gone, 0 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors and persuading customers to buy launches before the rockets had proved themselve
+- removed:   - "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer that her hardest job had been finding investors." <- c08 (NASA/SP-2014-617 (2014), chapter 5, quoting a NASA interview with Gwyn
+- added:   - "SpaceX's filings count those holdings as short-term securities, one of its main sources of cash." <- c170 (SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-
+- removed:   - "Those loans could be turned back into cash within days." <- c170 (SpaceX Form 10-Q for the quarter to 30 Jun 2026, filed 4 Aug 2026 (accession 0001628280-26: "Marketable securities Government sec
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
+exit 1
+## join_check
+join_check: no voice/hook.wav with voice/hook_sentences.json in content/zz-spacex-3z: joins not measured (V13)
+exit 0
+## note_screen
+NOTE-SCREEN: 0 FAIL, 0 WARN (58 body paragraphs read)
+exit 0

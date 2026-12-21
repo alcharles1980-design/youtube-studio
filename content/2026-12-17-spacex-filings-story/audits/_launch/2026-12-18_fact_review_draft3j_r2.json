@@ -1,0 +1,63 @@
+{
+  "kind": "fact",
+  "key": "fact_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3j",
+  "round": 9,
+  "scored_rounds_before": 8,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_review_draft3j_r2.md",
+  "prompt": "pipeline/qa/fact_review_prompt.md",
+  "agent": "fact-checker",
+  "log_agent": "fact-checker",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: e9e49ee94bcc",
+    "Claims sha: ee117d1738cf",
+    "Revision: fd33726",
+    "Claims blob: d80d9775c0c297107b86b87ac7318b0124a92bd5",
+    "Spoken sha: 5d21b6626e68",
+    "Screen sha: 4ab36934f413",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-18_fact_3j/content/2026-12-17-spacex-filings-story",
+  "script_sha": "e9e49ee94bcc",
+  "script_blob": "fd3de9febdb70df3d9d92181cbad66d4ba5f371b",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_fact_draft3j_round9.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_fact_draft3j_round9.txt",
+    "contract_script": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_contract_check_fact_draft3j_round9.txt",
+    "facts_check": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_facts_check_fact_draft3j_round9.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "fd337267c7c110858d92b31d1bd1b0b9ba31a4a4",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_fact_draft3j_round9.txt": [
+      "??",
+      "3217fce7933ad05c"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_contract_check_fact_draft3j_round9.txt": [
+      "??",
+      "f3a7e69baea8c96e"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_fact_draft3j_round9.txt": [
+      "??",
+      "e7a45e625675472f"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_facts_check_fact_draft3j_round9.txt": [
+      "??",
+      "0d06172473b0afd2"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-18 19:46 ET",
+  "state": "saved",
+  "albert_word": null,
+  "saved": "2026-12-18 19:53 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 1,
+  "report_sha256": "545b5c4b6b0b5265e771e710c6e43c0ecfddbe675b768ec1c8822f1d052c7b2d"
+}

@@ -16,57 +16,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 
 ## Learnings (auto)
 
-- 2026-12-12 · `pip install kokoro` fails on Python 3.13 (spacy build); use kokoro-onnx + the GitHub model files _(brand-setup, handover-and-brand-skill)_
-- 2026-12-12 · Design canvases can be edited by Albert in the page: re-read canvas.json before every republish (a 409 conflict happened) _(brand-setup, claude-opus-5-5)_
-- 2026-12-12 · Re-running a generator that writes a whole canvas folder overwrites hand-made files; generate per board _(brand-setup, claude-opus-5-5)_
-- 2026-12-13 · Gemini (the watch route): whole long videos time out, so send 5-minute parts (--start/--end); the free allowance is 20 requests a day, shared by gemini-3.7-flash and 3.8-flash, renewed at midnight Pacific; 'high demand' 503s can hit every Flash model at once, so never plan a same-day Gemini review as a blocker; Gemini 3.6 Flash reviewing v5 found 0 of Albert's 4 notes and made 3 false slips: not a gate _(video-notes, final-qa, v6)_
-- 2026-12-14 · YouTube blocks this cloud workspace: yt-dlp gets 429 and then a bot check after ~30 searches, and full video pages return 429/403 (channel and search list pages work on a good day). pipeline/research reads list pages only (rounded views, youtubetab:approximate_date); add no per-video yt-dlp fetches. Read inside a video with `pipeline/research/watch_notes.py` (Gemini, see above); a result of our own research enters a video through `facts.py keep` and a `kind: own` row with `study`, `method`, `saved` _(video-notes, content-guide-2026-12-13, albert-decisions-and-transcripts)_
-- 2026-12-13 · A 3-seed voice job is ~2.5 h and hits the timeout: one seed per job; worker restarts kill long local jobs: split CPU work into slices _(buffett-v5, unknown)_
-- 2026-12-13 · chunk keys must compare times in frames; 1 ms jitter made 49 of 70 paragraphs look changed _(v6, unknown)_
-- 2026-12-13 · final_check chapter times must come from the render, not metadata.json _(v6, unknown)_
-- 2026-12-13 · A cold-start reviewer found seam_stills failed on a fresh work folder (needed hook_durs) and the template checklist ordered voice before pictures _(benchmark-v6, unknown)_
-- 2026-12-13 · Empty yt-dlp search = failed request, not zero demand; retry _(content-guide-2026-12-13, claude-opus-5-5)_
-- 2026-12-13 · Crowding counts (videos over 500K) change with search wording; use 2-3 phrasings _(content-guide-2026-12-13, claude-opus-5-5)_
-- 2026-12-14 · Account skill needs its scripts bundled; prevideo.py now writes to $YTR_REPO, the repo, or the current folder _(skill-yt-video-research-account, claude-opus-5-5)_
-- 2026-12-14 · A new decision (content mix) left the old numbers in 5 other files; grep for the old figure after any decision _(repo-audit, unknown)_
-- 2026-12-14 · HF download cache files are read-only: copy with copyfile and chmod _(video-folders, unknown)_
-- 2026-12-14 · The pilot's thumbnail A repeats the title and has 8 words: the new lint caught it _(packaging, unknown)_
-- 2026-12-14 · A template scene kind with fixed words leaks one video's text into the next; carry-forward lets later steps omit data but the first step must have it _(before-video-2, unknown)_
-- 2026-12-14 · fact_diff sees only numbers; a rewrite added an unsourced word claim that passed every check until a fresh fact review _(folder-audit, unknown)_
-- 2026-12-14 · export_video.py built content/content/<folder> from a relative path and still reported nothing missing _(folder-audit, unknown)_
-- 2026-12-14 · A file that CI compares (content/BOARD.md) must not depend on today's date: put anything dated in engine.py next/check, and keep the board to what the files say. _(system-review, claude-fable-5-2)_
-- 2026-12-14 · A guard that reads tool names must split camelCase and read words in any order (insert_video, uploadVideo); run it over every real connector tool name in the session (196 names -> exactly the 8 that publish). _(system-review, claude-fable-5-2)_
-- 2026-12-14 · YouTube 2026: from 1 Feb 2027 the Partner Programme needs 8,000 watch hours; the 16 Jul 2026 clarification names AI personas on finance as unable to earn. We never advise and the narrator never poses as a person or expert (channel/POLICY.md re-check). _(system-review, claude-fable-5-2)_
-- 2026-12-14 · A storage review must list what is actually in the store, not only what the repo says: superseded previews and test renders had no clean-up step _(media-prune, claude-fable-5-2)_
-- 2026-12-14 · Agreement between two coders is overstated if a field both left blank counts as agreement _(structure-and-value, unknown)_
-- 2026-12-14 · Recording an owner's decision: quote his words as his, and mark our reading and our own conditions as ours. Four pages had our conditions under 'Albert, 14 Dec 2026' _(albert-decisions-and-transcripts, unknown)_
-- 2026-12-14 · Rewriting a catalogue row dropped a protection that was in the old row (graded lab results only): diff the old text for conditions before replacing it _(albert-decisions-and-transcripts, unknown)_
-- 2026-12-14 · A glob like name.* matches name.v2.* too: --replace could delete another kept result _(albert-decisions-and-transcripts, unknown)_
-- 2026-12-14 · A daily allowance counts requests, not successes: a runner must count failed tries against its limit _(albert-decisions-and-transcripts, unknown)_
-- 2026-12-14 · engine.py start ignored an unknown option (--dry) and started a video for real; unknown options must stop a command _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · A subagent that calls WebFetch on a link it was only given in its prompt stops and waits for the owner's approval: give agents kept copies or the shell route for official pages, and tell them not to use WebFetch _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · The topic's own note said 'CEO exit Nov 2026 (re-check)': the research gate found live investigations and a reinstated CEO in NVIDIA's filings. Read the company's latest 8-Ks and 10-Q before any title is proposed _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · The first outline was a list of figures after chapter 2: no person, no decision, no cause for bet three. Ask the source-researcher for the MOMENT and the CAUSE in the company's own dated words before the outline is written, and cap spoken figures at three a chapter _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · A chapter about a living person must not sit under a question like 'what could undo it', and a quoted judgement without its subject reads as insinuation: state once what the filing says, with its status words beside it _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · The archive-session job archived a video's session file at its first merge; it now leaves a session whose Status is not done _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · Old EDGAR .txt filings carry the SEC's public key in their header and trip the secret scanner: cut the header when keeping a copy _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · contract_check refuses a spoken date on a row whose value is an amount: give dates their own value-less row _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · my own one-line edit (SoftBank kept the money) widened the source; re-run the fact diff after any showrunner edit _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · the background style reference copies its own room into every scene: draw non-office scenes without it _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · do not git stash while agents are writing in the working tree _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · redrawing a real person from a text prompt drifts to a different face; when a likeness fails twice, use the approved reference drawing itself _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · each picture fix round created new small faults (edge clipping, a likeness regression): check every changed step's still for edges and likeness before handing back _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · the opening's hook mix came out at -13.4 LUFS: always measure and normalise hook_mix to -16 before rendering _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-15 · A spoken line cut for a fact reason stayed on screen in spec.py: grep spec.py for cut words _(video/nvidia-jensen-huang, claude-opus-5-5)_
-- 2026-12-13 · NexLev free plan: 50 MCP calls a week across ALL its tools (not per tool; plus 5 niche searches a day); it ran out on 13 Dec 2026 and returned on 17 Dec. Budget calls and plan transcript work around it; for name/clash checks scrape youtube.com search directly; vidIQ transcripts cost 5 credits each.
-- 2026-12-12 · A free @handle does not make a channel name unique: generic finance names had 9-18 channels with the exact display name; always search channel names, not just handles
-- 2026-12-13 · Content standard: channel/QUALITY_STANDARD.md is the minimum for every video and post. A writer's own pass misses meaning slips and contradictions; fresh-agent cold reviews (script and pictures) caught 12 (one a self-contradiction) + 19 + 21 issues on the pilot.
-- 2026-12-13 · Narration: headline fragments and bullet-point narration sound robotic in a synthetic voice; overcorrecting gives 40-word lines and filler. Read the whole script aloud as one passage.
-- 2026-12-13 · After any script change, captions, chart labels and visual notes go stale (a "3rd year running" card outlived the fix). Map every sentence to its overlays and re-check.
-- 2026-12-13 · AI backgrounds: fake lettering, modern objects in period scenes, wrong ages, drawn frame borders. Look at every one and crop borders. The cold visual review also caught the wrong man labelled as Buffett and pie labels contradicting the narration.
-- 2026-12-13 · Voice: picking the best take per line sounds pasted (pitch jumps); pick takes together (pick_takes.py). One fixed tiny gap runs lines together; space by meaning. Speed-up over ~4% (atempo 1.07) sounds rushed. The number-blind listen check missed "$76 billion": numbers are now compared.
-- 2026-12-13 · Overlay key 'f' is the face expression; the timed-reveal key is 'frac'.
-- 2026-12-13 · Outside skill packs can carry risky extras (a login agent running Claude unattended with mail access; git hooks that amend commits; skills that apply themselves to all writing). Read for ideas, write our own code, install nothing without a security read.
 - A fix can undo older fixes (pilot draft 4 brought back N7, N9, N10, F7; v5, 4 more): after any rewrite run ai_tells KNOWN-WRONG and re-read SCRIPT_FLAWS' Wrong examples.
 - Test docs by cold start: a fresh agent planning a NEW topic from the repo found a crashing voice job and Buffett text baked into the shared render engine that passing checks never showed.
 - A cold reviewer can be wrong on a fact (the $10,000 "fail" was the old note's error): re-check the source before changing the script, and say which was wrong. The same scorecard still caught 8 real slips our earlier passes missed.
@@ -117,9 +70,18 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-17 · learn.py wrote a MEMORY line citing an id that broke rules.py lint, found by the new handoff_check: automatic writers must pass the same checks as hand edits _(process/handoff-ready, unknown)_
 - 2026-12-17 · A launch-order topic can go stale (SpaceX 'IPO explained' after the IPO happened): re-check every planned topic against today's news at gate 1 _(video/topic-3-research, unknown)_
 - 2026-12-17 · NexLev tool output starts with a summary line before the JSON: strip it before saving a .json or the pre-commit jq check blocks the commit _(video/topic-3-research, unknown)_
+- 2026-12-17 · A third video in production pushed the generated session notes heading past line 27 on other branches' files: don't repeat a STOP that the Videos list already shows _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · ship.sh counts a cancelled run (superseded by a later push) as RED; re-run it with gh run rerun, then ship --resume. ship should ignore a cancelled run when a later run of the same event succeeded _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · The story-editor sub-agent had no shell: the main chat must run its card's checks (title.py, contract_check) after it _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · Launching two gate reviews at once makes the first one invalid (its launch files change under it): launch, finish and save one review before launching the next; review.py could exempt sibling launch files _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · review.py save logged '0 REAL' for a fact review that listed 5 REAL findings: its REAL count parser missed the fact report's format _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · An approved outline's spine (first it was NASA) can be false: the source-researcher should check every causal claim in the outline before the script, not only figures _(video/spacex-filings-story, unknown)_
+- 2026-12-18 · Each fix round surfaced new wording repeats and scope slips; a self re-read against the full scorecard before relaunching caught most but not all: budget a scored review per draft, not per fix _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · a rule added to other pages must be a one-line pointer to its record (rules.py lint), never a copy; run rules.py lint before ship _(rule/five-review-rounds, unknown)_
 - 2026-12-18 · make a rule change in its own worktree while a review runs: review.py save rejects a review when another file in the video worktree changed _(rule/five-review-rounds, unknown)_
+- 2026-12-18 · after any spoken or card change the fact check finds new screen-label faults (a paraphrase labelled as their words, a dropped scope word): have the scriptwriter sweep every card against its row in the same pass _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · his yes on the gate-4 rounds box blocked the never-run viewer test: a decision on one review kind must not close another kind of the same section _(fix/accept-scope-and-live-handover, unknown)_
+- 2026-12-19 · git add -A committed the render scratch WORK/ folder; it is now ignored _(video/spacex-filings-story, unknown)_
 - 2026-12-18 · after the round limit, every one-line fix made the scorecard stale and the voice gate demanded another scored round: acceptance must be honoured by the gate, with a current fact review as the guard _(fix/scorecard-honours-acceptance, unknown)_
 - 2026-12-19 · a push-per-step rule plus a check run on every branch push used ~1,090 Actions minutes in two days on a private repo: check where a new frequent action triggers paid work before adopting it _(ops/actions-minutes, unknown)_
 - 2026-12-19 · NEW: a check copy that holds status.md carries Albert's words under another folder name; approve.py check (pre-commit) then blocks every commit. Copy only what the checks read; approve.py skips content/zz-* _(ops/fast-pipeline, unknown)_
@@ -129,6 +91,49 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-19 · NEW: the stamp check compared the Screen sha for every kind: a viewer test was rejected (round used) because the pictures were fixed beside it. Only kinds that read visuals compare screens _(ops/fast-pipeline, unknown)_
 - 2026-12-19 · NEW: git add of a whole folder (audits/) swept in another agent's new files; with parallel agents add only named files (step_done --add) _(ops/fast-pipeline, unknown)_
 - 2026-12-19 · NEW: a process change used on a video branch before it ships needs the same files copied there (identical), or the video branch's own checks (engine STOP, tests) fail its pushes _(ops/fast-pipeline, unknown)_
+- 2026-12-19 · stills_prep.py timings overwrote recorded body timings in the pictures pack (924 s estimated against 834.7 s recorded): refused since 19 Dec; pipeline/qa/pictures_pack.py builds the pack with the recorded timings and hybrid estimates for changed sentences _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · the full suite on GitHub takes about 16 minutes; ship.sh waited 15 and stopped a green ship of PR 122; SHIP_TIMEOUT default is now 30 minutes _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · after the cross-fade fix the chunk cache key missed the previous paragraph's beats: a changed chapter-end overlay would have left a stale chapter-start chunk; key v2 _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · a pytest-style test file with no __main__ runner passes without running under check_repo (tests/test_chunks_key.py): check_repo now fails such a file _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · a paragraph left with only a picture note (no spoken words) breaks build.py (steps = sentences): fold its card into a neighbouring paragraph _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · approve.py ask refuses a rounds box that already carries any word of Albert's, so a second round-limit hit cannot be filed with the tool; the ask went into ops/asks.yaml by hand with stop: status-behind-the-work _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · the viewer test reads no visuals: items drawn on screen but missing from the script's picture notes (or noted but never drawn) are invisible to it; keep notes and spec in step _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · a pre-push failure printed only its last line through step_done; the full output is in a /tmp log named by the hook _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · Drawn backgrounds kept the generator's paper margin and frame line; the body camera starts at zoom 1.0, so it showed for 20-25% of each drawn scene; 7 pictures rounds missed it (stills later in each step). border_check.py _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · A template change re-films every chunk (template hash in every key): land shared-engine fixes in one batch before the pre-film _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · contract_check refused a viewer test Albert had accepted while the engine allowed it (PL84, fixed) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pre-push lint: hand-off notes need a date on line 1 and 6 bold labels; agents wrote them without _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · plan_holds passed a hold the seam check caught: a tag drawn under a full-frame cover and a half-faded stamp do not count as new on screen _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Disk filled mid-render: old /tmp renders and stale chunks (PL86) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · A rounds word recorded on the wrong kind's box flipped his accept (PL87) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · pace_check gives different answers on file vs probe; slow stretches found only after render (PL88) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Screens without information and numbers without context passed 8 pictures rounds and 8 viewer rounds: no rule asked for them (PL89, PL90) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pace target 15 let a slow video pass; NVIDIA is the bar (PL91) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Regenerating voice/lines.json in the folder voided a running viewer test (PL92) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Period drift between chapters (PL93) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Glosses written without sources (PL94) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Sources section behind the text (PL95) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Changes section leaked scores to fresh reviewers (PL96) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pictures built on a moving draft; fact review reading visuals serialises the voice behind pictures (PL97) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Overlays covered text for two picture rounds (PL98) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Stale lines.json broke the pack (PL99) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Fact fixes introduced new errors (PL100) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Template tilts r=0 stamps (PL101) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Digits in panel ids read as numbers (PL102) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Repeat short answers not recordable (PL103) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Review rounds found new classes each time; make each REAL class a check (PL104) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Card source lines named documents without the figure (PL105) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Doc-page cards showed our words under a filing label (PL106) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Screen sha misses panels.py/charts.py (PL107) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Background render stopped after reply ended, twice (PL108) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Half-empty cards and bare frame not caught by any check (PL109) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Pace reached by one-card reveals on empty dark grid (PL110) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Event scene used as wallpaper in the variant pool (PL111) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Subject scenes on the neutral backup list, reshuffled each round (PL112) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Pack copy lacked scene_plan.json; judged other pictures (PL115) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · The repo's object store is 7.8 GB (SpaceX backgrounds); a --no-hardlinks clone in a test no longer fits the workspace disk: use --local clones _(tools/imagery-rules, unknown)_
+- 2026-12-20 · Pointer lines must name a check file that mentions the lesson id; a new check file needs a 'Holds PILOT_LESSONS N' line _(tools/imagery-rules, unknown)_
+- 2026-12-20 · The SpaceX branch's unpushed background-image history reached 7.9 GB and a push through the proxy failed: sync process files to main on a media-free branch; keep images on Hugging Face _(tools/process-sync, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

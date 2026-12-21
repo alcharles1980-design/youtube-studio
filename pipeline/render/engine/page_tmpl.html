@@ -75,7 +75,7 @@ function scene(pi,t){const P=PARAS[pi];
  if(st.kin)h+=kin(st.kin[0],st.kin[1]);
  st.stamps.slice(-2).forEach(([o,a])=>h+=stamp(o,a));
  if(st.quote)h+=quote(st.quote[0],st.quote[1]);if(st.name)h+=namecard(st.name[0],st.name[1]);if(st.face)h+=face(st.face[0],st.face[1]);
- if(st.src)h+=`<div class="src">${st.src[0].t}</div>`;if(st.note)h+=`<div class="note" style="${st.note[0].big?'font-size:34px;font-weight:700;bottom:420px;left:110px;background:#fff;border:5px solid #121212;padding:18px 26px':''}">${st.note[0].t}</div>`;
+ if(st.src)h+=`<div class="src">${st.src[0].t}</div>`;if(st.note&&String(st.note[0].t||"").trim())h+=`<div class="note" style="${st.note[0].big?'font-size:34px;font-weight:700;bottom:420px;left:110px;background:#fff;border:5px solid #121212;padding:18px 26px':''}">${st.note[0].t}</div>`;
  if(P.chapter)h+=chapterBand(P.chapter,t-P.t0);
  return h}
 window.render=function(t){let pi=0;while(pi<PARAS.length-1&&t>=PARAS[pi+1].t0)pi++;const P=PARAS[pi];

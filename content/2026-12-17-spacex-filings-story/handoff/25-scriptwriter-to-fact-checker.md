@@ -1,0 +1,13 @@
+# Handoff: scriptwriter to fact-checker and cold-reviewer (18 Dec 2026, draft 3n, round-7 cold review fixes)
+
+1. **Done:** draft 3n = draft 3m + the 2 REAL findings of audits/2026-12-18_scorecard_draft3m.md, smallest edits; no new fact:
+   - Ch. 5 (finding 1, N19): "SpaceX gives three main reasons. New contracts renting computing power to AI firms such as Anthropic had started, more people were using Grok, and it now owned Cursor, a maker of AI coding software it bought in August with its own shares." (was "SpaceX puts that mainly down to ... It also points to Cursor, ..."; c140 names cloud contracts, Cursor and Grok as primary drivers on an equal footing; "such as Anthropic" kept per c140's note; c47 for Cursor)
+   - Ch. 4 (finding 2, M5): "From here on, every figure for SpaceX as a whole includes them." (was "every figure we give is for the whole group")
+   Title and draft lines say 3n; copy drafts/script_draft3n.md; Changes entry added; ch. 5 Sources phrase updated.
+2. **Checks run:** contract_check --stage script, ledger as is: 2 FAIL, both c140's old says (audits/2026-12-18_scriptwriter_contract_check_draft3n_ledger_as_is.txt); with drafts/says_proposed_draft3n.yaml applied to a temp copy: 0 FAIL, 4 WARN (..._draft3n_with_proposed_says.txt). ai_tells exit 0, SAME FACT TWICE and KNOWN-WRONG empty (..._ai_tells_draft3n.txt). say.py --check exit 0 (..._say_check_draft3n.txt). fact_diff 3m -> 3n: 0 gone, 1 new (the name SpaceX in the new "SpaceX gives three main reasons" sentence, intended); 2 SOURCES-QUOTES WARNs are old Changes text (i087) (..._fact_diff_draft3m_to_draft3n.txt).
+3. **Open doubts:** (a) the source-researcher must apply drafts/says_proposed_draft3n.yaml (c140) before the as-is check passes; claims.yaml not touched. (b) "had started" renders "activation of new cloud services agreements"; "more people were using Grok" renders "increased Grok adoption across enterprise customers and consumers": fact-checker please confirm. (c) "three" in "three main reasons" is a count of the release's drivers, listed by contract_check as a word amount (WARN).
+4. **For the next stage:** fact-checker: the two changed lines against c140, c47; cold-reviewer: round 7 was the last of the 7 Albert allowed without his word, so a further scored round needs his go-ahead.
+5. **Definition of done met:** yes once (a) is applied; linters clean; changes listed here and in script.md Changes.
+6. **Suggestion:** i083 (contract_check --says FILE, so the scriptwriter can prove 0 FAIL without a temp copy).
+
+Boxes for the showrunner (evidence): script draft 3n written (script.md, drafts/script_draft3n.md); linters run (the five audits above).

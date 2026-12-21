@@ -1,0 +1,42 @@
+{
+  "title": "The SpaceX IPO Explained Like You're 5",
+  "title_b": "",
+  "topic_id": 31,
+  "pillar": "A",
+  "structure": {
+    "type": "A",
+    "blueprint": "1-company-stories.md",
+    "blueprint_version": 1,
+    "hook_type": "big_number",
+    "order": "now_then_back",
+    "chapters": 7,
+    "twist_pct": 48,
+    "ending_type": "answer_callback",
+    "title_formula": "not chosen (Albert picks; options in outline.md: The ENTIRE History of [Company] in N Minutes / [Company]: [setback] to [number] / Who Really Pays for [Company]?)",
+    "minutes": 14,
+    "planned_change": "The history-parallel beat (another company, blueprint 12:30) is replaced by a chapter on SpaceX's own expansion plans and growth in its own words (chapter 6).",
+    "why": "Albert asked for expansion plans and business growth (17 Dec 2026); the ledger has no other company's figures; blueprint beats are grade D, one reasoned change at a time."
+  },
+  "thumbnail_text": "",
+  "thumbnail_b_text": "",
+  "name_in_thumbnails": "",
+  "ab_test": {
+    "pair_1": {
+      "title": "title",
+      "thumbnail": "thumbnail_b"
+    },
+    "pair_2": {
+      "title": "title_b",
+      "thumbnail": "thumbnail"
+    }
+  },
+  "description": "",
+  "tags": [],
+  "chapters": [],
+  "category_id": "27",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "privacy": "private",
+  "publish_at": null,
+  "language": "en"
+}

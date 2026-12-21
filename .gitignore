@@ -33,3 +33,4 @@ facts_out/
 *.pem
 *.key
 secrets/
+/WORK/
