@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Holds PILOT_LESSONS 160 (channel/PILOT_LESSONS.md row 160, 20 Dec 2026): headline text clipped by or over its own box or kicker.
 """TEXTFIT: R18e, text fits (Albert, 20 Dec 2026: "text overlapping"). Numbers: channel/imagery_targets.json "textfit".
 
   python3 pipeline/qa/text_fit.py content/<folder> [--quiet]                 read the newest pictures pack's textfit.json for this video (strict: no measurement = FAIL)

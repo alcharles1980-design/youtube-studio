@@ -9,3 +9,4 @@ playwright pipeline/render/engine/shoot.py imported inside main(); the only test
 playwright pipeline/qa/text_fit.py imported inside measure(); the one test that reaches it (test_r18_text_fit browser pass) returns early when playwright is not installed, as in CI (20 Dec 2026)
 torch pipeline/qa/scene_similarity.py imported inside dinov2_embedder(), reached only by the command line (--embed); tests inject vectors and never load the model
 transformers pipeline/qa/scene_similarity.py imported inside dinov2_embedder(), reached only by the command line (--embed); tests inject vectors and never load the model
+playwright tests/test_r18_imagery_tools.py imported inside the browser tests, which return early when playwright is not installed, as in CI (21 Dec 2026)

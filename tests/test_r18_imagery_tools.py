@@ -65,7 +65,7 @@ def test_cloud_split_balances_by_frames():
     ch = [{'i': i, 'n': n} for i, n in enumerate([900, 100, 800, 200, 700, 300])]
     jobs = cr.split(ch, 3)
     assert sorted(c['i'] for j in jobs for c in j) == [0, 1, 2, 3, 4, 5] and all(sum(c['n'] for c in j) == 1000 for j in jobs)
-    assert all(j == sorted(j, key=lambda c: c['i']) for j in jobs) and len(cr.split(ch[:2], 5)) == 2 and cr.est_usd(jobs) < 0.1
+    assert all(j == sorted(j, key=lambda c: c['i']) for j in jobs) and len(cr.split(ch[:2], 5)) == 2 and cr.estimate(jobs)[0] < 0.1
 
 
 def test_v4_plan_layouts_and_pictures():
@@ -97,7 +97,7 @@ def test_page_layouts_render_and_fit():
 def test_preload_wired_in_page_and_both_browsers():
     """PL161: the page preloads its new pictures and both the film (shoot.py) and the text measurement wait for them."""
     assert 'window._pre=' in (ROOT / 'pipeline/render/engine/page_tmpl.html').read_text()
-    assert "window._pre" in (ROOT / 'pipeline/render/engine/shoot.py').read_text() and 'window._pre' in (ROOT / 'pipeline/qa/text_fit.py').read_text()
+    assert "preloadFor" in (ROOT / 'pipeline/render/engine/shoot.py').read_text() and 'window._pre' in (ROOT / 'pipeline/qa/text_fit.py').read_text()
 
 
 def test_media_sync_manifest_and_gitignore(tmp_path):
@@ -110,3 +110,23 @@ def test_media_sync_manifest_and_gitignore(tmp_path):
     assert ms.check(v) == 1
     gi = (ROOT / '.gitignore').read_text()
     assert 'spacex-filings-story/visuals/depth/' in gi and 'visuals/backgrounds/p4[5-9][a-z]*.jpg' in gi
+
+
+if __name__ == "__main__":
+    # check_repo runs test files as scripts: run every test_ function, giving tmp_path a fresh folder (20 Dec 2026).
+    import inspect, pathlib as _pl, tempfile as _tf, traceback as _tb
+    _fails = 0
+    for _n, _f in sorted(globals().items()):
+        if _n.startswith("test_") and callable(_f):
+            try:
+                if "tmp_path" in inspect.signature(_f).parameters:
+                    with _tf.TemporaryDirectory() as _d:
+                        _f(tmp_path=_pl.Path(_d))
+                else:
+                    _f()
+            except Exception:
+                _fails += 1
+                print(f"FAIL {_n}")
+                _tb.print_exc()
+    print(f"{__file__}: {_fails} failure(s)" if _fails else f"{__file__}: all good")
+    raise SystemExit(1 if _fails else 0)

@@ -13,7 +13,7 @@ async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0, draft='')
     from playwright.async_api import async_playwright   # inside main (20 Dec 2026): the argument checks run without a browser library
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 1920, 'height': 1080}, device_scale_factor=(2 / 3 if draft == 'dsf' else 1))   # draft 'dsf': the page lays out at 1920x1080 and the screenshot is 1280x720
-        await pg.goto(pathlib.Path(page).resolve().as_uri()); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(1500); await pg.evaluate('Promise.all(window._pre||[])')
+        await pg.goto(pathlib.Path(page).resolve().as_uri()); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(1500)
         if stills:
             pathlib.Path(out).mkdir(parents=True, exist_ok=True)
             for t in sorted(stills):       # in time order: each chapter's pictures are loaded once and released when the next chapter starts (PILOT_LESSONS 206)

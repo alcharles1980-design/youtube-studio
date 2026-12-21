@@ -6,10 +6,10 @@ Branch: video/spacex-filings-story
 Status: blocked
 
 ## Next step
-- HELD by a STOP: 2026-12-17-spacex-filings-story: status behind the work: 1 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictur... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
+- HELD by a STOP: 2026-12-17-spacex-filings-story: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render); media.json previews/full-v4-phone-720p.mp4 (a... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
 
 ## This video (from its status.md through scripts/engine.py)
-- 2026-12-17-spacex-filings-story: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-17-spacex-filings-story: status behind the work: 1 file(s) of a later stage exist (media.json previews/full-v3-phone-72...
+- 2026-12-17-spacex-filings-story: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-17-spacex-filings-story: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v3-phone-72...
 - (other videos: 2; `python3 scripts/state.py show`)
 
 ## Blockers / needs Albert (this video first; what blocks work now first)
@@ -19,7 +19,7 @@ Status: blocked
 - (+88 more: ops/asks.yaml)
 
 ## STOP brakes (python3 scripts/engine.py check)
-- 2026-12-17-spacex-filings-story: status behind the work: 1 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictures (gates 6-7b)): br...
+- 2026-12-17-spacex-filings-story: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render); media.json previews/full-v4-phone-720p.mp4 (a full render)) but th...
 
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
