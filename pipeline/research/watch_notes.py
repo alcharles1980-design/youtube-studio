@@ -124,11 +124,13 @@ def cmd_run(lst, out, part, most, ask):
                 text = r.stdout
             except subprocess.TimeoutExpired: text = 'timed out'
             if DONE in text or out_of_quota(text): break
-            time.sleep(PAUSE)
+            print(f'      {vid} part {n}: a try failed ({" ".join(text.split())[-160:] or "no output"})', flush=True)     # the reason is worth a line: a failed try costs a request
+            busy = any(w in text.lower() for w in ('high demand', 'overloaded', 'unavailable', 'try again later'))
+            time.sleep(PAUSE * 6 if busy else PAUSE)                # the model was busy (seen 14 Dec 2026): a quick second try fails the same way
         if out_of_quota(text):
             print(f'the daily allowance is used up after {made} part(s) in this run: run again after it renews (midnight Pacific time). Nothing was lost'); break
         if DONE in text: f.write_text(text); made += 1; row = 0; print(f'ok    {vid} part {n} ({clock(a)}-{clock(b)})', flush=True)
-        elif capped: print(f'stopped at the limit for this run ({most} requests) before {vid} part {n} could be tried again'); break
+        elif capped: print(f'stopped at the limit for this run ({most} requests) before {vid} part {n} could be tried again' + (f'; its last try said: {text.strip()[-200:]}' if text.strip() else '')); break
         else: failed += 1; row += 1; print(f'FAIL  {vid} part {n} ({clock(a)}-{clock(b)}): {text.strip()[-160:]}', flush=True)
     print(f'{asked} request(s) made in this run, {made} part(s) written, {failed} failed')
     cmd_plan(lst, out, part)

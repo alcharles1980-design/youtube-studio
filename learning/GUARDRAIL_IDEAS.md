@@ -32,3 +32,5 @@
 - [ ] 2026-12-19 · border_check.py in contract_check --stage render and the art-director's stage checks -> evals/INBOX.md i181 _(video/spacex-filings-story, unknown)_
 - [ ] 2026-12-19 · contract_check check_cold_viewer honours Albert's accept via versions.round_check -> evals/INBOX.md i182 _(video/spacex-filings-story, unknown)_
 - [ ] 2026-12-19 · plan_holds could skip items drawn under an active cover (tags before cards) -> evals/INBOX.md i185 _(video/spacex-filings-story, unknown)_
+- [ ] 2026-12-21 · pre-commit media check should skip paths whose blob equals origin/main's (merge commits) -> evals/INBOX.md i281 _(structure-study-A, claude-opus-5-5)_
+- [ ] 2026-12-21 · tests/test_structure_reliability.py: every round on record recomputes from its coders' files, pooled = sum, agree --write appends only -> evals/INBOX.md i284 _(structure-study-A, claude-opus-5-5)_
