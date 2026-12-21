@@ -30,7 +30,14 @@ def video_rows(rows, name):
 
 
 def albert_spend_word(status_text):
-    return any(re.search(r'\$\s*\d', l) for l in re.findall(r'\*\*Albert \(\d{1,2} \w+ \d{4}\):\*\*\s*["\u201c][^"\u201d]+["\u201d]', status_text or ''))
+    """His recorded word allows spend past the limits when the dollar amount is in his words, or (20 Dec 2026: he answered "yes you can
+    spend more" to a question naming the amount) on the spend box that carries his word, written by scripts/approve.py record."""
+    for line in (status_text or '').splitlines():
+        m = re.search(r'\*\*Albert \(\d{1,2} \w+ \d{4}\):\*\*\s*["\u201c][^"\u201d]+["\u201d]', line)
+        if not m: continue
+        if re.search(r'\$\s*\d', m.group(0)): return True
+        if re.search(r'(?i)\bspend\b', line[:m.start()]) and re.search(r'\$\s*\d', line[:m.start()]): return True
+    return False
 
 
 def analyse(jobs, rows, status_text='', t=None, allowed=None):
