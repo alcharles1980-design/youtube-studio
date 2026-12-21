@@ -31,7 +31,7 @@ def decode_escapes(text):
 
 
 def check_file(page):
-    miss = check_page(decode_escapes(pathlib.Path(page).read_text()))
+    import html; miss = check_page(html.unescape(decode_escapes(pathlib.Path(page).read_text())))      # json escapes and HTML entities (pass 3 P4)
     if miss: raise SystemExit(f"GLYPHS: {page} draws {miss} ({', '.join('U+%04X' % ord(m) for m in miss)}), which no bundled font has: change the text, or bundle an OFL font that has it (env/fonts) before filming")
     return True
 

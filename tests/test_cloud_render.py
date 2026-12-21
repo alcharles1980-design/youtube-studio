@@ -198,12 +198,55 @@ def test_fallback_actual_counts_both_attempts_and_month_check_failure_refuses():
 
 def test_wait_limit_stops_and_unknown_job_is_inspected():          # pass 2 N11
     w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; st['created'] = '2020-01-01T00:00:00Z'; C.save_state(w, st)
+    st = list(json.loads(C.state_file(w).read_text()).values())[0]; st['created'] = '2020-01-01T00:00:00Z'; st['launched_at'] = {'0': '2020-01-01T00:00:00Z'}; C.save_state(w, st)
     with Patched((C, 'poll', lambda *a, **k: {j: 'RUNNING' for j in st['job_ids']}), (C, 'settle', lambda *a, **k: 3)):
         rc = C.finish(api, w, C.load_state(w, st['tag']))
     assert rc == 1, 'a run past its own timeouts stops with the cancel command'
     api2 = FakeApi('ERROR'); api2.list_jobs = lambda **k: []; got = C.poll(api2, 'x', ['jobX'], seconds=0)
     assert got == {'jobX': 'ERROR'}, got
+
+def test_wait_limit_counts_from_the_launch_not_from_the_saved_intent():          # pass 3 P2
+    w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
+    st = list(json.loads(C.state_file(w).read_text()).values())[0]; st['created'] = '2020-01-01T00:00:00Z'; C.save_state(w, st)      # saved long ago, launched just now
+    with Patched((C, 'poll', lambda *a, **k: {j: 'RUNNING' for j in st['job_ids']}), (C, 'settle', lambda *a, **k: 3)):
+        assert C.finish(api, w, C.load_state(w, st['tag'])) == 3
+
+def test_resume_does_not_count_the_runs_own_estimate_twice():          # pass 3 P3
+    seen = {}
+    import spend as sp
+    with Patched((sp, 'spend', lambda **k: 39.0)): ok, lines = C.guard(0.5, 2.0, 1, spend_now=-0.5)
+    assert not ok; seen['a'] = ok
+    with Patched((sp, 'spend', lambda **k: 38.4)): ok, lines = C.guard(0.5, 2.0, 1, spend_now=-0.5)
+    assert ok, lines
+
+def test_same_failure_twice_is_not_paid_for_again():          # pass 3 P5
+    w, v = make_page(); api = FakeApi('COMPLETED'); keys = []
+    for round_ in range(2):
+        C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
+        st = sorted(json.loads(C.state_file(w).read_text()).values(), key=lambda x: x['created'] + x['tag'])[-1]; keys = [c['key'] for c in st['jobs'][0]]
+        tf = make_tar(st['jobs'][0], env='1.63.0')
+        with _hf(tf), Patched((C, 'poll', lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()})): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+        assert rc == 1
+    n = len(api.launched)
+    assert C.repeated_failures(w, keys) == sorted(keys)
+    assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 1 and len(api.launched) == n, 'a chunk that failed twice for the same reason is not launched a third time'
+
+def test_invariant_many_run_calls_launch_each_chunk_once():          # pass 3 P1: one source of truth, many calls, crashes and partial runs mixed in
+    import random
+    w, v = make_page(6); api = FakeApi('RUNNING'); plan, todo_all = C.todo(v, w); allkeys = [c['key'] for c in todo_all]
+    C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, keep=todo_all[:2])          # a partial run first
+    def launched_keys():
+        return [c['key'] for k in api.launched for c in json.loads(C.state_file(w).read_text())[k['labels']['ys_run']]['jobs'][int(k['labels']['k'])]]
+    rnd = random.Random(7)
+    for i in range(14):
+        if i == 4:      # a crash: the newest run loses its job ids, as if the process died after saving the intent
+            runs = sorted(json.loads(C.state_file(w).read_text()).values(), key=lambda x: x['tag']); s = C.load_state(w, runs[-1]['tag']); s['job_ids'] = s['job_ids'][:0]; s['uploaded'] = []; s['spec_up'] = False; C.save_state(w, s)
+        if i == 9:      # the first run finishes and its chunks are fetched
+            first = sorted(json.loads(C.state_file(w).read_text()).values(), key=lambda x: x['created'] + x['tag'])[0]; api.stage = 'RUNNING'
+        with Patched((C, 'poll', lambda *a, **k: {j.id: 'RUNNING' for j in api.list_jobs()})): C.run(v, w, rnd.choice([1, 2, 3]), None, 'cpu-upgrade', api=api, wait=rnd.choice([True, False]))
+        lk = launched_keys(); dup = {k for k in lk if lk.count(k) > 1}
+        assert not dup, f'call {i}: chunks launched more than once: {sorted(dup)}'
+    assert set(launched_keys()) == set(allkeys), 'every chunk is launched by some run'
 
 def test_worst_case_counts_every_attempt_and_tooling_is_kept_in_state():
     ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, tooling=True)
