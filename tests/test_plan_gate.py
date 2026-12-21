@@ -1,0 +1,44 @@
+"""plan_gate.py: a repeated picture fails in seconds and nothing is filmed; the pack copy links archive pictures (PILOT_LESSONS 207). Run: python3 tests/test_plan_gate.py"""
+import pathlib, sys, tempfile, time
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+import plan_gate, imagery_plan, unique_images
+
+def test_repeated_picture_fails_strict_scope_in_seconds():
+    steps = [dict(p=1, images=['a', 'b']), dict(p=2, images=['a', 'c'])]
+    f, w, i = unique_images.analyse(steps)
+    assert any('image a is used in 2 paragraphs' in x for x in f), f
+    old = imagery_plan.r18_video; imagery_plan.r18_video = lambda v: True
+    try:
+        t = time.time(); ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('UNIQUE', lambda v: unique_images.analyse(steps))]); took = time.time() - t
+    finally: imagery_plan.r18_video = old
+    assert not ok and lines[0].startswith('UNIQUE') and 'FAIL' in lines[0] and 'PLAN GATE: FAIL' in lines[-1] and took < 5, lines
+
+def test_advisory_scope_warns_but_passes():
+    old = imagery_plan.r18_video, imagery_plan.r19_video; imagery_plan.r18_video = imagery_plan.r19_video = lambda v: False
+    try: ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('X', lambda v: (['X: bad'], [], 'x'))])
+    finally: imagery_plan.r18_video, imagery_plan.r19_video = old
+    assert ok and lines[0].startswith('X') and 'WARN' in lines[0]
+
+def test_a_check_that_cannot_run_is_a_warn_not_a_pass():
+    def boom(v): raise RuntimeError('no embeddings')
+    ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('SCENES', boom)]); assert 'WARN' in lines[0] and 'could not run' in lines[0], lines
+
+def test_two_tuple_checks_are_read():
+    ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('V', lambda v: ([], ['w']))]); assert 'WARN' in lines[0]
+
+def test_pack_copy_links_archive():
+    assert plan_gate.archive_link_problem() is None
+    d = pathlib.Path(tempfile.mkdtemp()) / 'p.py'; d.write_text("def make_copy(p):\n    (copy / 'visuals/backgrounds').symlink_to(x)\n\ndef run(args):\n    pass\n")
+    assert plan_gate.archive_link_problem(d), 'a pack that does not link archive must be reported'
+
+def test_wired_into_pack_and_render():
+    assert 'plan_gate.gate' in (ROOT / 'pipeline/qa/pictures_pack.py').read_text() and 'plan_gate.gate' in (ROOT / 'pipeline/render/engine/render_video.py').read_text()
+
+if __name__ == '__main__':
+    fails = []
+    for n, f in sorted(globals().items()):
+        if n.startswith('test_') and callable(f):
+            try: f()
+            except AssertionError as e: fails.append(f'{n}: {e}')
+    print('\n'.join(fails) if fails else 'plan gate test: all good'); sys.exit(1 if fails else 0)

@@ -113,6 +113,9 @@ import contract_check          # 17 Dec 2026: the gates a full render needs are 
 _refused, _gl, _line = contract_check.render_gate(video, _why, draft=DRAFT)
 print('\n'.join(_gl), flush=True)
 if _refused: sys.exit('RENDER: refused by contract_check --stage render (above); nothing was filmed')
+import plan_gate; _gok, _gl2 = plan_gate.gate(video, work)      # PILOT_LESSONS 207: the cheap plan checks before any long film
+print('\n'.join(_gl2), flush=True)
+if not _gok: sys.exit('RENDER: the plan gate failed (above); nothing was filmed')
 import plan_holds          # PILOT_LESSONS 71: a hold into a chapter break is visible in the plan; do not spend 40+ minutes filming to find it
 _hs, _note = plan_holds.from_folder(video)
 if _note: print(f'PLAN HOLDS NOT CHECKED: {_note}', flush=True)      # 17 Dec 2026 review: a spec that does not load was swallowed silently
