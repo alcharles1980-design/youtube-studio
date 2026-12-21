@@ -1,4 +1,4 @@
-"""No page loads a font from the network; the bundled fonts cover every glyph the templates draw (PILOT_LESSONS 205).
+"""No page loads a font from the network (PILOT_LESSONS 210 for glyph coverage); the bundled fonts cover every glyph the templates draw (PILOT_LESSONS 205).
 (a) static: no fonts.googleapis / fonts.gstatic / http @font-face in pipeline/, content/*/visuals/, env/ (brand.py thumbnails are a named exception);
 (b) runtime (skipped without Chromium): a page that links fonts/fonts.css loads Anton and Inter 800 with every non-file request blocked;
 (c) glyph coverage: every non-ASCII character in the page template and hook pages is in the bundled fonts' cmaps; so is every character of a built page given to check_page().

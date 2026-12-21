@@ -9,3 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i260 PL153 -> Text overlapped or overflowed cards and reached a review -> no check yet
 - i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
 - i033 PL71, P20 -> check: test:tests/test_pipeline_plan_holds.py
+- ... and 13 more caught by a check: `evals/INBOX.md`
