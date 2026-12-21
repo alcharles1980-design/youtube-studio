@@ -58,19 +58,19 @@ way a new line reaches part 1.
 
 - 2026-12-20 · image count and variety (option B, minimum 8 a paragraph, visibly different images) · flaw NEW · "Okay, let's go with B, and let's increase the rule to 8 as a minimum also in our system. Got it? I will wait to see how this video comes out, and we implement the above from every video we create going forward, including if we choose to recreate a new version of the SpaceX one. Got it? So go ahead and implement this rule everywhere now and ensure it's forced, along with everything else we discussed in terms of the quality controls, etc."
 
-- 2026-12-21 · Hugging Face build, budget question (00:44 ET) · flaw NEW · "Up to $10"
+- 2026-12-21 · Hugging Face build, budget question (an approval answered on the question card, ~00:44 ET; source /home/claude/hf_approvals.md) (00:44 ET) · flaw NEW · "Up to $10"
 
-- 2026-12-21 · Hugging Face build, key question · flaw NEW · "Yes, use it for now (Recommended)"
+- 2026-12-21 · Hugging Face build, key question (an approval answered on the question card, ~00:44 ET; source /home/claude/hf_approvals.md) · flaw NEW · "Yes, use it for now (Recommended)"
 
-- 2026-12-21 · Hugging Face build, run limit question · flaw NEW · "Estimated cost (Recommended)"
+- 2026-12-21 · Hugging Face build, run limit question (an approval answered on the question card, ~00:44 ET; source /home/claude/hf_approvals.md) · flaw NEW · "Estimated cost (Recommended)"
 
-- 2026-12-21 · Hugging Face build, offline scope question · flaw NEW · "Phase 1 + pilot + full SpaceX cloud re-render test, Phase 2 parts needing nothing from you, Private ready-made image (Phase 2)"
+- 2026-12-21 · Hugging Face build, offline scope question (an approval answered on the question card, ~00:44 ET; source /home/claude/hf_approvals.md) · flaw NEW · "Phase 1 + pilot + full SpaceX cloud re-render test, Phase 2 parts needing nothing from you, Private ready-made image (Phase 2)"
 
-- 2026-12-21 · Hugging Face build, disk clean question · flaw NEW · "Yes, verified-on-HF only (Recommended)"
+- 2026-12-21 · Hugging Face build, disk clean question (an approval answered on the question card, ~00:44 ET; source /home/claude/hf_approvals.md) · flaw NEW · "Yes, verified-on-HF only (Recommended)"
 
-- 2026-12-21 · Hugging Face build, keep-going question (only this one selected; automatic cloud-to-local fallback not selected) · flaw NEW · "Hourly wake-ups (Recommended)"
+- 2026-12-21 · Hugging Face build, keep-going question (an approval answered on the question card, ~00:44 ET; source /home/claude/hf_approvals.md) (only this one selected; automatic cloud-to-local fallback not selected) · flaw NEW · "Hourly wake-ups (Recommended)"
 
-- 2026-12-21 · Hugging Face build, Whisper question · flaw NEW · "Yes (Recommended)"
+- 2026-12-21 · Hugging Face build, Whisper question (an approval answered on the question card, ~00:44 ET; source /home/claude/hf_approvals.md) · flaw NEW · "Yes (Recommended)"
 
 - 2026-12-21 · container repos switched on (00:52 ET) · flaw NEW · "I have turned on container repos. Can you check?"
 

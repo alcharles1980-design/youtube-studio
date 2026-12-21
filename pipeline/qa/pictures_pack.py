@@ -76,7 +76,7 @@ _STEPS = {'work': None, 'n': 0}
 def run(args, log=None):
     print('>', ' '.join(map(str, args))[:200], flush=True)
     if _STEPS['work']:      # PROGRESS.json for every pack step (PILOT_LESSONS 212): status_now.py reads it, never the process list alone
-        sys.path.insert(0, str(ROOT / 'scripts')); import progress; _STEPS['n'] += 1; progress.write(_STEPS['work'], 'pack', _STEPS['n'] - 1, 9, ' '.join(map(str, args))[-90:])
+        sys.path.insert(0, str(ROOT / 'scripts')); import progress; _STEPS['n'] += 1; progress.write(_STEPS['work'], 'pack', _STEPS['n'] - 1, 9, f"step {_STEPS['n']} (of about 9, an estimate): " + ' '.join(map(str, args))[-70:])
     if log:
         with open(log, 'w') as fh: r = subprocess.run(list(map(str, args)), stdout=fh, stderr=subprocess.STDOUT)
     else: r = subprocess.run(list(map(str, args)))

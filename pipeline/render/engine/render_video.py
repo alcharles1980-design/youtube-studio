@@ -61,6 +61,9 @@ if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own 
     work = work / 'draft720'; work.mkdir(exist_ok=True)
     if (work.parent / 'voice').is_dir() and not (work / 'voice').exists(): (work / 'voice').symlink_to(work.parent / 'voice')
 py = sys.executable
+sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress as _progress      # PROGRESS.json steps of the whole render (PILOT_LESSONS 212, review 12)
+def _prog(note, n): _progress.write(work, 'render', n, 4, note)
+_prog('started', 0)
 def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run(list(map(str, a)), check=True)
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 
@@ -152,6 +155,7 @@ else:
     procs = [subprocess.Popen([py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
     assert all(p.wait() == 0 for p in procs), 'body render failed'
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
+_prog('join the hook and the body', 1)
 run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy', work / 'all_v.mp4')
 hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', hook_wav, '-i', body_wav, '-filter_complex',
@@ -167,6 +171,7 @@ run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf'
     '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', work / 'upload-1080p.mp4')
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264',
     '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', work / 'phone-720p.mp4')
+_prog('copies done; final_check running', 3)
 qa = HERE.parent.parent / 'qa' / 'final_check.py'
 sys.path.insert(0, str(HERE)); import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)
 hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', work / 'hook_v.mp4'], capture_output=True, text=True).stdout)
@@ -176,5 +181,6 @@ rc_holds = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', w
 rc = rc or rc_holds
 for f_ in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'):
     voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work)   # what each file was made from (pre_albert.py compares it by content)
+_prog('render exited ' + str(rc), 4)
 print(('done:' if rc == 0 else 'FINISHED BUT A CHECK FAILED (final_check CRITICAL/HIGH or P27 number holds, above): do not send.'), work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
 sys.exit(rc)

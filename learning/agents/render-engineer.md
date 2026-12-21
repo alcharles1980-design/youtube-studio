@@ -7,6 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i254 PL117 -> A look at the whole film was a second 1080p render -> no check yet
 - i256 PL119 -> Disk filled by files already on Hugging Face -> no check yet
 - i260 PL153 -> Text overlapped or overflowed cards and reached a review -> no check yet
-- i313 NEW -> cloud and local chunks match only when local films with the same pinned playwright... -> no check yet
+- i313 PL213 -> Pinned render environment: chunks filmed with an unpinned Playwright shared a cache with the... -> no check yet
 - i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
-- ... and 14 more caught by a check: `evals/INBOX.md`
+- ... and 15 more caught by a check: `evals/INBOX.md`

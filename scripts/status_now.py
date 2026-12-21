@@ -6,7 +6,7 @@
 Reads, this second, from the machine: the clock, boot id and uptime, memory and disk, heavy processes, each PROGRESS.json (running only when its writer's pid is alive on THIS boot),
 saved step state (stepstate), the last restart seen by the watchdog, cloud runs (WORK/cloud_runs.json against the Hugging Face job list), spend (pipeline/qa/spend.py) and, unless
 --no-github, open pull requests and their runs (gh). Anything it cannot read is printed as "unknown (<why>)": never a guess, never an estimate without its basis ([M] measured from
-stage_times.csv, [E] assumed). A status line sent to Albert or written to a page quotes this output and its time; a line written from memory is a flaw (R21).
+stage_times.csv, [E] assumed). A status line sent to Albert or written to a page quotes this output and its time; a line written from memory is a flaw (channel/AGENT_STANDARDS.md and the master checklist section G: facts are read, not remembered).
 A process existing is NOT progress: a render with no PROGRESS.json change for 10 minutes prints "NO PROGRESS for N min"."""
 import datetime, glob, json, os, pathlib, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -35,7 +35,8 @@ def lines(works=(), github=True):
     heavy = [l for l in sh(['pgrep', '-af', 'shoot.py|render_video|ffmpeg|chrome-headless|chromium|pictures_pack|pytest|check_repo|cloud_render']).splitlines() if 'pgrep' not in l and 'status_now' not in l]
     out.append(f'[processes] {len(heavy)} heavy process(es)' + ''.join(f'\n    {l[:130]}' for l in heavy[:6]))
     seen = set()
-    for w in list(works) + [str(pathlib.Path(p).parent) for p in glob.glob(str(ROOT / 'WORK/*/PROGRESS.json'))]:
+    reg = progress.REGISTRY.read_text().split() if progress.REGISTRY.exists() else []
+    for w in list(works) + reg + [str(pathlib.Path(p).parent) for p in glob.glob(str(ROOT / 'WORK/*/PROGRESS.json')) + glob.glob(str(ROOT / 'WORK/*/draft720/PROGRESS.json'))]:
         w = str(pathlib.Path(w).resolve())
         if w in seen: continue
         seen.add(w); p = progress.read(w)

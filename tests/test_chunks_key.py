@@ -1,4 +1,4 @@
-"""PILOT_LESSONS 204 (the content fingerprint); chunks.py cache keys cover what a paragraph's frames read (cross-fade from the previous paragraph; 19 Dec 2026)."""
+"""PILOT_LESSONS 204 (the content fingerprint) and 213 (the pinned render env); chunks.py cache keys cover what a paragraph's frames read (cross-fade from the previous paragraph; 19 Dec 2026)."""
 import json, sys, pathlib, copy, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'pipeline/render/engine'))
 import chunks, fingerprint

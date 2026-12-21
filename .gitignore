@@ -37,3 +37,5 @@ secrets/
 
 # R19 caches (picture hashes and embeddings by sha256; untracked)
 /.cache/
+sessions/ledger/mem_check.json
+sessions/ledger/*.txt

@@ -299,6 +299,7 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
     if open_st:      # chunks already running or finished but not fetched: resume that run, never pay for them twice (review 1)
         print(f"run {open_st['tag']} already holds these chunks and is not settled: continuing it, nothing new is launched")
         return resume_open(api, work, open_st, wait)
+    n = min(n, int(settings().get('cloud_jobs_max', 8)))      # ops/engine.json cloud_jobs_max
     jobs = split(keep, n); price = price_of(flavor, api); est, mins, basis = estimate(jobs, flavor, price); tos = timeouts(mins)
     if timeout: tos = [min(t, int(timeout)) for t in tos]
     worst = round(sum(t / 60 * price for t in tos) * ATTEMPTS, 4)      # every attempt can run to its timeout (review 2)

@@ -8,12 +8,17 @@ status_now.py is the only thing that turns these files into a status line: a sta
 import json, os, pathlib, sys, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import watchdog
+REGISTRY = pathlib.Path(os.environ.get('YS_WORK_REGISTRY') or pathlib.Path(__file__).resolve().parent.parent / 'sessions/ledger/work_folders.txt')
 
 
 def write(work, step, done, total, note='', pid=None):
     f = pathlib.Path(work) / 'PROGRESS.json'; f.parent.mkdir(parents=True, exist_ok=True)
     d = dict(step=step, done=done, total=total, note=note, pid=pid or os.getpid(), boot_id=watchdog.boot_id(), time=time.time(), finished=bool(total and done >= total))
-    tmp = f.with_name(f'.PROGRESS.{os.getpid()}.tmp'); tmp.write_text(json.dumps(d)); os.replace(tmp, f); return d
+    tmp = f.with_name(f'.PROGRESS.{os.getpid()}.tmp'); tmp.write_text(json.dumps(d)); os.replace(tmp, f)
+    reg = REGISTRY; reg.parent.mkdir(parents=True, exist_ok=True)      # the registry of work folders: status_now reads every folder that ever wrote progress
+    known = reg.read_text().split() if reg.exists() else []
+    if str(pathlib.Path(work).resolve()) not in known: reg.open('a').write(str(pathlib.Path(work).resolve()) + '\n')
+    return d
 
 
 def read(work):

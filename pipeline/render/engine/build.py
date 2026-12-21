@@ -110,5 +110,6 @@ html = (open(pathlib.Path(__file__).parent / 'page_tmpl.html').read()
         .replace('__BEATS__', json.dumps(beats)).replace('__PARAS__', json.dumps(paras))
         .replace('__FACES__', json.dumps(faces)).replace('__LOGO__', json.dumps(brand.logo(0.6))).replace('__TOTAL__', str(TOTAL)))
 (work / 'page.html').write_text(html)
+import glyphs; glyphs.check_file(work / 'page.html')      # R20f: every glyph of the built page (script text included) is in a bundled font
 json.dump(dict(T0=T0, TOTAL=TOTAL, beats=len(beats)), open(work / 'meta.json', 'w'))
 print('body page:', len(beats), 'beats,', len(paras), 'paragraphs,', round(TOTAL, 1), 's,', round(len(beats) / TOTAL * 60, 1), 'beats a minute')

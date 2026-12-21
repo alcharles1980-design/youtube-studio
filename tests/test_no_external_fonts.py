@@ -23,16 +23,19 @@ def test_pages_link_the_bundled_css():
         t = (ROOT / p if not pathlib.Path(p).is_absolute() else pathlib.Path(p)).read_text()
         assert 'fonts/fonts.css' in t, f'{p} does not link fonts/fonts.css'
 
-def covered():
-    from fontTools.ttLib import TTFont
-    c = set()
-    for f in (ROOT / 'env/fonts').glob('*'):
-        if f.suffix.lower() in ('.ttf', '.otf'): c |= set(TTFont(f).getBestCmap())
-    return c
+sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
+import glyphs
+covered = glyphs.covered
+check_page = glyphs.check_page
 
-def check_page(text):
-    """-> characters in `text` that no bundled font draws (a system font would draw them differently on another machine)."""
-    c = covered(); return sorted({ch for ch in text if ord(ch) > 32 and ch.isprintable() and ord(ch) not in c})
+def test_built_page_script_text_is_checked():
+    ok = '<script>const BEATS=[{"t":"caf\u00e9 \u2192 \u25cf"}];</script>'; assert not check_page(ok)
+    assert check_page('<script>const X="\u2603\u4e2d";</script>') == ['\u2603', '\u4e2d']
+    f = pathlib.Path(tempfile.mkdtemp()) / 'page.html'; f.write_text('x \u2603 y')
+    try: glyphs.check_file(f)
+    except SystemExit as e: assert 'U+2603' in str(e)
+    else: assert False, 'a missing glyph must stop the build'
+    assert 'glyphs.check_file' in (ROOT / 'pipeline/render/engine/build.py').read_text()
 
 def test_glyph_coverage_of_templates():
     for p in ['pipeline/render/engine/page_tmpl.html', 'content/_template/visuals/hook_page.py', 'pipeline/render/buffett_hook/page.py'] + sorted(str(f.relative_to(ROOT)) for f in ROOT.glob('content/*/visuals/hook_page.py')):

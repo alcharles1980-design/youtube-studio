@@ -1,7 +1,7 @@
 """status_now.py and progress.py (PILOT_LESSONS 212): a state is read from the machine; a stopped writer is never 'running'; stale progress is named; unknowns say so. Run: python3 tests/test_status_now.py"""
 import json, os, pathlib, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-d = tempfile.mkdtemp(); os.environ['YS_BOOT_ID_FILE'] = f'{d}/boot'; pathlib.Path(f'{d}/boot').write_text('boot-A\n'); os.environ['YS_WATCHDOG_LOG'] = f'{d}/r.csv'
+d = tempfile.mkdtemp(); os.environ['YS_BOOT_ID_FILE'] = f'{d}/boot'; pathlib.Path(f'{d}/boot').write_text('boot-A\n'); os.environ['YS_WATCHDOG_LOG'] = f'{d}/r.csv'; os.environ['YS_WORK_REGISTRY'] = f'{d}/reg.txt'
 sys.path.insert(0, str(ROOT / 'scripts'))
 import progress, status_now
 
@@ -24,6 +24,15 @@ def test_every_line_says_what_it_read_and_unknowns_are_unknown():
 def test_cli_write_with_pid_and_show():
     w = tempfile.mkdtemp(); p = subprocess.Popen(['sleep', '5']); r = subprocess.run([sys.executable, str(ROOT / 'scripts/progress.py'), 'write', w, 'render_fg', '0', '1', 'started', '--pid', str(p.pid)], capture_output=True, text=True)
     assert r.returncode == 0 and progress.read(w)['pid'] == p.pid and progress.read(w)['state'] == 'running'; p.kill(); p.wait(); assert progress.read(w)['state'] == 'stopped'
+
+def test_nothing_to_film_does_not_read_finished_or_zero_percent_stopped():
+    sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); w = tempfile.mkdtemp()
+    progress.write(w, 'film', 1, 1 + 1, 'nothing to film, joining'); p = progress.read(w); assert p['state'] == 'running' and p['done'] == 1 and p['total'] == 2, p
+    progress.write(w, 'render', 3, 4, 'final_check running'); assert progress.read(w)['state'] == 'running'; progress.write(w, 'render', 4, 4, 'render exited 0'); assert progress.read(w)['state'] == 'finished'
+
+def test_registry_lists_work_folders_outside_ROOT_WORK():
+    w = tempfile.mkdtemp(); progress.write(w, 'film', 1, 4); assert str(pathlib.Path(w).resolve()) in progress.REGISTRY.read_text().split()
+    assert w in '\n'.join(status_now.lines([], github=False)), 'status_now must find a registered folder with no --work'
 
 def test_render_fg_chunks_and_pack_write_progress():
     for f, needle in (('scripts/render_fg.sh', 'progress.py write'), ('pipeline/render/engine/chunks.py', 'progress.write'), ('pipeline/qa/pictures_pack.py', 'progress.write'), ('pipeline/render/engine/prefilm.py', 'progress.write')):
