@@ -9,7 +9,8 @@ fails = []
 def expect(c, m):
     if not c: fails.append(m)
 d = ImageDraw.Draw(Image.new('RGB', (1920, 1080)))
-INTER = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'; ANTON = '/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
+import pathlib as _pl
+INTER = str(_pl.Path(__file__).resolve().parent.parent / 'env/fonts/Inter-ExtraBold.otf'); ANTON = str(_pl.Path(__file__).resolve().parent.parent / 'env/fonts/Anton-Regular.ttf')      # the repo's bundled fonts (OFL): the same on every machine
 fi, fa = ImageFont.truetype(INTER, 40), ImageFont.truetype(ANTON, 210)
 # 1. the old big-number card: the 210 px headline's ink runs 65 px below its line, so a subtitle placed one line (218 px) lower prints over it
 head = co.text_box(d, (50, 100), '$13.7B TO $27.1B', fa, 'la'); sub_bad = co.text_box(d, (50, 100 + 210 + 8 + 12), 'ALMOST DOUBLE', fi, 'la')

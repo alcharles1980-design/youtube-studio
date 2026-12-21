@@ -80,7 +80,8 @@ def test_v4_plan_layouts_and_pictures():
 
 def test_page_layouts_render_and_fit():
     """The new page modes draw, and fitAll keeps text inside its box (real browser)."""
-    from playwright.sync_api import sync_playwright
+    try: from playwright.sync_api import sync_playwright
+    except ImportError: return      # CI installs no browser library (tests/optional_imports.txt); the film check runs where playwright is installed
     html = (ROOT / 'pipeline/render/engine/page_tmpl.html').read_text()
     for k, v in {'__BEATS__': '[]', '__PARAS__': '[{"bg":"paper","cam":[1,1,0,0],"t0":0,"t1":9}]', '__FACES__': '{}', '__LOGO__': '""', '__TOTAL__': '9'}.items(): html = html.replace(k, v)
     with sync_playwright() as p:
