@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""status_now.py: the ONLY source for status lines (PILOT_LESSONS 212; R20g, 21 Dec 2026; Albert: "verify the actual state ... never infer progress from a process merely existing").
+
+  python3 scripts/status_now.py [--work DIR ...] [--no-github]      every line says what was read, from where, at what time
+
+Reads, this second, from the machine: the clock, boot id and uptime, memory and disk, heavy processes, each PROGRESS.json (running only when its writer's pid is alive on THIS boot),
+saved step state (stepstate), the last restart seen by the watchdog, cloud runs (WORK/cloud_runs.json against the Hugging Face job list), spend (pipeline/qa/spend.py) and, unless
+--no-github, open pull requests and their runs (gh). Anything it cannot read is printed as "unknown (<why>)": never a guess, never an estimate without its basis ([M] measured from
+stage_times.csv, [E] assumed). A status line sent to Albert or written to a page quotes this output and its time; a line written from memory is a flaw (R21).
+A process existing is NOT progress: a render with no PROGRESS.json change for 10 minutes prints "NO PROGRESS for N min"."""
+import datetime, glob, json, os, pathlib, subprocess, sys, time
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+import watchdog, progress, stepstate
+STALE_S = 600
+
+
+def et_now():
+    try:
+        import clock; return clock.now().strftime('%Y-%m-%d %H:%M:%S ET')
+    except Exception: return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+
+
+def sh(cmd, timeout=20):
+    try: r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=ROOT); return r.stdout.strip()
+    except Exception as e: return f'unknown ({type(e).__name__})'
+
+
+def lines(works=(), github=True):
+    out = [f'STATUS read {et_now()} (every line below was read just now; "unknown" means it could not be read)']
+    mem = watchdog.mem_available_mb(); du = os.statvfs('/')
+    out.append(f'[machine] boot {watchdog.boot_id()[:8]} up {watchdog.uptime() // 60} min; MemAvailable {mem} MB; disk free {du.f_bavail * du.f_frsize / 2**30:.1f} GB (floor 6.0)')
+    rs = [r for r in watchdog.rows() if r['event'] == 'restart']
+    out.append(f"[restarts] last seen: {rs[-1]['time_utc']} {rs[-1]['note'][:100]}" if rs else '[restarts] none in the log (python3 scripts/watchdog.py check updates it)')
+    heavy = [l for l in sh(['pgrep', '-af', 'shoot.py|render_video|ffmpeg|chrome-headless|chromium|pictures_pack|pytest|check_repo|cloud_render']).splitlines() if 'pgrep' not in l and 'status_now' not in l]
+    out.append(f'[processes] {len(heavy)} heavy process(es)' + ''.join(f'\n    {l[:130]}' for l in heavy[:6]))
+    seen = set()
+    for w in list(works) + [str(pathlib.Path(p).parent) for p in glob.glob(str(ROOT / 'WORK/*/PROGRESS.json'))]:
+        w = str(pathlib.Path(w).resolve())
+        if w in seen: continue
+        seen.add(w); p = progress.read(w)
+        if p:
+            pct = f"{100 * p['done'] / p['total']:.0f}%" if p['total'] else '?'; stale = p['state'] == 'running' and p['age_s'] > STALE_S
+            out.append(f"[progress] {w}: {p['step']} {p['done']:g}/{p['total']:g} ({pct}) {p['state'].upper()}; written {p['age_s']} s ago; {p['note'][:80]}" + (f"  NO PROGRESS for {p['age_s'] // 60} min" if stale else ''))
+        s = stepstate.State(w)
+        if s.d: out.append(f"[step] {w}: {s.status()[1]}")
+        cr = pathlib.Path(w) / 'cloud_runs.json'
+        if cr.exists():
+            try:
+                from huggingface_hub import HfApi
+                for tag, st in json.loads(cr.read_text()).items():
+                    jobs = {j.id: j.status.stage for j in HfApi().list_jobs(labels={'ys_run': tag})}
+                    out.append(f"[cloud] run {tag}: " + ', '.join(f'job {i[:8]} {jobs.get(i, "unknown")}' for i in st['job_ids']) + f"; estimate ${st['estimate']}, worst ${st['worst']}")
+            except Exception as e: out.append(f'[cloud] {w}: unknown ({type(e).__name__}: {str(e)[:60]})')
+    try:
+        import spend as S
+        out.append(f"[spend] tooling ${S.spend(kind='tooling'):.2f} of $10.00 cap; this month ${S.spend(month=datetime.date.today().strftime('%Y-%m')):.2f} of $40; source pipeline/qa/spend.py (one function)")
+    except Exception as e: out.append(f'[spend] unknown ({e})')
+    out.append(f"[git] branch {sh(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])}, HEAD {sh(['git', 'rev-parse', '--short', 'HEAD'])}, {len(sh(['git', 'status', '--short']).splitlines())} changed file(s)")
+    if github:
+        prs = sh(['gh', 'pr', 'list', '--state', 'open', '--json', 'number,headRefName,statusCheckRollup', '--jq', '.[] | "#\\(.number) \\(.headRefName)"'])
+        out.append(f'[github] open PRs: {prs or "none"} (read with gh just now)' if not prs.startswith('unknown') else f'[github] {prs}')
+    return out
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if '-h' in a or '--help' in a: print(__doc__); sys.exit(0)
+    works = [a[i + 1] for i, x in enumerate(a) if x == '--work' and i + 1 < len(a)]
+    print('\n'.join(lines(works, '--no-github' not in a)))

@@ -126,8 +126,10 @@ def render(video, work):
     def film(c):
         film_chunk(work / 'page.html', cache, c)
         return c['i']
+    sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress      # PROGRESS.json after every chunk (PILOT_LESSONS 212)
+    n_done = 0; progress.write(work, 'film', 0, max(len(todo), 1), f'{len(plan) - len(todo)} of {len(plan)} paragraphs already cached')
     with cf.ThreadPoolExecutor(film_workers()) as ex:
-        for i in ex.map(film, todo): print('filmed paragraph', i, flush=True)
+        for i in ex.map(film, todo): n_done += 1; print('filmed paragraph', i, flush=True); progress.write(work, 'film', n_done, len(todo), f'paragraph {i} filmed')
     files = []
     for c in plan:
         f = fit(cache / f"{c['key']}.mp4", c['n'], work / f"fit_{c['i']:03d}.mp4")

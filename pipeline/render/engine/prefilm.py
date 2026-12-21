@@ -113,8 +113,10 @@ def film(copy, work):
         print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
         def one(c):
             chunks.film_chunk(work / 'page.html', cache, c); return c['i']
+        sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress
+        n_done = 0; progress.write(work, 'prefilm', 0, max(len(todo), 1), 'started')
         with cf.ThreadPoolExecutor(chunks.film_workers()) as ex:
-            for i in ex.map(one, todo): print('filmed paragraph', i, flush=True)
+            for i in ex.map(one, todo): n_done += 1; print('filmed paragraph', i, flush=True); progress.write(work, 'prefilm', n_done, len(todo), f'paragraph {i} filmed')
         print('PREFILM DONE', flush=True)
     finally:
         shutil.rmtree(copy, ignore_errors=True)
