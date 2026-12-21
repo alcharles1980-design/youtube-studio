@@ -58,10 +58,11 @@ def build(video, outdir, ids):
         src = next((p for p in (video / 'visuals/backgrounds' / f'{i}.jpg', video / 'visuals/archive' / f'{i}.jpg') if p.exists()), None)
         if not src: continue
         stamp = outdir / f'{i}.layers.json'; dp = video / 'visuals/depth' / f'{i}.png'
-        import hashlib; key = [hashlib.sha256(src.read_bytes()).hexdigest(), hashlib.sha256(dp.read_bytes()).hexdigest() if dp.exists() else '', 5]      # content, not sizes (21 Dec 2026, review 14)
+        import hashlib; key = [hashlib.sha256(src.read_bytes()).hexdigest(), hashlib.sha256(dp.read_bytes()).hexdigest() if dp.exists() else '', 6]      # content, not sizes (21 Dec 2026, review 14)
         if stamp.exists() and json.loads(stamp.read_text()).get('key') == key: done.append(i); continue
         far, mid, near, info = make_layers(Image.open(src), Image.open(dp) if dp.exists() else None)
-        far.save(outdir / f'{i}_far.jpg', quality=90)      # never over <id>.jpg: another use of the picture (bg, wall, split) must keep the plain upscale (review 14); mid.save(outdir / f'{i}_mid.webp', quality=88, method=4); near.save(outdir / f'{i}_near.webp', quality=88, method=4)
+        far.save(outdir / f'{i}_far.jpg', quality=90)      # never over <id>.jpg: another use of the picture (bg, wall, split) keeps the plain upscale (review 14)
+        mid.save(outdir / f'{i}_mid.webp', quality=88, method=4); near.save(outdir / f'{i}_near.webp', quality=88, method=4)
         stamp.write_text(json.dumps(dict(info, key=key))); done.append(i)
     return done
 

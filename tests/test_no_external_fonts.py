@@ -37,6 +37,16 @@ def test_built_page_script_text_is_checked():
     else: assert False, 'a missing glyph must stop the build'
     assert 'glyphs.check_file' in (ROOT / 'pipeline/render/engine/build.py').read_text()
 
+def test_escaped_script_text_is_decoded_and_checked():
+    import json as _j
+    tpl = (ROOT / 'pipeline/render/engine/page_tmpl.html').read_text()
+    blk = lambda t: tpl.replace('__BEATS__', _j.dumps([dict(para=0, t0=0, add=[dict(k='card', t=t)])])).replace('__PARAS__', '[]').replace('__FACES__', '{}').replace('__LOGO__', '""').replace('__TOTAL__', '1')   # the way build.py writes it: json.dumps escapes
+    f = pathlib.Path(tempfile.mkdtemp()) / 'page.html'; f.write_text(blk('Musk said \u4e2d\u56fd \u2713 \U0001F680')); assert '\\u4e2d' in f.read_text(), 'the fixture must be escaped'
+    try: glyphs.check_file(f)
+    except SystemExit as e: assert 'U+4E2D' in str(e) and 'U+1F680' in str(e), str(e)
+    else: assert False, 'an escaped character no bundled font has must stop the build'
+    f.write_text(blk('caf\u00e9 \u2192 \u25cf')); assert glyphs.check_file(f)
+
 def test_glyph_coverage_of_templates():
     for p in ['pipeline/render/engine/page_tmpl.html', 'content/_template/visuals/hook_page.py', 'pipeline/render/buffett_hook/page.py'] + sorted(str(f.relative_to(ROOT)) for f in ROOT.glob('content/*/visuals/hook_page.py')):
         miss = check_page((ROOT / p).read_text()); assert not miss, f'{p}: no bundled font has {miss}: bundle an OFL fallback (e.g. Noto Sans Symbols 2) as the last family'
