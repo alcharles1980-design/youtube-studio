@@ -22,3 +22,12 @@
 - gotcha: Opt-in workflows must skip quietly when their secret is missing (seen twice: sync and claude-review)
 - gotcha: gitleaks-action on push/PR scans only that push's commits (1 commit here), not history: schedule a full-history scan
 - gotcha: git core.hooksPath is per-clone config, not committed: switch it on at session start or fresh clones run without guardrails
+- gotcha: review.py save rejects a review when channel/ or pipeline/qa/ changes in its worktree while it runs: the showrunner edited pipeline/qa/stills_prep.py beside a viewer test and lost round 7; main had filed this lesson on 18 Dec (INBOX i073) but no card said it; now in channel/ENGINE.md and the showrunner card, and tool code voids only reviews that run tools
+- gotcha: stills_prep.py timings overwrote recorded body timings in the pictures pack (924 s estimated against 834.7 s recorded): refused since 19 Dec; pipeline/qa/pictures_pack.py builds the pack with the recorded timings and hybrid estimates for changed sentences
+- gotcha: the full suite on GitHub takes about 16 minutes; ship.sh waited 15 and stopped a green ship of PR 122; SHIP_TIMEOUT default is now 30 minutes
+- gotcha: after the P21 cross-fade fix the chunk cache key missed the previous paragraph's beats: a changed chapter-end overlay would have left a stale chapter-start chunk; key v2
+- gotcha: a pytest-style test file with no __main__ runner passes without running under check_repo (tests/test_chunks_key.py): check_repo now fails such a file
+- gotcha: a paragraph left with only a picture note (no spoken words) breaks build.py (steps = sentences): fold its card into a neighbouring paragraph
+- gotcha: approve.py ask refuses a rounds box that already carries any word of Albert's, so a second round-limit hit cannot be filed with the tool; the ask went into ops/asks.yaml by hand with stop: status-behind-the-work
+- gotcha: the viewer test reads no visuals: R14 items drawn on screen but missing from the script's picture notes (or noted but never drawn) are invisible to it; keep notes and spec in step
+- gotcha: a pre-push failure printed only its last line through step_done; the full output is in a /tmp log named by the hook

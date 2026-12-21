@@ -1,0 +1,12 @@
+verdict                500K+   top views  interest    4wk  topic
+GO                         6  14,996,463       7.6    -8%  tesla
+GO                         7  43,922,566         -      -  amazon bezos
+GO                         8  15,449,329         -      -  bernie madoff
+GO                         8   6,088,973         -      -  palantir
+GO                         5   5,015,095         -      -  apple history
+GO                         2   2,205,058         -      -  spacex ipo
+NEW ANGLE ONLY            11  18,601,151      12.3    14%  netflix
+NEW ANGLE ONLY            10  12,692,524       1.0     0%  costco
+NEW ANGLE ONLY             9   8,266,964         -      -  blackrock
+RISKY                      0     159,123         -      -  berkshire hathaway
+saved research/data/2026-12-17_topics.csv  (interest: YouTube search, one scale anchored on 'tesla'; - = too low to measure)

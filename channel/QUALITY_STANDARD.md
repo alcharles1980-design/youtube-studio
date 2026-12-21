@@ -46,6 +46,7 @@ The detail lives in these files; this page is the map and the order:
    no frame border, no overlap and no half-empty frame. A background is used at most twice.
 7. **Pace (R1).** At least 15 visual changes a minute (25+ in the first 45 s). Nothing still for more than 8 s. Long
    sentences get a second reveal partway through.
+  (Correction, 14 Dec 2026 (setup review): "25+ in the first 45 s" is a rate. `pipeline/qa/pace_check.py --opening` measures 25 or more visible changes a minute over the opening and no gap over 4 s; it does not count 25 changes inside 45 s. The approved pilot fails the newer 4 s gap rule (longest gap 6.2 s in its first 30 s). The band is Albert's to set: not decided.)
 8. **Punchy but flowing (R13).** A lively voice: four takes a line, picked together as one performance; gaps that
    follow the meaning; at most a 4% speed-up. Key words land with a punch. Effects are sparse and stay under the
    voice. No music until Albert picks a licensed track.
@@ -53,26 +54,42 @@ The detail lives in these files; this page is the map and the order:
    list. The listen-back check shows no wrong number.
 10. **No advice (POLICY).** We explain; we never tell anyone what to buy or sell. Every video ends with the
    education-only line. The description says the voice is synthetic.
+11. **Albert sees it before it's final.** A 45-second test of the opening before every full render, then the full
+    watch-through. His notes become rules and flaws in this repo, the same day.
 12. **Ours, and useful (VALUE; Albert, 14 Dec 2026).** Every video carries data we pulled ourselves from a primary
     source, at least one sum of our own shown step by step, and three things the viewer can explain afterwards, proved
     by a fresh viewer test. No voice job starts without them.
-11. **Albert sees it before it's final.** A 45-second test of the opening before every full render, then the full
-    watch-through. His notes become rules and flaws in this repo, the same day.
 
 ## 2. The order of work (gates: never skip one, never reorder)
+
+**Added 14 Dec 2026 (Albert asked for a process that does the work efficiently; process audit row 1,
+research/process/2026-12-14_process_audit.md):** the opening is tested EARLY. Straight after gate 4 passes, the hook
+alone goes through lines, voice, hook page and the opening test (gate 9, `render_video.py --opening`), then
+`scripts/pre_albert.py` and Albert's yes. Body pictures (gates 6-7) and the body voice (gate 8) start only after his yes,
+so a note on the opening never makes body work stale. Video 2's opening tests v1 and v2 came after four picture rounds
+and the body voice; both had to be redone.
+**Gate order in practice (added 14 Dec 2026; the table below keeps its numbers, this is the order they run in):** 1, 1a,
+1b, 2, 3, 4 (with the viewer test) -> then the hook only: 5 (hook lines), 8 (hook voice), the hook page (6, hook only), 9
+(opening test), `scripts/pre_albert.py`, **Albert's approval of the opening** -> then the body: 5, 6, 7, 7b, 8 -> 10 (full
+render), 10b, 10d -> Albert's watch-through (13) -> 11, 11b, 12. Gate 9 therefore comes straight after gate 4, not after
+gate 8 for the whole video. `channel/PRODUCTION_PROCESS.md` shows it as Phase 2b.
+
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Gate 11 ends with Albert's approval, and gate 11b runs before it: read the order as 11 (up to the approval packet), 11b, Albert's approval, 12 (added 14 Dec 2026, setup review).
+
 | # | Stage | Done when | How |
 |---|---|---|---|
-| 1 | Topic and research | demand checked; sources primary, dated, saved in script.md Sources; top 1-2 rival videos' gaps noted (R4); `content/<slug>/research/research.md` done (topic, titles, thumbnails, structure, our version) | **`yt-video-research` skill** (`pipeline/research/prevideo.py`), `research/`, NexLev, web |
+| 1 | Topic and research | demand checked; sources saved in script.md Sources; rival gaps noted; `content/<slug>/research/research.md` done (topic, titles, thumbnails, structure, our version) | **`yt-video-research` skill** (`pipeline/research/prevideo.py`), `research/`, NexLev, web |
 | 1a | **Facts, our own data and the value plan** (14 Dec 2026) | `claims.yaml` rows for every planned number, date and quote; our own data pulled and kept with its manifest; `brief.md` has the type and blueprint, three "After watching" lines, our own data and our own analysis | `pipeline/facts/facts.py`, `data/SOURCES.md`, `channel/VALUE.md`; `contract_check.py --stage script` |
 | 1b | **Story outline** | structure choices recorded (`outline.md` table, `metadata.json`); `outline.md` filled in (promise, main question, misconception, chapters that turn, midpoint flip, planted ending); a fresh agent can name the main question and each chapter's turn | `content/_template/outline.md` |
 | 2 | Script | written from the approved outline; R2 hook; R10 natural speech; channel's own view present; no advice | `script.md` |
-| 3 | Own script pass | `python pipeline/qa/ai_tells.py script.md`: R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG empty; every number, date, name and quote beside its Sources line (document, date, figure or exact words: N15); read aloud as one passage; every SCRIPT_FLAWS A/B/C entry checked | |
+| 3 | Own script pass | `python pipeline/qa/ai_tells.py script.md`: the must-be-empty lists empty; N15 (safety_check); read aloud as one passage; every SCRIPT_FLAWS A/B/C entry checked | |
 | 4 | **Script cold review** | fresh agent with `pipeline/qa/cold_review_prompt.md`: scorecard **85+ and fact integrity PASS**; every REAL finding fixed; after any rewrite `pipeline/qa/fact_diff.py` shows only intended changes; at most three fix rounds, then Albert decides; then a fresh fact-only review of the FINAL draft, after the last rewrite (decided 13 Dec 2026; its prompt `pipeline/qa/fact_review_prompt.md` is on trial, section 5: fact_diff sees numbers, not claims made in words); reviews saved in `audits/` | a fresh agent: Claude's Agent tool (reviewer type), or any new chat given only the prompt file and the repo |
 | 5 | Lines | `python pipeline/voice/prep_lines.py script.md voice/lines.json`; `say.py --check` read-back reviewed | |
 | 6 | Pictures | backgrounds (no lettering, full-bleed, right era, crop drawn borders); spec.py beats meet R1 | `pipeline/cf_image.py`, `visuals/` |
-| 7 | **Pictures cold review** | check stills of every scene (estimated timings are fine; `pipeline/qa/stills_prep.py`) reviewed against SCRIPT_FLAWS E, plus stills either side of every chapter break (P20, P21); then a fresh agent with `pipeline/qa/visual_review_prompt.md`; REAL findings fixed and re-shot | SCRIPT_FLAWS "How to review the pictures" |
+| 7 | **Pictures cold review** | check stills (`stills_prep.py`) against SCRIPT_FLAWS E, either side of every chapter break; then a fresh agent with `visual_review_prompt.md`; REAL findings fixed | SCRIPT_FLAWS "How to review the pictures" |
 | 7b | **Seam and hold check (before render)** | `python pipeline/qa/seam_stills.py WORK` on the pages built with `--stills`: the hold map (the page filmed at 5 fps, measured exactly as final_check measures the file) has **0 HIGH** (no picture held into a chapter) and every MEDIUM answered; every seam sheet looked at (clean cut, the chapter title alone, the last second ends on something new, no overlap). Run again once the real voice timings exist | caught both of v5's chapter holds before render in the test; ~9 min |
-| 8 | Voice | four takes a line at the R13 settings, `pick_takes.py`, `voice/hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body: no NUMBER? lines, and every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? line listened to and its take swapped where it sounds wrong (V11, V12) | `pipeline/voice/README.md` |
+| 8 | Voice | four takes a line (R13), `pick_takes.py`, `assemble.py`; `listen_check.py` on hook and body: 0 NUMBER?; V11, V12 (no check) | `pipeline/voice/README.md` |
 | 9 | **Opening test** | first 45 s rendered with punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py`) by `render_video.py VIDEO WORK --opening`; Albert approves | |
 | 10 | Full render | `python pipeline/render/engine/render_video.py VIDEO WORK --chunks` (copy `voice/hook_mix.wav` over WORK/voice/hook.wav and the new body.wav into WORK/voice first; for a new version of an old video seed the cache from the last render with `chunks.py seed`, so only changed paragraphs are filmed); frames spot-checked, including 0.5 s either side of every chapter break | `pipeline/render/engine/chunks.py` |
 | 10b | **Final-file check** | `pipeline/qa/final_check.py` (runs at the end of every render; `WORK/final_check.md`): no CRITICAL; every HIGH fixed (a held picture into a chapter, a frozen picture, black, a sync gap); each MEDIUM fixed or answered in `status.md` | measured on the file itself |
@@ -83,8 +100,18 @@ The detail lives in these files; this page is the map and the order:
 | 12 | Store | big files on Hugging Face (`media.json` updated); `python3 scripts/export_video.py index` (content/INDEX.md shows nothing missing from the standard folder); repo merged; `status.md` boxes ticked with dates | |
 | 13 | Albert's watch-through (after 10d, before packaging: PRODUCTION_PROCESS step 16) | his notes become rules (RULES), flaws (SCRIPT_FLAWS) and checklist lines before the next version | |
 
+(Correction, 14 Dec 2026 ET (setup review): the render now picks the narration itself (`pipeline/qa/voice_check.py pick_narration`: `voice/hook_mix.wav` first); nobody copies `hook_mix.wav` into WORK by hand.)
+(Added 17 Dec 2026, agent audit: row 7b also runs `python3 pipeline/qa/plan_holds.py content/<folder>` first, with no filming (FAIL at 4.5 s into a chapter break; every hold number on the pages is in the one table, `channel/AGENT_STANDARDS.md` section 3a). Row 10: one render per work folder, stopped only with `render_video.py --stop WORK`; the render runs `contract_check --stage render` itself and refuses on LISTEN-BODY (both body listen reports saved and stamped). Row 10d: the cut and its report reach Albert only through `python3 scripts/deliver.py`. Row 13 (his notes into the rule pages the same day): the showrunner writes the PILOT_LESSONS / SCRIPT_FLAWS rows, the checklist and template lines and the pointers; the coach locks each with a check or a test and changes card text; the analyst only proposes (`channel/TEAM.md` section 2).)
+
 After **any** script change, go back to step 3, then do steps 4 and 7 again. A changed sentence can break a caption,
 a chart or a fact elsewhere.
+
+(Correction, 14 Dec 2026 (setup review): the rounds in row 4 are three SCORED rounds (`memory/DECISIONS.md`, 13 Dec 2026: "three-round scorecard cap"); ENGINE section 5 and `pipeline/qa/cold_review_prompt.md` say "three fix rounds": same rule. `python3 scripts/review.py launch` counts them and, from the fourth, refuses without Albert's word in the one written form. This replaces "no tool counts them" in ENGINE section 5.)
+
+- R11 -> 18 Dec 2026: at most 7 scored rounds, then Albert decides (RULES)
+
+
+**Dates (ours, 14 Dec 2026, awaiting Albert):** the repo's one clock is US Eastern (`scripts/clock.py`), because his notes in this repo are stamped in it. It says nothing about where he lives. A tool that needs today's date reads `scripts/clock.py`. About 25 lines written on the evening of 14 Dec 2026 ET carry "15 Dec 2026"; they keep their text, and a dated line beside the main ones says "14 Dec 2026 ET". A time from a tool is written with its zone ("UTC" or "ET").
 
 ## 3. Any other content (Shorts, thumbnails, titles, descriptions, posts)
 The same bar applies, sized to the piece:
@@ -124,6 +151,10 @@ A new rule, checker, prompt, voice setting or tool becomes standard only after a
 script (`pipeline/qa/benchmark_prompt.md`) and Albert's yes. More checks are not proof of better writing.
 Outside skill packs and plugins are read for ideas only and never installed without a security read and Albert's
 yes (see `research/2026-12-13_writing-repos-review.md`).
+- Added 14 Dec 2026 (process audit row 17): an automatic check that only measures a rule Albert has already stated (pace
+  for R1, loudness, a repeated date for F29, version stamps on reviews) is binding the day it is added; the blind
+  before-and-after test above is for new style rules, voices and prompts.
+  (Marked, 14 Dec 2026 (setup review): this exception, "binding the day it is added", was written by us. No decision of Albert's is recorded for it in `memory/DECISIONS.md`: ours, awaiting his confirm-or-strike. The same holds for the opening-first order, the joined-voice trial, `scripts/pre_albert.py` and the one written form for his word.)
 
 ## 6. Definition of done for any video
 Every box in its `status.md` is ticked with a date. Both cold reviews and the listen-back checks are saved in `audits/`.

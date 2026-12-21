@@ -1,6 +1,18 @@
-# Runs on every push and PR, so checks apply to every contributor (any LLM, any tool, any person).
+# Runs on every pull request and every push to main, so every change is checked before and after it reaches main (any LLM, any tool, any person).
+# (Albert, 19 Dec 2026 02:16 ET, "Lets do option 1 and 2": no longer on every branch push. Branch pushes are already checked on the machine by
+# .githooks/pre-push (the fast repo test); the GitHub allowance of a private repo was nearly used up by a run on every agent step's push.
+# scripts/ship.sh waits only for the pull_request run on the branch head and the push run on main's merge commit, so nothing reaches main unchecked.)
 name: validate-agent-team
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+# A push to main is NEVER cancelled or replaced: its group holds the commit id, so each merge commit gets its own run (ship.sh waits for the run on
+# each merge commit; GitHub would otherwise drop an older queued run in the same group). Other branches and pull requests: a newer run cancels
+# the older run of the same branch.
+concurrency:
+  group: validate-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
   pull-requests: read   # gitleaks lists the PR's commits on pull_request events
@@ -15,7 +27,7 @@ jobs:
         run: bash tests/test_hooks.sh
       - name: Adapter check
         run: python scripts/adapter.py check
-      - name: Repo's own tests (from .agent-team.yaml)
+      - name: Repo's own tests (from .agent-team.yaml; everything, no --fast)
         run: bash scripts/repo_ci.sh
       - name: Skill lint
         run: python scripts/skill_lint.py

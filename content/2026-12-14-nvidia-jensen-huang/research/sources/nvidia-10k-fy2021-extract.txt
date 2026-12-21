@@ -1,0 +1,13 @@
+NVIDIA Corporation, Annual Report on Form 10-K for the fiscal year ended 31 Jan 2021, filed 26 Feb 2021. Accession 0001045810-21-000010. URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581021000010/nvda-20210131.htm
+Extract: every paragraph of the filing (as converted to plain text) that holds one of these words: Data Center |, total purchase consideration
+Retrieved 2026-12-14 by the source-researcher from SEC EDGAR. Whitespace normalised; words unchanged.
+
+[line 1280] On April 27, 2020, we completed the acquisition of all outstanding shares of Mellanox for a total purchase consideration of $ 7.13 billion. Mellanox is a supplier of high-performance interconnect products for computing, storage and communications applications. We acquired Mellanox to optimize data center workloads to scale across the entire computing, networking, and storage stack.
+
+[line 1294] Total purchase consideration | $ | 7,134 |
+
+[line 2071] Data Center | 6,696 | 2,983 | 2,932 |
+
+--- Table rows (whitespace collapsed; cells separated by |) ---
+
+[match for "Gaming \| \$ \| 7,759"]  table summarizes information pertaining to our revenue by each of the specialized markets we serve: | Year Ended | January 31, 2021 | January 26, 2020 | January 27, 2019 | Revenue: | (In millions) | Gaming | $ | 7,759 | $ | 5,518 | $ | 6,246 | Professional Visualization | 1,053 | 1,212 | 1,130 | Data Center | 6,696 | 2,983 | 2,932 | Automotive | 536 | 700 | 641 | OEM & Other | 631 | 505 | 767 | Total revenue | $ | 16,675 | $ | 10,918 | $ | 11,716 | The following table presents summarized information for long-lived assets by geographic region. Long-lived assets consist of property and equipment and exclude other assets, operating lease assets, goodwill, and in

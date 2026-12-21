@@ -8,14 +8,22 @@ SF=$(session_file)
 if [ -d "$ROOT/.githooks" ] && [ "$(git -C "$ROOT" config --get core.hooksPath)" != ".githooks" ]; then
   git -C "$ROOT" config core.hooksPath .githooks && echo "Guardrails: git hooks switched on for this clone (.githooks)."
 fi
+# regenerate the state first, so the baseline already contains it (otherwise the Stop hook would call the regeneration "work")
+if command -v python3 >/dev/null && [ -f "$ROOT/scripts/engine.py" ] && [ -f "$ROOT/scripts/state.py" ] && [ -f "$ROOT/channel/CONTENT_GUIDE.md" ]; then python3 "$ROOT/scripts/state.py" write >/dev/null 2>&1; fi
 bash "$ROOT/scripts/fingerprint.sh" "$ROOT" > "$(marker_file)" 2>/dev/null   # baseline: work done after this needs a retro
-echo "Session started $(date -u +%Y-%m-%dT%H:%MZ) | branch: ${BRANCH:-?}"
+echo "Session started $(python3 -c "import sys;sys.path.insert(0,'$ROOT/scripts');import clock;print(clock.stamp())" 2>/dev/null || date -u +%Y-%m-%dT%H:%MZ) | branch: ${BRANCH:-?}"
 echo "Uncommitted changes: $(git -C "$ROOT" status --porcelain 2>/dev/null | wc -l | tr -d ' ')"
-[ -f "$SF" ] || echo "No session file for this branch yet. Run /new-session <objective> first."
 echo
-show "$SF" 60
-STATE_F=$(adapter state_file)
-if [ -n "$STATE_F" ] && [ -f "$ROOT/$STATE_F" ]; then show "$ROOT/$STATE_F" 60; else show "$ROOT/docs/HANDOVER.md" 60; fi
+# The state is GENERATED from the engine and git (scripts/state.py): read this first, it is at most 60 lines.
+if command -v python3 >/dev/null && [ -f "$ROOT/scripts/engine.py" ] && [ -f "$ROOT/scripts/state.py" ] && [ -f "$ROOT/channel/CONTENT_GUIDE.md" ]; then      # repos with the production engine; other repos keep their own state file
+  echo "=== python3 scripts/state.py show ==="
+  timeout 90 python3 "$ROOT/scripts/state.py" show --fetch 2>&1 | head -n 60; echo
+else
+  [ -f "$SF" ] || echo "No session file for this branch yet. Run /new-session <objective> first."
+  show "$SF" 60
+  STATE_F=$(adapter state_file)
+  if [ -n "$STATE_F" ] && [ -f "$ROOT/$STATE_F" ]; then show "$ROOT/$STATE_F" 60; else show "$ROOT/docs/HANDOVER.md" 60; fi
+fi
 START_CMD=$(adapter session_start)
 if [ -n "$START_CMD" ]; then
   echo "=== This repo's own session start: $START_CMD ==="
@@ -38,7 +46,10 @@ if [ ! -f "$ROOT/.env" ] && grep -q '^  - id:' "$ROOT/data/feeds.yaml" 2>/dev/nu
 fi
 ledger session_start "$(grep -m1 '^Objective:' "$SF" 2>/dev/null | cut -d: -f2- | trim)"
 if command -v python3 >/dev/null; then
-  python3 "$ROOT/scripts/learn.py" >/dev/null 2>&1
+  # START ONLY READS (17 Dec 2026, cold-start review: running learn.py for real here dirtied a newcomer's tree). It writes at `session.sh end` / the session-end hook.
+  LEARN_OUT=$(python3 "$ROOT/scripts/learn.py" --check-urgent --dry-run 2>&1); LEARN_RC=$?
+  echo "Learning loop (read-only at start): $(echo "$LEARN_OUT" | head -n 1 | cut -c1-240)"
+  [ $LEARN_RC -eq 3 ] && echo "URGENT learning items: run python3 scripts/learn.py (it writes) and fix them in this session."
   [ -f "$ROOT/learning/QUEUE.md" ] && grep -q '\*\*' "$ROOT/learning/QUEUE.md" && { echo "=== Learning queue (urgent first) ==="; head -n 20 "$ROOT/learning/QUEUE.md"; echo; }
 fi
 echo "Reminder: open every reply with 'Objective: ... | Task: ...' from the session file."

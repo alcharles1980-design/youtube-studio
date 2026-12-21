@@ -1,0 +1,62 @@
+[
+ {
+  "p": 31,
+  "s": 0,
+  "sec": "Chapter 4: A third business, and a share sale",
+  "vis": "Merger card: SPACEX + XAI (WHICH OWNED X), 2 FEB 2026. Source: SpaceX 424B4, Note 1.",
+  "text": "On 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.",
+  "say": "On the second of February twenty twenty-six, SpaceX had bought xAI, an artificial intelligence company that also owned the social network X.",
+  "full_row": 63,
+  "name": "xAI"
+ },
+ {
+  "p": 34,
+  "s": 1,
+  "sec": "Chapter 4: A third business, and a share sale",
+  "vis": "AI block turns red: 2025 SALES $3.2B, OPERATING LOSS -$6.4B; the Starlink +$4.4B bar recalled beside it, smaller; small print AI BUILDING SPEND 2025 $12.7B OF $20.7B. Source: SpaceX 424B4.",
+  "text": "That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models.",
+  "say": "That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models.",
+  "full_row": 70,
+  "name": "Grok"
+ },
+ {
+  "p": 39,
+  "s": 1,
+  "sec": "Chapter 5: The third quarter of 2026",
+  "vis": "Two cards side by side, tag SPACEX'S OWN REASONS: CLOUD CONTRACTS, E.G. ANTHROPIC (MAY 2026): $1.25B A MONTH TO MAY 2029, EITHER SIDE MAY END THEM ON 90 DAYS' NOTICE AFTER THE FIRST THREE MONTHS / CURSOR, BOUGHT 14 AUG 2026: VALUED AT $60B, PAID IN SPACEX SHARES; $608M OF SALES TO 30 SEP; a third small tag, MORE USE OF GROK. Source: SpaceX Q3 2026 release; 424B4, Business; 8-K 14 Aug 2026.",
+  "text": "New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor, a maker of AI coding software it bought in August with its own shares.",
+  "say": "New contracts renting computing power to other companies, such as the AI firm Anthropic, had started, more people were using Grok, and it now owned Cursor, a maker of AI coding software it bought in August with its own shares.",
+  "full_row": 81,
+  "name": "Anthropic"
+ },
+ {
+  "p": 60,
+  "s": 0,
+  "sec": "Payoff",
+  "vis": "Calendar card: BY 30 NOV 2027 (SPACEX'S ASSUMPTION), ECHOSTAR AIRWAVES PURCHASE: ABOUT $19.6B, ABOUT $11.1B IN SPACEX SHARES + UP TO $8.5B OF ECHOSTAR DEBT PAID OFF; AGREED SEP 2025, FCC APPROVED MAY 2026. Source: SpaceX 10-Q Q3 2026, Spectrum Transaction.",
+  "text": "Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.",
+  "say": "Last, SpaceX assumes that by the end of November that year it will close a second airwaves purchase, from EchoStar, paid for mostly in its own shares.",
+  "full_row": 131,
+  "name": "EchoStar"
+ },
+ {
+  "p": 24,
+  "s": 1,
+  "sec": "Chapter 3: The dish pays",
+  "vis": "A drawn dish on a farmhouse roof lights up; tag SERVICE ON, 2020; small print ABOUT 9,600 SATELLITES, ABOUT 10.3 MILLION SUBSCRIBERS IN 164 COUNTRIES AND MARKETS, 31 MAR 2026; then four small icons light in turn, HOMES / AIRLINES AND SHIPS (E.G. UNITED AIRLINES, CARNIVAL, MAERSK) / GOVERNMENTS / PHONES, THROUGH CARRIERS SUCH AS T-MOBILE. Source: SpaceX 424B4, Business, Connectivity.",
+  "text": "Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
+  "say": "Besides homes, it sells to airlines, shipping firms, other businesses and governments, and reaches ordinary phones through carriers such as T-Mobile.",
+  "full_row": 49,
+  "name": "T-Mobile"
+ },
+ {
+  "p": 4,
+  "s": 0,
+  "sec": "Promise",
+  "vis": "Three drawn blocks side by side: ROCKETS, STARLINK, AI; each fills in as it is named. Source: SpaceX 424B4, 11 Jun 2026; Q3 2026 release.",
+  "text": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.",
+  "say": "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, artificial intelligence.",
+  "full_row": 4,
+  "name": "Starlink"
+ }
+]

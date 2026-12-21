@@ -1,0 +1,62 @@
+# Fact diff: drafts/script_draft4c_2026-12-14.md -> script.md
+
+41 fact mentions gone, 15 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `10` x2: NVIDIA's 10-Q is its quarterly report to the US regulator.
+- **number** `11`: Then, on 11 March 2019, NVIDIA announced it had agreed to buy Mellanox.
+- **number** `1999` x2: Its shares began trading on 22 January 1999.
+- **number** `2003`: From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times, and the first bet, on games, had paid.
+- **number** `2007`: We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports, then its profit over the same six years.
+- **number** `2012`: We added up NVIDIA's research spending from fiscal 2007 to 2012 in its annual reports, then its profit over the same six years.
+- **number** `2017` x3: It covers every fiscal year from 2017 to 2026.
+- **number** `2023`: Years later, in 2023, Huang told graduates in Taipei, "Confronting our mistake and, with humility, asking for help saved NVIDIA".
+- **number** `2026` x7: In the year to January 2026, NVIDIA's sales came to 215.9 billion dollars.
+- **number** `2027`: In the first nine months of its fiscal 2027, to October 2026, NVIDIA's sales reached 293.7 billion dollars.
+- **number** `24`: Three months later, on 24 May 2023, Huang said the computer industry was going through "two simultaneous transitions", accelerated computing and generative AI.
+- **date** `August 1999`: In August 1999 came the GeForce 256, which NVIDIA called "the world's first GPU", short for graphics processing unit.
+- **date** `May 2023`: Three months later, on 24 May 2023, Huang said the computer industry was going through "two simultaneous transitions", accelerated computing and generative AI.
+- **date** `November 2026` x3: In November 2026, the man who made the three bets stepped down and came back.
+- **quote** `connect vast numbers of fast computing nodes over intelligent networking fabrics`: Meeting that demand, he said, would take designs that "connect vast numbers of fast computing nodes over intelligent networking fabrics".
+- **name** `AI`: NVIDIA's annual report now calls that win the "Big Bang" moment of AI.
+- **name** `AlexNet`: They were Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, and their network is now known as AlexNet.
+- **name** `August`: Its next chip, the RIVA 128, began shipping in August 1997, and it was built for Microsoft's Direct3D.
+- **name** `May`: Their first chip, the NV1, came out in May 1995.
+- **name** `NVIDIA` x5: In the year to January 2026, NVIDIA's sales came to 215.9 billion dollars.
+- **name** `November` x3: In November 2006, with Huang still its chief executive, NVIDIA brought out its GeForce 8 chip with something called CUDA.
+- **absolute** `every` x2: The company had lost money every year since it started, and that run of losses ended only in the last months of 1997.
+
+## New (in the new version, not the old)
+- **date** `January 2012`: We added up NVIDIA's research spending over the six years to January 2012, from its annual reports, and then its profit over the same years.
+- **date** `January 2014`: Yet in the same year, for the first time in NVIDIA's market figures, which go back to the year to January 2014, data centres outsold gaming.
+- **date** `January 2024`: By the three months to January 2024, the biggest buyers were large cloud providers, which use the computing power themselves and rent it out.
+- **date** `January 2026` x3: In the year to January 2026, NVIDIA's sales came to 215.9 billion dollars.
+- **name** `January` x6: In the year to January 2026, NVIDIA's sales came to 215.9 billion dollars.
+- **name** `NVIDIA AI`: He pointed to generative AI and large language models, and said NVIDIA's AI supercomputer, built around the H100, its new flagship chip, was in full production.
+- **absolute** `all`: The place suited them because, as he put it, "It had all the coffee you could drink and no one could chase you out".
+- **absolute** `never`: It never went through.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added: - Chapter 1: "NVIDIA began in 1993 in a Denny's booth": Denny's, 1993, three friends, a chip for realistic 3D graphics on PCs (c03, NVIDIA blog 26 Sep 2023, year only); NVIDIA began in a Denny's booth
+- removed: - Chapter 1: "NVIDIA began in 1993 in a Denny's booth": Denny's, 1993, three friends, a chip for realistic 3D graphics on PCs (c03, NVIDIA blog 26 Sep 2023, year only); NVIDIA began in a Denny's booth
+- added: - Chapter 2: "The second bet" (the Promise's naming); parallel processing (c170, c171, 10-K fiscal 2026); CUDA with GeForce 8, November 2006 ("we began seeding the industry with our GeForce 8 GPU, ena
+- removed: - Chapter 2: "The second bet" (the Promise's naming); parallel processing (c170, c171, 10-K fiscal 2026); CUDA with GeForce 8, November 2006 ("we began seeding the industry with our GeForce 8 GPU, ena
+- added: - Chapter 3: title card "Bet three, the data centre" (Huang chief executive throughout: c02, c235; draft 3's "Huang buys" is gone because the deals are NVIDIA's acts in every source; in the voice NVID
+- removed: - Chapter 3: title card "Bet three, the data centre" (Huang chief executive throughout: c02, c235; draft 3's "Huang buys" is gone because the deals are NVIDIA's acts in every source; in the voice NVID
+- added: - Chapter 4: "NVIDIA reported that year's results on 22 February 2023" (c236); fiscal 2023's last quarter $6.05bn, down 21% (c238, release 22 Feb 2023), spoken only as "down on a year earlier" (those 
+- removed: - Chapter 4: fiscal 2023's last quarter $6.05bn, down 21% (c238, release 22 Feb 2023), spoken only as "down on a year earlier" (those words sit on c236, the same release, a row with no value), the fig
+- removed: - Chapter 5: our pull of NVIDIA's filed figures, fiscal 2017-2026 (research/data/edgar_NVDA.csv, pulled 14 Dec 2026, manifest beside it): sales c88-c97, profit c98, c182-c185, c99, c100, c186, c187, c
+- added: - Chapter 5: our pull of NVIDIA's filed figures, fiscal 2017-2026, said as "the ten years to January 2026" (fiscal 2026 ended 25 Jan 2026; research/data/edgar_NVDA.csv, pulled 14 Dec 2026, manifest be
+- removed: - Chapter 6: STB and Diamond, 1997 (c18; the comparison with 2026 is ours); one direct customer 22% and another 14% of fiscal 2026 revenue (c84, 10-K fiscal 2026); "direct customers" definition (c178)
+- added: - Chapter 6: STB and Diamond, 1997, said as "though far less than in 1997, when two board makers bought almost everything it sold" (c18; the comparison with 2026 is ours; draft 4's label "As for who t
+- removed: - Chapter 7 (stale after 28 Dec 2026; re-read before upload): board investigation from 8 Nov 2026 concerning Huang's relationship with a former executive of a customer and whether it resulted in any v
+- added: - Chapter 7 (stale after 28 Dec 2026; re-read before upload): board investigation from 8 Nov 2026, said as "On the 8th" after "In November 2026" (the full dates stay on the cards), concerning Huang's 
+- removed: - Payoff: "Whatever the investigation finds, the three bets are already in the filings" (a bridge from chapter 7: no claim about the investigation's outcome); three bets paid for first (c13, c56, c247
+- added: - Payoff: "Whatever the investigation finds, the three bets are already in the filings" (a bridge from chapter 7: no claim about the investigation's outcome); three bets paid for first, said as "each 
+- removed: - Promise: the three bets named: a chip for games (c11, c21, c25), CUDA as a way for programmers to use the chip beyond graphics (c30, c173: "to a broad range of compute-intensive applications"), the 
+- added: - Promise: the three bets named: a chip for games (c11, c21, c25), CUDA, said as "The second, CUDA, let programmers use that chip for far more than games" (c30, c173: "to a broad range of compute-inte
+- added: - Quotes, word for word as spoken (each inside its row's quote): "Many nearly doomed us" (c20); "I was a dishwasher, I was a busboy, I waited tables" and "No one can carry more coffee cups than I can"
+- removed: - Quotes, word for word as spoken (each inside its row's quote): "Many nearly doomed us" (c20); "I was a dishwasher, I was a busboy, I waited tables" and "No one can carry more coffee cups than I can"
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

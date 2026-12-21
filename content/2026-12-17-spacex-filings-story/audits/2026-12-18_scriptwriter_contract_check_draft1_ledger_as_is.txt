@@ -1,0 +1,163 @@
+WARN  CLAIMS: x01 rests on a secondary source (Press reports (NPR, Renaissance Capital, CBS) as s): find the primary one
+WARN  CLAIMS: x02 rests on a secondary source (Press, as summarised in the gate-1 report; not rea): find the primary one
+WARN  CLAIMS: x03 rests on a secondary source (None primary; gate-1 rival video used it (not a so): find the primary one
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+FAIL  CLAIMS: "2026" has no row in the ledger: "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more than the 14."
+FAIL  CLAIMS: "19.6 billion" has no row in the ledger: "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more than the 14."
+FAIL  CLAIMS: "14.6 billion" has no row in the ledger: "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more than the 14."
+FAIL  CLAIMS: "2006" has no row in the ledger: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off."
+FAIL  CLAIMS: "30" has no row in the ledger: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after lift-off."
+FAIL  CLAIMS: "14" has no row in the ledger: "To see how a company with a failed rocket came to spend on that scale, go back to 14 March 2002. That was the "
+FAIL  CLAIMS: "2002" has no row in the ledger: "To see how a company with a failed rocket came to spend on that scale, go back to 14 March 2002. That was the "
+FAIL  CLAIMS: "1" has no row in the ledger: "Its first rocket was Falcon 1, the one we began with. That first failure, the FAA thought, had been caused by "
+FAIL  CLAIMS: "18" has no row in the ledger: "Months later, on 18 August 2006, NASA signed an agreement with SpaceX worth 278 million dollars. It was meant "
+FAIL  CLAIMS: "2006" has no row in the ledger: "Months later, on 18 August 2006, NASA signed an agreement with SpaceX worth 278 million dollars. It was meant "
+FAIL  CLAIMS: "278 million" has no row in the ledger: "Months later, on 18 August 2006, NASA signed an agreement with SpaceX worth 278 million dollars. It was meant "
+FAIL  CLAIMS: "1" has no row in the ledger: "A second Falcon 1 lifted off in March 2007 and climbed to about 300 kilometres. Then its second stage ran into"
+FAIL  CLAIMS: "2007" has no row in the ledger: "A second Falcon 1 lifted off in March 2007 and climbed to about 300 kilometres. Then its second stage ran into"
+FAIL  CLAIMS: "300" has no row in the ledger: "A second Falcon 1 lifted off in March 2007 and climbed to about 300 kilometres. Then its second stage ran into"
+FAIL  CLAIMS: "2008" has no row in the ledger: "A third try came in August 2008. Just after the two stages separated, the spent first stage struck the second "
+FAIL  CLAIMS: "28" has no row in the ledger: "Then, on 28 September 2008, on the fourth try, Falcon 1 reached orbit. According to the FAA, it was the first "
+FAIL  CLAIMS: "2008" has no row in the ledger: "Then, on 28 September 2008, on the fourth try, Falcon 1 reached orbit. According to the FAA, it was the first "
+FAIL  CLAIMS: "1" has no row in the ledger: "Then, on 28 September 2008, on the fourth try, Falcon 1 reached orbit. According to the FAA, it was the first "
+FAIL  CLAIMS: "23" has no row in the ledger: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space s"
+FAIL  CLAIMS: "2008" has no row in the ledger: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space s"
+FAIL  CLAIMS: "1.6 billion" has no row in the ledger: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space s"
+FAIL  CLAIMS: "12" has no row in the ledger: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space s"
+FAIL  CLAIMS: "9" has no row in the ledger: "Its next rocket, Falcon 9, flew for the first time on 4 June 2010."
+FAIL  CLAIMS: "4" has no row in the ledger: "Its next rocket, Falcon 9, flew for the first time on 4 June 2010."
+FAIL  CLAIMS: "2010" has no row in the ledger: "Its next rocket, Falcon 9, flew for the first time on 4 June 2010."
+FAIL  CLAIMS: "25" has no row in the ledger: "On 25 May 2012, a Dragon capsule berthed at the space station. SpaceX says it was the first commercial spacecr"
+FAIL  CLAIMS: "2012" has no row in the ledger: "On 25 May 2012, a Dragon capsule berthed at the space station. SpaceX says it was the first commercial spacecr"
+FAIL  CLAIMS: "2015" has no row in the ledger: "In December 2015, SpaceX landed a rocket that had been launched to space back on Earth. The company itself cal"
+FAIL  CLAIMS: "2017" has no row in the ledger: "A rocket that comes back can be flown again, and by 2017, SpaceX says, it was routinely recovering and reusing"
+FAIL  CLAIMS: "9" has no row in the ledger: "A rocket that comes back can be flown again, and by 2017, SpaceX says, it was routinely recovering and reusing"
+FAIL  CLAIMS: "2026" has no row in the ledger: "By March 2026, one Falcon 9 first stage had flown 34 times."
+FAIL  CLAIMS: "9" has no row in the ledger: "By March 2026, one Falcon 9 first stage had flown 34 times."
+FAIL  CLAIMS: "34" has no row in the ledger: "By March 2026, one Falcon 9 first stage had flown 34 times."
+FAIL  CLAIMS: "2019" has no row in the ledger: "A rocket that can fly that often still needs something to carry. SpaceX began launching cargo of its own in 20"
+FAIL  CLAIMS: "2020" has no row in the ledger: "Service for customers was switched on in 2020, and Starlink went on to win millions of subscribers. Unlike a l"
+FAIL  CLAIMS: "2025" has no row in the ledger: "Meanwhile, Starlink was turning into a big business. Over the two years to 2025, its sales went from 3.9 billi"
+FAIL  CLAIMS: "3.9 billion" has no row in the ledger: "Meanwhile, Starlink was turning into a big business. Over the two years to 2025, its sales went from 3.9 billi"
+FAIL  CLAIMS: "11.4 billion" has no row in the ledger: "Meanwhile, Starlink was turning into a big business. Over the two years to 2025, its sales went from 3.9 billi"
+FAIL  CLAIMS: "2025" has no row in the ledger: "Its profit grew even faster than its sales, and in 2025 Starlink made 4.4 billion dollars from running its bus"
+FAIL  CLAIMS: "4.4 billion" has no row in the ledger: "Its profit grew even faster than its sales, and in 2025 Starlink made 4.4 billion dollars from running its bus"
+FAIL  CLAIMS: "2025" has no row in the ledger: "By contrast, the rocket business barely grew. It lost money in 2025, a year in which it spent 3.0 billion doll"
+FAIL  CLAIMS: "3.0 billion" has no row in the ledger: "By contrast, the rocket business barely grew. It lost money in 2025, a year in which it spent 3.0 billion doll"
+FAIL  CLAIMS: "2025" has no row in the ledger: "It's easy to think of SpaceX as a rocket company. By 2025, on our reading of the figures, it had become a sate"
+FAIL  CLAIMS: "2026" has no row in the ledger: "But in June 2026, SpaceX published its prospectus, the document a company files before selling shares to the p"
+FAIL  CLAIMS: "2" has no row in the ledger: "On 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social netwo"
+FAIL  CLAIMS: "2026" has no row in the ledger: "On 2 February 2026, SpaceX had bought xAI, an artificial intelligence company that also owned the social netwo"
+FAIL  CLAIMS: "2025" has no row in the ledger: "Counted that way, the group's sales grew every year. But in 2025, the group as a whole lost money on its opera"
+FAIL  CLAIMS: "6.4 billion" has no row in the ledger: "What made the difference was the AI business. That business lost 6.4 billion dollars on its operations in 2025"
+FAIL  CLAIMS: "2025" has no row in the ledger: "What made the difference was the AI business. That business lost 6.4 billion dollars on its operations in 2025"
+FAIL  CLAIMS: "12.7 billion" has no row in the ledger: "It also took most of the building money. Of everything the group spent on building that year, 12.7 billion dol"
+FAIL  CLAIMS: "15" has no row in the ledger: "When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs."
+FAIL  CLAIMS: "2026" has no row in the ledger: "When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs."
+FAIL  CLAIMS: "85.7 billion" has no row in the ledger: "When the sale closed on 15 June 2026, about 85.7 billion dollars of new cash reached SpaceX after costs."
+FAIL  CLAIMS: "2026" has no row in the ledger: "To see how the business itself was doing, we added up what each of its three parts made or lost from running t"
+FAIL  CLAIMS: "705 million" has no row in the ledger: "Starlink made a profit, while the rockets and AI both made losses. Put Starlink's profit against those losses,"
+FAIL  CLAIMS: "10 billion" has no row in the ledger: "Cash did come in from the business in the third quarter, but nowhere near enough. By our arithmetic, its spend"
+FAIL  CLAIMS: "2" has no row in the ledger: "Most of that building was for AI. For every dollar the AI business brought in that quarter, SpaceX spent about"
+FAIL  CLAIMS: "18" has no row in the ledger: "Most of that building was for AI. For every dollar the AI business brought in that quarter, SpaceX spent about"
+FAIL  CLAIMS: "2026" has no row in the ledger: "Its sales were growing fast as well. Over the first three quarters of 2026, they almost doubled against the sa"
+FAIL  CLAIMS: "13.7 billion" has no row in the ledger: "Its sales were growing fast as well. Over the first three quarters of 2026, they almost doubled against the sa"
+FAIL  CLAIMS: "27.1 billion" has no row in the ledger: "Its sales were growing fast as well. Over the first three quarters of 2026, they almost doubled against the sa"
+FAIL  CLAIMS: "28.4 billion" has no row in the ledger: "SpaceX calls that work its backlog, the jobs it has been paid or promised for but has not yet done. It grew fr"
+FAIL  CLAIMS: "2025" has no row in the ledger: "SpaceX calls that work its backlog, the jobs it has been paid or promised for but has not yet done. It grew fr"
+FAIL  CLAIMS: "63 billion" has no row in the ledger: "SpaceX calls that work its backlog, the jobs it has been paid or promised for but has not yet done. It grew fr"
+FAIL  CLAIMS: "2025" has no row in the ledger: "Part of it is Starship, the rocket whose research cost so much in 2025. In the same quarter that the cash pile"
+FAIL  CLAIMS: "2029" has no row in the ledger: "Part of it is Starship, the rocket whose research cost so much in 2025. In the same quarter that the cash pile"
+FAIL  CLAIMS: "2028" has no row in the ledger: "Most of it goes to AI, and there the plan reaches all the way to orbit. SpaceX wants to put AI computers on sa"
+FAIL  CLAIMS: "20.9 percent" has no row in the ledger: "They also set out what could go wrong. One customer, which the filing does not name, brought in 20.9 percent o"
+FAIL  CLAIMS: "2025" has no row in the ledger: "They also set out what could go wrong. One customer, which the filing does not name, brought in 20.9 percent o"
+FAIL  CLAIMS: "82.3 percent" has no row in the ledger: "Musk holds about 82.3 percent of the votes, and the prospectus itself lists the company's dependence on him as"
+FAIL  CLAIMS: "35" has no row in the ledger: "SpaceX flew 35 launches in the third quarter of 2026, against 44 a year before. Starlink's consumer subscriber"
+FAIL  CLAIMS: "2026" has no row in the ledger: "SpaceX flew 35 launches in the third quarter of 2026, against 44 a year before. Starlink's consumer subscriber"
+FAIL  CLAIMS: "44" has no row in the ledger: "SpaceX flew 35 launches in the third quarter of 2026, against 44 a year before. Starlink's consumer subscriber"
+FAIL  CLAIMS: "20" has no row in the ledger: "Then, on 20 October 2026, SpaceX said its board had set up a special committee to look at combining with Tesla"
+FAIL  CLAIMS: "2026" has no row in the ledger: "Then, on 20 October 2026, SpaceX said its board had set up a special committee to look at combining with Tesla"
+FAIL  CLAIMS: "7" has no row in the ledger: "On 7 December 2026, SpaceX said the two sides were "unable to reach agreement on price and other terms". Its b"
+FAIL  CLAIMS: "2026" has no row in the ledger: "On 7 December 2026, SpaceX said the two sides were "unable to reach agreement on price and other terms". Its b"
+FAIL  CLAIMS: "2026" has no row in the ledger: "So who has paid for SpaceX? First it was NASA, which paid only when each step worked. Then it was Starlink's c"
+FAIL  CLAIMS: "2027" has no row in the ledger: "Coming first are SpaceX's next quarterly results, whose date it has not yet announced. Then, in the first half"
+FAIL  CLAIMS: "12" has no row in the ledger: "On 12 June 2027, the lock-up that has kept all of Musk's own shares from being sold comes to an end."
+FAIL  CLAIMS: "2027" has no row in the ledger: "On 12 June 2027, the lock-up that has kept all of Musk's own shares from being sold comes to an end."
+FAIL  CLAIMS: "2006" has no row in the ledger: "In 2006, NASA's money was "to be paid in increments upon successful milestone completion". In 2026, the money "
+FAIL  CLAIMS: "2026" has no row in the ledger: "In 2006, NASA's money was "to be paid in increments upon successful milestone completion". In 2026, the money "
+WARN  CLAIMS: 22 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building things, more th"
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     eight: "Of that quarter's sales, the rockets brought in about one dollar in every eight. Starlink brought in"
+WARN     a third: "Of that quarter's sales, the rockets brought in about one dollar in every eight. Starlink brought in"
+WARN     half: "Of that quarter's sales, the rockets brought in about one dollar in every eight. Starlink brought in"
+WARN     three: "Of that quarter's sales, the rockets brought in about one dollar in every eight. Starlink brought in"
+WARN     a third: "A third try came in August 2008. Just after the two stages separated, the spent first stage struck t"
+WARN     two: "A third try came in August 2008. Just after the two stages separated, the spent first stage struck t"
+WARN     three: "A rocket that can fly that often still needs something to carry. SpaceX began launching cargo of its"
+WARN     two: "Meanwhile, Starlink was turning into a big business. Over the two years to 2025, its sales went from"
+WARN     a third: "But in June 2026, SpaceX published its prospectus, the document a company files before selling share"
+WARN     three: "So SpaceX went into the summer with that cash in hand. It had borrowed as well. Later that month it "
+WARN     three: "To see how the business itself was doing, we added up what each of its three parts made or lost from"
+WARN     nine: "To see how the business itself was doing, we added up what each of its three parts made or lost from"
+WARN     nine: "So across those nine months, running the business made a small profit. Building was a different matt"
+WARN     three: "Over the same three months, its cash and the investments it could quickly sell fell by about as much"
+WARN     three quarters: "Its sales were growing fast as well. Over the first three quarters of 2026, they almost doubled agai"
+WARN     doubled: "Its sales were growing fast as well. Over the first three quarters of 2026, they almost doubled agai"
+WARN     nine: "SpaceX calls that work its backlog, the jobs it has been paid or promised for but has not yet done. "
+WARN     two: "On 7 December 2026, SpaceX said the two sides were "unable to reach agreement on price and other ter"
+WARN     nine: "So who has paid for SpaceX? First it was NASA, which paid only when each step worked. Then it was St"
+WARN     half: "Coming first are SpaceX's next quarterly results, whose date it has not yet announced. Then, in the "
+PASS  QUOTES: 6 quotation(s) in the script are in the ledger, word for word
+FAIL  CLAIMS: 0 of 84 spoken numbers are in the ledger (scope: all); 123 rows, 97 on primary sources
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 23 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+WARN  SOURCES: x01 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+WARN  SOURCES: x02 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+WARN  SOURCES: x03 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+PASS  VALUE: 97 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 19 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half, which raises a secon"
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "In December 2015, SpaceX landed a rocket that had been launched to space back on Earth."
+WARN     Elon: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Exploration: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     FAA: "Its own filings, with NASA's and the FAA's records, let us follow the money."
+WARN     Falcon: "Its first rocket was Falcon 1, the one we began with."
+WARN     Louisiana: "SpaceX also plans a new spaceport in Louisiana for thousands of Starship flights a year, w"
+WARN     Mobile: "Then, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for its St"
+WARN     Musk: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     NASA: "Its own filings, with NASA's and the FAA's records, let us follow the money."
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job ha"
+WARN     Space: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     SpaceX: "In the three months to September 2026, SpaceX spent 19.6 billion dollars on building thing"
+WARN     Starlink: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest"
+WARN     Starship: "It lost money in 2025, a year in which it spent 3.0 billion dollars on research for Starsh"
+WARN     Technologies: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Tesla: "Then, on 20 October 2026, SpaceX said its board had set up a special committee to look at "
+WARN  REVIEWED-VERSION: no fact review in audits/ (python3 pipeline/qa/versions.py stamp content/<folder> BEFORE launching the reviewer; put its six lines ("Script sha:", "Claims sha:", "Revision:", "Claims blob:", "Spoken sha:", "Screen sha:") in the brief; the reviewer echoes them at the top of the saved review. Better: python3 scripts/review.py launch fact content/<folder> --draft N does it all and saves the tool outputs too)
+
+84 FAIL, 9 WARN  (stage: script)

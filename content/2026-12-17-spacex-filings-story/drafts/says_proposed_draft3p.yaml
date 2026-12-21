@@ -1,0 +1,12 @@
+# "says" change for claims.yaml, script draft 3p (19 Dec 2026), from the scriptwriter: fact review of draft 3o, round 20, finding 3
+# (audits/2026-12-19_fact_review_draft3o_r7.md). Unlike earlier drafts, this one is ALREADY APPLIED to claims.yaml (c126 only), because
+# the showrunner's brief of 19 Dec 2026 allowed it: "Change a claims.yaml row's `says` only if it must, and cite the source line."
+# It must: contract_check matches every says phrase against the spoken script, and the old phrase is no longer spoken.
+# Source lines, research/sources/nasa-sp-2014-617-cots.txt (NASA SP-2014-617, chapter 5):
+#   5408-5410  "NASA placed these financial markers early in the program"          -> "early steps"
+#   5574-5576  "paper-based benchmarks—i.e., financing rounds and design reviews"  -> financial and design steps were both early
+#   7947-7954  October 2006 ... "the early December deadline for the first SpaceX System Requirements Review" -> a design review in Dec 2006
+#   5402-5404  "By March 2009, SpaceX had completed the three financial milestones" -> the book gives no order, so never "first"
+# Not changed (not a says field): c126's `fact` still reads "NASA's first COTS milestones were financial"; the source-researcher's to correct.
+says:
+  c126: ["Some of the early steps were financial, with SpaceX showing it could raise its own part of the cost", "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule"]

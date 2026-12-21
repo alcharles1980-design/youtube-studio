@@ -36,11 +36,11 @@ Skip the stages a small task does not need. Never skip verifier on code.
 Each chat or branch has its own session file, `sessions/active/<branch>.md`. Check the other active sessions before editing shared files.
 
 ## Hard rules
-- **Content quality:** `channel/QUALITY_STANDARD.md` is the minimum standard for every video and every piece of content (Albert, 13 Dec 2026). Follow its gates in order: script cold review, picture cold review, R13 voice with four takes picked together, opening test for Albert, then the full render. Write every new flaw into `channel/SCRIPT_FLAWS.md` and `channel/PILOT_LESSONS.md` the same session. Benchmark: `channel/BENCHMARK.md` (pilot v6); how to match it first time: `channel/FIRST_CUT.md`; seam and hold check before every render (`pipeline/qa/seam_stills.py`).
+- **Content quality:** `channel/QUALITY_STANDARD.md` is the minimum standard for every video and every piece of content (Albert, 13 Dec 2026); follow its gates in its order. Every rule at your stage: `python3 scripts/rules.py stage <stage>` (`channel/CURRENT_RULES.md`).
 - **The engine (Albert, 13 Dec 2026):** when Albert says "run the engine" or "run production", follow `channel/ENGINE.md`: `python3 scripts/engine.py check`, then `next`, one box at a time. Stop at every brake and at every approval of his. Never upload, publish, post, or tick a box that is his.
 - **This repo (youtube-studio): Claude merges its own pull requests into main itself, without asking** (Albert, 11 Dec 2026). Work still goes on a branch first; never push straight to main.
 - Research only: **no live orders, ever.** Alpaca use is paper or data only. Claude never changes the cycles bot's settings; Albert applies them himself.
-- A compute run that costs up to $1 may go ahead. Anything above $1: state the cost and wait for approval.
+- A compute run that costs up to $3 may go ahead (Albert, 19 Dec 2026: "Update the limit to $3 going forward"; it was $1). Anything above $3: state the cost and wait for approval.
 - Backtest cost: $0.005 a share round trip, at any share price.
 - Never commit secrets. Keys live in Supabase `app_config`, so reference them and never paste them.
 - Silent truncation is the #1 failure class. Paginate everything: PostgREST caps at 1,000 rows, and Alpaca returns about 2,000 rows a page, so follow `next_page_token` until it is null.

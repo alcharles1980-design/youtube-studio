@@ -1,0 +1,5 @@
+# Proposed "says" changes for claims.yaml, script draft 3n (18 Dec 2026, round-7 cold review fixes), from the scriptwriter.
+# Each listed row's says is REPLACED by this list; every other row keeps its says. Apply with drafts/apply_says.py
+# (source-researcher). c140: the release's three primary drivers (cloud contracts, Cursor, Grok) now said on an equal footing.
+says:
+  c140: ["SpaceX gives three main reasons", "New contracts renting computing power to AI firms such as Anthropic had started, more people were using Grok, and it now owned Cursor"]

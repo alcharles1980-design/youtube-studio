@@ -1,0 +1,209 @@
+{
+  "kind": "viewer",
+  "key": "value_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3p",
+  "round": 6,
+  "scored_rounds_before": 5,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-19_value_review_draft3p.md",
+  "prompt": "pipeline/qa/value_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Viewer test",
+  "stamp": [
+    "Script sha: d7b93e5d67c1",
+    "Claims sha: 48a8c81b34db",
+    "Revision: f02f02e",
+    "Claims blob: 5cf31e37a31bbb14d27ad85620f91c0844c33209",
+    "Spoken sha: 3cc54fe1bf2b",
+    "Screen sha: c7ccf050f88c",
+    "Scope: full",
+    "Brief sha: f951289ba9e8"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-19_viewer_3p/content/2026-12-17-spacex-filings-story",
+  "script_sha": "d7b93e5d67c1",
+  "script_blob": "ec3645a982ac35cb0e50f4acd2eabef927d11b12",
+  "tools": {},
+  "attach": [],
+  "cut": null,
+  "head": "f02f02ef21445f7496d514b1fe985013f2dbcdc5",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/visuals/background_prompts.py": [
+      " M",
+      "3db42f4a9b50fa26"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_compute_0.jpg": [
+      " M",
+      "26f5d21f15bb2f9b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_cots_1.jpg": [
+      " M",
+      "4f15e7aa03c0d858"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_ipo_1.jpg": [
+      " M",
+      "dbff4a4b6ad35233"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_ipo_2.jpg": [
+      " M",
+      "aa79561420fd84fb"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payers_0.jpg": [
+      " M",
+      "385db021ce930a0b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payers_1.jpg": [
+      " M",
+      "60c12c110f2f0cff"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payers_2.jpg": [
+      " M",
+      "9ec29bd2ee0b68b7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reasons_0.jpg": [
+      " M",
+      "3824b0fe2b1c36ea"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reasons_1.jpg": [
+      " M",
+      "04642f944ebc3bea"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reasons_2.jpg": [
+      " M",
+      "75fca1fe85ce085b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reuse_0.jpg": [
+      " M",
+      "fcd36ed4080ca700"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_reuse_1.jpg": [
+      " M",
+      "2c93a7671f63b4c9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_words_0.jpg": [
+      " M",
+      "f2747acda3938ee1"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_words_1.jpg": [
+      " M",
+      "efabe717a98c0de8"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_compute_0.jpg": [
+      " M",
+      "82ade647883a1d10"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_cots_1.jpg": [
+      " M",
+      "5b13c576e621c783"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_ipo_1.jpg": [
+      " M",
+      "489c45496623f04c"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_ipo_2.jpg": [
+      " M",
+      "e36f3b305adbfaba"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payers_0.jpg": [
+      " M",
+      "b7a3fe28ae61205e"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payers_1.jpg": [
+      " M",
+      "2da26e1f5b1db1d9"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payers_2.jpg": [
+      " M",
+      "11775b47d3824775"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reasons_0.jpg": [
+      " M",
+      "b410ec653cc31c9b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reasons_1.jpg": [
+      " M",
+      "e7f69cfa8bd2778b"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reasons_2.jpg": [
+      " M",
+      "19e76f10cf3bf668"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reuse_0.jpg": [
+      " M",
+      "6918bc3696aafcad"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_reuse_1.jpg": [
+      " M",
+      "e0bb99d1e8875597"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_words_0.jpg": [
+      " M",
+      "cf9db4f09c3bc4a1"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_words_1.jpg": [
+      " M",
+      "d81fc0b9160f67d2"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/charts.py": [
+      " M",
+      "c2d7b9f25d48e765"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/spec.py": [
+      " M",
+      "51379f9ac8c4c9b5"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payers_3.jpg": [
+      "??",
+      "d77e7176da102543"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/ch_payers_4.jpg": [
+      "??",
+      "9e42899a7d4219cf"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payers_3.jpg": [
+      "??",
+      "2e4e2f94e6deaf33"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/cv_payers_4.jpg": [
+      "??",
+      "37a170d126399c29"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/dragon_docked.jpg": [
+      "??",
+      "5fffc640b8dee9b7"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/padlocked_certificates.jpg": [
+      "??",
+      "2f7e5881f3a54104"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/payslip_desk.jpg": [
+      "??",
+      "ab97be7623f69c13"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/prospectus_page.jpg": [
+      "??",
+      "d9d615ad17874e1f"
+    ],
+    "content/2026-12-17-spacex-filings-story/visuals/backgrounds/risk_page.jpg": [
+      "??",
+      "7d1b942e315ffd3d"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-17-spacex-filings-story/voice/hook.wav": [
+      2820694,
+      1797654132365372007
+    ],
+    "content/2026-12-17-spacex-filings-story/voice/hook_mix.wav": [
+      5641310,
+      1797654152024043111
+    ]
+  },
+  "launched": "2026-12-19 06:29 ET",
+  "state": "rejected",
+  "albert_word": null,
+  "frames": [],
+  "why": "the script, ledger or screens changed after launch: this review read an older version. Launch it again on the current one."
+}

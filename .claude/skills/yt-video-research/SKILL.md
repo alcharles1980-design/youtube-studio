@@ -4,6 +4,8 @@ description: The research gate before any new Capital Unwrapped YouTube video: p
 version: 1.3
 last_verified: 2026-12-14
 ---
+> **Capital Unwrapped (local change, 14 Dec 2026, Albert):** before using this skill for the channel, read `channel/AGENT_STANDARDS.md`; our rules (`channel/RULES.md`), flaw list and benchmark win over anything this skill says.
+
 
 # yt-video-research
 

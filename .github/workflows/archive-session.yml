@@ -12,13 +12,23 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with: { ref: '${{ github.event.pull_request.base.ref }}' }
-      - run: |
-          SLUG=$(echo "${{ github.event.pull_request.head.ref }}" | tr '/ ' '--')
+      - env:
+          # Untrusted text (a branch name may hold quotes, $( ) or ;): it reaches the shell only through an environment variable, never inside the script text.
+          REF: ${{ github.event.pull_request.head.ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          SLUG=$(printf '%s' "$REF" | tr '/ ' '--')
+          case "$SLUG" in *[!A-Za-z0-9._-]*|'') echo "branch name has characters this job will not touch ($SLUG): archive its session by hand"; exit 0 ;; esac
           mkdir -p sessions/archive
+          # A branch can be merged more than once (a video's folder is merged gate by gate). Its session stays live
+          # until its own file says the work is done (14 Dec 2026: a video's session was archived at its first merge).
+          if [ -f "sessions/active/$SLUG.md" ] && ! grep -qiE '^Status:[[:space:]]*done' "sessions/active/$SLUG.md"; then
+            echo "session $SLUG is not done: left in sessions/active"; exit 0
+          fi
           moved=0
           for f in sessions/active/$SLUG.md sessions/active/$SLUG.state.json; do
-            [ -f "$f" ] && git mv "$f" "sessions/archive/$(date +%F)-$(basename "$f")" && moved=1
+            [ -f "$f" ] && git mv "$f" "sessions/archive/$(TZ=America/New_York date +%F)-$(basename "$f")" && moved=1
           done
           [ $moved = 1 ] || exit 0
-          git -c user.name=agent-team-bot -c user.email=bot@users.noreply.github.com commit -m "archive session $SLUG (PR #${{ github.event.pull_request.number }} merged)"
+          git -c user.name=agent-team-bot -c user.email=bot@users.noreply.github.com commit -m "archive session $SLUG (PR #$PR_NUMBER merged)"
           git push

@@ -1,0 +1,199 @@
+        4, | ...from outline.md revision 4, claims.yaml (c01-c272) a... -> from outline.md revision 4, claims.yaml (c01-c272) a
+        01 | ...evision 4, claims.yaml (c01-c272) and the round-3 re... -> evision 4, claims.yaml (c01-c272) and the round-3 re
+       272 | ...ion 4, claims.yaml (c01-c272) and the round-3 reviews... -> ion 4, claims.yaml (c01-c272) and the round-3 reviews
+         3 | ...(c01-c272) and the round-3 reviews (audits/2026-12-... -> (c01-c272) and the round-3 reviews (audits/twenty twenty-six-12-
+      2026 | ...round-3 reviews (audits/2026-12-14_scorecard-round3.m... -> round-3 reviews (audits/twenty twenty-six-12-14_scorecard-round3.m
+        12 | ...d-3 reviews (audits/2026-12-14_scorecard-round3.md,... -> d-3 reviews (audits/twenty twenty-six-12-14_scorecard-round3.md,
+        14 | ...reviews (audits/2026-12-14_scorecard-round3.md, aud... -> reviews (audits/twenty twenty-six-12-14_scorecard-round3.md, aud
+         3 | ...026-12-14_scorecard-round3.md, audits/2026-12-14_fa... -> 026-12-14_scorecard-round3.md, audits/twenty twenty-six-12-14_fa
+      2026 | ...recard-round3.md, audits/2026-12-14_fact_review_draft3... -> recard-round3.md, audits/twenty twenty-six-12-14_fact_review_draft3
+        12 | ...d-round3.md, audits/2026-12-14_fact_review_draft3.md... -> d-round3.md, audits/twenty twenty-six-12-14_fact_review_draft3.md
+        14 | ...ound3.md, audits/2026-12-14_fact_review_draft3.md) w... -> ound3.md, audits/twenty twenty-six-12-14_fact_review_draft3.md) w
+         3 | ...6-12-14_fact_review_draft3.md) with the showrunner'... -> 6-12-14_fact_review_draft3.md) with the showrunner'
+         5 | ...decisions on them. Draft 5 is the documentary-flow... -> decisions on them. Draft 5 is the documentary-flow
+        14 | ...ry-flow pass on Albert's 14 Dec 2026 notes and the f... -> ry-flow pass on Albert's 14 Dec twenty twenty-six notes and the f
+      2026 | ...pass on Albert's 14 Dec 2026 notes and the fresh swee... -> pass on Albert's 14 Dec twenty twenty-six notes and the fresh swee
+        10 | ...weep's rewrites (handoff/10-sweep-to-scriptwriter.md... -> weep's rewrites (handoff/10-sweep-to-scriptwriter.md
+      2026 | ...-scriptwriter.md, audits/2026-12-14_sweep_documentary.... -> -scriptwriter.md, audits/twenty twenty-six-12-14_sweep_documentary.
+        12 | ...ptwriter.md, audits/2026-12-14_sweep_documentary.md)... -> ptwriter.md, audits/twenty twenty-six-12-14_sweep_documentary.md)
+        14 | ...riter.md, audits/2026-12-14_sweep_documentary.md): o... -> riter.md, audits/twenty twenty-six-12-14_sweep_documentary.md): o
+         5 | ...ls on screen only. Draft 5b makes line edits only,... -> ls on screen only. Draft 5b makes line edits only,
+      2026 | ...edits only, from audits/2026-12-14_scorecard-draft5.m... -> edits only, from audits/twenty twenty-six-12-14_scorecard-draft5.m
+        12 | ...s only, from audits/2026-12-14_scorecard-draft5.md a... -> s only, from audits/twenty twenty-six-12-14_scorecard-draft5.md a
+        14 | ...nly, from audits/2026-12-14_scorecard-draft5.md and... -> nly, from audits/twenty twenty-six-12-14_scorecard-draft5.md and
+         5 | ...026-12-14_scorecard-draft5.md and audits/2026-12-14... -> 026-12-14_scorecard-draft5.md and audits/twenty twenty-six-12-14
+      2026 | ...ard-draft5.md and audits/2026-12-14_fact_review_draft5... -> ard-draft5.md and audits/twenty twenty-six-12-14_fact_review_draft5
+        12 | ...raft5.md and audits/2026-12-14_fact_review_draft5.md... -> raft5.md and audits/twenty twenty-six-12-14_fact_review_draft5.md
+        14 | ...t5.md and audits/2026-12-14_fact_review_draft5.md. D... -> t5.md and audits/twenty twenty-six-12-14_fact_review_draft5.md. D
+         5 | ...6-12-14_fact_review_draft5.md. Draft 5c is a second... -> 6-12-14_fact_review_draft5.md. Draft 5c is a second
+         5 | ..._review_draft5.md. Draft 5c is a second line-edit p... -> _review_draft5.md. Draft 5c is a second line-edit p
+         5 | ...nd fact reviews of draft 5b (see Changes at the end... -> nd fact reviews of draft 5b (see Changes at the end
+         1 | ...ook is untouched. Drafts 1 to 5b are kept in drafts... -> ook is untouched. Drafts 1 to 5b are kept in drafts
+         5 | ...s untouched. Drafts 1 to 5b are kept in drafts/. Se... -> s untouched. Drafts 1 to 5b are kept in drafts/. Se
+      2026 | ...er voicing. The November 2026 chapter is chapter 7, af... -> er voicing. The November twenty twenty-six chapter is chapter 7, af
+        7, | ...2026 chapter is chapter 7, after "Who the money com... -> twenty twenty-six chapter is chapter 7, after Who the money com
+        28 | ...when its rows go stale (28 Dec 2026).   In the year... -> when its rows go stale (28 Dec twenty twenty-six).   In the year
+      2026 | ...ts rows go stale (28 Dec 2026).   In the year to Janua... -> ts rows go stale (28 Dec twenty twenty-six).   In the year to Janua
+     2026, | ...In the year to January 2026, NVIDIA's sales came to 2... -> In the year to January twenty twenty-six, NVIDIA's sales came to 2
+    NVIDIA | ...he year to January 2026, NVIDIA's sales came to 215.9 bi... -> he year to January twenty twenty-six, NVIDIA's sales came to 215.9 bi
+     215.9 | ..., NVIDIA's sales came to 215.9 billion dollars.  That's... -> , NVIDIA's sales came to 215.9 billion dollars.  That's
+        31 | ...billion dollars.  That's 31 times what it sold nine... -> billion dollars.  That's 31 times what it sold nine
+      CUDA | ...p for games. The second, CUDA, let programmers use tha... -> p for games. The second, CUDA, let programmers use tha
+    NVIDIA | ...the sums ourselves, from NVIDIA's own filings.   NVIDIA... -> the sums ourselves, from NVIDIA's own filings.   NVIDIA
+    NVIDIA | ...NVIDIA's own filings.   NVIDIA began in 1993 in a Denny... -> NVIDIA's own filings.   NVIDIA began in nineteen ninety-three in a Denny
+      1993 | ...lings.   NVIDIA began in 1993 in a Denny's booth, wher... -> lings.   NVIDIA began in nineteen ninety-three in a Denny's booth, wher
+         3 | ...ned a chip for realistic 3D graphics on personal co... -> ned a chip for realistic 3D graphics on personal co
+        15 | ...m the inside, because at 15 his first job had been a... -> m the inside, because at 15 his first job had been a
+       AMD | ...igned microprocessors at AMD, and the other two had d... -> igned microprocessors at AMD, and the other two had d
+        1, | ...Their first chip, the NV1, came out in May 1995. NV... -> Their first chip, the NV1, came out in May nineteen ninety-five. NV
+      1995 | ...the NV1, came out in May 1995. NVIDIA built it so that... -> the NV1, came out in May nineteen ninety-five. NVIDIA built it so that
+    NVIDIA | ...1, came out in May 1995. NVIDIA built it so that its own... -> 1, came out in May nineteen ninety-five. NVIDIA built it so that its own
+         3 | ...t its own way of drawing 3D would become the indust... -> t its own way of drawing 3D would become the indust
+     1996, | ...that way. By the end of 1996, the PC industry had sett... -> that way. By the end of nineteen ninety-six, the PC industry had sett
+        PC | ...By the end of 1996, the PC industry had settled on... -> By the end of nineteen ninety-six, the PC industry had settled on
+         3 | ...led on Microsoft's Direct3D and SGI's OpenGL, and N... -> led on Microsoft's Direct3D and SGI's OpenGL, and N
+       SGI | ...Microsoft's Direct3D and SGI's OpenGL, and NV1 sales... -> Microsoft's Direct3D and SGI's OpenGL, and NV1 sales
+         1 | ...and SGI's OpenGL, and NV1 sales fell away.  NVIDIA... -> and SGI's OpenGL, and NV1 sales fell away.  NVIDIA
+    NVIDIA | ...nd NV1 sales fell away.  NVIDIA had also won a key early... -> nd NV1 sales fell away.  NVIDIA had also won a key early
+    NVIDIA | ...y was changing fast, and NVIDIA had to give that contrac... -> y was changing fast, and NVIDIA had to give that contrac
+     2023, | ...d that.  Years later, in 2023, Huang told graduates in... -> d that.  Years later, in twenty twenty-three, Huang told graduates in
+    NVIDIA | ...y, asking for help saved NVIDIA".  Back then, NVIDIA swi... -> y, asking for help saved NVIDIA.  Back then, NVIDIA swi
+    NVIDIA | ...ved NVIDIA".  Back then, NVIDIA switched to the standard... -> ved NVIDIA.  Back then, NVIDIA switched to the standard
+      RIVA | ...n it. Its next chip, the RIVA 128, began shipping in A... -> n it. Its next chip, the RIVA 128, began shipping in A
+      128, | ...Its next chip, the RIVA 128, began shipping in August... -> Its next chip, the RIVA 128, began shipping in August
+     1997, | ...began shipping in August 1997, and it was built for Mic... -> began shipping in August nineteen ninety-seven, and it was built for Mic
+         3 | ...lt for Microsoft's Direct3D.  The company had lost... -> lt for Microsoft's Direct3D.  The company had lost
+      1997 | ...ly in the last months of 1997.  That year, two compani... -> ly in the last months of nineteen ninety-seven.  That year, two compani
+        63 | ...e graphics boards bought 63 and 31 percent of everyt... -> e graphics boards bought 63 and 31 percent of everyt
+        31 | ...ics boards bought 63 and 31 percent of everything NV... -> ics boards bought 63 and 31 percent of everything NV
+    NVIDIA | ...31 percent of everything NVIDIA sold, so nearly all of i... -> 31 percent of everything NVIDIA sold, so nearly all of i
+        22 | ...shares began trading on 22 January 1999, and later... -> shares began trading on 22 January nineteen ninety-nine, and later
+     1999, | ...an trading on 22 January 1999, and later that year came... -> an trading on 22 January nineteen ninety-nine, and later that year came
+      256, | ...at year came the GeForce 256, which NVIDIA called "the... -> at year came the GeForce 256, which NVIDIA called the
+    NVIDIA | ...e the GeForce 256, which NVIDIA called "the world's firs... -> e the GeForce 256, which NVIDIA called the world's firs
+       GPU | ...alled "the world's first GPU", short for graphics pro... -> alled the world's first GPU, short for graphics pro
+    NVIDIA | ...hose standard had beaten NVIDIA's, became a customer. On... -> hose standard had beaten NVIDIA's, became a customer. On
+         5 | ...s, became a customer. On 5 March 2000, it agreed to... -> s, became a customer. On 5 March two thousand, it agreed to
+     2000, | ...e a customer. On 5 March 2000, it agreed to pay NVIDIA... -> e a customer. On 5 March two thousand, it agreed to pay NVIDIA
+    NVIDIA | ...h 2000, it agreed to pay NVIDIA 200 million dollars in a... -> h two thousand, it agreed to pay NVIDIA 200 million dollars in a
+       200 | ...it agreed to pay NVIDIA 200 million dollars in advan... -> it agreed to pay NVIDIA 200 million dollars in advan
+    NVIDIA | ...ses and for a licence to NVIDIA's technology. The chips... -> ses and for a licence to NVIDIA's technology. The chips
+    NVIDIA | ...r years after it listed, NVIDIA's sales grew about 12 ti... -> r years after it listed, NVIDIA's sales grew about 12 ti
+        12 | ...VIDIA's sales grew about 12 times, and the first bet... -> VIDIA's sales grew about 12 times, and the first bet
+    NVIDIA | ...sums at the same time.  NVIDIA calls that parallel proc... -> sums at the same time.  NVIDIA calls that parallel proc
+     2006, | ...t the chip.  In November 2006, NVIDIA, still led by Hua... -> t the chip.  In November two thousand six, NVIDIA, still led by Hua
+    NVIDIA | ...chip.  In November 2006, NVIDIA, still led by Huang, bro... -> chip.  In November two thousand six, NVIDIA, still led by Huang, bro
+         8 | ...brought out its GeForce 8 chip together with CUDA.... -> brought out its GeForce 8 chip together with CUDA.
+      CUDA | ...rce 8 chip together with CUDA. For the first time, the... -> rce 8 chip together with CUDA. For the first time, the
+    NVIDIA | ...n the C language.  While NVIDIA was building CUDA, what... -> n the C language.  While NVIDIA was building CUDA, what
+      CUDA | ...hile NVIDIA was building CUDA, what it spent on resear... -> hile NVIDIA was building CUDA, what it spent on resear
+    NVIDIA | ...its profit. We added up NVIDIA's research spending over... -> its profit. We added up NVIDIA's research spending over
+     2012, | ...the six years to January 2012, from its annual reports,... -> the six years to January twenty twelve, from its annual reports,
+    NVIDIA | ...de one by the other, and NVIDIA spent about 2 dollars an... -> de one by the other, and NVIDIA spent about 2 dollars an
+         2 | ..., and NVIDIA spent about 2 dollars and 50 cents on... -> , and NVIDIA spent about 2 dollars and 50 cents on
+        50 | ...pent about 2 dollars and 50 cents on research for ev... -> pent about 2 dollars and 50 cents on research for ev
+      CUDA | ...company's research, not CUDA alone, and in two of tho... -> company's research, not CUDA alone, and in two of tho
+    NVIDIA | ...nd in two of those years NVIDIA lost money.  Huang remem... -> nd in two of those years NVIDIA lost money.  Huang remem
+      CUDA | ...olders were skeptical of CUDA and preferred we improve... -> olders were skeptical of CUDA and preferred we improve
+     2012, | ...rofitability".  Then, in 2012, three researchers at the... -> rofitability.  Then, in twenty twelve, three researchers at the
+    NVIDIA | ...e team trained it on two NVIDIA graphics cards, and beca... -> e team trained it on two NVIDIA graphics cards, and beca
+      GPUs | ...e "by waiting for faster GPUs and bigger datasets to b... -> e by waiting for faster GPUs and bigger datasets to b
+      15.3 | ...st with an error rate of 15.3 percent, against 26.2 pe... -> st with an error rate of 15.3 percent, against 26.2 pe
+      26.2 | ...of 15.3 percent, against 26.2 percent for the next bes... -> of 15.3 percent, against 26.2 percent for the next bes
+    NVIDIA | ...or the next best entry.  NVIDIA's annual report now call... -> or the next best entry.  NVIDIA's annual report now call
+        AI | ...the "Big Bang" moment of AI. It says that CUDA opene... -> the Big Bang moment of AI. It says that CUDA opene
+      CUDA | ...ment of AI. It says that CUDA opened up its chips' par... -> ment of AI. It says that CUDA opened up its chips' par
+        AI | ...the emergence of modern AI".   The third bet was th... -> the emergence of modern AI.   The third bet was th
+    NVIDIA | ...in only a small slice of NVIDIA's sales.  Then, on 5 Apr... -> in only a small slice of NVIDIA's sales.  Then, on 5 Apr
+         5 | ...VIDIA's sales.  Then, on 5 April 2016, NVIDIA unvei... -> VIDIA's sales.  Then, on 5 April twenty sixteen, NVIDIA unvei
+     2016, | ...sales.  Then, on 5 April 2016, NVIDIA unveiled the DGX-... -> sales.  Then, on 5 April twenty sixteen, NVIDIA unveiled the DGX-
+    NVIDIA | ...Then, on 5 April 2016, NVIDIA unveiled the DGX-1, whic... -> Then, on 5 April twenty sixteen, NVIDIA unveiled the DGX-1, whic
+       DGX | ...016, NVIDIA unveiled the DGX-1, which it billed as "t... -> 016, NVIDIA unveiled the DGX-1, which it billed as t
+        1, | ...NVIDIA unveiled the DGX-1, which it billed as "the... -> NVIDIA unveiled the DGX-1, which it billed as the
+        AI | ...upercomputer", built for AI that learns from large a... -> upercomputer, built for AI that learns from large a
+     2019, | ...our lifetime".  In March 2019, NVIDIA announced that it... -> our lifetime.  In March twenty nineteen, NVIDIA announced that it
+    NVIDIA | ...fetime".  In March 2019, NVIDIA announced that it had ag... -> fetime.  In March twenty nineteen, NVIDIA announced that it had ag
+        93 | ...ntre.  The price came to 93 percent of all the cash... -> ntre.  The price came to 93 percent of all the cash
+    NVIDIA | ...the cash and securities NVIDIA had at its last year-end... -> the cash and securities NVIDIA had at its last year-end
+    NVIDIA | ...the deal was announced, NVIDIA's sales fell.  Huang exp... -> the deal was announced, NVIDIA's sales fell.  Huang exp
+        AI | ...he purchase at the time: AI and data science were "f... -> he purchase at the time: AI and data science were f
+    NVIDIA | ...r intelligent networks.  NVIDIA then went after somethin... -> r intelligent networks.  NVIDIA then went after somethin
+        13 | ...bigger than Mellanox. On 13 September 2020, it agree... -> bigger than Mellanox. On 13 September twenty twenty, it agree
+     2020, | ...ellanox. On 13 September 2020, it agreed to buy the pro... -> ellanox. On 13 September twenty twenty, it agreed to buy the pro
+        40 | ...ank, in a deal valued at 40 billion dollars.  It nev... -> ank, in a deal valued at 40 billion dollars.  It nev
+         8 | ...o sides called it off on 8 February 2022, "because... -> o sides called it off on 8 February twenty twenty-two, because
+     2022, | ...led it off on 8 February 2022, "because of significant... -> led it off on 8 February twenty twenty-two, because of significant
+    NVIDIA | ...k kept part of the money NVIDIA had paid up front, and N... -> k kept part of the money NVIDIA had paid up front, and N
+    NVIDIA | ...A had paid up front, and NVIDIA kept its licence to use... -> A had paid up front, and NVIDIA kept its licence to use
+    NVIDIA | ...e to use Arm's designs.  NVIDIA counted the money it los... -> e to use Arm's designs.  NVIDIA counted the money it los
+     2023, | ...t in the year to January 2023, when its old business wa... -> t in the year to January twenty twenty-three, when its old business wa
+    NVIDIA | ...with too much stock, so NVIDIA offered them special pri... -> with too much stock, so NVIDIA offered them special pri
+    NVIDIA | ...centres outsold gaming. NVIDIA's annual reports give it... -> centres outsold gaming. NVIDIA's annual reports give it
+     2014, | ...k to the year to January 2014, and this was the first f... -> k to the year to January twenty fourteen, and this was the first f
+    NVIDIA | ...ntres came out on top.   NVIDIA reported that year's res... -> ntres came out on top.   NVIDIA reported that year's res
+        22 | ...d that year's results on 22 February 2023, and its s... -> d that year's results on 22 February twenty twenty-three, and its s
+     2023, | ...s results on 22 February 2023, and its sales for the la... -> s results on 22 February twenty twenty-three, and its sales for the la
+        AI | ...se, though, Huang said, "AI is at an inflection poin... -> se, though, Huang said, AI is at an inflection poin
+        AI | ...He pointed to generative AI and large language model... -> He pointed to generative AI and large language model
+    NVIDIA | ...d large language models. NVIDIA's AI supercomputer was i... -> d large language models. NVIDIA's AI supercomputer was i
+        AI | ...anguage models. NVIDIA's AI supercomputer was in ful... -> anguage models. NVIDIA's AI supercomputer was in ful
+      100, | ...said, built around the H100, its new flagship chip.... -> said, built around the H100, its new flagship chip.
+        AI | ...computing and generative AI.  The same day, NVIDIA f... -> computing and generative AI.  The same day, NVIDIA f
+    NVIDIA | ...ative AI.  The same day, NVIDIA forecast 11 billion doll... -> ative AI.  The same day, NVIDIA forecast 11 billion doll
+        11 | ...ame day, NVIDIA forecast 11 billion dollars of sales... -> ame day, NVIDIA forecast 11 billion dollars of sales
+        23 | ...real figure came out on 23 August 2023, sales for t... -> real figure came out on 23 August twenty twenty-three, sales for t
+     2023, | ...re came out on 23 August 2023, sales for those three mo... -> re came out on 23 August twenty twenty-three, sales for those three mo
+      13.5 | ...those three months were 13.5 billion dollars. That wa... -> those three months were 13.5 billion dollars. That wa
+    NVIDIA | ...fore, and more than even NVIDIA had forecast.  "The race... -> fore, and more than even NVIDIA had forecast.  The race
+        AI | ...s on to adopt generative AI," Huang said as the figu... -> s on to adopt generative AI, Huang said as the figu
+      CUDA | ...ccess, but it came after CUDA in 2006, the DGX-1 in 20... -> ccess, but it came after CUDA in two thousand six, the DGX-1 in 20
+     2006, | ...ut it came after CUDA in 2006, the DGX-1 in 2016 and Me... -> ut it came after CUDA in two thousand six, the DGX-1 in twenty sixteen and Me
+       DGX | ...after CUDA in 2006, the DGX-1 in 2016 and Mellanox i... -> after CUDA in two thousand six, the DGX-1 in twenty sixteen and Mellanox i
+         1 | ...er CUDA in 2006, the DGX-1 in 2016 and Mellanox in... -> er CUDA in two thousand six, the DGX-1 in twenty sixteen and Mellanox in
+      2016 | ...DA in 2006, the DGX-1 in 2016 and Mellanox in 2019.  T... -> DA in two thousand six, the DGX-1 in twenty sixteen and Mellanox in twenty nineteen.  T
+      2019 | ...in 2016 and Mellanox in 2019.  Training an AI is the... -> in twenty sixteen and Mellanox in twenty nineteen.  Training an AI is the
+        AI | ...ox in 2019.  Training an AI is the same work of many... -> ox in twenty nineteen.  Training an AI is the same work of many
+     2024, | ...three months to January 2024, the biggest buyers were... -> three months to January twenty twenty-four, the biggest buyers were
+    NVIDIA | ...n chart from the reports NVIDIA files with the US Securi... -> n chart from the reports NVIDIA files with the US Securi
+        US | ...ts NVIDIA files with the US Securities and Exchange... -> ts NVIDIA files with the US Securities and Exchange
+      2026 | ...the ten years to January 2026.  Over those years, prof... -> the ten years to January twenty twenty-six.  Over those years, prof
+    NVIDIA | ...es, and in the final one NVIDIA kept 56 cents of every d... -> es, and in the final one NVIDIA kept 56 cents of every d
+        56 | ...he final one NVIDIA kept 56 cents of every dollar of... -> he final one NVIDIA kept 56 cents of every dollar of
+    NVIDIA | ...profit.  It helped that NVIDIA now keeps more of each s... -> profit.  It helped that NVIDIA now keeps more of each s
+    NVIDIA | ...slowly than its sales.  NVIDIA has also handed money ba... -> slowly than its sales.  NVIDIA has also handed money ba
+      96.6 | ...ose buybacks added up to 96.6 billion dollars.  Back i... -> ose buybacks added up to 96.6 billion dollars.  Back i
+      CUDA | ...on dollars.  Back in the CUDA years, NVIDIA's research... -> on dollars.  Back in the CUDA years, NVIDIA's research
+    NVIDIA | ...Back in the CUDA years, NVIDIA's research bill was abou... -> Back in the CUDA years, NVIDIA's research bill was abou
+    NVIDIA | ...l. Over these ten years, NVIDIA spent about one and a ha... -> l. Over these ten years, NVIDIA spent about one and a ha
+    NVIDIA | ...ybacks as on research.   NVIDIA still depends on a few b... -> ybacks as on research.   NVIDIA still depends on a few b
+     1997, | ...though far less than in 1997, when two board makers bo... -> though far less than in nineteen ninety-seven, when two board makers bo
+     2026, | .... In the year to January 2026, two direct customers bou... -> . In the year to January twenty twenty-six, two direct customers bou
+        22 | ...direct customers bought 22 and 14 percent of all it... -> direct customers bought 22 and 14 percent of all it
+        14 | ...customers bought 22 and 14 percent of all its sales... -> customers bought 22 and 14 percent of all its sales
+    NVIDIA | ...l us who those two are.  NVIDIA's own list of competitor... -> l us who those two are.  NVIDIA's own list of competitor
+    NVIDIA | ...others.  On top of that, NVIDIA's annual report describe... -> others.  On top of that, NVIDIA's annual report describe
+     2026, | ...solution".   In November 2026, the man who made the thr... -> solution.   In November twenty twenty-six, the man who made the thr
+         8 | ...n and came back.  On the 8th, NVIDIA's board began... -> n and came back.  On the 8th, NVIDIA's board began
+    NVIDIA | ...came back.  On the 8th, NVIDIA's board began an indepen... -> came back.  On the 8th, NVIDIA's board began an indepen
+    NVIDIA | ...dependent investigation. NVIDIA's later quarterly report... -> dependent investigation. NVIDIA's later quarterly report
+        US | ...quarterly report to the US regulator says it concer... -> quarterly report to the US regulator says it concer
+    NVIDIA | ...onship broke U.S. law or NVIDIA's own policies.  The boa... -> onship broke U.S. law or NVIDIA's own policies.  The boa
+        11 | ...d his resignation on the 11th, and the finance chief... -> d his resignation on the 11th, and the finance chief
+        22 | ...executive.  Then, on the 22nd, the board voted unani... -> executive.  Then, on the 22nd, the board voted unani
+         9 | ...rterly report, signed on 9 December 2026, NVIDIA al... -> rterly report, signed on 9 December twenty twenty-six, NVIDIA al
+     2026, | ...rt, signed on 9 December 2026, NVIDIA also disclosed wh... -> rt, signed on 9 December twenty twenty-six, NVIDIA also disclosed wh
+    NVIDIA | ...gned on 9 December 2026, NVIDIA also disclosed what it c... -> gned on 9 December twenty twenty-six, NVIDIA also disclosed what it c
+    NVIDIA | ...e filings, and each time NVIDIA paid first, in losses, i... -> e filings, and each time NVIDIA paid first, in losses, i
+     2023, | ...efore the sales came. In 2023, one quarter's sales beat... -> efore the sales came. In twenty twenty-three, one quarter's sales beat
+    NVIDIA | ...uarter's sales beat even NVIDIA's own forecast. And over... -> uarter's sales beat even NVIDIA's own forecast. And over
+        31 | ...s, its yearly sales grew 31 times.  In the nine mont... -> s, its yearly sales grew 31 times.  In the nine mont
+     2026, | ...e nine months to October 2026, NVIDIA's sales reached 2... -> e nine months to October twenty twenty-six, NVIDIA's sales reached 2
+    NVIDIA | ...months to October 2026, NVIDIA's sales reached 293.7 bi... -> months to October twenty twenty-six, NVIDIA's sales reached 293.7 bi
+     293.7 | ..., NVIDIA's sales reached 293.7 billion dollars, already... -> , NVIDIA's sales reached 293.7 billion dollars, already
+        31 | ...s financial year ends on 31 January 2027, so the fir... -> s financial year ends on 31 January twenty twenty-seven, so the fir
+     2027, | ...year ends on 31 January 2027, so the first thing to wa... -> year ends on 31 January twenty twenty-seven, so the first thing to wa
+     1993, | ...ard's investigation.  In 1993, three friends sat in a D... -> ard's investigation.  In nineteen ninety-three, three friends sat in a D
+     2026, | ...d in the year to January 2026, 90 percent of their comp... -> d in the year to January twenty twenty-six, 90 percent of their comp
+        90 | ...he year to January 2026, 90 percent of their company... -> he year to January twenty twenty-six, 90 percent of their company
+    NVIDIA | ...d most of them come from NVIDIA's own filings. Which of... -> d most of them come from NVIDIA's own filings. Which of
+      CUDA | ...t nerve, the game chips, CUDA or the data centre? This... -> t nerve, the game chips, CUDA or the data centre? This

@@ -1,0 +1,14 @@
+verdict                500K+   top views  interest    4wk  topic
+GO                         5   7,519,927      11.5     1%  amazon
+GO                         5  12,986,324       7.6    -8%  tesla
+GO                         4   2,627,166       1.4    -9%  walmart
+GO                         5   4,836,083       0.7   -12%  starbucks
+GO                         2   4,059,869       2.3   -13%  elon musk
+GO                         7   4,019,337       3.1   -24%  microsoft
+GO                         3  10,648,910       1.2   -37%  spacex
+GO                         7  43,922,566       0.1      -  jeff bezos
+GO                         8   6,088,973         -      -  palantir
+GO                         2   1,647,508         -      -  berkshire
+NEW ANGLE ONLY             9   6,592,550       1.0     0%  costco
+NEW ANGLE ONLY             9   4,220,298      21.6     0%  apple
+saved research/data/2026-12-17_topics.csv  (interest: YouTube search, one scale anchored on 'apple'; - = too low to measure)

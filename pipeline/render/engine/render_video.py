@@ -1,25 +1,68 @@
 """Render a whole video from its folder: hook + body pictures, narration, final files.
-usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks]
+usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--for-albert-review "<reason>"]
+       python render_video.py --help
+       python render_video.py --stop WORK_DIR    end the render running on WORK_DIR and every process it started (16 Dec 2026)
+  One render per work folder (render_lock.py, PILOT_LESSONS 70): a second run on the same WORK_DIR refuses while the first
+  is running; stop a render with --stop, never by killing render_video.py alone (its children keep writing).
+  Before filming the body of a full render, pipeline/qa/plan_holds.py reads the plan and the timings (PILOT_LESSONS 71) and
+  stops on a picture held 4.5 s+ into a chapter break (--allow-plan-holds films anyway, and says so).
+  Also before filming the body (17 Dec 2026): `contract_check.py --stage render` runs first. A LISTEN-BODY FAIL refuses always. A ROUNDS-* or PICTURES-REVIEW FAIL refuses
+  unless --for-albert-review "<reason, 15+ characters>" is given: the film is then for his own review only, and a dated line is printed for the showrunner to write
+  into status.md section 6. Not run for --stills or --opening.
+  --draft   (20 Dec 2026, PILOT_LESSONS 117) a DRAFT of the full video for a look before the real render: filmed straight at 1280x720 (shoot.py --draft dsf, measured ~16% faster a frame than 1080p
+            and ffmpeg 'ultrafast'), in its OWN folder WORK_DIR/draft720/ (own page, own chunk cache whose keys carry 'draft720', own lock on WORK_DIR), so the 1080p chunk cache is never touched.
+            Output WORK_DIR/draft720/draft-720p.mp4 only: no master, no upload copy, no final_check, no voice record, so a draft can never be delivered as a cut. The same
+            contract gates run; the preview-sent gate is not asked of a draft. Final renders stay 1080p (run without --draft).
   --stills  only build the pages and save check stills (two per scene) to WORK_DIR/stills: always look at these first.
-  --opening the opening test (gate 9): films only the hook and puts its narration under it -> WORK_DIR/opening-test.mp4
-            (+ opening-test-phone.mp4). Narration: VIDEO_DIR/voice/hook_mix.wav (with punches and effects) if it exists,
-            else WORK_DIR/voice/hook.wav, else voice/hook.wav from media.json storage. A few minutes on 2 CPUs.
+  --opening the opening test (gate 9): the first 45 s that R1 measures: the hook plus the first body paragraphs when the body
+            page exists (WORK_DIR/page.html) and its narration is on disk (VIDEO_DIR/voice/body.wav or WORK_DIR/voice/body.wav);
+            otherwise the hook only, and it says so ("HOOK ONLY"). -> WORK_DIR/opening-test.mp4 (+ opening-test-phone.mp4).
+            Then it runs pipeline/qa/opening_check.py on it: pace_check --opening (25+ a minute, no 4 s gap), loudness
+            (-16 LUFS +/- 1) and a contact sheet, a still every second -> WORK_DIR/opening-test-contact.jpg, and EXITS 1 if pace
+            or loudness fails (process audit rows 2, 14). Narration (the SAME files the full render uses, chosen by
+            pipeline/qa/voice_check.py pick_narration, no manual copy): VIDEO_DIR/voice/hook_mix.wav (punches and effects) if it
+            exists, else voice/hook.wav, else WORK_DIR/voice/hook.wav, else Hugging Face (media.json). Its length must agree
+            with the timing files (voice_check, 0.5 s) or the render stops. A few minutes on 2 CPUs.
   --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
 Afterwards it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
 Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{sentences.json,hook_durs.json};
-narration WORK_DIR/voice/{hook.wav,body.wav} (downloaded from VIDEO_DIR/media.json storage when missing).
+narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
-import json, sys, subprocess, pathlib, re, shutil
+import json, sys, subprocess, pathlib, re, shutil, atexit
 HERE = pathlib.Path(__file__).resolve().parent
-video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(); work.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(HERE))
+if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
+if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--for-albert-review "<reason>"]   (--help for the rest)')
+import render_lock, diskcheck
+_why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
+if _why.startswith('-'): sys.exit(f'RENDER: --for-albert-review needs a reason in words, and "{_why[:40]}" looks like another option (write --for-albert-review "<reason>" and put the other flags after it); nothing was filmed')   # 17 Dec 2026 review
+if sys.argv[1:2] == ['--stop']:
+    if len(sys.argv) < 3: sys.exit('usage: python render_video.py --stop WORK_DIR')
+    render_lock.stop(pathlib.Path(sys.argv[2]).resolve()); sys.exit(0)
+sys.path.insert(0, str(HERE.parent.parent / 'qa')); import voice_check
+if '--draft' in sys.argv and ('--opening' in sys.argv or '--stills' in sys.argv): sys.exit('RENDER: --draft is for the full render only (the opening test and the stills are not drafts)')
+video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
+diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
+work.mkdir(parents=True, exist_ok=True)
+render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not
+DRAFT = '--draft' in sys.argv
+if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own cache; the 1080p chunks, hook film and page are never touched
+    import os; os.environ['YS_DRAFT'] = 'dsf'
+    work = work / 'draft720'; work.mkdir(exist_ok=True)
+    if (work.parent / 'voice').is_dir() and not (work / 'voice').exists(): (work / 'voice').symlink_to(work.parent / 'voice')
 py = sys.executable
 def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run(list(map(str, a)), check=True)
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 
 run(py, video / 'visuals/hook_page.py', video, work)
-run(py, HERE / 'build.py', video, work)
+body_built = not ('--opening' in sys.argv and not (video / 'voice/sentences.json').exists())      # an opening test can come before the body voice
+if body_built and '--opening' in sys.argv:       # for the opening test a body page that will not build (spec and voice disagree) is no reason to lose the hook test
+    print('>', 'build.py', flush=True); body_built = subprocess.run([py, str(HERE / 'build.py'), str(video), str(work)]).returncode == 0
+    if not body_built: print('the body page did not build (see above): the opening test is the hook only')
+elif body_built: run(py, HERE / 'build.py', video, work)
+else: print('no voice/sentences.json yet: the body page is not built (the opening test is the hook only)')
 (work / 'voice').mkdir(exist_ok=True)   # the hook's length, for seam_stills.py (gate 7b) to place the body in video time
 if (video / 'voice/hook_durs.json').exists(): shutil.copy(video / 'voice/hook_durs.json', work / 'voice/hook_durs.json')
 if '--stills' in sys.argv:
@@ -34,27 +77,51 @@ hook_html = (work / 'hook.html').read_bytes(); hk = work / 'hook_v.html.last'
 if '--opening' in sys.argv:
     if not ((work / 'hook_v.mp4').exists() and hk.exists() and hk.read_bytes() == hook_html):
         run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
-    aud = video / 'voice/hook_mix.wav'
-    if not aud.exists(): aud = work / 'voice/hook.wav'
-    if not aud.exists():
-        from huggingface_hub import hf_hub_download
-        m = json.load(open(video / 'media.json'))
-        aud = pathlib.Path(hf_hub_download(m['repo_id'], m['folder'] + 'voice/hook.wav', repo_type='dataset', local_dir=work / 'hf'))
-    hd = dur(work / 'hook_v.mp4')
-    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-        '-af', f'apad,atrim=0:{hd}', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
+    aud = voice_check.pick_narration(video, work, 'hook')
+    body_wav = voice_check.pick_narration(video, work, 'body', download=False)
+    ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\n'.join(lines))
+    if not ok: sys.exit('RENDER: the narration does not match its timing file (above): fix that before filming an opening')
+    hd = dur(work / 'hook_v.mp4'); OPEN_S = 45.0
+    page = work / 'page.html'
+    if body_built and page.exists() and body_wav and hd < OPEN_S:        # the hook plus the first body paragraphs, 45 s in all
+        n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = page.read_bytes() + str(n).encode()
+        if not (bv.exists() and bk.exists() and bk.read_bytes() == key):
+            run(py, HERE / 'shoot.py', page, bv, '--range', 0, n); bk.write_bytes(key)
+        (work / 'opening_parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{bv}'\n")
+        run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'opening_parts.txt', '-c', 'copy', work / 'opening_v.mp4')
+        vid, total, scope = work / 'opening_v.mp4', dur(work / 'opening_v.mp4'), f'hook {hd:.1f} s + first body paragraphs to {OPEN_S:g} s'
+        run('ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-i', aud, '-i', body_wav, '-filter_complex',
+            f'[1:a]aresample=48000,apad,atrim=0:{hd}[h];[2:a]aresample=48000,atrim=0:{total - hd}[b];[h][b]concat=n=2:v=0:a=1,apad,atrim=0:{total}[a]',
+            '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
+    else:
+        why = 'no body page (WORK/page.html)' if not (body_built and page.exists()) else 'no body narration (voice/body.wav)' if not body_wav else f'the hook already fills the {OPEN_S:g} s'
+        print(f'HOOK ONLY ({why}): this test is {hd:.1f} s' + (f', shorter than the {OPEN_S:g} s that R1 measures; judge the rest on the full render' if hd < OPEN_S else ''))
+        scope = f'hook only, {hd:.1f} s'
+        run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+            '-af', f'apad,atrim=0:{hd}', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
     run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset',
         'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'opening-test-phone.mp4')
-    print(f'opening test ({hd:.1f} s, narration {aud.name}):', work / 'opening-test.mp4', work / 'opening-test-phone.mp4'); sys.exit()
+    print(f'opening test ({scope}, narration {aud.name}):', work / 'opening-test.mp4', work / 'opening-test-phone.mp4')
+    nar = {'hook': aud, 'body': body_wav if (body_built and page.exists() and body_wav and hd < OPEN_S) else None}   # the narration files this film really used
+    for f_ in ('opening-test.mp4', 'opening-test-phone.mp4'):       # one record per file, each named for its file and carrying that file's sha256 (pre_albert checks both)
+        voice_check.write_record(work / f_, video, 'opening', nar, work)
+    rc = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'opening-test.mp4', '--sheet', work / 'opening-test-contact.jpg', '--video-dir', video]).returncode
+    sys.exit(rc)
 
-vo = work / 'voice'; vo.mkdir(exist_ok=True)
-media = json.load(open(video / 'media.json'))
-for name in ('hook.wav', 'body.wav'):
-    if not (vo / name).exists():
-        from huggingface_hub import hf_hub_download
-        p = hf_hub_download(media['repo_id'], media['folder'] + 'voice/' + name, repo_type='dataset', local_dir=work / 'hf')
-        (vo / name).write_bytes(pathlib.Path(p).read_bytes())
-
+import contract_check          # 17 Dec 2026: the gates a full render needs are checked BEFORE 40+ minutes of filming, not after (audit of video 2)
+_refused, _gl, _line = contract_check.render_gate(video, _why, draft=DRAFT)
+print('\n'.join(_gl), flush=True)
+if _refused: sys.exit('RENDER: refused by contract_check --stage render (above); nothing was filmed')
+import plan_holds          # PILOT_LESSONS 71: a hold into a chapter break is visible in the plan; do not spend 40+ minutes filming to find it
+_hs, _note = plan_holds.from_folder(video)
+if _note: print(f'PLAN HOLDS NOT CHECKED: {_note}', flush=True)      # 17 Dec 2026 review: a spec that does not load was swallowed silently
+for _l, _m in plan_holds.lines([h for h in _hs if h['level'] in ('FAIL', 'WARN')]): print(f'{_l:4}  {_m}', flush=True)
+if any(h['level'] == 'FAIL' for h in _hs):
+    if '--allow-plan-holds' not in sys.argv: sys.exit('RENDER: the plan holds a picture 4.5 s+ into a chapter break (above): fix visuals/spec.py, or film anyway with --allow-plan-holds')
+    print('--allow-plan-holds: filming with the plan hold above', flush=True)
+hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_check.pick_narration(video, work, 'body')   # one file each, the same ones the opening test used
+ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
+if not ok: sys.exit('RENDER: the narration does not match its timing file (above): voice the part again or restore the right wav')
 if not ((work / 'hook_v.mp4').exists() and '--chunks' in sys.argv and hk.exists() and hk.read_bytes() == hook_html):
     run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if '--chunks' in sys.argv:
@@ -66,8 +133,11 @@ else:
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
 run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy', work / 'all_v.mp4')
 hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
-run('ffmpeg', '-loglevel', 'error', '-y', '-i', vo / 'hook.wav', '-i', vo / 'body.wav', '-filter_complex',
+run('ffmpeg', '-loglevel', 'error', '-y', '-i', hook_wav, '-i', body_wav, '-filter_complex',
     f'[0:a]aresample=48000,apad,atrim=0:{hd}[h];[1:a]aresample=48000,apad[b];[h][b]concat=n=2:v=0:a=1,atrim=0:{total}[a]', '-map', '[a]', work / 'all_a.wav')
+if DRAFT:
+    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'all_v.mp4', '-i', work / 'all_a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'draft-720p.mp4')
+    print('DRAFT done (1280x720, a look only, never to be delivered as a cut):', work / 'draft-720p.mp4'); sys.exit(0)
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'all_v.mp4', '-i', work / 'all_a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
     '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'master-1080p.mp4')
 kbps = int(380 * 8 * 1024 / total) - 200          # keep the upload copy under ~380 MB (chat limit 400 MB)
@@ -80,5 +150,10 @@ qa = HERE.parent.parent / 'qa' / 'final_check.py'
 sys.path.insert(0, str(HERE)); import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)
 hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', work / 'hook_v.mp4'], capture_output=True, text=True).stdout)
 json.dump([round(hook_s, 2)] + [round(hook_s + q['t0'], 2) for q in chunks.page_data(work / 'page.html')[1] if q.get('chapter')], open(work / 'chapters.json', 'w'))
-subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json'])
-print('done:', work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
+rc = subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json']).returncode
+rc_holds = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'master-1080p.mp4', '--holds-only', '--video-dir', video]).returncode   # P27: declared number holds in the hook
+rc = rc or rc_holds
+for f_ in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'):
+    voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work)   # what each file was made from (pre_albert.py compares it by content)
+print(('done:' if rc == 0 else 'FINISHED BUT A CHECK FAILED (final_check CRITICAL/HIGH or P27 number holds, above): do not send.'), work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
+sys.exit(rc)

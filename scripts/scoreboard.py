@@ -15,6 +15,7 @@ hours = watch time in hours; subs = subscribers gained from the video. Files: bu
 business/channel_snapshots.csv (the channel). Partner Programme bar: 1,000 subscribers and 4,000 public watch hours in
 365 days for applications before 1 Feb 2027, 8,000 hours from that date (YouTube, announced Aug 2026; channel/POLICY.md)."""
 import csv, datetime, json, pathlib, statistics, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import clock  # the repo's one clock (US Eastern), scripts/clock.py
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VIDEOS, CHANNEL = ROOT / 'business/scoreboard.csv', ROOT / 'business/channel_snapshots.csv'
@@ -107,10 +108,10 @@ def channel(args):
     kv = pairs(args)
     for need in ('subs', 'hours_365'):
         if need not in kv: sys.exit(f'scoreboard: {need}= is missing')
-    try: datetime.date.fromisoformat(kv.get('date', datetime.date.today().isoformat()))
+    try: datetime.date.fromisoformat(kv.get('date', clock.today().isoformat()))
     except ValueError: sys.exit('scoreboard: date= must be YYYY-MM-DD')
     if num(kv['subs'], 'subs') < 0 or num(kv['hours_365'], 'hours_365') < 0: sys.exit('scoreboard: subs and hours_365 cannot be negative')
-    row = dict(date=kv.get('date', datetime.date.today().isoformat()), subscribers=tidy(num(kv['subs'], 'subs')), watch_hours_365d=tidy(num(kv['hours_365'], 'hours_365')),
+    row = dict(date=kv.get('date', clock.today().isoformat()), subscribers=tidy(num(kv['subs'], 'subs')), watch_hours_365d=tidy(num(kv['hours_365'], 'hours_365')),
                views_28d=tidy(num(kv['views_28d'], 'views_28d')) if 'views_28d' in kv else '', revenue_28d_usd=num(kv['revenue_28d'], 'revenue_28d') if 'revenue_28d' in kv else '', note=kv.get('note', ''))
     rows = [r for r in read(CHANNEL) if r['date'] != row['date']] + [row]
     write(CHANNEL, CCOLS, sorted(rows, key=lambda r: r['date'])); print('logged the channel snapshot for', row['date'])
@@ -143,7 +144,7 @@ def structure(folder):
 
 
 def report(args):
-    today = datetime.date.fromisoformat(args[args.index('--today') + 1]) if '--today' in args else datetime.date.today()
+    today = datetime.date.fromisoformat(args[args.index('--today') + 1]) if '--today' in args else clock.today()
     vids, snaps = latest(read(VIDEOS)), read(CHANNEL)
     bar = 4000 if today < YPP_SWITCH else 8000
     out = dict(today=str(today), videos=[], flags=[], pillars={})

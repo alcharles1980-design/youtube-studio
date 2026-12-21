@@ -1,0 +1,58 @@
+# R18g / R18f: the only models that may make a picture, depth map or clip for a video (Albert, 20 Dec 2026). Commercial use must be allowed on the model's own card.
+# spend_check.py and clips_check.py match a job's or clip's `model` (case-insensitive) against `id` and `names`. Add a model HERE, with its licence URL, before using it.
+# Source of every licence below: research/tools/2026-12-20_imagery_plan_research.md section 2 (model cards read 20 Dec 2026).
+models:
+  - id: Z-Image-Turbo
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+    use: image (recommended)
+  - id: Qwen-Image-Edit-2511
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/Qwen/Qwen-Image-Edit-2511
+    use: image-edit
+  - id: FLUX.2-klein-4B
+    names: ["FLUX.2 klein 4B"]
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
+    use: image
+  - id: FLUX.1-schnell
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/black-forest-labs/FLUX.1-schnell
+    use: "image (card says apache-2.0; gated, accept the terms with the token)"
+  - id: Depth-Anything-V2-Small
+    names: ["Depth Anything V2 Small"]
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf
+    use: depth (parallax)
+  - id: Depth-Anything-3-Small
+    names: ["Depth Anything 3 Small", "DA3-Small"]
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/depth-anything/DA3-SMALL
+    use: depth (parallax); test before relying on it
+  - id: Depth-Anything-3-Base
+    names: ["Depth Anything 3 Base", "DA3-Base"]
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/depth-anything/DA3-BASE
+    use: depth (parallax); test before relying on it
+  - id: Wan-2.2-5B
+    names: ["Wan 2.2 5B", "Wan 2.2", "Wan2.2", "Wan2.2-TI2V-5B"]
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B
+    use: clip (key moments only, at most 10 a video)
+  - id: DINOv2-small
+    names: ["facebook/dinov2-small", "dinov2-small"]
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/facebook/dinov2-small
+    use: image embeddings for the same-scene check (R19c, added 20 Dec 2026); CPU locally or inside the GPU batch job; no picture is made
+
+# EXPLICITLY DENIED: a job or clip using one of these FAILs with the reason.
+denied:
+  - {id: Depth-Anything-V2-Base, names: ["Depth Anything V2 Base"], reason: "CC-BY-NC (non-commercial)"}
+  - {id: Depth-Anything-V2-Large, names: ["Depth Anything V2 Large"], reason: "CC-BY-NC (non-commercial)"}
+  - {id: Depth-Anything-3-Large, names: ["Depth Anything 3 Large", "DA3-Large", "DA3-Giant"], reason: "CC-BY-NC on the card"}
+  - {id: FLUX.2-klein-9B, names: ["FLUX.2 klein 9B"], reason: "flux-non-commercial-license"}
+  - {id: FLUX.2-dev, names: ["FLUX.2 dev"], reason: "flux-non-commercial-license"}
+  - {id: HunyuanVideo, names: ["Hunyuan Video"], reason: "licence excludes regions (EU, UK, South Korea)"}
+  - {id: LTX-Video, names: ["LTX", "LTX-2", "LTXV"], reason: "revenue cap in the licence"}
+  - {id: SD3.5, names: ["Stable Diffusion 3.5", "SD 3.5", "SD3.5-Large"], reason: "revenue cap in the licence"}
+  - {id: Depth-Pro, names: ["Depth Pro"], reason: "licence unclear"}

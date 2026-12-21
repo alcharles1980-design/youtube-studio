@@ -29,6 +29,7 @@ def from_listen(spec):
         f, sim = i['flags'], i['sim']
         if not i['heard'].strip(): sev, kind = 'LOW', 'NOT TRANSCRIBED'      # Whisper heard nothing (sound effects, a cut start)
         elif 'NUMBER?' in f or sim < 0.6: sev, kind = 'HIGH', 'WRONG WORDS' if sim < 0.6 and 'NUMBER?' not in f else 'NUMBER'
+        elif 'FORM?' in f: sev, kind = 'MEDIUM', 'SPOKEN FORM'      # 17 Dec 2026: a date or a name not heard as written (listen_check --close)
         elif 'UNCLEAR?' in f: sev, kind = 'MEDIUM', 'UNCLEAR WORD'
         elif 'RUSHED END?' in f: sev, kind = 'MEDIUM', 'RUSHED END'
         elif 'ENDS RISING?' in f: sev, kind = 'MEDIUM', 'ENDS RISING'
@@ -88,7 +89,10 @@ def write(out, items, title, inputs):
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; out = a[0]; items, inputs = [], {}
+    a = sys.argv[1:]
+    if a and a[0] in ("-h", "--help"): print(__doc__); sys.exit(0)   # 17 Dec 2026 review: --help prints the usage and exits 0
+    if not a or a[0].startswith("-"): sys.exit(__doc__ or "usage: qa_report.py OUT_BASE inputs...")   # 17 Dec 2026: "--help" was taken as the output name and wrote --help.md
+    out = a[0]; items, inputs = [], {}
     k = 1
     while k < len(a):
         flag, val = a[k], a[k + 1]; k += 2

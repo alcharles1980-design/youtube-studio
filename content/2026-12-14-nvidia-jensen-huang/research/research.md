@@ -144,3 +144,19 @@ grade D) for the Huang chapters.
 **Sources to pull (primary):** NVIDIA 10-Ks and 10-Qs (done for ten years; add the 10-Q to 25 Oct 2026), the 8-Ks (saved), the 1999
 prospectus on EDGAR for founding facts such as the "$40,000" (not yet checked: no primary source seen), Congress's own hearing
 pages for dates.
+
+## 5. Gaps confirmed from the watch notes (showrunner, 14 Dec 2026)
+The closest rival, Crayon Capital's "NVIDIA Explained Like You're 5" (2.57M views), was watched in full with our own watch
+route (`research/notes/rival-crayon-capital-nvidia-eli5_*.md`; a log in the model's own words, never quoted in a script).
+What it does well: a strong opening on the founder, the failed first chip, the Toronto contest, clear chapter cards.
+Gaps our version fills (rule R4):
+1. **Unsourced round figures.** It states "$500 million" for CUDA, "one month of payroll" and "$5 million" from Sega with
+   no source on screen. Ours uses only filed figures (research against profit in fiscal 2007-12, the $17.1 million of
+   accumulated losses before the IPO, Microsoft's $200 million advance), each with its row in `claims.yaml`.
+2. **It never follows the money.** It ends on a market value and does not show who buys, what they pay for, or where the
+   profit goes. Ours has the buyers (two customers 22% and 14% of sales), the 56 cents of profit per sales dollar and
+   ten years of buybacks against research.
+3. **It stops in 2025.** Nothing on November 2026 or on the nine months of fiscal 2027 already filed.
+4. **A sponsor read in the middle of the tensest scene** (4:18 to 5:23). Ours has none.
+5. **A date that differs from NVIDIA's own account:** it places the Denny's meeting in 1992; NVIDIA's blog says 1993.
+It ends on a recap and a subscribe prompt; ours ends on the planted 1993 picture.

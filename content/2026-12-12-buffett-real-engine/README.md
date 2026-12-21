@@ -64,7 +64,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 **Re-render**
 1. `python pipeline/render/engine/render_video.py content/2026-12-12-buffett-real-engine /tmp/work --stills` and LOOK at the stills.
 2. `python pipeline/qa/seam_stills.py /tmp/work` (gate 7b, ~9 min): hold map 0 HIGH; look at every seam sheet.
-3. Copy `voice/hook_mix.wav` over `/tmp/work/voice/hook.wav` (the punches and effects), then
+3. (No copying: the render picks the narration itself, `voice/hook_mix.wav` first.) Then
    `python pipeline/render/engine/render_video.py content/2026-12-12-buffett-real-engine /tmp/work --chunks` -> `master-1080p.mp4`,
    `upload-1080p.mp4` (under 400 MB), `phone-720p.mp4`, and `final_check.md`. A new version of an old video: seed the
    cache first (`chunks.py seed`, engine README) so only changed paragraphs are filmed (~80 min for all, minutes for a few).
@@ -84,7 +84,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
   "BUFFETT'S / OTHER PEOPLE'S MONEY" paired with title A. (Was, 12 Dec: "IT WASN'T LUCK... THIS WAS THE REAL ENGINE".)
 - v6 is the benchmark (Albert, 13 Dec 2026, "really good"). A fresh fact review of draft 7 failed on three word claims; Albert kept v6 as is (13 Dec 2026, no v7).
 - The local voice/hook.wav and body.wav (git-ignored) are older copies; use the Hugging Face ones. The Hugging Face voice/hook.wav
-  already has the punches and effects mixed in, so for this video it plays the part of hook_mix.wav in the steps above.
+  already has the punches and effects mixed in, so for this video it plays the part of hook_mix.wav (the render finds it through media.json).
 
 ## Hook length
 N = 9 hook paragraphs: `HOOK_PARAGRAPHS = 9` in visuals/spec.py, 9 scenes in visuals/hook_page.py, 9 as assemble.py's 4th argument.

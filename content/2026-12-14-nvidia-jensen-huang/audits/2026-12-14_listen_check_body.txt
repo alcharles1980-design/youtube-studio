@@ -1,0 +1,143 @@
+# Listen-back check: 47 of 134 sentences to listen to (worst first)
+
+- 9:07.6 (0.00)
+  - script: NUMBER? | The jump looked like an overnight success, but it came after CUDA in 2006, the DGX-1 in 2016 and Mellanox in 2019.
+  - heard:  The  jump  looked  like  an  overnight  success,  but  it  came  after  CUDA  in  2006,  the  DGX  one  in  2016  and  Mellanox  in  2019.
+- 0:44.5 (0.83)
+  - script: And, he added, "No one can carry more coffee cups than I can".
+  - heard:  And,'  he  added,  "'no  one  can  carry  more  coffee  cups  than  I  can.'  The
+- 12:07.6 (0.87)
+  - script: RUSHED END? "regulator." 0.30s | NVIDIA's 10-Q is its quarterly report to the US regulator.
+  - heard:  NVIDIA's  10Q  is  its  quarterly  report  to  the  U .S.  regulator.
+- 6:33.7 (0.88)
+  - script: ENDS RISING? pitch +15% | AI and data science were "fueling skyrocketing demand on the world's datacenters".
+  - heard:  AI  and  data  science  were  fueling  skyrocketing  demand  on  the  world's  data  centers.
+- 0:39.6 (0.90)
+  - script: RUSHED END? "recalled." 0.38s | "I was a dishwasher, I was a busboy, I waited tables," he later recalled.
+  - heard:  "'I  was  a  dishwasher.  I  was  a  busboy.  I  waited  tables,'  he  later  recalled.
+- 0:07.9 (0.91)
+  - script: UNCLEAR? Data RUSHED END? "computers." 0.36s | The third was the data centre, a building full of computers.
+  - heard:  The  third  was  the  Data  Center,  a  building  full  of  computers.
+- 4:55.1 (0.91)
+  - script: UNCLEAR? CUDA, -CONV | They wrote their own code for the training and published it under the name cuda-convnet.
+  - heard:  They  wrote  their  own  code  for  the  training  and  published  it  under  the  name  CUDA -CONV -NET.
+- 4:02.4 (0.91)
+  - script: ENDS FLAT? pitch +0% | Divide one by the other, and NVIDIA spent about 2 dollars and 50 cents on research for every dollar of profit.
+  - heard:  Divide  one  by  the  other,  and  NVIDIA  spent  about  $2 .50  on  research  for  every  dollar  of  profit.
+- 5:00.8 (0.92)
+  - script: UNCLEAR? data | Their paper even said the results could improve "by waiting for faster GPUs and bigger datasets to become available".
+  - heard:  Their  paper  even  said  the  results  could  improve  by  waiting  for  faster  GPUs  and  bigger  data  sets  to  become  available.
+- 5:32.6 (0.92)
+  - script: UNCLEAR? data | The third bet was the data centre, and at first it barely showed.
+  - heard:  The  third  bet  was  the  data  center,  and  at  first  it  barely  showed.
+- 0:49.4 (0.93)
+  - script: ENDS RISING? pitch +15% | The place suited them, he said, because "It had all the coffee you could drink and no one could chase you out".
+  - heard:  The  place  suited  them,"  he  said,  "'because  it  had  all  the  coffee  you  could  drink  and  no  one  could  chase  you  out.'"
+- 5:36.9 (0.95)
+  - script: UNCLEAR? data | In the fiscal year after AlexNet's win, data centres still brought in only a small slice of NVIDIA's sales.
+  - heard:  In  the  fiscal  year  after  AlexNet's  win,  data  centers  still  brought  in  only  a  small  slice  of  NVIDIA's  sales.
+- 7:19.0 (0.95)
+  - script: ENDS RISING? pitch +21% | SoftBank kept part of the money NVIDIA had paid up front, and NVIDIA kept its licence to use Arm's designs.
+  - heard:  SoftBank  kept  part  of  the  money  NVIDIA  had  paid  up  front  and  NVIDIA  kept  its  license  to  use  ARM's  designs.
+- 9:36.0 (0.95)
+  - script: RUSHED END? "Commission." 0.36s | To find out, we built our own chart from the reports NVIDIA files with the US Securities and Exchange Commission.
+  - heard:  To  find  out,  we  built  our  own  chart  from  the  report's  NVIDIA  files  with  the  US  Securities  and  Exchange  Commission.
+- 13:14.0 (0.95)
+  - script: UNCLEAR? data ENDS FLAT? pitch +0% | When data-centre customers finally came, NVIDIA's sales beat even its own forecast, and over nine years they grew 31 times.
+  - heard:  When  data  center  customers  finally  came,  NVIDIA's  sales  beat  even  its  own  forecast  and  over  nine  years  they  grew  31  times.
+- 10:09.9 (0.96)
+  - script: UNCLEAR? year | We also worked out, year by year, what share of sales came from data centres, and that line climbs almost to the top.
+  - heard:  We  also  worked  out  year  by  year  what  share  of  sales  came  from  data  centers  and  that  line  climbs  almost  to  the  top.
+- 5:23.7 (0.96)
+  - script: UNCLEAR? chips, parallel | It says that CUDA, launched in 2006, opened up its chips' parallel power, "paving the way for the emergence of modern AI".
+  - heard:  It  says  that  CUDA,  launched  in  2006,  opened  up  its  chips  parallel  power,  paving  the  way  for  the  emergence  of  modern  AI.
+- 4:29.8 (0.96)
+  - script: ENDS FLAT? pitch +0% | Then, in 2012, three researchers at the University of Toronto built a neural network, a program that learns to recognise images from examples.
+  - heard:  Then  in  2012,  three  researchers  at  the  University  of  Toronto  built  a  neural  network,  a  program  that  learns  to  recognize  images  from  examples.
+- 7:05.1 (0.97)
+  - script: UNCLEAR? designer | It agreed to buy the processor designer Arm from SoftBank, in a deal valued at 40 billion dollars.
+  - heard:  It  agreed  to  buy  the  processor  designer  ARM  from  SoftBank  in  a  deal  valued  at  $40  billion.  On
+- 1:48.8 (1.00)
+  - script: UNCLEAR? told ENDS RISING? pitch +21% | Years later, in 2023, Huang told graduates in Taipei, "Confronting our mistake and, with humility, asking for help saved NVIDIA".
+  - heard:  Years  later,  in  2023,  Huang  told  graduates  in  Taipei,  confronting  our  mistake  and,  with  humility,  asking  for  help,  saved  NVIDIA.
+- 5:08.5 (1.00)
+  - script: ENDS RISING? pitch +4% | AlexNet won that year's ImageNet contest.
+  - heard:  AlexNet  won  that  year's  ImageNet  contest.
+- 5:12.1 (1.00)
+  - script: ENDS RISING? pitch +5% | Its error rate was 15.3 percent, against 26.2 percent for the next best entry.
+  - heard:  Its  error  rate  was  15 .3 %  against  26 .2 %  for  the  next  best  entry.
+- 5:52.9 (1.00)
+  - script: ENDS RISING? pitch +41% | NVIDIA called it "the world's first deep learning supercomputer".
+  - heard:  NVIDIA  called  it  the  world's  first  deep  learning  supercomputer.
+- 6:52.3 (1.00)
+  - script: ENDS RISING? pitch +16% | Back in 2012, AlexNet had been too big for one graphics card, and its makers had split it across two.
+  - heard:  Back  in  2012,  AlexNet  had  been  too  big  for  one  graphics  card  and  its  makers  had  split  it  across  two.
+- 8:22.8 (1.00)
+  - script: ENDS RISING? pitch +22% | That machine was built around the H100, NVIDIA's new flagship chip.
+  - heard:  That  machine  was  built  around  the  H100  NVIDIA's  new  flagship  chip.
+- 9:58.9 (1.00)
+  - script: ENDS RISING? pitch +4% | NVIDIA now keeps more of each sale after the cost of making its chips.
+  - heard:  NVIDIA  now  keeps  more  of  each  sale  after  the  cost  of  making  its  chips,
+- 10:47.8 (1.00)
+  - script: ENDS RISING? pitch +11% | From fiscal 2017 to 2026, the money it spent on buybacks was about one and a half times its research bill.
+  - heard:  From  fiscal  2017  to  2026,  the  money  it  spent  on  buybacks  was  about  one  and  a  half  times  its  research  bill.
+- 11:33.6 (1.00)
+  - script: ENDS RISING? pitch +6% | NVIDIA has faced three years of shifting and expanding export rules, which limit who it can serve outside the United States.
+  - heard:  NVIDIA  has  faced  three  years  of  shifting  and  expanding  export  rules  which  limit  who  it  can  serve  outside  the  United  States.
+- 11:44.7 (1.00)
+  - script: ENDS RISING? pitch +17% | Over the long term, it warns, the harm will grow in several cases, among them if buyers turn to competitors or "if customers develop their own internal solution".
+  - heard:  Over  the  long  term,  it  warns,  the  harm  will  grow  in  several  cases,  among  them  if  buyers  turn  to  competitors  or  if  customers  develop  their  own  internal  solution.
+- 13:46.3 (1.00)
+  - script: ENDS RISING? pitch +12% | The second is the board's investigation, which no filing has yet put an end date on.
+  - heard:  The  second  is  the  board's  investigation  which  no  filing  has  yet  put  an  end  date  on.
+- 14:19.1 (1.00)
+  - script: ENDS RISING? pitch +5% | This video is for education only, not investment advice.
+  - heard:  This  video  is  for  education  only,  not  investment  advice.
+- 2:33.6 (1.00)
+  - script: UNCLEAR? graphics | In August 1999 came the GeForce 256, which NVIDIA called "the world's first GPU", short for graphics processing unit.
+  - heard:  In  August  1999  came  the  GeForce  256,  which  NVIDIA  called  the  world's  first  GPU,  short  for  graphics  processing  unit.
+- 2:57.1 (1.00)
+  - script: UNCLEAR? games | The chips were for a product Microsoft was still developing, the Xbox games console.
+  - heard:  The  chips  were  for  a  product  Microsoft  was  still  developing,  the  Xbox  games  console.
+- 3:03.0 (1.00)
+  - script: UNCLEAR? fiscal ENDS FLAT? pitch +1% | From fiscal 1999, the year NVIDIA listed, to fiscal 2003, its sales grew about 12 times, and the first bet, on games, had paid.
+  - heard:  From  fiscal  1999,  the  year  NVIDIA  listed,  to  fiscal  2003,  its  sales  grew  about  12  times  and  the  first  bet,  on  games,  had  paid.
+- 3:40.9 (1.00)
+  - script: UNCLEAR? write | NVIDIA said it let programmers, for the first time, write programs in the C language for its graphics chips.
+  - heard:  NVIDIA  said  it  let  programmers,  for  the  first  time,  write  programs  in  the  C  language  for  its  graphics  chips.
+- 8:08.2 (1.00)
+  - script: UNCLEAR? though, | In the same release, though, Huang said, "AI is at an inflection point", which means a turning point.
+  - heard:  In  the  same  release  though,  Huang  said,  AI  is  at  an  inflection  point,  which  means  a  turning  point.
+- 8:47.5 (1.00)
+  - script: UNCLEAR? sales | When the real figure came out on 23 August 2023, sales for those three months were 13.5 billion dollars.
+  - heard:  When  the  real  figure  came  out  on  23  August  2023,  sales  for  those  three  months  were  $13 .5  billion.
+- 10:28.1 (1.00)
+  - script: UNCLEAR? buying | Add up every year from fiscal 2017 to 2026, and NVIDIA spent 96.6 billion dollars buying back its own shares.
+  - heard:  Add  up  every  year  from  fiscal  2017  to  2026,  and  NVIDIA  spent  $96 .6  billion  buying  back  its  own  shares.
+- 12:02.1 (1.00)
+  - script: UNCLEAR? board | On 8 November 2026, NVIDIA's board began an independent investigation.
+  - heard:  On  8  November  2026,  NVIDIA's  board  began  an  independent  investigation.
+- 0:12.1 (1.00)
+  - script: ENDS FLAT? pitch -1% | Along the way, we'll do the sums ourselves, from NVIDIA's own filings.
+  - heard:  Along  the  way,  we'll  do  the  sums  ourselves  from  NVIDIA's  own  filings.
+- 1:02.6 (1.00)
+  - script: RUSHED END? "executive." 0.46s | From the first day, Huang ran the company as its chief executive.
+  - heard:  From  the  first  day,  Huang  ran  the  company  as  its  chief  executive.
+- 2:43.3 (1.00)
+  - script: RUSHED END? "customer." 0.32s | Then the company whose standard had won became a customer.
+  - heard:  Then,  the  company  whose  standard  had  won  became  a  customer.
+- 4:24.6 (1.00)
+  - script: RUSHED END? "profitability." 0.62s | Our shareholders were skeptical of CUDA and preferred we improve profitability".
+  - heard:  Our  shareholders  were  skeptical  of  CUDA  and  preferred  we  improve  profitability.
+- 4:47.3 (1.00)
+  - script: ENDS FLAT? pitch +0% | The team trained it on two NVIDIA graphics cards, and because the network was too big for one card, they split it across both.
+  - heard:  The  team  trained  it  on  two  NVIDIA  graphics  cards,  and  because  the  network  was  too  big  for  one  card,  they  split  it  across  both.
+- 5:44.0 (1.00)
+  - script: RUSHED END? "data." 0.26s | On 5 April 2016, NVIDIA unveiled the DGX-1, a machine for deep learning, the kind of AI that learns from large amounts of data.
+  - heard:  On  5  April  2016,  NVIDIA  unveiled  the  DGX -1,  a  machine  for  deep  learning,  the  kind  of  AI  that  learns  from  large  amounts  of  data.
+- 9:42.6 (1.00)
+  - script: ENDS FLAT? pitch -0% | It covers every fiscal year from 2017 to 2026.
+  - heard:  It  covers  every  fiscal  year  from  2017  to  2026.
+- 12:31.6 (1.00)
+  - script: ENDS FLAT? pitch +0% | Then, on 22 November 2026, NVIDIA's board voted unanimously to reinstate him.
+  - heard:  Then,  on  22  November  2026,  NVIDIA's  board  voted  unanimously  to  reinstate  him.

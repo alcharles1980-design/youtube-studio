@@ -15,6 +15,17 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Condition: if the beat list is under 15 a minute, the video is not ready for production.
 - The opening runs faster (13 Dec 2026): at least 25 changes a minute in the first 45 seconds, counting cuts,
   key-word punches and slammed phrases (R13).
+- Added 14 Dec 2026 (Albert, video 2's opening: "too less, too slow, not interesting, not captivating. It needs heavy user
+  engagement captivation."): pace is measured on the rendered video, not the plan: `pipeline/qa/pace_check.py` on every
+  opening test (25+ visible changes a minute, no stretch over 4 s without one) and on every full render (15+ a minute, no
+  stretch over 8 s). The opening is a fast montage, not one chart growing.
+- Added 14 Dec 2026 (process audit row 7): after sentences are joined for the voice (V13), re-plan the picture steps from
+  the word timings, not one step per sentence, so joining never slows the pictures.
+- Added 14 Dec 2026 (Albert, opening v3: "At 7 to 11 seconds the animation is too fast it doesnt let the view process it
+  the rest is good"; our reading: pace has a ceiling as well as a floor): a picture that carries a number or a comparison
+  holds about 2.5 s or more, long enough to read aloud. See `channel/SCRIPT_FLAWS.md` P27.
+  (Added 14 Dec 2026 (setup review): his v3 note is in full in `channel/SCRIPT_FLAWS.md` P27. The 2.5 s hold is checked by `NUMBER_HOLDS` in `visuals/hook_page.py` and `pipeline/qa/opening_check.py`; "8 seconds" above is the body's longest still, and the opening's longest gap is 4 s.)
+- (Dated addition, 20 Dec 2026 04:46 ET, Albert: "Yes raise the minimum to 30 / And tighten the 8 second limit down to 5".) Body: at least 30 picture changes a minute on the stricter count (a change moves 25%+ of the frame), and nothing still for more than 5 seconds; it replaces the 8 s line above for the body. Numbers live in pipeline/qa/pace_targets.json.
 
 ## R2 Hook: a huge number made concrete, then a twist, all in 30 seconds
 - By 0:10: one big number made concrete with a comparison people can feel ("$10.6 trillion, more than half a
@@ -38,6 +49,7 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
 - Gap rule: before scripting, Gemini watches the top 1-2 videos on the topic (research/video-notes/watchrun.py; since 14 Dec 2026: `pipeline/research/watch_notes.py`);
   list what they get wrong, leave out or rush. The script fixes at least two of them, and the video says so
   ("most videos skip this part").
+  (Added 14 Dec 2026, setup review: the old `watchrun` script under research/video-notes is gone; use `pipeline/research/watch_notes.py`, named in the same line.)
 
 ## R5 Fair on anything contested
 - If economists or courts disagree (common ownership, tariffs, private equity, inflation causes), say it is
@@ -57,6 +69,8 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   a board game for common ownership.
 - Chapter title cards (label logo style) between chapters.
 - The Analyst reacts at each twist, using one of the 15 numbered faces.
+- Added 14 Dec 2026 (Albert, video 2's opening): every chart is to scale, fully inside the frame and shows the comparison
+  the voice is making; never a bar that runs off the screen (P22).
 
 ## R8 Clean structure and ending
 - Sponsor or ad segments only after the first chapter, with a clear chapter break before and after.
@@ -94,6 +108,8 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   `pipeline/qa/cold_review_prompt.md`. Fix every REAL finding and save the review in `content/<video>/audits/`.
 - Every flaw Albert or a reviewer finds that is not on the list gets added, with its example, in the same session.
   Then the same mistake is caught automatically the next time.
+- (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ET: "Lets make a standing rule of 5 review rounds without my additional approval"): the limit is now **5 scored rounds**, then Albert decides, for every scored review (cold, viewer, pictures, opening): `max_fix_rounds` 5 in `ops/engine.json`. Rounds 4 and 5 run without asking him; from the sixth, `scripts/review.py launch` refuses without his word. Where this page says 3 rounds, read 5.)
+- (Dated line, 18 Dec 2026 20:12 ET (Albert, chat: "Change the rule you can do 7 rounds without my go ahead automatically"): the limit is now **7 scored rounds**, then Albert decides (`max_fix_rounds` 7). Rounds 6 and 7 run without asking him; from the eighth, `scripts/review.py launch` refuses without his word. This replaces the 5 above.)
 
 ## R12 The pictures are checked against the script after every change, then by a fresh reviewer (Albert, 12 Dec 2026)
 - After any script change, every on-screen word (captions, cards, stamps, chart labels, source lines, the hook page,
@@ -112,3 +128,95 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   falling, and the gaps follow the meaning (short when the next line continues the thought, longer at a turn).
 - Effects stay sparse and under the voice: a hit on the biggest numbers, a whoosh only where the story turns,
   nothing over sad or serious lines. Slammed key words appear as the phrase starts and leave before the scene cuts.
+- Added 14 Dec 2026 (Albert): "we need a smooth presentation, documentary style delivery that is natural and not AI".
+  The narrator tells one joined-up story: sentences lean on each other in the writing (F12), and in the voice a passage
+  that belongs together is read in one go, not sentence by sentence (V13). Albert's ear on the opening test decides.
+  (Added 14 Dec 2026 (setup review): his words are recorded in `content/2026-12-14-nvidia-jensen-huang/handoff/10-sweep-to-scriptwriter.md`, not in `memory/CORRECTIONS.md`. "Joined passages" (V13) is our trial, not his rule, until he says yes.)
+- Added 19 Dec 2026 (Albert, chat 04:28 ET; recorded with scripts/approve.py on the SpaceX video's status page, branch video/spacex-filings-story): joined passages (V13) are the STANDARD for every voice, hook and
+  body: "let's go ahead and do it, and I'll see how it comes out." / "It should be perfectly seamless". Every sentence join inside a passage is
+  measured (pitch jump and gap, listed in audits/), and a join a listener can hear is fixed before anything is sent to him.
+
+## R14 Every company story covers how it makes money now, its future plans and options, and its investments and partnerships (Albert, 18 Dec 2026)
+- Albert, chat 18 Dec 2026 20:14 ET: "Note an updated rule i also want the content to cover all the ways the businesses make money currently and future plans and options" / "Along with various investments and partnerships they have made" / "Update our template rules and checklists".
+- **Every way the business makes money today**: each revenue line or segment the filings report (what it sells, to whom, and its size in the latest
+  period), not only the biggest one. A line left out needs a written reason in outline.md (e.g. too small to matter, under 2% of sales).
+- **Future plans and options**: what the company says it will do next (products, capacity, markets, spending plans), each said as the company's
+  plan or claim with its date, never as a forecast of ours (no investment advice).
+- **Investments and partnerships**: the acquisitions, stakes, joint ventures, big contracts, leases and partners the filings name, each dated and
+  sourced; contested or unfinished ones said as such (R5).
+- Where it is checked: the claims ledger has a row for each item (source-researcher); the outline lists them and where each is told (story-editor);
+  the viewer test lists them and names any the ledger has that the script leaves out (an item left out without a reason = FIX FIRST).
+
+## R15 Every screen informs, and every number is explained for a viewer with no finance background (Albert, 19 Dec 2026, 17:52 ET)
+From Albert's notes on the SpaceX full video v1 (his exact words: memory/CORRECTIONS.md, 19 Dec 2026).
+- **Something to read on screen at every moment:** an infographic, a chart, a card with a figure and what it means, a labelled diagram. A drawn
+  scene alone is a backdrop, never the whole picture; it carries a card or chart within the first second.
+- **No blank document pages:** a page shown as a document carries the words that matter from it (a quote, a figure, a highlighted line), never
+  grey placeholder lines alone.
+- **Every number lands with context:** what it measures, compared with what, and why it matters to the story, in plain words, before or right
+  after it is said. A run of figures without a sentence that ties them together fails.
+- **Plain words for every term:** "building" says what is built; "investments" says in what; a time word ("months later") names its date.
+- **The benchmark is the NVIDIA full video v2:** its picture density and pace (about 26 changes a minute on the fixed pace check) are the bar.
+- Where it is checked: the scriptwriter's context check and the cold review (every number has its context); the art-director's checks
+  (infographic on every step, no blank page); the pace check on the pictures pack before filming; the pictures review.
+
+## R16 Every financial number is followed by its summary: what it means and why it matters (Albert, 19 Dec 2026, 18:01 ET; a standing rule for all videos)
+His exact words: memory/CORRECTIONS.md (19 Dec 2026, 18:01 ET).
+- After a financial figure (or a short run of related figures), the narration says in one plain sentence **what this means** and **why it is important**
+  to the story, for a viewer with no finance background. No figure is left without it.
+- On screen, the same summary appears as a short line on the card or chart (for example "MEANS: building costs more than the business earns").
+- Where it is checked: the scriptwriter's linters and the cold review (a financial number with no summary sentence next to it is REAL); the
+  pictures review (a figure card with no meaning line); R15 covers context, R16 the summary.
+
+## R17 Documentary pictures, not presentation slides: variety and a full frame (Albert, 20 Dec 2026, 03:55 ET; a standing rule for all videos)
+His exact words: memory/CORRECTIONS.md (20 Dec 2026, 03:55 ET). From his notes on SpaceX full video v2.
+- **No spare space:** every frame is filled edge to edge with relevant imagery. A card or chart sits ON a picture (a scene, a photo-style
+  image, a drawn diagram, a map), never on a bare background; a card is sized to its words, with no empty half.
+- **Documentary imagery:** relevant photo-style scenes, drawings, maps, archive-style documents and animated diagrams carry the story; cards
+  and charts are the captions on top, not the whole picture. Real people stay drawn (R8 and the house rules); scenes and objects may be
+  photo-style generated images (licensed for commercial use).
+- **Variety:** no picture type, card layout or motion repeats so often that it becomes a pattern. Mix full-frame scenes, maps, diagrams,
+  charts, document close-ups, counters and camera moves; the same layout may not run more than twice in a row, and no one layout or motion
+  may carry more than a quarter of the video.
+- **Pace comes from full screens:** a picture change is a new picture or a new movement inside a full frame, never one small card added to
+  an empty background (PILOT_LESSONS 110).
+- Where it is checked: frame-fill and variety checks on the pictures pack (pipeline/qa/frame_fill.py, pipeline/qa/variety_check.py, added
+  20 Dec 2026); the pictures review (a bare background, a half-empty card or a repeated pattern is REAL); Albert's watch.
+
+## R18 Documentary imagery: varied, moving, real; text that fits; made fast (Albert, 20 Dec 2026, 16:10 ET; a standing rule for all videos)
+His exact words: memory/CORRECTIONS.md (20 Dec 2026, notes on SpaceX v3 at 16:05 ET and "And I want this all set up as rules and strict checks accordingly"); the plan: memory/DECISIONS.md (20 Dec 2026, 16:08 ET).
+Research behind the lists: research/tools/2026-12-20_imagery_plan_research.md. **Every number is in `channel/imagery_targets.json`** (tune it there; the checks read it); allowed licences
+`channel/licences_allowed.yaml`; allowed models `channel/models_allowed.yaml`; file schemas `channel/SOURCES_YAML.md`.
+**Scope:** strict (a FAIL blocks) for videos dated 2026-12-21 or later and for every SpaceX render after v3 (opt-in: `scope.opt_in_videos`, or `R18: strict` in status.md, or `content/<folder>/visuals/imagery.json`);
+WARN only for older videos (`contract_check.r18_video`).
+- **R18a Unique pictures** (`unique_images.py`): no scene image used twice in a video; a new background at least every 6.0 s of narration; on average at least 4 distinct images a paragraph (FAIL under 3, WARN 3-4).
+- **R18b Real archive** (`archive_sources.py`): every archive item has a row in the video's `content/<folder>/visuals/sources.yaml` (url, title, author, licence, credit line, date fetched); its licence is in `licences_allowed.yaml`
+  (NASA / US-government public domain, CC0, Public Domain Mark, CC BY 4.0, CC BY 2.0; anything else FAILs until added there with a source); **CC BY-NC of any version is denied, and so is SpaceX's official Flickr**
+  (CC BY-NC 2.0, checked 20 Dec 2026); a picture on nasa.gov credited to SpaceX or another third party is not NASA public domain unless its own row carries its own allowed licence; credit NASA; a NASA logo or insignia is never used
+  as a picture and nothing may imply endorsement; every credit line appears in the package description; each chapter whose scenes carry a `real_subject` tag (rocket, Dragon, Starship, factory, launch, satellite ...) has at least 1 archive item.
+- **R18c Nothing static** (`motion_check.py`): every background has motion (parallax, a camera move or moving elements); no region of the picture holds still more than 2.0 s (frame-difference pass on the pack's probe film); a numeric hold card stays legal under the number-hold rule.
+- **R18d Layout variety** (`layout_variety.py`): at least 6 layout types a video from the named list (card, chart, map, timeline, document-zoom, split-screen, photo-wall, quote, full-bleed photo, clip); none over 20% of screen time; the same type at most 2 in a row.
+- **R18e Text fits** (`text_fit.py`): a build-time browser measurement of the built page: for every step each text box sits inside its container and no two text boxes intersect; the FAIL names the paragraph, the step and both texts.
+- **R18f AI video clips** (`clips_check.py`): at most 10 a video, only on scenes tagged `key_moment`, each with model, licence and cost recorded.
+- **R18g Models and spend** (`spend_check.py`): models only from `models_allowed.yaml` (Z-Image-Turbo, FLUX.2 klein 4B, FLUX.1-schnell, Qwen-Image-Edit-2511, Depth Anything V2 Small and 3 Small / Base, Wan 2.2 5B; denied by name: Depth Anything V2 Base / Large, FLUX.2 klein 9B and dev,
+  HunyuanVideo, LTX, SD3.5, Depth Pro); every GPU or cloud job has a row in `sessions/costs.csv`; FAIL when a run exceeds $3 or a video's total exceeds $5 unless Albert's word is recorded. Planning defaults (targets file): images about $1.0-1.3 a video on a100-large in 4 parallel jobs, Wan about $0.25 a clip, a render $0.05-0.20 on cpu-upgrade; avoid L4 (it waited up to 22 minutes).
+- **R18h Cloud render:** allowed on Hugging Face CPU Jobs split by chunk; the result must equal a local render's checks (the same `final_check`; `spend_check.py` reads the recorded result).
+- **R18i AI disclosure** (`ai_disclosure.py`): any realistic AI scene showing something that never happened, or altering a real event, sets `ai_disclosure: true` in the package (metadata.json) and the upload sheet carries the line telling Albert to tick YouTube's "altered or synthetic content" box; a video with such scenes or clips and no flag FAILs.
+- Where it is checked: `contract_check --stage render` (R18 lines), `scripts/precheck.py` (pictures and render stages), the pictures pack's map.md header (UNIQUE / ARCHIVE / MOTION / LAYOUT / TEXTFIT lines); the pictures review; Albert's watch.
+  Built as stubs so far (20 Dec 2026): the GPU image batch, depth pass and clip jobs, and `scripts/archive_fetch.py` (search only, downloads nothing).
+
+## R19 Visibly different pictures, about twice as many (Albert, 20 Dec 2026, 21:42 ET; a standing rule for all videos)
+His exact words: memory/CORRECTIONS.md (20 Dec 2026, the 21:42 ET note on image count and variety, option B and "increase the rule to 8 as a minimum"); the decision: memory/DECISIONS.md (20 Dec 2026, 21:42 ET).
+**Every number is in `channel/imagery_targets.json` under "r19"** (tune it there). R19 builds on R18 (it never replaces a part of it).
+**R18a raised (dated line, 20 Dec 2026 21:42 ET):** the per-paragraph target of R18a goes from 4 to 8 different images (`unique.per_paragraph_warn_below` = 8; the FAIL line of R18a stays at 3 for videos not under R19; for R19 videos R19a below is the FAIL).
+**Scope:** strict (a FAIL blocks) for videos dated 2026-12-21 or later and for any SpaceX version AFTER v4 (opt-in key `r19.scope.r19_from_version`: SpaceX folder "v5"; the video says its version in `content/<folder>/visuals/imagery.json` as `"version": "v5"`). SpaceX v4, which is rendering, and every older video get WARN only, never a FAIL
+(`imagery_plan.r19_video`; `contract_check.r19_video`). Opt in: `R19: strict` in status.md or `{"r19": "strict"}` in `content/<folder>/visuals/imagery.json`.
+- **R19a Count** (`unique_images.py`, the COUNT lines): at least 8 DIFFERENT images per paragraph on average and no paragraph under 6: FAIL; the target is 16 a paragraph (about 1,200 a video): WARN under 16. The pictures are shown through multi-image layouts (photo wall, split screen, collage,
+  picture-in-picture, a background change behind a card that stays), never by cutting faster: the front picture may not change sooner than 2.5 s after the last change (the number-hold rule of `pace_targets.json`; `pace_check.py` still binds).
+- **R19b Near-copies** (`near_copy.py`): a perceptual hash (pHash and dHash, 64 bits each, numpy and PIL) of every picture the video uses; FAIL when two are within 10 of 64 bits by either hash, naming both files and the times they are shown; a picture whose file is not on disk FAILs (strict: fetch it from the media manifest first).
+- **R19c Same scene** (`scene_similarity.py`): each picture is embedded with DINOv2 small (facebook/dinov2-small, Apache-2.0, in `channel/models_allowed.yaml`; CPU, or inside the GPU batch job; cached by image sha256 in `.cache/r19_embeddings`, untracked). FAIL when two pictures shown within 30 s of each other have cosine similarity above 0.85;
+  the pictures also cluster into scene types: at least 12 types, no type over 15% of the pictures. The thresholds are first values, NOT yet calibrated on real pictures (`r19.scene.calibration`). The real model runs only from the command line (`--embed`); tests inject vectors.
+- **R19d Shot kind** (`shot_kind.py`): the art-director labels every picture in the picture plan (framing wide|medium|close, place inside|outside, angle aerial|ground, kind photo|illustration|map|document|chart, tone warm|cool; `channel/SOURCES_YAML.md` "shots"); the same framing+kind at most 2 in a row;
+  each chapter uses at least 3 framings and 3 kinds; a missing label FAILs in strict scope.
+- Where it is checked: `contract_check --stage render` (NEARCOPY, SCENES, SHOTS lines; the COUNT is in the UNIQUE line), `scripts/precheck.py` (pictures and render stages), the pictures pack's map.md header (COUNT, NEARCOPY, SCENES, SHOTS lines after TEXTFIT); the pictures review; Albert's watch.
+  Cost note: option B's GPU time (about $5 a video) can take a video to about $8, above the $7.50 limit: flag it per video (`spend_check.py` still enforces the limit).

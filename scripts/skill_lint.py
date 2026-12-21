@@ -9,6 +9,8 @@ Checks every .claude/skills/<name>/SKILL.md:
 import re, sys
 from datetime import date, datetime
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clock import today as _today      # Albert's date (US Eastern), not the machine's
 
 ROOT = Path(__file__).resolve().parent.parent
 SK = ROOT / ".claude/skills"
@@ -28,7 +30,7 @@ for f in sorted(SK.glob("*/SKILL.md")):
     lv = meta.get("last_verified")
     if lv:
         try:
-            if (date.today() - datetime.strptime(lv, "%Y-%m-%d").date()).days > 60: warns.append(f"{name}: last_verified {lv} is over 60 days old. Re-run its test cases")
+            if (_today() - datetime.strptime(lv, "%Y-%m-%d").date()).days > 60: warns.append(f"{name}: last_verified {lv} is over 60 days old. Re-run its test cases")
         except ValueError: warns.append(f"{name}: bad last_verified '{lv}'")
     if text.count("\n") > 200: warns.append(f"{name}: {text.count(chr(10))} lines. Move detail into reference/")
     if "gotcha" not in text.lower(): warns.append(f"{name}: no Gotchas section")

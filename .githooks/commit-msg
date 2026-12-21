@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Git commit-msg. THIS RULE IS OURS (the setup review, 14 Dec 2026), NOT ALBERT'S: nobody asked for it in words; it is a guard we added against a
+# repeated mistake, and it can be removed with Albert's say (it is listed in integrations/SECRETS.md under "Switches that skip a check").
+# A commit that touches an owned content file says WHO made the change (post-mortem N8, 14 Dec 2026: the
+# orchestrator edited script.md, spec.py and claims.yaml itself eight times, against its own card, and nothing showed it).
+# Rule: any commit that touches content/*/script.md, content/*/claims.yaml or content/*/visuals/*.py carries a trailer line
+#   Agent: <name>
+# where <name> is a specialist in .claude/agents/ and is not showrunner, orchestrator or main (those coordinate; they do not write
+# these files: channel/TEAM.md lists the owners). Merge commits and reverts are exempt: they carry no new authorship. `git commit --no-verify` skips this hook, like the others.
+MSG="$1"
+[ -f "$MSG" ] || exit 0
+git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1 && exit 0
+git rev-parse -q --verify REVERT_HEAD >/dev/null 2>&1 && exit 0
+head -n 1 "$MSG" | grep -Eq '^(Merge |Revert ")' && exit 0
+OWNED=$(git diff --cached --name-only 2>/dev/null | grep -E '^content/[^/]+/(script\.md|claims\.yaml|visuals/([^/]+/)*[^/]+\.py)$')   # 19 Dec 2026: visuals/parts/*.py too
+[ -z "$OWNED" ] && exit 0
+NAME=$(grep -E '^Agent: *[A-Za-z0-9_-]+ *$' "$MSG" | tail -n 1 | sed -E 's/^Agent: *//; s/ *$//')
+if [ -z "$NAME" ]; then
+  echo "commit-msg: (our rule, 14 Dec 2026 - the setup review's, not Albert's) this commit touches files a specialist owns:" >&2; echo "$OWNED" | sed 's/^/  /' >&2
+  echo "Add a trailer line to the message, e.g.  Agent: scriptwriter   (owners: channel/TEAM.md; list: ls .claude/agents)." >&2; exit 1
+fi
+case "$NAME" in
+  showrunner|orchestrator|main) echo "commit-msg: 'Agent: $NAME' may not own script.md, claims.yaml or visuals/*.py. Hand the change to its owner (channel/TEAM.md) and name that agent." >&2; exit 1 ;;
+esac
+if [ -d .claude/agents ] && [ ! -f ".claude/agents/$NAME.md" ]; then
+  echo "commit-msg: 'Agent: $NAME' is not a specialist (no .claude/agents/$NAME.md). Names: $(ls .claude/agents | sed 's/\.md$//' | tr '\n' ' ')" >&2; exit 1
+fi
+exit 0

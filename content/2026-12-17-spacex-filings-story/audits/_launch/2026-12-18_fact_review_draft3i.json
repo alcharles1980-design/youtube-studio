@@ -1,0 +1,63 @@
+{
+  "kind": "fact",
+  "key": "fact_review",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3i",
+  "round": 7,
+  "scored_rounds_before": 6,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_review_draft3i.md",
+  "prompt": "pipeline/qa/fact_review_prompt.md",
+  "agent": "fact-checker",
+  "log_agent": "fact-checker",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 07465b618b90",
+    "Claims sha: 7b4e77857452",
+    "Revision: 7263f0a",
+    "Claims blob: 98019f3732a508a43bd7259fe987e7add1527e1a",
+    "Spoken sha: ea660711caa1",
+    "Screen sha: 4ab36934f413",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-18_fact_3i/content/2026-12-17-spacex-filings-story",
+  "script_sha": "07465b618b90",
+  "script_blob": "885dcbca58ab8b2cb55e93c4fc55a6eea8008880",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_fact_draft3i_round7.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_fact_draft3i_round7.txt",
+    "contract_script": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_contract_check_fact_draft3i_round7.txt",
+    "facts_check": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_facts_check_fact_draft3i_round7.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "7263f0a3c9862866be77b6cd438f3cc2137c73dc",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_fact_draft3i_round7.txt": [
+      "??",
+      "c62800b617835d18"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_contract_check_fact_draft3i_round7.txt": [
+      "??",
+      "f33e86cb44067f97"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_fact_draft3i_round7.txt": [
+      "??",
+      "a00c07b6e1a8d0bf"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_facts_check_fact_draft3i_round7.txt": [
+      "??",
+      "0d06172473b0afd2"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/_launch/old_script_ca9552ed4b.md": [
+      "??",
+      "75434a332fba0152"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-18 18:45 ET",
+  "state": "rejected",
+  "albert_word": null,
+  "why": "the report is not complete: \"Findings: 1\" but the Findings section holds 7 numbered finding(s). The required headings are in pipeline/qa/report_headings.json."
+}

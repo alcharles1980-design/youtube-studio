@@ -84,3 +84,8 @@ beats change.
   big number, said by 0:03. Blueprint version unchanged (1): no beat changed.
 - **Next: step 5** on our own company-story videos (`structure_study.py ours` after each is published); about five before
   any grade moves.
+- **After merging main (21 Dec):** main had added two SpaceX breakouts coded by one coder only (18 Dec, the SpaceX video's
+  research). `findings_A.md` (9 against 11, two coders) is kept as the basis of the step 4 lines; re-running
+  `compare A` now gives 11 against 11 with the same direction (big-number hook 7/11 against 3/10, first number 3 s against
+  6 s, question 24 s against 30 s, roadmap 4/11 against 1/11, chapters 5 against 4). A second coder on those two rows would
+  let `compare A --write` replace the file.

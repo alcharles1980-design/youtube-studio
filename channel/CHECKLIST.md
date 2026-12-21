@@ -3,6 +3,12 @@
 Source: research/2026-12-11_faceless-finance-study.md and the Claude Doc
 https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video goes out; add lessons after each video.
 
+## Albert's word on a status box (15 Dec 2026)
+- [ ] One written form, for every box of his, in every `status.md`: `**Albert (D Mon YYYY):** "his words"` (his own words in straight or curly quotes; the date like `14 Dec 2026`). Only that ticks his box or closes gate 4 on his say-so; `python3 scripts/engine.py check` and `contract_check.py` (GATE-4) both read exactly this form. Pending notes ("Waiting for Albert to say ...", "Albert's yes pending", "Ask Albert for his yes ...", "(asked <date>)") are not his word, and a `[~]` reason of "not", "later", "pending", "undecided", "tbd" or "todo" alone is not a reason.
+
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+(Dated line, 14 Dec 2026 ET (setup review): the heading above says 15 Dec 2026; that rule was written on the evening of 14 Dec 2026 ET. See `channel/QUALITY_STANDARD.md` section 2, "Dates".)
+
 ## Topic
 - [ ] Answers one money question a normal person has, or explains a big name in the news
 - [ ] Fits one of the nine winning formats (explain it simply, "if you don't understand X", the real math, what's happening now,
@@ -28,6 +34,7 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 
 ## Structure
 - [ ] Every box in the structure checklist at the end of channel/STRUCTURE.md
+- R14 -> cover all revenue lines, future plans, investments and partnerships (RULES)
 
 ## Rules (channel/RULES.md, from the top videos, 12 Dec 2026)
 - [ ] R1 Visual beat list written: at least 15 beats a minute (25+ in the opening 45 s); no static shot over 8 s
@@ -41,10 +48,11 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] R8 No sponsor before chapter 1; no abrupt ending
 - [ ] R9 Facts from primary sources only; nothing reused from other videos
 - [ ] R10 Narration sounds like one person talking: ai_tells.py R10 FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS and KNOWN-WRONG empty; every other flag read aloud; script read aloud as one passage
-- [ ] R13 Punchy but flowing: livelier takes picked together (pick_takes.py), gaps by meaning, speed-up at most 4%, key-word punches, sparse effects, no wrong numbers in the listen-back; the opening is tested on its own first
-- [ ] R12 After every script change: every caption, card, chart label and source checked against its sentence; check stills of every scene reviewed against SCRIPT_FLAWS.md section E and by a fresh agent (pipeline/qa/visual_review_prompt.md); every named person drawn and labelled correctly; REAL findings fixed and re-shot
+- [ ] R13 -> punchy but flowing: takes picked together, gaps by meaning, effects sparse (RULES)
+- [ ] R12 -> after every script change, every caption, card and chart checked against its sentence (RULES)
 - [ ] Story outline (outline.md) reviewed before the script; script cold-review scorecard 85+ with fact integrity PASS; fact_diff.py after every rewrite shows only intended changes
 - [ ] R11 Checked against channel/SCRIPT_FLAWS.md; cold review by a fresh agent (pipeline/qa/cold_review_prompt.md) saved in audits/; every REAL finding fixed; new flaws added to the list
+  (Added 14 Dec 2026 (setup review): at most 3 scored rounds, then Albert decides; `python3 scripts/review.py launch` refuses the fourth without his word in the one written form.)
 
 ## Packaging (gate 1 and gate 11, channel/PACKAGING.md)
 - [ ] Title A (Albert approved) and B from the research, both title.py 85+; thumbnail words 2-4 with the person's name on both, nothing else repeated from the paired title
@@ -58,20 +66,31 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] `pipeline/qa/safety_check.py` 0 FAIL, every WARN answered: no advice, no promised returns, the narrator never an "expert", accusation words match the record, not made for kids, thumbnail numbers in the script
 - [ ] Fresh-agent compliance review (`pipeline/qa/compliance_review_prompt.md`): "Clear to publish"
 
-## Before the render (gate 7b)
-- [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
-- [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
-
-## After the render (gates 10b-10d, 13 Dec 2026)
-- [ ] final_check.py on the master: no held picture running into a chapter start (HIGH), holds of 8 s+ (MEDIUM) answered, no frozen picture over 6 s while the voice talks, no black, no dead air, audio and video the same length, loudness -17 to -12 LUFS
-- [ ] qa_report.py: one report in audits/ with no open CRITICAL or HIGH; it goes to Albert with the video
-- [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6, or the reason written in status.md
-
-## First 30 seconds (RULES R2)
+## First 30 seconds: the opening test (RULES R2; done straight after gate 4, before the body pictures and voice: PRODUCTION_PROCESS Phase 2b, status.md section 4b)
+- [ ] `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS, the contact sheet looked at and the piece listened to, BEFORE Albert sees it; his yes on the opening comes before any body work
+- [ ] Not too fast either: a picture carrying a number or comparison holds ~2.5 s+ (P27, Albert 14 Dec 2026)
+  (P27 -> a picture with a number or comparison holds about 2.5 s or more (opening_check); our reading, not his number)
+- [ ] `pipeline/qa/pace_check.py opening-test.mp4 --opening` PASS: 25+ visible changes a minute, no 4 s stretch without one; a fast montage that captivates (P26, Albert 14 Dec 2026)
+  (P26 -> the opening is a fast montage, 25+ visible changes a minute (pre_albert); his words are in memory/CORRECTIONS.md)
 - [ ] Opens on a big number made concrete by 0:10, a surprise or a short story; twist and question by 0:30
 - [ ] Says why it matters to the viewer's own money
 - [ ] Says what the video will answer ("three reasons")
 - [ ] One line of credibility: who is talking or where the numbers come from
+
+## Before the render (gate 7b)
+- [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
+- [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
+- [ ] PILOT_LESSONS 71 -> run plan_holds.py on the plan before any filming: 0 FAIL, each WARN answered (contract_check)
+  (Corrected 17 Dec 2026, agent audit: replaces the older "no picture 8 s+ into a chapter break" wording (archived 17 Dec, channel/archive/2026-12-17_consolidation.md): `plan_holds.py` now FAILs at 4.5 s into a chapter break and WARNs at 3.5 s. Every hold number of every page and tool: `channel/AGENT_STANDARDS.md` section 3a.)
+- [ ] PILOT_LESSONS 70 -> one render per work folder; stop it with render_video.py --stop WORK (test_pipeline_render_guard)
+- [ ] PILOT_LESSONS 72 -> no notes-only edit to script.md between the last review and the full render (no check)
+
+## After the render (gates 10b-10d, 13 Dec 2026)
+- [ ] final_check.py on the master: no held picture running into a chapter start (HIGH), holds of 8 s+ (MEDIUM) answered, no frozen picture over 6 s while the voice talks, no black, no dead air, audio and video the same length, loudness -17 to -12 LUFS
+- [ ] qa_report.py: one report in audits/ with no open CRITICAL or HIGH; it goes to Albert with the video
+- [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS, then stills looked at and the cut listened to, BEFORE it is sent to Albert
+  (Added 17 Dec 2026, agent audit: it is sent only by the showrunner through `python3 scripts/deliver.py content/<folder> --file F --name full-vN-...`, which uploads it, lists it in media.json, runs pre_albert and refuses on a FAIL. The main chat ticks each status box from the stage's handoff note as the work happens.)
+- [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6, or the reason written in status.md
 
 ## Body
 - [ ] Delivers points in the order promised, each with one picture or chart
@@ -81,13 +100,65 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] One or two light jokes
 - [ ] No "wait for the end" teasing
 - [ ] Long videos 12-16 minutes (or the blueprint's range), nothing padded
+  (Dated line, 15 Dec 2026 ET (setup review): this page says 12-16, `channel/CONTENT_GUIDE.md` says 11-17; no saved word of Albert's gives 11-17. See `channel/CONTENT_GUIDE.md` section 5.)
 
 ## Look and sound
 - [ ] Simple, clean 2D animation and charts in our house style
 - [ ] Lively but natural voice: sounds like one person telling a story, never rushed (R13)
+- [ ] Documentary delivery, joined up and natural, not AI (Albert, 14 Dec 2026): passages read in one go, no pitch reset at
+  each sentence join (V13); each line says a fact once (one date per line, F29)
+  (V13 -> passages read in one go is our trial, not his rule yet (join_check); his words: handoff/10-sweep-to-scriptwriter.md)
+  (Added 19 Dec 2026: Albert made joined passages the STANDARD, "It should be perfectly seamless" (RULES R13, dated line); the trial wording above is history.)
+- [ ] Every chart to scale, inside the frame with headroom, making the voice's comparison (P22); no card clipped at an edge
+  (P23); no placeholder or colour change on a number card (P25); real people from the approved reference drawings (P24)
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
-- [ ] Every chapter opens with a line that bridges from the last one (M19); seam sheets at each break (seam_stills.py): a clean cut, the last second ends on something new (P20, P21)
-- [ ] Every list of three or more read aloud: each item joined, none sounds like a new sentence (F26); one name per company in a sentence (M16); actions given to who does them (M17)
+- [ ] PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop)
+- [ ] PILOT_LESSONS 73 -> joined body voice: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools)
+- [ ] V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check)
+- [ ] PILOT_LESSONS 77 -> body listen-back saved in audits/; every flagged name, product name or date listened to in full (listen_check)
+- [ ] PILOT_LESSONS 74 -> a render made while his rounds decision is open is written as that fact; never answer the ask (no check)
+- [ ] V14, PILOT_LESSONS 78 -> dates and known names proven by the close listen, never by Whisper small (test_pipeline_close_listen)
+- [ ] PILOT_LESSONS 79 -> both body listen reports saved in audits/, stamped with the current body_sentences.json (contract_check)
+- [ ] PILOT_LESSONS 80 -> retake a few passages with retake_passages.py subset and swap; keep every pick folder on Hugging Face (test_pipeline_retake)
+- [ ] PILOT_LESSONS 81 -> his note times are VIDEO times: map them with at_time.py (at_time)
+- [ ] PILOT_LESSONS 82 -> no drawn frame shows at a scene start or on a cover (border_check)
+- [ ] PILOT_LESSONS 83 -> picture notes match the screens before a viewer test (note_screen)
+- [ ] PILOT_LESSONS 84 -> his accept on the rounds box lets the voice stage move (no check)
+- [ ] PILOT_LESSONS 85 -> a hold fix draws above any cover; the seam check proves it (seam_stills)
+- [ ] PILOT_LESSONS 86 -> 6 GB free before a render or pack (no check)
+- [ ] PILOT_LESSONS 87 -> a rounds word goes on the box of its kind (no check)
+- [ ] PILOT_LESSONS 88 -> pace checked on the pack before filming (no check)
+- [ ] PILOT_LESSONS 89 -> something to read on every screen, no blank pages (info_check)
+- [ ] PILOT_LESSONS 90 -> every number with its context, in plain words (no check)
+- [ ] PILOT_LESSONS 91 -> picture pace at the NVIDIA bar, checked on the pack (no check)
+- [ ] PILOT_LESSONS 92 -> nothing written into a video folder while its review runs (no check)
+- [ ] PILOT_LESSONS 93 -> every figure names its period when chapters share a business (no check)
+- [ ] PILOT_LESSONS 94 -> every plain-word gloss has a ledger row and source (no check)
+- [ ] PILOT_LESSONS 95 -> the Sources section is rebuilt with every draft (no check)
+- [ ] PILOT_LESSONS 96 -> no earlier verdict in what a fresh reviewer reads (no check)
+- [ ] PILOT_LESSONS 97 -> pictures start only on a script Albert accepted (test_script_accepted)
+- [ ] PILOT_LESSONS 98 -> no overlay over text, edges, Analyst or charts (overlay_overlap)
+- [ ] PILOT_LESSONS 99 -> pack refuses stale lines.json (pictures_pack)
+- [ ] PILOT_LESSONS 100 -> every fix sentence quotes its source line first (fix_quotes)
+- [ ] PILOT_LESSONS 101 -> flat stamps use r=-0.1 (no check)
+- [ ] PILOT_LESSONS 102 -> no digits in panel or card ids (card_sources)
+- [ ] PILOT_LESSONS 103 -> repeat short answers recorded with --again (approve)
+- [ ] PILOT_LESSONS 104 -> each REAL review class becomes a check before next round (no check)
+- [ ] PILOT_LESSONS 105 -> card source line comes from its claims rows (card_sources)
+- [ ] PILOT_LESSONS 106 -> filing-page highlights are word for word from the source (docpage_quotes)
+- [ ] PILOT_LESSONS 107 -> after any card change, run a fresh fact review by hand (no check)
+- [ ] PILOT_LESSONS 108 -> renders run in the foreground through render_fg.sh (test_render_fg)
+- [ ] PILOT_LESSONS 109 -> content fills the frame, no half-empty cards (frame_fill)
+- [ ] PILOT_LESSONS 110 -> pace from full screens, not one card at a time (pace_check)
+- [ ] PILOT_LESSONS 111 -> event scenes only where the words name that event (scene_events)
+- [ ] PILOT_LESSONS 112 -> backup scenes subjectless and fixed per stage; scene map read (scene_events)
+- [ ] PILOT_LESSONS 113 -> scenes and families counted: generic <=25%, one scene <=3x (variety_check)
+- [ ] PILOT_LESSONS 114 -> no scene before its year, no plan shown as done (scene_events)
+- [ ] PILOT_LESSONS 115 -> the pack copy holds every visuals data file (test_pack_copy)
+- [ ] R16 -> every financial number followed by what it means and why it matters (no check)
+- [ ] R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
+- [ ] M19 -> every chapter opens with a line bridging from the last (final_check); P20, P21 -> clean cut at each seam, last second ends on something new (contract_check)
+- [ ] F26, M16, M17 -> lists read aloud joined; one name per company; actions given to who does them (no check)
 - [ ] No music until Albert picks a licensed track (QUALITY_STANDARD section 1, item 8); then quiet under the voice
 - [ ] AI disclosure box ticked if realistic AI footage is used
 
@@ -106,3 +177,28 @@ https://claude.ai/artifact/AAjTiBRz7xBHWovSEMACUU. Tick every box before a video
 - [ ] One clear series name and look, so videos are recognised
 - [ ] No investment advice, ever: explain, never tell people what to buy
 - [ ] R10: `python pipeline/qa/ai_tells.py script.md` shows no "R10 FRAGMENTS" (narration sounds like a person, not headlines)
+
+## Speed-up tools (added 20 Dec 2026, PILOT_LESSONS 116-119; Albert 15:41 ET)
+- [ ] PILOT_LESSONS 116 -> stills and a 2-minute sample sent to Albert before any full render (preview)
+- [ ] PILOT_LESSONS 117: a look at the whole film is a draft (`render_video.py ... --draft`, 720p, own folder and cache), never a second 1080p render
+- [ ] PILOT_LESSONS 118: `python3 scripts/precheck.py content/<folder> --stage <script|pictures|render>` PASS before `scripts/review.py launch` (it refuses without the stamp)
+- [ ] PILOT_LESSONS 119: low on disk: `python3 scripts/media_prune.py clean` (dry run) and, when its list is right, `--apply`; only verified-on-Hugging-Face files go
+
+## Documentary imagery, R18 (added 20 Dec 2026, PILOT_LESSONS 150-156; Albert 16:10 ET)
+- [ ] R18a -> no scene image used twice, a new background at least every 6 s, 4+ distinct images a paragraph (unique_images)
+- [ ] R18b -> every archive item has a visuals/sources.yaml row with an allowed licence and its credit line in the description; no NASA logo; at least 1 archive item in each real-subject chapter (archive_sources)
+- [ ] R18c -> every background moves; no region still over 2 s (motion_check)
+- [ ] R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in a row (layout_variety)
+- [ ] R18e -> every text box inside its container and clear of other text, measured on the built page (text_fit)
+- [ ] R18f/g/h -> at most 10 AI clips, key moments only; models from models_allowed.yaml; every job in sessions/costs.csv; $3 a run, $5 a video; a cloud render passes the same final_check (clips_check, spend_check)
+- [ ] R18i -> a realistic AI scene or clip: ai_disclosure true in metadata.json and the altered-content line in UPLOAD.md (ai_disclosure)
+- [ ] PILOT_LESSONS 170 -> no pictures, video or audio in git; media goes to Hugging Face (test_hooks)
+- [ ] PILOT_LESSONS 171 -> under 6 GB free, ship and render stop at once and name what to clear (test_ship_fast)
+- [ ] PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast)
+
+## Visibly different pictures, R19 (added 20 Dec 2026, PILOT_LESSONS 180-183; Albert 21:42 ET)
+- [ ] PILOT_LESSONS 180 -> 8+ different images a paragraph, no near-copies (near_copy)
+- [ ] PILOT_LESSONS 181 -> different scenes, not one scene re-drawn: embeddings checked (scene_similarity)
+- [ ] PILOT_LESSONS 182 -> every picture labelled; framing and kind rotate (shot_kind)
+- [ ] PILOT_LESSONS 183 -> R19 strict from 2026-12-21 and SpaceX v5 only; v4 gets WARN (test_r19_count)
+- [ ] PILOT_LESSONS 184 -> spend counts actual job costs once; his approved amount is the cap (spend_check)

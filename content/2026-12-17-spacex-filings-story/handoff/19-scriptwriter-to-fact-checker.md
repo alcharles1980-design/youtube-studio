@@ -1,0 +1,10 @@
+# Handoff: scriptwriter to fact-checker (18 Dec 2026, draft 3j)
+
+1. **Done:** draft 3j = draft 3i with one sentence in chapter 4 moved to the past and limited to 2025 (fact review audits/2026-12-18_fact_review_draft3i.md, 1 REAL: c132's source, the June 2026 prospectus, describes the business up to 2025). "Its sales come from advertising on X, ..." -> "That year, its sales came from advertising on X, and from subscriptions, data deals and access to its Grok AI models." The chapter 4 Sources quote now matches it. "That year" means 2025: the line before says "in the last of those years" (2023 to 2025), and the next sentence says "in 2025". The showrunner's example, "In 2025, ...", was not used: contract_check gave 2 FAIL, because no row's `says` holds that "2025" (claims.yaml belongs to the source-researcher). It would also have said 2025 in two sentences in a row. The title line and draft line say 3j. Nothing else changed. Copy: drafts/script_draft3j.md.
+2. **Checks run:** contract_check --stage script: 0 FAIL, 10 WARN, the same as 3i (audits/2026-12-18_scriptwriter_contract_check_draft3j.txt). ai_tells: exit 0, SAME FACT TWICE and KNOWN-WRONG empty (audits/2026-12-18_scriptwriter_ai_tells_draft3j.txt). say.py --check: exit 0 (audits/2026-12-18_scriptwriter_say_check_draft3j.txt). fact_diff 3i -> 3j: 0 gone, 0 new; only the chapter 4 Sources line changed, as intended; the 2 WARNs are old change-log lines (audits/2026-12-18_scriptwriter_fact_diff_draft3i_to_draft3j.txt).
+3. **Open doubts:** "Grok" has never been voiced. Before the voice stage, voice a test line or add a respelling (carried over from 3i). c132's `says` list is still empty.
+4. **For the next stage:** the fact-checker re-checks the chapter 4 sentence against c132.
+5. **Definition of done met:** yes. The length is unchanged, every linter is clean, and the change is listed here.
+6. **Suggestion:** none.
+
+Boxes for the showrunner (evidence): script draft 3j written (script.md, drafts/script_draft3j.md); linters clean (the four audits above).

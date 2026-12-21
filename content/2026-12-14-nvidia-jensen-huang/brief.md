@@ -1,7 +1,20 @@
-# Brief: NVIDIA and Jensen Huang (working title "How Jensen Huang Turned $40,000 Into NVIDIA")
+# Brief: Jensen Huang's Three Bets: How NVIDIA Grew 31 Times
 
-Drafted 14 Dec 2026 by the scout, **before Albert chooses an angle**. The text below is for the recommended option (a);
-options (b) and (c) are at the end. Nothing here is approved.
+Drafted 14 Dec 2026 by the scout. **Approved by Albert on 14 Dec 2026: "Angle A / Title A".** The text below is option (a).
+The first working title ("How Jensen Huang Turned $40,000 Into NVIDIA") is dropped: no primary source for the $40,000
+was found (press only, and other press says $200), so it is not in the ledger and may not be said.
+
+## Albert's direction for this video (14 Dec 2026, his words)
+- "We have enough research on structure to proceed we must make the content useful, insightful, captivating and
+  engaging all whilst telling a powerful story"
+- "Also we need context of how it all began, key moments and milestones, set backs and achievements we need specific key
+  details and points all told as a documentary style story"
+- Chapter 6 (asked 14 Dec 2026 whether to keep the one neutral line saying what NVIDIA's filing says the board's
+  investigation concerns, or leave the subject out): "Keep that line". Our reading: the line stays as the outline has it
+  (once, neutral, nobody named but Huang, with its status words); nothing more is added to it.
+What that asks of every stage: a documentary told in order of events, opening on how it began; each key moment, milestone,
+setback and achievement given its date, its names and its number from the ledger (`claims.yaml`; the dated timeline with
+row ids is in `handoff/02-source-researcher-to-story-editor.md`); one story with a spine, not a list of facts.
 
 - **Type and blueprint:** A company story · `channel/blueprints/1-company-stories.md`, **version 1** (Evidence block read: grade D, two hit videos, no ordinary ones; open questions: does opening on today and rewinding hold better than telling it in order; does the money-in, money-out picture keep viewers past 2:00). The founder chapters borrow `channel/blueprints/2-famous-investors.md`, version 1 (grade D; its open question: is a founder story held by the person's first bet or by today's number). Rows for this type in `channel/EVIDENCE.md` read: every beat is grade D, so one reasoned change is allowed (ours: a "what the filings say and do not say" chapter).
 - **Format:** Long (16:9), 13-16 min.
@@ -11,7 +24,11 @@ options (b) and (c) are at the end. Nothing here is approved.
 **After watching, the viewer can explain:**
 1. What NVIDIA sells and who pays for it, and how its money moved from video-game cards to data-centre chips (from its own filed figures).
 2. What the three bets were (graphics chips, CUDA, data centres), what the filed figures show after each, and why the company's profit grew faster than its sales.
-3. What happened to the company's leadership in November 2026, what NVIDIA's own filings say and do not say, and which two dated things will show what happens next.
+3. What happened to the company's leadership in November 2026, what NVIDIA's own filings say and do not say, and which two things will show what happens next (one has a date, the year-end; the other, the board's investigation, has none in any filing).
+   (Showrunner, 14 Dec 2026, our reading while Albert was away: the filings give one date, the end of fiscal 2027 on
+   31 January 2027, and one open item with no date, the board's investigation; the script names both as the two things
+   to watch. The viewer test asked for this.) (Showrunner, 14 Dec 2026, later: the promise line itself said "two dated
+   things", which no filing supports; reworded to match the facts, after the viewer test of draft 5d marked it partly taught.)
 
 - **Why now / evidence it works:** `research/research.md`. NVIDIA is the second most searched company we checked (13 Dec; not refreshed tonight, Google blocked it); "nvidia" GO (7 videos over 500K), "nvidia history" NEW ANGLE ONLY (9 over 500K, top 5.10M); 29 of the 106 videos studied tonight have over 500K views. Closest drawn rivals: Crayon ELI5 2.57M (8.0x), CEOzoned history 1.54M (19x). The news itself is heavily watched (Guardian's hearing clip 27x), which raises demand and risk together.
 - **Original angle (what we add that others don't):** every number from the company's own filings, dated, with the segment shift shown; the mechanism of the money; one calm chapter that reads the filings on November 2026 and says what is decided and what is not. No personal-life framing.
@@ -20,7 +37,7 @@ options (b) and (c) are at the end. Nothing here is approved.
 - **Our own research (optional):** not a trading-lab result: the lab's work is price research and prices are not shown. A small study of our own would add more: **"the data-centre share of NVIDIA's sales, year by year"** from the 10-Ks' market-platform notes (public filings; a hand extraction), pre-registered in `research/study.md` (`templates/video_study.md`) before any number is looked at and re-run by a second agent. It would turn a claim ("gaming to AI") into a measured line. Optional; ask Albert.
 - **Two things the top videos got wrong, skipped or rushed (R4; unconfirmed until the notes arrive):** (1) old numbers: the big videos' last figures are from the ChatGPT years, ours run to the October 2026 quarter; (2) the mechanism: none of the top titles shows how the money moved, we do (segment shift). Also: (3) no calm reading of the documents; (4) no fair other side.
 - **Realistic AI footage?** no (drawn).
-- **Budget:** $ to be set after Albert's choice; this research cost nothing (our own tools; no paid connector calls).
+- **Budget:** $5 for the video (the engine's limit, `ops/engine.json`); the research cost nothing (our own tools; no paid connector calls).
 
 ## Facts to check before any use (leads, not facts)
 | Fact / number | Source |

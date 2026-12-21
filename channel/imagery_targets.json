@@ -1,0 +1,258 @@
+{
+ "note": "The ONE place every R18 number lives (Albert, 20 Dec 2026, 16:10 ET: 'rules, standards, checklists and test embedded'; 16:08 ET plan). Every pipeline/qa R18 check, the pictures pack and contract_check read it; tune a number HERE and nowhere else. The values are drafts of the 20 Dec 2026 plan: Albert tunes them.",
+ "scope": {
+  "strict_from": "2026-12-21",
+  "strict_note": "A video whose folder date is on or after strict_from is judged strictly (FAIL). Any other video listed in opt_in_videos is too (SpaceX: every render after v3). A video can also opt in itself with the line 'R18: strict' in its status.md or {\"r18\": \"strict\"} in visuals/imagery.json. Every other video: WARN only.",
+  "opt_in_videos": [
+   "2026-12-17-spacex-filings-story"
+  ]
+ },
+ "unique": {
+  "max_uses_per_image": 1,
+  "exempt_images": [
+   "paper"
+  ],
+  "max_gap_s": 6.0,
+  "per_paragraph_fail_below": 3.0,
+  "per_paragraph_warn_below": 8.0,
+  "raised_20261220": "R18a's per-paragraph target raised from 4 to 8 (Albert, 20 Dec 2026 21:42 ET: 'increase the rule to 8 as a minimum'; R19a). Under 8 is a WARN for older videos and SpaceX v4; a FAIL (r19.count) for strict R19 videos."
+ },
+ "archive": {
+  "required_fields": [
+   "id",
+   "url",
+   "title",
+   "author",
+   "licence",
+   "credit_line",
+   "date_fetched"
+  ],
+  "forbidden_title_words": [
+   "logo",
+   "insignia",
+   "meatball",
+   "worm",
+   "emblem",
+   "seal"
+  ],
+  "forbidden_kinds": [
+   "logo",
+   "insignia"
+  ],
+  "min_items_per_real_subject_chapter": 1,
+  "real_subjects": [
+   "rocket",
+   "dragon",
+   "starship",
+   "factory",
+   "launch",
+   "satellite",
+   "capsule",
+   "booster",
+   "pad",
+   "station",
+   "spacecraft",
+   "engine",
+   "tower"
+  ]
+ },
+ "motion": {
+  "max_still_region_s": 2.0,
+  "min_region_share": 0.1,
+  "block_px": 8,
+  "diff_threshold": 4.0,
+  "sample_fps": 5,
+  "motion_kinds": [
+   "parallax",
+   "camera",
+   "elements"
+  ],
+  "exempt_background_prefixes": [
+   "ch_",
+   "cv_"
+  ],
+  "exempt_note": "a numeric hold card (a chart or figure card) stays legal under the existing number-hold rule (pace_targets.json number_hold_min_s)"
+ },
+ "layout": {
+  "named_types": [
+   "card",
+   "chart",
+   "map",
+   "timeline",
+   "document-zoom",
+   "split-screen",
+   "photo-wall",
+   "quote",
+   "full-bleed photo",
+   "clip"
+  ],
+  "min_types": 6,
+  "max_share": 0.2,
+  "max_run": 2,
+  "aliases": {
+   "panel:doc": "document-zoom",
+   "panel:cols": "split-screen",
+   "panel:split": "split-screen",
+   "panel:flow": "timeline",
+   "panel:timeline": "timeline",
+   "panel:table": "chart",
+   "panel:rows": "card",
+   "panel:tiles": "photo-wall",
+   "panel:banner": "card",
+   "panel:bignum": "card",
+   "chart": "chart",
+   "scene": "full-bleed photo",
+   "paper": "card",
+   "scene+card": "card",
+   "scene+quote": "quote",
+   "scene+split2": "split-screen",
+   "scene+bars": "chart",
+   "scene+pie": "chart",
+   "scene+blocks": "chart",
+   "scene+tag": "full-bleed photo",
+   "scene+stamp": "full-bleed photo",
+   "scene+name": "full-bleed photo",
+   "scene+kin": "full-bleed photo",
+   "scene+note": "full-bleed photo",
+   "scene+face": "full-bleed photo",
+   "paper+card": "card",
+   "paper+quote": "quote"
+  }
+ },
+ "textfit": {
+  "tolerance_px": 2,
+  "min_overlap_px2": 16,
+  "step_sample_points": [
+   0.6,
+   0.95
+  ],
+  "text_tags": [
+   "div",
+   "span",
+   "p",
+   "b",
+   "i",
+   "h1",
+   "h2",
+   "h3",
+   "li",
+   "td",
+   "text",
+   "tspan"
+  ]
+ },
+ "clips": {
+  "max_per_video": 10,
+  "required_fields": [
+   "id",
+   "scene",
+   "model",
+   "licence",
+   "cost_usd"
+  ],
+  "scene_tag": "key_moment"
+ },
+ "spend": {
+  "max_run_usd": 3.0,
+  "max_video_usd": 7.5,
+  "costs_csv": "sessions/costs.csv",
+  "defaults": {
+   "note": "planning defaults (research/tools/2026-12-20_imagery_plan_research.md section 5, basis [M]); not enforced, they size a job before it runs",
+   "images_per_video_usd": "1.0-1.3",
+   "images_hardware": "a100-large",
+   "images_parallel_jobs": 4,
+   "wan_clip_usd": 0.25,
+   "render_usd": "0.05-0.20",
+   "render_hardware": "cpu-upgrade",
+   "avoid_hardware": [
+    "l4"
+   ],
+   "avoid_note": "L4 waited up to 22 minutes to start"
+  }
+ },
+ "cloud": {
+  "allowed_hardware": [
+   "cpu-basic",
+   "cpu-upgrade",
+   "cpu-performance",
+   "cpu-xl"
+  ],
+  "split": "by chunk",
+  "must_equal": "a local render's checks (the same pipeline/qa/final_check.py result)"
+ },
+ "disclosure": {
+  "note": "R18i (Albert/coordinator, 20 Dec 2026)",
+  "flag": "ai_disclosure",
+  "metadata_file": "metadata.json",
+  "upload_sheet": "UPLOAD.md",
+  "upload_phrase": "altered or synthetic content",
+  "scene_tag": "realistic",
+  "upload_line": "Tick YouTube's \"altered or synthetic content\" box: this video has realistic AI-generated scenes or clips."
+ },
+ "r19": {
+  "note": "The ONE place every R19 number lives (Albert, 20 Dec 2026, 21:42 ET: option B, about 16 different images a paragraph, minimum 8, visibly different pictures). R19a (unique_images.py), R19b near_copy.py, R19c scene_similarity.py and R19d shot_kind.py read it. The thresholds are first values: tune them HERE.",
+  "scope": {
+   "strict_from": "2026-12-21",
+   "r19_from_version": {
+    "2026-12-17-spacex-filings-story": "v5"
+   },
+   "note": "Strict (FAIL) for folders dated 2026-12-21 or later, and for the SpaceX folder only when its visuals/imagery.json says version v5 or later (SpaceX v4, rendering on 20 Dec 2026, is never failed). Opt in: 'R19: strict' in status.md or {'r19': 'strict'} in visuals/imagery.json. Every other video: WARN only."
+  },
+  "count": {
+   "avg_fail_below": 8,
+   "paragraph_fail_below": 6,
+   "target": 16,
+   "warn_below": 16,
+   "min_front_hold_s": 2.5,
+   "note": "R19a: different images a paragraph. Shown through multi-image layouts, never by cutting faster: the front picture may not change sooner than min_front_hold_s (= pace_targets.json number_hold_min_s) after the last change."
+  },
+  "near_copy": {
+   "phash_max_distance": 10,
+   "dhash_max_distance": 10,
+   "hash_size": 8,
+   "note": "R19b: Hamming distance out of 64 bits; a pair within either threshold is a near-copy (a crop, a recolour, the same picture re-drawn). Numpy/PIL pHash (32x32 DCT) and dHash (9x8); imagehash is not needed."
+  },
+  "scene": {
+   "model": "facebook/dinov2-small",
+   "licence": "Apache-2.0",
+   "same_scene_window_s": 30,
+   "same_scene_max_cosine": 0.85,
+   "type_threshold": 0.6,
+   "min_types": 12,
+   "max_type_share": 0.15,
+   "cache_dir": ".cache/r19_embeddings",
+   "calibration": "NOT CALIBRATED on real pictures yet (20 Dec 2026): 0.85 is the starting value from the brief, 0.6 the type-cluster cut. Calibrate on SpaceX v4's pictures with the real model (python3 pipeline/qa/scene_similarity.py content/<folder> --embed) and record here the cosine of pairs Albert calls 'the same scene' versus 'different'.",
+   "note": "R19c: DINOv2-small embeddings (CLS token, L2-normalised), cached by image sha256 in cache_dir (untracked). Pairs shown within same_scene_window_s must stay under same_scene_max_cosine; the pictures cluster greedily (time order, centroid cosine >= type_threshold) into scene types: at least min_types, none over max_type_share."
+  },
+  "shot": {
+   "framing": [
+    "wide",
+    "medium",
+    "close"
+   ],
+   "place": [
+    "inside",
+    "outside"
+   ],
+   "angle": [
+    "aerial",
+    "ground"
+   ],
+   "kind": [
+    "photo",
+    "illustration",
+    "map",
+    "document",
+    "chart"
+   ],
+   "tone": [
+    "warm",
+    "cool"
+   ],
+   "max_same_combo_run": 2,
+   "min_framings_per_chapter": 3,
+   "min_kinds_per_chapter": 3,
+   "note": "R19d: labels written by the art-director in the picture plan (channel/SOURCES_YAML.md, 'shots'). The same framing+kind combination at most max_same_combo_run in a row; each chapter uses at least 3 framings and 3 kinds."
+  }
+ }
+}

@@ -1,0 +1,147 @@
+"""The project manager's tool (scripts/pm.py, 17 Dec 2026): each REAL condition makes `check` fail, a clean state passes, WARN never fails.
+Fixtures only: plain data and a fake git, so no real ask, branch or spend can turn this red or green. The tool must also write no tracked file (C9).
+PM_PATH=<file> runs the same tests against another copy of pm.py (how the 'fails without its code' proof is made: remove a clause, run, restore).
+Run: python3 tests/test_pm.py   (exit 1 on a failure)"""
+import contextlib, datetime as dt, importlib.util, io, os, pathlib, subprocess, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts'))
+spec = importlib.util.spec_from_file_location('pm_under_test', os.environ.get('PM_PATH', str(ROOT / 'scripts/pm.py')))
+pm = importlib.util.module_from_spec(spec); spec.loader.exec_module(pm)
+fails = []
+def ok(c, m):
+    if not c: fails.append(m)
+T = dt.date(2026, 12, 17)
+D = lambda n: T - dt.timedelta(days=n)
+ASK = lambda i, **k: dict(dict(id=i, ask=f'question {i}?', since=D(1), asked=D(1), raised=D(1), blocks='later', status='open', video='', covers=''), **k)
+
+def clean():
+    d = dict(today=T, settings=dict(wip_limit=2, start_without_asking=False), wip=1, queue=[dict(id=5, title='Five', pillar='A', status='Idea')],
+             videos=[dict(folder='2026-12-14-x', spent=1.0, open=3)], brakes=[], inbox_overdue=[], inbox_soon=[], branches=[], branches_note='',
+             month='2026-12', month_spent=3.0, month_budget=40, video_budget=5, local_only={}, state_problems=[])
+    d['hygiene'] = pm.ask_hygiene([ASK('a1')], {}, T)
+    return d
+def codes(d, level=None): return [c for l, c, _ in pm.findings(d) if level in (None, l)]
+
+# clean passes
+ok(codes(clean(), 'REAL') == [], f'clean state shows REAL findings: {codes(clean())}')
+
+# each REAL condition
+d = clean(); d['hygiene'] = pm.ask_hygiene([ASK('a1', video='v', covers='opening approved')], {'v': [dict(state='done', text='opening approved **Albert (16 Dec 2026):** "yes"', recorded=True)]}, T)
+ok('ask-answered-still-open' in codes(d, 'REAL'), 'answered-but-open ask is not REAL')
+d = clean(); d['hygiene'] = pm.ask_hygiene([ASK('a1', video='v', covers='opening approved')], {'v': [dict(state='done', text='opening approved', recorded=False)]}, T)
+ok('ask-answered-still-open' not in codes(d), 'a box ticked with no recorded word was counted as answered')
+d = clean(); d['hygiene'] = pm.ask_hygiene([ASK('a1', video='v', covers='opening approved')], {'v': [dict(state='open', text='opening approved', recorded=False)]}, T)
+ok('ask-answered-still-open' not in codes(d), 'an open box was counted as answered')
+d = clean(); d['hygiene'] = pm.ask_hygiene([ASK('a1', video='v', covers='then Albert decides', stop='status-behind-the-work')], {'v': [dict(state='done', text='at most 3 rounds, then Albert decides **Albert (18 Dec 2026):** "yes"', recorded=True)]}, T)
+ok('ask-answered-still-open' not in codes(d), 'an ask with stop: (a rounds box opened again by the round limit) was counted as answered (19 Dec 2026)')
+d = clean(); d['brakes'] = [dict(level='STOP', code='wip-limit', message='3 in production', ask='', listed=False)]
+ok('engine-stop-unlisted' in codes(d, 'REAL'), 'an unlisted STOP is not REAL')
+d = clean(); d['brakes'] = [dict(level='STOP', code='approval-without-words', message='x', ask='a1', listed=True)]
+ok('engine-stop-unlisted' not in codes(d) and 'engine-stop-listed' in codes(d, 'WARN'), 'a listed STOP must be WARN only')
+d = clean(); d['inbox_overdue'] = [dict(id='i001', agent='coach', due='2026-12-10', suggestion='do it')]
+ok('inbox-overdue' in codes(d, 'REAL'), 'an overdue INBOX row is not REAL')
+d = clean(); d['branches'] = [('origin/video/old', 8)]
+ok('branch-stale' in codes(d, 'REAL'), 'a branch unmerged for 8 days is not REAL')
+d = clean(); d['branches'] = [('origin/video/new', 7)]
+ok('branch-stale' not in codes(d) and 'branch-old' in codes(d, 'WARN'), 'a 7-day branch must be WARN only (REAL is over 7)')
+d = clean(); d['branches'] = [('origin/video/new', 1)]
+ok(codes(d) == [], 'a 1-day branch must show nothing')
+# budgets are the ENGINE's brakes (pm.py keeps no copy): an unlisted month-budget STOP is REAL, one listed by an open ask `stop: "month-budget"` is WARN only
+import engine
+it = dict(level='STOP', code='month-budget', video='', box='', message='$41 logged')
+ok(engine.listed_ask(it, [dict(id='b1', status='open', stop='month-budget')]) == 'b1', 'engine: an open ask with stop month-budget must list the STOP')
+ok(engine.listed_ask(it, [dict(id='b1', status='answered', stop='month-budget')]) == '', 'engine: an answered ask must not list it')
+ok(engine.listed_ask(it, [dict(id='b1', status='open', stop='wip-limit')]) == '', 'engine: another stop code must not list it')
+ok(engine.listed_ask(it, [dict(id='b1', status='open')]) == '', 'engine: an ask with no stop key must not list it')
+iv = dict(level='STOP', code='video-budget', video='v-x', box='', message='over')
+ok(engine.listed_ask(iv, [dict(id='b2', status='open', stop='video-budget', video='v-x')]) == 'b2' and engine.listed_ask(iv, [dict(id='b2', status='open', stop='video-budget', video='other')]) == '', 'engine: a video-budget ask lists only its own video')
+d = clean(); d['brakes'] = [dict(level='STOP', code='month-budget', message='$41', ask='', listed=False)]
+ok('engine-stop-unlisted' in codes(d, 'REAL'), 'an unlisted month-budget STOP is not REAL')
+d['brakes'][0].update(ask='b1', listed=True); ok(codes(d, 'REAL') == [], 'a month-budget STOP that Albert has been asked about must not make check fail')
+
+# WARN never fails check
+d = clean(); d['hygiene'] = pm.ask_hygiene([ASK('a1', since=D(9), asked=D(9), blocks='now'), ASK('a2', blocks='now', asked=None, raised=D(1), since=D(1)), ASK('a3', ask='question a1?')], {}, T)
+ok({'ask-stale', 'ask-never-asked', 'ask-duplicate'} <= set(codes(d, 'WARN')), f'hygiene WARNs missing: {codes(d)}')
+d['local_only'] = {'v': ['final/x.mp4']}; d['state_problems'] = ['sessions/active/b.md']; d['inbox_soon'] = [dict(id='i2')]; d['videos'][0]['spent'] = 6.0
+ok({'media-local-only', 'state-stale', 'inbox-due-soon'} <= set(codes(d, 'WARN')), f'WARNs missing: {codes(d)}')
+ok(codes(d, 'REAL') == [], 'a WARN made a REAL')
+
+# hygiene: two asks with the same video and covers phrase are duplicates; asks with no covers are not
+h = pm.ask_hygiene([ASK('a', video='v', covers='x'), ASK('b', video='v', covers='x', ask='other?')], {}, T)
+ok(h['duplicates'] and h['duplicates'][0][0] == 'b', 'same video+covers not seen as duplicate')
+h = pm.ask_hygiene([ASK('a', video='v', ask='one?'), ASK('b', video='v', ask='two?')], {}, T)
+ok(not h['duplicates'], 'two asks about one video with no covers were called duplicates')
+
+# branches from a fake git
+def fake_git(refs, heads, fail=()):
+    def run(*a, cwd=None):
+        if a[0] in fail: return None
+        if a[0] == 'ls-remote': return ''.join(f'abc\trefs/heads/{h}\n' for h in heads)
+        if a[0] == 'for-each-ref' and '--no-merged' in a: return refs
+        if a[0] == 'for-each-ref': return '\n'.join(l.split(' ')[0] for l in refs.splitlines()) + '\n'
+        return ''
+    return run
+refs = f'origin/HEAD 1\norigin/main 1\norigin/video/a {int(dt.datetime(2026,12,5,12,tzinfo=dt.timezone.utc).timestamp())}\n'
+br, note = pm.unmerged_branches(T, fake_git(refs, ['main', 'video/a']))
+ok(note == '' and [n for n, _ in br] == ['origin/video/a'] and br[0][1] == 12, f'unmerged_branches (all fetched): {br} {note}')
+br, note = pm.unmerged_branches(T, fake_git(refs, ['main', 'video/a', 'wip/b', 'study']))
+ok('2 origin branch(es) not fetched' in note and 'wip/b' in note and 'report --fetch' in note, f'unfetched origin heads must be named, not "none": {note!r}')
+d = clean(); d['branches_note'] = note; ok('branches-unknown' in codes(d, 'WARN'), 'unfetched note not shown as a finding')
+br, note = pm.unmerged_branches(T, fake_git(refs, ['main', 'video/a'], fail=('ls-remote',)))
+ok('could not be listed' in note, f'a failed ls-remote must say so: {note!r}')
+br, note = pm.unmerged_branches(T, fake_git(refs, ['main', 'video/a']), fetch_failed=True)
+ok('fetch failed' in note, f'a failed fetch must be in the note: {note!r}')
+br, note = pm.unmerged_branches(T, lambda *a: None)
+ok(br == [] and 'unknown' in note, 'an unreadable remote must say so, not say "none"')
+d = clean(); d['branches_note'] = note
+ok('branches-unknown' in codes(d, 'WARN'), 'unknown branches not shown')
+
+# work copies with uncommitted files
+import tempfile
+wt = tempfile.mkdtemp()
+def wt_git(*a, cwd=None):
+    if a[0] == 'worktree': return f'worktree {pm.ROOT}\nbranch refs/heads/main\n\nworktree {wt}\nbranch refs/heads/study\n\n'
+    if a[0] == 'status': return ' M a\n?? b\n' if cwd == wt else ''
+    return ''
+ok(pm.worktrees(wt_git) == [(wt, 'study', 2)], f'worktrees: {pm.worktrees(wt_git)}')
+d = clean(); d['worktrees'] = pm.worktrees(wt_git); ok('worktree-dirty' in codes(d, 'WARN') and codes(d, 'REAL') == [], 'a dirty work copy must be a WARN')
+ok(pm.worktrees(lambda *a, cwd=None: None) == [], 'an unreadable worktree list must not crash')
+
+# state tool crash is REAL; an unreadable status.md is a WARN that names it; one ask is counted as a duplicate once
+d = clean(); d['state_error'] = 'state.py crashed (KeyError)'; ok('state-tool-crashed' in codes(d, 'REAL'), 'a state.py crash must be REAL')
+d = clean(); d['state_problems'] = ['x.md']; ok('state-tool-crashed' not in codes(d) and 'state-stale' in codes(d, 'WARN'), 'stale state stays WARN')
+d = clean(); d['unreadable'] = ['2026-12-14-x']; ok('status-unreadable' in codes(d, 'WARN') and '2026-12-14-x' in str(pm.findings(d)), 'an unreadable status.md must be a WARN naming it')
+h = pm.ask_hygiene([ASK('a', video='v', covers='x', ask='same?'), ASK('b', video='v', covers='x', ask='same?')], {}, T)
+ok(len(h['duplicates']) == 1, f"an ask matching on covers AND text must be listed once: {h['duplicates']}")
+h = pm.ask_hygiene([ASK('a1', video='v', covers='opening')], {'v': [dict(state='done', text='opening', recorded=True)]}, T)
+ok('approve.py close --ask a1 content/v' in h['answered_open'][0][1], 'the answered-ask line must print the command that can run: ' + str(h['answered_open']))
+
+# media.json
+ok(pm.local_only_media(['final/a.mp4', 'voice/b.wav', 'voice/picks/c.wav'], ['final/a.mp4', 'voice/picks/']) == ['voice/b.wav'], 'local_only_media wrong')
+
+# plan
+d = clean(); p = pm.plan_lines(d)
+ok(len(p) == 1 and 'Albert naming the topic' in p[0] and '#5' in p[0], f'plan: {p}')
+d['settings'] = dict(wip_limit=1, start_without_asking=True); d['wip'] = 1
+ok('free slot' in pm.plan_lines(d)[0], 'plan does not say a slot is needed')
+d['wip'] = 0; ok('engine.py start 5' in pm.plan_lines(d)[0], 'a free first topic must name the start command')
+
+# check exit code through main (gather faked)
+pm.gather = lambda **k: clean()
+_q = io.StringIO(); _c = contextlib.redirect_stdout(_q); _c.__enter__()
+ok(pm.main(['check']) == 0, 'check on a clean state must exit 0')
+d = clean(); d['inbox_overdue'] = [dict(id='i1', agent='coach', due='2026-01-01', suggestion='x')]; pm.gather = lambda **k: d
+ok(pm.main(['check']) == 1, 'check with a REAL finding must exit 1')
+ok(pm.main(['risks']) == 0 and pm.main(['plan']) == 0 and pm.main(['bogus']) == 1, 'risks/plan exit 0, an unknown command exit 1')
+_c.__exit__(None, None, None)
+
+# the real repo: report runs, and the tool writes no tracked file
+before = subprocess.run(['git', 'status', '--porcelain', '--', 'scripts', 'channel', 'content', 'ops', 'memory', 'evals'], cwd=ROOT, capture_output=True, text=True).stdout
+r = subprocess.run([sys.executable, str(ROOT / 'scripts/pm.py'), 'report'], cwd=ROOT, capture_output=True, text=True)
+after = subprocess.run(['git', 'status', '--porcelain', '--', 'scripts', 'channel', 'content', 'ops', 'memory', 'evals'], cwd=ROOT, capture_output=True, text=True).stdout
+ok(r.returncode == 0 and 'IN PRODUCTION' in r.stdout and 'ALBERT' in r.stdout and 'RISKS' in r.stdout, f'real report failed: {r.stderr[-200:]}')
+ok(before == after, 'pm.py report changed the working tree')
+ok(len(r.stdout.splitlines()) < 90, 'the report is not phone-short')
+
+if fails: print('\n'.join(fails)); print(f'FAIL: {len(fails)}'); sys.exit(1)
+print('ok: every REAL condition fails check, a clean state and WARNs pass, branches/plan/media/hygiene work on fixtures, the real report runs and writes nothing')

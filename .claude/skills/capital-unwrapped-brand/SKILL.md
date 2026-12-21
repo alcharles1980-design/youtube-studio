@@ -1,9 +1,11 @@
 ---
 name: capital-unwrapped-brand
 description: The Capital Unwrapped channel identity (The Analyst character and 15 faces, Fenrir voice, colours, label logo, thumbnail template, banner, icon) with scripts to make each; also a reusable pattern for building another channel or project brand the same way.
-version: 1.14.0
+version: 1.14.1
 last_verified: 2026-12-13
 ---
+> **Capital Unwrapped (local change, 14 Dec 2026, Albert):** before using this skill for the channel, read `channel/AGENT_STANDARDS.md`; our rules (`channel/RULES.md`), flaw list and benchmark win over anything this skill says.
+
 
 # Capital Unwrapped brand (locked 12 Dec 2026) and how to reuse the pattern
 
@@ -24,6 +26,8 @@ reorder a gate. After any script change, redo the own pass and both cold reviews
 (new rule, checker, prompt, voice setting, tool) needs a blind before-and-after test (`pipeline/qa/benchmark_prompt.md`)
 and Albert's yes; outside skill packs are read for ideas only, never installed without a security read and his yes. Every new flaw Albert or a reviewer
 finds goes into SCRIPT_FLAWS (and RULES or the checklists if needed) in the same session.
+
+(Correction, 15 Dec 2026: the list of gates above puts the opening test after the voice. The order is `channel/AGENT_STANDARDS.md` section 2a, the one source: the opening test comes straight after the script cold review, before lines, pictures and voice. [stage-order: 4 > 4b > 5 > 6 > 7 > 9])
 
 **The benchmark (Albert, 13 Dec 2026): the Buffett pilot v6.** `channel/BENCHMARK.md` gives its numbers (17.5 visual
 changes a minute, 0 holds into a chapter, 0 number misreads, -16 LUFS, QA report 0 CRITICAL / 0 HIGH...) and where it
@@ -47,7 +51,7 @@ v6 with the guard that now stops each; a new mistake gets a row there and in SCR
 | Thumbnail | Layout 6, highlighter bar: white page, short lead line in Anton caps, key words large on a yellow bar, one Analyst face on the right, small label logo bottom-left. 1280 x 720. Lead ~3 words, key ~2-3 words |
 | Character | **The Analyst, D1**: black curly hair, round glasses, red crew-neck sweater (#C8322A), white collar, no tie, skin #F0D2B4, ink outlines, flat colour, no shading |
 | Faces (numbered) | 01 calm, 02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored, 11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry |
-| Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.65, cfg 0.35 (R13; was 0.45 / 0.4), four takes a line picked by pick_takes.py, run on a rented T4 (~$1.40 a video, four one-take jobs); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
+| Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.65, cfg 0.35 (was 0.45 / 0.4; the punchy-but-flowing rule in `channel/RULES.md`), four takes a line picked by pick_takes.py, run on a rented T4 (~$1.40 a video, four one-take jobs); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
 
 Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him to look like a real person or
 another channel's mascot; real people are drawn simply in our ink style and labelled, never shown in photos (R6;
@@ -152,7 +156,7 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
    (before any content work), then `projects/youtube-studio/STATE.md` ("Next step") and the newest file in `sessions/active/`.
    No repo access? Ask Albert for `HANDOFF_BUNDLE.md` (`bash scripts/handoff.sh youtube-studio`).
 2. Start every reply with `Objective: ... | Task: ...`. Work on a branch; in this repo Claude merges its own PRs.
-3. Never paste or commit keys; keys belong in Supabase `app_config`. Spend over $1 a run needs Albert's yes.
+3. Never paste or commit keys; keys belong in Supabase `app_config`. Spend over $3 a run needs Albert's yes ($1 until 19 Dec 2026).
 4. Record each new decision in `memory/DECISIONS.md` and STATE.md; change the identity only when Albert asks,
    then update this skill's table and scripts in the same PR.
 

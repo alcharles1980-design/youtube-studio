@@ -1,0 +1,23 @@
+[
+ {
+  "t0": 0.0,
+  "sim": 0.857,
+  "flags": "",
+  "text": "In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites.",
+  "heard": "In the three months to September 2026,  SpaceX spent $19.6 billion  building data centers, rockets, and satellites.  That was more than."
+ },
+ {
+  "t0": 24.17,
+  "sim": 0.927,
+  "flags": "",
+  "text": "Its own filings, with records from NASA and from the FAA, the US launch regulator, let us follow the money.",
+  "heard": "Its own filings, with records from NASA and from the FAA, the U.S. launch regulator,  let us follow the money."
+ },
+ {
+  "t0": 30.65,
+  "sim": 1.0,
+  "flags": "",
+  "text": "So who has paid for SpaceX at each step since its first days, and what is it building with all that money?",
+  "heard": "So who has paid for SpaceX at each step since its first days,  and what is it building with all that money?"
+ }
+]

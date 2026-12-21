@@ -1,0 +1,17 @@
+{
+ "video": "2026-12-12-buffett-real-engine",
+ "exceptions": [
+  {"check": "build_step_count", "paragraph": 27, "spec_entry": 18, "sentences": 4, "steps": 3,
+   "what": "script paragraph 27 has 4 sentences and picture-plan entry 18 gives 3 steps; the 4th sentence has no new picture (the old build used [])",
+   "reason": "rendered and approved as version 6 on 13 Dec 2026", "date": "15 Dec 2026"},
+  {"check": "build_step_count", "paragraph": 71, "spec_entry": 62, "sentences": 3, "steps": 2,
+   "what": "script paragraph 71 has 3 sentences and picture-plan entry 62 gives 2 steps; the 3rd sentence has no new picture (the old build used [])",
+   "reason": "rendered and approved as version 6 on 13 Dec 2026", "date": "15 Dec 2026"},
+  {"check": "number_holds", "paragraph": null,
+   "what": "the hook shows numbers but hook_page.py declares no NUMBER_HOLDS (the number-hold check did not exist when the opening was approved)",
+   "reason": "rendered and approved as version 6 on 13 Dec 2026", "date": "15 Dec 2026"},
+  {"check": "voice_length", "part": "hook", "allow_diff_s": 0.51, "paragraph": null,
+   "what": "voice/hook.wav is 0.51 s longer than the timings of voice/hook_sentences.json and hook_durs.json (limit 0.5 s)",
+   "reason": "rendered and approved as version 6 on 13 Dec 2026", "date": "15 Dec 2026"}
+ ]
+}

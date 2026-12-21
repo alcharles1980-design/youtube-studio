@@ -1,0 +1,85 @@
+# Review of builder D (fix/machinery), commit 2eae4d8 vs base 5aeb541: correctness of shipping, checks, installer, workflows
+Reviewer: fresh agent, 14 Dec 2026. Scratch clone /tmp/setup_review/rc_D (origin repointed to the local bare repo /tmp/setup_review/rcD_bare.git).
+Nothing pushed to GitHub. The only GitHub calls were read-only (list runs). /tmp/wt/D is unchanged (status clean, HEAD 2eae4d8).
+
+## Verdict: FIX FIRST
+The gating logic in ship.sh is right. It merges only on a finished green pull_request run for the exact SHA, pins `sha`, uses `merge_method=merge`, and never force-pushes, deletes a branch or pushes to main. In none of the cases a-k could a change reach main without a green run for its exact commit.
+But as wired, ship.sh can never complete in this repo (R1). Its sha-pin test proves nothing (R2). The branch is red by itself, and its engine-STOP check does not fit builder A's engine (R3).
+
+## Findings
+| # | Finding | Evidence | Label / severity | Smallest fix |
+|---|---|---|---|---|
+| R1 | **ship.sh can never merge.** `session.sh end` runs its "nothing uncommitted" check and only then appends a `session_end_manual` row to the TRACKED `sessions/ledger/<slug>.csv` (session.sh:28-29, lib.sh `ledger`). ship.sh:68 then stops with "the checks changed tracked files. Commit them and ship again". After that commit, the next run appends again, so the loop never ends. The only way out is `SHIP_SESSION_CMD=true`, which teaches the bypass. The builder's tests always stub SHIP_SESSION_CMD, so they never ran the real session.sh. | rc_D branch test/loop: run 1 ends with `STOPPED: the checks changed tracked files`, then `M sessions/ledger/test-loop.csv` (+1 row). After a commit, run 2 gives the same STOPPED and the same M. | REAL high | Leave `sessions/ledger/` out of ship.sh:68's check, e.g. `git status --porcelain --untracked-files=no -- . ':!sessions/ledger'`, or have session.sh write the row before its check. Add a ship test that uses the real session.sh. |
+| R2 | **The sha-pin test is vacuous.** test_machinery_ship.py:82 asserts `f'sha={head}' in calls`. That string also matches the poll URL `actions/runs?head_sha=<head>`. The stub's merge handler ignores `sha`, and the PR lookup always returns `[]`. | Mutation: removed `-f sha="$SHA"` from ship.sh, and the suite still printed "ship tests: all passed". The other two mutations were caught: accepting in_progress failed 2 tests, skipping the main check failed 1. | REAL medium | Assert on the merge call line (`'sha=' + head` in the line that has `/merge`). Make the stub refuse a merge without a matching sha, and add an existing-PR case. |
+| R3 | **The branch is red by itself, and engine_stops.py does not fit builder A's engine.** At 2eae4d8, check_repo fails on the pilot STOP, so pre-push blocks every push of this branch and ship.sh would refuse. Against A (/tmp/wt/A 2ead5c8), the mismatches are: (a) A's JSON has top key `items`, not `brakes`; `video`, not `folder`; `listed`, not `waiting_on_albert`; no `code`; no `legacy_exception` (A turns a legacy case into a WARN). D's parse() hits a KeyError and silently falls back to the text lines. (b) A's `check` exits 3 when every STOP is already named by an open ask, and check_repo.py:74 (`returncode not in (0, 1)`) reports that as "scripts/engine.py check crashed". (c) A's `next --json` crashes (TypeError: date not JSON serializable), and D's `waiting()` swallows the crash and returns an empty set. (d) The text fallback takes the folder from the start of the message and ignores A's suffix "[already waiting on Albert...]". | A-shaped input gives the opposite answer. A STOP marked listed (already waiting on Albert) is reported as a fault, and the unlisted "approval ticked without Albert's word" STOP is missed. Command: `python3 -c` with engine_stops (see "Ran"). A's check JSON: `cd /tmp/wt/A && python3 scripts/engine.py check --json`. | REAL high | Agree one contract with A. D reads `items[].level/video/listed` and accepts exit 3. Fail loudly when the JSON cannot be read or `next --json` crashes, instead of falling back silently. A fixes `next --json`. Merge A first. |
+| R4 | **The validate.yml concurrency comment "runs on main are never cancelled" is false.** With `cancel-in-progress: false`, GitHub still cancels an older PENDING run in the same group when a newer one is queued. If three merges land while one run is in progress (parallel chats), the middle merge's run is cancelled. ship.sh then counts `cancelled` as red, prints "MAIN RED" for a good merge, and that commit is never validated. | validate.yml:4-7. This is GitHub's documented concurrency behaviour; it was not reproduced, because that needs pushes. | REAL medium | On main, use one group per commit: `group: validate-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && github.sha \|\| github.ref }}`. |
+| R5 | **learn.yml lets the scheduled Claude job write to main.** `Bash(git push -u origin learning/:*)` is a prefix rule, so `git push -u origin learning/x:main` and `... learning/x main` both pass, and the job has `contents: write`. Base allowed `Bash(git:*)`, so this is narrower but still open. No justification is given. | learn.yml:30 | REAL medium | Take `git push` out of Claude's tools. Push in the next shell step to a branch name the workflow computes itself. |
+| R6 | **ship.sh's total time exceeds an agent's 10-minute foreground limit.** The steps are: repo test (69-101 s measured), then pre-push runs the SAME test again on a clean copy (70 s, plus 43 s of self-tests when scripts change), then the PR CI run (about 1.5-3 min on recent runs), then main's run. If the tool kills ship.sh after the merge and before main's run, the main check is lost silently and there is no resume command. | Timings above; recent validate runs took 50-100 s on GitHub before check_repo grew. | REAL medium | Drop ship.sh's own test (pre-push runs it on a clean copy). Add `ship.sh --check-main <PR>` to resume. Say in the header: run it in the background with a timeout of at least 20 min. |
+| R7 | **A missing state.py is skipped without a word.** ship.sh:50-52 runs `state.py check` only when the file exists and prints nothing otherwise. ship.sh:62 says "scripts/session.sh end calls state.py check itself", which is false: session.sh:15-31 does not, and `.agent-team.yaml` has no `session_end`. So in this copy state is never checked and nothing says so. | state.py is absent in rc_D; the output has no line about it. | REAL low | Print `ship: scripts/state.py not in this copy: state check NOT run`. Fix the comment. |
+| R8 | **The retro check is easy to satisfy trivially.** Any change under learning/retros since the merge-base passes it: an empty file, a one-byte edit to an old retro, or deleting one. The merge-base uses `origin/main`, which ship.sh never fetches. ship.sh's comment says "no file-mtime logic", but session.sh end's retro check is mtime-based (30 min, `<slug>.jsonl`). | ship.sh:56-61; session.sh:23 | REAL low | Require added lines in `learning/retros/<slug>.jsonl` that validate against `learning/retro.schema.json`. |
+| R9 | **The existing-PR lookup has no base filter.** It finds an open PR from this branch into any base. If that PR targets another branch, ship.sh merges it there and then waits on that merge commit as if it were main's. | Stub with open PR 99 (base video/x): the merge call went to `repos/o/r/pulls/99/merge`. | REAL low | Add `&base=main` to the query and check `.base.ref == "main"`. |
+| R10 | **pre-commit builds BOARD.md from the working tree, not from what is staged.** If status.md is partly staged, the committed board does not match the committed status pages. | Staged one line and left a box change unstaged. `git commit` gave "BOARD.md rebuilt", then `engine.py board --check` on a clean checkout of that commit returned rc=1. | REAL low (pre-push catches it later) | Refuse the commit when a status.md has unstaged changes (`git diff --quiet -- 'content/*/status.md'`). |
+| R11 | **pre-push leaks its clean worktree when interrupted.** There is no trap, so a 73 MB detached worktree stays in /tmp and in `git worktree list`. Agent tool timeouts make interruptions likely. | `timeout 8 bash .githooks/pre-push`: afterwards /tmp/tmp.NrDQ5nvT9m/clean (73M) was listed as a worktree (I removed it). | REAL low | `trap 'git worktree remove --force "$CLEAN"; rm -rf ...' EXIT`, and `git worktree prune` at the start. |
+| R12 | **install.sh has three faults.** (a) `--dry-run` without `--update` is silently ignored: a full install ran and wrote 273 files. (b) AGENTS.md is never checked in the dry pass (merge_agents returns early when DRY=1). In the real pass copy_file marks it refused, but nothing reads REFUSED after pass 2, so a template change to AGENTS.md is skipped with rc 0 and no message. AGENTS.md is also left out of the manifest, so it can never update. (c) Re-running a first install on a repo that already has it exits 1 (`set -e` plus `grep -vx AGENTS.md` matching nothing), before `chmod` and `git config core.hooksPath .githooks`. That is the step a person re-runs install for. | /tmp/setup_review/instD/t.py: "install --dry-run rc 0 files now: 273"; "AGENTS.md tpl change rc 0" with dst AGENTS.md not updated; second install, `bash -x`: stops after `grep -vx AGENTS.md`, rc 1. | REAL low | Reject `--dry-run` unless `--update` is given. Check AGENTS.md in pass 1 and report REFUSED after pass 2. Add `\|\| true` after the grep. |
+| R13 | **Without jq, ship.sh opens a PR and then fails with a wrong message:** "no pull request number in GitHub's answer: {"number": 7}". Every later run fails with 422. | PATH without jq, stub gh | safe-but-noted | `command -v jq >/dev/null \|\| die "install jq"` at the top. |
+| R14 | **A PR with a merge conflict gets no pull_request run.** ship.sh waits 15 min and says "Look at the Actions tab"; it should say there is a conflict. | Reasoned from how GitHub runs pull_request workflows | safe-but-noted | Read `mergeable` from the PR before waiting. |
+| R15 | **The commit-msg `Agent:` trailer is a NEW rule of ours** (post-mortem N8/N26), not one Albert stated. The hook does not say so, and the rule is in no DECISIONS file, AGENTS.md or .claude/CLAUDE.md. `git revert --no-edit` passes without a trailer (no commit-msg runs). Hookless clients and GitHub web commits skip it, and CI does not check it. Merges are exempt. | `git revert --no-edit` rc=0 on a script.md commit; grep of memory/DECISIONS.md, TEAM.md, AGENTS.md: no hit. | safe-but-noted | Mark it in the header "our rule (setup review), not Albert's". Record it in DECISIONS. Optionally check trailers in CI. |
+| R16 | **pre-push changes, three of them.** (1) A weakening: the base ran test_hooks.sh on every push, now only when hooks, scripts or workflows change (CI still runs it). (2) It tests each pushed ref's tip, not "each commit" as its comment says. (3) The shared /tmp/agent-team-tests.log is truncated by a parallel push from another worktree. A branch delete still prints "running the repo test". | pre-push:21-59 | safe-but-noted | Fix the wording. Use a per-run log from mktemp. |
+| R17 | **The deps guard misses tools reached through shell scripts.** It follows only .py imports and .py names in tests. Tools reached through shell scripts (ship.sh uses jq and gh) are not scanned; jq is listed anyway. | test_machinery_deps.py closure() | safe-but-noted | n/a |
+| R18 | **Report 11, spec 6.2, is not all done:** K10 (a video branch carrying tool files), the red-main issue workflow, and ship.sh named in AGENTS.md / CLAUDE.md. Today ship.sh is mentioned only in integrations/SECRETS.md and the pre-push message, so agents will not find it. | fix_D.md "Not closed"; grep | safe-but-noted (acknowledged) | Another builder, or a follow-up |
+| R19 | **Timings and texts are wrong in several places.** pre-push says "about 40 s"; measured 69-101 s. fix_D says ~55 s. The ship.sh header says "Three pull requests" (the record is 25 of 34 unwaited). The timeout message says "after 0 min" when TIMEOUT < 60. | measured | cosmetic | Update the texts. |
+
+## Part 1: ship.sh cases (stub gh at /tmp/setup_review/stubD/gh, harness run.sh; SHIP_SESSION_CMD=true because of R1)
+| Case | Result | Merge call? |
+|---|---|---|
+| a run missing | waits, then timeout: "no finished ... (last state: missing). Not merged" rc 1 | no |
+| b queued / in_progress | timeout, last state pending, rc 1 | no |
+| c failure / cancelled | "RED for <sha>", rc 1 | no |
+| d green only on an older sha, none on the new one | missing, then timeout, rc 1 | no |
+| e push red + PR green, or PR red + push green | RED, rc 1 | no |
+| e PR green + push in progress | waits (pending), then timeout | no |
+| e push green only / another workflow green | missing, then timeout | no |
+| f head moved before the merge | `sha` is pinned; GitHub's 409 "Head branch was modified" leads to STOPPED rc 1 (simulated) | refused |
+| g merge 405 not mergeable | STOPPED, prints GitHub's message, rc 1 | refused |
+| h main red / main run missing | "MAIN RED ... Fix it now" rc 1 / "merged ... did not finish ... Check main" rc 1 | merged (unavoidable) |
+| i untracked file / intent-to-add / dirty / staged / detached / on main | allowed (session.sh would refuse) / refused / refused / refused / refused / refused | no |
+| j title with quotes, backtick, $( ), newline, @file; body file with $( ) | passed through verbatim as `-f` args, nothing executed (no /tmp/setup_review/PWNED) | n/a |
+| k runs API failing | treated as missing, then timeout, rc 1 | no |
+Merge method is merge, never squash or rebase. Pinned to the checked SHA: yes. Force-push, branch delete or direct push to main: none. The messages are mostly plain. "detached HEAD" and "git stash -u" (in pre-push) are git jargon.
+
+## Part 10: switches that skip a check (none is logged)
+- `SHIP_TEST_CMD=true`: skips ship.sh's repo test.
+- `SHIP_SESSION_CMD=true`: skips the end-of-session checks (R1 forces its use).
+- `SHIP_NO_RETRO_CHECK=1`: skips the retro check; not in the header.
+- `GH=<program>`: any program stands in for gh.
+- `SHIP_POLL`, `SHIP_TIMEOUT`, `SHIP_REPO`, `--no-merge`: harmless.
+- `git push --no-verify`: the Claude hook blocks it; other tools are not blocked.
+- `git commit --no-verify`: the hook asks first.
+- `git config agentteam.allowMainPush true` and `allow_main_push: true` in .agent-team.yaml: these existed at base and turn off the main-push block.
+- `install.sh --overwrite-all`.
+- New names in tests/legacy_handoffs.txt; an engine `legacy_exception`: both show in the diff.
+- pre-push's HOOKS_TOUCHED filter (R16).
+
+## Ran (results)
+- test_machinery_ship.py: 18/18 ok, 6 s. Mutations: no sha pin, still ALL PASSED (R2). Accept in_progress (2 variants): 2 FAIL each. Skip the main check: 1 FAIL.
+- test_machinery_deps / engine_stops / install / workflows: all pass (1 s / 0 s / 13-33 s / 0 s).
+- test_hooks.sh: ALL PASSED, 43 s.
+- skill_lint: 23 skills, 0 errors. adapter check: 0 problems. adapter show: ci_setup and test are each one line.
+- bash -n on each changed shell file and py_compile on each changed .py, one at a time: all ok.
+- check_repo.py: rc 1, 101 s and 69 s. Slowest parts: test_machinery_install 32.8 s, the part before the test files 26.9 s, test_pre_albert 16.7 s. Its only failure is the engine STOP.
+- check_repo with scratch tests, using a copy with TEST_LIMIT=5:
+  - a failing test file is reported;
+  - `time.sleep` is cut off at the limit, and so is a test that left a grandchild process running (no pipe hang);
+  - a silent test that exits 0 is listed under "tests run";
+  - `import requests` makes the deps guard fail with a plain message: `third-party import "requests" (tests/test_zz_req.py) is not in requirements-tests.txt: add "requests"`.
+- pre-push on 2eae4d8: blocked after 70 s with a clear message and the last log lines. Branch delete: passes in 0.1 s. Annotated tag: peels and checks out fine.
+- Workflows: all 8 parse. validate runs on push and pull_request. archive-session reads the branch through env and refuses odd characters. health's push trigger covers main plus its own files. learn and secret-scan are schedule and dispatch only.
+- install.sh: builder test passes. A local change with no flag gives rc 3, lists only that file, and the tree is unchanged (checksum). `--dry-run` with a local change gives rc 3 and no change. `--dry-run` clean gives rc 0 and no change. `--overwrite FILE` updates that file and the rest. Manifest: 202 entries. Not in it: the per-repo generated files (.agent-team.yaml, data/CATALOG.md, feeds.yaml, memory/*, ops/SCHEDULES.md, sessions/costs.csv, learning/RESOLVED.md, .gitignore, .gitkeeps) and AGENTS.md (R12).
+
+## Not checked
+- GitHub's real 409, 405 and concurrency behaviour (no pushes allowed): these rest on GitHub's documented behaviour.
+- Secrets, the patterns in pre-tool-use.sh and hook bypasses: the other reviewer's part.
+- gitleaks config.
+- sync-to-projects.yml (not changed).
+- A full CI run of requirements-tests.txt in a clean venv (the builder says it ran one).
+- Whether the hooks fire in the cloud.

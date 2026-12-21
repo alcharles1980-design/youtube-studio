@@ -1,11 +1,17 @@
 """Assemble Chatterbox sentence clips with natural pauses.
-usage: python assemble.py LINES.json WAV_DIR OUT_DIR [HOOK_PARAGRAPHS=9]
+usage: python assemble.py LINES.json WAV_DIR OUT_DIR [HOOK_PARAGRAPHS]
+The hook count is read from the video's own files (visuals/spec.py HOOK_PARAGRAPHS beside voice/lines.json, and the Hook rows of
+LINES.json); the optional argument must agree with them. There is no default (a wrong count builds a wrong body silently).
 writes OUT_DIR/hook.wav, body.wav (mastered, -16 LUFS), sentences.json and hook_durs.json (timings for the renderer;
 copy those two JSON files into the video folder's voice/)."""
 import os, json, numpy as np, soundfile as sf, subprocess, sys, os
-LINES, WAV, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; HOOK = int(sys.argv[4]) if len(sys.argv) > 4 else 9
-os.makedirs(OUT, exist_ok=True)
+LINES, WAV, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hookcount import hook_count
 rows = json.load(open(LINES))
+if not rows: sys.exit('ASSEMBLE: ' + LINES + ' has no sentences: run prep_lines.py on the script first')
+HOOK = hook_count(rows=rows, spec_path=os.path.join(os.path.dirname(os.path.abspath(LINES)), '..', 'visuals', 'spec.py'), override=int(sys.argv[4]) if len(sys.argv) > 4 else None)
+os.makedirs(OUT, exist_ok=True)
 _g = os.path.join(os.path.dirname(os.path.abspath(LINES)), 'hook_gaps.json')
 HOOK_GAPS = json.load(open(_g)) if os.path.exists(_g) else None
 def load(i):
@@ -35,7 +41,7 @@ for i, r in enumerate(rows):
     seg = np.concatenate([a, np.zeros(int(sr * pause), np.float32)])
     d = len(seg) / sr
     if part == 'hook': hookd.append(d)
-    recs.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], t0=round(t[part] + (1000 if part == 'body' else 0), 3), dur=round(d, 3)))
+    recs.append(dict(p=r['p'], s=r['s'], sec=r['sec'], vis=r['vis'], text=r['text'], say=r.get('say', r['text']), t0=round(t[part] + (1000 if part == 'body' else 0), 3), dur=round(d, 3)))
     out[part].append(seg); t[part] += d
 for part in out:
     if not out[part]: continue
@@ -51,5 +57,7 @@ json.dump(recs, open(f'{OUT}/sentences.json', 'w'), indent=0)
 json.dump([r for r in recs if r['p'] < HOOK], open(f'{OUT}/hook_sentences.json', 'w'), indent=0)
 json.dump([r for r in recs if r['p'] >= HOOK], open(f'{OUT}/body_sentences.json', 'w'), indent=0)
 hook_lines = [r['text'] for r in rows if r['p'] < HOOK]
-json.dump({'lines': hook_lines, 'durs': hookd}, open(f'{OUT}/hook_durs.json', 'w'))
+_pd = {}
+for r, d in zip([r for r in rows if r['p'] < HOOK], hookd): _pd[r['p']] = _pd.get(r['p'], 0) + d
+json.dump({'lines': hook_lines, 'durs': hookd, 'pdurs': [_pd[p] for p in sorted(_pd)]}, open(f'{OUT}/hook_durs.json', 'w'))   # durs per sentence, pdurs per paragraph
 print('hook', round(t['hook'], 1), 'body', round(t['body'], 1), 'sentences', len(recs))

@@ -1,0 +1,59 @@
+# Proposed "says" changes for claims.yaml, script draft 3w (19 Dec 2026), from the scriptwriter: Albert, 18:43 ET, "Trim to 16 mins".
+# NOT applied by the scriptwriter (the showrunner's brief: the source-researcher applies them). Each list REPLACES the row's says
+# (drafts/apply_says.py sets used_in to [script]; for a row whose list is EMPTY, set used_in back to [outline] by hand: c14, c17, c127, c128, c135, c136
+# (their facts are no longer spoken; the rows stay for the picture notes and Sources)).
+# c89 follows the source-researcher's note ("expects each Starship launch to carry up to 60").
+# Per row (removed = says no longer in the spoken words; added = the 3w wording):
+#   c01: removed 1, added 1
+#   c02: removed 1, added 1
+#   c04: removed 1, added 1
+#   c05: removed 1, added 1
+#   c08: removed 1, added 0
+#   c14: removed 1, added 0  -> says now EMPTY: set used_in to [outline]
+#   c15: removed 2, added 1
+#   c16: removed 3, added 2
+#   c17: removed 1, added 0  -> says now EMPTY: set used_in to [outline]
+#   c18: removed 1, added 1
+#   c20: removed 1, added 1
+#   c37: removed 1, added 0
+#   c40: removed 1, added 1
+#   c44: removed 1, added 1
+#   c45: removed 1, added 1
+#   c47: removed 1, added 1
+#   c49: removed 1, added 1
+#   c66: removed 2, added 2
+#   c89: removed 1, added 1
+#   c123: removed 1, added 0
+#   c126: removed 2, added 2
+#   c127: removed 1, added 0  -> says now EMPTY: set used_in to [outline]
+#   c128: removed 1, added 0  -> says now EMPTY: set used_in to [outline]
+#   c135: removed 1, added 0  -> says now EMPTY: set used_in to [outline]
+#   c136: removed 1, added 0  -> says now EMPTY: set used_in to [outline]
+#   c150: removed 1, added 1
+says:
+  c01: ["Space Exploration Technologies was incorporated, with Elon Musk as its founder", "story starts on 14 March 2002"]
+  c02: ["Then, in June 2026, SpaceX published its prospectus", "Musk, its chief executive"]
+  c04: ["A second try, in March 2007, climbed to about 300 kilometres but still missed orbit"]
+  c05: ["August 2008 brought a third failure"]
+  c08: ["I was focused on keeping the company alive, keeping people paid while we were struggling and getting through it"]
+  c14: []
+  c15: ["SpaceX counts Dragon as the first commercial spacecraft to deliver cargo to the space station and bring cargo back"]
+  c16: ["As of March 2026, one had been reflown 34 times", "In December 2015, SpaceX launched a rocket to space and landed it back on Earth", "by 2017, by SpaceX's own account, it was routinely reusing Falcon 9's first stage"]
+  c17: []
+  c18: ["SpaceX began launching cargo of its own in 2019", "Service for customers was switched on in 2020", "within three years of that first launch, SpaceX says, it had the largest constellation of its kind in low orbit"]
+  c20: ["By SpaceX's own count, that year it also launched most of everything the world sent to orbit, by weight"]
+  c37: ["Days after publishing that prospectus, SpaceX sold shares to the public"]
+  c40: ["The prospectus said that once the shares were sold, Musk, its chief executive, would hold about 82.3 percent of the votes"]
+  c44: ["Because the companies were under common control, SpaceX redrew every past year to include xAI and X"]
+  c45: ["eleven days after the share sale closed, it also sold bonds", "along with the buyers of its bonds", "SpaceX used that money to pay off in full a bridge loan taken out earlier that year"]
+  c47: ["an AI coding company it bought in August"]
+  c49: ["On 7 December 2026, SpaceX said the two sides were", "unable to reach agreement on price and other terms", "and that it would carry on with its stand-alone strategy"]
+  c66: ["What was left over was a small operating profit of 705 million dollars", "using SpaceX's own figures for the first nine months of 2026"]
+  c89: ["SpaceX expects each Starship launch to carry up to 60 of them"]
+  c123: ["First it was its founder and private investors"]
+  c126: ["The milestone money helped pay for the Falcon 9 rocket and the Dragon capsule", "some of them were proof that SpaceX could raise its own part of the cost"]
+  c127: []
+  c128: []
+  c135: []
+  c136: []
+  c150: ["Among its new orders in the third quarter was a contract to land a payload on the Moon with Starship"]

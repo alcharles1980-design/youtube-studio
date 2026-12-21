@@ -1,0 +1,81 @@
+# source-researcher checks, 19 Dec 2026, claims.yaml with draft 3v proposals applied; check copy = this folder with script.md replaced by drafts/script_draft3v.md (copy deleted after)
+check_quotes: 134 quotes checked, 0 missing (exit 0)
+own_sums: 0 own row(s) disagree (exit 0)
+contract_check --stage script:
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+PASS  CLAIMS: c121 worked out again: 6.355e+09 (stated 6.355e+09)
+PASS  CLAIMS: c122 worked out again: 9.962e+09 (stated 9.962e+09)
+PASS  CLAIMS: c125 worked out again: 0.5341 (stated 0.5341)
+PASS  CLAIMS: c157 worked out again: 4.32 (stated 4.3196)
+PASS  CLAIMS: c158 worked out again: 29.4 (stated 29.4)
+PASS  CLAIMS: c159 worked out again: 90.89 (stated 90.9)
+PASS  CLAIMS: c162 worked out again: 72.35 (stated 72.4)
+PASS  CLAIMS: c165 worked out again: 34.5 (stated 34.5)
+WARN  CLAIMS: 15 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     three: "SpaceX today runs three businesses, its rockets, the Starlink internet service and, newest of all, a"
+WARN     three: "Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink"
+WARN     two: "A third try came in August 2008. Just after the two stages separated, the spent first stage struck t"
+WARN     two: "The milestone money was helping to pay for two vehicles, the Falcon 9 rocket and the Dragon capsule,"
+WARN     three: "To see how the whole group was doing, we added up what each of its three businesses made or lost fro"
+WARN     three: "Instead, the difference came out of the pile. During those same three months, its cash and the inves"
+WARN     twice: "Now set that building against what each business sells. For every dollar of AI sales that quarter, S"
+WARN     two: "Now set that building against what each business sells. For every dollar of AI sales that quarter, S"
+WARN     two: "Two softer spots show up in the latest results. SpaceX made 35 launches in the third quarter of 2026"
+WARN     three: "The filings leave three questions open. They don't say who that one customer is, how the money from "
+WARN     two: "The filings leave three questions open. They don't say who that one customer is, how the money from "
+WARN     four: "Four things come next. SpaceX's next quarterly results come first, though it has not yet announced t"
+PASS  QUOTES: 4 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 94 of 94 spoken numbers are in the ledger (scope: all); 165 rows, 134 on primary sources
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 31 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 134 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+WARN  NAMES: 23 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Starlink brought in more than a third and the AI business about half."
+WARN     Dragon: "On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo fl"
+WARN     Earth: "In December 2015, SpaceX launched a rocket to space and then landed it back on Earth, a fe"
+WARN     Elon: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Exploration: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     FAA: "Its own filings, with records from NASA and the FAA, let us follow the money."
+WARN     Falcon: "Its first rocket was Falcon 1, the one that failed in March 2006."
+WARN     Intel: "When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla "
+WARN     Louisiana: "Beyond Starship itself, SpaceX plans a new spaceport in Louisiana for thousands of Starshi"
+WARN     Mobile: "After those, in the first half of 2027, SpaceX expects to close a deal to buy airwaves for"
+WARN     Moon: "Among the launch orders SpaceX signed in the third quarter was a contract to land a payloa"
+WARN     Musk: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     NASA: "Its own filings, with records from NASA and the FAA, let us follow the money."
+WARN     Pacific: "Back in March 2006, on a Pacific atoll, its first rocket had failed about 30 seconds after"
+WARN     SEC: "SpaceX filed its first notice of a private share sale with the SEC in August 2002."
+WARN     Shotwell: "Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job ha"
+WARN     Silicon: "A history of the programme published by NASA says that besides his own resources, Musk tur"
+WARN     Space: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Starship: "In 2025 it spent 3 billion dollars on research for Starship, its next-generation rocket."
+WARN     Technologies: "That was the day Space Exploration Technologies was incorporated, with Elon Musk as its fo"
+WARN     Terafab: "When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla "
+WARN     Tesla: "When SpaceX sold its shares, it also had a plan, called Terafab, to make chips with Tesla "
+WARN     Valley: "A history of the programme published by NASA says that besides his own resources, Musk tur"
+WARN  REVIEWED-VERSION: 2026-12-19_fact_review_draft3u.md read script 91d8a2a13495, but the script now is 10b960d7743e: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  LEDGER-CHANGED: 21 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 2d216e079140adb5488df8e1cea24cb3121e391e): the fact-checker re-opens c03, c50, c68, c76, c83, c89, c94, c141, c153, c154, c155, c156, c157, c160, c161, c158, c159, c162, c163, c164, c165
+
+0 FAIL, 4 WARN  (stage: script)

@@ -2,13 +2,16 @@
 """PreToolUse guard for this channel (13 Dec 2026): publishing is Albert's alone (channel/ENGINE.md section 5,
 "Anything public or permanent"). Reads the hook's JSON on stdin. Exit 2 blocks the call and shows the reason to the agent.
 
-Blocks: connector tools that upload, publish, post, change or remove something on a public account (any server: the
-        name is read as words, so `video_upload`, `insert_video` and `delete_video` are all caught); write calls to
-        the YouTube API from the shell; YouTube upload tools.
+Blocks: any connector tool (on a server that is not Albert's own documents and data) whose name contains publish, upload, schedule,
+        post, reply, delete, remove, disconnect, update_video, set_title or generate (generate = paid pictures and video), UNLESS its exact
+        name is on the read-only list READ_ONLY_TOOLS below (the scout's tools); plus the older word-pair rules (`insert_video`,
+        `create_comment` ...); write calls to the YouTube API from the shell; YouTube upload tools. Bad or unreadable input is BLOCKED.
 Asks:   code that would upload to or change things on YouTube (building an upload tool needs Albert's yes: ROADMAP).
 Allows: everything else, including reads, drafts, generated pictures and this repo's own tools.
 
-It is a second line, not the rule: a browser, a script it cannot read or a tool with an odd name can get past it.
+It is a second line, not the rule: a browser, a script it cannot read (one that builds the call from strings), a file written first
+and run later, or a tool with an odd name gets past any pattern, and Claude Code's hooks did not fire at all in the cloud session
+of 14 Dec 2026. The real barrier is that NO YouTube upload credential exists in this workspace (integrations/SECRETS.md).
 The rule is ENGINE.md section 5. A separate file from pre-tool-use.sh so a template update cannot overwrite it; no jq
 needed. Tested by tests/check_repo.py."""
 import datetime, json, os, pathlib, re, subprocess, sys
@@ -18,8 +21,15 @@ WRITE = {'upload', 'insert', 'update', 'delete', 'remove', 'create', 'publish', 
 OBJECT = {'video', 'videos', 'comment', 'comments', 'thumbnail', 'thumbnails', 'playlist', 'playlists', 'playlistitem', 'playlistitems',
           'reel', 'reels', 'short', 'shorts', 'post', 'posts', 'channel', 'caption', 'captions', 'community', 'broadcast', 'livestream',
           'tweet', 'tweets', 'story', 'stories', 'thread'}
-READ = {'get', 'list', 'search', 'read', 'fetch', 'find', 'check', 'describe', 'watch', 'generate', 'score', 'draft', 'drafts', 'analytics',
-        'insights', 'stats', 'history', 'preview', 'status', 'lookup', 'export', 'download', 'transcript'}
+# The only connector tools allowed through although they are connectors on a public service: the scout's research tools (.claude/agents/scout.md)
+# plus the credit balance. Exact names. A new read-only tool whose name has one of the blocked words needs its name added here (with Albert's yes).
+READ_ONLY_TOOLS = {'mcp__Nexlev__faceless_outliers_videos', 'mcp__Nexlev__search_niche_finder_channels', 'mcp__Nexlev__youtube_channel_outliers',
+                   'mcp__Nexlev__get_video_transcript', 'mcp__Nexlev__get_video_rpm', 'mcp__Nexlev__youtube_search', 'mcp__Nexlev__get_niche_finder_categories',
+                   'mcp__vidIQ__vidiq_balance', 'mcp__vidIQ__vidiq_video_transcript'}
+BLOCK_STEMS = ('publish', 'upload', 'schedul', 'post', 'repl', 'delet', 'remov', 'disconnect', 'generat')
+BLOCK_PHRASES = ('update_video', 'set_title')
+READ = {'get', 'list', 'search', 'read', 'fetch', 'find', 'check', 'describe', 'watch', 'score', 'draft', 'drafts', 'analytics',
+        'insights', 'stats', 'history', 'preview', 'status', 'lookup', 'export', 'download', 'transcript'}     # (no longer includes 'generate')
 PHRASE = re.compile(r'post_(comment|video|reply|short|reel)|reply_to_comment', re.I)
 PUBLIC_SERVER = re.compile(r'youtube|(^|[_-])yt([_-]|$)|tiktok|instagram|facebook|twitter|threads|bluesky|social', re.I)
 # Connectors that are not publishing platforms: their "create", "reply" and "delete" act on Albert's own documents and data.
@@ -31,6 +41,18 @@ GET_FLAG = re.compile(r'\s(-G|--get)(\s|$)')
 UPLOAD_CODE = re.compile(r'(videos\(\)\.(insert|update|delete)|commentThreads\(\)\.insert|comments\(\)\.(insert|delete|update)|thumbnails\(\)\.set|playlistItems\(\)\.(insert|delete)|googleapis\.com/upload/youtube|uploadType=(resumable|multipart|media))')
 
 
+def mask(text):
+    """Key-shaped strings never reach the ledger: same list and same reader as the git pre-commit (.githooks/secret_patterns.py); with an unusable list, any long token run is masked."""
+    try:
+        import importlib.util
+        sys.dont_write_bytecode = True
+        sp = importlib.util.spec_from_file_location('secret_patterns', pathlib.Path(__file__).resolve().parents[2] / '.githooks/secret_patterns.py')
+        mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
+        return mod.mask(text)
+    except Exception:
+        return re.sub(r'[A-Za-z0-9_+/=.-]{32,}', '[masked]', text)
+
+
 def ledger(event, detail):
     """Same file and columns as the ledger in .claude/hooks/lib.sh."""
     try:
@@ -39,7 +61,7 @@ def ledger(event, detail):
         f = root / 'sessions/ledger' / (re.sub(r'[/ ]', '-', branch) + '.csv')
         f.parent.mkdir(parents=True, exist_ok=True)
         if not f.exists(): f.write_text('utc,branch,event,detail\n')
-        clean = detail.replace('"', "'").replace('\n', ' ')[:200]
+        clean = mask(detail).replace('"', "'").replace('\n', ' ')[:200]
         with open(f, 'a') as h: h.write(f"{datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')},{f.stem},{event},\"{clean}\"\n")
     except Exception:
         pass                                   # the ledger is a record, never a reason to fail
@@ -59,8 +81,13 @@ def judge_connector(name):
     parts = name.split('__')
     server, tool = (parts[1], '__'.join(parts[2:])) if len(parts) >= 3 else ('', name)
     if INTERNAL.search(server): return
-    words = set(re.split(r'[_\-]+', re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', tool).lower()))     # uploadVideo -> upload, video
-    if PHRASE.search(re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', tool)): block(f'{name} would post on a public account.')
+    if name in READ_ONLY_TOOLS: return
+    snake = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '_', tool).lower()
+    words = set(re.split(r'[_\-]+', snake))                                         # uploadVideo -> upload, video
+    hit = sorted({w for w in words for st in BLOCK_STEMS if w.startswith(st)} | {ph for ph in BLOCK_PHRASES if ph in snake.replace('-', '_')})
+    if hit:
+        block(f'{name} has "{"/".join(hit)}" in its name: it could publish, change, remove or spend on a public account. If it is read-only, its exact name must be added to READ_ONLY_TOOLS in .claude/hooks/publish_guard.py (Albert says yes).')
+    if PHRASE.search(snake): block(f'{name} would post on a public account.')
     if words & READ: return
     if words & WRITE and words & OBJECT: block(f'{name} would publish, change or remove something on a public account.')
     if words & WRITE and PUBLIC_SERVER.search(server): block(f'{name} is a write tool on a publishing account.')
@@ -91,8 +118,11 @@ def judge_file(path, body):
 
 def main():
     try: d = json.load(sys.stdin)
-    except Exception: sys.exit(0)              # not a hook call we can read: nothing to judge
-    tool, ti = d.get('tool_name') or '', d.get('tool_input') or {}
+    except Exception: d = None
+    if not isinstance(d, dict):                  # fail CLOSED: a call this guard cannot read is not a call it can clear
+        block('the hook input could not be read as a JSON object, so the call cannot be judged.')
+    tool, ti = d.get('tool_name'), d.get('tool_input') or {}
+    if not isinstance(tool, str) or not tool: block('the hook input has no tool name, so the call cannot be judged.')
     if not isinstance(ti, dict): ti = {}
     if tool.startswith('mcp__'): judge_connector(tool)
     elif tool == 'Bash': judge_shell(str(ti.get('command') or ''))
@@ -103,4 +133,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try: main()
+    except SystemExit: raise
+    except Exception as e:                       # a crash inside the guard is a block, never a pass
+        print(f'BLOCKED by publish_guard.py: the guard itself failed ({type(e).__name__}: {str(e)[:100]}), so the call is refused.', file=sys.stderr); sys.exit(2)

@@ -14,7 +14,7 @@ fi
 
 PROMPT=$(command -v jq >/dev/null && jq -r '.prompt // ""' <<<"$INPUT" 2>/dev/null || echo "")
 LOWER=$(echo "$PROMPT" | tr '[:upper:]' '[:lower:]' | head -c 2000 | sed -E 's/^no (problem|worries|rush|need|thanks)[^a-z]*//')
-if echo "$LOWER" | grep -Eq "(^no[,.!]? |^nope|that'?s (not|wrong)|that is (not|wrong)|(is|was|it'?s) (wrong|incorrect)|i (said|told you|asked( you)?) (to|not|for)|not what i (said|asked|meant|wanted)|you (missed|forgot|ignored|didn'?t)|(told|said|asked) .*(already|before|again)|don'?t do that|stop doing|i meant)"; then
+if echo "$LOWER" | grep -Eq "(^no[,.!]? |^nope|that'?s (not|wrong)|that is (not|wrong)|(is|was|it'?s) (wrong|incorrect)|i (said|told you|asked( you)?) (to|not|for)|not what i (said|asked|meant|wanted)|you (missed|forgot|ignored|didn'?t)|(told|said|asked) .*(already|before|again)|don'?t do that|stop doing|i meant|too (fast|slow)|repeats|not (captivating|joined)|already gone over|should not have happened)"; then
   ledger correction "$(echo "$PROMPT" | head -c 160)"
   echo "Learning loop: this looks like a correction from Albert. Fix it, then record it in this task's retro (--correction \"…\" in his words; plus --skill <name>:fail:\"lesson\":\"fix\" if a skill caused it). Repeated corrections become rules."
 fi

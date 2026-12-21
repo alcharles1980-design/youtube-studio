@@ -2,25 +2,62 @@
 # Git pre-commit: runs for EVERY committer (Claude, GPT, Codex, Cursor, a human), not just Claude Code.
 # Enabled by install.sh via: git config core.hooksPath .githooks
 FAIL=0
-STAGED=$(git diff --cached --name-only --diff-filter=ACM)
-[ -z "$STAGED" ] && exit 0
+HERE="$(dirname "$0")"
+. "$HERE/secret_patterns.sh"
+# Renamed and copied files count: ACMR (a commit that only renames and edits a file used to skip every check below).
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
 
-# 1. Secrets in staged content
-# tests/ holds deliberate fake keys to prove the guardrails work, so it is excluded from these two scans
-if git diff --cached -U0 -- . ':(exclude)tests' | grep -E '^\+' | grep -Eq '(-----BEGIN [A-Z ]*PRIVATE KEY|\b(AKIA|PK|AK)[A-Z0-9]{16,}\b|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{30,})'; then
-  echo "pre-commit: secret-like string in staged changes. Use env/app_config (integrations/SECRETS.md)."; FAIL=1
-fi
+# 1. Secrets in staged content, run BEFORE any early exit. The patterns live in .githooks/secret-patterns.txt, read only through
+# secret_patterns.sh, which fails CLOSED (a missing, empty or broken list blocks the commit). tests/ holds deliberate fake keys that the
+# tests build at run time; only the two files that must NAME key shapes are left out of the scan.
+git diff --cached -U0 -M -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' | grep -E '^\+' | secret_scan; RC=$?
+case $RC in
+  0) echo "pre-commit: secret-like string in staged changes. Use env/app_config (integrations/SECRETS.md)."; FAIL=1 ;;
+  1) ;;
+  *) echo "pre-commit: the secret scan could not run (see above), so this commit is refused."; FAIL=1 ;;
+esac
+[ -z "$STAGED" ] && { [ $FAIL = 0 ] && exit 0 || exit 1; }
 # 1b. Live trading endpoint in code (docs may mention it)
 if git diff --cached -U0 -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)tests' ':(exclude).githooks' ':(exclude).claude/hooks' | grep -E '^\+' | grep -Eq '(^|[^-a-z.])api\.alpaca\.markets'; then
   echo "pre-commit: live Alpaca trading endpoint in code. Research only: use the paper-api or data hosts."; FAIL=1
 fi
 # 2. Forbidden files
-echo "$STAGED" | grep -v '\.example$' | grep -Eq '(^|/)\.env($|\.)|(^|/)\.mcp\.json$|settings\.local\.json$|\.pem$|\.key$' \
+echo "$STAGED" | grep -v '\.example$' | grep -Eq '(^|/)\.env($|\.)|(^|/)\.mcp\.json$|settings\.local\.json$|\.pem$|\.key$|(^|/)secrets/|(^|/)HANDOFF_BUNDLE\.md$' \
   && { echo "pre-commit: refusing to commit secrets file(s)."; FAIL=1; }
 # 3. Big files belong on Hugging Face, not git (data/CATALOG.md storage rule)
 while IFS= read -r f; do
   [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 52428800 ] && { echo "pre-commit: $f is over 50MB. Put it on Hugging Face."; FAIL=1; }
 done <<< "$STAGED"
+# 3b. Media guard (20 Dec 2026, PILOT_LESSONS 170): the SpaceX branch's image history reached 7.9 GB and could not be pushed. No picture, video or
+# audio file under content/*/visuals/, content/*/voice/ or WORK/ goes into git, and no file over 5 MB anywhere. An unchanged tracked file passes;
+# small brand or reference assets are listed in .githooks/media_allow.txt (one path or glob per line, # for comments).
+MEDIA_RE='\.(jpg|jpeg|png|webp|gif|mp4|mov|webm|wav|mp3|m4a)$'
+media_allowed() {  # media_allowed <path>: unchanged in HEAD, or listed in media_allow.txt
+  local f="$1" pat
+  git cat-file -e "HEAD:$f" 2>/dev/null && [ "$(git rev-parse -q --verify "HEAD:$f")" = "$(git rev-parse -q --verify ":$f")" ] && return 0
+  [ -f "$HERE/media_allow.txt" ] || return 1
+  while IFS= read -r pat; do
+    case "$pat" in ''|'#'*) continue ;; esac
+    case "$f" in $pat) return 0 ;; esac
+  done < "$HERE/media_allow.txt"
+  return 1
+}
+MEDIA_BAD=""
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  LOW=$(printf '%s' "$f" | tr 'A-Z' 'a-z'); WHY=""
+  if printf '%s' "$LOW" | grep -Eq "^(content/[^/]+/(visuals|voice)/|work/).*$MEDIA_RE"; then WHY="a picture, video or audio file in a media folder"
+  elif [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 5242880 ]; then WHY="over 5 MB"; fi
+  if [ -n "$WHY" ] && ! media_allowed "$f"; then MEDIA_BAD="$MEDIA_BAD
+  $f ($WHY)"; fi
+done <<< "$STAGED"
+if [ -n "$MEDIA_BAD" ]; then
+  if [ -f pipeline/imagery/media_sync.py ]; then SYNC="python3 pipeline/imagery/media_sync.py"; else SYNC="python3 scripts/deliver.py"; fi
+  echo "pre-commit: media does not go into git (the SpaceX branch's images reached 7.9 GB and could not be pushed, 20 Dec 2026):$MEDIA_BAD"
+  echo "  Put the file on Hugging Face (Greattests/youtube-studio-media) with $SYNC, and list it in the video's visuals/media_manifest.json."
+  echo "  Unstage it: git reset -q HEAD -- <file>. A small brand or reference asset that must live in git: add its path to .githooks/media_allow.txt."
+  FAIL=1
+fi
 # 4. Syntax of changed scripts and configs
 while IFS= read -r f; do
   case "$f" in
@@ -34,6 +71,24 @@ while IFS= read -r f; do
   case "$f" in *.sh|.githooks/*) [ -f "$f" ] && grep -nE "\$\{[A-Za-z_]+:[-+][^}]*'[^}]*\}" "$f" | grep -v '^[0-9]*: *#' \
       && { echo "pre-commit: apostrophe inside \${…:+…} in $f (breaks bash parsing; reword)."; FAIL=1; } ;; esac
 done <<< "$STAGED"
+# 4c. content/BOARD.md is generated from the status pages: build it from the STAGED status pages (never from unstaged edits) and add it
+# to this commit. The engine runs on a copy of the staged tree in a temporary folder; if it fails, the commit is refused with its message.
+if echo "$STAGED" | grep -Eq '^content/[^/]+/status\.md$' && [ -f scripts/engine.py ]; then
+  TMPB=$(mktemp -d); trap 'rm -rf "$TMPB"' EXIT INT TERM HUP
+  if git checkout-index -a --prefix="$TMPB/" 2>"$TMPB.err" && (cd "$TMPB" && python3 scripts/engine.py board --write >/dev/null 2>"$TMPB.err"); then
+    BSHA=$(git hash-object -w "$TMPB/content/BOARD.md") && git update-index --add --cacheinfo "100644,$BSHA,content/BOARD.md" \
+      && { git diff --quiet -- content/BOARD.md || cp "$TMPB/content/BOARD.md" content/BOARD.md; } \
+      && echo "pre-commit: content/BOARD.md rebuilt from the staged status pages and added to this commit" \
+      || { echo "pre-commit: could not add the rebuilt content/BOARD.md to the commit"; FAIL=1; }
+  else
+    echo "pre-commit: could not rebuild content/BOARD.md, so the commit is refused. The engine said: $(tail -n 3 "$TMPB.err" | tr '\n' ' ')"; echo "Run: python3 scripts/engine.py board --write"; FAIL=1
+  fi
+  rm -f "$TMPB.err"
+fi
+# 4d. A staged status page: the approvals record (memory/APPROVALS.md) must still match every word of Albert's on any status page; fail on error (17 Dec 2026, structure review)
+if echo "$STAGED" | grep -Eq '^content/[^/]+/status\.md$' && [ -f scripts/approve.py ]; then
+  if ! APPR=$(python3 scripts/approve.py check 2>&1); then echo "pre-commit: scripts/approve.py check failed, so a status page holds an approval the record does not:"; echo "$APPR" | tail -n 8; FAIL=1; fi
+fi
 # 5. Any state.json must keep the schema's required keys
 for f in $(echo "$STAGED" | grep '\.state\.json$'); do
   for k in $(jq -r '.required[]' continuity/state.schema.json 2>/dev/null); do

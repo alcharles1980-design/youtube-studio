@@ -8,9 +8,12 @@ this page doesn't replace them, it says how to pass each one first time. The tar
 **Rule of thumb:** a problem costs minutes at the outline, an hour at the script, a voice job at the lines, and a render
 plus Albert's time after the cut. Push every check as early as it can go.
 
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+
 ## Before a sentence is written (gates 1-1b)
 - [ ] Research gate done: `yt-video-research` skill, `content/<slug>/research/research.md` complete (topic verdict, winning titles, thumbnails, structure, our version) and Albert has said yes to the topic, title and angle.
 - [ ] Watch the benchmark video (`previews/v6-phone-720p.mp4`) and read `BENCHMARK.md`, `PILOT_LESSONS.md` and `SCRIPT_FLAWS.md`.
+  (Added 14 Dec 2026, setup review: `previews/v6-phone-720p.mp4` is not in git. It is on Hugging Face; the full path is in `channel/BENCHMARK.md`, "Files".)
 - [ ] Sources first: every number you plan to use is in a primary source, with its date, saved in `script.md` Sources.
 - [ ] `outline.md` (template): main question by 0:30 (R2; the pilot's 37 s was a one-off), a misconception, chapters
       that each **turn**, a midpoint flip, an "other side" chapter, a planted ending. **Write each chapter's bridge
@@ -26,6 +29,7 @@ plus Albert's time after the cut. Push every check as early as it can go.
 - [ ] Read every list aloud: its items must share one grammar (F26).
 - [ ] `python pipeline/qa/ai_tells.py script.md`: FRAGMENTS, FILLER, CHANNEL-CONTEXT, TIME RUNS BACKWARDS, MONTH WITHOUT
       A YEAR and **KNOWN-WRONG** (every wording Albert ever corrected) all empty.
+  (Added 14 Dec 2026, setup review: the one list of must-be-empty `ai_tells` lists is in `channel/AGENT_STANDARDS.md` section 5; it also holds SAME FACT TWICE, which `pre_albert.py` checks.)
 - [ ] Read the whole script aloud as one passage, then check SCRIPT_FLAWS A, B and C line by line.
 - [ ] Cold review (`pipeline/qa/cold_review_prompt.md`) by a fresh agent: aim for **85+ with facts PASS in round 1**.
       After every rewrite run `fact_diff.py`: only the intended changes.
@@ -45,20 +49,24 @@ plus Albert's time after the cut. Push every check as early as it can go.
       - hold map: **0 HIGH** (no hold into a chapter); answer every MEDIUM (8 s+);
       - look at every seam sheet: the last second of each chapter ends on something new; a clean cut; the chapter title
         alone; no overlaps (P5, P19). Fix, rebuild `--stills`, run again.
+  (Added 17 Dec 2026, agent audit: PL71 -> `plan_holds.py` before `seam_stills.py`, no filming (contract_check); hold numbers: `channel/AGENT_STANDARDS.md` section 3a.)
 
 ## Voice (gate 8): no take Albert would catch
 - [ ] Four takes a line at R13; `pick_takes.py` over all of them; hook gaps by meaning; at most 4% speed-up.
 - [ ] `listen_check.py` on hook and body: **0 NUMBER?**; listen to every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT?
       line, and swap the take where it sounds wrong (V11, V12). Fewer flags than the benchmark's 49.
 - [ ] Then run `seam_stills.py` again on pages built from the real timings, if it last ran on estimates.
+  (Added 17 Dec 2026, agent audit: V14, PL76-80 -> dates said in full, close listen, retakes only via `retake_passages.py` (contract_check).)
 
 ## Opening test, render and the cut Albert sees (gates 9-10d)
 - [ ] 45-second opening test (`render_video.py VIDEO WORK --opening`); Albert approves.
+  (Correction, 14 Dec 2026 (setup review): this opening test is not here in time. It runs straight after gate 4, before the lines, pictures and voice of the body above; see the stage order at the top of this page. Its checks: `python3 scripts/pre_albert.py content/<folder> --opening <file>`, then Albert's yes recorded with `scripts/approve.py record` (usage at the top of `content/_template/status.md`).)
 - [ ] `render_video.py VIDEO WORK --chunks` (the final-file check runs at the end).
 - [ ] `final_check.py`: 0 CRITICAL, 0 HIGH. Its holds should match the seam check's; if one is new, find out why.
 - [ ] `qa_report.py` with the final check and both listen-backs: 0 CRITICAL, 0 HIGH. Answer every MEDIUM in `status.md`.
 - [ ] Compare with `BENCHMARK.md` row by row. Anything worse than v6 gets fixed or explained before Albert watches.
 - [ ] Send Albert the phone copy, the upload copy and the QA report.
+  (Corrected 17 Dec 2026, agent audit: replaces "Send Albert" for every agent: the showrunner sends it, and only through `python3 scripts/deliver.py` (Hugging Face, `media.json`, `scripts/pre_albert.py`; it refuses on a FAIL). Before the render: `render_video.py` refuses without LISTEN-BODY; one render per work folder, stopped only with `render_video.py --stop WORK`.)
 
 ## Packaging (gates 1 and 11): `channel/PACKAGING.md`
 - [ ] At gate 1: rival titles and thumbnails logged in `packaging.md`; title A approved by Albert, title B and both
@@ -70,3 +78,28 @@ plus Albert's time after the cut. Push every check as early as it can go.
 Each note becomes, the same day: a row in `PILOT_LESSONS.md` (or the video's own lessons), a flaw in SCRIPT_FLAWS, a
 wrong wording in `known_wrong.tsv` where it is words, an automatic check where one is possible, and a checklist line.
 A new version re-voices only the changed lines (one job, four seeds) and re-renders with `--chunks`.
+
+## Added 20 Dec 2026 (Albert 04:52 ET: "get these pointers right first time"; after SpaceX v2)
+- Pictures follow R17 from the first draft: a full-frame scene under every step, cards sized to their words, varied layouts and motion (variety_check), no bare background (frame_fill).
+- Pace bar: 30+ changes a minute on the stricter count and no still over 5 s in the body (pace_targets.json; R1 dated addition).
+- Card source lines come from the claims rows (card_sources); filing-page highlights are the filing's own words (docpage_quotes); no digits in ids.
+PILOT_LESSONS 97 -> pictures start only on a script Albert accepted (test_script_accepted)
+- contract_check blocks the render on every one of these for any video dated 2026-12-17 or later (tests/test_r17_scope.py).
+PILOT_LESSONS 108 -> full renders only via scripts/render_fg.sh, in the foreground (test_render_fg)
+
+## Added 20 Dec 2026 (Albert 16:10 ET: imagery rules, PILOT_LESSONS 150-156)
+R18a -> 4-5 different images a paragraph, none twice, new background every 6 s (unique_images)
+R18c -> motion on every background: parallax, camera move or moving elements (motion_check)
+R18d -> 6+ layout types rotated, none over 20% of screen time (layout_variety)
+R18b -> real subjects get licensed archive pictures with a sources row (archive_sources)
+R18e -> size every card to its words so nothing overlaps (text_fit)
+R18g -> AI jobs: allowed models only, logged, $3 a run, $5 a video (spend_check)
+R18i -> realistic AI scenes or clips need the ai_disclosure flag (ai_disclosure)
+The pack's map.md header shows UNIQUE, ARCHIVE, MOTION, LAYOUT and TEXTFIT: all PASS before any hand-off.
+
+## Added 20 Dec 2026 (Albert 21:42 ET: R19 visibly different pictures, PILOT_LESSONS 180-183)
+R19a -> 8+ different images a paragraph (aim 16), shown in multi-image layouts, never by cutting faster than 2.5 s (unique_images)
+R19b -> no near-copies: every picture its own picture, not an edit of another (near_copy)
+R19c -> different scenes: 12+ scene types, none over 15%, nothing alike within 30 s (scene_similarity)
+R19d -> label every picture (framing, place, angle, kind, tone) in the plan; rotate framing and kind (shot_kind)
+The pack's map.md header shows COUNT, NEARCOPY, SCENES and SHOTS: all PASS before any hand-off.

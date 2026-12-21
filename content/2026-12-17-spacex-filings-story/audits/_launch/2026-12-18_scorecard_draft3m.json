@@ -1,0 +1,53 @@
+{
+  "kind": "cold",
+  "key": "scorecard",
+  "video": "2026-12-17-spacex-filings-story",
+  "draft": "3m",
+  "round": 7,
+  "scored_rounds_before": 6,
+  "report": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_scorecard_draft3m.md",
+  "prompt": "pipeline/qa/cold_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 5510e0816d86",
+    "Claims sha: 842eba7c1edf",
+    "Revision: 735419c",
+    "Claims blob: bcca9bf98e4baac46f1cfa9d6f6a4840a312d429",
+    "Spoken sha: 90ce51431449",
+    "Screen sha: 4ab36934f413",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-17-spacex-filings-story_2026-12-18_cold_3m/content/2026-12-17-spacex-filings-story",
+  "script_sha": "5510e0816d86",
+  "script_blob": "389633e2cc50c1ad36b0200b8a18c6fb989a3660",
+  "tools": {
+    "ai_tells": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_cold_draft3m_round7.txt",
+    "fact_diff": "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_cold_draft3m_round7.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "735419cb8c0669aee45306ba1a674f556eee1969",
+  "tree": {
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_ai_tells_cold_draft3m_round7.txt": [
+      "??",
+      "4ba49829ce1216ba"
+    ],
+    "content/2026-12-17-spacex-filings-story/audits/2026-12-18_fact_diff_cold_draft3m_round7.txt": [
+      "??",
+      "a682ed2800607d5d"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-18 21:56 ET",
+  "state": "saved",
+  "albert_word": null,
+  "saved": "2026-12-18 22:01 ET",
+  "verdict": "PASS",
+  "score": "86",
+  "real": 1,
+  "report_sha256": "2cfbaddbc5fbaacf8fc9b704edb8b296e3a604450c765598b947af5d47d9a42c"
+}

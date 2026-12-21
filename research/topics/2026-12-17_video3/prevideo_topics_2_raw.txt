@@ -1,0 +1,12 @@
+verdict                500K+   top views  interest    4wk  topic
+GO                         7  27,707,604      19.0     4%  disney
+GO                         1     693,252       7.6    -8%  tesla
+GO                         3   2,627,166       1.4    -9%  walmart
+GO                         4  10,648,910       1.2   -37%  spacex
+GO                         8  43,922,566         -      -  jeff bezos amazon
+GO                         5   5,720,587         -      -  nike history
+GO                         6   2,806,168         -      -  microsoft history
+GO                         8   2,188,795         -      -  how spacex makes money
+NEW ANGLE ONLY            11  51,829,972         -      -  steve jobs apple
+NEW ANGLE ONLY            10  17,467,512         -      -  elon musk story
+saved research/data/2026-12-17_topics.csv  (interest: YouTube search, one scale anchored on 'tesla'; - = too low to measure)

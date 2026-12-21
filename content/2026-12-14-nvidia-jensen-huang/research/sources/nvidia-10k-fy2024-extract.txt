@@ -1,0 +1,45 @@
+NVIDIA Corporation, Annual Report on Form 10-K for the fiscal year ended 28 Jan 2024, filed 21 Feb 2024. Accession 0001045810-24-000029. URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm
+Extract: every paragraph of the filing (as converted to plain text) that holds one of these words: Data Center | $, Revenue | $ | 60,922, Net income | $ | 29,760, Operating income | 32,972
+Retrieved 2026-12-14 by the source-researcher from SEC EDGAR. Whitespace normalised; words unchanged.
+
+[line 655] Revenue | $ | 60,922 | $ | 26,974 | Up 126% |
+
+[line 659] Net income | $ | 29,760 | $ | 4,368 | Up 581% |
+
+[line 983] Revenue | $ | 60,922 | $ | 26,974 | $ | 26,914 |
+
+[line 991] Operating income | 32,972 | 4,224 | 10,041 |
+
+[line 998] Net income | $ | 29,760 | $ | 4,368 | $ | 9,752 |
+
+[line 1013] Net income | $ | 29,760 | $ | 4,368 | $ | 9,752 |
+
+[line 1117] Net income | $ | 29,760 | $ | 4,368 | $ | 9,752 |
+
+[line 1385] Net income | $ | 29,760 | $ | 4,368 | $ | 9,752 |
+
+[line 1912] Total revenue | $ | 60,922 | $ | 26,974 | $ | 26,914 |
+
+[line 1919] Data Center | $ | 47,525 | $ | 15,005 | $ | 10,613 |
+
+[line 1924] Total revenue | $ | 60,922 | $ | 26,974 | $ | 26,914 |
+
+--- Table rows (whitespace collapsed; cells separated by |) ---
+
+[match for "Data Center \| \$ \| 47,525"] he following table summarizes information pertaining to our revenue by each of the specialized markets we serve: | Year Ended | Jan 28, 2024 | Jan 29, 2023 | Jan 30, 2022 | Revenue: | (In millions) | Data Center | $ | 47,525 | $ | 15,005 | $ | 10,613 | Gaming | 10,447 | 9,067 | 12,462 | Professional Visualization | 1,553 | 1,544 | 2,111 | Automotive | 1,091 | 903 | 566 | OEM and Other | 306 | 455 | 1,162 | Total revenue | $ | 60,922 | $ | 26,974 | $ | 26,914 | 79 Table of Contents NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements (Continued) The following table presents summarized information for long-lived assets by country. Long-li
+
+[match for "Operating income \| 32,972"] d development | 8,675 | 7,339 | 5,268 | Sales, general and administrative | 2,654 | 2,440 | 2,166 | Acquisition termination cost | — | 1,353 | — | Total operating expenses | 11,329 | 11,132 | 7,434 | Operating income | 32,972 | 4,224 | 10,041 | Interest income | 866 | 267 | 29 | Interest expense | ( 257 ) | ( 262 ) | ( 236 ) | Other, net | 237 | ( 48 ) | 107 | Other income (expense), net | 846 | ( 43 ) | ( 100 ) | Income before income tax | 33,818 | 4,181 | 9,941 | Income tax expense (benefit) | 4,058 | ( 187 ) | 189 | Net income | $ | 29,760 | $ | 4,368 | $ | 9,752 | Net income per share: | Basic | $ | 12.05 | $ | 1.76 | $ | 3.91 | Diluted | $ | 11.93 | $ | 1.74 | $
+
+[match for "Net income \| \$ \| 29,760 \| \$ \| 4,368"] e | $ | 60,922 | $ | 26,974 | Up 126% | Gross margin | 72.7 | % | 56.9 | % | Up 15.8 pts | Operating expenses | $ | 11,329 | $ | 11,132 | Up 2% | Operating income | $ | 32,972 | $ | 4,224 | Up 681% | Net income | $ | 29,760 | $ | 4,368 | Up 581% | Net income per diluted share | $ | 11.93 | $ | 1.74 | Up 586% | We specialize in markets where our computing platforms can provide tremendous acceleration for applications. These platforms incorporate processors, interconnects, software, algorithms, systems, and services to deliver unique value. Our platforms address four large markets where our expertise is critical: Data Center, Gaming, Professional Visualization, and Automotive. R
+
+[match for "Net income \| \$ \| 29,760 \| \$ \| 4,368"] ) | Other, net | 237 | ( 48 ) | 107 | Other income (expense), net | 846 | ( 43 ) | ( 100 ) | Income before income tax | 33,818 | 4,181 | 9,941 | Income tax expense (benefit) | 4,058 | ( 187 ) | 189 | Net income | $ | 29,760 | $ | 4,368 | $ | 9,752 | Net income per share: | Basic | $ | 12.05 | $ | 1.76 | $ | 3.91 | Diluted | $ | 11.93 | $ | 1.74 | $ | 3.85 | Weighted average shares used in per share computation: | Basic | 2,469 | 2,487 | 2,496 | Diluted | 2,494 | 2,507 | 2,535 | See accompanying notes to the consolidated financial statements. 50 Table of Contents NVIDIA Corporation and Subsidiaries Consolidated Statements of Comprehensive Income (In millions) Year Ended | Jan 2
+
+--- Added 14 Dec 2026 for the outline (paragraphs holding: Data Center revenue for fiscal year 2024; Recent technologies, such as generative AI models, have emerged) ---
+
+[line 407] We build technology and introduce products for new and innovative use cases and applications, such as NVIDIA DGX Cloud services, NVIDIA AI Foundations, Omniverse platform, LLMs, and generative AI models. Our demand estimates for new use cases, applications, and services can be incorrect and create volatility in our revenue or supply levels, and we may not be able to generate significant revenue from these use cases, applications, and services. Recent technologies, such as generative AI models, have emerged, and while they have driven increased demand for Data Center, the long-term trajectory is unknown. Because our products may be used in multiple use cases and applications, it is difficult for us to estimate with any reasonable degree of precision the impact of generative AI models on our reported revenue or forecasted demand. Additionally, we started shipping our CPU product offerings, the Grace CPU and Grace Hopper Superchips, in the third quarter of fiscal year 2024. Our ability to adequately predict our CPU demand may create volatility in our revenue or supply levels.
+
+[line 635] We build technology and introduce products for new and innovative use cases and applications such as our NVIDIA DGX Cloud services, Omniverse platform, LLMs, and generative AI models. Our demand estimates for new use cases, applications, and services can be incorrect and create volatility in our revenue or supply levels, and we may not be able to generate significant revenue from these use cases, applications, and services. Recent technologies, such as generative AI models, have emerged, and while they have driven increased demand for Data Center, the long-term trajectory is unknown.
+
+[line 663] Data Center revenue for fiscal year 2024 was up 217%. Strong demand was driven by enterprise software and consumer internet applications, and multiple industry verticals including automotive, financial services, and healthcare. Customers across industry verticals access NVIDIA AI infrastructure both through the cloud and on-premises. Data Center compute revenue was up 244% in the fiscal year. Networking revenue was up 133% in the fiscal year.
+
+[line 670] Data Center revenue for fiscal year 2024 was $47.5 billion, up 217% from fiscal year 2023. In Data Center, we launched AI inference platforms that combine our full-stack inference software with NVIDIA Ada, NVIDIA Hopper and NVIDIA Grace Hopper processors optimized for generative AI, LLMs and other AI workloads. We introduced NVIDIA DGX Cloud and AI Foundations to help businesses create and operate custom large language models and generative AI models. As AV algorithms move to video transformers, and more cars are equipped with cameras, we expect NVIDIA’s automotive data center processing demand to grow significantly. We estimate that in fiscal year 2024, approximately 40% of Data Center revenue was for AI inference. In the fourth quarter of fiscal year 2024, large cloud providers represented more than half of our Data Center revenue, supporting both internal workloads and external customers. We announced NVIDIA Spectrum-X, an accelerated networking platform for AI.

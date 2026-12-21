@@ -1,0 +1,1378 @@
+                                                 Commercial Space
+                                                 Transportation
+
+
+
+
+Quarterly Launch Report
+2nd Quarter 2006
+Featuring Launch results from the 1st Quarter 2006 and
+Forecasts for the 2nd and 3rd Quarters 2006.
+
+Quarterly Report Topic: Commercial Space and Launch Insurance:
+                        Current Market and Future Outlook
+                                                                    HQ-020906.INDD
+Second Quarter 2006 Quarterly Launch Report                                                                                                1
+
+
+Introduction
+The Second Quarter 2006 Quarterly Launch Report features launch results from the first quarter
+of 2006 (January-March 2006) and forecasts for the second quarter of 2006 (April-June 2006)
+and the third quarter of 2006 (July-September 2006). This report contains information on
+worldwide commercial, civil, and military orbital and commercial suborbital space launch events.
+Projected launches have been identified from open sources, including industry references,
+company manifests, periodicals, and government sources. Projected launches are subject to
+change.
+
+This report highlights commercial launch activities, classifying commercial launches as one or
+both of the following:
+
+• Internationally-competed launch events (i.e., launch opportunities considered
+  available in principle to competitors in the international launch services market)
+
+• Any launches licensed by the Office of Commercial Space Transportation of the Federal
+  Aviation Administration under 49 United States Code Subtitle IX, Chapter 701 (formerly the
+  Commercial Space Launch Act)
+
+
+
+Contents
+First Quarter 2006 Highlights . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .2
+Vehicle Use . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .3
+Commercial Launch Events by Country . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Commercial vs. Non-commercial Launch Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+Orbital vs. Suborbital Launch Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+Launch Successes vs. Failures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+Payload Use . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+Payload Mass Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+Commercial Launch Trends . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .7
+Commercial Launch History . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .8
+Special Report: Commercial Space and Launch Insurance: Current Market and Future
+Outlook . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .SR-1
+Appendix A: First Quarter 2006 Orbital and Suborbital Launch Events . . . . . . . . . . . . . . . . .A-1
+Appendix B: Second Quarter 2006 Projected Orbital and Suborbital Launch Events                                                 . . . . .B-1
+Appendix C: Third Quarter 2006 Projected Orbital and Suborbital Launch Events . . . . . . . .C-1
+
+
+
+
+  Cover (photo courtesy of Sea Launch, copyright © 2006): Sea Launch’s Zenit 3SL vehicle
+  lifts off from the Odyssey Launch Platform in the Pacific Ocean carrying a commercial
+  communications satellite in February 2006.
+Second Quarter 2006 Quarterly Launch Report                                                                      2
+
+
+  First Quarter 2006 Highlights
+  In January, the U.S. Department of Defense (DoD) conditionally approved a plan to allow Lockheed Martin
+  and Boeing to merge their fleets of Evolved Expendable Launch Vehicles (EELVs) into a 50-50 partnership
+  aimed at cutting costs for both firms.
+
+  In January, the Indian Space Research Organisation (ISRO) demonstrated an air-breathing scramjet engine
+  at Mach 6 for seven seconds at the Vikram Sarabhai Space Center in Thiruvananthapuram, India. The
+  scramjet test was the latest step in a program to develop an Indian rocket engine aimed at cutting satellite
+  launch costs to between $500 and $1,000 per kilogram (roughly $1,000 to $2,000 per pound) to low Earth
+  orbit (LEO). The next step is to demonstrate the engine suborbitally aboard a sounding rocket.
+
+  ISRO also in January kicked off an internal review process leading up to an expected 2007 decision on
+  whether to mount an effort to conduct an indigenous manned spaceflight in 2015 aboard an upgraded
+  version of India’s Geostationary Satellite Launch Vehicle (GSLV).
+
+  In January, Rocketplane discussed plans to conduct an atmospheric flight test of its four-seater suborbital
+  spaceplane in January 2007, which will be followed by 24 more test flights before entering commercial
+  service.
+
+  In January, the Russian state news agency RIA Novosti reported the timetable for the development of the
+  Kliper vehicle, manufactured by the Russian company Energia. The first unmanned test flight of the Kliper is
+  scheduled for 2012; the first manned test flight is slated for 2013; and the first crewed flight of the six-person
+  vehicle to the International Space Station (ISS) is expected in 2015.
+
+  In February, the State of New Mexico agreed to provide $100 million over three years to fund construction of
+  a spaceport to support commercial suborbital space tourism. The site will be located 45 miles north of Las
+  Cruces. Virgin Galactic CEO Richard Branson plans to base his US space tourism operation at the new
+  spaceport. Virgin Galactic is considering basing its European space tourism operations in Kiruna, Sweden.
+
+  Also in February, Space Adventures announced plans to develop commercial suborbital spaceports in Ras
+  al-Khaimay, United Arab Emirates, as well as Singapore, co-funded by local government and business
+  leaders. The spaceports will feature astronaut training facilities, public education and interactive visitor
+  centers, and other attractions including high altitude jet flights and a simulated zero-gravity enviroment via a
+  neutral buoyancy tank. These spaceports may use a suborbital tourism vehicle being jointly planned by
+  Space Adventures and Russia's Myasischev Design Bureau. The vehicle, called Explorer, would be able to
+  carry five people.
+
+  On March 1, an International Launch Services (ILS) flight of a Proton vehicle from Baikonur carrying the
+  EADS Astrium-built Arabsat 4A failed when the booster’s Breeze M upper stage terminated prematurely.
+  Arabsat 4A was effectively lost when it was left stranded in an irrecoverable orbit. An investigation by a
+  Russian State Commission subsequently concluded that the cause of the premature shutdown was likely a
+  foreign particle blocking the nozzle of the hydraulic pump that fed the booster’s oxidizer supply. ILS Proton
+  launches are expected to resume in the second quarter of 2006.
+
+  In early March, the majority owner of Rocketplane, George French, purchased Kistler Aerospace, forming a
+  new company, Rocketplane Kistler. The new company’s Rocketplane division is continuing work on its
+  proposed suborbital tourism vehicle, Rocketplane XP. Meanwhile, French, who also serves as CEO, has said
+  that the first priority for the company’s Kistler division is pursuing commercial ISS resupply opportunities.
+
+  On March 7, the Russian Space Agency Roscosmos announced that Japanese entrepreneur Daisuke
+  Enomoto had been cleared to fly aboard a Soyuz spacecraft to the ISS in October 2006 as the fourth Space
+  Adventures space tourist. Enomoto will be following space tourists Dennis Tito in 2001, Mark Shuttleworth in
+  2002, and Gregory Olsen in 2005.
+
+  On March 25, the Falcon 1 vehicle, developed and operated by Space Exploration Technologies Corporation
+  (SpaceX), failed approximately 30 seconds into its initial launch attempt from Kwajalein Atoll in the Pacific
+  Ocean. The booster was carrying the U.S. Air Force Academy’s cadet-built Falconsat 2 satellite, which was
+  partially recovered. The failure is thought to have been caused by a fuel leak near the first stage engine that
+  caused a fire around the top of the main engine that cut into the first stage helium pneumatic system. The
+  resulting loss in pneumatic pressure caused the engine prevalves to close, shutting down the engine.
+
+  SpaceX is undertaking a full review of the vehicle following the failure, and hopes to stage another Falcon 1
+  launch attempt before the end of 2006.
+Second Quarter 2006 Quarterly Launch Report                                                                                                          3
+
+
+Vehicle Use
+(January 2006 – September 2006)
+ Figure 1: First Quarter 2006                      Figure 2: Second Quarter 2006                      Figure 3: Third Quarter 2006
+           Total Launch Vehicle                              Total Projected                                    Total Projected
+           Use                                               Launch Vehicle Use                                 Launch Vehicle Use
+
+
+
+
+                     USA (30%)                                            USA (25%)                                       USA (22%)
+     Atlas 5              1                          Atlas 5              1                              Delta 2                     2
+
+   Falcon 1               1                          Delta 2              1                             Pegasus              1
+                                                     Delta 4                      2                      Shuttle                     2
+ Pegasus XL               1
+                                                    Minotaur              1                                              CHINA (4%)
+                     EUROPE (10%)                                                                     Long March             1
+                                                                       CHINA (5%)
+    Ariane 5              1
+                                                  Long March              1                                              EUROPE (13%)
+                     JAPAN (30%)                                                                        Ariane 5                             3
+                                                                       EUROPE (5%)
+       H 2A                       2                                                                                       INDIA (9%)
+                                                    Ariane 5              1
+         M5               1                                                                               GSLV               1
+                                                                       JAPAN (5%)
+                                                                                                          PSLV               1
+                     MULTI (10%)                      PSLV                1
+   Zenit 3SL              1                                                                                              JAPAN (9%)
+                                                                       MULTI (10%)
+                                                                                                           H 2A              1
+                     RUSSIA (20%)                  Zenit 3SL                      2
+                                                                                                            M5               1
+     Soyuz                1                                            RUSSIA (50%)
+                                                                                                                         MULTI (9%)
+     Proton               1                           Dnepr                       2                    Zenit 3SL                     2
+                                                      Proton                      2
+                                                                                                                          RUSSIA (35%)
+                                                        Shtil             1                               Dnepr              1
+               0      1       2       3   4   5
+                                                      Soyuz                                   4           Proton                             3
+                                                     START                1                              Rockot              1
+                                                                                                          Soyuz                              3
+                                                                0     1       2       3   4       5
+
+
+
+                                                                                                                   0     1       2       3       4   5
+
+
+
+
+                   Total = 10                                       Total = 20                                         Total = 23
+
+Figures 1-3 show the total number of orbital and suborbital launches (commercial and government) of
+each launch vehicle and the resulting market share that occurred in the first quarter of 2006, as well as
+projecting this information for the second quarter of 2006 and third quarter of 2006. The launches are
+grouped by the country in which the primary vehicle manufacturer is based. Exceptions to this grouping
+are launches performed by Sea Launch, which are designated as multinational.
+
+Note: Percentages for these and subsequent figures may not add up to 100 percent due to rounding of
+individual values.
+Second Quarter 2006 Quarterly Launch Report                                                                       4
+
+
+Commercial Launch Events by Country
+(January 2006 – September 2006)
+  Figure 4: First Quarter 2006         Figure 5: Second Quarter 2006         Figure 6: Third Quarter 2006
+            Commercial Launch                    Projected Commercial                  Projected Commercial
+            Events by Country                    Launch Events by                      Launch Events by
+                                                 Country                               Country
+                                                  Europe
+  Russia                     Europe    USA        10% (1)       India        Russia                     Europe
+  33% (1)                    33% (1)   20% (2)                  10% (1)      50% (4)                    25% (2)
+
+
+
+
+                                                                    Multi.
+                                                                    20%
+                                                                    (2)
+
+
+
+                                                                                                         Multi.
+                                                                                                        25% (2)
+               Multi.                             Russia
+              33% (1)                             40% (4)
+
+
+              Total = 3                          Total = 10                             Total = 8
+
+ Figures 4-6 show all commercial orbital and suborbital launch events that occurred in the first quarter
+ of 2006 and that are projected for the second quarter of 2006 and third quarter of 2006.
+
+
+
+Commercial vs. Non-commercial Launch Events
+(January 2006 – September 2006)
+  Figure 7: First Quarter 2006         Figure 8: Second Quarter 2006         Figure 9: Third Quarter 2006
+            Commercial vs.                       Projected Commercial                  Projected Commercial
+            Non-commercial                       vs. Non-commercial                    vs. Non-commercial
+            Launch Events                        Launch Events                         Launch Events
+                          Commercial                          Commercial                             Commercial
+                          30% (3)                             50% (10)                               35% (8)
+
+
+
+
+   Non-commercial                       Non-commercial                        Non-commercial
+   70% (7)                              50% (10)                              65% (15)
+
+
+             Total = 10                          Total = 20                             Total = 23
+
+ Figures 7-9 show commercial vs. non-commercial orbital and suborbital launch events that occurred in
+ the first quarter of 2006 and that are projected for the second quarter of 2006 and third quarter of 2006.
+Second Quarter 2006 Quarterly Launch Report                                                                    5
+
+
+Orbital vs. Suborbital Launch Events
+(January 2006 – September 2006)
+  Figure 10: First Quarter 2006       Figure 11: Second Quarter 2006        Figure 12: Third Quarter 2006
+             Orbital vs. Suborbital              Projected Orbital vs.                 Projected Orbital vs.
+             Launch Events                       Suborbital Launch                     Suborbital Launch
+                                                 Events                                Events
+
+                     Suborbital                           Suborbital                            Suborbital
+                     0% (0)                               0% (0)                                0% (0)
+
+
+
+
+    Orbital                            Orbital                                Orbital
+    100% (10)                          100% (20)                              100% (23)
+
+
+                Total = 10                         Total = 20                             Total = 23
+
+ Figures 10-12 show orbital vs. suborbital launch events that occurred in the first quarter of 2006 and
+ that are projected for the second quarter of 2006 and third quarter of 2006.
+
+
+
+
+Launch Successes vs. Failures
+(January 2006 – March 2006)
+
+                                      Figure 13: First Quarter 2006
+                                                 Launch Successes
+                                                 vs. Failures
+
+                                       Failures 20% (2)
+
+
+
+
+                                                                Successes
+                                                                80% (8)
+
+
+                                                   Total = 10
+
+ Figure 13 shows orbital and suborbital launch successes vs. failures for the period from January 2006
+ to March 2006. Partially-successful orbital launch events are those where the launch vehicle fails to
+ deploy its payload to the appropriate orbit, but the payload is able to reach a useable orbit via its own
+ propulsion systems. Cases in which the payload is unable to reach a useable orbit or would use all of
+ its fuel to do so are considered failures.
+Second Quarter 2006 Quarterly Launch Report                                                                                                          6
+
+
+Payload Use (Orbital Launches Only)
+(January 2006 – September 2006)
+ Figure 14: First Quarter 2006                  Figure 15: Second Quarter 2006                   Figure 16: Third Quarter 2006
+            Payload Use                                    Projected Payload Use                            Projected Payload Use
+
+
+            Scientific
+                                                    Scientific                    Comm.                      Scientific
+            14% (2)                                                                                                                      Comm.
+                                   Comm.            30% (15)                      24% (12)                   13% (6)
+                                                                                                                                         33% (4)
+                                   29% (4)                                                                                                Comm.
+                                                                                                  Remote                                  29% (13)
+ Remote                                                                                           Sensing
+ Sensing                                                                                          7% (3)
+ 7% (1)
+                                                                                                  Nav.
+ Meteor.                                                                                          4% (2)
+ 7% (1)                                                                                          Crewed
+                                                                                                 4% (2)
+   ISS                                          Remote                                           Meteor.
+   7% (1)                                       Sensing                                Dev.      2% (1)
+                                                8% (4)                                 16% (8)      ISS
+                                                                                                    7% (3)
+                                   Dev.
+                                   36% (5)                  Meteor.               Classified                 Classified             Dev.
+                                                            14% (7)        ISS    4% (2)                     4% (2)                 29% (13)
+                                                                           4% (2)
+
+
+
+
+                   Total = 14                                      Total = 50                                         Total = 45
+
+ Figures 14-16 show total payload use (commercial and government), actual for the first quarter of 2006
+ and projected for the second quarter of 2006 and third quarter of 2006. The total number of payloads
+ launched may not equal the total number of launches due to multi-manifesting, i.e., the launching of
+ more than one payload by a single launch vehicle.
+
+Payload Mass Class (Orbital Launches Only)
+(January 2006 – September 2006)
+  Figure 17: First Quarter 2006                 Figure 18: Second Quarter 2006                    Figure 19: Third Quarter 2006
+             Payload Mass Class                            Projected Payload                                 Projected Payload
+                                                           Mass Class                                        Mass Class
+
+                                                                 Large
+                                                                 12% (6)
+      Micro                                                                                        Micro
+      36% (5)                                                                         Micro
+                                                Intermediate                          60% (30)     36% (16)
+                                                10% (5)
+
+                                      Small                                                                                                    Small
+                                      14% (2)                                                                                                  20% (9)
+
+
+
+                                                Medium
+ Large                                 Medium   8% (4)
+ 7% (1)                                7% (1)                                                    Heavy
+                                                                                                 9% (4)
+
+
+                                                  Small                                             Large
+                                                  10% (5)                                           7% (3)                               Medium
+                                                                                                                                         13% (6)
+                    Intermediate
+                    36% (5)                                                                                          Intermediate
+                                                                                                                     16% (7)
+
+
+
+                    Total = 14                                     Total = 50                                         Total = 45
+
+ Figures 17-19 show total payloads by mass class (commercial and government), actual for the first quar-
+ ter of 2006 and projected for the second quarter of 2006 and third quarter of 2006. The total number of
+ payloads launched may not equal the total number of launches due to multi-manifesting, i.e., the
+ launching of more than one payload by a single launch vehicle. Payload mass classes are defined as
+ Micro: 0 to 91 kilograms (0 to 200 lbs.); Small: 92 to 907 kilograms (201 to 2,000 lbs.); Medium: 908 to
+ 2,268 kilograms (2,001 to 5,000 lbs.); Intermediate: 2,269 to 4,536 kilograms (5,001 to 10,000 lbs.); Large:
+ 4,537 to 9,072 kilograms (10,001 to 20,000 lbs.); and Heavy: over 9,072 kilograms (20,000 lbs.).
+Second Quarter 2006 Quarterly Launch Report                                                                  7
+
+
+Commercial Launch Trends (Orbital Launches Only)
+(April 2005 – March 2006)
+      Figure 20: Commercial Launch                               Figure 21: Estimated Commercial
+                 Events, Last 12 Months                                     Launch Revenue, Last 12 Months
+
+
+                                                                Russia
+                                                                31% ($350M)
+                                          Europe
+                                          29% (5)
+    Russia                                                                                        Europe
+    47% (8)                                                                                       44% ($490M)
+
+
+
+
+                                Multinational                   Multinational
+                                24% (4)                         25% ($280M)
+
+
+
+                   Total = 17                                                   Total = $1120M
+
+  Figure 20 shows commercial orbital launch                Figure 21 shows estimated commercial launch
+  events for the period of April 2005 to March             revenue for orbital launches for the period of
+  2006 by country.                                         April 2005 to March 2006 by country.
+
+
+
+
+Commercial Launch Trends (Suborbital Launches Only)
+(April 2005 – March 2006)
+
+                                Figure 22: Commercial Suborbital
+                                           Launch Events, Last 12 Months
+
+
+
+
+                                                    Total = 0
+
+                          Figure 22 shows commercial suborbital launch
+                          events for the period of April 2005 to March 2006
+                          by country.
+Second Quarter 2006 Quarterly Launch Report                                                      8
+
+
+Commercial Launch History
+(January 2001 – December 2005)
+
+ Figure 23: Commercial Launch Events by Country, Last Five Years
+
+                                                                12
+     USA
+     Europe
+                                                                10
+     Multinational                                              8
+     Russia
+                                                                6
+                                                                4
+                                                                2
+                                                                0        Figure 23 shows commercial
+                      2001   2002     2003      2004       2005          launch events by country for
+                                                                         the last five full years.
+
+
+
+ Figure 24: Estimated Commercial Launch Revenue (in $ millions) by
+            Country, Last Five Years
+
+                                                                $1,250
+      USA
+      Europe                                                    $1,000
+      Multinational
+      Russia
+                                                                $750
+                                                                $500
+                                                                $250
+                                                                         Figure 24 shows estimated
+                                                                $0       commercial launch revenue
+                                                                         by country for the last five
+                      2001   2002     2003      2004       2005          full years.
+                                                                                      SR-1
+
+
+   Commercial Space and Launch Insurance: Current Market and
+                        Future Outlook
+
+
+
+Introduction                                    Space and Launch Insurance
+                                                Explained
+This report represents a continuation of a      Providing insurance for the commercial
+series of reports published by the FAA/AST      space industry is an international effort
+that examine the state of the space and         involving satellite owners, satellite
+launch insurance market. Since the last         manufacturers, launch services providers,
+report published in the fourth quarter of       insurance brokers, underwriters, financial
+2002, notable events in the space insurance     institutions, reinsurers, and government
+market include the following:                   agents worldwide. For a proper perspective
+                                                of the space and launch insurance market, it
+   •   Stagnant space and launch market         is important to understand that 85-90 percent
+                                                of the space and launch insurance business
+   •   Increase in market capacity in 2005      volume covers geostationary
+       and 2006, breaking a 2002-2004           communications satellites.1 However, space
+       trend toward declining capacity          and launch insurance covers a wide range of
+                                                space and launch activities (e.g. low Earth
+   •   Extension of the United States third-    orbit communications constellations,
+       party liability indemnification          commercial remote sensing satellites,
+       regime                                   commercial human space flight, etc.)
+
+The layout of this report is broken down into   Why Do Companies Seek Space and
+three parts. Part one serves as a primer for    Launch Insurance?
+understanding the space and launch              Satellites and their launch vehicles are
+insurance market. Part two will provide an      designed to be reliable; however, failures do
+analysis of the space and launch insurance      occur. Because of the large amount of risk
+market including a discussion of insurance      associated with commercial space
+capacity, the insurance market cycle, and       endeavors, it is important for companies to
+current market conditions. Part three will      protect themselves against damage, loss, or
+discuss the outlook for the commercial space    injury. Figures 1, 2, and 3 provide a picture
+and launch insurance market.                    of the historical demonstrated risk
+                                                associated with launching and operating a
+                                                commercial payload.
+                                                                                                                                               SR-2
+
+
+                                                     Commercial Launches - Success vs. Failure
+
+          45
+                               Success
+          40                   Failure
+          35
+
+          30
+
+          25
+
+          20
+
+          15
+
+          10
+
+              5
+
+              0
+               87
+
+                        88
+
+                              89
+
+                                    90
+                                           91
+                                                 92
+
+                                                          93
+
+                                                                 94
+                                                                       95
+
+                                                                             96
+
+                                                                                    97
+
+                                                                                          98
+                                                                                                99
+
+                                                                                                      00
+
+                                                                                                            01
+                                                                                                                      02
+
+                                                                                                                            03
+
+                                                                                                                                     04
+
+                                                                                                                                          05
+              19
+
+                    19
+
+                          19
+                                19
+
+                                      19
+                                                19
+
+                                                      19
+                                                               19
+
+                                                                     19
+
+                                                                            19
+
+                                                                                  19
+                                                                                         19
+
+                                                                                               19
+
+                                                                                                     20
+
+                                                                                                           20
+                                                                                                                 20
+
+                                                                                                                       20
+
+                                                                                                                                 20
+
+                                                                                                                                      20
+Figure 1 – Commercial Launches – Success vs. Failure by year since 1987
+
+                                                               Commercial Satellites In Orbit by Year
+
+
+
+        500
+
+        450
+
+        400
+
+        350
+
+        300
+
+        250
+
+        200
+
+        150
+
+        100
+
+        50
+
+         0
+              87
+
+                    88
+
+                          89
+
+                                90
+
+                                      91
+
+                                            92
+
+                                                     93
+
+                                                           94
+
+                                                                  95
+
+                                                                        96
+
+                                                                              97
+
+                                                                                    98
+
+                                                                                          99
+
+                                                                                                00
+
+                                                                                                      01
+
+                                                                                                            02
+
+                                                                                                                  03
+
+                                                                                                                           04
+
+                                                                                                                                 05
+         19
+
+                   19
+
+                         19
+
+                               19
+
+                                     19
+
+                                           19
+
+                                                 19
+
+                                                          19
+
+                                                                19
+
+                                                                       19
+
+                                                                             19
+
+                                                                                   19
+
+                                                                                         19
+
+                                                                                               20
+
+                                                                                                     20
+
+                                                                                                           20
+
+                                                                                                                 20
+
+                                                                                                                       20
+
+                                                                                                                                20
+
+
+
+
+Figure 2 – Commercial Satellites In-Orbit
+                                                                                                        SR-3
+
+
+                                     Commercial Satellites Leaving Service by Year.
+                In-Orbit Failures, Insurance Losses, and Service Termination Due to In-Orbit Failures
+
+      70
+              Retired
+      60
+              Total In-Orbit Anomalies
+
+      50      In-Orbit Anomalies Resulting in Insurance Loss
+
+              Left Service Due to In-Orbit Failure
+      40
+
+      30
+
+      20
+
+
+      10
+
+       0
+          87
+
+          88
+
+          89
+
+          90
+
+          91
+
+          92
+
+          93
+
+          94
+
+          95
+
+          96
+
+          97
+
+          98
+
+          99
+
+          00
+
+          01
+
+          02
+
+          03
+
+          04
+
+          05
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       19
+
+       20
+
+       20
+
+       20
+
+       20
+
+       20
+
+       20
+Figure 3 – Total failures, partial performance loss, and successes (for predicted lifespan) since
+1987. Retired satellites are those which satellite operators have chosen to remove from service.
+
+                                                               In addition to operators indemnifying
+What Types of Space Insurance Are                              themselves against loss, the FAA requires
+Available?                                                     launch and re-entry licensees to purchase
+Space and launch insurance can be                              third-party (liability) insurance. This third-
+purchased to provide coverage during                           party liability insurance indemnifies a third
+various phases of the lifetime of satellites                   party from loss related to hardware or
+and their launch vehicles including:                           mission failure (e.g. debris falling on private
+manufacturing, pre-launch, launch, in-orbit                    property). As a means of protecting the
+commissioning, and in-orbit life. See                          public, stimulating the commercial space
+Appendix A for more information on                             and launch industry, and complying with
+available types of insurance. The most                         international treaties, the United States
+commonly procured insurance policies cover                     government provides indemnification for
+launch, in-orbit commissioning, and in-orbit                   excessive risk as detailed in United States
+life. Over the past twenty years the majority                  CFR Title 49, Subtitle IX, Chapter 701,
+of commercial satellite operators have                         Section 70113.
+procured such insurance. In certain
+circumstances, operators may choose to self-                   It is important to note that there is some
+insure in order to mitigate risk (e.g. order                   question whether the indemnification regime
+production of an extra satellite as a ground                   is necessary. The FAA has published a
+spare or purchase backup protection). Most                     study on the subject titled: Liability Risk-
+all United States government civil and                         Sharing Regime for U.S. Commercial Space
+military payloads and launch vehicles are                      Transportation: Study and Analysis, April,
+self-insured by the government.                                2002. Space and launch insurance industry
+                                                               representatives support the indemnification
+                                                               regime. One representative is quoted as
+                                                                                          SR-4
+
+
+saying, “I know this regime has doubters but       with offers containing information regarding
+failure to maintain this regime, I believe, in     capacity, premiums, and terms and
+the long run could significantly harm the          conditions that they feel they can offer the
+U.S. commercial launch business.”2                 insurance client.
+Furthermore, industry representatives
+believe that it may not be possible—or             How Is Space and Launch Insurance
+affordable—for commercial space and                Provided?
+launch operators to purchase insurance on          Space and launch insurance is usually a
+the world market capable of indemnifying           small, specialty line of business within a
+the excess risk that is covered by the current     larger multinational insurance conglomerate.
+U.S. indemnification regime. In 2004 the           Several of these umbrella companies offer
+U.S. indemnification regime was extended           various specialty insurance and financial
+another five years. However, debate on its         services to a variety of international clients.
+necessity will be raised again when the            Most of these insurance companies are
+extension runs out.                                publicly traded. Insurance conglomerates
+                                                   typically have large premium bases to
+How Is Space and Launch Insurance                  protect themselves in the extremely volatile
+Obtained?                                          market. These conglomerates invest
+The process of insuring a satellite involves a     premium income and can return high profits
+number of steps and different entities.            on their investments, especially when
+Typically for a given launch project, either       located in favorable tax environments.
+the satellite owner or manufacturer begins
+by choosing an insurance broker. This              After negotiating a space insurance policy,
+broker becomes the primary agent                   many underwriters also seek protection.
+responsible for transmitting information           Reinsurers offer protection either on a
+between the insured party and the                  similar or totally different basis. Risk is
+underwriters.                                      thus spread throughout the insurance/
+                                                   reinsurance community (i.e. customers may
+The underwriting process for a project             choose to insure only against the third
+begins when the satellite owner, through its       failure).
+broker, presents technical reports and
+contractual and financial information to a         Space and Launch Insurance Market
+number of international underwriters. In           Analysis
+order to decide what kind of coverage they
+can offer, the various underwriters conduct        The space and launch insurance market is a
+in-depth technical analyses of the satellite       relatively volatile insurance market. The
+and the launch vehicle. The respective             main factors that cause market volatility are
+reliabilities of the launch vehicle variant,       the high-risk nature of launch vehicle
+satellite model, and the satellite’s intended      activities and the concentration of risk in a
+orbit are evaluated. Details such as launch        short period of time. Generally, insurance
+site location, contract specifics, and satellite   spreads risk over either multiple events or
+value and financing are also taken into            long periods of time. In the space sector, the
+account.                                           total number of orbital launches is small and
+                                                   the majority of risk occurs in an extremely
+When the various evaluations are complete,         short amount of time. In a typical space and
+potential underwriters present the broker          launch insurance policy roughly 25 percent
+                                                                                                                                                              SR-5
+
+
+
+of the premium is for the launch itself while                                               available space and launch insurance market
+75 percent goes to cover the remaining                                                      capacity since 1987.
+operational lifetime of the satellite. This
+concentration of risk, coupled with the low                                                 The primary driver for the amount of
+frequency of launches, allows a few major                                                   capacity available is the underwriter return
+launch failures to quickly change the nature                                                on investment. A series of launch failures
+of the market. Conversely, a series of                                                      and subsequent payouts will reduce
+successful launches can make a handsome                                                     insurance industry profitability causing
+profit for underwriters spurring further                                                    underwriters to invest their capital in other
+investment.                                                                                 more profitable markets. To increase
+                                                                                            insurance industry profitability, underwriters
+Market Capacity                                                                             have to raise premiums in order to offset
+An important tool for analyzing the space                                                   losses. A condition of low capacity and a
+and launch insurance market is the concept                                                  subsequent increase in premiums is referred
+of capacity. Capacity for a single satellite                                                to as a “hard” market. Eventually high
+launch is the entire amount of coverage that                                                premiums restore overall insurance market
+insurance companies are willing to                                                          profitability thereby stimulating renewed
+underwrite for the project. Total yearly                                                    investment. More available underwriter
+space and launch market capacity is the                                                     capital allows brokers to offer lower
+theoretical amount of coverage available for                                                premiums creating a “soft” market
+all commercial space activities in a given                                                  condition. This cycle between hard and soft
+year. See Figure 4 for a summary of                                                         markets is illustrated in Figure 5.
+
+
+
+                           Theoretical Total Insurance Capacity, Premiums, and Claims
+
+             1800                                                                                                                                        25
+
+             1600
+
+             1400                                                                                                                                        20
+
+             1200
+                                                                                                                                                         15
+             1000
+                                   Capacity, $M
+              800
+                                   Claims, $M                                                                                                            10
+              600                  Premiums, %
+
+              400                                                                                                                                        5
+              200
+
+                0                                                                                                                                        0
+                    1987
+                           1988
+                                  1989
+                                         1990
+                                                1991
+                                                       1992
+                                                              1993
+                                                                     1994
+                                                                            1995
+                                                                                   1996
+                                                                                          1997
+                                                                                                 1998
+                                                                                                        1999
+                                                                                                               2000
+                                                                                                                      2001
+                                                                                                                             2002
+                                                                                                                                    2003
+                                                                                                                                           2004
+                                                                                                                                                  2005
+
+
+
+
+ Figure 4 – Theoretical total insurance capacity available and used by year since 1980 (left y-
+ axis). Insurance market net profitability by year (right y-axis).
+                                                                                          SR-6
+
+
+
+
+                                Figure 5 - Insurance Market Cycle3
+
+
+Historical Overview
+Given the volatile nature of the space and          The early 1990s showed increasing
+launch insurance market, the market history         profitability in the space and launch
+fluctuates in a cycle between soft and hard         insurance market, which caused ever-
+conditions. While the first space liability         increasing investment in space insurance. In
+policy was written in 1965 for Comsat for           the last half of the 1990’s the space
+the launch of EarlyBird (Intelsat I), the first     insurance market experienced an increase in
+commercial geostationary communications             the number of underwriters writing space
+satellite, the specialized industry of space        risks and a large increase in satellite
+insurance really began in the 1980s with the        underwriting capacity to support this
+growth of the private satellite industry. At        expansion of business, fueled by multiple
+that time underwriters started to specialize in     applications for GEO, LEO, and mobile
+space insurance by hiring space experts to          systems. In response to these market forces,
+help predict the risky nature of the space          several changes resulted, including lower
+industry. After some initial volatility, in         average premium rates, binding launch
+particular due to a series of dramatic losses,      coverage to two or three years prior to the
+by the end of the 1980s the industry was            scheduled launch date, loosening policy
+becoming profitable. Insurance premiums             terms and, most attractive of all, offering
+for the most common policies for launch             multi-year policies for in-orbit operation.
+plus one year settled at around 15-20
+percent. This profitability attracted               During the period from 2000 to 2004, the
+underwriter capital, increasing space and           satellite launch risk defined as launch plus
+launch insurance capacity. (See Figure 4)           one year experienced significant changes.
+                                                                                        SR-7
+
+The launch insurance market moved from a         Generic satellite product failures became an
+so-called “soft market” of ever increasing       underwriting challenge and most
+underwriting capacity and declining              underwriters sought to exclude such failures
+premium rates to a “hard market” of              in future policies. The BSS-702 claims
+shrinking underwriting capacity, restrictive     severely impacted underwriters’ liquidity,
+policy terms, and higher premium rates.          and for many smaller underwriters
+                                                 undermined their capital base.
+One key element of this change was the
+business failures of the NGSO                    The launch premium rates in 2000 were, in
+communications networks, which caused an         general, less than 15 percent for three-axis
+overall decrease in the launch rate. Sporadic    stabilized satellites, but since 2004 appear to
+large insurance payouts also contributed to      be stabilizing in the range of 20 percent,
+the capacity downturn as underwriter profits     plus or minus per the risk program. For
+sunk.                                            many specialized launch risks the rates can
+                                                 be above 20 percent depending upon the
+Since this time, underwriting practices and      satellite manufacturer, product class,
+coverage changes have been implemented.          maturity of the launch vehicle, and market
+Launch risk premiums generally are not           conditions at the time of insurance
+quoted more than 12 months prior to a            placement. There may be exceptions to this
+scheduled launch. Even after quoting and         figure—for example, where a multiple
+binding a launch program, if a so-called         satellite program presented to the market by
+“material change” of the risk, in the opinion    a highly respected satellite operator may
+of underwriters, arises between binding          yield less than 20 percent.
+coverage and risk inception (launch), some
+underwriters may seek to re-rate the risk        In-orbit satellite premium rates through
+prior to policy inception, exclude the           2004 also moved upward to somewhere
+material change, or seek to come off the         between 2 and 4 percent per year, and unlike
+risk.                                            in the past, premiums were generally not
+                                                 available for more than one year at a time.
+Current Market Conditions
+Since the last FAA report in 2002, the           Nonetheless, the latest insurance data from
+insurance market continued to harden             2005 indicates that the insurance market has
+through 2004. Beginning in 2005, however,        recovered, and now is beginning to soften.
+the market has shown signs of softening          Increased premiums and few payouts have
+through gradually increasing capacity            allowed the space and launch insurance
+coupled with slowly deceasing premiums.          industry to produce a net profit in 2002,
+                                                 2003, and 2004.4 As can be seen in Figure
+A major contributor to the initial hardening     4, market capacity declined in 2004. In
+of the market was a generic flaw on the          2005, we began to see a softening in the
+Boeing 702 satellite series, which resulted in   market as industry profits attracted renewed
+losses of six satellites launched in 2000 and    underwriter investment in the industry.
+2001. The impacted satellite operators           Calendar year 2006 has thus far seen a
+submitted claims totaling approximately          further decline in launch insurance rates.
+US$1.5 billion for all six satellites. Premium
+levels did not match the submitted claim
+levels, thus creating an untenable imbalance.
+                                                                                     SR-8
+
+
+Space and Launch Insurance Market             milestone may be the beginning of a new era
+Outlook                                       of space tourism. In the new space tourism
+                                              era, the space flight participants and
+In 2005, we began to see an increase in       companies that design and operate new
+available market capacity; however, further   spacecraft may be interested in purchasing
+capacity increases over the next few years    insurance to mitigate the risk associated with
+are predicted to be modest. The space and     spaceflight. Commercial human spacecraft
+launch insurance market has seen net          operators are required by the FAA to
+profitability every year since 2002 as a      purchase third party liability insurance, but
+result of relatively high premiums and        they may also choose to purchase other
+relatively few payouts. This trend may        insurance in order to mitigate financial risk.
+continue into the future. However, the        Indeed, the first space tourists, Dennis Tito
+stagnant space and launch market keeps the    and Mark Shuttleworth, both purchased
+industry at a small scale. As a result, a     insurance policies to cover their training for,
+couple of major failures could easily         transport to, and time spent in space.
+consume underwriter profits. In this market   Insurance for commercial human space
+atmosphere, insurance underwriters may        flight is an interesting new area to watch
+justify continued high premiums in order to   within the space and launch insurance
+attract further underwriter investment and    market.
+therefore increase market capacity.
+
+Insuring Commercial Human Spaceflight
+In October of 2004, SpaceShipOne became
+the first commercially-built spacecraft to
+carry humans into space. This aerospace
+                                                                                                                    SR-9
+
+
+Appendix A: Main Types of Space and Launch Insurance Available
+
+Launch Insurance
+Launch insurance indemnifies the owner of a satellite for a failed launch, failed vehicle, and/or
+failed satellite. Premiums for launch insurance vary as market conditions change. Historically
+premiums are available at a cost of somewhere between 10-30 percent of total mission cost.
+Recent average insurance premiums are 16-20 percent.5
+
+Government Property Insurance
+Government property insurance indemnifies the government for loss of any government property
+due to launch operations. Such insurance typically requires a 1.5 to 2 percent premium.
+
+Third Party or Liability Insurance
+Liability insurance indemnifies a third party from loss related to hardware or mission failure.
+FAA/AST can demand up to $500 million in coverage but usually requires only $150 to $200
+million, based on the results of a maximum probable loss analysis for a particular mission or
+class of launch vehicle. Typically this insurance sells for a 0.1 to 0.2 percent premium for large
+launch vehicles. Third party insurance is required for a launch license because governments are
+liable for injury or damage to third parties under the 1972 United Nations Convention on
+International Liability for Damage Caused by Space Objects. This convention obligates the
+launching country to assume liability for damage done by either a launcher or a satellite. Other
+launch providers, around the world, also require liability insurance for commercial launches.
+
+Launch Risk Guarantees
+Launch risk guarantees are a form of contractual guarantee begun by Arianespace, which is now
+regularly offered by many launch service providers. With this guarantee, the launch service
+provider provides a second launch if the first launch results in failure. In this case, the launch
+provider acts as the insurance company. Launch risk guarantees began as an enticement to
+payload owners who could not get a commitment from insurance underwriters sufficiently in
+advance to schedule a launch and begin manufacture of the spacecraft. A launch provider will
+typically offer one rate if the customer requires a cash payment in the event of failure and
+another rate if the customer will accept a re-launch.
+
+In-Orbit Insurance
+In-orbit insurance refers to insurance applicable during the on-orbit operations time period. It
+encompasses coverage for satellite owners and includes satellite life insurance, manufacturer
+incentive insurance, and insurance of satellites during in-orbit testing. Note that this type of
+insurance is for in-orbit operation only and is not related to the performance of the launch
+vehicle. In-orbit insurance is also available for individual satellites and for whole constellations.
+
+Notes
+1
+  Kunstadter, Christopher (May 2005) “Space Insurance Experience and Outlook: A Statistical Review of Volatility” Presentation
+at the FAA COMSTAC May 2005
+2
+  Vinter, John W. (April 2005) “The Future Markets For Commercial Space” Testimony to the United States Congress
+3
+  United States Aviation Underwriters
+4
+  Interview with Christopher Kunstadter
+5
+  Satellite Finance Issue 78 (March 2005); Issue 86 (December 2005)
+Second Quarter 2006 Quarterly Launch Report                                                                                                     A-1
+
+
+                           First Quarter 2006 Orbital and Suborbital Launch Events
+            Date      Vehicle           Site                  Payload or Mission    Operator                  Use               Vehicle    L M
+                                                                                                                                 Price
+       1/19/2006      Atlas 5 551       Cape Canaveral        New Horizons          National Aeronautics and Scientific          $75M      S S
+                                        Air Force Station                           Space Administration
+                                        (CCAFS)                                     (NASA)
+
+
+       1/24/2006      H 2A 202          Tanegashima           ALOS 1                Japan Aerospace           Remote Sensing     $85M      S S
+                                                                                    Exploration Agency
+                                                                                    (JAXA)
+       2/15/2006 \/ + Zenit 3SL         Odyssey Launch      * Echostar X            Echostar Communications Communications       $70M      S S
+                                        Platform                                    Corporation
+
+
+       2/18/2006      H 2A 2024         Tanegashima           MTSat 2               Japan Ministry of Land,   Meteorological     $85M      S S
+                                                                                    Infrastructure, and
+                                                                                    Transport
+       2/22/2006      M5                Uchinoura             Akari                 Institute of Space and    Scientific         $50M      S S
+                                                                                    Astronautical Science
+                                                                                    (ISAS)
+                                                              Cute 1.7 + APD 1      Tokyo Institute of        Development                  S S
+                                                                                    Technology
+        3/1/2006 \/   Proton M          Baikonur            * Arabsat 4A            Arab Satellite            Communications     $70M      F F
+                                                                                    Communications
+                                                                                    Organization (Arabsat)
+       3/11/2006 \/   Ariane 5 ECA      Kourou                SpainSat              Hisdesat SA               Communications     $140M     S S
+                                                            * Hot Bird 7A           Eutelsat                  Communications               S S
+       3/22/2006      Pegasus XL        Vandenberg Air        Space Technology 5A   NASA                      Development        $16M      S S
+                                        Force Base
+                                        (VAFB)
+                                                              Space Technology 5B   NASA                      Development                  S S
+
+                                                              Space Technology 5C NASA                        Development                  S S
+
+
+       3/25/2006      Falcon 1          Kwajalein Island      FalconSat 2           US Air Force (USAF)       Development         $7M      F F
+                                                                                    Academy
+       3/30/2006      Soyuz             Baikonur              Soyuz ISS 12S         Russian Space Agency      ISS                $40M      S S
+                                                                                    (Roscosmos)
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+       Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+                proprietary reasons until shortly before the launch date.
+Second Quarter 2006 Quarterly Launch Report                                                                                                      B-1
+
+
+               Second Quarter 2006 Projected Orbital and Suborbital Launch Events
+            Date      Vehicle           Site                 Payload or Mission         Operator                    Use              Vehicle Price
+
+       4/12/2006 \/ + Zenit 3SL         Odyssey Launch     * JCSAT 9                    Japan Satellite Systems     Communications      $70M
+                                        Platform                                        (JSAT)
+       4/14/2006      Minotaur          VAFB                 Formosat 3 A               National Space Program      Meteorological      $14.5M
+                                                                                        Office (NSPO)
+                                                             Formosat 3 B               NSPO                        Meteorological
+                                                             Formosat 3 C               NSPO                        Meteorological
+                                                             Formosat 3 D               NSPO                        Meteorological
+                                                             Formosat 3 E               NSPO                        Meteorological
+                                                             Formosat 3 F               NSPO                        Meteorological
+       4/20/2006 \/ + Atlas 5 411       CCAFS              * Astra 1KR                  SES Astra                   Communications      $70M
+       4/24/2006      Soyuz             Baikonur             Progress ISS 21P           Roscosmos                   ISS                 $40M
+       4/25/2006 \/   START 1           Svobodny           * EROS B                     Imagesat International      Remote Sensing      $8.5M
+                                                                                        N.V.
+       4/27/2006      Long March 4B     Taiyuan              Yaogan 1                   Chinese National Space      Remote Sensing      $50M
+                                                                                        Agency (CNSA)
+       4/28/2006      Delta 2 7420      VAFB                 Calipso                    NASA                        Scientific          $50M
+                                                             CloudSat                   NASA                        Scientific
+        5/3/2006      Soyuz             Plesetsk             Kosmos 2420                Russian MoD                 Classified          $40M
+       5/20/2006 \/ + Delta 4 Medium-   CCAFS                GOES N                     National Oceanic and        Meteorological      $70M
+                      Plus (4,2)                                                        Atmospheric
+                                                                                        Administration (NOAA)
+       5/25/2006      Shtil             Barents Sea          Kompass 2                  Roscosmos                   Scientific          $1.5M
+       5/26/2006 \/   Ariane 5 ECA      Kourou             * Thaicom 5                  Shin Satellite Public Co.   Communications      $140M
+                                                           * SatMex 6                   Satelites Mexicanos S.A.    Communications
+                                                                                        de C.V.
+        6/5/2006 \/ + Zenit 3SL         Odyssey Launch     * Galaxy 16                  Pan American Satellite      Communications      $70M
+                                        Platform                                        Corp. (PanAmSat)
+        6/8/2006      Proton K          Baikonur             KazSat 1                   JSC Kazsat                  Communications      $72.5M
+       6/13/2006 \/   Dnepr 1           Dombarovskiy       * Genesis Pathfinder 1       Bigelow Aerospace           Development         $9.5M
+       6/15/2006      Soyuz             Plesetsk             Resurs DK 1                Roscosmos                   Remote Sensing      $40M
+       6/27/2006      Delta 4 Medium-   VAFB                 NRO L-22                   DoD                         Classified          $50M
+                      Plus
+       6/28/2006      Soyuz             Baikonur             Progress ISS 22P           Roscosmos                   ISS                 $40M
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+        Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+                proprietary reasons until shortly before the launch date.
+Second Quarter 2006 Quarterly Launch Report                                                                                                     B-2
+
+
+                        Second Quarter 2006 Projected Launch Events (Continued)
+            Date      Vehicle          Site                  Payload or Mission         Operator                   Use              Vehicle Price
+
+       6/28/2006 \/   Dnepr 1          Baikonur              Egyptsat                   Egyptian National          Remote Sensing      $9.5M
+                                                                                        Authority for Remote
+                                                                                        Sensing and Space
+                                                                                        Sciences
+                                                             AKS 1                      AKC                        Development
+                                                             AKS 2                      AKC                        Development
+                                                             Cubesat TBA                The Aerospace              Development
+                                                                                        Corporation
+                                                             HAUSat 1                   Hankuk Aviation            Scientific
+                                                                                        University
+                                                             ICEcube 1                  Cornell University         Scientific
+                                                             ICEcube 2                  Cornell University         Scientific
+                                                             ION                        University of Illinois     Development
+                                                             KUTESat                    Kansas University          Scientific
+                                                             Mea Huaka'l                University of Hawaii       Scientific
+                                                             Merope                     Montana State University   Scientific
+
+                                                             Ncube                      Norwegian Student          Scientific
+                                                                                        Satellite Project
+                                                             Polysat 1                  Cal Poly Aerospace         Development
+                                                                                        Engineering
+                                                             Polysat 2                  Cal Poly Aerospace         Development
+                                                                                        Engineering
+                                                             Rincon 1                   University of Arizona at   Scientific
+                                                                                        Tucson
+                                                             Sacred                     University of Arizona at   Scientific
+                                                                                        Tucson
+                                                             SaudiComsat 3              Space Research Institute   Communications
+
+                                                             SaudiComsat 4              Space Research Institute Communications
+
+                                                             SaudiComsat 5              Space Research Institute Communications
+
+                                                             SaudiComsat 6              Space Research Institute Communications
+
+                                                             SaudiComsat 7              Space Research Institute Communications
+
+                                                             Saudisat 3                 Space Research Institute Scientific
+
+                                                             SEEDS                      Nihon University           Scientific
+        2Q/2006 \/    Proton M         Baikonur           * AMC 14                      SES Americom               Communications      $70M
+        2Q/2006 \/    PSLV             Satish Dhawan         AGILE                      Italian Space Agency       Scientific
+                                       Space Center                                     (ASI)
+                                                             LAPAN-TUBSAT               Indonesia National         Development         $20M
+                                                                                        Institute of Aeronautics
+                                                                                        and Space (LPAN)
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+        Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+                Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+                proprietary reasons until shortly before the launch date.
+Second Quarter 2006 Quarterly Launch Report                                                                                                     C-1
+
+
+                Third Quarter 2006 Projected Orbital and Suborbital Launch Events
+             Date      Vehicle             Site                Payload or Mission    Operator                  Use              Vehicle Price
+
+         7/1/2006      Shuttle Discovery   Kennedy Space       STS 121               NASA                      Crewed                N/A
+                                           Center (KSC)
+                                                               ISS ULF-1.1           NASA                      ISS
+         7/7/2006 \/   Proton M            Baikonur         * Hot Bird 8             Eutelsat                  Communications       $70M
+        7/17/2006      Soyuz               Baikonur            Metop 1               Eumetsat                  Meterological        $40M
+        7/22/2006      Delta 2 7925H-10L CCAFS                 STEREO A              NASA                      Scientific           $50M
+
+                                                               STEREO B              NASA                      Scientific
+        7/28/2006 \/   Rockot              Plesetsk            Kompsat 2             Korea Aerospace           Remote Sensing      $13.5M
+                                                                                     Research Institute (KARI)
+
+
+           7/2006 \/ + Zenit 3SL           Odyssey Launch   * KoreaSat 5             Korea Telecom             Communications       $70M
+                                           Platform
+           7/2006      GSLV                Satish Dhawan    * Insat 4C               Indian Space Research     Communications       $20M
+                                           Space Center                              Organization (ISRO)
+           7/2006      Long March 3B       Xichang             Sinosat 2             CNSA                      Communications       $60M
+           7/2006      H 2A                Tanegashima         IGS 3A                Japan Defense Agency      Classified           $85M
+                                                               IGS 3B                Japan Defense Agency      Classified
+        8/28/2006      Shuttle Atlantis    KSC                 STS 115               NASA                      Crewed                N/A
+                                                               ISS 12A               NASA                      ISS
+           8/2006 \/   Proton M            Baikonur         * Arabsat 4B             Arabsat                   Communications       $70M
+           8/2006 \/   Ariane 5 ECA        Kourou           * JCSAT 10               Japan Satellite Systems Communications        $140M
+                                                                                     (JSAT)
+                                                               Syracuse 3B           Delegation Generale pour Communications
+                                                                                     l'Armement (DGA)
+        9/13/2006      Soyuz               Baikonur            Soyuz ISS 13S         Roscosmos                 ISS                  $40M
+        9/14/2006      Delta 2 7925-10     CCAFS               Navstar GPS 2RM-2     USAF                      Navigation           $50M
+        9/26/2006      M5                  Uchinoura           Solar-B               ISAS                      Scientific           $50M
+        9/29/2006      Pegasus XL          VAFB                AIM Explorer          NASA                      Scientific           $16M
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+       Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+               Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+               proprietary reasons until shortly before the launch date.
+Second Quarter 2006 Quarterly Launch Report                                                                                                      C-2
+
+
+                        Third Quarter 2006 Projected Launch Events (Continued)
+            Date      Vehicle            Site                 Payload or Mission     Operator                   Use              Vehicle Price
+
+           9/2006     Soyuz              Baikonur             GIOVE B                European Space Agency      Navigation          $40M
+                                                                                     (ESA)
+           9/2006     PSLV               Satish Dhawan        SRE 1                  Indian Space Research      Development         $20M
+                                         Space Center                                Organization (ISRO)
+                                                              Cartosat 2             ISRO                       Remote Sensing
+                                                              Anusat                 ISRO                       Communications
+         3Q/2006 \/   Proton M           Baikonur           * Measat 3               Binariang Satellite        Communications      $70M
+                                                                                     Systems Sdn Bhd
+         3Q/2006      Ariane 5 TBA       Kourou               Skynet 5A              British Defense Ministry   Communications      $100M
+         3Q/2006 \/ + Zenit 3SL          Odyssey Launch     * NSS 8                  New Skies Satellites N.V. Communications       $70M
+                                         Platform
+         3Q/2006 \/   Ariane 5 TBA       Kourou             * AMC 18                 SES Americom               Communications      $70M
+         3Q/2006      Dnepr 1            Baikonur             BelKA                  National Academy of        Remote Sensing      $9.5M
+                                                                                     Sciences of Belarus
+                                                              ALMASat 1              University of Bologna      Development
+                                                              AtmoCube               University of Trieste      Scientific
+                                                              Baumanets              Bauman Moscow State        Development
+                                                                                     Technical University
+                                                              CanX-2                 University of Toronto      Development
+                                                              CubeSat RAFT           US Naval Academy           Development
+                                                              Funsat                 University of Florida      Development
+                                                              JAESat Master          Australian Space           Development
+                                                              Satellite              Research Institute
+                                                              JAESat Slave Satellite Australian Space           Development
+                                                                                     Research Institute
+                                                              KatySat 1              Stanford University        Development
+                                                              KiwiSat                Amsat ZL                   Communications
+                                                              Palamede               University of Milan        Development
+                                                              PolySat 3              Cal Poly Aero.             Development
+                                                                                     Engineering
+                                                              SaudiSat 4             Space Research Institute   Scientific
+                                                                                     (S.A.)
+                                                              UCISat 1               University of California   Development
+                                                                                     Irvine
+                                                              UniSat 4               University of Rome         Development
+
+
+
+
+  \/Denotes commercial launch, defined as a launch that is internationally competed or FAA-licensed. For multiple manifested launches, certain
+    secondary payloads whose launches were commercially procured may also constitute a commercial launch.
+  + Denotes FAA-licensed launch.
+  * Denotes a commercial payload, defined as a spacecraft that serves a commercial function or is operated by a commercial entity.
+       Notes: All prices are estimates, and vary for every commercial launch. Government mission prices may be higher than commercial prices.
+              Ariane 5 payloads are usually multi-manifested, but the pairing of satellites scheduled for each launch is sometimes undisclosed for
+              proprietary reasons until shortly before the launch date.
+

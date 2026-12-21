@@ -1,0 +1,78 @@
+sentences 123, words 1982, mean 16.1, sd 6.3, short(<=5) 4, long(>=25) 15
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+   Its own filings, with NASA's and the FAA's records,
+    is also its chief executive, its chief technical officer and the chairman of its board.
+   It named AI computing first, then launch and satellites,
+   Starlink made a profit, while the rockets and AI both made losses.
+    brought in that quarter, SpaceX spent about 2 dollars and 18 cents building for it.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   NASA's own history of the programme says plainly that SpaceX went through financial struggles. | Gwynne Shotwell, SpaceX's president, later told a NASA interviewer what her hardest job had been. | It was finding investor
+   Later that month it sold bonds and used the money to repay a bridge loan in full. | Its results for the next three months show what it did with all that money. | Sales in that quarter were far above a year earlier, and t
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['second']: A second Falcon 1 lifted off in March 2007 and climbed to ab...
+  ['second', 'stage']: Then its second stage ran into a problem controlling its rol...
+  ['paying']: A paying customer does, and only a few months later, NASA be...
+  ['dragon']: On 25 May 2012, a Dragon capsule berthed at the space statio...
+  ['flown', 'stage']: A rocket that comes back can be flown again, and by 2017, Sp...
+  ['launch']: Within three years of that first launch, SpaceX says, it had...
+  ['document']: But in June 2026, SpaceX published its prospectus, the docum...
+  ['group', "group's", 'whole']: That is why the group's earlier sales look bigger than Space...
+  ['operations', 'whole']: But in 2025, the group as a whole lost money on its operatio...
+  ['losses']: Starlink made a profit, while the rockets and AI both made l...
+  ['those']: Put Starlink's profit against those losses, and 705 million ...
+  ['spending']: Its spending on building grew much faster still....
+  ['starship']: Part of it is Starship, the rocket whose research cost so mu...
+  ['board', 'committee']: Then, on 20 October 2026, SpaceX said its board had set up a...
+  ['video']: Every figure in this video comes from a dated source shown o...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.39  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 11  [ear rule: one breath; keep few]
+  distinct first words: 0.48  [flag < 0.6 when > 15 sentences]
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So who has paid for SpaceX? | First it was NASA, which paid only when each step worked.
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 47 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  5 (2.5 per 1k words): , keeping, , using, , handing, , running, , carrying
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  spent billion dollars on; so who has paid; who has paid for; has paid for spacex; and the ai business; for the first time; spacex says it was; from billion dollars to; billion dollars to billion; dollars to billion its; shares to the public; the rockets and ai; in the third quarter; its spending on building; the share sale was
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

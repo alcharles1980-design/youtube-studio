@@ -1,0 +1,160 @@
+# says map for claims.yaml (scriptwriter, 14 Dec 2026). For the source-researcher to copy into each row's says, then set scope: all.
+# Tested on a scratch copy (/tmp) with contract_check --stage script: 0 FAIL, 104 of 104 spoken numbers covered, 11 quotes word for word.
+c03:
+- It began in 1993 at a Denny's, where three friends met to plan a chip for realistic 3D graphics on personal computers
+- In 1993, three friends sat in a Denny's
+c04:
+- It had all the coffee you could drink and no one could chase you out
+c02:
+- From the first day, Huang ran the company as its chief executive
+c203:
+- Huang had designed microprocessors at AMD
+c205:
+- the other two had designed graphics systems at Sun Microsystems
+c11:
+- Their first chip, the NV1, came out in May 1995
+c12:
+- its own way of drawing 3D graphics the industry's standard
+- By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL, and NV1 sales fell away
+c19:
+- NVIDIA also had to give up a contract to help Sega build a games console
+- Confronting our mistake and, with humility, asking for help saved NVIDIA
+c20:
+- In 2023, its co-founder Jensen Huang told graduates in Taipei
+- Many nearly doomed us
+c13:
+- the company lost money every year from its start until late 1997
+c21:
+- Its next chip, the RIVA 128, began shipping in August 1997, and it was built for Microsoft's Direct3D
+c18:
+- bought 63 and 31 percent of everything NVIDIA sold
+- two buyers, as it did in 1997
+c22:
+- Its shares began trading on 22 January 1999
+c25:
+- In August 1999 came the GeForce 256
+- the world's first GPU
+c209:
+- On 5 March 2000, Microsoft agreed to pay NVIDIA 200 million dollars in advance
+c210:
+- NVIDIA's report for fiscal 2003 names it, the Xbox games console
+c29:
+- sales grew about 12 times from fiscal 1999, the year NVIDIA listed, to fiscal 2003
+c170:
+- NVIDIA calls that parallel processing
+c30:
+- In November 2006, NVIDIA began handing programmers its GeForce 8 chip with something called CUDA
+- it rested on CUDA in 2006
+c173:
+- NVIDIA's annual report for fiscal 2026 says CUDA opened up that parallel power
+c56:
+- We added up NVIDIA's research spending from fiscal 2007 to 2012
+- about 2 dollars and 50 cents on research for every dollar of profit
+c32:
+- We suffered many years of poor performance. Our shareholders were skeptical of CUDA and preferred we improve profitability
+c57:
+- In 2012, three researchers at the University of Toronto
+- two NVIDIA graphics cards
+c175:
+- wrote their own code for every step of the training
+c176:
+- the network was too big for one card, the team split it across both
+c177:
+- by waiting for faster GPUs and bigger datasets to become available
+c58:
+- Its error rate was 15.3 percent, against 26.2 percent for the next best entry
+c189:
+- about 5 percent of NVIDIA's sales in the year to January 2014
+c231:
+- On 5 April 2016, Huang launched the DGX-1
+- the world's first deep learning supercomputer
+- in June 2016, inside NVIDIA's fiscal 2017
+- the DGX-1 in 2016
+- fiscal 2017, the year the DGX-1 went on sale
+c232:
+- Artificial intelligence is the most far-reaching technological advancement in our lifetime
+c234:
+- on 11 March 2019, NVIDIA agreed to buy Mellanox
+- Mellanox in 2019
+- fueling skyrocketing demand on the world's datacenters
+c247:
+- the price came to 93 percent of all the cash and securities NVIDIA had at its last year-end
+c131:
+- it agreed the deal in a year when its own sales fell
+c241:
+- In fiscal 2023, the year to January 2023, gaming sales fell 27 percent
+c240:
+- NVIDIA also wrote off the money it had paid toward buying Arm
+c72:
+- data centres passed gaming for the first time
+c236:
+- But on 22 February 2023
+- AI is at an inflection point
+c237:
+- pointed to generative AI and large language models
+c213:
+- On 24 May 2023, NVIDIA forecast 11 billion dollars of sales for its next quarter
+c217:
+- On 23 August 2023, the real figure came in at 13.51 billion dollars
+c218:
+- That beat even NVIDIA's own forecast
+c226:
+- more than half of NVIDIA's data-centre sales
+c225:
+- By the last quarter of fiscal 2024
+- Behind them was demand from companies making business software and internet apps
+c180:
+- By fiscal 2026, its data-centre customers were usually buying whole cabinets of computers at a time
+- NVIDIA calls each one a rack-scale system
+c171:
+- Training an AI is the same many-sums-at-once work
+c139:
+- each fiscal year from 2017 to 2026
+- Add up the ten years from fiscal 2017 to 2026, and NVIDIA spent 96.6 billion dollars buying back its own shares
+c138:
+- 65.1 billion dollars
+c126:
+- 31 times what the same company sold nine years earlier
+- Divide sales in fiscal 2026 by sales in fiscal 2017
+- you get 31 times
+- NVIDIA grew 31 times
+c130:
+- NVIDIA kept 56 cents of every dollar of sales as profit in fiscal 2026
+c97:
+- 215.9 billion dollars of sales in a single year is what NVIDIA reported for its fiscal 2026, the year to January 2026
+c142:
+- NVIDIA's 10-Q says the board's investigation concerns his relationship with a former executive of a customer
+c153:
+- That investigation is not finished
+c157:
+- Government bodies are also investigating
+c159:
+- the shareholder lawsuits that have been filed are claims, not findings
+c143:
+- In November 2026, the man who made the three bets left the company and came back
+- On 11 November 2026, the board accepted his resignation
+c145:
+- Colette Kress, became interim chief executive
+c147:
+- On 22 November 2026, NVIDIA's board voted unanimously to reinstate him
+c163:
+- On 9 December 2026, NVIDIA signed that 10-Q, its report for the quarter to October 2026
+c156:
+- It says they did not change any of its past figures
+c84:
+- Fiscal 2026 is nowhere near that extreme, but two direct customers still bought 22 and 14 percent of all its sales
+c178:
+- A direct customer can also be a manufacturer building computers for someone else
+c164:
+- three years of shifting and expanding export rules
+c167:
+- the in-house chip teams of Alphabet, Amazon, Microsoft and others
+c168:
+- if customers develop their own internal solution
+c76:
+- In the first nine months of its fiscal 2027, to October 2026, NVIDIA's sales reached 293.7 billion dollars
+- already more than in the whole of fiscal 2026
+c198:
+- Fiscal 2027 ends on 31 January 2027
+c82:
+- In fiscal 2026, by our arithmetic, 90 percent of NVIDIA's sales came from data centres

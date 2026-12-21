@@ -1,0 +1,5 @@
+# Findings the secret scanner may skip, by exact fingerprint (commit:file:rule:line). Nothing is skipped by pattern.
+# 14 Dec 2026: NOT secrets. The SEC's own public key in the transport header of two old EDGAR filings kept as sources
+# for video 2 ("Originator-Key-Asymmetric", printed at the top of every EDGAR .txt filing of that era).
+1456822d5362a62d571fa33075126824960f35cf:content/2026-12-14-nvidia-jensen-huang/research/sources/nvidia-10k-fy2000.txt:generic-api-key:8
+1456822d5362a62d571fa33075126824960f35cf:content/2026-12-14-nvidia-jensen-huang/research/sources/nvidia-1999-ipo-prospectus-424b4.txt:generic-api-key:8

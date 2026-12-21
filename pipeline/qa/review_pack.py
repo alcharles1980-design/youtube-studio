@@ -23,6 +23,7 @@ Every clip carries a label (its number, its time in the full video, why it was c
 Writes DIR/review-pack.mp4 and content/<folder>/audits/<today>_review_pack.md (the list, so any clip can be found in
 the full video). The film is media: it is not committed to git."""
 import argparse, datetime, json, pathlib, re, runpy, subprocess, sys, tempfile
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'scripts')); import clock  # the repo's one clock (US Eastern), scripts/clock.py
 
 W = dict(seam=3, number=2, person=2, newlook=1)
 WHY = dict(seam='chapter starts', number='number on screen', person='person named or quoted', newlook='new background', flag='flagged by the checks', end='end card')
@@ -159,7 +160,7 @@ def main():
     if total < o.opening + 3 * o.clip_seconds: sys.exit('review pack: the video is too short for a pack; watch it whole')
     clips = plan(sents, ev, total, o.clips, o.opening, o.clip_seconds)
     length = sum(c['dur'] for c in clips)
-    today = datetime.date.today().isoformat()
+    today = clock.today().isoformat()
     lines = [f'# Review pack: {folder.name} ({today})', '',
              f'Made by `pipeline/qa/review_pack.py` from `{video.name}` ({mmss(total)}). {len(clips)} clips, {mmss(length)} in all.',
              f'Flags read from: {qa_name or "no QA report found (seams, numbers, people and new backgrounds only)"}.',

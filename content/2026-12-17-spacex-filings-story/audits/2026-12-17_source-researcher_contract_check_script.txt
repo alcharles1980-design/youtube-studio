@@ -1,0 +1,37 @@
+WARN  CLAIMS: x01 rests on a secondary source (Press reports (NPR, Renaissance Capital, CBS) as s): find the primary one
+WARN  CLAIMS: x02 rests on a secondary source (Press, as summarised in the gate-1 report; not rea): find the primary one
+WARN  CLAIMS: x03 rests on a secondary source (None primary; gate-1 rival video used it (not a so): find the primary one
+PASS  CLAIMS: c62 worked out again: 8.625e+10 (stated 8.625e+10)
+PASS  CLAIMS: c63 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c64 worked out again: 0.3601 (stated 0.3601)
+PASS  CLAIMS: c65 worked out again: 0.5187 (stated 0.5187)
+PASS  CLAIMS: c66 worked out again: 7.05e+08 (stated 7.05e+08)
+PASS  CLAIMS: c67 worked out again: 0.6098 (stated 0.6098)
+PASS  CLAIMS: c68 worked out again: 2.943 (stated 2.943)
+PASS  CLAIMS: c69 worked out again: 1.798 (stated 1.798)
+PASS  CLAIMS: c72 worked out again: 0.8393 (stated 0.8393)
+PASS  CLAIMS: c73 worked out again: 2.175 (stated 2.175)
+PASS  CLAIMS: c76 worked out again: 9.631e+09 (stated 9.631e+09)
+PASS  CLAIMS: c77 worked out again: -9.962e+09 (stated -9.962e+09)
+PASS  CLAIMS: c82 worked out again: -1.015e+10 (stated -1.0154e+10)
+PASS  CLAIMS: c85 worked out again: 2.219 (stated 2.219)
+PASS  CLAIMS: c112 worked out again: 0.3408 (stated 0.3408)
+PASS  CLAIMS: c113 worked out again: 0.3493 (stated 0.3493)
+PASS  CLAIMS: c114 worked out again: 0.3324 (stated 0.3324)
+PASS  CLAIMS: c115 worked out again: 0.9748 (stated 0.9748)
+PASS  CLAIMS: c116 worked out again: 0.02167 (stated 0.0217)
+PASS  CLAIMS: c117 worked out again: 0.5683 (stated 0.5683)
+PASS  CLAIMS: c118 worked out again: 3.802 (stated 3.802)
+PASS  CLAIMS: c119 worked out again: 3.472 (stated 3.472)
+PASS  CLAIMS: c120 worked out again: 0.08105 (stated 0.0811)
+WARN  CLAIMS: 0 of 0 spoken numbers are in the ledger (scope: all); 123 rows, 97 on primary sources
+WARN  VALUE: brief.md needs three different lines under "After watching, the viewer can explain:", written as a numbered list (1. 2. 3.), each a real question of 20 letters or more (0 found): channel/VALUE.md section 1
+PASS  VALUE: 23 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+WARN  SOURCES: x01 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+WARN  SOURCES: x02 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+WARN  SOURCES: x03 cannot be checked again: give a saved copy, or the link (url) and the source's exact words (quote)
+PASS  VALUE: 97 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+PASS  NAMES: every name in the script has been voiced before or is listed
+WARN  REVIEWED-VERSION: no fact review in audits/ (python3 pipeline/qa/versions.py stamp content/<folder> BEFORE launching the reviewer; put its six lines ("Script sha:", "Claims sha:", "Revision:", "Claims blob:", "Spoken sha:", "Screen sha:") in the brief; the reviewer echoes them at the top of the saved review. Better: python3 scripts/review.py launch fact content/<folder> --draft N does it all and saves the tool outputs too)
+
+0 FAIL, 9 WARN  (stage: script)

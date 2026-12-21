@@ -1,0 +1,239 @@
+diff --git a/pipeline/render/engine/shoot.py b/pipeline/render/engine/shoot.py
+index 4d68e1e3..e088ea21 100644
+--- a/pipeline/render/engine/shoot.py
++++ b/pipeline/render/engine/shoot.py
+@@ -3,13 +3,23 @@ usage: python shoot.py PAGE.html OUT.mp4 [--part i n]      (film part i of n; ru
+        python shoot.py PAGE.html OUT.mp4 --range A Z         (film frames A..Z-1 only: one chunk, see chunks.py)
+        python shoot.py PAGE.html STILLS_DIR --stills 12.5 40 ...   (JPEG stills to check before a full render)
+        python shoot.py PAGE.html OUT.mp4 --probe K           (every K-th frame at 320 px wide, for the pre-render hold map:
+-                                                            pipeline/qa/seam_stills.py; output plays at 30/K fps)"""
++                                                            pipeline/qa/seam_stills.py; output plays at 30/K fps)
++OPTIONAL with any mode: --viewport WxH   (default 1920x1080; e.g. 1080x1920 for a Short; the page must lay itself out at that size)"""
+ import asyncio, subprocess, sys, os, pathlib
+ from playwright.async_api import async_playwright
+ FPS = 30
+-async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0):
++DEFAULT_VIEWPORT = (1920, 1080)
++def parse_viewport(args):
++    """Pop '--viewport WxH' out of args (a list, changed in place) and return (width, height); the default when it is absent."""
++    if '--viewport' not in args: return DEFAULT_VIEWPORT
++    k = args.index('--viewport'); v = args[k + 1] if k + 1 < len(args) else ''
++    try: w, h = (int(x) for x in v.lower().split('x'))
++    except ValueError: raise SystemExit(f'--viewport needs WxH, e.g. 1080x1920 (got {v!r})')
++    if w < 2 or h < 2 or w % 2 or h % 2: raise SystemExit(f'--viewport {v}: width and height must be even numbers of at least 2 (yuv420p)')
++    del args[k:k + 2]; return (w, h)
++async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0, viewport=DEFAULT_VIEWPORT):
+     async with async_playwright() as p:
+-        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 1920, 'height': 1080})
++        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': viewport[0], 'height': viewport[1]})
+         await pg.goto(pathlib.Path(page).resolve().as_uri()); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(1500)
+         if stills:
+             pathlib.Path(out).mkdir(parents=True, exist_ok=True)
+@@ -28,14 +38,16 @@ async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0):
+         ff.stdin.close(); r = ff.wait(); await b.close()
+         if r == 0: os.replace(tmp, out); print('done', out, flush=True) if not rng else None
+         else: sys.exit(r)
+-args = sys.argv[1:]
+-if '--stills' in args:
+-    k = args.index('--stills'); asyncio.run(main(args[0], args[1], stills=[float(x) for x in args[k + 1:]]))
+-elif '--probe' in args:
+-    k = args.index('--probe'); asyncio.run(main(args[0], args[1], probe=int(args[k + 1])))
+-elif '--range' in args:
+-    k = args.index('--range'); asyncio.run(main(args[0], args[1], rng=(int(args[k + 1]), int(args[k + 2]))))
+-elif '--part' in args:
+-    k = args.index('--part'); asyncio.run(main(args[0], args[1], part=(int(args[k + 1]), int(args[k + 2]))))
+-else:
+-    asyncio.run(main(args[0], args[1]))
++if __name__ == '__main__':
++    args = sys.argv[1:]
++    vp = parse_viewport(args)
++    if '--stills' in args:
++        k = args.index('--stills'); asyncio.run(main(args[0], args[1], stills=[float(x) for x in args[k + 1:]], viewport=vp))
++    elif '--probe' in args:
++        k = args.index('--probe'); asyncio.run(main(args[0], args[1], probe=int(args[k + 1]), viewport=vp))
++    elif '--range' in args:
++        k = args.index('--range'); asyncio.run(main(args[0], args[1], rng=(int(args[k + 1]), int(args[k + 2])), viewport=vp))
++    elif '--part' in args:
++        k = args.index('--part'); asyncio.run(main(args[0], args[1], part=(int(args[k + 1]), int(args[k + 2])), viewport=vp))
++    else:
++        asyncio.run(main(args[0], args[1], viewport=vp))
+diff --git a/pipeline/render/short916.py b/pipeline/render/short916.py
+new file mode 100644
+index 00000000..66a35768
+--- /dev/null
++++ b/pipeline/render/short916.py
+@@ -0,0 +1,77 @@
++"""Reusable 9:16 (1080x1920) page maker for a Short: Paper Edition page + burned-in captions placed from word timings.
++It never touches the engine's files: it COPIES pipeline/render/engine/page_tmpl.html (so the fonts, colours, grain and
++helper functions match the long films), resizes it to 1080x1920 by an injected style, and adds the caption layer.
++The scene itself (the picture, per Short) is a small JS file that defines  window.scene916(t) -> HTML string  (it may use
++the template's helpers: C, E, B, L, stamp(), INK, RED, YEL, PAPER). It is film-specific, so it lives in the Short's own
++work folder, not here.
++
++usage: python pipeline/render/short916.py WORDS.json SCENE.js OUT.html [--total SECONDS]
++       python pipeline/render/engine/shoot.py OUT.html OUT.mp4 --viewport 1080x1920 --range 0 N      (then mux the voice)
++WORDS.json: [["word", start_s, end_s], ...] (from the voice's word timings; a '.9' or '-founder' token is joined to the one before)
++Caption style (ours): Anton capitals on a white panel with an ink border and a hard shadow, the word being said on a yellow
++block; 4 words at most per chunk (about 6 words a beat is the ceiling), a chunk ends at a sentence stop or a pause of 0.45 s;
++the chunk stays up until the next one starts. Captions sit at 63-77% of the height, clear of the lower 20% that
++YouTube's own buttons cover.  Checked by python pipeline/qa/final_check.py FILE.mp4 --expect-size 1080x1920."""
++import json, pathlib, sys
++
++HERE = pathlib.Path(__file__).resolve().parent
++TEMPLATE = HERE / 'engine' / 'page_tmpl.html'
++W, H = 1080, 1920
++STOP = ('.', '?', '!')
++
++def merge_tokens(words):
++    """Join split tokens ('$215' + '.9', 'co' + '-founder,') into one word spanning both. Returns a new list of [word, a, b]."""
++    out = []
++    for w, a, b in words:
++        if out and w[:1] in ('.', '-', "'", '’') and not w.startswith('...'):
++            p = out[-1]; p[0] += w; p[2] = b
++        else: out.append([w, float(a), float(b)])
++    return out
++
++def chunks(words, max_words=4, max_gap=0.45):
++    """Group words into caption chunks: [{'a': start, 'b': end, 'w': [[word, a, b], ...]}]. Never more than max_words per chunk."""
++    out, cur = [], []
++    def flush():
++        if cur: out.append({'a': cur[0][1], 'b': cur[-1][2], 'w': [list(x) for x in cur]}); cur.clear()
++    for i, w in enumerate(words):
++        if cur and (len(cur) >= max_words or w[1] - cur[-1][2] > max_gap): flush()
++        cur.append(w)
++        if w[0].rstrip('"”’)').endswith(STOP): flush()
++    flush()
++    return out
++
++CSS = """<style>html,body{width:%dpx!important;height:%dpx!important}
++#grain{background-size:540px 960px!important}
++.cap{position:absolute;left:50px;width:980px;top:1230px;text-align:center}
++.cap .box{display:inline-block;background:#fff;border:8px solid #121212;box-shadow:14px 14px 0 rgba(18,18,18,.18);padding:22px 34px 12px;transform:rotate(-1deg)}
++.cap .w{font-family:Anton,sans-serif;text-transform:uppercase;font-size:96px;line-height:1.12;color:#121212;padding:0 10px;display:inline-block}
++.cap .on{background:#FFD23F}
++</style>""" % (W, H)
++
++JS = """<script>
++const CH=__CHUNKS__;
++function capsHTML(t){let c=null;for(const k of CH){if(t>=k.a-0.02)c=k;else break}
++ if(!c)return '';const a=Math.min(1,(t-c.a+0.02)/0.12),w=c.w.map(x=>`<span class="w${t>=x[1]&&t<x[2]+0.05?' on':''}">${x[0]}</span>`).join(' ');
++ return `<div class="cap" style="opacity:${Math.max(0,a)};transform:translateY(${(1-Math.min(1,a))*24}px)"><div class="box">${w}</div></div>`}
++window.render=function(t){document.getElementById('s').innerHTML=window.scene916(t)+capsHTML(t);
++ document.getElementById('grain').style.backgroundPosition=`${(t*977)%540}px ${(t*631)%960}px`}
++</script>"""
++
++def build_page(words, scene_js, total, template=TEMPLATE):
++    """HTML text of the Short's page. total = seconds (the voice's length)."""
++    t = pathlib.Path(template).read_text()
++    t = (t.replace('__BEATS__', '[]').replace('__PARAS__', '[{"t0":0,"t1":%s,"bg":"paper","cam":[1,1,0,0]}]' % total)
++          .replace('__FACES__', '{}').replace('__LOGO__', '""').replace('__TOTAL__', str(total)))
++    ch = chunks(merge_tokens(words))
++    tail = CSS + '<script>' + scene_js + '</script>' + JS.replace('__CHUNKS__', json.dumps(ch))
++    assert '</body></html>' in t, 'page_tmpl.html changed shape'
++    return t.replace('</body></html>', tail + '</body></html>')
++
++if __name__ == '__main__':
++    a = sys.argv[1:]
++    total = float(a[a.index('--total') + 1]) if '--total' in a else None
++    if '--total' in a: k = a.index('--total'); del a[k:k + 2]
++    words = json.loads(pathlib.Path(a[0]).read_text())
++    total = total or round(max(w[2] for w in words) + 0.3, 3)
++    pathlib.Path(a[2]).write_text(build_page(words, pathlib.Path(a[1]).read_text(), total))
++    print('wrote', a[2], f'{W}x{H}', total, 's')
+diff --git a/tests/test_shoot_viewport.py b/tests/test_shoot_viewport.py
+new file mode 100644
+index 00000000..8033b008
+--- /dev/null
++++ b/tests/test_shoot_viewport.py
+@@ -0,0 +1,46 @@
++"""shoot.py --viewport WxH is optional and the default stays 1920x1080 (test Short, 20 Dec 2026)."""
++import pathlib, subprocess, sys, struct
++import pytest
++ENGINE = pathlib.Path(__file__).resolve().parent.parent / 'pipeline/render/engine'
++sys.path.insert(0, str(ENGINE))
++import shoot
++
++def test_default_is_unchanged():
++    args = ['page.html', 'out.mp4', '--range', '0', '30']
++    assert shoot.parse_viewport(args) == (1920, 1080)
++    assert args == ['page.html', 'out.mp4', '--range', '0', '30']     # nothing removed
++
++def test_viewport_is_popped_from_anywhere():
++    for pos in (0, 2, 4):
++        args = ['page.html', 'out.mp4', '--stills', '1.5']
++        args[pos:pos] = ['--viewport', '1080x1920']
++        assert shoot.parse_viewport(args) == (1080, 1920)
++        assert args == ['page.html', 'out.mp4', '--stills', '1.5']
++
++@pytest.mark.parametrize('bad', ['1080', 'axb', '1081x1920', '1080x0', ''])
++def test_bad_viewport_stops(bad):
++    with pytest.raises(SystemExit):
++        shoot.parse_viewport(['p.html', 'o', '--viewport', bad])
++
++def test_missing_value_stops():
++    with pytest.raises(SystemExit):
++        shoot.parse_viewport(['p.html', 'o', '--viewport'])
++
++def _jpeg_size(path):
++    b = pathlib.Path(path).read_bytes(); i = 2
++    while i < len(b):
++        if b[i] != 0xFF: i += 1; continue
++        m = b[i + 1]
++        if m in (0xC0, 0xC1, 0xC2): h, w = struct.unpack('>HH', b[i + 5:i + 9]); return w, h
++        i += 2 + struct.unpack('>H', b[i + 2:i + 4])[0]
++    raise AssertionError('no SOF marker')
++
++def test_filming_uses_the_viewport(tmp_path):
++    pytest.importorskip('playwright')
++    page = tmp_path / 'p.html'; page.write_text('<html><body style="margin:0;background:#fc0"><script>window.TOTAL=1;window.render=t=>{}</script></body></html>')
++    for extra, want in (([], (1920, 1080)), (['--viewport', '1080x1920'], (1080, 1920))):
++        out = tmp_path / ('s_' + str(want[0]))
++        r = subprocess.run([sys.executable, str(ENGINE / 'shoot.py'), str(page), str(out), '--stills', '0.5'] + extra, capture_output=True, text=True, timeout=120)
++        if r.returncode != 0 and 'Executable' in r.stderr: pytest.skip('no browser here')
++        assert r.returncode == 0, r.stderr[-300:]
++        assert _jpeg_size(out / 'still_0.5.jpg') == want
+diff --git a/tests/test_short916.py b/tests/test_short916.py
+new file mode 100644
+index 00000000..5d42aedc
+--- /dev/null
++++ b/tests/test_short916.py
+@@ -0,0 +1,39 @@
++"""pipeline/render/short916.py: caption chunks from word timings and the 9:16 page (test Short, 20 Dec 2026)."""
++import pathlib, subprocess, sys
++import pytest
++ROOT = pathlib.Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT / 'pipeline/render'))
++import short916
++
++WORDS = [["In", 0, .2], ["the", .2, .32], ["year", .32, .56], ["to", .56, .74], ["January", .74, 1.14], ["2026,", 1.14, 2.08],
++         ["sales", 3.0, 3.32], ["$215", 3.8, 4.72], [".9", 4.72, 5.84], ["billion.", 5.84, 6.22], ["Its", 13.44, 13.62], ["co", 13.62, 13.84], ["-founder,", 13.84, 14.22]]
++
++def test_split_tokens_are_joined():
++    m = short916.merge_tokens(WORDS)
++    assert m[7][0] == '$215.9'
++    assert m[7][1] == 3.8 and m[7][2] == 5.84
++    assert any(w[0] == 'co-founder,' and w[2] == 14.22 for w in m)
++    assert len(m) == len(WORDS) - 2
++
++def test_chunks_are_at_most_four_words_and_cover_every_word_once():
++    m = short916.merge_tokens(WORDS); c = short916.chunks(m)
++    assert all(1 <= len(k['w']) <= 4 for k in c)
++    assert [w for k in c for w in k['w']] == m
++    assert all(k['a'] == k['w'][0][1] and k['b'] == k['w'][-1][2] for k in c)
++
++def test_chunk_breaks_at_a_sentence_stop_and_at_a_pause():
++    c = short916.chunks([["a", 0, .1], ["b.", .1, .2], ["c", .25, .3], ["d", 2.0, 2.1]])
++    assert [[w[0] for w in k['w']] for k in c] == [["a", "b."], ["c"], ["d"]]
++
++def test_page_is_1080x1920_and_leaves_the_engine_template_alone():
++    tpl = ROOT / 'pipeline/render/engine/page_tmpl.html'; before = tpl.read_bytes()
++    h = short916.build_page(WORDS, 'window.scene916=t=>"";', 25.2)
++    assert tpl.read_bytes() == before
++    assert 'width:1080px!important;height:1920px!important' in h and 'window.TOTAL=25.2' in h
++    for ph in ('__BEATS__', '__PARAS__', '__FACES__', '__LOGO__', '__TOTAL__', '__CHUNKS__'): assert ph not in h
++
++def test_cli_writes_page(tmp_path):
++    import json
++    (tmp_path / 'w.json').write_text(json.dumps(WORDS)); (tmp_path / 's.js').write_text('window.scene916=t=>"";')
++    r = subprocess.run([sys.executable, str(ROOT / 'pipeline/render/short916.py'), str(tmp_path / 'w.json'), str(tmp_path / 's.js'), str(tmp_path / 'o.html')], capture_output=True, text=True)
++    assert r.returncode == 0, r.stderr; assert (tmp_path / 'o.html').stat().st_size > 5000

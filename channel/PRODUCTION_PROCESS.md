@@ -15,17 +15,20 @@ numbers match `channel/QUALITY_STANDARD.md`. The bar is `channel/BENCHMARK.md`; 
 
 Everything else Claude does and records in the repo, the same day.
 
+
+(Added 14 Dec 2026, setup review: these are the five gating approvals. The template also holds other yeses of his: the gate 4 decision after three scored rounds, the joined voice while it is a trial, the media and GitHub clear-outs (18c, 18d), the A/B start and his numbers after the upload. About thirteen touches a video in all.)
+
 **Who is first to handle each step (a specialist agent per stage), the contract checks between stages and the handoff
 note:** `channel/TEAM.md` (on trial). **How the agents are trained:** `evals/README.md`.
 
 **Running this process continuously with agents** (the board, the next step, the brakes, how to ask Albert):
 `channel/ENGINE.md` and `python3 scripts/engine.py board`. **The target in numbers and what to do after publishing:**
-`channel/GROWTH.md`. **The one-time channel setup:** `channel/LAUNCH.md`. Added 13 Dec 2026 (system review): three
-steps were added (17b, 18c, 18d, 19b, 22b), step 1 names the command that makes the folder, and step 20 says in words what it
+`channel/GROWTH.md`. **The one-time channel setup:** `channel/LAUNCH.md`. Added 13 Dec 2026 (system review): five
+steps were added (17b, 18c, 18d, 19b, 22b; the word "three" here was wrong, corrected 14 Dec 2026), step 1 names the command that makes the folder, and step 20 says in words what it
 already meant (Albert posts and pins; Claude drafts); no other step was changed.
 Added 13 Dec 2026 (agents-and-tools research, on trial): steps 2b (the claims ledger) and 15b (the review pack), and the
 paragraph above that points to `channel/TEAM.md`; no other step was changed.
-Added 14 Dec 2026 (Albert: the skeleton, what is ours, followed every time): steps 2c, 4b, 7b, 18e and 22c; no other step was changed.
+Added 14 Dec 2026 (Albert: the skeleton, what is ours, followed every time): steps 2c, 4b, 7c, 18e and 22c; no other step was changed.
 The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.md`, `research/structure/README.md`.
 
 ## Phase 0. Ideas (ongoing, monthly)
@@ -52,20 +55,46 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 6 | Own pass | Claude | `python3 pipeline/qa/ai_tells.py script.md` (all lists empty, KNOWN-WRONG included); read aloud; SCRIPT_FLAWS A-C | fixes | the checker is clean |
 | 7 | Cold review | a fresh agent | `pipeline/qa/cold_review_prompt.md`; after every rewrite `fact_diff.py` | `audits/*scorecard*` | 85+ with facts PASS (at most 3 rounds, then Albert) |
 
-## Phase 3. Pictures (gates 5-7b)
+- R11 -> 18 Dec 2026: at most 7 scored rounds, then Albert decides (RULES)
+
+Step numbers (added 14 Dec 2026, setup review): "4b" in this table is the structure-choices step; to avoid the clash with `status.md` section 4b (the opening), say "step 4s" for it. The viewer test's file is named `audits/<date>_value_review_<draft>.md` in practice; `versions.py` accepts `viewer_test` or `value_review`.
+
+## Phase 2b. Hook and opening test (moved here 14 Dec 2026, process audit row 1; gates 5, 8 and 9 for the hook only)
+Straight after gate 4 (step 7) passes: only the hook (the first 45 s) goes through lines, voice, hook page and the opening
+test. Albert's yes on the opening comes BEFORE the body pictures and body voice are made, so a note on the opening never
+makes body work stale. Video 2's opening tests v1 to v3 came late and cost four picture rounds. The full render stays
+where it was (step 14, Phase 5). No step number changes.
+
+Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the sections of `content/_template/status.md`). [stage-order: 4 > 4b > 5 > 6 > 7 > 9]
+Step 7c (the viewer test) runs inside gate 4, before Phase 2b and the opening test: `scripts/pre_albert.py --opening` already refuses an opening until a viewer test of the current script has passed (added 14 Dec 2026, setup review). Step 7c is listed under Phase 3 below only because it was added there; its place in time is before step 8 (hook only).
+
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
-| 7b | Viewer test (14 Dec 2026) | a fresh agent | `pipeline/qa/value_review_prompt.md`: the three "After watching" lines answered from the script alone; what is ours named | `audits/<date>_viewer_test.md` | Viewer test: PASS |
+| 8 (hook only) | Hook lines | Claude | `prep_lines.py` for the hook lines; `say.py --check`; one test line for each new name | the hook's `voice/lines.json` rows | every number, year and name reads right |
+| 12 (hook only) | Hook voice | Claude | the hook's lines voiced (passages joined where Albert said yes (joined voice: join_check)), `pick_takes.py`, `hook_gaps.json`, `hook_mix` measured at -16 LUFS; `listen_check.py` on the hook | the hook's audio | 0 NUMBER?; every flag listened to |
+| 9 (hook only) | Hook page | Claude | `visuals/hook_page.py`, R1, P26, P27 (pre_albert, opening_check) | `visuals/hook_page.py` | contract_check 0 FAIL for the hook |
+| 13 | Opening test | Claude, **Albert approves** | `render_video.py VIDEO WORK --opening` (punches and effects: `hook_punch.json`, `sfx.py`); `python3 pipeline/qa/pace_check.py <opening-test.mp4> --opening` PASS; `python3 scripts/pre_albert.py content/<folder> --opening`; stills every 1-2 s looked at and the piece listened to | an opening test file | **Albert approves the opening** (approval 2) |
+
+## Phase 3. Pictures (gates 5-7b)
+**Order from 14 Dec 2026:** the hook's opening test (step 13, Phase 2b) comes before the body pictures and body voice; see QUALITY_STANDARD section 2.
+| # | Step | Who | Do | Output | Done when |
+|---|---|---|---|---|---|
+| 7c | Viewer test (14 Dec 2026; numbered 7c from 14 Dec so it is not confused with gate 7b, the seam check) | a fresh agent | `pipeline/qa/value_review_prompt.md`: the three "After watching" lines answered from the script alone; what is ours named | `audits/<date>_viewer_test.md` | Viewer test: PASS |
 | 8 | Lines | Claude | `prep_lines.py script.md voice/lines.json`; `say.py --check`; one test line for each new name | `voice/lines.json` | every number, year and name reads right |
-| 9 | Backgrounds and spec | Claude | `pipeline/cf_image.py`; `visuals/spec.py` and `hook_page.py` (copied from the pilot and rewritten) | `visuals/` | R1 pace; a late step on each chapter's last line; first cards after each cut |
+| 9 | Backgrounds and spec | Claude | `pipeline/cf_image.py`; `visuals/spec.py` and `hook_page.py` (from the pilot) | `visuals/` | R1 (RULES); a late step on each chapter's last line; first cards after each cut |
 | 10 | Picture review | Claude, then a fresh agent | `stills_prep.py` (on a zz- copy) and `render_video.py --stills`; `visual_review_prompt.md` | `audits/` | every REAL finding fixed and re-shot |
 | 11 | Seam and hold check | Claude | `python3 pipeline/qa/seam_stills.py WORK` | `WORK/seams/` | 0 HIGH; every seam sheet looked at |
+(Added 19 Dec 2026: rows 10-11 in one command, `python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_review_rN`: the check copy, the recorded timings once the body is voiced (estimates before), stills, map, the hook every 0.5 s, the chapter breaks and the seam sheets; it prints the `review.py launch pictures` line.)
+
+(Added 20 Dec 2026: step 8b, before row 10.)
+PL150 -> step 8b: GPU image batch, archive pull, depth/motion pass, before the pack (unique_images)
+Detail: art-director batch-generates images on Hugging Face (models from `channel/models_allowed.yaml`, jobs logged in `sessions/costs.csv` and `content/<folder>/visuals/jobs.yaml`); source-researcher pulls archive candidates (`scripts/archive_fetch.py`, a stub) into `content/<folder>/visuals/sources.yaml`; schemas in `channel/SOURCES_YAML.md`.
 
 ## Phase 4. Voice and opening (gates 8-9)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
 | 12 | Voice | Claude | `launch_job.py` (four takes, about $1.40), `pick_takes.py`, `hook_gaps.json`, `assemble.py`; `listen_check.py` on hook and body; seam check again on real timings | `voice/`, audio on Hugging Face | 0 NUMBER?; every flag listened to |
-| 13 | Opening test | Claude, **Albert approves** | the first 45 s with punches and effects (`hook_punch.json`, `sfx.py`): `render_video.py VIDEO WORK --opening` | an opening test file | **Albert approves the opening** |
+| 13 | Opening test | moved to Phase 2b (14 Dec 2026) | see Phase 2b above; the body voice (step 12) starts after Albert's yes on the opening | | |
 
 ## Phase 5. Render and quality (gates 10-10d)
 | # | Step | Who | Do | Output | Done when |
@@ -74,6 +103,13 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 15 | QA report | Claude | `qa_report.py` with the final check and both listen-backs; compare with BENCHMARK.md row by row | `audits/<date>_qa_report_<v>.md` | 0 CRITICAL, 0 HIGH; every MEDIUM answered |
 | 15b | Review pack (on trial, 13 Dec 2026) | qc-inspector | `python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`: the opening, one clip from every chapter at its riskiest moment, the riskiest of the rest, the end card | `review-pack.mp4` (sent, not kept in git), `audits/<date>_review_pack.md` | sent with the cut; **an addition to step 16, never in its place** |
 | 16 | Albert's watch-through | **Albert** | phone copy, upload copy and QA report sent | his notes | **approved**, or each note becomes a flaw, a check and a new version (`--chunks`; only changed lines re-voiced) |
+(Added 19 Dec 2026: as soon as the body voice exists, `python3 pipeline/render/engine/prefilm.py start content/<folder> WORK/full_v1` films every paragraph into the chunk cache while reviews and retakes run; row 14's render on the same work folder then re-films only the changed paragraphs.)
+
+(Correction, 14 Dec 2026 ET (setup review): step 14 no longer needs the copy of `hook_mix.wav`; the render picks the narration itself (`pipeline/qa/voice_check.py pick_narration`).)
+(Added 17 Dec 2026, NVIDIA v2 fix: PL78-81 -> listen reports in `audits/`; LISTEN-BODY 0 FAIL; `at_time.py`; `retake_passages.py` (contract_check).)
+(Corrected 17 Dec 2026, agent audit: replaces step 14's "copy `hook_mix.wav` over WORK/voice/hook.wav": never copy it; the render picks `voice/hook_mix.wav` itself (the 14 Dec line above). Before step 14 films anything: `python3 pipeline/qa/plan_holds.py content/<folder>` 0 FAIL (4.5 s into a chapter break; every hold number in `channel/AGENT_STANDARDS.md` section 3a), and `render_video.py` runs `contract_check --stage render` itself and refuses on LISTEN-BODY. One render per work folder; stop one only with `render_video.py --stop WORK`. Step 16: the cut and the QA report reach Albert only through `python3 scripts/deliver.py` (Hugging Face, `media.json`, `scripts/pre_albert.py`; it refuses on a FAIL); no sub-agent sends anything to him.)
+(Added 17 Dec 2026, agent audit: who does each step, where the "Who" column says "Claude". Phase 2b is shared: the voice-producer does steps 8 and 12 for the hook, the art-director step 9 for the hook (`visuals/hook_page.py`), the render-engineer step 13. The render-engineer does steps 13-14, 18, 18c and 18d; the qc-inspector step 15 and 15b; the packager step 17, the compliance-officer the review in 17b; the analyst steps 20-22c. Step 23 (and gate 13, Albert's notes the same day): the showrunner writes the PILOT_LESSONS / SCRIPT_FLAWS rows and the pointers the same day, the coach locks each lesson with a check or a test and changes card text, the analyst only proposes. Every step ends with a `handoff/` note; the showrunner ticks the status boxes from it as the work happens. Owners are checked by `tests/test_card_ownership.py`.)
+(Added 17 Dec 2026, structure review: the analyst's steps are 18e, 19b and 20-22c, not only 20-22c; step 23 (lessons written back, status section 12) is the showrunner's box, the analyst only proposes. The router sends a published video's numbers or comments to the analyst and an agent card, skill, prompt or check change to the coach.)
 
 ## Phase 6. Package, store, publish (gates 11-12)
 | # | Step | Who | Do | Output | Done when |
@@ -87,6 +123,9 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 19 | Upload | **Albert** (until the API audit) | YouTube Studio: upload `upload-1080p.mp4`; title A; description; tags; thumbnail A; Education category; not made for kids; altered/synthetic label as UPLOAD.md says; add to the playlist; end screen; schedule or publish; then A/B Testing, "Title and thumbnail", with the two pairs from `metadata.json` | the video id in status.md | **Albert publishes** |
 | 19b | After-upload checks | Claude with Albert | the video's UPLOAD.md extras, "After publishing": audience still "not made for kids", captions track live, playlist, end screen, pinned comment, A/B test started | the video id in `status.md` | every line confirmed by Albert |
 
+
+Correction under step 19 (ours, proposed 14 Dec 2026, awaiting Albert; step 19 above keeps its words): title A and thumbnail A repeat each other's words, and our own lint `title.py` calls that pair a duplicate. `metadata.json` `ab_test` already pairs each thumbnail with the title it does not repeat. Proposed: upload with pair 1 from `ab_test`. If Advanced features are not granted, publish with pair 1 and write "no A/B test" in `status.md`. Nothing waits on this; the question is in `channel/LAUNCH.md` section 7.
+
 ## Phase 7. Learn (after publishing)
 | # | Step | Who | Do | Output | Done when |
 |---|---|---|---|---|---|
@@ -98,3 +137,10 @@ The pages behind them: `channel/VALUE.md`, `channel/EVIDENCE.md`, `data/SOURCES.
 | 23 | Lessons into the system | Claude | new mistakes go to PILOT_LESSONS.md, SCRIPT_FLAWS.md and `known_wrong.tsv`, with a check where possible; decisions to `memory/DECISIONS.md`; retro (`scripts/retro.py`, `learn.py`) | updated docs | merged the same day |
 
 Shorts are on hold (Albert) and blocked until a 9:16 tool exists (ROADMAP "Before video 2").
+
+Added 17 Dec 2026 (orchestration and project management): no step was changed. Across videos, the **project-manager** (`channel/TEAM.md`) keeps the plan and Albert's queue in order: `python3 scripts/pm.py report` shows what is in production, what waits on Albert and for how long, what is overdue, spend against the budgets and open branches; `pm.py plan` names the next three videos and what each waits on (step 0b stays Albert's); the weekly sweep is `pm.py sweep`.
+
+Added 19 Dec 2026 (Albert, 04:45 ET: "comprehensively review these processes and optimize them starting from now"): no gate was removed; more of them now run at the same time. Pictures are built in parts by several art-directors and joined (`scripts/spec_join.py`), the body voice runs beside the pictures, the fact and pictures reviews run side by side, and each round's findings are fixed in one batch before one re-review (`channel/ENGINE.md` section 10). A paid run up to $3 goes ahead (Albert, 19 Dec 2026; it was $1).
+
+## Added 20 Dec 2026 (Albert 21:42 ET: R19 visibly different pictures; no gate added or removed)
+At the pictures stage (gate 7) the pack's map.md header also carries COUNT, NEARCOPY, SCENES and SHOTS (R19a-d): about 16 different images a paragraph (8 at least), none a near-copy of another, 12+ scene types, shot labels written by the art-director. The embedding runs once (`python3 pipeline/qa/scene_similarity.py content/<folder> --embed`, CPU or in the GPU batch job) before precheck. Strict for videos from 2026-12-21 and SpaceX v5+.

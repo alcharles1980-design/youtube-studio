@@ -1,0 +1,62 @@
+
+spcx-20261201
+0001181412false00011814122026-12-012026-12-04
+UNITED STATES
+SECURITIES AND EXCHANGE COMMISSION
+WASHINGTON, D.C. 20549
+FORM 8-K
+CURRENT REPORT
+Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934
+Date of Report (Date of earliest event reported): December 1, 2026
+Space Exploration Technologies Corp.
+(Exact name of registrant as specified in its charter)
+ | | | | | | | | | | | | | | | 
+ | 
+Texas | | 001-43344 | | 
+01-0627671
+ | 
+(State or other jurisdiction of
+incorporation) | | 
+(Commission File Number) | | 
+(I.R.S. Employer
+Identification No.)
+ | | | | | | | | | 
+ | | 
+1 Rocket Road
+Starbase, Texas 78521
+(Address of principal executive offices and zip code) | 
+Registrant’s telephone number, including area code: (310) 363-6000 
+Check the appropriate box below if the Form 8-K filing is intended to simultaneously satisfy the filing obligation of the registrant under any of the following provisions:
+ | | | | | | 
+ | ¨ | Written communications pursuant to Rule 425 under the Securities Act (17 CFR 230.425)
+ | | | | | | 
+ | ¨ | Soliciting material pursuant to Rule 14a-12 under the Exchange Act (17 CFR 240.14a-12)
+ | | | | | | 
+ | ¨ | Pre-commencement communications pursuant to Rule 14d-2(b) under the Exchange Act (17 CFR 240.14d-2(b))
+ | | | | | | 
+ | ¨ | Pre-commencement communications pursuant to Rule 13e-4(c) under the Exchange Act (17 CFR 240.13e-4(c))
+Securities registered pursuant to Section 12(b) of the Act:
+ | | | | | | | | | | | | | | | 
+ | Title of each class | | Trading Symbol(s) | | Name of each exchange on which registered
+ | 
+Class A Common Stock, $0.001 par value | | 
+SPCX | | 
+The Nasdaq Stock Market LLC
+Nasdaq Texas, LLC
+Indicate by check mark whether the registrant is an emerging growth company as defined in Rule 405 of the Securities Act of 1933 (§ 230.405 of this chapter) or Rule 12b-2 of the Securities Exchange Act of 1934 (§ 240.12b-2 of this chapter).
+Emerging growth company ¨
+If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ¨
+Item 2.03. Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant.
+As previously announced on October 26, 2026, Space Exploration Technologies Corp. (the "Company") entered into a binding commitment letter to enter into a master finance lease with an entity managed by an affiliate of Apollo Global Management, Inc. (the “Lessor”). On December 1, 2026, the Company entered into the definitive Master Equipment Lease Agreement (the “Master Lease”) with the Lessor. Under the Master Lease and the individual leases to be entered into under it (each, a “Lease”), the Lessor will acquire and lease to the Company certain graphics processing unit pods and related equipment (the “Equipment”) for use at data centers selected by the Company, which the Lessor will purchase for an aggregate purchase price of up to approximately $51.3 billion. 
+Under the Master Lease, the Equipment will be delivered in tranches, each of which will be subject to a separate schedule under the applicable Lease with a term of approximately five years from the applicable commencement date. Rent under each lease schedule is payable quarterly and generally consists of an amount equal to one-nineteenth of the financed cost of the applicable tranche, plus an interest component accruing at a weighted-average rate of approximately 8.28% over the term of the Leases. The Company expects the portion of rent attributable to the financed cost over their respective terms to total approximately $43.6 billion. Before each tranche of Equipment is acquired, the Company must make an initial rent payment equal to 15% of that tranche (approximately $7.7 billion in total, out of $51.3 billion, if all the Equipment is acquired). At the end of each Lease, the Company may buy the related Equipment for nominal consideration, once all amounts due have been paid. The Company may terminate a Lease early by paying the outstanding lease balance, accrued amounts and a make-whole amount. The Master Lease includes customary events of default.
+SIGNATURE
+Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned hereunto duly authorized.
+ | | | | | | | | | | | | | | | | | | | | | 
+ | | | | | | | 
+ | | | | | 
+Space Exploration Technologies Corp.
+ | | | | 
+ | 
+Date: December 4, 2026 | | | | By: | /s/ Bret Johnsen
+ | | | | | Name: Bret Johnsen
+ | | | | | Title: Chief Financial Officer

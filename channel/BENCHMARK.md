@@ -30,7 +30,10 @@ now stops each one: `channel/PILOT_LESSONS.md`.
 |---|---|---|---|
 | Length | 16:44 (hook 45 s) | final_check | 11-17 min (CONTENT_GUIDE) |
 | Words | 2,695 in 176 lines (hook 119) | voice/lines.json | ~150 words a minute |
-| Visual changes | 17.5 a minute (280 beats, 70 paragraphs) | build.py output | 15+ (R1); 25+ in the first 45 s |
+| Visual changes | 17.5 a minute (280 beats, 70 paragraphs) | `pipeline/qa/pace_check.py` on the render (changed 14 Dec 2026; before that build.py counted the plan, not the picture) | 15+ (RULES); 25+ in the first 45 s |
+| Opening: longest gap without a visible change (added 14 Dec 2026) | not measured on the pilot | `pipeline/qa/pace_check.py <opening-test.mp4> --opening` | no gap over 4 s |
+| Opening loudness (added 14 Dec 2026) | not measured separately | measured on the opening test before it is sent (AGENT_STANDARDS section 4) | -16 LUFS +/- 1 |
+| A number or comparison picture holds (added 14 Dec 2026; Albert, video 2 opening v3) | not measured | stills and the picture review (P27 -> opening_check) | about 2.5 s or more |
 | Chapter breaks | 7, each with a bridge line and a clean cut | seam_stills.py | every break |
 | Holds into a chapter (HIGH) | **0** (v5 had 2) | seam_stills.py before render, final_check.py after | 0 |
 | Holds of 8 s+ (MEDIUM) | 4-5 | seam_stills.py / final_check.py | 5 or fewer, each answered in status.md |
@@ -54,3 +57,14 @@ now stops each one: `channel/PILOT_LESSONS.md`.
 - Many of the voice lines flagged by the listen-back are v5 takes Albert accepted. A new video's picks should give fewer
   flags.
 - No music yet (waiting for Albert to pick a licensed track), and no Shorts (blocked: ROADMAP "Before video 2").
+
+## Added 14 Dec 2026 (video 2's opening notes)
+Albert, opening v3: his words are in `memory/CORRECTIONS.md` and `channel/SCRIPT_FLAWS.md` P27 (opening_check).
+Our reading: a number or comparison picture that holds under about 2.5 s fails the benchmark even when the count of changes
+passes (P27 in `channel/SCRIPT_FLAWS.md`). The opening-pace row above is now measured on the render, not the plan (P26).
+
+## Corrections added 14 Dec 2026 (setup review; the lines above stay as written)
+- The pilot's opening gap was written "not measured". `pace_check.py` (its header, 14 Dec 2026) gives pilot v6's first 30 s as 30 changes a minute with a longest gap of 6.2 s. That would not pass the 4 s rule set above; the pilot was accepted by Albert before the rule existed. The whole-video 17.5 a minute was counted on the plan; a render count has not been made for v6 here.
+- Length: "11-17 min (CONTENT_GUIDE)" in the table has no saved word of Albert's behind it; see `channel/AGENT_STANDARDS.md` section 5.
+- Pace: "25+ in the first 45 s" is a rate of 25 a minute as `pace_check.py` measures it (see the correction under `channel/QUALITY_STANDARD.md` item 7); the pilot fails the newer 4 s gap rule, and the band is Albert's to set.
+- Jargon, plain: LUFS is a loudness unit; dBTP is the highest peak in the sound.

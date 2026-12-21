@@ -1,0 +1,34 @@
+# R18b: the licences a picture or clip in a video may carry (Albert, 20 Dec 2026). DRAFT list; anything else FAILs until it is added here WITH a source URL.
+# archive_sources.py matches a sources.yaml row's `licence` (case-insensitive) against `id` and `names`. credit_line must always appear in the package description.
+licences:
+  - id: nasa-us-gov-public-domain
+    names: ["NASA public domain", "US government public domain", "US-government public domain", "NASA / US-government public domain"]
+    credit_in_description: true
+    note: "NASA still images, video and audio are generally not copyrighted (NASA media usage guidelines). Check each item's own credit: third-party items on nasa.gov may be copyrighted. NASA logos and insignia may never be used as a picture and nothing may imply endorsement."
+    source: https://www.nasa.gov/nasa-brand-center/images-and-media/
+  - id: cc0
+    names: ["CC0", "CC0 1.0"]
+    credit_in_description: true
+    source: https://creativecommons.org/publicdomain/zero/1.0/
+  - id: pdm
+    names: ["Public Domain Mark", "Public Domain Mark 1.0", "PDM"]
+    credit_in_description: true
+    source: https://creativecommons.org/publicdomain/mark/1.0/
+  - id: cc-by-4.0
+    names: ["CC BY 4.0", "CC-BY-4.0"]
+    credit_in_description: true
+    source: https://creativecommons.org/licenses/by/4.0/
+  - id: cc-by-2.0
+    names: ["CC BY 2.0", "CC-BY-2.0"]
+    credit_in_description: true
+    source: https://creativecommons.org/licenses/by/2.0/
+
+# EXPLICITLY DENIED (research/tools/2026-12-20_imagery_plan_research.md; checked 20 Dec 2026). archive_sources.py FAILs these with the reason, whatever else the row says.
+denied:
+  - pattern: "by-nc|by nc|non-?commercial|\\bnc\\b"
+    reason: "CC BY-NC of ANY version: a monetised channel is commercial use."
+  - pattern: "spacex"
+    reason: "SpaceX's official Flickr stream is CC BY-NC 2.0 (all 375 photos read, 20 Dec 2026), so none of it may be used; SpaceX-credited pictures are not NASA public domain."
+# A picture on nasa.gov credited to SpaceX or any other third party is NOT NASA public domain: it FAILs unless its own row carries its own allowed licence.
+# NASA: credit NASA; its logo and insignia are never used as a picture; nothing may imply NASA endorses the video.
+third_party_credit_words: ["spacex", "boeing", "blue origin", "getty", "shutterstock", "reuters", "associated press", "ap photo"]
