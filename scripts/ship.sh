@@ -8,6 +8,8 @@
 #   bash scripts/ship.sh --resume                  carry on from where a run stopped (waiting, merging, main's run); runs no local test
 #   bash scripts/ship.sh --preflight               every LOCAL step (retro fingerprint first, then the repo check, state, retro, session end); collects ALL failures and
 #                                                  lists them at the end; pushes nothing, opens nothing (17 Dec 2026: three rounds of fix-one-fail-one before a ship)
+#   bash scripts/ship.sh --preflight-fast          only the quick steps (disk, retro, state, handoff, lessons, rules, dependencies; under 2 minutes), ALL failures listed
+#                                                  (20 Dec 2026, PILOT_LESSONS 171-172). A real ship and --preflight run these FIRST and stop before the long check if any fail.
 #
 # Steps: 1 refuse on main, a dirty tree, or a missing jq;  2 list any change to the checks themselves (needs --checks-changed "<why>",
 # which goes into the pull request text);  3 run the local check ONCE (scripts/repo_ci.sh --test = every test), then state.py check,
@@ -30,16 +32,17 @@ CHECK_NAME="validate-agent-team"
 RESUME_CMD="bash scripts/ship.sh --resume"
 die() { echo "ship: STOPPED: $*" >&2; exit 1; }
 # soft: a local-step failure. A real ship stops at the first one (die); --preflight records it and goes on, so ONE run lists every failure.
-soft() { if [ "$PREFLIGHT" = 1 ]; then FAILS+=("$*"); echo "ship: PREFLIGHT FAIL: $*" >&2; else die "$*"; fi; }
+soft() { if [ "$PREFLIGHT" = 1 ] || [ "${COLLECT:-0}" = 1 ]; then FAILS+=("$*"); echo "ship: PREFLIGHT FAIL: $*" >&2; else die "$*"; fi; }
 loud() { echo "ship: !!! $* !!!" >&2; }
 
-TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; FAILS=()
+TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; FAST=0; COLLECT=0; FAILS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --body-file) BODYFILE="${2:-}"; [ -f "$BODYFILE" ] || die "--body-file needs an existing file"; shift 2 ;;
     --no-merge) MERGE=0; shift ;;
     --resume) RESUME=1; shift ;;
     --preflight) PREFLIGHT=1; shift ;;
+    --preflight-fast) PREFLIGHT=1; FAST=1; shift ;;
     --checks-changed) REASON="${2:-}"; [ -n "$REASON" ] || die "--checks-changed needs the reason in words"; REASON_SET=1; shift 2 ;;
     -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
     -*) die "unknown option $1. Usage: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge] [--checks-changed \"why\"]   or   --resume" ;;
@@ -169,6 +172,27 @@ step_clean() {  # step_clean <what ran> <command>: nothing run here may write a 
   local ch; ch=$(git status --porcelain --untracked-files=no)
   [ -z "$ch" ] || soft "$1 changed tracked file(s):$(echo "$ch" | sed 's/^/ /' | tr '\n' ' ')  See it: git diff -- <file>. A check must not write a tracked file: if the change is real work, commit it and ship again; if not, the step that wrote it is wrong (re-run it by hand: $2)."
 }
+# --- the FAST steps (20 Dec 2026, PILOT_LESSONS 171-172): disk, retro, state, handoff, lessons, rules, dependencies. Under 2 minutes. Four full ships
+# (about 25 minutes each) stopped at the very end on a missing retro, a next-step line, the lesson cards and a lessons index that differed between machines.
+# Every failure is collected and listed together; none of them lets the long repo check start.
+COLLECT=1
+MINGB="${SHIP_MIN_FREE_GB:-6}"; [ "$MINGB" = 6 ] || loud "SHIP_MIN_FREE_GB=$MINGB: the disk preflight limit is changed"
+FREEGB=$(df -Pk . | awk 'NR==2{printf "%.1f", $4/1048576}')
+[ -z "${SHIP_FAKE_FREE_GB:-}" ] || { FREEGB="$SHIP_FAKE_FREE_GB"; loud "SHIP_FAKE_FREE_GB=$FREEGB: the free disk space is faked (a test hook)"; }
+if awk -v f="$FREEGB" -v m="$MINGB" 'BEGIN{exit !(f+0 < m+0)}'; then
+  echo "ship: STOPPED AT ONCE: only $FREEGB GB free (need $MINGB GB; the clone-based tests need room for --local clones). Nothing was run." >&2
+  echo "ship:   free space, as a DRY RUN first (deletes nothing):  python3 scripts/media_prune.py clean" >&2
+  [ ! -f scripts/media_prune.py ] || timeout 90 python3 scripts/media_prune.py clean 2>&1 | tail -n 4 | sed 's/^/ship:     /' >&2
+  echo "ship:   the biggest folders under WORK and /tmp:" >&2
+  python3 - <<'PY' 2>&1 | sed 's/^/ship:   /' >&2
+import sys; sys.path.insert(0, 'pipeline/render/engine')
+try:
+    import diskcheck; print(diskcheck.report() or '(nothing found)')
+except Exception as e: print('(diskcheck not available: ' + str(e)[:80] + ')')
+PY
+  exit 1
+fi
+echo "ship: disk ok ($FREEGB GB free)"
 # The retro fingerprint FIRST (17 Dec 2026): it costs a second and is the failure that ended three ships after the 2-minute tests. The same rule as session.sh end:
 # the newest retro line of this branch carries the fingerprint of the work as it is now, or nothing changed since the session started.
 if [ -f scripts/fingerprint.sh ] && [ -f .claude/hooks/lib.sh ] && [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ] && [ -f "learning/retros/$SLUG.jsonl" ]; then
@@ -179,16 +203,9 @@ try: print(json.loads(sys.stdin.read()).get('fingerprint',''))
 except Exception: print('')" 2>/dev/null)
   [ "$FPNOW" = "$FPRETRO" ] || [ "$FPNOW" = "$FPSTART" ] || soft "the newest retro (learning/retros/$SLUG.jsonl) was written for different work than the repo holds now (retro fingerprint ${FPRETRO:-none}, now $FPNOW). Write the retro again for the work as it is:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then commit it."
 fi
-echo "ship: running the repo check once (everything; about 2 minutes)"
-TESTCMD="${SHIP_TEST_CMD:-bash scripts/repo_ci.sh --test}"
-[ -z "${SHIP_TEST_CMD:-}" ] || loud "SHIP_TEST_CMD is set: the repo check is replaced by: $SHIP_TEST_CMD"
-bash -c "$TESTCMD" || soft "the repo check failed. Fix it (re-run: $TESTCMD)."
-step_clean "the repo check" "$TESTCMD"
 if [ -f scripts/state.py ]; then
-  python3 scripts/state.py check || soft "state is stale: run python3 scripts/state.py write, commit, then ship again."
-  step_clean "state.py check" "python3 scripts/state.py check"
+  python3 scripts/state.py check >/dev/null 2>&1 || soft "state is stale: run python3 scripts/state.py write, commit, then ship again."
 else echo "ship: scripts/state.py is not in this copy: the state check was NOT run"; fi
-
 # The retro belongs to the work, so it goes in BEFORE the merge. A retro on this branch = a retro line added on this branch with real
 # content (task and outcome filled in), in a new retro file, in learning/retros/<branch>.jsonl, or naming this branch.
 if [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ]; then
@@ -209,6 +226,37 @@ PY
 )
   [ "$OK" = yes ] || soft "no retro on this branch (a retro line with a task and an outcome, added on this branch). Write it, commit it, ship again:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then  python3 scripts/learn.py"
 elif [ "${SHIP_NO_RETRO_CHECK:-0}" = 1 ]; then loud "SHIP_NO_RETRO_CHECK=1: the retro check is skipped"; fi
+if [ -f scripts/handoff_check.py ]; then
+  HCO=$(python3 scripts/handoff_check.py --before-push --skip state 2>&1) || soft "handoff check failed (python3 scripts/handoff_check.py --before-push): $(echo "$HCO" | grep -E '^ *FAIL' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
+fi
+if [ -f scripts/evals.py ]; then
+  python3 scripts/evals.py lessons --check >/dev/null 2>&1 || soft "the lessons index is stale or differs from a fresh build: python3 scripts/evals.py lessons --write, commit."
+  python3 scripts/evals.py cards --check >/dev/null 2>&1 || soft "the lesson cards are stale: python3 scripts/evals.py cards --write, commit."
+fi
+if [ -f scripts/rules.py ]; then
+  python3 scripts/rules.py lint >/dev/null 2>&1 || soft "rules lint failed (copied record text): python3 scripts/rules.py lint"
+fi
+if [ -f tests/test_machinery_deps.py ]; then
+  python3 tests/test_machinery_deps.py >/dev/null 2>&1 || soft "the dependency guard failed: python3 tests/test_machinery_deps.py"
+fi
+COLLECT=0
+if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then
+  echo "FAST CHECKS FAILED: ${#FAILS[@]} failure(s); the long repo check was NOT started (it takes about 25 minutes):" >&2
+  i=0; for f in "${FAILS[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
+  exit 1
+fi
+if [ $FAST = 1 ]; then echo "FAST PREFLIGHT OK: every quick step passed; the long repo check was not run (bash scripts/ship.sh --preflight, or ship)"; exit 0; fi
+
+echo "ship: running the repo check once (everything; about 2 minutes)"
+TESTCMD="${SHIP_TEST_CMD:-bash scripts/repo_ci.sh --test}"
+[ -z "${SHIP_TEST_CMD:-}" ] || loud "SHIP_TEST_CMD is set: the repo check is replaced by: $SHIP_TEST_CMD"
+bash -c "$TESTCMD" || soft "the repo check failed. Fix it (re-run: $TESTCMD)."
+step_clean "the repo check" "$TESTCMD"
+if [ -f scripts/state.py ]; then
+  python3 scripts/state.py check || soft "state is stale: run python3 scripts/state.py write, commit, then ship again."
+  step_clean "state.py check" "python3 scripts/state.py check"
+else echo "ship: scripts/state.py is not in this copy: the state check was NOT run"; fi
+
 SESSION_CMD="${SHIP_SESSION_CMD:-}"
 if [ -n "$SESSION_CMD" ]; then loud "SHIP_SESSION_CMD is set: the end-of-session checks are replaced by: $SESSION_CMD"
 elif [ -f scripts/session.sh ]; then SESSION_CMD="bash scripts/session.sh end"

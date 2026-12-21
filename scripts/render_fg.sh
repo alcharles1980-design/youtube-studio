@@ -11,6 +11,8 @@ set -u
 V="$1"; W="$2"; shift 2; SLICE=540
 if [ "${1:-}" = "--slice" ]; then SLICE="$2"; shift 2; fi
 [ "${1:-}" = "--" ] && shift
+# Disk preflight (20 Dec 2026, PILOT_LESSONS 171): under 6 GB free a render dies mid-film; stop now and name the biggest folders.
+python3 pipeline/render/engine/diskcheck.py "$W" || { echo "RENDER_FG: not started: free disk first (above)"; exit 1; }
 mkdir -p "$W"; LOG="$W/render_fg.log"; PIDF="$W/render_fg.pid"; RCF="$W/render_fg.rc"
 running() { [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
 if ! running; then

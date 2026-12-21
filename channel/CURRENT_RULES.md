@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 310. Left out on purpose: 9. Could not place: 5.
+Rules: 312. Left out on purpose: 9. Could not place: 7.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -156,7 +156,7 @@ Rules: 310. Left out on purpose: 9. Could not place: 5.
 - **PL99** A stale voice/lines.json made the pictures pack ... [pictures_pack] -> PL:PL99 +1
 
 ## 6. Pictures (gates 6-7b)
-(key `pictures`; 53 rules)
+(key `pictures`; 54 rules)
 - **R1** Pace: the picture changes every 2-4 seconds -> RU:R1 +3
 - **R6** People: named, drawn, never photographed -> RU:R6 +1
 - **R7** Visual language (what works, in our style) -> RU:R7 +1
@@ -199,6 +199,7 @@ Rules: 310. Left out on purpose: 9. Could not place: 5.
 - **PL150** SpaceX v3: the same few scenes and ... [unique_images] -> PL:PL150
 - **PL151** Scenes of real things (rockets, Dragon, factories) ... [archive_sources] -> PL:PL151
 - **PL152** Backgrounds sat still for seconds (a parked ... [no check] -> PL:PL152
+- **PL170** A video branch committed its background images ... [no check] -> PL:PL170 +1
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - R18a -> no scene image used twice, a ... -> CL:[Documentary imagery, R18]
@@ -246,7 +247,7 @@ Rules: 310. Left out on purpose: 9. Could not place: 5.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 22 rules)
+(key `render`; 23 rules)
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
 - **PL86** The disk filled at 15:19 mid-render (old ... [no check] -> PL:PL86 +1
@@ -257,6 +258,7 @@ Rules: 310. Left out on purpose: 9. Could not place: 5.
 - **PL117** A look at the whole film needed ... [test_speedup_draft_clean] -> PL:PL117 +1
 - **PL118** Fresh reviews were launched, and rounds spent ... [precheck] -> PL:PL118 +1
 - **PL119** The disk (about 3 GB free) filled ... [deliver] -> PL:PL119 +1
+- **PL171** The disk filled during a long ship ... [test_ship_fast] -> PL:PL171 +1
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - R18f/g/h -> at most 10 AI clips, key ... -> CL:[Documentary imagery, R18]
 - final_check.py on the master: no held picture running ... -> CL:[After the render]
@@ -375,6 +377,8 @@ Rules: 310. Left out on purpose: 9. Could not place: 5.
 Dated or rule lines the script could not give a stage (heuristic parsing); read them on their pages.
 - R18d -> 6+ named layout types, none over 20% of screen time, at most 2 in ... -> CHECKLIST.md:191 (Documentary imagery, R18 (added 20 Dec ...)
 - R18e -> every text box inside its container and clear of other text, measured on the ... -> CHECKLIST.md:192 (Documentary imagery, R18 (added 20 Dec ...)
+- PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast) -> CHECKLIST.md:197 (Documentary imagery, R18 (added 20 Dec ...)
 - Text overlapped other text or ran out of its card; it reached a review each time -> PILOT_LESSONS.md:244 (Video 3 (SpaceX), Albert's watch of ...)
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:245 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:246 (Video 3 (SpaceX), Albert's watch of ...)
+- Four full ships of about 25 minutes each stopped at the very end on a missing ... -> PILOT_LESSONS.md:250 (Video 3 (SpaceX), Albert's watch of ...)

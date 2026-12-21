@@ -192,3 +192,6 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] R18e -> every text box inside its container and clear of other text, measured on the built page (text_fit)
 - [ ] R18f/g/h -> at most 10 AI clips, key moments only; models from models_allowed.yaml; every job in sessions/costs.csv; $3 a run, $5 a video; a cloud render passes the same final_check (clips_check, spend_check)
 - [ ] R18i -> a realistic AI scene or clip: ai_disclosure true in metadata.json and the altered-content line in UPLOAD.md (ai_disclosure)
+- [ ] PILOT_LESSONS 170 -> no pictures, video or audio in git; media goes to Hugging Face (test_hooks)
+- [ ] PILOT_LESSONS 171 -> under 6 GB free, ship and render stop at once and name what to clear (test_ship_fast)
+- [ ] PILOT_LESSONS 172 -> run ship.sh --preflight-fast before any full ship; fix all failures together (test_ship_fast)

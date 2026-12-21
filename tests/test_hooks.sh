@@ -99,6 +99,9 @@ echo "KEY=" > "$G/.env.example"; git -C "$G" add .env.example
 (cd "$G" && git commit -qm ex >/dev/null 2>&1) && echo "ok   git pre-commit allows .env.example" || { echo "FAIL pre-commit blocked .env.example"; FAIL=1; }
 # The template must be able to commit ITSELF with its own hooks (dogfood): no false positives on its own files
 D=$(mktemp -d); copy_tree "$D/self"; rm -rf "$D/self/.git"; git -C "$D/self" init -q
+# the media guard (PILOT_LESSONS 170) refuses a first commit of images already tracked in the real repo: leave those out of this copy
+find "$D/self/content" "$D/self/WORK" -type f -regextype posix-extended -iregex '.*/(visuals|voice)/.*\.(jpg|jpeg|png|webp|gif|mp4|mov|webm|wav|mp3|m4a)' -delete 2>/dev/null
+find "$D/self" -type f -size +5M -not -path '*/.git/*' -delete 2>/dev/null
 git -C "$D/self" config core.hooksPath .githooks; git -C "$D/self" add -A
 (cd "$D/self" && git -c user.name=t -c user.email=t@t commit -qm "self" -m "Agent: scriptwriter" >/dev/null 2>/tmp/self_err) \
   && echo "ok   the template commits itself through its own hooks" || { echo "FAIL self-commit: $(cat /tmp/self_err)"; FAIL=1; }
@@ -409,6 +412,27 @@ echo y > "$CM/content/v1/visuals/spec.py"; echo c > "$CM/content/v1/claims.yaml"
 git -C "$CM" reset -q; echo z > "$CM/other.txt"; git -C "$CM" add other.txt
 (cd "$CM" && git commit -qm "other file" >/dev/null 2>&1) && echo "ok   commit-msg leaves other commits alone" || { echo "FAIL commit-msg blocked an ordinary commit"; FAIL=1; }
 rm -rf "$CM"
+
+# Holds PILOT_LESSONS 170 (20 Dec 2026): the media guard in pre-commit refuses images, video and audio in media folders and any file over 5 MB.
+MG=$(mktemp -d); git -C "$MG" init -q; git -C "$MG" config user.email t@t; git -C "$MG" config user.name t
+cp -R .githooks continuity "$MG"/; git -C "$MG" config core.hooksPath .githooks; mkdir -p "$MG/content/v1/visuals" "$MG/content/v1/voice" "$MG/WORK/x" "$MG/channel/brand"
+echo base > "$MG/README.md"; git -C "$MG" add -A; git -C "$MG" commit -qm base >/dev/null 2>&1
+printf 'png' > "$MG/content/v1/visuals/a.png"; git -C "$MG" add -f content/v1/visuals/a.png
+MOUT=$(cd "$MG" && git commit -qm img 2>&1) && { echo "FAIL pre-commit let a png in visuals/ through"; FAIL=1; } || { echo "$MOUT" | grep -q 'Greattests/youtube-studio-media' && echo "$MOUT" | grep -q 'media_manifest.json' && echo "$MOUT" | grep -q 'scripts/deliver.py' && echo "ok   pre-commit refuses a png in visuals/ and says where it goes (Hugging Face, manifest)" || { echo "FAIL media guard message incomplete: $MOUT"; FAIL=1; }; }
+git -C "$MG" reset -q; printf 'wav' > "$MG/content/v1/voice/a.WAV"; git -C "$MG" add -f content/v1/voice/a.WAV
+(cd "$MG" && git commit -qm wav >/dev/null 2>&1) && { echo "FAIL pre-commit let a wav in voice/ through"; FAIL=1; } || echo "ok   pre-commit refuses audio in voice/ (any case)"
+git -C "$MG" reset -q; printf 'mp4' > "$MG/WORK/x/a.mp4"; git -C "$MG" add -f WORK/x/a.mp4
+(cd "$MG" && git commit -qm mp4 >/dev/null 2>&1) && { echo "FAIL pre-commit let an mp4 in WORK through"; FAIL=1; } || echo "ok   pre-commit refuses video in WORK/"
+git -C "$MG" reset -q; head -c 5300000 /dev/zero > "$MG/big.bin"; git -C "$MG" add big.bin
+(cd "$MG" && git commit -qm big >/dev/null 2>&1) && { echo "FAIL pre-commit let a 5.3 MB file through"; FAIL=1; } || echo "ok   pre-commit refuses any file over 5 MB"
+git -C "$MG" reset -q; rm -f "$MG/big.bin"; printf 'logo' > "$MG/channel/brand/logo.png"; git -C "$MG" add channel/brand/logo.png
+(cd "$MG" && git commit -qm logo >/dev/null 2>&1) && echo "ok   pre-commit allows a small image off the media folders" || { echo "FAIL pre-commit blocked an ordinary small image"; FAIL=1; }
+printf 'x' > "$MG/content/v1/visuals/brand.png"; echo 'content/v1/visuals/brand.png' >> "$MG/.githooks/media_allow.txt"; git -C "$MG" add -f content/v1/visuals/brand.png .githooks/media_allow.txt
+(cd "$MG" && git commit -qm allow >/dev/null 2>&1) && echo "ok   pre-commit allows a path listed in .githooks/media_allow.txt" || { echo "FAIL pre-commit blocked an allowlisted asset"; FAIL=1; }
+printf 'x2' > "$MG/content/v1/visuals/brand.png"; : > "$MG/.githooks/media_allow.txt"; git -C "$MG" add -f content/v1/visuals/brand.png; git -C "$MG" reset -q .githooks/media_allow.txt; git -C "$MG" checkout -q -- .githooks/media_allow.txt 2>/dev/null
+git -C "$MG" show HEAD:.githooks/media_allow.txt > "$MG/.githooks/media_allow.txt"; sed -i '/brand.png/d' "$MG/.githooks/media_allow.txt"
+(cd "$MG" && git commit -qm change >/dev/null 2>&1) && { echo "FAIL pre-commit let a CHANGED tracked image through"; FAIL=1; } || echo "ok   pre-commit refuses a changed image (an unchanged tracked one passes)"
+rm -rf "$MG"
 
 rm -rf "$TMP"; rm -f sessions/logs/*.log
 [ $FAIL = 0 ] && echo "ALL PASSED" || { echo "SOME FAILED"; exit 1; }

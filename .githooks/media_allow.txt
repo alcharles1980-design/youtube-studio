@@ -1,0 +1,6 @@
+# Media allowlist for the pre-commit media guard (PILOT_LESSONS 170).
+# One path or shell glob per line (a * also matches /). Only SMALL brand or reference assets (under 5 MB) belong here.
+# Files already tracked and unchanged always pass; this list is for NEW or changed small assets. Everything else goes to
+# Hugging Face (Greattests/youtube-studio-media) and into the video's visuals/media_manifest.json.
+channel/brand/*
+assets/brand/*
