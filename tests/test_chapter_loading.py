@@ -40,8 +40,8 @@ def test_js_loads_only_the_asked_paragraphs():
             await b.close(); return r
     r = asyncio.run(go())
     if not r: return
-    assert r['first'] == ['b0.jpg', 'b0_mid.webp', 'b0_near.webp', 'p0.jpg'], r['first']
-    assert r['middle'] == sorted(['b0.jpg', 'b0_mid.webp', 'b0_near.webp', 'p0.jpg', 'p1.jpg', 'w1.jpg', 'w2.jpg']) or r['middle'] == sorted(['p0.jpg', 'b0.jpg', 'b0_mid.webp', 'b0_near.webp', 'p1.jpg', 'w1.jpg', 'w2.jpg']), r['middle']
+    assert r['first'] == ['b0.jpg', 'b0_far.jpg', 'b0_mid.webp', 'b0_near.webp', 'p0.jpg'], r['first']
+    assert r['middle'] == sorted(['b0.jpg', 'b0_mid.webp', 'b0_near.webp', 'p0.jpg', 'p1.jpg', 'w1.jpg', 'w2.jpg']) or r['middle'] == sorted(['p0.jpg', 'b0.jpg', 'b0_far.jpg', 'b0_mid.webp', 'b0_near.webp', 'p1.jpg', 'w1.jpg', 'w2.jpg']), r['middle']
     assert 'sa.jpg' not in r['middle'] and 'p2.jpg' not in r['middle'], 'a later chapter was loaded'
     assert r['last'] == ['sa.jpg', 'sb.jpg', 'p2.jpg'] or r['last'] == sorted(['p2.jpg', 'sa.jpg', 'sb.jpg']), r['last']     # paragraph 3 is 'paper' (no jpg); the one before it is drawn too
     assert r['held'] == r['middle'] and r['after'] == 0, r

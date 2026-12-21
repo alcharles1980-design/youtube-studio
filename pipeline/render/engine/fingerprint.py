@@ -35,7 +35,7 @@ def beat_images(beats, paras, i):
         for o in b.get('add', []):
             if o.get('img'):
                 names.add(f"{o['img']}.jpg")
-                if o.get('k') == 'bgm' and o.get('L'): names.update((f"{o['img']}_mid.webp", f"{o['img']}_near.webp"))
+                if o.get('k') == 'bgm' and o.get('L'): names.update((f"{o['img']}_far.jpg", f"{o['img']}_mid.webp", f"{o['img']}_near.webp"))
             for x in o.get('imgs', []) or []: names.add(f'{x}.jpg')
             for x in (o.get('a'), o.get('b')):
                 if isinstance(x, dict) and x.get('img'): names.add(f"{x['img']}.jpg")

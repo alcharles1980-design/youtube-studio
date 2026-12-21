@@ -9,7 +9,11 @@ import csv, datetime, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa'))
 import spend as S
-CAP = 10.0
+def _cap():
+    import json
+    try: return float(json.loads((ROOT / 'ops/engine.json').read_text()).get('tooling_budget_usd', 10))
+    except (OSError, ValueError): return 10.0
+CAP = _cap()      # ops/engine.json tooling_budget_usd (Albert, 21 Dec 2026: up to $10)
 
 
 def total(costs=None, rows=None): return S.spend(kind='tooling', costs=costs, rows=rows)

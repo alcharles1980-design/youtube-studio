@@ -15,7 +15,7 @@ def make_page(n_paras=4):
     w = pathlib.Path(tempfile.mkdtemp()); (w / 'bg').mkdir(); fonts.install(w)
     paras = [dict(t0=i * 1.0, bg=f'p{i}', cam=[1, 1.1, 0, 0]) for i in range(n_paras)]
     beats = [dict(para=2, t0=2.2, add=[dict(k='bgm', img='deep', L=1, mv='lr')])]
-    names = {f'p{i}.jpg' for i in range(n_paras)} | {'deep.jpg', 'deep_mid.webp', 'deep_near.webp'}
+    names = {f'p{i}.jpg' for i in range(n_paras)} | {'deep.jpg', 'deep_far.jpg', 'deep_mid.webp', 'deep_near.webp'}
     for n in names: (w / 'bg' / n).write_bytes(b'x' + n.encode())
     (w / 'noise.png').write_bytes(b'n')
     (w / 'page.html').write_text('x const BEATS=%s, PARAS=%s, FACE={}, LOGO=""; window.TOTAL=%s; z' % (json.dumps(beats), json.dumps(paras), float(n_paras)))
@@ -54,7 +54,7 @@ def test_bundle_holds_only_what_the_jobs_chunks_load():
     C.bundle(w, [plan[0]], t); names = tarfile.open(t).getnames()
     assert 'work/bg/p0.jpg' in names and 'work/bg/p3.jpg' not in names and 'work/bg/deep.jpg' not in names and 'work/shoot.py' in names and 'work/fonts/fonts.css' in names, names
     C.bundle(w, [plan[2]], t); names = tarfile.open(t).getnames()
-    assert {'work/bg/deep_mid.webp', 'work/bg/deep_near.webp', 'work/bg/p2.jpg', 'work/bg/p1.jpg'} <= set(names) and 'work/bg/p3.jpg' not in names, names     # the paragraph before is drawn in the cross-fade
+    assert {'work/bg/deep_far.jpg', 'work/bg/deep_mid.webp', 'work/bg/deep_near.webp', 'work/bg/p2.jpg', 'work/bg/p1.jpg'} <= set(names) and 'work/bg/p3.jpg' not in names, names     # the paragraph before is drawn in the cross-fade
 
 def test_intent_and_estimate_rows_before_launch_and_job_shape():
     ROWS.clear(); w, v = make_page(); api = FakeApi(); seen = {}
@@ -107,6 +107,43 @@ def test_guard_holds_run_limit_on_the_estimate_and_tooling_cap():
     import tooling_spend; old = tooling_spend.total; tooling_spend.total = lambda *a, **k: 9.9
     try: ok, lines = C.guard(0.1, 0.5, 1, tooling=True); assert not ok and 'cap' in ' '.join(lines)
     finally: tooling_spend.total = old
+
+def test_second_run_continues_the_open_run_and_launches_nothing():
+    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api); n = len(api.launched); rows = len(ROWS); ups = len(api.uploads)
+    C.poll = lambda *a, **k: {j.id: 'RUNNING' for j in api.list_jobs()}
+    rc = C.run(v, w, 2, None, 'cpu-upgrade', api=api)
+    assert rc == 3 and len(api.launched) == n and len(ROWS) == rows and len(api.uploads) == ups, 'a second run must not launch, upload or write an ESTIMATE row again'
+
+def test_finished_but_unfetched_run_is_fetched_not_relaunched():
+    ROWS.clear(); w, v = make_page(); api = FakeApi('COMPLETED'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); n = len(api.launched)
+    st = list(json.loads(C.state_file(w).read_text()).values())[0]; d = pathlib.Path(tempfile.mkdtemp()); (d / 'out').mkdir()
+    for c in st['jobs'][0]: mp4(d / 'out' / f"{c['key']}.mp4", c['n'])
+    tf = d / 'c.tar'
+    with tarfile.open(tf, 'w') as t: t.add(d / 'out', arcname='out')
+    import huggingface_hub; old = huggingface_hub.hf_hub_download; calls = [0]
+    def dl(*a, **k):
+        calls[0] += 1
+        if calls[0] == 1: raise OSError('network')
+        return str(tf)
+    huggingface_hub.hf_hub_download = dl
+    try:
+        C.poll = lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()}
+        rc1 = C.run(v, w, 1, None, 'cpu-upgrade', api=api); actual_rows = sum('ACTUAL' in r['what'] for r in ROWS)
+        rc2 = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    finally: huggingface_hub.hf_hub_download = old
+    assert rc1 == 1 and rc2 == 0 and len(api.launched) == n, (rc1, rc2, len(api.launched), n)
+    assert actual_rows == 1 and sum('ACTUAL' in r['what'] for r in ROWS) == 1, 'the ACTUAL row is written once even when the fetch failed and was retried'
+    assert len(list((w / 'chunks').glob('*.mp4'))) == 4
+
+def test_worst_case_counts_every_attempt_and_tooling_is_kept_in_state():
+    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, tooling=True)
+    st = list(json.loads(C.state_file(w).read_text()).values())[0]; one = sum(t / 60 * st['price'] for t in st['timeouts'])
+    assert st['tooling'] is True and abs(st['worst'] - round(one * C.ATTEMPTS, 4)) < 1e-6 and C.ATTEMPTS == 2, st['worst']
+    api.stage = 'COMPLETED'; ROWS.clear(); C.settle(api, w, st, {j: 'ERROR' for j in st['job_ids']})
+    assert ROWS and all(r['tooling'] for r in ROWS), 'the ACTUAL row of a tooling run carries the tooling label even when settled later'
+
+def test_cloud_job_script_uses_far_plate_name():
+    import fingerprint; assert any(n.endswith('_far.jpg') for n in fingerprint.beat_images([dict(para=0, add=[dict(k='bgm', img='z', L=1)])], [dict(bg='paper')], 0))
 
 def test_timeouts_and_split():
     assert C.timeouts([2.0]) == [600] and C.timeouts([20]) == [(30 + 5) * 60]

@@ -1,4 +1,4 @@
-"""chunks.py cache keys cover what a paragraph's frames read (cross-fade from the previous paragraph; 19 Dec 2026)."""
+"""PILOT_LESSONS 204 (the content fingerprint); chunks.py cache keys cover what a paragraph's frames read (cross-fade from the previous paragraph; 19 Dec 2026)."""
 import json, sys, pathlib, copy, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'pipeline/render/engine'))
 import chunks, fingerprint
@@ -71,7 +71,7 @@ def test_bgm_picture_bytes_change_key():
     k0, k1 = changed({'bg/aa.jpg': b'new pixels'}); assert k0[1] != k1[1] and k0[2] != k1[2] and k0[0] == k1[0] and k0[4] == k1[4], 'paragraph 1 and its follower (cross-fade) re-film; others do not'
 
 def test_depth_layer_bytes_change_key():
-    for layer in ('bg/aa_mid.webp', 'bg/aa_near.webp'):
+    for layer in ('bg/aa_far.jpg', 'bg/aa_mid.webp', 'bg/aa_near.webp'):
         k0, k1 = changed({layer: b'new depth'}); assert k0[1] != k1[1], layer
 
 def test_split_wall_map_pictures_change_key():

@@ -143,6 +143,7 @@ if '--chunks' in sys.argv:
     if _path == 'cloud':
         sys.path.insert(0, str(HERE.parent)); import cloud_render
         _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade')
+        while _rc == 3: _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade')      # the saved run is continued, never launched again (review 1)
         if _rc: sys.exit(f'RENDER: the cloud step stopped (exit {_rc}); nothing was filmed locally instead. Run it again, or choose the local path: python3 {HERE.relative_to(HERE.parents[2])}/render_video.py {video} {work} --chunks --path local')
         _os.environ['YS_NO_LOCAL_FILM'] = '1'
     run(py, HERE / 'chunks.py', 'render', video, work)

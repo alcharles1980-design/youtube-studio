@@ -127,6 +127,10 @@ def guard(est, worst, jobs, tooling=False, spend_now=0.0):
     """-> (ok, lines). The run limit is checked on the ESTIMATE (Albert, 21 Dec 2026: "Estimated cost"); the worst case is always printed."""
     s = settings(); limit = float(s.get('run_limit_usd', 3)); lines = [f'estimate ${est:.4f} over {jobs} job(s); worst case ${worst:.4f}; run limit ${limit:g} on the estimate']; ok = True
     if est > limit: ok = False; lines.append(f'REFUSED: the estimate ${est:.2f} is over the ${limit:g} run limit; split the run or ask Albert')
+    try:
+        import spend as _sp; month = float(s.get('month_budget_usd', 40)); sofar = _sp.spend(month=datetime.date.today().strftime('%Y-%m'))
+        if sofar + worst > month: ok = False; lines.append(f'REFUSED: this month ${sofar:.2f} + worst case ${worst:.2f} is past the ${month:g} month budget')
+    except Exception: pass
     if tooling:
         import tooling_spend
         if not tooling_spend.room(worst): ok = False; lines.append(f'REFUSED: tooling ${tooling_spend.total():.2f} + worst case ${worst:.2f} is past the ${tooling_spend.CAP:g} cap')
@@ -234,33 +238,37 @@ def fetch_job(api, tag, k, work, jobs):
     return ok, bad
 
 
-def settle(api, work, st, stages, tooling=False):
+def settle(api, work, st, stages, tooling=None):
     """write the ACTUAL rows, fetch finished jobs; stop and log on any failure (NO fallback). -> exit code 0 done / 1 failed / 3 running"""
     import stagetime
-    work = pathlib.Path(work); bad = 0; running = 0
+    work = pathlib.Path(work); bad = 0; running = 0; tooling = st.get('tooling', False) if tooling is None else tooling
     for k, jid in enumerate(st['job_ids']):
         stage = stages.get(jid, 'UNKNOWN'); rec = st['jobs_meta'][k]
         if stage not in TERMINAL: running += 1; continue
-        if rec.get('settled'): bad += rec.get('bad', 0); continue
-        j = api.inspect_job(job_id=jid); mins = running_minutes(j); price = st['price']
+        if rec.get('settled') and (rec.get('fetched') or stage != 'COMPLETED'): bad += rec.get('bad', 0); continue
+        mins = rec.get('minutes') if rec.get('settled') else running_minutes(api.inspect_job(job_id=jid)); price = st['price']
         usd = round((mins if mins is not None else st['timeouts'][k] / 60) * price, 4)
-        cost_row(f"{st['tag']}_{k} ACTUAL ({stage}, {mins} min, job {jid})", actual=usd, branch=st.get('branch'), tooling=tooling)
-        rec.update(settled=True, actual_usd=usd, minutes=mins, stage=stage)
+        if not rec.get('settled'): cost_row(f"{st['tag']}_{k} ACTUAL ({stage}, {mins} min, job {jid})", actual=usd, branch=st.get('branch'), tooling=tooling)
+        if not rec.get('settled'): rec.update(settled=True, actual_usd=usd, minutes=mins, stage=stage); save_state(work, st)      # saved BEFORE the fetch: a failed download never writes the ACTUAL row twice (review 4); running_secs covers every attempt of the job
         if stage != 'COMPLETED':
             bad += 1; rec['bad'] = 1; msg = f'cloud job {jid} ended {stage}: step STOPPED, nothing was filmed locally instead'
             print(msg); path_log(work, path='cloud', result='failed', run=st['tag'], job=jid, stage=stage, local_command=st.get('local_command', ''))
             try: print('last log lines:', ' | '.join(list(api.fetch_job_logs(job_id=jid, tail=5))[-5:])[:400])
             except Exception: pass
             continue
-        ok, probs = fetch_job(api, st['tag'], k, work, st['jobs'])
-        rec['bad'] = len(probs); bad += len(probs)
+        try: ok, probs = fetch_job(api, st['tag'], k, work, st['jobs'])
+        except Exception as e:
+            ok, probs = 0, [f'fetch of job {jid} failed ({type(e).__name__}: {str(e)[:100]}): run  python3 pipeline/render/cloud_render.py fetch --run {st["tag"]} --work {work}']
+            path_log(work, path='cloud', result='fetch-failed', run=st['tag'], job=jid, local_command=st.get('local_command', ''))
+
+        rec['bad'] = len(probs); rec['fetched'] = not probs; bad += len(probs); save_state(work, st)
         for m in probs: print(m)
         rf = work / f'_cloud/result_{k}.json'
         if mins and ok and rf.exists():       # measured, never assumed: shoot seconds per frame, and the setup (pip, apt, download, upload) as the rest of the running time
             res = json.loads(rf.read_text()); shoot = sum(c['seconds'] for c in res['chunks']); fr = sum(c['frames'] for c in res['chunks'])
             mk = lambda stage, units, secs: dict(run_id=f"{stage}-{st['tag']}-{k}", stage=stage, video=st.get('video', ''), units=units, start_utc=st['created'], seconds=round(secs, 1), machine='hf-' + st['flavor'], path='cloud')
             stagetime._write(stagetime.rows() + [mk('cloud_film', fr, shoot), mk('cloud_setup', 1, max(0.0, mins * 60 - shoot))])
-    st['bad'] = bad; json.dump(st, open(state_file(work), 'w'), indent=1)
+    st['bad'] = bad; save_state(work, st)
     if running: return 3
     if bad:
         print(f"STOPPED: {bad} problem(s) above. The local path for the missing chunks: {st.get('local_command', '')}  (not run: automatic fallback is not approved)"); return 1
@@ -287,15 +295,19 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
     video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); api = api or _api()
     plan, keep = todo(video, work, paras) if keep is None else ([], keep)
     if not keep: print('nothing to film (every chunk is cached)'); return 0
+    open_st = open_run(work, {c['key'] for c in keep})
+    if open_st:      # chunks already running or finished but not fetched: resume that run, never pay for them twice (review 1)
+        print(f"run {open_st['tag']} already holds these chunks and is not settled: continuing it, nothing new is launched")
+        return resume_open(api, work, open_st, wait)
     jobs = split(keep, n); price = price_of(flavor, api); est, mins, basis = estimate(jobs, flavor, price); tos = timeouts(mins)
     if timeout: tos = [min(t, int(timeout)) for t in tos]
-    worst = round(sum(t / 60 * price for t in tos), 4)
+    worst = round(sum(t / 60 * price for t in tos) * ATTEMPTS, 4)      # every attempt can run to its timeout (review 2)
     print(f'{len(keep)} chunks over {len(jobs)} job(s); basis {basis}')
     ok, lines = guard(est, worst, len(jobs), tooling); print('\n'.join(lines))
     if not ok: return 2
     tag = jobids.new_tag(video.name[11:] or video.name, 'film')
     local_cmd = f'python3 pipeline/render/engine/render_video.py {video.relative_to(ROOT) if video.is_relative_to(ROOT) else video} {work} --chunks --path local'
-    st = dict(tag=tag, video=video.name, branch=branch_of(video), flavor=flavor, price=price, estimate=est, worst=worst, timeouts=tos, created=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+    st = dict(tag=tag, tooling=bool(tooling), video=video.name, branch=branch_of(video), flavor=flavor, price=price, estimate=est, worst=worst, timeouts=tos, created=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               jobs=[[dict(c) for c in j] for j in jobs], job_ids=[], jobs_meta=[{} for _ in jobs], local_command=local_cmd,
               join_command=f'python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path cloud')
     save_state(work, st)                                          # the intent BEFORE any upload or launch
@@ -309,10 +321,26 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
     for k in range(len(jobs)):
         job = launch(api, st, work, k); st['job_ids'].append(job.id); save_state(work, st); print('launched', k, job.id)
     if not wait: return 3
-    return finish(api, work, st, tooling)
+    return finish(api, work, st)
 
 
-def finish(api, work, st, tooling=False, slice_s=540):
+def open_run(work, keys):
+    """a saved run that is not settled and holds any of these chunk keys -> its state, else None"""
+    for tag, st in (load_state(work) or {}).items():
+        mine = {c['key'] for j in st['jobs'] for c in j}
+        if mine & set(keys) and (len(st['job_ids']) < len(st['jobs']) or any((not m.get('settled')) or (m.get('stage') == 'COMPLETED' and not m.get('fetched')) for m in st['jobs_meta'])): return st
+    return None
+
+
+def resume_open(api, work, st, wait=True):
+    """launch only the jobs of this run that were never launched (found by labels), then wait one slice and settle."""
+    if len(st['job_ids']) < len(st['jobs']):
+        have = {j.labels.get('k'): j.id for j in api.list_jobs(labels={'ys_run': st['tag']})}
+        st['job_ids'] = [have[str(k)] if str(k) in have else launch(api, st, work, k).id for k in range(len(st['jobs']))]; save_state(work, st)
+    return finish(api, work, st) if wait else 3
+
+
+def finish(api, work, st, tooling=None, slice_s=540):
     stages = poll(api, st['tag'], st['job_ids'], slice_s)
     rc = settle(api, work, st, stages, tooling)
     if rc == 3: print(f"still running: python3 pipeline/render/cloud_render.py status --run {st['tag']} --work {work}")
@@ -383,7 +411,7 @@ if __name__ == '__main__':
         if a[0] == 'plan':
             plan, keep = todo(a[1], a[2], paras); jobs = split(keep, n); est, mins, basis = estimate(jobs, fl)
             for k, j in enumerate(jobs): print(f'job {k}: chunks {[c["i"] for c in j]} ({sum(c["n"] for c in j)} frames)')
-            print(f'{len(keep)} of {len(plan)} chunks to film; estimate ${est} ({basis}); worst case ${round(sum(t / 60 * PRICE[fl] for t in timeouts(mins)), 4)}')
+            print(f'{len(keep)} of {len(plan)} chunks to film; estimate ${est} ({basis}); worst case ${round(sum(t / 60 * PRICE[fl] for t in timeouts(mins)) * ATTEMPTS, 4)} (all {ATTEMPTS} attempts)')
         else: sys.exit(run(a[1], a[2], n, paras, fl, flag('--timeout'), tooling))
     elif a[0] in ('status', 'fetch', 'resume', 'cancel') and flag('--run'):
         work = flag('--work', '.'); st = load_state(work, flag('--run'))
@@ -392,9 +420,5 @@ if __name__ == '__main__':
         if a[0] == 'cancel':
             for jid in st['job_ids']: api.cancel_job(job_id=jid); print('cancelled', jid)
             path_log(work, path='cloud', result='cancelled', run=st['tag']); sys.exit(0)
-        if a[0] == 'resume' and len(st['job_ids']) < len(st['jobs']):
-            import jobids      # a restart between launches: labels tell which jobs this tag already has; launch only the missing ones
-            have = {j.labels.get('k'): j.id for j in api.list_jobs(labels={'ys_run': st['tag']})}
-            st['job_ids'] = [have[str(k)] if str(k) in have else launch(api, st, work, k).id for k in range(len(st['jobs']))]; save_state(work, st)
-        sys.exit(finish(api, work, st, st['tag'] and any(m.get('tooling') for m in st['jobs_meta']) or '--tooling' in a))
+        sys.exit(resume_open(api, work, st))      # status, fetch and resume are all: launch nothing new, settle what finished (tooling flag from the saved state)
     else: sys.exit(__doc__)
