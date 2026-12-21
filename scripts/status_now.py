@@ -54,8 +54,8 @@ def lines(works=(), github=True):
                     out.append(f"[cloud] run {tag}: " + ', '.join(f'job {i[:8]} {jobs.get(i, "unknown")}' for i in st['job_ids']) + f"; estimate ${st['estimate']}, worst ${st['worst']}")
             except Exception as e: out.append(f'[cloud] {w}: unknown ({type(e).__name__}: {str(e)[:60]})')
     try:
-        import spend as S
-        out.append(f"[spend] tooling ${S.spend(kind='tooling'):.2f} of $10.00 cap; this month ${S.spend(month=datetime.date.today().strftime('%Y-%m')):.2f} of $40; source pipeline/qa/spend.py (one function)")
+        import spend as S, clock
+        out.append(f"[spend] tooling ${S.spend(kind='tooling'):.2f} of $10.00 cap; this month ${S.spend(month=clock.today().strftime('%Y-%m')):.2f} of $40; source pipeline/qa/spend.py (one function)")
     except Exception as e: out.append(f'[spend] unknown ({e})')
     out.append(f"[git] branch {sh(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])}, HEAD {sh(['git', 'rev-parse', '--short', 'HEAD'])}, {len(sh(['git', 'status', '--short']).splitlines())} changed file(s)")
     if github:

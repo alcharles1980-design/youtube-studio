@@ -44,3 +44,4 @@ R18h -> a cloud render (Hugging Face CPU Jobs, split by chunk, cpu-upgrade) is a
 **Visibly different pictures, R19 (added 20 Dec 2026, Albert 21:42 ET; numbers: `channel/imagery_targets.json` "r19"):**
 R19c -> run `python3 pipeline/qa/scene_similarity.py content/<folder> --embed` (DINOv2 small, CPU or inside the GPU batch job) so the embeddings are cached before precheck; the model is in models_allowed.yaml (scene_similarity)
 R19a -> more pictures come through multi-image layouts, never by cutting faster than 2.5 s (unique_images)
+**Page build (added 21 Dec 2026):** `python3 pipeline/render/engine/build.py content/<folder> WORK` builds the body page, prepares its pictures and runs the glyph check (every glyph must be in the bundled fonts, PILOT_LESSONS 210); `render_video.py` runs it for you.

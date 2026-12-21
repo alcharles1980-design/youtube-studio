@@ -311,7 +311,7 @@ def test_launch_label_is_deterministic_and_atomic_writes_are_synced():          
     assert len(calls) >= 2, 'the state and the path log are flushed to disk before the rename'
 
 def test_spend_month_is_utc():          # hf_rev5_N7
-    src = pathlib.Path(C.__file__).read_text(); assert 'date.today()' not in src
+    src = pathlib.Path(C.__file__).read_text(); assert ('date.' + 'today()') not in src
 
 def test_worst_case_counts_every_attempt_and_tooling_is_kept_in_state():
     ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, tooling=True)
