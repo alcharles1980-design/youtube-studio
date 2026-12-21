@@ -16,6 +16,7 @@ import hashlib, json, os, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 _MEMO = {}
+RAW_IMG = re.compile(r'bg/(\w+\.jpg)')      # the same pictures build.py finds with r'bg/(\w+)\.jpg'
 
 
 def file_hash(p):
@@ -39,6 +40,7 @@ def beat_images(beats, paras, i):
             for x in o.get('imgs', []) or []: names.add(f'{x}.jpg')
             for x in (o.get('a'), o.get('b')):
                 if isinstance(x, dict) and x.get('img'): names.add(f"{x['img']}.jpg")
+        names.update(m.group(1) for m in RAW_IMG.finditer(json.dumps(b)))      # raw <img src="bg/x.jpg"> inside a beat's HTML (NVIDIA RESEARCH_PROFIT, SpaceX NO_NEXT); build.py prepares them by the same regex (review 7 row 2)
     return sorted(names)
 
 
@@ -107,7 +109,11 @@ def require_render_env():
     """-> the python to film with, or exit with a clear message: missing venv or a playwright that is not the one render_env.json names (review 5; never a quiet fallback).
     Only a draft (YS_DRAFT) may go on with another version, with a warning."""
     want = json.loads((HERE / 'render_env.json').read_text())['playwright']; py = render_python(); got = env_actual(py)['playwright']
-    if py and got == want: return py
+    if py and got == want:
+        import subprocess      # the browser itself must be installed too (review 7 row 7), else the film dies after the gates with playwright's own traceback
+        r = subprocess.run([py, '-c', 'import pathlib; from playwright.sync_api import sync_playwright as s\nwith s() as p: print(pathlib.Path(p.chromium.executable_path).exists())'], capture_output=True, text=True)
+        if r.stdout.strip() != 'True': raise SystemExit('RENDER-ENV: the playwright package is right but its Chromium is not installed here. Run: bash scripts/setup_render_env.sh, then export PLAYWRIGHT_BROWSERS_PATH as the script prints')
+        return py
     msg = f"RENDER-ENV: filming needs playwright {want} (render_env.json); {'no render python found' if not py else 'this one has ' + got}. Run: bash scripts/setup_render_env.sh"
     if os.environ.get('YS_DRAFT') and py: print(msg + ' (a draft: going on with it)', flush=True); return py
     raise SystemExit(msg)
@@ -122,3 +128,16 @@ def globals_fingerprint(page):
     env = HERE / 'render_env.json'; g['env'] = file_hash(env) if env.exists() else ''
     g['face_logo'] = data_parts(page.read_text()); g['render_env'] = env_actual(); g['ffmpeg'] = ffmpeg_version()
     return g
+
+
+def hook_fingerprint(work, draft=''):
+    """-> bytes: the key of the hook film (review 7 row 3, 21 Dec 2026). hook.html's own bytes, the BYTES of every bg/ picture it names, noise.png, the bundled fonts,
+    shoot.py, render_env.json, the actual playwright / Chromium, the ffmpeg version and draft mode: the same inputs as a chunk (globals_fingerprint). A named picture that is missing raises."""
+    work = pathlib.Path(work); html = (work / 'hook.html').read_bytes(); g = {}
+    names = sorted(set(re.findall(r'bg/(\w+\.(?:jpg|webp|png))', html.decode('utf-8', 'replace'))))
+    g['pictures'] = [(n, file_hash(work / 'bg' / n)) for n in names]
+    noise = work / 'noise.png'; g['noise'] = file_hash(noise) if noise.exists() else ''
+    fd = fonts_dir(work / 'hook.html'); g['fonts'] = sorted((f.name, file_hash(f)) for f in fd.glob('*') if f.is_file()) if fd.is_dir() else []
+    g['shoot'] = file_hash(HERE / 'shoot.py'); env = HERE / 'render_env.json'; g['env'] = file_hash(env) if env.exists() else ''
+    g['render_env'] = env_actual(); g['ffmpeg'] = ffmpeg_version(); g['draft'] = draft
+    return hashlib.sha256(html).hexdigest().encode() + b'\n' + json.dumps(g, sort_keys=True).encode()

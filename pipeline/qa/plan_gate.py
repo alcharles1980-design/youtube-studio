@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """plan_gate.py: the cheap plan checks, run BEFORE any long film (PILOT_LESSONS 207; R20c, 21 Dec 2026).
 
-  python3 pipeline/qa/plan_gate.py content/<folder> [--work WORK]       exit 1 when a strict check FAILs; nothing is filmed, no browser starts (text_fit only when WORK/page.html exists)
+  python3 pipeline/qa/plan_gate.py content/<folder> [--work WORK]       exit 1 when a strict check FAILs; nothing is filmed, no browser starts (text_fit is not run here; --work is accepted and unused)
 
 Before this, the variety, layout, unique, info and near-copy checks ran only after the 50-minute stills film of the pictures pack, so a repeated picture cost an hour.
 The gate runs, in order: UNIQUE (unique_images), COUNT/LAYOUT (layout_variety), VARIETY (variety_check), INFO (info_check), NEARCOPY (near_copy), SCENES (scene_similarity,

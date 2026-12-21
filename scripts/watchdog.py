@@ -97,7 +97,7 @@ def open_steps(rs):
 def check(write=True):
     """-> list of printed lines. A new boot id since the last row = a machine restart; an open step whose pid is gone = a stopped step."""
     rs = rows(); out = []; cur = boot_id()
-    last_boot = next((r['boot_id'] for r in reversed(rs) if r['event'] != 'restart'), None) if rs else None
+    last_boot = rs[-1]['boot_id'] if rs else None      # the last row of any kind: a 'restart' row carries the new boot id, so one boot change is logged once (review 7 row 4)
     if rs and last_boot and last_boot != cur:
         last = rs[-1]
         out.append(f"RESTART: boot id changed ({last_boot[:8]} -> {cur[:8]}); last reading {last['time_utc']} step '{last['step']}' MemAvailable {last['mem_available_mb']} MB, step RSS {last['rss_mb'] or '?'} MB")

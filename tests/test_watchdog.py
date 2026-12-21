@@ -22,6 +22,12 @@ def test_restart_detected_with_last_memory():
     assert not watchdog.open_steps(watchdog.rows())          # recorded once, not again on the next check
     assert not any(l.startswith('RESTART') for l in watchdog.check())
 
+def test_one_boot_change_is_one_restart_row():
+    """review 7 row 4: a restart with no open step was logged again by every later check"""
+    fresh(); watchdog.log('-', 'sample'); pathlib.Path(f'{d}/boot').write_text('cccccccc-3333\n')
+    for _ in range(3): watchdog.check()
+    assert sum(r['event'] == 'restart' for r in watchdog.rows()) == 1
+
 def test_dead_pid_is_stopped_not_running():
     fresh(); p = subprocess.Popen([sys.executable, '-c', 'pass']); p.wait()
     watchdog.log('stills', 'start', pid=p.pid)

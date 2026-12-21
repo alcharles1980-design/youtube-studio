@@ -46,9 +46,6 @@ if sys.argv[1:2] == ['--stop']:
 sys.path.insert(0, str(HERE.parent.parent / 'qa')); import voice_check
 if '--draft' in sys.argv and ('--opening' in sys.argv or '--stills' in sys.argv): sys.exit('RENDER: --draft is for the full render only (the opening test and the stills are not drafts)')
 video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
-diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
-work.mkdir(parents=True, exist_ok=True)
-render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not
 DRAFT = '--draft' in sys.argv
 _path = sys.argv[sys.argv.index('--path') + 1] if '--path' in sys.argv and sys.argv.index('--path') + 1 < len(sys.argv) else None
 if _path is None:
@@ -57,6 +54,9 @@ if _path is None:
 if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud, not {_path!r}')
 if _path == 'cloud' and os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': sys.exit('RENDER: cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); use --path local (the default)')
 if _path == 'cloud' and ('--chunks' not in sys.argv or DRAFT): sys.exit('RENDER: --path cloud films the body chunks: use it with --chunks and not with --draft')
+diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
+work.mkdir(parents=True, exist_ok=True)
+render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not
 if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own cache; the 1080p chunks, hook film and page are never touched
     import os; os.environ['YS_DRAFT'] = 'dsf'
     work = work / 'draft720'; work.mkdir(exist_ok=True)
@@ -86,7 +86,7 @@ if '--stills' in sys.argv:
     run(py, HERE / 'shoot.py', work / 'page.html', work / 'stills/body', '--stills', *ts)
     print('stills in', work / 'stills'); sys.exit()
 
-hook_html = (work / 'hook.html').read_bytes(); hk = work / 'hook_v.html.last'
+import fingerprint; hook_html = fingerprint.hook_fingerprint(work, os.environ.get('YS_DRAFT', '')); hk = work / 'hook_v.html.last'      # keyed like a chunk: pictures, fonts, noise, shoot.py, env (review 7 row 3)
 if '--opening' in sys.argv:
     if not ((work / 'hook_v.mp4').exists() and hk.exists() and hk.read_bytes() == hook_html):
         run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
@@ -182,6 +182,6 @@ rc_holds = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', w
 rc = rc or rc_holds
 for f_ in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'):
     voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work)   # what each file was made from (pre_albert.py compares it by content)
-_prog('render exited ' + str(rc), 4)
+_prog('render exited ' + str(rc), 4 if rc == 0 else 3)      # a failed final check is not FINISHED (review 7 row 9)
 print(('done:' if rc == 0 else 'FINISHED BUT A CHECK FAILED (final_check CRITICAL/HIGH or P27 number holds, above): do not send.'), work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
 sys.exit(rc)
