@@ -81,6 +81,12 @@ def test_html_entities_are_decoded_and_checked():          # pass 3 P4
     try: glyphs.check_file(f); raise AssertionError('entity not checked')
     except SystemExit as e: assert 'U+4E2D' in str(e)
 
+def test_css_escapes_are_decoded_and_checked():          # pass 4 P4
+    import glyphs, tempfile, pathlib
+    f = pathlib.Path(tempfile.mkdtemp()) / 'p.html'; f.write_text("<style>a:before{content:'\\4E2D'}</style><p>ok</p>")
+    try: glyphs.check_file(f); raise AssertionError('css escape not checked')
+    except SystemExit as e: assert 'U+4E2D' in str(e)
+
 if __name__ == '__main__':
     fails = []
     for n, f in sorted(globals().items()):

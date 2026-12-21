@@ -262,6 +262,9 @@ def settle(api, work, st, stages, tooling=None):
         if not rec.get('settled'): cost_row(f"{st['tag']}_{k} ACTUAL ({stage}, {mins} min, job {jid})", actual=usd, branch=st.get('branch'), tooling=tooling)
         if not rec.get('settled'): rec.update(settled=True, actual_usd=usd, minutes=mins, stage=stage); save_state(work, st)      # saved BEFORE the fetch: a failed download never writes the ACTUAL row twice (review 4); running_secs covers every attempt of the job
         if stage != 'COMPLETED':
+            if not rec.get('fail_noted'):      # an ERROR / TIMEOUT counts like a bad chunk: twice for the same reason and it is not paid for again (pass 4 R2)
+                rec['fail_noted'] = True
+                for c in st['jobs'][k]: note_failure(work, c['key'], 'job-' + stage)
             bad += 1; rec['bad'] = 1; msg = f'cloud job {jid} ended {stage}: step STOPPED, nothing was filmed locally instead'
             print(msg); path_log(work, path='cloud', result='failed', run=st['tag'], job=jid, stage=stage, local_command=st.get('local_command', ''))
             try: print('last log lines:', ' | '.join(list(api.fetch_job_logs(job_id=jid, tail=5))[-5:])[:400])
@@ -291,11 +294,16 @@ def settle(api, work, st, stages, tooling=None):
     print(f"{sum(len(j) for j in st['jobs'])} chunks fetched into {pathlib.Path(work) / 'chunks'}; join them the normal way: {st.get('join_command', '')}"); return 0
 
 
+def _atomic(path, text):
+    """write a temp file, then rename: a crash mid-write never leaves a half file (pass 4 R5)"""
+    path = pathlib.Path(path); tmp = path.with_name(f'.{path.name}.{os.getpid()}.tmp'); tmp.write_text(text); os.replace(tmp, path)
+
+
 def failures_file(work): return pathlib.Path(work) / 'cloud_failures.json'
 
 
 def note_failure(work, key, reason):
-    f = failures_file(work); d = json.loads(f.read_text()) if f.exists() else {}; d.setdefault(key, []).append(reason); f.write_text(json.dumps(d))
+    f = failures_file(work); d = json.loads(f.read_text()) if f.exists() else {}; d.setdefault(key, []).append(reason); _atomic(f, json.dumps(d))
 
 
 def repeated_failures(work, keys):
@@ -310,7 +318,7 @@ def load_state(work, tag=None):
 
 
 def save_state(work, st):
-    d = load_state(work) or {}; d[st['tag']] = st; json.dump(d, open(state_file(work), 'w'), indent=1)
+    d = load_state(work) or {}; d[st['tag']] = st; _atomic(state_file(work), json.dumps(d, indent=1))
 
 
 def launch(api, st, work, k, timeout_scheduling=SCHED_TIMEOUT):
@@ -319,25 +327,68 @@ def launch(api, st, work, k, timeout_scheduling=SCHED_TIMEOUT):
                        timeout=st['timeouts'][k], scheduling_timeout=timeout_scheduling, attempts=ATTEMPTS, labels={'ys_run': st['tag'], 'video': st['video'][:50], 'stage': 'film', 'k': str(k)})
 
 
+def _failed_jobs(st):
+    """job indices of this run that ended without chunks (ERROR, TIMEOUT, CANCELED ...)"""
+    return [k for k, m in enumerate(st['jobs_meta']) if m.get('settled') and m.get('stage') not in (None, 'COMPLETED')]
+
+
+def _merge(rc, r):
+    if r not in (0, 3): return r if rc in (0, 3) else rc
+    return 3 if (r == 3 and rc == 0) else rc
+
+
+def _stop_on_failures(work, video):
+    """THE RULE (pass 4 R1): if any open run has a failed job, launch nothing in this call. The healthy jobs go on; the failure is reported with its chunks and the exact command. -> 1, or 0 when there is none"""
+    bad = [(st, _failed_jobs(st)) for st in open_runs(work)]; bad = [(st, f) for st, f in bad if f]
+    if not bad: return 0
+    for st, f in bad:
+        idx = sorted(c['i'] for k in f for c in st['jobs'][k]); stages = sorted({st['jobs_meta'][k]['stage'] for k in f})
+        print(f"STOPPED: run {st['tag']}: job(s) {f} ended {'/'.join(stages)} (chunks {idx}) while other jobs of the run are still going. Nothing is launched in this call and nothing is filmed locally instead. "
+              f"The healthy jobs finish and are fetched by the next call. To film the failed chunks again, deliberately: python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path cloud  (or --path local: {st.get('local_command', '')})")
+        path_log(work, path='cloud', result='job-failed', run=st['tag'], jobs=f, local_command=st.get('local_command', ''))
+    return 1
+
+
 def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=False, wait=True, api=None, keep=None):
+    """one render call per work folder at a time (a lock file; pass 4 R5)"""
+    import fcntl
+    pathlib.Path(work).mkdir(parents=True, exist_ok=True)
+    with open(pathlib.Path(work) / 'cloud_runs.lock', 'w') as lk:
+        try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError: print(f'REFUSED: another cloud render call is using {work} (cloud_runs.lock); wait for it, nothing was launched'); return 2
+        return _run(video, work, n, paras, flavor, timeout, tooling, fixture, wait, api, keep)
+
+
+def _run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=False, wait=True, api=None, keep=None):
     import jobids
     video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); api = api or _api()
-    keep_arg = keep; plan, keep = todo(video, work, paras) if keep is None else ([], keep)
-    if not keep: print('nothing to film (every chunk is cached)'); return 0
-    rc = 0; opens = open_runs(work)
+    keep_arg = keep; rc = 0; opens = open_runs(work)
     if opens: print(f"{len(opens)} open run(s) hold chunks of this video: resuming each, nothing is paid for twice")
-    for i, o in enumerate(opens):      # resume, fetch and close EVERY open run, never only the first (pass 3 P1)
-        r = resume_open(api, work, o, wait, slice_s=540 if i == len(opens) - 1 else 0)
-        if r not in (0, 3): rc = r if rc in (0, 3) else rc
-        elif r == 3 and rc == 0: rc = 3
+    for o in opens:      # 1: settle and fetch EVERY open run, without waiting (pass 3 P1; also when every chunk is cached, pass 4 R3)
+        if len(o['job_ids']) == len(o['jobs']): rc = _merge(rc, finish(api, work, o, slice_s=0))
     if rc not in (0, 3): return rc
+    if _stop_on_failures(work, video): return 1
+    for o in open_runs(work):      # 2: jobs a crash left unlaunched (after the guard, each only after its upload)
+        if len(o['job_ids']) < len(o['jobs']):
+            r = resume_open(api, work, o, wait=False)
+            if r == 2: return 2
+            rc = _merge(rc, r)
+    if wait:      # 3: wait one slice on the newest open run, then look again
+        left = open_runs(work)
+        if left:
+            rc = _merge(rc, finish(api, work, left[-1], slice_s=540))
+            if rc not in (0, 3): return rc
+            if _stop_on_failures(work, video): return 1
+    if open_runs(work): rc = 3
     held = held_keys(work)      # rebuilt from the state after the resume
     pool = todo(video, work, paras)[1] if keep_arg is None else [c for c in keep_arg if not (work / 'chunks' / f"{c['key']}.mp4").exists()]
     keep = [c for c in pool if c['key'] not in held]      # a chunk is launched only when no open run holds it and it is not cached
-    if not keep: return rc
+    if not keep:
+        if rc == 0: print('nothing to film (every chunk is cached)')
+        return rc
     again = repeated_failures(work, [c['key'] for c in keep])
     if again:
-        print(f"STOPPED: {len(again)} chunk(s) failed twice in the cloud for the same reason ({', '.join(a[:8] for a in again[:5])}); they are not paid for again. The local path: python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path local  (not run: automatic fallback is not approved)")
+        print(f"STOPPED: {len(again)} chunk(s) failed twice in the cloud for the same reason ({', '.join(a[:8] for a in again[:5])}); they are not paid for again (to try again after fixing the cause, delete {work}/cloud_failures.json). The local path: python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path local  (not run: automatic fallback is not approved)")
         path_log(work, path='cloud', result='repeated-failure', keys=again); return 1
     n = min(n, int(settings().get('cloud_jobs_max', 8)))      # ops/engine.json cloud_jobs_max
     jobs = split(keep, n); price = price_of(flavor, api); est, mins, basis = estimate(jobs, flavor, price); tos = timeouts(mins)
@@ -419,10 +470,18 @@ def held_keys_of(st):
     return out
 
 
+def own_estimate_rows(st):
+    """dollars of this run's ESTIMATE rows that are really in this month's spend (none after a crash before they were written, none in another month; pass 4 R4)"""
+    try:
+        import spend as _sp; rows = _sp.detail(month=datetime.date.today().strftime('%Y-%m'))
+        return round(sum(_sp.dollars(r) for r in rows if st['tag'] in (r.get('what') or '') and 'ESTIMATE' in (r.get('what') or '')), 4)
+    except Exception: return 0.0
+
+
 def resume_open(api, work, st, wait=True, slice_s=540):
     """launch only the jobs of this run that were never launched (found by labels; bundles re-uploaded if a crash left them out), then wait one slice and settle."""
     if len(st['job_ids']) < len(st['jobs']):
-        ok, lines = guard(st['estimate'], st['worst'], len(st['jobs']), st.get('tooling', False), spend_now=-st['estimate']); print('\n'.join(lines))      # the run's own ESTIMATE rows are already in the spend (pass 3 P3)
+        ok, lines = guard(st['estimate'], st['worst'], len(st['jobs']), st.get('tooling', False), spend_now=-own_estimate_rows(st)); print('\n'.join(lines))      # the run's own ESTIMATE rows are already in the spend (pass 3 P3)
         if not ok: return 2
         launch_all(api, work, st)
     return finish(api, work, st, slice_s=slice_s) if wait else 3

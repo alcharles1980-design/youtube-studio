@@ -248,6 +248,32 @@ def test_invariant_many_run_calls_launch_each_chunk_once():          # pass 3 P1
         assert not dup, f'call {i}: chunks launched more than once: {sorted(dup)}'
     assert set(launched_keys()) == set(allkeys), 'every chunk is launched by some run'
 
+def test_open_run_is_settled_even_when_every_chunk_is_cached():          # pass 4 R3
+    ROWS.clear(); w, v = make_page(2); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
+    (w / 'chunks').mkdir(exist_ok=True)
+    for c in C.todo(v, w)[0]: mp4(w / 'chunks' / f"{c['key']}.mp4", c['n'])
+    tf = make_tar(list(json.loads(C.state_file(w).read_text()).values())[0]['jobs'][0])
+    with _hf(tf), Patched((C, 'poll', lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()})): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert rc == 0 and sum('ACTUAL' in r['what'] for r in ROWS) == 1 and not C.open_runs(w), 'the ACTUAL row is written and the run closed'
+
+def test_failed_job_is_counted_as_a_failure_and_run_stops_while_sibling_runs():          # pass 4 R1, R2
+    w, v = make_page(4); api = FakeApi('RUNNING'); C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api); n = len(api.launched)
+    st = list(json.loads(C.state_file(w).read_text()).values())[0]; ids = st['job_ids']
+    with Patched((C, 'poll', lambda *a, **k: {ids[0]: 'ERROR', ids[1]: 'RUNNING'}), (C, 'running_minutes', lambda j: 1.0)):
+        rc = C.run(v, w, 2, None, 'cpu-upgrade', api=api)
+    assert rc == 1 and len(api.launched) == n, 'nothing is launched in the call that meets a failed job'
+    f = json.loads(C.failures_file(w).read_text()); assert any(r == ['job-ERROR'] for r in f.values()), f
+
+def test_run_lock_and_atomic_state():          # pass 4 R5
+    import fcntl
+    w, v = make_page(2); api = FakeApi('RUNNING'); w.mkdir(exist_ok=True)
+    with open(w / 'cloud_runs.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX); assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 2 and not api.launched, 'a second call is refused while the lock is held'
+    C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); assert not list(w.glob('.cloud_runs.json.*.tmp')) and json.loads(C.state_file(w).read_text())
+
+def test_own_estimate_rows_are_zero_without_rows():          # pass 4 R4
+    assert C.own_estimate_rows(dict(tag='no-such-tag-xyz')) == 0
+
 def test_worst_case_counts_every_attempt_and_tooling_is_kept_in_state():
     ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, tooling=True)
     st = list(json.loads(C.state_file(w).read_text()).values())[0]; one = sum(t / 60 * st['price'] for t in st['timeouts'])
