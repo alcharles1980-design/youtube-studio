@@ -39,18 +39,41 @@ def test_hook_key_follows_its_inputs():
     finally: shutil.rmtree(w, ignore_errors=True)
 
 def test_hook_key_names_the_filming_python():
-    """review 8 row A: the key carries the playwright of the python that films; render_video films the hook with the pinned render python"""
-    py = fingerprint.render_python()
-    if not py: print('skip: no render python'); return
-    w = _hook_work()
-    try: assert fingerprint.hook_fingerprint(w, '', py) != fingerprint.hook_fingerprint(w, '', sys.executable), 'a different filming python must give a different key'
-    finally: shutil.rmtree(w, ignore_errors=True)
+    """review 8 row A: the key carries the playwright of the python that films (a fake env, so the test does not depend on what is installed); render_video films with film_py"""
+    w = _hook_work(); real = fingerprint.env_actual
+    try:
+        fingerprint.env_actual = lambda py=None: {'playwright': 'v-' + str(py)}
+        assert fingerprint.hook_fingerprint(w, '', '/a/python') != fingerprint.hook_fingerprint(w, '', '/b/python'), 'a different filming python must give a different key'
+    finally: fingerprint.env_actual = real; shutil.rmtree(w, ignore_errors=True)
     src = (ENG / 'render_video.py').read_text(); assert "run(py, HERE / 'shoot.py'" not in src and 'Popen([py, HERE' not in src, 'every film uses film_py'
 
 def test_chunk_key_covers_svg_in_a_beat():
     import test_chunks_key as t
     B, P = t.paras(); B[1]['add'].append(dict(k='cover', html='<img src="bg/logo_mark.svg">'))
     assert 'logo_mark.svg' in fingerprint.beat_images(B, P, 1)
+
+def test_hook_key_covers_js_built_paths_and_every_folder():
+    """review 9 K: a hook that builds `bg/${img}.jpg` in JS (SpaceX, the template) names no picture in its text; the key hashes every file of every folder beside it"""
+    w = pathlib.Path(_tf.mkdtemp(prefix='hookkey')); (w / 'bg').mkdir(); (w / 'fonts').mkdir(); (w / 'assets').mkdir()
+    try:
+        (w / 'hook.html').write_text("<script>const img='spacex_pad_dawn';const u=`bg/${img}.jpg`;</script>")
+        (w / 'bg/spacex_pad_dawn.jpg').write_bytes(b'one'); (w / 'bg/other.jpg').write_bytes(b'two'); (w / 'assets/map.json').write_bytes(b'{}'); (w / 'fonts/a.ttf').write_bytes(b'f')
+        k0 = fingerprint.hook_fingerprint(w)
+        (w / 'bg/spacex_pad_dawn.jpg').write_bytes(b'ONE'); k1 = fingerprint.hook_fingerprint(w); assert k1 != k0, 'replacing spacex_pad_dawn.jpg must change the key'
+        (w / 'bg/brand_new.svg').write_bytes(b'<svg/>'); k2 = fingerprint.hook_fingerprint(w); assert k2 != k1, 'a new file in bg/ is an input'
+        (w / 'assets/map.json').write_bytes(b'{"a":1}'); k3 = fingerprint.hook_fingerprint(w); assert k3 != k2, 'an assets folder is an input'
+        (w / 'fonts/a.ttf').write_bytes(b'g'); assert fingerprint.hook_fingerprint(w) != k3, 'fonts are an input'
+        assert fingerprint.hook_fingerprint(w) == fingerprint.hook_fingerprint(w)
+        (w / 'page.html').write_text('p'); b0 = fingerprint.body_film_key(w, 100); (w / 'bg/other.jpg').write_bytes(b'2b'); assert fingerprint.body_film_key(w, 100) != b0, 'the opening body film key covers the pictures (review 9 L)'
+    finally: shutil.rmtree(w, ignore_errors=True)
+
+def test_chunk_falls_back_to_the_whole_bg_folder_when_a_path_is_built_in_js():
+    import test_chunks_key as t, json
+    B, P = t.paras(); B[1]['add'].append(dict(k='cover', html='<script>document.write(`<img src="bg/${name}.jpg">`)</script>'))
+    assert fingerprint.builds_paths_in_js(B, P, 1, set()) and fingerprint.builds_paths_in_js(B, P, 2, set()) and not fingerprint.builds_paths_in_js(B, P, 4, set())
+    f = t.make_work(B, P); k0 = [c['key'] for c in __import__('chunks').chunk_plan(f)]
+    (f.parent / 'bg/never_named_anywhere.jpg').write_bytes(b'new'); k1 = [c['key'] for c in __import__('chunks').chunk_plan(f)]
+    assert k0[1] != k1[1] and k0[4] == k1[4], 'only the chunk whose page builds a path in JS re-keys on any bg/ change'
 
 if __name__ == '__main__':
     fails = []

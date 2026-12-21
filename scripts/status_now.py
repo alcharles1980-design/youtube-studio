@@ -35,7 +35,7 @@ def lines(works=(), github=True):
     heavy = [l for l in sh(['pgrep', '-af', 'shoot.py|render_video|ffmpeg|chrome-headless|chromium|pictures_pack|pytest|check_repo|cloud_render']).splitlines() if 'pgrep' not in l and 'status_now' not in l]
     out.append(f'[processes] {len(heavy)} heavy process(es)' + ''.join(f'\n    {l[:130]}' for l in heavy[:6]))
     seen = set()
-    reg = [x for x in (progress.REGISTRY.read_text().splitlines() if progress.REGISTRY.exists() else []) if x and (pathlib.Path(x) / 'PROGRESS.json').exists()]      # a folder that is gone is dropped (pass 2 N12)
+    reg = [x for x in (progress.REGISTRY.read_text().splitlines() if progress.REGISTRY.exists() else []) if x and (pathlib.Path(x) / 'PROGRESS.json').exists()]      # a folder that is gone is dropped (hf_rev2_N12)
     for w in list(works) + reg + [str(pathlib.Path(p).parent) for p in glob.glob(str(ROOT / 'WORK/*/PROGRESS.json')) + glob.glob(str(ROOT / 'WORK/*/draft720/PROGRESS.json'))]:
         w = str(pathlib.Path(w).resolve())
         if w in seen: continue

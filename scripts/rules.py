@@ -194,7 +194,7 @@ def stage_titles(root):
 HEAD_MAP = {
     'CHECKLIST.md': [(r'^topic', 'research'), (r'^title|^thumbnail|^packaging|^safety', 'package'), (r'^structure', 'outline'),
                      (r'^first 30', 'opening-test'), (r'^before the render', 'pictures'), (r'^after the render', 'render'),
-                     (r'^ending and after', 'publish'), (r'^channel', 'every'), (r'^albert', 'every')],
+                     (r'^ending and after', 'publish'), (r'^production machinery', 'render'), (r'^channel', 'every'), (r'^albert', 'every')],
     'SCRIPT_FLAWS.md': [(r'^a\.|^b\.|^c\.', 'script'), (r'^d\.', 'voice')],
     'PILOT_LESSONS.md': [(r'^1\.|^2\.', 'script'), (r'^3\.', 'voice'), (r'^5\.|^6\.', 'every')],
     'PRODUCTION_PROCESS.md': [(r'^phase 0', 'research'), (r'^phase 1', 'research'), (r'^phase 2b', 'opening'), (r'^phase 2\.', 'script'),

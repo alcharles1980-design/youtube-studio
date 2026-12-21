@@ -98,7 +98,7 @@ if '--opening' in sys.argv:
     hd = dur(work / 'hook_v.mp4'); OPEN_S = 45.0
     page = work / 'page.html'
     if body_built and page.exists() and body_wav and hd < OPEN_S:        # the hook plus the first body paragraphs, 45 s in all
-        n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = page.read_bytes() + str(n).encode() + json.dumps(fingerprint.env_actual(film_py), sort_keys=True).encode()
+        n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = fingerprint.body_film_key(work, n, film_py)
         if not (bv.exists() and bk.exists() and bk.read_bytes() == key):
             run(film_py, HERE / 'shoot.py', page, bv, '--range', 0, n); bk.write_bytes(key)
         (work / 'opening_parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{bv}'\n")

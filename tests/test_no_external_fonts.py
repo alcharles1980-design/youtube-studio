@@ -75,13 +75,13 @@ def test_runtime_fonts_load_offline():
     r = asyncio.run(go())
     if r: assert r[0] and not r[1], f'fonts loaded={r[0]}, network requests blocked={r[1]}'
 
-def test_html_entities_are_decoded_and_checked():          # pass 3 P4
+def test_html_entities_are_decoded_and_checked():          # hf_rev3_P4
     import glyphs, tempfile, pathlib
     f = pathlib.Path(tempfile.mkdtemp()) / 'p.html'; f.write_text('<p>&#x4E2D; ok</p>')
     try: glyphs.check_file(f); raise AssertionError('entity not checked')
     except SystemExit as e: assert 'U+4E2D' in str(e)
 
-def test_css_escapes_are_decoded_and_checked():          # pass 4 P4
+def test_css_escapes_are_decoded_and_checked():          # hf_rev4_P4
     import glyphs, tempfile, pathlib
     f = pathlib.Path(tempfile.mkdtemp()) / 'p.html'; f.write_text("<style>a:before{content:'\\4E2D'}</style><p>ok</p>")
     try: glyphs.check_file(f); raise AssertionError('css escape not checked')
