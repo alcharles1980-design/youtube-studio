@@ -100,7 +100,7 @@ def test_intent_and_estimate_rows_before_launch_and_job_shape():
     rc = _start(w, v, api)
     assert rc == 3 and seen['intent']['state'] == 'open' and 'ESTIMATE' in seen['rows'][0], seen
     assert all(j['label'] for j in _rec(w)['jobs']) and len({j['label'] for j in _rec(w)['jobs']}) == 2
-    k = api.last; assert k['attempts'] == 2 and k['scheduling_timeout'] == 300 and k['labels']['ys_run'] and k['labels']['label'] and 'HF_TOKEN' in k['secrets'] and k['command'][0] == 'python', k.keys()
+    k = api.last; assert k['attempts'] == 2 and k['scheduling_timeout'] == 300 and k['labels']['ys_run'] and k['labels']['chunks'] and 'HF_TOKEN' in k['secrets'] and k['command'][0] == 'python', k.keys()
     assert 'hf download' not in C.JOB_PY and "huggingface_hub import" in C.JOB_PY
     tags = {u[0].split('/')[1] for u in api.uploads}; assert len(tags) == 1
 

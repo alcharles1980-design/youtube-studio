@@ -88,7 +88,7 @@ def _scenario(n_jobs, outcomes, later, crash=None):
                 nl = len(api.launched); was_open = C.is_open(C.load_run(w)); rc = C.run(v, w, n_jobs, None, 'cpu-upgrade', api=api)
                 if was_open: assert len(api.launched) == nl
                 for lab in list(api.launched)[nl:]:
-                    for c in [c for j in C.load_run(w)['jobs'] if j['job_id'] and api.launched.index(lab) is not None for c in j['chunks'] if j['label'] == lab['labels']['label']]: launches[c['key']] = launches.get(c['key'], 0) + 1
+                    for c in [c for j in C.load_run(w)['jobs'] if j['job_id'] and api.launched.index(lab) is not None for c in j['chunks'] if j['label'] == lab['labels']['chunks']]: launches[c['key']] = launches.get(c['key'], 0) + 1
                 if rc != 3: break
             if all((w / 'chunks' / f"{c['key']}.mp4").exists() for c in all_chunks): break
         rec = C.load_run(w); f = fails()

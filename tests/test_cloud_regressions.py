@@ -510,6 +510,12 @@ def test_V3_row4_downloads_alone_are_held_to_the_cap_and_the_unwrapped_mutation_
     top = _dl_burst('download_unwrapped'); assert top >= 45, ('the unwrapped download is not caught by a clear margin', top)
 
 
+def test_V4_smoke_the_hub_rejects_the_label_key_label_so_the_job_carries_chunks_instead():
+    w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=1); lab = api.last['labels']
+    assert set(lab) == {'ys_run', 'video', 'stage', 'k', 'chunks'}, lab      # real hub, 21 Dec 2026: "Invalid key in record at labels.label"; these five keys are accepted
+    assert all(k in ('REPO', 'TAG', 'JOBK') for k in api.last['env'])
+
+
 if __name__ == '__main__':
     fails = []; tests = sorted((n, f) for n, f in globals().items() if n.startswith('test_') and callable(f))
     for n, f in tests:

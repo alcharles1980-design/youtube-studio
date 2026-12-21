@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i260 PL153 -> Text overlapped or overflowed cards and reached a review -> no check yet
 - i315 NEW -> Seven review rounds on the cloud orchestrator each found a new double charge; patching... -> no check yet
 - i316 NEW -> A branch passed its own tests and preflight yet broke every local hook film... -> no check yet
-- ... and 24 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 25 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
