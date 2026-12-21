@@ -121,9 +121,17 @@ let st0;function scene(pi,t){const P=PARAS[pi];
  if(st.src)h+=`<div class="src">${st.src[0].t}</div>`;if(st.note&&String(st.note[0].t||"").trim())h+=`<div class="note" style="${st.note[0].big?'font-size:34px;font-weight:700;bottom:420px;left:110px;background:#fff;border:5px solid #121212;padding:18px 26px':''}">${st.note[0].t}</div>`;
  if(P.chapter)h+=chapterBand(P.chapter,t-P.t0);
  return h}
-// preload (R18): the unique pictures of bgm / map / split / wall overlays and their depth layers are fetched at page load, so no frame is filmed before its picture has arrived
-(function(){const ids=new Set();for(const b of BEATS)for(const o of b.add){if(o.img){ids.add(o.img+'.jpg');if(o.k==='bgm'&&o.L){ids.add(o.img+'_mid.webp');ids.add(o.img+'_near.webp')}}(o.imgs||[]).forEach(x=>ids.add(x+'.jpg'));[o.a,o.b].forEach(x=>{if(x&&x.img)ids.add(x.img+'.jpg')})}
- window._pre=[...ids].map(f=>{const i=new Image();i.src='bg/'+f;return i.decode?i.decode().catch(()=>0):0})})();
+// per-chunk picture loading (21 Dec 2026, PILOT_LESSONS 206; before it every picture the beats name was decoded at page load, twice over with two filming processes).
+// window.preloadFor(t0,t1): decode only the pictures of the paragraphs covering t0..t1 and the paragraph before (the cross-fade draws it), and drop every other held picture;
+// window.release(): drop them all. shoot.py calls preloadFor for its own range and waits for decode() of every <img> before each screenshot, so no frame is filmed before its picture has arrived.
+(function(){const per=PARAS.map(()=>new Set());
+ PARAS.forEach((P,i)=>{if(P.bg&&P.bg!=='paper')per[i].add(P.bg+'.jpg')});
+ for(const b of BEATS){const s=per[b.para];if(!s)continue;for(const o of b.add){if(o.img){s.add(o.img+'.jpg');if(o.k==='bgm'&&o.L){s.add(o.img+'_mid.webp');s.add(o.img+'_near.webp')}}(o.imgs||[]).forEach(x=>s.add(x+'.jpg'));[o.a,o.b].forEach(x=>{if(x&&x.img)s.add(x.img+'.jpg')})}}
+ window._held=new Map();window._pre=[];
+ window.picsFor=(t0,t1)=>{const ids=new Set();PARAS.forEach((P,i)=>{const e=i+1<PARAS.length?PARAS[i+1].t0:1e9;if(P.t0<=t1&&e>t0){per[i].forEach(x=>ids.add(x));if(i>0)per[i-1].forEach(x=>ids.add(x))}});return ids};
+ window.preloadFor=(t0,t1)=>{const ids=window.picsFor(t0,t1);for(const k of [...window._held.keys()])if(!ids.has(k))window._held.delete(k);
+  const ps=[];ids.forEach(f=>{if(window._held.has(f))return;const i=new Image();i.src='bg/'+f;window._held.set(f,i);ps.push(i.decode?i.decode().catch(()=>0):0)});return Promise.all(ps).then(()=>ids.size)};
+ window.release=()=>{window._held.clear()}})();
 window.render=function(t){let pi=0;while(pi<PARAS.length-1&&t>=PARAS[pi+1].t0)pi++;const P=PARAS[pi];
  let h=scene(pi,t);
  // crossfade from previous paragraph. At a chapter break the outgoing side is the whole previous scene (its covers and overlays, as on screen at the end of the paragraph), not just its base picture (P21, 19 Dec 2026); elsewhere unchanged.

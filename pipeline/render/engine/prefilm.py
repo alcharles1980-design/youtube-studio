@@ -113,7 +113,7 @@ def film(copy, work):
         print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
         def one(c):
             chunks.film_chunk(work / 'page.html', cache, c); return c['i']
-        with cf.ThreadPoolExecutor(2) as ex:
+        with cf.ThreadPoolExecutor(chunks.film_workers()) as ex:
             for i in ex.map(one, todo): print('filmed paragraph', i, flush=True)
         print('PREFILM DONE', flush=True)
     finally:

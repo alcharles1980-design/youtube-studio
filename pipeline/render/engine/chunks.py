@@ -96,6 +96,18 @@ def fit(src, n, dst):
         '-crf', '18', '-pix_fmt', 'yuv420p', '-r', FPS, dst)
     return dst
 
+def film_workers(avail_mb=None, peak_mb=None):
+    """How many chunks to film at once (PILOT_LESSONS 206): env YS_FILM_WORKERS, else min(2, MemAvailable // the measured peak of one film process), at least 1.
+    The peak is the last pipeline/qa/mem_check.py measurement (sessions/ledger/mem_check.json), else 2000 MB (the R20i mark)."""
+    if os.environ.get('YS_FILM_WORKERS'): return max(1, int(os.environ['YS_FILM_WORKERS']))
+    try:
+        if avail_mb is None: avail_mb = next(int(l.split()[1]) // 1024 for l in open('/proc/meminfo') if l.startswith('MemAvailable:'))
+    except (OSError, StopIteration): return 1
+    if peak_mb is None:
+        try: peak_mb = int(json.loads((HERE.parents[2] / 'sessions/ledger/mem_check.json').read_text())['peak_tree_rss_mb'])
+        except (OSError, ValueError, KeyError): peak_mb = 2000
+    return max(1, min(2, int(avail_mb // max(peak_mb * 1.25, 1))))
+
 def render(video, work):
     video, work = pathlib.Path(video), pathlib.Path(work)
     cache = work / 'chunks'; cache.mkdir(exist_ok=True)
@@ -105,7 +117,7 @@ def render(video, work):
     def film(c):
         film_chunk(work / 'page.html', cache, c)
         return c['i']
-    with cf.ThreadPoolExecutor(2) as ex:
+    with cf.ThreadPoolExecutor(film_workers()) as ex:
         for i in ex.map(film, todo): print('filmed paragraph', i, flush=True)
     files = []
     for c in plan:
