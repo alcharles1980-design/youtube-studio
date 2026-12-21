@@ -67,3 +67,9 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-14 · The topic's own note said 'CEO exit Nov 2026 (re-check)': the research gate found live investigations and a reinstated CEO in NVIDIA's filings. Read the company's latest 8-Ks and 10-Q before any title is proposed _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · The first outline was a list of figures after chapter 2: no person, no decision, no cause for bet three. Ask the source-researcher for the MOMENT and the CAUSE in the company's own dated words before the outline is written, and cap spoken figures at three a chapter _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · A chapter about a living person must not sit under a question like 'what could undo it', and a quoted judgement without its subject reads as insinuation: state once what the filing says, with its status words beside it _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · The archive-session job archived a video's session file at its first merge; it now leaves a session whose Status is not done _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · Old EDGAR .txt filings carry the SEC's public key in their header and trip the secret scanner: cut the header when keeping a copy _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · contract_check refuses a spoken date on a row whose value is an amount: give dates their own value-less row _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · my own one-line edit (SoftBank kept the money) widened the source; re-run the fact diff after any showrunner edit _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · the background style reference copies its own room into every scene: draw non-office scenes without it _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-14 · do not git stash while agents are writing in the working tree _(video/nvidia-jensen-huang, unknown)_

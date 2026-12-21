@@ -16,12 +16,6 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 
 ## Learnings (auto)
 
-- 2026-12-14 · The archive-session job archived a video's session file at its first merge; it now leaves a session whose Status is not done _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · Old EDGAR .txt filings carry the SEC's public key in their header and trip the secret scanner: cut the header when keeping a copy _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · contract_check refuses a spoken date on a row whose value is an amount: give dates their own value-less row _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · my own one-line edit (SoftBank kept the money) widened the source; re-run the fact diff after any showrunner edit _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · the background style reference copies its own room into every scene: draw non-office scenes without it _(video/nvidia-jensen-huang, unknown)_
-- 2026-12-14 · do not git stash while agents are writing in the working tree _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · redrawing a real person from a text prompt drifts to a different face; when a likeness fails twice, use the approved reference drawing itself _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · each picture fix round created new small faults (edge clipping, a likeness regression): check every changed step's still for edges and likeness before handing back _(video/nvidia-jensen-huang, unknown)_
 - 2026-12-14 · the opening's hook mix came out at -13.4 LUFS: always measure and normalise hook_mix to -16 before rendering _(video/nvidia-jensen-huang, unknown)_
@@ -139,6 +133,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-20 · Pack copy lacked scene_plan.json; judged other pictures (PL115) _(video/spacex-filings-story, unknown)_
 - 2026-12-20 · The repo's object store is 7.8 GB (SpaceX backgrounds); a --no-hardlinks clone in a test no longer fits the workspace disk: use --local clones _(tools/imagery-rules, unknown)_
 - 2026-12-20 · Pointer lines must name a check file that mentions the lesson id; a new check file needs a 'Holds PILOT_LESSONS N' line _(tools/imagery-rules, unknown)_
+- 2026-12-20 · The SpaceX branch's unpushed background-image history reached 7.9 GB and a push through the proxy failed: sync process files to main on a media-free branch; keep images on Hugging Face _(tools/process-sync, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
