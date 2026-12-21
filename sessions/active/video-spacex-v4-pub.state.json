@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/spacex-v4-pub)",
-  "objective": "(no objective written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
-  "current_task": "(no task written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
+  "objective": "Build a faceless YouTube channel business: publish SpaceX v4 to main without its image history, then re-render it locally",
+  "current_task": "SpaceX v4 media-free publish (video/spacex-v4-pub), then local re-render, pictures_pack and pre_albert",
   "project": "youtube-studio",
   "branch": "video/spacex-v4-pub",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/state.py show",
+  "next_step": "after the merge, restore SpaceX pictures from Hugging Face (python3 pipeline/imagery/media_sync.py), then bash scripts/render_fg.sh content/2026-12-17-spacex-filings-story WORK in slices until done, then pictures_pack.py and scripts/pre_albert.py",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
