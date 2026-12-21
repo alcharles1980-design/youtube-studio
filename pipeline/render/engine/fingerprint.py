@@ -72,7 +72,7 @@ def pictures(page, bgdir, beats, paras, i):
 
 def builds_paths_in_js(beats, paras, i, names):
     """True when paragraph i-1 or i may load a picture the parse did not name: a 'bg/' in its beats that no parsed name accounts for (a template literal `bg/${x}.jpg`, 'bg/'+x),
-    or the plan names pictures and the parse found none."""
+    (`names`, the parsed names, is not used)."""
     for j in ([i - 1] if i else []) + [i]:
         blob = json.dumps([b for b in beats if b.get('para') == j])
         if blob.count('bg/') > len(RAW_IMG.findall(blob)): return True
@@ -149,29 +149,35 @@ def globals_fingerprint(page):
     return g
 
 
-WORK_OUTPUT_DIRS = ('stills', 'chunks', 'hf', 'draft720', 'voice', 'final_check', '__pycache__')      # what a render writes into WORK: never an input of a page
+INPUT_DIRS = ('bg', 'fonts', 'assets', 'noise')      # the ONLY folders of a work folder a page loads from (hook pages and page_tmpl.html: bg/, fonts/fonts.css, noise.png; assets/ and noise/ for a page that adds them)
+INPUT_FILES = ('noise.png',)      # the only file of the work folder's root a page loads
+INPUT_TYPES = ('.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif', '.avif', '.mp4', '.webm', '.css', '.js', '.json', '.woff', '.woff2', '.ttf', '.otf')      # what a page can load from those folders; never the render's own outputs (review 10, first row)
 
 
 def work_inputs(work):
-    """EVERY file a page in this work folder can load, by content: bg/ (all of it), fonts/ (and the bundled fonts), noise.png and every other picture, style, script or font file in WORK and in any
-    folder beside bg/ and fonts/ (an assets folder) except what a render writes. No parsing of page text for names (review 9 K: hook pages build paths in JS)."""
+    """Content hashes of what a page in this work folder can load: the allow-listed folders (INPUT_DIRS, those file types only) and INPUT_FILES, plus the bundled fonts. Never the work folder's root,
+    never any other folder, never what a render writes (contact sheets, *.inputs.json, chapters.json, chunks.json, final_check, stills, other renders and picture packs). No page text is parsed for names
+    (review 9 K: hook pages build paths in JS)."""
     work = pathlib.Path(work); g = {}
-    g['folders'] = {d.name: folder_hashes(d, WORK_OUTPUT_DIRS) for d in sorted(work.iterdir()) if d.is_dir() and d.name not in WORK_OUTPUT_DIRS}
-    g['files'] = sorted((f.name, file_hash(f)) for f in work.iterdir() if f.is_file() and f.suffix.lower() in ('.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif', '.css', '.js', '.woff', '.woff2', '.ttf', '.otf', '.json') and f.name not in ('PROGRESS.json', 'meta.json'))
-    fb = ROOT / 'env/fonts'; g['bundled_fonts'] = folder_hashes(fb) if fb.is_dir() else []
+    for name in INPUT_DIRS:
+        d = work / name; g[name] = sorted((str(f.relative_to(d)), file_hash(f)) for f in d.rglob('*') if f.is_file() and f.suffix.lower() in INPUT_TYPES) if d.is_dir() else []
+    g['files'] = [(n, file_hash(work / n)) for n in INPUT_FILES if (work / n).is_file()]
+    fb = ROOT / 'env/fonts'; g['bundled_fonts'] = sorted((str(f.relative_to(fb)), file_hash(f)) for f in fb.rglob('*') if f.is_file()) if fb.is_dir() else []
     return g
 
 
+def inputs_digest(work, draft='', py=None):
+    """-> hex digest of work_inputs, shoot.py, render_env.json, the actual playwright / Chromium of the python that films (py), the ffmpeg version and draft mode."""
+    g = dict(inputs=work_inputs(work), shoot=file_hash(HERE / 'shoot.py'), env=file_hash(HERE / 'render_env.json') if (HERE / 'render_env.json').exists() else '',
+             render_env=env_actual(py), ffmpeg=ffmpeg_version(), draft=draft)
+    return hashlib.sha256(json.dumps(g, sort_keys=True).encode()).hexdigest()
+
+
 def hook_fingerprint(work, draft='', py=None):
-    """-> bytes: the key of the hook film. hook.html's bytes plus the content hash of EVERY file in every folder the hook can load from (work_inputs), shoot.py, render_env.json, the actual
-    playwright / Chromium of the python that films (py), the ffmpeg version and draft mode. Errs toward re-filming: any change in bg/ re-films the hook."""
-    work = pathlib.Path(work); html = (work / 'hook.html').read_bytes(); g = dict(inputs=work_inputs(work))
-    g['shoot'] = file_hash(HERE / 'shoot.py'); env = HERE / 'render_env.json'; g['env'] = file_hash(env) if env.exists() else ''
-    g['render_env'] = env_actual(py); g['ffmpeg'] = ffmpeg_version(); g['draft'] = draft
-    return hashlib.sha256(html).hexdigest().encode() + b'\n' + hashlib.sha256(json.dumps(g, sort_keys=True).encode()).hexdigest().encode()
+    """-> bytes: the key of the hook film: hook.html's bytes and inputs_digest. Errs toward re-filming: any change in bg/ re-films the hook."""
+    return hashlib.sha256((pathlib.Path(work) / 'hook.html').read_bytes()).hexdigest().encode() + b'\n' + inputs_digest(work, draft, py).encode()
 
 
 def body_film_key(work, n, py=None):
-    """-> bytes: the key of the opening test's body film (frames 0..n of page.html): the page bytes, n and the same inputs as the hook (review 9 L)."""
-    work = pathlib.Path(work)
-    return (work / 'page.html').read_bytes() + str(n).encode() + hook_fingerprint(work, '', py)
+    """-> bytes: the key of the opening test's body film (frames 0..n of page.html): the page bytes, n and inputs_digest (review 9 L)."""
+    return (pathlib.Path(work) / 'page.html').read_bytes() + str(n).encode() + inputs_digest(work, '', py).encode()

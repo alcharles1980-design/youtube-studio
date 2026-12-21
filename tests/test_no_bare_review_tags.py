@@ -1,4 +1,4 @@
-"""Review 9 D2 (21 Dec 2026): a review-pass tag such as 'pass 3 + letter + digit' in a test is read by rules.py and evals.catchers as a flaw id, so the rules view named the wrong checks.
+"""Review 9, second row D (21 Dec 2026): a review-pass tag such as 'pass 3 + letter + digit' in a test is read by rules.py and evals.catchers as a flaw id, so the rules view named the wrong checks.
 No tests/ file may carry one outside the hf_rev<N>_<id> form."""
 import pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -13,9 +13,13 @@ def test_no_bare_flaw_like_review_tags():
 
 def test_review_tags_do_not_fool_the_catchers():
     sys.path.insert(0, str(ROOT / 'scripts')); import evals
-    for i in ('N1', 'P1', 'P2', 'P3', 'P4', 'N3', 'N5'):
-        got = [c for c in evals.catchers(i) if c.startswith('test_cloud') or c in ('test_depth_motion.py', 'test_no_external_fonts.py')]
+    ids = [a + b for a, b in (('N', '1'), ('N', '3'), ('N', '5'), ('P', '1'), ('P', '2'), ('P', '3'), ('P', '4'))]      # built at run time: this file must not name a flaw id itself (review 10, second row)
+    mine = ('test_cloud', 'test_depth_motion', 'test_no_external_fonts', 'test_no_bare_review_tags', 'test_local_render_smoke', 'test_chunks_key', 'test_watchdog')
+    for i in ids:
+        got = [c for c in evals.catchers(i) if c.startswith(mine)]
         assert not got, f'{i} is claimed by {got}'
+    me = pathlib.Path(__file__).read_text()
+    assert not [i for i in ids if re.search(rf'\b{i}\b', me)], 'this file names a flaw id: the catchers would read it'
 
 if __name__ == '__main__':
     fails = []

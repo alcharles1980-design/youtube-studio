@@ -75,6 +75,30 @@ def test_chunk_falls_back_to_the_whole_bg_folder_when_a_path_is_built_in_js():
     (f.parent / 'bg/never_named_anywhere.jpg').write_bytes(b'new'); k1 = [c['key'] for c in __import__('chunks').chunk_plan(f)]
     assert k0[1] != k1[1] and k0[4] == k1[4], 'only the chunk whose page builds a path in JS re-keys on any bg/ change'
 
+def test_render_outputs_and_other_folders_do_not_change_the_key():
+    """review 10, first row: a render or opening test writes contact sheets, *.inputs.json, chapters.json, chunks.json, final_check.json, stills and other folders into WORK; none is an input"""
+    w = _hook_work()
+    try:
+        k0 = fingerprint.hook_fingerprint(w); b0 = (w / 'page.html').write_text('p') and fingerprint.body_film_key(w, 10)
+        for name in ('opening-test-contact.jpg', 'opening-test.mp4.inputs.json', 'chapters.json', 'chunks.json', 'final_check.json', 'master-1080p.mp4.inputs.json', 'hook_v.mp4', 'PROGRESS.json', 'x.png'): (w / name).write_bytes(b'output ' + name.encode())
+        for d in ('pictures_v10', 'preview_v5', 'cloud', 'gpu_x', 'stills', 'full_v4'): (w / d).mkdir(); (w / d / 'a.jpg').write_bytes(b'pack'); (w / d / 'b.json').write_bytes(b'{}')
+        assert fingerprint.hook_fingerprint(w) == k0, 'render outputs and other folders must not re-key the hook'
+        assert fingerprint.body_film_key(w, 10) == b0, 'nor the opening body film'
+        (w / 'bg').joinpath(sorted(p.name for p in (w / 'bg').glob('*.jpg'))[0]).write_bytes(b'changed input'); assert fingerprint.hook_fingerprint(w) != k0
+    finally: shutil.rmtree(w, ignore_errors=True)
+
+def test_keying_a_real_hook_is_fast():
+    """review 10, first row: the real SpaceX hook page (its bg/ as on disk), keyed in under 2 s"""
+    import time
+    v = ROOT / 'content/2026-12-17-spacex-filings-story'; w = pathlib.Path(_tf.mkdtemp(prefix='spacexkey')); fonts.install(w)
+    try:
+        r = subprocess.run([sys.executable, str(v / 'visuals/hook_page.py'), str(v), str(w)], capture_output=True, text=True)
+        if r.returncode != 0 or not (w / 'hook.html').exists(): print('skip: the SpaceX hook does not build here:', r.stderr[-120:]); return
+        t = time.time(); k = fingerprint.hook_fingerprint(w); dt = time.time() - t
+        files = sum(1 for _ in (w / 'bg').rglob('*')); print(f'SpaceX hook key: {dt:.2f} s, {files} files in bg/')
+        assert dt < 2.0, f'keying took {dt:.1f} s'
+    finally: shutil.rmtree(w, ignore_errors=True)
+
 if __name__ == '__main__':
     fails = []
     for name, fn in sorted(globals().items()):
