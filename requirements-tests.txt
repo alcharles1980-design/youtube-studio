@@ -9,3 +9,4 @@ pillow>=10.0           # tests/test_pipeline_pilot.py builds the pilot's body pa
 scipy
 pytest
 huggingface_hub    # scripts/media_prune.py clean verifies sizes on Hugging Face (tests inject a fake API)
+fonttools
