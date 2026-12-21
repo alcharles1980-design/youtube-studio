@@ -1,7 +1,7 @@
 {
   "wip_limit": 2,
   "run_limit_usd": 3,
-  "video_budget_usd": 5,
+  "video_budget_usd": 7.5,
   "month_budget_usd": 40,
   "max_fix_rounds": 7,
   "formula_share_warn": 0.5,

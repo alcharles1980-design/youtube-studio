@@ -153,7 +153,7 @@
  },
  "spend": {
   "max_run_usd": 3.0,
-  "max_video_usd": 5.0,
+  "max_video_usd": 7.5,
   "costs_csv": "sessions/costs.csv",
   "defaults": {
    "note": "planning defaults (research/tools/2026-12-20_imagery_plan_research.md section 5, basis [M]); not enforced, they size a job before it runs",

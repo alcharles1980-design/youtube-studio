@@ -54,5 +54,7 @@ way a new line reaches part 1.
 - 2026-12-20 · notes on SpaceX v3 · flaw NEW · "My notes are that the improvement is better. We still use somewhat generic imagery with the same kind of settings repeatedly. I wish for more diverse images and animation and backgrounds that are changing because it's more engaging. It's something new to look at. We have some instances where there is text overlapping, so we need to expand the way that we create the images and the content and the backgrounds. We also need to do it faster. So before you go ahead and do this, let's talk about how this can be done, approaches and so on. And also I'm open to using the Hugging Face GPU in order to speed up the process."
 - 2026-12-20 · imagery plan chosen (archive, many AI images on GPU, motion, layouts, text fit, cloud render, a few AI clips) · flaw NEW · "And I want this all set up as rules and strict checks accordingly"
 
+- 2026-12-20 · standing approvals and the overnight engine explained · flaw NEW · "Okay, switch on the overnight engine and increase the spend limit to $7.50."
+
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
