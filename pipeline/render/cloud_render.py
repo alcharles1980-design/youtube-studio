@@ -130,7 +130,7 @@ def guard(est, worst, jobs, tooling=False, spend_now=0.0):
     try:
         import spend as _sp; month = float(s.get('month_budget_usd', 40)); sofar = _sp.spend(month=datetime.date.today().strftime('%Y-%m'))
         if sofar + worst > month: ok = False; lines.append(f'REFUSED: this month ${sofar:.2f} + worst case ${worst:.2f} is past the ${month:g} month budget')
-    except Exception: pass
+    except Exception as e: ok = False; lines.append(f'REFUSED: the month-budget check could not run ({type(e).__name__}); nothing is launched without it')
     if tooling:
         import tooling_spend
         if not tooling_spend.room(worst): ok = False; lines.append(f'REFUSED: tooling ${tooling_spend.total():.2f} + worst case ${worst:.2f} is past the ${tooling_spend.CAP:g} cap')
@@ -209,33 +209,44 @@ def running_minutes(j):
     return round(s / 60, 2) if s is not None else None
 
 
+def _inspect_stage(api, jid):
+    try: return stage_of(api.inspect_job(job_id=jid))
+    except Exception: return 'UNKNOWN'
+
+
 def poll(api, tag, ids, seconds=540, every=15, sleep=time.sleep, now=time.time):
     """one list_jobs call per poll (the API allows 1,000 calls / 5 min). -> {job id: stage} when all are terminal, or after `seconds` whatever they are."""
     t0 = now()
     while True:
         by = {j.id: stage_of(j) for j in api.list_jobs(labels={'ys_run': tag})}
-        got = {i: by.get(i, 'UNKNOWN') for i in ids}
+        got = {i: by.get(i) or _inspect_stage(api, i) for i in ids}      # an id the list does not return is inspected, never assumed to be running (pass 2 N11)
         if all(s in TERMINAL for s in got.values()) or now() - t0 >= seconds: return got
         sleep(every)
 
 
 def fetch_job(api, tag, k, work, jobs):
-    """download one job's tar and move each chunk with the right frame count into WORK/chunks. -> (ok count, problems)"""
+    """download one job's tar and move each chunk with the right frame count into WORK/chunks. -> (ok count, problems, keys of chunks that came back wrong)"""
     import shutil, chunks
     from huggingface_hub import hf_hub_download
     work = pathlib.Path(work); cache = work / 'chunks'; cache.mkdir(exist_ok=True)
     p = hf_hub_download(REPO, f'cloud/{tag}/chunks_{k}.tar', repo_type='dataset', local_dir=str(work / '_cloud'))
     tmp = work / f'_cloud/x{k}'; tmp.mkdir(parents=True, exist_ok=True)
     with tarfile.open(p) as t: t.extractall(tmp, filter='data')
-    ok, bad = 0, []
+    ok, bad, bad_keys = 0, [], []
+    pin = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())['playwright']
+    try: got = json.loads((tmp / 'out/env.json').read_text()).get('playwright')
+    except (OSError, ValueError): got = None
+    if got != pin:      # the job's own record of what it ran must equal the pin, or its chunks are not cached (pass 2 N6)
+        shutil.rmtree(tmp, ignore_errors=True); keys = [c['key'] for c in jobs[k]]
+        return 0, [f'job {k} ran playwright {got or "unknown (no env.json)"}, render_env.json pins {pin}: its chunks were not cached'], keys
     for c in jobs[k]:
         f = tmp / 'out' / f"{c['key']}.mp4"; have = chunks.nframes(f) if f.exists() else 0
-        if have != c['n']: bad.append(f"chunk {c['i']}: {have} frames, expected {c['n']}: not cached"); continue
+        if have != c['n']: bad.append(f"chunk {c['i']}: {have} frames, expected {c['n']}: not cached"); bad_keys.append(c['key']); continue
         os.replace(f, cache / f"{c['key']}.mp4"); ok += 1
     if (tmp / 'out/env.json').exists(): (work / f'_cloud/env_{k}.json').write_text((tmp / 'out/env.json').read_text())
     if (tmp / 'out/result.json').exists(): (work / f'_cloud/result_{k}.json').write_text((tmp / 'out/result.json').read_text())
     shutil.rmtree(tmp, ignore_errors=True)
-    return ok, bad
+    return ok, bad, bad_keys
 
 
 def settle(api, work, st, stages, tooling=None):
@@ -247,7 +258,7 @@ def settle(api, work, st, stages, tooling=None):
         if stage not in TERMINAL: running += 1; continue
         if rec.get('settled') and (rec.get('fetched') or stage != 'COMPLETED'): bad += rec.get('bad', 0); continue
         mins = rec.get('minutes') if rec.get('settled') else running_minutes(api.inspect_job(job_id=jid)); price = st['price']
-        usd = round((mins if mins is not None else st['timeouts'][k] / 60) * price, 4)
+        usd = round((mins if mins is not None else st['timeouts'][k] / 60 * ATTEMPTS) * price, 4)      # no running_secs: assume every attempt ran to its timeout (pass 2 N9)
         if not rec.get('settled'): cost_row(f"{st['tag']}_{k} ACTUAL ({stage}, {mins} min, job {jid})", actual=usd, branch=st.get('branch'), tooling=tooling)
         if not rec.get('settled'): rec.update(settled=True, actual_usd=usd, minutes=mins, stage=stage); save_state(work, st)      # saved BEFORE the fetch: a failed download never writes the ACTUAL row twice (review 4); running_secs covers every attempt of the job
         if stage != 'COMPLETED':
@@ -256,12 +267,14 @@ def settle(api, work, st, stages, tooling=None):
             try: print('last log lines:', ' | '.join(list(api.fetch_job_logs(job_id=jid, tail=5))[-5:])[:400])
             except Exception: pass
             continue
-        try: ok, probs = fetch_job(api, st['tag'], k, work, st['jobs'])
+        bkeys = []
+        try: ok, probs, bkeys = fetch_job(api, st['tag'], k, work, st['jobs'])
         except Exception as e:
             ok, probs = 0, [f'fetch of job {jid} failed ({type(e).__name__}: {str(e)[:100]}): run  python3 pipeline/render/cloud_render.py fetch --run {st["tag"]} --work {work}']
             path_log(work, path='cloud', result='fetch-failed', run=st['tag'], job=jid, local_command=st.get('local_command', ''))
 
-        rec['bad'] = len(probs); rec['fetched'] = not probs; bad += len(probs); save_state(work, st)
+        rec['bad'] = len(probs); rec['bad_keys'] = bkeys; rec['fetched'] = (not probs) or bool(bkeys);      # a wrong chunk closes the run: those keys go back to be filmed again (pass 2 N3); a download error stays open
+        bad += len(probs); save_state(work, st)
         for m in probs: print(m)
         rf = work / f'_cloud/result_{k}.json'
         if mins and ok and rf.exists():       # measured, never assumed: shoot seconds per frame, and the setup (pip, apt, download, upload) as the rest of the running time
@@ -293,12 +306,17 @@ def launch(api, st, work, k, timeout_scheduling=SCHED_TIMEOUT):
 def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=False, wait=True, api=None, keep=None):
     import jobids
     video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); api = api or _api()
-    plan, keep = todo(video, work, paras) if keep is None else ([], keep)
+    keep_arg = keep; plan, keep = todo(video, work, paras) if keep is None else ([], keep)
     if not keep: print('nothing to film (every chunk is cached)'); return 0
     open_st = open_run(work, {c['key'] for c in keep})
     if open_st:      # chunks already running or finished but not fetched: resume that run, never pay for them twice (review 1)
-        print(f"run {open_st['tag']} already holds these chunks and is not settled: continuing it, nothing new is launched")
-        return resume_open(api, work, open_st, wait)
+        print(f"run {open_st['tag']} already holds some of these chunks and is not settled: continuing it, nothing is paid for twice")
+        rc = resume_open(api, work, open_st, wait)
+        if rc not in (0, 3): return rc      # 3 = the open run is still running: the chunks it does not hold are launched beside it
+        held = {c['key'] for j in open_st['jobs'] for c in j} - {x for m in open_st['jobs_meta'] for x in m.get('bad_keys', [])}
+        pool = todo(video, work, paras)[1] if keep_arg is None else [c for c in keep_arg if not (work / 'chunks' / f"{c['key']}.mp4").exists()]
+        keep = [c for c in pool if c['key'] not in held]      # the chunks no open run held are launched now (pass 2 N5)
+        if not keep: return rc
     n = min(n, int(settings().get('cloud_jobs_max', 8)))      # ops/engine.json cloud_jobs_max
     jobs = split(keep, n); price = price_of(flavor, api); est, mins, basis = estimate(jobs, flavor, price); tos = timeouts(mins)
     if timeout: tos = [min(t, int(timeout)) for t in tos]
@@ -313,37 +331,60 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
               join_command=f'python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path cloud')
     save_state(work, st)                                          # the intent BEFORE any upload or launch
     for k, j in enumerate(jobs): cost_row(f'{tag}_{k} ESTIMATE (cloud render, {len(j)} chunks, {flavor})', est=round(est / len(jobs), 4), branch=st['branch'], tooling=tooling)
-    api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True)
-    tmp = pathlib.Path(tempfile.mkdtemp())
-    api.upload_file(path_or_fileobj=json.dumps({'jobs': jobs, 'commit': git('rev-parse', '--short', 'HEAD')}).encode(), path_in_repo=f'cloud/{tag}/jobspec.json', repo_id=REPO, repo_type='dataset')
-    for k, j in enumerate(jobs):
-        t = bundle(work, j, tmp / f'work_{k}.tar'); mb = t.stat().st_size / 1e6
-        api.upload_file(path_or_fileobj=str(t), path_in_repo=f'cloud/{tag}/work_{k}.tar', repo_id=REPO, repo_type='dataset'); t.unlink(); print(f'job {k}: sent {mb:.1f} MB for {len(j)} chunks')
-    for k in range(len(jobs)):
-        job = launch(api, st, work, k); st['job_ids'].append(job.id); save_state(work, st); print('launched', k, job.id)
+    st['uploaded'] = []; st['spec_up'] = False; save_state(work, st)
+    launch_all(api, work, st)
     if not wait: return 3
     return finish(api, work, st)
+
+
+def ensure_uploaded(api, work, st, k):
+    """the jobspec and job k's bundle are on the hub (confirmed by upload_file returning) BEFORE job k is launched; a crash during uploads leads to a re-upload here, never to a job without its bundle (pass 2 N4)"""
+    work = pathlib.Path(work); api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True); tag = st['tag']
+    if not st.get('spec_up'):
+        api.upload_file(path_or_fileobj=json.dumps({'jobs': st['jobs'], 'commit': git('rev-parse', '--short', 'HEAD')}).encode(), path_in_repo=f'cloud/{tag}/jobspec.json', repo_id=REPO, repo_type='dataset')
+        st['spec_up'] = True; save_state(work, st)
+    if k not in st.setdefault('uploaded', []):
+        tmp = pathlib.Path(tempfile.mkdtemp()); t = bundle(work, st['jobs'][k], tmp / f'work_{k}.tar'); mb = t.stat().st_size / 1e6
+        api.upload_file(path_or_fileobj=str(t), path_in_repo=f'cloud/{tag}/work_{k}.tar', repo_id=REPO, repo_type='dataset'); t.unlink()
+        st['uploaded'].append(k); save_state(work, st); print(f"job {k}: sent {mb:.1f} MB for {len(st['jobs'][k])} chunks")
+
+
+def launch_all(api, work, st):
+    """launch every job of the run that has no job yet (found by labels first), each only after its own upload is confirmed"""
+    have = {j.labels.get('k'): j.id for j in api.list_jobs(labels={'ys_run': st['tag']})}
+    ids = []
+    for k in range(len(st['jobs'])):
+        if len(st['job_ids']) > k: ids.append(st['job_ids'][k]); continue
+        if str(k) in have: ids.append(have[str(k)]); continue
+        ensure_uploaded(api, work, st, k); job = launch(api, st, work, k); ids.append(job.id); st['job_ids'] = ids + st['job_ids'][len(ids):]; save_state(work, st); print('launched', k, job.id)
+    st['job_ids'] = ids; save_state(work, st)
 
 
 def open_run(work, keys):
     """a saved run that is not settled and holds any of these chunk keys -> its state, else None"""
     for tag, st in (load_state(work) or {}).items():
-        mine = {c['key'] for j in st['jobs'] for c in j}
+        bad = {x for m in st['jobs_meta'] for x in m.get('bad_keys', [])}; mine = {c['key'] for j in st['jobs'] for c in j} - bad
         if mine & set(keys) and (len(st['job_ids']) < len(st['jobs']) or any((not m.get('settled')) or (m.get('stage') == 'COMPLETED' and not m.get('fetched')) for m in st['jobs_meta'])): return st
     return None
 
 
 def resume_open(api, work, st, wait=True):
-    """launch only the jobs of this run that were never launched (found by labels), then wait one slice and settle."""
+    """launch only the jobs of this run that were never launched (found by labels; bundles re-uploaded if a crash left them out), then wait one slice and settle."""
     if len(st['job_ids']) < len(st['jobs']):
-        have = {j.labels.get('k'): j.id for j in api.list_jobs(labels={'ys_run': st['tag']})}
-        st['job_ids'] = [have[str(k)] if str(k) in have else launch(api, st, work, k).id for k in range(len(st['jobs']))]; save_state(work, st)
+        ok, lines = guard(st['estimate'], st['worst'], len(st['jobs']), st.get('tooling', False)); print('\n'.join(lines))
+        if not ok: return 2
+        launch_all(api, work, st)
     return finish(api, work, st) if wait else 3
 
 
 def finish(api, work, st, tooling=None, slice_s=540):
     stages = poll(api, st['tag'], st['job_ids'], slice_s)
     rc = settle(api, work, st, stages, tooling)
+    if rc == 3:
+        t0 = datetime.datetime.strptime(st['created'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc); limit = (max(st['timeouts']) + SCHED_TIMEOUT) * ATTEMPTS + 600
+        if (datetime.datetime.now(datetime.timezone.utc) - t0).total_seconds() > limit:      # a run that cannot still be inside its own timeouts is stopped, not waited for for ever (pass 2 N11)
+            print(f"STOPPED: run {st['tag']} has outlived its timeouts ({limit // 60} min) and is still not finished; cancel it: python3 pipeline/render/cloud_render.py cancel --run {st['tag']} --work {work}")
+            path_log(work, path='cloud', result='wait-limit', run=st['tag'], local_command=st.get('local_command', '')); return 1
     if rc == 3: print(f"still running: python3 pipeline/render/cloud_render.py status --run {st['tag']} --work {work}")
     return rc
 
