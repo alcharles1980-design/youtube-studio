@@ -35,15 +35,15 @@ def archive_link_problem(pack_py=None):
     return None if "visuals/archive" in t[t.index('def make_copy'):t.index('def run(')] else 'ARCHIVE-LINK: pictures_pack.make_copy does not link visuals/archive into the check copy'
 
 
-def gate(video, work=None, run_checks=None):
-    """-> (ok, lines). run_checks: [(label, fn(video) -> (fails, warns, info))] (a test replaces them)."""
+def gate(video, work=None, run_checks=None, real=None):
+    """-> (ok, lines). real: the real video folder when `video` is a check copy (zz-<folder>-pics): strict scope and spend are read from the real folder (review 5). run_checks: [(label, fn(video) -> (fails, warns, info))] (a test replaces them)."""
     import imagery_plan
-    video = pathlib.Path(video); strict = imagery_plan.r18_video(video) or imagery_plan.r19_video(video); lines, bad = [], False
+    video = pathlib.Path(video); real = pathlib.Path(real) if real else video; strict = imagery_plan.r18_video(real) or imagery_plan.r19_video(real); lines, bad = [], False
     t0 = time.time()
     for label, fn in (run_checks if run_checks is not None else checks()):
         try:
-            r = fn(video); f, w, i = r if len(r) == 3 else (r[0], r[1], '')
-        except Exception as e: f, w, i = [], [f'{label}: could not run ({type(e).__name__}: {str(e)[:100]})'], f'{label}: skipped'
+            r = fn(real if label == 'SPEND' else video); f, w, i = r if len(r) == 3 else (r[0], r[1], '')
+        except Exception as e: f, w, i = ([f'{label}: could not run ({type(e).__name__}: {str(e)[:100]})'] if strict else []), ([] if strict else [f'{label}: could not run ({type(e).__name__}: {str(e)[:100]})']), f'{label}: skipped'      # a strict check that crashes FAILs (review 19)
         verdict = 'FAIL' if f and strict else 'WARN' if (f or w) else 'PASS'
         bad |= verdict == 'FAIL'
         lines.append(f'{label:9} {verdict} ({len(f)} finding(s)): ' + ((f or w or [i])[0][:170]))

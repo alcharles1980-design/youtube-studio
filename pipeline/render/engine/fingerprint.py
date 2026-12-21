@@ -45,7 +45,8 @@ def beat_images(beats, paras, i):
 def data_parts(html):
     """FACE and LOGO text (inside the data block the template hash cuts out)."""
     m = re.search(r', FACE=(.*?), LOGO=(.*?); ?window\.TOTAL=', html, re.S)
-    return (hashlib.sha256(m.group(1).encode()).hexdigest()[:16], hashlib.sha256(m.group(2).encode()).hexdigest()[:16]) if m else ('', '')
+    if not m: raise ValueError('fingerprint: the page has no FACE / LOGO data block (the template changed?): chunk keys would drop them')
+    return hashlib.sha256(m.group(1).encode()).hexdigest()[:16], hashlib.sha256(m.group(2).encode()).hexdigest()[:16]
 
 
 def picture_dir(page, bgdir=None):
@@ -70,6 +71,48 @@ def fonts_dir(page):
     return d if d.is_dir() else ROOT / 'env/fonts'
 
 
+_ENV = {}
+_FF = []
+
+
+def ffmpeg_version():
+    import subprocess
+    if not _FF:
+        try: _FF.append(subprocess.run(['ffmpeg', '-version'], capture_output=True, text=True).stdout.split('\n')[0][:60])
+        except OSError: _FF.append('no ffmpeg')
+    return _FF[0]
+
+
+def render_python():
+    """the python that films: env YS_RENDER_PYTHON, else ~/.venvs/render/bin/python (scripts/setup_render_env.sh); None when missing."""
+    p = pathlib.Path(os.environ.get('YS_RENDER_PYTHON') or pathlib.Path.home() / '.venvs/render/bin/python')
+    return str(p) if p.exists() else None
+
+
+def env_actual(py=None):
+    """-> {'playwright': version, 'chromium': the browser revision playwright pins} of the render python, or {'playwright': 'unavailable'}. Part of every chunk key (review 5)."""
+    import subprocess
+    py = py or render_python()
+    if not py: return {'playwright': 'unavailable'}
+    if py not in _ENV:
+        code = ("import importlib.metadata as m, json, pathlib, playwright; b=json.load(open(pathlib.Path(playwright.__file__).parent/'driver/package/browsers.json'))['browsers']; "
+                "print(json.dumps(dict(playwright=m.version('playwright'), chromium=[x.get('revision') for x in b if x['name']=='chromium-headless-shell'][0] if any(x['name']=='chromium-headless-shell' for x in b) else [x.get('revision') for x in b if x['name']=='chromium'][0])))")
+        r = subprocess.run([py, '-c', code], capture_output=True, text=True)
+        try: _ENV[py] = json.loads(r.stdout)
+        except ValueError: _ENV[py] = {'playwright': 'unreadable'}
+    return _ENV[py]
+
+
+def require_render_env():
+    """-> the python to film with, or exit with a clear message: missing venv or a playwright that is not the one render_env.json names (review 5; never a quiet fallback).
+    Only a draft (YS_DRAFT) may go on with another version, with a warning."""
+    want = json.loads((HERE / 'render_env.json').read_text())['playwright']; py = render_python(); got = env_actual(py)['playwright']
+    if py and got == want: return py
+    msg = f"RENDER-ENV: filming needs playwright {want} (render_env.json); {'no render python found' if not py else 'this one has ' + got}. Run: bash scripts/setup_render_env.sh"
+    if os.environ.get('YS_DRAFT') and py: print(msg + ' (a draft: going on with it)', flush=True); return py
+    raise SystemExit(msg)
+
+
 def globals_fingerprint(page):
     """what every chunk of this page shares: noise, fonts, shoot.py, render_env.json, FACE, LOGO."""
     page = pathlib.Path(page); g = {}
@@ -77,5 +120,5 @@ def globals_fingerprint(page):
     fd = fonts_dir(page); g['fonts'] = sorted((f.name, file_hash(f)) for f in fd.glob('*') if f.is_file()) if fd.is_dir() else []
     g['shoot'] = file_hash(HERE / 'shoot.py')
     env = HERE / 'render_env.json'; g['env'] = file_hash(env) if env.exists() else ''
-    g['face_logo'] = data_parts(page.read_text())
+    g['face_logo'] = data_parts(page.read_text()); g['render_env'] = env_actual(); g['ffmpeg'] = ffmpeg_version()
     return g

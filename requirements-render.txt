@@ -1,0 +1,5 @@
+# The render environment (PILOT_LESSONS 213; 21 Dec 2026). Built by scripts/setup_render_env.sh into ~/.venvs/render. The cloud job installs the same playwright pin on the image
+# mcr.microsoft.com/playwright/python:v1.66.1-noble. pipeline/render/engine/render_env.json names the version the chunk keys and the film step require.
+playwright==1.66.1
+pillow
+numpy

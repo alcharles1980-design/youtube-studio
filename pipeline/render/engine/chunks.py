@@ -97,12 +97,9 @@ def fit(src, n, dst):
     return dst
 
 def render_python():
-    """The python that films: env YS_RENDER_PYTHON, else ~/.venvs/render (playwright pinned to render_env.json, the cloud's version), else this python with a warning.
-    Cloud and local chunks of the same page differ by about 31 dB PSNR when the Chromium builds differ (measured 21 Dec 2026: 1.63 local vs 1.66.1 cloud); with the same pin: 40.6 dB."""
-    p = os.environ.get('YS_RENDER_PYTHON') or str(pathlib.Path.home() / '.venvs/render/bin/python')
-    if pathlib.Path(p).exists(): return p
-    print('RENDER-ENV WARNING: ~/.venvs/render (playwright pinned in render_env.json) is missing: filming with this python; chunks may differ slightly from cloud chunks', flush=True)
-    return sys.executable
+    """The python that films, or exit with a clear message (fingerprint.require_render_env): ~/.venvs/render with the playwright pinned in render_env.json. Never a quiet fallback.
+    Measured 21 Dec 2026: chunks of 1.63 and 1.66.1 differ by about 31 dB PSNR; with the same pin 40.6 dB."""
+    return fingerprint.require_render_env()
 
 def film_workers(avail_mb=None, peak_mb=None):
     """How many chunks to film at once (PILOT_LESSONS 206): env YS_FILM_WORKERS, else min(2, MemAvailable // the measured peak of one film process), at least 1.

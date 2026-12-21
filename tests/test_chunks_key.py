@@ -118,6 +118,35 @@ def test_draft_mode_in_key():
     finally: del os.environ['YS_DRAFT']
 
 
+def test_actual_playwright_and_chromium_are_in_the_key():
+    B, P = paras(); w = tempfile.mkdtemp(); k0 = keys(B, P, work=w); old = fingerprint.env_actual
+    try:
+        fingerprint.env_actual = lambda py=None: {'playwright': '1.63.0', 'chromium': '1200'}; assert keys(B, P, work=w) != k0, 'another Playwright must not share a cache with the pinned one'
+    finally: fingerprint.env_actual = old
+
+def test_missing_or_wrong_render_python_fails_clearly_never_falls_back():
+    import os; old = os.environ.get('YS_RENDER_PYTHON'); oe = fingerprint.env_actual; orp = fingerprint.render_python
+    try:
+        fingerprint.render_python = lambda: None
+        try: fingerprint.require_render_env()
+        except SystemExit as e: assert 'setup_render_env.sh' in str(e) and 'no render python' in str(e)
+        else: assert False, 'a missing render python must stop the film'
+        fingerprint.render_python = lambda: '/x/py'; fingerprint.env_actual = lambda py=None: {'playwright': '1.63.0'}
+        try: fingerprint.require_render_env()
+        except SystemExit as e: assert '1.63.0' in str(e) and '1.66.1' in str(e)
+        else: assert False, 'a wrong playwright must stop the film'
+        os.environ['YS_DRAFT'] = 'dsf'; assert fingerprint.require_render_env() == '/x/py', 'only a draft may go on'
+    finally:
+        fingerprint.env_actual = oe; fingerprint.render_python = orp; os.environ.pop('YS_DRAFT', None)
+
+def test_page_without_face_logo_block_raises():
+    try: fingerprint.data_parts('no data block here')
+    except ValueError: pass
+    else: assert False
+
+def test_setup_script_and_requirements_exist():
+    r = pathlib.Path(__file__).resolve().parent.parent; assert 'playwright==1.66.1' in (r / 'requirements-render.txt').read_text() and (r / 'scripts/setup_render_env.sh').exists()
+
 if __name__ == '__main__':
     # tests/check_repo.py runs every test file as a script (19 Dec 2026: this file had no runner, so it passed without running)
     fails = []

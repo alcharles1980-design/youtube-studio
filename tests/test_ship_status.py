@@ -40,6 +40,10 @@ def test_merged_but_main_run_not_started_is_missing_not_pending():
 def test_red_main_after_green_pr():
     rs = [run(7, 'pull_request', 'completed', 'success'), run(9, 'push', 'completed', 'failure')]; assert verdict(rs, 'push').startswith('red 9')
 
+def test_only_success_is_green():
+    for c in ('startup_failure', 'stale', 'skipped', 'neutral', 'timed_out', 'action_required', None, 'weird'):
+        assert verdict([run(5, 'pull_request', 'completed', c)]).startswith('red 5'), c
+
 def test_ship_uses_the_filter():
     t = (ROOT / 'scripts/ship.sh').read_text(); assert 'ship_state.jq' in t and 'workflow_runs[]? | select(.name == $n)] as $r' not in t
 

@@ -230,7 +230,7 @@ def main(a):
     guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
     make_copy(p); _STEPS['work'] = work; work.mkdir(parents=True, exist_ok=True)
-    import plan_gate; _ok, _gl = plan_gate.gate(p['copy'])      # PILOT_LESSONS 207: the cheap checks BEFORE the long stills film
+    import plan_gate; _ok, _gl = plan_gate.gate(p['copy'], real=p['video'])      # PILOT_LESSONS 207: the cheap checks BEFORE the long stills film
     print('\n'.join(_gl), flush=True)
     if not _ok: sys.exit('PICTURES PACK: the plan gate failed (above); nothing was filmed. Fix the plan, then run the pack again.')
     est_notes = []

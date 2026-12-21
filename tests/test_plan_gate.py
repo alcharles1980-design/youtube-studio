@@ -24,6 +24,17 @@ def test_a_check_that_cannot_run_is_a_warn_not_a_pass():
     def boom(v): raise RuntimeError('no embeddings')
     ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('SCENES', boom)]); assert 'WARN' in lines[0] and 'could not run' in lines[0], lines
 
+def test_copy_is_judged_in_the_real_folders_scope():
+    steps = [dict(p=1, images=['a']), dict(p=2, images=['a'])]; chk = [('UNIQUE', lambda v: unique_images.analyse(steps))]
+    ok, lines = plan_gate.gate('content/zz-2026-12-22-test-video-pics', run_checks=chk, real='content/2026-12-22-test-video')
+    assert not ok and 'FAIL' in lines[0], lines          # the real folder is dated 2026-12-22: strict
+    ok, lines = plan_gate.gate('content/zz-2026-12-22-test-video-pics', run_checks=chk)
+    assert ok, 'without the real folder the copy name is not dated: advisory (the bug the pack had)'
+
+def test_strict_check_that_crashes_fails():
+    def boom(v): raise RuntimeError('x')
+    ok, lines = plan_gate.gate('content/2026-12-22-test-video', run_checks=[('SCENES', boom)]); assert not ok and 'FAIL' in lines[0], lines
+
 def test_two_tuple_checks_are_read():
     ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('V', lambda v: ([], ['w']))]); assert 'WARN' in lines[0]
 
@@ -33,7 +44,7 @@ def test_pack_copy_links_archive():
     assert plan_gate.archive_link_problem(d), 'a pack that does not link archive must be reported'
 
 def test_wired_into_pack_and_render():
-    assert 'plan_gate.gate' in (ROOT / 'pipeline/qa/pictures_pack.py').read_text() and 'plan_gate.gate' in (ROOT / 'pipeline/render/engine/render_video.py').read_text()
+    assert "plan_gate.gate(p['copy'], real=p['video'])" in (ROOT / 'pipeline/qa/pictures_pack.py').read_text() and 'plan_gate.gate' in (ROOT / 'pipeline/render/engine/render_video.py').read_text()
 
 if __name__ == '__main__':
     fails = []
