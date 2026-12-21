@@ -56,6 +56,7 @@ py = sys.executable
 def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run(list(map(str, a)), check=True)
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 
+sys.path.insert(0, str(HERE)); import fonts; fonts.install(work)      # the hook page loads fonts/fonts.css from the work folder (PILOT_LESSONS 205)
 run(py, video / 'visuals/hook_page.py', video, work)
 body_built = not ('--opening' in sys.argv and not (video / 'voice/sentences.json').exists())      # an opening test can come before the body voice
 if body_built and '--opening' in sys.argv:       # for the opening test a body page that will not build (spec and voice disagree) is no reason to lose the hook test

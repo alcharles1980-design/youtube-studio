@@ -1,0 +1,71 @@
+"""No page loads a font from the network; the bundled fonts cover every glyph the templates draw (PILOT_LESSONS 205).
+(a) static: no fonts.googleapis / fonts.gstatic / http @font-face in pipeline/, content/*/visuals/, env/ (brand.py thumbnails are a named exception);
+(b) runtime (skipped without Chromium): a page that links fonts/fonts.css loads Anton and Inter 800 with every non-file request blocked;
+(c) glyph coverage: every non-ASCII character in the page template and hook pages is in the bundled fonts' cmaps; so is every character of a built page given to check_page().
+Run: python3 tests/test_no_external_fonts.py"""
+import asyncio, glob, pathlib, re, sys, tempfile
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
+import fonts
+EXCEPTIONS = {'.claude/skills/capital-unwrapped-brand/scripts/brand.py'}      # thumbnails: made once, outside the render
+BAD = re.compile(r'fonts\.googleapis|fonts\.gstatic|@font-face[^}]*url\(\s*["\']?https?:', re.I)
+
+def test_static_no_external_fonts():
+    hits = []
+    for pat in ('pipeline/**/*.py', 'pipeline/**/*.html', 'pipeline/**/*.css', 'content/*/visuals/**/*.py', 'content/_template/visuals/**/*.py', 'env/**/*.css'):
+        for f in ROOT.glob(pat):
+            if str(f.relative_to(ROOT)) in EXCEPTIONS or f.name == 'test_no_external_fonts.py': continue
+            if BAD.search(f.read_text(errors='ignore')): hits.append(str(f.relative_to(ROOT)))
+    assert not hits, f'a page loads a font from the network: {hits}; link fonts/fonts.css instead'
+
+def test_pages_link_the_bundled_css():
+    for p in ['pipeline/render/engine/page_tmpl.html', 'content/_template/visuals/hook_page.py', 'pipeline/render/buffett_hook/page.py'] + sorted(glob.glob(str(ROOT / 'content/*/visuals/hook_page.py'))):
+        t = (ROOT / p if not pathlib.Path(p).is_absolute() else pathlib.Path(p)).read_text()
+        assert 'fonts/fonts.css' in t, f'{p} does not link fonts/fonts.css'
+
+def covered():
+    from fontTools.ttLib import TTFont
+    c = set()
+    for f in (ROOT / 'env/fonts').glob('*'):
+        if f.suffix.lower() in ('.ttf', '.otf'): c |= set(TTFont(f).getBestCmap())
+    return c
+
+def check_page(text):
+    """-> characters in `text` that no bundled font draws (a system font would draw them differently on another machine)."""
+    c = covered(); return sorted({ch for ch in text if ord(ch) > 32 and ch.isprintable() and ord(ch) not in c})
+
+def test_glyph_coverage_of_templates():
+    for p in ['pipeline/render/engine/page_tmpl.html', 'content/_template/visuals/hook_page.py', 'pipeline/render/buffett_hook/page.py'] + sorted(str(f.relative_to(ROOT)) for f in ROOT.glob('content/*/visuals/hook_page.py')):
+        miss = check_page((ROOT / p).read_text()); assert not miss, f'{p}: no bundled font has {miss}: bundle an OFL fallback (e.g. Noto Sans Symbols 2) as the last family'
+    assert '\u2192' in ''.join(map(chr, covered())) and '\u25cf' in ''.join(map(chr, covered())), 'arrow and bullet must be covered'
+
+def test_licences_and_hashes_recorded():
+    for n in ('OFL-Anton.txt', 'OFL-Inter.txt', 'fonts.css'): assert (ROOT / 'env/fonts' / n).exists(), n
+    import json; env = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text()); assert env['fonts'] == fonts.hashes(), 'render_env.json font hashes are out of date: run the snippet in fonts.py'
+
+def test_runtime_fonts_load_offline():
+    try: from playwright.async_api import async_playwright
+    except ImportError: print('skip runtime: no playwright'); return
+    w = pathlib.Path(tempfile.mkdtemp()); fonts.install(w)
+    (w / 'p.html').write_text('<html><head><link href="fonts/fonts.css" rel="stylesheet"></head><body><p style="font:800 40px Inter">Inter \u2192 \u25cf</p><p style="font:400 40px Anton">ANTON</p></body></html>')
+    async def go():
+        async with async_playwright() as p:
+            try: b = await p.chromium.launch()
+            except Exception as e: print('skip runtime: no Chromium', str(e)[:60]); return None
+            pg = await b.new_page(); blocked = []
+            async def route(r):
+                if r.request.url.startswith('file:'): await r.continue_()
+                else: blocked.append(r.request.url); await r.abort()
+            await pg.route('**/*', route); await pg.goto((w / 'p.html').as_uri()); await pg.evaluate('document.fonts.ready')
+            ok = await pg.evaluate("Promise.all([document.fonts.load('800 40px Inter'), document.fonts.load('40px Anton')]).then(a=>a.every(x=>x.length>0))")
+            await b.close(); return ok, blocked
+    r = asyncio.run(go())
+    if r: assert r[0] and not r[1], f'fonts loaded={r[0]}, network requests blocked={r[1]}'
+
+if __name__ == '__main__':
+    fails = []
+    for n, f in sorted(globals().items()):
+        if n.startswith('test_') and callable(f):
+            try: f()
+            except AssertionError as e: fails.append(f'{n}: {e}')
+    print('\n'.join(fails) if fails else 'no external fonts test: all good'); sys.exit(1 if fails else 0)

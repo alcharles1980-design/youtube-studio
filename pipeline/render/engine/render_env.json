@@ -1,0 +1,16 @@
+{
+ "_note": "What every render must run on (PILOT_LESSONS 204/205, 21 Dec 2026). Part of every chunk key: a change re-films. The cloud job writes the versions it really ran with to env.json and env_check compares.",
+ "playwright": "1.66.1",
+ "chromium": "playwright 1.66.1 bundled build (the cloud image mcr.microsoft.com/playwright/python:v1.66.1-noble)",
+ "ffmpeg": "apt ffmpeg of ubuntu noble (recorded per job in env.json)",
+ "fonts": {
+  "Anton-Regular.ttf": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+  "Inter-Bold.otf": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",
+  "Inter-ExtraBold.otf": "2012ceaf1470372c415f95c00495a1ad1ebdcd1cd6a6225808f011d459a9b12a",
+  "Inter-Medium.otf": "1e65171fccd6f445b7742728454620ec2867356c849af78e71bf2c4f0e3d97ba",
+  "Inter-SemiBold.otf": "bd68706b7bf8b3c580ae57685a2116bb1704b3a9998309ccfec7cd486f8a593e",
+  "OFL-Anton.txt": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+  "OFL-Inter.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+  "fonts.css": "ad9bdb8367381142fef2f1aeaace9bed46568dd42a3776fe70cdfeb9eccdfa89"
+ }
+}

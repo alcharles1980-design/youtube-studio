@@ -98,6 +98,7 @@ bgm_ids = {o['img'] for b in beats for o in b['add'] if o.get('k') == 'bgm'}
 nope = sorted(named - have)
 assert not nope, f'pictures missing (visuals/backgrounds or visuals/archive): {nope}'
 prep_backgrounds(video, work, only=used - bgm_ids)
+import fonts; fonts.install(work)      # the bundled fonts (OFL) beside the page: no page loads a font from the network (PILOT_LESSONS 205)
 if bgm_ids:
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'imagery')); import depth_motion
     made = set(depth_motion.build(video, work / 'bg', sorted(bgm_ids)))

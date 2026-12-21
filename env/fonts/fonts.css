@@ -1,0 +1,7 @@
+/* Bundled fonts (21 Dec 2026, PILOT_LESSONS 205). Anton: SIL Open Font License 1.1 (OFL-Anton.txt). Inter 4.0: SIL OFL 1.1 (OFL-Inter.txt).
+   Every page loads these by relative path (fonts/fonts.css); no page loads a font from the network, so local and cloud renders draw the same glyphs. */
+@font-face{font-family:Anton;font-style:normal;font-weight:400;src:url(Anton-Regular.ttf) format("truetype")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;src:url(Inter-Medium.otf) format("opentype")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;src:url(Inter-SemiBold.otf) format("opentype")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;src:url(Inter-Bold.otf) format("opentype")}
+@font-face{font-family:Inter;font-style:normal;font-weight:800;src:url(Inter-ExtraBold.otf) format("opentype")}
