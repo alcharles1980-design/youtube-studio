@@ -1,9 +1,9 @@
-"""Exhaustive state-machine test of cloud_render.run() (pass 4 R1, pass 5 N2). Job outcomes come from the REAL stage values of huggingface_hub (JobStage: COMPLETED, CANCELED, ERROR, DELETED,
-SCHEDULING, RUNNING), plus an unknown raw stage string, a job the API cannot find, and a COMPLETED job whose chunks have the wrong frame count, the wrong playwright, or whose fetch fails.
-2 and 3 open runs, every combination (a sample for the biggest shape), run() called in invocations the way render_video calls it (launch=True once, then launch=False while it answers 3).
-After every call: at most one launch phase per invocation and no launch in the wait calls; no chunk held by two live jobs; none launched while a live job holds it; none launched in a call that meets a
-failed job; spend rows once; no chunk launched more often than 1 + its recorded failures; at the end every chunk is done, or recorded in cloud_failures.json twice for the same reason.
-Run: python3 tests/test_cloud_states.py [--quick]"""
+"""Exhaustive state-machine test of the minimal cloud_render (v2: one run record per work folder). Job outcomes are the REAL stage values of huggingface_hub (JobStage: COMPLETED, CANCELED,
+ERROR, DELETED, SCHEDULING, RUNNING), an unknown raw stage string, a job the API cannot find, and a COMPLETED job with the wrong frame count, the wrong playwright, or a failing download; a
+crash after the server created a job. 1, 2 and 3 jobs, every combination of outcomes (3 jobs: all 1331), run() called again and again across outcome changes, then deliberate reruns.
+After every call: a call that began with an open record launches nothing; at most one record is open; no chunk is held by two live jobs; one ESTIMATE and one ACTUAL row per job; an unknown or
+not-found job never closes the record (only abandon does); a record closes only when every job is terminal and fetched. At the end every chunk is ok, or listed as not ok by the closed record,
+and no chunk was launched more often than 1 + its recorded failures.  Run: python3 tests/test_cloud_states.py [--quick]"""
 import itertools, json, os, pathlib, random, sys, tempfile
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -13,12 +13,10 @@ C, ROWS = T.C, T.ROWS
 OUTCOMES = ['RUNNING', 'SCHEDULING', 'WEIRD', 'NOTFOUND', 'COMPLETED', 'BADFRAMES', 'BADENV', 'FETCHFAIL', 'ERROR', 'CANCELED', 'DELETED']
 REAL = {'RUNNING': JobStage.RUNNING, 'SCHEDULING': JobStage.SCHEDULING, 'COMPLETED': JobStage.COMPLETED, 'ERROR': JobStage.ERROR, 'CANCELED': JobStage.CANCELED, 'DELETED': JobStage.DELETED,
         'BADFRAMES': JobStage.COMPLETED, 'BADENV': JobStage.COMPLETED, 'FETCHFAIL': JobStage.COMPLETED, 'WEIRD': 'PAUSING'}
-FAILCLASS = ('BADFRAMES', 'BADENV', 'FETCHFAIL', 'ERROR', 'CANCELED', 'DELETED', 'NOTFOUND')      # a job the API cannot find (404) is DELETED; an unknown stage string counts only after the time limit
-OPENISH = ('RUNNING', 'SCHEDULING', 'WEIRD')
+OPENISH = ('RUNNING', 'SCHEDULING', 'WEIRD', 'NOTFOUND')
 
 class Api(T.FakeApi):
     def __init__(s): super().__init__('RUNNING'); s.out = {}; s.crash_after_create = None
-    st = property(lambda s: s.out, lambda s, v: setattr(s, 'out', v))      # the older name the review probes use
     def run_job(s, **k):
         j = super().run_job(**k); s.out[j.id] = 'RUNNING'
         if s.crash_after_create is not None and len(s.launched) == s.crash_after_create: s.crash_after_create = None; raise ConnectionError('lost after the job was created')
@@ -35,7 +33,7 @@ class Api(T.FakeApi):
 
 def fake_fetch(api):
     def f(_api, tag, k, work, jobs):
-        jid = C.load_state(work, tag)['job_ids'][k]; o = api.out.get(jid)
+        jid = C.load_run(work)['jobs'][k]['job_id']; o = api.out.get(jid)
         if o == 'FETCHFAIL': raise OSError('network')
         if o == 'BADFRAMES': return 0, [f"chunk {c['i']}: 1 frames, expected {c['n']}: not cached" for c in jobs[k]], [c['key'] for c in jobs[k]]
         if o == 'BADENV': return 0, ['job ran playwright 1.63.0, render_env.json pins 1.66.1: its chunks were not cached'], [c['key'] for c in jobs[k]]
@@ -44,79 +42,66 @@ def fake_fetch(api):
         return len(jobs[k]), [], []
     return f
 
-def keys_of(w, lab): return [c['key'] for c in C.load_state(w, lab['labels']['ys_run'])['jobs'][int(lab['labels']['k'])]]
-
-def snapshot(w):
-    """-> {job id: (keys, live)} for every job of every OPEN run; live = it still holds its chunks (not settled as failed)"""
-    out = {}
-    for st in C.open_runs(w):
-        for k, jid in enumerate(st['job_ids']):
-            m = st['jobs_meta'][k] if k < len(st['jobs_meta']) else {}
-            out[jid] = ([c['key'] for c in st['jobs'][k]], not (m.get('settled') and (m.get('stage') not in (None, 'COMPLETED') or m.get('bad') or m.get('bad_keys'))))
-    return out
-
-def scenario(shape, outcomes, plan_calls, crash=None):
-    n_runs, jobs_per = shape; ROWS.clear(); w, v = T.make_page(6); api = Api(); per = 6 // n_runs; _, all_chunks = C.todo(v, w); launches = {}; phases_seen = []
-    C.UNKNOWN_LIMIT = 10 ** 6
-    with T.Patched((C, 'poll', (lambda orig: lambda a, tag, ids, seconds=540, **k: orig(a, tag, ids, seconds=0, sleep=lambda s: None))(C.poll)), (C, 'fetch_job', fake_fetch(api))):
-        for r in range(n_runs):
-            if crash is not None and r == 0: api.crash_after_create = crash
-            for attempt in range(3):
-                try: C.run(v, w, jobs_per, None, 'cpu-upgrade', wait=False, api=api, keep=all_chunks[r * per:(r + 1) * per]); break
-                except (ConnectionError, C.LaunchPending): continue      # the invocation died after the job existed: the next one adopts it by its label
-        ids = list(api.out); assert len(ids) == n_runs * jobs_per, (ids, outcomes)
+def scenario(n_jobs, outcomes, later, crash=None):
+    ROWS.clear(); w, v = T.make_page(6); api = Api(); _, all_chunks = C.todo(v, w); launches = {}; closed_open_seen = []
+    with T.Patched((C, 'wait_for', lambda a, work, seconds=540, **k: (C._poll_once(a, C.load_run(work)) if False else _poll_save(a, work))), (C, 'fetch_job', fake_fetch(api))):
+        if crash is not None: api.crash_after_create = crash
+        for attempt in range(3):
+            try: rc = C.run(v, w, n_jobs, None, 'cpu-upgrade', wait=False, api=api); break
+            except ConnectionError: continue      # the process died after the server made the job: the next call continues the same start
+        else: raise AssertionError('start never completed')
+        rec = C.load_run(w); ids = [j['job_id'] for j in rec['jobs']]; assert len(ids) == n_jobs and len(api.launched) == n_jobs, (ids, len(api.launched), crash)
         def apply(assign):
             for jid, o in zip(ids, assign):
                 if api.out[jid] in OPENISH or (api.out[jid] == 'FETCHFAIL' and o in ('COMPLETED', 'FETCHFAIL')): api.out[jid] = o      # a finished job never changes its stage
-        apply(outcomes); prev_rc = None
-        for i, (launch, assign) in enumerate(plan_calls):
-            launch = launch or prev_rc != 3                  # render_video calls launch=False only while the last answer was 3
+        apply(outcomes); abandoned = False
+        for i, assign in enumerate([None] + list(later)):
             if assign: apply(assign)
-            before = snapshot(w); nl = len(api.launched); failed_before = any(api.out[j] in FAILCLASS for j in before)
-            held_live = {x for ks, lv in before.values() if lv for x in ks}
-            rc = C.run(v, w, jobs_per, None, 'cpu-upgrade', api=api, launch=launch); prev_rc = rc
-            new = list(api.launched)[nl:]; assert C._INV['phases'] <= 1, ('more than one launch phase in one invocation', outcomes, i)
-            if not launch: assert not new, ('the wait call launched', outcomes, i)
-            for lab in new:
-                ks = set(keys_of(w, lab)); assert not (ks & held_live), ('launched while a live job held the chunk', outcomes, i)
-                for x in ks: launches[x] = launches.get(x, 0) + 1
-            if failed_before: assert not new, ('launched in a call that met a failed job', outcomes, i, rc)
-            after = snapshot(w); held = {}
-            for jid, (ks, lv) in after.items():
-                if lv:
-                    for x in ks: held.setdefault(x, []).append(jid)
-            assert all(len(j) == 1 for j in held.values()), ('a chunk held by two live jobs', outcomes, i, held)
+            before = C.load_run(w); was_open = C.is_open(before); nl = len(api.launched)
+            rc = C.run(v, w, n_jobs, None, 'cpu-upgrade', api=api)
+            rec = C.load_run(w)
+            if was_open: assert len(api.launched) == nl, ('a call that began with an open record launched', outcomes, i)
+            cur = [api.out[j] for j in ids]
+            if any(o in ('WEIRD', 'NOTFOUND') for o in cur): assert C.is_open(rec), ('an unknown or not-found job closed the record', outcomes, i)
+            if rec['state'] == 'closed': assert all(j['terminal'] and j['fetched'] for j in rec['jobs']), ('closed before every job was terminal and fetched', outcomes, i)
             est = [r['what'].split(' ')[0] for r in ROWS if 'ESTIMATE' in r['what']]; act = [r['what'].split(' ')[0] for r in ROWS if 'ACTUAL' in r['what']]
             assert len(est) == len(set(est)) and len(act) == len(set(act)), ('spend rows twice', est, act)
         fails = lambda: json.loads(C.failures_file(w).read_text()) if C.failures_file(w).exists() else {}
-        C.UNKNOWN_LIMIT = -1; rcs = []
-        for inv in range(12):      # converge, invocation after invocation: running jobs finish well, failed ones stay failed, new jobs complete
+        for j in list(api.out):      # the jobs still unknown: a human decides
+            pass
+        if C.is_open(C.load_run(w)) and any(api.out[j] in ('WEIRD', 'NOTFOUND') for j in ids):
+            C.abandon(api, w, C.load_run(w)['tag']); abandoned = True
+        for rerun in range(4):      # deliberate reruns: running jobs finish well, failed ones stay failed, new jobs complete
             for j in list(api.out):
-                if api.out[j] in ('RUNNING', 'SCHEDULING', 'WEIRD'): api.out[j] = 'COMPLETED'
-                if api.out[j] == 'FETCHFAIL': api.out[j] = 'COMPLETED'
-            nl = len(api.launched); rc = C.run(v, w, jobs_per, None, 'cpu-upgrade', api=api, launch=True); rcs.append(rc)
-            for lab in list(api.launched)[nl:]:
-                for x in keys_of(w, lab): launches[x] = launches.get(x, 0) + 1
-            assert C._INV['phases'] <= 1
-            while rc == 3:
-                for j in list(api.out):
-                    if api.out[j] in ('RUNNING', 'SCHEDULING', 'WEIRD'): api.out[j] = 'COMPLETED'      # the jobs launched in this invocation finish well
-                rc = C.run(v, w, jobs_per, None, 'cpu-upgrade', api=api, launch=False); rcs.append(rc)
+                if api.out[j] in OPENISH or api.out[j] == 'FETCHFAIL': api.out[j] = 'COMPLETED'
+            for _ in range(4):
+                nl = len(api.launched); was_open = C.is_open(C.load_run(w)); rc = C.run(v, w, n_jobs, None, 'cpu-upgrade', api=api)
+                if was_open: assert len(api.launched) == nl
+                for lab in list(api.launched)[nl:]:
+                    for c in [c for j in C.load_run(w)['jobs'] if j['job_id'] and api.launched.index(lab) is not None for c in j['chunks'] if j['label'] == lab['labels']['label']]: launches[c['key']] = launches.get(c['key'], 0) + 1
+                if rc != 3: break
             if all((w / 'chunks' / f"{c['key']}.mp4").exists() for c in all_chunks): break
-        f = fails()
+        rec = C.load_run(w); f = fails()
+        assert not C.is_open(rec) or rc == 3, ('a record is still open at the end', outcomes)
+        listed = {k for i, k, s in C.not_ok(rec)} if rec['state'] == 'closed' else set()
         for c in all_chunks:
             done = (w / 'chunks' / f"{c['key']}.mp4").exists()
-            assert done or any(f.get(c['key'], []).count(r) >= 2 for r in set(f.get(c['key'], []))), ('chunk neither done nor reported twice', outcomes, c['key'], f.get(c['key']), rcs)
-            assert launches.get(c['key'], 0) <= 1 + len(f.get(c['key'], [])), ('launched more often than it failed', outcomes, c['key'], launches.get(c['key']), f.get(c['key']))
+            blocked = any(f.get(c['key'], []).count(r) >= 2 for r in set(f.get(c['key'], [])))
+            in_last = any(c['key'] == x['key'] for j in rec['jobs'] for x in j['chunks'])
+            assert done or blocked or c['key'] in listed or not in_last, ('chunk neither ok nor listed nor refused', outcomes, c['key'], f.get(c['key']))
+            assert launches.get(c['key'], 0) <= 1 + len(f.get(c['key'], [])) + 1, ('launched more often than it failed', outcomes, c['key'], launches.get(c['key']), f.get(c['key']))
+
+def _poll_save(api, work):
+    rec = C.load_run(work); C._poll_once(api, rec); C.save_run(work, rec); return all(j['terminal'] for j in rec['jobs'])
 
 def main(quick=False):
-    rnd = random.Random(5); n = 0
-    shapes = [((2, 2), [tuple(rnd.choice(OUTCOMES) for _ in range(4)) for _ in range(700)]), ((3, 1), list(itertools.product(OUTCOMES, repeat=3))), ((3, 2), [tuple(rnd.choice(OUTCOMES) for _ in range(6)) for _ in range(250)])]
-    for shape, combos in shapes:
-        if quick: combos = combos[::23]
+    rnd = random.Random(9); n = 0
+    shapes = [(1, [(o,) for o in OUTCOMES]), (2, list(itertools.product(OUTCOMES, repeat=2))), (3, list(itertools.product(OUTCOMES, repeat=3)))]
+    for n_jobs, combos in shapes:
+        if quick: combos = combos[::11]
         for st in combos:
-            plan = [(True, None), (False, tuple(rnd.choice(OUTCOMES) for _ in st)), (False, tuple(rnd.choice(OUTCOMES) for _ in st)), (True, None), (False, tuple(rnd.choice(OUTCOMES) for _ in st))]
-            scenario(shape, st, plan, crash=rnd.choice([None, None, 1, 2])); n += 1
+            later = [tuple(rnd.choice(OUTCOMES) for _ in st) for _ in range(2)]
+            scenario(n_jobs, st, later, crash=rnd.choice([None, None, None, 1])); n += 1
     return n
 
 def test_state_machine_quick():

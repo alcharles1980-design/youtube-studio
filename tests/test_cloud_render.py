@@ -1,5 +1,5 @@
-"""cloud_render.py with a fake Hugging Face API (PILOT_LESSONS 208): only the needed pictures are sent, the intent is saved and an ESTIMATE row written BEFORE launch, a restart resumes
-without a second launch, a short chunk is not cached, a failed job STOPS with the local command and never films locally, and the run limit is held on the estimate.
+"""cloud_render.py v2 (minimal, one run record) with a fake Hugging Face API: only the needed pictures are sent, the intent and an ESTIMATE row are written BEFORE launch, no second start while a record is open,
+wait never launches, fetch verifies, abandon is the only way out of an unknown stage, nothing relaunches by itself, a chunk that failed twice for the same reason is refused.
 Run: python3 tests/test_cloud_render.py"""
 import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
@@ -68,6 +68,9 @@ def fake_download(tmp_files):
         return tmp_files[path]
     return dl
 
+
+def _hf(tf): import huggingface_hub; return Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: tf))
+
 def test_bundle_holds_only_what_the_jobs_chunks_load():
     w, v = make_page(); plan = chunks.chunk_plan(w / 'page.html'); t = pathlib.Path(tempfile.mkdtemp()) / 'b.tar'
     C.bundle(w, [plan[0]], t); names = tarfile.open(t).getnames()
@@ -75,250 +78,149 @@ def test_bundle_holds_only_what_the_jobs_chunks_load():
     C.bundle(w, [plan[2]], t); names = tarfile.open(t).getnames()
     assert {'work/bg/deep_far.jpg', 'work/bg/deep_mid.webp', 'work/bg/deep_near.webp', 'work/bg/p2.jpg', 'work/bg/p1.jpg'} <= set(names) and 'work/bg/p3.jpg' not in names, names     # the paragraph before is drawn in the cross-fade
 
+
+def _api(stage='RUNNING'): return FakeApi(stage)
+
+def _rec(w): return C.load_run(w)
+
+def _start(w, v, api, n=2, **k): return C.run(v, w, n, None, 'cpu-upgrade', wait=False, api=api, **k)
+
+def _finish_all(api, stage='COMPLETED'):
+    api.stage = stage
+
 def test_intent_and_estimate_rows_before_launch_and_job_shape():
     ROWS.clear(); w, v = make_page(); api = FakeApi(); seen = {}
     orig = api.run_job
     def run_job(**k):
-        seen['intent'] = json.loads(C.state_file(w).read_text()); seen['rows'] = [r['what'] for r in ROWS]; return orig(**k)
+        seen['intent'] = _rec(w); seen['rows'] = [r['what'] for r in ROWS]; return orig(**k)
     api.run_job = run_job
-    rc = C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api)
-    assert rc == 3 and seen['intent'] and seen['rows'][0].endswith('ESTIMATE (cloud render, 2 chunks, cpu-upgrade)') or 'ESTIMATE' in seen['rows'][0], seen
-    k = api.last; assert k['attempts'] == 2 and k['scheduling_timeout'] == 300 and k['labels']['ys_run'] and 'HF_TOKEN' in k['secrets'] and k['command'][0] == 'python', k.keys()
-    assert 'hf download' not in C.JOB_PY and "huggingface_hub import" in C.JOB_PY, 'the job must use the Python API, not the hf command'
-    tags = {u[0].split('/')[1] for u in api.uploads}; assert len(tags) == 1 and list(tags)[0].count('-') >= 3
+    rc = _start(w, v, api)
+    assert rc == 3 and seen['intent']['state'] == 'open' and 'ESTIMATE' in seen['rows'][0], seen
+    assert all(j['label'] for j in _rec(w)['jobs']) and len({j['label'] for j in _rec(w)['jobs']}) == 2
+    k = api.last; assert k['attempts'] == 2 and k['scheduling_timeout'] == 300 and k['labels']['ys_run'] and k['labels']['label'] and 'HF_TOKEN' in k['secrets'] and k['command'][0] == 'python', k.keys()
+    assert 'hf download' not in C.JOB_PY and "huggingface_hub import" in C.JOB_PY
+    tags = {u[0].split('/')[1] for u in api.uploads}; assert len(tags) == 1
 
-def test_restart_resumes_without_a_second_launch():
-    w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 3, None, 'cpu-upgrade', wait=False, api=api)
-    tag = list(json.loads(C.state_file(w).read_text()))[0]; n = len(api.launched); assert n == 3
-    s = C.load_state(w, tag); s['job_ids'] = s['job_ids'][:1]; C.save_state(w, s)                  # a restart after the first launch only
-    with Patched((C, 'poll', lambda *a, **k: {j.id: 'RUNNING' for j in api.list_jobs()})): rc = C.resume_open(api, w, C.load_state(w, tag))
-    assert rc == 3 and len(api.launched) == n, 'resume_open finds the launched jobs by their labels and launches nothing twice'
-    assert len(C.load_state(w, tag)['job_ids']) == 3
+def test_no_second_start_while_a_record_is_open_and_wait_never_launches():
+    w, v = make_page(); api = FakeApi('RUNNING'); _start(w, v, api); n = len(api.launched); est = len(ROWS)
+    for _ in range(5):
+        with Patched((C, 'wait_for', lambda *a, **k: False)): rc = C.run(v, w, 2, None, 'cpu-upgrade', api=api)
+        assert rc == 3
+    assert len(api.launched) == n and len(ROWS) == est, 'an open record: run only waits and fetches'
+    assert C.start(api, v, w, 2, 'cpu-upgrade') == 2 and len(api.launched) == n, 'start refuses while a record is open'
+    C.wait_for(api, w, seconds=0); assert len(api.launched) == n
 
-def test_wrong_frame_count_not_cached_and_good_one_is():
-    ROWS.clear(); w, v = make_page(); api = FakeApi(); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; c0, c1 = st['jobs'][0][0], st['jobs'][0][1]
-    tf = make_tar([c0, c1], bad_keys={c1['key']})
-    import huggingface_hub
-    with Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: tf)): ok, bad, bkeys = C.fetch_job(api, st['tag'], 0, w, st['jobs'])
-    assert ok == 1 and len(bad) == 3 and 'chunk 1: 25 frames, expected 30: not cached' in bad[0] and c1['key'] in bkeys, (ok, bad)      # chunks 2 and 3 were not in the tar
-    assert (w / 'chunks' / f"{c0['key']}.mp4").exists() and not (w / 'chunks' / f"{c1['key']}.mp4").exists()
+def test_a_crash_in_the_middle_of_start_is_continued_by_label_without_a_second_job():
+    w, v = make_page(); api = FakeApi('RUNNING'); _start(w, v, api, n=3); n = len(api.launched); assert n == 3
+    rec = _rec(w); rec['phase'] = 'launching'
+    for j in rec['jobs'][1:]: j['job_id'] = None; j['launching'] = None      # the process died after job 0 was saved; jobs 1 and 2 exist in the cloud
+    C.save_run(w, rec); assert C.start(api, v, w, 3, 'cpu-upgrade') == 3
+    assert len(api.launched) == n and all(j['job_id'] for j in _rec(w)['jobs']), 'existing jobs are adopted by label'
+    rec = _rec(w); rec['jobs'][2]['job_id'] = None; rec['jobs'][2]['launching'] = 1.0; rec['phase'] = 'launching'; C.save_run(w, rec)
+    api.launched.pop()      # job 2 is not in the list although the launch was marked
+    try: C.start(api, v, w, 3, 'cpu-upgrade'); raise AssertionError('a marked launch with no job must stop')
+    except C.LaunchPending as e: assert 'abandon' in str(e)
 
-def test_failed_job_stops_logs_and_never_films_locally():
+def test_uploads_come_before_each_launch():
+    w, v = make_page(); api = FakeApi('RUNNING'); order = []; oup = api.upload_file; orun = api.run_job
+    api.upload_file = lambda **k: (order.append(('up', k['path_in_repo'].rsplit('/', 1)[1])), oup(**k))[1]
+    api.run_job = lambda **k: (order.append(('run', k['labels']['k'])), orun(**k))[1]
+    _start(w, v, api, n=3)
+    for k in range(3): assert order.index(('up', f'work_{k}.tar')) < order.index(('run', str(k))), order
+
+def test_fetch_marks_chunks_ok_bad_and_failed_and_closes():
+    ROWS.clear(); w, v = make_page(); api = FakeApi('COMPLETED'); _start(w, v, api, n=1)
+    rec = _rec(w); c0, c1 = rec['jobs'][0]['chunks'][0], rec['jobs'][0]['chunks'][1]; tf = make_tar(rec['jobs'][0]['chunks'], bad_keys={c1['key']})
+    with _hf(tf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    rec = _rec(w); st = rec['jobs'][0]['chunk_status']
+    assert rc == 1 and rec['state'] == 'closed' and st[c0['key']] == 'ok' and st[c1['key']] == 'bad', (rc, st)
+    assert sum('ACTUAL' in r['what'] for r in ROWS) == 1 and (w / 'chunks' / f"{c0['key']}.mp4").exists() and not (w / 'chunks' / f"{c1['key']}.mp4").exists()
+    assert json.loads(C.failures_file(w).read_text())[c1['key']] == ['frames']
+
+def test_failed_job_closes_lists_and_never_films_locally_or_relaunches():
     ROWS.clear(); w, v = make_page(); api = FakeApi('ERROR'); called = []
     orig = chunks.render; chunks.render = lambda *a, **k: called.append(1)
     try: rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
     finally: chunks.render = orig
-    assert rc == 1 and not called, rc
-    log = json.loads((w / 'path_log.json').read_text()); assert log[0]['result'] == 'failed' and '--path local' in log[0]['local_command'], log
-    assert any('ACTUAL' in r['what'] for r in ROWS) and not (w / 'chunks').exists() or not list((w / 'chunks').glob('*.mp4'))
+    n = len(api.launched); assert rc == 1 and not called and _rec(w)['state'] == 'closed', rc
+    log = json.loads((w / 'path_log.json').read_text()); assert log[-1]['result'] == 'chunks-not-ok'
+    assert sum('ACTUAL' in r['what'] for r in ROWS) == 1
+    assert C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False) == 1 and len(api.launched) == n, 'a call that waits does not start a new run'
 
-def test_slice_returns_running_while_jobs_run():
-    api = FakeApi('RUNNING'); w, v = make_page(); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); st = list(json.loads(C.state_file(w).read_text()).values())[0]
-    clock = [0]; got = C.poll(api, st['tag'], st['job_ids'], seconds=30, every=15, sleep=lambda s: clock.__setitem__(0, clock[0] + s), now=lambda: clock[0])
-    assert set(got.values()) == {'RUNNING'} and C.settle(api, w, st, got) == 3
-
-def test_guard_holds_run_limit_on_the_estimate_and_tooling_cap():
-    ok, lines = C.guard(3.5, 4.0, 2); assert not ok and 'REFUSED' in lines[1], lines
-    ok, lines = C.guard(0.5, 9.0, 2); assert ok and 'worst case $9.0000' in lines[0], 'the worst case is printed but the limit is on the estimate'
-    import tooling_spend; old = tooling_spend.total; tooling_spend.total = lambda *a, **k: 9.9
-    try: ok, lines = C.guard(0.1, 0.5, 1, tooling=True); assert not ok and 'cap' in ' '.join(lines)
-    finally: tooling_spend.total = old
-
-def test_second_run_continues_the_open_run_and_launches_nothing():
-    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api); n = len(api.launched); rows = len(ROWS); ups = len(api.uploads)
-    with Patched((C, 'poll', lambda *a, **k: {j.id: 'RUNNING' for j in api.list_jobs()})): rc = C.run(v, w, 2, None, 'cpu-upgrade', api=api)
-    assert rc == 3 and len(api.launched) == n and len(ROWS) == rows and len(api.uploads) == ups, 'a second run must not launch, upload or write an ESTIMATE row again'
-
-def test_finished_but_unfetched_run_is_fetched_not_relaunched():
-    ROWS.clear(); w, v = make_page(); api = FakeApi('COMPLETED'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); n = len(api.launched)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; tf = make_tar(st['jobs'][0])
-    import huggingface_hub; old = huggingface_hub.hf_hub_download; calls = [0]
+def test_fetch_failure_stays_open_and_retries_without_a_second_actual_row():
+    ROWS.clear(); w, v = make_page(); api = FakeApi('COMPLETED'); _start(w, v, api, n=1); tf = make_tar(_rec(w)['jobs'][0]['chunks']); calls = [0]
     def dl(*a, **k):
         calls[0] += 1
-        if calls[0] <= 2: raise OSError('network')
-        return str(tf)
-    huggingface_hub.hf_hub_download = dl
-    try:
-        oldpoll = C.poll; C.poll = lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()}
-        rc1 = C.run(v, w, 1, None, 'cpu-upgrade', api=api); actual_rows = sum('ACTUAL' in r['what'] for r in ROWS)
-        rc2 = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
-    finally: huggingface_hub.hf_hub_download = old; C.poll = oldpoll
-    assert rc1 == 1 and rc2 == 0 and len(api.launched) == n, (rc1, rc2, len(api.launched), n)
-    assert actual_rows == 1 and sum('ACTUAL' in r['what'] for r in ROWS) == 1, 'the ACTUAL row is written once even when the fetch failed and was retried'
-    assert len(list((w / 'chunks').glob('*.mp4'))) == 4
+        if calls[0] == 1: raise OSError('network')
+        return tf
+    import huggingface_hub
+    with Patched((huggingface_hub, 'hf_hub_download', dl)):
+        rc1 = C.run(v, w, 1, None, 'cpu-upgrade', api=api); rec1 = _rec(w); rc2 = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert rc1 == 3 and rec1['state'] == 'open' and rc2 == 0 and _rec(w)['state'] == 'closed'
+    assert sum('ACTUAL' in r['what'] for r in ROWS) == 1 and len(api.launched) == 1
 
-def _hf(tf): import huggingface_hub; return Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: tf))
+def test_env_mismatch_is_not_cached_and_counts_as_a_failure():
+    w, v = make_page(); api = FakeApi('COMPLETED'); _start(w, v, api, n=1); tf = make_tar(_rec(w)['jobs'][0]['chunks'], env='1.63.0')
+    with _hf(tf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert rc == 1 and not list((w / 'chunks').glob('*.mp4')) and all(r == ['env'] for r in json.loads(C.failures_file(w).read_text()).values())
 
-def test_wrong_frame_chunk_closes_the_run_and_is_refilmed():          # pass 2 N3
-    w, v = make_page(); api = FakeApi('COMPLETED'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; bad = st['jobs'][0][1]['key']; tf = make_tar(st['jobs'][0], bad_keys={bad})
-    with _hf(tf), Patched((C, 'poll', lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()})): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
-    assert rc == 1 and not (w / 'chunks' / f'{bad}.mp4').exists()
-    assert C.open_run(w, {bad}) is None, 'a run whose chunk has the wrong frame count is closed, not kept open for ever'
-    n = len(api.launched)
-    with _hf(tf), Patched((C, 'poll', lambda *a, **k: {j.id: 'RUNNING' for j in api.list_jobs()})): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
-    assert len(api.launched) == n + 1, 'the next run films the bad chunk again'
+def test_unknown_stage_and_not_found_never_close_the_run_only_abandon_does():
+    class A(FakeApi):
+        def inspect_job(self, *, job_id): raise RuntimeError('404 not found')
+    ROWS.clear(); w, v = make_page(); api = A('PAUSING'); _start(w, v, api, n=1)
+    for _ in range(3):
+        with Patched((C, 'wait_for', lambda *a, **k: False)): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 3
+    C.wait_for(api, w, seconds=0); rec = _rec(w); assert rec['state'] == 'open' and rec['jobs'][0]['stage'] == 'PAUSING' and not rec['jobs'][0]['terminal']
+    api.list_jobs = lambda **k: []; C.wait_for(api, w, seconds=0); assert _rec(w)['jobs'][0]['stage'] == 'NOT_FOUND' and _rec(w)['state'] == 'open'
+    import io, contextlib; buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): C.status(w)
+    assert 'cannot be found' in buf.getvalue() or 'UNKNOWN' in buf.getvalue()
+    rc = C.abandon(api, w, _rec(w)['tag']); rec = _rec(w)
+    assert rec['state'] == 'closed' and rec['closed_reason'] == 'abandoned' and api.cancelled and rc == 1
+    assert sum('ACTUAL' in r['what'] for r in ROWS) == 1, 'the job we could not see is charged once, at its worst case'
 
-def test_crash_during_uploads_reuploads_before_any_launch():          # pass 2 N4
-    w, v = make_page(); api = FakeApi('RUNNING'); order = []
-    oup = api.upload_file; orun = api.run_job
-    api.upload_file = lambda **k: (order.append(('up', k['path_in_repo'].rsplit('/', 1)[1])), oup(**k))[1]
-    api.run_job = lambda **k: (order.append(('run', k['labels']['k'])), orun(**k))[1]
-    C.run(v, w, 3, None, 'cpu-upgrade', wait=False, api=api)
-    for k in range(3):
-        assert order.index(('up', f'work_{k}.tar')) < order.index(('run', str(k))), order      # each job only after its own upload
-    tag = list(json.loads(C.state_file(w).read_text()))[0]; s = C.load_state(w, tag)
-    s['job_ids'] = []; s['uploaded'] = [0]; s['spec_up'] = True; s['launching'] = {}; C.save_state(w, s)                  # a crash after work_0 only
-    api2 = FakeApi('RUNNING')
-    with Patched((C, 'poll', lambda *a, **k: {})): C.resume_open(api2, w, C.load_state(w, tag), wait=False)
-    ups = [u[0].rsplit('/', 1)[1] for u in api2.uploads]
-    assert 'work_1.tar' in ups and 'work_2.tar' in ups and 'work_0.tar' not in ups and len(api2.launched) == 3, (ups, len(api2.launched))
+def test_wait_limit_stops_the_loop_but_does_not_close():
+    w, v = make_page(); api = FakeApi('RUNNING'); _start(w, v, api, n=1)
+    rec = _rec(w); rec['jobs'][0]['launched_at'] = '2020-01-01T00:00:00Z'; C.save_run(w, rec)
+    with Patched((C, 'wait_for', lambda *a, **k: False)): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert rc == 1 and _rec(w)['state'] == 'open'
 
-def test_open_run_with_some_chunks_launches_the_rest():          # pass 2 N5
-    w, v = make_page(); api = FakeApi('RUNNING')
-    plan = chunks.chunk_plan(w / 'page.html'); first = [c for c in C.todo(v, w)[1]][:1]
-    C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, keep=first); n = len(api.launched); assert n == 1
-    with Patched((C, 'poll', lambda *a, **k: {j.id: 'RUNNING' for j in api.list_jobs()}), (C, 'finish', lambda *a, **k: 3)):
-        rc = C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    held = {c['key'] for j in json.loads(C.state_file(w).read_text()).values() for jj in j['jobs'] for c in jj}
-    assert {c['key'] for c in C.todo(v, w)[1]} <= held, 'every missing chunk is held by some run'
-    assert len(api.launched) == 2, 'a second job for the chunks the open run did not hold'
+def test_wait_backs_off_and_stays_under_the_api_limit():
+    w, v = make_page(); api = FakeApi('RUNNING'); _start(w, v, api, n=1); sleeps = []; t = [0.0]
+    C.wait_for(api, w, seconds=540, sleep=lambda s: (sleeps.append(s), t.__setitem__(0, t[0] + s)), clock=lambda: t[0])
+    assert sleeps[:4] == [10, 20, 40, 60] and max(sleeps) == 60 and len(sleeps) < 15, sleeps
 
-def test_job_with_other_playwright_is_not_cached():          # pass 2 N6
-    w, v = make_page(); api = FakeApi('COMPLETED'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]
-    for env in ('1.63.0', None):
-        tf = make_tar(st['jobs'][0], env=env)
-        with _hf(tf): ok, bad, bk = C.fetch_job(api, st['tag'], 0, w, st['jobs'])
-        assert ok == 0 and bad and 'playwright' in bad[0] and not list((w / 'chunks').glob('*.mp4')), (env, ok, bad)
+def test_a_new_start_films_only_chunks_not_ok_and_refuses_a_chunk_failed_twice_for_the_same_reason():
+    w, v = make_page(); api = FakeApi('COMPLETED'); _start(w, v, api, n=1)
+    rec = _rec(w); keys = [c['key'] for c in rec['jobs'][0]['chunks']]; tf = make_tar(rec['jobs'][0]['chunks'], bad_keys={keys[1]})
+    with _hf(tf): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    n = len(api.launched); api.stage = 'RUNNING'; assert _start(w, v, api, n=1) == 3 and len(api.launched) == n + 1
+    assert [c['key'] for c in _rec(w)['jobs'][0]['chunks']] == [keys[1]], 'only the chunk that is not ok'
+    api.stage = 'COMPLETED'; tf2 = make_tar(_rec(w)['jobs'][0]['chunks'], bad_keys={keys[1]})
+    with _hf(tf2): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert C.repeated_failures(w, [keys[1]]) == [keys[1]]
+    n = len(api.launched); assert C.start(api, v, w, 1, 'cpu-upgrade') == 1 and len(api.launched) == n
 
-def test_fallback_actual_counts_both_attempts_and_month_check_failure_refuses():          # pass 2 N9
-    import spend as sp
-    with Patched((sp, 'spend', lambda **k: (_ for _ in ()).throw(OSError('x')))): ok, lines = C.guard(0.01, 0.02, 1)
-    assert not ok and 'could not run' in ' '.join(lines)
-    src = pathlib.Path(C.__file__).read_text(); assert "* ATTEMPTS" in src[src.index('def settle'):src.index('def load_state')]
-
-def test_wait_limit_stops_and_unknown_job_is_inspected():          # pass 2 N11
-    w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; st['created'] = '2020-01-01T00:00:00Z'; st['launched_at'] = {'0': '2020-01-01T00:00:00Z'}; C.save_state(w, st)
-    with Patched((C, 'poll', lambda *a, **k: {j: 'RUNNING' for j in st['job_ids']}), (C, 'settle', lambda *a, **k: 3)):
-        rc = C.finish(api, w, C.load_state(w, st['tag']))
-    assert rc == 1, 'a run past its own timeouts stops with the cancel command'
-    api2 = FakeApi('ERROR'); api2.list_jobs = lambda **k: []; got = C.poll(api2, 'x', ['jobX'], seconds=0)
-    assert got == {'jobX': 'ERROR'}, got
-
-def test_wait_limit_counts_from_the_launch_not_from_the_saved_intent():          # pass 3 P2
-    w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; st['created'] = '2020-01-01T00:00:00Z'; C.save_state(w, st)      # saved long ago, launched just now
-    with Patched((C, 'poll', lambda *a, **k: {j: 'RUNNING' for j in st['job_ids']}), (C, 'settle', lambda *a, **k: 3)):
-        assert C.finish(api, w, C.load_state(w, st['tag'])) == 3
-
-def test_resume_does_not_count_the_runs_own_estimate_twice():          # pass 3 P3
-    seen = {}
-    import spend as sp
-    with Patched((sp, 'spend', lambda **k: 39.0)): ok, lines = C.guard(0.5, 2.0, 1, spend_now=-0.5)
-    assert not ok; seen['a'] = ok
-    with Patched((sp, 'spend', lambda **k: 38.4)): ok, lines = C.guard(0.5, 2.0, 1, spend_now=-0.5)
-    assert ok, lines
-
-def test_same_failure_twice_is_not_paid_for_again():          # pass 3 P5
-    w, v = make_page(); api = FakeApi('COMPLETED'); keys = []
-    for round_ in range(2):
-        C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-        st = sorted(json.loads(C.state_file(w).read_text()).values(), key=lambda x: x['created'] + x['tag'])[-1]; keys = [c['key'] for c in st['jobs'][0]]
-        tf = make_tar(st['jobs'][0], env='1.63.0')
-        with _hf(tf), Patched((C, 'poll', lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()})): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
-        assert rc == 1
-    n = len(api.launched)
-    assert C.repeated_failures(w, keys) == sorted(keys)
-    assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 1 and len(api.launched) == n, 'a chunk that failed twice for the same reason is not launched a third time'
-
-def test_invariant_many_run_calls_launch_each_chunk_once():          # pass 3 P1: one source of truth, many calls, crashes and partial runs mixed in
-    import random
-    w, v = make_page(6); api = FakeApi('RUNNING'); plan, todo_all = C.todo(v, w); allkeys = [c['key'] for c in todo_all]
-    C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, keep=todo_all[:2])          # a partial run first
-    def launched_keys():
-        return [c['key'] for k in api.launched for c in json.loads(C.state_file(w).read_text())[k['labels']['ys_run']]['jobs'][int(k['labels']['k'])]]
-    rnd = random.Random(7)
-    for i in range(14):
-        if i == 4:      # a crash: the newest run loses its job ids, as if the process died after saving the intent
-            runs = sorted(json.loads(C.state_file(w).read_text()).values(), key=lambda x: x['tag']); s = C.load_state(w, runs[-1]['tag']); s['job_ids'] = s['job_ids'][:0]; s['uploaded'] = []; s['spec_up'] = False; C.save_state(w, s)
-        with Patched((C, 'poll', lambda *a, **k: {j.id: 'RUNNING' for j in api.list_jobs()})): C.run(v, w, rnd.choice([1, 2, 3]), None, 'cpu-upgrade', api=api, wait=rnd.choice([True, False]))
-        lk = launched_keys(); dup = {k for k in lk if lk.count(k) > 1}
-        assert not dup, f'call {i}: chunks launched more than once: {sorted(dup)}'
-    assert set(launched_keys()) == set(allkeys), 'every chunk is launched by some run'
-
-def test_open_run_is_settled_even_when_every_chunk_is_cached():          # pass 4 R3
-    ROWS.clear(); w, v = make_page(2); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    (w / 'chunks').mkdir(exist_ok=True)
-    for c in C.todo(v, w)[0]: mp4(w / 'chunks' / f"{c['key']}.mp4", c['n'])
-    tf = make_tar(list(json.loads(C.state_file(w).read_text()).values())[0]['jobs'][0])
-    with _hf(tf), Patched((C, 'poll', lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()})): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
-    assert rc == 0 and sum('ACTUAL' in r['what'] for r in ROWS) == 1 and not C.open_runs(w), 'the ACTUAL row is written and the run closed'
-
-def test_failed_job_is_counted_as_a_failure_and_run_stops_while_sibling_runs():          # pass 4 R1, R2
-    w, v = make_page(4); api = FakeApi('RUNNING'); C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api); n = len(api.launched)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; ids = st['job_ids']
-    with Patched((C, 'poll', lambda *a, **k: {ids[0]: 'ERROR', ids[1]: 'RUNNING'}), (C, 'running_minutes', lambda j: 1.0)):
-        rc = C.run(v, w, 2, None, 'cpu-upgrade', api=api)
-    assert rc == 3 and len(api.launched) == n, 'nothing is launched in the call that meets a failed job; the healthy sibling is still waited for'
-    f = json.loads(C.failures_file(w).read_text()); assert any(r == ['job-ERROR'] for r in f.values()), f
-
-def test_run_lock_and_atomic_state():          # pass 4 R5
+def test_lock_atomic_and_fsync():
     import fcntl
     w, v = make_page(2); api = FakeApi('RUNNING'); w.mkdir(exist_ok=True)
     with open(w / 'cloud_runs.lock', 'w') as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX); assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 2 and not api.launched, 'a second call is refused while the lock is held'
-    C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); assert not list(w.glob('.cloud_runs.json.*.tmp')) and json.loads(C.state_file(w).read_text())
-
-def test_own_estimate_rows_are_zero_without_rows():          # pass 4 R4
-    assert C.own_estimate_rows(dict(tag='no-such-tag-xyz')) == 0
-
-def test_a_second_launch_phase_in_one_invocation_raises():          # pass 5: the design guard
-    C.new_invocation()
-    with C.launch_phase(): pass
-    try:
-        with C.launch_phase(): pass
-        raise AssertionError('a second launch phase was allowed')
-    except RuntimeError as e: assert 'second launch phase' in str(e)
-    C.new_invocation()
-    try: C.launch(FakeApi(), dict(tag='t', jobs=[[]], video='v', flavor='f', timeouts=[1]), '.', 0); raise AssertionError('launch outside the phase')
-    except RuntimeError as e: assert 'outside the launch phase' in str(e)
-
-def test_wait_calls_never_launch_and_a_missing_chunk_is_reported_not_relaunched():          # pass 5 N1
-    w, v = make_page(2); api = FakeApi('COMPLETED'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); n = len(api.launched)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; tf = make_tar(st['jobs'][0], bad_keys={st['jobs'][0][0]['key']})
-    with _hf(tf), Patched((C, 'poll', lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()})): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)
-    assert rc == 1 and len(api.launched) == n and json.loads(C.failures_file(w).read_text()), 'the wait call stops and records, it does not launch'
-
-def test_unknown_stage_and_deleted_job_do_not_wedge_the_run():          # pass 5 N3
-    class A(FakeApi):
-        def inspect_job(self, *, job_id): raise RuntimeError('404 not found')
-    w, v = make_page(2); api = A('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); st = list(json.loads(C.state_file(w).read_text()).values())[0]
-    assert C._inspect_stage(api, 'x') == 'DELETED'
-    with Patched((C, 'poll', lambda *a, **k: {st['job_ids'][0]: 'PAUSING'}), (C, 'UNKNOWN_LIMIT', 0)):
-        C.settle(api, w, C.load_state(w, st['tag']), {st['job_ids'][0]: 'PAUSING'})
-        import time as _t; _t.sleep(0.01); rc = C.settle(api, w, C.load_state(w, st['tag']), {st['job_ids'][0]: 'PAUSING'})
-    assert rc == 1 and not C.open_runs(w), 'an unknown stage past the limit settles the run as DELETED, and an uninspectable job does not raise'
-
-def test_launch_label_is_deterministic_and_atomic_writes_are_synced():          # pass 5 N5, N6
-    w, v = make_page(2); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; import hashlib
-    assert api.launched[0]['labels']['chunks'] == hashlib.sha1(''.join(c['key'] for c in st['jobs'][0]).encode()).hexdigest()[:12]
+        fcntl.flock(lk, fcntl.LOCK_EX); assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 2 and not api.launched
     calls = []; real = os.fsync
-    with Patched((os, 'fsync', lambda fd: (calls.append(fd), real(fd))[1])): C.path_log(w, x=1); C.save_state(w, st)
-    assert len(calls) >= 2, 'the state and the path log are flushed to disk before the rename'
+    with Patched((os, 'fsync', lambda fd: (calls.append(fd), real(fd))[1])): _start(w, v, api, n=1)
+    assert len(calls) >= 3 and not list(w.glob('.cloud_run.json.*.tmp'))
 
-def test_spend_month_is_utc():          # pass 5 N7
-    src = pathlib.Path(C.__file__).read_text(); assert 'date.today()' not in src
+def test_guard_holds_run_limit_on_the_estimate_and_tooling_cap():
+    ok, lines = C.guard(3.5, 4.0, 2); assert not ok and 'REFUSED' in lines[1], lines
+    ok, lines = C.guard(0.5, 9.0, 2); assert ok and 'worst case $9.0000' in lines[0]
+    import tooling_spend, spend as sp; old = tooling_spend.total; tooling_spend.total = lambda *a, **k: 9.9
+    try: ok, lines = C.guard(0.1, 0.5, 1, tooling=True); assert not ok and 'cap' in ' '.join(lines)
+    finally: tooling_spend.total = old
+    with Patched((sp, 'spend', lambda **k: (_ for _ in ()).throw(OSError('x')))): ok, lines = C.guard(0.01, 0.02, 1)
+    assert not ok and 'could not run' in ' '.join(lines)
 
-def test_worst_case_counts_every_attempt_and_tooling_is_kept_in_state():
-    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, tooling=True)
-    st = list(json.loads(C.state_file(w).read_text()).values())[0]; one = sum(t / 60 * st['price'] for t in st['timeouts'])
-    assert st['tooling'] is True and abs(st['worst'] - round(one * C.ATTEMPTS, 4)) < 1e-6 and C.ATTEMPTS == 2, st['worst']
-    api.stage = 'COMPLETED'; ROWS.clear(); C.settle(api, w, st, {j: 'ERROR' for j in st['job_ids']})
-    assert ROWS and all(r['tooling'] for r in ROWS), 'the ACTUAL row of a tooling run carries the tooling label even when settled later'
+def test_spend_month_is_utc_and_there_is_one_place_that_creates_a_job():
+    src = pathlib.Path(C.__file__).read_text(); assert 'date.today()' not in src and src.count('api.run_job(') == 1 and 'def launch_jobs' in src
 
 def test_cloud_job_script_uses_far_plate_name():
     import fingerprint; assert any(n.endswith('_far.jpg') for n in fingerprint.beat_images([dict(para=0, add=[dict(k='bgm', img='z', L=1)])], [dict(bg='paper')], 0))
