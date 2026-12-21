@@ -239,6 +239,9 @@ fi
 if [ -f tests/test_machinery_deps.py ]; then
   python3 tests/test_machinery_deps.py >/dev/null 2>&1 || soft "the dependency guard failed: python3 tests/test_machinery_deps.py"
 fi
+if [ -f tests/check_repo.py ]; then   # 20 Dec 2026: dead doc paths and the other lints failed a 25-minute run at its end; --no-tests runs them in about a minute
+  CRL=$(python3 tests/check_repo.py --no-tests 2>&1) || soft "the repo lints failed (python3 tests/check_repo.py --no-tests): $(echo "$CRL" | grep -vE '^(ok|tests run|took|  ok)' | grep -v 'NO TEST FILE' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
+fi
 COLLECT=0
 if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then
   echo "FAST CHECKS FAILED: ${#FAILS[@]} failure(s); the long repo check was NOT started (it takes about 25 minutes):" >&2

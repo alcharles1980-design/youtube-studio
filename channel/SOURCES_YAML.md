@@ -42,5 +42,5 @@ A video with any AI clip, any scene tagged `realistic: true` or any job marked `
 
 ## visuals/imagery_plan.json "shots" (R19d; `shot_kind.py`; added 20 Dec 2026)
 The art-director writes one label set for every picture the plan uses: `"shots": {"<picture name>": {"framing": "wide|medium|close", "place": "inside|outside", "angle": "aerial|ground", "kind": "photo|illustration|map|document|chart", "tone": "warm|cool"}}`.
-The same map may sit in `visuals/shots.json`, and a step may carry its own `"shots"`. A chapter is the step's `"chapter"`. Missing or out-of-list labels FAIL in strict scope. The allowed lists are in `channel/imagery_targets.json` "r19"."shot".
-Also in the plan: `visuals/imagery.json` may say `"version": "v5"` (SpaceX: strict from v5), and the pictures live in `visuals/backgrounds/<name>.jpg|png|webp` (or `visuals/images/`), fetched from the media manifest before the checks run.
+The same map may sit in `content/<folder>/visuals/shots.json`, and a step may carry its own `"shots"`. A chapter is the step's `"chapter"`. Missing or out-of-list labels FAIL in strict scope. The allowed lists are in `channel/imagery_targets.json` "r19"."shot".
+Also in the plan: `content/<folder>/visuals/imagery.json` may say `"version": "v5"` (SpaceX: strict from v5), and the pictures live in `visuals/backgrounds/<name>.jpg|png|webp` (or `visuals/images/`), fetched from the media manifest before the checks run.
