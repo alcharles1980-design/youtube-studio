@@ -297,3 +297,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i273 | 2026-12-20 | channel/PILOT_LESSONS.md row 183 (20 Dec 2026) | art-director | A new strict rule must not fail the video already rendering: R19 scope strict from 2026-12-21 and SpaceX v5+ only (PL183) | PL183 |  | open | 2026-12-27 |
 | i274 | 2026-12-20 | retro 8b11e53e55b9 (gotcha) | showrunner | ship.sh waited on 'pending' though GitHub showed the run completed: its query reads runs by head_sha and an in-flight duplicate keeps it pending; it cleared on its own after a few minutes | NEW |  | open | 2026-12-27 |
 | i275 | 2026-12-20 | channel/PILOT_LESSONS.md row 184 | showrunner | spend_check double-counted estimates and ignored the approved cap (PL184) | PL184 |  | open | 2026-12-27 |
+| i276 | 2026-12-20 | retro 70c9efb2b919 (gotcha) | showrunner | spend_check summed ESTIMATE and ACTUAL rows of one job; read $11.29 for $5.47 spent | NEW |  | open | 2026-12-27 |
