@@ -5,8 +5,9 @@ break out do differently from ordinary ones, per video type, and test it on our 
 usage:
   python3 pipeline/research/structure_study.py validate [FILE.json|FILE.csv]   rows against the codebook
   python3 pipeline/research/structure_study.py agree A.json B.json [--write]   two coders, the same videos: which fields can be trusted
-                                                 (--write keeps the result in research/structure/reliability.json; compare reads it.
-                                                 Both files must sit in research/structure/coders/ and share 5 or more videos)
+                                                 (--write APPENDS a round to research/structure/reliability.json and never replaces
+                                                 one; compare judges each field on all rounds pooled. Both files must sit in
+                                                 research/structure/coders/ and share 5 or more videos)
   python3 pipeline/research/structure_study.py merge A.json B.json             write the agreed rows into research/structure/videos.csv
                                                  (a field the coders disagree on is left blank and named in "disputed")
   python3 pipeline/research/structure_study.py add A.json [--replace]          add one coder's rows (marked "single coder"); a video already in the
@@ -23,7 +24,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'scripts'))
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 BOOK, TABLE = REPO / 'research/structure/codebook.yaml', REPO / 'research/structure/videos.csv'
-RELY = REPO / 'research/structure/reliability.json'      # written by `agree --write`: which fields two coders could agree on
+RELY = REPO / 'research/structure/reliability.json'      # every coding round `agree --write` recorded (appended, never replaced)
 GIVEN = ['id', 'title', 'channel', 'type', 'group', 'views', 'multiple', 'minutes', 'published', 'basis', 'coder', 'coded_on']
 TRUST = 0.8          # a field two coders agree on in fewer than 80% of videos is not used in a comparison
 
@@ -92,10 +93,36 @@ def cmd_validate(path=None):
     print(f'{len(rows)} rows, {bad} problem(s)'); return 1 if bad else 0
 
 
+POOL_RULE = ('A field is judged on the double-coded videos of every round pooled (agreements summed over videos coded '
+             'by both coders, across rounds): under 80% pooled, it is not compared. Chosen 21 Dec 2026 over "fail if any '
+             'round failed": that rule lets one small round veto a field for ever, while pooling keeps the same 80% bar on '
+             'all the evidence and still lets an earlier failure pull a field below it (chapters: 6/10 then 15/18 = 21/28, 75%). '
+             'A video coded in two rounds counts in each.')
+
+
+def rounds():
+    """Every coding round on record, oldest first. A file in the old one-round form (before 21 Dec 2026) is read as one round."""
+    if not RELY.exists(): return []
+    d = json.loads(RELY.read_text())
+    if 'rounds' in d: return list(d['rounds'])
+    return [dict(date=d.get('date'), videos=d.get('videos'), sources=d.get('sources', []), fields=d.get('fields', {}))]
+
+
+def pooled(rs):
+    out = {}
+    for r in rs:
+        for k, (h, n) in r.get('fields', {}).items():
+            H, N = out.get(k, (0, 0)); out[k] = (H + h, N + n)
+    return out
+
+
+def write_rounds(rs):
+    RELY.write_text(json.dumps(dict(rule=POOL_RULE, rounds=rs, pooled={k: list(v) for k, v in pooled(rs).items()}), indent=1) + '\n')
+
+
 def unreliable():
-    """Fields two coders agreed on in fewer than 80% of the videos they coded (from the last `agree --write`)."""
-    if not RELY.exists(): return set()
-    return {k for k, (h, n) in json.loads(RELY.read_text()).get('fields', {}).items() if not n or h / n < TRUST}
+    """Fields under 80% agreement on the double-coded videos of every recorded round pooled (POOL_RULE)."""
+    return {k for k, (h, n) in pooled(rounds()).items() if not n or h / n < TRUST}
 
 
 def ours_problems(block):
@@ -124,13 +151,20 @@ def cmd_agree(pa, pb, quiet=False, write=False):
         if len(both) < 5: sys.exit(f'only {len(both)} video(s) coded by both: too few to record which fields are reliable (5 or more); nothing was written')
         rel = lambda p: str(pathlib.Path(p).resolve().relative_to(REPO)) if REPO in pathlib.Path(p).resolve().parents else str(p)
         if not all(rel(p).startswith('research/structure/coders/') for p in (pa, pb)): sys.exit('keep both coders\' files in research/structure/coders/ first, so the agreement can be worked out again by anyone; nothing was written')
-        RELY.write_text(json.dumps(dict(videos=len(both), date=clock.today().isoformat(), sources=[rel(pa), rel(pb)], fields={k: list(v) for k, v in agr.items()}), indent=1) + '\n')
+        rs = rounds(); src = [rel(pa), rel(pb)]
+        if any(sorted(r.get('sources', [])) == sorted(src) for r in rs):
+            print(f'this round ({src[0]}, {src[1]}) is already recorded: nothing was written (a round is never replaced)')
+        else:
+            rs.append(dict(date=clock.today().isoformat(), videos=len(both), sources=src, fields={k: list(v) for k, v in agr.items()}))
+            write_rounds(rs); print(f'round {len(rs)} appended to {RELY.name}')
     if not quiet:
         print(f'{len(both)} videos coded by both. Agreement by field, counting only videos where at least one coder gave a value (a field under {TRUST:.0%} is not used in comparisons):\n')
         for name, (h, n) in sorted(agr.items(), key=lambda x: -x[1][0] / max(1, x[1][1])):
             print(f"  {name:22} {h:2} of {n:2}  {h / max(1, n):5.0%}  {'ok' if n and h / n >= TRUST else 'NOT RELIABLE: tighten its question in the codebook, or drop it'}")
         ok = [n for n, (h, t) in agr.items() if t and h / t >= TRUST]
-        print(f'\n{len(ok)} of {len(agr)} fields reliable: {", ".join(ok)}')
+        print(f'\n{len(ok)} of {len(agr)} fields reliable in this round: {", ".join(ok)}')
+        bad_pooled = sorted(unreliable())
+        if bad_pooled: print(f'Pooled over every recorded round, not reliable (not compared): {", ".join(bad_pooled)}')
     return agr, both
 
 
@@ -179,7 +213,7 @@ def cmd_compare(t, write=False):
     if small: L += ['**Too few videos to compare (fewer than 5 in a group): the table below describes, it does not conclude.**', '']
     L += ['| Field | Breakout | Ordinary | Reading |', '|---|---|---|---|']
     for name, f in b['fields'].items():
-        if name in weak: L.append(f'| {name} | - | - | not compared: two coders agreed on it in fewer than {TRUST:.0%} of videos |'); continue
+        if name in weak: h, n = pooled(rounds())[name]; L.append(f'| {name} | - | - | not compared: two coders agreed on it in {h} of {n} videos ({h / max(1, n):.0%}), all rounds pooled; the bar is {TRUST:.0%} |'); continue
         cell, vals = {}, {}
         for k in g:
             v = [r[name] for r in g[k] if not blank(r.get(name))]; vals[k] = v
@@ -195,7 +229,7 @@ def cmd_compare(t, write=False):
                 top = lambda v: max(set(v), key=v.count)
                 share = lambda v, x: v.count(x) / len(v)
                 x = top(vals['breakout']); d = share(vals['breakout'], x) - share(vals['ordinary'], x)
-                if abs(d) >= 0.3: read = f'"{x}" is {abs(d):.0%} {"more" if d > 0 else "less"} common in breakouts: a lead'
+                if abs(d) >= 0.3: read = f'"{x}" is {abs(d) * 100:.0f} percentage points {"more" if d > 0 else "less"} common in breakouts: a lead'
             else:
                 a, c = statistics.median(map(float, vals['breakout'])), statistics.median(map(float, vals['ordinary']))
                 if abs(a - c) > 2 * f.get('tolerance', 1): read = f'breakouts {"earlier or lower" if a < c else "later or higher"} by {abs(a - c):.0f}: a lead'
@@ -263,7 +297,20 @@ def cmd_selftest():
             ('a+b', 'big_number', 'slow start', 'two coders upgrade a single-coder row'), ('a+b', 'big_number', 'slow start', 'a row two coders agreed is kept'),
             ('c (single coder)', 'question', 'slow start', '--replace overwrites, and keeps the notes on weak spots')]
     bad += [f'{w[3]}: got {s}' for s, w in zip(seen, want) if s != w[:3]]
-    print('\n'.join(bad) if bad else 'structure study selftest: 19 checks pass'); return 1 if bad else 0
+    # reliability rounds are appended, never replaced, and judged pooled (review of structure-study-A, 21 Dec 2026)
+    global RELY
+    realR = RELY
+    try:
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            RELY = pathlib.Path(d) / 'reliability.json'
+            RELY.write_text(json.dumps(dict(videos=10, date='2026-12-14', sources=['s/a1', 's/b1'], fields=dict(chapters=[6, 10], roadmap=[10, 10]))))
+            if len(rounds()) != 1: bad.append('the old one-round file is not read as one round')
+            rs = rounds(); rs.append(dict(date='2026-12-21', videos=18, sources=['s/a2', 's/b2'], fields=dict(chapters=[15, 18], roadmap=[18, 18]))); write_rounds(rs)
+            if [r['date'] for r in rounds()] != ['2026-12-14', '2026-12-21']: bad.append('a second round replaced the first')
+            if pooled(rounds()).get('chapters') != (21, 28): bad.append(f'pooled counts are wrong: {pooled(rounds()).get("chapters")}')
+            if unreliable() != {'chapters'}: bad.append(f'pooled judging is wrong: {unreliable()}')
+    finally: RELY = realR
+    print('\n'.join(bad) if bad else 'structure study selftest: 23 checks pass'); return 1 if bad else 0
 
 
 def main(a):

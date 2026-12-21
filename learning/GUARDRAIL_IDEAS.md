@@ -1,16 +1,6 @@
 
 
 ## Ideas
-- [ ] 2026-12-10 · CI: run shellcheck on .claude/hooks and scripts _(main, claude-opus-5-5)_
-- [ ] 2026-12-10 · pre-commit: block apostrophes inside ${var:+word} in shell files (done) _(v5.2-adapter, claude-opus-5-5)_
-- [x] 2026-12-13 · ai_tells.py flags filler/labels, repeated openers, nearby repeated words _(review-flaws, unknown)_ (done: i047 dropped)
-- [ ] 2026-12-13 · Engine: name card x position, pie big/rest labels _(qa-visuals, unknown)_
-- [x] 2026-12-13 · listen_check flags NUMBER? mismatches _(punchy-hook, unknown)_ (done: i049 dropped)
-- [ ] 2026-12-13 · Exact-match edits with asserts when patching shared files after a parallel chat _(content-guide-2026-12-13, claude-opus-5-5)_
-- [ ] 2026-12-14 · golden cases in evals/golden run in tests/check_repo.py on every push _(specialist-agents, unknown)_
-- [ ] 2026-12-14 · tests/check_repo.py recomputes research/structure/reliability.json from the coders' files; contract_check VALUE/SOURCES/FRESH; facts.py selftest with minority interests, gaps and 53-week years _(structure-and-value, unknown)_
-- [ ] 2026-12-14 · facts.py keep refuses overwrites, an untouched study page and an ungraded lab result without Albert's yes; contract_check fails a study whose question or method changed after the result was kept _(albert-decisions-and-transcripts, unknown)_
-- [ ] 2026-12-14 · .githooks/pre-push and tests/test_hooks.sh clear git's location variables; proved on a throwaway clone with a linked worktree _(structure-study-A, unknown)_
 - [ ] 2026-12-10 · CI: run shellcheck on .claude/hooks and scripts -> evals/INBOX.md i046 _(main, claude-opus-5-5)_
 - [x] 2026-12-10 · pre-commit: block apostrophes inside ${var:+word} in shell files (done) _(v5.2-adapter, claude-opus-5-5)_
 - [x] 2026-12-13 · ai_tells.py flags filler/labels, repeated openers, nearby repeated words -> evals/INBOX.md i047 _(review-flaws, unknown)_ (done: i047 dropped)
@@ -43,3 +33,4 @@
 - [ ] 2026-12-19 · contract_check check_cold_viewer honours Albert's accept via versions.round_check -> evals/INBOX.md i182 _(video/spacex-filings-story, unknown)_
 - [ ] 2026-12-19 · plan_holds could skip items drawn under an active cover (tags before cards) -> evals/INBOX.md i185 _(video/spacex-filings-story, unknown)_
 - [ ] 2026-12-21 · pre-commit media check should skip paths whose blob equals origin/main's (merge commits) -> evals/INBOX.md i281 _(structure-study-A, claude-opus-5-5)_
+- [ ] 2026-12-21 · tests/test_structure_reliability.py: every round on record recomputes from its coders' files, pooled = sum, agree --write appends only -> evals/INBOX.md i284 _(structure-study-A, claude-opus-5-5)_

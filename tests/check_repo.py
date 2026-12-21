@@ -269,11 +269,14 @@ rj = ROOT / 'research/structure/reliability.json'
 if rj.exists():                                                  # the agreement on record can be worked out again from the coders' own files
     import importlib.util
     sp2 = importlib.util.spec_from_file_location('structure_study', ROOT / 'pipeline/research/structure_study.py'); ss2 = importlib.util.module_from_spec(sp2); sp2.loader.exec_module(ss2)
-    rel = json.load(open(rj)); srcs = [ROOT / s for s in rel.get('sources', [])]
-    if len(srcs) != 2 or not all(s.exists() for s in srcs): fails.append('research/structure/reliability.json must name the two coders\' files it came from (research/structure/coders/), and both must be in the repo')
-    else:
+    rel_rounds = ss2.rounds()                                     # every round, appended by agree --write, never replaced (21 Dec 2026)
+    if not rel_rounds: fails.append('research/structure/reliability.json holds no coding round')
+    for rr in rel_rounds:
+        srcs = [ROOT / s for s in rr.get('sources', [])]
+        if len(srcs) != 2 or not all(s.exists() for s in srcs): fails.append(f'research/structure/reliability.json round {rr.get("date")} must name the two coders\' files it came from (research/structure/coders/), and both must be in the repo'); continue
         agr, both = ss2.agreement(ss2.load(srcs[0]), ss2.load(srcs[1]))
-        if {k: list(x) for k, x in agr.items()} != rel.get('fields') or len(both) != rel.get('videos'): fails.append('research/structure/reliability.json does not match its two coders\' files: run structure_study.py agree A B --write')
+        if {k: list(x) for k, x in agr.items()} != rr.get('fields') or len(both) != rr.get('videos'): fails.append(f'research/structure/reliability.json round {rr.get("date")} does not match its two coders\' files')
+    if 'rounds' in json.load(open(rj)) and json.load(open(rj)).get('pooled') != {k: list(v) for k, v in ss2.pooled(rel_rounds).items()}: fails.append('research/structure/reliability.json: the pooled counts are not the sum of its rounds')
 ev = (ROOT / 'channel/EVIDENCE.md').read_text()
 if len(re.findall(r'^\| \d+ \|', ev, re.M)) < 20: fails.append('channel/EVIDENCE.md lost its rows: every rule the channel depends on has one, with a grade')
 

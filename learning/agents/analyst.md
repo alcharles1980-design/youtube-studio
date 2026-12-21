@@ -5,3 +5,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i279 NEW -> Merging main brings main's media into the index and the pre-commit media check blocks... -> no check yet
 - i280 NEW -> Main added two single-coder SpaceX rows to videos.csv; compare A after the merge gives... -> no check yet
 - i281 NEW -> pre-commit media check should skip paths whose blob equals origin/main's -> no check yet
+- i282 NEW -> agree --write replaced the earlier round's reliability.json: a round-based record must append; judging on... -> no check yet
+- i283 NEW -> Resolving lesson files in a merge by keeping both sides duplicated lines and reopened... -> no check yet
+- i284 NEW -> tests/test_structure_reliability.py: every round on record recomputes from its coders' files, pooled = sum, agree... -> no check yet

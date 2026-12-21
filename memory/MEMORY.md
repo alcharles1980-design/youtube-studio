@@ -15,13 +15,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-11 · Seedance/Wan drift on colour and camera angle (state both early); Wan 2.2 5B suits slow prep shots, Seedance the hero shots
 
 ## Learnings (auto)
-- 2026-12-21 · findings_A.md counted 2 hits from other channels (12 Dec WSJ, More Perfect Union) as breakouts with no ordinary videos of their own; same-channel only, big-number hook is 4/7 against 3/10 _(structure-study-A, claude-opus-5-5)_
-- 2026-12-21 · Merging main brings main's media into the index and the pre-commit media check blocks the merge commit as if the branch added them; check git diff --cached --diff-filter=A origin/main, then --no-verify with the reason _(structure-study-A, claude-opus-5-5)_
-- 2026-12-21 · Main added two single-coder SpaceX rows to videos.csv; compare A after the merge gives 11 against 11, so findings_A.md no longer matches a re-run _(structure-study-A, claude-opus-5-5)_
 
-## Corrections from Albert (auto)
-- A fix can undo an older fix (pilot draft 4 brought back N7, N9, N10, F7): after any rewrite, run ai_tells KNOWN-WRONG and re-read SCRIPT_FLAWS' Wrong examples.
-- A cold reviewer can be wrong on a fact (the $10,000 "fail"): re-check the source before changing the script, and say which was wrong.
 - A fix can undo older fixes (pilot draft 4 brought back N7, N9, N10, F7; v5, 4 more): after any rewrite run ai_tells KNOWN-WRONG and re-read SCRIPT_FLAWS' Wrong examples.
 - Test docs by cold start: a fresh agent planning a NEW topic from the repo found a crashing voice job and Buffett text baked into the shared render engine that passing checks never showed.
 - A cold reviewer can be wrong on a fact (the $10,000 "fail" was the old note's error): re-check the source before changing the script, and say which was wrong. The same scorecard still caught 8 real slips our earlier passes missed.
@@ -135,6 +129,11 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-20 · ship.sh waited on 'pending' though GitHub showed the run completed: its query reads runs by head_sha and an in-flight duplicate keeps it pending; it cleared on its own after a few minutes _(ops/overnight-engine, unknown)_
 - 2026-12-20 · spend_check summed ESTIMATE and ACTUAL rows of one job; read $11.29 for $5.47 spent _(ops/overnight-engine, unknown)_
 - 2026-12-20 · Doc paths and the c9 script list are checked only by the 25-minute run: the fast preflight now runs check_repo.py --no-tests _(ops/overnight-engine, unknown)_
+- 2026-12-21 · findings_A.md counted 2 hits from other channels (12 Dec WSJ, More Perfect Union) as breakouts with no ordinary videos of their own; same-channel only, big-number hook is 4/7 against 3/10 _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Merging main brings main's media into the index and the pre-commit media check blocks the merge commit as if the branch added them; check git diff --cached --diff-filter=A origin/main, then --no-verify with the reason _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Main added two single-coder SpaceX rows to videos.csv; compare A after the merge gives 11 against 11, so findings_A.md no longer matches a re-run _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · agree --write replaced the earlier round's reliability.json: a round-based record must append; judging on the last round alone hid that chapters fails pooled (21/28) _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Resolving lesson files in a merge by keeping both sides duplicated lines and reopened done ideas: take main's side, then append only the branch's new lines _(structure-study-A, claude-opus-5-5)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

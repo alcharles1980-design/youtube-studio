@@ -33,6 +33,8 @@ Next step: python3 pipeline/research/structure_study.py ours   (step 5: after th
 - 21 Dec 2026 (step 4, commit e0c0fb93): five leads into channel/blueprints/1-company-stories.md (dated Evidence lines) and channel/EVIDENCE.md rows 25-29, all grade D (exact tests p 0.18-1.0). One planned change for the next company-story video: big number in the first spoken sentence, by 0:03. Blueprint version stays 1. Decision line in memory/DECISIONS.md.
 - 21 Dec 2026: merged origin/main (79ce0daa): pre-push took main's version (already has our env-var fix); videos.csv kept both sides. Main's two single-coder SpaceX rows make `compare A` give 11 against 11 (same direction); findings_A.md left as the two-coder basis (README "What exists (21 Dec 2026)").
 
+- 21 Dec 2026 (fresh review: FIX FIRST, fixed): reliability.json keeps every round (14 Dec restored from origin/main, 21 Dec appended); agree --write appends, never replaces; compare judges fields pooled (POOL_RULE; test tests/test_structure_reliability.py; selftest 23). Pooled, chapters 21/28 (75%) fails: EVIDENCE row 29 withdrawn; four leads remain, all D. findings_A.md re-run (11 v 11) with a correction note. Stale GUARDRAIL lines and memory duplicates from the merge removed (memory files = main + this branch's 5 new lines).
+
 ## Open
 - A second coder on the two SpaceX rows (AyAQ3Bkxamo, SqVTrw9WjeY), then `compare A --write` may replace findings_A.md.
 - A coder from another model or a person on a few videos, to test the same-model agreement.

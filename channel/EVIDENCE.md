@@ -54,6 +54,7 @@ Rows 8, 11, 14, 15 and 17 rest on R2, R1, R4, R3 with R5, and R10 with R13 (RULE
 | 27 | Company stories: the question is stated by about 0:20 | median 21 s against 30 s (8 and 11 videos; p 0.51) | D | outline timings against retention at 60 s |
 | 28 | Company stories: a spoken roadmap | 3 of 9 against 1 of 11 (p 0.28); most videos of both kinds have none, and row 9 leans the other way | D | row 9's test; not on the same video as row 25's change |
 | 29 | Company stories: more chapters (about 6, not 4) | median 6 against 4 (7 and 9 videos with chapters; p 1.0) | D | chapter count against percentage viewed at 5 videos |
+| | **Correction (21 Dec 2026, fresh review; appended):** row 29 is **withdrawn**: chapters failed the 14 Dec round (6/10) and pooled over both rounds agree 21 of 28 (75%), under the 80% bar, so it is not compared (`research/structure/reliability.json` now keeps every round). Row 27's field passes pooled (24 of 28, 86%) and stands at D. The p-values in rows 25 and 28 are Fisher exact; in rows 26, 27 and 29 Mann-Whitney (ties, normal approximation). The 17-of-17 reliability of the 21 Dec round alone overstated it: pooled, 16 of 17 fields are reliable. | | | |
 
 ## How a grade moves
 - **Up to C:** the pattern holds across dozens of videos or channels.
