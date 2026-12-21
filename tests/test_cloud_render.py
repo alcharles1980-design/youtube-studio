@@ -3,6 +3,8 @@ without a second launch, a short chunk is not cached, a failed job STOPS with th
 Run: python3 tests/test_cloud_render.py"""
 import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
+import atexit, shutil
+_BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # the test's own temp folders go when it ends (a full states run made 25 GB)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'
 sys.path.insert(0, str(ROOT / 'pipeline/render')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
