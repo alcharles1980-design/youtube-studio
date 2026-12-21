@@ -32,7 +32,7 @@ Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{s
 narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
-import json, sys, subprocess, pathlib, re, shutil, atexit
+import json, os, sys, subprocess, pathlib, re, shutil, atexit
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
@@ -55,6 +55,7 @@ if _path is None:
     try: _path = json.loads((HERE.parents[2] / 'ops/engine.json').read_text()).get('default_path', 'local')
     except (OSError, ValueError): _path = 'local'
 if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud, not {_path!r}')
+if _path == 'cloud' and os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': sys.exit('RENDER: cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); use --path local (the default)')
 if _path == 'cloud' and ('--chunks' not in sys.argv or DRAFT): sys.exit('RENDER: --path cloud films the body chunks: use it with --chunks and not with --draft')
 if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own cache; the 1080p chunks, hook film and page are never touched
     import os; os.environ['YS_DRAFT'] = 'dsf'

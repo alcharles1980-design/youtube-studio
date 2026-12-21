@@ -29,6 +29,13 @@ SCHED_TIMEOUT = 300
 LAUNCH_LAG = 120      # seconds a launch may take to show in the job list
 ATTEMPTS = 2
 
+CLOUD_OFF = 'cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); set YS_CLOUD_EXPERIMENTAL=1 only for tests and the rewrite'
+
+
+def require_enabled():
+    if os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': raise SystemExit(CLOUD_OFF)
+
+
 JOB_PY = r'''
 import hashlib, json, os, pathlib, platform, subprocess, sys, tarfile, time
 def sh(cmd, **k): return subprocess.run(cmd, check=True, **k)
@@ -395,6 +402,7 @@ def locked(work):
 
 def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=False, wait=True, api=None, keep=None, launch=True):
     """ONE LAUNCH PHASE PER INVOCATION. launch=True starts an invocation (render_video calls it once); the calls the render_video loop makes while it answers 3 pass launch=False: they only settle and fetch."""
+    require_enabled()
     if launch: new_invocation()
     with locked(work) as got:
         if not got: return 2
@@ -548,7 +556,7 @@ def own_estimate_rows(st):
 
 def resume_open(api, work, st, wait=True, slice_s=540):
     """the CLI resume / status / fetch: ONE invocation under the same lock as run() (pass 5 N4), with its own single launch phase for jobs a crash left unlaunched; then settle one slice."""
-    new_invocation()
+    require_enabled(); new_invocation()
     with locked(work) as got:
         if not got: return 2
         try:
@@ -629,6 +637,7 @@ def parity(video, work, frames=30, para=None, tooling=True, api=None):
 if __name__ == '__main__':
     a = sys.argv[1:]; flag = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     if not a: sys.exit(__doc__)
+    require_enabled()
     tooling = '--tooling' in a
     if a[0] == 'smoke': sys.exit(smoke(tooling))
     elif a[0] == 'parity' and len(a) >= 3: sys.exit(parity(a[1], a[2], int(flag('--frames', 30)), int(flag('--para')) if flag('--para') else None, tooling=True))

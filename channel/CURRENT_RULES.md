@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 325. Left out on purpose: 9. Could not place: 14.
+Rules: 325. Left out on purpose: 9. Could not place: 15.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -401,4 +401,5 @@ Dated or rule lines the script could not give a stage (heuristic parsing); read 
 - A glyph missing from the bundled fonts falls back to a system font that differs between ... -> PILOT_LESSONS.md:271 (Hugging Face build, Phase 1 (21 ...)
 - ship.sh printed "pending" after the PR had merged and was green (PR 124): it read runs ... -> PILOT_LESSONS.md:272 (Hugging Face build, Phase 1 (21 ...)
 - Local chunks were filmed with whatever Playwright was installed (1.63) while the cloud used 1.66.1: 31 ... -> PILOT_LESSONS.md:274 (Hugging Face build, Phase 1 (21 ...)
+- Six review rounds each found another way the cloud path could pay twice (PL 203, 208 ... -> PILOT_LESSONS.md:275 (Hugging Face build, Phase 1 (21 ...)
 - Production machinery: restart-proof, measured, content-keyed, two paths (Albert's approvals of 21 Dec 2026, ~00:44 ET; a ... -> RULES.md:224 (R20 Production machinery: restart-proof, measured, content-keyed ...)

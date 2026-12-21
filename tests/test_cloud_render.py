@@ -5,6 +5,7 @@ import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _t
 import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
 import atexit, shutil
 _BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # the test's own temp folders go when it ends (a full states run made 25 GB)
+os.environ['YS_CLOUD_EXPERIMENTAL'] = '1'      # the cloud path is switched off without this (step A)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'
 sys.path.insert(0, str(ROOT / 'pipeline/render')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
