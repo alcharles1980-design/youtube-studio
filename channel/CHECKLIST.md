@@ -201,3 +201,4 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 181 -> different scenes, not one scene re-drawn: embeddings checked (scene_similarity)
 - [ ] PILOT_LESSONS 182 -> every picture labelled; framing and kind rotate (shot_kind)
 - [ ] PILOT_LESSONS 183 -> R19 strict from 2026-12-21 and SpaceX v5 only; v4 gets WARN (test_r19_count)
+- [ ] PILOT_LESSONS 184 -> spend counts actual job costs once; his approved amount is the cap (spend_check)

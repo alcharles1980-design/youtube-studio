@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 316. Left out on purpose: 9. Could not place: 7.
+Rules: 317. Left out on purpose: 9. Could not place: 7.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -29,7 +29,7 @@ Rules: 316. Left out on purpose: 9. Could not place: 7.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 95 rules)
+(key `script`; 96 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -119,6 +119,7 @@ Rules: 316. Left out on purpose: 9. Could not place: 7.
 - **PL106** Document-page cards (styled as a filing) highlighted ... [contract_check] -> PL:PL106 +1
 - **PL111** PILOT_LESSONS 111 -> event scenes only where the ... [card_sources] -> CL:[Look and sound]
 - **PL112** SpaceX v3: scenes with a subject (satellites ... [scene_events] -> PL:PL112 +1
+- **PL184** spend_check summed both the ESTIMATE and the ... [spend_check] -> PL:PL184 +1
 - One or two light jokes -> CL:[Body]
 - No "wait for the end" teasing -> CL:[Body]
 - on trial) Every number, date and quote has ... -> CL:[Rules (channel/RULES.md, from]

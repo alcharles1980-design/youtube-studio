@@ -32,12 +32,32 @@ def video_rows(rows, name):
 def albert_spend_word(status_text):
     """His recorded word allows spend past the limits when the dollar amount is in his words, or (20 Dec 2026: he answered "yes you can
     spend more" to a question naming the amount) on the spend box that carries his word, written by scripts/approve.py record."""
+    return albert_spend_cap(status_text) is not None
+
+
+def albert_spend_cap(status_text):
+    """-> the highest dollar amount his recorded spend word allows (from his words, or from the spend box his word sits on), or None.
+    20 Dec 2026: a word with an amount is a cap, not a blank cheque (SpaceX: "up to $8.50")."""
+    caps = []
     for line in (status_text or '').splitlines():
         m = re.search(r'\*\*Albert \(\d{1,2} \w+ \d{4}\):\*\*\s*["\u201c][^"\u201d]+["\u201d]', line)
         if not m: continue
-        if re.search(r'\$\s*\d', m.group(0)): return True
-        if re.search(r'(?i)\bspend\b', line[:m.start()]) and re.search(r'\$\s*\d', line[:m.start()]): return True
-    return False
+        own = re.findall(r'\$\s*(\d+(?:\.\d+)?)', m.group(0))
+        box = re.findall(r'\$\s*(\d+(?:\.\d+)?)', line[:m.start()]) if re.search(r'(?i)\bspend\b', line[:m.start()]) else []
+        if own or box: caps.append(max(float(x) for x in (own or box)))
+    return max(caps) if caps else None
+
+
+def job_id(r):
+    m = re.match(r'\s*(\S+)\s+(ESTIMATE|ACTUAL)\b', r.get('what', '') or '')
+    return (m.group(1), m.group(2)) if m else (None, None)
+
+
+def counted(rows):
+    """The rows that are real spend: an ESTIMATE row stands only until the ACTUAL row of the same job is written
+    (20 Dec 2026: both were summed and SpaceX read $11.29 for $5.47 really spent)."""
+    actual = {job_id(r)[0] for r in rows if job_id(r)[1] == 'ACTUAL'}
+    return [r for r in rows if not (job_id(r)[1] == 'ESTIMATE' and job_id(r)[0] in actual)]
 
 
 def analyse(jobs, rows, status_text='', t=None, allowed=None):
@@ -52,12 +72,13 @@ def analyse(jobs, rows, status_text='', t=None, allowed=None):
         if j.get('kind') == 'cloud-render':
             if j.get('hardware') not in c['allowed_hardware']: fails.append(f'SPEND: cloud render {nm} ran on "{j.get("hardware")}"; allowed: Hugging Face CPU Jobs {c["allowed_hardware"]}')
             if str(j.get('final_check', '')).upper() != 'PASS': fails.append(f'SPEND: cloud render {nm} has no final_check: PASS (its result must equal {c["must_equal"]})')
-    word = albert_spend_word(status_text); total = sum(money(r) for r in rows)
+    rows = counted(rows); cap = albert_spend_cap(status_text); word = cap is not None; total = sum(money(r) for r in rows)
     for r in rows:
         if money(r) > s['max_run_usd'] and 'albert' not in r.get('approved_by', '').lower() and not word:
             fails.append(f'SPEND: a run cost ${money(r):.2f} ("{r.get("what", "")[:50]}"), over the ${s["max_run_usd"]:g} a run, with no word of Albert recorded')
     if total > s['max_video_usd'] and not word: fails.append(f'SPEND: this video has cost ${total:.2f}, over ${s["max_video_usd"]:g}, with no word of Albert recorded in status.md')
-    return fails, [], f'SPEND: {len(rows)} costs row(s), ${total:.2f} of ${s["max_video_usd"]:g}; {len(jobs)} job(s)'
+    elif word and total > max(cap, s['max_video_usd']): fails.append(f'SPEND: this video has cost ${total:.2f}, over the ${cap:g} his recorded word allows')
+    return fails, [], f'SPEND: {len(rows)} costs row(s), ${total:.2f} of ${max(cap or 0, s["max_video_usd"]):g}; {len(jobs)} job(s)'
 
 
 def run(video, costs=None):
@@ -73,3 +94,4 @@ if __name__ == '__main__':
     sys.exit(ip.run_cli('spend_check', lambda v: run(v, costs), [x for x in a if x not in ('--costs', costs)]))
 
 # Holds PILOT_LESSONS PL154 (channel/PILOT_LESSONS.md row 154; rule R18, 20 Dec 2026): this file is that lesson's check.
+# Holds PILOT_LESSONS 184 (channel/PILOT_LESSONS.md row 184, 20 Dec 2026): estimates superseded by actuals; a word with an amount is a cap.
