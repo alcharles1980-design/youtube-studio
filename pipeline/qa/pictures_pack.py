@@ -103,15 +103,19 @@ def narration_end(folder):
 def pace_into_map(work, out, video=None):
     """(19 Dec 2026) run the pace check on the pack's own probe of the page and write the verdict into map.md's header, so slow stretches are found
     BEFORE the full render. The probe is the BODY only (the hook is not in it): the body numbers apply. A FAIL goes on the first line."""
+    import pace_probe
     probe = pathlib.Path(work) / 'probe_5fps.mp4'; m = pathlib.Path(out) / 'map.md'
-    if not probe.exists() or not m.exists(): return None
+    if not m.exists(): return None
+    if (pathlib.Path(work) / 'page.html').exists(): pace_probe.fresh_probe(work)      # PILOT_LESSONS 163: a probe older than the page is filmed again
+    if not probe.exists(): return None
+    pace_probe.keep_probe(work, out)                                                   # kept beside the pack so a later difference can be diffed
     # (20 Dec 2026) judge only up to the end of the narration: after it comes the engine's end card, which holds by design (final_check skips it too).
     end = (narration_end(pathlib.Path(video)) if video else None) or narration_end(pathlib.Path(work))
     r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []), capture_output=True, text=True)
     res = pace_check.summarise(r.stdout, r.returncode)
     t = m.read_text().split('\n')
     t.insert(1, ('PACE FAIL (body, the page as filmed, ' if res['fail'] else 'PACE PASS (body, the page as filmed, ') + res['head'] + '): ' + res['slow']
-                 + ('  Fix the slow stretches BEFORE the full render (art-director).' if res['fail'] else ''))
+                 + ('  Fix the slow stretches BEFORE the full render (art-director).' if res['fail'] else (' ' + pace_probe.margin_note(r.stdout)).rstrip()))
     m.write_text('\n'.join(t)); print(t[1]); return res
 
 def info_into_map(video, out):
@@ -165,7 +169,7 @@ def r18_into_map(video, work, out, real=None):
     def tf(v):
         f = pathlib.Path(out) / 'textfit.json'
         return text_fit.analyse(json.loads(f.read_text())['steps']) if f.exists() else (['TEXTFIT: no built page (work/page.html) to measure'], [], 'TEXTFIT: no measurement')
-    for label, fn in (('UNIQUE', unique_images.run), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
+    for label, fn in (('UNIQUE', unique_images.run), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
         try: f, w, i = fn(video)
         except Exception as e: f, w, i = [], [f'{label}: could not run ({type(e).__name__}: {str(e)[:80]})'], f'{label}: skipped'
         res[label] = (f, i)

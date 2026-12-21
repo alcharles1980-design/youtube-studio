@@ -71,7 +71,9 @@
    "ch_",
    "cv_"
   ],
-  "exempt_note": "a numeric hold card (a chart or figure card) stays legal under the existing number-hold rule (pace_targets.json number_hold_min_s)"
+  "exempt_note": "a numeric hold card (a chart or figure card) stays legal under the existing number-hold rule (pace_targets.json number_hold_min_s)",
+  "flat_std": 3.0,
+  "flat_note": "parallax-aware (20 Dec 2026): in a window the plan marks 'parallax', a block whose grey levels vary by under this much (a plain sky, a flat table) cannot show a camera move and is not judged; a block with texture must still change"
  },
  "layout": {
   "named_types": [

@@ -30,7 +30,8 @@ def panel_kinds(video):
     f = pathlib.Path(video) / 'visuals/panels.py'
     return dict(re.findall(r"""\badd\(\s*['"](\w+)['"]\s*,\s*['"](\w+)['"]""", f.read_text())) if f.exists() else {}
 
-def motion(cam):
+def motion(cam, e=None):
+    if e is not None and e.get('v4'): return v4_motion(e)
     try: z0, z1, px, py = (list(cam) + [0, 0, 0, 0])[:4]
     except TypeError: return 'static'
     dz = z1 - z0; size = 'slight' if abs(dz) < 0.06 else 'medium' if abs(dz) < 0.15 else 'big'
@@ -39,7 +40,25 @@ def motion(cam):
         return f'pan-{d}' + ('+zoom' if abs(dz) >= 0.03 else '')
     return f'push-in-{size}' if dz > 0 else f'pull-out-{size}' if dz < 0 else 'static'
 
+V4_KINDS = [('map', 'map'), ('wall', 'wall'), ('split', 'split'), ('docz', 'docz'), ('tl', 'timeline'), ('chart2', 'chart'), ('quote', 'quote'), ('card', 'card')]
+UNIQUE_RE = re.compile(r'^(p\d+[a-z]+|nasa_\w+|hk\w+)$')    # R18 unique pictures (GPU-made or archive): never "generic" (variety is judged on the plan)
+
+def v4_layout(e):
+    """An R18 entry (v4: bgm pictures and the new layout overlays): its named layouts, one per sentence, joined (e.g. 'card+chart'); a sentence with none is a photo."""
+    out = []
+    for st in e.get('steps', []):
+        ks = {o.get('k') for o in st if isinstance(o, dict)}
+        out.append(next((n for k, n in V4_KINDS if k in ks), 'photo'))
+    return 'v4:' + '+'.join(sorted(set(out)))
+
+def v4_motion(e):
+    for st in e.get('steps', []):
+        for o in st:
+            if isinstance(o, dict) and o.get('k') == 'bgm': return 'parallax-' + str(o.get('mv'))
+    return 'parallax'
+
 def layout(e, kinds, scenes):
+    if e.get('v4'): return v4_layout(e)
     bg = str(e.get('bg', ''))
     covers = [m for st in e.get('steps', []) for o in st if isinstance(o, dict) and o.get('k') == 'card'
               for m in re.findall(r'bg/cv_(\w+?)_\d+\.jpg', str(o.get('big', '')))]
@@ -53,7 +72,7 @@ def layout(e, kinds, scenes):
 
 def analyse(spec, kinds=None, scenes=()):
     """-> (rows, fails, shares): rows [(i, layout, motion)], fails [str], shares {'layout': {k: n}, 'motion': {k: n}}."""
-    kinds = kinds or {}; rows = [(i, layout(e, kinds, scenes), motion(e.get('cam'))) for i, e in enumerate(spec)]
+    kinds = kinds or {}; rows = [(i, layout(e, kinds, scenes), motion(e.get('cam'), e)) for i, e in enumerate(spec)]
     n = len(rows); fails = []
     for what, ix in (('layout', 1), ('motion', 2)):
         i = 0
@@ -74,7 +93,7 @@ def analyse(spec, kinds=None, scenes=()):
 
 def scene_analyse(step_scenes, tags, neutral=()):
     """step_scenes [(entry, step, scene)] -> (fails, info). Family = tags[scene]['family'] or its kind; generic = family neutral/generic or scene in neutral."""
-    fam = lambda sc: (tags.get(sc) or {}).get('family') or (tags.get(sc) or {}).get('kind') or 'untagged'
+    fam = lambda sc: 'unique' if UNIQUE_RE.match(str(sc)) else (tags.get(sc) or {}).get('family') or (tags.get(sc) or {}).get('kind') or 'untagged'
     gen = lambda sc: fam(sc) in ('neutral', 'generic') or sc in neutral
     n = len(step_scenes); fails = []
     if not n: return fails, {'steps': 0, 'generic': 0, 'families': {}, 'uses': {}}

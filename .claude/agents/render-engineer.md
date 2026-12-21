@@ -45,3 +45,5 @@ R18h -> a cloud render (Hugging Face CPU Jobs, split by chunk, cpu-upgrade) is a
 R19c -> run `python3 pipeline/qa/scene_similarity.py content/<folder> --embed` (DINOv2 small, CPU or inside the GPU batch job) so the embeddings are cached before precheck; the model is in models_allowed.yaml (scene_similarity)
 R19a -> more pictures come through multi-image layouts, never by cutting faster than 2.5 s (unique_images)
 **Page build (added 21 Dec 2026):** `python3 pipeline/render/engine/build.py content/<folder> WORK` builds the body page, prepares its pictures and runs the glyph check (every glyph must be in the bundled fonts); `render_video.py` runs it for you.
+
+**Tools added 21 Dec 2026:** `pipeline/qa/pace_probe.py` (the pack probe and the pace of the finished 720p copy, run by `render_video.py`) and `tests/test_r18_imagery_tools.py` (archive, depth-motion and cloud-split tools).

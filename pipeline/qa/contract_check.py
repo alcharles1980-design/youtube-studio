@@ -31,6 +31,7 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
                     empty (pictures pack's frame_fill.txt, pipeline/qa/frame_fill.py); a layout over twice in a row or over 25% of the video, a camera move over 25%
                     (visuals/spec.py, pipeline/qa/variety_check.py); CARD-SOURCES (PILOT_LESSONS 105, 102): a figure with no claims row, a source line that names
                     none of its row's documents, an own sum without 'our arithmetic', a digit in a panel/chart id (pipeline/qa/card_sources.py)
+  CHART-COMPLETE / CARD-OVERLAP  every bar and label of a chart fully drawn and on screen 0.3 s before the cut; no text printing over text or past its card (pipeline/qa/chart_complete.py, card_overlap.py, PILOT_LESSONS 130)
           R18 (20 Dec 2026, Albert 16:08 ET; strict = FAIL for videos dated 2026-12-21 or later and the opt-in videos (SpaceX after v3), WARN for older ones; channel/imagery_targets.json)
                     UNIQUE (unique_images.py), ARCHIVE (archive_sources.py), MOTION (motion_check.py), LAYOUT (layout_variety.py), TEXTFIT (text_fit.py, the pack's browser measurement),
                     CLIPS (clips_check.py), SPEND (spend_check.py), DISCLOSURE (ai_disclosure.py, R18i)
@@ -745,6 +746,16 @@ def check_frame_variety(v, add):
                 if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:220])
             if not fails: add('PASS', 'VARIETY: no layout over twice in a row, none over a quarter of the video')
         except Exception as e: add('WARN', f'VARIETY: could not run variety_check.py ({type(e).__name__}: {str(e)[:80]})')
+    for mod, label, ok_msg in (('chart_complete', 'CHART-COMPLETE', 'every bar and label of every chart is fully drawn and on screen 0.3 s before the scene cuts'),
+                               ('card_overlap', 'CARD-OVERLAP', 'no text line prints over another or runs past its card (charts and panels)')):      # PILOT_LESSONS 130 (pictures review r13)
+        if (here / f'{mod}.py').exists() and (v / 'visuals/charts.py').exists():
+            try:
+                m = __import__(mod)
+                fails, lines = m.run(v, quiet=True)
+                for l in lines:
+                    if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:230])
+                if not fails: add('PASS', f'{label}: {ok_msg}')
+            except Exception as e: add('WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})')
     if (here / 'card_sources.py').exists() and (v / 'claims.yaml').exists():      # PILOT_LESSONS 105 and 102
         try:
             import card_sources

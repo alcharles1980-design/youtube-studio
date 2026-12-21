@@ -66,7 +66,7 @@ def cots(stage):   # NASA $278M + $118M added = $396M (c11); SpaceX $454M (c125 
     d.text((395, base - 396 * px + 40), '$396M', font=F(ANTON, 80), fill=INK, anchor='rm'); label_box(d, 585, base + 26, 'NASA')
     if stage >= 1:
         vbar(d, 1090, base, 454, px, 330, RED, top='$454M', inner=('SPACEX', WHITE, 56)); label_box(d, 1255, base + 26, 'SPACEX')
-        dashed(d, (370, base - 454 * px), (1480, base - 454 * px), INK, 4); txt(d, (1255, 255), '53%, OUR ARITHMETIC', F(ANTON, 58), RED, 'mm')
+        dashed(d, (370, base - 454 * px), (1480, base - 454 * px), INK, 4); txt(d, (1255, 330), '53%, OUR ARITHMETIC', F(ANTON, 58), RED, 'mm')
     axis(d, base); return im
 def starlink_sales(stage):   # c68: 3.869 -> 11.387 (script 3.9, 7.6, 11.4); stage 0 axes only, 1 the 2023 bar, 2 all three
     im, d = screen(); title(d, 'STARLINK SALES, DOLLARS BILLION'); sub(d, 'Over the two years to 2025'); base = 880; px = 520 / 11.4
@@ -152,8 +152,8 @@ def opsnine(stage):   # nine months 2026: Starlink +5.211, rockets -1.211, AI -3
     d.rectangle((560 + 40, top, 560 + 40 + 260, y1), fill=RED, outline=INK, width=7); hatch(d, 600, top, 860, y1, RED); d.text((730, (top + y1) / 2), '-$1.2B', font=F(ANTON, 60), fill=WHITE, anchor='mm'); label_box(d, 730, base + 26, 'ROCKETS', 42)
     y2 = y1 + 3.295 * px
     d.rectangle((900 + 40, y1, 900 + 40 + 260, y2), fill=RED, outline=INK, width=7); hatch(d, 940, y1, 1200, y2, RED); d.text((1070, (y1 + y2) / 2), '-$3.3B', font=F(ANTON, 60), fill=WHITE, anchor='mm'); label_box(d, 1070, base + 26, 'AI', 42)
+    d.rectangle((1240 + 40, base - 0.705 * px, 1240 + 40 + 260, base), fill=GREEN, outline=INK, width=7); hatch(d, 1280, base - 0.705 * px, 1540, base, GREEN); d.text((1410, base - 0.705 * px - 14), '+$0.7B', font=F(ANTON, 80), fill=GREEN, anchor='ms'); label_box(d, 1410, base + 26, 'GROUP', 42)   # the end bar is in every stage (pictures review r13 finding 12)
     if stage >= 1:
-        d.rectangle((1240 + 40, base - 0.705 * px, 1240 + 40 + 260, base), fill=GREEN, outline=INK, width=7); hatch(d, 1280, base - 0.705 * px, 1540, base, GREEN); d.text((1410, base - 0.705 * px - 14), '+$705M', font=F(ANTON, 80), fill=GREEN, anchor='ms'); label_box(d, 1410, base + 26, 'GROUP', 42)
         txt(d, (1410, 340), 'MATCHES SPACEX\'S', F(INTER, 34), INK, 'ma'); txt(d, (1410, 382), 'OWN TOTAL', F(INTER, 34), INK, 'ma')
     axis(d, base); return im
 def gap(stage):   # Q3 2026: cash from the business 9.631, building spend 19.593 (AI 84%), gap -9.96
@@ -215,15 +215,15 @@ def backlog(stage):   # 28.4 -> 63.0 (2.2x); ~67% within a year; 14.1 cloud; Sta
         d.rectangle((900, 720, 1790, 990), fill=YEL, outline=INK, width=5)
         for k, l in enumerate(['A CONTRACT TO LAND A', 'PAYLOAD ON THE MOON', 'WITH STARSHIP']): txt(d, (930, 770 + k * 76), l, F(ANTON, 60), INK, 'lm')
     axis(d, base, 130, 830); return im
-def launches(stage):    # Q3 2025: 44 launches, Q3 2026: 35. Stage 0 = empty axis; 1 = the 35 bar (said first); 2 = plus the 44 bar ("down from 44")
+def launches(stage):    # Q3 2025: 44 launches, Q3 2026: 35. BOTH bars, each with its quarter, in every stage (pictures review r13 finding 1: the stages only change the scene under the chart)
     im, d = screen(); title(d, 'LAUNCHES IN THE THIRD QUARTER'); sub(d, 'Same quarter, a year apart'); base = 880; px = 520 / 44
-    if stage >= 2: vbar(d, 420, base, 44, px, 330, YEL, top='44'); label_box(d, 585, base + 26, 'Q3 2025')
-    if stage >= 1: vbar(d, 1020, base, 35, px, 330, RED, top='35'); label_box(d, 1185, base + 26, 'Q3 2026')
+    vbar(d, 420, base, 44, px, 330, YEL, top='44'); label_box(d, 585, base + 26, 'Q3 2025')
+    vbar(d, 1020, base, 35, px, 330, RED, top='35'); label_box(d, 1185, base + 26, 'Q3 2026')
     axis(d, base); return im
 def revsub(stage):    # monthly revenue per consumer subscriber: 83 (Q3 2025), 66 (Q2 2026), 69 (Q3 2026)
     im, d = screen(); title(d, 'MONTHLY REVENUE PER CONSUMER SUBSCRIBER, DOLLARS'); sub(d, 'Starlink'); base = 880; px = 520 / 83
     for i, (n, v, c) in enumerate([('Q3 2025', 83, YEL), ('Q2 2026', 66, WHITE), ('Q3 2026', 69, RED)]):
-        if stage >= i: x = 260 + i * 460; vbar(d, x, base, v, px, 300, c, top=f'${v}'); label_box(d, x + 150, base + 26, n)
+        x = 260 + i * 460; vbar(d, x, base, v, px, 300, c, top=f'${v}'); label_box(d, x + 150, base + 26, n)   # all three bars with their quarter in every stage (finding 2)
     axis(d, base); return im
 def good(stage):    # Starlink Q3 operating profit 2.4 vs 1.2 a year earlier; AI +431M
     im, d = screen(); title(d, 'STARLINK OPERATING PROFIT, JULY TO SEPTEMBER'); sub(d, 'Dollars billion, third quarter of 2026 against 2025'); base = 810; px = 450 / 2.4
@@ -255,7 +255,7 @@ def plate(boxes, ttl=None, subt=None):
     if ttl: title(d, ttl)
     if subt: sub(d, subt)
     for x, y, w, h, k, big, small, fill in boxes:
-        nw = max([d.textlength(k or '', font=F(INTER, 34))] + [d.textlength(b, font=F(ANTON, 58)) for b in big] + [d.textlength(t, font=F(INTER, 36)) for t in small])
+        nw = max([d.textlength(k or '', font=F(INTER, 34)) + 2 * len(k or '')] + [d.textlength(b, font=F(ANTON, 58)) for b in big] + [d.textlength(t, font=F(INTER, 36)) for t in small])
         w = min(w, int(nw) + 70); h = 24 + (54 if k else 0) + 70 * len(big) + (6 + 48 * len(small) if small else 0) + 18
         d.rectangle((x + 12, y + 12, x + w + 12, y + h + 12), fill=(210, 208, 202)); d.rectangle((x, y, x + w, y + h), fill=fill, outline=INK, width=7)
         yy = y + 24
@@ -277,11 +277,17 @@ def reasons(stage):    # SpaceX's own reasons for Q3 growth
     if stage >= 1: b.append((130, 720, 820, 200, 'ALSO', ['MORE USE OF GROK'], [], YEL))
     if stage >= 2: b.append((1000, 250, 790, 420, 'CURSOR, BOUGHT 14 AUG 2026', ['VALUED AT $60B,', 'PAID IN SPACEX SHARES'], ['$608M OF SALES TO 30 SEP'], WHITE))
     return plate(b, "SPACEX'S OWN REASONS", 'Third quarter of 2026')
-def compute(stage):   # stage 0: the count; 1: + the GPU equipment lease (under the lease sentence)
-    b = [(130, 230, 1660, 290, 'NAMEPLATE COMPUTE, 30 SEP 2026', ['1.7 GIGAWATTS'], ["SPACEX'S COUNT", 'UP FROM 0.6 GW A YEAR EARLIER'], WHITE)]
-    if stage >= 1:
-        b.append((130, 550, 800, 440, 'GPU EQUIPMENT LEASE, 1 DEC 2026', ['UP TO $51.3B'], ['FROM AN APOLLO-MANAGED ENTITY', 'AT AN AVERAGE RATE OF ABOUT 8.28%', 'IT BUYS IT, THEN LEASES IT TO SPACEX'], WHITE))
-    return plate(b, 'BUILDING THE COMPUTING')
+def compute(stage):   # stage 0: the count; 1: + the GPU equipment lease (under the lease sentence). Big plates sized to fill the paper panel (pictures review r13 finding 7: a small plate in one corner left the panel half blank)
+    im, d = screen(); title(d, 'BUILDING THE COMPUTING')
+    def box(x, y, w, h, k, big, small, fill=WHITE, bs=150, ss=46, ks=40):
+        d.rectangle((x + 14, y + 14, x + w + 14, y + h + 14), fill=(210, 208, 202)); d.rectangle((x, y, x + w, y + h), fill=fill, outline=INK, width=7)
+        txt(d, (x + 40, y + 34), k, F(INTER, ks), RED, sp=2); txt(d, (x + 40, y + 100), big, F(ANTON, bs), INK)
+        for j, t in enumerate(small): txt(d, (x + 40, y + 100 + bs + 40 + j * (ss + 10)), t, F(INTER, ss), GREY)
+    if stage == 0: box(260, 290, 1400, 520, 'NAMEPLATE COMPUTE, 30 SEP 2026', '1.7 GIGAWATTS', ["SPACEX'S COUNT", 'UP FROM 0.6 GW A YEAR EARLIER'], bs=190, ss=58)
+    else:
+        box(140, 300, 850, 500, 'NAMEPLATE COMPUTE, 30 SEP 2026', '1.7 GIGAWATTS', ["SPACEX'S COUNT", 'UP FROM 0.6 GW A YEAR EARLIER'], bs=100, ss=36, ks=32)
+        box(1020, 300, 760, 500, 'GPU EQUIPMENT LEASE, 1 DEC 2026', 'UP TO $51.3B', ['FROM AN APOLLO-LINKED ENTITY', 'AT AN AVERAGE RATE OF ABOUT 8.28%', 'IT BUYS IT, THEN LEASES IT TO SPACEX'], bs=100, ss=34, ks=32)
+    return im
 def customer_b(stage):   # the 10-Q's "Customer B": a faceless silhouette (ours, not a person) and the card; 34.5% of revenue, Jul-Sep 2026 (c152). Right side left free for the Analyst.
     im, d = screen(); title(d, 'ONE CUSTOMER, JULY TO SEPTEMBER 2026')
     d.ellipse((200, 300, 400, 500), fill=GREY, outline=INK, width=7); d.pieslice((80, 520, 520, 960), 180, 360, fill=GREY, outline=INK, width=7)

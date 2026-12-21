@@ -10,7 +10,7 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 **Owns:** The checks behind the boxes of status.md section 9 (gates 10b-10d) and the QA report (the showrunner ticks the boxes from your report; you do not edit status.md).
 **First, every run (Albert, 14 Dec 2026):** read `channel/AGENT_STANDARDS.md` and your stage's row; you are not done until its checks pass. For this stage also: loudness -16 LUFS, and:
 - P26 -> pace_check.py on the render (pre_albert)
-- P22, P23 -> charts to scale and inside the frame (no check)
+- P22, P23 -> charts to scale and inside the frame (chart_complete)
 - P27 -> a number or comparison card under ~2.5 s is a finding (pace_check)
 **Reads:** The render, the timings in `voice/`, `visuals/spec.py`, `claims.yaml`, `channel/BENCHMARK.md` section "The numbers to meet or beat", `channel/PILOT_LESSONS.md` section 4 and rows 60+ (what slipped through before), `channel/AGENT_STANDARDS.md` section 3 (the one hold-threshold table).
 **Writes:** Nothing by hand. The check tools you run write their own outputs (the QA report, the review pack's list) into `audits/`.

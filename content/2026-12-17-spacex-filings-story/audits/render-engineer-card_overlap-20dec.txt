@@ -1,0 +1,1 @@
+CARD-OVERLAP: PASS: 0 charts or panels with a text line over another or past its card (0 lines; PILOT_LESSONS 130)

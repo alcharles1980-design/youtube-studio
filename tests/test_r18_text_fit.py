@@ -77,3 +77,13 @@ if __name__ == "__main__":
                 _tb.print_exc()
     print(f"{__file__}: {_fails} failure(s)" if _fails else f"{__file__}: all good")
     raise SystemExit(1 if _fails else 0)
+
+
+def test_sliding_band_partly_off_page_is_not_a_fault_but_still_checked_for_overlap():
+    """20 Dec 2026 (SpaceX R18 body): the chapter band slides in from below the page; a sample taken mid-slide must not fail 'runs off the page'."""
+    band = {'text': 'CHAPTER 4', 'slide': True, 'box': [110, 1017, 347, 1108], 'container': [0, 0, 1920, 1080]}
+    f, _, _ = t.analyse([step([band])])
+    assert not f
+    other = {'text': 'SRC', 'box': [200, 1030, 500, 1070], 'container': [0, 0, 1920, 1080]}
+    f, _, _ = t.analyse([step([band, other])])
+    assert f and 'overlaps' in f[0]
