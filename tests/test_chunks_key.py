@@ -1,7 +1,7 @@
 """chunks.py cache keys cover what a paragraph's frames read (cross-fade from the previous paragraph; 19 Dec 2026)."""
 import json, sys, pathlib, copy, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'pipeline/render/engine'))
-import chunks
+import chunks, fingerprint
 
 def paras():
     P = [dict(t0=0.0, bg='a', cam=[1, 1.1, 0, 0]), dict(t0=10.0, bg='a', cam=[1, 1.1, 0, 0]),
@@ -11,13 +11,24 @@ def paras():
     B += [dict(para=3, t0=39.8, add=[dict(k='stamp', t='late', x=1, y=1)])]
     return B, P
 
-def keys(B, P, shift=0.0):
+def make_work(B, P, shift=0.0, work=None, files=None, face='{}', logo='"logo"'):
+    """a built page in a work folder with its bg/ pictures, noise.png and fonts/ (what build.py makes); -> page path"""
     B = copy.deepcopy(B); P = copy.deepcopy(P)
     for b in B: b['t0'] += shift
     for p in P: p['t0'] += shift
-    html = 'x const BEATS=%s, PARAS=%s, FACE={} y window.TOTAL=%s; z' % (json.dumps(B), json.dumps(P), 50.0 + shift)
-    d = tempfile.mkdtemp(); f = pathlib.Path(d, 'page.html'); f.write_text(html)
-    return [c['key'] for c in chunks.chunk_plan(f, d)]
+    w = pathlib.Path(work or tempfile.mkdtemp()); (w / 'bg').mkdir(parents=True, exist_ok=True); (w / 'fonts').mkdir(exist_ok=True)
+    names = set()
+    for i in range(len(P)): names.update(fingerprint.beat_images(B, P, i))
+    for n in names:
+        if not (w / 'bg' / n).exists(): (w / 'bg' / n).write_bytes(('pixels of ' + n).encode())
+    for n, data in (files or {}).items(): (w / n).parent.mkdir(parents=True, exist_ok=True); (w / n).write_bytes(data)
+    if not (w / 'noise.png').exists(): (w / 'noise.png').write_bytes(b'noise')
+    if not (w / 'fonts/Anton.ttf').exists(): (w / 'fonts/Anton.ttf').write_bytes(b'anton')
+    html = 'x const BEATS=%s, PARAS=%s, FACE=%s, LOGO=%s; window.TOTAL=%s; z' % (json.dumps(B), json.dumps(P), face, logo, 50.0 + shift)
+    f = w / 'page.html'; f.write_text(html); return f
+
+def keys(B, P, shift=0.0, **kw):
+    f = make_work(B, P, shift, **kw); return [c['key'] for c in chunks.chunk_plan(f)]
 
 def test_overlay_before_chapter_start_changes_key():
     B, P = paras(); k0 = keys(B, P)
@@ -48,6 +59,63 @@ def test_timeline_shift_leaves_keys():
 
 def test_key_version_tag():
     assert chunks.KEY_VERSION
+
+def with_pictures():
+    B, P = paras(); B[1]['add'] = [dict(k='bgm', img='aa', L=1, mv='lr'), dict(k='wall', imgs=['w1', 'w2']), dict(k='split', a=dict(img='sa'), b=dict(img='sb'))]
+    B[2]['add'] = [dict(k='map', img='mp')]; return B, P
+
+def changed(files=None, **kw):
+    B, P = with_pictures(); w = tempfile.mkdtemp(); k0 = keys(B, P, work=w); k1 = keys(B, P, work=w, files=files, **kw); return k0, k1
+
+def test_bgm_picture_bytes_change_key():
+    k0, k1 = changed({'bg/aa.jpg': b'new pixels'}); assert k0[1] != k1[1] and k0[2] != k1[2] and k0[0] == k1[0] and k0[4] == k1[4], 'paragraph 1 and its follower (cross-fade) re-film; others do not'
+
+def test_depth_layer_bytes_change_key():
+    for layer in ('bg/aa_mid.webp', 'bg/aa_near.webp'):
+        k0, k1 = changed({layer: b'new depth'}); assert k0[1] != k1[1], layer
+
+def test_split_wall_map_pictures_change_key():
+    for f, i in (('bg/sa.jpg', 1), ('bg/w2.jpg', 1), ('bg/mp.jpg', 2)):
+        k0, k1 = changed({f: b'changed'}); assert k0[i] != k1[i], f
+
+def test_archive_picture_bytes_change_key():
+    B, P = paras(); w = tempfile.mkdtemp(); k0 = keys(B, P, work=w); k1 = keys(B, P, work=w, files={'bg/a.jpg': b'an archive picture, new bytes'}); assert k0 != k1 and all(x != y for x, y in zip(k0, k1))
+
+def test_face_logo_noise_font_shoot_change_key():
+    B, P = paras(); w = tempfile.mkdtemp(); k0 = keys(B, P, work=w)
+    assert keys(B, P, work=w, face='{"x":1}') != k0, 'face'
+    assert keys(B, P, work=w, logo='"other logo"') != k0, 'logo'
+    assert keys(B, P, work=w, files={'noise.png': b'other noise'}) != k0, 'noise'
+    assert keys(B, P, work=w, files={'fonts/Anton.ttf': b'other font'}) != k0, 'font file'
+    s = chunks.fingerprint.HERE / 'shoot.py'; orig = s.read_bytes()
+    try: s.write_bytes(orig + b'\n# changed'); assert keys(B, P, work=w) != k0, 'shoot.py'
+    finally: s.write_bytes(orig)
+
+def test_missing_picture_raises_not_hashes_as_missing():
+    B, P = with_pictures(); f = make_work(B, P); (f.parent / 'bg/mp.jpg').unlink()
+    try: chunks.chunk_plan(f)
+    except FileNotFoundError as e: assert 'mp.jpg' in str(e)
+    else: assert False, 'a missing picture must raise'
+
+def test_rename_without_new_bytes_same_key_only_by_name():
+    B, P = paras(); k0 = keys(B, P); assert keys(B, P) == k0, 'the same content in a fresh folder gives the same keys'
+
+def test_two_work_folders_same_keys():
+    B, P = with_pictures(); assert keys(B, P) == keys(B, P)
+
+def test_same_name_new_mtime_same_bytes_same_key():
+    B, P = with_pictures(); w = tempfile.mkdtemp(); k0 = keys(B, P, work=w); import os, time; time.sleep(0.01)
+    for f in (pathlib.Path(w) / 'bg').iterdir(): os.utime(f, None)
+    assert keys(B, P, work=w) == k0
+
+def test_memo_follows_content_not_path():
+    B, P = with_pictures(); w = tempfile.mkdtemp(); k0 = keys(B, P, work=w); f = pathlib.Path(w) / 'bg/aa.jpg'; f.write_bytes(b'x' * 40)     # same path, different size
+    assert keys(B, P, work=w) != k0
+
+def test_draft_mode_in_key():
+    import os; B, P = paras(); k0 = keys(B, P); os.environ['YS_DRAFT'] = 'dsf'
+    try: assert keys(B, P) != k0
+    finally: del os.environ['YS_DRAFT']
 
 
 if __name__ == '__main__':

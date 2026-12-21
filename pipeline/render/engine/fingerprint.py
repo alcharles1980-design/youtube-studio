@@ -1,0 +1,81 @@
+"""fingerprint.py: the one content fingerprint of a chunk (PILOT_LESSONS 204; R20a, 21 Dec 2026). Used by chunks.py (the render), prefilm.py and cloud_render.py.
+
+A frame may be reused only when every input that makes it is byte-identical. Before 21 Dec 2026 the key hashed one `bg` file per paragraph from
+visuals/backgrounds and named every other picture by NAME only: an archive picture read as 'missing', a depth layer, a face, the logo, noise.png, a font
+or shoot.py could change and nothing re-filmed. The key of a paragraph now covers:
+  - KEY_VERSION and the page template without its data (page_tmpl.html code, as before);
+  - the paragraph's own entry and beats and the previous paragraph's (times in frames relative to the start; chunks.py builds that part);
+  - the BYTES of every picture file the page loads for paragraphs i-1 and i, read from the built page's own bg/ folder (the upscaled jpg and the
+    _mid / _near depth layers; archive pictures too): `beat_images()` mirrors page_tmpl.html's own loading;
+  - the FACE and LOGO data (they sit inside the data block that the template hash cuts out);
+  - noise.png, the bundled font files, shoot.py (encode settings, preload code) and the engine's render_env.json;
+  - draft mode.
+A named picture that is not there raises FileNotFoundError: nothing hashes as 'missing'. The memo is keyed by (path, size, mtime_ns), never by path alone."""
+import hashlib, json, os, pathlib, re
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+_MEMO = {}
+
+
+def file_hash(p):
+    p = pathlib.Path(p); st = p.stat()          # raises FileNotFoundError: a named file that is missing is an error, never 'missing'
+    k = (str(p), st.st_size, st.st_mtime_ns)
+    if k not in _MEMO: _MEMO[k] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    return _MEMO[k]
+
+
+def beat_images(beats, paras, i):
+    """-> sorted picture file names (with extension) the page loads to draw paragraph i: its background and every picture its beats name
+    (bgm / map `img`, wall `imgs`, split `a.img` / `b.img`; a bgm with depth layers `L` also its _mid and _near webp). Mirrors page_tmpl.html."""
+    names = set(); P = paras[i]
+    if P.get('bg') and P['bg'] != 'paper': names.add(f"{P['bg']}.jpg")
+    for b in beats:
+        if b.get('para') != i: continue
+        for o in b.get('add', []):
+            if o.get('img'):
+                names.add(f"{o['img']}.jpg")
+                if o.get('k') == 'bgm' and o.get('L'): names.update((f"{o['img']}_mid.webp", f"{o['img']}_near.webp"))
+            for x in o.get('imgs', []) or []: names.add(f'{x}.jpg')
+            for x in (o.get('a'), o.get('b')):
+                if isinstance(x, dict) and x.get('img'): names.add(f"{x['img']}.jpg")
+    return sorted(names)
+
+
+def data_parts(html):
+    """FACE and LOGO text (inside the data block the template hash cuts out)."""
+    m = re.search(r', FACE=(.*?), LOGO=(.*?); ?window\.TOTAL=', html, re.S)
+    return (hashlib.sha256(m.group(1).encode()).hexdigest()[:16], hashlib.sha256(m.group(2).encode()).hexdigest()[:16]) if m else ('', '')
+
+
+def picture_dir(page, bgdir=None):
+    d = pathlib.Path(page).parent / 'bg'
+    return d if d.is_dir() else pathlib.Path(bgdir) if bgdir else d
+
+
+def pictures(page, bgdir, beats, paras, i):
+    """-> [(name, hash)] for paragraphs i-1 and i, read from the built page's bg/ (else bgdir)."""
+    d = picture_dir(page, bgdir); names = set(beat_images(beats, paras, i)) | (set(beat_images(beats, paras, i - 1)) if i else set())
+    out = []
+    for n in sorted(names):
+        f = d / n
+        if not f.exists() and bgdir and (pathlib.Path(bgdir) / n).exists(): f = pathlib.Path(bgdir) / n
+        if not f.exists(): raise FileNotFoundError(f'fingerprint: paragraph {i} loads {n} but {f} does not exist: build the page again (python3 pipeline/render/engine/build.py) before keying or filming')
+        out.append((n, file_hash(f)))
+    return out
+
+
+def fonts_dir(page):
+    d = pathlib.Path(page).parent / 'fonts'
+    return d if d.is_dir() else ROOT / 'env/fonts'
+
+
+def globals_fingerprint(page):
+    """what every chunk of this page shares: noise, fonts, shoot.py, render_env.json, FACE, LOGO."""
+    page = pathlib.Path(page); g = {}
+    noise = page.parent / 'noise.png'; g['noise'] = file_hash(noise) if noise.exists() else ''
+    fd = fonts_dir(page); g['fonts'] = sorted((f.name, file_hash(f)) for f in fd.glob('*') if f.is_file()) if fd.is_dir() else []
+    g['shoot'] = file_hash(HERE / 'shoot.py')
+    env = HERE / 'render_env.json'; g['env'] = file_hash(env) if env.exists() else ''
+    g['face_logo'] = data_parts(page.read_text())
+    return g

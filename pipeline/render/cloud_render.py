@@ -45,7 +45,7 @@ def split(chunks, n):
 
 def todo(video, work, paras=None):
     import chunks
-    plan = chunks.chunk_plan(pathlib.Path(work) / 'page.html', pathlib.Path(video) / 'visuals/backgrounds')
+    plan = chunks.chunk_plan(pathlib.Path(work) / 'page.html')
     cache = pathlib.Path(work) / 'chunks'
     keep = [c for c in plan if not (cache / f"{c['key']}.mp4").exists()]
     if paras: keep = [c for c in keep if paras[0] <= c['i'] + HOOK(video) <= paras[1]]

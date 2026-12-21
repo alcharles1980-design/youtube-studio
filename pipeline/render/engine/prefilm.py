@@ -108,7 +108,7 @@ def film(copy, work):
         import chunks, concurrent.futures as cf
         # film into the cache only: no body_v.mp4 (a 2.3 GB join nobody uses; the final render joins its own), 19 Dec 2026
         cache = work / 'chunks'; cache.mkdir(exist_ok=True)
-        plan = chunks.chunk_plan(work / 'page.html', copy / 'visuals/backgrounds')
+        plan = chunks.chunk_plan(work / 'page.html')
         todo = [c for c in plan if not (cache / f"{c['key']}.mp4").exists()]
         print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
         def one(c):
@@ -128,7 +128,7 @@ def status(work):
     meta = json.loads((work / 'prefilm.json').read_text())
     lock = render_lock.read(work); running = bool(lock and render_lock.alive(lock.get('pid')))
     bg = pathlib.Path(meta.get('video', '')) / 'visuals/backgrounds'
-    plan = chunks.chunk_plan(work / 'page.html', bg) if (work / 'page.html').exists() else []
+    plan = chunks.chunk_plan(work / 'page.html') if (work / 'page.html').exists() else []
     have = sum((work / 'chunks' / f"{c['key']}.mp4").exists() for c in plan)
     print(f"pre-film {'RUNNING (pid ' + str(lock['pid']) + ')' if running else 'not running'}: {have} of {len(plan)} paragraphs filmed in {work / 'chunks'}")
     return have, len(plan), running

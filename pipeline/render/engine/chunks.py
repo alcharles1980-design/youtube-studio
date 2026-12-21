@@ -12,7 +12,8 @@ usage (normally called by render_video.py --chunks):
 import json, re, sys, os, math, hashlib, pathlib, subprocess, concurrent.futures as cf
 HERE = pathlib.Path(__file__).resolve().parent
 FPS = 30
-KEY_VERSION = 'key-v2-prevbeats'
+import fingerprint
+KEY_VERSION = 'key-v3-content'
 
 def page_data(page):
     h = pathlib.Path(page).read_text()
@@ -31,20 +32,18 @@ def rel(x, t0):
     if isinstance(x, list): return [rel(v, t0) for v in x]
     return x
 
-def file_hash(p, memo={}):
-    p = pathlib.Path(p)
-    if p not in memo: memo[p] = hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else 'missing'
-    return memo[p]
+file_hash = fingerprint.file_hash          # one hash function (fingerprint.py): a missing file raises, nothing hashes as 'missing'
 
-def chunk_plan(page, bgdir):
-    beats, paras, total, th = page_data(page)
+def chunk_plan(page, bgdir=None):
+    """One key per paragraph (fingerprint.py). The pictures are read from the built page's own bg/ folder; bgdir is only a fallback for a file that is not there."""
+    beats, paras, total, th = page_data(page); glob = fingerprint.globals_fingerprint(page)
     out = []
     for i, P in enumerate(paras):
         t0, t1 = P['t0'], (paras[i + 1]['t0'] if i + 1 < len(paras) else total)
         prev = {k: v for k, v in paras[i - 1].items() if k not in ('t0', 't1')} if i else None
         mine = rel(dict(P, t1=t1), t0)
         bs = [rel(b, t0) for b in beats if b.get('para') == i]
-        imgs = sorted({x['bg'] for x in [P] + ([paras[i - 1]] if i else []) if x.get('bg')})
+        pics = fingerprint.pictures(page, bgdir, beats, paras, i)
         # the cross-fade draws the previous paragraph too (page_tmpl.html render()): at a chapter start its whole scene (overlays,
         # rain, drip: those read its beats and its start), elsewhere its background, whose 0.6 s beat pulse reads its last beats.
         # KEY_VERSION: a cache made under an older formula is never reused (19 Dec 2026).
@@ -54,7 +53,7 @@ def chunk_plan(page, bgdir):
             pbeats = [b for b in beats if b.get('para') == i - 1]
             if P.get('chapter'): pb = [round((pt0 - t0) * FPS), [rel(b, t0) for b in pbeats]]
             else: pb = [[rel(b, t0) for b in pbeats if b['t0'] > t0 - 0.6 - 1.0 / FPS]]
-        key = hashlib.sha256(json.dumps([KEY_VERSION + ('+draft720' if os.environ.get('YS_DRAFT') else ''), th, mine, prev, pb, bs, [(b, file_hash(f'{bgdir}/{b}.jpg')) for b in imgs]], sort_keys=True).encode()).hexdigest()[:20]
+        key = hashlib.sha256(json.dumps([KEY_VERSION + ('+draft720' if os.environ.get('YS_DRAFT') else ''), th, mine, prev, pb, bs, pics, glob], sort_keys=True).encode()).hexdigest()[:20]
         # frame f shows time f/FPS: a paragraph owns the frames from the first at or after its start
         a = math.ceil(t0 * FPS - 1e-6)
         z = math.ceil(t1 * FPS - 1e-6) if i + 1 < len(paras) else int(total * FPS)
@@ -100,7 +99,7 @@ def fit(src, n, dst):
 def render(video, work):
     video, work = pathlib.Path(video), pathlib.Path(work)
     cache = work / 'chunks'; cache.mkdir(exist_ok=True)
-    plan = chunk_plan(work / 'page.html', video / 'visuals/backgrounds')
+    plan = chunk_plan(work / 'page.html')
     todo = [c for c in plan if not (cache / f"{c['key']}.mp4").exists()]
     print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
     def film(c):
@@ -119,7 +118,7 @@ def render(video, work):
 
 def seed(video, old_work, old_body, cache):
     cache = pathlib.Path(cache); cache.mkdir(parents=True, exist_ok=True)
-    plan = chunk_plan(pathlib.Path(old_work) / 'page.html', pathlib.Path(video) / 'visuals/backgrounds')
+    plan = chunk_plan(pathlib.Path(old_work) / 'page.html')
     for c in plan:
         out = cache / f"{c['key']}.mp4"
         if out.exists(): continue
@@ -134,7 +133,7 @@ if __name__ == '__main__':
     if a[:1] == ['render']: print(render(a[1], a[2]))
     elif a[:1] == ['seed']: seed(*a[1:5])
     elif a[:1] == ['plan']:
-        plan = chunk_plan(pathlib.Path(a[2]) / 'page.html', pathlib.Path(a[1]) / 'visuals/backgrounds')
+        plan = chunk_plan(pathlib.Path(a[2]) / 'page.html')
         todo = [c['i'] for c in plan if not (pathlib.Path(a[2]) / 'chunks' / f"{c['key']}.mp4").exists()]
         print(f'{len(todo)} of {len(plan)} paragraphs to film:', todo)
     else: print(__doc__)
