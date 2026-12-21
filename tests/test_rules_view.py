@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as td:
 r = subprocess.run([sys.executable, str(ROOT / 'scripts/rules.py'), 'check'], capture_output=True, text=True)
 ok(r.returncode == 0, 'the real channel/CURRENT_RULES.md is current: ' + r.stdout.strip())
 t = (ROOT / 'channel/CURRENT_RULES.md').read_text()
-ok(len(t.split()) < 5300,   # 5200 until 20 Dec 2026 (R19 added four lessons and a rule)
+ok(len(t.split()) < 5800,   # 5200 until 20 Dec 2026 (R19 added four lessons and a rule); 5300 until 21 Dec 2026 (R20 rules of the Hugging Face step A, 5546 words)
     f'the view stays short ({len(t.split())} words)')
 # (20 Dec 2026) limit 4500 -> 5200 words: R17 and lessons 97-110 (Albert's v2 notes) added about 400 words of rules.
 print('rules view test: all good' if not fails else f'{len(fails)} failure(s)'); sys.exit(1 if fails else 0)
