@@ -21,6 +21,8 @@ Status: building
 - 18 Dec 2026 (night 5): 0 parts again; the free model was busy every try. Still 25 of 34 done, 9 left. Two nights running: Albert asked whether to switch to --engine local (frames + transcript). Night 6 scheduled 19 Dec 08:10 UTC.
 - 19 Dec 2026 (night 6): 7 parts done (the free model answered, with some busy tries); 32 of 34 done, 2 left. Night 7 scheduled 20 Dec 08:10 UTC.
 
+- 21 Dec 2026 (night 8, run 05:45 ET, deferred from 03:10 so it would not load the SpaceX v4 render): the last 2 parts written (3 requests, 1 busy try); 34 of 34 done, all 18 videos complete. Next: research/structure/README.md step 2 (two coders, agree, merge, compare).
+
 ## Next step
 - After the allowance renews (08:00 UTC): `python3 pipeline/research/watch_notes.py run research/structure/sample_A.csv --out research/structure/notes/A --max 20` in this folder; commit and push; when 0 parts are left, step 2.
 
