@@ -12,7 +12,7 @@ async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0, draft='')
     from playwright.async_api import async_playwright   # inside main (20 Dec 2026): the argument checks run without a browser library
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 1920, 'height': 1080}, device_scale_factor=(2 / 3 if draft == 'dsf' else 1))   # draft 'dsf': the page lays out at 1920x1080 and the screenshot is 1280x720
-        await pg.goto(pathlib.Path(page).resolve().as_uri()); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(1500)
+        await pg.goto(pathlib.Path(page).resolve().as_uri()); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(1500); await pg.evaluate('Promise.all(window._pre||[])')
         if stills:
             pathlib.Path(out).mkdir(parents=True, exist_ok=True)
             for t in stills:
@@ -36,7 +36,7 @@ if DRAFT and DRAFT not in DRAFT_MODES: sys.exit(f'shoot: --draft / YS_DRAFT is o
 if '--stills' in args:
     k = args.index('--stills'); asyncio.run(main(args[0], args[1], stills=[float(x) for x in args[k + 1:]]))
 elif '--probe' in args:
-    k = args.index('--probe'); asyncio.run(main(args[0], args[1], probe=int(args[k + 1])))
+    k = args.index('--probe'); r = args.index('--range') if '--range' in args else None; asyncio.run(main(args[0], args[1], probe=int(args[k + 1]), rng=(int(args[r + 1]), int(args[r + 2])) if r else None))      # --probe K --range A Z: the probe of one stretch only (R18c trial, 20 Dec 2026)
 elif '--range' in args:
     k = args.index('--range'); asyncio.run(main(args[0], args[1], rng=(int(args[k + 1]), int(args[k + 2])), draft=DRAFT))
 elif '--part' in args:

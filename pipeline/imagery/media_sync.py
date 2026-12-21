@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""media_sync.py: keep a video's NEW pictures out of git (Albert / main session, 20 Dec 2026: the branch's image history is already about 7.9 GB unpushed).
+
+  python3 pipeline/imagery/media_sync.py push  content/<folder>     upload every picture of the manifest's kinds that is not on Hugging Face yet and (re)write visuals/media_manifest.json
+  python3 pipeline/imagery/media_sync.py fetch content/<folder>     download every manifest file missing (or with a wrong sha256) into its local folder; build.py and pictures_pack call this first
+  python3 pipeline/imagery/media_sync.py check content/<folder>     exit 1 when a manifest file is missing locally and not fetchable
+
+What is synced: files named by visuals/image_notes.yaml (visuals/backgrounds/<id>.jpg), visuals/depth/*.png and visuals/archive/*.jpg. Store: private dataset Greattests/youtube-studio-media, path
+videos/<folder name>/visuals/<kind>/<file>. The manifest (small, committed) lists path, sha256, size, hf_path and a `source` pointer (visuals/sources.yaml for archive items; visuals/jobs.yaml + image_notes.yaml for GPU images and depth maps).
+The local folders are git-ignored (the video's .gitignore): never `git add` a picture. The token is read by huggingface_hub and never printed."""
+import hashlib, json, pathlib, sys
+REPO = 'Greattests/youtube-studio-media'
+
+
+def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+
+
+def wanted(video):
+    """-> [(kind, local path)] the files this tool owns."""
+    video = pathlib.Path(video); v = video / 'visuals'; out = []
+    try:
+        import yaml; ids = list((yaml.safe_load((v / 'image_notes.yaml').read_text()) or {}).get('images', {}))
+    except Exception: ids = []
+    for i in ids:
+        f = v / 'backgrounds' / f'{i}.jpg'
+        if f.exists(): out.append(('backgrounds', f))
+    for kind, pat in (('depth', '*.png'), ('archive', '*.jpg')):
+        out += [(kind, f) for f in sorted((v / kind).glob(pat))] if (v / kind).is_dir() else []
+    return out
+
+
+def source_of(video, kind, f):
+    return 'visuals/sources.yaml' if kind == 'archive' else 'visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)'
+
+
+def manifest_path(video): return pathlib.Path(video) / 'visuals/media_manifest.json'
+
+
+def load(video):
+    f = manifest_path(video); return json.loads(f.read_text()) if f.exists() else {'repo': REPO, 'files': []}
+
+
+def push(video):
+    from huggingface_hub import HfApi
+    video = pathlib.Path(video).resolve(); api = HfApi(); m = load(video); have = {r['path']: r for r in m['files']}; ops = []
+    from huggingface_hub import CommitOperationAdd
+    for kind, f in wanted(video):
+        rel = f'visuals/{kind}/{f.name}'; h = sha(f); hf = f'videos/{video.name}/{rel}'
+        if have.get(rel, {}).get('sha256') != h: ops.append(CommitOperationAdd(path_in_repo=hf, path_or_fileobj=str(f)))
+        have[rel] = {'path': rel, 'sha256': h, 'size': f.stat().st_size, 'hf_path': hf, 'source': source_of(video, kind, f)}
+    api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True)
+    for k in range(0, len(ops), 40): api.create_commit(REPO, ops[k:k + 40], repo_type='dataset', commit_message=f'{video.name}: pictures ({len(ops[k:k + 40])})')
+    m = {'repo': REPO, 'note': 'pictures live on Hugging Face, not in git; `python3 pipeline/imagery/media_sync.py fetch content/<folder>` restores them', 'files': sorted(have.values(), key=lambda r: r['path'])}
+    manifest_path(video).write_text(json.dumps(m, indent=1) + '\n'); return len(ops), len(m['files'])
+
+
+def fetch(video, quiet=True):
+    video = pathlib.Path(video).resolve(); m = load(video); got = 0
+    for r in m['files']:
+        f = video / r['path']
+        if f.exists() and sha(f) == r['sha256']: continue
+        from huggingface_hub import hf_hub_download
+        import shutil
+        p = hf_hub_download(m.get('repo', REPO), r['hf_path'], repo_type='dataset'); f.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, f)
+        if sha(f) != r['sha256']: raise SystemExit(f'media_sync: {r["path"]} downloaded with a wrong sha256')
+        got += 1
+    if got or not quiet: print(f'media_sync: {got} file(s) fetched, {len(m["files"])} in the manifest')
+    return got
+
+
+def check(video):
+    video = pathlib.Path(video).resolve(); bad = [r['path'] for r in load(video)['files'] if not (video / r['path']).exists()]
+    for b in bad: print('MISSING', b)
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if len(a) != 2 or a[0] not in ('push', 'fetch', 'check'): sys.exit(__doc__)
+    if a[0] == 'push': print('uploaded %d new file(s); manifest lists %d' % push(a[1]))
+    elif a[0] == 'fetch': fetch(a[1], False)
+    else: sys.exit(check(a[1]))
