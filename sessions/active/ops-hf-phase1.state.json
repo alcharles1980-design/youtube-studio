@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/hf-phase1)",
-  "objective": "(no objective written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
-  "current_task": "(no task written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
+  "objective": "HF two-path production (local default, cloud optional) with restart, fingerprint and measured-memory fixes, ready for Albert's full test",
+  "current_task": "Phase 1 built; waiting for the fresh review before ship",
   "project": "youtube-studio",
   "branch": "ops/hf-phase1",
   "status": "building",
