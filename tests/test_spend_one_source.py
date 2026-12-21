@@ -28,6 +28,10 @@ def test_tooling_never_counts_to_a_video_but_to_tooling_and_month():
     assert S.spend(video='2026-12-17-spacex-filings-story', rows=rows) == 2.40
     assert S.spend(kind='tooling', rows=rows) == 0.07 and S.spend(month='2026-12', rows=rows) == 2.47
 
+def test_tooling_estimate_yields_to_tooling_actual():
+    rows = [R('2026-12-21T03:00:00Z', 'ops/hf-phase1', 'tooling: tagx_0 ESTIMATE (smoke)', est='0.05'), R('2026-12-21T03:10:00Z', 'ops/hf-phase1', 'tooling: tagx_0 ACTUAL (COMPLETED, 3 min)', act='0.01')]
+    assert S.spend(kind='tooling', rows=rows) == 0.01
+
 def test_video_name_is_a_whole_word():
     rows = [R('2026-12-20T00:00:00Z', 'video/other', 'x', act='1')]; assert S.spend(video='vid', rows=rows) == 0.0 and S.spend(video='2026-12-17-other', rows=rows) == 1.0
 

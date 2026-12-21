@@ -1,0 +1,32 @@
+"""render_video.py --path local|cloud (PILOT_LESSONS 209): the default is local, a bad value or cloud without --chunks refuses before anything is touched, and cloud never films locally by itself.
+Run: python3 tests/test_render_path_switch.py"""
+import json, pathlib, subprocess, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RV = str(ROOT / 'pipeline/render/engine/render_video.py')
+
+def run(*a): return subprocess.run([sys.executable, RV, *a], capture_output=True, text=True, cwd=ROOT)
+
+def test_default_path_is_local_in_engine_json():
+    assert json.loads((ROOT / 'ops/engine.json').read_text())['default_path'] == 'local'
+
+def test_bad_path_refused():
+    r = run('content/x', '/tmp/ys-nowork', '--path', 'bogus'); assert r.returncode and 'local or cloud' in (r.stdout + r.stderr), r.stderr[-200:]
+
+def test_cloud_needs_chunks_and_not_draft():
+    r = run('content/x', '/tmp/ys-nowork2', '--path', 'cloud'); assert r.returncode and '--chunks' in (r.stdout + r.stderr), r.stderr[-200:]
+    r = run('content/x', '/tmp/ys-nowork3', '--path', 'cloud', '--chunks', '--draft'); assert r.returncode and 'not with --draft' in (r.stdout + r.stderr)
+
+def test_cloud_failure_has_no_fallback_in_the_source():
+    t = (ROOT / 'pipeline/render/engine/render_video.py').read_text(); i = t.index("if _path == 'cloud':\n        sys.path"); seg = t[i:i + 900]
+    assert 'sys.exit' in seg and 'YS_NO_LOCAL_FILM' in seg and seg.index('sys.exit') < seg.index("run(py, HERE / 'chunks.py'"), 'a failed cloud step must exit before the local chunks step'
+
+def test_chunks_refuses_to_film_when_cloud_was_chosen():
+    t = (ROOT / 'pipeline/render/engine/chunks.py').read_text(); assert "YS_NO_LOCAL_FILM" in t
+
+if __name__ == '__main__':
+    fails = []
+    for n, f in sorted(globals().items()):
+        if n.startswith('test_') and callable(f):
+            try: f()
+            except AssertionError as e: fails.append(f'{n}: {e}')
+    print('\n'.join(fails) if fails else 'render path switch test: all good'); sys.exit(1 if fails else 0)

@@ -23,6 +23,8 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
             pipeline/qa/voice_check.py pick_narration, no manual copy): VIDEO_DIR/voice/hook_mix.wav (punches and effects) if it
             exists, else voice/hook.wav, else WORK_DIR/voice/hook.wav, else Hugging Face (media.json). Its length must agree
             with the timing files (voice_check, 0.5 s) or the render stops. A few minutes on 2 CPUs.
+  --path local|cloud  where the body chunks are filmed (default: ops/engine.json default_path = local). cloud: pipeline/render/cloud_render.py films the missing chunks on Hugging Face
+            CPU Jobs, then everything below runs here. A cloud failure stops the render and prints the local command; there is NO automatic fallback (Albert, 21 Dec 2026).
   --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
 Afterwards it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
@@ -34,7 +36,7 @@ import json, sys, subprocess, pathlib, re, shutil, atexit
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
-if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--for-albert-review "<reason>"]   (--help for the rest)')
+if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--path local|cloud] [--for-albert-review "<reason>"]   (--help for the rest)')
 import render_lock, diskcheck
 _why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
 if _why.startswith('-'): sys.exit(f'RENDER: --for-albert-review needs a reason in words, and "{_why[:40]}" looks like another option (write --for-albert-review "<reason>" and put the other flags after it); nothing was filmed')   # 17 Dec 2026 review
@@ -48,6 +50,12 @@ diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, 
 work.mkdir(parents=True, exist_ok=True)
 render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not
 DRAFT = '--draft' in sys.argv
+_path = sys.argv[sys.argv.index('--path') + 1] if '--path' in sys.argv and sys.argv.index('--path') + 1 < len(sys.argv) else None
+if _path is None:
+    try: _path = json.loads((HERE.parents[2] / 'ops/engine.json').read_text()).get('default_path', 'local')
+    except (OSError, ValueError): _path = 'local'
+if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud, not {_path!r}')
+if _path == 'cloud' and ('--chunks' not in sys.argv or DRAFT): sys.exit('RENDER: --path cloud films the body chunks: use it with --chunks and not with --draft')
 if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own cache; the 1080p chunks, hook film and page are never touched
     import os; os.environ['YS_DRAFT'] = 'dsf'
     work = work / 'draft720'; work.mkdir(exist_ok=True)
@@ -129,6 +137,14 @@ if not ok: sys.exit('RENDER: the narration does not match its timing file (above
 if not ((work / 'hook_v.mp4').exists() and '--chunks' in sys.argv and hk.exists() and hk.read_bytes() == hook_html):
     run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if '--chunks' in sys.argv:
+    # --path local|cloud (PILOT_LESSONS 209; Albert, 21 Dec 2026): the default is ops/engine.json default_path ("local"). cloud films the missing chunks on Hugging Face CPU Jobs and
+    # the join, the checks and the copies below run here as always. A cloud failure STOPS the render with the local command: it never falls back by itself (not approved).
+    import os as _os
+    if _path == 'cloud':
+        sys.path.insert(0, str(HERE.parent)); import cloud_render
+        _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade')
+        if _rc: sys.exit(f'RENDER: the cloud step stopped (exit {_rc}); nothing was filmed locally instead. Run it again, or choose the local path: python3 {HERE.relative_to(HERE.parents[2])}/render_video.py {video} {work} --chunks --path local')
+        _os.environ['YS_NO_LOCAL_FILM'] = '1'
     run(py, HERE / 'chunks.py', 'render', video, work)
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")
 else:

@@ -19,7 +19,7 @@ import csv, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 COSTS = ROOT / 'sessions/costs.csv'
-_JOB = re.compile(r'^\s*(\S+)\s+(ESTIMATE|ACTUAL)\b')
+_JOB = re.compile(r'^\s*(?:tooling:\s*)?(\S+)\s+(ESTIMATE|ACTUAL)\b')
 _JOBHEX = re.compile(r'job ([0-9a-f]{16,})')
 
 
