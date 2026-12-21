@@ -12,6 +12,7 @@ Not checked (stub): that the cloud result byte-equals a local render; only the r
 import csv, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import imagery_plan as ip
+import spend as _spend
 import clips_check
 
 
@@ -54,10 +55,8 @@ def job_id(r):
 
 
 def counted(rows):
-    """The rows that are real spend: an ESTIMATE row stands only until the ACTUAL row of the same job is written
-    (20 Dec 2026: both were summed and SpaceX read $11.29 for $5.47 really spent)."""
-    actual = {job_id(r)[0] for r in rows if job_id(r)[1] == 'ACTUAL'}
-    return [r for r in rows if not (job_id(r)[1] == 'ESTIMATE' and job_id(r)[0] in actual)]
+    """One counting rule for all of it: pipeline/qa/spend.py (21 Dec 2026)."""
+    return _spend.counted(rows)
 
 
 def analyse(jobs, rows, status_text='', t=None, allowed=None):
@@ -72,7 +71,7 @@ def analyse(jobs, rows, status_text='', t=None, allowed=None):
         if j.get('kind') == 'cloud-render':
             if j.get('hardware') not in c['allowed_hardware']: fails.append(f'SPEND: cloud render {nm} ran on "{j.get("hardware")}"; allowed: Hugging Face CPU Jobs {c["allowed_hardware"]}')
             if str(j.get('final_check', '')).upper() != 'PASS': fails.append(f'SPEND: cloud render {nm} has no final_check: PASS (its result must equal {c["must_equal"]})')
-    rows = counted(rows); cap = albert_spend_cap(status_text); word = cap is not None; total = sum(money(r) for r in rows)
+    rows = counted(rows); cap = albert_spend_cap(status_text); word = cap is not None; total = _spend.spend(rows=rows)
     for r in rows:
         if money(r) > s['max_run_usd'] and 'albert' not in r.get('approved_by', '').lower() and not word:
             fails.append(f'SPEND: a run cost ${money(r):.2f} ("{r.get("what", "")[:50]}"), over the ${s["max_run_usd"]:g} a run, with no word of Albert recorded')
