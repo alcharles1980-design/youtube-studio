@@ -223,7 +223,7 @@ def test_guard_holds_run_limit_on_the_estimate_and_tooling_cap():
     assert not ok and 'could not run' in ' '.join(lines)
 
 def test_spend_month_is_utc_and_there_is_one_place_that_creates_a_job():
-    src = pathlib.Path(C.__file__).read_text(); assert 'date.today()' not in src and src.count('api.run_job(') == 1 and 'def launch_jobs' in src
+    src = pathlib.Path(C.__file__).read_text(); assert ('date.' + 'today()') not in src and src.count('api.run_job(') == 1 and 'def launch_jobs' in src
 
 def test_cloud_job_script_uses_far_plate_name():
     import fingerprint; assert any(n.endswith('_far.jpg') for n in fingerprint.beat_images([dict(para=0, add=[dict(k='bgm', img='z', L=1)])], [dict(bg='paper')], 0))

@@ -17,7 +17,7 @@ async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0, draft='')
         if stills:
             pathlib.Path(out).mkdir(parents=True, exist_ok=True)
             for t in sorted(stills):       # in time order: each chapter's pictures are loaded once and released when the next chapter starts (PILOT_LESSONS 206)
-                await pg.evaluate(f'preloadFor({t},{t})'); await pg.evaluate(SHOW.replace('__T__', str(t))); await pg.screenshot(path=f'{out}/still_{t}.jpg', type='jpeg', quality=85)
+                await pg.evaluate(f"typeof preloadFor==='function'&&preloadFor({t},{t})"); await pg.evaluate(SHOW.replace('__T__', str(t))); await pg.screenshot(path=f'{out}/still_{t}.jpg', type='jpeg', quality=85)
             await b.close(); return
         N = int(await pg.evaluate('TOTAL') * FPS); i, n = part; a, z = N * i // n, N * (i + 1) // n
         if rng: a, z = rng
@@ -26,7 +26,7 @@ async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0, draft='')
         ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS / k), '-i', '-', '-c:v', 'libx264']
                               + (['-vf', 'scale=320:-2'] if probe else ['-vf', 'scale=1280:720'] if draft == 'scale' else []) + ['-preset', 'ultrafast' if draft else 'veryfast', '-crf', '26' if draft else '20', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
         for f in range(a, z, k):
-            if (f - a) % 90 == 0: await pg.evaluate(f'preloadFor({f / FPS},{min(f + 90, z) / FPS})')      # three seconds of pictures at a time, the rest released (PILOT_LESSONS 206)
+            if (f - a) % 90 == 0: await pg.evaluate(f"typeof preloadFor==='function'&&preloadFor({f / FPS},{min(f + 90, z) / FPS})")      # (hook pages define no preloadFor: skipped there, 21 Dec 2026 review 7 row 1) three seconds of pictures at a time, the rest released (PILOT_LESSONS 206)
             await pg.evaluate(SHOW.replace('__T__', str(f / FPS))); ff.stdin.write(await pg.screenshot(type='jpeg', quality=60 if probe else 75 if draft else 92))
             if (f - a) % 900 == 0 and not rng: print(f'{out}: {f - a}/{z - a}', flush=True)
         ff.stdin.close(); r = ff.wait(); await b.close()

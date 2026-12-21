@@ -1,4 +1,4 @@
-"""PILOT_LESSONS 204 (the content fingerprint) and 213 (the pinned render env); chunks.py cache keys cover what a paragraph's frames read (cross-fade from the previous paragraph; 19 Dec 2026)."""
+"""PILOT_LESSONS 204 (the content fingerprint) and PILOT_LESSONS 213 (the pinned render env); chunks.py cache keys cover what a paragraph's frames read (cross-fade from the previous paragraph; 19 Dec 2026)."""
 import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import json, sys, pathlib, copy, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'pipeline/render/engine'))
@@ -147,6 +147,16 @@ def test_page_without_face_logo_block_raises():
 
 def test_setup_script_and_requirements_exist():
     r = pathlib.Path(__file__).resolve().parent.parent; assert 'playwright==1.66.1' in (r / 'requirements-render.txt').read_text() and (r / 'scripts/setup_render_env.sh').exists()
+
+def test_raw_img_in_a_beat_is_keyed():
+    """review 7 row 2: a NVIDIA RESEARCH_PROFIT-style beat holds a raw <img src="bg/x.jpg"> in its HTML: its bytes are in the key of that paragraph and the next"""
+    B, P = paras(); raw = '<img src="bg/chart_research_profit.jpg" style="display:block">'
+    B[1]['add'].append(dict(k='cover', html=raw))
+    assert 'chart_research_profit.jpg' in fingerprint.beat_images(B, P, 1)
+    f = make_work(B, P); k0 = [c['key'] for c in chunks.chunk_plan(f)]
+    (f.parent / 'bg/chart_research_profit.jpg').write_bytes(b'a different picture under the same name')
+    k1 = [c['key'] for c in chunks.chunk_plan(f)]
+    assert k0 != k1 and k0[0] == k1[0], 'replacing a raw-img picture must re-film its paragraph'
 
 if __name__ == '__main__':
     # tests/check_repo.py runs every test file as a script (19 Dec 2026: this file had no runner, so it passed without running)

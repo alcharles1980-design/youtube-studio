@@ -126,7 +126,8 @@ let st0;function scene(pi,t){const P=PARAS[pi];
 // window.release(): drop them all. shoot.py calls preloadFor for its own range and waits for decode() of every <img> before each screenshot, so no frame is filmed before its picture has arrived.
 (function(){const per=PARAS.map(()=>new Set());
  PARAS.forEach((P,i)=>{if(P.bg&&P.bg!=='paper')per[i].add(P.bg+'.jpg')});
- for(const b of BEATS){const s=per[b.para];if(!s)continue;for(const o of b.add){if(o.img){s.add(o.img+'.jpg');if(o.k==='bgm'&&o.L){s.add(o.img+'_far.jpg');s.add(o.img+'_mid.webp');s.add(o.img+'_near.webp')}}(o.imgs||[]).forEach(x=>s.add(x+'.jpg'));[o.a,o.b].forEach(x=>{if(x&&x.img)s.add(x.img+'.jpg')})}}
+ for(const b of BEATS){const s=per[b.para];if(!s)continue;for(const o of b.add){if(o.img){s.add(o.img+'.jpg');if(o.k==='bgm'&&o.L){s.add(o.img+'_far.jpg');s.add(o.img+'_mid.webp');s.add(o.img+'_near.webp')}}(o.imgs||[]).forEach(x=>s.add(x+'.jpg'));[o.a,o.b].forEach(x=>{if(x&&x.img)s.add(x.img+'.jpg')})}
+  for(const m of JSON.stringify(b).matchAll(/bg\/([\w\-]+(?:\.[\w\-]+)*?\.(?:jpe?g|webp|png|svg|gif|avif|mp4|webm|woff2?|ttf|otf))\b/g))s.add(m[1])}
  window._held=new Map();window._pre=[];
  window.picsFor=(t0,t1)=>{const ids=new Set();PARAS.forEach((P,i)=>{const e=i+1<PARAS.length?PARAS[i+1].t0:1e9;if(P.t0<=t1&&e>t0){per[i].forEach(x=>ids.add(x));if(i>0)per[i-1].forEach(x=>ids.add(x))}});return ids};
  window.preloadFor=(t0,t1)=>{const ids=window.picsFor(t0,t1);for(const k of [...window._held.keys()])if(!ids.has(k))window._held.delete(k);

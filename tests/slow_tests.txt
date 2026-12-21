@@ -10,3 +10,6 @@ test_check_tracked_only.py        # [62] clones the repo and runs the lints twic
 test_review_1217_struct.py       # [48] ship --preflight, hooks, fingerprint order in scratch copies
 test_review_1217_loop.py         # [22] learning-loop fixes in scratch copies
 test_fresh_clone.py               # [60] clones the repo into /tmp and runs a newcomer's commands
+test_cloud_states.py              # [292-337] every cloud_render state sequence in full (the cloud path is off, R20q); 21 Dec 2026: --fast, and so the scratch copy in test_c9_clean_tree, skip it. Its 12 s quick run is `python3 tests/test_cloud_states.py --quick`, run by hand; ship.sh's one run and the check on GitHub run it in full
+test_cold_start_fixes.py         # [55] measured 21 Dec 2026 inside --fast; the fast check had grown past the 600 s limit of test_c9_clean_tree, which runs it in a scratch copy
+test_pipeline_round2.py           # [38] measured 21 Dec 2026, same reason

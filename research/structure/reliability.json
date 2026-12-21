@@ -1,78 +1,231 @@
 {
- "videos": 10,
- "date": "2026-12-14",
- "sources": [
-  "research/structure/coders/2026-12-14_hits_A.json",
-  "research/structure/coders/2026-12-14_hits_B.json"
+ "rule": "A field is judged on the double-coded videos of every round pooled (agreements summed over videos coded by both coders, across rounds): under 80% pooled, it is not compared. Chosen 21 Dec 2026 over \"fail if any round failed\": that rule lets one small round veto a field for ever, while pooling keeps the same 80% bar on all the evidence and still lets an earlier failure pull a field below it (chapters: 6/10 then 15/18 = 21/28, 75%). A video coded in two rounds counts in each.",
+ "rounds": [
+  {
+   "date": "2026-12-14",
+   "videos": 10,
+   "sources": [
+    "research/structure/coders/2026-12-14_hits_A.json",
+    "research/structure/coders/2026-12-14_hits_B.json"
+   ],
+   "fields": {
+    "hook_type": [
+     10,
+     10
+    ],
+    "hook_first_number_s": [
+     9,
+     10
+    ],
+    "question_stated_s": [
+     6,
+     10
+    ],
+    "roadmap": [
+     10,
+     10
+    ],
+    "first_context_s": [
+     10,
+     10
+    ],
+    "chapters": [
+     6,
+     10
+    ],
+    "order": [
+     9,
+     10
+    ],
+    "mechanism_explained": [
+     9,
+     10
+    ],
+    "analogy": [
+     10,
+     10
+    ],
+    "twist_pct": [
+     5,
+     9
+    ],
+    "other_side": [
+     9,
+     10
+    ],
+    "numbers_sourced": [
+     10,
+     10
+    ],
+    "ending_type": [
+     7,
+     9
+    ],
+    "direct_advice": [
+     10,
+     10
+    ],
+    "sponsor_early": [
+     10,
+     10
+    ],
+    "presenter": [
+     8,
+     10
+    ],
+    "visual_style": [
+     10,
+     10
+    ]
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "videos": 18,
+   "sources": [
+    "research/structure/coders/2026-12-21_A_A.json",
+    "research/structure/coders/2026-12-21_A_B.json"
+   ],
+   "fields": {
+    "hook_type": [
+     17,
+     18
+    ],
+    "hook_first_number_s": [
+     17,
+     18
+    ],
+    "question_stated_s": [
+     18,
+     18
+    ],
+    "roadmap": [
+     18,
+     18
+    ],
+    "first_context_s": [
+     18,
+     18
+    ],
+    "chapters": [
+     15,
+     18
+    ],
+    "order": [
+     17,
+     18
+    ],
+    "mechanism_explained": [
+     18,
+     18
+    ],
+    "analogy": [
+     17,
+     18
+    ],
+    "twist_pct": [
+     17,
+     18
+    ],
+    "other_side": [
+     16,
+     18
+    ],
+    "numbers_sourced": [
+     17,
+     18
+    ],
+    "ending_type": [
+     18,
+     18
+    ],
+    "direct_advice": [
+     18,
+     18
+    ],
+    "sponsor_early": [
+     18,
+     18
+    ],
+    "presenter": [
+     18,
+     18
+    ],
+    "visual_style": [
+     17,
+     18
+    ]
+   }
+  }
  ],
- "fields": {
+ "pooled": {
   "hook_type": [
-   10,
-   10
+   27,
+   28
   ],
   "hook_first_number_s": [
-   9,
-   10
+   26,
+   28
   ],
   "question_stated_s": [
-   6,
-   10
+   24,
+   28
   ],
   "roadmap": [
-   10,
-   10
+   28,
+   28
   ],
   "first_context_s": [
-   10,
-   10
+   28,
+   28
   ],
   "chapters": [
-   6,
-   10
+   21,
+   28
   ],
   "order": [
-   9,
-   10
+   26,
+   28
   ],
   "mechanism_explained": [
-   9,
-   10
+   27,
+   28
   ],
   "analogy": [
-   10,
-   10
+   27,
+   28
   ],
   "twist_pct": [
-   5,
-   9
+   22,
+   27
   ],
   "other_side": [
-   9,
-   10
+   25,
+   28
   ],
   "numbers_sourced": [
-   10,
-   10
+   27,
+   28
   ],
   "ending_type": [
-   7,
-   9
+   25,
+   27
   ],
   "direct_advice": [
-   10,
-   10
+   28,
+   28
   ],
   "sponsor_early": [
-   10,
-   10
+   28,
+   28
   ],
   "presenter": [
-   8,
-   10
+   26,
+   28
   ],
   "visual_style": [
-   10,
-   10
+   27,
+   28
   ]
  }
 }

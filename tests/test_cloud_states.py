@@ -4,7 +4,7 @@ crash after the server created a job. 1, 2 and 3 jobs, every combination of outc
 After every call: hub calls per second stay under the cap (C.HUB_CALLS_PER_MIN a minute, on the virtual clock), and a call that answers 3 with the record unchanged has slept (no busy loop); a call that began with an open record launches nothing; a call that began with an open record launches nothing; at most one record is open; no chunk is held by two live jobs; one ESTIMATE and one ACTUAL row per job; an unknown or
 not-found job never closes the record (only abandon does); a record closes only when every job is terminal and fetched. At the end every chunk is ok, or listed as not ok by the closed record,
 and no chunk was launched more often than 1 + its recorded failures.  Run: python3 tests/test_cloud_states.py [--quick]"""
-import itertools, json, os, pathlib, random, sys, tempfile
+import itertools, json, os, pathlib, random, shutil, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T
 from huggingface_hub import JobStage
@@ -51,7 +51,7 @@ def fake_fetch(api):
         return len(jobs[k]), [], []
     return f
 
-def scenario(n_jobs, outcomes, later, crash=None):
+def _scenario(n_jobs, outcomes, later, crash=None):
     ROWS.clear(); w, v = T.make_page(6); api = Api(); _, all_chunks = C.todo(v, w); launches = {}; closed_open_seen = []
     with T.Patched((C, 'fetch_job', fake_fetch(api))):      # the real wait_for runs: it sleeps on the virtual clock
         if crash is not None: api.crash_after_create = crash
@@ -109,6 +109,24 @@ def _sig(rec):
     return json.dumps(r, sort_keys=True)
 
 
+TMP_LIMIT_MB = 100      # 21 Dec 2026 (step A): the test once held every scenario's folder until exit and filled the disk; each scenario's files are deleted when it ends
+PEAK = [0.0]
+
+
+def tmp_mb():
+    return sum(f.stat().st_size for f in pathlib.Path(T._BASE).rglob('*') if f.is_file()) / 1e6
+
+
+def scenario(*a, **k):
+    """one scenario, then every temp folder it made is deleted; the test measures its own temp size and fails past TMP_LIMIT_MB"""
+    before = set(os.listdir(T._BASE))
+    try:
+        _scenario(*a, **k); PEAK[0] = max(PEAK[0], tmp_mb())
+        assert tmp_mb() < TMP_LIMIT_MB, f'the test holds {tmp_mb():.0f} MB of temp files (limit {TMP_LIMIT_MB} MB)'
+    finally:
+        for x in set(os.listdir(T._BASE)) - before: shutil.rmtree(pathlib.Path(T._BASE) / x, ignore_errors=True)
+
+
 def _check_rate(outcomes):
     """hub calls per second stay under the cap: in any 60 s of the virtual clock, at most HUB_CALLS_PER_MIN calls reached the api"""
     ts = [t for t, m in HUB_LOG]
@@ -137,4 +155,4 @@ if __name__ == '__main__':
     import time; t = time.time()
     try: n = main(quick='--quick' in sys.argv)
     except AssertionError as e: print('FAIL', str(e)[:1500]); sys.exit(1)
-    print(f'cloud states test: all good ({n} scenarios, {time.time()-t:.0f} s)')
+    print(f'cloud states test: all good ({n} scenarios, {time.time()-t:.0f} s, peak temp {PEAK[0]:.1f} MB)')

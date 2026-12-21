@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 325. Left out on purpose: 9. Could not place: 16.
+Rules: 334. Left out on purpose: 9. Could not place: 7.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -87,12 +87,12 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 - **M20** A setback named only ... -> Tell the attempt ... [no check] -> SF:M20 +1
 - **M21** The title's main character ... -> Name the person ... [no check] -> SF:M21
 - **M22** A comparison "turned around" ... -> Say both ratios ... [known_wrong.tsv] -> SF:M22
-- **N1** The script contradicts itself [test_depth_motion] -> SF:N1 +1
-- **N2** The source's own wording ... [test_cloud_regressions] -> SF:N2 +1
+- **N1** The script contradicts itself [versions] -> SF:N1 +1
+- **N2** The source's own wording ... [test_pre_albert] -> SF:N2 +1
 - **N3** Stale or wrong relative ... [no check] -> SF:N3 +1
 - **N4** A number not checked ... [contract_check.yaml] -> SF:N4
 - **N5** An unsourced quote [no check] -> SF:N5
-- **N6** The source note and ... [stagetime] -> SF:N6
+- **N6** The source note and ... [versions] -> SF:N6
 - **N7** Overclaim a sharp viewer ... -> "Berkshire got to ... [known_wrong.tsv] -> SF:N7
 - **N8** A finding's mechanism misattributed ... -> State the source's ... [versions] -> SF:N8
 - **N9** A money flow said ... -> "the money behind ... [known_wrong.tsv] -> SF:N9
@@ -165,12 +165,12 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 - **R17** Documentary pictures, not presentation slides: variety and ... -> RU:R17 +1
 - **R18** Documentary imagery: varied, moving, real; text that ... -> RU:R18 +1
 - **R19** Visibly different pictures, about twice as many ... -> RU:R19 +2
-- **P1** Fake lettering in AI ... -> Look at every ... [test_cloud_regressions] -> SF:P1 +1
-- **P2** Half-empty frame -> Look at every ... [test_cloud_regressions] -> SF:P2
-- **P3** Wrong-era objects or people -> Look at period ... [test_cloud_regressions] -> SF:P3
-- **P4** Style reference copied -> One reference plus ... [test_cloud_regressions] -> SF:P4
+- **P1** Fake lettering in AI ... -> Look at every ... [border_check] -> SF:P1 +1
+- **P2** Half-empty frame -> Look at every ... [no check] -> SF:P2
+- **P3** Wrong-era objects or people -> Look at period ... [no check] -> SF:P3
+- **P4** Style reference copied -> One reference plus ... [no check] -> SF:P4
 - **P5** Cards hidden under the ... -> render_video.py --stills [seam_stills] -> SF:P5 +2
-- **P6** On-screen text out of ... -> Grep spec.py and ... [test_cloud_regressions] -> SF:P6 +1
+- **P6** On-screen text out of ... -> Grep spec.py and ... [no check] -> SF:P6 +1
 - **P7** An overlay step lost ... -> The step check ... [no check] -> SF:P7
 - **P8** The picture suggests the ... -> Draw every person ... [no check] -> SF:P8 +1
 - **P9** AI pictures with a ... -> Crop the border ... [no check] -> SF:P9
@@ -205,11 +205,11 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 - **PL180** Albert, after SpaceX v3 and v4: 4 ... [near_copy] -> PL:PL180 +1
 - **PL181** A picture in a different file can ... [scene_similarity] -> PL:PL181 +1
 - **PL182** Pictures came in the same framing and ... [shot_kind] -> PL:PL182 +1
-- **PL200** The machine restarted four times in one ... [stepstate] -> PL:PL200
-- **PL202** The pictures pack deleted its work folder ... [stepstate] -> PL:PL202
-- **PL204** The chunk key hashed one picture file ... [test_chunks_key] -> PL:PL204
-- **PL206** Every picture of the video was decoded ... [mem_check] -> PL:PL206
-- **PL207** Repeated pictures and layout failures were found ... [pictures_pack] -> PL:PL207
+- **PL200** The machine restarted four times in one ... [stepstate] -> PL:PL200 +1
+- **PL202** The pictures pack deleted its work folder ... [stepstate] -> PL:PL202 +1
+- **PL204** The chunk key hashed one picture file ... [test_chunks_key] -> PL:PL204 +1
+- **PL206** Every picture of the video was decoded ... [mem_check] -> PL:PL206 +1
+- **PL207** Repeated pictures and layout failures were found ... [pictures_pack] -> PL:PL207 +1
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - R18a -> no scene image used twice, a ... -> CL:[Documentary imagery, R18]
@@ -257,7 +257,8 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 25 rules)
+(key `render`; 34 rules)
+- **R20** Production machinery: restart-proof, measured, content-keyed, two paths ... -> RU:R20
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
 - **PL86** The disk filled at 15:19 mid-render (old ... [no check] -> PL:PL86 +1
@@ -269,8 +270,16 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 - **PL118** Fresh reviews were launched, and rounds spent ... [precheck] -> PL:PL118 +1
 - **PL119** The disk (about 3 GB free) filled ... [deliver] -> PL:PL119 +1
 - **PL171** The disk filled during a long ship ... [test_ship_fast] -> PL:PL171 +1
-- **PL208** The first cloud render died at once ... [no check] -> PL:PL208
-- **PL212** Status lines were inferred from a process ... [pictures_pack] -> PL:PL212
+- **PL201** ETAs were guessed ("about 50 minutes") with ... [stagetime] -> PL:PL201 +1
+- **PL205** Pages loaded Anton and Inter from Google ... [test_no_external_fonts] -> PL:PL205 +1
+- **PL208** The first cloud render died at once ... [no check] -> PL:PL208 +1
+- **PL209** No way to choose where chunks are ... [test_render_path_switch] -> PL:PL209 +1
+- **PL210** A glyph missing from the bundled fonts ... [test_no_external_fonts] -> PL:PL210 +1
+- **PL211** ship.sh printed "pending" after the PR had ... [test_ship_status] -> PL:PL211 +1
+- **PL212** Status lines were inferred from a process ... [pictures_pack] -> PL:PL212 +1
+- **PL213** Local chunks were filmed with whatever Playwright ... [test_chunks_key] -> PL:PL213 +1
+- **PL214** Six review rounds each found another way ... [no check] -> PL:PL214 +1
+- **PL215** The cloud path was rewritten as one ... [no check] -> PL:PL215 +1
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - R18f/g/h -> at most 10 AI clips, key ... -> CL:[Documentary imagery, R18]
 - final_check.py on the master: no held picture running ... -> CL:[After the render]
@@ -286,7 +295,7 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
 (key `package`; 22 rules)
-- **PL203** Three different sums of costs.csv; a union-merged ... [spend] -> PL:PL203
+- **PL203** Three different sums of costs.csv; a union-merged ... [spend] -> PL:PL203 +1
 - Package (packager), safety (compliance-officer): package_check; safety_check -> AS:[Every stage: what]
 - About 10 words, with a clear payoff, a ... -> CL:[Title]
 - At most one word in capitals, for stress -> CL:[Title]
@@ -395,12 +404,3 @@ Dated or rule lines the script could not give a stage (heuristic parsing); read 
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:245 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:246 (Video 3 (SpaceX), Albert's watch of ...)
 - Four full ships of about 25 minutes each stopped at the very end on a missing ... -> PILOT_LESSONS.md:250 (Video 3 (SpaceX), Albert's watch of ...)
-- ETAs were guessed ("about 50 minutes") with no measurement behind them -> PILOT_LESSONS.md:262 (Hugging Face build, Phase 1 (21 ...)
-- Pages loaded Anton and Inter from Google Fonts; local used system copies, a cloud job would ... -> PILOT_LESSONS.md:266 (Hugging Face build, Phase 1 (21 ...)
-- No way to choose where chunks are filmed; cloud and local chunks differ when the Chromium ... -> PILOT_LESSONS.md:270 (Hugging Face build, Phase 1 (21 ...)
-- A glyph missing from the bundled fonts falls back to a system font that differs between ... -> PILOT_LESSONS.md:271 (Hugging Face build, Phase 1 (21 ...)
-- ship.sh printed "pending" after the PR had merged and was green (PR 124): it read runs ... -> PILOT_LESSONS.md:272 (Hugging Face build, Phase 1 (21 ...)
-- Local chunks were filmed with whatever Playwright was installed (1.63) while the cloud used 1.66.1: 31 ... -> PILOT_LESSONS.md:274 (Hugging Face build, Phase 1 (21 ...)
-- Six review rounds each found another way the cloud path could pay twice (PL 203, 208 ... -> PILOT_LESSONS.md:275 (Hugging Face build, Phase 1 (21 ...)
-- The cloud path was rewritten as one run record per work folder: start only when none ... -> PILOT_LESSONS.md:276 (Hugging Face build, Phase 1 (21 ...)
-- Production machinery: restart-proof, measured, content-keyed, two paths (Albert's approvals of 21 Dec 2026, ~00:44 ET; a ... -> RULES.md:224 (R20 Production machinery: restart-proof, measured, content-keyed ...)

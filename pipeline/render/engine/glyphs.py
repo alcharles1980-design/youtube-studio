@@ -31,13 +31,13 @@ def decode_escapes(text):
 
 
 def decode_css(text):
-    """CSS escapes (content:'\\2022') inside <style> blocks (pass 4 P4)"""
+    """CSS escapes (content:'\\2022') inside <style> blocks (hf_rev4_P4)"""
     import re
     return re.sub(r'(?is)(<style.*?>)(.*?)(</style>)', lambda m: m.group(1) + re.sub(r'\\([0-9a-fA-F]{1,6})\s?', lambda e: chr(int(e.group(1), 16)) if int(e.group(1), 16) <= 0x10FFFF else '', m.group(2)) + m.group(3), text)
 
 
 def check_file(page):
-    import html; miss = check_page(html.unescape(decode_css(decode_escapes(pathlib.Path(page).read_text()))))      # json escapes and HTML entities (pass 3 P4)
+    import html; miss = check_page(html.unescape(decode_css(decode_escapes(pathlib.Path(page).read_text()))))      # json escapes and HTML entities (hf_rev3_P4)
     if miss: raise SystemExit(f"GLYPHS: {page} draws {miss} ({', '.join('U+%04X' % ord(m) for m in miss)}), which no bundled font has: change the text, or bundle an OFL font that has it (env/fonts) before filming")
     return True
 

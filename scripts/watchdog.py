@@ -97,7 +97,7 @@ def open_steps(rs):
 def check(write=True):
     """-> list of printed lines. A new boot id since the last row = a machine restart; an open step whose pid is gone = a stopped step."""
     rs = rows(); out = []; cur = boot_id()
-    last_boot = next((r['boot_id'] for r in reversed(rs) if r['event'] != 'restart'), None) if rs else None
+    last_boot = rs[-1]['boot_id'] if rs else None      # the last row of any kind: a 'restart' row carries the new boot id, so one boot change is logged once (review 7 row 4)
     if rs and last_boot and last_boot != cur:
         last = rs[-1]
         out.append(f"RESTART: boot id changed ({last_boot[:8]} -> {cur[:8]}); last reading {last['time_utc']} step '{last['step']}' MemAvailable {last['mem_available_mb']} MB, step RSS {last['rss_mb'] or '?'} MB")
@@ -107,7 +107,11 @@ def check(write=True):
             write and log(step, 'stopped', pid=r['pid'], note='machine restart')
     else:
         for step, r in open_steps(rs).items():
-            if r['boot_id'] == cur and not alive(r['pid']):
+            if r['boot_id'] != cur:      # a step opened on an earlier boot and never closed: a restart stopped it, even when a later row already carries this boot (review 8 row C)
+                out.append(f"RESTART: step '{step}' (started {r['time_utc']}, boot {r['boot_id'][:8]}) was stopped by a restart; this boot is {cur[:8]}; last reading avail {r['mem_available_mb']} MB rss {r['rss_mb'] or '?'} MB")
+                write and log(step, 'restart', pid=r['pid'], note=f"new boot {cur[:8]}; step started {r['time_utc']} on boot {r['boot_id'][:8]}; avail {r['mem_available_mb']} MB rss {r['rss_mb'] or '?'}")
+                write and log(step, 'stopped', pid=r['pid'], note='machine restart')
+            elif r['boot_id'] == cur and not alive(r['pid']):
                 out.append(f"STOPPED: step '{step}' (pid {r['pid']}) is not running and never logged an end; resume with: python3 scripts/stepstate.py status")
                 write and log(step, 'stopped', pid=r['pid'], note='process gone, no end row')
             elif r['boot_id'] == cur: out.append(f"RUNNING: step '{step}' pid {r['pid']} (last reading {r['time_utc']})")
@@ -117,6 +121,7 @@ def check(write=True):
 
 
 def run(step, cmd, interval=5.0):
+    check()      # first compare with the last row, so a restart since the previous step is recorded before this start row hides it (review 8 row C)
     p = subprocess.Popen(cmd); log(step, 'start', pid=p.pid, note=' '.join(cmd)[:120]); peak = 0
     while p.poll() is None:
         try: p.wait(timeout=interval)

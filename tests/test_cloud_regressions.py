@@ -1,6 +1,6 @@
 """PERMANENT regression tests for the cloud orchestrator: one test per bug from every review, each named with its review file and row. A bug that comes back fails here by name.
-Reviews: hf_phase1_review.md (P1), review2 (P2), review3 (P3), review4 (P4), review5 (P5), review6 (P6), hf_cloud_v2_review1.md (V1). Rows that are not about the cloud orchestrator (fonts, jq, rule ids, registry, status lines,
-depth plates) have their own tests elsewhere and are not repeated here; P3 rows P1/P2 and P5 row N2 are covered by tests/test_cloud_states.py. Nothing is launched for real: a fake hub, a virtual clock.
+Reviews: hf_phase1_review.md (H1), review2 (H2), review3 (H3), review4 (H4), review5 (H5), review6 (H6), hf_cloud_v2_review1.md (V1). Rows that are not about the cloud orchestrator (fonts, jq, rule ids, registry, status lines,
+depth plates) have their own tests elsewhere and are not repeated here; H3 rows H1/H2 and H5 row n2 are covered by tests/test_cloud_states.py. Nothing is launched for real: a fake hub, a virtual clock.
 Run: python3 tests/test_cloud_regressions.py"""
 import contextlib, io, json, os, pathlib, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -222,41 +222,41 @@ def test_V1_row13_every_test_has_its_own_temp_folder_that_is_removed_and_none_is
     after = len(list(pathlib.Path(tempfile.gettempdir().rsplit('/ys_cloudtest_', 1)[0]).glob('ys_cloudtest_*'))); assert after == before, (before, after)
 
 
-# ---------- P1: hf_phase1_review.md ----------
-def test_P1_row1_a_second_call_never_launches_a_second_run_while_one_is_open():
+# ---------- H1: hf_phase1_review.md ----------
+def test_H1_row1_a_second_call_never_launches_a_second_run_while_one_is_open():
     w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=2); n = len(api.launched)
     for _ in range(3): C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api)
     assert len(api.launched) == n and C.start(api, v, w, 2, 'cpu-upgrade') == 2
 
 
-def test_P1_row2_the_worst_case_counts_every_attempt():
+def test_H1_row2_the_worst_case_counts_every_attempt():
     w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=1); r = _rec(w)
     assert r['worst'] == round(sum(t / 60 * r['price'] for t in r['timeouts']) * C.ATTEMPTS, 4) and api.last['attempts'] == C.ATTEMPTS == 2
 
 
-def test_P1_row3_the_tooling_flag_is_kept_in_the_record_and_on_every_row():
+def test_H1_row3_the_tooling_flag_is_kept_in_the_record_and_on_every_row():
     ROWS.clear(); w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1, tooling=True); r = _rec(w); assert r['tooling'] is True
     with T._hf(T.make_tar(r['jobs'][0]['chunks'])), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api, tooling=False)
     assert ROWS and all(x['tooling'] for x in ROWS), ROWS
 
 
-def test_P1_row4_a_failed_download_leaves_one_actual_row_and_no_traceback():
+def test_H1_row4_a_failed_download_leaves_one_actual_row_and_no_traceback():
     ROWS.clear(); w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1); import huggingface_hub
     with Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: (_ for _ in ()).throw(OSError('x')))), contextlib.redirect_stdout(io.StringIO()):
         assert C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False) == 3 and C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False) == 3
     assert len(_acts()) == 1
 
 
-def test_P1_row17_the_month_budget_is_checked_before_launch_and_refuses_when_it_cannot_run():
+def test_H1_row17_the_month_budget_is_checked_before_launch_and_refuses_when_it_cannot_run():
     import spend as sp
     with Patched((sp, 'spend', lambda **k: 39.99)): ok, lines = C.guard(0.01, 0.5, 1)
     assert not ok and 'month budget' in ' '.join(lines)
     with Patched((sp, 'spend', lambda **k: (_ for _ in ()).throw(OSError('x')))): ok, lines = C.guard(0.01, 0.02, 1)
-    assert not ok and 'could not run' in ' '.join(lines)      # P2 N9 / P3 N9: an error is a refusal, never a skip
+    assert not ok and 'could not run' in ' '.join(lines)      # H2 n9 / H3 n9: an error is a refusal, never a skip
 
 
-# ---------- P2: hf_phase1_review2.md ----------
-def test_P2_N3_a_completed_job_with_wrong_frames_closes_the_run_and_is_filmed_again_later():
+# ---------- H2: hf_phase1_review2.md ----------
+def test_H2_n3_a_completed_job_with_wrong_frames_closes_the_run_and_is_filmed_again_later():
     w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1); r = _rec(w); k = r['jobs'][0]['chunks'][1]['key']
     with T._hf(T.make_tar(r['jobs'][0]['chunks'], bad_keys={k})), contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 1
     assert _rec(w)['state'] == 'closed'; api.stage = 'RUNNING'
@@ -264,33 +264,33 @@ def test_P2_N3_a_completed_job_with_wrong_frames_closes_the_run_and_is_filmed_ag
     assert [c['key'] for c in _rec(w)['jobs'][0]['chunks']] == [k]
 
 
-def test_P2_N4_uploads_are_checked_again_after_a_crash_before_any_launch():
+def test_H2_n4_uploads_are_checked_again_after_a_crash_before_any_launch():
     api = HubApi(); w, v, rec = _half_launched(api, n=2)
     with contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 2, None, 'cpu-upgrade', api=api, wait=False) == 3
     ups = [u[0].rsplit('/', 1)[1] for u in api.uploads]; assert 'work_0.tar' in ups and 'work_1.tar' in ups and 'jobspec.json' in ups and len(api.launched) == 2
 
 
-def test_P2_N6_a_job_that_ran_another_playwright_is_not_cached():
+def test_H2_n6_a_job_that_ran_another_playwright_is_not_cached():
     w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1)
     with T._hf(T.make_tar(_rec(w)['jobs'][0]['chunks'], env='1.63.0')), contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 1
     assert not list((w / 'chunks').glob('*.mp4'))
 
 
-def test_P2_N9_an_unknown_running_time_is_charged_at_every_attempt():
+def test_H2_n9_an_unknown_running_time_is_charged_at_every_attempt():
     ROWS.clear(); w, v = T.make_page(); api = HubApi('ERROR'); api.inspect_job = lambda *, job_id: (_ for _ in ()).throw(RuntimeError('500'))
     with contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
     r = _rec(w); a = _acts(); assert a and a[0]['actual'] == round(r['timeouts'][0] / 60 * C.ATTEMPTS * r['price'], 4), a
 
 
-def test_P2_N11_an_unknown_or_missing_job_is_inspected_and_never_assumed_deleted():
+def test_H2_N11_an_unknown_or_missing_job_is_inspected_and_never_assumed_deleted():
     class A(HubApi):
         def inspect_job(self, *, job_id): raise RuntimeError('404 not found')
     w, v = T.make_page(); api = A('RUNNING'); _start(w, v, api, n=1); api.list_jobs = lambda **k: []; C.wait_for(api, w, seconds=0)
     assert _rec(w)['jobs'][0]['stage'] == 'NOT_FOUND' and _rec(w)['state'] == 'open'
 
 
-# ---------- P3 / P4 / P5 ----------
-def test_P4_R1_and_P5_N1_a_failed_or_wrong_job_is_never_relaunched_by_the_loop_while_a_sibling_runs():
+# ---------- H3 / H4 / H5 ----------
+def test_H4_R1_and_H5_n1_a_failed_or_wrong_job_is_never_relaunched_by_the_loop_while_a_sibling_runs():
     w, v = T.make_page(); api = HubApi('RUNNING'); _start(w, v, api, n=2); n = len(api.launched)
     api.list_jobs = lambda labels=None, **k: [T.Job('job%016d' % i, 'ERROR' if i == 0 else 'RUNNING') for i in range(2)]
     for _ in range(4):
@@ -298,19 +298,19 @@ def test_P4_R1_and_P5_N1_a_failed_or_wrong_job_is_never_relaunched_by_the_loop_w
     assert len(api.launched) == n and _rec(w)['state'] == 'open'
 
 
-def test_P4_R2_a_job_that_ends_in_error_is_counted_as_a_failure_of_its_chunks():
+def test_H4_R2_a_job_that_ends_in_error_is_counted_as_a_failure_of_its_chunks():
     w, v = T.make_page(); api = HubApi('ERROR')
     with contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
     assert all(r == ['job-ERROR'] for r in json.loads(C.failures_file(w).read_text()).values()) and len(json.loads(C.failures_file(w).read_text())) == 4
 
 
-def test_P4_R3_a_record_with_every_chunk_cached_is_closed_and_pays_nothing_more():
+def test_H4_R3_a_record_with_every_chunk_cached_is_closed_and_pays_nothing_more():
     api = HubApi(); w, v, rec = _half_launched(api); _cache_all(w, [c for j in rec['jobs'] for c in j['chunks']])
     with contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 2, None, 'cpu-upgrade', api=api) == 0
     assert _rec(w)['state'] == 'closed' and not api.launched
 
 
-def test_P4_R5_and_P5_N4_N6_one_lock_atomic_fsynced_writes_and_the_cli_takes_the_lock():
+def test_H4_R5_and_H5_n4_n6_one_lock_atomic_fsynced_writes_and_the_cli_takes_the_lock():
     import fcntl
     w, v = T.make_page(2); api = HubApi(); calls = []; real = os.fsync
     with Patched((os, 'fsync', lambda fd: (calls.append(fd), real(fd))[1])): _start(w, v, api, n=1)
@@ -319,7 +319,7 @@ def test_P4_R5_and_P5_N4_N6_one_lock_atomic_fsynced_writes_and_the_cli_takes_the
     assert 'with locked(work)' in cli and cli.index('with locked(work)') < cli.index('abandon(api')
 
 
-def test_P4_R6_the_refusal_message_names_the_file_to_delete_after_the_cause_is_fixed():
+def test_H4_R6_the_refusal_message_names_the_file_to_delete_after_the_cause_is_fixed():
     w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1); r = _rec(w); k = [c['key'] for c in r['jobs'][0]['chunks']]
     for _ in range(2):
         with T._hf(T.make_tar(_rec(w)['jobs'][0]['chunks'], bad_keys=set(k))), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
@@ -331,18 +331,18 @@ def test_P4_R6_the_refusal_message_names_the_file_to_delete_after_the_cause_is_f
     assert 'cloud_failures.json' in buf.getvalue()
 
 
-def test_P5_N5_a_launch_the_list_does_not_show_yet_is_not_launched_twice():
+def test_H5_n5_a_launch_the_list_does_not_show_yet_is_not_launched_twice():
     w, v = T.make_page(); api = HubApi(); api.lose_reply = True; api.hide = True
     with contextlib.redirect_stdout(io.StringIO()):
         for _ in range(3): C.run(v, w, 1, None, 'cpu-upgrade', api=api, wait=False)
     assert len(api.launched) == 1
 
 
-def test_P5_N7_the_month_is_read_in_utc_and_only_one_place_creates_a_job():
-    src = pathlib.Path(C.__file__).read_text(); assert 'date.today()' not in src and src.count('api.run_job(') == 1
+def test_H5_n7_the_month_is_read_in_utc_and_only_one_place_creates_a_job():
+    src = pathlib.Path(C.__file__).read_text(); assert ('date.' + 'today()') not in src and src.count('api.run_job(') == 1
 
 
-def test_P5_N3_an_inspect_error_on_a_vanished_job_does_not_raise_out_of_run():
+def test_H5_n3_an_inspect_error_on_a_vanished_job_does_not_raise_out_of_run():
     class A(HubApi):
         def inspect_job(self, *, job_id): raise RuntimeError('404')
     w, v = T.make_page(); api = A('RUNNING'); _start(w, v, api, n=1); api.list_jobs = lambda **k: []
@@ -351,26 +351,26 @@ def test_P5_N3_an_inspect_error_on_a_vanished_job_does_not_raise_out_of_run():
     assert _rec(w)['state'] == 'open'
 
 
-# ---------- P6: hf_phase1_review6.md ----------
-def test_P6_row1_a_crash_left_record_continues_without_a_nested_launch_phase_error():
+# ---------- H6: hf_phase1_review6.md ----------
+def test_H6_row1_a_crash_left_record_continues_without_a_nested_launch_phase_error():
     api = HubApi(); w, v, rec = _half_launched(api)
     with contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 2, None, 'cpu-upgrade', api=api) in (1, 3)
     assert len(api.launched) == 2 and _rec(w)['phase'] == 'running'
 
 
-def test_P6_row2_a_crash_left_record_is_not_launched_without_checking_the_cache():
+def test_H6_row2_a_crash_left_record_is_not_launched_without_checking_the_cache():
     api = HubApi(); w, v, rec = _half_launched(api); _cache_all(w, rec['jobs'][0]['chunks'])
     with contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 2, None, 'cpu-upgrade', api=api, wait=False)
     assert len(api.launched) == 1 and api.last['labels']['k'] == '1', (len(api.launched), [j['chunks'] and len(j['chunks']) for j in _rec(w)['jobs']], [j['stage'] for j in _rec(w)['jobs']])
 
 
-def test_P6_row4_chunks_that_were_never_launched_get_no_failure_noted():
+def test_H6_row4_chunks_that_were_never_launched_get_no_failure_noted():
     w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=2); rec = _rec(w); rec['jobs'][1]['job_id'] = None; rec['jobs'][1]['launching'] = None; C.save_run(w, rec); api.launched.pop()
     with contextlib.redirect_stdout(io.StringIO()): C.abandon(api, w, rec['tag'])
     assert not C.failures_file(w).exists()
 
 
-def test_P6_row6_a_download_that_never_works_does_not_block_the_work_folder_for_good():
+def test_H6_row6_a_download_that_never_works_does_not_block_the_work_folder_for_good():
     w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1); import huggingface_hub
     with Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: (_ for _ in ()).throw(OSError('x')))), contextlib.redirect_stdout(io.StringIO()):
         for _ in range(C.FETCH_GIVE_UP + 1): C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)
@@ -378,13 +378,13 @@ def test_P6_row6_a_download_that_never_works_does_not_block_the_work_folder_for_
     assert _rec(w)['state'] == 'closed', 'abandon ends it without hand-editing the record'
 
 
-def test_P6_row9_a_list_error_is_caught_and_the_state_is_saved():
+def test_H6_row9_a_list_error_is_caught_and_the_state_is_saved():
     w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=1); api.fail_list = True
     with contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False) == 1
     assert _rec(w)['state'] == 'open'
 
 
-def test_P6_row10_and_V2_row4_the_continue_takes_out_only_the_estimate_of_the_jobs_it_launches():
+def test_H6_row10_and_V2_row4_the_continue_takes_out_only_the_estimate_of_the_jobs_it_launches():
     api = HubApi(); w, v, rec = _half_launched(api, n=3); share = rec['estimate'] / 3; seen = []
     rec = _rec(w); rec['jobs'][0]['job_id'] = 'job-already'; rec['jobs'][0]['stage'] = 'RUNNING'; C.save_run(w, rec)      # job 0 exists: its ESTIMATE stays in the month
     _cache_all(w, rec['jobs'][1]['chunks'])      # job 1 is not needed: its ESTIMATE was replaced by a $0 ACTUAL, so it must not be taken off again

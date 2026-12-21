@@ -16,6 +16,8 @@ import hashlib, json, os, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 _MEMO = {}
+FILE_EXT = r'(?:jpe?g|webp|png|svg|gif|avif|mp4|webm|woff2?|ttf|otf)'      # every file type a page can load from bg/ (review 8 row B: the NVIDIA wordmark is an svg)
+RAW_IMG = re.compile(r'bg/([\w\-]+(?:\.[\w\-]+)*?\.' + FILE_EXT + r')\b')      # a superset of build.py's r'bg/(\w+)\.jpg'
 
 
 def file_hash(p):
@@ -39,6 +41,7 @@ def beat_images(beats, paras, i):
             for x in o.get('imgs', []) or []: names.add(f'{x}.jpg')
             for x in (o.get('a'), o.get('b')):
                 if isinstance(x, dict) and x.get('img'): names.add(f"{x['img']}.jpg")
+        names.update(m.group(1) for m in RAW_IMG.finditer(json.dumps(b)))      # raw <img src="bg/x.jpg"> inside a beat's HTML (NVIDIA RESEARCH_PROFIT, SpaceX NO_NEXT); build.py prepares them by the same regex (review 7 row 2)
     return sorted(names)
 
 
@@ -58,6 +61,7 @@ def pictures(page, bgdir, beats, paras, i):
     """-> [(name, hash)] for paragraphs i-1 and i, read from the built page's bg/ (else bgdir)."""
     d = picture_dir(page, bgdir); names = set(beat_images(beats, paras, i)) | (set(beat_images(beats, paras, i - 1)) if i else set())
     out = []
+    if builds_paths_in_js(beats, paras, i, names): out += [('bg-folder/' + n, h) for n, h in folder_hashes(d)]      # review 9 K: a path built in JS cannot be parsed: key the whole folder (re-filming is cheap, a stale frame is not)
     for n in sorted(names):
         f = d / n
         if not f.exists() and bgdir and (pathlib.Path(bgdir) / n).exists(): f = pathlib.Path(bgdir) / n
@@ -66,12 +70,28 @@ def pictures(page, bgdir, beats, paras, i):
     return out
 
 
+def builds_paths_in_js(beats, paras, i, names):
+    """True when paragraph i-1 or i may load a picture the parse did not name: a 'bg/' in its beats that no parsed name accounts for (a template literal `bg/${x}.jpg`, 'bg/'+x),
+    (`names`, the parsed names, is not used)."""
+    for j in ([i - 1] if i else []) + [i]:
+        blob = json.dumps([b for b in beats if b.get('para') == j])
+        if blob.count('bg/') > len(RAW_IMG.findall(blob)): return True
+    return False
+
+
+def folder_hashes(d, skip=()):
+    """-> [(relative path, content hash)] of EVERY file under folder d (sorted); [] when d is not a folder."""
+    d = pathlib.Path(d)
+    return sorted((str(f.relative_to(d)), file_hash(f)) for f in d.rglob('*') if f.is_file() and not any(x in f.relative_to(d).parts for x in skip)) if d.is_dir() else []
+
+
 def fonts_dir(page):
     d = pathlib.Path(page).parent / 'fonts'
     return d if d.is_dir() else ROOT / 'env/fonts'
 
 
 _ENV = {}
+_BROWSER_OK = set()
 _FF = []
 
 
@@ -107,7 +127,12 @@ def require_render_env():
     """-> the python to film with, or exit with a clear message: missing venv or a playwright that is not the one render_env.json names (review 5; never a quiet fallback).
     Only a draft (YS_DRAFT) may go on with another version, with a warning."""
     want = json.loads((HERE / 'render_env.json').read_text())['playwright']; py = render_python(); got = env_actual(py)['playwright']
-    if py and got == want: return py
+    if py and got == want and py in _BROWSER_OK: return py      # once per process (review 8 row H: chunks.py asks once per chunk)
+    if py and got == want:
+        import subprocess      # the browser itself must be installed too (review 7 row 7), else the film dies after the gates with playwright's own traceback
+        r = subprocess.run([py, '-c', 'import pathlib; from playwright.sync_api import sync_playwright as s\nwith s() as p: print(pathlib.Path(p.chromium.executable_path).exists())'], capture_output=True, text=True)
+        if r.stdout.strip() != 'True': raise SystemExit('RENDER-ENV: the playwright package is right but its Chromium is not installed here. Run: bash scripts/setup_render_env.sh, then export PLAYWRIGHT_BROWSERS_PATH as the script prints')
+        _BROWSER_OK.add(py); return py
     msg = f"RENDER-ENV: filming needs playwright {want} (render_env.json); {'no render python found' if not py else 'this one has ' + got}. Run: bash scripts/setup_render_env.sh"
     if os.environ.get('YS_DRAFT') and py: print(msg + ' (a draft: going on with it)', flush=True); return py
     raise SystemExit(msg)
@@ -122,3 +147,37 @@ def globals_fingerprint(page):
     env = HERE / 'render_env.json'; g['env'] = file_hash(env) if env.exists() else ''
     g['face_logo'] = data_parts(page.read_text()); g['render_env'] = env_actual(); g['ffmpeg'] = ffmpeg_version()
     return g
+
+
+INPUT_DIRS = ('bg', 'fonts', 'assets', 'noise')      # the ONLY folders of a work folder a page loads from (hook pages and page_tmpl.html: bg/, fonts/fonts.css, noise.png; assets/ and noise/ for a page that adds them)
+INPUT_FILES = ('noise.png',)      # the only file of the work folder's root a page loads
+INPUT_TYPES = ('.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif', '.avif', '.mp4', '.webm', '.css', '.js', '.json', '.woff', '.woff2', '.ttf', '.otf')      # what a page can load from those folders; never the render's own outputs (review 10, first row)
+
+
+def work_inputs(work):
+    """Content hashes of what a page in this work folder can load: the allow-listed folders (INPUT_DIRS, those file types only) and INPUT_FILES, plus the bundled fonts. Never the work folder's root,
+    never any other folder, never what a render writes (contact sheets, *.inputs.json, chapters.json, chunks.json, final_check, stills, other renders and picture packs). No page text is parsed for names
+    (review 9 K: hook pages build paths in JS)."""
+    work = pathlib.Path(work); g = {}
+    for name in INPUT_DIRS:
+        d = work / name; g[name] = sorted((str(f.relative_to(d)), file_hash(f)) for f in d.rglob('*') if f.is_file() and f.suffix.lower() in INPUT_TYPES) if d.is_dir() else []
+    g['files'] = [(n, file_hash(work / n)) for n in INPUT_FILES if (work / n).is_file()]
+    fb = ROOT / 'env/fonts'; g['bundled_fonts'] = sorted((str(f.relative_to(fb)), file_hash(f)) for f in fb.rglob('*') if f.is_file()) if fb.is_dir() else []
+    return g
+
+
+def inputs_digest(work, draft='', py=None):
+    """-> hex digest of work_inputs, shoot.py, render_env.json, the actual playwright / Chromium of the python that films (py), the ffmpeg version and draft mode."""
+    g = dict(inputs=work_inputs(work), shoot=file_hash(HERE / 'shoot.py'), env=file_hash(HERE / 'render_env.json') if (HERE / 'render_env.json').exists() else '',
+             render_env=env_actual(py), ffmpeg=ffmpeg_version(), draft=draft)
+    return hashlib.sha256(json.dumps(g, sort_keys=True).encode()).hexdigest()
+
+
+def hook_fingerprint(work, draft='', py=None):
+    """-> bytes: the key of the hook film: hook.html's bytes and inputs_digest. Errs toward re-filming: any change in bg/ re-films the hook."""
+    return hashlib.sha256((pathlib.Path(work) / 'hook.html').read_bytes()).hexdigest().encode() + b'\n' + inputs_digest(work, draft, py).encode()
+
+
+def body_film_key(work, n, py=None):
+    """-> bytes: the key of the opening test's body film (frames 0..n of page.html): the page bytes, n and inputs_digest (review 9 L)."""
+    return (pathlib.Path(work) / 'page.html').read_bytes() + str(n).encode() + inputs_digest(work, '', py).encode()

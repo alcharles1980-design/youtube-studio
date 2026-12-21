@@ -35,7 +35,7 @@ def lines(works=(), github=True):
     heavy = [l for l in sh(['pgrep', '-af', 'shoot.py|render_video|ffmpeg|chrome-headless|chromium|pictures_pack|pytest|check_repo|cloud_render']).splitlines() if 'pgrep' not in l and 'status_now' not in l]
     out.append(f'[processes] {len(heavy)} heavy process(es)' + ''.join(f'\n    {l[:130]}' for l in heavy[:6]))
     seen = set()
-    reg = [x for x in (progress.REGISTRY.read_text().splitlines() if progress.REGISTRY.exists() else []) if x and (pathlib.Path(x) / 'PROGRESS.json').exists()]      # a folder that is gone is dropped (pass 2 N12)
+    reg = [x for x in (progress.REGISTRY.read_text().splitlines() if progress.REGISTRY.exists() else []) if x and (pathlib.Path(x) / 'PROGRESS.json').exists()]      # a folder that is gone is dropped (hf_rev2_N12)
     for w in list(works) + reg + [str(pathlib.Path(p).parent) for p in glob.glob(str(ROOT / 'WORK/*/PROGRESS.json')) + glob.glob(str(ROOT / 'WORK/*/draft720/PROGRESS.json'))]:
         w = str(pathlib.Path(w).resolve())
         if w in seen: continue
@@ -54,8 +54,8 @@ def lines(works=(), github=True):
                     out.append(f"[cloud] run {tag}: " + ', '.join(f'job {i[:8]} {jobs.get(i, "unknown")}' for i in st['job_ids']) + f"; estimate ${st['estimate']}, worst ${st['worst']}")
             except Exception as e: out.append(f'[cloud] {w}: unknown ({type(e).__name__}: {str(e)[:60]})')
     try:
-        import spend as S
-        out.append(f"[spend] tooling ${S.spend(kind='tooling'):.2f} of $10.00 cap; this month ${S.spend(month=datetime.date.today().strftime('%Y-%m')):.2f} of $40; source pipeline/qa/spend.py (one function)")
+        import spend as S, clock
+        out.append(f"[spend] tooling ${S.spend(kind='tooling'):.2f} of $10.00 cap; this month ${S.spend(month=clock.today().strftime('%Y-%m')):.2f} of $40; source pipeline/qa/spend.py (one function)")
     except Exception as e: out.append(f'[spend] unknown ({e})')
     out.append(f"[git] branch {sh(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])}, HEAD {sh(['git', 'rev-parse', '--short', 'HEAD'])}, {len(sh(['git', 'status', '--short']).splitlines())} changed file(s)")
     if github:

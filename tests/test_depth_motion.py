@@ -1,4 +1,4 @@
-"""depth_motion.build writes all three layers beside the untouched upscale (PILOT_LESSONS 204; review pass 2 N1). Run: python3 tests/test_depth_motion.py"""
+"""depth_motion.build writes all three layers beside the untouched upscale (PILOT_LESSONS 204; hf_rev2_N1). Run: python3 tests/test_depth_motion.py"""
 import pathlib, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/imagery'))
