@@ -6,7 +6,7 @@ Branch: ops/hf-phase1
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- python3 scripts/status_now.py --no-github  (then read /home/claude/hf_phase1_report.md and run the fresh review of branch ops/hf-phase1 before bash scripts/ship.sh)
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: HF two-path production (local default, cloud optional) with restart, fingerprint and measured-memory fixes, ready for Albert's full test
 Current task: Phase 1 built; waiting for the fresh review before ship
 Status: building
-Next step: <the exact next command>
+Next step: python3 scripts/status_now.py --no-github  (then read /home/claude/hf_phase1_report.md and run the fresh review of branch ops/hf-phase1 before bash scripts/ship.sh)
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
