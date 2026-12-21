@@ -1,0 +1,60 @@
+"""spend.py is the one way of adding up money (PILOT_LESSONS 203): estimates yield to actuals, a duplicated union row counts once, tooling never counts to a video,
+and no other file sums costs.csv. Run: python3 tests/test_spend_one_source.py"""
+import pathlib, re, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/imagery'))
+import spend as S, jobids
+
+def R(utc, branch, what, est='', act='', who=''): return dict(utc=utc, branch=branch, project='youtube-studio', service='hf', what=what, est_usd=est, actual_usd=act, approved_by=who)
+
+ROWS = [R('2026-12-20T01:00:00Z', 'video/spacex-filings-story', 'jobA ESTIMATE (cloud)', est='1.00'),
+        R('2026-12-20T01:10:00Z', 'video/spacex-filings-story', 'jobA ACTUAL (COMPLETED, job 6b286b481ba84414f2881673)', act='0.40'),
+        R('2026-12-20T02:00:00Z', 'video/spacex-filings-story', 'jobB ESTIMATE (gpu)', est='2.00'),
+        R('2026-12-21T01:00:00Z', 'ops/hf-phase1', 'tooling: smoke', est='0.02', act='0.02')]
+
+def test_estimate_yields_to_actual():
+    assert S.spend(video='2026-12-17-spacex-filings-story', rows=ROWS[:3]) == 2.40      # 0.40 (the actual) + 2.00; the estimate of jobA is dropped
+    assert S.spend(branch='video/spacex-filings-story', rows=ROWS) == 2.40
+
+def test_duplicate_union_row_counts_once():
+    assert S.spend(branch='video/spacex-filings-story', rows=ROWS + [dict(ROWS[2]), dict(ROWS[1])]) == 2.40
+
+def test_two_actual_rows_of_one_job_count_once():
+    d = R('2026-12-20T01:11:00Z', 'video/spacex-filings-story', 'jobA ACTUAL (COMPLETED, job 6b286b481ba84414f2881673)', act='0.40')
+    assert S.spend(branch='video/spacex-filings-story', rows=ROWS + [d]) == 2.40
+
+def test_tooling_never_counts_to_a_video_but_to_tooling_and_month():
+    rows = ROWS + [R('2026-12-21T02:00:00Z', 'ops/hf-phase1', 'tooling: 2026-12-17-spacex-filings-story parity', act='0.05')]
+    assert S.spend(video='2026-12-17-spacex-filings-story', rows=rows) == 2.40
+    assert S.spend(kind='tooling', rows=rows) == 0.07 and S.spend(month='2026-12', rows=rows) == 2.47
+
+def test_tooling_estimate_yields_to_tooling_actual():
+    rows = [R('2026-12-21T03:00:00Z', 'ops/hf-phase1', 'tooling: tagx_0 ESTIMATE (smoke)', est='0.05'), R('2026-12-21T03:10:00Z', 'ops/hf-phase1', 'tooling: tagx_0 ACTUAL (COMPLETED, 3 min)', act='0.01')]
+    assert S.spend(kind='tooling', rows=rows) == 0.01
+
+def test_video_name_is_a_whole_word():
+    rows = [R('2026-12-20T00:00:00Z', 'video/other', 'x', act='1')]; assert S.spend(video='vid', rows=rows) == 0.0 and S.spend(video='2026-12-17-other', rows=rows) == 1.0
+
+def test_tags_unique_in_one_second():
+    tags = {jobids.new_tag('spacex-filings-story', 'film') for _ in range(1000)}; assert len(tags) == 1000
+
+def test_intent_saved_before_launch_survives(tmp=None):
+    import tempfile; p = tempfile.mkdtemp() + '/runs.json'; tag = jobids.new_tag('v', 'film'); jobids.save_intent(p, tag, {'chunks': [1, 2]})
+    assert jobids.intents(p)[tag]['chunks'] == [1, 2]; jobids.update_intent(p, tag, job_id='abc'); assert jobids.intents(p)[tag]['job_id'] == 'abc'
+
+def test_no_second_spend_sum_anywhere():
+    bad = []
+    for base in ('scripts', 'pipeline'):
+        for f in (ROOT / base).rglob('*.py'):
+            if f.name in ('spend.py',): continue
+            t = f.read_text()
+            if re.search(r'sum\((?:dollars|money)\(r\)', t) or re.search(r"sum\(float\(r\[?['\"]?(?:actual_usd|est_usd)", t): bad.append(str(f.relative_to(ROOT)))
+    assert not bad, f'a second spend sum in: {bad}; call pipeline/qa/spend.py spend() instead'
+
+if __name__ == '__main__':
+    fails = []
+    for n, f in sorted(globals().items()):
+        if n.startswith('test_') and callable(f):
+            try: f()
+            except AssertionError as e: fails.append(f'{n}: {e}')
+    print('\n'.join(fails) if fails else 'spend one-source test: all good'); sys.exit(1 if fails else 0)

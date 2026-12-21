@@ -4,7 +4,7 @@ from analyst import analyst, LOCKED
 F={n:analyst(n,s=420,**LOCKED) for n in ['money','confused','skeptical','thinking']}
 durs=json.load(open('durs.json'))
 html='''<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F7F5F0;font-family:Inter,sans-serif;color:#121212}
 #s{position:absolute;inset:0}

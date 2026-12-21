@@ -23,6 +23,8 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
             pipeline/qa/voice_check.py pick_narration, no manual copy): VIDEO_DIR/voice/hook_mix.wav (punches and effects) if it
             exists, else voice/hook.wav, else WORK_DIR/voice/hook.wav, else Hugging Face (media.json). Its length must agree
             with the timing files (voice_check, 0.5 s) or the render stops. A few minutes on 2 CPUs.
+  --path local|cloud  where the body chunks are filmed (default: ops/engine.json default_path = local). cloud: pipeline/render/cloud_render.py films the missing chunks on Hugging Face
+            CPU Jobs, then everything below runs here. A cloud failure stops the render and prints the local command; there is NO automatic fallback (Albert, 21 Dec 2026).
   --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
 Afterwards it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
@@ -30,11 +32,11 @@ Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{s
 narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
-import json, sys, subprocess, pathlib, re, shutil, atexit
+import json, os, sys, subprocess, pathlib, re, shutil, atexit
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
-if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--for-albert-review "<reason>"]   (--help for the rest)')
+if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--path local|cloud] [--for-albert-review "<reason>"]   (--help for the rest)')
 import render_lock, diskcheck
 _why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
 if _why.startswith('-'): sys.exit(f'RENDER: --for-albert-review needs a reason in words, and "{_why[:40]}" looks like another option (write --for-albert-review "<reason>" and put the other flags after it); nothing was filmed')   # 17 Dec 2026 review
@@ -44,18 +46,30 @@ if sys.argv[1:2] == ['--stop']:
 sys.path.insert(0, str(HERE.parent.parent / 'qa')); import voice_check
 if '--draft' in sys.argv and ('--opening' in sys.argv or '--stills' in sys.argv): sys.exit('RENDER: --draft is for the full render only (the opening test and the stills are not drafts)')
 video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
+DRAFT = '--draft' in sys.argv
+_path = sys.argv[sys.argv.index('--path') + 1] if '--path' in sys.argv and sys.argv.index('--path') + 1 < len(sys.argv) else None
+if _path is None:
+    try: _path = json.loads((HERE.parents[2] / 'ops/engine.json').read_text()).get('default_path', 'local')
+    except (OSError, ValueError): _path = 'local'
+if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud, not {_path!r}')
+if _path == 'cloud' and os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': sys.exit('RENDER: cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); use --path local (the default)')
+if _path == 'cloud' and ('--chunks' not in sys.argv or DRAFT): sys.exit('RENDER: --path cloud films the body chunks: use it with --chunks and not with --draft')
 diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
 work.mkdir(parents=True, exist_ok=True)
 render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not
-DRAFT = '--draft' in sys.argv
 if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own cache; the 1080p chunks, hook film and page are never touched
     import os; os.environ['YS_DRAFT'] = 'dsf'
     work = work / 'draft720'; work.mkdir(exist_ok=True)
     if (work.parent / 'voice').is_dir() and not (work / 'voice').exists(): (work / 'voice').symlink_to(work.parent / 'voice')
-py = sys.executable
+py = sys.executable      # builds the pages (no browser)
+import fingerprint; film_py = fingerprint.require_render_env()      # the python that FILMS: the pinned render venv, the same as the chunks, so the hook key and the film match (review 8 row A)
+sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress as _progress      # PROGRESS.json steps of the whole render (PILOT_LESSONS 212, review 12)
+def _prog(note, n): _progress.write(work, 'render', n, 4, note)
+_prog('started', 0)
 def run(*a): print('>', ' '.join(map(str, a))[:160], flush=True); subprocess.run(list(map(str, a)), check=True)
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 
+sys.path.insert(0, str(HERE)); import fonts; fonts.install(work)      # the hook page loads fonts/fonts.css from the work folder (PILOT_LESSONS 205)
 run(py, video / 'visuals/hook_page.py', video, work)
 body_built = not ('--opening' in sys.argv and not (video / 'voice/sentences.json').exists())      # an opening test can come before the body voice
 if body_built and '--opening' in sys.argv:       # for the opening test a body page that will not build (spec and voice disagree) is no reason to lose the hook test
@@ -68,15 +82,15 @@ if (video / 'voice/hook_durs.json').exists(): shutil.copy(video / 'voice/hook_du
 if '--stills' in sys.argv:
     hook_d = sum(json.load(open(video / 'voice/hook_durs.json'))['durs'])
     paras = json.loads(re.search(r', PARAS=(\[.*?\]), FACE=', (work / 'page.html').read_text(), re.S).group(1))
-    run(py, HERE / 'shoot.py', work / 'hook.html', work / 'stills/hook', '--stills', *[round(x, 2) for x in (2, hook_d * .3, hook_d * .6, hook_d - .5)])
+    run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'stills/hook', '--stills', *[round(x, 2) for x in (2, hook_d * .3, hook_d * .6, hook_d - .5)])
     ts = [round(p['t0'] + (p['t1'] - p['t0']) * f, 2) for p in paras for f in (.35, .9)]
-    run(py, HERE / 'shoot.py', work / 'page.html', work / 'stills/body', '--stills', *ts)
+    run(film_py, HERE / 'shoot.py', work / 'page.html', work / 'stills/body', '--stills', *ts)
     print('stills in', work / 'stills'); sys.exit()
 
-hook_html = (work / 'hook.html').read_bytes(); hk = work / 'hook_v.html.last'
+hook_html = fingerprint.hook_fingerprint(work, os.environ.get('YS_DRAFT', ''), film_py); hk = work / 'hook_v.html.last'      # keyed like a chunk: pictures, fonts, noise, shoot.py, env (review 7 row 3)
 if '--opening' in sys.argv:
     if not ((work / 'hook_v.mp4').exists() and hk.exists() and hk.read_bytes() == hook_html):
-        run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
+        run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
     aud = voice_check.pick_narration(video, work, 'hook')
     body_wav = voice_check.pick_narration(video, work, 'body', download=False)
     ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\n'.join(lines))
@@ -84,9 +98,9 @@ if '--opening' in sys.argv:
     hd = dur(work / 'hook_v.mp4'); OPEN_S = 45.0
     page = work / 'page.html'
     if body_built and page.exists() and body_wav and hd < OPEN_S:        # the hook plus the first body paragraphs, 45 s in all
-        n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = page.read_bytes() + str(n).encode()
+        n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = fingerprint.body_film_key(work, n, film_py)
         if not (bv.exists() and bk.exists() and bk.read_bytes() == key):
-            run(py, HERE / 'shoot.py', page, bv, '--range', 0, n); bk.write_bytes(key)
+            run(film_py, HERE / 'shoot.py', page, bv, '--range', 0, n); bk.write_bytes(key)
         (work / 'opening_parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{bv}'\n")
         run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'opening_parts.txt', '-c', 'copy', work / 'opening_v.mp4')
         vid, total, scope = work / 'opening_v.mp4', dur(work / 'opening_v.mp4'), f'hook {hd:.1f} s + first body paragraphs to {OPEN_S:g} s'
@@ -112,6 +126,9 @@ import contract_check          # 17 Dec 2026: the gates a full render needs are 
 _refused, _gl, _line = contract_check.render_gate(video, _why, draft=DRAFT)
 print('\n'.join(_gl), flush=True)
 if _refused: sys.exit('RENDER: refused by contract_check --stage render (above); nothing was filmed')
+import plan_gate; _gok, _gl2 = plan_gate.gate(video, work)      # PILOT_LESSONS 207: the cheap plan checks before any long film
+print('\n'.join(_gl2), flush=True)
+if not _gok: sys.exit('RENDER: the plan gate failed (above); nothing was filmed')
 import plan_holds          # PILOT_LESSONS 71: a hold into a chapter break is visible in the plan; do not spend 40+ minutes filming to find it
 _hs, _note = plan_holds.from_folder(video)
 if _note: print(f'PLAN HOLDS NOT CHECKED: {_note}', flush=True)      # 17 Dec 2026 review: a spec that does not load was swallowed silently
@@ -123,14 +140,24 @@ hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_che
 ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
 if not ok: sys.exit('RENDER: the narration does not match its timing file (above): voice the part again or restore the right wav')
 if not ((work / 'hook_v.mp4').exists() and '--chunks' in sys.argv and hk.exists() and hk.read_bytes() == hook_html):
-    run(py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
+    run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if '--chunks' in sys.argv:
+    # --path local|cloud (PILOT_LESSONS 209; Albert, 21 Dec 2026): the default is ops/engine.json default_path ("local"). cloud films the missing chunks on Hugging Face CPU Jobs and
+    # the join, the checks and the copies below run here as always. A cloud failure STOPS the render with the local command: it never falls back by itself (not approved).
+    import os as _os
+    if _path == 'cloud':
+        sys.path.insert(0, str(HERE.parent)); import cloud_render
+        _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade')
+        while _rc == 3: _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade', launch=False)      # the saved run is continued, never launched again (review 1)
+        if _rc: sys.exit(f'RENDER: the cloud step stopped (exit {_rc}); nothing was filmed locally instead. Run it again, or choose the local path: python3 {HERE.relative_to(HERE.parents[2])}/render_video.py {video} {work} --chunks --path local')
+        _os.environ['YS_NO_LOCAL_FILM'] = '1'
     run(py, HERE / 'chunks.py', 'render', video, work)
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")
 else:
-    procs = [subprocess.Popen([py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
+    procs = [subprocess.Popen([film_py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
     assert all(p.wait() == 0 for p in procs), 'body render failed'
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
+_prog('join the hook and the body', 1)
 run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy', work / 'all_v.mp4')
 hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', hook_wav, '-i', body_wav, '-filter_complex',
@@ -146,6 +173,7 @@ run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf'
     '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', work / 'upload-1080p.mp4')
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264',
     '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', work / 'phone-720p.mp4')
+_prog('copies done; final_check running', 3)
 qa = HERE.parent.parent / 'qa' / 'final_check.py'
 sys.path.insert(0, str(HERE)); import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)
 hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', work / 'hook_v.mp4'], capture_output=True, text=True).stdout)
@@ -155,5 +183,6 @@ rc_holds = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', w
 rc = rc or rc_holds
 for f_ in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'):
     voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work)   # what each file was made from (pre_albert.py compares it by content)
+_prog('render exited ' + str(rc), 4 if rc == 0 else 3)      # a failed final check is not FINISHED (review 7 row 9)
 print(('done:' if rc == 0 else 'FINISHED BUT A CHECK FAILED (final_check CRITICAL/HIGH or P27 number holds, above): do not send.'), work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
 sys.exit(rc)

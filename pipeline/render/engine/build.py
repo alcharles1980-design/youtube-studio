@@ -80,13 +80,36 @@ for spec, p in zip(SPEC, body):
                       chapter=spec.get('chapter'), t0=round(sents[0]['t0'] - T0, 3), t1=round(sents[-1]['t0'] + sents[-1]['dur'] - T0 + 0.12, 3)))
 for a, b in zip(paras, paras[1:]): a['t1'] = b['t0']
 TOTAL = paras[-1]['t1'] + 4.0; paras[-1]['t1'] = TOTAL
-missing = sorted({p['bg'] for p in paras if p['bg'] != 'paper'} - {f.stem for f in (video / 'visuals/backgrounds').glob('*.jpg')})
+if (video / 'visuals/media_manifest.json').exists():      # new pictures live on Hugging Face, not in git (20 Dec 2026): fetch what is missing first
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'imagery')); import media_sync; media_sync.fetch(video)
+have = {f.stem for d in ('backgrounds', 'archive') for f in (video / 'visuals' / d).glob('*.jpg')}
+missing = sorted({p['bg'] for p in paras if p['bg'] != 'paper'} - have)
 assert not missing, f'backgrounds missing: {missing}'
-prep_backgrounds(video, work)
+# R18 (20 Dec 2026): pictures named by the beats (bgm, split, wall, map overlays; covers) must exist too; only the pictures the page uses are prepared; a bgm picture with a depth map gets parallax layers
+import re as _re
+_blob = json.dumps(beats)
+used = {p['bg'] for p in paras if p['bg'] != 'paper'} | set(_re.findall(r'bg/(\w+)\.jpg', _blob))
+named = set()      # pictures the new overlays name: bgm / map (img), wall (imgs), split (a.img, b.img)
+for o in (o for b in beats for o in b['add']):
+    if o.get('img'): named.add(o['img'])
+    named.update(o.get('imgs', [])); named.update(x['img'] for x in (o.get('a'), o.get('b')) if isinstance(x, dict) and x.get('img'))
+used |= named
+bgm_ids = {o['img'] for b in beats for o in b['add'] if o.get('k') == 'bgm'}
+nope = sorted(named - have)
+assert not nope, f'pictures missing (visuals/backgrounds or visuals/archive): {nope}'
+prep_backgrounds(video, work, only=used)
+import fonts; fonts.install(work)      # the bundled fonts (OFL) beside the page: no page loads a font from the network (PILOT_LESSONS 205)
+if bgm_ids:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'imagery')); import depth_motion
+    made = set(depth_motion.build(video, work / 'bg', sorted(bgm_ids)))
+    for b in beats:
+        for o in b['add']:
+            if o.get('k') == 'bgm': o['L'] = 1 if o['img'] in made else 0
 faces = {k: analyst(k, s=400, **LOCKED) for k in ['money', 'thinking', 'sad', 'angry', 'confused', 'shocked', 'skeptical', 'smug', 'worried', 'calm']}
 html = (open(pathlib.Path(__file__).parent / 'page_tmpl.html').read()
         .replace('__BEATS__', json.dumps(beats)).replace('__PARAS__', json.dumps(paras))
         .replace('__FACES__', json.dumps(faces)).replace('__LOGO__', json.dumps(brand.logo(0.6))).replace('__TOTAL__', str(TOTAL)))
 (work / 'page.html').write_text(html)
+import glyphs; glyphs.check_file(work / 'page.html')      # R20f: every glyph of the built page (script text included) is in a bundled font
 json.dump(dict(T0=T0, TOTAL=TOTAL, beats=len(beats)), open(work / 'meta.json', 'w'))
 print('body page:', len(beats), 'beats,', len(paras), 'paragraphs,', round(TOTAL, 1), 's,', round(len(beats) / TOTAL * 60, 1), 'beats a minute')

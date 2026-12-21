@@ -184,6 +184,12 @@
       "where": "Claude scheduled task, in the work copy `/home/claude/youtube-studio-structure-study-A` (branch `structure-study-A`, not merged, 3 uncommitted files)",
       "when": "nightly 03:10 (08:10 UTC)",
       "off": false
+    },
+    {
+      "job": "HF build wake-ups (approved 21 Dec 2026, Albert: \"Hourly wake-ups (Recommended)\"; only while the build runs)",
+      "where": "the main chat's own scheduled wake-up (a session, not a cron)",
+      "when": "hourly, ET",
+      "off": false
     }
   ],
   "integrations_used": [],

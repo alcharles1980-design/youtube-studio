@@ -46,7 +46,7 @@ _pp = VIDEO / 'voice/hook_punch.json'
 PUNCH = json.load(open(_pp)) if _pp.exists() else []
 
 html = r'''<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F7F5F0;font-family:Inter}
 .a{font-family:Anton,sans-serif;text-transform:uppercase;line-height:1}
 .card{position:absolute;background:#fff;border:6px solid #121212;box-shadow:14px 14px 0 rgba(18,18,18,.18);padding:30px 44px}

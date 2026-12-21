@@ -17,12 +17,15 @@ mkdir -p "$W"; LOG="$W/render_fg.log"; PIDF="$W/render_fg.pid"; RCF="$W/render_f
 running() { [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
 if ! running; then
   rm -f "$RCF"
-  python3 pipeline/render/engine/render_video.py --stop "$W" >/dev/null 2>&1   # clear a lock left by a killed run
-  ( python3 pipeline/render/engine/render_video.py "$V" "$W" --chunks "$@" > "$LOG" 2>&1; echo $? > "$RCF" ) &
+  # no --stop here (review 7 row 8): render_video's own lock refuses a render that is really running and clears a stale one, so this script never kills another render
+  # R20h (PILOT_LESSONS 200, review 7 row 5): the render runs through the watchdog, so a restart leaves a row with the memory reading
+  ( python3 scripts/watchdog.py run render -- python3 pipeline/render/engine/render_video.py "$V" "$W" --chunks "$@" > "$LOG" 2>&1; echo $? > "$RCF" ) &
   echo $! > "$PIDF"; echo "RENDER_FG: started (log $LOG)"
+  python3 scripts/progress.py write "$W" render_fg 0 1 "started; chunk progress follows in this file" --pid "$(cat "$PIDF")" >/dev/null 2>&1   # PILOT_LESSONS 212: status reads this file, never the process list alone
 fi
 end=$((SECONDS + SLICE))
 while running && [ $SECONDS -lt $end ]; do sleep 10; done
 if running; then echo "RENDER_FG: still running after ${SLICE}s; last line: $(tail -1 "$LOG" | cut -c1-120). Call the same command again now (exit 3)."; exit 3; fi
 rc=$(cat "$RCF" 2>/dev/null || echo 1); rm -f "$PIDF"
+[ "$rc" = 0 ] && python3 scripts/progress.py write "$W" render_fg 1 1 "render exited 0" >/dev/null 2>&1
 tail -5 "$LOG"; echo "RENDER_FG: render exited $rc"; [ "$rc" = 0 ] && exit 0 || exit 1

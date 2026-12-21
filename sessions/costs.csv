@@ -78,3 +78,9 @@ utc,branch,project,service,what,est_usd,actual_usd,approved_by
 2026-12-20T03:35:11Z,video/spacex-filings-story,youtube-studio,huggingface,"voice job sx3zahs2000 ACTUAL (COMPLETED, 2 min, job 6b2745eab24e6835cb5b8f8b)",,0.01,actual from the job record
 2026-12-20T03:35:13Z,video/spacex-filings-story,youtube-studio,huggingface,"voice job sx3zahs3000 ACTUAL (COMPLETED, 2 min, job 6b2745ed1ba84414f2871715)",,0.02,actual from the job record
 2026-12-20T03:35:15Z,video/spacex-filings-story,youtube-studio,huggingface,"voice job sx3zahs4000 ACTUAL (COMPLETED, 2 min, job 6b2745f11ba84414f2871717)",,0.02,actual from the job record
+2026-12-21T11:01:57Z,ops/hf-phase1,youtube-studio,huggingface,"tooling: zzsmoke-film-20261221T110157-702b1b_0 ESTIMATE (cloud render, 2 chunks, cpu-upgrade)",0.0018,,Albert 21 Dec 2026 (up to $10 tooling)
+2026-12-21T11:03:47Z,ops/hf-phase1,youtube-studio,huggingface,"tooling: zzsmoke-film-20261221T110157-702b1b_0 ACTUAL (COMPLETED, 0.87 min, job 6b2907461ba84414f288b26a)",,0.0004,Albert 21 Dec 2026 (up to $10 tooling)
+2026-12-21T11:04:05Z,ops/hf-phase1,youtube-studio,huggingface,"tooling: spacexfiling-film-20261221T110405-5a8d3f_0 ESTIMATE (cloud render, 1 chunks, cpu-upgrade)",0.0004,,Albert 21 Dec 2026 (up to $10 tooling)
+2026-12-21T11:05:39Z,ops/hf-phase1,youtube-studio,huggingface,"tooling: spacexfiling-film-20261221T110405-5a8d3f_0 ACTUAL (COMPLETED, 0.87 min, job 6b2907c6b24e6835cb5d66b4)",,0.0004,Albert 21 Dec 2026 (up to $10 tooling)
+2026-12-21T11:07:46Z,ops/hf-phase1,youtube-studio,huggingface,"tooling: spacexfiling-film-20261221T110746-dd662e_0 ESTIMATE (cloud render, 1 chunks, cpu-upgrade)",-0.0003,,Albert 21 Dec 2026 (up to $10 tooling)
+2026-12-21T11:09:20Z,ops/hf-phase1,youtube-studio,huggingface,"tooling: spacexfiling-film-20261221T110746-dd662e_0 ACTUAL (COMPLETED, 0.57 min, job 6b2908a31ba84414f288b506)",,0.0003,Albert 21 Dec 2026 (up to $10 tooling)

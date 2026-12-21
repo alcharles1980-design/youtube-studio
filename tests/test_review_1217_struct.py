@@ -79,7 +79,7 @@ def scratch(td, fingerprint='deadbeef'):
     work, bare = td / 'work', td / 'origin.git'
     subprocess.run(['git', 'init', '-q', '--bare', str(bare)], check=True)
     for d in ('scripts', '.claude/hooks', 'learning/retros'): (work / d).mkdir(parents=True)
-    for f in ('scripts/ship.sh', 'scripts/fingerprint.sh', '.claude/hooks/lib.sh'): shutil.copy(ROOT / f, work / f)
+    for f in ('scripts/ship.sh', 'scripts/ship_state.jq', 'scripts/fingerprint.sh', '.claude/hooks/lib.sh'): shutil.copy(ROOT / f, work / f)
     shutil.copytree(ROOT / '.githooks', work / '.githooks', ignore=shutil.ignore_patterns('__pycache__'))
     g = lambda *a: subprocess.run(['git', '-C', str(work), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True)
     g('init', '-q', '-b', 'main'); g('config', 'core.hooksPath', '/dev/null'); (work / 'a.txt').write_text('1'); (work / 'learning/retros/.gitkeep').write_text('')

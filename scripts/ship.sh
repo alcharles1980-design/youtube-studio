@@ -99,23 +99,18 @@ state_set() { grep -v "^$1=" "$STATE" 2>/dev/null > "$STATE.new" || true; echo "
 # wait_run SHA EVENT -> 0 green, 1 red, 2 timeout. A missing run (or a missing run for EVENT) keeps waiting; it never passes.
 WAIT_LAST=""
 wait_run() {
-  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v lastp=0 now
+  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v rid rstat lastp=0 now
   while :; do
     json=$($GH api "repos/$REPO/actions/runs?head_sha=$sha&per_page=100" 2>/dev/null) || json=""
-    v=$(jq -r --arg n "$CHECK_NAME" --arg ev "$ev" '
-        [.workflow_runs[]? | select(.name == $n)] as $r
-        | if ($r | length) == 0 then "missing"
-          elif ([$r[] | select(.status == "completed" and .conclusion != "success")] | length) > 0 then "red"
-          elif ([$r[] | select(.event == $ev)] | length) == 0 then "missing"
-          elif ([$r[] | select(.status != "completed")] | length) > 0 then "pending"
-          else "green" end' <<<"$json" 2>/dev/null) || v="unreadable"
+    read -r v rid rstat <<<"$(jq -r --arg n "$CHECK_NAME" --arg ev "$ev" -f scripts/ship_state.jq <<<"$json" 2>/dev/null)" || v="unreadable"
+    [ -n "$v" ] || v="unreadable"
     case "$v" in
       green) return 0 ;;
       red) return 1 ;;
     esac
     now=$(date +%s)
     [ "$now" -lt "$end" ] || { WAIT_LAST="$v"; return 2; }
-    [ $((now - lastp)) -ge 60 ] && { echo "ship: still waiting (run state: $v)"; lastp=$now; }
+    [ $((now - lastp)) -ge 60 ] && { echo "ship: still waiting (run state: $v; run ${rid:-none} ${rstat:-})"; lastp=$now; }
     sleep "$POLL"
   done
 }

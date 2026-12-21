@@ -68,10 +68,15 @@ def make_copy(p):
     for f in (video / 'visuals').iterdir():
         if f.is_file() and f.suffix.lower() in ('.py', '.json', '.yaml', '.yml', '.txt', '.csv'): shutil.copy(f, copy / 'visuals' / f.name)
     (copy / 'visuals/backgrounds').symlink_to(video / 'visuals/backgrounds')
+    if (video / 'visuals/archive').exists(): (copy / 'visuals/archive').symlink_to(video / 'visuals/archive')      # PILOT_LESSONS 207: archive pictures are real pictures too; the copy used to miss them
     for f in ('status.md', 'media.json'): assert not (copy / f).exists(), f'{f} in a check copy'
+
+_STEPS = {'work': None, 'n': 0}
 
 def run(args, log=None):
     print('>', ' '.join(map(str, args))[:200], flush=True)
+    if _STEPS['work']:      # PROGRESS.json for every pack step (PILOT_LESSONS 212): status_now.py reads it, never the process list alone
+        sys.path.insert(0, str(ROOT / 'scripts')); import progress; _STEPS['n'] += 1; progress.write(_STEPS['work'], 'pack', _STEPS['n'] - 1, 9, f"step {_STEPS['n']} (of about 9, an estimate): " + ' '.join(map(str, args))[-70:])
     if log:
         with open(log, 'w') as fh: r = subprocess.run(list(map(str, args)), stdout=fh, stderr=subprocess.STDOUT)
     else: r = subprocess.run(list(map(str, args)))
@@ -224,7 +229,10 @@ def main(a):
     if '--plan' in flags: return p
     guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
-    make_copy(p)
+    make_copy(p); _STEPS['work'] = work; work.mkdir(parents=True, exist_ok=True)
+    import plan_gate; _ok, _gl = plan_gate.gate(p['copy'], real=p['video'])      # PILOT_LESSONS 207: the cheap checks BEFORE the long stills film
+    print('\n'.join(_gl), flush=True)
+    if not _ok: sys.exit('PICTURES PACK: the plan gate failed (above); nothing was filmed. Fix the plan, then run the pack again.')
     est_notes = []
     if p['timings'] == 'recorded':
         # (19 Dec 2026) a rewrite after the voice round: unchanged sentences keep their recorded lengths, changed or new ones are estimated

@@ -12,7 +12,8 @@ usage (normally called by render_video.py --chunks):
 import json, re, sys, os, math, hashlib, pathlib, subprocess, concurrent.futures as cf
 HERE = pathlib.Path(__file__).resolve().parent
 FPS = 30
-KEY_VERSION = 'key-v2-prevbeats'
+import fingerprint
+KEY_VERSION = 'key-v3-content'
 
 def page_data(page):
     h = pathlib.Path(page).read_text()
@@ -31,20 +32,18 @@ def rel(x, t0):
     if isinstance(x, list): return [rel(v, t0) for v in x]
     return x
 
-def file_hash(p, memo={}):
-    p = pathlib.Path(p)
-    if p not in memo: memo[p] = hashlib.sha256(p.read_bytes()).hexdigest()[:16] if p.exists() else 'missing'
-    return memo[p]
+file_hash = fingerprint.file_hash          # one hash function (fingerprint.py): a missing file raises, nothing hashes as 'missing'
 
-def chunk_plan(page, bgdir):
-    beats, paras, total, th = page_data(page)
+def chunk_plan(page, bgdir=None):
+    """One key per paragraph (fingerprint.py). The pictures are read from the built page's own bg/ folder; bgdir is only a fallback for a file that is not there."""
+    beats, paras, total, th = page_data(page); glob = fingerprint.globals_fingerprint(page)
     out = []
     for i, P in enumerate(paras):
         t0, t1 = P['t0'], (paras[i + 1]['t0'] if i + 1 < len(paras) else total)
         prev = {k: v for k, v in paras[i - 1].items() if k not in ('t0', 't1')} if i else None
         mine = rel(dict(P, t1=t1), t0)
         bs = [rel(b, t0) for b in beats if b.get('para') == i]
-        imgs = sorted({x['bg'] for x in [P] + ([paras[i - 1]] if i else []) if x.get('bg')})
+        pics = fingerprint.pictures(page, bgdir, beats, paras, i)
         # the cross-fade draws the previous paragraph too (page_tmpl.html render()): at a chapter start its whole scene (overlays,
         # rain, drip: those read its beats and its start), elsewhere its background, whose 0.6 s beat pulse reads its last beats.
         # KEY_VERSION: a cache made under an older formula is never reused (19 Dec 2026).
@@ -54,7 +53,7 @@ def chunk_plan(page, bgdir):
             pbeats = [b for b in beats if b.get('para') == i - 1]
             if P.get('chapter'): pb = [round((pt0 - t0) * FPS), [rel(b, t0) for b in pbeats]]
             else: pb = [[rel(b, t0) for b in pbeats if b['t0'] > t0 - 0.6 - 1.0 / FPS]]
-        key = hashlib.sha256(json.dumps([KEY_VERSION + ('+draft720' if os.environ.get('YS_DRAFT') else ''), th, mine, prev, pb, bs, [(b, file_hash(f'{bgdir}/{b}.jpg')) for b in imgs]], sort_keys=True).encode()).hexdigest()[:20]
+        key = hashlib.sha256(json.dumps([KEY_VERSION + ('+draft720' if os.environ.get('YS_DRAFT') else ''), th, mine, prev, pb, bs, pics, glob], sort_keys=True).encode()).hexdigest()[:20]
         # frame f shows time f/FPS: a paragraph owns the frames from the first at or after its start
         a = math.ceil(t0 * FPS - 1e-6)
         z = math.ceil(t1 * FPS - 1e-6) if i + 1 < len(paras) else int(total * FPS)
@@ -73,7 +72,7 @@ def film_chunk(page, cache, c, shoot=None, count=None):
     came out with zero frames, which a duration test passed). The film goes to a temp name unique to this process and chunk,
     its frames are counted, and only a chunk with exactly n frames is renamed to its key; anything else is deleted and fails.
     shoot(page, out, a, z) and count(file) can be replaced in a test. -> the cache file."""
-    shoot = shoot or (lambda pg, out, a, z: subprocess.run([sys.executable, HERE / 'shoot.py', pg, out, '--range', str(a), str(z)], check=True))
+    shoot = shoot or (lambda pg, out, a, z: subprocess.run([render_python(), HERE / 'shoot.py', pg, out, '--range', str(a), str(z)], check=True))
     count = count or nframes
     final = pathlib.Path(cache) / f"{c['key']}.mp4"
     tmp = pathlib.Path(cache) / f"{c['key']}.{os.getpid()}.{c['i']}.part.mp4"
@@ -97,17 +96,37 @@ def fit(src, n, dst):
         '-crf', '18', '-pix_fmt', 'yuv420p', '-r', FPS, dst)
     return dst
 
+def render_python():
+    """The python that films, or exit with a clear message (fingerprint.require_render_env): ~/.venvs/render with the playwright pinned in render_env.json. Never a quiet fallback.
+    Measured 21 Dec 2026: chunks of 1.63 and 1.66.1 differ by about 31 dB PSNR; with the same pin 40.6 dB."""
+    return fingerprint.require_render_env()
+
+def film_workers(avail_mb=None, peak_mb=None):
+    """How many chunks to film at once (PILOT_LESSONS 206): env YS_FILM_WORKERS, else min(2, MemAvailable // the measured peak of one film process), at least 1.
+    The peak is the last pipeline/qa/mem_check.py measurement (sessions/ledger/mem_check.json), else 2000 MB (the R20i mark)."""
+    if os.environ.get('YS_FILM_WORKERS'): return max(1, int(os.environ['YS_FILM_WORKERS']))
+    try:
+        if avail_mb is None: avail_mb = next(int(l.split()[1]) // 1024 for l in open('/proc/meminfo') if l.startswith('MemAvailable:'))
+    except (OSError, StopIteration): return 1
+    if peak_mb is None:
+        try: peak_mb = int(json.loads((HERE.parents[2] / 'sessions/ledger/mem_check.json').read_text())['peak_tree_rss_mb'])
+        except (OSError, ValueError, KeyError): peak_mb = 2000
+    return max(1, min(2, int(avail_mb // max(peak_mb * 1.25, 1))))
+
 def render(video, work):
     video, work = pathlib.Path(video), pathlib.Path(work)
     cache = work / 'chunks'; cache.mkdir(exist_ok=True)
-    plan = chunk_plan(work / 'page.html', video / 'visuals/backgrounds')
+    plan = chunk_plan(work / 'page.html')
     todo = [c for c in plan if not (cache / f"{c['key']}.mp4").exists()]
     print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
+    if todo and os.environ.get('YS_NO_LOCAL_FILM'): sys.exit(f"chunks: {len(todo)} chunk(s) are still missing after the cloud step and YS_NO_LOCAL_FILM is set (--path cloud): not filming them locally; paragraphs {[c['i'] for c in todo][:12]}")
     def film(c):
         film_chunk(work / 'page.html', cache, c)
         return c['i']
-    with cf.ThreadPoolExecutor(2) as ex:
-        for i in ex.map(film, todo): print('filmed paragraph', i, flush=True)
+    sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress      # PROGRESS.json after every chunk (PILOT_LESSONS 212)
+    n_done = 0; progress.write(work, 'film', 0 if todo else 1, len(todo) + 1, f'{len(plan) - len(todo)} of {len(plan)} paragraphs already cached' + ('' if todo else '; nothing to film, joining'))      # +1: the join is the last part, so a finished film never reads FINISHED while the join runs (review 12)
+    with cf.ThreadPoolExecutor(film_workers()) as ex:
+        for i in ex.map(film, todo): n_done += 1; print('filmed paragraph', i, flush=True); progress.write(work, 'film', n_done, len(todo) + 1, f'paragraph {i} filmed')
     files = []
     for c in plan:
         f = fit(cache / f"{c['key']}.mp4", c['n'], work / f"fit_{c['i']:03d}.mp4")
@@ -119,7 +138,7 @@ def render(video, work):
 
 def seed(video, old_work, old_body, cache):
     cache = pathlib.Path(cache); cache.mkdir(parents=True, exist_ok=True)
-    plan = chunk_plan(pathlib.Path(old_work) / 'page.html', pathlib.Path(video) / 'visuals/backgrounds')
+    plan = chunk_plan(pathlib.Path(old_work) / 'page.html')
     for c in plan:
         out = cache / f"{c['key']}.mp4"
         if out.exists(): continue
@@ -134,7 +153,7 @@ if __name__ == '__main__':
     if a[:1] == ['render']: print(render(a[1], a[2]))
     elif a[:1] == ['seed']: seed(*a[1:5])
     elif a[:1] == ['plan']:
-        plan = chunk_plan(pathlib.Path(a[2]) / 'page.html', pathlib.Path(a[1]) / 'visuals/backgrounds')
+        plan = chunk_plan(pathlib.Path(a[2]) / 'page.html')
         todo = [c['i'] for c in plan if not (pathlib.Path(a[2]) / 'chunks' / f"{c['key']}.mp4").exists()]
         print(f'{len(todo)} of {len(plan)} paragraphs to film:', todo)
     else: print(__doc__)

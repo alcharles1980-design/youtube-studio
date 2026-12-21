@@ -60,7 +60,7 @@ def setup(td, branch='feat/x', test_cmd='true', retro=True):
     work, bare = td / 'work', td / 'origin.git'
     subprocess.run(['git', 'init', '-q', '--bare', str(bare)], check=True)
     work.mkdir(); (work / 'scripts').mkdir()
-    shutil.copy(ROOT / 'scripts/ship.sh', work / 'scripts/ship.sh')
+    shutil.copy(ROOT / 'scripts/ship.sh', work / 'scripts/ship.sh'); shutil.copy(ROOT / 'scripts/ship_state.jq', work / 'scripts/ship_state.jq')
     g = lambda *a: subprocess.run(['git', '-C', str(work), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True)
     g('init', '-q', '-b', 'main'); g('config', 'core.hooksPath', '/dev/null')
     (work / 'a.txt').write_text('1'); (work / 'learning/retros').mkdir(parents=True); (work / 'learning/retros/.gitkeep').write_text(''); g('add', '-A'); g('commit', '-qm', 'base'); g('remote', 'add', 'origin', str(bare)); g('push', '-q', 'origin', 'main')

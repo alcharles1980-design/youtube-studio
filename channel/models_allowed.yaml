@@ -45,6 +45,16 @@ models:
     licence_url: https://huggingface.co/facebook/dinov2-small
     use: image embeddings for the same-scene check (R19c, added 20 Dec 2026); CPU locally or inside the GPU batch job; no picture is made
 
+  - id: Whisper
+    names: ["Whisper", "openai/whisper", "whisper-large-v3", "faster-whisper"]
+    licence: MIT
+    licence_url: https://github.com/openai/whisper/blob/main/LICENSE
+    use: GPU or CPU listen-back of the narration (added 21 Dec 2026; Albert, hf_approvals A9 "Yes (Recommended)"); no picture is made
+  - id: Tesseract
+    names: ["Tesseract", "tesseract-ocr"]
+    licence: Apache-2.0
+    licence_url: https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE
+    use: OCR check on every AI image for invented words (added 21 Dec 2026; Albert "Yes to tesseract"); no picture is made
 # EXPLICITLY DENIED: a job or clip using one of these FAILs with the reason.
 denied:
   - {id: Depth-Anything-V2-Base, names: ["Depth Anything V2 Base"], reason: "CC-BY-NC (non-commercial)"}

@@ -27,6 +27,11 @@ def lap(name):
     LAPS.append((time.time() - T_LAP, name)); T_LAP = time.time()
 files = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True).stdout.split()
 NO_TESTS = '--no-tests' in sys.argv[1:]
+if not NO_TESTS:      # 21 Dec 2026: a full run once filled the disk (a test held 2.9 GB of temp files); refuse to start under 6 GB free (diskcheck.MIN_FREE_GB), for the repo's disk and for /tmp
+    sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import diskcheck
+    _min = float(os.environ.get('CHECK_REPO_MIN_FREE_GB', diskcheck.MIN_FREE_GB))
+    for _d in (ROOT, pathlib.Path('/tmp')):
+        if diskcheck.free_gb(_d) < _min: sys.exit(f'check_repo: not started: {diskcheck.free_gb(_d):.1f} GB free on the disk of {_d}, under {_min:g} GB; free disk first (the tests write temp files).\n' + '\n'.join(diskcheck.report(None, ROOT)))
 if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); never use it before a push !!!')
 HELD = {h for h in subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n') if h}
 HELD_DIRS = {str(par) for h in HELD for par in pathlib.PurePosixPath(h).parents if str(par) != '.'}

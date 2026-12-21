@@ -194,7 +194,7 @@ def stage_titles(root):
 HEAD_MAP = {
     'CHECKLIST.md': [(r'^topic', 'research'), (r'^title|^thumbnail|^packaging|^safety', 'package'), (r'^structure', 'outline'),
                      (r'^first 30', 'opening-test'), (r'^before the render', 'pictures'), (r'^after the render', 'render'),
-                     (r'^ending and after', 'publish'), (r'^channel', 'every'), (r'^albert', 'every')],
+                     (r'^ending and after', 'publish'), (r'^production machinery', 'render'), (r'^channel', 'every'), (r'^albert', 'every')],
     'SCRIPT_FLAWS.md': [(r'^a\.|^b\.|^c\.', 'script'), (r'^d\.', 'voice')],
     'PILOT_LESSONS.md': [(r'^1\.|^2\.', 'script'), (r'^3\.', 'voice'), (r'^5\.|^6\.', 'every')],
     'PRODUCTION_PROCESS.md': [(r'^phase 0', 'research'), (r'^phase 1', 'research'), (r'^phase 2b', 'opening'), (r'^phase 2\.', 'script'),
@@ -206,7 +206,7 @@ HEAD_DEFAULT = {'CHECKLIST.md': [(r'^body', 'script'), (r'^look and sound', 'pic
                 'PILOT_LESSONS.md': [(r'^video 2|^corrections|^4\.', 'every')], 'SCRIPT_FLAWS.md': [(r'^added', 'every')],
                 'PRODUCTION_PROCESS.md': [(r'^$|^[^p]', 'every')], 'ENGINE.md': [(r'', 'every')]}
 RULE_STAGE = {'R1': 'pictures', 'R2': 'opening', 'R3': 'script', 'R4': 'script', 'R5': 'script', 'R6': 'pictures', 'R7': 'pictures', 'R8': 'outline',
-              'R9': 'research', 'R10': 'script', 'R11': 'cold-review', 'R12': 'pictures', 'R13': 'voice'}
+              'R9': 'research', 'R10': 'script', 'R11': 'cold-review', 'R12': 'pictures', 'R13': 'voice', 'R20': 'render'}      # R20 (21 Dec 2026, review 8 row E): production machinery files under render
 AGENT_STAGE = [(r'^facts', 'research'), (r'^story', 'outline'), (r'^script', 'script'), (r'^reviews', 'cold-review'), (r'^topic', 'research'),
                (r'^checks on the render', 'render'), (r'^results', 'publish'), (r'^training', 'every'), (r'^pictures', 'pictures'), (r'^voice', 'voice'),
                (r'^opening and render', 'render'), (r'^package', 'package'), (r'^showrunner', 'every'), (r'^whole operation', 'every')]

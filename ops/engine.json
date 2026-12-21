@@ -11,5 +11,10 @@
   "last_policy_check": "2026-12-13",
   "policy_check_every_days": 60,
   "last_demand_scan": "2026-12-13",
-  "demand_scan_every_days": 31
+  "demand_scan_every_days": 31,
+  "default_path": "local",
+  "tooling_budget_usd": 10,
+  "cloud_jobs_max": 8,
+  "cloud_timeout_s": 1800,
+  "run_limit_basis": "estimate"
 }
