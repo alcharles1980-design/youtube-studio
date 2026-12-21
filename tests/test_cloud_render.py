@@ -133,7 +133,7 @@ def test_finished_but_unfetched_run_is_fetched_not_relaunched():
     import huggingface_hub; old = huggingface_hub.hf_hub_download; calls = [0]
     def dl(*a, **k):
         calls[0] += 1
-        if calls[0] == 1: raise OSError('network')
+        if calls[0] <= 2: raise OSError('network')
         return str(tf)
     huggingface_hub.hf_hub_download = dl
     try:
@@ -166,7 +166,7 @@ def test_crash_during_uploads_reuploads_before_any_launch():          # pass 2 N
     for k in range(3):
         assert order.index(('up', f'work_{k}.tar')) < order.index(('run', str(k))), order      # each job only after its own upload
     tag = list(json.loads(C.state_file(w).read_text()))[0]; s = C.load_state(w, tag)
-    s['job_ids'] = []; s['uploaded'] = [0]; s['spec_up'] = True; C.save_state(w, s)                  # a crash after work_0 only
+    s['job_ids'] = []; s['uploaded'] = [0]; s['spec_up'] = True; s['launching'] = {}; C.save_state(w, s)                  # a crash after work_0 only
     api2 = FakeApi('RUNNING')
     with Patched((C, 'poll', lambda *a, **k: {})): C.resume_open(api2, w, C.load_state(w, tag), wait=False)
     ups = [u[0].rsplit('/', 1)[1] for u in api2.uploads]
@@ -241,8 +241,6 @@ def test_invariant_many_run_calls_launch_each_chunk_once():          # pass 3 P1
     for i in range(14):
         if i == 4:      # a crash: the newest run loses its job ids, as if the process died after saving the intent
             runs = sorted(json.loads(C.state_file(w).read_text()).values(), key=lambda x: x['tag']); s = C.load_state(w, runs[-1]['tag']); s['job_ids'] = s['job_ids'][:0]; s['uploaded'] = []; s['spec_up'] = False; C.save_state(w, s)
-        if i == 9:      # the first run finishes and its chunks are fetched
-            first = sorted(json.loads(C.state_file(w).read_text()).values(), key=lambda x: x['created'] + x['tag'])[0]; api.stage = 'RUNNING'
         with Patched((C, 'poll', lambda *a, **k: {j.id: 'RUNNING' for j in api.list_jobs()})): C.run(v, w, rnd.choice([1, 2, 3]), None, 'cpu-upgrade', api=api, wait=rnd.choice([True, False]))
         lk = launched_keys(); dup = {k for k in lk if lk.count(k) > 1}
         assert not dup, f'call {i}: chunks launched more than once: {sorted(dup)}'
@@ -261,7 +259,7 @@ def test_failed_job_is_counted_as_a_failure_and_run_stops_while_sibling_runs(): 
     st = list(json.loads(C.state_file(w).read_text()).values())[0]; ids = st['job_ids']
     with Patched((C, 'poll', lambda *a, **k: {ids[0]: 'ERROR', ids[1]: 'RUNNING'}), (C, 'running_minutes', lambda j: 1.0)):
         rc = C.run(v, w, 2, None, 'cpu-upgrade', api=api)
-    assert rc == 1 and len(api.launched) == n, 'nothing is launched in the call that meets a failed job'
+    assert rc == 3 and len(api.launched) == n, 'nothing is launched in the call that meets a failed job; the healthy sibling is still waited for'
     f = json.loads(C.failures_file(w).read_text()); assert any(r == ['job-ERROR'] for r in f.values()), f
 
 def test_run_lock_and_atomic_state():          # pass 4 R5
@@ -273,6 +271,44 @@ def test_run_lock_and_atomic_state():          # pass 4 R5
 
 def test_own_estimate_rows_are_zero_without_rows():          # pass 4 R4
     assert C.own_estimate_rows(dict(tag='no-such-tag-xyz')) == 0
+
+def test_a_second_launch_phase_in_one_invocation_raises():          # pass 5: the design guard
+    C.new_invocation()
+    with C.launch_phase(): pass
+    try:
+        with C.launch_phase(): pass
+        raise AssertionError('a second launch phase was allowed')
+    except RuntimeError as e: assert 'second launch phase' in str(e)
+    C.new_invocation()
+    try: C.launch(FakeApi(), dict(tag='t', jobs=[[]], video='v', flavor='f', timeouts=[1]), '.', 0); raise AssertionError('launch outside the phase')
+    except RuntimeError as e: assert 'outside the launch phase' in str(e)
+
+def test_wait_calls_never_launch_and_a_missing_chunk_is_reported_not_relaunched():          # pass 5 N1
+    w, v = make_page(2); api = FakeApi('COMPLETED'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); n = len(api.launched)
+    st = list(json.loads(C.state_file(w).read_text()).values())[0]; tf = make_tar(st['jobs'][0], bad_keys={st['jobs'][0][0]['key']})
+    with _hf(tf), Patched((C, 'poll', lambda *a, **k: {j.id: 'COMPLETED' for j in api.list_jobs()})): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)
+    assert rc == 1 and len(api.launched) == n and json.loads(C.failures_file(w).read_text()), 'the wait call stops and records, it does not launch'
+
+def test_unknown_stage_and_deleted_job_do_not_wedge_the_run():          # pass 5 N3
+    class A(FakeApi):
+        def inspect_job(self, *, job_id): raise RuntimeError('404 not found')
+    w, v = make_page(2); api = A('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api); st = list(json.loads(C.state_file(w).read_text()).values())[0]
+    assert C._inspect_stage(api, 'x') == 'DELETED'
+    with Patched((C, 'poll', lambda *a, **k: {st['job_ids'][0]: 'PAUSING'}), (C, 'UNKNOWN_LIMIT', 0)):
+        C.settle(api, w, C.load_state(w, st['tag']), {st['job_ids'][0]: 'PAUSING'})
+        import time as _t; _t.sleep(0.01); rc = C.settle(api, w, C.load_state(w, st['tag']), {st['job_ids'][0]: 'PAUSING'})
+    assert rc == 1 and not C.open_runs(w), 'an unknown stage past the limit settles the run as DELETED, and an uninspectable job does not raise'
+
+def test_launch_label_is_deterministic_and_atomic_writes_are_synced():          # pass 5 N5, N6
+    w, v = make_page(2); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
+    st = list(json.loads(C.state_file(w).read_text()).values())[0]; import hashlib
+    assert api.launched[0]['labels']['chunks'] == hashlib.sha1(''.join(c['key'] for c in st['jobs'][0]).encode()).hexdigest()[:12]
+    calls = []; real = os.fsync
+    with Patched((os, 'fsync', lambda fd: (calls.append(fd), real(fd))[1])): C.path_log(w, x=1); C.save_state(w, st)
+    assert len(calls) >= 2, 'the state and the path log are flushed to disk before the rename'
+
+def test_spend_month_is_utc():          # pass 5 N7
+    src = pathlib.Path(C.__file__).read_text(); assert 'date.today()' not in src
 
 def test_worst_case_counts_every_attempt_and_tooling_is_kept_in_state():
     ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api, tooling=True)
