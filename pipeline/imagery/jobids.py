@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""jobids.py: unique job tags and an intent saved BEFORE launch, so a crash never launches a job twice or loses one (PILOT_LESSONS 203; R18k, 21 Dec 2026).
+"""jobids.py: unique job tags and an intent saved BEFORE launch, so a crash never launches a job twice or loses one (PILOT_LESSONS 203; R20p, 21 Dec 2026).
 
   new_tag(slug, stage)  -> "<slug>-<stage>-<UTC seconds>-<6 hex>" (minute tags collided and could not tell two launches apart)
   save_intent(path, tag, info)   write the tag and what it will run to a JSON file (atomic) BEFORE api.run_job

@@ -16,7 +16,7 @@ def write(work, step, done, total, note='', pid=None):
     d = dict(step=step, done=done, total=total, note=note, pid=pid or os.getpid(), boot_id=watchdog.boot_id(), time=time.time(), finished=bool(total and done >= total))
     tmp = f.with_name(f'.PROGRESS.{os.getpid()}.tmp'); tmp.write_text(json.dumps(d)); os.replace(tmp, f)
     reg = REGISTRY; reg.parent.mkdir(parents=True, exist_ok=True)      # the registry of work folders: status_now reads every folder that ever wrote progress
-    known = reg.read_text().split() if reg.exists() else []
+    known = reg.read_text().splitlines() if reg.exists() else []
     if str(pathlib.Path(work).resolve()) not in known: reg.open('a').write(str(pathlib.Path(work).resolve()) + '\n')
     return d
 

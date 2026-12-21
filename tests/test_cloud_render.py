@@ -1,6 +1,7 @@
 """cloud_render.py with a fake Hugging Face API (PILOT_LESSONS 208): only the needed pictures are sent, the intent is saved and an ESTIMATE row written BEFORE launch, a restart resumes
 without a second launch, a short chunk is not cached, a failed job STOPS with the local command and never films locally, and the run limit is held on the estimate.
 Run: python3 tests/test_cloud_render.py"""
+import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'

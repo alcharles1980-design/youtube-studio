@@ -87,12 +87,12 @@ Rules: 325. Left out on purpose: 9. Could not place: 14.
 - **M20** A setback named only ... -> Tell the attempt ... [no check] -> SF:M20 +1
 - **M21** The title's main character ... -> Name the person ... [no check] -> SF:M21
 - **M22** A comparison "turned around" ... -> Say both ratios ... [known_wrong.tsv] -> SF:M22
-- **N1** The script contradicts itself [versions] -> SF:N1 +1
+- **N1** The script contradicts itself [test_depth_motion] -> SF:N1 +1
 - **N2** The source's own wording ... [test_pre_albert] -> SF:N2 +1
-- **N3** Stale or wrong relative ... [no check] -> SF:N3 +1
+- **N3** Stale or wrong relative ... [test_cloud_render] -> SF:N3 +1
 - **N4** A number not checked ... [contract_check.yaml] -> SF:N4
-- **N5** An unsourced quote [no check] -> SF:N5
-- **N6** The source note and ... [versions] -> SF:N6
+- **N5** An unsourced quote [test_cloud_render] -> SF:N5
+- **N6** The source note and ... [test_cloud_render] -> SF:N6
 - **N7** Overclaim a sharp viewer ... -> "Berkshire got to ... [known_wrong.tsv] -> SF:N7
 - **N8** A finding's mechanism misattributed ... -> State the source's ... [versions] -> SF:N8
 - **N9** A money flow said ... -> "the money behind ... [known_wrong.tsv] -> SF:N9

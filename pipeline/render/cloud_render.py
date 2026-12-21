@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cloud_render.py: film a video's body chunks on Hugging Face CPU Jobs, N jobs in parallel (R18h, R18j-l; PILOT_LESSONS 208; hardened 21 Dec 2026).
+"""cloud_render.py: film a video's body chunks on Hugging Face CPU Jobs, N jobs in parallel (R18h, R20j-l; PILOT_LESSONS 208; hardened 21 Dec 2026).
 
   python3 pipeline/render/cloud_render.py plan   content/<folder> WORK [--jobs 4] [--paras 45-53]        which chunks go to which job, estimate and worst case (nothing launched)
   python3 pipeline/render/cloud_render.py run    content/<folder> WORK [--jobs 4] [--paras A-B] [--flavor cpu-upgrade] [--timeout S] [--tooling]

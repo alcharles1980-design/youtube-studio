@@ -1,5 +1,6 @@
 """Per-chunk picture loading (PILOT_LESSONS 206): the page decodes only the pictures of the paragraphs it films, film workers follow memory, and a range-filmed chunk
 equals a full-page one. Run: python3 tests/test_chapter_loading.py"""
+import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import asyncio, json, pathlib, re, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))

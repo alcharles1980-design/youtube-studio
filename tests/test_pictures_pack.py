@@ -1,6 +1,7 @@
 """pipeline/qa/pictures_pack.py: it picks the recorded timings when the body is voiced and estimates otherwise, never copies
 status.md into its check copy, and lists the attachments a pictures review needs in a fixed order (19 Dec 2026).
 The render steps are not run here (they need Chrome); --plan stops before them. Run: python3 tests/test_pictures_pack.py"""
+import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import json, pathlib, subprocess, sys, tempfile, shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa'))

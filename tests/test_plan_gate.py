@@ -1,4 +1,5 @@
 """plan_gate.py: a repeated picture fails in seconds and nothing is filmed; the pack copy links archive pictures (PILOT_LESSONS 207). Run: python3 tests/test_plan_gate.py"""
+import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import pathlib, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa'))

@@ -1,6 +1,7 @@
 """pipeline/render/engine/prefilm.py hybrid(): recorded lengths for unchanged sentences, estimates for changed or new ones,
 time given back for removed ones, later rows shifted, hook and body on their own clocks (19 Dec 2026).
 Run: python3 tests/test_prefilm_hybrid.py"""
+import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))

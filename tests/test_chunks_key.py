@@ -1,4 +1,5 @@
 """PILOT_LESSONS 204 (the content fingerprint) and 213 (the pinned render env); chunks.py cache keys cover what a paragraph's frames read (cross-fade from the previous paragraph; 19 Dec 2026)."""
+import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import json, sys, pathlib, copy, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'pipeline/render/engine'))
 import chunks, fingerprint

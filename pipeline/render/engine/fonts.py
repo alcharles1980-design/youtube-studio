@@ -1,4 +1,4 @@
-"""fonts.py: copy the bundled fonts (env/fonts, OFL) into a work folder as WORK/fonts, where every page loads them (PILOT_LESSONS 205; R18j, 21 Dec 2026).
+"""fonts.py: copy the bundled fonts (env/fonts, OFL) into a work folder as WORK/fonts, where every page loads them (PILOT_LESSONS 205; R20n, 21 Dec 2026).
   python3 pipeline/render/engine/fonts.py install WORK      copy env/fonts/* to WORK/fonts/ (idempotent)
   python3 pipeline/render/engine/fonts.py hashes            sha256 of each bundled file (recorded in render_env.json)"""
 import hashlib, pathlib, shutil, sys

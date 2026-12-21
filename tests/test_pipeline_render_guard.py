@@ -4,6 +4,7 @@ Checks: a second render on the same work folder refuses while the pid in WORK/.r
 a stale lock is cleared; render_video.py --stop ends the whole tree under the locked pid and clears the lock; chunks.film_chunk films
 to a temp name unique to the process and caches only a chunk with exactly n frames; fit() refuses a 0-frame cache file.
 No browser, no network. Run: python3 tests/test_pipeline_render_guard.py"""
+import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import json, os, pathlib, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ENG = ROOT / 'pipeline/render/engine'

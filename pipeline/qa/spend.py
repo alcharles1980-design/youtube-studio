@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""spend.py: the ONE function that adds up money (PILOT_LESSONS 203; R18k, 21 Dec 2026). Every status line, spend_check.py, engine.video_spend / month_spend
+"""spend.py: the ONE function that adds up money (PILOT_LESSONS 203; R20p, 21 Dec 2026). Every status line, spend_check.py, engine.video_spend / month_spend
 and scripts/tooling_spend.py call spend(); no other file may sum costs.csv (tests/test_spend_one_source.py fails on a second sum).
 
   spend(video=None, branch=None, kind=None, month=None, costs=None, rows=None) -> dollars (float, 2 places)

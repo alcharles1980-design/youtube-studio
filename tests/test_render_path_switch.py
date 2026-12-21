@@ -1,5 +1,6 @@
 """render_video.py --path local|cloud (PILOT_LESSONS 209): the default is local, a bad value or cloud without --chunks refuses before anything is touched, and cloud never films locally by itself.
 Run: python3 tests/test_render_path_switch.py"""
+import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import json, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RV = str(ROOT / 'pipeline/render/engine/render_video.py')

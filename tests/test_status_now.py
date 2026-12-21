@@ -38,6 +38,12 @@ def test_render_fg_chunks_and_pack_write_progress():
     for f, needle in (('scripts/render_fg.sh', 'progress.py write'), ('pipeline/render/engine/chunks.py', 'progress.write'), ('pipeline/qa/pictures_pack.py', 'progress.write'), ('pipeline/render/engine/prefilm.py', 'progress.write')):
         assert needle in (ROOT / f).read_text(), f
 
+def test_registry_drops_folders_that_are_gone_and_keeps_spaces():
+    import shutil; w = tempfile.mkdtemp(prefix='a b '); progress.write(w, 'film', 1, 4); gone = tempfile.mkdtemp(); progress.write(gone, 'film', 1, 4); shutil.rmtree(gone)
+    txt = '\n'.join(status_now.lines(github=False))
+    lines = progress.REGISTRY.read_text().splitlines(); assert str(pathlib.Path(w).resolve()) in lines and str(pathlib.Path(gone).resolve()) in lines
+    assert gone not in txt, 'a folder that is gone is not listed'
+
 if __name__ == '__main__':
     fails = []
     for n, f in sorted(globals().items()):
