@@ -56,5 +56,7 @@ way a new line reaches part 1.
 
 - 2026-12-20 · standing approvals and the overnight engine explained · flaw NEW · "Okay, switch on the overnight engine and increase the spend limit to $7.50."
 
+- 2026-12-20 · image count and variety (option B, minimum 8 a paragraph, visibly different images) · flaw NEW · "Okay, let's go with B, and let's increase the rule to 8 as a minimum also in our system. Got it? I will wait to see how this video comes out, and we implement the above from every video we create going forward, including if we choose to recreate a new version of the SpaceX one. Got it? So go ahead and implement this rule everywhere now and ensure it's forced, along with everything else we discussed in terms of the quality controls, etc."
+
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
