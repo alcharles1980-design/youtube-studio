@@ -1,11 +1,10 @@
 """Exhaustive state-machine test of the minimal cloud_render (v2: one run record per work folder). Job outcomes are the REAL stage values of huggingface_hub (JobStage: COMPLETED, CANCELED,
 ERROR, DELETED, SCHEDULING, RUNNING), an unknown raw stage string, a job the API cannot find, and a COMPLETED job with the wrong frame count, the wrong playwright, or a failing download; a
 crash after the server created a job. 1, 2 and 3 jobs, every combination of outcomes (3 jobs: all 1331), run() called again and again across outcome changes, then deliberate reruns.
-After every call: a call that began with an open record launches nothing; at most one record is open; no chunk is held by two live jobs; one ESTIMATE and one ACTUAL row per job; an unknown or
+After every call: hub calls per second stay under the cap (C.HUB_CALLS_PER_MIN a minute, on the virtual clock), and a call that answers 3 with the record unchanged has slept (no busy loop); a call that began with an open record launches nothing; a call that began with an open record launches nothing; at most one record is open; no chunk is held by two live jobs; one ESTIMATE and one ACTUAL row per job; an unknown or
 not-found job never closes the record (only abandon does); a record closes only when every job is terminal and fetched. At the end every chunk is ok, or listed as not ok by the closed record,
 and no chunk was launched more often than 1 + its recorded failures.  Run: python3 tests/test_cloud_states.py [--quick]"""
 import itertools, json, os, pathlib, random, sys, tempfile
-os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T
 from huggingface_hub import JobStage
@@ -15,19 +14,27 @@ REAL = {'RUNNING': JobStage.RUNNING, 'SCHEDULING': JobStage.SCHEDULING, 'COMPLET
         'BADFRAMES': JobStage.COMPLETED, 'BADENV': JobStage.COMPLETED, 'FETCHFAIL': JobStage.COMPLETED, 'WEIRD': 'PAUSING'}
 OPENISH = ('RUNNING', 'SCHEDULING', 'WEIRD', 'NOTFOUND')
 
+HUB_LOG = []      # (virtual time, method) of every call that reached the api
+
+
 class Api(T.FakeApi):
     def __init__(s): super().__init__('RUNNING'); s.out = {}; s.crash_after_create = None
+    def cancel_job(s, *, job_id): super().cancel_job(job_id=job_id); HUB_LOG.append((T.VT[0], 'cancel_job')); s.out[job_id] = 'CANCELED'
+    def create_repo(s, *a, **k): HUB_LOG.append((T.VT[0], 'create_repo'))
+    def upload_file(s, **k): HUB_LOG.append((T.VT[0], 'upload_file')); return super().upload_file(**k)
+    def list_jobs_hardware(s): HUB_LOG.append((T.VT[0], 'list_jobs_hardware')); return super().list_jobs_hardware()
     def run_job(s, **k):
         j = super().run_job(**k); s.out[j.id] = 'RUNNING'
         if s.crash_after_create is not None and len(s.launched) == s.crash_after_create: s.crash_after_create = None; raise ConnectionError('lost after the job was created')
         return j
     def list_jobs(s, labels=None, **k):
-        out = []
+        HUB_LOG.append((T.VT[0], 'list_jobs')); out = []
         for j in super().list_jobs(labels=labels):
             if s.out.get(j.id) == 'NOTFOUND': continue
             j.status.stage = REAL.get(s.out.get(j.id, 'RUNNING'), 'RUNNING'); out.append(j)
         return out
     def inspect_job(s, *, job_id):
+        HUB_LOG.append((T.VT[0], 'inspect_job'))
         if s.out.get(job_id) == 'NOTFOUND': raise RuntimeError('404 Client Error: job not found')
         return T.Job(job_id, REAL.get(s.out.get(job_id, 'RUNNING'), 'RUNNING'))
 
@@ -44,11 +51,11 @@ def fake_fetch(api):
 
 def scenario(n_jobs, outcomes, later, crash=None):
     ROWS.clear(); w, v = T.make_page(6); api = Api(); _, all_chunks = C.todo(v, w); launches = {}; closed_open_seen = []
-    with T.Patched((C, 'wait_for', lambda a, work, seconds=540, **k: (C._poll_once(a, C.load_run(work)) if False else _poll_save(a, work))), (C, 'fetch_job', fake_fetch(api))):
+    with T.Patched((C, 'fetch_job', fake_fetch(api))):      # the real wait_for runs: it sleeps on the virtual clock
         if crash is not None: api.crash_after_create = crash
         for attempt in range(3):
-            try: rc = C.run(v, w, n_jobs, None, 'cpu-upgrade', wait=False, api=api); break
-            except ConnectionError: continue      # the process died after the server made the job: the next call continues the same start
+            rc = C.run(v, w, n_jobs, None, 'cpu-upgrade', wait=False, api=api)      # a lost reply after the server made the job answers 1; the next call continues the same start
+            if (C.load_run(w) or {}).get('phase') == 'running': break
         else: raise AssertionError('start never completed')
         rec = C.load_run(w); ids = [j['job_id'] for j in rec['jobs']]; assert len(ids) == n_jobs and len(api.launched) == n_jobs, (ids, len(api.launched), crash)
         def apply(assign):
@@ -57,9 +64,10 @@ def scenario(n_jobs, outcomes, later, crash=None):
         apply(outcomes); abandoned = False
         for i, assign in enumerate([None] + list(later)):
             if assign: apply(assign)
-            before = C.load_run(w); was_open = C.is_open(before); nl = len(api.launched)
+            before = C.load_run(w); was_open = C.is_open(before); nl = len(api.launched); sig = _sig(before); t_before = T.VT[0]
             rc = C.run(v, w, n_jobs, None, 'cpu-upgrade', api=api)
             rec = C.load_run(w)
+            if rc == 3 and _sig(rec) == sig: assert T.VT[0] > t_before, ('a call answered 3 with no progress and did not sleep (busy loop)', outcomes, i)
             if was_open: assert len(api.launched) == nl, ('a call that began with an open record launched', outcomes, i)
             cur = [api.out[j] for j in ids]
             if any(o in ('WEIRD', 'NOTFOUND') for o in cur): assert C.is_open(rec), ('an unknown or not-found job closed the record', outcomes, i)
@@ -82,6 +90,7 @@ def scenario(n_jobs, outcomes, later, crash=None):
                 if rc != 3: break
             if all((w / 'chunks' / f"{c['key']}.mp4").exists() for c in all_chunks): break
         rec = C.load_run(w); f = fails()
+        _check_rate(outcomes)
         assert not C.is_open(rec) or rc == 3, ('a record is still open at the end', outcomes)
         listed = {k for i, k, s in C.not_ok(rec)} if rec['state'] == 'closed' else set()
         for c in all_chunks:
@@ -90,6 +99,21 @@ def scenario(n_jobs, outcomes, later, crash=None):
             in_last = any(c['key'] == x['key'] for j in rec['jobs'] for x in j['chunks'])
             assert done or blocked or c['key'] in listed or not in_last, ('chunk neither ok nor listed nor refused', outcomes, c['key'], f.get(c['key']))
             assert launches.get(c['key'], 0) <= 1 + len(f.get(c['key'], [])) + 1, ('launched more often than it failed', outcomes, c['key'], launches.get(c['key']), f.get(c['key']))
+
+def _sig(rec):
+    """the record without its retry counters: progress means something other than 'tried again'"""
+    r = json.loads(json.dumps(rec)); r.pop('fetch_gap', None)
+    for j in (r or {}).get('jobs', []): j.pop('fetch_fails', None); j['problems'] = []
+    return json.dumps(r, sort_keys=True)
+
+
+def _check_rate(outcomes):
+    """hub calls per second stay under the cap: in any 60 s of the virtual clock, at most HUB_CALLS_PER_MIN calls reached the api"""
+    ts = [t for t, m in HUB_LOG]
+    for i, t in enumerate(ts):
+        n = sum(1 for u in ts[i:] if u < t + 60); assert n <= C.HUB_CALLS_PER_MIN, ('more hub calls in a minute than the cap', n, outcomes)
+    HUB_LOG.clear()
+
 
 def _poll_save(api, work):
     rec = C.load_run(work); C._poll_once(api, rec); C.save_run(work, rec); return all(j['terminal'] for j in rec['jobs'])

@@ -17,7 +17,7 @@ local. A new start films only the chunks that are not cached and refuses a chunk
 cannot be found, is never assumed deleted: the run stays open, status shows it, and only `abandon` closes it. The cloud path is off unless YS_CLOUD_EXPERIMENTAL=1 (hf_phase1_review6.md).
 The python `huggingface_hub` API does everything. Each job gets ONLY the files its own chunks load, runs the engine's own shoot.py --range, writes env.json and result.json and uploads its
 chunks; they come back after a frame count and a playwright check against render_env.json. Image mcr.microsoft.com/playwright/python:v1.66.1-noble; HF_TOKEN is a hidden job secret, never printed."""
-import csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time
+import collections, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 for d in ('engine', '../imagery', '../qa', '../../scripts'): sys.path.insert(0, str((HERE / d).resolve()))
@@ -31,6 +31,33 @@ SCHED_TIMEOUT = 300
 ATTEMPTS = 2
 
 CLOUD_OFF = 'cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); set YS_CLOUD_EXPERIMENTAL=1 only for tests and the rewrite'
+
+
+HUB_CALLS_PER_MIN = 30      # a hard cap in code on calls to the hub (review 1 row 1): every call goes through Throttled and waits when the last minute is full
+_sleep = lambda s: time.sleep(s)      # looked up at call time, so a test can run on a virtual clock
+_clock = lambda: time.time()
+_CALLS = collections.deque()
+
+
+def _throttle():
+    while True:
+        now = _clock()
+        while _CALLS and now - _CALLS[0] >= 60: _CALLS.popleft()
+        if len(_CALLS) < HUB_CALLS_PER_MIN: _CALLS.append(now); return
+        _sleep(max(0.5, 60 - (now - _CALLS[0])))
+
+
+class Throttled:
+    """the api, with every call counted against HUB_CALLS_PER_MIN"""
+    def __init__(self, api): self._api = api
+    def __getattr__(self, name):
+        f = getattr(self._api, name)
+        if not callable(f): return f
+        def call(*a, **k): _throttle(); return f(*a, **k)
+        return call
+
+
+def throttled(api): return api if isinstance(api, Throttled) else Throttled(api)
 
 
 def require_enabled():
@@ -332,7 +359,7 @@ def launch_jobs(api, work, rec):
     from huggingface_hub import get_token
     have = {j.labels.get('k'): j for j in api.list_jobs(labels={'ys_run': rec['tag']})}
     for k, job in enumerate(rec['jobs']):
-        if job.get('job_id'): continue
+        if job.get('job_id') or job['terminal']: continue      # a job that was never needed is not launched
         if str(k) in have: job['job_id'] = have[str(k)].id; job['stage'] = stage_of(have[str(k)]); save_run(work, rec); print(f'job {k}: adopted {job["job_id"]}'); continue
         if job.get('launching'): raise LaunchPending(f"job {k} of run {rec['tag']} was being launched and no job with its label is listed: it may exist. Look: python3 pipeline/render/cloud_render.py status --work {work}; if none exists: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
         ensure_uploaded(api, work, rec, k)
@@ -344,13 +371,50 @@ def launch_jobs(api, work, rec):
     rec['phase'] = 'running'; save_run(work, rec)
 
 
-def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, paras=None):
+def _cached(work, c): return (pathlib.Path(work) / 'chunks' / f"{c['key']}.mp4").exists()
+
+
+def _write_estimates(work, rec):
+    if rec.get('est_rows'): return
+    n = len(rec['jobs'])
+    for j in rec['jobs']: cost_row(f"{rec['tag']}_{j['k']} ESTIMATE (cloud render, {len(j['chunks'])} chunks, {rec['flavor']})", est=round(rec['estimate'] / n, 4), branch=rec['branch'], tooling=rec.get('tooling', False))
+    rec['est_rows'] = True; save_run(work, rec)
+
+
+def _continue_launch(api, work, rec, launch=True):
+    """a record a crash left half launched (review 1 row 2). Before ANY launch: drop the chunks that are cached now, close what is no longer needed, check the budget again. -> 3 launching, 0 nothing left to film, 1 not launched (a waiting call), 2 refused"""
+    tag = rec['tag']
+    if not launch:
+        print(f"run {tag} was left half launched by a crash; a call that only waits never launches. Call run (it re-checks the cache and the budget first) or abandon it: python3 pipeline/render/cloud_render.py abandon --run {tag} --work {work}"); return 1
+    _write_estimates(work, rec); changed = False
+    for job in rec['jobs']:
+        if job.get('job_id') or job.get('launching') or job['terminal']: continue      # only a job that never began launching can shrink
+        keep = [c for c in job['chunks'] if not _cached(work, c)]
+        if len(keep) != len(job['chunks']): job['chunks'] = keep; job['uploaded'] = False; changed = True
+        if not keep:
+            job['terminal'] = job['fetched'] = job['actual_written'] = True; job['stage'] = 'NOT_NEEDED'; job['chunk_status'] = {}
+            cost_row(f"{tag}_{job['k']} ACTUAL (NOT_NEEDED: its chunks were filmed already, never launched)", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
+    if changed: rec['spec_up'] = False
+    if not any(not j.get('job_id') and not j['terminal'] for j in rec['jobs']) and not any(j.get('job_id') for j in rec['jobs']):
+        rec['state'] = 'closed'; rec['closed_reason'] = 'nothing-to-film'; rec['closed_at'] = now_utc(); save_run(work, rec); print(f'run {tag}: every chunk is cached now; closed, nothing launched, nothing to pay'); return 0
+    save_run(work, rec)
+    todo_jobs = [j for j in rec['jobs'] if not j.get('job_id') and not j['terminal']]
+    if todo_jobs:
+        worst = round(sum(rec['timeouts'][j['k']] / 60 * rec['price'] for j in todo_jobs) * ATTEMPTS, 4)
+        ok, lines = guard(rec['estimate'], worst, len(todo_jobs), rec.get('tooling', False), spend_now=-rec['estimate']); print('\n'.join(lines))      # its own ESTIMATE rows are already in the month's spend
+        if not ok: print(f'nothing was launched; run {tag} stays as it is: abandon it or fix the cause'); return 2
+    print(f"continuing the launch of run {tag} (a crash left it half launched); jobs that already exist are adopted"); launch_jobs(api, work, rec)
+    if all(j['terminal'] and j['fetched'] for j in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'nothing-to-film'; rec['closed_at'] = now_utc(); save_run(work, rec); return 0
+    return 3
+
+
+def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, paras=None, launch=True):
     """create the record and launch every job. Only when there is no open record, except that a record still in its 'launching' phase (a crash in the middle of this same start) is continued.
     -> 3 launched, 0 nothing to film, 1 every missing chunk has failed twice, 2 refused"""
     video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); rec = load_run(work)
     if is_open(rec):
         if rec.get('phase') != 'launching': print(f"REFUSED: run {rec['tag']} is still open: wait / fetch / status, or abandon it (python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}); nothing was launched"); return 2
-        print(f"continuing the launch of run {rec['tag']} (a crash left it half launched); jobs that already exist are adopted"); launch_jobs(api, work, rec); return 3
+        return _continue_launch(api, work, rec, launch)
     pool = todo(video, work, paras)[1] if keep is None else [c for c in keep if not (work / 'chunks' / f"{c['key']}.mp4").exists()]
     blocked = set(repeated_failures(work, [c['key'] for c in pool])); film = [c for c in pool if c['key'] not in blocked]
     if blocked:
@@ -364,13 +428,14 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     if not ok: return 2
     import jobids; tag = jobids.new_tag(video.name[11:] or video.name, 'film')
     if rec:      # the closed record goes to the history
-        hf = pathlib.Path(work) / HISTORY; hist = json.loads(hf.read_text()) if hf.exists() else []; hist.append(rec); _atomic(hf, json.dumps(hist))
+        hf = pathlib.Path(work) / HISTORY; hist = json.loads(hf.read_text()) if hf.exists() else []
+        if rec.get('tag') not in [h.get('tag') for h in hist]: hist.append(rec); _atomic(hf, json.dumps(hist))      # not twice after a crash (review 1 row 11)
     rec = dict(tag=tag, state='open', phase='launching', video=video.name, tooling=bool(tooling), branch=branch_of(video), flavor=flavor, price=price, estimate=est, worst=worst, timeouts=tos, created=now_utc(),
                local_command=f'python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path local', rerun_command=f'python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path cloud',
                jobs=[dict(k=k, label=hashlib.sha1((video.name + ''.join(c['key'] for c in j)).encode()).hexdigest()[:12], chunks=[dict(c) for c in j], job_id=None, stage=None, uploaded=False, launching=None,
                           terminal=False, fetched=False, actual_written=False, minutes=None, noted=False, chunk_status={}, problems=[]) for k, j in enumerate(jobs)])
     save_run(work, rec)      # the intent BEFORE any upload or launch
-    for k, j in enumerate(jobs): cost_row(f'{tag}_{k} ESTIMATE (cloud render, {len(j)} chunks, {flavor})', est=round(est / len(jobs), 4), branch=rec['branch'], tooling=tooling)
+    _write_estimates(work, rec)      # marked in the record, so a crash between the save and the rows is repaired on continue (review 1 row 7)
     launch_jobs(api, work, rec); return 3
 
 
@@ -389,7 +454,8 @@ def _poll_once(api, rec):
 
 def wait_for(api, work, seconds=540, first=10, cap=60, sleep=None, clock=None):
     """poll with growing sleeps (10, 20, 40, 60 s ...; far under the API limit) until every job is terminal or `seconds` pass. NEVER launches. -> True when every job is terminal"""
-    sleep = sleep or time.sleep; clock = clock or time.time; rec = load_run(work); t0 = clock(); gap = first
+    sleep = sleep or _sleep; clock = clock or _clock; rec = load_run(work); t0 = clock(); gap = first
+    if not is_open(rec): return True      # no record (or a closed one): nothing to wait for (review 1 row 8)
     while True:
         _poll_once(api, rec); save_run(work, rec)
         if all(j['terminal'] for j in rec['jobs']): return True
@@ -417,13 +483,15 @@ def fetch(api, work):
         if not job['terminal'] or job['fetched']: continue
         _actual(api, work, rec, job)
         if job['stage'] != 'COMPLETED':
-            job['chunk_status'] = {c['key']: 'failed' for c in job['chunks']}; job['problems'] = [f"job {job['job_id']} ended {job['stage']}"]
-            if not job['noted']:
+            by_us = bool(job.get('abandoned')) or job['stage'] in ('NEVER_LAUNCHED', 'UNSEEN_LAUNCH', 'NOT_NEEDED')      # a human's abandon is not a chunk failure (review 1 row 4)
+            job['chunk_status'] = {c['key']: ('abandoned' if by_us else 'failed') for c in job['chunks']}; job['problems'] = [f"job {job['job_id']} ended {job['stage']}"]
+            if not job['noted'] and not by_us:
                 for c in job['chunks']: note_failure(work, c['key'], 'job-' + job['stage'])
                 job['noted'] = True
             job['fetched'] = True; save_run(work, rec); print(job['problems'][0]); continue
         try: ok, probs, bad_keys = fetch_job(api, rec['tag'], job['k'], work, _spec(rec))
         except Exception as e:
+            job['fetch_fails'] = job.get('fetch_fails', 0) + 1
             job['problems'] = [f"fetch of job {job['job_id']} failed ({type(e).__name__}: {str(e)[:100]}); the next fetch tries again"]; save_run(work, rec); print(job['problems'][0]); continue
         job['problems'] = probs; job['chunk_status'] = {c['key']: ('ok' if (pathlib.Path(work) / 'chunks' / f"{c['key']}.mp4").exists() else 'bad') for c in job['chunks']}
         if bad_keys and not job['noted']:
@@ -450,32 +518,70 @@ def report(work, rec, video=None):
     path_log(work, path='cloud', result='chunks-not-ok', run=rec['tag'], chunks=[i for i, k, s in miss]); return 1
 
 
+def _hub_by_label(api, rec):
+    """the jobs the hub shows with this run's label -> {k: job} (review 1 row 3). Raises when the hub cannot be asked."""
+    return {j.labels.get('k'): j for j in api.list_jobs(labels={'ys_run': rec['tag']})}
+
+
+def _worst_of(rec, job): return round(rec['timeouts'][job['k']] / 60 * rec['price'] * ATTEMPTS, 4)
+
+
+def _charge_worst(rec, job, why):
+    """an ACTUAL row at the job's worst case, once"""
+    if job['actual_written']: return
+    cost_row(f"{rec['tag']}_{job['k']} ACTUAL ({why}, charged at the worst case, job {job.get('job_id')})", actual=_worst_of(rec, job), branch=rec.get('branch'), tooling=rec.get('tooling', False)); job['actual_written'] = True
+
+
 def abandon(api, work, tag):
-    """a human's decision: cancel every live job, charge the jobs we cannot see at their worst case, fetch what completed, close the record"""
+    """a human's decision. Asks the hub for every job that carries the run's label (a job that was created but is not in the record), cancels every live one and charges it, fetches what completed, closes the record.
+    A job is marked terminal only when the hub confirms it (review 1 rows 3 and 5); a cancel that fails keeps the record open with the worst case charged. Never a chunk failure (row 4). -> 0/1 as report(), 1 when still open"""
     rec = load_run(work)
     if not rec or rec['tag'] != tag: print(f'no run {tag} in {work}'); return 2
     if not is_open(rec): print(f'run {tag} is already closed'); return 0
+    try: hub = _hub_by_label(api, rec)
+    except Exception as e: print(f"could not ask the hub for the jobs of run {tag} ({type(e).__name__}); nothing was changed: try again"); return 1
+    still = []
     for job in rec['jobs']:
-        if job.get('job_id') and not job['terminal'] and job['stage'] != 'COMPLETED':
-            try: api.cancel_job(job_id=job['job_id']); print('cancelled', job['job_id'])
-            except Exception as e: print(f"could not cancel {job['job_id']}: {type(e).__name__}")
-            job['stage'] = 'CANCELED'; job['terminal'] = True
-        elif not job.get('job_id'): job['terminal'] = True; job['stage'] = 'NEVER_LAUNCHED'; job['actual_written'] = True      # nothing was created, nothing is charged
-    save_run(work, rec); fetch(api, work); rec = load_run(work)
+        if not job.get('job_id') and str(job['k']) in hub:      # created, reply lost, and the record never got the id
+            job['job_id'] = hub[str(job['k'])].id; job['stage'] = stage_of(hub[str(job['k'])]); job['unseen'] = True; print(f"job {job['k']}: found on the hub as {job['job_id']} ({job['stage']})")
+        if not job.get('job_id'):
+            if job['terminal']: continue
+            job['terminal'] = True; job['abandoned'] = True
+            if job.get('launching'): job['stage'] = 'UNSEEN_LAUNCH'; _charge_worst(rec, job, 'a launch was started and no job is listed: it may exist')
+            else: job['stage'] = 'NEVER_LAUNCHED'; job['actual_written'] = True; cost_row(f"{tag}_{job['k']} ACTUAL (NEVER_LAUNCHED, $0)", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
+            continue
+        if job['terminal']: continue
+        if job.get('unseen'): _charge_worst(rec, job, 'found by label, never tracked')
+        try: api.cancel_job(job_id=job['job_id']); print('cancel sent for', job['job_id'])
+        except Exception as e:
+            print(f"COULD NOT CANCEL {job['job_id']} ({type(e).__name__}): it may still be running and billing; its worst case is charged and the run stays open: abandon again"); _charge_worst(rec, job, 'cancel failed'); job['cancel_failed'] = True; still.append(job); continue
+        st = _inspect_stage(api, job['job_id'])
+        if st in TERMINAL: job['stage'] = st; job['terminal'] = True; job['abandoned'] = st != 'COMPLETED'
+        else: print(f"the hub does not confirm that {job['job_id']} has stopped (stage {st}); the run stays open: abandon again"); _charge_worst(rec, job, 'cancel not confirmed'); job['cancel_failed'] = True; still.append(job)
+    save_run(work, rec)
+    if still: return 1
+    fetch(api, work); rec = load_run(work)
     for job in rec['jobs']:
-        if not job['fetched']: job['fetched'] = True; job['chunk_status'] = job['chunk_status'] or {c['key']: 'failed' for c in job['chunks']}
+        if not job['fetched']: job['fetched'] = True; job['chunk_status'] = job['chunk_status'] or {c['key']: 'abandoned' for c in job['chunks']}
     rec['state'] = 'closed'; rec['closed_reason'] = 'abandoned'; rec['closed_at'] = now_utc(); save_run(work, rec); path_log(work, path='cloud', result='abandoned', run=tag)
     return report(work, rec)
 
 
-def status(work):
+def status(work, api=None):
     rec = load_run(work)
     if not rec: print('no cloud run in', work); return 0
     print(f"run {rec['tag']}: {rec['state']} ({rec.get('phase')}), created {rec['created']}, estimate ${rec['estimate']}, worst case ${rec['worst']}")
+    hub = {}
+    if api is not None and is_open(rec):
+        try: hub = _hub_by_label(api, rec)
+        except Exception as e: print(f'(the hub could not be asked: {type(e).__name__})')
     for j in rec['jobs']:
         flag = ''
         if j['stage'] and j['stage'] not in KNOWN and not j['terminal']: flag = '   <-- UNKNOWN STAGE: stays open until a human abandons the run'
         if j['stage'] in ('NOT_FOUND', 'UNKNOWN'): flag = '   <-- the job cannot be found or read: stays open until a human abandons the run'
+        h = hub.get(str(j['k']))
+        if h is not None and not j.get('job_id'): flag = f'   <-- NOT IN THE RECORD but on the hub: {h.id} stage {stage_of(h)}; abandon cancels and charges it'
+        elif h is not None: flag += f'   [hub: {stage_of(h)}]'
         print(f"  job {j['k']}: {j.get('job_id')} stage {j['stage']} terminal {j['terminal']} fetched {j['fetched']} chunks {[c['i'] for c in j['chunks']]} {j['chunk_status'] or ''}{flag}")
     return 0
 
@@ -485,17 +591,22 @@ def _launched_at(rec):
     return datetime.datetime.strptime(max(ts) if ts else rec['created'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
 
 
+FETCH_GIVE_UP = 6      # consecutive failed downloads of one job before run() stops and names fetch / abandon (review 1 row 1)
+
+
 def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=False, wait=True, api=None, keep=None, launch=True):
     """the one call render_video makes (again and again while it answers 3): no open record -> start; then wait one slice, fetch, close when every job is done.
-    -> 0 all chunks ok, 1 some chunks are not ok (closed, listed) or the run is open past its timeouts (a human looks), 2 refused, 3 still running. `launch` is kept for callers; a start only ever happens when no record is open."""
-    require_enabled(); api = api or _api(); work = pathlib.Path(work)
+    -> 0 all chunks ok, 1 some chunks are not ok (closed, listed) or the run is open past its timeouts or a call failed (a human looks), 2 refused, 3 still running, 4 another call holds the lock (busy: try again).
+    launch=False: a call that only waits. It never starts a run and never continues a half-launched one. Every path that answers 3 has slept (wait_for, or a growing gap when only the download is failing)."""
+    require_enabled(); api = throttled(api or _api()); work = pathlib.Path(work)
     with locked(work) as got:
-        if not got: return 2
+        if not got: return 4
         try:
             rec = load_run(work)
             if not is_open(rec) or rec.get('phase') == 'launching':
-                if not launch and rec and not is_open(rec): return report(work, rec)      # a waiting call never starts anything
-                rc = start(api, video, work, n, flavor, timeout, tooling, keep, paras)
+                if not launch and not rec: print(f'no cloud run in {work}; a call that only waits never starts one'); return 2
+                if not launch and not is_open(rec): return report(work, rec)      # a waiting call never starts anything
+                rc = start(api, video, work, n, flavor, timeout, tooling, keep, paras, launch)
                 if rc != 3: return rc
             if not wait: return 3
             wait_for(api, work); fetch(api, work); rec = load_run(work)
@@ -504,8 +615,13 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
             if (datetime.datetime.now(datetime.timezone.utc) - _launched_at(rec)).total_seconds() > limit:
                 print(f"STOPPED waiting: run {rec['tag']} is open {limit // 60} min after its launch. Look: python3 pipeline/render/cloud_render.py status --work {work}; then abandon it if it is stuck: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
                 path_log(work, path='cloud', result='wait-limit', run=rec['tag']); return 1
+            if any(j.get('fetch_fails', 0) >= FETCH_GIVE_UP and not j['fetched'] for j in rec['jobs']):
+                print(f"STOPPED: a download keeps failing ({FETCH_GIVE_UP} tries). The run stays open. Try: python3 pipeline/render/cloud_render.py fetch --work {work}; or give up: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}"); return 1
+            if all(j['terminal'] for j in rec['jobs']):      # nothing is running, so wait_for did not sleep: only a download is failing; back off before the caller asks again
+                gap = rec.get('fetch_gap', 10); rec['fetch_gap'] = min(60, gap * 2); save_run(work, rec); print(f'the download failed; trying again in {gap} s'); _sleep(gap)
             print(f"still running: python3 pipeline/render/cloud_render.py status --work {work}"); return 3
         except LaunchPending as e: print(f'STOPPED: {e}'); return 1
+        except (OSError, RuntimeError) as e: print(f"STOPPED: a call to the hub failed ({type(e).__name__}: {str(e)[:150]}). The record is saved. Look: python3 pipeline/render/cloud_render.py status --work {work}; call again, or abandon: python3 pipeline/render/cloud_render.py abandon --run <TAG> --work {work}"); return 1
 
 
 def smoke(tooling=False, api=None):
@@ -577,8 +693,8 @@ if __name__ == '__main__':
         else: sys.exit(run(a[1], a[2], n, paras, fl, flag('--timeout'), tooling))
     elif a[0] in ('status', 'wait', 'fetch', 'abandon'):
         work = flag('--work', '.')
-        if a[0] == 'status': sys.exit(status(work))
-        api = _api()
+        if a[0] == 'status': sys.exit(status(work, throttled(_api())))
+        api = throttled(_api())
         with locked(work) as got:
             if not got: sys.exit(2)
             if a[0] == 'wait': wait_for(api, work); rc = 3 if is_open(load_run(work)) else 0

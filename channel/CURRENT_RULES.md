@@ -88,7 +88,7 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 - **M21** The title's main character ... -> Name the person ... [no check] -> SF:M21
 - **M22** A comparison "turned around" ... -> Say both ratios ... [known_wrong.tsv] -> SF:M22
 - **N1** The script contradicts itself [test_depth_motion] -> SF:N1 +1
-- **N2** The source's own wording ... [test_pre_albert] -> SF:N2 +1
+- **N2** The source's own wording ... [test_cloud_regressions] -> SF:N2 +1
 - **N3** Stale or wrong relative ... [no check] -> SF:N3 +1
 - **N4** A number not checked ... [contract_check.yaml] -> SF:N4
 - **N5** An unsourced quote [no check] -> SF:N5
@@ -165,12 +165,12 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 - **R17** Documentary pictures, not presentation slides: variety and ... -> RU:R17 +1
 - **R18** Documentary imagery: varied, moving, real; text that ... -> RU:R18 +1
 - **R19** Visibly different pictures, about twice as many ... -> RU:R19 +2
-- **P1** Fake lettering in AI ... -> Look at every ... [border_check] -> SF:P1 +1
-- **P2** Half-empty frame -> Look at every ... [no check] -> SF:P2
-- **P3** Wrong-era objects or people -> Look at period ... [no check] -> SF:P3
-- **P4** Style reference copied -> One reference plus ... [test_no_external_fonts] -> SF:P4
+- **P1** Fake lettering in AI ... -> Look at every ... [test_cloud_regressions] -> SF:P1 +1
+- **P2** Half-empty frame -> Look at every ... [test_cloud_regressions] -> SF:P2
+- **P3** Wrong-era objects or people -> Look at period ... [test_cloud_regressions] -> SF:P3
+- **P4** Style reference copied -> One reference plus ... [test_cloud_regressions] -> SF:P4
 - **P5** Cards hidden under the ... -> render_video.py --stills [seam_stills] -> SF:P5 +2
-- **P6** On-screen text out of ... -> Grep spec.py and ... [no check] -> SF:P6 +1
+- **P6** On-screen text out of ... -> Grep spec.py and ... [test_cloud_regressions] -> SF:P6 +1
 - **P7** An overlay step lost ... -> The step check ... [no check] -> SF:P7
 - **P8** The picture suggests the ... -> Draw every person ... [no check] -> SF:P8 +1
 - **P9** AI pictures with a ... -> Crop the border ... [no check] -> SF:P9
@@ -225,7 +225,7 @@ Rules: 325. Left out on purpose: 9. Could not place: 16.
 ## 7. Voice (gate 8)
 (key `voice`; 21 rules)
 - **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
-- **V1** Years read as plain ... -> say.py (done) [no check] -> SF:V1 +1
+- **V1** Years read as plain ... -> say.py (done) [test_cloud_regressions] -> SF:V1 +1
 - **V2** Names and abbreviations misread -> PRON list in ... [test_r18_clips_check] -> SF:V2
 - **V3** Numbers read like a ... -> prep_lines.py: "a hundred ... [no check] -> SF:V3
 - **V4** Words dropped or changed -> pipeline/qa/listen_check.py [listen_check] -> SF:V4 +3

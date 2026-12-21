@@ -1,10 +1,10 @@
 """cloud_render.py v2 (minimal, one run record) with a fake Hugging Face API: only the needed pictures are sent, the intent and an ESTIMATE row are written BEFORE launch, no second start while a record is open,
 wait never launches, fetch verifies, abandon is the only way out of an unknown stage, nothing relaunches by itself, a chunk that failed twice for the same reason is refused.
 Run: python3 tests/test_cloud_render.py"""
-import os as _os, tempfile as _tf; _os.environ.setdefault('YS_WORK_REGISTRY', _tf.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders
 import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
 import atexit, shutil
-_BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # the test's own temp folders go when it ends (a full states run made 25 GB)
+_BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # every temp folder of this test is under one folder that goes when it ends (a full states run made 25 GB; review 1 row 13: unique per run)
+os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders (and no temp folder is left outside _BASE)
 os.environ['YS_CLOUD_EXPERIMENTAL'] = '1'      # the cloud path is switched off without this (step A)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'
@@ -12,6 +12,9 @@ sys.path.insert(0, str(ROOT / 'pipeline/render')); sys.path.insert(0, str(ROOT /
 import cloud_render as C, chunks, fonts
 
 ROWS = []
+VT = [0.0]; SLEPT = []      # a virtual clock: nothing in a test really sleeps, and the sleeps are counted
+def _vsleep(s): SLEPT.append(s); VT[0] += s
+C._sleep = _vsleep; C._clock = lambda: VT[0]
 C.cost_row = lambda what, est=None, actual=None, branch=None, tooling=False, costs=None: ROWS.append(dict(what=what, est=est, actual=actual, tooling=tooling))
 
 def make_page(n_paras=4):
@@ -32,7 +35,7 @@ class Job:
     def __init__(self, i, stage='COMPLETED', secs=120): self.id = i; self.status = types.SimpleNamespace(stage=stage); self.durations = types.SimpleNamespace(running_secs=secs); self.labels = {}
 
 class FakeApi:
-    def __init__(self, stage='COMPLETED'): self.uploads, self.launched, self.stage, self.cancelled = [], [], stage, []
+    def __init__(self, stage='COMPLETED'): self.uploads, self.launched, self.stage, self.cancelled, self.canceled_ids = [], [], stage, [], set()
     def list_jobs_hardware(self): return [types.SimpleNamespace(name='cpu-upgrade', unit_cost_usd=0.0005, unit_label='minute')]
     def create_repo(self, *a, **k): pass
     def upload_file(self, *, path_or_fileobj, path_in_repo, **k):
@@ -43,11 +46,11 @@ class FakeApi:
         out = []
         for n, k_ in enumerate(self.launched):
             if labels and any(k_['labels'].get(a) != b for a, b in labels.items()): continue
-            j = Job(f'job{n:016d}', self.stage); j.labels = k_['labels']; out.append(j)
+            j = Job(f'job{n:016d}', 'CANCELED' if f'job{n:016d}' in self.canceled_ids else self.stage); j.labels = k_['labels']; out.append(j)
         return out
-    def inspect_job(self, *, job_id): return Job(job_id, self.stage)
+    def inspect_job(self, *, job_id): return Job(job_id, 'CANCELED' if job_id in self.canceled_ids else self.stage)
     def fetch_job_logs(self, **k): return ['boom']
-    def cancel_job(self, *, job_id): self.cancelled.append(job_id)
+    def cancel_job(self, *, job_id): self.cancelled.append(job_id); self.canceled_ids.add(job_id)
 
 def make_tar(chunk_list, bad_keys=(), env='1.66.1'):
     d = pathlib.Path(tempfile.mkdtemp()); (d / 'out').mkdir()
@@ -205,7 +208,7 @@ def test_lock_atomic_and_fsync():
     import fcntl
     w, v = make_page(2); api = FakeApi('RUNNING'); w.mkdir(exist_ok=True)
     with open(w / 'cloud_runs.lock', 'w') as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX); assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 2 and not api.launched
+        fcntl.flock(lk, fcntl.LOCK_EX); assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 4 and not api.launched
     calls = []; real = os.fsync
     with Patched((os, 'fsync', lambda fd: (calls.append(fd), real(fd))[1])): _start(w, v, api, n=1)
     assert len(calls) >= 3 and not list(w.glob('.cloud_run.json.*.tmp'))

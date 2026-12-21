@@ -8,5 +8,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i256 PL119 -> Disk filled by files already on Hugging Face -> no check yet
 - i260 PL153 -> Text overlapped or overflowed cards and reached a review -> no check yet
 - i313 PL213 -> Pinned render environment: chunks filmed with an unpinned Playwright shared a cache with the... -> no check yet
-- i032 PL70 -> check: test:tests/test_pipeline_render_guard.py
-- ... and 17 more caught by a check: `evals/INBOX.md`
+- i316 NEW -> A source-window test broke when a loop grew: widen windows or keep edits short -> no check yet
+- ... and 18 more caught by a check: `evals/INBOX.md`
