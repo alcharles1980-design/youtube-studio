@@ -24,7 +24,7 @@ IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'
 REPO = 'Greattests/youtube-studio-media'
 PRICE = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005}      # $ a minute (HfApi().list_jobs_hardware(), 21 Dec 2026); price_of() reads the live figure
 FALLBACK_FPS = 4.0      # [E] frames a second a job films (to be replaced by stagetime measurements); SETUP_MIN: pip + apt + download [E]
-SETUP_MIN = 3.5
+SETUP_MIN = 2.0
 SCHED_TIMEOUT = 300
 ATTEMPTS = 2
 
@@ -98,11 +98,18 @@ def fps_estimate(frames):
     return (s, f'[M] {text}') if s is not None else (frames / FALLBACK_FPS, f'[E] no measurements yet, assumed {FALLBACK_FPS:g} frames a second')
 
 
+def setup_minutes():
+    import stagetime
+    s, n, text = stagetime.estimate('cloud_setup', 1, path='cloud')
+    return (s / 60, '[M]') if s is not None else (SETUP_MIN, '[E]')
+
+
 def estimate(jobs, flavor='cpu-upgrade', price=None):
     """-> (usd, minutes per job list, basis text)"""
-    price = price or PRICE[flavor]; mins = []; basis = ''
+    price = price or PRICE[flavor]; mins = []; basis = ''; sm, tag = setup_minutes()
     for j in jobs:
-        s, basis = fps_estimate(sum(c['n'] for c in j)); mins.append(SETUP_MIN + s / 60)
+        s, basis = fps_estimate(sum(c['n'] for c in j)); mins.append(sm + s / 60)
+    basis += f'; setup {sm:.1f} min {tag}'
     return round(sum(m * price for m in mins), 4), mins, basis
 
 
@@ -222,6 +229,7 @@ def fetch_job(api, tag, k, work, jobs):
         if have != c['n']: bad.append(f"chunk {c['i']}: {have} frames, expected {c['n']}: not cached"); continue
         os.replace(f, cache / f"{c['key']}.mp4"); ok += 1
     if (tmp / 'out/env.json').exists(): (work / f'_cloud/env_{k}.json').write_text((tmp / 'out/env.json').read_text())
+    if (tmp / 'out/result.json').exists(): (work / f'_cloud/result_{k}.json').write_text((tmp / 'out/result.json').read_text())
     shutil.rmtree(tmp, ignore_errors=True)
     return ok, bad
 
@@ -247,7 +255,11 @@ def settle(api, work, st, stages, tooling=False):
         ok, probs = fetch_job(api, st['tag'], k, work, st['jobs'])
         rec['bad'] = len(probs); bad += len(probs)
         for m in probs: print(m)
-        if mins and ok: stagetime._write(stagetime.rows() + [dict(run_id=f"cloud_film-{st['tag']}-{k}", stage='cloud_film', video=st.get('video', ''), units=sum(c['n'] for c in st['jobs'][k]), start_utc=st['created'], seconds=round(mins * 60 - SETUP_MIN * 60, 1), machine='hf-' + st['flavor'], path='cloud')])
+        rf = work / f'_cloud/result_{k}.json'
+        if mins and ok and rf.exists():       # measured, never assumed: shoot seconds per frame, and the setup (pip, apt, download, upload) as the rest of the running time
+            res = json.loads(rf.read_text()); shoot = sum(c['seconds'] for c in res['chunks']); fr = sum(c['frames'] for c in res['chunks'])
+            mk = lambda stage, units, secs: dict(run_id=f"{stage}-{st['tag']}-{k}", stage=stage, video=st.get('video', ''), units=units, start_utc=st['created'], seconds=round(secs, 1), machine='hf-' + st['flavor'], path='cloud')
+            stagetime._write(stagetime.rows() + [mk('cloud_film', fr, shoot), mk('cloud_setup', 1, max(0.0, mins * 60 - shoot))])
     st['bad'] = bad; json.dump(st, open(state_file(work), 'w'), indent=1)
     if running: return 3
     if bad:
@@ -351,7 +363,7 @@ def parity(video, work, frames=30, para=None, tooling=True, api=None):
     video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); plan = chunks.chunk_plan(work / 'page.html'); i = para if para is not None else len(plan) // 2
     c = dict(plan[i]); c.update(key=f'parity{i}x{frames}', z=c['a'] + frames, n=frames)
     loc = work / f'parity_local_{i}.mp4'
-    subprocess.run([sys.executable, str(ROOT / 'pipeline/render/engine/shoot.py'), str(work / 'page.html'), str(loc), '--range', str(c['a']), str(c['z'])], check=True, cwd=work)
+    subprocess.run([chunks.render_python(), str(ROOT / 'pipeline/render/engine/shoot.py'), str(work / 'page.html'), str(loc), '--range', str(c['a']), str(c['z'])], check=True, cwd=work)
     (work / 'chunks').mkdir(exist_ok=True); (work / 'chunks' / f"{c['key']}.mp4").unlink(missing_ok=True)
     rc = run(video, work, 1, None, 'cpu-upgrade', tooling=tooling, api=api, keep=[c])
     if rc: return rc

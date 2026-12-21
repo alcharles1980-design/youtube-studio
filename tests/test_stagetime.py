@@ -25,6 +25,9 @@ def test_start_stop_records_seconds():
     rid = stagetime.start('x', 'vid', 4); sec = stagetime.stop(rid); r = next(r for r in stagetime.rows() if r['run_id'] == rid)
     assert float(r['seconds']) == sec and r['units'] in ('4', '4.0')
 
+def test_zero_or_negative_seconds_never_count():
+    seed('neg', [(-5, 10), (0, 10)]); assert stagetime.estimate('neg', 10)[0] is None
+
 def test_unfinished_run_is_not_counted():
     stagetime.start('half', 'vid', 4); assert stagetime.estimate('half', 4)[0] is None
 

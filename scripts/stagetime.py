@@ -44,7 +44,7 @@ def stop(rid, units=None):
 
 def estimate(stage, units, path='local'):
     """-> (seconds or None, runs used, text)."""
-    done = [r for r in rows() if r['stage'] == stage and r['path'] == path and r['seconds'] not in ('', None) and float(r['units'] or 0) > 0][-10:]
+    done = [r for r in rows() if r['stage'] == stage and r['path'] == path and r['seconds'] not in ('', None) and float(r['seconds']) > 0 and float(r['units'] or 0) > 0][-10:]
     if not done: return None, 0, f'no measurements yet for {stage} ({path})'
     per = statistics.median(float(r['seconds']) / float(r['units']) for r in done); s = per * float(units)
     return s, len(done), f'estimate {round(s / 60)} min (from {len(done)} run{"s" if len(done) != 1 else ""})'

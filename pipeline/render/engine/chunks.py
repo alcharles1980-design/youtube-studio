@@ -72,7 +72,7 @@ def film_chunk(page, cache, c, shoot=None, count=None):
     came out with zero frames, which a duration test passed). The film goes to a temp name unique to this process and chunk,
     its frames are counted, and only a chunk with exactly n frames is renamed to its key; anything else is deleted and fails.
     shoot(page, out, a, z) and count(file) can be replaced in a test. -> the cache file."""
-    shoot = shoot or (lambda pg, out, a, z: subprocess.run([sys.executable, HERE / 'shoot.py', pg, out, '--range', str(a), str(z)], check=True))
+    shoot = shoot or (lambda pg, out, a, z: subprocess.run([render_python(), HERE / 'shoot.py', pg, out, '--range', str(a), str(z)], check=True))
     count = count or nframes
     final = pathlib.Path(cache) / f"{c['key']}.mp4"
     tmp = pathlib.Path(cache) / f"{c['key']}.{os.getpid()}.{c['i']}.part.mp4"
@@ -95,6 +95,14 @@ def fit(src, n, dst):
     enc('-i', src, '-vf', f'tpad=stop_mode=clone:stop={max(0, n - have)},trim=end_frame={n}', '-c:v', 'libx264', '-preset', 'veryfast',
         '-crf', '18', '-pix_fmt', 'yuv420p', '-r', FPS, dst)
     return dst
+
+def render_python():
+    """The python that films: env YS_RENDER_PYTHON, else ~/.venvs/render (playwright pinned to render_env.json, the cloud's version), else this python with a warning.
+    Cloud and local chunks of the same page differ by about 31 dB PSNR when the Chromium builds differ (measured 21 Dec 2026: 1.63 local vs 1.66.1 cloud); with the same pin: 40.6 dB."""
+    p = os.environ.get('YS_RENDER_PYTHON') or str(pathlib.Path.home() / '.venvs/render/bin/python')
+    if pathlib.Path(p).exists(): return p
+    print('RENDER-ENV WARNING: ~/.venvs/render (playwright pinned in render_env.json) is missing: filming with this python; chunks may differ slightly from cloud chunks', flush=True)
+    return sys.executable
 
 def film_workers(avail_mb=None, peak_mb=None):
     """How many chunks to film at once (PILOT_LESSONS 206): env YS_FILM_WORKERS, else min(2, MemAvailable // the measured peak of one film process), at least 1.
