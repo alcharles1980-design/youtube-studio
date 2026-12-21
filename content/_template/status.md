@@ -105,6 +105,11 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **render-engineer** PILOT_LESSONS 153 -> every text fits its card and touches no other text (text_fit)
 - [ ] **showrunner** PILOT_LESSONS 156 -> every R18 part ran as a check in precheck before review (precheck)
 - [ ] **art-director** PILOT_LESSONS 155 -> realistic AI scenes or clips: ai_disclosure flag set (ai_disclosure)
+  (Added 20 Dec 2026, Albert 21:42 ET; R19, numbers: channel/imagery_targets.json "r19"; strict from 2026-12-21 and SpaceX v5)
+- [ ] **art-director** PILOT_LESSONS 180 -> 8+ different images a paragraph, no near-copies (near_copy)
+- [ ] **art-director** PILOT_LESSONS 181 -> different scenes: 12+ scene types, none over 15% (scene_similarity)
+- [ ] **art-director** PILOT_LESSONS 182 -> every picture labelled; framing and kind rotate (shot_kind)
+- [ ] **showrunner** PILOT_LESSONS 183 -> R19 scope checked: strict only from 2026-12-21 and SpaceX v5 (test_r19_count)
 
 ## 7. Voice (gate 8)
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)

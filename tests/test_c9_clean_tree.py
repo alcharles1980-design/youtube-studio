@@ -11,7 +11,7 @@ fails = []
 if os.environ.get('C9_NESTED'): print('c9: nested run, skipped (the outer run is the test)'); sys.exit(0)
 
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
-LISTED = {'adapter.py', 'check_feeds.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py'}
+LISTED = {'adapter.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py'}
 for f in ('scripts/session.sh', 'scripts/ship.sh'):
     for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
         if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')
@@ -52,6 +52,7 @@ try:
     run('rules.py check', py, 'scripts/rules.py', 'check')
     run('skill_lint.py', py, 'scripts/skill_lint.py')
     run('adapter.py check', py, 'scripts/adapter.py', 'check')
+    run('media_prune.py clean (dry run)', py, 'scripts/media_prune.py', 'clean')   # 20 Dec 2026: ship.sh's disk preflight prints its dry run; it must write no tracked file
     run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true'})
     run('tests/check_repo.py --fast', py, 'tests/check_repo.py', '--fast', extra={'C9_NESTED': '1'})
 finally: shutil.rmtree(d, ignore_errors=True)

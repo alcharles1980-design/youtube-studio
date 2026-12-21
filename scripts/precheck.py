@@ -125,7 +125,8 @@ def checks(v, stage):
              ('docpage_quotes', tool('docpage_quotes', 'docpage_quotes.py', env_vis, lambda o: not re.search(r'^FAIL', o, re.M) and 'Traceback' not in o), has(v, 'visuals/panels.py') and (pathlib.Path(v) / 'research/sources').is_dir(), 'no visuals/panels.py or research/sources'),
              ('variety_check', tool('variety_check', 'variety_check.py', env_vis), spec, 'no visuals/spec.py yet'),
              *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), spec or has(v, 'visuals/imagery_plan.json'), 'no picture plan yet')       # R18 (20 Dec 2026): strict for R18 videos, advisory for older ones
-               for n in ('unique_images', 'archive_sources', 'motion_check', 'layout_variety', 'text_fit', 'clips_check', 'spend_check', 'ai_disclosure')],
+               for n in ('unique_images', 'archive_sources', 'motion_check', 'layout_variety', 'text_fit', 'clips_check', 'spend_check', 'ai_disclosure',
+                         'near_copy', 'scene_similarity', 'shot_kind')],     # the last three: R19 (20 Dec 2026), strict for videos from 2026-12-21 and SpaceX v5+
              ('info_check', tool('info_check', 'info_check.py', lambda v_, c: [v_, '--quiet']), spec, 'no visuals/spec.py yet'),
              ('plan_holds', tool('plan_holds', 'plan_holds.py', env_vis), spec and has(v, 'voice/sentences.json'), 'no spec or body timings yet'),
              ('frame_fill', frame_fill, spec, 'no visuals/spec.py yet'),

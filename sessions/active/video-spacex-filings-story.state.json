@@ -150,10 +150,10 @@
       "off": false
     },
     {
-      "job": "engine pass (OFF: proposed 13 Dec 2026, starts only on Albert's word)",
-      "where": "Claude scheduled task (a fresh session each time)",
-      "when": "daily, time to be chosen",
-      "off": true
+      "job": "engine pass (ON from 20 Dec 2026, Albert 20:57 ET: \"switch on the overnight engine\")",
+      "where": "Claude scheduled task \"Capital Unwrapped overnight engine\" (a fresh session each time, cloud)",
+      "when": "23:13, 02:13, 05:13 ET",
+      "off": false
     },
     {
       "job": "monthly review (OFF: proposed)",

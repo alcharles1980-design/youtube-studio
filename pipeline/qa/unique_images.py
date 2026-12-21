@@ -5,16 +5,19 @@
 
   FAIL  a scene image shown in more than max_uses_per_image (1) paragraphs of the video (the plain 'paper' page is exempt)
   FAIL  a stretch of narration longer than max_gap_s (6.0 s) with no new background (the front picture of consecutive steps is the same)
-  FAIL  fewer than per_paragraph_fail_below (3) distinct images per paragraph on average;  WARN  under per_paragraph_warn_below (4)
+  FAIL  fewer than per_paragraph_fail_below (3) distinct images per paragraph on average;  WARN  under per_paragraph_warn_below (8, raised from 4 on 20 Dec 2026)
+R19a COUNT (Albert, 20 Dec 2026 21:42 ET; numbers: imagery_targets.json "r19"."count"), strict for R19 videos (imagery_plan.r19_video):
+  FAIL  fewer than 8 different images a paragraph on average, or any paragraph under 6;  WARN  an average under the target of 16
+  FAIL  the front picture changes sooner than min_front_hold_s (2.5 s) after the last change (more pictures must come through multi-image layouts, never faster cutting)
 Reads the video's imagery plan (imagery_plan.py). Without step times the gap rule is skipped with a WARN. Strict (FAIL) for R18 videos; advisory for older ones."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import imagery_plan as ip
 
 
-def analyse(steps, t=None):
-    """steps: plan steps. -> (fails, warns, info)."""
-    t = (t or ip.targets())['unique']; fails, warns = [], []
+def analyse(steps, t=None, r19=False):
+    """steps: plan steps. r19: judge by the R19a numbers (strict R19 video). -> (fails, warns, info)."""
+    T = t or ip.targets(); t = T['unique']; fails, warns = [], []
     if not steps: return fails, ['UNIQUE: no pictures in the plan to judge'], 'UNIQUE: nothing to read'
     uses = {}
     for s in steps:
@@ -42,11 +45,25 @@ def analyse(steps, t=None):
     avg = sum(len(x) for x in per.values()) / len(per)
     if avg < t['per_paragraph_fail_below']: fails.append(f'UNIQUE: {avg:.1f} distinct images a paragraph on average (FAIL under {t["per_paragraph_fail_below"]:g}; the target is {t["per_paragraph_warn_below"]:g}+)')
     elif avg < t['per_paragraph_warn_below']: warns.append(f'UNIQUE: {avg:.1f} distinct images a paragraph on average (WARN under {t["per_paragraph_warn_below"]:g})')
+    if r19:
+        c = T['r19']['count']
+        if avg < c['avg_fail_below']: fails.append(f'COUNT: {avg:.1f} different images a paragraph on average (R19a: FAIL under {c["avg_fail_below"]:g}; the target is {c["target"]:g})')
+        for pp, ims in sorted(per.items()):
+            if len(ims) < c['paragraph_fail_below']: fails.append(f'COUNT: paragraph {pp} has {len(ims)} different images (R19a: none under {c["paragraph_fail_below"]:g})')
+        if c['avg_fail_below'] <= avg < c['warn_below']: warns.append(f'COUNT: {avg:.1f} different images a paragraph on average (R19a target {c["target"]:g}; WARN under {c["warn_below"]:g})')
+        prev = None; last = None; quick = []
+        for s in timed:
+            front = s['images'][-1]
+            if prev is not None and front != prev and s['t0'] - last < c['min_front_hold_s'] - 1e-9: quick.append(f'{prev} -> {front} at {s["t0"]:.1f} s after {s["t0"] - last:.1f} s')
+            if front != prev: last = s['t0']
+            prev = front
+        for q in quick[:3]: fails.append(f'COUNT: the front picture changed too fast ({q}; at least {c["min_front_hold_s"]:g} s a picture: show more pictures in a multi-image layout, not by cutting faster)')
+        if len(quick) > 3: fails.append(f'COUNT: and {len(quick) - 3} more front changes under {c["min_front_hold_s"]:g} s')
     return fails, warns, f'UNIQUE: {len(uses)} images, {len(per)} paragraphs, {avg:.1f} distinct a paragraph, longest stretch without a new background {longest:.1f} s'
 
 
 def run(video, plan=None):
-    pl = plan or ip.plan(video); f, w, i = analyse(pl['steps'])
+    pl = plan or ip.plan(video); f, w, i = analyse(pl['steps'], r19=ip.r19_video(video))
     return f, w + [f'UNIQUE: {n}' for n in pl['notes']], i
 
 

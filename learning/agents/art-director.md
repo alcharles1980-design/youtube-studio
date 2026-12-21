@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i068 PL67, P24 -> words only; idea: the picture plan names the approved reference drawing for every likeness... -> no check yet
 - i127 NEW -> NEW: hook_page templates should compute NUMBER_HOLDS from the shot table, so a re-timed voice... -> no check yet
 - i174 NEW -> NEW: charts.py `save` could keep a backup of a hand-cleaned background so an inpaint... -> no check yet
-- ... and 19 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 23 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

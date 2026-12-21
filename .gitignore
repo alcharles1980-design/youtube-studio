@@ -34,3 +34,6 @@ facts_out/
 *.key
 secrets/
 /WORK/
+
+# R19 caches (picture hashes and embeddings by sha256; untracked)
+/.cache/

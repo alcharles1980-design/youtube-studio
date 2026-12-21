@@ -63,3 +63,6 @@ Chat history is not memory. **The repo is the memory.** Anything that is not wri
 
 ## Added 18 Dec 2026 18:18 ET (live handover; ours, additive; Albert: "I want to make sure that all of our project managers, sub-agents and skills and everything is being updated live real time as we go along for handover.")
 - **Every agent step ends saved, not only every task:** the showrunner runs `bash scripts/step_done.sh "<what the step did>" --next "<exact next command>"` after each sub-agent hand-back and each review save (learn.py, state.py write, commit, push). A new AI or chat that opens the repo mid-task finds the last finished step and the exact next command in the session file.
+
+## Added 20 Dec 2026 (Albert, 20:57 ET: "Okay, switch on the overnight engine and increase the spend limit to $7.50.")
+- **The unattended engine pass is ON** (`channel/ENGINE.md` section 7, dated line 20 Dec 2026; `ops/SCHEDULES.md`): a scheduled task fires at 23:13, 02:13 and 05:13 ET as a fresh session. It replaces the 14 Dec "never idle" proposal above for the overnight hours. The video spend brake is $7.50 (`ops/engine.json`).

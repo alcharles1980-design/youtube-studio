@@ -34,6 +34,8 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
           R18 (20 Dec 2026, Albert 16:08 ET; strict = FAIL for videos dated 2026-12-21 or later and the opt-in videos (SpaceX after v3), WARN for older ones; channel/imagery_targets.json)
                     UNIQUE (unique_images.py), ARCHIVE (archive_sources.py), MOTION (motion_check.py), LAYOUT (layout_variety.py), TEXTFIT (text_fit.py, the pack's browser measurement),
                     CLIPS (clips_check.py), SPEND (spend_check.py), DISCLOSURE (ai_disclosure.py, R18i)
+          R19 (20 Dec 2026, Albert 21:42 ET; strict for videos dated 2026-12-21 or later and SpaceX v5+, WARN for SpaceX v4 and older; channel/imagery_targets.json "r19")
+                    NEARCOPY (near_copy.py), SCENES (scene_similarity.py), SHOTS (shot_kind.py); the COUNT (8 a paragraph) is part of UNIQUE (unique_images.py)
   SCENE-EVENTS  an event scene (SCENE_TAGS in visuals/scenes.py) only where the spoken words name that event (pipeline/qa/scene_events.py, PILOT_LESSONS 111)
           HOLDS     a picture held into a chapter break, estimated from the plan and the timings before filming
                     (pipeline/qa/plan_holds.py; 16 Dec 2026): FAIL 4.5 s+ into a break, WARN 3.5 s+; WARN 8 s+ elsewhere
@@ -641,6 +643,31 @@ def check_r18(v, add, stage='render'):
     if not strict and found: add('WARN', f'R18 (advisory: this video is not under the strict rule): {len(found)} finding(s) from the imagery checks, e.g. {found[0][:150]} (python3 scripts/precheck.py content/{v.name} --stage render)')
 
 
+def r19_video(v):
+    """True when R19 (visibly different pictures, about twice as many; channel/RULES.md R19, Albert 20 Dec 2026 21:42 ET) is STRICT for this video: folder dated 2026-12-21 or later, SpaceX v5 or later
+    (visuals/imagery.json version; v4 is never strict), or an opt-in. Otherwise the R19 lines are WARN only (channel/imagery_targets.json "r19".scope)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import imagery_plan
+    return imagery_plan.r19_video(v)
+
+
+R19_CHECKS = [('NEARCOPY', 'near_copy'), ('SCENES', 'scene_similarity'), ('SHOTS', 'shot_kind')]
+def check_r19(v, add, stage='render'):
+    """R19 (Albert, 20 Dec 2026 21:42 ET): near-copies (pHash), same scene (DINOv2 embeddings, read from the cache; the model runs only from scene_similarity.py --embed) and shot-kind rotation. R19a (the count,
+    8 a paragraph) is the COUNT part of unique_images and is reported by check_r18's UNIQUE line. Strict videos: every finding is a FAIL. Others with a picture plan: one advisory WARN line."""
+    here = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(here))
+    if not ((v / 'visuals/spec.py').exists() or (v / 'visuals/imagery_plan.json').exists()): return
+    strict = r19_video(v); found = []
+    for label, mod in R19_CHECKS:
+        try: fails, warns, info = __import__(mod).run(v)
+        except Exception as e: add('WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        if strict:
+            for f in fails[:6]: add('FAIL', f[:230])
+            if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
+            if not fails: add('PASS', info[:200])
+        else: found += fails
+    if not strict and found: add('WARN', f'R19 (advisory: this video is not under the strict rule; SpaceX v4 and older videos): {len(found)} finding(s) from the picture-variety checks, e.g. {found[0][:150]} (python3 scripts/precheck.py content/{v.name} --stage render)')
+
+
 def script_accepted(v):
     """(PILOT_LESSONS 97; 20 Dec 2026) -> (ok, why): gate 4 is closed for the CURRENT script: Albert's recorded yes (engine.gate_decision '4' accepted), or a current passing cold review and
     viewer test (check_cold_viewer's own judgement, which also honours his yes past the round limit). Pictures start only on such a script."""
@@ -1056,7 +1083,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_pace_overlap(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

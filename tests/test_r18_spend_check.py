@@ -25,12 +25,17 @@ def test_run_over_three_dollars():
 
 
 def test_video_total_over_five():
-    rows = [dict(ROWS[0], actual_usd='2.4', what=f'job J1 part {i}') for i in range(2)]
+    # the video limit is read from channel/imagery_targets.json (raised from $5 to $7.50 by Albert, 20 Dec 2026 20:57 ET)
+    lim = s.targets()['spend']['max_video_usd'] if hasattr(s, 'targets') else 7.5
+    rows = [dict(ROWS[0], actual_usd='2.4', what=f'job J1 part {i}') for i in range(3)]
     assert not s.analyse([JOB], rows)[0]
-    rows.append(dict(ROWS[0], actual_usd='2.5', what='job J1 part 3'))
-    assert any('over $5' in x for x in s.analyse([JOB], rows)[0])
-    word = '**Albert (20 Dec 2026):** "Yes, go to $7 on this video"'
+    rows.append(dict(ROWS[0], actual_usd='2.5', what='job J1 part 4'))
+    assert any(f'over ${lim:g}' in x for x in s.analyse([JOB], rows)[0])
+    word = '**Albert (20 Dec 2026):** "Yes, go to $10 on this video"'
     assert not s.analyse([JOB], rows, word)[0]
+    box = '- [x] **Albert** approves spend above $5 on this video, up to $10 (R18g) **Albert (20 Dec 2026):** "yes you can spend more"'
+    assert not s.analyse([JOB], rows, box)[0]                           # his word on the spend box that names the amount
+    assert s.analyse([JOB], rows, '- [x] **Albert** approves the look **Albert (20 Dec 2026):** "yes you can spend more"')[0]   # no amount anywhere: still a FAIL
 
 
 def test_cloud_render_equals_local_checks():
@@ -44,6 +49,18 @@ def test_cloud_render_equals_local_checks():
 def test_rows_of_this_video_only():
     rows = [{'branch': 'video/other', 'what': 'x', 'actual_usd': '9'}, {'branch': 'video/t', 'what': 'y', 'actual_usd': '1'}]
     assert len(s.video_rows(rows, '2099-01-01-t')) == 1
+
+
+def test_estimate_superseded_by_actual_and_cap_from_word():
+    # 20 Dec 2026: ESTIMATE and ACTUAL rows of one job were both summed; and a word with an amount is a cap
+    rows = [dict(ROWS[0], est_usd='2.0', actual_usd='', what='JX ESTIMATE (batch)'), dict(ROWS[0], est_usd='', actual_usd='1.9', what='JX ACTUAL (COMPLETED)')]
+    assert abs(sum(s.money(r) for r in s.counted(rows)) - 1.9) < 1e-9
+    inflight = [dict(ROWS[0], est_usd='2.0', actual_usd='', what='JY ESTIMATE (batch)')]
+    assert len(s.counted(inflight)) == 1                                  # no ACTUAL yet: the estimate still counts
+    box = '- [x] **Albert** approves spend above $5 on this video, up to $8.50 (R18g) **Albert (20 Dec 2026):** "yes you can spend more"'
+    assert s.albert_spend_cap(box) == 8.5
+    big = [dict(ROWS[0], actual_usd='2.9', what=f'J{i} ACTUAL') for i in range(3)]          # $8.70 > $8.50
+    assert any('his recorded word allows' in x for x in s.analyse([JOB], big, box)[0])
 
 
 if __name__ == "__main__":

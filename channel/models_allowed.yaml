@@ -39,6 +39,11 @@ models:
     licence: Apache-2.0
     licence_url: https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B
     use: clip (key moments only, at most 10 a video)
+  - id: DINOv2-small
+    names: ["facebook/dinov2-small", "dinov2-small"]
+    licence: Apache-2.0
+    licence_url: https://huggingface.co/facebook/dinov2-small
+    use: image embeddings for the same-scene check (R19c, added 20 Dec 2026); CPU locally or inside the GPU batch job; no picture is made
 
 # EXPLICITLY DENIED: a job or clip using one of these FAILs with the reason.
 denied:

@@ -172,6 +172,28 @@ def r18_into_map(video, work, out, real=None):
     for k, l in enumerate(lines): t.insert(5 + k, l); print(l)
     m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
 
+def r19_into_map(video, out, real=None):
+    """(20 Dec 2026, R19) the picture-variety checks as COUNT / NEARCOPY / SCENES / SHOTS lines in map.md's header, right after the R18 lines (TEXTFIT). Strict (FAIL) for R19 videos, advisory otherwise
+    (SpaceX v4 and older). COUNT = R19a (unique_images with the R19 numbers); SCENES reads the embedding cache (python3 pipeline/qa/scene_similarity.py content/<folder> --embed fills it)."""
+    m = pathlib.Path(out) / 'map.md'
+    if not m.exists() or not (ROOT / 'pipeline/qa/near_copy.py').exists(): return None
+    import imagery_plan, unique_images, near_copy, scene_similarity, shot_kind
+    video = pathlib.Path(video); real = pathlib.Path(real or video); strict = imagery_plan.r19_video(real); T = imagery_plan.targets()
+    def count(v):
+        pl = imagery_plan.plan(v); f, w, i = unique_images.analyse(pl['steps'], r19=True)
+        f = [x for x in f if x.startswith('COUNT')]; n = len({p['name'] for p in imagery_plan.picture_list(pl['steps'])})
+        return f, w, f'COUNT: {n} different pictures, {i.split(" distinct a paragraph")[0].split(", ")[-1]} distinct a paragraph (R19a: 8 a paragraph at least, 6 for every paragraph, target {T["r19"]["count"]["target"]:g})'
+    lines = []
+    for label, mod, fn in (('COUNT', 'unique_images', count), ('NEARCOPY', 'near_copy', near_copy.run), ('SCENES', 'scene_similarity', scene_similarity.run), ('SHOTS', 'shot_kind', shot_kind.run)):
+        try: f, w, i = fn(video)
+        except Exception as e: f, w, i = [], [f'{label}: could not run ({type(e).__name__}: {str(e)[:80]})'], f'{label}: skipped'
+        verdict = 'FAIL' if f and strict else 'WARN' if f else 'PASS'
+        lines.append(f'{label} {verdict} ({len(f)} finding(s); R19 {"strict" if strict else "advisory"}): ' + (f[0][:150] if f else i[:150]) + (f'  Fix BEFORE the full render (art-director; python3 pipeline/qa/{mod}.py content/<folder>).' if f and strict else ''))
+    t = m.read_text().split('\n'); at = next((k + 1 for k, l in enumerate(t[:20]) if l.startswith('TEXTFIT')), 5)
+    for k, l in enumerate(lines): t.insert(at + k, l); print(l)
+    m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
+
+
 def guard_accepted(video, allow=None):
     """(PILOT_LESSONS 97, 20 Dec 2026) refuse (exit 2) to build pictures unless gate 4 is closed for the CURRENT script: Albert's recorded yes, or a current passing cold review and
     viewer test (contract_check.script_accepted). Videos dated 2026-12-17 or later only. --allow-unaccepted "<reason of 15+ characters>" goes ahead and prints the reason: for opening tests only."""
@@ -236,6 +258,7 @@ def main(a):
     frame_into_map(p['copy'], work, out)
     variety_into_map(p['copy'], out)
     r18_into_map(p['copy'], work, out, p['video'])
+    r19_into_map(p['copy'], out, p['video'])
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')

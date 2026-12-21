@@ -94,3 +94,7 @@ Four pages give four numbers for a held picture; they measure different things, 
 ## Added 20 Dec 2026 (Albert 16:10 ET: R18 documentary imagery; numbers in channel/imagery_targets.json, the one place to tune them)
 - Pictures stage: the pack's UNIQUE, ARCHIVE, MOTION, LAYOUT and TEXTFIT lines pass (R18a-e); AI clips <= 10 on key moments (R18f); models and spend inside channel/models_allowed.yaml, $3 a run, $5 a video (R18g); a cloud render passes the same final_check (R18h); realistic AI scenes set ai_disclosure (R18i). Strict for videos from 2026-12-21 and SpaceX after v3.
 - art-director owns R18a-d and f; render-engineer R18c, e and h; source-researcher the archive and licence rows (R18b); cold-reviewer and qc-inspector look for repeats, static backgrounds, overlapping text and missing credits.
+
+## Added 20 Dec 2026 (Albert 21:42 ET: R19 visibly different pictures, about twice as many; numbers in channel/imagery_targets.json "r19")
+- Pictures stage: the pack's COUNT, NEARCOPY, SCENES and SHOTS lines pass (R19a-d): 8+ different images a paragraph (none under 6, aim 16), no near-copies, 12+ scene types none over 15%, shot labels rotating. Strict for videos from 2026-12-21 and SpaceX v5+; SpaceX v4 and older videos get WARN only. R18a's per-paragraph target is now 8.
+- art-director owns R19a-d (and writes the shot labels); render-engineer runs the embedding in the GPU batch job or on CPU (`scene_similarity.py --embed`); cold-reviewer and qc-inspector look for pictures that are the same scene in a new style.

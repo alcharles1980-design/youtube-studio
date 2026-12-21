@@ -28,6 +28,36 @@ echo "$STAGED" | grep -v '\.example$' | grep -Eq '(^|/)\.env($|\.)|(^|/)\.mcp\.j
 while IFS= read -r f; do
   [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 52428800 ] && { echo "pre-commit: $f is over 50MB. Put it on Hugging Face."; FAIL=1; }
 done <<< "$STAGED"
+# 3b. Media guard (20 Dec 2026, PILOT_LESSONS 170): the SpaceX branch's image history reached 7.9 GB and could not be pushed. No picture, video or
+# audio file under content/*/visuals/, content/*/voice/ or WORK/ goes into git, and no file over 5 MB anywhere. An unchanged tracked file passes;
+# small brand or reference assets are listed in .githooks/media_allow.txt (one path or glob per line, # for comments).
+MEDIA_RE='\.(jpg|jpeg|png|webp|gif|mp4|mov|webm|wav|mp3|m4a)$'
+media_allowed() {  # media_allowed <path>: unchanged in HEAD, or listed in media_allow.txt
+  local f="$1" pat
+  git cat-file -e "HEAD:$f" 2>/dev/null && [ "$(git rev-parse -q --verify "HEAD:$f")" = "$(git rev-parse -q --verify ":$f")" ] && return 0
+  [ -f "$HERE/media_allow.txt" ] || return 1
+  while IFS= read -r pat; do
+    case "$pat" in ''|'#'*) continue ;; esac
+    case "$f" in $pat) return 0 ;; esac
+  done < "$HERE/media_allow.txt"
+  return 1
+}
+MEDIA_BAD=""
+while IFS= read -r f; do
+  [ -n "$f" ] || continue
+  LOW=$(printf '%s' "$f" | tr 'A-Z' 'a-z'); WHY=""
+  if printf '%s' "$LOW" | grep -Eq "^(content/[^/]+/(visuals|voice)/|work/).*$MEDIA_RE"; then WHY="a picture, video or audio file in a media folder"
+  elif [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 5242880 ]; then WHY="over 5 MB"; fi
+  if [ -n "$WHY" ] && ! media_allowed "$f"; then MEDIA_BAD="$MEDIA_BAD
+  $f ($WHY)"; fi
+done <<< "$STAGED"
+if [ -n "$MEDIA_BAD" ]; then
+  if [ -f pipeline/imagery/media_sync.py ]; then SYNC="python3 pipeline/imagery/media_sync.py"; else SYNC="python3 scripts/deliver.py"; fi
+  echo "pre-commit: media does not go into git (the SpaceX branch's images reached 7.9 GB and could not be pushed, 20 Dec 2026):$MEDIA_BAD"
+  echo "  Put the file on Hugging Face (Greattests/youtube-studio-media) with $SYNC, and list it in the video's visuals/media_manifest.json."
+  echo "  Unstage it: git reset -q HEAD -- <file>. A small brand or reference asset that must live in git: add its path to .githooks/media_allow.txt."
+  FAIL=1
+fi
 # 4. Syntax of changed scripts and configs
 while IFS= read -r f; do
   case "$f" in

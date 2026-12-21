@@ -74,7 +74,7 @@ def setup(td, branch='feat/x', test_cmd='true', retro=True):
 
 def ship(td, work, extra_env=None, args=('title',), script='scripts/ship.sh'):
     env = {**os.environ, 'GH': f'python3 {td}/stub/gh.py', 'STUB_DIR': str(td / 'stub'), 'SHIP_REPO': 'o/r', 'SHIP_POLL': '0.1',
-           'SHIP_TIMEOUT': '1', 'SHIP_TEST_CMD': 'true', 'GIT_CONFIG_GLOBAL': '/dev/null'}
+           'SHIP_TIMEOUT': '1', 'SHIP_TEST_CMD': 'true', 'SHIP_MIN_FREE_GB': '0', 'GIT_CONFIG_GLOBAL': '/dev/null'}
     env.update(extra_env or {})
     (td / 'stub' / 'calls.log').unlink(missing_ok=True)       # each run reports only its own calls
     r = subprocess.run(['bash', script, *args], cwd=work, env=env, capture_output=True, text=True, timeout=60)

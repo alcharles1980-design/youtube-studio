@@ -96,3 +96,10 @@ R18e -> size every card to its words so nothing overlaps (text_fit)
 R18g -> AI jobs: allowed models only, logged, $3 a run, $5 a video (spend_check)
 R18i -> realistic AI scenes or clips need the ai_disclosure flag (ai_disclosure)
 The pack's map.md header shows UNIQUE, ARCHIVE, MOTION, LAYOUT and TEXTFIT: all PASS before any hand-off.
+
+## Added 20 Dec 2026 (Albert 21:42 ET: R19 visibly different pictures, PILOT_LESSONS 180-183)
+R19a -> 8+ different images a paragraph (aim 16), shown in multi-image layouts, never by cutting faster than 2.5 s (unique_images)
+R19b -> no near-copies: every picture its own picture, not an edit of another (near_copy)
+R19c -> different scenes: 12+ scene types, none over 15%, nothing alike within 30 s (scene_similarity)
+R19d -> label every picture (framing, place, angle, kind, tone) in the plan; rotate framing and kind (shot_kind)
+The pack's map.md header shows COUNT, NEARCOPY, SCENES and SHOTS: all PASS before any hand-off.
