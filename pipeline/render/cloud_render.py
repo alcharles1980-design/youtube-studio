@@ -464,6 +464,7 @@ def _poll_once(api, rec):
             try: job['stage'] = stage_of(api.inspect_job(job_id=job['job_id']))
             except Exception as e: job['stage'] = 'NOT_FOUND' if ('404' in str(e) or getattr(getattr(e, 'response', None), 'status_code', 0) == 404) else 'UNKNOWN'
         job['terminal'] = job['stage'] in TERMINAL
+        if job['terminal'] and job.get('cancel_failed') and job['stage'] in ('CANCELED', 'DELETED'): job['abandoned'] = True      # our own cancel landing late is not a chunk failure
 
 
 def wait_for(api, work, seconds=540, first=10, cap=60, sleep=None, clock=None):
@@ -478,15 +479,15 @@ def wait_for(api, work, seconds=540, first=10, cap=60, sleep=None, clock=None):
 
 
 def _actual(api, work, rec, job):
-    """the ACTUAL row, once per job"""
-    if job['actual_written']: return
+    """the ACTUAL row, once per job; a provisional worst-case row is replaced by the real one (the last ACTUAL of a job is the one spend counts; review 3 row 2)"""
+    if job['actual_written'] and not job.get('provisional'): return
     mins = None
     if job.get('job_id'):
         try: mins = running_minutes(api.inspect_job(job_id=job['job_id']))
         except Exception: mins = None
     usd = round((mins if mins is not None else rec['timeouts'][job['k']] / 60 * ATTEMPTS) * rec['price'], 4)      # unknown running time: charged at the worst case
     cost_row(f"{rec['tag']}_{job['k']} ACTUAL ({job['stage']}, {mins} min, job {job.get('job_id')})", actual=usd, branch=rec.get('branch'), tooling=rec.get('tooling', False))
-    job['actual_written'] = True; job['minutes'] = mins; save_run(work, rec)
+    job['actual_written'] = True; job['provisional'] = False; job['minutes'] = mins; save_run(work, rec)
 
 
 def fetch(api, work):
@@ -540,9 +541,10 @@ def _hub_by_label(api, rec):
 def _worst_of(rec, job): return round(rec['timeouts'][job['k']] / 60 * rec['price'] * ATTEMPTS, 4)
 
 
-def _charge_worst(rec, job, why):
-    """an ACTUAL row at the job's worst case, once"""
+def _charge_worst(rec, job, why, provisional=False):
+    """an ACTUAL row at the job's worst case, once. provisional: the real cost replaces it when the job is next seen terminal (_actual)"""
     if job['actual_written']: return
+    job['provisional'] = provisional
     cost_row(f"{rec['tag']}_{job['k']} ACTUAL ({why}, charged at the worst case, job {job.get('job_id')})", actual=_worst_of(rec, job), branch=rec.get('branch'), tooling=rec.get('tooling', False)); job['actual_written'] = True
 
 
@@ -572,12 +574,16 @@ def abandon(api, work, tag):
             except Exception as e:
                 st = _inspect_stage(api, job['job_id'])      # a refused cancel of a job the hub no longer has (404) is a job that is gone
                 if st not in TERMINAL:
-                    print(f"COULD NOT CANCEL {job['job_id']} ({type(e).__name__}): it may still be running and billing; its worst case is charged and the run stays open: abandon again"); _charge_worst(rec, job, 'cancel failed'); job['cancel_failed'] = True; still.append(job); continue
-            else: st = _inspect_stage(api, job['job_id'])
+                    print(f"COULD NOT CANCEL {job['job_id']} ({type(e).__name__}): it may still be running and billing; its worst case is charged and the run stays open: abandon again"); _charge_worst(rec, job, 'cancel failed', True); job['cancel_failed'] = True; still.append(job); continue
+            else:
+                for _ in range(CANCEL_POLLS):      # a slow hub is not a failure: ask a few times before calling the cancel unconfirmed (review 3 row 2)
+                    st = _inspect_stage(api, job['job_id'])
+                    if st in TERMINAL: break
+                    _sleep(CANCEL_GAP)
         if st in TERMINAL:
-            job['stage'] = st; job['terminal'] = True; job['abandoned'] = st != 'COMPLETED'
+            job['stage'] = st; job['terminal'] = True; job['abandoned'] = st in ('CANCELED', 'DELETED')      # an ERROR is a failure: fetch notes it, so the failed-twice refusal works (review 3 row 4)
             if st == 'DELETED': _charge_worst(rec, job, 'the hub no longer has the job')      # its running time cannot be read: the worst case, recorded
-        else: print(f"the hub does not confirm that {job['job_id']} has stopped (stage {st}); the run stays open: abandon again"); _charge_worst(rec, job, 'cancel not confirmed'); job['cancel_failed'] = True; still.append(job)
+        else: print(f"the hub does not confirm that {job['job_id']} has stopped (stage {st}); the run stays open: abandon again"); _charge_worst(rec, job, 'cancel not confirmed', True); job['cancel_failed'] = True; still.append(job)
     save_run(work, rec)
     if still: return 1
     fetch(api, work); rec = load_run(work)
@@ -611,6 +617,15 @@ def _launched_at(rec):
     return datetime.datetime.strptime(max(ts) if ts else rec['created'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
 
 
+HUB_TRIES = 3
+CANCEL_POLLS, CANCEL_GAP = 3, 5
+
+
+def _hub_error(e):
+    """a failure of the hub or the network (httpx / requests transport errors are not OSError): worth a retry, never a traceback"""
+    return isinstance(e, (OSError, RuntimeError)) or type(e).__module__.split('.')[0] in ('httpx', 'httpx2', 'httpcore', 'h11', 'requests', 'urllib3', 'ssl', 'socket')
+
+
 FETCH_GIVE_UP = 6      # consecutive failed downloads of one job before run() stops and names fetch / abandon (review 1 row 1)
 
 
@@ -621,27 +636,31 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
     require_enabled(); api = throttled(api or _api()); work = pathlib.Path(work)
     with locked(work) as got:
         if not got: return 4
-        try:
-            rec = load_run(work)
-            if not is_open(rec) or rec.get('phase') == 'launching':
-                if not launch and not rec: print(f'no cloud run in {work}; a call that only waits never starts one'); return 2
-                if not launch and not is_open(rec): return report(work, rec)      # a waiting call never starts anything
-                rc = start(api, video, work, n, flavor, timeout, tooling, keep, paras, launch)
-                if rc != 3: return rc
-            if not wait: return 3
-            wait_for(api, work); fetch(api, work); rec = load_run(work)
-            if not is_open(rec): return report(work, rec)
-            limit = (max(rec['timeouts']) + SCHED_TIMEOUT) * ATTEMPTS + 600
-            if (datetime.datetime.now(datetime.timezone.utc) - _launched_at(rec)).total_seconds() > limit:
-                print(f"STOPPED waiting: run {rec['tag']} is open {limit // 60} min after its launch. Look: python3 pipeline/render/cloud_render.py status --work {work}; then abandon it if it is stuck: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
-                path_log(work, path='cloud', result='wait-limit', run=rec['tag']); return 1
-            if any(j.get('fetch_fails', 0) >= FETCH_GIVE_UP and not j['fetched'] for j in rec['jobs']):
-                print(f"STOPPED: a download keeps failing ({FETCH_GIVE_UP} tries). The run stays open. Try: python3 pipeline/render/cloud_render.py fetch --work {work}; or give up: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}"); return 1
-            if all(j['terminal'] for j in rec['jobs']):      # nothing is running, so wait_for did not sleep: only a download is failing; back off before the caller asks again
-                gap = rec.get('fetch_gap', 10); rec['fetch_gap'] = min(60, gap * 2); save_run(work, rec); print(f'the download failed; trying again in {gap} s'); _sleep(gap)
-            print(f"still running: python3 pipeline/render/cloud_render.py status --work {work}"); return 3
-        except LaunchPending as e: print(f'STOPPED: {e}'); return 1
-        except (OSError, RuntimeError) as e: print(f"STOPPED: a call to the hub failed ({type(e).__name__}: {str(e)[:150]}). The record is saved. Look: python3 pipeline/render/cloud_render.py status --work {work}; call again, or abandon: python3 pipeline/render/cloud_render.py abandon --run <TAG> --work {work}"); return 1
+        for attempt in range(HUB_TRIES):      # a network error is backed off and retried inside the cap, then stops cleanly (review 3 row 1)
+            try:
+                rec = load_run(work)
+                if not is_open(rec) or rec.get('phase') == 'launching':
+                    if not launch and not rec: print(f'no cloud run in {work}; a call that only waits never starts one'); return 2
+                    if not launch and not is_open(rec): return report(work, rec)      # a waiting call never starts anything
+                    rc = start(api, video, work, n, flavor, timeout, tooling, keep, paras, launch)
+                    if rc != 3: return rc
+                if not wait: return 3
+                wait_for(api, work); fetch(api, work); rec = load_run(work)
+                if not is_open(rec): return report(work, rec)
+                limit = (max(rec['timeouts']) + SCHED_TIMEOUT) * ATTEMPTS + 600
+                if (datetime.datetime.now(datetime.timezone.utc) - _launched_at(rec)).total_seconds() > limit:
+                    print(f"STOPPED waiting: run {rec['tag']} is open {limit // 60} min after its launch. Look: python3 pipeline/render/cloud_render.py status --work {work}; then abandon it if it is stuck: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
+                    path_log(work, path='cloud', result='wait-limit', run=rec['tag']); return 1
+                if any(j.get('fetch_fails', 0) >= FETCH_GIVE_UP and not j['fetched'] for j in rec['jobs']):
+                    print(f"STOPPED: a download keeps failing ({FETCH_GIVE_UP} tries). The run stays open. Try: python3 pipeline/render/cloud_render.py fetch --work {work}; or give up: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}"); return 1
+                if all(j['terminal'] for j in rec['jobs']):      # nothing is running, so wait_for did not sleep: only a download is failing; back off before the caller asks again
+                    gap = rec.get('fetch_gap', 10); rec['fetch_gap'] = min(60, gap * 2); save_run(work, rec); print(f'the download failed; trying again in {gap} s'); _sleep(gap)
+                print(f"still running: python3 pipeline/render/cloud_render.py status --work {work}"); return 3
+            except LaunchPending as e: print(f'STOPPED: {e}'); return 1
+            except Exception as e:
+                if not _hub_error(e): raise
+                if attempt < HUB_TRIES - 1: print(f'a call to the hub failed ({type(e).__name__}); trying again in {10 * 2 ** attempt} s'); _sleep(10 * 2 ** attempt); continue
+                print(f"STOPPED: a call to the hub failed ({type(e).__name__}: {str(e)[:150]}). The record is saved. Look: python3 pipeline/render/cloud_render.py status --work {work}; call again, or abandon: python3 pipeline/render/cloud_render.py abandon --run <TAG> --work {work}"); return 1
 
 
 def smoke(tooling=False, api=None):

@@ -135,6 +135,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-21 · cloud and local chunks match only when local films with the same pinned playwright (render_env.json); ~/.venvs/render holds 1.66.1 and chunks.render_python() picks it _(ops/hf-phase1, unknown)_
 - 2026-12-21 · A source-window test (render_video 900 chars) broke when a loop grew: widen windows or keep edits short _(ops/hf-cloud-v2, unknown)_
 - 2026-12-21 · Test the cap through run() on a raw api with literal numbers and keep the mutations in the test file; fakes must return 404 or the wedge path is never tested _(ops/hf-cloud-v2, unknown)_
+- 2026-12-21 · huggingface_hub 2.7 transport errors (httpx2) are not OSError: classify by module _(ops/hf-cloud-v2, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

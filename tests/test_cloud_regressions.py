@@ -166,7 +166,8 @@ def test_V1_row5_a_failed_cancel_keeps_the_job_open_with_the_worst_case_charged(
     a = _acts(); assert len(a) == 1 and a[0]['actual'] == C._worst_of(r, j), a
     api.cancel_fails = False
     with contextlib.redirect_stdout(io.StringIO()): C.abandon(api, w, tag)
-    assert _rec(w)['state'] == 'closed' and len(_acts()) == 1, 'closed once the hub confirms; the worst case was charged once'
+    a = _acts(); r = _rec(w)
+    assert r['state'] == 'closed' and len(a) == 2 and a[0]['actual'] == C._worst_of(r, r['jobs'][0]) and a[-1]['actual'] < a[0]['actual'], 'closed once the hub confirms; the provisional worst case is replaced by the real cost (the last ACTUAL of a job is the one spend counts)'
 
 
 def test_V1_row5_a_cancel_the_hub_does_not_confirm_is_not_marked_canceled():
@@ -429,6 +430,84 @@ def test_V2_row8_a_failed_upload_leaves_no_temp_folder_and_a_download_leaves_no_
     import huggingface_hub
     with Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: str(dst))), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
     assert not dst.exists()
+
+
+class LateApi(HubApi):
+    """a hub that cancels asynchronously: inspect shows the job stopped only after `late` more inspects"""
+    def __init__(s, late=2): super().__init__('RUNNING'); s.late = late; s.pending = {}
+    def cancel_job(s, *, job_id): s.cancelled.append(job_id); s.pending[job_id] = s.late
+    def inspect_job(s, *, job_id):
+        if job_id in s.pending:
+            if s.pending[job_id] <= 0: s.canceled_ids.add(job_id); s.pending.pop(job_id)
+            else: s.pending[job_id] -= 1
+        return super().inspect_job(job_id=job_id)
+
+
+class ConnectError(Exception): pass
+ConnectError.__module__ = 'httpx2'      # the transport errors of huggingface_hub 2.7 are not OSError
+
+
+def test_V3_row1_a_network_error_is_backed_off_retried_and_stops_cleanly():
+    w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=1); calls = [0]; real = api.list_jobs; T.SLEPT.clear()
+    def flaky(**k): calls[0] += 1; raise ConnectError('connection refused')
+    api.list_jobs = flaky; buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)
+    assert rc == 1 and 'STOPPED' in buf.getvalue() and calls[0] == C.HUB_TRIES and T.SLEPT[:2] == [10, 20], (rc, calls, T.SLEPT)
+    n = [0]
+    def once(**k):
+        n[0] += 1
+        if n[0] == 1: raise ConnectError('timeout')
+        return real(**k)
+    api.list_jobs = once
+    with contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False) == 3, 'one blip is retried inside the same call'
+    assert _rec(w)['state'] == 'open'
+
+
+def test_V3_row2_a_slow_cancel_is_not_a_failure_and_a_provisional_worst_case_is_replaced_by_the_real_cost():
+    ROWS.clear(); w, v = T.make_page(); api = LateApi(late=2); _start(w, v, api, n=1)
+    with contextlib.redirect_stdout(io.StringIO()): C.abandon(api, w, _rec(w)['tag'])
+    r = _rec(w); a = _acts(); assert r['state'] == 'closed' and len(a) == 1 and a[0]['actual'] < C._worst_of(r, r['jobs'][0]), 'confirmed on the third look: no worst case'
+    ROWS.clear(); w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=1); api.cancel_confirms = False; tag = _rec(w)['tag']
+    with contextlib.redirect_stdout(io.StringIO()): assert C.abandon(api, w, tag) == 1
+    r = _rec(w); assert r['state'] == 'open' and r['jobs'][0]['provisional'] and _acts()[-1]['actual'] == C._worst_of(r, r['jobs'][0])
+    api.canceled_ids.add(r['jobs'][0]['job_id'])      # the cancel lands; the next sight of the job (a poll in run / status) finds it terminal
+    with contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)
+    r = _rec(w); a = _acts()
+    assert r['state'] == 'closed' and len(a) == 2 and a[-1]['actual'] < a[0]['actual'] and not r['jobs'][0]['provisional'], a
+    assert not C.failures_file(w).exists(), 'our own cancel landing late is not a chunk failure'
+
+
+def test_V3_row3_an_error_that_abandon_sees_first_counts_as_a_chunk_failure_and_the_second_one_blocks_the_chunks():
+    w, v = T.make_page(); api = HubApi()
+    for _ in range(2):
+        api.stage = 'RUNNING'
+        with contextlib.redirect_stdout(io.StringIO()): assert _start(w, v, api, n=1) == 3
+        api.stage = 'ERROR'
+        with contextlib.redirect_stdout(io.StringIO()): C.abandon(api, w, _rec(w)['tag'])
+    f = json.loads(C.failures_file(w).read_text()); assert f and all(r == ['job-ERROR', 'job-ERROR'] for r in f.values()), f
+    api.stage = 'RUNNING'; n = len(api.launched)
+    with contextlib.redirect_stdout(io.StringIO()): assert C.start(api, v, w, 1, 'cpu-upgrade') == 1 and len(api.launched) == n
+
+
+def _dl_burst(mutation=None):
+    """8 jobs completed; fetch is called 6 times and every download fails: 48 download attempts. -> the most DOWNLOADS in any 60 s of the virtual clock"""
+    import huggingface_hub
+    ROWS.clear(); w, v = T.make_page(8); api = HubApi(); dls = []
+    with contextlib.redirect_stdout(io.StringIO()): _start(w, v, api, n=8)
+    T._vsleep(120); api.stage = 'COMPLETED'
+    def dl(*a, **k): dls.append(T.VT[0]); raise OSError('x')
+    pairs = [(huggingface_hub, 'hf_hub_download', dl)]
+    if mutation == 'download_unwrapped': pairs.append((C.Throttled, 'hf_hub_download', lambda self, *a, **k: C._hf_download(*a, **k)))
+    with Patched(*pairs), contextlib.redirect_stdout(io.StringIO()):
+        C.wait_for(api, w, seconds=0)
+        for _ in range(6): C.fetch(api, w)
+    assert len(dls) >= 48, len(dls)
+    return max(sum(1 for u in dls[i:] if u < t + 60) for i, t in enumerate(dls))
+
+
+def test_V3_row4_downloads_alone_are_held_to_the_cap_and_the_unwrapped_mutation_fails_by_a_wide_margin():
+    assert _dl_burst() <= 30
+    top = _dl_burst('download_unwrapped'); assert top >= 45, ('the unwrapped download is not caught by a clear margin', top)
 
 
 if __name__ == '__main__':
