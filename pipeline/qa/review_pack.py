@@ -184,5 +184,6 @@ def main():
 
 
 if __name__ == '__main__':
-    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render', 'engine')); import heavylock; heavylock.acquire('review_pack')      # Q12: it decodes or encodes a whole video
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render', 'engine')); import heavylock
+    if len(sys.argv) > 1 and not {'-h', '--help'} & set(sys.argv): heavylock.acquire('review_pack')      # Q12: it decodes or encodes a whole video
     sys.exit(main())
