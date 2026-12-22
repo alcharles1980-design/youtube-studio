@@ -1,0 +1,207 @@
+"""One ship at a time, and no ship without a fresh review (Albert, 21 Dec 2026 23:58 ET; scripts/ship.sh + scripts/agents.py).
+Run: python3 tests/test_ship_lock.py
+Scratch repos; GH=false, so a real ship stops at its push or pull request. The stand-in repo check writes a marker: "did the long check start?"."""
+import json, os, pathlib, shutil, subprocess, sys, tempfile, time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def clean_env(**extra):
+    e = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_', 'AGENTS_', 'SHIP_'))}
+    e.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t',
+             SHIP_MIN_FREE_GB='6', SHIP_FAKE_FREE_GB='50', GH='false', SHIP_REPO='o/r', SHIP_SESSION_CMD='true', SHIP_NO_RETRO_CHECK='1')
+    e.update(extra)
+    return e
+
+def sh(cwd, *cmd, env=None):
+    return subprocess.run(list(cmd), cwd=cwd, env=env or clean_env(), capture_output=True, text=True, timeout=120)
+
+class Box:
+    def __init__(self):
+        self.td = pathlib.Path(tempfile.mkdtemp()).resolve()
+        self.work, bare, self.marker = self.td / 'work', self.td / 'origin.git', self.td / 'marker'
+        sh(self.td, 'git', 'init', '-q', '--bare', str(bare))
+        (self.work / 'scripts').mkdir(parents=True)
+        for f in ('ship.sh', 'ship_state.jq', 'agents.py'):
+            if (ROOT / 'scripts' / f).exists(): shutil.copy(ROOT / 'scripts' / f, self.work / 'scripts' / f)
+        self.g('init', '-q', '-b', 'main'); self.g('config', 'core.hooksPath', '/dev/null')
+        (self.work / 'code.py').write_text('a = 1\n'); (self.work / 'other.py').write_text('o = 1\n')
+        self.save('base'); self.g('remote', 'add', 'origin', str(bare)); self.g('push', '-q', 'origin', 'main')
+        self.g('switch', '-q', '-c', 'feat/x'); (self.work / 'code.py').write_text('a = 2\n'); self.save('change')
+
+    def g(self, *a):
+        r = sh(self.work, 'git', *a); assert r.returncode == 0, (a, r.stderr); return r.stdout.strip()
+
+    def save(self, m):
+        self.g('add', '-A'); self.g('commit', '-qm', m)
+
+    def agents(self, *a, **env):
+        return sh(self.work, sys.executable, 'scripts/agents.py', *a, env=clean_env(**env))
+
+    def ship(self, *args, **env):
+        env.setdefault('SHIP_TEST_CMD', f'echo ran >> {self.marker}')
+        return sh(self.work, 'bash', 'scripts/ship.sh', *(args or ('title',)), env=clean_env(**env))
+
+    def report(self, verdict='PASS', sha=None, name='review.md'):
+        p = self.td / name
+        p.write_text(f'# Review of {(sha or self.g("rev-parse", "HEAD"))[:8]}\n\nVerdict: {verdict} (0 REAL)\n')
+        return str(p)
+
+    def reviewed(self, **kw):
+        sha = self.g('rev-parse', 'HEAD')
+        r = self.agents('reviewed', 'feat/x', self.report(sha=sha), sha, **kw); assert r.returncode == 0, r.stdout + r.stderr
+
+    def lockfile(self):
+        return self.work / '.git/agents/ship_lock.json'
+
+    def started(self):
+        was = self.marker.exists(); self.marker.unlink(missing_ok=True); return was
+
+    def close(self):
+        shutil.rmtree(self.td, ignore_errors=True)
+
+def refused(b, r, needle):
+    out = r.stdout + r.stderr
+    assert r.returncode == 1 and needle in out, f'expected a refusal saying {needle!r}: exit {r.returncode} {out[-700:]}'
+    assert not b.started(), 'the long check must not start: ' + out[-500:]
+
+def passed_gate(b, r):
+    assert b.started(), 'the gate should have let the ship reach the repo check: ' + (r.stdout + r.stderr)[-900:]
+
+# ---- the fresh-review record ----
+def test_no_review_no_ship(b):
+    refused(b, b.ship(), 'no fresh review')
+    b.reviewed(); passed_gate(b, b.ship())
+
+def test_code_after_the_review_needs_a_new_one_but_records_do_not(b):
+    b.reviewed()
+    (b.work / 'learning/retros').mkdir(parents=True); (b.work / 'learning/retros/feat-x.jsonl').write_text('{}\n')
+    (b.work / 'sessions').mkdir(); (b.work / 'sessions/s.md').write_text('s\n'); b.save('retro')
+    passed_gate(b, b.ship())
+    (b.work / 'code.py').write_text('a = 3\n'); b.save('more code')
+    refused(b, b.ship(), 'code.py')
+
+def test_merging_main_alone_does_not_void_the_review(b):
+    b.reviewed()
+    b.g('switch', '-q', 'main'); (b.work / 'other.py').write_text('o = 2\n'); b.save('main moves'); b.g('push', '-q', 'origin', 'main')
+    b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--no-edit', 'main')
+    passed_gate(b, b.ship())
+    # but a branch change put back to main's version after the review is a change to what was reviewed
+    b.g('checkout', 'main', '--', 'code.py'); b.save('drop the fix')
+    refused(b, b.ship(), 'code.py')
+
+def test_reviewed_refuses_bad_records(b):
+    sha = b.g('rev-parse', 'HEAD')
+    for rep, c, needle, env in (
+            (b.report('FIX FIRST', sha, 'r1.md'), sha, 'PASS', {}),
+            (str(b.td / 'none.md'), sha, 'none.md', {}),
+            (b.report('PASS', 'f' * 40, 'r2.md'), sha, 'does not name the commit', {}),
+            (b.report('PASS', sha, 'r3.md'), 'f' * 40, 'no commit', {})):
+        r = b.agents('reviewed', 'feat/x', rep, c, **env)
+        assert r.returncode != 0 and needle in r.stdout + r.stderr, (needle, r.stdout, r.stderr)
+    b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work))
+    r = b.agents('reviewed', 'feat/x', b.report(sha=sha), sha, AGENT_ID='bld')
+    assert r.returncode != 0 and 'own work' in r.stderr, (r.stdout, r.stderr)
+
+def test_record_pages_written_after_a_review_do_not_void_it(b):
+    b.reviewed()
+    for f in ('content/v1/status.md', 'content/v1/handoff/04.md', 'content/v1/audits/a.md', '.claude/skills/x/LEARNINGS.md', 'ops/asks.yaml'):
+        (b.work / f).parent.mkdir(parents=True, exist_ok=True); (b.work / f).write_text('x\n')
+    b.save('records'); passed_gate(b, b.ship())
+    (b.work / 'content/v1/script.md').write_text('words\n'); b.save('script')
+    refused(b, b.ship(), 'script.md')
+
+def test_recording_a_review_needs_a_name_while_agents_run(b):
+    sha = b.g('rev-parse', 'HEAD')
+    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work)).returncode == 0
+    r = b.agents('reviewed', 'feat/x', b.report(sha=sha), sha)
+    assert r.returncode != 0 and 'AGENT_ID' in r.stderr, (r.stdout, r.stderr)
+    assert b.agents('reviewed', 'feat/x', b.report(sha=sha), sha, AGENT_ID='main').returncode == 0
+
+def test_a_resume_that_times_out_keeps_its_turn(b):
+    b.reviewed(); sha = b.g('rev-parse', 'HEAD')
+    gh = b.td / 'gh'
+    gh.write_text('#!/usr/bin/env python3\nimport json,sys\np=next((a for a in sys.argv if a.startswith("repos/")),"")\n'
+                  'print(json.dumps({"workflow_runs": []} if "/actions/" in p else [{"number": 7, "head": {"sha": "%s", "ref": "feat/x"}, "base": {"ref": "main"}}] if "/pulls?" in p else {}))\n' % sha)
+    gh.chmod(0o755)
+    r = b.ship('--resume', GH=str(gh), SHIP_POLL='1', SHIP_TIMEOUT='1')
+    assert r.returncode == 1 and 'no finished' in r.stderr, r.stdout + r.stderr
+    assert b.lockfile().exists() and json.loads(b.lockfile().read_text())['phase'] in ('pushed', 'green', 'merged'), 'the turn must be kept'
+
+def test_edited_report_voids_the_record(b):
+    b.reviewed()
+    (b.td / 'review.md').write_text('Verdict: PASS\nedited\n')
+    refused(b, b.ship(), 'changed')
+
+def test_no_review_check_needs_words_and_is_logged(b):
+    refused(b, b.ship('title', '--no-review-check', 'x'), 'in words')
+    r = b.ship('title', '--no-review-check', 'docs only, Albert said ship'); passed_gate(b, r)
+    assert 'docs only, Albert said ship' in (b.work / '.git/agents/log.jsonl').read_text()
+
+def test_preflight_notes_a_missing_review_and_takes_no_lock(b):
+    r = b.ship('--preflight')
+    assert r.returncode == 0 and 'no fresh review' in r.stdout + r.stderr, (r.stdout + r.stderr)[-700:]
+    assert not b.lockfile().exists()
+
+# ---- one ship at a time ----
+def hold(b, branch, pid, phase='', age_min=0, boot=None):
+    r = b.agents('ship-acquire', branch, str(pid)); assert r.returncode == 0, r.stdout + r.stderr
+    if phase: assert b.agents('ship-phase', branch, phase).returncode == 0
+    d = json.loads(b.lockfile().read_text()); d['heartbeat'] -= age_min * 60
+    if boot: d['boot'] = boot
+    b.lockfile().write_text(json.dumps(d))
+
+def test_second_ship_is_refused_while_the_first_runs(b):
+    b.reviewed(); p = subprocess.Popen(['sleep', '60'])
+    try:
+        hold(b, 'ops/other', p.pid, age_min=500)
+        refused(b, b.ship(), 'ops/other')
+        assert 'ops/other' in b.lockfile().read_text(), 'the refused ship must not release the holder\'s lock'
+    finally: p.kill(); p.wait()
+    passed_gate(b, b.ship())                       # holder died before opening a pull request: free
+
+def test_cut_off_ship_keeps_the_lock_for_resume_then_expires(b):
+    b.reviewed(); dead = subprocess.Popen(['true']); dead.wait()
+    hold(b, 'ops/other', dead.pid, phase='pushed')
+    refused(b, b.ship(), 'ops/other')
+    b.lockfile().unlink(); hold(b, 'ops/other', dead.pid, phase='pushed', age_min=500); passed_gate(b, b.ship())
+    hold(b, 'ops/other', dead.pid, phase='merged', boot='earlier-boot'); refused(b, b.ship(), 'ops/other')
+    b.lockfile().unlink(); hold(b, 'feat/x', dead.pid, phase='pushed'); passed_gate(b, b.ship())   # the same branch carries on
+
+def test_the_lock_is_released_when_a_ship_stops(b):
+    b.reviewed()
+    r = b.ship(SHIP_TEST_CMD='false'); assert r.returncode == 1
+    assert not b.lockfile().exists(), 'a failed ship leaves no lock: ' + r.stderr[-500:]
+    b.ship(); assert not b.lockfile().exists()
+    r = b.agents('ship-release', '--force', 'x'); assert r.returncode != 0
+
+def test_two_real_ships_at_once(b):
+    b.reviewed()
+    first = subprocess.Popen(['bash', 'scripts/ship.sh', 'one'], cwd=b.work, env=clean_env(SHIP_TEST_CMD=f'echo ran >> {b.marker}; sleep 8'), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        for _ in range(100):
+            if b.marker.exists(): break
+            time.sleep(0.2)
+        assert b.marker.exists(), 'the first ship never reached its check'
+        r = b.ship('two', SHIP_TEST_CMD='echo second-check-ran')
+        assert r.returncode == 1 and 'another ship' in r.stderr and 'second-check-ran' not in r.stdout, r.stdout + r.stderr
+    finally: first.communicate(timeout=60)
+
+def test_only_the_orchestrator_ships(b):
+    b.reviewed()
+    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work)).returncode == 0
+    refused(b, b.ship(), 'AGENT_ID')
+    refused(b, b.ship(AGENT_ID='bld'), 'bld')
+    passed_gate(b, b.ship(AGENT_ID='main'))
+
+if __name__ == '__main__':
+    bad = 0
+    tests = [(n, f) for n, f in list(globals().items()) if n.startswith('test_') and callable(f)]
+    for n, f in tests:
+        box = None
+        try:
+            box = Box(); f(box); print('ok   ' + n)
+        except Exception as e:
+            bad += 1; print(f'FAIL {n}: {str(e)[:300]}')
+        finally:
+            if box: box.close()
+    print(f'{len(tests) - bad}/{len(tests)} ship lock tests passed'); sys.exit(1 if bad else 0)
