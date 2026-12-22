@@ -106,3 +106,10 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-17 · A script that takes the output name as its first argument wrote --help.md when an agent ran --help: refuse names starting with '-' _(process/agent-audit-1217, unknown)_
 - 2026-12-17 · This clone fetches only main: any tool reading refs/remotes/origin misses other branches; compare with git ls-remote _(process/orchestration-pm, unknown)_
 - 2026-12-17 · Write the retro as the very last step before the commit: any later generated-file write makes ship's 'retro for the work as it is now' fail _(process/orchestration-pm, unknown)_
+- 2026-12-17 · A reviewer ran deliver.py on bad input with no dry run and uploaded a test file to HF: every tool that spends or uploads needs --dry-run, and reviewers use it _(process/review-1217-structure, unknown)_
+- 2026-12-17 · evals.similar divided by the shorter text and silently dropped lessons: measure overlap against the longer text too and never drop, mark near _(process/review-1217-structure, unknown)_
+- 2026-12-17 · Generated files must depend only on tracked files: an ignored voice/body.wav made content/BOARD.md differ on a clean clone _(process/review-1217-structure, unknown)_
+- 2026-12-17 · Run the slow tests (not --fast) before ship when a change touches engine evidence: the slow struct test pinned the old count _(process/review-1217-structure, unknown)_
+- 2026-12-17 · Collapsing copies can strand a detail that lived only in a copy (render stills every 1-2 s) or point at a stale number in the record (8 s for 4.5 s): verify each archived line's instruction still lives somewhere before merging _(process/one-record-rules, unknown)_
+- 2026-12-17 · learn.py wrote a MEMORY line citing an id that broke rules.py lint, found by the new handoff_check: automatic writers must pass the same checks as hand edits _(process/handoff-ready, unknown)_
+- 2026-12-17 · A launch-order topic can go stale (SpaceX 'IPO explained' after the IPO happened): re-check every planned topic against today's news at gate 1 _(video/topic-3-research, unknown)_
