@@ -1,0 +1,3 @@
+content/2026-12-17-spacex-filings-story/handoff/24-scriptwriter-to-fact-checker.md	f683f3fad729ac26
+projects/_template/ROADMAP.md	dc64b754ac2590d3
+sessions/active/process-setup-review.md	471ebe4960b0ebb4

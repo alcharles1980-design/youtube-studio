@@ -243,6 +243,9 @@ fi
 if [ -f scripts/failfirst.py ]; then   # Q3 (21 Dec 2026, PILOT_LESSONS 216): each "Fixes:" commit's test fails on the parent code and passes on HEAD
   FFO=$(python3 scripts/failfirst.py --base "$BASE" 2>&1) || soft "fail-first (python3 scripts/failfirst.py --base $BASE): $(echo "$FFO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
 fi
+if [ -f scripts/evidence_lint.py ]; then   # Q13 (21 Dec 2026, PILOT_LESSONS 217): a progress claim in a status file quotes its evidence
+  EVL=$(python3 scripts/evidence_lint.py 2>&1) || soft "progress claims without evidence (python3 scripts/evidence_lint.py): $(echo "$EVL" | head -n 3 | tr '\n' ' ' | cut -c1-600)"
+fi
 COLLECT=0
 if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then
   echo "FAST CHECKS FAILED: ${#FAILS[@]} failure(s); the long repo check was NOT started (it takes about 25 minutes):" >&2
