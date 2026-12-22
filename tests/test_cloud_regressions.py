@@ -2,7 +2,7 @@
 Reviews: hf_phase1_review.md (H1), review2 (H2), review3 (H3), review4 (H4), review5 (H5), review6 (H6), hf_cloud_v2_review1.md (V1). Rows that are not about the cloud orchestrator (fonts, jq, rule ids, registry, status lines,
 depth plates) have their own tests elsewhere and are not repeated here; H3 rows H1/H2 and H5 row n2 are covered by tests/test_cloud_states.py. Nothing is launched for real: a fake hub, a virtual clock.
 Run: python3 tests/test_cloud_regressions.py"""
-import contextlib, io, json, os, pathlib, subprocess, sys, tempfile
+import contextlib, io, json, os, pathlib, re, subprocess, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T
 C, ROWS, FakeApi, Patched = T.C, T.ROWS, T.FakeApi, T.Patched
@@ -514,6 +514,107 @@ def test_V4_smoke_the_hub_rejects_the_label_key_label_so_the_job_carries_chunks_
     w, v = T.make_page(); api = HubApi(); _start(w, v, api, n=1); lab = api.last['labels']
     assert set(lab) == {'ys_run', 'video', 'stage', 'k', 'chunks'}, lab      # real hub, 21 Dec 2026: "Invalid key in record at labels.label"; these five keys are accepted
     assert all(k in ('REPO', 'TAG', 'JOBK') for k in api.last['env'])
+
+
+class BadRequestError(Exception):
+    """what huggingface_hub raises for an HTTP 400"""
+    def __init__(s, m): super().__init__(m); s.response = type('R', (), {'status_code': 400})()
+
+
+def test_V4_row7_a_400_refusal_at_run_job_makes_no_job_writes_a_zero_row_and_closes():
+    ROWS.clear(); w, v = T.make_page(); api = HubApi()
+    def refuse(**k): raise BadRequestError('Invalid key in record at labels.label')
+    api.run_job = refuse; buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): rc = _start(w, v, api, n=1)
+    r = _rec(w); j = r['jobs'][0]
+    assert rc == 1 and 'refused' in buf.getvalue() and not api.launched and r['state'] == 'closed' and r['closed_reason'] == 'refused', (rc, r['state'])
+    assert j['stage'] == 'NEVER_LAUNCHED' and not j['launching'] and not j['job_id'] and j['terminal'] and j['fetched']
+    a = _acts(); assert len(a) == 1 and a[0]['actual'] == 0 and 'NEVER_LAUNCHED' in a[0]['what'], a
+    assert not C.failures_file(w).exists(), 'a refusal is not a chunk failure'
+    api = HubApi()
+    with contextlib.redirect_stdout(io.StringIO()): assert _start(w, v, api, n=1) == 3, 'the next start is not blocked by a LaunchPending'
+
+
+def test_V4_row7_a_lost_reply_is_still_not_a_refusal():
+    w, v = T.make_page(); api = HubApi(); api.lose_reply = True; api.hide = True
+    with contextlib.redirect_stdout(io.StringIO()): _start(w, v, api, n=1)
+    r = _rec(w); assert r['state'] == 'open' and r['jobs'][0]['launching'] and r['jobs'][0]['stage'] != 'NEVER_LAUNCHED'
+
+
+def test_V4_row9_the_chunks_label_follows_the_chunks_when_a_job_shrinks():
+    api = HubApi(); w, v, rec = _half_launched(api); old = rec['jobs'][0]['label']; _cache_all(w, rec['jobs'][0]['chunks'][:1])
+    with contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 2, None, 'cpu-upgrade', api=api, wait=False)
+    j = _rec(w)['jobs'][0]; import hashlib
+    assert j['label'] != old and j['label'] == hashlib.sha1((_rec(w)['video'] + ''.join(c['key'] for c in j['chunks'])).encode()).hexdigest()[:12]
+    assert api.launched[0]['labels']['chunks'] == j['label']
+
+
+def test_V4_row10_compare_leaves_no_stats_file_and_parity_leaves_no_chunk_in_the_cache():
+    import glob
+    ffm = subprocess.run(['which', 'ffmpeg'], capture_output=True).returncode == 0
+    if not ffm: return
+    d = pathlib.Path(tempfile.mkdtemp()); a = d / 'a.mp4'; T.mp4(a, 10); before = set(glob.glob(tempfile.gettempdir() + '/*.log'))
+    psnr, ssim = C.compare(a, a); assert ssim > 0.99 and set(glob.glob(tempfile.gettempdir() + '/*.log')) == before, 'the ffmpeg stats files are removed'
+    src = pathlib.Path(C.__file__).read_text(); assert 'mktemp(' not in src.replace('mkdtemp(', '').replace('mkstemp(', '') and 'cl.unlink(missing_ok=True); loc.unlink(missing_ok=True)' in src
+
+
+def test_V5_the_encoder_is_pinned_threads_partitions_lookahead_stitchable_and_movflags_are_named_in_the_command():
+    t = (T.ROOT / 'pipeline/render/engine/shoot.py').read_text()
+    assert re.search(r'^X264_THREADS = \d+', t, re.M) and "X264_PARTITIONS = 'p8x8,b8x8,i8x8,i4x4'" in t
+    pin = t[t.index('X264_PIN = '):].split('\n')[0]
+    for part in ("'-partitions', X264_PARTITIONS", "'-threads', str(X264_THREADS)", "f'threads={X264_THREADS}:lookahead-threads=1:stitchable=1'", "'-movflags', '-faststart'"): assert part in pin, part
+    assert "+ ([] if draft else X264_PIN) +" in t, 'an ultrafast draft keeps its speed: the pin is not applied to it (review 5 row 5)'
+
+
+def test_V5_row6_a_job_that_ran_another_ffmpeg_or_x264_is_not_cached_and_is_noted_as_env():
+    pins = json.loads((T.ROOT / 'pipeline/render/engine/render_env.json').read_text()); assert pins['ffmpeg_version'] and pins['x264']
+    for kw in (dict(ffmpeg='ffmpeg version 7.0 Copyright'), dict(x264='core 165 r3200')):
+        w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1); buf = io.StringIO()
+        with T._hf(T.make_tar(_rec(w)['jobs'][0]['chunks'], **kw)), contextlib.redirect_stdout(buf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+        assert rc == 1 and not list((w / 'chunks').glob('*.mp4')) and 'render_env.json pins' in buf.getvalue(), (kw, buf.getvalue()[-200:])
+        assert all(r == ['env'] for r in json.loads(C.failures_file(w).read_text()).values())
+    w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1)
+    with T._hf(T.make_tar(_rec(w)['jobs'][0]['chunks'])), contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 0, 'the pinned versions are accepted'
+    assert 'x264=' in C.JOB_PY and "'x264 - core" in C.JOB_PY.replace('rb\'', '\'')
+
+
+def test_V5_parity_needs_identical_frames_the_old_bar_is_only_a_warning():
+    assert C.parity_verdict(True, float('inf'), 1.0)[0] == 0
+    rc, text = C.parity_verdict(False, 45.0, 0.99); assert rc == 1 and 'NOT bit-identical' in text and 'WARNING only' in text and 'is above the fallback bar' in text
+    rc, text = C.parity_verdict(False, 30.0, 0.9); assert rc == 1 and 'is not above' in text
+
+
+def test_V5_frame_hashes_tell_identical_films_from_different_ones():
+    d = pathlib.Path(tempfile.mkdtemp()); a, b, c = d / 'a.mp4', d / 'b.mp4', d / 'c.mp4'; T.mp4(a, 10); T.mp4(b, 10); T.mp4(c, 12)
+    assert C.frame_hashes(a) == C.frame_hashes(b) and len(C.frame_hashes(a)) == 10 and C.frame_hashes(a) != C.frame_hashes(c)
+
+
+def test_V6_row1_the_ffmpeg_version_is_compared_exactly_not_by_prefix():
+    import fingerprint as F
+    assert F.ffmpeg_token('ffmpeg version 6.1.1-3ubuntu5.1 Copyright (c) 2000-2023') == '6.1.1-3ubuntu5.1' != F.ffmpeg_token('ffmpeg version 6.1.1-3ubuntu5')
+    w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1); buf = io.StringIO()
+    with T._hf(T.make_tar(_rec(w)['jobs'][0]['chunks'], ffmpeg='ffmpeg version 6.1.1-3ubuntu5.1 Copyright (c) 2000-2023 the FFmpeg developers')), contextlib.redirect_stdout(buf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert rc == 1 and not list((w / 'chunks').glob('*.mp4')) and 'render_env.json pins' in buf.getvalue(), buf.getvalue()[-200:]
+
+
+def test_V6_row2_the_local_ffmpeg_and_x264_are_checked_against_the_pin_and_key_the_chunks():
+    import fingerprint as F, contextlib as cl
+    w, v = T.make_page()
+    ok, _ = F.encoder_state(); assert ok and F.encoder_key() == 'pinned', 'this machine must match the pin (render_env.json)'
+    pinned_key = F.inputs_digest(w); old_ff, old_x, old_w = list(F._FF), list(F._X264), list(F._WARNED)
+    try:
+        F._X264[:] = ['core 165 r3200']; F._WARNED.clear(); err = io.StringIO()
+        with cl.redirect_stderr(err): ok, msg = F.encoder_state(); k1 = F.inputs_digest(w)
+        assert not ok and 'x264 core 165 r3200, render_env.json pins core 164 r3108' in msg and 'WARNING' in err.getvalue(), (msg, err.getvalue())
+        F._X264[:] = ['core 166 r3300']; k2 = F.inputs_digest(w)
+        assert len({pinned_key, k1, k2}) == 3, 'every local build keys differently from the pinned (cloud) key and from each other'
+        F._X264[:] = old_x; F._FF[:] = ['ffmpeg version 6.1.1-3ubuntu5.1 Copyright (c) 2000-2023']
+        with cl.redirect_stderr(io.StringIO()): assert not F.encoder_state()[0] and F.inputs_digest(w) not in (pinned_key, k1, k2)
+        api = HubApi()      # and the cloud path refuses to start while local is not the pinned encoder: its chunks would be cached under a key that does not describe them
+        with cl.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()) as out: rc = _start(w, v, api, n=1)
+        assert rc == 2 and not api.launched and _rec(w) is None
+    finally: F._FF[:] = old_ff; F._X264[:] = old_x; F._WARNED[:] = old_w
+    assert F.inputs_digest(w) == pinned_key and F.encoder_key() == 'pinned'
 
 
 if __name__ == '__main__':

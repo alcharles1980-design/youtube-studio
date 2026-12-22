@@ -75,7 +75,7 @@ def require_enabled():
 
 
 JOB_PY = r'''
-import hashlib, json, os, pathlib, platform, subprocess, sys, tarfile, time
+import hashlib, json, os, pathlib, platform, re, subprocess, sys, tarfile, time
 def sh(cmd, **k): return subprocess.run(cmd, check=True, **k)
 t_start = time.time(); K = int(os.environ['JOBK']); TAG = os.environ['TAG']; REPO = os.environ['REPO']
 sh([sys.executable, '-m', 'pip', 'install', '-q', 'playwright==1.66.1', 'pillow', 'numpy', 'huggingface_hub'], stdout=subprocess.DEVNULL)
@@ -96,7 +96,8 @@ def v(cmd): return subprocess.run(cmd, capture_output=True, text=True).stdout.st
 import playwright; from playwright.sync_api import sync_playwright
 with sync_playwright() as p: b = p.chromium.launch(); chrome = b.version; b.close()
 sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
-env = dict(playwright=__import__('importlib.metadata').metadata.version('playwright'), chromium=chrome, ffmpeg=v(['ffmpeg', '-version']), python=platform.python_version(), machine=platform.machine(),
+x264 = re.search(rb'x264 - core (\d+) (r\d+)', (out / (done[0]['key'] + '.mp4')).read_bytes()[:400000]) if done else None
+env = dict(x264=('core %s %s' % (x264.group(1).decode(), x264.group(2).decode())) if x264 else None, playwright=__import__('importlib.metadata').metadata.version('playwright'), chromium=chrome, ffmpeg=v(['ffmpeg', '-version']), python=platform.python_version(), machine=platform.machine(),
            fonts={f.name: sha(f) for f in sorted((work / 'fonts').glob('*')) if f.is_file()}, shoot_sha=sha(work / 'shoot.py'), page_sha=sha(work / 'page.html'), commit=spec.get('commit', ''), cpus=os.cpu_count())
 (out / 'env.json').write_text(json.dumps(env, indent=1)); (out / 'result.json').write_text(json.dumps(dict(tag=TAG, k=K, chunks=done, seconds=round(time.time() - t_start, 1)), indent=1))
 with tarfile.open('/w/chunks.tar', 'w') as t: t.add(out, arcname='out')
@@ -277,6 +278,13 @@ def fetch_job(api, tag, k, work, jobs):
     pin = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())['playwright']
     try: got = json.loads((tmp / 'out/env.json').read_text()).get('playwright')
     except (OSError, ValueError): got = None
+    try: ej = json.loads((tmp / 'out/env.json').read_text())
+    except (OSError, ValueError): ej = {}
+    pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
+    for key, want, same in (('ffmpeg', pins.get('ffmpeg_version'), lambda g, w: __import__('fingerprint').ffmpeg_token(g) == __import__('fingerprint').ffmpeg_token(w)), ('x264', pins.get('x264'), lambda g, w: g == w)):      # the cloud's encoder is checked too: another ffmpeg / x264 gives other bits (review 5 row 6)
+        if got == pin and want and not same(ej.get(key), want):
+            shutil.rmtree(tmp, ignore_errors=True); keys = [c['key'] for c in jobs[k]]
+            return 0, [f'job {k} ran {key} {ej.get(key) or "unknown"}, render_env.json pins {want}: its chunks were not cached'], keys
     if got != pin:      # the job's own record of what it ran must equal the pin, or its chunks are not cached (pass 2 N6)
         shutil.rmtree(tmp, ignore_errors=True); keys = [c['key'] for c in jobs[k]]
         return 0, [f'job {k} ran playwright {got or "unknown (no env.json)"}, render_env.json pins {pin}: its chunks were not cached'], keys
@@ -347,6 +355,7 @@ def now_utc(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-
 
 
 class LaunchPending(RuntimeError): pass
+class LaunchRefused(RuntimeError): pass      # the hub refused to create the job (HTTP 400 / 422): no job exists (review 4 row 7)
 
 
 def _spec(rec): return [j['chunks'] for j in rec['jobs']]
@@ -368,8 +377,14 @@ def ensure_uploaded(api, work, rec, k):
         job['uploaded'] = True; save_run(work, rec); print(f"job {k}: sent {mb:.1f} MB for {len(job['chunks'])} chunks")
 
 
+def _refused(e):
+    """a definitive refusal (HTTP 400 / 422): the hub made no job"""
+    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 422)
+
+
 def launch_jobs(api, work, rec):
-    """THE ONLY PLACE A JOB IS CREATED. For each job: adopt the one that already carries its label, else upload and create it. A 'launching' mark that finds no job stops everything: a job may exist that the list does not show yet, so a human looks (status) and abandons if none."""
+    """THE ONLY PLACE A JOB IS CREATED. For each job: adopt the one that carries the run's label (ys_run) and its k, else upload and create it. A 'launching' mark that finds no job stops everything: a job may exist that the list does not show yet, so a human looks (status) and abandons if none."""
+    require_enabled()      # the gate is here too, not only at the entry points: a direct call cannot upload or launch with the cloud path off
     from huggingface_hub import get_token
     have = {j.labels.get('k'): j for j in api.list_jobs(labels={'ys_run': rec['tag']})}
     for k, job in enumerate(rec['jobs']):
@@ -378,9 +393,17 @@ def launch_jobs(api, work, rec):
         if job.get('launching'): raise LaunchPending(f"job {k} of run {rec['tag']} was being launched and no job with its label is listed: it may exist. Look: python3 pipeline/render/cloud_render.py status --work {work}; if none exists: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
         ensure_uploaded(api, work, rec, k)
         job['launching'] = time.time(); save_run(work, rec)      # BEFORE run_job
-        j = api.run_job(image=IMAGE, command=['python', '-c', JOB_PY], flavor=rec['flavor'], env={'REPO': REPO, 'TAG': rec['tag'], 'JOBK': str(k)}, secrets={'HF_TOKEN': get_token()},
-                        timeout=rec['timeouts'][k], scheduling_timeout=SCHED_TIMEOUT, attempts=ATTEMPTS,
-                        labels={'ys_run': rec['tag'], 'video': rec['video'][:50], 'stage': 'film', 'k': str(k), 'chunks': job['label']})
+        try:
+            j = api.run_job(image=IMAGE, command=['python', '-c', JOB_PY], flavor=rec['flavor'], env={'REPO': REPO, 'TAG': rec['tag'], 'JOBK': str(k)}, secrets={'HF_TOKEN': get_token()},
+                            timeout=rec['timeouts'][k], scheduling_timeout=SCHED_TIMEOUT, attempts=ATTEMPTS,
+                            labels={'ys_run': rec['tag'], 'video': rec['video'][:50], 'stage': 'film', 'k': str(k), 'chunks': job['label']})
+        except Exception as e:
+            if not _refused(e): raise      # any other error may be a lost reply: the mark stays and a human looks
+            job['launching'] = None; job['terminal'] = job['fetched'] = job['actual_written'] = job['abandoned'] = True; job['stage'] = 'NEVER_LAUNCHED'; job['chunk_status'] = {c['key']: 'abandoned' for c in job['chunks']}
+            job['problems'] = [f'the hub refused to create job {k}: {str(e)[:200]}']
+            cost_row(f"{rec['tag']}_{k} ACTUAL (NEVER_LAUNCHED, $0: the hub refused the job at creation)", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
+            if not any(x.get('job_id') for x in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'refused'; rec['closed_at'] = now_utc()
+            save_run(work, rec); raise LaunchRefused(f"the hub refused to create job {k} of run {rec['tag']} ({type(e).__name__}); no job exists and $0 was charged. {str(e)[:300]}")
         job['job_id'] = j.id; job['stage'] = 'SCHEDULING'; job['launched_at'] = now_utc(); save_run(work, rec); print('launched', k, j.id)
     rec['phase'] = 'running'; save_run(work, rec)
 
@@ -404,7 +427,7 @@ def _continue_launch(api, work, rec, launch=True):
     for job in rec['jobs']:
         if job.get('job_id') or job.get('launching') or job['terminal']: continue      # only a job that never began launching can shrink
         keep = [c for c in job['chunks'] if not _cached(work, c)]
-        if len(keep) != len(job['chunks']): job['chunks'] = keep; job['uploaded'] = False; changed = True
+        if len(keep) != len(job['chunks']): job['chunks'] = keep; job['uploaded'] = False; changed = True; job['label'] = hashlib.sha1((rec['video'] + ''.join(c['key'] for c in keep)).encode()).hexdigest()[:12]      # the label follows the chunks the job will film (review 4 row 9)
         if not keep:
             job['terminal'] = job['fetched'] = job['actual_written'] = True; job['stage'] = 'NOT_NEEDED'; job['chunk_status'] = {}
             cost_row(f"{tag}_{job['k']} ACTUAL (NOT_NEEDED: its chunks were filmed already, never launched)", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
@@ -426,10 +449,13 @@ def _continue_launch(api, work, rec, launch=True):
 def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, paras=None, launch=True):
     """create the record and launch every job. Only when there is no open record, except that a record still in its 'launching' phase (a crash in the middle of this same start) is continued.
     -> 3 launched, 0 nothing to film, 1 every missing chunk has failed twice, 2 refused"""
+    require_enabled()      # the gate is here too, not only at the entry points: a direct call cannot upload or launch with the cloud path off
     api = throttled(api); video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); rec = load_run(work)
     if is_open(rec):
         if rec.get('phase') != 'launching': print(f"REFUSED: run {rec['tag']} is still open: wait / fetch / status, or abandon it (python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}); nothing was launched"); return 2
         return _continue_launch(api, work, rec, launch)
+    import fingerprint; _ok, _msg = fingerprint.encoder_state()
+    if not _ok: print(f'REFUSED: {_msg}'); return 2      # cloud chunks are cached under the local key: it must mean the pinned encoder (review 6 row 2)
     pool = todo(video, work, paras)[1] if keep is None else [c for c in keep if not (work / 'chunks' / f"{c['key']}.mp4").exists()]
     blocked = set(repeated_failures(work, [c['key'] for c in pool])); film = [c for c in pool if c['key'] not in blocked]
     if blocked:
@@ -511,7 +537,7 @@ def fetch(api, work):
             job['problems'] = [f"fetch of job {job['job_id']} failed ({type(e).__name__}: {str(e)[:100]}); the next fetch tries again"]; save_run(work, rec); print(job['problems'][0]); continue
         job['problems'] = probs; job['chunk_status'] = {c['key']: ('ok' if (pathlib.Path(work) / 'chunks' / f"{c['key']}.mp4").exists() else 'bad') for c in job['chunks']}
         if bad_keys and not job['noted']:
-            reason = 'env' if any('playwright' in m for m in probs) else 'frames'
+            reason = 'env' if any('render_env.json pins' in m for m in probs) else 'frames'
             for key in bad_keys: note_failure(work, key, reason)
             job['noted'] = True
         job['fetched'] = True; save_run(work, rec)
@@ -657,7 +683,7 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
                 if all(j['terminal'] for j in rec['jobs']):      # nothing is running, so wait_for did not sleep: only a download is failing; back off before the caller asks again
                     gap = rec.get('fetch_gap', 10); rec['fetch_gap'] = min(60, gap * 2); save_run(work, rec); print(f'the download failed; trying again in {gap} s'); _sleep(gap)
                 print(f"still running: python3 pipeline/render/cloud_render.py status --work {work}"); return 3
-            except LaunchPending as e: print(f'STOPPED: {e}'); return 1
+            except (LaunchPending, LaunchRefused) as e: print(f'STOPPED: {e}'); return 1
             except Exception as e:
                 if not _hub_error(e): raise
                 if attempt < HUB_TRIES - 1: print(f'a call to the hub failed ({type(e).__name__}); trying again in {10 * 2 ** attempt} s'); _sleep(10 * 2 ** attempt); continue
@@ -690,31 +716,52 @@ def compare(a, b):
     """-> (psnr dB, ssim) of two videos of the same frames (ffmpeg's psnr and ssim filters; the lowest frame counts, not the mean)."""
     out = {}
     for name, flt in (('psnr', 'psnr=stats_file={f}'), ('ssim', 'ssim=stats_file={f}')):
-        f = tempfile.mktemp(suffix='.log'); subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(a), '-i', str(b), '-lavfi', flt.format(f=f), '-f', 'null', '-'], check=True)
+        fd, f = tempfile.mkstemp(suffix='.log'); os.close(fd)
+        try:
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(a), '-i', str(b), '-lavfi', flt.format(f=f), '-f', 'null', '-'], check=True); lines = open(f).read().splitlines()
+        finally: os.unlink(f)      # the stats file does not stay in /tmp (review 4 row 10)
         vals = []
-        for l in open(f):
+        for l in lines:
             m = re.search(r'psnr_avg:(\S+)' if name == 'psnr' else r'All:(\S+)', l)
             if m: vals.append(float('inf') if m.group(1) == 'inf' else float(m.group(1)))
         out[name] = min(vals) if vals else 0.0
     return out['psnr'], out['ssim']
 
 
-PARITY_PSNR, PARITY_SSIM = 38.0, 0.98
+PARITY_PSNR, PARITY_SSIM = 38.0, 0.98      # FALLBACK bar only (a warning): since the encoder is pinned (shoot.py X264_THREADS, 21 Dec 2026) a cloud chunk must be bit-identical to the local one
 
 
-def parity(video, work, frames=30, para=None, tooling=True, api=None):
-    """film one sample chunk locally and in the cloud with the same shoot.py and page; PSNR >= 38 dB and SSIM >= 0.98 on the worst frame. -> exit code"""
+def frame_hashes(f):
+    """the md5 of every decoded frame (ffmpeg framemd5): two films are identical when these lists are equal"""
+    r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(f), '-f', 'framemd5', '-'], capture_output=True, text=True, check=True)
+    return [l.split(',')[-1].strip() for l in r.stdout.splitlines() if l and not l.startswith('#')]
+
+
+def parity_verdict(identical, psnr, ssim):
+    """-> (exit code, text). Identical frames pass. Anything else fails, even above the old 38 dB / 0.98 bar: that bar is kept only as a fallback WARNING that says how far off the chunk is."""
+    if identical: return 0, 'PASS: every frame of the cloud chunk is bit-identical to the local one'
+    above = psnr >= PARITY_PSNR and ssim >= PARITY_SSIM
+    return 1, f"FAIL: the cloud chunk is NOT bit-identical (the pinned encoder should make it so). WARNING only: it {'is' if above else 'is not'} above the fallback bar {PARITY_PSNR:g} dB / {PARITY_SSIM:g}; look at the thread pin, the ffmpeg and Chromium versions in env_0.json first"
+
+
+def parity(video, work, frames=30, para=None, tooling=True, api=None, start=0):
+    """film one sample chunk locally and in the cloud with the same shoot.py and page; the pinned encoder must make every frame identical (the old 38 dB / 0.98 bar is only a fallback warning). -> exit code"""
     import chunks
     video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); plan = chunks.chunk_plan(work / 'page.html'); i = para if para is not None else len(plan) // 2
-    c = dict(plan[i]); c.update(key=f'parity{i}x{frames}', z=c['a'] + frames, n=frames)
+    c = dict(plan[i]); c.update(key=f'parity{i}x{frames}s{start}', a=c['a'] + start, z=c['a'] + start + frames, n=frames)      # start: frames into the paragraph, to film a busy part and not only its first frames
     loc = work / f'parity_local_{i}.mp4'
     subprocess.run([chunks.render_python(), str(ROOT / 'pipeline/render/engine/shoot.py'), str(work / 'page.html'), str(loc), '--range', str(c['a']), str(c['z'])], check=True, cwd=work)
     (work / 'chunks').mkdir(exist_ok=True); (work / 'chunks' / f"{c['key']}.mp4").unlink(missing_ok=True)
     rc = run(video, work, 1, None, 'cpu-upgrade', tooling=tooling, api=api, keep=[c])
     if rc: return rc
-    cl = work / 'chunks' / f"{c['key']}.mp4"; psnr, ssim = compare(loc, cl); ok = psnr >= PARITY_PSNR and ssim >= PARITY_SSIM
-    print(f"PARITY {'PASS' if ok else 'FAIL'}: paragraph {i}, {frames} frames, worst-frame PSNR {psnr:.2f} dB (>= {PARITY_PSNR:g}), SSIM {ssim:.4f} (>= {PARITY_SSIM:g})")
-    json.dump(dict(paragraph=i, frames=frames, psnr=psnr, ssim=ssim, passed=ok), open(work / 'parity.json', 'w')); return 0 if ok else 1
+    cl = work / 'chunks' / f"{c['key']}.mp4"
+    try:
+        identical = frame_hashes(loc) == frame_hashes(cl); psnr, ssim = compare(loc, cl)
+        import hashlib as _h; sha_l, sha_c = (_h.sha256(f.read_bytes()).hexdigest() for f in (loc, cl))
+    finally: cl.unlink(missing_ok=True); loc.unlink(missing_ok=True)      # the sample chunk must not stay in the cache or the work folder (review 4 row 10)
+    code, text = parity_verdict(identical, psnr, ssim)
+    print(f"PARITY {text}: paragraph {i} from frame +{start}, {frames} frames, worst-frame PSNR {psnr:.2f} dB, SSIM {ssim:.6f}, frame hashes {'equal' if identical else 'DIFFER'}; files {'BYTE-IDENTICAL' if sha_l == sha_c else 'differ'} (sha256 local {sha_l[:16]}, cloud {sha_c[:16]})")
+    json.dump(dict(paragraph=i, start=start, frames=frames, psnr=psnr, ssim=ssim, identical=identical, sha256_local=sha_l, sha256_cloud=sha_c, bytes_identical=sha_l == sha_c, passed=code == 0), open(work / 'parity.json', 'w')); return code
 
 
 if __name__ == '__main__':

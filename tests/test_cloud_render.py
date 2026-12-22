@@ -1,4 +1,4 @@
-"""cloud_render.py v2 (minimal, one run record) with a fake Hugging Face API: only the needed pictures are sent, the intent and an ESTIMATE row are written BEFORE launch, no second start while a record is open,
+"""cloud_render.py v2 (minimal, one run record) with a fake Hugging Face API (PILOT_LESSONS 208): only the needed pictures are sent, the intent and an ESTIMATE row are written BEFORE launch, no second start while a record is open,
 wait never launches, fetch verifies, abandon is the only way out of an unknown stage, nothing relaunches by itself, a chunk that failed twice for the same reason is refused.
 Run: python3 tests/test_cloud_render.py"""
 import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
@@ -52,10 +52,11 @@ class FakeApi:
     def fetch_job_logs(self, **k): return ['boom']
     def cancel_job(self, *, job_id): self.cancelled.append(job_id); self.canceled_ids.add(job_id)
 
-def make_tar(chunk_list, bad_keys=(), env='1.66.1'):
+def make_tar(chunk_list, bad_keys=(), env='1.66.1', ffmpeg=None, x264=None):
     d = pathlib.Path(tempfile.mkdtemp()); (d / 'out').mkdir()
     for c in chunk_list: mp4(d / 'out' / f"{c['key']}.mp4", c['n'] - 5 if c['key'] in bad_keys else c['n'])
-    if env: (d / 'out/env.json').write_text(json.dumps({'playwright': env}))
+    pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
+    if env: (d / 'out/env.json').write_text(json.dumps({'playwright': env, 'ffmpeg': ffmpeg or pins['ffmpeg_version'] + ' Copyright (c) 2000-2023 the FFmpeg developers', 'x264': x264 or pins['x264']}))
     tf = d / 'c.tar'
     with tarfile.open(tf, 'w') as t: t.add(d / 'out', arcname='out')
     return str(tf)
@@ -234,6 +235,23 @@ def test_timeouts_and_split():
 
 def test_production_job_script_is_valid_python():
     import ast; ast.parse(C.JOB_PY); assert 'cloud/%s/' in C.JOB_PY and 'env.json' in C.JOB_PY and 'result.json' in C.JOB_PY
+
+def test_start_and_launch_jobs_refuse_by_themselves_with_the_cloud_path_off():
+    """the two functions that upload and create jobs are gated themselves: a direct call with the switch unset (or not exactly 1) touches neither the hub nor the work folder"""
+    class Untouchable:
+        def __getattr__(self, n): raise AssertionError('the hub was touched: ' + n)
+    w, v = make_page(); before = sorted(p.name for p in w.iterdir()); old = os.environ.pop('YS_CLOUD_EXPERIMENTAL', None); rows = len(ROWS)
+    try:
+        for val in (None, '', '0', 'true'):
+            if val is not None: os.environ['YS_CLOUD_EXPERIMENTAL'] = val
+            for name, call in (('start', lambda: C.start(Untouchable(), v, w, 2, 'cpu-upgrade')), ('launch_jobs', lambda: C.launch_jobs(Untouchable(), w, dict(tag='t', jobs=[])))):
+                try: call(); raise AssertionError(f'{name} ran with YS_CLOUD_EXPERIMENTAL={val!r}')
+                except SystemExit as e: assert 'cloud path disabled' in str(e), (name, val, e)
+        assert sorted(p.name for p in w.iterdir()) == before and len(ROWS) == rows, 'nothing is written'
+    finally:
+        os.environ.pop('YS_CLOUD_EXPERIMENTAL', None)
+        if old is not None: os.environ['YS_CLOUD_EXPERIMENTAL'] = old
+
 
 if __name__ == '__main__':
     fails = []

@@ -279,7 +279,7 @@ Rules: 347. Left out on purpose: 9. Could not place: 7.
 - **PL171** The disk filled during a long ship ... [test_ship_fast] -> PL:PL171 +1
 - **PL201** ETAs were guessed ("about 50 minutes") with ... [stagetime] -> PL:PL201 +1
 - **PL205** Pages loaded Anton and Inter from Google ... [test_no_external_fonts] -> PL:PL205 +1
-- **PL208** The first cloud render died at once ... [no check] -> PL:PL208 +1
+- **PL208** The first cloud render died at once ... [test_cloud_render] -> PL:PL208 +1
 - **PL209** No way to choose where chunks are ... [test_render_path_switch] -> PL:PL209 +1
 - **PL210** A glyph missing from the bundled fonts ... [test_no_external_fonts] -> PL:PL210 +1
 - **PL211** ship.sh printed "pending" after the PR had ... [test_ship_status] -> PL:PL211 +1
