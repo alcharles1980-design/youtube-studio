@@ -600,7 +600,7 @@ def test_V6_row1_the_ffmpeg_version_is_compared_exactly_not_by_prefix():
 def test_V6_row2_the_local_ffmpeg_and_x264_are_checked_against_the_pin_and_key_the_chunks():
     import fingerprint as F, contextlib as cl
     w, v = T.make_page()
-    ok, _ = F.encoder_state(); assert ok and F.encoder_key() == 'pinned', 'this machine must match the pin (render_env.json)'
+    ok, _ = F.encoder_state(); assert ok and F.encoder_key() == 'pinned', 'the stubbed pins (test_cloud_render) count as the pinned encoder'
     pinned_key = F.inputs_digest(w); old_ff, old_x, old_w = list(F._FF), list(F._X264), list(F._WARNED)
     try:
         F._X264[:] = ['core 165 r3200']; F._WARNED.clear(); err = io.StringIO()
@@ -615,6 +615,21 @@ def test_V6_row2_the_local_ffmpeg_and_x264_are_checked_against_the_pin_and_key_t
         assert rc == 2 and not api.launched and _rec(w) is None
     finally: F._FF[:] = old_ff; F._X264[:] = old_x; F._WARNED[:] = old_w
     assert F.inputs_digest(w) == pinned_key and F.encoder_key() == 'pinned'
+
+
+def test_V6_row2_stand_in_an_ffmpeg_of_another_build_on_PATH_is_read_and_the_cloud_path_refuses_to_start():
+    """no stub here: the caches are emptied and the version is read from a real `ffmpeg` found on PATH, a stand-in that reports another build and hands everything else to the real one"""
+    import fingerprint as F, contextlib as cl, shutil, shlex
+    real = shutil.which('ffmpeg'); assert real, 'ffmpeg is needed to film the test clips'
+    d = pathlib.Path(tempfile.mkdtemp()); shim = d / 'ffmpeg'
+    shim.write_text('#!/bin/sh\nif [ "$1" = "-version" ]; then echo "ffmpeg version 6.1.1-3ubuntu5.1 stand-in"; exit 0; fi\nexec %s "$@"\n' % shlex.quote(real)); shim.chmod(0o755)
+    w, v = T.make_page(); api = HubApi(); old_ff, old_x, old_w, old_path = list(F._FF), list(F._X264), list(F._WARNED), os.environ['PATH']
+    try:
+        os.environ['PATH'] = str(d) + os.pathsep + old_path; F._FF.clear(); F._X264.clear(); F._WARNED.clear()
+        with cl.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()) as out: rc = _start(w, v, api, n=1)
+        assert F._FF == ['ffmpeg version 6.1.1-3ubuntu5.1 stand-in'], F._FF
+        assert rc == 2 and 'REFUSED' in out.getvalue() and '6.1.1-3ubuntu5.1' in out.getvalue() and not api.launched and not api.uploads and _rec(w) is None, (rc, out.getvalue()[-300:])
+    finally: os.environ['PATH'] = old_path; F._FF[:] = old_ff; F._X264[:] = old_x; F._WARNED[:] = old_w
 
 
 if __name__ == '__main__':

@@ -9,7 +9,12 @@ os.environ['YS_CLOUD_EXPERIMENTAL'] = '1'      # the cloud path is switched off 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'
 sys.path.insert(0, str(ROOT / 'pipeline/render')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
-import cloud_render as C, chunks, fonts
+import cloud_render as C, chunks, fonts, fingerprint as F
+
+# These tests use a fake hub, so they must not depend on the ffmpeg / x264 build of the machine that runs them (GitHub's runner installs whatever apt ships): the once-per-process cache of
+# the local build is filled with the pins, so start() sees a pinned encoder everywhere. The real refusal is tested with a stand-in ffmpeg on PATH in test_cloud_regressions.py (test_V6_row2_stand_in).
+PINS = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
+F._FF[:] = [PINS['ffmpeg_version'] + ' (stubbed by the test)']; F._X264[:] = [PINS['x264']]
 
 ROWS = []
 VT = [0.0]; SLEPT = []      # a virtual clock: nothing in a test really sleeps, and the sleeps are counted
