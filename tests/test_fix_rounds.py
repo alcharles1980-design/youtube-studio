@@ -16,7 +16,7 @@ def scenario(script_text):
         def fr(*a):
             r = subprocess.run([sys.executable, str(d / 'scripts/fix_rounds.py'), *a], cwd=d, capture_output=True, text=True, timeout=60); return r.returncode, r.stdout + r.stderr
         def commit(path, msg):
-            (d / path).write_text(msg); g('add', '-A'); g('commit', '-qm', msg)
+            (d / path).parent.mkdir(exist_ok=True); (d / path).write_text(msg); g('add', '-A'); g('commit', '-qm', msg)
         g('init', '-q', '-b', 'main'); g('add', '-A'); g('commit', '-qm', 'base'); base = g('rev-parse', 'HEAD'); g('switch', '-q', '-c', 'work')
         rep = d / 'r1.md'; rep.write_text('Area: alpha\n\n| # | Issue | Label |\n|---|---|---|\n| F1 | boom | REAL |\n| 2 | nit | cosmetic |\n')
         assert fr('log', '--report', str(rep))[0] == 0
@@ -29,7 +29,7 @@ def scenario(script_text):
         rc, out = fr('check', '--base', base); assert rc == 1 and 'FROZEN' in out, 'two failed fix rounds freeze the area: ' + out
         fr('log', '--area', 'alpha', '--real', '0', '--source', 'r4'); rc, out = fr('check', '--base', base); assert rc == 1, 'a clean review never thaws a frozen area: ' + out
         # another area goes on
-        g('switch', '-q', '-c', 'other', base); g('checkout', '-q', 'work', '--', 'ops/fix_rounds.csv'); g('commit', '-qm', 'log'); base2 = g('rev-parse', 'HEAD'); commit('b/y', 'beta work')
+        g('add', '-A'); g('commit', '-qm', 'log rows'); g('switch', '-q', '-c', 'other', base); g('checkout', '-q', 'work', '--', 'ops/fix_rounds.csv'); g('commit', '-qm', 'log'); base2 = g('rev-parse', 'HEAD'); commit('b/y', 'beta work')
         rc, out = fr('check', '--base', base2); assert rc == 0, 'only the frozen area is frozen: ' + out
         commit('b/z', 'trailer\n\nArea: alpha'); rc, out = fr('check', '--base', base2); assert rc == 1, 'an Area: trailer counts as a patch: ' + out
         g('reset', '-q', '--hard', 'HEAD~1'); commit('b/y', 'x\n\nFixes: NEVER-LOGGED'); rc, out = fr('check', '--base', base2); assert rc == 1 and 'NEVER-LOGGED' in out, 'an unlogged finding is refused: ' + out
@@ -39,7 +39,7 @@ def scenario(script_text):
         g('switch', '-q', 'work')
         # redesign: not without a review, not with a stale one, yes with a matching one
         assert fr('redesign', 'alpha')[0] == 1, 'no spec'
-        (d / 'docs/redesign/alpha.md').write_text('new design'); assert fr('redesign', 'alpha')[0] == 1, 'spec without review'
+        (d / "docs/redesign").mkdir(parents=True, exist_ok=True); (d / 'docs/redesign/alpha.md').write_text('new design'); assert fr('redesign', 'alpha')[0] == 1, 'spec without review'
         sha = fr('spec-sha', 'alpha')[1].strip()
         (d / 'docs/redesign/alpha.review.md').write_text(f'Reviewer: r\nSpec sha256: {sha}\nRedesign verdict: REJECT\n'); assert fr('redesign', 'alpha')[0] == 1, 'rejected'
         (d / 'docs/redesign/alpha.review.md').write_text(f'Reviewer: r\nSpec sha256: {"0" * 64}\nRedesign verdict: APPROVE\n'); assert fr('redesign', 'alpha')[0] == 1, 'approval of another text'
