@@ -6,7 +6,7 @@ Branch: ops/quality-system
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- fresh review of branch ops/quality-system, then bash scripts/ship.sh "Quality system phase 1" --checks-changed "tests/check_repo.py: adds the heavy-job lock and a per-test temp cap; no check removed"
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -24,7 +24,7 @@ Status: building
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: world class automated content production system (master plan)
 Current task: quality system phase 1: two-round stop, fail-first tests, evidence-only status, heavy-job lock
-Status: building
-Next step: <the exact next command>
+Status: built; waiting for review and ship
+Next step: fresh review of branch ops/quality-system, then bash scripts/ship.sh "Quality system phase 1" --checks-changed "tests/check_repo.py: adds the heavy-job lock and a per-test temp cap; no check removed"
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
