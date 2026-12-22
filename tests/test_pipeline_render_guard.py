@@ -47,12 +47,12 @@ with tempfile.TemporaryDirectory() as d:
     # 4. film_chunk: a unique temp name per process, and only an exact frame count is cached
     cache = d / 'chunks'; cache.mkdir(); c = dict(i=3, key='k' * 20, a=0, z=30, n=30); seen = []
     def shoot(page, out, a, z): seen.append(str(out)); pathlib.Path(out).write_bytes(b'x')
-    try: chunks.film_chunk('page.html', cache, c, shoot=shoot, count=lambda f: 0); ok = False
+    try: chunks.film_chunk('page.html', cache, c, shoot=shoot, count=lambda f: 0, check=lambda f: None); ok = False
     except RuntimeError as e: ok = 'filmed 0 frames' in str(e)
     expect(ok, 'a chunk with 0 frames was not refused')
     expect(not (cache / f"{c['key']}.mp4").exists() and not list(cache.glob('*.part.mp4')), f'a refused chunk left files: {list(cache.iterdir())}')
     expect(seen and str(os.getpid()) in pathlib.Path(seen[0]).name and pathlib.Path(seen[0]).name != f"{c['key']}.mp4", f'the chunk was not filmed to a temp name unique to the process: {seen}')
-    f = chunks.film_chunk('page.html', cache, c, shoot=shoot, count=lambda f: 30)
+    f = chunks.film_chunk('page.html', cache, c, shoot=shoot, count=lambda f: 30, check=lambda f: None)
     expect(f == cache / f"{c['key']}.mp4" and f.exists(), 'a chunk with the right frame count was not cached under its key')
     # 5. fit() refuses (and deletes) a cached chunk with 0 frames instead of padding nothing into a paragraph
     bad = cache / 'broken.mp4'; bad.write_bytes(b'')

@@ -39,6 +39,22 @@ def test_strict_check_that_crashes_fails():
 def test_two_tuple_checks_are_read():
     ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('V', lambda v: ([], ['w']))]); assert 'WARN' in lines[0]
 
+def test_r19_checks_use_the_r19_scope_not_r18():
+    """SpaceX v4: R18 strict, R19 not strict. A NEARCOPY / SCENES / COUNT finding must WARN; a UNIQUE (R18) finding must still FAIL; a strict R19 video still FAILs on R19 checks."""
+    old = imagery_plan.r18_video, imagery_plan.r19_video; imagery_plan.r18_video = lambda v: True; imagery_plan.r19_video = lambda v: False
+    try:
+        bad = lambda v: (['x: bad'], [], 'x')
+        ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('NEARCOPY', bad), ('SCENES', bad), ('COUNT', bad)]); assert ok and all('WARN' in l for l in lines[:3]), lines
+        ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('UNIQUE', bad)]); assert not ok and 'FAIL' in lines[0], lines
+        imagery_plan.r19_video = lambda v: True
+        ok, lines = plan_gate.gate('content/zz-fixture', run_checks=[('NEARCOPY', bad)]); assert not ok and 'FAIL' in lines[0], lines
+    finally: imagery_plan.r18_video, imagery_plan.r19_video = old
+    assert imagery_plan.r19_video('content/2026-12-17-spacex-filings-story') is False
+
+def test_image_path_finds_archive_pictures():
+    d = pathlib.Path(tempfile.mkdtemp()); (d / 'visuals/archive').mkdir(parents=True); (d / 'visuals/archive/nasa1.jpg').write_bytes(b'x')
+    assert imagery_plan.image_path(d, 'nasa1') == d / 'visuals/archive/nasa1.jpg'
+
 def test_pack_copy_links_archive():
     assert plan_gate.archive_link_problem() is None
     d = pathlib.Path(tempfile.mkdtemp()) / 'p.py'; d.write_text("def make_copy(p):\n    (copy / 'visuals/backgrounds').symlink_to(x)\n\ndef run(args):\n    pass\n")

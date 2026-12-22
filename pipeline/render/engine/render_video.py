@@ -37,7 +37,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
 if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--path local|cloud] [--for-albert-review "<reason>"]   (--help for the rest)')
-import render_lock, diskcheck
+import render_lock, diskcheck, media_safe
 _why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
 if _why.startswith('-'): sys.exit(f'RENDER: --for-albert-review needs a reason in words, and "{_why[:40]}" looks like another option (write --for-albert-review "<reason>" and put the other flags after it); nothing was filmed')   # 17 Dec 2026 review
 if sys.argv[1:2] == ['--stop']:
@@ -158,21 +158,26 @@ else:
     assert all(p.wait() == 0 for p in procs), 'body render failed'
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
 _prog('join the hook and the body', 1)
-run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy', work / 'all_v.mp4')
+# 21 Dec 2026: every output below goes through media_safe.make (temp name, checked, then renamed; skipped when already made from the same inputs)
+parts = [pathlib.Path(l.split("'")[1]) for l in (work / 'parts.txt').read_text().splitlines()]
+frames = sum(media_safe.nframes(p) for p in parts)
+media_safe.make(work / 'all_v.mp4', ['-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy'], parts, frames=frames)
 hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
-run('ffmpeg', '-loglevel', 'error', '-y', '-i', hook_wav, '-i', body_wav, '-filter_complex',
-    f'[0:a]aresample=48000,apad,atrim=0:{hd}[h];[1:a]aresample=48000,apad[b];[h][b]concat=n=2:v=0:a=1,atrim=0:{total}[a]', '-map', '[a]', work / 'all_a.wav')
+media_safe.make(work / 'all_a.wav', ['-i', hook_wav, '-i', body_wav, '-filter_complex',
+    f'[0:a]aresample=48000,apad,atrim=0:{hd}[h];[1:a]aresample=48000,apad[b];[h][b]concat=n=2:v=0:a=1,atrim=0:{total}[a]', '-map', '[a]'], [hook_wav, body_wav])
+def mux(name, rate, decode):
+    return media_safe.make(work / name, ['-i', work / 'all_v.mp4', '-i', work / 'all_a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+        '-c:a', 'aac', '-b:a', rate, '-movflags', '+faststart'], [work / 'all_v.mp4', work / 'all_a.wav'], frames=frames, decode=decode)
 if DRAFT:
-    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'all_v.mp4', '-i', work / 'all_a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'draft-720p.mp4')
+    mux('draft-720p.mp4', '128k', True)
     print('DRAFT done (1280x720, a look only, never to be delivered as a cut):', work / 'draft-720p.mp4'); sys.exit(0)
-run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'all_v.mp4', '-i', work / 'all_a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-    '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'master-1080p.mp4')
+master = mux('master-1080p.mp4', '256k', True)      # decoded from end to end BEFORE the copies are made from it
 kbps = int(380 * 8 * 1024 / total) - 200          # keep the upload copy under ~380 MB (chat limit 400 MB)
-run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf', 'hqdn3d=2:2:4:4', '-c:v', 'libx264', '-preset', 'fast',
+media_safe.make(work / 'upload-1080p.mp4', ['-i', master, '-vf', 'hqdn3d=2:2:4:4', '-c:v', 'libx264', '-preset', 'fast',
     '-b:v', f'{min(kbps, 6000)}k', '-maxrate', f'{min(kbps, 6000) * 3 // 2}k', '-bufsize', f'{min(kbps, 6000) * 3}k', '-pix_fmt', 'yuv420p',
-    '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', work / 'upload-1080p.mp4')
-run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'master-1080p.mp4', '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264',
-    '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', work / 'phone-720p.mp4')
+    '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k'], [master], frames=frames)
+media_safe.make(work / 'phone-720p.mp4', ['-i', master, '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264',
+    '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'], [master], frames=frames)
 _prog('copies done; final_check running', 3)
 qa = HERE.parent.parent / 'qa' / 'final_check.py'
 sys.path.insert(0, str(HERE)); import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)

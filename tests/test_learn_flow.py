@@ -19,6 +19,9 @@ try:
     (S / 'learning/processed.txt').write_text('')
     (S / 'learning/RESOLVED.md').write_text('# Resolved\n')
     (S / 'memory/CORRECTIONS.md').write_text('# Corrections\n')
+    # no real inbox rows or gate-log rows: learn.py puts an overdue row's words in Urgent (22 Dec 2026: row i003 names P27), so the date decided the result
+    (S / 'evals/INBOX.md').write_text('# Inbox\n\n| id | date | source | agent | suggestion | flaw ID | seen | status/decision | due |\n|---|---|---|---|---|---|---|---|---|\n')
+    (S / 'evals/gate_log.csv').write_text('date,video,section,agent,rounds,first_pass,escaped,found_by,note\n')
     # a witness file that quotes Albert (a status page); the words wrap over two lines, as they do in the real pages
     (S / 'content/x').mkdir(); (S / 'content/x/status.md').write_text('# status\nAlbert, his words: "The labels are far too small on a phone\n  and the chart is hard to read." more text\n')
     def run(*a, cwd=S, inp=None): return subprocess.run([sys.executable, *a], cwd=cwd, capture_output=True, text=True, timeout=300, input=inp)

@@ -126,7 +126,7 @@
       "stage": "6. Pictures (gates 6-7b)",
       "who": "agent",
       "held": true,
-      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v3-phone-720p...",
+      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 5 file(s) of a later stage exist (media.json previews/full-v3-phone-720p...",
       "command": ""
     }
   ],
@@ -150,10 +150,10 @@
       "off": false
     },
     {
-      "job": "engine pass (ON from 20 Dec 2026, Albert 20:57 ET: \"switch on the overnight engine\")",
+      "job": "engine pass (OFF: PAUSED from 22 Dec 2026 00:03 ET, Albert: \"Pause it\", to avoid clashes with the live session; turn back on after the agent-lease system is built. Was on from 20 Dec 2026, 20:57 ET: \"switch on the overnight engine\")",
       "where": "Claude scheduled task \"Capital Unwrapped overnight engine\" (a fresh session each time, cloud)",
       "when": "23:13, 02:13, 05:13 ET",
-      "off": false
+      "off": true
     },
     {
       "job": "monthly review (OFF: proposed)",

@@ -16,7 +16,7 @@ usage:
 
 REAL (check fails): an answered ask still open; an engine STOP that no open ask lists (the engine's own month, video and work-in-progress brakes are among them: an open
 ask with `stop: "month-budget"` etc. lists them; pm.py keeps no budget numbers of its own); an overdue INBOX row; a branch on origin not merged into main for
-more than 7 days; state.py crashing.  (Thresholds 3 and 7 days: ours, 17 Dec 2026, awaiting Albert.)  WARN: everything else (an ask open over 7 days, a duplicate ask, a blocking ask never
+more than 7 days, unless ops/kept_branches.txt lists it at its current tip with a reason dated within 30 days (then WARN branch-kept); state.py crashing.  (Thresholds 3 and 7 days: ours, 17 Dec 2026, awaiting Albert.)  WARN: everything else (an ask open over 7 days, a duplicate ask, a blocking ask never
 put to Albert, a branch over 3 days old, a work copy with uncommitted files, a status.md that cannot be read, media only on this workspace, engine WARNs, stale generated state, INBOX rows due soon)."""
 import datetime, pathlib, re, subprocess, sys
 
@@ -27,6 +27,7 @@ import engine      # noqa: E402
 
 ASK_STALE_DAYS, BRANCH_WARN_DAYS, BRANCH_REAL_DAYS = 7, 3, 7
 MEDIA_SUFFIX = ('.mp4', '.mov', '.wav', '.mp3')
+COLLAPSE_OVER, COLLAPSE_NAMES = 5, 3      # the phone-short report: more WARNs than this under one code become one line
 
 
 # ------------------------------------------------------------------ pure analysis (plain data in, findings out; the tests feed these fixtures)
@@ -59,11 +60,37 @@ def ask_hygiene(asks, boxes, today):
     return out
 
 
-def branch_age_findings(branches, today=None):
+KEPT_FILE = ROOT / 'ops' / 'kept_branches.txt'
+KEPT_DAYS = 30      # a kept line lapses 30 days after its date: re-date it with a fresh reason, or merge / delete the branch
+
+
+def load_kept(path=None):
+    """ops/kept_branches.txt: `origin/<name> <tip sha> <YYYY-MM-DD> <why it waits>` per line (# = comment). -> {name: (sha, line)}.
+    The "say why it waits" answer for a branch-stale REAL: a listed branch is a WARN while its tip is still the listed commit; any new commit
+    on it makes it count again. Adding a line is a change reviewed like any other (it is on ship's changed-checks list)."""
+    path = path or KEPT_FILE; out = {}
+    if not path.exists(): return out
+    for ln in path.read_text().splitlines():
+        ln = ln.strip()
+        if not ln or ln.startswith('#'): continue
+        parts = ln.split(None, 3)
+        if len(parts) != 4 or not re.fullmatch(r'[0-9a-f]{7,40}', parts[1]): continue
+        try: datetime.date.fromisoformat(parts[2])
+        except ValueError: continue                      # a bad date is not a kept line (and must not crash check / ship)
+        out[parts[0]] = (parts[1], parts[3], parts[2])
+    return out
+
+
+def branch_age_findings(branches, today=None, kept=None, tip=None):
     """branches: [(name, age in days)] on origin and not merged into main. -> [(level, code, text)]."""
     out = []
+    kept = load_kept() if kept is None else kept
+    tip = tip or (lambda n: git('rev-parse', n) or '')
     for name, age in sorted(branches, key=lambda x: -x[1]):
-        if age > BRANCH_REAL_DAYS: out.append(('REAL', 'branch-stale', f"{name}: not merged into main, last commit {age} days ago (merge it, or say why it waits)"))
+        fresh = name in kept and datetime.timedelta(0) <= (today or clock.today()) - datetime.date.fromisoformat(kept[name][2]) <= datetime.timedelta(days=KEPT_DAYS)
+        if age > BRANCH_WARN_DAYS and fresh and (tip(name) or '').strip().startswith(kept[name][0]):
+            out.append(('WARN', 'branch-kept', f"{name}: kept unmerged on purpose ({kept[name][1][:100]}), last commit {age} days ago")); continue
+        if age > BRANCH_REAL_DAYS: out.append(('REAL', 'branch-stale', f"{name}: not merged into main, last commit {age} days ago (merge it, or say why it waits: ops/kept_branches.txt)"))
         elif age > BRANCH_WARN_DAYS: out.append(('WARN', 'branch-old', f"{name}: not merged into main, last commit {age} days ago"))
     return out
 
@@ -214,6 +241,23 @@ def gather(today=None, fetch=False, run=git):
 def day_s(d): return f"{d.day} {engine.MONTHS[d.month - 1].capitalize()}"
 
 
+def risk_lines(f, d):
+    """The report's RISKS section. Every REAL finding has its own line. A WARN code with more than COLLAPSE_OVER findings (ask-stale: one per open ask,
+    all of them past the limit on the same day) is one line: the count, the oldest ask ids (first items for other codes) and where to read them all."""
+    since = {a['id']: a['since'] for a in d.get('asks', []) if a.get('since')}
+    groups = {}
+    for x in f: groups.setdefault(x[:2], []).append(x[2])
+    L = []
+    for (level, code), texts in groups.items():
+        if level == 'REAL' or len(texts) <= COLLAPSE_OVER: L += [f"- {level} {code}: {t}" for t in texts]; continue
+        names = [t.split(':')[0][:60] for t in texts]
+        ask = code.startswith('ask-')
+        if ask: names.sort(key=lambda i: since.get(i, datetime.date.max))
+        L.append(f"- {level} {code}: {len(texts)} items, {'oldest' if ask else 'first'}: {', '.join(names[:COLLAPSE_NAMES])} "
+                 "(all: python3 scripts/pm.py risks" + ("; queue: python3 scripts/state.py show)" if ask else ")"))
+    return L
+
+
 def render_report(d):
     t, s, L = d['today'], d['settings'], []
     f = findings(d)
@@ -244,7 +288,7 @@ def render_report(d):
     L += [f"- {n}: {a}d" for n, a in sorted(d['branches'], key=lambda x: -x[1])] or ['- none']
     if d['branches_note']: L.append('- ' + d['branches_note'])
     L.append("\nRISKS")
-    L += [f"- {a} {b}: {c}" for a, b, c in f] or ['- none']
+    L += risk_lines(f, d) or ['- none']
     return '\n'.join(L)
 
 

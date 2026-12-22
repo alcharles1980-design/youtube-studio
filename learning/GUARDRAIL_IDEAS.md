@@ -34,3 +34,4 @@
 - [ ] 2026-12-19 · plan_holds could skip items drawn under an active cover (tags before cards) -> evals/INBOX.md i185 _(video/spacex-filings-story, unknown)_
 - [ ] 2026-12-21 · pre-commit media check should skip paths whose blob equals origin/main's (merge commits) -> evals/INBOX.md i281 _(structure-study-A, claude-opus-5-5)_
 - [ ] 2026-12-21 · tests/test_structure_reliability.py: every round on record recomputes from its coders' files, pooled = sum, agree --write appends only -> evals/INBOX.md i284 _(structure-study-A, claude-opus-5-5)_
+- [ ] 2026-12-22 · a nightly faked-clock run (+1, +7 days) of pm.py check and the date-driven tests, so a coming date break is seen a week early -> evals/INBOX.md i417 _(ops/main-date-break, unknown)_

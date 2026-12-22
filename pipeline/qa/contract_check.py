@@ -710,6 +710,18 @@ def newest_pack(v):
     return mine.parent if mine else None
 
 
+def check_media_listed(v, add):
+    """MEDIA-LISTED (21 Dec 2026): every file the pages and drawing code load is in visuals/media_manifest.json (pipeline/qa/media_listed.py); videos without a manifest are not judged."""
+    if not (v / 'visuals/media_manifest.json').exists(): return
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import media_listed
+        fails, info = media_listed.run(v)
+    except Exception as e: return add('FAIL', f'MEDIA-LISTED: could not run ({type(e).__name__}: {str(e)[:140]})')
+    for m in fails[:5]: add('FAIL', f'MEDIA-LISTED: {m}'[:230])
+    if len(fails) > 5: add('FAIL', f'MEDIA-LISTED: and {len(fails) - 5} more: python3 pipeline/qa/media_listed.py content/{v.name}')
+    if not fails: add('PASS', info)
+
+
 def check_pace_overlap(v, add):
     """PACE and OVERLAP in the render gate (20 Dec 2026, Albert: the checks must block; PILOT_LESSONS 110, 98), for videos from R17_FROM only.
     PACE: the newest pictures pack of this video carries a 'PACE FAIL' / 'PACE PASS' header line in map.md (pictures_pack.py; the stricter count of pace_check.py): a FAIL blocks, and so does
@@ -1116,7 +1128,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

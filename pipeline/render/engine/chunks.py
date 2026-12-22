@@ -13,6 +13,7 @@ import json, re, sys, os, math, hashlib, pathlib, subprocess, concurrent.futures
 HERE = pathlib.Path(__file__).resolve().parent
 FPS = 30
 import fingerprint
+sys.path.insert(0, str(HERE)); import media_safe
 KEY_VERSION = 'key-v3-content'
 
 def page_data(page):
@@ -67,23 +68,41 @@ def nframes(f):
 def enc(*a):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *map(str, a)], check=True)
 
-def film_chunk(page, cache, c, shoot=None, count=None):
+def film_chunk(page, cache, c, shoot=None, count=None, check=None):
     """Film one chunk into the cache safely (PILOT_LESSONS 70, 16 Dec 2026: two runs wrote the same chunk names and one chunk
     came out with zero frames, which a duration test passed). The film goes to a temp name unique to this process and chunk,
-    its frames are counted, and only a chunk with exactly n frames is renamed to its key; anything else is deleted and fails.
-    shoot(page, out, a, z) and count(file) can be replaced in a test. -> the cache file."""
+    its frames are counted and it is decoded from end to end, and only a clean chunk with exactly n frames is synced and renamed
+    to its key; anything else is deleted and fails. shoot(page, out, a, z), count(file) and check(file) can be replaced in a test.
+    -> the cache file."""
     shoot = shoot or (lambda pg, out, a, z: subprocess.run([render_python(), HERE / 'shoot.py', pg, out, '--range', str(a), str(z)], check=True))
     count = count or nframes
+    check = check or media_safe.decode_problem
     final = pathlib.Path(cache) / f"{c['key']}.mp4"
     tmp = pathlib.Path(cache) / f"{c['key']}.{os.getpid()}.{c['i']}.part.mp4"
     try:
         shoot(page, tmp, c['a'], c['z'])
         have = count(tmp) if tmp.exists() else 0
         if have != c['n']: raise RuntimeError(f"chunk {c['i']}: filmed {have} frames, expected {c['n']}: not cached (film it again)")
-        os.replace(tmp, final)
+        why = check(tmp)
+        if why: raise RuntimeError(f"chunk {c['i']}: {why}: not cached (film it again)")
+        media_safe.commit(tmp, final); media_safe.stamp(final)
     finally:
         if tmp.exists(): tmp.unlink()
     return final
+
+def usable(f, n):
+    """May a cached chunk be reused? A file with no stamp (seeded, from the cloud, or from before 21 Dec 2026) or one that changed since its
+    check is decoded once. A chunk that is damaged or more than 2 frames off (a timing shift is 1) is deleted, so it is filmed again."""
+    f = pathlib.Path(f)
+    if not f.exists(): return False
+    have = None
+    if media_safe.stamped(f): have = nframes(f)
+    why = None if have is not None else media_safe.decode_problem(f)
+    if have is None: have = nframes(f)
+    if not why and abs(have - n) > 2: why = f'{have} frames, the paragraph has {n}'
+    if why:
+        print(f'cached chunk {f.name}: {why}: deleted, filming it again', flush=True); f.unlink(); media_safe.stamp_path(f).unlink(missing_ok=True); return False
+    media_safe.stamp(f); return True
 
 def fit(src, n, dst):
     """Make a cached chunk exactly n frames (a shift of the timings can change a paragraph's length by a frame)."""
@@ -92,9 +111,8 @@ def fit(src, n, dst):
         pathlib.Path(src).unlink(missing_ok=True)
         raise RuntimeError(f'{src}: a cached chunk with 0 frames (deleted): run the render again to film it')
     if have == n: return src
-    enc('-i', src, '-vf', f'tpad=stop_mode=clone:stop={max(0, n - have)},trim=end_frame={n}', '-c:v', 'libx264', '-preset', 'veryfast',
-        '-crf', '18', '-pix_fmt', 'yuv420p', '-r', FPS, dst)
-    return dst
+    return media_safe.make(dst, ['-i', src, '-vf', f'tpad=stop_mode=clone:stop={max(0, n - have)},trim=end_frame={n}', '-c:v', 'libx264', '-preset', 'veryfast',
+                                 '-crf', '18', '-pix_fmt', 'yuv420p', '-r', FPS], [src], frames=n)
 
 def render_python():
     """The python that films, or exit with a clear message (fingerprint.require_render_env): ~/.venvs/render with the playwright pinned in render_env.json. Never a quiet fallback.
@@ -116,8 +134,9 @@ def film_workers(avail_mb=None, peak_mb=None):
 def render(video, work):
     video, work = pathlib.Path(video), pathlib.Path(work)
     cache = work / 'chunks'; cache.mkdir(exist_ok=True)
+    media_safe.sweep(cache); media_safe.sweep(work)
     plan = chunk_plan(work / 'page.html')
-    todo = [c for c in plan if not (cache / f"{c['key']}.mp4").exists()]
+    todo = [c for c in plan if not usable(cache / f"{c['key']}.mp4", c['n'])]
     print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
     if todo and os.environ.get('YS_NO_LOCAL_FILM'): sys.exit(f"chunks: {len(todo)} chunk(s) are still missing after the cloud step and YS_NO_LOCAL_FILM is set (--path cloud): not filming them locally; paragraphs {[c['i'] for c in todo][:12]}")
     def film(c):
@@ -132,7 +151,7 @@ def render(video, work):
         f = fit(cache / f"{c['key']}.mp4", c['n'], work / f"fit_{c['i']:03d}.mp4")
         files.append(f)
     (work / 'chunks.txt').write_text(''.join(f"file '{f}'\n" for f in files))
-    enc('-f', 'concat', '-safe', '0', '-i', work / 'chunks.txt', '-c', 'copy', work / 'body_v.mp4')
+    media_safe.make(work / 'body_v.mp4', ['-f', 'concat', '-safe', '0', '-i', work / 'chunks.txt', '-c', 'copy'], files, frames=sum(c['n'] for c in plan))
     json.dump(dict(plan=plan, filmed=[c['i'] for c in todo]), open(work / 'chunks.json', 'w'), indent=0)
     return work / 'body_v.mp4'
 

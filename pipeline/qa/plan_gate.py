@@ -23,6 +23,9 @@ def _info(video):
     return ([l for l in out if 'FAIL' in l][:5] if r.returncode else []), [], (out[-1] if out else 'INFO: no output')
 
 
+R19_LABELS = ('COUNT', 'NEARCOPY', 'SCENES', 'SHOTS')
+
+
 def checks():
     import unique_images, layout_variety, variety_check, near_copy, scene_similarity, spend_check
     return [('UNIQUE', unique_images.run), ('LAYOUT', layout_variety.run), ('VARIETY', variety_check.run), ('INFO', _info),
@@ -41,6 +44,8 @@ def gate(video, work=None, run_checks=None, real=None):
     video = pathlib.Path(video); real = pathlib.Path(real) if real else video; strict = imagery_plan.r18_video(real) or imagery_plan.r19_video(real); lines, bad = [], False
     t0 = time.time()
     for label, fn in (run_checks if run_checks is not None else checks()):
+        # each check is judged by ITS OWN rule's scope (21 Dec 2026): R19 checks by r19_video, the rest by r18_video (which is also true for any R19 video). One flag for all made SpaceX v4 (R18 strict, R19 not) FAIL on R19 checks.
+        strict = imagery_plan.r19_video(real) if label in R19_LABELS else imagery_plan.r18_video(real)
         try:
             r = fn(real if label == 'SPEND' else video); f, w, i = r if len(r) == 3 else (r[0], r[1], '')
         except Exception as e: f, w, i = ([f'{label}: could not run ({type(e).__name__}: {str(e)[:100]})'] if strict else []), ([] if strict else [f'{label}: could not run ({type(e).__name__}: {str(e)[:100]})']), f'{label}: skipped'      # a strict check that crashes FAILs (review 19)
@@ -49,6 +54,7 @@ def gate(video, work=None, run_checks=None, real=None):
         lines.append(f'{label:9} {verdict} ({len(f)} finding(s)): ' + ((f or w or [i])[0][:170]))
     prob = archive_link_problem() if run_checks is None else None
     if prob: lines.append(f'ARCHIVE-LINK FAIL: {prob}'); bad = True
+    strict = imagery_plan.r18_video(real)
     lines.append(f'PLAN GATE: {"FAIL" if bad else "PASS"} in {time.time() - t0:.1f} s (nothing filmed; {"strict" if strict else "advisory"} scope)')
     return not bad, lines
 
