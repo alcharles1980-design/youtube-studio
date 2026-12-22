@@ -16,6 +16,11 @@ case $RC in
   1) ;;
   *) echo "pre-commit: the secret scan could not run (see above), so this commit is refused."; FAIL=1 ;;
 esac
+# 1a. Parallel agents (21 Dec 2026; docs/AGENTS_PARALLEL.md): while agents are registered, a commit must come from the chat or from the agent that
+# holds this worktree and these files. With nobody registered it does nothing. It reads deletions too, so it sits before the STAGED early exit.
+if [ -f scripts/agents.py ]; then
+  python3 scripts/agents.py hook-commit || { echo "pre-commit: refused by the parallel-agent check (above)."; exit 1; }
+fi
 [ -z "$STAGED" ] && { [ $FAIL = 0 ] && exit 0 || exit 1; }
 # 1b. Live trading endpoint in code (docs may mention it)
 if git diff --cached -U0 -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)tests' ':(exclude).githooks' ':(exclude).claude/hooks' | grep -E '^\+' | grep -Eq '(^|[^-a-z.])api\.alpaca\.markets'; then

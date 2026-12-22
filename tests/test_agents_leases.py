@@ -1,0 +1,228 @@
+"""Parallel agents (Albert, 21 Dec 2026 23:58 ET): registry, one writer per worktree and per path, the git pre-commit check, the orchestrator
+lease and recorded reports (scripts/agents.py). Run: python3 tests/test_agents_leases.py
+Every case runs in a scratch repo with real linked worktrees, so the registry is shared the way it is on this machine."""
+import json, os, pathlib, shutil, subprocess, sys, tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def clean_env(**extra):
+    e = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_', 'AGENTS_'))}
+    e.update(GIT_CONFIG_GLOBAL='/dev/null', GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
+    e.update(extra)
+    return e
+
+def sh(cwd, *cmd, env=None):
+    return subprocess.run(list(cmd), cwd=cwd, env=env or clean_env(), capture_output=True, text=True, timeout=60)
+
+class Box:
+    def __init__(self):
+        self.td = pathlib.Path(tempfile.mkdtemp()).resolve()
+        self.main = self.td / 'main'
+        (self.main / 'scripts').mkdir(parents=True); (self.main / '.githooks').mkdir()
+        for f in ('pre-commit', 'secret_patterns.sh', 'secret_patterns.py', 'secret-patterns.txt'):
+            shutil.copy(ROOT / '.githooks' / f, self.main / '.githooks' / f)
+        os.chmod(self.main / '.githooks/pre-commit', 0o755)
+        if (ROOT / 'scripts/agents.py').exists(): shutil.copy(ROOT / 'scripts/agents.py', self.main / 'scripts/agents.py')
+        (self.main / 'code').mkdir(); (self.main / 'code/a.txt').write_text('1\n'); (self.main / 'code/b.txt').write_text('1\n')
+        for c in (('git', 'init', '-q', '-b', 'main'), ('git', 'config', 'core.hooksPath', '.githooks'), ('git', 'add', '-A'), ('git', 'commit', '-qm', 'base', '--no-verify')):
+            r = sh(self.main, *c); assert r.returncode == 0, r.stderr
+        self.wa = self.wt('wa'); self.wb = self.wt('wb')
+
+    def wt(self, name):
+        d = self.td / name
+        r = sh(self.main, 'git', 'worktree', 'add', '-q', '-b', name, str(d)); assert r.returncode == 0, r.stderr
+        return d
+
+    def agents(self, *a, cwd=None, **env):
+        return sh(cwd or self.main, sys.executable, str(self.main / 'scripts/agents.py'), *a, env=clean_env(**env))
+
+    def commit(self, wt, path, agent=None, delete=False):
+        f = wt / path
+        if delete: f.unlink()
+        else:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text((f.read_text() if f.exists() else '') + 'x\n')
+        sh(wt, 'git', 'add', '-A')
+        r = sh(wt, 'git', 'commit', '-qm', 'c', env=clean_env(**({'AGENT_ID': agent} if agent else {})))
+        if r.returncode: sh(wt, 'git', 'reset', '-q', '--hard', 'HEAD'); sh(wt, 'git', 'clean', '-qfd')
+        return r
+
+    def reg(self):
+        return self.main / '.git/agents/agents_live.json'
+
+    def age(self, who, minutes=999, boot=None):
+        d = json.loads(self.reg().read_text())
+        rows = [d['agents'].get(who)] + ([d['lead']] if d.get('lead') and d['lead']['id'] == who else [])
+        for row in rows:
+            if not row: continue
+            row['heartbeat'] -= minutes * 60
+            if boot: row['boot'] = boot
+        self.reg().write_text(json.dumps(d))
+
+    def close(self):
+        shutil.rmtree(self.td, ignore_errors=True)
+
+def ok_(r, msg=''):
+    assert r.returncode == 0, f'{msg} exit {r.returncode}: {r.stdout}{r.stderr}'
+    return r
+
+def no_(r, *needles, msg=''):
+    assert r.returncode != 0, f'{msg} should have been refused: {r.stdout}{r.stderr}'
+    out = r.stdout + r.stderr
+    for n in needles: assert n in out, f'{msg} refusal does not say {n!r}: {out}'
+    return r
+
+# ---- registry ----
+def test_register_list_heartbeat_done(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--parent', 'sess-9', '--worktree', str(b.wa), '--area', 'code/a.txt'))
+    out = ok_(b.agents('list')).stdout
+    for n in ('b1', 'builder', 'sess-9', 'wa', 'code/a.txt', 'LIVE'): assert n in out, (n, out)
+    b.age('b1'); assert 'STALE' in ok_(b.agents('list')).stdout
+    ok_(b.agents('heartbeat', 'b1')); assert 'LIVE' in ok_(b.agents('list')).stdout
+    ok_(b.agents('done', 'b1')); assert 'b1' not in ok_(b.agents('list')).stdout
+    assert 'b1' in ok_(b.agents('list', '--all')).stdout
+    no_(b.agents('heartbeat', 'b1'), 'done')
+    no_(b.agents('heartbeat', 'nobody'), 'not registered')
+    assert sh(b.main, 'git', 'status', '--porcelain').stdout == '', 'the registry must never be a tracked or untracked repo file'
+
+def test_one_writer_per_worktree_and_no_duplicate_id(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    no_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wa)), 'b1', 'worktree')
+    no_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wb)), 'b1')
+    ok_(b.agents('register', 'r1', '--role', 'reviewer', '--worktree', str(b.wa), '--read-only'))
+    no_(b.agents('register', 'main', '--role', 'builder', '--worktree', str(b.wb)), 'reserved')
+
+def test_concurrent_register_one_wins(b):
+    ps = [subprocess.Popen([sys.executable, str(b.main / 'scripts/agents.py'), 'register', f'c{i}', '--role', 'builder', '--worktree', str(b.wa)],
+                           cwd=b.main, env=clean_env(), stdout=subprocess.PIPE, stderr=subprocess.PIPE) for i in range(6)]
+    codes = []
+    for p in ps: p.communicate(timeout=60); codes.append(p.returncode)
+    assert codes.count(0) == 1, codes
+
+def test_overlapping_leases_refused_released_and_expired(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    ok_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wb)))
+    ok_(b.agents('lease', 'b1', 'pipeline/qa', 'scripts/*.sh'))
+    for p in ('pipeline/qa/x.py', 'pipeline', 'pipeline/qa/', './pipeline/qa', 'scripts/ship.sh', 'scripts', '.', 'scripts/s*'):
+        no_(b.agents('lease', 'b2', p), 'b1', msg=p)
+    ok_(b.agents('lease', 'b2', 'pipeline/render', 'scripts/a.py', 'pipeline/qa2'))
+    no_(b.agents('lease', 'b2', '../x'), 'repo-relative')
+    ok_(b.agents('release', 'b1', 'pipeline/qa')); ok_(b.agents('lease', 'b2', 'pipeline/qa'))
+    ok_(b.agents('release', 'b2', 'pipeline/qa'))
+    ok_(b.agents('lease', 'b1', 'docs'))
+    b.age('b1'); ok_(b.agents('lease', 'b2', 'docs'), 'a stale lease expires')
+    no_(b.agents('heartbeat', 'b1'), 'b2', msg='the expired agent must not silently come back over the new holder')
+    ok_(b.agents('done', 'b2')); ok_(b.agents('heartbeat', 'b1'))
+
+def test_reboot_makes_agents_stale(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    b.age('b1', minutes=0, boot='an-earlier-boot')
+    assert 'STALE' in ok_(b.agents('list')).stdout
+    ok_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wa)))
+
+# ---- the pre-commit hook ----
+def test_no_registry_and_no_agents_is_current_behaviour(b):
+    ok_(b.commit(b.wa, 'code/a.txt'))
+    ok_(b.commit(b.wa, 'code/a.txt', agent='whoever'), 'no registry at all')
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa))); ok_(b.agents('done', 'b1'))
+    ok_(b.commit(b.wb, 'code/a.txt'), 'nobody live')
+
+def test_stray_commit_in_another_worktree_refused(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    ok_(b.commit(b.wa, 'code/a.txt', agent='b1'))
+    no_(b.commit(b.wb, 'code/a.txt', agent='b1'), 'b1', str(b.wa), msg='stray into another worktree')
+    no_(b.commit(b.main, 'code/a.txt', agent='b1'), 'b1', msg='stray into the main checkout (21 Dec)')
+    no_(b.commit(b.wa, 'code/a.txt'), 'AGENT_ID', msg='no name while agents run')
+    no_(b.commit(b.main, 'code/a.txt'), 'AGENT_ID', msg='no name in an unleased folder while agents run')
+    no_(b.commit(b.wa, 'code/a.txt', agent='ghost'), 'ghost')
+    ok_(b.commit(b.main, 'code/a.txt', agent='main'))
+    ok_(b.commit(b.wa, 'code/a.txt', agent='main'))
+    ok_(b.agents('register', 'r1', '--role', 'reviewer', '--worktree', str(b.wb), '--read-only'))
+    no_(b.commit(b.wb, 'code/a.txt', agent='r1'), 'read-only')
+    ok_(b.agents('done', 'b1'))
+    no_(b.commit(b.wa, 'code/a.txt', agent='b1'), 'done')
+
+def test_commit_respects_path_leases(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa), '--area', 'code/a.txt'))
+    ok_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wb)))
+    ok_(b.commit(b.wa, 'code/a.txt', agent='b1'))
+    no_(b.commit(b.wa, 'code/b.txt', agent='b1'), 'code/b.txt', 'outside')
+    no_(b.commit(b.wa, 'code/b.txt', agent='b1', delete=True), 'code/b.txt', msg='a delete is a write')
+    ok_(b.commit(b.wa, 'sessions/active/wa.md', agent='b1'), 'record pages are always allowed')
+    no_(b.commit(b.wb, 'code/a.txt', agent='b2'), 'code/a.txt', 'b1')
+    ok_(b.commit(b.wb, 'code/b.txt', agent='b2'))
+
+def test_stale_agent_commit_revives_unless_taken(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    b.age('b1'); ok_(b.commit(b.wa, 'code/a.txt', agent='b1'))
+    assert 'LIVE' in ok_(b.agents('list')).stdout, 'a commit counts as a heartbeat'
+    b.age('b1'); ok_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wa)))
+    no_(b.commit(b.wa, 'code/a.txt', agent='b1'), 'b2')
+
+def test_broken_registry_fails_closed(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    b.reg().write_text('{not json')
+    no_(b.commit(b.wb, 'code/a.txt'), 'agents_live.json')
+
+# ---- the orchestrator lease ----
+def test_one_orchestrator(b):
+    ok_(b.agents('lead', '--check', cwd=b.wa, AGENT_ID='engine'), 'free')
+    ok_(b.agents('lead', 'main'))
+    ok_(b.agents('lead', 'main'), 'taking it again is a heartbeat')
+    r = b.agents('lead', 'engine'); no_(r, 'main'); assert r.returncode == 3, r.returncode
+    assert b.agents('lead', '--check', AGENT_ID='engine').returncode == 3
+    ok_(b.agents('lead', '--check', AGENT_ID='main'))
+    b.age('main'); ok_(b.agents('lead', 'engine'), 'a stale lease is taken over')
+    no_(b.commit(b.main, 'code/a.txt', agent='main'), 'engine', msg='the chat lost the lease to a live actor')
+    ok_(b.commit(b.main, 'code/a.txt', agent='engine'))
+    no_(b.agents('heartbeat', 'main'), 'engine')
+    ok_(b.agents('done', 'engine')); ok_(b.agents('lead', 'main'))
+    no_(b.commit(b.main, 'code/a.txt'), 'AGENT_ID=main')
+
+# ---- recorded reports ----
+def test_reports_and_evidence(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    rep = b.td / 'report.md'; rep.write_text('claims\n')
+    no_(b.agents('report', 'b1', str(b.td / 'missing.md')), 'missing.md')
+    no_(b.agents('report', 'nobody', str(rep)), 'not registered')
+    no_(b.agents('evidence', '--cite', str(rep)), 'not recorded')
+    ok_(b.agents('report', 'b1', str(rep)))
+    out = ok_(b.agents('evidence', 'b1')).stdout
+    head = sh(b.wa, 'git', 'rev-parse', '--short=8', 'HEAD').stdout.strip()
+    for n in (str(rep), head, 'unchanged', 'not verified'): assert n in out, (n, out)
+    ok_(b.agents('evidence', '--cite', str(rep)))
+    rep.write_text('claims, edited\n')
+    assert 'CHANGED' in ok_(b.agents('evidence')).stdout
+    no_(b.agents('evidence', '--cite', str(rep)), 'CHANGED')
+
+def test_re_register_keeps_the_recorded_reports(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    rep = b.td / 'r.md'; rep.write_text('x\n')
+    ok_(b.agents('report', 'b1', str(rep))); ok_(b.agents('done', 'b1'))
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    ok_(b.agents('evidence', '--cite', str(rep)))
+
+def test_a_sub_agent_never_takes_the_orchestrator_lease(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--parent', 'sess', '--worktree', str(b.wa)))
+    no_(b.agents('lead', 'b1'), 'sub-agent')
+    no_(b.agents('lead', AGENT_ID='b1'), 'sub-agent')
+
+def test_check_command(b):
+    ok_(b.agents('check'))
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    ok_(b.agents('check'))
+    shutil.rmtree(b.wa)
+    no_(b.agents('check'), 'b1', 'worktree')
+
+if __name__ == '__main__':
+    bad = 0
+    tests = [(n, f) for n, f in list(globals().items()) if n.startswith('test_') and callable(f)]
+    for n, f in tests:
+        box = None
+        try:
+            box = Box(); f(box); print('ok   ' + n)
+        except Exception as e:
+            bad += 1; print(f'FAIL {n}: {str(e)[:300]}')
+        finally:
+            if box: box.close()
+    print(f'{len(tests) - bad}/{len(tests)} agent lease tests passed'); sys.exit(1 if bad else 0)
