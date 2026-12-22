@@ -17,6 +17,8 @@ import clock
 import imagery_plan as ip
 import _hfjob as hj
 import jobids
+sys.path.insert(0, str(ROOT / 'pipeline/render'))
+from cloud_render import branch_of
 
 STYLE = ("Storybook editorial illustration, ink outlines with flat warm watercolour, newspaper-cartoon style, full-bleed "
          "16:9 frame. No text, no letters, no words, no signs, no logos. ")
@@ -41,7 +43,9 @@ def todo(video, rng):
             if rng[0] <= v.get('p', 0) <= rng[1] and not (bg / f'{i}.jpg').exists()]
 
 
-def costs_row(what, est=None, actual=None, branch='video/spacex-filings-story'):
+def costs_row(what, video, est=None, actual=None):
+    """One row of sessions/costs.csv for `video`: the branch in use (cloud_render.branch_of) and the video's folder name in `what`, so spend(video=) finds it on any branch."""
+    what = f'{what} [{pathlib.Path(video).resolve().name}]'; branch = branch_of(video)
     f = ROOT / 'sessions/costs.csv'
     with f.open('a', newline='') as fh: csv.writer(fh).writerow([clock.now().astimezone(__import__('datetime').timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), branch, 'youtube-studio', 'huggingface', what, est if est is not None else '', actual if actual is not None else '', 'agent within the $3 run limit (Albert 19 Dec 2026)'])
 
@@ -67,13 +71,13 @@ def main(a):
         if not items: print('nothing to make'); return 0
         chunks = [items[k::n] for k in range(n)]; jobs = []
         for k, ch in enumerate(chunks):
-            tag = jobids.new_tag(video.name[11:] or video.name, f'img{k}'); costs_row(f'{tag} ESTIMATE (image + depth batch, {len(ch)} pictures, {flavor}, Z-Image-Turbo + Depth Anything V2 Small; worst ${hj.worst_cost(flavor, timeout)})', est=round(est / n, 2))
+            tag = jobids.new_tag(video.name[11:] or video.name, f'img{k}'); costs_row(f'{tag} ESTIMATE (image + depth batch, {len(ch)} pictures, {flavor}, Z-Image-Turbo + Depth Anything V2 Small; worst ${hj.worst_cost(flavor, timeout)})', video, est=round(est / n, 2))
             jid = hj.launch(tag, {'images': ch, 'depth': [c['id'] for c in ch if c['id'] not in ('p48map',)]}, flavor, timeout); jobs.append((tag, jid, len(ch))); print('launched', tag, jid)
         tags = []
         for tag, jid, cnt in jobs:
             st = hj.wait(jid); stage, mins = hj.minutes(jid); print(tag, st, mins, 'min')
             usd = round((mins or timeout / 60) * hj.PRICE_PER_MIN[flavor], 2)
-            costs_row(f'{tag} ACTUAL ({st}, {mins} min, job {jid})', actual=usd)
+            costs_row(f'{tag} ACTUAL ({st}, {mins} min, job {jid})', video, actual=usd)
             jobs_yaml_add(video, dict(id=tag, kind='image', model='Z-Image-Turbo', hardware=flavor, est_usd=round(est / n, 2), actual_usd=usd, note=f'{cnt} pictures + depth (Depth Anything V2 Small), job {jid}'))
             if st == 'COMPLETED': tags.append(tag)
         a = ['fetch', a[1], ','.join(tags)]

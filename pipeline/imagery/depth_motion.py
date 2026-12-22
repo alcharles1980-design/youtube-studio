@@ -72,9 +72,9 @@ def depth_job(video, files):
     from gpu_images import costs_row, jobs_yaml_add
     video = pathlib.Path(video).resolve(); tag = jobids.new_tag(video.name[11:] or video.name, 'depth')
     inputs = [(video / f, f'jobs/{tag}/in/{pathlib.Path(f).name}') for f in files]
-    costs_row(f'{tag} ESTIMATE (depth maps for {len(files)} archive pictures, cpu-upgrade, Depth Anything V2 Small)', est=0.01)
+    costs_row(f'{tag} ESTIMATE (depth maps for {len(files)} archive pictures, cpu-upgrade, Depth Anything V2 Small)', video, est=0.01)
     jid = hj.launch(tag, {'depth_files': [rp for _, rp in inputs]}, 'cpu-upgrade', 900, inputs); st = hj.wait(jid); stage, mins = hj.minutes(jid)
-    usd = round((mins or 15) * hj.PRICE_PER_MIN['cpu-upgrade'], 3); costs_row(f'{tag} ACTUAL ({st}, {mins} min, job {jid})', actual=usd)
+    usd = round((mins or 15) * hj.PRICE_PER_MIN['cpu-upgrade'], 3); costs_row(f'{tag} ACTUAL ({st}, {mins} min, job {jid})', video, actual=usd)
     jobs_yaml_add(video, dict(id=tag, kind='depth', model='Depth Anything V2 Small', hardware='cpu-upgrade', est_usd=0.01, actual_usd=usd, note=f'{len(files)} archive pictures, job {jid}'))
     if st != 'COMPLETED': raise SystemExit(f'depth job {jid} ended {st}')
     out = hj.fetch(tag, ROOT / 'WORK' / f'gpu_{tag}'); (video / 'visuals/depth').mkdir(exist_ok=True)

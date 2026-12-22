@@ -52,6 +52,33 @@ def test_no_minute_tag_is_left_in_pipeline_or_scripts():
     for name in ('gpu_images.py', 'depth_motion.py'):
         assert 'jobids.new_tag(' in (ROOT / 'pipeline/imagery' / name).read_text() and 'import' in (ROOT / 'pipeline/imagery' / name).read_text()
 
+def test_image_and_depth_rows_name_the_branch_and_video_in_use():
+    # 22 Dec 2026: gpu_images.costs_row wrote 'video/spacex-filings-story' on every row, so another video's pictures counted as SpaceX spend
+    import csv, os, shutil, tempfile, _hfjob as hj, gpu_images as gi, depth_motion as dm
+    root = pathlib.Path(tempfile.mkdtemp()); v = root / 'content/2026-12-22-other-story'; (v / 'visuals/archive').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(); (root / 'sessions').mkdir()
+    (v / 'visuals/image_notes.yaml').write_text('images: {p1a: {p: 1, note: "a crane"}}\n'); (v / 'visuals/archive/a.jpg').write_bytes(b'x')
+    def fetch(tag, dest):
+        out = pathlib.Path(dest) / 'out'
+        for d in ('img', 'depth'): (out / d).mkdir(parents=True, exist_ok=True)
+        return out
+    ids = iter(['6b286b481ba84414f2881673', '6b28876bb24e6835cb5cc832'])
+    fake = dict(launch=lambda *a, **k: next(ids), wait=lambda *a, **k: 'COMPLETED', minutes=lambda j: ('COMPLETED', 2.0), fetch=fetch)
+    old = {k: getattr(hj, k) for k in fake}; old_root, old_env = gi.ROOT, os.environ.get('YS_COST_BRANCH')
+    try:
+        for k, f in fake.items(): setattr(hj, k, f)
+        gi.ROOT = root; os.environ['YS_COST_BRANCH'] = 'fix/some-branch'
+        gi.main(['run', str(v), '--jobs', '1']); dm.depth_job(v, ['visuals/archive/a.jpg'])
+        rows = list(csv.reader(open(root / 'sessions/costs.csv')))
+        assert len(rows) == 4 and {r[1] for r in rows} == {'fix/some-branch'}, [r[1] for r in rows]
+        keys = ['utc', 'branch', 'project', 'service', 'what', 'est_usd', 'actual_usd', 'approved_by']; d = [dict(zip(keys, r)) for r in rows]
+        assert len(S.detail(video=v.name, rows=d)) == 2 and not S.detail(video='2026-12-17-spacex-filings-story', rows=d), [r[4] for r in rows]
+    finally:
+        for k, f in old.items(): setattr(hj, k, f)
+        gi.ROOT = old_root
+        if old_env is None: os.environ.pop('YS_COST_BRANCH', None)
+        else: os.environ['YS_COST_BRANCH'] = old_env
+        shutil.rmtree(root, ignore_errors=True)
+
 def test_tags_unique_in_one_second():
     tags = {jobids.new_tag('spacex-filings-story', 'film') for _ in range(1000)}; assert len(tags) == 1000
 
