@@ -2,7 +2,7 @@
 """One heavy job on the machine at a time, over a disk floor (docs/QUALITY_SYSTEM.md Q12; PILOT_LESSONS 223, 21 Dec 2026).
 
 One lock for every checkout and worktree: /tmp/ys-heavy.lock (YS_HEAVY_LOCK changes it, for tests) holding pid, boot id, process start time and name. A record from another boot, a dead pid or a
-reused pid is stale and cleared. The holder's own children pass (YS_HEAVY_HELD, or the holder is an ancestor). A second job refuses, or waits YS_HEAVY_WAIT seconds.
+reused pid is stale and cleared, unless a process started under it still runs. The holder's own children pass (YS_HEAVY_HELD, or the holder is an ancestor). A second job refuses, or waits YS_HEAVY_WAIT seconds.
 Used by: render_video.py, pictures_pack.py, tests/check_repo.py, tests/test_cloud_states.py (full) and every file that calls run_job (tests/test_heavy_lock.py checks that).
   python3 pipeline/render/engine/heavylock.py show
   from heavylock: acquire(name) (released at exit)   |   with held(name): ..."""
@@ -45,7 +45,19 @@ def read():
 
 def stale(rec):
     s = stat_of(rec['pid'])
-    return rec['boot'] != boot_id() or s is None or s[0] == 'Z' or s[2] != rec['start']
+    if rec['boot'] != boot_id(): return True
+    return (s is None or s[0] == 'Z' or s[2] != rec['start']) and not children_alive(rec)      # a killed holder's work still runs: the lock stays
+
+
+def children_alive(rec):
+    """-> a live process was started under this holder (its token is in the environment), so the heavy work is not over."""
+    needle = f"={token(rec)}\0".encode()
+    for d in pathlib.Path('/proc').iterdir():
+        if not d.name.isdigit() or int(d.name) == os.getpid(): continue
+        try:
+            if any(v.startswith(b'YS_HEAVY_') and v.endswith(needle[:-1]) for v in (d / 'environ').read_bytes().split(b'\0')): return True
+        except OSError: continue
+    return False
 
 
 def ours(rec):
