@@ -16,6 +16,9 @@ LIMIT = int(os.environ.get('FAILFIRST_TEST_LIMIT', '600'))
 class Bad(Exception): pass
 
 
+LOCK = None      # the heavy-lock record when this run holds it: the running test is named in it
+
+
 ENV = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
 
 
@@ -44,6 +47,7 @@ def run_test(tree, rel):
     if os.environ.get('YS_HEAVY_HELD'): env['YS_HEAVY_PARENT'] = os.environ['YS_HEAVY_HELD']      # if this run is SIGKILLed, the lock stays while the test lives
     try:
         p = subprocess.Popen(['bash' if rel.endswith('.sh') else sys.executable, str(f)], cwd=tree, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        if LOCK: heavylock.child(LOCK, p.pid)
         try: rc = p.wait(timeout=LIMIT)
         except subprocess.TimeoutExpired: rc = None
         tempcap.kill(p, tag); p.wait()
@@ -82,7 +86,8 @@ def check(base):
         if fixes: todo.append((sha, fixes))
     if not todo: return 0, []
     if any(heavy(sha) for sha, _ in todo):      # Q12: only then; light fix tests must not stop a ship while a render runs
-        sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; heavylock.acquire('failfirst (a slow fix test)')
+        global LOCK, heavylock
+        sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; LOCK = heavylock.acquire('failfirst (a slow fix test)')
     hold = pathlib.Path(tempfile.mkdtemp(prefix='failfirst-')); tree = hold / 'tree'; bad = []
     try:
         git('worktree', 'add', '-q', '--detach', str(tree), 'HEAD')

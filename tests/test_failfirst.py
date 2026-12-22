@@ -109,8 +109,8 @@ def killed_scenario(script_text, how):
             assert all(map(alive, pids)), 'nothing can run on SIGKILL'
             take = lambda: subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import heavylock; heavylock.acquire("a render", min_gb=0)', str(d / 'pipeline/render/engine')], env=env, capture_output=True, text=True, timeout=30)
             r = take(); assert r.returncode != 0 and 'another heavy job' in r.stdout + r.stderr, 'the lock is not stale while the test lives: ' + r.stdout + r.stderr
-            for pid in pids: os.kill(pid, signal.SIGKILL)
-            time.sleep(0.5); r = take(); assert r.returncode == 0, 'and is free once they are gone: ' + r.stdout + r.stderr
+            os.kill(pids[0], signal.SIGKILL); time.sleep(0.5); assert alive(pids[1])      # the test is dead, its helper is not
+            r = take(); assert r.returncode == 0, 'the lock is free once the recorded child is dead, whatever else lingers: ' + r.stdout + r.stderr
     finally:
         if p and p.poll() is None: p.kill(); p.wait()
         for pid in pids:

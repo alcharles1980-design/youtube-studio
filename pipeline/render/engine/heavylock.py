@@ -50,7 +50,10 @@ def stale(rec):
 
 
 def children_alive(rec):
-    """-> a live process was started under this holder (its token is in the environment), so the heavy work is not over."""
+    """-> the holder's work still runs: the child it recorded (child()), else any live process started under it (its token is in the environment)."""
+    if rec.get('child'):      # one child at a time, named by the holder: its leftovers do not keep the lock once it is dead
+        s = stat_of(rec['child'][0])
+        return bool(s) and s[0] != 'Z' and s[2] == rec['child'][1]
     needle = f"={token(rec)}\0".encode()
     for d in pathlib.Path('/proc').iterdir():
         if not d.name.isdigit() or int(d.name) == os.getpid(): continue
@@ -87,6 +90,15 @@ def _take(name):
         new = dict(pid=os.getpid(), start=stat_of(os.getpid())[2], boot=boot_id(), name=name, since=time.strftime('%Y-%m-%d %H:%M:%S'), lock=str(path()))
         tmp = pathlib.Path(f'{path()}.{os.getpid()}'); tmp.write_text(json.dumps(new)); os.replace(tmp, path())
         return True, new
+
+
+def child(mine, pid):
+    """The holder names the process doing its heavy work: if the holder is killed, the lock is stale once that process is dead."""
+    s = stat_of(pid)
+    if not mine or not s: return
+    with _guard(mine['lock']):
+        mine['child'] = [pid, s[2]]      # in place: release() compares the file with this record
+        tmp = pathlib.Path(f"{mine['lock']}.{os.getpid()}"); tmp.write_text(json.dumps(mine)); os.replace(tmp, mine['lock'])
 
 
 def release(mine):
