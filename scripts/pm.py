@@ -16,7 +16,7 @@ usage:
 
 REAL (check fails): an answered ask still open; an engine STOP that no open ask lists (the engine's own month, video and work-in-progress brakes are among them: an open
 ask with `stop: "month-budget"` etc. lists them; pm.py keeps no budget numbers of its own); an overdue INBOX row; a branch on origin not merged into main for
-more than 7 days; state.py crashing.  (Thresholds 3 and 7 days: ours, 17 Dec 2026, awaiting Albert.)  WARN: everything else (an ask open over 7 days, a duplicate ask, a blocking ask never
+more than 7 days, unless ops/kept_branches.txt lists it at its current tip with a reason dated within 30 days (then WARN branch-kept); state.py crashing.  (Thresholds 3 and 7 days: ours, 17 Dec 2026, awaiting Albert.)  WARN: everything else (an ask open over 7 days, a duplicate ask, a blocking ask never
 put to Albert, a branch over 3 days old, a work copy with uncommitted files, a status.md that cannot be read, media only on this workspace, engine WARNs, stale generated state, INBOX rows due soon)."""
 import datetime, pathlib, re, subprocess, sys
 
@@ -61,6 +61,7 @@ def ask_hygiene(asks, boxes, today):
 
 
 KEPT_FILE = ROOT / 'ops' / 'kept_branches.txt'
+KEPT_DAYS = 30      # a kept line lapses 30 days after its date: re-date it with a fresh reason, or merge / delete the branch
 
 
 def load_kept(path=None):
@@ -73,7 +74,7 @@ def load_kept(path=None):
         ln = ln.strip()
         if not ln or ln.startswith('#'): continue
         parts = ln.split(None, 3)
-        if len(parts) == 4 and re.fullmatch(r'[0-9a-f]{7,40}', parts[1]) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', parts[2]): out[parts[0]] = (parts[1], parts[3])
+        if len(parts) == 4 and re.fullmatch(r'[0-9a-f]{7,40}', parts[1]) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', parts[2]): out[parts[0]] = (parts[1], parts[3], parts[2])
     return out
 
 
@@ -83,7 +84,8 @@ def branch_age_findings(branches, today=None, kept=None, tip=None):
     kept = load_kept() if kept is None else kept
     tip = tip or (lambda n: git('rev-parse', n) or '')
     for name, age in sorted(branches, key=lambda x: -x[1]):
-        if age > BRANCH_WARN_DAYS and name in kept and (tip(name) or '').strip().startswith(kept[name][0]):
+        fresh = name in kept and (today or clock.today()) - datetime.date.fromisoformat(kept[name][2]) <= datetime.timedelta(days=KEPT_DAYS)
+        if age > BRANCH_WARN_DAYS and fresh and (tip(name) or '').strip().startswith(kept[name][0]):
             out.append(('WARN', 'branch-kept', f"{name}: kept unmerged on purpose ({kept[name][1][:100]}), last commit {age} days ago")); continue
         if age > BRANCH_REAL_DAYS: out.append(('REAL', 'branch-stale', f"{name}: not merged into main, last commit {age} days ago (merge it, or say why it waits: ops/kept_branches.txt)"))
         elif age > BRANCH_WARN_DAYS: out.append(('WARN', 'branch-old', f"{name}: not merged into main, last commit {age} days ago"))

@@ -6,7 +6,7 @@ Branch: ops/main-date-break
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- bash scripts/ship.sh "Date-proof checks: report, learn test, inbox re-plan, kept branches" --checks-changed "kept-branch list"
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -24,7 +24,7 @@ Status: building
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: unblock origin/main (date-dependent test failures)
 Current task: fix pm report flood, learn-flow test, 5 overdue inbox rows, paused engine schedule
-Status: building
-Next step: <the exact next command>
+Status: review fixes done, ready to ship
+Next step: bash scripts/ship.sh "Date-proof checks: report, learn test, inbox re-plan, kept branches" --checks-changed "kept-branch list"
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
