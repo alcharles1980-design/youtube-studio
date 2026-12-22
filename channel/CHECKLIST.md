@@ -224,6 +224,10 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 212 -> status is read from files, never inferred (test_status_now)
 - [ ] PILOT_LESSONS 213 -> local films with the pinned playwright (test_chunks_key, test_local_render_smoke)
 - [ ] PILOT_LESSONS 214 -> the cloud path is off unless YS_CLOUD_EXPERIMENTAL=1
+- [ ] PILOT_LESSONS 215 -> log each review by area; a frozen area needs a reviewed redesign (fix_rounds.py, test_fix_rounds)
+- [ ] PILOT_LESSONS 216 -> a fix commit says `Fixes: <id>` and carries a test that failed without it (failfirst.py, test_failfirst)
+- [ ] PILOT_LESSONS 217 -> progress lines are pasted from status_now.py with their evidence (evidence_lint.py, test_evidence_lint)
+- [ ] PILOT_LESSONS 218 -> heavy jobs take the heavy lock; tests stay under the temp cap (heavylock.py, test_heavy_lock)
 - [ ] PILOT_LESSONS 160 -> no headline text clipped by or over its own box or kicker (text_fit)
 - [ ] PILOT_LESSONS 161 -> every new picture loaded before its first frame is filmed (preload in page_tmpl; tests/test_r18_imagery_tools.py)
 - [ ] PILOT_LESSONS 162 -> a parallax far plate has no black holes behind a near object (tests/test_r18_imagery_tools.py)
