@@ -26,7 +26,7 @@ its own note among all the video's notes. No captioner was tried. It catches a p
 (rockets where the note asked for a bowl of coins), not a small extra object. The art-director still reads the pairs.
 
 ## Limits (measured on SpaceX v4's pictures)
-- OCR: finds BONIK, CONRT, I-LET and HAREK (read as WAREK). About one flag in four is not lettering (grass, coin edges);
+- OCR: finds BONIK, CONRT, I-LET and HAREK (read as WAREK). On the last run 4 of 14 flagged pictures were not lettering (grass, windows);
   a word only one pass can read is missed; very small, curved or outlined lettering is missed. Its recall beyond the
   four known words is not measured.
 - Legibility reads the body page, not the hook page, and the words the drawing code writes; `ch_`/`cv_` pictures made by
