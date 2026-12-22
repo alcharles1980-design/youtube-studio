@@ -73,7 +73,7 @@ BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2
 # --- the checks themselves: a branch could change the check so that it always passes ---
 changed_checks() {
   local f out=""
-  for f in .github/workflows/validate.yml scripts/repo_ci.sh tests/check_repo.py; do
+  for f in .github/workflows/validate.yml scripts/repo_ci.sh tests/check_repo.py ops/kept_branches.txt; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   local old new

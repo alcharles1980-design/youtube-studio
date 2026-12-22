@@ -160,6 +160,8 @@ the next allowed step, or stops and reports.
 
 (Dated line, 21 Dec 2026 (render-engineer, for the showrunner): **Hand-over of the SpaceX video to the engine.** Video 2026-12-17-spacex-filings-story (branch video/spacex-filings-story, v4: pace fixes, fact review r16 PASS) is published to main WITHOUT its image history by branch video/spacex-v4-pub; its pictures live on Hugging Face (`content/2026-12-17-spacex-filings-story/visuals/media_manifest.json`; restore with `pipeline/imagery/media_sync.py`). The branch video/spacex-filings-story stays local and is no longer the live copy, so the overnight engine may now touch SpaceX from main: next step the local re-render from the published tree, then `pictures_pack.py` and `scripts/pre_albert.py`; it still never sends to Albert, never uploads, keeps the cloud path off and stays inside the video's $8.50 spend word.)
 
+(Dated line, 22 Dec 2026: **the unattended pass is PAUSED from 22 Dec 2026 00:03 ET** (Albert's answer to whether to pause it while the live session works continuously: "Pause it (Recommended)"). No firing runs, so the lines above saying it is ON are history; it stays off until the agent-lease system is built. Record: `ops/SCHEDULES.md`.)
+
 ## 8. When something is not covered
 Stop and tell Albert (QUALITY_STANDARD: "If a step cannot be done, stop and tell Albert. Do not skip it quietly").
 A new kind of mistake becomes a flaw, a check and a checklist line the same day (`channel/PILOT_LESSONS.md`).

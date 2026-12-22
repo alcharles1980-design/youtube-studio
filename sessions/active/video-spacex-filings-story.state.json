@@ -150,10 +150,10 @@
       "off": false
     },
     {
-      "job": "engine pass (ON from 20 Dec 2026, Albert 20:57 ET: \"switch on the overnight engine\")",
+      "job": "engine pass (OFF: PAUSED from 22 Dec 2026 00:03 ET, Albert: \"Pause it\", to avoid clashes with the live session; turn back on after the agent-lease system is built. Was on from 20 Dec 2026, 20:57 ET: \"switch on the overnight engine\")",
       "where": "Claude scheduled task \"Capital Unwrapped overnight engine\" (a fresh session each time, cloud)",
       "when": "23:13, 02:13, 05:13 ET",
-      "off": false
+      "off": true
     },
     {
       "job": "monthly review (OFF: proposed)",
