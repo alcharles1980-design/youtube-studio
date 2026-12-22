@@ -1,4 +1,4 @@
-"""scripts/fix_rounds.py, review.py save code, approve.py thaw (rule Q4, PILOT_LESSONS 220): runs the real scripts in a scratch repo. After 2 failed fix rounds a patch to that area is refused
+"""scripts/fix_rounds.py, review.py save code, approve.py record --thaw (rule Q4, PILOT_LESSONS 220): runs the real scripts in a scratch repo. After 2 failed fix rounds a patch to that area is refused
 until Albert's recorded word or a reviewed redesign; reviews are logged only by review.py; other areas go on. Mutation check: each guard removed from a copy must make a scenario fail.
 Run: python3 tests/test_fix_rounds.py"""
 import pathlib, shutil, subprocess, sys, tempfile
@@ -92,18 +92,36 @@ def redesign_needs_review(script):
     finally: r.close()
 
 
-def albert_thaws(script):
+def albert_thaws(script, approve=None):
     r = Repo(script)
     try:
+        if approve: (r.d / 'scripts/approve.py').write_text(approve)
         r.freeze(); assert r.fr('thaw', 'alpha')[0] != 0, 'no word of his'
-        rc, out = r.run('approve.py', 'thaw', '--area', 'alpha', '--words', 'carry on with it', '--source', 'memory/DECISIONS.md line 1'); assert rc != 0, 'words that are nowhere are refused: ' + out
-        r.commit('memory/DECISIONS.md', '- Albert: "carry on with it"\n')
-        rc, out = r.run('approve.py', 'thaw', '--area', 'alpha', '--words', 'carry on with it', '--source', 'memory/DECISIONS.md line 1'); assert rc == 0, out
+        ok = 'Even if I dont respond to prompts you have my ok upfront now'; old = 'thaw alpha, you said so last week'
+        r.commit('memory/CORRECTIONS.md', f'- "{ok}"\n- "{old}"\n'); r.base2 = r.g('rev-parse', 'HEAD')
+        r.run('approve.py', 'thaw', '--area', 'alpha', '--words', ok, '--source', 'memory/CORRECTIONS.md line 1'); assert r.fr('thaw', 'alpha')[0] != 0, 'a general ok already in the records never thaws'
+        rec = lambda w: r.run('approve.py', 'record', '--thaw', 'alpha', '--words', w, '--source', 'chat, 22 Dec 2026 09:00 ET')
+        for w, why in ((ok, 'a general ok'), (old, 'a reused quote'), ('yes go ahead and thaw it', 'the area is not named'), ('do not thaw alpha', 'a no')):
+            rc, out = rec(w); assert rc != 0 and r.fr('thaw', 'alpha')[0] != 0, f'{why} is refused: {out}'
+        rc, out = rec('Yes, thaw alpha now'); assert rc == 0, out
         rc, out = r.fr('thaw', 'alpha'); assert rc == 0, out
         r.g('add', '-A'); r.g('commit', '-qm', 'thaw'); r.commit('a/x', 'w'); rc, out = r.check(r.base2); assert rc == 0, 'thawed on his word: ' + out
         assert r.fr('thaw', 'alpha')[0] != 0, 'one word thaws once'
+        rc, out = rec('Yes, thaw alpha now'); assert rc != 0, 'the same words are not recorded twice'
         (r.d / 'memory/APPROVALS.md').write_text('# empty\n'); rc, out = r.check(r.base2); assert rc == 1 and 'no recorded word' in out, 'a thaw row without the ledger row is refused: ' + out
     finally: r.close()
+
+
+APPROVE = (ROOT / 'scripts/approve.py').read_text()
+APPROVE_MUTATIONS = {'old quote accepted': ('if f.is_file() and f\' {said(words)} \'', 'if False and f\' {said(words)} \''), 'area need not be named': ("or f' {said(area)} ' not in w:", ':')}
+
+
+def test_approve_thaw_mutations_are_caught():
+    for name, (old, new) in APPROVE_MUTATIONS.items():
+        assert APPROVE.count(old) == 1, f'mutation "{name}" no longer matches the script'
+        try: albert_thaws(SCRIPT, APPROVE.replace(old, new))
+        except AssertionError: continue
+        raise AssertionError(f'mutation survived: {name}')
 
 
 SCENARIOS = [rounds, only_review_writes, frozen_rules, redesign_needs_review, albert_thaws]

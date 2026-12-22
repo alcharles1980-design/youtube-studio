@@ -4,7 +4,7 @@
   python3 scripts/review.py save code REPORT [--area A]     THE ONLY way a review reaches the log (area from its "Area:" line, REAL rows counted, ids from its table); there is no hand logging
   python3 scripts/fix_rounds.py status                      rounds and freezes per area
   python3 scripts/fix_rounds.py spec-sha A | redesign A     hash of docs/redesign/A.md | thaw A with the reviewed spec (the review saved with review.py save code)
-  python3 scripts/fix_rounds.py thaw A                      thaw A on Albert's recorded word (python3 scripts/approve.py thaw --area A ...)
+  python3 scripts/fix_rounds.py thaw A                      thaw A on Albert's recorded word (python3 scripts/approve.py record --thaw A ...)
   python3 scripts/fix_rounds.py check --base REF            (ship.sh) exit 1 when this branch patches a frozen area, narrows its paths, fixes an unlogged finding, or the log was edited
 
 A failed fix round = a review that still finds REAL after an earlier REAL one in the same area since its last redesign. After 2 of them the area is frozen; other areas go on."""
@@ -145,14 +145,18 @@ def redesign(area):
 def albert_words(area):
     """-> {hash: ledger row} of Albert's recorded yes-words to thaw this area that still hold up under approve.py's own check."""
     import approve
-    return {hashlib.sha256('|'.join(r[k] for k in ('date', 'video', 'box', 'words', 'yn', 'source')).encode()).hexdigest(): r
-            for r in approve.ledger_rows() if r['box'] == f'Thaw fix area {area}' and r['yn'] == 'yes' and approve.row_problem(r) is None}
+    good = {}; seen = set()
+    for r in approve.ledger_rows():      # in ledger order: the same words cannot count twice
+        w = approve.said(r['words']); new = w not in seen; seen.add(w)
+        if new and r['box'] == f'Thaw fix area {area}' and r['yn'] == 'yes' and r['source'].startswith('memory/DECISIONS.md, record --thaw, ') and not approve.thaw_words_problem(r['words'], area) and approve.row_problem(r) is None:
+            good[hashlib.sha256('|'.join(r[k] for k in ('date', 'video', 'box', 'words', 'yn', 'source')).encode()).hexdigest()] = r
+    return good
 
 
 def thaw(area):
     used = {r['sha'] for r in rows() if r['event'] == 'thaw'}
     fresh = [h for h in albert_words(area) if h not in used]
-    if not fresh: raise Bad(f'no unused recorded word of Albert\'s thaws {area}: python3 scripts/approve.py thaw --area {area} --words "<his exact words>" --source "<file line N>"')
+    if not fresh: raise Bad(f'no unused recorded word of Albert\'s thaws {area}: python3 scripts/approve.py record --thaw {area} --words "<his new words, naming the area>" --source "<where and when>"')
     append(date=clock.today().isoformat(), area=area, event='thaw', source='memory/APPROVALS.md', sha=fresh[0])
     print(f'thaw logged: {area} thawed on Albert\'s word')
 
