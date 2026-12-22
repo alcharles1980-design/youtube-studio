@@ -9,7 +9,7 @@ def scenario(script_text):
     d = pathlib.Path(tempfile.mkdtemp())
     try:
         (d / 'scripts').mkdir(); (d / 'ops').mkdir(); (d / 'docs/redesign').mkdir(parents=True); (d / 'a').mkdir(); (d / 'b').mkdir()
-        (d / 'scripts/fix_rounds.py').write_text(script_text)
+        (d / 'scripts/fix_rounds.py').write_text(script_text); shutil.copy(ROOT / 'scripts/clock.py', d / 'scripts/clock.py')
         (d / 'ops/fix_areas.yaml').write_text('alpha: [a/*]\nbeta: [b/*]\n')
         (d / 'ops/fix_rounds.csv').write_text('date,area,event,real,findings,source,spec_sha\n')
         def g(*a): return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.hooksPath=/dev/null', *a], cwd=d, capture_output=True, text=True, check=True).stdout.strip()

@@ -8,8 +8,10 @@
   python3 scripts/fix_rounds.py check --base REF                      (ship.sh) exit 1 when this branch patches a frozen area, fixes an unlogged finding, or removes a log row
 
 A failed fix round = a review that still finds REAL after an earlier REAL one in the same area since its last redesign. After 2 of them the area is frozen; other areas go on."""
-import csv, datetime, fnmatch, hashlib, io, pathlib, re, subprocess, sys
+import csv, fnmatch, hashlib, io, pathlib, re, subprocess, sys
 import yaml
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import clock      # Albert's day
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOG, AREAS, REDESIGN = 'ops/fix_rounds.csv', 'ops/fix_areas.yaml', 'docs/redesign'
@@ -86,7 +88,7 @@ def log(area, real, ids, source):
     if area not in areas(): raise Bad(f'unknown area "{area}": add it to {AREAS} first ({", ".join(areas())})')
     stem = pathlib.Path(source).stem
     ids = [i if not i.isdigit() else f'{stem}#{i}' for i in ids]      # a bare row number is made unique by the report's name
-    append(date=datetime.date.today().isoformat(), area=area, event='review', real=str(real), findings=';'.join(ids), source=source)
+    append(date=clock.today().isoformat(), area=area, event='review', real=str(real), findings=';'.join(ids), source=source)
     n = failed_rounds(rows(), area)
     print(f'logged: {area}, {real} REAL, ids {", ".join(ids) or "-"}; failed fix rounds {n} of {LIMIT}' + (f'. FROZEN: no more patches to {area}; write {REDESIGN}/{area}.md (see {REDESIGN}/README.md)' if n >= LIMIT else ''))
 
@@ -107,7 +109,7 @@ def redesign(area):
     sha = spec_sha(area)
     if not approved(area, sha): raise Bad(f'{REDESIGN}/{area}.review.md must hold "Reviewer: <who>", "Spec sha256: {sha}" and "Redesign verdict: APPROVE"')
     if any(r['event'] == 'redesign' and r['area'] == area and r['spec_sha'] == sha for r in rows()): raise Bad('this spec already thawed the area once: a new freeze needs a new spec')
-    append(date=datetime.date.today().isoformat(), area=area, event='redesign', source=f'{REDESIGN}/{area}.md', spec_sha=sha)
+    append(date=clock.today().isoformat(), area=area, event='redesign', source=f'{REDESIGN}/{area}.md', spec_sha=sha)
     print(f'redesign logged: {area} thawed')
 
 

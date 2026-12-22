@@ -49,6 +49,12 @@ def lock_scenario(src):
 
 def cap_scenario(src):
     m = {}; exec(compile(src, 'tempcap', 'exec'), m)
+    hold = tempfile.mkdtemp(); was = tempfile.tempdir; tempfile.tempdir = hold      # a mutated copy that keeps its folder leaves it here, removed below
+    try: cap_checks(m)
+    finally: tempfile.tempdir = was; shutil.rmtree(hold, ignore_errors=True)
+
+
+def cap_checks(m):
     big = 'import tempfile,time,os\nd=tempfile.mkdtemp(); open(d+"/f","wb").write(os.urandom(8_000_000)); print(d, flush=True); time.sleep(4)'
     t = time.time(); rc, out, peak = m['run']([sys.executable, '-c', big], 30, 2, poll=0.2); assert rc == 'cap' and peak > 2 and time.time() - t < 4, f'over the cap is stopped: {rc} {peak}'
     rc, out, peak = m['run']([sys.executable, '-c', 'import tempfile; d=tempfile.mkdtemp(); open(d+"/f","w").write("x"); print(d)'], 30, 50, poll=0.2)
