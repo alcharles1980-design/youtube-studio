@@ -404,7 +404,8 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
     """ONE LAUNCH PHASE PER INVOCATION. launch=True starts an invocation (render_video calls it once); the calls the render_video loop makes while it answers 3 pass launch=False: they only settle and fetch."""
     require_enabled()
     if launch: new_invocation()
-    with locked(work) as got:
+    import heavylock      # Q12: a job launch is a heavy entry point; the calls that only wait and fetch are not
+    with (heavylock.held('cloud_render launch') if launch else contextlib.nullcontext()), locked(work) as got:
         if not got: return 2
         try: return _run(video, work, n, paras, flavor, timeout, tooling, fixture, wait, api, keep, launch)
         except LaunchPending as e: print(f'STOPPED: {e}'); return 1

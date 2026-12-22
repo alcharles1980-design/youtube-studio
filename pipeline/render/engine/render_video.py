@@ -37,7 +37,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
 if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--path local|cloud] [--for-albert-review "<reason>"]   (--help for the rest)')
-import render_lock, diskcheck
+import render_lock, diskcheck, heavylock
 _why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
 if _why.startswith('-'): sys.exit(f'RENDER: --for-albert-review needs a reason in words, and "{_why[:40]}" looks like another option (write --for-albert-review "<reason>" and put the other flags after it); nothing was filmed')   # 17 Dec 2026 review
 if sys.argv[1:2] == ['--stop']:
@@ -54,6 +54,7 @@ if _path is None:
 if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud, not {_path!r}')
 if _path == 'cloud' and os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': sys.exit('RENDER: cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); use --path local (the default)')
 if _path == 'cloud' and ('--chunks' not in sys.argv or DRAFT): sys.exit('RENDER: --path cloud films the body chunks: use it with --chunks and not with --draft')
+heavylock.acquire(f'render_video {video.name}')      # Q12: one heavy job on the machine at a time, released at exit
 diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
 work.mkdir(parents=True, exist_ok=True)
 render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not

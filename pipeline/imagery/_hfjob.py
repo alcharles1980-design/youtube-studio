@@ -1,5 +1,7 @@
 """Shared launcher for the imagery jobs: upload the spec (and inputs) to the private dataset, run gpu_job.py in a Hugging Face Job, fetch the tar. The token is never printed."""
-import json, pathlib, tarfile, time
+import json, pathlib, sys, tarfile, time
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine'))
+import heavylock      # Q12: one heavy job on the machine at a time
 from huggingface_hub import HfApi, get_token, hf_hub_download
 REPO = 'Greattests/youtube-studio-media'
 IMAGE = 'pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime'
@@ -12,6 +14,10 @@ def worst_cost(flavor, timeout_s): return round(PRICE_PER_MIN[flavor] * timeout_
 
 
 def launch(tag, spec, flavor='a100-large', timeout=1200, inputs=()):
+    with heavylock.held(f'HF job launch {tag}'): return _launch(tag, spec, flavor, timeout, inputs)
+
+
+def _launch(tag, spec, flavor, timeout, inputs):
     """spec: dict for gpu_job.py; inputs: [(local path, repo path)]. -> job id."""
     here = pathlib.Path(__file__).resolve().parent
     api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True)

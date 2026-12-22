@@ -25,6 +25,7 @@ def main(argv):
     print('MONEY: ' + nums)
     if msg: sys.exit(msg + '\nRecord his yes first: python3 scripts/approve.py ask content/<folder> ..., then approve.py record ... --source ..., then run this again with --approval "<box words>".')
     if not o.go: print('dry run: add --go to start the job'); return
+    sys.path.insert(0, str(HERE / 'render/engine')); import heavylock; heavylock.acquire('HF wan job')      # Q12
     from huggingface_hub import HfApi, get_token
     api = HfApi(); REPO = 'Greattests/qrl-exp0070-job'; TAG = 'recipe_wan_test1'
     api.upload_file(path_or_fileobj='/home/claude/wan/gen.py', path_in_repo=f'{TAG}/gen.py', repo_id=REPO, repo_type='dataset', commit_message=f'{TAG} script')

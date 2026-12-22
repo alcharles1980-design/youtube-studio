@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 from stills_prep import recorded
 from hookcount import hook_count
-import diskcheck, pace_check
+import diskcheck, heavylock, pace_check
 
 COPY_FILES = ('script.md', 'claims.yaml', 'metadata.json')
 
@@ -232,6 +232,7 @@ def main(a):
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
     guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
+    heavylock.acquire(f"pictures_pack {p['video'].name}")      # Q12: one heavy job on the machine at a time
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
     make_copy(p); _STEPS['work'] = work; work.mkdir(parents=True, exist_ok=True)
     import plan_gate; _ok, _gl = plan_gate.gate(p['copy'], real=p['video'])      # PILOT_LESSONS 207: the cheap checks BEFORE the long stills film

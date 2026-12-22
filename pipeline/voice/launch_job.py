@@ -254,6 +254,7 @@ def main(argv):
     for l in cfail[:8]: print('  ' + l[:240])
     if crc and o.go: sys.exit('REFUSED: contract_check.py --stage voice has a FAIL, so nothing was uploaded and no job was started. Fix the lines or the script (python3 pipeline/qa/contract_check.py ' + str(video_dir) + ' --stage voice), then launch again.')
     if not o.go: print('dry run: add --go to upload and launch' + ('' if not crc else ' (--go would be REFUSED: the contract check above fails)')); return
+    sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; heavylock.acquire(f'HF voice job {o.prefix}')      # Q12
     H = hf(); api = H.HfApi(); get_token, hf_hub_download = H.get_token, H.hf_hub_download
     REF = HERE / 'fenrir_ref.wav'   # the channel voice's reference clip (in git since 13 Dec 2026; copies on Hugging Face)
     if not REF.exists():            # an old clone without it: fetch the copy the jobs use

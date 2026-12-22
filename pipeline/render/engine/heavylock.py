@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""One heavy job on the machine at a time, over a disk floor (docs/QUALITY_SYSTEM.md Q12; PILOT_LESSONS 218, 21 Dec 2026).
+
+One lock for every checkout and worktree: /tmp/ys-heavy.lock (YS_HEAVY_LOCK changes it, for tests) holding pid, boot id, process start time and name. A record from another boot, a dead pid or a
+reused pid is stale and cleared. The holder's own children pass (YS_HEAVY_HELD, or the holder is an ancestor). A second job refuses, or waits YS_HEAVY_WAIT seconds.
+Used by: render_video.py, pictures_pack.py, tests/check_repo.py, tests/test_cloud_states.py (full) and every file that calls run_job (tests/test_heavy_lock.py checks that).
+  python3 pipeline/render/engine/heavylock.py show
+  from heavylock: acquire(name) (released at exit)   |   with held(name): ..."""
+import atexit, contextlib, fcntl, json, os, pathlib, sys, time
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import diskcheck
+
+ENV = 'YS_HEAVY_HELD'
+
+
+def path(): return pathlib.Path(os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock')
+
+
+def boot_id():
+    try: return pathlib.Path(os.environ.get('YS_BOOT_ID_FILE') or '/proc/sys/kernel/random/boot_id').read_text().strip()
+    except OSError: return 'unknown'
+
+
+def stat_of(pid):
+    """-> (state, parent pid, start ticks) or None when there is no such process."""
+    try: f = pathlib.Path(f'/proc/{int(pid)}/stat').read_text().rsplit(')', 1)[1].split()
+    except (OSError, IndexError, ValueError, TypeError): return None
+    return f[0], int(f[1]), int(f[19])
+
+
+def token(rec): return f"{rec['pid']}:{rec['start']}:{rec['boot']}"
+
+
+def read():
+    """-> the record, None when free. A record that cannot be read refuses (fail safe): nobody can say it is free."""
+    try: t = path().read_text()
+    except FileNotFoundError: return None
+    try:
+        rec = json.loads(t); int(rec['pid']), int(rec['start']), str(rec['boot']), str(rec['name']); return rec
+    except (ValueError, KeyError, TypeError):
+        sys.exit(f'HEAVY LOCK: {path()} cannot be read, so the job is refused. Look (pgrep -af "render_video|pictures_pack|check_repo"); if nothing heavy runs: rm {path()}')
+
+
+def stale(rec):
+    s = stat_of(rec['pid'])
+    return rec['boot'] != boot_id() or s is None or s[0] == 'Z' or s[2] != rec['start']
+
+
+def ours(rec):
+    if os.environ.get(ENV) == token(rec): return True
+    p = os.getpid()
+    while p > 1:
+        if p == rec['pid']: return True
+        s = stat_of(p)
+        if not s: return False
+        p = s[1]
+    return False
+
+
+@contextlib.contextmanager
+def _guard():
+    g = pathlib.Path(str(path()) + '.guard'); g.parent.mkdir(parents=True, exist_ok=True)
+    with open(g, 'a') as f:
+        fcntl.flock(f, fcntl.LOCK_EX); yield
+
+
+def _take(name):
+    """-> (True, record we wrote, or None when a parent already holds it) | (False, the other holder)."""
+    with _guard():
+        rec = read()
+        if rec and stale(rec): print(f"heavy lock: cleared a stale lock ({rec['name']}, pid {rec['pid']})", flush=True); rec = None
+        if rec: return (True, None) if ours(rec) else (False, rec)
+        new = dict(pid=os.getpid(), start=stat_of(os.getpid())[2], boot=boot_id(), name=name, since=time.strftime('%Y-%m-%d %H:%M:%S'))
+        tmp = pathlib.Path(f'{path()}.{os.getpid()}'); tmp.write_text(json.dumps(new)); os.replace(tmp, path())
+        return True, new
+
+
+def release(mine):
+    if not mine or mine['pid'] != os.getpid(): return
+    with _guard():
+        try:
+            if json.loads(path().read_text()) == mine: path().unlink()
+        except (OSError, ValueError): pass
+    if os.environ.get(ENV) == token(mine): os.environ.pop(ENV)
+
+
+def floor(name, min_gb):
+    for d in (HERE, pathlib.Path('/tmp')):
+        g = diskcheck.free_gb(d)
+        if g < min_gb: sys.exit(f'HEAVY LOCK: {name}: not started: {g:.1f} GB free on the disk of {d}, under {min_gb:g} GB; free disk first (dry run: python3 scripts/media_prune.py clean)')
+
+
+def acquire(name, min_gb=diskcheck.MIN_FREE_GB, release_at_exit=True):
+    floor(name, min_gb)
+    end = time.time() + float(os.environ.get('YS_HEAVY_WAIT') or 0)
+    while True:
+        ok, rec = _take(name)
+        if ok: break
+        if time.time() >= end:
+            sys.exit(f"HEAVY LOCK: {name}: not started: another heavy job is running on this machine ({rec['name']}, pid {rec['pid']}, since {rec.get('since', '?')}). "
+                     f'Wait for it to finish (or set YS_HEAVY_WAIT=<seconds>); never remove {path()} while that pid lives.')
+        time.sleep(2)
+    if rec:
+        os.environ[ENV] = token(rec)
+        if release_at_exit: atexit.register(release, rec)
+    return rec
+
+
+@contextlib.contextmanager
+def held(name, **kw):
+    mine = acquire(name, release_at_exit=False, **kw)
+    try: yield
+    finally: release(mine)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] == ['show']:
+        r = read(); print('free' if not r else f"{'STALE ' if stale(r) else ''}{r['name']} pid {r['pid']} since {r.get('since')}")
+    else: print(__doc__)

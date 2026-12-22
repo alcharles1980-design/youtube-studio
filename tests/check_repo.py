@@ -32,6 +32,7 @@ if not NO_TESTS:      # 21 Dec 2026: a full run once filled the disk (a test hel
     _min = float(os.environ.get('CHECK_REPO_MIN_FREE_GB', diskcheck.MIN_FREE_GB))
     for _d in (ROOT, pathlib.Path('/tmp')):
         if diskcheck.free_gb(_d) < _min: sys.exit(f'check_repo: not started: {diskcheck.free_gb(_d):.1f} GB free on the disk of {_d}, under {_min:g} GB; free disk first (the tests write temp files).\n' + '\n'.join(diskcheck.report(None, ROOT)))
+    import heavylock; heavylock.acquire('check_repo', min_gb=_min)      # Q12: one heavy job on the machine at a time; the tests it starts pass
 if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); never use it before a push !!!')
 HELD = {h for h in subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n') if h}
 HELD_DIRS = {str(par) for h in HELD for par in pathlib.PurePosixPath(h).parents if str(par) != '.'}
@@ -301,22 +302,15 @@ SLOW = {l.split('#')[0].strip() for l in (ROOT / 'tests/slow_tests.txt').read_te
 SKIPPED = [t_ for t_ in TEST_FILES if FAST and t_ in SLOW]
 for t_ in sorted(SLOW - set(TEST_FILES)): fails.append(f'tests/slow_tests.txt names {t_}, which is not a test file in tests/')
 TEST_LIMIT = int(os.environ.get('CHECK_REPO_TEST_LIMIT', '600'))
-def run_limited(cmd, limit):
-    """-> (returncode or None on a hang, output). The test runs in its own process group, so a hang (or a grandchild that keeps a pipe open) is cut off whole."""
-    pr = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=ROOT, start_new_session=True)
-    try:
-        out, _ = pr.communicate(timeout=limit); return pr.returncode, out
-    except subprocess.TimeoutExpired:
-        try: os.killpg(pr.pid, signal.SIGKILL)
-        except ProcessLookupError: pass
-        try: out, _ = pr.communicate(timeout=10)
-        except subprocess.TimeoutExpired: out = ''
-        return None, out or ''
+sys.path.insert(0, str(ROOT / 'scripts')); import tempcap      # Q12: each test file gets its own temp folder, capped and removed
+CAPS = {l.split('#')[0].split()[0]: int(l.split('#')[0].split()[1]) for l in (ROOT / 'tests/temp_caps.txt').read_text().splitlines() if l.split('#')[0].strip()} if (ROOT / 'tests/temp_caps.txt').exists() else {}
 for t_ in ([] if NO_TESTS else TEST_FILES):
     if t_ in SKIPPED: continue
     t1 = time.time()
-    rc_, out_ = run_limited([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT)
-    if rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: python3 tests/{t_})')
+    cap_ = CAPS.get(t_, int(os.environ.get('CHECK_REPO_TEMP_CAP_MB', '1500')))
+    rc_, out_, peak_ = tempcap.run([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT, cap_, cwd=ROOT)      # own process group: a hang is cut off whole
+    if rc_ == 'cap': fails.append(f'tests/{t_} STOPPED: its temp files passed {cap_} MB (peak {peak_:.0f} MB); make the test smaller or clean up as it goes (tests/temp_caps.txt)')
+    elif rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: python3 tests/{t_})')
     elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
     LAPS.append((time.time() - t1, f'tests/{t_}')); T_LAP = time.time()
 

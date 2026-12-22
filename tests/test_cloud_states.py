@@ -7,6 +7,8 @@ Run: python3 tests/test_cloud_states.py [--quick]"""
 import itertools, json, os, pathlib, random, shutil, sys, tempfile
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+if __name__ == '__main__' and '--quick' not in sys.argv:      # Q12: the full state machine is a heavy job; taken BEFORE test_cloud_render points the lock elsewhere for its fake launches
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'pipeline/render/engine')); import heavylock; heavylock.acquire('test_cloud_states full')
 import test_cloud_render as T
 from huggingface_hub import JobStage
 C, ROWS = T.C, T.ROWS
