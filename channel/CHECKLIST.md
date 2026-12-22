@@ -228,3 +228,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 161 -> every new picture loaded before its first frame is filmed (preload in page_tmpl; tests/test_r18_imagery_tools.py)
 - [ ] PILOT_LESSONS 162 -> a parallax far plate has no black holes behind a near object (tests/test_r18_imagery_tools.py)
 - [ ] PILOT_LESSONS 163 -> pack probe kept and re-filmed after page change; finished render paced (pace_probe.py)
+- [ ] PILOT_LESSONS 216 -> one job one tag; spend figures come only from spend() (test_spend_one_source)
+- [ ] PILOT_LESSONS 217 -> every quote is word for word in its saved source (quote_ground)
+- [ ] PILOT_LESSONS 218 -> a filing number that cites XBRL equals the saved fact (xbrl_match)
+- [ ] PILOT_LESSONS 219 -> every claim row has its saved file with a recorded sha256 (evidence_check)

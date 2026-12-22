@@ -96,4 +96,3 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-17 · PL72 -> no notes-only script.md edit between the last review and the render (no check) _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-17 · PL73 -> joined body voice: --fetch, pick_takes.py on take folders, assemble_joined.py (test_pipeline_voice_tools) _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-17 · PL74 -> a render for Albert's review with a rounds decision open is a dated fact (no check) _(video/nvidia-jensen-huang, claude-opus-5-5)_
-- 2026-12-17 · PL75 -> proposal, not in force: what follows the listen flags, asked as i036 (test_review_1217_loop) _(video/nvidia-jensen-huang, claude-opus-5-5)_
