@@ -1,17 +1,16 @@
 """Contract C9 (integration join 5, 15 Dec 2026): nothing run by a check, by `bash scripts/session.sh end` or by scripts/ship.sh leaves a tracked file changed.
-Run: python3 tests/test_c9_clean_tree.py   (about 2 minutes: it runs the repo check once inside the scratch copy)
+Run: python3 tests/test_c9_clean_tree.py   (about 3 minutes; it does not run the test files, tests/check_repo.py checks the tree after each of them)
 Builds a scratch git repo from the tracked files of this one (as they are now), then runs, one after the other, every command those three run, and after EACH one
 `git status --short` must be empty:  session.sh end, state.py check, engine.py check / board --check, evals.py run / cards --check / lessons --check,
-learn.py --check-urgent --dry-run and --verify-corrections, approve.py check, skill_lint.py, adapter.py check, scripts/ship.sh (up to its push), and tests/check_repo.py --fast.
+learn.py --check-urgent --dry-run and --verify-corrections, approve.py check, skill_lint.py, adapter.py check, scripts/ship.sh (up to its push), and tests/check_repo.py --no-tests.
 `learn.py` WITHOUT --dry-run writes tracked files (skill LEARNINGS.md, memory/MEMORY.md): it is run only by the session-start and session-end HOOKS, never by a check; this test fails if
 session.sh or ship.sh ever call it without --dry-run / --check-urgent. A command that session.sh or ship.sh call and this test does not list FAILS the test (add it)."""
 import os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 fails = []
-if os.environ.get('C9_NESTED'): print('c9: nested run, skipped (the outer run is the test)'); sys.exit(0)
 
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
-LISTED = {'adapter.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py'}
+LISTED = {'adapter.py', 'agents.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py'}
 for f in ('scripts/session.sh', 'scripts/ship.sh'):
     for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
         if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')
@@ -53,7 +52,8 @@ try:
     run('skill_lint.py', py, 'scripts/skill_lint.py')
     run('adapter.py check', py, 'scripts/adapter.py', 'check')
     run('media_prune.py clean (dry run)', py, 'scripts/media_prune.py', 'clean')   # 20 Dec 2026: ship.sh's disk preflight prints its dry run; it must write no tracked file
-    run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true'})
-    run('tests/check_repo.py --fast', py, 'tests/check_repo.py', '--fast', extra={'C9_NESTED': '1'})
+    run('scripts/ship.sh (to its push)', 'bash', 'scripts/ship.sh', 'c9 scratch', '--no-review-check', 'c9 scratch copy', extra={'GH': 'true', 'SHIP_REPO': 'o/r', 'SHIP_TEST_CMD': 'true'})
+    # the repo check's own steps only: its test files are each checked by tests/tree_guard.py as check_repo runs them (22 Dec 2026)
+    run('tests/check_repo.py --no-tests', py, 'tests/check_repo.py', '--no-tests')
 finally: shutil.rmtree(d, ignore_errors=True)
 print('\n'.join(fails) if fails else 'c9 clean-tree test: all good'); sys.exit(1 if fails else 0)

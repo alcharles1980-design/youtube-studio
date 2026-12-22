@@ -4,7 +4,7 @@
 # free plan). So this script is the rule: a merge happens only after the validate-agent-team run FOR THIS EXACT COMMIT exists and has
 # finished green. It is a convention that the hooks back up, not a lock.
 #
-#   bash scripts/ship.sh "<title>" [--body-file FILE] [--no-merge] [--checks-changed "<reason>"]
+#   bash scripts/ship.sh "<title>" [--body-file FILE] [--no-merge] [--checks-changed "<reason>"] [--no-review-check "<reason>"]
 #   bash scripts/ship.sh --resume                  carry on from where a run stopped (waiting, merging, main's run); runs no local test
 #   bash scripts/ship.sh --preflight               every LOCAL step (retro fingerprint first, then the repo check, state, retro, session end); collects ALL failures and
 #                                                  lists them at the end; pushes nothing, opens nothing (17 Dec 2026: three rounds of fix-one-fail-one before a ship)
@@ -21,6 +21,9 @@
 # (19 Dec 2026: the run on GitHub now takes about 16 minutes each, so a ship takes 35-40 minutes in all.) Run
 # it in the background or with a timeout of 45 minutes (was 25 before 19 Dec 2026). If it is cut off, every stop prints the command that carries on: --resume.
 # State for --resume is kept inside .git/ (untracked). Last line: "SHIPPED: PR N merged, main green at <sha>" or the reason (exit 1).
+# One ship at a time and a fresh review first (21 Dec 2026; scripts/agents.py, docs/AGENTS_PARALLEL.md): a real ship and --resume take the repo-wide
+# ship lock, and refuse unless  agents.py reviewed <branch> <report> <commit>  covers the code at HEAD (--no-review-check "why" is logged).
+# A --preflight takes no lock and only notes a missing review.
 # Test hooks (env): GH = the gh command (a stub in tests); SHIP_REPO = owner/repo; SHIP_TEST_CMD, SHIP_SESSION_CMD; SHIP_POLL, SHIP_TIMEOUT
 # (seconds). Each use of a test hook that skips a check prints one loud line (listed in integrations/SECRETS.md). No token is printed.
 set -uo pipefail
@@ -35,7 +38,7 @@ die() { echo "ship: STOPPED: $*" >&2; exit 1; }
 soft() { if [ "$PREFLIGHT" = 1 ] || [ "${COLLECT:-0}" = 1 ]; then FAILS+=("$*"); echo "ship: PREFLIGHT FAIL: $*" >&2; else die "$*"; fi; }
 loud() { echo "ship: !!! $* !!!" >&2; }
 
-TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; FAST=0; COLLECT=0; FAILS=()
+TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; FAST=0; COLLECT=0; FAILS=(); NOREVIEW=""; NOREVIEW_SET=0; KEEP=0; PR_OPEN=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --body-file) BODYFILE="${2:-}"; [ -f "$BODYFILE" ] || die "--body-file needs an existing file"; shift 2 ;;
@@ -44,7 +47,8 @@ while [ $# -gt 0 ]; do
     --preflight) PREFLIGHT=1; shift ;;
     --preflight-fast) PREFLIGHT=1; FAST=1; shift ;;
     --checks-changed) REASON="${2:-}"; [ -n "$REASON" ] || die "--checks-changed needs the reason in words"; REASON_SET=1; shift 2 ;;
-    -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
+    --no-review-check) NOREVIEW="${2:-}"; [ -n "$NOREVIEW" ] || die "--no-review-check needs the reason in words"; NOREVIEW_SET=1; shift 2 ;;
+    -h|--help) sed -n '2,27p' "$0"; exit 0 ;;
     -*) die "unknown option $1. Usage: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge] [--checks-changed \"why\"]   or   --resume" ;;
     *) [ -z "$TITLE" ] && TITLE="$1" || die "one title only (quote it)"; shift ;;
   esac
@@ -54,11 +58,21 @@ command -v jq >/dev/null || die "jq is not installed (sudo apt-get install -y jq
 
 BRANCH=$(git branch --show-current)
 [ -n "$BRANCH" ] || die "no branch is checked out: switch to a branch first (git switch <branch>)"
+HEAD0=$(git rev-parse HEAD)      # the commit that is reviewed and checked; only this one is pushed
+same_head() { [ "$(git rev-parse HEAD)" = "$HEAD0" ] || die "HEAD moved during this ship (checked $HEAD0, now $(git rev-parse HEAD)): a commit landed after the review and check. Nothing was pushed. Review the new code and ship again."; }
 case "$BRANCH" in main|master) die "you are on $BRANCH. Work on a branch, then ship it." ;; esac
 [ -z "$(git status --porcelain --untracked-files=no)" ] || soft "uncommitted changes to tracked files. Commit them first (git status)."
 SLUG=$(echo "$BRANCH" | tr '/ ' '--')
 GITDIR=$(git rev-parse --absolute-git-dir)
 STATE="$GITDIR/ship-state-$SLUG"; REASONF="$GITDIR/ship-reason-$SLUG"     # inside .git: never tracked
+
+# --- one ship at a time, repo-wide (every worktree of this clone). The lock is released when this run ends, except when it is cut off or times
+# out with a pull request open: then the branch keeps its turn for --resume. ---
+if [ $PREFLIGHT = 0 ] && [ -f scripts/agents.py ]; then
+  python3 scripts/agents.py ship-acquire "$BRANCH" $$ || die "no turn in the ship queue (above). Nothing was run."
+  trap '[ $KEEP = 1 ] || python3 scripts/agents.py ship-release "$BRANCH" $$' EXIT
+  trap '[ $PR_OPEN = 0 ] || KEEP=1; exit 130' INT TERM HUP
+elif [ $PREFLIGHT = 0 ]; then echo "ship: scripts/agents.py is not in this copy: NO ship lock and NO review check"; fi
 
 REPO="${SHIP_REPO:-}"
 if [ -z "$REPO" ]; then
@@ -94,7 +108,8 @@ fi
 
 # --- state kept between runs (inside .git) ---
 state_get() { sed -n "s/^$1=//p" "$STATE" 2>/dev/null | tail -n 1; }
-state_set() { grep -v "^$1=" "$STATE" 2>/dev/null > "$STATE.new" || true; echo "$1=$2" >> "$STATE.new"; mv "$STATE.new" "$STATE"; }
+state_set() { grep -v "^$1=" "$STATE" 2>/dev/null > "$STATE.new" || true; echo "$1=$2" >> "$STATE.new"; mv "$STATE.new" "$STATE"
+  [ "$1" != PHASE ] || [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$2"; }
 
 # wait_run SHA EVENT -> 0 green, 1 red, 2 timeout. A missing run (or a missing run for EVENT) keeps waiting; it never passes.
 WAIT_LAST=""
@@ -122,6 +137,7 @@ wait_main() {  # wait_main MSHA PR
   echo "ship: waiting for main's run on $MSHA"
   wait_run "$MSHA" push; rc=$?
   [ $rc = 1 ] && { echo "MAIN RED at $MSHA: PR $PR is merged but main is red. Fix it now: bash scripts/ci_status.sh $REPO main 3" >&2; exit 1; }
+  [ $rc != 2 ] || KEEP=1
   [ $rc = 2 ] && die "PR $PR merged at $MSHA but main's run did not finish in $(mins) min (last state: $WAIT_LAST). Check main before anything else. Carry on waiting:  $RESUME_CMD"
   state_set PHASE done
   echo "SHIPPED: PR $PR merged, main green at $MSHA"; exit 0
@@ -137,10 +153,12 @@ merge_and_wait() {  # merge_and_wait PR SHA
   echo "ship: waiting for $CHECK_NAME on $SHA (up to $(mins) min)"
   wait_run "$SHA" pull_request; rc=$?
   [ $rc = 1 ] && { red_hint "$SHA"; exit 1; }
+  [ $rc != 2 ] || KEEP=1
   [ $rc = 2 ] && die "no finished $CHECK_NAME run for $SHA after $(mins) min (last state: $WAIT_LAST). Not merged. Look at the Actions tab; to carry on waiting:  $RESUME_CMD"
   echo "ship: green for $SHA"
   state_set PHASE green
   if [ $MERGE = 0 ]; then echo "SHIPPED (not merged, --no-merge): PR $PR green at $SHA"; exit 0; fi
+  [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-holds "$BRANCH" $$ || die "not merged: this run no longer holds the ship queue (above)."
   RESP=$($GH api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=merge -f sha="$SHA" 2>&1) || die "GitHub refused the merge of PR $PR: $(echo "$RESP" | head -c 300). To try again:  $RESUME_CMD"
   MSHA=$(jq -r '.sha // empty' <<<"$RESP" 2>/dev/null)
   [ -n "$MSHA" ] || die "merge answered with no commit sha: $(echo "$RESP" | head -c 300). Check PR $PR by hand."
@@ -151,6 +169,7 @@ merge_and_wait() {  # merge_and_wait PR SHA
 
 # --- --resume: no local tests; re-read the exact commit and carry on waiting and merging ---
 if [ $RESUME = 1 ]; then
+  PR_OPEN=1; [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$(state_get PHASE | grep . || echo pushed)"
   if [ "$(state_get PHASE)" = merged ] && [ -n "$(state_get MSHA)" ]; then
     echo "ship: resuming: PR $(state_get PR) was merged; waiting for main's run"; wait_main "$(state_get MSHA)" "$(state_get PR)"
   fi
@@ -158,6 +177,9 @@ if [ $RESUME = 1 ]; then
   PR=${found% *}; PSHA=${found#* }
   LOCAL=$(git rev-parse HEAD)
   [ "$LOCAL" = "$PSHA" ] || die "this folder is at $LOCAL but PR $PR is at $PSHA. Push or pull so they match (the check must be for the exact commit), or run a full ship.sh."
+  RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
+  [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-review "${RARGS[@]}" || die "not merged: no fresh review (above)."
+  [ "$(git rev-parse HEAD)" = "$PSHA" ] || die "HEAD moved while resuming: not merged."
   echo "ship: resuming PR $PR at $PSHA (no local tests are run again)"
   merge_and_wait "$PR" "$PSHA"
 fi
@@ -188,6 +210,13 @@ PY
   exit 1
 fi
 echo "ship: disk ok ($FREEGB GB free)"
+# A fresh review of the code as it is now (21 Dec 2026). The one that judges is scripts/agents.py (ship-review).
+if [ -f scripts/agents.py ]; then
+  RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || [ $PREFLIGHT = 1 ] || RARGS+=(--no-review-check "$NOREVIEW")
+  if ! RV=$(python3 scripts/agents.py ship-review "${RARGS[@]}" 2>&1); then
+    if [ $PREFLIGHT = 1 ]; then echo "ship: NOTE (a real ship will refuse): $RV"; else soft "$RV"; fi
+  else echo "$RV"; fi
+fi
 # The retro fingerprint FIRST (17 Dec 2026): it costs a second and is the failure that ended three ships after the 2-minute tests. The same rule as session.sh end:
 # the newest retro line of this branch carries the fingerprint of the work as it is now, or nothing changed since the session started.
 if [ -f scripts/fingerprint.sh ] && [ -f .claude/hooks/lib.sh ] && [ -d learning/retros ] && [ "${SHIP_NO_RETRO_CHECK:-0}" != 1 ] && [ -f "learning/retros/$SLUG.jsonl" ]; then
@@ -270,15 +299,19 @@ if [ $PREFLIGHT = 1 ]; then
   i=0; for f in "${FAILS[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
   exit 1
 fi
-SHA=$(git rev-parse HEAD)
+same_head
+SHA="$HEAD0"
 echo "ship: pushing $BRANCH ($SHA)"
-AGENT_TEAM_PREPUSH_TESTED="$SHA" git push -q origin "$BRANCH" || die "push failed. If a hook blocked it, read its message above; the same checks by hand: bash scripts/repo_ci.sh --test and bash tests/test_hooks.sh"
+AGENT_TEAM_PREPUSH_TESTED="$SHA" git push -q origin "$SHA:refs/heads/$BRANCH" || die "push failed. If a hook blocked it, read its message above; the same checks by hand: bash scripts/repo_ci.sh --test and bash tests/test_hooks.sh"
 
 BODY="$TITLE"; [ -n "$BODYFILE" ] && BODY=$(cat "$BODYFILE")
 [ -z "${CHK// /}" ] || BODY="$BODY
 
 CHECKS CHANGED by this branch:$CHK
 Reason: $REASON"
+[ $NOREVIEW_SET = 0 ] || BODY="$BODY
+
+NO REVIEW CHECK for this ship. Reason: $NOREVIEW"
 BODY="$BODY
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
@@ -289,6 +322,7 @@ if [ -z "$PR" ]; then
   PR=$(jq -r '.number // empty' <<<"$RESP" 2>/dev/null)
   [ -n "$PR" ] || die "no pull request number in GitHub's answer: $(echo "$RESP" | head -c 300)"
 fi
+PR_OPEN=1
 state_set PR "$PR"; state_set SHA "$SHA"; state_set PHASE pushed
 echo "ship: pull request $PR  (if this run is cut off:  $RESUME_CMD)"
 merge_and_wait "$PR" "$SHA"
