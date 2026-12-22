@@ -8,6 +8,7 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   script  FIX-QUOTES (PILOT_LESSONS 100; videos from 2026-12-17) every sentence changed since the script the latest fact review read has a drafts/changes_log.md entry quoting its source line, found word for word in research/sources (pipeline/qa/fix_quotes.py)
   script  CLAIMS    every number spoken in the script is covered by a row of claims.yaml (the claims ledger); every row
                     has a dated source; rows that are our own arithmetic are worked out again from the rows they use
+          QUOTE-GROUND / XBRL-MATCH / EVIDENCE  quote_ground.py, xbrl_match.py, evidence_check.py (PILOT_LESSONS 217-219)
           QUOTES    words in quotation marks are the source's own words: some row's "quote" holds them (a real person is
                     never given words the source does not have); the same for a quote card drawn on screen
           NAMES     every name in the script is one the voice has said before (pipeline/voice/known_names.txt) or has
@@ -1097,13 +1098,34 @@ def check_borders(v, add):
     if len(fails) > 12: add('FAIL', f'BORDER: and {len(fails) - 12} more: python3 pipeline/qa/border_check.py content/{v.name}')
 
 
+TEXT_EVIDENCE = [('QUOTE-GROUND', 'quote_ground'), ('XBRL-MATCH', 'xbrl_match'), ('EVIDENCE', 'evidence_check')]
+def check_text_evidence(v, add):
+    """Anti-hallucination text checks (PILOT_LESSONS 217-219, 21 Dec 2026): quotes word for word in their saved source, filing numbers equal to the saved XBRL,
+    an evidence file with a matching sha behind every claim row. Strict videos: FAIL lines. Older videos: one WARN line a check. A check that cannot run is never a pass."""
+    if not (v / 'claims.yaml').exists(): return
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    for label, mod in TEXT_EVIDENCE:
+        try: m = __import__(mod); res = m.check(v); strict = m.strict(v) if mod == 'quote_ground' else __import__('quote_ground').strict(v)
+        except Exception as e:
+            import quote_ground
+            add('FAIL' if quote_ground.strict(v) else 'WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        cmd = f'python3 pipeline/qa/{mod}.py content/{v.name}'
+        fails = [t for s, t in res if s == 'FAIL']; warns = [t for s, t in res if s == 'WARN']
+        for t in fails[:6]: add('FAIL', t[:230])
+        if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: {cmd}')
+        warns.sort(key=lambda t: 'is not written in its own quote' in t)      # words first, numbers to read by eye after
+        if warns: add('WARN', f'{label}{"" if strict else " (advisory for this video)"}: {len(warns)} finding(s), first: {warns[0].split(": ", 1)[-1][:120]} ({cmd})')
+        for s, t in res:
+            if s == 'PASS' and not warns: add('PASS', t[:230])
+
+
 def main(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
     add = lambda lvl, msg: out.append((lvl, msg)) if (lvl, msg) not in out else None
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
+        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
         if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
