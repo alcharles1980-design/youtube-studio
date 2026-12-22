@@ -134,6 +134,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · tests that read live repo files (inbox, branches) or count report lines fail on a calendar date with no code change; test every date-driven check with the clock faked forward _(ops/main-date-break, unknown)_
 - 2026-12-22 · a rebase over a re-dated evals/INBOX.md clashes on row ids; resolve by keeping main's rows and renumbering only the branch's new rows _(fix/spacex-v4-pack, unknown)_
 - 2026-12-22 · costs_row in gpu_images.py had one video's branch as its default, so every other video's picture and depth jobs would have been charged to it; a log row takes the branch from cloud_render.branch_of and names the video folder _(ops/hf-phase2a, unknown)_
+- 2026-12-22 · A merge can put back into memory/MEMORY.md lines main had already moved to memory/ARCHIVE.md; learn.py then archives them a second time: diff ARCHIVE.md for duplicate lines after learn.py _(ops/hf-cloud-v2-off, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
