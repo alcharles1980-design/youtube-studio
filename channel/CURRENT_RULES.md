@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 346. Left out on purpose: 9. Could not place: 7.
+Rules: 347. Left out on purpose: 9. Could not place: 7.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -231,7 +231,7 @@ Rules: 346. Left out on purpose: 9. Could not place: 7.
 ## 7. Voice (gate 8)
 (key `voice`; 21 rules)
 - **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
-- **V1** Years read as plain ... -> say.py (done) [no check] -> SF:V1 +1
+- **V1** Years read as plain ... -> say.py (done) [test_cloud_regressions] -> SF:V1 +1
 - **V2** Names and abbreviations misread -> PRON list in ... [test_r18_clips_check] -> SF:V2
 - **V3** Numbers read like a ... -> prep_lines.py: "a hundred ... [test_card_overlap] -> SF:V3
 - **V4** Words dropped or changed -> pipeline/qa/listen_check.py [listen_check] -> SF:V4 +3
@@ -263,7 +263,7 @@ Rules: 346. Left out on purpose: 9. Could not place: 7.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 35 rules)
+(key `render`; 36 rules)
 - **R20** Production machinery: restart-proof, measured, content-keyed, two paths ... -> RU:R20
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
@@ -286,6 +286,7 @@ Rules: 346. Left out on purpose: 9. Could not place: 7.
 - **PL212** Status lines were inferred from a process ... [pictures_pack] -> PL:PL212 +1
 - **PL213** Local chunks were filmed with whatever Playwright ... [test_chunks_key] -> PL:PL213 +1
 - **PL214** Six review rounds each found another way ... [no check] -> PL:PL214 +1
+- **PL215** The cloud path was rewritten as one ... [no check] -> PL:PL215 +1
 - **PL219** A claim row could rest on a ... [evidence_check] -> PL:PL219 +1
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - R18f/g/h -> at most 10 AI clips, key ... -> CL:[Documentary imagery, R18]

@@ -28,7 +28,7 @@ def test_cloud_path_is_switched_off_without_the_env():          # step A, 21 Dec
         assert r.returncode and 'cloud path disabled' in (r.stdout + r.stderr), (cmd, (r.stdout + r.stderr)[-200:])
 
 def test_cloud_failure_has_no_fallback_in_the_source():
-    t = (ROOT / 'pipeline/render/engine/render_video.py').read_text(); i = t.index("if _path == 'cloud':\n        sys.path"); seg = t[i:i + 900]
+    t = (ROOT / 'pipeline/render/engine/render_video.py').read_text(); i = t.index("if _path == 'cloud':\n        sys.path"); seg = t[i:i + 1600]
     assert 'sys.exit' in seg and 'YS_NO_LOCAL_FILM' in seg and seg.index('sys.exit') < seg.index("run(py, HERE / 'chunks.py'"), 'a failed cloud step must exit before the local chunks step'
 
 def test_chunks_refuses_to_film_when_cloud_was_chosen():

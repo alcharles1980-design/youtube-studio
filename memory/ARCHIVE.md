@@ -96,3 +96,13 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-17 · PL72 -> no notes-only script.md edit between the last review and the render (no check) _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-17 · PL73 -> joined body voice: --fetch, pick_takes.py on take folders, assemble_joined.py (test_pipeline_voice_tools) _(video/nvidia-jensen-huang, claude-opus-5-5)_
 - 2026-12-17 · PL74 -> a render for Albert's review with a rounds decision open is a dated fact (no check) _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-17 · PL75 -> proposal, not in force: what follows the listen flags, asked as i036 (test_review_1217_loop) _(video/nvidia-jensen-huang, claude-opus-5-5)_
+- 2026-12-17 · A test that writes a fixed date ('15 Dec 2026') breaks two days later; tests must take today from scripts/clock.py _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-17 · A README that names a per-video file must write content/<video>/..., or the repo check reads it as a missing repo file _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-17 · Whisper small writes a spoken 'the twenty-second of January' as '22 January': use medium.en to prove a date's spoken form _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-17 · A close listen on a clip cut at the sentence edge can miss 'the ... of'; re-hear in the finished video before acting _(video/nvidia-jensen-huang, unknown)_
+- 2026-12-17 · Gates on video 2 were skipped or run late, not weak: status page lagged the work; now an engine STOP _(process/agent-audit-1217, unknown)_
+- 2026-12-17 · flaw_set missed PL ids, so lessons were filed 5 times and hidden from cards _(process/agent-audit-1217, unknown)_
+- 2026-12-17 · A script that takes the output name as its first argument wrote --help.md when an agent ran --help: refuse names starting with '-' _(process/agent-audit-1217, unknown)_
+- 2026-12-17 · This clone fetches only main: any tool reading refs/remotes/origin misses other branches; compare with git ls-remote _(process/orchestration-pm, unknown)_
+- 2026-12-17 · Write the retro as the very last step before the commit: any later generated-file write makes ship's 'retro for the work as it is now' fail _(process/orchestration-pm, unknown)_

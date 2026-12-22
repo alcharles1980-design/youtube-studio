@@ -224,6 +224,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 212 -> status is read from files, never inferred (test_status_now)
 - [ ] PILOT_LESSONS 213 -> local films with the pinned playwright (test_chunks_key, test_local_render_smoke)
 - [ ] PILOT_LESSONS 214 -> the cloud path is off unless YS_CLOUD_EXPERIMENTAL=1
+- [ ] PILOT_LESSONS 215 -> the cloud orchestrator keeps one run record per work folder, caps hub calls, never launches while open (test_cloud_render, test_cloud_states, test_cloud_regressions)
 - [ ] PILOT_LESSONS 160 -> no headline text clipped by or over its own box or kicker (text_fit)
 - [ ] PILOT_LESSONS 161 -> every new picture loaded before its first frame is filmed (preload in page_tmpl; tests/test_r18_imagery_tools.py)
 - [ ] PILOT_LESSONS 162 -> a parallax far plate has no black holes behind a near object (tests/test_r18_imagery_tools.py)
