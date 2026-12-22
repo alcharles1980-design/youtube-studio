@@ -5,4 +5,4 @@ A frozen area needs `<area>.md` (goal, non-goals, invariants, states, failure ca
     Spec sha256: <from: python3 scripts/fix_rounds.py spec-sha <area>>
     Redesign verdict: APPROVE
 
-Then `python3 scripts/fix_rounds.py redesign <area>`, commit, ship.
+Add `REAL findings: 0`, then `python3 scripts/review.py save code docs/redesign/<area>.review.md --area <area>`, then `python3 scripts/fix_rounds.py redesign <area>`, commit, ship. The only other way out is Albert's recorded word: `python3 scripts/approve.py thaw --area <area> --words "..." --source "..."`, then `fix_rounds.py thaw <area>`.

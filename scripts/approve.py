@@ -33,6 +33,7 @@ his word reaches a status page:
       (17 Dec 2026) writes a NEW open ask into ops/asks.yaml in the file's own form (the only way an ask is written, never by hand), reloads it with the engine's own reader to validate it
       (restoring the file on a failure), refuses a repeated id, a straight quotation mark, more than one question, an unknown blocks or stop value, a default not marked (ours).
       `record --ask <id>` (17 Dec 2026) now applies close()'s checks before any write: the ask is open, names THIS video, and its covers phrase is in THIS box.
+  python3 scripts/approve.py thaw --area A --words "<his exact words>" --source "<repo file> line N"    his word that ends a fix-area freeze (rule: scripts/fix_rounds.py)
   python3 scripts/approve.py list [content/<folder>] [--since DAYS]     the ledger rows (date, video, box, words); --since 7 = the last seven days
   python3 scripts/approve.py --help
 
@@ -352,11 +353,29 @@ def raise_ask(a):
     return 0
 
 
+def thaw(a):
+    """approve.py thaw --area A --words "<Albert's exact words>" --source "<repo file> line N": his word that ends a fix-area freeze (scripts/fix_rounds.py thaw A)."""
+    o = dict(zip(a[::2], a[1::2])); area, words, source = o.get('--area', ''), o.get('--words', '').strip(), o.get('--source', '')
+    if not (re.fullmatch(r'[a-z0-9-]+', area) and len(words) > 2 and source): die('usage: approve.py thaw --area A --words "<his exact words>" --source "<repo file> line N"')
+    if re.match(r'(?i)(no\b|not\b|wait\b|stop\b)', words): die('those words are not a yes')
+    row = dict(date=clock_day(), video='youtube-studio', box=f'Thaw fix area {area}', words=words, yn='yes', source=source)
+    why = row_problem(row)
+    if why: die(f'the words are not in the file the source names, so nothing is recorded: {source}')
+    ledger_add(row['date'], row['video'], row['box'], words, source, again=True)
+    print(f'recorded in memory/APPROVALS.md; now: python3 scripts/fix_rounds.py thaw {area}'); return 0
+
+
+def clock_day():
+    import clock
+    d = clock.today(); return f'{d.day} {d.strftime("%b %Y")}'
+
+
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
     if a[0] == 'close': return close(a[1:])
     if a[0] == 'raise': return raise_ask(a[1:])
     if a[0] == 'record': return record(a[1:])
+    if a[0] == 'thaw': return thaw(a[1:])
     if a[0] == 'ask': return ask(a[1:])
     if a[0] == 'check': return check(a[1:])
     if a[0] == 'list': return lst(a[1:])
