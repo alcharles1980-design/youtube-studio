@@ -74,7 +74,10 @@ def load_kept(path=None):
         ln = ln.strip()
         if not ln or ln.startswith('#'): continue
         parts = ln.split(None, 3)
-        if len(parts) == 4 and re.fullmatch(r'[0-9a-f]{7,40}', parts[1]) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', parts[2]): out[parts[0]] = (parts[1], parts[3], parts[2])
+        if len(parts) != 4 or not re.fullmatch(r'[0-9a-f]{7,40}', parts[1]): continue
+        try: datetime.date.fromisoformat(parts[2])
+        except ValueError: continue                      # a bad date is not a kept line (and must not crash check / ship)
+        out[parts[0]] = (parts[1], parts[3], parts[2])
     return out
 
 
@@ -84,7 +87,7 @@ def branch_age_findings(branches, today=None, kept=None, tip=None):
     kept = load_kept() if kept is None else kept
     tip = tip or (lambda n: git('rev-parse', n) or '')
     for name, age in sorted(branches, key=lambda x: -x[1]):
-        fresh = name in kept and (today or clock.today()) - datetime.date.fromisoformat(kept[name][2]) <= datetime.timedelta(days=KEPT_DAYS)
+        fresh = name in kept and datetime.timedelta(0) <= (today or clock.today()) - datetime.date.fromisoformat(kept[name][2]) <= datetime.timedelta(days=KEPT_DAYS)
         if age > BRANCH_WARN_DAYS and fresh and (tip(name) or '').strip().startswith(kept[name][0]):
             out.append(('WARN', 'branch-kept', f"{name}: kept unmerged on purpose ({kept[name][1][:100]}), last commit {age} days ago")); continue
         if age > BRANCH_REAL_DAYS: out.append(('REAL', 'branch-stale', f"{name}: not merged into main, last commit {age} days ago (merge it, or say why it waits: ops/kept_branches.txt)"))

@@ -8,9 +8,9 @@ fails = []
 def ok(c, m): (None if c else fails.append(m))
 with tempfile.TemporaryDirectory() as d:
     f = pathlib.Path(d) / 'kept.txt'
-    f.write_text('# comment\norigin/old abc1234 2026-12-22 a backup kept as a record\norigin/bad nothex 2026-12-22 ignored\n')
+    f.write_text('# comment\norigin/old abc1234 2026-12-22 a backup kept as a record\norigin/bad nothex 2026-12-22 ignored\norigin/typo abc1234 2026-13-45 bad date\norigin/future abc1234 2099-01-01 never lapses?\n')
     kept = pm.load_kept(f)
-ok(set(kept) == {'origin/old'}, f'only well-formed lines are read: {kept}')
+ok(set(kept) == {'origin/old', 'origin/future'}, f'only well-formed lines are read: {kept}')
 tips = {'origin/old': 'abc1234def\n', 'origin/new': 'fff\n'}
 r = pm.branch_age_findings([('origin/old', 20), ('origin/new', 20)], today=datetime.date(2026, 12, 23), kept=kept, tip=lambda n: tips[n])
 codes = {t.split(':')[0]: (lvl, c) for lvl, c, t in r}
@@ -19,9 +19,10 @@ ok(codes['origin/new'] == ('REAL', 'branch-stale'), f'an unlisted old branch sta
 tips['origin/old'] = '9999999\n'
 r = pm.branch_age_findings([('origin/old', 20)], today=datetime.date(2026, 12, 23), kept=kept, tip=lambda n: tips[n])
 ok(r[0][:2] == ('REAL', 'branch-stale'), f'a new commit on a kept branch makes it REAL again: {r}')
-import datetime
 r = pm.branch_age_findings([('origin/old', 40)], today=datetime.date(2027, 2, 1), kept=kept, tip=lambda n: 'abc1234\n')
 ok(r[0][:2] == ('REAL', 'branch-stale'), f'a kept line older than 30 days lapses: {r}')
+r = pm.branch_age_findings([('origin/future', 40)], today=datetime.date(2027, 2, 1), kept=kept, tip=lambda n: 'abc1234\n')
+ok(r[0][:2] == ('REAL', 'branch-stale'), f'a kept line dated in the future does not count: {r}')
 real = pm.load_kept()
 ok(all(len(v[0]) >= 7 for v in real.values()), 'the real ops/kept_branches.txt parses')
 if fails: print('\n'.join(fails)); print(f'FAIL: {len(fails)}'); sys.exit(1)
