@@ -2,8 +2,8 @@
 """One pre-review command: every automatic check, one PASS / FAIL table (20 Dec 2026, Albert's speed-up plan item 2; PILOT_LESSONS 118).
 
 usage: python3 scripts/precheck.py content/<folder> [--stage script|pictures|render] [--serial] [--json]
-  --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script
-           pictures the script checks + scene_events, card_sources, overlay_overlap, docpage_quotes, variety_check, R18 imagery checks (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check, ai_disclosure), info_check, plan_holds, frame_fill (the newest pictures pack's stills),
+  --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script, quote_ground, xbrl_match, evidence_check
+           pictures the script checks + scene_events, card_sources, overlay_overlap, docpage_quotes, media_listed, variety_check, R18 imagery checks (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check, ai_disclosure), info_check, plan_holds, frame_fill (the newest pictures pack's stills),
                     contract_check --stage render (the PICTURES-REVIEW / ROUNDS-PICTURES / LISTEN-BODY lines are what the later reviews and voice produce, so they are shown but do not count here)
            render   the pictures checks + the whole of contract_check --stage render (nothing set aside)
   Checks run two at a time and take about 2 minutes or less. Exit 0 = every row PASS (or SKIP: not applicable, said why); 1 = any FAIL.
@@ -116,7 +116,8 @@ def checks(v, stage):
     spec, claims = has(v, 'visuals/spec.py'), has(v, 'claims.yaml')
     rows = [('ai_tells', tool('ai_tells', 'ai_tells.py', lambda v_, c: [v_ / 'script.md'], ai_tells_ok), True, ''),
             ('fix_quotes', tool('fix_quotes', 'fix_quotes.py', lambda v_, c: [v_]), True, ''),
-            ('contract script', contract('script'), True, '')]
+            ('contract script', contract('script'), True, ''),
+            *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), claims, 'no claims.yaml yet') for n in ('quote_ground', 'xbrl_match', 'evidence_check')]]      # PILOT_LESSONS 217-219
     if stage == 'script': return rows
     env_vis = lambda v_, c: [v_]
     rows += [('scene_events', tool('scene_events', 'scene_events.py', env_vis), spec, 'no visuals/spec.py yet'),
@@ -129,6 +130,7 @@ def checks(v, stage):
                          'near_copy', 'scene_similarity', 'shot_kind')],     # the last three: R19 (20 Dec 2026), strict for videos from 2026-12-21 and SpaceX v5+
              ('info_check', tool('info_check', 'info_check.py', lambda v_, c: [v_, '--quiet']), spec, 'no visuals/spec.py yet'),
              ('plan_holds', tool('plan_holds', 'plan_holds.py', env_vis), spec and has(v, 'voice/sentences.json'), 'no spec or body timings yet'),
+             ('media_listed', tool('media_listed', 'media_listed.py', env_vis), spec, 'no visuals/spec.py yet'),
              ('frame_fill', frame_fill, spec, 'no visuals/spec.py yet'),
              ('contract render', contract('render', SET_ASIDE if stage == 'pictures' else ()), spec, 'no visuals/spec.py yet')]
     return rows

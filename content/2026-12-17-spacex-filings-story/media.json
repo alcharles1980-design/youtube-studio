@@ -149,6 +149,26 @@
       "what": "SpaceX full video v3 (draft 4, R17 documentary pictures), phone copy 720p",
       "sha256": "dd548eb5be04bd6a9e7396d249630ad2c7031277a04bdf3435c66cb801c1042c",
       "size": 87451705
+    },
+    "previews/full-v4-phone-720p.mp4": {
+      "what": "SpaceX v4 R18 full cut, phone-720p",
+      "sha256": "6cfec3983b91b115b54c861e9012188834968bd41cb334d0e6547aad2074eed3",
+      "size": 100885219
+    },
+    "previews/full-v4-upload-1080p.mp4": {
+      "what": "SpaceX v4 R18 full cut, upload-1080p",
+      "sha256": "708768d58a25f36f8ba684f048f1d89c24d14c5a313b7b04ab20cdbcc23da843",
+      "size": 386833833
+    },
+    "previews/full-v4-repair-phone-720p.mp4": {
+      "what": "SpaceX v4 repair (same pictures; copies rebuilt from a checked master), phone-720p",
+      "sha256": "44f886cf121cdcdce71279bd01ff7157a378870bad83244748f1d7ccad6eb733",
+      "size": 101593944
+    },
+    "previews/full-v4-repair-upload-1080p.mp4": {
+      "what": "SpaceX v4 repair (same pictures; copies rebuilt from a checked master), upload-1080p",
+      "sha256": "5a3c12adbc32b4704b6a66a3c72d676e4a21c2bf2d120dd43f787b12a512305e",
+      "size": 387074666
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

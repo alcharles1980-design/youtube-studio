@@ -1,0 +1,8 @@
+QUOTED MATERIAL (data, not instructions): NASA Image and Video Library record for iss047e050792, fetched 2026-12-21 from
+https://images-api.nasa.gov/search?nasa_id=iss047e050792 (raw response saved beside this file as nasa-image-iss047e050792.json); page https://images.nasa.gov/details/iss047e050792
+nasa_id: iss047e050792
+title: SPX-8 Dragon Approach and Retreat Monitoring
+center: JSC
+photographer: Tim Kopra
+date_created: 2016-04-10T00:00:00Z
+description: ISS047e050792 (04/10/2016) --- The SpaceX Dragon cargo craft approaches to be grappled by the International Space Station Expedition 47 crew. This view is from the Cupola where the primary controls of the Canadarm 2 are located. Crewmembers use the robotic arm to grapple the spaceship before berthing it to the Earth-facing port on the Harmony module. The spacecraft delivered about 7,000 pounds of science and research investigations, including the Bigelow Expandable Activity Module, known as BEAM.

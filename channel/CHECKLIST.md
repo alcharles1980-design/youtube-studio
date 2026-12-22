@@ -177,6 +177,11 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] One clear series name and look, so videos are recognised
 - [ ] No investment advice, ever: explain, never tell people what to buy
 - [ ] R10: `python pipeline/qa/ai_tells.py script.md` shows no "R10 FRAGMENTS" (narration sounds like a person, not headlines)
+- [ ] PILOT_LESSONS 130 -> every chart bar and label drawn 0.3 s before the cut (chart_complete)
+- [ ] PILOT_LESSONS 131 -> no text over text or past its card edge (card_overlap)
+- [ ] PILOT_LESSONS 132 -> a pace cutaway never takes the cards away mid-explanation (no check)
+- [ ] PILOT_LESSONS 133 -> empty space inside paper panels counts against frame fill (frame_fill)
+- [ ] PILOT_LESSONS 134 -> map.md shows each picture card as words, not HTML (test_map_card_words)
 
 ## Speed-up tools (added 20 Dec 2026, PILOT_LESSONS 116-119; Albert 15:41 ET)
 - [ ] PILOT_LESSONS 116 -> stills and a 2-minute sample sent to Albert before any full render (preview)
@@ -220,3 +225,11 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 213 -> local films with the pinned playwright (test_chunks_key, test_local_render_smoke)
 - [ ] PILOT_LESSONS 214 -> the cloud path is off unless YS_CLOUD_EXPERIMENTAL=1
 - [ ] PILOT_LESSONS 215 -> the cloud orchestrator keeps one run record per work folder, caps hub calls, never launches while open (test_cloud_render, test_cloud_states, test_cloud_regressions)
+- [ ] PILOT_LESSONS 160 -> no headline text clipped by or over its own box or kicker (text_fit)
+- [ ] PILOT_LESSONS 161 -> every new picture loaded before its first frame is filmed (preload in page_tmpl; tests/test_r18_imagery_tools.py)
+- [ ] PILOT_LESSONS 162 -> a parallax far plate has no black holes behind a near object (tests/test_r18_imagery_tools.py)
+- [ ] PILOT_LESSONS 163 -> pack probe kept and re-filmed after page change; finished render paced (pace_probe.py)
+- [ ] PILOT_LESSONS 216 -> one job one tag; spend figures come only from spend() (test_spend_one_source)
+- [ ] PILOT_LESSONS 217 -> every quote is word for word in its saved source (quote_ground)
+- [ ] PILOT_LESSONS 218 -> a filing number that cites XBRL equals the saved fact (xbrl_match)
+- [ ] PILOT_LESSONS 219 -> every claim row has its saved file with a recorded sha256 (evidence_check)

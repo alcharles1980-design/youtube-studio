@@ -9,7 +9,7 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 **Job:** Plan and make the pictures so every sentence has something new to look at and every number on screen is the script's number.
 **Owns:** `visuals/` (spec.py, hook_page.py, backgrounds, prompts); status.md sections 4b (the `visuals/hook_page.py` box) and 6 (gates 6-7b; process steps 9-11).
 **First, every run (Albert, 14 Dec 2026):** read `channel/AGENT_STANDARDS.md` and your stage's row; you are not done until its checks pass. Read `learning/agents/art-director.md` FIRST, always, if it exists, before the rest of this reading (your own past findings and the check that now catches each; added 14 Dec 2026, setup review; "first" corrected 17 Dec 2026: the engine's brief carries it). For this stage also:
-- P22 -> every chart to scale, inside the frame, making the voice's comparison (no check)
+- P22 -> every chart to scale, inside the frame, making the voice's comparison (chart_complete)
 - P23 -> every overlay at least 3 vh inside every edge (no check)
 - P24 -> real people only from the approved drawings in visuals/refs/ (no check)
 - P25 -> no placeholder or colour-changing number cards (no check)

@@ -1,0 +1,122 @@
+items:
+- id: nasa_2010_11_24_maf_aerials_city_8x10
+  url: https://images.nasa.gov/details/2010.11.24%20MAF%20Aerials-city%208x10
+  title: NASA's Michoud Assembly Facility
+  author: sbseipel
+  licence: NASA public domain
+  credit_line: 'Image: NASA / sbseipel'
+  date_fetched: '2026-12-20'
+  chapter: '6'
+  kind: photo
+  looked: Aerial photo of the Michoud Assembly Facility beside the river near New
+    Orleans, Louisiana (a 2010 photo); no logos, no people
+  file_url: http://images-assets.nasa.gov/image/2010.11.24 MAF Aerials-city 8x10/2010.11.24
+    MAF Aerials-city 8x10~large.jpg
+  date_created: '2010-11-24'
+- id: nasa_ksc_20180206_ph_kls02_0042
+  url: https://images.nasa.gov/details/KSC-20180206-PH_KLS02_0042
+  title: SpaceX Falcon Heavy Demo Flight - Liftoff
+  author: NASA/Kim Shiflett
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Kim Shiflett'
+  date_fetched: '2026-12-20'
+  chapter: '7'
+  kind: photo
+  looked: Falcon Heavy demo flight lifting off from Kennedy Space Center, 6 Feb 2018,
+    seen across marsh and sea; no people; a small SpaceX sign far right (not a logo
+    feature). Must be captioned as 2018, a Falcon Heavy, not a 2026 launch
+  file_url: http://images-assets.nasa.gov/image/KSC-20180206-PH_KLS02_0042/KSC-20180206-PH_KLS02_0042~large.jpg
+  date_created: '2018-02-06'
+- id: nasa_iss073e0735314
+  url: https://images.nasa.gov/details/iss073e0735314
+  title: A SpaceX Dragon cargo spacecraft approaches the International Space Station
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-20'
+  chapter: '6'
+  kind: photo
+  looked: 'A Dragon cargo spacecraft approaching the ISS seen through a window with
+    Earth below; no people, no logos. Caption: Dragon cargo ship (not Starship)'
+  file_url: http://images-assets.nasa.gov/image/iss073e0735314/iss073e0735314~large.jpg
+  date_created: '2025-08-25'
+- id: nasa_ksc_2010_5801
+  url: https://images.nasa.gov/details/KSC-2010-5801
+  title: KSC-2010-5801
+  author: KSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / KSC'
+  date_fetched: '2026-12-20'
+  chapter: '2'
+  kind: photo
+  looked: Falcon 9 with a Dragon spacecraft climbing on a pillar of smoke after launch
+    from Cape Canaveral, seen across the water from far away on 8 Dec 2010; no people,
+    no logos. Caption as the December 2010 demo flight
+  file_url: http://images-assets.nasa.gov/image/KSC-2010-5801/KSC-2010-5801~large.jpg
+  date_created: '2010-12-08'
+- id: nasa_iss047e050792
+  url: https://images.nasa.gov/details/iss047e050792
+  title: SPX-8 Dragon Approach and Retreat Monitoring
+  author: Tim Kopra
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Tim Kopra'
+  date_fetched: '2026-12-20'
+  chapter: '2'
+  kind: photo
+  looked: A SpaceX Dragon cargo craft seen from a station window over cloudy Earth,
+    10 Apr 2016, about to be grappled; no people; caption as a 2016 cargo flight
+  file_url: http://images-assets.nasa.gov/image/iss047e050792/iss047e050792~large.jpg
+  date_created: '2016-04-10'
+- id: nasa_iss067e014471
+  url: https://images.nasa.gov/details/iss067e014471
+  title: iss067e014471
+  author: JSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / JSC'
+  date_fetched: '2026-12-20'
+  chapter: '2'
+  kind: photo
+  looked: SpaceX Crew Dragon (Endurance) seen from a station window over Earth, 12
+    Apr 2022; no people. Caption as a 2022 crew capsule, not the first crew flight
+  file_url: http://images-assets.nasa.gov/image/iss067e014471/iss067e014471~large.jpg
+  date_created: '2022-04-12'
+- id: nasa_ksc_2012_5707
+  url: https://images.nasa.gov/details/KSC-2012-5707
+  title: KSC-2012-5707
+  author: KSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / KSC'
+  date_fetched: '2026-12-20'
+  chapter: '2'
+  kind: photo
+  looked: A white Falcon 9 rocket with a Dragon capsule on top, on a pad tower under
+    cloudy sky, Oct 2012 (CRS-1 preparations); no people visible
+  file_url: http://images-assets.nasa.gov/image/KSC-2012-5707/KSC-2012-5707~large.jpg
+  date_created: '2012-10-07'
+- id: nasa_ksc_20171215_ph_kls01_0093
+  url: https://images.nasa.gov/details/KSC-20171215-PH_KLS01_0093
+  title: SpaceX CRS-13 First Stage Booster Landing
+  author: NASA/Kim Shiflett
+  licence: NASA public domain
+  credit_line: 'Image: NASA / Kim Shiflett'
+  date_fetched: '2026-12-20'
+  chapter: '2'
+  kind: photo
+  looked: A Falcon 9 first stage descending under its own power against a blue sky
+    with cloud, after the CRS-13 launch on 15 Dec 2017; no people. Caption as 2017,
+    not the December 2015 first landing
+  file_url: http://images-assets.nasa.gov/image/KSC-20171215-PH_KLS01_0093/KSC-20171215-PH_KLS01_0093~large.jpg
+  date_created: '2017-12-15'
+- id: nasa_ksc_2011_5103
+  url: https://images.nasa.gov/details/KSC-2011-5103
+  title: KSC-2011-5103
+  author: KSC
+  licence: NASA public domain
+  credit_line: 'Image: NASA / KSC'
+  date_fetched: '2026-12-20'
+  chapter: '2'
+  kind: photo
+  looked: The SpaceX Launch Control Center building at Cape Canaveral under a blue
+    sky, July 2011; shows the company name on the building; no people
+  file_url: http://images-assets.nasa.gov/image/KSC-2011-5103/KSC-2011-5103~large.jpg
+  date_created: '2011-07-06'

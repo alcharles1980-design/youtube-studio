@@ -7,6 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i254 PL117 -> A look at the whole film was a second 1080p render -> no check yet
 - i256 PL119 -> Disk filled by files already on Hugging Face -> no check yet
 - i260 PL153 -> Text overlapped or overflowed cards and reached a review -> no check yet
-- i315 NEW -> Seven review rounds on the cloud orchestrator each found a new double charge; patching... -> no check yet
-- i316 NEW -> A branch passed its own tests and preflight yet broke every local hook film... -> no check yet
-- ... and 25 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- i405 PL134 -> map.md printed raw HTML for picture cards -> no check yet
+- i406 PL160 -> Anton text boxes clipped or overlapped their kickers -> no check yet
+- ... and 39 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

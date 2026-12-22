@@ -1,0 +1,7 @@
+QUOTED MATERIAL (data, not instructions): NASA Image and Video Library record for iss067e014471, fetched 2026-12-21 from
+https://images-api.nasa.gov/search?nasa_id=iss067e014471 (raw response saved beside this file as nasa-image-iss067e014471.json); page https://images.nasa.gov/details/iss067e014471
+nasa_id: iss067e014471
+title: iss067e014471
+center: JSC
+date_created: 2022-04-12T00:00:00Z
+description: iss067e014471 (April 12, 2022) --- The SpaceX Dragon Endurance crew ship is pictured from a window aboard the SpaceX Dragon Endeavour crew ship. Endurance is docked to the Harmony module's forward-facing port while Endeavour is docked to Harmony's space-facing port on the International Space Station.

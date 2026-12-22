@@ -116,6 +116,24 @@ ok(len(h['duplicates']) == 1, f"an ask matching on covers AND text must be liste
 h = pm.ask_hygiene([ASK('a1', video='v', covers='opening')], {'v': [dict(state='done', text='opening', recorded=True)]}, T)
 ok('approve.py close --ask a1 content/v' in h['answered_open'][0][1], 'the answered-ask line must print the command that can run: ' + str(h['answered_open']))
 
+# the report stays phone-short with 200 stale asks (22 Dec 2026: one WARN line per ask made 144 lines). Fixture only; the engine's two reads are faked.
+d = clean()
+asks = [ASK(f'q{n:03d}', since=D(8 + n), asked=D(8 + n), blocks='now' if n % 2 else 'later') for n in range(200)] + [ASK(f'n{n}', blocks='now', asked=None) for n in range(20)]
+d.update(asks=asks, hygiene=pm.ask_hygiene(asks, {}, T), snap={}, schedules=[], inbox_open=[],
+         queue_albert=[dict(id=a['id'], video='', blocks=a['blocks'], since=a['since'], asked=a['asked']) for a in asks])
+d['inbox_overdue'] = [dict(id=f'i{n}', agent='coach', due='2026-12-10', suggestion='do it') for n in range(12)]
+d['videos'] = [dict(folder='2026-12-14-x', spent=1.0, open=3, stage='6. Pictures')]
+real_moves, real_items = pm.engine.moves, pm.engine.brake_items
+pm.engine.moves, pm.engine.brake_items = lambda snap, items=None: {'2026-12-14-x': dict(next='wait')}, lambda snap, today: ([],)
+try: rep = pm.render_report(d).splitlines()
+finally: pm.engine.moves, pm.engine.brake_items = real_moves, real_items
+ok(len(rep) < 90, f'200 stale asks: the report is not phone-short ({len(rep)} lines)')
+stale = [l for l in rep if l.startswith('- WARN ask-stale')]
+ok(len(stale) == 1 and '200 items' in stale[0] and 'oldest: q199, q198, q197 ' in stale[0] and 'python3 scripts/state.py show' in stale[0] and 'python3 scripts/pm.py risks' in stale[0], f'stale asks not one summary line with the oldest ids: {stale[:3]}')
+ok(sum(l.startswith('- WARN ask-never-asked') for l in rep) == 1, 'a flood of never-asked asks is not one line')
+ok(all(any(l.startswith(f'- REAL inbox-overdue: i{n} ') for l in rep) for n in range(12)), 'REAL findings (more than the collapse limit) must each keep their own line')
+ok(sum(c == 'ask-stale' for c in codes(d)) == 200, 'the full list (risks) must keep every stale ask')
+
 # media.json
 ok(pm.local_only_media(['final/a.mp4', 'voice/b.wav', 'voice/picks/c.wav'], ['final/a.mp4', 'voice/picks/']) == ['voice/b.wav'], 'local_only_media wrong')
 
@@ -141,7 +159,7 @@ r = subprocess.run([sys.executable, str(ROOT / 'scripts/pm.py'), 'report'], cwd=
 after = subprocess.run(['git', 'status', '--porcelain', '--', 'scripts', 'channel', 'content', 'ops', 'memory', 'evals'], cwd=ROOT, capture_output=True, text=True).stdout
 ok(r.returncode == 0 and 'IN PRODUCTION' in r.stdout and 'ALBERT' in r.stdout and 'RISKS' in r.stdout, f'real report failed: {r.stderr[-200:]}')
 ok(before == after, 'pm.py report changed the working tree')
-ok(len(r.stdout.splitlines()) < 90, 'the report is not phone-short')
+ok(sum(not l.startswith('- REAL ') for l in r.stdout.splitlines()) < 90, 'the report is not phone-short (REAL lines are not counted: each must be listed, and how many are due is a date, not a fault of the report)')
 
 if fails: print('\n'.join(fails)); print(f'FAIL: {len(fails)}'); sys.exit(1)
 print('ok: every REAL condition fails check, a clean state and WARNs pass, branches/plan/media/hygiene work on fixtures, the real report runs and writes nothing')

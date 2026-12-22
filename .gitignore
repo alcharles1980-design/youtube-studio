@@ -39,3 +39,10 @@ secrets/
 /.cache/
 sessions/ledger/mem_check.json
 sessions/ledger/*.txt
+# SpaceX video (R18 trial, 20 Dec 2026): new pictures live on Hugging Face (Greattests/youtube-studio-media), listed in visuals/media_manifest.json; fetch with pipeline/imagery/media_sync.py
+/content/2026-12-17-spacex-filings-story/visuals/archive/
+/content/2026-12-17-spacex-filings-story/visuals/archive_pending/
+/content/2026-12-17-spacex-filings-story/visuals/depth/
+/content/2026-12-17-spacex-filings-story/visuals/backgrounds/p4[5-9][a-z]*.jpg
+/content/2026-12-17-spacex-filings-story/visuals/backgrounds/p5[0-3][a-z]*.jpg
+/content/2026-12-17-spacex-filings-story/visuals/backgrounds/*.jpg

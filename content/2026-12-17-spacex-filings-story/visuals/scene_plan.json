@@ -395,6 +395,7 @@
   "words|0|0": "open_book_desk",
   "words|1|0": "deal_table",
   "yearly|0|0": "power_pylons",
-  "yearly|1|0": "solar_field_power"
+  "yearly|1|0": "solar_field_power",
+  "lthirtyfive|1|1": "risk_page"
  }
 }

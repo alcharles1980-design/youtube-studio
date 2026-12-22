@@ -1,0 +1,1780 @@
+style: house
+images:
+  p45a:
+    p: 45
+    note: 'A calm morning view of a coastal rocket factory yard: a few small white rocket parts on trailers, a low hangar, a single yellow crane, long shadows, pale blue sky.'
+    w: 1344
+    h: 768
+  p45b:
+    p: 45
+    note: A wooden table by a window with two neat stacks of gold coins side by side, the left stack small and the right stack almost twice as tall, soft morning light, a green plant behind.
+    w: 1344
+    h: 768
+  p45c:
+    p: 45
+    note: 'A huge construction field seen from above at a slight angle: many tall yellow cranes, steel frames, half-built white rocket bodies lying in giant open sheds, trucks, busy but no people.'
+    w: 1344
+    h: 768
+  p45d:
+    p: 45
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. Two tall cliff edges facing each
+      other across a canyon that is clearly wider at the top than at the bottom, a thin rope bridge stretched thin between them, warm dusk light.'
+    w: 1344
+    h: 768
+  p45l:
+    p: 45
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. The left half-frame idea as a
+      single full picture: a small neat pile of gold coins on a plain table under a lamp, calm warm light, shallow depth.'
+    w: 1344
+    h: 768
+  p45r:
+    p: 45
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A giant towering pile of steel
+      beams, cables, pipes and concrete blocks heaped up like a mountain on a building site, a tiny crane beside it, grey sky.'
+    w: 1344
+    h: 768
+  p46a:
+    p: 46
+    note: A long wooden counter in an office with a tall wall of neatly stacked, tied-up paper order forms, a brass stamp and a lamp, warm light.
+    w: 1344
+    h: 768
+  p46b:
+    p: 46
+    note: A thick blank paper contract lying on a desk with a pen across it, a mug, window light, no writing at all on the paper.
+    w: 1344
+    h: 768
+  p46c:
+    p: 46
+    note: A row of tall wooden filing shelves stuffed with sealed blank envelopes and folders, a rolling ladder, soft golden light.
+    w: 1344
+    h: 768
+  p46d:
+    p: 46
+    note: A calm river valley at sunrise with a long road of stepping stones marching toward distant mountains, a gold coin on each stone.
+    w: 1344
+    h: 768
+  p46e:
+    p: 46
+    note: A big old-fashioned ledger book open on a desk with an hourglass beside it, the sand mostly in the lower half, warm lamp light.
+    w: 1344
+    h: 768
+  p46f:
+    p: 46
+    note: A farmer's wooden barn full to the roof with golden hay bales stacked in neat rows, sunlight through the doors, harvest-time feeling.
+    w: 1344
+    h: 768
+  p46g:
+    p: 46
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A calendar wall with the next
+      twelve months laid out as twelve empty cream-coloured squares, a few already stamped with a green tick, a pencil, soft light.'
+    w: 1344
+    h: 768
+  p46w1:
+    p: 46
+    note: A white home satellite dish on a roof of a country house, blue sky.
+    w: 768
+    h: 768
+  p46w2:
+    p: 46
+    note: A small white cargo space capsule floating above the blue Earth, black sky.
+    w: 768
+    h: 768
+  p46w3:
+    p: 46
+    note: A tall slim white rocket standing upright on a coastal launch pad at dawn.
+    w: 768
+    h: 768
+  p46w4:
+    p: 46
+    note: A flat grey satellite with one solar panel floating above the Earth.
+    w: 768
+    h: 768
+  p46w5:
+    p: 46
+    note: A modern office desk with a laptop showing nothing but a glowing blank screen, a coffee cup, window light.
+    w: 768
+    h: 768
+  p46w6:
+    p: 46
+    note: A ship at sea with a small white dish on its deck under a bright sky.
+    w: 768
+    h: 768
+  p47a:
+    p: 47
+    note: A very tall stainless-steel rocket, a smooth shiny silver cylinder on a shorter silver booster, standing on a coastal launch pad under pale dawn light, a steel tower beside it, calm sea behind.
+    w: 1344
+    h: 768
+  p47b:
+    p: 47
+    note: A research workshop floor with many engine parts, test stands and cranes, tall silver rocket sections lying on cradles, bright work lights, no people.
+    w: 1344
+    h: 768
+  p47c:
+    p: 47
+    note: A huge silver two-stage rocket lifting off in a huge cloud of orange fire and white smoke, climbing straight up into a golden sky, flat coast below.
+    w: 1344
+    h: 768
+  p47d:
+    p: 47
+    note: The silver upper stage of a rocket in orbit high above the blue Earth, its payload bay open, a tidy stack of flat satellites sliding out, thin sunlight on the metal.
+    w: 1344
+    h: 768
+  p47e:
+    p: 47
+    note: A neat row of sealed brown money envelopes and a single gold coin placed on a desk in front of a large window showing a rocket far away on a launch pad.
+    w: 1344
+    h: 768
+  p48map:
+    p: 48
+    note: A flat illustrated map of the southern United States coast on a cream parchment look, soft green land and pale blue sea, the Gulf of Mexico in the middle and the Louisiana river delta clear on
+      the right, a small dotted route line. No labels, no place names.
+    w: 1344
+    h: 768
+    kind: map
+  p48a:
+    p: 48
+    note: 'A wide marshy coast of Louisiana at sunrise: bayou channels, reeds, a long straight canal, flat green land, huge pale sky, a few cranes far away.'
+    w: 1344
+    h: 768
+  p48b:
+    p: 48
+    note: 'A big new spaceport under construction on a flat coast: two tall steel launch towers, wide concrete pads, tanks and cranes, a long new road, marsh and trees.'
+    w: 1344
+    h: 768
+  p48c:
+    p: 48
+    note: A grid of white ground-station dish antennas on a green field, all tilted to the same sky, a service road and a small white building, bright daylight.
+    w: 1344
+    h: 768
+  p48d:
+    p: 48
+    note: A rocket nose cone opening like a clam shell in the dark blue sky, a tall tidy stack of many flat grey satellites sliding out, Earth below.
+    w: 1344
+    h: 768
+  p49a:
+    p: 49
+    note: 'A huge data centre hall seen down a long aisle: dozens of tall black server racks with small green lights, cool blue light, pipes overhead.'
+    w: 1344
+    h: 768
+  p49b:
+    p: 49
+    note: Big grey power pylons marching across a plain at sunset with thick cables, a giant electrical substation with transformers in the foreground, orange sky.
+    w: 1344
+    h: 768
+  p49c:
+    p: 49
+    note: 'A giant cooling plant beside a data centre: huge round fans, silver pipes and white steam rising, blue evening light.'
+    w: 1344
+    h: 768
+  p49d:
+    p: 49
+    note: Three glowing server racks growing from one small rack to a row of three, drawn like a staircase of lights in a dark hall.
+    w: 1344
+    h: 768
+  p49e:
+    p: 49
+    note: A tall glass bank tower at dusk with warm lit windows and a long polished boardroom table with a signing pen, no people.
+    w: 1344
+    h: 768
+  p49f:
+    p: 49
+    note: A huge pallet of blank wooden crates stacked high in a warehouse, each crate stencilled only with a tiny circuit symbol, forklift tracks on the floor.
+    w: 1344
+    h: 768
+  p49g:
+    p: 49
+    note: A big gate-folded paper lease lying on a table beside a brass key and a small model of a data centre, soft window light, the paper has no writing.
+    w: 1344
+    h: 768
+  p49h:
+    p: 49
+    note: A cash pile seen as a small stack of gold bars in an open vault, one bar gently sliding away across the floor, warm light.
+    w: 1344
+    h: 768
+  p49i:
+    p: 49
+    note: A big semiconductor clean-room with long rows of silver machines, workers' empty white suits hanging on a rack, blue-white light.
+    w: 1344
+    h: 768
+  p49j:
+    p: 49
+    note: A close view of a silicon wafer, a shiny round disc with a pattern of tiny squares, held up under a bright lamp on a clean bench.
+    w: 1344
+    h: 768
+  p49k:
+    p: 49
+    note: A wide flat Texas plain at sunrise with a huge new factory site marked out by yellow bulldozers, long straight roads and a water tower, huge sky.
+    w: 1344
+    h: 768
+  p49l:
+    p: 49
+    note: A flat satellite with two long solar panels and a small round dish floating high above the curve of the Earth, black starry sky, sunlight on the panels.
+    w: 1344
+    h: 768
+  p49m:
+    p: 49
+    note: A dark night sky above the Earth with a glowing ring of tiny computer satellites forming a delicate necklace, a thin line of dawn on the horizon.
+    w: 1344
+    h: 768
+  p49n:
+    p: 49
+    note: A balance scale on a desk, the left side loaded with a giant heap of gold coins and the right side with two tiny coins, strong side light.
+    w: 1344
+    h: 768
+  p49doc:
+    p: 49
+    note: A paper document page lying on a desk seen from above, with neat grey bars where text would be, a pen and a paperclip, soft light. No readable text at all.
+    w: 1344
+    h: 768
+  p50a:
+    p: 50
+    note: A sunrise over a calm green valley with a small white dish on a farmhouse roof catching the first light, warm friendly mood.
+    w: 1344
+    h: 768
+  p50b:
+    p: 50
+    note: A rooftop in a sunny village covered in white satellite dishes, one of them glowing softly, a clear blue sky.
+    w: 1344
+    h: 768
+  p50c:
+    p: 50
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A tall data centre building at
+      dawn with a single green light switched on above its door, empty car park, calm sky.'
+    w: 1344
+    h: 768
+  p50d:
+    p: 50
+    note: A strong old oak tree with deep roots drawn visibly under the ground feeding several small trees around it, golden light.
+    w: 1344
+    h: 768
+  p50e:
+    p: 50
+    note: 'A busy, densely detailed scene painted edge to edge: the whole frame filled with textured clouds, distant hills or buildings, birds, tiny people or vehicles, grass, rocks and clutter in the foreground;
+      no large empty area anywhere, no flat colour wall, every region has texture and small objects. A small furnace that burns steadily, with a sack of coins hanging beside it and a smiling sun above,
+      in a friendly workshop full of tools, shelves, gears and windows.'
+    w: 1344
+    h: 768
+  p51a:
+    p: 51
+    note: A long dark corridor with a single door lit from within, a faint warm light spilling onto the floor, tense mood, no people.
+    w: 1344
+    h: 768
+  p51b:
+    p: 51
+    note: A tall silhouette-like blank mannequin figure standing alone in a spotlight with a question mark shaped shadow on the wall, otherwise empty room.
+    w: 1344
+    h: 768
+  p51c:
+    p: 51
+    note: A big round pie cut into three equal pieces, one piece pulled out and glowing, on a wooden table in a dim room.
+    w: 1344
+    h: 768
+  p51d:
+    p: 51
+    note: A big shop with a single enormous shopping basket carried away through the door, the shelves behind nearly bare, dusk light.
+    w: 1344
+    h: 768
+  p52a:
+    p: 52
+    note: A grand empty shareholder meeting hall with rows of velvet seats, one big golden hand-raising paddle on a stand at the front, tall windows.
+    w: 1344
+    h: 768
+  p52b:
+    p: 52
+    note: A huge ballot box beside many small ballot boxes on a table, the big one towering over the others, soft light.
+    w: 1344
+    h: 768
+  p52c:
+    p: 52
+    note: A heavy brass key hanging from a hook in front of a locked wooden door in a long corridor, warm light.
+    w: 1344
+    h: 768
+  p52d:
+    p: 52
+    note: One tall tree standing alone on a hilltop with a wide empty field around it and a stormy sky behind, dramatic light.
+    w: 1344
+    h: 768
+  p53b1:
+    p: 53
+    note: A busy rocket launch pad at night with tall white rocket on it and bright floodlights, many boosters in a row behind it.
+    w: 1344
+    h: 768
+  p53b2:
+    p: 53
+    note: A quieter launch pad at dusk with one white rocket on it and empty pads either side, long shadows.
+    w: 1344
+    h: 768
+  p53c:
+    p: 53
+    note: A satellite dish on a rooftop with a small price tag hanging from it showing a downward arrow shape, simple warm light.
+    w: 1344
+    h: 768
+  p53d:
+    p: 53
+    note: A coin purse on a table with fewer coins spilling out than before, a window with soft evening light.
+    w: 1344
+    h: 768
+  p49h2:
+    p: 49
+    note: Five tall glass jars standing in a row on a shelf, each jar holding fewer gold coins than the one before, like rent paid year after year, warm light.
+    w: 1344
+    h: 768
+  p49k2:
+    p: 49
+    note: 'A huge new chip factory shell going up on a Texas plain: a big steel frame, cranes, a long line of trucks, bright blue sky.'
+    w: 1344
+    h: 768
+  p49m2:
+    p: 49
+    note: A small flat computer satellite with a faintly glowing core and two small solar wings above white clouds at dawn, black sky above.
+    w: 1344
+    h: 768
+  p49n2:
+    p: 49
+    note: Three stacks of gold coins in a row on a table, short, medium and very tall, the tallest crowned by a tiny rocket model, side light.
+    w: 1344
+    h: 768
+  p50c2:
+    p: 50
+    note: A single bright green lamp lit on top of a tall black server tower in a dim data hall, other racks dark around it.
+    w: 1344
+    h: 768
+  p51e:
+    p: 51
+    note: An empty executive leather chair at the head of a long table in a quiet office, cool light from a window.
+    w: 1344
+    h: 768
+  p51f:
+    p: 51
+    note: A bright busy market street with many different small stalls and striped awnings, many baskets, no people.
+    w: 1344
+    h: 768
+  p53b3:
+    p: 53
+    note: A white rocket lifting off from a coastal pad in bright daylight with a bright flame, seabirds and a calm sea.
+    w: 1344
+    h: 768
+  p53b4:
+    p: 53
+    note: A tidy row of empty launch pads at golden hour with one tiny rocket far away, long shadows, calm.
+    w: 1344
+    h: 768
+  p48e:
+    p: 48
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A long train of many small flat
+      grey satellites strung in a line across the dark sky above the curve of the Earth, a thin glow of atmosphere, each satellite with one small solar panel.'
+    w: 1344
+    h: 768
+  p4a:
+    p: 4
+    note: 'A tidy workshop table with three small model rocket parts in a row: a white rocket body, a round satellite dish and a glowing computer cabinet, soft morning light.'
+    w: 1344
+    h: 768
+  p4b:
+    p: 4
+    note: A small white rocket on a launch pad in the distance, beside a field of white satellite dishes pointing at a pale sky.
+    w: 1344
+    h: 768
+  p4c:
+    p: 4
+    note: A cool dark data hall with rows of glowing blue computer cabinets and a thin small white rocket model standing on a table in front.
+    w: 1344
+    h: 768
+  p5a:
+    p: 5
+    note: A single gold coin standing on its edge on a wooden table next to a row of seven plain white paper cups, soft window light.
+    w: 1344
+    h: 768
+  p5b:
+    p: 5
+    note: A wide hillside covered in white satellite dishes in the sun, a small white rocket far behind them.
+    w: 1344
+    h: 768
+  p5c:
+    p: 5
+    note: A glowing blue data centre hall seen from above, rows of cabinets stretching far away, a small white rocket model on a shelf at the front.
+    w: 1344
+    h: 768
+  p5d:
+    p: 5
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A signpost at a crossroads with
+      three plain arrows pointing three ways under a bright sky, a small white rocket in a field behind.'
+    w: 1344
+    h: 768
+  p6a:
+    p: 6
+    note: An old brick office building front with a plain wooden door and a brass plate, a single paper flag on the roof, soft afternoon light.
+    w: 1344
+    h: 768
+  p6b:
+    p: 6
+    note: A wooden desk with a thick closed ring-bound report, a pen and a mug, a small white model rocket standing beside it.
+    w: 1344
+    h: 768
+  p6c:
+    p: 6
+    note: A paper calendar page pinned to a cork board, with one square circled in red ink and a tiny white rocket drawn beside it.
+    w: 1344
+    h: 768
+  p7a:
+    p: 7
+    note: A pink piggy bank on a wooden table beside a small stack of gold coins and a tiny white rocket model, warm window light.
+    w: 1344
+    h: 768
+  p7b:
+    p: 7
+    note: 'A fully coloured scene: painted coloured sky or wall behind the subject in rich colour, strong colour contrast between the objects and the background, never a blank cream paper ground, detailed
+      floor or landscape to every edge. A mailbox full of folded paper letters with a brass lamp beside it, warm office light.'
+    w: 1344
+    h: 768
+  p7c:
+    p: 7
+    note: A desk with an open paper ledger and a paper envelope, a small white rocket model leaning on the ledger.
+    w: 1344
+    h: 768
+  p8a:
+    p: 8
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small plain white rocket lifting
+      off a tiny Pacific atoll at dusk, a puff of fire low over a calm sea, palm trees in silhouette.'
+    w: 1344
+    h: 768
+  p8b:
+    p: 8
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A tidy workbench with a small
+      fuel pipe on it and a droplet of oil beside a small white rocket engine model, cool light.'
+    w: 1344
+    h: 768
+  p9a:
+    p: 9
+    note: A long wall calendar with two pages pulled forward, a small white rocket model stuck at the first page, warm light.
+    w: 1344
+    h: 768
+  p9b:
+    p: 9
+    note: A tidy desk with a signed agreement, a brass pen and a small white rocket model, bright window.
+    w: 1344
+    h: 768
+  p9c:
+    p: 9
+    note: A white cargo crate beside a small white rocket on a pad, a distant circle of earth above, a calm morning.
+    w: 1344
+    h: 768
+  p9d:
+    p: 9
+    note: A neat stack of gold coins on a desk beside a brass desk lamp, calm warm light.
+    w: 1344
+    h: 768
+  p9e:
+    p: 9
+    note: Two small white rocket models on a workshop bench with blueprints, warm light.
+    w: 1344
+    h: 768
+  p10a:
+    p: 10
+    note: A row of wide stepping stones across a quiet stream, each stone flat and pale, a small white rocket model on the far bank.
+    w: 1344
+    h: 768
+  p10b:
+    p: 10
+    note: A big paper checklist on a wall with several boxes ticked, a brass pen beside it, warm light.
+    w: 1344
+    h: 768
+  p10c:
+    p: 10
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small tidy bank vault door
+      ajar with a stack of gold coins inside and a tiny white rocket model on top.'
+    w: 1344
+    h: 768
+  p11a:
+    p: 11
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. Two tall piles of gold coins
+      on a wooden table, the right pile a little taller than the left, a small white rocket beside them.'
+    w: 1344
+    h: 768
+  p11b:
+    p: 11
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A seesaw balanced in a bright
+      field with a small white rocket model on one end and a bag of coins on the other.'
+    w: 1344
+    h: 768
+  p11c:
+    p: 11
+    note: A workshop corner with a half-built white rocket model on a stand, a coin jar beside it, warm light.
+    w: 1344
+    h: 768
+  p12a:
+    p: 12
+    note: A large old book lying open on a desk beside a brass lamp, a small white rocket model leaning on a stack of books.
+    w: 1344
+    h: 768
+  p12b:
+    p: 12
+    note: A tired desk lamp lit over a pile of papers at night, a small white rocket model on the windowsill.
+    w: 1344
+    h: 768
+  p12c:
+    p: 12
+    note: A telephone and a stack of letters on a wooden desk, evening window light.
+    w: 1344
+    h: 768
+  p12d:
+    p: 12
+    note: An empty meeting room table with a few chairs and a small white rocket model on the table, grey morning.
+    w: 1344
+    h: 768
+  p12e:
+    p: 12
+    note: A lone lantern glowing in a dark workshop beside a small white rocket model, a quiet night.
+    w: 1344
+    h: 768
+  p12f:
+    p: 12
+    note: A small dim workshop at dawn with tools on the wall and a half-built rocket model, a first ray of light on the floor.
+    w: 1344
+    h: 768
+  p13a:
+    p: 13
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small plain white rocket tipping
+      over in a sandy field with a small puff of smoke, a distant calm sea.'
+    w: 1344
+    h: 768
+  p13b:
+    p: 13
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small plain white rocket high
+      above the curve of the Earth, tilting sideways, deep blue sky.'
+    w: 1344
+    h: 768
+  p13c:
+    p: 13
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A calm sea with scattered small
+      pieces of white rocket floating on the water at dawn.'
+    w: 1344
+    h: 768
+  p13d:
+    p: 13
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A second small white rocket on
+      a Pacific atoll lifting off with a plume, evening light.'
+    w: 1344
+    h: 768
+  p14a:
+    p: 14
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small plain white rocket reaching
+      a perfect circle of orbit above the curve of the Earth, glowing sunrise on the edge.'
+    w: 1344
+    h: 768
+  p14b:
+    p: 14
+    note: 'A fully coloured scene: painted coloured sky or wall behind the subject in rich colour, strong colour contrast between the objects and the background, never a blank cream paper ground, detailed
+      floor or landscape to every edge. A calendar with a gold star pressed onto one square, a small white rocket model beside it.'
+    w: 1344
+    h: 768
+  p15a:
+    p: 15
+    note: A small white rocket drifting above a bright blue Earth, a thin ring of orbit drawn around it, calm.
+    w: 1344
+    h: 768
+  p15b:
+    p: 15
+    note: A framed paper certificate on a wall with a gold ribbon, a small white rocket model on a shelf below.
+    w: 1344
+    h: 768
+  p15c:
+    p: 15
+    note: A bright workshop with a small white rocket on a stand and tools hung on the wall, morning light.
+    w: 1344
+    h: 768
+  p16a:
+    p: 16
+    note: A payslip-sized empty paper envelope on a wooden table beside a small white rocket model, sad grey light.
+    w: 1344
+    h: 768
+  p16b:
+    p: 16
+    note: A bright letter being slid under a door, a small white rocket model on the doorstep, golden morning.
+    w: 1344
+    h: 768
+  p17a:
+    p: 17
+    note: A big paper contract with a ribbon on a long desk, a small white rocket model and a small round capsule model beside it, warm light.
+    w: 1344
+    h: 768
+  p17b:
+    p: 17
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A round plain white capsule floating
+      above a bright blue Earth, a thin line pointing to a distant station.'
+    w: 1344
+    h: 768
+  p17c:
+    p: 17
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sea and sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere,
+      the main subject large in the frame. A long row of twelve small white cargo crates lined up like a train on a field of saturated green and gold, close view, a small white rocket behind them, deep
+      blue sky with heavy clouds, hills and a farm.'
+    w: 1344
+    h: 768
+  p18a:
+    p: 18
+    note: A single stepping stone in a stream with a gold coin on it, calm morning light.
+    w: 1344
+    h: 768
+  p18b:
+    p: 18
+    note: A cargo crate being handed from a small white capsule to a table, a gold coin beside it, bright light.
+    w: 1344
+    h: 768
+  p18c:
+    p: 18
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sea and sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere,
+      the main subject large in the frame. A small white rocket on a pad with a truck of cargo crates driving up, close view, saturated green field, hangars, flags, deep blue sky with heavy clouds.'
+    w: 1344
+    h: 768
+  p18d:
+    p: 18
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A calendar with every square
+      ticked off in a long steady row, a small white rocket model on top, golden light.'
+    w: 1344
+    h: 768
+  p20a:
+    p: 20
+    note: A small plain white rocket booster standing upright on a landing pad at dusk, legs out, a plume of smoke clearing, calm sea behind.
+    w: 1344
+    h: 768
+  p21a:
+    p: 21
+    note: A row of small white rocket boosters each carrying a small paper tag, lined up on a pale field at dawn.
+    w: 1344
+    h: 768
+  p21b:
+    p: 21
+    note: A bright blue sky with a long arc drawn over it from a launch pad and back to a landing pad, small white rocket on the arc.
+    w: 1344
+    h: 768
+  p21c:
+    p: 21
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. One small white rocket booster
+      standing proudly alone on a landing pad, a tall paper garland of small flags rising behind it, golden dusk.'
+    w: 1344
+    h: 768
+  p22a:
+    p: 22
+    note: An open rocket fairing like two halves of a shell with a neat stack of flat satellites inside, bright morning.
+    w: 1344
+    h: 768
+  p22b:
+    p: 22
+    note: A stack of flat grey satellites spilling gently out of a rocket nose into a glowing blue sky.
+    w: 1344
+    h: 768
+  p22c:
+    p: 22
+    note: A small white satellite with two broad panels beaming a soft yellow beam down at a green hill with a house.
+    w: 1344
+    h: 768
+  p23a:
+    p: 23
+    note: A night sky filling with hundreds of tiny satellites in long neat lines above a quiet hill and a small white rocket on a pad.
+    w: 1344
+    h: 768
+  p23b:
+    p: 23
+    note: A bright circle of Earth ringed by a thick glowing belt of small satellites, deep blue space.
+    w: 1344
+    h: 768
+  p24a:
+    p: 24
+    note: A rooftop with a small white satellite dish glowing under a morning sun, a village below.
+    w: 1344
+    h: 768
+  p24b:
+    p: 24
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A wall calendar with a monthly
+      gold coin dropping onto each page, a small white rocket model at the bottom.'
+    w: 1344
+    h: 768
+  p24c:
+    p: 24
+    note: A cottage with a white dish on the roof, smoke from the chimney.
+    w: 1344
+    h: 768
+  p24d:
+    p: 24
+    note: A passenger aeroplane flying above clouds with a small white dish bump on its back.
+    w: 1344
+    h: 768
+  p24e:
+    p: 24
+    note: A cargo ship on a calm sea with a small white dish on its deck.
+    w: 1344
+    h: 768
+  p24f:
+    p: 24
+    note: A small office block with a white dish on its flat roof, tidy streets.
+    w: 1344
+    h: 768
+  p24g:
+    p: 24
+    note: A grand building with pillars and a white dish on a tall pole, flags without any symbols.
+    w: 1344
+    h: 768
+  p24h:
+    p: 24
+    note: A hand-sized smartphone shape glowing on a table beside a small white satellite model.
+    w: 1344
+    h: 768
+  p24i:
+    p: 24
+    note: A bright day over a calm green hill with a small white satellite dish on a pole and a phone-shaped cloud floating above it.
+    w: 1344
+    h: 768
+  p24j:
+    p: 24
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A strongbox with a thick padlock
+      and a small white satellite on top, steady blue light.'
+    w: 1344
+    h: 768
+  p25a:
+    p: 25
+    note: A short stack of gold coins on a wooden stool beside a sapling, soft light.
+    w: 1344
+    h: 768
+  p25b:
+    p: 25
+    note: A taller stack of gold coins beside a small tree, a small white rocket in a field behind.
+    w: 1344
+    h: 768
+  p25c:
+    p: 25
+    note: A very tall stack of gold coins towering over a bigger tree, bright golden light.
+    w: 1344
+    h: 768
+  p26a:
+    p: 26
+    note: A small bar of green garden beds growing taller in three steps from left to right, bright light, a satellite dish at the end.
+    w: 1344
+    h: 768
+  p26b:
+    p: 26
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A neat green lawn with a watering
+      can and three small white satellite dishes in a row.'
+    w: 1344
+    h: 768
+  p26c:
+    p: 26
+    note: A big pile of green banknote-coloured leaves under a satellite dish on a sunny hill.
+    w: 1344
+    h: 768
+  p26d:
+    p: 26
+    note: A smaller pile of coins at the foot of a small white rocket on a pad, grey morning.
+    w: 1344
+    h: 768
+  p26e:
+    p: 26
+    note: 'A fully coloured scene: painted coloured sky or wall behind the subject in rich colour, strong colour contrast between the objects and the background, never a blank cream paper ground, detailed
+      floor or landscape to every edge. A bright sun rising over a hill with a satellite dish and a small white rocket both lit golden, a sense of strength.'
+    w: 1344
+    h: 768
+  p27a:
+    p: 27
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A top-down illustrated world
+      map of flat soft-coloured continents on a pale blue sea, no labels, no borders, a few small white rocket arcs drawn across it.'
+    w: 1344
+    h: 768
+  p27b:
+    p: 27
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A huge pile of white shipping
+      crates being weighed on a giant scale, a small white rocket beside it, bright day.'
+    w: 1344
+    h: 768
+  p28a:
+    p: 28
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small white rocket on a pad
+      with a short thin ladder of coins growing slowly beside it, calm morning.'
+    w: 1344
+    h: 768
+  p28b:
+    p: 28
+    note: A giant towering pale rocket on a pad dwarfing a small pile of coins, grey sky.
+    w: 1344
+    h: 768
+  p28c:
+    p: 28
+    note: A big construction site with giant cranes and half-built tall plain white rocket bodies lying in sheds, no people.
+    w: 1344
+    h: 768
+  p28d:
+    p: 28
+    note: A stack of paper blueprints and a model of a very big white rocket on a table, lamplight.
+    w: 1344
+    h: 768
+  p28e:
+    p: 28
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A huge plain white rocket standing
+      on a pad under a dawn sky, quiet, no flame.'
+    w: 1344
+    h: 768
+  p29a:
+    p: 29
+    note: A glowing white satellite dish field at sunrise, strong and steady.
+    w: 1344
+    h: 768
+  p29b:
+    p: 29
+    note: A small white rocket on a launch pad in cooler light.
+    w: 1344
+    h: 768
+  p29c:
+    p: 29
+    note: A sunny hill with rows of small white dishes and a house, bright.
+    w: 1344
+    h: 768
+  p29d:
+    p: 29
+    note: A rocket workshop with a half-built white rocket on a stand, soft light.
+    w: 1344
+    h: 768
+  p29e:
+    p: 29
+    note: A pair of weighing scales in a bright room, a green plant on one side and a small white rocket model on the other, the rocket side lower.
+    w: 1344
+    h: 768
+  p30a:
+    p: 30
+    note: A thick printed booklet with a plain cover lying on a polished desk, a brass lamp, a small white rocket model beside it.
+    w: 1344
+    h: 768
+  p30b:
+    p: 30
+    note: A stack of printed booklets tied with string on a trolley in a bright hallway, a small white rocket model on top.
+    w: 1344
+    h: 768
+  p30c:
+    p: 30
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A third wooden door opening in
+      a hallway of two shut doors, bright cool light spilling out, a small white rocket model by the door.'
+    w: 1344
+    h: 768
+  p31a:
+    p: 31
+    note: A calendar page being turned to a spring page, a small white rocket model on the desk beside a small glowing computer model.
+    w: 1344
+    h: 768
+  p31b:
+    p: 31
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. Two small paper boats meeting
+      on a quiet pond, one with a rocket-shaped sail, the other with a glowing computer, bright light.'
+    w: 1344
+    h: 768
+  p32a:
+    p: 32
+    note: A tidy desk with an old ledger being rewritten in fresh ink, a pen, a small white rocket model and a glowing computer model beside it.
+    w: 1344
+    h: 768
+  p32b:
+    p: 32
+    note: A shelf of old books being replaced by one big book, warm light.
+    w: 1344
+    h: 768
+  p32c:
+    p: 32
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. Three small paper houses drawn
+      together into one big house on a hillside, bright light.'
+    w: 1344
+    h: 768
+  p33a:
+    p: 33
+    note: Three coin stacks of growing height on a long table in sunlight, a small white rocket model at the end.
+    w: 1344
+    h: 768
+  p33b:
+    p: 33
+    note: A rising green hillside path with three stone steps, a small white rocket at the top.
+    w: 1344
+    h: 768
+  p33c:
+    p: 33
+    note: A tall pile of coins with a hole in the bucket beneath it and coins dripping out, soft grey light.
+    w: 1344
+    h: 768
+  p33d:
+    p: 33
+    note: A grey rainy window over a desk with a calculator and a small white rocket model.
+    w: 1344
+    h: 768
+  p33e:
+    p: 33
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A scale with a tall stack of
+      coins on one side and a thin heavy anchor on the other, level, grey light.'
+    w: 1344
+    h: 768
+  p34a:
+    p: 34
+    note: A glowing blue computer cabinet in a dim hall with a small white rocket model glowing beside it.
+    w: 1344
+    h: 768
+  p34b:
+    p: 34
+    note: A giant plain billboard on a city street, a bright sunny day.
+    w: 1344
+    h: 768
+  p34c:
+    p: 34
+    note: A paper subscription box on a doorstep with a ribbon.
+    w: 1344
+    h: 768
+  p34d:
+    p: 34
+    note: A thick bundle of cables running between two glowing data cabinets.
+    w: 1344
+    h: 768
+  p34e:
+    p: 34
+    note: A speech bubble shape floating above a glowing laptop, calm blue room.
+    w: 1344
+    h: 768
+  p34f:
+    p: 34
+    note: A rack of glowing computer chips in soft blue light.
+    w: 1344
+    h: 768
+  p34g:
+    p: 34
+    note: A phone shape on a table showing a plain friendly chat bubble.
+    w: 1344
+    h: 768
+  p34h:
+    p: 34
+    note: A busy bright market stall of small glowing computer screens, a small white rocket model on the counter.
+    w: 1344
+    h: 768
+  p34i:
+    p: 34
+    note: A deep hole in a grey field with a few coins falling in, a glowing computer model on its edge.
+    w: 1344
+    h: 768
+  p34j:
+    p: 34
+    note: A bright green hill with a small white satellite dish and a stack of coins.
+    w: 1344
+    h: 768
+  p34k:
+    p: 34
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A cloudy dark sea with a small
+      boat tipping, coins sinking, grey light.'
+    w: 1344
+    h: 768
+  p34l:
+    p: 34
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small sunny garden with a dish
+      and a watering can.'
+    w: 1344
+    h: 768
+  p34m:
+    p: 34
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. One giant boulder blocking a
+      bright road with a small white rocket model beside it, grey sky.'
+    w: 1344
+    h: 768
+  p35a:
+    p: 35
+    note: A bright grand stock exchange hall with tall pillars and empty benches, a small white rocket model on a stand in the centre, no people.
+    w: 1344
+    h: 768
+  p35b:
+    p: 35
+    note: A glowing paper price tag on a string in the same hall, golden light.
+    w: 1344
+    h: 768
+  p35c:
+    p: 35
+    note: 'A fully coloured scene: painted coloured sky or wall behind the subject in rich colour, strong colour contrast between the objects and the background, never a blank cream paper ground, detailed
+      floor or landscape to every edge. A very tall mountain of gold coins being poured into a giant treasure chest at dawn, a small white rocket at its foot.'
+    w: 1344
+    h: 768
+  p35d:
+    p: 35
+    note: A wide wooden table covered with neat rows of gold coins in three sizes of heaps, bright light.
+    w: 1344
+    h: 768
+  p35e:
+    p: 35
+    note: A giant mountain of gold coins at sunrise with a small white rocket at the foot.
+    w: 1344
+    h: 768
+  p35f:
+    p: 35
+    note: A modest stack of coins on a stool, grey light.
+    w: 1344
+    h: 768
+  p35g:
+    p: 35
+    note: A vault filled to the ceiling with coin sacks, a small white rocket model on top.
+    w: 1344
+    h: 768
+  p35h:
+    p: 35
+    note: A coin jar on a wooden shelf, quiet light.
+    w: 1344
+    h: 768
+  p36a:
+    p: 36
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A plain paper prospectus page
+      on a desk with a brass pen and a small white rocket model, soft light.'
+    w: 1344
+    h: 768
+  p36b:
+    p: 36
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A glowing computer cabinet leading
+      a short parade of a small white rocket and a small white satellite on a bright road.'
+    w: 1344
+    h: 768
+  p37a:
+    p: 37
+    note: A big paper sign saying nothing, hung above a wide double door of a bright bank hall, a small white rocket model on the floor.
+    w: 1344
+    h: 768
+  p37b:
+    p: 37
+    note: A wide paper scroll of bonds rolled out on a long table with a gold seal, warm light.
+    w: 1344
+    h: 768
+  p37c:
+    p: 37
+    note: A narrow wooden bridge over a stream being lifted away by a crane, a small white rocket on the far bank, bright morning.
+    w: 1344
+    h: 768
+  p37d:
+    p: 37
+    note: 'A busy, densely detailed scene painted edge to edge: the whole frame filled with textured clouds, distant hills or buildings, birds, tiny people or vehicles, grass, rocks and clutter in the foreground;
+      no large empty area anywhere, no flat colour wall, every region has texture and small objects. A bright green meadow after the bridge has gone, a clear stream, wild flowers, trees, a village and hills
+      in the distance, birds in a cloudy sky.'
+    w: 1344
+    h: 768
+  p37e:
+    p: 37
+    note: A giant gleaming vault door with a coin pile glowing behind, a small white rocket in front, golden light.
+    w: 1344
+    h: 768
+  p37f:
+    p: 37
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A round glass fish bowl on a
+      table filled almost to the brim with gold coins, a small white rocket beside it.'
+    w: 1344
+    h: 768
+  p37g:
+    p: 37
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small stack of paper government
+      bonds tied with ribbon next to the fish bowl, bright window.'
+    w: 1344
+    h: 768
+  p37h:
+    p: 37
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A wide bright bank hall with
+      a pile of coins sorted in two heaps, no people.'
+    w: 1344
+    h: 768
+  p37i:
+    p: 37
+    note: Two bright coin sacks side by side, labelled by nothing, with a small white rocket model resting on one.
+    w: 1344
+    h: 768
+  p37j:
+    p: 37
+    note: A coin-filled bowl on a signpost at a crossroads, a small white rocket on one path and a little ship on the other, bright day.
+    w: 1344
+    h: 768
+  p37k:
+    p: 37
+    note: A treasure map on a table with a dotted path and a small white rocket model on it, warm light.
+    w: 1344
+    h: 768
+  p38a:
+    p: 38
+    note: A bright cash register on a wooden counter with an open drawer of coins, a small white rocket model beside it.
+    w: 1344
+    h: 768
+  p38b:
+    p: 38
+    note: A small stack of coins and a very tall stack of coins side by side on a table, bright light.
+    w: 1344
+    h: 768
+  p38c:
+    p: 38
+    note: A rising green mountain seen from a valley with a small white rocket on a ridge, sunlight.
+    w: 1344
+    h: 768
+  p38d:
+    p: 38
+    note: A rocket launch pad with a small white rocket and a cargo crate beside it, bright day.
+    w: 1344
+    h: 768
+  p38e:
+    p: 38
+    note: A sunny roof with a field of white satellite dishes, a small white rocket model on a post.
+    w: 1344
+    h: 768
+  p39a:
+    p: 39
+    note: Three bright paper doors standing in an empty meadow, a small white rocket model beside the first one.
+    w: 1344
+    h: 768
+  p39b:
+    p: 39
+    note: A glowing computer cabinet with a small padlock key in its lock and a small paper to-let sign, cool light.
+    w: 1344
+    h: 768
+  p39c:
+    p: 39
+    note: A friendly glowing chat bubble above a laptop, calm blue room.
+    w: 1344
+    h: 768
+  p39d:
+    p: 39
+    note: A neat desk with a laptop and lines of tidy coloured blocks on the screen, a mug, a small white rocket model.
+    w: 1344
+    h: 768
+  p39e:
+    p: 39
+    note: A queue of small paper people-shaped signs walking to a glowing doorway, bright light.
+    w: 1344
+    h: 768
+  p39f:
+    p: 39
+    note: A rack of laptops in a tidy room with a small white rocket model on the table.
+    w: 1344
+    h: 768
+  p39g:
+    p: 39
+    note: A signed paper contract on a wooden table with a gold coin on it, a clock and a small white rocket model beside it.
+    w: 1344
+    h: 768
+  p39h:
+    p: 39
+    note: A calendar with three months highlighted and a break clause drawn as a small door, warm light.
+    w: 1344
+    h: 768
+  p39i:
+    p: 39
+    note: A tall stack of twelve neat coin piles in a row along a long table, bright light, a small white rocket at the end.
+    w: 1344
+    h: 768
+  p39j:
+    p: 39
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A tall glowing computer hall
+      with a small paper to-let sign on the door and a small white rocket model on a shelf, cool light.'
+    w: 1344
+    h: 768
+  p40a:
+    p: 40
+    note: 'A long bright accountant desk with three tidy ledgers, each with a small model on top: a rocket, a dish and a glowing computer.'
+    w: 1344
+    h: 768
+  p40b:
+    p: 40
+    note: A calculator and a stack of ledgers on a wooden table, soft light, a small white rocket model next to them.
+    w: 1344
+    h: 768
+  p40c:
+    p: 40
+    note: 'A fully coloured scene: painted coloured sky or wall behind the subject in rich colour, strong colour contrast between the objects and the background, never a blank cream paper ground, detailed
+      floor or landscape to every edge. A green hill with a dish, much taller than two grey sinking boats beside it, bright morning.'
+    w: 1344
+    h: 768
+  p40d:
+    p: 40
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A weighing scale tilted down
+      on the green side, a small white rocket model on the lighter side, bright room.'
+    w: 1344
+    h: 768
+  p40e:
+    p: 40
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A neat small coin pile of a modest
+      size on a bright table, a small white rocket model beside it.'
+    w: 1344
+    h: 768
+  p40f:
+    p: 40
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. One green plant growing tall
+      beside two bare pots in a bright window, a small white rocket model on the sill.'
+    w: 1344
+    h: 768
+  p41a:
+    p: 41
+    note: A bright paper list with a coin missing from it and a small white rocket model resting on the page, soft light.
+    w: 1344
+    h: 768
+  p41b:
+    p: 41
+    note: A huge glowing data hall seen from above, rows of cabinets, no people.
+    w: 1344
+    h: 768
+  p41c:
+    p: 41
+    note: A tall hangar of white metal with a crane in front, bright sky.
+    w: 1344
+    h: 768
+  p41d:
+    p: 41
+    note: A launch pad tower with a small white rocket under construction, scaffolds.
+    w: 1344
+    h: 768
+  p41e:
+    p: 41
+    note: A cooling system of big round fans on a roof, glowing blue.
+    w: 1344
+    h: 768
+  p41f:
+    p: 41
+    note: A satellite factory floor with flat grey satellites in rows, bright light.
+    w: 1344
+    h: 768
+  p41g:
+    p: 41
+    note: A line of satellites on a long assembly belt in a bright hall.
+    w: 1344
+    h: 768
+  p41h:
+    p: 41
+    note: A wide plain concrete foundation slab with steel bars, a crane far away and a small white rocket model on top of a barrel.
+    w: 1344
+    h: 768
+  p41i:
+    p: 41
+    note: 'A busy, densely detailed scene painted edge to edge: the whole frame filled with textured clouds, distant hills or buildings, birds, tiny people or vehicles, grass, rocks and clutter in the foreground;
+      no large empty area anywhere, no flat colour wall, every region has texture and small objects. A tall glowing computer cabinet dwarfing a tiny rocket and a tiny satellite beside it, in a busy server
+      hall of cables, racks, lamps and pipes, cool blue light.'
+    w: 1344
+    h: 768
+  p42a:
+    p: 42
+    note: A big giant crane lifting a bright glowing computer cabinet over a half-built hall at dawn, a small white rocket model in the corner.
+    w: 1344
+    h: 768
+  p42b:
+    p: 42
+    note: A huge building site at dusk with lights on, cranes and steel, a small white rocket model on a pallet.
+    w: 1344
+    h: 768
+  p42c:
+    p: 42
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A sunny stall with a modest pile
+      of coins and a cash box, a small white rocket model beside it.'
+    w: 1344
+    h: 768
+  p42d:
+    p: 42
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A wide gap between two cliffs
+      with a small bridge half-built, a small white rocket on the near side, bright light.'
+    w: 1344
+    h: 768
+  p42e:
+    p: 42
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A neat accountant desk with a
+      calendar, an envelope of money marked with a bow, and a clock, soft light.'
+    w: 1344
+    h: 768
+  p42f:
+    p: 42
+    note: 'A fully coloured scene: painted coloured sky or wall behind the subject in rich colour, strong colour contrast between the objects and the background, never a blank cream paper ground, detailed
+      floor or landscape to every edge. A big crane with a heavy load and a thin small cart trying to follow it, a small white rocket model in the corner, grey light.'
+    w: 1344
+    h: 768
+  p43a:
+    p: 43
+    note: A round glass bowl of gold coins with a small scoop taking some out, bright light.
+    w: 1344
+    h: 768
+  p43b:
+    p: 43
+    note: A full coin bowl and next to it the same bowl a little lower, bright morning, a small white rocket model on the shelf.
+    w: 1344
+    h: 768
+  p43c:
+    p: 43
+    note: A bright bank hall with coin sacks, one pile visibly smaller than the other, no people.
+    w: 1344
+    h: 768
+  p43d:
+    p: 43
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A bright sunlit beach with a
+      small white rocket model and a sand pile being slowly washed away by the tide.'
+    w: 1344
+    h: 768
+  p44a:
+    p: 44
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A shop counter with a till of
+      coins and a stack of steel girders beside it, a small white rocket model, bright light.'
+    w: 1344
+    h: 768
+  p44b:
+    p: 44
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A huge pile of steel and glowing
+      cabinets rising above a tiny coin, grey light.'
+    w: 1344
+    h: 768
+  p44c:
+    p: 44
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A single gold coin on a table,
+      bright light.'
+    w: 1344
+    h: 768
+  p44d:
+    p: 44
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A crane lifting a glowing cabinet
+      above a small cash box, dusk.'
+    w: 1344
+    h: 768
+  p44e:
+    p: 44
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A single shining coin on a velvet
+      cushion, bright light.'
+    w: 1344
+    h: 768
+  p44f:
+    p: 44
+    note: A small cash box with a little stack of coins beside a small satellite model, bright morning.
+    w: 1344
+    h: 768
+  p44g:
+    p: 44
+    note: A modest workshop with a rocket model on a stand and a coin jar, soft light.
+    w: 1344
+    h: 768
+  p44h:
+    p: 44
+    note: A dark water-slide of coins pouring down into one huge glowing data hall, a small white rocket on a hill nearby, dusk.
+    w: 1344
+    h: 768
+  p44i:
+    p: 44
+    note: A big magnet shape pulling coins towards a glowing computer cabinet across a field.
+    w: 1344
+    h: 768
+  p54a:
+    p: 54
+    note: A quiet boardroom with a long empty table and a small white rocket model and a small toy electric car model facing each other, bright window.
+    w: 1344
+    h: 768
+  p54b:
+    p: 54
+    note: A lamp and a paper agenda on the long table, a small white rocket model in the middle.
+    w: 1344
+    h: 768
+  p54c:
+    p: 54
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. Two small white paper doors in
+      a hallway, side by side, soft light.'
+    w: 1344
+    h: 768
+  p54d:
+    p: 54
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A small plain toy electric car
+      on a bright road beside a small white rocket model, sunny.'
+    w: 1344
+    h: 768
+  p55a:
+    p: 55
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. Two empty chairs facing each
+      other across a table with a paper left unsigned, quiet grey light.'
+    w: 1344
+    h: 768
+  p55b:
+    p: 55
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A closed door with a thin paper
+      note and a small white rocket model leaning against it, evening.'
+    w: 1344
+    h: 768
+  p55c:
+    p: 55
+    note: 'A busy, densely detailed scene painted edge to edge: the whole frame filled with textured clouds, distant hills or buildings, birds, tiny people or vehicles, grass, rocks and clutter in the foreground;
+      no large empty area anywhere, no flat colour wall, every region has texture and small objects. A small white rocket standing alone on its own pad under a golden morning sky full of clouds, with gantries,
+      trees, a road and hills behind.'
+    w: 1344
+    h: 768
+  p56a:
+    p: 56
+    note: Three bright question-mark-shaped signposts on a hill, a small white rocket model on the path (no letters on the signs).
+    w: 1344
+    h: 768
+  p56b:
+    p: 56
+    note: A closed grey envelope with no name on it on a desk, a small white rocket model beside it.
+    w: 1344
+    h: 768
+  p56c:
+    p: 56
+    note: A locked folder with a small brass key beside a paper agreement, soft light.
+    w: 1344
+    h: 768
+  p56d:
+    p: 56
+    note: A pie of coins on a table divided into three pale slices with no labels, a small white rocket beside it.
+    w: 1344
+    h: 768
+  p56e:
+    p: 56
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sea and sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere,
+      the main subject large in the frame. A big treasure chest in the foreground and three small paths leading from it, one to a computer, one to a rocket, one to a satellite, saturated green hills, red
+      roofs, a deep blue cloudy sky.'
+    w: 1344
+    h: 768
+  p57a:
+    p: 57
+    note: A small white rocket on a bright road with a signpost at the start, golden morning.
+    w: 1344
+    h: 768
+  p57b:
+    p: 57
+    note: A wooden piggy bank and a small purse beside a small white rocket model, warm light.
+    w: 1344
+    h: 768
+  p57c:
+    p: 57
+    note: A big blue agreement book with a brass seal beside a small white capsule model, bright light.
+    w: 1344
+    h: 768
+  p57d:
+    p: 57
+    note: A rooftop of white satellite dishes at sunrise with a coin dropping into a jar, bright.
+    w: 1344
+    h: 768
+  p57e:
+    p: 57
+    note: A crowd of small paper shares on a wooden desk with a brass seal, bright light.
+    w: 1344
+    h: 768
+  p57f:
+    p: 57
+    note: A rolled paper bond scroll tied with a red ribbon on a table.
+    w: 1344
+    h: 768
+  p57g:
+    p: 57
+    note: A bright stock hall with a small white rocket model on a pedestal.
+    w: 1344
+    h: 768
+  p57h:
+    p: 57
+    note: A little stack of coins being lent from one hand-shaped cloud to another, soft light.
+    w: 1344
+    h: 768
+  p57i:
+    p: 57
+    note: A glowing cabinet of AI computers being loaded onto a truck from a bright warehouse, no people.
+    w: 1344
+    h: 768
+  p57j:
+    p: 57
+    note: A wide tall pile of coins on a table, with a thinner pile beside it, bright light.
+    w: 1344
+    h: 768
+  p57k:
+    p: 57
+    note: A pale lake with a big pile of coins sinking slightly into the water, small white rocket on the shore.
+    w: 1344
+    h: 768
+  p58a:
+    p: 58
+    note: Three bright lamps in a row on a dark table, each lit in turn, a small white rocket model beside them.
+    w: 1344
+    h: 768
+  p58b:
+    p: 58
+    note: A neat calendar with an unmarked square and a small white rocket model resting on it, bright window.
+    w: 1344
+    h: 768
+  p58c:
+    p: 58
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A round bowl of coins with a
+      small measuring stick beside it, soft light.'
+    w: 1344
+    h: 768
+  p59a:
+    p: 59
+    note: A wooden strongbox with a big padlock on a table and a small white rocket model beside it, calm light.
+    w: 1344
+    h: 768
+  p59b:
+    p: 59
+    note: A calendar with a ring around one date in June, a brass key lying next to it.
+    w: 1344
+    h: 768
+  p59c:
+    p: 59
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A padlock open on a table with
+      the key beside it, bright light, a small white rocket model next to it.'
+    w: 1344
+    h: 768
+  p60a:
+    p: 60
+    note: A tall radio mast on a hill sending soft rings of light across a bright sky, a small white rocket in a field.
+    w: 1344
+    h: 768
+  p60b:
+    p: 60
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sea and sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere,
+      the main subject large in the frame. A phone shape glowing on a table next to a small satellite model, close view, deep teal room with a window of night sky, bookshelves, plants and a warm lamp, calm
+      blue light.'
+    w: 1344
+    h: 768
+  p60c:
+    p: 60
+    note: A pile of gold paper share certificates on a counter beside a small coin, soft light.
+    w: 1344
+    h: 768
+  p60d:
+    p: 60
+    note: A road splitting in two with a small white rocket on the fork and a bright sunrise ahead, calm.
+    w: 1344
+    h: 768
+  p61a:
+    p: 61
+    note: A long shelf of neat paper folders with dated spines, a brass lamp and a small white rocket model, soft light.
+    w: 1344
+    h: 768
+  p61b:
+    p: 61
+    note: A neat plain book with a bookmark and a small white rocket model on the cover, calm light.
+    w: 1344
+    h: 768
+  p61c:
+    p: 61
+    note: A bright open field at sunrise with a small white rocket on a distant pad, a path leading to it.
+    w: 1344
+    h: 768
+  hkopen:
+    p: 0
+    note: 'A busy, densely detailed scene painted edge to edge: the whole frame filled with textured clouds, distant hills or buildings, birds, tiny people or vehicles, grass, rocks and clutter in the foreground;
+      no large empty area anywhere, no flat colour wall, every region has texture and small objects. A calm dawn view of a coastal launch pad: a small plain white rocket on the pad, sea, hills, gantries
+      and sheds, a low sun, long soft shadows.'
+    w: 1344
+    h: 768
+  hkquarter:
+    p: 0
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere, the
+      main subject large in the frame. A small white rocket base and engines on a pad at sunrise, steam and smoke curling away, gantry towers, cables and trucks around it, a golden-orange and deep blue
+      sky.'
+    w: 1344
+    h: 768
+  hkspent:
+    p: 0
+    note: A wooden table with a tall pile of gold coins towering on the left of the frame, soft grey light, empty space at the right.
+    w: 1344
+    h: 768
+  hktaken:
+    p: 0
+    note: 'A richly painted full-bleed scene: textured watercolour sky, ground and surroundings filling every corner of the frame, no blank white paper, many small details. A tidy boardroom table with a
+      modest pile of coins and an empty chair, bright window, empty space at the left.'
+    w: 1344
+    h: 768
+  hkatoll:
+    p: 1
+    note: A small plain white rocket lifting off a tiny Pacific atoll at dusk with a puff of fire low over a calm sea, palm trees in silhouette, dark moody sky.
+    w: 1344
+    h: 768
+  hkthirty:
+    p: 1
+    note: A dark sea at night with small pieces of white rocket floating on the water and a thin plume of smoke, stormy sky.
+    w: 1344
+    h: 768
+  hkdocs:
+    p: 2
+    note: A desk covered with neat stacks of paper folders and report booklets under a brass lamp, a small white rocket model beside them.
+    w: 1344
+    h: 768
+  hkrecords:
+    p: 2
+    note: A dim archive room with tall shelves of dated paper boxes, a pool of lamplight, a small white rocket model on a shelf.
+    w: 1344
+    h: 768
+  hkpaid:
+    p: 3
+    note: A rooftop covered with white satellite dishes at sunrise, a small white rocket far behind, bright golden sky.
+    w: 1344
+    h: 768
+  hksteps:
+    p: 3
+    note: A winding path of stepping stones across a meadow toward a small white rocket on a distant hill, calm morning.
+    w: 1344
+    h: 768
+  hkquestion:
+    p: 3
+    note: A glowing blue data hall with rows of cabinets and a small white rocket model on a table in front, cool light.
+    w: 1344
+    h: 768
+  p18z:
+    p: 18
+    note: A quiet launch field at dawn, a small white rocket on a pad and a cargo truck waiting beside it.
+    w: 1344
+    h: 768
+  p19a:
+    p: 19
+    note: A bright workbench with two white models side by side, a rocket body and a round capsule, tools hung on the wall.
+    w: 1344
+    h: 768
+  p20b:
+    p: 20
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sea and sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere,
+      the main subject large in the frame. A small white rocket booster standing on a barge at sea, close view, big dark-blue waves with white foam filling the lower half, a stormy-gold sunrise sky with
+      heavy clouds, cranes and a tug boat.'
+    w: 1344
+    h: 768
+  p27z:
+    p: 27
+    note: A bright blue sea seen from high above with a few white clouds and a thin arc of a small white rocket path.
+    w: 1344
+    h: 768
+  p29z:
+    p: 29
+    note: A bright morning view over a sunny hill with a satellite dish and a small white rocket together, a sense of change.
+    w: 1344
+    h: 768
+  p5y0:
+    p: 5
+    note: 'A close-up detail from the same scene: A single gold coin standing on its edge on a wooden table next to a row of seven plain white paper cups, soft window light.'
+    w: 1344
+    h: 768
+  p7y1:
+    p: 7
+    note: 'A close-up detail from the same scene: A fully coloured scene: painted coloured sky or wall behind the subject in rich colour, strong colour contrast between the objects and the background, never
+      a blank cream paper ground, detailed floor or landscape to every edge. A mailbox full of folded paper letters with a brass lamp beside it, warm office light.'
+    w: 1344
+    h: 768
+  p8y0:
+    p: 8
+    note: 'A close-up detail from the same scene: A small plain white rocket lifting off a tiny Pacific atoll at dusk, a puff of fire low over a calm sea, palm trees in silhouette.'
+    w: 1344
+    h: 768
+  p9y1:
+    p: 9
+    note: 'A close-up detail from the same scene: A white cargo crate beside a small white rocket on a pad, a distant circle of earth above, a calm morning.'
+    w: 1344
+    h: 768
+  p21y1:
+    p: 21
+    note: 'A close-up detail from the same scene: One small white rocket booster standing proudly alone on a landing pad, a tall paper garland of small flags rising behind it, golden dusk.'
+    w: 1344
+    h: 768
+  p23y0:
+    p: 23
+    note: 'A close-up detail from the same scene: A night sky filling with hundreds of tiny satellites in long neat lines above a quiet hill and a small white rocket on a pad.'
+    w: 1344
+    h: 768
+  p24y2:
+    p: 24
+    note: 'A close-up detail from the same scene: A strongbox with a thick padlock and a small white satellite on top, steady blue light.'
+    w: 1344
+    h: 768
+  p28y2:
+    p: 28
+    note: 'A close-up detail from the same scene: A huge plain white rocket standing on a pad under a dawn sky, quiet, no flame.'
+    w: 1344
+    h: 768
+  p31y0:
+    p: 31
+    note: 'A close-up detail from the same scene: A calendar page being turned to a spring page, a small white rocket model on the desk beside a small glowing computer model.'
+    w: 1344
+    h: 768
+  p32y1:
+    p: 32
+    note: 'A close-up detail from the same scene: Three small paper houses drawn together into one big house on a hillside, bright light.'
+    w: 1344
+    h: 768
+  p34y3:
+    p: 34
+    note: 'A close-up detail from the same scene: One giant boulder blocking a bright road with a small white rocket model beside it, grey sky.'
+    w: 1344
+    h: 768
+  p36y1:
+    p: 36
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep teal and orange sky with strong clouds, bold colour contrast, no grey or pale empty areas anywhere, the main subject large. A glowing computer cabinet leading a short parade of a small white rocket and a small white satellite along a road, with desert ground, cables and distant buildings to every edge.'
+    w: 1344
+    h: 768
+  p37y2:
+    p: 37
+    note: 'A close-up detail from the same scene: A giant gleaming vault door with a coin pile glowing behind, a small white rocket in front, golden light.'
+    w: 1344
+    h: 768
+  p39y1:
+    p: 39
+    note: 'A close-up detail from the same scene: A glowing computer cabinet with a small padlock key in its lock and a small paper to-let sign, cool light.'
+    w: 1344
+    h: 768
+  p39y4:
+    p: 39
+    note: 'A close-up detail from the same scene: A tall stack of twelve neat coin piles in a row along a long table, bright light, a small white rocket at the end.'
+    w: 1344
+    h: 768
+  p39y5:
+    p: 39
+    note: 'A close-up detail from the same scene: A tall glowing computer hall with a small paper to-let sign on the door and a small white rocket model on a shelf, cool light.'
+    w: 1344
+    h: 768
+  p40y2:
+    p: 40
+    note: 'A close-up detail from the same scene: One green plant growing tall beside two bare pots in a bright window, a small white rocket model on the sill.'
+    w: 1344
+    h: 768
+  p41y0:
+    p: 41
+    note: 'A close-up detail from the same scene: A bright paper list with a coin missing from it and a small white rocket model resting on the page, soft light.'
+    w: 1344
+    h: 768
+  p42y1:
+    p: 42
+    note: 'A close-up detail from the same scene: A sunny stall with a modest pile of coins and a cash box, a small white rocket model beside it.'
+    w: 1344
+    h: 768
+  p42y2:
+    p: 42
+    note: 'A close-up detail from the same scene: A wide gap between two cliffs with a small bridge half-built, a small white rocket on the near side, bright light.'
+    w: 1344
+    h: 768
+  p42y3:
+    p: 42
+    note: 'A close-up detail from the same scene: A neat accountant desk with a calendar, an envelope of money marked with a bow, and a clock, soft light.'
+    w: 1344
+    h: 768
+  p57y4:
+    p: 57
+    note: 'A close-up detail from the same scene: A glowing cabinet of AI computers being loaded onto a truck from a bright warehouse, no people.'
+    w: 1344
+    h: 768
+  p59y0:
+    p: 59
+    note: 'A close-up detail from the same scene: A wooden strongbox with a big padlock on a table and a small white rocket model beside it, calm light.'
+    w: 1344
+    h: 768
+  p60y0:
+    p: 60
+    note: 'A close-up detail from the same scene: A tall radio mast on a hill sending soft rings of light across a bright sky, a small white rocket in a field.'
+    w: 1344
+    h: 768
+  p61y0:
+    p: 61
+    note: 'A close-up detail from the same scene: A long shelf of neat paper folders with dated spines, a brass lamp and a small white rocket model, soft light.'
+    w: 1344
+    h: 768
+  p20z:
+    p: 20
+    note: 'A fully coloured scene: painted coloured sky or wall behind the subject in rich colour, strong colour contrast between the objects and the background, never a blank cream paper ground, detailed
+      floor or landscape to every edge. A bright coloured scene of a small white rocket booster descending on a plume of fire toward a landing pad on a green coast, blue sky with big clouds.'
+    w: 1344
+    h: 768
+  p45x2:
+    p: 45
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere, the
+      main subject large in the frame. A wide painted view of two stacks of paper, one old and one new, on a long table in a bright archive hall.'
+    w: 1344
+    h: 768
+  p46x5:
+    p: 46
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere, the
+      main subject large in the frame. A wide painted view of a small cargo capsule drifting beside a space station, Earth below.'
+    w: 1344
+    h: 768
+  p48x1:
+    p: 48
+    note: 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere, the
+      main subject large in the frame. A wide painted view of a ground station dish at sunrise with small trucks and a road.'
+    w: 1344
+    h: 768

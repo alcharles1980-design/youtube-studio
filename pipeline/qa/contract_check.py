@@ -8,6 +8,7 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   script  FIX-QUOTES (PILOT_LESSONS 100; videos from 2026-12-17) every sentence changed since the script the latest fact review read has a drafts/changes_log.md entry quoting its source line, found word for word in research/sources (pipeline/qa/fix_quotes.py)
   script  CLAIMS    every number spoken in the script is covered by a row of claims.yaml (the claims ledger); every row
                     has a dated source; rows that are our own arithmetic are worked out again from the rows they use
+          QUOTE-GROUND / XBRL-MATCH / EVIDENCE  quote_ground.py, xbrl_match.py, evidence_check.py (PILOT_LESSONS 217-219)
           QUOTES    words in quotation marks are the source's own words: some row's "quote" holds them (a real person is
                     never given words the source does not have); the same for a quote card drawn on screen
           NAMES     every name in the script is one the voice has said before (pipeline/voice/known_names.txt) or has
@@ -31,6 +32,7 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
                     empty (pictures pack's frame_fill.txt, pipeline/qa/frame_fill.py); a layout over twice in a row or over 25% of the video, a camera move over 25%
                     (visuals/spec.py, pipeline/qa/variety_check.py); CARD-SOURCES (PILOT_LESSONS 105, 102): a figure with no claims row, a source line that names
                     none of its row's documents, an own sum without 'our arithmetic', a digit in a panel/chart id (pipeline/qa/card_sources.py)
+  CHART-COMPLETE / CARD-OVERLAP  every bar and label of a chart fully drawn and on screen 0.3 s before the cut; no text printing over text or past its card (pipeline/qa/chart_complete.py, card_overlap.py, PILOT_LESSONS 130)
           R18 (20 Dec 2026, Albert 16:08 ET; strict = FAIL for videos dated 2026-12-21 or later and the opt-in videos (SpaceX after v3), WARN for older ones; channel/imagery_targets.json)
                     UNIQUE (unique_images.py), ARCHIVE (archive_sources.py), MOTION (motion_check.py), LAYOUT (layout_variety.py), TEXTFIT (text_fit.py, the pack's browser measurement),
                     CLIPS (clips_check.py), SPEND (spend_check.py), DISCLOSURE (ai_disclosure.py, R18i)
@@ -708,6 +710,18 @@ def newest_pack(v):
     return mine.parent if mine else None
 
 
+def check_media_listed(v, add):
+    """MEDIA-LISTED (21 Dec 2026): every file the pages and drawing code load is in visuals/media_manifest.json (pipeline/qa/media_listed.py); videos without a manifest are not judged."""
+    if not (v / 'visuals/media_manifest.json').exists(): return
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import media_listed
+        fails, info = media_listed.run(v)
+    except Exception as e: return add('FAIL', f'MEDIA-LISTED: could not run ({type(e).__name__}: {str(e)[:140]})')
+    for m in fails[:5]: add('FAIL', f'MEDIA-LISTED: {m}'[:230])
+    if len(fails) > 5: add('FAIL', f'MEDIA-LISTED: and {len(fails) - 5} more: python3 pipeline/qa/media_listed.py content/{v.name}')
+    if not fails: add('PASS', info)
+
+
 def check_pace_overlap(v, add):
     """PACE and OVERLAP in the render gate (20 Dec 2026, Albert: the checks must block; PILOT_LESSONS 110, 98), for videos from R17_FROM only.
     PACE: the newest pictures pack of this video carries a 'PACE FAIL' / 'PACE PASS' header line in map.md (pictures_pack.py; the stricter count of pace_check.py): a FAIL blocks, and so does
@@ -745,6 +759,16 @@ def check_frame_variety(v, add):
                 if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:220])
             if not fails: add('PASS', 'VARIETY: no layout over twice in a row, none over a quarter of the video')
         except Exception as e: add('WARN', f'VARIETY: could not run variety_check.py ({type(e).__name__}: {str(e)[:80]})')
+    for mod, label, ok_msg in (('chart_complete', 'CHART-COMPLETE', 'every bar and label of every chart is fully drawn and on screen 0.3 s before the scene cuts'),
+                               ('card_overlap', 'CARD-OVERLAP', 'no text line prints over another or runs past its card (charts and panels)')):      # PILOT_LESSONS 130 (pictures review r13)
+        if (here / f'{mod}.py').exists() and (v / 'visuals/charts.py').exists():
+            try:
+                m = __import__(mod)
+                fails, lines = m.run(v, quiet=True)
+                for l in lines:
+                    if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:230])
+                if not fails: add('PASS', f'{label}: {ok_msg}')
+            except Exception as e: add('WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})')
     if (here / 'card_sources.py').exists() and (v / 'claims.yaml').exists():      # PILOT_LESSONS 105 and 102
         try:
             import card_sources
@@ -1074,16 +1098,37 @@ def check_borders(v, add):
     if len(fails) > 12: add('FAIL', f'BORDER: and {len(fails) - 12} more: python3 pipeline/qa/border_check.py content/{v.name}')
 
 
+TEXT_EVIDENCE = [('QUOTE-GROUND', 'quote_ground'), ('XBRL-MATCH', 'xbrl_match'), ('EVIDENCE', 'evidence_check')]
+def check_text_evidence(v, add):
+    """Anti-hallucination text checks (PILOT_LESSONS 217-219, 21 Dec 2026): quotes word for word in their saved source, filing numbers equal to the saved XBRL,
+    an evidence file with a matching sha behind every claim row. Strict videos: FAIL lines. Older videos: one WARN line a check. A check that cannot run is never a pass."""
+    if not (v / 'claims.yaml').exists(): return
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    for label, mod in TEXT_EVIDENCE:
+        try: m = __import__(mod); res = m.check(v); strict = m.strict(v) if mod == 'quote_ground' else __import__('quote_ground').strict(v)
+        except Exception as e:
+            import quote_ground
+            add('FAIL' if quote_ground.strict(v) else 'WARN', f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        cmd = f'python3 pipeline/qa/{mod}.py content/{v.name}'
+        fails = [t for s, t in res if s == 'FAIL']; warns = [t for s, t in res if s == 'WARN']
+        for t in fails[:6]: add('FAIL', t[:230])
+        if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: {cmd}')
+        warns.sort(key=lambda t: 'is not written in its own quote' in t)      # words first, numbers to read by eye after
+        if warns: add('WARN', f'{label}{"" if strict else " (advisory for this video)"}: {len(warns)} finding(s), first: {warns[0].split(": ", 1)[-1][:120]} ({cmd})')
+        for s, t in res:
+            if s == 'PASS' and not warns: add('PASS', t[:230])
+
+
 def main(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
     add = lambda lvl, msg: out.append((lvl, msg)) if (lvl, msg) not in out else None
     spoken, _, raw = read_script(v / 'script.md')
     if not spoken: add('FAIL', 'script.md has no spoken paragraphs ("[visual note] spoken words" lines)')
     else:
-        check_claims(v, spoken, add, stage); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
+        check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]

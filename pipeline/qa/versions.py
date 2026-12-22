@@ -12,8 +12,8 @@ the scriptwriter and the showrunner edited claims `says` and the check compared 
   (15 Dec 2026) "Spoken sha:" = sha of the spoken text alone (spoken_text(): what prep_lines.py voices). It is one of the stamp lines. Only the cold
   review (scorecard) judges the spoken text, so it stays current ('current-spoken') while that matches, even after a notes-only edit
   changes the Script sha. The viewer test reads the picture notes and the fact review judges Sources: both need the full Script sha.
-  (added 14 Dec 2026, setup review) "Screen sha:" = sha of what is drawn on screen: visuals/spec.py + visuals/hook_page.py together ('none' while
-  neither exists). Also a stamp line. A screen card was wrong on 14 Dec after its spoken line had been fixed; the fact review and the
+  (added 14 Dec 2026, setup review) "Screen sha:" = sha of what is drawn on screen: visuals/spec.py + visuals/hook_page.py together, plus every other
+  visuals/*.py for videos from 2026-12-17 ('none' while there are none). Also a stamp line. A screen card was wrong on 14 Dec after its spoken line had been fixed; the fact review and the
   pictures review read screen text, so each is 'stalescreen' when its Screen sha is not the screens now. A review with no Screen sha line
   (old, or written before the screens existed) only gets a note. `scripts/review.py launch` stamps and checks all six lines.
   python3 pipeline/qa/versions.py block KIND FOLDER   the stamp block for a review of that kind (cold|fact|viewer|pictures|opening|compliance): the lines a reviewer copies as the first lines
@@ -76,12 +76,18 @@ def spoken_sha(path):
     return hashlib.sha256(spoken_text(p).encode()).hexdigest()[:12] if p.is_file() else None
 
 
+SCREEN_ALL_FROM = '2026-12-17'      # videos from here: every visuals/*.py counts (older folders keep the two-file sha, so their saved reviews do not change state)
+
+
 def screen_sha(folder):
-    """Sha of the two files that draw things on screen (visuals/spec.py, visuals/hook_page.py), 12 hex; 'none' when neither exists."""
-    f = pathlib.Path(folder) / 'visuals'
+    """Sha of the files that put things on screen, 12 hex; 'none' when there are none: visuals/spec.py and hook_page.py, and for videos from SCREEN_ALL_FROM every other visuals/*.py
+    too (21 Dec 2026: SpaceX v4 keeps card text in r18_body.py, trial_ch6.py, panels.py and charts.py; an edit there never made a fact review stale)."""
+    folder = pathlib.Path(folder).resolve(); f = folder / 'visuals'; m = re.match(r'(\d{4}-\d{2}-\d{2})-', folder.name)
     parts = [(f / n).read_bytes() if (f / n).is_file() else None for n in ('spec.py', 'hook_page.py')]
-    if all(x is None for x in parts): return 'none'
-    return hashlib.sha256(b'\0'.join(x or b'' for x in parts)).hexdigest()[:12]
+    more = sorted(p for p in f.glob('*.py') if p.name not in ('spec.py', 'hook_page.py')) if m and m.group(1) >= SCREEN_ALL_FROM else []
+    if all(x is None for x in parts) and not more: return 'none'
+    blob = b'\0'.join([x or b'' for x in parts] + [p.name.encode() + b'\0' + p.read_bytes() for p in more])
+    return hashlib.sha256(blob).hexdigest()[:12]
 
 
 def brief_sha(folder):
@@ -211,7 +217,7 @@ def review_status(folder, key='fact_review'):
     day = (re.match(r'\d{4}-\d{2}-\d{2}', f.name) or [''])[0]
     if k in screen_kinds and state == 'current' and screen_stamp not in (None, 'none') and screen_stamp != screen_now \
             and not same(screen_stamp, screen_now):
-        state = 'stalescreen'; snote = f'Screen sha {screen_stamp} is not the screens now ({screen_now}): spec.py / hook_page.py changed after this review read them'
+        state = 'stalescreen'; snote = f'Screen sha {screen_stamp} is not the screens now ({screen_now}): a screen file (visuals/*.py) changed after this review read them'
     elif k in screen_kinds and state == 'current' and screen_stamp == 'none' and screen_now != 'none':
         # R24 (15 Dec 2026): "none" means "no screen file existed when the review read the video". Once screens exist, that review never read them.
         state = 'stalescreen'; snote = f'Screen sha is "none" (no screen file existed when this review read the video), but visuals/ holds screens now ({screen_now}): a review that has not read them is stale'

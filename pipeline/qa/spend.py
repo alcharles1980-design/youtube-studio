@@ -10,7 +10,9 @@ Counting rules (each from a mistake made once):
   - a job is counted ONCE: its ESTIMATE row stands only until the ACTUAL row of the same job (20 Dec 2026: SpaceX read $11.29 for $5.47 spent);
     two ACTUAL rows (or two ESTIMATE rows) of one job count once, and a whole row that appears twice (sessions/costs.csv is merge=union, so two branches that
     both add a row keep both) counts once (21 Dec 2026);
-  - the job is named by the first word of `what` before ESTIMATE / ACTUAL, or by `job <16+ hex>`;
+  - a job is its Hugging Face id (`job <16+ hex>`) whenever the row has one: two jobs logged under one tag are two jobs (21 Dec 2026: SpaceX read $3.69 for
+    $4.14, two minute tags reused); a row without an id is named by the first word of `what` before ESTIMATE / ACTUAL, and an estimate is matched to its actual by
+    that word;
   - `kind`: 'tooling' = rows whose `what` starts with "tooling:" (the Hugging Face build, Albert 21 Dec 2026: up to $10, not charged to a video); a video's figure never
     includes tooling rows; kind=None counts everything of the video / branch / month asked for, tooling included only when no video is asked for;
   - video = the folder name or its slug as a whole word in `branch` or `what` (a test video "vid" must not match every "video/..." branch);
@@ -34,11 +36,10 @@ def dollars(r):
 
 
 def job_of(r):
-    """-> (job name or None, 'ESTIMATE'|'ACTUAL'|None)"""
-    w = r.get('what', '') or ''; m = _JOB.match(w)
-    if m: return m.group(1), m.group(2)
-    h = _JOBHEX.search(w)
-    return (h.group(1), 'ACTUAL' if 'ACTUAL' in w or r.get('actual_usd') else 'ESTIMATE') if h else (None, None)
+    """-> (job name or None, 'ESTIMATE'|'ACTUAL'|None, hf job id or None)"""
+    w = r.get('what', '') or ''; m = _JOB.match(w); h = _JOBHEX.search(w); hexid = h.group(1) if h else None
+    if m: return m.group(1), m.group(2), hexid
+    return (hexid, 'ACTUAL' if 'ACTUAL' in w or r.get('actual_usd') else 'ESTIMATE', hexid) if h else (None, None, None)
 
 
 def is_tooling(r): return (r.get('what', '') or '').lstrip().lower().startswith('tooling:')
@@ -51,16 +52,17 @@ def counted(rows):
         k = tuple((r.get(c) or '').strip() for c in ('utc', 'branch', 'what', 'est_usd', 'actual_usd'))
         if k in seen: continue
         seen.add(k); out.append(r)
+    jobs = [job_of(r) for r in out]
     keyed = {}
-    for r in out:
-        j, kd = job_of(r)
-        if j: keyed[(j, kd)] = r                  # the last row of a job and kind wins
-    done = {j for j, kd in keyed if kd == 'ACTUAL'}
+    for r, (j, kd, h) in zip(out, jobs):
+        if j: keyed[(h or j, kd)] = r             # the job's id when the row has one, else its name; the last row of a job and kind wins
+    done = {x for j, kd, h in jobs if kd == 'ACTUAL' for x in (j, h) if x}
+    with_id = {j for j, kd, h in jobs if kd == 'ACTUAL' and h}
     res = []
-    for r in out:
-        j, kd = job_of(r)
-        if j and keyed[(j, kd)] is not r: continue
-        if j and kd == 'ESTIMATE' and j in done: continue
+    for r, (j, kd, h) in zip(out, jobs):
+        if j and keyed[(h or j, kd)] is not r: continue
+        if j and kd == 'ESTIMATE' and (j in done or h in done): continue
+        if j and kd == 'ACTUAL' and not h and j in with_id: continue      # the same job logged again without its id
         res.append(r)
     return res
 

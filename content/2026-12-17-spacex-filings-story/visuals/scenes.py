@@ -149,6 +149,10 @@ SCENE_TAGS.update({
  'phone_in_sky': _ev('a phone linked to a satellite', 'phone', 'phones', 'direct to cell'),
  'regulator_filing': _ev('a regulator filing desk', 'faa', 'regulator', 'filed', 'filing index'),
  'moon_lander': _ev('a lander on the moon', 'moon', 'lunar', 'lander'),
+ # R18 archive photos (NASA, visuals/sources.yaml): each tied to the words of the paragraph it may appear in (PL111) and to its real subject (R18b)
+ 'nasa_ksc_20180206_ph_kls02_0042': {'kind': 'event', 'event': 'a Falcon Heavy liftoff, Feb 2018 (archive)', 'words': ['launch', 'launches'], 'real_subject': 'launch'},
+ 'nasa_iss073e0735314': {'kind': 'event', 'event': 'a Dragon cargo ship near the space station (archive)', 'words': ['cargo'], 'real_subject': 'capsule'},
+ 'nasa_2010_11_24_maf_aerials_city_8x10': {'kind': 'event', 'event': 'the Michoud rocket factory, Louisiana (archive)', 'words': ['louisiana'], 'real_subject': 'factory'},
 })
 
 # company-level pictures: any paragraph that says SpaceX may use them, but only after the specific scenes for its words are used up (assign_scenes.py)

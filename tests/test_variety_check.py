@@ -58,3 +58,4 @@ with tempfile.TemporaryDirectory() as d:
     (v / 'visuals/spec.py').write_text("HOOK_PARAGRAPHS = 0\nSPEC = [dict(bg='o', cam=(1.0, 1.0, 0, 0), steps=[[{'k': 'tag'}]])] * 9\n")
     f, lines = vc.run(v); expect(any('GENERIC' in l for l in lines) and any('SCENE: o' in l for l in lines) and any('transitions: skipped' in l for l in lines), f'run scenes: {lines}')
 print('\n'.join(fails) if fails else 'variety_check test: all good'); sys.exit(1 if fails else 0)
+

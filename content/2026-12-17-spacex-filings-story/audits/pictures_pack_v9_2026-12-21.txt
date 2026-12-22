@@ -1,0 +1,9 @@
+PACE PASS (body, the page as filmed, 43.8 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s
+INFO PASS (something to read on every screen, no blank document page)
+FRAME PASS (119 stills, no frame over 45% bare, no card over 40% empty; 45 WARN)
+VARIETY PASS (no layout over twice in a row, none over a quarter of the video)
+UNIQUE PASS (0 finding(s); R18 strict): UNIQUE: 331 images, 58 paragraphs, 5.7 distinct a paragraph, longest stretch without a new background 5.7 s
+ARCHIVE PASS (0 finding(s); R18 strict): ARCHIVE: 9 archive item(s), 9 file(s), 2 chapter(s) with a real subject
+MOTION PASS (0 finding(s); R18 strict): MOTION: 58 paragraph(s) read; pixel pass: longest still region 2.0 s
+LAYOUT PASS (0 finding(s); R18 strict): LAYOUT: 9 types; share card 20%, full-bleed photo 19%, chart 17%, timeline 16%, quote 9%, split-screen 9%
+TEXTFIT PASS (0 finding(s); R18 strict): TEXTFIT: 608 step(s) measured, 1993 text boxes

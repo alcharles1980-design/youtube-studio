@@ -1,0 +1,21 @@
+Pictures pack v4, rebuilt by art-director after the PACE / FRAME / TEXTFIT fixes (21 Dec 2026). EXIT 0, seam hold map 0 HIGH 0 MEDIUM 0 LOW.
+
+PACE PASS (body, the page as filmed, 44.2 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of the 5 s limit: a small shift of a crossfade can flip it
+INFO PASS (something to read on every screen, no blank document page)
+FRAME PASS (119 stills, no frame over 45% bare, no card over 40% empty; 48 WARN)
+VARIETY PASS (no layout over twice in a row, none over a quarter of the video)
+UNIQUE PASS (0 finding(s); R18 strict): UNIQUE: 330 images, 58 paragraphs, 5.7 distinct a paragraph, longest stretch without a new background 5.7 s
+ARCHIVE PASS (0 finding(s); R18 strict): ARCHIVE: 9 archive item(s), 9 file(s), 2 chapter(s) with a real subject
+MOTION PASS (0 finding(s); R18 strict): MOTION: 58 paragraph(s) read; pixel pass: longest still region 2.0 s
+LAYOUT PASS (0 finding(s); R18 strict): LAYOUT: 9 types; share card 20%, full-bleed photo 19%, chart 17%, timeline 16%, quote 9%, split-screen 9%
+TEXTFIT PASS (0 finding(s); R18 strict): TEXTFIT: 608 step(s) measured, 1959 text boxes
+COUNT WARN (42 finding(s); R19 advisory): COUNT: 5.7 different images a paragraph on average (R19a: FAIL under 8; the target is 16)
+NEARCOPY WARN (3 finding(s); R19 advisory): NEARCOPY: p38d (shown at 471.7 s) and p44g (shown at 604.3 s) are near-copies (pHash distance 8, dHash distance 26 of 64; the limit is 10 / 10)
+SCENES WARN (1 finding(s); R19 advisory): SCENES: 330 of 330 pictures have no embedding yet (e.g. p4a, p4b, p4c); run python3 pipeline/qa/scene_similarity.py content/<folder> --embed (CPU)
+SHOTS WARN (1 finding(s); R19 advisory): SHOTS: 330 of 330 pictures have no valid shot labels (e.g. p4a (missing framing, place, angle, kind, tone); p4b (missing framing, place, angle, kind, 
+
+
+render gate (contract_check --stage render):
+FAIL  SCREEN-CHANGED: 2026-12-21_fact_review_draft4_r16.md: Screen sha 99183a2a5e03 is not the screens now (5888f4e8825c): spec.py / hook_page.py changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+FAIL  PICTURES-REVIEW: 2026-12-20_pictures_review_draft4_r3.md is stalescreen: Screen sha 4e110450d561 is not the screens now (5888f4e8825c): spec.py / hook_page.py changed after this review read them: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
+2 FAIL, 12 WARN  (stage: render)

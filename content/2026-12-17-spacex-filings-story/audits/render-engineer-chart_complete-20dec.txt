@@ -1,0 +1,1 @@
+CHART-COMPLETE: PASS: 34 charts and panels read, 0 never shown complete for 0.3 s before the cut, 0 WARN (PILOT_LESSONS 130)

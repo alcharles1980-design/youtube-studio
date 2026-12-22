@@ -371,9 +371,9 @@ _PART_04 = [
  ]),
  # 49 / P53 (3): two softer spots
  dict(bg='mission_control', cam=CAMS[5], steps=[
-   [CV('launches', 0, 0.4), tag('TWO SOFTER SPOTS', 'IN THE LATEST RESULTS', 700, 300, frac=0.15), src(SRC_Q3)],
-   [CV('launches', 1, 0.05), CV('launches', 2, 0.42), PN('lthirtyfive', 0, 0.82)],
-   [CV('revsub', 0, 0.02), CV('revsub', 2, 0.55), stamp('MEANS: EACH SUBSCRIBER PAID LESS ON AVERAGE', 'red', 560, 270, -1, frac=0.3)],
+   [tag('TWO SOFTER SPOTS', 'IN THE LATEST RESULTS', 700, 300, frac=0.15), src(SRC_Q3)],
+   [CV('launches', 0), PN('lthirtyfive', 1, 0.42)],      # r13 findings 1-2: both bars and their quarters from the chart's first frame (the chart is the same in every stage, so no empty step); each picture holds 2.5 s or more
+   [CV('revsub', 0), stamp('MEANS: EACH SUBSCRIBER PAID LESS ON AVERAGE', 'red', 560, 270, -1, frac=0.25)],      # all three bars with their quarters from the first frame
  ]),
  # 50 / P54 (2): the Tesla committee
  dict(bg='deal_table', cam=CAMS[6], steps=[
@@ -437,9 +437,21 @@ try: _WEAK = set(_json.load(open(_pl.Path(__file__).resolve().parent / 'weak_pai
 except Exception: _WEAK = set()
 _FRAMED = {'sea_debris_dark_v2', 'dish_rooftops_v2', 'data_centre_hall', 'stepping_stones', 'open_book_desk', 'catch_tower', 'spacex_pad_dawn', 'incorporation_desk', 'calendar_desk', 'exchange_hall', 'vault_door', 'sky_satellites'}   # (the last two: flat sky or wall, frame_fill fails them bare)
 _X = None; _Y = None   # drawn with a frame line: border_check fails them as a fixed-crop cover
+_IMC = {}
+def _strong(nm, a, b):
+    """True when cover cv_<nm>_<b> differs from cv_<nm>_<a> in 25% or more of the pixels (pace_check's rule): a chart on a solid paper panel hides its scene, so swapping its scene is no pace change."""
+    try:
+        import numpy as _np
+        from PIL import Image as _Im
+        def g(n):
+            if (nm, n) not in _IMC: _IMC[(nm, n)] = _np.asarray(_Im.open(_pl.Path(__file__).resolve().parent / 'backgrounds' / f'cv_{nm}_{n}.jpg').convert('RGB').resize((160, 90))).astype(int)
+            return _IMC[(nm, n)]
+        return float((_np.abs(g(a) - g(b)).max(axis=2) > 30).mean()) >= 0.25
+    except Exception: return False
+V1_CAP = 5; _V1 = [0]      # at most this many panels swap to a NEUTRAL second scene where a subject scene was shown (scene variety allows 25% generic steps and 3 uses of a scene: variety_check)
 def _speed(spec):
     try:
-        import sys as _sys; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent)); import charts as _ch
+        import sys as _sys; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent)); import charts as _ch, scenes as _sc
         rows = _json.load(open(_pl.Path(__file__).resolve().parent.parent / 'voice' / 'sentences.json'))
         plan = _json.load(open(_pl.Path(__file__).resolve().parent / 'scene_plan.json'))
     except Exception: return spec
@@ -449,7 +461,7 @@ def _speed(spec):
         sents = [r for r in rows if r['p'] == p]; steps = e.get('steps', [])
         if not sents: continue
         t0 = sents[0]['t0']; ev = [(0.0, None)]
-        last = None; base = None; wk = []
+        last = None; base = None; wk = []; shown = []
         for i, st in enumerate(steps):
             if i >= len(sents): break
             a = sents[i]['t0'] - t0; d = sents[i]['dur']
@@ -459,7 +471,7 @@ def _speed(spec):
                     c = (m.group(1), int(m.group(2)))
                     if c == last: st.remove(o); continue         # the same picture drawn again is no change (and would hide a swapped-in scene)
                     weak = last is not None and f'cv_{last[0]}_{last[1]}>cv_{c[0]}_{c[1]}' in _WEAK
-                    last = c; base = c
+                    last = c; base = c; shown.append((a + (o.get('frac') or 0.0) * d, c))
                     if not weak: ev.append((a + (o.get('frac') or 0.0) * d, c))
                     else: wk.append(a + (o.get('frac') or 0.0) * d)
         end = sents[-1]['t0'] + sents[-1]['dur'] - t0
@@ -482,16 +494,21 @@ def _speed(spec):
                 sc = pool[(cnt + j - 1) % len(pool)] if pool else None
                 tt = ta + (tb - ta) * j / (n + 1)
                 for w in sorted(wk):          # a weak cover right after the cutaway would hide it at once: put the cutaway just after that cover
-                    if tt - 0.3 < w < tt + 1.5 and w + 0.15 < tb: tt = w + 0.15
+                    if tt - 0.3 < w < tt + 1.5 and w + 0.6 < tb: tt = w + 0.6      # 0.6 s (was 0.15): the completing stage of a chart stays up long enough to be read (chart_complete.py)
                 add.append((tt, sc))
             cnt += n
         for t, sc in add:
-            if not sc:      # no unframed scene of its own: the same chart or panel on its second scene (a weaker change, but never a framed cover)
-                c0 = base
-                if not c0: continue
-                nm, stg = c0; K = _ch.CH[nm][1] if nm in _ch.CH else stg + 1; flip ^= 1
-                d = CV(nm, stg if stg >= K else stg + K * (1 + flip))
-            else: d = BG(sc)
+            cur = [c for (tv, c) in sorted(shown) if tv <= t + 1e-6]      # every cover on screen, weak ones too: the variant must show the stage that is up
+            c0 = cur[-1] if cur else base; d = None
+            if c0:     # 20 Dec 2026 (pictures review r13 finding 6, card blink): while a chart or panel is up, the gap is filled by the SAME chart or panel on its third scene (it carries its own words), when that scene is a planned subject scene (scene_plan.json, variant 2); a bare scene cutaway took every card away for 1.5-2.5 s
+                nm, stg = c0; K = _ch.CH[nm][1] if nm in _ch.CH else stg + 1
+                v2 = f'{nm}|{stg % K}|2'
+                if plan.get('img', {}).get(v2) and _strong(nm, stg % K, stg % K + 2 * K): d = CV(nm, stg % K + 2 * K)
+                elif ((sc and _sc.SCENE_TAGS.get(sc, {}).get('kind') == 'neutral') or _V1[0] < V1_CAP) and _strong(nm, stg % K, stg % K + K):
+                    _V1[0] += not (sc and _sc.SCENE_TAGS.get(sc, {}).get('kind') == 'neutral'); d = CV(nm, stg % K + K)      # the cutaway scene was a neutral one anyway: the same panel on its (neutral) second scene costs nothing in scene variety and keeps its words up
+            if d is None:
+                if not sc: continue
+                d = BG(sc)
             for i, r in enumerate(sents[:len(steps)]):
                 a = r['t0'] - t0
                 if a <= t < a + r['dur'] + 1e-6 or i == len(steps) - 1 or i == len(sents) - 1:
@@ -501,3 +518,15 @@ import os as _os, json as _js
 if not _os.environ.get('NOPLAN') and (_pl.Path(__file__).resolve().parent / 'scene_plan.json').exists():
     for _k, _v in _js.load(open(_pl.Path(__file__).resolve().parent / 'scene_plan.json'))['bg'].items(): SPEC[int(_k)]['bg'] = _v      # the scene behind each entry: assign_scenes.py (the story's own subjects)
 if not _os.environ.get('NOSPEED'): SPEC = _speed(SPEC)
+# R18 trial chapter (20 Dec 2026): script paragraphs 45-53 rebuilt with unique moving pictures and the new layouts (visuals/trial_ch6.py); NOTRIAL=1 keeps the v3 pictures
+if not _os.environ.get('NOTRIAL') and (_pl.Path(__file__).resolve().parent / 'trial_ch6.py').exists():
+    _tr = _pl.Path(__file__).resolve().parent / 'trial_ch6.py'
+    _ns = dict(globals()); exec(compile(_tr.read_text(), str(_tr), 'exec'), _ns); SPEC[41:50] = _ns['ENTRIES']
+
+# R18 body (20 Dec 2026): every other paragraph rebuilt the trial's way (visuals/r18_body.py; NOBODY=1 keeps the v3 pictures)
+if not _os.environ.get('NOBODY') and (_pl.Path(__file__).resolve().parent / 'r18_body.py').exists():
+    _bd = _pl.Path(__file__).resolve().parent / 'r18_body.py'
+    _ns2 = dict(globals()); _ns2['__file__'] = str(_bd); exec(compile(_bd.read_text(), str(_bd), 'exec'), _ns2)
+    for _p, _e in _ns2['ENT'].items(): SPEC[_p - HOOK_PARAGRAPHS] = _e
+    _ns2['fix_trial'](SPEC)
+    R18 = _ns2

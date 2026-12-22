@@ -5,11 +5,8 @@
 "cv_good_0>cv_good_1",
 "cv_good_1>cv_good_2",
 "cv_ipo_0>cv_ipo_1",
-"cv_launches_0>cv_launches_1",
-"cv_launches_1>cv_launches_2",
 "cv_payers_2>cv_payers_3",
 "cv_qthreeseg_3>cv_qthreeseg_4",
-"cv_revsub_0>cv_revsub_2",
 "cv_starlink_sales_1>cv_starlink_sales_2",
 "cv_words_0>cv_words_1"
 ]
