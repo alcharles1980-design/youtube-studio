@@ -178,7 +178,8 @@ def branch_of(video=None):
     if video:
         st = pathlib.Path(video) / 'status.md'
         if st.exists():
-            m = re.search(r'^\**Branch:?\**:?\s*`?([\w./-]+)`?', st.read_text(), re.M)
+            t = st.read_text()      # 'Branch: x', else the ticked box every status page really has ('- [x] Branch `video/...` made'); an unticked box names none
+            m = re.search(r'^\**Branch:?\**:?\s*`?([\w./-]+)`?', t, re.M) or re.search(r'^- \[[xX]\] Branch `(video/[\w./-]+)`', t, re.M)
             if m: return m.group(1)
     return git('rev-parse', '--abbrev-ref', 'HEAD') or 'unknown'
 

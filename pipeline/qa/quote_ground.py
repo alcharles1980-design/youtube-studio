@@ -141,6 +141,7 @@ def screen_quotes(video):
         except Exception as e: unread.append(f'visuals/spec.py: {type(e).__name__}: {str(e)[:80]}')
         finally: sys.path.remove(str(vis))
     if panels_f.exists():
+        path_before = list(sys.path)
         for name in ('panels', 'charts'): sys.modules.pop(name, None)      # never another video's modules
         try:
             for where, label, quote in docpage_quotes.doc_cards(v):
@@ -155,6 +156,7 @@ def screen_quotes(video):
                 for o in walk(row):
                     if isinstance(o, str): got += [(f'panel {n}', q) for q in quoted_in(untag(o))]
         except Exception as e: unread.append(f'visuals/panels.py: {type(e).__name__}: {str(e)[:80]}')
+        finally: sys.path[:] = path_before      # docpage_quotes.doc_cards and the import above each add visuals/
     return list(dict.fromkeys(got)), unread
 
 

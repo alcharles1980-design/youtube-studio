@@ -63,21 +63,36 @@ def test_image_and_depth_rows_name_the_branch_and_video_in_use():
         return out
     ids = iter(['6b286b481ba84414f2881673', '6b28876bb24e6835cb5cc832'])
     fake = dict(launch=lambda *a, **k: next(ids), wait=lambda *a, **k: 'COMPLETED', minutes=lambda j: ('COMPLETED', 2.0), fetch=fetch)
-    old = {k: getattr(hj, k) for k in fake}; old_root, old_env = gi.ROOT, os.environ.get('YS_COST_BRANCH')
+    old = {k: getattr(hj, k) for k in fake}; old_root, old_dm_root, old_env = gi.ROOT, dm.ROOT, os.environ.get('YS_COST_BRANCH')
+    left = lambda: set((ROOT / 'WORK').glob('gpu_otherstory*')); before = left()
     try:
         for k, f in fake.items(): setattr(hj, k, f)
-        gi.ROOT = root; os.environ['YS_COST_BRANCH'] = 'fix/some-branch'
+        gi.ROOT = dm.ROOT = root; os.environ['YS_COST_BRANCH'] = 'fix/some-branch'
         gi.main(['run', str(v), '--jobs', '1']); dm.depth_job(v, ['visuals/archive/a.jpg'])
         rows = list(csv.reader(open(root / 'sessions/costs.csv')))
         assert len(rows) == 4 and {r[1] for r in rows} == {'fix/some-branch'}, [r[1] for r in rows]
         keys = ['utc', 'branch', 'project', 'service', 'what', 'est_usd', 'actual_usd', 'approved_by']; d = [dict(zip(keys, r)) for r in rows]
+        assert left() == before, f'the test left folders in the real WORK/: {sorted(p.name for p in left() - before)}'
         assert len(S.detail(video=v.name, rows=d)) == 2 and not S.detail(video='2026-12-17-spacex-filings-story', rows=d), [r[4] for r in rows]
     finally:
         for k, f in old.items(): setattr(hj, k, f)
-        gi.ROOT = old_root
+        gi.ROOT, dm.ROOT = old_root, old_dm_root
         if old_env is None: os.environ.pop('YS_COST_BRANCH', None)
         else: os.environ['YS_COST_BRANCH'] = old_env
         shutil.rmtree(root, ignore_errors=True)
+
+def test_branch_of_reads_the_status_page_as_it_is_really_written():
+    import os, shutil, tempfile
+    sys.path.insert(0, str(ROOT / 'pipeline/render')); import cloud_render as cr
+    v = pathlib.Path(tempfile.mkdtemp()); old = os.environ.pop('YS_COST_BRANCH', None); here = cr.git('rev-parse', '--abbrev-ref', 'HEAD')
+    try:
+        for text, want in (('- [x] Branch and session per change\n- [x] Branch `video/some-story` made and pushed (the push is the claim)\n', 'video/some-story'),
+                           ('Branch: `video/old-form`\n', 'video/old-form'),
+                           ('- [ ] Branch `video/<slug>` made and pushed\n', here), ('- [ ] Branch `video/not-made` made and pushed\n', here)):
+            (v / 'status.md').write_text(text); assert cr.branch_of(v) == want, (text, cr.branch_of(v))
+    finally:
+        if old is not None: os.environ['YS_COST_BRANCH'] = old
+        shutil.rmtree(v, ignore_errors=True)
 
 def test_tags_unique_in_one_second():
     tags = {jobids.new_tag('spacex-filings-story', 'film') for _ in range(1000)}; assert len(tags) == 1000

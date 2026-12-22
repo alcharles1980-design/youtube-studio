@@ -29,6 +29,14 @@ def test_stamp_then_pass_then_change_fails(tmp):
     assert C.stamp(v) == ([], ['research/sources/a.txt']) and sev(C.check(v), 'FAIL')      # a stamp never rewrites a recorded line
     C.stamp(v, ['research/sources/a.txt']); assert not sev(C.check(v), 'FAIL')
 
+def test_a_stamp_never_approves_a_change_to_a_rows_saved_sha256(tmp):
+    import hashlib
+    v = video(tmp, [row(saved_sha256=hashlib.sha256(b'words\n').hexdigest()), row(id='c2')], files=FILES)      # c2 shares the file and records nothing
+    (v / 'research/sources/a.txt').write_text('other words\n'); assert sev(C.check(v), 'FAIL')
+    assert C.stamp(v) == ([], ['research/sources/a.txt']), 'the row\'s saved_sha256 is a recorded line'
+    assert any('changed since it was saved' in m for m in sev(C.check(v), 'FAIL')) and not (v / C.RECORD).exists()
+    assert C.stamp(v, ['research/sources/a.txt']) == (['research/sources/a.txt'], []) and not sev(C.check(v), 'FAIL')      # --restamp names it
+
 def test_missing_file_no_file_and_outside(tmp):
     v = video(tmp, [row(id='c1', saved='research/sources/gone.txt'), dict(id='c2', kind='primary', url='u', quote='q'), row(id='c3', saved='script.md')], files=FILES)
     f = sev(C.check(v), 'FAIL'); assert len(f) == 3 and 'gone.txt' in f[0] and 'names no saved file' in f[1] and 'not under' in f[2], f

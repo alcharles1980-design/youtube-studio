@@ -37,6 +37,12 @@ def test_spoken_and_screen_quotes_must_be_in_a_source(tmp):
     v = video(tmp, [], files=dict(SRC, **{'visuals/spec.py': spec}), script='## Hook\n[n] He said "we had two shots left" that day.\n')
     f = sev(C.check(v), 'FAIL'); assert len(f) == 2 and any('two shots' in m for m in f) and any('FUEL LEAK' in m for m in f), f
 
+def test_screen_quotes_leaves_sys_path_as_it_found_it(tmp):
+    v = video(tmp, [], files={'visuals/spec.py': 'SPEC = []\n', 'visuals/panels.py': 'PANELS = {}\ndef load_content(): pass\n'})
+    before = list(sys.path); C.screen_quotes(v)
+    added = [p for p in sys.path if str(v.resolve()) in p or str(v) in p]
+    assert not added, f'left on sys.path: {added}'
+
 def test_missing_value_warns_and_older_video_only_warns(tmp):
     v = video(tmp, [row('c1', 'failed approximately 30 seconds', value=300), row('c2', 'never written')], date='2026-12-17', files=SRC)
     res = C.check(v); assert not sev(res, 'FAIL') and len(sev(res, 'WARN')) == 2, res

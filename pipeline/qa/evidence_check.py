@@ -67,16 +67,20 @@ def check(video):
 
 
 def stamp(video, restamp=()):
-    """record the sha of saved files that have none. -> (added, changed and left alone)."""
-    v = pathlib.Path(video).resolve(); rec = recorded(v); added, changed = [], []
+    """record the sha of saved files that have none. A row's saved_sha256 is a recorded line too. -> (added, changed and left alone)."""
+    v = pathlib.Path(video).resolve(); rec = recorded(v); added, changed = [], []; files, claimed = {}, {}
     for c in qg.rows_of(v):
         f, _ = evidence(v, c) if needs_file(c) else (None, '')
         if f is None or manifest_sha(f): continue
-        rel = str(f.relative_to(v)); now = sha(f)
-        if rel not in rec or (rel in restamp and rec[rel] != now): rec[rel] = now; added.append(rel)
-        elif rec[rel] != now and rel not in changed: changed.append(rel)
+        rel = str(f.relative_to(v)); files[rel] = f
+        if c.get('saved_sha256'): claimed.setdefault(rel, set()).add(str(c['saved_sha256']))      # of every row that shares the file
+    for rel, f in files.items():
+        now = sha(f); was = {rec[rel]} if rel in rec else claimed.get(rel, set())
+        stale = any(h != now for h in was)
+        if stale and rel not in restamp: changed.append(rel)
+        elif stale or rel not in rec: rec[rel] = now; added.append(rel)
     if added: (v / RECORD).write_text('# sha256 of the saved evidence files (pipeline/qa/evidence_check.py --stamp)\n' + ''.join(f'{h}  {p}\n' for p, h in sorted(rec.items())))
-    return list(dict.fromkeys(added)), changed
+    return added, changed
 
 
 if __name__ == '__main__':
