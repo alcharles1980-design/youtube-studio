@@ -71,14 +71,14 @@ def cap_checks(m):
 
 MUTATIONS = [
     (lock_scenario, LOCK_SRC, 'second job allowed', 'return (True, None) if ours(rec) else (False, rec)', 'return (True, None)'),
-    (lock_scenario, LOCK_SRC, 'stale never cleared', "return rec['boot'] != boot_id() or", "return False and"),
-    (lock_scenario, LOCK_SRC, 'boot id ignored', "return rec['boot'] != boot_id() or s is None", "return s is None"),
+    (lock_scenario, LOCK_SRC, 'stale never cleared', "return (s is None or s[0] == 'Z' or s[2] != rec['start']) and", "return False and"),
+    (lock_scenario, LOCK_SRC, 'boot id ignored', "if rec['boot'] != boot_id(): return True", "pass"),
     (lock_scenario, LOCK_SRC, 'disk floor removed', 'if g < min_gb:', 'if False:'),
     (lock_scenario, LOCK_SRC, 'child not recognised', 'def ours(rec):\n', 'def ours(rec):\n    return False\n'),
     (cap_scenario, CAP_SRC, 'cap removed', 'if peak > cap_mb:', 'if False:'),
-    (cap_scenario, CAP_SRC, 'leftovers ignored', 'if not reader.is_alive() and not alive_in_group(pr.pid):', 'if True:'),
+    (cap_scenario, CAP_SRC, 'leftovers ignored', 'if not reader.is_alive() and not alive_in_group(pr.pid) and not carrying(tag):', 'if True:'),
     (lock_scenario, LOCK_SRC, 'release reads the variable', "taken = pathlib.Path(mine['lock'])", 'taken = path()'),
-    (cap_scenario, CAP_SRC, 'temp kept', 'finally: shutil.rmtree(tmp, ignore_errors=True)', 'finally: pass'),
+    (cap_scenario, CAP_SRC, 'temp kept', '        shutil.rmtree(tmp, ignore_errors=True)', '        pass'),
 ]
 
 
