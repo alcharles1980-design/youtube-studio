@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 346. Left out on purpose: 9. Could not place: 8.
+Rules: 348. Left out on purpose: 9. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -146,12 +146,13 @@ Rules: 346. Left out on purpose: 9. Could not place: 8.
 - "Change the rule you can do 7 rounds ... -> RU:[R11 Every script]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
-(key `opening`; 6 rules)
+(key `opening`; 7 rules)
 - **R2** Hook: a huge number made concrete, then ... -> RU:R2 +1
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [chart_complete] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
 - **PL220** Review and patch loops: the cloud path ... [fix_rounds] -> PL:PL220 +1
+- Added 22 Dec 2026, docs/QUALITY_SYSTEM.md Q12; this narrows ... -> EN:[Faster production: parallel]
 - "Lets make a standing rule of 5 review ... -> RU:[R11 Every script]
 
 ## 5. Lines (gate 5)
@@ -263,7 +264,7 @@ Rules: 346. Left out on purpose: 9. Could not place: 8.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 37 rules)
+(key `render`; 38 rules)
 - **R20** Production machinery: restart-proof, measured, content-keyed, two paths ... -> RU:R20
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
@@ -296,6 +297,7 @@ Rules: 346. Left out on purpose: 9. Could not place: 8.
 - python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4 PASS, then stills ... (later: it is sent only by the showrunner through ...) -> CL:[After the render]
 - Compared row by row with channel/BENCHMARK.md: nothing worse ... -> CL:[After the render]
 - as soon as the body voice exists, python3 ... -> PP:[Phase 5. Render]
+- reviews that decode a cut (the opening review's ... -> PP:[Phase 5. Render]
 - step 14 no longer needs the copy of ... -> PP:[Phase 5. Render]
 - never copy it; the render picks voice/hook_mix.wav itself ... -> PP:[Phase 5. Render]
 - who does each step, where the "Who" column ... -> PP:[Phase 5. Render]

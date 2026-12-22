@@ -134,6 +134,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-21 · A mutation can survive because another check fails with a similar message: assert on the guard's own words (test_failfirst, 'no test'). _(ops/quality-system, unknown)_
 - 2026-12-21 · preflight-fast does not run test_clock_use or test_card_ownership: run the test files before calling a tooling change done. _(ops/quality-system, unknown)_
 - 2026-12-22 · A Fixes: line separated from the last trailer paragraph by a blank line is silently ignored by failfirst _(ops/quality-system, unknown)_
+- 2026-12-22 · Adding a new failure code or a None result needs every caller read: falsy reads as pass _(ops/quality-system, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
