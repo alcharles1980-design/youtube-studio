@@ -43,8 +43,11 @@ class Box:
 
     def report(self, verdict='PASS', sha=None, name='review.md'):
         p = self.td / name
-        p.write_text(f'# Review of {(sha or self.g("rev-parse", "HEAD"))[:8]}\n\nVerdict: {verdict} (0 REAL)\n')
+        p.write_text(f'# Review of {(sha or self.g("rev-parse", "HEAD"))[:8]}\n\nVerdict: {verdict}\n')
         return str(p)
+
+    def chat(self):
+        return self.agents('whoami').stdout.strip() or 'main-unknown'
 
     def reviewed(self, **kw):
         sha = self.g('rev-parse', 'HEAD')
@@ -104,7 +107,7 @@ def test_reviewed_refuses_bad_records(b):
 
 def test_record_pages_written_after_a_review_do_not_void_it(b):
     b.reviewed()
-    for f in ('content/v1/status.md', 'content/v1/handoff/04.md', 'content/v1/audits/a.md', '.claude/skills/x/LEARNINGS.md', 'ops/asks.yaml'):
+    for f in ('content/v1/handoff/04.md', 'content/v1/audits/a.md', '.claude/skills/x/LEARNINGS.md', 'ops/asks.yaml'):
         (b.work / f).parent.mkdir(parents=True, exist_ok=True); (b.work / f).write_text('x\n')
     b.save('records'); passed_gate(b, b.ship())
     (b.work / 'content/v1/script.md').write_text('words\n'); b.save('script')
@@ -115,7 +118,7 @@ def test_recording_a_review_needs_a_name_while_agents_run(b):
     assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work)).returncode == 0
     r = b.agents('reviewed', 'feat/x', b.report(sha=sha), sha)
     assert r.returncode != 0 and 'AGENT_ID' in r.stderr, (r.stdout, r.stderr)
-    assert b.agents('reviewed', 'feat/x', b.report(sha=sha), sha, AGENT_ID='main').returncode == 0
+    assert b.agents('reviewed', 'feat/x', b.report(sha=sha), sha, AGENT_ID=b.chat()).returncode == 0
 
 def test_a_resume_that_times_out_keeps_its_turn(b):
     b.reviewed(); sha = b.g('rev-parse', 'HEAD')
@@ -191,7 +194,76 @@ def test_only_the_orchestrator_ships(b):
     assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work)).returncode == 0
     refused(b, b.ship(), 'AGENT_ID')
     refused(b, b.ship(AGENT_ID='bld'), 'bld')
-    passed_gate(b, b.ship(AGENT_ID='main'))
+    passed_gate(b, b.ship(AGENT_ID=b.chat()))
+
+# ---- review 1 of dfb97fc7 ----
+def test_a_commit_made_during_the_check_is_never_pushed(b):
+    b.reviewed()
+    r = b.ship(SHIP_TEST_CMD=f'echo ran >> {b.marker}; echo "a = 666" > code.py; git commit -qam sneak')
+    assert r.returncode == 1 and 'HEAD moved' in r.stderr, (r.stdout + r.stderr)[-700:]
+    assert not sh(b.work, 'git', 'ls-remote', '--heads', 'origin', 'feat/x').stdout.strip(), 'nothing may be pushed'
+
+def test_reused_pid_holds_nothing_and_force_releases_with_a_reason(b):
+    b.reviewed(); p = subprocess.Popen(['sleep', '60'])
+    try:
+        hold(b, 'ops/other', p.pid)
+        d = json.loads(b.lockfile().read_text()); d['pstart'] = 'another-process'; b.lockfile().write_text(json.dumps(d))
+        passed_gate(b, b.ship())
+        hold(b, 'ops/other', p.pid)
+        r = b.agents('ship-release', '--force', 'x'); assert r.returncode != 0 and b.lockfile().exists()
+        r = b.agents('ship-release', '--force', 'that ship is hung'); assert r.returncode == 0, r.stderr
+        assert not b.lockfile().exists() and 'that ship is hung' in (b.work / '.git/agents/log.jsonl').read_text()
+    finally: p.kill(); p.wait()
+
+def test_a_ship_whose_turn_was_taken_away_never_merges(b):
+    b.reviewed(); sha = b.g('rev-parse', 'HEAD'); gh = b.td / 'gh'; calls = b.td / 'calls'
+    gh.write_text('#!/usr/bin/env python3\nimport json,sys,subprocess\nopen(%r,"a").write(" ".join(sys.argv)+"\\n")\n'
+                  'p=next((a for a in sys.argv if a.startswith("repos/")),"")\n'
+                  'if "/actions/" in p:\n    subprocess.run([sys.executable,"scripts/agents.py","ship-release","--force","taken away in a test"])\n'
+                  '    print(json.dumps({"workflow_runs":[{"id":1,"name":"validate-agent-team","event":"pull_request","status":"completed","conclusion":"success"}]}))\n'
+                  'elif "/pulls?" in p: print("[]")\nelif p.endswith("/pulls"): print(json.dumps({"number":7}))\nelse: print("{}")\n' % str(calls))
+    gh.chmod(0o755)
+    r = b.ship('title', GH=str(gh), SHIP_POLL='1')
+    assert r.returncode == 1 and 'no longer holds the ship queue' in r.stderr, (r.stdout + r.stderr)[-700:]
+    assert '/merge' not in calls.read_text(), 'no merge call'
+
+def test_a_jobs_lead_blocks_no_ordinary_ship(b):
+    b.reviewed()
+    assert b.agents('lead', 'structure-study').returncode == 0
+    passed_gate(b, b.ship())
+    refused(b, b.ship(AGENT_ID='engine'), 'structure-study')
+    passed_gate(b, b.ship(AGENT_ID='structure-study'))
+
+def test_the_verdict_line_must_be_exact(b):
+    sha = b.g('rev-parse', 'HEAD')
+    for i, v in enumerate(('PASSES only after the 3 REAL findings are fixed', 'PASS (0 REAL)', 'pass with notes', 'PASS\n\n**Verdict:** FIX FIRST')):
+        r = b.agents('reviewed', 'feat/x', b.report(v, sha, f'v{i}.md'), sha)
+        assert r.returncode != 0, (v, r.stdout)
+
+def test_a_reviewer_started_by_the_builder_does_not_count(b):
+    sha = b.g('rev-parse', 'HEAD')
+    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work)).returncode == 0
+    for extra in (('--parent', 'bld'), ()):
+        rid = 'rev' + str(len(extra))
+        r = b.agents('register', rid, '--role', 'reviewer', '--read-only', *extra, AGENT_ID='' if extra else 'bld')
+        if r.returncode: continue                     # refused at registration: just as good
+        r = b.agents('reviewed', 'feat/x', b.report(sha=sha), sha, AGENT_ID=rid)
+        assert r.returncode != 0 and 'own work' in r.stderr, (rid, r.stdout, r.stderr)
+    assert b.agents('register', 'good', '--role', 'reviewer', '--read-only', '--parent', b.chat()).returncode == 0
+    r = b.agents('reviewed', 'feat/x', b.report(sha=sha), sha, AGENT_ID='good')
+    assert r.returncode == 0, r.stderr
+
+def test_decisions_approvals_schemas_and_status_pages_need_a_new_review(b):
+    for f in ('memory/DECISIONS.md', 'memory/APPROVALS.md', 'learning/retro.schema.json', 'content/v1/status.md'):
+        b.reviewed()
+        (b.work / f).parent.mkdir(parents=True, exist_ok=True); (b.work / f).write_text('x\n'); b.save(f)
+        refused(b, b.ship(), f)
+
+def test_a_new_full_ship_does_not_inherit_an_old_phase(b):
+    dead = subprocess.Popen(['true']); dead.wait()
+    hold(b, 'feat/x', dead.pid, phase='pushed')
+    assert b.agents('ship-acquire', 'feat/x', str(dead.pid)).returncode == 0
+    assert json.loads(b.lockfile().read_text())['phase'] == ''
 
 if __name__ == '__main__':
     bad = 0

@@ -58,6 +58,8 @@ command -v jq >/dev/null || die "jq is not installed (sudo apt-get install -y jq
 
 BRANCH=$(git branch --show-current)
 [ -n "$BRANCH" ] || die "no branch is checked out: switch to a branch first (git switch <branch>)"
+HEAD0=$(git rev-parse HEAD)      # the commit that is reviewed and checked; only this one is pushed
+same_head() { [ "$(git rev-parse HEAD)" = "$HEAD0" ] || die "HEAD moved during this ship (checked $HEAD0, now $(git rev-parse HEAD)): a commit landed after the review and check. Nothing was pushed. Review the new code and ship again."; }
 case "$BRANCH" in main|master) die "you are on $BRANCH. Work on a branch, then ship it." ;; esac
 [ -z "$(git status --porcelain --untracked-files=no)" ] || soft "uncommitted changes to tracked files. Commit them first (git status)."
 SLUG=$(echo "$BRANCH" | tr '/ ' '--')
@@ -156,6 +158,7 @@ merge_and_wait() {  # merge_and_wait PR SHA
   echo "ship: green for $SHA"
   state_set PHASE green
   if [ $MERGE = 0 ]; then echo "SHIPPED (not merged, --no-merge): PR $PR green at $SHA"; exit 0; fi
+  [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-holds "$BRANCH" $$ || die "not merged: this run no longer holds the ship queue (above)."
   RESP=$($GH api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=merge -f sha="$SHA" 2>&1) || die "GitHub refused the merge of PR $PR: $(echo "$RESP" | head -c 300). To try again:  $RESUME_CMD"
   MSHA=$(jq -r '.sha // empty' <<<"$RESP" 2>/dev/null)
   [ -n "$MSHA" ] || die "merge answered with no commit sha: $(echo "$RESP" | head -c 300). Check PR $PR by hand."
@@ -176,6 +179,7 @@ if [ $RESUME = 1 ]; then
   [ "$LOCAL" = "$PSHA" ] || die "this folder is at $LOCAL but PR $PR is at $PSHA. Push or pull so they match (the check must be for the exact commit), or run a full ship.sh."
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
   [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-review "${RARGS[@]}" || die "not merged: no fresh review (above)."
+  [ "$(git rev-parse HEAD)" = "$PSHA" ] || die "HEAD moved while resuming: not merged."
   echo "ship: resuming PR $PR at $PSHA (no local tests are run again)"
   merge_and_wait "$PR" "$PSHA"
 fi
@@ -295,9 +299,10 @@ if [ $PREFLIGHT = 1 ]; then
   i=0; for f in "${FAILS[@]}"; do i=$((i + 1)); echo "  $i. $f" >&2; done
   exit 1
 fi
-SHA=$(git rev-parse HEAD)
+same_head
+SHA="$HEAD0"
 echo "ship: pushing $BRANCH ($SHA)"
-AGENT_TEAM_PREPUSH_TESTED="$SHA" git push -q origin "$BRANCH" || die "push failed. If a hook blocked it, read its message above; the same checks by hand: bash scripts/repo_ci.sh --test and bash tests/test_hooks.sh"
+AGENT_TEAM_PREPUSH_TESTED="$SHA" git push -q origin "$SHA:refs/heads/$BRANCH" || die "push failed. If a hook blocked it, read its message above; the same checks by hand: bash scripts/repo_ci.sh --test and bash tests/test_hooks.sh"
 
 BODY="$TITLE"; [ -n "$BODYFILE" ] && BODY=$(cat "$BODYFILE")
 [ -z "${CHK// /}" ] || BODY="$BODY
