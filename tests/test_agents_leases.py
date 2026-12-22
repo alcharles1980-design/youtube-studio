@@ -47,6 +47,9 @@ class Box:
         if r.returncode: sh(wt, 'git', 'reset', '-q', '--hard', 'HEAD'); sh(wt, 'git', 'clean', '-qfd')
         return r
 
+    def chat(self, wt):
+        return self.agents('whoami', cwd=wt).stdout.strip() or 'main-unknown'
+
     def reg(self):
         return self.main / '.git/agents/agents_live.json'
 
@@ -128,15 +131,19 @@ def test_no_registry_and_no_agents_is_current_behaviour(b):
     ok_(b.commit(b.wb, 'code/a.txt'), 'nobody live')
 
 def test_stray_commit_in_another_worktree_refused(b):
-    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa), '--area', 'code'))
     ok_(b.commit(b.wa, 'code/a.txt', agent='b1'))
     no_(b.commit(b.wb, 'code/a.txt', agent='b1'), 'b1', str(b.wa), msg='stray into another worktree')
     no_(b.commit(b.main, 'code/a.txt', agent='b1'), 'b1', msg='stray into the main checkout (21 Dec)')
     no_(b.commit(b.wa, 'code/a.txt'), 'AGENT_ID', msg='no name while agents run')
     no_(b.commit(b.main, 'code/a.txt'), 'AGENT_ID', msg='no name in an unleased folder while agents run')
     no_(b.commit(b.wa, 'code/a.txt', agent='ghost'), 'ghost')
-    ok_(b.commit(b.main, 'code/a.txt', agent='main'))
-    ok_(b.commit(b.wa, 'code/a.txt', agent='main'))
+    no_(b.commit(b.main, 'code/a.txt', agent='main'), 'main', msg='the bare name "main" is nobody')
+    ok_(b.commit(b.main, 'notes.txt', agent=b.chat(b.main)), "a chat in its own folder")
+    no_(b.commit(b.main, 'code/a.txt', agent=b.chat(b.main)), 'leased by b1')
+    no_(b.commit(b.wa, 'code/a.txt', agent=b.chat(b.main)), 'not this chat', msg='another chat in a builder\'s folder')
+    ok_(b.agents('lead', b.chat(b.main)))
+    ok_(b.commit(b.wa, 'code/a.txt', agent=b.chat(b.main)), 'the orchestrator may commit anywhere')
     ok_(b.agents('register', 'r1', '--role', 'reviewer', '--worktree', str(b.wb), '--read-only'))
     no_(b.commit(b.wb, 'code/a.txt', agent='r1'), 'read-only')
     ok_(b.agents('done', 'b1'))
@@ -144,16 +151,17 @@ def test_stray_commit_in_another_worktree_refused(b):
 
 def test_commit_respects_path_leases(b):
     ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa), '--area', 'code/a.txt'))
-    ok_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wb)))
+    ok_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wb), '--area', 'code/b.txt'))
     ok_(b.commit(b.wa, 'code/a.txt', agent='b1'))
-    no_(b.commit(b.wa, 'code/b.txt', agent='b1'), 'code/b.txt', 'outside')
+    no_(b.commit(b.wa, 'code/b.txt', agent='b1'), 'code/b.txt', 'leased by b2')
+    no_(b.commit(b.wa, 'code/c.txt', agent='b1'), 'code/c.txt', 'outside')
     no_(b.commit(b.wa, 'code/b.txt', agent='b1', delete=True), 'code/b.txt', msg='a delete is a write')
     ok_(b.commit(b.wa, 'sessions/active/wa.md', agent='b1'), 'record pages are always allowed')
     no_(b.commit(b.wb, 'code/a.txt', agent='b2'), 'code/a.txt', 'b1')
     ok_(b.commit(b.wb, 'code/b.txt', agent='b2'))
 
 def test_stale_agent_commit_revives_unless_taken(b):
-    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa), '--area', 'code'))
     b.age('b1'); ok_(b.commit(b.wa, 'code/a.txt', agent='b1'))
     assert 'LIVE' in ok_(b.agents('list')).stdout, 'a commit counts as a heartbeat'
     b.age('b1'); ok_(b.agents('register', 'b2', '--role', 'builder', '--worktree', str(b.wa)))
@@ -167,17 +175,65 @@ def test_broken_registry_fails_closed(b):
 # ---- the orchestrator lease ----
 def test_one_orchestrator(b):
     ok_(b.agents('lead', '--check', cwd=b.wa, AGENT_ID='engine'), 'free')
-    ok_(b.agents('lead', 'main'))
-    ok_(b.agents('lead', 'main'), 'taking it again is a heartbeat')
-    r = b.agents('lead', 'engine'); no_(r, 'main'); assert r.returncode == 3, r.returncode
+    ok_(b.agents('lead', 'chat-a'))
+    ok_(b.agents('lead', 'chat-a'), 'taking it again is a heartbeat')
+    r = b.agents('lead', 'engine'); no_(r, 'chat-a'); assert r.returncode == 3, r.returncode
     assert b.agents('lead', '--check', AGENT_ID='engine').returncode == 3
-    ok_(b.agents('lead', '--check', AGENT_ID='main'))
-    b.age('main'); ok_(b.agents('lead', 'engine'), 'a stale lease is taken over')
-    no_(b.commit(b.main, 'code/a.txt', agent='main'), 'engine', msg='the chat lost the lease to a live actor')
-    ok_(b.commit(b.main, 'code/a.txt', agent='engine'))
-    no_(b.agents('heartbeat', 'main'), 'engine')
-    ok_(b.agents('done', 'engine')); ok_(b.agents('lead', 'main'))
-    no_(b.commit(b.main, 'code/a.txt'), 'AGENT_ID=main')
+    ok_(b.agents('lead', '--check', AGENT_ID='chat-a'))
+    b.age('chat-a'); ok_(b.agents('lead', 'engine'), 'a stale lease is taken over')
+    no_(b.agents('heartbeat', 'chat-a'), 'chat-a')
+
+def test_a_jobs_lead_blocks_no_ordinary_commit(b):
+    ok_(b.agents('lead', 'structure-study', cwd=b.wa))
+    ok_(b.commit(b.wb, 'code/a.txt'), 'another chat, nothing registered, no name')
+    ok_(b.commit(b.wb, 'code/a.txt', agent=b.chat(b.wb)), 'the same chat using its id')
+    ok_(b.commit(b.wb, 'code/a.txt', agent='main'), 'the old name, with nothing registered')
+    assert b.agents('lead', cwd=b.wb).returncode == 3, 'but a second orchestrator is still refused'
+
+def test_only_a_chat_or_a_registered_orchestrator_takes_the_lead(b):
+    ok_(b.agents('register', 'bob', '--role', 'builder', '--worktree', str(b.wa)))          # no --parent
+    ok_(b.agents('register', 'rev', '--role', 'reviewer', '--worktree', str(b.wb), '--read-only'))
+    for who in ('bob', 'rev'):
+        no_(b.agents('lead', who), 'sub-agent', msg=who)
+        no_(b.agents('lead', AGENT_ID=who), 'sub-agent', msg=who + ' by env')
+        no_(b.agents('lead', 'another-name', AGENT_ID=who), 'sub-agent', msg=who + ' under another name')
+    ok_(b.agents('done', 'bob')); no_(b.agents('lead', 'bob'), 'sub-agent', msg='a finished builder')
+    ok_(b.agents('register', 'job', '--role', 'orchestrator', '--parent', 'x', '--worktree', str(b.wa)))
+    no_(b.agents('lead', 'job'), 'sub-agent', msg='an orchestrator row with a parent')
+    ok_(b.agents('done', 'job')); ok_(b.agents('register', 'job2', '--role', 'orchestrator', '--worktree', str(b.wa)))
+    ok_(b.agents('lead', 'job2'))
+
+def test_each_chat_has_its_own_id_and_done_frees_only_your_own_lease(b):
+    ca, cb = b.chat(b.wa), b.chat(b.wb)
+    assert ca != cb and ca.startswith('main-') and cb.startswith('main-'), (ca, cb)
+    no_(b.agents('lead', 'main'), 'whoami')
+    ok_(b.agents('lead', cwd=b.wa)); assert ca in ok_(b.agents('list')).stdout
+    assert b.agents('lead', cwd=b.wb).returncode == 3, 'a second chat is not the same orchestrator'
+    no_(b.agents('done', ca, cwd=b.wb), 'your own', msg='chat B closing chat A')
+    no_(b.agents('done', ca, cwd=b.wa, AGENT_ID=cb), 'your own')
+    assert ca in ok_(b.agents('list')).stdout
+    no_(b.agents('done', ca, '--force', 'x', cwd=b.wb), 'words')
+    ok_(b.agents('done', ca, '--force', 'that chat was closed', cwd=b.wb))
+    ok_(b.agents('lead', cwd=b.wb)); ok_(b.agents('done', cb, cwd=b.wb))
+    assert 'orchestrator lease: free' in ok_(b.agents('list')).stdout
+
+def test_an_agent_with_no_paths_commits_record_pages_only(b):
+    ok_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)))
+    no_(b.commit(b.wa, 'top.py', agent='b1'), 'top.py', msg='no paths at all')
+    ok_(b.commit(b.wa, 'sessions/active/wa.md', agent='b1'))
+    ok_(b.agents('lease', 'b1', 'code')); ok_(b.commit(b.wa, 'code/a.txt', agent='b1'))
+    ok_(b.agents('release', 'b1'))
+    no_(b.commit(b.wa, 'code/a.txt', agent='b1'), 'code/a.txt', msg='after releasing everything')
+
+def test_a_writer_is_never_given_a_worktree_by_default(b):
+    for cwd in (b.main, b.wa):
+        no_(b.agents('register', 'b1', '--role', 'builder', cwd=cwd), '--worktree')
+    ok_(b.agents('register', 'r1', '--role', 'reviewer', '--read-only', cwd=b.wa))
+
+def test_a_sub_agent_registers_nobody(b):
+    ok_(b.agents('register', 'bob', '--role', 'builder', '--worktree', str(b.wa)))
+    no_(b.agents('register', 'bob2', '--role', 'reviewer', '--read-only', '--worktree', str(b.wa), AGENT_ID='bob'), 'sub-agent')
+    no_(b.agents('register', 'main-x', '--role', 'builder', '--worktree', str(b.wb)), 'reserved')
 
 # ---- recorded reports ----
 def test_reports_and_evidence(b):

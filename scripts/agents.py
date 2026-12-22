@@ -5,15 +5,16 @@ State lives in the repo's common git folder (.git/agents/), so every worktree of
 A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does NOT see it.
 
   agents.py register ID --role R [--parent SESSION] [--worktree DIR] [--branch B] [--area PATH ...] [--read-only]
-  agents.py heartbeat ID            agents.py done ID           agents.py list [--all]        agents.py check
+  agents.py heartbeat ID            agents.py done ID [--force "why"]         agents.py list [--all]        agents.py check
   agents.py lease ID PATH ...       agents.py release ID [PATH ...]
+  agents.py whoami                  your name: AGENT_ID, or the id of the chat working in this folder (main-<folder>-xxxx)
   agents.py lead [ID] [--check]     the one orchestrator lease (exit 3 = someone else holds it)
   agents.py report ID FILE          agents.py evidence [ID] | --cite FILE
   agents.py reviewed BRANCH REPORT COMMIT
   agents.py ship-acquire BRANCH PID | ship-phase BRANCH PHASE | ship-release BRANCH | ship-release --force "why" | ship-review BRANCH [--no-review-check "why"]
   agents.py hook-commit             (.githooks/pre-commit)
 
-Names come from the AGENT_ID environment variable; "main" is the chat. An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
+Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
 heartbeat, or after a restart of the machine. A convention backed by hooks, not a lock against someone who sets the wrong name on purpose."""
 import argparse, contextlib, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
 
@@ -25,7 +26,8 @@ RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/ST
 # After a review, these may still change without a new one: record pages only, never a script.
 RECORD_DIRS = ('sessions/', 'learning/', 'memory/', 'evals/', 'content/BOARD.md', 'projects/')
 RECORD_EXT = ('.md', '.json', '.jsonl', '.csv', '.txt')
-RECORD_FILES = ('content/*/status.md', 'content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml')
+NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'content/*/status.md')   # decisions, approvals, contracts, his boxes
+RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml')
 
 
 class Refused(Exception):
@@ -97,9 +99,30 @@ def live_lead(reg):
     return l if l and fresh(l) else None
 
 
-def orchestrator(reg):
+def chat_id(top=None):
+    top = top or toplevel()
+    name = re.sub(r'[^A-Za-z0-9._-]+', '-', os.path.basename(top)) or 'repo'
+    return f'main-{name}-{hashlib.sha256(top.encode()).hexdigest()[:4]}'
+
+
+def whoami():
+    return os.environ.get('AGENT_ID') or chat_id()
+
+
+def is_sub_agent(row):
+    """A registered row (finished ones too) that is not a top-level orchestrator."""
+    return bool(row) and (row['role'] != 'orchestrator' or bool(row['parent']))
+
+
+def may_act(reg, who):
+    """May `who` (not a registered row) commit or ship here while agents are live: the lease holder, or the chat of this folder."""
     l = live_lead(reg)
-    return l['id'] if l else 'main'
+    return bool(l and who == l['id']) or who == chat_id()
+
+
+def say_who(reg):
+    l = live_lead(reg)
+    return f'The orchestrator ({l["id"]}): AGENT_ID={l["id"]}. ' if l else f'This chat: AGENT_ID={chat_id()}. '
 
 
 def norm(p):
@@ -163,17 +186,20 @@ def toplevel(d=None):
 # ---- registry commands ----
 def cmd_register(a):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', a.id): raise Refused('an agent id is letters, digits, . _ -')
-    if a.id == 'main': raise Refused('"main" is reserved for the chat: use  agents.py lead')
+    if a.id == 'main' or a.id.startswith('main-'): raise Refused('"main" ids are reserved for chats: use  agents.py lead')
+    if not a.worktree and not a.read_only: raise Refused('a writer needs  --worktree DIR  (its own folder; never taken from where you stand)')
     wt = toplevel(a.worktree or '.')
+    by = os.environ.get('AGENT_ID', '')
     paths = [norm(p) for p in a.area or []]
     if a.read_only and paths: raise Refused('a read-only agent holds no paths')
     with registry() as reg:
+        if is_sub_agent(reg['agents'].get(by)): raise Refused(f'{by} is a sub-agent: sub-agents start and register nobody')
         old = reg['agents'].get(a.id)
         if (old and not old.get('done') and fresh(old)) or (reg['lead'] and reg['lead']['id'] == a.id):
             raise Refused(f'{a.id} is already in use (heartbeat it, or  agents.py done {a.id})')
         why = clashes(reg, a.id, None if a.read_only else wt, paths)
         if why: raise Refused(why)
-        row = {'role': a.role, 'parent': a.parent or '', 'worktree': wt, 'branch': a.branch or git('branch', '--show-current', cwd=wt),
+        row = {'role': a.role, 'parent': a.parent or '', 'by': by, 'worktree': wt, 'branch': a.branch or git('branch', '--show-current', cwd=wt),
                'paths': paths, 'read_only': a.read_only, 'started': time.time(), 'reports': old['reports'] if old else []}
         beat(row); reg['agents'][a.id] = row
     print(f'registered {a.id} ({a.role}) in {wt}' + (' read-only' if a.read_only else ''))
@@ -185,15 +211,21 @@ def cmd_heartbeat(a):
         if l and l['id'] == a.id:
             beat(l)
             if a.id in reg['agents']: revive(reg, a.id)
-        elif a.id == 'main' and l and fresh(l): raise Refused(f'the orchestrator lease is held by {l["id"]}')
+        elif a.id not in reg['agents'] and l and fresh(l): raise Refused(f'{a.id} is not registered; the orchestrator lease is held by {l["id"]}')
         else: revive(reg, a.id)
     print(f'{a.id}: alive')
 
 
 def cmd_done(a):
+    me = whoami()
+    if a.force is not None and len(a.force.split()) < 3: raise Refused('--force needs the reason in words')
     with registry() as reg:
         hit = False
-        if reg['lead'] and reg['lead']['id'] == a.id: reg['lead'] = None; hit = True
+        if reg['lead'] and reg['lead']['id'] == a.id:
+            if me != a.id and live_lead(reg):
+                if a.force is None: raise Refused(f'done frees only your own lease: you are {me}, the holder is {a.id}. If that chat or job has really ended: --force "why"')
+                log('lead-forced', holder=a.id, reason=a.force)
+            reg['lead'] = None; hit = True
         row = reg['agents'].get(a.id)
         if row: row['done'] = time.time(); row['paths'] = []; hit = True
         if not hit: raise Refused(f'{a.id} is not registered')
@@ -246,17 +278,24 @@ def cmd_check(a):
 
 
 def cmd_lead(a):
-    who = a.id or os.environ.get('AGENT_ID') or 'main'
+    caller = whoami()
+    who = a.id or caller
     with registry(write=not a.check) as reg:
+        if not a.check:
+            if who == 'main': raise Refused('"main" is not a name any more: every chat has its own (agents.py whoami); plain  agents.py lead  uses it')
+            for name in (who, os.environ.get('AGENT_ID', '')):
+                if is_sub_agent(reg['agents'].get(name)): raise Refused(f'{name} is a sub-agent: only a chat, or a job registered as orchestrator with no parent, leads')
         l = live_lead(reg)
-        me = reg['agents'].get(who)
-        if me and not me.get('done') and me['parent']: raise Refused(f'{who} is a sub-agent: only the chat or a scheduled job leads')
         if l and l['id'] != who:
             raise Refused(f'the orchestrator lease is held by {l["id"]} (from {l["worktree"]}): do not write to the repo; report only.', 3)
         if not a.check:
             if not l: reg['lead'] = l = {'id': who, 'worktree': toplevel('.'), 'started': time.time()}
             beat(l)
     print(f'orchestrator lease: {"free for " + who if a.check and not l else "held by " + who}')
+
+
+def cmd_whoami(a):
+    print(whoami())
 
 
 # ---- reports ----
@@ -306,18 +345,24 @@ def cmd_reviewed(a):
     commit = git('rev-parse', '-q', '--verify', a.commit + '^{commit}', check=False)
     if not commit: raise Refused(f'no commit {a.commit} here')
     text = open(path, errors='replace').read()
-    verdicts = [m.group(1) for m in re.finditer(r'(?im)^[\s#>*_-]*verdict[\s:*_]*(.*)$', text)]
-    if not verdicts or not all(v.upper().startswith('PASS') for v in verdicts):
-        raise Refused('the report must say  "Verdict: PASS"  on its own line, and no other verdict line may say anything else')
+    verdicts = [m.group(0).rstrip() for m in re.finditer(r'(?im)^[ \t#>*_-]*verdict[ \t*_]*:.*$', text)]
+    if not verdicts or any(v != 'Verdict: PASS' for v in verdicts):
+        raise Refused('the report needs the exact line  "Verdict: PASS"  (nothing else on it), and no other verdict line')
     if commit[:7] not in text: raise Refused(f'the report does not name the commit it reviewed ({commit[:8]})')
     with registry(write=False) as reg: pass
-    if not who and (live_agents(reg) or live_lead(reg)): raise Refused(f'agents are running, so say who you are: AGENT_ID={orchestrator(reg)} (the chat) or the reviewer\'s id')
-    if who and who != orchestrator(reg):
-        row = reg['agents'].get(who)
-        if not row or 'review' not in row['role'].lower(): raise Refused(f'{who} is not a reviewer: nobody records a review of their own work')
+    if not who and live_agents(reg): raise Refused(f'agents are running, so say who you are. {say_who(reg)}Or the reviewer\'s own id.')
+    row = reg['agents'].get(who)
+    if row:
+        if is_sub_agent(row) and ('review' not in row['role'].lower() or not row['read_only']):
+            raise Refused(f'{who} is not a read-only reviewer: nobody records a review of their own work')
+        for name in (row['parent'], row.get('by', '')):
+            boss = reg['agents'].get(name)
+            if is_sub_agent(boss) and 'review' not in boss['role'].lower():
+                raise Refused(f'{who} was started by {name} ({boss["role"]}): that is a review of its starter\'s own work')
+    elif who and live_agents(reg) and not may_act(reg, who): raise Refused(f'{who} is not registered and is not this chat: nobody records a review of their own work')
     with registry(write=False):
         all_ = read_json(reviews_path(), {})
-        all_[a.branch] = {'report': path, 'sha256': sha256(path), 'commit': commit, 'by': who or 'main', 'at': time.time()}
+        all_[a.branch] = {'report': path, 'sha256': sha256(path), 'commit': commit, 'by': whoami(), 'at': time.time()}
         write_json(reviews_path(), all_)
     log('reviewed', branch=a.branch, commit=commit, report=path)
     print(f'recorded: {a.branch} reviewed PASS at {commit[:8]} ({path})')
@@ -341,7 +386,8 @@ def review_problem(branch):
     base = git('merge-base', old, main, check=False)
     newer = []
     for f in (git('diff', '--name-only', '--no-renames', '-z', old, 'HEAD') or '').split('\0'):
-        if not f or (f.startswith(RECORD_DIRS) and f.endswith(RECORD_EXT)) or any(fnmatch.fnmatch(f, p) for p in RECORD_FILES): continue
+        record = (f.startswith(RECORD_DIRS) and f.endswith(RECORD_EXT)) or any(fnmatch.fnmatch(f, p) for p in RECORD_FILES)
+        if not f or (record and not any(fnmatch.fnmatch(f, p) for p in NOT_RECORDS)): continue
         # came in from main alone: the branch had not touched it when reviewed, and it now equals main's copy
         if base and blob(old, f) == blob(base, f) and blob('HEAD', f) == blob(main, f): continue
         newer.append(f)
@@ -371,8 +417,14 @@ def ship_path():
     return os.path.join(store(), 'ship_lock.json')
 
 
+def pid_start(pid):
+    """When that process started (/proc/PID/stat field 22), so a reused pid is not taken for the ship. '' where there is no /proc."""
+    try: return open(f'/proc/{pid}/stat').read().rsplit(')', 1)[1].split()[19]
+    except (OSError, IndexError): return ''
+
+
 def alive(row):
-    if row.get('boot') != boot_id(): return False
+    if row.get('boot') != boot_id() or pid_start(row['pid']) != row.get('pstart', ''): return False
     try: os.kill(row['pid'], 0)
     except ProcessLookupError: return False
     except PermissionError: return True
@@ -382,10 +434,14 @@ def alive(row):
 def cmd_ship_acquire(a):
     who = os.environ.get('AGENT_ID', '')
     with registry(write=False) as reg:
-        orch, busy = orchestrator(reg), bool(live_agents(reg) or live_lead(reg))
-        if (who and who != orch and os.path.isfile(os.path.join(store(), 'agents_live.json'))) or (not who and busy):
-            raise Refused(f'only the orchestrator ships. You are {who or "unnamed (AGENT_ID not set)"}; the orchestrator is {orch}. '
-                          f'The main chat runs:  AGENT_ID={orch} bash scripts/ship.sh ...   A sub-agent never ships.')
+        # A lead alone stops no ordinary (unnamed) ship: the ship lock below does that. It does stop another NAMED actor.
+        l, busy, row = live_lead(reg), live_agents(reg), reg['agents'].get(who)
+        why = ''
+        if is_sub_agent(row): why = f'{who} is a sub-agent, and a sub-agent never ships'
+        elif who and l and who != l['id']: why = f'the orchestrator lease is held by {l["id"]}'
+        elif busy and not who: why = 'agents are running and you are unnamed (AGENT_ID not set)'
+        elif busy and not may_act(reg, who): why = f'{who} is neither the orchestrator nor the chat of this folder'
+        if why: raise Refused(f'no ship: {why}. {say_who(reg)}')
         lk = read_json(ship_path(), None)
         if lk:
             age = (time.time() - lk['heartbeat']) / 60
@@ -395,9 +451,9 @@ def cmd_ship_acquire(a):
                 raise Refused(f'another ship holds the queue: {lk["branch"]} from {lk["worktree"]}, phase {lk.get("phase") or "local checks"}, '
                               f'{"running (pid %d)" % lk["pid"] if running else "cut off %d min ago" % age}. '
                               + ('Wait for it.' if running else f'Finish it there:  bash scripts/ship.sh --resume   (or:  python3 scripts/agents.py ship-release --force "why")'))
-        keep = lk.get('phase') if lk and lk['branch'] == a.branch else ''
-        write_json(ship_path(), {'branch': a.branch, 'worktree': toplevel('.'), 'pid': a.pid, 'boot': boot_id(), 'phase': keep or '',
-                                 'started': time.time(), 'heartbeat': time.time(), 'by': who or 'main'})
+        # the phase starts empty: --resume sets it again from its own record, a new full ship has no pull request of its own yet
+        write_json(ship_path(), {'branch': a.branch, 'worktree': toplevel('.'), 'pid': a.pid, 'pstart': pid_start(a.pid), 'boot': boot_id(), 'phase': '',
+                                 'started': time.time(), 'heartbeat': time.time(), 'by': whoami()})
     print(f'ship: you hold the ship queue ({a.branch})')
 
 
@@ -407,13 +463,21 @@ def cmd_ship_phase(a):
         if lk and lk['branch'] == a.branch: lk['phase'] = a.phase; lk['heartbeat'] = time.time(); write_json(ship_path(), lk)
 
 
+def cmd_ship_holds(a):
+    with registry(write=False):
+        lk = read_json(ship_path(), None)
+    if not lk or lk['branch'] != a.branch or lk['pid'] != a.pid:
+        raise Refused(f'this ship of {a.branch} no longer holds the ship queue (released by force, or taken over)')
+
+
 def cmd_ship_release(a):
     with registry(write=False):
         lk = read_json(ship_path(), None)
         if a.force is not None:
             if len(a.force.split()) < 3: raise Refused('--force needs the reason in words')
-            if lk and alive(lk): raise Refused(f'the ship of {lk["branch"]} is still running (pid {lk["pid"]})')
-            log('ship-lock-forced', lock=lk, reason=a.force)
+            running = bool(lk) and alive(lk)
+            log('ship-lock-forced', lock=lk, still_running=running, reason=a.force)
+            if running: print(f'ship: the ship of {lk["branch"]} (pid {lk["pid"]}) looks alive; it will stop before merging. Stop it too if it is yours.', file=sys.stderr)
         elif not lk or lk['branch'] != a.branch: return
         if os.path.exists(ship_path()): os.remove(ship_path())
 
@@ -424,26 +488,31 @@ def cmd_hook_commit(a):
     who = os.environ.get('AGENT_ID', '')
     top = toplevel()
     with registry() as reg:
-        live, lead, orch = live_agents(reg), live_lead(reg), orchestrator(reg)
-        if not who:
-            if not live and not lead: return
-            names = ', '.join(sorted(set(live) | ({lead['id']} if lead else set())))
-            raise Refused(f'agents are running ({names}), so say who is committing. The main chat: AGENT_ID={orch} git commit ... '
-                          f'A sub-agent: AGENT_ID=<its own id>. List:  python3 scripts/agents.py list')
-        if who == orch:
-            if lead: beat(lead)
+        live, lead = live_agents(reg), live_lead(reg)
+        row = reg['agents'].get(who)
+        if lead and who == lead['id']:
+            beat(lead)
             return
-        if who == 'main': raise Refused(f'the orchestrator lease is held by {orch}: the chat does not commit until it is done')
-        row = revive(reg, who)
-        if row['read_only']: raise Refused(f'{who} is read-only and never commits')
-        if row['worktree'] != top: raise Refused(f'stray commit: {who} works in {row["worktree"]}, not in {top}')
+        if not who:
+            if not live: return                        # a lead alone blocks no ordinary commit
+            raise Refused(f'agents are running ({", ".join(sorted(live))}), so say who is committing. {say_who(reg)}'
+                          f'A sub-agent: AGENT_ID=<its own id>. List:  python3 scripts/agents.py list')
+        if not row:
+            if not live: return
+            if who != chat_id(top): raise Refused(f'{who} is not registered and is not this chat. {say_who(reg)}')
+            for i, o in live.items():
+                if not o['read_only'] and o['worktree'] == top: raise Refused(f'{i} ({o["role"]}) is writing in this folder; wait, or take the orchestrator lease (agents.py lead)')
+        else:
+            row = revive(reg, who)
+            if row['read_only']: raise Refused(f'{who} is read-only and never commits')
+            if row['worktree'] != top: raise Refused(f'stray commit: {who} works in {row["worktree"]}, not in {top}')
         staged = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z').split('\0') if f]
         for f in staged:
             if any(fnmatch.fnmatch(f, p) for p in RECORDS): continue
             for i, o in live_agents(reg).items():
                 if i != who and any(covers(p, f) for p in o['paths']): raise Refused(f'{f} is leased by {i}')
-            if row['paths'] and not any(covers(p, f) for p in row['paths']):
-                raise Refused(f'{f} is outside what {who} holds ({", ".join(row["paths"])}). Take it first:  agents.py lease {who} {f}')
+            if row and not any(covers(p, f) for p in row['paths']):
+                raise Refused(f'{f} is outside what {who} holds ({", ".join(row["paths"]) or "nothing: record pages only"}). Take it first:  agents.py lease {who} {f}')
 
 
 def main(argv=None):
@@ -456,11 +525,12 @@ def main(argv=None):
     add('register', cmd_register, A('id'), A('--role', required=True), A('--parent'), A('--worktree'), A('--branch'),
         A('--area', nargs='+', action='extend'), A('--read-only', action='store_true'))
     add('heartbeat', cmd_heartbeat, A('id'))
-    add('done', cmd_done, A('id'))
+    add('done', cmd_done, A('id'), A('--force'))
     add('list', cmd_list, A('--all', action='store_true'))
     add('check', cmd_check)
     add('lease', cmd_lease, A('id'), A('paths', nargs='+'))
     add('release', cmd_release, A('id'), A('paths', nargs='*'))
+    add('whoami', cmd_whoami)
     add('lead', cmd_lead, A('id', nargs='?'), A('--check', action='store_true'))
     add('report', cmd_report, A('id'), A('file'))
     add('evidence', cmd_evidence, A('id', nargs='?'), A('--cite'))
@@ -468,6 +538,7 @@ def main(argv=None):
     add('ship-review', cmd_ship_review, A('branch'), A('--no-review-check'))
     add('ship-acquire', cmd_ship_acquire, A('branch'), A('pid', type=int))
     add('ship-phase', cmd_ship_phase, A('branch'), A('phase'))
+    add('ship-holds', cmd_ship_holds, A('branch'), A('pid', type=int))
     add('ship-release', cmd_ship_release, A('branch', nargs='?'), A('--force'))
     add('hook-commit', cmd_hook_commit)
     a = ap.parse_args(argv)
