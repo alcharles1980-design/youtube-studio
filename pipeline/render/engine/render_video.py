@@ -188,6 +188,7 @@ try: _end = max(float(r_['t0']) + float(r_['dur']) for r_ in json.load(open(vide
 except (OSError, ValueError, KeyError): pass
 sys.path.insert(0, str(HERE.parent.parent / 'qa')); import pace_probe
 _fail, _txt = pace_probe.finished_pace(work / 'phone-720p.mp4', hook_s, _end); print(_txt)
+if _fail is None: print('PACE NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `pace_probe.py finished` has run.'); rc = rc or 1
 if _fail: print('PACE FAIL on the finished render (PILOT_LESSONS 163): still stretches over the limit, see above; do not deliver. Fix visuals/, film the paragraph with shoot.py --probe 6 --range, check with pace_check, render again.'); rc = rc or 1
 for f_ in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'):
     voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work)   # what each file was made from (pre_albert.py compares it by content)
