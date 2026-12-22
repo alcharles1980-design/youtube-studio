@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two failed fix rounds, then redesign (docs/QUALITY_SYSTEM.md Q4; PILOT_LESSONS 215, 21 Dec 2026).
+"""Two failed fix rounds, then redesign (docs/QUALITY_SYSTEM.md Q4; PILOT_LESSONS 220, 21 Dec 2026).
 
   python3 scripts/fix_rounds.py log --report PATH [--area A]          log a review: area from its "Area:" line, REAL rows counted, finding ids from its table
   python3 scripts/fix_rounds.py log --area A --real N --findings a,b --source "who/where"      log findings by hand (N=0 is a clean review)

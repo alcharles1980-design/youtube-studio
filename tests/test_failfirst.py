@@ -1,4 +1,4 @@
-"""scripts/failfirst.py (rule Q3, PILOT_LESSONS 216): runs the real script in a scratch repo. A fix whose test passes without the fix, or has no test, is refused.
+"""scripts/failfirst.py (rule Q3, PILOT_LESSONS 221): runs the real script in a scratch repo. A fix whose test passes without the fix, or has no test, is refused.
 Mutation check: each guard removed from a copy must make the scenario fail. Run: python3 tests/test_failfirst.py"""
 import pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent

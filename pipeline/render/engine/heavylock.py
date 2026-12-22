@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One heavy job on the machine at a time, over a disk floor (docs/QUALITY_SYSTEM.md Q12; PILOT_LESSONS 218, 21 Dec 2026).
+"""One heavy job on the machine at a time, over a disk floor (docs/QUALITY_SYSTEM.md Q12; PILOT_LESSONS 223, 21 Dec 2026).
 
 One lock for every checkout and worktree: /tmp/ys-heavy.lock (YS_HEAVY_LOCK changes it, for tests) holding pid, boot id, process start time and name. A record from another boot, a dead pid or a
 reused pid is stale and cleared. The holder's own children pass (YS_HEAVY_HELD, or the holder is an ancestor). A second job refuses, or waits YS_HEAVY_WAIT seconds.

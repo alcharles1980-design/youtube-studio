@@ -502,6 +502,9 @@ def inbox_add(source, agent, suggestion, flaw='NEW', status='open', due=None, se
     if how in ('words', 'flaw'): return None
     pre, rows = _inbox_split()
     nxt = f"i{max([int(r['id'][1:]) for r in rows] + [0]) + 1:03d}"
+    if (ROOT / 'scripts/ids.py').is_file() and (ROOT / '.git').exists():      # one allocator for every branch (PILOT_LESSONS 224): never the same id on two branches
+        import ids
+        nxt = f"i{int(ids.claim('INBOX', root=ROOT, floor=[int(nxt[1:]) - 1])[0]):03d}"
     today = clock.today().isoformat()
     mark = {'closed': f"recurrence of {hit['id']}" if hit else '', 'near': f"near {hit['id']}" if hit else ''}.get(how or '', '')
     if how == 'near':

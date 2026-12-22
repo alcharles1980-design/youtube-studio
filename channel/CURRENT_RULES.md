@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 345. Left out on purpose: 9. Could not place: 7.
+Rules: 346. Left out on purpose: 9. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -151,7 +151,7 @@ Rules: 345. Left out on purpose: 9. Could not place: 7.
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [chart_complete] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
-- **PL215** Review and patch loops: the cloud path ... [fix_rounds] -> PL:PL215 +1
+- **PL220** Review and patch loops: the cloud path ... [fix_rounds] -> PL:PL220 +1
 - "Lets make a standing rule of 5 review ... -> RU:[R11 Every script]
 
 ## 5. Lines (gate 5)
@@ -215,7 +215,7 @@ Rules: 345. Left out on purpose: 9. Could not place: 7.
 - **PL204** The chunk key hashed one picture file ... [test_chunks_key] -> PL:PL204 +1
 - **PL206** Every picture of the video was decoded ... [mem_check] -> PL:PL206 +1
 - **PL207** Repeated pictures and layout failures were found ... [pictures_pack] -> PL:PL207 +1
-- **PL218** Heavy jobs overlapped on one small machine ... [test_heavy_lock] -> PL:PL218 +1
+- **PL223** Heavy jobs overlapped on one small machine ... [test_heavy_lock] -> PL:PL223 +1
 - Simple, clean 2D animation and charts in our ... -> CL:[Look and sound]
 - AI disclosure box ticked if realistic AI footage ... -> CL:[Look and sound]
 - R18a -> no scene image used twice, a ... -> CL:[Documentary imagery, R18]
@@ -263,7 +263,7 @@ Rules: 345. Left out on purpose: 9. Could not place: 7.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 36 rules)
+(key `render`; 37 rules)
 - **R20** Production machinery: restart-proof, measured, content-keyed, two paths ... -> RU:R20
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
@@ -286,8 +286,9 @@ Rules: 345. Left out on purpose: 9. Could not place: 7.
 - **PL212** Status lines were inferred from a process ... [pictures_pack] -> PL:PL212 +1
 - **PL213** Local chunks were filmed with whatever Playwright ... [test_chunks_key] -> PL:PL213 +1
 - **PL214** Six review rounds each found another way ... [no check] -> PL:PL214 +1
-- **PL216** Tests were added with fixes without ever ... [failfirst] -> PL:PL216 +1
-- **PL217** Progress was stated from a process or ... [evidence_lint] -> PL:PL217 +1
+- **PL221** Tests were added with fixes without ever ... [failfirst] -> PL:PL221 +1
+- **PL222** Progress was stated from a process or ... [evidence_lint] -> PL:PL222 +1
+- **PL224** Two branches minted the same rule, lesson ... [ids] -> PL:PL224 +1
 - Checks on the render (qc-inspector): pace_check.py on the render (numbers: section 3a); the five checks ran ... -> AS:[Every stage: what]
 - R18f/g/h -> at most 10 AI clips, key ... -> CL:[Documentary imagery, R18]
 - final_check.py on the master: no held picture running ... -> CL:[After the render]
@@ -415,3 +416,4 @@ Dated or rule lines the script could not give a stage (heuristic parsing); read 
 - AI clips and GPU jobs could spend and use models with no record, and a non-commercial ... -> PILOT_LESSONS.md:250 (Video 3 (SpaceX), Albert's watch of ...)
 - Realistic AI scenes or clips could go out without the altered-content label -> PILOT_LESSONS.md:251 (Video 3 (SpaceX), Albert's watch of ...)
 - Four full ships of about 25 minutes each stopped at the very end on a missing ... -> PILOT_LESSONS.md:255 (Video 3 (SpaceX), Albert's watch of ...)
+- Quality system: stop error loops (Albert, 21 Dec 2026; a standing rule for all work in ... -> RULES.md:244 (R21 Quality system: stop error loops ...)

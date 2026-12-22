@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail first (docs/QUALITY_SYSTEM.md Q3; PILOT_LESSONS 216, 21 Dec 2026): a fix's test must FAIL without the fix and PASS with it, shown by running it.
+"""Fail first (docs/QUALITY_SYSTEM.md Q3; PILOT_LESSONS 221, 21 Dec 2026): a fix's test must FAIL without the fix and PASS with it, shown by running it.
 
   python3 scripts/failfirst.py --base REF     every commit REF..HEAD with a "Fixes: <finding id>" trailer (ship.sh runs this)
 

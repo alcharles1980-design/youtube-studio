@@ -1,4 +1,4 @@
-"""scripts/fix_rounds.py (rule Q4, PILOT_LESSONS 215): runs the real script in a scratch repo. After 2 failed fix rounds a patch to that area is refused until a reviewed redesign; other areas go on.
+"""scripts/fix_rounds.py (rule Q4, PILOT_LESSONS 220): runs the real script in a scratch repo. After 2 failed fix rounds a patch to that area is refused until a reviewed redesign; other areas go on.
 Mutation check: the same scenario against a copy with each guard removed must fail. Run: python3 tests/test_fix_rounds.py"""
 import pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent

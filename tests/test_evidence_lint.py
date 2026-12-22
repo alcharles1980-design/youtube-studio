@@ -1,4 +1,4 @@
-"""Evidence-only status (rule Q13, PILOT_LESSONS 217): runs the real status_now.py and evidence_lint.py. Every status line carries file/time/value; both cloud record names are read;
+"""Evidence-only status (rule Q13, PILOT_LESSONS 222): runs the real status_now.py and evidence_lint.py. Every status line carries file/time/value; both cloud record names are read;
 a claim without evidence fails; this repo's own status files pass. Mutation checks on copies. Run: python3 tests/test_evidence_lint.py"""
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent

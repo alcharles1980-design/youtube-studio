@@ -1,4 +1,4 @@
-"""One heavy job at a time, a disk floor, per-test temp caps (rule Q12, PILOT_LESSONS 218): runs the real heavylock.py and tempcap.py in scratch folders and the real entry points against a held lock.
+"""One heavy job at a time, a disk floor, per-test temp caps (rule Q12, PILOT_LESSONS 223): runs the real heavylock.py and tempcap.py in scratch folders and the real entry points against a held lock.
 Mutation checks on copies of both guards. Run: python3 tests/test_heavy_lock.py"""
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""No claim without evidence (docs/QUALITY_SYSTEM.md Q13; PILOT_LESSONS 217, 21 Dec 2026). A line in a status file or status template that says work is running or part done must carry
+"""No claim without evidence (docs/QUALITY_SYSTEM.md Q13; PILOT_LESSONS 222, 21 Dec 2026). A line in a status file or status template that says work is running or part done must carry
 `evidence: <source> @ <time> = <value>`, the form scripts/status_now.py prints: paste its line. Lines that were there before the rule are frozen in tests/evidence_baseline.txt.
 
   python3 scripts/evidence_lint.py [FILE ...]     exit 1 on a claim without evidence (no FILE: every status file)"""
