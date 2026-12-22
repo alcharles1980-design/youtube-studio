@@ -6,7 +6,7 @@ Branch: fix/spacex-v4-pack
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- bash scripts/ship.sh "SpaceX v4 pack: render outputs checked before naming, media fixes, fact reviews r17-r18"
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: SpaceX v4 pack and render repair: review, then ship
 Status: building
-Next step: <the exact next command>
+Next step: bash scripts/ship.sh "SpaceX v4 pack: render outputs checked before naming, media fixes, fact reviews r17-r18"
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
