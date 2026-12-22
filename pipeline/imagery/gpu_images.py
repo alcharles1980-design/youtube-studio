@@ -35,11 +35,12 @@ def paras(a):
     return (int(s[0]), int(s[-1])) if s else (0, 10 ** 6)
 
 
-def todo(video, rng):
+def todo(video, rng, made=False):
+    """the pictures to make (made=True: every noted picture, whether or not its file is there)"""
     d = ip.load_yaml(pathlib.Path(video) / 'visuals/image_notes.yaml') or {}
     bg = pathlib.Path(video) / 'visuals/backgrounds'
     return [dict(id=i, prompt=prompt(v), w=v.get('w', 1344), h=v.get('h', 768), seed=seed(i)) for i, v in d.get('images', {}).items()
-            if rng[0] <= v.get('p', 0) <= rng[1] and not (bg / f'{i}.jpg').exists()]
+            if rng[0] <= v.get('p', 0) <= rng[1] and (made or not (bg / f'{i}.jpg').exists())]
 
 
 def jobs_yaml_add(video, row):
@@ -50,13 +51,40 @@ def jobs_yaml_add(video, row):
 def price_h(flavor): return hj.PRICE_PER_MIN[flavor] * 60
 
 
-def take(video, tag, only=None):
-    """download one job's results into the video's folders (only: these names, for a job adopted from the hub) -> number of files"""
+def sigs_now(video, kind, items):
+    """{item: fingerprint of what would be asked for TODAY}: a picture = its whole spec entry (prompt, size, seed); a depth map = the content of the picture it is made from, as the launch key does"""
+    if kind == 'image':
+        now = {it['id']: paidjob.key_of(it) for it in todo(video, (0, 10 ** 6), made=True)}; return {i: now.get(i) for i in items}
+    return {i: hashlib.sha256((video / i).read_bytes()).hexdigest() if (video / i).exists() else None for i in items}
+
+
+def own(rec):
+    """launched from this worktree by a record made here (not found on the hub)"""
+    return rec.get('root') == str(ROOT) and not rec.get('from_hub')
+
+
+def usable(video, kind, rec):
+    """the items of a job that are still what this worktree asks for"""
+    if rec.get('sigs') is None: return list(rec['items']) if own(rec) else []
+    now = sigs_now(video, kind, rec['items'])
+    return [i for i in rec['items'] if now[i] is not None and rec['sigs'].get(i) == now[i]]
+
+
+def take(video, tag, only=None, overwrite=True):
+    """download one job's results into the video's folders (only: these names; overwrite=False: a file that is there is kept) -> number of files the job made"""
     out = hj.fetch(tag, ROOT / 'WORK' / f'gpu_{tag}'); n = 0
-    (video / 'visuals/backgrounds').mkdir(parents=True, exist_ok=True); (video / 'visuals/depth').mkdir(exist_ok=True)
-    for f in (f for f in (out / 'img').glob('*.jpg') if only is None or f.stem in only): shutil.copy(f, video / 'visuals/backgrounds' / f.name); n += 1
-    for f in (f for f in (out / 'depth').glob('*.png') if only is None or f.stem in only): shutil.copy(f, video / 'visuals/depth' / f.name); n += 1
+    for sub, ext, dest in (('img', 'jpg', video / 'visuals/backgrounds'), ('depth', 'png', video / 'visuals/depth')):
+        dest.mkdir(parents=True, exist_ok=True)
+        for f in (out / sub).glob(f'*.{ext}'):
+            n += 1
+            if only is not None and f.stem not in only: print(f'not taken: {f.name} of {tag} was made for an older note or picture'); continue
+            if not overwrite and (dest / f.name).exists(): print(f'kept the existing {dest.name}/{f.name} (delete it to take the one made by {tag})'); continue
+            shutil.copy(f, dest / f.name)
     shutil.rmtree(ROOT / 'WORK' / f'gpu_{tag}', ignore_errors=True); return n
+
+
+def take_run(video, kind, rec):
+    return take(video, rec['tag'], {pathlib.Path(i).stem for i in usable(video, kind, rec)}, overwrite=own(rec) and rec['state'] == 'open')
 
 
 def collect(video, rec, kind, model, limit):
@@ -69,7 +97,7 @@ def collect(video, rec, kind, model, limit):
         if rec['stage'] not in paidjob.TERMINAL: print(f"{rec['tag']}: job {rec['job_id']} is {rec['stage']}: run the same command again (it adopts this job)"); return None
         if rec['stage'] != 'COMPLETED': print(f"{rec['tag']}: job {rec['job_id']} ended {rec['stage']}"); ok = False
         else:
-            try: ok = take(video, rec['tag'], rec.get('only')) > 0
+            try: ok = take_run(video, kind, rec) > 0
             except Exception as e: print(f"{rec['tag']}: the download failed ({type(e).__name__}): run the same command again"); return None
             if not closed: paidjob.done(rec, ok, '' if ok else 'the job completed but made no file')
             print('fetched' if ok else 'NOTHING FETCHED', rec['tag'])
@@ -81,13 +109,13 @@ def missing(video, kind, item):
     return not (video / ('visuals/backgrounds' if kind == 'image' else 'visuals/depth') / (f'{item}.jpg' if kind == 'image' else f'{pathlib.Path(item).stem}.png')).exists()
 
 
-def pending(video, kind):
-    """the runs still to deal with: the open ones, made true (adopted, or closed with $0 when never launched), and finished ones whose results went into ANOTHER worktree and are missing here (fetched again, free)."""
+def pending(video, kind, again=False):
+    """the runs still to deal with: the open ones, made true (adopted, or closed with $0 when never launched), and finished ones whose results went into ANOTHER worktree and are missing here (fetched again, free); only what is still asked for in the same words; --again skips this)."""
     with paidjob.locked():
         out = []
         for r in paidjob.records(kind, video.name):
             r = paidjob.resolve(hj.api, r)
-            elsewhere = r['state'] == 'closed' and r['stage'] == 'COMPLETED' and r.get('fetched') and r.get('fetched_in') != str(ROOT) and any(missing(video, kind, i) for i in r['items'])
+            elsewhere = not again and r['state'] == 'closed' and r['stage'] == 'COMPLETED' and r.get('fetched') and r.get('fetched_in') != str(ROOT) and any(missing(video, kind, i) for i in usable(video, kind, r))
             if r['state'] == 'open' or elsewhere: out.append(r)
         return out
 
@@ -99,15 +127,16 @@ def adopt_unrecorded(video, kind, match, flavor, price, timeout, est):
     for job in paidjob.unrecorded(hj.api, kind, video.name):
         if paidjob.stage_of(job) not in paidjob.LIVE + ('COMPLETED',): continue
         tag = (job.labels or {}).get('ys_run')
-        try: spec = json.loads(pathlib.Path(hj.hf_hub_download(hj.REPO, f'jobs/{tag}/in/{tag}.json', repo_type='dataset', local_dir=str(ROOT / 'WORK' / f'spec_{tag}'))).read_text())
+        try:
+            spec = json.loads(pathlib.Path(hj.hf_hub_download(hj.REPO, f'jobs/{tag}/in/{tag}.json', repo_type='dataset', local_dir=str(ROOT / 'WORK' / f'spec_{tag}'))).read_text())
+            items = match(spec)
         except Exception as e:
             raise paidjob.Stop(f"REFUSED: job {job.id} ({paidjob.stage_of(job)}) of this video has no record here and what it makes cannot be read ({type(e).__name__}): try again (--again skips this and pays anew); nothing was launched.")
         shutil.rmtree(ROOT / 'WORK' / f'spec_{tag}', ignore_errors=True)
-        items = match(spec)
         if not items: continue
         rec = paidjob.adopt(hj.api, job, kind=kind, video=video.name, key=(job.labels or {}).get('ys_key', ''), items=items, flavor=flavor, price_h=price, timeout=timeout, est=est,
-                            what=f'{len(items)} pictures', branch=paidjob.branch_of(video), approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
-        rec['only'] = [pathlib.Path(i).stem for i in items]; paidjob.save(rec); found.append(rec)
+                            what=f'{len(items)} pictures', branch=paidjob.branch_of(video), approved_by='agent within the $3 run limit (Albert 19 Dec 2026)', sigs=sigs_now(video, kind, items))
+        found.append(rec)
     return found
 
 
@@ -125,9 +154,9 @@ def main(a):
     results = []; out_now = []
     with paidjob.locked() if a[0] == 'run' else contextlib.nullcontext():      # from "what is already out" to the last launch: no other process moves a run in between
         if a[0] == 'run':
-            runs = pending(video, 'image')
+            runs = pending(video, 'image', '--again' in a)
             if '--again' not in a:
-                wanted = {it['id']: it for it in todo(video, rng) if not any(it['id'] in r['items'] for r in runs)}
+                wanted = {it['id']: it for it in todo(video, rng) if not any(it['id'] in usable(video, 'image', r) for r in runs)}
                 if wanted: runs += adopt_unrecorded(video, 'image', lambda spec: [s['id'] for s in spec.get('images', []) if wanted.get(s['id']) == s], flavor, price_h(flavor), timeout, 0.0)
             for r in runs:
                 if r['state'] != 'open' or r['stage'] in paidjob.TERMINAL: results.append(collect(video, r, 'image', model, 0))      # finished while nobody waited: take it before deciding what is missing
@@ -147,7 +176,7 @@ def main(a):
                 ch = items[k::n]; spec = {'images': ch, 'depth': [c['id'] for c in ch if c['id'] not in ('p48map',)]}
                 rec = paidjob.start(hj.api, kind='image', video=video.name, key=paidjob.key_of('image', video.name, flavor, spec), items=[c['id'] for c in ch], flavor=flavor, price_h=price_h(flavor), timeout=timeout,
                                     est=est / n, what=f'image + depth batch, {len(ch)} pictures, Z-Image-Turbo + Depth Anything V2 Small', branch=paidjob.branch_of(video), approval=flag('--approval', ''), again='--again' in a,
-                                    approved_by='agent within the $3 run limit (Albert 19 Dec 2026)', prepare=lambda tag: hj.upload(tag, spec), create=lambda tag, labels: hj.create(tag, labels, flavor, timeout))
+                                    approved_by='agent within the $3 run limit (Albert 19 Dec 2026)', prepare=lambda tag: hj.upload(tag, spec), create=lambda tag, labels: hj.create(tag, labels, flavor, timeout), sigs={c['id']: paidjob.key_of(c) for c in ch})
                 out_now.append(rec); print('job out', rec['tag'], rec['job_id'])
     results += [collect(video, r, 'image', model, int(flag('--wait', 2400))) for r in out_now]
     return 3 if None in results else 1 if False in results else 0

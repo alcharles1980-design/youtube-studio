@@ -14,7 +14,7 @@ One record per job (<git common dir>/ys_paid_runs/<tag>.json, shared by all work
     or a recorded approval. Jobs that have no ACTUAL row yet are counted at their worst case. An ESTIMATE row is written before anything is uploaded.
     Every row of a record goes to the sessions/costs.csv of the worktree that launched it (skipped, with a message, when that worktree is gone).
   - a launch that never made a job (the hub refused it, or the upload failed) is closed with a $0 ACTUAL row. A finished job gets its ACTUAL row once."""
-import contextlib, csv, datetime, hashlib, json, os, pathlib, subprocess, sys
+import contextlib, csv, datetime, hashlib, json, os, pathlib, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 for _d in ('pipeline', 'pipeline/qa', 'pipeline/imagery', 'scripts'): sys.path.insert(0, str(ROOT / _d))
@@ -110,6 +110,7 @@ def state_dir():
 
 
 _HELD = [0]
+LOCK_WAIT = 20 * 60      # seconds a call waits for another one's lock before it stops and says who holds it
 
 
 @contextlib.contextmanager
@@ -118,8 +119,16 @@ def locked():
     if _HELD[0]:
         yield; return
     import fcntl
-    with open(state_dir() / 'paid.lock', 'w') as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX); _HELD[0] = 1
+    with open(state_dir() / 'paid.lock', 'a+') as lk:      # a+: opening it never wipes the holder's line
+        t0 = time.time(); said = False
+        while True:
+            try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB); break
+            except BlockingIOError:
+                lk.seek(0); who = lk.read().strip() or 'an unknown process'
+                if time.time() - t0 >= LOCK_WAIT: raise Stop(f'STOPPED: gave up after {LOCK_WAIT} s waiting for the paid-job lock, held by {who}. Nothing was launched by this wait. If that process is stuck, end it (its records are saved), then run the same command again.')
+                if not said: print(f'waiting for the paid-job lock, held by {who} (gives up after {LOCK_WAIT} s)', flush=True); said = True
+                time.sleep(0.5)
+        lk.seek(0); lk.truncate(); lk.write(f"pid {os.getpid()} ({' '.join(sys.argv[:3])}) since {now_utc()}"); lk.flush(); _HELD[0] = 1
         try: yield
         finally: _HELD[0] = 0
 
@@ -160,10 +169,11 @@ def _in(path, text):
 
 
 def _row(rec, kind, text, **kv):
-    """-> False (and says so) when the launching worktree is gone: nothing is written into another one's ledger"""
-    f = ledger(rec)
-    if f is None: print(f"skipped: run {rec['tag']} was launched from {rec['root']}, which has no sessions/ folder now; its {kind} row is not written here (python3 pipeline/paidjob.py abandon {rec['tag']} books it in this worktree)"); return False
-    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=f, **kv); return True
+    """a row of a record's job, into the launching worktree's ledger. That worktree gone: the record moves here (saved), so the money is never lost."""
+    if ledger(rec) is None:
+        print(f"run {rec['tag']} was launched from {rec['root']}, which is gone (no sessions/ folder): its rows are booked in this worktree from now on")
+        rec['root'] = str(ROOT); save(rec)
+    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=ledger(rec), **kv)
 
 
 def guard(worst, video, approval='', skip=()):
@@ -185,14 +195,14 @@ def guard(worst, video, approval='', skip=()):
 
 
 def _close(rec, stage, **kv):
+    if not rec.get('actual_written'):      # never closed without its ACTUAL row: it stays open until reconcile (or abandon) has booked it
+        rec.update(**kv); save(rec); print(f"run {rec['tag']} stays open: its ACTUAL row is not written yet (python3 pipeline/paidjob.py reconcile)"); return
     rec.update(state='closed', stage=stage, closed=now_utc(), launching=None, **kv); save(rec)
 
 
 def never_launched(rec, why):
     """no job exists: the $0 ACTUAL row, and the record is closed"""
-    if not rec.get('actual_written'):
-        if not _row(rec, 'ACTUAL', f'NEVER_LAUNCHED, $0: {why}', actual=0): return
-        rec.update(actual_written=True, actual_usd=0)
+    if not rec.get('actual_written'): _row(rec, 'ACTUAL', f'NEVER_LAUNCHED, $0: {why}', actual=0); rec.update(actual_written=True, actual_usd=0)
     _close(rec, 'NEVER_LAUNCHED')
 
 
@@ -203,14 +213,18 @@ def write_actual(api, rec, stage):
     try: mins = running_minutes(api.inspect_job(job_id=rec['job_id']))
     except Exception: pass
     usd = round(mins / 60 * rec['price_h'] if mins is not None else rec['worst'], 4)
-    if not _row(rec, 'ACTUAL', f"{stage}, {mins} min{'' if mins is not None else ', charged at the worst case'}, job {rec['job_id']}", actual=usd): return
+    _row(rec, 'ACTUAL', f"{stage}, {mins} min{'' if mins is not None else ', charged at the worst case'}, job {rec['job_id']}", actual=usd)
     rec.update(actual_written=True, actual_usd=usd, minutes=mins); save(rec)
 
 
 def refresh(api, rec):
     """where an open record's job stands now. Ended: the ACTUAL row; a job that did not complete closes the record. Never launches."""
     if not rec.get('job_id') or (rec['state'] == 'closed' and rec.get('actual_written')): return rec
-    st = inspect_stage(api, rec['job_id']); rec['stage'] = st
+    st = inspect_stage(api, rec['job_id'])
+    if rec['state'] == 'closed':      # closed without its row (an older record): book it, keep what it says it ended as
+        if st in TERMINAL: write_actual(api, rec, rec['stage'])
+        return rec
+    rec['stage'] = st
     if st in TERMINAL:
         write_actual(api, rec, st)
         if rec.get('actual_written') and (st != 'COMPLETED' or not rec.get('fetches', True)): _close(rec, st)
@@ -248,12 +262,12 @@ def unrecorded(api, kind, video):
     return [j for j in _by_label(api, video=video[:50], stage=kind) if j.id not in known]
 
 
-def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, what, branch=None, approved_by=None, fetches=True):
+def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, what, branch=None, approved_by=None, fetches=True, sigs=None):
     """make a record for a job found on the hub, with its rows where they are missing. A finished job's ACTUAL is written; it stays open while its results are still to be fetched. -> the record"""
     import jobids
     tag = (job.labels or {}).get('ys_run') or jobids.new_tag(video[11:] or video, kind)
     rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=now_utc(), state='open',
-               branch=branch or branch_of(), root=str(ROOT), job_id=job.id, stage=stage_of(job), launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by)
+               branch=branch or branch_of(), root=str(ROOT), job_id=job.id, stage=stage_of(job), launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by, sigs=sigs, from_hub=True)
     here = ledger(rec)
     if not _in(here, f'{tag} ESTIMATE'): _row(rec, 'ESTIMATE', f'{what}; adopted job {job.id}', est=rec['est'])
     if rec['stage'] in TERMINAL:
@@ -263,8 +277,9 @@ def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, w
     save(rec); print(f"adopted: job {job.id} ({rec['stage']}) was on the hub and had no record here"); return rec
 
 
-def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, create, prepare=None, approval='', again=False, branch=None, approved_by=None, block_done=False, fetches=True):
+def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, create, prepare=None, approval='', again=False, branch=None, approved_by=None, block_done=False, fetches=True, sigs=None):
     """Launch one job, or adopt the one that is already there. create(tag, labels) -> job; prepare(tag) uploads what the job reads.
+    sigs: {item: fingerprint of what it was asked to make}; a fetch into another worktree takes only items whose fingerprint still matches.
     fetches: the record stays open after a COMPLETED job until done() (the results are fetched); False for a job nobody fetches here.
     block_done: a COMPLETED record of the same key is not launched again without `again` (pictures pass False: the caller drops what it already has).
     -> the record; rec['adopted'] says whether this call adopted instead of launching."""
@@ -273,7 +288,7 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         known = {r.get('job_id') for r in records()}
         for job in _by_label(api, ys_key=key):      # the record may be lost (a fresh clone): every job the hub has under this key becomes a record first, so the rules below see it
             if job.id not in known and not (again and stage_of(job) in TERMINAL):
-                adopt(api, job, kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, fetches=fetches)
+                adopt(api, job, kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, fetches=fetches, sigs=sigs)
         same = [r for r in records(kind, video) if r['key'] == key]
         for r in same:
             if r['state'] == 'open': r = resolve(api, r)
@@ -293,7 +308,7 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         if clash: raise Stop(f"REFUSED: run {clash[0]['tag']} is still open for {sorted(set(clash[0]['items']) & set(items))[:4]}: fetch it, or python3 pipeline/paidjob.py abandon {clash[0]['tag']}. Nothing was launched.")
         worst = round(timeout / 3600 * price_h, 4)
         rec = dict(tag=None, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=worst, created=now_utc(), state='open',
-                   branch=branch or branch_of(), root=str(ROOT), job_id=None, stage=None, launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by)
+                   branch=branch or branch_of(), root=str(ROOT), sigs=sigs, job_id=None, stage=None, launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by)
         require_on()
         print('MONEY: ' + guard(worst, video, approval))
         rec['tag'] = tag = jobids.new_tag(video[11:] or video, kind); save(rec)      # the intent BEFORE any row, upload or launch
@@ -316,8 +331,9 @@ def abandon(api, tag):
     with locked():
         rec = find(tag=tag)
         if not rec: print(f'no run {tag}'); return 2
-        if rec['state'] != 'open': print(f'run {tag} is already closed'); return 0
-        if ledger(rec) is None: rec['root'] = str(ROOT); save(rec); print('the launching worktree is gone: this run is booked in this worktree')
+        if rec['state'] != 'open':
+            if rec.get('actual_written') or not rec.get('job_id'): print(f'run {tag} is already closed'); return 0
+            refresh(api, rec); print(f"run {tag}: " + (f"booked ${rec['actual_usd']:.4f}" if rec['actual_written'] else 'its job has not ended: nothing booked, try again')); return 0 if rec['actual_written'] else 1
         if not rec.get('job_id'):
             have = _by_label(api, ys_run=tag)
             if have: rec.update(job_id=have[0].id); save(rec)

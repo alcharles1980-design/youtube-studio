@@ -26,7 +26,7 @@ class HfApi:
     def upload_file(self, *, path_or_fileobj, path_in_repo, **k):
         if os.environ.get('FAKE_UPLOAD_FAILS'): raise OSError('upload failed')
         import time; time.sleep(float(os.environ.get('FAKE_SLOW', '0')))
-        u = _load('uploads.json', {}); u[path_in_repo] = path_or_fileobj.decode() if isinstance(path_or_fileobj, bytes) else str(path_or_fileobj); _save('uploads.json', u)
+        u = _load('uploads.json', {}); u[path_in_repo] = (path_or_fileobj if isinstance(path_or_fileobj, bytes) else pathlib.Path(path_or_fileobj).read_bytes() if pathlib.Path(str(path_or_fileobj)).is_file() else b'').decode('latin-1'); _save('uploads.json', u)
     def run_job(self, **k):
         if os.environ.get('FAKE_AUTH'): raise AuthError(int(os.environ['FAKE_AUTH']))
         if os.environ.get('FAKE_REFUSE'): raise BadRequestError('400 bad request')
@@ -45,10 +45,10 @@ class HfApi:
         jobs = _load('jobs.json', []); [j.update(canceled=True) for j in jobs if j['id'] == job_id]; _save('jobs.json', jobs)
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     d = pathlib.Path(local_dir or D / 'dl'); d.mkdir(parents=True, exist_ok=True); out = d / pathlib.Path(path).name
-    if '/in/' in path and path.endswith('.json'):
+    if '/in/' in path:
         u = _load('uploads.json', {})
         if path not in u: raise FileNotFoundError(path)
-        out.write_text(u[path]); return str(out)
+        out.write_bytes(u[path].encode('latin-1')); return str(out)
     if os.environ.get('FAKE_DL_FAILS'): raise OSError('download failed')
     if path.endswith('out.tar.gz'):
         tag = path.split('/')[1]; spec = json.loads(_load('uploads.json', {})['jobs/%s/in/%s.json' % (tag, tag)])
@@ -279,7 +279,7 @@ def test_another_worktree_writes_to_the_ledger_that_launched():
         expect('ACTUAL' in ledger(R.r) and abs(R.spent() - 0.42) < 0.011, f"{how}: A's ledger did not get its ACTUAL: ${R.spent()} {out[-300:]}")
     R, B = worktrees(); R.stage('RUNNING'); R.wan(); shutil.move(str(R.r / 'sessions'), str(R.d / 'away')); R.stage('COMPLETED'); before = ledger(B)
     rc, out = in_b(R, B, 'pipeline/paidjob.py', 'reconcile')
-    expect(ledger(B) == before and 'skipped' in out, f'the launching ledger is gone: it must be skipped with a message, not written elsewhere: {out[-400:]}')
+    expect('ACTUAL' in ledger(B) and 'gone' in out, f'the launching ledger is gone: the run must be booked here, with a message: {out[-400:]}')
 
 
 def test_another_worktrees_open_job_counts_at_its_worst_case():
@@ -322,6 +322,72 @@ def test_fetch_without_a_record_names_the_video_or_refuses():
     R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').unlink(); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes'); expect(rc != 0 and '--video' in out and not R.rows(), f'a job no one can name was logged without a video: {rc} {R.rows()} {out[-300:]}')
     rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes', '--video', R.v); expect(rc == 0 and abs(R.spent() - 0.07) < 0.011, f'--video did not name it: {R.rows()} {out[-300:]}')
+
+
+def records_of(R):
+    d = R.r / '.git/ys_paid_runs'; d = d if d.exists() else R.r / 'WORK/paid_runs'
+    return [json.loads(f.read_text()) for f in d.glob('*.json')]
+
+
+def test_a_job_launched_from_a_removed_worktree_is_still_booked():
+    for how in ('run', 'reconcile'):
+        R, B = worktrees(); R.stage('RUNNING')
+        in_b(R, B, 'pipeline/imagery/gpu_images.py', 'run', B / 'content' / NAME, '--jobs', '1', '--wait', '0'); expect(len(R.jobs()) == 1, 'fixture: B launched')
+        subprocess.run(['git', 'worktree', 'remove', '--force', str(B)], cwd=R.r, check=True); R.stage('COMPLETED')
+        rc, out = R.img() if how == 'run' else R.pj('reconcile')
+        rec = records_of(R)[0]; expect(rec['actual_written'] and abs(R.spent() - 0.42) < 0.011, f'{how}: a $0.42 job is in no ledger: written {rec["actual_written"]} ${R.spent()} {out[-400:]}')
+        expect(how != 'run' or (R.v / 'visuals/backgrounds/p1a.jpg').exists(), f'the pictures were not fetched: {out[-300:]}')
+
+
+def test_a_closed_record_without_its_actual_can_be_booked():
+    for how in ('reconcile', 'abandon'):
+        R = Repo(); R.stage('COMPLETED'); R.wan(); d = R.r / 'WORK/paid_runs'; f = next(d.glob('*.json')); r = json.loads(f.read_text()); r.update(state='closed', stage='COMPLETED', actual_written=False); f.write_text(json.dumps(r))
+        rc, out = R.pj('reconcile') if how == 'reconcile' else R.pj('abandon', r['tag'])
+        expect(len([x for x in R.rows() if 'ACTUAL' in x['what']]) == 1 and abs(R.spent() - 0.42) < 0.011, f'{how} did not book a closed record with no ACTUAL: {R.rows()} {out[-300:]}')
+
+
+NEW_NOTE = 'images:\n  p1a: {p: 1, note: "a NEW crane"}\n  p1b: {p: 1, note: "a barge"}\n'
+
+
+def test_pictures_made_elsewhere_are_taken_only_while_their_note_is_unchanged():
+    for again in ((), ('--again',)):
+        for state in ('fetched in A', 'left unfetched by A'):
+            R, B = worktrees(); v = B / 'content' / NAME
+            if state == 'fetched in A': R.img()
+            else: R.stage('RUNNING'); R.img(); R.stage('COMPLETED')
+            (v / 'visuals/image_notes.yaml').write_text(NEW_NOTE); (v / 'visuals/backgrounds').mkdir(exist_ok=True)
+            run = lambda: in_b(R, B, 'pipeline/imagery/gpu_images.py', 'run', v, '--jobs', '1', '--wait', '0', *again)
+            rc, out = run()
+            expect(len(R.jobs()) == 2, f'{state} {again}: the revised picture was not made anew ({len(R.jobs())} jobs): {out[-500:]}')
+            spec = json.loads(R.uploads()['jobs/%s/in/%s.json' % ((R.jobs()[-1]['labels']['ys_run'],) * 2)])
+            expect('p1a' in [s['id'] for s in spec['images']] and 'NEW' in [s for s in spec['images'] if s['id'] == 'p1a'][0]['prompt'], f'{state}: job 2 was not asked for the new crane: {spec}')
+            if not again and state == 'fetched in A': expect([s['id'] for s in spec['images']] == ['p1a'], f'the unchanged picture was paid for again: {[s["id"] for s in spec["images"]]}')
+
+
+def test_a_fetch_never_overwrites_a_picture_that_is_there():
+    R, B = worktrees(); v = B / 'content' / NAME; R.img(); (v / 'visuals/backgrounds').mkdir(exist_ok=True); (v / 'visuals/backgrounds/p1b.jpg').write_bytes(b'mine')
+    in_b(R, B, 'pipeline/imagery/gpu_images.py', 'run', v, '--jobs', '1', '--wait', '0')
+    expect((v / 'visuals/backgrounds/p1b.jpg').read_bytes() == b'mine' and (v / 'visuals/backgrounds/p1a.jpg').exists() and len(R.jobs()) == 1, f'an existing picture was overwritten or the missing one not refetched: {len(R.jobs())}')
+
+
+def test_a_depth_map_is_matched_by_the_pictures_content():
+    for how in ('other worktree', 'lost record'):
+        if how == 'lost record': R = Repo(); root = R.r; R.depth(); forget(R); (R.v / 'visuals/depth/old.png').unlink()
+        else: R, root = worktrees(); R.depth()
+        v = root / 'content' / NAME; (v / 'visuals/archive/old.jpg').write_bytes(b'a different picture')
+        run = lambda: in_b(R, root, 'pipeline/imagery/depth_motion.py', 'depth', v, '--wait', '0')
+        rc, out = run(); expect(len(R.jobs()) == 2, f'{how}: a changed picture got the old depth map ({len(R.jobs())} jobs): {out[-400:]}')
+    R = Repo(); R.depth(); forget(R); (R.v / 'visuals/depth/old.png').unlink(); rc, out = R.depth(); expect(len(R.jobs()) == 1 and (R.v / 'visuals/depth/old.png').exists(), f'the same picture, record lost: paid again: {len(R.jobs())} {out[-300:]}')
+
+
+def test_the_lock_says_who_holds_it_and_gives_up():
+    R = Repo()
+    code = ('import sys; sys.path.insert(0, "pipeline"); import paidjob, subprocess\n'
+            'with paidjob.locked():\n'
+            '    r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, \'pipeline\'); import paidjob; paidjob.LOCK_WAIT = 1\\nwith paidjob.locked(): print(\'GOT IT\')"], capture_output=True, text=True, timeout=30)\n'
+            '    print(r.stdout + r.stderr)\n')
+    (R.r / 'hold.py').write_text(code); rc, out = R.run('hold.py')
+    expect('waiting for the paid-job lock' in out and 'pid' in out and 'gave up' in out and 'GOT IT' not in out, f'a held lock is silent or has no end: {out[-500:]}')
 
 
 if __name__ == '__main__':
