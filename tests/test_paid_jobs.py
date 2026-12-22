@@ -13,6 +13,8 @@ def _load(n, d):
 def _save(n, v): (D / n).write_text(json.dumps(v))
 def _stage(): return (D / 'stage').read_text().strip() if (D / 'stage').exists() else 'COMPLETED'
 class BadRequestError(Exception): pass
+class AuthError(Exception):
+    def __init__(self, code): super().__init__('%d no' % code); self.response = types.SimpleNamespace(status_code=code)
 def get_token(): return 'fake-token'
 class CommitOperationAdd:
     def __init__(self, **k): pass
@@ -23,8 +25,10 @@ class HfApi:
     def create_repo(self, *a, **k): pass
     def upload_file(self, *, path_or_fileobj, path_in_repo, **k):
         if os.environ.get('FAKE_UPLOAD_FAILS'): raise OSError('upload failed')
+        import time; time.sleep(float(os.environ.get('FAKE_SLOW', '0')))
         u = _load('uploads.json', {}); u[path_in_repo] = path_or_fileobj.decode() if isinstance(path_or_fileobj, bytes) else str(path_or_fileobj); _save('uploads.json', u)
     def run_job(self, **k):
+        if os.environ.get('FAKE_AUTH'): raise AuthError(int(os.environ['FAKE_AUTH']))
         if os.environ.get('FAKE_REFUSE'): raise BadRequestError('400 bad request')
         jobs = _load('jobs.json', []); j = dict(id='%024x' % (len(jobs) + 1), labels=k.get('labels') or {}, secs=600, canceled=False, env=k.get('env')); jobs.append(j); _save('jobs.json', jobs)
         if os.environ.get('FAKE_CRASH'): os._exit(9)                                   # the process dies after the hub made the job, before the record got its id
@@ -41,6 +45,11 @@ class HfApi:
         jobs = _load('jobs.json', []); [j.update(canceled=True) for j in jobs if j['id'] == job_id]; _save('jobs.json', jobs)
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     d = pathlib.Path(local_dir or D / 'dl'); d.mkdir(parents=True, exist_ok=True); out = d / pathlib.Path(path).name
+    if '/in/' in path and path.endswith('.json'):
+        u = _load('uploads.json', {})
+        if path not in u: raise FileNotFoundError(path)
+        out.write_text(u[path]); return str(out)
+    if os.environ.get('FAKE_DL_FAILS'): raise OSError('download failed')
     if path.endswith('out.tar.gz'):
         tag = path.split('/')[1]; spec = json.loads(_load('uploads.json', {})['jobs/%s/in/%s.json' % (tag, tag)])
         names = ['out/img/%s.jpg' % c['id'] for c in spec.get('images', [])] + ['out/depth/%s.png' % i for i in spec.get('depth', [])] + ['out/depth/%s.png' % pathlib.Path(p).stem for p in spec.get('depth_files', [])]
@@ -100,13 +109,32 @@ class Repo:
         return [dict(zip(keys, r)) for r in csv.reader(open(f)) if r and r[0] != 'utc']
     def spent(self): rc, out = self.run('pipeline/qa/spend.py', '--video', NAME); return float(out.split('$')[1].split()[0])
     def log_spend(self, usd, what=f'earlier [{NAME}]'):
-        import datetime
+        sys.path.insert(0, str(ROOT / 'scripts')); import clock
         g = self.r / 'sessions/costs.csv'
         if not g.exists(): g.write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
-        with open(g, 'a') as f: f.write(f'{datetime.date.today().isoformat()}T00:00:00Z,video/paidcase,youtube-studio,huggingface,{what},{usd},,x\n')
+        with open(g, 'a') as f: f.write(f'{clock.today().isoformat()}T00:00:00Z,video/paidcase,youtube-studio,huggingface,{what},{usd},,x\n')
 
 
 LAUNCHERS = ('img', 'depth', 'voice', 'wan')
+
+
+def forget(R): shutil.rmtree(R.r / 'WORK/paid_runs', ignore_errors=True)
+
+
+def worktrees():
+    """the scratch copy as a git repo with a second worktree B: the records are shared (git common dir), the ledgers are not"""
+    R = Repo(); (R.r / '.gitignore').write_text('WORK/\n__pycache__/\n'); (R.r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
+    g = lambda *a: subprocess.run(['git', '-c', 'user.email=t@t', '-c', 'user.name=t', *a], cwd=R.r, capture_output=True, text=True, check=True)
+    g('init', '-q'); g('add', '-A'); g('commit', '-qm', 'x'); B = R.d / 'wtB'; g('worktree', 'add', '-q', '-b', 'other', str(B)); return R, B
+
+
+def in_b(R, B, *a, **env):
+    old = R.r; R.r = B
+    try: return R.run(*a, **env)
+    finally: R.r = old
+
+
+def ledger(root): return (root / 'sessions/costs.csv').read_text()
 FAILS = []
 
 
@@ -217,7 +245,83 @@ def test_abandon():
 def test_cloud_render_obeys_the_off_switch():
     t = (ROOT / 'pipeline/render/cloud_render.py').read_text()
     seg = t[t.index('def launch_jobs'):t.index('def _cached')]
+    st = t[t.index('def start('):t.index('def _poll_once')]
+    expect('paidjob.off_reason' in st and st.index('paidjob.off_reason') < st.index('_continue_launch(') and st.index('paidjob.off_reason') < st.index('_write_estimates('), 'cloud_render writes ESTIMATE rows before asking the off switch')
     expect('paidjob.off_reason' in seg and seg.index('paidjob.off_reason') < seg.index('ensure_uploaded(') and 'def cost_row' not in t and 'def _atomic' not in t, 'cloud_render does not use the shared module (off switch before any upload; one row writer)')
+
+
+def test_a_lost_record_after_the_job_ended_never_pays_twice():
+    for k in LAUNCHERS:
+        R = Repo(); R.stage('RUNNING'); getattr(R, k)(); forget(R); R.stage('COMPLETED')
+        rc, out = getattr(R, k)(); expect(len(R.jobs()) == 1, f'{k}: record lost, job finished, rerun launched again ({len(R.jobs())} jobs): {out[-400:]}')
+        if k == 'wan': expect(rc != 0 and '--again' in out, f'wan: a finished job found on the hub must need --again: {rc} {out[-300:]}')
+        if k in ('img', 'depth'): expect(rc == 0 and (R.v / 'visuals/depth' / ('p1a.png' if k == 'img' else 'old.png')).exists(), f'{k}: the finished job was not fetched: {rc} {out[-400:]}')
+        forget(R); getattr(R, k)(); expect(len(R.jobs()) == 1 and len([r for r in R.rows() if 'ESTIMATE' in r['what']]) == 1, f'{k}: lost again: {len(R.jobs())} jobs, {R.rows()}')
+        want = dict(img=600 / 3600 * 2.50, depth=600 / 3600 * 0.03, voice=600 / 3600 * 0.40, wan=600 / 3600 * 2.50)[k]
+        expect(abs(R.spent() - round(want, 2)) < 0.011, f'{k}: adopting an ended job logged ${R.spent()} for ${want:.3f}: {R.rows()}')
+        rc, out = getattr(R, k)('--again') if k in ('voice', 'wan') else (0, '')
+        if k in ('voice', 'wan'): expect(len(R.jobs()) == 2, f'{k}: --again must still launch: {out[-300:]}')
+
+
+def test_a_fresh_clone_with_half_a_picture_batch_fetched_pays_nothing():
+    R = Repo(); R.stage('COMPLETED'); (R.v / 'visuals/image_notes.yaml').write_text('images:\n' + ''.join(f'  p{i}: {{p: 1, note: "n{i}"}}\n' for i in range(4)))
+    two = lambda: R.run('pipeline/imagery/gpu_images.py', 'run', R.v, '--jobs', '2', '--wait', '0')
+    two(); expect(len(R.jobs()) == 2, 'fixture: two jobs'); forget(R)
+    for i in (0, 2): (R.v / f'visuals/backgrounds/p{i}.jpg').unlink()      # one job's pictures never arrived here
+    rc, out = two(); expect(len(R.jobs()) == 2 and (R.v / 'visuals/backgrounds/p0.jpg').exists() and (R.v / 'visuals/backgrounds/p2.jpg').exists(), f'the other job was split again and paid for: {len(R.jobs())} jobs, {out[-500:]}')
+
+
+def test_another_worktree_writes_to_the_ledger_that_launched():
+    for how in (('pipeline/paidjob.py', 'reconcile'), ('pipeline/voice/launch_job.py', '--settle')):
+        R, B = worktrees(); R.stage('RUNNING'); R.wan(); R.stage('COMPLETED'); before = ledger(B)
+        rc, out = in_b(R, B, *how)
+        expect(ledger(B) == before, f'{how}: a row of worktree A was written into worktree B: {ledger(B)}')
+        expect('ACTUAL' in ledger(R.r) and abs(R.spent() - 0.42) < 0.011, f"{how}: A's ledger did not get its ACTUAL: ${R.spent()} {out[-300:]}")
+    R, B = worktrees(); R.stage('RUNNING'); R.wan(); shutil.move(str(R.r / 'sessions'), str(R.d / 'away')); R.stage('COMPLETED'); before = ledger(B)
+    rc, out = in_b(R, B, 'pipeline/paidjob.py', 'reconcile')
+    expect(ledger(B) == before and 'skipped' in out, f'the launching ledger is gone: it must be skipped with a message, not written elsewhere: {out[-400:]}')
+
+
+def test_another_worktrees_open_job_counts_at_its_worst_case():
+    R, B = worktrees(); R.stage('RUNNING'); R.wan('--timeout', '1500')                   # worst $1.04, its estimate is only in A's ledger
+    with open(B / 'sessions/costs.csv', 'a') as f: f.write(f'2000-01-01T00:00:00Z,x,youtube-studio,huggingface,earlier [{NAME}],6.0,,x\n')      # B: $6.00 + $1.04 + $0.83 > $7.50
+    rc, out = in_b(R, B, 'pipeline/imagery/gpu_images.py', 'run', B / 'content' / NAME, '--jobs', '1', '--wait', '0') if (B / 'content' / NAME).exists() else (None, 'no content in B')
+    expect(rc not in (0, 3, None) and 'video' in out and len(R.jobs()) == 1, f"A's running job was not counted at its worst case in B: {rc} {out[-500:]}")
+
+
+def test_pictures_fetched_in_another_worktree_are_refetched_not_repaid():
+    R, B = worktrees(); R.stage('RUNNING'); R.img(); R.stage('COMPLETED')
+    in_b(R, B, 'pipeline/imagery/gpu_images.py', 'run', B / 'content' / NAME, '--jobs', '1', '--wait', '0')
+    rc, out = R.img(); expect(len(R.jobs()) == 1 and (R.v / 'visuals/backgrounds/p1a.jpg').exists() and abs(R.spent() - 0.42) < 0.011, f'A paid again or has no pictures or ledger: {len(R.jobs())} ${R.spent()} {out[-500:]}')
+
+
+def test_two_processes_never_write_a_false_zero():
+    import threading, time
+    for k in ('img', 'depth'):
+        R = Repo(); R.stage('RUNNING'); res = {}
+        def go(i): res[i] = getattr(R, k)(FAKE_SLOW='2')
+        th = [threading.Thread(target=go, args=(i,)) for i in range(2)]; th[0].start(); time.sleep(0.8); th[1].start(); [t.join() for t in th]
+        expect(len(R.jobs()) == 1 and not [r for r in R.rows() if 'ACTUAL' in r['what']], f'{k}: the second process closed the first one\'s launch: {len(R.jobs())} jobs, {[r["what"][:70] for r in R.rows()]}')
+
+
+def test_a_failed_download_never_sends_the_pictures_again():
+    for k in ('img', 'depth'):
+        R = Repo(); getattr(R, k)(FAKE_DL_FAILS='1'); getattr(R, k)(FAKE_DL_FAILS='1'); getattr(R, k)('--again', FAKE_DL_FAILS='1')
+        rc, out = getattr(R, k)(); expect(len(R.jobs()) == 1 and rc == 0, f'{k}: {len(R.jobs())} jobs after failed downloads, rc {rc} {out[-300:]}')
+
+
+def test_an_auth_or_credit_refusal_costs_nothing():
+    for code in ('401', '402', '403'):
+        R = Repo(); rc, out = R.wan(FAKE_AUTH=code); expect(rc != 0 and R.spent() == 0 and [r for r in R.rows() if 'NEVER_LAUNCHED' in r['what']], f'{code}: {R.rows()} {out[-300:]}')
+
+
+def test_fetch_without_a_record_names_the_video_or_refuses():
+    R = Repo(); R.voice(); forget(R); jid = R.jobs()[0]['id']
+    R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes')
+    act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(len(act) == 1 and NAME in act[0]['what'] and abs(R.spent() - 0.07) < 0.011, f'fetch without a record: ${R.spent()} {R.rows()}')
+    R = Repo(); R.voice(); forget(R); (R.r / 'sessions/costs.csv').unlink(); j = R.jobs(); j[0]['labels'] = {}; (R.hub / 'jobs.json').write_text(json.dumps(j))
+    rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes'); expect(rc != 0 and '--video' in out and not R.rows(), f'a job no one can name was logged without a video: {rc} {R.rows()} {out[-300:]}')
+    rc, out = R.run('pipeline/voice/launch_job.py', '--fetch', jid, 'pfx', '--into', R.d / 'takes', '--video', R.v); expect(rc == 0 and abs(R.spent() - 0.07) < 0.011, f'--video did not name it: {R.rows()} {out[-300:]}')
 
 
 if __name__ == '__main__':

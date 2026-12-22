@@ -9,9 +9,10 @@
 One record per job (<git common dir>/ys_paid_runs/<tag>.json, shared by all worktrees, never committed; WORK/paid_runs without git). The rules, in start():
   - OFF SWITCH: nothing is uploaded or launched unless ops/engine.json says "paid_jobs": "on"; YS_PAID_JOBS=off stops them too (the environment can only switch OFF).
   - LAUNCH ONCE: the same job (same `key`) with an open record is ADOPTED, never launched again; a finished one needs --again; one that failed twice needs --again.
-    A launch that was started and whose job the hub does not list stops everything (the job may exist): look, then abandon. A live job with the same key is adopted even when the record is lost.
+    A launch that was started and whose job the hub does not list stops everything (the job may exist): look, then abandon. A job the hub has under the same key, live or finished, becomes a record first even when the record is lost (pictures: matched by what each job was asked to make, so a differently split batch is not paid twice).
   - MONEY: pipeline/spend_guard.py on the worst case (price x timeout): the run limit, the video budget, the month budget (sessions/costs.csv through pipeline/qa/spend.py),
     or a recorded approval. Jobs that have no ACTUAL row yet are counted at their worst case. An ESTIMATE row is written before anything is uploaded.
+    Every row of a record goes to the sessions/costs.csv of the worktree that launched it (skipped, with a message, when that worktree is gone).
   - a launch that never made a job (the hub refused it, or the upload failed) is closed with a $0 ACTUAL row. A finished job gets its ACTUAL row once."""
 import contextlib, csv, datetime, hashlib, json, os, pathlib, subprocess, sys
 
@@ -83,8 +84,8 @@ def inspect_stage(api, jid):
 
 
 def refused(e):
-    """a definitive refusal (HTTP 400 / 422): the hub made no job"""
-    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 422)
+    """a definitive refusal (HTTP 400 / 422; 401 / 402 / 403: bad token, no credit, not allowed): the hub made no job"""
+    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 401, 402, 403, 422)
 
 
 def off_reason():
@@ -108,12 +109,19 @@ def state_dir():
     d.mkdir(parents=True, exist_ok=True); return d
 
 
+_HELD = [0]
+
+
 @contextlib.contextmanager
 def locked():
-    """one paid-job step at a time on this machine, so two launches cannot both pass the guard or both launch one job"""
+    """one paid-job step at a time on this machine: every read-then-write of a record happens inside it, so no process closes or relaunches what another is launching or fetching. Re-entrant in one process."""
+    if _HELD[0]:
+        yield; return
     import fcntl
     with open(state_dir() / 'paid.lock', 'w') as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX); yield
+        fcntl.flock(lk, fcntl.LOCK_EX); _HELD[0] = 1
+        try: yield
+        finally: _HELD[0] = 0
 
 
 def save(rec): atomic(state_dir() / f"{rec['tag']}.json", json.dumps(rec, indent=1))
@@ -141,17 +149,37 @@ def key_of(*parts):
 
 
 # ---------- money ----------
+def ledger(rec):
+    """the sessions/costs.csv of the worktree that launched the job (every row of a record goes there); None when that worktree is gone"""
+    d = pathlib.Path(rec.get('root') or ROOT) / 'sessions'
+    return d / 'costs.csv' if d.is_dir() else None
+
+
+def _in(path, text):
+    return bool(path) and path.exists() and text in path.read_text()
+
+
 def _row(rec, kind, text, **kv):
-    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), **kv)
+    """-> False (and says so) when the launching worktree is gone: nothing is written into another one's ledger"""
+    f = ledger(rec)
+    if f is None: print(f"skipped: run {rec['tag']} was launched from {rec['root']}, which has no sessions/ folder now; its {kind} row is not written here (python3 pipeline/paidjob.py abandon {rec['tag']} books it in this worktree)"); return False
+    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), costs=f, **kv); return True
 
 
 def guard(worst, video, approval='', skip=()):
-    """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case (its estimate is already in the log). -> the line of numbers; raises Stop."""
+    """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case. Jobs of other worktrees are counted too: their rows are in another ledger. -> the line of numbers; raises Stop."""
     import clock, spend_guard
     today = clock.today(); vs, ms, vb, mb = spend_guard.logged(video, today)
-    open_ = [r for r in records() if not r.get('actual_written') and r['tag'] not in skip]
-    more = lambda rs: sum(max(0.0, r['worst'] - r['est']) for r in rs)
-    msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + more(r for r in open_ if r['video'] == video), ms + more(open_), vb, mb))
+    here = ROOT / 'sessions/costs.csv'
+
+    def extra(r):
+        """what this ledger does not already hold for that job"""
+        if not r.get('actual_written'): return max(0.0, r['worst'] - (r['est'] if _in(here, r['tag']) else 0.0))
+        return 0.0 if r.get('root') == str(ROOT) or _in(here, r['tag']) else float(r.get('actual_usd') or 0)
+    rs = [r for r in records() if r['tag'] not in skip]
+    mine = sum(extra(r) for r in rs if r['video'] == video)
+    month = sum(extra(r) for r in rs if not r.get('actual_written') or r['created'][:7] == today.strftime('%Y-%m'))
+    msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + mine, ms + month, vb, mb))
     if msg: raise Stop(msg + '\n' + nums + '\nNothing was uploaded or launched.')
     return nums
 
@@ -162,7 +190,9 @@ def _close(rec, stage, **kv):
 
 def never_launched(rec, why):
     """no job exists: the $0 ACTUAL row, and the record is closed"""
-    if not rec.get('actual_written'): _row(rec, 'ACTUAL', f'NEVER_LAUNCHED, $0: {why}', actual=0); rec.update(actual_written=True, actual_usd=0)
+    if not rec.get('actual_written'):
+        if not _row(rec, 'ACTUAL', f'NEVER_LAUNCHED, $0: {why}', actual=0): return
+        rec.update(actual_written=True, actual_usd=0)
     _close(rec, 'NEVER_LAUNCHED')
 
 
@@ -173,7 +203,7 @@ def write_actual(api, rec, stage):
     try: mins = running_minutes(api.inspect_job(job_id=rec['job_id']))
     except Exception: pass
     usd = round(mins / 60 * rec['price_h'] if mins is not None else rec['worst'], 4)
-    _row(rec, 'ACTUAL', f"{stage}, {mins} min{'' if mins is not None else ', charged at the worst case'}, job {rec['job_id']}", actual=usd)
+    if not _row(rec, 'ACTUAL', f"{stage}, {mins} min{'' if mins is not None else ', charged at the worst case'}, job {rec['job_id']}", actual=usd): return
     rec.update(actual_written=True, actual_usd=usd, minutes=mins); save(rec)
 
 
@@ -183,13 +213,13 @@ def refresh(api, rec):
     st = inspect_stage(api, rec['job_id']); rec['stage'] = st
     if st in TERMINAL:
         write_actual(api, rec, st)
-        if st != 'COMPLETED' or not rec.get('fetches', True): _close(rec, st)
+        if rec.get('actual_written') and (st != 'COMPLETED' or not rec.get('fetches', True)): _close(rec, st)
     save(rec); return rec
 
 
 def done(rec, ok=True, why=''):
     """the results are here (or the job made nothing: ok=False counts as a failure): close the record"""
-    _close(rec, rec['stage'] if ok else 'NO_OUTPUT', fetched=ok, reason=why)
+    _close(rec, rec['stage'] if ok else 'NO_OUTPUT', fetched=ok, fetched_in=str(ROOT), reason=why)
 
 
 def _by_label(api, **labels):
@@ -198,6 +228,11 @@ def _by_label(api, **labels):
 
 def resolve(api, rec):
     """make an open record true: adopt the job of a launch whose reply was lost, close one that never launched, stop when a job may exist. -> the record"""
+    with locked():
+        return _resolve(api, find(tag=rec['tag']) or rec)      # read again inside the lock: another process may have moved it on
+
+
+def _resolve(api, rec):
     if rec['state'] != 'open': return rec
     if not rec.get('job_id'):
         have = _by_label(api, ys_run=rec['tag'])
@@ -207,6 +242,27 @@ def resolve(api, rec):
     return refresh(api, rec)
 
 
+def unrecorded(api, kind, video):
+    """jobs on the hub for this video and kind that no record here knows: the record was lost, or this is a fresh clone"""
+    known = {r.get('job_id') for r in records()}
+    return [j for j in _by_label(api, video=video[:50], stage=kind) if j.id not in known]
+
+
+def adopt(api, job, *, kind, video, key, items, flavor, price_h, timeout, est, what, branch=None, approved_by=None, fetches=True):
+    """make a record for a job found on the hub, with its rows where they are missing. A finished job's ACTUAL is written; it stays open while its results are still to be fetched. -> the record"""
+    import jobids
+    tag = (job.labels or {}).get('ys_run') or jobids.new_tag(video[11:] or video, kind)
+    rec = dict(tag=tag, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=round(timeout / 3600 * price_h, 4), created=now_utc(), state='open',
+               branch=branch or branch_of(), root=str(ROOT), job_id=job.id, stage=stage_of(job), launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by)
+    here = ledger(rec)
+    if not _in(here, f'{tag} ESTIMATE'): _row(rec, 'ESTIMATE', f'{what}; adopted job {job.id}', est=rec['est'])
+    if rec['stage'] in TERMINAL:
+        if _in(here, f'{tag} ACTUAL'): rec['actual_written'] = True
+        else: write_actual(api, rec, rec['stage'])
+        if rec['stage'] != 'COMPLETED' or not fetches: _close(rec, rec['stage'], abandoned=rec['stage'] in ('CANCELED', 'DELETED'))
+    save(rec); print(f"adopted: job {job.id} ({rec['stage']}) was on the hub and had no record here"); return rec
+
+
 def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, create, prepare=None, approval='', again=False, branch=None, approved_by=None, block_done=False, fetches=True):
     """Launch one job, or adopt the one that is already there. create(tag, labels) -> job; prepare(tag) uploads what the job reads.
     fetches: the record stays open after a COMPLETED job until done() (the results are fetched); False for a job nobody fetches here.
@@ -214,9 +270,14 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
     -> the record; rec['adopted'] says whether this call adopted instead of launching."""
     import jobids
     with locked():
+        known = {r.get('job_id') for r in records()}
+        for job in _by_label(api, ys_key=key):      # the record may be lost (a fresh clone): every job the hub has under this key becomes a record first, so the rules below see it
+            if job.id not in known and not (again and stage_of(job) in TERMINAL):
+                adopt(api, job, kind=kind, video=video, key=key, items=items, flavor=flavor, price_h=price_h, timeout=timeout, est=est, what=what, branch=branch, approved_by=approved_by, fetches=fetches)
         same = [r for r in records(kind, video) if r['key'] == key]
         for r in same:
-            if r['state'] == 'open' and resolve(api, r)['state'] == 'open' and not (block_done and again and r['stage'] == 'COMPLETED'):
+            if r['state'] == 'open': r = resolve(api, r)
+            if r['state'] == 'open' and not (block_done and again and r['stage'] == 'COMPLETED'):
                 print(f"adopted: job {r['job_id']} of run {r['tag']} is already out ({r['stage']}); nothing is launched"); return dict(r, adopted=True)
         if again:
             for r in records(kind, video):
@@ -228,16 +289,11 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
                 if fin: raise Stop(f"REFUSED: this job was done already (run {fin[-1]['tag']}, job {fin[-1]['job_id']}): fetch its results; to pay for it again on purpose add --again. Nothing was launched.")
             bad = [r for r in same if r.get('stage') not in ('COMPLETED', 'NEVER_LAUNCHED', None) and not r.get('abandoned')]
             if len(bad) >= 2: raise Stop(f"REFUSED: this job has failed twice ({', '.join(r['stage'] for r in bad)}; jobs {', '.join(str(r.get('job_id')) for r in bad)}): read the job log, fix the cause, then add --again. Nothing was launched.")
-        live = [j for j in _by_label(api, ys_key=key) if stage_of(j) in LIVE]      # the record may be lost (a new machine): a live job with this key is ours
         clash = [r for r in records(kind, video) if r['state'] == 'open' and set(r['items']) & set(items)]
         if clash: raise Stop(f"REFUSED: run {clash[0]['tag']} is still open for {sorted(set(clash[0]['items']) & set(items))[:4]}: fetch it, or python3 pipeline/paidjob.py abandon {clash[0]['tag']}. Nothing was launched.")
         worst = round(timeout / 3600 * price_h, 4)
         rec = dict(tag=None, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=worst, created=now_utc(), state='open',
-                   branch=branch or branch_of(), job_id=None, stage=None, launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by)
-        if live:
-            rec.update(tag=live[0].labels.get('ys_run') or jobids.new_tag(video[11:] or video, kind), job_id=live[0].id, stage=stage_of(live[0])); save(rec)
-            if not _logged(rec['tag']): _row(rec, 'ESTIMATE', f'{what}; adopted job {live[0].id}', est=rec['est'])
-            print(f"adopted: job {live[0].id} with this key was live and had no record here"); return dict(rec, adopted=True)
+                   branch=branch or branch_of(), root=str(ROOT), job_id=None, stage=None, launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by)
         require_on()
         print('MONEY: ' + guard(worst, video, approval))
         rec['tag'] = tag = jobids.new_tag(video[11:] or video, kind); save(rec)      # the intent BEFORE any row, upload or launch
@@ -255,17 +311,13 @@ def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, 
         return dict(rec, adopted=False)
 
 
-def _logged(tag):
-    f = ROOT / 'sessions/costs.csv'
-    return f.exists() and tag in f.read_text()
-
-
 def abandon(api, tag):
     """cancel the job if it lives, charge it, close. -> 0 closed, 1 still open (try again), 2 no such run"""
     with locked():
         rec = find(tag=tag)
         if not rec: print(f'no run {tag}'); return 2
         if rec['state'] != 'open': print(f'run {tag} is already closed'); return 0
+        if ledger(rec) is None: rec['root'] = str(ROOT); save(rec); print('the launching worktree is gone: this run is booked in this worktree')
         if not rec.get('job_id'):
             have = _by_label(api, ys_run=tag)
             if have: rec.update(job_id=have[0].id); save(rec)

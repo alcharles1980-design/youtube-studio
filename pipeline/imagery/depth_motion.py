@@ -71,19 +71,26 @@ def depth_job(video, files, wait=2400, again=False, approval=''):
     """-> (tag, exit code): 0 done, 1 failed, 3 still running (call again: the job is adopted). Launch, record, money guard and off switch: pipeline/paidjob.py."""
     import _hfjob as hj, paidjob, gpu_images as gi
     video = pathlib.Path(video).resolve(); kind = 'depth'; model = 'Depth Anything V2 Small'
-    out_now = gi.pending(video, kind); finished = [r for r in out_now if r['stage'] in paidjob.TERMINAL]
-    results = [gi.collect(video, r, kind, model, 0) for r in finished]; out_now = [r for r in out_now if r not in finished]
-    covered = {i for r in out_now for i in r['items']} | {i for r in finished for i in r['items']}
-    files = [f for f in files if f not in covered]
-    if files:
-        spec_of = lambda tag: {'depth_files': [f'jobs/{tag}/in/{pathlib.Path(f).name}' for f in files]}
-        sums = [(f, hashlib.sha256((video / f).read_bytes()).hexdigest()) for f in files]
-        rec = paidjob.start(hj.api, kind=kind, video=video.name, key=paidjob.key_of(kind, video.name, sums), items=files, flavor='cpu-upgrade', price_h=hj.PRICE_PER_MIN['cpu-upgrade'] * 60, timeout=900, est=0.01,
-                            what=f'depth maps for {len(files)} archive pictures, {model}', branch=paidjob.branch_of(video), again=again, approval=approval, approved_by='agent within the $3 run limit (Albert 19 Dec 2026)',
-                            prepare=lambda tag: hj.upload(tag, spec_of(tag), [(video / f, rp) for f, rp in zip(files, spec_of(tag)['depth_files'])]), create=lambda tag, labels: hj.create(tag, labels, 'cpu-upgrade', 900))
-        out_now.append(rec)
+    results = []; out_now = []; taken = []; names = {pathlib.Path(f).name: f for f in files}; price = hj.PRICE_PER_MIN['cpu-upgrade'] * 60
+    with paidjob.locked():      # from "what is already out" to the launch: no other process moves a run in between
+        runs = gi.pending(video, kind)
+        if not again:
+            wanted = {n: f for n, f in names.items() if not any(f in r['items'] for r in runs)}
+            if wanted: runs += gi.adopt_unrecorded(video, kind, lambda spec: [wanted[pathlib.Path(p).name] for p in spec.get('depth_files', []) if pathlib.Path(p).name in wanted], 'cpu-upgrade', price, 900, 0.01)
+        for r in runs:
+            if r['state'] != 'open' or r['stage'] in paidjob.TERMINAL: results.append(gi.collect(video, r, kind, model, 0)); taken.append(r)
+            else: out_now.append(r)
+        covered = {i for r in out_now + taken for i in r['items']}
+        files = [f for f in files if f not in covered]
+        if files:
+            spec_of = lambda tag: {'depth_files': [f'jobs/{tag}/in/{pathlib.Path(f).name}' for f in files]}
+            sums = [(f, hashlib.sha256((video / f).read_bytes()).hexdigest()) for f in files]
+            rec = paidjob.start(hj.api, kind=kind, video=video.name, key=paidjob.key_of(kind, video.name, sums), items=files, flavor='cpu-upgrade', price_h=price, timeout=900, est=0.01,
+                                what=f'depth maps for {len(files)} archive pictures, {model}', branch=paidjob.branch_of(video), again=again, approval=approval, approved_by='agent within the $3 run limit (Albert 19 Dec 2026)',
+                                prepare=lambda tag: hj.upload(tag, spec_of(tag), [(video / f, rp) for f, rp in zip(files, spec_of(tag)['depth_files'])]), create=lambda tag, labels: hj.create(tag, labels, 'cpu-upgrade', 900))
+            out_now.append(rec)
     results += [gi.collect(video, r, kind, model, wait) for r in out_now]
-    tags = [r['tag'] for r in finished + out_now]
+    tags = [r['tag'] for r in taken + out_now]
     return (tags[-1] if tags else None), 3 if None in results else 1 if False in results else 0
 
 
@@ -95,7 +102,7 @@ if __name__ == '__main__':
         flag = lambda k, d: rest[rest.index(k) + 1] if k in rest else d
         import paidjob
         open_runs = paidjob.records('depth', pathlib.Path(a[1]).resolve().name)
-        if not files and not any(r['state'] == 'open' for r in open_runs): print('nothing to do'); sys.exit(0)
+        if not files and not any(r['state'] == 'open' or r.get('fetched_in') not in (None, str(paidjob.ROOT)) for r in open_runs): print('nothing to do'); sys.exit(0)
         tag, rc = depth_job(a[1], sorted(files), int(flag('--wait', 2400)), '--again' in rest, flag('--approval', '')); print('depth job', tag); sys.exit(rc)
     elif len(a) >= 4 and a[0] == 'layers': print(build(a[1], a[2], a[3:]))
     else: sys.exit(__doc__)

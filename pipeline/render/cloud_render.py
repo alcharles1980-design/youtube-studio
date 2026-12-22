@@ -396,6 +396,7 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     """create the record and launch every job. Only when there is no open record, except that a record still in its 'launching' phase (a crash in the middle of this same start) is continued.
     -> 3 launched, 0 nothing to film, 1 every missing chunk has failed twice, 2 refused"""
     require_enabled()      # the gate is here too, not only at the entry points: a direct call cannot upload or launch with the cloud path off
+    if launch and paidjob.off_reason(): print(f'REFUSED: {paidjob.off_reason()}; nothing was written, uploaded or launched'); return 2      # before any ESTIMATE row
     api = throttled(api); video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); rec = load_run(work)
     if is_open(rec):
         if rec.get('phase') != 'launching': print(f"REFUSED: run {rec['tag']} is still open: wait / fetch / status, or abandon it (python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}); nothing was launched"); return 2
