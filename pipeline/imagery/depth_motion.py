@@ -9,18 +9,19 @@ Layers (`make_layers`): the depth map (1 = near) splits the picture at two depth
 a middle layer and a near layer (RGBA, soft edges). The page moves the three at different speeds (page_tmpl.html, background mode `bgm`: a slow parallax camera) = the 2.5-D camera move.
 Files written: <id>_far.jpg, <id>_mid.webp, <id>_near.webp beside the upscaled <id>.jpg. A picture with no depth map gets one drawn from a vertical gradient (far at the top), marked in <id>.layers.json."""
 import hashlib, json, pathlib, sys
-import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline'))
 W = 2112
 
 
 def _blur(a, s):
+    import numpy as np      # lazy: the launch, guard and off switch must work without numpy (CI has none)
     from scipy.ndimage import gaussian_filter
     return gaussian_filter(a, s)
 
 
 def make_layers(img, depth=None, t_mid=0.42, t_near=0.72, feather=5.0):
+    import numpy as np
     """img: PIL RGB (any size) ; depth: PIL L or None. -> (far RGB, mid RGBA, near RGBA, info) all W px wide."""
     from PIL import Image
     im = img.convert('RGB'); k = W / im.width; im = im.resize((W, round(im.height * k)), Image.LANCZOS)
