@@ -1,7 +1,8 @@
 """ship.sh changed-checks list (PILOT_LESSONS 224): a branch that edits a guard is stopped until it says why, with the real ship.sh. Run: python3 tests/test_guard_list.py"""
 import os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GUARDS = ['scripts/ship.sh', 'scripts/fix_rounds.py', 'scripts/failfirst.py', 'scripts/evidence_lint.py', 'scripts/tempcap.py', 'pipeline/render/engine/heavylock.py', 'scripts/ids.py', 'ops/fix_areas.yaml']
+GUARDS = ['scripts/ship.sh', 'scripts/fix_rounds.py', 'scripts/failfirst.py', 'scripts/evidence_lint.py', 'scripts/tempcap.py', 'pipeline/render/engine/heavylock.py', 'scripts/ids.py', 'ops/fix_areas.yaml',
+          'pipeline/render/engine/diskcheck.py', 'scripts/approve.py', 'tests/temp_caps.txt', 'tests/evidence_baseline.txt', 'tests/slow_tests.txt']
 
 
 def listed(ship_text):
