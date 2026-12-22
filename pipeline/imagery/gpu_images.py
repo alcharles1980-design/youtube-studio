@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeli
 import clock
 import imagery_plan as ip
 import _hfjob as hj
+import jobids
 
 STYLE = ("Storybook editorial illustration, ink outlines with flat warm watercolour, newspaper-cartoon style, full-bleed "
          "16:9 frame. No text, no letters, no words, no signs, no logos. ")
@@ -64,9 +65,9 @@ def main(a):
     if a[0] == 'run':
         if worst > cap: sys.exit(f'REFUSED: worst case ${worst} is over the ${cap:g} run limit; lower --jobs or --timeout')
         if not items: print('nothing to make'); return 0
-        chunks = [items[k::n] for k in range(n)]; stamp = clock.now().strftime('%m%d%H%M'); jobs = []
+        chunks = [items[k::n] for k in range(n)]; jobs = []
         for k, ch in enumerate(chunks):
-            tag = f'sx4img{stamp}{k}'; costs_row(f'{tag} ESTIMATE (image + depth batch, {len(ch)} pictures, {flavor}, Z-Image-Turbo + Depth Anything V2 Small; worst ${hj.worst_cost(flavor, timeout)})', est=round(est / n, 2))
+            tag = jobids.new_tag(video.name[11:] or video.name, f'img{k}'); costs_row(f'{tag} ESTIMATE (image + depth batch, {len(ch)} pictures, {flavor}, Z-Image-Turbo + Depth Anything V2 Small; worst ${hj.worst_cost(flavor, timeout)})', est=round(est / n, 2))
             jid = hj.launch(tag, {'images': ch, 'depth': [c['id'] for c in ch if c['id'] not in ('p48map',)]}, flavor, timeout); jobs.append((tag, jid, len(ch))); print('launched', tag, jid)
         tags = []
         for tag, jid, cnt in jobs:
@@ -78,7 +79,7 @@ def main(a):
         a = ['fetch', a[1], ','.join(tags)]
     if a[0] == 'fetch':
         import shutil
-        for tag in a[2].split(','):
+        for tag in filter(None, a[2].split(',')):      # every job failed: nothing to fetch
             out = hj.fetch(tag, ROOT / 'WORK' / f'gpu_{tag}')
             for f in (out / 'img').glob('*.jpg'): shutil.copy(f, video / 'visuals/backgrounds' / f.name)
             (video / 'visuals/depth').mkdir(exist_ok=True)

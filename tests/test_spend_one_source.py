@@ -35,6 +35,23 @@ def test_tooling_estimate_yields_to_tooling_actual():
 def test_video_name_is_a_whole_word():
     rows = [R('2026-12-20T00:00:00Z', 'video/other', 'x', act='1')]; assert S.spend(video='vid', rows=rows) == 0.0 and S.spend(video='2026-12-17-other', rows=rows) == 1.0
 
+FIXTURE = ROOT / 'tests/fixtures/costs_spacex_2026-12-21.csv'      # sessions/costs.csv of the SpaceX publish branch, 21 Dec 2026, as it was
+
+def test_two_jobs_under_one_tag_both_count():
+    rows = [R('2026-12-21T01:00:00Z', 'video/x', 't1 ESTIMATE (batch)', est='0.41'), R('2026-12-21T01:00:01Z', 'video/x', 't1 ESTIMATE (batch 2)', est='0.55'),
+            R('2026-12-21T02:00:00Z', 'video/x', 't1 ACTUAL (COMPLETED, job 6b28874e1ba84414f288259e)', act='0.25'),
+            R('2026-12-21T02:00:00Z', 'video/x', 't1 ACTUAL (COMPLETED, job 6b28876bb24e6835cb5cc832)', act='0.23')]
+    assert S.spend(branch='video/x', rows=rows) == 0.48
+
+def test_spacex_real_rows_give_4_14():
+    assert S.spend(video='2026-12-17-spacex-filings-story', costs=FIXTURE) == 4.14
+
+def test_no_minute_tag_is_left_in_pipeline_or_scripts():
+    bad = [str(f.relative_to(ROOT)) for base in ('pipeline', 'scripts') for f in (ROOT / base).rglob('*.py') if '%m%d%H%M' in f.read_text()]
+    assert not bad, f'minute-stamped job tags collide: use jobids.new_tag ({bad})'
+    for name in ('gpu_images.py', 'depth_motion.py'):
+        assert 'jobids.new_tag(' in (ROOT / 'pipeline/imagery' / name).read_text() and 'import' in (ROOT / 'pipeline/imagery' / name).read_text()
+
 def test_tags_unique_in_one_second():
     tags = {jobids.new_tag('spacex-filings-story', 'film') for _ in range(1000)}; assert len(tags) == 1000
 

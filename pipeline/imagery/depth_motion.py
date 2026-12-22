@@ -68,9 +68,9 @@ def build(video, outdir, ids):
 
 
 def depth_job(video, files):
-    import _hfjob as hj, clock
+    import _hfjob as hj, jobids
     from gpu_images import costs_row, jobs_yaml_add
-    video = pathlib.Path(video).resolve(); stamp = clock.now().strftime('%m%d%H%M'); tag = f'sx4depth{stamp}'
+    video = pathlib.Path(video).resolve(); tag = jobids.new_tag(video.name[11:] or video.name, 'depth')
     inputs = [(video / f, f'jobs/{tag}/in/{pathlib.Path(f).name}') for f in files]
     costs_row(f'{tag} ESTIMATE (depth maps for {len(files)} archive pictures, cpu-upgrade, Depth Anything V2 Small)', est=0.01)
     jid = hj.launch(tag, {'depth_files': [rp for _, rp in inputs]}, 'cpu-upgrade', 900, inputs); st = hj.wait(jid); stage, mins = hj.minutes(jid)
