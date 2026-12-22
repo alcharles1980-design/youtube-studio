@@ -114,6 +114,7 @@ def film(copy, work):
         def one(c):
             chunks.film_chunk(work / 'page.html', cache, c); return c['i']
         sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress
+        if todo: import heavylock; heavylock.acquire('prefilm')      # Q12: the parallel shoots below are its children and pass (as in chunks.py)
         n_done = 0; progress.write(work, 'prefilm', 0, max(len(todo), 1), 'started')
         with cf.ThreadPoolExecutor(chunks.film_workers()) as ex:
             for i in ex.map(one, todo): n_done += 1; print('filmed paragraph', i, flush=True); progress.write(work, 'prefilm', n_done, len(todo), f'paragraph {i} filmed')
