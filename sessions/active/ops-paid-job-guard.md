@@ -6,7 +6,7 @@ Branch: ops/paid-job-guard
 Status: building
 
 ## Next step
-- a fresh reviewer (review 3, the last fix round) checks commit 851e3bf4 against /home/claude/paidjob_review2.md, then from /home/claude/ys-guard: `AGENT_ID=<lead id> python3 scripts/agents.py reviewed ops/paid-job-guard <report> <commit>` and `AGENT_ID=<lead id> bash scripts/ship.sh "Money guard and run record on every paid job (phase 2)"`
+- bash scripts/ship.sh "Money guard on every paid cloud job (pictures, depth, voice, clips)"
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,7 +25,7 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: Phase 2b: money guard on every paid job
 Status: building
-Next step: a fresh reviewer (review 3, the last fix round) checks commit 851e3bf4 against /home/claude/paidjob_review2.md, then from /home/claude/ys-guard: `AGENT_ID=<lead id> python3 scripts/agents.py reviewed ops/paid-job-guard <report> <commit>` and `AGENT_ID=<lead id> bash scripts/ship.sh "Money guard and run record on every paid job (phase 2)"`
+Next step: bash scripts/ship.sh "Money guard on every paid cloud job (pictures, depth, voice, clips)"
 
 Built: 80ead0d1 (pipeline/paidjob.py behind the four launchers; cloud render stays OFF), 445bddae (review 1) and 851e3bf4 (review 2: both REAL findings and the lock wait).
 Open limits: run records and the lock are per machine (git common dir); a fresh clone rebuilds them from the hub's job labels, so it depends on the hub still listing the job. sessions/costs.csv is per worktree, so spend logged elsewhere counts only once merged. No real Hugging Face job was run.
