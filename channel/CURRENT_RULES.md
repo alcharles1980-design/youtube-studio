@@ -87,7 +87,7 @@ Rules: 348. Left out on purpose: 9. Could not place: 8.
 - **M20** A setback named only ... -> Tell the attempt ... [no check] -> SF:M20 +1
 - **M21** The title's main character ... -> Name the person ... [no check] -> SF:M21
 - **M22** A comparison "turned around" ... -> Say both ratios ... [known_wrong.tsv] -> SF:M22
-- **N1** The script contradicts itself [versions] -> SF:N1 +1
+- **N1** The script contradicts itself [test_not_run_callers] -> SF:N1 +1
 - **N2** The source's own wording ... [test_pre_albert] -> SF:N2 +1
 - **N3** Stale or wrong relative ... [no check] -> SF:N3 +1
 - **N4** A number not checked ... [contract_check.yaml] -> SF:N4
