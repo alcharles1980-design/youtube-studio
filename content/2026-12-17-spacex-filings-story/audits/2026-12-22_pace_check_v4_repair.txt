@@ -1,0 +1,20 @@
+751 visible changes in 1009.5 s = 44.6 a minute (target 30+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 6.1 s (target <= 5 s)
+  SLOW: 6.1 s from 1003.4 s
+  minute 1: 44
+  minute 2: 47
+  minute 3: 50
+  minute 4: 46
+  minute 5: 43
+  minute 6: 37
+  minute 7: 37
+  minute 8: 51
+  minute 9: 44
+  minute 10: 46
+  minute 11: 48
+  minute 12: 45
+  minute 13: 44
+  minute 14: 47
+  minute 15: 39
+  minute 16: 51
+PACE: FAIL

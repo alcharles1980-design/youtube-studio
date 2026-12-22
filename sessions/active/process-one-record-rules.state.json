@@ -11,7 +11,7 @@
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
-    "2026-12-17-spacex-filings-story: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render); media.json previews/full-v4-phone-720p.mp4 (a..."
+    "2026-12-17-spacex-filings-story: status behind the work: 5 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render); media.json previews/full-v4-phone-720p.mp4 (a..."
   ],
   "needs_albert": [
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
@@ -128,7 +128,7 @@
       "stage": "6. Pictures (gates 6-7b)",
       "who": "agent",
       "held": true,
-      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v3-phone-720p...",
+      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 5 file(s) of a later stage exist (media.json previews/full-v3-phone-720p...",
       "command": ""
     }
   ],

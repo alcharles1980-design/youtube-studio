@@ -209,7 +209,7 @@ def narration_end(steps):
 
 # ---------------------------------------------------------------- R19 helpers (20 Dec 2026)
 IMAGE_EXT = ('.jpg', '.jpeg', '.png', '.webp')
-IMAGE_DIRS = ('visuals/backgrounds', 'visuals/images', 'visuals/pictures')
+IMAGE_DIRS = ('visuals/backgrounds', 'visuals/images', 'visuals/pictures', 'visuals/archive')
 
 
 def image_path(v, name):

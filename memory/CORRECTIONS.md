@@ -77,5 +77,9 @@ way a new line reaches part 1.
 - 2026-12-21 · Tesseract OCR for the anti-hallucination image check (02:44 ET) · flaw NEW · "Yes to tesseract"
 - 2026-12-20 · SpaceX v4 R18 trial preview and spend question · flaw NEW · "I like this look, it's much better and yes you can spend more and keep the rocket motif"
 
+- 2026-12-21 · SpaceX v4, pictures review rounds · flaw NEW · "No let me see it first" (asked whether to run one more pictures review round; meaning: no extra round now, render v4 for his review)
+- 2026-12-21 · disk, /tmp test folders left by test_cloud_states (about 24 GB) · flaw NEW · "Yes" (asked whether to delete them; deleted 21:23 ET, 8,842 folders)
+- 2026-12-21 · SpaceX v4 hook, 0:17 atoll still stretch 4.2 s against the 4 s opening limit · flaw NEW · "Keep it for now"
+
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_

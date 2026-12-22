@@ -1,0 +1,24 @@
+PACE FAIL (body, the page as filmed, 43.9 changes a minute, longest still stretch 6.7 s): 1 stretches over 5 s; worst: 6.7 s from 962.8 s  Fix the slow stretches BEFORE the full render (art-director).
+INFO PASS (something to read on every screen, no blank document page)
+FRAME FAIL (2 of 119 stills have over 45% bare background or a card over 40% empty; 46 more WARN: python3 pipeline/qa/frame_fill.py content/<folder> <pack>; full list pictures_review_v4/frame_fill.txt). Fill every frame with a picture (R17; art-director).
+VARIETY PASS (no layout over twice in a row, none over a quarter of the video)
+UNIQUE PASS (0 finding(s); R18 strict): UNIQUE: 331 images, 58 paragraphs, 5.7 distinct a paragraph, longest stretch without a new background 5.7 s
+ARCHIVE PASS (0 finding(s); R18 strict): ARCHIVE: 9 archive item(s), 9 file(s), 2 chapter(s) with a real subject
+MOTION PASS (0 finding(s); R18 strict): MOTION: 58 paragraph(s) read; pixel pass: longest still region 2.0 s
+LAYOUT PASS (0 finding(s); R18 strict): LAYOUT: 9 types; share card 20%, full-bleed photo 19%, chart 17%, timeline 16%, quote 9%, split-screen 9%
+TEXTFIT FAIL (3 finding(s); R18 strict): TEXTFIT: paragraph 4, step 0: "ROCKETS" is not inside its container [216, 472, 686, 576] (its box is [216, 477, 438, 582])  Fix BEFORE the full render (art-director; python3 pipeline/qa/text_fit.py content/<folder>).
+COUNT WARN (42 finding(s); R19 advisory): COUNT: 5.7 different images a paragraph on average (R19a: FAIL under 8; the target is 16)
+NEARCOPY WARN (3 finding(s); R19 advisory): NEARCOPY: p38d (shown at 471.7 s) and p44g (shown at 604.3 s) are near-copies (pHash distance 8, dHash distance 26 of 64; the limit is 10 / 10)
+SCENES WARN (1 finding(s); R19 advisory): SCENES: 331 of 331 pictures have no embedding yet (e.g. p4a, p4b, p4c); run python3 pipeline/qa/scene_similarity.py content/<folder> --embed (CPU)
+SHOTS WARN (1 finding(s); R19 advisory): SHOTS: 331 of 331 pictures have no valid shot labels (e.g. p4a (missing framing, place, angle, kind, tone); p4b (missing framing, place, angle, kind, 
+
+render gate (contract_check --stage render):
+FAIL  SCREEN-CHANGED: 2026-12-21_fact_review_draft4_r16.md: Screen sha 99183a2a5e03 is not the screens now (5888f4e8825c): spec.py / hook_page.py changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+FAIL  FRAME body/267.48s: bare 60%, cards 0 ; 60% of the frame is bare background (over 45%)
+FAIL  FRAME body/848.21s: bare 53%, cards 0 ; 53% of the frame is bare background (over 45%)
+FAIL  TEXTFIT: paragraph 4, step 0: "ROCKETS" is not inside its container [216, 472, 686, 576] (its box is [216, 477, 438, 582])
+FAIL  TEXTFIT: paragraph 4, step 0: "STARLINK" is not inside its container [716, 472, 1186, 576] (its box is [716, 477, 954, 582])
+FAIL  TEXTFIT: paragraph 4, step 0: "AI" is not inside its container [1216, 502, 1686, 606] (its box is [1216, 507, 1266, 612])
+FAIL  PACE (pictures_review_v4): PACE FAIL (body, the page as filmed, 43.9 changes a minute, longest still stretch 6.7 s): 1 stretches over 5 s; worst: 6.7 s from 962.8 s  Fix the slow stretches BEFORE the full render (art-director).
+FAIL  PICTURES-REVIEW: 2026-12-20_pictures_review_draft4_r3.md is stalescreen: Screen sha 4e110450d561 is not the screens now (5888f4e8825c): spec.py / hook_page.py changed after this review read them: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
+8 FAIL, 12 WARN  (stage: render)
