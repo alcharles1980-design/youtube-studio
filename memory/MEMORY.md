@@ -138,6 +138,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · A merge can put back into memory/MEMORY.md lines main had already moved to memory/ARCHIVE.md; learn.py then archives them a second time: diff ARCHIVE.md for duplicate lines after learn.py _(ops/hf-cloud-v2-off, unknown)_
 - 2026-12-22 · The cloud_render tests use a fake hub but start() checks the real local ffmpeg and x264 against render_env.json: on a machine or CI image with another ffmpeg build they fail; stub or update the pin when the runner image changes _(ops/hf-cloud-v2-off, unknown)_
 - 2026-12-22 · a test that re-runs the whole suite inside itself grows past its time limit as tests are added _(ops/agent-leases, unknown)_
+- 2026-12-22 · a merge with merge=union on costs.csv can interleave rows and duplicate CRLF lines; append-only test catches it _(ops/hf-cloud-v2-off, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
