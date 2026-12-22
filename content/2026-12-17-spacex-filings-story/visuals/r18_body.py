@@ -306,7 +306,7 @@ add(44, [sent(44, ['A shop counter with a till of coins and a stack of steel gir
               [quote('SO THE AI BUSINESS IS WHERE THE PILE IS GOING', 'OUR READING OF THE FILINGS', 0.06)])])
 # ====================================================== chapter 7 (after the trial) and the payoff
 add(54, [SWAP(sent(54, ['A quiet boardroom with a long empty table and a small white rocket model and a small toy electric car model facing each other, bright window.', 'A lamp and a paper agenda on the long table, a small white rocket model in the middle.', 'Two small white paper doors in a hallway, side by side, soft light.'],
-              [TL('20 OCT 2026', [['20 OCT 2026', 'BOARD SETS UP A SPECIAL COMMITTEE'], ['TO LOOK AT', 'COMBINING WITH TESLA']], 0.08)], first=True), 0.4, [stamp('A POSSIBLE COMBINATION', 'red', 130, 760, -1)]),
+              [TL('20 OCT 2026', [['20 OCT 2026', 'SPACEX ANNOUNCES A SPECIAL COMMITTEE'], ['TO LOOK AT', 'COMBINING WITH TESLA']], 0.08)], first=True), 0.4, [stamp('A POSSIBLE COMBINATION', 'red', 130, 760, -1)]),
          sent(54, ['A small plain toy electric car on a bright road beside a small white rocket model, sunny.'], [kin("TESLA: THE ELECTRIC-CAR MAKER MUSK ALSO RUNS")])])
 add(55, [sent(55, ['Two empty chairs facing each other across a table with a paper left unsigned, quiet grey light.', 'A closed door with a thin paper note and a small white rocket model leaning against it, evening.'],
               [quote('"UNABLE TO REACH AGREEMENT ON PRICE AND OTHER TERMS"', 'SPACEX, 8-K, 7 DECEMBER 2026', 0.06)], first=True),
@@ -370,7 +370,7 @@ for (_p, _j), (_old, _new) in FRAME_SWAP.items():
     for _o in ENT[_p]['steps'][_j]:
         if _o.get('k') == 'bgm' and _o['img'] == _old: _o['img'] = _new
 ENT[54]['steps'][0][:] = [o for o in ENT[54]['steps'][0] if o.get('k') != 'stamp']      # the card says it
-ENT[54]['steps'][0].append(card('SPECIAL COMMITTEE, 20 OCTOBER 2026', 'A LOOK AT COMBINING WITH TESLA', 900, 80, frac=0.43))
+ENT[54]['steps'][0].append(card('SPECIAL COMMITTEE, ANNOUNCED 20 OCT 2026', 'A LOOK AT COMBINING WITH TESLA', 900, 80, frac=0.43))
 
 def fix_trial(SPEC, hook=4):
     """The approved trial chapter keeps its look; three stretches of 5.4-6 s get one more cut."""
