@@ -312,12 +312,17 @@ def run_limited(cmd, limit):
         try: out, _ = pr.communicate(timeout=10)
         except subprocess.TimeoutExpired: out = ''
         return None, out or ''
+# Contract C9: no test leaves a tracked or new file changed (tests/tree_guard.py). Slow tests are outside it, as before.
+sys.path.insert(0, str(ROOT / 'tests')); import tree_guard
+guard_ = None if NO_TESTS else tree_guard.Guard(ROOT)
 for t_ in ([] if NO_TESTS else TEST_FILES):
     if t_ in SKIPPED: continue
     t1 = time.time()
     rc_, out_ = run_limited([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT)
     if rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: python3 tests/{t_})')
     elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
+    ch_ = guard_.changed()
+    if ch_ and t_ not in SLOW: fails.append(f'tests/{t_} left the repo changed (a test writes only in its own scratch folder; if something else edited this folder during the run, run the check again):\n  ' + ch_.replace('\n', '\n  '))
     LAPS.append((time.time() - t1, f'tests/{t_}')); T_LAP = time.time()
 
 # Lint (audit row 15, a FAILURE since 14 Dec 2026): the agent standards card, the agent files, the flaw lists, the prompts and the lists

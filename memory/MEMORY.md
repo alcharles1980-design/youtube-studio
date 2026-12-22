@@ -133,7 +133,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-21 · Tests passed locally but failed on the GitHub runner: test_card_overlap read system font paths and test_r18_imagery_tools imported playwright; a test that needs a browser or a system font must use the repo's bundled fonts (env/fonts) or return early when the library is missing, and a local-only pass is not CI. _(video/spacex-v4-pub, unknown)_
 - 2026-12-22 · tests that read live repo files (inbox, branches) or count report lines fail on a calendar date with no code change; test every date-driven check with the clock faked forward _(ops/main-date-break, unknown)_
 - 2026-12-22 · a rebase over a re-dated evals/INBOX.md clashes on row ids; resolve by keeping main's rows and renumbering only the branch's new rows _(fix/spacex-v4-pack, unknown)_
+- 2026-12-22 · parallel reviewers on one machine must use unique /tmp folder names; one deleted another's /tmp/rv2 mid-run _(ops/agent-leases, unknown)_
+- 2026-12-22 · identity by folder and AGENT_ID stops honest mistakes, not an evasive agent _(ops/agent-leases, unknown)_
 - 2026-12-22 · costs_row in gpu_images.py had one video's branch as its default, so every other video's picture and depth jobs would have been charged to it; a log row takes the branch from cloud_render.branch_of and names the video folder _(ops/hf-phase2a, unknown)_
+- 2026-12-22 · a test that re-runs the whole suite inside itself grows past its time limit as tests are added _(ops/agent-leases, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
