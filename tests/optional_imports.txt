@@ -11,3 +11,4 @@ torch pipeline/qa/scene_similarity.py imported inside dinov2_embedder(), reached
 transformers pipeline/qa/scene_similarity.py imported inside dinov2_embedder(), reached only by the command line (--embed); tests inject vectors and never load the model
 playwright tests/test_r18_imagery_tools.py imported inside the browser tests, which return early when playwright is not installed, as in CI (21 Dec 2026)
 playwright pipeline/render/buffett_hook/shoot.py imported inside main(); the one test that reaches it (test_heavy_lock) is refused by the heavy lock before main (22 Dec 2026)
+kokoro_onnx .claude/skills/capital-unwrapped-brand/scripts/voice.py a skill script no test runs; test_heavy_wiring only names its path (22 Dec 2026)

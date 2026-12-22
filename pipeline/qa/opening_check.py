@@ -120,6 +120,7 @@ def main(video, sheet=None, video_dir=None, holds_only=False):
 
 
 if __name__ == '__main__':
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render', 'engine')); import heavylock; heavylock.acquire('opening_check')      # Q12: it decodes or encodes a whole video
     a = sys.argv[1:]
     if not a: sys.exit(__doc__)
     opt = lambda k: a[a.index(k) + 1] if k in a else None

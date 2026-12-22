@@ -241,8 +241,10 @@ def cut_frames(cut, outdir):
     """Stills of the cut every 0.5 s on labelled sheets of 12, made by the launcher so the reviewer needs no shell (19 Dec 2026: the opening
     reviewer, which has no shell, could not take stills from the cut). -> the sheet paths, in time order."""
     outdir.mkdir(parents=True, exist_ok=True)
-    try: r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(cut), '-vf', 'fps=2,scale=480:-2', '-q:v', '4', str(outdir / 'f_%04d.jpg')], capture_output=True, text=True, timeout=600)
-    except subprocess.TimeoutExpired: die('taking stills from the cut took over 10 minutes: nothing was launched')
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'pipeline/render/engine')); import heavylock      # Q12: it decodes the whole cut
+    with heavylock.held('review cut_frames'):
+        try: r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(cut), '-vf', 'fps=2,scale=480:-2', '-q:v', '4', str(outdir / 'f_%04d.jpg')], capture_output=True, text=True, timeout=600)
+        except subprocess.TimeoutExpired: die('taking stills from the cut took over 10 minutes: nothing was launched')
     fs = sorted(outdir.glob('f_*.jpg'))
     if r.returncode or not fs: die('could not take stills from the cut (ffmpeg): ' + (r.stderr.strip()[-200:] or 'no frames'))
     from PIL import Image, ImageDraw, ImageFont
