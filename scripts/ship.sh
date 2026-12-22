@@ -240,6 +240,9 @@ fi
 if [ -f scripts/fix_rounds.py ]; then   # Q4 (21 Dec 2026, PILOT_LESSONS 215): two failed fix rounds freeze that area until a reviewed redesign
   FRO=$(python3 scripts/fix_rounds.py check --base "$BASE" 2>&1) || soft "the two-round rule (python3 scripts/fix_rounds.py check --base $BASE): $(echo "$FRO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
 fi
+if [ -f scripts/failfirst.py ]; then   # Q3 (21 Dec 2026, PILOT_LESSONS 216): each "Fixes:" commit's test fails on the parent code and passes on HEAD
+  FFO=$(python3 scripts/failfirst.py --base "$BASE" 2>&1) || soft "fail-first (python3 scripts/failfirst.py --base $BASE): $(echo "$FFO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
+fi
 COLLECT=0
 if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then
   echo "FAST CHECKS FAILED: ${#FAILS[@]} failure(s); the long repo check was NOT started (it takes about 25 minutes):" >&2
