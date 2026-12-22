@@ -53,7 +53,7 @@ def push(video):
     video = pathlib.Path(video).resolve(); api = HfApi(); m = load(video); have = {r['path']: r for r in m['files']}; ops = []
     from huggingface_hub import CommitOperationAdd
     for kind, f in wanted(video):
-        rel = f'visuals/{kind}/{f.name}'; h = sha(f); hf = f'videos/{video.name}/{rel}'
+        rel = f.resolve().relative_to(video).as_posix(); h = sha(f); hf = f'videos/{video.name}/{rel}'      # the real path (a file one folder deeper or at visuals/ top level kept its place: v4pack_review row 1); hf = f'videos/{video.name}/{rel}'
         if have.get(rel, {}).get('sha256') != h: ops.append(CommitOperationAdd(path_in_repo=hf, path_or_fileobj=str(f)))
         have[rel] = {'path': rel, 'sha256': h, 'size': f.stat().st_size, 'hf_path': hf, 'source': source_of(video, kind, f)}
     api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True)
