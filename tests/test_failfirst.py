@@ -20,7 +20,7 @@ def scenario(script_text):
         g('init', '-q', '-b', 'main'); g('add', '-A'); g('commit', '-qm', 'base'); base = g('rev-parse', 'HEAD')
         def fresh(): g('checkout', '-q', '--force', '-B', 'work', base); g('clean', '-qfd')
         fresh(); commit('fix\n\nFixes: F1', code_txt='fixed', tests__test_a_py=GOOD); rc, out = ff(base); assert rc == 0, 'a real fail-first fix passes: ' + out
-        fresh(); commit('fix\n\nFixes: F1', code_txt='fixed'); rc, out = ff(base); assert rc == 1 and 'no test' in out, 'a fix with no test is refused: ' + out
+        fresh(); commit('fix\n\nFixes: F1', code_txt='fixed'); rc, out = ff(base); assert rc == 1 and 'adds or changes no test' in out, 'a fix with no test is refused: ' + out
         fresh(); commit('fix\n\nFixes: F1', code_txt='fixed', tests__test_a_py='pass\n'); rc, out = ff(base); assert rc == 1 and 'FAILS on the parent' in out, 'a test that passes without the fix is refused: ' + out
         fresh(); commit('fix\n\nFixes: F1', code_txt='still', tests__test_a_py=GOOD); rc, out = ff(base); assert rc == 1 and 'on the fix commit' in out, 'a test that fails with the fix is refused: ' + out
         fresh(); commit('fix\n\nFixes: F1', code_txt='fixed', tests__test_a_py=GOOD); commit('later break', code_txt='broken again'); rc, out = ff(base); assert rc == 1 and 'on HEAD' in out, 'a fix undone later is refused: ' + out
