@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""paidjob.py: the run record and the money steps of EVERY paid Hugging Face job (pictures, depth, voice, video clips), and the pieces cloud_render.py shares with them
+(atomic writes, the lock, the one costs.csv row writer, job stages, "the hub refused", the off switch). MASTER_PLAN phase 2, audit row D2.
+
+  python3 pipeline/paidjob.py status                every run record on this machine: kind, video, job, stage, what is logged
+  python3 pipeline/paidjob.py reconcile             ask the hub about every job with no ACTUAL row; write the row of each one that has ended (launches nothing)
+  python3 pipeline/paidjob.py abandon TAG           a human's decision: cancel the job if it lives, charge it (a job that may exist but is not listed: at the worst case), close the record
+
+One record per job (<git common dir>/ys_paid_runs/<tag>.json, shared by all worktrees, never committed; WORK/paid_runs without git). The rules, in start():
+  - OFF SWITCH: nothing is uploaded or launched unless ops/engine.json says "paid_jobs": "on"; YS_PAID_JOBS=off stops them too (the environment can only switch OFF).
+  - LAUNCH ONCE: the same job (same `key`) with an open record is ADOPTED, never launched again; a finished one needs --again; one that failed twice needs --again.
+    A launch that was started and whose job the hub does not list stops everything (the job may exist): look, then abandon. A live job with the same key is adopted even when the record is lost.
+  - MONEY: pipeline/spend_guard.py on the worst case (price x timeout): the run limit, the video budget, the month budget (sessions/costs.csv through pipeline/qa/spend.py),
+    or a recorded approval. Jobs that have no ACTUAL row yet are counted at their worst case. An ESTIMATE row is written before anything is uploaded.
+  - a launch that never made a job (the hub refused it, or the upload failed) is closed with a $0 ACTUAL row. A finished job gets its ACTUAL row once."""
+import contextlib, csv, datetime, hashlib, json, os, pathlib, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+for _d in ('pipeline', 'pipeline/qa', 'pipeline/imagery', 'scripts'): sys.path.insert(0, str(ROOT / _d))
+
+LIVE = ('SCHEDULING', 'RUNNING')
+TERMINAL = ('COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
+
+
+class Stop(SystemExit):
+    """a paid step that must not go on; the message says why and what to do"""
+
+
+# ---------- shared pieces (cloud_render.py uses these too) ----------
+def now_utc(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def atomic(path, text):
+    """write a temp file, then rename: a crash mid-write never leaves a half file (pass 4 R5)"""
+    path = pathlib.Path(path); tmp = path.with_name(f'.{path.name}.{os.getpid()}.tmp')
+    with open(tmp, 'w') as fh: fh.write(text); fh.flush(); os.fsync(fh.fileno())      # on disk before the rename (pass 5 N6)
+    os.replace(tmp, path)
+
+
+def git(*a):
+    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+
+def branch_of(video=None):
+    import re
+    if os.environ.get('YS_COST_BRANCH'): return os.environ['YS_COST_BRANCH']
+    if video:
+        st = pathlib.Path(video) / 'status.md'
+        if st.exists():
+            t = st.read_text()      # 'Branch: x', else the ticked box every status page really has ('- [x] Branch `video/...` made'); an unticked box names none
+            m = re.search(r'^\**Branch:?\**:?\s*`?([\w./-]+)`?', t, re.M) or re.search(r'^- \[[xX]\] Branch `(video/[\w./-]+)`', t, re.M)
+            if m: return m.group(1)
+    return git('rev-parse', '--abbrev-ref', 'HEAD') or 'unknown'
+
+
+def cost_row(what, est=None, actual=None, branch=None, tooling=False, costs=None, approved=None):
+    """the one writer of a job's row in sessions/costs.csv"""
+    f = pathlib.Path(costs or ROOT / 'sessions/costs.csv'); new = not f.exists() or f.stat().st_size == 0
+    with f.open('a', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n')
+        if new: w.writerow(['utc', 'branch', 'project', 'service', 'what', 'est_usd', 'actual_usd', 'approved_by'])
+        w.writerow([now_utc(), branch or branch_of(), 'youtube-studio', 'huggingface', ('tooling: ' if tooling and not what.startswith('tooling:') else '') + what,
+                    '' if est is None else est, '' if actual is None else actual, approved or ('Albert 21 Dec 2026 (up to $10 tooling)' if tooling else 'run limit $3 on the estimate')])
+
+
+def stage_of(j):
+    s = j.status.stage if getattr(j, 'status', None) else 'UNKNOWN'
+    return str(getattr(s, 'value', s))
+
+
+def running_minutes(j):
+    d = getattr(j, 'durations', None); s = getattr(d, 'running_secs', None) if d else None
+    if s is None and getattr(j, 'started_at', None) and getattr(j, 'finished_at', None): s = (j.finished_at - j.started_at).total_seconds()
+    return round(s / 60, 2) if s is not None else None
+
+
+def _is_404(e): return '404' in str(e) or getattr(getattr(e, 'response', None), 'status_code', 0) == 404
+
+
+def inspect_stage(api, jid):
+    try: return stage_of(api.inspect_job(job_id=jid))
+    except Exception as e: return 'DELETED' if _is_404(e) else 'UNKNOWN'      # 404: the job is gone
+
+
+def refused(e):
+    """a definitive refusal (HTTP 400 / 422): the hub made no job"""
+    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 422)
+
+
+def off_reason():
+    """None when paid jobs may be launched, else why not. Fails closed: only "paid_jobs": "on" in ops/engine.json switches them on; the environment can only switch them off."""
+    env = os.environ.get('YS_PAID_JOBS', '')
+    if env and env.strip().lower() != 'on': return f'paid jobs are OFF (YS_PAID_JOBS={env})'
+    try: v = json.loads((ROOT / 'ops/engine.json').read_text()).get('paid_jobs')
+    except (OSError, ValueError) as e: return f'paid jobs are OFF (ops/engine.json cannot be read: {type(e).__name__})'
+    return None if v == 'on' else f'paid jobs are OFF (ops/engine.json "paid_jobs" is {v!r}; it must be "on")'
+
+
+def require_on():
+    why = off_reason()
+    if why: raise Stop(f'REFUSED: {why}. Nothing was uploaded or launched.')
+
+
+# ---------- the records ----------
+def state_dir():
+    r = subprocess.run(['git', 'rev-parse', '--git-common-dir'], cwd=ROOT, capture_output=True, text=True)
+    d = (ROOT / r.stdout.strip()).resolve() / 'ys_paid_runs' if r.returncode == 0 and r.stdout.strip() else ROOT / 'WORK/paid_runs'
+    d.mkdir(parents=True, exist_ok=True); return d
+
+
+@contextlib.contextmanager
+def locked():
+    """one paid-job step at a time on this machine, so two launches cannot both pass the guard or both launch one job"""
+    import fcntl
+    with open(state_dir() / 'paid.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX); yield
+
+
+def save(rec): atomic(state_dir() / f"{rec['tag']}.json", json.dumps(rec, indent=1))
+
+
+def records(kind=None, video=None):
+    out = []
+    for f in sorted(state_dir().glob('*.json')):
+        try: r = json.loads(f.read_text())
+        except ValueError: raise Stop(f'REFUSED: the run record {f} is damaged: it may name a running job. Look at the Hugging Face jobs, then delete the file.')
+        if (kind is None or r['kind'] == kind) and (video is None or r['video'] == video): out.append(r)
+    return sorted(out, key=lambda r: r['created'])
+
+
+def find(tag=None, job_id=None):
+    for r in records():
+        if (tag and r['tag'] == tag) or (job_id and r.get('job_id') == job_id): return r
+    return None
+
+
+def key_of(*parts):
+    h = hashlib.sha256()
+    for p in parts: h.update((p if isinstance(p, bytes) else json.dumps(p, sort_keys=True, default=str).encode()) + b'\0')
+    return h.hexdigest()[:16]
+
+
+# ---------- money ----------
+def _row(rec, kind, text, **kv):
+    cost_row(f"{rec['tag']} {kind} ({text}) [{rec['video']}]", branch=rec['branch'], tooling=rec.get('tooling', False), approved=rec.get('approved_by'), **kv)
+
+
+def guard(worst, video, approval='', skip=()):
+    """spend_guard on the worst case, with every job that has no ACTUAL row yet counted at its worst case (its estimate is already in the log). -> the line of numbers; raises Stop."""
+    import clock, spend_guard
+    today = clock.today(); vs, ms, vb, mb = spend_guard.logged(video, today)
+    open_ = [r for r in records() if not r.get('actual_written') and r['tag'] not in skip]
+    more = lambda rs: sum(max(0.0, r['worst'] - r['est']) for r in rs)
+    msg, nums = spend_guard.check(worst, video, approval, today=today, spent=(vs + more(r for r in open_ if r['video'] == video), ms + more(open_), vb, mb))
+    if msg: raise Stop(msg + '\n' + nums + '\nNothing was uploaded or launched.')
+    return nums
+
+
+def _close(rec, stage, **kv):
+    rec.update(state='closed', stage=stage, closed=now_utc(), launching=None, **kv); save(rec)
+
+
+def never_launched(rec, why):
+    """no job exists: the $0 ACTUAL row, and the record is closed"""
+    if not rec.get('actual_written'): _row(rec, 'ACTUAL', f'NEVER_LAUNCHED, $0: {why}', actual=0); rec.update(actual_written=True, actual_usd=0)
+    _close(rec, 'NEVER_LAUNCHED')
+
+
+def write_actual(api, rec, stage):
+    """the ACTUAL row, once. Unknown running time: charged at the worst case."""
+    if rec.get('actual_written'): return
+    mins = None
+    try: mins = running_minutes(api.inspect_job(job_id=rec['job_id']))
+    except Exception: pass
+    usd = round(mins / 60 * rec['price_h'] if mins is not None else rec['worst'], 4)
+    _row(rec, 'ACTUAL', f"{stage}, {mins} min{'' if mins is not None else ', charged at the worst case'}, job {rec['job_id']}", actual=usd)
+    rec.update(actual_written=True, actual_usd=usd, minutes=mins); save(rec)
+
+
+def refresh(api, rec):
+    """where an open record's job stands now. Ended: the ACTUAL row; a job that did not complete closes the record. Never launches."""
+    if not rec.get('job_id') or (rec['state'] == 'closed' and rec.get('actual_written')): return rec
+    st = inspect_stage(api, rec['job_id']); rec['stage'] = st
+    if st in TERMINAL:
+        write_actual(api, rec, st)
+        if st != 'COMPLETED' or not rec.get('fetches', True): _close(rec, st)
+    save(rec); return rec
+
+
+def done(rec, ok=True, why=''):
+    """the results are here (or the job made nothing: ok=False counts as a failure): close the record"""
+    _close(rec, rec['stage'] if ok else 'NO_OUTPUT', fetched=ok, reason=why)
+
+
+def _by_label(api, **labels):
+    return list(api.list_jobs(labels=labels))
+
+
+def resolve(api, rec):
+    """make an open record true: adopt the job of a launch whose reply was lost, close one that never launched, stop when a job may exist. -> the record"""
+    if rec['state'] != 'open': return rec
+    if not rec.get('job_id'):
+        have = _by_label(api, ys_run=rec['tag'])
+        if have: rec.update(job_id=have[0].id, stage=stage_of(have[0]), launching=None); save(rec); print(f"adopted job {rec['job_id']} (run {rec['tag']})")
+        elif rec.get('launching'): raise Stop(f"STOPPED: run {rec['tag']} was being launched and no job with its label is listed: it may exist. Look: python3 pipeline/paidjob.py status (and the Hugging Face jobs); if none exists: python3 pipeline/paidjob.py abandon {rec['tag']}")
+        else: never_launched(rec, 'the launch was interrupted before the job was asked for'); return rec
+    return refresh(api, rec)
+
+
+def start(api, *, kind, video, key, items, flavor, price_h, timeout, est, what, create, prepare=None, approval='', again=False, branch=None, approved_by=None, block_done=False, fetches=True):
+    """Launch one job, or adopt the one that is already there. create(tag, labels) -> job; prepare(tag) uploads what the job reads.
+    fetches: the record stays open after a COMPLETED job until done() (the results are fetched); False for a job nobody fetches here.
+    block_done: a COMPLETED record of the same key is not launched again without `again` (pictures pass False: the caller drops what it already has).
+    -> the record; rec['adopted'] says whether this call adopted instead of launching."""
+    import jobids
+    with locked():
+        same = [r for r in records(kind, video) if r['key'] == key]
+        for r in same:
+            if r['state'] == 'open' and resolve(api, r)['state'] == 'open' and not (block_done and again and r['stage'] == 'COMPLETED'):
+                print(f"adopted: job {r['job_id']} of run {r['tag']} is already out ({r['stage']}); nothing is launched"); return dict(r, adopted=True)
+        if again:
+            for r in records(kind, video):
+                if r['key'] == key and r['state'] == 'open' and r['stage'] == 'COMPLETED': _close(r, 'COMPLETED', reason='run again on purpose (--again) before its results were fetched')
+        same = [r for r in records(kind, video) if r['key'] == key]
+        if not again:
+            if block_done:
+                fin = [r for r in same if r.get('stage') == 'COMPLETED']
+                if fin: raise Stop(f"REFUSED: this job was done already (run {fin[-1]['tag']}, job {fin[-1]['job_id']}): fetch its results; to pay for it again on purpose add --again. Nothing was launched.")
+            bad = [r for r in same if r.get('stage') not in ('COMPLETED', 'NEVER_LAUNCHED', None) and not r.get('abandoned')]
+            if len(bad) >= 2: raise Stop(f"REFUSED: this job has failed twice ({', '.join(r['stage'] for r in bad)}; jobs {', '.join(str(r.get('job_id')) for r in bad)}): read the job log, fix the cause, then add --again. Nothing was launched.")
+        live = [j for j in _by_label(api, ys_key=key) if stage_of(j) in LIVE]      # the record may be lost (a new machine): a live job with this key is ours
+        clash = [r for r in records(kind, video) if r['state'] == 'open' and set(r['items']) & set(items)]
+        if clash: raise Stop(f"REFUSED: run {clash[0]['tag']} is still open for {sorted(set(clash[0]['items']) & set(items))[:4]}: fetch it, or python3 pipeline/paidjob.py abandon {clash[0]['tag']}. Nothing was launched.")
+        worst = round(timeout / 3600 * price_h, 4)
+        rec = dict(tag=None, key=key, kind=kind, video=video, items=list(items), flavor=flavor, price_h=price_h, timeout=int(timeout), est=round(est, 4), worst=worst, created=now_utc(), state='open',
+                   branch=branch or branch_of(), job_id=None, stage=None, launching=None, actual_written=False, actual_usd=None, fetched=False, fetches=fetches, approved_by=approved_by)
+        if live:
+            rec.update(tag=live[0].labels.get('ys_run') or jobids.new_tag(video[11:] or video, kind), job_id=live[0].id, stage=stage_of(live[0])); save(rec)
+            if not _logged(rec['tag']): _row(rec, 'ESTIMATE', f'{what}; adopted job {live[0].id}', est=rec['est'])
+            print(f"adopted: job {live[0].id} with this key was live and had no record here"); return dict(rec, adopted=True)
+        require_on()
+        print('MONEY: ' + guard(worst, video, approval))
+        rec['tag'] = tag = jobids.new_tag(video[11:] or video, kind); save(rec)      # the intent BEFORE any row, upload or launch
+        _row(rec, 'ESTIMATE', f'{what}; {flavor}, timeout {int(timeout)} s, worst ${worst:.2f}', est=rec['est'])
+        try:
+            if prepare: prepare(tag)
+        except Exception as e:
+            never_launched(rec, f'the upload failed ({type(e).__name__})'); raise
+        rec['launching'] = now_utc(); save(rec)      # BEFORE run_job: from here a job may exist
+        try: j = create(tag, {'ys_run': tag, 'ys_key': key, 'video': video[:50], 'stage': kind})
+        except Exception as e:
+            if not refused(e): print(f'the reply to the launch was lost ({type(e).__name__}): run the same command again, it adopts the job if one was made'); raise      # the mark stays
+            never_launched(rec, 'the hub refused the job at creation'); raise Stop(f'the hub refused to create the job ({type(e).__name__}: {str(e)[:200]}); no job exists and $0 was charged.')
+        rec.update(job_id=j.id, stage='SCHEDULING', launching=None); save(rec)
+        return dict(rec, adopted=False)
+
+
+def _logged(tag):
+    f = ROOT / 'sessions/costs.csv'
+    return f.exists() and tag in f.read_text()
+
+
+def abandon(api, tag):
+    """cancel the job if it lives, charge it, close. -> 0 closed, 1 still open (try again), 2 no such run"""
+    with locked():
+        rec = find(tag=tag)
+        if not rec: print(f'no run {tag}'); return 2
+        if rec['state'] != 'open': print(f'run {tag} is already closed'); return 0
+        if not rec.get('job_id'):
+            have = _by_label(api, ys_run=tag)
+            if have: rec.update(job_id=have[0].id); save(rec)
+            elif not rec.get('launching'): never_launched(rec, 'abandoned before the job was asked for'); return 0
+            else:
+                _row(rec, 'ACTUAL', 'UNSEEN_LAUNCH, abandoned; charged at the worst case: it may exist', actual=rec['worst']); rec.update(actual_written=True, actual_usd=rec['worst'], abandoned=True); _close(rec, 'UNSEEN_LAUNCH'); return 0
+        st = inspect_stage(api, rec['job_id'])
+        if st not in TERMINAL:
+            api.cancel_job(job_id=rec['job_id']); st = inspect_stage(api, rec['job_id'])
+            if st not in TERMINAL: print(f"the hub does not confirm that {rec['job_id']} has stopped ({st}); the run stays open: abandon again"); return 1
+        write_actual(api, rec, st); _close(rec, st, abandoned=True); print(f"run {tag} abandoned ({st}), ${rec['actual_usd']:.4f} logged"); return 0
+
+
+def reconcile(api):
+    with locked():
+        for r in records():
+            if not r.get('actual_written') and r.get('job_id'):
+                refresh(api, r); print(f"{r['tag']}: {r['stage']}" + (f", ${r['actual_usd']:.4f} logged" if r['actual_written'] else ''))
+
+
+def status():
+    rs = records()
+    for r in rs: print(f"{r['tag']}  {r['kind']}  {r['video']}  {r['state']}  job {r.get('job_id')} {r.get('stage')}  est ${r['est']:.2f} worst ${r['worst']:.2f} actual {r.get('actual_usd')}")
+    if not rs: print('no run records')
+    why = off_reason()
+    if why: print(why)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a == ['status']: status()
+    elif a == ['reconcile'] or (len(a) == 2 and a[0] == 'abandon'):
+        from huggingface_hub import HfApi
+        if a[0] == 'reconcile': reconcile(HfApi())
+        else: sys.exit(abandon(HfApi(), a[1]))
+    else: sys.exit(__doc__)

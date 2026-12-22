@@ -1,7 +1,7 @@
 """Launch / fetch the voice HF Job (Chatterbox voice D, rule R13) for one video.
 usage: python pipeline/voice/launch_job.py PREFIX LINES.json [--status PATH] [--hook-only]
        python pipeline/voice/launch_job.py --settle          (fill the actual cost of finished jobs in sessions/costs.csv)
-      (full options) PREFIX LINES.json [--seeds 2000,3000,4000] [--only N] [--timeout 5400]
+      (full options) PREFIX LINES.json [--seeds 2000,3000,4000] [--only N] [--timeout 5400] [--again]
                                           [--go] [--approval "<words from the box column of ONE row of memory/APPROVALS.md>"] [--what "<video folder / note>"]
        python pipeline/voice/launch_job.py --fetch JOB_ID PREFIX [--into DIR]   (after the job: actual cost -> sessions/costs.csv, and the takes
                                           PREFIX/wav.tar or wav_seeds.tar downloaded and unpacked into DIR/wav/; default /tmp/cu_takes/PREFIX)
@@ -20,13 +20,15 @@ line, so FOUR jobs (R13_JOBS). The number of jobs is not the caller's to choose:
 Above the per-run limit (spend_guard.LIMIT, $3 from 19 Dec 2026) the launcher needs a RECORDED approval, not free text: --approval "<words>" must match ONE row of memory/APPROVALS.md for THIS
 video whose box text names a spend at or above the worst case and whose date is today or yesterday (scripts/clock.py, US Eastern). With no such
 row it refuses and prints the approve.py lines the showrunner uses after Albert answers. The row must also hold up under scripts/approve.py's own check (the same words on that video's status.md in his written form): a row typed into the ledger alone is refused. There is no environment override of the ledger or the costs file. The launch is also refused when this launch's worst case plus the spend already logged for the video or the month would pass the budgets in ops/engine.json (pipeline/spend_guard.py; the three numbers are printed). This file never writes to memory/APPROVALS.md.
-An empty, placeholder or unvoiced lines file is refused. A row goes into sessions/costs.csv at launch (estimate) and at --fetch (actual).
+An empty, placeholder or unvoiced lines file is refused. A row goes into sessions/costs.csv before the launch (estimate) and when the job has ended (actual: --fetch, or pipeline/paidjob.py reconcile).
+LAUNCH ONCE (pipeline/paidjob.py): one run record a job; the same command again adopts the job that is out and never launches a second one; a finished job needs --again; the off switch is ops/engine.json "paid_jobs".
 --hook-only finds the hook from the video's own files (hookcount.py: HOOK_PARAGRAPHS in visuals/spec.py and the Hook rows) and refuses when
 it cannot; it voices exactly the rows of the hook paragraphs, never the whole script."""
 import os, sys, json, argparse, hashlib, csv, datetime, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT / 'pipeline'))
+import paidjob          # the run record, launch once, off switch, ESTIMATE / ACTUAL rows (every paid job)
 import spend_guard      # the one money guard (also pipeline/hf_wan_launch.py): worst case, budgets, recorded approvals checked by approve.py's own function
 REPO = 'Greattests/cu-tts-test'; IMAGE = 'pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime'; FLAVOR = 't4-small'; PRICE_H = 0.40
 LIMIT = spend_guard.LIMIT
@@ -147,6 +149,7 @@ def settle(path=None):
     path = pathlib.Path(path or COSTS); rows = list(csv.reader(open(path))); n = 0
     import re
     for r in rows[1:]:
+        if len(r) >= 8 and re.search(r' (ESTIMATE|ACTUAL) \(', r[4]): continue      # a job with a run record: paidjob.py reconcile writes its ACTUAL
         m = re.search(r'job ([0-9a-f]{24})', r[4]) if len(r) >= 8 else None
         if m and r[3] == 'huggingface' and not r[6] and 'ACTUAL' not in r[4]:
             try:
@@ -202,13 +205,16 @@ def fetch(job_id, prefix, price=PRICE_H, into=None, H=None, costs_path=None):
     else: raise SystemExit('FETCH: the job record has no run time: work the actual cost out by hand and add it to sessions/costs.csv')
     actual = hours * price
     print(f'job {job_id} {stage}: {hours * 60:.0f} min, about ${actual:.2f}')
-    log_cost(f'voice job {prefix} ACTUAL ({stage}, {hours * 60:.0f} min, job {job_id})', '', actual, 'actual from the job record', path=costs_path)
+    rec = paidjob.find(job_id=job_id) if costs_path is None else None
+    if rec: rec = paidjob.refresh(api, rec)      # the ACTUAL row, once, naming the video
+    else: log_cost(f'voice job {prefix} ACTUAL ({stage}, {hours * 60:.0f} min, job {job_id})', '', actual, 'actual from the job record', path=costs_path)
     into = pathlib.Path(into or f'/tmp/cu_takes/{prefix}')
     names = list(TARS) + [f'partial_{t}' for t in TARS]           # a job that timed out leaves a partial tar
     for name in names:
         try: tar = H.hf_hub_download(REPO, f'{prefix}/{name}', repo_type='dataset')
         except Exception: continue
         n = unpack(tar, into)
+        if rec and rec['state'] == 'open' and not name.startswith('partial_'): paidjob.done(rec)
         print(f'takes: {prefix}/{name} -> {into}/wav ({n} wav files){"  PARTIAL: the job did not finish every line" if name.startswith("partial_") else ""}')
         print(f'next: python pipeline/voice/pick_takes.py LINES.json PICK_DIR {into} [other take folders]   (the take folder, not its wav/ subfolder)')
         return actual, into
@@ -222,9 +228,11 @@ def main(argv):
     a.add_argument('--exag', default='0.65'); a.add_argument('--cfg', default='0.35'); a.add_argument('--round-jobs', type=int, default=None)
     a.add_argument('--status', default=''); a.add_argument('--hook-only', action='store_true'); a.add_argument('--settle', action='store_true')
     a.add_argument('--approval', default=''); a.add_argument('--what', default=''); a.add_argument('--fetch', default='')
-    a.add_argument('--into', default='')
+    a.add_argument('--into', default=''); a.add_argument('--again', action='store_true')
     o = a.parse_args(argv)
-    if o.settle: print('SETTLE: filled', settle(), 'actual cost(s) in', COSTS); return
+    if o.settle:
+        if paidjob.records(): paidjob.reconcile(hf().HfApi())
+        print('SETTLE: filled', settle(), 'actual cost(s) in', COSTS); return
     if o.fetch:
         if not o.prefix: sys.exit('usage: launch_job.py --fetch JOB_ID PREFIX')
         fetch(o.fetch, o.prefix, into=o.into or None); return
@@ -253,22 +261,27 @@ def main(argv):
     print('CONTRACT (contract_check.py --stage voice): ' + ('PASS' if not crc else f'{max(len(cfail), 1)} FAIL'))
     for l in cfail[:8]: print('  ' + l[:240])
     if crc and o.go: sys.exit('REFUSED: contract_check.py --stage voice has a FAIL, so nothing was uploaded and no job was started. Fix the lines or the script (python3 pipeline/qa/contract_check.py ' + str(video_dir) + ' --stage voice), then launch again.')
-    if not o.go: print('dry run: add --go to upload and launch' + ('' if not crc else ' (--go would be REFUSED: the contract check above fails)')); return
+    if not o.go: print('dry run: add --go to upload and launch' + ('' if not crc else ' (--go would be REFUSED: the contract check above fails)') + (f' ({paidjob.off_reason()})' if paidjob.off_reason() else '')); return
     H = hf(); api = H.HfApi(); get_token, hf_hub_download = H.get_token, H.hf_hub_download
     REF = HERE / 'fenrir_ref.wav'   # the channel voice's reference clip (in git since 13 Dec 2026; copies on Hugging Face)
     if not REF.exists():            # an old clone without it: fetch the copy the jobs use
         import shutil; shutil.copyfile(hf_hub_download(REPO, 'fenrir_ref.wav', repo_type='dataset'), REF)
     ref_sha = sha256(REF)
-    for src, dst in [(o.lines, f'{o.prefix}/lines.json'), (str(HERE / 'job_full.py'), f'{o.prefix}/job_full.py'), (str(REF), f'{o.prefix}/fenrir_ref.wav')]:
-        api.upload_file(path_or_fileobj=src, path_in_repo=dst, repo_id=REPO, repo_type='dataset', commit_message=f'{o.prefix} voice job input')
     env = {'VOICE_REPO': REPO, 'VOICE_PREFIX': o.prefix, 'EXAG': o.exag, 'CFG': o.cfg, 'REF_SHA256': ref_sha}
     if o.seeds: env['SEEDS'] = o.seeds
     if o.only: env['ONLY'] = str(o.only)
     cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {o.prefix}/job_full.py --repo-type dataset --local-dir /work && cd /work && python {o.prefix}/job_full.py']
-    job = api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=env, secrets={'HF_TOKEN': get_token()}, timeout=o.timeout)
-    log_cost(f"{o.what or 'voice job'} {video_dir.name} {o.prefix} ({n} lines x {takes} take, {FLAVOR}, timeout {o.timeout // 60} min, job {job.id}; worst case round ${c['worst_round']:.2f})", c['est'], '',
-             ('recorded approval: ' + o.approval) if o.approval else f'Claude (round worst case under ${LIMIT:g} and inside the budgets)')
-    print('job', job.id, f"; estimate logged in sessions/costs.csv; when it finishes: python pipeline/voice/launch_job.py --fetch {job.id} {o.prefix}")
+
+    def prepare(tag):
+        for src, dst in [(o.lines, f'{o.prefix}/lines.json'), (str(HERE / 'job_full.py'), f'{o.prefix}/job_full.py'), (str(REF), f'{o.prefix}/fenrir_ref.wav')]:
+            api.upload_file(path_or_fileobj=src, path_in_repo=dst, repo_id=REPO, repo_type='dataset', commit_message=f'{o.prefix} voice job input')
+
+    key = paidjob.key_of('voice', video_dir.name, env, sha256(o.lines), sha256(HERE / 'job_full.py'))
+    rec = paidjob.start(api, kind='voice', video=video_dir.name, key=key, items=[o.prefix], flavor=FLAVOR, price_h=PRICE_H, timeout=o.timeout, est=round(c['est'], 2),
+                        what=f"{o.what or 'voice job'} {video_dir.name} {o.prefix}, {n} lines x {takes} take, worst case round ${c['worst_round']:.2f}", approval=o.approval, again=o.again, block_done=True,
+                        approved_by=('recorded approval: ' + o.approval) if o.approval else f'Claude (round worst case under ${LIMIT:g} and inside the budgets)',
+                        prepare=prepare, create=lambda tag, labels: api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=env, secrets={'HF_TOKEN': get_token()}, timeout=o.timeout, labels=labels))
+    print('job', rec['job_id'], f"; estimate logged in sessions/costs.csv; when it finishes: python pipeline/voice/launch_job.py --fetch {rec['job_id']} {o.prefix}")
 
 
 if __name__ == '__main__':

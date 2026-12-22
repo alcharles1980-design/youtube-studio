@@ -50,33 +50,36 @@ def test_no_minute_tag_is_left_in_pipeline_or_scripts():
     bad = [str(f.relative_to(ROOT)) for base in ('pipeline', 'scripts') for f in (ROOT / base).rglob('*.py') if '%m%d%H%M' in f.read_text()]
     assert not bad, f'minute-stamped job tags collide: use jobids.new_tag ({bad})'
     for name in ('gpu_images.py', 'depth_motion.py'):
-        assert 'jobids.new_tag(' in (ROOT / 'pipeline/imagery' / name).read_text() and 'import' in (ROOT / 'pipeline/imagery' / name).read_text()
+        assert 'paidjob.start(' in (ROOT / 'pipeline/imagery' / name).read_text() + (ROOT / 'pipeline/imagery/gpu_images.py').read_text() and 'jobids.new_tag(' in (ROOT / 'pipeline/paidjob.py').read_text()
 
 def test_image_and_depth_rows_name_the_branch_and_video_in_use():
     # 22 Dec 2026: gpu_images.costs_row wrote 'video/spacex-filings-story' on every row, so another video's pictures counted as SpaceX spend
-    import csv, os, shutil, tempfile, _hfjob as hj, gpu_images as gi, depth_motion as dm
+    import csv, os, shutil, tempfile, types, _hfjob as hj, gpu_images as gi, depth_motion as dm, paidjob
     root = pathlib.Path(tempfile.mkdtemp()); v = root / 'content/2026-12-22-other-story'; (v / 'visuals/archive').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(); (root / 'sessions').mkdir()
     (v / 'visuals/image_notes.yaml').write_text('images: {p1a: {p: 1, note: "a crane"}}\n'); (v / 'visuals/archive/a.jpg').write_bytes(b'x')
     def fetch(tag, dest):
         out = pathlib.Path(dest) / 'out'
-        for d in ('img', 'depth'): (out / d).mkdir(parents=True, exist_ok=True)
+        for d, ext in (('img', 'jpg'), ('depth', 'png')): (out / d).mkdir(parents=True, exist_ok=True); (out / d / f'p1a.{ext}').write_bytes(b'x')
         return out
     ids = iter(['6b286b481ba84414f2881673', '6b28876bb24e6835cb5cc832'])
-    fake = dict(launch=lambda *a, **k: next(ids), wait=lambda *a, **k: 'COMPLETED', minutes=lambda j: ('COMPLETED', 2.0), fetch=fetch)
-    old = {k: getattr(hj, k) for k in fake}; old_root, old_dm_root, old_env = gi.ROOT, dm.ROOT, os.environ.get('YS_COST_BRANCH')
+    api = types.SimpleNamespace(list_jobs=lambda **k: [], inspect_job=lambda job_id: types.SimpleNamespace(status=types.SimpleNamespace(stage='COMPLETED'), durations=types.SimpleNamespace(running_secs=120)))
+    fake = dict(api=api, upload=lambda *a, **k: None, create=lambda *a, **k: types.SimpleNamespace(id=next(ids)), wait=lambda *a, **k: 'COMPLETED', fetch=fetch)
+    old = {k: getattr(hj, k) for k in fake}; roots = (gi.ROOT, paidjob.ROOT); old_fns = (paidjob.state_dir, paidjob.guard, paidjob.off_reason); old_env = os.environ.get('YS_COST_BRANCH')
     left = lambda: set((ROOT / 'WORK').glob('gpu_otherstory*')); before = left()
     try:
         for k, f in fake.items(): setattr(hj, k, f)
-        gi.ROOT = dm.ROOT = root; os.environ['YS_COST_BRANCH'] = 'fix/some-branch'
+        (root / 'runs').mkdir()
+        gi.ROOT = paidjob.ROOT = root; paidjob.state_dir = lambda: root / 'runs'; paidjob.guard = lambda *a, **k: 'money (not this test)'; paidjob.off_reason = lambda: None      # money and the switch: tests/test_paid_jobs.py
+        os.environ['YS_COST_BRANCH'] = 'fix/some-branch'
         gi.main(['run', str(v), '--jobs', '1']); dm.depth_job(v, ['visuals/archive/a.jpg'])
-        rows = list(csv.reader(open(root / 'sessions/costs.csv')))
+        rows = list(csv.reader(open(root / 'sessions/costs.csv')))[1:]
         assert len(rows) == 4 and {r[1] for r in rows} == {'fix/some-branch'}, [r[1] for r in rows]
         keys = ['utc', 'branch', 'project', 'service', 'what', 'est_usd', 'actual_usd', 'approved_by']; d = [dict(zip(keys, r)) for r in rows]
         assert left() == before, f'the test left folders in the real WORK/: {sorted(p.name for p in left() - before)}'
         assert len(S.detail(video=v.name, rows=d)) == 2 and not S.detail(video='2026-12-17-spacex-filings-story', rows=d), [r[4] for r in rows]
     finally:
         for k, f in old.items(): setattr(hj, k, f)
-        gi.ROOT, dm.ROOT = old_root, old_dm_root
+        gi.ROOT, paidjob.ROOT = roots; paidjob.state_dir, paidjob.guard, paidjob.off_reason = old_fns
         if old_env is None: os.environ.pop('YS_COST_BRANCH', None)
         else: os.environ['YS_COST_BRANCH'] = old_env
         shutil.rmtree(root, ignore_errors=True)
