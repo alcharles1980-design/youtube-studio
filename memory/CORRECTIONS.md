@@ -76,6 +76,7 @@ way a new line reaches part 1.
 
 - 2026-12-21 · Tesseract OCR for the anti-hallucination image check (02:44 ET) · flaw NEW · "Yes to tesseract"
 - 2026-12-20 · SpaceX v4 R18 trial preview and spend question · flaw NEW · "I like this look, it's much better and yes you can spend more and keep the rocket motif"
+- 2026-12-21 · Hugging Face build and speed-up: keep going, agreed order (21:27 ET) · flaw NEW · "Yes and keep going and working round the clock to get this perfectly set up and working so all new videos and content projects can be delivered as quickly as possible at the highest quality" · source: memory/DECISIONS.md line 128
 
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_

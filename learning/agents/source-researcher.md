@@ -7,3 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i195 NEW -> NEW. `contract_check.py` should accept a `says_planned` field and check its words once the script... -> no check yet
 - i197 NEW -> NEW. contract_check could flag a `kind: own` calc that holds a typed number of... -> no check yet
 - i258 PL151 -> Real subjects all generated; no archive picture or licence row -> no check yet
+- i421 PL217 -> check: test:tests/test_quote_ground.py
+- i422 PL218 -> check: test:tests/test_xbrl_match.py
+- i423 PL219 -> check: test:tests/test_evidence_check.py
