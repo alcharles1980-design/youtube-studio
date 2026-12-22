@@ -5,7 +5,7 @@
   python3 pipeline/imagery/media_sync.py fetch content/<folder>     download every manifest file missing (or with a wrong sha256) into its local folder; build.py and pictures_pack call this first
   python3 pipeline/imagery/media_sync.py check content/<folder>     exit 1 when a manifest file is missing locally and not fetchable
 
-What is synced: files named by visuals/image_notes.yaml (visuals/backgrounds/<id>.jpg), visuals/depth/*.png and visuals/archive/*.jpg. Store: private dataset Greattests/youtube-studio-media, path
+What is synced: files named by visuals/image_notes.yaml (visuals/backgrounds/<id>.jpg), visuals/depth/*.png, visuals/archive/*.jpg and every other file the video loads (pipeline/qa/media_listed.py). Store: private dataset Greattests/youtube-studio-media, path
 videos/<folder name>/visuals/<kind>/<file>. The manifest (small, committed) lists path, sha256, size, hf_path and a `source` pointer (visuals/sources.yaml for archive items; visuals/jobs.yaml + image_notes.yaml for GPU images and depth maps).
 The local folders are git-ignored (the video's .gitignore): never `git add` a picture. The token is read by huggingface_hub and never printed."""
 import hashlib, json, pathlib, sys
@@ -26,6 +26,14 @@ def wanted(video):
         if f.exists(): out.append(('backgrounds', f))
     for kind, pat in (('depth', '*.png'), ('archive', '*.jpg')):
         out += [(kind, f) for f in sorted((v / kind).glob(pat))] if (v / kind).is_dir() else []
+    # (21 Dec 2026) and every file the pages or drawing code load (pipeline/qa/media_listed.py): scene pictures not named in image_notes.yaml were never uploaded
+    if (v / 'spec.py').exists():
+        import subprocess
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'qa')); import media_listed
+        g = subprocess.run(['git', 'ls-files', '-z', '--', 'visuals'], cwd=video, capture_output=True, text=True)
+        tracked = set(g.stdout.split('\0')) if g.returncode == 0 else set()
+        seen = {f for _, f in out}
+        out += [(f.parent.name, f) for f in (video / r for r in media_listed.used(video) if r not in tracked) if f.exists() and f not in seen and f.resolve() not in seen]
     return out
 
 

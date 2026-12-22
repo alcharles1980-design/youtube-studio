@@ -75,6 +75,7 @@ with tempfile.TemporaryDirectory() as t:
     ok = pp.frame_into_map(t / 'zz-2099-test-pics', t / 'work', t / 'out'); m = (t / 'out/map.md').read_text().split('\n')
     expect(ok is False and m[3].startswith('FRAME FAIL') and m[0] == 'MAP' and m[1] == 'PACE PASS', f'pack FRAME line: {m[:5]}')
     expect((t / 'out/frame_fill.txt').read_text().split('\n')[0] == 'video: 2099-test', 'frame_fill.txt header')
+    n = ff.run('x', t / 'out')[2]; expect(n == 1, f'the pack folder alone must hold its stills when --work is elsewhere (precheck reads the pack): {n}')
 # 11. PANEL-FILL (21 Dec 2026, pictures review r13 finding 7): a big white document panel with its words in one corner is a FAIL; the same panel with words across it passes
 def white_panel(words_h):
     im = scene(); d = ImageDraw.Draw(im); d.rectangle((260, 180, 1660, 900), fill=(255, 255, 255), outline=(18, 18, 18), width=7)
