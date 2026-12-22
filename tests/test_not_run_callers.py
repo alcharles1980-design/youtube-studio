@@ -22,6 +22,30 @@ def test_the_holders_own_checks_pass_the_disk_floor():
     finally: shutil.rmtree(d, ignore_errors=True)
 
 
+def test_the_holders_children_still_stop_on_a_nearly_full_disk():
+    d = pathlib.Path(tempfile.mkdtemp()); env = {**{k: v for k, v in os.environ.items() if not k.startswith('YS_HEAVY')}, 'YS_HEAVY_LOCK': str(d / 'lock')}
+    try:
+        for free, want in ((1.0, 3), (2.0, 0)):
+            low = f'import sys; sys.path.insert(0, {str(ENGINE)!r}); import heavylock; heavylock.diskcheck.free_gb = lambda p: {free}; heavylock.acquire("shoot"); print("ran")'
+            holder = f'import sys, subprocess; sys.path.insert(0, {str(ENGINE)!r}); import heavylock; heavylock.acquire("a render", min_gb=0); sys.exit(subprocess.run([sys.executable, "-c", {low!r}]).returncode)'
+            r = subprocess.run([sys.executable, '-c', holder], env=env, capture_output=True, text=True, timeout=60)
+            assert r.returncode == want, f'{free} GB free: exit {r.returncode}: {r.stdout}{r.stderr}'
+            assert ('disk nearly full mid-job' in r.stderr and 'ran' not in r.stdout) if want else 'ran' in r.stdout, r.stdout + r.stderr
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+
+def test_a_reused_pid_is_not_the_holder():
+    import heavylock
+    keep = os.environ.pop('YS_HEAVY_HELD', None)
+    try:
+        for pid in (os.getpid(), os.getppid()):
+            start = heavylock.stat_of(pid)[2]; rec = dict(pid=pid, start=start, boot=heavylock.boot_id(), name='x')
+            assert heavylock.ours(rec) and not heavylock.ours(dict(rec, start=start - 1)), f'pid {pid} with another start time passed as the holder'
+        assert 'never set it by hand' in heavylock.__doc__
+    finally:
+        if keep is not None: os.environ['YS_HEAVY_HELD'] = keep
+
+
 def test_pictures_pack_and_the_render_gate_say_not_run():
     import pictures_pack as pp, pace_probe, contract_check as cc
     d = pathlib.Path(tempfile.mkdtemp()); (d / 'work').mkdir(); (d / 'out').mkdir(); (d / 'work/probe_5fps.mp4').write_bytes(b'x'); (d / 'out/map.md').write_text('# map\n')

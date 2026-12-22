@@ -5,7 +5,8 @@ One lock for every checkout and worktree: /tmp/ys-heavy.lock (YS_HEAVY_LOCK chan
 reused pid is stale and cleared, unless a process started under it still runs. The holder's own children pass (YS_HEAVY_HELD, or the holder is an ancestor). A second job refuses, or waits YS_HEAVY_WAIT seconds.
 Used by: render_video.py, prefilm.py, chunks.py, shoot.py, pictures_pack.py, voice assemble, final_check, text_fit, the ffmpeg tools (pace, opening, motion, review pack, export, preview),
 review.py stills, failfirst.py (slow tests), tests/test_cloud_states.py (full) and every file that calls run_job (tests/test_heavy_wiring.py and test_heavy_lock.py check that). check_repo takes none.
-The 6 GB floor is checked when a job starts; what the holder starts itself is not checked again.
+The 6 GB floor is checked when a job starts; what the holder starts itself only meets a hard floor of 1.5 GB (diskcheck.MID_JOB_GB; exit 3 = not run).
+YS_HEAVY_HELD is set by this module only, for the holder's own children: never set it by hand, it would start a second heavy job beside the first.
   python3 pipeline/render/engine/heavylock.py show
   from heavylock: acquire(name) (released at exit)   |   with held(name): ..."""
 import atexit, contextlib, fcntl, json, os, pathlib, sys, time
@@ -69,8 +70,8 @@ def ours(rec):
     if os.environ.get(ENV) == token(rec): return True
     p = os.getpid()
     while p > 1:
-        if p == rec['pid']: return True
         s = stat_of(p)
+        if p == rec['pid']: return bool(s) and s[2] == rec['start']      # the same process, not a new one on a reused pid
         if not s: return False
         p = s[1]
     return False
@@ -119,16 +120,24 @@ def floor(name, min_gb):
         if g < min_gb: sys.exit(f'HEAVY LOCK: {name}: not started: {g:.1f} GB free on the disk of {d}, under {min_gb:g} GB; free disk first (dry run: python3 scripts/media_prune.py clean)')
 
 
+def hard_floor(name, hard_gb):
+    for d in (HERE, pathlib.Path('/tmp')):
+        g = diskcheck.free_gb(d)
+        if g < hard_gb:
+            print(f'HEAVY LOCK: {name}: not run: disk nearly full mid-job: {g:.1f} GB free on the disk of {d}, under {hard_gb:g} GB; free disk, then run it again', file=sys.stderr, flush=True); sys.exit(3)
+
+
 def acquire(name, min_gb=diskcheck.MIN_FREE_GB, release_at_exit=True):
     rec = read()
-    if not (rec and not stale(rec) and ours(rec)): floor(name, min_gb)      # the holder passed the floor when it started: its own checks are not refused half way (review 4 N1)
+    if not (rec and not stale(rec) and ours(rec)): floor(name, min_gb)
+    else: hard_floor(name, min(min_gb, diskcheck.MID_JOB_GB))      # the holder passed the 6 GB floor when it started: its own checks are not refused half way (review 4 N1), only when the disk is nearly full
     end = time.time() + float(os.environ.get('YS_HEAVY_WAIT') or 0)
     while True:
         ok, rec = _take(name)
         if ok: break
         if time.time() >= end:
             sys.exit(f"HEAVY LOCK: {name}: not started: another heavy job is running on this machine ({rec['name']}, pid {rec['pid']}, since {rec.get('since', '?')}). "
-                     f'Wait for it to finish (or set YS_HEAVY_WAIT=<seconds>); never remove {path()} while that pid lives.')
+                     f'Wait for it to finish (or set YS_HEAVY_WAIT=<seconds>); never remove {path()} while that pid lives, and never set {ENV} by hand.')
         time.sleep(2)
     if rec:
         os.environ[ENV] = token(rec)

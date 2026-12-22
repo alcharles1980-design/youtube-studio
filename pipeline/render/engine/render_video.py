@@ -55,7 +55,7 @@ if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud,
 if _path == 'cloud' and os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': sys.exit('RENDER: cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); use --path local (the default)')
 if _path == 'cloud' and ('--chunks' not in sys.argv or DRAFT): sys.exit('RENDER: --path cloud films the body chunks: use it with --chunks and not with --draft')
 heavylock.acquire(f'render_video {video.name}')      # Q12: one heavy job on the machine at a time, released at exit
-diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
+diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before anything is written in WORK (the heavy lock, taken above, checks the floor too)
 work.mkdir(parents=True, exist_ok=True)
 render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not
 if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own cache; the 1080p chunks, hook film and page are never touched
