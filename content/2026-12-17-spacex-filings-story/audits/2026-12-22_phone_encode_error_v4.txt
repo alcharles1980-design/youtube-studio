@@ -1,0 +1,6 @@
+Stderr of the second phone encode (/tmp/phone.log, created 21 Dec 22:27:18 ET, last write 22:38:39 ET; quoted log output):
+[NULL @ 0x55f2ce1af080] Invalid NAL unit size (196461 > 31360).
+[NULL @ 0x55f2ce1af080] missing picture in access unit with size 31364
+[h264 @ 0x55f2ce30aa00] Invalid NAL unit size (196461 > 31360).
+[h264 @ 0x55f2ce30aa00] Error splitting the input into NAL units.
+[vist#0:0/h264 @ 0x55f2ce306340] Decoding error: Invalid data found when processing input
