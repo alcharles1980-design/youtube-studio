@@ -11,7 +11,7 @@ A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does 
   agents.py lead [ID] [--check]     the one orchestrator lease (exit 3 = someone else holds it)
   agents.py report ID FILE          agents.py evidence [ID] | --cite FILE
   agents.py reviewed BRANCH REPORT COMMIT
-  agents.py ship-acquire BRANCH PID | ship-phase BRANCH PHASE | ship-release BRANCH | ship-release --force "why" | ship-review BRANCH [--no-review-check "why"]
+  agents.py ship-acquire BRANCH PID | ship-phase BRANCH PHASE | ship-release BRANCH PID | ship-release --force "why" | ship-review BRANCH [--no-review-check "why"]
   agents.py hook-commit             (.githooks/pre-commit)
 
 Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
@@ -79,7 +79,7 @@ def registry(write=True):
 def log(event, **kw):
     d = store(); os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'log.jsonl'), 'a') as f:
-        f.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'event': event, 'by': os.environ.get('AGENT_ID', ''), **kw}) + '\n')
+        f.write(json.dumps({'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'event': event, 'by': whoami(), **kw}) + '\n')
 
 
 def fresh(row):
@@ -114,8 +114,32 @@ def is_sub_agent(row):
     return bool(row) and (row['role'] != 'orchestrator' or bool(row['parent']))
 
 
+def builders(reg):
+    """The writer sub-agents not yet closed (stale ones too)."""
+    return [(i, a) for i, a in reg['agents'].items() if not a.get('done') and not a['read_only'] and is_sub_agent(a)]
+
+
+def builder_behind(reg, name):
+    """-> the builder whose folder's chat id `name` is, or None. Such an id is NOT a chat: it is what that builder's `whoami` says."""
+    return next((i for i, a in builders(reg) if chat_id(a['worktree']) == name), None)
+
+
+def builder_here(reg):
+    """-> the builder whose folder we are standing in, or None."""
+    top = toplevel()
+    return next((i for i, a in builders(reg) if a['worktree'] == top), None)
+
+
+def as_sub_agent(reg, name):
+    """-> why `name` counts as a sub-agent (a registered one, or the chat id of a builder's folder), or ''."""
+    if is_sub_agent(reg['agents'].get(name)): return f'{name} is a sub-agent'
+    b = builder_behind(reg, name)
+    return f'{name} is the folder id of the builder {b}, so it is that sub-agent, not a chat' if b else ''
+
+
 def may_act(reg, who):
     """May `who` (not a registered row) commit or ship here while agents are live: the lease holder, or the chat of this folder."""
+    if builder_behind(reg, who): return False
     l = live_lead(reg)
     return bool(l and who == l['id']) or who == chat_id()
 
@@ -193,13 +217,18 @@ def cmd_register(a):
     paths = [norm(p) for p in a.area or []]
     if a.read_only and paths: raise Refused('a read-only agent holds no paths')
     with registry() as reg:
-        if is_sub_agent(reg['agents'].get(by)): raise Refused(f'{by} is a sub-agent: sub-agents start and register nobody')
+        why = as_sub_agent(reg, by or whoami())
+        if why: raise Refused(f'{why}: sub-agents start and register nobody')
+        if not a.read_only and (a.role != 'orchestrator' or a.parent):
+            lead = live_lead(reg)
+            if (lead and lead['worktree'] == wt) or (whoami() == chat_id() and toplevel() == wt):
+                raise Refused(f'a writer needs a folder of its own, not the one the chat or orchestrator works in: {wt}  (scripts/worktree.sh new <branch>)')
         old = reg['agents'].get(a.id)
         if (old and not old.get('done') and fresh(old)) or (reg['lead'] and reg['lead']['id'] == a.id):
             raise Refused(f'{a.id} is already in use (heartbeat it, or  agents.py done {a.id})')
         why = clashes(reg, a.id, None if a.read_only else wt, paths)
         if why: raise Refused(why)
-        row = {'role': a.role, 'parent': a.parent or '', 'by': by, 'worktree': wt, 'branch': a.branch or git('branch', '--show-current', cwd=wt),
+        row = {'role': a.role, 'parent': a.parent or '', 'by': by or whoami(), 'worktree': wt, 'branch': a.branch or git('branch', '--show-current', cwd=wt),
                'paths': paths, 'read_only': a.read_only, 'started': time.time(), 'reports': old['reports'] if old else []}
         beat(row); reg['agents'][a.id] = row
     print(f'registered {a.id} ({a.role}) in {wt}' + (' read-only' if a.read_only else ''))
@@ -220,15 +249,28 @@ def cmd_done(a):
     me = whoami()
     if a.force is not None and len(a.force.split()) < 3: raise Refused('--force needs the reason in words')
     with registry() as reg:
+        sub = as_sub_agent(reg, me)
+        if sub and a.force is not None: raise Refused(f'{sub}: a sub-agent never forces anything closed')
         hit = False
-        if reg['lead'] and reg['lead']['id'] == a.id:
-            if me != a.id and live_lead(reg):
+        l = reg['lead']
+        if l and l['id'] == a.id:
+            if (me != a.id or (sub and me not in reg['agents'])) and live_lead(reg):
+                if sub: raise Refused(f'{sub}: it cannot close the orchestrator lease')
                 if a.force is None: raise Refused(f'done frees only your own lease: you are {me}, the holder is {a.id}. If that chat or job has really ended: --force "why"')
                 log('lead-forced', holder=a.id, reason=a.force)
             reg['lead'] = None; hit = True
         row = reg['agents'].get(a.id)
-        if row: row['done'] = time.time(); row['paths'] = []; hit = True
-        if not hit: raise Refused(f'{a.id} is not registered')
+        if row:
+            # its own entry; or whoever started it, or the orchestrator
+            owner = me == a.id or (not sub and (me in (row['parent'], row.get('by')) or (live_lead(reg) is not None and me == l['id'])))
+            if not owner and not row.get('done'):
+                if sub: raise Refused(f'{sub}: it closes only itself')
+                if a.force is None: raise Refused(f'{a.id} was not started by {me}: to close it anyway, --force "why"')
+                log('done-forced', agent=a.id, reason=a.force)
+            row['done'] = time.time(); row['paths'] = []; hit = True
+        if not hit:
+            if a.id != me: raise Refused(f'{a.id} is not registered')
+            print(f'{a.id}: nothing held'); return
     print(f'{a.id}: done, leases released')
 
 
@@ -283,9 +325,13 @@ def cmd_lead(a):
     with registry(write=not a.check) as reg:
         if not a.check:
             if who == 'main': raise Refused('"main" is not a name any more: every chat has its own (agents.py whoami); plain  agents.py lead  uses it')
-            for name in (who, os.environ.get('AGENT_ID', '')):
-                if is_sub_agent(reg['agents'].get(name)): raise Refused(f'{name} is a sub-agent: only a chat, or a job registered as orchestrator with no parent, leads')
+            for name in (who, caller):
+                why = as_sub_agent(reg, name)
+                if why: raise Refused(f'{why}: only a chat, or a job registered as orchestrator with no parent, leads')
         l = live_lead(reg)
+        # a new lead is never taken from inside a builder's folder, under any name
+        if not a.check and not (l and l['id'] == who) and builder_here(reg):
+            raise Refused(f'this folder belongs to the builder {builder_here(reg)}: only a chat or a job takes the lead, from its own folder (close the builder first: agents.py done)')
         if l and l['id'] != who:
             raise Refused(f'the orchestrator lease is held by {l["id"]} (from {l["worktree"]}): do not write to the repo; report only.', 3)
         if not a.check:
@@ -348,17 +394,23 @@ def cmd_reviewed(a):
     verdicts = [m.group(0).rstrip() for m in re.finditer(r'(?im)^[ \t#>*_-]*verdict[ \t*_]*:.*$', text)]
     if not verdicts or any(v != 'Verdict: PASS' for v in verdicts):
         raise Refused('the report needs the exact line  "Verdict: PASS"  (nothing else on it), and no other verdict line')
+    if 'FIX FIRST' in text or any(int(n) for n in re.findall(r'(?i)REAL findings[ \t*_]*:[ \t*_]*(\d+)', text)):
+        raise Refused('the report also says FIX FIRST or counts REAL findings above 0, so it is not a clean PASS')
     if commit[:7] not in text: raise Refused(f'the report does not name the commit it reviewed ({commit[:8]})')
     with registry(write=False) as reg: pass
-    if not who and live_agents(reg): raise Refused(f'agents are running, so say who you are. {say_who(reg)}Or the reviewer\'s own id.')
     row = reg['agents'].get(who)
+    why = as_sub_agent(reg, who) if not row else ''
+    if not who and builder_here(reg): why = f'this folder belongs to the builder {builder_here(reg)}'
+    if why: raise Refused(f'{why}: nobody records a review of their own work')
+    if not who and live_agents(reg): raise Refused(f'agents are running, so say who you are. {say_who(reg)}Or the reviewer\'s own id.')
     if row:
         if is_sub_agent(row) and ('review' not in row['role'].lower() or not row['read_only']):
             raise Refused(f'{who} is not a read-only reviewer: nobody records a review of their own work')
         for name in (row['parent'], row.get('by', '')):
-            boss = reg['agents'].get(name)
+            starter = builder_behind(reg, name) or name
+            boss = reg['agents'].get(starter)
             if is_sub_agent(boss) and 'review' not in boss['role'].lower():
-                raise Refused(f'{who} was started by {name} ({boss["role"]}): that is a review of its starter\'s own work')
+                raise Refused(f'{who} was started by {starter} ({boss["role"]}): that is a review of its starter\'s own work')
     elif who and live_agents(reg) and not may_act(reg, who): raise Refused(f'{who} is not registered and is not this chat: nobody records a review of their own work')
     with registry(write=False):
         all_ = read_json(reviews_path(), {})
@@ -437,7 +489,9 @@ def cmd_ship_acquire(a):
         # A lead alone stops no ordinary (unnamed) ship: the ship lock below does that. It does stop another NAMED actor.
         l, busy, row = live_lead(reg), live_agents(reg), reg['agents'].get(who)
         why = ''
-        if is_sub_agent(row): why = f'{who} is a sub-agent, and a sub-agent never ships'
+        sub = as_sub_agent(reg, who) if who else ''
+        if not who and builder_here(reg): sub = f'this folder belongs to the builder {builder_here(reg)}'
+        if sub: why = f'{sub}, and a sub-agent never ships'
         elif who and l and who != l['id']: why = f'the orchestrator lease is held by {l["id"]}'
         elif busy and not who: why = 'agents are running and you are unnamed (AGENT_ID not set)'
         elif busy and not may_act(reg, who): why = f'{who} is neither the orchestrator nor the chat of this folder'
@@ -478,7 +532,9 @@ def cmd_ship_release(a):
             running = bool(lk) and alive(lk)
             log('ship-lock-forced', lock=lk, still_running=running, reason=a.force)
             if running: print(f'ship: the ship of {lk["branch"]} (pid {lk["pid"]}) looks alive; it will stop before merging. Stop it too if it is yours.', file=sys.stderr)
-        elif not lk or lk['branch'] != a.branch: return
+        else:
+            if a.pid is None: raise Refused('ship-release needs the ship\'s BRANCH and PID (or --force "why")')
+            if not lk or lk['branch'] != a.branch or lk['pid'] != a.pid or lk.get('pstart') != pid_start(a.pid): return      # not this run's lock
         if os.path.exists(ship_path()): os.remove(ship_path())
 
 
@@ -490,6 +546,8 @@ def cmd_hook_commit(a):
     with registry() as reg:
         live, lead = live_agents(reg), live_lead(reg)
         row = reg['agents'].get(who)
+        behind = builder_behind(reg, who) if who and not row else None
+        if behind: raise Refused(f'{who} is the folder id of the builder {behind}: a sub-agent commits under its own id (AGENT_ID={behind})')
         if lead and who == lead['id']:
             beat(lead)
             return
@@ -539,7 +597,7 @@ def main(argv=None):
     add('ship-acquire', cmd_ship_acquire, A('branch'), A('pid', type=int))
     add('ship-phase', cmd_ship_phase, A('branch'), A('phase'))
     add('ship-holds', cmd_ship_holds, A('branch'), A('pid', type=int))
-    add('ship-release', cmd_ship_release, A('branch', nargs='?'), A('--force'))
+    add('ship-release', cmd_ship_release, A('branch', nargs='?'), A('pid', nargs='?', type=int), A('--force'))
     add('hook-commit', cmd_hook_commit)
     a = ap.parse_args(argv)
     try: a.fn(a)

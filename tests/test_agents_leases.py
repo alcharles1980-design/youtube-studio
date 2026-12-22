@@ -16,7 +16,7 @@ def sh(cwd, *cmd, env=None):
 
 class Box:
     def __init__(self):
-        self.td = pathlib.Path(tempfile.mkdtemp()).resolve()
+        self.td = pathlib.Path(tempfile.mkdtemp(prefix='al-')).resolve()
         self.main = self.td / 'main'
         (self.main / 'scripts').mkdir(parents=True); (self.main / '.githooks').mkdir()
         for f in ('pre-commit', 'secret_patterns.sh', 'secret_patterns.py', 'secret-patterns.txt'):
@@ -269,6 +269,60 @@ def test_check_command(b):
     ok_(b.agents('check'))
     shutil.rmtree(b.wa)
     no_(b.agents('check'), 'b1', 'worktree')
+
+# ---- review 2 of 7015b5eb: a builder under its own folder's chat id ----
+def setup_bob(b):
+    chat = b.chat(b.main)
+    ok_(b.agents('lead'))
+    ok_(b.agents('register', 'bob', '--role', 'builder', '--parent', chat, '--worktree', str(b.wa), '--area', 'code/a.txt'))
+    return chat, b.chat(b.wa)
+
+def test_repro1_a_builders_folder_id_records_no_review(b):
+    chat, fake = setup_bob(b)
+    ok_(b.commit(b.wa, 'code/a.txt', agent='bob'))
+    sha = sh(b.wa, 'git', 'rev-parse', 'HEAD').stdout.strip()
+    rep = b.td / 'own.md'; rep.write_text(f'Review of {sha[:8]}\nVerdict: PASS\n')
+    for env in ({'AGENT_ID': fake}, {}):
+        r = b.agents('reviewed', 'wa', str(rep), sha, cwd=b.wa, **env); no_(r, 'bob', msg=str(env))
+    b.age('bob')
+    no_(b.agents('reviewed', 'wa', str(rep), sha, cwd=b.wa, AGENT_ID=fake), 'bob', msg='a stale builder is still a builder')
+    no_(b.agents('reviewed', 'wa', str(rep), sha, cwd=b.wa), 'bob', msg='stale and unnamed')
+
+def test_repro2_a_builders_folder_id_never_takes_the_lead(b):
+    chat, fake = setup_bob(b)
+    no_(b.agents('done', chat, '--force', 'three words here', cwd=b.wa), 'sub-agent', msg='forcing the real lead away')
+    no_(b.agents('done', chat, '--force', 'three words here', cwd=b.wa, AGENT_ID='bob'), 'sub-agent')
+    b.age(chat)                                                  # the real lead goes stale
+    for args, env in ((('lead',), {}), (('lead',), {'AGENT_ID': fake}), (('lead', 'some-job'), {}), (('lead', fake), {})):
+        no_(b.agents(*args, cwd=b.wa, **env), 'bob', msg=f'{args} {env}')
+    no_(b.commit(b.wa, 'code/b.txt', agent=fake), 'bob')
+    no_(b.commit(b.main, 'code/b.txt', agent=fake), 'bob')
+    ok_(b.agents('lead'), 'the real chat takes its lead back')
+    ok_(b.agents('done', 'bob')); ok_(b.agents('done', chat))
+    ok_(b.agents('lead', cwd=b.wa), 'once the builder is closed, the folder is an ordinary chat folder again')
+
+def test_a_writer_never_shares_the_chats_folder(b):
+    no_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.main)), 'its own')
+    ok_(b.agents('lead', cwd=b.wa))
+    no_(b.agents('register', 'b1', '--role', 'builder', '--worktree', str(b.wa)), 'its own')
+    ok_(b.agents('register', 'r1', '--role', 'reviewer', '--read-only', '--worktree', str(b.wa)))
+
+def test_a_builder_registers_nobody_under_its_folder_id(b):
+    setup_bob(b)
+    no_(b.agents('register', 'rev', '--role', 'reviewer', '--read-only', cwd=b.wa), 'sub-agent')
+
+def test_done_of_another_agent_needs_force_and_is_logged(b):
+    chat, fake = setup_bob(b)
+    ok_(b.agents('register', 'amy', '--role', 'builder', '--parent', chat, '--worktree', str(b.wb)))
+    no_(b.agents('done', 'amy', AGENT_ID='bob'), 'sub-agent', msg='a sibling')
+    no_(b.agents('done', 'amy', '--force', 'three words here', AGENT_ID='bob'), 'sub-agent')
+    no_(b.agents('done', 'amy', cwd=b.wa), 'sub-agent', msg='a sibling under its folder id')
+    b.age(chat); other = b.td / 'wc'; sh(b.main, 'git', 'worktree', 'add', '-q', '-b', 'wc', str(other))
+    no_(b.agents('done', 'amy', cwd=other), '--force', msg='a chat that did not start it')
+    ok_(b.agents('done', 'amy', '--force', 'that builder has ended', cwd=other))
+    assert 'that builder has ended' in (b.main / '.git/agents/log.jsonl').read_text()
+    ok_(b.agents('done', 'bob', AGENT_ID='bob'), 'itself')
+    ok_(b.agents('done', b.chat(other), cwd=other), 'closing your own id when you hold nothing is fine')
 
 if __name__ == '__main__':
     bad = 0

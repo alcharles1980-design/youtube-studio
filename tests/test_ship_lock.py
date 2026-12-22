@@ -17,7 +17,7 @@ def sh(cwd, *cmd, env=None):
 
 class Box:
     def __init__(self):
-        self.td = pathlib.Path(tempfile.mkdtemp()).resolve()
+        self.td = pathlib.Path(tempfile.mkdtemp(prefix='al-')).resolve()
         self.work, bare, self.marker = self.td / 'work', self.td / 'origin.git', self.td / 'marker'
         sh(self.td, 'git', 'init', '-q', '--bare', str(bare))
         (self.work / 'scripts').mkdir(parents=True)
@@ -45,6 +45,11 @@ class Box:
         p = self.td / name
         p.write_text(f'# Review of {(sha or self.g("rev-parse", "HEAD"))[:8]}\n\nVerdict: {verdict}\n')
         return str(p)
+
+    def folder(self, name):
+        d = self.td / name
+        if not d.exists(): self.g('worktree', 'add', '-q', '--detach', str(d))
+        return d
 
     def chat(self):
         return self.agents('whoami').stdout.strip() or 'main-unknown'
@@ -101,7 +106,7 @@ def test_reviewed_refuses_bad_records(b):
             (b.report('PASS', sha, 'r3.md'), 'f' * 40, 'no commit', {})):
         r = b.agents('reviewed', 'feat/x', rep, c, **env)
         assert r.returncode != 0 and needle in r.stdout + r.stderr, (needle, r.stdout, r.stderr)
-    b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work))
+    b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.folder('bld')))
     r = b.agents('reviewed', 'feat/x', b.report(sha=sha), sha, AGENT_ID='bld')
     assert r.returncode != 0 and 'own work' in r.stderr, (r.stdout, r.stderr)
 
@@ -115,7 +120,7 @@ def test_record_pages_written_after_a_review_do_not_void_it(b):
 
 def test_recording_a_review_needs_a_name_while_agents_run(b):
     sha = b.g('rev-parse', 'HEAD')
-    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work)).returncode == 0
+    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.folder('bld'))).returncode == 0
     r = b.agents('reviewed', 'feat/x', b.report(sha=sha), sha)
     assert r.returncode != 0 and 'AGENT_ID' in r.stderr, (r.stdout, r.stderr)
     assert b.agents('reviewed', 'feat/x', b.report(sha=sha), sha, AGENT_ID=b.chat()).returncode == 0
@@ -191,7 +196,7 @@ def test_two_real_ships_at_once(b):
 
 def test_only_the_orchestrator_ships(b):
     b.reviewed()
-    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work)).returncode == 0
+    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.folder('bld'))).returncode == 0
     refused(b, b.ship(), 'AGENT_ID')
     refused(b, b.ship(AGENT_ID='bld'), 'bld')
     passed_gate(b, b.ship(AGENT_ID=b.chat()))
@@ -242,7 +247,7 @@ def test_the_verdict_line_must_be_exact(b):
 
 def test_a_reviewer_started_by_the_builder_does_not_count(b):
     sha = b.g('rev-parse', 'HEAD')
-    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.work)).returncode == 0
+    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(b.folder('bld'))).returncode == 0
     for extra in (('--parent', 'bld'), ()):
         rid = 'rev' + str(len(extra))
         r = b.agents('register', rid, '--role', 'reviewer', '--read-only', *extra, AGENT_ID='' if extra else 'bld')
@@ -264,6 +269,38 @@ def test_a_new_full_ship_does_not_inherit_an_old_phase(b):
     hold(b, 'feat/x', dead.pid, phase='pushed')
     assert b.agents('ship-acquire', 'feat/x', str(dead.pid)).returncode == 0
     assert json.loads(b.lockfile().read_text())['phase'] == ''
+
+# ---- review 2 of 7015b5eb ----
+def test_a_builders_folder_id_never_ships(b):
+    b.reviewed(); d = b.folder('bobf')
+    b.g('-C', str(d), 'switch', '-q', '-c', 'feat/y')
+    assert b.agents('register', 'bob', '--role', 'builder', '--worktree', str(d)).returncode == 0
+    fake = sh(d, sys.executable, 'scripts/agents.py', 'whoami').stdout.strip()
+    for stale in (False, True):
+        if stale:
+            reg = b.work / '.git/agents/agents_live.json'; j = json.loads(reg.read_text()); j['agents']['bob']['heartbeat'] -= 99999; reg.write_text(json.dumps(j))
+        for extra in ({'AGENT_ID': fake}, {}):
+            r = sh(d, sys.executable, 'scripts/agents.py', 'ship-acquire', 'feat/y', '1', env=clean_env(**extra))
+            assert r.returncode != 0 and 'bob' in r.stderr, (stale, extra, r.stdout, r.stderr)
+
+def test_an_old_run_releases_only_its_own_lock(b):
+    a, c = subprocess.Popen(['sleep', '60']), subprocess.Popen(['sleep', '60'])
+    try:
+        hold(b, 'feat/x', a.pid)
+        assert b.agents('ship-release', '--force', 'the first hung badly').returncode == 0
+        hold(b, 'feat/x', c.pid)
+        b.agents('ship-release', 'feat/x', str(a.pid))
+        assert b.lockfile().exists(), 'the first run removed the second run\'s lock'
+        assert b.agents('ship-release', 'feat/x', str(c.pid)).returncode == 0 and not b.lockfile().exists()
+    finally: a.kill(); c.kill(); a.wait(); c.wait()
+
+def test_a_report_that_also_says_fix_first_or_counts_real_findings_is_refused(b):
+    sha = b.g('rev-parse', 'HEAD')
+    for i, v in enumerate(('PASS\nFinal call: FIX FIRST', 'PASS\n| Verdict | FIX FIRST |', 'PASS\nREAL findings: 3', 'PASS\n**REAL findings:** 1')):
+        r = b.agents('reviewed', 'feat/x', b.report(v, sha, f'w{i}.md'), sha)
+        assert r.returncode != 0, (v, r.stdout)
+    r = b.agents('reviewed', 'feat/x', b.report('PASS\nREAL findings: 0', sha, 'ok.md'), sha)
+    assert r.returncode == 0, r.stderr
 
 if __name__ == '__main__':
     bad = 0

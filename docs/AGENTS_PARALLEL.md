@@ -6,10 +6,10 @@ Albert, 21 Dec 2026 23:58 ET: "ensure that we set up the use of parallel agents 
 
 ## The chat (orchestrator)
 1. Your name is your own: `python3 scripts/agents.py whoami` (`main-<folder>-xxxx`, one per chat folder). Before starting agents: `python3 scripts/agents.py lead` (again every 30 minutes; a commit also counts).
-2. For each writer: `python3 scripts/agents.py register ID --role builder --parent YOUR-ID --worktree DIR --area PATH ...` (`--worktree` is required; with no `--area` it may commit record pages only), then tell it "your id is ID; put `AGENT_ID=ID` before every git commit". Readers add `--read-only`.
+2. For each writer: `python3 scripts/agents.py register ID --role builder --parent YOUR-ID --worktree DIR --area PATH ...` (`--worktree` is required and is never the chat's own folder; with no `--area` it may commit record pages only), then tell it "your id is ID; put `AGENT_ID=ID` before every git commit". Readers add `--read-only`.
 3. While agents are live, your own commits and ships say who you are: `AGENT_ID=<your id> git commit ...`, `AGENT_ID=<your id> bash scripts/ship.sh "<title>"`. Use the id `lead` printed, whatever folder you are in.
 4. A report: `agents.py report ID FILE`. A status line may cite only what `agents.py evidence` prints, and it is "reported, not verified" until you have checked it.
-5. When an agent ends: `agents.py done ID`. When you end: `agents.py done <your id>`. It frees only your own lease.
+5. When an agent ends: `agents.py done ID`. When you end: `agents.py done <your id>`. It frees only your own lease. An agent is closed by itself, whoever started it, or the lead; anyone else needs `--force "why"` (logged), and a sub-agent can close only itself. While a builder is open, its folder's chat id is not a chat: it cannot lead, review, ship or commit.
 
 ## A sub-agent
 Commit only in your own worktree, only inside your leased paths (`agents.py lease ID PATH` to take more). Record pages (session files, retros, BOARD, STATE) are always allowed. Refused? Stop and report; do not rename yourself. Never ship, never `lead`, never register others. Long job: `agents.py heartbeat ID` at least every 30 minutes.
@@ -18,7 +18,7 @@ Commit only in your own worktree, only inside your leased paths (`agents.py leas
 A wake inside the chat's own session uses that chat's id. Any other job takes `agents.py lead <its-own-name>` first; exit 3 means someone else leads, so it only reports. It runs `done <name>` at the end. A lead stops a second orchestrator and other named actors' ships; with no agents live it blocks nobody's ordinary commit or ship.
 
 ## Shipping
-- A fresh reviewer (not the builder, not started by the builder) writes a report that names the commit and has the exact line `Verdict: PASS`, with nothing else on it. Record it: `AGENT_ID=<your id> python3 scripts/agents.py reviewed BRANCH REPORT COMMIT`.
+- A fresh reviewer (not the builder, not started by the builder) writes a report that names the commit and has the exact line `Verdict: PASS`, with nothing else on it. A report that also says FIX FIRST anywhere, or `REAL findings:` above 0, is refused. Record it: `AGENT_ID=<your id> python3 scripts/agents.py reviewed BRANCH REPORT COMMIT`.
 - `ship.sh` refuses when code changed after that commit. Record pages and main merged in do not count; DECISIONS, APPROVALS, schema files and video status pages do. A commit made while it is checking stops it before the push. `--no-review-check "why, in words"` goes into the log and the pull request.
 - One ship lock for all worktrees. A ship cut off with its pull request open keeps its turn 90 minutes: `bash scripts/ship.sh --resume`.
 

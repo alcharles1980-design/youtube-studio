@@ -70,7 +70,7 @@ STATE="$GITDIR/ship-state-$SLUG"; REASONF="$GITDIR/ship-reason-$SLUG"     # insi
 # out with a pull request open: then the branch keeps its turn for --resume. ---
 if [ $PREFLIGHT = 0 ] && [ -f scripts/agents.py ]; then
   python3 scripts/agents.py ship-acquire "$BRANCH" $$ || die "no turn in the ship queue (above). Nothing was run."
-  trap '[ $KEEP = 1 ] || python3 scripts/agents.py ship-release "$BRANCH"' EXIT
+  trap '[ $KEEP = 1 ] || python3 scripts/agents.py ship-release "$BRANCH" $$' EXIT
   trap '[ $PR_OPEN = 0 ] || KEEP=1; exit 130' INT TERM HUP
 elif [ $PREFLIGHT = 0 ]; then echo "ship: scripts/agents.py is not in this copy: NO ship lock and NO review check"; fi
 
