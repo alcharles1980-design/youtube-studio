@@ -335,11 +335,12 @@ add(60, [sent(60, ['A tall radio mast on a hill sending soft rings of light acro
               [card('AIRWAVES', 'RADIO FREQUENCIES TO REACH PHONES', 110, 260, frac=0.1), stamp('DURING 2027: TWO PURCHASES TO CLOSE', 'ink', 130, 780, -1, frac=0.5)], first=True),
          sent(60, ['A pile of gold paper share certificates on a counter beside a small coin, soft light.'], [stamp('ONE IS PAID MOSTLY IN SPACEX SHARES, NOT CASH', 'red', 130, 920, -1, frac=0.15)]),
          sent(60, ['A road splitting in two with a small white rocket on the fork and a bright sunrise ahead, calm.'], [quote('EACH OF THOSE WILL SHOW WHO IS PAYING FOR SPACEX NEXT', 'OUR READING', 0.06)])])
+# (21 Dec 2026) end card: the question shows first over its own picture, the true end card lands at 0.4 (PACE); boardroom_empty.jpg is not in this video (it drew a broken-image icon)
 add(61, [sent(61, ['A long shelf of neat paper folders with dated spines, a brass lamp and a small white rocket model, soft light.'],
               [DOCZ('SOURCES', 'EVERY FIGURE HAS A DATED SOURCE ON SCREEN, MOST OF THEM SPACEX\'S OWN FILINGS', 'SOURCE: SPACEX FILINGS', 0.06)], first=True),
          sent(61, ['A neat plain book with a bookmark and a small white rocket model on the cover, calm light.'], [card('FOR EDUCATION ONLY', 'NOT INVESTMENT ADVICE', 110, 260, frac=0.1)]),
-         [CLR(), B(I(61, 'A bright open field at sunrise with a small white rocket on a distant pad, a path leading to it.')), {'k': 'endcard', 'next': NO_NEXT, 'f': 'calm'},
-          card('YOUR TURN', "WHO PAYS FOR SPACEX'S NEXT STEP?", 130, 520, frac=0.3), stamp('THANKS FOR WATCHING', 'ink', 130, 840, -2, frac=0.6), src(' ')]])
+         [CLR(), B(I(61, 'A bright open field at sunrise with a small white rocket on a distant pad, a path leading to it.')), card('YOUR TURN', "WHO PAYS FOR SPACEX'S NEXT STEP?", 130, 520),
+          {'k': 'endcard', 'next': NO_NEXT.replace('boardroom_empty', 'p61c'), 'f': 'calm', 'frac': 0.4}, stamp('THANKS FOR WATCHING', 'ink', 130, 840, -2, frac=0.6), src(' ')]])
 
 
 PREFIX3 = 'A close, richly coloured, densely filled scene painted edge to edge in saturated colour: deep blue sky with strong dark clouds, bold colour contrast, no cream or pale empty areas anywhere, the main subject large in the frame. '
@@ -362,6 +363,14 @@ def _fix_stretches():
                 img = I(p, PREFIX3 + 'A different wide view of the same story: ' + NOTES[hid[0]['img']]['note'].split('. ')[-1] if hid else PREFIX3 + 'A wide view of the same story.', key='w' + str(j))
             st.append(B(img, f if q else m))
 _fix_stretches()
+
+# (21 Dec 2026, pictures pack v10, FRAME) two mid-sentence frames were over half bare: paragraph 26 takes a fuller picture of its own paragraph; paragraph 54 gets a card on its bare wall (the script's own words).
+FRAME_SWAP = {(26, 0): ('p26b', 'p26e')}
+for (_p, _j), (_old, _new) in FRAME_SWAP.items():
+    for _o in ENT[_p]['steps'][_j]:
+        if _o.get('k') == 'bgm' and _o['img'] == _old: _o['img'] = _new
+ENT[54]['steps'][0][:] = [o for o in ENT[54]['steps'][0] if o.get('k') != 'stamp']      # the card says it
+ENT[54]['steps'][0].append(card('SPECIAL COMMITTEE, 20 OCTOBER 2026', 'A LOOK AT COMBINING WITH TESLA', 900, 80, frac=0.43))
 
 def fix_trial(SPEC, hook=4):
     """The approved trial chapter keeps its look; three stretches of 5.4-6 s get one more cut."""
