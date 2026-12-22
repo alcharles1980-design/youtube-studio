@@ -229,6 +229,7 @@ def run_tool(tool, folder, label, date, args):
     elif tool == 'pace_opening':
         cut = pathlib.Path(args['cut']).resolve()
         r = run([sys.executable, 'pipeline/qa/pace_check.py', cut, '--opening'], 'pace_check.py'); body = r.stdout
+        if r.returncode == 3: die('pace_check did not run (nothing was launched): ' + r.stderr.strip())      # heavy lock or disk floor: said whole, not as a bad cut
         if 'Traceback' in r.stderr or not r.stdout.strip(): die('pace_check.py could not read the cut: ' + r.stderr.strip()[-200:])
     elif tool == 'safety_check':
         r = run([sys.executable, 'pipeline/qa/safety_check.py', folder], 'safety_check.py'); body = r.stdout

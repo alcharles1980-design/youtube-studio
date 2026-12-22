@@ -114,6 +114,8 @@ def pace_into_map(work, out, video=None):
     r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []), capture_output=True, text=True)
     res = pace_check.summarise(r.stdout, r.returncode)
     t = m.read_text().split('\n')
+    if res['fail'] is None:
+        t.insert(1, 'PACE NOT RUN (heavy lock or disk floor): run the pictures pack again; nothing was measured'); m.write_text('\n'.join(t)); print(t[1]); return res
     t.insert(1, ('PACE FAIL (body, the page as filmed, ' if res['fail'] else 'PACE PASS (body, the page as filmed, ') + res['head'] + '): ' + res['slow']
                  + ('  Fix the slow stretches BEFORE the full render (art-director).' if res['fail'] else (' ' + pace_probe.margin_note(r.stdout)).rstrip()))
     m.write_text('\n'.join(t)); print(t[1]); return res

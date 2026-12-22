@@ -103,7 +103,8 @@ def length(path):
     return float(r.stdout.strip())
 
 def summarise(text, code):
-    """-> dict(fail, head, slow) from pace_check's printed output (used by pictures_pack.py for map.md's header)."""
+    """-> dict(fail, head, slow) from pace_check's printed output (used by pictures_pack.py for map.md's header). Exit 3 = not run: fail is None, nothing was measured."""
+    if code == 3: return dict(fail=None, head='not run', slow='the heavy lock or the disk floor refused it')
     m = re.search(r'([\d.]+) a minute', text); lg = re.search(r'longest stretch without a change: ([\d.]+) s', text)
     slow = re.findall(r'SLOW: ([\d.]+) s from ([\d.]+) s', text)
     top = ', '.join(f'{g} s from {t} s' for g, t in sorted(slow, key=lambda x: -float(x[0]))[:5])

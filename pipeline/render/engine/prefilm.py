@@ -91,7 +91,8 @@ def start(video, work):
         r = subprocess.run([sys.executable, str(HERE / 'render_video.py'), str(copy), str(work), '--stills'], stdout=fh, stderr=subprocess.STDOUT)
     if r.returncode:
         shutil.rmtree(copy, ignore_errors=True)
-        sys.exit(f'PREFILM: building the pages failed (exit {r.returncode}); read {work}/prefilm_stills.log')
+        held = next((l for l in (work / 'prefilm_stills.log').read_text(errors='replace').splitlines() if 'HEAVY LOCK' in l), '')
+        sys.exit(f'PREFILM: not started. {held}' if held else f'PREFILM: building the pages failed (exit {r.returncode}); read {work}/prefilm_stills.log')
     log = open(work / 'prefilm.log', 'w')
     p = subprocess.Popen([sys.executable, str(HERE / 'prefilm.py'), '_film', str(copy), str(work)], stdout=log, stderr=subprocess.STDOUT,
                          stdin=subprocess.DEVNULL, start_new_session=True)
