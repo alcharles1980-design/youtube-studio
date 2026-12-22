@@ -6,7 +6,7 @@ Branch: ops/paid-job-guard
 Status: building
 
 ## Next step
-- a fresh reviewer reads commit 80ead0d1 (not the builder, not started by it), then from /home/claude/ys-guard: `AGENT_ID=<lead id> python3 scripts/agents.py reviewed ops/paid-job-guard <report> <commit>` and `AGENT_ID=<lead id> bash scripts/ship.sh "Money guard and run record on every paid job (phase 2)"`
+- a fresh reviewer re-checks commit 445bddae against /home/claude/paidjob_review.md, then from /home/claude/ys-guard: `AGENT_ID=<lead id> python3 scripts/agents.py reviewed ops/paid-job-guard <report> <commit>` and `AGENT_ID=<lead id> bash scripts/ship.sh "Money guard and run record on every paid job (phase 2)"`
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,9 +25,9 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: Phase 2b: money guard on every paid job
 Status: building
-Next step: a fresh reviewer reads commit 80ead0d1 (not the builder, not started by it), then from /home/claude/ys-guard: `AGENT_ID=<lead id> python3 scripts/agents.py reviewed ops/paid-job-guard <report> <commit>` and `AGENT_ID=<lead id> bash scripts/ship.sh "Money guard and run record on every paid job (phase 2)"`
+Next step: a fresh reviewer re-checks commit 445bddae against /home/claude/paidjob_review.md, then from /home/claude/ys-guard: `AGENT_ID=<lead id> python3 scripts/agents.py reviewed ops/paid-job-guard <report> <commit>` and `AGENT_ID=<lead id> bash scripts/ship.sh "Money guard and run record on every paid job (phase 2)"`
 
-Built (commit 80ead0d1): pipeline/paidjob.py behind gpu_images, depth_motion, launch_job, hf_wan_launch; tests/test_paid_jobs.py (fake hub). The cloud render path stays OFF.
-Open limits: run records and the lock are per machine (git common dir); a fresh clone only adopts jobs still live on the hub. sessions/costs.csv is per worktree, so spend logged elsewhere counts only once merged. No real Hugging Face job was run.
+Built: 80ead0d1 (pipeline/paidjob.py behind the four launchers; cloud render stays OFF) and 445bddae (review's 3 REAL findings and rows 4-6 fixed).
+Open limits: run records and the lock are per machine (git common dir); a fresh clone rebuilds them from the hub's job labels, so it depends on the hub still listing the job. sessions/costs.csv is per worktree, so spend logged elsewhere counts only once merged. No real Hugging Face job was run.
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
