@@ -77,5 +77,11 @@ way a new line reaches part 1.
 - 2026-12-21 · Tesseract OCR for the anti-hallucination image check (02:44 ET) · flaw NEW · "Yes to tesseract"
 - 2026-12-20 · SpaceX v4 R18 trial preview and spend question · flaw NEW · "I like this look, it's much better and yes you can spend more and keep the rocket motif"
 
+- 2026-12-21 · error loops (chat, 21 Dec 2026 22:05 ET; given to the builder by the main chat) · flaw NEW · "This loop of continuous errors is terrible and we need to set up rules, systems and checks to ensure this doesnt happen"
+
+- 2026-12-21 · the standard wanted (chat, 21 Dec 2026 22:12 ET; given to the builder by the main chat) · flaw NEW · "world class automated content production system"
+
+- 2026-12-21 · gate before any new video version (chat, 21 Dec 2026 22:41 ET; given to the builder by the main chat) · flaw NEW · "we need our new improved and efficient world class systems in place first before making any more video versions"
+
 ## Not from Albert
 - 2026-12-14 · Showrunner launched a cold review without the ai_tells and fact_diff outputs the prompt requires (coach inbox i002) _(video/nvidia-jensen-huang, claude-opus-5-5)_
