@@ -17,3 +17,10 @@ The motion that "distorts every image, almost gives it kind of double vision fee
 7. Fix every other error found (expert audits, fact fixes: p8/p47/p49 quotes, "chip plan had become real", money basics: net loss and debt; captions; loudness; encode).
 8. Keep from earlier answers: his opening ("current_v2_hook ... i like it the most") stays unless these notes force a change; the 0:17 atoll "Keep it for now"; toy-rocket frequency question still open (he asked to "keep the rocket motif" on 20 Dec).
 9. If Albert is offline when the system is ready: produce v5 from these notes without waiting.
+
+## Albert, 21 Dec 2026 23:58 ET (verbatim)
+"Also, I realized another note for V5, we do not have any imagery, animations, drawings of the real life people that we talk about, as we did in the NVIDIA video, for example. So this is also lacking. Save this as a note. Remember, I want a cinematic, engaging, enlightening, documentary style presentation where the user feels like they've learned a lot of things and understood a lot of things about the company and its history and prospects and future that they never knew, that they can go share and teach to other people."
+
+## Derived
+10. Show the real people the story is about (Musk, Shotwell, other named figures) as in the NVIDIA video: our drawn/illustrated likenesses or licensed/public-domain photos (NASA etc.), labelled; follow the channel's existing rules on likenesses (NVIDIA precedent) and YouTube policy; no fake photoreal of real people presented as real.
+11. Goal test for every video: cinematic, engaging, enlightening documentary; the viewer leaves knowing things about the company's history, prospects and future they never knew, and can teach them to others (add a "what did you learn" check: 5-7 takeaways the viewer can repeat, each grounded in the ledger).
