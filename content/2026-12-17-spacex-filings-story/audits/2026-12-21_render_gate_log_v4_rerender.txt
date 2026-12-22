@@ -1,0 +1,41 @@
+> /usr/local/bin/python3 /home/claude/ys-spacex-pub/content/2026-12-17-spacex-filings-story/visuals/hook_page.py /home/claude/ys-spacex-pub/content/2026-12-17-spa
+hook page: 11 shots, 36.3 s (from hook_durs.json)
+shot starts: {'open': 0.0, 'quarter': 0.8, 'spent': 2.9, 'taken': 9.8, 'atoll': 16.92, 'thirty': 21.2, 'docs': 24.16, 'records': 28.0, 'paid': 30.65, 'steps': 32.0, 'question': 33.7}
+  hold spent: 2.90-9.80 (6.90 s)
+  hold taken: 9.80-16.92 (7.12 s)
+  hold atoll: 16.92-21.20 (4.28 s)
+  hold thirty: 21.20-24.16 (2.96 s)
+  hold question: 33.70-36.25 (2.55 s)
+declared NUMBER_HOLDS: [(2.9, 6.44), (6.44, 9.8), (9.8, 13.3), (13.3, 16.92), (16.92, 21.2), (21.2, 24.16), (33.7, 36.25)]
+> /usr/local/bin/python3 /home/claude/ys-spacex-pub/pipeline/render/engine/build.py /home/claude/ys-spacex-pub/content/2026-12-17-spacex-filings-story /home/claud
+body page: 483 beats, 58 paragraphs, 973.3 s, 29.8 beats a minute
+FAIL  PICTURES-REVIEW: 2026-12-20_pictures_review_draft4_r3.md is stalescreen: Screen sha 4e110450d561 is not the screens now (994e245f526d): a screen file (visuals/*.py) changed after this review read them: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictu
+RENDER GATE: filming allowed for his review only (--for-albert-review).
+SHOWRUNNER: (Dated line, 21 Dec 2026 ET, showrunner: filmed for Albert's own review with open checks, not as a finished cut) pictures review round limit reached; awaits Albert's word on another round (asked 21 Dec 18:15 ET); pack v11 all PASS, fact review r18 PASS. Open when filmed: PICTURES-REVIEW. Write this line into section 6 of status.md.
+UNIQUE    WARN (0 finding(s)): UNIQUE: 5.7 distinct images a paragraph on average (WARN under 8)
+LAYOUT    PASS (0 finding(s)): LAYOUT: 9 types; share card 20%, full-bleed photo 19%, chart 17%, timeline 16%, quote 9%, split-screen 9%
+VARIETY   WARN (0 finding(s)): VARIETY layout share of 58 entries: v4:photo+timeline 10%, v4:card+chart+photo 7%, v4:card+photo 5%, v4:quote 5%, v4:timeline 3%, v4:docz 3%, v4:photo+quote 3%, v4:photo+
+INFO      PASS (0 finding(s)): INFO  INFO-CHECK PACE        median paragraph 31 changes a minute; NVIDIA median 19
+NEARCOPY  WARN (3 finding(s)): NEARCOPY: p38d (shown at 471.7 s) and p44g (shown at 604.3 s) are near-copies (pHash distance 8, dHash distance 26 of 64; the limit is 10 / 10)
+SCENES    WARN (1 finding(s)): SCENES: 330 of 330 pictures have no embedding yet (e.g. p4a, p4b, p4c); run python3 pipeline/qa/scene_similarity.py content/<folder> --embed (CPU)
+SPEND     PASS (0 finding(s)): SPEND: 58 costs row(s), $3.69 of $8.5; 23 job(s)
+PLAN GATE: PASS in 20.5 s (nothing filmed; strict scope)
+WARN  HOLDS: the plan holds one picture 5.3 s inside a chapter (12:21.7-12:27.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (5:06.0-5:11.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 4.3 s into the chapter break (0:58.3-1:02.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 3.9 s into the chapter break (5:46.8-5:50.7): add a step or a `frac` reveal on the last line (P20)
+hook narration: /home/claude/ys-spacex-pub/content/2026-12-17-spacex-filings-story/voice/hook_mix.wav sha256 ca33f6e2a5685325
+PASS hook voice matches the current script (5 lines, by text and by spoken form where the voiced rows record it)
+PASS hook: narration 36.27 s, timings end 36.25 s, difference +0.02 s (limit 0.5 s)
+PASS hook pictures (sum of hook_durs.json): narration 36.27 s, timings end 36.25 s, difference +0.02 s (limit 0.5 s)
+body narration: /home/claude/ys-spacex-pub/content/2026-12-17-spacex-filings-story/voice/body.wav sha256 2e194bc1b87173bb
+PASS body voice matches the current script (158 lines, by text and by spoken form where the voiced rows record it)
+PASS body: narration 969.17 s, timings end 969.15 s, difference +0.02 s (limit 0.5 s)
+> /root/.venvs/render/bin/python /home/claude/ys-spacex-pub/pipeline/render/engine/shoot.py /home/claude/ys-spacex-pub/WORK/spacex-v4/hook.html /home/claude/ys-sp
+/home/claude/ys-spacex-pub/WORK/spacex-v4/hook_v.mp4: 0/1087
+/home/claude/ys-spacex-pub/WORK/spacex-v4/hook_v.mp4: 900/1087
+done /home/claude/ys-spacex-pub/WORK/spacex-v4/hook_v.mp4
+> /usr/local/bin/python3 /home/claude/ys-spacex-pub/pipeline/render/engine/chunks.py render /home/claude/ys-spacex-pub/content/2026-12-17-spacex-filings-story /ho
+chunks: 58 paragraphs, 0 reused, 58 to film
+filmed paragraph 0
+filmed paragraph 1
