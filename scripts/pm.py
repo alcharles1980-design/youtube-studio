@@ -60,11 +60,32 @@ def ask_hygiene(asks, boxes, today):
     return out
 
 
-def branch_age_findings(branches, today=None):
+KEPT_FILE = ROOT / 'ops' / 'kept_branches.txt'
+
+
+def load_kept(path=None):
+    """ops/kept_branches.txt: `origin/<name> <tip sha> <YYYY-MM-DD> <why it waits>` per line (# = comment). -> {name: (sha, line)}.
+    The "say why it waits" answer for a branch-stale REAL: a listed branch is a WARN while its tip is still the listed commit; any new commit
+    on it makes it count again. Adding a line is a change reviewed like any other (it is on ship's changed-checks list)."""
+    path = path or KEPT_FILE; out = {}
+    if not path.exists(): return out
+    for ln in path.read_text().splitlines():
+        ln = ln.strip()
+        if not ln or ln.startswith('#'): continue
+        parts = ln.split(None, 3)
+        if len(parts) == 4 and re.fullmatch(r'[0-9a-f]{7,40}', parts[1]) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', parts[2]): out[parts[0]] = (parts[1], parts[3])
+    return out
+
+
+def branch_age_findings(branches, today=None, kept=None, tip=None):
     """branches: [(name, age in days)] on origin and not merged into main. -> [(level, code, text)]."""
     out = []
+    kept = load_kept() if kept is None else kept
+    tip = tip or (lambda n: git('rev-parse', n) or '')
     for name, age in sorted(branches, key=lambda x: -x[1]):
-        if age > BRANCH_REAL_DAYS: out.append(('REAL', 'branch-stale', f"{name}: not merged into main, last commit {age} days ago (merge it, or say why it waits)"))
+        if age > BRANCH_WARN_DAYS and name in kept and (tip(name) or '').strip().startswith(kept[name][0]):
+            out.append(('WARN', 'branch-kept', f"{name}: kept unmerged on purpose ({kept[name][1][:100]}), last commit {age} days ago")); continue
+        if age > BRANCH_REAL_DAYS: out.append(('REAL', 'branch-stale', f"{name}: not merged into main, last commit {age} days ago (merge it, or say why it waits: ops/kept_branches.txt)"))
         elif age > BRANCH_WARN_DAYS: out.append(('WARN', 'branch-old', f"{name}: not merged into main, last commit {age} days ago"))
     return out
 
