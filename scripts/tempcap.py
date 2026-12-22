@@ -5,7 +5,7 @@ import os, pathlib, shutil, signal, subprocess, tempfile, threading, time, uuid
 
 
 def size_mb(root):
-    total = 0; seen = set(); todo = [str(root)]
+    total = 0; links = {}; todo = [str(root)]
     while todo:
         try:
             with os.scandir(todo.pop()) as it:
@@ -14,7 +14,9 @@ def size_mb(root):
                         if e.is_dir(follow_symlinks=False): todo.append(e.path); continue
                         s = e.stat(follow_symlinks=False)
                     except OSError: continue
-                    if (s.st_dev, s.st_ino) not in seen: seen.add((s.st_dev, s.st_ino)); total += s.st_blocks * 512
+                    if s.st_nlink == 1: total += s.st_blocks * 512; continue
+                    k = (s.st_dev, s.st_ino); links[k] = links.get(k, 0) + 1
+                    if links[k] == s.st_nlink: total += s.st_blocks * 512      # every name is inside: a hard link to a file that lives elsewhere (git clone --local) uses no new disk
         except OSError: continue
     return total / 1e6
 
