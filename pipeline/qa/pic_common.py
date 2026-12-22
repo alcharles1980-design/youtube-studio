@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Shared by the three picture checks (MASTER_PLAN phase 3, 22 Dec 2026): ocr_check.py, note_match.py, legibility.py.
-Strict (FAIL) for videos dated STRICT_FROM or later, WARN for older ones (the quote_ground pattern: an in-work video is not re-judged).
+OCR and picture-against-note: FAIL for videos dated STRICT_FROM or later, WARN for older ones (the quote_ground pattern: an in-work video is not re-judged).
+Legibility: WARN for EVERY video (WARN_ONLY) until its thresholds are calibrated on Albert's phone and the page template meets them (memory/DECISIONS.md, 22 Dec 2026).
 Numbers: pipeline/qa/picture_targets.json. Reviewed exceptions: <video>/visuals/picture_checks_ok.yaml
   ocr:        {<picture id>: {words: [WORD, ...], reason: "why it is fine (15+ characters)"}}
   note_match: {<picture id>: {reason: "..."}}
-  legibility: {"<the text exactly as reported>": {reason: "..."}}
+  legibility: {"<key>": {reason: "..."}}    key, as written in legibility.md: the small text; "no headline: <biggest text on that screen>";
+                                            the new words of a rushed screen; or the name of a drawn picture whose words could not be read (cv_x_0)
 An exception without a reason of 15+ characters is ignored."""
 import hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STRICT_FROM = '2026-12-23'
+WARN_ONLY = ('legibility',)      # uncalibrated thresholds never fail a video: making them a gate is Albert's rule to set
 CACHE = ROOT / '.cache'
 EXCEPTIONS = 'visuals/picture_checks_ok.yaml'
 
@@ -25,7 +28,9 @@ def strict(video):
     return bool(m) and m.group(1) >= STRICT_FROM
 
 
-def bad(video): return 'FAIL' if strict(video) else 'WARN'
+def bad(video, check=''):
+    """the severity of a finding of `check` (a module name) on this video."""
+    return 'FAIL' if check not in WARN_ONLY and strict(video) else 'WARN'
 
 
 def targets(): return json.loads((ROOT / 'pipeline/qa/picture_targets.json').read_text())

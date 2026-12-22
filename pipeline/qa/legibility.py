@@ -2,6 +2,7 @@
 """LEGIBILITY: on-screen words are big enough on a phone and stay long enough to read (MASTER_PLAN phase 3; audit B3).
 
   python3 pipeline/qa/legibility.py content/<folder> --page WORK/page.html [--out DIR] [--quiet]     measure, write DIR/legibility.json + DIR/legibility.md, then judge
+                                               (DIR defaults to WORK/pictures_legibility_<folder>/, where this check and contract_check read it; a DIR elsewhere is not read)
   python3 pipeline/qa/legibility.py content/<folder>                                               judge the newest pictures pack's legibility.json
 
 What is measured, from the built body page and the video's drawing code (the hook page is not read):
@@ -11,7 +12,7 @@ What is measured, from the built body page and the video's drawing code (the hoo
 Sizes are font sizes in pixels on a 720p frame (1080p x 2/3). A phone held upright shows that frame about half as large again smaller.
   SIZE  any text under min_px_720 (source lines: source_px_720); a screen whose biggest text is under headline_px_720.
   TIME  words that appear together must stay max(min_s, seconds_per_word x words). A word seen in the last reread_s is not new. Source lines are not counted.
-Numbers: pipeline/qa/picture_targets.json (proposals from the audit; calibrate on Albert's phone). FAIL for videos dated 2026-12-23 or later, else WARN.
+Numbers: pipeline/qa/picture_targets.json (proposals from the audit; calibrate on Albert's phone). WARN only, for every video, until they are calibrated and page_tmpl.html's sizes meet them.
 Not measured: lettering in AI pictures (ocr_check.py), and animations inside a beat (each beat is read just before the next)."""
 import hashlib, json, pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -115,16 +116,27 @@ def sample_times(beats, paras):
     return out
 
 
+DATA = ('.py', '.json', '.yaml', '.yml', '.txt', '.csv')              # the files pictures_pack.make_copy takes from visuals/
+NOT_DRAWN = ('picture_checks_ok.yaml', 'media_manifest.json', 'jobs.yaml')      # reviewed exceptions, the upload list, the spend record: no word on screen comes from them
+
+
 def source_sha(video):
-    """what the words on screen come from: the script and the drawing code. A measurement of other contents does not count."""
+    """what the words on screen and their timing come from: the script, the drawing code and data in visuals/, and voice/*.json. A measurement of other
+    contents does not count. JSON is hashed by value, so re-indenting a file changes nothing."""
     v = pathlib.Path(video); h = hashlib.sha256()
-    for f in [v / 'script.md', *sorted((v / 'visuals').glob('*.py'))]:
-        if f.is_file(): h.update(f.name.encode() + f.read_bytes())
+    files = [v / 'script.md', *sorted(f for f in (v / 'visuals').glob('*') if f.suffix.lower() in DATA and f.name not in NOT_DRAWN), *sorted((v / 'voice').glob('*.json'))]
+    for f in files:
+        if not f.is_file(): continue
+        b = f.read_bytes()
+        if f.suffix == '.json':
+            try: b = json.dumps(json.loads(b), sort_keys=True).encode()
+            except ValueError: pass
+        h.update(f'{f.parent.name}/{f.name}\0{len(b)}\0'.encode() + b)
     return h.hexdigest()[:16]
 
 
-def measure(video, page, out):
-    """browser + drawing code -> OUT/legibility.json and legibility.md."""
+def measure(video, page, out, source=None):
+    """browser + drawing code -> OUT/legibility.json. source: the folder whose files the measurement stands for (default: video)."""
     try: from playwright.sync_api import sync_playwright
     except ImportError as e: raise RuntimeError(f'measuring the built page needs playwright: bash scripts/setup_render_env.sh ({e})')
     beats, paras = page_data(page); screens = []
@@ -141,21 +153,32 @@ def measure(video, page, out):
         for n in s['pics']:
             s['texts'] += [{'t': t, 'px': px, 'src': False, 'pic': n} for t, px in words.get(n, [])]
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
-    d = {'video': pc.name_of(video), 'source_sha': source_sha(video), 'page_sha': hashlib.sha256(pathlib.Path(page).read_bytes()).hexdigest()[:16], 'unread_pictures': unread, 'screens': screens}
+    d = {'video': pc.name_of(video), 'source_sha': source_sha(source or video), 'page_sha': hashlib.sha256(pathlib.Path(page).read_bytes()).hexdigest()[:16], 'unread_pictures': unread, 'screens': screens}
     (out / 'legibility.json').write_text(json.dumps(d))
     return d
 
 
-SOURCE = re.compile(r'(?i)^source\b|\b(424B4|10-[QK]|8-K|S-1|NASA SP-\d|our arithmetic|our sums?|our reading)\b')
+# an attribution line: it says where a fact comes from (filing forms, report numbers such as NASA SP-2014-617 or GAO-21-330, "our arithmetic")
+SOURCE = re.compile(r'(?i)^source\b|\b(424B\d|10-[QK]|8-K|6-K|20-F|S-1|NASA (?:SP|CR|TM|TP|RP)-[\d-]*\d|(?:SP|CR|TM|TP|RP)-\d{4}-\d+|GAO-\d{2}-\d+|our arithmetic|our sums?|our reading)\b')
 
 
 def is_source(x): return bool(x.get('src') or SOURCE.search(x['t']))
 
 
+def norm(s):
+    """a text as the reading-time rule counts it; "$1,767M" is one word."""
+    return ' '.join(re.sub(r'[^\w$%.]+', ' ', re.sub(r'(?<=\d),(?=\d{3})', '', s.lower())).split())
+
+
+def headline_key(screen):
+    """the exception key of a screen with no headline: its biggest text that is not a source line."""
+    x = max((x for x in screen['texts'] if re.search(r'[A-Za-z0-9]', x['t']) and not is_source(x)), key=lambda x: x['px'])
+    return f'no headline: {x["t"][:80]}'
+
+
 def analyse(screens, T=None):
     """pure. -> {'small': {text: px720}, 'no_headline': [screen], 'rushed': [{t, words, seconds, need, wps, texts}], 'screens': n}"""
     T = T or pc.targets()['legibility']; small, no_head, rushed = {}, [], []
-    norm = lambda s: ' '.join(re.sub(r'[^\w$%.]+', ' ', re.sub(r'(?<=\d),(?=\d{3})', '', s.lower())).split())      # "$1,767M" is one word
     for s in screens:
         meaning = []
         for x in s['texts']:
@@ -203,21 +226,25 @@ def newest(video, work_dir=None):
 
 
 def judge(video, d):
-    sev = pc.bad(video); ok = pc.exceptions(video, 'legibility'); r = analyse(d['screens']); res = []
-    small = {k: v for k, v in r['small'].items() if k not in ok}
-    if small:
-        e = sorted(small.items(), key=lambda kv: kv[1])
-        res.append((sev, f'LEGIBILITY SIZE: {len(small)} texts are too small for a phone (smallest {e[0][1]:.0f} px at 720p): ' + ', '.join(f'"{k[:40]}" {v:.0f} px' for k, v in e[:4])))
+    """-> ([(WARN|PASS, message)], the analysis with every reviewed exception taken out). Every finding has a key that picture_checks_ok.yaml can accept."""
+    sev = pc.bad(video, 'legibility'); ok = pc.exceptions(video, 'legibility'); r = analyse(d['screens']); res = []
+    okn = {norm(k) for k in ok}
+    r['small'] = {k: v for k, v in r['small'].items() if k not in ok}
+    r['no_headline'] = [s for s in r['no_headline'] if headline_key(s) not in ok]
+    r['rushed'] = [x for x in r['rushed'] if not all(t in okn for t in x['texts'])]
+    r['unread'] = [n for n in d.get('unread_pictures') or [] if n not in ok]
+    if r['small']:
+        e = sorted(r['small'].items(), key=lambda kv: kv[1])
+        res.append((sev, f'LEGIBILITY SIZE: {len(e)} texts are too small for a phone (smallest {e[0][1]:.0f} px at 720p): ' + ', '.join(f'"{k[:40]}" {v:.0f} px' for k, v in e[:4])))
     if r['no_headline']:
-        res.append((sev, f'LEGIBILITY SIZE: {len(r["no_headline"])} screens have no text of {pc.targets()["legibility"]["headline_px_720"]} px or more (first at {mmss(r["no_headline"][0]["t"])} body time)'))
-    rushed = [x for x in r['rushed'] if not all(t in {k.lower() for k in ok} for t in x['texts'])]
-    if rushed:
-        w = max(rushed, key=lambda x: x['need'] - x['seconds'])
-        res.append((sev, f'LEGIBILITY TIME: {len(rushed)} screens put up words faster than they can be read; worst at {mmss(w["t"])} body time: {w["words"]} new words for {w["seconds"]} s (needs {w["need"]} s, {w["wps"]} words a second)'))
-    if d.get('unread_pictures'):
-        res.append((sev, f'LEGIBILITY: words in {len(d["unread_pictures"])} drawn pictures could not be measured (e.g. {", ".join(d["unread_pictures"][:3])})'))
+        res.append((sev, f'LEGIBILITY SIZE: {len(r["no_headline"])} screens have no text of {pc.targets()["legibility"]["headline_px_720"]} px or more (first at {mmss(r["no_headline"][0]["t"])} body time, "{headline_key(r["no_headline"][0])[:60]}")'))
+    if r['rushed']:
+        w = max(r['rushed'], key=lambda x: x['need'] - x['seconds'])
+        res.append((sev, f'LEGIBILITY TIME: {len(r["rushed"])} screens put up words faster than they can be read; worst at {mmss(w["t"])} body time: {w["words"]} new words for {w["seconds"]} s (needs {w["need"]} s, {w["wps"]} words a second)'))
+    if r['unread']:
+        res.append((sev, f'LEGIBILITY: words in {len(r["unread"])} drawn pictures could not be measured (e.g. {", ".join(r["unread"][:3])})'))
     if not d['screens']: res.append((sev, 'LEGIBILITY: the measurement holds no screens'))
-    return res or [('PASS', f'LEGIBILITY: {r["screens"]} screens, every text large enough and up long enough to read')], r
+    return res or [('PASS', f'LEGIBILITY: {r["screens"]} screens, no finding left unreviewed')], r
 
 
 def write_report(video, d, out):
@@ -226,6 +253,8 @@ def write_report(video, d, out):
     lines += ['', '## Too small (px at 720p)', '', '| px | text |', '|---|---|'] + [f'| {v:.1f} | {k.replace("|", "/")} |' for k, v in sorted(r['small'].items(), key=lambda kv: kv[1])]
     lines += ['', '## Too fast (body time)', '', '| at | new words | on screen s | needs s | words/s | text |', '|---|---|---|---|---|---|']
     lines += [f'| {mmss(x["t"])} | {x["words"]} | {x["seconds"]} | {x["need"]} | {x["wps"]} | {" / ".join(x["texts"])[:160].replace("|", "/")} |' for x in r['rushed']]
+    lines += ['', '## No headline (body time, exception key)', '', '| at | key |', '|---|---|'] + [f'| {mmss(s["t"])} | {headline_key(s).replace("|", "/")} |' for s in r['no_headline']]
+    lines += ['', '## Drawn pictures not measured', ''] + [f'- {n}' for n in r['unread']]
     (pathlib.Path(out) / 'legibility.md').write_text('\n'.join(lines) + '\n')
 
 
@@ -233,8 +262,10 @@ def check(video, work_dir=None):
     video = pathlib.Path(video)
     if not (video / 'visuals/spec.py').exists(): return []
     _, d = newest(video, work_dir)
-    if not d: return [(pc.bad(video), f'LEGIBILITY: text size and reading time never measured (python3 pipeline/qa/pictures_pack.py content/{pc.name_of(video)} WORK/pictures_<round>, or legibility.py --page)')]
-    if d.get('source_sha') != source_sha(video): return [(pc.bad(video), 'LEGIBILITY: the script or drawing code changed since the text was measured: run the pictures pack again')]
+    n = pc.name_of(video); sev = pc.bad(video, 'legibility')
+    cmd = f'python3 pipeline/qa/pictures_pack.py content/{n} WORK/pictures_<round>, or python3 pipeline/qa/legibility.py content/{n} --page WORK/<render folder>/page.html'
+    if not d: return [(sev, f'LEGIBILITY: text size and reading time never measured ({cmd})')]
+    if d.get('source_sha') != source_sha(video): return [(sev, f'LEGIBILITY: the script, voice timings or visuals files differ from those measured (or the pack used estimated timings): measure again ({cmd})')]
     return judge(video, d)[0]
 
 
@@ -244,7 +275,7 @@ def main(argv):
     if not page: return pc.cli(None, check, argv)
     measured = {}
     def run(video, out):
-        out = out or pathlib.Path(page).resolve().parent / 'legibility'
+        out = out or pc.ROOT / 'WORK' / f'pictures_legibility_{pc.name_of(video)}'      # inside newest()'s pattern
         measured['d'] = measure(video, page, out); write_report(video, measured['d'], out)
     return pc.cli(run, lambda v: judge(v, measured['d'])[0], argv)
 

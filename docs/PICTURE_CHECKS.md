@@ -1,6 +1,12 @@
 # Picture checks (MASTER_PLAN phase 3, built 22 Dec 2026)
 
-Three checks on a video's pictures. **WARN** for videos dated before 23 Dec 2026, **FAIL** from 23 Dec 2026.
+Three checks on a video's pictures.
+
+- **OCR and picture-against-note:** WARN for videos dated before 23 Dec 2026, **FAIL** from 23 Dec 2026.
+- **Legibility: WARN only, for every video**, until its thresholds are calibrated on Albert's phone and the page
+  template (`pipeline/render/engine/page_tmpl.html`: 26 px tag and name-card labels, 28 px panel titles) meets them.
+  Making it a FAIL gate would be a new rule, which is Albert's to set (`memory/DECISIONS.md`, 22 Dec 2026).
+
 `contract_check` (render and upload) reads their results; the pictures pack produces them and adds `OCR`, `NOTEMATCH`
 and `LEGIBILITY` lines to `map.md`. They apply to videos with `visuals/image_notes.yaml`.
 
@@ -15,7 +21,12 @@ and `LEGIBILITY` lines to `map.md`. They apply to videos with `visuals/image_not
 - First run of a video reads every picture (SpaceX, 425 pictures, 2 cores: about 12 minutes). Later runs read only new
   or changed pictures. Results are cached in `.cache/` on this machine: on another machine, run the pack first.
 - A false alarm: look, then write it in `<video>/visuals/picture_checks_ok.yaml` with a reason of 15+ characters
-  (format: top of `pipeline/qa/pic_common.py`). Lettering a picture should have: quote it in the note.
+  (format: top of `pipeline/qa/pic_common.py`; every legibility finding, including "no headline" and "not measured",
+  has a key there). Lettering a picture should have: quote it in the note.
+- `legibility.py --page` writes to `WORK/pictures_legibility_<folder>/`, where `contract_check` reads it. A measurement
+  stops counting when `script.md`, `voice/*.json` or the drawing code and data in `visuals/` change (not the exception
+  file, `jobs.yaml` or `media_manifest.json`). `--page` cannot tell an old page from a current one: give it the page of
+  the latest build.
 - Numbers: `pipeline/qa/picture_targets.json` (sizes and reading times are proposals, to calibrate on
   Albert's phone).
 

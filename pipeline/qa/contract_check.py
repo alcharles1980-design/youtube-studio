@@ -1123,14 +1123,14 @@ def check_text_evidence(v, add):
 PICTURE_CHECKS = [('OCR-PICTURES', 'ocr_check'), ('PICTURE-NOTE', 'note_match'), ('LEGIBILITY', 'legibility')]
 def check_picture_content(v, add):
     """MASTER_PLAN phase 3 (22 Dec 2026): no unasked lettering in an AI picture (ocr_check.py), each picture fits its note (note_match.py), on-screen words are
-    big and slow enough for a phone (legibility.py). Only videos whose AI pictures have notes (visuals/image_notes.yaml). Reads the caches and the pack's
-    measurement; nothing is run here. FAIL for videos dated 2026-12-23 or later, else WARN. A check that cannot run is never a pass."""
+    big and slow enough for a phone (legibility.py, WARN only for now). Only videos whose AI pictures have notes (visuals/image_notes.yaml). Reads the caches and the pack's
+    measurement; nothing is run here. OCR and note match FAIL for videos dated 2026-12-23 or later, else WARN. A check that cannot run is never a pass."""
     if not (v / 'visuals/image_notes.yaml').exists(): return
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     import pic_common
     for label, mod in PICTURE_CHECKS:
         try: res = __import__(mod).check(v)
-        except Exception as e: add(pic_common.bad(v), f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        except Exception as e: add(pic_common.bad(v, mod), f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
         fails = [t for s, t in res if s == 'FAIL']; warns = [t for s, t in res if s == 'WARN']
         for t in fails[:6]: add('FAIL', t[:330])
         if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{pic_common.name_of(v)}')

@@ -11,7 +11,7 @@ mostly grass, coin edges or girders: with it, SpaceX went from 37 flagged pictur
   invented  the word is not in the English dictionary (/usr/share/dict/american-english)
   unasked   a real word of 4+ letters that the picture's note did not ask for (words in "quotes" in the note, or its `text:` / `allow_text:` key)
 FAIL for videos dated 2026-12-23 or later, else WARN. A reviewed false alarm goes in visuals/picture_checks_ok.yaml (pic_common.py).
-Limits (measured on SpaceX): about 3 flags in 10 are not lettering, so look at the crop; a word only one pass can read is missed; lettering under about 14 px high, curved, heavily tilted or drawn in outline is not found; a misread letter may show (HAREK reads MAREK).
+Limits (measured on SpaceX): about 3 flags in 10 are not lettering, so look at the crop; a word only one pass can read is missed; lettering under about 14 px high, curved, heavily tilted or drawn in outline is not found; a misread letter may show (HAREK reads WAREK).
 contract_check reads the cache only (.cache/ocr_pictures/<sha256>.json); a picture never read is reported, never passed."""
 import csv, difflib, io, json, os, pathlib, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor

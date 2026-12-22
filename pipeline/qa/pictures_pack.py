@@ -205,23 +205,25 @@ def r19_into_map(video, out, real=None):
     m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
 
 
-def picture_checks_into_map(video, work, out, real=None):
+def picture_checks_into_map(video, work, out, real=None, real_timings=False):
     """(22 Dec 2026, MASTER_PLAN phase 3) OCR / NOTEMATCH / LEGIBILITY lines in map.md's header: the pictures are read for unasked lettering (ocr_report.md, ocr_crops/),
     compared with their notes (note_match.md and sheets, for the art-director) and the on-screen words measured (legibility.md, legibility.json, which contract_check
-    reads). The first run of a video reads every picture: allow 10 to 20 minutes on 2 cores; later runs read only new pictures. FAIL for videos dated 2026-12-23 or later."""
+    reads). The first run of a video reads every picture: allow 10 to 20 minutes on 2 cores; later runs read only new pictures. OCR and NOTEMATCH FAIL for videos
+    dated 2026-12-23 or later; LEGIBILITY is WARN only. real_timings: the copy was filmed on the recorded voice with no sentence estimated, so its
+    measurement stands for the real video; else it is stamped with the copy's own files and reads as stale afterwards."""
     m = pathlib.Path(out) / 'map.md'
     if not m.exists() or not (pathlib.Path(video) / 'visuals/image_notes.yaml').exists(): return None
     import pic_common, ocr_check, note_match, legibility
     video = pathlib.Path(video); real = pathlib.Path(real or video); page = pathlib.Path(work) / 'page.html'
     def leg():
-        if page.exists(): legibility.measure(video, page, out); d = json.loads((pathlib.Path(out) / 'legibility.json').read_text()); legibility.write_report(real, d, out); return legibility.judge(real, d)[0]
-        return [(pic_common.bad(real), 'LEGIBILITY: no built page (work/page.html) to measure')]
+        if page.exists(): legibility.measure(video, page, out, source=real if real_timings else video); d = json.loads((pathlib.Path(out) / 'legibility.json').read_text()); legibility.write_report(real, d, out); return legibility.judge(real, d)[0]
+        return [(pic_common.bad(real, 'legibility'), 'LEGIBILITY: no built page (work/page.html) to measure')]
     def ocr(): ocr_check.run(real, out); return ocr_check.check(real)
     def note(): note_match.run(real, out); return note_match.check(real)
     lines = []
     for label, report, fn in (('OCR', 'ocr_report.md', ocr), ('NOTEMATCH', 'note_match.md', note), ('LEGIBILITY', 'legibility.md', leg)):
         try: res = fn()
-        except Exception as e: res = [(pic_common.bad(real), f'{label}: could not run ({type(e).__name__}: {str(e)[:120]})')]
+        except Exception as e: res = [(pic_common.bad(real, 'legibility' if label == 'LEGIBILITY' else ''), f'{label}: could not run ({type(e).__name__}: {str(e)[:120]})')]
         found = [t for s, t in res if s != 'PASS']
         verdict = 'FAIL' if any(s == 'FAIL' for s, _ in res) else 'WARN' if found else 'PASS'
         first = (found or [t for _, t in res] or ['nothing to check'])[0]
@@ -299,7 +301,7 @@ def main(a):
     variety_into_map(p['copy'], out)
     r18_into_map(p['copy'], work, out, p['video'])
     r19_into_map(p['copy'], out, p['video'])
-    picture_checks_into_map(p['copy'], work, out, p['video'])
+    picture_checks_into_map(p['copy'], work, out, p['video'], real_timings=p['timings'] == 'recorded' and not est_notes)
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')
