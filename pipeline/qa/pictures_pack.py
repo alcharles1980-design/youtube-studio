@@ -205,6 +205,32 @@ def r19_into_map(video, out, real=None):
     m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
 
 
+def picture_checks_into_map(video, work, out, real=None):
+    """(22 Dec 2026, MASTER_PLAN phase 3) OCR / NOTEMATCH / LEGIBILITY lines in map.md's header: the pictures are read for unasked lettering (ocr_report.md, ocr_crops/),
+    compared with their notes (note_match.md and sheets, for the art-director) and the on-screen words measured (legibility.md, legibility.json, which contract_check
+    reads). The first run of a video reads every picture: allow 10 to 20 minutes on 2 cores; later runs read only new pictures. FAIL for videos dated 2026-12-23 or later."""
+    m = pathlib.Path(out) / 'map.md'
+    if not m.exists() or not (pathlib.Path(video) / 'visuals/image_notes.yaml').exists(): return None
+    import pic_common, ocr_check, note_match, legibility
+    video = pathlib.Path(video); real = pathlib.Path(real or video); page = pathlib.Path(work) / 'page.html'
+    def leg():
+        if page.exists(): legibility.measure(video, page, out); d = json.loads((pathlib.Path(out) / 'legibility.json').read_text()); legibility.write_report(real, d, out); return legibility.judge(real, d)[0]
+        return [(pic_common.bad(real), 'LEGIBILITY: no built page (work/page.html) to measure')]
+    def ocr(): ocr_check.run(real, out); return ocr_check.check(real)
+    def note(): note_match.run(real, out); return note_match.check(real)
+    lines = []
+    for label, report, fn in (('OCR', 'ocr_report.md', ocr), ('NOTEMATCH', 'note_match.md', note), ('LEGIBILITY', 'legibility.md', leg)):
+        try: res = fn()
+        except Exception as e: res = [(pic_common.bad(real), f'{label}: could not run ({type(e).__name__}: {str(e)[:120]})')]
+        found = [t for s, t in res if s != 'PASS']
+        verdict = 'FAIL' if any(s == 'FAIL' for s, _ in res) else 'WARN' if found else 'PASS'
+        first = (found or [t for _, t in res] or ['nothing to check'])[0]
+        lines.append(f'{label} {verdict} ({len(found)} finding(s), full list {report}): {first.split(": ", 1)[-1][:170]}')
+    t = m.read_text().split('\n'); at = next((k + 1 for k, l in enumerate(t[:30]) if l.startswith('SHOTS')), 5)
+    for k, l in enumerate(lines): t.insert(at + k, l); print(l)
+    m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
+
+
 def guard_accepted(video, allow=None):
     """(PILOT_LESSONS 97, 20 Dec 2026) refuse (exit 2) to build pictures unless gate 4 is closed for the CURRENT script: Albert's recorded yes, or a current passing cold review and
     viewer test (contract_check.script_accepted). Videos dated 2026-12-17 or later only. --allow-unaccepted "<reason of 15+ characters>" goes ahead and prints the reason: for opening tests only."""
@@ -273,6 +299,7 @@ def main(a):
     variety_into_map(p['copy'], out)
     r18_into_map(p['copy'], work, out, p['video'])
     r19_into_map(p['copy'], out, p['video'])
+    picture_checks_into_map(p['copy'], work, out, p['video'])
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')
