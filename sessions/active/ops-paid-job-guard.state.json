@@ -7,7 +7,7 @@
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/state.py show",
+  "next_step": "a fresh reviewer reads commit 80ead0d1 (not the builder, not started by it), then from /home/claude/ys-guard: `AGENT_ID=<lead id> python3 scripts/agents.py reviewed ops/paid-job-guard <report> <commit>` and `AGENT_ID=<lead id> bash scripts/ship.sh \"Money guard and run record on every paid job (phase 2)\"`",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",

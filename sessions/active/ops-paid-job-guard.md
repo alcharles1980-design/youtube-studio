@@ -6,7 +6,7 @@ Branch: ops/paid-job-guard
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- a fresh reviewer reads commit 80ead0d1 (not the builder, not started by it), then from /home/claude/ys-guard: `AGENT_ID=<lead id> python3 scripts/agents.py reviewed ops/paid-job-guard <report> <commit>` and `AGENT_ID=<lead id> bash scripts/ship.sh "Money guard and run record on every paid job (phase 2)"`
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
