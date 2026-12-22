@@ -60,8 +60,8 @@ def ours(rec):
 
 
 @contextlib.contextmanager
-def _guard():
-    g = pathlib.Path(str(path()) + '.guard'); g.parent.mkdir(parents=True, exist_ok=True)
+def _guard(lock=None):
+    g = pathlib.Path(str(lock or path()) + '.guard'); g.parent.mkdir(parents=True, exist_ok=True)
     with open(g, 'a') as f:
         fcntl.flock(f, fcntl.LOCK_EX); yield
 
@@ -72,16 +72,17 @@ def _take(name):
         rec = read()
         if rec and stale(rec): print(f"heavy lock: cleared a stale lock ({rec['name']}, pid {rec['pid']})", flush=True); rec = None
         if rec: return (True, None) if ours(rec) else (False, rec)
-        new = dict(pid=os.getpid(), start=stat_of(os.getpid())[2], boot=boot_id(), name=name, since=time.strftime('%Y-%m-%d %H:%M:%S'))
+        new = dict(pid=os.getpid(), start=stat_of(os.getpid())[2], boot=boot_id(), name=name, since=time.strftime('%Y-%m-%d %H:%M:%S'), lock=str(path()))
         tmp = pathlib.Path(f'{path()}.{os.getpid()}'); tmp.write_text(json.dumps(new)); os.replace(tmp, path())
         return True, new
 
 
 def release(mine):
     if not mine or mine['pid'] != os.getpid(): return
-    with _guard():
+    taken = pathlib.Path(mine['lock'])      # the file taken, even if YS_HEAVY_LOCK changed since (a test points it elsewhere)
+    with _guard(taken):
         try:
-            if json.loads(path().read_text()) == mine: path().unlink()
+            if json.loads(taken.read_text()) == mine: taken.unlink()
         except (OSError, ValueError): pass
     if os.environ.get(ENV) == token(mine): os.environ.pop(ENV)
 

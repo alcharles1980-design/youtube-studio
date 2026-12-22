@@ -26,13 +26,20 @@ def git(*a, cwd=ROOT):
 def is_test(p): return fnmatch.fnmatch(p, 'tests/test_*.py') or fnmatch.fnmatch(p, 'tests/test_*.sh')
 
 
+def heavy(sha):
+    """-> the fix tests of this commit that are slow-listed (tests/slow_tests.txt): running those is heavy work."""
+    f = ROOT / 'tests/slow_tests.txt'
+    slow = {l.split('#')[0].strip() for l in f.read_text().splitlines()} if f.exists() else set()
+    return [p for p in git('diff-tree', '--no-commit-id', '--name-only', '--no-renames', '--diff-filter=AM', '-r', sha).split('\n') if is_test(p) and p.split('/')[-1] in slow]
+
+
 def run_test(tree, rel):
     """-> 'pass' | 'fail' | 'inconclusive: why'"""
     f = tree / rel
     if not f.is_file(): return 'inconclusive: the test file is not there'
     tmp = tempfile.mkdtemp(prefix='ff-')
     try:
-        p = subprocess.Popen(['bash' if rel.endswith('.sh') else sys.executable, str(f)], cwd=tree, env={**ENV, 'TMPDIR': tmp, 'PYTHONDONTWRITEBYTECODE': '1'},
+        p = subprocess.Popen(['bash' if rel.endswith('.sh') else sys.executable, str(f)], cwd=tree, env={**{k: v for k, v in ENV.items() if k != 'YS_HEAVY_HELD'}, 'TMPDIR': tmp, 'PYTHONDONTWRITEBYTECODE': '1', 'YS_HEAVY_LOCK': f'{tmp}/heavy.lock'},
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         try: rc = p.wait(timeout=LIMIT)
         except subprocess.TimeoutExpired: rc = None
@@ -71,6 +78,8 @@ def check(base):
         fixes = [v.strip() for l in git('log', '-1', '--format=%(trailers:key=Fixes,valueonly,unfold)', sha).splitlines() for v in l.split(',') if v.strip()]
         if fixes: todo.append((sha, fixes))
     if not todo: return 0, []
+    if any(heavy(sha) for sha, _ in todo):      # Q12: only then; light fix tests must not stop a ship while a render runs
+        sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; heavylock.acquire('failfirst (a slow fix test)')
     hold = pathlib.Path(tempfile.mkdtemp(prefix='failfirst-')); tree = hold / 'tree'; bad = []
     try:
         git('worktree', 'add', '-q', '--detach', str(tree), 'HEAD')

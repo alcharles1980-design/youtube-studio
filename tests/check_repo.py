@@ -32,8 +32,13 @@ if not NO_TESTS:      # 21 Dec 2026: a full run once filled the disk (a test hel
     _min = float(os.environ.get('CHECK_REPO_MIN_FREE_GB', diskcheck.MIN_FREE_GB))
     for _d in (ROOT, pathlib.Path('/tmp')):
         if diskcheck.free_gb(_d) < _min: sys.exit(f'check_repo: not started: {diskcheck.free_gb(_d):.1f} GB free on the disk of {_d}, under {_min:g} GB; free disk first (the tests write temp files).\n' + '\n'.join(diskcheck.report(None, ROOT)))
-    import heavylock; heavylock.acquire('check_repo', min_gb=_min)      # Q12: one heavy job on the machine at a time; the tests it starts pass
 if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in this call (lints only); never use it before a push !!!')
+# Q12: the repo check is light and NEVER takes the machine's heavy lock (a render running for hours must not refuse a push or a ship). Its tests get a private lock, so the small renders and packs
+# they make do not meet a real one. The one heavy file, test_cloud_states.py, is given the real lock and runs its quick set when another job holds it (the check on GitHub, on an idle machine, runs it in full).
+TEST_LOCK = os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock'
+def test_env(name):
+    if name == 'test_cloud_states.py': return {'YS_HEAVY_LOCK': TEST_LOCK, 'YS_HEAVY_FALLBACK': 'quick'}
+    return {'YS_HEAVY_LOCK': f'/tmp/ys-heavy-tests.{os.getpid()}.lock'}
 HELD = {h for h in subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n') if h}
 HELD_DIRS = {str(par) for h in HELD for par in pathlib.PurePosixPath(h).parents if str(par) != '.'}
 def held(p):
@@ -308,8 +313,11 @@ for t_ in ([] if NO_TESTS else TEST_FILES):
     if t_ in SKIPPED: continue
     t1 = time.time()
     cap_ = CAPS.get(t_, int(os.environ.get('CHECK_REPO_TEMP_CAP_MB', '1500')))
-    rc_, out_, peak_ = tempcap.run([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT, cap_, cwd=ROOT)      # own process group: a hang is cut off whole
+    rc_, out_, peak_ = tempcap.run([sys.executable, str(ROOT / 'tests' / t_)], TEST_LIMIT, cap_, cwd=ROOT, env=test_env(t_))      # own process group: a hang is cut off whole
     if rc_ == 'cap': fails.append(f'tests/{t_} STOPPED: its temp files passed {cap_} MB (peak {peak_:.0f} MB); make the test smaller or clean up as it goes (tests/temp_caps.txt)')
+    elif rc_ == 'left': fails.append(f'tests/{t_} left processes running after it ended (they were stopped): wait for or kill what the test starts')
+    if 'HEAVY TEST SKIPPED' in out_: print(f'check_repo: !!! tests/{t_}: another heavy job holds the lock, so only its quick set ran !!!')
+    if rc_ in ('cap', 'left'): pass
     elif rc_ is None: fails.append(f'tests/{t_} HUNG: no result in {TEST_LIMIT} s, so it was stopped (run it by hand: python3 tests/{t_})')
     elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
     LAPS.append((time.time() - t1, f'tests/{t_}')); T_LAP = time.time()

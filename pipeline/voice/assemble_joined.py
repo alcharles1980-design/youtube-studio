@@ -183,6 +183,10 @@ def combine(out, voice_dir, n_hook, body_recs):
     return pathlib.Path(out) / 'sentences.json'
 
 
+def lock():      # Q12: one heavy job on the machine at a time
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock; heavylock.acquire('voice assemble joined')
+
+
 def main(argv):
     if argv and argv[0] == 'body': return main_body(argv[1:])
     if len(argv) < 5 or '--passage' not in argv: sys.exit(__doc__)
@@ -199,4 +203,5 @@ def main(argv):
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 2: lock()
     main(sys.argv[1:])

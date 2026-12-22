@@ -164,7 +164,7 @@ def bundle(work, chunk_list, out):
     work = pathlib.Path(work)
     with tarfile.open(out, 'w') as t:
         for n in needed_files(work, chunk_list): t.add(work / n, f'work/{n}')
-        t.add(ROOT / 'pipeline/render/engine/shoot.py', 'work/shoot.py')
+        for n in ('shoot.py', 'heavylock.py', 'diskcheck.py'): t.add(ROOT / 'pipeline/render/engine' / n, f'work/{n}')      # shoot.py imports the lock (Q12)
     return out
 
 

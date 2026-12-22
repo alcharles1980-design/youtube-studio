@@ -16,5 +16,6 @@ async def main(stills=None):
             await pg.evaluate(f'render({f/FPS})')
             ff.stdin.write(await pg.screenshot(type='jpeg',quality=92))
         ff.stdin.close(); ff.wait(); await b.close(); print('frames',n)
+sys.path.insert(0, __file__.rsplit('/', 2)[0] + '/engine'); import heavylock; heavylock.acquire('buffett hook shoot')      # Q12
 if len(sys.argv)>1: asyncio.run(main([float(x) for x in sys.argv[1:]]))
 else: asyncio.run(main())
