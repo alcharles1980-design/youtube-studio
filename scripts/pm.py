@@ -27,6 +27,7 @@ import engine      # noqa: E402
 
 ASK_STALE_DAYS, BRANCH_WARN_DAYS, BRANCH_REAL_DAYS = 7, 3, 7
 MEDIA_SUFFIX = ('.mp4', '.mov', '.wav', '.mp3')
+COLLAPSE_OVER, COLLAPSE_NAMES = 5, 3      # the phone-short report: more WARNs than this under one code become one line
 
 
 # ------------------------------------------------------------------ pure analysis (plain data in, findings out; the tests feed these fixtures)
@@ -214,6 +215,23 @@ def gather(today=None, fetch=False, run=git):
 def day_s(d): return f"{d.day} {engine.MONTHS[d.month - 1].capitalize()}"
 
 
+def risk_lines(f, d):
+    """The report's RISKS section. Every REAL finding has its own line. A WARN code with more than COLLAPSE_OVER findings (ask-stale: one per open ask,
+    all of them past the limit on the same day) is one line: the count, the oldest ask ids (first items for other codes) and where to read them all."""
+    since = {a['id']: a['since'] for a in d.get('asks', []) if a.get('since')}
+    groups = {}
+    for x in f: groups.setdefault(x[:2], []).append(x[2])
+    L = []
+    for (level, code), texts in groups.items():
+        if level == 'REAL' or len(texts) <= COLLAPSE_OVER: L += [f"- {level} {code}: {t}" for t in texts]; continue
+        names = [t.split(':')[0][:60] for t in texts]
+        ask = code.startswith('ask-')
+        if ask: names.sort(key=lambda i: since.get(i, datetime.date.max))
+        L.append(f"- {level} {code}: {len(texts)} items, {'oldest' if ask else 'first'}: {', '.join(names[:COLLAPSE_NAMES])} "
+                 "(all: python3 scripts/pm.py risks" + ("; queue: python3 scripts/state.py show)" if ask else ")"))
+    return L
+
+
 def render_report(d):
     t, s, L = d['today'], d['settings'], []
     f = findings(d)
@@ -244,7 +262,7 @@ def render_report(d):
     L += [f"- {n}: {a}d" for n, a in sorted(d['branches'], key=lambda x: -x[1])] or ['- none']
     if d['branches_note']: L.append('- ' + d['branches_note'])
     L.append("\nRISKS")
-    L += [f"- {a} {b}: {c}" for a, b, c in f] or ['- none']
+    L += risk_lines(f, d) or ['- none']
     return '\n'.join(L)
 
 
