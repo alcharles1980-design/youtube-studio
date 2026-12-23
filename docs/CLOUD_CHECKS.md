@@ -4,7 +4,7 @@ Albert, 22 Dec 2026: cloud first. The workspace (2 cores) restarts often and kil
 
 ## Commands
 ```
-python3 pipeline/cloud_checks.py suite                          the steps CI runs, in --shards jobs side by side (default 6; 1 = one job)
+python3 pipeline/cloud_checks.py suite                          the steps CI runs, split into jobs side by side as CI splits them (--shards 1 = one job)
 python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py    some test files
 python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pictures pack, note / OCR / legibility checks
   --commit REF (default HEAD)   --wait S (default 480)   --again   --timeout S   --flavor F (default cpu-upgrade)
@@ -16,7 +16,7 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 `tests` mode refuses a file that defines `test_` functions with no `__main__` runner: run as a script it would pass having run nothing.
 
 ## `suite` and `tests` copy CI's machine; what a PASS covers
-- The commands are read at launch from the commit's own `.github/workflows/validate.yml` (every `run:` step, in order) and `.agent-team.yaml` `ci_setup`, so a new apt or pip install in CI reaches the job by itself. The secret scan is gitleaks 8.24.3 over the commits the branch adds to `origin/main`. Sharded test jobs run here as one whole run.
+- The commands are read at launch from the commit's own `.github/workflows/validate.yml` (every `run:` step, in order) and `.agent-team.yaml` `ci_setup`, so a new apt or pip install in CI reaches the job by itself. The secret scan is gitleaks 8.24.3 over the commits the branch adds to `origin/main`. CI's sharded test step runs here sharded too (next section); with `--shards 1` it is one whole run. The job that gathers CI's artifacts may only judge (the job-results loop, `ci_shards.py verify`); anything more in it is refused.
 - Anything in the workflow the job does not reproduce (a new action such as `setup-node`, another runner, a new kind of step) is refused before launch, and `tests/test_cloud_checks.py` turns red on the pull request that adds it.
 - Image `ubuntu:26.04` (CI's `ubuntu-latest` on 22 Dec 2026), its apt python (3.14), node 24.24.0 (pinned, checksummed), a venv for the pip installs, a non-root user `runner` with sudo, `CI=true`. No Playwright, tesseract or word list, as in CI: tests that skip themselves in CI skip here too.
 - What the runner image has preinstalled cannot be derived (`RUNNER_APT` and the node pin in `run_check.py`). When GitHub moves `ubuntu-latest`, update them; the run log's "Runner Image" group names the image.
@@ -25,11 +25,9 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - One job is slower than GitHub: 60 min in the job against 29 (23 Dec 2026). A step other than the repo check is cut at 25 min.
 
 ## The suite in shards
-- Job 1 runs CI's other steps (hooks self-test, adapter check, skill lint, secret scan). `test_c9_clean_tree.py` and `test_cloud_states.py`, the two longest, get a job each. The other files are split by the seconds in the results already on this machine.
-- A shard runs `tests/check_repo.py` itself (its lints, loop and tree guard), with the other shards' files added to its skip list in memory (`SHARD_DRIVER`); so the lints run in every shard. The checkout is not changed.
-- PASS only if every job passed AND every `tests/test_*.py` of the commit ran in exactly one job, judged from what the jobs say they ran. A missing shard or file is NO VERDICT, never a pass. The merged result is `suite/result.json`.
-- The split is saved per commit (`suite-N.plan.json`), so running the same command again polls the same jobs.
-- One record, ESTIMATE row and ACTUAL row per job. The worst case of all jobs together must be under $0.50, checked before the first launch (6 jobs x 45 min: $0.14).
+- One shard logic, CI's. Job 1 runs CI's other steps (adapter check, skill lint, hooks self-test, secret scan). Then one job per CI shard (`SHARDS` in validate.yml, today 7, so 8 jobs): each runs CI's own step at the commit, `CHECK_REPO_SHARD="$SHARD/$SHARDS" ... bash scripts/repo_ci.sh`, so job i+1 runs the files of CI's `shard (i)` (`scripts/ci_shards.py`). `--shards N` (N >= 4) splits the tests into N-1 instead. A commit whose workflow has no sharded step needs `--shards 1`.
+- PASS only if every job passed AND every `tests/test_*.py` of the commit ran in exactly one job, judged by `ci_shards.verify` from what each `check_repo.py` says it ran. A missing shard or file is NO VERDICT, never a pass. The merged result is `suite/result.json`.
+- One record, ESTIMATE row and ACTUAL row per job. The worst case of all jobs together must be under $0.50, checked before the first launch (8 jobs x 45 min: $0.18).
 - The longest single test file sets the floor (about 9 min plus setup); more shards do not go below it.
 - Python packages are whatever the requirements files resolve to that day.
 

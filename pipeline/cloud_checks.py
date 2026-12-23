@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """cloud_checks.py: run a heavy check of one PUSHED commit on a Hugging Face CPU job and bring the verdict back (docs/CLOUD_CHECKS.md; Albert, 22 Dec 2026: cloud first).
 
-  python3 pipeline/cloud_checks.py suite                         everything CI runs, split over --shards jobs side by side (default 6; 1 = one job)
+  python3 pipeline/cloud_checks.py suite                         everything CI runs, split into jobs side by side as CI splits it (--shards: default CI's count + 1; 1 = one job)
   python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py   those test files
   python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
   options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (pay for it again on purpose)  --timeout S  --flavor F
@@ -9,11 +9,12 @@
 Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 still running: run the SAME command again (it polls that job; it never launches another).
 One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 Each job has a timeout; its worst case (price x timeout) must be under $0.50. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, time
+import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'pipeline'))
+sys.path.insert(0, str(ROOT / 'pipeline')); sys.path.insert(0, str(ROOT / 'scripts'))
 import paidjob
+import ci_shards      # CI's own split and its own "every file ran in exactly one shard" verdict (one shard logic)
 
 DATASET = 'Greattests/youtube-studio-media'
 IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'      # pictures
@@ -27,10 +28,6 @@ REPO_VIDEO = 'repo-checks'      # the name the run record and cost rows use for 
 PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
 JOB_CAP_USD = 0.50
 TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600}
-SHARDS = 6
-ALONE = ('tests/test_c9_clean_tree.py', 'tests/test_cloud_states.py')      # the two longest test files: a shard each
-DEFAULT_SECONDS = 6.0      # a file never timed
-OWN_TEST = 'python3 tests/check_repo.py'      # what a shard runs in place of scripts/repo_ci.sh
 EXPECTED_MIN = {'suite': 60, 'shard': 12, 'tests': 4, 'pictures': 20}      # only for the estimate on the ESTIMATE row
 POLL = 15
 
@@ -57,7 +54,8 @@ def origin_heads_with(sha):
 
 
 def ci_plan(sha):
-    """-> (install commands, every command) of the CI workflow AT THE COMMIT, so the job cannot drift from CI. Anything this cannot reproduce is refused, never skipped."""
+    """-> (install commands, every command, the sharded step or None) of the CI workflow AT THE COMMIT, so the job cannot drift from CI. Anything this cannot reproduce is
+    refused, never skipped. The sharded step is {cmd: CI's own command, setup: the installs before it, shards: CI's count}."""
     import yaml
     def read(path):
         r = git('show', f'{sha}:{path}')
@@ -68,10 +66,14 @@ def ci_plan(sha):
     def env_ok(e, where):
         if set(e or {}) - {'SHARD', 'SHARDS'}: no(f'sets env {", ".join(sorted(set(e) - {"SHARD", "SHARDS"}))} on {where}')
     env_ok(wf.get('env'), 'the workflow')
-    cmds = []
+    if 'defaults' in wf: no('has workflow-level defaults (shell or working directory)')
+    cmds = []; sharded = None
     for name, job in wf['jobs'].items():
         steps = job.get('steps') or []
-        if any(str(s.get('uses', '')).startswith('actions/download-artifact@') for s in steps): continue      # only gathers what other jobs made
+        if any(str(s.get('uses', '')).startswith('actions/download-artifact@') for s in steps):      # the gate job: it judges what the other jobs did (merge() does that here)
+            more = [s['run'] for s in steps if 'run' in s and 'needs.*.result' not in str(s.get('env')) and not re.fullmatch(r'python3 scripts/ci_shards\.py verify[^\n;&|]*', s['run'].strip())]
+            if more: no(f'job {name} gathers the artifacts and also runs {more[0][:60]!r}')
+            continue
         if job.get('runs-on') not in CI_RUNNERS: no(f'job {name} runs on {job.get("runs-on")!r} (the job here is {CI_IMAGE})')
         extra = set(job) - {'runs-on', 'steps', 'strategy', 'permissions', 'name', 'timeout-minutes', 'env', 'needs'}
         if extra: no(f'job {name} has {", ".join(sorted(extra))}')
@@ -82,13 +84,19 @@ def ci_plan(sha):
                 if s['uses'].split('@')[0] not in CI_USES: no(f'uses {s["uses"]}')
                 continue
             cmd = s['run'].strip()
-            if re.search(CHECK_REPO_STEP, cmd) and 'CHECK_REPO_SHARD' in cmd: cmd = 'bash scripts/repo_ci.sh'      # CI splits the files over jobs; all shards = the whole run
-            else: env_ok(s.get('env'), f'the step {cmd[:60]!r}')
-            if '${{' in cmd or (re.search(r'\$\{?SHARDS?\b', cmd)): no(f'has an expression in the step {cmd[:60]!r}')
+            if re.search(CHECK_REPO_STEP, cmd) and 'CHECK_REPO_SHARD' in cmd:      # CI splits the test files over jobs; so does the suite here, with this very command
+                count = (wf.get('env') or {}).get('SHARDS')
+                if set(s.get('env') or {}) != {'SHARD'} or '${{' in cmd or not isinstance(count, int) or ((job.get('strategy') or {}).get('matrix') or {}).get('shard') != list(range(1, count + 1)):
+                    no(f'splits the repo check in a way this does not know (job {name}: env SHARD, SHARDS and the matrix 1..SHARDS are expected)')
+                sharded = dict(cmd=cmd, shards=count); cmd = 'bash scripts/repo_ci.sh'      # for the one-job suite: all shards = the whole run
+            else:
+                env_ok(s.get('env'), f'the step {cmd[:60]!r}')
+                if '${{' in cmd or re.search(r'\$\{?SHARDS?\b', cmd): no(f'has an expression in the step {cmd[:60]!r}')
             if cmd not in cmds: cmds.append(cmd)
     setup = [c for c in cmds if re.search(r'\b(apt-get|pip3?)\b[^\n]*\binstall\b', c)]
     own = read('.agent-team.yaml').get('ci_setup')      # what scripts/repo_ci.sh runs before the tests (a `tests` run does not call it)
-    return setup + ([own.strip()] if own else []), cmds
+    if sharded: sharded['setup'] = setup      # without ci_setup: the sharded command (scripts/repo_ci.sh) runs that itself, as in CI
+    return setup + ([own.strip()] if own else []), cmds, sharded
 
 
 CHECK_REPO_STEP = r'scripts/repo_ci\.sh|tests/check_repo\.py'
@@ -188,7 +196,7 @@ def launch(api, o):
     timeout = o.timeout or TIMEOUT[o.mode]; price_h, est, _ = cost_of(api, o.mode, o.flavor, timeout)
     image = IMAGE if o.mode == 'pictures' else CI_IMAGE
     if o.mode != 'pictures':
-        setup, steps = ci_plan(sha)
+        setup, steps, _ = ci_plan(sha)
         part = dict(part, user='runner', setup=setup, **({'steps': steps} if o.mode == 'suite' else {}))
     return launch_job(api, o, sha, video, check, part, part, o.mode, image, job_source(), price_h, est, timeout, branch, url), check, sha
 
@@ -199,60 +207,32 @@ def files_at(sha):
     return sorted(f for f in git('ls-tree', '--name-only', sha, 'tests/').stdout.split('\n') if re.fullmatch(r'tests/test_[^/]*\.py', f))
 
 
-def known_seconds():
-    """{test file: seconds} from the results fetched to this machine, the newest winning; it only balances the shards, never decides whether a file runs"""
-    got = {}
-    for p in sorted((ROOT / 'WORK/cloud_checks').glob('checks/*/*/result.json'), key=lambda p: p.stat().st_mtime):
-        try: got.update(json.loads(p.read_text()).get('durations') or {})
-        except (ValueError, OSError): pass
-    return got
-
-
-def shard_files(files, n, seconds):
-    """-> n lists. The first is empty (CI's other steps run there: hooks self-test, adapter, skill lint, secret scan); ALONE files one each; the rest longest first into the lightest."""
-    alone = [f for f in ALONE if f in files]
-    rest_bins = n - 1 - len(alone)
-    if rest_bins < 1: raise NoVerdict(f'--shards {n}: at least {len(alone) + 2} (one for CI\'s other steps, one for each of the longest files, one for the rest), or 1')
-    bins = [[] for _ in range(rest_bins)]; load = [0.0] * rest_bins
-    for f in sorted((f for f in files if f not in alone), key=lambda f: (-seconds.get(f, DEFAULT_SECONDS), f)):
-        i = min(range(rest_bins), key=lambda i: (load[i], i)); bins[i].append(f); load[i] += seconds.get(f, DEFAULT_SECONDS)
-    return [[]] + [[f] for f in alone] + bins
-
-
 def launch_shards(api, o, sha, branch, url):
-    """-> [(record, check name)]: one job a shard. The whole suite's worst case is checked before the first launch."""
-    setup, steps = ci_plan(sha)
-    own = git('show', f'{sha}:.agent-team.yaml').stdout
-    if not re.search(r'(?m)^test:\s*' + re.escape(OWN_TEST) + r'\s*(#.*)?$', own): raise NoVerdict(f'REFUSED: .agent-team.yaml "test" is not `{OWN_TEST}`, so a shard would not run what CI runs. Use --shards 1. Nothing was launched.')
+    """-> [(record, check name)]: job 1 runs CI's other steps, then one job per CI test shard. The whole suite's worst case is checked before the first launch."""
+    _, steps, split = ci_plan(sha)
+    if not split: raise NoVerdict('REFUSED: validate.yml at this commit has no sharded repo check step to split. Use --shards 1. Nothing was launched.')
+    n = o.shards - 1 if o.shards else split['shards']
+    if n <= len(ci_shards.ALONE): raise NoVerdict(f"--shards {o.shards}: 1, or at least {len(ci_shards.ALONE) + 2} (one job for CI's other steps, one for each file that runs alone, one for the rest)")
     other = [c for c in steps if not re.search(CHECK_REPO_STEP, c)]
-    if len(other) == len(steps): raise NoVerdict('REFUSED: validate.yml has no repo check step to split. Use --shards 1. Nothing was launched.')
-    files = files_at(sha)
-    saved = ROOT / 'WORK/cloud_checks/checks' / sha / f'suite-{o.shards}.plan.json'      # asked again, the same shards: new timings must not move a file between them
-    if saved.exists() and not o.again: bins = json.loads(saved.read_text())
-    else: bins = shard_files(files, o.shards, known_seconds())
     timeout = o.timeout or TIMEOUT['shard']; price_h, est, worst = cost_of(api, 'shard', o.flavor, timeout)
-    if worst * len(bins) > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst * len(bins):.2f} for {len(bins)} shards is over the ${JOB_CAP_USD:.2f} a check may cost. Nothing was launched.')
-    saved.parent.mkdir(parents=True, exist_ok=True); saved.write_text(json.dumps(bins))
-    print(f'suite of {sha[:12]}: {len(files)} test files in {len(bins)} jobs, worst case ${worst * len(bins):.2f}')
+    if worst * (n + 1) > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst * (n + 1):.2f} for {n + 1} shards is over the ${JOB_CAP_USD:.2f} a check may cost. Nothing was launched.')
+    print(f'suite of {sha[:12]}: {len(files_at(sha))} test files, CI\'s other steps in 1 job and the tests in {n}, worst case ${worst * (n + 1):.2f}')
     source = job_source(); out = []
-    for i, names in enumerate(bins, 1):
-        check = f'suite-{i}of{len(bins)}'
-        part = dict(user='runner', setup=setup, **({'steps': other} if i == 1 else {'files': names}))
-        key_part = dict(shard=check, setup=setup, steps=other)      # not the file list: the same shard of the same commit is the same job
+    for i in range(1, n + 2):
+        check = f'suite-{i}of{n + 1}'
+        part = dict(user='runner', setup=split['setup'], **({'steps': other} if i == 1 else {'run': split['cmd'], 'shard': i - 1, 'of': n}))
+        key_part = dict(part, shard_job=check)
         out.append((launch_job(api, o, sha, REPO_VIDEO, check, part, key_part, 'suite' if i == 1 else 'shard', CI_IMAGE, source, price_h, est, timeout, branch, url), check))
     return out
 
 
 def merge(files, results, n):
-    """-> fault lines: every shard reported, and every test file ran in exactly one (from what each job says it RAN, not from the plan)"""
+    """-> fault lines: every job reported, and every test file ran in exactly one (from what each job's tests/check_repo.py says it RAN). The judge is CI's: ci_shards.verify."""
     faults = [f'no result from shard {i} of {n}' for i in range(1, n + 1) if f'suite-{i}of{n}' not in results]
-    seen = {}
-    for check, res in sorted(results.items()):
-        for f in res.get('durations') or {}: seen.setdefault(f, []).append(check)
-    faults += [f'{f} ran in NO shard' for f in files if f not in seen]
-    faults += [f'{f} ran in {len(s)} shards: {", ".join(s)}' for f, s in sorted(seen.items()) if len(s) > 1]
-    faults += [f'{f} ran but is not a test file of this commit' for f in sorted(set(seen) - set(files))]
-    if not files: faults.append('no test file found at all')
+    with tempfile.TemporaryDirectory() as t:
+        for check, res in results.items():
+            if res.get('shard'): (pathlib.Path(t) / f'shard-{check}.json').write_text(json.dumps({'shard': res['shard'], 'ran': {pathlib.PurePosixPath(f).name: s for f, s in res['durations'].items()}}))
+        faults += ci_shards.verify([pathlib.PurePosixPath(f).name for f in files], n - 1, t)
     return faults
 
 
@@ -347,7 +327,7 @@ def main(argv, api=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
-    a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=SHARDS)
+    a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=0)
     o = a.parse_args(argv)
     try:
         if api is None:

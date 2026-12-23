@@ -10,23 +10,6 @@ NODE_VERSION = '24.24.0'      # the runner's node (tests/test_page_tmpl_blank_no
 NODE_URL = f'https://nodejs.org/dist/v{NODE_VERSION}/node-v{NODE_VERSION}-linux-x64.tar.xz'
 NODE_SHA = 'e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17'
 CHECK_REPO_STEP = r'scripts/repo_ci\.sh|tests/check_repo\.py'
-# per-file times of tests/check_repo.py without touching it: a .pth in the job's venv writes its LAPS to a file when it ends
-DURATIONS_HOOK = '''import atexit, os, sys
-def _save():
-    m = sys.modules.get('__main__'); out = os.environ.get('YS_DURATIONS_FILE'); want = os.environ.get('YS_DURATIONS_OF')
-    if out and want and os.path.realpath(getattr(m, '__file__', None) or '/') == os.path.realpath(want):
-        with open(out, 'a') as fh: fh.writelines(f'{n} {d:.1f}\\n' for d, n in getattr(m, 'LAPS', []) if n.startswith('tests/'))
-atexit.register(_save)
-'''
-# one shard: tests/check_repo.py as it is (lints, its own loop and tree guard), with the files of other shards added to its SKIPPED list in memory; the checkout stays clean
-SHARD_DRIVER = '''import os, re, sys
-path = os.path.abspath(sys.argv[1]); mine = set(os.environ.pop('YS_SHARD_FILES').split())
-src, n = re.subn(r'(?m)^(SKIPPED = .*)$', lambda m: m.group(1) + '\\nSKIPPED += [t for t in TEST_FILES if t not in MINE_ and t not in SKIPPED]', open(path).read())
-if n != 1: sys.exit('shard driver: tests/check_repo.py has %d lines starting "SKIPPED = ", expected 1: the shard cannot be selected' % n)
-sys.argv = [path]; sys.path[0] = os.path.dirname(path)
-g = sys.modules['__main__'].__dict__; g.update(__file__=path, MINE_=mine)
-exec(compile(src, path, 'exec'), g)
-'''
 # pictures (not a CI step): the Playwright image
 APT = ['git', 'jq', 'ffmpeg', 'tesseract-ocr', 'wamerican']
 PIP = ['playwright==1.66.1', 'huggingface_hub']      # the image's browsers are built for this playwright (pipeline/render/engine/render_env.json)
@@ -117,10 +100,8 @@ def ci_setup(run, spec, work, token_free_env):
     run.must([sys.executable, '-c', FETCH, NODE_URL, NODE_SHA, str(work), 'node.tar.xz'])
     venv = work / 'venv'
     run.must([sys.executable, '-m', 'venv', str(venv)])
-    for d in venv.glob('lib/python*/site-packages'):
-        (d / 'ys_durations.py').write_text(DURATIONS_HOOK); (d / 'ys_durations.pth').write_text('import ys_durations\n')
-    run.env = dict(token_free_env, PATH=f"{venv}/bin:{work}/node-v{NODE_VERSION}-linux-x64/bin:{token_free_env.get('PATH', '')}", CI='true', LANG='C.UTF-8',
-                   YS_DURATIONS_FILE=str(work / 'durations.txt'), YS_DURATIONS_OF=str(work / 'repo/tests/check_repo.py'))
+    (work / 'runner_temp').mkdir(exist_ok=True)
+    run.env = dict(token_free_env, PATH=f"{venv}/bin:{work}/node-v{NODE_VERSION}-linux-x64/bin:{token_free_env.get('PATH', '')}", CI='true', LANG='C.UTF-8', RUNNER_TEMP=str(work / 'runner_temp'))
 
 
 def as_runner(run, spec, work):
@@ -137,7 +118,10 @@ def run_suite(run, repo, spec, work):
     run.must([sys.executable, '-c', FETCH, GITLEAKS_URL, GITLEAKS_SHA, str(work), 'gitleaks.tar.gz'])
     for cmd in spec['steps']:
         if re.search(r'\b(apt-get|pip3?)\b[^\n]*\binstall\b', cmd): run.must(bash(cmd), cwd=repo, user=run.user)      # CI's installs: a failure is no verdict
-        else: run.step(cmd.split('\n')[0][:100], bash(cmd), repo, limit=None if re.search(CHECK_REPO_STEP, cmd) else CI_STEP_LIMIT, failing=repo_failures)
+        else:
+            check = re.search(CHECK_REPO_STEP, cmd)      # the repo check says what it ran and how long each file took
+            env = dict(run.env, CHECK_REPO_SHARD_OUT=str(work / 'runner_temp/shard-all.json')) if check else None
+            run.step(cmd.split('\n')[0][:100], bash(cmd), repo, limit=None if check else CI_STEP_LIMIT, env=env, failing=repo_failures)
     # the commits the branch adds to main (a commit already on main: what it brought in)
     p = subprocess.run(['git', '-c', 'safe.directory=*', 'merge-base', 'origin/main', spec['commit']], cwd=repo, capture_output=True, text=True)
     base = p.stdout.strip() if p.returncode == 0 else ''
@@ -147,16 +131,18 @@ def run_suite(run, repo, spec, work):
 
 
 def run_shard(run, repo, spec, work):
-    """this job's share of tests/check_repo.py: what scripts/repo_ci.sh does (ci_setup, then the check), for the files in spec['files'] only"""
+    """this job's share of the tests: CI's installs, then CI's own sharded step (spec['run'], from validate.yml at the commit) with the matrix number CI would give it"""
     for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
-    env = dict(run.env, YS_SHARD_FILES=' '.join(pathlib.PurePosixPath(f).name for f in spec['files']))
-    run.step(f"tests/check_repo.py, {len(spec['files'])} test files", ['python3', str(work / 'shard_driver.py'), 'tests/check_repo.py'], repo, env=env, failing=repo_failures)
+    env = dict(run.env, SHARD=str(spec['shard']), SHARDS=str(spec['of']))
+    run.step(f"tests/check_repo.py, shard {spec['shard']}/{spec['of']}", bash(spec['run']), repo, env=env, failing=repo_failures)
 
 
-def durations(work):
-    """-> {test file: seconds} from the check's own timing"""
-    f = work / 'durations.txt'
-    return {l.split()[0]: float(l.split()[1]) for l in f.read_text().splitlines()} if f.exists() else {}
+def report_of(work, spec):
+    """-> (shard, {test file: seconds}) from the report tests/check_repo.py wrote (CHECK_REPO_SHARD_OUT); ('', {}) when it wrote none"""
+    f = work / f"runner_temp/shard-{spec.get('shard', 'all')}.json"
+    if not f.exists(): return '', {}
+    d = json.loads(f.read_text())
+    return d['shard'], {f'tests/{n}': s for n, s in d['ran'].items()}
 
 
 def clip_setup(run, repo):
@@ -203,7 +189,6 @@ def main():
             hub = str(work / 'hub'); ci_setup(run, spec, work, run.env)
             run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub'])      # for the upload only: not in the venv the checks use
             sys.path.append(hub)
-        if spec['mode'] == 'shard': (work / 'shard_driver.py').write_text(SHARD_DRIVER)
         run.must(['git', 'clone', '-q', spec['url'], str(repo)])
         run.must(['git', 'checkout', '-q', '-B', spec['branch'], spec['commit']], cwd=repo)
         if spec['mode'] == 'pictures':
@@ -220,7 +205,7 @@ def main():
         res['versions'] = versions(run)
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])
-    res['durations'] = durations(work)
+    res['shard'], res['durations'] = report_of(work, spec)
     res['pack'] = sorted(p.relative_to(work).as_posix() for p in (work / 'pack').rglob('*') if p.is_file())      # this run's files: the dataset folder may also hold an earlier run's
     res.update(steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
     run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))

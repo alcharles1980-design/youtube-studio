@@ -40,7 +40,10 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     s = json.loads(jobs[-1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)
     step = dict(name='tests/test_a.py', rc=0 if kind == 'pass' else 1, ok=kind == 'pass', seconds=1.0, failing=[] if kind == 'pass' else ['AssertionError: the planted failure'])
     res = dict(tag=s['tag'], key=s['key'], commit=s['commit'], check=s['check'], ok=kind == 'pass', error='RuntimeError: apt failed' if kind == 'setup' else None, steps=[] if kind == 'setup' else [step], missing=[], seconds=60.0, pack=['pack/map.md'])
-    ran = {f: 1.0 for f in s.get('files') or []} if s['mode'] == 'shard' else {}
+    ran = {}; res['shard'] = ''
+    if s['mode'] == 'shard':
+        import ci_shards
+        res['shard'] = '%d/%d' % (s['shard'], s['of']); ran = {'tests/' + f: 1.0 for f in ci_shards.shard(ci_shards.test_files(), res['shard'])}
     if _word('lose', '') in ran: del ran[_word('lose', '')]
     if s['mode'] == 'shard' and _word('twice', ''): ran[_word('twice', '')] = 1.0
     res['durations'] = ran
@@ -229,10 +232,17 @@ PACK = CHECK + """pathlib.Path(sys.argv[2]).mkdir(parents=True)
 CI_STEPS = ['sudo apt-get install -y jq && pip install -r requirements-agent-team.txt', 'bash tests/test_hooks.sh', 'python3 scripts/adapter.py check', 'bash scripts/repo_ci.sh', 'python3 scripts/skill_lint.py']
 
 
+WRITES_REPORT = """import json, os
+out = os.environ.pop('CHECK_REPO_SHARD_OUT', '')
+if out: open(out, 'w').write(json.dumps({'shard': '', 'ran': {'test_a.py': 1.5}}))
+print("tests run (1): test_a.py")
+"""
+
+
 def suite_job(broken=None, limits=None):
     """the runner's suite mode on a stand-in commit -> (result, setup commands)"""
     m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runsuite_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'tests').mkdir(parents=True); (src / 'scripts').mkdir()
-    files = {'tests/test_hooks.sh': 'true\n', 'tests/check_repo.py': 'print("tests run (0):")\n', 'scripts/repo_ci.sh': 'python3 tests/check_repo.py\n', 'scripts/adapter.py': '', 'scripts/skill_lint.py': ''}
+    files = {'tests/test_hooks.sh': 'true\n', 'tests/check_repo.py': WRITES_REPORT, 'scripts/repo_ci.sh': 'python3 tests/check_repo.py\n', 'scripts/adapter.py': '', 'scripts/skill_lint.py': ''}
     if broken and broken in files: files[broken] = 'exit 1\n' if broken.endswith('.sh') else 'raise SystemExit(1)\n'
     for n, body in files.items(): (src / n).write_text(body)
     git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
@@ -265,58 +275,76 @@ def test_runner_suite_runs_what_ci_runs():
     expect(any(m_ in c for c in ran for m_ in ('9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c',)) and '--log-opts=' in log, f'a pinned, checksummed gitleaks scans the commits: {ran}')
     for broken in ('tests/test_hooks.sh', 'scripts/skill_lint.py', 'gitleaks'):
         res, ran, log = suite_job(broken); expect(not res['ok'] and not res['error'], f'{broken} failing fails the suite: {res}')
+    res, _, _ = suite_job(); expect(res['durations'] == {'tests/test_a.py': 1.5}, f'the one-job suite keeps the time of each file: {res["durations"]}')
 
 
 def ci_plan_of(workflow):
-    """cloud_checks.ci_plan on a scratch repo holding this workflow -> ('ok', steps) or ('refused', message)"""
+    """cloud_checks.ci_plan on a scratch repo holding this workflow -> ('ok', (setup, steps, split)) or ('refused', message)"""
     d = pathlib.Path(tempfile.mkdtemp(prefix='ys_ciplan_')); atexit.register(shutil.rmtree, d, True); (d / '.github/workflows').mkdir(parents=True)
     (d / '.github/workflows/validate.yml').write_text(workflow); (d / '.agent-team.yaml').write_text('ci_setup: sudo apt-get install -y ffmpeg\n')
     git(d, 'init', '-q', '-b', 'main'); git(d, 'add', '-A'); git(d, 'commit', '-qm', 'x')
     spec = importlib.util.spec_from_file_location('cloud_checks_x', ROOT / 'pipeline/cloud_checks.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.ROOT = d
-    try: return 'ok', m.ci_plan(git(d, 'rev-parse', 'HEAD'))[1]
+    try: return 'ok', m.ci_plan(git(d, 'rev-parse', 'HEAD'))
     except m.NoVerdict as e: return 'refused', str(e)
 
 
-SHARDED = '''on: push
-env: {SHARDS: 7}
-jobs:
-  static:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - run: sudo apt-get install -y jq && pip install -r requirements-agent-team.txt
-      - run: python scripts/adapter.py check
-      - uses: gitleaks/gitleaks-action@v2
-  tests:
-    runs-on: ubuntu-latest
-    strategy: {matrix: {shard: [1, 2]}}
-    steps:
-      - uses: actions/checkout@v6
-      - run: sudo apt-get install -y jq && pip install -r requirements-agent-team.txt
-      - env: {SHARD: '${{ matrix.shard }}'}
-        run: CHECK_REPO_SHARD="$SHARD/$SHARDS" bash scripts/repo_ci.sh
-      - uses: actions/upload-artifact@v6
-  all-shards:
-    needs: [static, tests]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v7
-      - run: python3 scripts/ci_shards.py verify
-'''
+INSTALL = 'sudo apt-get install -y jq && pip install -r requirements-agent-team.txt'
 
 
 def test_cloud_job_cannot_drift_from_ci():
     """the real workflow must be reproducible: a new action (setup-node, setup-python ...), another runner or a new kind of step turns this red on the pull request that adds it"""
-    how, got = ci_plan_of((ROOT / '.github/workflows/validate.yml').read_text())
-    expect(how == 'ok' and any('repo_ci.sh' in c or 'check_repo.py' in c for c in got), f'the real validate.yml: {how} {got}')
-    how, got = ci_plan_of(SHARDED)
-    expect(how == 'ok' and got == ['sudo apt-get install -y jq && pip install -r requirements-agent-team.txt', 'python scripts/adapter.py check', 'bash scripts/repo_ci.sh'], f'sharded CI is one whole run here: {how} {got}')
+    real = (ROOT / '.github/workflows/validate.yml').read_text(); how, got = ci_plan_of(real)
+    expect(how == 'ok', f'the real validate.yml: {how} {got}')
+    if how != 'ok': return
+    setup, steps, split = got
+    expect(all(any(w in c for c in steps) for w in ('adapter.py check', 'skill_lint.py', 'test_hooks.sh', 'scripts/repo_ci.sh')) and len(steps) == len(set(steps)), f'every CI step once: {steps}')
+    expect(split and split['shards'] == 7 and 'CHECK_REPO_SHARD="$SHARD/$SHARDS"' in split['cmd'] and 'CHECK_REPO_SHARD_OUT=' in split['cmd'] and split['setup'] == [INSTALL], f'CI\'s own sharded step: {split}')
+    expect(setup[0] == INSTALL and 'ffmpeg' in setup[-1], f'ci_setup is installed for a tests run only: {setup}')
+    for old, new, word in (('      - name: Every test file ran in exactly one shard\n', '      - run: bash scripts/new_check.sh\n      - name: Every test file ran in exactly one shard\n', 'new_check'),
+                           ('  SHARDS: 7\n', '  SHARDS: 6\n', 'splits'), ('permissions:\n', 'defaults: {run: {shell: sh}}\npermissions:\n', 'defaults'),
+                           ('  hooks:\n    runs-on: ubuntu-latest\n', '  hooks:\n    runs-on: ubuntu-24.04\n', 'ubuntu-24.04')):
+        expect(real.count(old) == 1, f'the workflow no longer holds {old!r}')
+        how, got = ci_plan_of(real.replace(old, new)); expect(how == 'refused' and word in got, f'{new!r} must be refused: {how} {got}')
     base = 'on: push\njobs:\n  t:\n    runs-on: %s\n    steps:\n      %s\n'
-    for runner_, step, word in (('ubuntu-latest', '- uses: actions/setup-node@v4', 'setup-node'), ('ubuntu-24.04', '- run: true', 'ubuntu-24.04'), ('ubuntu-latest', '- {run: "true", shell: pwsh}', 'shell'),
+    for runner_, step, word in (('ubuntu-latest', '- uses: actions/setup-node@v4', 'setup-node'), ('ubuntu-latest', '- {run: "true", shell: pwsh}', 'shell'),
                                 ('ubuntu-latest', '- {run: "true", env: {TOKEN: x}}', 'TOKEN')):
         how, got = ci_plan_of(base % (runner_, step))
         expect(how == 'refused' and word in got, f'{step} on {runner_} must be refused: {how} {got}')
+
+
+def shard_job(shard, broken=False, silent=False):
+    """the runner's shard mode running the REAL sharded step of validate.yml; the stand-in tests/check_repo.py is made of the real one's own shard lines and run by python3 as a script"""
+    m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runshard_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'tests').mkdir(parents=True); (src / 'scripts').mkdir()
+    real = (ROOT / 'tests/check_repo.py').read_text().splitlines(True)
+    at = lambda start: next(i for i, l in enumerate(real) if l.startswith(start))
+    stand_in = ['import json, os, pathlib, sys\nROOT = pathlib.Path(__file__).resolve().parent.parent\n',
+                "TEST_FILES = sorted(p.name for p in (ROOT / 'tests').glob('test_*.py'))\nSLOW = set(); SKIPPED = []; fails = []\n",
+                *real[at('SHARD = os.environ.pop('):at('for t_ in sorted(SLOW')], "LAPS = [(2.0, 'tests/' + t) for t in TEST_FILES if t not in SKIPPED]\n",
+                *real[at('ran_ = {'):at('if SHARD_OUT:') + 1], 'sys.exit(%d)\n' % broken]
+    (src / 'tests/check_repo.py').write_text(''.join(stand_in))
+    for n in ['c9_clean_tree', 'cloud_states'] + [f'x{i}' for i in range(9)]: (src / f'tests/test_{n}.py').write_text('')
+    shutil.copy(ROOT / 'scripts/ci_shards.py', src / 'scripts/ci_shards.py'); (src / '.gitignore').write_text('__pycache__/\n')
+    (src / 'scripts/repo_ci.sh').write_text('true\n' if silent else 'python3 tests/check_repo.py\n')
+    git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
+    must = m.Run.must
+    m.Run.must = lambda self, cmd, **kv: must(self, cmd, **kv) if cmd[0] == 'git' else ''
+    m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append(json.loads((work / 'result.json').read_text()))
+    step = ci_plan_of((ROOT / '.github/workflows/validate.yml').read_text())[1][2]['cmd']
+    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='suite-x', mode='shard', run=step, shard=shard, of=7, setup=[], image='i', timeout=900, work=str(d / 'w'))
+    old = dict(os.environ)
+    try:
+        os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
+    finally: os.environ.clear(); os.environ.update(old)
+    spec = importlib.util.spec_from_file_location('ci_shards_x', ROOT / 'scripts/ci_shards.py'); cs = importlib.util.module_from_spec(spec); spec.loader.exec_module(cs)
+    return sent[0], ['tests/' + f for f in cs.shard(cs.test_files(src), f'{shard}/7')]
+
+
+def test_runner_shard_runs_cis_step_and_reports_it():
+    for shard in (1, 3):
+        res, want = shard_job(shard)
+        expect(res['ok'] and res['shard'] == f'{shard}/7' and want and sorted(res['durations']) == want and set(res['durations'].values()) == {2.0}, f'CI\'s shard {shard}, its files and their times: {want} {res}')
+    res, want = shard_job(3, broken=True); expect(not res['ok'] and not res['error'] and sorted(res['durations']) == want, f'a red shard fails and still says what it ran: {res}')
+    res, _ = shard_job(3, silent=True); expect(res['shard'] == '' and res['durations'] == {}, f'a step that reports nothing claims nothing: {res}')
 
 
 def test_pushed_branch_outside_the_fetch_refspec_is_found():
@@ -325,18 +353,6 @@ def test_pushed_branch_outside_the_fetch_refspec_is_found():
     git(R.r, 'update-ref', '-d', 'refs/remotes/origin/ops/side') if git(R.r, 'for-each-ref', 'refs/remotes/origin/ops/side') else None
     rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1 and json.loads(R.jobs()[0]['env']['SPEC'])['branch'] == 'ops/side', f'a pushed branch this clone does not track: rc {rc}: {out[-400:]}')
     git(R.r, 'push', '-q', 'origin', ':ops/side'); rc, out = R.tests('--again'); expect(rc == 2 and 'push it first' in out and len(R.jobs()) == 1, f'deleted at origin: rc {rc}: {out[-300:]}')
-
-
-def test_time_per_test_file_is_saved():
-    m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_durs_')); atexit.register(shutil.rmtree, d, True)
-    (d / 'ys_durations.py').write_text(m.DURATIONS_HOOK)
-    (d / 'check_repo.py').write_text("import sys\nLAPS = [(1.25, 'tests/test_a.py'), (9.0, 'lint'), (2.0, 'tests/test_b.py')]\nsys.exit(1)\n")
-    (d / 'other.py').write_text((d / 'check_repo.py').read_text())
-    env = dict(os.environ, YS_DURATIONS_FILE=str(d / 'durations.txt'), YS_DURATIONS_OF=str(d / 'check_repo.py'))
-    for f in ('other.py', 'check_repo.py'):      # run as a script, with the hook loaded first as the venv's .pth does
-        p = subprocess.run([sys.executable, '-c', 'import sys, runpy; sys.path.insert(0, sys.argv[1]); import ys_durations; f = sys.argv[2]; main = sys.modules["__main__"]; main.__file__ = f; exec(compile(open(f).read(), f, "exec"), main.__dict__)', str(d), str(d / f)], env=env)
-        expect(p.returncode == 1, f'the hook does not change the exit code: {p.returncode}')
-    expect(m.durations(d) == {'tests/test_a.py': 1.2, 'tests/test_b.py': 2.0}, f'per-file times of the named check only: {m.durations(d)}')
 
 
 def test_ci_steps_are_not_cut_at_a_test_files_limit():
@@ -364,31 +380,19 @@ def shard_repo(extra=7):
 def test_suite_in_shards_launches_once_and_adds_up():
     R = shard_repo(); R.set('stage', 'RUNNING'); rc, out = R.run('suite')
     specs = [json.loads(j['env']['SPEC']) for j in R.jobs()]
-    expect(rc == 3 and len(specs) == 6, f'six jobs: rc {rc}, {len(specs)}: {out[-600:]}')
-    if len(specs) != 6: return
-    files = sorted(f for s in specs for f in s.get('files', []))
-    expect(files == sorted('tests/' + p.name for p in (R.r / 'tests').glob('test_*.py')), f'every file in exactly one shard: {files}')
-    expect(['tests/test_c9_clean_tree.py'] in [s.get('files') for s in specs] and ['tests/test_cloud_states.py'] in [s.get('files') for s in specs], f'the longest alone: {[s.get("files") for s in specs]}')
+    expect(rc == 3 and len(specs) == 8, f'CI\'s 7 shards and one job for its other steps: rc {rc}, {len(specs)}: {out[-600:]}')
+    if len(specs) != 8: return
+    expect([(s['mode'], s.get('shard'), s.get('of')) for s in specs[1:]] == [('shard', i, 7) for i in range(1, 8)] and all('CHECK_REPO_SHARD=' in s['run'] for s in specs[1:]), f'CI\'s own step, one job a shard: {specs[1:2]}')
     one = specs[0]; expect(one['mode'] == 'suite' and any('test_hooks.sh' in c for c in one['steps']) and not any('repo_ci.sh' in c for c in one['steps']), f'CI\'s other steps have their own job: {one.get("steps")}')
-    expect(sum(float(r['est_usd'] or 0) > 0 for r in R.rows()) == 6, f'an ESTIMATE row a job: {R.rows()}')
-    rc, out = R.run('suite'); expect(rc == 3 and len(R.jobs()) == 6, f'asked again, nothing new: rc {rc}, {len(R.jobs())}')
-    R.set('stage', 'COMPLETED'); rc, out = R.run('suite'); expect(rc == 0 and 'SUITE PASS' in out and len(R.jobs()) == 6, f'pass: rc {rc}: {out[-800:]}')
+    expect(sum(float(r['est_usd'] or 0) > 0 for r in R.rows()) == 8, f'an ESTIMATE row a job: {R.rows()}')
+    rc, out = R.run('suite'); expect(rc == 3 and len(R.jobs()) == 8, f'asked again, nothing new: rc {rc}, {len(R.jobs())}')
+    R.set('stage', 'COMPLETED'); rc, out = R.run('suite'); expect(rc == 0 and 'SUITE PASS' in out and len(R.jobs()) == 8, f'pass: rc {rc}: {out[-800:]}')
     for word, name, say in (('lose', 'tests/test_x3.py', 'ran in NO shard'), ('twice', 'tests/test_x3.py', 'ran in ')):
         R = shard_repo(); R.set(word, name); rc, out = R.run('suite'); expect(rc == 2 and say in out and 'SUITE PASS' not in out, f'{word}: files that do not add up are never a pass: rc {rc}: {out[-800:]}')
     R = shard_repo(); R.set('result', 'fail'); rc, out = R.run('suite'); expect(rc == 1 and 'SUITE FAIL' in out, f'one failing shard fails the suite: rc {rc}: {out[-500:]}')
     R = shard_repo(); rc, out = R.run('suite', '--timeout', '14400'); expect(rc == 2 and '$0.50' in out and not R.jobs(), f'the cap is on the sum of shards, before the first launch: rc {rc}, {len(R.jobs())}: {out[-300:]}')
     R = shard_repo(); rc, out = R.run('suite', '--shards', '3'); expect(rc == 2 and not R.jobs(), f'too few shards: rc {rc}')
-
-
-def test_shard_driver_runs_only_its_files():
-    """the real driver on the real tests/check_repo.py source line it needs, and on a stand-in check"""
-    m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_drv_')); atexit.register(shutil.rmtree, d, True); (d / 'tests').mkdir()
-    (d / 'driver.py').write_text(m.SHARD_DRIVER)
-    (d / 'tests/check_repo.py').write_text("import pathlib, sys\nTEST_FILES = ['test_a.py', 'test_b.py', 'test_c.py']\nSKIPPED = [t for t in TEST_FILES if t == 'test_c.py']\nprint(__name__, pathlib.Path(__file__).name, [t for t in TEST_FILES if t not in SKIPPED])\nsys.exit(3)\n")
-    p = subprocess.run([sys.executable, str(d / 'driver.py'), 'tests/check_repo.py'], cwd=d, capture_output=True, text=True, env=dict(os.environ, YS_SHARD_FILES='test_b.py'))
-    expect(p.returncode == 3 and p.stdout.strip() == "__main__ check_repo.py ['test_b.py']", f'only its files, same exit code: {p.returncode} {p.stdout} {p.stderr[-300:]}')
-    real = (ROOT / 'tests/check_repo.py').read_text().splitlines()
-    expect(sum(l.startswith('SKIPPED = ') for l in real) == 1, 'tests/check_repo.py lost the one line the shard driver selects by')
+    R = shard_repo(); rc, out = R.run('suite', '--shards', '4'); expect(rc == 0 and len(R.jobs()) == 4, f'--shards 4 is 3 test shards: rc {rc}, {len(R.jobs())}: {out[-500:]}')
 
 
 def pictures_job(files):
