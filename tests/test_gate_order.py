@@ -83,6 +83,12 @@ with tempfile.TemporaryDirectory() as d:
     expect(len([l for l in out.split('## Your lessons')[1].split('## Last handoff')[0].splitlines() if l.strip()]) <= 13, 'the lessons block is longer than 12 lines')
     expect(len(out.split('## Rules for this stage')[0].split()) <= 800, 'the brief above the rules block is over 800 words')      # 23 Dec 2026: the rules block is printed whole after it (docs/RULES_KB.md)
 
+# ---- 3b. the same limit on the REAL brief of a real video (23 Dec 2026: the fixture passed while SpaceX's scriptwriter brief stood at 1,009 words)
+for who in ('scriptwriter', 'voice-producer', 'art-director', 'render-engineer'):
+    out = subprocess.run([sys.executable, 'scripts/engine.py', 'brief', who, '2026-12-17-spacex-filings-story'], cwd=ROOT, capture_output=True, text=True, timeout=300).stdout
+    n = len(out.split('## Rules for this stage')[0].split())
+    expect('## Rules for this stage' in out and n <= 800, f'the real SpaceX brief for {who}: {n} words above the rules block (limit 800)')
+
 # ---- 4. approve.py in a scratch repo
 tmp = pathlib.Path(tempfile.mkdtemp()); S = tmp / 'r'
 try:

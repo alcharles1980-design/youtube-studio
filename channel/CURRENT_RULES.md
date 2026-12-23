@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 354. Left out on purpose: 3. Could not place: 8.
+Rules: 353. Left out on purpose: 5. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -132,7 +132,7 @@ Rules: 354. Left out on purpose: 3. Could not place: 8.
 
 ## 4. Script cold review (gate 4)
 (key `cold-review`; 14 rules)
-- **R11** Every script gets a cold review against ... (later: at most 3 scored rounds, then Albert decides ...) -> RU:R11 +1
+- **R11** Every script gets a cold review against ... -> RU:R11 +1
 - **PL65** Three cold-review rounds (80, 83, 83) read ... [no check] -> PL:PL65
 - **PL66** A showrunner edit widened what a source ... [no check] -> PL:PL66
 - **PL84** Albert accepted the viewer test as it ... [no check] -> PL:PL84 +1
@@ -148,14 +148,13 @@ Rules: 354. Left out on purpose: 3. Could not place: 8.
 - "Change the rule you can do 7 rounds ... -> RU:[R11 Every script]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
-(key `opening`; 7 rules)
+(key `opening`; 6 rules)
 - **R2** Hook: a huge number made concrete, then ... -> RU:R2 +1
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [chart_complete] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
 - **PL220** Review and patch loops: the cloud path ... [fix_rounds] -> PL:PL220 +1
 - Added 22 Dec 2026, docs/QUALITY_SYSTEM.md Q12; this narrows ... -> EN:[Faster production: parallel]
-- "Lets make a standing rule of 5 review ... -> RU:[R11 Every script]
 
 ## 5. Lines (gate 5)
 (key `lines`; 1 rules)
@@ -405,8 +404,10 @@ Rules: 354. Left out on purpose: 3. Could not place: 8.
 - IDs F, M, N, V and P are ... -> SF:[Added 14 Dec]
 
 ## Left out on purpose
+- superseded: (Added 14 Dec 2026 (setup review): at most 3 ... -> CL:[Rules (channel/RULES.md, from] (replaced by DL-e6911bd2 (rules/meta.jsonl: channel/RULES.md:112 "the limit is now **7 scored rounds**"; ops/engine.json max_fix_rounds 7))
 - not in force: PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? ... -> CL:[Look and sound]
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
+- superseded: (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ... -> RU:[R11 Every script] (replaced by RULES.md:112 ("This replaces the 5 above"))
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 
 ## Could not place

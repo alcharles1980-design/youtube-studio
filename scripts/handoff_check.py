@@ -7,7 +7,7 @@ Exit 0 = ready; 1 = at least one check failed (each failure names the file or co
 the bundle is built in a temp folder; every other step only reads. session.sh end runs it (so ship.sh does too); with --before-push
 (ship.sh sets SHIP_RUNNING=1) the "pushed" check is skipped because ship pushes right after.
 
-Checks (names for --skip): state, engine, pm, rules, kb (a warning only, never fails), evals, learn, session, clean, pushed, bundle, docs.
+Checks (names for --skip): state, engine, pm, rules, kb (stale rule records, rule search), evals, learn, session, clean, pushed, bundle, docs.
 It calls the repo's own tools instead of re-implementing them, and the one record of "what ready means" is this file."""
 import sys, os, re, subprocess, tempfile, json, pathlib, shutil
 
@@ -63,15 +63,20 @@ def check_rules(root):
 
 
 def check_kb(root):
-    """Rules knowledge base (23 Dec 2026, docs/RULES_KB.md): how many rules no check enforces and how many lines have no record. A WARNING only, never a failure."""
+    """Rules knowledge base (23 Dec 2026, docs/RULES_KB.md). FAILS on a stale, orphaned or contradicting record and on a retrieval
+    test set under its pass mark; rules without an enforcing check are only counted."""
     if not have(root, 'scripts/rules_kb.py'): return None, 'scripts/rules_kb.py is not in this copy (n/a)'
+    a = c_tool(root, 'scripts/rules.py', ['meta-check'], (0,), 'rule records match their pages', 'python3 scripts/rules.py meta-check, then confirm or delete each record')
+    if a[0] is not True: return a
+    if have(root, 'rules/retrieval_eval.json'):
+        b = c_tool(root, 'scripts/rules.py', ['eval'], (0,), 'rule search passes its test sets', 'python3 scripts/rules.py eval')
+        if b[0] is not True: return b
     rc, out = sh(root, sys.executable, str(root / 'scripts/rules.py'), 'coverage', '--json')
     try:
         c = json.loads(out)
-        return None, (f"WARN rules coverage: {c['manual']} of {c['rules']} rules have no enforcing check, {len(c['unrecorded'])} lines have no record in rules/meta.jsonl "
-                      '(python3 scripts/rules.py coverage; record new lines with: python3 scripts/rules.py seed)')
+        return True, f"rule records and search ok; {c['manual']} of {c['rules']} rules have no enforcing check (python3 scripts/rules.py coverage)"
     except (ValueError, KeyError):
-        return None, f'WARN rules coverage did not run (exit {rc}): {tail(out)}'
+        return False, f'rules coverage did not run (exit {rc}): {tail(out)}'
 
 
 def check_evals(root):

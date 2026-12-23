@@ -1049,7 +1049,8 @@ def lessons_for(agent, limit=12):
 def brief(snap, args):
     """The brief for the specialist who takes the next step of a video: everything a fresh agent needs in one print, read from the repo, nothing invented.
     No folder named: the video next_action() would offer (a held video is never offered). Under 800 words, then the stage's rules
-    block (stage_rules: every rule, none cut; 18 Dec 2026 pre-flight: every specialist sees every rule for its stage)."""
+    block (stage_rules: every rule, none cut; 18 Dec 2026 pre-flight: every specialist sees every rule for its stage).
+    Exit 1 when the video is held; else 4 when the rules block is over its budget (it is still printed whole)."""
     pos = [x for x in args if not x.startswith('--')]
     agent_arg = next((x for x in pos if (ROOT / '.claude/agents' / f'{x}.md').is_file()), '')      # `brief voice-producer [FOLDER]`
     folders = [re.sub(r'^(\./)?content/', '', x).rstrip('/') for x in pos if x != agent_arg]      # `content/<folder>/` (tab-completed) is the same as `<folder>`
@@ -1086,6 +1087,12 @@ def brief(snap, args):
     L += ['', '## Write only', f'- content/{v["folder"]}/ (your stage\'s files), then tick the box with the date and what the check found; never tick a box that is Albert\'s; save the note in handoff/.']
     while D and len(' '.join(L + D).split()) > 800 and len(D) > 3: D = D[:-2]      # keep it a brief: shorten only the quoted direction (never the lessons, handoff or brakes), say so
     if D and len(D) < len(b.read_text().splitlines()[:25]) + 2: D.append('[cut: the brief is limited to 800 words; read brief.md]')
+    if ho and len(' '.join(L + D).split()) > 800:      # still over: quote less of the handoff note (the lessons and brakes stay whole), say so
+        a = L.index('## Last handoff note') + 2      # first quoted line
+        z = L.index('## Brakes on this video') - 1
+        quoted = L[a:z]
+        while quoted and len(' '.join(L[:a] + quoted + L[z:] + D).split()) > 785: quoted.pop()
+        L[a:z] = quoted + [f'[cut: read content/{v["folder"]}/handoff/{ho.name}]']
     card = who if (ROOT / '.claude/agents' / f'{who}.md').is_file() else ''
     rs = rules_stage(v['stage'], card)
     R = stage_rules(rs, agent=card or 'showrunner')
@@ -1093,10 +1100,14 @@ def brief(snap, args):
     other = [h.split('.')[0] for h in agent_sections(who) if h.split(' ')[0] != rs.split(' ')[0]] if R else []
     if other: R.append('- your other sections\' rules: ' + '; '.join(f'`python3 scripts/rules.py stage {k}`' for k in other))
     text = '\n'.join(L + D + R)      # the rules block sits after the 800-word brief and is printed whole (never cut)
-    print(text); return 1 if m['held'] else 0
+    print(text); return 1 if m['held'] else 4 if OVER_MARK in text else 0
 
 
-RULES_CAP = 600      # a size budget for the rules block, never a cut: a block over it is printed whole with a warning (23 Dec 2026; was a 40-line cut)
+# size budget of the brief's rules block (23 Dec 2026, review 1 T7). Never a cut: a block over it is printed whole, the rules past the
+# budget are named and `brief` exits 4 (the job has more rules than one agent can hold: split it).
+RULES_CAP = 120          # lines
+RULES_CAP_WORDS = 2500
+OVER_MARK = 'OVER THE RULES BUDGET'
 
 
 def agent_sections(agent):
@@ -1135,9 +1146,11 @@ def stage_rules(stage, root=None, agent='showrunner'):
     spec = importlib.util.spec_from_file_location('rules_kb_brief', kbf); kb = importlib.util.module_from_spec(spec); spec.loader.exec_module(kb)
     reg = kb.Registry(root)
     if reg.stage_key(key) is None: return []
-    n, m, lines = kb.for_lines(reg, agent, key)
-    over = f'; WARNING: {len(lines)} lines, over the budget of {RULES_CAP}: split the job' if len(lines) + 2 > RULES_CAP else ''
-    return ['', f'## Rules for this stage (RULESET {reg.version}: {n} for section {key}, {m} cross-cutting; one rule: `python3 scripts/rules.py show <id>`; whole text: {full}{over})'] + lines
+    n, m, lines, over = kb.brief_lines(reg, agent, key, RULES_CAP - 2, RULES_CAP_WORDS)
+    head = ['', f'## Rules for this stage (RULESET {reg.version}: {n} for section {key}, {m} cross-cutting; one rule: `python3 scripts/rules.py show <id>`; whole text: {full}; cross-cutting: `python3 scripts/rules.py stage every`)']
+    tail = [] if not over else [f'## {OVER_MARK}: this block is {len(lines) + 2} lines, {len(" ".join(lines).split())} words (budget {RULES_CAP} lines, {RULES_CAP_WORDS} words). Nothing is cut above. SPLIT THE JOB.',
+                                f'{len(over)} rules are past the budget; give them to a second pass: ' + ' '.join(over)]
+    return head + lines + tail
 
 
 def ask_box_warns(asks):

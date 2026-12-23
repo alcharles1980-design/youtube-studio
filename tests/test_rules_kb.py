@@ -22,9 +22,10 @@ with tempfile.TemporaryDirectory() as td:
     ok('PL1' in body, 'a lesson whose guard says "proposal: ..." must be in force (the line was dropped by the word)')
     ok('PL2' not in body and 'Endings rushed' in left, 'a NOT IN FORCE line stays out')
     (d / 'rules').mkdir()
-    (d / 'rules/meta.jsonl').write_text(json.dumps(dict(id='PL3', status='proposed', guessed=False)) + '\n')
+    h = getattr(rules, 'line_hash', lambda u, r: '0')(next(u for u in rules.read_units(d) if u.own_id == 'PL3'), {})
+    (d / 'rules/meta.jsonl').write_text(json.dumps(dict(id='PL3', status='proposed', line_hash=h)) + '\n')
     ok('PL3' not in rules.build(d).split('## Left out on purpose')[0], 'a record with status proposed takes the line out')
-    with open(d / 'rules/meta.jsonl', 'a') as f: f.write(json.dumps(dict(id='PL3', status='active')) + '\n')
+    with open(d / 'rules/meta.jsonl', 'a') as f: f.write(json.dumps(dict(id='PL3', status='active', line_hash=h)) + '\n')
     ok('PL3' in rules.build(d).split('## Left out on purpose')[0], 'the last record for an id wins')
 
 rows = {u.own_id: u for u in rules.build_model(ROOT)[0] if u.kind == 'lesson'}      # the lesson ROW itself (a checklist box may carry the id while the row is dropped)
@@ -45,23 +46,103 @@ else:
         ok(not missing, f'`for showrunner {stage}` lacks ids the current rules list for the stage: {missing[:8]}')
     ok({x['id'] for x in reg.for_('art-director', '6')[0]} == {x['id'] for x in reg.for_('art-director', 'pictures')[0]}, 'stage number and key differ')
     ok(any('Compute' in x['text'] for x in reg.for_('builder', 'ship')[0]), '`for builder ship` lacks the spend rule')
-    ok(all(x['status'] == 'active' for x in sum(reg.for_('scriptwriter', 'script'), [])), '`for` lists a rule that is not in force')
+    ok(all(x['status'] in ('enforced', 'manual') for x in sum(reg.for_('scriptwriter', 'script'), [])), '`for` lists a rule that is not in force')
     for bad in (('nobody', 'script'), ('builder', 'nonsense')):
         try: reg.for_(*bad); fails.append(f'for{bad} did not refuse')
         except KeyError: pass
     ok(reg.find('PL110')[0]['id'] == 'PL110', 'find by exact id')
     cases = json.loads((ROOT / kb.EVAL).read_text())
     ok(len(cases) >= 20, f'only {len(cases)} retrieval cases')
+    ok(len(json.loads((ROOT / 'rules/retrieval_heldout.json').read_text())) >= 10, 'the held-out set of review 1 is missing cases')
     for engine in (['fts5'] if kb.has_fts5() else []) + ['python']:
-        r = kb.evaluate(ROOT, engine=engine)
-        print(f"retrieval ({engine}): recall@10 {r['recall']:.3f}, MRR {r['mrr']:.3f}, first {r['top1']}/{r['cases']}")
-        ok(r['recall'] >= kb.PASS_RECALL, f"{engine}: recall@10 {r['recall']:.3f} < {kb.PASS_RECALL}: {[m['q'] for m in r['misses']]}")
+        for name, cases_file in (('builder', 'rules/retrieval_eval.json'), ('held out', 'rules/retrieval_heldout.json')):
+            r = kb.evaluate(ROOT, engine=engine, cases_file=cases_file, reg=reg)
+            print(f"retrieval ({engine}, {name}): recall@10 {r['recall']:.3f}, MRR {r['mrr']:.3f}, first {r['top1']}/{r['cases']}")
+            ok(r['recall'] >= kb.PASS_RECALL, f"{engine} {name}: recall@10 {r['recall']:.3f} < {kb.PASS_RECALL}: {[m['q'] for m in r['misses']]}")
     stages = set(rules.KEYS) | set(kb.WORK_STAGES)
     for f in sorted((ROOT / '.claude/agents').glob('*.md')):
         m = re.findall(rf'`python3 scripts/rules\.py for {re.escape(f.stem)} ([\w-]+)`', f.read_text())
         ok(m and all(s in stages for s in m), f'card {f.stem}: no `python3 scripts/rules.py for {f.stem} <stage>` line with a real stage')
     r = subprocess.run([sys.executable, str(ROOT / 'scripts/rules.py'), 'for', 'voice-producer', 'voice'], capture_output=True, text=True)
     ok(r.returncode == 0 and r.stdout.startswith(f'RULESET {reg.version}'), 'the CLI does not stamp the ruleset version: ' + (r.stdout + r.stderr)[:200])
+
+# ---- review 1 (23 Dec 2026): the PAGES are the truth; metadata never silently overrides them
+import shutil
+
+def fixture(d):
+    (d / 'channel').mkdir(parents=True); (d / 'memory').mkdir(); (d / 'rules').mkdir(); (d / '.claude/agents').mkdir(parents=True)
+    shutil.copytree(ROOT / 'scripts', d / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
+    (d / '.claude/agents/art-director.md').write_text('x'); (d / '.claude/agents/packager.md').write_text('x')
+    (d / 'channel/PILOT_LESSONS.md').write_text('# Lessons\n\n## 5. Process\n| # | What went wrong | Found by | Guard now | Kind |\n|---|---|---|---|---|\n'
+        '| 1 | Cards were half empty zebra | Albert | a check fails it | Pictures |\n'
+        '| 2 | Text past its card edge yak, the packager reads the title | review | keep it inside | Pictures |\n'
+        '| 3 | Scene wallpaper gnu | review | a fill check; waits for his v2 notes | Pictures |\n')
+    (d / 'channel/CHECKLIST.md').write_text('# C\n\n## Ending and after upload\n- [ ] Pinned comment with sources okapi\n\n## Before the render\n- [ ] Stills checked\n')
+    (d / 'channel/RULES.md').write_text('# R\n\n## R11 Review\n- (Dated line, 18 Dec 2026 ET: the limit is now **5 scored rounds**, then he decides.)\n'
+        '- (Dated line, 18 Dec 2026 20:12 ET (Albert, chat: "Change the rule you can do 7 rounds without my go ahead automatically"): the limit is now **7 scored rounds**, then he decides. This replaces the 5 above.)\n')
+    (d / 'channel/POLICY.md').write_text('# P\n\n## Uploads\n- Videos uploaded by an unverified project stay private quokka until the audit passes, which is a long wait for any new '
+        'channel that has only just started to publish its first videos on the platform this year.\n  **(No longer true since 2 Nov 2026: see point A.)**\n')
+    (d / 'memory/CORRECTIONS.md').write_text("# C\n\n## Albert's exact words\n- 2026-12-18 - flaw PL1 - \"Cards must be full\" - source: chat\n")
+    return d
+
+def rk(d, *a): return subprocess.run([sys.executable, str(d / 'scripts/rules.py'), *a], cwd=d, capture_output=True, text=True, timeout=120)
+def edit_page(d, rel, old, new): p = d / rel; t = p.read_text(); assert old in t; p.write_text(t.replace(old, new))
+
+if (ROOT / 'scripts/rules_kb.py').is_file():
+    with tempfile.TemporaryDirectory() as td:
+        d = fixture(pathlib.Path(td)); R = lambda: kb.Registry(d)
+        rk(d, 'build'); ok(rk(d, 'check').returncode == 0, 'T: the clean fixture does not pass check: ' + rk(d, 'check').stdout)
+        # T4 status says whether a check holds it; approval needs his recorded words
+        g = R().get('PL1'); ok(g['status'] in ('enforced', 'manual') and g['approved_by'] == 'albert' and g['approval_ref'].startswith('memory/CORRECTIONS.md:'), f'T4: PL1 {g["status"]} {g.get("approved_by")}')
+        ok(R().get('PL2').get('approved_by') == 'ours', 'T4: a line with no recorded words of his must be ours')
+        x = R().get('PL3'); ok(x.get('approved_by') == 'awaiting Albert' and 'AWAITING' in kb.line_of(x), 'T4: a page line that waits for his notes does not say so')
+        # T5 superseded by the page marker; the replacing line is the live one
+        rr = [y for y in R().items if 'scored rounds' in y['text'] and y['id'].startswith('DL-')]
+        ok([y['status'] == 'superseded' for y in rr] == [True, False], f'T5: {[(y["id"], y["status"]) for y in rr]}')
+        # T6 reference lines get a status, and find shows the whole line with its note
+        o = rk(d, 'find', 'quokka').stdout; ok('SUPERSEDED' in o and 'No longer true since 2 Nov 2026' in o, 'T6: find hides that the line is no longer true: ' + o[:300])
+        # T3 a guessed agent never hides a cross-cutting rule
+        here, cross = R().for_('art-director', 'pictures')
+        ok('PL2' in {y['id'] for y in here + cross}, 'T3: PL2 (guessed for the packager) is hidden from the art-director')
+        # T2 stage follows the page
+        ok('publish' in next(y for y in R().items if 'okapi' in y['text'])['stages'], 'T2: fixture box not at publish')
+        if hasattr(kb, 'seed'): kb.seed(d)      # the old code froze its guesses here
+        edit_page(d, 'channel/CHECKLIST.md', '- [ ] Pinned comment with sources okapi\n', ''); edit_page(d, 'channel/CHECKLIST.md', '- [ ] Stills checked\n', '- [ ] Stills checked\n- [ ] Pinned comment with sources okapi\n')
+        ok(next(y for y in R().items if 'okapi' in y['text'])['stages'] == ['pictures'], 'T2: the box moved section but its stage did not')
+        # T1 a record never beats the page, and goes stale when the line changes
+        ok(rk(d, 'confirm', 'PL1', 'status=active').returncode == 0 and rk(d, 'meta-check').returncode == 0, 'T1: a fresh record must pass')
+        edit_page(d, 'channel/PILOT_LESSONS.md', 'a check fails it', 'NOT IN FORCE, withdrawn')
+        rk(d, 'build'); r = rk(d, 'check')
+        ok(R().get('PL1')['status'] not in ('enforced', 'manual', 'active'), 'T1: an old record keeps a withdrawn rule in force')
+        ok(r.returncode == 1 and 'STALE PL1' in r.stdout, 'T1: check does not name the stale record: ' + r.stdout[-300:])
+        ok(rk(d, 'confirm', 'PL1', 'status=active').returncode == 0 and 'CONFLICT PL1' in rk(d, 'check').stdout, 'T1: a record that contradicts the page marker is not reported')
+        # T2 orphans
+        with open(d / 'rules/meta.jsonl', 'a') as f: f.write(json.dumps(dict(id='CL-00000000', line_hash='0')) + '\n')
+        ok('ORPHAN CL-00000000' in rk(d, 'check').stdout, 'T2: an orphan record is not reported')
+        # T10 the handoff check fails on them
+        hc = load('handoff_check'); got = hc.check_kb(d)
+        ok(got[0] is False, f'T10: handoff check_kb does not fail on a stale record: {got}')
+        # T17 one bad line: a message with its number, no traceback
+        with open(d / 'rules/meta.jsonl', 'a') as f: f.write('{not json\n')
+        r = rk(d, 'build'); ok(r.returncode != 0 and 'meta.jsonl:' in r.stderr and 'Traceback' not in r.stderr, 'T17: ' + r.stderr[-300:])
+
+    # T7 the real SpaceX scriptwriter brief: inside the budget, or it says so and names what is past it; nothing is cut
+    b = subprocess.run([sys.executable, 'scripts/engine.py', 'brief', 'scriptwriter', '2026-12-17-spacex-filings-story'], cwd=ROOT, capture_output=True, text=True, timeout=300).stdout
+    block = b.split('## Rules for this stage', 1)[-1]
+    ok('rules.py stage every' in block.split('\n')[0], 'T3: the brief header has lost the pointer to `rules.py stage every`')
+    here, cross = reg.for_('scriptwriter', 'script')
+    lost = [x['id'] for x in here + cross if x['id'] not in block]
+    ok(not lost, f'T7: rules missing from the brief: {lost[:8]}')
+    rules_part = block.split('## OVER THE RULES BUDGET')[0]
+    big = len(rules_part.split()) > 2500 or len(rules_part.strip().splitlines()) > 120
+    ok(big == ('## OVER THE RULES BUDGET' in block), f'T7: {len(rules_part.split())} words, {len(rules_part.strip().splitlines())} lines and the over-budget note is {"missing" if big else "there"}')
+    if big: ok('rules are past the budget' in block and re.search(r'second pass: \S+', block), 'T7: the overflow is not listed')
+    # T5 on the real pages: the 5-round line is gone, the 7-round line reaches whoever saw it
+    ok('DL-c8149c7b' not in block and reg.get('DL-c8149c7b')['status'] == 'superseded', 'T5: the 5-round line is still shown as live')
+
+# T16 money
+c = (ROOT / '.claude/commands/costs.md').read_text()
+ok('$3' in c and '$1' not in c, 'T16: costs.md still names the $1 limit')
 
 if fails:
     print('FAIL rules kb:'); [print(' -', f) for f in fails]; sys.exit(1)

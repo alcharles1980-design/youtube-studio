@@ -3,7 +3,7 @@
 01:21 ET: "have we run through all the learnings, mistakes that we made, that we do not make them again?").
 Run: python3 tests/test_brief_rules.py. Fails on engine.py before stage_rules():
 1. a video at section 3: the scriptwriter's brief has '## Rules for this stage', names `rules.py stage 3 --full`, and every id of
-   channel/CURRENT_RULES.md section 3 is in it (in full or in the 'by id' line); the block is at most RULES_CAP lines;
+   channel/CURRENT_RULES.md section 3 is in it; a block over RULES_CAP says so and `brief` exits 4 (nothing is cut);
 2. the brief above the rules block stays under 800 words (the block has its own cap);
 3. a NOT YOUR STEP brief (voice-producer on that video) prints the voice-producer's own section (4b) and names its other sections."""
 import contextlib, importlib.util, io, pathlib, re, shutil, sys, tempfile
@@ -33,7 +33,8 @@ with tempfile.TemporaryDirectory() as d:
     expect(snap['videos'][0]['stage'].startswith('3.'), f"fixture video should stand at section 3, is at {snap['videos'][0]['stage']}")
     def brief(*a):
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf): eng.brief(snap, list(a))
+        with contextlib.redirect_stdout(buf): rc = eng.brief(snap, list(a))
+        o = buf.getvalue(); expect(rc == (1 if '## HELD' in o else 4 if 'OVER THE RULES BUDGET' in o else 0), f'brief {a[0]}: exit {rc}')
         return buf.getvalue()
     b = brief('scriptwriter', v.name)
     expect('## Rules for this stage' in b, 'the brief has no "## Rules for this stage" block')
@@ -42,7 +43,9 @@ with tempfile.TemporaryDirectory() as d:
         expect('rules.py stage 3 --full' in block.splitlines()[0], 'the rules header does not name `rules.py stage 3 --full`')
         missing = [i for i in ids_of('3') if not re.search(rf'(?<![\w]){re.escape(i)}(?![\w])', block)]
         expect(not missing, f'ids of section 3 missing from the brief: {missing[:10]}')
-        expect(len(block.strip().splitlines()) <= getattr(eng, 'RULES_CAP', 40), f'the rules block is {len(block.strip().splitlines())} lines, over the cap')
+        n = len(block.strip().splitlines())      # over the budget nothing is cut: the block says so and `brief` exits 4 (review 1 T7, 23 Dec 2026)
+        over = 'OVER THE RULES BUDGET' in block
+        expect(over or n <= eng.RULES_CAP, f'the rules block is {n} lines, over the cap, and does not say so')
         expect(len(top.split()) <= 800, f'the brief above the rules block is {len(top.split())} words, over 800')
     b2 = brief('voice-producer', v.name)
     expect('## NOT YOUR STEP' in b2, 'fixture: the voice-producer should get a NOT YOUR STEP brief')

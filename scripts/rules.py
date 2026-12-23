@@ -5,10 +5,11 @@ The source pages (RULES, SCRIPT_FLAWS, PILOT_LESSONS, CHECKLIST, AGENT_STANDARDS
 (Albert: "do not overwrite existing rules, only improve and add too"). This script only READS them and writes ONE generated view:
 
   python3 scripts/rules.py build           write channel/CURRENT_RULES.md
-  python3 scripts/rules.py check           exit 1 when the file differs from what build would make (compared by content)
+  python3 scripts/rules.py check           exit 1 when the file differs from what build would make (compared by content), or a record in
+                                           rules/meta.jsonl is stale, orphaned or contradicts its page
   python3 scripts/rules.py lint [--write-baseline]   one record per rule (channel/ONE_RECORD.md): FAIL on copied record text in a non-record page
   python3 scripts/rules.py pointers <page|--stage S>  print the pointer lines (id -> action (check)) for the ids a page cites, or a stage holds
-  python3 scripts/rules.py for <agent> <stage> | find "<words>" | show <id> | coverage | eval   the knowledge base over every line (docs/RULES_KB.md)
+  python3 scripts/rules.py for <agent> <stage> | find "<words>" | show <id> | coverage | eval | meta-check | confirm <id>   the knowledge base over every line (docs/RULES_KB.md)
   python3 scripts/rules.py stage <name> [--full]    print one stage's section (--full: and each rule's whole text) (name: start research outline script cold-review opening lines
                                            pictures voice opening-test render package store publish every; or the status.md number)
 
@@ -110,23 +111,44 @@ def unit_id(u):
     return f'{pre}-{hashlib.sha1(_norm(u.full()).encode()).hexdigest()[:8]}'
 
 
-def meta_status(root):
-    """-> {id: status} set explicitly in rules/meta.jsonl (the last line for an id wins). A seeded guess carries no status."""
-    out = {}
+def read_meta_lines(root):
+    """-> the records of rules/meta.jsonl in file order. A bad line stops with its number, never a traceback."""
+    out = []
     p = pathlib.Path(root) / 'rules/meta.jsonl'
     if p.is_file():
-        for line in p.read_text().splitlines():
-            if line.strip():
+        for n, line in enumerate(p.read_text().splitlines(), 1):
+            if not line.strip(): continue
+            try:
                 r = json.loads(line)
-                if r.get('status'): out[r['id']] = r['status']
+                if not isinstance(r, dict) or not isinstance(r.get('id'), str): raise ValueError
+            except ValueError:
+                sys.exit(f'rules: rules/meta.jsonl:{n} is not a JSON record with an id')
+            out.append(r)
     return out
+
+
+def read_meta(root):
+    """-> {id: record} of the confirmed records (a guessed one is ignored: guesses are made live from the page). A later line for the
+    same id and the same page line adds to the earlier one; a line with another page-line hash starts the record again."""
+    out = {}
+    for r in read_meta_lines(root):
+        if r.get('guessed'): continue
+        old = out.get(r['id'])
+        out[r['id']] = dict(old, **r) if old and r.get('line_hash', old.get('line_hash')) == old.get('line_hash') else dict(r)
+    return out
+
+
+def line_hash(u, rec):
+    """Hash of the page line(s) a record was made against. A rule (R1...) is hashed as its whole section."""
+    t = rec.get(u.own_id) if u.kind == 'rule' and u.own_id in rec else u.full()
+    return hashlib.sha1(_norm(re.sub(r'^##\s+', '', t)).encode()).hexdigest()[:12]
 
 
 # ---------------------------------------------------------------- reading the pages
 class Unit:
     def __init__(self, src, head, line, text, kind, own_id=None, cells=None, parent=None):
         self.src, self.head, self.line, self.text, self.kind, self.own_id, self.cells, self.parent = src, head, line, text, kind, own_id, cells or [], parent
-        self.stage = None; self.out = None; self.idx = None
+        self.stage = None; self.out = None; self.idx = None; self.heir = None
 
     def full(self):
         return ' '.join(self.cells) if self.cells and self.kind != 'standard' else self.text
@@ -276,22 +298,45 @@ def clean(text):
     return t
 
 
-def mark_status(units, explicit=None):
-    """Fill u.out with 'superseded' / 'not in force' and a reason; both leave the line out of the view (and listed there)."""
+NO_LONGER = re.compile(r'(?i:no longer true)')
+DEAD_HEAD = re.compile(r'\bSUPERSEDED\b|\bNOT IN FORCE\b')
+REPLACES_ABOVE = re.compile(r'(?i:this replaces the) (\d+) above\b')
+AWAITING = re.compile(r"awaiting (?:Albert|his )|ours, awaiting|waits for his (?:v\d+ notes|yes|confirm)|waiting for Albert's yes\)", re.I)
+
+
+def awaiting(u):
+    """The page says this line waits for Albert (its own words or its heading; words quoted inside it do not count)."""
+    return bool(AWAITING.search(re.sub(r'["\u201c][^"\u201d]*["\u201d]', '', f'{u.head} {u.full()}')))
+
+
+def mark_status(units, meta=None, rec=None):
+    """Fill u.out with (status, reason): 'superseded' / 'not in force' leave the line out of the view (and listed there).
+    The PAGE is the truth: its markers are read first and no record lifts them. A record in rules/meta.jsonl may only take a line
+    out, and only while the page line is the one it was made against (line_hash)."""
     norm = [(_norm(u.full()), u) for u in units]
-    for u in units:
+    for n, u in enumerate(units):
         txt = u.full()
         for q in REPLACES.findall(txt):
             nq = _norm(q)[:80]
             for nt, v in norm:
                 if v is u or v.out or v.line == u.line and v.src == u.src: continue
                 if nq in nt and len(nq) >= 0.5 * len(nt):          # the quoted words are (most of) the old line: the old line goes
-                    v.out = ('superseded', f'replaced by {u.link()}')
+                    v.out = ('superseded', f'replaced by {u.link()}'); v.heir = u
+        for num in REPLACES_ABOVE.findall(txt):                    # "This replaces the 5 above": the nearest earlier line of the section with that number
+            old = next((v for v in reversed(units[:n]) if v.src == u.src and v.head == u.head and re.search(rf'(?<![\w.$]){num}(?![\w.])', v.full())), None)
+            if old is not None and not old.out: old.out = ('superseded', f'replaced by {u.src}:{u.line} ("This replaces the {num} above")'); old.heir = u
+        if NO_LONGER.search(txt) and u.kind != 'rule' and not u.out:
+            u.out = ('superseded', 'its page says "No longer true"')
+        if u.kind == 'ref' and DEAD_HEAD.search(u.head) and not u.out:
+            u.out = ('superseded', 'its page heading marks the section dead')
         if NOT_IN_FORCE.search(txt) and not NOW_IN_FORCE.search(txt) and u.kind != 'rule':
             if not u.out: u.out = ('not in force', 'marked NOT IN FORCE / PROPOSAL on its page')
-    for u in units:                  # an explicit record in rules/meta.jsonl wins over the words
-        st = (explicit or {}).get(unit_id(u))
-        if st == 'active': u.out = None
+    for u in units:
+        r = (meta or {}).get(unit_id(u))
+        if not r or u.out or r.get('line_hash') != line_hash(u, rec or {}): continue
+        st = r.get('status')
+        if r.get('superseded_by'): u.heir = next((v for v in units if unit_id(v) == r['superseded_by']), None)
+        if r.get('superseded_by'): u.out = ('superseded', f'replaced by {r["superseded_by"]} (rules/meta.jsonl: {r.get("evidence", "")})')
         elif st == 'proposed': u.out = ('not in force', 'status proposed in rules/meta.jsonl')
         elif st in ('superseded', 'retired'): u.out = ('superseded', f'status {st} in rules/meta.jsonl')
 
@@ -299,7 +344,7 @@ def mark_status(units, explicit=None):
 def build_model(root):
     units = read_units(root)
     for u in units: u.stage = classify(u)
-    mark_status(units, meta_status(root))
+    mark_status(units, read_meta(root), records(root))
     prim = {}                       # id -> Unit that defines it
     for u in units:
         if u.own_id and u.kind in ('flaw', 'rule', 'lesson'): prim.setdefault(u.own_id, u)
@@ -425,7 +470,7 @@ def render(root, titles, body, counts, left, unplaced):
     out.append('## Left out on purpose')
     if not left: out.append('- (none)')
     for u, (why, note) in sorted(left, key=lambda x: (x[0].src, x[0].line)):
-        out.append(f'- {why}: {clip(clean(u.text), 9)} -> {short_src(u)}' + (f' ({note})' if why == 'superseded' else ''))
+        out.append(f'- {why}: {clip(clean(u.text) or u.text, 9)} -> {short_src(u)}' + (f' ({note})' if why == 'superseded' else ''))
     out.append('')
     out.append('## Could not place')
     out.append('Dated or rule lines the script could not give a stage (heuristic parsing); read them on their pages.')
@@ -630,7 +675,7 @@ def stage_text(text, name):
     return None
 
 
-KB_COMMANDS = ('for', 'find', 'show', 'coverage', 'guesses', 'seed', 'eval')      # the knowledge base: scripts/rules_kb.py, docs/RULES_KB.md
+KB_COMMANDS = ('for', 'find', 'show', 'coverage', 'guesses', 'confirm', 'eval', 'meta-check')      # the knowledge base: scripts/rules_kb.py, docs/RULES_KB.md
 
 
 def main(argv):
@@ -649,7 +694,11 @@ def main(argv):
     if cmd == 'check':
         if not target.is_file() or target.read_text() != text:
             print(f'{OUT} differs from a fresh build: run python3 scripts/rules.py build'); return 1
-        print(f'{OUT} is current'); return 0
+        print(f'{OUT} is current')
+        kbf = pathlib.Path(__file__).resolve().parent / 'rules_kb.py'
+        if not kbf.is_file(): return 0
+        spec = importlib.util.spec_from_file_location('rules_kb_check', kbf); kb = importlib.util.module_from_spec(spec); spec.loader.exec_module(kb)
+        return kb.main(['meta-check'], root=ROOT)
     if len(argv) < 2: print('usage: rules.py stage <name> [--full]'); return 2
     s = stage_text(text, argv[1])
     if s is None: print('no such stage; use one of: ' + ' '.join(KEYS)); return 2
