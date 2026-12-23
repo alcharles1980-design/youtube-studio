@@ -325,6 +325,25 @@ def test_a_report_that_also_says_fix_first_or_counts_real_findings_is_refused(b)
     r = b.agents('reviewed', 'feat/x', b.report('PASS\nREAL findings: 0', sha, 'ok.md'), sha)
     assert r.returncode == 0, r.stderr
 
+def test_generated_pages_are_records_for_every_committer(b):
+    """review 4 J2: ship's prepare commit must not be refused because an agent is live or holds only other paths."""
+    (b.work / 'ops').mkdir(exist_ok=True); (b.work / 'ops/fix_rounds.csv').write_text('h\nr1\n'); b.save('log')
+    d = b.folder('bld')
+    assert b.agents('register', 'bld', '--role', 'builder', '--worktree', str(d), '--area', 'code.py').returncode == 0
+    def hook(paths, text='x\n'):
+        for f in paths:
+            (d / f).parent.mkdir(parents=True, exist_ok=True); (d / f).write_text(text)
+        sh(d, 'git', 'add', '-A')
+        r = sh(d, sys.executable, str(b.work / 'scripts/agents.py'), 'hook-commit', env=clean_env(AGENT_ID='bld'))
+        sh(d, 'git', 'reset', '-q', '--hard'); sh(d, 'git', 'clean', '-qfd')
+        return r
+    sh(d, 'git', 'checkout', '-q', '--detach', 'feat/x')
+    r = hook(['evals/LESSONS_INDEX.md', 'learning/agents/coach.md', 'channel/CURRENT_RULES.md', 'docs/reviews/r.md'])
+    assert r.returncode == 0, r.stderr
+    r = hook(['ops/fix_rounds.csv'], 'h\nr1\nr2\n'); assert r.returncode == 0, r.stderr
+    for f, text in (('ops/fix_rounds.csv', 'h\nr2\n'), ('channel/RULES.md', 'x\n'), ('learning/LOOP.md', 'x\n')):
+        r = hook([f], text); assert r.returncode != 0 and f in r.stderr, (f, r.returncode, r.stderr)
+
 # ---- the queue is not held while main's own run runs (22 Dec 2026) ----
 def stub_gh(b, sha):
     """A gh that answers everything green and notes, at each look at main's run for the merge commit, whether the ship lock still exists."""

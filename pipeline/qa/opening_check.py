@@ -114,12 +114,17 @@ def main(video, sheet=None, video_dir=None, holds_only=False):
     holds_ok = True
     if video_dir:
         holds_ok, lines = check_holds(video, video_dir); print('\n'.join(lines))
+    if p.returncode == 3 and loud_ok and holds_ok: print('OPENING CHECK: not run (the pace check was refused: heavy lock or disk floor)'); return 3
     ok = p.returncode == 0 and loud_ok and holds_ok
     print('OPENING CHECK: ' + ('PASS' if ok else 'FAIL'))
     return 0 if ok else 1
 
 
 if __name__ == '__main__':
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render', 'engine')); import heavylock
+    if len(sys.argv) > 1 and not {'-h', '--help'} & set(sys.argv):      # help and usage check nothing: no lock
+        try: heavylock.acquire('opening_check')      # Q12: it decodes or encodes a whole video
+        except SystemExit as e: print(f'OPENING CHECK: not run. {e}', file=sys.stderr); sys.exit(3)      # 3 = not started: nothing was checked
     a = sys.argv[1:]
     if not a: sys.exit(__doc__)
     opt = lambda k: a[a.index(k) + 1] if k in a else None

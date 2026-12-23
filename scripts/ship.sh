@@ -19,7 +19,8 @@
 #
 # Steps (22 Dec 2026, docs/SHIPPING.md): 1 refuse on main, a dirty tree, or a missing jq;  2 list any change to the checks themselves (needs
 # --checks-changed "<why>", which goes into the pull request text);  3 preflight: disk, main's last finished run is not red, review, retro,
-# state, handoff, lints, session end, each followed by a "no tracked file was written" test. NO local test suite: GitHub runs every test;
+# state, handoff, lints, the two-round rule, fail-first ("Fixes:" commits), evidence lint, id claims, session end. NO local test suite (only
+# fail-first runs the tests of each fix commit): GitHub runs every test;
 # 4 push (the pre-push hook is told this exact commit passed preflight);  5 open the pull request;  6 wait for the run for that exact commit
 # (a MISSING run is not a pass; 30 minutes, SHIP_TIMEOUT);  7 merge (merge commit, never squash, pinned to that commit) only on success, and
 # only if main is still not red;  8 give up the ship queue, then watch main's run on the merge commit (a red main blocks the next ship).
@@ -243,7 +244,10 @@ changed_checks() {
   local f out
   # any workflow: a job named "test" in any of them satisfies main's required check
   out=$(git diff --name-only "$BASE" HEAD -- .github/workflows/ 2>/dev/null | sed 's/^/ /' | tr -d '\n')
-  for f in scripts/repo_ci.sh tests/check_repo.py ops/kept_branches.txt; do
+  # the second line (21 Dec 2026, PILOT_LESSONS 224): a guard cannot be edited and then judge itself unseen
+  for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
+           scripts/ship.sh scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
+           pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
@@ -525,6 +529,20 @@ if [ -f tests/test_machinery_deps.py ]; then
 fi
 if [ -f tests/check_repo.py ]; then   # 20 Dec 2026: dead doc paths and the other lints failed a long run at its end; --no-tests runs them in about a minute
   CRL=$(python3 tests/check_repo.py --no-tests 2>&1) || soft "the repo lints failed (python3 tests/check_repo.py --no-tests): $(echo "$CRL" | grep -vE '^(ok|tests run|took|  ok)' | grep -v 'NO TEST FILE' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
+fi
+if [ -f scripts/fix_rounds.py ]; then   # Q4 (21 Dec 2026, PILOT_LESSONS 220): two failed fix rounds freeze that area until a reviewed redesign
+  FRO=$(python3 scripts/fix_rounds.py check --base "$BASE" 2>&1) || soft "the two-round rule (python3 scripts/fix_rounds.py check --base $BASE): $(echo "$FRO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
+fi
+if [ -f scripts/failfirst.py ]; then   # Q3 (21 Dec 2026, PILOT_LESSONS 221): each "Fixes:" commit's test fails on the parent code and passes on HEAD
+  FFO=$(python3 scripts/failfirst.py --base "$BASE" 2>&1) || soft "fail-first (python3 scripts/failfirst.py --base $BASE): $(echo "$FFO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"
+fi
+if [ -f scripts/evidence_lint.py ]; then   # Q13 (21 Dec 2026, PILOT_LESSONS 222): a progress claim in a status file quotes its evidence
+  EVL=$(python3 scripts/evidence_lint.py 2>&1) || soft "progress claims without evidence (python3 scripts/evidence_lint.py): $(echo "$EVL" | head -n 3 | tr '\n' ' ' | cut -c1-600)"
+fi
+if [ -f scripts/ids.py ]; then   # 21 Dec 2026, PILOT_LESSONS 224: rule, lesson and INBOX ids come from one allocator, so two branches never mint the same one
+  [ $PREFLIGHT = 1 ] || python3 scripts/ids.py sync >/dev/null 2>&1 || loud "the id claims could not be fetched from origin: checking the local claims only"
+  IDO=$(python3 scripts/ids.py check --base "$BASE" 2>&1) || soft "id clash (python3 scripts/ids.py check --base $BASE): $(echo "$IDO" | head -n 4 | tr '\n' ' ' | cut -c1-600)"
+  [ $PREFLIGHT = 1 ] || [ ${#FAILS[@]} -gt 0 ] || python3 scripts/ids.py sync --push >/dev/null || soft "the id claims could not be pushed (python3 scripts/ids.py sync --push)"
 fi
 COLLECT=0
 if [ ${#FAILS[@]} -gt 0 ] && { [ $FAST = 1 ] || [ $PREFLIGHT = 0 ]; }; then

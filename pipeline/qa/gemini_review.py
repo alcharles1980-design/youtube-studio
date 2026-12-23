@@ -11,6 +11,7 @@ usage: python pipeline/qa/gemini_review.py VIDEO.mp4 CONTENT_DIR OUT_PREFIX [--s
   --sentences  a sentences.json from the render's own voice build when the folder has moved on (e.g. /tmp/v5voice/full)
 Writes OUT_PREFIX.json (items with absolute times) and OUT_PREFIX.md; raw answers in OUT_PREFIX_parts/."""
 import json, re, subprocess, sys, time, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render' / 'engine')); import heavylock  # noqa: E402
 
 WATCH = pathlib.Path('/home/claude/tools/claude-video/skills/watch/scripts/watch.py')
 MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.8-flash']   # 'high demand' (503) or a used-up daily quota (429, ~20 a day per model): try the next
@@ -96,8 +97,9 @@ def review(video, content, out, sentences=None, part_len=240.0, only=None):
         a, b = max(0.0, edges[k] - 3), min(dur, edges[k + 1] + 3)          # 3 s overlap so a seam is never cut in half
         clip = parts_dir / f'part{k}.mp4'
         if not clip.exists():
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-i', video, '-t', f'{b - a:.3f}', '-vf', 'scale=854:-2',
-                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', clip], check=True)
+            with heavylock.held('gemini_review clip'):      # Q12: only while ffmpeg runs, not while the service answers
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-i', video, '-t', f'{b - a:.3f}', '-vf', 'scale=854:-2',
+                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', clip], check=True)
         script = '\n'.join(f'[{mmss(x["t"] - a)}] {x["text"]}' for x in lines if a - 2 <= x['t'] < b)
         q = PROMPT.format(k=k + 1, n=n, L=round(b - a), script=script or '(no narration)',
                           kinds='\n'.join(f'- {k_}: {v}' for k_, v in KINDS.items()), kindlist=list(KINDS))

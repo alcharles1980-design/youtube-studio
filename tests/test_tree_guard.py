@@ -29,8 +29,9 @@ def loop_of_check_repo(d, tests, slow=()):
     seg = src[src.index("TEST_LIMIT = int("):src.index('# Lint (audit row 15')]
     for n, body in tests.items(): (d / 'tests' / n).write_text(body)
     import json, re, signal
+    if str(ROOT / 'scripts') not in sys.path: sys.path.insert(0, str(ROOT / 'scripts'))      # the loop imports tempcap; the scratch repo has no scripts
     ns = dict(os=os, sys=sys, subprocess=subprocess, signal=signal, time=time, pathlib=pathlib, json=json, re=re, ROOT=d, fails=[], LAPS=[], T_LAP=0,
-              TEST_FILES=sorted(tests), SKIPPED=[], SLOW=set(slow), NO_TESTS=False)
+              TEST_FILES=sorted(tests), SKIPPED=[], SLOW=set(slow), NO_TESTS=False, test_env=lambda n: {})
     exec(compile(seg, 'check_repo_loop', 'exec'), ns)
     return ns['fails']
 

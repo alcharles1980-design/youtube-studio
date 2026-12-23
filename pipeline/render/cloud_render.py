@@ -206,7 +206,7 @@ def bundle(work, chunk_list, out):
     work = pathlib.Path(work)
     with tarfile.open(out, 'w') as t:
         for n in needed_files(work, chunk_list): t.add(work / n, f'work/{n}')
-        t.add(ROOT / 'pipeline/render/engine/shoot.py', 'work/shoot.py')
+        for n in ('shoot.py', 'heavylock.py', 'diskcheck.py'): t.add(ROOT / 'pipeline/render/engine' / n, f'work/{n}')      # shoot.py imports the lock (Q12)
     return out
 
 
@@ -608,7 +608,8 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
     -> 0 all chunks ok, 1 some chunks are not ok (closed, listed) or the run is open past its timeouts or a call failed (a human looks), 2 refused, 3 still running, 4 another call holds the lock (busy: try again).
     launch=False: a call that only waits. It never starts a run and never continues a half-launched one. Every path that answers 3 has slept (wait_for, or a growing gap when only the download is failing)."""
     require_enabled(); api = throttled(api or _api()); work = pathlib.Path(work)
-    with locked(work) as got:
+    import heavylock      # Q12: a job launch is a heavy entry point; a call that only waits and fetches is not
+    with (heavylock.held('cloud_render launch') if launch else contextlib.nullcontext()), locked(work) as got:
         if not got: return 4
         for attempt in range(HUB_TRIES):      # a network error is backed off and retried inside the cap, then stops cleanly (review 3 row 1)
             try:

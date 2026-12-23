@@ -188,6 +188,8 @@ def render(i):
     if p.wait() == 0: os.rename(tmp, f"s{i}.mp4")
 
 if __name__ == "__main__":
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'engine')); import heavylock
+    if len(sys.argv) > 1 and not {'-h', '--help'} & set(sys.argv): heavylock.acquire('structured_products_explainer')      # Q12: it decodes or encodes a whole video
     if sys.argv[1] == "preview":
         ims = [frame(i, DUR[i] - 0.3).resize((432, 768)) for i in range(5)]
         sh = Image.new("RGB", (432 * 5, 768)); [sh.paste(m, (432 * k, 0)) for k, m in enumerate(ims)]

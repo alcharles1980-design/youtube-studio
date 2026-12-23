@@ -5,6 +5,7 @@ import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
 import atexit, shutil
 _BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # every temp folder of this test is under one folder that goes when it ends (a full states run made 25 GB; review 1 row 13: unique per run)
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders (and no temp folder is left outside _BASE)
+os.environ['YS_HEAVY_LOCK'] = tempfile.mkdtemp() + '/heavy.lock'      # fake launches never take the machine's real heavy lock
 os.environ['YS_CLOUD_EXPERIMENTAL'] = '1'      # the cloud path is switched off without this (step A)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'

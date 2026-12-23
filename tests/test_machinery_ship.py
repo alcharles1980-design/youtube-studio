@@ -669,7 +669,7 @@ with tempfile.TemporaryDirectory() as t:
     agents_stub(work, f"import sys; open(r'{log}', 'a').write(' '.join(sys.argv[1:]) + '\\n')\n")
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'agents stub'); head = g_(work, 'rev-parse', 'HEAD').stdout.strip()
     scenario(td, head, runs={head: [{'workflow_runs': [run_('pull_request', 'completed', 'failure')]}]}, disarm_fails=True, **ON)
-    r, calls = ship(td, work)
+    r, calls = ship(td, work, args=('title', '--checks-changed', 'TEST ONLY: agents stub'))      # agents.py is on the changed-checks list (PILOT_LESSONS 224)
     lines = log.read_text().splitlines()
     check('G7: disarm failed: the queue lock is not released and its phase holds it', r.returncode == 1 and not any(l.startswith('ship-release') for l in lines)
           and lines[-1] == 'ship-phase feat/x pushed', f'{lines} {r.stderr}')

@@ -12,7 +12,7 @@ Albert, 21 Dec 2026 23:58 ET: "ensure that we set up the use of parallel agents 
 5. When an agent ends: `agents.py done ID`. When you end: `agents.py done <your id>`. It frees only your own lease. An agent is closed by itself, whoever started it, or the lead; anyone else needs `--force "why"` (logged), and a sub-agent can close only itself. While a builder is open, its folder's chat id is not a chat: it cannot lead, review, ship or commit.
 
 ## A sub-agent
-Commit only in your own worktree, only inside your leased paths (`agents.py lease ID PATH` to take more). Record pages (session files, retros, BOARD, STATE) are always allowed. Refused? Stop and report; do not rename yourself. Never ship, never `lead`, never register others. Long job: `agents.py heartbeat ID` at least every 30 minutes.
+Commit only in your own worktree, only inside your leased paths (`agents.py lease ID PATH` to take more). Record pages (session files, retros, BOARD, STATE, the lessons index and cards, CURRENT_RULES, saved reviews in `docs/reviews/`, and lines added at the end of `ops/fix_rounds.csv`) are always allowed. Refused? Stop and report; do not rename yourself. Never ship, never `lead`, never register others. Long job: `agents.py heartbeat ID` at least every 30 minutes.
 
 ## Scheduled jobs and wake-ups
 A wake inside the chat's own session uses that chat's id. Any other job takes `agents.py lead <its-own-name>` first; exit 3 means someone else leads, so it only reports. It runs `done <name>` at the end. A lead stops a second orchestrator and other named actors' ships; with no agents live it blocks nobody's ordinary commit or ship.
