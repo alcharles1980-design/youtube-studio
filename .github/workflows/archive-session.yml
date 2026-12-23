@@ -1,10 +1,11 @@
-# When a PR is merged, move its branch's session files from sessions/active/ to sessions/archive/,
-# so sessions/active only ever shows live work.
+# After a merge: say which session is finished. It writes NOTHING (22 Dec 2026: main is to be protected, so a bot can no longer push the move
+# there, and Actions may not open pull requests here). The next real ship moves finished sessions to sessions/archive/ on its own branch
+# (scripts/ship.sh), so sessions/active still ends up showing only live work.
 name: archive-session
 on:
   pull_request:
     types: [closed]
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
   archive:
     if: github.event.pull_request.merged == true
@@ -15,20 +16,9 @@ jobs:
       - env:
           # Untrusted text (a branch name may hold quotes, $( ) or ;): it reaches the shell only through an environment variable, never inside the script text.
           REF: ${{ github.event.pull_request.head.ref }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           SLUG=$(printf '%s' "$REF" | tr '/ ' '--')
-          case "$SLUG" in *[!A-Za-z0-9._-]*|'') echo "branch name has characters this job will not touch ($SLUG): archive its session by hand"; exit 0 ;; esac
-          mkdir -p sessions/archive
-          # A branch can be merged more than once (a video's folder is merged gate by gate). Its session stays live
-          # until its own file says the work is done (14 Dec 2026: a video's session was archived at its first merge).
-          if [ -f "sessions/active/$SLUG.md" ] && ! grep -qiE '^Status:[[:space:]]*done' "sessions/active/$SLUG.md"; then
-            echo "session $SLUG is not done: left in sessions/active"; exit 0
-          fi
-          moved=0
-          for f in sessions/active/$SLUG.md sessions/active/$SLUG.state.json; do
-            [ -f "$f" ] && git mv "$f" "sessions/archive/$(TZ=America/New_York date +%F)-$(basename "$f")" && moved=1
-          done
-          [ $moved = 1 ] || exit 0
-          git -c user.name=agent-team-bot -c user.email=bot@users.noreply.github.com commit -m "archive session $SLUG (PR #$PR_NUMBER merged)"
-          git push
+          case "$SLUG" in *[!A-Za-z0-9._-]*|'') echo "branch name has characters this job will not touch ($SLUG)"; exit 0 ;; esac
+          if [ -f "sessions/active/$SLUG.md" ] && grep -qiE '^Status:[[:space:]]*done' "sessions/active/$SLUG.md"; then
+            echo "session $SLUG is done: the next ship moves it to sessions/archive/"
+          else echo "session $SLUG stays in sessions/active"; fi

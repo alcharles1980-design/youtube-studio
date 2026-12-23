@@ -2,6 +2,7 @@
 and no other file sums costs.csv. Run: python3 tests/test_spend_one_source.py"""
 import pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import os, tempfile; os.environ.setdefault('YS_HEAVY_LOCK', tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock')      # fake launches never take the machine's real heavy lock
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/imagery'))
 import spend as S, jobids
 

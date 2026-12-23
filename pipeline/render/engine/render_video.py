@@ -37,7 +37,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
 if len(sys.argv) < 3 and sys.argv[1:2] != ['--stop']: sys.exit('usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunks] [--allow-plan-holds] [--draft] [--path local|cloud] [--for-albert-review "<reason>"]   (--help for the rest)')
-import render_lock, diskcheck, media_safe
+import render_lock, diskcheck, heavylock, media_safe
 _why = sys.argv[sys.argv.index('--for-albert-review') + 1] if '--for-albert-review' in sys.argv and sys.argv.index('--for-albert-review') + 1 < len(sys.argv) else ''
 if _why.startswith('-'): sys.exit(f'RENDER: --for-albert-review needs a reason in words, and "{_why[:40]}" looks like another option (write --for-albert-review "<reason>" and put the other flags after it); nothing was filmed')   # 17 Dec 2026 review
 if sys.argv[1:2] == ['--stop']:
@@ -54,7 +54,8 @@ if _path is None:
 if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud, not {_path!r}')
 if _path == 'cloud' and os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': sys.exit('RENDER: cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); use --path local (the default)')
 if _path == 'cloud' and ('--chunks' not in sys.argv or DRAFT): sys.exit('RENDER: --path cloud films the body chunks: use it with --chunks and not with --draft')
-diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
+heavylock.acquire(f'render_video {video.name}')      # Q12: one heavy job on the machine at a time, released at exit
+diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before anything is written in WORK (the heavy lock, taken above, checks the floor too)
 work.mkdir(parents=True, exist_ok=True)
 render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not
 if DRAFT:      # PILOT_LESSONS 117: a draft lives in WORK/draft720 with its own cache; the 1080p chunks, hook film and page are never touched
@@ -192,6 +193,7 @@ hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'forma
 json.dump([round(hook_s, 2)] + [round(hook_s + q['t0'], 2) for q in chunks.page_data(work / 'page.html')[1] if q.get('chapter')], open(work / 'chapters.json', 'w'))
 rc = subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json']).returncode
 rc_holds = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'master-1080p.mp4', '--holds-only', '--video-dir', video]).returncode   # P27: declared number holds in the hook
+if rc_holds == 3: print('NUMBER HOLDS NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `opening_check.py --holds-only` has run.')
 rc = rc or rc_holds
 # PILOT_LESSONS 163 (21 Dec 2026): the pace of the FINISHED render, body only, so a delivered cut that still has a 5 s+ stretch is flagged here, before delivery
 _end = None
@@ -199,9 +201,10 @@ try: _end = max(float(r_['t0']) + float(r_['dur']) for r_ in json.load(open(vide
 except (OSError, ValueError, KeyError): pass
 sys.path.insert(0, str(HERE.parent.parent / 'qa')); import pace_probe
 _fail, _txt = pace_probe.finished_pace(work / 'phone-720p.mp4', hook_s, _end); print(_txt)
+if _fail is None: print('PACE NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `pace_probe.py finished` has run.'); rc = rc or 3
 if _fail: print('PACE FAIL on the finished render (PILOT_LESSONS 163): still stretches over the limit, see above; do not deliver. Fix visuals/, film the paragraph with shoot.py --probe 6 --range, check with pace_check, render again.'); rc = rc or 1
 for f_ in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'):
     voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work)   # what each file was made from (pre_albert.py compares it by content)
 _prog('render exited ' + str(rc), 4 if rc == 0 else 3)      # a failed final check is not FINISHED (review 7 row 9)
-print(('done:' if rc == 0 else 'FINISHED BUT A CHECK FAILED (final_check CRITICAL/HIGH or P27 number holds, above): do not send.'), work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
+print(('done:' if rc == 0 else 'FINISHED BUT A CHECK DID NOT RUN (above): do not send.' if rc == 3 else 'FINISHED BUT A CHECK FAILED (final_check CRITICAL/HIGH or P27 number holds, above): do not send.'), work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
 sys.exit(rc)

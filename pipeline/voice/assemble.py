@@ -8,6 +8,7 @@ import os, json, numpy as np, soundfile as sf, subprocess, sys, os
 LINES, WAV, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hookcount import hook_count
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render', 'engine')); import heavylock; heavylock.acquire('voice assemble')      # Q12
 rows = json.load(open(LINES))
 if not rows: sys.exit('ASSEMBLE: ' + LINES + ' has no sentences: run prep_lines.py on the script first')
 HOOK = hook_count(rows=rows, spec_path=os.path.join(os.path.dirname(os.path.abspath(LINES)), '..', 'visuals', 'spec.py'), override=int(sys.argv[4]) if len(sys.argv) > 4 else None)

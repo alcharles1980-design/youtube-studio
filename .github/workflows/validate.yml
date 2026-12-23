@@ -1,7 +1,10 @@
 # Runs on every pull request and every push to main, so every change is checked before and after it reaches main (any LLM, any tool, any person).
 # (Albert, 19 Dec 2026 02:16 ET, "Lets do option 1 and 2": no longer on every branch push. Branch pushes are already checked on the machine by
-# .githooks/pre-push (the fast repo test); the GitHub allowance of a private repo was nearly used up by a run on every agent step's push.
+# .githooks/pre-push (the fast repo test).
 # scripts/ship.sh waits only for the pull_request run on the branch head and the push run on main's merge commit, so nothing reaches main unchecked.)
+# Sharded 22 Dec 2026 (docs/SHIPPING.md): the test files are split over the "shard (n)" jobs by scripts/ci_shards.py; the job "test" is the one
+# main's protection requires (keep that exact name), and it is red unless every job passed AND every tests/test_*.py ran in exactly one shard. To change the number of shards,
+# change SHARDS and the matrix list together (tests/test_ci_shards.py holds them equal).
 name: validate-agent-team
 on:
   push:
@@ -16,8 +19,23 @@ concurrency:
 permissions:
   contents: read
   pull-requests: read   # gitleaks lists the PR's commits on pull_request events
+env:
+  SHARDS: 7
 jobs:
-  test:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - run: sudo apt-get install -y jq && pip install -r requirements-agent-team.txt
+      - name: Adapter check
+        run: python scripts/adapter.py check
+      - name: Skill lint
+        run: python scripts/skill_lint.py
+      - name: Secret scan (commits in this push or PR; full history weekly in secret-scan.yml)
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+  hooks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -25,12 +43,44 @@ jobs:
       - run: sudo apt-get install -y jq && pip install -r requirements-agent-team.txt
       - name: Self-tests
         run: bash tests/test_hooks.sh
-      - name: Adapter check
-        run: python scripts/adapter.py check
-      - name: Repo's own tests (from .agent-team.yaml; everything, no --fast)
-        run: bash scripts/repo_ci.sh
-      - name: Skill lint
-        run: python scripts/skill_lint.py
-      - name: Secret scan (commits in this push or PR; full history weekly in secret-scan.yml)
-        uses: gitleaks/gitleaks-action@v2
-        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+  shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v6
+        with: { fetch-depth: 0 }
+      - run: sudo apt-get install -y jq && pip install -r requirements-agent-team.txt
+      - name: Repo's own tests (from .agent-team.yaml; this job's share of the files)
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: CHECK_REPO_SHARD="$SHARD/$SHARDS" CHECK_REPO_SHARD_OUT="$RUNNER_TEMP/shard-$SHARD.json" bash scripts/repo_ci.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+          overwrite: true
+  test:
+    needs: [static, hooks, shard]
+    # Keep always(): otherwise a failed job SKIPS this one, and GitHub counts a skipped required check as passed (tests/test_machinery_workflows.py).
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          [ -n "$RESULTS" ] || exit 1
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: shard-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: true
+      - name: Every test file ran in exactly one shard
+        run: python3 scripts/ci_shards.py verify --shards "$SHARDS" "$RUNNER_TEMP/shards"

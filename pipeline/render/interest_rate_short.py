@@ -141,6 +141,8 @@ def frame(i, t):
     return im
 
 if __name__ == "__main__":
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'engine')); import heavylock
+    if len(sys.argv) > 1 and not {'-h', '--help'} & set(sys.argv): heavylock.acquire('interest_rate_short')      # Q12: it decodes or encodes a whole video
     if sys.argv[1] == "preview":
         for i, t in [(0, 2.5), (1, 4.0), (2, 2.4)]:
             frame(i, t).save(f"p{i}.png")

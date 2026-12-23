@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 from stills_prep import recorded
 from hookcount import hook_count
-import diskcheck, pace_check
+import diskcheck, heavylock, pace_check
 
 COPY_FILES = ('script.md', 'claims.yaml', 'metadata.json')
 
@@ -114,6 +114,8 @@ def pace_into_map(work, out, video=None):
     r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []), capture_output=True, text=True)
     res = pace_check.summarise(r.stdout, r.returncode)
     t = m.read_text().split('\n')
+    if res['fail'] is None:
+        t.insert(1, 'PACE NOT RUN (heavy lock or disk floor): run the pictures pack again; nothing was measured'); m.write_text('\n'.join(t)); print(t[1]); return res
     t.insert(1, ('PACE FAIL (body, the page as filmed, ' if res['fail'] else 'PACE PASS (body, the page as filmed, ') + res['head'] + '): ' + res['slow']
                  + ('  Fix the slow stretches BEFORE the full render (art-director).' if res['fail'] else (' ' + pace_probe.margin_note(r.stdout)).rstrip()))
     m.write_text('\n'.join(t)); print(t[1]); return res
@@ -205,6 +207,34 @@ def r19_into_map(video, out, real=None):
     m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
 
 
+def picture_checks_into_map(video, work, out, real=None, real_timings=False):
+    """(22 Dec 2026, MASTER_PLAN phase 3) OCR / NOTEMATCH / LEGIBILITY lines in map.md's header: the pictures are read for unasked lettering (ocr_report.md, ocr_crops/),
+    compared with their notes (note_match.md and sheets, for the art-director) and the on-screen words measured (legibility.md, legibility.json, which contract_check
+    reads). The first run of a video reads every picture: allow 10 to 20 minutes on 2 cores; later runs read only new pictures. OCR and NOTEMATCH FAIL for videos
+    dated 2026-12-23 or later; LEGIBILITY is WARN only. real_timings: the copy was filmed on the recorded voice with no sentence estimated, so its
+    measurement stands for the real video; else it is stamped with the copy's own files and reads as stale afterwards."""
+    m = pathlib.Path(out) / 'map.md'
+    if not m.exists() or not (pathlib.Path(video) / 'visuals/image_notes.yaml').exists(): return None
+    import pic_common, ocr_check, note_match, legibility
+    video = pathlib.Path(video); real = pathlib.Path(real or video); page = pathlib.Path(work) / 'page.html'
+    def leg():
+        if page.exists(): legibility.measure(video, page, out, source=real if real_timings else video); d = json.loads((pathlib.Path(out) / 'legibility.json').read_text()); legibility.write_report(real, d, out); return legibility.judge(real, d)[0]
+        return [(pic_common.bad(real, 'legibility'), 'LEGIBILITY: no built page (work/page.html) to measure')]
+    def ocr(): ocr_check.run(real, out); return ocr_check.check(real)
+    def note(): note_match.run(real, out); return note_match.check(real)
+    lines = []
+    for label, report, fn in (('OCR', 'ocr_report.md', ocr), ('NOTEMATCH', 'note_match.md', note), ('LEGIBILITY', 'legibility.md', leg)):
+        try: res = fn()
+        except Exception as e: res = [(pic_common.bad(real, 'legibility' if label == 'LEGIBILITY' else ''), f'{label}: could not run ({type(e).__name__}: {str(e)[:120]})')]
+        found = [t for s, t in res if s != 'PASS']
+        verdict = 'FAIL' if any(s == 'FAIL' for s, _ in res) else 'WARN' if found else 'PASS'
+        first = (found or [t for _, t in res] or ['nothing to check'])[0]
+        lines.append(f'{label} {verdict} ({len(found)} finding(s), full list {report}): {first.split(": ", 1)[-1][:170]}')
+    t = m.read_text().split('\n'); at = next((k + 1 for k, l in enumerate(t[:30]) if l.startswith('SHOTS')), 5)
+    for k, l in enumerate(lines): t.insert(at + k, l); print(l)
+    m.write_text('\n'.join(t)); return not any(l.split()[1] == 'FAIL' for l in lines)
+
+
 def guard_accepted(video, allow=None):
     """(PILOT_LESSONS 97, 20 Dec 2026) refuse (exit 2) to build pictures unless gate 4 is closed for the CURRENT script: Albert's recorded yes, or a current passing cold review and
     viewer test (contract_check.script_accepted). Videos dated 2026-12-17 or later only. --allow-unaccepted "<reason of 15+ characters>" goes ahead and prints the reason: for opening tests only."""
@@ -234,6 +264,7 @@ def main(a):
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
     guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
+    heavylock.acquire(f"pictures_pack {p['video'].name}")      # Q12: one heavy job on the machine at a time
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
     make_copy(p); _STEPS['work'] = work; work.mkdir(parents=True, exist_ok=True)
     import plan_gate; _ok, _gl = plan_gate.gate(p['copy'], real=p['video'])      # PILOT_LESSONS 207: the cheap checks BEFORE the long stills film
@@ -273,6 +304,7 @@ def main(a):
     variety_into_map(p['copy'], out)
     r18_into_map(p['copy'], work, out, p['video'])
     r19_into_map(p['copy'], out, p['video'])
+    picture_checks_into_map(p['copy'], work, out, p['video'], real_timings=p['timings'] == 'recorded' and not est_notes)
     if '--keep-copy' not in flags: shutil.rmtree(p['copy'])
     att = attach_list(out); missing = [str(x) for x in att if not x.exists()]
     if missing: sys.exit(f'PICTURES PACK: missing {missing}')

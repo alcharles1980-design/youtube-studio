@@ -34,6 +34,7 @@ def finished_pace(video, hook_s=0.0, end=None):
     """pace_check on a finished render, body only. end = narration end in body time (the engine's end card after it holds by design)."""
     cmd = [sys.executable, HERE / 'pace_check.py', video, '--start', f'{hook_s:.2f}'] + (['--dur', f'{end:.2f}'] if end else [])
     r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode == 3: return None, r.stderr.strip()      # not started (heavy lock or disk floor): neither pass nor fail
     return r.returncode != 0, r.stdout.strip()
 
 def margin_note(text, limit=5.0, margin=0.5):
@@ -51,5 +52,6 @@ if __name__ == '__main__':
     if vd and (vd / 'voice/sentences.json').exists():
         rows = json.loads((vd / 'voice/sentences.json').read_text()); end = max(float(r['t0']) + float(r['dur']) for r in rows) + 0.3
     fail, text = finished_pace(a[1], hook_s, end)
+    if fail is None: print(f'PACE FINISHED RENDER: not run (heavy lock or disk floor). {text}'); sys.exit(3)
     print(text); print('PACE FINISHED RENDER: ' + ('FAIL (a still stretch the pictures pack missed: fix visuals/, film only that paragraph with shoot.py --probe 6 --range, then render)' if fail else 'PASS'))
     sys.exit(1 if fail else 0)
