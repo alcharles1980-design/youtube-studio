@@ -136,6 +136,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · A new 'not now' outcome (HeavyBusy leaves a job unfetched) must be traced through every caller that closes a record: abandon closed it as abandoned and the paid chunks would have been filmed and paid for again _(ops/cloud-on, claude-sonnet-5-6)_
 - 2026-12-23 · Tests that run render_video.py past the path choice need ~/.venvs/render; GitHub's runner has none. Run them once with YS_RENDER_PYTHON=/nonexistent before hand-off _(ops/cloud-on, claude-sonnet-5-6)_
 - 2026-12-23 · Write review rows in test comments as hf_rev<N>_<id>; a bare id in a test is counted as a catcher for that flaw _(ops/cloud-on, claude-sonnet-5-6)_
+- 2026-12-23 · after merging main, a 3-way merge can interleave sessions/costs.csv; rebuild it as main's file plus this branch's extra rows at the end before committing _(ops/cloud-on, claude-opus-5-5)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
