@@ -24,7 +24,7 @@ env:
 jobs:
   static:
     runs-on: ubuntu-latest
-    timeout-minutes: 15   # a hung step fails in 15 min, not GitHub's 6 h default (23 Dec 2026: a shard hung 35 min)
+    timeout-minutes: 15   # every job has its own limit, not GitHub's 6 h default (23 Dec 2026: a shard hung 35 min in setup)
     steps:
       - uses: actions/checkout@v6
         with: { fetch-depth: 0 }
@@ -38,7 +38,7 @@ jobs:
         env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
   hooks:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20   # slowest seen 6.3 min
     steps:
       - uses: actions/checkout@v6
         with: { fetch-depth: 0 }
@@ -47,7 +47,7 @@ jobs:
         run: bash tests/test_hooks.sh
   shard:
     runs-on: ubuntu-latest
-    timeout-minutes: 30   # shards take 5-8 min; check_repo's own per-file limit is 600 s
+    timeout-minutes: 20   # slowest shard seen 9.5 min; under ship.sh's 30 min wait, so a hang turns the check red before ship gives up
     strategy:
       fail-fast: false
       matrix:
