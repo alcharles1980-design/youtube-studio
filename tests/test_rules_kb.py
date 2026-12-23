@@ -140,9 +140,62 @@ if (ROOT / 'scripts/rules_kb.py').is_file():
     # T5 on the real pages: the 5-round line is gone, the 7-round line reaches whoever saw it
     ok('DL-c8149c7b' not in block and reg.get('DL-c8149c7b')['status'] == 'superseded', 'T5: the 5-round line is still shown as live')
 
-# T16 money
+# ---- review 2 (23 Dec 2026), U1-U4
+def kbrun(d, *a): return rk(d, *a)
+if (ROOT / 'scripts/rules_kb.py').is_file():
+    # U1 the real cases: a mention, a range end-point, a superseded row and an open question are not his approval
+    for i in ('PL50', 'KB-90257af5', 'P8', 'P16'):
+        x = reg.get(i); ok(x is not None and x['approved_by'] != 'albert', f'U1: {i} shows approved: albert ({x and x["approval_ref"]})')
+    sup = [n for n, l in enumerate((ROOT / 'memory/DECISIONS.md').read_text().splitlines(), 1) if 'SUPERSEDED' in l]
+    bad = [x['id'] for x in reg.items if x['approval_ref'] in {f'memory/DECISIONS.md:{n}' for n in sup}]
+    ok(sup and not bad, f'U1: approval cites a SUPERSEDED row: {bad}')
+    for i, ref in (('V13', 'memory/APPROVALS.md:'), ('F29', 'memory/CORRECTIONS.md:'), ('R10', 'memory/DECISIONS.md:'), ('R13', 'memory/DECISIONS.md:'), ('R5', 'memory/DECISIONS.md:')):
+        x = reg.get(i); ok(x['approved_by'] == 'albert' and str(x['approval_ref']).startswith(ref), f'U1: the real approval of {i} is lost: {x["approved_by"]} {x["approval_ref"]}')
+    with tempfile.TemporaryDirectory() as td:
+        d = fixture(pathlib.Path(td))
+        (d / 'memory/CORRECTIONS.md').write_text("# C\n\n## Albert's exact words\n")
+        (d / 'memory/DECISIONS.md').write_text('# D\n\n| Date | Project | Decision | Why | Decided by |\n|---|---|---|---|---|\n'
+            '| d | p | Rule R11 (Albert): reviews [SUPERSEDED] | w | Albert |\n'
+            '- d: Folder audit (Albert: "check the pinned comment okapi twice"): PL1 and PL2-PL3 were touched, the script said "Scene wallpaper gnu at all".\n')
+        ok(all(y['approved_by'] != 'albert' for y in kb.Registry(d).items), 'U1: a mention, a range end-point, DECISIONS prose or a superseded row counts as approval: '
+           + str([(y['id'], y['approval_ref']) for y in kb.Registry(d).items if y['approved_by'] == 'albert']))
+    # U2 the reviewer's case on the real pages: confirm a box, move it to another section, the record is stale
+    with tempfile.TemporaryDirectory() as td:
+        d = pathlib.Path(td)
+        for rel in ('channel', 'scripts', 'memory', 'rules', '.claude/agents', 'content/_template'):
+            shutil.copytree(ROOT / rel, d / rel, ignore=shutil.ignore_patterns('__pycache__'))
+        r = rk(d, 'confirm', 'CL-0214dbfc', 'stages=publish')
+        ok(r.returncode == 0 and rk(d, 'meta-check').returncode == 0, 'U2: a fresh record must pass: ' + r.stdout + rk(d, 'meta-check').stdout[-300:])
+        p = d / 'channel/CHECKLIST.md'; lines = p.read_text().splitlines()
+        u = next(u for u in kb.Registry(d).units if u.uid == 'CL-0214dbfc'); box = lines.pop(u.line - 1)
+        lines.insert(next(n for n, l in enumerate(lines) if l.startswith('## Before the render')) + 1, box); p.write_text('\n'.join(lines) + '\n')
+        r = rk(d, 'meta-check')
+        ok(r.returncode == 1 and 'STALE CL-0214dbfc' in r.stdout, 'U2: the box moved section and its record did not go stale: ' + r.stdout[-300:])
+        ok(kb.Registry(d).get('CL-0214dbfc')['stages'] != ['publish'], 'U2: the pinned stage outlives the move')
+    # U3 a SUPERSEDED heading retires everything under it, on the real page and in the fixture
+    for h in reg.find('number explained', k=50) + reg.find('card panel background accent colour', k=50):
+        ok(h['status'] not in kb.LIVE or not re.search(r'#162034|#22C55E|#0B1220', h['text']), f'U3: the dark palette is shown in force: {h["id"]}')
+    old = [x for x in reg.items if '#162034' in x['text']]
+    ok(old and old[0]['status'] == 'superseded' and 'Shorts layout numbers' in str(old[0]['why_out']), 'U3: the dark palette row is not retired with its heading quoted')
+    ok(any(x['status'] in kb.LIVE for x in reg.items if 'A/B test (Albert, 13 Dec 2026)' in x['text'] and any('STYLE' in s for s in x['source'])), 'U3: the section after the end marker was retired too')
+    with tempfile.TemporaryDirectory() as td:
+        d = fixture(pathlib.Path(td))
+        (d / 'channel/STYLE.md').write_text('# S\n\n## Old banner: SUPERSEDED\n\n## Next one\n- alpha beta gamma delta quokka one\n\n<!-- end of SUPERSEDED -->\n\n## Live\n- alpha beta gamma delta numbat two\n\n'
+            '## Dead with text: SUPERSEDED\n- alpha beta gamma delta bilby three\n### Child\n- alpha beta gamma delta dingo four\n## Sibling\n- alpha beta gamma delta wombat five\n')
+        st = {w: y['status'] for y in kb.Registry(d).items for w in ('quokka', 'numbat', 'bilby', 'dingo', 'wombat') if w in y['text']}
+        ok(st == dict(quokka='superseded', numbat='manual', bilby='superseded', dingo='superseded', wombat='manual'), f'U3: {st}')
+    # U4 honest scores, and the two misses of review 2 (their wording is now SEEN: a regression check, not a measure)
+    out = subprocess.run([sys.executable, str(ROOT / 'scripts/rules.py'), 'eval'], capture_output=True, text=True, timeout=300).stdout
+    ok('builder set' in out and 'NOT held out' in out and 'unseen set' in out and ((ROOT / 'rules/retrieval_unseen.json').is_file() or 'unproven' in out), 'U4: eval does not say which sets the builder has read: ' + out[:600])
+    for q, rx in (('can I publish the video myself', r'never upload|Uploading and publishing are Albert|uploading, publishing|tick a box that is his'),
+                  ('how should dates be read aloud', r'the Nth of|twenty-second|\bV14\b')):
+        for engine in (['fts5'] if kb.has_fts5() else []) + ['python']:
+            hits = reg.find(q, k=10, engine=engine)
+            ok(any(h['status'] in kb.LIVE and re.search(rx, h['text'], re.I) for h in hits), f'U4 {engine}: {q!r} finds no live rule that answers: {[h["id"] for h in hits]}')
+
+# review 1 T14: money
 c = (ROOT / '.claude/commands/costs.md').read_text()
-ok('$3' in c and '$1' not in c, 'T16: costs.md still names the $1 limit')
+ok('$3' in c and '$1' not in c, 'T14: costs.md still names the $1 limit')
 
 if fails:
     print('FAIL rules kb:'); [print(' -', f) for f in fails]; sys.exit(1)

@@ -69,7 +69,7 @@ def check_kb(root):
     a = c_tool(root, 'scripts/rules.py', ['meta-check'], (0,), 'rule records match their pages', 'python3 scripts/rules.py meta-check, then confirm or delete each record')
     if a[0] is not True: return a
     if have(root, 'rules/retrieval_eval.json'):
-        b = c_tool(root, 'scripts/rules.py', ['eval'], (0,), 'rule search passes its test sets', 'python3 scripts/rules.py eval')
+        b = c_tool(root, 'scripts/rules.py', ['eval'], (0,), 'rule search passes its builder-read sets (not proof for new questions: rules.py eval)', 'python3 scripts/rules.py eval')
         if b[0] is not True: return b
     rc, out = sh(root, sys.executable, str(root / 'scripts/rules.py'), 'coverage', '--json')
     try:

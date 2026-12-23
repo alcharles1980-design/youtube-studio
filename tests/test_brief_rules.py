@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as d:
     def brief(*a):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf): rc = eng.brief(snap, list(a))
-        o = buf.getvalue(); expect(rc == (1 if '## HELD' in o else 4 if 'OVER THE RULES BUDGET' in o else 0), f'brief {a[0]}: exit {rc}')
+        o = buf.getvalue(); held, over = '## HELD' in o, 'OVER THE RULES BUDGET' in o; expect(rc == (5 if held and over else 4 if over else 1 if held else 0), f'brief {a[0]}: exit {rc} (held {held}, over budget {over})')
         return buf.getvalue()
     b = brief('scriptwriter', v.name)
     expect('## Rules for this stage' in b, 'the brief has no "## Rules for this stage" block')
@@ -52,6 +52,14 @@ with tempfile.TemporaryDirectory() as d:
     hdr = next((l for l in b2.splitlines() if l.startswith('## Rules for this stage')), '')
     expect('rules.py stage 4b --full' in hdr and 'your own section' in hdr, f'the voice-producer brief does not print its own section 4b: {hdr[:160]!r}')
     expect('rules.py stage 7' in b2 and 'rules.py stage 5' in b2, "the voice-producer brief does not name its other sections' rules (5, 7)")
+    # review 2 U5: over budget is never hidden behind HELD: 0 fine, 1 held, 4 over budget, 5 both
+    real_moves, real_cap, real_lines = eng.moves, eng.RULES_CAP_WORDS, eng.RULES_CAP
+    for held, cap, want in ((False, 10, 4), (True, real_cap * 100, 1), (True, 10, 5)):
+        eng.moves = lambda s, i, held=held: {k: dict(m, held=held, why='x') for k, m in real_moves(s, i).items()}
+        eng.RULES_CAP_WORDS, eng.RULES_CAP = cap, real_lines if cap == 10 else 10 ** 6
+        with contextlib.redirect_stdout(io.StringIO()): rc = eng.brief(snap, ['scriptwriter', v.name])
+        expect(rc == want, f'U5: held {held}, word budget {cap}: exit {rc}, want {want}')
+    eng.moves, eng.RULES_CAP_WORDS, eng.RULES_CAP = real_moves, real_cap, real_lines
 
 if fails:
     print('FAIL brief rules:'); [print(' -', f) for f in fails]; sys.exit(1)

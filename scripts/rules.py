@@ -138,10 +138,15 @@ def read_meta(root):
     return out
 
 
+HEADING_MARK = re.compile(r'^##\s+')
+
+
 def line_hash(u, rec):
-    """Hash of the page line(s) a record was made against. A rule (R1...) is hashed as its whole section."""
+    """Hash of what a record was made against: the page, the heading the line stands under, and the line (a rule R1... is its whole
+    section). A line moved to another section or page makes its records stale."""
     t = rec.get(u.own_id) if u.kind == 'rule' and u.own_id in rec else u.full()
-    return hashlib.sha1(_norm(re.sub(r'^##\s+', '', t)).encode()).hexdigest()[:12]
+    where = f'{getattr(u, "rel", None) or u.src} > {u.head}'
+    return hashlib.sha1(f'{_norm(where)} | {_norm(HEADING_MARK.sub("", t))}'.encode()).hexdigest()[:12]
 
 
 # ---------------------------------------------------------------- reading the pages
@@ -309,11 +314,33 @@ def awaiting(u):
     return bool(AWAITING.search(re.sub(r'["\u201c][^"\u201d]*["\u201d]', '', f'{u.head} {u.full()}')))
 
 
-def mark_status(units, meta=None, rec=None):
+END_DEAD = re.compile(r'^<!--\s*end of (?:the )?SUPERSEDED\b.*-->\s*$')
+
+
+def dead_spans(path):
+    """-> [(first line, last line, heading)] a page's SUPERSEDED / NOT IN FORCE headings govern: their own lines and every deeper
+    section under them. A banner (a dead heading with no lines of its own, followed by a section of the same level) also governs
+    the sections after it, up to a higher heading or a line `<!-- end of SUPERSEDED ... -->`."""
+    if not path.is_file(): return []
+    lines = path.read_text().splitlines()
+    heads = [(n, len(m.group(1)), m.group(2).strip()) for n, l in enumerate(lines, 1) for m in [re.match(r'(#{1,6})\s+(.*)', l)] if m]
+    out = []
+    for i, (n, level, title) in enumerate(heads):
+        if not DEAD_HEAD.search(title) or NOW_IN_FORCE.search(title): continue
+        nxt = heads[i + 1] if i + 1 < len(heads) else None
+        banner = bool(nxt) and nxt[1] <= level and not any(l.strip() for l in lines[n:nxt[0] - 1])
+        stop = next((m for m, lv, _ in heads[i + 1:] if lv < level or (lv == level and not banner)), len(lines) + 1)
+        end = next((k for k, l in enumerate(lines[n:stop - 1], n + 1) if END_DEAD.match(l)), stop)
+        out.append((n, end - 1, title))
+    return out
+
+
+def mark_status(units, meta=None, rec=None, root=ROOT):
     """Fill u.out with (status, reason): 'superseded' / 'not in force' leave the line out of the view (and listed there).
     The PAGE is the truth: its markers are read first and no record lifts them. A record in rules/meta.jsonl may only take a line
     out, and only while the page line is the one it was made against (line_hash)."""
     norm = [(_norm(u.full()), u) for u in units]
+    spans = {}
     for n, u in enumerate(units):
         txt = u.full()
         for q in REPLACES.findall(txt):
@@ -327,8 +354,11 @@ def mark_status(units, meta=None, rec=None):
             if old is not None and not old.out: old.out = ('superseded', f'replaced by {u.src}:{u.line} ("This replaces the {num} above")'); old.heir = u
         if NO_LONGER.search(txt) and u.kind != 'rule' and not u.out:
             u.out = ('superseded', 'its page says "No longer true"')
-        if u.kind == 'ref' and DEAD_HEAD.search(u.head) and not u.out:
-            u.out = ('superseded', 'its page heading marks the section dead')
+        rel = getattr(u, 'rel', None) or f'channel/{u.src}'
+        if rel not in spans: spans[rel] = dead_spans(pathlib.Path(root) / rel)
+        dead = next((title for a, b, title in spans[rel] if a <= u.line <= b), None)
+        if dead and not u.out:      # the heading is quoted whole: it may name what still applies
+            u.out = ('superseded', f'its page heading marks the section dead: "{dead}"')
         if NOT_IN_FORCE.search(txt) and not NOW_IN_FORCE.search(txt) and u.kind != 'rule':
             if not u.out: u.out = ('not in force', 'marked NOT IN FORCE / PROPOSAL on its page')
     for u in units:
@@ -344,7 +374,7 @@ def mark_status(units, meta=None, rec=None):
 def build_model(root):
     units = read_units(root)
     for u in units: u.stage = classify(u)
-    mark_status(units, read_meta(root), records(root))
+    mark_status(units, read_meta(root), records(root), root)
     prim = {}                       # id -> Unit that defines it
     for u in units:
         if u.own_id and u.kind in ('flaw', 'rule', 'lesson'): prim.setdefault(u.own_id, u)

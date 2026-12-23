@@ -14,9 +14,11 @@ line changes the record is stale, is ignored, and `rules.py check` fails and nam
   rules.py guesses                                      records whose domain or stage is a low-confidence guess
   rules.py eval                                         the retrieval test sets (rules/retrieval_eval.json, and the reviewer's retrieval_heldout.json)
 """
-import sys, re, json, math, pathlib, hashlib, importlib.util, datetime
+import sys, re, json, math, pathlib, hashlib, importlib.util
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from clock import today      # the repo's one clock (US Eastern), never the machine's
 
 
 def _load_rules():
@@ -27,7 +29,8 @@ def _load_rules():
 rules = _load_rules()
 META = 'rules/meta.jsonl'
 EVAL = 'rules/retrieval_eval.json'
-HELDOUT = 'rules/retrieval_heldout.json'
+HELDOUT = 'rules/retrieval_heldout.json'      # written by review 1, read by the builder since: no longer held out
+UNSEEN = 'rules/retrieval_unseen.json'        # written by someone who is not the builder, and not read by the builder: the only measure of new questions
 LIVE = ('enforced', 'manual')      # in force on the page: `enforced` = a check names it, `manual` = you are the only guard
 PASS_RECALL = 0.9
 
@@ -85,7 +88,7 @@ def bullets(path, only_head=None):
     for n, raw in enumerate(path.read_text().splitlines(), 1):
         h = re.match(r'#{1,3}\s+(.*)', raw)
         if h: head, last = h.group(1).strip(), None; continue
-        if not raw.strip(): last = None; continue
+        if not raw.strip() or re.match(r'<!--.*-->\s*$', raw): last = None; continue
         if only_head and not re.search(only_head, head): continue
         if raw.startswith('|'):
             c = rules.cells_of(raw)
@@ -131,7 +134,7 @@ def all_units(root):
                 if len(text.split()) < 5: continue
                 u = rules.Unit(p.name, head, n, text, 'ref'); u.stage = None; add(u, f'~{rel}:{n}', 'reference')
     added = [u for u in units if u.kind in ('hard', 'ref', 'subrule')]      # build_model has marked the rest: every indexed line gets a status
-    rules.mark_status(added, rules.read_meta(root), rules.records(root))
+    rules.mark_status(added, rules.read_meta(root), rules.records(root), root)
     seen = {}
     for u in units:
         base = rules.unit_id(u)
@@ -182,20 +185,24 @@ def guess(u, names):
 
 # ---------------------------------------------------------------- Albert's recorded words
 QUOTED = re.compile(r'["\u201c]([^"\u201d]{12,})["\u201d]')
-RULE_RANGE = re.compile(r'\bR(\d+)\s*-\s*R?(\d+)\b')
+SUBJECT = re.compile(r'^(?:Video )?[Rr]ules? R(\d+)(?:\s*-\s*R?(\d+))?\b')      # a DECISIONS row that is ABOUT the rule: it opens with its id
+SPAN = re.compile(r'\b[A-Z]{1,2}\d+\s*-\s*[A-Z]{0,2}\d+\b')                      # "P8-P16": end-points of a range are not named rules
+BULLET_DATE = re.compile(r'^- \d{4}-\d\d-\d\d(?:\s+\d\d:\d\d(?:\s+ET)?)?:\s*')
+
+
+def unquoted(text):
+    return re.sub(r'["\u201c][^"\u201d]*["\u201d]', '', text)
 
 
 def albert_record(root):
-    """-> ({id: ref}, [(his quoted words, ref)]) from the three places his words are recorded: memory/CORRECTIONS.md part 1,
-    memory/APPROVALS.md, and the rows of memory/DECISIONS.md that name him as the decider."""
+    """-> ({id: ref}, [(his quoted words, ref)]). His WORDS come only from memory/APPROVALS.md (column "his words") and
+    memory/CORRECTIONS.md part 1: quotation marks anywhere else may quote a script, a page or a tool. An ID is cited only where it
+    is the SUBJECT: the flaw tag of a CORRECTIONS line, or a DECISIONS row he decided that opens "Rule Rn" / "Video rules Rn-Rm".
+    A mention, a range end-point and a SUPERSEDED row cite nothing."""
     ids, quotes = {}, []
     def lines(rel):
         p = root / rel
-        return enumerate(p.read_text().splitlines(), 1) if p.is_file() else []
-    def cite(text, ref):
-        found = rules.ids_in(text)
-        for a, b in RULE_RANGE.findall(text): found += [f'R{n}' for n in range(int(a), int(b) + 1)]
-        for i in found: ids.setdefault(i, ref)
+        return [(n, l) for n, l in enumerate(p.read_text().splitlines(), 1) if 'SUPERSEDED' not in unquoted(l)] if p.is_file() else []
     def said(text, ref):
         quotes.extend((rules._norm(q), ref) for q in QUOTED.findall(text) if len(q.split()) >= 3)
     part1 = False
@@ -204,23 +211,32 @@ def albert_record(root):
         if not part1 or not l.startswith('- '): continue
         ref = f'memory/CORRECTIONS.md:{n}'
         tag = re.search(r'\bflaw ([^\u00b7]+)', l)
-        if tag: cite(tag.group(1), ref)
+        if tag:
+            for i in rules.ids_in(SPAN.sub('', tag.group(1))): ids.setdefault(i, ref)
         said(l, ref)
     for n, l in lines('memory/APPROVALS.md'):
         c = rules.cells_of(l) if l.startswith('|') else []
         if len(c) >= 6 and re.match(r'\d', c[0]): said(c[3], f'memory/APPROVALS.md:{n}')
     for n, l in lines('memory/DECISIONS.md'):
         c = rules.cells_of(l) if l.startswith('|') else []
-        his = (len(c) >= 5 and c[-1].startswith('Albert')) or (l.startswith('- ') and '(Albert' in l)
-        if his: cite(l, f'memory/DECISIONS.md:{n}'); said(l, f'memory/DECISIONS.md:{n}')
+        if len(c) >= 5 and c[-1].startswith('Albert'): decision = c[2]
+        elif BULLET_DATE.match(l) and '(Albert' in l: decision = BULLET_DATE.sub('', l)
+        else: continue
+        m = SUBJECT.match(decision)
+        if not m or decision.rstrip().endswith('?'): continue
+        a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+        for k in range(a, b + 1): ids.setdefault(f'R{k}', f'memory/DECISIONS.md:{n}')
     return ids, quotes
 
 
 def approval_of(u, record):
-    """-> the ref of Albert's recorded words for this page line, or None. Never his name on the page alone."""
+    """-> the ref of Albert's recorded words for this page line, or None. Never his name on the page alone. A page line that is
+    itself a question to him is not approved by the earlier words it quotes."""
     ids, quotes = record
     if u.own_id and u.own_id in ids: return ids[u.own_id]
-    for q in QUOTED.findall(u.full() if u.kind != 'rule' else text_of(u)):
+    text = u.full() if u.kind != 'rule' else text_of(u)
+    if '?' in unquoted(text): return None
+    for q in QUOTED.findall(text):
         nq = rules._norm(q)
         if len(nq.split()) < 4: continue
         hit = next((ref for his, ref in quotes if nq in his), None)
@@ -304,6 +320,7 @@ class Registry:
                     agents=union('agents'), agents_confirmed=any(u.record and 'agents' in u.record for u in use), checks=checks, action=action_of(lead),
                     open_proposal=proposal, basis=next((u.record['basis'] for u in us if u.record and u.record.get('basis')), None),
                     why_out=None if live else us[0].out[1],
+                    passages=[(u.head, text_of(u)) for u in use],
                     source=list(dict.fromkeys(f'{rel_of(u)}:{u.line}' for u in us)),
                     text=' '.join(text_of(u) for u in use), title=' '.join(u.head for u in use[:2]),
                     low=[f for f in ('domain', 'stage') if any((u.meta.get('confidence') or {}).get(f) == 'low' for u in use)])
@@ -350,8 +367,13 @@ class Registry:
             if s is None: raise KeyError(f'no such stage {stage!r}')
             pool = [x for x in pool if s in x['stages'] or 'every' in x['stages']]
         page = lambda x: ' '.join(dict.fromkeys(pathlib.Path(s.rsplit(':', 1)[0]).stem.replace('_', ' ') for s in x['source']))
-        docs = [(' '.join([x['id'], page(x), x['title'], x['action']]), x['text'] + ' ' + ' '.join(x['checks'] + x['domains'])) for x in pool]
-        order = search(docs, query, engine)
+        # a rule restated on many pages is one long document, and BM25 ranks long documents down: score each page line on its own
+        # and give the rule its best line
+        docs, owner = [], []
+        for i, x in enumerate(pool):
+            for head, text in x['passages']:
+                docs.append((' '.join([x['id'], page(x), head, x['action']]), text + ' ' + ' '.join(x['checks'] + x['domains']))); owner.append(i)
+        order = list(dict.fromkeys(owner[n] for n in search(docs, query, engine)))
         hits = [pool[i] for i in order]
         if direct: hits = [direct] + [h for h in hits if h is not direct]
         return hits[:k]
@@ -380,7 +402,9 @@ STOP = set('a an and are as at be by do for from has have how i in is it its of 
 SYNONYMS = {'spend': ['cost', 'money', 'budget'], 'cost': ['spend', 'money', 'budget'], 'money': ['spend', 'cost', 'budget'], 'budget': ['spend', 'cost', 'money'],
             'key': ['secret', 'token'], 'secret': ['key', 'token'], 'token': ['key', 'secret'], 'fallback': ['local', 'cloud'], 'local': ['cloud', 'fallback'],
             'number': ['figure', 'stat'], 'figure': ['number', 'stat'], 'stat': ['number', 'figure'], 'cap': ['limit'],
-            'label': ['disclosure', 'altered', 'synthetic'], 'picture': ['image'], 'image': ['picture'], 'speed': ['pace'], 'approval': ['approve']}
+            'label': ['disclosure', 'altered', 'synthetic'],
+            'publish': ['upload', 'post'], 'upload': ['publish', 'post'], 'post': ['publish', 'upload'],
+            'aloud': ['spoken', 'said'], 'spoken': ['aloud', 'said'], 'said': ['aloud', 'spoken'], 'picture': ['image'], 'image': ['picture'], 'speed': ['pace'], 'approval': ['approve']}
 
 
 def terms(query):
@@ -505,7 +529,7 @@ def confirm(root, argv):
     if not argv: print('usage: rules.py confirm <id> key=value ...'); return 2
     us = [u for u in reg.units if argv[0] in (u.uid, u.own_id)]
     if not us: print(f'no page line has the id {argv[0]}'); return 2
-    r = dict(id=us[0].uid, line_hash=rules.line_hash(us[0], reg.rec), guessed=False, date=datetime.date.today().isoformat())
+    r = dict(id=us[0].uid, line_hash=rules.line_hash(us[0], reg.rec), guessed=False, date=today().isoformat())
     for a in argv[1:]:
         if '=' not in a: print(f'not key=value: {a}'); return 2
         k, v = a.split('=', 1)
@@ -559,12 +583,17 @@ def main(argv, root=ROOT):
         if cmd == 'confirm': return confirm(root, argv)
         if cmd == 'eval':
             reg, out, code = Registry(root), {}, 0
-            for name, f in (('builder set', EVAL), ('held out (review 1)', HELDOUT)):
-                if not (reg.root / f).is_file(): continue
+            for name, f in (('builder set (written and tuned on by the builder)', EVAL), ('review 1 set (read by the builder since: NOT held out)', HELDOUT),
+                            ('unseen set (not written by the builder)', UNSEEN)):
+                if not (reg.root / f).is_file():
+                    if f == UNSEEN and not as_json: print(f'retrieval, {name}: not written yet ({UNSEEN}). recall >= {PASS_RECALL} on new questions is unproven.')
+                    continue
                 r = out[name] = evaluate(root, cases_file=f, reg=reg)
-                if r['recall'] < PASS_RECALL: code = 1
+                # the unseen set is a measurement, not a gate: a gate would be tuned on, and then nothing would be unseen
+                if r['recall'] < PASS_RECALL and f != UNSEEN: code = 1
                 if not as_json:
                     print(f"retrieval, {name}: {r['cases']} cases, recall@{r['k']} {r['recall']:.3f} (pass >= {PASS_RECALL}), MRR {r['mrr']:.3f}, first place {r['top1']}/{r['cases']}")
+                    if f == UNSEEN and r['recall'] < PASS_RECALL: print(f'  the {PASS_RECALL} target is NOT met on unseen questions (reported; this set does not fail the command)')
                     for m in r['misses']: print(f"  MISS {m['q']!r}: wanted {m['expect']}, got {m['got']}" + (f"; DEAD rule shown as live: {m['dead_shown_live']}" if m['dead_shown_live'] else ''))
             if as_json: print(json.dumps(out, indent=1))
             return code
