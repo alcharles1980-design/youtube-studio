@@ -20,7 +20,10 @@ chunks; they come back after a frame count and a playwright check against render
 import collections, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-for d in ('engine', '../imagery', '../qa', '../../scripts'): sys.path.insert(0, str((HERE / d).resolve()))
+for d in ('..', 'engine', '../imagery', '../qa', '../../scripts'): sys.path.insert(0, str((HERE / d).resolve()))
+import paidjob      # shared with every paid job: row writer, atomic write, job stages, "the hub refused", the off switch
+from paidjob import TERMINAL, branch_of, cost_row, git, now_utc, running_minutes, stage_of
+from paidjob import atomic as _atomic, inspect_stage as _inspect_stage, refused as _refused
 FPS = 30
 IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'
 REPO = 'Greattests/youtube-studio-media'
@@ -208,29 +211,6 @@ def bundle(work, chunk_list, out):
 
 
 # ---------- state and money ----------
-def git(*a):
-    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-
-
-def branch_of(video=None):
-    if os.environ.get('YS_COST_BRANCH'): return os.environ['YS_COST_BRANCH']
-    if video:
-        st = pathlib.Path(video) / 'status.md'
-        if st.exists():
-            t = st.read_text()      # 'Branch: x', else the ticked box every status page really has ('- [x] Branch `video/...` made'); an unticked box names none
-            m = re.search(r'^\**Branch:?\**:?\s*`?([\w./-]+)`?', t, re.M) or re.search(r'^- \[[xX]\] Branch `(video/[\w./-]+)`', t, re.M)
-            if m: return m.group(1)
-    return git('rev-parse', '--abbrev-ref', 'HEAD') or 'unknown'
-
-
-def cost_row(what, est=None, actual=None, branch=None, tooling=False, costs=None):
-    f = pathlib.Path(costs or ROOT / 'sessions/costs.csv')
-    with f.open('a', newline='') as fh:
-        csv.writer(fh).writerow([datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), branch or branch_of(), 'youtube-studio', 'huggingface',
-                                 ('tooling: ' if tooling and not what.startswith('tooling:') else '') + what, '' if est is None else est, '' if actual is None else actual,
-                                 'Albert 21 Dec 2026 (up to $10 tooling)' if tooling else 'run limit $3 on the estimate'])
-
-
 def _api():
     from huggingface_hub import HfApi
     return HfApi()
@@ -243,27 +223,7 @@ def path_log(work, **kv):
     d.append(dict(kv, utc=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))); _atomic(f, json.dumps(d, indent=1))
 
 
-TERMINAL = ('COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
-
-
 KNOWN = ('SCHEDULING', 'RUNNING', 'COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
-
-
-def stage_of(j):
-    s = j.status.stage if getattr(j, 'status', None) else 'UNKNOWN'
-    return str(getattr(s, 'value', s))
-
-
-def running_minutes(j):
-    d = getattr(j, 'durations', None); s = getattr(d, 'running_secs', None) if d else None
-    return round(s / 60, 2) if s is not None else None
-
-
-def _inspect_stage(api, jid):
-    try: return stage_of(api.inspect_job(job_id=jid))
-    except Exception as e:
-        if '404' in str(e) or getattr(getattr(e, 'response', None), 'status_code', 0) == 404: return 'DELETED'      # the job is gone
-        return 'UNKNOWN'
 
 
 def fetch_job(api, tag, k, work, jobs):
@@ -296,13 +256,6 @@ def fetch_job(api, tag, k, work, jobs):
     if (tmp / 'out/result.json').exists(): (work / f'_cloud/result_{k}.json').write_text((tmp / 'out/result.json').read_text())
     shutil.rmtree(tmp, ignore_errors=True)
     return ok, bad, bad_keys
-
-
-def _atomic(path, text):
-    """write a temp file, then rename: a crash mid-write never leaves a half file (pass 4 R5)"""
-    path = pathlib.Path(path); tmp = path.with_name(f'.{path.name}.{os.getpid()}.tmp')
-    with open(tmp, 'w') as fh: fh.write(text); fh.flush(); os.fsync(fh.fileno())      # on disk before the rename (pass 5 N6)
-    os.replace(tmp, path)
 
 
 def failures_file(work): return pathlib.Path(work) / 'cloud_failures.json'
@@ -351,9 +304,6 @@ def save_run(work, rec): _atomic(state_file(work), json.dumps(rec, indent=1))
 def is_open(rec): return bool(rec) and rec.get('state') == 'open'
 
 
-def now_utc(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-
-
 class LaunchPending(RuntimeError): pass
 class LaunchRefused(RuntimeError): pass      # the hub refused to create the job (HTTP 400 / 422): no job exists (review 4 row 7)
 
@@ -377,11 +327,6 @@ def ensure_uploaded(api, work, rec, k):
         job['uploaded'] = True; save_run(work, rec); print(f"job {k}: sent {mb:.1f} MB for {len(job['chunks'])} chunks")
 
 
-def _refused(e):
-    """a definitive refusal (HTTP 400 / 422): the hub made no job"""
-    return type(e).__name__ == 'BadRequestError' or getattr(getattr(e, 'response', None), 'status_code', 0) in (400, 422)
-
-
 def launch_jobs(api, work, rec):
     """THE ONLY PLACE A JOB IS CREATED. For each job: adopt the one that carries the run's label (ys_run) and its k, else upload and create it. A 'launching' mark that finds no job stops everything: a job may exist that the list does not show yet, so a human looks (status) and abandons if none."""
     require_enabled()      # the gate is here too, not only at the entry points: a direct call cannot upload or launch with the cloud path off
@@ -390,6 +335,7 @@ def launch_jobs(api, work, rec):
     for k, job in enumerate(rec['jobs']):
         if job.get('job_id') or job['terminal']: continue      # a job that was never needed is not launched
         if str(k) in have: job['job_id'] = have[str(k)].id; job['stage'] = stage_of(have[str(k)]); save_run(work, rec); print(f'job {k}: adopted {job["job_id"]}'); continue
+        if paidjob.off_reason(): raise LaunchRefused(f"{paidjob.off_reason()}; job {k} of run {rec['tag']} was not uploaded or launched")
         if job.get('launching'): raise LaunchPending(f"job {k} of run {rec['tag']} was being launched and no job with its label is listed: it may exist. Look: python3 pipeline/render/cloud_render.py status --work {work}; if none exists: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
         ensure_uploaded(api, work, rec, k)
         job['launching'] = time.time(); save_run(work, rec)      # BEFORE run_job
@@ -450,6 +396,7 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     """create the record and launch every job. Only when there is no open record, except that a record still in its 'launching' phase (a crash in the middle of this same start) is continued.
     -> 3 launched, 0 nothing to film, 1 every missing chunk has failed twice, 2 refused"""
     require_enabled()      # the gate is here too, not only at the entry points: a direct call cannot upload or launch with the cloud path off
+    if launch and paidjob.off_reason(): print(f'REFUSED: {paidjob.off_reason()}; nothing was written, uploaded or launched'); return 2      # before any ESTIMATE row
     api = throttled(api); video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); rec = load_run(work)
     if is_open(rec):
         if rec.get('phase') != 'launching': print(f"REFUSED: run {rec['tag']} is still open: wait / fetch / status, or abandon it (python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}); nothing was launched"); return 2

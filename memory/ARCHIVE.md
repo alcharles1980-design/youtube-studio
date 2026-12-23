@@ -112,4 +112,3 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-17 · Run the slow tests (not --fast) before ship when a change touches engine evidence: the slow struct test pinned the old count _(process/review-1217-structure, unknown)_
 - 2026-12-17 · Collapsing copies can strand a detail that lived only in a copy (render stills every 1-2 s) or point at a stale number in the record (8 s for 4.5 s): verify each archived line's instruction still lives somewhere before merging _(process/one-record-rules, unknown)_
 - 2026-12-17 · learn.py wrote a MEMORY line citing an id that broke rules.py lint, found by the new handoff_check: automatic writers must pass the same checks as hand edits _(process/handoff-ready, unknown)_
-- 2026-12-17 · A launch-order topic can go stale (SpaceX 'IPO explained' after the IPO happened): re-check every planned topic against today's news at gate 1 _(video/topic-3-research, unknown)_

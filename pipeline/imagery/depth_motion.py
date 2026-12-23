@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
 """depth_motion.py: depth maps and parallax layers for still pictures (R18c nothing static; Albert, 20 Dec 2026).
 
-  python3 pipeline/imagery/depth_motion.py depth  content/<folder> [--files visuals/archive/a.jpg ...]   depth maps for pictures that have none, as a Hugging Face job on CPU (cpu-upgrade, cents):
+  python3 pipeline/imagery/depth_motion.py depth  content/<folder> [--wait 2400] [--again] [--approval "box words"] [--files visuals/archive/a.jpg ...]   depth maps for pictures that have none, as a Hugging Face job on CPU (cpu-upgrade, cents):
                                                                   Depth Anything V2 Small (Apache-2.0; Base and Large are non-commercial and denied). Pictures made by gpu_images.py already have theirs.
   python3 pipeline/imagery/depth_motion.py layers content/<folder> WORKBG ID [ID ...]                        local: cut each picture into parallax layers in WORKBG (what the engine's page uses)
 
 Layers (`make_layers`): the depth map (1 = near) splits the picture at two depth thresholds into a far plate (the picture with the near and middle parts filled in from their surroundings, so nothing ghosts when they slide),
 a middle layer and a near layer (RGBA, soft edges). The page moves the three at different speeds (page_tmpl.html, background mode `bgm`: a slow parallax camera) = the 2.5-D camera move.
 Files written: <id>_far.jpg, <id>_mid.webp, <id>_near.webp beside the upscaled <id>.jpg. A picture with no depth map gets one drawn from a vertical gradient (far at the top), marked in <id>.layers.json."""
-import json, pathlib, sys
-import numpy as np
+import hashlib, json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline'))
 W = 2112
 
 
 def _blur(a, s):
+    import numpy as np      # lazy: the launch, guard and off switch must work without numpy (CI has none)
     from scipy.ndimage import gaussian_filter
     return gaussian_filter(a, s)
 
 
 def make_layers(img, depth=None, t_mid=0.42, t_near=0.72, feather=5.0):
+    import numpy as np
     """img: PIL RGB (any size) ; depth: PIL L or None. -> (far RGB, mid RGBA, near RGBA, info) all W px wide."""
     from PIL import Image
     im = img.convert('RGB'); k = W / im.width; im = im.resize((W, round(im.height * k)), Image.LANCZOS)
@@ -58,7 +59,7 @@ def build(video, outdir, ids):
         src = next((p for p in (video / 'visuals/backgrounds' / f'{i}.jpg', video / 'visuals/archive' / f'{i}.jpg') if p.exists()), None)
         if not src: continue
         stamp = outdir / f'{i}.layers.json'; dp = video / 'visuals/depth' / f'{i}.png'
-        import hashlib; key = [hashlib.sha256(src.read_bytes()).hexdigest(), hashlib.sha256(dp.read_bytes()).hexdigest() if dp.exists() else '', 6]      # content, not sizes (21 Dec 2026, review 14)
+        key = [hashlib.sha256(src.read_bytes()).hexdigest(), hashlib.sha256(dp.read_bytes()).hexdigest() if dp.exists() else '', 6]      # content, not sizes (21 Dec 2026, review 14)
         if stamp.exists() and json.loads(stamp.read_text()).get('key') == key: done.append(i); continue
         far, mid, near, info = make_layers(Image.open(src), Image.open(dp) if dp.exists() else None)
         far.save(outdir / f'{i}_far.jpg', quality=90)      # never over <id>.jpg: another use of the picture (bg, wall, split) keeps the plain upscale (review 14)
@@ -67,26 +68,47 @@ def build(video, outdir, ids):
     return done
 
 
-def depth_job(video, files):
-    import _hfjob as hj, jobids
-    from gpu_images import costs_row, jobs_yaml_add
-    video = pathlib.Path(video).resolve(); tag = jobids.new_tag(video.name[11:] or video.name, 'depth')
-    inputs = [(video / f, f'jobs/{tag}/in/{pathlib.Path(f).name}') for f in files]
-    costs_row(f'{tag} ESTIMATE (depth maps for {len(files)} archive pictures, cpu-upgrade, Depth Anything V2 Small)', video, est=0.01)
-    jid = hj.launch(tag, {'depth_files': [rp for _, rp in inputs]}, 'cpu-upgrade', 900, inputs); st = hj.wait(jid); stage, mins = hj.minutes(jid)
-    usd = round((mins or 15) * hj.PRICE_PER_MIN['cpu-upgrade'], 3); costs_row(f'{tag} ACTUAL ({st}, {mins} min, job {jid})', video, actual=usd)
-    jobs_yaml_add(video, dict(id=tag, kind='depth', model='Depth Anything V2 Small', hardware='cpu-upgrade', est_usd=0.01, actual_usd=usd, note=f'{len(files)} archive pictures, job {jid}'))
-    if st != 'COMPLETED': raise SystemExit(f'depth job {jid} ended {st}')
-    out = hj.fetch(tag, ROOT / 'WORK' / f'gpu_{tag}'); (video / 'visuals/depth').mkdir(exist_ok=True)
-    import shutil
-    for f in (out / 'depth').glob('*.png'): shutil.copy(f, video / 'visuals/depth' / f.name)
-    return tag
+def depth_job(video, files, wait=2400, again=False, approval=''):
+    """-> (tag, exit code): 0 done, 1 failed, 3 still running (call again: the job is adopted). Launch, record, money guard and off switch: pipeline/paidjob.py."""
+    import _hfjob as hj, paidjob, gpu_images as gi
+    video = pathlib.Path(video).resolve(); kind = 'depth'; model = 'Depth Anything V2 Small'
+    results = []; out_now = []; taken = []; names = {pathlib.Path(f).name: f for f in files}; price = hj.PRICE_PER_MIN['cpu-upgrade'] * 60
+    def same(on_hub, f):
+        """the picture the job was given is, byte for byte, the one here"""
+        p = hj.hf_hub_download(hj.REPO, on_hub, repo_type='dataset', local_dir=str(ROOT / 'WORK/depth_in'))
+        eq = pathlib.Path(p).read_bytes() == (video / f).read_bytes(); pathlib.Path(p).unlink(missing_ok=True); return eq
+
+    with paidjob.locked():      # from "what is already out" to the launch: no other process moves a run in between
+        runs = gi.pending(video, kind, again)
+        if not again:
+            wanted = {n: f for n, f in names.items() if not any(f in gi.usable(video, kind, r) for r in runs)}
+            if wanted: runs += gi.adopt_unrecorded(video, kind, lambda spec: [wanted[pathlib.Path(p).name] for p in spec.get('depth_files', []) if pathlib.Path(p).name in wanted and same(p, wanted[pathlib.Path(p).name])], 'cpu-upgrade', price, 900, 0.01)
+        for r in runs:
+            if r['state'] != 'open' or r['stage'] in paidjob.TERMINAL: results.append(gi.collect(video, r, kind, model, 0)); taken.append(r)
+            else: out_now.append(r)
+        covered = {i for r in out_now for i in r['items']} | {i for r in taken for i in gi.usable(video, kind, r)}      # an old map of a changed picture covers nothing
+        files = [f for f in files if f not in covered]
+        if files:
+            spec_of = lambda tag: {'depth_files': [f'jobs/{tag}/in/{pathlib.Path(f).name}' for f in files]}
+            sums = [(f, hashlib.sha256((video / f).read_bytes()).hexdigest()) for f in files]
+            rec = paidjob.start(hj.api, kind=kind, video=video.name, key=paidjob.key_of(kind, video.name, sums), items=files, flavor='cpu-upgrade', price_h=price, timeout=900, est=0.01,
+                                what=f'depth maps for {len(files)} archive pictures, {model}', branch=paidjob.branch_of(video), again=again, approval=approval, approved_by='agent within the $3 run limit (Albert 19 Dec 2026)',
+                                prepare=lambda tag: hj.upload(tag, spec_of(tag), [(video / f, rp) for f, rp in zip(files, spec_of(tag)['depth_files'])]), create=lambda tag, labels: hj.create(tag, labels, 'cpu-upgrade', 900), sigs=dict(sums))
+            out_now.append(rec)
+    results += [gi.collect(video, r, kind, model, wait) for r in out_now]
+    tags = [r['tag'] for r in taken + out_now]
+    return (tags[-1] if tags else None), 3 if None in results else 1 if False in results else 0
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) >= 2 and a[0] == 'depth':
+        rest = a[:a.index('--files')] if '--files' in a else a
         files = a[a.index('--files') + 1:] if '--files' in a else [str(p.relative_to(a[1])) for p in pathlib.Path(a[1], 'visuals/archive').glob('*.jpg') if not pathlib.Path(a[1], 'visuals/depth', p.stem + '.png').exists()]
-        print('depth job', depth_job(a[1], files)) if files else print('nothing to do')
+        flag = lambda k, d: rest[rest.index(k) + 1] if k in rest else d
+        import paidjob
+        open_runs = paidjob.records('depth', pathlib.Path(a[1]).resolve().name)
+        if not files and not any(r['state'] == 'open' or r.get('fetched_in') not in (None, str(paidjob.ROOT)) for r in open_runs): print('nothing to do'); sys.exit(0)
+        tag, rc = depth_job(a[1], sorted(files), int(flag('--wait', 2400)), '--again' in rest, flag('--approval', '')); print('depth job', tag); sys.exit(rc)
     elif len(a) >= 4 and a[0] == 'layers': print(build(a[1], a[2], a[3:]))
     else: sys.exit(__doc__)
