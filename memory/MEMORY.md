@@ -134,6 +134,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · auto-merge without a required check merges at once: ship enables it only when main requires the gate job _(ops/fast-ship, unknown)_
 - 2026-12-22 · branch protection refuses a bot that pushes to main (archive-session): grep workflows for git push before protecting a branch _(ops/fast-ship, unknown)_
 - 2026-12-23 · auto-merge stays on across later pushes and step_done.sh pushes after every agent step: whatever arms it must disarm on every exit and block other pushes while armed _(ops/fast-ship, unknown)_
+- 2026-12-23 · a generator step added to a real ship must collect its failure like the other quick checks (tests/test_ship_fast.py) _(ops/fast-ship, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
