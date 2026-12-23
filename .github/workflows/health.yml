@@ -13,6 +13,7 @@ permissions: { contents: read, issues: write }
 jobs:
   health:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
       - run: pip install -r requirements-agent-team.txt
