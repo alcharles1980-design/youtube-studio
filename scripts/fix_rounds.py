@@ -197,7 +197,8 @@ def thaw(area):
 
 
 def trailers(sha, key):
-    return [v.strip() for line in git('log', '-1', f'--format=%(trailers:key={key},valueonly,unfold)', sha).splitlines() for v in line.split(',') if v.strip()]
+    # ids are split on commas AND spaces: no id or area name holds a space, and "Fixes: r:T1 r:T2" (space-separated, commit b00dfef5) means two findings
+    return [v for line in git('log', '-1', f'--format=%(trailers:key={key},valueonly,unfold)', sha).splitlines() for v in re.split(r'[,\s]+', line) if v]
 
 
 def check(base):
