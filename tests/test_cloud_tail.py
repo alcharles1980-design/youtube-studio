@@ -151,6 +151,18 @@ def test_a_failed_tail_stops_the_render_with_the_cloud_retry_command_and_encodes
         assert 'retry in the cloud: CLOUD-RETRY' in msg and '--path local' not in msg, msg
 
 
+def test_a_twice_failed_tail_names_the_switch_render_video_reads():
+    """cloudtail_review1 T1: paidjob's refusal says 'add --again', but render_video.py has no --again flag; the render's message names YS_TAIL_AGAIN=1"""
+    v, w, h, b = fixture()
+    with World() as W:
+        def refused(*a, **k): raise paidjob.Stop("REFUSED: this job has failed twice (ERROR, ERROR; jobs a, b): read the job log, fix the cause; to pay for it again on purpose add --again. Nothing was launched.")
+        with Patched((paidjob, 'start', refused)):
+            try: W.run(v, w, h, b); msg = ''
+            except SystemExit as e: msg = str(e)
+        assert 'YS_TAIL_AGAIN=1' in msg and 'add --again' not in msg, msg
+        assert not W.api.launched
+
+
 def test_a_run_killed_after_the_launch_is_adopted_not_launched_again():
     v, w, h, b = fixture()
     with World(fail=True, stage='RUNNING') as W:
