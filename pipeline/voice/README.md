@@ -67,6 +67,13 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
   changes the channel's voice only through a blind test and his yes (QUALITY_STANDARD section 5).
 
 
+## A voice round: faster, opt-in, NOT the standard (23 Dec 2026, `docs/VOICE_SPEED.md`)
+`launch_job.py <prefix> LINES.json --round [--go]` splits the lines over 12 t4-small jobs; each makes all four takes of its lines and scores them there.
+`launch_job.py <prefix> LINES.json --collect PICK_DIR --wait` then writes the picked `wav/NNN.wav` + `takes.json`. About 10 minutes against about 30.
+**It does not pick the same takes as steps 2-3 above** (the job's CPU gives Whisper other numbers: 10 of 63 picks on the same wavs), so steps 2-3 stay the
+standard until Albert decides. The same command again adopts jobs that are out and launches only failed ones; a failed job is never scored here instead.
+Both ways, `takes.json` now carries each take's `prosody` measures; they do not affect the pick.
+
 ## Joined passages: a TRIAL (flaw V13; standard only on Albert's word)
 (Added 19 Dec 2026: his word came, 04:28 ET: joined passages are the STANDARD for every voice, "perfectly seamless" (channel/RULES.md R13); this section's trial wording is history.)
 `pipeline/voice/assemble_joined.py` builds the hook from passages voiced as one piece (sentences 1-3, then 4-5) instead of one clip a sentence, cutting each
