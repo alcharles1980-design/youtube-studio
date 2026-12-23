@@ -203,7 +203,7 @@ def test_V1_row10_a_busy_lock_answers_4_and_render_video_sleeps_and_asks_again()
     with open(w / 'cloud_runs.lock', 'w') as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         with contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 1, None, 'cpu-upgrade', api=api) == 4
-    src = (T.ROOT / 'pipeline/render/engine/render_video.py').read_text(); assert 'while _rc in (3, 4)' in src and 'sleep(20)' in src
+    src = pathlib.Path(C.__file__).read_text(); assert 'while rc in (3, 4)' in src and '_sleep(20)' in src and 'cloud_render.render_step(' in (T.ROOT / 'pipeline/render/engine/render_video.py').read_text()
 
 
 def test_V1_row11_a_record_is_not_added_to_the_history_twice():
@@ -411,8 +411,7 @@ def test_V2_row2_abandon_of_a_job_the_hub_shows_finished_does_not_cancel_or_char
 
 
 def test_V2_row6_render_video_keeps_launch_true_until_a_call_has_had_the_lock_and_the_cli_answers_4():
-    t = (T.ROOT / 'pipeline/render/engine/render_video.py').read_text(); assert 'launch=not _held' in t and "_held = _rc != 4" in t
-    src = pathlib.Path(C.__file__).read_text(); assert 'sys.exit(4)' in src and 'sys.exit(2)      #' not in src.split("elif a[0] in ('status'")[1].split('with locked')[1][:80]
+    src = pathlib.Path(C.__file__).read_text(); assert 'launch=not held' in src and 'held = rc != 4' in src; assert 'sys.exit(4)' in src and 'sys.exit(2)      #' not in src.split("elif a[0] in ('status'")[1].split('with locked')[1][:80]
 
 
 def test_V2_row8_a_failed_upload_leaves_no_temp_folder_and_a_download_leaves_no_tar():

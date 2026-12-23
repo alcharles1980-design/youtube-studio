@@ -5,7 +5,7 @@ import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
 import atexit, shutil
 _BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # every temp folder of this test is under one folder that goes when it ends (a full states run made 25 GB; review 1 row 13: unique per run)
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders (and no temp folder is left outside _BASE)
-os.environ['YS_CLOUD_EXPERIMENTAL'] = '1'      # the cloud path is switched off without this (step A)
+os.environ.pop('YS_PAID_JOBS', None)      # these tests use a fake hub; the off switch is tested where it is named
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'
 sys.path.insert(0, str(ROOT / 'pipeline/render')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
@@ -241,21 +241,18 @@ def test_timeouts_and_split():
 def test_production_job_script_is_valid_python():
     import ast; ast.parse(C.JOB_PY); assert 'cloud/%s/' in C.JOB_PY and 'env.json' in C.JOB_PY and 'result.json' in C.JOB_PY
 
-def test_start_and_launch_jobs_refuse_by_themselves_with_the_cloud_path_off():
-    """the two functions that upload and create jobs are gated themselves: a direct call with the switch unset (or not exactly 1) touches neither the hub nor the work folder"""
+def test_start_and_launch_jobs_refuse_by_themselves_with_paid_jobs_off():
+    """the two functions that upload and create jobs are gated themselves: a direct call with paid jobs off uploads nothing and creates no job"""
     class Untouchable:
         def __getattr__(self, n): raise AssertionError('the hub was touched: ' + n)
-    w, v = make_page(); before = sorted(p.name for p in w.iterdir()); old = os.environ.pop('YS_CLOUD_EXPERIMENTAL', None); rows = len(ROWS)
-    try:
-        for val in (None, '', '0', 'true'):
-            if val is not None: os.environ['YS_CLOUD_EXPERIMENTAL'] = val
-            for name, call in (('start', lambda: C.start(Untouchable(), v, w, 2, 'cpu-upgrade')), ('launch_jobs', lambda: C.launch_jobs(Untouchable(), w, dict(tag='t', jobs=[])))):
-                try: call(); raise AssertionError(f'{name} ran with YS_CLOUD_EXPERIMENTAL={val!r}')
-                except SystemExit as e: assert 'cloud path disabled' in str(e), (name, val, e)
+    w, v = make_page(); before = sorted(p.name for p in w.iterdir()); rows = len(ROWS)
+    with Patched((C.paidjob, 'off_reason', lambda: 'paid jobs are OFF (test)')):
+        assert C.start(Untouchable(), v, w, 2, 'cpu-upgrade') == 2
         assert sorted(p.name for p in w.iterdir()) == before and len(ROWS) == rows, 'nothing is written'
-    finally:
-        os.environ.pop('YS_CLOUD_EXPERIMENTAL', None)
-        if old is not None: os.environ['YS_CLOUD_EXPERIMENTAL'] = old
+        api = FakeApi(); job = dict(k=0, label='l', chunks=[], job_id=None, terminal=False, launching=None)
+        try: C.launch_jobs(api, w, dict(tag='t', jobs=[job])); raise AssertionError('launch_jobs ran with paid jobs off')
+        except C.LaunchRefused as e: assert 'OFF' in str(e), e
+        assert not api.launched and not api.uploads
 
 
 if __name__ == '__main__':

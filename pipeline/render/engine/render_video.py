@@ -23,8 +23,10 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
             pipeline/qa/voice_check.py pick_narration, no manual copy): VIDEO_DIR/voice/hook_mix.wav (punches and effects) if it
             exists, else voice/hook.wav, else WORK_DIR/voice/hook.wav, else Hugging Face (media.json). Its length must agree
             with the timing files (voice_check, 0.5 s) or the render stops. A few minutes on 2 CPUs.
-  --path local|cloud  where the body chunks are filmed (default: ops/engine.json default_path = local). cloud: pipeline/render/cloud_render.py films the missing chunks on Hugging Face
-            CPU Jobs, then everything below runs here. A cloud failure stops the render and prints the local command; there is NO automatic fallback (Albert, 21 Dec 2026).
+  --path local|cloud  where the body chunks are filmed. The full render (--chunks) takes ops/engine.json default_path = cloud (switched on 22 Dec 2026, docs/PIPELINE.md);
+            every other mode is local. cloud: pipeline/render/cloud_render.py films the missing chunks on Hugging Face CPU Jobs, then everything below runs here. A cloud failure, or
+            paid jobs switched off ("paid_jobs" in ops/engine.json, or YS_PAID_JOBS=off), stops the render, names the chunks and prints the command that retries in the cloud; there is NO automatic fallback
+            (Albert, 21 Dec 2026), and a cloud failure is fixed and retried in the cloud until it works (Albert, 22 Dec 2026). --path local is used only when a person asks for it.
   --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
 Afterwards it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
@@ -32,7 +34,7 @@ Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{s
 narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
 Time on 2 CPUs: ~80 min for a 15-minute video (two body parts filmed in parallel)."""
-import json, os, sys, subprocess, pathlib, re, shutil, atexit
+import json, os, sys, subprocess, pathlib, re, shlex, shutil, atexit
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 if any(x in ('-h', '--help') for x in sys.argv[1:2]): print(__doc__); sys.exit(0)
@@ -47,13 +49,24 @@ sys.path.insert(0, str(HERE.parent.parent / 'qa')); import voice_check
 if '--draft' in sys.argv and ('--opening' in sys.argv or '--stills' in sys.argv): sys.exit('RENDER: --draft is for the full render only (the opening test and the stills are not drafts)')
 video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 DRAFT = '--draft' in sys.argv
-_path = sys.argv[sys.argv.index('--path') + 1] if '--path' in sys.argv and sys.argv.index('--path') + 1 < len(sys.argv) else None
-if _path is None:
+_path = None
+if any(x.startswith('--path=') for x in sys.argv): sys.exit('RENDER: write --path local or --path cloud as two words; nothing was filmed')      # an unread --path=local must not send paid jobs
+if '--path' in sys.argv:
+    _k = sys.argv.index('--path'); _path = sys.argv[_k + 1] if _k + 1 < len(sys.argv) else ''
+elif '--chunks' in sys.argv and not DRAFT and '--stills' not in sys.argv and '--opening' not in sys.argv:      # the default applies to the full render's body chunks only
     try: _path = json.loads((HERE.parents[2] / 'ops/engine.json').read_text()).get('default_path', 'local')
-    except (OSError, ValueError): _path = 'local'
+    except (OSError, ValueError): _path = 'cloud'      # unreadable settings: the paid-job switch below refuses and says so; never a quiet switch to local
+else: _path = 'local'
 if _path not in ('local', 'cloud'): sys.exit(f'RENDER: --path is local or cloud, not {_path!r}')
-if _path == 'cloud' and os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': sys.exit('RENDER: cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); use --path local (the default)')
 if _path == 'cloud' and ('--chunks' not in sys.argv or DRAFT): sys.exit('RENDER: --path cloud films the body chunks: use it with --chunks and not with --draft')
+if _path == 'cloud':
+    _rest = sys.argv[3:]
+    if '--path' in _rest: del _rest[_rest.index('--path'):_rest.index('--path') + 2]
+    CLOUD_CMD = shlex.join(['python3', str(HERE.relative_to(HERE.parents[2]) / 'render_video.py'), str(video), str(work), *_rest, '--path', 'cloud'])
+    sys.path.insert(0, str(HERE.parents[1])); import paidjob
+    _off = paidjob.off_reason()      # asked before the lock and before any filming
+    if _off: sys.exit(f'RENDER: cloud render refused: {_off}. Nothing was launched or filmed. Switch paid jobs on again, then run it in the cloud: {CLOUD_CMD}'
+                      + (f'   (a cloud run record is in {work}: python3 pipeline/render/cloud_render.py status --work {shlex.quote(str(work))})' if (work / 'cloud_run.json').exists() else ''))
 diskcheck.preflight(work, 'RENDER')      # 19 Dec 2026: refuse under 6 GB free, before the lock and before anything is written
 work.mkdir(parents=True, exist_ok=True)
 render_lock.acquire(work); atexit.register(render_lock.release, work)      # a draft locks the parent folder too: one render per work folder, draft or not
@@ -142,22 +155,12 @@ if not ok: sys.exit('RENDER: the narration does not match its timing file (above
 if not ((work / 'hook_v.mp4').exists() and '--chunks' in sys.argv and hk.exists() and hk.read_bytes() == hook_html):
     run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if '--chunks' in sys.argv:
-    # --path local|cloud (PILOT_LESSONS 209; Albert, 21 Dec 2026): the default is ops/engine.json default_path ("local"). cloud films the missing chunks on Hugging Face CPU Jobs and
-    # the join, the checks and the copies below run here as always. A cloud failure STOPS the render with the local command: it never falls back by itself (not approved).
-    import os as _os
+    # --path local|cloud (PILOT_LESSONS 209; Albert, 21 Dec 2026): a full render's default is ops/engine.json default_path ("cloud"). cloud films the missing chunks on Hugging Face CPU Jobs and
+    # the join, the checks and the copies below run here as always. A cloud failure STOPS the render with the cloud retry command: it never falls back by itself.
     if _path == 'cloud':
         sys.path.insert(0, str(HERE.parent)); import cloud_render
-        _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade')
-        _busy = 0; _held = _rc != 4      # rc 4 = another cloud call (the CLI wait) holds the lock: sleep and ask again, not a stop. Until a call has had the lock, ask with launch=True (cloud review 1 row 10, review 2 row 6)
-        while _rc in (3, 4):
-            if _rc == 4:
-                _busy += 1
-                if _busy > 60: _rc = 2; break
-                __import__('time').sleep(20)
-            _rc = cloud_render.run(video, work, int(_os.environ.get('YS_CLOUD_JOBS', 4)), None, 'cpu-upgrade', launch=not _held)      # the saved run is continued, never launched again (review 1)
-            if _rc != 4: _held = True
-        if _rc: sys.exit(f'RENDER: the cloud step stopped (exit {_rc}); nothing was filmed locally instead. Run it again, or choose the local path: python3 {HERE.relative_to(HERE.parents[2])}/render_video.py {video} {work} --chunks --path local')
-        _os.environ['YS_NO_LOCAL_FILM'] = '1'
+        cloud_render.render_step(video, work, CLOUD_CMD)      # returns only when every chunk is ok
+        os.environ['YS_NO_LOCAL_FILM'] = '1'
     run(py, HERE / 'chunks.py', 'render', video, work)
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")
 else:

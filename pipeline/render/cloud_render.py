@@ -14,10 +14,12 @@ THE DESIGN (21 Dec 2026, after six review rounds on the multi-run version): ONE 
 is uploaded), then launches every job. `wait` only polls (growing sleeps) and never launches. `fetch` downloads and verifies, marks each chunk ok / bad / failed, writes each ACTUAL row once,
 and closes the record when every job is terminal and fetched. After close, chunks that are not ok are LISTED with the rerun command; nothing relaunches by itself and nothing falls back to
 local. A new start films only the chunks that are not cached and refuses a chunk that has failed twice for the same reason (cloud_failures.json). A stage that is unknown, or a job that
-cannot be found, is never assumed deleted: the run stays open, status shows it, and only `abandon` closes it. The cloud path is off unless YS_CLOUD_EXPERIMENTAL=1 (hf_phase1_review6.md).
+cannot be found, is never assumed deleted: the run stays open, status shows it, and only `abandon` closes it. The cloud path is ON (22 Dec 2026, docs/PIPELINE.md): ops/engine.json
+default_path "cloud" sends a full render's body chunks here; the paid-job switch (paidjob.off_reason: "paid_jobs" must be "on"; YS_PAID_JOBS=off) stops every upload and launch, while
+status, wait, fetch and abandon always work, so an open run can still be looked at and closed.
 The python `huggingface_hub` API does everything. Each job gets ONLY the files its own chunks load, runs the engine's own shoot.py --range, writes env.json and result.json and uploads its
 chunks; they come back after a frame count and a playwright check against render_env.json. Image mcr.microsoft.com/playwright/python:v1.66.1-noble; HF_TOKEN is a hidden job secret, never printed."""
-import collections, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time
+import collections, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time, traceback
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 for d in ('..', 'engine', '../imagery', '../qa', '../../scripts'): sys.path.insert(0, str((HERE / d).resolve()))
@@ -32,9 +34,6 @@ FALLBACK_FPS = 4.0      # [E] frames a second a job films (to be replaced by sta
 SETUP_MIN = 2.0
 SCHED_TIMEOUT = 300
 ATTEMPTS = 2
-
-CLOUD_OFF = 'cloud path disabled until the minimal rewrite passes review (hf_phase1_review6.md); set YS_CLOUD_EXPERIMENTAL=1 only for tests and the rewrite'
-
 
 HUB_CALLS_PER_MIN = 30      # a hard cap in code on calls to the hub (review 1 row 1): every call goes through Throttled and waits when the last minute is full
 _sleep = lambda s: time.sleep(s)      # looked up at call time, so a test can run on a virtual clock
@@ -71,10 +70,6 @@ Throttled.hf_hub_download = _download      # downloads go through the same objec
 
 
 def throttled(api): return api if isinstance(api, Throttled) else Throttled(api)
-
-
-def require_enabled():
-    if os.environ.get('YS_CLOUD_EXPERIMENTAL') != '1': raise SystemExit(CLOUD_OFF)
 
 
 JOB_PY = r'''
@@ -329,7 +324,6 @@ def ensure_uploaded(api, work, rec, k):
 
 def launch_jobs(api, work, rec):
     """THE ONLY PLACE A JOB IS CREATED. For each job: adopt the one that carries the run's label (ys_run) and its k, else upload and create it. A 'launching' mark that finds no job stops everything: a job may exist that the list does not show yet, so a human looks (status) and abandons if none."""
-    require_enabled()      # the gate is here too, not only at the entry points: a direct call cannot upload or launch with the cloud path off
     from huggingface_hub import get_token
     have = {j.labels.get('k'): j for j in api.list_jobs(labels={'ys_run': rec['tag']})}
     for k, job in enumerate(rec['jobs']):
@@ -395,7 +389,6 @@ def _continue_launch(api, work, rec, launch=True):
 def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, paras=None, launch=True):
     """create the record and launch every job. Only when there is no open record, except that a record still in its 'launching' phase (a crash in the middle of this same start) is continued.
     -> 3 launched, 0 nothing to film, 1 every missing chunk has failed twice, 2 refused"""
-    require_enabled()      # the gate is here too, not only at the entry points: a direct call cannot upload or launch with the cloud path off
     if launch and paidjob.off_reason(): print(f'REFUSED: {paidjob.off_reason()}; nothing was written, uploaded or launched'); return 2      # before any ESTIMATE row
     api = throttled(api); video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); rec = load_run(work)
     if is_open(rec):
@@ -419,7 +412,7 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
         hf = pathlib.Path(work) / HISTORY; hist = json.loads(hf.read_text()) if hf.exists() else []
         if rec.get('tag') not in [h.get('tag') for h in hist]: hist.append(rec); _atomic(hf, json.dumps(hist))      # not twice after a crash (review 1 row 11)
     rec = dict(tag=tag, state='open', phase='launching', video=video.name, tooling=bool(tooling), branch=branch_of(video), flavor=flavor, price=price, estimate=est, worst=worst, timeouts=tos, created=now_utc(),
-               local_command=f'python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path local', rerun_command=f'python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path cloud',
+               rerun_command=f'python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path cloud',
                jobs=[dict(k=k, label=hashlib.sha1((video.name + ''.join(c['key'] for c in j)).encode()).hexdigest()[:12], chunks=[dict(c) for c in j], job_id=None, stage=None, uploaded=False, launching=None,
                           terminal=False, fetched=False, actual_written=False, minutes=None, noted=False, chunk_status={}, problems=[]) for k, j in enumerate(jobs)])
     save_run(work, rec)      # the intent BEFORE any upload or launch
@@ -503,7 +496,7 @@ def report(work, rec, video=None):
     miss = not_ok(rec)
     if not miss: print(f"run {rec['tag']}: every chunk is ok and cached in {pathlib.Path(work) / 'chunks'}; join them the normal way: {rec.get('rerun_command', '')}"); return 0
     print(f"STOPPED: run {rec['tag']} is closed ({rec.get('closed_reason')}) and {len(miss)} chunk(s) are not ok: " + ', '.join(f'{i} {s}' for i, k, s in miss)
-          + f". Nothing is launched again and nothing was filmed locally instead. A deliberate rerun films only these (a chunk that failed twice for the same reason is refused): {rec.get('rerun_command', '')}   (local: {rec.get('local_command', '')})")
+          + f". Nothing is launched again by itself. Fix the cause, then retry in the cloud (only these chunks are filmed; one that failed twice for the same reason is refused until {pathlib.Path(work) / 'cloud_failures.json'} is deleted): {rec.get('rerun_command', '')}")
     path_log(work, path='cloud', result='chunks-not-ok', run=rec['tag'], chunks=[i for i, k, s in miss]); return 1
 
 
@@ -607,7 +600,7 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
     """the one call render_video makes (again and again while it answers 3): no open record -> start; then wait one slice, fetch, close when every job is done.
     -> 0 all chunks ok, 1 some chunks are not ok (closed, listed) or the run is open past its timeouts or a call failed (a human looks), 2 refused, 3 still running, 4 another call holds the lock (busy: try again).
     launch=False: a call that only waits. It never starts a run and never continues a half-launched one. Every path that answers 3 has slept (wait_for, or a growing gap when only the download is failing)."""
-    require_enabled(); api = throttled(api or _api()); work = pathlib.Path(work)
+    api = throttled(api or _api()); work = pathlib.Path(work)
     with locked(work) as got:
         if not got: return 4
         for attempt in range(HUB_TRIES):      # a network error is backed off and retried inside the cap, then stops cleanly (review 3 row 1)
@@ -635,6 +628,40 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
                 if not _hub_error(e): raise
                 if attempt < HUB_TRIES - 1: print(f'a call to the hub failed ({type(e).__name__}); trying again in {10 * 2 ** attempt} s'); _sleep(10 * 2 ** attempt); continue
                 print(f"STOPPED: a call to the hub failed ({type(e).__name__}: {str(e)[:150]}). The record is saved. Look: python3 pipeline/render/cloud_render.py status --work {work}; call again, or abandon: python3 pipeline/render/cloud_render.py abandon --run <TAG> --work {work}"); return 1
+
+
+def failed_chunks(video, work):
+    """-> text naming the paragraphs that are still not filmed, with what the run record says about each. Never raises: it is part of a failure message."""
+    try:
+        miss = todo(video, work, None)[1]; rec = load_run(work) or {}
+        why = {}
+        for job in rec.get('jobs', []):
+            for c in job['chunks']:
+                s = job['chunk_status'].get(c['key']) or job.get('stage')
+                if s: why[c['key']] = str(s) + (f" ({'; '.join(map(str, job['problems']))[:150]})" if job.get('problems') else '')
+        return ', '.join(f"{c['i']}" + (f" [{why[c['key']]}]" if c['key'] in why else '') for c in miss) or 'none missing from the cache'
+    except Exception as e: return f'unknown (the list could not be read: {type(e).__name__})'
+
+
+def render_step(video, work, retry_cmd):
+    """the body chunks of a full render (render_video.py --path cloud). Returns only when every chunk is ok; anything else STOPS the render, names the chunks and gives the command that retries IN THE CLOUD
+    (Albert, 22 Dec 2026: a cloud failure is fixed and the cloud is run again until it works). Nothing here films locally or suggests it."""
+    n = int(os.environ.get('YS_CLOUD_JOBS', 4))
+    try:
+        rc = run(video, work, n, None, 'cpu-upgrade')
+        busy = 0; held = rc != 4      # rc 4 = another cloud call (the CLI wait) holds the lock: sleep and ask again, not a stop. Until a call has had the lock, ask with launch=True (cloud review 1 row 10, review 2 row 6)
+        while rc in (3, 4):
+            if rc == 4:
+                busy += 1
+                if busy > 60: rc = 2; break
+                _sleep(20)
+            rc = run(video, work, n, None, 'cpu-upgrade', launch=not held)      # the saved run is continued, never launched again (review 1)
+            if rc != 4: held = True
+        why = f'exit {rc}' if rc else ''
+    except (Exception, SystemExit) as e:      # a crash in the cloud step still ends with the chunks and the retry command
+        traceback.print_exc(); why = f'{type(e).__name__}: {str(e)[:200]}'
+    if why: sys.exit(f'RENDER: the cloud step stopped ({why}). Chunks not filmed (paragraph numbers): {failed_chunks(video, work)}. Fix the cause (the lines above say what), then retry in the cloud: {retry_cmd}   '
+                     f'(an open run is continued, never launched twice; look at it: python3 pipeline/render/cloud_render.py status --work {work})')
 
 
 def smoke(tooling=False, api=None):
@@ -714,7 +741,6 @@ def parity(video, work, frames=30, para=None, tooling=True, api=None, start=0):
 if __name__ == '__main__':
     a = sys.argv[1:]; flag = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     if not a: sys.exit(__doc__)
-    require_enabled()
     tooling = '--tooling' in a
     if a[0] == 'smoke': sys.exit(smoke(tooling))
     elif a[0] == 'parity' and len(a) >= 3: sys.exit(parity(a[1], a[2], int(flag('--frames', 30)), int(flag('--para')) if flag('--para') else None, tooling=True))
