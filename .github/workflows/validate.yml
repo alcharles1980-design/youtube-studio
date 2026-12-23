@@ -24,6 +24,7 @@ env:
 jobs:
   static:
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # a hung step fails in 15 min, not GitHub's 6 h default (23 Dec 2026: a shard hung 35 min)
     steps:
       - uses: actions/checkout@v6
         with: { fetch-depth: 0 }
@@ -37,6 +38,7 @@ jobs:
         env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
   hooks:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with: { fetch-depth: 0 }
@@ -45,6 +47,7 @@ jobs:
         run: bash tests/test_hooks.sh
   shard:
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # shards take 5-8 min; check_repo's own per-file limit is 600 s
     strategy:
       fail-fast: false
       matrix:
@@ -68,6 +71,7 @@ jobs:
     # Keep always(): otherwise a failed job SKIPS this one, and GitHub counts a skipped required check as passed (tests/test_machinery_workflows.py).
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Every job passed
         env:
