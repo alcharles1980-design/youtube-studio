@@ -125,6 +125,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · A browser measurement that reads the page before images decode differs between runs: await img.decode() after every render() _(ops/picture-checks, claude-sonnet-5-6)_
 - 2026-12-22 · A measurement's staleness hash must cover every input (voice/*.json, visuals data), and the pictures pack measures a copy whose timing files it rewrites _(ops/picture-checks, claude-sonnet-5-6)_
 - 2026-12-22 · GitHub's runner has no numpy: modules a guard test imports must not need it at import time _(ops/paid-job-guard, unknown)_
+- 2026-12-22 · The workspace restarts and kills long local jobs: run heavy checks of a pushed commit with pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md) _(ops/cloud-checks, unknown)_
+- 2026-12-22 · A cloud job that runs repo code takes HF_TOKEN out of the environment first; only the media fetch and the upload get it _(ops/cloud-checks, unknown)_
 - 2026-12-22 · auto-merge without a required check merges at once: ship enables it only when main requires the gate job _(ops/fast-ship, unknown)_
 - 2026-12-22 · branch protection refuses a bot that pushes to main (archive-session): grep workflows for git push before protecting a branch _(ops/fast-ship, unknown)_
 - 2026-12-23 · auto-merge stays on across later pushes and step_done.sh pushes after every agent step: whatever arms it must disarm on every exit and block other pushes while armed _(ops/fast-ship, unknown)_
