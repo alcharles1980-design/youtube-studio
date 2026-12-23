@@ -9,6 +9,7 @@ Prints PASS / FAIL / WARN lines. Exit 1 on any FAIL. A part whose files do not e
   script  CLAIMS    every number spoken in the script is covered by a row of claims.yaml (the claims ledger); every row
                     has a dated source; rows that are our own arithmetic are worked out again from the rows they use
           QUOTE-GROUND / XBRL-MATCH / EVIDENCE  quote_ground.py, xbrl_match.py, evidence_check.py (PILOT_LESSONS 217-219)
+          OCR-PICTURES / PICTURE-NOTE / LEGIBILITY (render, upload)  ocr_check.py, note_match.py, legibility.py (MASTER_PLAN phase 3)
           QUOTES    words in quotation marks are the source's own words: some row's "quote" holds them (a real person is
                     never given words the source does not have); the same for a quote card drawn on screen
           NAMES     every name in the script is one the voice has said before (pipeline/voice/known_names.txt) or has
@@ -1119,6 +1120,25 @@ def check_text_evidence(v, add):
             if s == 'PASS' and not warns: add('PASS', t[:230])
 
 
+PICTURE_CHECKS = [('OCR-PICTURES', 'ocr_check'), ('PICTURE-NOTE', 'note_match'), ('LEGIBILITY', 'legibility')]
+def check_picture_content(v, add):
+    """MASTER_PLAN phase 3 (22 Dec 2026): no unasked lettering in an AI picture (ocr_check.py), each picture fits its note (note_match.py), on-screen words are
+    big and slow enough for a phone (legibility.py, WARN only for now). Only videos whose AI pictures have notes (visuals/image_notes.yaml). Reads the caches and the pack's
+    measurement; nothing is run here. OCR and note match FAIL for videos dated 2026-12-23 or later, else WARN. A check that cannot run is never a pass."""
+    if not (v / 'visuals/image_notes.yaml').exists(): return
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import pic_common
+    for label, mod in PICTURE_CHECKS:
+        try: res = __import__(mod).check(v)
+        except Exception as e: add(pic_common.bad(v, mod), f'{label}: could not run {mod}.py ({type(e).__name__}: {str(e)[:80]})'); continue
+        fails = [t for s, t in res if s == 'FAIL']; warns = [t for s, t in res if s == 'WARN']
+        for t in fails[:6]: add('FAIL', t[:330])
+        if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{pic_common.name_of(v)}')
+        if warns: add('WARN', f'{label}: {len(warns)} finding(s), first: {warns[0].split(": ", 1)[-1][:200]} (python3 pipeline/qa/{mod}.py content/{pic_common.name_of(v)})')
+        for s, t in res:
+            if s == 'PASS': add('PASS', t[:230])
+
+
 def main(folder, stage='render', as_json=False):
     v = pathlib.Path(folder).resolve(); out = []
     add = lambda lvl, msg: out.append((lvl, msg)) if (lvl, msg) not in out else None
@@ -1128,7 +1148,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
