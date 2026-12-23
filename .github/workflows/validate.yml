@@ -65,6 +65,7 @@ jobs:
           overwrite: true
   test:
     needs: [static, hooks, shard]
+    # Keep always(): otherwise a failed job SKIPS this one, and GitHub counts a skipped required check as passed (tests/test_machinery_workflows.py).
     if: always()
     runs-on: ubuntu-latest
     steps:

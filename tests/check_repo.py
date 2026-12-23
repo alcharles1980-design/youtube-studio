@@ -1,5 +1,5 @@
 """Quick health check of the youtube-studio repo (13 Dec 2026). Run before merging any change to the pipeline or the docs:
-    python3 tests/check_repo.py            everything (CI, scripts/ship.sh)
+    python3 tests/check_repo.py            everything (CI)
     python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook)
     python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (used by tests/test_check_tracked_only.py)
 The check judges what git holds: tracked files, plus new files that are NOT ignored. A git-ignored scratch folder (content/zz-*/, a local
@@ -398,6 +398,6 @@ if SHARD_OUT: pathlib.Path(SHARD_OUT).write_text(json.dumps({'shard': SHARD, 'ra
 slow = sorted(LAPS, reverse=True)[:3]
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
 print(f'tests run ({len(TEST_FILES) - len(SKIPPED)}): ' + ', '.join(t_ for t_ in TEST_FILES if t_ not in SKIPPED))
-if SKIPPED and not SHARD: print(f'--fast SKIPPED {len(SKIPPED)} slow test file(s) (tests/slow_tests.txt; the check on GitHub and scripts/ship.sh run them): ' + ', '.join(SKIPPED))
+if SKIPPED and not SHARD: print(f'--fast SKIPPED {len(SKIPPED)} slow test file(s) (tests/slow_tests.txt; the check on GitHub runs them): ' + ', '.join(SKIPPED))
 print(f'took {time.time() - T0:.0f} s; slowest: ' + '; '.join(f'{n} {d:.1f} s' for d, n in slow))
 sys.exit(1 if fails else 0)

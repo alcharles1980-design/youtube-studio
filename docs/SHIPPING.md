@@ -15,7 +15,7 @@ Cut off? `bash scripts/ship.sh --resume`.
 ## A red main
 - The next ship stops at its start and says so. It looks at main's last FINISHED run.
 - The ship that repairs it: add `--fix-red-main "why, in words"` (written into the pull request).
-- With auto-merge, GitHub merges on green even if main turned red in those minutes. The next ship is then blocked.
+- While GitHub holds the merge, the ship watches main and switches auto-merge off if it turns red. A run that was killed cannot; the next ship is then blocked.
 
 ## The sharded check
 - `.github/workflows/validate.yml`: `static` (adapter, skill lint, secret scan), `hooks` (self-tests), `shard (1)` to `shard (7)`, then `test`.
@@ -24,8 +24,8 @@ Cut off? `bash scripts/ship.sh --resume`.
 - A new test file needs nothing: it is picked up and planned.
 - Rebalance: `python3 scripts/ci_shards.py refresh <downloaded job logs>`, then commit the durations file it writes under `tests/`.
 
-## Repository settings (chosen 22 Dec 2026; Albert applies them by hand)
-This workspace cannot write repository settings. Albert's choice, to be applied the night of 22 Dec 2026:
+## Repository settings (in force: Albert applied them by hand on 22 Dec 2026, 23:22-23:25 ET)
+Verified with `gh api`: required check `test` (app 15368, GitHub Actions), strict off, auto-merge allowed. This workspace cannot write them.
 
 | Setting | Value |
 |---|---|
@@ -54,6 +54,9 @@ Check that they are in force (read-only):
 
 ## Auto-merge: what to know
 - A ship uses it only when auto-merge is allowed AND main requires `test` (otherwise it would merge before the tests).
-- It stays on if a ship is cut off, so GitHub still merges. **Do not push to that branch by hand then**: GitHub would merge the new
-  commit on green, without a review. A new ship switches it off before pushing; a red run switches it off.
-- If GitHub refuses to switch it on (this workspace may block it), the ship waits and merges itself, as before.
+- It never outlives the run. Every stop without a merge switches it off: red run, red main, timeout, a failed `--resume`, a signal.
+  `--resume` switches it on again. This matters because `scripts/step_done.sh` pushes after every agent step.
+- While it is on, or may be (the run was killed, or switching it off failed), `.githooks/pre-push` refuses every other push to the branch.
+  Way out: `bash scripts/ship.sh --disarm` on that branch (or `--resume`). Switched it off on the PR page? Run `--disarm` too, to clear the record.
+- The block is local to this clone and its worktrees. It does not see `git push --no-verify`, another clone, or an edit made on github.com.
+- If GitHub refuses to switch it on (this workspace may block it), the ship waits and merges itself.

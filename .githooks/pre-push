@@ -2,6 +2,8 @@
 # Git pre-push: for every tool and every person. Blocks pushes to main/master, then runs the repo's own test (and, when hooks/scripts
 # changed, the guardrail self-tests). A hook is a local guard: `git push --no-verify` skips it, so CI and scripts/ship.sh are the real gate.
 # Per-repo opt-out for repos that deploy from main (e.g. AQA's sweep):  git config agentteam.allowMainPush true   (each use prints a loud line)
+# Also refused (22 Dec 2026): any push to a branch whose pull request has auto-merge on (scripts/ship.sh records AUTO=1 in
+# <git common dir>/ship-state-<branch>), except the ship's own tested commit: GitHub would merge the new commit on green, unreviewed.
 # Other switch: AGENT_TEAM_PREPUSH_TESTED=<commit> (set only by scripts/ship.sh, which has just passed its preflight, lints included, on
 # that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the repo test and
 # the guardrail self-tests for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
@@ -13,7 +15,15 @@ LOG=$(mktemp); CLEANS=""
 cleanup() { local c; for c in $CLEANS; do git worktree remove --force "$c/clean" >/dev/null 2>&1; rm -rf "$c"; done; rm -f "$PUSHED_REFS"; [ "${PUSH_OK:-0}" = 1 ] && rm -f "$LOG"; return 0; }
 trap cleanup EXIT; trap 'exit 130' INT TERM HUP
 git worktree prune >/dev/null 2>&1
+COMMONDIR=$(git rev-parse --git-common-dir)
 while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in 0000000000000000000000000000000000000000) ;; *)      # a branch delete merges nothing
+    b=${remote_ref#refs/heads/}; rec="$COMMONDIR/ship-state-$(echo "$b" | tr '/ ' '--')"
+    if [ "$(sed -n 's/^AUTO=//p' "$rec" 2>/dev/null | tail -n 1)" = 1 ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" != "$local_sha" ]; then
+      # ONE line: scripts/step_done.sh shows only the last lines of a refused push
+      echo "pre-push: REFUSED: auto-merge is on for PR $(sed -n 's/^PR=//p' "$rec" | tail -n 1) ($b); GitHub would merge this unreviewed push. First: bash scripts/ship.sh --disarm (on $b), or --resume" >&2; exit 1
+    fi ;;
+  esac
   if [ "$ALLOW_MAIN" = "true" ]; then
     case "$remote_ref" in refs/heads/main|refs/heads/master) echo "pre-push: !!! the main-push block is OFF here (agentteam.allowMainPush / allow_main_push): pushing to ${remote_ref#refs/heads/} !!!" >&2 ;; esac
     continue
