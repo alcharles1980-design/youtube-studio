@@ -59,7 +59,6 @@ jobs:
       - name: Repo's own tests (from .agent-team.yaml; this job's share of the files)
         env:
           SHARD: ${{ matrix.shard }}
-          REPO_CI_SETUP_LIMIT: 300   # setup is 24-35 s on GitHub; 5 min + the slowest shard's tests (9.5 min) stays under this job's 20 min
         run: CHECK_REPO_SHARD="$SHARD/$SHARDS" CHECK_REPO_SHARD_OUT="$RUNNER_TEMP/shard-$SHARD.json" bash scripts/repo_ci.sh
       - uses: actions/upload-artifact@v6
         with:
