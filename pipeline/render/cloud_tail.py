@@ -129,6 +129,7 @@ def place(api, spec, files):
         if it['sha'] not in have: missing[it['sha']] = (it['path'], files[it['sha']])
     if missing:
         from huggingface_hub import CommitOperationAdd
+        from huggingface_hub.utils import disable_progress_bars; disable_progress_bars()      # 61 moving bars put 200 KB of noise into the render log (rehearsal, 23 Dec 2026)
         mb = sum(f.stat().st_size for _, f in missing.values()) / 1e6
         print(f"cloud tail: {len(items) - len(missing)} input(s) are on the hub already; uploading {len(missing)} that are not ({mb:.0f} MB): " + ', '.join(f.name for _, f in missing.values()), flush=True)
         api.create_repo(C.REPO, repo_type='dataset', private=True, exist_ok=True)

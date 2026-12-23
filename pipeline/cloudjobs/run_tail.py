@@ -4,6 +4,7 @@ result.json last (a result on the hub means the run is complete). The token is a
 import json, os, pathlib, random, subprocess, sys, time
 
 REPO, KEY, COMMIT, URL = (os.environ[k] for k in ('REPO', 'KEY', 'COMMIT', 'URL'))
+os.environ['HF_HUB_DISABLE_PROGRESS_BARS'] = '1'      # here and in the steps below: moving bars bury the check lines that come back to the render
 W = pathlib.Path(os.environ.get('YS_JOB_DIR', '/w')); W.mkdir(exist_ok=True)
 
 

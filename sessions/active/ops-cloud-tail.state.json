@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/cloud-tail)",
   "objective": "cloud-first render: move the render tail to Hugging Face (stage 4)",
-  "current_task": "ops/cloud-tail: prove verdict parity of the cloud tail, then hand off",
+  "current_task": "ops/cloud-tail built and proven on SpaceX v4; wait for a fresh review, then ship",
   "project": "youtube-studio",
   "branch": "ops/cloud-tail",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/state.py show",
+  "next_step": "a fresh reviewer reviews ops/cloud-tail (git diff origin/main...origin/ops/cloud-tail); then the main chat records it (agents.py reviewed) and runs bash scripts/ship.sh. Do not rerun the SpaceX rehearsal.",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",

@@ -34,6 +34,9 @@ Albert, 22 Dec 2026 21:22 ET: "if something fails on the cloud, any aspect, that
 
 Not yet shown: a whole video filmed in the cloud.
 
+## The tail in the cloud: measured (23 Dec 2026)
+SpaceX v4 (1009.5 s), same 58 chunks, cloud against the local run of 22 Dec: job 18.4 min, $0.0092 (the local tail took about 69 min by file times). Master byte-identical; `final_check.md` / `.json` and chapters identical; holds PASS and exit 1 (pace) in both; 30,285 frames in all three films. Pace: 712 visible changes, longest stretch 6.8 s, the same four SLOW lines as a local phone copy made with the same encode settings; two of the 16 per-minute counts differ by 1 (the two machines' x264 copies are not byte-identical), so a stretch right at the 5 s limit could read differently.
+
 ## How a cloud film job works (22 Dec 2026)
 - Before filming, the job installs ffmpeg at the pinned apt version (7:6.1.1-3ubuntu5, derived from `render_env.json`) and checks ffmpeg, x264 and playwright. A mismatch stops the job at once; nothing is filmed. apt is tried 3 times; if it still fails the reason noted is `apt`, not `env`.
 - Each chunk is uploaded to `cloud/<run>/out_<k>/` as it finishes (commits at least 45 s apart, retried with backoff). The fetch takes whatever is there, so a late crash loses only unfinished chunks. The job's second attempt skips chunks already uploaded.
