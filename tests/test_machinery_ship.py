@@ -4,9 +4,21 @@ a run that turns green late -> merged only after it; a run that never finishes -
 non-zero; on main / dirty tree / failing repo test / stale state.py -> refused; the merge is pinned to the head sha and never a squash.
 Round 2 (15 Dec 2026): the pin is asserted on the merge call itself (and the test is shown to fail when the pin is removed); the REAL session.sh end
 runs in a scratch repo; --resume; the base-main PR lookup; the checks-changed refusal; the retro must have real content."""
-import json, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, json, os, pathlib, shutil, signal, subprocess, sys, tempfile, time, uuid
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'scripts')); import tempcap
+# Everything this test starts inherits TAG, also a child in a session of its own; the last check looks for survivors (check_repo does the same).
+TAG = f'YS_SHIPTEST_{uuid.uuid4().hex}'; os.environ[TAG] = '1'
+STARTED = []
+def background(cmd, **kw):
+    """A background process in a group of its own, so stop() takes its children with it (killing bash alone orphans its `sleep`)."""
+    p = subprocess.Popen(cmd, start_new_session=True, **kw); STARTED.append(p); return p
+def stop(p):
+    try: os.killpg(p.pid, signal.SIGKILL)
+    except ProcessLookupError: pass
+    p.wait()
+atexit.register(lambda: [stop(p) for p in STARTED if p.poll() is None])     # also when a scenario raises half-way
 STUB = r'''#!/usr/bin/env python3
 import json, os, sys, urllib.parse
 d = os.environ['STUB_DIR']
@@ -472,11 +484,11 @@ with armed_repo() as (td, work, head):
     check('no turn in the ship queue: an armed PR is still switched off', r.returncode == 1 and is_off(td), r.stderr + calls)
 with armed_repo() as (td, work, head):
     agents_stub(work, "import sys; sys.exit(1 if sys.argv[1] == 'ship-acquire' else 0)\n")
-    other = subprocess.Popen(['bash', '-c', 'sleep 60; true', 'ship.sh'])
+    other = background(['bash', '-c', 'sleep 600; true', 'ship.sh'])
     open(work / '.git' / 'ship-state-feat-x', 'a').write(f'RUNNER={other.pid}\n')
     r, calls = ship(td, work, args=('--resume',))
     check('a second run does not switch off the auto-merge of a ship that is still running', r.returncode == 1 and not is_off(td), r.stderr + calls)
-    other.kill(); other.wait()
+    stop(other)
 with armed_repo() as (td, work, head):
     (work / 'a.txt').write_text('dirty')
     r, calls = ship(td, work)
@@ -505,7 +517,7 @@ def interrupted(sig):
     scenario(td, head, runs={head: [PENDING]}, **ON)
     env = {**os.environ, 'GH': f'python3 {td}/stub/gh.py', 'STUB_DIR': str(td / 'stub'), 'SHIP_REPO': 'o/r', 'SHIP_POLL': '0.1',
            'SHIP_TIMEOUT': '60', 'SHIP_TEST_CMD': 'true', 'SHIP_MIN_FREE_GB': '0', 'GIT_CONFIG_GLOBAL': '/dev/null'}
-    p = subprocess.Popen(['bash', 'scripts/ship.sh', 'title'], cwd=work, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    p = background(['bash', 'scripts/ship.sh', 'title'], cwd=work, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     end = time.time() + 40
     while time.time() < end and not (td / 'stub' / f'n_{head}').exists(): time.sleep(0.05)
     if sig == signal.SIGKILL: os.killpg(p.pid, sig)
@@ -749,5 +761,12 @@ with tempfile.TemporaryDirectory() as t:
     scratch(work); r, calls = ship(td, work, args=('--preflight',))
     check('H10: a preflight says a real ship will refuse the untracked page', 'projects/zz/STATE.md' in r.stderr and 'refuse' in r.stderr and now(work) == head, r.stdout + r.stderr)
 
+end = time.time() + 5       # something already on its way out may take a moment
+while (left := tempcap.carrying(TAG)) and time.time() < end: time.sleep(0.1)
+check('nothing this test (or a ship it ran) started is still running', not left,
+      [pathlib.Path(f'/proc/{i}/cmdline').read_bytes().replace(b'\0', b' ').decode(errors='replace') for i in left if pathlib.Path(f'/proc/{i}').exists()])
+for i in left:
+    try: os.kill(i, signal.SIGKILL)
+    except ProcessLookupError: pass
 print('\n'.join(fails) if fails else 'ship tests: all passed')
 sys.exit(1 if fails else 0)
