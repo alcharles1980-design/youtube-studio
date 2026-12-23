@@ -49,6 +49,17 @@ def rounds(script):
     finally: r.close()
 
 
+def any_finding_row_may_be_fixed(script):
+    r = Repo(script)
+    try:
+        rc, out = r.save(report(('R1', 'REAL'), ('C1', 'cosmetic'), ('S3', 'safe-but-noted'), ('T1', 'Fixed'))); assert rc == 0 and '1 REAL' in out and 'C1 (cosmetic)' in out, out
+        r.commit('a/x', 'small fixes\n\nFixes: C1, S3'); rc, out = r.check(); assert rc == 0, 'a cosmetic or safe-but-noted row of a saved review may be fixed: ' + out
+        r.commit('b/y', 'x\n\nFixes: T1'); assert 'T1' in r.check()[1], 'a row with no finding label is not a finding'
+        assert r.save(report(('C2', 'cosmetic'), extra='\nREAL findings: 0\n'))[0] == 0 and r.save(report(('C3', 'cosmetic'), extra='\nREAL findings: 0\n\n'))[0] == 0
+        rc, out = r.fr('status'); assert 'frozen' not in out.lower(), 'cosmetic rows never count towards a freeze: ' + out
+    finally: r.close()
+
+
 def only_review_writes(script):
     r = Repo(script)
     try:
@@ -142,6 +153,13 @@ MUTATIONS = {
 
 def test_count_and_freeze(): rounds(SCRIPT)
 def test_only_review_py_writes_the_log(): only_review_writes(SCRIPT)
+def test_any_finding_row_may_be_fixed():
+    any_finding_row_may_be_fixed(SCRIPT)
+    for old, new in (('logged = noted | {', 'logged = {'), ("if label and c[0].strip('* '):", "if c[0].strip('* '):")):      # without either line the scenario fails
+        assert SCRIPT.count(old) == 1, old
+        try: any_finding_row_may_be_fixed(SCRIPT.replace(old, new))
+        except AssertionError: continue
+        raise AssertionError(f'mutation survived: {old}')
 def test_frozen_area_rules(): frozen_rules(SCRIPT)
 def test_redesign_needs_a_saved_review(): redesign_needs_review(SCRIPT)
 def test_albert_word_thaws(): albert_thaws(SCRIPT)
