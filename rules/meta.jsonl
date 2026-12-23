@@ -10,3 +10,4 @@
 {"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "CL-b833e667", "line_hash": "fd298de90272", "superseded_by": "R20z"}
 {"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "PL215", "line_hash": "0deb85f5a478", "superseded_by": "R20z"}
 {"checks": ["test_cloud_harden"], "date": "2026-12-23", "guessed": false, "id": "R21f", "line_hash": "813124761fa6", "stages": ["render"]}
+{"date": "2026-12-23", "guessed": false, "id": "R21g", "line_hash": "8deba41d555e", "stages": ["render"]}
