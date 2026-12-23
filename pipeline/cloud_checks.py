@@ -9,7 +9,7 @@
 Exit: 0 passed, 1 the check failed, 2 no verdict (refused, or the job broke), 3 still running: run the SAME command again (it polls that job; it never launches another).
 One run record, launch-once / adopt, ESTIMATE and ACTUAL rows, the money guard and the off switch are pipeline/paidjob.py's (also: paidjob.py status | reconcile | abandon TAG).
 Each job has a timeout; its worst case (price x timeout) must be under $0.50. The job's program is pipeline/cloudjobs/run_check.py."""
-import argparse, hashlib, json, pathlib, re, subprocess, sys, time
+import argparse, glob, hashlib, json, pathlib, re, shutil, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
@@ -19,7 +19,7 @@ DATASET = 'Greattests/youtube-studio-media'
 IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'
 KIND = 'check'
 REPO_VIDEO = 'repo-checks'      # the name the run record and cost rows use for a check that belongs to no video
-PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (HfApi().list_jobs_hardware(), 22 Dec 2026)
+PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
 JOB_CAP_USD = 0.50
 TIMEOUT = {'suite': 3600, 'tests': 900, 'pictures': 3600}
 EXPECTED_MIN = {'suite': 25, 'tests': 4, 'pictures': 20}      # only for the estimate on the ESTIMATE row
@@ -59,6 +59,9 @@ def plan(mode, targets, sha):
         if not files: raise NoVerdict('name at least one tests/<file>.py')
         bad = [f for f in files if not re.fullmatch(r'tests/\w+\.py', f) or not has(f)]
         if bad: raise NoVerdict(f'not a test file of commit {sha[:12]}: {", ".join(bad)}')
+        src = {f: git('show', f'{sha}:{f}').stdout for f in files}      # check_repo.py's rule: run as a script, such a file exits 0 having run nothing
+        quiet = [f for f in files if re.search(r'(?m)^def test_\w+\(', src[f]) and '__main__' not in src[f]]
+        if quiet: raise NoVerdict(f'REFUSED: {", ".join(quiet)} defines test_ functions but has no `if __name__ == "__main__":` runner, so none of its tests would run. Add the runner, push, and run this again. Nothing was launched.')
         return 'tests-' + hashlib.sha256('\n'.join(files).encode()).hexdigest()[:8], REPO_VIDEO, {'files': files}
     if len(targets) != 1: raise NoVerdict('pictures takes one content/<folder>')
     name = pathlib.PurePosixPath(targets[0]).name
@@ -67,20 +70,30 @@ def plan(mode, targets, sha):
     return f'pictures-{name}', name, {'video': name}
 
 
-def cost_of(mode, flavor, timeout):
+def price_min(api, flavor):
+    """dollars a minute: the hub's own price list, else the table above; None for a flavor neither knows"""
+    try:
+        for h in api.list_jobs_hardware():
+            if h.name == flavor and h.unit_label == 'minute' and h.unit_cost_usd > 0: return float(h.unit_cost_usd)
+    except Exception: pass
+    return PRICE_MIN.get(flavor)
+
+
+def cost_of(api, mode, flavor, timeout):
     """-> (price an hour, estimate, worst). Refuses an unknown flavor, a timeout outside 300 s .. 4 h, or a worst case over the cap."""
-    if flavor not in PRICE_MIN: raise NoVerdict(f'no price known for flavor {flavor!r}: one of {", ".join(PRICE_MIN)}')
+    price = price_min(api, flavor)
+    if price is None: raise NoVerdict(f'no price known for flavor {flavor!r}: one of {", ".join(PRICE_MIN)}')
     if not 300 <= timeout <= 4 * 3600: raise NoVerdict(f'--timeout {timeout}: between 300 and 14400 s')
-    worst = timeout / 60 * PRICE_MIN[flavor]
+    worst = timeout / 60 * price
     if worst > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst:.2f} ({flavor}, {timeout} s) is over the ${JOB_CAP_USD:.2f} a check job may cost. Nothing was launched.')
-    return round(PRICE_MIN[flavor] * 60, 5), round(min(EXPECTED_MIN[mode] * PRICE_MIN[flavor], worst), 4), worst
+    return round(price * 60, 5), round(min(EXPECTED_MIN[mode] * price, worst), 4), worst
 
 
 def launch(api, o):
     """-> (record, check name, sha): the job of this exact check, adopted if there is one, launched if not"""
     sha, branch, url = pushed_commit(o.commit)
     check, video, part = plan(o.mode, o.targets, sha)
-    timeout = o.timeout or TIMEOUT[o.mode]; price_h, est, _ = cost_of(o.mode, o.flavor, timeout)
+    timeout = o.timeout or TIMEOUT[o.mode]; price_h, est, _ = cost_of(api, o.mode, o.flavor, timeout)
     source = (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
     key = paidjob.key_of(KIND, sha, check, part, IMAGE, source)
     spec = dict(part, mode=o.mode, check=check, commit=sha, branch=branch, url=url, key=key, image=IMAGE, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
@@ -103,6 +116,7 @@ def launch(api, o):
         def create(tag, labels):
             return api.run_job(image=IMAGE, command=['python3', '-c', source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
         def prepare(tag): api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)
+        if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
         rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)
         if not rec['adopted']: print(f"launched job {rec['job_id']} (run {rec['tag']}): {what}, {o.flavor}, timeout {timeout} s")
         return rec, check, sha
@@ -134,7 +148,9 @@ def collect(api, rec, check, sha):
         if res.get('tag') != rec['tag']: res = None; gone = True
         else:
             hf_hub_download(DATASET, f'{d}/log.txt', repo_type='dataset', local_dir=str(base))
-            if check.startswith('pictures-'): snapshot_download(DATASET, repo_type='dataset', local_dir=str(base), allow_patterns=[f'{d}/pack/*'])
+            shutil.rmtree(base / d / 'pack', ignore_errors=True)
+            want = [glob.escape(f'{d}/{f}') for f in res.get('pack') or []]      # only this run's files, never what an earlier run left in the folder
+            if want: snapshot_download(DATASET, repo_type='dataset', local_dir=str(base), allow_patterns=want)
     except Exception as e:
         if not _missing(e): raise NoVerdict(f"the results of run {rec['tag']} could not be fetched ({type(e).__name__}): run the same command again (nothing is launched)")
         gone = True

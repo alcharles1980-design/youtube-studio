@@ -28,6 +28,10 @@ class HfApi:
             if j['id'] == job_id: return _job(j)
         raise KeyError('404')
     def fetch_job_logs(self, *, job_id): return ['the container ran out of memory']
+    def list_jobs_hardware(self):
+        v = _word('price', '')
+        if not v: raise OSError('price list not reachable')
+        return [types.SimpleNamespace(name='cpu-upgrade', unit_cost_usd=float(v), unit_label='minute')]
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     kind = _word('result', 'pass')
     if kind == 'down': raise OSError('network down')
@@ -35,9 +39,15 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     if kind == 'none' or not jobs: raise EntryNotFoundError(path)
     s = json.loads(jobs[-1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)
     step = dict(name='tests/test_a.py', rc=0 if kind == 'pass' else 1, ok=kind == 'pass', seconds=1.0, failing=[] if kind == 'pass' else ['AssertionError: the planted failure'])
-    res = dict(tag=s['tag'], key=s['key'], commit=s['commit'], check=s['check'], ok=kind == 'pass', error='RuntimeError: apt failed' if kind == 'setup' else None, steps=[] if kind == 'setup' else [step], missing=[], seconds=60.0)
+    res = dict(tag=s['tag'], key=s['key'], commit=s['commit'], check=s['check'], ok=kind == 'pass', error='RuntimeError: apt failed' if kind == 'setup' else None, steps=[] if kind == 'setup' else [step], missing=[], seconds=60.0, pack=['pack/map.md'])
     out.write_text(json.dumps(res) if name == 'result.json' else 'the log'); return str(out)
-def snapshot_download(*a, **k): pass
+def snapshot_download(repo, repo_type=None, local_dir=None, allow_patterns=(), **k):
+    import fnmatch
+    d = json.loads(_load('jobs.json', [])[-1]['env']['SPEC'])['dir']
+    for name in ('pack/map.md', 'pack/old_from_an_earlier_run.jpg'):      # what the dataset folder holds: uploads add, they never delete
+        path = d + '/' + name
+        if any(fnmatch.fnmatch(path, p) for p in allow_patterns):
+            out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(name)
 '''
 
 NAME = '2026-01-01-cloudcase'
@@ -149,6 +159,31 @@ def test_refuses_what_the_job_cannot_see():
     rc, out = R.run('pictures', f'content/{NAME}', '--commit', 'origin/main'); expect(len(R.jobs()) == 2 and R.jobs()[1]['labels']['video'] == NAME, f'pictures run is booked to the video: {out[-500:]}')
 
 
+def test_pytest_style_file_that_runs_nothing_is_refused():
+    R = Repo(); (R.r / 'tests/test_quiet.py').write_text('def test_x():\n    assert False\n')
+    (R.r / 'tests/test_runner.py').write_text("def test_x():\n    pass\n\nif __name__ == '__main__':\n    test_x()\n")
+    git(R.r, 'add', '-A'); git(R.r, 'commit', '-qm', 'y'); git(R.r, 'push', '-q', 'origin', 'main')
+    rc, out = R.run('tests', 'tests/test_a.py', 'tests/test_quiet.py')
+    expect(rc == 2 and 'tests/test_quiet.py' in out and '__main__' in out and not R.jobs() and not R.rows(), f'a file whose tests never run must not PASS: rc {rc}: {out[-500:]}')
+    rc, out = R.run('tests', 'tests/test_runner.py'); expect(rc == 0 and len(R.jobs()) == 1, f'a file with a runner is accepted: rc {rc}: {out[-500:]}')
+
+
+def test_price_is_the_hubs_when_reachable():
+    R = Repo(); R.set('price', '0.002'); rc, out = R.tests()
+    act = [r for r in R.rows() if 'ACTUAL' in r['what']]; expect(rc == 0 and float(act[0]['actual_usd']) == 0.02, f'10 min at the hub price $0.002/min: rc {rc}, {act}')
+    R = Repo(); R.set('price', '0.05'); rc, out = R.tests(); expect(rc == 2 and '$0.50' in out and not R.jobs(), f'the cap uses the hub price: rc {rc}: {out[-300:]}')
+    R = Repo(); rc, out = R.tests(); act = [r for r in R.rows() if 'ACTUAL' in r['what']]
+    expect(rc == 0 and float(act[0]['actual_usd']) == 0.005, f'list not reachable: the table: rc {rc}, {act}')
+
+
+def test_again_leaves_no_old_pack_files():
+    R = Repo(); a = ('pictures', f'content/{NAME}'); rc, out = R.run(*a); expect(rc == 0, f'pictures: {out[-500:]}')
+    pack = next((R.r / 'WORK/cloud_checks').rglob('pack'))
+    expect(sorted(p.name for p in pack.iterdir()) == ['map.md'], f'only the files this run uploaded are fetched: {sorted(p.name for p in pack.iterdir())}')
+    (pack / 'stale.jpg').write_text('x'); R.set('stage', 'RUNNING'); rc, out = R.run(*a, '--again')
+    expect(rc == 3 and not (pack / 'stale.jpg').exists(), f'--again clears the old local pack at launch: rc {rc}')
+
+
 def runner():
     spec = importlib.util.spec_from_file_location('run_check', ROOT / 'pipeline/cloudjobs/run_check.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
@@ -173,6 +208,8 @@ def test_runner_in_the_job():
     expect(not ok and 'STOPPED' in run.steps[-1]['failing'][-1], f'a step is cut at the deadline, so the job can still report: {run.steps}')
     expect(m.repo_failures('a fails (exit 1)\n  trace\ntests run (3): a, b\ntook 1 s\n') == ['a fails (exit 1)', '  trace'], 'check_repo failures are the lines above "tests run"')
     expect(m.map_failures('# map\nPACE FAIL (body): slow\nINFO PASS (ok)\nOCR WARN (1): could not run (x)\n') == ['PACE FAIL (body): slow', 'OCR WARN (1): could not run (x)'], 'pictures map.md verdict lines; a check that could not run is not a pass')
+    crashed = 'UNIQUE PASS (0 finding(s); R18 advisory): UNIQUE: skipped'
+    expect(m.map_failures(crashed + '\nPACE PASS (2 skipped frames)\n') == [crashed], f'a check that crashed and says skipped is not a pass: {m.map_failures(crashed)}')
 
 
 CHECK = """import os, sys, pathlib
@@ -181,6 +218,38 @@ assert os.environ.get('HF_HUB_OFFLINE') == '1' and 'HF_TOKEN' not in os.environ,
 PACK = CHECK + """pathlib.Path(sys.argv[2]).mkdir(parents=True)
 (pathlib.Path(sys.argv[2]) / 'map.md').write_text('# map\\nPACE PASS (ok)\\nOCR PASS (0)\\nNOTEMATCH FAIL (1 finding(s)): a rocket nobody asked for\\n')
 """
+
+
+def suite_job(broken=None):
+    """the runner's suite mode on a stand-in commit -> (result, setup commands)"""
+    m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runsuite_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'tests').mkdir(parents=True); (src / 'scripts').mkdir()
+    files = {'tests/test_hooks.sh': 'true\n', 'tests/check_repo.py': 'print("tests run (0):")\n', 'scripts/adapter.py': '', 'scripts/skill_lint.py': ''}
+    if broken and broken in files: files[broken] = 'exit 1\n' if broken.endswith('.sh') else 'raise SystemExit(1)\n'
+    for n, body in files.items(): (src / n).write_text(body)
+    git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
+    real = m.Run.must; ran = []
+
+    def must(self, cmd, **kv):
+        ran.append(cmd if isinstance(cmd, str) else ' '.join(cmd))
+        if 'gitleaks' in ran[-1]:      # the download is stood in for by a script that says what it was asked
+            f = d / 'w/gitleaks'; f.write_text('#!/bin/sh\necho "$@"\nexit %d\n' % (broken == 'gitleaks')); f.chmod(0o755); return ''
+        return real(self, cmd, **kv) if cmd[0] == 'git' else ''
+    m.Run.must = must; m.versions = lambda run: {}; sent = []; m.upload = lambda spec, work, token: sent.append((json.loads((work / 'result.json').read_text()), (work / 'log.txt').read_text()))
+    spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='suite', mode='suite', image='i', timeout=900, work=str(d / 'w'))
+    old = dict(os.environ)
+    try:
+        os.environ.update(SPEC=json.dumps(spec), HF_TOKEN='fake-secret-token'); m.main()
+    finally: os.environ.clear(); os.environ.update(old)
+    return sent[0][0], ran, sent[0][1]
+
+
+def test_runner_suite_runs_what_ci_runs():
+    res, ran, log = suite_job()
+    names = ' | '.join(s['name'] for s in res['steps'])
+    expect(res['ok'] and all(w in names for w in ('test_hooks.sh', 'adapter.py check', 'check_repo.py', 'skill_lint.py', 'gitleaks')), f'every CI step: {res}')
+    expect(any(m_ in c for c in ran for m_ in ('9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c',)) and '--log-opts=' in log, f'a pinned, checksummed gitleaks scans the commits: {ran}')
+    for broken in ('tests/test_hooks.sh', 'scripts/skill_lint.py', 'gitleaks'):
+        res, ran, log = suite_job(broken); expect(not res['ok'] and not res['error'], f'{broken} failing fails the suite: {res}')
 
 
 def pictures_job(files):

@@ -7,6 +7,15 @@ import json, os, pathlib, platform, re, signal, subprocess, sys, time
 APT = ['git', 'jq', 'ffmpeg', 'tesseract-ocr', 'wamerican']
 PIP = ['playwright==1.66.1', 'huggingface_hub']      # the image's browsers are built for this playwright (pipeline/render/engine/render_env.json)
 TEST_LIMIT = 600
+# gitleaks, as CI's secret scan: a pinned release, checked against its sha256 before it is unpacked
+GITLEAKS_URL = 'https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz'
+GITLEAKS_SHA = '9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c'
+FETCH = '''import hashlib, sys, tarfile, urllib.request
+url, sha, where = sys.argv[1:]
+data = urllib.request.urlopen(url, timeout=120).read()
+assert hashlib.sha256(data).hexdigest() == sha, 'gitleaks download has the wrong sha256'
+open(where + '/gitleaks.tar.gz', 'wb').write(data)
+with tarfile.open(where + '/gitleaks.tar.gz') as t: t.extract('gitleaks', where, filter='data')'''
 # The picture-against-note model (pipeline/qa/note_match.py, from the picture-checks work). Albert approved it on 22 Dec 2026 ("Yes - can we build it into cloud?"): MIT, scores
 # pictures, never makes them. Pinned; fetched while the job is set up, so the checks run with the hub offline.
 CLIP_REPO, CLIP_REV = 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523'
@@ -64,15 +73,26 @@ def repo_failures(out):
 
 def map_failures(text):
     """the verdict lines at the head of a pictures pack's map.md ('PACE FAIL ...', 'INFO FAIL ...'), and any check that could not run (it must never pass quietly)"""
-    return [l[:300] for l in text.split('\n')[:30] if re.match(r'^[A-Z][A-Z]+ (FAIL\b|.*could not run)', l)]
+    return [l[:300] for l in text.split('\n')[:30] if re.match(r'^([A-Z][A-Z]+) (FAIL\b|.*could not run|.*\b\1: skipped\b)', l)]      # a check that crashed reads "X PASS (...): X: skipped"
 
 
 def run_tests(run, repo, spec):
     for f in spec['files']: run.step(f, ['python3', f], repo, limit=TEST_LIMIT)
 
 
-def run_suite(run, repo, spec):
+def run_suite(run, repo, spec, work):
+    """every step of .github/workflows/validate.yml, in its order; on the commit itself, not the pull request's merge commit"""
+    run.must([sys.executable, '-c', FETCH, GITLEAKS_URL, GITLEAKS_SHA, str(work)])
+    run.step('bash tests/test_hooks.sh', ['bash', 'tests/test_hooks.sh'], repo, limit=TEST_LIMIT)
+    run.step('python3 scripts/adapter.py check', ['python3', 'scripts/adapter.py', 'check'], repo, limit=TEST_LIMIT)
     run.step('python3 tests/check_repo.py', ['python3', 'tests/check_repo.py'], repo, failing=repo_failures)
+    run.step('python3 scripts/skill_lint.py', ['python3', 'scripts/skill_lint.py'], repo, limit=TEST_LIMIT)
+    # the commits the branch adds to main (a commit already on main: what it brought in)
+    p = subprocess.run(['git', 'merge-base', 'origin/main', spec['commit']], cwd=repo, capture_output=True, text=True)
+    base = p.stdout.strip() if p.returncode == 0 else ''
+    if base in ('', spec['commit']): base = spec['commit'] + '~1' if subprocess.run(['git', 'rev-parse', '-q', '--verify', spec['commit'] + '~1'], cwd=repo, capture_output=True).returncode == 0 else ''
+    rng = f"{base}..{spec['commit']}" if base else spec['commit']
+    run.step('gitleaks (secret scan)', [str(work / 'gitleaks'), 'git', '--no-banner', '--redact', '-v', f'--log-opts={rng}', '.'], repo, limit=TEST_LIMIT)
 
 
 def clip_setup(run, repo):
@@ -119,11 +139,12 @@ def main():
         reqs = [a for f in ('requirements-tests.txt', 'requirements-render.txt') if (repo / f).exists() for a in ('-r', f)]
         run.must([sys.executable, '-m', 'pip', 'install', '-q', *reqs, *PIP], cwd=repo)
         res['versions'] = versions(run)
-        if spec['mode'] == 'suite': run_suite(run, repo, spec)
+        if spec['mode'] == 'suite': run_suite(run, repo, spec, work)
         elif spec['mode'] == 'tests': run_tests(run, repo, spec)
         else: run_pictures(run, repo, spec, token, work, res['missing'])
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])
+    res['pack'] = sorted(p.relative_to(work).as_posix() for p in (work / 'pack').rglob('*') if p.is_file())      # this run's files: the dataset folder may also hold an earlier run's
     res.update(steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
     run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))
     upload(spec, work, token)
