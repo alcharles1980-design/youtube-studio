@@ -259,7 +259,10 @@ async def async_playwright():
     class P:
         class chromium:
             @staticmethod
-            async def launch(): return _Browser()
+            async def launch(**k):
+                import json, os, pathlib
+                pathlib.Path(os.environ.get('LAUNCH_LOG', os.devnull)).write_text(json.dumps(k.get('args', [])))
+                return _Browser()
     yield P
 '''
 
@@ -271,6 +274,15 @@ def test_6_a_filmed_chunk_is_encoded_without_mb_tree_which_differs_between_intel
     assert r.returncode == 0, r.stderr[-400:]
     opts = (d / 'o.mp4').read_bytes(); opts = opts[opts.index(b'x264 - core'):][:1500].decode('latin1')
     assert ' mbtree=0 ' in opts and ' crf=19.0 ' in opts and ' threads=2 ' in opts, opts      # crf 19 without mb-tree: not below the old crf 20 with it (PSNR 40.83 against 40.64 dB on SpaceX chunk 10)
+
+
+def test_8_the_filming_browser_draws_text_without_lcd_smoothing_which_differed_between_the_machines():
+    """22 Dec 2026: with --disable-lcd-text the 9 frames of SpaceX chunk 12 that differed between Intel (here) and AMD (the job) became identical; 13 other flag sets did not. shoot.py is the one film script of both sides."""
+    d = pathlib.Path(tempfile.mkdtemp()); (d / 'playwright').mkdir(); (d / 'playwright/__init__.py').write_text(''); (d / 'playwright/async_api.py').write_text(FAKE_ASYNC_PW); (d / 'page.html').write_text('x')
+    for n, extra in enumerate((['--range', '0', '3'], ['--stills', '0.1'])):
+        log = d / f'launch{n}.json'
+        r = subprocess.run([sys.executable, str(ROOT / 'pipeline/render/engine/shoot.py'), str(d / 'page.html'), str(d / f'o{n}.mp4'), *extra], capture_output=True, text=True, env=dict(os.environ, PYTHONPATH=str(d), LAUNCH_LOG=str(log)), timeout=120)
+        assert r.returncode == 0 and '--disable-lcd-text' in json.loads(log.read_text()), (r.stderr[-300:], log.read_text() if log.exists() else None)
 
 
 def test_7_parity_compares_the_whole_paragraph_by_default():
