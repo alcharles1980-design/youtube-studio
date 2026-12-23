@@ -247,7 +247,8 @@ changed_checks() {
   # the second line (21 Dec 2026, PILOT_LESSONS 224): a guard cannot be edited and then judge itself unseen
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
            scripts/ship.sh scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
-           pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt; do
+           pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
+           .githooks/pre-push scripts/ship_state.jq; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
