@@ -49,3 +49,9 @@ Not yet shown: a whole video filmed in the cloud.
 | 6 | 142.4 | 16.11 | 6.3 |
 
 Every setting gave byte-identical chunk files. With only 8 chunks, 3 and 6 at once divide unevenly, so those two rows read low. These are single runs on a shared machine.
+
+### Local and cloud frames are not always identical (measured 22 Dec 2026)
+- Cloud output is repeatable: one chunk gave the same file at 1 and at 6 chunks at once, across separate jobs.
+- Local output is repeatable: two local films of SpaceX chunk 10 gave the same file.
+- Local and cloud differ on chunk 10 from frame 137 to 180: at frame 137, 305 pixels, at most 10 of 255 levels, in one moving picture; worst frame 52 dB PSNR. Not visible.
+- So the earlier 30-frame parity pass does not prove that whole chunks match. `cloud_render.py parity` on such a stretch reports FAIL. The cause is not yet found (the encoder builds match; the two machines differ).
