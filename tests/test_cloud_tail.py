@@ -175,6 +175,23 @@ def test_a_second_job_does_not_make_again_what_the_first_uploaded():
         assert res2['outputs']['upload-1080p.mp4'] == res['outputs']['upload-1080p.mp4'] and res2['rc'] == res['rc']
 
 
+def test_a_check_that_did_not_run_or_left_no_report_keeps_its_exit_code_and_is_run_again():
+    v, w, h, b = fixture()
+    with World() as W:
+        real = W.api.run_job_body
+        def odd(key):
+            """the job's result, as when final_check could not be run: exit 3 and no report"""
+            real(key); f = W.api.root / f'tail/{key}/result.json'; r = json.loads(f.read_text()); r['rc'] = 3
+            for n in ('final_check.json', 'final_check.md'): r['outputs'].pop(n); (W.api.root / f'tail/{key}/{n}').unlink()
+            f.write_text(json.dumps(r))
+        W.api.run_job_body = odd
+        res, _ = W.run(v, w, h, b)
+        assert res['rc'] == 3 and (w / 'upload-1080p.mp4').exists() and not (w / 'final_check.json').exists(), res
+        W.api.run_job_body = real
+        res2, _ = W.run(v, w, h, b)
+        assert len(W.api.launched) == 2 and res2['rc'] == 1 and (w / 'final_check.json').exists(), (len(W.api.launched), res2['rc'])
+
+
 def test_the_off_switch_and_a_money_refusal_upload_nothing_past_them_and_cost_nothing():
     v, w, h, b = fixture()
     with World() as W:

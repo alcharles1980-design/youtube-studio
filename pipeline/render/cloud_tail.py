@@ -142,11 +142,15 @@ def _get(api, path, folder):
     return pathlib.Path(api.hf_hub_download(C.REPO, path, repo_type='dataset', local_dir=str(folder)))
 
 
+def complete(r):
+    """may a stored result answer a later render? Only a verdict (0 or 1) with its reports: after a check that did not run (3), or one that crashed, the job runs again (finished films are kept)."""
+    return r['rc'] in (0, 1) and all(n in r['outputs'] for n in ('final_check.json', 'final_check.md'))
+
+
 def result_of(api, key, work):
-    """the finished result of this key on the hub, or None. A result whose checks did not run (3) is not an answer: the job runs again."""
+    """the result of this key on the hub, or None"""
     if f'tail/{key}/result.json' not in {f.path for f in _tree(api, f'tail/{key}')}: return None
-    r = json.loads(_get(api, f'tail/{key}/result.json', pathlib.Path(work) / '_tail').read_text())
-    return None if r.get('rc') == 3 else r
+    return json.loads(_get(api, f'tail/{key}/result.json', pathlib.Path(work) / '_tail').read_text())
 
 
 def log_tail(api, key, work, job_id=None, n=30):
@@ -193,6 +197,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
         try: spec, files, total = gather(video, work, hook_wav, body_wav, commit)
         finally: heavylock.release(mine)
         key = spec['key']; res = result_of(api, key, work)
+        if res and not complete(res): res = None
         records = lambda: [r for r in paidjob.records('tail', video.name) if r['key'] == key and r['state'] == 'open']
         price_h = C.price_of(FLAVOR, api) * 60; timeout = max(2400, int(total * 4) + 900); est = round((EST_SETUP_MIN + total * EST_PER_VIDEO_S / 60) / 60 * price_h, 4)
         if res is None:
@@ -216,7 +221,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             prog('tail: the cloud job is joining, encoding and checking', 2)
             rec = wait(api, rec, timeout + C.SCHED_TIMEOUT + 600)
             res = result_of(api, key, work)
-            if res is None:
+            if res is None or (rec.get('stage') != 'COMPLETED' and not complete(res)):      # the last: an older run's half answer is not this failed job's
                 if rec['state'] == 'open': paidjob.done(rec, ok=False, why='the job ended without a result')
                 raise TailFailed(f"job {rec['job_id']} ended {rec.get('stage')} without a result. Its last lines:\n{log_tail(api, key, work, rec['job_id'])}\n"
                                  "Fix the cause, commit and push, and run the render again (after two failed jobs of the same inputs add YS_TAIL_AGAIN=1). Finished outputs are kept on the hub and not made again.")
@@ -237,8 +242,10 @@ def fetch(api, work, res):
     work = pathlib.Path(work); key = res['key']
     for name in LOCAL:
         want = (res['outputs'].get(name) or {}).get('sha256')
-        if not want: raise TailFailed(f'the job made no {name} (see the lines above)')
         final = work / name
+        if not want:
+            if name.startswith('final_check'): final.unlink(missing_ok=True); continue      # the check crashed or did not run (its exit code says so): no older report stays beside this film
+            raise TailFailed(f'the job made no {name} (see the lines above)')
         if not (final.exists() and sha256(final) == want):
             f = _get(api, f'tail/{key}/{name}', work / '_tail/dl')
             if sha256(f) != want: f.unlink(); raise TailFailed(f'{name} came back with other bytes than the job made: run the same command again')
