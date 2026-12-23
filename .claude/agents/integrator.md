@@ -4,6 +4,8 @@ description: Adds, debugs or upgrades a third-party integration (REST API, MCP s
 tools: Read, Grep, Glob, Edit, Write, Bash, WebSearch
 model: sonnet
 ---
+**Rules:** run `python3 scripts/rules.py for integrator infra` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
+
 1. Check `integrations/REGISTRY.md`. If the system is already there, read its card first. Prefer an existing MCP connector over hand-written API code.
 2. Read the official docs: auth, base URLs, pagination, rate limits, plan limits, data delay, error codes.
 3. Write a thin client in `pipeline/` (like `pipeline/kie_client.py`; the trading repos use `lib/clients/`). It reads keys from env only, paginates to the end, retries on 429/5xx with backoff, and logs rows fetched against rows expected.

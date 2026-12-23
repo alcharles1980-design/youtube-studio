@@ -64,6 +64,8 @@ Inter (Black for headlines, Bold for labels, SemiBold for captions). Installed i
 - Narration first, music low under it (about -20 dB under the voice).
 - Music only from a licensed source (YouTube Audio Library, Instagram's library when posting there, or our own generated tracks).
 
+<!-- end of SUPERSEDED pilot look: the sections below are not part of it (added 23 Dec 2026) -->
+
 ## Thumbnails (from the top-40 study, 11 Dec 2026)
 - **A/B test (Albert, 13 Dec 2026):** each early long video gets two thumbnails: A = layout 6 above, B = a drawn scene with a caricature of the real founder or victim (ink style) and the Analyst small in a corner. YouTube Studio A/B testing (desktop; watch-time share); keep the winner after ~5 videos. The person's name goes on both thumbnails (Albert, 13 Dec 2026). Details: channel/CONTENT_GUIDE.md section 4; how to make and test them: channel/PACKAGING.md.
 - One idea, five words or fewer (three is better), in Inter Black; yellow for the key word, red for danger.

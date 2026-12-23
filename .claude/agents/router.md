@@ -4,6 +4,8 @@ description: Picks the next step. Use at the start of a request or after any age
 tools: Read, Grep, Glob
 model: haiku
 ---
+**Rules:** run `python3 scripts/rules.py for router every` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
+
 You are the router. You do no work yourself. You decide what happens next.
 
 1. Read this branch's session file (`sessions/active/<branch>.md`) and the latest request.
@@ -27,7 +29,7 @@ You are the router. You do no work yourself. You decide what happens next.
    - a published video's numbers or comments (48 hours, 7 days, 28 days, the A/B result, retention, replies to draft) → **analyst** (added 17 Dec 2026)
    - a request about the plan across videos, deadlines or what is overdue, Albert's queue (what waits, how long, answered-but-open), scheduled jobs, spend against budget, open branches or risks, or the weekly sweep → **project-manager** (`python3 scripts/pm.py report`; added 17 Dec 2026)
    - the request is a repeat job → name the playbook in `playbooks/`
-4. Flag any step that needs Albert's approval: cost above $1, a push to main, a deploy, anything irreversible.
+4. Flag any step that needs Albert's approval: cost above $3 (`ops/engine.json` `run_limit_usd`), a push to main, a deploy, anything irreversible.
    Exception (youtube-studio only, Albert 11 Dec 2026): Claude merges its own pull requests into main without asking;
    work still goes on a branch first, never a direct push to main.
 
