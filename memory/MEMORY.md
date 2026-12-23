@@ -137,6 +137,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · A browser measurement that reads the page before images decode differs between runs: await img.decode() after every render() _(ops/picture-checks, claude-sonnet-5-6)_
 - 2026-12-22 · A measurement's staleness hash must cover every input (voice/*.json, visuals data), and the pictures pack measures a copy whose timing files it rewrites _(ops/picture-checks, claude-sonnet-5-6)_
 - 2026-12-22 · GitHub's runner has no numpy: modules a guard test imports must not need it at import time _(ops/paid-job-guard, unknown)_
+- 2026-12-23 · a command that may pass 10 minutes (uncached build.py on SpaceX: 538 s) must be run in the background from the start _(ops/picture-cache, unknown)_
+- 2026-12-23 · the upscale is in pipeline/render/engine/paths.py and the depth layers in pipeline/imagery/depth_motion.py; a cache that places files and stamps before them needs no change to either _(ops/picture-cache, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
