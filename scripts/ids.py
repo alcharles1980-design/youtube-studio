@@ -7,12 +7,14 @@
   python3 scripts/ids.py sync [--push]                 merge the claims with origin's (compare-and-swap); --push sends them (ship.sh)
 
 WHY a claims ref and not provisional ids renumbered at merge: the record pages are append-only and ids are cited in code, tests and reviews, so renumbering later means rewriting records.
-The claims are one small file (claims.csv) on the ref refs/ids/claims: every worktree of this clone shares it, `git update-ref <new> <old>` is the compare-and-swap (no network needed), and
-between clones a push that is not a fast-forward is refused, merged and retried. It is not a branch, so no workflow runs on it and no branch cleaner deletes it."""
+The claims are one small file (claims.csv) on the local ref refs/ids/claims: every worktree of this clone shares it, `git update-ref <new> <old>` is the compare-and-swap (no network needed), and
+between clones a push that is not a fast-forward is refused, merged and retried. On origin it is the branch ids-claims (23 Dec 2026: this workspace's git proxy refuses, HTTP 403, a push of any
+ref that is not a branch). That branch holds data only and shares no history with main: never merge or delete it. It carries no workflow files, and the branch cleaner deletes merged branches only."""
 import collections, csv, io, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REF = 'refs/ids/claims'
+REF = 'refs/ids/claims'          # this clone
+BRANCH = 'refs/heads/ids-claims'  # origin
 FILES = {'PL': 'channel/PILOT_LESSONS.md', 'INBOX': 'evals/INBOX.md', 'R': 'channel/RULES.md'}
 ROW = {'PL': r'^\| (\d+) \|', 'INBOX': r'^\| i(\d+) \|', 'R': r'^- \*\*R(\d+[a-z]{1,2})[ *]'}
 
@@ -176,16 +178,19 @@ def merge(ours, theirs):
 
 def sync(push=False, root=None):
     if git('remote', 'get-url', 'origin', root=root, ok=False)[0]: return 'no origin: claims are local only'
+    why = ''
     for _ in range(5):
-        git('fetch', '-q', '--no-tags', 'origin', f'+{REF}:refs/ids/remote', root=root, ok=False)
+        for src in (BRANCH, REF):      # REF on origin: claims pushed before the branch existed, read until the branch is there
+            if git('fetch', '-q', '--no-tags', 'origin', f'+{src}:refs/ids/remote', root=root, ok=False)[0] == 0: break
         theirs, mine = tip('refs/ids/remote', root), tip(REF, root)
         if theirs and theirs != mine:
             rows = merge(read_claims(mine, root) if mine else [], read_claims(theirs, root))
             if not cas(commit_claims(rows, [theirs, mine], root), mine, root): continue
         if not push or not tip(REF, root): return 'claims merged with origin'
         # --no-verify: a data-only ref (ids and branch names); the pre-push hook would run the whole repo test on a commit that holds no repo
-        if git('push', '-q', '--no-verify', 'origin', f'{REF}:{REF}', root=root, ok=False)[0] == 0: return 'claims pushed'
-    raise Bad('could not push the claims: origin kept changing or refused')
+        try: git('push', '-q', '--no-verify', 'origin', f'{REF}:{BRANCH}', root=root); return 'claims pushed'
+        except Bad as e: why = str(e)
+    raise Bad(f'could not push the claims: origin kept changing or refused ({why})')
 
 
 def main(a):
