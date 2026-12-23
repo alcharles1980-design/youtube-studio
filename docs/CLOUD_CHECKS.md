@@ -23,6 +23,7 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - Differences that remain: the kernel (Hugging Face's host, recorded in `result.json`), the runner image's other preinstalled programs and fonts, and the tree: CI tests a pull request's merge with main, this tests the branch head.
 - Time per test file is saved in `result.json` `durations`.
 - One job is slower than GitHub: 60 min in the job against 29 (23 Dec 2026). A step other than the repo check is cut at 25 min.
+- The job's machine is 2 to 3 times slower per step than GitHub's (23 Dec 2026, same commit: the lints 133 s against 50 s; `test_pre_albert.py` 451 s against 163 s). So a test file may take 1800 s here (`CHECK_REPO_TEST_LIMIT`, set by `run_check.py`); CI's limit stays 600 s.
 
 ## The suite in shards
 - One shard logic, CI's. Job 1 runs CI's other steps (adapter check, skill lint, hooks self-test, secret scan). Then one job per CI shard (`SHARDS` in validate.yml, today 7, so 8 jobs): each runs CI's own step at the commit, `CHECK_REPO_SHARD="$SHARD/$SHARDS" ... bash scripts/repo_ci.sh`, so job i+1 runs the files of CI's `shard (i)` (`scripts/ci_shards.py`). `--shards N` (N >= 4) splits the tests into N-1 instead. A commit whose workflow has no sharded step needs `--shards 1`.

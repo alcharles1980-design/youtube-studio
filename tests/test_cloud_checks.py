@@ -200,7 +200,7 @@ def runner():
 def test_runner_in_the_job():
     """the real program, on this machine: apt, pip and the upload are stood in for; git and the checks are real"""
     m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runner_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'tests').mkdir(parents=True)
-    (src / 'tests/test_ok.py').write_text('import os\nassert "HF_TOKEN" not in os.environ\n'); (src / 'tests/test_bad.py').write_text('raise AssertionError("planted")\n')
+    (src / 'tests/test_ok.py').write_text('import os\nassert "HF_TOKEN" not in os.environ\nassert os.environ.get("CHECK_REPO_TEST_LIMIT") == "1800", "the job gives a test file longer than CI does"\n'); (src / 'tests/test_bad.py').write_text('raise AssertionError("planted")\n')
     git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
     real = m.Run.must
     m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' else ''      # no apt-get, no pip
@@ -216,6 +216,10 @@ def test_runner_in_the_job():
     run = m.Run(d, m.time.time() + 1.0, dict(os.environ)); ok, _ = run.step('slow', ['sleep', '30'], d)
     expect(not ok and 'STOPPED' in run.steps[-1]['failing'][-1], f'a step is cut at the deadline, so the job can still report: {run.steps}')
     expect(m.repo_failures('a fails (exit 1)\n  trace\ntests run (3): a, b\ntook 1 s\n') == ['a fails (exit 1)', '  trace'], 'check_repo failures are the lines above "tests run"')
+    noisy = 'debconf: falling back\n' * 200 + 'repo_ci: python3 tests/check_repo.py\ndur tests/test_a.py 601.0\ndur tests/test_b.py 1.0\ntests/test_a.py HUNG: no result\ntests run (2): a, b\n'
+    expect(m.repo_failures(noisy) == ['tests/test_a.py HUNG: no result'], f'the install output above is not reported as the failure: {m.repo_failures(noisy)[:3]}')
+    bare = 'apt line\n' * 200 + 'content/BOARD.md is stale\ntests run (0): \n'
+    expect(m.repo_failures(bare)[-1] == 'content/BOARD.md is stale' and len(m.repo_failures(bare)) <= 80, 'with no test run, the lines just above the summary')
     expect(m.map_failures('# map\nPACE FAIL (body): slow\nINFO PASS (ok)\nOCR WARN (1): could not run (x)\n') == ['PACE FAIL (body): slow', 'OCR WARN (1): could not run (x)'], 'pictures map.md verdict lines; a check that could not run is not a pass')
     crashed = 'UNIQUE PASS (0 finding(s); R18 advisory): UNIQUE: skipped'
     expect(m.map_failures(crashed + '\nPACE PASS (2 skipped frames)\n') == [crashed], f'a check that crashed and says skipped is not a pass: {m.map_failures(crashed)}')

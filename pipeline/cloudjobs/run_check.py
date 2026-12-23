@@ -13,7 +13,7 @@ CHECK_REPO_STEP = r'scripts/repo_ci\.sh|tests/check_repo\.py'
 # pictures (not a CI step): the Playwright image
 APT = ['git', 'jq', 'ffmpeg', 'tesseract-ocr', 'wamerican']
 PIP = ['playwright==1.66.1', 'huggingface_hub']      # the image's browsers are built for this playwright (pipeline/render/engine/render_env.json)
-TEST_LIMIT = 600      # one test file (tests mode), and the secret scan
+TEST_LIMIT = 1800      # one test file (also check_repo's own limit in this job), and the secret scan. CI keeps 600 s: this machine is 2 to 3 times slower than GitHub's (23 Dec 2026)
 CI_STEP_LIMIT = 1500      # a CI step other than the repo check: CI sets none; this only stops a hang from eating the time of the steps after it (test_hooks.sh: 265 s on GitHub, over 600 s here)
 # gitleaks, as CI's secret scan: a pinned release, checked against its sha256 before it is unpacked
 GITLEAKS_URL = 'https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz'
@@ -77,9 +77,11 @@ def tail(out): return [l for l in out.rstrip().split('\n') if l.strip()][-30:]
 
 
 def repo_failures(out):
-    """tests/check_repo.py prints every failure, then 'tests run (...)': the failures are what is above that line"""
+    """tests/check_repo.py prints the 'dur' lines, every failure, then 'tests run (...)': the failures are between them. The installs' output above is not one."""
     lines = out.split('\n'); at = next((i for i, l in enumerate(lines) if l.startswith('tests run (')), None)
-    return [l for l in lines[:at] if l.strip()][:80] if at else tail(out)
+    if not at: return tail(out)
+    start = max((i + 1 for i, l in enumerate(lines[:at]) if l.startswith('dur tests/')), default=max(0, at - 80))      # no test ran: the lines just above
+    return [l for l in lines[start:at] if l.strip()][:80]
 
 
 def map_failures(text):
@@ -101,7 +103,7 @@ def ci_setup(run, spec, work, token_free_env):
     venv = work / 'venv'
     run.must([sys.executable, '-m', 'venv', str(venv)])
     (work / 'runner_temp').mkdir(exist_ok=True)
-    run.env = dict(token_free_env, PATH=f"{venv}/bin:{work}/node-v{NODE_VERSION}-linux-x64/bin:{token_free_env.get('PATH', '')}", CI='true', LANG='C.UTF-8', RUNNER_TEMP=str(work / 'runner_temp'))
+    run.env = dict(token_free_env, PATH=f"{venv}/bin:{work}/node-v{NODE_VERSION}-linux-x64/bin:{token_free_env.get('PATH', '')}", CI='true', LANG='C.UTF-8', RUNNER_TEMP=str(work / 'runner_temp'), CHECK_REPO_TEST_LIMIT=str(TEST_LIMIT))
 
 
 def as_runner(run, spec, work):
