@@ -313,7 +313,7 @@ def _finished_job_and_busy_lock(stage):
 
 
 def test_abandon_never_throws_away_finished_chunks_that_wait_for_the_heavy_lock():
-    """cloudon review 4 N1: the record closed, the paid chunks were never fetched and the retry paid for them again"""
+    """cloudon_rev4_N1: the record closed, the paid chunks were never fetched and the retry paid for them again"""
     for stage in ('COMPLETED', 'ERROR'):      # an ERROR job keeps what it uploaded: paid for too
         w, v, api, cs, out, patch = _finished_job_and_busy_lock(stage); tag = _rec(w)['tag']; buf = io.StringIO()
         with _hf(out), Patched(*patch):
@@ -329,7 +329,7 @@ def test_abandon_never_throws_away_finished_chunks_that_wait_for_the_heavy_lock(
 
 
 def test_run_names_the_heavy_lock_not_a_failed_download():
-    """review 4 N1 / N10"""
+    """cloudon_rev4_N1 / cloudon_rev4_N10"""
     w, v, api, cs, out, patch = _finished_job_and_busy_lock('COMPLETED')
     with _hf(out), Patched(*patch):
         p = _lock_holder()
@@ -344,7 +344,7 @@ def test_run_names_the_heavy_lock_not_a_failed_download():
 
 
 def test_the_launch_waits_for_a_heavy_job_that_got_in_first():
-    """review 4 N3: render_video lets the lock go just before the cloud step; a job already waiting takes it, and the launch was refused at once"""
+    """cloudon_rev4_N3: render_video lets the lock go just before the cloud step; a job already waiting takes it, and the launch was refused at once"""
     ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); was = os.environ.pop('YS_HEAVY_WAIT', None)
     p = _lock_holder()
     t = threading.Timer(3, p.kill); t.start()

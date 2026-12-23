@@ -10,9 +10,13 @@ ENG = 'pipeline/render/engine'
 OFF = 'cloud render refused'
 
 
-def render(*a, root=ROOT, off=None):
+NO_RENDER_PYTHON = dict(YS_RENDER_PYTHON='/nonexistent/render-python')      # GitHub's runner has no render venv; this makes any machine look like it
+
+
+def render(*a, root=ROOT, off=None, extra=None):
     env = {k: v for k, v in os.environ.items() if k not in ('YS_PAID_JOBS', 'YS_CLOUD_EXPERIMENTAL')}
     if off: env['YS_PAID_JOBS'] = off
+    env.update(extra or {})
     r = subprocess.run([sys.executable, str(root / ENG / 'render_video.py'), *a], capture_output=True, text=True, cwd=root, env=env, timeout=300)
     return r.returncode, r.stdout + r.stderr
 
@@ -68,12 +72,25 @@ def test_engine_json_off_refuses_and_does_not_fall_back():
     rc, out = render('content/x', work(), '--chunks', root=fake_root(set=dict(paid_jobs='off')), off='on'); assert rc and OFF in out, 'the environment can only switch OFF'
 
 
+def can_film(extra):
+    """has this machine (with `extra` in the environment) the pinned render python that filming needs?"""
+    r = subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import fingerprint; fingerprint.require_render_env()', str(ROOT / ENG)],
+                       capture_output=True, text=True, env=dict(os.environ, **extra), timeout=120)
+    return r.returncode == 0
+
+
 def test_path_local_and_the_other_modes_never_meet_the_cloud():
-    """they go past the path choice (and fail later, on a video that does not exist) with paid jobs off"""
-    for a in (['--chunks', '--path', 'local'], ['--path', 'local'], ['--stills'], ['--opening'], ['--draft'], ['--chunks', '--draft'], ['--chunks', '--stills'], ['--chunks', '--opening']):
-        w = work(); rc, out = render('content/x', w, *a, off='off')
-        assert rc and OFF not in out and '--path cloud films' not in out and 'hook_page.py' in out, (a, out[-600:])
-    d = fake_root(set=dict(default_path='local', paid_jobs='off')); rc, out = render('content/x', work(), '--chunks', root=d); assert OFF not in out and 'hook_page.py' in out, out[-600:]
+    """they go past the path choice with paid jobs off and fail later: at the video that does not exist (hook_page.py), or, on a machine that cannot film, at the RENDER-ENV check before it.
+    Run as this machine is and as one without the render python (GitHub run 51329715743)."""
+    assert not can_film(NO_RENDER_PYTHON)
+    for extra in ({}, NO_RENDER_PYTHON):
+        later = 'hook_page.py' if can_film(extra) else 'RENDER-ENV:'
+        def local(out, w): return OFF not in out and '--path cloud films' not in out and later in out and not (pathlib.Path(w) / 'cloud_run.json').exists()
+        for a in (['--chunks', '--path', 'local'], ['--path', 'local'], ['--stills'], ['--opening'], ['--draft'], ['--chunks', '--draft'], ['--chunks', '--stills'], ['--chunks', '--opening']):
+            w = work(); rc, out = render('content/x', w, *a, off='off', extra=extra)
+            assert rc and local(out, w), (a, extra, out[-600:])
+        d = fake_root(set=dict(default_path='local', paid_jobs='off')); w = work(); rc, out = render('content/x', w, '--chunks', root=d, extra=extra)
+        assert rc and local(out, w), ('default_path local', extra, out[-600:])
 
 
 def step(codes, work='w', video='v'):

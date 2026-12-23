@@ -394,7 +394,7 @@ def fetch_job(api, tag, k, work, jobs):
     if stopped and 'env.json' not in names and not any(n.endswith('.mp4') for n in names): return 0, [f"job {k} stopped before filming: {stopped.get('reason')}"], keys
     ej = read('env.json'); read('result.json'); pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text()); got = ej.get('playwright')
     if not any(n.endswith('.mp4') for n in names): return 0, [f'job {k} uploaded no chunk'], keys
-    if got != pins['playwright']:      # the job's own record of what it ran must equal the pin, or its chunks are not cached (pass 2 N6)
+    if got != pins['playwright']:      # the job's own record of what it ran must equal the pin, or its chunks are not cached (hf_rev2_N6)
         return 0, [f"job {k} ran playwright {got or 'unknown (no env.json)'}, render_env.json pins {pins['playwright']}: its chunks were not cached"], keys
     for key, want, same in (('ffmpeg', pins.get('ffmpeg_version'), lambda g, w: __import__('fingerprint').ffmpeg_token(g) == __import__('fingerprint').ffmpeg_token(w)), ('x264', pins.get('x264'), lambda g, w: g == w)):      # another ffmpeg / x264 gives other bits (review 5 row 6)
         if want and not same(ej.get(key), want): return 0, [f'job {k} ran {key} {ej.get(key) or "unknown"}, render_env.json pins {want}: its chunks were not cached'], keys
@@ -731,7 +731,7 @@ def abandon(api, work, tag):
     if still: return 1
     fetch(api, work); rec = load_run(work)
     busy = waiting_on_lock(rec)
-    if busy:      # closing now would throw away paid chunks and film them again (cloudon review 4 N1)
+    if busy:      # closing now would throw away paid chunks and film them again (cloudon_rev4_N1)
         rec['phase'] = 'running'; save_run(work, rec)
         print(f"NOT CLOSED YET: run {tag} stays open. The chunks of job(s) {[j['k'] for j in busy]} are on the hub and paid for, but another heavy job on this machine holds the heavy lock, so they could not be checked. "
               f"When that job ends: {fetch_command(work)} (if the run is still open after that, abandon it again)"); return 1
@@ -791,7 +791,7 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
                     if not launch and not rec: print(f'no cloud run in {work}; a call that only waits never starts one'); return 2
                     if not launch and not is_open(rec): return report(work, rec)      # a waiting call never starts anything
                     mine = None
-                    if launch:      # Q12: a job launch is a heavy entry point; released before the wait. It WAITS: a job already queued takes the lock the moment render_video lets it go (review 4 N3)
+                    if launch:      # Q12: a job launch is a heavy entry point; released before the wait. It WAITS: a job already queued takes the lock the moment render_video lets it go (cloudon_rev4_N3)
                         other = heavylock.read()
                         if other and not heavylock.stale(other) and not heavylock.ours(other): print(f"waiting up to {REGAIN_WAIT // 60} min for another heavy job ({other['name']}, pid {other['pid']}) before the launch", flush=True)
                         mine = acquire_waiting('cloud_render launch', REGAIN_WAIT, release_at_exit=False)

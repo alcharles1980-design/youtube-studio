@@ -1,5 +1,5 @@
 """PERMANENT regression tests for the cloud orchestrator: one test per bug from every review, each named with its review file and row. A bug that comes back fails here by name.
-Reviews: hf_phase1_review.md (H1), review2 (H2), review3 (H3), review4 (H4), review5 (H5), review6 (H6), hf_cloud_v2_review1.md (V1). Rows that are not about the cloud orchestrator (fonts, jq, rule ids, registry, status lines,
+Reviews: hf_phase1_review.md (H1), review2 (H2), review3 (H3), review4 (H4), review5 (H5), review6 (H6), hf_cloud_v2_review1.md (hf_rev1_V1). Rows that are not about the cloud orchestrator (fonts, jq, rule ids, registry, status lines,
 depth plates) have their own tests elsewhere and are not repeated here; H3 rows H1/H2 and H5 row n2 are covered by tests/test_cloud_states.py. Nothing is launched for real: a fake hub, a virtual clock.
 Run: python3 tests/test_cloud_regressions.py"""
 import contextlib, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile, types
@@ -46,7 +46,7 @@ def _cache_all(w, chunks_):
     for c in chunks_: (w / 'chunks' / f"{c['key']}.mp4").write_bytes(b'x')
 
 
-# ---------- V1: hf_cloud_v2_review1.md ----------
+# ---------- hf_rev1_V1: hf_cloud_v2_review1.md ----------
 def test_V1_row1_a_failing_download_does_not_busy_loop_and_gives_up_naming_fetch_and_abandon():
     ROWS.clear(); w, v = T.make_page(); api = HubApi('COMPLETED'); _start(w, v, api, n=1); api.list_calls = 0; T.SLEPT.clear(); t0 = T.VT[0]; rcs = []
     import huggingface_hub
