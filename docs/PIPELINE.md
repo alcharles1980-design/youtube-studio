@@ -50,8 +50,12 @@ Not yet shown: a whole video filmed in the cloud.
 
 Every setting gave byte-identical chunk files. With only 8 chunks, 3 and 6 at once divide unevenly, so those two rows read low. These are single runs on a shared machine.
 
-### Local and cloud frames are not always identical (measured 22 Dec 2026)
-- Cloud output is repeatable: one chunk gave the same file at 1 and at 6 chunks at once, across separate jobs.
-- Local output is repeatable: two local films of SpaceX chunk 10 gave the same file.
-- Local and cloud differ on chunk 10 from frame 137 to 180: at frame 137, 305 pixels, at most 10 of 255 levels, in one moving picture; worst frame 52 dB PSNR. Not visible.
-- So the earlier 30-frame parity pass does not prove that whole chunks match. `cloud_render.py parity` on such a stretch reports FAIL. The cause is not yet found (the encoder builds match; the two machines differ).
+### Local and cloud chunks are byte-identical (fixed 23 Dec 2026)
+Two causes made a chunk filmed here (Intel, AVX-512) differ from the same chunk filmed in the job (AMD EPYC), with the same browser binary, ffmpeg and x264 builds:
+1. **x264 mb-tree.** The same 181 input JPEGs gave different video from frame 137 on. With `mbtree=0` the two files were byte-identical. Now pinned in `shoot.py`, with CRF 19 instead of 20 so quality is not lower (SpaceX chunk 10: PSNR 40.83 dB against 40.64 before, SSIM .960 against .956).
+2. **LCD text smoothing.** 9 cross-fade frames of chunk 12 had different screenshot pixels (not visible to the eye). With `--disable-lcd-text` they were identical; 13 other raster and font flag sets did not help. Why the two machines differ there is not known.
+
+Measured after both fixes: SpaceX chunks 0, 4, 10, 11, 12, 16, 20 and 27 (2,378 frames, about 8% of the body) are byte-identical, local against cloud. The other chunks and other videos are not yet shown.
+- `cloud_render.py parity` now compares the whole paragraph (it used to take the first 30 frames, which passed while later frames differed).
+- Chunk files are larger: on those 8 chunks about 118 KB a frame, so roughly 3.5 GB for a SpaceX body against about 2.6 GB before.
+- `shoot.py` is part of every chunk key and hook key, so the next render of any video films them again.
