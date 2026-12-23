@@ -37,6 +37,18 @@ m = re.search(r'SHIP_TIMEOUT:-(\d+)', open(os.path.join(ROOT, 'scripts', 'ship.s
 if not m or int(m.group(1)) < (VALIDATE_CAP + 5) * 60:
     bad.append(f'scripts/ship.sh: SHIP_TIMEOUT default {m and m.group(1)} s is not above the validate job cap ({VALIDATE_CAP} min) plus 5 min')
 
+# the shard job's setup limit plus its slowest measured tests (9.5 min, 23 Dec 2026) must fit inside the job's own limit,
+# so a hung setup is named by repo_ci.sh instead of the job being cancelled mid-tests (review ciapt_review1 A4)
+SLOWEST_SHARD_TESTS_MIN = 9.5
+with open(os.path.join(ROOT, '.github', 'workflows', 'validate.yml')) as fh:
+    shard = yaml.safe_load(fh)['jobs']['shard']
+step = next((st for st in shard['steps'] if 'repo_ci.sh' in str(st.get('run', ''))), None)
+lim = (step or {}).get('env', {}).get('REPO_CI_SETUP_LIMIT')
+if type(lim) is not int:
+    bad.append(f'validate.yml shard step: REPO_CI_SETUP_LIMIT must be set as a whole number of seconds (got {lim!r})')
+elif lim / 60 + SLOWEST_SHARD_TESTS_MIN + 2 > shard.get('timeout-minutes', 0):
+    bad.append(f'validate.yml shard: setup limit {lim} s + slowest tests {SLOWEST_SHARD_TESTS_MIN} min + 2 min is over the job limit {shard.get("timeout-minutes")} min')
+
 # behaviour: a setup that hangs fails with its own message (run repo_ci.sh in a scratch repo with a stub adapter)
 with tempfile.TemporaryDirectory() as d:
     os.makedirs(os.path.join(d, 'scripts'))

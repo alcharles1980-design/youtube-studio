@@ -14,3 +14,4 @@ date,area,event,real,findings,source,sha
 2026-12-23,ship-checks,review,2,C1;C2,docs/reviews/citimeouts_review1.md,6ae22663fcd98de9bc867b77c25f1f9d302be7641048792f22fc62366315887f
 2026-12-23,ship-checks,review,0,,docs/reviews/citimeouts_review2.md,918c75bdb2420a0b61054511046874eac64954819699516e33a10f6cd074d0ed
 2026-12-23,ship-checks,review,0,,docs/reviews/citimeouts_review3.md,70fdcbebe222ffae0c5bd40b64d9e41b7fa03b371eb340703a2859a9ea28337e
+2026-12-23,ship-checks,review,3,A1;A2;A3,docs/reviews/ciapt_review1.md,68c56f328c39770b69de6df2c216e7be8f950793aa1fb1d555231620540b35f3
