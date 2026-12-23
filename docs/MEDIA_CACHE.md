@@ -33,6 +33,12 @@ Taken by the author on the first version of the cache, before the checks above w
 The mirror is used only for a video that has `visuals/media_manifest.json` (its media already live on Hugging Face) and when a token is present.
 Any fault of the mirror or of the cache prints one `media cache:` line and the build makes the files itself, as before. No build stops for it.
 
+If reading the mirror fails (network, timeout, rate limit, token; anything but a 404), downloads not yet started are dropped, entries already
+fetched whole are kept, and the mirror is not asked again in that build. Entries that only failed to download are not uploaded again; an entry is
+re-uploaded only when it was fetched and failed the check. Entries new to the hub are then sent by a later build. The up to 8 downloads already
+running finish their own `huggingface_hub` retries first: about 23 s with connections refused (measured in review 2), and it can be several
+minutes if the connection hangs without an answer.
+
 ## Limits
 - Cloud render jobs do not run `build.py`, so they gain nothing directly today. Fresh workspaces do.
 - Layers use floating point maths, which can differ slightly between CPU models. An entry pulled from the hub carries the bytes of the machine that

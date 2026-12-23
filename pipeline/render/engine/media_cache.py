@@ -6,7 +6,7 @@ The upscaled jpg (paths.prep_backgrounds) and the depth layers (depth_motion.bui
   where = $YS_MEDIA_CACHE or ~/.cache/ys-media, mirrored to Hugging Face dataset Greattests/youtube-studio-media under cache/<first 2 of key>/<key>/
 build.py calls backgrounds() and layers() BEFORE the two functions above: they put the files and their stamps into WORK/bg, and the functions then
 find nothing to do. A cache that cannot be read or written, or a Hub that fails, never stops a build: those two functions make the files as before."""
-import contextlib, fcntl, functools, hashlib, inspect, json, os, pathlib, platform, shutil, sys, tempfile, time
+import contextlib, fcntl, functools, hashlib, inspect, json, os, pathlib, platform, shutil, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -192,22 +192,29 @@ class Hub:
         return {p.path.split('/')[-2] for i in range(0, len(paths), ASK) for p in self.api.get_paths_info(REPO, paths[i:i + ASK], repo_type='dataset')}
 
     def pull(self, wanted):
-        """wanted: {key: file names}. Fetch these entries into the local cache -> (number taken, the keys that arrived broken: built here and uploaded again)."""
-        from huggingface_hub.errors import EntryNotFoundError
-        tmp = _tmpdir()
+        """wanted: {key: file names}. Fetch these entries into the local cache -> (number taken, keys proven broken: built here and
+        uploaded again, the error that stopped the pull or None). Only a 404 means a file is not there. Any other error (network,
+        timeout, rate limit, token) stops the downloads not yet started; an entry not fetched in full is not judged."""
+        from huggingface_hub.errors import RemoteEntryNotFoundError      # NOT EntryNotFoundError: an outage raises a subclass of that
+        tmp = _tmpdir(); stop = threading.Event(); errors = []; unfetched = set()
         try:
-            def fetch(path):
-                with contextlib.suppress(EntryNotFoundError):      # a file short: the entry then fails the check below
-                    self.download(REPO, path, repo_type='dataset', local_dir=str(tmp))
+            def fetch(job):
+                key, path = job
+                if stop.is_set(): unfetched.add(key); return
+                try: self.download(REPO, path, repo_type='dataset', local_dir=str(tmp))
+                except RemoteEntryNotFoundError: pass      # a file short: the entry then fails the check below
+                except Exception as e:
+                    stop.set(); errors.append(e); unfetched.add(key)
             with ThreadPoolExecutor(8) as pool:
-                list(pool.map(fetch, [f'{_hubdir(k)}/{n}' for k, names in wanted.items() for n in ['meta.json', *names]]))
+                list(pool.map(fetch, [(k, f'{_hubdir(k)}/{n}') for k, names in wanted.items() for n in ['meta.json', *names]]))
             got = 0; broken = set()
             for k, names in wanted.items():
+                if k in unfetched: continue
                 made = tmp / _hubdir(k)
                 if not _sound(made, names): broken.add(k); continue
                 with _lock(k):
                     if not valid(root() / k, names): _install(k, made); got += 1
-            return got, broken
+            return got, broken, errors[0] if errors else None
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
@@ -229,6 +236,9 @@ def mirror_for(video):
         return Hub() if get_token() else None
     except ImportError:
         return None
+    except Exception as e:
+        _warn('no Hugging Face mirror', e)
+        return None
 
 
 def _warn(what, e):
@@ -238,21 +248,24 @@ def _warn(what, e):
 def _run(label, items, mirror):
     """items: [(key, file names, build(tmp), place(files))]. -> (hits, built); (0, 0) when the cache gave up (the build then makes what is not placed)."""
     if not items: return 0, 0
-    built = 0; fetched = 0; remote = None
+    built = 0; fetched = 0; remote = None; broken = set(); failed = None
     try:
         _sweep()
-        if mirror:
+        if mirror and not getattr(mirror, 'down', False):
             try:
                 remote = mirror.keys([k for k, _, _, _ in items])
                 need = {k: names for k, names, _, _ in items if k in remote and not valid(root() / k, names)}
-                if need: fetched, broken = mirror.pull(need); remote -= broken
+                if need: fetched, broken, failed = mirror.pull(need); remote -= broken
             except Exception as e:      # the network, the token, the Hub: the files are then made here, as without a mirror
-                _warn('could not read the Hugging Face mirror', e)
+                failed = e
+            if failed:      # not asked again in this build: every further try can take minutes
+                mirror.down = True; _warn('could not read the Hugging Face mirror', failed)
         for key, names, build, place in items:
             files, new = _make(key, names, build); built += new
             place(files)
-        if mirror and remote is not None:
-            send = {k for k, names, _, _ in items if k not in remote and valid(root() / k, names)}      # also those an earlier failed upload left behind
+        if remote is not None:
+            # not on the hub (also those an earlier failed upload left behind) or proven broken there; after a failed read, only the proven broken
+            send = {k for k, names, _, _ in items if (k in broken if failed else k not in remote) and valid(root() / k, names)}
             if send:
                 try: mirror.push(send); print(f'media cache: {label}: {len(send)} sent to Hugging Face', flush=True)
                 except Exception as e: _warn('could not upload to the Hugging Face mirror', e)

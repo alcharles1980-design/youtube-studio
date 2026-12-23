@@ -188,6 +188,81 @@ def test_builds_at_the_same_time_make_each_entry_once():
     assert len(log.read_text().split()) == 2 * len(ids), log.read_text()
 
 
+def _quiet(f):
+    """-> (f(), what it printed)"""
+    import contextlib, io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out): r = f()
+    return r, out.getvalue()
+
+
+def test_a_network_loss_mid_pull_stops_the_pull_and_uploads_nothing_again():
+    """huggingface_hub raises LocalEntryNotFoundError for an outage or a timeout, and it is a subclass of EntryNotFoundError"""
+    import threading, media_cache as mc
+    from huggingface_hub.errors import LocalEntryNotFoundError
+    v, ids, _ = make_video(); fake = FakeHub(); n = len(ids)
+    fresh_cache(); want = without_cache(v, ids); with_cache(v, ids, mc.Hub(api=fake, download=fake.download))
+    # one entry arrives whole, then the network is gone
+    good = sorted((fake.dir / 'cache').glob('*/*/up.jpg'))[0].parent.name; calls = []; lock = threading.Lock(); came = threading.Semaphore(0)
+    def dies(repo, filename, repo_type, local_dir):
+        with lock: calls.append(filename)
+        if good in filename:
+            fake.download(repo, filename, repo_type, local_dir); came.release(); return
+        for _ in range(2): came.acquire(timeout=5)      # the good entry's two files are in first
+        came.release(2)
+        raise LocalEntryNotFoundError('cannot reach the Hub')
+    root = fresh_cache(); commits = fake.commits
+    (w, a, b), said = _quiet(lambda: with_cache(v, ids, mc.Hub(api=fake, download=dies)))
+    assert fake.commits == commits, 'entries that are on the hub were uploaded again'
+    assert snapshot(w / 'bg') == want
+    assert a[0] == 1 and b == (0, n), f'the entry that came whole is kept, the rest built here: {a} {b}'
+    assert said.count('media cache: could not') == 1 and 'LocalEntryNotFoundError' in said, said
+    assert not any(f.endswith('.webp') for f in calls), 'the second pull went to a Hub that had just failed'
+
+
+def test_an_entry_proven_broken_is_uploaded_again_even_when_another_download_fails():
+    import threading, media_cache as mc
+    from huggingface_hub.errors import LocalEntryNotFoundError
+    v, ids, _ = make_video(); fake = FakeHub(); fresh_cache(); with_cache(v, ids, mc.Hub(api=fake, download=fake.download))
+    bad = sorted((fake.dir / 'cache').glob('*/*/up.jpg'))[0]; bad.write_bytes(b'broken'); came = threading.Semaphore(0); sent = []
+    def dies(repo, filename, repo_type, local_dir):
+        if bad.parent.name in filename:
+            fake.download(repo, filename, repo_type, local_dir); came.release(); return
+        for _ in range(2): came.acquire(timeout=5)
+        came.release(2)
+        raise LocalEntryNotFoundError('cannot reach the Hub')
+    real = fake.create_commit
+    def create_commit(repo, ops, repo_type, commit_message): sent.extend(o.path_in_repo for o in ops); real(repo, ops, repo_type, commit_message)
+    fake.create_commit = create_commit
+    fresh_cache(); _quiet(lambda: with_cache(v, ids, mc.Hub(api=fake, download=dies)))
+    assert sorted(sent) == [f'cache/{bad.parent.parent.name}/{bad.parent.name}/{n}' for n in ('meta.json', 'up.jpg')], sent
+    assert bad.read_bytes() != b'broken'
+
+
+def test_a_failed_download_stops_the_queued_ones_at_once():
+    import threading, time, media_cache as mc
+    from huggingface_hub.errors import LocalEntryNotFoundError
+    calls = []; lock = threading.Lock()
+    def gone(repo, filename, repo_type, local_dir):
+        with lock: calls.append(filename)
+        time.sleep(0.2); raise LocalEntryNotFoundError('timed out')
+    fresh_cache(); hub = mc.Hub(api=FakeHub(), download=gone); t0 = time.time()
+    got, broken, error = hub.pull({f'{i:064x}': ['up.jpg'] for i in range(500)})
+    assert got == 0 and not broken and isinstance(error, LocalEntryNotFoundError), (got, broken, error)
+    assert len(calls) <= 8 and time.time() - t0 < 5, f'{len(calls)} downloads tried, {time.time() - t0:.1f}s'
+
+
+def test_the_mirror_that_cannot_be_set_up_is_left_out():
+    import media_cache as mc, huggingface_hub
+    v = new('v'); (v / 'visuals').mkdir(); (v / 'visuals/media_manifest.json').write_text('{}')
+    def boom(): raise PermissionError('token file cannot be read')
+    real = huggingface_hub.get_token; huggingface_hub.get_token = boom
+    os.environ.pop('YS_MEDIA_CACHE_HF')
+    try: r, said = _quiet(lambda: mc.mirror_for(v))
+    finally: os.environ['YS_MEDIA_CACHE_HF'] = '0'; huggingface_hub.get_token = real
+    assert r is None and said.count('media cache:') == 1, (r, said)
+
+
 class FakeHub:
     """a folder that stands for the dataset, behind the two calls media_cache.Hub uses"""
     def __init__(self):
@@ -200,8 +275,11 @@ class FakeHub:
         for o in ops:
             d = self.dir / o.path_in_repo; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(o.path_or_fileobj, d)
     def download(self, repo, filename, repo_type, local_dir):
-        from huggingface_hub.errors import EntryNotFoundError
-        if not (self.dir / filename).is_file(): raise EntryNotFoundError(filename)
+        from huggingface_hub.errors import RemoteEntryNotFoundError
+        if not (self.dir / filename).is_file():      # what hf_hub_download raises on a 404
+            try: import httpx2 as httpx
+            except ImportError: import httpx      # huggingface_hub 1.x
+            raise RemoteEntryNotFoundError(filename, response=httpx.Response(404, request=httpx.Request('GET', 'http://hub/' + filename)))
         d = pathlib.Path(local_dir) / filename; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(self.dir / filename, d)
 
 
