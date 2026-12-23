@@ -130,9 +130,6 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · x264 upload/phone copies differ even between two cloud runs of the same inputs; only the master is reproducible, so compare verdicts on the master _(ops/cloud-tail, claude-opus-5-5)_
 - 2026-12-23 · a retrieval score on questions the builder has seen proves nothing; keep the unseen set outside the repo and score it from the main chat _(ops/rules-kb, claude-opus-5-5)_
 - 2026-12-23 · after merging main, re-check every rule main added for plain-worded supersession of older rules and for DECISIONS line pointers in CORRECTIONS _(ops/rules-kb, claude-opus-5-5)_
-- 2026-12-23 · a CI job limit equal to ship.sh's wait does not shorten a stuck ship; keep validate jobs well under SHIP_TIMEOUT _(ops/ci-timeouts, claude-opus-5-5)_
-- 2026-12-23 · order before ship: log reviews, record agents.py reviewed, THEN write the retro last and commit; any commit after the retro makes its fingerprint stale _(ops/ci-timeouts, claude-opus-5-5)_
-- 2026-12-23 · any change to validate.yml must also pass tests/test_cloud_checks.py (cloud_checks ci_plan accepts only SHARD in the step env) _(ops/ci-apt, claude-opus-5-5)_
 - 2026-12-23 · the retro must be the last commit before ship; cost rows from a cloud suite land after it, so write the retro after collecting the suite _(ops/rules-kb, claude-opus-5-5)_
 
 ## Corrections from Albert
