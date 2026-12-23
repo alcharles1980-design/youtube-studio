@@ -142,7 +142,7 @@ SCENARIOS = [rounds, only_review_writes, frozen_rules, redesign_needs_review, al
 MUTATIONS = {
     'freeze removed': ('return failed_rounds(rs, area) >= LIMIT', 'return False'),
     'append-only removed': ('if rs[:len(was)] != was:', 'if False:'),
-    'unlogged finding allowed': ('if i not in logged and (sha[:8], i) not in LEGACY_BARE:', 'if False:'),
+    'unlogged finding allowed': ('if i not in logged and (sha, i) not in LEGACY_BARE:', 'if False:'),
     'approval not needed for a redesign row': ("elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):", "elif False:"),
     'saved review not needed': ("if not any(r['event'] == 'review' and r['area'] == area and r['sha'] == have for r in rs): return", "if False: return"),
     'clean review thaws': ('elif n < LIMIT: n, seen', 'else: n, seen'),
@@ -158,7 +158,7 @@ def test_count_and_freeze(): rounds(SCRIPT)
 def test_only_review_py_writes_the_log(): only_review_writes(SCRIPT)
 def test_any_finding_row_may_be_fixed():
     any_finding_row_may_be_fixed(SCRIPT)
-    for old, new in (('logged = noted | {', 'logged = {'), ("if label and c[0].strip('* '):", "if c[0].strip('* '):"), ("return i if '#' in i else f'{pathlib.Path(path).stem}:{i}'", 'return i')):      # without any of these lines the scenario fails
+    for old, new in (('noted |= {qualified(i, f) for i in findings_of(f)}', 'noted |= set()'), ("if label and c[0].strip('* '):", "if c[0].strip('* '):"), ("return i if i.startswith(stem + '#') else f'{stem}:{i}'", 'return i')):      # without any of these lines the scenario fails
         assert SCRIPT.count(old) == 1, old
         try: any_finding_row_may_be_fixed(SCRIPT.replace(old, new))
         except AssertionError: continue
@@ -174,12 +174,35 @@ def unsaved_review_cannot_borrow_an_old_id(script):
     finally: r.close()
 
 
+def real_ids_name_their_report(script):
+    """R7-1, R7-2: an old saved REAL N1 cannot be borrowed by an unsaved review's REAL N1; a row id with '#' is no way round it."""
+    r = Repo(script)
+    try:
+        assert r.save(report(('N1', 'REAL'), ('N#1', 'cosmetic')))[0] == 0
+        r.g('add', '-A'); r.g('commit', '-qm', 'old review'); base = r.g('rev-parse', 'HEAD')
+        (r.d / 'unsaved.tmp.md').write_text(report(('N1', 'REAL')))
+        r.commit('a/x', 'fix\n\nFixes: N1'); rc, out = r.check(base); assert rc == 1 and 'Fixes: N1' in out, 'a bare REAL id is refused: ' + out
+        r.g('reset', '-q', '--hard', base)
+        r.commit('a/x', 'fix\n\nFixes: N#1'); rc, out = r.check(base); assert rc == 1 and 'Fixes: N#1' in out, 'a row id with # is no way round it: ' + out
+        r.g('reset', '-q', '--hard', base)
+        r.commit('a/x', 'fix\n\nFixes: r1.tmp:N1, r1.tmp:N#1'); rc, out = r.check(base); assert rc == 0, 'the ids named with their report pass: ' + out
+    finally: r.close()
+
+
 def test_unsaved_review_cannot_borrow_an_old_id():
-    unsaved_review_cannot_borrow_an_old_id(SCRIPT)
-    old = "return i if '#' in i else f'{pathlib.Path(path).stem}:{i}'"; assert SCRIPT.count(old) == 1
-    try: unsaved_review_cannot_borrow_an_old_id(SCRIPT.replace(old, 'return i'))
-    except AssertionError: return
-    raise AssertionError('mutation survived: bare ids of non-REAL rows')
+    old = "return i if i.startswith(stem + '#') else f'{stem}:{i}'"; assert SCRIPT.count(old) == 1
+    for scenario in (unsaved_review_cannot_borrow_an_old_id, real_ids_name_their_report):
+        scenario(SCRIPT)
+        try: scenario(SCRIPT.replace(old, 'return i'))
+        except AssertionError: continue
+        raise AssertionError(f'mutation survived ({scenario.__name__}): bare ids accepted')
+
+
+def test_legacy_bare_list_is_closed():
+    import ast
+    tree = ast.parse(SCRIPT); node = next(n for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'LEGACY_BARE')
+    got = {(a.value, b.value) for a, b in (e.elts for e in node.value.args[0].elts)}
+    assert len(got) == 9 and all(len(c) == 40 for c, _ in got), 'LEGACY_BARE is the closed list of nine full-sha commits made before rule I7: ' + repr(got)
 
 
 def test_frozen_area_rules(): frozen_rules(SCRIPT)

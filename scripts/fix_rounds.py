@@ -103,7 +103,7 @@ def row_id(cell, path):
 
 
 def findings_of(path):
-    """-> {id: label} of every finding row of a report, whatever its label. A "Fixes:" trailer may name any of them (a non-REAL one as "<report name>:<id>"); only REAL ones count towards a freeze."""
+    """-> {id: label} of every finding row of a report, whatever its label. A "Fixes:" trailer may name any of them, as "<report name>:<id>" or "<report name>#<n>"; only REAL ones count towards a freeze."""
     path = pathlib.Path(path); out = {}
     for c in table_rows(path.read_text(errors='replace')):
         label = next((m.group(1) for m in map(FINDING.fullmatch, c[1:]) if m), None)
@@ -112,12 +112,19 @@ def findings_of(path):
 
 
 def qualified(i, path):
-    """A finding that is not REAL is named with its report, '<report name>:<id>' (review 6, R6-1): short ids such as F1 or N2 repeat across reports, so a bare one could point at an old cosmetic row while an unsaved review's REAL F1 went uncounted."""
-    return i if '#' in i else f'{pathlib.Path(path).stem}:{i}'
+    """Every finding is named with its report: '<report name>#<n>' for a numbered row, '<report name>:<id>' for any other (reviews 6 and 7, R6-1, R7-1, R7-2): short ids such as N1 or F1 repeat across reports, so a bare one could point at an old row while an unsaved review's REAL row of the same id went uncounted."""
+    stem = pathlib.Path(path).stem
+    return i if i.startswith(stem + '#') else f'{stem}:{i}'
 
 
-# The two commits that named a non-REAL row by its bare id before R6-1 (both rows are in quality_phase1_review3.md). Append-only; no new entry.
-LEGACY_BARE = {('0cd35843', 'C1'), ('84417ed0', 'S3')}
+# The commits that named a finding by its bare id before R7-1 (full sha, id). Closed list: tests/test_fix_rounds.py pins it, so no entry can be added.
+LEGACY_BARE = frozenset({
+    ('45c3702c9e969ba75a385dbe64b3748d559aff59', 'N1'), ('4c6607e779dca4798b1fa6897ae0545f8ce128c7', 'N2'),
+    ('4c4c96559a971242eefab51a55e0df165efeaa43', 'N3'), ('5ba2ddb73f6aa5d917dc0b9da6134d7f0c120f59', 'N4'),
+    ('0ca65a0b97e2a746599fb8aa9452753ffa6b71d5', 'R3-1'), ('c2d068c36d37be2cec730a3b34e8eb4c961108ee', 'R3-2'),
+    ('84417ed0399ac9a137480ba99a347a158c9f4816', 'S3'), ('0cd35843859e6c88ea27b675be681c82e762ea6c', 'C1'),
+    ('22fe946bea50fc792c54ef158559305a0829b9a1', 'R6-1'),
+})
 
 
 def file_sha(f): return hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
@@ -137,6 +144,7 @@ def record_review(report, area=''):
     append(date=clock.today().isoformat(), area=area, event='review', real=str(real), findings=';'.join(ids), source=f'{REVIEWS}/{src.name}', sha=sha)
     n = failed_rounds(rows(), area)
     other = [f'{qualified(i, src)} ({l})' for i, l in findings_of(src).items() if i not in ids]
+    if ids: print(f'name the REAL rows in a "Fixes:" trailer as: {", ".join(qualified(i, src) for i in ids)}')
     if other: print(f'also in this report, a "Fixes:" trailer may name them (not counted towards a freeze): {", ".join(other)}')
     print(f'logged: {area}, {real} REAL, ids {", ".join(ids) or "-"}; failed fix rounds {n} of {LIMIT}' + (f'. FROZEN: no more patches to {area}; write {REDESIGN}/{area}.md (see {REDESIGN}/README.md)' if n >= LIMIT else ''))
     return dest
@@ -204,12 +212,12 @@ def check(base):
             f = ROOT / r['source']
             if not r['source'].startswith(REVIEWS + '/') or not f.is_file() or file_sha(f) != r['sha']:
                 bad.append(f'a review row for {r["area"]} does not match a saved report ({r["source"]}): rows are written by review.py save code only'); continue
-            _, real, ids = from_report(f, r['area']); noted |= {qualified(i, f) for i in findings_of(f) if i not in ids}
+            _, real, ids = from_report(f, r['area']); noted |= {qualified(i, f) for i in findings_of(f)}
             if (str(real), ';'.join(ids)) != (r['real'], r['findings']): bad.append(f'the review row for {r["source"]} says {r["real"]} REAL but the report holds {real}: rows are written by review.py save code only')
         elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):
             bad.append(f'the redesign row for {r["area"]} has no matching approval: {redesign_problem(r["area"], r["sha"], rs[:k])}')
         elif r['event'] == 'thaw' and r['sha'] not in albert_words(r['area']): bad.append(f'the thaw row for {r["area"]} has no recorded word of Albert\'s behind it')
-    logged = noted | {i for r in rs for i in (r['findings'] or '').split(';') if i}
+    logged = noted      # every row of every saved report, named with its report
     cold = [a for a in ar if frozen(rs, a)] + [a for a in {r['area'] for r in rs} - set(ar) if frozen(rs, a)]
     was_areas = subprocess.run(['git', 'show', f'{base}:{AREAS}'], cwd=ROOT, capture_output=True, text=True)
     if was_areas.returncode == 0:
@@ -219,7 +227,7 @@ def check(base):
     for sha in git('rev-list', f'{base}..HEAD').split():
         short = sha[:8]
         for i in trailers(sha, 'Fixes'):
-            if i not in logged and (sha[:8], i) not in LEGACY_BARE: bad.append(f'commit {short} says "Fixes: {i}" but no review logged that finding: python3 scripts/review.py save code <the report> --area <area>')
+            if i not in logged and (sha, i) not in LEGACY_BARE: bad.append(f'commit {short} says "Fixes: {i}" but no review logged that finding: python3 scripts/review.py save code <the report> --area <area>')
         said = trailers(sha, 'Area')
         for a in said:
             if a not in ar: bad.append(f'commit {short} says "Area: {a}", which is not in {AREAS}')
