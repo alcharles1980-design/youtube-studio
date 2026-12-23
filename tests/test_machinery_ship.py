@@ -678,7 +678,7 @@ with tempfile.TemporaryDirectory() as t:
 GEN = {'evals.py': ("if sys.argv[1:3] == ['lessons', '--write']: w('evals/LESSONS_INDEX.md')\nif sys.argv[1:3] == ['cards', '--write']: w('learning/agents/a.md')\n"
                     "if '--check' in sys.argv: sys.exit(0 if ok({'lessons': 'evals/LESSONS_INDEX.md', 'cards': 'learning/agents/a.md'}[sys.argv[1]]) else 1)\n"),
        'rules.py': "if sys.argv[1] == 'build': w('channel/CURRENT_RULES.md')\n",
-       'state.py': "if sys.argv[1] == 'write': w('content/BOARD.md')\nif sys.argv[1] == 'check': sys.exit(0 if ok('content/BOARD.md') else 1)\n"}
+       'state.py': "if sys.argv[1] == 'write': w('content/BOARD.md')\nif sys.argv[1] == 'check' and not ok('content/BOARD.md'): print('  - content/BOARD.md'); sys.exit(1)\n"}
 PAGES = ['channel/CURRENT_RULES.md', 'content/BOARD.md', 'evals/LESSONS_INDEX.md', 'learning/agents/a.md']
 def stale_repo(td):
     work, head = setup(td)
@@ -713,6 +713,41 @@ with tempfile.TemporaryDirectory() as t:
     r, calls = ship(td, work)
     new = g_(work, 'rev-parse', 'HEAD').stdout.strip()
     check('a real ship with stale pages prepares first, passes, and pushes the prepared commit', new != head and changed(work, head) == PAGES and f'pushing feat/x ({new})' in r.stdout, r.stdout + r.stderr)
+
+# fresh review 3: H1 prepare never commits a page the generators did not write; H3 a failing generator commits nothing; H10 the preflight dry run
+def scratch(work):      # another chat's untracked session notes and a scratch page: they match the generated patterns
+    files = {'sessions/active/someone-else.md': 'Branch: other/branch\nhand notes from another chat\n', 'projects/zz/STATE.md': 'a scratch page'}
+    for f, text in files.items(): (work / f).parent.mkdir(parents=True, exist_ok=True); (work / f).write_text(text)
+    return files
+now = lambda work: g_(work, 'rev-parse', 'HEAD').stdout.strip()
+status = lambda work: g_(work, 'status', '--porcelain', '--untracked-files=all').stdout
+for label, args in (('--prepare', ('--prepare',)), ('a real ship', ('title',))):
+    with tempfile.TemporaryDirectory() as t:
+        td = pathlib.Path(t); work, head = stale_repo(td); scenario(td, head); files = scratch(work)
+        r, calls = ship(td, work, args=args)
+        check(f'H1: {label} refuses when a matching page was untracked before, commits and changes nothing',
+              r.returncode == 1 and now(work) == head and all((work / f).read_text() == x for f, x in files.items()) and all(f in r.stderr for f in files)
+              and (work / 'content/BOARD.md').read_text() == 'stale' and '/merge' not in calls and 'pushing' not in r.stdout, r.stdout + r.stderr)
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = stale_repo(td); g_(work, 'rm', '-q', 'content/BOARD.md'); g_(work, 'commit', '-qm', 'no board yet'); head = now(work); scenario(td, head)
+    r, calls = ship(td, work, args=('--prepare',))
+    check('H1: a page the generators newly create is committed', r.returncode == 0 and changed(work, head) == PAGES, r.stdout + r.stderr)
+for label, args in (('--prepare', ('--prepare',)), ('a real ship', ('title',))):
+    with tempfile.TemporaryDirectory() as t:
+        td = pathlib.Path(t); work, head = stale_repo(td)
+        with open(work / 'scripts/rules.py', 'a') as fh: fh.write("if sys.argv[1] == 'build': sys.exit('boom in rules')\n")
+        g_(work, 'commit', '-qam', 'a generator that fails'); head = now(work); scenario(td, head)
+        r, calls = ship(td, work, args=args)
+        check(f'H3: {label} fails when a generator fails and commits nothing', r.returncode == 1 and now(work) == head and 'boom in rules' in r.stderr
+              and 'rules.py build' in r.stderr and 'pushing' not in r.stdout, r.stdout + r.stderr)
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = stale_repo(td); scenario(td, head); before = status(work)
+    r, calls = ship(td, work, args=('--preflight',))
+    out = r.stdout + r.stderr
+    check('H10: a preflight reports what a ship would rebuild and writes nothing', 'would rebuild' in out and all(x in out for x in ('content/BOARD.md', 'evals/LESSONS_INDEX.md', 'lesson cards'))
+          and now(work) == head and status(work) == before and all((work / f).read_text() == 'stale' for f in PAGES), out)
+    scratch(work); r, calls = ship(td, work, args=('--preflight',))
+    check('H10: a preflight says a real ship will refuse the untracked page', 'projects/zz/STATE.md' in r.stderr and 'refuse' in r.stderr and now(work) == head, r.stdout + r.stderr)
 
 print('\n'.join(fails) if fails else 'ship tests: all passed')
 sys.exit(1 if fails else 0)

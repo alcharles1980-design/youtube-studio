@@ -9,7 +9,8 @@
 #   bash scripts/ship.sh --disarm                  switch this branch's auto-merge off (a cut-off ship left it on; pushes are refused until then)
 #   bash scripts/ship.sh --disarm --force-local-clear   LAST RESORT, GitHub cannot confirm: clears the local block only (see the PR page first)
 #   bash scripts/ship.sh --prepare                 rebuild the generated pages (lessons, cards, current rules, state) and commit only those;
-#                                                  a real ship does this by itself before its checks
+#                                                  a real ship does this by itself before its checks. Stops, committing nothing, if such a page was
+#                                                  already changed or untracked, or a generator fails. --preflight only reports what would be rebuilt.
 #   ... --fix-red-main "<why>"                     only for the ship that repairs a red main (docs/SHIPPING.md)
 #   bash scripts/ship.sh --preflight               every LOCAL step (retro fingerprint first, then lints, state, retro, session end); collects ALL failures and
 #                                                  lists them at the end; pushes nothing, opens nothing (17 Dec 2026: three rounds of fix-one-fail-one before a ship)
@@ -144,13 +145,22 @@ fi
 
 # --- the generated pages (lesson index and cards, current rules, state): three ships of 22 Dec 2026 failed preflight only because they were stale ---
 generated_left() {  # changed or untracked files that the generators own, one per line
-  git status --porcelain --untracked-files=all 2>/dev/null | cut -c4- | grep -E '^(evals/LESSONS_INDEX\.md|learning/agents/[^/]+\.md|channel/CURRENT_RULES\.md|content/BOARD\.md|projects/[^/]+/STATE\.md|sessions/active/[^/]+(\.md|\.state\.json))$'
+  git status --porcelain -z --no-renames --untracked-files=all 2>/dev/null | tr '\0' '\n' | cut -c4- | grep -E '^(evals/LESSONS_INDEX\.md|learning/agents/[^/]+\.md|channel/CURRENT_RULES\.md|content/BOARD\.md|projects/[^/]+/STATE\.md|sessions/active/[^/]+(\.md|\.state\.json))$'
 }
-prepare() {  # rebuild them and commit ONLY them; the caller has seen a clean tree
-  local cmd out files=()
-  for cmd in "evals.py lessons --write" "evals.py cards --write" "rules.py build" "state.py write"; do
+GENERATORS=("evals.py lessons --write" "evals.py cards --write" "rules.py build" "state.py write")
+has_generators() { local c; for c in "${GENERATORS[@]}"; do [ ! -f "scripts/${c%% *}" ] || return 0; done; return 1; }
+prepare() {  # rebuild them and commit ONLY what the generators changed; the caller has seen a clean tracked tree
+  local cmd out files=() before=()
+  has_generators || return 0
+  # a generated page that already differs (another chat's untracked session notes, a scratch STATE.md) is not ours to commit, and a generator could overwrite it
+  mapfile -t before < <(generated_left)
+  [ ${#before[@]} -eq 0 ] || die "prepare: these generated pages were already changed or untracked before the generators ran, so nothing was rebuilt or committed: ${before[*]}. Commit them yourself or move them out of this folder, then run again."
+  for cmd in "${GENERATORS[@]}"; do
     [ -f "scripts/${cmd%% *}" ] || continue
-    out=$(python3 scripts/$cmd 2>&1) || loud "prepare: python3 scripts/$cmd failed (the checks below judge the result): $(echo "$out" | tail -n 2 | tr '\n' ' ' | cut -c1-300)"
+    out=$(python3 scripts/$cmd 2>&1) && continue
+    out="prepare: python3 scripts/$cmd failed, so nothing was committed: $(echo "$out" | tail -n 2 | tr '\n' ' ' | cut -c1-300). Pages the generators had already rewritten are left in place: $(generated_left | tr '\n' ' ') (see: git status; undo a tracked one: git checkout -- <file>)."
+    [ $PREP = 0 ] || die "$out"
+    FAILS+=("$out"); echo "ship: $out" >&2; return 0      # a real ship: listed with the quick checks below, which stop it before any push
   done
   mapfile -t files < <(generated_left)
   if [ ${#files[@]} -gt 0 ]; then
@@ -160,6 +170,22 @@ prepare() {  # rebuild them and commit ONLY them; the caller has seen a clean tr
     echo "ship: prepare committed ${#files[@]} generated page(s): ${files[*]}"
   else echo "ship: prepare: the generated pages are current"; fi
   [ -z "$(git status --porcelain --untracked-files=no)" ] || die "prepare changed tracked files that are not generated pages; nothing more was done: $(git status --porcelain --untracked-files=no | tr '\n' ' ')"
+}
+prepare_dry() {  # --preflight: say what a real ship would rebuild, using each generator's own check (writes nothing)
+  local stale=() before=() out p
+  has_generators || return 0
+  mapfile -t before < <(generated_left)
+  [ ${#before[@]} -eq 0 ] || soft "a real ship will refuse to prepare: these generated pages are changed or untracked: ${before[*]}. Commit them or move them out of this folder."
+  if [ -f scripts/evals.py ]; then
+    python3 scripts/evals.py lessons --check >/dev/null 2>&1 || stale+=("evals/LESSONS_INDEX.md")
+    python3 scripts/evals.py cards --check >/dev/null 2>&1 || stale+=("the lesson cards (learning/agents/*.md)")
+  fi
+  [ ! -f scripts/rules.py ] || python3 scripts/rules.py check >/dev/null 2>&1 || stale+=("channel/CURRENT_RULES.md")
+  if [ -f scripts/state.py ] && ! out=$(python3 scripts/state.py check 2>/dev/null); then
+    while IFS= read -r p; do [[ " ${stale[*]} " == *" $p "* ]] || stale+=("$p"); done < <(sed -n 's/^  - \([^ ]*\).*/\1/p' <<<"$out")
+  fi
+  if [ ${#stale[@]} -gt 0 ]; then echo "ship: prepare (dry run): would rebuild: $(printf '%s; ' "${stale[@]}")a real ship rebuilds these itself."
+  else echo "ship: prepare (dry run): nothing to rebuild"; fi
 }
 if [ $PREP = 1 ]; then
   [ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes to tracked files. Commit them first: the generated pages are built from committed work (git status)."
@@ -206,6 +232,7 @@ if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -d sessions/active ] && [ -z "$(gi
 fi
 
 if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
+[ $PREFLIGHT = 0 ] || prepare_dry
 
 git fetch -q origin main 2>/dev/null || true
 BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)

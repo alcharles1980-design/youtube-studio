@@ -5,6 +5,8 @@
 ## What a ship does
 1. Takes the ship queue. Moves finished sessions that are already on main to `sessions/archive/` (one commit). Rebuilds the
    generated pages (lessons index, lesson cards, current rules, state) and commits only those. By hand: `bash scripts/ship.sh --prepare`.
+   It commits nothing and stops if such a page was already changed or untracked (say another chat's session file: commit it or
+   move it out), or if a generator fails (what was already rewritten stays; `git status`). `--preflight` only says what a ship would rebuild.
 2. Preflight, a few minutes: disk, main not red, review, retro, state, handoff, lints, session end. No local test suite.
 3. Pushes (the pre-push hook runs nothing again for that commit) and opens the pull request.
 4. GitHub runs `validate-agent-team` on that exact commit.
