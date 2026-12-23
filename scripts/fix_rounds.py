@@ -72,6 +72,9 @@ def append(**row):
 LABEL = re.compile(r'\**REAL\**(\s*\([^)]*\))?\**')      # a label cell that IS "REAL" (bold or with a note in brackets), never one that only starts with it
 
 
+FINDING = re.compile(r'\**(REAL|cosmetic|safe-but-noted)\**(\s*\([^)]*\))?\**')      # the three labels of a "check"; a row carrying one is a finding
+
+
 def table_rows(text):
     """-> the cells of every table row that is not a header (the line above |---|) or a separator."""
     L = [l.strip() for l in text.splitlines()]
@@ -91,8 +94,21 @@ def from_report(path, area=''):
     said = re.findall(r'^\W*REAL findings:\s*(\d+)', t, re.M | re.I)
     if not real_rows and not said: raise Bad(f'{path}: no REAL table row and no "REAL findings: N" line: a report that cannot be counted is not logged as clean')
     real = max([len(real_rows)] + [int(x) for x in said])
-    ids = [c[0].strip('* ') for c in real_rows if c[0].strip('* ')]
-    return area, real, [i if not i.isdigit() else f'{path.stem}#{i}' for i in ids]      # a bare row number is made unique by the report's name
+    return area, real, [row_id(c[0], path) for c in real_rows if c[0].strip('* ')]
+
+
+def row_id(cell, path):
+    i = cell.strip('* ')
+    return f'{path.stem}#{i}' if i.isdigit() else i      # a bare row number is made unique by the report's name
+
+
+def findings_of(path):
+    """-> {id: label} of every finding row of a report, whatever its label. A "Fixes:" trailer may name any of them; only REAL ones count towards a freeze."""
+    path = pathlib.Path(path); out = {}
+    for c in table_rows(path.read_text(errors='replace')):
+        label = next((m.group(1) for m in map(FINDING.fullmatch, c[1:]) if m), None)
+        if label and c[0].strip('* '): out[row_id(c[0], path)] = label
+    return out
 
 
 def file_sha(f): return hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
@@ -111,6 +127,8 @@ def record_review(report, area=''):
     dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(src.read_bytes())
     append(date=clock.today().isoformat(), area=area, event='review', real=str(real), findings=';'.join(ids), source=f'{REVIEWS}/{src.name}', sha=sha)
     n = failed_rounds(rows(), area)
+    other = [f'{i} ({l})' for i, l in findings_of(src).items() if i not in ids]
+    if other: print(f'also in this report, a "Fixes:" trailer may name them (not counted towards a freeze): {", ".join(other)}')
     print(f'logged: {area}, {real} REAL, ids {", ".join(ids) or "-"}; failed fix rounds {n} of {LIMIT}' + (f'. FROZEN: no more patches to {area}; write {REDESIGN}/{area}.md (see {REDESIGN}/README.md)' if n >= LIMIT else ''))
     return dest
 
@@ -167,7 +185,7 @@ def trailers(sha, key):
 
 def check(base):
     """-> list of failures."""
-    ar = areas(); rs = rows(); bad = []
+    ar = areas(); rs = rows(); bad = []; noted = set()      # ids of every finding row in the saved reports whose hash still matches the log
     old = subprocess.run(['git', 'show', f'{base}:{LOG}'], cwd=ROOT, capture_output=True, text=True)
     if old.returncode == 0:
         was = parse(old.stdout)
@@ -177,12 +195,12 @@ def check(base):
             f = ROOT / r['source']
             if not r['source'].startswith(REVIEWS + '/') or not f.is_file() or file_sha(f) != r['sha']:
                 bad.append(f'a review row for {r["area"]} does not match a saved report ({r["source"]}): rows are written by review.py save code only'); continue
-            _, real, ids = from_report(f, r['area'])
+            _, real, ids = from_report(f, r['area']); noted |= set(findings_of(f))
             if (str(real), ';'.join(ids)) != (r['real'], r['findings']): bad.append(f'the review row for {r["source"]} says {r["real"]} REAL but the report holds {real}: rows are written by review.py save code only')
         elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):
             bad.append(f'the redesign row for {r["area"]} has no matching approval: {redesign_problem(r["area"], r["sha"], rs[:k])}')
         elif r['event'] == 'thaw' and r['sha'] not in albert_words(r['area']): bad.append(f'the thaw row for {r["area"]} has no recorded word of Albert\'s behind it')
-    logged = {i for r in rs for i in (r['findings'] or '').split(';') if i}
+    logged = noted | {i for r in rs for i in (r['findings'] or '').split(';') if i}
     cold = [a for a in ar if frozen(rs, a)] + [a for a in {r['area'] for r in rs} - set(ar) if frozen(rs, a)]
     was_areas = subprocess.run(['git', 'show', f'{base}:{AREAS}'], cwd=ROOT, capture_output=True, text=True)
     if was_areas.returncode == 0:
