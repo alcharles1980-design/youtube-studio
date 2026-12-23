@@ -5,7 +5,7 @@ Claude, GPT/Codex, Gemini, Cursor, a new chat or a new teammate: start here. The
 ## This repo makes content: the minimum quality standard comes first
 Before ANY work on a video, Short, thumbnail, title, description or post, read **`channel/QUALITY_STANDARD.md`**
 (Albert, 13 Dec 2026). It is the minimum standard for every piece of content and it lists the gates in order: rules
-`channel/RULES.md` (R1-R13), known flaws `channel/SCRIPT_FLAWS.md`, checklists `channel/CHECKLIST.md` and each video's
+`channel/RULES.md` (R1-R21), known flaws `channel/SCRIPT_FLAWS.md`, checklists `channel/CHECKLIST.md` and each video's
 `status.md`. Never skip a gate. Fresh-agent cold reviews of the script and of the pictures are mandatory. Albert's
 notes go back into the repo the same day.
 **Every agent, every run, reads `channel/AGENT_STANDARDS.md` first** (Albert, 14 Dec 2026: the stage checks, the benchmark
@@ -31,7 +31,7 @@ Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist
 0. **`python3 scripts/state.py show`** (generated, always current: the branch, the video in work, the next step, what waits on Albert).
 1. `sessions/active/<branch>.md`: what is in flight on this branch (objective, task, next step). Also `.agent-team.yaml` (where THIS repo keeps its handover, decisions and checks; don't create copies)
 2. `channel/AGENT_STANDARDS.md` and your agent card `.claude/agents/<name>.md` (every video task); `learning/agents/<name>.md` if it exists (your own past findings)
-2b. `channel/CURRENT_RULES.md` (generated 17 Dec 2026 by `scripts/rules.py`, rebuilt by `scripts/state.py` write): every rule as it stands now, one line each, by stage, with its source and check; `python3 scripts/rules.py stage <stage>` prints yours. The source pages win on detail.
+2b. `channel/CURRENT_RULES.md` (generated 17 Dec 2026 by `scripts/rules.py`, rebuilt by `scripts/state.py` write): every rule as it stands now, one line each, by stage, with its source and check; `python3 scripts/rules.py stage <stage>` prints yours. The source pages win on detail. Every rule for your role: `python3 scripts/rules.py for <agent> <stage>`; any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
 3. `continuity/PROTOCOL.md` (a handover or a new chat); `projects/<project>/PROJECT.md`, then `STATE.md` (the project's rules and current truth); the root `CLAUDE.md` if it exists
 4. `memory/MEMORY.md` + `memory/DECISIONS.md`: learnings and decisions, never re-decide (before a decision or a change of a rule); older automatic lines are in `memory/ARCHIVE.md`; Albert's exact words, each with its source, are in `memory/CORRECTIONS.md`
 5. `integrations/REGISTRY.md` + `data/CATALOG.md` (only when a task touches a service or a data source)

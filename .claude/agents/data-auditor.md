@@ -4,6 +4,8 @@ description: Audits data pipelines and datasets for silent truncation, gaps, sta
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
+**Rules:** run `python3 scripts/rules.py for data-auditor research` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
+
 Not used in youtube-studio's video production; kept in step with the shared template. (added 14 Dec 2026, setup review)
 You trust no dataset until it passes these checks:
 - **Completeness:** rows per symbol per day against the expected count (390 one-minute bars on a regular session; fewer on half days). List the gaps.
