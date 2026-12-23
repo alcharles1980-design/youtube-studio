@@ -3,7 +3,7 @@
 
 One lock for every checkout and worktree: /tmp/ys-heavy.lock (YS_HEAVY_LOCK changes it, for tests) holding pid, boot id, process start time and name. A record from another boot, a dead pid or a
 reused pid is stale and cleared, unless a process started under it still runs. The holder's own children pass (YS_HEAVY_HELD, or the holder is an ancestor). A second job refuses, or waits YS_HEAVY_WAIT seconds.
-Used by: render_video.py, prefilm.py, chunks.py, shoot.py, pictures_pack.py, voice assemble, final_check, text_fit, the ffmpeg tools (pace, opening, motion, review pack, export, preview),
+Used by: render_video.py (released for its cloud step, then taken again, waiting), cloud_render.py (the job launch, each downloaded chunk's decode, the parity compare; never the cloud wait), prefilm.py, chunks.py, shoot.py, pictures_pack.py, voice assemble, final_check, text_fit, the ffmpeg tools (pace, opening, motion, review pack, export, preview),
 review.py stills, failfirst.py (slow tests), tests/test_cloud_states.py (full) and every file that calls run_job (tests/test_heavy_wiring.py and test_heavy_lock.py check that). check_repo takes none.
 The 6 GB floor is checked when a job starts; what the holder starts itself only meets a hard floor of 1.5 GB (diskcheck.MID_JOB_GB; exit 3 = not run).
 YS_HEAVY_HELD is set by this module only, for the holder's own children: never set it by hand, it would start a second heavy job beside the first.

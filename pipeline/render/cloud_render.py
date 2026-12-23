@@ -350,7 +350,7 @@ KNOWN = ('SCHEDULING', 'RUNNING', 'COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
 
 
 FETCH_LOCK_WAIT, REGAIN_WAIT = 600, 3600      # seconds a fetch decode, and the render after the cloud step, wait for another heavy job here
-class HeavyBusy(RuntimeError): pass      # another heavy job kept the lock: the job stays unfetched, it is not a failed download
+class HeavyBusy(RuntimeError): pass      # another heavy job kept the lock: the job stays unfetched (waiting_lock), it is not a failed download, and neither fetch nor abandon may close the run over it
 
 
 def acquire_waiting(what, seconds, **kw):
@@ -622,11 +622,13 @@ def fetch(api, work):
     if not is_open(rec): return True
     for job in rec['jobs']:
         if not job['terminal'] or job['fetched']: continue
+        job.pop('waiting_lock', None)
         _actual(api, work, rec, job)
         ran = bool(job.get('job_id')) and job['stage'] not in ('NEVER_LAUNCHED', 'UNSEEN_LAUNCH', 'NOT_NEEDED'); completed = job['stage'] == 'COMPLETED'; probs, bad_keys = [], []
         if ran or completed:
             try: ok, probs, bad_keys = fetch_job(api, rec['tag'], job['k'], work, _spec(rec))
             except HeavyBusy as e:
+                job['waiting_lock'] = True; job['fetch_fails'] = 0      # the hub answered: the run of failed downloads is over
                 job['problems'] = [f"job {job['job_id']}: chunks not decoded yet ({str(e)[:160]}); the next fetch takes them"]; save_run(work, rec); print(job['problems'][0]); continue
             except Exception as e:
                 job['fetch_fails'] = job.get('fetch_fails', 0) + 1
@@ -650,6 +652,14 @@ def fetch(api, work):
         job['fetched'] = True; save_run(work, rec)
     if all(j['fetched'] for j in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'done'; rec['closed_at'] = now_utc(); save_run(work, rec); return True
     return False
+
+
+def waiting_on_lock(rec):
+    """-> the jobs whose uploaded (paid) chunks were not taken only because another heavy job held this machine's heavy lock"""
+    return [j for j in rec['jobs'] if not j['fetched'] and j.get('waiting_lock')]
+
+
+def fetch_command(work): return f'python3 pipeline/render/cloud_render.py fetch --work {work}'
 
 
 def not_ok(rec):
@@ -720,6 +730,11 @@ def abandon(api, work, tag):
     save_run(work, rec)
     if still: return 1
     fetch(api, work); rec = load_run(work)
+    busy = waiting_on_lock(rec)
+    if busy:      # closing now would throw away paid chunks and film them again (cloudon review 4 N1)
+        rec['phase'] = 'running'; save_run(work, rec)
+        print(f"NOT CLOSED YET: run {tag} stays open. The chunks of job(s) {[j['k'] for j in busy]} are on the hub and paid for, but another heavy job on this machine holds the heavy lock, so they could not be checked. "
+              f"When that job ends: {fetch_command(work)} (if the run is still open after that, abandon it again)"); return 1
     for job in rec['jobs']:
         if not job['fetched']: job['fetched'] = True; job['chunk_status'] = job['chunk_status'] or {c['key']: 'abandoned' for c in job['chunks']}
     rec['state'] = 'closed'; rec['closed_reason'] = 'abandoned'; rec['closed_at'] = now_utc(); save_run(work, rec); path_log(work, path='cloud', result='abandoned', run=tag)
@@ -775,20 +790,29 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
                 if not is_open(rec) or rec.get('phase') == 'launching':
                     if not launch and not rec: print(f'no cloud run in {work}; a call that only waits never starts one'); return 2
                     if not launch and not is_open(rec): return report(work, rec)      # a waiting call never starts anything
-                    with heavylock.held('cloud_render launch') if launch else contextlib.nullcontext():      # Q12: a job launch is a heavy entry point; released before the wait
-                        rc = start(api, video, work, n, flavor, timeout, tooling, keep, paras, launch)
+                    mine = None
+                    if launch:      # Q12: a job launch is a heavy entry point; released before the wait. It WAITS: a job already queued takes the lock the moment render_video lets it go (review 4 N3)
+                        other = heavylock.read()
+                        if other and not heavylock.stale(other) and not heavylock.ours(other): print(f"waiting up to {REGAIN_WAIT // 60} min for another heavy job ({other['name']}, pid {other['pid']}) before the launch", flush=True)
+                        mine = acquire_waiting('cloud_render launch', REGAIN_WAIT, release_at_exit=False)
+                    try: rc = start(api, video, work, n, flavor, timeout, tooling, keep, paras, launch)
+                    finally: heavylock.release(mine)
                     if rc != 3: return rc
                 if not wait: return 3
                 wait_for(api, work); fetch(api, work); rec = load_run(work)
                 if not is_open(rec): return report(work, rec)
+                busy = waiting_on_lock(rec)
+                lock_only = all(j['terminal'] for j in rec['jobs']) and all(j in busy for j in rec['jobs'] if not j['fetched'])      # nothing is running and nothing is broken: only this machine is busy
                 limit = (max(rec['timeouts']) + SCHED_TIMEOUT) * ATTEMPTS + 600
                 if (datetime.datetime.now(datetime.timezone.utc) - _launched_at(rec)).total_seconds() > limit:
-                    print(f"STOPPED waiting: run {rec['tag']} is open {limit // 60} min after its launch. Look: python3 pipeline/render/cloud_render.py status --work {work}; then abandon it if it is stuck: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
+                    if lock_only: print(f"STOPPED waiting: every job of run {rec['tag']} has ended, but another heavy job on this machine holds the heavy lock, so the chunks could not be checked. Nothing is lost and the run stays open. When that job ends: {fetch_command(work)}")
+                    else: print(f"STOPPED waiting: run {rec['tag']} is open {limit // 60} min after its launch. Look: python3 pipeline/render/cloud_render.py status --work {work}; then abandon it if it is stuck: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
                     path_log(work, path='cloud', result='wait-limit', run=rec['tag']); return 1
                 if any(j.get('fetch_fails', 0) >= FETCH_GIVE_UP and not j['fetched'] for j in rec['jobs']):
                     print(f"STOPPED: a download keeps failing ({FETCH_GIVE_UP} tries). The run stays open. Try: python3 pipeline/render/cloud_render.py fetch --work {work}; or give up: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}"); return 1
                 if all(j['terminal'] for j in rec['jobs']):      # nothing is running, so wait_for did not sleep: only a download is failing; back off before the caller asks again
-                    gap = rec.get('fetch_gap', 10); rec['fetch_gap'] = min(60, gap * 2); save_run(work, rec); print(f'the download failed; trying again in {gap} s'); _sleep(gap)
+                    gap = rec.get('fetch_gap', 10); rec['fetch_gap'] = min(60, gap * 2); save_run(work, rec)
+                    print(f"{'waiting for the heavy lock (another heavy job runs on this machine)' if lock_only else 'the download failed'}; trying again in {gap} s"); _sleep(gap)
                 print(f"still running: python3 pipeline/render/cloud_render.py status --work {work}"); return 3
             except (LaunchPending, LaunchRefused) as e: print(f'STOPPED: {e}'); return 1
             except Exception as e:

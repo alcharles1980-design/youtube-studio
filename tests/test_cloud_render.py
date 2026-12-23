@@ -1,7 +1,7 @@
 """cloud_render.py v2 (minimal, one run record) with a fake Hugging Face API (PILOT_LESSONS 208): only the needed pictures are sent, the intent and an ESTIMATE row are written BEFORE launch, no second start while a record is open,
 wait never launches, fetch verifies, abandon is the only way out of an unknown stage, nothing relaunches by itself, a chunk that failed twice for the same reason is refused.
 Run: python3 tests/test_cloud_render.py"""
-import contextlib, io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
+import contextlib, io, json, os, pathlib, subprocess, sys, tarfile, tempfile, threading, types
 import atexit, shutil
 _BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # every temp folder of this test is under one folder that goes when it ends (a full states run made 25 GB; review 1 row 13: unique per run)
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders (and no temp folder is left outside _BASE)
@@ -303,6 +303,59 @@ def test_the_fetch_decode_takes_the_heavy_lock_and_a_busy_lock_is_not_a_bad_chun
         finally: p.kill(); p.wait()
         ok, bad, keys = C.fetch_job(Hub(), 'T', 0, w, [job['chunks']])
     assert ok == 1 and seen and seen[0] and heavylock.read() is None, (ok, bad, seen)
+
+def _finished_job_and_busy_lock(stage):
+    """one job ended `stage` with all its chunks on the hub, and another process holds the heavy lock -> what the callers need"""
+    import huggingface_hub
+    ROWS.clear(); w, v = make_page(); api = FakeApi(stage); _start(w, v, api, n=1); cs = _rec(w)['jobs'][0]['chunks']; out = make_tar(cs)
+    n_of = {c['key']: c['n'] for c in cs}
+    return w, v, api, cs, out, ((chunks, 'nframes', lambda f: n_of[pathlib.Path(f).stem]), (C, 'FETCH_LOCK_WAIT', 0))
+
+
+def test_abandon_never_throws_away_finished_chunks_that_wait_for_the_heavy_lock():
+    """cloudon review 4 N1: the record closed, the paid chunks were never fetched and the retry paid for them again"""
+    for stage in ('COMPLETED', 'ERROR'):      # an ERROR job keeps what it uploaded: paid for too
+        w, v, api, cs, out, patch = _finished_job_and_busy_lock(stage); tag = _rec(w)['tag']; buf = io.StringIO()
+        with _hf(out), Patched(*patch):
+            p = _lock_holder()
+            try:
+                with contextlib.redirect_stdout(buf): rc = C.abandon(api, w, tag)
+            finally: p.kill(); p.wait()
+            r = _rec(w); j = r['jobs'][0]; said = buf.getvalue()
+            assert rc == 1 and r['state'] == 'open' and not j['fetched'] and 'abandoned' not in j['chunk_status'].values(), (stage, rc, r['state'], j['chunk_status'])
+            assert 'heavy lock' in said and 'fetch --work' in said, said
+            with contextlib.redirect_stdout(io.StringIO()): C.abandon(api, w, tag)      # the heavy job has ended
+        assert _rec(w)['state'] == 'closed' and all((w / 'chunks' / f"{c['key']}.mp4").exists() for c in cs) and len(api.launched) == 1, (stage, _rec(w)['jobs'][0])
+
+
+def test_run_names_the_heavy_lock_not_a_failed_download():
+    """review 4 N1 / N10"""
+    w, v, api, cs, out, patch = _finished_job_and_busy_lock('COMPLETED')
+    with _hf(out), Patched(*patch):
+        p = _lock_holder()
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)
+            said = buf.getvalue(); assert rc == 3 and 'heavy lock' in said and 'download failed' not in said, (rc, said)
+            r = _rec(w); r['jobs'][0]['launched_at'] = '2000-01-01T00:00:00Z'; C.save_run(w, r); buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)      # past the wait limit
+            said = buf.getvalue(); assert rc == 1 and 'heavy lock' in said and 'fetch --work' in said and 'abandon' not in said and _rec(w)['state'] == 'open', (rc, said)
+        finally: p.kill(); p.wait()
+
+
+def test_the_launch_waits_for_a_heavy_job_that_got_in_first():
+    """review 4 N3: render_video lets the lock go just before the cloud step; a job already waiting takes it, and the launch was refused at once"""
+    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); was = os.environ.pop('YS_HEAVY_WAIT', None)
+    p = _lock_holder()
+    t = threading.Timer(3, p.kill); t.start()
+    try:
+        with Patched((C, 'wait_for', lambda *a, **k: False), (C, 'fetch', lambda *a: False)), contextlib.redirect_stdout(io.StringIO()):
+            try: rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+            except SystemExit as e: raise AssertionError(f'the launch was refused: {e}')
+    finally:
+        t.cancel(); p.kill(); p.wait()
+        if was is not None: os.environ['YS_HEAVY_WAIT'] = was
+    assert rc == 3 and len(api.launched) == 1, rc
 
 if __name__ == '__main__':
     fails = []
