@@ -44,6 +44,7 @@ def fake_fetch(api):
     def f(_api, tag, k, work, jobs):
         jid = C.load_run(work)['jobs'][k]['job_id']; o = api.out.get(jid)
         if o == 'FETCHFAIL': raise OSError('network')
+        if o in ('ERROR', 'CANCELED', 'DELETED'): return 0, [], [c['key'] for c in jobs[k]]      # nothing had been uploaded
         if o == 'BADFRAMES': return 0, [f"chunk {c['i']}: 1 frames, expected {c['n']}: not cached" for c in jobs[k]], [c['key'] for c in jobs[k]]
         if o == 'BADENV': return 0, ['job ran playwright 1.63.0, render_env.json pins 1.66.1: its chunks were not cached'], [c['key'] for c in jobs[k]]
         (pathlib.Path(work) / 'chunks').mkdir(exist_ok=True)

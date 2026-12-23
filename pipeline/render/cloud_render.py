@@ -17,8 +17,8 @@ local. A new start films only the chunks that are not cached and refuses a chunk
 cannot be found, is never assumed deleted: the run stays open, status shows it, and only `abandon` closes it. The cloud path is ON (22 Dec 2026, docs/PIPELINE.md): ops/engine.json
 default_path "cloud" sends a full render's body chunks here; the paid-job switch (paidjob.off_reason: "paid_jobs" must be "on"; YS_PAID_JOBS=off) stops every upload and launch, while
 status, wait, fetch and abandon always work, so an open run can still be looked at and closed.
-The python `huggingface_hub` API does everything. Each job gets ONLY the files its own chunks load, runs the engine's own shoot.py --range, writes env.json and result.json and uploads its
-chunks; they come back after a frame count and a playwright check against render_env.json. Image mcr.microsoft.com/playwright/python:v1.66.1-noble; HF_TOKEN is a hidden job secret, never printed."""
+The python `huggingface_hub` API does everything. Each job gets ONLY the files its own chunks load, runs the engine's own shoot.py --range, writes env.json and result.json and uploads each chunk
+as it finishes (several at once, sized from the job's CPU quota; ffmpeg / x264 are pinned and checked before filming); whatever was uploaded comes back after a frame count and a playwright check against render_env.json. Image mcr.microsoft.com/playwright/python:v1.66.1-noble; HF_TOKEN is a hidden job secret, never printed."""
 import collections, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time, traceback
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -30,10 +30,11 @@ FPS = 30
 IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'
 REPO = 'Greattests/youtube-studio-media'
 PRICE = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005}      # $ a minute (HfApi().list_jobs_hardware(), 21 Dec 2026); price_of() reads the live figure
-FALLBACK_FPS = 4.0      # [E] frames a second a job films (to be replaced by stagetime measurements); SETUP_MIN: pip + apt + download [E]
+FPS_MEASURED = {1: 4.0}      # frames a second one job films, by chunks filmed at once; SETUP_MIN: pip + apt + download [E]
 SETUP_MIN = 2.0
 SCHED_TIMEOUT = 300
 ATTEMPTS = 2
+VCPUS = {'cpu-basic': 2, 'cpu-upgrade': 8}      # HfApi().list_jobs_hardware(), 22 Dec 2026; the job reads its own cgroup quota and takes the smaller
 
 HUB_CALLS_PER_MIN = 30      # a hard cap in code on calls to the hub (review 1 row 1): every call goes through Throttled and waits when the last minute is full
 _sleep = lambda s: time.sleep(s)      # looked up at call time, so a test can run on a virtual clock
@@ -73,35 +74,101 @@ def throttled(api): return api if isinstance(api, Throttled) else Throttled(api)
 
 
 JOB_PY = r'''
-import hashlib, json, os, pathlib, platform, re, subprocess, sys, tarfile, time
+import concurrent.futures as cf, hashlib, json, os, pathlib, platform, random, re, subprocess, sys, tarfile, time
 def sh(cmd, **k): return subprocess.run(cmd, check=True, **k)
 t_start = time.time(); K = int(os.environ['JOBK']); TAG = os.environ['TAG']; REPO = os.environ['REPO']
 sh([sys.executable, '-m', 'pip', 'install', '-q', 'playwright==1.66.1', 'pillow', 'numpy', 'huggingface_hub'], stdout=subprocess.DEVNULL)
-sh('(apt-get update -qq && apt-get install -y -qq ffmpeg) >/dev/null 2>&1', shell=True)
-from huggingface_hub import HfApi, hf_hub_download
-w = pathlib.Path('/w'); w.mkdir(exist_ok=True)
-for f in ('work_%d.tar' % K, 'jobspec.json'): hf_hub_download(REPO, 'cloud/%s/%s' % (TAG, f), repo_type='dataset', local_dir=str(w))
+from huggingface_hub import HfApi, hf_hub_download, CommitOperationAdd
+api = HfApi()
+def retry(what, fn, tries=8):
+    gap = 5
+    for a in range(tries):
+        try: return fn()
+        except Exception as e:
+            if a == tries - 1: raise
+            print('retry', what, a + 1, type(e).__name__, str(e)[:200], flush=True); time.sleep(gap + random.random() * gap); gap = min(120, gap * 2)
+w = pathlib.Path(os.environ.get('YS_JOB_DIR', '/w')); w.mkdir(exist_ok=True)
+for f in ('work_%d.tar' % K, 'jobspec.json'): retry(f, lambda: hf_hub_download(REPO, 'cloud/%s/%s' % (TAG, f), repo_type='dataset', local_dir=str(w)))
 sh(['tar', 'xf', str(w / ('cloud/%s/work_%d.tar' % (TAG, K))), '-C', str(w)])
-spec = json.load(open(w / ('cloud/%s/jobspec.json' % TAG))); out = w / 'out'; out.mkdir(exist_ok=True); work = w / 'work'
+spec = json.load(open(w / ('cloud/%s/jobspec.json' % TAG))); pins = spec['pins']; out = w / 'out'; out.mkdir(exist_ok=True); work = w / 'work'
+DEST = 'cloud/%s/out_%d' % (TAG, K)
+def commit(files, message):
+    retry(message, lambda: api.create_commit(repo_id=REPO, repo_type='dataset', commit_message=message, operations=[CommitOperationAdd(path_in_repo='%s/%s' % (DEST, pathlib.Path(f).name), path_or_fileobj=str(f)) for f in files]))
+def stop(why):
+    (out / 'stop.json').write_text(json.dumps(dict(reason=why))); print('STOPPED BEFORE FILMING:', why, flush=True); commit([out / 'stop.json'], 'stop %s %d' % (TAG, K)); sys.exit(3)
+# ffmpeg is installed at the pinned version and checked BEFORE any filming: another build gives other bytes and every chunk would be thrown away after it was paid for
+pathlib.Path(os.environ.get('YS_APT_DIR', '/etc/apt/preferences.d')).joinpath('ys-ffmpeg').write_text(spec['apt_preferences'])
+r = subprocess.run('(apt-get update -qq && apt-get install -y -qq --allow-downgrades ffmpeg=%s) 2>&1' % pins['apt'], shell=True, capture_output=True, text=True)
+if r.returncode: stop('render_env.json pins ffmpeg %s: apt could not install it: %s' % (pins['apt'], r.stdout[-400:]))
+def v(cmd): return subprocess.run(cmd, capture_output=True, text=True).stdout.strip().split('\n')[0]
+ffline = v(['ffmpeg', '-version']); fftok = ffline.split()[2] if len(ffline.split()) > 2 else ffline
+x = re.search(rb'x264 - core (\d+) (r\d+)', subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:d=0.1', '-frames:v', '1', '-c:v', 'libx264', '-f', 'h264', '-'], capture_output=True).stdout)
+x264 = ('core %s %s' % (x.group(1).decode(), x.group(2).decode())) if x else None
+playwright_v = __import__('importlib.metadata').metadata.version('playwright')
+for name, got, want in (('ffmpeg', fftok, pins['ffmpeg']), ('x264', x264, pins['x264']), ('playwright', playwright_v, pins['playwright'])):
+    if got != want: stop('the job has %s %s, render_env.json pins %s' % (name, got, want))
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p: b = p.chromium.launch(); chrome = b.version; b.close()
+def cpu_allowance():
+    # what this job may really use: the cgroup quota, never os.cpu_count() (an 8 vCPU job sees the host's 64)
+    for f in (os.environ.get('YS_CGROUP_CPU_MAX', '/sys/fs/cgroup/cpu.max'),):
+        try:
+            q, per = open(f).read().split()
+            if q != 'max': return max(1, min(spec['vcpus'], int(int(q) / int(per))))
+        except (OSError, ValueError): pass
+    try:
+        q = int(open('/sys/fs/cgroup/cpu/cpu.cfs_quota_us').read()); per = int(open('/sys/fs/cgroup/cpu/cpu.cfs_period_us').read())
+        if q > 0 and 'YS_CGROUP_CPU_MAX' not in os.environ: return max(1, min(spec['vcpus'], q // per))
+    except (OSError, ValueError): pass
+    return max(1, spec['vcpus'])
+cpus = cpu_allowance(); workers = max(1, min(spec['workers'], cpus))
+sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+env = dict(x264=x264, playwright=playwright_v, chromium=chrome, ffmpeg=ffline, python=platform.python_version(), machine=platform.machine(),
+           fonts={f.name: sha(f) for f in sorted((work / 'fonts').glob('*')) if f.is_file()}, shoot_sha=sha(work / 'shoot.py'), page_sha=sha(work / 'page.html'), commit=spec.get('commit', ''), cpus=cpus, workers=workers)
+(out / 'env.json').write_text(json.dumps(env, indent=1))
+def listed():
+    try: return {f.path.rsplit('/', 1)[1] for f in api.list_repo_tree(REPO, path_in_repo=DEST, repo_type='dataset')}
+    except Exception as e:
+        if 'EntryNotFound' in type(e).__name__: return set()
+        raise
+there = retry('list', listed)      # a second attempt of this job films only what the first did not upload
 def frames(f): return int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip() or 0)
-done = []
-for c in spec['jobs'][K]:
+def film(c):
     f = out / (c['key'] + '.mp4'); t0 = time.time()
     sh([sys.executable, str(work / 'shoot.py'), str(work / 'page.html'), str(f), '--range', str(c['a']), str(c['z'])], cwd=str(work))
-    n = frames(f); done.append(dict(key=c['key'], i=c['i'], frames=n, expected=c['n'], seconds=round(time.time() - t0, 1)))
-    print('chunk', c['i'], n, 'of', c['n'], 'frames', flush=True)
-def v(cmd): return subprocess.run(cmd, capture_output=True, text=True).stdout.strip().split('\n')[0]
-import playwright; from playwright.sync_api import sync_playwright
-with sync_playwright() as p: b = p.chromium.launch(); chrome = b.version; b.close()
-sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
-x264 = re.search(rb'x264 - core (\d+) (r\d+)', (out / (done[0]['key'] + '.mp4')).read_bytes()[:400000]) if done else None
-env = dict(x264=('core %s %s' % (x264.group(1).decode(), x264.group(2).decode())) if x264 else None, playwright=__import__('importlib.metadata').metadata.version('playwright'), chromium=chrome, ffmpeg=v(['ffmpeg', '-version']), python=platform.python_version(), machine=platform.machine(),
-           fonts={f.name: sha(f) for f in sorted((work / 'fonts').glob('*')) if f.is_file()}, shoot_sha=sha(work / 'shoot.py'), page_sha=sha(work / 'page.html'), commit=spec.get('commit', ''), cpus=os.cpu_count())
-(out / 'env.json').write_text(json.dumps(env, indent=1)); (out / 'result.json').write_text(json.dumps(dict(tag=TAG, k=K, chunks=done, seconds=round(time.time() - t_start, 1)), indent=1))
-with tarfile.open('/w/chunks.tar', 'w') as t: t.add(out, arcname='out')
-HfApi().upload_file(path_or_fileobj='/w/chunks.tar', path_in_repo='cloud/%s/chunks_%d.tar' % (TAG, K), repo_id=REPO, repo_type='dataset')
+    return f, dict(key=c['key'], i=c['i'], frames=frames(f), expected=c['n'], seconds=round(time.time() - t0, 1))
+todo = sorted((c for c in spec['jobs'][K] if c['key'] + '.mp4' not in there), key=lambda c: -c['n'])      # longest first
+GAP = float(os.environ.get('YS_COMMIT_GAP', 45))      # finished chunks are committed at once, or with the next ones when the last commit is under GAP seconds old (the hub limits commits an hour)
+done = []; failed = []; pending = [out / 'env.json']; last = 0.0; t_film = time.time()
+with cf.ThreadPoolExecutor(workers) as ex:
+    left = {ex.submit(film, c): c for c in todo}
+    while left:
+        ready, _ = cf.wait(left, timeout=5, return_when=cf.FIRST_COMPLETED)
+        for fut in ready:
+            c = left.pop(fut)
+            try: f, row = fut.result()
+            except Exception as e: failed.append(c['i']); print('chunk', c['i'], 'FAILED', str(e)[:200], flush=True); continue
+            done.append(row); pending.append(f); print('chunk', c['i'], row['frames'], 'of', c['n'], 'frames,', row['seconds'], 's', flush=True)
+        if any(str(f).endswith('.mp4') for f in pending) and (not left or time.time() - last >= GAP):
+            commit(pending, 'chunks %s %d' % (TAG, K)); pending = []; last = time.time()
+film_seconds = round(time.time() - t_film, 1)
+(out / 'result.json').write_text(json.dumps(dict(tag=TAG, k=K, chunks=done, failed=failed, workers=workers, cpus=cpus, film_seconds=film_seconds, seconds=round(time.time() - t_start, 1)), indent=1))
+commit(pending + [out / 'result.json'], 'result %s %d' % (TAG, K))
 print('UPLOADED', K, flush=True)
+if failed: sys.exit(1)
 '''
+
+
+def job_pins():
+    """what the job must run, from render_env.json (the apt version of Ubuntu noble's release pocket, which stays in the index, is derived from the pinned ffmpeg version; nothing is added to
+    render_env.json itself because it is part of every chunk key)"""
+    pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text()); tok = pins['ffmpeg_version'].split()[2]
+    return dict(ffmpeg=tok, apt='7:' + tok, x264=pins['x264'], playwright=pins['playwright'])
+
+
+def apt_preferences():
+    """ffmpeg's own libraries are held at the same version as ffmpeg, even when a newer one is in noble-updates"""
+    return 'Package: ffmpeg libav* libsw* libpostproc*\nPin: version %s\nPin-Priority: 1001\n' % job_pins()['apt']
 
 
 # ---------- planning ----------
@@ -137,10 +204,19 @@ def price_of(flavor, api=None):
     return PRICE[flavor]
 
 
-def fps_estimate(frames):
-    import stagetime
-    s, n, text = stagetime.estimate('cloud_film', frames, path='cloud')
-    return (s, f'[M] {text}') if s is not None else (frames / FALLBACK_FPS, f'[E] no measurements yet, assumed {FALLBACK_FPS:g} frames a second')
+def workers_per_job(flavor='cpu-upgrade'):
+    """how many chunks one job films at once: ops/engine.json cloud_workers_per_job, never more than the flavour's vCPUs"""
+    return max(1, min(int(settings().get('cloud_workers_per_job', 1)), VCPUS.get(flavor, 2)))
+
+
+def fps_of(workers):
+    """frames a second of one job with this many chunks at once (FPS_MEASURED; between or past the measured points the nearest lower one)"""
+    return FPS_MEASURED[max([w for w in FPS_MEASURED if w <= workers] or [1])]
+
+
+def fps_estimate(frames, longest=0, workers=1):
+    """-> (seconds of filming in one job, basis). A job cannot finish before its longest chunk has been filmed by one process."""
+    return max(frames / fps_of(workers), longest / fps_of(1)), f'[M] {fps_of(workers):g} frames a second a job with {workers} chunk(s) at once (cpu-upgrade benchmark, docs/PIPELINE.md)'
 
 
 def setup_minutes():
@@ -149,11 +225,11 @@ def setup_minutes():
     return (s / 60, '[M]') if s is not None else (SETUP_MIN, '[E]')
 
 
-def estimate(jobs, flavor='cpu-upgrade', price=None):
+def estimate(jobs, flavor='cpu-upgrade', price=None, workers=None):
     """-> (usd, minutes per job list, basis text)"""
-    price = price or PRICE[flavor]; mins = []; basis = ''; sm, tag = setup_minutes()
+    price = price or PRICE[flavor]; mins = []; basis = ''; sm, tag = setup_minutes(); workers = workers or workers_per_job(flavor)
     for j in jobs:
-        s, basis = fps_estimate(sum(c['n'] for c in j)); mins.append(sm + s / 60)
+        s, basis = fps_estimate(sum(c['n'] for c in j), max((c['n'] for c in j), default=0), min(workers, len(j) or 1)); mins.append(sm + s / 60)
     basis += f'; setup {sm:.1f} min {tag}'
     return round(sum(m * price for m in mins), 4), mins, basis
 
@@ -168,14 +244,46 @@ def settings():
     except (OSError, ValueError): return {}
 
 
-def guard(est, worst, jobs, tooling=False, spend_now=0.0):
-    """-> (ok, lines). The run limit is checked on the ESTIMATE (Albert, 21 Dec 2026: "Estimated cost"); the worst case is always printed."""
+_CAP = re.compile(r'on this video, up to \$(\d+(?:\.\d+)?)')
+
+
+def video_cap(video, base):
+    """-> (the video's budget in $, where it comes from): ops/engine.json video_budget_usd, or a higher figure Albert approved: a TICKED box of the video's status.md that says
+    "... on this video, up to $X" with his words, and the same words marked yes in memory/APPROVALS.md."""
+    import approve
+    cap, why = base, 'ops/engine.json video_budget_usd'
+    f = pathlib.Path(video) / 'status.md'
+    rows = [r for r in approve.ledger_rows() if r['video'] == pathlib.Path(video).name and r['yn'] == 'yes'] if f.exists() else []
+    for line in (f.read_text().splitlines() if f.exists() else []):
+        m = _CAP.search(line)
+        if not (m and line.lstrip().startswith('- [x]') and float(m.group(1)) > cap): continue
+        if any(not w.group(4) and any(approve.norm(r['words']) == approve.norm(w.group(5)) and m.group(1) in _CAP.findall(r['box']) for r in rows) for w in approve.FORM.finditer(line)):
+            cap, why = float(m.group(1)), 'the approval recorded on status.md'
+    return cap, why
+
+
+def video_guard(video, worst, spend_now=0.0):
+    """-> (ok, line): what sessions/costs.csv already logs for this video, plus open jobs of other worktrees, plus this run's worst case, against the video's budget (like paidjob jobs)"""
+    import clock, spend_guard
+    name = pathlib.Path(video).name; vs, _, vb, _ = spend_guard.logged(name, clock.today()); here = ROOT / 'sessions/costs.csv'; text = here.read_text() if here.exists() else ''
+    vs += sum(max(0.0, r['worst'] - (r['est'] if r['tag'] in text else 0.0)) for r in paidjob.records() if r['video'] == name and not r.get('actual_written'))
+    cap, why = video_cap(video, vb)
+    if vs + spend_now + worst > cap + 1e-9: return False, f'REFUSED: ${vs + spend_now:.2f} already logged for video {name} plus this worst case ${worst:.2f} would pass its ${cap:.2f} video budget ({why}); ask Albert'
+    return True, f'video {name}: ${vs:.2f} of ${cap:.2f} logged ({why})'
+
+
+def guard(est, worst, jobs, tooling=False, spend_now=0.0, video=None):
+    """-> (ok, lines). The run limit is checked on the ESTIMATE (Albert, 21 Dec 2026: "Estimated cost"); the worst case is always printed. A video's run is also held to the video budget."""
     s = settings(); limit = float(s.get('run_limit_usd', 3)); lines = [f'estimate ${est:.4f} over {jobs} job(s); worst case ${worst:.4f}; run limit ${limit:g} on the estimate']; ok = True
     if est > limit: ok = False; lines.append(f'REFUSED: the estimate ${est:.2f} is over the ${limit:g} run limit; split the run or ask Albert')
     try:
         import spend as _sp; month = float(s.get('month_budget_usd', 40)); sofar = _sp.spend(month=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m'))
         if sofar + spend_now + worst > month: ok = False; lines.append(f'REFUSED: this month ${sofar:.2f} + worst case ${worst:.2f} is past the ${month:g} month budget')
     except Exception as e: ok = False; lines.append(f'REFUSED: the month-budget check could not run ({type(e).__name__}); nothing is launched without it')
+    if video and not tooling:      # tooling rows are never charged to a video; they have their own cap below
+        try: good, line = video_guard(video, worst, spend_now)
+        except Exception as e: good, line = False, f'REFUSED: the video-budget check could not run ({type(e).__name__}: {str(e)[:100]}); nothing is launched without it'
+        ok = ok and good; lines.append(line)
     if tooling:
         import tooling_spend
         if not tooling_spend.room(worst + spend_now): ok = False; lines.append(f'REFUSED: tooling ${tooling_spend.total():.2f} + worst case ${worst:.2f} is past the ${tooling_spend.CAP:g} cap')
@@ -222,34 +330,40 @@ KNOWN = ('SCHEDULING', 'RUNNING', 'COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
 
 
 def fetch_job(api, tag, k, work, jobs):
-    """download one job's tar and move each chunk with the right frame count into WORK/chunks. -> (ok count, problems, keys of chunks that came back wrong)"""
+    """take whatever job k has uploaded (cloud/<tag>/out_<k>/, one file a chunk) and move each chunk with the right frame count into WORK/chunks. A job that crashed late loses only the chunks it
+    never uploaded. -> (ok count, problems, keys of chunks that are not here or came back wrong). Raises when the hub cannot be asked or a download fails: the next fetch takes the rest."""
     import shutil, chunks
-    work = pathlib.Path(work); cache = work / 'chunks'; cache.mkdir(exist_ok=True)
-    p = throttled(api).hf_hub_download(REPO, f'cloud/{tag}/chunks_{k}.tar', repo_type='dataset', local_dir=str(work / '_cloud'))
-    tmp = work / f'_cloud/x{k}'; tmp.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(p) as t: t.extractall(tmp, filter='data')
-    if str(p).startswith(str(work / '_cloud')): pathlib.Path(p).unlink(missing_ok=True)      # the downloaded tar is not kept (review 2 row 8)
+    api = throttled(api); work = pathlib.Path(work); cache = work / 'chunks'; cache.mkdir(exist_ok=True); d = f'cloud/{tag}/out_{k}'; keys = [c['key'] for c in jobs[k]]
+    try: names = {f.path.rsplit('/', 1)[1] for f in api.list_repo_tree(REPO, path_in_repo=d, repo_type='dataset')}
+    except Exception as e:
+        if 'EntryNotFound' not in type(e).__name__: raise
+        names = set()
+    local = work / '_cloud'
+    def get(name): return pathlib.Path(api.hf_hub_download(REPO, f'{d}/{name}', repo_type='dataset', local_dir=str(local)))
+    def read(name):
+        if name not in names: return {}
+        f = get(name)
+        try: data = json.loads(f.read_text())
+        except (OSError, ValueError): data = {}
+        (local / f'{name[:-5]}_{k}.json').write_text(json.dumps(data)); return data
+    stopped = read('stop.json')
+    if stopped and not any(n.endswith('.mp4') for n in names): return 0, [f"job {k} stopped before filming: {stopped.get('reason')}"], keys
+    ej = read('env.json'); read('result.json'); pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text()); got = ej.get('playwright')
+    if not any(n.endswith('.mp4') for n in names): return 0, [f'job {k} uploaded no chunk'], keys
+    if got != pins['playwright']:      # the job's own record of what it ran must equal the pin, or its chunks are not cached (pass 2 N6)
+        return 0, [f"job {k} ran playwright {got or 'unknown (no env.json)'}, render_env.json pins {pins['playwright']}: its chunks were not cached"], keys
+    for key, want, same in (('ffmpeg', pins.get('ffmpeg_version'), lambda g, w: __import__('fingerprint').ffmpeg_token(g) == __import__('fingerprint').ffmpeg_token(w)), ('x264', pins.get('x264'), lambda g, w: g == w)):      # another ffmpeg / x264 gives other bits (review 5 row 6)
+        if want and not same(ej.get(key), want): return 0, [f'job {k} ran {key} {ej.get(key) or "unknown"}, render_env.json pins {want}: its chunks were not cached'], keys
     ok, bad, bad_keys = 0, [], []
-    pin = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())['playwright']
-    try: got = json.loads((tmp / 'out/env.json').read_text()).get('playwright')
-    except (OSError, ValueError): got = None
-    try: ej = json.loads((tmp / 'out/env.json').read_text())
-    except (OSError, ValueError): ej = {}
-    pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
-    for key, want, same in (('ffmpeg', pins.get('ffmpeg_version'), lambda g, w: __import__('fingerprint').ffmpeg_token(g) == __import__('fingerprint').ffmpeg_token(w)), ('x264', pins.get('x264'), lambda g, w: g == w)):      # the cloud's encoder is checked too: another ffmpeg / x264 gives other bits (review 5 row 6)
-        if got == pin and want and not same(ej.get(key), want):
-            shutil.rmtree(tmp, ignore_errors=True); keys = [c['key'] for c in jobs[k]]
-            return 0, [f'job {k} ran {key} {ej.get(key) or "unknown"}, render_env.json pins {want}: its chunks were not cached'], keys
-    if got != pin:      # the job's own record of what it ran must equal the pin, or its chunks are not cached (pass 2 N6)
-        shutil.rmtree(tmp, ignore_errors=True); keys = [c['key'] for c in jobs[k]]
-        return 0, [f'job {k} ran playwright {got or "unknown (no env.json)"}, render_env.json pins {pin}: its chunks were not cached'], keys
     for c in jobs[k]:
-        f = tmp / 'out' / f"{c['key']}.mp4"; have = chunks.nframes(f) if f.exists() else 0
-        if have != c['n']: bad.append(f"chunk {c['i']}: {have} frames, expected {c['n']}: not cached"); bad_keys.append(c['key']); continue
-        os.replace(f, cache / f"{c['key']}.mp4"); ok += 1
-    if (tmp / 'out/env.json').exists(): (work / f'_cloud/env_{k}.json').write_text((tmp / 'out/env.json').read_text())
-    if (tmp / 'out/result.json').exists(): (work / f'_cloud/result_{k}.json').write_text((tmp / 'out/result.json').read_text())
-    shutil.rmtree(tmp, ignore_errors=True)
+        name = f"{c['key']}.mp4"; final = cache / name
+        if final.exists(): ok += 1; continue      # taken by an earlier try of this fetch
+        have = 0
+        if name in names:
+            f = get(name); have = chunks.nframes(f)
+            if have == c['n']: os.replace(f, final); ok += 1; continue
+            f.unlink(missing_ok=True)
+        bad.append(f"chunk {c['i']}: {have} frames, expected {c['n']}: not cached"); bad_keys.append(c['key'])
     return ok, bad, bad_keys
 
 
@@ -310,7 +424,7 @@ def ensure_uploaded(api, work, rec, k):
     """the jobspec and job k's bundle are on the hub BEFORE job k is launched"""
     api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True); tag = rec['tag']
     if not rec.get('spec_up'):
-        api.upload_file(path_or_fileobj=json.dumps({'jobs': _spec(rec), 'commit': git('rev-parse', '--short', 'HEAD')}).encode(), path_in_repo=f'cloud/{tag}/jobspec.json', repo_id=REPO, repo_type='dataset')
+        api.upload_file(path_or_fileobj=json.dumps({'jobs': _spec(rec), 'commit': git('rev-parse', '--short', 'HEAD'), 'pins': job_pins(), 'apt_preferences': apt_preferences(), 'workers': rec.get('workers', 1), 'vcpus': VCPUS.get(rec['flavor'], 2)}).encode(), path_in_repo=f'cloud/{tag}/jobspec.json', repo_id=REPO, repo_type='dataset')
         rec['spec_up'] = True; save_run(work, rec)
     job = rec['jobs'][k]
     if not job.get('uploaded'):
@@ -341,7 +455,7 @@ def launch_jobs(api, work, rec):
             if not _refused(e): raise      # any other error may be a lost reply: the mark stays and a human looks
             job['launching'] = None; job['terminal'] = job['fetched'] = job['actual_written'] = job['abandoned'] = True; job['stage'] = 'NEVER_LAUNCHED'; job['chunk_status'] = {c['key']: 'abandoned' for c in job['chunks']}
             job['problems'] = [f'the hub refused to create job {k}: {str(e)[:200]}']
-            cost_row(f"{rec['tag']}_{k} ACTUAL (NEVER_LAUNCHED, $0: the hub refused the job at creation)", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
+            cost_row(f"{rec['tag']}_{k} ACTUAL (NEVER_LAUNCHED, $0: the hub refused the job at creation) [{rec['video']}]", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
             if not any(x.get('job_id') for x in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'refused'; rec['closed_at'] = now_utc()
             save_run(work, rec); raise LaunchRefused(f"the hub refused to create job {k} of run {rec['tag']} ({type(e).__name__}); no job exists and $0 was charged. {str(e)[:300]}")
         job['job_id'] = j.id; job['stage'] = 'SCHEDULING'; job['launched_at'] = now_utc(); save_run(work, rec); print('launched', k, j.id)
@@ -354,7 +468,7 @@ def _cached(work, c): return (pathlib.Path(work) / 'chunks' / f"{c['key']}.mp4")
 def _write_estimates(work, rec):
     if rec.get('est_rows'): return
     n = len(rec['jobs'])
-    for j in rec['jobs']: cost_row(f"{rec['tag']}_{j['k']} ESTIMATE (cloud render, {len(j['chunks'])} chunks, {rec['flavor']})", est=round(rec['estimate'] / n, 4), branch=rec['branch'], tooling=rec.get('tooling', False))
+    for j in rec['jobs']: cost_row(f"{rec['tag']}_{j['k']} ESTIMATE (cloud render, {len(j['chunks'])} chunks, {rec['flavor']}) [{rec['video']}]", est=round(rec['estimate'] / n, 4), branch=rec['branch'], tooling=rec.get('tooling', False))
     rec['est_rows'] = True; save_run(work, rec)
 
 
@@ -370,7 +484,7 @@ def _continue_launch(api, work, rec, launch=True):
         if len(keep) != len(job['chunks']): job['chunks'] = keep; job['uploaded'] = False; changed = True; job['label'] = hashlib.sha1((rec['video'] + ''.join(c['key'] for c in keep)).encode()).hexdigest()[:12]      # the label follows the chunks the job will film (review 4 row 9)
         if not keep:
             job['terminal'] = job['fetched'] = job['actual_written'] = True; job['stage'] = 'NOT_NEEDED'; job['chunk_status'] = {}
-            cost_row(f"{tag}_{job['k']} ACTUAL (NOT_NEEDED: its chunks were filmed already, never launched)", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
+            cost_row(f"{tag}_{job['k']} ACTUAL (NOT_NEEDED: its chunks were filmed already, never launched) [{rec['video']}]", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
     if changed: rec['spec_up'] = False
     if not any(not j.get('job_id') and not j['terminal'] for j in rec['jobs']) and not any(j.get('job_id') for j in rec['jobs']):
         rec['state'] = 'closed'; rec['closed_reason'] = 'nothing-to-film'; rec['closed_at'] = now_utc(); save_run(work, rec); print(f'run {tag}: every chunk is cached now; closed, nothing launched, nothing to pay'); return 0
@@ -379,7 +493,7 @@ def _continue_launch(api, work, rec, launch=True):
     if todo_jobs:
         worst = round(sum(rec['timeouts'][j['k']] / 60 * rec['price'] for j in todo_jobs) * ATTEMPTS, 4)
         share = rec['estimate'] / len(rec['jobs'])      # one ESTIMATE row a job; a launched job's row stays in the month, a NOT_NEEDED job's was replaced by its $0 ACTUAL: only the jobs launched now come out (review 2 row 4)
-        ok, lines = guard(share * len(todo_jobs), worst, len(todo_jobs), rec.get('tooling', False), spend_now=-share * len(todo_jobs)); print('\n'.join(lines))
+        ok, lines = guard(share * len(todo_jobs), worst, len(todo_jobs), rec.get('tooling', False), spend_now=-share * len(todo_jobs), video=rec.get('video_dir') or ROOT / 'content' / rec['video']); print('\n'.join(lines))
         if not ok: print(f'nothing was launched; run {tag} stays as it is: abandon it or fix the cause'); return 2
     print(f"continuing the launch of run {tag} (a crash left it half launched); jobs that already exist are adopted"); launch_jobs(api, work, rec)
     if all(j['terminal'] and j['fetched'] for j in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'nothing-to-film'; rec['closed_at'] = now_utc(); save_run(work, rec); return 0
@@ -401,17 +515,17 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     if blocked:
         print(f"{len(blocked)} chunk(s) failed twice in the cloud for the same reason and are not sent again (chunks {sorted(c['i'] for c in pool if c['key'] in blocked)}); to try again after fixing the cause, delete {work}/cloud_failures.json")
     if not film: return 1 if blocked else 0
-    n = min(n, int(settings().get('cloud_jobs_max', 8))); jobs = split(film, n); price = price_of(flavor, api); est, mins, basis = estimate(jobs, flavor, price); tos = timeouts(mins)
+    n = min(n, int(settings().get('cloud_jobs_max', 8))); jobs = split(film, n); price = price_of(flavor, api); workers = workers_per_job(flavor); est, mins, basis = estimate(jobs, flavor, price, workers); tos = timeouts(mins)
     if timeout: tos = [min(t, int(timeout)) for t in tos]
     worst = round(sum(t / 60 * price for t in tos) * ATTEMPTS, 4)
     print(f'{len(film)} chunks over {len(jobs)} job(s); basis {basis}')
-    ok, lines = guard(est, worst, len(jobs), tooling); print('\n'.join(lines))
+    ok, lines = guard(est, worst, len(jobs), tooling, video=video); print('\n'.join(lines))
     if not ok: return 2
     import jobids; tag = jobids.new_tag(video.name[11:] or video.name, 'film')
     if rec:      # the closed record goes to the history
         hf = pathlib.Path(work) / HISTORY; hist = json.loads(hf.read_text()) if hf.exists() else []
         if rec.get('tag') not in [h.get('tag') for h in hist]: hist.append(rec); _atomic(hf, json.dumps(hist))      # not twice after a crash (review 1 row 11)
-    rec = dict(tag=tag, state='open', phase='launching', video=video.name, tooling=bool(tooling), branch=branch_of(video), flavor=flavor, price=price, estimate=est, worst=worst, timeouts=tos, created=now_utc(),
+    rec = dict(tag=tag, state='open', phase='launching', video=video.name, video_dir=str(video), workers=workers, tooling=bool(tooling), branch=branch_of(video), flavor=flavor, price=price, estimate=est, worst=worst, timeouts=tos, created=now_utc(),
                rerun_command=f'python3 pipeline/render/engine/render_video.py {video} {work} --chunks --path cloud',
                jobs=[dict(k=k, label=hashlib.sha1((video.name + ''.join(c['key'] for c in j)).encode()).hexdigest()[:12], chunks=[dict(c) for c in j], job_id=None, stage=None, uploaded=False, launching=None,
                           terminal=False, fetched=False, actual_written=False, minutes=None, noted=False, chunk_status={}, problems=[]) for k, j in enumerate(jobs)])
@@ -453,7 +567,7 @@ def _actual(api, work, rec, job):
         try: mins = running_minutes(api.inspect_job(job_id=job['job_id']))
         except Exception: mins = None
     usd = round((mins if mins is not None else rec['timeouts'][job['k']] / 60 * ATTEMPTS) * rec['price'], 4)      # unknown running time: charged at the worst case
-    cost_row(f"{rec['tag']}_{job['k']} ACTUAL ({job['stage']}, {mins} min, job {job.get('job_id')})", actual=usd, branch=rec.get('branch'), tooling=rec.get('tooling', False))
+    cost_row(f"{rec['tag']}_{job['k']} ACTUAL ({job['stage']}, {mins} min, job {job.get('job_id')}) [{rec['video']}]", actual=usd, branch=rec.get('branch'), tooling=rec.get('tooling', False))
     job['actual_written'] = True; job['provisional'] = False; job['minutes'] = mins; save_run(work, rec)
 
 
@@ -464,24 +578,30 @@ def fetch(api, work):
     for job in rec['jobs']:
         if not job['terminal'] or job['fetched']: continue
         _actual(api, work, rec, job)
-        if job['stage'] != 'COMPLETED':
-            by_us = bool(job.get('abandoned')) or job['stage'] in ('NEVER_LAUNCHED', 'UNSEEN_LAUNCH', 'NOT_NEEDED')      # a human's abandon is not a chunk failure (review 1 row 4)
-            job['chunk_status'] = {c['key']: ('abandoned' if by_us else 'failed') for c in job['chunks']}; job['problems'] = [f"job {job['job_id']} ended {job['stage']}"]
-            if not job['noted'] and not by_us:
-                for c in job['chunks']: note_failure(work, c['key'], 'job-' + job['stage'])
+        ran = bool(job.get('job_id')) and job['stage'] not in ('NEVER_LAUNCHED', 'UNSEEN_LAUNCH', 'NOT_NEEDED'); completed = job['stage'] == 'COMPLETED'; probs, bad_keys = [], []
+        if ran or completed:
+            try: ok, probs, bad_keys = fetch_job(api, rec['tag'], job['k'], work, _spec(rec))
+            except Exception as e:
+                job['fetch_fails'] = job.get('fetch_fails', 0) + 1
+                job['problems'] = [f"fetch of job {job['job_id']} failed ({type(e).__name__}: {str(e)[:100]}); the next fetch tries again"]; save_run(work, rec); print(job['problems'][0]); continue
+        cached = {c['key'] for c in job['chunks'] if _cached(work, c)}
+        env_bad = any('render_env.json pins' in m for m in probs)
+        if completed:
+            job['problems'] = probs; job['chunk_status'] = {c['key']: ('ok' if c['key'] in cached else 'bad') for c in job['chunks']}
+            if bad_keys and not job['noted']:
+                for key in bad_keys: note_failure(work, key, 'env' if env_bad else 'frames')
                 job['noted'] = True
-            job['fetched'] = True; save_run(work, rec); print(job['problems'][0]); continue
-        try: ok, probs, bad_keys = fetch_job(api, rec['tag'], job['k'], work, _spec(rec))
-        except Exception as e:
-            job['fetch_fails'] = job.get('fetch_fails', 0) + 1
-            job['problems'] = [f"fetch of job {job['job_id']} failed ({type(e).__name__}: {str(e)[:100]}); the next fetch tries again"]; save_run(work, rec); print(job['problems'][0]); continue
-        job['problems'] = probs; job['chunk_status'] = {c['key']: ('ok' if (pathlib.Path(work) / 'chunks' / f"{c['key']}.mp4").exists() else 'bad') for c in job['chunks']}
-        if bad_keys and not job['noted']:
-            reason = 'env' if any('render_env.json pins' in m for m in probs) else 'frames'
-            for key in bad_keys: note_failure(work, key, reason)
-            job['noted'] = True
+            for m in probs: print(m)
+        else:
+            by_us = bool(job.get('abandoned')) or job['stage'] in ('NEVER_LAUNCHED', 'UNSEEN_LAUNCH', 'NOT_NEEDED')      # a human's abandon is not a chunk failure (review 1 row 4)
+            job['chunk_status'] = {c['key']: ('ok' if c['key'] in cached else 'abandoned' if by_us else 'failed') for c in job['chunks']}
+            job['problems'] = [f"job {job['job_id']} ended {job['stage']}" + (f"; {len(cached)} of {len(job['chunks'])} chunks had been uploaded and are kept" if cached else '')] + [m for m in probs if 'render_env.json pins' in m]
+            if not job['noted'] and not by_us:
+                for c in job['chunks']:
+                    if c['key'] not in cached: note_failure(work, c['key'], 'env' if env_bad else 'job-' + job['stage'])
+                job['noted'] = True
+            for m in job['problems']: print(m)
         job['fetched'] = True; save_run(work, rec)
-        for m in probs: print(m)
     if all(j['fetched'] for j in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'done'; rec['closed_at'] = now_utc(); save_run(work, rec); return True
     return False
 
@@ -512,7 +632,7 @@ def _charge_worst(rec, job, why, provisional=False):
     """an ACTUAL row at the job's worst case, once. provisional: the real cost replaces it when the job is next seen terminal (_actual)"""
     if job['actual_written']: return
     job['provisional'] = provisional
-    cost_row(f"{rec['tag']}_{job['k']} ACTUAL ({why}, charged at the worst case, job {job.get('job_id')})", actual=_worst_of(rec, job), branch=rec.get('branch'), tooling=rec.get('tooling', False)); job['actual_written'] = True
+    cost_row(f"{rec['tag']}_{job['k']} ACTUAL ({why}, charged at the worst case, job {job.get('job_id')}) [{rec['video']}]", actual=_worst_of(rec, job), branch=rec.get('branch'), tooling=rec.get('tooling', False)); job['actual_written'] = True
 
 
 def abandon(api, work, tag):
@@ -531,7 +651,7 @@ def abandon(api, work, tag):
             if job['terminal']: continue
             job['terminal'] = True; job['abandoned'] = True
             if job.get('launching'): job['stage'] = 'UNSEEN_LAUNCH'; _charge_worst(rec, job, 'a launch was started and no job is listed: it may exist')
-            else: job['stage'] = 'NEVER_LAUNCHED'; job['actual_written'] = True; cost_row(f"{tag}_{job['k']} ACTUAL (NEVER_LAUNCHED, $0)", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
+            else: job['stage'] = 'NEVER_LAUNCHED'; job['actual_written'] = True; cost_row(f"{tag}_{job['k']} ACTUAL (NEVER_LAUNCHED, $0) [{rec['video']}]", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
             continue
         if job['terminal']: continue
         if job.get('unseen'): _charge_worst(rec, job, 'found by label, never tracked')

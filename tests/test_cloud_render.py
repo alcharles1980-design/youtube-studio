@@ -1,7 +1,7 @@
 """cloud_render.py v2 (minimal, one run record) with a fake Hugging Face API (PILOT_LESSONS 208): only the needed pictures are sent, the intent and an ESTIMATE row are written BEFORE launch, no second start while a record is open,
 wait never launches, fetch verifies, abandon is the only way out of an unknown stage, nothing relaunches by itself, a chunk that failed twice for the same reason is refused.
 Run: python3 tests/test_cloud_render.py"""
-import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
+import contextlib, io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
 import atexit, shutil
 _BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # every temp folder of this test is under one folder that goes when it ends (a full states run made 25 GB; review 1 row 13: unique per run)
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders (and no temp folder is left outside _BASE)
@@ -36,6 +36,8 @@ def make_page(n_paras=4):
 def mp4(path, frames):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=red:s=64x64:r=30', '-frames:v', str(frames), '-pix_fmt', 'yuv420p', str(path)], check=True)
 
+HUB = {}      # the folder of what 'the job uploaded' (make_tar), while _hf is in force
+
 class Job:
     def __init__(self, i, stage='COMPLETED', secs=120): self.id = i; self.status = types.SimpleNamespace(stage=stage); self.durations = types.SimpleNamespace(running_secs=secs); self.labels = {}
 
@@ -55,6 +57,8 @@ class FakeApi:
         return out
     def inspect_job(self, *, job_id): return Job(job_id, 'CANCELED' if job_id in self.canceled_ids else self.stage)
     def fetch_job_logs(self, **k): return ['boom']
+    def list_repo_tree(self, repo, path_in_repo=None, repo_type=None):
+        d = HUB.get('dir'); return [types.SimpleNamespace(path=f'{path_in_repo}/{n}') for n in (sorted(f.name for f in pathlib.Path(d).iterdir()) if d else (['env.json'] if self.stage == 'COMPLETED' else []))]      # no make_tar in force: the job did upload, and a test's download then fails or succeeds as it says
     def cancel_job(self, *, job_id): self.cancelled.append(job_id); self.canceled_ids.add(job_id)
 
 def make_tar(chunk_list, bad_keys=(), env='1.66.1', ffmpeg=None, x264=None):
@@ -62,9 +66,7 @@ def make_tar(chunk_list, bad_keys=(), env='1.66.1', ffmpeg=None, x264=None):
     for c in chunk_list: mp4(d / 'out' / f"{c['key']}.mp4", c['n'] - 5 if c['key'] in bad_keys else c['n'])
     pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
     if env: (d / 'out/env.json').write_text(json.dumps({'playwright': env, 'ffmpeg': ffmpeg or pins['ffmpeg_version'] + ' Copyright (c) 2000-2023 the FFmpeg developers', 'x264': x264 or pins['x264']}))
-    tf = d / 'c.tar'
-    with tarfile.open(tf, 'w') as t: t.add(d / 'out', arcname='out')
-    return str(tf)
+    return str(d / 'out')      # the hub folder cloud/<tag>/out_<k>: one file a chunk, env.json beside them
 
 class Patched:
     """set module attributes for one test and always put them back (a stub must not leak into the next test)"""
@@ -72,13 +74,16 @@ class Patched:
     def __enter__(self): self.old = [(o, n, getattr(o, n)) for o, n, _ in self.pairs]; [setattr(o, n, v) for o, n, v in self.pairs]
     def __exit__(self, *a): [setattr(o, n, v) for o, n, v in self.old]
 
-def fake_download(tmp_files):
+@contextlib.contextmanager
+def _hf(out):
+    """the hub holds what make_tar made: list_repo_tree names its files and a download hands back a copy under local_dir, as the hub client does"""
+    import huggingface_hub
     def dl(repo, path, repo_type=None, local_dir=None):
-        return tmp_files[path]
-    return dl
-
-
-def _hf(tf): import huggingface_hub; return Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: tf))
+        f = pathlib.Path(local_dir) / path; f.parent.mkdir(parents=True, exist_ok=True); shutil.copy(pathlib.Path(out) / path.rsplit('/', 1)[1], f); return str(f)
+    HUB['dir'] = out
+    try:
+        with Patched((huggingface_hub, 'hf_hub_download', dl)): yield dl
+    finally: HUB.pop('dir', None)
 
 def test_bundle_holds_only_what_the_jobs_chunks_load():
     w, v = make_page(); plan = chunks.chunk_plan(w / 'page.html'); t = pathlib.Path(tempfile.mkdtemp()) / 'b.tar'
@@ -158,12 +163,13 @@ def test_failed_job_closes_lists_and_never_films_locally_or_relaunches():
 
 def test_fetch_failure_stays_open_and_retries_without_a_second_actual_row():
     ROWS.clear(); w, v = make_page(); api = FakeApi('COMPLETED'); _start(w, v, api, n=1); tf = make_tar(_rec(w)['jobs'][0]['chunks']); calls = [0]
-    def dl(*a, **k):
-        calls[0] += 1
-        if calls[0] == 1: raise OSError('network')
-        return tf
     import huggingface_hub
-    with Patched((huggingface_hub, 'hf_hub_download', dl)):
+    with _hf(tf) as good:
+        def dl(*a, **k):
+            calls[0] += 1
+            if calls[0] == 1: raise OSError('network')
+            return good(*a, **k)
+        huggingface_hub.hf_hub_download = dl
         rc1 = C.run(v, w, 1, None, 'cpu-upgrade', api=api); rec1 = _rec(w); rc2 = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
     assert rc1 == 3 and rec1['state'] == 'open' and rc2 == 0 and _rec(w)['state'] == 'closed'
     assert sum('ACTUAL' in r['what'] for r in ROWS) == 1 and len(api.launched) == 1

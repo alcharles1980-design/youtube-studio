@@ -1,0 +1,250 @@
+"""Hardening before the first full cloud render (22 Dec 2026): the video budget is checked, the job stops before filming on another ffmpeg / x264 (apt version pinned), chunks upload as each finishes with
+retries and the fetch takes whatever is there, workers are sized from the job's real CPU allowance and several chunks are filmed at once. The REAL job script (cloud_render.JOB_PY) runs here in a child
+process against a fake hub folder, a fake playwright and a fake shoot.py; nothing is launched.  Run: python3 tests/test_cloud_harden.py"""
+import contextlib, io, json, os, pathlib, shutil, subprocess, sys, tarfile, tempfile, types
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import test_cloud_render as T
+C, ROWS, FakeApi, Patched, ROOT = T.C, T.ROWS, T.FakeApi, T.Patched, T.ROOT
+PINS = T.PINS
+FFTOKEN = PINS['ffmpeg_version'].split()[2]
+
+FAKE_HUB = r'''
+import json, os, pathlib, shutil
+HUB = pathlib.Path(os.environ['FAKE_HUB'])
+def _log(**k): open(os.environ['FAKE_LOG'], 'a').write(json.dumps(k) + '\n')
+class EntryNotFoundError(Exception): pass
+class CommitOperationAdd:
+    def __init__(s, path_in_repo, path_or_fileobj): s.path_in_repo, s.path_or_fileobj = path_in_repo, path_or_fileobj
+def hf_hub_download(repo, path, repo_type=None, local_dir=None):
+    d = pathlib.Path(local_dir) / path; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(HUB / path, d); return str(d)
+class _F:
+    def __init__(s, p): s.path = p
+class HfApi:
+    def create_commit(s, repo_id, operations, commit_message, repo_type=None):
+        c = pathlib.Path(os.environ['FAKE_LOG'] + '.fails'); left = int(c.read_text()) if c.exists() else int(os.environ.get('FAKE_FAILS', 0))
+        if left > 0: c.write_text(str(left - 1)); _log(ev='commit-failed'); raise ConnectionError('429 too many requests')
+        for o in operations:
+            d = HUB / o.path_in_repo; d.parent.mkdir(parents=True, exist_ok=True)
+            d.write_bytes(o.path_or_fileobj) if isinstance(o.path_or_fileobj, bytes) else shutil.copy(o.path_or_fileobj, d)
+        _log(ev='commit', files=[o.path_in_repo.rsplit('/', 1)[1] for o in operations])
+    def upload_file(s, *, path_or_fileobj, path_in_repo, repo_id, repo_type=None):
+        s.create_commit(repo_id, [CommitOperationAdd(path_in_repo, path_or_fileobj)], 'up', repo_type)
+    def list_repo_tree(s, repo_id, path_in_repo=None, repo_type=None):
+        d = HUB / path_in_repo
+        if not d.is_dir(): raise EntryNotFoundError(path_in_repo)
+        return [_F(path_in_repo + '/' + f.name) for f in sorted(d.iterdir())]
+'''
+
+FAKE_PW = r'''
+import contextlib
+class _B:
+    version = '999.fake'
+    def close(s): pass
+@contextlib.contextmanager
+def sync_playwright():
+    class P:
+        class chromium:
+            @staticmethod
+            def launch(): return _B()
+    yield P
+'''
+
+# films z-a frames; FAIL_AT makes the chunk that starts at that frame crash; every start and end is logged
+FAKE_SHOOT = r'''
+import json, os, subprocess, sys, time
+a, z = int(sys.argv[4]), int(sys.argv[5])
+log = lambda **k: open(os.environ['FAKE_LOG'], 'a').write(json.dumps(k) + '\n')
+log(ev='film-start', a=a, t=time.time())
+time.sleep(float(os.environ.get('FAKE_SECONDS', 0.3)))
+if str(a) in os.environ.get('FAIL_AT', '').split(','): sys.exit(9)
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=red:s=64x64:r=30', '-frames:v', str(z - a), '-pix_fmt', 'yuv420p', sys.argv[2]], check=True)
+log(ev='film-end', a=a, t=time.time())
+'''
+
+RUNNER = r'''
+import importlib.metadata, json, os, subprocess, sys, time
+sys.path.insert(0, os.environ['FAKES'])
+real = subprocess.run
+def run(cmd, *a, **k):
+    text = cmd if isinstance(cmd, str) else ' '.join(map(str, cmd))
+    log = lambda **kw: open(os.environ['FAKE_LOG'], 'a').write(json.dumps(kw) + '\n')
+    if '-m pip' in text: return subprocess.CompletedProcess(cmd, 0, '', '')
+    if 'apt-get' in text: log(ev='apt', cmd=text); return subprocess.CompletedProcess(cmd, 0, '', '')
+    if text == 'ffmpeg -version': return subprocess.CompletedProcess(cmd, 0, 'ffmpeg version %s Copyright\n' % os.environ['FAKE_FFMPEG'], '')
+    if text.endswith('-f h264 -'): return subprocess.CompletedProcess(cmd, 0, b'..x264 - core ' + os.environ['FAKE_X264'].encode() + b' H.264', b'')
+    return real(cmd, *a, **k)
+subprocess.run = run
+ver = importlib.metadata.version
+importlib.metadata.version = lambda n: os.environ['FAKE_PLAYWRIGHT'] if n == 'playwright' else ver(n)
+_sleep = time.sleep
+time.sleep = lambda s: _sleep(min(s, 0.05))
+import cloud_job
+'''
+
+
+class Job:
+    """one job's world: a fake hub folder holding jobspec.json and work_0.tar, and a log of what the job script did"""
+    def __init__(s, chunks_, workers=1, vcpus=8, spec_extra=None):
+        d = s.d = pathlib.Path(tempfile.mkdtemp()); s.chunks = chunks_
+        for n in ('fakes/playwright', 'hub/cloud/T', 'src/work', 'job'): (d / n).mkdir(parents=True)
+        (d / 'fakes/huggingface_hub.py').write_text(FAKE_HUB); (d / 'fakes/playwright/__init__.py').write_text(''); (d / 'fakes/playwright/sync_api.py').write_text(FAKE_PW)
+        (d / 'fakes/cloud_job.py').write_text(C.JOB_PY); (d / 'runner.py').write_text(RUNNER)
+        (d / 'src/work/shoot.py').write_text(FAKE_SHOOT); (d / 'src/work/page.html').write_text('page')
+        with tarfile.open(d / 'hub/cloud/T/work_0.tar', 'w') as t: t.add(d / 'src/work', arcname='work')
+        spec = dict(jobs=[chunks_], commit='x', workers=workers, vcpus=vcpus, pins=C.job_pins() if hasattr(C, 'job_pins') else {}, apt_preferences=C.apt_preferences() if hasattr(C, 'job_pins') else ''); spec.update(spec_extra or {})
+        (d / 'hub/cloud/T/jobspec.json').write_text(json.dumps(spec))
+
+    def run(s, cpu_max='800000 100000', **env):
+        d = s.d; (d / 'cpu.max').write_text(cpu_max)
+        e = dict(os.environ, FAKES=str(d / 'fakes'), FAKE_HUB=str(d / 'hub'), FAKE_LOG=str(d / 'log'), FAKE_FFMPEG=FFTOKEN, FAKE_X264=PINS['x264'][5:], FAKE_PLAYWRIGHT=PINS['playwright'],
+                 JOBK='0', TAG='T', REPO='r', YS_JOB_DIR=str(d / 'job'), YS_APT_DIR=str(d / 'job'), YS_CGROUP_CPU_MAX=str(d / 'cpu.max')); e.update({k: str(v) for k, v in env.items()})
+        r = subprocess.run([sys.executable, str(d / 'runner.py')], env=e, capture_output=True, text=True, timeout=120); s.out = r.stdout + r.stderr; return r.returncode
+
+    def log(s, ev=None):
+        f = s.d / 'log'; rows = [json.loads(l) for l in f.read_text().splitlines()] if f.exists() else []
+        return [r for r in rows if ev is None or r['ev'] == ev]
+
+    def hub(s):
+        o = s.d / 'hub/cloud/T/out_0'; return sorted(p.name for p in o.iterdir()) if o.is_dir() else []
+
+    def overlap(s):
+        ev = sorted([(r['t'], 1) for r in s.log('film-start')] + [(r['t'], -1) for r in s.log('film-end')]); n = top = 0
+        for _, x in ev: n += x; top = max(top, n)
+        return top
+
+
+def chunk(i, n=6): return dict(i=i, key=f'k{i}', a=i * 100, z=i * 100 + n, n=n)
+
+
+class HubDir:
+    """the local side of a finished Job: its hub folder answers list_repo_tree and hf_hub_download"""
+    def __init__(s, job): s.root = job.d / 'hub'
+    def list_repo_tree(s, repo, path_in_repo=None, repo_type=None):
+        d = s.root / path_in_repo.replace(path_in_repo.split('/')[1], 'T')
+        if not d.is_dir(): raise type('EntryNotFoundError', (Exception,), {})(path_in_repo)
+        return [types.SimpleNamespace(path=f'{path_in_repo}/{f.name}') for f in d.iterdir()]
+    def download(s, repo, path, repo_type=None, local_dir=None):
+        src = s.root / path.replace(path.split('/')[1], 'T'); d = pathlib.Path(local_dir) / path; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(src, d); return str(d)
+
+
+def fetch(job, work):
+    import huggingface_hub
+    h = HubDir(job)
+    with Patched((huggingface_hub, 'hf_hub_download', h.download)): return C.fetch_job(h, 'T', 0, work, [job.chunks])
+
+
+# ---------- 1: the per-video budget ----------
+def _video(tmp, cap_line=''):
+    v = tmp / 'content/2026-12-01-budget-fixture'; v.mkdir(parents=True); (v / 'status.md').write_text(cap_line); return v
+
+
+CAP_LINE = '- [x] **Albert** approves spend above $5 on this video, up to $8.50 for the rebuild **Albert (20 Dec 2026):** "yes you can spend more"\n'
+
+
+@contextlib.contextmanager
+def _logged(vs):
+    import spend_guard, paidjob, approve
+    with Patched((spend_guard, 'logged', lambda video, today: (vs, 0.0, 7.5, 40.0)), (paidjob, 'records', lambda: []),
+                 (approve, 'ledger_rows', lambda *a: [dict(date='20 Dec 2026', video='2026-12-01-budget-fixture', box='Albert approves spend above $5 on this video, up to $8.50 for', words='yes you can spend more', yn='yes', source='chat')])):
+        yield
+
+
+def test_1_the_video_budget_refuses_a_run_that_would_pass_it():
+    v = _video(pathlib.Path(tempfile.mkdtemp()))
+    with _logged(7.45): ok, lines = C.guard(0.05, 0.2, 2, video=v)
+    assert not ok and 'video' in ' '.join(lines) and '$7.50' in ' '.join(lines), lines
+    with _logged(7.0): ok, lines = C.guard(0.05, 0.2, 2, video=v)
+    assert ok, lines
+    with _logged(7.45): ok, lines = C.guard(0.05, 0.2, 2, tooling=True, video=v)
+    assert 'video budget' not in ' '.join(lines), 'tooling rows are never charged to a video'
+
+
+def test_1_the_recorded_higher_figure_on_status_md_counts_only_when_ticked_and_in_the_ledger():
+    d = pathlib.Path(tempfile.mkdtemp())
+    with _logged(8.0): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'a', CAP_LINE))
+    assert ok, lines
+    with _logged(8.4): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'b', CAP_LINE))
+    assert not ok and '$8.50' in ' '.join(lines), lines
+    for n, text in (('c', CAP_LINE.replace('[x]', '[ ]')), ('e', CAP_LINE.replace('(20 Dec 2026)', '(20 Dec 2026, no)')), ('f', CAP_LINE.replace('$8.50', '$80'))):
+        with _logged(8.0): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / n, text))
+        assert not ok, (n, lines)
+
+
+def test_1_a_start_over_the_video_budget_uploads_and_launches_nothing_and_rows_name_the_video():
+    w, v = T.make_page(); api = FakeApi('RUNNING')
+    with _logged(7.5), contextlib.redirect_stdout(io.StringIO()) as out: rc = C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api)
+    assert rc == 2 and not api.launched and not api.uploads and C.load_run(w) is None, (rc, out.getvalue())
+    ROWS.clear()
+    with _logged(0.0), contextlib.redirect_stdout(io.StringIO()): assert C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api) == 3
+    assert ROWS and all(v.name in r['what'] for r in ROWS), ('engine.video_spend counts a row that names the video folder', ROWS)
+
+
+# ---------- 2: the encoder is checked before filming ----------
+def test_2_another_ffmpeg_or_x264_stops_the_job_before_any_filming():
+    for env in (dict(FAKE_FFMPEG=FFTOKEN + '.1'), dict(FAKE_X264='165 r3200'), dict(FAKE_PLAYWRIGHT='1.63.0')):
+        j = Job([chunk(0), chunk(1)]); rc = j.run(**env)
+        assert rc != 0 and not j.log('film-start') and 'stop.json' in j.hub(), (env, rc, j.hub(), j.out[-600:])
+        w = pathlib.Path(tempfile.mkdtemp()); ok, probs, bad = fetch(j, w)
+        assert ok == 0 and set(bad) == {'k0', 'k1'} and 'render_env.json pins' in ' '.join(probs), (probs, bad)
+
+
+def test_2_the_apt_package_is_pinned_to_the_pinned_version():
+    j = Job([chunk(0)]); assert j.run() == 0, j.out[-800:]
+    cmd = j.log('apt')[0]['cmd']; assert f'ffmpeg=7:{FFTOKEN}' in cmd and 'Pin: version 7:' + FFTOKEN in C.apt_preferences(), cmd
+
+
+# ---------- 3: incremental upload, retries, partial fetch ----------
+def test_3_a_late_crash_loses_only_the_unfinished_chunk():
+    cs = [chunk(0, 12), chunk(1, 9), chunk(2, 6)]; j = Job(cs, workers=1); rc = j.run(FAIL_AT=200)      # longest first: chunk 2 is last
+    assert rc != 0 and {'k0.mp4', 'k1.mp4', 'env.json'} <= set(j.hub()) and 'k2.mp4' not in j.hub(), (rc, j.hub(), j.out[-800:])
+    w = pathlib.Path(tempfile.mkdtemp()); ok, probs, bad = fetch(j, w)
+    assert ok == 2 and bad == ['k2'] and sorted(p.name for p in (w / 'chunks').glob('*.mp4')) == ['k0.mp4', 'k1.mp4'], (ok, probs, bad)
+    assert not list((w / '_cloud').rglob('*.mp4')), 'no downloaded copy is left behind'
+    # the hub's second attempt films only what is not there
+    before = len(j.log('film-start')); assert j.run() == 0 and [r['a'] for r in j.log('film-start')[before:]] == [200], j.log('film-start')
+
+
+def test_3_chunks_are_uploaded_as_they_finish_and_a_failed_commit_is_retried():
+    j = Job([chunk(0), chunk(1), chunk(2)], workers=1); rc = j.run(FAKE_FAILS=2, FAKE_SECONDS=0.5, YS_COMMIT_GAP=0)
+    assert rc == 0 and len(j.log('commit-failed')) == 2 and {'k0.mp4', 'k1.mp4', 'k2.mp4', 'result.json'} <= set(j.hub()), (rc, j.hub(), j.out[-800:])
+    ev = [r['ev'] if r['ev'] != 'commit' else 'commit:' + ','.join(r['files']) for r in j.log() if r['ev'] in ('commit', 'film-start')]
+    first = next(i for i, e in enumerate(ev) if e.startswith('commit') and 'k0.mp4' in e); assert first < len(ev) - 1 - ev[::-1].index('film-start'), ('the first chunk is on the hub before the last one starts', ev)
+
+
+def test_3_an_errored_job_keeps_its_uploaded_chunks_and_notes_only_the_others():
+    w, v = T.make_page(); api = FakeApi('ERROR')
+    with _logged(0.0), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
+    cs = C.load_run(w)['jobs'][0]['chunks']; keys = [c['key'] for c in cs]
+    def partial(_api, tag, k, work, jobs):
+        (pathlib.Path(work) / 'chunks').mkdir(exist_ok=True); (pathlib.Path(work) / 'chunks' / f'{keys[0]}.mp4').write_bytes(b'x'); return 1, [], keys[1:]
+    with Patched((C, 'fetch_job', partial)), contextlib.redirect_stdout(io.StringIO()): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    r = C.load_run(w); st = r['jobs'][0]['chunk_status']
+    assert rc == 1 and st[keys[0]] == 'ok' and all(st[k] == 'failed' for k in keys[1:]), (rc, st)
+    assert sorted(json.loads(C.failures_file(w).read_text())) == sorted(keys[1:]), 'the chunk that arrived is not a failure'
+
+
+# ---------- 4 and 5: workers from the real allowance, several chunks at once ----------
+def test_4_workers_come_from_the_cgroup_allowance_not_the_host_cpus():
+    j = Job([chunk(i) for i in range(4)], workers=4, vcpus=8); assert j.run(cpu_max='200000 100000', FAKE_SECONDS=0.8) == 0, j.out[-800:]
+    assert j.overlap() == 2, j.log()
+    env = json.loads((j.d / 'hub/cloud/T/out_0/env.json').read_text()); assert env['cpus'] == 2 and env['workers'] == 2, env
+    j = Job([chunk(i) for i in range(4)], workers=4, vcpus=3); assert j.run(cpu_max='max 100000', FAKE_SECONDS=0.8) == 0 and j.overlap() == 3, ('no quota: the flavour vCPU', j.log())
+
+
+def test_5_n_chunks_are_filmed_at_once_and_engine_json_sets_n():
+    j = Job([chunk(i) for i in range(6)], workers=3); assert j.run(FAKE_SECONDS=0.8) == 0 and j.overlap() == 3, (j.overlap(), j.out[-500:])
+    w, v = T.make_page(6); api = FakeApi('RUNNING')
+    with _logged(0.0), Patched((C, 'settings', lambda: dict(cloud_workers_per_job=2, run_limit_usd=3, month_budget_usd=40))), contextlib.redirect_stdout(io.StringIO()):
+        C.run(v, w, 2, None, 'cpu-upgrade', wait=False, api=api)
+    spec = json.loads(next(b for p, b in api.uploads if p.endswith('jobspec.json')))
+    assert spec['workers'] == 2 and spec['vcpus'] == 8 and spec['pins']['apt'] == '7:' + FFTOKEN and spec['pins']['x264'] == PINS['x264'], spec
+    assert isinstance(json.loads((ROOT / 'ops/engine.json').read_text()).get('cloud_workers_per_job'), int)
+
+
+if __name__ == '__main__':
+    fails = []; tests = sorted((n, f) for n, f in globals().items() if n.startswith('test_') and callable(f))
+    for n, f in tests:
+        try: f()
+        except AssertionError as e: fails.append(f'{n}: {str(e)[:300]}')
+        except BaseException as e: fails.append(f'{n}: {type(e).__name__}: {str(e)[:300]}')
+    print('\n'.join(fails) if fails else f'cloud harden: all good ({len(tests)} tests)'); sys.exit(1 if fails else 0)

@@ -2,7 +2,7 @@
 Reviews: hf_phase1_review.md (H1), review2 (H2), review3 (H3), review4 (H4), review5 (H5), review6 (H6), hf_cloud_v2_review1.md (V1). Rows that are not about the cloud orchestrator (fonts, jq, rule ids, registry, status lines,
 depth plates) have their own tests elsewhere and are not repeated here; H3 rows H1/H2 and H5 row n2 are covered by tests/test_cloud_states.py. Nothing is launched for real: a fake hub, a virtual clock.
 Run: python3 tests/test_cloud_regressions.py"""
-import contextlib, io, json, os, pathlib, re, subprocess, sys, tempfile
+import contextlib, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile, types
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T
 C, ROWS, FakeApi, Patched = T.C, T.ROWS, T.FakeApi, T.Patched
@@ -76,8 +76,14 @@ def _burst(mutation=None):
     """8 jobs started and fetched through run() on a RAW api, every call (downloads too) logged at the hub. -> the most calls in any 60 s of the virtual clock, and the hub calls in all"""
     import huggingface_hub
     ROWS.clear(); CountingApi.LOG.clear(); w, v = T.make_page(8); api = CountingApi('COMPLETED'); pre = []
+    made = {}
+    def out(path):      # cloud/<tag>/out_<k>[/name] -> what job k uploaded
+        k = int(path.split('/')[2].split('_')[1]); made.setdefault(k, made.get(k) or T.make_tar(_rec(w)['jobs'][k]['chunks'])); return pathlib.Path(made[k])
+    def tree(repo, path_in_repo=None, repo_type=None):
+        CountingApi.LOG.append(T.VT[0]); return [types.SimpleNamespace(path=f'{path_in_repo}/{f.name}') for f in out(path_in_repo).iterdir()]
+    api.list_repo_tree = tree
     def dl(repo, path, repo_type=None, local_dir=None):
-        CountingApi.LOG.append(T.VT[0]); k = int(path.rsplit('_', 1)[1].split('.')[0]); return T.make_tar(_rec(w)['jobs'][k]['chunks'])
+        CountingApi.LOG.append(T.VT[0]); f = pathlib.Path(local_dir) / path; f.parent.mkdir(parents=True, exist_ok=True); shutil.copy(out(path) / path.rsplit('/', 1)[1], f); return str(f)
     pairs = [(huggingface_hub, 'hf_hub_download', dl)]
     if mutation == 'no_wrap': pairs.append((C, 'throttled', lambda a: a))
     if mutation == 'cap89': pairs.append((C, 'HUB_CALLS_PER_MIN', 89))
@@ -110,7 +116,7 @@ def test_V1_row2_a_half_launched_record_with_every_chunk_cached_launches_nothing
 def test_V1_row2_only_the_jobs_that_still_need_filming_are_launched_and_the_budget_is_checked_again():
     api = HubApi(); w, v, rec = _half_launched(api); _cache_all(w, rec['jobs'][1]['chunks'])
     seen = []
-    with Patched((C, 'guard', lambda est, worst, n, tooling=False, spend_now=0.0: (seen.append((est, worst, n, spend_now)), (False, ['REFUSED: test']))[1])):
+    with Patched((C, 'guard', lambda est, worst, n, tooling=False, spend_now=0.0, video=None: (seen.append((est, worst, n, spend_now)), (False, ['REFUSED: test']))[1])):
         assert C.run(v, w, 2, None, 'cpu-upgrade', api=api) == 2 and not api.launched, 'a refusing budget stops the continue before any launch'
     assert seen and seen[0][2] == 1 and abs(seen[0][3] + rec['estimate'] / 2) < 1e-9, seen      # one job left; its own ESTIMATE is taken out of the month
     assert C.run(v, w, 2, None, 'cpu-upgrade', api=api, wait=False) == 3 and len(api.launched) == 1
@@ -388,7 +394,7 @@ def test_H6_row10_and_V2_row4_the_continue_takes_out_only_the_estimate_of_the_jo
     api = HubApi(); w, v, rec = _half_launched(api, n=3); share = rec['estimate'] / 3; seen = []
     rec = _rec(w); rec['jobs'][0]['job_id'] = 'job-already'; rec['jobs'][0]['stage'] = 'RUNNING'; C.save_run(w, rec)      # job 0 exists: its ESTIMATE stays in the month
     _cache_all(w, rec['jobs'][1]['chunks'])      # job 1 is not needed: its ESTIMATE was replaced by a $0 ACTUAL, so it must not be taken off again
-    with Patched((C, 'guard', lambda est, worst, n, tooling=False, spend_now=0.0: (seen.append((n, spend_now)), (True, ['ok']))[1])), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 3, None, 'cpu-upgrade', api=api, wait=False)
+    with Patched((C, 'guard', lambda est, worst, n, tooling=False, spend_now=0.0, video=None: (seen.append((n, spend_now)), (True, ['ok']))[1])), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 3, None, 'cpu-upgrade', api=api, wait=False)
     assert len(seen) == 1 and seen[0][0] == 1 and abs(seen[0][1] + share) < 1e-9, (seen, share)
 
 
@@ -425,10 +431,8 @@ def test_V2_row8_a_failed_upload_leaves_no_temp_folder_and_a_download_leaves_no_
     assert sorted(p.name for p in base.iterdir()) == before, 'no empty folder and no bundle tar left in the temp folder'
     api.upload_file = real; api.stage = 'COMPLETED'; api.launched.clear()
     with contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api, wait=False)
-    r = _rec(w); tf = pathlib.Path(w / '_cloud' / 'cloud' / r['tag']); tf.mkdir(parents=True, exist_ok=True); tarp = T.make_tar(r['jobs'][0]['chunks']); dst = tf / 'chunks_0.tar'; import shutil; shutil.copy(tarp, dst)
-    import huggingface_hub
-    with Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: str(dst))), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
-    assert not dst.exists()
+    with T._hf(T.make_tar(_rec(w)['jobs'][0]['chunks'])), contextlib.redirect_stdout(io.StringIO()): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert not list((w / '_cloud').rglob('*.mp4')), 'no downloaded copy of a chunk is left behind'
 
 
 class LateApi(HubApi):
@@ -494,7 +498,13 @@ def _dl_burst(mutation=None):
     ROWS.clear(); w, v = T.make_page(8); api = HubApi(); dls = []
     with contextlib.redirect_stdout(io.StringIO()): _start(w, v, api, n=8)
     T._vsleep(120); api.stage = 'COMPLETED'
-    def dl(*a, **k): dls.append(T.VT[0]); raise OSError('x')
+    pins = json.loads((T.ROOT / 'pipeline/render/engine/render_env.json').read_text())
+    keys = [f"{c['key']}.mp4" for j in _rec(w)['jobs'] for c in j['chunks']]
+    api.list_repo_tree = lambda repo, path_in_repo=None, repo_type=None: [types.SimpleNamespace(path=f'{path_in_repo}/{n}') for n in ['env.json', *keys]]
+    def dl(repo, path, repo_type=None, local_dir=None):      # the env record arrives, every chunk download fails
+        dls.append(T.VT[0])
+        if not path.endswith('env.json'): raise OSError('x')
+        f = pathlib.Path(local_dir) / path; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(playwright=pins['playwright'], ffmpeg=pins['ffmpeg_version'], x264=pins['x264']))); return str(f)
     pairs = [(huggingface_hub, 'hf_hub_download', dl)]
     if mutation == 'download_unwrapped': pairs.append((C.Throttled, 'hf_hub_download', lambda self, *a, **k: C._hf_download(*a, **k)))
     with Patched(*pairs), contextlib.redirect_stdout(io.StringIO()):
