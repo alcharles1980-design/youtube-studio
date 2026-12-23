@@ -145,3 +145,15 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-19 · approve.py ask refuses a rounds box that already carries any word of Albert's, so a second round-limit hit cannot be filed with the tool; the ask went into ops/asks.yaml by hand with stop: status-behind-the-work _(video/spacex-filings-story, claude-opus-5-5)_
 - 2026-12-19 · the viewer test reads no visuals: items drawn on screen but missing from the script's picture notes (or noted but never drawn) are invisible to it; keep notes and spec in step _(video/spacex-filings-story, claude-opus-5-5)_
 - 2026-12-19 · a pre-push failure printed only its last line through step_done; the full output is in a /tmp log named by the hook _(video/spacex-filings-story, claude-opus-5-5)_
+- 2026-12-19 · Drawn backgrounds kept the generator's paper margin and frame line; the body camera starts at zoom 1.0, so it showed for 20-25% of each drawn scene; 7 pictures rounds missed it (stills later in each step). border_check.py _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · A template change re-films every chunk (template hash in every key): land shared-engine fixes in one batch before the pre-film _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · contract_check refused a viewer test Albert had accepted while the engine allowed it (PL84, fixed) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pre-push lint: hand-off notes need a date on line 1 and 6 bold labels; agents wrote them without _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · plan_holds passed a hold the seam check caught: a tag drawn under a full-frame cover and a half-faded stamp do not count as new on screen _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Disk filled mid-render: old /tmp renders and stale chunks (PL86) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · A rounds word recorded on the wrong kind's box flipped his accept (PL87) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · pace_check gives different answers on file vs probe; slow stretches found only after render (PL88) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Screens without information and numbers without context passed 8 pictures rounds and 8 viewer rounds: no rule asked for them (PL89, PL90) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Pace target 15 let a slow video pass; NVIDIA is the bar (PL91) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Regenerating voice/lines.json in the folder voided a running viewer test (PL92) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Period drift between chapters (PL93) _(video/spacex-filings-story, unknown)_
