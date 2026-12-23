@@ -134,6 +134,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · the upscale is in pipeline/render/engine/paths.py and the depth layers in pipeline/imagery/depth_motion.py; a cache that places files and stamps before them needs no change to either _(ops/picture-cache, unknown)_
 - 2026-12-23 · a test docstring or comment that names a review finding like or is read by scripts/rules.py as a flaw id and lists that test as the check in channel/CURRENT_RULES.md _(ops/picture-cache, unknown)_
 - 2026-12-23 · a content-addressed cache needs its own entry layout in the key and an exact file-set check on read, or old entries are trusted after a layout change _(ops/picture-cache, unknown)_
+- 2026-12-23 · huggingface_hub 2.x raises LocalEntryNotFoundError, a subclass of EntryNotFoundError, when the network is down or times out: treat only RemoteEntryNotFoundError as a file that is not there, and make the test fake raise the real classes _(ops/picture-cache, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
