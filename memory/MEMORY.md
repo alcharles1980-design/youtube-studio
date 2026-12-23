@@ -121,6 +121,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · GitHub's runner has no numpy: modules a guard test imports must not need it at import time _(ops/paid-job-guard, unknown)_
 - 2026-12-22 · Flipping a config default that was read by every render mode would have refused --stills, --opening and drafts: apply a default only to the mode it is for, and refuse --path=x so an unread flag cannot send paid jobs _(ops/cloud-on, unknown)_
 - 2026-12-23 · A default chosen only under one flag (--chunks) left the plain full render filming locally; test every argv form that reaches the expensive path _(ops/cloud-on, unknown)_
+- 2026-12-22 · The workspace restarts and kills long local jobs: run heavy checks of a pushed commit with pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md) _(ops/cloud-checks, unknown)_
+- 2026-12-22 · A cloud job that runs repo code takes HF_TOKEN out of the environment first; only the media fetch and the upload get it _(ops/cloud-checks, unknown)_
 - 2026-12-22 · auto-merge without a required check merges at once: ship enables it only when main requires the gate job _(ops/fast-ship, unknown)_
 - 2026-12-22 · branch protection refuses a bot that pushes to main (archive-session): grep workflows for git push before protecting a branch _(ops/fast-ship, unknown)_
 - 2026-12-23 · auto-merge stays on across later pushes and step_done.sh pushes after every agent step: whatever arms it must disarm on every exit and block other pushes while armed _(ops/fast-ship, unknown)_

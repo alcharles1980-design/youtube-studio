@@ -138,7 +138,7 @@ with tempfile.TemporaryDirectory() as t:
     shutil.copy(ROOT / 'tests/check_repo.py', c / 'tests/check_repo.py')
     (c / 'content/zz-scratch').mkdir(); (c / 'content/zz-scratch/note.md').write_text('x')      # content/zz-*/ is git-ignored
     with open(c / 'channel/CHECKLIST.md', 'a') as fh: fh.write('\nsee `content/zz-scratch/note.md`\n')
-    r = subprocess.run([sys.executable, 'tests/check_repo.py', '--no-tests'], cwd=c, capture_output=True, text=True, timeout=110)
+    r = subprocess.run([sys.executable, 'tests/check_repo.py', '--no-tests'], cwd=c, capture_output=True, text=True, timeout=600)      # a hang guard only: the lints alone take 110 to 135 s on 2 cores and on the cloud job
     expect('missing file named in channel/CHECKLIST.md: content/zz-scratch/note.md' in r.stdout + r.stderr, f'check_repo must call a path that only exists as an ignored local file dead: {(r.stdout + r.stderr)[-400:]}')
 
 if __name__ == '__main__':

@@ -4,6 +4,7 @@ import os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIGHT = {'.claude/skills/capital-unwrapped-brand/scripts/voice.py': 'audio only: one wav to mp3',
          'pipeline/audio/sfx.py': 'audio only',
+         'pipeline/cloudjobs/run_check.py': 'runs only inside the Hugging Face job container, never on this machine',
          'pipeline/qa/listen_check.py': 'audio only',
          'pipeline/qa/seam_stills.py': 'single frames',
          'pipeline/render/engine/fingerprint.py': 'ffmpeg -version'}
