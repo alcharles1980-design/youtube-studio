@@ -48,6 +48,7 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - The token is a job secret. It is removed from the environment before repo code runs; only the media fetch and the upload get it. Repo code runs as root in the job and could still dig it out, so check only commits of our own branches (only commits on an `origin/` branch are accepted).
 
 ## Limits
+- A launch takes no heavy lock (Q12): nothing heavy runs on this machine, so a check can start while a render holds it. `tests/test_heavy_lock.py` `NO_LOCK_LAUNCHERS` names it, and stops excusing it if `cloud_checks.py` ever starts a browser, ffmpeg or tesseract.
 - A commit must be pushed first. Uncommitted work is not checked.
 - A dead or broken job is not retried by itself: read the message, then `--again`.
 - A pictures run is booked to the video, so it counts against the video budget; other checks are booked to `repo-checks`.
