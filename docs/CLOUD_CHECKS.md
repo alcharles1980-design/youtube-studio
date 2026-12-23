@@ -4,7 +4,7 @@ Albert, 22 Dec 2026: cloud first. The workspace (2 cores) restarts often and kil
 
 ## Commands
 ```
-python3 pipeline/cloud_checks.py suite                          the steps CI runs (list below)
+python3 pipeline/cloud_checks.py suite                          the steps CI runs, in --shards jobs side by side (default 6; 1 = one job)
 python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py    some test files
 python3 pipeline/cloud_checks.py pictures content/<folder>      media fetch, pictures pack, note / OCR / legibility checks
   --commit REF (default HEAD)   --wait S (default 480)   --again   --timeout S   --flavor F (default cpu-upgrade)
@@ -22,7 +22,15 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - What the runner image has preinstalled cannot be derived (`RUNNER_APT` and the node pin in `run_check.py`). When GitHub moves `ubuntu-latest`, update them; the run log's "Runner Image" group names the image.
 - Differences that remain: the kernel (Hugging Face's host, recorded in `result.json`), the runner image's other preinstalled programs and fonts, and the tree: CI tests a pull request's merge with main, this tests the branch head.
 - Time per test file is saved in `result.json` `durations`.
-- It is slower than GitHub: the first run on the copied machine took 60 min in the job (GitHub: 29 min). A step other than the repo check is cut at 25 min.
+- One job is slower than GitHub: 60 min in the job against 29 (23 Dec 2026). A step other than the repo check is cut at 25 min.
+
+## The suite in shards
+- Job 1 runs CI's other steps (hooks self-test, adapter check, skill lint, secret scan). `test_c9_clean_tree.py` and `test_cloud_states.py`, the two longest, get a job each. The other files are split by the seconds in the results already on this machine.
+- A shard runs `tests/check_repo.py` itself (its lints, loop and tree guard), with the other shards' files added to its skip list in memory (`SHARD_DRIVER`); so the lints run in every shard. The checkout is not changed.
+- PASS only if every job passed AND every `tests/test_*.py` of the commit ran in exactly one job, judged from what the jobs say they ran. A missing shard or file is NO VERDICT, never a pass. The merged result is `suite/result.json`.
+- The split is saved per commit (`suite-N.plan.json`), so running the same command again polls the same jobs.
+- One record, ESTIMATE row and ACTUAL row per job. The worst case of all jobs together must be under $0.50, checked before the first launch (6 jobs x 45 min: $0.14).
+- The longest single test file sets the floor (about 9 min plus setup); more shards do not go below it.
 - Python packages are whatever the requirements files resolve to that day.
 
 ## What happens
@@ -38,13 +46,13 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 
 ## Money and safety
 - Records, launch-once, adopt after a crash, ESTIMATE and ACTUAL rows, the money guard and the off switch (`ops/engine.json` `paid_jobs`, `YS_PAID_JOBS=off`) are `pipeline/paidjob.py`'s. `paidjob.py status | reconcile | abandon TAG` work on these runs.
-- cpu-upgrade is $0.03 an hour (the price is read from Hugging Face at launch; a built-in table is used if that list cannot be read). Every job has a timeout (suite 1.5 h, pictures 1 h, tests 20 min); a worst case above $0.50 is refused.
+- cpu-upgrade is $0.03 an hour (the price is read from Hugging Face at launch; a built-in table is used if that list cannot be read). Every job has a timeout (a shard 45 min, a one-job suite 1.5 h, pictures 1 h, tests 20 min); a worst case above $0.50 is refused.
 - The token is a job secret. It is removed from the environment before repo code runs; only the media fetch and the upload get it. Repo code runs as root in the job and could still dig it out, so check only commits of our own branches (only commits on an `origin/` branch are accepted).
 
 ## Limits
 - A commit must be pushed first. Uncommitted work is not checked.
 - A dead or broken job is not retried by itself: read the message, then `--again`.
 - A pictures run is booked to the video, so it counts against the video budget; other checks are booked to `repo-checks`.
-- The ESTIMATE and ACTUAL rows change `sessions/costs.csv` (tracked): commit them.
+- The ESTIMATE and ACTUAL rows change `sessions/costs.csv` (tracked): run `python3 scripts/engine.py board --write` (the board shows the month's spend) and commit both, or the next repo check fails on a stale board.
 - Python in the job is the image's (suite and tests 3.14 as CI, pictures 3.12), not the workspace's 3.13. Python packages are not version-pinned beyond the requirements files.
 - `scripts/ship.sh` does not use this yet.

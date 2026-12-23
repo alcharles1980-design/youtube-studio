@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """cloud_checks.py: run a heavy check of one PUSHED commit on a Hugging Face CPU job and bring the verdict back (docs/CLOUD_CHECKS.md; Albert, 22 Dec 2026: cloud first).
 
-  python3 pipeline/cloud_checks.py suite                         python3 tests/check_repo.py (the full repo check)
+  python3 pipeline/cloud_checks.py suite                         everything CI runs, split over --shards jobs side by side (default 6; 1 = one job)
   python3 pipeline/cloud_checks.py tests tests/a.py tests/b.py   those test files
   python3 pipeline/cloud_checks.py pictures content/<folder>     media fetch, pictures pack, note / OCR / legibility checks
   options: --commit REF (default HEAD)  --wait S (poll up to S seconds, default 480)  --again (pay for it again on purpose)  --timeout S  --flavor F
@@ -26,8 +26,12 @@ KIND = 'check'
 REPO_VIDEO = 'repo-checks'      # the name the run record and cost rows use for a check that belongs to no video
 PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
 JOB_CAP_USD = 0.50
-TIMEOUT = {'suite': 5400, 'tests': 1200, 'pictures': 3600}
-EXPECTED_MIN = {'suite': 25, 'tests': 4, 'pictures': 20}      # only for the estimate on the ESTIMATE row
+TIMEOUT = {'suite': 5400, 'shard': 2700, 'tests': 1200, 'pictures': 3600}
+SHARDS = 6
+ALONE = ('tests/test_c9_clean_tree.py', 'tests/test_cloud_states.py')      # the two longest test files: a shard each
+DEFAULT_SECONDS = 6.0      # a file never timed
+OWN_TEST = 'python3 tests/check_repo.py'      # what a shard runs in place of scripts/repo_ci.sh
+EXPECTED_MIN = {'suite': 60, 'shard': 12, 'tests': 4, 'pictures': 20}      # only for the estimate on the ESTIMATE row
 POLL = 15
 
 
@@ -145,18 +149,10 @@ def cost_of(api, mode, flavor, timeout):
     return round(price * 60, 5), round(min(EXPECTED_MIN[mode] * price, worst), 4), worst
 
 
-def launch(api, o):
-    """-> (record, check name, sha): the job of this exact check, adopted if there is one, launched if not"""
-    sha, branch, url = pushed_commit(o.commit)
-    check, video, part = plan(o.mode, o.targets, sha)
-    timeout = o.timeout or TIMEOUT[o.mode]; price_h, est, _ = cost_of(api, o.mode, o.flavor, timeout)
-    source = (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
-    image = IMAGE if o.mode == 'pictures' else CI_IMAGE
-    if o.mode != 'pictures':
-        setup, steps = ci_plan(sha)
-        part = dict(part, user='runner', setup=setup, **({'steps': steps} if o.mode == 'suite' else {}))
-    key = paidjob.key_of(KIND, sha, check, part, image, source, BOOT)
-    spec = dict(part, mode=o.mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
+def launch_job(api, o, sha, video, check, spec_part, key_part, mode, image, source, price_h, est, timeout, branch, url):
+    """the job of this exact check: adopted if there is one, launched if not -> its record"""
+    key = paidjob.key_of(KIND, sha, check, key_part, image, source, BOOT)
+    spec = dict(spec_part, mode=mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
     what = f'{check} of commit {sha[:12]}'
     common = dict(kind=KIND, video=video, key=key, items=[f'{sha[:12]}:{check}'], flavor=o.flavor, price_h=price_h, timeout=timeout, est=est, what=what, fetches=True,
                   approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
@@ -169,7 +165,7 @@ def launch(api, o):
         if last and last['state'] == 'open': last = paidjob.resolve(api, last)
         if last and last.get('stage') != 'NEVER_LAUNCHED':
             running = last['state'] == 'open' and last['stage'] not in paidjob.TERMINAL
-            if running or not o.again: return last, check, sha
+            if running or not o.again: return last
         from huggingface_hub import get_token
         token = get_token()
         if not token: raise NoVerdict('no Hugging Face token on this machine')
@@ -179,7 +175,116 @@ def launch(api, o):
         if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
         rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)
         if not rec['adopted']: print(f"launched job {rec['job_id']} (run {rec['tag']}): {what}, {o.flavor}, timeout {timeout} s")
-        return rec, check, sha
+        return rec
+
+
+def job_source(): return (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
+
+
+def launch(api, o):
+    """-> (record, check name, sha): one job"""
+    sha, branch, url = pushed_commit(o.commit)
+    check, video, part = plan(o.mode, o.targets, sha)
+    timeout = o.timeout or TIMEOUT[o.mode]; price_h, est, _ = cost_of(api, o.mode, o.flavor, timeout)
+    image = IMAGE if o.mode == 'pictures' else CI_IMAGE
+    if o.mode != 'pictures':
+        setup, steps = ci_plan(sha)
+        part = dict(part, user='runner', setup=setup, **({'steps': steps} if o.mode == 'suite' else {}))
+    return launch_job(api, o, sha, video, check, part, part, o.mode, image, job_source(), price_h, est, timeout, branch, url), check, sha
+
+
+# ---------- the suite in shards ----------
+def files_at(sha):
+    """the test files tests/check_repo.py runs in a clean clone of the commit"""
+    return sorted(f for f in git('ls-tree', '--name-only', sha, 'tests/').stdout.split('\n') if re.fullmatch(r'tests/test_[^/]*\.py', f))
+
+
+def known_seconds():
+    """{test file: seconds} from the results fetched to this machine, the newest winning; it only balances the shards, never decides whether a file runs"""
+    got = {}
+    for p in sorted((ROOT / 'WORK/cloud_checks').glob('checks/*/*/result.json'), key=lambda p: p.stat().st_mtime):
+        try: got.update(json.loads(p.read_text()).get('durations') or {})
+        except (ValueError, OSError): pass
+    return got
+
+
+def shard_files(files, n, seconds):
+    """-> n lists. The first is empty (CI's other steps run there: hooks self-test, adapter, skill lint, secret scan); ALONE files one each; the rest longest first into the lightest."""
+    alone = [f for f in ALONE if f in files]
+    rest_bins = n - 1 - len(alone)
+    if rest_bins < 1: raise NoVerdict(f'--shards {n}: at least {len(alone) + 2} (one for CI\'s other steps, one for each of the longest files, one for the rest), or 1')
+    bins = [[] for _ in range(rest_bins)]; load = [0.0] * rest_bins
+    for f in sorted((f for f in files if f not in alone), key=lambda f: (-seconds.get(f, DEFAULT_SECONDS), f)):
+        i = min(range(rest_bins), key=lambda i: (load[i], i)); bins[i].append(f); load[i] += seconds.get(f, DEFAULT_SECONDS)
+    return [[]] + [[f] for f in alone] + bins
+
+
+def launch_shards(api, o, sha, branch, url):
+    """-> [(record, check name)]: one job a shard. The whole suite's worst case is checked before the first launch."""
+    setup, steps = ci_plan(sha)
+    own = git('show', f'{sha}:.agent-team.yaml').stdout
+    if not re.search(r'(?m)^test:\s*' + re.escape(OWN_TEST) + r'\s*(#.*)?$', own): raise NoVerdict(f'REFUSED: .agent-team.yaml "test" is not `{OWN_TEST}`, so a shard would not run what CI runs. Use --shards 1. Nothing was launched.')
+    other = [c for c in steps if not re.search(CHECK_REPO_STEP, c)]
+    if len(other) == len(steps): raise NoVerdict('REFUSED: validate.yml has no repo check step to split. Use --shards 1. Nothing was launched.')
+    files = files_at(sha)
+    saved = ROOT / 'WORK/cloud_checks/checks' / sha / f'suite-{o.shards}.plan.json'      # asked again, the same shards: new timings must not move a file between them
+    if saved.exists() and not o.again: bins = json.loads(saved.read_text())
+    else: bins = shard_files(files, o.shards, known_seconds())
+    timeout = o.timeout or TIMEOUT['shard']; price_h, est, worst = cost_of(api, 'shard', o.flavor, timeout)
+    if worst * len(bins) > JOB_CAP_USD: raise NoVerdict(f'REFUSED: worst case ${worst * len(bins):.2f} for {len(bins)} shards is over the ${JOB_CAP_USD:.2f} a check may cost. Nothing was launched.')
+    saved.parent.mkdir(parents=True, exist_ok=True); saved.write_text(json.dumps(bins))
+    print(f'suite of {sha[:12]}: {len(files)} test files in {len(bins)} jobs, worst case ${worst * len(bins):.2f}')
+    source = job_source(); out = []
+    for i, names in enumerate(bins, 1):
+        check = f'suite-{i}of{len(bins)}'
+        part = dict(user='runner', setup=setup, **({'steps': other} if i == 1 else {'files': names}))
+        key_part = dict(shard=check, setup=setup, steps=other)      # not the file list: the same shard of the same commit is the same job
+        out.append((launch_job(api, o, sha, REPO_VIDEO, check, part, key_part, 'suite' if i == 1 else 'shard', CI_IMAGE, source, price_h, est, timeout, branch, url), check))
+    return out
+
+
+def merge(files, results, n):
+    """-> fault lines: every shard reported, and every test file ran in exactly one (from what each job says it RAN, not from the plan)"""
+    faults = [f'no result from shard {i} of {n}' for i in range(1, n + 1) if f'suite-{i}of{n}' not in results]
+    seen = {}
+    for check, res in sorted(results.items()):
+        for f in res.get('durations') or {}: seen.setdefault(f, []).append(check)
+    faults += [f'{f} ran in NO shard' for f in files if f not in seen]
+    faults += [f'{f} ran in {len(s)} shards: {", ".join(s)}' for f, s in sorted(seen.items()) if len(s) > 1]
+    faults += [f'{f} ran but is not a test file of this commit' for f in sorted(set(seen) - set(files))]
+    if not files: faults.append('no test file found at all')
+    return faults
+
+
+def suite_in_shards(api, o):
+    """-> exit code"""
+    t0 = time.time()
+    sha, branch, url = pushed_commit(o.commit)
+    jobs = launch_shards(api, o, sha, branch, url); n = len(jobs); end = time.time() + o.wait
+    done = [(wait(api, rec, max(0, end - time.time())), rec, check) for rec, check in jobs]
+    running = [check for d, _, check in done if d is None]
+    if running:
+        print(f'STILL RUNNING: {len(running)} of {n} shards ({", ".join(running)}). Run the same command again; it does not launch another.'); return 3
+    results, folders, recs, broken = {}, {}, [], []
+    for d, _, check in done:
+        try: results[check], folders[check] = collect(api, d, check, sha)
+        except NoVerdict as e: broken.append(f'{check}: {e}')
+        recs.append(paidjob.find(tag=d['tag']) or d)
+    for d, _, check in done:
+        if check in results: report(results[check], paidjob.find(tag=d['tag']) or d, folders[check])
+    faults = broken + merge(files_at(sha), results, n)
+    ok = not faults and len(results) == n and all(r['ok'] for r in results.values())
+    failed = any(not r['ok'] and not r.get('error') for r in results.values())
+    cost = sum(r.get('actual_usd') or 0 for r in recs)
+    ran = {f: s for r in results.values() for f, s in (r.get('durations') or {}).items()}
+    top = sorted(results.items(), key=lambda kv: -kv[1]['seconds'])[:1]
+    whole = dict(commit=sha, check='suite', ok=ok, shards=n, durations=ran, faults=faults, cost_usd=round(cost, 4), slowest_job_seconds=top[0][1]['seconds'] if top else None)
+    f = ROOT / 'WORK/cloud_checks/checks' / sha / 'suite/result.json'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(whole, indent=1))
+    for x in faults: print('  ' + x)
+    verdict = 'PASS' if ok else 'FAIL' if failed else 'NO VERDICT (a shard gave none or the files do not add up; add --again)'
+    slow = f'; slowest job {top[0][0]} {top[0][1]["seconds"] / 60:.1f} min' if top else ''
+    print(f'SUITE {verdict}: commit {sha[:12]}, {len(ran)} of {len(files_at(sha))} test files in {n} jobs{slow}; this call took {(time.time() - t0) / 60:.1f} min; ${cost:.4f}')
+    return 0 if ok else 1 if failed else 2
 
 
 def wait(api, rec, seconds):
@@ -242,12 +347,15 @@ def main(argv, api=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('mode', choices=('suite', 'tests', 'pictures')); a.add_argument('targets', nargs='*')
     a.add_argument('--commit', default='HEAD'); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
-    a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade')
+    a.add_argument('--timeout', type=int, default=0); a.add_argument('--flavor', default='cpu-upgrade'); a.add_argument('--shards', type=int, default=SHARDS)
     o = a.parse_args(argv)
     try:
         if api is None:
             from huggingface_hub import HfApi
             api = HfApi()
+        if o.mode == 'suite' and o.shards != 1:
+            if o.targets: raise NoVerdict('suite takes no target')
+            return suite_in_shards(api, o)
         rec, check, sha = launch(api, o)
         done = wait(api, rec, o.wait)
         if done is None:

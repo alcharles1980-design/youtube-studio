@@ -2,7 +2,7 @@
 checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch), and uploads result.json + log.txt (+ the pictures pack) to the
 private dataset under checks/<commit>/<check>/. It exits 0 whenever result.json was uploaded (pass or fail is IN the file). The token is taken out of the environment before any
 repo code runs; only the media fetch and the upload get it. Env: SPEC (json), HF_TOKEN (secret)."""
-import json, os, pathlib, platform, re, signal, subprocess, sys, time
+import json, os, pathlib, platform, random, re, signal, subprocess, sys, time
 
 # suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
 RUNNER_APT = ['git', 'curl', 'wget', 'ca-certificates', 'sudo', 'python3-venv', 'python3-pip', 'gh', 'unzip', 'zip', 'xz-utils', 'file', 'rsync', 'procps', 'psmisc', 'tzdata', 'openssh-client', 'fontconfig', 'fonts-dejavu-core']
@@ -17,6 +17,15 @@ def _save():
     if out and want and os.path.realpath(getattr(m, '__file__', None) or '/') == os.path.realpath(want):
         with open(out, 'a') as fh: fh.writelines(f'{n} {d:.1f}\\n' for d, n in getattr(m, 'LAPS', []) if n.startswith('tests/'))
 atexit.register(_save)
+'''
+# one shard: tests/check_repo.py as it is (lints, its own loop and tree guard), with the files of other shards added to its SKIPPED list in memory; the checkout stays clean
+SHARD_DRIVER = '''import os, re, sys
+path = os.path.abspath(sys.argv[1]); mine = set(os.environ.pop('YS_SHARD_FILES').split())
+src, n = re.subn(r'(?m)^(SKIPPED = .*)$', lambda m: m.group(1) + '\\nSKIPPED += [t for t in TEST_FILES if t not in MINE_ and t not in SKIPPED]', open(path).read())
+if n != 1: sys.exit('shard driver: tests/check_repo.py has %d lines starting "SKIPPED = ", expected 1: the shard cannot be selected' % n)
+sys.argv = [path]; sys.path[0] = os.path.dirname(path)
+g = sys.modules['__main__'].__dict__; g.update(__file__=path, MINE_=mine)
+exec(compile(src, path, 'exec'), g)
 '''
 # pictures (not a CI step): the Playwright image
 APT = ['git', 'jq', 'ffmpeg', 'tesseract-ocr', 'wamerican']
@@ -137,6 +146,13 @@ def run_suite(run, repo, spec, work):
     run.step('gitleaks (secret scan)', [str(work / 'gitleaks'), 'git', '--no-banner', '--redact', '-v', f'--log-opts={rng}', '.'], repo, limit=TEST_LIMIT)
 
 
+def run_shard(run, repo, spec, work):
+    """this job's share of tests/check_repo.py: what scripts/repo_ci.sh does (ci_setup, then the check), for the files in spec['files'] only"""
+    for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
+    env = dict(run.env, YS_SHARD_FILES=' '.join(pathlib.PurePosixPath(f).name for f in spec['files']))
+    run.step(f"tests/check_repo.py, {len(spec['files'])} test files", ['python3', str(work / 'shard_driver.py'), 'tests/check_repo.py'], repo, env=env, failing=repo_failures)
+
+
 def durations(work):
     """-> {test file: seconds} from the check's own timing"""
     f = work / 'durations.txt'
@@ -187,6 +203,7 @@ def main():
             hub = str(work / 'hub'); ci_setup(run, spec, work, run.env)
             run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub'])      # for the upload only: not in the venv the checks use
             sys.path.append(hub)
+        if spec['mode'] == 'shard': (work / 'shard_driver.py').write_text(SHARD_DRIVER)
         run.must(['git', 'clone', '-q', spec['url'], str(repo)])
         run.must(['git', 'checkout', '-q', '-B', spec['branch'], spec['commit']], cwd=repo)
         if spec['mode'] == 'pictures':
@@ -196,6 +213,7 @@ def main():
         else:
             as_runner(run, spec, work)
             if spec['mode'] == 'suite': run_suite(run, repo, spec, work)
+            elif spec['mode'] == 'shard': run_shard(run, repo, spec, work)
             else:
                 for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
                 run_tests(run, repo, spec)
@@ -214,12 +232,12 @@ def upload(spec, work, token):
     from huggingface_hub import CommitOperationAdd, HfApi
     files = [work / 'result.json', work / 'log.txt'] + sorted(p for p in (work / 'pack').rglob('*') if p.is_file())
     ops = [CommitOperationAdd(path_in_repo=f"{spec['dir']}/{p.relative_to(work).as_posix()}", path_or_fileobj=str(p)) for p in files]
-    for n in range(3):
+    for n in range(8):      # shards of one suite commit to the same dataset at about the same time: the hub refuses all but one
         try:
             HfApi(token=token).create_commit(spec['dataset'], ops, repo_type='dataset', commit_message=f"{spec['dir']}: {spec['tag']}"); return
         except Exception:
-            if n == 2: raise
-            time.sleep(20)
+            if n == 7: raise
+            time.sleep(10 + random.random() * 20)
 
 
 if __name__ == '__main__': main()

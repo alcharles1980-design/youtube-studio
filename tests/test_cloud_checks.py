@@ -40,6 +40,10 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     s = json.loads(jobs[-1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)
     step = dict(name='tests/test_a.py', rc=0 if kind == 'pass' else 1, ok=kind == 'pass', seconds=1.0, failing=[] if kind == 'pass' else ['AssertionError: the planted failure'])
     res = dict(tag=s['tag'], key=s['key'], commit=s['commit'], check=s['check'], ok=kind == 'pass', error='RuntimeError: apt failed' if kind == 'setup' else None, steps=[] if kind == 'setup' else [step], missing=[], seconds=60.0, pack=['pack/map.md'])
+    ran = {f: 1.0 for f in s.get('files') or []} if s['mode'] == 'shard' else {}
+    if _word('lose', '') in ran: del ran[_word('lose', '')]
+    if s['mode'] == 'shard' and _word('twice', ''): ran[_word('twice', '')] = 1.0
+    res['durations'] = ran
     out.write_text(json.dumps(res) if name == 'result.json' else 'the log'); return str(out)
 def snapshot_download(repo, repo_type=None, local_dir=None, allow_patterns=(), **k):
     import fnmatch
@@ -157,7 +161,7 @@ def test_refuses_what_the_job_cannot_see():
     rc, out = R.run('tests', 'tests/../x.py'); expect(rc == 2 and not R.jobs(), 'a path outside tests/')
     git(R.r, 'add', '-A'); git(R.r, 'commit', '-qm', 'y')
     rc, out = R.run('suite'); expect(rc == 2 and 'push it first' in out and not R.jobs(), f'unpushed commit: rc {rc}: {out[-300:]}')
-    rc, out = R.run('suite', '--commit', 'origin/main'); expect(len(R.jobs()) == 1 and rc == 0, f'the pushed one runs: rc {rc}: {out[-500:]}')
+    rc, out = R.run('suite', '--shards', '1', '--commit', 'origin/main'); expect(len(R.jobs()) == 1 and rc == 0, f'the pushed one runs: rc {rc}: {out[-500:]}')
     rc, out = R.run('pictures', f'content/{NAME}', '--commit', 'origin/main'); expect(len(R.jobs()) == 2 and R.jobs()[1]['labels']['video'] == NAME and R.jobs()[1]['image'].endswith('v1.66.1-noble'), f'pictures run is booked to the video: {out[-500:]}')
 
 
@@ -348,6 +352,43 @@ def test_hash_follows_a_rewrite_with_equal_times():
     p.write_bytes(b'one'); st = p.stat(); h = f.file_hash(p); p.write_bytes(b'ONE'); os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))
     expect(f.file_hash(p) != h, 'a rewrite with the same size and mtime must give a new hash')
     os.utime(p, ns=(0, 0)); h = f.file_hash(p); n = len(f._MEMO); expect(f.file_hash(p) == h and len(f._MEMO) == n and n > 0, 'an old file is still hashed once')
+
+
+def shard_repo(extra=7):
+    R = Repo()
+    for n in ['c9_clean_tree', 'cloud_states'] + [f'x{i}' for i in range(extra)]: (R.r / f'tests/test_{n}.py').write_text('print(1)\n')
+    git(R.r, 'add', '-A'); git(R.r, 'commit', '-qm', 'y'); git(R.r, 'push', '-q', 'origin', 'main')
+    return R
+
+
+def test_suite_in_shards_launches_once_and_adds_up():
+    R = shard_repo(); R.set('stage', 'RUNNING'); rc, out = R.run('suite')
+    specs = [json.loads(j['env']['SPEC']) for j in R.jobs()]
+    expect(rc == 3 and len(specs) == 6, f'six jobs: rc {rc}, {len(specs)}: {out[-600:]}')
+    if len(specs) != 6: return
+    files = sorted(f for s in specs for f in s.get('files', []))
+    expect(files == sorted('tests/' + p.name for p in (R.r / 'tests').glob('test_*.py')), f'every file in exactly one shard: {files}')
+    expect(['tests/test_c9_clean_tree.py'] in [s.get('files') for s in specs] and ['tests/test_cloud_states.py'] in [s.get('files') for s in specs], f'the longest alone: {[s.get("files") for s in specs]}')
+    one = specs[0]; expect(one['mode'] == 'suite' and any('test_hooks.sh' in c for c in one['steps']) and not any('repo_ci.sh' in c for c in one['steps']), f'CI\'s other steps have their own job: {one.get("steps")}')
+    expect(sum(float(r['est_usd'] or 0) > 0 for r in R.rows()) == 6, f'an ESTIMATE row a job: {R.rows()}')
+    rc, out = R.run('suite'); expect(rc == 3 and len(R.jobs()) == 6, f'asked again, nothing new: rc {rc}, {len(R.jobs())}')
+    R.set('stage', 'COMPLETED'); rc, out = R.run('suite'); expect(rc == 0 and 'SUITE PASS' in out and len(R.jobs()) == 6, f'pass: rc {rc}: {out[-800:]}')
+    for word, name, say in (('lose', 'tests/test_x3.py', 'ran in NO shard'), ('twice', 'tests/test_x3.py', 'ran in ')):
+        R = shard_repo(); R.set(word, name); rc, out = R.run('suite'); expect(rc == 2 and say in out and 'SUITE PASS' not in out, f'{word}: files that do not add up are never a pass: rc {rc}: {out[-800:]}')
+    R = shard_repo(); R.set('result', 'fail'); rc, out = R.run('suite'); expect(rc == 1 and 'SUITE FAIL' in out, f'one failing shard fails the suite: rc {rc}: {out[-500:]}')
+    R = shard_repo(); rc, out = R.run('suite', '--timeout', '14400'); expect(rc == 2 and '$0.50' in out and not R.jobs(), f'the cap is on the sum of shards, before the first launch: rc {rc}, {len(R.jobs())}: {out[-300:]}')
+    R = shard_repo(); rc, out = R.run('suite', '--shards', '3'); expect(rc == 2 and not R.jobs(), f'too few shards: rc {rc}')
+
+
+def test_shard_driver_runs_only_its_files():
+    """the real driver on the real tests/check_repo.py source line it needs, and on a stand-in check"""
+    m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_drv_')); atexit.register(shutil.rmtree, d, True); (d / 'tests').mkdir()
+    (d / 'driver.py').write_text(m.SHARD_DRIVER)
+    (d / 'tests/check_repo.py').write_text("import pathlib, sys\nTEST_FILES = ['test_a.py', 'test_b.py', 'test_c.py']\nSKIPPED = [t for t in TEST_FILES if t == 'test_c.py']\nprint(__name__, pathlib.Path(__file__).name, [t for t in TEST_FILES if t not in SKIPPED])\nsys.exit(3)\n")
+    p = subprocess.run([sys.executable, str(d / 'driver.py'), 'tests/check_repo.py'], cwd=d, capture_output=True, text=True, env=dict(os.environ, YS_SHARD_FILES='test_b.py'))
+    expect(p.returncode == 3 and p.stdout.strip() == "__main__ check_repo.py ['test_b.py']", f'only its files, same exit code: {p.returncode} {p.stdout} {p.stderr[-300:]}')
+    real = (ROOT / 'tests/check_repo.py').read_text().splitlines()
+    expect(sum(l.startswith('SKIPPED = ') for l in real) == 1, 'tests/check_repo.py lost the one line the shard driver selects by')
 
 
 def pictures_job(files):
