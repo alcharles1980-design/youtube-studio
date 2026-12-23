@@ -105,7 +105,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
 - 2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictures (gates 6-7b)): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done
-- 2026-12-17-spacex-filings-story: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render); media.json previews/full-v4-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictures (gates 6-7b)): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done
+- 2026-12-17-spacex-filings-story: status behind the work: 5 file(s) of a later stage exist (media.json previews/full-v3-phone-720p.mp4 (a full render); media.json previews/full-v4-phone-720p.mp4 (a full render)) but the first open box is in section 6 (Pictures (gates 6-7b)): bring status.md up to the work (tick what was done, with the check that was run, or reopen the later boxes and say why) before anything else is done
 - (later, in order: 19 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 
@@ -124,6 +124,6 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 ## Brakes and settings (`ops/engine.json`)
 - Videos in production (an open box before the package stage): **2** of 2 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
-- Spend logged for 2026-12: **$8.59** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
+- Spend logged for 2026-12: **$9.04** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).

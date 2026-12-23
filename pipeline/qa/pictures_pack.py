@@ -139,6 +139,8 @@ def frame_into_map(video, work, out):
     m = pathlib.Path(out) / 'map.md'
     if not m.exists() or not (ROOT / 'pipeline/qa/frame_fill.py').exists(): return None
     import frame_fill
+    # (21 Dec 2026) the pack keeps its own stills: precheck reads the PACK folder (frame_fill.find_stills), and with --work elsewhere it found none
+    if (pathlib.Path(work) / 'stills').is_dir(): shutil.copytree(pathlib.Path(work) / 'stills', pathlib.Path(out) / 'stills', dirs_exist_ok=True)
     nf, nw, n, lines = frame_fill.run(video, pathlib.Path(work))
     if not n: return None
     (pathlib.Path(out) / 'frame_fill.txt').write_text(f'video: {pathlib.Path(video).name.removeprefix("zz-").removesuffix("-pics")}\n' + '\n'.join(lines) + '\n')

@@ -3,6 +3,8 @@
  "playwright": "1.66.1",
  "chromium": "playwright 1.66.1 bundled build (the cloud image mcr.microsoft.com/playwright/python:v1.66.1-noble)",
  "ffmpeg": "apt ffmpeg of ubuntu noble (recorded per job in env.json)",
+ "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5",
+ "x264": "core 164 r3108",
  "fonts": {
   "Anton-Regular.ttf": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
   "Inter-Bold.otf": "00fd6f4691ee8884a33b46bf45851b341927c37c30064f558e1befb242971c49",

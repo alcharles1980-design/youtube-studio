@@ -47,6 +47,7 @@ may be shown) and codes the rivals studied (`pipeline/research/structure_study.p
 - `pipeline/render/engine/`: the channel renderer (README there). `pipeline/render/*.py` and `buffett_hook/` are older pilot code, kept for reference only.
 - `pipeline/tts/`: (old, 9-11 Dec tests only; the channel voice is pipeline/voice/) Kokoro (model `kokoro-v1.0.onnx` + `voices-v1.0.bin` from the kokoro-onnx GitHub releases; voices am_michael, af_heart; speed 1.08-1.1; 24 kHz).
 - `pipeline/kie_client.py`: Kie.ai create / wait / credit (key from `~/.config/kie/kie.env`).
+- **Every paid Hugging Face job** (pictures, depth, voice, video clips) is launched through `pipeline/paidjob.py`: one run record per job (`<git common dir>/ys_paid_runs/`), launched once, adopted after a crash, money guard and ESTIMATE row before the launch, ACTUAL row after. Off switch: `ops/engine.json` `"paid_jobs"` (only `"on"` launches) or `YS_PAID_JOBS=off`. `python3 pipeline/paidjob.py status | reconcile | abandon TAG`.
 - `pipeline/hf_wan_job.py`, `hf_wan_launch.py`: Wan 2.2 TI2V-5B on an A100 Hugging Face Job (~$2.50/h; 3 clips ~$0.74).
 - `pipeline/yt-templates/voice.md`: the youtube-agent-skill's blank voice template.
 - The pilot scripts still have workspace paths (`/home/claude/...`); make them take arguments when they become a skill.

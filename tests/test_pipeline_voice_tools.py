@@ -33,16 +33,16 @@ with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d); costs = d / 'costs.csv'
     # 1a. a seeds job: wav_seeds.tar is fetched and unpacked into the named folder
     tar = d / 'seeds.tar'; make_tar(tar, ['wav/000_2000.wav', 'wav/001_2000.wav'])
-    actual, into = launch_job.fetch('a' * 24, 'nvb5ds2000', H=stub_hub({'nvb5ds2000/wav_seeds.tar': tar}), into=d / 'takes/s2000', costs_path=costs)
+    actual, into = launch_job.fetch('a' * 24, 'nvb5ds2000', H=stub_hub({'nvb5ds2000/wav_seeds.tar': tar}), into=d / 'takes/s2000', costs_path=costs, video='content/2026-01-01-fixture')
     expect(abs(actual - 0.20) < 1e-6, f'actual cost of 30 min at $0.40/h should be $0.20, got {actual}')
     expect(into == d / 'takes/s2000' and sorted(p.name for p in (into / 'wav').glob('*.wav')) == ['000_2000.wav', '001_2000.wav'], f'takes not unpacked into the named folder: {list((d / "takes").rglob("*"))}')
     expect(costs.exists() and 'ACTUAL' in costs.read_text(), 'the actual cost was not logged (to the given costs file)')
     # 1b. a plain job: wav.tar
     tar2 = d / 'plain.tar'; make_tar(tar2, ['wav/000.wav'])
-    _, into2 = launch_job.fetch('b' * 24, 'nvb5d', H=stub_hub({'nvb5d/wav.tar': tar2}), into=d / 'takes/plain', costs_path=costs)
+    _, into2 = launch_job.fetch('b' * 24, 'nvb5d', H=stub_hub({'nvb5d/wav.tar': tar2}), into=d / 'takes/plain', costs_path=costs, video='content/2026-01-01-fixture')
     expect(into2 and (into2 / 'wav/000.wav').exists(), 'wav.tar of a plain job was not unpacked')
     # 1c. nothing saved: no folder, no crash
-    _, into3 = launch_job.fetch('c' * 24, 'empty', H=stub_hub({}), into=d / 'takes/none', costs_path=costs)
+    _, into3 = launch_job.fetch('c' * 24, 'empty', H=stub_hub({}), into=d / 'takes/none', costs_path=costs, video='content/2026-01-01-fixture')
     expect(into3 is None, 'a job with no tar should give no take folder')
     # 1d. a tar with a path outside the folder is refused, nothing written outside
     bad = d / 'bad.tar'; make_tar(bad, ['wav/000.wav'], evil='../escape.wav')

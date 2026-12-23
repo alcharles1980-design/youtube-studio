@@ -130,7 +130,8 @@ def test_full_cloud_states_runs_the_quick_set_under_the_repo_check_when_the_lock
     d = scratch(LOCK_SRC); p = holder(d)
     try:
         r = subprocess.run([sys.executable, str(ROOT / 'tests/test_cloud_states.py')], capture_output=True, text=True, env=clean_env(YS_HEAVY_LOCK=str(d / 'lock'), YS_HEAVY_FALLBACK='quick'), timeout=300)
-        assert r.returncode == 0 and 'HEAVY TEST SKIPPED' in r.stdout and 'all good (100 scenarios' in r.stdout, (r.stdout + r.stderr)[-400:]
+        n = re.search(r'all good \((\d+) scenarios', r.stdout)      # the quick set is a few hundred at most; the full set has over 1,300 three-job combinations alone
+        assert r.returncode == 0 and 'HEAVY TEST SKIPPED' in r.stdout and n and int(n[1]) < 400, (r.stdout + r.stderr)[-400:]
     finally: p.kill(); p.wait(); shutil.rmtree(d, ignore_errors=True)
 
 
@@ -139,7 +140,7 @@ def test_hf_launch_refuses_while_another_job_holds_the_lock():
     try:
         code = ('import sys; sys.path.insert(0, sys.argv[1]); import _hfjob as hj\n'
                 'class Fake:\n    def __getattr__(s, n): raise SystemExit("REACHED THE HUB: " + n)\n'
-                'hj.api = Fake(); hj.launch("t", {}, "cpu-upgrade", 60)')
+                'hj.api = Fake()\nwith hj.launch_lock("t"): hj.create("t", {}, "cpu-upgrade", 60)')
         r = subprocess.run([sys.executable, '-c', code, str(ROOT / 'pipeline/imagery')], capture_output=True, text=True, env=clean_env(YS_HEAVY_LOCK=str(d / 'lock')), timeout=90)
         out = r.stdout + r.stderr; assert r.returncode != 0 and 'another heavy job is running' in out and 'REACHED' not in out, out[-400:]
     finally: p.kill(); p.wait(); shutil.rmtree(d, ignore_errors=True)
@@ -152,6 +153,9 @@ def test_every_heavy_entry_point_takes_the_lock():
     for f in launchers + [ENGINE / 'render_video.py', ENGINE / 'chunks.py', ROOT / 'pipeline/qa/pictures_pack.py', ROOT / 'pipeline/qa/final_check.py', ROOT / 'pipeline/voice/assemble.py',
                           ROOT / 'pipeline/voice/assemble_joined.py', ROOT / 'tests/test_cloud_states.py', ROOT / 'scripts/failfirst.py']:
         assert re.search(r'heavylock\.(acquire|held)\(', f.read_text()), f'{f.relative_to(ROOT)} starts heavy work without the heavy lock'
+    for n in ('gpu_images.py', 'depth_motion.py'):      # they launch through _hfjob.create: the lock is taken around paidjob.start
+        t = (ROOT / 'pipeline/imagery' / n).read_text()
+        assert t.count('paidjob.start(') == t.count('with hj.launch_lock(') >= 1, f'pipeline/imagery/{n} launches a paid job without the heavy lock'
     assert "'heavylock.py', 'diskcheck.py'" in (ROOT / 'pipeline/render/cloud_render.py').read_text(), 'the cloud bundle carries what shoot.py imports'
     assert 'tempcap.run(' in (ROOT / 'tests/check_repo.py').read_text(), 'check_repo runs every test under the temp cap'
     assert 'heavylock.acquire' not in (ROOT / 'tests/check_repo.py').read_text(), 'the repo check takes no heavy lock'

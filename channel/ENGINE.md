@@ -160,6 +160,8 @@ the next allowed step, or stops and reports.
 
 (Dated line, 21 Dec 2026 (render-engineer, for the showrunner): **Hand-over of the SpaceX video to the engine.** Video 2026-12-17-spacex-filings-story (branch video/spacex-filings-story, v4: pace fixes, fact review r16 PASS) is published to main WITHOUT its image history by branch video/spacex-v4-pub; its pictures live on Hugging Face (`content/2026-12-17-spacex-filings-story/visuals/media_manifest.json`; restore with `pipeline/imagery/media_sync.py`). The branch video/spacex-filings-story stays local and is no longer the live copy, so the overnight engine may now touch SpaceX from main: next step the local re-render from the published tree, then `pictures_pack.py` and `scripts/pre_albert.py`; it still never sends to Albert, never uploads, keeps the cloud path off and stays inside the video's $8.50 spend word.)
 
+(Dated line, 22 Dec 2026: **the unattended pass is PAUSED from 22 Dec 2026 00:03 ET** (Albert's answer to whether to pause it while the live session works continuously: "Pause it (Recommended)"). No firing runs, so the lines above saying it is ON are history; it stays off until the agent-lease system is built. Record: `ops/SCHEDULES.md`.)
+
 ## 8. When something is not covered
 Stop and tell Albert (QUALITY_STANDARD: "If a step cannot be done, stop and tell Albert. Do not skip it quietly").
 A new kind of mistake becomes a flaw, a check and a checklist line the same day (`channel/PILOT_LESSONS.md`).
@@ -229,3 +231,6 @@ The SpaceX body re-filmed all 58 paragraphs three times in one afternoon (about 
 6. **Albert's rounds words go on the box of the kind he answered:** viewer on the section-4 rounds box, pictures on the section-6 pictures box. One more round is recorded with --no. Ask per kind, in one message.
 7. **Disk:** render_video.py and pictures_pack.py refuse to start under 6 GB free. Remove your own old renders in /tmp and WORK when a video is delivered.
 8. **Lint before push:** run `python3 tests/check_repo.py --no-tests` (about 2 minutes) before step_done when hand-off notes, cards or rule pages changed. Two pushes failed today on lints after 16-minute test runs.
+
+## Added 22 Dec 2026: one orchestrator, one writer, one ship (Albert, 21 Dec 2026 23:58 ET; ours, additive)
+- 22 Dec 2026: any actor that writes to the repo takes the orchestrator lease first (`python3 scripts/agents.py lead`; a chat and its own wake-ups use the chat's own id from `agents.py whoami`, a scheduled job uses `lead <its own name>`) and gives it back with `agents.py done <name>`. Exit 3 means someone else holds it: report only, write nothing. The rules for sub-agents and shipping are in `docs/AGENTS_PARALLEL.md`. Limit: a job that runs in a fresh clone (the overnight engine) cannot see this lease, so it stays paused until that is solved.

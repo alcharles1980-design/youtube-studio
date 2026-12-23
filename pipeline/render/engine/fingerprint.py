@@ -11,7 +11,7 @@ or shoot.py could change and nothing re-filmed. The key of a paragraph now cover
   - noise.png, the bundled font files, shoot.py (encode settings, preload code) and the engine's render_env.json;
   - draft mode.
 A named picture that is not there raises FileNotFoundError: nothing hashes as 'missing'. The memo is keyed by (path, size, mtime_ns), never by path alone."""
-import hashlib, json, os, pathlib, re
+import hashlib, json, os, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -103,6 +103,43 @@ def ffmpeg_version():
     return _FF[0]
 
 
+_X264 = []
+
+
+def x264_version():
+    """the libx264 build of the LOCAL ffmpeg, read once per process from the header x264 writes into a 1-frame encode -> 'core 164 r3108', or 'no x264'"""
+    import subprocess
+    if not _X264:
+        try:
+            r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:d=0.1', '-frames:v', '1', '-c:v', 'libx264', '-f', 'h264', '-'], capture_output=True)
+            m = re.search(rb'x264 - core (\d+) (r\d+)', r.stdout); _X264.append(f'core {m.group(1).decode()} {m.group(2).decode()}' if m else 'no x264')
+        except OSError: _X264.append('no x264')
+    return _X264[0]
+
+
+def ffmpeg_token(line):
+    """the exact version token of an `ffmpeg -version` first line: 'ffmpeg version 6.1.1-3ubuntu5 Copyright ...' -> '6.1.1-3ubuntu5' (a whole-token compare: '...ubuntu5.1' is another build)"""
+    p = str(line or '').split(); return p[2] if p[:2] == ['ffmpeg', 'version'] and len(p) > 2 else str(line or '')
+
+
+_WARNED = []
+
+
+def encoder_state():
+    """-> (True, 'pinned') when the local ffmpeg version and libx264 build equal the pins of render_env.json, else (False, a clear message). A mismatch is warned about once per process."""
+    pins = json.loads((HERE / 'render_env.json').read_text()); ff, x = ffmpeg_version(), x264_version()
+    bad = [f'{n} {have}, render_env.json pins {want}' for n, have, want, same in (('ffmpeg', ffmpeg_token(ff), ffmpeg_token(pins.get('ffmpeg_version')), 1), ('x264', x, pins.get('x264'), 1)) if want and have != want]
+    if not bad: return True, 'pinned'
+    msg = 'the local encoder is not the pinned one: ' + '; '.join(bad) + '. Its chunks key differently from the cloud\'s (PILOT_LESSONS 204, R20v) and the cloud path refuses to run until local matches (or render_env.json is changed on purpose).'
+    if not _WARNED: _WARNED.append(1); print('RENDER-ENV WARNING: ' + msg, file=sys.stderr, flush=True)
+    return False, msg
+
+
+def encoder_key():
+    """what the chunk key holds for the encoder: 'pinned' (equal for a local and a cloud chunk, both builds match the pin) or the exact local builds, which no cloud chunk can share"""
+    ok, _ = encoder_state(); return 'pinned' if ok else f'unpinned ffmpeg {ffmpeg_token(ffmpeg_version())} x264 {x264_version()}'
+
+
 def render_python():
     """the python that films: env YS_RENDER_PYTHON, else ~/.venvs/render/bin/python (scripts/setup_render_env.sh); None when missing."""
     p = pathlib.Path(os.environ.get('YS_RENDER_PYTHON') or pathlib.Path.home() / '.venvs/render/bin/python')
@@ -145,7 +182,7 @@ def globals_fingerprint(page):
     fd = fonts_dir(page); g['fonts'] = sorted((f.name, file_hash(f)) for f in fd.glob('*') if f.is_file()) if fd.is_dir() else []
     g['shoot'] = file_hash(HERE / 'shoot.py')
     env = HERE / 'render_env.json'; g['env'] = file_hash(env) if env.exists() else ''
-    g['face_logo'] = data_parts(page.read_text()); g['render_env'] = env_actual(); g['ffmpeg'] = ffmpeg_version()
+    g['face_logo'] = data_parts(page.read_text()); g['render_env'] = env_actual(); g['encoder'] = encoder_key()
     return g
 
 
@@ -169,7 +206,7 @@ def work_inputs(work):
 def inputs_digest(work, draft='', py=None):
     """-> hex digest of work_inputs, shoot.py, render_env.json, the actual playwright / Chromium of the python that films (py), the ffmpeg version and draft mode."""
     g = dict(inputs=work_inputs(work), shoot=file_hash(HERE / 'shoot.py'), env=file_hash(HERE / 'render_env.json') if (HERE / 'render_env.json').exists() else '',
-             render_env=env_actual(py), ffmpeg=ffmpeg_version(), draft=draft)
+             render_env=env_actual(py), encoder=encoder_key(), draft=draft)
     return hashlib.sha256(json.dumps(g, sort_keys=True).encode()).hexdigest()
 
 
