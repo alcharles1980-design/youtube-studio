@@ -26,41 +26,79 @@ def sh(cmd, timeout=20):
     except Exception as e: return f'unknown ({type(e).__name__})'
 
 
-def lines(works=(), github=True):
-    out = [f'STATUS read {et_now()} (every line below was read just now; "unknown" means it could not be read)']
-    mem = watchdog.mem_available_mb(); du = os.statvfs('/')
-    out.append(f'[machine] boot {watchdog.boot_id()[:8]} up {watchdog.uptime() // 60} min; MemAvailable {mem} MB; disk free {du.f_bavail * du.f_frsize / 2**30:.1f} GB (floor 6.0)')
-    rs = [r for r in watchdog.rows() if r['event'] == 'restart']
-    out.append(f"[restarts] last seen: {rs[-1]['time_utc']} {rs[-1]['note'][:100]}" if rs else '[restarts] none in the log (python3 scripts/watchdog.py check updates it)')
-    heavy = [l for l in sh(['pgrep', '-af', 'shoot.py|render_video|ffmpeg|chrome-headless|chromium|pictures_pack|pytest|check_repo|cloud_render']).splitlines() if 'pgrep' not in l and 'status_now' not in l]
-    out.append(f'[processes] {len(heavy)} heavy process(es)' + ''.join(f'\n    {l[:130]}' for l in heavy[:6]))
-    seen = set()
-    reg = [x for x in (progress.REGISTRY.read_text().splitlines() if progress.REGISTRY.exists() else []) if x and (pathlib.Path(x) / 'PROGRESS.json').exists()]      # a folder that is gone is dropped (hf_rev2_N12)
-    for w in list(works) + reg + [str(pathlib.Path(p).parent) for p in glob.glob(str(ROOT / 'WORK/*/PROGRESS.json')) + glob.glob(str(ROOT / 'WORK/*/draft720/PROGRESS.json'))]:
-        w = str(pathlib.Path(w).resolve())
-        if w in seen: continue
-        seen.add(w); p = progress.read(w)
-        if p:
-            pct = f"{100 * p['done'] / p['total']:.0f}%" if p['total'] else '?'; stale = p['state'] == 'running' and p['age_s'] > STALE_S
-            out.append(f"[progress] {w}: {p['step']} {p['done']:g}/{p['total']:g} ({pct}) {p['state'].upper()}; written {p['age_s']} s ago; {p['note'][:80]}" + (f"  NO PROGRESS for {p['age_s'] // 60} min" if stale else ''))
-        s = stepstate.State(w)
-        if s.d: out.append(f"[step] {w}: {s.status()[1]}")
-        cr = pathlib.Path(w) / 'cloud_runs.json'
-        if cr.exists():
+def iso(t=None):
+    return datetime.datetime.fromtimestamp(time.time() if t is None else t, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def mtime(f):
+    try: return iso(pathlib.Path(f).stat().st_mtime)
+    except OSError: return 'no-file'
+
+
+def ev(text, source, when, value):
+    """Every line carries its evidence (docs/QUALITY_SYSTEM.md Q13): what was read, the file's mtime (or the time the command ran), and the value read."""
+    v = ' '.join(str(value).split())[:160] or 'empty'
+    return f"{' '.join(str(text).split())} | evidence: {source} @ {when} = {v}"
+
+
+def cloud_lines(w):
+    """Both record formats: cloud_runs.json ({tag: {job_ids, estimate, worst}}, v1) and cloud_run.json (one record with jobs[], v2)."""
+    out = []
+    for name in ('cloud_runs.json', 'cloud_run.json'):
+        f = pathlib.Path(w) / name
+        if not f.exists(): continue
+        try:
+            data = json.loads(f.read_text())
+            if name == 'cloud_run.json':
+                jl = data.get('jobs', [])
+                runs = [(data['tag'], [j.get('job_id') for j in jl], data.get('estimate'), data.get('worst'), {j.get('job_id'): j.get('stage') for j in jl}, data.get('state'))]
+            else: runs = [(tag, st['job_ids'], st.get('estimate'), st.get('worst'), {}, None) for tag, st in data.items()]
+        except Exception as e:
+            out.append(ev(f'[cloud] {w}: unknown ({type(e).__name__}: record not readable)', f, mtime(f), 'unreadable')); continue
+        for tag, ids, est, worst, recorded, state in runs:
             try:
                 from huggingface_hub import HfApi
-                for tag, st in json.loads(cr.read_text()).items():
-                    jobs = {j.id: j.status.stage for j in HfApi().list_jobs(labels={'ys_run': tag})}
-                    out.append(f"[cloud] run {tag}: " + ', '.join(f'job {i[:8]} {jobs.get(i, "unknown")}' for i in st['job_ids']) + f"; estimate ${st['estimate']}, worst ${st['worst']}")
-            except Exception as e: out.append(f'[cloud] {w}: unknown ({type(e).__name__}: {str(e)[:60]})')
+                jobs = {j.id: str(j.status.stage) for j in HfApi().list_jobs(labels={'ys_run': tag})}; src = f'{f} + HF job list'
+            except Exception as e:
+                jobs = {}; src = f'{f} (HF job list not read: {type(e).__name__})'
+            val = ', '.join(f"job {str(i)[:8] if i else 'not-launched'} hub={jobs.get(i, 'unknown')}" + (f' record={recorded[i]}' if recorded.get(i) else '') for i in ids) or 'no jobs'
+            out.append(ev(f"[cloud] run {tag}" + (f' ({state})' if state else '') + f": estimate ${est}, worst ${worst if worst is not None else 'not recorded'}", src, mtime(f), val))
+    return out
+
+
+def lines(works=(), github=True):
+    out = [f'STATUS read {et_now()} (every line below was read just now; "unknown" means it could not be read)']
+    mem = watchdog.mem_available_mb(); du = os.statvfs('/'); free = f'{du.f_bavail * du.f_frsize / 2**30:.1f} GB'
+    out.append(ev(f'[machine] boot {watchdog.boot_id()[:8]} up {watchdog.uptime() // 60} min; MemAvailable {mem} MB; disk free {free} (floor 6.0)', '/proc/meminfo + statvfs /', iso(), f'{mem} MB, {free}'))
+    rs = [r for r in watchdog.rows() if r['event'] == 'restart']
+    out.append(ev(f"[restarts] last seen: {rs[-1]['time_utc']} {rs[-1]['note'][:100]}" if rs else '[restarts] none in the log (python3 scripts/watchdog.py check updates it)', watchdog.LOG, mtime(watchdog.LOG), f'{len(rs)} restart row(s)'))
+    heavy = [l for l in sh(['pgrep', '-af', 'shoot.py|render_video|ffmpeg|chrome-headless|chromium|pictures_pack|pytest|check_repo|cloud_render']).splitlines() if 'pgrep' not in l and 'status_now' not in l]
+    out.append(ev(f'[processes] {len(heavy)} heavy process(es); a process is not progress', 'pgrep -af', iso(), '; '.join(l[:60] for l in heavy[:4]) or 'none'))
+    seen = set()
+    has = lambda x: (pathlib.Path(x) / 'PROGRESS.json').exists() or any(pathlib.Path(x).glob('cloud_run*.json'))
+    reg = [x for x in (progress.REGISTRY.read_text().splitlines() if progress.REGISTRY.exists() else []) if x and has(x)]      # a folder that is gone is dropped (hf_rev2_N12)
+    for w in list(works) + reg + [str(pathlib.Path(p).parent) for g_ in ('WORK/*/PROGRESS.json', 'WORK/*/draft720/PROGRESS.json', 'WORK/*/cloud_run*.json') for p in glob.glob(str(ROOT / g_))]:
+        w = str(pathlib.Path(w).resolve())
+        if w in seen: continue
+        seen.add(w); p = progress.read(w); pf = pathlib.Path(w) / 'PROGRESS.json'
+        if p:
+            pct = f"{100 * p['done'] / p['total']:.0f}%" if p['total'] else '?'; stale = p['state'] == 'running' and p['age_s'] > STALE_S
+            out.append(ev(f"[progress] {w}: {p['step']} {p['done']:g}/{p['total']:g} ({pct}) {p['state'].upper()}; written {p['age_s']} s ago; {p['note'][:80]}" + (f"  NO PROGRESS for {p['age_s'] // 60} min" if stale else ''),
+                          pf, mtime(pf), f"done={p['done']:g} total={p['total']:g} pid={p.get('pid')}"))
+        s = stepstate.State(w)
+        if s.d: out.append(ev(f"[step] {w}: {s.status()[1]}", s.f, mtime(s.f), s.status()[1]))
+        out += cloud_lines(w)
+    costs = ROOT / 'sessions/costs.csv'
     try:
         import spend as S, clock
-        out.append(f"[spend] tooling ${S.spend(kind='tooling'):.2f} of $10.00 cap; this month ${S.spend(month=clock.today().strftime('%Y-%m')):.2f} of $40; source pipeline/qa/spend.py (one function)")
-    except Exception as e: out.append(f'[spend] unknown ({e})')
-    out.append(f"[git] branch {sh(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])}, HEAD {sh(['git', 'rev-parse', '--short', 'HEAD'])}, {len(sh(['git', 'status', '--short']).splitlines())} changed file(s)")
+        tool, month = S.spend(kind='tooling'), S.spend(month=clock.today().strftime('%Y-%m'))
+        out.append(ev(f"[spend] tooling ${tool:.2f} of $10.00 cap; this month ${month:.2f} of $40", f'{costs} via pipeline/qa/spend.py', mtime(costs), f'tooling={tool:.2f} month={month:.2f}'))
+    except Exception as e: out.append(ev(f'[spend] unknown ({e})', costs, mtime(costs), 'unknown'))
+    head, changed = sh(['git', 'rev-parse', '--short', 'HEAD']), len(sh(['git', 'status', '--short']).splitlines())
+    out.append(ev(f"[git] branch {sh(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])}, HEAD {head}, {changed} changed file(s)", 'git rev-parse + git status', iso(), f'{head}, {changed} changed'))
     if github:
         prs = sh(['gh', 'pr', 'list', '--state', 'open', '--json', 'number,headRefName,statusCheckRollup', '--jq', '.[] | "#\\(.number) \\(.headRefName)"'])
-        out.append(f'[github] open PRs: {prs or "none"} (read with gh just now)' if not prs.startswith('unknown') else f'[github] {prs}')
+        out.append(ev(f'[github] {prs}' if prs.startswith('unknown') else f'[github] open PRs: {prs or "none"}', 'gh pr list', iso(), prs or 'none'))
     return out
 
 

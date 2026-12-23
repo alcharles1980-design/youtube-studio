@@ -1,0 +1,11 @@
+# Areas for the two-round rule (docs/QUALITY_SYSTEM.md Q4). area -> path globs (fnmatch; * crosses folders). A commit is in an area when it touches one of its
+# paths or carries the trailer "Area: <name>". Add an area here before logging findings against it; never narrow a frozen area's globs to get past the freeze.
+cloud-render: [pipeline/render/cloud_render.py, tests/test_cloud_render.py, tests/test_cloud_states.py]
+local-render: [pipeline/render/engine/*, scripts/render_fg.sh]
+pictures: [pipeline/qa/pictures_pack.py, pipeline/imagery/*]
+voice: [pipeline/voice/*, pipeline/tts/*]
+money: [pipeline/spend_guard.py, pipeline/qa/spend*.py, pipeline/hf_wan_launch.py]
+review-gates: [scripts/review.py, scripts/engine.py, scripts/approve.py, pipeline/qa/versions.py, pipeline/qa/contract_check.py]
+ship-checks: [scripts/ship.sh, scripts/ship_state.jq, tests/check_repo.py, scripts/fix_rounds.py, scripts/failfirst.py, scripts/evidence_lint.py]
+status: [scripts/status_now.py, scripts/progress.py, scripts/watchdog.py]
+heavy-jobs: [pipeline/render/engine/heavylock.py, scripts/tempcap.py]

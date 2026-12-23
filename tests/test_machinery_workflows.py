@@ -74,6 +74,15 @@ pp = (ROOT / '.githooks/pre-push').read_text()
 if 'repo_ci.sh --test --fast' not in pp: fails.append('.githooks/pre-push does not run scripts/repo_ci.sh --test --fast, but .agent-team.yaml says it runs the repo test')
 if 'trap' not in pp or 'git worktree prune' not in pp: fails.append('.githooks/pre-push must remove its temporary work copy on every exit path (a trap) and prune stale ones')
 
+# The one required check is the job "test" (docs/SHIPPING.md). GitHub takes ANY Actions job of that name, in any workflow, as that check.
+def named_test(all_docs):
+    return sorted(f'{n}:{j}' for n, d in all_docs.items() for j, job in (d.get('jobs') or {}).items() if 'test' in (j, str((job or {}).get('name'))))
+if named_test(docs) != ['validate.yml:test']: fails.append(f'only validate.yml may define a job with the id or name `test` (found {named_test(docs)})')
+for bad in ({'jobs': {'test': {}}}, {'jobs': {'j': {'name': 'test'}}}):
+    if named_test({'x.yml': bad}) != ['x.yml:' + next(iter(bad['jobs']))]: fails.append('selftest: a second job called test is not caught')
+# `always()` is load-bearing: with `!cancelled()`, `success()` or no `if`, `test` is SKIPPED when a needed job fails, and GitHub counts a skipped required check as passed.
+if str((v['jobs'].get('test') or {}).get('if')) != 'always()': fails.append('validate.yml: job `test` must keep `if: always()`')
+
 # actions that are not pinned to a full commit id (for Albert: pinning needs the network)
 unpinned = sorted({st['uses'] for d in docs.values() for job in (d.get('jobs') or {}).values() for st in job.get('steps') or [] if 'uses' in st and not re.search(r'@[0-9a-f]{40}$', st['uses'])})
 print('actions not pinned to a commit id (Albert decides; pinning needs the network): ' + ', '.join(unpinned))

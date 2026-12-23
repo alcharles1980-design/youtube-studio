@@ -4,7 +4,13 @@ stopped at 791 s with "Invalid NAL unit size". Engine outputs are therefore buil
 a reader keeps the old file whole, and a file under its final name has passed its check.
   make(out, ffmpeg_args, inputs, frames=, decode=)  run ffmpeg into out; a stamp (out.ok.json) lets a restarted run skip a finished, unchanged output.
   decode_problem(f)                                  None, or why f does not decode cleanly from end to end."""
-import json, os, pathlib, subprocess
+import json, os, pathlib, subprocess, sys
+
+
+def heavy(what):
+    """Q12: a whole-video encode or decode is a heavy job. A render or chunk step that already holds the lock passes."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import heavylock
+    return heavylock.held(f'media_safe {what}')
 
 
 def nframes(f):
@@ -14,7 +20,8 @@ def nframes(f):
 
 
 def decode_problem(f):
-    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(f), '-f', 'null', '-'], capture_output=True, text=True)
+    with heavy(f'decode {pathlib.Path(f).name}'):
+        r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(f), '-f', 'null', '-'], capture_output=True, text=True)
     err = r.stderr.strip()
     return f'does not decode cleanly (exit {r.returncode}): {err.splitlines()[0][:160] if err else ""}' if r.returncode or err else None
 
@@ -63,7 +70,8 @@ def make(out, args, inputs, frames=None, decode=False):
     tmp = out.with_name(f'{out.stem}.{os.getpid()}.part{out.suffix}')
     try:
         print('> ffmpeg', ' '.join(args)[:130], '->', out.name, flush=True)
-        r = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-xerror', '-y', *args, str(tmp)], stderr=subprocess.PIPE, text=True, errors='replace')
+        with heavy(f'make {out.name}'):
+            r = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-xerror', '-y', *args, str(tmp)], stderr=subprocess.PIPE, text=True, errors='replace')
         err = r.stderr.strip()      # at loglevel error any line is an error; ffmpeg can report a damaged input and still exit 0
         if r.returncode or err: raise RuntimeError(f'{out.name}: ffmpeg exit {r.returncode}: {err.splitlines()[0][:200] if err else "no message"}: not kept')
         if frames is not None and nframes(tmp) != frames: raise RuntimeError(f'{out.name}: {nframes(tmp)} frames, expected {frames}: not kept')

@@ -1,0 +1,1 @@
+# Per-test temp caps in MB (default 1500, scripts/tempcap.py): 'test_file.py 3000  # why'. Raising one needs a reason on the line.

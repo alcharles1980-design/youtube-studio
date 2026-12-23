@@ -143,4 +143,6 @@ def main(a):
 
 
 if __name__ == '__main__':
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pipeline', 'render', 'engine')); import heavylock
+    if len(sys.argv) > 1 and not {'-h', '--help'} & set(sys.argv): heavylock.acquire('preview')      # Q12: it decodes or encodes a whole video
     sys.exit(main(sys.argv[1:]))

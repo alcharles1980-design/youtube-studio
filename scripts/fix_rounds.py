@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Two failed fix rounds, then redesign (docs/QUALITY_SYSTEM.md Q4; PILOT_LESSONS 220, 21 Dec 2026).
+
+  python3 scripts/review.py save code REPORT [--area A]     THE ONLY way a review reaches the log (area from its "Area:" line, REAL rows counted, ids from its table); there is no hand logging
+  python3 scripts/fix_rounds.py status                      rounds and freezes per area
+  python3 scripts/fix_rounds.py spec-sha A | redesign A     hash of docs/redesign/A.md | thaw A with the reviewed spec (the review saved with review.py save code)
+  python3 scripts/fix_rounds.py thaw A                      thaw A on Albert's recorded word (python3 scripts/approve.py record --thaw A ...)
+  python3 scripts/fix_rounds.py check --base REF            (ship.sh) exit 1 when this branch patches a frozen area, narrows its paths, fixes an unlogged finding, or the log was edited
+
+A failed fix round = a review that still finds REAL after an earlier REAL one in the same area since its last redesign. After 2 of them the area is frozen; other areas go on."""
+import csv, fnmatch, hashlib, io, pathlib, re, subprocess, sys
+import yaml
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import clock      # Albert's day
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+LOG, AREAS, REDESIGN, REVIEWS = 'ops/fix_rounds.csv', 'ops/fix_areas.yaml', 'docs/redesign', 'docs/reviews'
+COLS = ['date', 'area', 'event', 'real', 'findings', 'source', 'sha']
+LIMIT = 2      # failed fix rounds
+
+
+class Bad(Exception): pass      # anything that cannot be decided refuses
+
+
+def git(*a):
+    r = subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode: raise Bad(f'git {" ".join(a[:3])} failed: {r.stderr.strip()[:200]}')
+    return r.stdout
+
+
+def areas():
+    try: a = yaml.safe_load((ROOT / AREAS).read_text())
+    except (OSError, yaml.YAMLError) as e: raise Bad(f'{AREAS} cannot be read: {e}')
+    if not isinstance(a, dict) or not a: raise Bad(f'{AREAS} names no area')
+    return a
+
+
+def parse(text):
+    rd = csv.DictReader(io.StringIO(text))
+    if rd.fieldnames != COLS: raise Bad(f'{LOG} has the wrong header ({rd.fieldnames}); it must be {",".join(COLS)}')
+    rows = list(rd)
+    for r in rows:
+        if None in r or r['event'] not in ('review', 'redesign', 'thaw') or (r['event'] == 'review' and not (r['real'] or '').isdigit()): raise Bad(f'{LOG} has a row that cannot be read: {r}')
+    return rows
+
+
+def rows():
+    try: return parse((ROOT / LOG).read_text())
+    except OSError as e: raise Bad(f'{LOG} cannot be read: {e}')
+
+
+def failed_rounds(rs, area):
+    n = 0; seen = False
+    for r in rs:
+        if r['area'] != area: continue
+        if r['event'] in ('redesign', 'thaw'): n, seen = 0, False
+        elif int(r['real']) > 0:
+            n += 1 if seen else 0; seen = True
+        elif n < LIMIT: n, seen = 0, False      # a clean review ends the loop, but never thaws a frozen area
+    return n
+
+
+def frozen(rs, area): return failed_rounds(rs, area) >= LIMIT
+
+
+def append(**row):
+    f = ROOT / LOG
+    if f.exists() and not f.read_text().endswith('\n'): f.write_text(f.read_text() + '\n')
+    with open(f, 'a', newline='') as fh: csv.DictWriter(fh, COLS, lineterminator='\n').writerow({c: row.get(c, '') for c in COLS})
+
+
+LABEL = re.compile(r'\**REAL\**(\s*\([^)]*\))?\**')      # a label cell that IS "REAL" (bold or with a note in brackets), never one that only starts with it
+
+
+FINDING = re.compile(r'\**(REAL|cosmetic|safe-but-noted)\**(\s*\([^)]*\))?\**')      # the three labels of a "check"; a row carrying one is a finding
+
+
+def table_rows(text):
+    """-> the cells of every table row that is not a header (the line above |---|) or a separator."""
+    L = [l.strip() for l in text.splitlines()]
+    sep = lambda l: l.startswith('|') and set(l) <= set('|-: ') and '-' in l
+    return [[c.strip() for c in l.strip('|').split('|')] for n, l in enumerate(L) if l.startswith('|') and not sep(l) and not (n + 1 < len(L) and sep(L[n + 1]))]
+
+
+def from_report(path, area=''):
+    """-> (area, real, ids) read from a review report. Refuses a report with no area or no readable count."""
+    path = pathlib.Path(path)
+    t = path.read_text(errors='replace')
+    if not area:
+        m = re.findall(r'^\W*Area:\s*([A-Za-z0-9_-]+)', t, re.M)
+        if len(set(m)) != 1: raise Bad(f'{path}: needs exactly one "Area: <name>" line (or give --area)')
+        area = m[0]
+    real_rows = [c for c in table_rows(t) if any(LABEL.fullmatch(x) for x in c)]
+    said = re.findall(r'^\W*REAL findings:\s*(\d+)', t, re.M | re.I)
+    if not real_rows and not said: raise Bad(f'{path}: no REAL table row and no "REAL findings: N" line: a report that cannot be counted is not logged as clean')
+    real = max([len(real_rows)] + [int(x) for x in said])
+    return area, real, [row_id(c[0], path) for c in real_rows if c[0].strip('* ')]
+
+
+def row_id(cell, path):
+    i = cell.strip('* ')
+    return f'{path.stem}#{i}' if i.isdigit() else i      # a bare row number is made unique by the report's name
+
+
+def findings_of(path):
+    """-> {id: label} of every finding row of a report, whatever its label. A "Fixes:" trailer may name any of them, as "<report name>:<id>" or "<report name>#<n>"; only REAL ones count towards a freeze."""
+    path = pathlib.Path(path); out = {}
+    for c in table_rows(path.read_text(errors='replace')):
+        label = next((m.group(1) for m in map(FINDING.fullmatch, c[1:]) if m), None)
+        if label and c[0].strip('* '): out[row_id(c[0], path)] = label
+    return out
+
+
+def qualified(i, path):
+    """Every finding is named with its report: '<report name>#<n>' for a numbered row, '<report name>:<id>' for any other (reviews 6 and 7, R6-1, R7-1, R7-2): short ids such as N1 or F1 repeat across reports, so a bare one could point at an old row while an unsaved review's REAL row of the same id went uncounted."""
+    stem = pathlib.Path(path).stem
+    return i if i.startswith(stem + '#') else f'{stem}:{i}'
+
+
+# The commits that named a finding by its bare id before R7-1 (full sha, id). Closed list: tests/test_fix_rounds.py pins it, so no entry can be added.
+LEGACY_BARE = frozenset({
+    ('45c3702c9e969ba75a385dbe64b3748d559aff59', 'N1'), ('4c6607e779dca4798b1fa6897ae0545f8ce128c7', 'N2'),
+    ('4c4c96559a971242eefab51a55e0df165efeaa43', 'N3'), ('5ba2ddb73f6aa5d917dc0b9da6134d7f0c120f59', 'N4'),
+    ('0ca65a0b97e2a746599fb8aa9452753ffa6b71d5', 'R3-1'), ('c2d068c36d37be2cec730a3b34e8eb4c961108ee', 'R3-2'),
+    ('84417ed0399ac9a137480ba99a347a158c9f4816', 'S3'), ('0cd35843859e6c88ea27b675be681c82e762ea6c', 'C1'),
+    ('22fe946bea50fc792c54ef158559305a0829b9a1', 'R6-1'),
+})
+
+
+def file_sha(f): return hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+
+
+def record_review(report, area=''):
+    """Called by review.py save code: keeps the report in the repo and logs it. -> the path kept."""
+    src = pathlib.Path(report)
+    if not src.is_file(): raise Bad(f'{report} is not a file')
+    dest = ROOT / REVIEWS / src.name
+    if dest.exists() and dest.read_bytes() != src.read_bytes(): raise Bad(f'{REVIEWS}/{src.name} already holds another report: give this one its own name')
+    area, real, ids = from_report(src, area)
+    if area not in areas(): raise Bad(f'unknown area "{area}": add it to {AREAS} first ({", ".join(areas())})')
+    sha = file_sha(src)
+    if any(r['event'] == 'review' and r['area'] == area and r['sha'] == sha for r in rows()): raise Bad('this report is already logged for this area')
+    dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(src.read_bytes())
+    append(date=clock.today().isoformat(), area=area, event='review', real=str(real), findings=';'.join(ids), source=f'{REVIEWS}/{src.name}', sha=sha)
+    n = failed_rounds(rows(), area)
+    other = [f'{qualified(i, src)} ({l})' for i, l in findings_of(src).items() if i not in ids]
+    if ids: print(f'name the REAL rows in a "Fixes:" trailer as: {", ".join(qualified(i, src) for i in ids)}')
+    if other: print(f'also in this report, a "Fixes:" trailer may name them (not counted towards a freeze): {", ".join(other)}')
+    print(f'logged: {area}, {real} REAL, ids {", ".join(ids) or "-"}; failed fix rounds {n} of {LIMIT}' + (f'. FROZEN: no more patches to {area}; write {REDESIGN}/{area}.md (see {REDESIGN}/README.md)' if n >= LIMIT else ''))
+    return dest
+
+
+def spec_sha(area):
+    f = ROOT / REDESIGN / f'{area}.md'
+    if not f.is_file(): raise Bad(f'{REDESIGN}/{area}.md does not exist')
+    return hashlib.sha256(f.read_bytes()).hexdigest()
+
+
+def approved(area, sha):
+    f = ROOT / REDESIGN / f'{area}.review.md'
+    t = f.read_text(errors='replace') if f.is_file() else ''
+    return all(re.search(p, t, re.M) for p in (r'^\W*Reviewer:\s*\S', rf'^\W*Spec sha256:\s*{sha}\b', r'^\W*Redesign verdict:\s*APPROVE\b'))
+
+
+def redesign_problem(area, sha, rs):
+    """None when the redesign of `area` with this spec hash holds: an approval naming that spec, saved as a review through review.py."""
+    if not approved(area, sha): return f'{REDESIGN}/{area}.review.md must hold "Reviewer: <who>", "Spec sha256: {sha}" and "Redesign verdict: APPROVE"'
+    have = file_sha(ROOT / REDESIGN / f'{area}.review.md')
+    if not any(r['event'] == 'review' and r['area'] == area and r['sha'] == have for r in rs): return f'the approval was not saved through the tool: python3 scripts/review.py save code {REDESIGN}/{area}.review.md --area {area}'
+
+
+def redesign(area):
+    sha = spec_sha(area); rs = rows(); why = redesign_problem(area, sha, rs)
+    if why: raise Bad(why)
+    if any(r['event'] == 'redesign' and r['area'] == area and r['sha'] == sha for r in rs): raise Bad('this spec already thawed the area once: a new freeze needs a new spec')
+    append(date=clock.today().isoformat(), area=area, event='redesign', source=f'{REDESIGN}/{area}.md', sha=sha)
+    print(f'redesign logged: {area} thawed')
+
+
+def albert_words(area):
+    """-> {hash: ledger row} of Albert's recorded yes-words to thaw this area that still hold up under approve.py's own check."""
+    import approve
+    good = {}; seen = set()
+    for r in approve.ledger_rows():      # in ledger order: the same words cannot count twice
+        w = approve.said(r['words']); new = w not in seen; seen.add(w)
+        if new and r['box'] == f'Thaw fix area {area}' and r['yn'] == 'yes' and r['source'].startswith('memory/DECISIONS.md, record --thaw, ') and not approve.thaw_words_problem(r['words'], area) and approve.row_problem(r) is None:
+            good[hashlib.sha256('|'.join(r[k] for k in ('date', 'video', 'box', 'words', 'yn', 'source')).encode()).hexdigest()] = r
+    return good
+
+
+def thaw(area):
+    used = {r['sha'] for r in rows() if r['event'] == 'thaw'}
+    fresh = [h for h in albert_words(area) if h not in used]
+    if not fresh: raise Bad(f'no unused recorded word of Albert\'s thaws {area}: python3 scripts/approve.py record --thaw {area} --words "<his new words, naming the area>" --source "<where and when>"')
+    append(date=clock.today().isoformat(), area=area, event='thaw', source='memory/APPROVALS.md', sha=fresh[0])
+    print(f'thaw logged: {area} thawed on Albert\'s word')
+
+
+def trailers(sha, key):
+    return [v.strip() for line in git('log', '-1', f'--format=%(trailers:key={key},valueonly,unfold)', sha).splitlines() for v in line.split(',') if v.strip()]
+
+
+def check(base):
+    """-> list of failures."""
+    ar = areas(); rs = rows(); bad = []; noted = set()      # ids of every finding row in the saved reports whose hash still matches the log
+    old = subprocess.run(['git', 'show', f'{base}:{LOG}'], cwd=ROOT, capture_output=True, text=True)
+    if old.returncode == 0:
+        was = parse(old.stdout)
+        if rs[:len(was)] != was: bad.append(f'{LOG}: a row that was there at {base[:10]} is removed or changed (the log is append-only; a freeze is lifted only by a redesign)')
+    for k, r in enumerate(rs):
+        if r['event'] == 'review':
+            f = ROOT / r['source']
+            if not r['source'].startswith(REVIEWS + '/') or not f.is_file() or file_sha(f) != r['sha']:
+                bad.append(f'a review row for {r["area"]} does not match a saved report ({r["source"]}): rows are written by review.py save code only'); continue
+            _, real, ids = from_report(f, r['area']); noted |= {qualified(i, f) for i in findings_of(f)}
+            if (str(real), ';'.join(ids)) != (r['real'], r['findings']): bad.append(f'the review row for {r["source"]} says {r["real"]} REAL but the report holds {real}: rows are written by review.py save code only')
+        elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):
+            bad.append(f'the redesign row for {r["area"]} has no matching approval: {redesign_problem(r["area"], r["sha"], rs[:k])}')
+        elif r['event'] == 'thaw' and r['sha'] not in albert_words(r['area']): bad.append(f'the thaw row for {r["area"]} has no recorded word of Albert\'s behind it')
+    logged = noted      # every row of every saved report, named with its report
+    cold = [a for a in ar if frozen(rs, a)] + [a for a in {r['area'] for r in rs} - set(ar) if frozen(rs, a)]
+    was_areas = subprocess.run(['git', 'show', f'{base}:{AREAS}'], cwd=ROOT, capture_output=True, text=True)
+    if was_areas.returncode == 0:
+        for a, globs in (yaml.safe_load(was_areas.stdout) or {}).items():
+            gone = set(globs or []) - set(ar.get(a) or [])
+            if a in cold and gone: bad.append(f'area {a} is frozen: its paths in {AREAS} may not be narrowed (removed: {", ".join(sorted(gone))})')
+    for sha in git('rev-list', f'{base}..HEAD').split():
+        short = sha[:8]
+        for i in trailers(sha, 'Fixes'):
+            if i not in logged and (sha, i) not in LEGACY_BARE: bad.append(f'commit {short} says "Fixes: {i}" but no review logged that finding: python3 scripts/review.py save code <the report> --area <area>')
+        said = trailers(sha, 'Area')
+        for a in said:
+            if a not in ar: bad.append(f'commit {short} says "Area: {a}", which is not in {AREAS}')
+        merge = len(git('rev-list', '--parents', '-n', '1', sha).split()) > 2
+        files = [] if merge else git('diff-tree', '--root', '--no-commit-id', '--name-only', '--no-renames', '-r', sha).split('\n')
+        for a in cold:
+            globs = ar.get(a) or []
+            if a not in ar: bad.append(f'area {a} is frozen but gone from {AREAS}'); continue
+            hit = [f for f in files if f and not f.startswith(REDESIGN + '/') and any(fnmatch.fnmatch(f, g) for g in globs)]
+            if hit or a in said:
+                bad.append(f'area {a} is FROZEN after {LIMIT} failed fix rounds, and commit {short} patches it ({", ".join(hit[:3]) or "Area: " + a}). Write {REDESIGN}/{a}.md, have it reviewed, then: python3 scripts/fix_rounds.py redesign {a}')
+    return list(dict.fromkeys(bad))
+
+
+def main(argv):
+    opt = lambda n, d='': argv[argv.index(n) + 1] if n in argv and argv.index(n) + 1 < len(argv) else d
+    cmd = argv[0] if argv else ''
+    try:
+        if cmd == 'log': raise Bad('there is no hand logging: a review reaches the log only through python3 scripts/review.py save code <report> [--area A]')
+        elif cmd == 'status':
+            rs = rows()
+            for a in areas(): print(f'{a}: {failed_rounds(rs, a)} of {LIMIT} failed fix rounds' + ('  FROZEN' if frozen(rs, a) else ''))
+        elif cmd == 'spec-sha' and len(argv) == 2: print(spec_sha(argv[1]))
+        elif cmd == 'redesign' and len(argv) == 2: redesign(argv[1])
+        elif cmd == 'thaw' and len(argv) == 2: thaw(argv[1])
+        elif cmd == 'check' and opt('--base'):
+            bad = check(opt('--base'))
+            print('\n'.join(bad) if bad else 'fix rounds: ok'); return 1 if bad else 0
+        else: print(__doc__); return 2
+    except Bad as e: print(f'fix_rounds: REFUSED: {e}', file=sys.stderr); return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

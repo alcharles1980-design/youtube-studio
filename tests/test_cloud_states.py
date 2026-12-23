@@ -6,6 +6,12 @@ not-found job never closes the record (only abandon does); a record closes only 
 and no chunk was launched more often than 1 + its recorded failures.  Run: python3 tests/test_cloud_states.py [--quick]"""
 import itertools, json, os, pathlib, random, shutil, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+if __name__ == '__main__' and '--quick' not in sys.argv:      # Q12: the full state machine is a heavy job; taken BEFORE test_cloud_render points the lock elsewhere for its fake launches
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'pipeline/render/engine')); import heavylock
+    try: heavylock.acquire('test_cloud_states full')
+    except SystemExit as e:
+        if os.environ.get('YS_HEAVY_FALLBACK') != 'quick': raise
+        print(f'HEAVY TEST SKIPPED: {e}\nrunning the quick set instead'); sys.argv.append('--quick')
 import test_cloud_render as T
 from huggingface_hub import JobStage
 C, ROWS = T.C, T.ROWS

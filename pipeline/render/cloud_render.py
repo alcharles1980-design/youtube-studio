@@ -19,11 +19,12 @@ default_path "cloud" sends a full render's body chunks here; the paid-job switch
 status, wait, fetch and abandon always work, so an open run can still be looked at and closed.
 The python `huggingface_hub` API does everything. Each job gets ONLY the files its own chunks load, runs the engine's own shoot.py --range, writes env.json and result.json and uploads each chunk
 as it finishes (several at once, sized from the job's CPU quota; ffmpeg / x264 are pinned and checked before filming); whatever was uploaded comes back after a frame count and a playwright check against render_env.json. Image mcr.microsoft.com/playwright/python:v1.66.1-noble; HF_TOKEN is a hidden job secret, never printed."""
-import collections, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time, traceback
+import collections, contextlib, csv, datetime, hashlib, json, math, os, pathlib, re, subprocess, sys, tarfile, tempfile, time, traceback
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 for d in ('..', 'engine', '../imagery', '../qa', '../../scripts'): sys.path.insert(0, str((HERE / d).resolve()))
 import paidjob      # shared with every paid job: row writer, atomic write, job stages, "the hub refused", the off switch
+import heavylock      # Q12: one heavy job on this machine at a time
 from paidjob import TERMINAL, branch_of, cost_row, git, now_utc, running_minutes, stage_of
 from paidjob import atomic as _atomic, inspect_stage as _inspect_stage, refused as _refused
 FPS = 30
@@ -92,6 +93,9 @@ for f in ('work_%d.tar' % K, 'jobspec.json'): retry(f, lambda: hf_hub_download(R
 sh(['tar', 'xf', str(w / ('cloud/%s/work_%d.tar' % (TAG, K))), '-C', str(w)])
 spec = json.load(open(w / ('cloud/%s/jobspec.json' % TAG))); pins = spec['pins']; out = w / 'out'; out.mkdir(exist_ok=True); work = w / 'work'
 DEST = 'cloud/%s/out_%d' % (TAG, K)
+# shoot.py takes the heavy lock (Q12): the job takes it once (a lock of its own, in the job folder), so the films it runs side by side are its children and pass
+os.environ.setdefault('YS_HEAVY_LOCK', str(w / 'heavy.lock')); sys.path.append(str(work)); import heavylock
+heavylock.acquire('cloud film job', min_gb=1.5)
 def commit(files, message):
     retry(message, lambda: api.create_commit(repo_id=REPO, repo_type='dataset', commit_message=message, operations=[CommitOperationAdd(path_in_repo='%s/%s' % (DEST, pathlib.Path(f).name), path_or_fileobj=str(f)) for f in files]))
 def stop(why):
@@ -325,7 +329,7 @@ def bundle(work, chunk_list, out):
     work = pathlib.Path(work)
     with tarfile.open(out, 'w') as t:
         for n in needed_files(work, chunk_list): t.add(work / n, f'work/{n}')
-        t.add(ROOT / 'pipeline/render/engine/shoot.py', 'work/shoot.py')
+        for n in ('shoot.py', 'heavylock.py', 'diskcheck.py'): t.add(ROOT / 'pipeline/render/engine' / n, f'work/{n}')      # shoot.py imports the lock (Q12)
     return out
 
 
@@ -343,6 +347,30 @@ def path_log(work, **kv):
 
 
 KNOWN = ('SCHEDULING', 'RUNNING', 'COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
+
+
+FETCH_LOCK_WAIT, REGAIN_WAIT = 600, 3600      # seconds a fetch decode, and the render after the cloud step, wait for another heavy job here
+class HeavyBusy(RuntimeError): pass      # another heavy job kept the lock: the job stays unfetched, it is not a failed download
+
+
+def acquire_waiting(what, seconds, **kw):
+    """heavylock.acquire that waits up to `seconds` (or YS_HEAVY_WAIT if longer) for another heavy job instead of refusing at once"""
+    was = os.environ.get('YS_HEAVY_WAIT'); os.environ['YS_HEAVY_WAIT'] = str(max(float(was or 0), seconds))
+    try: return heavylock.acquire(what, **kw)
+    finally:
+        if was is None: os.environ.pop('YS_HEAVY_WAIT', None)
+        else: os.environ['YS_HEAVY_WAIT'] = was
+
+
+@contextlib.contextmanager
+def decode_lock(what):
+    """the heavy lock around one downloaded chunk's decode check (ffmpeg, review C14), held only for that check"""
+    try: mine = acquire_waiting(what, FETCH_LOCK_WAIT, release_at_exit=False)
+    except SystemExit as e:
+        if 'another heavy job' not in str(e): raise
+        raise HeavyBusy(str(e))
+    try: yield
+    finally: heavylock.release(mine)
 
 
 def fetch_job(api, tag, k, work, jobs):
@@ -377,7 +405,9 @@ def fetch_job(api, tag, k, work, jobs):
         have = 0
         if name in names:
             f = get(name); have = chunks.nframes(f)
-            why = media_safe.decode_problem(f) if have == c['n'] else f"{have} frames, expected {c['n']}"      # the right count can still hide damaged frames
+            if have == c['n']:
+                with decode_lock(f"cloud fetch decode {c['key']}"): why = media_safe.decode_problem(f)      # the right count can still hide damaged frames
+            else: why = f"{have} frames, expected {c['n']}"
             if not why: os.replace(f, final); media_safe.stamp(final); ok += 1; continue      # stamped: chunks.usable does not decode it a second time
             f.unlink(missing_ok=True)
         else: why = f"0 frames, expected {c['n']}"
@@ -396,9 +426,6 @@ def repeated_failures(work, keys):
     """-> chunk keys that have already failed twice for the same reason in a cloud run"""
     f = failures_file(work); d = json.loads(f.read_text()) if f.exists() else {}
     return sorted(k for k in keys if any(d.get(k, []).count(r) >= 2 for r in set(d.get(k, []))))
-
-
-import contextlib
 
 
 @contextlib.contextmanager
@@ -599,6 +626,8 @@ def fetch(api, work):
         ran = bool(job.get('job_id')) and job['stage'] not in ('NEVER_LAUNCHED', 'UNSEEN_LAUNCH', 'NOT_NEEDED'); completed = job['stage'] == 'COMPLETED'; probs, bad_keys = [], []
         if ran or completed:
             try: ok, probs, bad_keys = fetch_job(api, rec['tag'], job['k'], work, _spec(rec))
+            except HeavyBusy as e:
+                job['problems'] = [f"job {job['job_id']}: chunks not decoded yet ({str(e)[:160]}); the next fetch takes them"]; save_run(work, rec); print(job['problems'][0]); continue
             except Exception as e:
                 job['fetch_fails'] = job.get('fetch_fails', 0) + 1
                 job['problems'] = [f"fetch of job {job['job_id']} failed ({type(e).__name__}: {str(e)[:100]}); the next fetch tries again"]; save_run(work, rec); print(job['problems'][0]); continue
@@ -738,7 +767,7 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
     -> 0 all chunks ok, 1 some chunks are not ok (closed, listed) or the run is open past its timeouts or a call failed (a human looks), 2 refused, 3 still running, 4 another call holds the lock (busy: try again).
     launch=False: a call that only waits. It never starts a run and never continues a half-launched one. Every path that answers 3 has slept (wait_for, or a growing gap when only the download is failing)."""
     api = throttled(api or _api()); work = pathlib.Path(work)
-    with locked(work) as got:
+    with locked(work) as got:      # no heavy lock here: the wait below can last an hour (Q12 is taken around the launch and around each decode)
         if not got: return 4
         for attempt in range(HUB_TRIES):      # a network error is backed off and retried inside the cap, then stops cleanly (review 3 row 1)
             try:
@@ -746,7 +775,8 @@ def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=Fals
                 if not is_open(rec) or rec.get('phase') == 'launching':
                     if not launch and not rec: print(f'no cloud run in {work}; a call that only waits never starts one'); return 2
                     if not launch and not is_open(rec): return report(work, rec)      # a waiting call never starts anything
-                    rc = start(api, video, work, n, flavor, timeout, tooling, keep, paras, launch)
+                    with heavylock.held('cloud_render launch') if launch else contextlib.nullcontext():      # Q12: a job launch is a heavy entry point; released before the wait
+                        rc = start(api, video, work, n, flavor, timeout, tooling, keep, paras, launch)
                     if rc != 3: return rc
                 if not wait: return 3
                 wait_for(api, work); fetch(api, work); rec = load_run(work)
@@ -825,11 +855,13 @@ def fixture_page(work, paragraphs=2, seconds=0.5):
 
 def compare(a, b):
     """-> (psnr dB, ssim) of two videos of the same frames (ffmpeg's psnr and ssim filters; the lowest frame counts, not the mean)."""
+    import media_safe
     out = {}
     for name, flt in (('psnr', 'psnr=stats_file={f}'), ('ssim', 'ssim=stats_file={f}')):
         fd, f = tempfile.mkstemp(suffix='.log'); os.close(fd)
         try:
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(a), '-i', str(b), '-lavfi', flt.format(f=f), '-f', 'null', '-'], check=True); lines = open(f).read().splitlines()
+            with media_safe.heavy('cloud parity compare'): subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(a), '-i', str(b), '-lavfi', flt.format(f=f), '-f', 'null', '-'], check=True)
+            lines = open(f).read().splitlines()
         finally: os.unlink(f)      # the stats file does not stay in /tmp (review 4 row 10)
         vals = []
         for l in lines:
@@ -844,7 +876,8 @@ PARITY_PSNR, PARITY_SSIM = 38.0, 0.98      # FALLBACK bar only (a warning): sinc
 
 def frame_hashes(f):
     """the md5 of every decoded frame (ffmpeg framemd5): two films are identical when these lists are equal"""
-    r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(f), '-f', 'framemd5', '-'], capture_output=True, text=True, check=True)
+    import media_safe
+    with media_safe.heavy('cloud parity hashes'): r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(f), '-f', 'framemd5', '-'], capture_output=True, text=True, check=True)
     return [l.split(',')[-1].strip() for l in r.stdout.splitlines() if l and not l.startswith('#')]
 
 

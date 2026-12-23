@@ -6,6 +6,7 @@ import atexit, shutil
 _BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # every temp folder of this test is under one folder that goes when it ends (a full states run made 25 GB; review 1 row 13: unique per run)
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders (and no temp folder is left outside _BASE)
 os.environ.pop('YS_PAID_JOBS', None)      # these tests use a fake hub; the off switch is tested where it is named
+os.environ['YS_HEAVY_LOCK'] = tempfile.mkdtemp() + '/heavy.lock'      # fake launches never take the machine's real heavy lock
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'
 sys.path.insert(0, str(ROOT / 'pipeline/render')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
@@ -260,6 +261,48 @@ def test_start_and_launch_jobs_refuse_by_themselves_with_paid_jobs_off():
         except C.LaunchRefused as e: assert 'OFF' in str(e), e
         assert not api.launched and not api.uploads
 
+
+
+# ---------- the heavy lock (Q12) and the cloud: taken for the launch and each decode, never for the wait ----------
+def _lock_holder():
+    import heavylock
+    env = {k: v for k, v in os.environ.items() if not k.startswith('YS_HEAVY_HELD')}
+    p = subprocess.Popen([sys.executable, '-c', 'import sys, time; sys.path.insert(0, sys.argv[1]); import heavylock; heavylock.acquire("a render", min_gb=0); print("held", flush=True); time.sleep(60)', str(pathlib.Path(heavylock.__file__).parent)], env=env, stdout=subprocess.PIPE, text=True)
+    assert p.stdout.readline().strip() == 'held'; return p
+
+
+def test_the_heavy_lock_is_held_to_launch_and_not_while_waiting():
+    import heavylock
+    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); seen = {}
+    orig = api.run_job
+    api.run_job = lambda **k: (seen.setdefault('launch', heavylock.read()), orig(**k))[1]
+    def wait_for(*a, **k): seen['wait'] = heavylock.read(); return False
+    with Patched((C, 'wait_for', wait_for), (C, 'fetch', lambda *a: False)):      # _sleep stays the virtual clock: the hub throttle waits on it
+        rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert rc == 3 and seen['launch'] and seen['wait'] is None, (rc, seen)
+
+
+def test_the_fetch_decode_takes_the_heavy_lock_and_a_busy_lock_is_not_a_bad_chunk():
+    import heavylock, media_safe
+    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); _start(w, v, api, n=1); job = _rec(w)['jobs'][0]; c = job['chunks'][0]
+    (w / '_cloud').mkdir(exist_ok=True); seen = []
+    class Hub:
+        def list_repo_tree(s, repo, path_in_repo=None, repo_type=None): return [types.SimpleNamespace(path=f'{path_in_repo}/{n}') for n in (c['key'] + '.mp4', 'env.json')]
+        def hf_hub_download(s, repo, path, repo_type=None, local_dir=None):
+            f = pathlib.Path(local_dir) / path; f.parent.mkdir(parents=True, exist_ok=True)
+            pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
+            f.write_text(json.dumps(dict(playwright=pins['playwright'], ffmpeg=pins['ffmpeg_version'], x264=pins['x264']))) if path.endswith('.json') else f.write_bytes(b'film'); return str(f)
+    import huggingface_hub
+    with Patched((huggingface_hub, 'hf_hub_download', Hub().hf_hub_download), (chunks, 'nframes', lambda f: c['n']), (media_safe, 'decode_problem', lambda f: seen.append(heavylock.read()))):
+        p = _lock_holder()
+        try:
+            with Patched((C, 'FETCH_LOCK_WAIT', 0)):
+                try: C.fetch_job(Hub(), 'T', 0, w, [job['chunks']]); raise AssertionError('decoded beside another heavy job')
+                except C.HeavyBusy: pass
+            assert not seen and not (w / 'chunks' / f"{c['key']}.mp4").exists() and not (w / 'cloud_failures.json').exists()
+        finally: p.kill(); p.wait()
+        ok, bad, keys = C.fetch_job(Hub(), 'T', 0, w, [job['chunks']])
+    assert ok == 1 and seen and seen[0] and heavylock.read() is None, (ok, bad, seen)
 
 if __name__ == '__main__':
     fails = []

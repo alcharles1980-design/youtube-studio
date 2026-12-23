@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'pipeline/voice')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
 from stills_prep import recorded
 from hookcount import hook_count
-import diskcheck, pace_check
+import diskcheck, heavylock, pace_check
 
 COPY_FILES = ('script.md', 'claims.yaml', 'metadata.json')
 
@@ -114,6 +114,8 @@ def pace_into_map(work, out, video=None):
     r = subprocess.run([sys.executable, ROOT / 'pipeline/qa/pace_check.py', probe] + (['--dur', f'{end:.2f}'] if end else []), capture_output=True, text=True)
     res = pace_check.summarise(r.stdout, r.returncode)
     t = m.read_text().split('\n')
+    if res['fail'] is None:
+        t.insert(1, 'PACE NOT RUN (heavy lock or disk floor): run the pictures pack again; nothing was measured'); m.write_text('\n'.join(t)); print(t[1]); return res
     t.insert(1, ('PACE FAIL (body, the page as filmed, ' if res['fail'] else 'PACE PASS (body, the page as filmed, ') + res['head'] + '): ' + res['slow']
                  + ('  Fix the slow stretches BEFORE the full render (art-director).' if res['fail'] else (' ' + pace_probe.margin_note(r.stdout)).rstrip()))
     m.write_text('\n'.join(t)); print(t[1]); return res
@@ -262,6 +264,7 @@ def main(a):
     print(f"check copy {p['copy']}; work {work}; out {out}")
     if '--plan' in flags: return p
     guard_accepted(p['video'], allow)               # PILOT_LESSONS 97: pictures start only on a script Albert accepted (exit 2)
+    heavylock.acquire(f"pictures_pack {p['video'].name}")      # Q12: one heavy job on the machine at a time
     diskcheck.preflight(work, 'PICTURES PACK')      # 19 Dec 2026: under 6 GB free refuses, listing the largest folders
     make_copy(p); _STEPS['work'] = work; work.mkdir(parents=True, exist_ok=True)
     import plan_gate; _ok, _gl = plan_gate.gate(p['copy'], real=p['video'])      # PILOT_LESSONS 207: the cheap checks BEFORE the long stills film

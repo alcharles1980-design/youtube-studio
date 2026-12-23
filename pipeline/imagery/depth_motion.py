@@ -91,9 +91,10 @@ def depth_job(video, files, wait=2400, again=False, approval=''):
         if files:
             spec_of = lambda tag: {'depth_files': [f'jobs/{tag}/in/{pathlib.Path(f).name}' for f in files]}
             sums = [(f, hashlib.sha256((video / f).read_bytes()).hexdigest()) for f in files]
-            rec = paidjob.start(hj.api, kind=kind, video=video.name, key=paidjob.key_of(kind, video.name, sums), items=files, flavor='cpu-upgrade', price_h=price, timeout=900, est=0.01,
-                                what=f'depth maps for {len(files)} archive pictures, {model}', branch=paidjob.branch_of(video), again=again, approval=approval, approved_by='agent within the $3 run limit (Albert 19 Dec 2026)',
-                                prepare=lambda tag: hj.upload(tag, spec_of(tag), [(video / f, rp) for f, rp in zip(files, spec_of(tag)['depth_files'])]), create=lambda tag, labels: hj.create(tag, labels, 'cpu-upgrade', 900), sigs=dict(sums))
+            with hj.launch_lock(f'depth maps {video.name}'):      # Q12: taken before any record or money row
+                rec = paidjob.start(hj.api, kind=kind, video=video.name, key=paidjob.key_of(kind, video.name, sums), items=files, flavor='cpu-upgrade', price_h=price, timeout=900, est=0.01,
+                                    what=f'depth maps for {len(files)} archive pictures, {model}', branch=paidjob.branch_of(video), again=again, approval=approval, approved_by='agent within the $3 run limit (Albert 19 Dec 2026)',
+                                    prepare=lambda tag: hj.upload(tag, spec_of(tag), [(video / f, rp) for f, rp in zip(files, spec_of(tag)['depth_files'])]), create=lambda tag, labels: hj.create(tag, labels, 'cpu-upgrade', 900), sigs=dict(sums))
             out_now.append(rec)
     results += [gi.collect(video, r, kind, model, wait) for r in out_now]
     tags = [r['tag'] for r in taken + out_now]

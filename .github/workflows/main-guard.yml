@@ -1,6 +1,6 @@
 # Work reaches main only as the merge commit of a pull request (scripts/ship.sh merges with merge_method=merge). A direct push to main has
-# ONE parent, so this check goes red on it (structure review, 17 Dec 2026): the repo is private on a free plan and GitHub cannot refuse the push,
-# so the rule is made visible instead. It reads the pushed commit only; it writes nothing.
+# ONE parent, so this check goes red on it (structure review, 17 Dec 2026). Branch protection on main (docs/SHIPPING.md) does not bind an
+# admin's token, so a direct push stays possible and this keeps it visible. It reads the pushed commit only; it writes nothing.
 name: main-guard
 on:
   push:

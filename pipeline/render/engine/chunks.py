@@ -143,6 +143,7 @@ def render(video, work):
         film_chunk(work / 'page.html', cache, c)
         return c['i']
     sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress      # PROGRESS.json after every chunk (PILOT_LESSONS 212)
+    if todo: import heavylock; heavylock.acquire('chunks film')      # Q12: the parallel shoots below are its children and pass
     n_done = 0; progress.write(work, 'film', 0 if todo else 1, len(todo) + 1, f'{len(plan) - len(todo)} of {len(plan)} paragraphs already cached' + ('' if todo else '; nothing to film, joining'))      # +1: the join is the last part, so a finished film never reads FINISHED while the join runs (review 12)
     with cf.ThreadPoolExecutor(film_workers()) as ex:
         for i in ex.map(film, todo): n_done += 1; print('filmed paragraph', i, flush=True); progress.write(work, 'film', n_done, len(todo) + 1, f'paragraph {i} filmed')

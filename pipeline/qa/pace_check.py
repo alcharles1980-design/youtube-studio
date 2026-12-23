@@ -103,7 +103,8 @@ def length(path):
     return float(r.stdout.strip())
 
 def summarise(text, code):
-    """-> dict(fail, head, slow) from pace_check's printed output (used by pictures_pack.py for map.md's header)."""
+    """-> dict(fail, head, slow) from pace_check's printed output (used by pictures_pack.py for map.md's header). Exit 3 = not run: fail is None, nothing was measured."""
+    if code == 3: return dict(fail=None, head='not run', slow='the heavy lock or the disk floor refused it')
     m = re.search(r'([\d.]+) a minute', text); lg = re.search(r'longest stretch without a change: ([\d.]+) s', text)
     slow = re.findall(r'SLOW: ([\d.]+) s from ([\d.]+) s', text)
     top = ', '.join(f'{g} s from {t} s' for g, t in sorted(slow, key=lambda x: -float(x[0]))[:5])
@@ -146,4 +147,8 @@ def main():
     sys.exit(0 if ok else 1)
 
 if __name__ == '__main__':
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render', 'engine')); import heavylock
+    if len(sys.argv) > 1 and not {'-h', '--help'} & set(sys.argv):      # help and usage measure nothing: no lock
+        try: heavylock.acquire('pace_check')      # Q12: it decodes or encodes a whole video
+        except SystemExit as e: print(f'PACE: not run. {e}', file=sys.stderr); sys.exit(3)      # 3 = not started: nothing was measured, so never read as FAIL
     main()

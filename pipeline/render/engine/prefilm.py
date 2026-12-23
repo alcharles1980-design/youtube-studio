@@ -92,7 +92,8 @@ def start(video, work):
         r = subprocess.run([sys.executable, str(HERE / 'render_video.py'), str(copy), str(work), '--stills'], stdout=fh, stderr=subprocess.STDOUT)
     if r.returncode:
         shutil.rmtree(copy, ignore_errors=True)
-        sys.exit(f'PREFILM: building the pages failed (exit {r.returncode}); read {work}/prefilm_stills.log')
+        held = next((l for l in (work / 'prefilm_stills.log').read_text(errors='replace').splitlines() if 'HEAVY LOCK' in l), '')
+        sys.exit(f'PREFILM: not started. {held}' if held else f'PREFILM: building the pages failed (exit {r.returncode}); read {work}/prefilm_stills.log')
     log = open(work / 'prefilm.log', 'w')
     p = subprocess.Popen([sys.executable, str(HERE / 'prefilm.py'), '_film', str(copy), str(work)], stdout=log, stderr=subprocess.STDOUT,
                          stdin=subprocess.DEVNULL, start_new_session=True)
@@ -115,6 +116,7 @@ def film(copy, work):
         def one(c):
             chunks.film_chunk(work / 'page.html', cache, c); return c['i']
         sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress
+        if todo: import heavylock; heavylock.acquire('prefilm')      # Q12: the parallel shoots below are its children and pass (as in chunks.py)
         n_done = 0; progress.write(work, 'prefilm', 0, max(len(todo), 1), 'started')
         with cf.ThreadPoolExecutor(chunks.film_workers()) as ex:
             for i in ex.map(one, todo): n_done += 1; print('filmed paragraph', i, flush=True); progress.write(work, 'prefilm', n_done, len(todo), f'paragraph {i} filmed')

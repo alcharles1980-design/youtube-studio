@@ -53,6 +53,8 @@ def sync_playwright():
 # films z-a frames; FAIL_AT makes the chunk that starts at that frame crash; every start and end is logged
 FAKE_SHOOT = r'''
 import json, os, subprocess, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import heavylock; heavylock.acquire('shoot', min_gb=0)      # as shoot.py does: films run side by side only because the job holds the lock for all of them
 a, z = int(sys.argv[4]), int(sys.argv[5])
 log = lambda **k: open(os.environ['FAKE_LOG'], 'a').write(json.dumps(k) + '\n')
 log(ev='film-start', a=a, t=time.time())
@@ -93,6 +95,7 @@ class Job:
         (d / 'fakes/huggingface_hub.py').write_text(FAKE_HUB); (d / 'fakes/playwright/__init__.py').write_text(''); (d / 'fakes/playwright/sync_api.py').write_text(FAKE_PW)
         (d / 'fakes/cloud_job.py').write_text(C.JOB_PY); (d / 'runner.py').write_text(RUNNER)
         (d / 'src/work/shoot.py').write_text(FAKE_SHOOT); (d / 'src/work/page.html').write_text('page')
+        for n in ('heavylock.py', 'diskcheck.py'): shutil.copy(pathlib.Path(C.__file__).parent / 'engine' / n, d / 'src/work' / n)      # the bundle carries them
         with tarfile.open(d / 'hub/cloud/T/work_0.tar', 'w') as t: t.add(d / 'src/work', arcname='work')
         spec = dict(jobs=[chunks_], commit='x', workers=workers, vcpus=vcpus, pins=C.job_pins() if hasattr(C, 'job_pins') else {}, apt_preferences=C.apt_preferences() if hasattr(C, 'job_pins') else ''); spec.update(spec_extra or {})
         (d / 'hub/cloud/T/jobspec.json').write_text(json.dumps(spec))
@@ -101,6 +104,7 @@ class Job:
         d = s.d; (d / 'cpu.max').write_text(cpu_max)
         e = dict(os.environ, FAKES=str(d / 'fakes'), FAKE_HUB=str(d / 'hub'), FAKE_LOG=str(d / 'log'), FAKE_FFMPEG=FFTOKEN, FAKE_X264=PINS['x264'][5:], FAKE_PLAYWRIGHT=PINS['playwright'],
                  JOBK='0', TAG='T', REPO='r', YS_JOB_DIR=str(d / 'job'), YS_APT_DIR=str(d / 'job'), YS_CGROUP_CPU_MAX=str(d / 'cpu.max')); e.update({k: str(v) for k, v in env.items()})
+        e = {k: v for k, v in e.items() if not k.startswith('YS_HEAVY')}      # a cloud container has no lock of this machine
         r = subprocess.run([sys.executable, str(d / 'runner.py')], env=e, capture_output=True, text=True, timeout=120); s.out = r.stdout + r.stderr; return r.returncode
 
     def log(s, ev=None):

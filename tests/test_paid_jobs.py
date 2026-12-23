@@ -3,6 +3,7 @@ ESTIMATE row before the launch, an off switch, a $0 close on a refused job, an A
 stand-in `huggingface_hub` package first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent. Run: python3 tests/test_paid_jobs.py"""
 import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+os.environ.setdefault('YS_HEAVY_LOCK', tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock')      # fake launches never take the machine's real heavy lock
 
 FAKE = r'''
 import io, json, os, pathlib, tarfile, types

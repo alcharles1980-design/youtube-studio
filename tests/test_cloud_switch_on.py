@@ -118,6 +118,11 @@ def test_prefilm_does_not_film_here_unless_asked():
     r = subprocess.run([*pre, '--path', 'local'], capture_output=True, text=True, cwd=ROOT, timeout=60); assert 'lines.json' in r.stdout + r.stderr, ('asked for: it goes on to read the video', r.stderr[-300:])
 
 
+def test_render_video_holds_no_heavy_lock_over_the_cloud_step():
+    """Q12 with the cloud: the wait can last an hour, so the lock is released before render_step and taken again (waiting) before the join"""
+    t = (ROOT / ENG / 'render_video.py').read_text(); i = t.index('cloud_render.render_step(')
+    assert 0 < t.find('heavylock.release(_heavy)') < i < t.find('_heavy = cloud_render.acquire_waiting(') < t.find("run(py, HERE / 'chunks.py'")
+
 if __name__ == '__main__':
     fails = []
     for n, f in sorted(globals().items()):

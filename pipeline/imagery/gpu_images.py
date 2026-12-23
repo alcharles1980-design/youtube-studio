@@ -171,13 +171,14 @@ def main(a):
         if worst > cap: sys.exit(f'REFUSED: worst case ${worst} is over the ${cap:g} run limit; lower --jobs or --timeout')
         if not items and not out_now and not results: print('nothing to make'); return 0
         if items:
-            paidjob.require_on(); paidjob.guard(worst, video.name, flag('--approval', ''))      # the whole batch, before the first job
-            for k in range(n):
-                ch = items[k::n]; spec = {'images': ch, 'depth': [c['id'] for c in ch if c['id'] not in ('p48map',)]}
-                rec = paidjob.start(hj.api, kind='image', video=video.name, key=paidjob.key_of('image', video.name, flavor, spec), items=[c['id'] for c in ch], flavor=flavor, price_h=price_h(flavor), timeout=timeout,
-                                    est=est / n, what=f'image + depth batch, {len(ch)} pictures, Z-Image-Turbo + Depth Anything V2 Small', branch=paidjob.branch_of(video), approval=flag('--approval', ''), again='--again' in a,
-                                    approved_by='agent within the $3 run limit (Albert 19 Dec 2026)', prepare=lambda tag: hj.upload(tag, spec), create=lambda tag, labels: hj.create(tag, labels, flavor, timeout), sigs={c['id']: paidjob.key_of(c) for c in ch})
-                out_now.append(rec); print('job out', rec['tag'], rec['job_id'])
+            with hj.launch_lock(f'pictures {video.name}'):      # Q12: taken before any record or money row
+                paidjob.require_on(); paidjob.guard(worst, video.name, flag('--approval', ''))      # the whole batch, before the first job
+                for k in range(n):
+                    ch = items[k::n]; spec = {'images': ch, 'depth': [c['id'] for c in ch if c['id'] not in ('p48map',)]}
+                    rec = paidjob.start(hj.api, kind='image', video=video.name, key=paidjob.key_of('image', video.name, flavor, spec), items=[c['id'] for c in ch], flavor=flavor, price_h=price_h(flavor), timeout=timeout,
+                                        est=est / n, what=f'image + depth batch, {len(ch)} pictures, Z-Image-Turbo + Depth Anything V2 Small', branch=paidjob.branch_of(video), approval=flag('--approval', ''), again='--again' in a,
+                                        approved_by='agent within the $3 run limit (Albert 19 Dec 2026)', prepare=lambda tag: hj.upload(tag, spec), create=lambda tag, labels: hj.create(tag, labels, flavor, timeout), sigs={c['id']: paidjob.key_of(c) for c in ch})
+                    out_now.append(rec); print('job out', rec['tag'], rec['job_id'])
     results += [collect(video, r, 'image', model, int(flag('--wait', 2400))) for r in out_now]
     return 3 if None in results else 1 if False in results else 0
 

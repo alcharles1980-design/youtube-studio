@@ -156,7 +156,7 @@ def unmerged_branches(today, run=git, fetch_failed=False):
     res = []
     for line in out.splitlines():
         name, _, ts = line.rpartition(' ')
-        if not name or name in ('origin', 'origin/HEAD', 'origin/main') or not ts.isdigit(): continue
+        if not name or name in ('origin', 'origin/HEAD', 'origin/main', 'origin/ids-claims') or not ts.isdigit(): continue      # ids-claims: the id record branch (scripts/ids.py), never merged by design
         age = (today - datetime.datetime.fromtimestamp(int(ts), clock.TZ).date()).days
         res.append((name, max(age, 0)))
     notes = []
@@ -166,7 +166,7 @@ def unmerged_branches(today, run=git, fetch_failed=False):
     else:
         have = set(local.split())
         heads = {l.split('refs/heads/', 1)[1].strip() for l in remote.splitlines() if 'refs/heads/' in l}
-        missing = sorted(h for h in heads if h != 'main' and f'origin/{h}' not in have)
+        missing = sorted(h for h in heads if h not in ('main', 'ids-claims') and f'origin/{h}' not in have)
         if missing: notes.append(f"{len(missing)} origin branch(es) not fetched ({', '.join(missing[:3])}{'...' if len(missing) > 3 else ''}): run `python3 scripts/pm.py report --fetch`")
     if fetch_failed: notes.append('fetch failed: the branch list is as old as the last successful fetch')
     return res, '; '.join(notes)

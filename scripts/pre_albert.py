@@ -62,6 +62,9 @@ def pace_verdict(opening, code, out):
     """-> (bad line or None, note or None). The OPENING pace rule is a FAIL; the BODY rule (15 a minute, no 8 s gap) is a WARN carrying the measured number beside the
     approved pilot's, until Albert sets the band (review C 8; pipeline/qa/pace_targets.json)."""
     if not code: return None, None
+    if code == 3:      # pace_check.py: not started (heavy lock or disk floor), so there is no number to warn or fail on
+        why = next((l for l in out.splitlines() if 'HEAVY LOCK' in l), '').strip()
+        return f'PACE: not run (heavy lock or disk floor): run this check again when the other job has ended. {why[:200]}', None
     if opening: return 'PACE: FAIL (see above)', None
     pm = json.loads((ROOT / 'pipeline/qa/pace_targets.json').read_text())['pilot_measured']['body_after_45s']
     got = re.search(r'(\d+ visible changes in [\d.]+ s = [\d.]+ a minute)', out)

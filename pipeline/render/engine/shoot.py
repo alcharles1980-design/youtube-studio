@@ -37,16 +37,20 @@ async def main(page, out, part=(0, 1), stills=None, rng=None, probe=0, draft='')
         ff.stdin.close(); r = ff.wait(); await b.close()
         if r == 0: os.replace(tmp, out); print('done', out, flush=True) if not rng else None
         else: sys.exit(r)
+def lock():      # Q12: a film is heavy; the render, pack or chunk step that started it already holds the lock, so it passes
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import heavylock; heavylock.acquire('shoot')
+
+
 args = sys.argv[1:]
 DRAFT = args[args.index('--draft') + 1] if '--draft' in args else os.environ.get('YS_DRAFT', '')
 if DRAFT and DRAFT not in DRAFT_MODES: sys.exit(f'shoot: --draft / YS_DRAFT is one of {DRAFT_MODES}, not {DRAFT!r}')
 if '--stills' in args:
-    k = args.index('--stills'); asyncio.run(main(args[0], args[1], stills=[float(x) for x in args[k + 1:]]))
+    k = args.index('--stills'); lock(); asyncio.run(main(args[0], args[1], stills=[float(x) for x in args[k + 1:]]))
 elif '--probe' in args:
-    k = args.index('--probe'); r = args.index('--range') if '--range' in args else None; asyncio.run(main(args[0], args[1], probe=int(args[k + 1]), rng=(int(args[r + 1]), int(args[r + 2])) if r else None))      # --probe K --range A Z: the probe of one stretch only (R18c trial, 20 Dec 2026)
+    k = args.index('--probe'); r = args.index('--range') if '--range' in args else None; lock(); asyncio.run(main(args[0], args[1], probe=int(args[k + 1]), rng=(int(args[r + 1]), int(args[r + 2])) if r else None))      # --probe K --range A Z: the probe of one stretch only (R18c trial, 20 Dec 2026)
 elif '--range' in args:
-    k = args.index('--range'); asyncio.run(main(args[0], args[1], rng=(int(args[k + 1]), int(args[k + 2])), draft=DRAFT))
+    k = args.index('--range'); lock(); asyncio.run(main(args[0], args[1], rng=(int(args[k + 1]), int(args[k + 2])), draft=DRAFT))
 elif '--part' in args:
-    k = args.index('--part'); asyncio.run(main(args[0], args[1], part=(int(args[k + 1]), int(args[k + 2])), draft=DRAFT))
+    k = args.index('--part'); lock(); asyncio.run(main(args[0], args[1], part=(int(args[k + 1]), int(args[k + 2])), draft=DRAFT))
 else:
-    asyncio.run(main(args[0], args[1]))
+    lock(); asyncio.run(main(args[0], args[1]))
