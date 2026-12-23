@@ -12,3 +12,4 @@ date,area,event,real,findings,source,sha
 2026-12-23,ship-checks,review,1,R12-3,docs/reviews/quality_phase1_review12.md,5c684274b05d597ffc397aea5d884c82c3151f73b13f228bcd92422968bfc7a3
 2026-12-23,review-gates,review,8,T1;T2;T3;T4;T5;T6;T7;T8,docs/reviews/ruleskb_review1.md,5dcfc735a76a66c17bc49288243e4ddbdde2d536bd4c95329d4c7da28e10d7ba
 2026-12-23,review-gates,review,4,U1;U2;U3;U4,docs/reviews/ruleskb_review2.md,334cd5491574cceb3d476faa78845ef554210a75bb632b7da01680998b19ace9
+2026-12-23,review-gates,review,0,,docs/reviews/ruleskb_review3.md,60027155d6ae87dd0db4239b839623cbef2bd6a2ea6aef8de68277e5f17067bc
