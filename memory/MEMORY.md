@@ -119,6 +119,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · A browser measurement that reads the page before images decode differs between runs: await img.decode() after every render() _(ops/picture-checks, claude-sonnet-5-6)_
 - 2026-12-22 · A measurement's staleness hash must cover every input (voice/*.json, visuals data), and the pictures pack measures a copy whose timing files it rewrites _(ops/picture-checks, claude-sonnet-5-6)_
 - 2026-12-22 · GitHub's runner has no numpy: modules a guard test imports must not need it at import time _(ops/paid-job-guard, unknown)_
+- 2026-12-22 · Flipping a config default that was read by every render mode would have refused --stills, --opening and drafts: apply a default only to the mode it is for, and refuse --path=x so an unread flag cannot send paid jobs _(ops/cloud-on, unknown)_
+- 2026-12-23 · A default chosen only under one flag (--chunks) left the plain full render filming locally; test every argv form that reaches the expensive path _(ops/cloud-on, unknown)_
 - 2026-12-22 · The workspace restarts and kills long local jobs: run heavy checks of a pushed commit with pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md) _(ops/cloud-checks, unknown)_
 - 2026-12-22 · A cloud job that runs repo code takes HF_TOKEN out of the environment first; only the media fetch and the upload get it _(ops/cloud-checks, unknown)_
 - 2026-12-22 · auto-merge without a required check merges at once: ship enables it only when main requires the gate job _(ops/fast-ship, unknown)_
@@ -136,6 +138,10 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · A size or word limit tested only on a fixture can be broken on every real video: the SpaceX scriptwriter brief was 1009 words above the rules block against a limit of 800 (T9) _(ops/rules-kb, claude-sonnet-5-6)_
 - 2026-12-23 · A test of an approval or provenance claim must use the real cases that over-claim: a mention, a range end-point, a superseded row and an open question all looked like approval _(ops/rules-kb, unknown)_
 - 2026-12-23 · A test that lists files with git ls-files passes vacuously in a git archive copy: git init the scratch copy before a fail-first run _(ops/rules-kb, unknown)_
+- 2026-12-23 · A new 'not now' outcome (HeavyBusy leaves a job unfetched) must be traced through every caller that closes a record: abandon closed it as abandoned and the paid chunks would have been filmed and paid for again _(ops/cloud-on, claude-sonnet-5-6)_
+- 2026-12-23 · Tests that run render_video.py past the path choice need ~/.venvs/render; GitHub's runner has none. Run them once with YS_RENDER_PYTHON=/nonexistent before hand-off _(ops/cloud-on, claude-sonnet-5-6)_
+- 2026-12-23 · Write review rows in test comments as hf_rev<N>_<id>; a bare id in a test is counted as a catcher for that flaw _(ops/cloud-on, claude-sonnet-5-6)_
+- 2026-12-23 · after merging main, a 3-way merge can interleave sessions/costs.csv; rebuild it as main's file plus this branch's extra rows at the end before committing _(ops/cloud-on, claude-opus-5-5)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

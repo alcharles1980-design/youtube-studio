@@ -138,7 +138,7 @@ def render(video, work):
     plan = chunk_plan(work / 'page.html')
     todo = [c for c in plan if not usable(cache / f"{c['key']}.mp4", c['n'])]
     print(f"chunks: {len(plan)} paragraphs, {len(plan) - len(todo)} reused, {len(todo)} to film", flush=True)
-    if todo and os.environ.get('YS_NO_LOCAL_FILM'): sys.exit(f"chunks: {len(todo)} chunk(s) are still missing after the cloud step and YS_NO_LOCAL_FILM is set (--path cloud): not filming them locally; paragraphs {[c['i'] for c in todo][:12]}")
+    if todo and os.environ.get('YS_NO_LOCAL_FILM'): sys.exit(f"chunks: {len(todo)} chunk(s) are still missing after the cloud step and YS_NO_LOCAL_FILM is set (--path cloud): not filming them locally; fix the cause and run the same render again; paragraphs {[c['i'] for c in todo][:12]}")
     def film(c):
         film_chunk(work / 'page.html', cache, c)
         return c['i']

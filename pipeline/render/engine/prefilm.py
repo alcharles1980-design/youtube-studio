@@ -1,10 +1,11 @@
-"""Pre-film the body's chunk cache while reviews and voice retakes are still open (19 Dec 2026).
-The final render (render_video.py VIDEO WORK --chunks) then re-films only the paragraphs that changed: about 80 minutes on
-2 CPUs becomes minutes at the end. Nothing filmed here is a film for anyone: it only fills WORK/chunks/.
+"""Pre-film the body's chunk cache ON THIS MACHINE, only when a person asks for it (--path local; R20z).
+NOT a normal step since 22 Dec 2026: the final render (render_video.py VIDEO WORK --chunks) films its missing chunks in the cloud
+(Hugging Face, docs/PIPELINE.md), so nothing is filmed here ahead of it. Without --path local, `start` refuses and says so.
+Nothing filmed here is a film for anyone: it only fills WORK/chunks/.
 usage:
-  python3 pipeline/render/engine/prefilm.py start content/<folder> WORK_DIR   copy, hybrid timings, pages, then film in the background
-  python3 pipeline/render/engine/prefilm.py status WORK_DIR                  chunks filmed so far; running or not
-  python3 pipeline/render/engine/prefilm.py stop WORK_DIR                    = render_video.py --stop WORK_DIR
+  python3 pipeline/render/engine/prefilm.py start content/<folder> WORK_DIR --path local   copy, hybrid timings, pages, then film in the background
+  python3 pipeline/render/engine/prefilm.py status WORK_DIR                                chunks filmed so far; running or not
+  python3 pipeline/render/engine/prefilm.py stop WORK_DIR                                  = render_video.py --stop WORK_DIR
 Timings (hybrid): a sentence whose words are unchanged since the voice was recorded keeps its recorded length; a changed or new
 sentence is estimated at its paragraph's recorded pace; a removed one gives its time back; the rows after a change shift (hook and
 body each on their own clock). A chunk reads times relative to its own paragraph, so every unchanged paragraph is filmed exactly as
@@ -140,7 +141,10 @@ def status(work):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a[:1] == ['start'] and len(a) == 3: start(a[1], a[2])
+    if a[:1] == ['start'] and len(a) == 5 and a[3:] == ['--path', 'local']: start(a[1], a[2])
+    elif a[:1] == ['start'] and len(a) == 3:
+        sys.exit(f'PREFILM: nothing was filmed. The body is filmed in the cloud by the final render: python3 pipeline/render/engine/render_video.py {a[1]} {a[2]} --chunks   '
+                 '(Pre-filming here is only for a person who asks for it: add --path local.)')
     elif a[:1] == ['status'] and len(a) == 2: status(a[1])
     elif a[:1] == ['stop'] and len(a) == 2:
         w = pathlib.Path(a[1]).resolve(); render_lock.stop(w)

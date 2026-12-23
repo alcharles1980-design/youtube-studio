@@ -52,4 +52,4 @@ may be shown) and codes the rivals studied (`pipeline/research/structure_study.p
 - `pipeline/yt-templates/voice.md`: the youtube-agent-skill's blank voice template.
 - The pilot scripts still have workspace paths (`/home/claude/...`); make them take arguments when they become a skill.
 
-- **Pre-film (19 Dec 2026):** `python3 pipeline/render/engine/prefilm.py start|status|stop` fills `WORK/chunks/` from a check copy with hybrid timings while the reviews and voice retakes run; the final `render_video.py --chunks` re-films only the changed paragraphs. The chunk key includes the previous paragraph's beats (KEY_VERSION in chunks.py).
+- **Pre-film (19 Dec 2026; off since 23 Dec 2026):** the final render films its missing chunks on Hugging Face (`docs/PIPELINE.md`), so do not pre-film here; `prefilm.py start` refuses unless a person asks for it (`--path local`).
