@@ -1,17 +1,19 @@
 # Cloud render path (switched on 22 Dec 2026)
 
-The stage-by-stage production pipeline is `pipeline/PIPELINE.md`. This page covers only where the full render's body is filmed.
+The stage-by-stage production pipeline is `pipeline/PIPELINE.md`. This page covers where a full render runs: the body film and the tail.
 
 ## What runs where
 - A full render (`render_video.py VIDEO WORK`, with or without `--chunks`; not `--draft`, `--stills` or `--opening`) films its missing body chunks on Hugging Face CPU Jobs: `ops/engine.json` `"default_path": "cloud"` (a missing key is cloud too).
 - `prefilm.py` (filming the cache here ahead of the render) runs only when a person adds `--path local`.
-- The join, sound, copies and checks run on the chat machine, as before. So do the hook, the stills, the opening test and drafts.
+- The join, sound, upload and phone copies and the finished-file checks (`final_check`, number holds, pace) run on ONE more cloud job (`pipeline/render/cloud_tail.py`), from the PUSHED commit: commit and push `pipeline/` first, or the render refuses before it films. The hook, the stills, the opening test and drafts run on the chat machine.
+- Back on this machine: `upload-1080p.mp4`, `phone-720p.mp4`, `final_check.json` / `.md`, `chapters.json`, their `.inputs.json` records. The master stays in the dataset (`tail/<key>/`); **keep it until the video is published**. To fetch it: `python3 pipeline/render/cloud_tail.py master WORK`.
+- The tail job reads the chunks where the film jobs left them; it uploads only files the dataset does not hold (by sha256) and lists them. The same inputs never pay twice: a finished result is fetched again. A failed tail stops the render with the cloud retry command; after two failed jobs of the same inputs add `YS_TAIL_AGAIN=1`.
 - Albert, 22 Dec 2026 20:48 ET: "Focus immediately on cloud rendering and doing everything that's possible on cloud".
 
 ## When the cloud fails: fix it and run the cloud again
 Albert, 22 Dec 2026 21:22 ET: "if something fails on the cloud, any aspect, that we fix the issue and make the cloud work and not fall back to working locally here ... we continue fixing the cloud until it works."
 
-1. The render stops. It names the paragraphs not filmed and prints the command that retries in the cloud. Nothing is filmed locally.
+1. The render stops. For the film step it names the paragraphs not filmed and prints the command that retries in the cloud. Nothing is filmed locally.
 2. Find the cause in the lines above that message, or with `python3 pipeline/render/cloud_render.py status --work WORK`.
 3. Fix the cause (code goes through the normal branch and tests).
 4. Run the printed command. Cached chunks are kept and an open run is continued, so a job is never launched twice.

@@ -1,0 +1,48 @@
+"""run_tail.py: the program INSIDE the Hugging Face CPU job of pipeline/render/cloud_tail.py. Its source is sent with the job (`python -c`). It only sets the machine up (the pinned ffmpeg, the
+repo at the PUSHED commit) and then runs that commit's `cloud_tail.py job`, so the join, the encodes and the checks are the code of the commit being rendered. It uploads tail.log, then
+result.json last (a result on the hub means the run is complete). The token is a job secret and is never printed. Env: REPO, KEY, COMMIT, URL, HF_TOKEN."""
+import json, os, pathlib, random, subprocess, sys, time
+
+REPO, KEY, COMMIT, URL = (os.environ[k] for k in ('REPO', 'KEY', 'COMMIT', 'URL'))
+W = pathlib.Path(os.environ.get('YS_JOB_DIR', '/w')); W.mkdir(exist_ok=True)
+
+
+def retry(what, fn, tries=6):
+    gap = 5
+    for a in range(tries):
+        try: return fn()
+        except Exception as e:
+            if a == tries - 1: raise
+            print('retry', what, a + 1, type(e).__name__, str(e)[:200], flush=True); time.sleep(gap + random.random() * gap); gap = min(120, gap * 2)
+
+
+def put(f, name):
+    retry(name, lambda: api.upload_file(path_or_fileobj=str(f), path_in_repo=f'tail/{KEY}/{name}', repo_id=REPO, repo_type='dataset'))
+
+
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'numpy', 'pillow', 'huggingface_hub'], check=True, stdout=subprocess.DEVNULL)
+from huggingface_hub import HfApi, hf_hub_download
+api = HfApi()
+spec = json.load(open(retry('spec', lambda: hf_hub_download(REPO, f'tail/{KEY}/spec.json', repo_type='dataset', local_dir=str(W / 'dl')))))
+(W / 'spec.json').write_text(json.dumps(spec))
+log = W / 'tail.log'
+with open(log, 'w') as out:
+    def sh(cmd, **k):
+        """one step, its output in the job's log and in tail.log -> the exit code"""
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', **k)
+        for line in p.stdout: print(line, end='', flush=True); out.write(line); out.flush()
+        return p.wait()
+    pathlib.Path(os.environ.get('YS_APT_DIR', '/etc/apt/preferences.d')).joinpath('ys-ffmpeg').write_text(spec['apt_preferences'])
+    rc = 1
+    for a in range(3):      # a mirror fault usually passes
+        rc = sh(['bash', '-c', f"apt-get update -qq && apt-get install -y -qq --allow-downgrades git ffmpeg={spec['pins']['apt']} >/tmp/apt.log 2>&1 || {{ tail -5 /tmp/apt.log; exit 1; }}"])
+        if not rc: break
+        time.sleep(15 * (a + 1))
+    repo = W / 'repo'
+    if not rc: rc = sh(['bash', '-c', f'git init -q "{repo}" && cd "{repo}" && git remote add origin "{URL}" && for i in 1 2 3; do git fetch -q --depth 1 origin {COMMIT} && break; sleep 10; done && git checkout -q {COMMIT}'])
+    if not rc: rc = sh([sys.executable, '-u', str(repo / 'pipeline/render/cloud_tail.py'), 'job', str(W)])
+    out.write(f'(job step exit {rc})\n')
+put(log, 'tail.log')
+if rc: sys.exit(rc)
+put(W / 'result.json', 'result.json')
+print('UPLOADED', flush=True)
