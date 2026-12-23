@@ -97,6 +97,29 @@ def test_merging_main_alone_does_not_void_the_review(b):
     b.g('checkout', 'main', '--', 'code.py'); b.save('drop the fix')
     refused(b, b.ship(), 'code.py')
 
+def test_generated_and_review_records_do_not_void_a_review(b):
+    (b.work / 'ops').mkdir(exist_ok=True); (b.work / 'ops/fix_rounds.csv').write_text('h\nr1\n'); b.save('log')
+    b.reviewed()
+    for f, text in (('channel/CURRENT_RULES.md', 'built\n'), ('docs/reviews/r2.md', 'report\n'), ('ops/fix_rounds.csv', 'h\nr1\nr2\n')):
+        (b.work / f).parent.mkdir(parents=True, exist_ok=True); (b.work / f).write_text(text)
+    b.save('records'); passed_gate(b, b.ship())
+    (b.work / 'ops/fix_rounds.csv').write_text('h\nr2\n'); b.save('a round removed')
+    refused(b, b.ship(), 'fix_rounds.csv')
+    for f in ('channel/RULES.md', 'docs/SHIPPING.md', 'ops/engine.json'):
+        b.reviewed()
+        (b.work / f).parent.mkdir(parents=True, exist_ok=True); (b.work / f).write_text('x\n'); b.save(f)
+        refused(b, b.ship(), f)
+
+def test_a_merge_of_main_stays_covered_when_main_moves_on(b):
+    b.reviewed()
+    def main_writes(text):
+        b.g('switch', '-q', 'main'); (b.work / 'other.py').write_text(text); b.save('main moves'); b.g('push', '-q', 'origin', 'main'); b.g('switch', '-q', 'feat/x')
+    main_writes('o = 2\n'); b.g('merge', '-q', '--no-edit', 'main')
+    main_writes('o = 3\n')                               # after the merge, the same file changes on main again
+    passed_gate(b, b.ship())
+    (b.work / 'other.py').write_text('o = 99\n'); b.save('a change of our own on top')
+    refused(b, b.ship(), 'other.py')
+
 def test_reviewed_refuses_bad_records(b):
     sha = b.g('rev-parse', 'HEAD')
     for rep, c, needle, env in (
