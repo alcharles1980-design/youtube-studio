@@ -234,3 +234,4 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] PILOT_LESSONS 218 -> a filing number that cites XBRL equals the saved fact (xbrl_match)
 - [ ] PILOT_LESSONS 219 -> every claim row has its saved file with a recorded sha256 (evidence_check)
 - [ ] R20z (22 Dec 2026) -> the full render films in the cloud by default; a cloud failure is fixed in the cloud and never falls back to local (test_cloud_switch_on)
+- [ ] R21a (23 Dec 2026) -> cloud and local chunks are byte-identical (mbtree=0, CRF 19, --disable-lcd-text; whole-paragraph parity) (test_cloud_harden)
