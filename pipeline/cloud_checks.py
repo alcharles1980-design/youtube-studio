@@ -16,12 +16,17 @@ sys.path.insert(0, str(ROOT / 'pipeline'))
 import paidjob
 
 DATASET = 'Greattests/youtube-studio-media'
-IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'
+IMAGE = 'mcr.microsoft.com/playwright/python:v1.66.1-noble'      # pictures
+CI_IMAGE = 'ubuntu:26.04'      # suite and tests: what validate.yml's `ubuntu-latest` is (22 Dec 2026)
+CI_RUNNERS = ('ubuntu-latest', 'ubuntu-26.04')
+# actions of validate.yml the job stands in for: checkout = the clone, gitleaks = the pinned release, upload-artifact = only shares files between CI jobs
+CI_USES = ('actions/checkout', 'gitleaks/gitleaks-action', 'actions/upload-artifact')
+BOOT = 'command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq python3 >/dev/null) || exit 1; exec python3 -c "$0"'      # ubuntu:26.04 has no python
 KIND = 'check'
 REPO_VIDEO = 'repo-checks'      # the name the run record and cost rows use for a check that belongs to no video
 PRICE_MIN = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005, 'cpu-xl': 0.016667, 'cpu-performance': 0.031667}      # $ a minute (22 Dec 2026; used only when HfApi().list_jobs_hardware() is not reachable)
 JOB_CAP_USD = 0.50
-TIMEOUT = {'suite': 3600, 'tests': 900, 'pictures': 3600}
+TIMEOUT = {'suite': 5400, 'tests': 1200, 'pictures': 3600}
 EXPECTED_MIN = {'suite': 25, 'tests': 4, 'pictures': 20}      # only for the estimate on the ESTIMATE row
 POLL = 15
 
@@ -34,15 +39,66 @@ def git(*a):
     return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
 
 
+def origin_heads_with(sha):
+    """-> branch names at origin whose tip is or contains sha, asked of origin itself: a clone's tracking refs may cover only main, or be stale"""
+    r = git('ls-remote', '--heads', 'origin')
+    if r.returncode: raise NoVerdict('origin could not be asked (git ls-remote): ' + r.stderr.strip()[-200:] + ' Nothing was launched.')
+    heads = {ref.removeprefix('refs/heads/'): tip for tip, ref in (l.split('\t') for l in r.stdout.splitlines() if l)}
+    on = [b for b, tip in heads.items() if tip == sha]
+    if on: return on
+    here = lambda tip: git('cat-file', '-e', tip + '^{commit}').returncode == 0
+    missing = [b for b, tip in heads.items() if not here(tip)]
+    if missing: git('fetch', '-q', '--no-tags', 'origin', *[f'refs/heads/{b}' for b in missing])
+    return [b for b, tip in heads.items() if here(tip) and git('merge-base', '--is-ancestor', sha, tip).returncode == 0]
+
+
+def ci_plan(sha):
+    """-> (install commands, every command) of the CI workflow AT THE COMMIT, so the job cannot drift from CI. Anything this cannot reproduce is refused, never skipped."""
+    import yaml
+    def read(path):
+        r = git('show', f'{sha}:{path}')
+        if r.returncode: raise NoVerdict(f'{path} is not in commit {sha[:12]}: nothing to copy CI from. Nothing was launched.')
+        return yaml.safe_load(r.stdout) or {}
+    wf = read('.github/workflows/validate.yml')
+    def no(why): raise NoVerdict(f'REFUSED: .github/workflows/validate.yml {why}, which the cloud job does not reproduce. Teach pipeline/cloud_checks.py (ci_plan) first. Nothing was launched.')
+    def env_ok(e, where):
+        if set(e or {}) - {'SHARD', 'SHARDS'}: no(f'sets env {", ".join(sorted(set(e) - {"SHARD", "SHARDS"}))} on {where}')
+    env_ok(wf.get('env'), 'the workflow')
+    cmds = []
+    for name, job in wf['jobs'].items():
+        steps = job.get('steps') or []
+        if any(str(s.get('uses', '')).startswith('actions/download-artifact@') for s in steps): continue      # only gathers what other jobs made
+        if job.get('runs-on') not in CI_RUNNERS: no(f'job {name} runs on {job.get("runs-on")!r} (the job here is {CI_IMAGE})')
+        extra = set(job) - {'runs-on', 'steps', 'strategy', 'permissions', 'name', 'timeout-minutes', 'env', 'needs'}
+        if extra: no(f'job {name} has {", ".join(sorted(extra))}')
+        env_ok(job.get('env'), f'job {name}')
+        for s in steps:
+            if set(s) - {'name', 'run', 'uses', 'with', 'env', 'id'}: no(f'has a step with {", ".join(sorted(set(s) - {"name", "run", "uses", "with", "env", "id"}))}')
+            if 'uses' in s:
+                if s['uses'].split('@')[0] not in CI_USES: no(f'uses {s["uses"]}')
+                continue
+            cmd = s['run'].strip()
+            if re.search(CHECK_REPO_STEP, cmd) and 'CHECK_REPO_SHARD' in cmd: cmd = 'bash scripts/repo_ci.sh'      # CI splits the files over jobs; all shards = the whole run
+            else: env_ok(s.get('env'), f'the step {cmd[:60]!r}')
+            if '${{' in cmd or (re.search(r'\$\{?SHARDS?\b', cmd)): no(f'has an expression in the step {cmd[:60]!r}')
+            if cmd not in cmds: cmds.append(cmd)
+    setup = [c for c in cmds if re.search(r'\b(apt-get|pip3?)\b[^\n]*\binstall\b', c)]
+    own = read('.agent-team.yaml').get('ci_setup')      # what scripts/repo_ci.sh runs before the tests (a `tests` run does not call it)
+    return setup + ([own.strip()] if own else []), cmds
+
+
+CHECK_REPO_STEP = r'scripts/repo_ci\.sh|tests/check_repo\.py'
+
+
 def pushed_commit(ref):
     """-> (full sha, branch name it is on at origin, repo url without credentials). Refuses a commit origin does not have: the job clones from GitHub."""
     r = git('rev-parse', '--verify', f'{ref}^{{commit}}')
     if r.returncode: raise NoVerdict(f'no commit {ref!r} here')
     sha = r.stdout.strip()
-    on = [b.strip() for b in git('branch', '-r', '--contains', sha, '--format=%(refname:short)').stdout.split('\n') if b.strip().startswith('origin/') and b.strip() != 'origin/HEAD']
+    on = origin_heads_with(sha)
     if not on: raise NoVerdict(f'commit {sha[:12]} is on no origin branch: push it first (the job clones it from GitHub). Nothing was launched.')
-    mine = 'origin/' + git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
-    branch = (mine if mine in on else 'origin/main' if 'origin/main' in on else on[0]).split('/', 1)[1]
+    mine = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+    branch = mine if mine in on else 'main' if 'main' in on else sorted(on)[0]
     url = re.sub(r'^git@github\.com:', 'https://github.com/', git('remote', 'get-url', 'origin').stdout.strip())
     url = re.sub(r'^https://[^/@]*@', 'https://', url)      # never send a token that sits in the remote URL
     return sha, branch, url
@@ -95,8 +151,12 @@ def launch(api, o):
     check, video, part = plan(o.mode, o.targets, sha)
     timeout = o.timeout or TIMEOUT[o.mode]; price_h, est, _ = cost_of(api, o.mode, o.flavor, timeout)
     source = (ROOT / 'pipeline/cloudjobs/run_check.py').read_text()
-    key = paidjob.key_of(KIND, sha, check, part, IMAGE, source)
-    spec = dict(part, mode=o.mode, check=check, commit=sha, branch=branch, url=url, key=key, image=IMAGE, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
+    image = IMAGE if o.mode == 'pictures' else CI_IMAGE
+    if o.mode != 'pictures':
+        setup, steps = ci_plan(sha)
+        part = dict(part, user='runner', setup=setup, **({'steps': steps} if o.mode == 'suite' else {}))
+    key = paidjob.key_of(KIND, sha, check, part, image, source, BOOT)
+    spec = dict(part, mode=o.mode, check=check, commit=sha, branch=branch, url=url, key=key, image=image, timeout=timeout, dataset=DATASET, dir=f'checks/{sha}/{check}')
     what = f'{check} of commit {sha[:12]}'
     common = dict(kind=KIND, video=video, key=key, items=[f'{sha[:12]}:{check}'], flavor=o.flavor, price_h=price_h, timeout=timeout, est=est, what=what, fetches=True,
                   approved_by='agent within the $3 run limit (Albert 19 Dec 2026)')
@@ -114,7 +174,7 @@ def launch(api, o):
         token = get_token()
         if not token: raise NoVerdict('no Hugging Face token on this machine')
         def create(tag, labels):
-            return api.run_job(image=IMAGE, command=['python3', '-c', source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
+            return api.run_job(image=image, command=['bash', '-c', BOOT, source], flavor=o.flavor, env={'SPEC': json.dumps(dict(spec, tag=tag))}, secrets={'HF_TOKEN': token}, timeout=timeout, labels=labels)
         def prepare(tag): api.create_repo(DATASET, repo_type='dataset', private=True, exist_ok=True)
         if o.again: shutil.rmtree(ROOT / 'WORK/cloud_checks' / spec['dir'], ignore_errors=True)      # the earlier run's outputs here
         rec = paidjob.start(api, create=create, prepare=prepare, again=o.again, block_done=True, **common)
@@ -171,6 +231,8 @@ def report(res, rec, folder):
     for s in res['steps']:
         print(f"  {'ok  ' if s['ok'] else 'FAIL'} {s['name']} ({s['seconds']:.0f} s)")
         for l in s['failing']: print('       ' + l)
+    d = sorted((res.get('durations') or {}).items(), key=lambda kv: -kv[1])
+    if d: print(f'  {len(d)} test files timed (all in {folder / "result.json"}); slowest: ' + '; '.join(f'{n} {s:.0f} s' for n, s in d[:3]))
     if res.get('missing'): print('  NOT RUN (not in this commit): ' + ', '.join(res['missing']))
     print(f'  full log: {folder / "log.txt"}')
     return 0 if res['ok'] else 2 if res.get('error') else 1

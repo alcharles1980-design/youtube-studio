@@ -15,25 +15,30 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 
 `tests` mode refuses a file that defines `test_` functions with no `__main__` runner: run as a script it would pass having run nothing.
 
-## What a suite PASS covers, compared with CI
-- Same steps as `.github/workflows/validate.yml`: `tests/test_hooks.sh`, `adapter.py check`, `tests/check_repo.py` (every test file), `skill_lint.py`, gitleaks (8.24.3, over the commits the branch adds to `origin/main`; for a commit on main, what it brought in).
-- Not the same tree on a pull request: CI tests the merge with main, this tests the branch head. A branch behind main can pass here and fail in CI.
-- The job also has things CI lacks (Playwright, tesseract, wamerican, root), so tests that skip themselves in CI really run here. It can fail where CI is green.
+## `suite` and `tests` copy CI's machine; what a PASS covers
+- The commands are read at launch from the commit's own `.github/workflows/validate.yml` (every `run:` step, in order) and `.agent-team.yaml` `ci_setup`, so a new apt or pip install in CI reaches the job by itself. The secret scan is gitleaks 8.24.3 over the commits the branch adds to `origin/main`. Sharded test jobs run here as one whole run.
+- Anything in the workflow the job does not reproduce (a new action such as `setup-node`, another runner, a new kind of step) is refused before launch, and `tests/test_cloud_checks.py` turns red on the pull request that adds it.
+- Image `ubuntu:26.04` (CI's `ubuntu-latest` on 22 Dec 2026), its apt python (3.14), node 24.24.0 (pinned, checksummed), a venv for the pip installs, a non-root user `runner` with sudo, `CI=true`. No Playwright, tesseract or word list, as in CI: tests that skip themselves in CI skip here too.
+- What the runner image has preinstalled cannot be derived (`RUNNER_APT` and the node pin in `run_check.py`). When GitHub moves `ubuntu-latest`, update them; the run log's "Runner Image" group names the image.
+- Differences that remain: the kernel (Hugging Face's host, recorded in `result.json`), the runner image's other preinstalled programs and fonts, and the tree: CI tests a pull request's merge with main, this tests the branch head.
+- Time per test file is saved in `result.json` `durations`.
+- It is slower than GitHub: the first run on the copied machine took 60 min in the job (GitHub: 29 min). A step other than the repo check is cut at 25 min.
 - Python packages are whatever the requirements files resolve to that day.
 
 ## What happens
-- The job (`pipeline/cloudjobs/run_check.py`, sent with the launch) clones the public repo at the commit, installs `ffmpeg jq tesseract-ocr wamerican`, `requirements-tests.txt`, `requirements-render.txt` and Playwright 1.66.1, then runs the check.
-- Image: `mcr.microsoft.com/playwright/python:v1.66.1-noble` (Ubuntu 24.04, as CI). The versions installed are recorded in `result.json`.
+- The job (`pipeline/cloudjobs/run_check.py`, sent with the launch) sets up the machine above (pictures: below), clones the public repo at the commit and runs the check.
+- "Pushed" is asked of origin itself (`git ls-remote`), so a clone that tracks only `main` still finds a pushed branch.
 - It writes `result.json`, `log.txt` (and `pack/` for pictures) to the private dataset `Greattests/youtube-studio-media`, `checks/<commit>/<check>/`. Fetched to `WORK/cloud_checks/`.
 
 ## Picture checks (when the picture-checks work is on main)
+- `pictures` is not a CI step: image `mcr.microsoft.com/playwright/python:v1.66.1-noble`, `ffmpeg jq tesseract-ocr wamerican`, `requirements-tests.txt`, `requirements-render.txt`, Playwright 1.66.1.
 - `ocr_check.py`, `note_match.py` and `legibility.py` run when the checked commit has them; until then the result lists them under NOT RUN. Legibility needs the built page, so it runs inside the pictures pack and shows in `map.md`.
 - CLIP ViT-B/32 ONNX (MIT; Albert, 22 Dec 2026: "Yes - can we build it into cloud?"), revision `6b7c5237`, is fetched while the job is set up; the checks then run with `HF_HUB_OFFLINE=1`. A commit whose `note_match.py` pins another revision gets no download and no verdict.
 - A `map.md` line that says FAIL, "could not run" or `X: skipped` (a check that crashed) fails the run.
 
 ## Money and safety
 - Records, launch-once, adopt after a crash, ESTIMATE and ACTUAL rows, the money guard and the off switch (`ops/engine.json` `paid_jobs`, `YS_PAID_JOBS=off`) are `pipeline/paidjob.py`'s. `paidjob.py status | reconcile | abandon TAG` work on these runs.
-- cpu-upgrade is $0.03 an hour (the price is read from Hugging Face at launch; a built-in table is used if that list cannot be read). Every job has a timeout (suite and pictures 1 h, tests 15 min); a worst case above $0.50 is refused.
+- cpu-upgrade is $0.03 an hour (the price is read from Hugging Face at launch; a built-in table is used if that list cannot be read). Every job has a timeout (suite 1.5 h, pictures 1 h, tests 20 min); a worst case above $0.50 is refused.
 - The token is a job secret. It is removed from the environment before repo code runs; only the media fetch and the upload get it. Repo code runs as root in the job and could still dig it out, so check only commits of our own branches (only commits on an `origin/` branch are accepted).
 
 ## Limits
@@ -41,5 +46,5 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - A dead or broken job is not retried by itself: read the message, then `--again`.
 - A pictures run is booked to the video, so it counts against the video budget; other checks are booked to `repo-checks`.
 - The ESTIMATE and ACTUAL rows change `sessions/costs.csv` (tracked): commit them.
-- Python in the job is the image's (3.12, as CI), not the workspace's 3.13. Python packages are not version-pinned beyond the requirements files.
+- Python in the job is the image's (suite and tests 3.14 as CI, pictures 3.12), not the workspace's 3.13. Python packages are not version-pinned beyond the requirements files.
 - `scripts/ship.sh` does not use this yet.

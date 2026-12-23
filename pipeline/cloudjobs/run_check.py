@@ -1,21 +1,39 @@
 """run_check.py: the program INSIDE the Hugging Face CPU job of pipeline/cloud_checks.py (docs/CLOUD_CHECKS.md). Its source is sent with the job (`python3 -c`), so the commit being
-checked need not contain it. It clones the public repo at one commit, installs what CI installs, runs the check, and uploads result.json + log.txt (+ the pictures pack) to the
+checked need not contain it. It clones the public repo at one commit, sets up what the check needs, runs it (suite and tests: CI's runner and CI's own commands, from the launch), and uploads result.json + log.txt (+ the pictures pack) to the
 private dataset under checks/<commit>/<check>/. It exits 0 whenever result.json was uploaded (pass or fail is IN the file). The token is taken out of the environment before any
 repo code runs; only the media fetch and the upload get it. Env: SPEC (json), HF_TOKEN (secret)."""
 import json, os, pathlib, platform, re, signal, subprocess, sys, time
 
+# suite and tests copy the GitHub runner (ubuntu-latest = ubuntu-26.04, image 20261214.36): what it has preinstalled, and nothing that validate.yml installs for itself.
+RUNNER_APT = ['git', 'curl', 'wget', 'ca-certificates', 'sudo', 'python3-venv', 'python3-pip', 'gh', 'unzip', 'zip', 'xz-utils', 'file', 'rsync', 'procps', 'psmisc', 'tzdata', 'openssh-client', 'fontconfig', 'fonts-dejavu-core']
+NODE_VERSION = '24.24.0'      # the runner's node (tests/test_page_tmpl_blank_note.py runs the page template in it)
+NODE_URL = f'https://nodejs.org/dist/v{NODE_VERSION}/node-v{NODE_VERSION}-linux-x64.tar.xz'
+NODE_SHA = 'e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17'
+CHECK_REPO_STEP = r'scripts/repo_ci\.sh|tests/check_repo\.py'
+# per-file times of tests/check_repo.py without touching it: a .pth in the job's venv writes its LAPS to a file when it ends
+DURATIONS_HOOK = '''import atexit, os, sys
+def _save():
+    m = sys.modules.get('__main__'); out = os.environ.get('YS_DURATIONS_FILE'); want = os.environ.get('YS_DURATIONS_OF')
+    if out and want and os.path.realpath(getattr(m, '__file__', None) or '/') == os.path.realpath(want):
+        with open(out, 'a') as fh: fh.writelines(f'{n} {d:.1f}\\n' for d, n in getattr(m, 'LAPS', []) if n.startswith('tests/'))
+atexit.register(_save)
+'''
+# pictures (not a CI step): the Playwright image
 APT = ['git', 'jq', 'ffmpeg', 'tesseract-ocr', 'wamerican']
 PIP = ['playwright==1.66.1', 'huggingface_hub']      # the image's browsers are built for this playwright (pipeline/render/engine/render_env.json)
-TEST_LIMIT = 600
+TEST_LIMIT = 600      # one test file (tests mode), and the secret scan
+CI_STEP_LIMIT = 1500      # a CI step other than the repo check: CI sets none; this only stops a hang from eating the time of the steps after it (test_hooks.sh: 265 s on GitHub, over 600 s here)
 # gitleaks, as CI's secret scan: a pinned release, checked against its sha256 before it is unpacked
 GITLEAKS_URL = 'https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz'
 GITLEAKS_SHA = '9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c'
 FETCH = '''import hashlib, sys, tarfile, urllib.request
-url, sha, where = sys.argv[1:]
+url, sha, where, name = sys.argv[1:]
 data = urllib.request.urlopen(url, timeout=120).read()
-assert hashlib.sha256(data).hexdigest() == sha, 'gitleaks download has the wrong sha256'
-open(where + '/gitleaks.tar.gz', 'wb').write(data)
-with tarfile.open(where + '/gitleaks.tar.gz') as t: t.extract('gitleaks', where, filter='data')'''
+assert hashlib.sha256(data).hexdigest() == sha, url + ': wrong sha256'
+open(where + '/' + name, 'wb').write(data)
+with tarfile.open(where + '/' + name) as t:
+    if name.startswith('gitleaks'): t.extract('gitleaks', where, filter='data')
+    else: t.extractall(where, filter='tar')'''
 # The picture-against-note model (pipeline/qa/note_match.py, from the picture-checks work). Albert approved it on 22 Dec 2026 ("Yes - can we build it into cloud?"): MIT, scores
 # pictures, never makes them. Pinned; fetched while the job is set up, so the checks run with the hub offline.
 CLIP_REPO, CLIP_REV = 'Xenova/clip-vit-base-patch32', '6b7c523703ae26e39be4b03774966f8571c7f523'
@@ -26,19 +44,20 @@ PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(
 
 class Run:
     def __init__(self, work, deadline, env):
-        self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []
+        self.log = open(work / 'log.txt', 'a', errors='replace'); self.deadline = deadline; self.env = env; self.steps = []; self.user = None
 
     def say(self, text):
         print(text, flush=True); self.log.write(text + '\n'); self.log.flush()
 
-    def sh(self, cmd, cwd=None, limit=None, env=None):
+    def sh(self, cmd, cwd=None, limit=None, env=None, user=None):
         """-> (returncode, output). Own process group; killed at the step limit or the job's deadline (returncode None)."""
         shown = cmd if isinstance(cmd, str) else ' '.join(cmd)
         self.say(f'$ {shown}')
         left = max(1, self.deadline - time.time()); limit = min(limit or left, left)
         out = self.log.name + '.step'
         with open(out, 'w') as fh:
-            p = subprocess.Popen(cmd, shell=isinstance(cmd, str), cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, env=env or self.env, start_new_session=True)
+            p = subprocess.Popen(cmd, shell=isinstance(cmd, str), cwd=cwd, stdout=fh, stderr=subprocess.STDOUT, env=env or self.env, start_new_session=True,
+                                 **(dict(user=user, group=user, extra_groups=[]) if user else {}))
             try: rc = p.wait(timeout=limit)
             except subprocess.TimeoutExpired:
                 rc = None
@@ -56,7 +75,7 @@ class Run:
 
     def step(self, name, cmd, cwd, limit=None, env=None, failing=None):
         """one check: recorded with its verdict and the lines that say why"""
-        t0 = time.time(); rc, out = self.sh(cmd, cwd=cwd, limit=limit, env=env); ok = rc == 0
+        t0 = time.time(); rc, out = self.sh(cmd, cwd=cwd, limit=limit, env=env, user=self.user); ok = rc == 0
         why = [] if ok else (failing or tail)(out)
         if rc is None: why = why + [f'STOPPED: no result inside the time limit ({time.time() - t0:.0f} s)']
         self.steps.append(dict(name=name, rc=rc, ok=ok, seconds=round(time.time() - t0, 1), failing=why[:80])); return ok, out
@@ -80,19 +99,48 @@ def run_tests(run, repo, spec):
     for f in spec['files']: run.step(f, ['python3', f], repo, limit=TEST_LIMIT)
 
 
+def bash(cmd): return ['bash', '-e', '-c', cmd]      # a GitHub `run:` step with no shell named
+
+
+def ci_setup(run, spec, work, token_free_env):
+    """this job made into the GitHub runner: its preinstalled programs, node at the runner's version, a venv for the pip installs, a non-root user with sudo"""
+    run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(RUNNER_APT) + ' >/dev/null')
+    run.must([sys.executable, '-c', FETCH, NODE_URL, NODE_SHA, str(work), 'node.tar.xz'])
+    venv = work / 'venv'
+    run.must([sys.executable, '-m', 'venv', str(venv)])
+    for d in venv.glob('lib/python*/site-packages'):
+        (d / 'ys_durations.py').write_text(DURATIONS_HOOK); (d / 'ys_durations.pth').write_text('import ys_durations\n')
+    run.env = dict(token_free_env, PATH=f"{venv}/bin:{work}/node-v{NODE_VERSION}-linux-x64/bin:{token_free_env.get('PATH', '')}", CI='true', LANG='C.UTF-8',
+                   YS_DURATIONS_FILE=str(work / 'durations.txt'), YS_DURATIONS_OF=str(work / 'repo/tests/check_repo.py'))
+
+
+def as_runner(run, spec, work):
+    """CI runs as the user `runner` (passwordless sudo), not root: file permissions behave differently for root"""
+    user = spec.get('user')
+    if not user: return
+    run.must(f'id {user} >/dev/null 2>&1 || useradd -m -s /bin/bash {user}')
+    run.must(f"echo '{user} ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/{user} && chown -R {user}:{user} {work}")
+    run.user = user; run.env = dict(run.env, HOME=f'/home/{user}', USER=user, LOGNAME=user)
+
+
 def run_suite(run, repo, spec, work):
-    """every step of .github/workflows/validate.yml, in its order; on the commit itself, not the pull request's merge commit"""
-    run.must([sys.executable, '-c', FETCH, GITLEAKS_URL, GITLEAKS_SHA, str(work)])
-    run.step('bash tests/test_hooks.sh', ['bash', 'tests/test_hooks.sh'], repo, limit=TEST_LIMIT)
-    run.step('python3 scripts/adapter.py check', ['python3', 'scripts/adapter.py', 'check'], repo, limit=TEST_LIMIT)
-    run.step('python3 tests/check_repo.py', ['python3', 'tests/check_repo.py'], repo, failing=repo_failures)
-    run.step('python3 scripts/skill_lint.py', ['python3', 'scripts/skill_lint.py'], repo, limit=TEST_LIMIT)
+    """every `run:` step of .github/workflows/validate.yml at the commit, in its order (the launch read them: spec['steps']), and its secret scan; on the commit itself, not the pull request's merge commit"""
+    run.must([sys.executable, '-c', FETCH, GITLEAKS_URL, GITLEAKS_SHA, str(work), 'gitleaks.tar.gz'])
+    for cmd in spec['steps']:
+        if re.search(r'\b(apt-get|pip3?)\b[^\n]*\binstall\b', cmd): run.must(bash(cmd), cwd=repo, user=run.user)      # CI's installs: a failure is no verdict
+        else: run.step(cmd.split('\n')[0][:100], bash(cmd), repo, limit=None if re.search(CHECK_REPO_STEP, cmd) else CI_STEP_LIMIT, failing=repo_failures)
     # the commits the branch adds to main (a commit already on main: what it brought in)
-    p = subprocess.run(['git', 'merge-base', 'origin/main', spec['commit']], cwd=repo, capture_output=True, text=True)
+    p = subprocess.run(['git', '-c', 'safe.directory=*', 'merge-base', 'origin/main', spec['commit']], cwd=repo, capture_output=True, text=True)
     base = p.stdout.strip() if p.returncode == 0 else ''
-    if base in ('', spec['commit']): base = spec['commit'] + '~1' if subprocess.run(['git', 'rev-parse', '-q', '--verify', spec['commit'] + '~1'], cwd=repo, capture_output=True).returncode == 0 else ''
+    if base in ('', spec['commit']): base = spec['commit'] + '~1' if subprocess.run(['git', '-c', 'safe.directory=*', 'rev-parse', '-q', '--verify', spec['commit'] + '~1'], cwd=repo, capture_output=True).returncode == 0 else ''
     rng = f"{base}..{spec['commit']}" if base else spec['commit']
     run.step('gitleaks (secret scan)', [str(work / 'gitleaks'), 'git', '--no-banner', '--redact', '-v', f'--log-opts={rng}', '.'], repo, limit=TEST_LIMIT)
+
+
+def durations(work):
+    """-> {test file: seconds} from the check's own timing"""
+    f = work / 'durations.txt'
+    return {l.split()[0]: float(l.split()[1]) for l in f.read_text().splitlines()} if f.exists() else {}
 
 
 def clip_setup(run, repo):
@@ -121,8 +169,8 @@ def run_pictures(run, repo, spec, token, work, missing):
 
 
 def versions(run):
-    v = dict(python=platform.python_version(), machine=platform.machine(), cpus=os.cpu_count())
-    for name, cmd in (('ffmpeg', 'ffmpeg -version | head -1'), ('apt', 'dpkg-query -W ' + ' '.join(APT)), ('pip', 'python3 -m pip freeze')):
+    v = dict(python=platform.python_version(), machine=platform.machine(), cpus=os.cpu_count(), kernel=platform.release())
+    for name, cmd in (('ffmpeg', 'ffmpeg -version | head -1'), ('node', 'node --version'), ('apt', 'dpkg-query -W ' + ' '.join(sorted({*APT, *RUNNER_APT}))), ('pip', 'python3 -m pip freeze')):
         p = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=run.env); v[name] = p.stdout.strip().split('\n') if name in ('apt', 'pip') else p.stdout.strip()
     return v
 
@@ -133,17 +181,28 @@ def main():
     run = Run(work, t0 + spec['timeout'] - 180, dict(os.environ))      # 3 minutes are kept for the upload: a slow check still reports
     res = dict(tag=spec['tag'], key=spec['key'], commit=spec['commit'], check=spec['check'], image=spec['image'], error=None, missing=[])
     try:
-        run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(APT) + ' >/dev/null')
+        if spec['mode'] == 'pictures':
+            run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(APT) + ' >/dev/null')
+        else:
+            hub = str(work / 'hub'); ci_setup(run, spec, work, run.env)
+            run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub'])      # for the upload only: not in the venv the checks use
+            sys.path.append(hub)
         run.must(['git', 'clone', '-q', spec['url'], str(repo)])
         run.must(['git', 'checkout', '-q', '-B', spec['branch'], spec['commit']], cwd=repo)
-        reqs = [a for f in ('requirements-tests.txt', 'requirements-render.txt') if (repo / f).exists() for a in ('-r', f)]
-        run.must([sys.executable, '-m', 'pip', 'install', '-q', *reqs, *PIP], cwd=repo)
+        if spec['mode'] == 'pictures':
+            reqs = [a for f in ('requirements-tests.txt', 'requirements-render.txt') if (repo / f).exists() for a in ('-r', f)]
+            run.must([sys.executable, '-m', 'pip', 'install', '-q', *reqs, *PIP], cwd=repo)
+            run_pictures(run, repo, spec, token, work, res['missing'])
+        else:
+            as_runner(run, spec, work)
+            if spec['mode'] == 'suite': run_suite(run, repo, spec, work)
+            else:
+                for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
+                run_tests(run, repo, spec)
         res['versions'] = versions(run)
-        if spec['mode'] == 'suite': run_suite(run, repo, spec, work)
-        elif spec['mode'] == 'tests': run_tests(run, repo, spec)
-        else: run_pictures(run, repo, spec, token, work, res['missing'])
     except Exception as e:
         res['error'] = f'{type(e).__name__}: {e}'[:500]; run.say(res['error'])
+    res['durations'] = durations(work)
     res['pack'] = sorted(p.relative_to(work).as_posix() for p in (work / 'pack').rglob('*') if p.is_file())      # this run's files: the dataset folder may also hold an earlier run's
     res.update(steps=run.steps, ok=not res['error'] and bool(run.steps) and all(s['ok'] for s in run.steps), seconds=round(time.time() - t0, 1))
     run.log.close(); (work / 'result.json').write_text(json.dumps(res, indent=1))
