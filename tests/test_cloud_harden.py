@@ -70,7 +70,9 @@ def run(cmd, *a, **k):
     text = cmd if isinstance(cmd, str) else ' '.join(map(str, cmd))
     log = lambda **kw: open(os.environ['FAKE_LOG'], 'a').write(json.dumps(kw) + '\n')
     if '-m pip' in text: return subprocess.CompletedProcess(cmd, 0, '', '')
-    if 'apt-get' in text: log(ev='apt', cmd=text); return subprocess.CompletedProcess(cmd, 0, '', '')
+    if 'apt-get' in text:
+        log(ev='apt', cmd=text); bad = sum('"ev": "apt"' in l for l in open(os.environ['FAKE_LOG'])) <= int(os.environ.get('FAKE_APT_FAILS', 0))
+        return subprocess.CompletedProcess(cmd, 100 if bad else 0, 'E: Failed to fetch ... Hash Sum mismatch' if bad else '', '')
     if text == 'ffmpeg -version': return subprocess.CompletedProcess(cmd, 0, 'ffmpeg version %s Copyright\n' % os.environ['FAKE_FFMPEG'], '')
     if text.endswith('-f h264 -'): return subprocess.CompletedProcess(cmd, 0, b'..x264 - core ' + os.environ['FAKE_X264'].encode() + b' H.264', b'')
     return real(cmd, *a, **k)
@@ -136,16 +138,17 @@ def fetch(job, work):
 
 # ---------- 1: the per-video budget ----------
 def _video(tmp, cap_line=''):
-    v = tmp / 'content/2026-12-01-budget-fixture'; v.mkdir(parents=True); (v / 'status.md').write_text(cap_line); return v
+    v = tmp / 'content' / NAME; v.mkdir(parents=True); (v / 'status.md').write_text(cap_line); return v
 
 
+NAME = '2026-12-01-budget-fixture'
 CAP_LINE = '- [x] **Albert** approves spend above $5 on this video, up to $8.50 for the rebuild **Albert (20 Dec 2026):** "yes you can spend more"\n'
 
 
 @contextlib.contextmanager
-def _logged(vs):
+def _logged(vs, root=None):
     import spend_guard, paidjob, approve
-    with Patched((spend_guard, 'logged', lambda video, today: (vs, 0.0, 7.5, 40.0)), (paidjob, 'records', lambda: []),
+    with Patched((approve, 'ROOT', root or approve.ROOT), (spend_guard, 'logged', lambda video, today: (vs, 0.0, 7.5, 40.0)), (paidjob, 'records', lambda: []),
                  (approve, 'ledger_rows', lambda *a: [dict(date='20 Dec 2026', video='2026-12-01-budget-fixture', box='Albert approves spend above $5 on this video, up to $8.50 for', words='yes you can spend more', yn='yes', source='chat')])):
         yield
 
@@ -162,13 +165,27 @@ def test_1_the_video_budget_refuses_a_run_that_would_pass_it():
 
 def test_1_the_recorded_higher_figure_on_status_md_counts_only_when_ticked_and_in_the_ledger():
     d = pathlib.Path(tempfile.mkdtemp())
-    with _logged(8.0): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'a', CAP_LINE))
+    with _logged(8.0, d / 'a'): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'a', CAP_LINE))
     assert ok, lines
-    with _logged(8.4): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'b', CAP_LINE))
+    with _logged(8.4, d / 'b'): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'b', CAP_LINE))
     assert not ok and '$8.50' in ' '.join(lines), lines
     for n, text in (('c', CAP_LINE.replace('[x]', '[ ]')), ('e', CAP_LINE.replace('(20 Dec 2026)', '(20 Dec 2026, no)')), ('f', CAP_LINE.replace('$8.50', '$80'))):
-        with _logged(8.0): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / n, text))
+        with _logged(8.0, d / n): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / n, text))
         assert not ok, (n, lines)
+
+
+def test_1_an_approval_line_with_another_date_or_older_than_the_video_or_failing_the_ledger_check_does_not_count():
+    """review 1 C4: the dated line must be the ledger row's, not older than the video, and hold under approve.row_problem"""
+    import approve
+    d = pathlib.Path(tempfile.mkdtemp())
+    with _logged(8.0, d / 'a'): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'a', CAP_LINE.replace('20 Dec 2026', '1 Jan 2026')))
+    assert not ok, ('a date that is not the row\'s', lines)
+    old = CAP_LINE.replace('20 Dec 2026', '30 Nov 2026')
+    row = dict(date='30 Nov 2026', video=NAME, box='Albert approves spend above $5 on this video, up to $8.50 for', words='yes you can spend more', yn='yes', source='chat')
+    with _logged(8.0, d / 'b'), Patched((approve, 'ledger_rows', lambda *a: [row])): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'b', old))
+    assert not ok, ('dated before the video', lines)
+    with _logged(8.0, d / 'c'), Patched((approve, 'row_problem', lambda r: 'not backed')): ok, lines = C.guard(0.05, 0.2, 2, video=_video(d / 'c', CAP_LINE))
+    assert not ok, ('row_problem', lines)
 
 
 def test_1_a_start_over_the_video_budget_uploads_and_launches_nothing_and_rows_name_the_video():
@@ -192,6 +209,38 @@ def test_2_another_ffmpeg_or_x264_stops_the_job_before_any_filming():
 def test_2_the_apt_package_is_pinned_to_the_pinned_version():
     j = Job([chunk(0)]); assert j.run() == 0, j.out[-800:]
     cmd = j.log('apt')[0]['cmd']; assert f'ffmpeg=7:{FFTOKEN}' in cmd and 'Pin: version 7:' + FFTOKEN in C.apt_preferences(), cmd
+
+
+def test_2_a_passing_mirror_fault_is_retried_and_apt_has_its_own_failure_reason():
+    """review 1 C3"""
+    j = Job([chunk(0)]); rc = j.run(FAKE_APT_FAILS=2); assert rc == 0 and len(j.log('apt')) == 3, (rc, len(j.log('apt')), j.out[-600:])
+    j = Job([chunk(0)]); rc = j.run(FAKE_APT_FAILS=99); assert rc != 0 and len(j.log('apt')) == 3 and not j.log('film-start'), (rc, len(j.log('apt')), j.out[-600:])
+    w = pathlib.Path(tempfile.mkdtemp()); ok, probs, bad = fetch(j, w)
+    assert ok == 0 and bad == ['k0'] and 'apt could not install' in probs[0] and 'render_env.json pins' not in probs[0], probs
+    for stage in ('ERROR', 'COMPLETED'):      # the reason written to cloud_failures.json
+        w, v = T.make_page(); api = FakeApi(stage)
+        with _logged(0.0), contextlib.redirect_stdout(io.StringIO()):
+            C.run(v, w, 1, None, 'cpu-upgrade', wait=False, api=api)
+            keys = [c['key'] for c in C.load_run(w)['jobs'][0]['chunks']]
+            with Patched((C, 'fetch_job', lambda *a: (0, [f'job 0 stopped before filming: {C.APT_FAILED} ffmpeg 7:x'], keys))): C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+        assert set(sum(json.loads(C.failures_file(w).read_text()).values(), [])) == {'apt'}, (stage, C.failures_file(w).read_text())
+
+
+def test_2_a_stop_left_by_the_first_attempt_does_not_name_the_second():
+    """review 1 C13: attempt 1 stopped before filming, attempt 2 passed its checks and uploaded no chunk"""
+    j = Job([chunk(0)]); j.run(FAKE_APT_FAILS=99); j.run(FAIL_AT=0); assert {'stop.json', 'env.json'} <= set(j.hub()), j.hub()
+    ok, probs, bad = fetch(j, pathlib.Path(tempfile.mkdtemp())); assert probs == ['job 0 uploaded no chunk'], probs
+
+
+def test_9_a_chunk_with_the_right_frame_count_that_does_not_decode_is_not_cached():
+    """review 1 C10"""
+    cs = [chunk(0, 12), chunk(1, 12)]; j = Job(cs); assert j.run() == 0, j.out[-500:]
+    f = j.d / 'hub/cloud/T/out_0/k1.mp4'; b = bytearray(f.read_bytes()); i = b.index(b'mdat'); a = i + 4; z = i - 4 + int.from_bytes(b[i - 4:i], 'big'); b[a:z] = bytes(z - a); f.write_bytes(b)
+    assert chunks.nframes(f) == 12, 'the fixture must keep its packet count'
+    w = pathlib.Path(tempfile.mkdtemp()); ok, probs, bad = fetch(j, w)
+    assert ok == 1 and bad == ['k1'] and 'does not decode' in probs[0] and not (w / 'chunks/k1.mp4').exists(), (ok, probs, bad)
+    import media_safe
+    assert media_safe.stamped(w / 'chunks/k0.mp4'), 'a decoded chunk is stamped, so the join does not decode it a second time'
 
 
 # ---------- 3: incremental upload, retries, partial fetch ----------
@@ -230,6 +279,11 @@ def test_4_workers_come_from_the_cgroup_allowance_not_the_host_cpus():
     assert j.overlap() == 2, j.log()
     env = json.loads((j.d / 'hub/cloud/T/out_0/env.json').read_text()); assert env['cpus'] == 2 and env['workers'] == 2, env
     j = Job([chunk(i) for i in range(4)], workers=4, vcpus=3); assert j.run(cpu_max='max 100000', FAKE_SECONDS=0.8) == 0 and j.overlap() == 3, ('no quota: the flavour vCPU', j.log())
+
+
+def test_5_the_estimate_uses_the_measured_rate_for_6_at_once():
+    """review 1 C7"""
+    assert C.fps_of(6) == 16.1 and C.fps_of(5) == 19.3 and C.fps_of(4) == 19.3, (C.fps_of(4), C.fps_of(6))
 
 
 def test_5_n_chunks_are_filmed_at_once_and_engine_json_sets_n():

@@ -42,6 +42,20 @@ def test_full_render_takes_cloud_by_default_and_the_off_switch_wins():
     rc, out = render('content/x', work(), '--chunks', '--path', 'cloud', off='off'); assert rc and OFF in out, out[-500:]
 
 
+def test_a_full_render_without_chunks_goes_to_the_cloud_too():
+    """review 1 C1 (R20z): a full render that leaves out --chunks must not film the body here without being asked"""
+    for a in ([], ['--path', 'cloud'], ['--allow-plan-holds']):
+        w = work(); rc, out = render('content/x', w, *a, off='off')
+        assert rc and OFF in out and '--chunks' in out and '--path cloud' in out and 'hook_page.py' not in out and not pathlib.Path(w).exists(), (a, out[-500:])
+
+
+def test_a_missing_default_path_key_is_cloud_not_local():
+    """review 1 C2"""
+    for extra in (['--chunks'], []):
+        d = fake_root(set=dict(default_path=None, paid_jobs='off')); rc, out = render('content/x', work(), *extra, root=d)
+        assert rc and OFF in out and 'hook_page.py' not in out, (extra, out[-500:])
+
+
 def test_the_retry_command_keeps_the_other_flags():
     rc, out = render('content/x', work(), '--chunks', '--for-albert-review', 'a look for him', '--path', 'cloud', '--allow-plan-holds', off='off')
     assert "--chunks --for-albert-review 'a look for him' --allow-plan-holds --path cloud" in out, out[-500:]
@@ -56,7 +70,7 @@ def test_engine_json_off_refuses_and_does_not_fall_back():
 
 def test_path_local_and_the_other_modes_never_meet_the_cloud():
     """they go past the path choice (and fail later, on a video that does not exist) with paid jobs off"""
-    for a in (['--chunks', '--path', 'local'], ['--stills'], ['--opening'], [], ['--chunks', '--draft'], ['--chunks', '--stills'], ['--chunks', '--opening']):
+    for a in (['--chunks', '--path', 'local'], ['--path', 'local'], ['--stills'], ['--opening'], ['--draft'], ['--chunks', '--draft'], ['--chunks', '--stills'], ['--chunks', '--opening']):
         w = work(); rc, out = render('content/x', w, *a, off='off')
         assert rc and OFF not in out and '--path cloud films' not in out and 'hook_page.py' in out, (a, out[-600:])
     d = fake_root(set=dict(default_path='local', paid_jobs='off')); rc, out = render('content/x', work(), '--chunks', root=d); assert OFF not in out and 'hook_page.py' in out, out[-600:]
@@ -94,6 +108,14 @@ def test_a_failed_cloud_step_names_the_failed_chunks():
     assert '--path local' not in out.getvalue() and 'retry in the cloud' in out.getvalue(), out.getvalue()[-600:]
     msg, _ = step([1], w, v)
     assert 'paragraph numbers' in msg and all(f'{i} [failed' in msg for i in (0, 1, 2)), msg
+
+
+def test_prefilm_does_not_film_here_unless_asked():
+    """review 1 C11"""
+    pre = [sys.executable, str(ROOT / ENG / 'prefilm.py'), 'start', str(ROOT / 'content/x'), work()]
+    r = subprocess.run(pre, capture_output=True, text=True, cwd=ROOT, timeout=60); out = r.stdout + r.stderr
+    assert r.returncode and 'render_video.py' in out and 'in the cloud' in out and not pathlib.Path(pre[-1]).exists() and 'Traceback' not in out, out[-600:]
+    r = subprocess.run([*pre, '--path', 'local'], capture_output=True, text=True, cwd=ROOT, timeout=60); assert 'lines.json' in r.stdout + r.stderr, ('asked for: it goes on to read the video', r.stderr[-300:])
 
 
 if __name__ == '__main__':

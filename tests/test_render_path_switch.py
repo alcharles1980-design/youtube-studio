@@ -15,8 +15,9 @@ def test_bad_path_refused():
     for a in (['--path', 'bogus'], ['--path'], ['--chunks', '--path=local']):
         r = run('content/x', '/tmp/ys-nowork', *a); assert r.returncode and ('local or cloud' in (r.stdout + r.stderr) or 'two words' in r.stderr), (a, r.stderr[-200:])
 
-def test_cloud_needs_chunks_and_not_draft():
-    r = run('content/x', '/tmp/ys-nowork2', '--path', 'cloud'); assert r.returncode and '--chunks' in (r.stdout + r.stderr), r.stderr[-200:]
+def test_cloud_is_for_the_full_render_only():
+    for a in ('--stills', '--opening'):
+        r = run('content/x', '/tmp/ys-nowork2', '--path', 'cloud', a); assert r.returncode and 'body chunks of a full render' in (r.stdout + r.stderr), r.stderr[-200:]
     r = run('content/x', '/tmp/ys-nowork3', '--path', 'cloud', '--chunks', '--draft'); assert r.returncode and 'not with --draft' in (r.stdout + r.stderr)
 
 def test_cloud_failure_has_no_fallback_in_the_source():
