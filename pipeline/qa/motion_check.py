@@ -113,5 +113,7 @@ def run(video, probe=None, plan=None, probe_start=0.0, measure_video=None):
 
 
 if __name__ == '__main__':
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'render', 'engine')); import heavylock
+    if len(sys.argv) > 1 and not {'-h', '--help'} & set(sys.argv): heavylock.acquire('motion_check')      # Q12: it decodes or encodes a whole video
     a = sys.argv[1:]; pr = a[a.index('--probe') + 1] if '--probe' in a else None; ps = float(a[a.index('--probe-start') + 1]) if '--probe-start' in a else 0.0
     sys.exit(ip.run_cli('motion_check', lambda v: run(v, pr, None, ps), [x for x in a if x not in ('--probe', pr, '--probe-start', str(ps) if '--probe-start' in a else None)]))

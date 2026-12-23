@@ -10,7 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 fails = []
 
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
-LISTED = {'adapter.py', 'agents.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py'}
+LISTED = {'adapter.py', 'agents.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py',
+          'approve.py', 'evidence_lint.py', 'failfirst.py', 'fix_rounds.py', 'ids.py', 'tempcap.py'}      # tempcap.py is only named in ship.sh (the checks list): nothing to run
 for f in ('scripts/session.sh', 'scripts/ship.sh'):
     for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
         if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')
@@ -46,6 +47,10 @@ try:
     run('learn.py --check-urgent --dry-run', py, 'scripts/learn.py', '--check-urgent', '--dry-run')
     run('learn.py --verify-corrections', py, 'scripts/learn.py', '--verify-corrections')
     run('approve.py check', py, 'scripts/approve.py', 'check')
+    run('fix_rounds.py check', py, 'scripts/fix_rounds.py', 'check', '--base', 'HEAD~1')
+    run('failfirst.py', py, 'scripts/failfirst.py', '--base', 'HEAD~1')
+    run('evidence_lint.py', py, 'scripts/evidence_lint.py')
+    run('ids.py check', py, 'scripts/ids.py', 'check', '--base', 'HEAD~1')
     run('pm.py check', py, 'scripts/pm.py', 'check')   # 17 Dec 2026: session.sh start runs it; it must write no tracked file
     run('handoff_check.py', py, 'scripts/handoff_check.py', '--skip', 'clean,pushed')   # 17 Dec 2026: session.sh end runs it; it must write no tracked file
     run('rules.py check', py, 'scripts/rules.py', 'check')

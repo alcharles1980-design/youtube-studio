@@ -2,3 +2,4 @@
 # A new commit on the branch makes it count as stale again. Remove the line when the branch is merged or deleted.
 origin/wip/setup-review-backup 4eb654f8 2026-12-22 one-commit backup of 15 Dec setup-review work in progress; kept as a record (main chat, system build)
 origin/video/spacex-filings-story 06545d9a 2026-12-22 old SpaceX working branch with image history; main was published without it on purpose (ENGINE.md); kept as a record (main chat)
+origin/ids-claims cb6c1a17 2026-12-23 data only (claims.csv for scripts/ids.py): never merged and never deleted; the git proxy refuses non-branch refs (builder-q2)

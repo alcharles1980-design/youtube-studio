@@ -54,6 +54,7 @@ def analyse(steps, t=None, page=(1920, 1080)):
 
 def measure(video, page, out):
     """Browser pass: writes OUT (json). Times: the plan's step spans (page time = the body timeline)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock; heavylock.acquire('text_fit')      # Q12
     from playwright.sync_api import sync_playwright
     T = ip.targets()['textfit']; pl = ip.plan(video); steps = []
     with sync_playwright() as p:

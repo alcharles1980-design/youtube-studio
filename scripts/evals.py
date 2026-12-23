@@ -194,12 +194,15 @@ def _tool_ties(tool, n, flaws=()):
 LOOP_FILES = ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py', 'test_learn_loop_owners.py')     # the learning loop itself: never counted as a check of a lesson
 
 
+CLAIM_ROW = re.compile(r"\bPL,\d+,\w*")      # an id-claims CSV row ('PL,215,one' in tests/test_ids.py) is sample data, not a lesson reference (review 12, R12-3)
+
+
 def _named_by_any_tool(n):
     """The first tool or test file whose own text names pilot lesson n ('pilot lesson 31', 'PILOT_LESSONS 59, 60', 'PL 18')."""
     pat = re.compile(rf'(?:PILOT_LESSONS|pilot lessons?|\bPL)\W{{0,3}}(?:rows?\W{{0,3}})?(?:[\d,/ and-]*[^\d])?\b{n}\b', re.I)
     for f in sorted((ROOT / 'pipeline').glob('**/*.py')) + sorted((ROOT / 'scripts').glob('*.py')) + sorted((ROOT / 'tests').glob('*.py')):   # sorted (20 Dec 2026): the first match decided the index, and glob order differed on GitHub
         if f.name in LOOP_FILES: continue                     # the loop's own scripts and tests name lesson ids as examples; they hold no lesson
-        if pat.search(f.read_text(errors='ignore')): return f.name
+        if pat.search(CLAIM_ROW.sub('', f.read_text(errors='ignore'))): return f.name
     return None
 
 
@@ -502,6 +505,9 @@ def inbox_add(source, agent, suggestion, flaw='NEW', status='open', due=None, se
     if how in ('words', 'flaw'): return None
     pre, rows = _inbox_split()
     nxt = f"i{max([int(r['id'][1:]) for r in rows] + [0]) + 1:03d}"
+    if (ROOT / 'scripts/ids.py').is_file() and (ROOT / '.git').exists():      # one allocator for every branch (PILOT_LESSONS 224): never the same id on two branches
+        import ids
+        nxt = f"i{int(ids.claim('INBOX', root=ROOT, floor=[int(nxt[1:]) - 1])[0]):03d}"
     today = clock.today().isoformat()
     mark = {'closed': f"recurrence of {hit['id']}" if hit else '', 'near': f"near {hit['id']}" if hit else ''}.get(how or '', '')
     if how == 'near':

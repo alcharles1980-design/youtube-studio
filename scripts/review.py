@@ -22,6 +22,7 @@ evals/gate_log.csv (column report_sha256) and contract_check counts a report onl
       channel/; pipeline/qa/; in the working tree, the commits since launch HEAD and git-ignored files; anything else is a NOTE; launch uses the same rule; other changes are listed, not rejected, so production and reviews can run side by side). Then logs the
       round with the report's sha256, files the "Suggestion:" line, and prints PASS, FIX FIRST or NEEDS ALBERT. A report that fails a check is moved to
       audits/_rejected/, is logged as a rejected round, and counts as a round. --sha: the first characters of the sha256 the reviewer reported; save refuses on a mismatch.
+  python3 scripts/review.py save code REPORT.md [--area A]   keep a code or render review in docs/reviews/ and count it (scripts/fix_rounds.py)
   python3 scripts/review.py status content/<folder>      rounds, newest report and pending launches for every kind
   python3 scripts/review.py --help
 
@@ -228,6 +229,7 @@ def run_tool(tool, folder, label, date, args):
     elif tool == 'pace_opening':
         cut = pathlib.Path(args['cut']).resolve()
         r = run([sys.executable, 'pipeline/qa/pace_check.py', cut, '--opening'], 'pace_check.py'); body = r.stdout
+        if r.returncode == 3: die('pace_check did not run (nothing was launched): ' + r.stderr.strip())      # heavy lock or disk floor: said whole, not as a bad cut
         if 'Traceback' in r.stderr or not r.stdout.strip(): die('pace_check.py could not read the cut: ' + r.stderr.strip()[-200:])
     elif tool == 'safety_check':
         r = run([sys.executable, 'pipeline/qa/safety_check.py', folder], 'safety_check.py'); body = r.stdout
@@ -240,8 +242,10 @@ def cut_frames(cut, outdir):
     """Stills of the cut every 0.5 s on labelled sheets of 12, made by the launcher so the reviewer needs no shell (19 Dec 2026: the opening
     reviewer, which has no shell, could not take stills from the cut). -> the sheet paths, in time order."""
     outdir.mkdir(parents=True, exist_ok=True)
-    try: r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(cut), '-vf', 'fps=2,scale=480:-2', '-q:v', '4', str(outdir / 'f_%04d.jpg')], capture_output=True, text=True, timeout=600)
-    except subprocess.TimeoutExpired: die('taking stills from the cut took over 10 minutes: nothing was launched')
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'pipeline/render/engine')); import heavylock      # Q12: it decodes the whole cut
+    with heavylock.held('review cut_frames'):
+        try: r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(cut), '-vf', 'fps=2,scale=480:-2', '-q:v', '4', str(outdir / 'f_%04d.jpg')], capture_output=True, text=True, timeout=600)
+        except subprocess.TimeoutExpired: die('taking stills from the cut took over 10 minutes: nothing was launched')
     fs = sorted(outdir.glob('f_*.jpg'))
     if r.returncode or not fs: die('could not take stills from the cut (ffmpeg): ' + (r.stderr.strip()[-200:] or 'no frames'))
     from PIL import Image, ImageDraw, ImageFont
@@ -620,6 +624,12 @@ def status(folder):
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
     cmd = a[0]
+    if cmd == 'save' and a[1:2] == ['code']:      # a code or render review: saved and counted by the two-failed-fix-rounds rule (PILOT_LESSONS 220), the only writer of ops/fix_rounds.csv
+        import fix_rounds
+        if len(a) not in (3, 5) or (len(a) == 5 and a[3] != '--area'): die('usage: review.py save code REPORT.md [--area <area>]')
+        try: kept = fix_rounds.record_review(a[2], a[4] if len(a) == 5 else '')
+        except fix_rounds.Bad as e: die(str(e), 1)
+        print(f'saved: {kept.relative_to(ROOT)} (commit it with ops/fix_rounds.csv)'); return 0
     if cmd in ('launch', 'save'):
         args, pos = parse_flags(a[1:])
         if len(pos) != 2 or pos[0] not in KINDS: die(f'usage: review.py {cmd} {"|".join(KINDS)} content/<folder>' + (' --draft 5d' if cmd == 'launch' else ''))

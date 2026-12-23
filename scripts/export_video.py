@@ -286,6 +286,8 @@ def zipped(folder):
 
 
 if __name__ == '__main__':
+    import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pipeline', 'render', 'engine')); import heavylock
+    if sys.argv[1:2] in (['video'], ['library']): heavylock.acquire('export_video')      # Q12: these two decode video; index only rewrites text
     a = sys.argv[1:]
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     media = opt('--media', 'light')

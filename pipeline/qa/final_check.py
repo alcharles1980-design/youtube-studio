@@ -151,6 +151,7 @@ if __name__ == '__main__':
     to_s = lambda m: sum(float(x) * 60 ** i for i, x in enumerate(reversed(m.split(':'))))
     chapters = [to_s(c['time']) for c in json.load(open(opt('--meta', '')))['chapters']][1:] if '--meta' in args else []
     if '--chapters' in args: chapters = json.load(open(opt('--chapters', '')))   # seconds, from the render itself (preferred)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock; heavylock.acquire('final_check')      # Q12
     res = run(str(video), float(opt('--expect-fps', 30)), opt('--expect-size', '1920x1080'), chapters)
     out.with_suffix('.json').write_text(json.dumps(res, indent=1)); out.with_suffix('.md').write_text(markdown(res))
     print(markdown(res)); sys.exit(1 if res['counts']['CRITICAL'] + res['counts']['HIGH'] else 0)
