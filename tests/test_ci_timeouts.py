@@ -37,6 +37,38 @@ m = re.search(r'SHIP_TIMEOUT:-(\d+)', open(os.path.join(ROOT, 'scripts', 'ship.s
 if not m or int(m.group(1)) < (VALIDATE_CAP + 5) * 60:
     bad.append(f'scripts/ship.sh: SHIP_TIMEOUT default {m and m.group(1)} s is not above the validate job cap ({VALIDATE_CAP} min) plus 5 min')
 
+# the apt part of ci_setup bounds itself: its wall-clock limits (each apt-get try) add up to at most SETUP_APT_MAX s, and that
+# plus the slowest measured shard tests (9.5 min, 23 Dec 2026) plus 2 min fits the shard job's limit; the workflow step sets no
+# extra env (pipeline/cloud_checks.py ci_plan accepts only SHARD there; review ciapt_review2 B1)
+SETUP_APT_MAX, SLOWEST_SHARD_TESTS_MIN = 480, 9.5
+setup = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'adapter.py'), 'get', 'ci_setup'], cwd=ROOT, capture_output=True, text=True).stdout
+limits = [int(x) for x in re.findall(r'timeout(?:\s+--?[\w-]+(?:\s+\d+)?)*?\s+(\d+)\s+sudo apt-get', setup)]
+if len(limits) != setup.count('apt-get') or not limits:
+    bad.append(f'ci_setup: every apt-get must run under its own timeout (found {len(limits)} limits for {setup.count("apt-get")} apt-get calls)')
+elif sum(limits) > SETUP_APT_MAX:
+    bad.append(f'ci_setup: apt limits add up to {sum(limits)} s, over {SETUP_APT_MAX} s')
+with open(os.path.join(ROOT, '.github', 'workflows', 'validate.yml')) as fh:
+    shard = yaml.safe_load(fh)['jobs']['shard']
+if SETUP_APT_MAX / 60 + SLOWEST_SHARD_TESTS_MIN + 2 > shard.get('timeout-minutes', 0):
+    bad.append(f'validate.yml shard: apt setup {SETUP_APT_MAX} s + slowest tests {SLOWEST_SHARD_TESTS_MIN} min + 2 min is over the job limit')
+step = next((st for st in shard['steps'] if 'repo_ci.sh' in str(st.get('run', ''))), {})
+if set((step.get('env') or {})) != {'SHARD'}:
+    bad.append(f'validate.yml shard step env must be exactly SHARD (pipeline/cloud_checks.py ci_plan refuses anything else), got {sorted(step.get("env") or {})}')
+
+# behaviour: the real ci_setup line, with stub sudo/apt-get/pip: a first apt-get update that hangs is cut and retried
+with tempfile.TemporaryDirectory() as d:
+    stub = os.path.join(d, 'bin'); os.makedirs(stub); st = os.path.join(d, 'state')
+    open(os.path.join(stub, 'sudo'), 'w').write('#!/bin/bash\nexec "$@"\n')
+    open(os.path.join(stub, 'dpkg'), 'w').write('#!/bin/bash\nexit 0\n')
+    open(os.path.join(stub, 'pip'), 'w').write('#!/bin/bash\necho PIP-RAN\n')
+    open(os.path.join(stub, 'apt-get'), 'w').write(f'#!/bin/bash\nif [[ " $* " == *" update "* ]] && [ ! -f {st} ]; then touch {st}; sleep 30; fi\necho "apt-get $*"\n')
+    for f in os.listdir(stub): os.chmod(os.path.join(stub, f), 0o755)
+    fast = re.sub(r'timeout (--foreground -k \d+ )?(\d+)', lambda m: f'timeout {m.group(1) or ""}2', setup)   # 2 s limits for the test
+    p = subprocess.run(['bash', '-euo', 'pipefail', '-c', fast], cwd=d, capture_output=True, text=True, timeout=60,
+                       env={**os.environ, 'PATH': stub + os.pathsep + os.environ['PATH']})
+    if p.returncode or 'PIP-RAN' not in p.stdout or p.stdout.count('update') < 1 or 'install -y -q ffmpeg' not in p.stdout:
+        bad.append(f'ci_setup: a hung first apt-get update was not cut and retried (rc {p.returncode}; out {p.stdout[-300:]!r}; err {p.stderr[-200:]!r})')
+
 # behaviour: a setup that hangs fails with its own message (run repo_ci.sh in a scratch repo with a stub adapter)
 with tempfile.TemporaryDirectory() as d:
     os.makedirs(os.path.join(d, 'scripts'))
