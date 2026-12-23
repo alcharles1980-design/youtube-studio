@@ -5,3 +5,4 @@ date,area,event,real,findings,source,sha
 2026-12-22,ship-checks,review,0,,docs/reviews/quality_phase1_review4.md,d0e9b50d38baeb2d68de0c62e85c9956e379d5662dfb98bc88d2b133d3039369
 2026-12-22,ship-checks,review,0,,docs/reviews/quality_phase1_review5.md,143d63a0de67b959eec2b066bc6b31d79b9455991cdc5f433fbca13ba3ad6211
 2026-12-22,ship-checks,thaw,,,memory/APPROVALS.md,7d486e0b3bbda9169c18931ca6cc28cb86cf40442ef26a74b689424e25b622e7
+2026-12-22,ship-checks,review,1,R6-1,docs/reviews/quality_phase1_review6.md,3e0d37ea922869a9d54e49475aac3749922920ab54c09f15ce62f3ad4f9ce590

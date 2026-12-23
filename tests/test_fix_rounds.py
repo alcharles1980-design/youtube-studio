@@ -52,9 +52,12 @@ def rounds(script):
 def any_finding_row_may_be_fixed(script):
     r = Repo(script)
     try:
-        rc, out = r.save(report(('R1', 'REAL'), ('C1', 'cosmetic'), ('S3', 'safe-but-noted'), ('T1', 'Fixed'))); assert rc == 0 and '1 REAL' in out and 'C1 (cosmetic)' in out, out
-        r.commit('a/x', 'small fixes\n\nFixes: C1, S3'); rc, out = r.check(); assert rc == 0, 'a cosmetic or safe-but-noted row of a saved review may be fixed: ' + out
-        r.commit('b/y', 'x\n\nFixes: T1'); assert 'T1' in r.check()[1], 'a row with no finding label is not a finding'
+        rc, out = r.save(report(('R1', 'REAL'), ('C1', 'cosmetic'), ('S3', 'safe-but-noted'), ('T1', 'Fixed'))); assert rc == 0 and '1 REAL' in out and 'r1.tmp:C1 (cosmetic)' in out, out
+        r.commit('a/x', 'small fixes\n\nFixes: r1.tmp:C1, r1.tmp:S3'); rc, out = r.check(); assert rc == 0, 'a cosmetic or safe-but-noted row of a saved review may be fixed, named with its report: ' + out
+        base = r.g('rev-parse', 'HEAD')
+        r.commit('c/z', 'x\n\nFixes: C1'); rc, out = r.check(base); assert rc == 1 and 'Fixes: C1' in out, 'a bare id of a non-REAL row is refused (R6-1: short ids repeat across reports): ' + out
+        r.g('reset', '-q', '--hard', base)
+        r.commit('b/y', 'x\n\nFixes: r1.tmp:T1'); assert 'r1.tmp:T1' in r.check()[1], 'a row with no finding label is not a finding'
         assert r.save(report(('C2', 'cosmetic'), extra='\nREAL findings: 0\n'))[0] == 0 and r.save(report(('C3', 'cosmetic'), extra='\nREAL findings: 0\n\n'))[0] == 0
         rc, out = r.fr('status'); assert 'frozen' not in out.lower(), 'cosmetic rows never count towards a freeze: ' + out
     finally: r.close()
@@ -139,7 +142,7 @@ SCENARIOS = [rounds, only_review_writes, frozen_rules, redesign_needs_review, al
 MUTATIONS = {
     'freeze removed': ('return failed_rounds(rs, area) >= LIMIT', 'return False'),
     'append-only removed': ('if rs[:len(was)] != was:', 'if False:'),
-    'unlogged finding allowed': ('if i not in logged:', 'if False:'),
+    'unlogged finding allowed': ('if i not in logged and (sha[:8], i) not in LEGACY_BARE:', 'if False:'),
     'approval not needed for a redesign row': ("elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):", "elif False:"),
     'saved review not needed': ("if not any(r['event'] == 'review' and r['area'] == area and r['sha'] == have for r in rs): return", "if False: return"),
     'clean review thaws': ('elif n < LIMIT: n, seen', 'else: n, seen'),
@@ -155,11 +158,30 @@ def test_count_and_freeze(): rounds(SCRIPT)
 def test_only_review_py_writes_the_log(): only_review_writes(SCRIPT)
 def test_any_finding_row_may_be_fixed():
     any_finding_row_may_be_fixed(SCRIPT)
-    for old, new in (('logged = noted | {', 'logged = {'), ("if label and c[0].strip('* '):", "if c[0].strip('* '):")):      # without either line the scenario fails
+    for old, new in (('logged = noted | {', 'logged = {'), ("if label and c[0].strip('* '):", "if c[0].strip('* '):"), ("return i if '#' in i else f'{pathlib.Path(path).stem}:{i}'", 'return i')):      # without any of these lines the scenario fails
         assert SCRIPT.count(old) == 1, old
         try: any_finding_row_may_be_fixed(SCRIPT.replace(old, new))
         except AssertionError: continue
         raise AssertionError(f'mutation survived: {old}')
+def unsaved_review_cannot_borrow_an_old_id(script):
+    """R6-1: an older saved report has a cosmetic F1; a new review with a REAL F1 is never saved; 'Fixes: F1' must be refused."""
+    r = Repo(script)
+    try:
+        assert r.save(report(('F1', 'cosmetic'), extra='\nREAL findings: 0\n'))[0] == 0
+        r.g('add', '-A'); r.g('commit', '-qm', 'old review'); base = r.g('rev-parse', 'HEAD')
+        (r.d / 'unsaved.tmp.md').write_text(report(('F1', 'REAL')))
+        r.commit('a/x', 'fix\n\nFixes: F1'); rc, out = r.check(base); assert rc == 1 and 'Fixes: F1' in out, 'a bare short id cannot point at an older cosmetic row: ' + out
+    finally: r.close()
+
+
+def test_unsaved_review_cannot_borrow_an_old_id():
+    unsaved_review_cannot_borrow_an_old_id(SCRIPT)
+    old = "return i if '#' in i else f'{pathlib.Path(path).stem}:{i}'"; assert SCRIPT.count(old) == 1
+    try: unsaved_review_cannot_borrow_an_old_id(SCRIPT.replace(old, 'return i'))
+    except AssertionError: return
+    raise AssertionError('mutation survived: bare ids of non-REAL rows')
+
+
 def test_frozen_area_rules(): frozen_rules(SCRIPT)
 def test_redesign_needs_a_saved_review(): redesign_needs_review(SCRIPT)
 def test_albert_word_thaws(): albert_thaws(SCRIPT)
