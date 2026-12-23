@@ -136,6 +136,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · Regenerate every generated page (cards, lessons index, state, rules) before a ship; three preflights failed tonight on stale generated files _(ops/quality-system, claude-opus-5-5)_
 - 2026-12-23 · Popen(bash -c 'sleep 60; true').kill() kills bash only: the sleep is orphaned and check_repo fails the file as 'left' only if the rest of the file finishes before the sleep does, so it passed locally and failed on the faster runner; start background processes with start_new_session and killpg them _(ops/fast-ship, claude-sonnet-5-6)_
 - 2026-12-23 · rules.py treated the ordinary word proposal as a status and dropped six lesson rows from the full text; status now comes from a marker or an explicit record _(ops/rules-kb, claude-sonnet-5-6)_
+- 2026-12-23 · Metadata stored beside a rule page must carry a hash of the page line, and guesses must be derived live: a stored guess or status silently outlived the page (rules review 1, T1 and T2) _(ops/rules-kb, claude-sonnet-5-6)_
+- 2026-12-23 · A size or word limit tested only on a fixture can be broken on every real video: the SpaceX scriptwriter brief was 1009 words above the rules block against a limit of 800 (T9) _(ops/rules-kb, claude-sonnet-5-6)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
