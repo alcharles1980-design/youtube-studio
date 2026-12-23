@@ -134,6 +134,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · a test that re-runs the whole suite inside itself grows past its time limit as tests are added _(ops/agent-leases, unknown)_
 - 2026-12-22 · a merge with merge=union on costs.csv can interleave rows and duplicate CRLF lines; append-only test catches it _(ops/hf-cloud-v2-off, unknown)_
 - 2026-12-22 · GitHub's runner has no numpy: modules a guard test imports must not need it at import time _(ops/paid-job-guard, unknown)_
+- 2026-12-22 · Flipping a config default that was read by every render mode would have refused --stills, --opening and drafts: apply a default only to the mode it is for, and refuse --path=x so an unread flag cannot send paid jobs _(ops/cloud-on, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
