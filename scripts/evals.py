@@ -191,7 +191,7 @@ def _tool_ties(tool, n, flaws=()):
     return any(pat.search(t) or any(re.search(rf'\b{fl}\b', t) for fl in flaws) for t in texts)
 
 
-LOOP_FILES = ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py', 'test_learn_loop_owners.py')     # the learning loop itself: never counted as a check of a lesson
+LOOP_FILES = ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py', 'test_learn_loop_owners.py', 'test_ids.py')     # the learning loop itself, and test_ids.py (its sample ids 215-217 look like lesson numbers; review 12, R12-3): never counted as a check of a lesson
 
 
 def _named_by_any_tool(n):
