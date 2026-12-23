@@ -8,6 +8,7 @@ The source pages (RULES, SCRIPT_FLAWS, PILOT_LESSONS, CHECKLIST, AGENT_STANDARDS
   python3 scripts/rules.py check           exit 1 when the file differs from what build would make (compared by content)
   python3 scripts/rules.py lint [--write-baseline]   one record per rule (channel/ONE_RECORD.md): FAIL on copied record text in a non-record page
   python3 scripts/rules.py pointers <page|--stage S>  print the pointer lines (id -> action (check)) for the ids a page cites, or a stage holds
+  python3 scripts/rules.py for <agent> <stage> | find "<words>" | show <id> | coverage | eval   the knowledge base over every line (docs/RULES_KB.md)
   python3 scripts/rules.py stage <name> [--full]    print one stage's section (--full: and each rule's whole text) (name: start research outline script cold-review opening lines
                                            pictures voice opening-test render package store publish every; or the status.md number)
 
@@ -20,11 +21,11 @@ What it does:
   - no clock time and no commit id (contract C6): the same pages give the same file.
 Parsing is heuristic (markdown tables, bullets, headings); where it cannot tell, it says so in the file.
 """
-import sys, re, pathlib, importlib.util, hashlib
+import sys, re, json, pathlib, importlib.util, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = 'channel/CURRENT_RULES.md'
-SKIP_ENFORCERS = ('rules.py', 'test_rules_view.py')        # this view mentions ids in its own help and tests; it enforces nothing
+SKIP_ENFORCERS = ('rules.py', 'test_rules_view.py', 'rules_kb.py', 'test_rules_kb.py')        # this view mentions ids in its own help and tests; it enforces nothing
 
 # stage key -> regex on the status.md section title; 'every' is the cross-cutting section
 STAGES = [('start', r'^start'), ('research', r'research'), ('outline', r'outline'), ('script', r'^script\b(?!.*cold)'),
@@ -50,7 +51,9 @@ KW = [('opening-test', r'opening test|gate 9\b|first 30 seconds|opening_check|ho
       ('start', r'\bbranch\b|session start')]
 DATED = re.compile(r'\b(?:Added|Corrected|Correction|Dated line|Held by)\b[^.\n]{0,60}\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*\s+20\d\d'
                    r'|\((?:Dated line|Corrected|Correction|Added)\b|^\s*(?:- )?(?:Added|Corrected) \d')
-NOT_IN_FORCE = re.compile(r'not in force|\bPROPOSAL\b', re.I)
+# the MARKER only: "not in force", or PROPOSAL in capitals. The ordinary word "proposal" is not a status (23 Dec 2026: PILOT_LESSONS 97, 105,
+# 107, 109, 110 and 111 each carry a "proposal: ..." sentence inside a row that is in force, and lost their whole text); rules/meta.jsonl sets status.
+NOT_IN_FORCE = re.compile(r'(?i:not in force)|\bPROPOSAL\b')
 NOW_IN_FORCE = re.compile(r'now in force|is now in force|adopted|accepted by albert', re.I)
 REPLACES = re.compile(r'(?:replaces|supersedes|corrects)\b[^"\u201c\n]{0,60}["\u201c]([^"\u201d\n]{14,})["\u201d]', re.I)
 FLAW_RE = re.compile(r'\b(?:PL|RF-|[A-Z])\d{1,3}\b')
@@ -98,6 +101,25 @@ class Enforcers:
     def of(self, i):
         p = self.pat(i)
         return sorted({n for n, t in self.files if p.search(t)})
+
+
+def unit_id(u):
+    """The id a line has in rules/meta.jsonl: its own id (R13, F1, V14, PL76, R18h), else a prefix for its kind and a hash of its words."""
+    if u.own_id: return u.own_id
+    pre = {'box': 'CL', 'dated': 'DL', 'standard': 'ST', 'correction': 'CR', 'hard': 'HR', 'ref': 'KB'}.get(u.kind, 'LN')
+    return f'{pre}-{hashlib.sha1(_norm(u.full()).encode()).hexdigest()[:8]}'
+
+
+def meta_status(root):
+    """-> {id: status} set explicitly in rules/meta.jsonl (the last line for an id wins). A seeded guess carries no status."""
+    out = {}
+    p = pathlib.Path(root) / 'rules/meta.jsonl'
+    if p.is_file():
+        for line in p.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                if r.get('status'): out[r['id']] = r['status']
+    return out
 
 
 # ---------------------------------------------------------------- reading the pages
@@ -254,7 +276,7 @@ def clean(text):
     return t
 
 
-def mark_status(units):
+def mark_status(units, explicit=None):
     """Fill u.out with 'superseded' / 'not in force' and a reason; both leave the line out of the view (and listed there)."""
     norm = [(_norm(u.full()), u) for u in units]
     for u in units:
@@ -267,12 +289,17 @@ def mark_status(units):
                     v.out = ('superseded', f'replaced by {u.link()}')
         if NOT_IN_FORCE.search(txt) and not NOW_IN_FORCE.search(txt) and u.kind != 'rule':
             if not u.out: u.out = ('not in force', 'marked NOT IN FORCE / PROPOSAL on its page')
+    for u in units:                  # an explicit record in rules/meta.jsonl wins over the words
+        st = (explicit or {}).get(unit_id(u))
+        if st == 'active': u.out = None
+        elif st == 'proposed': u.out = ('not in force', 'status proposed in rules/meta.jsonl')
+        elif st in ('superseded', 'retired'): u.out = ('superseded', f'status {st} in rules/meta.jsonl')
 
 
 def build_model(root):
     units = read_units(root)
     for u in units: u.stage = classify(u)
-    mark_status(units)
+    mark_status(units, meta_status(root))
     prim = {}                       # id -> Unit that defines it
     for u in units:
         if u.own_id and u.kind in ('flaw', 'rule', 'lesson'): prim.setdefault(u.own_id, u)
@@ -319,6 +346,8 @@ def build(root=ROOT):
         if not live: continue
         pr = prim.get(key)
         lead = pr if (pr and not pr.out) else live[0]
+        if lead.kind == 'lesson' and re.search(r'\bproposal\b', lead.full(), re.I):      # a row that also carries a "proposal: ..." sentence: its box says what is in force
+            lead = next((u for u in live if u.kind == 'box' and '->' in u.text), lead)
         stage = lead.stage or next((u.stage for u in live if u.stage), None)
         if stage is None:
             unplaced.extend(live)
@@ -601,7 +630,14 @@ def stage_text(text, name):
     return None
 
 
+KB_COMMANDS = ('for', 'find', 'show', 'coverage', 'guesses', 'seed', 'eval')      # the knowledge base: scripts/rules_kb.py, docs/RULES_KB.md
+
+
 def main(argv):
+    if argv and argv[0] in KB_COMMANDS:
+        spec = importlib.util.spec_from_file_location('rules_kb_cli', pathlib.Path(__file__).resolve().parent / 'rules_kb.py')
+        kb = importlib.util.module_from_spec(spec); spec.loader.exec_module(kb)
+        return kb.main(argv)
     if argv and argv[0] == 'lint': return lint(write='--write-baseline' in argv)
     if argv and argv[0] == 'pointers': return pointers(argv[1:])
     if not argv or argv[0] not in ('build', 'check', 'stage'):

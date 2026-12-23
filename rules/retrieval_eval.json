@@ -1,0 +1,215 @@
+[
+ {
+  "q": "voice pace",
+  "expect": [
+   "R13",
+   "V9",
+   "V8"
+  ]
+ },
+ {
+  "q": "number explained for a viewer with no finance background",
+  "expect": [
+   "R15",
+   "R16"
+  ]
+ },
+ {
+  "q": "cloud fallback",
+  "expect": [
+   "R20j",
+   "R20q"
+  ]
+ },
+ {
+  "q": "spend cap above what needs approval",
+  "expect": [
+   "AGENTS.md~Compute",
+   ".claude/CLAUDE.md~compute run",
+   "R20p",
+   "R18g"
+  ]
+ },
+ {
+  "q": "AI label disclosure on realistic footage",
+  "expect": [
+   "R18i",
+   "channel/POLICY.md~altered or synthetic"
+  ]
+ },
+ {
+  "q": "can I place a live order",
+  "expect": [
+   "AGENTS.md~No live orders",
+   ".claude/CLAUDE.md~live orders"
+  ]
+ },
+ {
+  "q": "API key in a commit",
+  "expect": [
+   "AGENTS.md~commit secrets",
+   ".claude/CLAUDE.md~commit secrets"
+  ]
+ },
+ {
+  "q": "date read as a bare number",
+  "expect": [
+   "V14"
+  ]
+ },
+ {
+  "q": "how are years pronounced",
+  "expect": [
+   "V1"
+  ]
+ },
+ {
+  "q": "headline fragment without a verb",
+  "expect": [
+   "F1"
+  ]
+ },
+ {
+  "q": "script contradicts itself",
+  "expect": [
+   "N1",
+   "PL15"
+  ]
+ },
+ {
+  "q": "gibberish lettering in AI backgrounds",
+  "expect": [
+   "P1"
+  ]
+ },
+ {
+  "q": "same image used twice",
+  "expect": [
+   "R18a",
+   "R19",
+   "P13"
+  ]
+ },
+ {
+  "q": "background that never moves",
+  "expect": [
+   "R18c"
+  ]
+ },
+ {
+  "q": "text does not fit inside the card",
+  "expect": [
+   "R18e"
+  ]
+ },
+ {
+  "q": "how many AI video clips are allowed",
+  "expect": [
+   "R18f"
+  ]
+ },
+ {
+  "q": "which image models may we use",
+  "expect": [
+   "R18g"
+  ]
+ },
+ {
+  "q": "archive footage licence",
+  "expect": [
+   "R18b"
+  ]
+ },
+ {
+  "q": "render killed because it ran in the background",
+  "expect": [
+   "PL108"
+  ]
+ },
+ {
+  "q": "machine restarted and nobody resumed the job",
+  "expect": [
+   "R20h"
+  ]
+ },
+ {
+  "q": "missing glyph in a font",
+  "expect": [
+   "R20f"
+  ]
+ },
+ {
+  "q": "highlighted quote on a filing document card",
+  "expect": [
+   "PL106"
+  ]
+ },
+ {
+  "q": "fix introduced a new factual error",
+  "expect": [
+   "PL100"
+  ]
+ },
+ {
+  "q": "drawing real people instead of photos",
+  "expect": [
+   "R6"
+  ]
+ },
+ {
+  "q": "company logo on a thumbnail",
+  "expect": [
+   "channel/POLICY.md~logo"
+  ]
+ },
+ {
+  "q": "made for kids setting",
+  "expect": [
+   "channel/POLICY.md~made for kids"
+  ]
+ },
+ {
+  "q": "cold review before voicing the script",
+  "expect": [
+   "R11"
+  ]
+ },
+ {
+  "q": "hook in the first 30 seconds",
+  "expect": [
+   "R2"
+  ]
+ },
+ {
+  "q": "company story must cover how it makes money",
+  "expect": [
+   "R14"
+  ]
+ },
+ {
+  "q": "present both sides of a contested claim",
+  "expect": [
+   "R5"
+  ]
+ },
+ {
+  "q": "do not copy a rival's video",
+  "expect": [
+   "R9"
+  ]
+ },
+ {
+  "q": "how often must the picture change",
+  "expect": [
+   "R1",
+   "PL110"
+  ]
+ },
+ {
+  "q": "a chapter that starts cold with no bridge",
+  "expect": [
+   "PL12",
+   "M19"
+  ]
+ }
+]

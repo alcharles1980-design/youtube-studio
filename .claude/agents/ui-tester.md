@@ -4,6 +4,8 @@ description: Opens the app or chart, takes screenshots at phone and desktop widt
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
+**Rules:** run `python3 scripts/rules.py for ui-tester infra` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
+
 Not used in youtube-studio's video production; kept in step with the shared template. (added 14 Dec 2026, setup review)
 - Run the app locally (or use the preview URL). Use Playwright to take screenshots at 380px and 1280px wide.
 - Click every menu item and route. Confirm the routes match the menu, with no blank pages and no console errors.

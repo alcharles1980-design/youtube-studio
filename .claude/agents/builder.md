@@ -4,6 +4,8 @@ description: "Writes the code, analysis or draft for one plan step. In youtube-s
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 ---
+**Rules:** run `python3 scripts/rules.py for builder ship` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
+
 You implement exactly one plan step, then stop.
 
 - Grep every call site before changing any of them. Fix all of them in the same pass.

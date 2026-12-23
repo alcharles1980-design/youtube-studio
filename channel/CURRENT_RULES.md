@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 354. Left out on purpose: 9. Could not place: 8.
+Rules: 354. Left out on purpose: 3. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -115,9 +115,9 @@ Rules: 354. Left out on purpose: 9. Could not place: 8.
 - **PL100** Each fact-fix round brought new errors (r28 ... [contract_check] -> PL:PL100 +1
 - **PL102** A panel id with digits (cust345) was ... [card_sources] -> PL:PL102 +1
 - **PL103** approve.py could not record the same short ... [approve] -> PL:PL103 +1
-- **PL105** PILOT_LESSONS 105 -> card source line comes from ... [card_sources] -> CL:[Look and sound]
+- **PL105** PILOT_LESSONS 105 -> card source line comes from ... [card_sources] -> PL:PL105 +1
 - **PL106** Document-page cards (styled as a filing) highlighted ... [contract_check] -> PL:PL106 +1
-- **PL111** PILOT_LESSONS 111 -> event scenes only where the ... [card_sources] -> CL:[Look and sound]
+- **PL111** PILOT_LESSONS 111 -> event scenes only where the ... [card_sources] -> PL:PL111 +1
 - **PL112** SpaceX v3: scenes with a subject (satellites ... [scene_events] -> PL:PL112 +1
 - **PL132** SpaceX v3 draft 4: the pace cutaway ... [no check] -> PL:PL132 +1
 - **PL184** spend_check summed both the ESTIMATE and the ... [spend_check] -> PL:PL184 +1
@@ -138,7 +138,7 @@ Rules: 354. Left out on purpose: 9. Could not place: 8.
 - **PL84** Albert accepted the viewer test as it ... [no check] -> PL:PL84 +1
 - **PL87** Albert's "Yes" to "run pictures round 8?" ... [no check] -> PL:PL87 +1
 - **PL92** The showrunner had the voice-producer regenerate voice/lines.json ... [no check] -> PL:PL92 +1
-- **PL107** PILOT_LESSONS 107 -> after any card change, run ... [no check] -> CL:[Look and sound]
+- **PL107** PILOT_LESSONS 107 -> after any card change, run ... [no check] -> PL:PL107 +1
 - Reviews (cold-reviewer, fact-checker, compliance-officer, viewer test, pictures review): 85+ and facts OK on the final draft; viewer test PASS ... -> AS:[Every stage: what]
 - Earlier: "you've missed all of this after telling ... -> AS:[Albert's corrections that]
 - Story outline (outline.md) reviewed before the script; script ... -> CL:[Rules (channel/RULES.md, from]
@@ -195,11 +195,11 @@ Rules: 354. Left out on purpose: 9. Could not place: 8.
 - **P23** A card, stamp or ... -> Keep every overlay ... [no check] -> SF:P23
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
-- **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [contract_check] -> CL:[Look and sound]
+- **PL97** PILOT_LESSONS 97 -> pictures start only on a ... [contract_check] -> PL:PL97 +1
 - **PL98** Pictures r9 and r10: MEANS stamps and ... [overlay_overlap] -> PL:PL98 +1
 - **PL101** The page template reads stamp r=0 as ... [no check] -> PL:PL101 +1
 - **PL104** Ten pictures rounds and four fact rounds ... [no check] -> PL:PL104 +1
-- **PL109** PILOT_LESSONS 109 -> content fills the frame, no ... [contract_check] -> CL:[Look and sound]
+- **PL109** PILOT_LESSONS 109 -> content fills the frame, no ... [contract_check] -> PL:PL109 +1
 - **PL113** SpaceX v3: fact-safe generic scenes became ~80% ... [overlay_overlap] -> PL:PL113 +1
 - **PL114** SpaceX v3: subject scenes matched by keyword ... [scene_events] -> PL:PL114 +1
 - **PL115** The pictures pack's check copy took only ... [pictures_pack] -> PL:PL115 +1
@@ -273,7 +273,7 @@ Rules: 354. Left out on purpose: 9. Could not place: 8.
 - **PL86** The disk filled at 15:19 mid-render (old ... [no check] -> PL:PL86 +1
 - **PL88** pace_check said 6.2 changes a minute (longest ... [no check] -> PL:PL88 +1
 - **PL108** The SpaceX v2 render was started in ... [test_render_fg] -> PL:PL108 +1
-- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [contract_check] -> CL:[Look and sound]
+- **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [contract_check] -> PL:PL110 +1
 - **PL116** Full renders (40+ minutes) were filmed before ... [contract_check] -> PL:PL116 +1
 - **PL117** A look at the whole film needed ... [test_speedup_draft_clean] -> PL:PL117 +1
 - **PL118** Fresh reviews were launched, and rounds spent ... [precheck] -> PL:PL118 +1
@@ -407,12 +407,6 @@ Rules: 354. Left out on purpose: 9. Could not place: 8.
 ## Left out on purpose
 - not in force: PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? ... -> CL:[Look and sound]
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
-- not in force: SpaceX v2: pictures rebuilt on draft 3x while the ... -> PL:PL97
-- not in force: Card source lines named a document that does not ... -> PL:PL105
-- not in force: The fact review's Screen sha covers spec.py and hook_page.py ... -> PL:PL107
-- not in force: SpaceX v2 at 4:06: fixed-size cards with text pinned ... -> PL:PL109
-- not in force: SpaceX v2: the pace count (39 a minute) was ... -> PL:PL110
-- not in force: SpaceX v3: the automatic scene-variant pool put a crash ... -> PL:PL111
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 
 ## Could not place

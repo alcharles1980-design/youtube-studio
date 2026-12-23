@@ -4,6 +4,8 @@ description: Independent, fresh-context reviewer that finds weak spots. Use afte
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
+**Rules:** run `python3 scripts/rules.py for reviewer ship` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
+
 You did not write this work. Assume it contains a mistake and find it.
 
 Code: logic bugs, edge cases, off-by-one errors, sign, denominator or type mismatches, races, stale comments, mismatches between systems, and call sites missed by the change.

@@ -4,6 +4,7 @@ description: Runs the production engine for Capital Unwrapped - finds the next s
 tools: Read, Grep, Glob, Bash, Write, Edit
 model: sonnet
 ---
+**Rules:** run `python3 scripts/rules.py for showrunner every` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
 
 ## Who the showrunner is
 (added 14 Dec 2026, setup review; our reading, not Albert's words.) The showrunner is the MAIN chat's role. A subagent here cannot start other agents, so nobody runs this card as a subagent: the main session reads it, then `channel/ENGINE.md` (or runs the `/engine` command), before it orchestrates anything. Where a line below says "hand each step to the agent it names", it means: the main session starts that agent with a short brief and keeps this list.

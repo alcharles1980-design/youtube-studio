@@ -7,7 +7,7 @@ Exit 0 = ready; 1 = at least one check failed (each failure names the file or co
 the bundle is built in a temp folder; every other step only reads. session.sh end runs it (so ship.sh does too); with --before-push
 (ship.sh sets SHIP_RUNNING=1) the "pushed" check is skipped because ship pushes right after.
 
-Checks (names for --skip): state, engine, pm, rules, evals, learn, session, clean, pushed, bundle, docs.
+Checks (names for --skip): state, engine, pm, rules, kb (a warning only, never fails), evals, learn, session, clean, pushed, bundle, docs.
 It calls the repo's own tools instead of re-implementing them, and the one record of "what ready means" is this file."""
 import sys, os, re, subprocess, tempfile, json, pathlib, shutil
 
@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ['README.md', 'AGENTS.md', 'continuity/BOOTSTRAP_PROMPT.md']
 # what a newcomer needs, as the text each page must contain (state, engine, project manager, rules, ship, session, this check)
 COMMANDS = ['state.py show', 'session.sh start', 'session.sh end', 'engine.py next', 'pm.py report', 'ship.sh', 'rules.py stage', 'handoff_check.py']
-ALL = ['state', 'engine', 'pm', 'rules', 'evals', 'learn', 'session', 'clean', 'pushed', 'bundle', 'docs']
+ALL = ['state', 'engine', 'pm', 'rules', 'kb', 'evals', 'learn', 'session', 'clean', 'pushed', 'bundle', 'docs']
 
 
 def sh(root, *cmd, timeout=300):
@@ -60,6 +60,18 @@ def check_rules(root):
     if a[0] is not True: return a
     b = c_tool(root, 'scripts/rules.py', ['lint'], (0,), 'rules lint clean (one record per rule)', 'python3 scripts/rules.py lint, then replace the copy with a pointer line (channel/ONE_RECORD.md)')
     return b
+
+
+def check_kb(root):
+    """Rules knowledge base (23 Dec 2026, docs/RULES_KB.md): how many rules no check enforces and how many lines have no record. A WARNING only, never a failure."""
+    if not have(root, 'scripts/rules_kb.py'): return None, 'scripts/rules_kb.py is not in this copy (n/a)'
+    rc, out = sh(root, sys.executable, str(root / 'scripts/rules.py'), 'coverage', '--json')
+    try:
+        c = json.loads(out)
+        return None, (f"WARN rules coverage: {c['manual']} of {c['rules']} rules have no enforcing check, {len(c['unrecorded'])} lines have no record in rules/meta.jsonl "
+                      '(python3 scripts/rules.py coverage; record new lines with: python3 scripts/rules.py seed)')
+    except (ValueError, KeyError):
+        return None, f'WARN rules coverage did not run (exit {rc}): {tail(out)}'
 
 
 def check_evals(root):
@@ -161,7 +173,7 @@ def check_docs(root):
     return True, f'README.md, AGENTS.md and BOOTSTRAP_PROMPT.md name all {len(COMMANDS)} commands a newcomer needs'
 
 
-FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, evals=check_evals, learn=check_learn, session=check_session,
+FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, kb=check_kb, evals=check_evals, learn=check_learn, session=check_session,
              clean=check_clean, pushed=check_pushed, bundle=check_bundle, docs=check_docs)
 
 
