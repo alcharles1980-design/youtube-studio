@@ -22,12 +22,16 @@ STALE_MIN = float(os.environ.get('AGENTS_STALE_MIN', '30'))
 SHIP_HOLD_MIN = float(os.environ.get('SHIP_HOLD_MIN', '90'))      # a cut-off ship with an open pull request keeps its turn this long
 HELD = ('pushed', 'green', 'merged')                              # ship phases that have a pull request open or merged
 # Pages every agent may write in its own worktree (the step and state tools rebuild them); never part of a lease.
-RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/STATE.md')
+RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/STATE.md',
+           'evals/LESSONS_INDEX.md', 'learning/agents/*.md', 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')   # ship's prepare commits the generated ones
+# ops/fix_rounds.csv (APPEND_ONLY_RECORDS below) is also never part of a lease, but only for a commit that adds lines at its end.
 # After a review, these may still change without a new one: record pages only, never a script.
 RECORD_DIRS = ('sessions/', 'learning/', 'memory/', 'evals/', 'content/BOARD.md', 'projects/')
 RECORD_EXT = ('.md', '.json', '.jsonl', '.csv', '.txt')
 NOT_RECORDS = ('memory/DECISIONS.md', 'memory/APPROVALS.md', '*.schema.json', 'content/*/status.md')   # decisions, approvals, contracts, his boxes
-RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml')
+RECORD_FILES = ('content/*/handoff/*.md', 'content/*/audits/*.md', '.claude/skills/*/LEARNINGS.md', 'ops/asks.yaml',
+                'channel/CURRENT_RULES.md', 'docs/reviews/*.md')     # generated (state.py check holds it to a fresh build) · saved review reports
+APPEND_ONLY_RECORDS = ('ops/fix_rounds.csv',)                        # a record only while the rows the reviewer saw are all still there, unchanged
 
 
 class Refused(Exception):
@@ -424,6 +428,14 @@ def blob(rev, path):
     return git('rev-parse', '-q', '--verify', f'{rev}:{path}', check=False)
 
 
+def appended_only(old, path, new='HEAD'):
+    """True when NEW's copy ('' = the staged one) is OLD's copy (or OLD had none) with lines added at the end."""
+    def text(rev): return git('show', f'{rev}:{path}', check=False)
+    now, was = text(new), text(old)
+    if now is None: return False
+    return was is None or now == was or now.startswith(was.rstrip('\n') + '\n')
+
+
 def review_problem(branch):
     """-> '' when the recorded PASS review still covers the code at HEAD, else why not."""
     rec = read_json(reviews_path(), {}).get(branch)
@@ -436,12 +448,14 @@ def review_problem(branch):
         return f'the reviewed commit {old[:8]} is not part of this branch any more: no fresh review'
     main = 'origin/main' if git('rev-parse', '-q', '--verify', 'origin/main^{commit}', check=False) else 'main'
     base = git('merge-base', old, main, check=False)
+    merged = git('merge-base', 'HEAD', main, check=False)     # the main commit the branch holds; main may have moved on since it was merged in
     newer = []
     for f in (git('diff', '--name-only', '--no-renames', '-z', old, 'HEAD') or '').split('\0'):
         record = (f.startswith(RECORD_DIRS) and f.endswith(RECORD_EXT)) or any(fnmatch.fnmatch(f, p) for p in RECORD_FILES)
         if not f or (record and not any(fnmatch.fnmatch(f, p) for p in NOT_RECORDS)): continue
+        if f in APPEND_ONLY_RECORDS and appended_only(old, f): continue
         # came in from main alone: the branch had not touched it when reviewed, and it now equals main's copy
-        if base and blob(old, f) == blob(base, f) and blob('HEAD', f) == blob(main, f): continue
+        if base and merged and blob(old, f) == blob(base, f) and blob('HEAD', f) == blob(merged, f): continue
         newer.append(f)
     if newer: return f'no fresh review: code changed after the reviewed commit {old[:8]}: {", ".join(newer[:6])}. Review again, then  {how}'
     return ''
@@ -567,6 +581,7 @@ def cmd_hook_commit(a):
         staged = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z').split('\0') if f]
         for f in staged:
             if any(fnmatch.fnmatch(f, p) for p in RECORDS): continue
+            if f in APPEND_ONLY_RECORDS and appended_only('HEAD', f, ''): continue
             for i, o in live_agents(reg).items():
                 if i != who and any(covers(p, f) for p in o['paths']): raise Refused(f'{f} is leased by {i}')
             if row and not any(covers(p, f) for p in row['paths']):

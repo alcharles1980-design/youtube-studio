@@ -1,5 +1,5 @@
 """Quick health check of the youtube-studio repo (13 Dec 2026). Run before merging any change to the pipeline or the docs:
-    python3 tests/check_repo.py            everything (CI, scripts/ship.sh)
+    python3 tests/check_repo.py            everything (CI)
     python3 tests/check_repo.py --fast     skips the test files named in tests/slow_tests.txt and says which (the pre-push hook)
     python3 tests/check_repo.py --no-tests the lints only, no test file is run; it says so in a loud line (used by tests/test_check_tracked_only.py)
 The check judges what git holds: tracked files, plus new files that are NOT ignored. A git-ignored scratch folder (content/zz-*/, a local
@@ -305,6 +305,14 @@ for t_ in TEST_FILES:
         fails.append(f'tests/{t_} defines test_ functions but has no `if __name__ == "__main__":` runner: check_repo runs it as a script, so its tests never run')
 SLOW = {l.split('#')[0].strip() for l in (ROOT / 'tests/slow_tests.txt').read_text().splitlines()} - {''} if (ROOT / 'tests/slow_tests.txt').exists() else set()
 SKIPPED = [t_ for t_ in TEST_FILES if FAST and t_ in SLOW]
+# Shards (scripts/ci_shards.py, docs/SHIPPING.md): CI splits the test files over jobs; CHECK_REPO_SHARD="i/n" runs slice i only. Popped, so a
+# test that runs this check is not sharded too.
+SHARD = os.environ.pop('CHECK_REPO_SHARD', ''); SHARD_OUT = os.environ.pop('CHECK_REPO_SHARD_OUT', '')
+if SHARD:
+    sys.path.insert(0, str(ROOT / 'scripts')); import ci_shards
+    mine_ = ci_shards.shard(TEST_FILES, SHARD)      # a bad value stops the run
+    print(f'check_repo: !!! shard {SHARD}: only {len(mine_)} of {len(TEST_FILES)} test files run in this call !!!')
+    SKIPPED += [t_ for t_ in TEST_FILES if t_ not in mine_ and t_ not in SKIPPED]
 for t_ in sorted(SLOW - set(TEST_FILES)): fails.append(f'tests/slow_tests.txt names {t_}, which is not a test file in tests/')
 TEST_LIMIT = int(os.environ.get('CHECK_REPO_TEST_LIMIT', '600'))
 sys.path.insert(0, str(ROOT / 'scripts')); import tempcap      # Q12: each test file gets its own temp folder, capped and removed
@@ -386,9 +394,12 @@ for h_ in sorted(p for p in (ROOT / 'content').glob('*/handoff/[0-9]*.md') if he
     if r_: fails.append(r_)
 
 lap('lint')
+ran_ = {name_[len('tests/'):]: round(d_, 1) for d_, name_ in LAPS if name_.startswith('tests/')}
+for t_, d_ in sorted(ran_.items()): print(f'dur tests/{t_} {d_}')     # python3 scripts/ci_shards.py refresh <CI log> reads these
+if SHARD_OUT: pathlib.Path(SHARD_OUT).write_text(json.dumps({'shard': SHARD, 'ran': ran_}))
 slow = sorted(LAPS, reverse=True)[:3]
 print('\n'.join(fails) if fails else f'repo check: all good ({len(files)} tracked files; {GUARD_CASES} publish-guard cases; {GOLDEN} golden cases)')
 print(f'tests run ({len(TEST_FILES) - len(SKIPPED)}): ' + ', '.join(t_ for t_ in TEST_FILES if t_ not in SKIPPED))
-if SKIPPED: print(f'--fast SKIPPED {len(SKIPPED)} slow test file(s) (tests/slow_tests.txt; the check on GitHub and scripts/ship.sh run them): ' + ', '.join(SKIPPED))
+if SKIPPED and not SHARD: print(f'--fast SKIPPED {len(SKIPPED)} slow test file(s) (tests/slow_tests.txt; the check on GitHub runs them): ' + ', '.join(SKIPPED))
 print(f'took {time.time() - T0:.0f} s; slowest: ' + '; '.join(f'{n} {d:.1f} s' for d, n in slow))
 sys.exit(1 if fails else 0)
