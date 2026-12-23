@@ -92,6 +92,65 @@ def test_damaged_and_half_written_entries_are_rebuilt():
     assert snapshot(w / 'bg') == want
 
 
+def test_an_entry_that_agrees_with_itself_but_lacks_a_file_is_rebuilt():
+    """a fresh-context review found it: meta.json and the files match each other, one expected name is gone; into a work folder that has the files already"""
+    v, ids, _ = make_video(); root = fresh_cache(); want = without_cache(v, ids); w, _, _ = with_cache(v, ids)
+    metas = [p / 'meta.json' for p in root.iterdir() if (p / 'meta.json').exists()]
+    m = next(m for m in metas if 'near.webp' in json.loads(m.read_text())['files'])
+    d = json.loads(m.read_text()); del d['files']['near.webp']; m.write_text(json.dumps(d))
+    _, a, b = with_cache(v, ids, work=w)
+    assert a[1] + b[1] == 1 and 'near.webp' in json.loads(m.read_text())['files'], (a, b)
+    assert snapshot(w / 'bg') == want
+
+
+def test_a_fault_inside_the_cache_never_stops_a_build():
+    import media_cache as mc
+    v, ids, _ = make_video(); fresh_cache(); want = without_cache(v, ids)
+    def boom(*a, **k): raise KeyError('near.webp')
+    for name in ('_place', '_libs'):      # while the files are placed, and while the work list is made
+        real = getattr(mc, name); setattr(mc, name, boom)
+        try: w, a, b = with_cache(v, ids)
+        finally: setattr(mc, name, real)
+        assert a == (0, 0) and b == (0, 0), (name, a, b)
+        from paths import prep_backgrounds
+        import depth_motion
+        prep_backgrounds(v, w, only=set(ids)); depth_motion.build(v, w / 'bg', ids)
+        assert snapshot(w / 'bg') == want, name
+
+
+def test_another_layout_gets_another_key():
+    import media_cache as mc
+    up, lay = mc.upscale_key('1'), mc.layers_key('1', '2')
+    real = dict(mc.LAYER_FILES)
+    mc.LAYER_FILES['extra.png'] = '_extra.png'
+    try: assert mc.layers_key('1', '2') != lay, 'another file set, same key'
+    finally: mc.LAYER_FILES.clear(); mc.LAYER_FILES.update(real)
+    for kind, key, make in (('upscale', up, lambda: mc.upscale_key('1')), ('layers', lay, lambda: mc.layers_key('1', '2'))):
+        old = mc._BUILDERS[kind]
+        def other(*a): return {}
+        mc._BUILDERS[kind] = other
+        try: assert make() != key, f'other {kind} entry code, same key'
+        finally: mc._BUILDERS[kind] = old
+
+
+def test_a_hub_entry_with_a_bad_image_is_not_used():
+    """the files and meta.json on the Hub agree with each other, the picture does not decode or has another width"""
+    import io, hashlib, media_cache as mc
+    from PIL import Image
+    v, ids, _ = make_video(); fake = FakeHub(); hub = mc.Hub(api=fake, download=fake.download)
+    fresh_cache(); want = without_cache(v, ids); with_cache(v, ids, hub)
+    small = io.BytesIO(); Image.new('RGB', (100, 20)).save(small, 'JPEG')
+    ups = sorted((fake.dir / 'cache').glob('*/*/up.jpg')); fars = sorted((fake.dir / 'cache').glob('*/*/far.jpg'))
+    bad = [(ups[0], b'POISON'), (ups[1], small.getvalue()), (fars[0], fars[0].read_bytes()[:200])]
+    for f, data in bad:
+        f.write_bytes(data); m = f.parent / 'meta.json'; d = json.loads(m.read_text()); d['files'][f.name] = hashlib.sha256(data).hexdigest(); m.write_text(json.dumps(d))
+    short = ups[2].parent; (short / 'up.jpg').unlink()      # and a file the Hub lost
+    fresh_cache(); w, a, b = with_cache(v, ids, hub)
+    assert a[1] + b[1] == 4, f'4 bad hub entries, {a[1] + b[1]} rebuilt'
+    assert snapshot(w / 'bg') == want
+    assert all(f.read_bytes() != data for f, data in bad) and (short / 'up.jpg').exists(), 'the bad entries stay on the hub'
+
+
 def test_a_damaged_or_half_placed_work_folder_is_repaired():
     v, ids, _ = make_video(); fresh_cache(); want = without_cache(v, ids); w, _, _ = with_cache(v, ids)
     i = ids[0]; (w / 'bg' / f'{i}.jpg').write_bytes(b'cut'); (w / 'bg' / f'{i}_mid.webp').unlink()
@@ -133,24 +192,25 @@ class FakeHub:
     """a folder that stands for the dataset, behind the two calls media_cache.Hub uses"""
     def __init__(self):
         self.dir = new('hub'); self.commits = 0
-    def list_repo_tree(self, repo, path_in_repo, repo_type, recursive):
+    def get_paths_info(self, repo, paths, repo_type):      # as the Hub: a path that is not there is left out
         from types import SimpleNamespace
-        return [SimpleNamespace(path=p.relative_to(self.dir).as_posix()) for p in (self.dir / path_in_repo).rglob('*') if p.is_file()]
+        return [SimpleNamespace(path=p) for p in paths if (self.dir / p).is_file()]
     def create_commit(self, repo, ops, repo_type, commit_message):
         self.commits += 1
         for o in ops:
             d = self.dir / o.path_in_repo; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(o.path_or_fileobj, d)
-    def download(self, repo, repo_type, allow_patterns, local_dir):
-        for pat in allow_patterns:
-            for p in (self.dir / pat[:-2]).iterdir():
-                d = pathlib.Path(local_dir) / p.relative_to(self.dir); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, d)
+    def download(self, repo, filename, repo_type, local_dir):
+        from huggingface_hub.errors import EntryNotFoundError
+        if not (self.dir / filename).is_file(): raise EntryNotFoundError(filename)
+        d = pathlib.Path(local_dir) / filename; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(self.dir / filename, d)
 
 
 def test_the_mirror_fills_an_empty_machine_and_a_broken_download_is_rebuilt():
     import media_cache as mc
     v, ids, _ = make_video(); fake = FakeHub(); hub = mc.Hub(api=fake, download=fake.download); n = len(ids)
     fresh_cache(); want = without_cache(v, ids); with_cache(v, ids, hub)
-    assert len(list((fake.dir / 'cache').iterdir())) == 2 * n and fake.commits == 2
+    entries = list((fake.dir / 'cache').glob('*/*'))
+    assert len(entries) == 2 * n and fake.commits == 2 and all(len(p.parent.name) == 2 and p.name.startswith(p.parent.name) for p in entries), entries
     fresh_cache()
     with no_building(): w, a, b = with_cache(v, ids, hub)
     assert a == (n, 0) and b == (n, 0) and snapshot(w / 'bg') == want
@@ -168,7 +228,7 @@ def test_a_hub_or_cache_that_fails_never_stops_a_build():
     import media_cache as mc
     v, ids, _ = make_video(); want = without_cache(v, ids)
     class Down:
-        def keys(self): raise ConnectionError('hub is down')
+        def keys(self, keys): raise ConnectionError('hub is down')
     fresh_cache(); w, _, _ = with_cache(v, ids, Down()); assert snapshot(w / 'bg') == want
     class NoWrite(FakeHub):
         def create_commit(self, *a, **k): raise PermissionError('read-only token')
