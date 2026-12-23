@@ -2,7 +2,8 @@
 # Holds PILOT_LESSONS 171 (a ship stops AT ONCE under 6 GB free, naming the dry run and the biggest folders; render_fg.sh checks disk too)
 # Holds PILOT_LESSONS 172 (the quick steps run FIRST, every failure is listed together, and the long repo check never starts if any fail)
 Cases: low disk -> exit 1 at once, nothing else run; --preflight-fast lists ALL failing quick steps and never runs SHIP_TEST_CMD;
-a real ship with a failing quick step never starts the repo check; all quick steps green -> --preflight-fast OK."""
+a real ship with a failing quick step never starts the repo check; all quick steps green -> --preflight-fast OK.
+(22 Dec 2026) A ship runs no local test suite; its push runs neither the repo test nor the hook self-tests again, and any other push runs both."""
 import os, pathlib, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -47,6 +48,37 @@ with tempfile.TemporaryDirectory() as t:
     g('add', '-A'); g('commit', '-qm', 'retro')
     r = ship(work, marker, {'SHIP_FAKE_FREE_GB': '50'})
     check('all quick steps green -> FAST PREFLIGHT OK, repo check not run', r.returncode == 0 and 'FAST PREFLIGHT OK' in r.stdout and not marker.exists(), r.stderr[-600:])
+
+# no local suite: a preflight with no SHIP_TEST_CMD must not run scripts/repo_ci.sh
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, g = setup(td); ran = td / 'suite_ran'
+    (work / 'scripts/repo_ci.sh').write_text(f'echo x >> {ran}\n'); (work / 'learning/retros/t.jsonl').write_text('{"task": "x", "outcome": "success"}\n')
+    g('add', '-A'); g('commit', '-qm', 'stub suite and retro')
+    e = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'SHIP_', 'AGENT_'))}
+    e.update(GIT_CONFIG_GLOBAL='/dev/null', GH='false', SHIP_REPO='o/r', SHIP_FAKE_FREE_GB='50')
+    r = subprocess.run(['bash', 'scripts/ship.sh', '--preflight', '--checks-changed', 'TEST stub suite'], cwd=work, env=e, capture_output=True, text=True, timeout=120)
+    check('a full preflight runs no local test suite and says GitHub runs it', r.returncode == 0 and not ran.exists() and 'no local test suite' in r.stdout, r.stdout + r.stderr)
+
+# pre-push: the ship's own push runs nothing again; anyone else's push runs the repo test and, when hooks changed, the self-tests
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work = td / 'w'; (work / 'scripts').mkdir(parents=True); (work / '.githooks').mkdir(); (work / 'tests').mkdir()
+    shutil.copy(ROOT / '.githooks/pre-push', work / '.githooks/pre-push')
+    (work / 'scripts/repo_ci.sh').write_text(f'echo x >> {td}/suite\n'); (work / 'tests/test_hooks.sh').write_text(f'echo x >> {td}/selftests\n')
+    (work / '.agent-team.yaml').write_text('test: true\n')
+    e = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_TEAM_'))}; e['GIT_CONFIG_GLOBAL'] = '/dev/null'
+    g = lambda *a: subprocess.run(['git', '-C', str(work), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, text=True, env=e).stdout.strip()
+    g('init', '-q', '-b', 'feat/x'); g('config', 'core.hooksPath', '/dev/null'); g('add', '-A'); g('commit', '-qm', 'c')
+    sha = g('rev-parse', 'HEAD')
+    def push(switch):
+        for f in ('suite', 'selftests'): (td / f).unlink(missing_ok=True)
+        return subprocess.run(['bash', '.githooks/pre-push'], cwd=work, env={**e, **({'AGENT_TEAM_PREPUSH_TESTED': switch} if switch else {})},
+                              input=f'refs/heads/feat/x {sha} refs/heads/feat/x {"0" * 40}\n', capture_output=True, text=True, timeout=60)
+    r = push(sha)
+    check("the ship's push: no repo test and no hook self-tests again", r.returncode == 0 and not (td / 'suite').exists() and not (td / 'selftests').exists() and 'SKIPPED' in r.stderr, r.stderr)
+    r = push('')
+    check('any other push: repo test and hook self-tests both run', r.returncode == 0 and (td / 'suite').exists() and (td / 'selftests').exists(), r.stderr)
+    r = push('0' * 39 + '1')
+    check('a switch naming another commit skips nothing', r.returncode == 0 and (td / 'suite').exists() and (td / 'selftests').exists(), r.stderr)
 
 # render_fg.sh checks disk before it starts a render
 src = (ROOT / 'scripts/render_fg.sh').read_text()

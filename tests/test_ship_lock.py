@@ -302,6 +302,37 @@ def test_a_report_that_also_says_fix_first_or_counts_real_findings_is_refused(b)
     r = b.agents('reviewed', 'feat/x', b.report('PASS\nREAL findings: 0', sha, 'ok.md'), sha)
     assert r.returncode == 0, r.stderr
 
+# ---- the queue is not held while main's own run runs (22 Dec 2026) ----
+def stub_gh(b, sha):
+    """A gh that answers everything green and notes, at each look at main's run for the merge commit, whether the ship lock still exists."""
+    gh = b.td / 'gh'; seen = b.td / 'seen'
+    gh.write_text('#!/usr/bin/env python3\nimport json,sys,os\np=next((a for a in sys.argv if a.startswith("repos/")),"")\n'
+                  'ok=lambda ev: {"workflow_runs":[{"id":1,"name":"validate-agent-team","event":ev,"status":"completed","conclusion":"success"}]}\n'
+                  'if "/merge" in p: print(json.dumps({"sha":"%s"}))\n'
+                  'elif "head_sha=%s" in p:\n    open(%r,"a").write("held\\n" if os.path.exists(%r) else "free\\n"); print(json.dumps(ok("push")))\n'
+                  'elif "/actions/" in p: print(json.dumps(ok("pull_request")))\n'
+                  'elif "/pulls?" in p: print("[]")\nelif p.endswith("/pulls"): print(json.dumps({"number":7}))\nelse: print("{}")\n'
+                  % ('m' * 40, 'm' * 40, str(seen), str(b.lockfile())))
+    gh.chmod(0o755)
+    return gh, seen
+
+def test_the_queue_is_free_while_mains_run_is_watched(b):
+    b.reviewed(); gh, seen = stub_gh(b, b.g('rev-parse', 'HEAD'))
+    r = b.ship('title', GH=str(gh), SHIP_POLL='1')
+    assert r.returncode == 0 and 'SHIPPED: PR 7 merged, main green' in r.stdout, (r.stdout + r.stderr)[-900:]
+    assert seen.read_text().split() == ['free'], 'the lock was still held while main was watched: ' + seen.read_text()
+
+def test_resume_after_the_merge_needs_no_turn(b):
+    b.reviewed(); gh, seen = stub_gh(b, b.g('rev-parse', 'HEAD'))
+    (b.work / '.git/ship-state-feat-x').write_text('PR=7\nPHASE=merged\nMSHA=' + 'm' * 40 + '\n')
+    p = subprocess.Popen(['sleep', '60'])
+    try:
+        hold(b, 'ops/other', p.pid)
+        r = b.ship('--resume', GH=str(gh), SHIP_POLL='1')
+        assert r.returncode == 0 and 'SHIPPED' in r.stdout, (r.stdout + r.stderr)[-900:]
+        assert json.loads(b.lockfile().read_text())['branch'] == 'ops/other', "the other ship's turn must be untouched"
+    finally: p.kill(); p.wait()
+
 if __name__ == '__main__':
     bad = 0
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith('test_') and callable(f)]

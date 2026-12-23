@@ -30,8 +30,26 @@ if '/pulls?' in path:
 if path.endswith('/pulls'):
     open(d + '/created_body.txt', 'w').write(fields.get('body', ''))
     print(json.dumps({'number': 7})); sys.exit(0)
+if args[:2] == ['pr', 'merge']:
+    if '--disable-auto' in args: open(d + '/disarmed', 'w').write('1'); sys.exit(0)
+    if sc.get('auto_refused'): sys.exit(1)
+    open(d + '/armed', 'w').write('1'); sys.exit(0)
+if path == 'repos/o/r': print(json.dumps({'allow_auto_merge': sc.get('allow_auto', False)})); sys.exit(0)
+if path == 'repos/o/r/branches/main':
+    print(json.dumps({'protection': {'required_status_checks': {'contexts': sc.get('required', [])}}})); sys.exit(0)
+if path == 'repos/o/r/rules/branches/main': print('[]'); sys.exit(0)
+if path == 'repos/o/r/pulls/7' and sc.get('auto'):
+    armed = os.path.exists(d + '/armed') and not os.path.exists(d + '/disarmed')
+    print(json.dumps({'mergeable': True, 'auto_merge': {} if armed else None, 'merged': bool(sc.get('gh_merged')),
+                      'merge_commit_sha': sc['merge_sha'], 'head': {'sha': sc['head']}})); sys.exit(0)
 if '/pulls/' in path:
     print(json.dumps({'mergeable': False} if sc.get('conflict') else {'mergeable': True})); sys.exit(0)
+def seq_next(key, seq):
+    n = int(open(d + '/n_' + key).read()) if os.path.exists(d + '/n_' + key) else 0
+    open(d + '/n_' + key, 'w').write(str(n + 1))
+    return seq[min(n, len(seq) - 1)]
+if '/actions/runs' in path and 'branch=main' in path:       # "is main red?" (asked at the start and again before the merge)
+    print(json.dumps(seq_next('main', sc.get('main', [{'workflow_runs': []}])))); sys.exit(0)
 if '/actions/runs' in path:
     sha = path.split('head_sha=')[1].split('&')[0]
     seq = sc['runs'].get(sha, [{'workflow_runs': []}])
@@ -47,6 +65,7 @@ def run_(event, status, conclusion=None):
 
 
 def scenario(td, head, **kw):
+    for p in [*(td / 'stub').glob('n_*'), td / 'stub' / 'armed', td / 'stub' / 'disarmed']: p.unlink(missing_ok=True)      # each scenario starts again
     ok = lambda ev: {'workflow_runs': [run_(ev, 'completed', 'success')]}
     sc = {'merge_sha': 'm' * 40, 'runs': {}, 'head': head}
     sc.update(kw)
@@ -79,6 +98,7 @@ def ship(td, work, extra_env=None, args=('title',), script='scripts/ship.sh'):
     (td / 'stub' / 'calls.log').unlink(missing_ok=True)       # each run reports only its own calls
     r = subprocess.run(['bash', script, *args], cwd=work, env=env, capture_output=True, text=True, timeout=60)
     calls = (td / 'stub' / 'calls.log').read_text() if (td / 'stub' / 'calls.log').exists() else ''
+    calls = ''.join(l for l in calls.splitlines(True) if 'branch=main' not in l)      # the read-only "is main red?" look (every ship starts with it)
     return r, calls
 
 
@@ -288,6 +308,95 @@ with tempfile.TemporaryDirectory() as t:
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'yaml'); head = g_(work, 'rev-parse', 'HEAD').stdout.strip(); scenario(td, head)
     r, calls = ship(td, work)
     check('checks-changed: a new test/ci_setup line in .agent-team.yaml counts', r.returncode == 1 and '.agent-team.yaml' in r.stderr and calls == '', r.stderr)
+
+# --- main's last finished run (22 Dec 2026: the ship queue no longer waits for main, so the next ship looks) ---
+def mrun(i, conclusion, status='completed'):
+    return {'id': i, 'name': 'validate-agent-team', 'event': 'push', 'status': status, 'conclusion': conclusion, 'head_sha': 'd' * 40}
+GREEN_MAIN, RED_MAIN = {'workflow_runs': [mrun(1, 'success')]}, {'workflow_runs': [mrun(1, 'success'), mrun(2, 'failure')]}
+def main_case(main, args=('title',), **extra):
+    with tempfile.TemporaryDirectory() as t:
+        td = pathlib.Path(t); work, head = setup(td)
+        scenario(td, head, main=main, runs={head: [done('pull_request')], MSHA: [done('push')]}, **extra)
+        r, calls = ship(td, work, args=args)
+        body = td / 'stub' / 'created_body.txt'
+        return r, calls, body.read_text() if body.exists() else ''
+r, calls, _ = main_case([RED_MAIN])
+check('red main blocks the next ship at its start: nothing pushed, no PR, and it says so', r.returncode == 1 and 'main is RED' in r.stderr and '/pulls' not in calls, r.stdout + r.stderr)
+r, calls, _ = main_case([{'workflow_runs': [mrun(2, 'failure'), mrun(3, None, 'in_progress')]}])
+check('a newer unfinished run does not hide a red main', r.returncode == 1 and 'main is RED' in r.stderr and '/merge' not in calls, r.stdout + r.stderr)
+r, calls, _ = main_case([{'workflow_runs': [mrun(1, 'success'), mrun(2, None, 'in_progress')]}])
+check("the previous ship's main run still going does not block", r.returncode == 0 and '/merge' in calls, r.stdout + r.stderr)
+r, calls, _ = main_case([GREEN_MAIN, RED_MAIN])
+check('main turned red during the ship: not merged', r.returncode == 1 and 'not merged: main is RED' in r.stderr and '/merge' not in calls, r.stdout + r.stderr)
+r, calls, _ = main_case([GREEN_MAIN, {'message': 'rate limited'}])
+check('main unreadable before the merge: not merged, and says how to resume', r.returncode == 1 and 'could not be read' in r.stderr and '--resume' in r.stderr and '/merge' not in calls, r.stdout + r.stderr)
+r, calls, body = main_case([RED_MAIN], args=('title', '--fix-red-main', 'TEST repairs the red'))
+check('--fix-red-main with a reason ships onto a red main and writes the reason into the PR', r.returncode == 0 and '/merge' in calls and 'TEST repairs the red' in body, r.stdout + r.stderr)
+r, calls, _ = main_case([RED_MAIN], args=('title', '--fix-red-main', 'fix'))
+check('--fix-red-main without real words is refused', r.returncode == 1 and 'in words' in r.stderr and calls == '', r.stderr)
+
+# --- auto-merge (22 Dec 2026): GitHub does the merge only when the repo allows it AND main requires test; else the ship merges ---
+ON = dict(auto=True, allow_auto=True, required=['test'])
+def auto_case(run_seq=None, args=('title',), **kw):
+    with tempfile.TemporaryDirectory() as t:
+        td = pathlib.Path(t); work, head = setup(td)
+        scenario(td, head, runs={head: run_seq or [done('pull_request')], MSHA: [done('push')]}, **kw)
+        r, calls = ship(td, work, args=args)
+        return r, calls, head, (td / 'stub' / 'disarmed').exists()
+r, calls, head, off = auto_case(gh_merged=True, **ON)
+check('auto-merge on: armed with the pinned commit, GitHub merges, the ship sends no merge call and watches main',
+      r.returncode == 0 and f'pr merge 7 --repo o/r --auto --merge --match-head-commit {head}' in calls and 'pulls/7/merge' not in calls and f'main green at {MSHA}' in r.stdout, r.stdout + r.stderr + calls)
+for label, kw in (('auto-merge not allowed', dict(ON, allow_auto=False)), ('main not protected (auto would merge on red)', dict(ON, required=[])),
+                  ('main requires some other check', dict(ON, required=['other-check'])), ('GitHub refuses to switch it on', dict(ON, auto_refused=True))):
+    r, calls, head, off = auto_case(**kw)
+    api_merges = [l for l in calls.splitlines() if 'pulls/7/merge' in l]
+    check(f'{label}: the ship waits and merges itself, pinned', r.returncode == 0 and len(api_merges) == 1 and f' sha={head}' in api_merges[0], r.stdout + r.stderr + calls)
+    if 'refuses' not in label: check(f'{label}: auto-merge is never switched on', 'pr merge' not in calls, calls)
+r, calls, head, off = auto_case([{'workflow_runs': [run_('pull_request', 'completed', 'failure')]}], **ON)
+check('auto-merge on and the run is red: auto-merge is switched off again', r.returncode == 1 and 'RED' in r.stderr and off, r.stderr + calls)
+r, calls, head, off = auto_case([{'workflow_runs': [run_('pull_request', 'in_progress')]}], **ON)
+check('auto-merge on and the wait runs out: it stays on, and the message says GitHub merges it', r.returncode == 1 and not off and 'GitHub merges it' in r.stderr and '--resume' in r.stderr, r.stderr + calls)
+r, calls, head, off = auto_case(args=('title', '--no-merge'), **ON)
+check('--no-merge never switches auto-merge on', r.returncode == 0 and 'pr merge' not in calls, calls)
+# the ship was cut off and GitHub merged the PR meanwhile: --resume only watches main
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = setup(td)
+    (work / '.git' / 'ship-state-feat-x').write_text(f'PR=7\nSHA={head}\nPHASE=pushed\n')
+    scenario(td, head, prs=[], gh_merged=True, runs={MSHA: [done('push')]}, **ON)
+    r, calls = ship(td, work, args=('--resume',))
+    check('--resume after GitHub merged on its own: watches main, no merge call', r.returncode == 0 and 'SHIPPED' in r.stdout and '/merge' not in calls, r.stdout + r.stderr)
+# a PR left armed by a cut-off ship is switched off before new code is pushed to it
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = setup(td)
+    mine = {'number': 7, 'base': {'ref': 'main'}, 'head': {'ref': 'feat/x', 'sha': head}}
+    scenario(td, head, prs=[mine], gh_merged=True, runs={head: [done('pull_request')], MSHA: [done('push')]}, **ON)
+    (td / 'stub' / 'armed').write_text('1')
+    r, calls = ship(td, work)
+    lines = calls.splitlines(); off_at = [i for i, l in enumerate(lines) if '--disable-auto' in l]; arm_at = [i for i, l in enumerate(lines) if '--auto --merge' in l]
+    check('an armed PR is disarmed before the push and armed again for the new commit', r.returncode == 0 and off_at and arm_at and off_at[0] < arm_at[0], r.stdout + r.stderr + calls)
+
+# --- finished sessions already on main move to the archive with the next ship (the bot no longer pushes to main) ---
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = setup(td)
+    g_(work, 'switch', '-q', 'main'); (work / 'sessions/active').mkdir(parents=True)
+    for n, st in (('old-done', 'done'), ('old-live', 'building'), ('main', 'done')):
+        (work / f'sessions/active/{n}.md').write_text(f'Status: {st}\n'); (work / f'sessions/active/{n}.state.json').write_text('{}')
+    g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'sessions'); g_(work, 'push', '-q', 'origin', 'main'); g_(work, 'switch', '-q', 'feat/x'); g_(work, 'merge', '-q', '--no-edit', 'main')
+    for n in ('feat-x', 'new-done'):      # this branch's own, and one main has never seen
+        (work / f'sessions/active/{n}.md').write_text('Status: done\n')
+    g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'own sessions'); g_(work, 'config', 'user.name', 't'); g_(work, 'config', 'user.email', 't@t')
+    r, calls = ship(td, work, args=('--preflight',))
+    check('a preflight archives nothing', (work / 'sessions/active/old-done.md').exists(), r.stdout)
+    before = g_(work, 'rev-parse', 'HEAD').stdout.strip()
+    scenario(td, head)
+    r, calls = ship(td, work)
+    left = sorted(p.name for p in (work / 'sessions/active').glob('*.md'))
+    gone = sorted(p.name[11:] for p in (work / 'sessions/archive').glob('*')) if (work / 'sessions/archive').exists() else []
+    check('only the finished session that is on main moves (md and state.json)', left == ['feat-x.md', 'main.md', 'new-done.md', 'old-live.md'] and gone == ['old-done.md', 'old-done.state.json'], f'{left} {gone} {r.stderr}')
+    new = g_(work, 'rev-parse', 'HEAD').stdout.strip()
+    check('the move is one commit, and that commit is what gets pushed', g_(work, 'rev-parse', 'HEAD~1').stdout.strip() == before and f'pushing feat/x ({new})' in r.stdout, r.stdout + r.stderr)
+ay = (ROOT / '.github/workflows/archive-session.yml').read_text()
+check('the archive-session job no longer pushes anywhere', 'git push' not in ay and 'contents: read' in ay)
 
 # R1: a step that writes a tracked file is named with its file and its command
 with tempfile.TemporaryDirectory() as t:
