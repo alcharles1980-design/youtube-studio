@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # The ONLY way work reaches main (setup review, 14 Dec 2026; rebuilt 15 Dec after two fresh reviews). Three pull requests were merged
-# on red one evening, one of them a second before its check run even existed, and GitHub cannot enforce a rule here (private repo,
-# free plan). So this script is the rule: a merge happens only after the validate-agent-team run FOR THIS EXACT COMMIT exists and has
-# finished green. It is a convention that the hooks back up, not a lock.
+# on red one evening, one of them a second before its check run even existed. main's protection now requires the job "test" (22 Dec 2026), but an
+# admin token can bypass it, so this script is still the rule: a merge happens only after the validate-agent-team run FOR THIS EXACT COMMIT exists
+# and has finished green. It is a convention that the hooks and the protection back up, not a lock against an admin.
 #
 #   bash scripts/ship.sh "<title>" [--body-file FILE] [--no-merge] [--checks-changed "<reason>"] [--no-review-check "<reason>"]
 #   bash scripts/ship.sh --resume                  carry on from where a run stopped (waiting, merging, main's run); runs no local test
 #   bash scripts/ship.sh --disarm                  switch this branch's auto-merge off (a cut-off ship left it on; pushes are refused until then)
+#   bash scripts/ship.sh --disarm --force-local-clear   LAST RESORT, GitHub cannot confirm: clears the local block only (see the PR page first)
+#   bash scripts/ship.sh --prepare                 rebuild the generated pages (lessons, cards, current rules, state) and commit only those;
+#                                                  a real ship does this by itself before its checks
 #   ... --fix-red-main "<why>"                     only for the ship that repairs a red main (docs/SHIPPING.md)
 #   bash scripts/ship.sh --preflight               every LOCAL step (retro fingerprint first, then lints, state, retro, session end); collects ALL failures and
 #                                                  lists them at the end; pushes nothing, opens nothing (17 Dec 2026: three rounds of fix-one-fail-one before a ship)
@@ -45,24 +48,27 @@ die() { echo "ship: STOPPED: $*" >&2; exit 1; }
 soft() { if [ "$PREFLIGHT" = 1 ] || [ "${COLLECT:-0}" = 1 ]; then FAILS+=("$*"); echo "ship: PREFLIGHT FAIL: $*" >&2; else die "$*"; fi; }
 loud() { echo "ship: !!! $* !!!" >&2; }
 
-TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; DISARM=0; FAST=0; COLLECT=0; FAILS=(); NOREVIEW=""; NOREVIEW_SET=0; KEEP=0; PR_OPEN=0; FIXMAIN=""
+TITLE=""; BODYFILE=""; MERGE=1; RESUME=0; REASON=""; REASON_SET=0; PREFLIGHT=0; DISARM=0; FAST=0; COLLECT=0; FAILS=(); FORCE=0; PREP=0; PR_HEAD=""; PR_MSHA=""; NOREVIEW=""; NOREVIEW_SET=0; KEEP=0; PR_OPEN=0; FIXMAIN=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --body-file) BODYFILE="${2:-}"; [ -f "$BODYFILE" ] || die "--body-file needs an existing file"; shift 2 ;;
     --no-merge) MERGE=0; shift ;;
     --resume) RESUME=1; shift ;;
     --disarm) DISARM=1; shift ;;
+    --force-local-clear) FORCE=1; shift ;;
+    --prepare) PREP=1; shift ;;
     --preflight) PREFLIGHT=1; shift ;;
     --preflight-fast) PREFLIGHT=1; FAST=1; shift ;;
     --checks-changed) REASON="${2:-}"; [ -n "$REASON" ] || die "--checks-changed needs the reason in words"; REASON_SET=1; shift 2 ;;
     --no-review-check) NOREVIEW="${2:-}"; [ -n "$NOREVIEW" ] || die "--no-review-check needs the reason in words"; NOREVIEW_SET=1; shift 2 ;;
     --fix-red-main) FIXMAIN="${2:-}"; [ "$(wc -w <<<"$FIXMAIN")" -ge 3 ] || die "--fix-red-main needs the reason in words (at least three)"; shift 2 ;;
-    -h|--help) sed -n '2,35p' "$0"; exit 0 ;;
+    -h|--help) awk 'NR > 1 { if (!/^#/) exit; print }' "$0"; exit 0 ;;
     -*) die "unknown option $1. Usage: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge] [--checks-changed \"why\"]   or   --resume" ;;
     *) [ -z "$TITLE" ] && TITLE="$1" || die "one title only (quote it)"; shift ;;
   esac
 done
-[ $RESUME = 1 ] || [ $PREFLIGHT = 1 ] || [ $DISARM = 1 ] || [ -n "$TITLE" ] || die "give a title: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge]   (or --resume)"
+[ $FORCE = 0 ] || [ $DISARM = 1 ] || die "--force-local-clear only goes with --disarm"
+[ $RESUME = 1 ] || [ $PREFLIGHT = 1 ] || [ $DISARM = 1 ] || [ $PREP = 1 ] || [ -n "$TITLE" ] || die "give a title: bash scripts/ship.sh \"<title>\" [--body-file F] [--no-merge]   (or --resume)"
 command -v jq >/dev/null || die "jq is not installed (sudo apt-get install -y jq). Nothing was done."
 
 BRANCH=$(git branch --show-current)
@@ -107,7 +113,7 @@ disarm() {  # disarm PR -> 0 only when GitHub CONFIRMS it is off (or the PR is m
   if [ -n "$j" ] && jq -e 'has("auto_merge") and .auto_merge == null' >/dev/null 2>&1 <<<"$j"; then
     state_set AUTO 0; ARMED=""; echo "ship: auto-merge of PR $1 is off"; return 0
   fi
-  loud "auto-merge of PR $1 could NOT be switched off (or GitHub did not confirm it). GitHub may still merge it. Pushes to $BRANCH stay blocked. Try:  bash scripts/ship.sh --disarm  , or switch it off on the PR page."
+  loud "auto-merge of PR $1 could NOT be switched off (or GitHub did not confirm it). GitHub may still merge it. Pushes to $BRANCH stay blocked. Try:  bash scripts/ship.sh --disarm  , or switch it off on the PR page. Last resort, ONLY once the PR page shows auto-merge off:  bash scripts/ship.sh --disarm --force-local-clear"
   return 1
 }
 arm_record() { state_set PR "$1"; state_set AUTO 1; state_set RUNNER $$; ARMED="$1"; }     # written BEFORE gh is asked: a kill in between still blocks pushes
@@ -117,15 +123,47 @@ other_run_owns() {  # another ship that is still running switched it on: leave i
 }
 on_exit() {
   trap '' INT TERM HUP
-  [ -z "$ARMED" ] || disarm "$ARMED"
+  if [ -n "$ARMED" ] && ! disarm "$ARMED"; then      # it may still merge: no other branch ships alongside it
+    KEEP=1; [ $LOCKED = 0 ] || [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" pushed
+  fi
   [ $LOCKED = 0 ] || [ $KEEP = 1 ] || python3 scripts/agents.py ship-release "$BRANCH" $$
 }
 
 if [ $DISARM = 1 ]; then
   PR=$(state_get PR)
   [ -n "$PR" ] || { found=$($GH api "repos/$REPO/pulls?head=${REPO%%/*}:$BRANCH&base=main&state=open" 2>/dev/null | jq -r '.[0].number // empty' 2>/dev/null); PR="$found"; }
-  [ -n "$PR" ] || die "no pull request on record or open for $BRANCH: nothing to switch off"
-  disarm "$PR" || exit 1
+  if [ -n "$PR" ] && disarm "$PR"; then exit 0; fi
+  if [ $FORCE = 0 ]; then
+    [ -n "$PR" ] || die "no pull request on record or open for $BRANCH: nothing to switch off"
+    exit 1
+  fi
+  loud "--force-local-clear: clearing the LOCAL block WITHOUT GitHub's confirmation. If auto-merge of PR ${PR:-unknown} is still on, GitHub will merge whatever is pushed to $BRANCH next, unreviewed. The PR page must show auto-merge OFF."
+  state_set AUTO 0
+  exit 0
+fi
+
+# --- the generated pages (lesson index and cards, current rules, state): three ships of 22 Dec 2026 failed preflight only because they were stale ---
+generated_left() {  # changed or untracked files that the generators own, one per line
+  git status --porcelain --untracked-files=all 2>/dev/null | cut -c4- | grep -E '^(evals/LESSONS_INDEX\.md|learning/agents/[^/]+\.md|channel/CURRENT_RULES\.md|content/BOARD\.md|projects/[^/]+/STATE\.md|sessions/active/[^/]+(\.md|\.state\.json))$'
+}
+prepare() {  # rebuild them and commit ONLY them; the caller has seen a clean tree
+  local cmd out files=()
+  for cmd in "evals.py lessons --write" "evals.py cards --write" "rules.py build" "state.py write"; do
+    [ -f "scripts/${cmd%% *}" ] || continue
+    out=$(python3 scripts/$cmd 2>&1) || loud "prepare: python3 scripts/$cmd failed (the checks below judge the result): $(echo "$out" | tail -n 2 | tr '\n' ' ' | cut -c1-300)"
+  done
+  mapfile -t files < <(generated_left)
+  if [ ${#files[@]} -gt 0 ]; then
+    same_head
+    git add -- "${files[@]}" && git commit -qm "prepare: rebuild generated pages" -- "${files[@]}" || die "prepare: could not commit the generated pages (git status)"
+    HEAD0=$(git rev-parse HEAD)
+    echo "ship: prepare committed ${#files[@]} generated page(s): ${files[*]}"
+  else echo "ship: prepare: the generated pages are current"; fi
+  [ -z "$(git status --porcelain --untracked-files=no)" ] || die "prepare changed tracked files that are not generated pages; nothing more was done: $(git status --porcelain --untracked-files=no | tr '\n' ' ')"
+}
+if [ $PREP = 1 ]; then
+  [ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes to tracked files. Commit them first: the generated pages are built from committed work (git status)."
+  prepare
   exit 0
 fi
 if [ $PREFLIGHT = 0 ]; then
@@ -167,6 +205,8 @@ if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -d sessions/active ] && [ -z "$(gi
   fi
 fi
 
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ] && [ -z "$(git status --porcelain --untracked-files=no)" ]; then prepare; fi
+
 git fetch -q origin main 2>/dev/null || true
 BASE=$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || true)
 [ -n "$BASE" ] || die "cannot find where this branch left main (no origin/main here and it could not be fetched). Check: git fetch origin main"
@@ -197,11 +237,17 @@ if [ -n "${CHK// /}" ]; then
 fi
 
 # --- state kept between runs (inside .git) ---
-# wait_run SHA EVENT -> 0 green, 1 red, 2 timeout, 3 main turned red while GitHub holds the merge. A missing run (or a missing run for EVENT) keeps waiting; it never passes.
+# wait_run SHA EVENT -> 0 green, 1 red, 2 timeout, 3 main turned red while GitHub holds the merge, 4 the armed PR merged or its head left SHA (PR_HEAD),
+# 5 the pull request run of SHA was cancelled (two polls in a row, so a run being replaced is not read as one). A missing run (or a missing run for EVENT) keeps waiting; it never passes.
 WAIT_LAST=""
 wait_run() {
-  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v rid rstat lastp=0 now
+  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v rid rstat lastp=0 now j canc=0
   while :; do
+    if [ -n "$ARMED" ] && [ "$ev" = pull_request ]; then      # a push that beat the guard moves the head, cancels SHA's run, and GitHub merges the new one on green
+      j=$(pr_json "$ARMED"); PR_MSHA=""; PR_HEAD=$(jq -r '.head.sha // empty' <<<"$j" 2>/dev/null)
+      [ -z "$PR_HEAD" ] || [ "$PR_HEAD" = "$sha" ] || return 4
+      PR_MSHA=$(jq -r 'if .merged == true then .merge_commit_sha // empty else empty end' <<<"$j" 2>/dev/null); [ -z "$PR_MSHA" ] || return 4
+    fi
     if [ -n "$ARMED" ] && [ -z "$FIXMAIN" ]; then      # GitHub merges by itself, so main is watched here, not only before arming
       WAIT_MAIN=$(main_state); case "$WAIT_MAIN" in red*) return 3 ;; esac
     fi
@@ -211,6 +257,8 @@ wait_run() {
     case "$v" in
       green) return 0 ;;
       red) return 1 ;;
+      cancelled) [ "$ev" != pull_request ] || { canc=$((canc + 1)); [ $canc -lt 2 ] || return 5; } ;;
+      *) canc=0 ;;
     esac
     now=$(date +%s)
     [ "$now" -lt "$end" ] || { WAIT_LAST="$v"; return 2; }
@@ -286,12 +334,26 @@ merge_and_wait() {  # merge_and_wait PR SHA
     fi
   fi
   [ $AUTO = 0 ] || echo "ship: auto-merge is on: GitHub merges PR $PR when $REQUIRED is green. Any stop without a merge switches it off; pushes to $BRANCH are refused while it is on."
+  if [ $AUTO = 1 ]; then      # a push whose guard read AUTO=0 just before arming may have landed
+    head=$(pr_json "$PR" | jq -r '.head.sha // empty' 2>/dev/null)
+    [ -z "$head" ] || [ "$head" = "$SHA" ] || die "PR $PR is at $head, not the checked commit $SHA: a push landed while auto-merge was switched on. Review the new commit and ship again."
+  fi
   echo "ship: waiting for $CHECK_NAME on $SHA (up to $(mins) min)"
   wait_run "$SHA" pull_request; rc=$?
   [ $rc = 1 ] && { red_hint "$SHA"; exit 1; }
   if [ $rc = 3 ]; then
     MSHA=$(merged_sha "$PR" "$SHA"); [ -z "$MSHA" ] || merged_now "$PR" "$MSHA"
     die "not merged: $(red_main_text "${WAIT_MAIN#red }")"
+  fi
+  if [ $rc = 4 ]; then
+    [ -z "$PR_MSHA" ] || [ "$PR_HEAD" != "$SHA" ] || merged_now "$PR" "$PR_MSHA"      # the same reading that showed it
+    die "PR $PR left the checked commit $SHA while GitHub held the merge (head now ${PR_HEAD:-unknown}): a push landed after arming. Review the new commit and ship again; if it is already merged, check what went in."
+  fi
+  if [ $rc = 5 ]; then
+    head=$(pr_json "$PR" | jq -r '.head.sha // empty' 2>/dev/null)
+    [ -z "$head" ] || [ "$head" = "$SHA" ] || die "PR $PR moved to $head and the run for the checked commit $SHA was cancelled. Not merged by this ship. Review the new commit and ship again."
+    MSHA=$(merged_sha "$PR" "$SHA"); [ -z "$MSHA" ] || merged_now "$PR" "$MSHA"
+    KEEP=1; die "the $CHECK_NAME run for $SHA was CANCELLED (neither green nor red). Not merged. Start it again on the Actions tab (Re-run), then:  $RESUME_CMD"
   fi
   [ $rc != 2 ] || KEEP=1
   [ $rc = 2 ] && die "no finished $CHECK_NAME run for $SHA after $(mins) min (last state: $WAIT_LAST). Not merged. Look at the Actions tab; to carry on waiting:  $RESUME_CMD"
@@ -343,6 +405,7 @@ if [ $RESUME = 1 ]; then
   RARGS=("$BRANCH"); [ $NOREVIEW_SET = 0 ] || RARGS+=(--no-review-check "$NOREVIEW")
   [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-review "${RARGS[@]}" || die "not merged: no fresh review (above)."
   [ "$(git rev-parse HEAD)" = "$PSHA" ] || die "HEAD moved while resuming: not merged."
+  state_set PR "$PR"; state_set SHA "$PSHA"      # this is now the checked commit (it may be newer than the cut-off run's)
   echo "ship: resuming PR $PR at $PSHA (no local tests are run again)"
   merge_and_wait "$PR" "$PSHA"
 fi
@@ -398,7 +461,7 @@ except Exception: print('')" 2>/dev/null)
   [ "$FPNOW" = "$FPRETRO" ] || [ "$FPNOW" = "$FPSTART" ] || soft "the newest retro (learning/retros/$SLUG.jsonl) was written for different work than the repo holds now (retro fingerprint ${FPRETRO:-none}, now $FPNOW). Write the retro again for the work as it is:  python3 scripts/retro.py --task \"<what you did>\" --outcome success|partial|fail --went-well \"...\"  then commit it."
 fi
 if [ -f scripts/state.py ]; then
-  python3 scripts/state.py check >/dev/null 2>&1 || soft "state is stale: run python3 scripts/state.py write, commit, then ship again."
+  python3 scripts/state.py check >/dev/null 2>&1 || soft "state is stale: run python3 scripts/state.py write, commit, then ship again (or: bash scripts/ship.sh --prepare)."
 else echo "ship: scripts/state.py is not in this copy: the state check was NOT run"; fi
 # The retro belongs to the work, so it goes in BEFORE the merge. A retro on this branch = a retro line added on this branch with real
 # content (task and outcome filled in), in a new retro file, in learning/retros/<branch>.jsonl, or naming this branch.
@@ -453,7 +516,7 @@ if [ -n "$TESTCMD" ]; then
   step_clean "the repo check" "$TESTCMD"
 else echo "ship: no local test suite; GitHub runs every test on the pushed commit and the merge waits for it"; fi
 if [ -f scripts/state.py ]; then
-  python3 scripts/state.py check || soft "state is stale: run python3 scripts/state.py write, commit, then ship again."
+  python3 scripts/state.py check || soft "state is stale: run python3 scripts/state.py write, commit, then ship again (or: bash scripts/ship.sh --prepare)."
   step_clean "state.py check" "python3 scripts/state.py check"
 else echo "ship: scripts/state.py is not in this copy: the state check was NOT run"; fi
 

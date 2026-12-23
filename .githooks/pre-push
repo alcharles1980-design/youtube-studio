@@ -16,14 +16,20 @@ cleanup() { local c; for c in $CLEANS; do git worktree remove --force "$c/clean"
 trap cleanup EXIT; trap 'exit 130' INT TERM HUP
 git worktree prune >/dev/null 2>&1
 COMMONDIR=$(git rev-parse --git-common-dir)
-while read -r local_ref local_sha remote_ref remote_sha; do
-  case "$local_sha" in 0000000000000000000000000000000000000000) ;; *)      # a branch delete merges nothing
+# Read TWICE: at once, and again just before the push goes out, because the repo test takes about a minute and a ship may switch auto-merge on in it.
+armed_refusal() {
+  local local_ref local_sha remote_ref remote_sha b rec
+  while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac      # a branch delete merges nothing
     b=${remote_ref#refs/heads/}; rec="$COMMONDIR/ship-state-$(echo "$b" | tr '/ ' '--')"
     if [ "$(sed -n 's/^AUTO=//p' "$rec" 2>/dev/null | tail -n 1)" = 1 ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" != "$local_sha" ]; then
       # ONE line: scripts/step_done.sh shows only the last lines of a refused push
       echo "pre-push: REFUSED: auto-merge is on for PR $(sed -n 's/^PR=//p' "$rec" | tail -n 1) ($b); GitHub would merge this unreviewed push. First: bash scripts/ship.sh --disarm (on $b), or --resume" >&2; exit 1
-    fi ;;
-  esac
+    fi
+  done < "$PUSHED_REFS"
+}
+armed_refusal
+while read -r local_ref local_sha remote_ref remote_sha; do
   if [ "$ALLOW_MAIN" = "true" ]; then
     case "$remote_ref" in refs/heads/main|refs/heads/master) echo "pre-push: !!! the main-push block is OFF here (agentteam.allowMainPush / allow_main_push): pushing to ${remote_ref#refs/heads/} !!!" >&2 ;; esac
     continue
@@ -81,5 +87,6 @@ if [ -f tests/test_hooks.sh ] && [ "$HOOKS_TOUCHED" = 1 ] && [ "$NOT_FROM_SHIP" 
   echo "pre-push: hooks, scripts or settings changed: running the guardrail self-tests (about 65 s)" >&2
   ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash tests/test_hooks.sh ) >>"$LOG" 2>&1 || fail "the guardrail self-tests" "bash tests/test_hooks.sh"
 fi
+armed_refusal
 PUSH_OK=1
 exit 0

@@ -3,7 +3,8 @@
 `bash scripts/ship.sh "<title>"` is still the only way. What changed: the tests run on GitHub only, split over several jobs.
 
 ## What a ship does
-1. Takes the ship queue. Moves finished sessions that are already on main to `sessions/archive/` (one commit).
+1. Takes the ship queue. Moves finished sessions that are already on main to `sessions/archive/` (one commit). Rebuilds the
+   generated pages (lessons index, lesson cards, current rules, state) and commits only those. By hand: `bash scripts/ship.sh --prepare`.
 2. Preflight, a few minutes: disk, main not red, review, retro, state, handoff, lints, session end. No local test suite.
 3. Pushes (the pre-push hook runs nothing again for that commit) and opens the pull request.
 4. GitHub runs `validate-agent-team` on that exact commit.
@@ -58,5 +59,11 @@ Check that they are in force (read-only):
   `--resume` switches it on again. This matters because `scripts/step_done.sh` pushes after every agent step.
 - While it is on, or may be (the run was killed, or switching it off failed), `.githooks/pre-push` refuses every other push to the branch.
   Way out: `bash scripts/ship.sh --disarm` on that branch (or `--resume`). Switched it off on the PR page? Run `--disarm` too, to clear the record.
+- While GitHub holds the merge the ship reads the pull request on every poll: a moved head or a cancelled check run stops it
+  (and switches auto-merge off). The guard reads the record again just before the push goes out.
+- `--disarm` cannot confirm (no gh login, network down, repository gone)? Open the PR page, check that auto-merge shows OFF, then
+  `bash scripts/ship.sh --disarm --force-local-clear`. It clears the local block only and says so loudly. If auto-merge is in fact
+  still on, the next push is merged unreviewed.
+- If switching off fails, the branch also keeps its turn in the ship queue.
 - The block is local to this clone and its worktrees. It does not see `git push --no-verify`, another clone, or an edit made on github.com.
 - If GitHub refuses to switch it on (this workspace may block it), the ship waits and merges itself.

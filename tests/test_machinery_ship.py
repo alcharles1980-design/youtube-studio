@@ -13,6 +13,10 @@ d = os.environ['STUB_DIR']
 args = sys.argv[1:]
 open(d + '/calls.log', 'a').write(' '.join(args) + '\n')
 sc = json.load(open(d + '/scenario.json'))
+def seq_next(key, seq):
+    n = int(open(d + '/n_' + key).read()) if os.path.exists(d + '/n_' + key) else 0
+    open(d + '/n_' + key, 'w').write(str(n + 1))
+    return seq[min(n, len(seq) - 1)]
 path = next((a for a in args[1:] if a.startswith('repos/')), '')
 fields = {a.split('=', 1)[0]: a.split('=', 1)[1] for a in args if '=' in a and not a.startswith('repos/')}
 if '/pulls' in path and '/merge' in path:
@@ -45,14 +49,14 @@ if path == 'repos/o/r/branches/main':
 if path == 'repos/o/r/rules/branches/main': print('[]'); sys.exit(0)
 if path == 'repos/o/r/pulls/7' and sc.get('auto'):
     armed = os.path.exists(d + '/armed') and not os.path.exists(d + '/disarmed')
+    head = sc['head']
+    if sc.get('moved_to'):          # a push that beat the guard: the head is another commit from the Nth read after arming
+        n = seq_next('armedreads', list(range(1000))) if os.path.exists(d + '/armed') else -1      # a moved head stays moved after the switch-off
+        if n >= sc.get('moved_after', 0): head = sc['moved_to']
     print(json.dumps({'mergeable': True, 'auto_merge': {} if armed else None, 'merged': bool(sc.get('gh_merged')),
-                      'merge_commit_sha': sc['merge_sha'], 'head': {'sha': sc['head']}})); sys.exit(0)
+                      'merge_commit_sha': sc['merge_sha'], 'head': {'sha': head}})); sys.exit(0)
 if '/pulls/' in path:
     print(json.dumps({'mergeable': False} if sc.get('conflict') else {'mergeable': True})); sys.exit(0)
-def seq_next(key, seq):
-    n = int(open(d + '/n_' + key).read()) if os.path.exists(d + '/n_' + key) else 0
-    open(d + '/n_' + key, 'w').write(str(n + 1))
-    return seq[min(n, len(seq) - 1)]
 if '/actions/runs' in path and 'branch=main' in path:       # "is main red?" (asked at the start and again before the merge)
     print(json.dumps(seq_next('main', sc.get('main', [{'workflow_runs': []}])))); sys.exit(0)
 if '/actions/runs' in path:
@@ -606,6 +610,109 @@ with tempfile.TemporaryDirectory() as t:
     r, calls = ship(td, work, {'CLAUDE_PROJECT_DIR': str(work), 'SHIP_SESSION_CMD': stub_check})
     check('R1: a stub check that writes a tracked file stops ship.sh, naming the file and the command', r.returncode == 1 and 'sessions/ledger/feat-x.csv' in r.stderr and stub_check in r.stderr and calls == '', r.stdout + r.stderr)
     check('R1: the scratch repo holds .githooks/ (no "No such file" from lib.sh)', 'No such file' not in r.stdout + r.stderr, r.stdout + r.stderr)
+
+# --- fresh review 2 (G1: an unreviewed commit merged while the ship is alive and armed) ---
+X = 'x' * 40
+CANCELLED = {'workflow_runs': [run_('pull_request', 'completed', 'cancelled')]}
+def timed(label_seq, **kw):
+    with tempfile.TemporaryDirectory() as t:
+        td = pathlib.Path(t); work, head = setup(td)
+        scenario(td, head, runs={head: label_seq, MSHA: [done('push')]}, **dict(ON, **kw))
+        t0 = time.time(); r, calls = ship(td, work, {'SHIP_TIMEOUT': '30'}); secs = time.time() - t0
+        return r, calls, head, is_off(td), record(work, 'AUTO'), secs
+
+r, calls, head, off, auto, secs = timed([PENDING], moved_to=X)
+check('G1: head moved right after arming: stopped at once, auto-merge off, no wait', r.returncode == 1 and X in r.stderr and off and auto == '0'
+      and calls.count(f'head_sha={head}') == 0 and secs < 20, f'{secs} {r.stderr}')
+r, calls, head, off, auto, secs = timed([CANCELLED], moved_to=X, moved_after=2)
+check('G1: head moved and the checked run cancelled: stopped within one poll, auto-merge off, never "no finished run"', r.returncode == 1 and X in r.stderr and off and auto == '0'
+      and calls.count(f'head_sha={head}') <= 2 and 'no finished' not in r.stderr and secs < 20, f'{secs} {r.stderr}')
+r, calls, head, off, auto, secs = timed([CANCELLED], moved_to=X, moved_after=1, gh_merged=True)
+check('G1: GitHub already merged the moved head: stopped, says it is not the checked commit, never SHIPPED', r.returncode == 1 and 'SHIPPED' not in r.stdout
+      and 'NOT the commit this ship checked' in r.stderr and secs < 20, f'{secs} {r.stderr}')
+r, calls, head, off, auto, secs = timed([CANCELLED])
+check('G1: a cancelled run on the checked commit is a stop reason, not a silent wait', r.returncode == 1 and 'CANCELLED' in r.stderr and '--resume' in r.stderr
+      and off and calls.count(f'head_sha={head}') == 2 and secs < 20, f'{secs} {r.stderr}')
+r, calls, head, off, auto, secs = timed([CANCELLED, done('pull_request')], gh_merged=False)
+check('a single cancelled reading (a run being replaced) does not stop the ship', 'CANCELLED' not in r.stderr and calls.count(f'head_sha={head}') >= 2, r.stderr)
+r, calls, head, off, auto, secs = timed([PENDING], gh_merged=True)
+check('G1: armed and merged at the checked commit while the run still reads pending: merged_now, main watched', r.returncode == 0 and 'SHIPPED' in r.stdout
+      and calls.count(f'head_sha={head}') == 0 and 'pulls/7/merge' not in calls, r.stdout + r.stderr)
+
+# G1a: a push whose hook read AUTO=0 before the ship armed (the record turns AUTO=1 while the repo test runs)
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = setup(td); guard(work)
+    g_(work, 'push', '-q', '--no-verify', 'origin', 'feat/x')
+    (work / 'scripts/repo_ci.sh').write_text(f"printf 'PR=7\\nAUTO=1\\n' > {work}/.git/ship-state-feat-x\n"); (work / '.agent-team.yaml').write_text('test: true\n')
+    g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'next step')
+    r = run_in(work, ['git', 'push', '-q', 'origin', 'feat/x'])
+    check('G1: armed during the hook\'s repo test: the push is refused and origin does not move', r.returncode != 0 and 'auto-merge is on' in r.stderr and remote_head(work) == head, r.stdout + r.stderr)
+
+# G2: --resume records the commit it now checks
+with armed_repo() as (td, work, head):
+    (work / '.git' / 'ship-state-feat-x').write_text(f'PR=7\nSHA={"o" * 40}\nPHASE=pushed\nAUTO=0\n'); (td / 'stub' / 'armed').unlink()
+    scenario(td, head, prs=[MINE(head)], runs={head: [done('pull_request')], MSHA: [done('push')]}, auto=False)
+    r, calls = ship(td, work, args=('--resume',))
+    check('G2: --resume updates the recorded SHA to the commit it checks', r.returncode == 0 and record(work, 'SHA') == head, record(work, 'SHA') + r.stderr)
+
+# G5: the way out when GitHub cannot confirm
+with armed_repo(disarm_fails=True) as (td, work, head):
+    r, calls = ship(td, work, args=('--disarm', '--force-local-clear'))
+    check('G5: --force-local-clear clears the local block, loudly', r.returncode == 0 and record(work, 'AUTO') == '0' and 'WITHOUT' in r.stderr and '!!!' in r.stderr, r.stdout + r.stderr)
+with armed_repo() as (td, work, head):
+    r, calls = ship(td, work, args=('--force-local-clear', 'title'))
+    check('G5: --force-local-clear without --disarm is refused', r.returncode == 1 and 'only goes with --disarm' in r.stderr and record(work, 'AUTO') == '1', r.stderr)
+
+# G7: a switch-off that fails keeps the ship queue
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = setup(td); log = td / 'lock.log'
+    agents_stub(work, f"import sys; open(r'{log}', 'a').write(' '.join(sys.argv[1:]) + '\\n')\n")
+    g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'agents stub'); head = g_(work, 'rev-parse', 'HEAD').stdout.strip()
+    scenario(td, head, runs={head: [{'workflow_runs': [run_('pull_request', 'completed', 'failure')]}]}, disarm_fails=True, **ON)
+    r, calls = ship(td, work)
+    lines = log.read_text().splitlines()
+    check('G7: disarm failed: the queue lock is not released and its phase holds it', r.returncode == 1 and not any(l.startswith('ship-release') for l in lines)
+          and lines[-1] == 'ship-phase feat/x pushed', f'{lines} {r.stderr}')
+
+# --prepare: stale generated pages are rebuilt and ONLY they are committed, by hand and at the start of every ship
+GEN = {'evals.py': ("if sys.argv[1:3] == ['lessons', '--write']: w('evals/LESSONS_INDEX.md')\nif sys.argv[1:3] == ['cards', '--write']: w('learning/agents/a.md')\n"
+                    "if '--check' in sys.argv: sys.exit(0 if ok({'lessons': 'evals/LESSONS_INDEX.md', 'cards': 'learning/agents/a.md'}[sys.argv[1]]) else 1)\n"),
+       'rules.py': "if sys.argv[1] == 'build': w('channel/CURRENT_RULES.md')\n",
+       'state.py': "if sys.argv[1] == 'write': w('content/BOARD.md')\nif sys.argv[1] == 'check': sys.exit(0 if ok('content/BOARD.md') else 1)\n"}
+PAGES = ['channel/CURRENT_RULES.md', 'content/BOARD.md', 'evals/LESSONS_INDEX.md', 'learning/agents/a.md']
+def stale_repo(td):
+    work, head = setup(td)
+    for n, body in GEN.items():
+        (work / 'scripts' / n).write_text("import sys, pathlib\ndef ok(p): return pathlib.Path(p).read_text() == 'fresh'\n"
+                                          "def w(p): q = pathlib.Path(p); q.parent.mkdir(parents=True, exist_ok=True); q.write_text('fresh')\n" + body)
+    for f in PAGES: (work / f).parent.mkdir(parents=True, exist_ok=True); (work / f).write_text('stale')
+    (work / '.gitignore').write_text('__pycache__/\n')
+    g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'stale pages'); g_(work, 'config', 'user.name', 't'); g_(work, 'config', 'user.email', 't@t')
+    (work / 'notes.txt').write_text('mine')          # untracked and not a generated page
+    return work, g_(work, 'rev-parse', 'HEAD').stdout.strip()
+changed = lambda work, a: sorted(g_(work, 'diff', '--name-only', a, 'HEAD').stdout.split())
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = stale_repo(td); scenario(td, head)
+    r, calls = ship(td, work, args=('--prepare',))
+    check('--prepare commits exactly the generated pages, no gh call, nothing else', r.returncode == 0 and changed(work, head) == PAGES and calls == ''
+          and (work / 'notes.txt').exists() and 'notes.txt' not in g_(work, 'ls-files').stdout, r.stdout + r.stderr)
+    new = g_(work, 'rev-parse', 'HEAD').stdout.strip()
+    r, calls = ship(td, work, args=('--prepare',))
+    check('--prepare a second time commits nothing', r.returncode == 0 and g_(work, 'rev-parse', 'HEAD').stdout.strip() == new, r.stdout + r.stderr)
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = stale_repo(td); scenario(td, head)
+    (work / 'a.txt').write_text('dirty')
+    r, calls = ship(td, work, args=('--prepare',))
+    check('--prepare refuses a dirty tree', r.returncode == 1 and 'uncommitted' in r.stderr and g_(work, 'rev-parse', 'HEAD').stdout.strip() == head, r.stderr)
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = stale_repo(td); scenario(td, head)
+    r, calls = ship(td, work, args=('--preflight',))
+    check('a preflight prepares nothing', g_(work, 'rev-parse', 'HEAD').stdout.strip() == head, r.stdout + r.stderr)
+with tempfile.TemporaryDirectory() as t:
+    td = pathlib.Path(t); work, head = stale_repo(td); scenario(td, head)
+    r, calls = ship(td, work)
+    new = g_(work, 'rev-parse', 'HEAD').stdout.strip()
+    check('a real ship with stale pages prepares first, passes, and pushes the prepared commit', new != head and changed(work, head) == PAGES and f'pushing feat/x ({new})' in r.stdout, r.stdout + r.stderr)
 
 print('\n'.join(fails) if fails else 'ship tests: all passed')
 sys.exit(1 if fails else 0)
