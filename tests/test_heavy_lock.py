@@ -146,10 +146,25 @@ def test_hf_launch_refuses_while_another_job_holds_the_lock():
     finally: p.kill(); p.wait(); shutil.rmtree(d, ignore_errors=True)
 
 
+# Paid-job launchers that take no heavy lock, with the reason. It excuses run_job only: local heavy work in such a file still needs the lock.
+NO_LOCK_LAUNCHERS = {'pipeline/cloud_checks.py': 'sends text to a cloud CPU job and fetches the result; it must run while a render holds this machine'}
+LOCAL_HEAVY = r'''chromium\.launch\(|['"](?:ffmpeg|ffprobe|tesseract)['"]\s*[,\]]'''
+
+
+def excused(name, text): return name in NO_LOCK_LAUNCHERS and not re.search(LOCAL_HEAVY, text)
+
+
 def test_every_heavy_entry_point_takes_the_lock():
     py = [f for f in list((ROOT / 'pipeline').rglob('*.py')) + list((ROOT / 'scripts').rglob('*.py'))]
     launchers = [f for f in py if re.search(r'\bapi\.run_job\(|chromium\.launch\(', f.read_text(errors='replace'))]      # a new file that starts a paid job or a browser is caught here
     assert len(launchers) >= 7, launchers
+    names = {str(f.relative_to(ROOT)) for f in launchers}
+    assert not set(NO_LOCK_LAUNCHERS) - names, f'NO_LOCK_LAUNCHERS names a file that launches nothing: {set(NO_LOCK_LAUNCHERS) - names}'
+    for name in NO_LOCK_LAUNCHERS:
+        text = (ROOT / name).read_text()
+        assert excused(name, text), f'{name} starts local heavy work: take the heavy lock there and drop it from NO_LOCK_LAUNCHERS'
+        assert not excused(name, text + "\nb = p.chromium.launch()") and not excused(name, text + "\nsubprocess.run(['ffmpeg', '-i', x])"), 'the excuse covers the cloud launch only'
+    launchers = [f for f in launchers if str(f.relative_to(ROOT)) not in NO_LOCK_LAUNCHERS]
     for f in launchers + [ENGINE / 'render_video.py', ENGINE / 'chunks.py', ROOT / 'pipeline/qa/pictures_pack.py', ROOT / 'pipeline/qa/final_check.py', ROOT / 'pipeline/voice/assemble.py',
                           ROOT / 'pipeline/voice/assemble_joined.py', ROOT / 'tests/test_cloud_states.py', ROOT / 'scripts/failfirst.py']:
         assert re.search(r'heavylock\.(acquire|held)\(', f.read_text()), f'{f.relative_to(ROOT)} starts heavy work without the heavy lock'
