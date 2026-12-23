@@ -25,5 +25,17 @@ r = pm.branch_age_findings([('origin/future', 40)], today=datetime.date(2027, 2,
 ok(r[0][:2] == ('REAL', 'branch-stale'), f'a kept line dated in the future does not count: {r}')
 real = pm.load_kept()
 ok(all(len(v[0]) >= 7 for v in real.values()), 'the real ops/kept_branches.txt parses')
+# The id record branch (scripts/ids.py pushes refs/ids/claims to origin's ids-claims) is never merged by design: never a stale branch.
+def fake(*a):
+    if a[0] == 'for-each-ref' and '--no-merged' in a: return 'origin/ids-claims 1000000000\norigin/old-work 1000000000'
+    if a[0] == 'ls-remote': return 'x\trefs/heads/main\nx\trefs/heads/ids-claims\nx\trefs/heads/old-work'
+    if a[0] == 'for-each-ref': return 'origin/main origin/old-work'
+    return ''
+res, note = pm.unmerged_branches(datetime.date(2026, 12, 23), run=fake)
+names = [n for n, _ in res]
+ok('origin/ids-claims' not in names and 'origin/old-work' in names, f'ids-claims is skipped, other old branches are not: {names}')
+ok('ids-claims' not in note, f'ids-claims is not reported as unfetched: {note}')
+
+
 if fails: print('\n'.join(fails)); print(f'FAIL: {len(fails)}'); sys.exit(1)
 print('kept branches: all good')
