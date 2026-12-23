@@ -1,0 +1,31 @@
+# The shared picture cache (speed audit item 6, 23 Dec 2026)
+
+`build.py` upscales every picture it uses and cuts depth layers for the moving ones. The result is the same in every work folder, so it is now made once
+and reused. Code: `pipeline/render/engine/media_cache.py`. Test: `python3 tests/test_media_cache.py`
+(add `YS_MEDIA_TEST_VIDEO=content/<folder>` to run it on that video's real pictures).
+
+## What is where
+- Local: `~/.cache/ys-media/<key>/` (or `$YS_MEDIA_CACHE`). Shared by every work folder and worktree on the machine.
+- Hugging Face: private dataset `Greattests/youtube-studio-media`, `cache/<key>/`. A new workspace pulls from here. Never in git.
+- `<key>` = sha256 of: the source picture's bytes, the depth map's bytes (layers), the source code of the functions that make the files, the versions
+  of Pillow, libjpeg, libwebp (and numpy, scipy for layers), and the CPU family. Change any of them and the entry is made again.
+- No model runs in `build.py`. The depth model's output is the depth map, and its bytes are in the key, so another model or revision gives another key.
+- An entry is its files plus `meta.json` with the sha256 of each. A damaged or half-made entry is rebuilt.
+
+## Switches
+| Setting | Effect |
+|---|---|
+| `YS_MEDIA_CACHE=<folder>` | another local cache folder |
+| `YS_MEDIA_CACHE_HF=0` | no Hugging Face reading or writing |
+
+The mirror is used only for a video that has `visuals/media_manifest.json` (its media already live on Hugging Face) and when a token is present.
+A failure of the mirror or of the local cache prints one `media cache:` line and the build makes the files itself, as before. No build stops for it.
+
+## Limits
+- Cloud render jobs do not run `build.py`, so they gain nothing directly today. Fresh workspaces do.
+- Layers use floating point maths, which can differ slightly between CPU models. An entry pulled from the hub carries the bytes of the machine that
+  made it. Upscales are integer maths.
+- Nothing removes old entries. To clear the local cache: `rm -rf ~/.cache/ys-media`.
+- Hugging Face advises under 10,000 items in one folder. `cache/` holds one folder per entry (several hundred a video), so after roughly ten videos
+  it will need splitting (`cache/<first two letters>/<key>/`) or pruning.
+- Pictures are still built one at a time; building several at once would shorten a cold build and is not done here.

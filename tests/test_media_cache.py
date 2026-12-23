@@ -1,0 +1,213 @@
+"""The shared picture cache (pipeline/render/engine/media_cache.py): a hit gives the bytes a fresh build gives; damage is rebuilt; two builds at once make
+each entry once; the Hugging Face mirror (a fake here: nothing leaves the machine) fills an empty machine. Run: python3 tests/test_media_cache.py
+YS_MEDIA_TEST_VIDEO=<folder with visuals/backgrounds and visuals/depth> runs it on up to 3 of that video's real pictures; otherwise on made ones."""
+import json, multiprocessing, os, pathlib, shutil, subprocess, sys, tempfile
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); sys.path.insert(0, str(ROOT / 'pipeline/imagery'))
+TMP = pathlib.Path(tempfile.mkdtemp(prefix='ys-mc-test-'))
+os.environ['YS_MEDIA_CACHE'] = str(TMP / 'unused'); os.environ['YS_MEDIA_CACHE_HF'] = '0'
+
+
+def new(name):
+    d = pathlib.Path(tempfile.mkdtemp(prefix=name + '-', dir=TMP)); return d
+
+
+def fresh_cache():
+    os.environ['YS_MEDIA_CACHE'] = str(new('cache')); return pathlib.Path(os.environ['YS_MEDIA_CACHE'])
+
+
+def make_video():
+    """-> (video folder, picture ids, ids with a depth map). Real pictures when YS_MEDIA_TEST_VIDEO names a video, else made ones."""
+    from PIL import Image
+    import numpy as np
+    v = new('video'); [(v / 'visuals' / d).mkdir(parents=True) for d in ('backgrounds', 'archive', 'depth')]
+    real = os.environ.get('YS_MEDIA_TEST_VIDEO')
+    if real:
+        src = pathlib.Path(real) / 'visuals'
+        deep = sorted(p.stem for p in (src / 'depth').glob('*.png') if (src / 'backgrounds' / f'{p.stem}.jpg').exists())[:2]
+        other = sorted(p.stem for p in (src / 'backgrounds').glob('*.jpg') if not (src / 'depth' / f'{p.stem}.png').exists())[:1]
+        assert deep and other, f'{real} has no pictures to test with'
+        for i in deep + other: shutil.copy(src / 'backgrounds' / f'{i}.jpg', v / 'visuals/backgrounds')
+        for i in deep: shutil.copy(src / 'depth' / f'{i}.png', v / 'visuals/depth')
+        return v, sorted(deep + other), deep
+    rng = np.random.default_rng(3); px = lambda h, w: Image.fromarray((rng.random((h, w, 3)) * 255).astype('uint8'))
+    px(60, 500).save(v / 'visuals/backgrounds/a.jpg'); px(70, 500).save(v / 'visuals/archive/b.jpg'); px(60, 500).save(v / 'visuals/backgrounds/c.jpg')
+    Image.linear_gradient('L').resize((500, 60)).save(v / 'visuals/depth/a.png')
+    return v, ['a', 'b', 'c'], ['a']
+
+
+def snapshot(bg):
+    return {p.name: p.read_bytes() for p in bg.iterdir()}
+
+
+def without_cache(video, ids):
+    """what build.py made before the cache existed"""
+    from paths import prep_backgrounds
+    import depth_motion
+    w = new('plain'); prep_backgrounds(video, w, only=set(ids)); depth_motion.build(video, w / 'bg', ids); return snapshot(w / 'bg')
+
+
+def with_cache(video, ids, mirror=None, work=None):
+    import media_cache as mc
+    w = work or new('work'); a = mc.backgrounds(video, w / 'bg', ids, mirror); b = mc.layers(video, w / 'bg', ids, mirror); return w, a, b
+
+
+@__import__('contextlib').contextmanager
+def no_building():
+    def boom(*x, **k): raise AssertionError('a picture was built again: not a cache hit')
+    # the key is made from the functions' source, so the builders are blocked one level below them
+    import media_cache as mc
+    bu, bl = mc._build_upscale, mc._build_layers; mc._build_upscale = mc._build_layers = boom
+    try: yield
+    finally: mc._build_upscale, mc._build_layers = bu, bl
+
+
+def test_cold_and_warm_are_byte_identical_to_a_build_without_the_cache():
+    v, ids, _ = make_video(); fresh_cache(); want = without_cache(v, ids); n = len(ids)
+    w1, a, b = with_cache(v, ids)
+    assert a == (0, n) and b == (0, n), (a, b)
+    assert snapshot(w1 / 'bg') == want, 'the cold build differs from a build without the cache'
+    with no_building(): w2, a, b = with_cache(v, ids)
+    assert a == (n, 0) and b == (n, 0), (a, b)
+    assert snapshot(w2 / 'bg') == want, 'a cache hit is not byte-identical to a fresh build'
+    # and the two old functions then find nothing to do
+    from paths import prep_backgrounds
+    import depth_motion
+    real, depth_motion.make_layers = depth_motion.make_layers, lambda *a, **k: (_ for _ in ()).throw(AssertionError('layers cut again after a hit'))
+    before = {p.name: p.stat().st_mtime_ns for p in (w2 / 'bg').iterdir()}
+    try: prep_backgrounds(v, w2, only=set(ids)); depth_motion.build(v, w2 / 'bg', ids)
+    finally: depth_motion.make_layers = real
+    assert before == {p.name: p.stat().st_mtime_ns for p in (w2 / 'bg').iterdir()}, 'a file the cache placed was made again'
+
+
+def test_damaged_and_half_written_entries_are_rebuilt():
+    v, ids, _ = make_video(); root = fresh_cache(); want = without_cache(v, ids); with_cache(v, ids)
+    entries = sorted(p for p in root.iterdir() if (p / 'meta.json').exists())
+    assert len(entries) == 2 * len(ids), entries
+    f = next(p for p in entries[0].iterdir() if p.name != 'meta.json'); f.write_bytes(f.read_bytes()[:50])      # cut off
+    (entries[1] / 'meta.json').unlink()                                                                          # never finished
+    (entries[2] / 'meta.json').write_text('{"files": ')                                                          # half a record
+    w, a, b = with_cache(v, ids)
+    assert a[1] + b[1] == 3, f'3 damaged entries, {a[1] + b[1]} rebuilt'
+    assert snapshot(w / 'bg') == want
+
+
+def test_a_damaged_or_half_placed_work_folder_is_repaired():
+    v, ids, _ = make_video(); fresh_cache(); want = without_cache(v, ids); w, _, _ = with_cache(v, ids)
+    i = ids[0]; (w / 'bg' / f'{i}.jpg').write_bytes(b'cut'); (w / 'bg' / f'{i}_mid.webp').unlink()
+    with no_building(): with_cache(v, ids, work=w)
+    assert snapshot(w / 'bg') == want
+
+
+def test_changed_picture_depth_or_tool_code_changes_the_key():
+    import media_cache as mc, depth_motion
+    a = mc.layers_key('1', '2')
+    assert a != mc.layers_key('9', '2') and a != mc.layers_key('1', '9') and mc.upscale_key('1') != mc.upscale_key('2')
+    real = depth_motion.make_layers
+    def make_layers(img, depth=None): return None
+    depth_motion.make_layers = make_layers
+    try: assert mc.layers_key('1', '2') != a, 'other layer code, same key'
+    finally: depth_motion.make_layers = real
+
+
+def _race(video, ids, log):
+    import media_cache as mc, time
+    for name in ('_build_upscale', '_build_layers'):
+        real = getattr(mc, name)
+        def slow(*x, real=real, name=name):
+            with open(log, 'a') as f: f.write(name + '\n')
+            time.sleep(0.3); return real(*x)
+        setattr(mc, name, slow)
+    with_cache(video, ids)
+
+
+def test_builds_at_the_same_time_make_each_entry_once():
+    v, ids, _ = make_video(); fresh_cache(); log = new('log') / 'built'
+    ps = [multiprocessing.get_context('fork').Process(target=_race, args=(v, ids, log)) for _ in range(3)]
+    [p.start() for p in ps]; [p.join(120) for p in ps]
+    assert [p.exitcode for p in ps] == [0, 0, 0]
+    assert len(log.read_text().split()) == 2 * len(ids), log.read_text()
+
+
+class FakeHub:
+    """a folder that stands for the dataset, behind the two calls media_cache.Hub uses"""
+    def __init__(self):
+        self.dir = new('hub'); self.commits = 0
+    def list_repo_tree(self, repo, path_in_repo, repo_type, recursive):
+        from types import SimpleNamespace
+        return [SimpleNamespace(path=p.relative_to(self.dir).as_posix()) for p in (self.dir / path_in_repo).rglob('*') if p.is_file()]
+    def create_commit(self, repo, ops, repo_type, commit_message):
+        self.commits += 1
+        for o in ops:
+            d = self.dir / o.path_in_repo; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(o.path_or_fileobj, d)
+    def download(self, repo, repo_type, allow_patterns, local_dir):
+        for pat in allow_patterns:
+            for p in (self.dir / pat[:-2]).iterdir():
+                d = pathlib.Path(local_dir) / p.relative_to(self.dir); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, d)
+
+
+def test_the_mirror_fills_an_empty_machine_and_a_broken_download_is_rebuilt():
+    import media_cache as mc
+    v, ids, _ = make_video(); fake = FakeHub(); hub = mc.Hub(api=fake, download=fake.download); n = len(ids)
+    fresh_cache(); want = without_cache(v, ids); with_cache(v, ids, hub)
+    assert len(list((fake.dir / 'cache').iterdir())) == 2 * n and fake.commits == 2
+    fresh_cache()
+    with no_building(): w, a, b = with_cache(v, ids, hub)
+    assert a == (n, 0) and b == (n, 0) and snapshot(w / 'bg') == want
+    assert fake.commits == 2, 'uploaded again what was there'
+    bad = next(p for p in (fake.dir / 'cache').rglob('*') if p.is_file() and p.name != 'meta.json'); bad.write_bytes(b'broken')
+    fresh_cache(); w, a, b = with_cache(v, ids, hub)
+    assert a[1] + b[1] == 1 and snapshot(w / 'bg') == want
+    assert bad.read_bytes() != b'broken', 'the broken entry stays broken on the hub'
+    fresh_cache()
+    with no_building(): w, a, b = with_cache(v, ids, hub)
+    assert snapshot(w / 'bg') == want
+
+
+def test_a_hub_or_cache_that_fails_never_stops_a_build():
+    import media_cache as mc
+    v, ids, _ = make_video(); want = without_cache(v, ids)
+    class Down:
+        def keys(self): raise ConnectionError('hub is down')
+    fresh_cache(); w, _, _ = with_cache(v, ids, Down()); assert snapshot(w / 'bg') == want
+    class NoWrite(FakeHub):
+        def create_commit(self, *a, **k): raise PermissionError('read-only token')
+    f = NoWrite(); fresh_cache(); w, _, _ = with_cache(v, ids, mc.Hub(api=f, download=f.download)); assert snapshot(w / 'bg') == want
+    blocked = new('blocked') / 'file'; blocked.write_text('not a folder'); os.environ['YS_MEDIA_CACHE'] = str(blocked)
+    w, a, b = with_cache(v, ids); assert a == (0, 0) and b == (0, 0) and not list((w / 'bg').glob('*'))
+
+
+def test_the_mirror_is_only_for_videos_whose_media_live_on_the_hub():
+    import media_cache as mc
+    v = new('v'); (v / 'visuals').mkdir()
+    os.environ.pop('YS_MEDIA_CACHE_HF')
+    try: assert mc.mirror_for(v) is None
+    finally: os.environ['YS_MEDIA_CACHE_HF'] = '0'
+    (v / 'visuals/media_manifest.json').write_text('{}'); assert mc.mirror_for(v) is None      # switched off
+
+
+def test_build_py_takes_a_second_work_folder_from_the_cache():
+    v, ids, deep = make_video(); root = fresh_cache(); (v / 'voice').mkdir()
+    rows = [dict(p=p, s=0, sec='Hook' if p < 1 else 'Chapter 1', vis='x', text=f'Line {p}.', say=f'Line {p}.', t0=0.0, dur=2.0) for p in range(2)]
+    (v / 'voice/sentences.json').write_text(json.dumps(rows)); (v / 'voice/lines.json').write_text(json.dumps(rows))
+    (v / 'visuals/spec.py').write_text(f"HOOK_PARAGRAPHS = 1\nSPEC = [dict(bg='{next(i for i in ids if i != deep[0])}', steps=[[{{'k':'bgm','img':'{deep[0]}'}}]])]\n")
+    out = []
+    for _ in range(2):
+        w = new('w'); p = subprocess.run([sys.executable, str(ROOT / 'pipeline/render/engine/build.py'), str(v), str(w)], capture_output=True, text=True, timeout=300)
+        assert p.returncode == 0, p.stdout[-800:] + p.stderr[-800:]
+        out.append((p.stdout, {f.name: f.read_bytes() for f in (w / 'bg').iterdir()}))
+    assert 'upscaled pictures: 0 hit (0 from Hugging Face), 2 built' in out[0][0], out[0][0]
+    assert 'upscaled pictures: 2 hit (0 from Hugging Face), 0 built' in out[1][0] and 'depth layers: 1 hit (0 from Hugging Face), 0 built' in out[1][0], out[1][0]
+    assert out[0][1] == out[1][1]
+
+
+if __name__ == '__main__':
+    fails = []
+    try:
+        for n, f in list(globals().items()):
+            if n.startswith('test_') and callable(f):
+                try: f()
+                except Exception as e: fails.append(f'{n}: {type(e).__name__}: {e}')
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+    print(('real pictures' if os.environ.get('YS_MEDIA_TEST_VIDEO') else 'made pictures') + ': ' + ('\n'.join(fails) if fails else 'media cache test: all good')); sys.exit(1 if fails else 0)
