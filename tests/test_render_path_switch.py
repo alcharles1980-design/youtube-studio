@@ -15,6 +15,13 @@ def test_bad_path_refused():
     for a in (['--path', 'bogus'], ['--path'], ['--chunks', '--path=local']):
         r = run('content/x', '/tmp/ys-nowork', *a); assert r.returncode and ('local or cloud' in (r.stdout + r.stderr) or 'two words' in r.stderr), (a, r.stderr[-200:])
 
+def test_path_given_twice_refused():      # cloud review 2, D1: the first --path won, so a retry that appended --path cloud to a --path local command filmed locally
+    for a in (['--path', 'cloud', '--path', 'local'], ['--path', 'local', '--path', 'cloud']):
+        r = run('content/x', '/tmp/ys-path-twice', *a)
+        assert r.returncode != 0 and 'more than once' in (r.stdout + r.stderr), (a, r.stdout + r.stderr)
+        assert not pathlib.Path('/tmp/ys-path-twice').exists(), 'nothing is written'
+
+
 def test_cloud_is_for_the_full_render_only():
     for a in ('--stills', '--opening'):
         r = run('content/x', '/tmp/ys-nowork2', '--path', 'cloud', a); assert r.returncode and 'body chunks of a full render' in (r.stdout + r.stderr), r.stderr[-200:]

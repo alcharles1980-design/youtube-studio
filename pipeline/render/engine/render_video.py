@@ -51,6 +51,7 @@ video, work = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).res
 DRAFT = '--draft' in sys.argv
 _path = None
 if any(x.startswith('--path=') for x in sys.argv): sys.exit('RENDER: write --path local or --path cloud as two words; nothing was filmed')      # an unread --path=local must not send paid jobs
+if sys.argv.count('--path') > 1: sys.exit('RENDER: --path given more than once; give it once (local or cloud). Nothing was filmed')      # cloud review 2, D1: the first one won, and a retry that appended --path cloud filmed locally
 if '--path' in sys.argv:
     _k = sys.argv.index('--path'); _path = sys.argv[_k + 1] if _k + 1 < len(sys.argv) else ''
 elif not DRAFT and '--stills' not in sys.argv and '--opening' not in sys.argv:      # every full render takes the default, --chunks written or not (R20z: local only when asked)
