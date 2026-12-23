@@ -571,7 +571,7 @@ def test_V5_the_encoder_is_pinned_threads_partitions_lookahead_stitchable_and_mo
     t = (T.ROOT / 'pipeline/render/engine/shoot.py').read_text()
     assert re.search(r'^X264_THREADS = \d+', t, re.M) and "X264_PARTITIONS = 'p8x8,b8x8,i8x8,i4x4'" in t
     pin = t[t.index('X264_PIN = '):].split('\n')[0]
-    for part in ("'-partitions', X264_PARTITIONS", "'-threads', str(X264_THREADS)", "f'threads={X264_THREADS}:lookahead-threads=1:stitchable=1'", "'-movflags', '-faststart'"): assert part in pin, part
+    for part in ("'-partitions', X264_PARTITIONS", "'-threads', str(X264_THREADS)", "f'threads={X264_THREADS}:lookahead-threads=1:stitchable=1:mbtree=0'", "'-movflags', '-faststart'"): assert part in pin, part
     assert "+ ([] if draft else X264_PIN) +" in t, 'an ultrafast draft keeps its speed: the pin is not applied to it (review 5 row 5)'
 
 

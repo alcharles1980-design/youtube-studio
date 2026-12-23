@@ -7,7 +7,7 @@
   python3 pipeline/render/cloud_render.py status  --work WORK                                           the run record, every job, unknown stages flagged
   python3 pipeline/render/cloud_render.py wait|fetch --work WORK                                        poll (never launches) / download and verify
   python3 pipeline/render/cloud_render.py abandon --run TAG --work WORK                                 a human's decision: cancel live jobs, charge unseen jobs at the worst case, close
-  python3 pipeline/render/cloud_render.py smoke [--tooling] | parity content/<folder> WORK [--frames 30] [--para N]
+  python3 pipeline/render/cloud_render.py smoke [--tooling] | parity content/<folder> WORK [--frames N] [--para N]   (default: the whole paragraph)
 
 THE DESIGN (21 Dec 2026, after six review rounds on the multi-run version): ONE run record per work folder (WORK/cloud_run.json), one lock (cloud_runs.lock), atomic synced writes.
 `start` runs only when no record is open (or continues the same start after a crash, adopting jobs by label); it creates the record (the intent and an ESTIMATE row per job before anything
@@ -123,7 +123,7 @@ def cpu_allowance():
     return max(1, spec['vcpus'])
 cpus = cpu_allowance(); workers = max(1, min(spec['workers'], cpus))
 sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
-env = dict(x264=x264, playwright=playwright_v, chromium=chrome, ffmpeg=ffline, python=platform.python_version(), machine=platform.machine(),
+env = dict(x264=x264, playwright=playwright_v, chromium=chrome, ffmpeg=ffline, python=platform.python_version(), machine=platform.machine(), cpu=next((l.split(':', 1)[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')), None),
            fonts={f.name: sha(f) for f in sorted((work / 'fonts').glob('*')) if f.is_file()}, shoot_sha=sha(work / 'shoot.py'), page_sha=sha(work / 'page.html'), commit=spec.get('commit', ''), cpus=cpus, workers=workers)
 (out / 'env.json').write_text(json.dumps(env, indent=1))
 def listed():
@@ -838,11 +838,11 @@ def parity_verdict(identical, psnr, ssim):
     return 1, f"FAIL: the cloud chunk is NOT bit-identical (the pinned encoder should make it so). WARNING only: it {'is' if above else 'is not'} above the fallback bar {PARITY_PSNR:g} dB / {PARITY_SSIM:g}; look at the thread pin, the ffmpeg and Chromium versions in env_0.json first"
 
 
-def parity(video, work, frames=30, para=None, tooling=True, api=None, start=0):
+def parity(video, work, frames=None, para=None, tooling=True, api=None, start=0):
     """film one sample chunk locally and in the cloud with the same shoot.py and page; the pinned encoder must make every frame identical (the old 38 dB / 0.98 bar is only a fallback warning). -> exit code"""
     import chunks
     video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); plan = chunks.chunk_plan(work / 'page.html'); i = para if para is not None else len(plan) // 2
-    c = dict(plan[i]); c.update(key=f'parity{i}x{frames}s{start}', a=c['a'] + start, z=c['a'] + start + frames, n=frames)      # start: frames into the paragraph, to film a busy part and not only its first frames
+    c = dict(plan[i]); frames = frames or c['n'] - start; c.update(key=f'parity{i}x{frames}s{start}', a=c['a'] + start, z=c['a'] + start + frames, n=frames)      # start: frames into the paragraph, to film a busy part and not only its first frames
     loc = work / f'parity_local_{i}.mp4'
     subprocess.run([chunks.render_python(), str(ROOT / 'pipeline/render/engine/shoot.py'), str(work / 'page.html'), str(loc), '--range', str(c['a']), str(c['z'])], check=True, cwd=work)
     (work / 'chunks').mkdir(exist_ok=True); (work / 'chunks' / f"{c['key']}.mp4").unlink(missing_ok=True)
@@ -863,7 +863,7 @@ if __name__ == '__main__':
     if not a: sys.exit(__doc__)
     tooling = '--tooling' in a
     if a[0] == 'smoke': sys.exit(smoke(tooling))
-    elif a[0] == 'parity' and len(a) >= 3: sys.exit(parity(a[1], a[2], int(flag('--frames', 30)), int(flag('--para')) if flag('--para') else None, tooling=True))
+    elif a[0] == 'parity' and len(a) >= 3: sys.exit(parity(a[1], a[2], int(flag('--frames', 0)) or None, int(flag('--para')) if flag('--para') else None, tooling=True))
     elif a[0] in ('plan', 'run') and len(a) >= 3:
         r = flag('--paras'); paras = (int(r.split('-')[0]), int(r.split('-')[-1])) if r else None; n = int(flag('--jobs', 4)); fl = flag('--flavor', 'cpu-upgrade')
         if a[0] == 'plan':

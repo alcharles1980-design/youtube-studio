@@ -5,6 +5,7 @@ import contextlib, io, json, os, pathlib, shutil, subprocess, sys, tarfile, temp
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T
 C, ROWS, FakeApi, Patched, ROOT = T.C, T.ROWS, T.FakeApi, T.Patched, T.ROOT
+chunks = T.chunks
 PINS = T.PINS
 FFTOKEN = PINS['ffmpeg_version'].split()[2]
 
@@ -239,6 +240,47 @@ def test_5_n_chunks_are_filmed_at_once_and_engine_json_sets_n():
     spec = json.loads(next(b for p, b in api.uploads if p.endswith('jobspec.json')))
     assert spec['workers'] == 2 and spec['vcpus'] == 8 and spec['pins']['apt'] == '7:' + FFTOKEN and spec['pins']['x264'] == PINS['x264'], spec
     assert isinstance(json.loads((ROOT / 'ops/engine.json').read_text()).get('cloud_workers_per_job'), int)
+
+
+# ---------- 6 and 7: the same bytes on any CPU, and a parity check that looks at the whole chunk ----------
+FAKE_ASYNC_PW = r'''
+import contextlib, subprocess
+JPG = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=192x108', '-frames:v', '1', '-f', 'mjpeg', '-'], capture_output=True, check=True).stdout
+class _Page:
+    async def goto(s, *a): pass
+    async def evaluate(s, js): return 1.0 if js == 'TOTAL' else None
+    async def wait_for_timeout(s, ms): pass
+    async def screenshot(s, **k): return JPG
+class _Browser:
+    async def new_page(s, **k): return _Page()
+    async def close(s): pass
+@contextlib.asynccontextmanager
+async def async_playwright():
+    class P:
+        class chromium:
+            @staticmethod
+            async def launch(): return _Browser()
+    yield P
+'''
+
+
+def test_6_a_filmed_chunk_is_encoded_without_mb_tree_which_differs_between_intel_and_amd():
+    """22 Dec 2026: the same 181 JPEGs encoded on Intel and on AMD EPYC gave different frames from frame 137 on; with mbtree=0 the two files were byte-identical. x264 writes its settings into the file."""
+    d = pathlib.Path(tempfile.mkdtemp()); (d / 'playwright').mkdir(); (d / 'playwright/__init__.py').write_text(''); (d / 'playwright/async_api.py').write_text(FAKE_ASYNC_PW); (d / 'page.html').write_text('x')
+    r = subprocess.run([sys.executable, str(ROOT / 'pipeline/render/engine/shoot.py'), str(d / 'page.html'), str(d / 'o.mp4'), '--range', '0', '12'], capture_output=True, text=True, env=dict(os.environ, PYTHONPATH=str(d)), timeout=120)
+    assert r.returncode == 0, r.stderr[-400:]
+    opts = (d / 'o.mp4').read_bytes(); opts = opts[opts.index(b'x264 - core'):][:1500].decode('latin1')
+    assert ' mbtree=0 ' in opts and ' crf=19.0 ' in opts and ' threads=2 ' in opts, opts      # crf 19 without mb-tree: not below the old crf 20 with it (PSNR 40.83 against 40.64 dB on SpaceX chunk 10)
+
+
+def test_7_parity_compares_the_whole_paragraph_by_default():
+    """the old default (the first 30 frames) passed while frames 137-180 of the same paragraph differed"""
+    w, v = T.make_page(3); seen = []; long = dict(i=1, key='p1', a=30, z=211, n=181)
+    def run(video, work, n, paras, flavor, **k): seen.extend(k['keep']); return 2
+    with Patched((C, 'run', run), (C.subprocess, 'run', lambda *a, **k: types.SimpleNamespace(returncode=0, stdout='', stderr='')), (chunks, 'render_python', lambda: sys.executable), (chunks, 'chunk_plan', lambda page: [long, long])):
+        C.parity(v, w, para=1)
+        C.parity(v, w, para=1, frames=10)
+    assert [(c['a'], c['z'], c['n']) for c in seen] == [(30, 211, 181), (30, 40, 10)], seen
 
 
 if __name__ == '__main__':
