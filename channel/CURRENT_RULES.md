@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 354. Left out on purpose: 5. Could not place: 8.
+Rules: 352. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -265,7 +265,7 @@ Rules: 354. Left out on purpose: 5. Could not place: 8.
 - "too less, too slow, not interesting, not captivating. ... -> RU:[R1 Pace: the]
 
 ## 9. Render and checks (gates 10-10d)
-(key `render`; 41 rules)
+(key `render`; 39 rules)
 - **R20** Production machinery: restart-proof, measured, content-keyed, two paths ... -> RU:R20
 - **PL70** Stopping a render killed only render_video.py; its ... [test_pipeline_render_guard] -> PL:PL70 +1
 - **PL74** The pictures review ran 4 rounds against ... [no check] -> PL:PL74 +1
@@ -281,14 +281,12 @@ Rules: 354. Left out on purpose: 5. Could not place: 8.
 - **PL171** The disk filled during a long ship ... [test_ship_fast] -> PL:PL171 +1
 - **PL201** ETAs were guessed ("about 50 minutes") with ... [stagetime] -> PL:PL201 +1
 - **PL205** Pages loaded Anton and Inter from Google ... [test_no_external_fonts] -> PL:PL205 +1
-- **PL208** The first cloud render died at once ... [test_cloud_render] -> PL:PL208 +1
-- **PL209** No way to choose where chunks are ... [test_render_path_switch] -> PL:PL209 +1
+- **PL208** The first cloud render died at once ... [test_cloud_render] -> PL:PL208
 - **PL210** A glyph missing from the bundled fonts ... [test_no_external_fonts] -> PL:PL210 +1
 - **PL211** ship.sh printed "pending" after the PR had ... [test_ship_status] -> PL:PL211 +1
 - **PL212** Status lines were inferred from a process ... [pictures_pack] -> PL:PL212 +1
 - **PL213** Local chunks were filmed with whatever Playwright ... [test_chunks_key] -> PL:PL213 +1
-- **PL214** Six review rounds each found another way ... [no check] -> PL:PL214 +1
-- **PL215** The cloud path was rewritten as one ... [no check] -> PL:PL215 +1
+- **PL215** PILOT_LESSONS 215 -> the cloud orchestrator keeps one ... [no check] -> CL:[Production machinery, R20]
 - **PL219** A claim row could rest on a ... [evidence_check] -> PL:PL219 +1
 - **PL221** Tests were added with fixes without ever ... [failfirst] -> PL:PL221 +1
 - **PL222** Progress was stated from a process or ... [evidence_lint] -> PL:PL222 +1
@@ -405,9 +403,15 @@ Rules: 354. Left out on purpose: 5. Could not place: 8.
 - IDs F, M, N, V and P are ... -> SF:[Added 14 Dec]
 
 ## Left out on purpose
-- superseded: (Added 14 Dec 2026 (setup review): at most 3 ... -> CL:[Rules (channel/RULES.md, from] (replaced by DL-e6911bd2 (rules/meta.jsonl: channel/RULES.md:112 "the limit is now **7 scored rounds**"; ops/engine.json max_fix_rounds 7))
+- superseded: (Added 14 Dec 2026 (setup review): at most 3 ... -> CL:[Rules (channel/RULES.md, from] (replaced by DL-e6911bd2)
 - not in force: PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? ... -> CL:[Look and sound]
+- superseded: PILOT_LESSONS 208 -> cloud path hardening (cloud tests; the ... -> CL:[Production machinery, R20] (replaced by R20z)
+- superseded: PILOT_LESSONS 209 -> path switch, local by default (test_render_path_switch) -> CL:[Production machinery, R20] (replaced by R20z)
+- superseded: PILOT_LESSONS 214 -> the cloud path is off unless ... -> CL:[Production machinery, R20] (replaced by R20z)
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
+- superseded: No way to choose where chunks are filmed; cloud ... -> PL:PL209 (replaced by R20z)
+- superseded: Six review rounds each found another way the cloud ... -> PL:PL214 (replaced by R20z)
+- superseded: The cloud path was rewritten as one run record ... -> PL:PL215 (replaced by R20z)
 - superseded: (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ... -> RU:[R11 Every script] (replaced by RULES.md:112 ("This replaces the 5 above"))
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 

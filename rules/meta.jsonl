@@ -2,3 +2,11 @@
 {"date": "2026-12-23", "evidence": "channel/RULES.md:112 \"the limit is now **7 scored rounds**\"; ops/engine.json max_fix_rounds 7", "guessed": false, "id": "DL-3245871e", "line_hash": "3245871e0139", "superseded_by": "DL-e6911bd2"}
 {"basis": "The row, CHECKLIST and SCRIPT_FLAWS all say NOT IN FORCE; asked as INBOX i036 and not answered in the record.", "date": "2026-12-23", "guessed": false, "id": "PL75", "line_hash": "8dc8dd383881", "open_proposal": "re-voice or re-pick UNCLEAR? names and numbers and rushed endings before the render (INBOX i036)", "status": "proposed"}
 {"date": "2026-12-23", "evidence": "channel/RULES.md:112 \"the limit is now **7 scored rounds**\"; ops/engine.json max_fix_rounds 7", "guessed": false, "id": "DL-3245871e", "line_hash": "5159892bc255", "superseded_by": "DL-e6911bd2"}
+{"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "R20k", "line_hash": "fa2e54c065de", "superseded_by": "R20z"}
+{"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "PL209", "line_hash": "8564ffa5a36f", "superseded_by": "R20z"}
+{"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "CL-328fcacd", "line_hash": "2fea15bab89b", "superseded_by": "R20z"}
+{"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "PL214", "line_hash": "d9ed2efc54fa", "superseded_by": "R20z"}
+{"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "CL-5725409f", "line_hash": "06caba027210", "superseded_by": "R20z"}
+{"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "CL-b833e667", "line_hash": "fd298de90272", "superseded_by": "R20z"}
+{"date": "2026-12-23", "evidence": "RULES.md:259", "guessed": false, "id": "PL215", "line_hash": "0deb85f5a478", "superseded_by": "R20z"}
+{"checks": ["test_cloud_harden"], "date": "2026-12-23", "guessed": false, "id": "R21f", "line_hash": "813124761fa6", "stages": ["render"]}

@@ -193,6 +193,59 @@ if (ROOT / 'scripts/rules_kb.py').is_file():
             hits = reg.find(q, k=10, engine=engine)
             ok(any(h['status'] in kb.LIVE and re.search(rx, h['text'], re.I) for h in hits), f'U4 {engine}: {q!r} finds no live rule that answers: {[h["id"] for h in hits]}')
 
+# ---- review 4 (23 Dec 2026), M1: supersession said in plain words; M3: a rule names its own test; M4; M7
+if (ROOT / 'scripts/rules_kb.py').is_file():
+    with tempfile.TemporaryDirectory() as td:
+        d = fixture(pathlib.Path(td))
+        (d / 'tests').mkdir()
+        (d / 'tests/test_real.py').write_text('# R30n is checked here\n')
+        (d / 'tests/test_data.py').write_text("PAGE = '- **R30o Old** x\\n'\nROW = '| F901 | said | why | do |\\n'\n# F902 is checked here\n")
+        old = ['R30a', 'R30b', 'R30c', 'R30d', 'R30e', 'R30f', 'R30g', 'R30h', 'R30i', 'R30j', 'R30k', 'R30l', 'R30m']
+        (d / 'channel/RULES.md').write_text('# R\n\n## R30 Paths\n' + ''.join(f'- **{i} Old {i}** the old way {i}.\n' for i in old)
+            + '- **R30o New** (22 Dec 2026; a dated line): cloud by default; R30a is superseded: smoke OK. It supersedes R30b and R30c. This line replaces R30d.\n'
+            + '- **R30p Not these** R30e is not superseded. If R30f is superseded, ask him. A proposal that replaces R30g. R30h is superseded in part. '
+              'It replaces R30i\'s limit. The page said "R30j is superseded" once. Nothing replaces R30k.\n'
+            + '- **R30q Waiting** NOT IN FORCE: R30l is superseded.\n'
+            + '- **R30n Named** does a thing (check: `tests/test_real.py`).\n'
+            + '- **R30r Two** check: `tests/test_real.py`, `tests/test_data.py`.\n'
+            + '- **R30s Gone** (check: `tests/test_nowhere.py`).\n')
+        (d / 'channel/PILOT_LESSONS.md').write_text('# L\n\n## 5. Process\n| # | What went wrong | Found by | Guard now | Kind |\n|---|---|---|---|---|\n'
+            '| 1 | The list showed an old rule although R30m is superseded. | review | a test | Auto |\n')
+        r = kb.Registry(d)
+        st = {i: (r.get(i) or {}).get('status') for i in old}
+        ok([i for i in old if st[i] == 'superseded'] == ['R30a', 'R30b', 'R30c', 'R30d'], f'M1: plain-wording supersession took {[i for i in old if st[i] == "superseded"]}')
+        ok('R30o is superseded' not in str(r.get('R30a')['why_out']) and 'R30a is superseded' in str(r.get('R30a')['why_out']) and 'RULES.md:' in str(r.get('R30a')['why_out']),
+           f'M1: the line that says so is not the evidence: {r.get("R30a")["why_out"]}')
+        edit_page(d, 'channel/RULES.md', 'R30a is superseded: smoke OK', 'smoke OK')
+        ok(kb.Registry(d).get('R30a')['status'] != 'superseded', 'M1: the sentence is gone and the rule stays dead')
+        ok(r.get('R30n')['checks'] == ['test_real'], f'M3: (check: `tests/x.py`) not read: {r.get("R30n")["checks"]}')
+        ok(set(r.get('R30r')['checks']) == {'test_real', 'test_data'}, f'M3: a list of named checks: {r.get("R30r")["checks"]}')
+        ok(r.get('R30s')['checks'] == ['manual'] and r.get('R30s')['status'] == 'manual', f'M3: a missing test file counts as enforcement: {r.get("R30s")["checks"]}')
+        enf = rules.Enforcers(d)
+        ok(enf.of('R30o') == [] and enf.of('F901') == [], f'M1: an id in fixture page text counts as a check: {enf.of("R30o")} {enf.of("F901")}')
+        ok(enf.of('F902') == ['test_data.py'] and enf.of('R30n') == ['test_real.py'], f'a real mention stopped counting: {enf.of("F902")} {enf.of("R30n")}')
+
+    # the real pages: at the render stage no cloud-off rule is in force
+    here, cross = reg.for_('render-engineer', 'render')
+    got = {x['id'] for x in here + cross}
+    ok(not got & {'R20q', 'R20k'}, f'M1: superseded by R20z and still listed: {got & {"R20q", "R20k"}}')
+    lines = kb.for_lines(reg, 'render-engineer', 'render')[2]
+    off = [l[:90] for l in lines if re.search(r'local by default|default local|local stays|path is off|off unless YS_CLOUD|Cloud path disabled', l)]
+    ok(not off, f'M1: cloud-off rules listed as live: {off}')
+    for i in ('PL208', 'PL209', 'PL214', 'PL215'):
+        x = reg.get(i)
+        ok(x['status'] not in kb.LIVE or not re.search(r'local by default|default local|path is off|off unless YS_CLOUD|R20q stands', x['text']), f'M1: {i} still says the cloud is off')
+    ok('R20z' in got, 'M1: the rule that replaced them is missing')
+    ok('test_ids' not in reg.get('R20q')['checks'], 'M1: R20q is "enforced" by fixture text in test_ids')
+    for i, t in (('R21a', 'test_fix_rounds'), ('R21e', 'test_ids'), ('R21c', 'test_evidence_lint'), ('R20x', 'test_spend_one_source'), ('R20a', 'test_chunks_key')):
+        ok(t in reg.get(i)['checks'], f'M3: {i} names tests/{t}.py and shows {reg.get(i)["checks"]}')
+    ok(reg.get('R21f')['stages'] == ['render'], f'M4: R21f is at {reg.get("R21f")["stages"]}')
+    # M7: `ids` is accepted as the name of `expect`
+    with tempfile.TemporaryDirectory() as td:
+        f = pathlib.Path(td) / 'set.json'; f.write_text(json.dumps([dict(q='PL110', ids=['PL110'], where='x')]))
+        try: ok(kb.evaluate(ROOT, cases_file=str(f), reg=reg)['recall'] == 1.0, 'M7: a case with `ids` is not scored')
+        except KeyError as e: fails.append(f'M7: a case with `ids` is refused: {e}')
+
 # review 1 T14: money
 c = (ROOT / '.claude/commands/costs.md').read_text()
 ok('$3' in c and '$1' not in c, 'T14: costs.md still names the $1 limit')

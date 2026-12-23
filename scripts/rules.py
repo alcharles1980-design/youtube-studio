@@ -22,7 +22,7 @@ What it does:
   - no clock time and no commit id (contract C6): the same pages give the same file.
 Parsing is heuristic (markdown tables, bullets, headings); where it cannot tell, it says so in the file.
 """
-import sys, re, json, pathlib, importlib.util, hashlib
+import sys, re, json, pathlib, importlib.util, hashlib, io, tokenize
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = 'channel/CURRENT_RULES.md'
@@ -83,6 +83,26 @@ def load_evals():
         return None
 
 
+PAGE_TEXT = re.compile(r'\*\*(?:R\d+[a-z]?|PL\d+|[A-Z]\d+)\b|(?:^[rbuf]*["\']+|\\n)\|\s*[A-Z]{0,2}\d+\s*\|')
+
+
+def without_fixtures(src):
+    """A test's source with the strings that write a rule page (`**R20q Old** x`, `| F1 | ... |`) blanked: an id there is test data."""
+    try:
+        toks = list(tokenize.generate_tokens(io.StringIO(src).readline))
+    except (tokenize.TokenError, SyntaxError):
+        return src
+    lines = src.splitlines(True)
+    starts = [0]
+    for l in lines: starts.append(starts[-1] + len(l))
+    out = list(src)
+    for t in toks:
+        if tokenize.tok_name[t.type] in ('STRING', 'FSTRING_MIDDLE') and PAGE_TEXT.search(t.string):
+            a, b = starts[t.start[0] - 1] + t.start[1], starts[t.end[0] - 1] + t.end[1]
+            out[a:b] = ['\n' if c == '\n' else ' ' for c in out[a:b]]
+    return ''.join(out)
+
+
 class Enforcers:
     """Which files name a flaw id as a check, a golden case or a gate (same rule as evals.catchers, on a given root, this view excluded)."""
     def __init__(self, root):
@@ -93,7 +113,9 @@ class Enforcers:
         for pat in ('pipeline/qa/*.py', 'scripts/*.py', 'evals/golden/*.yaml', 'tests/*.py', 'pipeline/qa/*.tsv'):
             for f in sorted(root.glob(pat)):
                 if f.name in self.loop or f.name in SKIP_ENFORCERS: continue
-                self.files.append((f.name, f.read_text(errors='ignore')))
+                text = f.read_text(errors='ignore')
+                if f.parent.name == 'tests' and f.suffix == '.py': text = without_fixtures(text)
+                self.files.append((f.name, text))
 
     def pat(self, i):
         if self.idpat: return self.idpat(i)
@@ -335,6 +357,32 @@ def dead_spans(path):
     return out
 
 
+# supersession said in plain words on a rule line: "R20q is superseded", "supersedes R20q", "replaces PL75" (23 Dec 2026, review 4 M1)
+_ID = r'(?:R\d+[a-z]?|PL\d+|[BFMNPSV]\d+)'
+_IDS = rf'({_ID}(?:\s*(?:,|and)\s*{_ID})*)'
+_END = r'(?=\s*(?:[:;.,)]|$)|\s+by\b)'      # "is superseded in part", "replaces R13's limit" and "replaces R13 checks" are not this
+SAYS_SUPERSEDED = (re.compile(rf'\b{_IDS}\s+(?:is|are)\s+(?:now\s+)?superseded{_END}'),
+                   re.compile(rf'\b(?i:supersedes|replaces)\s+{_IDS}{_END}'))
+HEDGED = re.compile(r'(?i:\b(?:not|never|no|nothing|if|when|until|unless|whether|once|would|will|may|might|can|could|should|cannot|propos\w*|whether|says?|said|claims?|that|because|before|after)\b|n\'t\b|\?)')
+STATES = ('rule', 'subrule', 'hard', 'dated', 'correction')      # a flaw or lesson row describes what went wrong: it retires nothing
+
+
+def supersede_named(units):
+    """A live rule line that says another rule id is superseded takes that id's own lines out. Read from the page at every call."""
+    for u in units:
+        if u.kind not in STATES or u.out or awaiting(u): continue
+        # words inside quotation marks or backticks are somebody else's
+        text = re.sub(r'`[^`]*`|"[^"]*"|\u201c[^\u201d]*\u201d', ' _ ', u.full())
+        for rx in SAYS_SUPERSEDED:
+            for m in rx.finditer(text):
+                clause = re.split(r'[.;:](?=\s)|[()]', text[:m.start()])[-1]
+                if HEDGED.search(clause) or text[m.end():].split('.')[0].rstrip().endswith('?'): continue
+                for i in re.findall(_ID, m.group(1)):
+                    for v in units:
+                        if v.own_id == i and v is not u and u.own_id != i and not v.out:
+                            v.out = ('superseded', f'{u.src}:{u.line} says "{" ".join(m.group(0).split())}"'); v.heir = u
+
+
 def mark_status(units, meta=None, rec=None, root=ROOT):
     """Fill u.out with (status, reason): 'superseded' / 'not in force' leave the line out of the view (and listed there).
     The PAGE is the truth: its markers are read first and no record lifts them. A record in rules/meta.jsonl may only take a line
@@ -361,6 +409,7 @@ def mark_status(units, meta=None, rec=None, root=ROOT):
             u.out = ('superseded', f'its page heading marks the section dead: "{dead}"')
         if NOT_IN_FORCE.search(txt) and not NOW_IN_FORCE.search(txt) and u.kind != 'rule':
             if not u.out: u.out = ('not in force', 'marked NOT IN FORCE / PROPOSAL on its page')
+    supersede_named(units)
     for u in units:
         r = (meta or {}).get(unit_id(u))
         if not r or u.out or r.get('line_hash') != line_hash(u, rec or {}): continue
@@ -500,6 +549,7 @@ def render(root, titles, body, counts, left, unplaced):
     out.append('## Left out on purpose')
     if not left: out.append('- (none)')
     for u, (why, note) in sorted(left, key=lambda x: (x[0].src, x[0].line)):
+        note = note.split(' (rules/meta.jsonl:')[0]      # the record's evidence is in `rules.py show <id>`, not in the short view
         out.append(f'- {why}: {clip(clean(u.text) or u.text, 9)} -> {short_src(u)}' + (f' ({note})' if why == 'superseded' else ''))
     out.append('')
     out.append('## Could not place')

@@ -74,7 +74,15 @@ REFERENCE = ['channel/POLICY.md', 'channel/RIGHTS.md', 'channel/STYLE.md', 'chan
 HARD = [('AGENTS.md', r'^Non-negotiable rules'), ('.claude/CLAUDE.md', r'^Hard rules')]
 SUBRULE = re.compile(r'^- \*\*(R\d+[a-z])\b\s*([^*]*)\*\*(.*)')
 CHECK_NAME = re.compile(r'\b((?:test_)?[a-z0-9_]+?)(?:\.py)?\b')
+# a rule line that names its own check: "check: `tests/test_x.py`", "(check: `tests/a.py`, `tests/b.py`)"
+NAMES_CHECK = re.compile(r'\b[Cc]hecks?:\s*((?:`[^`]+`(?:\s*(?:,|and)\s*)?)+)')
+CHECK_FILE = re.compile(r'`((?:tests|pipeline/qa|scripts)/[\w.-]+\.(?:py|sh))`')
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+
+
+def named_checks(root, text):
+    """-> stems of the check files a line names, only those that exist: a missing file enforces nothing."""
+    return [pathlib.Path(f).stem for group in NAMES_CHECK.findall(text) for f in CHECK_FILE.findall(group) if (root / f).is_file()]
 
 
 def agents_list(root):
@@ -135,6 +143,7 @@ def all_units(root):
                 u = rules.Unit(p.name, head, n, text, 'ref'); u.stage = None; add(u, f'~{rel}:{n}', 'reference')
     added = [u for u in units if u.kind in ('hard', 'ref', 'subrule')]      # build_model has marked the rest: every indexed line gets a status
     rules.mark_status(added, rules.read_meta(root), rules.records(root), root)
+    rules.supersede_named(units)      # once more over both lists: a dated line may retire a sub-rule, and the other way round
     seen = {}
     for u in units:
         base = rules.unit_id(u)
@@ -296,6 +305,7 @@ class Registry:
         checks = []
         for u in use:
             if u.record and u.record.get('checks'): checks += u.record['checks']
+        for u in use: checks += named_checks(self.root, text_of(u) if u.kind == 'subrule' else u.full())      # its own words first
         if ident:
             for i in dict.fromkeys([key] + [u.own_id for u in use if u.own_id]):
                 checks += [n.rsplit('.', 1)[0] for n in self.enf.of(i)]
@@ -554,6 +564,7 @@ def evaluate(root=ROOT, engine=None, k=10, cases_file=EVAL, reg=None):
             return any(s.startswith(rel + ':') for s in h['source']) and words.lower() in h['text'].lower()
         return want == h['id'] or want in h['ids']
     for c in cases:
+        if 'expect' not in c: c['expect'] = c['ids']      # `ids` is the same field under the name the unseen set uses
         hits = reg.find(c['q'], domain=c.get('domain'), stage=c.get('stage'), k=k, engine=engine)
         rank = next((n for n, h in enumerate(hits, 1) if h['status'] != 'superseded' and any(match(h, w) for w in c['expect'])), 0)
         bad = [h['id'] for h in hits if h['status'] in LIVE and any(match(h, w) for w in c.get('must_not', []))]
