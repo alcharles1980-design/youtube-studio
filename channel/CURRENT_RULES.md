@@ -45,7 +45,7 @@ Rules: 347. Left out on purpose: 9. Could not place: 7.
 - **F7** Clipped parallel pair (AI ... -> "So the coins ... [known_wrong.tsv] -> SF:F7 +1
 - **F8** Forced triplet or "not ... -> Two items, or ... [no check] -> SF:F8
 - **F9** Section jump with no ... -> "Warren Buffett, the ... [test_speedup_precheck] -> SF:F9
-- **F10** A sentence too long ... -> Split at the ... [no check] -> SF:F10
+- **F10** A sentence too long ... -> Split at the ... [test_machinery_ship] -> SF:F10
 - **F11** Voice switches person in ... -> "...and you might ... [no check] -> SF:F11
 - **F12** Bullet-point narration: a run ... -> "Every January, a ... [no check] -> RU:[R13 Punchy, but] +1
 - **F13** Overcorrection: after joining choppy ... -> Split at the ... [no check] -> SF:F13 +1
