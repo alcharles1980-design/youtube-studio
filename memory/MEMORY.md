@@ -134,6 +134,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-22 · A measurement's staleness hash must cover every input (voice/*.json, visuals data), and the pictures pack measures a copy whose timing files it rewrites _(ops/picture-checks, claude-sonnet-5-6)_
 - 2026-12-22 · GitHub's runner has no numpy: modules a guard test imports must not need it at import time _(ops/paid-job-guard, unknown)_
 - 2026-12-22 · A merge of a new guard with 81 commits of main breaks in files with no conflict: run each new guard's own test after merging (heavy wiring, C9 list, tree guard, evidence lint) _(ops/quality-system, claude-sonnet-5-6)_
+- 2026-12-22 · Short finding ids (N1, F1) repeat across review reports; any id check must namespace by report _(ops/quality-system, claude-opus-5-5)_
+- 2026-12-22 · A sub-agent cannot commit unleased record files or run learn.py outputs; main chat must finish them _(ops/quality-system, claude-opus-5-5)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
