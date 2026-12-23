@@ -6,4 +6,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i055 NEW -> card conflicts to settle: story-editor and metadata.json, the scriptwriter's lists, hook boxes owned twice... -> no check yet
 - i071 NEW -> fingerprint.sh excludes evals/INBOX.md, so an inbox drop/dup made after the retro is not seen... -> no check yet
 - i077 V4 -> NEW. Give each "tool not proven" voice flaw a golden case in `evals/golden/` with... -> no check yet
+- i443 NEW -> a check on uncalibrated proposal thresholds stays WARN; a new FAIL gate is Albert's... -> no check yet
 - i038 PL69 -> check: test:tests/test_lessons_inbox.py
