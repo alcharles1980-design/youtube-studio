@@ -191,7 +191,10 @@ def _tool_ties(tool, n, flaws=()):
     return any(pat.search(t) or any(re.search(rf'\b{fl}\b', t) for fl in flaws) for t in texts)
 
 
-LOOP_FILES = ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py', 'test_learn_loop_owners.py', 'test_ids.py')     # the learning loop itself, and test_ids.py (its sample ids 215-217 look like lesson numbers; review 12, R12-3): never counted as a check of a lesson
+LOOP_FILES = ('evals.py', 'learn.py', 'retro.py', 'test_learn_flow.py', 'test_learn_loop_owners.py')     # the learning loop itself: never counted as a check of a lesson
+
+
+CLAIM_ROW = re.compile(r"\bPL,\d+,\w*")      # an id-claims CSV row ('PL,215,one' in tests/test_ids.py) is sample data, not a lesson reference (review 12, R12-3)
 
 
 def _named_by_any_tool(n):
@@ -199,7 +202,7 @@ def _named_by_any_tool(n):
     pat = re.compile(rf'(?:PILOT_LESSONS|pilot lessons?|\bPL)\W{{0,3}}(?:rows?\W{{0,3}})?(?:[\d,/ and-]*[^\d])?\b{n}\b', re.I)
     for f in sorted((ROOT / 'pipeline').glob('**/*.py')) + sorted((ROOT / 'scripts').glob('*.py')) + sorted((ROOT / 'tests').glob('*.py')):   # sorted (20 Dec 2026): the first match decided the index, and glob order differed on GitHub
         if f.name in LOOP_FILES: continue                     # the loop's own scripts and tests name lesson ids as examples; they hold no lesson
-        if pat.search(f.read_text(errors='ignore')): return f.name
+        if pat.search(CLAIM_ROW.sub('', f.read_text(errors='ignore'))): return f.name
     return None
 
 
