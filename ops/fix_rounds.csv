@@ -22,3 +22,4 @@ date,area,event,real,findings,source,sha
 2026-12-23,review-gates,review,0,,docs/reviews/ruleskb_review3.md,60027155d6ae87dd0db4239b839623cbef2bd6a2ea6aef8de68277e5f17067bc
 2026-12-23,review-gates,review,3,M1;M2;M3,docs/reviews/ruleskb_review4.md,7e97e348017c6953efd8498879ae27f4c554ffe2dee1eba04ceb5f9f3363f671
 2026-12-23,review-gates,review,0,,docs/reviews/ruleskb_review5.md,2b262ea81d0fe938e1bbc36faa140b3e5010f7802008d7731b37d8723ec01ee9
+2026-12-23,review-gates,review,1,K1,docs/reviews/ruleskb_review6.md,d343479d525f0c1b57b1cb2f3505a1913365e8ec7e1e74ae0f2e020cf021f7b5
