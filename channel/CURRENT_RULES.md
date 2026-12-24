@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 353. Left out on purpose: 11. Could not place: 8.
+Rules: 354. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -29,7 +29,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 99 rules)
+(key `script`; 100 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -41,12 +41,12 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - **F3** Filler phrase -> Cut it and ... [ai_tells] -> SF:F3
 - **F4** Stacked statements that should ... -> "When researchers took ... [ai_tells] -> SF:F4 +1
 - **F5** Same unusual word or ... -> Say it once ... [ai_tells] -> SF:F5
-- **F6** List read out after ... -> "whole businesses, like ... [no check] -> SF:F6
+- **F6** List read out after ... -> "whole businesses, like ... [test_fix_rounds_changes] -> SF:F6
 - **F7** Clipped parallel pair (AI ... -> "So the coins ... [known_wrong.tsv] -> SF:F7 +1
 - **F8** Forced triplet or "not ... -> Two items, or ... [no check] -> SF:F8
 - **F9** Section jump with no ... -> "Warren Buffett, the ... [test_speedup_precheck] -> SF:F9
 - **F10** A sentence too long ... -> Split at the ... [test_machinery_ship] -> SF:F10
-- **F11** Voice switches person in ... -> "...and you might ... [no check] -> SF:F11
+- **F11** Voice switches person in ... -> "...and you might ... [test_fix_rounds_changes] -> SF:F11
 - **F12** Bullet-point narration: a run ... -> "Every January, a ... [no check] -> RU:[R13 Punchy, but] +1
 - **F13** Overcorrection: after joining choppy ... -> Split at the ... [no check] -> SF:F13 +1
 - **F14** Flat rhythm or opener ... -> Vary the length ... [ai_tells] -> SF:F14
@@ -129,6 +129,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - Worked example with real numbers, or two people ... -> CL:[Body]
 - Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
+- R21a now: 5 failed fix rounds of one ... -> RU:[R21 Quality system]
 
 ## 4. Script cold review (gate 4)
 (key `cold-review`; 14 rules)
@@ -169,7 +170,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - **R17** Documentary pictures, not presentation slides: variety and ... -> RU:R17 +1
 - **R18** Documentary imagery: varied, moving, real; text that ... -> RU:R18 +3
 - **R19** Visibly different pictures, about twice as many ... -> RU:R19 +2
-- **P1** Fake lettering in AI ... -> Look at every ... [border_check] -> SF:P1 +1
+- **P1** Fake lettering in AI ... -> Look at every ... [test_fix_rounds_changes] -> SF:P1 +1
 - **P2** Half-empty frame -> Look at every ... [no check] -> SF:P2
 - **P3** Wrong-era objects or people -> Look at period ... [no check] -> SF:P3
 - **P4** Style reference copied -> One reference plus ... [no check] -> SF:P4
@@ -233,7 +234,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 ## 7. Voice (gate 8)
 (key `voice`; 21 rules)
 - **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
-- **V1** Years read as plain ... -> say.py (done) [no check] -> SF:V1 +1
+- **V1** Years read as plain ... -> say.py (done) [test_fix_rounds_changes] -> SF:V1 +1
 - **V2** Names and abbreviations misread -> PRON list in ... [test_r18_clips_check] -> SF:V2
 - **V3** Numbers read like a ... -> prep_lines.py: "a hundred ... [test_card_overlap] -> SF:V3
 - **V4** Words dropped or changed -> pipeline/qa/listen_check.py [listen_check] -> SF:V4 +3
