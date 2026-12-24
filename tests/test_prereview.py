@@ -35,7 +35,7 @@ class HfApi:
         jobs = _jobs(); spec = json.loads(k['env']['SPEC']); j = dict(id='%024x' % (len(jobs) + 1), labels=k['labels'], env=k['env']); jobs.append(j); (D / 'jobs.json').write_text(json.dumps(jobs))
         res = dict(tag=spec['tag'], commit=spec['commit'], check=spec['check'], ok=True, error=None, seconds=60.0, pack=[])
         if _word('result') == 'error': res.update(ok=False, error='RuntimeError: apt failed')
-        else: res['prereview'] = _work(spec, k['command'][2])
+        else: res['prereview'] = _work(spec, k['command'][3])
         f = D / spec['dir'] / 'result.json'; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(res)); (f.parent / 'log.txt').write_text('log')
         if os.environ.get('FAKE_CRASH'): os._exit(9)
         return _job(j)
