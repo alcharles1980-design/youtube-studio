@@ -1,0 +1,16 @@
+# Before starting parallel work (23 Dec 2026, ours; from what went wrong that day)
+
+Before more than one builder starts, the main chat answers in writing: **what will they all need at the same time?** Then it removes or widens each one BEFORE launch. Capping the number of builders is not the fix; removing the cause is.
+
+| Shared thing | Limit | Fix |
+|---|---|---|
+| Local CPU | 2 cores | no local test suites: single test files only |
+| Pre-push hook | ran the suite: 14-70 minutes under load | static checks only (branch ops/fast-merge; until it is on main: `git -c core.hooksPath=/home/claude/ys-fm/.githooks push ...`) |
+| GitHub jobs | 20 at once; one run is 10 | older runs of a branch cancel; the Hugging Face suite is the second lane (`python3 pipeline/cloud_checks.py suite --commit <pushed sha>`) |
+| Ship queue | one ship at a time | ship trains (ops/fast-merge) |
+| Shared record files and their leases | one holder | hold a lease for the minute you write; a records ledger is to remove them (not built) |
+| Local disk | 6 GB floor | check before launch; scratch folders removed after use |
+| Hugging Face hub | call and commit limits, commit limit unpublished | test fan-out at 8 jobs before 12 |
+| Money | the month cap | total the planned paid runs before launch |
+
+**Stall rule:** a push, a hook or any command silent for 5 minutes is a stall to look into, not something to wait for.

@@ -29,12 +29,4 @@ Next step: bash scripts/ship.sh "Failure ladder"
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
 
-PENDING on this branch (builder-ladder1, 23 Dec 2026): builder-fm1 holds memory/DECISIONS.md and docs/AGENTS_PARALLEL.md. When it is closed, and BEFORE shipping:
-A. add at the END of memory/DECISIONS.md:
-- 2026-12-23 21:18 ET (Albert, build chat; his words): "My availability is very limited, so I want you to set a process that you overcome all failed issues in any sense and every sense. So go ahead and incorporate this into our system and structure accordingly." (the process: docs/FAILURE_LADDER.md, ours; it replaces "3 rounds, then me" for code, tool and process work only)
-- 2026-12-23 ~20:28-21:10 ET, question card (Albert; his words): "Yes (Recommended)" (records and docs only changes ship with no review, quick automatic checks only)
-- 2026-12-23 ~20:28-21:10 ET, question card (Albert; his words): "Build it now" (move record files off feature branches)
-- 2026-12-23 ~20:28-21:10 ET, question card (Albert; his words): "Not now (Recommended)" (no move to a GitHub organization)
-- 2026-12-23 21:30 ET (Albert, build chat; his words): "yes, you can work on that provision for the first version." (to: should his topic message, a company name plus content type or objective, count as the go-ahead all the way to the first version, with the outline sent for information only; recorded per video with scripts/approve.py record)
-B. copy each into memory/CORRECTIONS.md part 1 (end of "## Albert's exact words"), source memory/DECISIONS.md:<that line number>.
-C. add to docs/AGENTS_PARALLEL.md under "## Getting unstuck": - **Anything failed (test, review, job, hung step):** follow `docs/FAILURE_LADDER.md`; never park it waiting for Albert. A refusal by a lease or guard is not to be worked around.
+PENDING (builder-ladder1, 23 Dec 2026): docs/AGENTS_PARALLEL.md is leased by builder-fm1. When free, add under "## Getting unstuck": "- **Anything failed (test, review, job, hung step):** follow `docs/FAILURE_LADDER.md`; before parallel builders, `docs/PARALLEL_PREFLIGHT.md`. A refusal by a lease or guard is not to be worked around."
