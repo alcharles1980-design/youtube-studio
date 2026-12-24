@@ -41,7 +41,9 @@ def ask(worst=0.18, video=LINE, kind=KIND, approval=None):
 
 
 def test_a_repo_test_run_is_judged_against_its_own_line_not_the_video_budget():
-    with scratch([(LINE, 9.00)]): ok, out = ask()
+    with scratch([(LINE, 9.00)]):
+        ok, out = ask(); msg, nums = spend_guard.check(0.18, LINE, kind=KIND)
+        assert msg is None and nums == out, f'check() asked directly about a repo test run reads the same line as the guard: {msg} / {nums} / {out}'
     assert ok, f'$9.00 of repo test runs this month + $0.18 is under the $20 line and was refused: {out}'
     assert 'logged for repo test runs this month $9.00' in out and '$3.00 a run, $20.00 a month for repo test runs, $40.00 a month)' in out and 'a video' not in out, f'the line does not name the limits that applied: {out}'
 

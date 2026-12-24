@@ -13,7 +13,7 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
   is judged against its OWN line, ops/engine.json test_month_budget_usd ($20) a calendar month, counted as the month budget is counted, and NOT against the video budget. The run
   limit and the month budget hold for it as for everything else, and its spend still counts toward the month budget. The printed line names the limits that applied.
   The line belongs to what a job IS, not to the name it is booked under: only a launch of kind TEST_KIND (the check launcher's) may use the name; any other launch that
-  gives the name is refused by test_run_problem(), in check() here, in paidjob.guard and paidjob.start, and in cloud_render.video_guard. No approval lifts that refusal.
+  gives the name is refused by test_run_problem(): in check() here (so in paidjob.guard, which states the kind to it), in paidjob.start and in cloud_render.video_guard. No approval lifts that refusal.
   A recorded approval is a row of memory/APPROVALS.md for THIS video, answered yes, dated today or yesterday (scripts/clock.py), whose box text names a spend ($) at or above
   the worst case, AND which scripts/approve.py's own check holds for (approve.row_problem: the same words are on that video's status.md in Albert's written form).
   A row typed into the ledger alone is refused with a line that says to use `approve.py record`. This file never writes the ledger. There is no environment override:

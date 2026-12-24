@@ -181,9 +181,7 @@ def guard(worst, video, approval='', skip=(), kind=None):
     Repo test runs (spend_guard.TEST_LINE booked by a job of kind spend_guard.TEST_KIND) have their own line for the calendar month, so their jobs are counted for it as jobs are counted
     for the month budget: this month's, and every open one. `kind` is the launcher's kind of job (start() passes its own); the test line's name with any other kind, or none, is refused."""
     import clock, spend_guard
-    bad = spend_guard.test_run_problem(video, kind)
-    if bad: raise Stop(bad + '\nNothing was uploaded or launched.')
-    test = video == spend_guard.TEST_LINE
+    test = video == spend_guard.TEST_LINE      # with any kind but the test runs' own, check() below refuses the name whatever the figures are
     today = clock.today(); vs, ms, vb, mb = spend_guard.logged_test(today) if test else spend_guard.logged(video, today)
     here = ROOT / 'sessions/costs.csv'
 
