@@ -40,7 +40,7 @@ if not m or int(m.group(1)) < (VALIDATE_CAP + 5) * 60:
 # the apt part of ci_setup bounds itself: its wall-clock limits (each apt-get try) add up to at most SETUP_APT_MAX s, and that
 # plus the slowest measured shard tests (9.5 min, 23 Dec 2026) plus 2 min fits the shard job's limit; the workflow step sets no
 # extra env (pipeline/cloud_checks.py ci_plan accepts only SHARD there; review ciapt_review2 B1)
-SETUP_APT_MAX, SLOWEST_SHARD_TESTS_MIN = 600, 9.5      # 120 s for the cached packages, then 480 s to download if they did not install
+SETUP_APT_MAX, SLOWEST_SHARD_TESTS_MIN = 600, 10.5      # 120 s for the cached packages, then 480 s to download if they did not install
 setup = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'adapter.py'), 'get', 'ci_setup'], cwd=ROOT, capture_output=True, text=True).stdout
 limits = [int(x) for x in re.findall(r'timeout(?:\s+--?[\w-]+(?:\s+\d+)?)*?\s+(\d+)\s+sudo (?:apt-get|dpkg -i)', setup)]
 if len(limits) != setup.count('apt-get') + setup.count('dpkg -i') or not limits:
@@ -68,6 +68,19 @@ with tempfile.TemporaryDirectory() as d:
                        env={**{k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'}, 'HOME': d, 'PATH': stub + os.pathsep + os.environ['PATH']})
     if p.returncode or 'PIP-RAN' not in p.stdout or p.stdout.count('update') < 1 or not re.search(r'install -y -q .*ffmpeg jq', p.stdout):
         bad.append(f'ci_setup: a hung first apt-get update was not cut and retried (rc {p.returncode}; out {p.stdout[-300:]!r}; err {p.stderr[-200:]!r})')
+
+# behaviour (aptcache_review1 P1): the first install fails AND `dpkg --configure -a` fails: the second install must still run
+with tempfile.TemporaryDirectory() as d:
+    stub = os.path.join(d, 'bin'); os.makedirs(stub); st = os.path.join(d, 'tried')
+    open(os.path.join(stub, 'sudo'), 'w').write('#!/bin/bash\nexec "$@"\n')
+    open(os.path.join(stub, 'dpkg'), 'w').write('#!/bin/bash\nif [[ " $* " == *" --configure "* ]]; then exit 1; fi\nexit 0\n')
+    open(os.path.join(stub, 'pip'), 'w').write('#!/bin/bash\necho PIP-RAN\n')
+    open(os.path.join(stub, 'apt-get'), 'w').write(f'#!/bin/bash\nif [[ " $* " == *" install "* ]] && [ ! -f {st} ]; then touch {st}; exit 100; fi\necho "apt-get $*"\n')
+    for f in os.listdir(stub): os.chmod(os.path.join(stub, f), 0o755)
+    p = subprocess.run(['bash', '-euo', 'pipefail', '-c', setup], cwd=d, capture_output=True, text=True, timeout=120,
+                       env={**{k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'}, 'HOME': d, 'PATH': stub + os.pathsep + os.environ['PATH']})
+    if p.returncode or 'PIP-RAN' not in p.stdout:
+        bad.append(f'ci_setup: after a failed install and a failed dpkg --configure -a the second install did not run (rc {p.returncode}; out {p.stdout[-200:]!r}; err {p.stderr[-200:]!r})')
 
 # behaviour: the .deb cache (the real ci_setup line; the stub apt-get writes a .deb where it is told to download)
 def cached_run(github, cached, broken=False):

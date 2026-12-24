@@ -47,7 +47,7 @@ jobs:
         run: bash tests/test_hooks.sh
   shard:
     runs-on: ubuntu-latest
-    timeout-minutes: 22   # slowest shard seen 9.5 min plus apt's own limits (10 min); under ship.sh's 30 min wait, so a hang turns the check red before ship gives up
+    timeout-minutes: 24   # slowest shard seen 10.4 min plus apt's own limits (10 min); under ship.sh's 30 min wait, so a hang turns the check red before ship gives up
     strategy:
       fail-fast: false
       matrix:

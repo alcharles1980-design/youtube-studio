@@ -15,7 +15,7 @@ ci_setup: |
   if [ $warm = 0 ]; then
     A=$(mktemp -d); mkdir "$A/partial"; chmod 755 "$A"
     (timeout --foreground -k 10 60 sudo apt-get -q update || timeout --foreground -k 10 60 sudo apt-get -q update)
-    (timeout --foreground -k 10 180 sudo apt-get install -y -q -f -o Dir::Cache::archives="$A/" $P || (sudo dpkg --configure -a; timeout --foreground -k 10 180 sudo apt-get install -y -q -f -o Dir::Cache::archives="$A/" $P))
+    (timeout --foreground -k 10 180 sudo apt-get install -y -q -f -o Dir::Cache::archives="$A/" $P || (sudo dpkg --configure -a || true; timeout --foreground -k 10 180 sudo apt-get install -y -q -f -o Dir::Cache::archives="$A/" $P))
     if [ -n "${GITHUB_ACTIONS:-}" ]; then mkdir -p "$C"; find "$A" -maxdepth 1 -name '*.deb' -exec cp {} "$C"/ \;; echo "ci_setup: kept $(find "$C" -name '*.deb' | wc -l) packages for the cache"; fi
   fi
   pip install -q -r requirements-tests.txt
