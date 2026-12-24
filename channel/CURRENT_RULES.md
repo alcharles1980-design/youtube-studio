@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 353. Left out on purpose: 11. Could not place: 8.
+Rules: 357. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -148,13 +148,15 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - "Change the rule you can do 7 rounds ... -> RU:[R11 Every script]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
-(key `opening`; 6 rules)
+(key `opening`; 8 rules)
 - **R2** Hook: a huge number made concrete, then ... -> RU:R2 +1
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [chart_complete] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
 - **PL220** Review and patch loops: the cloud path ... [fix_rounds] -> PL:PL220 +1
 - Added 22 Dec 2026, docs/QUALITY_SYSTEM.md Q12; applies when ... -> EN:[Faster production: parallel]
+- 30 ET ("yes, you can work on that ... -> PP:[]
+- for a video with his topic message on ... -> PP:[Phase 2b. Hook]
 
 ## 5. Lines (gate 5)
 (key `lines`; 1 rules)
@@ -354,7 +356,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 47 rules)
+(key `every`; 49 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -385,12 +387,14 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - No investment advice, ever: explain, never tell people ... -> CL:[Channel]
 - One written form, for every box of his ... -> CL:[Albert's word on]
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
+- 30 ET ("yes, you can work on that ... -> EN:[Albert's five approvals]
 - the Claude Code hooks, publish_guard.py included, did not ... -> EN:[The brakes (the]
 - python3 scripts/review.py launch|save counts the scored rounds from ... -> EN:[The brakes (the]
 - continuity/PROTOCOL.md now says a session schedules its own ... -> EN:[Running without anyone]
 - "Okay, switch on the overnight engine and increase ... -> EN:[Running without anyone]
 - Hand-over of the SpaceX video to the engine. ... -> EN:[Running without anyone]
 - the unattended pass is PAUSED from 22 Dec ... -> EN:[Running without anyone]
+- for a video with his topic message on ... -> EN:[Working while Albert]
 - voice-producer (hook lines and hook voice), art-director (visuals/hook_page.py) ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, orchestration and project management) ... -> EN:[Working while Albert]
 - Added 17 Dec 2026, structure review; corrects the ... -> EN:[Working while Albert]

@@ -207,7 +207,13 @@ try:
     keep = v.text()
     v.set('Albert approved the opening', ' ', ' **Albert (24 Dec 2026, no):** "too slow"'); v.snap(); v.refused(v.record('opening'), 'after his "no" on the box: refuses')
     v.path.write_text(keep); v.set('Albert approved the opening', ' ', ' (asked 24 Dec 2026)'); v.snap(); v.refused(v.record('opening'), 'once he has been asked: refuses (his answer is recorded with `record`)')
+    v.path.write_text(keep); v.set('Albert approved the opening', '~'); v.snap(); v.refused(v.record('opening'), 'his box marked [~] by an agent: refuses')
     v.path.write_text(keep)
+    # the script's review rounds over the limit wait for his decision: the topic message does not cover that
+    log = (R.d / 'evals/gate_log.csv').read_text()
+    R.w('evals/gate_log.csv', log + ''.join(f'2026-12-24,{v.name},4. Script cold review,cold-reviewer,,,0,,n,cold,1,{k},,FIX FIRST,1,cold-reviewer,x,\n' for k in range(1, 9)))
+    v.snap(); v.refused(v.record('opening'), 'script review rounds over the limit: refuses')
+    R.w('evals/gate_log.csv', log); v.path.write_text(keep)
     # nothing else of his can be reached: every other box of his in the template, by any spelling
     for t in [b for b in his if b not in (TOPIC, OPENING)]:
         for arg in (t, t[:40]):
@@ -240,21 +246,42 @@ try:
 
     # ---- without a topic message, the engine asks as before
     R = Repo(tmp, 3); v = R.start(); v.tick(TOPIC)
-    j = v.step()
+    j = v.step(); board = R.run('scripts/engine.py', 'board').stdout
+    ok('to the topic, title A' in board.split('prepare and send to him next')[-1], 'no topic message: the topic box is still listed as something to send him', board[-600:])
     ok(j['action'] == 'ask' and 'approve.py ask' in j['step'] and 'RECORD' not in j['step'], 'no topic message: the engine prepares and asks, as before', j)
 
-    # ---- the commands printed on the pages really run, and every page says the same thing
+    # ---- the commands printed on the pages, taken FROM the pages, on every state: each runs or refuses as the pages say
+    def build(state):
+        R = Repo(tmp, 100 + len(list(tmp.iterdir()))); v = R.start()
+        if state == 'untouched template': return R, v
+        v.tick(TOPIC)
+        if state == 'research done': return R, v
+        v.message(); v.record('topic')
+        v.tick(OPENING); v.review()
+        if state == 'opening review at [~]': v.set('Fresh opening review', '~')
+        if state == 'Hook voiced open': v.set('Hook voiced', ' ')
+        if state == 'held video': v.set('Albert watched it in full', 'x')
+        return R, v
+    STATES = ['untouched template', 'research done', 'opening review at [~]', 'Hook voiced open', 'everything above done', 'held video']
+    cmds = {}
     for page in PAGES:
         t = (ROOT / page).read_text()
         ok('approve.py record-topic' in t and 'topic message' in t, f'{page}: points at record-topic')
         for c in re.findall(r'`python3 (scripts/approve\.py (?:topic-message|record-topic) [^`]*)`', t):
-            c = c.replace('<folder>', '2026-12-24-acme').replace('<his message, exactly>', MSG).replace('<D Mon YYYY he sent it>', DAY).replace('<where and when he sent it>', SRC).replace('topic|opening', 'topic')
-            R = Repo(tmp, 10 + len(list(tmp.iterdir()))); v = R.start()
-            if 'record-topic' in c:
-                v.message(); v.tick(TOPIC)
-                if c.endswith('opening'): v.record('topic'); v.tick(OPENING); v.review()
-            r = R.run(*shlex.split(c))
-            ok(r.returncode == 0, f'{page}: the printed command runs: {c[:60]}', r.stderr)
+            c = c.replace('<folder>', '2026-12-24-acme').replace('<his message, exactly>', MSG).replace('<D Mon YYYY he sent it>', DAY).replace('<where and when he sent it>', SRC)
+            for one in ([c.replace('topic|opening', k) for k in ('topic', 'opening')] if 'topic|opening' in c else [c]): cmds.setdefault(one, []).append(page)
+    ok(len(cmds) == 3 and all(len(set(x)) >= 4 for x in cmds.values()), 'the pages print one topic-message command and the two record-topic commands, all alike', {k[:60]: len(x) for k, x in cmds.items()})
+    for state in STATES:
+        for c in sorted(cmds):
+            R, v = build(state)
+            if 'topic-message' in c:      # works while the video is at the research gate and has no message yet
+                works = state in ('untouched template', 'research done')
+            else:
+                if state == 'research done': v.message()
+                works = (c.endswith('--box topic') and state == 'research done') or (c.endswith('--box opening') and state == 'everything above done')
+            v.snap(); r = R.run(*shlex.split(c))
+            if works: ok(r.returncode == 0 and v.text() != v._before, f'page command on "{state}": runs: {c[17:60]}', r.stderr)
+            else: v.refused(r, f'page command on "{state}": refuses and changes nothing: {c[17:45]} {c[-13:]}')
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
