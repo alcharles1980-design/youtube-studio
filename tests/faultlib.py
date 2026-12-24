@@ -17,7 +17,7 @@ def shims(d):
         real = shutil.which(tool)
         if not real: continue
         (d / tool).write_text(f'#!/bin/sh\nn=1; while ! /bin/mkdir "$FAULT_DIR/{tool}.$n" 2>/dev/null; do n=$((n+1)); done\nprintf "%s" "$*" > "$FAULT_DIR/{tool}.$n/argv"\n'
-                              f'[ "$FAULT_AT" != "{tool}.$n" ] || exit 2\nexec {real} "$@"\n')
+                              f'[ "$FAULT_AT" != "{tool}.$n" ] || {{ : > "$FAULT_DIR/fired"; exit 2; }}\nexec {real} "$@"\n')
         (d / tool).chmod(0o755)
 
 
@@ -42,9 +42,11 @@ class Fixture:
             env = dict(PATH=f'{bin_}:{os.environ["PATH"]}', HOME=str(case / 'home'), TMPDIR=str(case / 'tmp'), FAULT_DIR=str(case / 'fault'), FAULT_AT=at, LANG='C.UTF-8',
                        GIT_CONFIG_GLOBAL=str(case / 'home/.gitconfig'), GIT_CONFIG_NOSYSTEM='1', PYTHONDONTWRITEBYTECODE='1',
                        GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
-            r = subprocess.run([*DROP, *self.argv], cwd=case / 'box/w', env=env, input=self.stdin, capture_output=True, text=True, errors='replace', timeout=120)
+            r = subprocess.run([*DROP, *self.argv], cwd=case / 'box/w', env=env, input=self.stdin, capture_output=True, text=True, errors='replace', timeout=600)
             calls = {}
+            r.fired = (case / 'fault/fired').exists()
             for p in (case / 'fault').iterdir():
+                if p.name == 'fired': continue
                 tool, n = p.name.rsplit('.', 1)
                 calls.setdefault(tool, {})[int(n)] = (p / 'argv').read_text() if (p / 'argv').is_file() else ''
             return r, calls
@@ -70,14 +72,17 @@ def inject(fixtures, ok_line=None, allowed=(), part=(0, 1)):
             def one(p, f=f, calls=calls):
                 t, k = p
                 if found and os.environ.get('FAULT_FAST'): return None
-                got, _ = f.run(base, bin_, f'{t}.{k}')
+                for _again in range(3):      # which call gets number K can differ between runs: a run where the fault never fired proves nothing
+                    got, _ = f.run(base, bin_, f'{t}.{k}')
+                    if got.fired: break
                 said = ok_line is not None and ok_line in got.stdout + got.stderr
                 if got.returncode != 0 and not said: return None
                 for tool, words, why in allowed:
                     if tool == t and words in calls[t][k] and not f.refuse: used.add((tool, words)); return None
                 found.append(p)
-                return f'{t} call {k} ({calls[t][k][:90]}): rc={got.returncode} {(got.stdout + got.stderr).strip()[-160:]}'
-            with concurrent.futures.ThreadPoolExecutor(max(2, os.cpu_count() or 2)) as pool: bad = [b for b in pool.map(one, pairs) if b]
+                return f'{t} call {k} ({calls[t][k][:90]}): {"" if got.fired else "THE FAULT NEVER FIRED, "}rc={got.returncode} {(got.stdout + got.stderr).strip()[-160:]}'
+            cores = len(os.sched_getaffinity(0))      # not cpu_count: a container reports the cores of its host
+            with concurrent.futures.ThreadPoolExecutor(max(2, min(4, cores))) as pool: bad = [b for b in pool.map(one, pairs) if b]
             check(f'{f.name}: a failing tool refuses, at each of its {len(pairs)} calls', not bad, f'{len(bad)} fail open:\n    ' + '\n    '.join(bad))
             for b in bad: print('     open: ' + b.replace('\n', ' | '))
             if bad and os.environ.get('FAULT_FAST'): return

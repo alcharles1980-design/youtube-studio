@@ -132,6 +132,10 @@ with tempfile.TemporaryDirectory() as t:
     p = subprocess.run(['bash', str(ROOT / 'scripts/scan_merges.sh')], cwd=r, env=dict(os.environ, GITLEAKS_BIN=str(stub), PATH=f'{t / "bin"}:' + os.environ['PATH']), capture_output=True, text=True)
     if p.returncode == 0 or (t / 'asked').exists(): fails.append(f'scan_merges.sh, git cannot say where HEAD is: it must stop before the scanner (rc {p.returncode})')
 
+# the weekly scan of the whole history reads merge commits too (a key added while settling a merge)
+if not any('--log-opts="--all --remerge-diff"' in str(st.get('run', '')) for j in docs['secret-scan.yml']['jobs'].values() for st in j.get('steps', [])):
+    fails.append('secret-scan.yml: the history scan must pass --log-opts="--all --remerge-diff"')
+
 # actions that are not pinned to a full commit id (for Albert: pinning needs the network)
 unpinned = sorted({st['uses'] for d in docs.values() for job in (d.get('jobs') or {}).values() for st in job.get('steps') or [] if 'uses' in st and not re.search(r'@[0-9a-f]{40}$', st['uses'])})
 print('actions not pinned to a commit id (Albert decides; pinning needs the network): ' + ', '.join(unpinned))
