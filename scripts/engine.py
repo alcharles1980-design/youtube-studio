@@ -993,6 +993,7 @@ def start(n, slug=None, date=None, dry=False):
         cfg = json.load(open(SETTINGS))
         if cfg.get('next_topic_asked'): cfg['next_topic_asked'] = ''; SETTINGS.write_text(json.dumps(cfg, indent=2) + '\n')
     BOARD.write_text(render_board(snapshot()))                  # the repo check fails on a stale board, so the claim commit must carry it
+    _timing('ready', folder.name, 'sec:1')      # the clock of "topic to first version" starts here (scripts/stagetime.py)
     print(f'done, and content/BOARD.md rewritten. Commit and push the branch video/{folder.name[11:]} now (the push is the claim: '
           'channel/ENGINE.md section 3). Then the research gate: .claude/skills/yt-video-research/SKILL.md.')
 
@@ -1101,8 +1102,18 @@ def brief(snap, args):
     if other: R.append('- your other sections\' rules: ' + '; '.join(f'`python3 scripts/rules.py stage {k}`' for k in other))
     text = '\n'.join(L + D + R)      # the rules block sits after the 800-word brief and is printed whole (never cut)
     print(text)
+    if agent_arg and agent_arg == owner and not m['held']: _timing('begin', v['folder'], f"sec:{v['stage'].split('.')[0]}", agent_arg)
     over = OVER_MARK in text      # its own code, held or not: a STOP on the video must not hide that the job needs splitting
     return (5 if m['held'] else 4) if over else (1 if m['held'] else 0)
+
+
+def _timing(what, folder, *a):
+    """one row in the stage-time log (scripts/stagetime.py, untracked). Only work on a video/ branch counts (a test or a look on another branch
+    records nothing), and a timing problem never breaks the engine."""
+    try:
+        import stagetime
+        if what == 'ready' or folder in stagetime.videos_on_branch(): getattr(stagetime, what)(folder, *a)
+    except (Exception, SystemExit) as e: print(f'engine: stage time not recorded ({type(e).__name__})', file=sys.stderr)
 
 
 # size budget of the brief's rules block (23 Dec 2026, review 1 T7). Never a cut: a block over it is printed whole, the rules past the
