@@ -47,7 +47,7 @@ jobs:
         run: bash tests/test_hooks.sh
   shard:
     runs-on: ubuntu-latest
-    timeout-minutes: 20   # slowest shard seen 9.5 min; under ship.sh's 30 min wait, so a hang turns the check red before ship gives up
+    timeout-minutes: 22   # slowest shard seen 9.5 min plus apt's own limits (10 min); under ship.sh's 30 min wait, so a hang turns the check red before ship gives up
     strategy:
       fail-fast: false
       matrix:
@@ -56,6 +56,14 @@ jobs:
       - uses: actions/checkout@v6
         with: { fetch-depth: 0 }
       - run: sudo apt-get install -y jq && pip install -r requirements-agent-team.txt
+      # The .deb files of ci_setup (.agent-team.yaml), kept between runs: the runners' apt mirror sometimes trickles. Keyed on the runner image
+      # (another image needs other packages) and on that file (the package list). Saved only by a job that passed.
+      - id: image
+        run: echo "id=$ImageOS-$ImageVersion" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ys-apt
+          key: apt-v1-${{ runner.os }}-${{ steps.image.outputs.id }}-${{ hashFiles('.agent-team.yaml') }}
       - name: Repo's own tests (from .agent-team.yaml; this job's share of the files)
         env:
           SHARD: ${{ matrix.shard }}

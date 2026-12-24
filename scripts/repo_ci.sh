@@ -19,8 +19,15 @@ TEST=$(python3 scripts/adapter.py get test 2>/dev/null) || { echo "repo_ci: FAIL
 if [ -z "$TEST" ]; then echo "repo_ci: FAIL no 'test' line in .agent-team.yaml, so no test was run" >&2; exit 1; fi
 if [ $ONLYTEST = 0 ] && [ -n "$SETUP" ]; then
   # a hung apt/pip install fails in REPO_CI_SETUP_LIMIT seconds (default 900) with its own message (23 Dec 2026: a CI shard hung 35 min in setup)
-  echo "repo_ci: setup"; rc=0; timeout "${REPO_CI_SETUP_LIMIT:-900}" bash -euo pipefail -c "$SETUP" || rc=$?
-  if [ $rc = 124 ]; then echo "repo_ci: FAIL setup ran past ${REPO_CI_SETUP_LIMIT:-900} s (apt or pip hung?), so no test was run" >&2; exit 1; fi
+  LIMIT="${REPO_CI_SETUP_LIMIT:-900}"; t0=$(date +%s%N)
+  echo "repo_ci: setup"; rc=0; timeout "$LIMIT" bash -euo pipefail -c "$SETUP" || rc=$?
+  ms=$(( ($(date +%s%N) - t0) / 1000000 ))
+  # 124 (or 137 after timeout -k) comes from this outer limit OR from a limit inside the setup line: only the time taken tells which
+  if [ $rc = 124 ] || [ $rc = 137 ]; then
+    if [ $ms -ge $(( LIMIT * 1000 )) ]; then echo "repo_ci: FAIL setup ran past $LIMIT s (apt or pip hung?), so no test was run" >&2
+    else echo "repo_ci: FAIL setup stopped with exit $rc after $(( ms / 1000 )) s, inside the outer limit of $LIMIT s: one of the setup line's own time limits ran out (ci_setup in .agent-team.yaml; a slow apt mirror?), or a command was killed. No test was run" >&2; fi
+    exit 1
+  fi
   [ $rc = 0 ] || exit $rc
 fi
 echo "repo_ci: $TEST$FAST"
