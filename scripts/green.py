@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Did the tests pass on a commit? The two proofs a review may start on (main chat, 24 Dec 2026; the logic of /home/claude/reviewable.sh):
-  (a) the Hugging Face suite passed on a commit with exactly the same tree: WORK/cloud_checks/checks/<sha>/suite/result.json says ok, no faults;
+  (a) the Hugging Face suite passed (WORK/cloud_checks/checks/<sha>/suite/result.json says ok, no faults) on a commit with exactly the same
+      tree, or on an ancestor after which only record and generated files changed (RECORDS: committing a suite's own cost rows changes the tree);
   (b) GitHub's validate-agent-team run on exactly that commit finished green (the newest such run).
 
   python3 scripts/green.py [commit]      exit 0 = green (says which proof), 1 = no proof, 2 = cannot tell (GitHub could not be read)
@@ -10,6 +11,8 @@ import json, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORKFLOW = 'validate-agent-team'
+# what may differ since the tested commit: the same list as /home/claude/reviewable.sh, so the two never disagree
+RECORDS = ('sessions', 'content/BOARD.md', 'channel/CURRENT_RULES.md', 'memory', 'learning', 'evals', 'docs/reviews', 'ops/fix_rounds.csv', 'records')
 
 
 def _run(root, cmd, timeout=60):
@@ -23,12 +26,21 @@ def _tree(root, rev):
     return out if rc == 0 else None
 
 
-def suite_proof(root, sha):
-    """-> the commit whose passed Hugging Face suite covers SHA's tree, or None. A result that cannot be read is no proof."""
+def _covers(root, tested, sha):
+    """Does a test of commit TESTED still speak for SHA's code? Cannot tell = no."""
     tree = _tree(root, sha)
+    if not tree or not _tree(root, tested): return False
+    if _tree(root, tested) == tree: return True
+    if _run(root, ['git', 'merge-base', '--is-ancestor', tested, sha])[0]: return False
+    rc, out = _run(root, ['git', 'diff', '--name-only', '--no-renames', tested, sha, '--', '.'] + [f':(exclude){p}' for p in RECORDS])
+    return rc == 0 and not out
+
+
+def suite_proof(root, sha):
+    """-> the commit whose passed Hugging Face suite covers SHA's code, or None. A result that cannot be read is no proof."""
     for f in sorted(pathlib.Path(root).glob('WORK/cloud_checks/checks/*/suite/result.json')):
         c = f.parent.parent.name
-        if not tree or _tree(root, c) != tree: continue
+        if not _covers(root, c, sha): continue
         try: r = json.loads(f.read_text())
         except (OSError, ValueError): continue
         if isinstance(r, dict) and r.get('ok') is True and not r.get('faults') and r.get('check') == 'suite': return c
@@ -54,10 +66,10 @@ def github_proof(root, sha):
 def proof(sha, root=ROOT):
     """-> (True | False | None, words)."""
     c = suite_proof(root, sha)
-    if c: return True, f'Hugging Face suite PASS on {c[:8]} (same tree as {sha[:8]})'
+    if c: return True, f'Hugging Face suite PASS on {c[:8]} (same code as {sha[:8]}: identical tree, or only record files since)'
     ok, why = github_proof(root, sha)
     if ok: return True, f'GitHub green on {sha[:8]} (run {why})'
-    return ok, f'no Hugging Face suite PASS for the tree of {sha[:8]}, and {why}'
+    return ok, f'no Hugging Face suite PASS for the code of {sha[:8]}, and {why}'
 
 
 if __name__ == '__main__':

@@ -313,6 +313,31 @@ def test_proof_of_green(b):
     ready(b, b.run())
 
 
+def test_record_files_after_the_suite_keep_the_proof(b):
+    tested = b.sha
+    b.push_change('sessions/costs.csv', 'a cost row\n', green=False)
+    b.push_change('docs/reviews/note.md', 'x\n', green=False)
+    g = lambda: sh(b.work, sys.executable, 'scripts/green.py', env=b.env())
+    assert g().returncode == 0 and tested[:8] in g().stdout, g().stdout
+    ready(b, b.run())
+
+
+def test_code_after_the_suite_loses_the_proof(b):
+    g = lambda: sh(b.work, sys.executable, 'scripts/green.py', env=b.env())
+    b.push_change('sessions/costs.csv', 'a cost row\n', green=False)
+    b.push_change('code.py', 'a = 3\n', green=False)
+    assert g().returncode == 1, g().stdout
+    refused(b, lambda: b.run(), 'no proof')
+    b.g('mv', 'code.py', 'sessions/code.py'); b.save('moved'); assert g().returncode == 1, g().stdout      # code moved into a record folder is still a change
+
+
+def test_a_suite_on_a_sibling_commit_is_no_proof(b):
+    shutil.rmtree(b.work / 'WORK')
+    b.push_change('sessions/a.md', 'a\n')                              # tested, then dropped from the branch
+    b.g('reset', '-q', '--hard', 'HEAD~1'); put(b.work / 'sessions/b.md', 'b\n'); b.save('sibling')
+    assert sh(b.work, sys.executable, 'scripts/green.py', env=b.env()).returncode == 1
+
+
 def test_green_command(b):
     g = lambda *a: sh(b.work, sys.executable, 'scripts/green.py', *a, env=b.env())
     assert g().returncode == 0 and g('main').returncode == 1 and g('nonsense').returncode == 2

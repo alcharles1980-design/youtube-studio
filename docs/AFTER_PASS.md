@@ -27,7 +27,8 @@ record commits. The script says so before writing anything: `git merge origin/ma
 
 ## Proof of green
 It refuses without one of the two proofs, for HEAD (before its own commits) or for the reviewed commit: a passed Hugging Face
-suite on the same tree (`WORK/cloud_checks/checks/<sha>/suite/result.json`), or a green GitHub `validate-agent-team` run on the
+suite (`WORK/cloud_checks/checks/<sha>/suite/result.json`) on the same tree, or on an ancestor after which only record and generated
+files changed (the list in `scripts/green.py`, the same as `reviewable.sh`), or a green GitHub `validate-agent-team` run on the
 commit. The rule is `scripts/green.py` (`python3 scripts/green.py <sha>`).
 
 ## Who can run it
