@@ -85,7 +85,9 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 **The voice** (Chatterbox "voice D" at the R13 settings, four takes a line, about $0.65; the full steps are `pipeline/voice/README.md`)
 1. `python pipeline/voice/prep_lines.py content/<this folder>/script.md content/<this folder>/voice/lines.json`
 2. `python pipeline/voice/launch_job.py <prefix> content/<this folder>/voice/lines.json` (dry run prints the cost), then `--go`: one voice round,
-   all four takes of every line, scored in the jobs. A new version: the same command; only changed lines are voiced.
+   all four takes of every line, scored in the jobs. A new version: the same command; a line is kept when its
+   spoken words AND its row number are unchanged: an edited line is voiced again alone; an inserted or removed line voices
+   every line after it again (the take seed comes from the row number).
 3. `python pipeline/voice/launch_job.py <prefix> content/<this folder>/voice/lines.json --collect PICK_DIR --wait` (the cloud picks are the
    reference; nothing is picked on this machine), write `voice/hook_gaps.json`, then
    `python pipeline/voice/assemble.py content/<this folder>/voice/lines.json PICK_DIR/wav OUT N` (N = hook paragraphs) -> copy `sentences.json`,

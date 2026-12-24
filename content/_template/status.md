@@ -122,7 +122,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/); V10, V11, V12 -> 0 NUMBER? lines, every flagged line listened to (no check); flags below the benchmark (49)
   (PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop))
   (17 Dec 2026, agent audit: no box for this line: it is a proposal until Albert says yes.)
-  (PILOT_LESSONS 73 -> joined body: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools))
+  (PILOT_LESSONS 73 -> joined body: the voice round and its `launch_job.py --collect`, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools))
 - [ ] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box
   (V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check))
   (Held by a check: DATES in `contract_check.py --stage voice`; `launch_job.py` refuses on it.)

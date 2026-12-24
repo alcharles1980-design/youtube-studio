@@ -88,11 +88,28 @@ def round_jobs(given=None):
     return max(R13_JOBS, given or 0)
 
 
+# Every time and money ESTIMATE of this file comes from these figures and the two functions under them (a figure typed twice
+# drifted: a score-only job was checked at 17 s a take and estimated at 4 s, so no real video could be scored again).
+TAKE_S = 17                         # synthesis + scoring of one take on a T4 (13 Dec 2026; again 23 Dec: 24 takes ran 7.5-8.2 min)
+SCORE_TAKE_S = 4                    # scoring one finished take (23 Dec 2026: 252 takes scored in 1021 s on one t4-small)
+SINGLE_SETUP_MIN, SETUP_MIN = 5, 3  # install and model load: a --single job (also packs its tar), a round job
+TIME_MARGIN = 1.2                   # an estimate must fit the timeout with this much to spare
+ADOPT_EST_SHARE = 0.25              # estimate share of the timeout for a job found on the hub without a record
+
+
+def worst_usd(timeout, price=PRICE_H): return timeout / 3600 * price
+
+
+def job_minutes(j):
+    """estimated minutes of one job of a round"""
+    return SETUP_MIN + len(j['rows']) * j['takes'] * (SCORE_TAKE_S if j['score_only'] else TAKE_S) / 60
+
+
 def costs(n, takes, timeout, jobs, price=PRICE_H):
     """-> dict(est_min, est, worst_job, worst_round, jobs). est is this job; worst_round = price x timeout x jobs for the WHOLE round."""
     if jobs < 1: raise SystemExit(f'REFUSED: a round of {jobs} job(s): the number of jobs must be at least 1')
-    est_min = 5 + n * takes * 17 / 60         # measured 13 Dec 2026: ~17 s a take on a T4, plus install and model load
-    worst_job = timeout / 3600 * price
+    est_min = SINGLE_SETUP_MIN + n * takes * TAKE_S / 60
+    worst_job = worst_usd(timeout, price)
     return dict(est_min=est_min, est=est_min / 60 * price, worst_job=worst_job, worst_round=worst_job * jobs, jobs=jobs)
 
 
@@ -112,7 +129,7 @@ def check_money(c, approval, timeout, video='', rows=None, today=None, verify=No
     """Exit text when the money rule forbids the launch, else None. Above the per-run limit, or past the video or month budget (what sessions/costs.csv already logs plus this launch's worst case),
     only a recorded approval (spend_guard.approval_problem) lets it go. The three numbers are printed by main()."""
     if timeout < 60 or timeout > MAX_TIMEOUT: return f'REFUSED: --timeout {timeout} s: between 60 s and {MAX_TIMEOUT} s (4 h)'
-    if c['est_min'] * 1.2 > timeout / 60: return 'WILL NOT FINISH before the timeout: use one seed per job, each on its own prefix, or raise --timeout.'
+    if c['est_min'] * TIME_MARGIN > timeout / 60: return 'WILL NOT FINISH before the timeout: use one seed per job, each on its own prefix, or raise --timeout.'
     msg, nums = spend_guard.check(c['worst_round'], video, approval, rows=rows, today=today, verify=verify, spent=spent)
     if msg:
         return msg + f"\n(The worst case is for the whole voice round of {c['jobs']} job(s), counted as one run.)\n{nums}\n" + approval_howto(video, c['worst_round'], timeout, c['jobs']) + '\n(Or lower --timeout so the round fits, if the job will still finish.)'
@@ -258,7 +275,6 @@ ROUND_SEEDS = '2000,3000,4000'      # plus the base take: R13's four
 ROUND_NOTE = 'VOICE ROUND: takes are scored in the jobs and those picks are the reference; the listen-back check still gates every take (docs/VOICE_SPEED.md).'
 JOBS_PER_SEED = 3                   # 4 takes x 3 = 12 jobs
 ROUND_TIMEOUT = 1800                # 12 x 30 min x $0.40/h = $2.40 worst case, what four 90-minute jobs cost before
-SETUP_MIN, TAKE_S = 3, 17           # estimate: install and model load, then synthesis + scoring of one take (23 Dec 2026: 24 takes ran 7.5-8.2 min)
 SCORE_LINES = 48                    # most lines in one score-only job (252 takes scored in 1021 s on one t4-small)
 PICKER = ('pick_takes.py', 'spoken_forms.py', 'known_names.txt')
 CAS = 'cas/voice'
@@ -345,7 +361,7 @@ def book(api, keys, timeout):
             env, labels = j.environment or {}, j.labels or {}
             seconds = int(env.get('TIMEOUT') or timeout)
             paidjob.adopt(api, j, kind='voice', video=labels.get('video', 'unknown'), key=labels.get('ys_key', j.id), items=sorted(keys_of(j)), flavor=FLAVOR, price_h=PRICE_H,
-                          timeout=seconds, est=round(seconds / 3600 * PRICE_H / 4, 2), what='voice job found on the hub', fetches=False)
+                          timeout=seconds, est=round(worst_usd(seconds) * ADOPT_EST_SHARE, 2), what='voice job found on the hub', fetches=False)
 
 
 def plan_shards(weights, n_jobs):
@@ -369,10 +385,10 @@ def round_money(jobs, video, timeout, approval):
     """Exit text when the jobs may not start, else None. The WHOLE of what is about to be launched is held to the rule every single job
     is held to (paidjob.guard: open jobs at their worst case), before the first one starts."""
     if not jobs: return None
-    one = timeout / 3600 * PRICE_H
-    est_min = SETUP_MIN + max(len(j['rows']) * j['takes'] for j in jobs) * TAKE_S / 60
+    one = worst_usd(timeout)
+    est_min = max(job_minutes(j) for j in jobs)
     if timeout < 60 or timeout > MAX_TIMEOUT: return f'REFUSED: --timeout {timeout} s: between 60 s and {MAX_TIMEOUT} s (4 h)'
-    if est_min * 1.2 > timeout / 60: return f'WILL NOT FINISH before the timeout (about {est_min:.0f} min a job): raise --jobs-per-seed or --timeout.'
+    if est_min * TIME_MARGIN > timeout / 60: return f'WILL NOT FINISH before the timeout (about {est_min:.0f} min a job): raise --jobs-per-seed or --timeout.'
     total = one * len(jobs)
     try: print('MONEY: ' + paidjob.guard(total, video, approval))
     except paidjob.Stop as e: return f'{e}\n(The worst case is for the whole voice round of {len(jobs)} job(s), counted as one run.)\n' + approval_howto(video, total, timeout, len(jobs))
@@ -380,28 +396,27 @@ def round_money(jobs, video, timeout, approval):
 
 
 def launch_job_of_round(api, H, j, lines, video, env, timeout, approval, again, what):
-    run = f"voice-run/{j['key']}"
-    env = dict(env, VOICE_PREFIX=run, ROWS=','.join(map(str, j['rows'])), AUDIO_KEYS=','.join(k['audio'] for k in j['keys']),
+    folder = lambda tag: f"voice-run/{j['key']}/{tag}"      # one folder a launch: another machine's upload never replaces the scorer this job reads
+    env = dict(env, ROWS=','.join(map(str, j['rows'])), AUDIO_KEYS=','.join(k['audio'] for k in j['keys']),
                SCORE_KEYS=','.join(k['score'] for k in j['keys']), SCORE_ONLY='1' if j['score_only'] else '', TIMEOUT=str(timeout))
-    cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {run}/job_full.py --repo-type dataset --local-dir /work && cd /work && python -u {run}/job_full.py']
-
     def prepare(tag):
         import shutil, tempfile
+        run = folder(tag)
         with tempfile.TemporaryDirectory() as t:      # one upload, one commit
             for src, name in [(lines, 'lines.json'), (HERE / 'job_full.py', 'job_full.py'), (HERE / 'fenrir_ref.wav', 'fenrir_ref.wav')] + [(HERE / x, x) for x in PICKER]:
                 shutil.copyfile(src, pathlib.Path(t) / name)
             api.upload_folder(folder_path=t, path_in_repo=run, repo_id=REPO, repo_type='dataset', commit_message=f'{run} voice job input')
 
     def create(tag, labels):
+        run = folder(labels['ys_run'])
+        cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {run}/job_full.py --repo-type dataset --local-dir /work && cd /work && python -u {run}/job_full.py']
         for i in (1, 2, 3, None):
-            try: return api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=dict(env, RUN_TAG=labels['ys_run']), secrets={'HF_TOKEN': H.get_token()}, timeout=timeout, labels=labels)
+            try: return api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=dict(env, VOICE_PREFIX=run, RUN_TAG=labels['ys_run']), secrets={'HF_TOKEN': H.get_token()}, timeout=timeout, labels=labels)
             except Exception as e:      # 429 = too many requests: no job was made; wait and ask again
                 if i is None or getattr(getattr(e, 'response', None), 'status_code', 0) != 429: raise
                 time.sleep(float(os.environ.get('VOICE_RETRY_S', '20')) * i)
 
-    n_takes = len(j['rows']) * j['takes']
-    est_min = SETUP_MIN + n_takes * (4 if j['score_only'] else TAKE_S) / 60
-    return paidjob.start(api, kind='voice', video=video, key=j['key'], items=[k['audio'] for k in j['keys']], flavor=FLAVOR, price_h=PRICE_H, timeout=timeout, est=round(est_min / 60 * PRICE_H, 2),
+    return paidjob.start(api, kind='voice', video=video, key=j['key'], items=[k['audio'] for k in j['keys']], flavor=FLAVOR, price_h=PRICE_H, timeout=timeout, est=round(job_minutes(j) / 60 * PRICE_H, 2),
                          what=f"{what} {video}, {len(j['rows'])} lines x {j['takes']} takes{', score only' if j['score_only'] else ''}", approval=approval, again=again, block_done=True, fetches=False,
                          approved_by=('recorded approval: ' + approval) if approval else f'Claude (round worst case under ${LIMIT:g} and inside the budgets)', prepare=prepare, create=create)
 
@@ -486,6 +501,9 @@ def collect(H, lines, rows, seeds, exag, cfg, pick_dir, wait=False, poll=30, tim
         shutil.copyfile(asked(f'the picked take of line {n}', lambda: H.hf_hub_download(REPO, c['path'], repo_type='dataset')), tmp); os.replace(tmp, pick_dir / 'wav' / f'{n:03d}.wav')
         out.append(dict(pick_takes.record(n, c, got[n]), scored='cloud', scorer=keys[n]['score']))      # pick_takes.py never writes over these
     paidjob.atomic(pick_dir / 'takes.json', json.dumps(out, indent=1))
+    want = {k['audio'] for k in keys}
+    running = [j.id for j in voice_jobs(api) if live(j) and keys_of(j) & want]
+    if running: print(f"NOTE: job {', '.join(running)} is still running, so its ACTUAL row is not written yet: run the same --collect command again when it has ended.")
     close = [o['line'] for o in out if o['forms_missing']]
     print(f'{len(out)} picks -> {pick_dir}/wav and takes.json' + (f'; CLOSE-LISTEN lines {close}' if close else '') + '. The listen-back has not run yet: assemble, then the listen check (pipeline/voice/README.md).')
     return out
@@ -534,7 +552,7 @@ def main(argv):
         if not (HERE / 'fenrir_ref.wav').exists(): sys.exit('LAUNCH: pipeline/voice/fenrir_ref.wav (the channel voice) is missing: restore it from git')
         all_takes, keys = line_keys(rows[:n], o.seeds, o.exag, o.cfg, sha256(HERE / 'fenrir_ref.wav'))
         plan = plan_round(keys, all_takes, range(n), [], o.jobs_per_seed)      # the plan if nothing is finished yet; --go asks the hub first
-        c = dict(worst_round=o.timeout / 3600 * PRICE_H * len(plan), jobs=len(plan))
+        c = dict(worst_round=worst_usd(o.timeout) * len(plan), jobs=len(plan))
         print(ROUND_NOTE)
         print(f"{n} lines x {takes + 1} takes on {len(plan)} jobs, scored in the jobs; worst case for the whole round ${c['worst_round']:.2f} (less when lines are finished or out already)")
     else: c = costs(n, takes, o.timeout, jobs)

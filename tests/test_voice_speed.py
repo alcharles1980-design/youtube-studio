@@ -328,6 +328,41 @@ def test_a_scorer_change_scores_again_and_never_voices_again():
     rc, out = R.collect(); expect(rc == 0, f'collect after re-scoring: {out[-600:]}')
 
 
+def test_a_video_of_63_lines_is_scored_again_at_the_default_timeout():
+    R = Repo(n=63); n = R.done_round()
+    g = R.r / 'pipeline/voice/pick_takes.py'; g.write_text(g.read_text() + '# a fix to the scorer\n')
+    rc, out = R.go(); new = R.jobs()[n:]
+    expect(rc == 0 and len(new) == 2 and all(j['env']['SCORE_ONLY'] == '1' and j['timeout'] == 1800 for j in new) and sorted(int(x) for j in new for x in j['env']['ROWS'].split(',')) == list(range(63)),
+           f'63 finished lines, a changed scorer, the same command: {rc} {len(new)} jobs {out[-500:]}')
+
+
+def test_two_machines_with_different_scorers_never_share_a_scorer():
+    R = Repo(); R.go(); jobs = R.jobs(); B = Repo(hub=R.hub)
+    g = B.r / 'pipeline/voice/pick_takes.py'; s = g.read_text(); g.write_text(s.replace('live=round(live, 2)', 'live=round(live + 100, 2)'))
+    expect(g.read_text() != s, 'fixture: the other scorer is the same')
+    rc, out = B.run(B.r / 'pipeline/voice/launch_job.py', 'vr', B.lines, '--jobs-per-seed', '1', '--go', FAKE_BLIND='10')      # B saw nothing when it asked
+    expect(rc == 0 and len(R.jobs()) == 8, f'B launches, then cancels: {rc} {len(R.jobs())} {out[-700:]}')
+    R.finish(jobs); rc, out = R.collect()
+    if rc: return expect(False, f'A collects: {out[-700:]}')
+    lives = [t['live'] for o in json.load(open(R.d / 'pick/takes.json')) for t in o['all']]
+    expect(max(lives) < 100, f"the other machine's scorer made scores filed under this one's key: {max(lives)}")
+
+
+def test_collect_says_which_job_is_still_running():
+    R = Repo(); R.go(); jobs = R.jobs(); R.finish(); R.stage(jobs[3]['id'], 'RUNNING')
+    rc, out = R.collect()
+    expect(rc == 0 and len(R.rows(' ACTUAL ')) == 3 and f"job {jobs[3]['id']} is still running" in out and '--collect command again' in out, f'a job still out: {rc} {len(R.rows(" ACTUAL "))} {out[-500:]}')
+    R.stage(jobs[3]['id'], 'COMPLETED'); rc, out = R.collect()
+    expect(rc == 0 and len(R.rows(' ACTUAL ')) == 4 and 'still running' not in out, f'and the books complete: {rc} {len(R.rows(" ACTUAL "))} {out[-500:]}')
+
+
+def test_an_inserted_line_voices_it_and_every_line_after_it():
+    R = Repo(); n = R.done_round(); rows = json.loads(R.lines.read_text())
+    rows.insert(5, dict(rows[0], text='Line number 8. It holds.', say='Line number 8. It holds.')); R.lines.write_text(json.dumps(rows))
+    rc, out = R.go()
+    expect(rc == 0 and R.voiced(R.jobs()[n:]) == [5, 6, 7, 8], f'what the template page says: {rc} {R.voiced(R.jobs()[n:])} {out[-500:]}')
+
+
 def test_failed_scoring_costs_no_second_voicing():
     R = Repo(); R.go(); jobs = R.jobs()
     R.finish(jobs[:3]); rc, out, w = R.work(jobs[3], FAKE_SCORING_DIES='1')

@@ -9,7 +9,8 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
    (dry run: prints the cost), then add `--go`. Up to 12 t4-small jobs, each makes all four takes of its lines and scores them in the job; about
    $0.65 for ~63 passages, worst case $2.40. A round is known by what it voices (each line's spoken text, row, seeds, settings, clip and
    engine), not by prefix, split, video folder or clone: the same command again launches only what is missing, finished audio is never voiced or
-   paid again (`--again` included; to voice anew give other `--seeds`), and the hook's takes are reused by the full round. A changed scorer, or a
+   paid again (`--again` included; to voice anew give other `--seeds`), and the hook's takes are reused by the full round. The row number is in the key because the take seed comes from it, so an inserted or removed
+   line voices every line after it again. A changed scorer, or a
    known name added that a line holds, re-scores that finished audio in a score-only job (cents); collect refuses until it has run. Money: the worst case of the
    whole round against the per-run limit ($3, `ops/engine.json` `run_limit_usd`) and the video and month budgets; above them a recorded approval
    (`--approval`). A body round is refused before gate 4 is done and the opening approved. A job that fails twice needs its cause fixed, then `--again`.
