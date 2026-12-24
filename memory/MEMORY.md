@@ -128,6 +128,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · A builder stopped at a permission prompt while the owner was away: the main chat stopped it and did the mechanical hand-off itself _(ops/review-learning, unknown)_
 - 2026-12-24 · The old round counter (scripts/fix_rounds.py table_rows) splits a table row on every bar, so an example row quoted inside a cell made a safe-but-noted finding count as REAL: after review.py save code, compare the count it prints with the report's own REAL findings line before committing _(ops/review-learning, unknown)_
 - 2026-12-24 · A budget for a pseudo-video with no end date fills up for good: give a recurring kind of spend a line per calendar month, counted the way the month budget is counted _(ops/test-budget, unknown)_
+- 2026-12-24 · A month taken from one clock (the Eastern day) and compared with stamps of another (UTC) leaves hours at each month end in which finished spend is in no total: take the month from the clock that stamps the rows _(ops/test-budget, unknown)_
+- 2026-12-24 · A reader that returns no rows for a missing file, or 0 for a cell it cannot parse, is fine for a status line and fails open in a guard: the guard needs its own strict read that names the file and the row _(ops/test-budget, unknown)_
+- 2026-12-24 · A scratch repo in a test must hold the files a real work copy always has (the tracked ledger with its header), or a stricter guard breaks the fixture, not the code _(ops/test-budget, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
