@@ -459,6 +459,9 @@ def test_the_job_side_of_a_log_result():
     """review 1 part B: three lines of the job program no test could turn red"""
     rc, log, res, commits = in_job({})
     expect(rc == 1 and not res['steps'] and not res['error'] and not res['ok'], f'a job that ran no step has no verdict: rc {rc}: {res}')
+    def broken(run): raise RuntimeError('broke after the steps')
+    rc, log, res, commits = in_job({'test_one': 'print(1)\n'}, versions=broken)
+    expect(rc == 1 and res['steps'] and res['error'] and not res['ok'], f'a job that broke after its steps has no verdict: rc {rc}: {res}')
     asked = []
     for nonce in ('0123456789abcdef', ''):
         m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runpip_')); atexit.register(shutil.rmtree, d, True)
@@ -497,14 +500,14 @@ def client():
     spec = importlib.util.spec_from_file_location('cloud_checks_c', ROOT / 'pipeline/cloud_checks.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
 
-def in_job(files, setup=(), nonce='0123456789abcdef'):
+def in_job(files, setup=(), nonce='0123456789abcdef', versions=lambda run: {}):
     """the real program in tests mode on a stand-in commit -> (exit code, its log lines, the result.json it wrote, dataset commits)"""
     m = runner(); d = pathlib.Path(tempfile.mkdtemp(prefix='ys_runlog_')); atexit.register(shutil.rmtree, d, True); src = d / 'src'; (src / 'tests').mkdir(parents=True)
     for n, body in files.items(): (src / f'tests/{n}.py').write_text(body)
     git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '--allow-empty', '-qm', 'x')
     real = m.Run.must
     m.Run.must = lambda self, cmd, **kv: real(self, cmd, **kv) if cmd[0] == 'git' or cmd[-1] in setup else ''
-    m.versions = lambda run: {}
+    m.versions = versions
     spec = dict(tag='t', key='k', commit=git(src, 'rev-parse', 'HEAD'), branch='main', url=str(src), check='tests-x', mode='tests', files=[f'tests/{n}.py' for n in files], setup=list(setup), image='i', timeout=900, work=str(d / 'w'), dataset='d', dir='x')
     if nonce: spec['nonce'] = nonce
     old = dict(os.environ); buf = io.StringIO()
