@@ -308,6 +308,16 @@ def collect(api, rec, check, sha):
     raise NoVerdict(f"run {rec['tag']} (job {rec['job_id']}, {rec['stage']}) left no result. Last job log lines:\n  " + '\n  '.join(str(l).rstrip() for l in lines) + '\nFix the cause, then add --again to launch a new one.')
 
 
+def place_pack(res, folder):
+    """a pictures pack back from the cloud goes where contract_check and the review launch read packs: WORK/pictures_cloud_<video>_<commit>/ -> that folder, or None"""
+    pack = pathlib.Path(folder) / 'pack'
+    if not res['check'].startswith('pictures-') or not (pack / 'map.md').exists(): return None
+    out = ROOT / 'WORK' / f"pictures_cloud_{res['check'].removeprefix('pictures-')}_{res['commit'][:8]}"
+    shutil.rmtree(out, ignore_errors=True); shutil.copytree(pack, out, copy_function=shutil.copy, ignore=shutil.ignore_patterns('ocr_cache'))      # shutil.copy: the files are newest now, as a pack just built
+    print(f'  pictures pack: {out}')
+    return out
+
+
 def report(res, rec, folder):
     """print the verdict and the failing lines -> exit code"""
     verdict = 'PASS' if res['ok'] else 'NO VERDICT (setup failed; add --again)' if res.get('error') else 'FAIL'
@@ -341,6 +351,7 @@ def main(argv, api=None):
         if done is None:
             print(f"STILL RUNNING: job {rec['job_id']} (run {rec['tag']}). Run the same command again; it does not launch another."); return 3
         res, folder = collect(api, done, check, sha)
+        place_pack(res, folder)
         return report(res, paidjob.find(tag=done['tag']) or done, folder)
     except NoVerdict as e: print(e); return 2
     except paidjob.Stop as e: print(e); return 2      # the money guard, the off switch, a launch that needs a human: no verdict, never "the check failed"

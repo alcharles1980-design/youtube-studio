@@ -216,6 +216,33 @@ def test_the_probe_film_is_split_without_a_gap_or_an_overlap():
     assert src.index('pace_probe.fresh_probe') < src.index("'--reuse-probe'"), 'the probe is filmed once, before the seams'
 
 
+def test_motion_reads_the_packs_own_text_measurement_wherever_the_pack_is():
+    import motion_check, text_fit
+    d = tmp(); box = [0, 0, 1920, 1080]; (d / 'textfit.json').write_text(json.dumps(dict(video='x', steps=[dict(p=1, t=1.0, boxes=[dict(container=[0, 0, 960, 540], box=box)])])))
+    pl = dict(steps=[dict(p=1, t0=0.0, dur=5.0)])
+    undo = patched(text_fit, 'newest_measure', lambda *a, **k: (None, None))      # nothing under WORK/pictures_*: the cloud job, whose pack is /w/pack
+    try:
+        assert motion_check.panel_masks(d, pl, textfit=d / 'textfit.json') == [(0.0, 5.0, [(0, 0, 80, 45)])]
+        out = mapfile(d); shutil.copy(d / 'textfit.json', out / 'textfit.json'); seen = []
+        more = patched(motion_check, 'run', lambda v, probe=None, **k: (seen.append(k.get('textfit')), ([], [], 'ok'))[1])
+        try: pack.r18_into_map(video(d), d / 'work', out)
+        finally: more()
+        assert seen == [out / 'textfit.json'], seen
+    finally: undo()
+
+
+def test_a_collected_cloud_pack_goes_where_the_gates_read_packs():
+    sys.path.insert(0, str(ROOT / 'pipeline'))
+    import cloud_checks
+    d = tmp(); got = d / 'got/pack'; got.mkdir(parents=True); (got / 'map.md').write_text('# map'); (got / 'ocr_cache').mkdir()
+    undo = patched(cloud_checks, 'ROOT', d)
+    try:
+        out = cloud_checks.place_pack(dict(check='pictures-2026-12-25-t', commit='a' * 40), d / 'got')
+        assert out == d / 'WORK/pictures_cloud_2026-12-25-t_aaaaaaaa' and (out / 'map.md').read_text() == '# map' and not (out / 'ocr_cache').exists()
+        assert cloud_checks.place_pack(dict(check='suite', commit='a' * 40), d / 'got') is None
+    finally: undo()
+
+
 if __name__ == '__main__':
     bad = 0
     for n, f in list(globals().items()):

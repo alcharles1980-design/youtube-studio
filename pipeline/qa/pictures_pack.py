@@ -200,7 +200,7 @@ def r18_into_map(video, work, out, real=None):
     def tf(v):
         f = pathlib.Path(out) / 'textfit.json'
         return text_fit.analyse(json.loads(f.read_text())['steps']) if f.exists() else (['TEXTFIT: no built page (work/page.html) to measure'], [], 'TEXTFIT: no measurement')
-    for label, fn in (('UNIQUE', unique_images.run), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
+    for label, fn in (('UNIQUE', unique_images.run), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real, textfit=pathlib.Path(out) / 'textfit.json')), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
         try: f, w, i = fn(video)
         except Exception as e: f, w, i = [], [], ''; skipped[label] = f'could not run: {type(e).__name__}: {str(e)[:100]}'
         if label == 'MOTION' and any('could not read' in x for x in f): skipped[label] = next(x for x in f if 'could not read' in x)[:150]

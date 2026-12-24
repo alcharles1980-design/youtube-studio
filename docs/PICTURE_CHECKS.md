@@ -23,6 +23,8 @@ and `LEGIBILITY` lines to `map.md`. They apply to videos with `visuals/image_not
 - OCR workers: `YS_OCR_WORKERS`, else every CPU the process may use. A cloud pictures run keeps the readings in the
   dataset (`cache/ocr_pictures/`, by picture sha) for the next job and sends them back in `pack/ocr_cache/`, which
   `contract_check` reads here. Note-match and scene results of a cloud run are not copied into this machine's `.cache/`.
+- A collected cloud pack is copied to `WORK/pictures_cloud_<video>_<commit>/`, where `contract_check` and the review
+  launch read packs.
 - A check that did not look reads `NOT RUN (why)` in `map.md`, never PASS; the cloud verdict fails on it, and on any
   check `map.md` says nothing about. The cloud job also fetches DINOv2 small so `SCENES` has embeddings.
 - Note-match scores still depend on the CPU a little (quantised model): the cloud's scores are the record.
