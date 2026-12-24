@@ -661,11 +661,15 @@ def test_deliver_keeps_an_entry_added_while_it_uploads():
     # a media.json typed wrongly by hand, or one that becomes unreadable while the cut is uploaded: words and nothing uploaded, or words that say it is uploaded and not listed. Never a traceback
     sent = []
     for text in ('', '[]', '7', json.dumps(dict(folder=7, files={})), json.dumps(dict(folder='videos/x/', repo_id=7, files={})), json.dumps(dict(folder='videos/x/', files=[])), json.dumps(dict(folder='videos/x/', files={'previews/full-v4-notes.md': 'a string'}))):
-        (v / 'media.json').write_text(text); rc, lines = deliver.deliver(v, cut, 'full-v4-notes.md', upload=lambda *a: sent.append(a))
+        (v / 'media.json').write_text(text)
+        try: rc, lines = deliver.deliver(v, cut, 'full-v4-notes.md', upload=lambda *a: sent.append(a))
+        except Exception as e: rc, lines = 'RAISED', [f'{type(e).__name__}: {e}']
         assert rc == 2 and lines[0].startswith('deliver: ') and not sent, (text, rc, lines)
 
     def spoil(local, repo, remote): (v / 'media.json').write_text('{half')
-    (v / 'media.json').write_text(json.dumps(dict(folder='videos/x/', files={}))); rc, lines = deliver.deliver(v, cut, 'full-v4-notes.md', upload=spoil)
+    (v / 'media.json').write_text(json.dumps(dict(folder='videos/x/', files={})))
+    try: rc, lines = deliver.deliver(v, cut, 'full-v4-notes.md', upload=spoil)
+    except Exception as e: rc, lines = 'RAISED', [f'{type(e).__name__}: {e}']
     assert rc == 1 and 'is uploaded' in lines[0] and 'NOT listed' in lines[0] and 'run the same command again' in lines[0], (rc, lines)
 
 
@@ -1172,12 +1176,20 @@ def test_the_delivery_check_stops_an_unproven_narration_and_shows_an_opening_s_w
     assert line, out[-1500:]
     with World() as W: follow(line[0], W)      # the line the report prints, followed
     _, out = gate(v, film_, '--render'); assert 'VOICE-FILM' not in out, out[-1500:]
-    # fourth counted round, the same class as a record that names the wrong narration: one that names NONE for a part of a full film, or cannot be read, proves nothing and is a stop in words
-    rec = pathlib.Path(f'{film_}.inputs.json'); whole = json.loads(rec.read_text())
+
+
+def test_a_film_s_record_that_names_no_narration_or_cannot_be_read_is_a_stop_in_words():
+    """fourth counted round, the same class as a record that names the wrong narration: a record that names NONE for a part of a full film, or that cannot be read, proves nothing
+    about the film. The delivery check stops on it, in words."""
+    v, w, h, b = voiced(); (v / 'script.md').write_text('# t\n'); film_ = w / 'hook_v.mp4'; listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    rec = voice_check.write_record(film_, v, 'render', {'hook': h, 'body': b}, w); whole = json.loads(rec.read_text())
     for nr in (None, 'body.wav', {'file': 'body.wav'}, {'file': 'body.wav', 'sha256': 7}, {'sha256': '0' * 64}, {'file': 'body.wav', 'sha256': 'AB' * 32}):
-        said_ = voice_check.film_narration(v, film_, 'body', nr); assert said_ and 'names no body narration with a file name and a sha256' in said_ and said_.endswith('film again'), (nr, said_)
+        try: said_ = voice_check.film_narration(v, film_, 'body', nr)
+        except Exception as e: said_ = f'RAISED {type(e).__name__}: {e}'
+        assert said_ and 'names no body narration with a file name and a sha256' in said_ and said_.endswith('film again'), (nr, said_)
+    assert voice_check.film_narration(v, film_, 'body', whole['narration']['body']) is None      # the whole record: no line
     rec.write_text(json.dumps(dict(whole, narration={'hook': whole['narration']['hook']})))
-    rc, out = gate(v, film_, '--render'); assert rc == 1 and "FAIL VOICE-FILM: the film's record names no body narration" in out and 'Traceback' not in out, out[-1500:]
+    rc, out = gate(v, film_, '--render'); assert rc == 1 and "FAIL VOICE-FILM: the film's record names no body narration" in out and "the film's record names no hook narration" not in out and 'Traceback' not in out, out[-1500:]
     rec.write_text('{half')
     rc, out = gate(v, film_, '--render'); assert rc == 1 and f'FAIL MADE-FROM: {rec.name} cannot be read as the record render_video.py writes' in out and 'Traceback' not in out, out[-1500:]
 
