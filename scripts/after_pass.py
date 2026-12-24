@@ -155,7 +155,17 @@ def check_green(rev, sha):
         said.append((ok, why))
     unknown = any(ok is None for ok, _ in said)
     raise Stop(('cannot tell whether the tests passed: ' if unknown else 'no proof that the tests passed: ') + '; '.join(w for _, w in said)
-               + f'. Run: python3 pipeline/cloud_checks.py suite --commit {git("rev-parse", base)} --shards 2', 2 if unknown else 1)
+               + f'. Run: python3 pipeline/cloud_checks.py suite --commit {git("rev-parse", base)}', 2 if unknown else 1)
+
+
+def check_main_lines():
+    """The push hook refuses a branch that lacks lines main added to an append-only file (main chat, 24 Dec 2026: merge main BEFORE pushing
+    record commits). Asked before anything is written, with the repo's own check."""
+    git('fetch', '-q', 'origin', 'main', timeout=ASK)
+    code = 'import sys; sys.path.insert(0, "tests"); import test_append_only as t; p = t.check(); print(" | ".join(p)); sys.exit(1 if p else 0)'
+    rc, out, err = run([sys.executable, '-c', code], 'the append-only check (tests/test_append_only.py)')
+    if rc == 1 and out.strip(): raise Stop('the push would be refused; merge main into this branch first (git merge origin/main), then run again: ' + out.strip()[:400])
+    if rc: raise Stop('the append-only check could not run: ' + (err or out).strip()[-300:], 2)
 
 
 def generators():
@@ -373,7 +383,8 @@ def main(argv):
     can_record = check_agents(report, branch, rev, not recorded(branch, rev, sha))
     check_green(rev, sha)
     saved = not files and dest.is_file() and any(r['event'] == 'review' and r['sha'] == sha for r in fix_rounds.rows())
-    if not (saved and retro_done(branch, a)):      # something will be committed here: could this caller commit?
+    if not (saved and retro_done(branch, a)):      # something will be committed and pushed here
+        check_main_lines()
         must([sys.executable, 'scripts/agents.py', 'hook-commit'], 'the commit check (agents.py hook-commit): you cannot commit in this work copy (let its builder run this first, or take the lead)')
     gens = generators()
     if a.change and not takes_change: print('  note: this review.py does not take --change yet, so it is not passed on')

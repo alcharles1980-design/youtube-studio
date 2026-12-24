@@ -21,6 +21,10 @@ the script waits up to 45.
 - It names the reviewed commit. If it names more than one commit of the branch, pass `--commit`.
 - No rule id in the text (say it in words). A finding's own name in the first cell of a table, or `<report>:<id>`, is fine.
 
+## Main first
+If main added lines to an append-only file (cost rows, the review log) that the branch lacks, the push hook would refuse the
+record commits. The script says so before writing anything: `git merge origin/main`, then run it again.
+
 ## Proof of green
 It refuses without one of the two proofs, for HEAD (before its own commits) or for the reviewed commit: a passed Hugging Face
 suite on the same tree (`WORK/cloud_checks/checks/<sha>/suite/result.json`), or a green GitHub `validate-agent-team` run on the

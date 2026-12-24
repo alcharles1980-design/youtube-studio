@@ -4,7 +4,7 @@ are the real ones; the generators and the hand-off check are stand-ins."""
 import hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-COPY = ['scripts', 'pipeline/qa', 'ops/fix_areas.yaml', 'learning/retro.schema.json', 'evals/levels.yaml']
+COPY = ['scripts', 'pipeline/qa', 'ops/fix_areas.yaml', 'learning/retro.schema.json', 'evals/levels.yaml', 'tests/test_append_only.py']
 TASK = 'the change under test'
 # once review.py counts rounds per change it requires --change: every run below then states one
 TAKES = '--change' in (ROOT / 'scripts/review.py').read_text()
@@ -384,6 +384,21 @@ def test_a_forged_commit_note_does_not_carry_code(b):
 def test_damaged_log(b):
     put(b.work / 'ops/fix_rounds.csv', 'nonsense\n'); b.save('bad'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
     refused(b, lambda: b.run(), 'wrong header', code=2)
+
+
+def test_main_has_new_log_lines(b):
+    main = b.td / 'main'; b.g('worktree', 'add', '-q', main, 'main')
+    put(main / 'sessions/costs.csv', 'a new cost row\n'); b.g('add', '-A', cwd=main); b.g('commit', '-qm', 'main spends', cwd=main); b.g('push', '-q', 'origin', 'main', cwd=main)
+    b.g('update-ref', 'refs/remotes/origin/main', b.g('rev-parse', 'feat/x~1'))      # a stale local copy must not hide it
+    b.report()
+    refused(b, lambda: b.run(), 'merge main into this branch first')
+    b.g('merge', '-q', '--no-edit', 'origin/main'); b.g('push', '-q', 'origin', 'feat/x')
+    ready(b, b.run())      # the proof is the reviewed commit's: merging main asks for no new one
+
+
+def test_the_append_only_check_cannot_run(b):
+    b.push_change('tests/test_append_only.py', 'import nothing_here\n')
+    refused(b, lambda: b.run(), 'could not run', code=2)
 
 
 # ---- stopped or killed part-way, then run again ----
