@@ -61,3 +61,4 @@ date,area,event,real,findings,source,sha
 2026-12-24,status,review,0,,docs/reviews/status.review.md,152de2a14503df86554419728408c624aa713fa8865bd01f240d452830fcc492
 2026-12-24,status,redesign,,,docs/redesign/status.md,f2c09506330d90d5f0de46d5ebd5859fda8dc8c27e7fe964017d318109682d7a
 2026-12-24,status,review,0,,docs/reviews/stall_review4_delta.md,5ab6aef4a748ed6c9e6f6a592096bf3b720f51a0d814ce55ac010cde01483360
+2026-12-24,review-learning,review,1,L5-1,docs/reviews/ledger_review5.md,36b8bfe5410aa4aae7e46a360444633dc2e067ebb110f3833c9766c35c946477
