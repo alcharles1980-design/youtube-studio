@@ -2,7 +2,7 @@
 
 On 23 Dec 2026 main's run 51355104380 had one test shard hang for 35 minutes in `repo_ci: setup` (apt/pip) with no
 output; GitHub's default limit is 6 hours. Measured slowest successful jobs (GitHub jobs API, 13 runs): static 31 s,
-hooks 6.3 min, shards 9.5 min, test 11 s; other workflows under 2 min. ship.sh waits SHIP_TIMEOUT (1800 s) for the run,
+hooks 6.3 min, shards 11.0 min, test 11 s; other workflows under 2 min. ship.sh waits SHIP_TIMEOUT (1800 s) for the run,
 so the validate jobs must end well inside that: a hang then turns the required check red instead of running ship out of time.
 """
 import glob
@@ -38,9 +38,9 @@ if not m or int(m.group(1)) < (VALIDATE_CAP + 5) * 60:
     bad.append(f'scripts/ship.sh: SHIP_TIMEOUT default {m and m.group(1)} s is not above the validate job cap ({VALIDATE_CAP} min) plus 5 min')
 
 # the apt part of ci_setup bounds itself: its wall-clock limits (each apt-get try) add up to at most SETUP_APT_MAX s, and that
-# plus the slowest measured shard tests (9.5 min, 23 Dec 2026) plus 2 min fits the shard job's limit; the workflow step sets no
+# plus the slowest measured shard tests (11.0 min: run 51475772306 shard 5, 661 s, 23 Dec 2026) plus 2 min fits the shard job's limit; the workflow step sets no
 # extra env (pipeline/cloud_checks.py ci_plan accepts only SHARD there; review ciapt_review2 B1)
-SETUP_APT_MAX, SLOWEST_SHARD_TESTS_MIN = 600, 10.5      # 120 s for the cached packages, then 480 s to download if they did not install
+SETUP_APT_MAX, SLOWEST_SHARD_TESTS_MIN = 600, 11.1      # 120 s for the cached packages, then 480 s to download if they did not install
 setup = subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'adapter.py'), 'get', 'ci_setup'], cwd=ROOT, capture_output=True, text=True).stdout
 limits = [int(x) for x in re.findall(r'timeout(?:\s+--?[\w-]+(?:\s+\d+)?)*?\s+(\d+)\s+sudo (?:apt-get|dpkg -i)', setup)]
 if len(limits) != setup.count('apt-get') + setup.count('dpkg -i') or not limits:
@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory() as d:
     if p.returncode or 'PIP-RAN' not in p.stdout or p.stdout.count('update') < 1 or not re.search(r'install -y -q .*ffmpeg jq', p.stdout):
         bad.append(f'ci_setup: a hung first apt-get update was not cut and retried (rc {p.returncode}; out {p.stdout[-300:]!r}; err {p.stderr[-200:]!r})')
 
-# behaviour (aptcache_review1 P1): the first install fails AND `dpkg --configure -a` fails: the second install must still run
+# behaviour (first finding of the apt-cache review, round 1): the first install fails AND `dpkg --configure -a` fails: the second install must still run
 with tempfile.TemporaryDirectory() as d:
     stub = os.path.join(d, 'bin'); os.makedirs(stub); st = os.path.join(d, 'tried')
     open(os.path.join(stub, 'sudo'), 'w').write('#!/bin/bash\nexec "$@"\n')
