@@ -894,6 +894,9 @@ def remedy_case(c, v, w, h, b):
     if c == 'film, video folder': listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': 'the body'}); return film({'hook': h, 'body': b}), [b]
     if c == 'film, run folder': listed_as(v, {}); h2, b2 = move(h, run), move(b, run); return film({'hook': h2, 'body': b2}), [h2, b2]
     if c == 'film, run folder, other bytes listed': listed_as(v, good); b.unlink(); b2 = other(run / 'body.wav'); return film({'hook': h, 'body': b2}), [b2]
+    if c == "film, the video folder's other body moved away as the line says":
+        listed_as(v, good); b2 = other(run / 'body.wav'); other(b, 3.1); ask = film({'hook': h, 'body': b2})
+        assert 'move that one away and run this check again' in ask()[0]; b.unlink(); return ask, [b2]
     if c == 'film, fetched copy': listed_as(v, strings); h2, b2 = move(h, got), move(b, got); return film({'hook': h2, 'body': b2}), [h2, b2]
     # ---- no command can help: words only
     if c == 'words: film, the video folder holds a third body': listed_as(v, good); b2 = other(run / 'body.wav'); other(b, 3.1); return film({'hook': h, 'body': b2}), None
@@ -908,7 +911,7 @@ def remedy_case(c, v, w, h, b):
 REMEDY_CASES = ['video folder, plain strings', 'video folder, no sha256', 'video folder, an empty sha256 and a broken one', 'first voice', 'other bytes than listed', 'run folder', 'fetched copy',
                 'mix listed nowhere beside the listed plain hook', 'a mix not listed, its plain hook not listed either', 'unnamed mix, a plain string', 'unnamed mix, everything a plain string', 'unnamed mix, empty sha256',
                 'unnamed mix in a run folder', 'mix with a sum, plain hook a plain string', 'old mix passed over, the new one is listed by its line', 'note after the tail job, run folder',
-                'film, video folder', 'film, run folder', 'film, run folder, other bytes listed', 'film, fetched copy',
+                'film, video folder', 'film, run folder', 'film, run folder, other bytes listed', 'film, fetched copy', "film, the video folder's other body moved away as the line says",
                 'words: film, the video folder holds a third body', 'words: film, its file is on this machine no more', 'words: unnamed mix that is not here', 'words: mix with a sum, plain hook a string and not here',
                 'words: mix listed, no plain-hook entry, only the hook here', 'words: mix listed, plain hook with an empty sha256']
 

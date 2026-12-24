@@ -118,7 +118,7 @@ def film_narration(video, film, part, nr):
         places = [own, work / 'voice' / name, *sorted(work.glob(f'hf/**/voice/{name}')), *sorted(video.glob(f'hf/**/voice/{name}'))]
         held = next((f for f in places if f.is_file() and sha256(f) == want), None)
         if held is None: return f'{head}: no file with those bytes is on this machine, so nothing can list them: film again with the listed narration'
-        if own.is_file() and sha256(own) != want: return f'{head}: film again ({own} is another file than the one in the film)'
+        if own.is_file() and sha256(own) != want: return f"{head}: film again ({own} is another file than the one in the film; if the film's file is the right one, move that one away and run this check again: the line then names the command)"
         return f"{head}: film again with the listed narration, or, if the film's file is the right one: " + remedy(video, [held], 'list it')
     except SystemExit as e: return f'{head}: {e}'
 
