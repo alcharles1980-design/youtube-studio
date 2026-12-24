@@ -3,7 +3,7 @@ Albert, 23 Dec 2026 22:09 ET: "failed review rounds should be per change instead
 A change is one piece of work; the scenarios below are the ways one could try to shed its count: another branch name, a branch cut from it, a cherry-pick onto a fresh branch, another name on
 the report, no name, the same finding ids, a hand edit of the change column. Mutation check: each link removed from a copy must make a scenario fail.
 Run: python3 tests/test_fix_rounds_changes.py"""
-import pathlib, sys
+import pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from test_fix_rounds import HEAD, ROOT, SCRIPT, Repo, report
 
@@ -224,8 +224,39 @@ def cannot_look_refuses(script):
     finally: r.close()
 
 
+def frozen_change_anywhere(script):
+    r = Repo(script)
+    try:
+        patch(r); reviews(r, 'aaa', 6)
+        start(r, 'side', 'work'); patch(r, 'pipeline/elsewhere.py', 'def outside_every_area(value):\n    return value\n'); refused(r, 'a file outside every area'); assert 'pipeline/elsewhere.py' in r.check()[1], 'the outside file itself is named: ' + r.check()[1]
+        start(r, 'notes', 'work'); patch(r, 'memory/MEMORY.md', 'a lesson written down while the change is frozen\n')
+        rc, out = r.check(); assert 'memory/MEMORY.md' not in out, 'record keeping is not a patch: ' + out
+    finally: r.close()
+
+
+def union_merge_order(script):
+    """The fast-merge branch makes the log merge=union: merging main into a branch then puts the branch's rows BEFORE main's. Another change's redesign must not reset ours."""
+    r = Repo(script)
+    try:
+        (r.d / '.gitattributes').write_text('ops/fix_rounds.csv merge=union\n'); r.g('add', '-A'); r.g('commit', '-qm', 'attrs'); base = r.g('rev-parse', 'HEAD')
+        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'work')
+        start(r, 'mine', base); patch(r); reviews(r, 'aaa', 6)
+        start(r, 'theirs', base); patch(r, 'a/y.py', 'def another_thing(value):\n    return value - 1  # unrelated work\n'); reviews(r, 'bbb', 6)
+        red = r.d / 'docs/redesign'; red.mkdir(parents=True); (red / 'alpha.md').write_text('new design'); sha = r.fr('spec-sha', 'alpha')[1].strip()
+        (red / 'alpha.review.md').write_text(f'REAL findings: 0\nReviewer: fresh\nSpec sha256: {sha}\nRedesign verdict: APPROVE\n')
+        rc, out = r.run('review.py', 'save', 'code', str(red / 'alpha.review.md'), '--area', 'alpha'); assert rc == 0, out
+        rc, out = r.fr('redesign', 'alpha'); assert rc == 0 and 'thawed for bbb' in out, out
+        r.g('add', '-A'); r.g('commit', '-qm', 'redesign of bbb')
+        r.g('switch', '-q', 'main'); r.g('merge', '-q', '--ff-only', 'theirs'); r.g('switch', '-q', 'mine'); r.g('merge', '-q', '-m', 'merge main', 'main')
+        rows = (r.d / 'ops/fix_rounds.csv').read_text().splitlines()
+        assert ',aaa,' in rows[1] and ',redesign,' in rows[-1], 'union order: ours first, main\'s redesign last: ' + str(rows)
+        out = status(r); assert 'aaa (alpha): 5 of 5 failed fix rounds  FROZEN' in out and 'bbb (alpha): 0 of 5' in out, out
+        rc, out = r.check('main'); assert rc == 1 and 'change aaa is FROZEN' in out and 'append-only' in out, 'and the reordered log itself is refused: ' + out
+    finally: r.close()
+
+
 SCENARIOS = [two_changes_one_area, the_limit, renamed_and_copied_branches, report_under_another_name, partial_copy_then_new_name, same_report_saved_again, the_names_join,
-             trailers_tie_the_commit, two_changes_same_ids, no_change_named, change_column_edited, old_rows_and_append_only, redesign_keeps_it_going, cannot_look_refuses]
+             trailers_tie_the_commit, two_changes_same_ids, no_change_named, change_column_edited, old_rows_and_append_only, redesign_keeps_it_going, cannot_look_refuses, frozen_change_anywhere, union_merge_order]
 # name -> (the line in the script, what breaks it, the scenario that must then fail)
 MUTATIONS = {
     'counted per area': ("return r.get('change') or key_of(r['source'])", "return r['area']", two_changes_one_area),
@@ -239,6 +270,8 @@ MUTATIONS = {
     'trailers not read': ("or pathlib.PurePosixPath(r['source']).stem in stems)}", ")}", trailers_tie_the_commit),
     'change column not checked': ("if r['change'] not in {change_of(x) for x in counted[:k]", "if False and r['change'] not in {change_of(x) for x in counted[:k]", change_column_edited),
     'damaged record elsewhere skipped': ('if any(k in text for k in mine | shas): raise', 'if False: raise', cannot_look_refuses),
+    'only the areas are frozen': ("why = ', '.join([f for f in files if f and not f.startswith(RECORDS)][:3])", "why = ', '.join([f for f in files if f.startswith(('a/', 'c/'))][:3])", frozen_change_anywhere),
+    'a redesign resets the whole area': ("if g in named if named else r['area'] in t['areas']:", "if r['area'] in t['areas']:", union_merge_order),
     'any file name accepted': ("if not m: raise Bad(", "if not m: m = re.match('(.*)', src.stem)\n        if False: raise Bad(", no_change_named),
 }
 
@@ -257,6 +290,33 @@ def test_the_change_column_is_checked(): change_column_edited(SCRIPT)
 def test_old_rows_and_append_only(): old_rows_and_append_only(SCRIPT)
 def test_redesign_then_carry_on(): redesign_keeps_it_going(SCRIPT)
 def test_cannot_look_refuses(): cannot_look_refuses(SCRIPT)
+def test_a_frozen_change_takes_no_patch_anywhere(): frozen_change_anywhere(SCRIPT)
+def test_union_merge_order(): union_merge_order(SCRIPT)
+
+
+# Where a stated limit must equal LIMIT: everything a tool prints or an agent is handed as the rule NOW. Deliberately not scanned, because they are append-only history
+# that keeps the old words with a dated note after them: channel/RULES.md (the old R21a line, then the 23 Dec line), channel/PILOT_LESSONS.md, memory/DECISIONS.md,
+# evals/INBOX.md, docs/QUALITY_SYSTEM.md (I1 and the table row, then the 23 Dec note), docs/reviews/, learning/, sessions/.
+NOW = ('scripts/*.sh', 'scripts/*.py', '.githooks/*', 'channel/CURRENT_RULES.md', '.claude/agents/*.md', 'AGENTS.md')
+NUMBERS = dict(one=1, two=2, three=3, four=4, five=5, six=6, seven=7)
+STATED = re.compile(r'\b(\d+|' + '|'.join(NUMBERS) + r')[- ](?:failed[- ](?:fix[- ])?rounds?|fix[- ]rounds?|round[- ]rule|rounds?, then (?:a )?redesign)', re.I)
+
+
+def other_limits(text, limit=5):
+    return [m.group(0) for m in STATED.finditer(text) if NUMBERS.get(m.group(1).lower(), int(m.group(1)) if m.group(1).isdigit() else 0) != limit]
+
+
+def test_no_message_states_another_limit():
+    for stale in ('the two-round rule', 'two failed fix rounds freeze', 'the two-failed-fix-rounds rule', 'after 2 failed rounds', '4 fix rounds', 'Three rounds, then redesign'):
+        assert other_limits(stale), 'the sweep misses: ' + stale
+    assert not other_limits('5 failed fix rounds; five failed fix rounds; 3 of 5 failed fix rounds')
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import fix_rounds as fr
+    files = [f for g in NOW for f in ROOT.glob(g) if f.is_file()]
+    assert len(files) > 50, len(files)
+    bad = [f'{f.relative_to(ROOT)}: "{m}"' for f in files for m in other_limits(f.read_text(errors='replace'), fr.LIMIT)]
+    assert not bad, f'states a fix-round limit other than {fr.LIMIT}: {bad}'
+    assert f'R21a now: {fr.LIMIT} failed fix rounds' in (ROOT / 'channel/CURRENT_RULES.md').read_text(), 'the current rules view shows the rule as it is now'
 
 
 def test_the_real_log_reads_by_change():

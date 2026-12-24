@@ -29,7 +29,7 @@ Rules: 354. Left out on purpose: 11. Could not place: 8.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 99 rules)
+(key `script`; 100 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -129,6 +129,7 @@ Rules: 354. Left out on purpose: 11. Could not place: 8.
 - Worked example with real numbers, or two people ... -> CL:[Body]
 - Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - Row 69: it says .claude/hooks/user-prompt-submit.sh logs corrections. The ... -> PL:[Corrections added 14]
+- R21a now: 5 failed fix rounds of one ... -> RU:[R21 Quality system]
 
 ## 4. Script cold review (gate 4)
 (key `cold-review`; 14 rules)
@@ -231,7 +232,7 @@ Rules: 354. Left out on purpose: 11. Could not place: 8.
 - step 8b, before row 10. -> PP:[Phase 3. Pictures]
 
 ## 7. Voice (gate 8)
-(key `voice`; 22 rules)
+(key `voice`; 21 rules)
 - **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
 - **V1** Years read as plain ... -> say.py (done) [test_fix_rounds_changes] -> SF:V1 +1
 - **V2** Names and abbreviations misread -> PRON list in ... [test_r18_clips_check] -> SF:V2
@@ -253,7 +254,6 @@ Rules: 354. Left out on purpose: 11. Could not place: 8.
 - **PL73** Voice tools failed on the first real ... [test_pipeline_voice_tools] -> PL:PL73 +1
 - **PL79** The body listen-back of 16 Dec 2026 ... [contract_check] -> PL:PL79 +1
 - No music until Albert picks a licensed track ... -> CL:[Look and sound]
-- R21a now counts failed fix rounds per change ... -> RU:[R21 Quality system]
 
 ## 8. Opening test (gate 9)
 (key `opening-test`; 7 rules)

@@ -82,8 +82,8 @@ def frozen_rules(script):
     r = Repo(script)
     try:
         r.freeze()
-        r.commit('b/y', 'beta'); rc, out = r.check(); assert rc == 0, 'only the areas the change was reviewed in are frozen: ' + out
-        r.commit('c/z', 'patch\n'); assert r.check()[0] == 1
+        r.commit('b/y', 'beta'); rc, out = r.check(); assert rc == 1 and 'FROZEN' in out, 'a frozen change takes no patch outside its areas either: ' + out
+        r.g('reset', '-q', '--hard', 'HEAD~1'); r.commit('c/z', 'patch\n'); assert r.check()[0] == 1
         r.g('reset', '-q', '--hard', 'HEAD~1'); r.commit('ops/fix_areas.yaml', 'alpha: [a/*]\nbeta: [b/*]\n'); r.commit('c/z', 'sneak'); rc, out = r.check(); assert rc == 1 and 'narrowed' in out, 'narrowing a frozen area is refused: ' + out
         r.g('reset', '-q', '--hard', 'HEAD~2'); (r.d / 'ops/fix_rounds.csv').write_text(HEAD); r.g('commit', '-qam', 'wipe'); rc, out = r.check(r.base2); assert rc == 1 and 'append-only' in out, out
     finally: r.close()

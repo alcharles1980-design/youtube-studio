@@ -20,7 +20,7 @@ import clock      # Albert's day
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOG, AREAS, REDESIGN, REVIEWS = 'ops/fix_rounds.csv', 'ops/fix_areas.yaml', 'docs/redesign', 'docs/reviews'
 COLS = ['date', 'area', 'event', 'real', 'findings', 'source', 'sha']
-NEW = ['change', 'patches']      # two more fields on review rows written since 23 Dec 2026. The header line stays COLS: the log is append-only, so a row is 7 or 9 wide
+NEW = ['change', 'patches']      # two more fields on rows written since 23 Dec 2026. The header line stays COLS: the log is append-only, so a row is 7 or 9 wide
 # Albert, 23 Dec 2026 22:09 ET: "Okay, failed review rounds should be per change instead, and take that up to 4 or 5, but I want you to obviously fix everything and keep fixing them
 # until they're done." The main chat chose 5 and told him so; if he says 4, this is the one line.
 LIMIT = 5      # failed fix rounds of one change
@@ -94,7 +94,8 @@ def groups(rs):
 
 
 def tally(rs):
-    """rows in log order -> {change: {'rounds': int, 'areas': set, 'frozen': bool}}. A redesign or thaw of an area starts the count again for every change reviewed in that area before it."""
+    """rows in log order -> {change: {'rounds': int, 'areas': set, 'frozen': bool}}. A redesign or thaw row starts the count again for the changes it names, so where a merge puts another
+    change's redesign in the file does not matter. A row with no name (written before 23 Dec 2026) does so for every change reviewed in its area before it."""
     names = groups(rs); out = {}; seen = {}
     for r in rs:
         if r['event'] == 'review':
@@ -103,8 +104,9 @@ def tally(rs):
                 t['rounds'] += 1 if seen.get(g) else 0; seen[g] = True
             elif t['rounds'] < LIMIT: t['rounds'], seen[g] = 0, False      # a clean review ends the loop, but never thaws a frozen change
         else:
+            named = {names.get(c, c) for c in r.get('change', '').split(';') if c}
             for g, t in out.items():
-                if r['area'] in t['areas']: t['rounds'], seen[g] = 0, False
+                if g in named if named else r['area'] in t['areas']: t['rounds'], seen[g] = 0, False
     for t in out.values(): t['frozen'] = t['rounds'] >= LIMIT
     return out
 
@@ -316,12 +318,21 @@ def redesign_problem(area, sha, rs):
     if not any(r['event'] == 'review' and r['area'] == area and r['sha'] == have for r in rs): return f'the approval was not saved through the tool: python3 scripts/review.py save code {REDESIGN}/{area}.review.md --area {area}'
 
 
+def freed(area, rs):
+    """The changes a redesign or thaw of `area` made here is for: those this branch carries with a review in the area, else the frozen ones reviewed there. Written on the row."""
+    base = my_base(); counted, carried, _ = branch(base, rs, log_at(base) or []); t = tally(counted)
+    out = sorted(c for c in carried if area in t[c]['areas']) or sorted(c for c, v in t.items() if v['frozen'] and area in v['areas'])
+    if not out: raise Bad(f'no change on this branch was reviewed in {area} and none there is frozen: run it on the frozen change\'s own branch')
+    return ';'.join(out)
+
+
 def redesign(area):
     sha = spec_sha(area); rs = rows(); why = redesign_problem(area, sha, rs)
     if why: raise Bad(why)
     if any(r['event'] == 'redesign' and r['area'] == area and r['sha'] == sha for r in rs): raise Bad('this spec already thawed the area once: a new freeze needs a new spec')
-    append(date=clock.today().isoformat(), area=area, event='redesign', source=f'{REDESIGN}/{area}.md', sha=sha)
-    print(f'redesign logged: {area} thawed')
+    change = freed(area, rs)
+    append(date=clock.today().isoformat(), area=area, event='redesign', source=f'{REDESIGN}/{area}.md', sha=sha, change=change)
+    print(f'redesign logged: {area} thawed for {change.replace(";", ", ")}')
 
 
 def albert_words(area):
@@ -339,8 +350,9 @@ def thaw(area):
     used = {r['sha'] for r in rows() if r['event'] == 'thaw'}
     fresh = [h for h in albert_words(area) if h not in used]
     if not fresh: raise Bad(f'no unused recorded word of Albert\'s thaws {area}: python3 scripts/approve.py record --thaw {area} --words "<his new words, naming the area>" --source "<where and when>"')
-    append(date=clock.today().isoformat(), area=area, event='thaw', source='memory/APPROVALS.md', sha=fresh[0])
-    print(f'thaw logged: {area} thawed on Albert\'s word')
+    change = freed(area, rows())
+    append(date=clock.today().isoformat(), area=area, event='thaw', source='memory/APPROVALS.md', sha=fresh[0], change=change)
+    print(f'thaw logged: {area} thawed for {change.replace(";", ", ")} on Albert\'s word')
 
 
 def trailers(sha, key):
@@ -390,15 +402,13 @@ def check(base):
         merge = len(git('rev-list', '--parents', '-n', '1', sha).split()) > 2
         files = [] if merge else git('diff-tree', '--root', '--no-commit-id', '--name-only', '--no-renames', '-r', sha).split('\n')
         for ch in cold:
-            mine = [r for r in counted if r['event'] == 'review' and names[change_of(r)] == ch]
+            mine = {pathlib.PurePosixPath(r['source']).stem for r in counted if r['event'] == 'review' and names[change_of(r)] == ch}
             areas_ = t[ch]['areas']
             for a in areas_ - set(ar): bad.append(f'area {a} is frozen but gone from {AREAS}')
-            globs = [g for a in areas_ for g in ar.get(a) or []]
-            hit = [f for f in files if f and not f.startswith(REDESIGN + '/') and any(fnmatch.fnmatch(f, g) for g in globs)]
-            why = ', '.join(hit[:3])
+            # a frozen change takes no more patches anywhere, not only inside its reviewed areas; record keeping and the redesign documents go on
+            why = ', '.join([f for f in files if f and not f.startswith(RECORDS)][:3])
             if not why and set(said) & areas_: why = 'Area: ' + sorted(set(said) & areas_)[0]
-            if not why and {re.split('[:#]', i)[0] for i in fixes} & {pathlib.PurePosixPath(r['source']).stem for r in mine}: why = 'its "Fixes:" trailer names a review of this change'
-            if not why and not merge and patches(sha) & set().union(*map(patches_of, mine)): why = 'a patch this change already had reviewed'
+            if not why and {re.split('[:#]', i)[0] for i in fixes} & mine: why = 'its "Fixes:" trailer names a review of this change'
             if why:
                 bad.append(f'change {ch} is FROZEN after {LIMIT} failed fix rounds, and commit {short} patches it ({why}). {how_to_go_on(areas_)}')
     return list(dict.fromkeys(bad))
