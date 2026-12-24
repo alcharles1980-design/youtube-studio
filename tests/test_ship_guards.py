@@ -70,6 +70,10 @@ branch('g/staged'); b.put('other.py', 'o = "half done"\n'); b.g('add', 'other.py
 stops('uncommitted work: the ship stops', 'uncommitted changes', *NOREV)
 check('and it committed none of it: the branch has not moved', b.g('rev-parse', 'HEAD') == head and b.g('diff', '--cached', '--name-only') == 'other.py', b.g('log', '--oneline', '-3'))
 
+branch('g/preflight')
+r = sh(b.w, 'bash', 'scripts/ship.sh', '--preflight', *NOREV, GH='false', SHIP_REPO='o/r', SHIP_MIN_FREE_GB='0', SHIP_NO_RETRO_CHECK='1', SHIP_SESSION_CMD='false')
+check('a full preflight with a failure ends in failure', r.returncode == 1 and 'PREFLIGHT FAILED' in r.stderr, f'rc={r.returncode} {r.stdout[-300:]} {r.stderr[-500:]}')
+
 b.close()
 print(f'\n{len(fails)} failed: {fails}' if fails else '\nship guards ok')
 sys.exit(1 if fails else 0)
