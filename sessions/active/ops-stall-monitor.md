@@ -36,3 +36,4 @@ Next step: review ops/stall-monitor, then: bash scripts/ship.sh "stall monitor: 
 - D-3: the advised `paidjob.py reconcile` does nothing for actual_written "false".
 - D-4: the monitor says a damaged paid record is kept, `paidjob.py status` says delete the file.
 - D-5: a live step whose boot id was recorded as the word unknown is said to have DIED.
+- Builder, at ship prep: `engine.py board` prints the stall line after its own result, so `| head -1` raises BrokenPipeError and `| tail -1` shows the stall line instead of the result.
