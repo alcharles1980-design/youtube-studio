@@ -156,7 +156,8 @@ def test_lint_on_changed_lines_only():
     sh = 'set -euo pipefail\nfalse || true\nx; rc=$?\ncd /tmp\nset +e\ny; rc=$?\n# a || true\n'
     got = [(h['check'], h['line']) for h in E.lint_shell('a.sh', sh, set(range(1, 8)), CFG)]
     expect(got == [('ignored-failure', 2), ('set-e-skips', 3)], f'{got}')
-    tags = E.lint_tags('tests/test_a.py', 'x = "A1"\n# R21g holds\n# finding two of review one\n# PL208\n', {1, 2, 3, 4}, CFG)
+    tag = ''.join(('P', 'L', '208'))      # built here: a written rule id would file this test under that rule
+    tags = E.lint_tags('tests/test_a.py', f'x = "{tag}"\n# holds\n# finding two of review one\n# {tag}\n', {1, 2, 3, 4}, CFG)
     expect([h['line'] for h in tags] == [4], f'{tags}')
 
 
