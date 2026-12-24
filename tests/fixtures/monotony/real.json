@@ -1,0 +1,169 @@
+{
+ "spacex_v4": {
+  "measured": "2026-12-23, voice/body.wav from the media dataset",
+  "wav_sha256": "2e194bc1b87173bb9670d53a78c813c16b6fd35cb7d2a0d7f1ca7dbdbc0c717e",
+  "sentences_sha16": "3ce7d48e2ffcafc7",
+  "metrics": {
+   "sentences": 157,
+   "pitch_level_sd_st": 1.354,
+   "pitch_level_p10_p90_st": 3.083,
+   "pitch_step_median_st": 1.19,
+   "rate_cv": 0.094,
+   "loudness_sd_db": 0.405,
+   "long_pause_share": 0.084,
+   "pause_median_s": 0.32,
+   "pitch_windows_lively_share": 1.0,
+   "flat_runs": 3
+  },
+  "stretches": [
+   {
+    "t0": 41.4,
+    "t1": 67.8,
+    "sentences": [
+     7,
+     10
+    ],
+    "pitch_range_st": 0.9,
+    "rate_cv": 0.03,
+    "starts": "In August 2002, SpaceX told the SEC, the US markets regulator, that it was raising money p"
+   },
+   {
+    "t0": 501.1,
+    "t1": 532.4,
+    "sentences": [
+     78,
+     82
+    ],
+    "pitch_range_st": 1.05,
+    "rate_cv": 0.031,
+    "starts": "If it ran its full course, that would be about 15 billion dollars a year."
+   },
+   {
+    "t0": 710.8,
+    "t1": 742.6,
+    "sentences": [
+     114,
+     118
+    ],
+    "pitch_range_st": 0.78,
+    "rate_cv": 0.037,
+    "starts": "SpaceX reported 1.7 gigawatts of computing capacity by the end of September 2026, up from "
+   }
+  ]
+ },
+ "buffett_v6": {
+  "measured": "2026-12-23, voice/body.wav from the media dataset",
+  "wav_sha256": "15c14ba9fd818578dac1b6d7dae8f3a2b900406b7198c2b8a72e63b5494eedd7",
+  "sentences_sha16": "7298747769ff575c",
+  "metrics": {
+   "sentences": 163,
+   "pitch_level_sd_st": 1.028,
+   "pitch_level_p10_p90_st": 2.439,
+   "pitch_step_median_st": 0.865,
+   "rate_cv": 0.122,
+   "loudness_sd_db": 0.428,
+   "long_pause_share": 0.101,
+   "pause_median_s": 0.4,
+   "pitch_windows_lively_share": 0.979,
+   "flat_runs": 3
+  },
+  "stretches": [
+   {
+    "t0": 308.4,
+    "t1": 337.5,
+    "sentences": [
+     59,
+     63
+    ],
+    "pitch_range_st": 1.28,
+    "rate_cv": 0.045,
+    "starts": "But when the written offer arrived, it was 11 dollars and three eighths, an eighth of a do"
+   },
+   {
+    "t0": 834.1,
+    "t1": 865.4,
+    "sentences": [
+     146,
+     150
+    ],
+    "pitch_range_st": 1.52,
+    "rate_cv": 0.03,
+    "starts": "The float took almost 60 years to grow from about 20 million dollars to 176 billion, and n"
+   },
+   {
+    "t0": 925.4,
+    "t1": 947.6,
+    "sentences": [
+     162,
+     165
+    ],
+    "pitch_range_st": 1.15,
+    "rate_cv": 0.023,
+    "starts": "He also warned that rivals cutting their prices could carry that pressure into 2026."
+   }
+  ]
+ },
+ "nvidia_v2": {
+  "measured": "2026-12-23, voice/body.wav from the media dataset",
+  "wav_sha256": "7e67990aec09f9dd0115a1f621bb5774266ee28235b06c1a3d8eb0c07eedddb3",
+  "sentences_sha16": "93ef050f070eef68",
+  "metrics": {
+   "sentences": 112,
+   "pitch_level_sd_st": 1.106,
+   "pitch_level_p10_p90_st": 2.485,
+   "pitch_step_median_st": 1.01,
+   "rate_cv": 0.094,
+   "loudness_sd_db": 0.363,
+   "long_pause_share": 0.118,
+   "pause_median_s": 0.66,
+   "pitch_windows_lively_share": 1.0,
+   "flat_runs": 4
+  },
+  "stretches": [
+   {
+    "t0": 28.1,
+    "t1": 57.0,
+    "sentences": [
+     6,
+     10
+    ],
+    "pitch_range_st": 1.63,
+    "rate_cv": 0.058,
+    "starts": "Huang lived nearby, with his wife and children."
+   },
+   {
+    "t0": 235.2,
+    "t1": 263.8,
+    "sentences": [
+     37,
+     40
+    ],
+    "pitch_range_st": 1.06,
+    "rate_cv": 0.036,
+    "starts": "Those figures cover all of the company's research, not CUDA alone, and in two of those yea"
+   },
+   {
+    "t0": 370.8,
+    "t1": 392.4,
+    "sentences": [
+     56,
+     59
+    ],
+    "pitch_range_st": 1.16,
+    "rate_cv": 0.051,
+    "starts": "Meeting that demand, he said, would take designs that connect vast numbers of fast compute"
+   },
+   {
+    "t0": 679.7,
+    "t1": 706.0,
+    "sentences": [
+     101,
+     104
+    ],
+    "pitch_range_st": 1.07,
+    "rate_cv": 0.031,
+    "starts": "Then, on the 22nd, the board voted unanimously to reinstate him."
+   }
+  ]
+ }
+}

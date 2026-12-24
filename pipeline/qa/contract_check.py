@@ -854,6 +854,13 @@ def check_listen_body(v, add):
         else: add('PASS', f'LISTEN-BODY: {f.name} is saved and stamped with the current body timings' + (f'; {len(done)} FORM? line(s) answered by ear in audits/ ({", ".join(done)})' if done else ''))
 
 
+def check_monotony(v, add):
+    """MONOTONY (Albert, 22 Dec 2026 22:49 ET: "The tonality is too monotonous"): after the listen-back the body is measured again and its
+    saved report checked. Not measured = FAIL; flat = WARN (a report, not a pass line). All judging: pipeline/qa/monotony_gate.py check_saved."""
+    import monotony_gate
+    add(*monotony_gate.check_saved(v))
+
+
 def check_timings(v, add):
     lines, f = load_lines(v), v / 'voice/sentences.json'
     if lines is None or not f.exists(): add('WARN', 'TIMINGS: no voice/sentences.json yet (gate 8)'); return
@@ -1049,6 +1056,8 @@ def render_gate(folder, for_review='', draft=False):
     hard = [m for m in fails if m.startswith(REFUSE_ALWAYS)]
     soft = [m for m in fails if m.startswith(REFUSE_UNLESS_ALBERT)]
     out = [f'FAIL  {m[:300]}' for m in fails]
+    flat = [m for m in fails if m.startswith('MONOTONY')]
+    if flat: return True, out + [f'RENDER GATE: refused: {len(flat)} MONOTONY FAIL (above): measure the body and save the report in audits/ first.'], ''
     if hard: return True, out + [f'RENDER GATE: refused: {len(hard)} LISTEN-BODY FAIL (above). Save the body listen-back in audits/ first (listen_check.py, then --close); there is no override.'], ''
     why = (for_review or '').strip()
     if soft and len(why) < 15: return True, out + [f'RENDER GATE: refused: {len(soft)} decision / review FAIL (above). Get his word or the fresh review first; or film for HIS review only with --for-albert-review "<reason, 15+ characters>".'], ''
@@ -1149,7 +1158,7 @@ def main(folder, stage='render', as_json=False):
         check_claims(v, spoken, add, stage); check_text_evidence(v, add); check_first_claims(v, spoken, add, stage); check_value(v, add, stage); check_names(v, spoken, add); check_fix_quotes(v, add)
         check_reviewed(v, add, stage)
         if stage in ('voice', 'render', 'upload'): check_lines(v, spoken, add); check_dates(v, add); check_gate4(v, add); check_cold_viewer(v, add, stage); check_sensitive_soon(v, add); check_hook_numbers(v, raw, add)
-        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
+        if stage in ('render', 'upload'): check_pictures(v, spoken, raw, add); check_note_screen(v, add); check_info(v, add); check_script_accepted(v, add); check_frame_variety(v, add); check_r18(v, add, stage); check_r19(v, add, stage); check_pace_overlap(v, add); check_media_listed(v, add); check_timings(v, add); check_listen_body(v, add); check_monotony(v, add); check_plan_holds(v, add); check_borders(v, add); check_picture_content(v, add); check_pictures_review(v, add); check_rounds(v, add, ('pictures',))
         if stage == 'upload': check_fresh(v, add)
     if stage == 'upload':        # on upload day a missing part is not "not yet": it is missing
         out = [('FAIL', m) if l == 'WARN' and m.startswith(('LINES: no ', 'PICTURES: no ', 'TIMINGS: no ')) else (l, m) for l, m in out]
