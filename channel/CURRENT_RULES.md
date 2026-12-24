@@ -253,7 +253,7 @@ Rules: 354. Left out on purpose: 11. Could not place: 8.
 - **PL73** Voice tools failed on the first real ... [test_pipeline_voice_tools] -> PL:PL73 +1
 - **PL79** The body listen-back of 16 Dec 2026 ... [contract_check] -> PL:PL79 +1
 - No music until Albert picks a licensed track ... -> CL:[Look and sound]
-- "Okay, failed review rounds should be per change ... -> RU:[R21 Quality system]
+- R21a now counts failed fix rounds per change ... -> RU:[R21 Quality system]
 
 ## 8. Opening test (gate 9)
 (key `opening-test`; 7 rules)
