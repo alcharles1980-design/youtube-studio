@@ -103,11 +103,13 @@ class Box:
         e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_', 'GIT_'))}
         e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='ops/x', HOME=str(self.d / 'home'), PATH=f"{self.d / 'bin'}:{e['PATH']}", PYTHONDONTWRITEBYTECODE='1', **env)
         p = subprocess.run([sys.executable, str(tool or self.r / 'scripts/prereview.py'), '--commit', sha, '--wait', '0', *a], capture_output=True, text=True, timeout=90, cwd=self.r, env=e)
-        return p.returncode, p.stdout + p.stderr
+        self.out = p.stdout + p.stderr
+        return p.returncode, self.out
 
     def set(self, name, word): (self.hub / name).write_text(word)
     def jobs(self): f = self.hub / 'jobs.json'; return len(json.loads(f.read_text())) if f.exists() else 0
-    def report(self, sha): return json.loads((self.r / f'.git/ys_prereview/{sha}.json').read_text())
+    def report(self, sha):
+        f = self.r / f'.git/ys_prereview/{sha}.json'; assert f.exists(), 'no report; the gate said:\n' + self.out[-3000:]; return json.loads(f.read_text())
 
 
 # ---------- the engine alone ----------
