@@ -57,3 +57,14 @@ Until the fast-merge change is on main, the new `ops/review_findings/<name>.csv`
    `bash scripts/ship.sh "<title>" --no-review-check "added after the PASS review: ops/review_findings/<name>.csv and docs/reviews/<name>.md, nothing else"`
 
 The flag switches off the whole review check for that ship and is logged, so step 1 is the check.
+
+## What no check notices
+
+- A hand-edited page (`learning/PROBLEMS.md`, `memory/CORRECTIONS.md`, `memory/MEMORY.md`, `memory/ARCHIVE.md`,
+  `evals/INBOX.md`, `channel/PILOT_LESSONS.md`, `channel/SCRIPT_FLAWS.md`) states no row count, so a lost line is caught
+  only by git history.
+- Optional sources (a skill's `LEARNINGS.md`, the retros) may vanish without a fault.
+- `ops/fix_rounds.csv` belongs to the old round counter and is being replaced: a lost line there is not noticed.
+- A ledger file in `ops/review_findings/` that lost a finding row, or a whole file, can go unnoticed until main holds the file
+  (`tests/test_review_findings.py` compares with git history).
+
