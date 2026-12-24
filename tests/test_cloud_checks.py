@@ -330,7 +330,8 @@ def shard_job(shard, broken=False, silent=False):
                 *real[at('ran_ = {'):at('if SHARD_OUT:') + 1], 'sys.exit(%d)\n' % broken]
     (src / 'tests/check_repo.py').write_text(''.join(stand_in))
     for n in ['c9_clean_tree', 'cloud_states'] + [f'x{i}' for i in range(9)]: (src / f'tests/test_{n}.py').write_text('')
-    shutil.copy(ROOT / 'scripts/ci_shards.py', src / 'scripts/ci_shards.py'); (src / '.gitignore').write_text('__pycache__/\n')
+    shutil.copy(ROOT / 'scripts/ci_shards.py', src / 'scripts/ci_shards.py'); shutil.copy(ROOT / 'tests/ci_durations.json', src / 'tests/ci_durations.json')      # the plan is weighed by the stored seconds
+    (src / '.gitignore').write_text('__pycache__/\n')
     (src / 'scripts/repo_ci.sh').write_text('true\n' if silent else 'python3 tests/check_repo.py\n')
     git(src, 'init', '-q', '-b', 'main'); git(src, 'add', '-A'); git(src, 'commit', '-qm', 'x')
     must = m.Run.must
