@@ -87,7 +87,7 @@ def test_review_launch_shows_the_whole_reason():
 
 
 def test_render_video_says_not_run_for_the_holds():
-    src = (ENGINE / 'render_tail.py').read_text(); a = src.index('    rc_holds = subprocess.run('); b = src.index('    # PILOT_LESSONS 163', a)
+    src = (ENGINE / 'render_tail.py').read_text(); a = src.rfind('\n', 0, src.index('rc_holds = subprocess.run(')) + 1; b = src.index("    if 'c' in parts:\n        # PILOT_LESSONS 163", a)
     g = dict(subprocess=types.SimpleNamespace(run=answer3), py='p', QA=ENGINE.parents[1] / 'qa', work=pathlib.Path('/w'), video='v', rc=0, made=lambda *a: None)
     sys.path.insert(0, str(ENGINE)); import render_tail
     with contextlib.redirect_stdout(io.StringIO()) as out: exec(textwrap.dedent(src[a:b]), g); print(render_tail.verdict_line(g['rc']))

@@ -23,7 +23,7 @@ def test_a_refused_pace_check_is_not_run():
 
 def test_render_video_does_not_pass_a_pace_check_that_did_not_run():
     """the render's own verdict lines, run as they stand, with pace_probe answering 'not run'."""
-    src = (ROOT / 'pipeline/render/engine/render_tail.py').read_text(); a = src.index('    _fail, _txt = pace_probe.finished_pace('); b = src.index('    sys.stdout.flush()', a)
+    src = (ROOT / 'pipeline/render/engine/render_tail.py').read_text(); a = src.rfind('\n', 0, src.index('_fail, _txt = pace_probe.finished_pace(')) + 1; b = src.index('    sys.stdout.flush()', a)
     class Probe:
         def __init__(s, v): s.v = v
         def finished_pace(s, *x): return s.v, 'x'
