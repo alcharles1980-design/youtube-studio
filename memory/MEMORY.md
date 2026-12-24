@@ -31,19 +31,6 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - A review must ask three things, not two: is it complete, is it consistent, and **what does each part rest on and what is absent** (ask an outsider what is missing; 14 Dec 2026: the first two passed while facts' sources, original value and after-publish trust were missing). `channel/EVIDENCE.md` holds the answer per rule. Also: YAML reads a bare `no` as false and `176e9` as text: quote or avoid them in any file a check reads.
 - EDGAR: one company can tag its whole sales under one name and a part under another (Berkshire: `Revenues` $371.4bn, `RevenueFromContract...` $247.2bn for 2025). `facts.py` takes ONE tag per series (sales: the largest figure the company files for its newest year; every other label: the standard tag, so profit and equity are the shareholders' own and never the larger figure that counts minority owners) and joins an older tag only if the figures match in shared years; two earlier versions were wrong (mixed tags; then 'largest' for every label). Per-share figures are not split-adjusted. Always compare one year with the filing.
 - A fix can make a new fault, so a fresh agent reviews the fixes too: the 14 Dec 2026 cold start in a scratch copy found 9 real faults every check had passed (two pages starting a video in opposite ways, a due review behind a new start, proposals enforced as gates), then 6 more in the fixes; 'take the largest EDGAR tag' fixed sales and broke profit and equity; each fix round on gate tools opened a new fail-open (7 of 7, then 5 of 5, then 1 of 1 fresh reviews said fix first). Write down what a tool is for (the honest path is one command, a sloppy mistake is caught, a departure is visible) and list deliberate forgery as out of scope, or the rounds never end. Every new test case is shown to FAIL with its fix removed (a case that expects a substring can pass either way; use expect_not for a check that must stay quiet).
-- 2026-12-19 · Fact fixes introduced new errors (PL100) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Template tilts r=0 stamps (PL101) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Digits in panel ids read as numbers (PL102) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Repeat short answers not recordable (PL103) _(video/spacex-filings-story, unknown)_
-- 2026-12-19 · Review rounds found new classes each time; make each REAL class a check (PL104) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · Card source lines named documents without the figure (PL105) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · Doc-page cards showed our words under a filing label (PL106) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · Screen sha misses panels.py/charts.py (PL107) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · Background render stopped after reply ended, twice (PL108) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · Half-empty cards and bare frame not caught by any check (PL109) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · Pace reached by one-card reveals on empty dark grid (PL110) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · Event scene used as wallpaper in the variant pool (PL111) _(video/spacex-filings-story, unknown)_
-- 2026-12-20 · Subject scenes on the neutral backup list, reshuffled each round (PL112) _(video/spacex-filings-story, unknown)_
 - 2026-12-20 · Pack copy lacked scene_plan.json; judged other pictures (PL115) _(video/spacex-filings-story, unknown)_
 - 2026-12-20 · The repo's object store is 7.8 GB (SpaceX backgrounds); a --no-hardlinks clone in a test no longer fits the workspace disk: use --local clones _(tools/imagery-rules, unknown)_
 - 2026-12-20 · Pointer lines must name a check file that mentions the lesson id; a new check file needs a 'Holds PILOT_LESSONS N' line _(tools/imagery-rules, unknown)_
@@ -139,6 +126,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-23 · The local pre-push test run took 20 to 40 minutes with three pushes at once on 2 CPUs; GitHub tests only branches with an open change request. _(ops/ci-apt-cache, unknown)_
 - 2026-12-24 · a test that reads the real repository also reads what only CI has (every remote branch fetched): a page with one line per item needs a cap tested on fixtures with many items, and a CI-only failure is reproduced in a shared clone with all of origin's branches fetched _(ops/pm-report-cap, unknown)_
 - 2026-12-24 · a merge of main that conflicts runs the lease hook over every file main changed and is refused: first set the conflicting record pages back to the merge base in their own commit, merge cleanly, then re-add your rows after main's _(ops/picture-cache, unknown)_
+- 2026-12-24 · cloud_checks.py suite --shards 4 puts 194 test files in one job and it cannot finish inside the job time limit; the default 8 jobs is the suite _(ops/failure-ladder, unknown)_
+- 2026-12-24 · A page sentence that says an owner decision is in force before the tools do it failed review twice; write NOT IN FORCE until the tool change lands, and test that the pages say the same thing _(ops/failure-ladder, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

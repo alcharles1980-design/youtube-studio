@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - Albert 2026-12-14 PL69 -> NEW process: 'a lot of mistakes that should not have happened... already gone over... -> caught by: test_lessons_inbox.py
 - i004 NEW -> Audit file names carry the version in a fixed form; check_repo fails on others -> no check yet
 - i023 NEW -> every stage agent: leave the six-line handoff note -> no check yet
-- ... and 80 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 81 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
