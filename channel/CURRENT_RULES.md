@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 353. Left out on purpose: 11. Could not place: 8.
+Rules: 356. Left out on purpose: 13. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -308,7 +308,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - from 17 Dec pipeline/qa/plan_holds.py FAILs at 4.5 s ... -> SF:[Added 17 Dec]
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
-(key `package`; 24 rules)
+(key `package`; 25 rules)
 - **PL131** SpaceX v3 draft 4: the big-number card ... [card_overlap] -> PL:PL131 +1
 - **PL203** Three different sums of costs.csv; a union-merged ... [spend] -> PL:PL203 +1
 - **PL216** SpaceX spend read $3.69 for $4.14: minute-stamped ... [no check] -> PL:PL216 +1
@@ -332,6 +332,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - End card's time on screen noted (aim 15-20 ... -> CL:[Safety and upload]
 - pipeline/qa/safety_check.py 0 FAIL, every WARN answered: no advice ... -> CL:[Safety and upload]
 - Fresh-agent compliance review (pipeline/qa/compliance_review_prompt.md): "Clear to publish" -> CL:[Safety and upload]
+- "Yes..." to deleting scratch chunks and job bundles ... -> PP:[Phase 6. Package]
 - title A and thumbnail A repeat each other's ... -> PP:[Phase 6. Package]
 
 ## 11. Store (gate 12)
@@ -354,7 +355,7 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 47 rules)
+(key `every`; 49 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -385,6 +386,8 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - No investment advice, ever: explain, never tell people ... -> CL:[Channel]
 - One written form, for every box of his ... -> CL:[Albert's word on]
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
+- Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
+- Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - the Claude Code hooks, publish_guard.py included, did not ... -> EN:[The brakes (the]
 - python3 scripts/review.py launch|save counts the scored rounds from ... -> EN:[The brakes (the]
 - continuity/PROTOCOL.md now says a session schedules its own ... -> EN:[Running without anyone]
@@ -409,10 +412,12 @@ Rules: 353. Left out on purpose: 11. Could not place: 8.
 - superseded: PILOT_LESSONS 208 -> cloud path hardening (cloud tests; the ... -> CL:[Production machinery, R20] (replaced by R20z)
 - superseded: PILOT_LESSONS 209 -> path switch, local by default (test_render_path_switch) -> CL:[Production machinery, R20] (replaced by R20z)
 - superseded: PILOT_LESSONS 214 -> the cloud path is off unless ... -> CL:[Production machinery, R20] (replaced by R20z)
+- not in force: (Dated line, 23 Dec 2026 ET; Albert, 23 Dec ... -> EN:[Albert's five approvals]
 - not in force: listen_check.py marked 40 of 114 body sentences "to listen ... -> PL:PL75
 - superseded: No way to choose where chunks are filmed; cloud ... -> PL:PL209 (replaced by R20z)
 - superseded: Six review rounds each found another way the cloud ... -> PL:PL214 (replaced by R20z)
 - superseded: The cloud path was rewritten as one run record ... -> PL:PL215 (replaced by R20z)
+- not in force: (Dated line, 23 Dec 2026 ET; Albert, 23 Dec ... -> PP:[]
 - superseded: (Dated line, 18 Dec 2026 ET (Albert, chat 15:32 ... -> RU:[R11 Every script] (replaced by RULES.md:112 ("This replaces the 5 above"))
 - not in force: V12 (rushed or flat endings): what happens to listen_check's ... -> SF:[Added 17 Dec]
 

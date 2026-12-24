@@ -1,0 +1,25 @@
+# ON DEMAND ONLY (workflow_dispatch) until the owner switches a schedule on: the GitHub side of scripts/stall.py (hung jobs, conflicted pull requests, missing runs) and ONE re-run of a CI job
+# that failed in setup (docs/STALLS.md; Albert, 23 Dec 2026). The run is red for a stall that began in the last 20 minutes, and GitHub tells whoever started it; older ones are
+# printed only. REST only; nothing is merged and no paid job is touched.
+name: stall-check
+on:
+  workflow_dispatch:
+concurrency:
+  group: stall-check
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: write        # re-run failed jobs
+  pull-requests: read
+jobs:
+  stall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }      # this job's token may re-run jobs: do not leave it in the checkout
+      - run: pip install -r requirements-agent-team.txt
+      - name: Stall check (GitHub side)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/stall.py check --github --fix --new-within 20

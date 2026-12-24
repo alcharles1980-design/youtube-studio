@@ -24,6 +24,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Top 1-2 rival videos watched (Gemini watch tool or transcripts); at least 2 of their gaps fixed by our angle (rule R4)
 - [ ] Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's name on both, nothing else repeated from the paired title); the three searches the video should win
 - [ ] **Albert said yes** to the topic, title A and the angle (date)
+  (Dated line, 23 Dec 2026 ET; Albert, 23 Dec 2026 21:30 ET: "yes, you can work on that provision for the first version." and 23:21 ET: "YES is the answer" (his words: `memory/CORRECTIONS.md` and `memory/DECISIONS.md`). He decided that his topic message carries a new video through to the first version without waiting for him. The tools do not do this yet: at the topic and opening boxes `engine.py` still says to `approve.py ask` him, and `approve.py` does not refuse every early record of the opening. Until the change ops/topic-yes lands, agents follow the tools as they are: NOT IN FORCE until then.)
 - [ ] Brief written (brief.md): the one question, the angle, the competitor gap, budget
 - [ ] Type and blueprint named in brief.md; the blueprint's Evidence block and the rows for this type in `channel/EVIDENCE.md` read (what is proven, what is a guess)
 - [ ] The rival videos studied in step 4 coded into `research/structure/videos.csv` with the codebook (`python3 pipeline/research/structure_study.py add <file>`)
