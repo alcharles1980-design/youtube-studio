@@ -28,6 +28,7 @@ def limits(path=None):
 
 
 def item(kind, ident, what, idle_s, limit_s, stalled=None, unstick='', fix=None, note='', unknown=False):
+    if idle_s is not None: idle_s = max(0, idle_s)      # GitHub's clock can be a few seconds ahead of this one
     if stalled is None: stalled = idle_s is not None and idle_s > limit_s
     over = max(0, idle_s - limit_s) if idle_s is not None and limit_s is not None else 0
     return dict(kind=kind, id=str(ident), what=what, idle_s=None if idle_s is None else round(idle_s), limit_s=limit_s, stalled=bool(stalled),

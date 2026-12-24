@@ -74,6 +74,10 @@ def test_hung_jobs_by_their_own_limits_and_every_page():
     assert 'gh run cancel 1' in next(i for i in out if i['id'] == '200')['unstick']
 
 
+def test_a_clock_a_little_ahead_shows_no_negative_wait():
+    assert stall.item('x', 1, 'y', -5.0, 60)['idle_s'] == 0
+
+
 def test_own_run_and_other_branches_are_left_out():
     gh = Gh(runs=[run(1, 'main', 'in_progress', None), run(2, 'someone/old', 'in_progress', None)], jobs={1: [job(1, 'stall', 99 * MIN)], 2: [job(2, 'shard (1)', 99 * MIN)]})
     with scratch() as d: assert not stall.check_github(ctx(d, gh=gh, own_run='1'))
