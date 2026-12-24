@@ -416,7 +416,7 @@ def parse_report(path, root=ROOT, source='gated review'):
 
 def count_lines(path, root=ROOT):
     """Code and test lines the reviewed commit changes against main; '' when git cannot say, and when that commit is already on main: the
-    count against main is then 0 whatever the change was, so the size is not known. origin/main is read once, as a commit."""
+    count against main is then 0 whatever the change was, so the size is not known. The ref of main is read once, as a commit."""
     commit, main = reviewed_commit(pathlib.Path(path).read_text(errors='replace'), root), git_commit('refs/remotes/origin/main', root)
     if not commit or not main or is_ancestor(commit, main[0], root): return ''
     try: r = subprocess.run(['git', 'diff', '--numstat', f'{main[0]}...{commit}'], cwd=root, capture_output=True, text=True, timeout=60)
