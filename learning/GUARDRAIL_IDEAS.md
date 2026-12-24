@@ -37,3 +37,4 @@
 - [ ] 2026-12-22 · a nightly faked-clock run (+1, +7 days) of pm.py check and the date-driven tests, so a coming date break is seen a week early -> evals/INBOX.md i417 _(ops/main-date-break, unknown)_
 - [ ] 2026-12-22 · Never put 'bash scripts/ship.sh --help' in a command: a ship script that ignores the flag would ship (auto mode blocked it) -> evals/INBOX.md i442 _(ops/picture-checks, claude-sonnet-5-6)_
 - [ ] 2026-12-23 · rules.py should read rule ids from tests only in an explicit form, not any bare id in a comment -> evals/INBOX.md i468 _(ops/ci-apt-cache, unknown)_
+- [ ] 2026-12-23 · coach: agents.py review_problem should count docs/redesign/<area>.review.md as a record page, so saving a redesign approval does not undo the recorded code review -> evals/INBOX.md i473 _(ops/picture-cache, unknown)_
