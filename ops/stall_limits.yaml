@@ -1,0 +1,31 @@
+# Limits for scripts/stall.py (docs/STALLS.md). Minutes unless the name ends _s. "Seen" = measured on 22-23 Dec 2026
+# (/home/claude/WATCHDOG_STATE.md, tests/test_ci_timeouts.py); "assumed" = chosen, not measured.
+ci_job:                 # a GitHub job in_progress longer than this (matched on the job name before " (")
+  static: 2             # slowest successful 31 s (13 runs, 23 Dec)
+  hooks: 12             # slowest successful 6.3 min; job limit 20
+  shard: 15             # slowest successful 9.5 min; seen hung 35 min and 12.5 min in setup; job limit 20
+  test: 5               # the gate job takes 11 s
+  other: 30             # assumed; every other workflow job has run under 2 min
+ci_queued: 15           # assumed: a run or job still waiting for a runner
+ci_no_run: 10           # assumed: an open pull request whose head commit has no run (ship.sh waited 30 min on "run state: missing")
+process:                # a local process older than this
+  ship: 45              # scripts/ship.sh header: "allow 45 minutes"
+  git_push: 20          # seen 14-30 min behind another push; a lone push with pre-push takes a few minutes
+  pre_push: 20          # the same wait, seen from the hook
+  cloud_checks: 20      # one call returns after --wait 480 s plus launch and collect (assumed margin)
+  render: 90            # longest local render about 69 min (cloud tail notes, 23 Dec)
+log_idle: 15            # a running step whose log file has not grown (assumed; ship.sh prints a line a minute while it waits)
+ship_phase: 45          # the ship queue holder with no phase change for this long (ship.sh: "allow 45 minutes")
+lease_heartbeat: 30     # scripts/agents.py STALE_MIN
+paid_grace: 5           # past a paid job's own timeout: queueing and the hub's own stop (assumed)
+paid_collect: 15        # a finished job whose results were not fetched (assumed)
+hub_orphan: 240         # a running Hugging Face job with no record here: cloud_checks allows at most 4 h
+heavy_lock: 90          # the longest heavy job (the local render, above)
+paid_lock: 20           # pipeline/paidjob.py LOCK_WAIT: after this other steps give up
+run:                    # scripts/step_beat.py run --kind: silence_s without any output, total_s altogether, retries = runs again after being stopped
+  default:  {silence_s: 600, total_s: 0, retries: 0}      # assumed
+  push:     {silence_s: 900, total_s: 1800, retries: 1}   # a push is safe to repeat; today's pre-push runs tests quietly for minutes (lower these when it is slimmed)
+  tests:    {silence_s: 600, total_s: 3600, retries: 0}   # assumed: the slowest single test file takes minutes
+  setup:    {silence_s: 180, total_s: 480, retries: 1}    # apt / pip: the CI setup line allows each apt-get 60-180 s (tests/test_ci_timeouts.py)
+  fetch:    {silence_s: 300, total_s: 1800, retries: 1}   # downloads and Hub calls: safe to repeat (assumed)
+  paid:     {silence_s: 900, total_s: 0, retries: 0}      # the client of a paid job: stopping it stops no job; never run twice by itself

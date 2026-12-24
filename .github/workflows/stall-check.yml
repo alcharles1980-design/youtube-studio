@@ -1,0 +1,26 @@
+# Every 5 minutes (it survives restarts of the workspace): the GitHub side of scripts/stall.py (hung jobs, conflicted pull requests, missing runs) and ONE re-run of a CI job that
+# failed in setup (docs/STALLS.md; Albert, 23 Dec 2026). The run is red for a stall that began in the last 20 minutes, so GitHub tells the owner;
+# older ones are printed only. GitHub may start scheduled runs late. REST only; nothing is merged and no paid job is touched.
+name: stall-check
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: stall-check
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: write        # re-run failed jobs
+  pull-requests: read
+jobs:
+  stall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install -r requirements-agent-team.txt
+      - name: Stall check (GitHub side)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/stall.py check --github --fix --new-within 20
