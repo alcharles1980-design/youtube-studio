@@ -15,7 +15,7 @@ FAKEPK="PK""ABCDEFGHIJKLMNOPQRST"      # built at run time: no whole key-shaped 
 # Four sections that share no folder run side by side (23 Dec 2026, CI speed): each prints into its own file, shown in order at the end. A section
 # that stops early writes no result file, which fails the run.
 O=$(mktemp -d)
-sec_done() { echo "$FAIL" > "$O/$1.result"; }
+sec_done() { echo "$FAIL" > "$O/$1.result"; echo "section $1 ended after $SECONDS s"; }
 expect() { # expect <exit> <decision|-> <json> <label>
   OUT=$(echo "$3" | bash $H 2>/dev/null); CODE=$?
   DEC=$(echo "$OUT" | jq -r '.hookSpecificOutput.permissionDecision // "-"' 2>/dev/null || echo -)

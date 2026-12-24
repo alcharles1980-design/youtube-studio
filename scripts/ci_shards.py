@@ -6,16 +6,16 @@
                                                                 a "::warning::" line names every stored duration that is off by more than 2x
     python3 scripts/ci_shards.py refresh <CI log> [...]         store the measured seconds ("dur tests/x.py 1.2") in tests/ci_durations.json
 tests/check_repo.py takes its slice from shard(). The durations only balance the slices; they never decide whether a file runs.
-PARTS: a file that declares `CI_PARTS = n` at module level (tests/ci_part.py) is planned as n units "test_x.py#i/n", in different shards where
+PARTS: a file that declares `CI_PARTS = n` at module level (tests/ci_part.py) is planned as n units "test_x.py#1of3" (no "/": pipeline/cloud_checks.py takes a report name as a file name), in different shards where
 there are enough. Each part reports how many of its cases it ran; verify wants parts 1 to n once each and the case counts adding up to the total."""
 import json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STORE = ROOT / 'tests/ci_durations.json'
-ALONE = ('test_c9_clean_tree.py',)                              # while it is one unit it sets the floor, so it gets a job to itself
+ALONE = ('test_c9_clean_tree.py', 'test_cloud_states.py')       # the two that set the floor: each gets a job to itself while it is one unit
 DEFAULT = 6.0                                                   # seconds assumed for a file never measured
 LOUD = 30.0                                                     # a stored figure is only reported as stale when the measured time is over this
-KEY = re.compile(r'(test_[^#@]*\.py)(?:#(\d+)/(\d+)(?:@(\d+)of(\d+))?)?')      # a unit: file, part i of n; in a shard report also "@ran of total"
+KEY = re.compile(r'(test_[^#@]*\.py)(?:#(\d+)of(\d+)(?:@(\d+):(\d+))?)?')      # a unit: file, part i of n; in a shard report also "@ran:total" cases
 
 
 def weights():
@@ -37,7 +37,7 @@ def units(files, root=ROOT):
     out = []
     for f in sorted(set(files)):
         n = parts_of(f, root)
-        out += [f] if n == 1 else [f'{f}#{i}/{n}' for i in range(1, n + 1)]
+        out += [f] if n == 1 else [f'{f}#{i}of{n}' for i in range(1, n + 1)]
     return out
 
 
@@ -46,7 +46,7 @@ def seconds(unit, w):
     unit = unit.split('@')[0]
     if unit in w: return w[unit]
     f = file_of(unit)
-    return w[f] / int(unit.rsplit('/', 1)[1]) if unit != f and f in w else w.get(f, DEFAULT)
+    return w[f] / int(unit.rsplit('of', 1)[1]) if unit != f and f in w else w.get(f, DEFAULT)
 
 
 def plan(files, n, w=None, root=ROOT):
@@ -55,7 +55,8 @@ def plan(files, n, w=None, root=ROOT):
     w = weights() if w is None else w
     todo = units(files, root)
     alone = [f for f in ALONE if f in todo]
-    if n <= len(alone): raise ValueError(f'{n} shards are too few: {len(alone)} files run alone')
+    named = [f for f in ALONE if f in files]      # split or not: cloud_checks counts on this many shards at least
+    if n <= len(named): raise ValueError(f'{n} shards are too few: {len(named)} files run alone or in parts')
     bins = [[f] for f in alone] + [[] for _ in range(n - len(alone))]
     load = [0.0] * len(bins)
     for u in sorted((u for u in todo if u not in alone), key=lambda u: (-seconds(u, w), u)):
@@ -134,7 +135,7 @@ def stale(folder, w=None):
 def refresh(logs, store=STORE, files=None):
     got = {}
     for log in logs:
-        for u, s in re.findall(r'\bdur tests/(test_\w+\.py(?:#\d+/\d+)?) ([0-9]+(?:\.[0-9]+)?)', pathlib.Path(log).read_text(errors='replace')):
+        for u, s in re.findall(r'\bdur tests/(test_\w+\.py(?:#\d+of\d+)?) ([0-9]+(?:\.[0-9]+)?)', pathlib.Path(log).read_text(errors='replace')):
             got[u] = float(s)
     if not got: raise ValueError('no "dur tests/..." line in the logs given: nothing was written')
     old = json.loads(store.read_text()) if store.exists() else {}

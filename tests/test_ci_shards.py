@@ -31,7 +31,7 @@ check('a file never measured is planned too', 'test_zz_new.py' in [f for b in cs
 b = cs.plan(['test_a.py', 'test_b.py', 'test_c.py', 'test_d.py'], 2, {'test_a.py': 100, 'test_b.py': 60, 'test_c.py': 30, 'test_d.py': 20})
 check('slices are balanced by measured seconds', sorted(map(sorted, b)) == [['test_a.py'], ['test_b.py', 'test_c.py', 'test_d.py']], b)
 check('shard(i/n) is slice i of the plan', [cs.shard(files, f'{i}/{N}') for i in range(1, N + 1)] == bins)
-for bad in ('', '0/7', '8/7', '1', 'a/b', '1/1'):
+for bad in ('', '0/7', '8/7', '1', 'a/b', '1/2'):
     try: cs.shard(files, bad); got = 'accepted'
     except ValueError: got = 'refused'
     check(f'shard spec {bad!r} is refused', got == 'refused')
@@ -52,7 +52,7 @@ for label, reports, needle in (('a file in no shard', [('1/2', ['test_a.py']), (
 with tempfile.TemporaryDirectory() as t:
     r = subprocess.run([sys.executable, str(ROOT / 'scripts/ci_shards.py'), 'verify', '--shards', str(N), t], capture_output=True, text=True)
     check('verify exits 1 when there are no reports', r.returncode == 1 and 'NO shard' in r.stdout, r.stdout[:300] + r.stderr)
-    for i, b in enumerate(bins, 1): (pathlib.Path(t) / f'shard-{i}.json').write_text(json.dumps({'shard': f'{i}/{N}', 'ran': {f + (f'@1of{cs.parts_of(cs.file_of(f))}' if '#' in f else ''): 1 for f in b}}))
+    for i, b in enumerate(bins, 1): (pathlib.Path(t) / f'shard-{i}.json').write_text(json.dumps({'shard': f'{i}/{N}', 'ran': {f + (f'@1:{cs.parts_of(cs.file_of(f))}' if '#' in f else ''): 1 for f in b}}))
     r = subprocess.run([sys.executable, str(ROOT / 'scripts/ci_shards.py'), 'verify', '--shards', str(N), t], capture_output=True, text=True)
     check('verify exits 0 when the planned shards report every real file', r.returncode == 0, r.stdout[-300:] + r.stderr)
 
@@ -83,25 +83,25 @@ check('the part comes from CI_PART and is not handed on to what the test starts'
 with tempfile.TemporaryDirectory() as t:
     (pathlib.Path(t) / 'tests').mkdir()
     (pathlib.Path(t) / 'tests/test_a.py').write_text('CI_PARTS = 3      # why\n'); (pathlib.Path(t) / 'tests/test_b.py').write_text('x = "CI_PARTS = 4"\n')
-    check('parts are declared on a line of their own', cs.units(['test_a.py', 'test_b.py'], t) == ['test_a.py#1/3', 'test_a.py#2/3', 'test_a.py#3/3', 'test_b.py'], cs.units(['test_a.py', 'test_b.py'], t))
+    check('parts are declared on a line of their own', cs.units(['test_a.py', 'test_b.py'], t) == ['test_a.py#1of3', 'test_a.py#2of3', 'test_a.py#3of3', 'test_b.py'], cs.units(['test_a.py', 'test_b.py'], t))
     b = cs.plan(['test_a.py', 'test_b.py'], 4, {'test_a.py': 90, 'test_b.py': 1}, t)
     check('three parts go to three shards, though another is emptier', sorted(sum(cs.file_of(u) == 'test_a.py' for u in x) for x in b) == [0, 1, 1, 1], b)
-ok3 = [('1/2', ['test_a.py#1/3@4of11', 'test_a.py#2/3@4of11']), ('2/2', ['test_a.py#3/3@3of11', 'test_b.py'])]
+ok3 = [('1/2', ['test_a.py#1of3@4:11', 'test_a.py#2of3@4:11']), ('2/2', ['test_a.py#3of3@3:11', 'test_b.py'])]
 check('all parts once and the counts add up: no fault', verdict(ok3) == [], verdict(ok3))
 for label, second, needle in (('a part in no shard', ['test_b.py'], 'part 3/3 ran in NO shard'),
-                              ('a part in two shards', ['test_a.py#3/3@3of11', 'test_a.py#1/3@4of11', 'test_b.py'], 'part 1/3 ran in 2 shards'),
-                              ('parts that do not add up', ['test_a.py#3/3@2of11', 'test_b.py'], 'ran 10 cases of 11'),
-                              ('parts that count different totals', ['test_a.py#3/3@3of12', 'test_b.py'], 'different numbers of cases'),
-                              ('a part that ran nothing', ['test_a.py#3/3@0of11', 'test_b.py'], 'ran no case'),
-                              ('a part that did not report its cases', ['test_a.py#3/3', 'test_b.py'], 'did not say how many cases'),
-                              ('the whole file beside its parts', ['test_a.py#3/3@3of11', 'test_a.py', 'test_b.py'], 'test_a.py ran in'),
-                              ('two different splits', ['test_a.py#2/2@3of11', 'test_b.py'], 'different numbers of parts')):
+                              ('a part in two shards', ['test_a.py#3of3@3:11', 'test_a.py#1of3@4:11', 'test_b.py'], 'part 1/3 ran in 2 shards'),
+                              ('parts that do not add up', ['test_a.py#3of3@2:11', 'test_b.py'], 'ran 10 cases of 11'),
+                              ('parts that count different totals', ['test_a.py#3of3@3:12', 'test_b.py'], 'different numbers of cases'),
+                              ('a part that ran nothing', ['test_a.py#3of3@0:11', 'test_b.py'], 'ran no case'),
+                              ('a part that did not report its cases', ['test_a.py#3of3', 'test_b.py'], 'did not say how many cases'),
+                              ('the whole file beside its parts', ['test_a.py#3of3@3:11', 'test_a.py', 'test_b.py'], 'test_a.py ran in'),
+                              ('two different splits', ['test_a.py#2of2@3:11', 'test_b.py'], 'different numbers of parts')):
     got = verdict([ok3[0], ('2/2', second)])
     check(f'red for {label}', any(needle in f for f in got), got)
 
 # stored durations that are far off are named; they never turn the check red
 with tempfile.TemporaryDirectory() as t:
-    (pathlib.Path(t) / 'shard-1.json').write_text(json.dumps({'shard': '1/1', 'ran': {'test_a.py': 200.0, 'test_b.py': 50.0, 'test_c.py': 20.0, 'test_d.py#1/2@1of2': 100.0, 'test_e.py': 60.0}}))
+    (pathlib.Path(t) / 'shard-1.json').write_text(json.dumps({'shard': '1/1', 'ran': {'test_a.py': 200.0, 'test_b.py': 50.0, 'test_c.py': 20.0, 'test_d.py#1of2@1:2': 100.0, 'test_e.py': 60.0}}))
     got = cs.stale(t, {'test_a.py': 90, 'test_b.py': 40, 'test_d.py': 190})
     text = ' | '.join(got)
     check('a figure off by more than 2x, or missing, is named; a close one, a part of its share and a short file are not',
@@ -110,9 +110,9 @@ with tempfile.TemporaryDirectory() as t:
     check('verify prints them as GitHub warnings', '::warning::' in r.stdout, r.stdout[-300:])
 with tempfile.TemporaryDirectory() as t:
     log, store = pathlib.Path(t) / 'ci.log', pathlib.Path(t) / 'd.json'
-    store.write_text('{"test_a.py": 90, "test_b.py": 4}'); log.write_text('x dur tests/test_a.py#1/2 40\nx dur tests/test_a.py#2/2 41\n')
+    store.write_text('{"test_a.py": 90, "test_b.py": 4}'); log.write_text('x dur tests/test_a.py#1of2 40\nx dur tests/test_a.py#2of2 41\n')
     cs.refresh([log], store, ['test_a.py', 'test_b.py'])
-    check('refresh stores parts and drops the older whole-file figure', json.loads(store.read_text()) == {'test_a.py#1/2': 40.0, 'test_a.py#2/2': 41.0, 'test_b.py': 4}, store.read_text())
+    check('refresh stores parts and drops the older whole-file figure', json.loads(store.read_text()) == {'test_a.py#1of2': 40.0, 'test_a.py#2of2': 41.0, 'test_b.py': 4}, store.read_text())
 
 # the workflow itself
 runs = {j: ' ; '.join(s.get('run', '') + ' ' + s.get('uses', '') for s in v['steps']) for j, v in jobs.items()}

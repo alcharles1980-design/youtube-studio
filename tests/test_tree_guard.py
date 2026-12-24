@@ -23,7 +23,7 @@ def test_the_guard_sees_tracked_and_new_files_but_not_ignored_ones():
     (d / 'a.txt').write_text('3\n'); assert 'a.txt' in guard.changed(), 'a second edit of an already changed file'
     (d / 'new.txt').write_text('n'); assert 'new.txt' in guard.changed()
 
-def loop_of_check_repo(d, tests, slow=()):
+def loop_of_check_repo(d, tests, slow=(), units=None, lanes=1):
     """Run check_repo.py's own test loop (cut out of the file) over made-up test files in a scratch repo -> its failures."""
     src = (ROOT / 'tests/check_repo.py').read_text()
     seg = src[src.index("TEST_LIMIT = int("):src.index('# Lint (audit row 15')]
@@ -31,8 +31,11 @@ def loop_of_check_repo(d, tests, slow=()):
     import json, re, signal
     if str(ROOT / 'scripts') not in sys.path: sys.path.insert(0, str(ROOT / 'scripts'))      # the loop imports tempcap; the scratch repo has no scripts
     ns = dict(os=os, sys=sys, subprocess=subprocess, signal=signal, time=time, pathlib=pathlib, json=json, re=re, ROOT=d, fails=[], LAPS=[], T_LAP=0,
-              TEST_FILES=sorted(tests), SKIPPED=[], SLOW=set(slow), NO_TESTS=False, test_env=lambda n: {})
+              TEST_FILES=sorted(tests), SKIPPED=[], SLOW=set(slow), NO_TESTS=False, test_env=lambda n, lane=0: {}, SHARD='', UNITS=units, COUNTS={})
+    os.environ['CHECK_REPO_LANES'] = str(lanes)      # always set here, so an outer run's value is never used
     exec(compile(seg, 'check_repo_loop', 'exec'), ns)
+    assert len(ns['ROOTS']) == min(lanes, len(units or tests)) or len(units or tests) < 2, ns['ROOTS']
+    loop_of_check_repo.last = ns
     return ns['fails']
 
 def test_check_repo_fails_the_test_that_writes():
@@ -41,6 +44,22 @@ def test_check_repo_fails_the_test_that_writes():
     assert len(fails) == 1 and 'test_b_writes.py' in fails[0] and 'a.txt' in fails[0], fails
     d = repo(); fails = loop_of_check_repo(d, {'test_s.py': writes}, slow={'test_s.py'})
     assert fails == [], 'slow tests are outside the rule, as they were when C9 ran check_repo --fast'
+
+def test_lanes_give_each_side_by_side_test_its_own_copy_and_still_name_the_writer():
+    writes = "import pathlib, time\ntime.sleep(1)\n(pathlib.Path(__file__).resolve().parent.parent / 'a.txt').write_text('changed\\n')\n"
+    sees = "import pathlib, time\nr = pathlib.Path(__file__).resolve().parent.parent\ntime.sleep(2)\nassert (r / 'a.txt').read_text() == '1\\n', 'saw the other test\\'s write'\n"
+    d = repo(); fails = loop_of_check_repo(d, {'test_a_writes.py': writes, 'test_b_sees.py': sees}, lanes=2)
+    assert len(fails) == 1 and 'test_a_writes.py' in fails[0] and 'a.txt' in fails[0], fails
+    assert len(loop_of_check_repo.last['LAPS']) == 2 and not loop_of_check_repo.last['ROOTS'][1].exists(), 'both ran; the copy is removed'
+    d = repo(); fails = loop_of_check_repo(d, {'test_a.py': 'pass\n', 'test_b.py': 'raise SystemExit(1)\n'}, lanes=2)
+    assert len(fails) == 1 and 'test_b.py fails' in fails[0], ('a failure in any lane is a failure of the check', fails)
+
+def test_a_part_must_say_what_it_ran():
+    says = "import os\nprint(f\"ci-part {os.environ['CI_PART']}: ran 2 of 4\")\n"
+    d = repo(); fails = loop_of_check_repo(d, {'test_p.py': says}, units=['test_p.py#1of2', 'test_p.py#2of2'])
+    assert fails == [] and loop_of_check_repo.last['COUNTS'] == {'test_p.py#1of2': '@2:4', 'test_p.py#2of2': '@2:4'}, (fails, loop_of_check_repo.last['COUNTS'])
+    d = repo(); fails = loop_of_check_repo(d, {'test_p.py': 'pass\n'}, units=['test_p.py#1of2'])
+    assert len(fails) == 1 and 'printed no "ci-part 1/2' in fails[0], fails
 
 def test_c9_does_not_nest_the_suite():
     c9 = (ROOT / 'tests/test_c9_clean_tree.py').read_text()

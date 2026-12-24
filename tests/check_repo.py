@@ -316,7 +316,7 @@ SKIPPED = [t_ for t_ in TEST_FILES if FAST and t_ in SLOW]
 # Shards (scripts/ci_shards.py, docs/SHIPPING.md): CI splits the test files over jobs; CHECK_REPO_SHARD="i/n" runs slice i only. Popped, so a
 # test that runs this check is not sharded too.
 SHARD = os.environ.pop('CHECK_REPO_SHARD', ''); SHARD_OUT = os.environ.pop('CHECK_REPO_SHARD_OUT', ''); os.environ.pop('CI_PART', None)
-UNITS = None; COUNTS = {}      # UNITS: what this shard runs, a file or a part "test_x.py#i/n" (scripts/ci_shards.py); COUNTS: "@ran of total" for each part
+UNITS = None; COUNTS = {}      # UNITS: what this shard runs, a file or a part "test_x.py#1of3" (scripts/ci_shards.py); COUNTS: "@ran:total" cases for each part
 if SHARD:
     sys.path.insert(0, str(ROOT / 'scripts')); import ci_shards
     UNITS = ci_shards.shard(TEST_FILES, SHARD)      # a bad value stops the run
@@ -332,7 +332,7 @@ sys.path.insert(0, str(ROOT / 'tests')); import tree_guard
 # LANES: inside a CI shard the test files run side by side (the runner has 4 CPUs; 23 Dec 2026, docs/SHIPPING.md). Each lane after the first works
 # in its OWN full copy of the checkout, so a test never sees another's files and the changed-tree check still names the file that did it. Within a
 # lane files run one after the other, as before. A run by hand (no shard) has one lane. CHECK_REPO_LANES sets the number.
-import threading
+import shutil, tempfile, threading
 LANES = int(os.environ.pop('CHECK_REPO_LANES', '') or (2 if SHARD and (os.cpu_count() or 1) >= 4 else 1))
 todo_ = [u_ for u_ in (UNITS if UNITS is not None else TEST_FILES) if not NO_TESTS and u_.split('#')[0] not in SKIPPED]
 ROOTS = [ROOT]
@@ -364,7 +364,7 @@ def take_():
             turn_.wait()
     return None
 def run_unit_(unit_, lane_, root_, guard_):
-    t_, _, part_ = unit_.partition('#')
+    t_, _, part_ = unit_.partition('#'); part_ = part_.replace('of', '/')      # "1of3" in names, "1/3" for the test itself
     t1 = time.time()
     cap_ = CAPS.get(t_, int(os.environ.get('CHECK_REPO_TEMP_CAP_MB', '1500')))
     how_ = f'CI_PART={part_} ' if part_ else ''
@@ -379,7 +379,7 @@ def run_unit_(unit_, lane_, root_, guard_):
     elif rc_: fails.append(f'tests/{t_} fails (exit {rc_}; run: {how_}python3 tests/{t_}):\n  ' + out_.strip().replace('\n', '\n  ')[-500:])
     if part_:      # the part must say how many of the file's cases it ran (tests/ci_part.py); the gate job adds the parts up
         said_ = re.findall(rf'(?m)^ci-part {part_}: ran (\d+) of (\d+)\s*$', out_)
-        if said_: COUNTS[unit_] = f'@{said_[-1][0]}of{said_[-1][1]}'
+        if said_: COUNTS[unit_] = f'@{said_[-1][0]}:{said_[-1][1]}'
         elif rc_ == 0: fails.append(f'tests/{t_} declares CI_PARTS but part {part_} printed no "ci-part {part_}: ran k of m" line (tests/ci_part.py): it cannot be shown which cases ran')
     ch_ = guard_.changed()
     if ch_ and t_ not in SLOW: fails.append(f'tests/{t_} left the repo changed (a test writes only in its own scratch folder; if something else edited this folder during the run, run the check again):\n  ' + ch_.replace('\n', '\n  '))
