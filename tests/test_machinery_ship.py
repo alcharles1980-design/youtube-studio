@@ -532,7 +532,7 @@ t.cleanup()
 # the pre-push guard, through the REAL .githooks/pre-push and the REAL scripts/step_done.sh
 def guard(work):
     (work / '.githooks').mkdir(exist_ok=True)
-    for n in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)
+    for n in ('pre-push', 'verify_merges.sh', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)
     (work / '.githooks/pre-push').chmod(0o755)
     shutil.copy(ROOT / 'scripts/step_done.sh', work / 'scripts/step_done.sh')
     for n in ('state.py', 'learn.py', 'pm.py'): (work / 'scripts' / n).write_text('')
@@ -595,7 +595,7 @@ def real_session_repo(td, ignore_ledger):
     for n in ('session.sh', 'fingerprint.sh', 'adapter.py', 'learn.py', 'retro.py', 'clock.py', '__init__.py'): shutil.copy(ROOT / 'scripts' / n, work / 'scripts' / n)
     (work / '.claude/hooks').mkdir(parents=True); shutil.copy(ROOT / '.claude/hooks/lib.sh', work / '.claude/hooks/lib.sh')
     (work / '.githooks').mkdir()
-    for n in ('secret-patterns.txt', 'secret_patterns.sh', 'secret_patterns.py'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)   # the shared reader lives beside the list
+    for n in ('secret-patterns.txt', 'secret_patterns.sh', 'secret_patterns.py', 'verify_merges.sh'): shutil.copy(ROOT / '.githooks' / n, work / '.githooks' / n)   # the shared reader lives beside the list
     shutil.copy(ROOT / 'learning/retro.schema.json', work / 'learning/retro.schema.json')
     (work / '.gitignore').write_text('__pycache__/\nsessions/logs/\n' + ('sessions/ledger/\n' if ignore_ledger else ''))
     (work / '.agent-team.yaml').write_text('project: x\n')

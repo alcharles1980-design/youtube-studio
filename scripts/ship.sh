@@ -606,7 +606,7 @@ fi
 if [ -f tests/check_repo.py ]; then   # 20 Dec 2026: dead doc paths and the other lints failed a long run at its end; --no-tests runs them in about a minute
   CRL=$(python3 tests/check_repo.py --no-tests 2>&1) || soft "the repo lints failed (python3 tests/check_repo.py --no-tests): $(echo "$CRL" | grep -vE '^(ok|tests run|took|  ok)' | grep -v 'NO TEST FILE' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
 fi
-if [ -f scripts/merge_main.py ] || [ -f .githooks/verify_merges.sh ]; then   # the merges of this branch, judged by main's tool (24 Dec 2026)
+if [ -f .githooks/verify_merges.sh ] || git cat-file -e refs/remotes/origin/main:.githooks/verify_merges.sh 2>/dev/null; then   # the merges of this branch, judged by main's tool (24 Dec 2026)
   VM=$(bash .githooks/verify_merges.sh "$BASE" HEAD 2>&1) || soft "the merge check (bash .githooks/verify_merges.sh $BASE HEAD): $(echo "$VM" | head -n 6 | tr '\n' ' ' | cut -c1-900)"
 fi
 if [ -f scripts/fix_rounds.py ]; then   # Q4 (21 Dec 2026, PILOT_LESSONS 220): failed fix rounds freeze a change until a reviewed redesign; the limit is LIMIT in scripts/fix_rounds.py

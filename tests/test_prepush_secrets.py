@@ -11,7 +11,7 @@ KEY = 'AI' + 'za' + 'c' * 35      # built at run time, so this file holds no key
 def box():
     b = Box(())
     b.g('switch', '-q', 'main'); (b.w / '.githooks').mkdir()
-    for f in ('pre-push', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
+    for f in ('pre-push', 'verify_merges.sh', 'secret_patterns.sh', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / f, b.w / '.githooks' / f)
     (b.w / '.githooks/pre-push').chmod(0o755); b.save('hooks'); b.g('push', '-q', 'origin', 'main')
     b.g('config', 'core.hooksPath', '.githooks'); b.g('switch', '-q', '-C', 'feat/x')
     return b

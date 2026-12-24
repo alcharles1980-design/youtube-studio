@@ -12,8 +12,8 @@ fails = []
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
 LISTED = {'adapter.py', 'agents.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py',
           'approve.py', 'evidence_lint.py', 'failfirst.py', 'fix_rounds.py', 'ids.py', 'tempcap.py',      # tempcap.py is only named in ship.sh (the checks list): nothing to run
-          'review_after.py', 'merge_main.sh', 'merge_main.py', 'ship_train.sh',      # faster shipping (23 Dec 2026): run below
-          'ci_shards.py', 'step_done.sh', 'scan_merges.sh', 'verify_merges.sh'}      # all only named in ship.sh (the checks list, a comment): nothing ship.sh runs
+          'review_after.py', 'merge_main.sh', 'merge_main.py', 'ship_train.sh', 'verify_merges.sh',      # faster shipping (23 Dec 2026): run below
+          'ci_shards.py', 'step_done.sh', 'scan_merges.sh'}      # all only named in ship.sh (the checks list, a comment): nothing ship.sh runs
 for f in ('scripts/session.sh', 'scripts/ship.sh'):
     for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
         if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')
@@ -82,6 +82,7 @@ try:
     run('review_after.py overdue', py, 'scripts/review_after.py', 'overdue')
     run('review_after.py status', py, 'scripts/review_after.py', 'status')
     run('review_after.py open --json', py, 'scripts/review_after.py', 'open', '--json')
+    run('verify_merges.sh, as ship.sh runs it', 'bash', '.githooks/verify_merges.sh', 'HEAD')
     run('merge_main.sh with nothing new on main', 'bash', 'scripts/merge_main.sh')
     run('ship_train.sh --ready with nothing reviewed', 'bash', 'scripts/ship_train.sh', '--ready', extra={'GH': 'true', 'SHIP_REPO': 'o/r'})
 finally: shutil.rmtree(d, ignore_errors=True); shutil.rmtree(d.with_name(d.name + '-origin.git'), ignore_errors=True)
