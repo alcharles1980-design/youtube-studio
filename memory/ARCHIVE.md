@@ -175,3 +175,16 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-19 · Template tilts r=0 stamps (PL101) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Digits in panel ids read as numbers (PL102) _(video/spacex-filings-story, unknown)_
 - 2026-12-19 · Repeat short answers not recordable (PL103) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Fact fixes introduced new errors (PL100) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Template tilts r=0 stamps (PL101) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Digits in panel ids read as numbers (PL102) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Repeat short answers not recordable (PL103) _(video/spacex-filings-story, unknown)_
+- 2026-12-19 · Review rounds found new classes each time; make each REAL class a check (PL104) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Card source lines named documents without the figure (PL105) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Doc-page cards showed our words under a filing label (PL106) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Screen sha misses panels.py/charts.py (PL107) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Background render stopped after reply ended, twice (PL108) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Half-empty cards and bare frame not caught by any check (PL109) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Pace reached by one-card reveals on empty dark grid (PL110) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Event scene used as wallpaper in the variant pool (PL111) _(video/spacex-filings-story, unknown)_
+- 2026-12-20 · Subject scenes on the neutral backup list, reshuffled each round (PL112) _(video/spacex-filings-story, unknown)_
