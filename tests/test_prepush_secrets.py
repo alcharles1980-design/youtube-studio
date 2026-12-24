@@ -129,7 +129,14 @@ ADDED = '*" -a -E ^"*'      # the one grep that keeps the added lines
 hook_refuses('pre-push: the grep that keeps the added lines fails: refused', 'grep', ADDED, 'grep failed on the diff', rc=2)
 hook_refuses('pre-push: git cannot list the merges: refused', 'git', '*" --min-parents=3 "*', 'git cannot list')
 hook_refuses('pre-push: git diff failing in the static checks: refused', 'git', '*" --diff-filter=ACMR "*', 'nothing was checked')
-hook_refuses('pre-push: no temporary file for the pushed refs: refused', 'mktemp', '*', 'list of pushed refs', rc=1)
+hook_refuses('pre-push: no temporary file at all: refused', 'mktemp', '*', 'no temporary file, so nothing was checked', rc=1)
+def second_mktemp(b):      # the first is the note of failed tools; the second holds the list of pushed refs
+    d = b.td / 'bin'; d.mkdir(exist_ok=True)
+    (d / 'mktemp').write_text(f'#!/bin/sh\necho x >> {d}/n\n[ "$(wc -l < {d}/n)" != 2 ] || exit 1\nexec {shutil.which("mktemp")} "$@"\n'); (d / 'mktemp').chmod(0o755)
+b = box(); b.put('n.py', 'n\n'); commit(b, 'n'); second_mktemp(b); sha = b.g('rev-parse', 'HEAD')
+r = subprocess.run(['bash', '.githooks/pre-push'], cwd=b.w, input=f'refs/heads/feat/x {sha} refs/heads/feat/x {"0" * 40}\n', capture_output=True, text=True,
+                   env={**{k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_'))}, 'GIT_CONFIG_GLOBAL': '/dev/null', 'PATH': f'{b.td}/bin:' + os.environ['PATH']})
+check('pre-push: no temporary file for the pushed refs: refused', r.returncode != 0 and 'list of pushed refs' in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
 hook_refuses('pre-push: git cannot give the empty tree: refused', 'git', '*" -t tree "*', 'git cannot run')
 hook_refuses('pre-push: a ship record that cannot be read refuses', None, None, 'cannot be read, so auto-merge may be on', setup=lambda b: (b.w / '.git/ship-state-feat-x').mkdir())
 # a reader that defines a "clean" scanner and then fails to load is not used
@@ -170,7 +177,7 @@ check('pre-commit: without a temporary folder nothing is checked out', r.returnc
 # no temporary file for the diff of a push: the refusal names that, and nothing is written under an empty name
 b = box(); b.put('n.py', 'n\n'); commit(b, 'n'); sha = b.g('rev-parse', 'HEAD')
 r = subprocess.run(['bash', '.githooks/pre-push'], cwd=b.w, input=f'refs/heads/feat/x {sha} refs/heads/feat/x {"0" * 40}\n', capture_output=True, text=True,
-                   env={**{k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_'))}, 'GIT_CONFIG_GLOBAL': '/dev/null', **nth(b, 'mktemp', '*', 3, 1)})
+                   env={**{k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'AGENT_'))}, 'GIT_CONFIG_GLOBAL': '/dev/null', **nth(b, 'mktemp', '*', 4, 1)})
 out = r.stdout + r.stderr
 check('pre-push: no temporary file for the diff: the scan stops there', r.returncode != 0 and 'the secret scan' in out and 'git log failed' not in out and not (b.w / '.add').exists(), out[-900:]); b.close()
 

@@ -15,6 +15,8 @@
 
 **Two rules and why (24 Dec 2026).** `ops/asks.yaml` changed after a PASS needs a new review: it holds the owner's answers, and only his recorded words tick his box. A hand merge may not add a `.gitleaksignore` line that neither side has: each line switches a secret finding off, so it is added in a commit of its own, which the review sees.
 
+**A tool that fails refuses (24 Dec 2026).** When git, grep or another tool a hook calls fails, the commit or push is refused; run it again. `tests/test_fault_*.py` fail every call, one at a time, on fixtures that must be refused and on ones that pass. The only calls that may fail are the clean-up of old work copies.
+
 **No second review for a clean merge** (Albert, 23 Dec 2026 20:28 ET: "Yes, skip it (Recommended)"). The recorded PASS still covers the branch after main is merged in while no file other than record and generated pages changed on both sides; `scripts/agents.py` checks it. `memory/DECISIONS.md` and `ops/fix_rounds.csv` count as clean only when they hold main's lines followed by the branch's reviewed lines. GitHub's tests must still pass on the result.
 
 **Trains** (Albert, same card: "Yes, ship in batches (Recommended)"). `bash scripts/ship_train.sh <branch> <branch> ...` or `--ready` (every reviewed branch not yet on main): one `train/` branch, one run of the tests, one merge. A branch that cannot join is named and left. A red train is split in halves until the breaking branch is alone; the others ship. Rhythm: the main chat runs it every 20 minutes while branches are ready, or at once when three are. Nothing schedules it.
