@@ -173,7 +173,9 @@ try:
     async def counting(self, *a, **k):
         picture = await shot(self, *a, **k); taken[0] += 1
         if taken[0] % 10 == 0:
-            with open(count_file, 'w') as f: f.write(str(taken[0]))
+            try:
+                with open(count_file, 'w') as f: f.write(str(taken[0]))
+            except OSError: pass      # a count that cannot be written must never fail a film
         return picture
     Page.screenshot = counting
 except ImportError: print('no frame counts: playwright.async_api cannot be imported', flush=True)
@@ -397,14 +399,21 @@ def path_log(work, **kv):
 KNOWN = ('SCHEDULING', 'RUNNING', 'COMPLETED', 'ERROR', 'CANCELED', 'DELETED')
 
 
+LOCK_SAY = 50      # seconds of waiting for the heavy lock between two lines
 FETCH_LOCK_WAIT, REGAIN_WAIT = 600, 3600      # seconds a fetch decode, and the render after the cloud step, wait for another heavy job here
 class HeavyBusy(RuntimeError): pass      # another heavy job kept the lock: the job stays unfetched (waiting_lock), it is not a failed download, and neither fetch nor abandon may close the run over it
 
 
 def acquire_waiting(what, seconds, **kw):
-    """heavylock.acquire that waits up to `seconds` (or YS_HEAVY_WAIT if longer) for another heavy job instead of refusing at once"""
-    was = os.environ.get('YS_HEAVY_WAIT'); os.environ['YS_HEAVY_WAIT'] = str(max(float(was or 0), seconds))
-    try: return heavylock.acquire(what, **kw)
+    """heavylock.acquire that waits up to `seconds` (or YS_HEAVY_WAIT if longer) for another heavy job instead of refusing at once, and says so while it waits (a silent client looks stalled)"""
+    was = os.environ.get('YS_HEAVY_WAIT'); total = max(float(was or 0), seconds); t0 = time.time()
+    try:
+        while True:
+            os.environ['YS_HEAVY_WAIT'] = str(max(0.0, min(LOCK_SAY, total - (time.time() - t0))))
+            try: return heavylock.acquire(what, **kw)
+            except SystemExit as e:
+                if 'another heavy job' not in str(e) or time.time() - t0 >= total: raise
+                print(f'{what}: still waiting for another heavy job on this machine ({time.time() - t0:.0f} s of up to {total:.0f} s)', flush=True)
     finally:
         if was is None: os.environ.pop('YS_HEAVY_WAIT', None)
         else: os.environ['YS_HEAVY_WAIT'] = was

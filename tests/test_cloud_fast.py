@@ -83,6 +83,35 @@ def test_launch_step_returns_without_waiting_and_render_step_never_launches_agai
     assert len(api.launched) == n, 'the run that failed is reported, not launched again'
 
 
+def test_a_second_launch_step_on_an_open_run_creates_no_job():
+    w, v = T.make_page(); api = FakeApi('RUNNING')
+    with Patched((C, '_api', lambda: api)):
+        assert quiet(lambda: C.launch_step(v, w, 'RETRY'))[0] is True; n = len(api.launched)
+        assert quiet(lambda: C.launch_step(v, w, 'RETRY'))[0] is True
+    assert len(api.launched) == n, 'the render killed after the launch and run again pays nothing twice'
+
+
+def test_the_wait_for_the_heavy_lock_is_not_silent_and_still_gives_up():
+    p = T._lock_holder()
+    try:
+        with Patched((C, 'LOCK_SAY', 1)):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                try: C.acquire_waiting('a launch', 3, release_at_exit=False); raise AssertionError('took a held lock')
+                except SystemExit as e: assert 'another heavy job' in str(e)
+    finally: p.kill(); p.wait()
+    assert buf.getvalue().count('a launch: still waiting for another heavy job') >= 1, buf.getvalue()
+
+
+def test_a_frame_count_that_cannot_be_written_does_not_fail_the_film():
+    counting = C.JOB_PY.split('COUNTING = """', 1)[1].split('\n"""\n', 1)[0]
+    d = pathlib.Path(tempfile.mkdtemp()); (d / 'playwright').mkdir(); (d / 'playwright/__init__.py').write_text('')
+    (d / 'playwright/async_api.py').write_text('class Page:\n    async def screenshot(self, **k): return b"x"\n')
+    (d / 'film.py').write_text('import asyncio\nfrom playwright.async_api import Page\nasync def main():\n    for _ in range(25): await Page().screenshot()\n    print("filmed")\nasyncio.run(main())\n')
+    r = subprocess.run([sys.executable, '-c', counting, str(d / 'no/such/folder/n'), str(d / 'film.py')], cwd=d, capture_output=True, text=True, env=dict(os.environ, PYTHONPATH=str(d)))
+    assert r.returncode == 0 and 'filmed' in r.stdout, r.stderr
+
+
 def test_a_refused_launch_stops_before_anything_else():
     w, v = T.make_page(); api = FakeApi('RUNNING')
     with Patched((C, '_api', lambda: api), (C.paidjob, 'off_reason', lambda: 'paid jobs are OFF (test)')):
