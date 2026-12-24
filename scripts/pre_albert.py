@@ -166,9 +166,8 @@ def main():
                 elif was[n] != now[n]: bad.append(f'MADE-FROM: {n} changed after the video was made (sha256 differs): film it again')
             for part, nr in sorted((rec.get('narration') or {}).items()):
                 notes.append(f"narration used for the {part}: {nr['file']} (sha256 {nr['sha256'][:12]}), from {nr['from']}")
-                try: proven = voice_check.listed_sha(folder, nr['file']) == nr['sha256']      # THE RULE, on the bytes that are IN this film (a run folder's file is not in the video folder)
-                except SystemExit: proven = False
-                if not proven: (notes if opening else bad).append(('WARN ' if opening else '') + f"VOICE-FILM: the film's {part} narration ({nr['file']} sha256 {nr['sha256'][:12]}) is not what media.json lists under that name: film again with the listed narration, or, if the film's file is the right one, list it (python3 pipeline/render/cloud_tail.py narration <video folder>)")
+                line = voice_check.film_narration(folder, video, part, nr)      # THE RULE, on the bytes that are IN this film (a run folder's file is not in the video folder)
+                if line: (notes if opening else bad).append(('WARN ' if opening else '') + line)
             if not any(x.startswith('MADE-FROM') for x in bad): notes.append(f'{video.name} was made from exactly the current {len(now)} input files (by sha256, {recf.name})')
     for key, label, what in (('scorecard', 'SCORECARD', 'cold review (85+ and fact integrity PASS)'), ('value_review', 'VIEWER-TEST', 'viewer test (Viewer test: PASS)')):
         r = versions.review_status(folder, key); nm = r['file'].name if r['file'] else ''

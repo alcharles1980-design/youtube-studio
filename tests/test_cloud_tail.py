@@ -1,7 +1,7 @@
 """cloud_tail.py (stage 4, 23 Dec 2026): the tail of a cloud render on one job. A fake hub is a folder; the 'job' is the real cloud_tail.job run in a child process, so the join, the encodes, the
 checks and the exit code are the real ones, on a tiny fixture. Verdict parity with the local tail, money (one launch, adopt, $0 again, refusals), missing-only uploads, no local fallback.
 Run: python3 tests/test_cloud_tail.py"""
-import contextlib, hashlib, importlib.util, io, json, os, pathlib, shutil, subprocess, sys, tempfile, time, types
+import contextlib, hashlib, importlib.util, io, json, os, pathlib, shlex, shutil, subprocess, sys, tempfile, time, types
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T      # the temp folders, the pinned-encoder stub and the private heavy lock
 C, Patched, ROOT, chunks = T.C, T.Patched, T.ROOT, T.chunks
@@ -804,7 +804,7 @@ def test_a_listed_mix_that_names_no_bytes_is_refused_by_name():
         for where in (v, pathlib.Path(tempfile.mkdtemp())):      # with a plain hook on this machine, and with none (it would be fetched past the unnamed mix)
             if where != v: shutil.copy(v / 'media.json', where / 'media.json')
             try: voice_check.pick_narration(where, None, 'hook', download=False); assert False, (files, where)
-            except SystemExit as e: assert 'without a sha256' in str(e) and 'cloud_tail.py narration' in str(e), e
+            except SystemExit as e: assert 'without a sha256' in str(e) and 'no command can name' in str(e) and 'cloud_tail.py narration' not in str(e), e      # the mix is not on disk
     m['files'] = {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'}; (v / 'media.json').write_text(json.dumps(m))      # no mix: strings are still read (the Buffett video)
     assert voice_check.pick_narration(v, w, 'hook', download=False) == h
 
@@ -815,7 +815,8 @@ def follow(message, W):
     words = shlex.split(message[message.index('python3 pipeline/render/cloud_tail.py narration'):].split('  ')[0])
     out = io.StringIO()
     with Patched((huggingface_hub, 'HfApi', lambda: W.api), (C, 'throttled', lambda api: api), (sys, 'argv', words[1:])), contextlib.redirect_stdout(out):
-        runpy.run_path(str(ROOT / words[1]), run_name='__main__')
+        try: runpy.run_path(str(ROOT / words[1]), run_name='__main__')
+        except SystemExit as e: raise AssertionError(f'the printed command stopped: {e}')      # a failed test, never an exit of the test run
     return out.getvalue()
 
 
@@ -832,6 +833,119 @@ def listed_as(v, files):
 def entry(f): return dict(sha256=CT.sha256(f), size=f.stat().st_size)
 
 
+# ---------- every stop or FAIL line that names a remedy, in every form that can print it: the PRINTED command is run and the same check asked again ----------
+def narration_args(line):
+    """-> the file arguments of the command the line prints, or None when it prints none"""
+    if 'cloud_tail.py narration' not in line: return None
+    return shlex.split(line[line.index('python3 pipeline/render/cloud_tail.py narration'):].split('  ')[0])[4:]
+
+
+def listed_files(v): return json.loads((v / 'media.json').read_text())['files']
+
+
+def remedy_case(c, v, w, h, b):
+    """one row: -> (the state, what is in use, how the stops are asked)"""
+    mix = v / 'voice/hook_mix.wav'; run = w / 'voice'; run.mkdir(exist_ok=True)
+    got = w / 'hf' / v.name / 'voice'      # a fetched copy
+    def renders(hook, body): return lambda: [l for l in voice_check.check(v, w, 'render', hook=hook, body=body)[1] if l.startswith('FAIL')]
+    def refusal(part='hook'):
+        def ask():
+            try: voice_check.pick_narration(v, w, part, download=False); return []
+            except SystemExit as e: return [str(e)]
+        return ask
+    def film(files):      # the delivery check, on what the film records
+        rec = voice_check.write_record(w / 'hook_v.mp4', v, 'render', files, w)
+        def ask():
+            n = json.loads(rec.read_text())['narration']
+            return [x for x in (voice_check.film_narration(v, w / 'hook_v.mp4', p, n[p]) for p in sorted(n)) if x]
+        return ask
+    def move(src, d): d.mkdir(parents=True, exist_ok=True); shutil.move(src, d / src.name); return d / src.name
+    def other(path, seconds=None): tone(path, seconds or (3.05 if path.name == 'body.wav' else 2.1)); return path      # other bytes, a length the timings still accept
+    good = {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}
+    strings = {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'}
+    if c == 'video folder, plain strings': listed_as(v, strings); return renders(h, b), [h, b]
+    if c == 'video folder, no sha256': listed_as(v, {'voice/hook.wav': {'what': 'x'}, 'voice/body.wav': {'size': 1}}); return renders(h, b), [h, b]
+    if c == 'video folder, an empty sha256 and a broken one': listed_as(v, {'voice/hook.wav': {'sha256': ''}, 'voice/body.wav': {'sha256': 'aa'}}); return renders(h, b), [h, b]
+    if c == 'first voice': listed_as(v, {}); return renders(h, b), [h, b]
+    if c == 'other bytes than listed': listed_as(v, good); other(b); return renders(h, b), [b]
+    if c == 'run folder': listed_as(v, strings); h2, b2 = move(h, run), move(b, run); return renders(h2, b2), [h2, b2]
+    if c == 'fetched copy': listed_as(v, strings); h2, b2 = move(h, got), move(b, got); return renders(h2, b2), [h2, b2]
+    if c == 'mix listed nowhere beside the listed plain hook': listed_as(v, good); other(mix); return renders(mix, b), [mix]
+    if c == 'a mix not listed, its plain hook not listed either': listed_as(v, {'voice/body.wav': entry(b)}); other(mix); return renders(mix, b), [mix, h]
+    if c == 'unnamed mix, a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': 'the mix'}); return refusal(), [mix, h]
+    if c == 'unnamed mix, everything a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': 'the mix', **strings}); return refusal(), [mix, h]
+    if c == 'unnamed mix, empty sha256': other(mix); listed_as(v, {'voice/hook_mix.wav': {'sha256': ''}, 'voice/hook.wav': {'sha256': ''}}); return refusal(), [mix, h]
+    if c == 'unnamed mix in a run folder': other(run / 'hook_mix.wav'); listed_as(v, {'voice/hook_mix.wav': 'the mix'}); return refusal(), [run / 'hook_mix.wav', h]
+    if c == 'mix with a sum, plain hook a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': entry(mix), 'voice/hook.wav': 'the hook'}); return refusal(), [mix, h]
+    if c == 'old mix passed over, the new one is listed by its line':
+        other(run / 'hook_mix.wav'); listed_as(v, good | {'voice/hook_mix.wav': dict(sha256='0' * 64)})      # the video folder's plain hook is used, and the line about the run folder's mix is printed
+        def ask():
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out): voice_check.pick_narration(v, w, 'hook', download=False)
+            return [l for l in out.getvalue().splitlines() if 'is not the listed hook_mix.wav' in l]
+        return ask, [run / 'hook_mix.wav', h]
+    if c == 'note after the tail job, run folder':
+        listed_as(v, {'voice/hook.wav': entry(h)}); b2 = move(b, run)
+        def ask():
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out): CT.narration_note(v, [h, b2])
+            return out.getvalue().splitlines()
+        return ask, [b2]
+    if c == 'film, video folder': listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': 'the body'}); return film({'hook': h, 'body': b}), [b]
+    if c == 'film, run folder': listed_as(v, {}); h2, b2 = move(h, run), move(b, run); return film({'hook': h2, 'body': b2}), [h2, b2]
+    if c == 'film, run folder, other bytes listed': listed_as(v, good); b.unlink(); b2 = other(run / 'body.wav'); return film({'hook': h, 'body': b2}), [b2]
+    if c == 'film, fetched copy': listed_as(v, strings); h2, b2 = move(h, got), move(b, got); return film({'hook': h2, 'body': b2}), [h2, b2]
+    # ---- no command can help: words only
+    if c == 'words: film, the video folder holds a third body': listed_as(v, good); b2 = other(run / 'body.wav'); other(b, 3.1); return film({'hook': h, 'body': b2}), None
+    if c == 'words: film, its file is on this machine no more': listed_as(v, good); b2 = other(run / 'body.wav'); ask = film({'hook': h, 'body': b2}); b2.unlink(); return ask, None
+    if c == 'words: unnamed mix that is not here': listed_as(v, {'voice/hook_mix.wav': 'the mix', 'voice/hook.wav': 'the hook'}); return refusal(), None
+    if c == 'words: mix with a sum, plain hook a string and not here': listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/hook.wav': 'the hook'}); h.unlink(); return refusal(), None
+    if c == 'words: mix listed, no plain-hook entry, only the hook here': listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/body.wav': entry(b)}); return renders(h, b), None
+    if c == 'words: mix listed, plain hook with an empty sha256': listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/hook.wav': {'sha256': ''}, 'voice/body.wav': entry(b)}); h.unlink(); other(run / 'hook.wav'); return lambda: [voice_check.not_the_listed(v, run / 'hook.wav')] if voice_check.not_the_listed(v, run / 'hook.wav') else [], None
+    raise KeyError(c)
+
+
+REMEDY_CASES = ['video folder, plain strings', 'video folder, no sha256', 'video folder, an empty sha256 and a broken one', 'first voice', 'other bytes than listed', 'run folder', 'fetched copy',
+                'mix listed nowhere beside the listed plain hook', 'a mix not listed, its plain hook not listed either', 'unnamed mix, a plain string', 'unnamed mix, everything a plain string', 'unnamed mix, empty sha256',
+                'unnamed mix in a run folder', 'mix with a sum, plain hook a plain string', 'old mix passed over, the new one is listed by its line', 'note after the tail job, run folder',
+                'film, video folder', 'film, run folder', 'film, run folder, other bytes listed', 'film, fetched copy',
+                'words: film, the video folder holds a third body', 'words: film, its file is on this machine no more', 'words: unnamed mix that is not here', 'words: mix with a sum, plain hook a string and not here',
+                'words: mix listed, no plain-hook entry, only the hook here', 'words: mix listed, plain hook with an empty sha256']
+
+
+def test_every_remedy_printed_can_be_followed():
+    """rounds 2 and 3 failed on a printed command that could not work: a placeholder, no run folder, the same stop again, a third file listed"""
+    wrong = []
+    for c in REMEDY_CASES:
+        try: one_remedy(c)
+        except Exception as e: wrong.append(f'{c}: {type(e).__name__}: {str(e)[:300]}')
+    assert not wrong, '\n'.join(wrong)
+
+
+def one_remedy(c):
+    v, w, h, b = voiced(); ask, used = remedy_case(c, v, w, h, b)
+    stops = ask(); assert stops, 'no stop to remedy'
+    before = listed_files(v)
+    if used is None:
+        for line in stops: assert narration_args(line) is None and len(line) > 60, ('a command where none can help', line)
+        return
+    used = {str(f): CT.sha256(f) for f in used}; named = {}
+    for _ in range(2):      # a second stop may name a second file (hook, then body)
+        line = ask()
+        if not line: break
+        args = narration_args(line[0]); assert args, ('no command', line[0])
+        assert all(a in used for a in args), ('the command names a file that is not the one in use', args, list(used))
+        named.update({pathlib.Path(a).name: used[a] for a in args})
+        with World() as W: follow(line[0], W)
+    left = ask(); assert not left, ('the stop is still there', left)
+    after = listed_files(v)
+    for name, sha in named.items(): assert after['voice/' + name]['sha256'] == sha, (name, 'the bytes listed are not the bytes in use')
+    changed = {k for k in after if after[k] != before.get(k)}
+    assert changed <= {'voice/' + n for n in named}, ('the command changed an entry it did not name', changed)
+
+
+
+
 def test_only_a_file_proven_to_be_the_listed_one_goes_into_a_full_render():
     """confirmation of the narration stop: it compared by name, so a mix listed nowhere, a name listed as a plain string and an entry with no sum all went into a full render with no word"""
     v, w, h, b = voiced(); mix = h.with_name('hook_mix.wav'); tone(mix, 2)
@@ -846,15 +960,16 @@ def test_only_a_file_proven_to_be_the_listed_one_goes_into_a_full_render():
         ok, lines = voice_check.check(v, w, 'render'); bad = [l for l in lines if l.startswith('FAIL') and 'cloud_tail.py narration' in l]
         assert not ok and len(bad) == (2 if part == 'both' else 1), (label, lines)
         ok, lines = voice_check.check(v, w, 'opening'); assert ok and any(l.startswith('WARN body' if part == 'body' else 'WARN hook') for l in lines), (label, lines)      # an opening goes on and says it
-        with World() as W:      # the remedy, followed as printed
-            follow(bad[0], W)
+        with World() as W:      # the remedies, followed as printed: each line names the file it is about
+            for x in bad: follow(x, W)
         ok, lines = voice_check.check(v, w, 'render'); assert ok, (label, lines)
     # a fetched copy that nothing proves: the printed command is told where it lies, and works
     listed_as(v, {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'})
     got = pathlib.Path(tempfile.mkdtemp()) / 'hf/videos/x'; (got / 'voice').mkdir(parents=True); shutil.move(h, got / 'voice/hook.wav'); shutil.move(b, got / 'voice/body.wav')
     ok, lines = voice_check.check(v, w, 'render', hook=got / 'voice/hook.wav', body=got / 'voice/body.wav'); bad = [l for l in lines if l.startswith('FAIL')]
     assert not ok and len(bad) == 2, lines
-    with World() as W: follow(bad[0], W)
+    with World() as W:
+        for x in bad: follow(x, W)
     ok, lines = voice_check.check(v, w, 'render', hook=got / 'voice/hook.wav', body=got / 'voice/body.wav'); assert ok, lines
 
 
@@ -864,17 +979,15 @@ def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
     try: voice_check.pick_narration(v, w, 'hook', download=False); assert False
     except SystemExit as e: msg = str(e)
     with World() as W:
-        try: follow(msg, W)
-        except SystemExit as e: raise AssertionError(f'the command the refusal names refused too: {e}')
-    ok, lines = voice_check.check(v, w, 'render'); assert ok, lines
+        follow(msg, W)
+    lines = voice_check.check(v, w, 'render')[1]; assert not [l for l in lines if l.startswith('FAIL hook')], lines      # the body has its own line
     for files in ({'voice/hook_mix.wav': {'what': 'no sum'}}, {'voice/hook_mix.wav': {'sha256': 'aa'}, 'voice/hook.wav': 'the hook'}):      # the other two forms of a mix that names no bytes
         listed_as(v, files)
         try: voice_check.pick_narration(v, w, 'hook', download=False); assert False, files
         except SystemExit as e: msg = str(e)
         with World() as W:
-            try: follow(msg, W)
-            except SystemExit as e: raise AssertionError(f'the command the refusal names refused too ({files}): {e}')
-        assert voice_check.check(v, w, 'render')[0], files
+            follow(msg, W)
+        assert not [l for l in voice_check.check(v, w, 'render')[1] if l.startswith('FAIL hook')], files
     # the mix is not on this machine and nothing shows the plain hook is another voice: the listed mix is never dropped
     for old in ({'voice/hook.wav': 'the hook'}, {}, {'voice/hook.wav': {'what': 'x'}}):
         mix.unlink(missing_ok=True); files = dict(old, **{'voice/hook_mix.wav': 'the mix'}); listed_as(v, files)
@@ -888,14 +1001,14 @@ def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
     b.unlink()
     with World() as W:
         try: follow('python3 pipeline/render/cloud_tail.py narration ' + str(v), W); assert False, 'listed nothing and said nothing'
-        except SystemExit as e: assert 'no hook or body wav' in str(e), e
+        except AssertionError as e: assert 'no hook or body wav' in str(e), e
 
 
 def test_the_render_s_note_names_the_run_folder_its_command_needs():
     v, w, h, b = fixture(); (w / 'voice').mkdir(exist_ok=True); shutil.move(b, w / 'voice/body.wav'); shutil.move(h, v / 'voice/hook.wav')
     out = io.StringIO()
     with contextlib.redirect_stdout(out): CT.narration_note(v, [v / 'voice/hook.wav', w / 'voice/body.wav'])
-    said = out.getvalue(); assert f'cloud_tail.py narration {v} {w}  and commit' in said, said
+    said = out.getvalue(); assert f'cloud_tail.py narration {v} {v}/voice/hook.wav {w}/voice/body.wav  and commit' in said, said
     with World() as W: follow(said, W)
     assert voice_check.listed_sha(v, 'body.wav') == CT.sha256(w / 'voice/body.wav')
 
@@ -927,6 +1040,13 @@ def test_the_delivery_check_stops_an_unproven_narration_and_shows_an_opening_s_w
     other = w / 'voice'; other.mkdir(exist_ok=True); tone(other / 'body.wav', 3.1)      # the film records a run folder's body that media.json does not list
     voice_check.write_record(film_, v, 'render', {'hook': h, 'body': other / 'body.wav'}, w)
     _, out = gate(v, film_, '--render'); assert "FAIL VOICE-FILM: the film's body narration" in out and "the film's hook narration" not in out, out[-1500:]
+    voice_check.write_record(film_, v, 'opening', {'hook': h, 'body': other / 'body.wav'}, w)      # an opening's own record: the line reaches the report as a warning
+    _, out = gate(v, film_, '--opening'); assert "NOTE WARN VOICE-FILM: the film's body narration" in out and 'FAIL VOICE-FILM' not in out, out[-1500:]      # never a stop
+    voice_check.write_record(film_, v, 'render', {'hook': h, 'body': other / 'body.wav'}, w)
+    b.unlink(); _, out = gate(v, film_, '--render'); line = [l for l in out.splitlines() if l.startswith('FAIL VOICE-FILM')]
+    assert line, out[-1500:]
+    with World() as W: follow(line[0], W)      # the line the report prints, followed
+    _, out = gate(v, film_, '--render'); assert 'VOICE-FILM' not in out, out[-1500:]
 
 
 def test_the_preview_sample_says_when_its_narration_is_not_the_listed_one():
@@ -1018,12 +1138,18 @@ def log(what): print('CALL ' + what, flush=True)
 def stub(name, **kw):
     m = types.ModuleType(name); m.__dict__.update(kw); sys.modules[name] = m; return m
 nothing = lambda *a, **k: None
-stub('render_lock', acquire=nothing, release=nothing, stop=nothing); stub('diskcheck', preflight=nothing); stub('heavylock', acquire=nothing, release=nothing); stub('media_safe'); stub('render_tail')
+stub('render_lock', acquire=nothing, release=nothing, stop=nothing); stub('diskcheck', preflight=nothing); stub('heavylock', acquire=nothing, release=nothing); stub('media_safe'); stub('render_tail', finish=lambda *a, **k: log('local tail') or 0)
 stub('paidjob', off_reason=lambda: None); stub('fingerprint', require_render_env=lambda: sys.executable, hook_fingerprint=lambda *a: b'k'); stub('progress', write=nothing); stub('fonts', install=nothing)
 stub('contract_check', render_gate=lambda *a, **k: (False, [], '')); stub('plan_gate', gate=lambda *a, **k: (True, [])); stub('plan_holds', from_folder=lambda v: ([], ''), lines=lambda h: [])
-stub('cloud_tail', NotReady=type('NotReady', (Exception,), {}), pushed_head=lambda: log('pushed_head') or 'c', render_step=lambda *a, **k: log('tail job'))
-def launch(*a, **k): log('film jobs'); sys.exit(7)      # reached means a paid job would start: the stand-in ends there
-stub('cloud_render', launch_step=launch, render_step=lambda *a, **k: log('film jobs'))
+import contextlib, hashlib, os, pathlib
+def tail(video, work, hook_wav, body_wav, *a, proven=None, **k):
+    log('tail job'); log('proven ' + ('same' if proven == [hashlib.sha256(pathlib.Path(w).read_bytes()).hexdigest() for w in (hook_wav, body_wav)] else 'differs' if proven else 'none')); sys.exit(8)
+stub('cloud_tail', NotReady=type('NotReady', (Exception,), {}), pushed_head=lambda: log('pushed_head') or 'c', render_step=tail)
+def launch(*a, **k):
+    log('film jobs'); swap = os.environ.get('YS_STAND_SWAP')
+    if not swap: sys.exit(7)      # reached means a paid job would start: the stand-in ends there
+    if swap != 'none': open(swap, 'ab').write(b'another take')      # a wav swapped while the pictures are filmed
+stub('cloud_render', launch_step=launch, render_step=lambda *a, **k: None, jobs_out=lambda *a: contextlib.nullcontext())
 real = subprocess.run
 subprocess.run = lambda cmd, *a, **k: real(cmd, *a, **k) if str(cmd[0]) == 'ffprobe' else types.SimpleNamespace(returncode=0, stdout='', stderr='')      # build.py, hook_page.py, shoot.py stand in
 sys.argv = sys.argv[1:]
@@ -1031,18 +1157,34 @@ runpy.run_path(sys.argv[0], run_name='__main__')
 """
 
 
-def real_render_video(v, w):
+def real_render_video(v, w, *flags, swap=None):
     """the real entry of a full render, every module but voice_check stood in: -> (exit code, what it said)"""
-    r = subprocess.run([sys.executable, '-c', STAND_IN, str(ROOT / 'pipeline/render/engine/render_video.py'), str(v), str(w)], capture_output=True, text=True, timeout=200)
+    env = dict(os.environ, **({'YS_STAND_SWAP': str(swap)} if swap else {}))
+    r = subprocess.run([sys.executable, '-c', STAND_IN, str(ROOT / 'pipeline/render/engine/render_video.py'), str(v), str(w), *flags], capture_output=True, text=True, timeout=200, env=env)
     return r.returncode, r.stdout + r.stderr
 
 
 def test_a_full_render_with_an_unlisted_body_exits_before_any_job_is_launched():
     v, w, h, b = voiced(); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
     rc, out = real_render_video(v, w); assert rc == 7 and 'CALL film jobs' in out, ('the stand-in must be able to see a launch', rc, out[-2000:])
+    rc, out = real_render_video(v, w, '--draft', '--chunks'); assert rc == 0 and 'CALL local tail' in out, ('the stand-in must be able to see a draft encode', rc, out[-2000:])
     tone(b, 3.05)      # another body than the listed one
     rc, out = real_render_video(v, w)
     assert rc == 1 and 'CALL film jobs' not in out and 'CALL tail job' not in out and 'FAIL body:' in out, (rc, out[-2000:])
+    rc, out = real_render_video(v, w, '--draft', '--chunks')
+    assert rc == 1 and 'CALL local tail' not in out and 'FAIL body:' in out, ('a draft is stopped the same way', rc, out[-2000:])
+
+
+def test_a_wav_swapped_during_the_filming_reaches_no_tail_job():
+    v, w, h, b = voiced(); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+    rc, out = real_render_video(v, w, swap='none'); assert rc == 8 and 'CALL proven same' in out, ('render_video hands the tail the sums it checked', rc, out[-2000:])
+    rc, out = real_render_video(v, w, swap=b); assert rc == 8 and 'CALL proven differs' in out, ('the sums must be the ones from BEFORE the filming', rc, out[-2000:])
+    v, w, h, b = fixture(); sums = [CT.sha256(h), CT.sha256(b)]
+    with World() as W:
+        tone(b, 3.05)
+        try: CT.run(v, w, h, b, 'HEAD', api=W.api, proven=sums); raise AssertionError('a tail job was launched on a swapped wav')
+        except CT.TailFailed as e: assert 'changed after the render checked it' in str(e), e
+        assert not W.api.launched and not W.rows('ESTIMATE')
 
 
 def test_render_video_checks_the_narration_and_stops_before_anything_is_launched():

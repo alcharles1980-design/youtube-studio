@@ -12,7 +12,7 @@ A full render (and the delivery check) uses a narration file only when media.jso
   python3 pipeline/qa/voice_check.py content/<video> [--work WORK] [--stage opening|render]
 Stage opening (default) checks the hook, and the body too when body.wav and body_sentences.json are both there; render needs both.
 Exit 1 on a mismatch, a missing file, or ffprobe failing. Prints the sha256 of every file it chose."""
-import difflib, hashlib, json, pathlib, re, shlex, subprocess, sys
+import difflib, hashlib, json, os, pathlib, re, shlex, subprocess, sys
 
 TOL = 0.5          # seconds
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import legacy_exceptions
@@ -73,25 +73,69 @@ def listing(video):
 
 
 def listed_sha(video, name):
-    """the sha256 media.json lists for voice/<name>, or None (not listed, or a plain string, which names no bytes)"""
+    """the sha256 media.json lists for voice/<name>, or None: not listed, a plain string, or a sum that is not 64 hex characters. An empty or broken sum never counts as a match, nor as a difference."""
     e = listing(video).get('voice/' + name)
-    return e.get('sha256') if isinstance(e, dict) else None
+    s = e.get('sha256') if isinstance(e, dict) else None
+    return s if isinstance(s, str) and re.fullmatch(r'[0-9a-f]{64}', s) else None
 
 
-def list_command(video, folder=None):
-    """the command that lists the narration with its bytes; `folder` (holds voice/) when the files are not in the video folder"""
-    v = pathlib.Path(video); extra = ''
-    if folder is not None and pathlib.Path(folder).resolve() != v.resolve(): extra = ' ' + shlex.quote(str(folder))
-    return f'python3 pipeline/render/cloud_tail.py narration {shlex.quote(str(video))}{extra}'
+# ---------- THE remedies. Every command that lists narration is printed from here, with the real paths of the case; where no command can help, none is printed ----------
+NARRATION_CMD = 'python3 pipeline/render/cloud_tail.py narration'
 
 
-def refuse_unnamed_mix(video):
+def list_command(video, files):
+    """-> the command that lists exactly these files (and no other) for this video"""
+    return ' '.join([NARRATION_CMD] + [shlex.quote(os.path.abspath(p)) for p in (video, *files)])
+
+
+def remedy(video, files, lead='List it first', then=''):
+    """files: the narration files whose bytes are in use. -> '<lead>: <command naming them>  <then>', or one sentence of what to do by hand when the command could not do it"""
+    video = pathlib.Path(video); need = [pathlib.Path(f) for f in files]
+    if not (video / 'media.json').exists(): return f'{video}/media.json is missing, so nothing can be listed: copy content/_template/media.json there, fill in the folder, and run this again.'
+    try: media_folder(video / 'media.json')
+    except SystemExit as e: return f'{e}.'
+    listed = listing(video)
+    for f in [f for f in need if f.name == 'hook_mix.wav']:      # the plain hook of a mix is listed with it: it is what tells this voice from another
+        plain = f.with_name('hook.wav')
+        if any(x.name == 'hook.wav' for x in need): continue
+        if plain.is_file():
+            if listed_sha(video, 'hook.wav') != sha256(plain): need.append(plain)
+        elif 'voice/hook.wav' in listed and not listed_sha(video, 'hook.wav'):
+            return f'No command can list it while media.json names voice/hook.wav without a usable sha256 and no hook.wav lies beside {f}: put the plain hook.wav of this voice there, or delete the voice/hook.wav entry from media.json, then run this again.'
+    names = {f.name for f in need}
+    if 'hook.wav' in names and 'hook_mix.wav' not in names and 'voice/hook_mix.wav' in listed and not listed_sha(video, 'hook.wav'):
+        return 'No command can list it while media.json lists hook_mix.wav and nothing shows that this hook.wav is another voice: if this voice has no effects mix, delete the voice/hook_mix.wav entry from media.json; else put the mix beside it. Then run this again.'
+    return f'{lead}: {list_command(video, need)}  {then}'.rstrip()
+
+
+def film_narration(video, film, part, nr):
+    """the pre-delivery check, on the narration a film's record names: -> None when media.json lists those bytes, else one line with what to do"""
+    video, work = pathlib.Path(video), pathlib.Path(film).parent; name = pathlib.Path(str(nr['file'])).name; want = nr['sha256']
+    head = f"VOICE-FILM: the film's {part} narration ({name} sha256 {want[:12]}) is not what media.json lists under that name"
+    try:
+        if listed_sha(video, name) == want: return None
+        own = video / 'voice' / name
+        places = [own, work / 'voice' / name, *sorted(work.glob(f'hf/**/voice/{name}')), *sorted(video.glob(f'hf/**/voice/{name}'))]
+        held = next((f for f in places if f.is_file() and sha256(f) == want), None)
+        if held is None: return f'{head}: no file with those bytes is on this machine, so nothing can list them: film again with the listed narration'
+        if own.is_file() and sha256(own) != want: return f'{head}: film again ({own} is another file than the one in the film)'
+        return f"{head}: film again with the listed narration, or, if the film's file is the right one: " + remedy(video, [held], 'list it')
+    except SystemExit as e: return f'{head}: {e}'
+
+
+def refuse_unnamed_mix(video, work=None):
     """a listed effects mix (and the plain hook listed beside it) must name its bytes, or nothing can tell the right file from another"""
     files = listing(video)
     if 'voice/hook_mix.wav' not in files: return
-    for k in ('voice/hook_mix.wav', 'voice/hook.wav'):
-        if k in files and not (isinstance(files[k], dict) and files[k].get('sha256')):
-            raise SystemExit(f'VOICE CHECK: {video}/media.json lists {k} without a sha256 (a plain string?) and an effects mix is listed: put the narration wavs in {video}/voice/ and list them: {list_command(video)}')
+    both = [n for n in ('hook_mix.wav', 'hook.wav') if 'voice/' + n in files]
+    unnamed = [n for n in both if not listed_sha(video, n)]
+    if not unnamed: return
+    folders = [pathlib.Path(video)] + ([pathlib.Path(work)] if work else [])
+    here = [next((d / 'voice' / n for d in folders if (d / 'voice' / n).is_file()), None) for n in both]
+    head = f"VOICE CHECK: {video}/media.json lists {' and '.join('voice/' + n for n in unnamed)} without a sha256 (a plain string?) and an effects mix is listed"
+    if all(here): raise SystemExit(f"{head}. {remedy(video, here, 'List the narration first')}")
+    absent = ' or '.join('voice/' + n for n, f in zip(both, here) if not f)
+    raise SystemExit(f"{head}, and no {absent} is in {' or '.join(map(str, folders))}, so no command can name its bytes: put it into {video}/voice/ and run this again, or delete its entry from media.json if this voice has none.")
 
 
 def mix_is_listed_for(video, hook):
@@ -105,16 +149,15 @@ def not_the_listed(video, path):
     these bytes. -> None when that is proven, else one line: why not, and what to do. Anything that cannot be proven is refused, never guessed from names."""
     path = pathlib.Path(path); name = path.name; files = listing(video); want = listed_sha(video, name)
     if want and sha256(path) == want: return None
-    cmd = list_command(video, path.parent.parent if path.parent.name == 'voice' else None)      # a fetched copy (WORK/hf/...) or a run folder: the command is told where
     if want:
-        return (f'{path} (sha256 {sha256(path)[:12]}) is NOT the {name} media.json lists (sha256 {want[:12]}). If this is the new voice, list it first: '
-                f'{cmd}  (it REPLACES the listed file). If it is an old file, move it away: the listed one is then fetched')
+        return (f'{path} (sha256 {sha256(path)[:12]}) is NOT the {name} media.json lists (sha256 {want[:12]}). If it is an old file, move it away: the listed one is then used. '
+                + remedy(video, [path], 'If this is the new voice, list it first', '(it REPLACES the listed file)'))
     if 'voice/' + name in files:
-        return f'{path}: media.json lists voice/{name} without a sha256, so nothing can tell this file from another. List its bytes first: {cmd}  (it says so when it replaces the file on the dataset)'
+        return f'{path}: media.json lists voice/{name} without a sha256, so nothing can tell this file from another. ' + remedy(video, [path], 'List its bytes first', '(it says so when it replaces the file on the dataset)')
     other = [n for n in ('hook_mix.wav', 'hook.wav') if n != name and 'voice/' + n in files] if name.startswith('hook') else []
     if other:
-        return f'{path} is listed nowhere, but media.json lists {other[0]} for this part. If this is the new file, list it first: {cmd}  If it is an old file, move it away'
-    return f'{path} is listed nowhere in media.json, so nothing proves it is the narration of this video. List it first: {cmd}'
+        return f'{path} is listed nowhere, but media.json lists {other[0]} for this part. If it is an old file, move it away. ' + remedy(video, [path], 'If this is the new file, list it first')
+    return f'{path} is listed nowhere in media.json, so nothing proves it is the narration of this video. ' + remedy(video, [path])
 
 
 def pick_narration(video, work=None, part='hook', download=True, listing_it=False):
@@ -123,7 +166,7 @@ def pick_narration(video, work=None, part='hook', download=True, listing_it=Fals
     video = pathlib.Path(video); work = pathlib.Path(work) if work else None
     names = ['hook_mix.wav', 'hook.wav'] if part == 'hook' else ['body.wav']
     stood_in = False
-    if part == 'hook' and not listing_it: refuse_unnamed_mix(video)
+    if part == 'hook' and not listing_it: refuse_unnamed_mix(video, work)
     for base in [video] + ([work] if work else []):
         for n in names:
             f = base / 'voice' / n
@@ -131,7 +174,7 @@ def pick_narration(video, work=None, part='hook', download=True, listing_it=Fals
             if n == 'hook.wav' and mix_is_listed_for(video, f):
                 stood_in = True; print(f'VOICE CHECK: {f} is not used: media.json lists hook_mix.wav for this voice', flush=True); continue
             if n == 'hook_mix.wav' and stood_in and listed_sha(video, n) != sha256(f):      # an old run folder: not this voice's mix
-                print(f'VOICE CHECK: {f} is not used: it is not the listed hook_mix.wav. If it is the new mix, put it in {video}/voice/ and run: python3 pipeline/render/cloud_tail.py narration {video}', flush=True); continue
+                print(f"VOICE CHECK: {f} is not used: it is not the listed hook_mix.wav. {remedy(video, [f], 'If it is the new mix, list it')}", flush=True); continue
             return f
     if not download: return None
     mj = video / 'media.json'
@@ -146,8 +189,8 @@ def pick_narration(video, work=None, part='hook', download=True, listing_it=Fals
         except Exception as e:
             if n in listed: raise SystemExit(f'VOICE CHECK: voice/{n} is listed in media.json but could not be fetched ({type(e).__name__}): run the same command again')      # never swapped for another file
             last = e; continue
-        want = (files.get('voice/' + n) or {}).get('sha256') if n in listed else None
-        if want and sha256(f) != want: raise SystemExit(f'VOICE CHECK: voice/{n} on Hugging Face is not the narration media.json lists (sha256): put the right file in {video}/voice/ and publish it: {list_command(video)}')
+        want = listed_sha(video, n) if n in listed else None
+        if want and sha256(f) != want: raise SystemExit(f'VOICE CHECK: voice/{n} on Hugging Face is not the narration media.json lists (sha256 {want[:12]}): put the file with that sha256 into {video}/voice/ and run this again')
         return f
     raise SystemExit(f'VOICE CHECK: no {part} narration on disk or on Hugging Face ({type(last).__name__}): run the voice step or fetch it')
 

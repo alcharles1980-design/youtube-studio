@@ -6,7 +6,7 @@ While it waits it prints one status line a minute; the job prints a line at leas
 
   render_video.py --path cloud calls it after the chunks are filmed (render_step).
   python3 pipeline/render/cloud_tail.py master WORK     fetch the master of WORK's last cloud render (it stays in the cloud otherwise)
-  python3 pipeline/render/cloud_tail.py narration content/<folder> [WORK]     put the narration wavs on the dataset and list them in media.json: run after voice assembly and commit media.json (a full render stops on a narration not listed with its bytes)
+  python3 pipeline/render/cloud_tail.py narration content/<folder> [WORK | FILE.wav ...]     put the narration wavs on the dataset and list them in media.json: run after voice assembly and commit media.json (a full render stops on a narration not listed with its bytes)
   python3 pipeline/render/cloud_tail.py job DIR         INSIDE the job only (pipeline/cloudjobs/run_tail.py)
 
 SAME CODE, SAME VERDICT: the job runs render_tail.finish (the function the local render runs) from the PUSHED commit, on the same chunk bytes (checked by sha256), the same hook film and the
@@ -291,7 +291,7 @@ def watcher(api, video, work, key, narration):
     return watch, state
 
 
-def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: None):
+def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: None, proven=None):
     """-> the job's result (dict: rc, outputs {name: sha256, size, frames}, key). Raises when there is none."""
     video, work = pathlib.Path(video).resolve(), pathlib.Path(work).resolve()
     if api is None:
@@ -304,6 +304,8 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
         with said('waiting for the heavy lock of this machine (another heavy job holds it)'): mine = C.acquire_waiting('cloud tail: read the inputs', C.REGAIN_WAIT, release_at_exit=False)
         try: spec, files, total = gather(video, work, hook_wav, body_wav, commit)
         finally: heavylock.release(mine)
+        if proven and [x['wav_sha'] for x in spec['voice']] != list(proven):      # the filming took an hour: these must still be the bytes the render checked
+            raise TailFailed('a narration wav changed after the render checked it (sha256), so no tail job is launched: run the render again')
         key = spec['key']; res = result_of(api, key, work)
         if res and not complete(res): res = None
         records = lambda: [r for r in paidjob.records('tail', video.name) if r['key'] == key and r['state'] == 'open']
@@ -383,16 +385,17 @@ def fetch(api, work, res, names=LOCAL):
 
 
 # ---------- the narration on the dataset (a machine with no run folder fetches it from there: voice_check.pick_narration) ----------
-def publish_narration(api, video, wavs):
-    """each narration wav (and voice/hook.wav beside a chosen hook_mix.wav) is at <media.json folder>voice/<name> on the dataset and listed in media.json with its sha256 and size.
+def publish_narration(api, video, wavs, beside=True):
+    """beside=False: exactly the files named (the command a refusal prints names each one).
+    each narration wav (and voice/hook.wav beside a chosen hook_mix.wav) is at <media.json folder>voice/<name> on the dataset and listed in media.json with its sha256 and size.
     Uploads only what is not there with the same bytes. -> the names that changed"""
     import voice_check
     video = pathlib.Path(video); mj = video / 'media.json'; folder = voice_check.media_folder(mj); m = json.loads(mj.read_text()); repo = m.get('repo_id', C.REPO)
     wavs = [pathlib.Path(w) for w in wavs]
-    wavs += [w.with_name('hook.wav') for w in wavs if w.name == 'hook_mix.wav' and w.with_name('hook.wav').exists()]
+    if beside: wavs += [w.with_name('hook.wav') for w in wavs if w.name == 'hook_mix.wav' and w.with_name('hook.wav').exists()]
     names = {w.name for w in wavs}; entries = m.setdefault('files', {}); changed = []; upload = []
     if 'hook_mix.wav' not in names and 'voice/hook_mix.wav' in entries:      # the same voice on a machine that lacks its mix is not a voice without one
-        old_hook = entries.get('voice/hook.wav'); old_hook = old_hook.get('sha256') if isinstance(old_hook, dict) else None      # the mix is de-listed only when the list SHOWS another voice
+        old_hook = voice_check.listed_sha(video, 'hook.wav')      # the mix is de-listed only when the list SHOWS another voice: an empty or broken sum shows nothing
         if any(w.name == 'hook.wav' and old_hook in (None, sha256(w)) for w in wavs): sys.exit(f'NARRATION: {mj} lists hook_mix.wav and it is not here, and nothing shows that this hook.wav is another voice. Put the mix into {video}/voice/ and run this again; if this voice has no mix, delete the voice/hook_mix.wav entry from media.json and run it again. Nothing was changed.')
     info = {f.path: getattr(getattr(f, 'lfs', None), 'sha256', None) for f in api.get_paths_info(repo, [folder + 'voice/' + n for n in sorted(names)], repo_type='dataset')}
     for w in wavs:
@@ -422,21 +425,22 @@ def publish_narration(api, video, wavs):
 
 
 def narration_note(video, wavs):
-    """a render writes no tracked file: it only says when media.json does not list the narration it used, with the command that does (whoever runs that commits media.json)"""
+    """after the tail job (a render writes no tracked file): it says when media.json does not list the narration used, with the command that does (whoever runs that commits media.json)"""
     try: files = json.loads((pathlib.Path(video) / 'media.json').read_text()).get('files', {})
     except (OSError, ValueError): files = {}
     missing = [pathlib.Path(w).name for w in wavs if not (isinstance(files.get(f'voice/{pathlib.Path(w).name}'), dict) and files[f'voice/{pathlib.Path(w).name}'].get('sha256') == sha256(w))]
-    away = [pathlib.Path(w).parent.parent for w in wavs if pathlib.Path(w).name in missing and pathlib.Path(video).resolve() not in pathlib.Path(w).resolve().parents]      # a run folder or a fetched copy: the command is told where
-    if missing: print(f"WARNING: media.json names no sha256 of this narration ({', '.join(missing)}), so another machine cannot be sure to get the same file. Run: {voice_check.list_command(video, away[0] if away else None)}  and commit media.json.", flush=True)
+    if missing:
+        files = [w for w in wavs if pathlib.Path(w).name in missing]
+        print(f"WARNING: media.json names no sha256 of this narration ({', '.join(missing)}), so another machine cannot be sure to get the same file. {voice_check.remedy(video, files, 'Run', 'and commit media.json.')}", flush=True)
 
 
 def master_path(key): return f'hf://datasets/{C.REPO}/tail/{key}/master-1080p.mp4'
 
 
-def render_step(video, work, hook_wav, body_wav, commit, retry_cmd, prog=lambda note, n: None):
+def render_step(video, work, hook_wav, body_wav, commit, retry_cmd, prog=lambda note, n: None, proven=None):
     """render_video.py --path cloud, after the chunks: -> {rc, master, records}. Anything else STOPS the render with the command that retries IN THE CLOUD; nothing is encoded or checked here."""
     try:
-        res = run(video, work, hook_wav, body_wav, commit, prog=prog)
+        res = run(video, work, hook_wav, body_wav, commit, prog=prog, proven=proven)
         return dict(rc=res['rc'], master=master_path(res['key']), records={'master-1080p.mp4': res['outputs']['master-1080p.mp4']['sha256'], 'upload-1080p.mp4': None, 'phone-720p.mp4': None})
     except (Exception, SystemExit) as e:
         sys.exit(f'RENDER: the cloud tail stopped ({type(e).__name__}: {e}). The filmed chunks are kept. Fix the cause, then retry in the cloud: {retry_cmd}')
@@ -547,6 +551,12 @@ def job(folder):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) == 2 and a[0] == 'job': job(a[1])
+    elif len(a) >= 3 and a[0] == 'narration' and all(x.endswith('.wav') for x in a[2:]):      # the files named, as a refusal prints them: these bytes and no other
+        from huggingface_hub import HfApi
+        v = pathlib.Path(a[1]).resolve(); wavs = [pathlib.Path(os.path.abspath(x)) for x in a[2:]]
+        wrong = [str(f) for f in wavs if f.name not in ('hook_mix.wav', 'hook.wav', 'body.wav') or not f.is_file()]
+        if wrong or len({f.name for f in wavs}) != len(wavs): sys.exit(f"NARRATION: name each of hook_mix.wav, hook.wav, body.wav once, as a file that is here ({', '.join(wrong) or 'a name is given twice'})")
+        if not publish_narration(C.throttled(HfApi()), v, wavs, beside=False): print('media.json already lists these bytes')
     elif len(a) in (2, 3) and a[0] == 'narration':
         from huggingface_hub import HfApi
         v = pathlib.Path(a[1]).resolve(); w = a[2] if len(a) == 3 else None
@@ -554,8 +564,11 @@ if __name__ == '__main__':
         wavs = [f for f in found.values() if f]; where = f'{v}/voice' + (f' or {w}/voice' if w else '')
         if not wavs: sys.exit(f'NARRATION: no hook or body wav in {where} (where media.json lists hook_mix.wav for this voice, a plain hook.wav does not count)')
         for part, f in found.items():
-            if not f: print(f'narration: no {part} wav in {where}: its entry is left as it is', flush=True)
-        if not publish_narration(C.throttled(HfApi()), v, wavs): print('narration already listed')
+            if f: continue
+            passed = part == 'hook' and any((pathlib.Path(d) / 'voice/hook.wav').is_file() for d in (v, w) if d)
+            print(f'narration: hook.wav is in {where} and was passed over, because media.json lists a mix for this voice: if this hook.wav is a new voice with no mix, delete the voice/hook_mix.wav entry and run this again' if passed
+                  else f'narration: no {part} wav in {where}: its entry is left as it is', flush=True)
+        if not publish_narration(C.throttled(HfApi()), v, wavs): print('media.json already lists these bytes')
     elif len(a) == 2 and a[0] == 'master':
         from huggingface_hub import HfApi
         work = pathlib.Path(a[1]); res = json.loads((work / 'cloud_tail.json').read_text()); want = res['outputs']['master-1080p.mp4']['sha256']

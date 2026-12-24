@@ -158,6 +158,7 @@ if any(h['level'] == 'FAIL' for h in _hs):
 hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_check.pick_narration(video, work, 'body')   # one file each, the same ones the opening test used
 ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
 if not ok: sys.exit('RENDER: a narration check failed (the FAIL lines above); nothing was filmed or launched')
+PROVEN = [voice_check.sha256(hook_wav), voice_check.sha256(body_wav)]      # asked again before the tail job: a wav swapped during the filming reaches no paid job
 if _path == 'cloud':      # asked before any filming: the tail job runs the code of this pushed commit, so nothing is filmed or paid for that it could not finish
     sys.path.insert(0, str(HERE.parent)); import cloud_tail
     try: COMMIT = cloud_tail.pushed_head()
@@ -184,7 +185,7 @@ else:
 import render_tail
 if _path == 'cloud':
     # The tail (join, mux, both copies, final_check, number holds, pace) runs on a Hugging Face CPU job from the chunks already in the dataset (R20z: a failure is fixed and retried there).
-    res = cloud_tail.render_step(video, work, hook_wav, body_wav, COMMIT, CLOUD_CMD, prog=_prog)
+    res = cloud_tail.render_step(video, work, hook_wav, body_wav, COMMIT, CLOUD_CMD, prog=_prog, proven=PROVEN)
     rc = res['rc']; outputs = res['records']      # {name: sha256 of a film that is not on this disk (the master stays in the cloud), else None}
 else:
     rc = render_tail.finish(video, work, hook_wav, body_wav, draft=DRAFT, py=py, prog=_prog)
