@@ -3,6 +3,7 @@ ESTIMATE row before the launch, an off switch, a $0 close on a refused job, an A
 stand-in `huggingface_hub` package first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent. Run: python3 tests/test_paid_jobs.py"""
 import atexit, csv, io, json, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+os.environ.setdefault('YS_HEAVY_LOCK', tempfile.mkdtemp(prefix='ys_heavy_') + '/heavy.lock')      # fake launches never take the machine's real heavy lock
 
 FAKE = r'''
 import io, json, os, pathlib, tarfile, types
@@ -88,7 +89,7 @@ class Repo:
         (self.r / 'ops/engine.json').write_text(json.dumps({k: v for k, v in d.items() if v is not None}))
 
     def run(self, *a, **env):
-        e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_'))}
+        e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_')) or k == 'YS_HEAVY_LOCK'}      # without it a fake launch meets another run's real lock (23 Dec 2026)
         e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/paidcase', HOME=str(self.d / 'home'), **env)
         p = subprocess.run([sys.executable, str(self.r / a[0]), *[str(x) for x in a[1:]]], capture_output=True, text=True, timeout=60, cwd=self.r, env=e); return p.returncode, p.stdout + p.stderr
 
@@ -388,6 +389,17 @@ def test_the_lock_says_who_holds_it_and_gives_up():
             '    print(r.stdout + r.stderr)\n')
     (R.r / 'hold.py').write_text(code); rc, out = R.run('hold.py')
     expect('waiting for the paid-job lock' in out and 'pid' in out and 'gave up' in out and 'GOT IT' not in out, f'a held lock is silent or has no end: {out[-500:]}')
+
+
+def test_fake_launches_never_meet_the_machines_lock():
+    R = Repo(); holder = subprocess.Popen([sys.executable, '-c', 'import sys, time; sys.path.insert(0, sys.argv[1]); import heavylock; heavylock.acquire("held by this test", min_gb=0); print("held", flush=True); time.sleep(120)',
+                                           str(ROOT / 'pipeline/render/engine')], env={k: v for k, v in os.environ.items() if k != 'YS_HEAVY_HELD'}, stdout=subprocess.PIPE, text=True)
+    try:
+        assert holder.stdout.readline().strip() == 'held'
+        for how in ('img', 'wan'):
+            rc, out = getattr(R, how)()
+            expect(rc != 0 and 'held by this test' in out and not R.jobs(), f'{how} did not look at the test\'s own lock: rc {rc} {out[-300:]}')
+    finally: holder.kill(); holder.wait()
 
 
 if __name__ == '__main__':

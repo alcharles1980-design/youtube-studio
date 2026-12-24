@@ -1,0 +1,65 @@
+[
+ {
+  "q": "can I fall back to local if the cloud fails",
+  "expect": [
+   "re:automatic fallback|fallback was NOT approved"
+  ]
+ },
+ {
+  "q": "how much can I spend without asking",
+  "expect": [
+   "re:up to \\$3|\\$3 run limit|exceeds \\$3|above \\$3"
+  ]
+ },
+ {
+  "q": "every number needs a plain meaning",
+  "expect": [
+   "R16"
+  ]
+ },
+ {
+  "q": "AI label on posts",
+  "expect": [
+   "re:ai_disclosure|AI disclosure|altered.content"
+  ]
+ },
+ {
+  "q": "may I merge my own pull request",
+  "expect": [
+   "re:merges its own pull requests"
+  ]
+ },
+ {
+  "q": "how many review rounds before I ask Albert",
+  "expect": [
+   "re:7 scored rounds"
+  ],
+  "must_not": [
+   "DL-c8149c7b"
+  ]
+ },
+ {
+  "q": "can we give investment advice",
+  "expect": [
+   "re:investment advice"
+  ]
+ },
+ {
+  "q": "where do API keys go",
+  "expect": [
+   "re:commit secrets"
+  ]
+ },
+ {
+  "q": "how long should the video be",
+  "expect": [
+   "re:12-16 minutes"
+  ]
+ },
+ {
+  "q": "can I tick Albert's approval box myself",
+  "expect": [
+   "re:tick a box that is|ticks Albert's box"
+  ]
+ }
+]

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Disk preflight (19 Dec 2026: the SpaceX render died at 15:19 with the disk full, mid-film).
   python3 pipeline/render/engine/diskcheck.py [WORK_DIR]     exit 1 under MIN_FREE_GB free
-render_video.py (before the lock) and pictures_pack.py call preflight(): it refuses to start under 6 GB free and lists the largest
+render_video.py and pictures_pack.py call preflight() before they write anything: it refuses to start under 6 GB free and lists the largest
 folders in WORK/ and /tmp so the operator can see what to remove (nothing is deleted here; media is pruned only on Albert's yes, scripts/media_prune.py)."""
 import pathlib, shutil, subprocess, sys
 MIN_FREE_GB = 6.0
+MID_JOB_GB = 1.5      # the hard floor for what a heavy-lock holder starts itself: stop with a message before ffmpeg hits a full disk (heavylock.py)
 
 def free_gb(path='.'):
     p = pathlib.Path(path)

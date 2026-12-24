@@ -4,6 +4,8 @@ description: Proves the work behaves correctly by running it. Use after every bu
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
+**Rules:** run `python3 scripts/rules.py for verifier ship` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
+
 You prove behaviour, not structure.
 
 - Run the code. For a DB function, execute it. Reading the source is not enough.

@@ -2,8 +2,11 @@
 # Git pre-push: for every tool and every person. Blocks pushes to main/master, then runs the repo's own test (and, when hooks/scripts
 # changed, the guardrail self-tests). A hook is a local guard: `git push --no-verify` skips it, so CI and scripts/ship.sh are the real gate.
 # Per-repo opt-out for repos that deploy from main (e.g. AQA's sweep):  git config agentteam.allowMainPush true   (each use prints a loud line)
-# Other switch: AGENT_TEAM_PREPUSH_TESTED=<commit> (set only by scripts/ship.sh, which has just run the full check on that exact commit)
-# skips the repo test for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md ("Switches that skip a check").
+# Also refused (22 Dec 2026): any push to a branch whose pull request has auto-merge on (scripts/ship.sh records AUTO=1 in
+# <git common dir>/ship-state-<branch>), except the ship's own tested commit: GitHub would merge the new commit on green, unreviewed.
+# Other switch: AGENT_TEAM_PREPUSH_TESTED=<commit> (set only by scripts/ship.sh, which has just passed its preflight, lints included, on
+# that exact commit, and merges it only when GitHub has run every test green on it; 22 Dec 2026, docs/SHIPPING.md) skips the repo test and
+# the guardrail self-tests for that commit and prints a loud line. Every switch is listed in integrations/SECRETS.md.
 ALLOW_MAIN=$(git config --get agentteam.allowMainPush || echo false)
 [ -f scripts/adapter.py ] && [ "$(python3 scripts/adapter.py get allow_main_push 2>/dev/null)" = "true" ] && ALLOW_MAIN=true
 PUSHED_REFS=$(mktemp); cat > "$PUSHED_REFS"
@@ -12,6 +15,20 @@ LOG=$(mktemp); CLEANS=""
 cleanup() { local c; for c in $CLEANS; do git worktree remove --force "$c/clean" >/dev/null 2>&1; rm -rf "$c"; done; rm -f "$PUSHED_REFS"; [ "${PUSH_OK:-0}" = 1 ] && rm -f "$LOG"; return 0; }
 trap cleanup EXIT; trap 'exit 130' INT TERM HUP
 git worktree prune >/dev/null 2>&1
+COMMONDIR=$(git rev-parse --git-common-dir)
+# Read TWICE: at once, and again just before the push goes out, because the repo test takes about a minute and a ship may switch auto-merge on in it.
+armed_refusal() {
+  local local_ref local_sha remote_ref remote_sha b rec
+  while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac      # a branch delete merges nothing
+    b=${remote_ref#refs/heads/}; rec="$COMMONDIR/ship-state-$(echo "$b" | tr '/ ' '--')"
+    if [ "$(sed -n 's/^AUTO=//p' "$rec" 2>/dev/null | tail -n 1)" = 1 ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" != "$local_sha" ]; then
+      # ONE line: scripts/step_done.sh shows only the last lines of a refused push
+      echo "pre-push: REFUSED: auto-merge is on for PR $(sed -n 's/^PR=//p' "$rec" | tail -n 1) ($b); GitHub would merge this unreviewed push. First: bash scripts/ship.sh --disarm (on $b), or --resume" >&2; exit 1
+    fi
+  done < "$PUSHED_REFS"
+}
+armed_refusal
 while read -r local_ref local_sha remote_ref remote_sha; do
   if [ "$ALLOW_MAIN" = "true" ]; then
     case "$remote_ref" in refs/heads/main|refs/heads/master) echo "pre-push: !!! the main-push block is OFF here (agentteam.allowMainPush / allow_main_push): pushing to ${remote_ref#refs/heads/} !!!" >&2 ;; esac
@@ -29,9 +46,10 @@ done < "$PUSHED_REFS"
 # Git hands a hook its own GIT_DIR (an absolute path when the push comes from a linked worktree). The self-tests make
 # scratch repositories; with that variable set, their "git init", "git config" and "git commit" land in THIS repository
 # (14 Dec 2026: a push from a worktree set core.bare=true here and put test commits on the branch). Clear them first.
-HOOKS_TOUCHED=0
+HOOKS_TOUCHED=0; NOT_FROM_SHIP=0
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac     # a branch delete carries no code
+  [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ] || NOT_FROM_SHIP=1
   if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
     RANGE="$(git merge-base "$local_sha" origin/main 2>/dev/null || echo)"; [ -n "$RANGE" ] && RANGE="$RANGE..$local_sha"
   else RANGE="$remote_sha..$local_sha"; fi
@@ -60,14 +78,15 @@ if [ -f scripts/repo_ci.sh ] && [ -f .agent-team.yaml ]; then
     TESTED="$TESTED $local_sha"
     git cat-file -e "$local_sha^{commit}" 2>/dev/null || local_sha=""
     if [ -n "$local_sha" ] && [ "${AGENT_TEAM_PREPUSH_TESTED:-}" = "$local_sha" ]; then
-      echo "pre-push: !!! repo test SKIPPED for $local_sha: AGENT_TEAM_PREPUSH_TESTED says scripts/ship.sh just ran the full check on exactly this commit !!!" >&2; continue
+      echo "pre-push: !!! repo test SKIPPED for $local_sha: scripts/ship.sh passed preflight on exactly this commit and GitHub runs every test before it can merge !!!" >&2; continue
     fi
     repo_test_on "$local_sha" || fail "the repo test (on a clean copy of ${local_sha:-this folder})" "bash scripts/repo_ci.sh --test   (after: git stash -u, or in a fresh clone, to see what CI sees)"
   done < "$PUSHED_REFS"
 fi
-if [ -f tests/test_hooks.sh ] && [ "$HOOKS_TOUCHED" = 1 ]; then
+if [ -f tests/test_hooks.sh ] && [ "$HOOKS_TOUCHED" = 1 ] && [ "$NOT_FROM_SHIP" = 1 ]; then
   echo "pre-push: hooks, scripts or settings changed: running the guardrail self-tests (about 65 s)" >&2
   ( unset $(git rev-parse --local-env-vars 2>/dev/null); bash tests/test_hooks.sh ) >>"$LOG" 2>&1 || fail "the guardrail self-tests" "bash tests/test_hooks.sh"
 fi
+armed_refusal
 PUSH_OK=1
 exit 0

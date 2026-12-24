@@ -1,10 +1,11 @@
-"""Pre-film the body's chunk cache while reviews and voice retakes are still open (19 Dec 2026).
-The final render (render_video.py VIDEO WORK --chunks) then re-films only the paragraphs that changed: about 80 minutes on
-2 CPUs becomes minutes at the end. Nothing filmed here is a film for anyone: it only fills WORK/chunks/.
+"""Pre-film the body's chunk cache ON THIS MACHINE, only when a person asks for it (--path local; R20z).
+NOT a normal step since 22 Dec 2026: the final render (render_video.py VIDEO WORK --chunks) films its missing chunks in the cloud
+(Hugging Face, docs/PIPELINE.md), so nothing is filmed here ahead of it. Without --path local, `start` refuses and says so.
+Nothing filmed here is a film for anyone: it only fills WORK/chunks/.
 usage:
-  python3 pipeline/render/engine/prefilm.py start content/<folder> WORK_DIR   copy, hybrid timings, pages, then film in the background
-  python3 pipeline/render/engine/prefilm.py status WORK_DIR                  chunks filmed so far; running or not
-  python3 pipeline/render/engine/prefilm.py stop WORK_DIR                    = render_video.py --stop WORK_DIR
+  python3 pipeline/render/engine/prefilm.py start content/<folder> WORK_DIR --path local   copy, hybrid timings, pages, then film in the background
+  python3 pipeline/render/engine/prefilm.py status WORK_DIR                                chunks filmed so far; running or not
+  python3 pipeline/render/engine/prefilm.py stop WORK_DIR                                  = render_video.py --stop WORK_DIR
 Timings (hybrid): a sentence whose words are unchanged since the voice was recorded keeps its recorded length; a changed or new
 sentence is estimated at its paragraph's recorded pace; a removed one gives its time back; the rows after a change shift (hook and
 body each on their own clock). A chunk reads times relative to its own paragraph, so every unchanged paragraph is filmed exactly as
@@ -91,7 +92,8 @@ def start(video, work):
         r = subprocess.run([sys.executable, str(HERE / 'render_video.py'), str(copy), str(work), '--stills'], stdout=fh, stderr=subprocess.STDOUT)
     if r.returncode:
         shutil.rmtree(copy, ignore_errors=True)
-        sys.exit(f'PREFILM: building the pages failed (exit {r.returncode}); read {work}/prefilm_stills.log')
+        held = next((l for l in (work / 'prefilm_stills.log').read_text(errors='replace').splitlines() if 'HEAVY LOCK' in l), '')
+        sys.exit(f'PREFILM: not started. {held}' if held else f'PREFILM: building the pages failed (exit {r.returncode}); read {work}/prefilm_stills.log')
     log = open(work / 'prefilm.log', 'w')
     p = subprocess.Popen([sys.executable, str(HERE / 'prefilm.py'), '_film', str(copy), str(work)], stdout=log, stderr=subprocess.STDOUT,
                          stdin=subprocess.DEVNULL, start_new_session=True)
@@ -114,6 +116,7 @@ def film(copy, work):
         def one(c):
             chunks.film_chunk(work / 'page.html', cache, c); return c['i']
         sys.path.insert(0, str(HERE.parents[2] / 'scripts')); import progress
+        if todo: import heavylock; heavylock.acquire('prefilm')      # Q12: the parallel shoots below are its children and pass (as in chunks.py)
         n_done = 0; progress.write(work, 'prefilm', 0, max(len(todo), 1), 'started')
         with cf.ThreadPoolExecutor(chunks.film_workers()) as ex:
             for i in ex.map(one, todo): n_done += 1; print('filmed paragraph', i, flush=True); progress.write(work, 'prefilm', n_done, len(todo), f'paragraph {i} filmed')
@@ -138,7 +141,10 @@ def status(work):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a[:1] == ['start'] and len(a) == 3: start(a[1], a[2])
+    if a[:1] == ['start'] and len(a) == 5 and a[3:] == ['--path', 'local']: start(a[1], a[2])
+    elif a[:1] == ['start'] and len(a) == 3:
+        sys.exit(f'PREFILM: nothing was filmed. The body is filmed in the cloud by the final render: python3 pipeline/render/engine/render_video.py {a[1]} {a[2]} --chunks   '
+                 '(Pre-filming here is only for a person who asks for it: add --path local.)')
     elif a[:1] == ['status'] and len(a) == 2: status(a[1])
     elif a[:1] == ['stop'] and len(a) == 2:
         w = pathlib.Path(a[1]).resolve(); render_lock.stop(w)

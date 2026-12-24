@@ -1,5 +1,7 @@
 """Shared pieces of the imagery jobs: upload the spec (and inputs) to the private dataset, ask for the Hugging Face Job that runs gpu_job.py, fetch the tar. The launch itself goes through pipeline/paidjob.py. The token is never printed."""
-import json, pathlib, tarfile, time
+import json, pathlib, sys, tarfile, time
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine'))
+import heavylock      # Q12: one heavy job on the machine at a time
 from huggingface_hub import HfApi, get_token, hf_hub_download
 REPO = 'Greattests/youtube-studio-media'
 IMAGE = 'pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime'
@@ -9,6 +11,11 @@ api = HfApi()
 
 
 def worst_cost(flavor, timeout_s): return round(PRICE_PER_MIN[flavor] * timeout_s / 60, 2)
+
+
+def launch_lock(what):
+    """held around paidjob.start by every caller, never inside it: a refusal must come before the record, the ESTIMATE row and the launching mark."""
+    return heavylock.held(f'HF job launch {what}')
 
 
 def upload(tag, spec, inputs=()):

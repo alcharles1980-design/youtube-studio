@@ -35,7 +35,7 @@ def test_margin_note_and_finished_pace_fails_on_still_film():
         assert fail and 'longest stretch' in text
 
 def test_render_video_runs_finished_pace():
-    assert 'pace_probe.finished_pace' in (ROOT / 'pipeline/render/engine/render_video.py').read_text()
+    assert 'pace_probe.finished_pace' in (ROOT / 'pipeline/render/engine/render_tail.py').read_text() and 'render_tail.finish(' in (ROOT / 'pipeline/render/engine/render_video.py').read_text()
     assert 'fresh_probe' in (ROOT / 'pipeline/qa/pictures_pack.py').read_text() and 'keep_probe' in (ROOT / 'pipeline/qa/pictures_pack.py').read_text()
 
 if __name__ == '__main__':

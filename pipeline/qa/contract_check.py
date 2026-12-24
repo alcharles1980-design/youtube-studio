@@ -731,8 +731,9 @@ def check_pace_overlap(v, add):
     pack = newest_pack(v)
     if not pack: add('FAIL', 'PACE: no pictures pack of this video yet, so its pace was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)')
     else:
-        m = (pack / 'map.md'); line = next((l for l in m.read_text().splitlines()[:8] if re.match(r'PACE (FAIL|PASS)', l)), None) if m.exists() else None
+        m = (pack / 'map.md'); line = next((l for l in m.read_text().splitlines()[:8] if re.match(r'PACE (FAIL|PASS|NOT RUN)', l)), None) if m.exists() else None
         if not line: add('FAIL', f'PACE: {pack.name}/map.md has no PACE line (the pack did not measure its pace)')
+        elif line.startswith('PACE NOT RUN'): add('FAIL', f'PACE: not run in {pack.name} (heavy lock or disk floor): run pictures_pack.py again')
         elif line.startswith('PACE FAIL'): add('FAIL', f'PACE ({pack.name}): {line[:200]}')
         else: add('PASS', f'PACE ({pack.name}): {line[:160]}')
     here = pathlib.Path(__file__).resolve().parent

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Runs the repo's OWN tests (from .agent-team.yaml: ci_setup, then test). Used by CI, scripts/ship.sh and the pre-push hook.
+# Runs the repo's OWN tests (from .agent-team.yaml: ci_setup, then test). Used by CI and the pre-push hook.
 #   bash scripts/repo_ci.sh                  setup + test, everything (CI)
-#   bash scripts/repo_ci.sh --test           test only, everything (ship.sh's one local run; assumes the environment is ready)
+#   bash scripts/repo_ci.sh --test           test only, everything (by hand; assumes the environment is ready)
 #   bash scripts/repo_ci.sh --test --fast    test only, skipping the files named in tests/slow_tests.txt (the pre-push hook; says which it skipped)
 # ship.sh warns when a branch changes this file: the check on GitHub reads the branch's own copy of it.
 set -euo pipefail
@@ -18,7 +18,10 @@ SETUP=$(python3 scripts/adapter.py get ci_setup 2>/dev/null) || { echo "repo_ci:
 TEST=$(python3 scripts/adapter.py get test 2>/dev/null) || { echo "repo_ci: FAIL the adapter could not read test, so no test was run" >&2; exit 1; }
 if [ -z "$TEST" ]; then echo "repo_ci: FAIL no 'test' line in .agent-team.yaml, so no test was run" >&2; exit 1; fi
 if [ $ONLYTEST = 0 ] && [ -n "$SETUP" ]; then
-  echo "repo_ci: setup"; bash -euo pipefail -c "$SETUP"
+  # a hung apt/pip install fails in REPO_CI_SETUP_LIMIT seconds (default 900) with its own message (23 Dec 2026: a CI shard hung 35 min in setup)
+  echo "repo_ci: setup"; rc=0; timeout "${REPO_CI_SETUP_LIMIT:-900}" bash -euo pipefail -c "$SETUP" || rc=$?
+  if [ $rc = 124 ]; then echo "repo_ci: FAIL setup ran past ${REPO_CI_SETUP_LIMIT:-900} s (apt or pip hung?), so no test was run" >&2; exit 1; fi
+  [ $rc = 0 ] || exit $rc
 fi
 echo "repo_ci: $TEST$FAST"
 bash -euo pipefail -c "$TEST$FAST"

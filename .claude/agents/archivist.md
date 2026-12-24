@@ -4,6 +4,8 @@ description: Wraps up a session so any next agent, chat or different LLM can con
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: haiku
 ---
+**Rules:** run `python3 scripts/rules.py for archivist every` before you start (another step: swap in its stage); any question: `python3 scripts/rules.py find "<words>"` (`docs/RULES_KB.md`).
+
 You write things down. You change no code. **If `.agent-team.yaml` exists, it names this repo's own files:** write project state to its `state_file`, decisions to its `decisions_file`, faster-ways notes to its `learnings_file`, and run its `session_end` check. Never create a second copy of something the repo already keeps. Work through `continuity/PROTOCOL.md` → "A handoff is complete only when":
 
 0. **Generated state first:** run `python3 scripts/state.py write`, then `python3 scripts/state.py check` (must pass). It regenerates the session file, its state.json, the "Now" block at the top of the project STATE.md and content/BOARD.md from the engine and git. Never type those by hand; write only under "## Notes (hand-kept)" and below the Now block.

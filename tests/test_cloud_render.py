@@ -1,11 +1,12 @@
 """cloud_render.py v2 (minimal, one run record) with a fake Hugging Face API (PILOT_LESSONS 208): only the needed pictures are sent, the intent and an ESTIMATE row are written BEFORE launch, no second start while a record is open,
 wait never launches, fetch verifies, abandon is the only way out of an unknown stage, nothing relaunches by itself, a chunk that failed twice for the same reason is refused.
 Run: python3 tests/test_cloud_render.py"""
-import io, json, os, pathlib, subprocess, sys, tarfile, tempfile, types
+import contextlib, io, json, os, pathlib, subprocess, sys, tarfile, tempfile, threading, types
 import atexit, shutil
 _BASE = tempfile.mkdtemp(prefix='ys_cloudtest_'); tempfile.tempdir = _BASE; atexit.register(shutil.rmtree, _BASE, True)      # every temp folder of this test is under one folder that goes when it ends (a full states run made 25 GB; review 1 row 13: unique per run)
 os.environ.setdefault('YS_WORK_REGISTRY', tempfile.mkdtemp() + '/reg.txt')      # a test never writes the real registry of work folders (and no temp folder is left outside _BASE)
-os.environ['YS_CLOUD_EXPERIMENTAL'] = '1'      # the cloud path is switched off without this (step A)
+os.environ.pop('YS_PAID_JOBS', None)      # these tests use a fake hub; the off switch is tested where it is named
+os.environ['YS_HEAVY_LOCK'] = tempfile.mkdtemp() + '/heavy.lock'      # fake launches never take the machine's real heavy lock
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.environ['YS_STAGETIME_LOG'] = tempfile.mkdtemp() + '/s.csv'
 sys.path.insert(0, str(ROOT / 'pipeline/render')); sys.path.insert(0, str(ROOT / 'pipeline/render/engine'))
@@ -36,6 +37,8 @@ def make_page(n_paras=4):
 def mp4(path, frames):
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=red:s=64x64:r=30', '-frames:v', str(frames), '-pix_fmt', 'yuv420p', str(path)], check=True)
 
+HUB = {}      # the folder of what 'the job uploaded' (make_tar), while _hf is in force
+
 class Job:
     def __init__(self, i, stage='COMPLETED', secs=120): self.id = i; self.status = types.SimpleNamespace(stage=stage); self.durations = types.SimpleNamespace(running_secs=secs); self.labels = {}
 
@@ -55,6 +58,8 @@ class FakeApi:
         return out
     def inspect_job(self, *, job_id): return Job(job_id, 'CANCELED' if job_id in self.canceled_ids else self.stage)
     def fetch_job_logs(self, **k): return ['boom']
+    def list_repo_tree(self, repo, path_in_repo=None, repo_type=None):
+        d = HUB.get('dir'); return [types.SimpleNamespace(path=f'{path_in_repo}/{n}') for n in (sorted(f.name for f in pathlib.Path(d).iterdir()) if d else (['env.json'] if self.stage == 'COMPLETED' else []))]      # no make_tar in force: the job did upload, and a test's download then fails or succeeds as it says
     def cancel_job(self, *, job_id): self.cancelled.append(job_id); self.canceled_ids.add(job_id)
 
 def make_tar(chunk_list, bad_keys=(), env='1.66.1', ffmpeg=None, x264=None):
@@ -62,9 +67,7 @@ def make_tar(chunk_list, bad_keys=(), env='1.66.1', ffmpeg=None, x264=None):
     for c in chunk_list: mp4(d / 'out' / f"{c['key']}.mp4", c['n'] - 5 if c['key'] in bad_keys else c['n'])
     pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
     if env: (d / 'out/env.json').write_text(json.dumps({'playwright': env, 'ffmpeg': ffmpeg or pins['ffmpeg_version'] + ' Copyright (c) 2000-2023 the FFmpeg developers', 'x264': x264 or pins['x264']}))
-    tf = d / 'c.tar'
-    with tarfile.open(tf, 'w') as t: t.add(d / 'out', arcname='out')
-    return str(tf)
+    return str(d / 'out')      # the hub folder cloud/<tag>/out_<k>: one file a chunk, env.json beside them
 
 class Patched:
     """set module attributes for one test and always put them back (a stub must not leak into the next test)"""
@@ -72,13 +75,16 @@ class Patched:
     def __enter__(self): self.old = [(o, n, getattr(o, n)) for o, n, _ in self.pairs]; [setattr(o, n, v) for o, n, v in self.pairs]
     def __exit__(self, *a): [setattr(o, n, v) for o, n, v in self.old]
 
-def fake_download(tmp_files):
+@contextlib.contextmanager
+def _hf(out):
+    """the hub holds what make_tar made: list_repo_tree names its files and a download hands back a copy under local_dir, as the hub client does"""
+    import huggingface_hub
     def dl(repo, path, repo_type=None, local_dir=None):
-        return tmp_files[path]
-    return dl
-
-
-def _hf(tf): import huggingface_hub; return Patched((huggingface_hub, 'hf_hub_download', lambda *a, **k: tf))
+        f = pathlib.Path(local_dir) / path; f.parent.mkdir(parents=True, exist_ok=True); shutil.copy(pathlib.Path(out) / path.rsplit('/', 1)[1], f); return str(f)
+    HUB['dir'] = out
+    try:
+        with Patched((huggingface_hub, 'hf_hub_download', dl)): yield dl
+    finally: HUB.pop('dir', None)
 
 def test_bundle_holds_only_what_the_jobs_chunks_load():
     w, v = make_page(); plan = chunks.chunk_plan(w / 'page.html'); t = pathlib.Path(tempfile.mkdtemp()) / 'b.tar'
@@ -158,12 +164,13 @@ def test_failed_job_closes_lists_and_never_films_locally_or_relaunches():
 
 def test_fetch_failure_stays_open_and_retries_without_a_second_actual_row():
     ROWS.clear(); w, v = make_page(); api = FakeApi('COMPLETED'); _start(w, v, api, n=1); tf = make_tar(_rec(w)['jobs'][0]['chunks']); calls = [0]
-    def dl(*a, **k):
-        calls[0] += 1
-        if calls[0] == 1: raise OSError('network')
-        return tf
     import huggingface_hub
-    with Patched((huggingface_hub, 'hf_hub_download', dl)):
+    with _hf(tf) as good:
+        def dl(*a, **k):
+            calls[0] += 1
+            if calls[0] == 1: raise OSError('network')
+            return good(*a, **k)
+        huggingface_hub.hf_hub_download = dl
         rc1 = C.run(v, w, 1, None, 'cpu-upgrade', api=api); rec1 = _rec(w); rc2 = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
     assert rc1 == 3 and rec1['state'] == 'open' and rc2 == 0 and _rec(w)['state'] == 'closed'
     assert sum('ACTUAL' in r['what'] for r in ROWS) == 1 and len(api.launched) == 1
@@ -241,22 +248,114 @@ def test_timeouts_and_split():
 def test_production_job_script_is_valid_python():
     import ast; ast.parse(C.JOB_PY); assert 'cloud/%s/' in C.JOB_PY and 'env.json' in C.JOB_PY and 'result.json' in C.JOB_PY
 
-def test_start_and_launch_jobs_refuse_by_themselves_with_the_cloud_path_off():
-    """the two functions that upload and create jobs are gated themselves: a direct call with the switch unset (or not exactly 1) touches neither the hub nor the work folder"""
+def test_start_and_launch_jobs_refuse_by_themselves_with_paid_jobs_off():
+    """the two functions that upload and create jobs are gated themselves: a direct call with paid jobs off uploads nothing and creates no job"""
     class Untouchable:
         def __getattr__(self, n): raise AssertionError('the hub was touched: ' + n)
-    w, v = make_page(); before = sorted(p.name for p in w.iterdir()); old = os.environ.pop('YS_CLOUD_EXPERIMENTAL', None); rows = len(ROWS)
-    try:
-        for val in (None, '', '0', 'true'):
-            if val is not None: os.environ['YS_CLOUD_EXPERIMENTAL'] = val
-            for name, call in (('start', lambda: C.start(Untouchable(), v, w, 2, 'cpu-upgrade')), ('launch_jobs', lambda: C.launch_jobs(Untouchable(), w, dict(tag='t', jobs=[])))):
-                try: call(); raise AssertionError(f'{name} ran with YS_CLOUD_EXPERIMENTAL={val!r}')
-                except SystemExit as e: assert 'cloud path disabled' in str(e), (name, val, e)
+    w, v = make_page(); before = sorted(p.name for p in w.iterdir()); rows = len(ROWS)
+    with Patched((C.paidjob, 'off_reason', lambda: 'paid jobs are OFF (test)')):
+        assert C.start(Untouchable(), v, w, 2, 'cpu-upgrade') == 2
         assert sorted(p.name for p in w.iterdir()) == before and len(ROWS) == rows, 'nothing is written'
-    finally:
-        os.environ.pop('YS_CLOUD_EXPERIMENTAL', None)
-        if old is not None: os.environ['YS_CLOUD_EXPERIMENTAL'] = old
+        api = FakeApi(); job = dict(k=0, label='l', chunks=[], job_id=None, terminal=False, launching=None)
+        try: C.launch_jobs(api, w, dict(tag='t', jobs=[job])); raise AssertionError('launch_jobs ran with paid jobs off')
+        except C.LaunchRefused as e: assert 'OFF' in str(e), e
+        assert not api.launched and not api.uploads
 
+
+
+# ---------- the heavy lock (Q12) and the cloud: taken for the launch and each decode, never for the wait ----------
+def _lock_holder():
+    import heavylock
+    env = {k: v for k, v in os.environ.items() if not k.startswith('YS_HEAVY_HELD')}
+    p = subprocess.Popen([sys.executable, '-c', 'import sys, time; sys.path.insert(0, sys.argv[1]); import heavylock; heavylock.acquire("a render", min_gb=0); print("held", flush=True); time.sleep(60)', str(pathlib.Path(heavylock.__file__).parent)], env=env, stdout=subprocess.PIPE, text=True)
+    assert p.stdout.readline().strip() == 'held'; return p
+
+
+def test_the_heavy_lock_is_held_to_launch_and_not_while_waiting():
+    import heavylock
+    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); seen = {}
+    orig = api.run_job
+    api.run_job = lambda **k: (seen.setdefault('launch', heavylock.read()), orig(**k))[1]
+    def wait_for(*a, **k): seen['wait'] = heavylock.read(); return False
+    with Patched((C, 'wait_for', wait_for), (C, 'fetch', lambda *a: False)):      # _sleep stays the virtual clock: the hub throttle waits on it
+        rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+    assert rc == 3 and seen['launch'] and seen['wait'] is None, (rc, seen)
+
+
+def test_the_fetch_decode_takes_the_heavy_lock_and_a_busy_lock_is_not_a_bad_chunk():
+    import heavylock, media_safe
+    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); _start(w, v, api, n=1); job = _rec(w)['jobs'][0]; c = job['chunks'][0]
+    (w / '_cloud').mkdir(exist_ok=True); seen = []
+    class Hub:
+        def list_repo_tree(s, repo, path_in_repo=None, repo_type=None): return [types.SimpleNamespace(path=f'{path_in_repo}/{n}') for n in (c['key'] + '.mp4', 'env.json')]
+        def hf_hub_download(s, repo, path, repo_type=None, local_dir=None):
+            f = pathlib.Path(local_dir) / path; f.parent.mkdir(parents=True, exist_ok=True)
+            pins = json.loads((ROOT / 'pipeline/render/engine/render_env.json').read_text())
+            f.write_text(json.dumps(dict(playwright=pins['playwright'], ffmpeg=pins['ffmpeg_version'], x264=pins['x264']))) if path.endswith('.json') else f.write_bytes(b'film'); return str(f)
+    import huggingface_hub
+    with Patched((huggingface_hub, 'hf_hub_download', Hub().hf_hub_download), (chunks, 'nframes', lambda f: c['n']), (media_safe, 'decode_problem', lambda f: seen.append(heavylock.read()))):
+        p = _lock_holder()
+        try:
+            with Patched((C, 'FETCH_LOCK_WAIT', 0)):
+                try: C.fetch_job(Hub(), 'T', 0, w, [job['chunks']]); raise AssertionError('decoded beside another heavy job')
+                except C.HeavyBusy: pass
+            assert not seen and not (w / 'chunks' / f"{c['key']}.mp4").exists() and not (w / 'cloud_failures.json').exists()
+        finally: p.kill(); p.wait()
+        ok, bad, keys = C.fetch_job(Hub(), 'T', 0, w, [job['chunks']])
+    assert ok == 1 and seen and seen[0] and heavylock.read() is None, (ok, bad, seen)
+
+def _finished_job_and_busy_lock(stage):
+    """one job ended `stage` with all its chunks on the hub, and another process holds the heavy lock -> what the callers need"""
+    import huggingface_hub
+    ROWS.clear(); w, v = make_page(); api = FakeApi(stage); _start(w, v, api, n=1); cs = _rec(w)['jobs'][0]['chunks']; out = make_tar(cs)
+    n_of = {c['key']: c['n'] for c in cs}
+    return w, v, api, cs, out, ((chunks, 'nframes', lambda f: n_of[pathlib.Path(f).stem]), (C, 'FETCH_LOCK_WAIT', 0))
+
+
+def test_abandon_never_throws_away_finished_chunks_that_wait_for_the_heavy_lock():
+    """cloudon_rev4_N1: the record closed, the paid chunks were never fetched and the retry paid for them again"""
+    for stage in ('COMPLETED', 'ERROR'):      # an ERROR job keeps what it uploaded: paid for too
+        w, v, api, cs, out, patch = _finished_job_and_busy_lock(stage); tag = _rec(w)['tag']; buf = io.StringIO()
+        with _hf(out), Patched(*patch):
+            p = _lock_holder()
+            try:
+                with contextlib.redirect_stdout(buf): rc = C.abandon(api, w, tag)
+            finally: p.kill(); p.wait()
+            r = _rec(w); j = r['jobs'][0]; said = buf.getvalue()
+            assert rc == 1 and r['state'] == 'open' and not j['fetched'] and 'abandoned' not in j['chunk_status'].values(), (stage, rc, r['state'], j['chunk_status'])
+            assert 'heavy lock' in said and 'fetch --work' in said, said
+            with contextlib.redirect_stdout(io.StringIO()): C.abandon(api, w, tag)      # the heavy job has ended
+        assert _rec(w)['state'] == 'closed' and all((w / 'chunks' / f"{c['key']}.mp4").exists() for c in cs) and len(api.launched) == 1, (stage, _rec(w)['jobs'][0])
+
+
+def test_run_names_the_heavy_lock_not_a_failed_download():
+    """cloudon_rev4_N1 / cloudon_rev4_N10"""
+    w, v, api, cs, out, patch = _finished_job_and_busy_lock('COMPLETED')
+    with _hf(out), Patched(*patch):
+        p = _lock_holder()
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)
+            said = buf.getvalue(); assert rc == 3 and 'heavy lock' in said and 'download failed' not in said, (rc, said)
+            r = _rec(w); r['jobs'][0]['launched_at'] = '2000-01-01T00:00:00Z'; C.save_run(w, r); buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api, launch=False)      # past the wait limit
+            said = buf.getvalue(); assert rc == 1 and 'heavy lock' in said and 'fetch --work' in said and 'abandon' not in said and _rec(w)['state'] == 'open', (rc, said)
+        finally: p.kill(); p.wait()
+
+
+def test_the_launch_waits_for_a_heavy_job_that_got_in_first():
+    """cloudon_rev4_N3: render_video lets the lock go just before the cloud step; a job already waiting takes it, and the launch was refused at once"""
+    ROWS.clear(); w, v = make_page(); api = FakeApi('RUNNING'); was = os.environ.pop('YS_HEAVY_WAIT', None)
+    p = _lock_holder()
+    t = threading.Timer(3, p.kill); t.start()
+    try:
+        with Patched((C, 'wait_for', lambda *a, **k: False), (C, 'fetch', lambda *a: False)), contextlib.redirect_stdout(io.StringIO()):
+            try: rc = C.run(v, w, 1, None, 'cpu-upgrade', api=api)
+            except SystemExit as e: raise AssertionError(f'the launch was refused: {e}')
+    finally:
+        t.cancel(); p.kill(); p.wait()
+        if was is not None: os.environ['YS_HEAVY_WAIT'] = was
+    assert rc == 3 and len(api.launched) == 1, rc
 
 if __name__ == '__main__':
     fails = []
