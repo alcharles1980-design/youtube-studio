@@ -6,7 +6,7 @@ Branch: ops/records-ledger
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- when builder-drive1 and builder-film1 release them, lease and commit scripts/engine.py, content/BOARD.md and pipeline/render/cloud_render.py (in this work copy, or /tmp/rec1-scratch/engine_cloudrender.patch); then python3 tests/test_spend_one_source.py
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...

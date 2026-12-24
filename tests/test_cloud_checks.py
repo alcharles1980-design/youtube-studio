@@ -311,7 +311,10 @@ def test_cloud_job_cannot_drift_from_ci():
     expect(all(any(w in c for c in steps) for w in ('adapter.py check', 'skill_lint.py', 'test_hooks.sh', 'scripts/repo_ci.sh')) and len(steps) == len(set(steps)), f'every CI step once: {steps}')
     expect(split and split['shards'] == 7 and 'CHECK_REPO_SHARD="$SHARD/$SHARDS"' in split['cmd'] and 'CHECK_REPO_SHARD_OUT=' in split['cmd'] and split['setup'] == [INSTALL], f'CI\'s own sharded step: {split}')
     expect(setup[0] == INSTALL and 'ffmpeg' in setup[-1], f'ci_setup is installed for a tests run only: {setup}')
-    for old, new, word in (('      - name: Every test file ran in exactly one shard\n', '      - run: bash scripts/new_check.sh\n      - name: Every test file ran in exactly one shard\n', 'new_check'),
+    cache = [s for s in __import__('yaml').safe_load(real)['jobs']['shard']['steps'] if str(s.get('uses', '')).startswith('actions/cache@')]
+    expect(len(cache) == 1 and not any('GITHUB_OUTPUT' in c or 'actions/cache' in c for c in setup + steps), f'CI\'s apt cache is not part of the job here: {steps}')
+    for old, new, word in (('          path: ~/.cache/ys-apt\n', '          path: .\n', 'actions/cache'),
+                           ('id=$ImageOS-$ImageVersion" >>', 'id=x" >>', 'GITHUB_OUTPUT'), ('      - name: Every test file ran in exactly one shard\n', '      - run: bash scripts/new_check.sh\n      - name: Every test file ran in exactly one shard\n', 'new_check'),
                            ('  SHARDS: 7\n', '  SHARDS: 6\n', 'splits'), ('permissions:\n', 'defaults: {run: {shell: sh}}\npermissions:\n', 'defaults'),
                            ('  hooks:\n    runs-on: ubuntu-latest\n', '  hooks:\n    runs-on: ubuntu-24.04\n', 'ubuntu-24.04')):
         expect(real.count(old) == 1, f'the workflow no longer holds {old!r}')
