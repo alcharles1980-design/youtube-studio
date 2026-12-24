@@ -12,9 +12,11 @@ def _load(n, d):
     return json.loads(f.read_text()) if f.exists() else d
 def _save(n, v): (D / n).write_text(json.dumps(v))
 def _word(n, d): return (D / n).read_text().strip() if (D / n).exists() else d
-class EntryNotFoundError(Exception): pass
+class EntryNotFoundError(Exception): response = types.SimpleNamespace(status_code=404)      # as huggingface_hub's RemoteEntryNotFoundError
 def get_token(): return 'fake-secret-token'
 class RepositoryNotFoundError(Exception): response = types.SimpleNamespace(status_code=404)
+def _http(code, words):      # every stand-in hub error carries a status code: what the code may judge by. The words are noise on purpose
+    e = OSError(words); e.response = types.SimpleNamespace(status_code=code); return e
 def _hang(n):
     if _word('hang', '') == n: time.sleep(20)
 def _job(j): return types.SimpleNamespace(id=j['id'], labels={k: v for k, v in j['labels'].items() if not (k == 'ys_nonce' and _word('old', ''))}, status=types.SimpleNamespace(stage=_word('stage', 'COMPLETED')), durations=types.SimpleNamespace(running_secs=600), started_at=None, finished_at=None)
@@ -31,24 +33,24 @@ class HfApi:
         return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
     def inspect_job(self, *, job_id):
         n = _load('inspects.json', 0) + 1; _save('inspects.json', n); w = _word('inspect', '')
-        if w == 'down': raise OSError('hub down')
+        if w == 'down': raise _http(503, 'hub down')
         if w == 'hang%d' % n: time.sleep(600)
-        if w == '404at%d' % n: e = OSError('job not found'); e.response = types.SimpleNamespace(status_code=404); raise e
-        if w == 'text404at%d' % n: raise OSError('timed out: /api/jobs/me/65a404b0')      # a job id may hold "404"
+        if w == '404at%d' % n: raise _http(404, 'job not found')
+        if w == 'text404at%d' % n: raise _http(500, 'timed out: /api/jobs/me/65a404b0')      # a job id may hold "404"
         for j in _load('jobs.json', []):
             if j['id'] == job_id:
                 job = _job(j)
                 if w == 'nolabels': job.labels = None
                 return job
-        e = OSError('job not found'); e.response = types.SimpleNamespace(status_code=404); raise e      # as the real hub: an HTTP error with a status
+        raise _http(404, 'job not found')      # as the real hub: an HTTP error with a status
     def fetch_job_logs(self, *, job_id, tail=None):
         """the log of a job: what the REAL emit() of the program sent with this job prints for the planted result, then damaged as asked"""
         j = next((j for j in _load('jobs.json', []) if j['id'] == job_id), None)
-        if j is None: e = OSError('job not found'); e.response = types.SimpleNamespace(status_code=404); raise e      # as the real hub
+        if j is None: raise _http(404, 'job not found')      # as the real hub
         s = json.loads(j['env']['SPEC'])
         kind, damage = _word('result', 'pass'), _word('damage', '')
         calls = _load('fetches.json', 0) + 1; _save('fetches.json', calls)
-        if kind == 'down' or damage == 'fetch': raise OSError('network down')
+        if kind == 'down' or damage == 'fetch': raise _http(503, 'network down')
         if damage == 'hang': time.sleep(600)
         if kind == 'none' or 'nonce' not in s: return ['the container ran out of memory']
         ns = {'__name__': 'in_job'}; exec(compile(j['command'][3], 'run_check', 'exec'), ns)
@@ -75,7 +77,7 @@ class HfApi:
     def list_jobs_hardware(self):
         _hang('hardware')
         v = _word('price', '')
-        if not v: raise OSError('price list not reachable')
+        if not v: raise _http(503, 'price list not reachable')
         return [types.SimpleNamespace(name='cpu-upgrade', unit_cost_usd=float(v), unit_label='minute')]
 def _result(kind, s):
     step = dict(name='tests/test_a.py', rc=0 if kind == 'pass' else 1, ok=kind == 'pass', seconds=1.0, failing=[] if kind == 'pass' else ['AssertionError: the planted failure'])
@@ -92,7 +94,7 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     _save('downloads.json', _load('downloads.json', 0) + 1)
     kind = _word('result', 'pass'); here = pathlib.Path(local_dir) / path; name = here.name
     if (kind in ('down', 'norepo') or (kind == 'logdown' and name == 'log.txt')) and here.is_file() and not k.get('force_download'): return str(here)      # as huggingface_hub 2.7.0 (_hf_hub_download_to_local_dir): the hub cannot be asked and a file is already there -> that file, with only a warning
-    if kind == 'down' or (kind == 'logdown' and name == 'log.txt'): raise OSError('network down')
+    if kind == 'down' or (kind == 'logdown' and name == 'log.txt'): raise _http(503, 'network down')
     if kind == 'norepo': raise RepositoryNotFoundError('404 repository not found')
     d, name = path.rsplit('/', 1); jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
     if kind == 'none' or not jobs or ('nonce' in json.loads(jobs[-1]['env']['SPEC']) and not _word('old', '')): raise EntryNotFoundError(path)      # a job that printed its result committed nothing
@@ -142,7 +144,8 @@ class Repo:
     def run(self, *a, **env):
         e = {k: v for k, v in os.environ.items() if not k.startswith(('YS_', 'FAKE_', 'HF_'))}
         e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='ops/cloudcase', HOME=str(self.d / 'home'), YS_LOG_PAUSE='0', **env)
-        p = subprocess.run([sys.executable, str(self.r / 'pipeline/cloud_checks.py'), *a, '--wait', '0'], capture_output=True, text=True, timeout=60, cwd=self.r, env=e)
+        try: p = subprocess.run([sys.executable, str(self.r / 'pipeline/cloud_checks.py'), *a, '--wait', '0'], capture_output=True, text=True, timeout=60, cwd=self.r, env=e)
+        except subprocess.TimeoutExpired: return 'HUNG', 'the command did not end in 60 s'      # so a hang fails the test by its own assertion, not by a crash of the test
         return p.returncode, p.stdout + p.stderr
 
     def tests(self, *a, **env): return self.run('tests', 'tests/test_a.py', *a, **env)
