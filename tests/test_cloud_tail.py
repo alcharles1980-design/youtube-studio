@@ -855,6 +855,10 @@ def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
     mix.unlink(missing_ok=True); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)}); h.unlink()      # one part here only: it is listed, the other is left
     with World() as W: said = follow('python3 pipeline/render/cloud_tail.py narration ' + str(v), W)
     assert 'no hook wav' in said and 'voice/hook.wav' in json.loads((v / 'media.json').read_text())['files'], said
+    b.unlink()
+    with World() as W:
+        try: follow('python3 pipeline/render/cloud_tail.py narration ' + str(v), W); assert False, 'listed nothing and said nothing'
+        except SystemExit as e: assert 'no hook or body wav' in str(e), e
 
 
 def test_replaces_is_said_for_every_listing_form_when_other_bytes_are_overwritten():
@@ -877,8 +881,9 @@ def test_the_delivery_check_stops_an_unproven_narration_and_shows_an_opening_s_w
     """the check's lines reach the report the owner reads: a FAIL on a full film, the WARN of an opening, and the narration the film itself records"""
     v, w, h, b = voiced(); (v / 'script.md').write_text('# t\n'); film_ = w / 'hook_v.mp4'
     listed_as(v, {'voice/hook.wav': 'the hook', 'voice/body.wav': 'the body'})
-    rc, out = gate(v, film_, '--render'); assert rc == 1 and 'FAIL VOICE: hook:' in out and 'FAIL VOICE: body:' in out, out[-1500:]
-    _, out = gate(v, film_, '--opening'); assert 'NOTE WARN hook:' in out and 'FAIL VOICE: hook: /' not in out, out[-2500:]      # the opening's line, carried as a note
+    rc, out = gate(v, film_, '--render'); unproven = [l for l in out.splitlines() if l.startswith('FAIL VOICE:') and 'without a sha256' in l]
+    assert rc == 1 and len(unproven) == 2, out[-2500:]
+    _, out = gate(v, film_, '--opening'); assert any(l.startswith('NOTE WARN hook:') and 'without a sha256' in l for l in out.splitlines()) and 'FAIL VOICE: hook: /' not in out, out[-2500:]      # the opening's line, carried as a note
     listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
     other = w / 'voice'; other.mkdir(exist_ok=True); tone(other / 'body.wav', 3.1)      # the film records a run folder's body that media.json does not list
     voice_check.write_record(film_, v, 'render', {'hook': h, 'body': other / 'body.wav'}, w)
@@ -972,6 +977,8 @@ def test_render_video_checks_the_narration_and_stops_before_anything_is_launched
     t = (ROOT / 'pipeline/render/engine/render_video.py').read_text()
     a = t.index("ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav)"); b = t.index("\nif not ok: sys.exit('RENDER: a narration check failed", a)
     assert a < b < t.index('cloud_tail.pushed_head()') < t.index('cloud_render.launch_step(')
+    opening = "ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\\n'.join(lines))\n    if not ok: sys.exit('RENDER: a narration check failed"
+    assert t.index(opening) < t.index("hd = dur(work / 'hook_v.mp4')"), 'the opening test prints the narration lines and stops on a FAIL before it films on'
 
 
 def test_the_tail_job_sets_up_only_and_runs_the_commit_s_own_code():

@@ -94,9 +94,8 @@ def refuse_unnamed_mix(video):
             raise SystemExit(f'VOICE CHECK: {video}/media.json lists {k} without a sha256 (a plain string?) and an effects mix is listed: put the narration wavs in {video}/voice/ and list them: {list_command(video)}')
 
 
-def mix_is_listed_for(video, hook, listing_it=False):
+def mix_is_listed_for(video, hook):
     """does media.json list an effects mix for the voice of this plain hook.wav? (no listed hook.wav: yes; a listed hook.wav with other bytes: no, this is a new voice)"""
-    if not listing_it: refuse_unnamed_mix(video)
     if not listed_sha(video, 'hook_mix.wav'): return False
     return listed_sha(video, 'hook.wav') in (None, sha256(hook))
 
@@ -129,7 +128,7 @@ def pick_narration(video, work=None, part='hook', download=True, listing_it=Fals
         for n in names:
             f = base / 'voice' / n
             if not f.exists(): continue
-            if n == 'hook.wav' and mix_is_listed_for(video, f, listing_it):
+            if n == 'hook.wav' and mix_is_listed_for(video, f):
                 stood_in = True; print(f'VOICE CHECK: {f} is not used: media.json lists hook_mix.wav for this voice', flush=True); continue
             if n == 'hook_mix.wav' and stood_in and listed_sha(video, n) != sha256(f):      # an old run folder: not this voice's mix
                 print(f'VOICE CHECK: {f} is not used: it is not the listed hook_mix.wav. If it is the new mix, put it in {video}/voice/ and run: python3 pipeline/render/cloud_tail.py narration {video}', flush=True); continue
