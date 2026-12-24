@@ -133,6 +133,7 @@ def refuse_unnamed_mix(video, work=None):
     folders = [pathlib.Path(video)] + ([pathlib.Path(work)] if work else [])
     here = [next((d / 'voice' / n for d in folders if (d / 'voice' / n).is_file()), None) for n in both]
     head = f"VOICE CHECK: {video}/media.json lists {' and '.join('voice/' + n for n in unnamed)} without a sha256 (a plain string?) and an effects mix is listed"
+    if here[0] and len(here) == 2 and here[0].with_name('hook.wav').is_file(): here[1] = here[0].with_name('hook.wav')      # the plain hook of a mix is the one beside it
     if all(here): raise SystemExit(f"{head}. {remedy(video, here, 'List the narration first')}")
     absent = ' or '.join('voice/' + n for n, f in zip(both, here) if not f)
     raise SystemExit(f"{head}, and no {absent} is in {' or '.join(map(str, folders))}, so no command can name its bytes: put it into {video}/voice/ and run this again, or delete its entry from media.json if this voice has none.")

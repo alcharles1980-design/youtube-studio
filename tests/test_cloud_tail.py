@@ -876,6 +876,7 @@ def remedy_case(c, v, w, h, b):
     if c == 'unnamed mix, everything a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': 'the mix', **strings}); return refusal(), [mix, h]
     if c == 'unnamed mix, empty sha256': other(mix); listed_as(v, {'voice/hook_mix.wav': {'sha256': ''}, 'voice/hook.wav': {'sha256': ''}}); return refusal(), [mix, h]
     if c == 'unnamed mix in a run folder': other(run / 'hook_mix.wav'); listed_as(v, {'voice/hook_mix.wav': 'the mix'}); return refusal(), [run / 'hook_mix.wav', h]
+    if c == 'unnamed mix in a run folder with its own plain hook': other(run / 'hook_mix.wav'); other(run / 'hook.wav', 2.2); listed_as(v, {'voice/hook_mix.wav': 'the mix'}); return refusal(), [run / 'hook_mix.wav', run / 'hook.wav']
     if c == 'mix with a sum, plain hook a plain string': other(mix); listed_as(v, {'voice/hook_mix.wav': entry(mix), 'voice/hook.wav': 'the hook'}); return refusal(), [mix, h]
     if c == 'old mix passed over, the new one is listed by its line':
         other(run / 'hook_mix.wav'); listed_as(v, good | {'voice/hook_mix.wav': dict(sha256='0' * 64)})      # the video folder's plain hook is used, and the line about the run folder's mix is printed
@@ -901,6 +902,7 @@ def remedy_case(c, v, w, h, b):
     # ---- no command can help: words only
     if c == 'words: film, the video folder holds a third body': listed_as(v, good); b2 = other(run / 'body.wav'); other(b, 3.1); return film({'hook': h, 'body': b2}), None
     if c == 'words: film, its file is on this machine no more': listed_as(v, good); b2 = other(run / 'body.wav'); ask = film({'hook': h, 'body': b2}); b2.unlink(); return ask, None
+    if c == 'words: a new mix, its plain hook a plain string and not here': listed_as(v, {'voice/hook.wav': 'the hook', 'voice/body.wav': entry(b)}); other(mix); h.unlink(); return renders(mix, b), None
     if c == 'words: unnamed mix that is not here': listed_as(v, {'voice/hook_mix.wav': 'the mix', 'voice/hook.wav': 'the hook'}); return refusal(), None
     if c == 'words: mix with a sum, plain hook a string and not here': listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/hook.wav': 'the hook'}); h.unlink(); return refusal(), None
     if c == 'words: mix listed, no plain-hook entry, only the hook here': listed_as(v, {'voice/hook_mix.wav': dict(sha256='1' * 64), 'voice/body.wav': entry(b)}); return renders(h, b), None
@@ -910,9 +912,9 @@ def remedy_case(c, v, w, h, b):
 
 REMEDY_CASES = ['video folder, plain strings', 'video folder, no sha256', 'video folder, an empty sha256 and a broken one', 'first voice', 'other bytes than listed', 'run folder', 'fetched copy',
                 'mix listed nowhere beside the listed plain hook', 'a mix not listed, its plain hook not listed either', 'unnamed mix, a plain string', 'unnamed mix, everything a plain string', 'unnamed mix, empty sha256',
-                'unnamed mix in a run folder', 'mix with a sum, plain hook a plain string', 'old mix passed over, the new one is listed by its line', 'note after the tail job, run folder',
+                'unnamed mix in a run folder', 'unnamed mix in a run folder with its own plain hook', 'mix with a sum, plain hook a plain string', 'old mix passed over, the new one is listed by its line', 'note after the tail job, run folder',
                 'film, video folder', 'film, run folder', 'film, run folder, other bytes listed', 'film, fetched copy', "film, the video folder's other body moved away as the line says",
-                'words: film, the video folder holds a third body', 'words: film, its file is on this machine no more', 'words: unnamed mix that is not here', 'words: mix with a sum, plain hook a string and not here',
+                'words: film, the video folder holds a third body', 'words: film, its file is on this machine no more', 'words: unnamed mix that is not here', 'words: a new mix, its plain hook a plain string and not here', 'words: mix with a sum, plain hook a string and not here',
                 'words: mix listed, no plain-hook entry, only the hook here', 'words: mix listed, plain hook with an empty sha256']
 
 
@@ -923,6 +925,10 @@ def test_every_remedy_printed_can_be_followed():
         try: one_remedy(c)
         except Exception as e: wrong.append(f'{c}: {type(e).__name__}: {str(e)[:300]}')
     assert not wrong, '\n'.join(wrong)
+    v, w, h, b = voiced(); mix = h.with_name('hook_mix.wav'); tone(mix, 2.1); listed_as(v, {})
+    assert narration_args(voice_check.remedy(v, [mix])) == [str(mix), str(h)], 'a mix is listed together with the plain hook beside it'
+    with World() as W: follow(voice_check.NARRATION_CMD + f' {v} {mix}', W)
+    assert set(listed_files(v)) == {'voice/hook_mix.wav'}, 'the command lists the files named and no other'
 
 
 def one_remedy(c):
@@ -992,7 +998,7 @@ def test_an_unnamed_mix_is_listed_by_the_command_its_refusal_names():
             follow(msg, W)
         assert not [l for l in voice_check.check(v, w, 'render')[1] if l.startswith('FAIL hook')], files
     # the mix is not on this machine and nothing shows the plain hook is another voice: the listed mix is never dropped
-    for old in ({'voice/hook.wav': 'the hook'}, {}, {'voice/hook.wav': {'what': 'x'}}):
+    for old in ({'voice/hook.wav': 'the hook'}, {}, {'voice/hook.wav': {'what': 'x'}}, {'voice/hook.wav': {'sha256': ''}}, {'voice/hook.wav': {'sha256': 'aa'}}):
         mix.unlink(missing_ok=True); files = dict(old, **{'voice/hook_mix.wav': 'the mix'}); listed_as(v, files)
         with World() as W:
             try: CT.publish_narration(W.api, v, [h, b]); assert False, old
