@@ -9,22 +9,13 @@ python3 scripts/produce.py status content/<folder>     # plus what runs, with it
 - On a `video/<slug>` branch. Do not start `run` itself through `slot.sh`.
 - **After a worker restart, run the same `run` command again.** Nothing restarts it by itself. It adopts what still runs, marks cut-off stages "interrupted" and takes them up again.
 - `READY FOR AGENT: <stage>` means start that specialist now: `python3 scripts/engine.py brief <agent> content/<folder>` (starts its clock); `step_done.sh --agent <name>` stops it.
+- It fails closed on money. A paid stage whose record cannot be read is refused, `--retry` too (look: `python3 pipeline/paidjob.py status`, then delete the file it names). A stage that gives no end in 3 hours (`YS_STAGE_LIMIT_S`) is stopped on this machine and said; its paid job runs on under its own timeout and is adopted, not paid twice. A voice round launched under other names is not paid again without `--retry body_voice`.
+- One driver a video (a second one exits 4). `_exec`, `_voice` and `_heavy` are the insides of `run`: `_exec` runs only as the process `run` started, and both ask the engine's brakes themselves.
 - A failed or stale stage is not sent again by itself: read the log `status` names, fix the cause, then `run ... --retry <stage>`.
 - It never ticks a box, never passes `--again` or `--approval`, and stops before upload and publish. The opening approval is a box like any other: once the opening's checks and fresh review are done it prints `RECORD OR ASK`. Whether his topic message already covers that box is the engine's pages' rule (the note under the box in status.md, channel/ENGINE.md; Albert, 23 Dec 2026 23:21 ET): the showrunner records it with `scripts/approve.py record` and the driver goes on; the body voice waits for the tick, as its launcher does.
 
 ## Times
-```
-python3 scripts/stagetime.py open                 # started and never ended
-python3 scripts/stagetime.py report [folder]      # stage, minutes, rounds, idle gap, job minutes, dollars, topic to first version
-python3 scripts/stagetime.py pull                 # on another machine or a fresh clone, before a report
-```
-The log is `ys_stage_times.csv` in the common git folder (untracked). Every end of a stage sends a copy to the Hugging Face dataset `Greattests/youtube-studio-media`, `stage_times/<machine>.csv`; the first line of `report` says whether the last copy got there.
-
-What the numbers are not:
-- A section row runs from the moment the status boxes before it are all closed until its own are closed, so it includes waiting. It is noticed at `step_done.sh` or by the driver, not at the second it happens.
-- A video already under way when first seen says so; its total is not given.
-- Agent minutes exist only where `brief` started the clock. Without it that time shows as idle.
-- The wait for a slot on this machine is inside a stage's minutes and is written in its note.
+The clock is `docs/STAGE_TIMES.md`; the driver writes a row for every stage it runs and a "ready" row when one waits for an agent. The wait for a slot on this machine is inside a stage's minutes and is written in its note.
 
 ## Needs a command line (the driver waits for an agent here)
 | Step | Owner |

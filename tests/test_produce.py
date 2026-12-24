@@ -340,6 +340,74 @@ def test_no_brakes_no_drive_also_for_the_voice_step_called_by_hand():
     finally: r.drop()
 
 
+def test_a_paid_stage_whose_record_cannot_be_read_is_never_sent():
+    for junk in ('{"status": "fail', '[]', '{}', ''):
+        r = Repo(stages=[fake('a')])
+        try:
+            d = r.d / '.git/ys_produce' / VIDEO; d.mkdir(parents=True); (d / 'a.json').write_text(junk)
+            for extra in ((), ('--retry', 'a')):
+                q = r.run(*extra); assert q.returncode == 1 and not r.jobs() and 'cannot be read' in q.stdout and 'paidjob.py status' in q.stdout, (junk, extra, q.stdout, q.stderr)
+            assert (d / 'a.json').read_text() == junk, 'the damaged record was written over'
+            (d / 'a.json').unlink(); q = r.run(); assert q.returncode == 0 and r.whats() == ['a'], q.stdout + q.stderr
+        finally: r.drop()
+
+
+def test_a_paid_stage_that_gives_no_end_is_stopped_with_what_to_do():
+    hang = fake('a', cmds=[[sys.executable, '-c', 'import time; time.sleep(100)']])
+    r = Repo(stages=[hang])
+    try:
+        t = time.time(); q = r.run(YS_STAGE_LIMIT_S='3')
+        assert q.returncode == 1 and time.time() - t < 40 and 'gave no end' in q.stdout and 'paidjob.py status' in q.stdout, q.stdout + q.stderr
+        assert not [p for p in procs_of(r.d)], 'the hung command is still alive'
+    finally: r.drop()
+
+
+def test_a_second_driver_refuses():
+    r = Repo(stages=[fake('a')])
+    try:
+        p = subprocess.Popen(r.cmd('run', VIDEO, '--poll', '0.2'), cwd=r.d, env=dict(r.env, FAKE_JOB_S='8'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        assert wait(lambda: len(r.jobs()) >= 1)
+        q = r.run(); assert q.returncode == 4 and 'another driver' in q.stdout and len(r.jobs()) == 1, (q.returncode, q.stdout + q.stderr)
+        assert p.wait(60) == 0 and r.whats() == ['a']
+    finally: r.drop()
+
+
+def test_only_and_retry_do_not_open_a_held_video():
+    r = Repo(status=STATUS.replace('- [ ] **Albert watched', '- [x] **Albert watched'))
+    try:
+        for extra in (('--only', 'a'), ('--retry', 'a'), ('--only', 'a', '--retry', 'a', '--once')):
+            q = r.run(*extra); assert q.returncode == 3 and not r.jobs() and 'STARTED' not in q.stdout, (extra, q.stdout + q.stderr)
+    finally: r.drop()
+
+
+def test_a_voice_round_launched_by_hand_is_not_paid_again():
+    voice = dict(id='body_voice', kind='compute', paid=True, redo='ask', jobs=['voice'], inputs=['voice/body_joined_lines.json'], need=['voice/body_joined_lines.json'], check='takes',
+                 cmds=[[sys.executable, 'scripts/produce.py', '_voice', '{video}', '{key8}']])
+    r = Repo(stages=[voice])
+    try:
+        (r.d / 'pipeline/voice/launch_job.py').write_text(VOICE)
+        (r.d / 'content' / VIDEO / 'voice').mkdir(); (r.d / 'content' / VIDEO / 'voice/body_joined_lines.json').write_text('[{"text":"x"}]')
+        subprocess.run([sys.executable, 'pipeline/voice/launch_job.py', 'fake-body-hand', f'content/{VIDEO}/voice/body_joined_lines.json', '--go'], cwd=r.d, env=r.env, check=True)
+        q = r.run(); assert q.returncode == 1 and len(r.jobs()) == 1 and 'outside the driver' in q.stdout, q.stdout + q.stderr
+        q = r.run('--retry', 'body_voice'); assert q.returncode == 0 and len(r.jobs()) == 5, q.stdout + q.stderr
+    finally: r.drop()
+
+
+def test_the_stage_step_called_by_hand_launches_nothing():
+    import fcntl
+    for held in (True, False):
+        r = Repo(stages=[fake('a')], status=STATUS.replace('- [ ] **Albert watched', '- [x] **Albert watched') if held else STATUS)
+        try:
+            d = r.d / '.git/ys_produce' / VIDEO; d.mkdir(parents=True)
+            (d / 'a.json').write_text(json.dumps(dict(status='running', key='k', started='2026-12-20T00:00:00Z', rid='', cmds=[[sys.executable, 'fake_launch.py', 'a', VIDEO, 'a.in']])))
+            owner = os.open(d / 'a.lock', os.O_RDWR | os.O_CREAT); other = os.open(d / 'a.lock', os.O_RDWR)
+            if not held: fcntl.flock(owner, fcntl.LOCK_EX)      # the real stage is running; a hand call brings its own descriptor
+            q = subprocess.run(r.cmd('_exec', VIDEO, 'a', str(other)), cwd=r.d, env=r.env, pass_fds=[other], capture_output=True, text=True, timeout=60)
+            os.close(owner); os.close(other)
+            assert q.returncode != 0 and not r.jobs(), (held, q.stdout + q.stderr)
+        finally: r.drop()
+
+
 def test_the_real_stage_list():
     sys.path.insert(0, str(ROOT / 'scripts')); import produce
     ids = [s['id'] for s in produce.STAGES]

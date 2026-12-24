@@ -5,7 +5,8 @@
   python3 scripts/produce.py status content/<folder>                 the same, with what is running and the last log line of each
   python3 scripts/produce.py run    content/<folder> [--once] [--poll S] [--retry STAGE ...] [--only STAGE ...]
         starts what is ready (in parallel; one heavy job on this machine at a time), waits, starts what that unblocks. --once: start and return.
-        Exit 0 nothing failed, 1 a stage failed or needs --retry, 3 the video is held by a brake.
+        Exit 0 nothing failed, 1 a stage failed or needs --retry, 3 the video is held by a brake, 4 another driver runs this video.
+        _exec, _voice, _heavy are its insides, not commands: _exec and _voice ask the brakes themselves.
 
 WHAT IT WILL NOT DO: tick a box, write anyone's words, upload or publish, do an agent's work, or pass --again to a launcher.
 Every paid stage is the repo's own launcher, so the money guard and launch-once are the launcher's (pipeline/paidjob.py; the film chunks of a
@@ -18,7 +19,7 @@ NEVER TWICE, four layers: (1) a stage runs in its own process that holds <stage>
 restarted driver adopts it; (2) if that process died too, the same command runs again and the launcher adopts its job by key; (3) a paid job that
 FAILED is never sent again without --retry; (4) paid work that was done once is not redone by itself (changed inputs: STALE, ask with --retry).
 Records: <common git dir>/ys_produce/<video>/ (shared by every worktree, never tracked). Timing rows: scripts/stagetime.py."""
-import argparse, fcntl, glob, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, time
+import argparse, contextlib, fcntl, glob, hashlib, json, os, pathlib, re, signal, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -53,7 +54,7 @@ def work(video): return ROOT / 'WORK' / f'produce-{video}'
 # or it is free); 'ask' = paid work already done once is never redone without --retry.
 def S(id, kind, after=(), section='', has=(), lacks=(), **kw):
     d = dict(id=id, kind=kind, after=list(after), section=section, has=list(has), lacks=list(lacks), inputs=[], need=[], cmds=None, check='', authoritative=False,
-             redo='auto', paid=False, heavy=False, lock=False, slot=0, jobs=[], owner='', outputs=[], ready='')
+             redo='auto', paid=False, heavy=False, limit=3 * 3600, lock=False, slot=0, jobs=[], owner='', outputs=[], ready='')
     d.update(kw); return d
 
 
@@ -205,8 +206,11 @@ def rec_file(video, sid): return state_dir(video) / f'{sid}.json'
 
 
 def load(video, sid):
-    try: return json.loads(rec_file(video, sid).read_text())
-    except (OSError, ValueError): return {}
+    """-> the stage's record; {} when there is none; {'damaged': why} when there is one that cannot be read. NOT the same thing: see evaluate()"""
+    try: d = json.loads(rec_file(video, sid).read_text())
+    except FileNotFoundError: return {}
+    except (OSError, ValueError) as e: return {'damaged': type(e).__name__}
+    return d if isinstance(d, dict) and d.get('status') else {'damaged': 'it has no status'}
 
 
 def save(video, sid, rec):
@@ -240,20 +244,35 @@ def failed_job_since(video, s, t):
     return None
 
 
-def hand_round(video):
-    """a voice round of these passages that this driver did not launch (by hand, or before the driver existed): open or completed, newer than the passages"""
+def hand_round(video, key):
+    """a voice round of these passages under other names than this driver gives them (by hand, or before the driver existed): open or completed, newer than the passages"""
     f = vdir(video) / 'voice/body_joined_lines.json'
     if not f.is_file(): return None
     t = stagetime.stamp(stagetime.datetime.datetime.fromtimestamp(f.stat().st_mtime, stagetime.datetime.timezone.utc))
-    ours = f'{video[11:]}-body-'
+    ours = {f'{video[11:]}-body-{key[:8]}' + (f's{t}' if t else '') for t in TAKES}
     for r in paid_records(video, ['voice']):
-        if r['created'] >= t and not str(r['items'][0]).startswith(ours) and (r['state'] == 'open' or r.get('stage') == 'COMPLETED'): return r['tag']
+        if r['created'] >= t and str(r['items'][0]) not in ours and (r['state'] == 'open' or r.get('stage') == 'COMPLETED'): return r['tag']
     return None
+
+
+def limit_of(s):
+    """seconds a stage's commands may take in all, the waits for "still running" included, before the driver gives up on them"""
+    return float(os.environ.get('YS_STAGE_LIMIT_S') or s['limit'])
+
+
+def run_bounded(cmd, seconds, **kw):
+    """-> exit code, or None when it gave no end in `seconds`: the command and everything it started is killed (the paid job itself runs on, under its own timeout)"""
+    p = subprocess.Popen(cmd, start_new_session=True, **kw)
+    try: return p.wait(timeout=max(1.0, seconds))
+    except subprocess.TimeoutExpired:
+        with contextlib.suppress(ProcessLookupError): os.killpg(p.pid, signal.SIGKILL)
+        p.wait(); return None
 
 
 def brakes(video):
     """-> why this video may not be driven ('' when it may): the engine's own check (scripts/engine.py check, the STOPs engine.moves() holds a video on)"""
-    r = subprocess.run(py('scripts/engine.py', 'check', '--json'), cwd=ROOT, capture_output=True, text=True, timeout=300)
+    try: r = subprocess.run(py('scripts/engine.py', 'check', '--json'), cwd=ROOT, capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.TimeoutExpired) as e: return f'engine.py check did not run ({type(e).__name__}): nothing is driven without the brakes'
     try: d = json.loads(r.stdout); assert d['exit_code'] != 2
     except (ValueError, KeyError, AssertionError): return f'engine.py check gave no answer (exit {r.returncode}): nothing is driven without the brakes'
     stops = [i for i in d['items'] if i['level'] == 'STOP' and i['video'] in ('', video) and i['code'] != 'wip-limit']      # wip-limit holds new videos, not this one
@@ -295,6 +314,8 @@ def evaluate(video, retry=()):
         if s['kind'] == 'albert': out[sid] = ('albert', '; '.join(b['text'][:80] for b in stage_boxes(s, boxes) if b['state'] == 'open') + HIS_BOX); continue
         miss = [p for p in s['need'] if not files(video, [p])]
         if miss: out[sid] = ('waiting', 'for ' + ', '.join(miss)); continue
+        if s['paid'] and rec.get('damaged'):      # fail closed: it may name a job that was paid for. --retry does not open this
+            out[sid] = ('failed', f"the record {rec_file(video, sid)} of this paid stage cannot be read ({rec['damaged']}): nothing is sent. Look: python3 pipeline/paidjob.py status (and the Hugging Face jobs); then delete the file"); continue
         if sid not in retry:
             if rec.get('status') == 'failed' and rec.get('key') == key: out[sid] = ('failed', f"{rec.get('why', '')}; fix the cause, then: run content/{video} --retry {sid}"); continue
             if rec.get('status') == 'running' and s['paid']:      # its process died (a restart of the machine): a job that failed meanwhile is not sent again by itself
@@ -302,7 +323,7 @@ def evaluate(video, retry=()):
                 if bad: out[sid] = ('failed', f'run {bad[0]} ended {bad[1]} while nobody waited; read its log, then --retry {sid}'); continue
             if s['redo'] == 'ask' and rec.get('status') == 'done' and rec.get('key') != key:
                 out[sid] = ('stale', f'paid work was done for older inputs; a few lines changed: retake those by hand; all of it again: --retry {sid}'); continue
-            if sid == 'body_voice' and not rec and hand_round(video): out[sid] = ('failed', f'run {hand_round(video)} of this video was voiced outside the driver: fetch and pick it by hand, or --retry {sid} to pay for a new round'); continue
+            if sid == 'body_voice' and rec.get('key') != key and hand_round(video, key): out[sid] = ('failed', f'run {hand_round(video, key)} of this video was voiced outside the driver: fetch and pick it by hand, or --retry {sid} to pay for a new round'); continue
         w = precondition(video, s)
         if w: out[sid] = ('waiting', 'for ' + w); continue
         out[sid] = ('ready', '')
@@ -352,13 +373,29 @@ def money_of(video, s, since):
     return round(sum(r.get('minutes') or 0 for r in rs), 2), round(sum(r.get('actual_usd') or 0 for r in rs), 4)
 
 
+def not_the_driver(video, sid, rec, fd):
+    """'' only for the process `run` started: it has the record of a running stage and the very descriptor that holds the stage's lock"""
+    no = '`_exec` is the inside of `run`, not a command: use python3 scripts/produce.py run'
+    try:
+        if os.fstat(fd).st_ino != (state_dir(video) / f'{sid}.lock').stat().st_ino: return no
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)      # fails when another descriptor holds it
+    except OSError: return no
+    return '' if rec.get('status') == 'running' and rec.get('cmds') else no
+
+
 def cmd_exec(video, sid, fd):
     """one stage, in its own process: the commands in order; exit 3 = run the same command again. Holds the lock (fd) and lends it to the launcher."""
     s = next(x for x in stages() if x['id'] == sid); rec = load(video, sid); os.set_inheritable(fd, True)
+    why_not = not_the_driver(video, sid, rec, fd) or brakes(video)      # this launches paid work: whoever calls it, the same brakes as `run`
+    if why_not:
+        print(f'=== {sid}: refused: {why_not}', flush=True)
+        if rec.get('status') == 'running' and not not_the_driver(video, sid, rec, fd):      # the driver's own start, held a moment later
+            rec.update(status='failed', why=why_not); save(video, sid, rec); stagetime.stop(rec.get('rid'), result='failed', note=why_not[:120])
+        return 3
     env = dict(os.environ, YS_HEAVY_WAIT=os.environ.get('YS_HEAVY_WAIT') or '7200', PYTHONUNBUFFERED='1')
     if rec.get('retry'): env['YS_PRODUCE_RETRY'] = '1'
     else: env.pop('YS_PRODUCE_RETRY', None)
-    pause = float(os.environ.get('YS_PRODUCE_AGAIN_S') or 60); give_up = time.time() + 6 * 3600; rc = 0; why = ''
+    pause = float(os.environ.get('YS_PRODUCE_AGAIN_S') or 60); limit = limit_of(s); give_up = time.time() + limit; rc = 0; why = ''
     work(video).mkdir(parents=True, exist_ok=True)
     slot = os.environ.get('YS_SLOT') or '/home/claude/slot.sh'
     try:
@@ -367,10 +404,13 @@ def cmd_exec(video, sid, fd):
             if s['slot'] and os.path.isfile(slot): cmd = ['bash', slot, *cmd]; env['SLOT_TIMEOUT'] = str(s['slot'])
             while True:
                 print('>', ' '.join(cmd), flush=True)
-                rc = subprocess.run(cmd, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, pass_fds=[fd]).returncode
+                rc = run_bounded(cmd, give_up - time.time(), cwd=ROOT, env=env, stdin=subprocess.DEVNULL, pass_fds=[fd])
                 if rc != AGAIN or time.time() > give_up: break
                 time.sleep(pause)
-            if rc: why = f'the command of stage {sid} exit {rc}' + (' (still running after 6 hours)' if rc == AGAIN else ''); break
+            if rc is None or rc == AGAIN:
+                rc, why = 1, (f'the command of stage {sid} gave no end in {limit:.0f} s and was stopped. A paid job may still be running: python3 pipeline/paidjob.py status. '
+                              f'--retry {sid} takes it up again; the launcher adopts a running job, it is not paid twice'); break
+            if rc: why = f'the command of stage {sid} exit {rc}'; break
         if not rc and s['check']:
             ok, w = check(video, s, rec)
             if not ok: rc, why = 1, 'the command ended well but ' + w
@@ -485,7 +525,7 @@ def cmd_run(video, o):
     for x in (o.retry or []) + (o.only or []):
         if x not in ids: sys.exit(f'produce: no stage {x}; stages: {", ".join(ids)}')
     fd = take_lock(video, '_driver')
-    if fd is None: print('produce: another driver runs this video; it starts what becomes ready. Look: produce.py status'); return 0
+    if fd is None: print('produce: another driver runs this video; it starts what becomes ready. Look: produce.py status'); return 4
     retry = set(o.retry or []); procs = {}; told = set(); sent = set(); held = ''; beat(video, 'start')
     try:
         while True:
