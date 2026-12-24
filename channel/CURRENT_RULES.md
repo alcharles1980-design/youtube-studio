@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 355. Left out on purpose: 11. Could not place: 8.
+Rules: 356. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -309,7 +309,7 @@ Rules: 355. Left out on purpose: 11. Could not place: 8.
 - from 17 Dec pipeline/qa/plan_holds.py FAILs at 4.5 s ... -> SF:[Added 17 Dec]
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
-(key `package`; 24 rules)
+(key `package`; 25 rules)
 - **PL131** SpaceX v3 draft 4: the big-number card ... [card_overlap] -> PL:PL131 +1
 - **PL203** Three different sums of costs.csv; a union-merged ... [spend] -> PL:PL203 +1
 - **PL216** SpaceX spend read $3.69 for $4.14: minute-stamped ... [no check] -> PL:PL216 +1
@@ -333,6 +333,7 @@ Rules: 355. Left out on purpose: 11. Could not place: 8.
 - End card's time on screen noted (aim 15-20 ... -> CL:[Safety and upload]
 - pipeline/qa/safety_check.py 0 FAIL, every WARN answered: no advice ... -> CL:[Safety and upload]
 - Fresh-agent compliance review (pipeline/qa/compliance_review_prompt.md): "Clear to publish" -> CL:[Safety and upload]
+- "Yes..." to deleting scratch chunks and job bundles ... -> PP:[Phase 6. Package]
 - title A and thumbnail A repeat each other's ... -> PP:[Phase 6. Package]
 
 ## 11. Store (gate 12)

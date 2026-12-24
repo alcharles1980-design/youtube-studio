@@ -393,3 +393,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i465 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | Not now (Recommended) | NEW |  | open | 2026-12-30 |
 | i466 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | yes, you can work on that provision for the first version. | NEW |  | open | 2026-12-30 |
 | i467 | 2026-12-23 | retro 4a6a10349fd0 (correction) | showrunner | Okay, so this is exactly what I was talking about. All of the things that we could have moved on to Hugging Face and CPUs and GPUs, you didn't do. So I want you to make sure that we literally move everything possible over and speed things up. Also, these multiple branches pushing at once that you're saying is slowing things down. Again, you are not thinking about everything, so I want you to syste | NEW |  | open | 2026-12-30 |
+| i469 | 2026-12-23 | retro d06e489d79f6 (correction) | showrunner | Yes... | NEW |  | open | 2026-12-30 |
