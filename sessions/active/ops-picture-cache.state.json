@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/picture-cache)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "Picture cache: reviewed (round 5 PASS, redesign approved); ready for the main chat to ship",
+  "current_task": "Picture cache: ship push after merging main; follow-up branch (round-trip test and three small fixes) after it ships",
   "project": "youtube-studio",
   "branch": "ops/picture-cache",
   "status": "building",
