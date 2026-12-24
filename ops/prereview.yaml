@@ -1,0 +1,33 @@
+# The pre-review gate's settings (scripts/prereview.py, docs/PREREVIEW.md). The gate only answers "ready" when this file is main's copy.
+# A branch's accepted findings go in ops/prereview/<branch>.yaml, not here.
+
+# block = a hit on a changed line makes it "not ready"; list = shown to the reviewer; off = not run (and said so)
+rules:
+  syntax: block                     # every changed py, sh, yaml, json, js, agent card parses
+  heavy-lock: block                 # heavy work in a file that never takes the heavy lock
+  stages-untracked: block
+  missing-input-passes: block
+  worker-swallows: block
+  child-own-session: block
+  shell-network-no-limit: block
+  hub-or-urlopen-no-limit: block    # urlopen and Hugging Face calls ONLY: other network calls are not covered
+  swallowed-error: block
+  exit-code-ignored: block
+  ignored-failure: block
+  set-e-skips: block
+  bare-id: list
+  limits-nest: block
+  rule-in-view: block
+  ship-path: list
+
+# Commands run in the work copy. name, run; needs: files the command needs in the commit; files: patterns of changed files given as {files}
+# (none matching: not run); match: a regex, each match is a finding; a non-zero exit is always one; ok_exit: the exit codes that mean "it ran"; limit_s.
+checks:
+  - name: state-current
+    run: python3 scripts/state.py check
+    needs: [scripts/state.py]
+    blocking: true
+  - name: rules-view-current
+    run: python3 scripts/rules.py check
+    needs: [scripts/rules.py]
+    blocking: true
