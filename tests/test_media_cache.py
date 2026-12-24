@@ -263,6 +263,98 @@ def test_the_mirror_that_cannot_be_set_up_is_left_out():
     assert r is None and said.count('media cache:') == 1, (r, said)
 
 
+def test_after_a_failed_read_nothing_new_is_uploaded():
+    """one entry is new to the hub and another cannot be downloaded: the new one waits for a later build (review 3 S5)"""
+    import media_cache as mc
+    from huggingface_hub.errors import LocalEntryNotFoundError
+    v, ids, _ = make_video(); fake = FakeHub(); fresh_cache(); with_cache(v, ids[:2], mc.Hub(api=fake, download=fake.download))
+    def dies(repo, filename, repo_type, local_dir): raise LocalEntryNotFoundError('cannot reach the Hub')
+    fresh_cache(); commits = fake.commits
+    (_, a, _), said = _quiet(lambda: with_cache(v, ids, mc.Hub(api=fake, download=dies)))
+    assert a == (0, len(ids)) and 'LocalEntryNotFoundError' in said, (a, said)
+    assert fake.commits == commits, 'uploaded to a Hub that had just failed'
+
+
+def _silent_hub(mode):
+    """A server that accepts every connection. It answers only the path lookup ('push': nothing is there; 'pull': all of it is there);
+    every other request gets no byte back, ever. 'lookup' answers nothing at all. -> (server, what it was asked)"""
+    import socketserver, threading, urllib.parse
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    asked = []; never = threading.Event()
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def _serve(self):
+            asked.append(f'{self.command} {self.path}')
+            body = self.rfile.read(int(self.headers.get('content-length') or 0))
+            if '/paths-info/' in self.path and mode != 'lookup':
+                paths = urllib.parse.parse_qs(body.decode()).get('paths', []) if mode == 'pull' else []
+                out = json.dumps([dict(type='file', path=p, size=1, oid='0' * 40) for p in paths]).encode()
+                self.send_response(200); self.send_header('content-type', 'application/json'); self.send_header('content-length', str(len(out))); self.end_headers(); self.wfile.write(out)
+            else: never.wait()
+        do_GET = do_POST = do_HEAD = do_PUT = _serve
+    srv = ThreadingHTTPServer(('127.0.0.1', 0), H); srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, asked
+
+
+_CHILD = '''
+import sys, pathlib, json
+sys.path[:0] = [sys.argv[1] + '/pipeline/render/engine', sys.argv[1] + '/pipeline/imagery']
+import media_cache as mc
+mc.KEYS_S = mc.STALL_S = mc.COMMIT_S = 3; mc.PULL_S = 30
+v = pathlib.Path(sys.argv[2]); ids = json.loads(sys.argv[3]); w = pathlib.Path(sys.argv[4]); hub = mc.Hub()
+print('RESULT', mc.backgrounds(v, w / 'bg', ids, hub), mc.layers(v, w / 'bg', ids, hub), flush=True)
+'''
+
+
+def _against_a_silent_hub(mode):
+    """the real huggingface_hub client in a process of its own, which must finish AND exit"""
+    v, ids, _ = make_video(); fresh_cache(); want = without_cache(v, ids); fresh_cache(); w = new('work'); srv, asked = _silent_hub(mode)
+    home = new('hfhome'); (home / '.agent_harnesses.json').write_text('{"standardEnvVars": [], "harnesses": {}}')      # else the library fetches it first (its own 3 s limit)
+    env = dict(os.environ, HF_ENDPOINT=f'http://127.0.0.1:{srv.server_port}', HF_HOME=str(home), HF_TOKEN='hf_not_a_token',
+               HF_HUB_DISABLE_XET='1', NO_PROXY='127.0.0.1', no_proxy='127.0.0.1')
+    env.pop('HF_HUB_OFFLINE', None)
+    try: p = subprocess.run([sys.executable, '-c', _CHILD, str(ROOT), str(v), json.dumps(ids), str(w)], capture_output=True, text=True, timeout=60, env=env)
+    except subprocess.TimeoutExpired: raise AssertionError(f'the build still waits on a silent Hub after 60 s ({mode}); asked: {asked[:4]}')
+    finally: srv.shutdown(); srv.server_close()
+    n = len(ids)
+    assert p.returncode == 0 and f'RESULT (0, {n}) (0, {n})' in p.stdout, p.stdout[-900:] + p.stderr[-900:]
+    assert snapshot(w / 'bg') == want, 'wrong files after a silent Hub'
+    assert p.stdout.count('Stalled') == 1 and 'skipped' in p.stdout, 'said once, with what was skipped: ' + p.stdout
+    return p.stdout, asked
+
+
+def test_a_hub_that_never_answers_the_lookup_is_left_after_its_limit():
+    said, asked = _against_a_silent_hub('lookup')
+    assert len(asked) == 1, f'asked again after a stall: {asked}'
+
+
+def test_a_hub_that_never_answers_a_download_is_left_after_its_limit():
+    # the lookup says every entry is there, then no download gets an answer
+    v, ids, _ = make_video()
+    said, asked = _against_a_silent_hub('pull')
+    assert f'skipped {len(ids)} of {len(ids)} entries' in said and not any('/commit/' in a for a in asked), (said, asked)
+
+
+def test_a_hub_that_never_answers_an_upload_is_left_after_its_limit():
+    said, asked = _against_a_silent_hub('push')
+    assert 'could not upload' in said and sum('/paths-info/' in a for a in asked) == 1, (said, asked)
+
+
+def test_a_pull_that_trickles_is_ended_by_the_whole_pull_limit():
+    import media_cache as mc, time
+    from huggingface_hub.errors import RemoteEntryNotFoundError
+    fake = FakeHub(); calls = []
+    def slow(repo, filename, repo_type, local_dir):
+        calls.append(filename); time.sleep(0.2); fake.download(repo, filename, repo_type, local_dir)
+    old = {n: getattr(mc, n, None) for n in ('STALL_S', 'PULL_S')}; mc.STALL_S, mc.PULL_S = 30, 1
+    fresh_cache(); t0 = time.time()
+    try: (got, broken, error), said = _quiet(lambda: mc.Hub(api=fake, download=slow).pull({f'{i:064x}': ['up.jpg'] for i in range(200)}))
+    finally:
+        for n, x in old.items(): setattr(mc, n, x)
+    assert time.time() - t0 < 4 and isinstance(error, TimeoutError) and len(calls) < 100, (time.time() - t0, error, len(calls))
+
+
 class FakeHub:
     """a folder that stands for the dataset, behind the two calls media_cache.Hub uses"""
     def __init__(self):
