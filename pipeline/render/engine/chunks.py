@@ -111,7 +111,7 @@ def fit(src, n, dst):
         pathlib.Path(src).unlink(missing_ok=True)
         raise RuntimeError(f'{src}: a cached chunk with 0 frames (deleted): run the render again to film it')
     if have == n: return src
-    return media_safe.make(dst, ['-i', src, '-vf', f'tpad=stop_mode=clone:stop={max(0, n - have)},trim=end_frame={n}', '-c:v', 'libx264', '-preset', 'veryfast',
+    return media_safe.make(dst, ['-i', src, '-vf', f'tpad=stop_mode=clone:stop={max(0, n - have)},trim=end_frame={n}', '-c:v', 'libx264', '-threads', '8', '-preset', 'veryfast',
                                  '-crf', '18', '-pix_fmt', 'yuv420p', '-r', FPS], [src], frames=n)
 
 def render_python():
@@ -147,13 +147,17 @@ def render(video, work):
     n_done = 0; progress.write(work, 'film', 0 if todo else 1, len(todo) + 1, f'{len(plan) - len(todo)} of {len(plan)} paragraphs already cached' + ('' if todo else '; nothing to film, joining'))      # +1: the join is the last part, so a finished film never reads FINISHED while the join runs (review 12)
     with cf.ThreadPoolExecutor(film_workers()) as ex:
         for i in ex.map(film, todo): n_done += 1; print('filmed paragraph', i, flush=True); progress.write(work, 'film', n_done, len(todo) + 1, f'paragraph {i} filmed')
-    files = []
+    return join(work, plan, [c['i'] for c in todo])
+
+def join(work, plan, filmed=()):
+    """The cached chunks, each fitted to its frame count, as WORK/body_v.mp4. Also run by the cloud tail job (pipeline/render/cloud_tail.py), with the plan the launcher computed."""
+    work = pathlib.Path(work); cache = work / 'chunks'; files = []
     for c in plan:
         f = fit(cache / f"{c['key']}.mp4", c['n'], work / f"fit_{c['i']:03d}.mp4")
         files.append(f)
     (work / 'chunks.txt').write_text(''.join(f"file '{f}'\n" for f in files))
     media_safe.make(work / 'body_v.mp4', ['-f', 'concat', '-safe', '0', '-i', work / 'chunks.txt', '-c', 'copy'], files, frames=sum(c['n'] for c in plan))
-    json.dump(dict(plan=plan, filmed=[c['i'] for c in todo]), open(work / 'chunks.json', 'w'), indent=0)
+    json.dump(dict(plan=plan, filmed=list(filmed)), open(work / 'chunks.json', 'w'), indent=0)
     return work / 'body_v.mp4'
 
 def seed(video, old_work, old_body, cache):

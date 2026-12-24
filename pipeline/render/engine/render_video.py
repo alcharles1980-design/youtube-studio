@@ -27,9 +27,11 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
             docs/PIPELINE.md; a missing key is cloud too), and the cloud path always films by chunks. --draft, --stills and --opening are local. cloud: pipeline/render/cloud_render.py films the missing chunks on Hugging Face CPU Jobs, then everything below runs here. A cloud failure, or
             paid jobs switched off ("paid_jobs" in ops/engine.json, or YS_PAID_JOBS=off), stops the render, names the chunks and prints the command that retries in the cloud; there is NO automatic fallback
             (Albert, 21 Dec 2026), and a cloud failure is fixed and retried in the cloud until it works (Albert, 22 Dec 2026). --path local is used only when a person asks for it.
+            The join, the mux, the upload and phone copies and the checks of the finished file run on one more cloud job (cloud_tail.py) from the PUSHED commit: commit and push pipeline/ first.
+            The master stays in the cloud (python3 pipeline/render/cloud_tail.py master WORK fetches it); the copies, the reports and the records come back here.
   --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
-Afterwards it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
+Afterwards (render_tail.py) it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
 Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{sentences.json,hook_durs.json};
 narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
 Outputs in WORK_DIR: master-1080p.mp4 (video copied, best quality), upload-1080p.mp4 (under 400 MB), phone-720p.mp4.
@@ -156,63 +158,36 @@ if any(h['level'] == 'FAIL' for h in _hs):
 hook_wav = voice_check.pick_narration(video, work, 'hook'); body_wav = voice_check.pick_narration(video, work, 'body')   # one file each, the same ones the opening test used
 ok, lines = voice_check.check(video, work, 'render', hook=hook_wav, body=body_wav); print('\n'.join(lines))
 if not ok: sys.exit('RENDER: the narration does not match its timing file (above): voice the part again or restore the right wav')
+if _path == 'cloud':      # asked before any filming: the tail job runs the code of this pushed commit, so nothing is filmed or paid for that it could not finish
+    sys.path.insert(0, str(HERE.parent)); import cloud_tail
+    try: COMMIT = cloud_tail.pushed_head()
+    except cloud_tail.NotReady as e: sys.exit(f'RENDER: cloud render refused: {e} Nothing was launched or filmed. Then: {CLOUD_CMD}')
 if not ((work / 'hook_v.mp4').exists() and CHUNKED and hk.exists() and hk.read_bytes() == hook_html):
     run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
-if CHUNKED:
+if _path == 'cloud':
     # --path local|cloud (PILOT_LESSONS 209; Albert, 21 Dec 2026): a full render's default is ops/engine.json default_path ("cloud"). cloud films the missing chunks on Hugging Face CPU Jobs and
-    # the join, the checks and the copies below run here as always. A cloud failure STOPS the render with the cloud retry command: it never falls back by itself.
-    if _path == 'cloud':
-        sys.path.insert(0, str(HERE.parent)); import cloud_render
-        heavylock.release(_heavy)      # the cloud wait can last an hour and uses nothing here: other heavy work goes on (the launch and each decode take the lock themselves)
-        cloud_render.render_step(video, work, CLOUD_CMD)      # returns only when every chunk is ok
-        _heavy = cloud_render.acquire_waiting(f'render_video {video.name}', cloud_render.REGAIN_WAIT)      # the join and the checks below are heavy again
-        os.environ['YS_NO_LOCAL_FILM'] = '1'
+    # then joins, encodes and checks on one more job (cloud_tail.py). A cloud failure STOPS the render with the cloud retry command: it never falls back by itself.
+    sys.path.insert(0, str(HERE.parent)); import cloud_render
+    heavylock.release(_heavy)      # the cloud waits can last an hour and use nothing here: other heavy work goes on (each launch and each decode take the lock themselves)
+    cloud_render.render_step(video, work, CLOUD_CMD)      # returns only when every chunk is ok
+elif CHUNKED:
     run(py, HERE / 'chunks.py', 'render', video, work)
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")
 else:
     procs = [subprocess.Popen([film_py, HERE / 'shoot.py', work / 'page.html', work / f'part{i}.mp4', '--part', str(i), '2']) for i in (0, 1)]
     assert all(p.wait() == 0 for p in procs), 'body render failed'
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/part0.mp4'\nfile '{work}/part1.mp4'\n")
-_prog('join the hook and the body', 1)
-# 21 Dec 2026: every output below goes through media_safe.make (temp name, checked, then renamed; skipped when already made from the same inputs)
-parts = [pathlib.Path(l.split("'")[1]) for l in (work / 'parts.txt').read_text().splitlines()]
-frames = sum(media_safe.nframes(p) for p in parts)
-media_safe.make(work / 'all_v.mp4', ['-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy'], parts, frames=frames)
-hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
-media_safe.make(work / 'all_a.wav', ['-i', hook_wav, '-i', body_wav, '-filter_complex',
-    f'[0:a]aresample=48000,apad,atrim=0:{hd}[h];[1:a]aresample=48000,apad[b];[h][b]concat=n=2:v=0:a=1,atrim=0:{total}[a]', '-map', '[a]'], [hook_wav, body_wav])
-def mux(name, rate, decode):
-    return media_safe.make(work / name, ['-i', work / 'all_v.mp4', '-i', work / 'all_a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-        '-c:a', 'aac', '-b:a', rate, '-movflags', '+faststart'], [work / 'all_v.mp4', work / 'all_a.wav'], frames=frames, decode=decode)
-if DRAFT:
-    mux('draft-720p.mp4', '128k', True)
-    print('DRAFT done (1280x720, a look only, never to be delivered as a cut):', work / 'draft-720p.mp4'); sys.exit(0)
-master = mux('master-1080p.mp4', '256k', True)      # decoded from end to end BEFORE the copies are made from it
-kbps = int(380 * 8 * 1024 / total) - 200          # keep the upload copy under ~380 MB (chat limit 400 MB)
-media_safe.make(work / 'upload-1080p.mp4', ['-i', master, '-vf', 'hqdn3d=2:2:4:4', '-c:v', 'libx264', '-preset', 'fast',
-    '-b:v', f'{min(kbps, 6000)}k', '-maxrate', f'{min(kbps, 6000) * 3 // 2}k', '-bufsize', f'{min(kbps, 6000) * 3}k', '-pix_fmt', 'yuv420p',
-    '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k'], [master], frames=frames)
-media_safe.make(work / 'phone-720p.mp4', ['-i', master, '-vf', 'scale=1280:-2,hqdn3d=2:2:4:4', '-c:v', 'libx264',
-    '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart'], [master], frames=frames)
-_prog('copies done; final_check running', 3)
-qa = HERE.parent.parent / 'qa' / 'final_check.py'
-sys.path.insert(0, str(HERE)); import chunks   # chapter starts in video time, from this render's own pages (the hook comes first)
-hook_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', work / 'hook_v.mp4'], capture_output=True, text=True).stdout)
-json.dump([round(hook_s, 2)] + [round(hook_s + q['t0'], 2) for q in chunks.page_data(work / 'page.html')[1] if q.get('chapter')], open(work / 'chapters.json', 'w'))
-rc = subprocess.run([py, qa, work / 'master-1080p.mp4', work / 'final_check', '--chapters', work / 'chapters.json']).returncode
-rc_holds = subprocess.run([py, HERE.parent.parent / 'qa' / 'opening_check.py', work / 'master-1080p.mp4', '--holds-only', '--video-dir', video]).returncode   # P27: declared number holds in the hook
-if rc_holds == 3: print('NUMBER HOLDS NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `opening_check.py --holds-only` has run.')
-rc = rc or rc_holds
-# PILOT_LESSONS 163 (21 Dec 2026): the pace of the FINISHED render, body only, so a delivered cut that still has a 5 s+ stretch is flagged here, before delivery
-_end = None
-try: _end = max(float(r_['t0']) + float(r_['dur']) for r_ in json.load(open(video / 'voice/sentences.json'))) + 0.3
-except (OSError, ValueError, KeyError): pass
-sys.path.insert(0, str(HERE.parent.parent / 'qa')); import pace_probe
-_fail, _txt = pace_probe.finished_pace(work / 'phone-720p.mp4', hook_s, _end); print(_txt)
-if _fail is None: print('PACE NOT RUN on the finished render (heavy lock or disk floor): do not deliver until `pace_probe.py finished` has run.'); rc = rc or 3
-if _fail: print('PACE FAIL on the finished render (PILOT_LESSONS 163): still stretches over the limit, see above; do not deliver. Fix visuals/, film the paragraph with shoot.py --probe 6 --range, check with pace_check, render again.'); rc = rc or 1
-for f_ in ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'):
-    voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work)   # what each file was made from (pre_albert.py compares it by content)
+import render_tail
+if _path == 'cloud':
+    # The tail (join, mux, both copies, final_check, number holds, pace) runs on a Hugging Face CPU job from the chunks already in the dataset (R20z: a failure is fixed and retried there).
+    res = cloud_tail.render_step(video, work, hook_wav, body_wav, COMMIT, CLOUD_CMD, prog=_prog)
+    rc = res['rc']; outputs = res['records']      # {name: sha256 of a film that is not on this disk (the master stays in the cloud), else None}
+else:
+    rc = render_tail.finish(video, work, hook_wav, body_wav, draft=DRAFT, py=py, prog=_prog)
+    if DRAFT: sys.exit(rc)
+    outputs = dict.fromkeys(('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4'))
+for f_, sha_ in outputs.items():
+    voice_check.write_record(work / f_, video, 'render', {'hook': hook_wav, 'body': body_wav}, work, film_sha256=sha_)   # what each file was made from (pre_albert.py compares it by content)
 _prog('render exited ' + str(rc), 4 if rc == 0 else 3)      # a failed final check is not FINISHED (review 7 row 9)
-print(('done:' if rc == 0 else 'FINISHED BUT A CHECK DID NOT RUN (above): do not send.' if rc == 3 else 'FINISHED BUT A CHECK FAILED (final_check CRITICAL/HIGH or P27 number holds, above): do not send.'), work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
+print(render_tail.verdict_line(rc), res['master'] if _path == 'cloud' else work / 'master-1080p.mp4', work / 'upload-1080p.mp4', work / 'phone-720p.mp4', '| check:', work / 'final_check.md')
 sys.exit(rc)

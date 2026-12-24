@@ -54,7 +54,7 @@ def test_temp_files_of_dead_processes_are_swept():
     media_safe.sweep(d); assert not dead.exists() and live.exists()
 
 def test_the_render_writes_no_output_in_place():
-    s = (ENG / 'render_video.py').read_text(); tail = s[s.index("_prog('join the hook and the body'"):]
+    s = (ENG / 'render_tail.py').read_text(); tail = s[s.index("prog('join the hook and the body'"):]
     assert "run('ffmpeg'" not in tail and "mux('master-1080p.mp4', '256k', True)" in tail
 
 if __name__ == '__main__':
