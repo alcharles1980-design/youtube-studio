@@ -128,6 +128,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-24 · a merge of main that conflicts runs the lease hook over every file main changed and is refused: first set the conflicting record pages back to the merge base in their own commit, merge cleanly, then re-add your rows after main's _(ops/picture-cache, unknown)_
 - 2026-12-24 · cloud_checks.py suite --shards 4 puts 194 test files in one job and it cannot finish inside the job time limit; the default 8 jobs is the suite _(ops/failure-ladder, unknown)_
 - 2026-12-24 · A page sentence that says an owner decision is in force before the tools do it failed review twice; write NOT IN FORCE until the tool change lands, and test that the pages say the same thing _(ops/failure-ladder, unknown)_
+- 2026-12-24 · agents.py register run by a builder from its own work copy needs AGENT_ID=<its id> set, or it is refused as the chat folder _(ops/problem-register, claude-sonnet-5-6)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

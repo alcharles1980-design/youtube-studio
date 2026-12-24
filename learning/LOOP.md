@@ -83,3 +83,14 @@ because a lesson held by words stayed words. What replaces that, all by `scripts
 3. The showrunner's one command: `python3 scripts/evals.py inbox`, then for each overdue row either close it with a real test (`inbox close iNNN --check ... --failed-without ...`) or ask the coach agent to write the golden case.
 4. The coach agent is started by the showrunner when `inbox` shows an OVERDUE row (the end-of-session check names it); nothing here schedules it.
 5. The coach never edits its own inbox status without an id: `inbox close` refuses an id that does not exist, so "done" cannot be said without a test.
+
+## Problems are registered the first time (Albert, 24 Dec 2026 04:18 ET)
+His words are in `memory/CORRECTIONS.md`. The policy, for every agent, chat or model (the six points are ours, written to carry out his words):
+1. **First time.** The turn a problem is first seen (a delay, a refusal, a wrong instruction, a failed step, a limit hit, a review finding of a new kind), add a row to `learning/PROBLEMS.md`: what happened, what it cost, the cause, and HOW IT CAN HAPPEN AGAIN (where else the same cause exists).
+2. **Fix the cause, not the case.** Prefer a tool or check that makes it impossible, then a rule, then a note. A fix by rule alone is marked RULE and stays open until a tool or check holds it.
+3. **Do not break something else.** Before a fix or a new rule goes to anyone: (a) run it once for real, end to end; (b) name what else reads or depends on the thing changed, and try the ordinary flow once; (c) say how to undo it. A rule or command sent to several agents without (a) is itself a problem.
+4. **Second time = urgent.** A problem that recurs after its fix is fixed before any other work goes on, and the row says why the first fix did not hold.
+5. **Every wake.** Read the open rows; add new ones; count recurrences; at each ship and each hand-off ask "which row would have predicted this?". An agent that cannot write the register reports the problem in one line ("PROBLEM: what, cost, cause") to whoever directs it, the first time it sees it.
+6. **Durable.** The register lives in the repo, not in a chat or in files outside it. Review findings also keep going into the findings ledger (once that change lands) and the design checklist.
+
+How it joins the loop above: a retro still feeds `learn.py`; the register is for process problems seen during the work; review findings go to the findings ledger when that change lands.
