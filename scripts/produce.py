@@ -255,10 +255,18 @@ def brakes(video):
     return '; '.join(i['message'] for i in stops)
 
 
+def readable(video, s, f):
+    """f(), or None with the reason when a file it reads is damaged: that stage fails, the others go on"""
+    try: return f(), ''
+    except Exception as e: return None, f'a file of this stage cannot be read ({type(e).__name__}: {" ".join(str(e).split())[:160]}): fix it, then run again'
+
+
 def evaluate(video, retry=()):
     """-> {stage id: (state, why)}. state: done | running | ready | waiting | agent | albert | failed | stale"""
     boxes = read_boxes(video); out = {}
     for s in stages():
+        _, bad = readable(video, s, lambda: (key_of(video, s), s['check'] and check(video, s, load(video, s['id']))))
+        if bad and not (s['kind'] == 'compute' and running(video, s['id'])): out[s['id']] = ('failed', bad); continue
         sid = s['id']; box = ticked(s, boxes); key = key_of(video, s) if s['kind'] == 'compute' else ''
         live = s['kind'] == 'compute' and running(video, sid)
         rec = load(video, sid)      # AFTER the lock is looked at: a stage saves its result before it lets go, so a free lock means the record is final
@@ -380,12 +388,17 @@ def cmd_exec(video, sid, fd):
 def cmd_voice(video, key8):
     """the four voice jobs of the joined body (R13), with the repo's own launcher: launch what is not out, wait, fetch. Run again: it takes up where it stopped."""
     sys.path.insert(0, str(ROOT / 'pipeline')); import paidjob
+    held = brakes(video)      # this launches paid jobs: it asks the brakes itself, whoever calls it
+    if held: print(f'HELD by the engine (nothing is launched): {held}'); return 1
     lines = f'content/{video}/voice/body_joined_lines.json'; base = f'{video[11:]}-body-{key8}'; retry = os.environ.get('YS_PRODUCE_RETRY') == '1'
     jobs = [(base + (f's{t}' if t else ''), t) for t in TAKES]
     latest = lambda p: ([r for r in paidjob.records('voice', video) if r['items'] == [p]] or [None])[-1]
     into = lambda p: work(video) / 'takes' / p
     for prefix, seed in jobs:
         r = latest(prefix)
+        if r and r['state'] == 'open' and not r.get('job_id'):      # killed while it was asking for the job: find it by its label, or note that it never launched
+            from huggingface_hub import HfApi
+            r = paidjob.resolve(HfApi(), r)      # stops the stage, with what to do, when a job may exist and none is listed
         if r and (r['state'] == 'open' or r.get('stage') == 'COMPLETED'): print(f"{prefix}: already launched (job {r.get('job_id')})"); continue
         if r and r.get('stage') not in ('NEVER_LAUNCHED',) and not retry: print(f"{prefix}: its job ended {r.get('stage')}: not sent again without --retry"); return 1
         cmd = py('pipeline/voice/launch_job.py', prefix, lines, *(['--seeds', seed] if seed else []), '--status', f'content/{video}/status.md', '--go')

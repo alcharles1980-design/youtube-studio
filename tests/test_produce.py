@@ -29,7 +29,10 @@ class HfApi:
         if fail: flag.unlink()
         out = {}
         def add(d): out['id'] = 'job%02d' % len(d); d.append(dict(id=out['id'], labels=labels, t=time.time(), fail=fail, what=what))
-        _io(add); return job(dict(id=out['id'], labels=labels, t=time.time(), fail=False))
+        _io(add)
+        hang = F.parent / 'hang_after_ask'      # the job exists and the caller never hears its id
+        if hang.exists(): hang.unlink(); (F.parent / 'asked').write_text(''); time.sleep(60)
+        return job(dict(id=out['id'], labels=labels, t=time.time(), fail=False))
 '''
 
 LAUNCH = '''
@@ -266,6 +269,21 @@ def test_body_voice_four_jobs_once_even_when_killed():
     finally: r.drop()
 
 
+def test_a_voice_job_whose_id_was_never_heard_is_adopted_not_waited_for():
+    voice = dict(id='body_voice', kind='compute', paid=True, redo='ask', jobs=['voice'], inputs=['voice/body_joined_lines.json'], need=['voice/body_joined_lines.json'], check='takes',
+                 cmds=[[sys.executable, 'scripts/produce.py', '_voice', '{video}', '{key8}']])
+    r = Repo(stages=[voice])
+    try:
+        (r.d / 'pipeline/voice/launch_job.py').write_text(VOICE)
+        (r.d / 'content' / VIDEO / 'voice').mkdir(); (r.d / 'content' / VIDEO / 'voice/body_joined_lines.json').write_text('[{"text":"x"}]')
+        (r.tmp / 'hang_after_ask').write_text('')
+        p = subprocess.Popen(r.cmd('run', VIDEO, '--poll', '0.2'), cwd=r.d, env=r.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        assert wait(lambda: (r.tmp / 'asked').exists()), 'no job was asked for'
+        kill_all(r.d); p.wait()
+        q = r.run(); assert q.returncode == 0 and len(r.jobs()) == 4 and len(set(r.whats())) == 4, q.stdout + q.stderr + str(r.whats())
+    finally: r.drop()
+
+
 def test_local_stages_go_through_the_slot_queue_one_at_a_time():
     stages = [fake('a', paid=False, slot=60), fake('b', paid=False, slot=60), fake('c', paid=False)]
     r = Repo(stages=stages)
@@ -298,6 +316,26 @@ def test_a_stage_that_ends_while_it_is_being_looked_at_is_done_not_started_again
         produce.save('v', 'x', dict(status='running', key=produce.key_of('v', stage)))
         got = produce.evaluate('v')['x']; assert got[0] == 'done', got
     finally: produce.stages, produce.state_dir, produce.vdir, produce.running = keep; shutil.rmtree(tmp)
+
+
+def test_a_damaged_file_fails_its_stage_and_starts_nothing_for_it():
+    bad = fake('a', check='plan')
+    r = Repo(stages=[bad, fake('b')])
+    try:
+        (r.d / 'content' / VIDEO / 'visuals').mkdir(); (r.d / 'content' / VIDEO / 'visuals/image_notes.yaml').write_text('images: [unclosed\n')
+        q = r.run(); assert q.returncode == 1 and r.whats() == ['b'] and 'cannot be read' in q.stdout and 'Traceback' not in q.stderr, q.stdout + q.stderr
+    finally: r.drop()
+
+
+def test_no_brakes_no_drive_also_for_the_voice_step_called_by_hand():
+    r = Repo(status=STATUS.replace('- [ ] **Albert watched', '- [x] **Albert watched'))
+    try:
+        (r.d / 'pipeline/voice/launch_job.py').write_text(VOICE)
+        (r.d / 'content' / VIDEO / 'voice').mkdir(); (r.d / 'content' / VIDEO / 'voice/body_joined_lines.json').write_text('[{"text":"x"}]')
+        q = r.go('_voice', VIDEO, 'abcdef12'); assert q.returncode == 1 and not r.jobs() and 'HELD' in q.stdout, q.stdout + q.stderr
+        (r.d / 'scripts/engine.py').unlink()      # the check itself cannot run
+        q = r.run(); assert q.returncode != 0 and not r.jobs(), q.stdout + q.stderr
+    finally: r.drop()
 
 
 def test_the_real_stage_list():
