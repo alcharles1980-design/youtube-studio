@@ -34,6 +34,8 @@ In another tool: `from change import current, is_id, NoChange`.
 A branch whose change has not landed gets another card only with `--continues CR156` (change request closed and reopened, branch re-cut or renamed). The newer card is then the current one, and the link is written down, so a new number is not a fresh start.
 
 Not caught: work moved to a **new branch name** while the old branch still exists looks like new work (or a stacked branch). State `--continues` yourself.
+Over-caught: a stacked branch whose parent branch was deleted before it landed is read as a rename, and `open` asks for `--continues`.
+A stated `--change` is taken at its word: it is not compared with the cards.
 
 ## Names that come from the id
 | Thing | Name | Note |

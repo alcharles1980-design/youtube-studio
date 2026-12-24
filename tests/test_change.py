@@ -170,6 +170,15 @@ def test_deleted_card_still_counts(r):
 
 
 @repo
+def test_a_card_once_damaged_and_repaired_does_not_block_for_good(r):
+    r.branch('ops/a'); assert r.card(1)[0] == 0
+    good = (r.w / 'records/changes/CR1.json').read_text()
+    (r.w / 'records/changes/CR1.json').write_text('{half'); r.g('commit', '-qam', 'damaged')
+    (r.w / 'records/changes/CR1.json').write_text(good); r.g('commit', '-qam', 'repaired')
+    assert r.card(2, '--continues', 'CR1')[0] == 0
+
+
+@repo
 def test_recut_branch_still_counts(r):
     r.branch('ops/a'); assert r.card(1)[0] == 0
     r.g('push', '-q', 'origin', 'ops/a'); r.g('fetch', '-q', 'origin')

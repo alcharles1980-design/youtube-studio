@@ -169,8 +169,8 @@ def unlanded(root, br):
     sha = None
     for line in log.split('\n'):
         if line.startswith('@'): sha = line[1:]
-        elif (m := re.fullmatch(rf'{DIR}/({ID.pattern})\.json', line)) and m.group(1) not in landed:
-            found.setdefault(m.group(1), card_at(root, sha, m.group(1)))
+        elif (m := re.fullmatch(rf'{DIR}/({ID.pattern})\.json', line)) and m.group(1) not in landed | found.keys():      # newest version first
+            found[m.group(1)] = card_at(root, sha, m.group(1))
     remote = f'refs/remotes/origin/{br}'
     if git(root, 'rev-parse', '-q', '--verify', remote, rc_ok=(0, 1)):
         for i, c in added(root, remote).items(): found.setdefault(i, c)
