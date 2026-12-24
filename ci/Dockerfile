@@ -9,10 +9,12 @@ ARG NODE_SHA
 ENV LANG=C.UTF-8
 RUN apt-get update -qq && apt-get install -y -qq python3 $RUNNER_APT >/dev/null
 RUN mkdir -p /opt/ys-ci && curl -fsSL --retry 3 --max-time 300 -o /tmp/node.tar.xz "$NODE_URL" && echo "$NODE_SHA  /tmp/node.tar.xz" | sha256sum -c - && tar -xJf /tmp/node.tar.xz -C /opt/ys-ci && rm /tmp/node.tar.xz
-RUN python3 -m venv /opt/ys-ci/venv
+# the jobs run as `runner`, as CI does
+RUN useradd -m -s /bin/bash runner && python3 -m venv /opt/ys-ci/venv
 COPY . /opt/ys-ci/src/
-RUN cd /opt/ys-ci/src && export PATH="/opt/ys-ci/venv/bin:$PATH" && for f in setup-*.sh; do bash -e "$f" || exit 1; done
+# ci_setup downloads its .deb files into a folder under /tmp and pip keeps a cache: both are dropped in the same layer, and the venv changes owner there
+# (a later `chown -R` would store every file twice)
+RUN cd /opt/ys-ci/src && export PATH="/opt/ys-ci/venv/bin:$PATH" && for f in setup-*.sh; do bash -e "$f" || exit 1; done && chown -R runner:runner /opt/ys-ci/venv && rm -rf /tmp/* /root/.cache
 # for the upload only, outside the venv the checks use
-RUN python3 -m pip install -q --break-system-packages --target /opt/ys-ci/hub huggingface_hub
-# the jobs run as `runner`, as CI does; it owns the venv (changing the owner inside a job would copy every file)
-RUN useradd -m -s /bin/bash runner && chown -R runner:runner /opt/ys-ci/venv && cp /opt/ys-ci/src/inputs.sha256 /opt/ys-ci/inputs.sha256
+RUN python3 -m pip install -q --no-cache-dir --break-system-packages --target /opt/ys-ci/hub huggingface_hub
+RUN cp /opt/ys-ci/src/inputs.sha256 /opt/ys-ci/inputs.sha256
