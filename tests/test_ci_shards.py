@@ -74,6 +74,12 @@ for n in (1, 2, 3, 5):
     takes = [ci_part.Part(f'{i}/{n}') for i in range(1, n + 1)]
     mine = [[k for k in range(17) if p.takes()] for p in takes]
     check(f'{n} parts take every case exactly once', sorted(sum(mine, [])) == list(range(17)) and [p.ran for p in takes] == [len(m) for m in mine] and {p.seen for p in takes} == {17}, mine)
+groups = [0, 1, 2, 3, 3, 0]
+for n in (1, 3, 4):
+    takes = [ci_part.Part(f'{i}/{n}') for i in range(1, n + 1)]
+    mine = [[k for k, g in enumerate(groups) if p.takes(g)] for p in takes]
+    check(f'{n} parts take every grouped case exactly once', sorted(sum(mine, [])) == list(range(6)) and {p.seen for p in takes} == {6}, mine)
+    check(f'{n} parts: a group stays in one part', all(sum(any(groups[k] == g for k in m) for m in mine) == 1 for g in set(groups)), mine)
 for bad in ('0/2', '3/2', '2', 'x'):
     try: ci_part.Part(bad); got = 'accepted'
     except ValueError: got = 'refused'

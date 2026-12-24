@@ -8,8 +8,9 @@ session.sh or ship.sh ever call it without --dry-run / --check-urgent. A command
 import os, pathlib, re, shutil, subprocess, sys, tempfile, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests')); import ci_part
-CI_PARTS = 3      # CI runs this file in three parts (tests/ci_part.py, scripts/ci_shards.py): each command below belongs to one part, each part has its own scratch repo
+CI_PARTS = 4      # CI runs this file in four parts (tests/ci_part.py, scripts/ci_shards.py): each command below belongs to one part, each part has its own scratch repo
 PART = ci_part.Part()
+LONG = {'session.sh end': 0, 'handoff_check.py': 1, 'scripts/ship.sh (to its push)': 2, 'tests/check_repo.py --no-tests': 2}      # measured 157, 184, 49, 93 s; all others are group 3
 fails = []
 
 # 1. every script that session.sh / ship.sh run is listed here (a new one cannot slip in)
@@ -35,7 +36,7 @@ try:
     (d / 'learning/retros').mkdir(parents=True, exist_ok=True); (d / 'learning/retros/c9test.jsonl').write_text('{"task": "c9 scratch", "outcome": "success"}\n')
     g('add', '-A'); g('commit', '-qm', 'retro', '--no-verify')
     def run(label, *cmd, extra=None):
-        if not PART.takes(): return
+        if not PART.takes(LONG.get(label, 3)): return
         t0 = time.time(); e = dict(env); e.update(extra or {})
         r = subprocess.run(list(cmd), cwd=d, capture_output=True, text=True, env=e, timeout=900)
         st = g('status', '--short').stdout.strip()
