@@ -117,6 +117,18 @@ check('a hung fetch stops the train', r.returncode == 1 and 'fetch origin main f
 t0 = time.time(); r = sh(b.w, 'bash', 'scripts/ship_train.sh', '--ready', PATH=f'{d}:' + os.environ['PATH'], SHIP_NET_SECONDS='2')
 check('and so does the hung fetch of --ready', r.returncode == 1 and 'fetch origin main failed' in r.stderr and time.time() - t0 < 30, f'{time.time() - t0:.0f}s {r.returncode} {r.stderr[-300:]}'); b.close()
 
+# closing a red train's pull request and deleting its branch: a remote or GitHub that never answers there is cut off too
+b = make({'f/one': {'one.py': '1\n'}, 'f/bad': {'BROKEN': 'x\n'}}); d = b.td / 'bin'; d.mkdir(); hit = d / 'hit'
+(d / 'git').write_text(f'#!/bin/sh\ncase " $* " in *" push -q origin --delete "*) echo push >> {hit}; exec sleep 60;; esac\nexec {shutil.which("git")} "$@"\n'); (d / 'git').chmod(0o755)
+(b.td / 'stub/gh.py').write_text(STUB.replace("fields = dict(", "if 'PATCH' in args:\n    import time; open(d + '/patched', 'a').write('x'); time.sleep(60)\nfields = dict("))
+os.environ.update(SHIP_NET_SECONDS='3', SHIP_PUSH_SECONDS='3'); t0 = time.time()
+r = sh(b.w, 'bash', 'scripts/ship_train.sh', 'f/one', 'f/bad', GH=f'python3 {b.td}/stub/gh.py', STUB_DIR=str(b.td / 'stub'), SHIP_REPO='o/r', SHIP_POLL='0.1', SHIP_TIMEOUT='20',
+       SHIP_MIN_FREE_GB='0', SHIP_SESSION_CMD='false', SHIP_NET_SECONDS='3', SHIP_PUSH_SECONDS='3', PATH=f'{d}:' + os.environ['PATH'])
+for k in ('SHIP_NET_SECONDS', 'SHIP_PUSH_SECONDS'): del os.environ[k]
+b.g('fetch', '-q', 'origin')
+check('a hung close and a hung branch delete are cut off, and the good branch still ships', hit.exists() and (b.td / 'stub/patched').exists() and time.time() - t0 < 100 and on_main(b, 'one.py'),
+      f'{time.time() - t0:.0f}s rc={r.returncode} hit={hit.exists()} {r.stderr[-900:]}'); b.close()
+
 # a command that fails stops the train: no temporary folder, or a train worktree git cannot read
 for tool, when, word in (('mktemp', '*', 'no temporary folder'), ('git', '*"/train rev-parse HEAD "*', 'cannot read the train worktree')):
     b = make({'t/a': {'a.py': '1\n'}}); d = b.td / 'bin'; d.mkdir()
