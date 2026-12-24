@@ -10,7 +10,9 @@ usage: A VOICE ROUND (the default, R13; its in-job scores are the reference, Alb
                                           PREFIX/wav.tar or wav_seeds.tar downloaded and unpacked into DIR/wav/; default /tmp/cu_takes/PREFIX)
 Without --go it only prints what it would do and the worst-case cost (dry run). With --go it uploads LINES.json, job_full.py and
 fenrir_ref.wav to the private dataset Greattests/cu-tts-test under PREFIX/ and starts a t4-small job.
-A round's jobs that are done are never launched again (not even with --again: use another prefix to voice anew); --again is for a job that failed twice.
+A round is known by WHAT IT VOICES (each line's text, row, seeds, settings, clip, engine), not by PREFIX, split, video folder or clone: finished audio is
+never voiced or paid again (not with --again either; other --seeds voice anew). A scorer change re-scores the finished audio in a score-only job. --collect takes the
+same LINES, --seeds, --exag, --cfg and --hook-only as the launch. --again is only for a job that failed twice.
 --single starts one job that only synthesises (PREFIX/wav.tar or wav_seeds.tar, --fetch): its takes are not scored and no video's picks come from it.
 STAGE GUARD (post-mortem 6.4): a BODY voice job is refused while the video's gate 4 (script cold review, status.md section 4) has an open box or Albert has not
 approved the opening (section 4b); `--hook-only` voices only the hook rows and needs gate 4 done. The state is read from content/<video>/status.md (found from the
@@ -27,7 +29,7 @@ An empty, placeholder or unvoiced lines file is refused. A row goes into session
 LAUNCH ONCE (pipeline/paidjob.py): one run record a job; the same command again adopts the job that is out and never launches a second one; a finished job needs --again; the off switch is ops/engine.json "paid_jobs".
 --hook-only finds the hook from the video's own files (hookcount.py: HOOK_PARAGRAPHS in visuals/spec.py and the Hook rows) and refuses when
 it cannot; it voices exactly the rows of the hook paragraphs, never the whole script."""
-import os, sys, json, argparse, hashlib, csv, datetime, pathlib, re
+import os, sys, json, argparse, hashlib, csv, datetime, math, pathlib, re, time
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT / 'pipeline'))
@@ -245,181 +247,247 @@ def fetch(job_id, prefix, price=PRICE_H, into=None, H=None, costs_path=None, vid
     return actual, None
 
 
-# ---------- a voice ROUND (23 Dec 2026, speed audit #7; docs/VOICE_SPEED.md) ----------
-# One command: the lines are split over jobs, each job makes EVERY take of its own lines and scores them (pick_takes.py, the same code and
-# versions as here); --collect chooses over all scores and downloads only the picked wavs. THE STANDARD (Albert, 23 Dec 2026, question
-# card: "Cloud picks (Recommended)"): the job's scores are the reference, although its CPU scores differently from the workspace (10 of 63
-# picks on the same wavs); nothing here re-scores them, and the listen-back check still gates every take.
+# ---------- a voice ROUND (23 Dec 2026; docs/VOICE_SPEED.md) ----------
+# A job is what it VOICES, never its place in a split, a local file or one download. Every line has an AUDIO key (spoken text, row number
+# because the seed depends on it, take seeds, voice settings, clip, engine); its takes live on the dataset under cas/voice/<key>/. Its
+# scores are filed beside them under a SCORE key (the scoring code, its pinned versions, and what this line's text makes it listen for),
+# so old and new scores are never mixed. What is finished is asked of the dataset, what is out is asked of the hub's job list, money is
+# booked from the hub's record: from any clone, any folder, any split. THE STANDARD (Albert, 23 Dec 2026, question card: "Cloud picks
+# (Recommended)"): the job's scores are the reference; nothing here re-scores them, and the listen-back check still gates every take.
 ROUND_SEEDS = '2000,3000,4000'      # plus the base take: R13's four
 ROUND_NOTE = 'VOICE ROUND: takes are scored in the jobs and those picks are the reference; the listen-back check still gates every take (docs/VOICE_SPEED.md).'
-JOBS_PER_SEED = 3                   # as many jobs as each seed's lines split in three: 4 takes x 3 = 12 jobs
+JOBS_PER_SEED = 3                   # 4 takes x 3 = 12 jobs
 ROUND_TIMEOUT = 1800                # 12 x 30 min x $0.40/h = $2.40 worst case, what four 90-minute jobs cost before
 SETUP_MIN, TAKE_S = 3, 17           # estimate: install and model load, then synthesis + scoring of one take (23 Dec 2026: 24 takes ran 7.5-8.2 min)
+SCORE_LINES = 48                    # most lines in one score-only job (252 takes scored in 1021 s on one t4-small)
 PICKER = ('pick_takes.py', 'spoken_forms.py', 'known_names.txt')
+CAS = 'cas/voice'
+CB_VERSION, CB_REPO, CB_REV = '0.1.7', 'ResembleAI/chatterbox', '5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18'      # job_full.py's pins, passed to the job
+AUDIO_RULE = 1                      # raise when job_full.py's synthesis changes what a take sounds like (tests/test_voice_speed.py watches the block)
+NUMBERS = ('acc', 'clar', 'lastw', 'med', 'live', 'endr', 'tail')
 
 
-def plan_shards(rows, n_jobs):
-    """Lines 0..len(rows)-1 split into at most n_jobs lists of about equal work (a date / known-name line is heard twice). Same lines,
-    same plan: a restart must ask for the same jobs."""
+def pick_pins():
+    """the scoring versions, read from job_full.py itself (one list)"""
+    import ast
+    body = ast.parse((HERE / 'job_full.py').read_text()).body
+    got = {x.targets[0].id: ast.literal_eval(x.value) for x in body if isinstance(x, ast.Assign) and getattr(x.targets[0], 'id', '') in ('PICK_PY', 'PICK_PINS')}
+    return [got['PICK_PY']] + got['PICK_PINS']
+
+
+def take_file(n, seed):
+    """pick_takes.py's name for a take: wav/NNN.wav (base) or wav/NNN_SEED.wav"""
+    return f'{n:03d}.wav' if seed == 'base' else f'{n:03d}_{seed}.wav'
+
+
+def line_keys(rows, seeds, exag, cfg, ref_sha):
+    """-> (takes, [dict(n, say, audio, score)]) of every line"""
     import spoken_forms
-    weight = [len(r['say']) * (2 if spoken_forms.expected(r.get('text', '')) else 1) for r in rows]
-    out = [[] for _ in range(min(n_jobs, len(rows)))]; load = [0] * len(out)
-    for i in sorted(range(len(rows)), key=lambda i: (-weight[i], i)):
-        k = load.index(min(load)); out[k].append(i); load[k] += weight[i]
+    takes = ['base'] + [x for x in seeds.split(',') if x]
+    code = [sha256(HERE / x) for x in ('pick_takes.py', 'spoken_forms.py')]; pins = pick_pins()
+    out = []
+    for n, r in enumerate(rows):
+        audio = paidjob.key_of('voice-audio', AUDIO_RULE, CB_VERSION, CB_REPO, CB_REV, IMAGE, FLAVOR, float(exag), float(cfg), ref_sha, sorted(takes), n, r['say'])
+        score = paidjob.key_of('voice-score', audio, code, pins, r.get('text', ''), spoken_forms.expected(r.get('text', '')))
+        out.append(dict(n=n, say=r['say'], audio=audio, score=score))
+    return takes, out
+
+
+def audio_paths(k, takes): return [f"{CAS}/{k['audio']}/take_{s}.wav" for s in takes]
+
+
+def score_path(k): return f"{CAS}/{k['audio']}/score_{k['score']}.json"
+
+
+def asked(what, fn, tries=3, wait=None):
+    """a question to the hub: tried again, then a stop. 'Could not read' is never read as 'it is not there'."""
+    wait = float(os.environ.get('VOICE_RETRY_S', '10')) if wait is None else wait
+    for i in range(1, tries + 1):
+        try: return fn()
+        except Exception as e:
+            if i == tries: raise SystemExit(f'STOPPED: could not read {what} ({type(e).__name__}: {str(e)[:120]}). Nothing was launched or changed by this step: run the same command again.')
+            time.sleep(wait * i)
+
+
+def voice_jobs(api):
+    return asked("the hub's job list", lambda: list(api.list_jobs(labels={'stage': 'voice'})))
+
+
+def keys_of(job): return {x for x in (getattr(job, 'environment', None) or {}).get('AUDIO_KEYS', '').split(',') if x}
+
+
+def live(job): return paidjob.stage_of(job) not in paidjob.TERMINAL
+
+
+def present(api, paths):
+    return {f.path for f in asked('the voice files on the dataset', lambda: api.get_paths_info(REPO, list(paths), repo_type='dataset'))} if paths else set()
+
+
+def survey(api, takes, keys):
+    """-> (lines with a job out, lines whose audio is finished, lines whose scores are finished), as sets of line numbers. The job list is
+    read FIRST: a job that ends between the two questions has already uploaded what it made."""
+    out = [j for j in voice_jobs(api) if live(j)]
+    busy = set().union(*[keys_of(j) for j in out]) if out else set()
+    have = present(api, [p for k in keys for p in audio_paths(k, takes) + [score_path(k)]])
+    audio = {k['n'] for k in keys if all(p in have for p in audio_paths(k, takes))}
+    return {k['n'] for k in keys if k['audio'] in busy}, audio, {k['n'] for k in keys if k['n'] in audio and score_path(k) in have}
+
+
+def book(api, keys, timeout):
+    """one ESTIMATE and one ACTUAL for every job that ever worked on these lines, from the hub's own record: also in a clone that never
+    launched it. Changes no job."""
+    want = {k['audio'] for k in keys}
+    mine = [j for j in voice_jobs(api) if keys_of(j) & want]
+    with paidjob.locked():
+        for j in mine:
+            rec = paidjob.find(job_id=j.id)
+            if rec: paidjob.refresh(api, rec); continue
+            env, labels = j.environment or {}, j.labels or {}
+            seconds = int(env.get('TIMEOUT') or timeout)
+            paidjob.adopt(api, j, kind='voice', video=labels.get('video', 'unknown'), key=labels.get('ys_key', j.id), items=sorted(keys_of(j)), flavor=FLAVOR, price_h=PRICE_H,
+                          timeout=seconds, est=round(seconds / 3600 * PRICE_H / 4, 2), what='voice job found on the hub', fetches=False)
+
+
+def plan_shards(weights, n_jobs):
+    """{line: weight} split into at most n_jobs lists of about equal work"""
+    out = [[] for _ in range(min(n_jobs, len(weights)))]; load = [0] * len(out)
+    for i in sorted(weights, key=lambda i: (-weights[i], i)):
+        k = load.index(min(load)); out[k].append(i); load[k] += weights[i]
     return [sorted(x) for x in out]
 
 
-def plan_round(prefix, lines, n, seeds, jobs_per_seed, exag, cfg, ref_sha):
-    """-> the jobs of a round: dict(prefix, rows, env, key-parts) each"""
-    rows = json.load(open(lines))[:n]
-    takes = ['base'] + [x for x in seeds.split(',') if x]
-    shards = plan_shards(rows, jobs_per_seed * len(takes))
-    out = []
-    for k, sh in enumerate(shards):
-        p = f'{prefix}-p{k + 1:02d}of{len(shards):02d}'
-        env = {'VOICE_REPO': REPO, 'VOICE_PREFIX': p, 'EXAG': exag, 'CFG': cfg, 'REF_SHA256': ref_sha, 'SEEDS': ','.join(takes), 'ROWS': ','.join(map(str, sh))}
-        out.append(dict(prefix=p, rows=sh, takes=len(takes), env=env))
-    return out
+def plan_round(keys, takes, todo_audio, todo_score, jobs_per_seed):
+    """-> the jobs for what is missing: dict(rows, score_only, takes, key, keys)"""
+    shards = [(sh, False) for sh in plan_shards({n: len(keys[n]['say']) for n in todo_audio}, jobs_per_seed * len(takes))]
+    rest = sorted(todo_score)
+    shards += [(rest[i:i + SCORE_LINES], True) for i in range(0, len(rest), SCORE_LINES)]
+    return [dict(rows=sh, score_only=only, takes=len(takes), keys=[keys[n] for n in sh],
+                 key=paidjob.key_of('voice-job', only, [(keys[n]['audio'], keys[n]['score'] if only else '') for n in sh])) for sh, only in shards]
 
 
-def round_key(video, env, lines):
-    """what makes a round job the same job: its lines, rows, seeds, settings and voice clip. NOT job_full.py's bytes: a fix there after a
-    failed job must not pay again for the jobs already done (another prefix voices anew)."""
-    return paidjob.key_of('voice', video, env, sha256(lines))
-
-
-def shard_record(prefix):
-    """the newest voice run record of one job prefix, or None"""
-    rs = [r for r in paidjob.records(kind='voice') if r['items'] == [prefix]]
-    return rs[-1] if rs else None
-
-
-def plan_clash(video, prefix, n_jobs):
-    """the same round prefix split another way is still out or done: launching this plan would pay for the same takes twice"""
-    for r in paidjob.records(kind='voice', video=video):
-        m = re.fullmatch(re.escape(prefix) + r'-p\d+of(\d+)', r['items'][0])
-        if m and int(m.group(1)) != n_jobs and (r['state'] == 'open' or r.get('stage') == 'COMPLETED'): return r
-    return None
-
-
-def round_money(jobs, keys, video, timeout, approval):
-    """Exit text when the round may not start, else None. The run limit holds for the WHOLE round; the video and month budgets for the
-    jobs still to be launched (those already out are in sessions/costs.csv)."""
+def round_money(jobs, video, timeout, approval):
+    """Exit text when the jobs may not start, else None. The WHOLE of what is about to be launched is held to the rule every single job
+    is held to (paidjob.guard: open jobs at their worst case), before the first one starts."""
+    if not jobs: return None
     one = timeout / 3600 * PRICE_H
     est_min = SETUP_MIN + max(len(j['rows']) * j['takes'] for j in jobs) * TAKE_S / 60
     if timeout < 60 or timeout > MAX_TIMEOUT: return f'REFUSED: --timeout {timeout} s: between 60 s and {MAX_TIMEOUT} s (4 h)'
     if est_min * 1.2 > timeout / 60: return f'WILL NOT FINISH before the timeout (about {est_min:.0f} min a job): raise --jobs-per-seed or --timeout.'
     total = one * len(jobs)
-    msg, nums = spend_guard.check(total, video, approval, spent=(0, 0, 1e9, 1e9))      # the per-run limit alone
-    if not msg:
-        have = {r['key'] for r in paidjob.records(kind='voice', video=video) if r['state'] == 'open' or r.get('stage') == 'COMPLETED'}
-        new = len([k for k in keys if k not in have])      # out or done: not paid again; a failed one is
-        if new: msg, nums = spend_guard.check(one * new, video, approval)
-    if msg: return msg + f'\n(The worst case is for the whole voice round of {len(jobs)} job(s), counted as one run.)\n{nums}\n' + approval_howto(video, total, timeout, len(jobs))
+    try: print('MONEY: ' + paidjob.guard(total, video, approval))
+    except paidjob.Stop as e: return f'{e}\n(The worst case is for the whole voice round of {len(jobs)} job(s), counted as one run.)\n' + approval_howto(video, total, timeout, len(jobs))
     return None
 
 
-def launch_round(api, H, prefix, lines, video, jobs, timeout, approval='', again=False, what='voice round'):
-    """Launch (or adopt) every job of a round. A job that is out is adopted, one that is done is left alone (with --again too), a failed
-    one is launched again: the same command after a restart pays nothing twice. -> [record or None]"""
-    keys = [round_key(video, j['env'], lines) for j in jobs]
-    msg = round_money(jobs, keys, video, timeout, approval)
-    if msg: raise SystemExit(msg)
-    paidjob.require_on()
-    manifest = dict(lines_sha=sha256(lines), takes=jobs[0]['takes'], shards=[dict(prefix=j['prefix'], rows=j['rows']) for j in jobs])
-    api.upload_file(path_or_fileobj=json.dumps(manifest, indent=1).encode(), path_in_repo=f'{prefix}/round.json', repo_id=REPO, repo_type='dataset', commit_message=f'{prefix} voice round plan')
-    out = []
-    for j, key in zip(jobs, keys):
-        p = j['prefix']
-        same = [paidjob.resolve(api, r) if r['state'] == 'open' else r for r in paidjob.records(kind='voice', video=video) if r['key'] == key]
-        done = [r for r in same if r.get('stage') == 'COMPLETED']
-        if done: print(f"{p}: done already (job {done[-1]['job_id']}), not launched again"); out.append(done[-1]); continue
-        redo = again and any(r['state'] == 'closed' for r in same)      # --again reaches only a job that failed: never one out, done or unknown here
-        takes = len(j['rows']) * j['takes']
-        cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {p}/job_full.py --repo-type dataset --local-dir /work && cd /work && python -u {p}/job_full.py']
+def launch_job_of_round(api, H, j, lines, video, env, timeout, approval, again, what):
+    run = f"voice-run/{j['key']}"
+    env = dict(env, VOICE_PREFIX=run, ROWS=','.join(map(str, j['rows'])), AUDIO_KEYS=','.join(k['audio'] for k in j['keys']),
+               SCORE_KEYS=','.join(k['score'] for k in j['keys']), SCORE_ONLY='1' if j['score_only'] else '', TIMEOUT=str(timeout))
+    cmd = ['bash', '-c', f'pip install -q huggingface_hub && hf download {REPO} {run}/job_full.py --repo-type dataset --local-dir /work && cd /work && python -u {run}/job_full.py']
 
-        def prepare(tag, p=p):
+    def prepare(tag):
+        import shutil, tempfile
+        with tempfile.TemporaryDirectory() as t:      # one upload, one commit
             for src, name in [(lines, 'lines.json'), (HERE / 'job_full.py', 'job_full.py'), (HERE / 'fenrir_ref.wav', 'fenrir_ref.wav')] + [(HERE / x, x) for x in PICKER]:
-                api.upload_file(path_or_fileobj=str(src), path_in_repo=f'{p}/{name}', repo_id=REPO, repo_type='dataset', commit_message=f'{p} voice job input')
+                shutil.copyfile(src, pathlib.Path(t) / name)
+            api.upload_folder(folder_path=t, path_in_repo=run, repo_id=REPO, repo_type='dataset', commit_message=f'{run} voice job input')
 
-        def create(tag, labels, env=j['env'], cmd=cmd):
-            return api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=dict(env, RUN_TAG=labels['ys_run']), secrets={'HF_TOKEN': H.get_token()}, timeout=timeout, labels=labels)
+    def create(tag, labels):
+        for i in (1, 2, 3, None):
+            try: return api.run_job(image=IMAGE, command=cmd, flavor=FLAVOR, env=dict(env, RUN_TAG=labels['ys_run']), secrets={'HF_TOKEN': H.get_token()}, timeout=timeout, labels=labels)
+            except Exception as e:      # 429 = too many requests: no job was made; wait and ask again
+                if i is None or getattr(getattr(e, 'response', None), 'status_code', 0) != 429: raise
+                time.sleep(float(os.environ.get('VOICE_RETRY_S', '20')) * i)
 
-        rec = paidjob.start(api, kind='voice', video=video, key=key, items=[p], flavor=FLAVOR, price_h=PRICE_H, timeout=timeout, est=round((SETUP_MIN + takes * TAKE_S / 60) / 60 * PRICE_H, 2),
-                            what=f"{what} {video} {p}, {len(j['rows'])} lines x {j['takes']} takes", approval=approval, again=redo, block_done=True,
-                            approved_by=('recorded approval: ' + approval) if approval else f'Claude (round worst case under ${LIMIT:g} and inside the budgets)', prepare=prepare, create=create)
-        print(f"{p}: job {rec['job_id']}"); out.append(rec)
-    return out
-
-
-def _shard_scores(H, shard, rec, lines_sha):
-    """the scores a job uploaded, or None; scores of an earlier run or another lines file do not count"""
-    try: f = H.hf_hub_download(REPO, f"{shard['prefix']}/scores.json", repo_type='dataset')
-    except Exception as e:
-        if type(e).__name__ not in ('EntryNotFoundError', 'RemoteEntryNotFoundError', 'FileNotFoundError'): print(f"{shard['prefix']}: scores not read ({type(e).__name__})")
-        return None
-    s = json.load(open(f))
-    if s.get('lines_sha') != lines_sha or (rec and s.get('run') != rec['tag']): return None
-    return s
+    n_takes = len(j['rows']) * j['takes']
+    est_min = SETUP_MIN + n_takes * (4 if j['score_only'] else TAKE_S) / 60
+    return paidjob.start(api, kind='voice', video=video, key=j['key'], items=[k['audio'] for k in j['keys']], flavor=FLAVOR, price_h=PRICE_H, timeout=timeout, est=round(est_min / 60 * PRICE_H, 2),
+                         what=f"{what} {video}, {len(j['rows'])} lines x {j['takes']} takes{', score only' if j['score_only'] else ''}", approval=approval, again=again, block_done=True, fetches=False,
+                         approved_by=('recorded approval: ' + approval) if approval else f'Claude (round worst case under ${LIMIT:g} and inside the budgets)', prepare=prepare, create=create)
 
 
-def collect(H, prefix, lines, pick_dir, wait=False, poll=30):
-    """After a round: the ACTUAL rows, the best path over every job's scores (pick_takes.choose), the picked wavs and takes.json into
-    pick_dir. Downloads and arithmetic only. A job without scores stops it: the cure is to run that job again in the cloud. Safe to repeat."""
-    import shutil, time, pick_takes
+def launch_round(api, H, lines, video, rows, seeds, exag, cfg, jobs_per_seed, timeout, approval='', again=False, what='voice round'):
+    """Launch only what is missing: a line with a job out is waited for, a line whose audio is finished is never voiced again (with
+    --again too), a line whose audio is finished but not scored by this scorer gets a score-only job."""
+    paidjob.require_on()
+    ref_sha = sha256(HERE / 'fenrir_ref.wav')
+    takes, keys = line_keys(rows, seeds, exag, cfg, ref_sha)
+    env = {'VOICE_REPO': REPO, 'EXAG': exag, 'CFG': cfg, 'REF_SHA256': ref_sha, 'SEEDS': ','.join(takes), 'CHATTERBOX_VERSION': CB_VERSION, 'CHATTERBOX_WEIGHTS': CB_REPO,
+           'CHATTERBOX_REV': CB_REV}
+    with paidjob.locked():      # one client at a time on this machine, from the question to the last launch
+        for r in paidjob.records(kind='voice'):
+            if r['state'] == 'open': paidjob.resolve(api, r)
+        busy, audio, scored = survey(api, takes, keys)
+        book(api, keys, timeout)
+        todo_audio = [k['n'] for k in keys if k['n'] not in audio and k['n'] not in busy]
+        todo_score = [k['n'] for k in keys if k['n'] in audio and k['n'] not in scored and k['n'] not in busy]
+        print(f'{len(keys)} lines: {len(scored)} finished, {len(busy)} with a job out, {len(todo_audio)} to voice, {len(todo_score)} voiced and to score again (no new synthesis)')
+        jobs = plan_round(keys, takes, todo_audio, todo_score, jobs_per_seed)
+        msg = round_money(jobs, video, timeout, approval)
+        if msg: raise SystemExit(msg)
+        mine = []
+        for j in jobs:
+            rec = launch_job_of_round(api, H, j, lines, video, env, timeout, approval, again, what)
+            print(f"job {rec['job_id']}: {len(j['rows'])} lines{' (score only)' if j['score_only'] else ''}"); mine.append(rec)
+        yield_to_older(api, mine)
+    return mine
+
+
+def yield_to_older(api, mine):
+    """two machines that asked at the same moment both launch: the younger job of any line cancels itself (seconds after it was made)"""
+    if not mine: return
+    out = {j.id: j for j in voice_jobs(api) if live(j)}
+    order = lambda j: (str(j.created_at), j.id)
+    for rec in mine:
+        me = out.get(rec['job_id'])
+        if me and any(o.id != me.id and order(o) < order(me) and keys_of(o) & keys_of(me) for o in out.values()):
+            print(f"job {me.id}: an older job from elsewhere has these lines; cancelling this one"); paidjob.abandon(api, rec['tag'])
+
+
+def read_scores(H, k, takes):
+    """one line's scores, refused unless they are complete and every number is a number"""
+    s = asked(f"the scores of line {k['n']}", lambda: json.load(open(H.hf_hub_download(REPO, score_path(k), repo_type='dataset'))))
+    names = {take_file(k['n'], x): x for x in takes}
+    bad = None
+    if s.get('line') != k['n'] or s.get('scorer') != k['score']: bad = 'they are for another line or scorer'
+    elif s.get('n_takes') != len(takes) or not s.get('takes'): bad = f"{s.get('n_takes')} takes, the round makes {len(takes)}"
+    elif any(c.get('path') not in names for c in s['takes']): bad = 'a take that is not one of this line'
+    elif any(not isinstance(c.get(x), (int, float)) or not math.isfinite(c[x]) for c in s['takes'] for x in NUMBERS) or any(c['med'] <= 0 for c in s['takes']): bad = 'a score that is not a number (no measurement is never a pass)'
+    if bad: raise SystemExit(f"COLLECT: line {k['n']}: its scores are refused: {bad} ({score_path(k)}). Nothing was written.")
+    return [dict(c, path=f"{CAS}/{k['audio']}/take_{names[c['path']]}.wav") for c in s['takes']]
+
+
+def collect(H, lines, rows, seeds, exag, cfg, pick_dir, wait=False, poll=30, timeout=ROUND_TIMEOUT):
+    """After a round: book every job's rows, choose the best path over the scores (pick_takes.choose), write the picked wavs and takes.json.
+    Questions and downloads only: it never changes or closes a job, so a failed download costs nothing. Safe to repeat."""
+    import shutil, pick_takes
     api = H.HfApi()
-    man = json.load(open(H.hf_hub_download(REPO, f'{prefix}/round.json', repo_type='dataset')))
-    if man['lines_sha'] != sha256(lines): raise SystemExit(f'COLLECT: {lines} is not the lines file round {prefix} voiced: give the file that was launched')
-    rows = json.load(open(lines))
-    got = {}
+    takes, keys = line_keys(rows, seeds, exag, cfg, sha256(HERE / 'fenrir_ref.wav'))
     while True:
-        waiting, failed = [], []
-        for sh in man['shards']:
-            p = sh['prefix']
-            if p in got: continue
-            rec = shard_record(p)
-            if rec and rec.get('job_id'):
-                with paidjob.locked(): rec = paidjob.refresh(api, paidjob.find(tag=rec['tag']))
-            s = _shard_scores(H, sh, rec, man['lines_sha'])
-            if s: got[p] = (s, rec); continue
-            stage = (rec or {}).get('stage')
-            if rec and rec['state'] == 'open' and stage not in paidjob.TERMINAL: waiting.append(f'{p} ({stage})')
-            else: failed.append((p, rec, stage))
-        if failed or not waiting or not wait: break
-        print(f"waiting for {len(waiting)} job(s): {', '.join(waiting[:4])}", flush=True); time.sleep(poll)
-    if failed:
-        for p, rec, stage in failed:
-            if rec and rec['state'] == 'open' and stage == 'COMPLETED':
-                with paidjob.locked(): paidjob.done(rec, ok=False, why='ended without scores')
-        raise SystemExit('COLLECT: no scores from ' + ', '.join(f'{p} ({stage or "no run record here"})' for p, _, stage in failed)
-                         + ': read the job log, fix the cause, then run the same launch command with --go again (it launches only what failed).')
-    if waiting: raise SystemExit(f"COLLECT: not ready, {len(waiting)} job(s) still out: {', '.join(waiting)} (add --wait)")
-    takes, where = {}, {}
-    for sh in man['shards']:
-        for line in got[sh['prefix']][0]['lines']:
-            n = line['line']
-            if line['n_takes'] != man['takes'] or not line['takes']: raise SystemExit(f"COLLECT: line {n} has {line['n_takes']} takes, the round makes {man['takes']}: run that job again")
-            takes[n] = [dict(c, path=f"{sh['prefix']}/wav/{c['path']}") for c in line['takes']]
-    n_lines = sum(len(sh['rows']) for sh in man['shards'])
-    miss = [n for n in range(n_lines) if n not in takes]
-    if miss: raise SystemExit(f'COLLECT: lines {miss[:8]} were scored by no job: run the round again')
-    path = pick_takes.choose([rows[n]['text'] for n in range(n_lines)], [takes[n] for n in range(n_lines)])
+        busy, audio, scored = survey(api, takes, keys)
+        if not (busy and wait): break
+        print(f'waiting: {len(busy)} line(s) with a job still out', flush=True); time.sleep(poll)
+    book(api, keys, timeout)
+    missing = [k['n'] for k in keys if k['n'] not in scored]
+    if missing:
+        if busy: raise SystemExit(f'COLLECT: not ready, {len(busy)} line(s) have a job still out (add --wait)')
+        no_audio = [n for n in missing if n not in audio]
+        raise SystemExit(f'COLLECT: {len(missing)} line(s) have no scores (first: {missing[:8]}): {len(no_audio)} not voiced, {len(missing) - len(no_audio)} voiced but not scored by this scorer. '
+                         'Run the same launch command with --go again: it launches only what is missing and never voices finished audio again. '
+                         '(Lines, seeds, --exag and --cfg must be as launched; add --hook-only if the round was the hook.) If a job failed, read its log first.')
+    got = [read_scores(H, k, takes) for k in keys]
+    path = pick_takes.choose([rows[n]['text'] for n in range(len(keys))], got)
     pick_dir = pathlib.Path(pick_dir); (pick_dir / 'wav').mkdir(parents=True, exist_ok=True)
     (pick_dir / 'takes.json').unlink(missing_ok=True)      # a cut-off run leaves no takes.json beside half-replaced wavs
     out = []
     for n, k in enumerate(path):
-        c = takes[n][k]
+        c = got[n][k]
         tmp = pick_dir / 'wav' / f'.{n:03d}.part'
-        shutil.copyfile(H.hf_hub_download(REPO, c['path'], repo_type='dataset'), tmp); os.replace(tmp, pick_dir / 'wav' / f'{n:03d}.wav')
-        out.append(dict(pick_takes.record(n, c, takes[n]), scored='cloud', round=prefix))      # pick_takes.py never writes over these
+        shutil.copyfile(asked(f'the picked take of line {n}', lambda: H.hf_hub_download(REPO, c['path'], repo_type='dataset')), tmp); os.replace(tmp, pick_dir / 'wav' / f'{n:03d}.wav')
+        out.append(dict(pick_takes.record(n, c, got[n]), scored='cloud', scorer=keys[n]['score']))      # pick_takes.py never writes over these
     paidjob.atomic(pick_dir / 'takes.json', json.dumps(out, indent=1))
-    for s, rec in got.values():
-        if rec:
-            with paidjob.locked():
-                rec = paidjob.find(tag=rec['tag'])
-                if rec['state'] == 'open': paidjob.done(rec)
     close = [o['line'] for o in out if o['forms_missing']]
-    print(f'{len(out)} picks -> {pick_dir}/wav and takes.json' + (f'; CLOSE-LISTEN lines {close}' if close else ''))
+    print(f'{len(out)} picks -> {pick_dir}/wav and takes.json' + (f'; CLOSE-LISTEN lines {close}' if close else '') + '. The listen-back has not run yet: assemble, then the listen check (pipeline/voice/README.md).')
     return out
 
 
@@ -438,7 +506,9 @@ def main(argv):
     if o.timeout is None: o.timeout = ROUND_TIMEOUT if o.round else 5400
     if o.collect:
         if not (o.prefix and o.lines): sys.exit('usage: launch_job.py PREFIX LINES.json --collect PICK_DIR [--wait]')
-        collect(hf(), o.prefix, o.lines, o.collect, wait=o.wait); return
+        rows = read_lines(o.lines)
+        n = hook_rows(rows, pathlib.Path(o.lines).resolve().parent.parent) if o.hook_only else (o.only or len(rows))
+        collect(hf(), o.lines, rows[:n], o.seeds or ROUND_SEEDS, o.exag, o.cfg, o.collect, wait=o.wait, timeout=o.timeout); return
     if o.round:
         if o.jobs_per_seed < 1: sys.exit('REFUSED: --jobs-per-seed: at least 1')
         o.seeds = o.seeds or ROUND_SEEDS
@@ -462,18 +532,19 @@ def main(argv):
     takes = len([x for x in o.seeds.split(',') if x]) or 1
     if o.round:
         if not (HERE / 'fenrir_ref.wav').exists(): sys.exit('LAUNCH: pipeline/voice/fenrir_ref.wav (the channel voice) is missing: restore it from git')
-        plan = plan_round(o.prefix, o.lines, n, o.seeds, o.jobs_per_seed, o.exag, o.cfg, sha256(HERE / 'fenrir_ref.wav'))
-        hit = plan_clash(video_dir.name, o.prefix, len(plan))
-        if hit and not o.again: sys.exit(f"REFUSED: round {o.prefix} is out or done with another split (run {hit['tag']}, {hit['items'][0]}): use the same --jobs-per-seed, or another prefix")
+        all_takes, keys = line_keys(rows[:n], o.seeds, o.exag, o.cfg, sha256(HERE / 'fenrir_ref.wav'))
+        plan = plan_round(keys, all_takes, range(n), [], o.jobs_per_seed)      # the plan if nothing is finished yet; --go asks the hub first
         c = dict(worst_round=o.timeout / 3600 * PRICE_H * len(plan), jobs=len(plan))
         print(ROUND_NOTE)
-        print(f"{n} lines x {takes + 1} takes on {len(plan)} jobs, scored in the jobs; worst case for the whole round ${c['worst_round']:.2f}")
+        print(f"{n} lines x {takes + 1} takes on {len(plan)} jobs, scored in the jobs; worst case for the whole round ${c['worst_round']:.2f} (less when lines are finished or out already)")
     else: c = costs(n, takes, o.timeout, jobs)
     if not o.round: print(f"{n} lines x {takes} take(s): about {c['est_min']:.0f} min, about ${c['est']:.2f}; worst case this job (timeout {o.timeout // 60} min) ${c['worst_job']:.2f}; "
           f"worst case for the whole round of {c['jobs']} job(s) ${c['worst_round']:.2f}")
-    print('MONEY: ' + spend_guard.check(c['worst_round'], video_dir.name, o.approval)[1])
-    keys = [round_key(video_dir.name, j['env'], o.lines) for j in plan] if o.round else []
-    msg = round_money(plan, keys, video_dir.name, o.timeout, o.approval) if o.round else check_money(c, o.approval, o.timeout, video_dir.name)
+    if o.round:
+        msg = None if o.go else round_money(plan, video_dir.name, o.timeout, o.approval)
+    else:
+        print('MONEY: ' + spend_guard.check(c['worst_round'], video_dir.name, o.approval)[1])
+        msg = check_money(c, o.approval, o.timeout, video_dir.name)
     if msg: sys.exit(msg)
     crc, cout = contract_voice(video_dir, o.lines)
     bare = bare_date_hits(rows, video_dir)
@@ -487,7 +558,7 @@ def main(argv):
     sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import heavylock; heavylock.acquire(f'HF voice job {o.prefix}')      # Q12
     H = hf(); api = H.HfApi(); get_token, hf_hub_download = H.get_token, H.hf_hub_download
     if o.round:
-        launch_round(api, H, o.prefix, o.lines, video_dir.name, plan, o.timeout, o.approval, o.again, o.what or 'voice round')
+        launch_round(api, H, o.lines, video_dir.name, rows[:n], o.seeds, o.exag, o.cfg, o.jobs_per_seed, o.timeout, o.approval, o.again, o.what or 'voice round')
         print(f'estimates logged in sessions/costs.csv; then: python pipeline/voice/launch_job.py {o.prefix} {o.lines} --collect PICK_DIR --wait'); return
     REF = HERE / 'fenrir_ref.wav'   # the channel voice's reference clip (in git since 13 Dec 2026; copies on Hugging Face)
     if not REF.exists():            # an old clone without it: fetch the copy the jobs use

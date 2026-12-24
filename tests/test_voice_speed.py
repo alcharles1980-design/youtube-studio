@@ -19,24 +19,41 @@ def _put(path, src):
     out = F / path; out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(src if isinstance(src, bytes) else pathlib.Path(src).read_bytes())
 def get_token(): return 'fake-token'
+def _count(name):
+    n = _load(name, 0) + 1; _save(name, n); return n
+class _Http(Exception):
+    def __init__(self, code): super().__init__(str(code)); self.response = types.SimpleNamespace(status_code=code)
 def upload_file(*, path_or_fileobj, path_in_repo, **k): _put(path_in_repo, path_or_fileobj)
 def upload_folder(*, folder_path, path_in_repo, **k):
     for f in pathlib.Path(folder_path).rglob('*'):
         if f.is_file(): _put(path_in_repo + '/' + f.relative_to(folder_path).as_posix(), f)
 def hf_hub_download(repo, path, repo_type=None, local_dir=None, revision=None, **k):
     if repo != 'Greattests/cu-tts-test': return '/nowhere/' + path
+    if os.environ.get('FAKE_DL_FAIL') and os.environ['FAKE_DL_FAIL'] in path: raise ConnectionError('network')
     if not (F / path).exists(): raise FileNotFoundError(path)
     with open(D / 'downloads.txt', 'a') as h: h.write(path + '\n')
     if not local_dir: return str(F / path)
     out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(F / path, out); return str(out)
 def _job(j):
     st = _load('stages.json', {}).get(j['id'], 'RUNNING')
-    return types.SimpleNamespace(id=j['id'], labels=j['labels'], status=types.SimpleNamespace(stage=st), durations=types.SimpleNamespace(running_secs=360), started_at=None, finished_at=None)
+    return types.SimpleNamespace(id=j['id'], labels=j['labels'], environment=j['env'], created_at=j['id'], status=types.SimpleNamespace(stage=st), durations=types.SimpleNamespace(running_secs=360), started_at=None, finished_at=None)
 class HfApi:
     upload_file = staticmethod(upload_file)
+    upload_folder = staticmethod(upload_folder)
+    def get_paths_info(self, repo, paths, **k):
+        if os.environ.get('FAKE_PATHS_FAIL'): raise ConnectionError('network')
+        return [types.SimpleNamespace(path=p) for p in paths if (F / p).exists()]
     def run_job(self, **k):
-        jobs = _load('jobs.json', []); j = dict(id='%024x' % (len(jobs) + 1), labels=k['labels'], env=k['env'], command=k['command'], timeout=k['timeout']); jobs.append(j); _save('jobs.json', jobs); return _job(j)
-    def list_jobs(self, labels=None, **k): return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
+        n = _count('asks.json')
+        if n <= int(os.environ.get('FAKE_429', '0')): raise _Http(429)
+        jobs = _load('jobs.json', [])
+        if os.environ.get('FAKE_DIE_AFTER') and len(jobs) >= int(os.environ['FAKE_DIE_AFTER']): os._exit(9)
+        j = dict(id='%024x' % (len(jobs) + 1), labels=k['labels'], env=k['env'], command=k['command'], timeout=k['timeout'], flavor=k['flavor']); jobs.append(j); _save('jobs.json', jobs); return _job(j)
+    def list_jobs(self, labels=None, **k):
+        if os.environ.get('FAKE_LIST_FAIL'): raise ConnectionError('network')
+        if os.environ.get('FAKE_BLIND') and _count('blind.json') <= int(os.environ['FAKE_BLIND']): return []
+        return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
+    def cancel_job(self, *, job_id): _save('stages.json', dict(_load('stages.json', {}), **{job_id: 'CANCELED'}))
     def inspect_job(self, *, job_id):
         for j in _load('jobs.json', []):
             if j['id'] == job_id: return _job(j)
@@ -45,7 +62,7 @@ class HfApi:
 
 # fake speech: a take is a flat signal; sample 0 = the line number, sample 1 = the pitch (the seed decides it). Line 5's base take is "heard" wrong.
 LIBS = {
-    'torch/__init__.py': "seed=[0]\ndef manual_seed(s): seed[0]=s\n",
+    'torch/__init__.py': "import os\nif os.environ.get('FAKE_NO_GPU'): raise ImportError('a score-only job must not load the voice model')\nseed=[0]\ndef manual_seed(s): seed[0]=s\n",
     'torchaudio/__init__.py': "import soundfile as sf\ndef save(p, w, sr): sf.write(p, w, sr, subtype='FLOAT')\n",
     'chatterbox/__init__.py': '',
     'chatterbox/tts.py': '''import numpy as np, re, torch
@@ -74,6 +91,8 @@ class WhisperModel:
         n = int(round(float(y[0]) * 1000)) - 1; p = float(y[1]) * 1000
         words = ['Line', 'number', str(n) + '.', 'It', 'holds.']
         if n == 5 and p < 130: words = ['Lime', 'slumber', str(n) + '.']
+        import os
+        if os.environ.get('FAKE_NAN_LINE') == str(n): return [N(text=' '.join(words), words=[N(word=' ' + w, start=0.1 + 0.3 * i, end=0.35 + 0.3 * i, probability=float('nan')) for i, w in enumerate(words)])], None
         ws = [N(word=' ' + w, start=0.1 + 0.3 * i + (0.75 if i > 2 else 0), end=0.35 + 0.3 * i + (0.75 if i > 2 else 0), probability=0.95) for i, w in enumerate(words)]
         return [N(text=' '.join(words), words=ws)], None
 ''',
@@ -102,14 +121,14 @@ STATUS = '## 4. Script cold review (gate 4)\n- [x] fresh review\n\n## 4b. Openin
 
 
 class Repo:
-    def __init__(self, n=8):
+    def __init__(self, n=8, hub=None):
         self.d = pathlib.Path(tempfile.mkdtemp(prefix='ys_voiceround_')); atexit.register(shutil.rmtree, self.d, True); r = self.r = self.d / 'repo'
         for rel in ('scripts', 'pipeline'): shutil.copytree(ROOT / rel, r / rel, ignore=shutil.ignore_patterns('*.wav', '*.mp4', '__pycache__', 'test_*'))
         (r / 'pipeline/voice/fenrir_ref.wav').write_bytes(b'ref')
         (r / 'pipeline/qa/contract_check.py').write_text('def bare_dates(s): return []\nif __name__ == "__main__": print("contract_check: PASS (stand-in)")\n')
         for x in ('sessions', 'memory', 'ops'): (r / x).mkdir()
         (r / 'ops/engine.json').write_text(json.dumps(dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, paid_jobs='on')))
-        self.hub = self.d / 'hub'; (self.hub / 'files').mkdir(parents=True)
+        self.hub = hub or self.d / 'hub'; (self.hub / 'files').mkdir(parents=True, exist_ok=True)
         fake = self.d / 'fake'
         for rel, src in dict(LIBS, **{'huggingface_hub/__init__.py': FAKE_HUB}).items():
             (fake / rel).parent.mkdir(parents=True, exist_ok=True); (fake / rel).write_text(src)
@@ -120,13 +139,22 @@ class Repo:
 
     def env(self, **extra):
         e = {k: v for k, v in os.environ.items() if not k.startswith(('FAKE_', 'HF_', 'PICK_')) and (not k.startswith('YS_') or k == 'YS_HEAVY_LOCK')}
-        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/roundcase', HOME=str(self.d / 'home'), PYTHONUSERBASE=site.getuserbase(), **extra); return e      # GitHub installs packages per user: a fake HOME must not hide them
+        e.update(PYTHONPATH=str(self.d / 'fake'), FAKE_HUB=str(self.hub), YS_COST_BRANCH='video/roundcase', VOICE_RETRY_S='0', HOME=str(self.d / 'home'), PYTHONUSERBASE=site.getuserbase(), **extra); return e      # GitHub installs packages per user: a fake HOME must not hide them
 
     def run(self, *a, cwd=None, **env):
         p = subprocess.run([sys.executable, *[str(x) for x in a]], capture_output=True, text=True, timeout=120, cwd=cwd or self.r, env=self.env(**env)); return p.returncode, p.stdout + p.stderr
 
+    def records(self): return self.r / 'WORK/paid_runs'
+    def go(self, *a, **env): return self.run(self.r / 'pipeline/voice/launch_job.py', 'vr', self.lines, '--jobs-per-seed', '1', '--go', *a, **env)
+    def voiced(self, jobs=None): return sorted(int(x) for j in (self.jobs() if jobs is None else jobs) if not j['env'].get('SCORE_ONLY') for x in j['env']['ROWS'].split(','))
+    def finish(self, jobs=None, **env):
+        for j in self.jobs() if jobs is None else jobs:
+            rc, out, w = self.work(j, **env)
+            if rc: fails.append(f'a fake job failed: {out[-900:]}')
+    def done_round(self):
+        rc, out = self.go(); expect(rc == 0, f'launch: {out[-900:]}'); self.finish(); return len(self.jobs())
     def launch(self, *a): return self.run(self.r / 'pipeline/voice/launch_job.py', 'vr', self.lines, '--jobs-per-seed', '1', *a)      # no --round: the default
-    def collect(self, *a): return self.run(self.r / 'pipeline/voice/launch_job.py', 'vr', self.lines, '--collect', self.d / 'pick', *a)
+    def collect(self, *a, **env): return self.run(self.r / 'pipeline/voice/launch_job.py', 'vr', self.lines, '--collect', self.d / 'pick', *a, **env)
 
     def read(self, n, d):
         f = self.hub / n
@@ -139,7 +167,7 @@ class Repo:
 
     def work(self, job, **env):
         """run one fake job"""
-        w = self.d / f"work_{job['id']}"; p = job['env']['VOICE_PREFIX']; (w / p).mkdir(parents=True, exist_ok=True)
+        w = self.d / f"work_{job['id']}"; p = job['env']['VOICE_PREFIX']; shutil.rmtree(w, True); (w / p).mkdir(parents=True, exist_ok=True)
         shutil.copy(self.hub / 'files' / p / 'job_full.py', w / p / 'job_full.py')
         rc, out = self.run(self.d / 'job_driver.py', f'{p}/job_full.py', cwd=w, **job['env'], **env)
         self.stage(job['id'], 'COMPLETED' if rc == 0 else 'ERROR'); return rc, out, w
@@ -156,7 +184,7 @@ def test_round_end_to_end():
     expect(voiced == list(range(8)) and all(j['env']['SEEDS'] == 'base,2000,3000,4000' for j in jobs), f'every line once, four takes each: {[j["env"]["ROWS"] for j in jobs]}')
     expect(len(R.rows(' ESTIMATE ')) == 4 and not R.rows(' ACTUAL '), f'one ESTIMATE per job: {R.rows()}')
     rc, out = R.launch('--go')
-    expect(rc == 0 and len(R.jobs()) == 4 and 'adopted' in out and len(R.rows(' ESTIMATE ')) == 4, f'the same command again must adopt, not launch: {len(R.jobs())} {out[-500:]}')
+    expect(rc == 0 and len(R.jobs()) == 4 and '8 with a job out' in out and len(R.rows(' ESTIMATE ')) == 4, f'the same command again must not launch: {len(R.jobs())} {out[-500:]}')
     rc, out = R.collect()
     expect(rc != 0 and 'not ready' in out and not (R.d / 'pick/takes.json').exists(), f'collect before the jobs ended: {rc} {out[-400:]}')
     works = []
@@ -181,7 +209,7 @@ def test_round_end_to_end():
     expect(rc == 0, f'direct pick: {out[-1500:]}')
     if rc: return
     direct = json.load(open(R.d / 'direct/takes.json'))
-    name = lambda o: pathlib.Path(o['pick']).name
+    name = lambda o: (lambda f: f'{o["line"]:03d}.wav' if f in ('take_base.wav', f'{o["line"]:03d}.wav') else f.split('_')[-1])(pathlib.Path(o['pick']).name)
     expect(all(o['scored'] == 'cloud' for o in got) and all(o['scored'] == 'here' and o['why'] == 'test comparison' for o in direct), 'takes.json does not say where its picks were scored')
     # scoring here never happens by itself, and never writes over cloud picks
     before = (R.d / 'pick/takes.json').read_bytes(), [(R.d / 'pick/wav' / f'{n:03d}.wav').read_bytes() for n in range(8)]
@@ -191,7 +219,7 @@ def test_round_end_to_end():
     expect(rc != 0 and 'holds cloud picks' in out, f'local scoring wrote over the cloud picks: {rc} {out[-300:]}')
     expect(before == ((R.d / 'pick/takes.json').read_bytes(), [(R.d / 'pick/wav' / f'{n:03d}.wav').read_bytes() for n in range(8)]), 'the cloud picks changed')
     expect([name(o) for o in direct] == [name(o) for o in got], f'the round picks differ from a direct run: {[name(o) for o in got]} vs {[name(o) for o in direct]}')
-    expect(len({name(o).split('_')[-1] for o in got}) > 1, 'the fixture does not discriminate: every pick is the same seed')
+    expect(len({'base' if name(o)[:3] == f"{o['line']:03d}" else name(o) for o in got}) > 1, 'the fixture does not discriminate: every pick is the same seed')
     for a, b in zip(direct, got):
         expect((R.d / 'direct/wav' / f"{a['line']:03d}.wav").read_bytes() == (R.d / 'pick/wav' / f"{b['line']:03d}.wav").read_bytes(), f"line {a['line']}: another wav")
     p = got[0]['all'][0]['prosody']
@@ -199,65 +227,194 @@ def test_round_end_to_end():
     expect(len(got[5]['all']) < 4 or all(x['acc'] >= 0.97 for x in got[5]['all']), 'a misheard take was kept')
     rc, out = R.collect()
     expect(rc == 0 and len(R.rows(' ACTUAL ')) == 4 and json.load(open(R.d / 'pick/takes.json')) == got, f'collect twice: {out[-400:]}')
-    rc, out = R.launch('--go')
-    expect(rc == 0 and len(R.jobs()) == 4 and 'done already' in out, f'a finished round must not be launched again: {rc} {len(R.jobs())} {out[-500:]}')
-    rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--jobs-per-seed', '2', '--go')
-    expect(rc != 0 and 'another split' in out and len(R.jobs()) == 4, f'another split of a done round would pay twice: {rc} {out[-400:]}')
+    expect(all(o['scored'] == 'cloud' and len(o['scorer']) >= 16 for o in got), 'every pick says which scorer scored it')
 
 
-def test_failed_job_is_redone_in_the_cloud_only():
-    R = Repo(); R.launch('--go'); jobs = R.jobs()
-    expect(len(jobs) == 4, 'setup')
-    if len(jobs) != 4: return
-    for j in jobs[:3]: R.work(j)
-    rc, out, w = R.work(jobs[3], FAKE_SCORING_DIES='1')
-    expect(rc != 0 and list((R.hub / 'files' / jobs[3]['env']['VOICE_PREFIX'] / 'wav').glob('*.wav')), f'a scoring failure must fail the job after its takes are saved: {rc} {out[-600:]}')
+def nothing_new(R, n, what, *a, **env):
+    """the same content asked for again, in whatever shape: no job, no estimate, no voicing"""
+    rc, out = R.go(*a, **env)      # (a clone that never launched books the rows of the jobs it finds: still one ESTIMATE a job at most)
+    expect(rc == 0 and len(R.jobs()) == n and len(R.rows(' ESTIMATE ')) <= n, f'{what}: paid again: {rc} {n} -> {len(R.jobs())}, {len(R.rows(" ESTIMATE "))} estimates {out[-700:]}')
+
+
+def test_finished_audio_is_never_paid_again_however_it_is_asked_for():
+    R = Repo(); n = R.done_round()
+    nothing_new(R, n, 'the same command')
+    nothing_new(R, n, 'another split', '--jobs-per-seed', '2')
+    nothing_new(R, n, 'another split with --again', '--jobs-per-seed', '3', '--again')
+    rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'other', R.lines, '--go')
+    expect(rc == 0 and len(R.jobs()) == n, f'another prefix: {rc} {len(R.jobs())} {out[-500:]}')
+    f = R.r / 'pipeline/voice/job_full.py'; f.write_text(f.read_text() + '# a later fix\n')
+    nothing_new(R, n, 'a fix to job_full.py', '--again')
+    moved = R.v.parent / '2026-01-02-renamed'; R.v.rename(moved); R.v = moved; R.lines = moved / 'voice/lines.json'
+    nothing_new(R, n, 'a renamed video folder')
+    # one changed line is the only one voiced
+    rows = json.loads(R.lines.read_text()); rows[2]['say'] = 'Line number 2. It holds firm.'; R.lines.write_text(json.dumps(rows))
+    rc, out = R.go()
+    expect(rc == 0 and R.voiced(R.jobs()[n:]) == [2], f'one changed line: {rc} {R.voiced(R.jobs()[n:])} {out[-500:]}')
+
+
+def test_a_fresh_clone_pays_nothing_and_books_what_was_paid():
+    R = Repo(); n = R.done_round()
+    B = Repo(hub=R.hub)      # another clone: no run records, an empty ledger
+    rc, out = B.collect()
+    expect(rc == 0 and len(B.rows(' ACTUAL ')) == n and len(B.rows(' ESTIMATE ')) == n, f'collect in a fresh clone books one ESTIMATE and one ACTUAL a job: {rc} {len(B.rows())} {out[-700:]}')
+    rc, out = B.collect()
+    expect(rc == 0 and len(B.rows(' ACTUAL ')) == n, f'and only once: {len(B.rows())}')
+    nothing_new(B, n, 'a fresh clone')
+
+
+def test_a_download_that_fails_is_not_a_failed_job():
+    R = Repo(); n = R.done_round()
+    before = sorted((p.name, p.read_text()) for p in R.records().glob('*.json'))
+    for what in ('score', 'take_'):      # 'score' also names the old single scores.json of a job
+        rc, out = R.collect(FAKE_DL_FAIL=what)
+        expect(rc != 0 and 'could not read' in out and '--go' not in out.split('STOPPED')[-1] and not (R.d / 'pick/takes.json').exists(), f'{what} not readable: {rc} {out[-500:]}')
+    after = sorted((p.name, p.read_text()) for p in R.records().glob('*.json'))
+    expect(all(json.loads(t)['stage'] == 'COMPLETED' for _, t in after) and len(before) == len(after), 'a download error changed what a record says the job did')
+    nothing_new(R, n, 'after a failed download')
+    rc, out = R.collect(); expect(rc == 0 and len(R.rows(' ACTUAL ')) == n, f'the same command again: {rc} {out[-400:]}')
+
+
+def test_a_hub_that_does_not_answer_launches_nothing():
+    for env in (dict(FAKE_PATHS_FAIL='1'), dict(FAKE_LIST_FAIL='1')):
+        R = Repo(); R.done_round(); n = len(R.jobs())
+        rc, out = R.go(**env)
+        expect(rc != 0 and len(R.jobs()) == n, f'{env}: {rc} {len(R.jobs())} {out[-500:]}')
+        R = Repo(); rc, out = R.go(**env)
+        expect(rc != 0 and not R.jobs() and not R.rows(), f'{env} before the first launch: {rc} {out[-500:]}')
+
+
+def test_jobs_still_out_and_a_killed_launcher():
+    R = Repo(); rc, out = R.go(); jobs = R.jobs()
+    expect(rc == 0 and len(jobs) == 4, f'setup: {out[-500:]}')
+    nothing_new(R, 4, 'while the jobs are out', '--jobs-per-seed', '2')
+    B = Repo(hub=R.hub); nothing_new(B, 4, 'another clone while the jobs are out')
+    rc, out = R.collect(); expect(rc != 0 and 'not ready' in out, f'collect while out: {rc} {out[-300:]}')
+    R = Repo(); rc, out = R.go(FAKE_DIE_AFTER='2')
+    expect(rc == 9 and len(R.jobs()) == 2, f'fixture: killed after two launches: {rc} {len(R.jobs())}')
+    rc, out = R.go()
+    if rc and 'abandon' in out:      # the launch that was cut: it may exist, so it is looked at, never repeated blind
+        tag = out.split('paidjob.py abandon ')[1].split()[0]; R.run(R.r / 'pipeline/paidjob.py', 'abandon', tag); rc, out = R.go()
+    expect(rc == 0 and R.voiced() == list(range(8)), f'after a kill every line is voiced by exactly one job: {rc} {R.voiced()} {out[-700:]}')
+
+
+def test_two_clients_at_the_same_moment():
+    R = Repo(); R.go(); B = Repo(hub=R.hub)
+    rc, out = B.run(B.r / 'pipeline/voice/launch_job.py', 'vr', B.lines, '--jobs-per-seed', '2', '--go', FAKE_BLIND='10')      # B saw nothing when it asked
+    stages = json.loads((R.hub / 'stages.json').read_text()) if (R.hub / 'stages.json').exists() else {}
+    alive = [j for j in R.jobs() if stages.get(j['id']) != 'CANCELED']
+    expect(rc == 0 and len(R.jobs()) > 4 and R.voiced(alive) == list(range(8)), f'the younger jobs cancel themselves: {rc} {len(R.jobs())} {R.voiced(alive)} {out[-900:]}')
+
+
+def test_a_scorer_change_scores_again_and_never_voices_again():
+    R = Repo(); n = R.done_round()
+    f = R.r / 'pipeline/voice/known_names.txt'; f.write_text(f.read_text() + 'Lime\n')
+    nothing_new(R, n, 'a name that no line holds')
+    rows = json.loads(R.lines.read_text()); rows[3]['text'] = 'Line number 3. It holds Quillon.'; R.lines.write_text(json.dumps(rows))
+    rc, out = R.go(); new = R.jobs()[n:]
+    expect(rc == 0 and len(new) == 1 and new[0]['env']['SCORE_ONLY'] == '1' and new[0]['env']['ROWS'] == '3', f'a changed written text is scored again, not voiced: {rc} {[j["env"]["ROWS"] for j in new]} {out[-600:]}')
+    R.finish(new, FAKE_NO_GPU='1'); n = len(R.jobs())
+    f.write_text(f.read_text() + 'Quillon\n')
+    rc, out = R.collect()
+    expect(rc != 0 and 'not scored by this scorer' in out and not (R.d / 'pick/takes.json').exists(), f'old scores after a new name: {rc} {out[-500:]}')
+    rc, out = R.go(); new = R.jobs()[n:]
+    expect(rc == 0 and [j['env']['ROWS'] for j in new] == ['3'] and new[0]['env']['SCORE_ONLY'] == '1', f'only the line that holds the new name: {rc} {[j["env"]["ROWS"] for j in new]}')
+    R.finish(new, FAKE_NO_GPU='1'); n = len(R.jobs())
+    g = R.r / 'pipeline/voice/pick_takes.py'; g.write_text(g.read_text() + '# a fix to the scorer\n')
+    rc, out = R.collect(); expect(rc != 0 and 'not scored by this scorer' in out, f'old scores after a scorer fix: {rc} {out[-500:]}')
+    rc, out = R.go(); new = R.jobs()[n:]
+    expect(rc == 0 and new and all(j['env']['SCORE_ONLY'] == '1' for j in new) and sorted(int(x) for j in new for x in j['env']['ROWS'].split(',')) == list(range(8)), f'a scorer fix re-scores every line: {rc} {out[-600:]}')
+    R.finish(new, FAKE_NO_GPU='1')
+    rc, out = R.collect(); expect(rc == 0, f'collect after re-scoring: {out[-600:]}')
+
+
+def test_failed_scoring_costs_no_second_voicing():
+    R = Repo(); R.go(); jobs = R.jobs()
+    R.finish(jobs[:3]); rc, out, w = R.work(jobs[3], FAKE_SCORING_DIES='1')
+    expect(rc != 0, f'fixture: {out[-600:]}')
     rc, out = R.collect('--wait')
-    expect(rc != 0 and 'no scores from vr-p04of04' in out and 'run the same launch command with --go again' in out and not (R.d / 'pick/takes.json').exists(), f'collect with a failed job: {rc} {out[-600:]}')
-    expect('local' not in out.split('COLLECT:')[-1].lower(), 'the message suggests a local run')
-    rc, out = R.launch('--go')
-    expect(rc == 0 and len(R.jobs()) == 5 and R.jobs()[4]['env']['VOICE_PREFIX'] == 'vr-p04of04', f'only the failed job is launched again: {rc} {len(R.jobs())} {out[-600:]}')
-    if len(R.jobs()) != 5: return
-    R.work(R.jobs()[4]); rc, out = R.collect()
-    expect(rc == 0 and len(R.rows(' ACTUAL ')) == 5 and len(R.rows(' ESTIMATE ')) == 5, f'after the retry: {rc} {out[-600:]} {R.rows()}')
+    expect(rc != 0 and 'voiced but not scored' in out and 'local' not in out.split('COLLECT:')[-1].lower() and not (R.d / 'pick/takes.json').exists(), f'collect with a failed job: {rc} {out[-600:]}')
+    rc, out = R.go(); new = R.jobs()[4:]
+    expect(rc == 0 and len(new) == 1 and new[0]['env']['SCORE_ONLY'] == '1' and new[0]['env']['ROWS'] == jobs[3]['env']['ROWS'], f'only a score job: {rc} {out[-600:]}')
+    R.finish(new, FAKE_NO_GPU='1'); rc, out = R.collect()
+    expect(rc == 0 and len(R.rows(' ACTUAL ')) == 5 and len(R.rows(' ESTIMATE ')) == 5, f'after it: {rc} {out[-600:]}')
+
+
+def test_hook_first_then_the_whole_video():
+    R = Repo(); rows = json.loads(R.lines.read_text())
+    for r in rows[2:]: r['sec'] = 'Body'
+    R.lines.write_text(json.dumps(rows)); rc, out = R.go('--hook-only')
+    if rc: return expect(False, f'hook round: {out[-600:]}')
+    hook = R.voiced(); R.finish(); n = len(R.jobs())
+    rc, out = R.collect('--hook-only'); expect(rc == 0, f'hook collect: {out[-600:]}')
+    rc, out = R.go()
+    expect(rc == 0 and R.voiced(R.jobs()[n:]) == [i for i in range(8) if i not in hook], f'the hook is not voiced twice: {hook} {R.voiced(R.jobs()[n:])} {out[-500:]}')
+
+
+def test_a_score_that_is_not_a_number_is_refused():
+    R = Repo(); R.go(); jobs = R.jobs()
+    bad = [j for j in jobs if '2' in j['env']['ROWS'].split(',')][0]
+    rc, out, w = R.work(bad, FAKE_NAN_LINE='2')
+    expect(rc != 0 and 'not a number' in out, f'a job with a NaN score must fail: {rc} {out[-600:]}')
+    R.finish([j for j in jobs if j is not bad]); rc, out = R.go(); R.finish(R.jobs()[4:])
+    rc, out = R.collect(); expect(rc == 0, f'after the re-score: {out[-600:]}')
+    f = sorted((R.hub / 'files/cas/voice').glob('*/score_*.json'))[0]; good = f.read_text()
+    for change, why in ((lambda d: d['takes'][0].update(live=float('nan')), 'NaN'), (lambda d: d.update(line=99), 'another line'), (lambda d: d.update(n_takes=3), 'takes'), (lambda d: d['takes'][0].update(path='777.wav'), 'take')):
+        d = json.loads(good); change(d); f.write_text(json.dumps(d)); rc, out = R.collect()
+        expect(rc != 0 and 'refused' in out, f'{why}: {rc} {out[-400:]}')
+
+
+def test_too_many_requests_costs_nothing():
+    R = Repo(); rc, out = R.go(FAKE_429='2')
+    expect(rc == 0 and len(R.jobs()) == 4 and not R.rows(' ACTUAL '), f'a 429 is waited out: {rc} {len(R.jobs())} {out[-600:]}')
+    R = Repo(); rc, out = R.go(FAKE_429='99')
+    expect(rc != 0 and not R.jobs() and R.rows(' ACTUAL ') and all(float(r[6]) == 0 for r in R.rows(' ACTUAL ')), f'a refused launch books $0 by itself: {rc} {R.rows()} {out[-500:]}')
+    rc, out = R.go(); expect(rc == 0 and len(R.jobs()) == 4, f'and the next run launches: {rc} {out[-500:]}')
 
 
 def test_round_money():
     R = Repo()
-    rc, out = R.launch('--timeout', '14400', '--go')      # 4 jobs x 4 h x $0.40 = $6.40
+    rc, out = R.go('--timeout', '14400')      # 4 jobs x 4 h x $0.40 = $6.40
     expect(rc != 0 and 'REFUSED' in out and 'whole voice round' in out and not R.jobs() and not R.rows() and not list((R.hub / 'files').iterdir()), f'a round over the run limit: {rc} {out[-600:]}')
     rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--seeds', '2000', '--go')
     expect(rc != 0 and 'R13' in out and not R.jobs(), f'two takes a line is not a round: {out[-300:]}')
     R.engine = lambda **k: (R.r / 'ops/engine.json').write_text(json.dumps(dict(dict(run_limit_usd=3, video_budget_usd=7.5, month_budget_usd=40, paid_jobs='on'), **k)))
-    R.engine(paid_jobs='off'); rc, out = R.launch('--go')
+    R.engine(paid_jobs='off'); rc, out = R.go()
     expect(rc != 0 and not R.jobs() and not R.rows() and not list((R.hub / 'files').iterdir()), f'paid jobs off: the round uploaded or launched: {rc} {out[-300:]}')
-    R.engine(video_budget_usd=0.5); rc, out = R.launch('--go')      # 4 jobs x $0.20 = $0.80
+    R.engine(video_budget_usd=0.5); rc, out = R.go()      # 4 jobs x $0.20 = $0.80
     expect(rc != 0 and 'video budget' in out and '(4 voice jobs' in out and not R.jobs() and not list((R.hub / 'files').iterdir()), f'a round over the video budget: {rc} {out[-900:]}')
-    R.engine()
+    # another job of this video still open is counted at its worst case by the round check too, so no round stops half-way
+    R.engine(video_budget_usd=2.0)
+    R.records().mkdir(parents=True, exist_ok=True)
+    (R.records() / 'other-pictures.json').write_text(json.dumps(dict(tag='other-pictures', kind='pictures', video=NAME, key='k', items=['a'], state='open', job_id=None, stage=None, est=0.1, worst=1.6,
+                                                                    actual_written=False, created='2026-01-01T00:00:00Z', root=str(R.r))))
+    rc, out = R.go()
+    expect(rc != 0 and 'video budget' in out and not R.jobs(), f'the whole round must be refused before the first launch: {rc} {len(R.jobs())} {out[-700:]}')
+
+
+def test_shards():
     sys.path.insert(0, str(ROOT / 'pipeline/voice')); import launch_job as lj
-    rows = [dict(say='x' * (20 + 7 * (i % 9)), text='x') for i in range(63)]
-    a = lj.plan_shards(rows, 12); expect(len(a) == 12 and sorted(sum(a, [])) == list(range(63)) and a == lj.plan_shards(rows, 12) and max(map(len, a)) <= 8, f'shards: {a}')
-    jobs = [dict(prefix=str(k), rows=x, takes=4) for k, x in enumerate(a)]
-    expect(3 * 0.0 + len(jobs) * lj.ROUND_TIMEOUT / 3600 * lj.PRICE_H <= 3 and lj.SETUP_MIN + 8 * 4 * lj.TAKE_S / 60 < lj.ROUND_TIMEOUT / 60 / 1.2, 'the default round must fit its own timeout and the run limit')
+    w = {i: 20 + 7 * (i % 9) for i in range(63)}
+    a = lj.plan_shards(w, 12); expect(len(a) == 12 and sorted(sum(a, [])) == list(range(63)) and a == lj.plan_shards(w, 12) and max(map(len, a)) <= 8, f'shards: {a}')
+    expect(12 * lj.ROUND_TIMEOUT / 3600 * lj.PRICE_H <= 3 and lj.SETUP_MIN + 8 * 4 * lj.TAKE_S / 60 < lj.ROUND_TIMEOUT / 60 / 1.2, 'the default round must fit its own timeout and the run limit')
 
 
-def test_again_and_a_fixed_job_never_pay_for_done_jobs():
-    R = Repo(); R.launch('--go'); jobs = R.jobs()
-    expect(len(jobs) == 4, 'setup')
-    if len(jobs) != 4: return
-    for j in jobs[:2]: R.work(j)
-    R.stage(jobs[2]['id'], 'COMPLETED'); R.stage(jobs[3]['id'], 'ERROR')      # job 3 ended and was never collected or looked at
-    # path built in parts (as in test_pipeline_launch): this test runs job_full.py with FAKE torch and chatterbox on its own path, so CI needs neither
-    f = R.r / 'pipeline' / 'voice' / 'job_full.py'; f.write_text(f.read_text() + '# the fix for the failed job\n')
-    rc, out = R.launch('--go', '--again')
-    new = [j['env']['VOICE_PREFIX'] for j in R.jobs()[4:]]
-    expect(rc == 0 and new == ['vr-p04of04'], f'only the failed job may be paid again (after a code fix, with --again): {rc} {new} {out[-800:]}')
+def test_a_change_to_the_synthesis_must_raise_the_audio_rule():
+    """finished audio is found by key: a change to how a take is made must change AUDIO_RULE, or old audio would be served as new"""
+    sys.path.insert(0, str(ROOT / 'pipeline/voice')); import launch_job as lj, hashlib, re
+    # the path is built in parts: job_full.py runs only on a GPU job (tests/test_machinery_deps.py)
+    src = (ROOT / 'pipeline' / 'voice' / 'job_full.py').read_text()
+    made = '\n'.join(l.strip() for l in src.splitlines() if re.search(r'manual_seed|m\.generate|prepare_conditionals|torchaudio\.save|from_local|EXAG|chatterbox-tts', l))
+    got = (lj.AUDIO_RULE, hashlib.sha256(made.encode()).hexdigest()[:12])
+    expect(got == AUDIO_PIN, f'the synthesis lines of job_full.py or AUDIO_RULE changed: {got}; if the sound changed raise AUDIO_RULE, then update AUDIO_PIN')
+    for name, want in (('CHATTERBOX_VERSION', lj.CB_VERSION), ('CHATTERBOX_REV', lj.CB_REV), ('CHATTERBOX_WEIGHTS', lj.CB_REPO)):
+        expect(f"os.environ.get('{name}','{want}')" in src, f'{name}: job_full.py and launch_job.py pin different engines')
 
 
 def test_single_is_the_only_one_job_path():
     R = Repo()
     rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--go')
-    expect(rc == 0 and len(R.jobs()) == 8 and all('ROWS' in j['env'] for j in R.jobs()), f'the plain command is a voice round: {rc} {len(R.jobs())} {out[-500:]}')
+    expect(rc == 0 and len(R.jobs()) == 8 and all('AUDIO_KEYS' in j['env'] for j in R.jobs()), f'the plain command is a voice round: {rc} {len(R.jobs())} {out[-500:]}')
     R = Repo()
     rc, out = R.run(R.r / 'pipeline/voice/launch_job.py', 'vr', R.lines, '--single', '--only', '1', '--go')
     expect(rc == 0 and len(R.jobs()) == 1 and 'ROWS' not in R.jobs()[0]['env'] and 'not a voice round' in out, f'--single is one unscored job: {rc} {out[-500:]}')
@@ -277,6 +434,7 @@ def test_replay_v4():
     expect(pt.choose(texts, takes) == d['picked'], 'the prosody measures changed a pick')
 
 
+AUDIO_PIN = (1, '731fde3af3a3')
 for name, f in list(globals().items()):
-    if name.startswith('test_'): f()
+    if name.startswith('test_') and (len(sys.argv) < 2 or name[5:] in sys.argv[1:]): f()
 print('\n'.join(fails) if fails else 'voice round test: all good'); sys.exit(1 if fails else 0)

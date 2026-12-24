@@ -114,6 +114,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] Listen-back: every UNCLEAR?, RUSHED END? and ENDS RISING/FLAT? flag listened to; bad takes swapped (V11, V12)
 - [ ] PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop)
 - [ ] PILOT_LESSONS 73 -> joined body voice: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools)
+  (Dated line, 23 Dec 2026 ET: "fetch, pick_takes.py" is now the voice round and `launch_job.py --collect`; nothing is picked on this machine.)
 - [ ] V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check)
 - [ ] PILOT_LESSONS 77 -> body listen-back saved in audits/; every flagged name, product name or date listened to in full (listen_check)
 - [ ] PILOT_LESSONS 74 -> a render made while his rounds decision is open is written as that fact; never answer the ask (no check)

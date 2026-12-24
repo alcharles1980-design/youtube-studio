@@ -18,7 +18,7 @@ Each TAKE_DIR holds wav/NNN.wav or wav/NNN_SEED.wav takes. For every line, each 
 The best path over all lines is chosen together (dynamic programming), not line by line, so neighbouring takes match.
 Writes OUT_DIR/wav/NNN.wav and OUT_DIR/takes.json (every take's scores and the pick).
 
-In a voice round (launch_job.py --round, 23 Dec 2026, docs/VOICE_SPEED.md) the same scoring runs inside the voice job:
+In a voice round (launch_job.py, 23 Dec 2026, docs/VOICE_SPEED.md) the same scoring runs inside the voice job:
   python pick_takes.py --score LINES.json SCORES.json TAKE_DIR [TAKE_DIR ...]      (env PICK_ROWS=3,7,11 = the rows this job voiced)
 and `launch_job.py --collect` runs choose() over all jobs' scores, so there is one scoring code and one path search.
 Scoring here does not give the same picks: Whisper's numbers depend on the CPU model (10 of 63 differed, 23 Dec 2026; docs/VOICE_SPEED.md).

@@ -14,7 +14,16 @@
   takes of its lines, so it can apply the per-line rules (accuracy cut, spoken forms) itself. Same number of takes per job as splitting each seed in three.
 - In the job: synthesis, upload `wav/`, then `pick_takes.py --score` in a Python 3.13 venv with the workspace's package versions, upload `scores.json`.
 - `--collect PICK_DIR --wait`: ACTUAL rows, `pick_takes.choose()` over all scores, download of the picked wavs only.
-- Money: worst case 12 x 30 min x $0.40/h = $2.40 (run limit $3); one ESTIMATE and one ACTUAL a job; restart adopts; a failed job alone is relaunched. A done job is never paid again, with `--again` or after a fix to `job_full.py`: another prefix voices anew.
+- **A job is what it voices** (23 Dec 2026, after review): each line has an audio key (spoken text, row, take seeds, settings, clip, engine,
+  `AUDIO_RULE`); takes are on the dataset under `cas/voice/<key>/`, scores beside them as `score_<scorer key>.json` (scoring code, pins, the line's
+  written text and the dates and names it is listened for). What is finished is asked of the dataset, what is out of the hub's job list, money is
+  booked from the hub's record. A split, prefix, folder name, clone, `--again` or a fix to `job_full.py` never pays for finished audio again; a
+  scorer change runs a score-only t4-small job (the same CPU type as the voice jobs, so scores stay comparable; 252 takes: about 20 min, $0.12).
+- Money: worst case 12 x 30 min x $0.40/h = $2.40 (run limit $3); the whole of what is to be launched is checked as each job is (open jobs at their
+  worst case) before the first; one ESTIMATE and one ACTUAL a job. A download or hub error stops the step and changes nothing. Two machines asking
+  at the same moment both launch, and the younger job cancels itself (a cancelled job with no running time is booked at its worst case, $0.20).
+- Not covered: a job killed at its timeout during synthesis leaves no takes (about 8 of 30 minutes used in trial); after a change to the
+  synthesis lines of `job_full.py`, raise `AUDIO_RULE` or old audio is served (a test watches those lines).
 
 ## Measured (t4-small, job timers)
 | What | Value |

@@ -7,12 +7,15 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
 1. `python prep_lines.py script.md lines.json` (say.py years/names + Chatterbox respellings + numbers in words).
 2. **The voice round (the default; Albert, 23 Dec 2026: "Cloud picks"):** `python pipeline/voice/launch_job.py <prefix> content/<video>/voice/lines.json`
    (dry run: prints the cost), then add `--go`. Up to 12 t4-small jobs, each makes all four takes of its lines and scores them in the job; about
-   $0.65 for ~63 passages, worst case $2.40. The same command again adopts the jobs that are out and launches only failed ones; a done job is
-   never paid again (another prefix voices anew). Give the hook (`--hook-only`) and the body different prefixes. Money: the worst case of the
+   $0.65 for ~63 passages, worst case $2.40. A round is known by what it voices (each line's spoken text, row, seeds, settings, clip and
+   engine), not by prefix, split, video folder or clone: the same command again launches only what is missing, finished audio is never voiced or
+   paid again (`--again` included; to voice anew give other `--seeds`), and the hook's takes are reused by the full round. A changed scorer, or a
+   known name added that a line holds, re-scores that finished audio in a score-only job (cents); collect refuses until it has run. Money: the worst case of the
    whole round against the per-run limit ($3, `ops/engine.json` `run_limit_usd`) and the video and month budgets; above them a recorded approval
    (`--approval`). A body round is refused before gate 4 is done and the opening approved. A job that fails twice needs its cause fixed, then `--again`.
-3. `python pipeline/voice/launch_job.py <prefix> content/<video>/voice/lines.json --collect PICK_DIR --wait`: ACTUAL costs, the best path over all
-   jobs' scores, `PICK_DIR/wav/NNN.wav` + `takes.json`. **These picks are the reference.** A failed job is fixed and run again in the cloud.
+3. `python pipeline/voice/launch_job.py <prefix> content/<video>/voice/lines.json --collect PICK_DIR --wait` (with the launch's `--seeds`, `--exag`,
+   `--cfg`, `--hook-only` if any): ACTUAL costs from the hub's record in any clone, the best path over all the lines'
+   scores, `PICK_DIR/wav/NNN.wav` + `takes.json`. **These picks are the reference.** A failed job is fixed and run again in the cloud.
    `pick_takes.py` on this machine is not the reference: it needs `--local "why"` and never writes over cloud picks.
 4. Hook gaps: write `voice/hook_gaps.json` (one gap per hook line): ~0.18 s when the next line continues the thought,
    ~0.30-0.45 s where the story turns, ~0.3 s before the question. Without the file, assemble.py uses the same rule.
