@@ -69,6 +69,26 @@ b = box()
 for n in ('s1', 's2'): b.g('switch', '-q', '-c', n, 'main'); b.put(n + '.py', 'x\n'); commit(b, n)
 b.g('switch', '-q', 'feat/x'); b.put('mine.py', 'm\n'); commit(b, 'mine'); b.g('merge', '-q', '--no-edit', 's1', 's2')
 refused('a merge of three or more cannot be read: refused', b, word='could not run'); b.close()
+FAKE = 'AK' + 'IA' + 'Q' * 16
+for loc in ('C.UTF-8', 'C'):
+    b = box(); (b.w / 'c.bin').write_bytes(b'\xe9' + FAKE.encode() + b'\xe9\n'); commit(b, 'c')
+    refused(f'a key beside non-ASCII bytes, locale {loc}', b, LC_ALL=loc); b.close()
+b = box(); b.put('k.txt', '\u00e9' + FAKE + '\n'); commit(b, 'k'); refused('a key touching an accented letter', b, LC_ALL='C.UTF-8'); b.close()
+b = box(); b.g('config', 'log.showRoot', 'false'); b.g('switch', '-q', '--orphan', 'alone'); b.g('checkout', 'main', '--', '.githooks'); b.put('k.txt', KEY + '\n'); commit(b, 'alone')
+refused('log.showRoot=false hides no first commit', b, to='alone'); b.close()
+for kind in ('branch', 'tag'):
+    b = box(); b.put('k.txt', KEY + '\n'); commit(b, 'k'); b.g(kind, 'origin/main', 'HEAD')
+    refused(f'a local {kind} named origin/main does not empty the range', b); b.close()
+LIST = (ROOT / '.githooks/secret-patterns.txt').read_bytes()
+for what, data in (('CRLF line ends', LIST.replace(b'\n', b'\r\n')), ('cut to its first lines', b''.join(LIST.splitlines(True)[:3])), ('cut in the middle of a line', LIST[:-5])):
+    b = box(); (b.w / '.githooks/secret-patterns.txt').write_bytes(data); b.put('n.py', 'n\n'); commit(b, 'n')
+    refused(f'a pattern list with {what} is unusable: refused', b, word='could not run'); b.close()
+# --full-history: a side branch whose net change is nothing is still read
+b = box(); b.put('mine.py', 'm\n'); commit(b, 'mine'); b.g('switch', '-q', '-c', 'side', 'main'); b.put('k.txt', KEY + '\n'); commit(b, 'k'); b.g('rm', '-q', 'k.txt'); commit(b, 'gone')
+b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--no-ff', '--no-edit', 'side'); b.g('config', 'log.follow', 'false')
+refused('a side branch that changes nothing in the end is still read (--full-history)', b); b.close()
+# git 2.43 prunes nothing when --remerge-diff is given, so the case above passes without the flag: it is held by name for a git that does prune
+check('the history read keeps --full-history', '--remerge-diff --full-history' in (ROOT / '.githooks/pre-push').read_text())
 # the commit hook reads the same way, and the weekly full-history scan reads merge commits
 def commit_refused(name, setup, word, **e):
     b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commit'); (b.w / '.githooks/pre-commit').chmod(0o755)

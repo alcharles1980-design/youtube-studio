@@ -12,6 +12,6 @@ if [ -z "$G" ]; then
   tar xzf "$T/gitleaks.tar.gz" -C "$T" gitleaks
   G=$T/gitleaks
 fi
-base=$(git merge-base origin/main HEAD 2>/dev/null) || base=''
+base=$(git merge-base refs/remotes/origin/main HEAD 2>/dev/null) || base=''
 [ "$base" != "$(git rev-parse HEAD)" ] || base=$(git rev-parse -q --verify 'HEAD^1') || base=''
 "$G" git --no-banner --redact --log-opts="--remerge-diff ${base:+$base..}HEAD" .

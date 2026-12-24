@@ -9,17 +9,21 @@
 SECRET_PATTERNS_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/secret-patterns.txt"      # always the file beside this one: no environment variable can point the scan at another list
 secret_list_ok() {
   [ -s "$SECRET_PATTERNS_FILE" ] || { echo "secret patterns: $SECRET_PATTERNS_FILE is missing or empty, so secrets cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt" >&2; return 1; }
-  grep -Eqf "$SECRET_PATTERNS_FILE" /dev/null 2>/dev/null; [ $? -le 1 ] || { echo "secret patterns: $SECRET_PATTERNS_FILE has a pattern grep cannot read, so secrets cannot be checked. Find it: while read -r l; do echo x | grep -E -e \"\$l\" >/dev/null 2>&1; [ \$? = 2 ] && echo \"\$l\"; done < $SECRET_PATTERNS_FILE" >&2; return 1; }
+  # Damaged counts as unusable: Windows line ends, a last line without its end, or a list cut short (the canary has the LAST pattern's shape).
+  local canary='"Bea''rer aaaaaaaaaaaaaaaaaaaaaaaa"'
+  { ! LC_ALL=C grep -q $'\r' "$SECRET_PATTERNS_FILE" && [ -z "$(tail -c 1 "$SECRET_PATTERNS_FILE")" ]; } || { echo "secret patterns: $SECRET_PATTERNS_FILE has Windows line ends or is cut short, so secrets cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt" >&2; return 1; }
+  LC_ALL=C grep -Eqf "$SECRET_PATTERNS_FILE" /dev/null 2>/dev/null; [ $? -le 1 ] || { echo "secret patterns: $SECRET_PATTERNS_FILE has a pattern grep cannot read, so secrets cannot be checked. Find it: while read -r l; do echo x | grep -E -e \"\$l\" >/dev/null 2>&1; [ \$? = 2 ] && echo \"\$l\"; done < $SECRET_PATTERNS_FILE" >&2; return 1; }
+  printf '%s\n' "$canary" | LC_ALL=C grep -Eqf "$SECRET_PATTERNS_FILE" || { echo "secret patterns: $SECRET_PATTERNS_FILE no longer matches its own last shape (cut short?), so secrets cannot be checked. Restore it: git checkout -- .githooks/secret-patterns.txt" >&2; return 1; }
 }
 secret_scan() {
   secret_list_ok || return 2
-  grep -Eqf "$SECRET_PATTERNS_FILE"; local rc=$?
+  LC_ALL=C grep -a -Eqf "$SECRET_PATTERNS_FILE"; local rc=$?
   [ $rc -le 1 ] && return $rc
   return 2
 }
 secret_scan_dir() {
   secret_list_ok || return 2
-  grep -Eqf "$SECRET_PATTERNS_FILE" -r "$1"; local rc=$?
+  LC_ALL=C grep -a -Eqf "$SECRET_PATTERNS_FILE" -r "$1"; local rc=$?
   [ $rc -le 1 ] && return $rc
   return 2
 }
@@ -27,6 +31,6 @@ secret_mask() {
   local re
   if secret_list_ok 2>/dev/null; then
     re=$(paste -sd'|' "$SECRET_PATTERNS_FILE")
-    sed -E -e "s#($re)#[masked]#g" || sed -E -e 's#[A-Za-z0-9_+/=.-]{32,}#[masked]#g'
-  else sed -E -e 's#[A-Za-z0-9_+/=.-]{32,}#[masked]#g'; fi
+    LC_ALL=C sed -E -e "s#($re)#[masked]#g" || LC_ALL=C sed -E -e 's#[A-Za-z0-9_+/=.-]{32,}#[masked]#g'
+  else LC_ALL=C sed -E -e 's#[A-Za-z0-9_+/=.-]{32,}#[masked]#g'; fi
 }

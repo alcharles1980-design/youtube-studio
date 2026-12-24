@@ -25,7 +25,7 @@ if [ -f scripts/agents.py ]; then
 fi
 [ -z "$STAGED" ] && { [ $FAIL = 0 ] && exit 0 || exit 1; }
 # 1b. Live trading endpoint in code (docs may mention it)
-if git diff --cached -U0 -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)tests' ':(exclude).githooks' ':(exclude).claude/hooks' | grep -E '^\+' | grep -Eq '(^|[^-a-z.])api\.alpaca\.markets'; then
+if git diff --cached -U0 -- . ':(exclude)*.md' ':(exclude)*.txt' ':(exclude)tests' ':(exclude).githooks' ':(exclude).claude/hooks' | LC_ALL=C grep -a -E '^\+' | LC_ALL=C grep -a -Eq '(^|[^-a-z.])api\.alpaca\.markets'; then
   echo "pre-commit: live Alpaca trading endpoint in code. Research only: use the paper-api or data hosts."; FAIL=1
 fi
 # 2. Forbidden files
