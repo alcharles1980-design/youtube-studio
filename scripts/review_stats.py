@@ -3,8 +3,8 @@
 
   python3 scripts/review_stats.py [--days N ...] [--as-of YYYY-MM-DD] [--json]      default: the last 7 and the last 30 days
 
-"Changes" = changes whose first review falls in the period; their rounds and size are read over their whole history. A round is failed when any
-of its reports is. Rounds, first pass, size and repeats are about GATED reviews only; an "early attack" (unlogged, before the review) is not a
+"Changes" = changes whose first review falls in the period; their rounds and size are read over their whole history. A round is the reviewed
+commit (review_findings.py says how); it is failed when any of its reports is. Rounds, first pass, size and repeats are about GATED reviews only; an "early attack" (unlogged, before the review) is not a
 round, but its findings count in the kinds. A kind is prevented only by a row of record "prevention"; a finding's own "planned: ..." does not. "Repeat" = a REAL finding of a kind already named on the same change in an earlier round. "No prevention linked" = a kind with
 2 or more REAL findings in the period and no prevention row. Saved reviews in ops/fix_rounds.csv that the findings ledger does not hold, or
 counts differently, are listed: the numbers are then incomplete. Exit 0; 2 when a source cannot be read."""
@@ -29,7 +29,8 @@ def stats(rows, days, today):
     """The numbers of one period (the `days` days ending today)."""
     since = (today - datetime.timedelta(days=days - 1)).isoformat(); until = today.isoformat()
     inp = lambda r: since <= r['date'] <= until
-    past = [r for r in rows if r['date'] <= until]
+    held = [r for r in rows if r['date'] <= until]
+    past = rf.numbered(held)      # a round is the reviewed commit
     rounds = collections.defaultdict(dict)      # change -> round -> [failed, date]
     size = collections.defaultdict(int)      # (change, round) -> lines
     for r in past:
@@ -37,8 +38,8 @@ def stats(rows, days, today):
         x = rounds[r['change']].setdefault(int(r['round']), [False, r['date']])
         x[0] |= r['verdict'] == 'FAIL'; x[1] = min(x[1], r['date'])
         size[r['change'], int(r['round'])] = max(size[r['change'], int(r['round'])], int(r['lines'] or 0))
-    headless = sorted(c for c, v in rounds.items() if min(v) != 1)      # the first review is not held: nothing is said about its first pass
-    changes = {c: v for c, v in rounds.items() if since <= v[min(v)][1] and min(v) == 1}
+    headless = rf.headless(held)      # the first review is not held: nothing is said about its first pass
+    changes = {c: v for c, v in rounds.items() if since <= v[min(v)][1] and c not in headless}
     first_pass = [c for c, v in changes.items() if not v[min(v)][0]]
     to_pass = [next(n for n, k in enumerate(sorted(v), 1) if not v[k][0]) for v in changes.values() if any(not x[0] for x in v.values())]
     failed = {c: sum(x[0] for x in v.values()) for c, v in changes.items()}
@@ -66,7 +67,7 @@ def stats(rows, days, today):
                 real=len(mine), early_real=len(both) - len(mine), sized_changes=len(sized), sized_lines=sum(lines[c] for c in sized), real_per_100_lines=ratio(100 * sum(r['change'] in sized for r in real), sum(lines[c] for c in sized)),
                 repeats=sum(again.values()), repeat_share=ratio(100 * sum(again.values()), len(mine), 0), kinds=ranked,
                 gaps=[k['kind'] for k in ranked if k['real'] >= 2 and not k['prevention']],
-                no_first_review=headless, double_claims=[f'round {n} of {c}: {", ".join(v)}' for (c, n), v in rf.double_claims(past).items()])
+                no_first_review=headless)
 
 
 def cross_check(rows, fix, days, today):
@@ -90,7 +91,8 @@ def text(s, x):
             + ('  [prevention linked]' if k['prevention'] else '') for k in s['kinds']]
     out.append('  Kinds with 2 or more findings and no automatic prevention linked: ' + (', '.join(s['gaps']) or 'none'))
     if s.get('no_first_review'): out.append(f'  NOT COUNTED as changes (their first review is not in the ledger): {", ".join(s["no_first_review"])}')
-    if s.get('double_claims'): out.append(f'  CONFLICT, two reports claim one round: {"; ".join(s["double_claims"])}')
+    if x.get('overrides'): out.append(f'  {x["overrides"]}')
+    if x.get('approvals'): out.append(f'  {x["approvals"]} saved redesign approval(s) in {FIX} (*.review.md, 0 REAL) are not rounds')
     if x.get('not_counted') is None: out.append(f'  REPORTS NOT COUNTED: unknown, {rf.NOT_COUNTED} is not there')
     elif x['not_counted']: out.append(f'  REPORTS NOT COUNTED ({sum(map(len, x["not_counted"].values()))}; every number above is without them): ' + '; '.join(f'{why}: {", ".join(v)}' for why, v in x['not_counted'].items()))
     if x['missing']: out.append(f'  INCOMPLETE: {len(x["missing"])} saved review(s) in {FIX} are not in the findings ledger: {", ".join(x["missing"])}')
@@ -113,8 +115,11 @@ def main(a, root=rf.ROOT):
         if listed is not None:
             left = {}
             for name, why in listed.items():
-                if name not in held: left.setdefault(why, []).append(name)
-        got = [(stats(rows, d, today), dict(cross_check(rows, fix, d, today), not_counted=left)) for d in days or [7, 30]]
+                if name not in held and not why.startswith('not a review report'): left.setdefault(why, []).append(name)
+        said, wrong = rf.override_line(rows, root)
+        if wrong: raise rf.Unreadable('; '.join(wrong))
+        with open(root / FIX, newline='') as fh: approvals = sum(r['event'] == 'review' and r['source'].endswith('.review.md') and r['real'] == '0' for r in csv.DictReader(fh))
+        got = [(stats(rows, d, today), dict(cross_check(rows, fix, d, today), not_counted=left, overrides=said, approvals=approvals)) for d in days or [7, 30]]
     except ValueError as e: print(f'review_stats: REFUSED: {e}', file=sys.stderr); return 1
     except rf.Unreadable as e: print(f'review_stats: CANNOT RUN: {e}', file=sys.stderr); return 2
     print(json.dumps([dict(s, **x) for s, x in got], indent=1) if js else '\n\n'.join(text(s, x) for s, x in got))

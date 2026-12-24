@@ -5,21 +5,6 @@ a confirmation or other report with no "Verdict:" line or no kind, not read:
 - pcache_redesign_review
 - stall_review2_confirm
 - voice_review2_confirm
-written after or beside the first fill; to be added:
-- affected_review1
-- cpics_early_attack
-- fastmerge_review3a
-- fastmerge_review3b
-- fastmerge_review3c
-- ledger_review1
-- stagetime_review1
-- stall_review3
-- stall_review3_confirm_B
-- stall_review3_confirm_S
-- tail_early_attack
-- topicyes_early_attack2
-- film_review2
-- fixrounds_early_attack3
 written before the ledger scope or on 22 Dec, not read (21 REAL in the seven changes of 22 Dec by the study, Appendix B):
 - agent_leases_review1
 - agent_leases_review2
@@ -56,3 +41,11 @@ written before the ledger scope or on 22 Dec, not read (21 REAL in the seven cha
 - structure_A_review
 - structure_A_review2
 - v4pack_review
+not a review report (a study, research, a plan, the reviewer brief or a review of a redesign page), never a round:
+- REVIEWER_BRIEF_TEMPLATE
+- guardfuzz_study
+- review_failures_study
+- review_redesign
+- review_research
+- speedup_review_list
+- stall_redesign_review
