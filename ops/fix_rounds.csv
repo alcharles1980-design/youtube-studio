@@ -47,13 +47,3 @@ date,area,event,real,findings,source,sha
 2026-12-24,status,review,4,M1;M2;M3;M4,docs/reviews/ladder_review2.md,f4c6bd9367f209297d86e6b4384fbf47f981b2b2e6934261136854fd6e79556c
 2026-12-24,status,review,2,N1;N2,docs/reviews/ladder_review3.md,00272c5faaf3f95539d884e7581c26467300219e8fe116a6b3124125acddf0c4
 2026-12-24,status,review,0,,docs/reviews/ladder_review4.md,7e2eb778a20ddad854f93b6171391e244e363778aeb79f2a3e7316c4eea5b1a5
-2026-12-24,status,review,5,A1;A2;A3;A4;A5,docs/reviews/stall_review1a.md,6b0079645923d64d44e9cd8bc7b73ff853310399049d61dcc196379a6b493664
-2026-12-24,status,review,10,B1;B2;B3;B4;B5;B6;B7;B8;B9;B10,docs/reviews/stall_review1b.md,8acb4bacbfef2e890246f102ea10cd779493904a7d4f976b21a971a1d996b798
-2026-12-24,status,review,4,S1;S2;S3;S4,docs/reviews/stall_review2.md,0e0c560de75c9c8e0f86f55f6cec04f48f61db80bafb391df3a32c29bd0b39a5
-2026-12-24,status,review,0,,docs/reviews/stall_review3.md,e32c70be82cc08f7d0ae5ae13e68fcd8596a8735d93e960f0f33108de050028a
-2026-12-24,status,review,1,H3,docs/reviews/stall_review3_confirm_B.md,b1d856bdc33b683f044214766c0362f1c33efade4020e7b0d477288e521200c7
-2026-12-24,status,review,0,,docs/reviews/stall_review3_confirm_S.md,dce7966d3219a0f4cd2a80bebe0b0ed0bbab570f16b6430a62cfe71b0cea49b7
-2026-12-24,status,review,0,,docs/reviews/stall_review3d_B.md,4d5880e3f28498821c850512ec834a1ba99c71cd0cb4ab188122f45d6fca367e
-2026-12-24,status,review,0,,docs/reviews/stall_review3d_S.md,91e7676f7d5fc4e660331eee900a3994f740b9baea00583bac2cd3d94c4c0fe5
-2026-12-24,status,review,0,,docs/reviews/status.review.md,152de2a14503df86554419728408c624aa713fa8865bd01f240d452830fcc492
-2026-12-24,status,redesign,,,docs/redesign/status.md,f2c09506330d90d5f0de46d5ebd5859fda8dc8c27e7fe964017d318109682d7a
