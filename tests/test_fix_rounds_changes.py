@@ -218,7 +218,8 @@ def a_second_area_keeps_the_commit(script):
     """A clean report of the failed commit, saved for a second area after a new commit, did not look at the new commit."""
     r = Repo(script)
     try:
-        patch(r); reviews(r, 'aaa', 1); reviews(r, 'aaa', 1); text = report(area='alpha', extra='\nREAL findings: 0\nsame commit\n')
+        patch(r); reviews(r, 'aaa', 1); rc, out = save(r, 'aaa'); assert rc == 0, out      # the second failed round and the clean report look at the same commit
+        text = report(area='alpha', extra='\nREAL findings: 0\nsame commit\n')
         rc, out = r.save(text, '--area', 'beta', '--change', 'aaa', name='aaa_review3.md'); assert rc == 0, out
         patch(r, text=CODE + 'z = 1\n'); rc, out = r.save(text, '--area', 'alpha', '--change', 'aaa', name='aaa_review3.md'); assert rc == 0, out
         assert 'aaa (alpha, beta): 1 of 5' in status(r), status(r)
