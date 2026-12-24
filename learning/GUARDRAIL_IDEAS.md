@@ -39,4 +39,3 @@
 - [ ] 2026-12-23 · rules.py should read rule ids from tests only in an explicit form, not any bare id in a comment -> evals/INBOX.md i468 _(ops/ci-apt-cache, unknown)_
 - [ ] 2026-12-23 · coach: agents.py review_problem should count docs/redesign/<area>.review.md as a record page, so saving a redesign approval does not undo the recorded code review -> evals/INBOX.md i473 _(ops/picture-cache, unknown)_
 - [ ] 2026-12-24 · Before recording an owner's yes about deletion or approvals, quote his words and write no wider scope than they say -> evals/INBOX.md i482 _(ops/failure-ladder, unknown)_
-- [ ] 2026-12-24 · Mutation runs need a way to run on Hugging Face: cloud_checks tests runs tracked test files only -> evals/INBOX.md i524 _(ops/tail-fast, unknown)_
