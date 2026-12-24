@@ -649,6 +649,120 @@ def test_two_narration_commands_at_once_keep_each_other_s_entries():
             assert [l for l in voice_check.check(v, w, 'render')[1] if l.startswith('FAIL')] == [], turn
 
 
+def test_a_tail_job_left_out_for_other_inputs_is_named_and_settled_before_another_is_launched():
+    """the client was stopped while a tail job was out, then the body was voiced again: the next run has another key, and the first job was never named, booked or closed"""
+    for ended in (True, False):
+        v, w, h, b = fixture()
+        with World(fail=True, stage='RUNNING') as W:
+            killed_after_launch(W, v, w, h, b); first = W.api.launched[0]['labels']['ys_run']
+            tone(b, 3.02); W.api.fail = False      # voiced again: other bytes, so another key
+            if ended:      # the first job has ended by now: it is booked, closed and named, and the new one is launched
+                W.api.stage = 'COMPLETED'; res, out = W.run(v, w, h, b)
+                old = paidjob.find(tag=first)
+                assert len(W.api.launched) == 2 and first in out and 'OTHER inputs' in out, out[-900:]
+                assert old['state'] == 'closed' and old['actual_written'] and len(W.rows('ESTIMATE')) == 2 and len(W.rows('ACTUAL')) == 2, (old, W.rows('ACTUAL'))
+                assert not [r for r in paidjob.records('tail', v.name) if r['state'] == 'open']
+            else:      # it still runs: no second job beside it; the stop names it and the command that ends and books it
+                try: W.run(v, w, h, b); end = 'ran'
+                except CT.TailFailed as e: end = str(e)
+                assert f'paidjob.py abandon {first}' in end and 'OTHER inputs' in end and 'Nothing was launched' in end, end
+                assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and paidjob.find(tag=first)['state'] == 'open'
+
+
+def test_the_list_and_the_input_files_are_asked_again_before_the_paid_tail_job():
+    """the check before filming compared bytes, list and input files; before the launch only the bytes were compared again, so a list or a page changed during the filming
+    bought a tail job for a film the delivery check then refuses"""
+    for what in ('nothing', 'the list', 'an input file'):
+        v, w, h, b = fixture(); listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': entry(b)})
+        proven = [CT.sha256(h), CT.sha256(b)]; inputs = voice_check.files_record(v, 'render'); assert inputs, 'the fixture has input files'
+        if what == 'the list': listed_as(v, {'voice/hook.wav': entry(h), 'voice/body.wav': dict(sha256='ab' * 32, size=1)})      # a pull, a checkout, a narration command from another machine's files
+        if what == 'an input file': f = v / sorted(inputs)[0]; f.write_text(f.read_text() + ' ')
+        with World() as W:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                try: CT.run(v, w, h, b, 'HEAD', api=W.api, proven=proven, inputs=inputs); end = 'ran'
+                except CT.TailFailed as e: end = str(e)
+            want = {'nothing': 'ran', 'the list': 'media.json changed after the render checked the narration, so no tail job is launched', 'an input file': f'{sorted(inputs)[0]} changed after the render took its sums'}[what]
+            assert want in end and len(W.api.launched) == (what == 'nothing') and len(W.rows('ESTIMATE')) == (what == 'nothing') and len(W.api.uploaded) == (len(W.api.uploaded) if what == 'nothing' else 0), (what, end, len(W.api.launched), W.api.uploaded)
+
+
+def test_one_odd_answer_of_the_hub_never_buys_a_second_tail_job_for_a_result_that_was_made():
+    """a finished, fetched result; the same inputs again while the hub answers the folder listing with a 404 once (or with an empty folder): that read as 'no result' and launched again"""
+    class EntryNotFoundError(Exception): pass
+    for odd in ('a 404 once', 'an empty listing once'):
+        v, w, h, b = fixture()
+        with World() as W:
+            W.run(v, w, h, b); assert len(W.api.launched) == 1
+            real = W.api.list_repo_tree; n = [0]
+
+            def once(*a, **k):
+                n[0] += 1
+                if n[0] == 1 and odd == 'a 404 once': raise EntryNotFoundError('404 Client Error')
+                return [] if n[0] == 1 else real(*a, **k)
+            W.api.list_repo_tree = once
+            try: W.run(v, w, h, b); end = 'ran'
+            except CT.TailFailed as e: end = str(e)
+            assert 'does not show the result' in end and 'YS_TAIL_AGAIN=1' in end and 'run the same command again' in end, (odd, end)
+            assert len(W.api.launched) == 1 and len(W.rows('ESTIMATE')) == 1 and len(W.rows('ACTUAL')) == 1, (odd, len(W.api.launched))
+            res, out = W.run(v, w, h, b)      # the same command again, the hub answering: fetched, nothing launched
+            assert len(W.api.launched) == 1 and res['rc'] is not None
+            n[0] = 0
+            with Patched((os, 'environ', dict(os.environ, YS_TAIL_AGAIN='1'))): W.run(v, w, h, b)      # on purpose: paid again
+            assert len(W.api.launched) == 2, odd
+
+
+def test_wait_counts_the_time_the_hub_calls_took_and_gather_reads_each_wav_once():
+    # the limit of a wait is on the clock: slow hub calls count, not only the naps between them
+    clock = iter(range(0, 10 ** 7, 400)); naps = []
+    rec = dict(state='open', stage='RUNNING', job_id='j1', tag='t1')
+    with Patched((paidjob, 'resolve', lambda api, r: r), (CT, '_sleep', naps.append), (CT.time, 'monotonic', lambda: next(clock))):
+        try: CT.wait(None, rec, 1000); assert False, 'no limit'
+        except CT.TailFailed as e: assert 'is still RUNNING after' in str(e), e
+    assert len(naps) <= 4 and sum(naps) < 1000, naps      # three turns of 400 s each on the clock, though the naps add up to a minute
+    # one read of each narration wav before the job: the sum and the file that is sent come from the same private copy
+    v, w, h, b = fixture(); packed = []; real = CT.pack_voice
+
+    def pack(wav, folder): packed.append(pathlib.Path(wav)); return real(wav, folder)
+    with Patched((CT, 'pack_voice', pack)): spec, files, total = CT.gather(v, w, h, b, 'HEAD')
+    assert len(packed) == 2 and all(p.parent == w / '_tail' and p not in (h, b) for p in packed), packed
+    assert [x['wav_sha'] for x in spec['voice']] == [CT.sha256(p) for p in packed] == [CT.sha256(h), CT.sha256(b)]
+
+
+def test_deliver_and_the_narration_command_take_one_lock_and_neither_undoes_the_other():
+    """a narration command that landed between deliver's second read of the list and its write was undone without a word: REPLACES and REMOVED said, the old entries back"""
+    import deliver, clock, threading
+    v, w, h, b = fixture(); mix = v / 'voice/hook_mix.wav'; tone(mix, 2)
+    listed_as(v, {'voice/hook.wav': entry(h), 'voice/hook_mix.wav': entry(mix), 'voice/body.wav': entry(b)})
+    tone(h, 2.02); new = CT.sha256(h)      # a new voice for the hook, no mix yet
+    cut = pathlib.Path(tempfile.mkdtemp()) / 'notes.md'; cut.write_text('notes'); side = []
+    with World() as W:
+        def narration():
+            with contextlib.redirect_stdout(io.StringIO()): CT.publish_narration(W.api, v, [h], beside=False)
+
+        def between():      # deliver calls this between its read of the list and its write
+            t = threading.Thread(target=narration); t.start(); t.join(1.0); side.append(t); return 'today'
+        with Patched((clock, 'day_text', between)): rc, lines = deliver.deliver(v, cut, 'full-v3-notes.md', upload=lambda *a: None)
+        side[0].join(30); files = listed_files(v)
+        assert rc == 0 and not side[0].is_alive() and 'previews/full-v3-notes.md' in files, (rc, lines)
+        assert files['voice/hook.wav']['sha256'] == new and 'voice/hook_mix.wav' not in files, ('deliver wrote the narration command\'s change away', sorted(files))
+    assert not [f for f in v.iterdir() if f.name.startswith('.media.json')], 'a temp file of the write was left'
+    # where no lock can be made the tool says so and goes on; with the lock, a second writer waits (whatever TMPDIR either was started with: the lock is on the list's folder)
+    import fcntl
+    def refuse(*a): raise OSError('no locks on this file system')
+    out = io.StringIO()
+    with Patched((fcntl, 'flock', refuse)), contextlib.redirect_stdout(out):
+        with voice_check.list_lock(v / 'media.json', 'deliver'): pass
+    assert 'deliver: no lock for' in out.getvalue() and 'do not run another command that writes this media.json' in out.getvalue(), out.getvalue()
+    got = []
+    def second():
+        with Patched((os, 'environ', dict(os.environ, TMPDIR=tempfile.mkdtemp()))):
+            with voice_check.list_lock(v / 'media.json'): got.append(time.time())
+    with voice_check.list_lock(v / 'media.json'):
+        t = threading.Thread(target=second); t.start(); t.join(0.4); assert t.is_alive() and not got, 'a second writer did not wait for the lock'
+        released = time.time()
+    t.join(10); assert got and got[0] >= released
+
+
 def hub_failures():
     """three ways the hub fails a call: no connection, no answer in time, an answer with a 5xx status"""
     class Http(Exception):

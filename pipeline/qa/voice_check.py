@@ -12,7 +12,7 @@ A full render (and the delivery check) uses a narration file only when media.jso
   python3 pipeline/qa/voice_check.py content/<video> [--work WORK] [--stage opening|render]
 Stage opening (default) checks the hook, and the body too when body.wav and body_sentences.json are both there; render needs both.
 Exit 1 on a mismatch, a missing file, or ffprobe failing. Prints the sha256 of every file it chose."""
-import difflib, hashlib, json, os, pathlib, re, shlex, shutil, subprocess, sys
+import contextlib, difflib, hashlib, json, os, pathlib, re, shlex, shutil, subprocess, sys
 
 TOL = 0.5          # seconds
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import legacy_exceptions
@@ -87,6 +87,31 @@ def listing(video):
     files = read_media(mj).get('files', {})
     if not isinstance(files, dict): raise SystemExit(f'MEDIA: the "files" of {mj} cannot be read as a JSON object ({type(files).__name__}), so it is not known which narration this video should have: repair it (git checkout -- brings back the committed file), then run this again')
     return dict(files)
+
+
+@contextlib.contextmanager
+def list_lock(mj, who='narration'):
+    """ONE writer at a time reads, changes and writes this media.json: every tool that writes the list takes this lock around its read-change-write (an upload of minutes is never under it).
+    The lock is on the folder that holds the list (flock on the directory): no lock file is made, and it does not depend on TMPDIR, so two tools started in different environments exclude each other.
+    Where the folder cannot be locked the tool goes on without the lock and says so."""
+    import fcntl
+    try: fd = os.open(pathlib.Path(mj).resolve().parent, os.O_RDONLY)
+    except OSError as e: fd = None; why = type(e).__name__
+    if fd is not None:
+        try: fcntl.flock(fd, fcntl.LOCK_EX)
+        except OSError as e: os.close(fd); fd = None; why = type(e).__name__
+    if fd is None: print(f'{who}: no lock for {mj} could be made ({why}); do not run another command that writes this media.json (narration, deliver) until this one has ended', flush=True); yield; return
+    try: yield
+    finally: os.close(fd)
+
+
+def write_list(mj, text):
+    """media.json written whole or not at all (a temp file beside it, flushed, then renamed): a reader never meets half a list"""
+    mj = pathlib.Path(mj); tmp = mj.with_name(f'.{mj.name}.{os.getpid()}.tmp')
+    try:
+        with open(tmp, 'w') as fh: fh.write(text); fh.flush(); os.fsync(fh.fileno())
+        os.replace(tmp, mj)
+    finally: tmp.unlink(missing_ok=True)
 
 
 def listed_sha(video, name):

@@ -160,7 +160,9 @@ def gather(video, work, hook_wav, body_wav, commit):
         if not f.exists(): raise NotReady(f"chunk {c['i']} ({f.name}) is not in {work / 'chunks'}: film it first (run the render again).")
         rows.append(add(f, **c, checked=bool(media_safe.stamped(f))))
     hook = add(work / 'hook_v.mp4')
-    voice = [add(pack_voice(w, work / '_tail'), wav_sha=sha256(w)) for w in (hook_wav, body_wav)]
+    voice = []
+    for w in (hook_wav, body_wav):      # ONE read of each wav: a private copy, and both the sum and the file that is sent come from that copy
+        own = work / '_tail' / f'given-{pathlib.Path(w).name}'; shutil.copyfile(w, own); voice.append(add(pack_voice(own, work / '_tail'), wav_sha=sha256(own)))
     text = {n: (video / n).read_text() for n in DATA_FILES if (video / n).exists()}
     tree = _git('rev-parse', f'{commit}:pipeline').stdout.strip()
     if not tree: raise NotReady(f'commit {commit[:12]} has no pipeline/ here.')
@@ -277,7 +279,7 @@ def now_et():
 
 def wait(api, rec, limit, watch=None):
     """until the job has ended (paidjob.resolve writes its one ACTUAL row then). Never launches. watch(rec, seconds waited) is called while it runs. -> the record"""
-    gap, waited, fails = 10, 0, 0
+    gap, waited, fails, t0 = 10, 0, 0, time.monotonic()
     while True:
         try: rec = paidjob.resolve(api, rec); fails = 0
         except Exception as e:
@@ -286,7 +288,7 @@ def wait(api, rec, limit, watch=None):
         if rec['state'] != 'open' or rec.get('stage') in paidjob.TERMINAL: return rec
         if watch: watch(rec, waited)
         if waited > limit: raise TailFailed(f"job {rec['job_id']} of run {rec['tag']} is still {rec.get('stage')} after {waited // 60} min. It stays open; run the same command again to go on waiting, or: python3 pipeline/paidjob.py abandon {rec['tag']}")
-        _sleep(gap); waited += gap; gap = min(30 if watch else 60, gap * 2)
+        _sleep(gap); waited = max(waited + gap, int(time.monotonic() - t0)); gap = min(30 if watch else 60, gap * 2)      # the naps and the time the hub calls took: whichever is more
 
 
 def watcher(api, video, work, key, narration, given=None, inputs=None):
@@ -334,8 +336,33 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
         given = dict(zip(('hook', 'body'), (x['wav_sha'] for x in spec['voice'])))      # what the job is given: the one source of every record of this film
         if proven and list(given.values()) != list(proven):      # the filming took an hour: these must still be the bytes the render checked
             raise TailFailed('a narration wav changed after the render checked it (sha256), so no tail job is launched: run the render again')
-        key = spec['key']; res = result_of(api, key, work)
-        if res and not complete(res): res = None
+        if proven:      # the bytes are the checked ones; is the LIST still the one the check read? (the delivery check would refuse the film: no job is paid for it)
+            import voice_check
+            for part, wav in zip(('hook', 'body'), (hook_wav, body_wav)):
+                try: other = voice_check.not_the_listed(video, wav, given[part])
+                except SystemExit as e: other = str(e)
+                if other: raise TailFailed(f'media.json changed after the render checked the narration, so no tail job is launched: {other}')
+            if inputs is not None:      # the other files a film's record names: as they were before the pages were built?
+                now = voice_check.files_record(video, 'render'); moved = sorted(n for n in set(now) | set(inputs) if now.get(n) != inputs.get(n))
+                if moved: raise TailFailed(f"{', '.join(moved)} changed after the render took its sums (before the pages were built), so the film would be refused at delivery and no tail job is launched: run the render again")
+        key = spec['key']; raw = result_of(api, key, work); res = raw if raw and complete(raw) else None
+        if raw is None and os.environ.get('YS_TAIL_AGAIN') != '1':      # ONE odd answer of the hub (a 404, an empty listing) is never read as 'no result': what this machine knows was made is not paid for again
+            had = [r for r in paidjob.records('tail', video.name) if r['key'] == key and r.get('stage') == 'COMPLETED' and r['state'] == 'closed' and r.get('fetched')]
+            try: here = json.loads((work / 'cloud_tail.json').read_text()); here = here if isinstance(here, dict) and here.get('key') == key and complete(here) else None
+            except (OSError, ValueError, KeyError, TypeError): here = None
+            if had or here:
+                raise TailFailed(f"the hub does not show the result that {('run ' + had[-1]['tag'] + ' (job ' + str(had[-1]['job_id']) + ')') if had else 'an earlier run'} made for exactly these inputs "
+                                 f"(tail/{key}/result.json is not listed: a 404 or an empty answer). One such answer is not proof that it is gone, so no tail job is launched: run the same command again. "
+                                 "If the result was really deleted, pay for it again on purpose with YS_TAIL_AGAIN=1 in front.")
+        for r in [r for r in paidjob.records('tail', video.name) if r['key'] != key and r['state'] == 'open']:      # a tail job of this video for OTHER inputs (the client was stopped, then a wav or a page changed)
+            r = paidjob.resolve(api, r)      # an ended job gets its ACTUAL row here
+            if r['state'] == 'open' and r.get('stage') in paidjob.TERMINAL and r.get('actual_written'): paidjob.done(r, ok=False, why='its inputs were changed before its result was fetched'); r = paidjob.find(tag=r['tag']) or r
+            cost = f"${r['actual_usd']:.4f}" if r.get('actual_written') else 'not booked yet'
+            if r['state'] != 'open': print(f"cloud tail: run {r['tag']} (job {r.get('job_id')}) was a tail job of this video for OTHER inputs (they were changed since); it ended, cost {cost}, and is closed now", flush=True)
+            elif res is None:
+                raise TailFailed(f"another tail job of this video is still out for OTHER inputs: run {r['tag']}, job {r.get('job_id')}, {r.get('stage')}. The inputs here are no longer the ones it was given, so its film is not this one, "
+                                 f"and it is being paid for. Stop it and book it: python3 pipeline/paidjob.py abandon {r['tag']}  then run the render again. Nothing was launched.")
+            else: print(f"cloud tail: NOTE run {r['tag']} (job {r.get('job_id')}, {r.get('stage')}) is a tail job of this video for OTHER inputs and is still out: python3 pipeline/paidjob.py abandon {r['tag']}", flush=True)
         records = lambda: [r for r in paidjob.records('tail', video.name) if r['key'] == key and r['state'] == 'open']
         price_h = C.price_of(FLAVOR, api) * 60; timeout = max(2400, int(total * 4) + 900) + LIMIT_ROOM_S; est = round((EST_SETUP_MIN + total * EST_PER_VIDEO_S / 60) / 60 * price_h, 4)
         if res is None:
@@ -413,15 +440,10 @@ def fetch(api, work, res, names=LOCAL):
 
 
 # ---------- the narration on the dataset (a machine with no run folder fetches it from there: voice_check.pick_narration) ----------
-@contextlib.contextmanager
 def list_lock(mj):
-    """one narration command at a time reads, changes and writes this media.json (its upload, which takes minutes, is not under the lock): two commands that end in the same instant
-    each keep the other's entries. A lock file in the system's temp folder, named for the file's path; where none can be made the command goes on without it and says so."""
-    import fcntl, tempfile
-    try: f = open(pathlib.Path(tempfile.gettempdir()) / f'ys-media-{hashlib.sha256(str(pathlib.Path(mj).resolve()).encode()).hexdigest()[:16]}.lock', 'a')
-    except OSError as e: print(f'narration: no lock for {mj} could be made ({type(e).__name__}); do not run a second narration command for this video until this one has ended', flush=True); yield; return
-    try: fcntl.flock(f, fcntl.LOCK_EX); yield
-    finally: f.close()
+    """the one lock of every tool that reads, changes and writes this media.json (voice_check.list_lock: the narration command, scripts/deliver.py)"""
+    import voice_check
+    return voice_check.list_lock(mj, 'narration')
 
 
 def publish_narration(api, video, wavs, beside=True):
@@ -471,7 +493,7 @@ def publish_narration(api, video, wavs, beside=True):
                 if k in entries: listed[k] = entries[k]
                 else: listed.pop(k, None)
             indent = len((re.search(r'\n( +)"', text) or [0, ' '])[1])      # the file keeps its own indent
-            paidjob.atomic(mj, json.dumps(fresh, indent=indent, ensure_ascii=False) + '\n')
+            voice_check.write_list(mj, json.dumps(fresh, indent=indent, ensure_ascii=False) + '\n')
         print(f"narration listed in {mj} ({', '.join(k.split('/')[-1] + (' (removed)' if k not in entries else '') for k in changed)}): commit that file", flush=True)
     return [k.split('/')[-1] for k in changed]
 
