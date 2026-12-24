@@ -152,7 +152,12 @@ check('two runs at once: the fast-forward of the slower one is refused', r.retur
 b = Box(); plain(b)
 c = b.td / 'c'; sh(b.td, git, 'clone', '-q', str(b.td / 'o.git'), str(c))
 r = b.merge(**b.wrap('" commit-tree "', f'cd {c} && echo later >> {COSTS} && {git} -c user.name=t -c user.email=t@t commit -qam later && {git} push -q origin main && cd {b.w} && {git} fetch -q origin'))
-check('a main that moved on meanwhile is no error', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr); done(b)
+check('a main that moved on meanwhile is no error', r.returncode == 0 and b.read(COSTS) == 'h\nbase\nmain-cost\nmine-cost\n', r.stdout + r.stderr)
+# (round 3, N1) the merge is made with, and judged against, the main commit that was read: never origin/main as it is by now
+named = b.g('log', '--merges', '-1', '--format=%P').split(); taken = b.g('rev-parse', 'refs/remotes/origin/main~1').strip(); v = b.merge('--verify') if named else None
+check('the merge names the main it took, not the one that arrived meanwhile', named[1:] == [taken] and v is not None and v.returncode == 0, f'{parents} {taken} {v and v.stdout + v.stderr}'); done(b)
+# (merge attack, A5) the page names no option the tool does not have
+check('docs/SHIPPING.md names no --continue: the tool has no such option', '--continue' not in (ROOT / 'docs/SHIPPING.md').read_text())
 
 # killed or failed after the branch moved: a good merge, and a re-run finishes the pages
 b = Box(); both_sides(b); b.add('.git/info/exclude', 'break-generator'); b.put('break-generator', ''); r = b.merge()

@@ -139,5 +139,5 @@ if not any('--log-opts="--all --remerge-diff"' in str(st.get('run', '')) for j i
 # actions that are not pinned to a full commit id (for Albert: pinning needs the network)
 unpinned = sorted({st['uses'] for d in docs.values() for job in (d.get('jobs') or {}).values() for st in job.get('steps') or [] if 'uses' in st and not re.search(r'@[0-9a-f]{40}$', st['uses'])})
 print('actions not pinned to a commit id (Albert decides; pinning needs the network): ' + ', '.join(unpinned))
-print('\n'.join(fails) if fails else 'workflow checks: all good')
+print('\n'.join(f'FAIL {f}' for f in fails) if fails else 'workflow checks: all good')
 sys.exit(1 if fails else 0)
