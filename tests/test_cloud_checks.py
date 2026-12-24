@@ -373,6 +373,8 @@ def test_every_hub_and_git_call_of_the_client_has_a_time_limit():
         R = Repo(); R.set('hang', call); t0 = time.time(); rc, out = R.run(*args, YS_HUB_LIMIT='1'); took = time.time() - t0
         if call == 'hardware': expect(rc == 0 and took < 15, f'a silent price list: the table is used: rc {rc}, {took:.0f} s: {out[-400:]}')
         else: expect(rc == 2 and took < 15 and not R.jobs(), f'{call} never answers: no verdict inside the limit: rc {rc}, {took:.0f} s: {out[-400:]}')
+        name = {'list_jobs': 'the list of jobs', 'create_repo': 'the dataset', 'run_job': 'the launch', 'hardware': None}[call]      # the call's OWN limit: the wider one around paidjob.start would end it too, four times later
+        if name: expect(f'{name}: no answer in 1 s' in out, f'{call} is cut by its own limit: {out[-300:]}')
         if call == 'run_job':
             (R.hub / 'hang').unlink(); rc, out = R.run(*args); expect(rc == 2 and not R.jobs() and 'may exist' in out, f'a launch that was cut off is never repeated by itself: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
     R = Repo(); R.set('old', '1'); R.set('result', 'norepo'); rc, out = R.tests()
