@@ -11,10 +11,10 @@ stopped, the last line is quoted, exit 124; a kind with retries runs it once mor
 
 One file per step: <work>/steps/<NAME>.json {pid, boot_id, started, last_progress, limit_s, unstick, log}. <work> is this checkout's WORK/.
 A step is stalled when it has not beaten for limit_s seconds (a growing --log counts as a beat) or its pid is gone and `done` was never said."""
-import argparse, json, os, pathlib, re, select, signal, subprocess, sys, time
+import argparse, contextlib, json, os, pathlib, re, select, signal, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-import watchdog
+import agents, watchdog
 
 
 def path(name, work=None):
@@ -29,7 +29,7 @@ def _write(f, d):
 
 def start(name, limit_s, unstick='', log='', pid=None, work=None):
     t = time.time()
-    _write(path(name, work), dict(name=name, pid=pid or os.getpid(), boot_id=watchdog.boot_id(), started=t, last_progress=t, limit_s=limit_s,
+    _write(path(name, work), dict(name=name, pid=pid or os.getpid(), pstart=agents.pid_start(pid or os.getpid()), boot_id=watchdog.boot_id(), started=t, last_progress=t, limit_s=limit_s,
                                   unstick=unstick, log=str(pathlib.Path(log).resolve()) if log else ''))
 
 
@@ -57,13 +57,33 @@ def _stop(p):
         if sig == signal.SIGTERM: time.sleep(0.2)
 
 
+def _owner(name, work):
+    """-> the step file's pid when that process is still running, else None"""
+    try: d = json.loads(path(name, work).read_text()); return d['pid'] if d['boot_id'] == watchdog.boot_id() and watchdog.alive(d['pid']) and d.get('pstart') in (None, '', agents.pid_start(d['pid'])) else None
+    except (OSError, ValueError, KeyError): return None
+
+
+def book_keeping(fn, warned):
+    """the step file is only a report: a full disk or a file someone removed must never stop the work it reports on. One warning."""
+    try: fn()
+    except Exception as e:
+        if not warned: print(f'step_beat: the step file could not be written ({type(e).__name__}); the command goes on', flush=True)
+        warned.append(1)
+
+
 def watch(name, cmd, silence_s, total_s=0, unstick='', work=None):
     """run cmd once -> (exit code, '' or why it was stopped)"""
+    path(name, work)      # a bad name is refused before anything starts
+    if _owner(name, work): name = f'{name}.{os.getpid()}'      # another running step has this name: its file is not ours to overwrite or remove
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True, env=dict(os.environ, PYTHONUNBUFFERED='1'))
     old = {s: signal.signal(s, lambda n, _: sys.exit(128 + n)) for s in (signal.SIGTERM, signal.SIGHUP)}
-    t0 = heard = time.time(); beaten = 0; tail = b''; why = ''
+    t0 = heard = time.time(); beaten = 0; tail = b''; why = ''; warned = []
     try:
-        start(name, silence_s, unstick or f'look at it, then: kill -- -{p.pid}', pid=p.pid, work=work)
+        def report(): start(name, silence_s, unstick or f'look at it, then: kill -- -{p.pid}', pid=p.pid, work=work)
+        def alive_again():
+            if not path(name, work).exists(): report()      # removed by hand: it is still running
+            beat(name, work)
+        book_keeping(report, warned)
         while True:
             now = time.time()
             if now - heard > silence_s: why = f'SILENT for {silence_s} s'
@@ -75,12 +95,12 @@ def watch(name, cmd, silence_s, total_s=0, unstick='', work=None):
                     if p.poll() is not None: break
                     time.sleep(0.1); continue
                 sys.stdout.buffer.write(got); sys.stdout.flush(); tail = (tail + got)[-600:]; heard = time.time()
-                if heard - beaten >= 1: beat(name, work); beaten = heard
+                if heard - beaten >= 1: book_keeping(alive_again, warned); beaten = heard
             elif p.poll() is not None: break      # ended; something it left behind may still hold the pipe
     finally:
         if why or p.poll() is None: _stop(p)
         for s, h in old.items(): signal.signal(s, h)
-        done(name, work)      # ended, well or badly: not stalled
+        with contextlib.suppress(OSError): done(name, work)      # ended, well or badly: not stalled
     if why:
         last = tail.decode(errors='replace').replace('\r', '\n').strip().splitlines()
         return 124, f'{why} at: {last[-1][:200] if last else "(no output at all)"}'
