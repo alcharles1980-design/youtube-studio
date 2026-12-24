@@ -106,6 +106,7 @@ def progress():
     live = [(i, counted(f), n) for i, (f, n) in sorted(NOW['filming'].items())]
     text = 'progress %d s: %s' % (time.time() - t_start, NOW['stage'])
     if NOW['total']: text += '; %d/%d chunks, %d/%d frames' % (NOW['done'], NOW['total'], NOW['frames'] + sum(x[1] for x in live), NOW['all_frames'])
+    if NOW.get('failed'): text += '; %d FAILED' % NOW['failed']
     print(text + ''.join('; chunk %d %d/%d' % x for x in live), flush=True)
 def beat():
     every = float(os.environ.get('YS_PROGRESS_S', 25)); tick = threading.Event()
@@ -210,10 +211,12 @@ with cf.ThreadPoolExecutor(workers) as ex:
     while left:
         ready, _ = cf.wait(left, timeout=5, return_when=cf.FIRST_COMPLETED)
         for fut in ready:
-            c = left.pop(fut); NOW['filming'].pop(c['i'], None); NOW['done'] += 1; NOW['frames'] += c['n']
+            c = left.pop(fut); NOW['filming'].pop(c['i'], None)
             try: f, row = fut.result()
-            except Exception as e: failed.append(c['i']); print('chunk', c['i'], 'FAILED', str(e)[:200], flush=True); continue
-            done.append(row); pending.append(f); print('chunk', c['i'], row['frames'], 'of', c['n'], 'frames,', row['seconds'], 's', flush=True)
+            except Exception as e:      # not counted as filmed; the line says how it ended and which frames (the command itself is long and says nothing)
+                failed.append(c['i']); NOW['failed'] = len(failed); why = 'exit status %s' % e.returncode if isinstance(e, subprocess.CalledProcessError) else str(e)[:200]
+                print('chunk', c['i'], 'FAILED:', why, '; frames', c['a'], 'to', c['z'], flush=True); continue
+            NOW['done'] += 1; NOW['frames'] += c['n']; done.append(row); pending.append(f); print('chunk', c['i'], row['frames'], 'of', c['n'], 'frames,', row['seconds'], 's', flush=True)
         if any(str(f).endswith('.mp4') for f in pending) and (not left or time.time() - last >= GAP):
             commit(pending, 'chunks %s %d' % (TAG, K)); pending = []; last = time.time()
 film_seconds = round(time.time() - t_film, 1); stage('uploading the result')
@@ -596,21 +599,36 @@ def _write_estimates(work, rec):
     rec['est_rows'] = True; save_run(work, rec)
 
 
-def _continue_launch(api, work, rec, launch=True):
+def _as_now(plan, c):
+    """chunk `c` of an older record as the CURRENT page has it, or None when the page no longer holds it. A key says what a paragraph shows, not where it sits: a paragraph that got longer
+    moves every later one, so a kept key with its old frame numbers would film another paragraph's pictures under this key, with the right frame count."""
+    m = re.fullmatch(r'parity(\d+)x(\d+)s(\d+)', c['key'])      # parity's sample chunk has a key of its own: paragraph, frames, frames into it
+    if m:
+        i, frames, start = map(int, m.groups())
+        return dict(c, a=plan[i]['a'] + start, z=plan[i]['a'] + start + frames, n=frames) if i < len(plan) and start + frames <= plan[i]['n'] else None
+    same = [p for p in plan if p['key'] == c['key']]
+    return dict(min(same, key=lambda p: abs(p['i'] - c['i']))) if same else None
+
+
+def _continue_launch(api, work, rec, launch=True, timeout=None):
     """a record a crash left half launched (review 1 row 2). Before ANY launch: drop the chunks that are cached now, close what is no longer needed, check the budget again. -> 3 launching, 0 nothing left to film, 1 not launched (a waiting call), 2 refused"""
     api = throttled(api); tag = rec['tag']
     if not launch:
         print(f"run {tag} was left half launched by a crash; a call that only waits never launches. Call run (it re-checks the cache and the budget first) or abandon it: python3 pipeline/render/cloud_render.py abandon --run {tag} --work {work}"); return 1
-    _write_estimates(work, rec); changed = False
-    import chunks; now_in_page = {c['key'] for c in chunks.chunk_plan(pathlib.Path(work) / 'page.html')}
+    _write_estimates(work, rec)
+    import chunks; plan = chunks.chunk_plan(pathlib.Path(work) / 'page.html')
     for job in rec['jobs']:
-        if job.get('job_id') or job.get('launching') or job['terminal']: continue      # only a job that never began launching can shrink
-        keep = [c for c in job['chunks'] if not _cached(work, c) and (c['key'] in now_in_page or c['key'].startswith('parity'))]      # parity's sample chunk has a key of its own
-        if len(keep) != len(job['chunks']): job['chunks'] = keep; job['uploaded'] = False; changed = True; job['label'] = hashlib.sha1((rec['video'] + ''.join(c['key'] for c in keep)).encode()).hexdigest()[:12]      # the label follows the chunks the job will film (review 4 row 9)
+        if job.get('job_id') or job.get('launching') or job['terminal']: continue      # only a job that never began launching can change
+        # its frame numbers, its chunk list, its bundle and the jobspec all come from the page as it is NOW; the bundle goes up again, so that it and the frame numbers are of one page
+        keep = [now for c in job['chunks'] if not _cached(work, c) and (now := _as_now(plan, c))]
+        job['chunks'] = keep; job['uploaded'] = False; rec['spec_up'] = False
+        job['label'] = hashlib.sha1((rec['video'] + ''.join(c['key'] for c in keep)).encode()).hexdigest()[:12]      # the label follows the chunks the job will film (review 4 row 9)
+        if keep:      # a timeout saved under an older rule or older settings is raised to today's; never lowered
+            w = rec.get('workers', 1); new = timeouts(estimate([keep], rec['flavor'], rec['price'], w)[1], [keep], w)[0]; new = min(new, int(timeout)) if timeout else new
+            if new > rec['timeouts'][job['k']]: print(f"job {job['k']}: timeout raised from {rec['timeouts'][job['k']]} s to {new} s (the current rule; its ESTIMATE row names the old one)"); rec['timeouts'][job['k']] = new; rec['worst'] = round(sum(rec['timeouts']) / 60 * rec['price'] * ATTEMPTS, 4)
         if not keep:
             job['terminal'] = job['fetched'] = job['actual_written'] = True; job['stage'] = 'NOT_NEEDED'; job['chunk_status'] = {}
             cost_row(f"{tag}_{job['k']} ACTUAL (NOT_NEEDED: its chunks were filmed already or left the page, never launched) [{rec['video']}]", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
-    if changed: rec['spec_up'] = False
     if not any(not j.get('job_id') and not j['terminal'] for j in rec['jobs']) and not any(j.get('job_id') for j in rec['jobs']):
         rec['state'] = 'closed'; rec['closed_reason'] = 'nothing-to-film'; rec['closed_at'] = now_utc(); save_run(work, rec); print(f'run {tag}: every chunk is cached now; closed, nothing launched, nothing to pay'); return 0
     save_run(work, rec)
@@ -632,7 +650,7 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     api = throttled(api); video = pathlib.Path(video).resolve(); work = pathlib.Path(work).resolve(); rec = load_run(work)
     if is_open(rec):
         if rec.get('phase') != 'launching': print(f"REFUSED: run {rec['tag']} is still open: wait / fetch / status, or abandon it (python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}); nothing was launched"); return 2
-        return _continue_launch(api, work, rec, launch)
+        return _continue_launch(api, work, rec, launch, timeout)
     import fingerprint; _ok, _msg = fingerprint.encoder_state()
     if not _ok: print(f'REFUSED: {_msg}'); return 2      # cloud chunks are cached under the local key: it must mean the pinned encoder (review 6 row 2)
     pool = todo(video, work, paras)[1] if keep is None else [c for c in keep if not (work / 'chunks' / f"{c['key']}.mp4").exists()]
@@ -938,13 +956,24 @@ def launch_step(video, work, retry_cmd):
     return rc == 3
 
 
+@contextlib.contextmanager
+def jobs_out(work, launched, retry_cmd):
+    """around the work render_video does here while the cloud jobs run (the hook film): if it fails, the error says that paid jobs are out and what happens to them"""
+    try: yield
+    except (Exception, SystemExit, KeyboardInterrupt) as e:
+        if not launched: raise
+        traceback.print_exc()
+        sys.exit(f"RENDER: a step on this machine failed ({type(e).__name__}: {str(e)[:150]}) while the cloud film jobs of run {(load_run(work) or {}).get('tag')} are OUT. They finish or time out by themselves and their chunks stay on the hub. "
+                 f"Fix the cause and run the same command: it adopts that run and pays nothing twice: {retry_cmd}")
+
+
 def render_step(video, work, retry_cmd, launched=False):
     """the body chunks of a full render (render_video.py --path cloud). Returns only when every chunk is ok; anything else STOPS the render, names the chunks and gives the command that retries IN THE CLOUD
     (Albert, 22 Dec 2026: a cloud failure is fixed and the cloud is run again until it works). Nothing here films locally or suggests it."""
     n = _jobs_wanted()
     try:
         rc = run(video, work, n, None, 'cpu-upgrade', launch=not launched)      # launched: launch_step made the run; this call only waits and fetches it
-        busy = 0; held = rc != 4      # rc 4 = another cloud call (the CLI wait) holds the lock: sleep and ask again, not a stop. Until a call has had the lock, ask with launch=True (cloud review 1 row 10, review 2 row 6)
+        busy = 0; held = launched or rc != 4      # launched: the run exists, so no answer ever makes this call ask to launch. Otherwise rc 4 = another cloud call (the CLI wait) holds the lock: sleep and ask again, not a stop. Until a call has had the lock, ask with launch=True (cloud review 1 row 10, review 2 row 6)
         relaunched = False; why = ''
         while True:
             while rc in (3, 4):

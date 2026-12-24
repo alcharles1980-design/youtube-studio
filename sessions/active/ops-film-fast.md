@@ -6,7 +6,7 @@ Branch: ops/film-fast
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- fresh review of ops/film-fast (change request 154); after a PASS the mechanical part of builder rule 10.
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...

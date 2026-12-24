@@ -184,10 +184,117 @@ def test_a_refused_launch_stops_before_anything_else():
     assert not api.launched
 
 
+def move_later_paragraphs(w, by=1.0):
+    """paragraph 0 gets `by` seconds longer: every later paragraph keeps its chunk key and starts later"""
+    f = w / 'page.html'; t = f.read_text()
+    paras = json.loads(re.search(r'PARAS=(\[.*?\]), FACE', t).group(1)); beats = json.loads(re.search(r'BEATS=(\[.*?\]), PARAS', t).group(1))
+    for p in paras[1:]: p['t0'] += by
+    for b in beats: b['t0'] += by
+    total = float(re.search(r'TOTAL=([\d.]+)', t).group(1))
+    f.write_text('x const BEATS=%s, PARAS=%s, FACE={}, LOGO=""; window.TOTAL=%s; z' % (json.dumps(beats), json.dumps(paras), total + by))
+
+
+def half_launched(w, v, api, **kw):
+    """a run whose bundle upload failed (the hub answered 'too many requests'): a record, no job"""
+    def refused(*a, **k): raise KeyboardInterrupt
+    with Patched((C, 'ensure_uploaded', refused)):
+        try: quiet(lambda: T._start(w, v, api, **kw))
+        except KeyboardInterrupt: pass
+
+
+def sent_jobs(api):
+    spec = json.loads([b for p, b in api.uploads if p.endswith('jobspec.json')][-1]); return [c for j in spec['jobs'] for c in j]
+
+
+def test_a_continued_launch_films_the_frames_the_page_has_now():
+    """a paragraph before them grew: the kept chunks have the same keys and other frame numbers"""
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING'); half_launched(w, v, api, n=1)
+    move_later_paragraphs(w); now = {c['key']: (c['i'], c['a'], c['z'], c['n']) for c in C.todo(v, w)[1]}
+    assert {c['key'] for j in T._rec(w)['jobs'] for c in j['chunks']} & set(now), 'some keys did not change'
+    quiet(lambda: T._start(w, v, api, n=1))
+    for what, rows in (('the jobspec that was sent', sent_jobs(api)), ('the run record', [c for j in T._rec(w)['jobs'] for c in j['chunks']])):
+        assert rows and all((c['i'], c['a'], c['z'], c['n']) == now[c['key']] for c in rows), (what, rows, now)
+
+
+def test_a_bundle_sent_before_the_page_changed_is_sent_again_with_the_new_frames():
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING'); real = api.run_job
+    def dies(**k): raise KeyboardInterrupt
+    api.run_job = dies
+    try: quiet(lambda: T._start(w, v, api, n=2))
+    except KeyboardInterrupt: pass
+    api.run_job = real; assert T._rec(w)['jobs'][1]['uploaded'] and not T._rec(w)['jobs'][1]['launching']
+    move_later_paragraphs(w); before = len(api.uploads); job1 = [c['key'] for c in T._rec(w)['jobs'][1]['chunks']]
+    try: quiet(lambda: T._start(w, v, api, n=2))
+    except C.LaunchPending: pass
+    now = {c['key']: (c['a'], c['z']) for c in C.todo(v, w)[1]}; kept = T._rec(w)['jobs'][1]['chunks']; assert kept and all((c['a'], c['z']) == now[c['key']] for c in kept), (kept, job1)
+    sent = [p.rsplit('/', 1)[1] for p, b in api.uploads[before:]]; assert sent == ['jobspec.json', 'work_1.tar'], sent
+
+
+def test_a_continued_parity_run_keeps_its_sample_chunk_at_the_paragraph_s_place_now():
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING'); plan = C.todo(v, w)[0]
+    c = dict(plan[2], key='parity2x10s3', a=plan[2]['a'] + 3, z=plan[2]['a'] + 13, n=10); half_launched(w, v, api, n=1, keep=[c])
+    move_later_paragraphs(w); quiet(lambda: T._start(w, v, api, n=1)); a = C.todo(v, w)[0][2]['a']
+    assert [(x['key'], x['a'], x['z'], x['n']) for x in sent_jobs(api)] == [('parity2x10s3', a + 3, a + 13, 10)]
+
+
+def test_a_timeout_saved_under_an_older_rule_is_raised_when_the_launch_is_continued():
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING'); half_launched(w, v, api, n=1)
+    rec = T._rec(w); rec['timeouts'] = [600]; C.save_run(w, rec); quiet(lambda: T._start(w, v, api, n=1))
+    assert T._rec(w)['timeouts'] == [1800] and api.launched[-1]['timeout'] == 1800
+
+
+def test_a_render_that_launched_never_asks_to_launch_again_when_the_lock_was_busy():
+    ROWS.clear(); w, v = T.make_page(); api = FakeApi('RUNNING'); real = C.run; calls = []
+    def run(*a, **k):
+        calls.append(k.get('launch', True))
+        if len(calls) == 1:      # another terminal's `fetch` holds the lock; before it lets go it has closed the run with every chunk failed
+            api.stage = 'ERROR'
+            with Patched((C, 'fetch_job', lambda *x: (0, [], []))): C.wait_for(api, w, sleep=lambda s: None); C.fetch(api, w)
+            assert T._rec(w)['state'] == 'closed'
+            return 4
+        return real(*a, **k)
+    with Patched((C, '_api', lambda: api), (C, '_sleep', lambda s: None)):
+        assert quiet(lambda: C.launch_step(v, w, 'RETRY'))[0] is True; n = len(api.launched)
+        with Patched((C, 'run', run)):
+            try: quiet(lambda: C.render_step(v, w, 'RETRY', launched=True)); raise AssertionError('failed chunks passed')
+            except SystemExit as e: assert 'RETRY' in str(e)
+    assert len(api.launched) == n and not any(calls), (len(api.launched), n, calls)
+
+
+def test_chunks_still_missing_after_the_second_run_stop_instead_of_a_third():
+    calls = []
+    def run(*a, **k):
+        calls.append(1); assert len(calls) < 6, 'runs are launched again and again'; return 0
+    with Patched((C, 'run', run), (C, 'load_run', lambda w: dict(jobs=[])), (C, 'todo', lambda *a: ([], [dict(i=3, key='k')])), (C, 'failed_chunks', lambda *a: '3')):
+        try: quiet(lambda: C.render_step('v', 'w', 'RETRY', launched=True)); raise AssertionError('missing chunks passed')
+        except SystemExit as e: assert 'still missing after a second run' in str(e)
+    assert len(calls) == 2, calls
+
+
+def test_a_job_whose_films_fail_does_not_report_them_as_filmed():
+    j = H.Job([H.chunk(0), H.chunk(1)], workers=2); assert j.run(FAIL_AT='0,100') != 0, j.out
+    last = [l for l in j.out.splitlines() if l.startswith('progress ')][-1]; assert '0/2 chunks, 0/12 frames; 2 FAILED' in last, j.out
+    failed = [l for l in j.out.splitlines() if l.startswith('chunk ') and 'FAILED' in l]
+    assert len(failed) == 2 and all('exit status 9' in l and 'runpy' not in l for l in failed) and any('frames 0 to 6' in l for l in failed), failed
+
+
+def test_a_hook_film_that_fails_after_the_launch_says_that_jobs_are_out():
+    w, v = T.make_page(); api = FakeApi('RUNNING'); quiet(lambda: T._start(w, v, api, n=1))
+    for launched in (True, False):
+        try:
+            with contextlib.redirect_stderr(io.StringIO()), C.jobs_out(w, launched, 'RETRY-CMD'): raise subprocess.CalledProcessError(1, 'shoot.py')
+        except SystemExit as e: assert launched and T._rec(w)['tag'] in str(e) and 'are OUT' in str(e) and 'RETRY-CMD' in str(e) and 'adopts' in str(e), e
+        except subprocess.CalledProcessError: assert not launched
+        else: raise AssertionError('the failure was swallowed')
+    src = (T.ROOT / 'pipeline/render/engine/render_video.py').read_text()
+    assert re.search(r"with cloud_render\.jobs_out\(work, _launched, CLOUD_CMD\) if _path == 'cloud'.*\n\s+run\(film_py, HERE / 'shoot\.py', work / 'hook\.html'", src), 'the hook film is not inside it'
+
+
 if __name__ == '__main__':
     fails = []
     for n, f in list(globals().items()):
         if n.startswith('test_') and callable(f):
+            C._CALLS.clear()      # the hub's calls-a-minute count is per process: one test's calls must not make the next one wait
             try: f(); print('ok', n)
             except Exception as e: fails.append(f'{n}: {type(e).__name__}: {str(e)[:900]}')
     print('\n'.join(fails) if fails else 'cloud fast test: all good'); sys.exit(1 if fails else 0)
