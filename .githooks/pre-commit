@@ -10,7 +10,8 @@ STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
 # 1. Secrets in staged content, run BEFORE any early exit. The patterns live in .githooks/secret-patterns.txt, read only through
 # secret_patterns.sh, which fails CLOSED (a missing, empty or broken list blocks the commit). tests/ holds deliberate fake keys that the
 # tests build at run time; only the two files that must NAME key shapes are left out of the scan.
-git diff --cached -U0 -M -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' | grep -E '^\+' | secret_scan; RC=$?
+# --text --no-ext-diff --no-textconv --no-color and grep -a: a -diff attribute or a colour setting hides nothing; a failing git diff refuses (23 Dec 2026)
+git diff --cached -U0 -M --no-color --text --no-ext-diff --no-textconv -- . ':(exclude)tests/test_hooks.sh' ':(exclude)tests/test_machinery_secrets.py' ':(exclude).githooks/secret-patterns.txt' | LC_ALL=C grep -a -E '^\+' | secret_scan; PS=("${PIPESTATUS[@]}"); RC=${PS[2]}; [ "${PS[0]}" = 0 ] || RC=2
 case $RC in
   0) echo "pre-commit: secret-like string in staged changes. Use env/app_config (integrations/SECRETS.md)."; FAIL=1 ;;
   1) ;;

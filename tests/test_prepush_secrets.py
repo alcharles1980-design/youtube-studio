@@ -69,4 +69,16 @@ b = box()
 for n in ('s1', 's2'): b.g('switch', '-q', '-c', n, 'main'); b.put(n + '.py', 'x\n'); commit(b, n)
 b.g('switch', '-q', 'feat/x'); b.put('mine.py', 'm\n'); commit(b, 'mine'); b.g('merge', '-q', '--no-edit', 's1', 's2')
 refused('a merge of three or more cannot be read: refused', b, word='could not run'); b.close()
+# the commit hook reads the same way, and the weekly full-history scan reads merge commits
+def commit_refused(name, setup, word, **e):
+    b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commit'); (b.w / '.githooks/pre-commit').chmod(0o755)
+    setup(b); b.g('add', '-A'); r = sh(b.w, 'git', 'commit', '-qm', 'k', **e)
+    check(name, r.returncode != 0 and word in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
+commit_refused('pre-commit: a -diff attribute hides nothing', lambda b: (b.put('.gitattributes', '*.txt -diff\n'), b.put('k.txt', KEY + '\n')), 'secret')
+commit_refused('pre-commit: colour settings hide nothing', lambda b: (b.g('config', 'color.ui', 'always'), b.put('k.txt', KEY + '\n')), 'secret')
+b = box(); shutil.copy(ROOT / '.githooks/pre-commit', b.w / '.githooks/pre-commit'); b.put('k.txt', 'words\n'); b.g('add', '-A')
+(b.td / 'bin').mkdir(); (b.td / 'bin/git').write_text(f'#!/bin/sh\ncase " $* " in *" -U0 -M "*) exit 128 ;; esac\nexec {shutil.which("git")} "$@"\n'); (b.td / 'bin/git').chmod(0o755)
+r = sh(b.w, 'bash', '.githooks/pre-commit', PATH=f'{b.td}/bin:' + os.environ['PATH'])      # run directly: git puts its own folder first on PATH
+check('pre-commit: git diff failing refuses', r.returncode != 0 and 'could not run' in r.stdout + r.stderr, r.stdout + r.stderr); b.close()
+check('the weekly full-history scan reads merge commits', '--all --remerge-diff' in (ROOT / '.github/workflows/secret-scan.yml').read_text())
 print('\n'.join(fails) if fails else 'pre-push secret scan ok'); sys.exit(1 if fails else 0)
