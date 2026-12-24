@@ -34,6 +34,9 @@ PRICE = {'cpu-basic': 0.000167, 'cpu-upgrade': 0.0005}      # $ a minute (HfApi(
 FPS_MEASURED = {1: 4.8, 2: 8.3, 3: 12.5, 4: 19.3, 6: 16.1}      # [M] frames a second ONE cpu-upgrade job films, by chunks filmed at once (benchmark of 22 Dec 2026, job 6b2b36231ba84414f28bc559; single runs); SETUP_MIN: pip + apt + download [E]
 SETUP_MIN = 2.0
 SCHED_TIMEOUT = 300
+SLOWEST_FPS = 1.7      # [M] the slowest film PROCESS seen (1.68 frames a second, 23 Dec 2026). Planning uses FPS_MEASURED; a timeout must survive this one.
+SLOW_MARGIN = 1.25      # over that slowest rate: the next slow machine may be slower than the slowest seen
+TIMEOUT_FLOOR = 1800      # seconds, when ops/engine.json has no cloud_timeout_s
 ATTEMPTS = 2
 VCPUS = {'cpu-basic': 2, 'cpu-upgrade': 8}      # HfApi().list_jobs_hardware(), 22 Dec 2026; the job reads its own cgroup quota and takes the smaller
 
@@ -75,9 +78,25 @@ def throttled(api): return api if isinstance(api, Throttled) else Throttled(api)
 
 
 JOB_PY = r'''
-import concurrent.futures as cf, hashlib, json, os, pathlib, platform, random, re, subprocess, sys, tarfile, time
+import concurrent.futures as cf, hashlib, json, os, pathlib, platform, random, re, subprocess, sys, tarfile, threading, time
 def sh(cmd, **k): return subprocess.run(cmd, check=True, **k)
 t_start = time.time(); K = int(os.environ['JOBK']); TAG = os.environ['TAG']; REPO = os.environ['REPO']
+# a line at least every 30 s, whatever the job is doing (a silent paid job looks stalled): the stage, and frames done per chunk while filming
+NOW = dict(stage='setting up', filming={}, done=0, total=0, frames=0, all_frames=0)      # filming: paragraph -> (frame counter file, its frames)
+def counted(f):
+    try: return int(pathlib.Path(f).read_text())
+    except (OSError, ValueError): return 0
+def progress():
+    live = [(i, counted(f), n) for i, (f, n) in sorted(NOW['filming'].items())]
+    text = 'progress %d s: %s' % (time.time() - t_start, NOW['stage'])
+    if NOW['total']: text += '; %d/%d chunks, %d/%d frames' % (NOW['done'], NOW['total'], NOW['frames'] + sum(x[1] for x in live), NOW['all_frames'])
+    print(text + ''.join('; chunk %d %d/%d' % x for x in live), flush=True)
+def beat():
+    every = float(os.environ.get('YS_PROGRESS_S', 25)); tick = threading.Event()
+    while not tick.wait(every): progress()
+threading.Thread(target=beat, daemon=True).start()
+def stage(name): NOW['stage'] = name; progress()
+stage('installing python packages')
 sh([sys.executable, '-m', 'pip', 'install', '-q', 'playwright==1.66.1', 'pillow', 'numpy', 'huggingface_hub'], stdout=subprocess.DEVNULL)
 from huggingface_hub import HfApi, hf_hub_download, CommitOperationAdd
 api = HfApi()
@@ -89,6 +108,7 @@ def retry(what, fn, tries=8):
             if a == tries - 1: raise
             print('retry', what, a + 1, type(e).__name__, str(e)[:200], flush=True); time.sleep(gap + random.random() * gap); gap = min(120, gap * 2)
 w = pathlib.Path(os.environ.get('YS_JOB_DIR', '/w')); w.mkdir(exist_ok=True)
+stage('downloading the bundle')
 for f in ('work_%d.tar' % K, 'jobspec.json'): retry(f, lambda: hf_hub_download(REPO, 'cloud/%s/%s' % (TAG, f), repo_type='dataset', local_dir=str(w)))
 sh(['tar', 'xf', str(w / ('cloud/%s/work_%d.tar' % (TAG, K))), '-C', str(w)])
 spec = json.load(open(w / ('cloud/%s/jobspec.json' % TAG))); pins = spec['pins']; out = w / 'out'; out.mkdir(exist_ok=True); work = w / 'work'
@@ -102,12 +122,14 @@ def stop(why):
     (out / 'stop.json').write_text(json.dumps(dict(reason=why))); print('STOPPED BEFORE FILMING:', why, flush=True); commit([out / 'stop.json'], 'stop %s %d' % (TAG, K)); sys.exit(3)
 # ffmpeg is installed at the pinned version and checked BEFORE any filming: another build gives other bytes and every chunk would be thrown away after it was paid for
 pathlib.Path(os.environ.get('YS_APT_DIR', '/etc/apt/preferences.d')).joinpath('ys-ffmpeg').write_text(spec['apt_preferences'])
+stage('installing ffmpeg')
 for a in range(3):      # a mirror fault (hash mismatch, timeout) usually passes
     r = subprocess.run('(apt-get update -qq && apt-get install -y -qq --allow-downgrades ffmpeg=%s) 2>&1' % pins['apt'], shell=True, capture_output=True, text=True)
     if not r.returncode: break
     print('retry apt', a + 1, r.stdout[-200:], flush=True)
     if a < 2: time.sleep(15 * (a + 1))
 if r.returncode: stop('__APT_FAILED__ ffmpeg %s after 3 tries (a mirror fault, or that version has left the package index): %s' % (pins['apt'], r.stdout[-400:]))
+stage('checking the encoder and browser')
 def v(cmd): return subprocess.run(cmd, capture_output=True, text=True).stdout.strip().split('\n')[0]
 ffline = v(['ffmpeg', '-version']); fftok = ffline.split()[2] if len(ffline.split()) > 2 else ffline
 x = re.search(rb'x264 - core (\d+) (r\d+)', subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:d=0.1', '-frames:v', '1', '-c:v', 'libx264', '-f', 'h264', '-'], capture_output=True).stdout)
@@ -141,25 +163,42 @@ def listed():
         raise
 there = retry('list', listed)      # a second attempt of this job films only what the first did not upload
 def frames(f): return int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip() or 0)
+# shoot.py is NOT changed (its hash is part of every chunk key): it runs as it is, inside a few lines that count the screenshots it takes, for the progress line
+COUNTING = """
+import os, runpy, sys
+count_file = sys.argv[1]; sys.argv = sys.argv[2:]
+try:
+    from playwright.async_api import Page
+    shot = Page.screenshot; taken = [0]
+    async def counting(self, *a, **k):
+        picture = await shot(self, *a, **k); taken[0] += 1
+        if taken[0] % 10 == 0:
+            with open(count_file, 'w') as f: f.write(str(taken[0]))
+        return picture
+    Page.screenshot = counting
+except ImportError: print('no frame counts: playwright.async_api cannot be imported', flush=True)
+runpy.run_path(sys.argv[0], run_name='__main__')
+"""
 def film(c):
-    f = out / (c['key'] + '.mp4'); t0 = time.time()
-    sh([sys.executable, str(work / 'shoot.py'), str(work / 'page.html'), str(f), '--range', str(c['a']), str(c['z'])], cwd=str(work))
+    f = out / (c['key'] + '.mp4'); t0 = time.time(); count_file = out / (c['key'] + '.frames'); NOW['filming'][c['i']] = (count_file, c['n'])
+    sh([sys.executable, '-c', COUNTING, str(count_file), str(work / 'shoot.py'), str(work / 'page.html'), str(f), '--range', str(c['a']), str(c['z'])], cwd=str(work))
     return f, dict(key=c['key'], i=c['i'], frames=frames(f), expected=c['n'], seconds=round(time.time() - t0, 1))
 todo = sorted((c for c in spec['jobs'][K] if c['key'] + '.mp4' not in there), key=lambda c: -c['n'])      # longest first
 GAP = float(os.environ.get('YS_COMMIT_GAP', 45))      # finished chunks are committed at once, or with the next ones when the last commit is under GAP seconds old (the hub limits commits an hour)
 done = []; failed = []; pending = [out / 'env.json']; last = 0.0; t_film = time.time()
+NOW.update(total=len(todo), all_frames=sum(c['n'] for c in todo)); stage('filming %d chunks, %d at once' % (len(todo), workers))
 with cf.ThreadPoolExecutor(workers) as ex:
     left = {ex.submit(film, c): c for c in todo}
     while left:
         ready, _ = cf.wait(left, timeout=5, return_when=cf.FIRST_COMPLETED)
         for fut in ready:
-            c = left.pop(fut)
+            c = left.pop(fut); NOW['filming'].pop(c['i'], None); NOW['done'] += 1; NOW['frames'] += c['n']
             try: f, row = fut.result()
             except Exception as e: failed.append(c['i']); print('chunk', c['i'], 'FAILED', str(e)[:200], flush=True); continue
             done.append(row); pending.append(f); print('chunk', c['i'], row['frames'], 'of', c['n'], 'frames,', row['seconds'], 's', flush=True)
         if any(str(f).endswith('.mp4') for f in pending) and (not left or time.time() - last >= GAP):
             commit(pending, 'chunks %s %d' % (TAG, K)); pending = []; last = time.time()
-film_seconds = round(time.time() - t_film, 1)
+film_seconds = round(time.time() - t_film, 1); stage('uploading the result')
 (out / 'result.json').write_text(json.dumps(dict(tag=TAG, k=K, chunks=done, failed=failed, workers=workers, cpus=cpus, film_seconds=film_seconds, seconds=round(time.time() - t_start, 1)), indent=1))
 commit(pending + [out / 'result.json'], 'result %s %d' % (TAG, K))
 print('UPLOADED', K, flush=True)
@@ -250,9 +289,18 @@ def estimate(jobs, flavor='cpu-upgrade', price=None, workers=None):
     return round(sum(m * price for m in mins), 4), mins, basis
 
 
-def timeouts(mins):
-    """per-job timeout = 1.5 x the estimate + 5 minutes, in seconds, never under 600"""
-    return [max(600, int((m * 1.5 + 5) * 60)) for m in mins]
+def slow_seconds(job, workers):
+    """one job at the slowest measured rate: its longest chunk in one process, or all its frames over `workers` processes, whichever is longer; plus setup"""
+    frames = [c['n'] for c in job]
+    if not frames: return 0
+    return SETUP_MIN * 60 + max(max(frames), sum(frames) / min(workers, len(frames))) / SLOWEST_FPS * SLOW_MARGIN
+
+
+def timeouts(mins, jobs=None, workers=1):
+    """per-job timeout in seconds: the largest of the floor (ops/engine.json cloud_timeout_s), 1.5 x the estimate + 5 minutes, and (with the jobs' chunks) the job at the slowest measured rate"""
+    floor = int(settings().get('cloud_timeout_s', TIMEOUT_FLOOR))
+    slow = [slow_seconds(j, workers) for j in jobs] if jobs is not None else [0] * len(mins)
+    return [max(floor, int((m * 1.5 + 5) * 60), math.ceil(t)) for m, t in zip(mins, slow)]
 
 
 def settings():
@@ -408,7 +456,7 @@ def fetch_job(api, tag, k, work, jobs):
             if have == c['n']:
                 with decode_lock(f"cloud fetch decode {c['key']}"): why = media_safe.decode_problem(f)      # the right count can still hide damaged frames
             else: why = f"{have} frames, expected {c['n']}"
-            if not why: os.replace(f, final); media_safe.stamp(final); ok += 1; continue      # stamped: chunks.usable does not decode it a second time
+            if not why: os.replace(f, final); media_safe.stamp(final); ok += 1; print(f"job {k}: chunk {c['i']} downloaded and checked ({have} frames; {ok} of {len(jobs[k])})", flush=True); continue      # stamped: chunks.usable does not decode it a second time
             f.unlink(missing_ok=True)
         else: why = f"0 frames, expected {c['n']}"
         bad.append(f"chunk {c['i']}: {why}: not cached"); bad_keys.append(c['key'])
@@ -465,32 +513,39 @@ class LaunchRefused(RuntimeError): pass      # the hub refused to create the job
 def _spec(rec): return [j['chunks'] for j in rec['jobs']]
 
 
-def ensure_uploaded(api, work, rec, k):
-    """the jobspec and job k's bundle are on the hub BEFORE job k is launched"""
-    api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True); tag = rec['tag']
+def ensure_uploaded(api, work, rec, ks):
+    """the jobspec and the bundles of jobs `ks` are on the hub BEFORE any of them is launched: ONE commit, whose files the hub client sends side by side (23 Dec 2026; it was one upload after another)"""
+    from huggingface_hub import CommitOperationAdd
+    todo_jobs = [rec['jobs'][k] for k in ks if not rec['jobs'][k].get('uploaded')]
+    if rec.get('spec_up') and not todo_jobs: return
+    import shutil; tag = rec['tag']; t0 = _clock(); ops = []; sizes = []
+    api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True)
     if not rec.get('spec_up'):
-        api.upload_file(path_or_fileobj=json.dumps({'jobs': _spec(rec), 'commit': git('rev-parse', '--short', 'HEAD'), 'pins': job_pins(), 'apt_preferences': apt_preferences(), 'workers': rec.get('workers', 1), 'vcpus': VCPUS.get(rec['flavor'], 2)}).encode(), path_in_repo=f'cloud/{tag}/jobspec.json', repo_id=REPO, repo_type='dataset')
-        rec['spec_up'] = True; save_run(work, rec)
-    job = rec['jobs'][k]
-    if not job.get('uploaded'):
-        import shutil; tmp = pathlib.Path(tempfile.mkdtemp())
-        try:
-            t = bundle(work, job['chunks'], tmp / f'work_{k}.tar'); mb = t.stat().st_size / 1e6
-            api.upload_file(path_or_fileobj=str(t), path_in_repo=f'cloud/{tag}/work_{k}.tar', repo_id=REPO, repo_type='dataset')
-        finally: shutil.rmtree(tmp, ignore_errors=True)      # also when the upload fails (review 2 row 8)
-        job['uploaded'] = True; save_run(work, rec); print(f"job {k}: sent {mb:.1f} MB for {len(job['chunks'])} chunks")
+        ops.append(CommitOperationAdd(path_in_repo=f'cloud/{tag}/jobspec.json', path_or_fileobj=json.dumps({'jobs': _spec(rec), 'commit': git('rev-parse', '--short', 'HEAD'), 'pins': job_pins(), 'apt_preferences': apt_preferences(), 'workers': rec.get('workers', 1), 'vcpus': VCPUS.get(rec['flavor'], 2)}).encode()))
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    try:
+        for job in todo_jobs:
+            k = job['k']; t = bundle(work, job['chunks'], tmp / f'work_{k}.tar'); sizes.append(f"job {k}: {t.stat().st_size / 1e6:.1f} MB for {len(job['chunks'])} chunks")
+            ops.append(CommitOperationAdd(path_in_repo=f'cloud/{tag}/work_{k}.tar', path_or_fileobj=str(t)))
+        print(f'sending {len(todo_jobs)} bundle(s) side by side', flush=True)
+        api.create_commit(repo_id=REPO, repo_type='dataset', commit_message=f'cloud film bundles {tag}', operations=ops)
+    finally: shutil.rmtree(tmp, ignore_errors=True)      # also when the upload fails (review 2 row 8)
+    rec['spec_up'] = True
+    for job in todo_jobs: job['uploaded'] = True
+    save_run(work, rec); print('\n'.join(sizes + [f'bundles sent in {_clock() - t0:.0f} s']), flush=True)
 
 
 def launch_jobs(api, work, rec):
     """THE ONLY PLACE A JOB IS CREATED. For each job: adopt the one that carries the run's label (ys_run) and its k, else upload and create it. A 'launching' mark that finds no job stops everything: a job may exist that the list does not show yet, so a human looks (status) and abandons if none."""
     from huggingface_hub import get_token
     have = {j.labels.get('k'): j for j in api.list_jobs(labels={'ys_run': rec['tag']})}
+    need = [k for k, job in enumerate(rec['jobs']) if not (job.get('job_id') or job['terminal'] or job.get('launching') or str(k) in have)]
+    if need and not paidjob.off_reason(): ensure_uploaded(api, work, rec, need)      # every bundle first, side by side; then the jobs are created one by one
     for k, job in enumerate(rec['jobs']):
         if job.get('job_id') or job['terminal']: continue      # a job that was never needed is not launched
         if str(k) in have: job['job_id'] = have[str(k)].id; job['stage'] = stage_of(have[str(k)]); save_run(work, rec); print(f'job {k}: adopted {job["job_id"]}'); continue
         if paidjob.off_reason(): raise LaunchRefused(f"{paidjob.off_reason()}; job {k} of run {rec['tag']} was not uploaded or launched")
         if job.get('launching'): raise LaunchPending(f"job {k} of run {rec['tag']} was being launched and no job with its label is listed: it may exist. Look: python3 pipeline/render/cloud_render.py status --work {work}; if none exists: python3 pipeline/render/cloud_render.py abandon --run {rec['tag']} --work {work}")
-        ensure_uploaded(api, work, rec, k)
         job['launching'] = time.time(); save_run(work, rec)      # BEFORE run_job
         try:
             j = api.run_job(image=IMAGE, command=['python', '-c', JOB_PY], flavor=rec['flavor'], env={'REPO': REPO, 'TAG': rec['tag'], 'JOBK': str(k)}, secrets={'HF_TOKEN': get_token()},
@@ -503,7 +558,7 @@ def launch_jobs(api, work, rec):
             cost_row(f"{rec['tag']}_{k} ACTUAL (NEVER_LAUNCHED, $0: the hub refused the job at creation) [{rec['video']}]", actual=0, branch=rec.get('branch'), tooling=rec.get('tooling', False))
             if not any(x.get('job_id') for x in rec['jobs']): rec['state'] = 'closed'; rec['closed_reason'] = 'refused'; rec['closed_at'] = now_utc()
             save_run(work, rec); raise LaunchRefused(f"the hub refused to create job {k} of run {rec['tag']} ({type(e).__name__}); no job exists and $0 was charged. {str(e)[:300]}")
-        job['job_id'] = j.id; job['stage'] = 'SCHEDULING'; job['launched_at'] = now_utc(); save_run(work, rec); print('launched', k, j.id)
+        job['job_id'] = j.id; job['stage'] = 'SCHEDULING'; job['launched_at'] = now_utc(); save_run(work, rec); print(f"launched {k} {j.id} (timeout {rec['timeouts'][k]} s)", flush=True)
     rec['phase'] = 'running'; save_run(work, rec)
 
 
@@ -513,7 +568,7 @@ def _cached(work, c): return (pathlib.Path(work) / 'chunks' / f"{c['key']}.mp4")
 def _write_estimates(work, rec):
     if rec.get('est_rows'): return
     n = len(rec['jobs'])
-    for j in rec['jobs']: cost_row(f"{rec['tag']}_{j['k']} ESTIMATE (cloud render, {len(j['chunks'])} chunks, {rec['flavor']}) [{rec['video']}]", est=round(rec['estimate'] / n, 4), branch=rec['branch'], tooling=rec.get('tooling', False))
+    for j in rec['jobs']: cost_row(f"{rec['tag']}_{j['k']} ESTIMATE (cloud render, {len(j['chunks'])} chunks, {rec['flavor']}, timeout {rec['timeouts'][j['k']]} s, worst ${_worst_of(rec, j):.3f}) [{rec['video']}]", est=round(rec['estimate'] / n, 4), branch=rec['branch'], tooling=rec.get('tooling', False))
     rec['est_rows'] = True; save_run(work, rec)
 
 
@@ -560,7 +615,7 @@ def start(api, video, work, n, flavor, timeout=None, tooling=False, keep=None, p
     if blocked:
         print(f"{len(blocked)} chunk(s) failed twice in the cloud for the same reason and are not sent again (chunks {sorted(c['i'] for c in pool if c['key'] in blocked)}); to try again after fixing the cause, delete {work}/cloud_failures.json")
     if not film: return 1 if blocked else 0
-    n = min(n, int(settings().get('cloud_jobs_max', 8))); jobs = split(film, n); price = price_of(flavor, api); workers = workers_per_job(flavor); est, mins, basis = estimate(jobs, flavor, price, workers); tos = timeouts(mins)
+    n = min(n, int(settings().get('cloud_jobs_max', 8))); jobs = split(film, n); price = price_of(flavor, api); workers = workers_per_job(flavor); est, mins, basis = estimate(jobs, flavor, price, workers); tos = timeouts(mins, jobs, workers)
     if timeout: tos = [min(t, int(timeout)) for t in tos]
     worst = round(sum(t / 60 * price for t in tos) * ATTEMPTS, 4)
     print(f'{len(film)} chunks over {len(jobs)} job(s); basis {basis}')
@@ -599,9 +654,15 @@ def wait_for(api, work, seconds=540, first=10, cap=60, sleep=None, clock=None):
     if not is_open(rec): return True      # no record (or a closed one): nothing to wait for (review 1 row 8)
     while True:
         _poll_once(api, rec); save_run(work, rec)
+        print(status_line(rec), flush=True)      # one line a poll, at most `cap` seconds apart (a silent client looks stalled)
         if all(j['terminal'] for j in rec['jobs']): return True
         if clock() - t0 + gap > seconds: return False
         sleep(gap); gap = min(cap, gap * 2)
+
+
+def status_line(rec):
+    mins = (datetime.datetime.now(datetime.timezone.utc) - _launched_at(rec)).total_seconds() / 60
+    return f"cloud film {rec['tag']}: {mins:.0f} min since launch; " + ', '.join(f"job {j['k']} {j['stage']} ({len(j['chunks'])} chunks)" for j in rec['jobs'])
 
 
 def _actual(api, work, rec, job):
@@ -834,12 +895,30 @@ def failed_chunks(video, work):
     except Exception as e: return f'unknown (the list could not be read: {type(e).__name__})'
 
 
-def render_step(video, work, retry_cmd):
+def _jobs_wanted(): return int(os.environ.get('YS_CLOUD_JOBS', 4))
+
+
+def _stopped(video, work, why, retry_cmd):
+    sys.exit(f'RENDER: the cloud step stopped ({why}). Chunks not filmed (paragraph numbers): {failed_chunks(video, work)}. Fix the cause (the lines above say what), then retry in the cloud: {retry_cmd}   '
+             f'(an open run is continued, never launched twice; look at it: python3 pipeline/render/cloud_render.py status --work {work})')
+
+
+def launch_step(video, work, retry_cmd):
+    """create the cloud jobs and return at once, so the caller can film the hook here while they run; render_step then waits for the SAME run.
+    -> True when a run is out (render_step must only continue it). A refusal or a failed launch stops the render here."""
+    try: rc = run(video, work, _jobs_wanted(), None, 'cpu-upgrade', wait=False); why = f'exit {rc}' if rc in (1, 2) else ''
+    except (Exception, SystemExit) as e:
+        traceback.print_exc(); why = f'{type(e).__name__}: {str(e)[:200]}'
+    if why: _stopped(video, work, why, retry_cmd)
+    return rc == 3
+
+
+def render_step(video, work, retry_cmd, launched=False):
     """the body chunks of a full render (render_video.py --path cloud). Returns only when every chunk is ok; anything else STOPS the render, names the chunks and gives the command that retries IN THE CLOUD
     (Albert, 22 Dec 2026: a cloud failure is fixed and the cloud is run again until it works). Nothing here films locally or suggests it."""
-    n = int(os.environ.get('YS_CLOUD_JOBS', 4))
+    n = _jobs_wanted()
     try:
-        rc = run(video, work, n, None, 'cpu-upgrade')
+        rc = run(video, work, n, None, 'cpu-upgrade', launch=not launched)      # launched: launch_step made the run; this call only waits and fetches it
         busy = 0; held = rc != 4      # rc 4 = another cloud call (the CLI wait) holds the lock: sleep and ask again, not a stop. Until a call has had the lock, ask with launch=True (cloud review 1 row 10, review 2 row 6)
         while rc in (3, 4):
             if rc == 4:
@@ -851,8 +930,7 @@ def render_step(video, work, retry_cmd):
         why = f'exit {rc}' if rc else ''
     except (Exception, SystemExit) as e:      # a crash in the cloud step still ends with the chunks and the retry command
         traceback.print_exc(); why = f'{type(e).__name__}: {str(e)[:200]}'
-    if why: sys.exit(f'RENDER: the cloud step stopped ({why}). Chunks not filmed (paragraph numbers): {failed_chunks(video, work)}. Fix the cause (the lines above say what), then retry in the cloud: {retry_cmd}   '
-                     f'(an open run is continued, never launched twice; look at it: python3 pipeline/render/cloud_render.py status --work {work})')
+    if why: _stopped(video, work, why, retry_cmd)
 
 
 def smoke(tooling=False, api=None):
@@ -943,7 +1021,7 @@ if __name__ == '__main__':
         if a[0] == 'plan':
             plan, keep = todo(a[1], a[2], paras); jobs = split(keep, n); est, mins, basis = estimate(jobs, fl)
             for k, j in enumerate(jobs): print(f'job {k}: chunks {[c["i"] for c in j]} ({sum(c["n"] for c in j)} frames)')
-            print(f'{len(keep)} of {len(plan)} chunks to film; estimate ${est} ({basis}); worst case ${round(sum(t / 60 * PRICE[fl] for t in timeouts(mins)) * ATTEMPTS, 4)} (all {ATTEMPTS} attempts)')
+            print(f'{len(keep)} of {len(plan)} chunks to film; estimate ${est} ({basis}); worst case ${round(sum(t / 60 * PRICE[fl] for t in timeouts(mins, jobs, workers_per_job(fl))) * ATTEMPTS, 4)} (all {ATTEMPTS} attempts)')
         else: sys.exit(run(a[1], a[2], n, paras, fl, flag('--timeout'), tooling))
     elif a[0] in ('status', 'wait', 'fetch', 'abandon'):
         work = flag('--work', '.')

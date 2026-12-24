@@ -65,3 +65,8 @@ Measured after both fixes: SpaceX chunks 0, 4, 10, 11, 12, 16, 20 and 27 (2,378 
 - `cloud_render.py parity` now compares the whole paragraph (it used to take the first 30 frames, which passed while later frames differed).
 - Chunk files are larger: on those 8 chunks about 118 KB a frame, so roughly 3.5 GB for a SpaceX body against about 2.6 GB before.
 - `shoot.py` is part of every chunk key and hook key, so the next render of any video films them again.
+
+## Film jobs: timeout, progress, order (23 Dec 2026)
+- A job's timeout is the largest of: `cloud_timeout_s` in `ops/engine.json` (30 min), 1.5 x the estimate + 5 min, and its chunks at 1.7 frames a second (the slowest film process seen) with a quarter on top. It is printed at launch and in the job's ESTIMATE row, with the worst case.
+- Each job prints a `progress` line at least every 30 s (stage, chunks, frames per chunk); the waiting client prints a `cloud film` status line at every poll, at most a minute apart.
+- The bundles go up in one commit (side by side). The jobs are launched first; the hook is filmed here while they run.

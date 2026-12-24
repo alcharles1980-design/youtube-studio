@@ -68,7 +68,7 @@ class CountingApi(HubApi):
     LOG = []
     def __init__(s, stage='RUNNING'):
         super().__init__(stage)
-        for n in ('create_repo', 'upload_file', 'run_job', 'list_jobs', 'inspect_job', 'cancel_job', 'list_jobs_hardware'):
+        for n in ('create_repo', 'create_commit', 'run_job', 'list_jobs', 'inspect_job', 'cancel_job', 'list_jobs_hardware'):
             f = getattr(s, n); setattr(s, n, (lambda f, n: lambda *a, **k: (CountingApi.LOG.append(T.VT[0]), f(*a, **k))[1])(f, n))
 
 

@@ -162,6 +162,9 @@ if _path == 'cloud':      # asked before any filming: the tail job runs the code
     sys.path.insert(0, str(HERE.parent)); import cloud_tail
     try: COMMIT = cloud_tail.pushed_head()
     except cloud_tail.NotReady as e: sys.exit(f'RENDER: cloud render refused: {e} Nothing was launched or filmed. Then: {CLOUD_CMD}')
+if _path == 'cloud':      # the cloud jobs are created BEFORE the hook is filmed here, so both run at once (cloud_tail above already put pipeline/render on sys.path)
+    import cloud_render
+    _launched = cloud_render.launch_step(video, work, CLOUD_CMD)
 if not ((work / 'hook_v.mp4').exists() and CHUNKED and hk.exists() and hk.read_bytes() == hook_html):
     run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if _path == 'cloud':
@@ -169,7 +172,7 @@ if _path == 'cloud':
     # then joins, encodes and checks on one more job (cloud_tail.py). A cloud failure STOPS the render with the cloud retry command: it never falls back by itself.
     sys.path.insert(0, str(HERE.parent)); import cloud_render
     heavylock.release(_heavy)      # the cloud waits can last an hour and use nothing here: other heavy work goes on (each launch and each decode take the lock themselves)
-    cloud_render.render_step(video, work, CLOUD_CMD)      # returns only when every chunk is ok
+    cloud_render.render_step(video, work, CLOUD_CMD, launched=_launched)      # returns only when every chunk is ok
 elif CHUNKED:
     run(py, HERE / 'chunks.py', 'render', video, work)
     (work / 'parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{work}/body_v.mp4'\n")
