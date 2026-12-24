@@ -1,11 +1,11 @@
 """pipeline/cloud_checks.py (heavy checks on a Hugging Face CPU job) and pipeline/cloudjobs/run_check.py (the program in the job). FAKE HUB ONLY: the tool runs as its real command
 line in a scratch git repo with its own origin, with a stand-in `huggingface_hub` first on the path (its jobs live in a JSON file). Nothing is launched and nothing is spent.
 Run: python3 tests/test_cloud_checks.py"""
-import atexit, contextlib, csv, importlib.util, io, json, os, pathlib, shutil, subprocess, sys, tempfile, types
+import atexit, contextlib, csv, importlib.util, io, json, os, pathlib, shutil, subprocess, sys, tempfile, time, types
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 FAKE = r'''
-import contextlib, io, json, os, pathlib, types
+import contextlib, io, json, os, pathlib, time, types
 D = pathlib.Path(os.environ['FAKE_HUB'])
 def _load(n, d):
     f = D / n
@@ -14,26 +14,37 @@ def _save(n, v): (D / n).write_text(json.dumps(v))
 def _word(n, d): return (D / n).read_text().strip() if (D / n).exists() else d
 class EntryNotFoundError(Exception): pass
 def get_token(): return 'fake-secret-token'
+class RepositoryNotFoundError(Exception): response = types.SimpleNamespace(status_code=404)
+def _hang(n):
+    if _word('hang', '') == n: time.sleep(20)
 def _job(j): return types.SimpleNamespace(id=j['id'], labels={k: v for k, v in j['labels'].items() if not (k == 'ys_nonce' and _word('old', ''))}, status=types.SimpleNamespace(stage=_word('stage', 'COMPLETED')), durations=types.SimpleNamespace(running_secs=600), started_at=None, finished_at=None)
 class HfApi:
     def __init__(self, **k): pass
-    def create_repo(self, *a, **k): pass
+    def create_repo(self, *a, **k): _hang('create_repo'); _save('repos.json', _load('repos.json', 0) + 1)
     def run_job(self, **k):
-        jobs = _load('jobs.json', []); j = dict(id='%024x' % (len(jobs) + 1), labels=k['labels'], image=k['image'], command=k['command'], env=k['env'], secrets=k['secrets'], timeout=k['timeout'], flavor=k['flavor']); jobs.append(j); _save('jobs.json', jobs)
+        _hang('run_job'); jobs = _load('jobs.json', []); j = dict(id='%024x' % (len(jobs) + 1), labels=k['labels'], image=k['image'], command=k['command'], env=k['env'], secrets=k['secrets'], timeout=k['timeout'], flavor=k['flavor']); jobs.append(j); _save('jobs.json', jobs)
         if os.environ.get('FAKE_CRASH'): os._exit(9)                                   # the process dies after the hub made the job, before the record got its id
         return _job(j)
-    def list_jobs(self, labels=None, **k): return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
+    def list_jobs(self, labels=None, **k): _hang('list_jobs'); return [_job(j) for j in _load('jobs.json', []) if all(j['labels'].get(a) == b for a, b in (labels or {}).items())]
     def inspect_job(self, *, job_id):
-        if _word('inspect', '') == 'down': raise OSError('hub down')
+        n = _load('inspects.json', 0) + 1; _save('inspects.json', n); w = _word('inspect', '')
+        if w == 'down': raise OSError('hub down')
+        if w == 'hang%d' % n: time.sleep(600)
+        if w == '404at%d' % n: e = OSError('job not found'); e.response = types.SimpleNamespace(status_code=404); raise e
+        if w == 'text404at%d' % n: raise OSError('timed out: /api/jobs/me/65a404b0')      # a job id may hold "404"
         for j in _load('jobs.json', []):
-            if j['id'] == job_id: return _job(j)
-        raise KeyError('404')
+            if j['id'] == job_id:
+                job = _job(j)
+                if w == 'nolabels': job.labels = None
+                return job
+        e = OSError('job not found'); e.response = types.SimpleNamespace(status_code=404); raise e      # as the real hub: an HTTP error with a status
     def fetch_job_logs(self, *, job_id, tail=None):
         """the log of a job: what the REAL emit() of the program sent with this job prints for the planted result, then damaged as asked"""
         j = next(j for j in _load('jobs.json', []) if j['id'] == job_id); s = json.loads(j['env']['SPEC'])
         kind, damage = _word('result', 'pass'), _word('damage', '')
         calls = _load('fetches.json', 0) + 1; _save('fetches.json', calls)
         if kind == 'down' or damage == 'fetch': raise OSError('network down')
+        if damage == 'hang': time.sleep(600)
         if kind == 'none' or 'nonce' not in s: return ['the container ran out of memory']
         ns = {'__name__': 'in_job'}; exec(compile(j['command'][3], 'run_check', 'exec'), ns)
         res = _result(kind, s)
@@ -50,10 +61,14 @@ class HfApi:
         if damage == 'order': block[1], block[2] = block[2], block[1]
         if damage == 'cut': del block[2]
         if damage == 'nonce': block = [l.replace(s['nonce'], 'f' * 16) for l in block]
+        if damage == 'between': block[1:1] = ['Setting up tzdata ...', '']      # other output lands inside the block
         lines = ['$ python3 tests/test_a.py', 'a', *block, 'RESULT PRINTED']
+        if damage == 'replay': lines = lines[:2] + block[:2] + lines      # an earlier, cut copy (its first payload line too) of the block before the whole one
+        if damage == 'tailonly' and not tail: lines = lines[:2]      # the whole log does not come back; its last lines do
         if damage == 'flaky' and calls == 1: lines = lines[:3]
         return lines[-tail:] if tail else lines
     def list_jobs_hardware(self):
+        _hang('hardware')
         v = _word('price', '')
         if not v: raise OSError('price list not reachable')
         return [types.SimpleNamespace(name='cpu-upgrade', unit_cost_usd=float(v), unit_label='minute')]
@@ -72,8 +87,9 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     _save('downloads.json', _load('downloads.json', 0) + 1)
     kind = _word('result', 'pass')
     if kind == 'down': raise OSError('network down')
+    if kind == 'norepo': raise RepositoryNotFoundError('404 repository not found')
     d, name = path.rsplit('/', 1); jobs = [j for j in _load('jobs.json', []) if json.loads(j['env']['SPEC'])['dir'] == d]
-    if kind == 'none' or not jobs: raise EntryNotFoundError(path)
+    if kind == 'none' or not jobs or ('nonce' in json.loads(jobs[-1]['env']['SPEC']) and not _word('old', '')): raise EntryNotFoundError(path)      # a job that printed its result committed nothing
     s = json.loads(jobs[-1]['env']['SPEC']); out = pathlib.Path(local_dir) / path; out.parent.mkdir(parents=True, exist_ok=True)
     res = _result(kind, s)
     out.write_text(json.dumps(res) if name == 'result.json' else 'the log'); return str(out)
@@ -297,6 +313,63 @@ def test_a_log_result_is_bound_to_its_commit_check_key_and_job():
 def test_a_run_of_the_older_program_is_read_from_the_dataset():
     R = Repo(); R.set('old', '1'); R.set('result', 'fail'); rc, out = R.tests()
     expect(rc == 1 and 'the planted failure' in out and R.count('downloads.json') == 2 and R.count('fetches.json') == 0, f'no nonce on the job: result.json and log.txt from the dataset: rc {rc}, {R.count("downloads.json")}: {out[-500:]}')
+
+
+def test_a_wrong_or_silent_answer_about_the_job_never_closes_the_run():
+    """attack pass 24 Dec 2026 (A1, A2): one HTTP 404 or an answer without labels at the read of the nonce label sent a log job down the dataset path, which closed the run as
+    empty (NO_OUTPUT); the PASS in the log was then refused for ever and only --again (a second paid job) gave a verdict. And a hub that never answers held the command for ever."""
+    for word in ('404at3', 'nolabels'):      # inspect call 3 of the first command is the label read (1 the stage, 2 the minutes)
+        R = Repo(); R.set('inspect', word); rc, out = R.tests(); rec = R.records()[0]
+        expect(rc == 2 and 'PASS:' not in out and (rec['state'], rec['stage']) == ('open', 'COMPLETED') and len(R.jobs()) == 1, f'{word}: no verdict and the run stays open: rc {rc}, {rec["state"]} {rec["stage"]}: {out[-400:]}')
+        (R.hub / 'inspect').unlink(); rc, out = R.tests(); expect(rc == 0 and 'PASS:' in out and len(R.jobs()) == 1, f'{word}: the same command then reads the PASS: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
+    R = Repo(); R.tests(); f = next((R.r / '.git/ys_paid_runs').glob('*.json')); rec = json.loads(f.read_text()); rec['stage'] = 'NO_OUTPUT'; f.write_text(json.dumps(rec))
+    rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'a run closed on a wrong answer is still read: the stage is the hub\'s, of this read: rc {rc}: {out[-400:]}')
+    R.set('stage', 'ERROR'); rc, out = R.tests(); expect(rc == 2 and 'the job ended ERROR' in out, f'and the hub\'s stage refuses a PASS whatever the record says: rc {rc}: {out[-300:]}')
+    R = Repo(); R.set('old', '1'); R.set('inspect', '404at3'); rc, out = R.tests()
+    expect(rc == 0 and R.count('downloads.json') == 2, f'a job the hub no longer has (HTTP 404) is looked for on the dataset, where an older run saved its result: rc {rc}, {R.count("downloads.json")}: {out[-300:]}')
+    R = Repo(); R.set('inspect', 'text404at3'); rc, out = R.tests()
+    expect(rc == 2 and R.count('downloads.json') == 0 and R.records()[0]['state'] == 'open', f'an error that only NAMES 404 is not a job that is gone: rc {rc}, {R.count("downloads.json")} downloads: {out[-300:]}')
+    for where, word in (('inspect', 'hang3'), ('damage', 'hang')):
+        R = Repo(); R.set(where, word); t0 = time.time(); rc, out = R.tests(YS_HUB_LIMIT='1'); rec = R.records()[0]
+        expect(rc == 2 and time.time() - t0 < 30 and 'same command again' in out and (rec['state'], rec['stage']) == ('open', 'COMPLETED') and len(R.jobs()) == 1, f'{where} never answers: no verdict inside the limit, run open: rc {rc}, {time.time() - t0:.0f} s: {out[-400:]}')
+        (R.hub / where).unlink(); rc, out = R.tests(); expect(rc == 0 and len(R.jobs()) == 1, f'{where}: the next call reads it: rc {rc}')
+
+
+def test_the_block_is_read_whatever_lands_around_it():
+    """attack pass 24 Dec 2026: guard lines no test could turn red (lines inside the block that are not the payload; a cut copy before the whole block; the tag inside the result)"""
+    for damage in ('between', 'replay', 'tailonly'):
+        R = Repo(); R.set('damage', damage); rc, out = R.tests(); expect(rc == 0 and 'PASS:' in out, f'{damage}: the whole block of this run is read: rc {rc}: {out[-400:]}')
+    expect(R.count('fetches.json') == 3 and R.count('repos.json') == 0, f'a log too long to come back whole is read from its last lines (third try), and a log job needs no dataset repo: {R.count("fetches.json")} fetches, {R.count("repos.json")} create_repo')
+    R = Repo(); R.run('pictures', f'content/{NAME}'); expect(R.count('repos.json') == 1, f'a pictures job still makes sure of the dataset: {R.count("repos.json")}')
+    m = runner(); c = client(); buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): m.emit(dict(tag='t', nonce='n1'), dict(tag='another-run', ok=True, steps=[]))
+    got, why, _ = c.read_block(buf.getvalue().split('\n'), 't', 'n1'); expect(got is None and 'another run' in why, f'a result that names another run inside is refused: {got} {why}')
+
+
+def test_every_hub_and_git_call_of_the_client_has_a_time_limit():
+    c = client(); old = os.environ.get('YS_HUB_LIMIT'); os.environ['YS_HUB_LIMIT'] = '1'
+    try:
+        try:
+            with c.time_limit('x'): time.sleep(3)
+            expect(False, 'a call that takes longer than the limit is cut')
+        except c.HubSilent as e: expect('no answer in 1 s' in str(e), f'the limit says why: {e}')
+    finally:
+        if old is None: del os.environ['YS_HUB_LIMIT']
+        else: os.environ['YS_HUB_LIMIT'] = old
+    d = pathlib.Path(tempfile.mkdtemp(prefix='ys_slowgit_')); atexit.register(shutil.rmtree, d, True); (d / 'git').write_text('#!/bin/sh\nexec sleep 8\n'); (d / 'git').chmod(0o755)
+    path = os.environ['PATH']; os.environ['PATH'] = f'{d}:{path}'; c.GIT_LIMIT = 1
+    try:
+        try: c.origin_heads_with('0' * 40); expect(False, 'a silent git is no verdict')
+        except c.NoVerdict as e: expect('did not answer' in str(e), f'a silent git: {e}')
+    finally: os.environ['PATH'] = path
+    for call, args in (('list_jobs', ('tests', 'tests/test_a.py')), ('create_repo', ('pictures', f'content/{NAME}')), ('run_job', ('tests', 'tests/test_a.py')), ('hardware', ('tests', 'tests/test_a.py'))):
+        R = Repo(); R.set('hang', call); t0 = time.time(); rc, out = R.run(*args, YS_HUB_LIMIT='1'); took = time.time() - t0
+        if call == 'hardware': expect(rc == 0 and took < 15, f'a silent price list: the table is used: rc {rc}, {took:.0f} s: {out[-400:]}')
+        else: expect(rc == 2 and took < 15 and not R.jobs(), f'{call} never answers: no verdict inside the limit: rc {rc}, {took:.0f} s: {out[-400:]}')
+        if call == 'run_job':
+            (R.hub / 'hang').unlink(); rc, out = R.run(*args); expect(rc == 2 and not R.jobs() and 'may exist' in out, f'a launch that was cut off is never repeated by itself: rc {rc}, {len(R.jobs())} jobs: {out[-400:]}')
+    R = Repo(); R.set('old', '1'); R.set('result', 'norepo'); rc, out = R.tests()
+    expect(rc == 2 and R.records()[0]['state'] == 'open' and 'could not be fetched' in out, f'a repository "not found" (a bad token too) is not "no result": the run stays open: rc {rc}, {R.records()[0]["state"]}: {out[-400:]}')
 
 
 @contextlib.contextmanager

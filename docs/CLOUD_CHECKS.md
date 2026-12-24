@@ -35,7 +35,19 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 ## What happens
 - The job (`pipeline/cloudjobs/run_check.py`, sent with the launch) sets up the machine above (pictures: below), clones the public repo at the commit and runs the check.
 - "Pushed" is asked of origin itself (`git ls-remote`), so a clone that tracks only `main` still finds a pushed branch.
-- It writes `result.json`, `log.txt` (and `pack/` for pictures) to the private dataset `Greattests/youtube-studio-media`, `checks/<commit>/<check>/`. Fetched to `WORK/cloud_checks/`.
+- `suite` and `tests`: the job prints its result in its own log and saves nothing to the dataset (next section). `pictures` writes `result.json`, `log.txt` and `pack/` to the private dataset `Greattests/youtube-studio-media`, `checks/<commit>/<check>/`, in one commit. Either way they end up in `WORK/cloud_checks/checks/<commit>/<check>/`.
+
+## The result comes back through the job's log (24 Dec 2026)
+**Why.** Hugging Face allows 128 commits an hour on the media dataset, and every check job used to save its result as one (a suite = 8). On 24 Dec, in the three hours to 00:35 ET, the dataset took 207 check-result, 54 film and tail, and 18 voice commits. From 00:17 ET, 28 check jobs ran all their tests and then died at the save (429 Too Many Requests): paid for, no verdict, one error e-mail each. Production uploads share the same 128.
+
+**How.** The launch puts a random `nonce` in the job's spec and in its label `ys_nonce`. The job prints `YS-RESULT-BEGIN <tag> <nonce> <sha256> <lines>`, the result (gzip JSON as base64, each line starting with the nonce) and `YS-RESULT-END <tag> <nonce>`. `collect` takes only a block with this run's tag AND nonce, the right line count and checksum.
+- A job with the label is read from its log only; one without (pictures) from the dataset only.
+- A run still open when your work copy takes a change of `run_check.py` (this one is such a change): the new program computes another run key, so the same command is REFUSED ("run ... is still open"). Read it first with the old program: `git checkout <commit before the merge>`, run the same command, check out your branch again. Or give it up with `python3 pipeline/paidjob.py abandon TAG` and pay for a new run. Collect open runs BEFORE you merge.
+- Each call to the hub from `cloud_checks.py` for the launch and the log ends after 90 s (`YS_HUB_LIMIT`), each git call after 120 s. Calls inside `pipeline/paidjob.py` have no limit of their own.
+- Exit code of a suite or tests job: 0 when it gave a verdict, also a FAIL (Hugging Face shows COMPLETED and sends no e-mail); 1 when it could not (setup failed).
+- The result also has to name this run's commit, check and key, and a PASS counts only when the job ended COMPLETED. Not covered: repo code runs inside the job and could dig the nonce out, as it could the token; check only commits of our own branches.
+- A missing, cut or damaged block is NO VERDICT: run the same command again. Reading a log costs nothing and launches nothing, and the run stays open. Add `--again` only if the job itself broke or it stays unreadable.
+- Logs were still readable for jobs 30 days old and gone at 49 days (checked 24 Dec 2026).
 
 ## Picture checks (when the picture-checks work is on main)
 - `pictures` is not a CI step: image `mcr.microsoft.com/playwright/python:v1.66.1-noble`, `ffmpeg jq tesseract-ocr wamerican`, `requirements-tests.txt`, `requirements-render.txt`, Playwright 1.66.1.
@@ -52,6 +64,7 @@ A cloud failure is fixed in the cloud until it works (Albert, 22 Dec 2026). Read
 - A launch takes no heavy lock (Q12): nothing heavy runs on this machine, so a check can start while a render holds it. `tests/test_heavy_lock.py` `NO_LOCK_LAUNCHERS` names it, and stops excusing it if `cloud_checks.py` ever starts a browser, ffmpeg or tesseract.
 - A commit must be pushed first. Uncommitted work is not checked.
 - A dead or broken job is not retried by itself: read the message, then `--again`.
+- Use the default 8 jobs. `--shards 4` leaves all but two test files in ONE job, which does not fit its 45 minutes (24 Dec 2026).
 - A pictures run is booked to the video, so it counts against the video budget; other checks are booked to `repo-checks`.
 - The ESTIMATE and ACTUAL rows change `sessions/costs.csv` (tracked): run `python3 scripts/engine.py board --write` (the board shows the month's spend) and commit both, or the next repo check fails on a stale board.
 - Python in the job is the image's (suite and tests 3.14 as CI, pictures 3.12), not the workspace's 3.13. Python packages are not version-pinned beyond the requirements files.
