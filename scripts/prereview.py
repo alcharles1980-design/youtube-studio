@@ -1,77 +1,348 @@
 #!/usr/bin/env python3
-"""The pre-review gate (docs/PREREVIEW.md; Albert, 23 Dec 2026: "get it right first time"): a builder runs it before hand-off, the main chat before it starts a review.
+"""The pre-review gate (docs/PREREVIEW.md): the cheap static checks that run before anyone asks for a review. Local, no cloud job, no money.
 
-  python3 scripts/prereview.py --commit <pushed sha> [--work <that branch's work copy>] [--base origin/main] [--wait S] [--again]
+  cd <a clean checkout of origin/main> && python3 scripts/prereview.py --work <the branch's work copy> [--commit <sha>]
   python3 scripts/prereview.py --report <a reviewer's report file>       its format only
 
-Checks: the work copy is clean and the commit is a pushed branch tip, it is green (GitHub's run or the Hugging Face suite), lint on the changed lines, then on
-Hugging Face CPU jobs the checks listed in ops/prereview.yaml and changed-lines mutation.
-Exit: 0 ready for review, 1 not ready, 2 could not judge (never "ready"), 3 still running: run the same command again (it picks the job up, never starts another).
-It does not replace the fresh reviewer."""
-import argparse, hashlib, json, math, pathlib, re, subprocess, sys, tempfile, threading, types
+It judges the work copy's HEAD against its merge base with origin/main: the tree is clean and pushed, every changed file it knows parses, the rules in
+ops/prereview.yaml on the changed lines, three contract checks and the listed commands. Every changed file it did not judge is named.
+Exit: 0 ready for review, 1 not ready, 2 could not judge (never "ready"). It does not replace the fresh reviewer."""
+import argparse, ast, fnmatch, hashlib, json, pathlib, re, shlex, subprocess, sys, tempfile
+import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-for _d in ('pipeline', 'scripts'): sys.path.insert(0, str(ROOT / _d))
-import yaml
-import cloud_checks as cc
-import paidjob
-
 MAIN = 'origin/main'
-ENGINE = 'pipeline/cloudjobs/run_prereview.py'
-OWN = ['scripts/prereview.py', ENGINE, 'ops/prereview.yaml']      # the gate itself: a branch that changes these is judged by main's copy too
-JUDGES = OWN + ['pipeline/cloud_checks.py', 'pipeline/paidjob.py', 'pipeline/cloudjobs/run_check.py', '.github/workflows/validate.yml', 'scripts/ci_shards.py', 'tests/check_repo.py', 'scripts/repo_ci.sh', '.agent-team.yaml', 'scripts/handoff_check.py']
-WORDS = {0: 'ready for review', 1: 'not ready', 2: 'could not judge: not ready', 3: 'still running: run the same command again'}
+OWN = ['scripts/prereview.py', 'ops/prereview.yaml']      # the gate: this checkout's copies must be main's
 MIN_REASON = 15
-HUB_LIMIT = 90      # seconds a Hugging Face read may take; the library sets no limit of its own on these
+WORDS = {0: 'ready for review', 1: 'not ready', 2: 'could not judge: not ready'}
 
 
-def worst_of(codes):
-    return next((c for c in (1, 2, 3) if c in codes), 0)
+class Cannot(Exception):
+    """no verdict"""
 
 
-def source_of(gate, path):
-    """the text of a gate file: main's copy, or the one on disk here"""
-    if gate == MAIN: return cc.git('show', f'{MAIN}:{path}').stdout
-    return (ROOT / path).read_text()
+def run(cmd, cwd, limit=90):
+    try: return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, errors='replace', timeout=limit)
+    except subprocess.TimeoutExpired: raise Cannot(f'{" ".join(map(str, cmd[:3]))} gave no answer in {limit} s')
 
 
-def on_main(path): return cc.git('cat-file', '-e', f'{MAIN}:{path}').returncode == 0
+def git(work, *a):
+    r = run(['git', '-c', 'core.quotePath=false', *a], work)
+    if r.returncode: raise Cannot(f'git {a[0]} failed: {r.stderr.strip()[-200:]}')
+    return r.stdout
 
 
-def module(name, src, path):
-    m = types.ModuleType(name); m.__file__ = str(ROOT / path); exec(compile(src, str(ROOT / path), 'exec'), m.__dict__); return m
+def trust(work):
+    """-> why this run can never answer "ready": it is not main's gate looking at another folder"""
+    out = []
+    if pathlib.Path(git(work, 'rev-parse', '--show-toplevel').strip()).resolve() == ROOT: out.append('started inside the work copy it judges')
+    for p in OWN:
+        r = run(['git', 'show', f'{MAIN}:{p}'], ROOT)
+        if r.returncode: out.append(f'main has no {p} yet')
+        elif r.stdout != (ROOT / p).read_text(): out.append(f"this checkout's {p} is not main's")
+    return out
 
 
-def gates():
-    """-> the copies of the gate that judge: main's; also this checkout's when it differs; only this checkout's while main has none"""
-    if not all(on_main(p) for p in OWN): return ['disk']
-    same = all((ROOT / p).read_text() == cc.git('show', f'{MAIN}:{p}').stdout for p in OWN)
-    return [MAIN] if same else [MAIN, 'disk']
+# ---------- what changed ----------
+def changes(work, base, sha):
+    """-> ({path: changed line numbers} for files that exist at sha, deleted paths, removed line count)"""
+    fields = git(work, 'diff', '--no-renames', '--name-status', '-z', base, sha).split('\0')
+    files, deleted, removed = {}, [], 0
+    for status, path in zip(fields[::2], fields[1::2]):
+        if status == 'D': deleted.append(path); continue
+        lines = set()
+        for l in git(work, 'diff', '-U0', '--no-ext-diff', '--no-textconv', '--text', base, sha, '--', path).split('\n'):
+            m = re.match(r'@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@', l)
+            if not m: continue
+            removed += int(m[1] or 1); a, n = int(m[2]), int(m[3] or 1); lines.update(range(a, a + n))
+        files[path] = lines
+    return files, deleted, removed
 
 
-# ---------- what wastes a review round before any check runs ----------
-def net(*a, cwd=None):
-    """a git command that goes to origin, with a time limit: a remote that never answers is no verdict, never a wait without end"""
-    try: return subprocess.run(['git', *a], cwd=cwd or ROOT, capture_output=True, text=True, timeout=90)
-    except subprocess.TimeoutExpired: raise cc.NoVerdict(f'git {a[0]} gave no answer in 90 s')
+def kind(path, text):
+    """-> what the file is, or None when no check here knows it"""
+    first = text.split('\n', 1)[0]
+    if path.endswith('.py') or re.match(r'#!.*\bpython', first): return 'py'
+    if path.endswith('.sh') or re.match(r'#!.*\b(ba)?sh\b', first): return 'sh'
+    if path.endswith(('.yaml', '.yml')): return 'yaml'
+    if path.endswith('.json'): return 'json'
+    if path.endswith('.jsonl'): return 'jsonl'
+    if path.endswith(('.js', '.mjs', '.cjs')): return 'js'
+    if fnmatch.fnmatch(path, '.claude/agents/*.md'): return 'agent'
+    return None
+
+
+# ---------- findings ----------
+def finding(check, path, line, source, what):
+    """the id holds the line's text and which of the identical lines it is, out of how many: accepting one never accepts a second"""
+    text = source.split('\n') if source else []
+    code = text[line - 1].strip() if 0 < line <= len(text) else ''
+    same = [i for i, l in enumerate(text, 1) if l.strip() == code]
+    nth = f'{same.index(line) + 1}/{len(same)}' if line in same else ''
+    fid = hashlib.sha1(f'{check}|{path}|{code}|{what}|{nth}'.encode()).hexdigest()[:10]
+    return dict(id=fid, check=check, file=path, line=line, code=code[:110], what=what)
+
+
+def syntax(path, k, source):
+    """-> [(line, message)]: does the file parse"""
+    try:
+        if k == 'py': compile(source, path, 'exec')
+        elif k == 'yaml': list(yaml.safe_load_all(source))
+        elif k == 'json': json.loads(source)
+        elif k == 'jsonl':
+            for n, l in enumerate(source.split('\n'), 1):
+                if l.strip():
+                    try: json.loads(l)
+                    except ValueError as e: return [(n, f'does not parse: {e}')]
+        elif k == 'agent':
+            m = re.match(r'---\n(.*?)\n---\n', source, re.S)
+            head = yaml.safe_load(m[1]) if m else None
+            if not (isinstance(head, dict) and head.get('name') and head.get('description')): return [(1, 'an agent card needs a header with name and description')]
+        elif k in ('sh', 'js'):
+            with tempfile.TemporaryDirectory() as t:
+                f = pathlib.Path(t, 'f' + (pathlib.PurePosixPath(path).suffix if k == 'js' else '.sh')); f.write_text(source)
+                r = run(['bash', '-n', str(f)] if k == 'sh' else ['node', '--check', str(f)], t, 60)
+            if r.returncode:
+                m = re.search(r'(?:line |\.[cm]?js:)(\d+)', r.stderr)
+                return [(int(m[1]) if m else 1, 'does not parse: ' + ([l for l in r.stderr.split('\n') if 'rror' in l] or ['?'])[-1].split(': ', 1)[-1][-150:])]
+    except (SyntaxError, ValueError, yaml.YAMLError) as e:
+        mark = getattr(e, 'problem_mark', None)
+        return [(getattr(e, 'lineno', None) or (mark.line + 1 if mark else 1), f'does not parse: {str(e).split(chr(10))[0][:150]}')]
+    return []
+
+
+# ---------- Python rules ----------
+def _name(n):
+    if isinstance(n, ast.Attribute): return f'{_name(n.value)}.{n.attr}'
+    return n.id if isinstance(n, ast.Name) else ''
+
+
+HUB = re.compile(r'^(get_paths_info|create_commit|upload_file|upload_folder|list_repo_tree|list_repo_files|repo_info|dataset_info|model_info|run_job|inspect_job|fetch_job_logs|cancel_job|list_jobs|whoami|delete_file|delete_files|preupload_lfs_files|create_repo|file_exists)$')
+
+
+def python_rules(source):
+    """-> [(rule, first line, last line, message)]"""
+    tree = ast.parse(source); out = []
+    parent = {c: n for n in ast.walk(tree) for c in ast.iter_child_nodes(n)}
+
+    def up(n):
+        while n in parent:
+            n = parent[n]; yield n
+
+    def hit(rule, n, what, end=None): out.append((rule, n.lineno, end or n.end_lineno, what))
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+    workers = set()
+    for c in calls:
+        f = _name(c.func).rsplit('.', 1)[-1]
+        if f in ('map', 'submit') and isinstance(c.func, ast.Attribute) and c.args: workers.add(_name(c.args[0]))
+        if f == 'Thread': workers |= {_name(k.value) for k in c.keywords if k.arg == 'target'}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.ExceptHandler):
+            broad = n.type is None or any(_name(t) in ('Exception', 'BaseException') for t in getattr(n.type, 'elts', [n.type]))
+            inside = [x for s in n.body for x in ast.walk(s)]
+            if broad and not any(isinstance(x, (ast.Raise, ast.Call)) or (isinstance(x, ast.Name) and x.id == n.name) for x in inside):
+                hit('swallowed-error', n, 'a bare or broad except that swallows the error', max(n.body[0].lineno - 1, n.lineno))
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in workers:
+            for x in ast.walk(n):
+                silent = isinstance(x, ast.ExceptHandler) and all(isinstance(s, ast.Pass) for s in x.body)
+                if silent or (isinstance(x, ast.With) and any(_name(getattr(i.context_expr, 'func', None)).endswith('suppress') for i in x.items)):
+                    hit('worker-swallows', x, 'a worker run once per item swallows its error: in an outage every item fails and nothing is said')
+    for c in calls:
+        name = _name(c.func); f = name.rsplit('.', 1)[-1]; kw = {k.arg: k.value for k in c.keywords}
+        if f in ('Popen', 'run') and name.startswith(('subprocess.', 'Popen')) and (getattr(kw.get('start_new_session'), 'value', None) is True or _name(kw.get('preexec_fn')) == 'os.setsid'):
+            hit('child-own-session', c, 'a child in its own session outlives a killed parent: it needs a handler that kills the group')
+        bounded = any(isinstance(p, ast.Call) and _name(p.func).rsplit('.', 1)[-1] in ('bounded', '_bounded') for p in up(c))
+        no_limit = 'timeout' not in kw or getattr(kw['timeout'], 'value', 0) is None
+        hub = not bounded and (f in ('hf_hub_download', 'snapshot_download') or (isinstance(c.func, ast.Attribute) and HUB.match(c.func.attr)))
+        if (f == 'urlopen' and no_limit and len(c.args) < 3 and None not in kw) or hub:
+            hit('hub-or-urlopen-no-limit', c, 'urlopen or a Hugging Face call with no time limit (their client has none of its own)')
+        if name == 'subprocess.run' and 'check' not in kw and None not in kw:
+            p = parent[c]
+            ignored = isinstance(p, ast.Expr) or (isinstance(p, ast.Attribute) and p.attr in ('stdout', 'stderr'))
+            if isinstance(p, ast.Assign) and isinstance(p.targets[0], ast.Name):
+                v = p.targets[0].id; scope = next((s for s in up(p) if isinstance(s, (ast.FunctionDef, ast.AsyncFunctionDef))), tree)
+                uses = [x for x in ast.walk(scope) if isinstance(x, ast.Name) and x.id == v and isinstance(x.ctx, ast.Load)]
+                # used only for its text: nothing reads returncode and the result is never handed on whole
+                ignored = all(isinstance(parent[x], ast.Attribute) and parent[x].attr in ('stdout', 'stderr') for x in uses)
+            if ignored: hit('exit-code-ignored', c, "the command's exit code is never looked at")
+    return out
+
+
+# ---------- rules read line by line: (rule, which files, pattern, message) ----------
+SHELLISH = ('*.sh', '.githooks/*')
+LINE_RULES = [
+    ('stages-untracked', ('*.py', *SHELLISH), r'''(ls-files['",\s]+(-\w*o\w*|--others)\b)|(--untracked-files=(all|normal))|(\badd['",\s]+(-A|--all|\.)['"\s,)\]])|(\bcommit['",\s]+(-a|-am|--all)\b)''',
+     "lists or stages untracked files: another chat's stray files get committed unreviewed"),
+    ('missing-input-passes', (*SHELLISH, '*.yaml', '*.yml'), r'(\[\[?\s+-[fersd]\s+[^\]]+\]\]?\s*\|\|\s*(return|exit)\s+0\b)|(\[\[?\s+!\s+-[fersd]\s+[^\]]+\]\]?\s*&&\s*(return|exit)\s+0\b)|(\[\[?\s+-z\s+[^\]]+\]\]?\s*&&\s*(return|exit)\s+0\b)|(\[\[?\s+-n\s+[^\]]+\]\]?\s*\|\|\s*(return|exit)\s+0\b)',
+     'a guard that finds its input missing ends in success'),
+    ('shell-network-no-limit', (*SHELLISH, '.agent-team.yaml', '.github/workflows/*.yml'),
+     r'''^(?!.*\btimeout\s+(-\S+\s+)*["$\{\w:.-]+\s)[^#]*?\b((sudo\s+)?apt-get\s+(-\S+\s+)*(update|install)|git\s+(-\S+\s+\S+\s+)*(push|fetch|pull|clone|ls-remote)\b|gh\s+(pr|run|api|repo|workflow)\b|pip3?\s+install\b|hf\s+(jobs|upload|download)\b)''',
+     'a network command with no `timeout N` in front'),
+    ('ignored-failure', SHELLISH, r'^[^#]*\|\|\s*(true|:)(\s|$|\)|;)', 'the failure is ignored (|| true)'),
+]
+HEAVY = re.compile(r"""chromium\.launch\(|\bapi\.run_job\(|\[\s*['"]ffmpeg['"]|['"]ffmpeg |\[\s*['"]ffprobe['"]|WhisperModel\(|whisper\.load_model\(|sync_playwright\(""")
+
+
+def matches(path, patterns): return any(fnmatch.fnmatch(path, p) for p in patterns)
+
+
+def rule_hits(path, k, source, lines):
+    """-> [(rule, line, message)] on the changed lines"""
+    text = source.split('\n'); inside = [i for i in sorted(lines) if i <= len(text)]; out = []
+    if path.startswith('tests/'):      # tests plant faults on purpose: only the bare-id note
+        return [('bare-id', i, 'a bare id in a test comment: the rules view files this test under it') for i in inside if re.search(r'#.*\b(PL|RF-|[A-Z])\d{1,3}\b', text[i - 1])]
+    if k == 'py':
+        for rule, a, b, what in python_rules(source):
+            here = lines & set(range(a, max(a, b) + 1))
+            if here: out.append((rule, min(here), what))
+        if matches(path, ('pipeline/*.py', 'scripts/*.py')) and not re.search(r'heavylock\.(acquire|held)\(', source):
+            out += [('heavy-lock', i, 'starts heavy work in a file that never takes the heavy lock') for i in inside if HEAVY.search(text[i - 1]) and not text[i - 1].lstrip().startswith('#')]
+    for rule, where, pattern, what in LINE_RULES:
+        if matches(path, where) or (k == 'sh' and '*.sh' in where) or (k == 'py' and '*.py' in where):
+            out += [(rule, i, what) for i in inside if not text[i - 1].lstrip().startswith('#') and re.search(pattern, text[i - 1])]
+    if k == 'sh':
+        errexit = False
+        for i, l in enumerate(text, 1):
+            code = re.sub(r'(^|\s)#.*', '', l)
+            m = re.search(r'(^|[;\s])set\s+([-+])[a-df-z]*e', code)
+            if m: errexit = m[2] == '-'
+            if i in lines and errexit and re.search(r'(^\s*|;\s*)\w+=\$\?', code): out.append(('set-e-skips', i, 'under set -e a failed command leaves before $? is read'))
+    return out
+
+
+# ---------- contract checks: two places that must agree, and the ship path ----------
+NEST = ['.agent-team.yaml', 'scripts/repo_ci.sh', '.github/workflows/validate.yml', 'scripts/ship.sh']
+SEEDS = ('scripts/ship.sh', 'scripts/repo_ci.sh', 'scripts/handoff_check.py', 'scripts/state.py', 'scripts/rules.py', '.github/workflows/validate.yml', '.agent-team.yaml')
+
+
+def contracts(work, base, sha, files, tracked):
+    """-> ([(rule, path, message)], notes)"""
+    def at(p, ref=sha):
+        r = run(['git', 'show', f'{ref}:{p}'], work)
+        return r.stdout if r.returncode == 0 else ''
+    out, notes = [], []
+
+    def number(path, pattern, what):
+        m = re.search(pattern, at(path))
+        if not m: out.append(('limits-nest', path, f'{what} cannot be read'))
+        return int(m[1]) if m else None
+    if all(p in tracked for p in NEST):
+        inner = sum(int(x) for x in re.findall(r'\btimeout\s+(?:--\S+\s+|-k\s+\d+\s+)*(\d+)\s', at(NEST[0])))
+        outer = number(NEST[1], r'REPO_CI_SETUP_LIMIT:-(\d+)', "the setup line's outer limit")
+        jobs = [int(x) * 60 for x in re.findall(r'timeout-minutes:\s*(\d+)', at(NEST[2]))]
+        wait = number(NEST[3], r'SHIP_TIMEOUT:-(\d+)', "ship.sh's wait")
+        if outer is not None and inner >= outer: out.append(('limits-nest', NEST[0], f"the setup line's own limits add up to {inner} s, not under the outer {outer} s"))
+        if wait is not None and (not jobs or max(jobs) >= wait): out.append(('limits-nest', NEST[2], f"the longest job limit {max(jobs, default=0)} s is not under ship.sh's wait of {wait} s"))
+    else: notes.append('limits-nest not run: not in the commit: ' + ', '.join(p for p in NEST if p not in tracked))
+    if 'channel/RULES.md' in files:
+        ids = lambda t: set(re.findall(r'^(?:- \*\*|## )(R\d+[a-z]?)\b', t, re.M))
+        view = at('channel/CURRENT_RULES.md')
+        for i in sorted(ids(at('channel/RULES.md')) - ids(at('channel/RULES.md', base))):
+            if not re.search(rf'\b{i}\b', view): out.append(('rule-in-view', 'channel/RULES.md', f'the new rule {i} is not in channel/CURRENT_RULES.md (python3 scripts/rules.py build)'))
+    # the ship path: what ship.sh, the hooks, CI and this gate's commands run or read, two steps deep
+    reach = {p for p in tracked if p in SEEDS or p.startswith('.githooks/')}; ring = reach
+    for _ in range(2):
+        named = {t.lstrip('./') for p in ring for t in re.findall(r'[\w./-]*[\w-]+\.(?:py|sh|yaml|yml|json|txt)\b', at(p))}
+        ring = {p for p in tracked if p in named or p.removeprefix('scripts/') in named} - reach; reach = reach | ring
+    for p in sorted(files):
+        if p in reach or p in OWN or p.startswith('ops/prereview/'): out.append(('ship-path', p, 'on the ship path: it can change what judges or ships this branch'))
+    return out, notes
+
+
+# ---------- the listed commands (ops/prereview.yaml `checks`) ----------
+def command_findings(check, rc, output):
+    """a match is a finding; a non-zero exit is one even when nothing matches; an exit code the tool does not use is no verdict"""
+    name = check['name']
+    if rc not in check.get('ok_exit', [0, 1]): raise Cannot(f'check {name} could not run (exit {rc}): {output.strip()[-200:]}')
+    out = [finding(name, '.', 0, '', m[0].strip()[:200]) for m in re.finditer(check.get('match') or r'(?!)', output, re.M)]
+    if rc != 0 and not out: out = [finding(name, '.', 0, '', 'failed: ' + ' | '.join(output.strip().split('\n')[-3:])[:200])]
+    return out
+
+
+# ---------- accepted findings (the branch's own file, so the reviewer sees each one) ----------
+def accepted(work, sha, files):
+    """-> ({id: reason}, faults)"""
+    ok, faults = {}, []
+    for path in sorted(p for p in files if fnmatch.fnmatch(p, 'ops/prereview/*.yaml')):
+        try:
+            for a in (yaml.safe_load(git(work, 'show', f'{sha}:{path}')) or {}).get('accept') or []:
+                why = str(a.get('reason') or '').strip()
+                if len(re.sub(r'\s', '', why)) < MIN_REASON: faults.append(f"{path}: {a.get('id')} is accepted with no real reason (write why, at least {MIN_REASON} letters)")
+                else: ok[str(a['id'])] = why
+        except (yaml.YAMLError, AttributeError, TypeError, KeyError) as e: faults.append(f'{path} cannot be read ({type(e).__name__}): accept: [{{id, reason}}]')
+    return ok, faults
 
 
 def preflight(work, sha):
-    """-> (faults, notes): the commit must be what is pushed, and the work copy that holds it clean (the gate's own cost rows aside)"""
-    faults, notes = [], []
-    heads = net('ls-remote', '--heads', 'origin')
-    if heads.returncode: raise cc.NoVerdict('origin could not be asked: ' + heads.stderr.strip()[-200:])
-    if sha not in [l.split('\t')[0] for l in heads.stdout.splitlines()]: faults.append(f'commit {sha[:8]} is not the tip of any pushed branch: review what is pushed now')
-    def g(*a):
-        try: return subprocess.run(['git', *a], cwd=work, capture_output=True, text=True, timeout=60)
-        except subprocess.TimeoutExpired: raise cc.NoVerdict(f'git {a[0]} in {work} gave no answer in 60 s')
-    head, st = g('rev-parse', 'HEAD'), g('status', '--porcelain', '--untracked-files=all')
-    if head.returncode or st.returncode: raise cc.NoVerdict(f'{work} is not a work copy git can read')
-    if head.stdout.strip() != sha: notes.append(f'the work copy {work} is not on this commit, so whether its tree is clean was not checked (--work)')
-    else:
-        dirty = [l for l in st.stdout.splitlines() if l[3:] != 'sessions/costs.csv']
-        if dirty: faults.append('uncommitted files: ' + '; '.join(dirty[:4]))
-    return faults, notes
+    """-> faults: the work copy is on the commit, clean, and the commit is what is pushed"""
+    if git(work, 'rev-parse', 'HEAD').strip() != sha: raise Cannot(f'the work copy {work} is not on {sha[:12]}: check it out (--work)')
+    faults = []
+    dirty = git(work, 'status', '--porcelain').splitlines()
+    if dirty: faults.append('uncommitted files: ' + '; '.join(dirty[:4]))
+    if sha not in [l.split('\t')[0] for l in git(work, 'ls-remote', '--heads', 'origin').splitlines()]: faults.append(f'commit {sha[:8]} is not the tip of any pushed branch: push it')
+    return faults
+
+
+def judge(work, commit):
+    for d in (ROOT, work): git(d, 'fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main')
+    cfg = yaml.safe_load((ROOT / 'ops/prereview.yaml').read_text()); rules = cfg['rules']
+    sha = git(work, 'rev-parse', '--verify', f'{commit}^{{commit}}').strip()
+    base = git(work, 'merge-base', MAIN, sha).strip()
+    untrusted = trust(work)
+    faults = preflight(work, sha)
+    files, deleted, removed = changes(work, base, sha)
+    if not files and not deleted: raise Cannot(f'commit {sha[:12]} changes nothing against {MAIN}: nothing to judge')
+    tracked = set(git(work, 'ls-tree', '-r', '--name-only', '-z', sha).split('\0'))
+    ok, bad_accept = accepted(work, sha, files); faults += bad_accept
+    found, listed, judged, skipped, notes = [], [], [], [], []
+
+    def add(rule, f):
+        mode = rules.get(rule, 'block')      # a rule nobody listed blocks
+        if mode != 'off': (found if mode == 'block' else listed).append(f)
+
+    for path, lines in sorted(files.items()):
+        source = run(['git', 'show', f'{sha}:{path}'], work).stdout
+        k = kind(path, source)
+        if not k: skipped.append((path, 'no check here knows this kind of file')); continue
+        judged.append(path)
+        broken = syntax(path, k, source)
+        for line, what in broken: add('syntax', finding('syntax', path, line, source, what))
+        if broken and k == 'py': continue
+        for rule, line, what in rule_hits(path, k, source, lines): add(rule, finding(rule, path, line, source, what))
+    hits, more = contracts(work, base, sha, files, tracked); notes += more
+    for rule, path, what in hits: add(rule, finding(rule, path, 0, '', what))
+    for c in cfg['checks']:
+        absent = [p for p in c.get('needs', []) if p not in tracked]
+        if absent: notes.append(f"{c['name']} not run: not in the commit: {', '.join(absent)}"); continue
+        picked = [p for p in judged if matches(p, c['files'])] if c.get('files') else None
+        if picked == []: continue
+        r = run(shlex.split(c['run'].replace('{files}', shlex.join(picked or []))), work, c.get('limit_s', 300))
+        for f in command_findings(c, r.returncode, r.stdout + r.stderr): (found if c.get('blocking') else listed).append(f)
+    good = [dict(f, reason=ok[f['id']]) for f in found if f['id'] in ok]
+    found = [f for f in found if f['id'] not in ok]
+    stale = sorted(set(ok) - {f['id'] for f in good})
+    if stale: notes.append('accepted ids that match nothing now (remove them): ' + ', '.join(stale))
+    if removed or deleted: notes.append(f"NOT JUDGED: {removed} removed line(s), {len(deleted)} deleted file(s): a guard taken away is the reviewer's to see")
+    off = sorted(r for r, m in rules.items() if m == 'off')
+    if off: notes.append('rules switched off in ops/prereview.yaml: ' + ', '.join(off))
+    if not files: notes.append('only deletions: nothing to judge')
+    cannot = [f"{w}: run main's copy from a clean checkout of main, with --work" for w in untrusted]
+    if files and not judged: cannot.append('no changed file could be judged')
+    code = 2 if untrusted else 1 if found or faults else 2 if cannot else 0
+    return dict(commit=sha, base=base, exit=code, judged=judged, not_judged=skipped, deleted=deleted, findings=found, listed=listed, accepted=good, faults=faults, cannot=cannot, notes=notes,
+                read_these=sorted(f['file'] for f in listed if f['check'] == 'ship-path'), rules_on=sorted(r for r, m in rules.items() if m != 'off'), commands=[c['name'] for c in cfg['checks']])
+
+
+def show(rep):
+    print(f"\nPRE-REVIEW GATE  commit {rep['commit'][:12]}  base {rep['base'][:12]}  judged {len(rep['judged'])} changed file(s), {len(rep['rules_on'])} rules, commands: {', '.join(rep['commands']) or 'none'}")
+    for p, why in rep['not_judged']: print(f'  NOT JUDGED: {p}: {why}')
+    if rep['read_these']: print('  READ THESE, REVIEWER (on the ship path, trusted from the branch): ' + ', '.join(rep['read_these']))
+    for title, rows in (('MUST FIX OR ACCEPT', rep['findings']), ('LISTED for the reviewer (does not block)', [f for f in rep['listed'] if f['check'] != 'ship-path'])):
+        print(f'  {title}: {len(rows)}')
+        for f in rows: print(f"  [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['what']}" + (f"\n      {f['code']}" if f['code'] else ''))
+    for f in rep['accepted']: print(f"  accepted [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['reason']}")
+    for x in rep['faults'] + rep['cannot'] + rep['notes']: print('  ' + x)
+    if rep['findings']: print('  To accept one, with the reason the reviewer reads, commit in ops/prereview/<branch>.yaml:\n    accept:\n    - {id: <id>, reason: "why this is right"}')
 
 
 def report_format(text):
@@ -83,248 +354,24 @@ def report_format(text):
     return faults
 
 
-def limited(what, fn, *a, **k):
-    """a library call with a time limit: a daemon thread that is left behind when it never answers, and no verdict"""
-    box = {}
-
-    def work():
-        try: box['value'] = fn(*a, **k)
-        except BaseException as e: box['error'] = e
-    t = threading.Thread(target=work, daemon=True); t.start(); t.join(HUB_LIMIT)
-    if t.is_alive(): raise cc.NoVerdict(f'{what} gave no answer in {HUB_LIMIT} s')
-    if 'error' in box: raise box['error']
-    return box['value']
-
-
-# ---------- green on the exact commit ----------
-def github_state(sha, url):
-    """-> ('green'|'red'|'running'|'missing'|'unknown', words) from the latest validate.yml run of each event on this very commit"""
-    repo = re.sub(r'^.*github\.com/|\.git$', '', url)
-    try:
-        r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/runs?head_sha={sha}&per_page=100'], capture_output=True, text=True, timeout=90)
-        if r.returncode: return 'unknown', 'GitHub could not be asked: ' + r.stderr.strip()[-120:]
-        d = json.loads(r.stdout); runs = d['workflow_runs']
-        if d['total_count'] > len(runs): return 'unknown', f"GitHub lists {d['total_count']} runs and gave {len(runs)}"
-    except (OSError, subprocess.TimeoutExpired, ValueError, KeyError) as e: return 'unknown', f'GitHub could not be asked ({type(e).__name__})'
-    last = {}
-    for x in sorted(runs, key=lambda x: x['run_number']):
-        if x.get('path', '').endswith('validate.yml') and x.get('conclusion') not in ('cancelled', 'skipped'): last[x['event']] = x
-    say = lambda x: f"GitHub run {x['id']} ({x['event']}): {x.get('conclusion') or x['status']}"
-    for state, test in (('red', lambda x: x['status'] == 'completed' and x['conclusion'] != 'success'), ('running', lambda x: x['status'] != 'completed'), ('green', lambda x: True)):
-        hit = [x for x in last.values() if test(x)]
-        if hit: return state, say(hit[0])
-    return 'missing', 'no GitHub run'
-
-
-def hub_state(api, sha):
-    """the same, from the results the Hugging Face suite uploaded for this commit (pipeline/cloud_checks.py suite)"""
-    try:
-        try: names = limited('the Hugging Face listing', lambda: [pathlib.PurePosixPath(e.path).name for e in api.list_repo_tree(cc.DATASET, path_in_repo=f'checks/{sha}', repo_type='dataset')])
-        except Exception as e:
-            if not cc._missing(e): raise
-            names = []
-        groups = {}
-        from huggingface_hub import hf_hub_download
-        with tempfile.TemporaryDirectory() as t:
-            for name in names:
-                m = re.fullmatch(r'suite(?:-\d+of(\d+))?', name)
-                if not m: continue
-                try: f = limited('a Hugging Face download', hf_hub_download, cc.DATASET, f'checks/{sha}/{name}/result.json', repo_type='dataset', local_dir=t)
-                except Exception as e:
-                    if not cc._missing(e): raise
-                    continue
-                groups.setdefault(int(m[1] or 0), {})[name] = json.loads(pathlib.Path(f).read_text())
-        for n, res in groups.items():
-            if any(not r['ok'] and not r.get('error') for r in res.values()): return 'red', 'Hugging Face suite: FAILED'
-        for n, res in groups.items():
-            if all(r['ok'] for r in res.values()) and (not n or (len(res) == n and not cc.merge(cc.files_at(sha), res, n))): return 'green', f'Hugging Face suite: passed ({len(res)} jobs)'
-        running = [r for r in paidjob.records(cc.KIND) if r['state'] == 'open' and r['stage'] not in paidjob.TERMINAL and any(i.startswith(f'{sha[:12]}:suite') for i in r['items'])]
-        return ('running', 'Hugging Face suite: running') if running else ('missing', 'no complete Hugging Face suite')
-    except Exception as e: return 'unknown', f'the Hugging Face results could not be read ({type(e).__name__}: {str(e)[:100]})'
-
-
-def tree_state(work, sha):
-    """as /home/claude/reviewable.sh: a whole suite that passed, in this work copy, on a commit holding exactly this tree (a commit of records after it changes the tree)"""
-    tree = lambda c: cc.git('rev-parse', '-q', '--verify', f'{c}^{{tree}}').stdout.strip()
-    for f in sorted(pathlib.Path(work).glob('WORK/cloud_checks/checks/*/suite/result.json')):
-        try: r = json.loads(f.read_text())
-        except (OSError, ValueError): continue      # a damaged result proves nothing
-        c = f.parts[-3]
-        if tree(c) == tree(sha) and r.get('ok') is True and not r.get('faults') and r.get('check') == 'suite': return 'green', f'Hugging Face suite PASS on {c[:8]} (same tree)'
-    return 'missing', 'no suite result for this tree here'
-
-
-def green(api, sha, url, work):
-    seen = [github_state(sha, url), hub_state(api, sha), tree_state(work, sha)]
-    states = [s for s, _ in seen]
-    state = next(s for s in ('red', 'unknown', 'green', 'running', 'missing') if s in states)
-    return state, '; '.join(w for _, w in seen)
-
-
-# ---------- the branch's own test mapping and accepted findings ----------
-def overrides(sha, base):
-    """ops/prereview/*.yaml as the commit holds them -> (tests map, {id: reason}, faults). Committed, so the reviewer sees every acceptance in the diff."""
-    tests, accept, faults = {}, {}, []
-    r = cc.git('diff', '--name-only', '--diff-filter=AM', base, sha, '--', 'ops/prereview/')
-    if r.returncode: raise cc.NoVerdict('git diff failed: ' + r.stderr.strip()[-200:])
-    for path in r.stdout.split():
-        try:
-            d = yaml.safe_load(cc.git('show', f'{sha}:{path}').stdout) or {}
-            for src, ts in (d.get('tests') or {}).items(): tests.setdefault(src, []).extend(ts)
-            for a in d.get('accept') or []:
-                why = str(a.get('reason') or '').strip()
-                if len(re.sub(r'\s', '', why)) < MIN_REASON: faults.append(f"{path}: {a.get('id')} is accepted with no real reason (write why, at least {MIN_REASON} letters)")
-                else: accept[str(a['id'])] = why
-        except (yaml.YAMLError, AttributeError, TypeError, KeyError) as e: faults.append(f'{path} cannot be read ({type(e).__name__}): tests: {{file: [tests]}}, accept: [{{id, reason}}]')
-    return tests, accept, faults
-
-
-# ---------- the jobs ----------
-def run_jobs(api, o, engine, gate, sha, branch, url, spec, n, cfg):
-    """launch (or adopt) n jobs and bring their results back -> list of results, or None while one still runs"""
-    m = cfg['mutation']; price_h, est, worst = cc.cost_of(api, 'tests', cfg['flavor'], m['timeout_s'])
-    if worst * n > cfg['cap_usd']: raise cc.NoVerdict(f"REFUSED: worst case ${worst * n:.3f} is over the ${cfg['cap_usd']:.2f} a gate run may cost. Nothing was launched.")
-    print(f'money ({gate}): {n} job(s) on {cfg["flavor"]}, estimate ${est * n:.4f}, worst case ${worst * n:.4f}')
-    source = f"import sys, types\nRC = types.ModuleType('run_check'); exec(compile({source_of(gate, 'pipeline/cloudjobs/run_check.py')!r}, 'run_check.py', 'exec'), RC.__dict__)\n" + source_of(gate, ENGINE)
-    opts = argparse.Namespace(flavor=cfg['flavor'], again=o.again)
-    jobs = []
-    for i in range(n):
-        check = f"prereview-{'main' if gate == MAIN else 'own'}-{hashlib.sha256(source.encode()).hexdigest()[:6]}-{i + 1}of{n}"      # a changed gate never clashes with its earlier run
-        part = dict(spec, part=[i, n])
-        jobs.append((cc.launch_job(api, opts, sha, cc.REPO_VIDEO, check, part, part, 'tests', cc.CI_IMAGE, source, price_h, est, m['timeout_s'], branch, url), check))
-    done = [(cc.wait(api, rec, o.wait), check) for rec, check in jobs]
-    if any(d is None for d, _ in done): return None
-    out = []
-    for d, check in done:
-        lines = limited('the job log', lambda: [str(l) for l in api.fetch_job_logs(job_id=d['job_id'])])
-        res = engine.unpack_result(lines)
-        ok = bool(res) and not res.get('error') and 'prereview' in res and res.get('tag') == d['tag']
-        if d['state'] == 'open': paidjob.done(d, ok, '' if ok else 'no result in the job log')
-        if not ok: raise cc.NoVerdict(f"job {d['job_id']} ({d['stage']}) gave no result: {(res or {}).get('error') or ' | '.join(lines[-3:])[-300:]}. Fix the cause, then add --again.")
-        print(f"job {d['job_id']}: {res['seconds']:.0f} s, ${(paidjob.find(tag=d['tag']) or d).get('actual_usd') or 0:.4f}")
-        out.append(res['prereview'])
-    return out
-
-
-# ---------- one gate copy ----------
-def judge(api, o, gate):
-    """-> (exit code, report) as `gate` (main's copy or this checkout's) sees the commit"""
-    engine = module('run_prereview', source_of(gate, ENGINE), ENGINE); cfg = yaml.safe_load(source_of(gate, 'ops/prereview.yaml'))
-    sha, branch, url = cc.pushed_commit(o.commit)
-    r = cc.git('merge-base', o.base, sha)
-    if r.returncode: raise cc.NoVerdict(f'no common commit with {o.base}: {r.stderr.strip()[-200:]}')
-    base = r.stdout.strip()
-    changed = engine.changed_lines(ROOT, base, sha)
-    if not changed: raise cc.NoVerdict(f'commit {sha[:12]} changes nothing against {o.base}: nothing to judge')
-    tests_map, accept, faults = overrides(sha, base)
-    early, early_notes = preflight(o.work, sha); faults += early
-    state, words = green(api, sha, url, o.work)
-    found, listed, unjudged, notes = [], [], [], early_notes
-    text = lambda p: cc.git('show', f'{sha}:{p}').stdout
-    lines_changed = sum(len(v) for p, v in changed.items() if not p.startswith('tests/') and (p.endswith('.py') or p.endswith('.sh')))
-    weak = sorted(set(JUDGES) & set(changed))
-    if weak: notes.append('READ THESE, REVIEWER: the branch changes files it is judged by: ' + ', '.join(weak))
-    for p in sorted(changed):
-        if p.startswith('tests/'): listed += engine.lint_tags(p, text(p), changed[p], cfg)
-        elif engine.is_python(p):
-            try: found += engine.lint_python(p, text(p), changed[p], cfg)
-            except SyntaxError as e: found.append(engine.finding('syntax', p, e.lineno or 1, '', 'does not compile'))
-        elif engine.is_shell(p, text(p)): found += engine.lint_shell(p, text(p), changed[p], cfg)
-    todo, untested = engine.collect_mutants(ROOT, base, sha, cfg, tests_map)
-    found += [engine.finding('no-test', p, 1, '', 'no test file names this file: nothing checks its changed lines') for p in untested]
-    m = cfg['mutation']; killed = ran = 0; running = False; slow = set()
-    if len(todo) > m['max_mutants']: unjudged.append(f"{len(todo)} mutants, over the {m['max_mutants']} one run judges: split the branch")
-    else:      # always: the record checks and the shell lint need a checkout of the commit
-        flat = {**{k: v for k, v in cfg.items() if k != 'mutation'}, **m}
-        setup = cc.ci_plan(sha)[0]
-        n = max(1, min(m['max_jobs'], math.ceil(len(todo) / m['per_job'])))
-        out = run_jobs(api, o, engine, gate, sha, branch, url, dict(user='runner', setup=setup, base=base, cfg=flat, tests_map=tests_map), n, cfg)
-        if out is None: running = True
-        else:
-            for x in out:
-                for f in x['survivors']: (found if f['what'] in m['block'] else listed).append(f)
-                found += x['blocking']; listed += x['listed']; killed += x['killed']; ran += x['run']
-                unjudged += [u for u in (f"tests fail without any mutant: {t}" for t in x['baseline_failed']) if u not in unjudged]
-                found += [dict(f, what='not run (no fast enough, passing test, or out of time): ' + f['what'], check='not-run') for f in x['not_run']]
-                slow |= set(x['slow'])
-            if slow: notes.append('test files too slow to run per mutant: ' + ', '.join(sorted(slow)))
-            covered = sum(x['run'] + len(x['not_run']) for x in out)
-            if covered != len(todo) or any(x['total'] != len(todo) for x in out): unjudged.append(f"the jobs answered for {covered} mutants of {len(todo)}: not all were judged")
-    ok = [dict(f, reason=accept[f['id']]) for f in found if f['id'] in accept]
-    found, listed = ([f for f in g if f['id'] not in accept] for g in (found, listed))
-    stale = sorted(set(accept) - {f['id'] for f in ok})
-    if stale and not running: notes.append('accepted ids that match nothing now (remove them): ' + ', '.join(stale))
-    bad = faults or [f for f in found if f['check'] != 'not-run'] or state in ('red', 'missing')
-    # a job still out: there is no verdict yet, whatever is already known (the hits so far are printed)
-    code = 3 if running else 1 if bad else 2 if unjudged or found or state == 'unknown' else 3 if state == 'running' else 0
-    return code, dict(commit=sha, base=base, branch=branch, gate=gate, exit=code, verdict=WORDS[code], green=state, green_detail=words, findings=found, listed=listed, accepted=ok, faults=faults, unjudged=unjudged,
-                      notes=notes, running=running, mutants=len(todo), killed=killed, run=ran, changed_code_lines=lines_changed)
-
-
-def why(rep):
-    """the exact reasons, for the last line"""
-    out = [*rep['faults'], *(['GitHub / Hugging Face: ' + rep['green']] if rep['green'] != 'green' else []), *rep['unjudged']]
-    if rep['findings']: out.append(f"{len(rep['findings'])} finding(s) to fix or accept")
-    return '; '.join(out)[:300]
-
-
-def show(rep, cfg_show=7):
-    sha = rep['commit']
-    print(f"\nPRE-REVIEW GATE  commit {sha[:12]}  base {rep['base'][:12]}  gate code: {'main' if rep['gate'] == MAIN else 'this checkout'}")
-    print(f"  green on this commit   {rep['green'].upper():8} {rep['green_detail']}")
-    if rep['running']: print(f"  job checks             STILL RUNNING on Hugging Face ({rep['mutants']} mutants): no verdict yet")
-    else: print(f"  mutation               {rep['run']} of {rep['mutants']} mutants run, {rep['killed']} caught")
-    for title, rows in (('MUST FIX OR ACCEPT', rep['findings']), ('LISTED for the reviewer (does not block)', rep['listed'])):
-        count = {}
-        for f in rows: count[f['check']] = count.get(f['check'], 0) + 1
-        print(f"  {title}: {len(rows)} {count if count else ''}")
-        per = {}
-        for f in rows:
-            k = (f['file'], f['check']); per[k] = per.get(k, 0) + 1
-            if per[k] <= (cfg_show if rows is rep['findings'] else 3): print(f"  [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['what']}\n      {f['code']}")
-    for f in rep['accepted']: print(f"  accepted [{f['id']}] {f['file']}:{f['line']} {f['check']}: {f['reason']}")
-    for x in rep['faults'] + rep['unjudged'] + rep['notes']: print('  ' + x)
-    if rep['green'] in ('missing', 'red'): print(f'  fix: push, then  python3 pipeline/cloud_checks.py suite --commit {sha}  (or wait for the green GitHub run)')
-    if rep['findings']: print('  fix: write the test (or the code) for each line above. To accept one, with the reason the reviewer reads, commit in ops/prereview/<branch>.yaml:\n    accept:\n    - {id: <id>, reason: "why this is right"}')
-
-
-def save(rep):
-    r = cc.git('rev-parse', '--git-common-dir')
-    d = (ROOT / r.stdout.strip() if r.returncode == 0 else ROOT / 'WORK') / 'ys_prereview'; d.mkdir(parents=True, exist_ok=True)
-    f = d / f"{rep['commit']}{'' if rep['gate'] == MAIN else '-own'}.json"; paidjob.atomic(f, json.dumps(rep, indent=1))
-    print(f'  for the reviewer brief: {f}')
-
-
-def main(argv, api=None, only=None):
-    """only: judge as this one copy (how main's copy of this file is run from a branch that changes it)"""
+def main(argv):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('--commit', default='HEAD'); a.add_argument('--work', default=str(ROOT)); a.add_argument('--report'); a.add_argument('--base', default=MAIN); a.add_argument('--wait', type=int, default=480); a.add_argument('--again', action='store_true')
+    a.add_argument('--work'); a.add_argument('--commit', default='HEAD'); a.add_argument('--report')
     o = a.parse_args(argv)
-    if o.report:
-        try: faults = report_format(pathlib.Path(o.report).read_text())
-        except (OSError, UnicodeDecodeError) as e: print(f'could not judge: not ready ({e})'); return 2
-        print('\n'.join(faults) or 'report format: ok'); return 1 if faults else 0
-    codes, reasons = [], []
     try:
-        if api is None:
-            from huggingface_hub import HfApi
-            api = HfApi()
-        r = net('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main')
-        if r.returncode: raise cc.NoVerdict('origin/main could not be fetched, so main\'s copy of the gate is not known: ' + r.stderr.strip()[-200:])
-        copies = [only] if only else gates()
-        if copies == ['disk'] and not only: print('NOTE: main has no pre-review gate yet, so this commit is judged by this checkout\'s own copy: the reviewer must read the gate itself')
-        if len(copies) > 1: print("NOTE: this checkout's gate differs from main's: main's copy judges, and this one runs as well; both must be satisfied")
-        for gate in copies:
-            mine = 'scripts/prereview.py'
-            if gate == MAIN and not only and source_of(MAIN, mine) != (ROOT / mine).read_text():
-                codes.append(module('prereview_main', source_of(MAIN, mine), mine).main(argv, api, only=MAIN)); continue
-            code, rep = judge(api, o, gate); show(rep); save(rep); codes.append(code); reasons.append(why(rep) if code in (1, 2) else '')
-    except cc.NoVerdict as e: print(e); codes.append(2)
-    except paidjob.Stop as e: print(e); codes.append(2)
-    except Exception as e: print(f'the gate broke ({type(e).__name__}: {str(e)[:300]}). Run the same command again: a job that exists is picked up, not relaunched.'); codes.append(2)
-    code = worst_of(codes)
-    if not only: print(WORDS[code] + ''.join(f': {w}' for w in dict.fromkeys(reasons) if w))
-    return code
+        if o.report:
+            faults = report_format(pathlib.Path(o.report).read_text())
+            print('\n'.join(faults) or 'report format: ok'); return 1 if faults else 0
+        if not o.work: raise Cannot('--work <the work copy of the branch to judge> is needed')
+        work = pathlib.Path(o.work).resolve()
+        rep = judge(work, o.commit); show(rep)
+        f = pathlib.Path(work, git(work, 'rev-parse', '--git-common-dir').strip(), 'ys_prereview', f"{rep['commit']}.json")
+        f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(rep, indent=1)); print(f'  for the reviewer brief: {f}')
+        why = rep['faults'] + rep['cannot'] + ([f"{len(rep['findings'])} finding(s) to fix or accept"] if rep['findings'] else [])
+        print(WORDS[rep['exit']] + (': ' + '; '.join(why)[:300] if why and rep['exit'] else ''))
+        return rep['exit']
+    except Cannot as e: print(f'could not judge: not ready: {e}'); return 2
+    except Exception as e: print(f'could not judge: not ready: the gate broke ({type(e).__name__}: {str(e)[:300]})'); return 2
 
 
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))
