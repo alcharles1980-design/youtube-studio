@@ -4,7 +4,7 @@ Every case runs in a scratch copy on a video made by `engine.py start`, walked t
 import csv, hashlib, json, pathlib, re, shlex, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MSG, DAY, SRC = 'Acme Corp, a company story video', '23 Dec 2026', 'chat, 23 Dec 2026 21:45 ET'
+MSG, DAY, SRC = 'BlackRock and Costco, a company story video', '23 Dec 2026', 'chat, 23 Dec 2026 21:45 ET'
 TOPIC, OPENING = '**Albert said yes** to the topic, title A and the angle (date)', '**Albert approved the opening** (date; his own words only tick this box)'
 PAGES = ['channel/ENGINE.md', 'channel/PRODUCTION_PROCESS.md', 'content/_template/status.md', '.claude/commands/engine.md', '.claude/agents/showrunner.md', '.claude/agents/scout.md']
 TEMPLATE = (ROOT / 'content/_template/status.md').read_text()
@@ -123,9 +123,9 @@ try:
     v.snap()
     v.refused(v.record('topic'), 'no topic message on record: record-topic refuses')
     v.refused(v.record('opening'), 'no topic message on record: the opening refuses')
-    for name, kw in [('a paraphrase that speaks about him', dict(words='Albert wants a video about Acme Corp')), ('a question', dict(words='Should we do Acme Corp?')),
-                     ('one word', dict(words='Yes')), ('a deferral', dict(words='not yet, wait on Acme')), ('a message from before 23 Dec', dict(date='22 Dec 2026')),
-                     ('a future date', dict(date='1 Jan 2099')), ('a date that does not exist', dict(date='31 Nov 2026')), ('no source', dict(source='x'))]:
+    for name, kw in [('a paraphrase that speaks about him', dict(words='Albert wants a video about BlackRock')), ('a question', dict(words='Should we do BlackRock?')),
+                     ('one word', dict(words='Yes')), ('a deferral', dict(words='not yet, wait on BlackRock')), ('a message from before 23 Dec', dict(date='22 Dec 2026')),
+                     ('a future date', dict(date='1 Jan 2099')), ('a message that names nothing of this video', dict(words='Yes and keep going and working round the clock on the company story')), ('a date that does not exist', dict(date='31 Nov 2026')), ('no source', dict(source='x'))]:
         v.refused(v.message(**kw), f'topic-message refuses {name}')
     v.refused(R.run('scripts/approve.py', 'topic-message', v.arg, '--words', MSG, '--source', SRC), 'topic-message never takes today\'s clock: --date is required')
     old = R.start(2, 'oldone', '2026-12-14'); old.snap()
@@ -135,12 +135,19 @@ try:
     v.refused(v.record('topic'), 'a topic-message line typed by hand (not in the ledger) is refused')
     ok('RECORD' not in v.step()['step'], 'and the engine does not print RECORD for it')
 
+    R = Repo(tmp, 4); v = R.start(); (R.d / v.arg / 'metadata.json').write_text('{broken'); v.snap()
+    v.refused(v.message(), 'topic-message refuses when the video\'s title cannot be read')
+    R = Repo(tmp, 5); v = R.start()
+    crash = R.run('-c', 'import sys; sys.path.insert(0, "scripts"); import approve, os; approve.put = lambda *a: os._exit(9); approve.main(sys.argv[1:])', 'topic-message', v.arg, '--words', MSG, '--date', DAY, '--source', SRC)
+    again = v.message()
+    ok(crash.returncode == 9 and again.returncode == 0 and R.led().count('| topic |') == 1 and v.text().count('**Topic message (') == 1, 'topic-message killed between its two writes: the same command finishes it, one row, one line', again.stderr)
+
     # ---- the whole walk on a real video
     R = Repo(tmp, 2); v = R.start()
     ok(v.message().returncode == 0, 'topic-message records his message', v.message().stderr)
     ok(f'**Topic message ({DAY}):** "{MSG}"' in v.text() and '| topic |' in R.led() and not re.search(r'- \[x\]', v.text()), 'it writes one line and a ledger row marked topic, and ticks nothing')
     v.snap()
-    v.refused(v.message('Acme Corp, another video'), 'a second topic message for the same video is refused')
+    v.refused(v.message('BlackRock again, another video'), 'a second topic message for the same video is refused')
     w = R.start(2, 'second'); w.snap()
     w.refused(w.message(), 'one message does not start a second video')
     shutil.rmtree(R.d / w.arg)

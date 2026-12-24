@@ -46,7 +46,7 @@ his word reaches a status page:
   python3 scripts/approve.py --help
 
 Dates are Albert's day (scripts/clock.py). The words are his: never reword them; our own label for the box is marked as ours in the ledger."""
-import datetime, hashlib, os, pathlib, re, sys
+import datetime, hashlib, json, os, pathlib, re, sys
 DEFER = re.compile(r"^\W*(no|nope|not yet|not now|not sure|wait|later|hold on|hold|pending|maybe|undecided|no thanks|don't|do not|stop)\b[\s\S]{0,40}$", re.I)   # a short answer that starts with a refusal or a deferral ("not yet, wait") is not a yes either
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -417,6 +417,17 @@ def video_day(folder):
     except ValueError: return None
 
 
+NOT_A_NAME = set('a an and are at be by can company content do explained for from get go how i in into is it its let lets like make makes me money my new of on one our story that the this to turned us video videos we what who why with work works you your youre'.split())
+
+
+def names_video(folder, words):
+    """True when the message shares a word with this video's title (company names carry it): a message about something else is not this video's."""
+    try: title = str(json.loads((folder / 'metadata.json').read_text())['title'])
+    except (OSError, ValueError, KeyError, TypeError) as err: die(f'{folder.name}/metadata.json: the title cannot be read ({type(err).__name__}), so what the message must name is not known; nothing was changed.')
+    said_ = lambda t: {w for w in re.findall(r'[a-z0-9]+', t.lower().replace("'", '').replace('’', '')) if len(w) > 2 and not w.isdigit()} - NOT_A_NAME
+    return bool(said_(title) & said_(words))
+
+
 def topic_record(folder):
     """-> (dict(date, words, source), None) for the topic message on record for this video, else (None, why). The line on the page AND the ledger row."""
     lines = TOPIC_LINE.findall((folder / 'status.md').read_text())
@@ -482,6 +493,7 @@ def topic_message(a):
     if day is None: die('--date is the day HE sent it, written like 24 Dec 2026')
     if day < STANDING_FROM or day > clock.today(): die(f'{d}: the standing decision covers messages from 23 Dec 2026 to today')
     if video_day(folder) is None or video_day(folder) < STANDING_FROM: die(f'{folder.name} is not a new video (started from 23 Dec 2026): ask him as before')
+    if not names_video(folder, words): die(f"that message names nothing in this video's title, so it is not this video's topic message. Give the message in which he named it, or ask him as before.")
     line = f'**Topic message ({d}):** "{words}" ; source: {source}'
     text = page.read_text(); there = TOPIC_LINE.findall(text)
     mine = [r for r in ledger_rows() if r['yn'] == 'topic' and r['video'] == folder.name]
