@@ -6,7 +6,7 @@ Branch: ops/check-results-by-log
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- hand-off report to the main chat; then a fresh review. Ship 2 (one commit budget for the dataset) is not started.
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
