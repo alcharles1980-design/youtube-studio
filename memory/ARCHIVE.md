@@ -200,3 +200,12 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-21 · A source-window test (render_video 900 chars) broke when a loop grew: widen windows or keep edits short _(ops/hf-cloud-v2, unknown)_
 - 2026-12-21 · Test the cap through run() on a raw api with literal numbers and keep the mutations in the test file; fakes must return 404 or the wedge path is never tested _(ops/hf-cloud-v2, unknown)_
 - 2026-12-21 · huggingface_hub 2.7 transport errors (httpx2) are not OSError: classify by module _(ops/hf-cloud-v2, unknown)_
+- 2026-12-21 · findings_A.md counted 2 hits from other channels (12 Dec WSJ, More Perfect Union) as breakouts with no ordinary videos of their own; same-channel only, big-number hook is 4/7 against 3/10 _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Merging main brings main's media into the index and the pre-commit media check blocks the merge commit as if the branch added them; check git diff --cached --diff-filter=A origin/main, then --no-verify with the reason _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Main added two single-coder SpaceX rows to videos.csv; compare A after the merge gives 11 against 11, so findings_A.md no longer matches a re-run _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · agree --write replaced the earlier round's reliability.json: a round-based record must append; judging on the last round alone hid that chapters fails pooled (21/28) _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Resolving lesson files in a merge by keeping both sides duplicated lines and reopened done ideas: take main's side, then append only the branch's new lines _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Calling every gap in a findings table a lead ignored the tool's own lead rule (2x agreement tolerance, 30 points); read the Reading column before grading _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · A reliability rule picked after seeing the counts must say so and what the alternative would change _(structure-study-A, claude-opus-5-5)_
+- 2026-12-21 · Seven review rounds on the cloud orchestrator each found a new double charge; patching cases did not converge, so the cloud path was switched off and rewritten minimal (ops/hf-cloud-v2) _(ops/hf-phase1, unknown)_
+- 2026-12-21 · A branch passed its own tests and preflight yet broke every local hook film (preloadFor undefined): only a real smoke film caught it; tests/test_local_render_smoke.py now films a real hook _(ops/hf-phase1, unknown)_
