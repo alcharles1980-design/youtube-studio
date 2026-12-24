@@ -22,7 +22,7 @@ evals/gate_log.csv (column report_sha256) and contract_check counts a report onl
       channel/; pipeline/qa/; in the working tree, the commits since launch HEAD and git-ignored files; anything else is a NOTE; launch uses the same rule; other changes are listed, not rejected, so production and reviews can run side by side). Then logs the
       round with the report's sha256, files the "Suggestion:" line, and prints PASS, FIX FIRST or NEEDS ALBERT. A report that fails a check is moved to
       audits/_rejected/, is logged as a rejected round, and counts as a round. --sha: the first characters of the sha256 the reviewer reported; save refuses on a mismatch.
-  python3 scripts/review.py save code REPORT.md [--area A] [--change C]   keep a code or render review in docs/reviews/ and count it (scripts/fix_rounds.py; C defaults to the branch name; name the report C_review<N>.md)
+  python3 scripts/review.py save code REPORT.md [--area A] --change C     keep a code or render review in docs/reviews/ and count it (scripts/fix_rounds.py; C is the change's id, required; name the report C_review<N>.md)
   python3 scripts/review.py status content/<folder>      rounds, newest report and pending launches for every kind
   python3 scripts/review.py --help
 
@@ -627,7 +627,7 @@ def main(a):
     if cmd == 'save' and a[1:2] == ['code']:      # a code or render review: saved and counted by the failed-fix-rounds rule, per change (PILOT_LESSONS 220), the only writer of ops/fix_rounds.csv
         import fix_rounds
         opts = dict(zip(a[3::2], a[4::2]))
-        if len(a) not in (3, 5, 7) or set(opts) - {'--area', '--change'} or len(opts) * 2 != len(a) - 3: die('usage: review.py save code REPORT.md [--area <area>] [--change <name>]')
+        if len(a) not in (3, 5, 7) or set(opts) - {'--area', '--change'} or len(opts) * 2 != len(a) - 3: die('usage: review.py save code REPORT.md [--area <area>] --change <id>')
         try: kept = fix_rounds.record_review(a[2], opts.get('--area', ''), opts.get('--change', ''))
         except fix_rounds.Bad as e: die(str(e), 1)
         print(f'saved: {kept.relative_to(ROOT)} (commit it with ops/fix_rounds.csv)'); return 0

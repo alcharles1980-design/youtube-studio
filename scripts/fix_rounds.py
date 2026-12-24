@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Failed fix rounds on one change, then redesign (docs/QUALITY_SYSTEM.md Q4; PILOT_LESSONS 220, 21 Dec 2026; per change since 23 Dec 2026). The limit is LIMIT below.
 
-  python3 scripts/review.py save code REPORT [--area A] [--change C]   THE ONLY way a review reaches the log (area from its "Area:" line, REAL rows counted, ids from its table); there is no hand logging
+  python3 scripts/review.py save code REPORT [--area A] --change C     THE ONLY way a review reaches the log (area from its "Area:" line, REAL rows counted, ids from its table); there is no hand logging
   python3 scripts/fix_rounds.py status                                failed rounds and freezes per change, and what check would refuse here
   python3 scripts/fix_rounds.py spec-sha A | redesign A [--change C]  hash of docs/redesign/A.md | thaw with the reviewed spec (the review saved with review.py save code)
   python3 scripts/fix_rounds.py thaw A [--change C]                   thaw on Albert's recorded word (python3 scripts/approve.py record --thaw A ...)
   python3 scripts/fix_rounds.py check --base REF                      (ship.sh) exit 1 when this branch patches a frozen change, continues one, narrows a frozen area's paths, fixes an unlogged
                                                                       finding, or the log was edited
 
-A CHANGE is one piece of work and it is STATED, never guessed: --change at save time (default: the branch name, "/" read as "-"), written in the row. Its reports are named
+A CHANGE is one piece of work and it is STATED, never guessed: --change at save time (required; letters, digits, . _ -; the branch name with "/" as "-" will do until the id scheme lands),
+written in the row. No default, no lookup on the network. Its reports are named
 <change>_review<N>.md, N the next number. One report is one round however many areas it is saved for. A failed fix round = a report that still finds REAL after an earlier REAL one of the
 same change. A clean report starts the count again only when it reviewed a LATER commit and covers every area the open rounds named. After LIMIT failed rounds the change takes no more
 commits but records and redesign documents, until each of those areas has a reviewed redesign (or Albert's recorded word). Content is compared for one thing only: work that holds
@@ -186,11 +187,6 @@ def added(rs, was):
     return [r for r in rs if ident(r) not in before]
 
 
-def branch_name():
-    r = subprocess.run(['git', 'symbolic-ref', '--short', '-q', 'HEAD'], cwd=ROOT, capture_output=True, text=True)
-    return r.stdout.strip().replace('/', '-') if r.returncode == 0 else ''
-
-
 def continues(base, known, mine_name=()):
     """-> the frozen changes (not in mine_name) most of whose reviewed lines this branch holds."""
     mine = changed_lines(git(*PLAIN, 'diff', '--no-renames', '--no-ext-diff', '--no-textconv', base, 'HEAD')); out = []
@@ -289,12 +285,11 @@ def record_review(report, area='', change=''):
     base = my_base(); commit = f'{base}..{git("rev-parse", "HEAD").strip()}'
     if real == 0 and src.resolve() == (ROOT / REDESIGN / f'{area}.review.md').resolve(): change = f'redesign:{area}'      # the approval of a redesign is no round of any change
     else:
-        stated = change; change = change or branch_name()
-        if not re.fullmatch(r'[A-Za-z0-9_-]+', change): raise Bad('no branch to name the change after: give --change <name>')
-        have = {change_of(r) for r in added(rs, log_at(base) or []) if r['event'] == 'review' and not change_of(r).startswith('redesign:')}
-        if not stated and have and change not in have: raise Bad(f'this branch already has reviews under {", ".join(sorted(have))}: give --change <that name> (or --change {change} if it really is other work)')
+        have = sorted({change_of(r) for r in added(rs, log_at(base) or []) if r['event'] == 'review' and not change_of(r).startswith('redesign:')})
+        if not re.fullmatch(r'[A-Za-z0-9._-]+', change): raise Bad('say which change this review is of: --change <id> (letters, digits, . _ -; until the id scheme lands, the branch name with "/" as "-")' +
+                                                                   (f'. Reviews on this branch so far are of: {", ".join(have)}' if have else ''))
         m = re.fullmatch(re.escape(change) + r'_review(\d+)\.md', src.name)
-        if not m: raise Bad(f'the report of change "{change}" is named {change}_review<N>.md, not {src.name} (another change: --change <name>)')
+        if not m: raise Bad(f'the report of change "{change}" is named {change}_review<N>.md, not {src.name} (another change: its own --change <id>)')
         mine = [r for r in rs if r['event'] == 'review' and change_of(r) == change]
         same = [r for r in mine if r['sha'] == sha]
         if any(r['sha'] == sha and r not in same for r in rs if r['event'] == 'review') or (same and pathlib.PurePosixPath(same[0]['source']).name != src.name):
@@ -411,9 +406,9 @@ def check(base):
         elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):
             bad.append(f'the redesign row for {r["area"]} has no matching approval: {redesign_problem(r["area"], r["sha"], rs[:k])}')
         elif r['event'] == 'thaw' and r['sha'] not in albert_words(r['area']): bad.append(f'the thaw row for {r["area"]} has no recorded word of Albert\'s behind it')
-    # which changes this branch is: stated only (the names on the rows it added, and its own name)
-    carried = {change_of(r) for r in new if r['event'] == 'review' and not change_of(r).startswith('redesign:')} | {branch_name()}
-    known = records(rs, {r['sha'] for r in new if r['event'] == 'review'} | {f'/{c}_review' for c in carried if c})
+    # which changes this branch is: stated only (the names on the rows it added)
+    carried = {change_of(r) for r in new if r['event'] == 'review' and not change_of(r).startswith('redesign:')}
+    known = records(rs, {r['sha'] for r in new if r['event'] == 'review'} | {f'/{c}_review' for c in carried})
     cold = sorted(c for c in carried if known.get(c, {}).get('frozen'))
     for c in continues(base, known, carried & set(known)):
         bad.append(f'this continues frozen change {c} (most of its reviewed lines are on this branch): change {c} is FROZEN. Save it as {c}, or do the redesign. {how_to_go_on(c, known[c]["open"])}')

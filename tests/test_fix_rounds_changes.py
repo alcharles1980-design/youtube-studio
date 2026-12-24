@@ -1,6 +1,6 @@
 """Failed fix rounds are counted per change, not per area (docs/QUALITY_SYSTEM.md Q4, note of 23 Dec 2026): runs the real scripts in a scratch repo.
 Albert, 23 Dec 2026 22:09 ET: "failed review rounds should be per change instead, and take that up to 4 or 5 ... keep fixing them until they're done."
-A change is the name stated when its review is saved (default: the branch), never guessed from content, trailers or other branches. Every refusal is asked of `check` AND `status`.
+A change is the id stated when its review is saved (--change, required), never guessed from content, trailers or other branches. Every refusal is asked of `check` AND `status`.
 The cases named "early attack" are the ones an unlogged attack pass broke on the first version. Mutation check: each rule line broken in a copy must make a scenario fail.
 Run: python3 tests/test_fix_rounds_changes.py"""
 import pathlib, re, sys
@@ -146,7 +146,8 @@ def another_name_on_the_same_branch(script):
     r = Repo(script)
     try:
         first = frozen_on_work(r)
-        rc, out = r.save(report(('Z1', 'REAL')), '--area', 'alpha', name='work_review1.md'); assert rc != 0 and 'already has reviews under aaa' in out, 'a name left to default: ' + out
+        f = r.d / 'work_review1.md'; f.write_text(report(('Z1', 'REAL'))); rc, out = r.run('review.py', 'save', 'code', str(f), '--area', 'alpha')
+        assert rc != 0 and '--change <id>' in out and 'are of: aaa' in out, 'no change stated: ' + out
         rc, out = save(r, 'zzz'); assert rc != 0 and 'continues frozen change aaa' in out, 'a name stated: ' + out
         start(r, 'fresh'); r.g('cherry-pick', first); rc, out = save(r, 'zzz'); assert rc != 0 and 'continues frozen change aaa' in out, out
         rc, out = save(r, 'aaa', 1); assert rc == 0 and 'FROZEN by the record on another branch' in out, 'under its own name the other record still counts: ' + out
@@ -279,10 +280,12 @@ def names_and_numbers(script):
             rc, out = r.save(text, name=name); assert rc != 0 and 'is named work_review<N>.md' in out, f'{name}: {out}'
             (r.d / name).unlink()
         rc, out = r.save(text, name='work_review2.md'); assert rc != 0 and 'next report of change "work" is work_review1.md' in out, out
-        rc, out = r.save(text, '--change', 'no/slash', name='work_review1.md'); assert rc != 0, out
-        rc, out = r.save(text, name='work_review1.md'); assert rc == 0 and 'change work' in out, 'the default name is the branch: ' + out
+        for bad in ('no/slash', 'two words', ''):
+            rc, out = r.save(text, '--change', bad, name='work_review1.md'); assert rc != 0 and '--change <id>' in out, f'{bad!r}: {out}'
+        f = r.d / 'work_review1.md'; f.write_text(text); rc, out = r.run('review.py', 'save', 'code', str(f)); assert rc != 0 and '--change <id>' in out, 'no default, not even the branch: ' + out
+        rc, out = r.save(text, name='work_review1.md'); assert rc == 0 and 'change work' in out, out
         commit(r); rc, out = r.save(report((2, 'REAL')), name='work_review3.md'); assert rc != 0 and 'work_review2.md' in out, out
-        r.g('switch', '-q', '--detach'); rc, out = r.save(report((2, 'REAL')), name='work_review2.md'); assert rc != 0 and 'give --change' in out, out
+        r.g('switch', '-q', '--detach'); rc, out = r.save(report((2, 'REAL')), '--change', '157', name='157_review1.md'); assert rc == 0 and 'change 157' in out, 'an id that is no branch: ' + out
     finally: r.close()
 
 
@@ -331,8 +334,8 @@ def cannot_look_refuses(script):
         frozen_on_work(r)
         log = r.d / 'ops/fix_rounds.csv'; good = log.read_text()
         start(r, 'broken'); log.write_text(good + 'half a row'); r.g('commit', '-qam', 'damaged log that holds the frozen reviews')
-        start(r, 'aaa'); patch(r); r.g('branch', '-D', 'work')
-        rc, out = r.check(); assert rc == 1 and 'cannot be read' in out, 'the only record of this name is damaged: refuse: ' + out
+        start(r, 'fresh'); patch(r, 'a/y.py', OTHER); r.g('branch', '-D', 'work')
+        rc, out = save(r, 'aaa', 1); assert rc != 0 and 'cannot be read' in out, 'the only record of this name is damaged: refuse: ' + out
         rc, out = r.fr('check', '--base', 'no-such-ref'); assert rc == 1 and 'fix rounds: ok' not in out and 'Traceback' not in out, out
         r.g('branch', '-D', 'broken'); start(r, 'again')
         text = report((1, 'REAL')); (r.d / 'docs/reviews').mkdir(parents=True, exist_ok=True); (r.d / 'docs/reviews/again_review1.md').write_text(text)      # killed after the copy, before the row
@@ -396,7 +399,8 @@ MUTATIONS = {
     'no floor of lines': ('MOSTLY, ENOUGH = 0.5, 4 ', 'MOSTLY, ENOUGH = 0.5, 1 ', a_tiny_overlap_is_not_a_continuation),
     'indentation kept': ('out.add((path, l[0] + l[1:].strip()))', 'out.add((path, l))', mostly_the_frozen_lines),
     'save does not check continuation': ("if other: raise Bad(f'this continues", "if False: raise Bad(f'this continues", another_name_on_the_same_branch),
-    'name defaults past the branch rows': ("if not stated and have and change not in have: raise", "if False: raise", another_name_on_the_same_branch),
+    'a default is guessed': ("    base = my_base(); commit", "    change = change or 'work'\n    base = my_base(); commit", names_and_numbers),
+    'any id accepted': ("if not re.fullmatch(r'[A-Za-z0-9._-]+', change): raise", "if False: raise", names_and_numbers),
     'a second save claims the new commit': ("if same: commit = same[0]['commit'] or commit", 'pass', a_second_area_keeps_the_commit),
     'any report name': ("if not m: raise Bad(f'the report of change", "if not m: m = re.match('(1)', '1')\n        if False: raise Bad(f'the report of change", names_and_numbers),
     'any number': ("if not same and int(m.group(1)) != max(used, default=0) + 1: raise", "if False: raise", names_and_numbers),

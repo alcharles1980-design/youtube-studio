@@ -28,7 +28,9 @@ class Repo:
         if not name:      # the next report of this branch's own change
             branch = s.g('branch', '--show-current'); rows = [l.split(',') for l in (s.d / 'ops/fix_rounds.csv').read_text().splitlines()]
             name = f'{branch}_review{1 + max([0] + [int(v[5].rsplit("_review", 1)[1][:-3]) for v in rows if len(v) == 9 and v[7] == branch])}.md'
-        f = s.d / name; f.write_text(text); return s.run('review.py', 'save', 'code', str(f), *a)
+        f = s.d / name; f.write_text(text)
+        if '--change' not in a: a = (*a, '--change', s.g('branch', '--show-current'))
+        return s.run('review.py', 'save', 'code', str(f), *a)
     def commit(s, path, msg):
         p = s.d / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(msg); s.g('add', '-A'); s.g('commit', '-qm', msg)
     def check(s, base=None): return s.fr('check', '--base', base or s.base)
