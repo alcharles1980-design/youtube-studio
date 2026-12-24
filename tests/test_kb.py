@@ -719,7 +719,7 @@ def test_finding_guards_no_test_held(t):
         def twice(root): calls.append(1); got, rep = keep(root); return (got[:-1] if len(calls) == 2 else got), rep
         kb.load = twice; rc, o, e = run(d, 'check'); ok(rc == 2 and 'check: FAIL' in o, f'two builds that differ fail check: {rc} {o[-120:]}')
     finally: kb.load = keep
-    d = repo(t / 'g5', **{'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + '  - id: DR01\n    text: Refuse a hand-typed cost row.\n    findings: []\n'}); p = kb.load(d)[1]['problems']
+    d = repo(t / 'g5', **{'ops/design_rules.yaml': FILES['ops/design_rules.yaml'] + '  - id: DR01\n    text: Refuse a hand-typed cost row.\n    findings: ["rf:a_review1:other"]\n'}); p = kb.load(d)[1]['problems']          # as many findings, other ones
     ok(any('ops/design_rules.yaml' in x and 'dr:DR01 is used twice' in x for x in p), f'one rule id twice with the same words and other findings is named: {p}')
     inbox = grid_page('inbox', [*SAMPLE['inbox'], 'mood'], [[*SAMPLE['inbox'].values(), 'calm']])
     d = repo(t / 'g4', **{'evals/INBOX.md': inbox}); got, rep = kb.load(d); ok(not [r for r in got if r['source'] == 'evals/INBOX.md'] and any('does not know: "mood"' in x for x in rep['problems']), f'the rows of a table that cannot be placed are not half-read: {[r["id"] for r in got if r["source"] == "evals/INBOX.md"]} {rep["problems"]}')
