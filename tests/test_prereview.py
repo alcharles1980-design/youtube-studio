@@ -7,6 +7,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import yaml
 import prereview as P
 FAILS = []
+OLD, NEW = 'R' + '1', 'R' + '21g'      # built here: a written rule id would file this test under that rule
 CFG = yaml.safe_load((ROOT / 'ops/prereview.yaml').read_text())
 
 
@@ -152,6 +153,7 @@ def test_only_mains_gate_on_another_folder_says_ready():
     B = Box(); good = {'pipeline/a.py': 'x = 1\n'}
     B.commit(good); rc, out = B.gate(); expect(rc == 0, f'rc {rc}: {out[-900:]}')
     rc, out = B.gate(tool=B.work / 'scripts/prereview.py'); expect(rc == 2 and 'inside the work copy' in out and 'ready for review' not in out, f'run from the branch: rc {rc}: {out[-900:]}')
+    B.commit({'pipeline/a.py': PY}); rc, out = B.gate(tool=B.work / 'scripts/prereview.py'); expect(rc == 2 and 'heavy-lock' in out, f'from the branch, even with findings, it could not judge: rc {rc}: {out[-900:]}'); B.commit(good)
     f = B.main / 'ops/prereview.yaml'; was = f.read_text(); f.write_text(was + '# local\n')
     rc, out = B.gate(); expect(rc == 2 and "is not main's" in out, f'a changed gate file in the runner: rc {rc}: {out[-900:]}'); f.write_text(was)
     B.commit({**good, 'ops/prereview.yaml': yaml.safe_dump(dict(rules={r: 'off' for r in CFG['rules']}, checks=[])), 'pipeline/b.py': PY})
@@ -182,20 +184,20 @@ def test_accepting_one_line_does_not_accept_a_second():
     expect('accepted [' + fid in B.out and good in B.out and 'ops/prereview/feat-x.yaml' in B.out.split('READ THESE')[-1], f'the reviewer sees the reason and the file: {B.out[-900:]}')
     rc, rep = B.judge({'pipeline/a.py': two, **accept(good)})
     expect(rc == 1 and len(rep['findings']) == 2 and 'match nothing now' in B.out, f'a second identical line is not covered: rc {rc}: {hits(rep)} {B.out[-900:]}')
-    rc, rep = B.judge({'pipeline/a.py': 'x = 1\n', 'ops/prereview/feat-x.yaml': 'accept: [oops'}); expect(rc == 1 and 'cannot be read' in B.out, f'a damaged file: rc {rc}: {B.out[-900:]}')
+    rc, rep = B.judge({'pipeline/a.py': 'x = 1\n', 'ops/prereview/feat-x.yaml': 'accept: 5\n'}); expect(rc == 1 and 'cannot be read' in B.out, f'a damaged file: rc {rc}: {B.out[-900:]}')
 
 
 def test_contracts():
     base = {'.agent-team.yaml': 'ci_setup: |\n  timeout -k 10 100 sudo x\n  timeout 200 y\n', 'scripts/repo_ci.sh': 'L="${REPO_CI_SETUP_LIMIT:-900}"\n', '.github/workflows/validate.yml': 'jobs:\n  a:\n    timeout-minutes: 20\n',
-            'scripts/ship.sh': 'T="${SHIP_TIMEOUT:-1800}"\nbash scripts/guard.sh\n', 'scripts/guard.sh': 'python3 scripts/deep.py\n', 'scripts/deep.py': '', 'scripts/other.py': '', 'channel/RULES.md': '## R1 Pace\n', 'channel/CURRENT_RULES.md': 'R1\n'}
+            'scripts/ship.sh': 'T="${SHIP_TIMEOUT:-1800}"\nbash scripts/guard.sh\n', 'scripts/guard.sh': 'python3 scripts/deep.py\n', 'scripts/deep.py': '', 'scripts/other.py': '', 'channel/RULES.md': f'## {OLD} Pace\n', 'channel/CURRENT_RULES.md': f'{OLD}\n'}
     B = Box(files=base)
     rc, rep = B.judge({'scripts/deep.py': 'x = 1\n', 'scripts/other.py': 'y = 1\n'}); expect(rc == 0 and rep.get('read_these') == ['scripts/deep.py'], f'two steps from ship.sh, and only that: rc {rc} {rep.get("read_these")} {B.out[-900:]}')
     rc, rep = B.judge({'scripts/repo_ci.sh': 'L="${REPO_CI_SETUP_LIMIT:-300}"\n'}); expect(rc == 1 and 'add up to 300 s' in B.out, f'inner not under outer: rc {rc}: {B.out[-900:]}')
     rc, rep = B.judge({'.github/workflows/validate.yml': 'jobs:\n  a:\n    timeout-minutes: 30\n'}); expect(rc == 1 and 'longest job limit 1800' in B.out, f'job not under the wait: rc {rc}: {B.out[-900:]}')
     rc, rep = B.judge({'scripts/ship.sh': 'echo\n'}); expect(rc == 1 and 'cannot be read' in B.out, f'a number that cannot be read is not a pass: rc {rc}: {B.out[-900:]}')
-    new = {'channel/RULES.md': '## R1 Pace\n- **R21g New** x\n', 'a.py': ''}
-    rc, rep = B.judge(new); expect(rc == 1 and 'R21g is not in' in B.out, f'a new rule missing from the view: rc {rc}: {B.out[-900:]}')
-    rc, rep = B.judge({**new, 'channel/CURRENT_RULES.md': 'R1\nR21g\n'}); expect(rc == 0, f'and in the view: rc {rc}: {B.out[-900:]}')
+    new = {'channel/RULES.md': f'## {OLD} Pace\n- **{NEW} New** x\n', 'a.py': ''}
+    rc, rep = B.judge(new); expect(rc == 1 and f'{NEW} is not in' in B.out, f'a new rule missing from the view: rc {rc}: {B.out[-900:]}')
+    rc, rep = B.judge({**new, 'channel/CURRENT_RULES.md': f'{OLD}\n{NEW}\n'}); expect(rc == 0, f'and in the view: rc {rc}: {B.out[-900:]}')
     rc, rep = B.judge({'tests/test_a.py': '# ' + 'PL' + '208\nimport subprocess\nsubprocess.run(["x"])\n'}); expect(rc == 0 and hits(rep, 'listed') == [('bare-id', 'tests/test_a.py', 1)] and hits(rep) == [], f'a test file: listed only: rc {rc} {hits(rep, "listed")}')
 
 
