@@ -10,7 +10,7 @@ Two passes:
      min_region_share of the frame whose pixels change less than diff_threshold for more than max_still_region_s (2.0 s) FAILs, with its time. Windows of a numeric hold card
      (exempt) are skipped. ffmpeg reads the film (as pace_check.py does).
 Limits: the plan pass trusts the plan's tags; the pixel pass sees any change (a blinking cursor counts as motion) and only the probe's frames (the body, 320 px wide)."""
-import pathlib, subprocess, sys
+import json, pathlib, subprocess, sys
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import imagery_plan as ip
