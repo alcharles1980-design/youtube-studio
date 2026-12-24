@@ -608,11 +608,12 @@ def real_session_repo(td, ignore_ledger):
     (work / 'learning/retros/t.jsonl').write_text(json.dumps({'task': 'x', 'outcome': 'success', 'fingerprint': fp}) + '\n')
     (work / 'learning/retros/feat-x.jsonl').write_text(json.dumps({'task': 'x', 'outcome': 'success', 'fingerprint': fp}) + '\n')
     g_(work, 'add', '-A'); g_(work, 'commit', '-qm', 'retro'); return work, g_(work, 'rev-parse', 'HEAD').stdout.strip()
+REAL_ARGS = ('title', '--checks-changed', 'TEST ONLY: the real session scripts are copied in')      # adapter.py is on the changed-checks list
 env_real = {'HOME': os.environ.get('HOME', '/tmp'), 'CLAUDE_PROJECT_DIR': ''}
 with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = real_session_repo(td, ignore_ledger=True)
     scenario(td, head, runs={head: [done('pull_request')], MSHA: [done('push')]})
-    r, calls = ship(td, work, {'CLAUDE_PROJECT_DIR': str(work)})
+    r, calls = ship(td, work, args=REAL_ARGS, extra_env={'CLAUDE_PROJECT_DIR': str(work)})
     check('R1: with the REAL session.sh end, ship.sh gets past it and ships', r.returncode == 0 and 'Handoff complete' in r.stdout and 'SHIPPED' in r.stdout, r.stdout + r.stderr)
     check('R1: the real session.sh end left no tracked file changed', g_(work, 'status', '--porcelain', '--untracked-files=no').stdout == '')
 # R1 (rebuilt, join 1): a check of the test's OWN that writes a tracked file (a tracked sessions/ledger file, as the old session.sh end did) is named with the file and the command
@@ -620,7 +621,7 @@ with tempfile.TemporaryDirectory() as t:
     td = pathlib.Path(t); work, head = real_session_repo(td, ignore_ledger=False)
     scenario(td, head)
     stub_check = 'echo more >> sessions/ledger/feat-x.csv'
-    r, calls = ship(td, work, {'CLAUDE_PROJECT_DIR': str(work), 'SHIP_SESSION_CMD': stub_check})
+    r, calls = ship(td, work, args=REAL_ARGS, extra_env={'CLAUDE_PROJECT_DIR': str(work), 'SHIP_SESSION_CMD': stub_check})
     check('R1: a stub check that writes a tracked file stops ship.sh, naming the file and the command', r.returncode == 1 and 'sessions/ledger/feat-x.csv' in r.stderr and stub_check in r.stderr and calls == '', r.stdout + r.stderr)
     check('R1: the scratch repo holds .githooks/ (no "No such file" from lib.sh)', 'No such file' not in r.stdout + r.stderr, r.stdout + r.stderr)
 

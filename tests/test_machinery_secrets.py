@@ -88,7 +88,7 @@ def scratch():
     t = pathlib.Path(tempfile.mkdtemp()); (t / '.githooks').mkdir()
     for n in ('pre-commit', 'secret_patterns.sh', 'secret_patterns.py', 'secret-patterns.txt'): shutil.copy(ROOT / '.githooks' / n, t / '.githooks' / n)
     g = lambda *a: subprocess.run(['git', '-C', str(t), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], capture_output=True, text=True)
-    g('init', '-q', '-b', 'main'); (t / 'base.txt').write_text('base\n'); g('add', '-A'); g('commit', '-qm', 'base', '--no-verify')
+    g('init', '-q', '-b', 'main'); (t / 'base.txt').write_text('base\n'); (t / '.gitignore').write_text('__pycache__/\n'); g('add', '-A'); g('commit', '-qm', 'base', '--no-verify')      # the hook's py_compile leaves a .pyc holding the fake key; binaries are scanned too
     return t, g
 
 def hook(t, g, rel, content):
