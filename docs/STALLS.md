@@ -23,6 +23,7 @@ Exit 0 = nothing stalled, 1 = something is, 2 = nothing found stalled but a sour
 | Agent leases | no heartbeat for 30 min, or the machine restarted | nothing: resume the agent or close it |
 | Paid Hugging Face jobs | past timeout; ended but not booked; finished but not collected 15 min; a running job with no record (4 h) | books the cost of a COMPLETED, ERROR or CANCELED job (`paidjob.refresh`) |
 | Heavy lock, paid-job lock | holder dead, or held past 90 / 20 min | frees the heavy lock of a dead holder |
+| Free disk | under 6 GB on /tmp: the repo check in pre-push and heavy jobs refuse to start | nothing: it names how to look; delete only what you made |
 | Step files | no beat for the step's own limit, or its process gone | nothing |
 
 `stall.py --fix` never kills a process, never launches or cancels a paid job, never merges.

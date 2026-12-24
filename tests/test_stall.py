@@ -23,7 +23,7 @@ def scratch():
 
 def ctx(d, **kw):
     (d / 'agents').mkdir(exist_ok=True); (d / 'paid').mkdir(exist_ok=True)
-    return dict(dict(cfg=CFG, now=NOW, gh=Gh(), repo='o/r', own_run=None, procs=[], hf=None, store=d / 'agents', paid_dir=d / 'paid', heavy=d / 'heavy.lock', works=[d / 'WORK']), **kw)
+    return dict(dict(cfg=CFG, now=NOW, gh=Gh(), repo='o/r', own_run=None, procs=[], hf=None, store=d / 'agents', paid_dir=d / 'paid', heavy=d / 'heavy.lock', works=[d / 'WORK'], free_gb=lambda: 100.0), **kw)
 
 
 def one(items, kind):
@@ -298,6 +298,13 @@ def test_paid_lock_held_too_long():
             fcntl.flock(h, fcntl.LOCK_EX)
             i = one(stall.check_paid_lock(c), 'paid-lock'); assert i['stalled'] and i['idle_s'] > 29 * MIN, i
         assert f.read_text().startswith('pid '), 'the check does not wipe the holder line'
+
+
+def test_a_full_disk_is_reported_never_cleaned():
+    with scratch() as d:
+        out = stall.collect(ctx(d, free_gb=lambda: 5.8), fix=True); i = one(out, 'disk')
+        assert i['stalled'] and not i['fixed'] and '5.8 GB free' in i['what'] and stall.code(out) == 1, out
+        assert not stall.check_disk(ctx(d))
 
 
 # ---------- step files ----------

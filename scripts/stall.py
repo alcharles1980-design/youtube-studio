@@ -4,7 +4,7 @@
   python3 scripts/stall.py check [--fix] [--json] [--github] [--repo OWNER/NAME] [--new-within MIN] [--all]
 
 Looks at: GitHub runs and pull requests, local ship / push / check / render processes, the ship queue, agent leases, paid Hugging Face jobs,
-the heavy and paid-job locks, and step files (scripts/step_beat.py). Limits: ops/stall_limits.yaml.
+the heavy and paid-job locks, free disk, and step files (scripts/step_beat.py). Limits: ops/stall_limits.yaml.
 Exit: 0 nothing stalled, 1 something is, 2 nothing found stalled but a source could not be read (never taken as fine).
 --fix does ONLY this: re-run a failed CI job whose failure was in setup (once: first attempt only), free the ship queue or heavy lock of a dead
 process (not a cut-off ship that still holds its turn for --resume), book the cost of a paid job that has ended. It never kills a process,
@@ -336,6 +336,16 @@ def check_paid_lock(c):
                  stalled=dead or idle > lim, unstick=f'fuser -v {lock}; if the holder is stuck: kill <that pid> (its records are saved)')]
 
 
+# ---------- disk ----------
+def check_disk(c):
+    """under the floor no heavy job or repo check starts, so every push is refused (seen 23 Dec 2026 while building this)"""
+    import diskcheck
+    free = c['free_gb']()
+    if free >= diskcheck.MIN_FREE_GB: return []
+    return [item('disk', '/tmp', f'{free:.1f} GB free on the disk of /tmp, under {diskcheck.MIN_FREE_GB:g} GB: heavy jobs and pre-push refuse to start', 1, 0, stalled=True,
+                 unstick='du -xsh /tmp/* 2>/dev/null | sort -h | tail; delete only what you made (or: python3 scripts/media_prune.py clean)')]
+
+
 # ---------- 7 step files ----------
 def check_steps(c):
     import watchdog
@@ -367,7 +377,8 @@ def context(github_only=False, repo=None):
     import heavylock
     common = pathlib.Path(git_out('rev-parse', '--git-common-dir')); common = common if common.is_absolute() else ROOT / common
     works = [pathlib.Path(l[9:]) / 'WORK' for l in git_out('worktree', 'list', '--porcelain').splitlines() if l.startswith('worktree ')]
-    c.update(store=common / 'agents', paid_dir=common / 'ys_paid_runs', heavy=heavylock.path(), works=works or [ROOT / 'WORK'])
+    c.update(store=common / 'agents', paid_dir=common / 'ys_paid_runs', heavy=heavylock.path(), works=works or [ROOT / 'WORK'],
+             free_gb=lambda: __import__('diskcheck').free_gb('/tmp'))
     try:
         from huggingface_hub import HfApi
         c['hf'] = HfApi()
@@ -376,7 +387,7 @@ def context(github_only=False, repo=None):
 
 
 LOCAL = [('processes', check_processes), ('ship queue', check_ship_queue), ('agent leases', check_leases), ('paid jobs', check_paid),
-         ('heavy lock', check_heavy_lock), ('paid lock', check_paid_lock), ('steps', check_steps)]
+         ('heavy lock', check_heavy_lock), ('paid lock', check_paid_lock), ('disk', check_disk), ('steps', check_steps)]
 
 
 def collect(c, github_only=False, fix=False):
