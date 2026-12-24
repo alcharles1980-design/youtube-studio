@@ -34,7 +34,8 @@ CLIP_PIP = ['onnxruntime==1.23.2', 'tokenizers==0.22.1']      # = requirements-p
 # The same-scene check (pipeline/qa/scene_similarity.py, R19c): without embeddings it looks at nothing. DINOv2 small is in channel/models_allowed.yaml (Apache-2.0).
 SCENES_REPO, SCENES_REV = 'facebook/dinov2-small', 'ed25f3a31f01632728cabb09d1542f84ab7b0056'
 SCENES_FILES = ['config.json', 'preprocessor_config.json', 'model.safetensors']
-SCENES_PIP = ['torch==2.14.1+cpu', 'transformers==5.18.0', '--extra-index-url', 'https://download.pytorch.org/whl/cpu']
+# installed in ONE pip command with CLIP_PIP, so these cannot move the note-match runtime (transformers 5.18 pulled tokenizers 0.23 over the pin); 5.12 takes 0.22.1 and needs torchvision
+SCENES_PIP = ['torch==2.14.1+cpu', 'torchvision==0.29.1+cpu', 'transformers==5.12.0', '--extra-index-url', 'https://download.pytorch.org/whl/cpu']
 # every verdict line a pictures pack owes map.md's header: one that is absent did not run
 PACK_LINES = ('PACE', 'INFO', 'FRAME', 'VARIETY', 'UNIQUE', 'ARCHIVE', 'MOTION', 'LAYOUT', 'TEXTFIT', 'COUNT', 'NEARCOPY', 'SCENES', 'SHOTS', 'OCR', 'NOTEMATCH', 'LEGIBILITY')
 PRELOAD = 'import sys; from huggingface_hub import hf_hub_download as get; [get(sys.argv[1], f, revision=sys.argv[2]) for f in sys.argv[3:]]'
@@ -152,7 +153,7 @@ def scenes_setup(run, repo, video, env):
     """embeddings for the same-scene check, only for a commit that pins the model this job fetches. A failed install or fetch: no verdict (setup); a failed embed: SCENES reads NOT RUN"""
     f = repo / 'pipeline/qa/scene_similarity.py'
     if not f.exists() or SCENES_REV not in f.read_text(): return
-    run.must([sys.executable, '-m', 'pip', 'install', '-q', *SCENES_PIP])
+    run.must([sys.executable, '-m', 'pip', 'install', '-q', *SCENES_PIP, *CLIP_PIP])
     run.must([sys.executable, '-c', PRELOAD, SCENES_REPO, SCENES_REV, *SCENES_FILES])
     run.sh(['python3', 'pipeline/qa/scene_similarity.py', video, '--embed', '--quiet'], cwd=repo, limit=900, env=dict(env, OMP_NUM_THREADS=str(cpus())))
 

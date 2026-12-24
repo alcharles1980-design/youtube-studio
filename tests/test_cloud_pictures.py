@@ -174,6 +174,26 @@ def test_the_same_scene_check_gets_its_embeddings_in_the_job():
     assert res['ok'] and any('torch==' in c for c in ran) and any('facebook/dinov2-small ed25f3a3' in c for c in ran), (res['steps'], ran)
     import scene_similarity
     assert base.runner().SCENES_REV == scene_similarity.REVISION
+    last = [c for c in ran if 'pip install' in c and 'transformers==' in c]
+    assert len(last) == 1 and all(p in last[0] for p in base.runner().CLIP_PIP), ('a later install could move the note-match runtime', ran)
+
+
+def test_the_check_copy_has_every_media_folder_so_nothing_is_fetched_while_filming():
+    sys.path.insert(0, str(ROOT / 'pipeline/imagery'))
+    import media_sync
+    d = tmp(); v = video(d); files = []
+    for rel in ('visuals/backgrounds/a.jpg', 'visuals/depth/a.png', 'visuals/archive/r.jpg'):
+        f = v / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(rel.encode())
+        files.append(dict(path=rel, sha256=hashlib.sha256(rel.encode()).hexdigest(), hf_path=rel))
+    (v / 'visuals/media_manifest.json').write_text(json.dumps(dict(repo='r', files=files)))
+    copy = d / f'zz-{v.name}-pics'; pack.make_copy(dict(video=v, copy=copy))
+    fake = types.ModuleType('huggingface_hub')
+    def offline(*a, **k): raise OSError(f'the job is offline, and build.py asked for {a[1]}')
+    fake.hf_hub_download = offline; old = sys.modules.get('huggingface_hub'); sys.modules['huggingface_hub'] = fake
+    try: assert media_sync.fetch(copy) == 0
+    finally:
+        if old: sys.modules['huggingface_hub'] = old
+        else: sys.modules.pop('huggingface_hub', None)
 
 
 if __name__ == '__main__':

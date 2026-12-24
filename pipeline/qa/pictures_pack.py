@@ -69,7 +69,12 @@ def make_copy(p):
     for f in (video / 'visuals').iterdir():
         if f.is_file() and f.suffix.lower() in ('.py', '.json', '.yaml', '.yml', '.txt', '.csv'): shutil.copy(f, copy / 'visuals' / f.name)
     (copy / 'visuals/backgrounds').symlink_to(video / 'visuals/backgrounds')
-    if (video / 'visuals/archive').exists(): (copy / 'visuals/archive').symlink_to(video / 'visuals/archive')      # PILOT_LESSONS 207: archive pictures are real pictures too; the copy used to miss them
+    # PILOT_LESSONS 207: archive pictures are real pictures too. (23 Dec 2026) every other folder of the media manifest as well (depth maps): build.py fetches what the
+    # manifest lists and the copy lacks, which locally downloaded 345 files into the copy and in the offline cloud job stopped the film
+    m = video / 'visuals/media_manifest.json'
+    listed = {pathlib.PurePosixPath(r['path']).parts[1] for r in json.loads(m.read_text()).get('files', []) if r['path'].count('/') > 1} if m.exists() else set()
+    for d in sorted(listed | {'archive'}):
+        if (video / 'visuals' / d).is_dir() and not (copy / 'visuals' / d).exists(): (copy / 'visuals' / d).symlink_to(video / 'visuals' / d)
     for f in ('status.md', 'media.json'): assert not (copy / f).exists(), f'{f} in a check copy'
 
 _STEPS = {'work': None, 'n': 0}
