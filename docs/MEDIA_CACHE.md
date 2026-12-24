@@ -33,25 +33,29 @@ Taken by the author on the first version of the cache, before the checks above w
 The mirror is used only for a video that has `visuals/media_manifest.json` (its media already live on Hugging Face) and when a token is present.
 Any fault of the mirror or of the cache prints a `media cache:` line and the build makes the files itself, as before. No build stops for it.
 
-If reading the mirror fails (network, timeout, rate limit, token; anything but a 404), downloads not yet started are dropped, entries already
-fetched whole are kept, and the mirror is not asked again in that build. Entries that only failed to download are not uploaded again; an entry is
-re-uploaded only when it was fetched and failed the check. Entries new to the hub are then sent by a later build.
+If any call to the mirror fails (network, timeout, rate limit, token, a crash of the library; anything but a 404 on a download), the mirror is not
+asked again in that build: nothing more is fetched or uploaded. Entries already fetched whole are kept. An entry proven broken, and entries new to the
+hub, are sent by a later build whose reads all work.
 
 ### A Hub that never answers
-`huggingface_hub` 2.7.0 sets no timeout on its client, and `HF_HUB_ETAG_TIMEOUT` / `HF_HUB_DOWNLOAD_TIMEOUT` do not cover the lookup or the upload.
-So the cache puts a wall-clock limit of its own on every Hub call (constants at the top of `media_cache.py`):
+`huggingface_hub` 2.7.0 sets no time limit on its client, and some of its work runs in thread pools that Python waits for at exit. So every Hub call
+(lookup, download, upload) runs in a short-lived process of its own (`python3 media_cache.py --hub`), which the build kills and reaps at a wall-clock
+limit. Nothing of it can arrive late or keep the build alive. A Hub process whose build was itself killed ends 30 s after its limit.
 
-| Call | Limit | Silent Hub, measured 23 Dec 2026 (whole small build, process exit included) |
-|---|---|---|
-| lookup, per 500 paths | 60 s | 63 s |
-| download: no further file arrives | 90 s | 93 s (393 s before, review 3) |
-| download: one whole pull | 600 s | not run at full length; tested with a shortened limit |
-| upload, per commit of 100 entries | 300 s | 305 s |
+| Limit (constants at the top of `media_cache.py`) | Value |
+|---|---|
+| lookup, per 500 paths | 60 s |
+| download: no further file arrives | 90 s |
+| download: one whole pull | 600 s |
+| upload, per commit of 100 entries | 300 s |
+| all the waiting on the Hub in one build | 900 s |
 
-On a limit the build prints a `media cache:` line with what it skipped, does not ask the mirror again, and makes the files itself. An upload that
-passed its limit may or may not have arrived. The waiting thread is left behind and ends with the process. A long Hub rate-limit wait (up to 300 s)
-now ends at 90 s too. The download test ran with hf_xet off (`HF_HUB_DISABLE_XET=1`); a stalled xet transfer was not simulated, though the same
-limit wraps it.
+Silent Hub, real limits, a small build from start to process exit (23 Dec 2026, three runs side by side): lookup 62 s, download 93 s, the file upload itself 302 s.
+Before: lookup and upload waited for ever, a download 393 s.
+
+On a limit or a fault the build prints a `media cache:` line with what it skipped and makes the files itself. An upload that was cut off may or may
+not have arrived. A long Hub rate-limit wait (up to 300 s) ends a pull at 90 s. A stalled hf_xet transfer is not in the tests; the same process
+limit covers it.
 
 ## Limits
 - Cloud render jobs do not run `build.py`, so they gain nothing directly today. Fresh workspaces do.

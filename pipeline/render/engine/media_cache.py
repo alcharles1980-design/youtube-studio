@@ -6,8 +6,9 @@ The upscaled jpg (paths.prep_backgrounds) and the depth layers (depth_motion.bui
   where = $YS_MEDIA_CACHE or ~/.cache/ys-media, mirrored to Hugging Face dataset Greattests/youtube-studio-media under cache/<first 2 of key>/<key>/
 build.py calls backgrounds() and layers() BEFORE the two functions above: they put the files and their stamps into WORK/bg, and the functions then
 find nothing to do. A cache that cannot be read or written, or a Hub that fails or never answers, does not stop a build: those two functions make
-the files as before. Every Hub call here has a wall-clock limit (huggingface_hub sets none on its client)."""
-import collections, contextlib, fcntl, functools, hashlib, inspect, json, os, pathlib, platform, shutil, sys, tempfile, threading, time
+the files as before. Every Hub call runs in a process of its own that is killed and reaped at a wall-clock limit, so no thread, pool or panic of the
+library can hold the build or end it (huggingface_hub sets no time limit on its client)."""
+import collections, contextlib, fcntl, functools, hashlib, inspect, json, os, pathlib, platform, select, shutil, signal, subprocess, sys, tempfile, threading, time
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1] / 'imagery'))
@@ -21,6 +22,8 @@ KEYS_S = 60           # one lookup of up to ASK paths
 STALL_S = 90          # a pull in which no further file arrives
 PULL_S = 600          # one whole pull, however steadily it trickles (a build without the cache took 538 s)
 COMMIT_S = 300        # one upload commit of up to PER_COMMIT entries
+BUDGET_S = 900        # all the waiting on the Hub in one build
+MARGIN_S = 30         # a Hub process whose build was killed ends itself this long after its limit
 
 
 def root():
@@ -179,21 +182,52 @@ def _place(key, files, outs, stamp):
     if stamp and not (stamp_path.exists() and stamp_path.read_text() == stamp[1]): _write(stamp_path, stamp[1].encode())
 
 
-class Stalled(TimeoutError):
-    """The Hub did not answer within the limit. The call may still be waiting on its (daemon) thread; nothing here waits for it."""
+class HubError(RuntimeError):
+    """A Hub call that failed; kind is the name of what was raised in the Hub process."""
+    def __init__(self, kind, text):
+        super().__init__(text); self.kind = kind
 
 
-def _bounded(call, seconds, what):
-    """call(), or Stalled after `seconds`. A daemon thread: one that never returns does not keep the process alive either
-    (a ThreadPoolExecutor's threads are joined at exit)."""
-    box = {}
-    def run():
-        try: box['value'] = call()
-        except BaseException as e: box['error'] = e
-    t = threading.Thread(target=run, daemon=True); t.start(); t.join(seconds)
-    if t.is_alive(): raise Stalled(f'{what} gave no answer in {seconds:g} s')
-    if 'error' in box: raise box['error']
-    return box['value']
+class Stalled(HubError):
+    """The Hub did not answer within the limit."""
+    def __init__(self, text): super().__init__('Stalled', text)
+
+
+def _serve(api, download, job, out):
+    """In the Hub process: do one job, report on `out` as JSON lines, then end with os._exit: exit handlers would wait for the library's own threads."""
+    lock = threading.Lock()
+    def say(**m):
+        with lock: out.write((json.dumps(m) + '\n').encode()); out.flush()
+    def failed(e):      # BaseException too: a panic in a library's native code is not an Exception
+        say(error=[type(e).__name__, (str(e).splitlines() or [''])[0][:160]])
+    try:
+        signal.signal(signal.SIGALRM, signal.SIG_DFL); signal.alarm(job['life'])      # ends it even if nobody is left to kill it
+        if job['op'] == 'lookup':
+            say(found=[p.path for p in api.get_paths_info(REPO, job['paths'], repo_type='dataset')])
+        elif job['op'] == 'upload':
+            from huggingface_hub import CommitOperationAdd
+            ops = [CommitOperationAdd(path_in_repo=r, path_or_fileobj=f) for r, f in job['files']]
+            api.create_commit(REPO, ops, repo_type='dataset', commit_message=job['message'])
+        else:
+            from huggingface_hub.errors import RemoteEntryNotFoundError      # NOT EntryNotFoundError: an outage raises a subclass of that
+            queue = collections.deque(enumerate(job['paths'])); stop = threading.Event()
+            def fetch():
+                while not stop.is_set():
+                    try: i, path = queue.popleft()
+                    except IndexError: return
+                    try: download(REPO, path, repo_type='dataset', local_dir=job['into'])
+                    except RemoteEntryNotFoundError: pass      # a file short: the entry then fails its check
+                    except BaseException as e:
+                        stop.set(); failed(e); return
+                    say(done=i)
+            workers = [threading.Thread(target=fetch, daemon=True) for _ in range(8)]
+            for t in workers: t.start()
+            for t in workers: t.join()
+        say(ok=True)
+    except BaseException as e:
+        failed(e)
+    finally:
+        os._exit(0)
 
 
 def _hubdir(key):
@@ -201,74 +235,104 @@ def _hubdir(key):
 
 
 class Hub:
-    """The mirror on Hugging Face. api and download are replaced by fakes in tests."""
+    """The mirror on Hugging Face, for one build. api and download are replaced by fakes in tests."""
     def __init__(self, api=None, download=None):
-        from huggingface_hub import HfApi, hf_hub_download
-        from huggingface_hub.utils import disable_progress_bars
-        disable_progress_bars()      # thousands of bar lines would bury the build's own output
-        self.api = api or HfApi(); self.download = download or hf_hub_download
+        self.api = api; self.download = download; self.budget = BUDGET_S; self.spent = 0.0
+
+    def _start(self, job):
+        """Start the Hub process for one job -> (the fd its report arrives on, stop() that kills and reaps it and gives its exit code)."""
+        r, w = os.pipe()
+        try:
+            if self.api is None and self.download is None:      # a fresh interpreter: nothing of this process's library state is inherited
+                with tempfile.TemporaryFile() as f:
+                    f.write(json.dumps(job).encode()); f.seek(0)
+                    proc = subprocess.Popen([sys.executable, str(HERE / 'media_cache.py'), '--hub', str(w)], stdin=f, pass_fds=[w])
+                def stop():
+                    proc.kill(); return proc.wait()
+            else:      # the fakes of a test live in this process only: fork
+                sys.stdout.flush()
+                pid = os.fork()
+                if pid == 0:
+                    os.close(r); _serve(self.api, self.download, job, os.fdopen(w, 'wb'))
+                def stop():
+                    os.kill(pid, signal.SIGKILL); return os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1])
+        except BaseException:
+            os.close(r); raise
+        finally:
+            os.close(w)
+        return r, stop
+
+    def _job(self, job, limit, what, stall=None):
+        """Run one Hub job -> (the messages it reported, None or the HubError that ended it). The process is dead and reaped when this returns:
+        nothing of it can arrive later, and there is nothing to wait for at exit."""
+        left = self.budget - self.spent
+        if left <= 0: return [], Stalled(f'no time left: this build has waited {self.budget:g} s on the Hub')
+        cap = min(limit, left); job['life'] = int(cap) + 1 + MARGIN_S
+        t0 = last = time.monotonic(); msgs = []; rest = b''; over = None
+        fd, stop = self._start(job)
+        try:
+            while not any('ok' in m for m in msgs):
+                now = time.monotonic(); wait = t0 + cap - now
+                if stall: wait = min(wait, last + stall - now)
+                if wait <= 0:
+                    if now - t0 < cap: over = f'{what} gave no further file for {stall:g} s'
+                    elif cap < limit: over = f"{what} used up this build's {self.budget:g} s for waiting on the Hub"
+                    else: over = f'{what} gave no answer in {limit:g} s'
+                    break
+                if not select.select([fd], [], [], wait)[0]: continue
+                chunk = os.read(fd, 65536)
+                if not chunk: break
+                *lines, rest = (rest + chunk).split(b'\n')
+                for line in lines:
+                    msgs.append(json.loads(line))
+                    if 'done' in msgs[-1]: last = time.monotonic()
+        finally:
+            code = stop(); os.close(fd); self.spent += time.monotonic() - t0
+        error = next((HubError(*m['error']) for m in msgs if 'error' in m), None)
+        if not error and over: error = Stalled(over)
+        if not error and not any('ok' in m for m in msgs): error = HubError('HubProcessDied', f'it ended without an answer (exit {code})')
+        return msgs, error
 
     def keys(self, keys):
         """-> which of these entries the mirror holds. Asks for their meta.json by path: the dataset is never listed."""
         paths = [f'{_hubdir(k)}/meta.json' for k in sorted(set(keys))]
         held = set()
         for i in range(0, len(paths), ASK):
-            found = _bounded(lambda part=paths[i:i + ASK]: list(self.api.get_paths_info(REPO, part, repo_type='dataset')), KEYS_S, 'the lookup')
-            held.update(p.path.split('/')[-2] for p in found)
+            msgs, error = self._job(dict(op='lookup', paths=paths[i:i + ASK]), KEYS_S, 'the lookup')
+            if error: raise error
+            held.update(p.split('/')[-2] for m in msgs for p in m.get('found', []))
         return held
 
     def pull(self, wanted):
         """wanted: {key: file names}. Fetch these entries into the local cache -> (number taken, keys proven broken: built here and
-        uploaded again, the error that stopped the pull or None). Only a 404 means a file is not there. Any other error (network,
-        timeout, rate limit, token) stops the downloads not yet started; so do STALL_S without a further file and PULL_S in all.
+        uploaded again by a build whose reads all worked, the error that stopped the pull or None). Only a 404 means a file is not there.
+        Any other error stops the downloads not yet started; so do STALL_S without a further file and PULL_S in all.
         An entry not fetched in full is not judged."""
-        from huggingface_hub.errors import RemoteEntryNotFoundError      # NOT EntryNotFoundError: an outage raises a subclass of that
-        tmp = _tmpdir(); stop = threading.Event(); news = threading.Condition(); errors = []; done = set()
-        jobs = [(k, f'{_hubdir(k)}/{n}') for k, names in wanted.items() for n in ['meta.json', *names]]
-        queue = collections.deque(jobs)
-        def fetch():
-            while not stop.is_set():
-                try: job = queue.popleft()
-                except IndexError: return
-                try: self.download(REPO, job[1], repo_type='dataset', local_dir=str(tmp))
-                except RemoteEntryNotFoundError: pass      # a file short: the entry then fails the check below
-                except Exception as e:
-                    stop.set(); errors.append(e); return
-                with news: done.add(job); news.notify_all()
+        tmp = _tmpdir()
         try:
-            # daemon threads, not a pool: a download that never returns is left behind, not waited for (here or at exit)
-            workers = [threading.Thread(target=fetch, daemon=True) for _ in range(8)]
-            for t in workers: t.start()
-            start = last = time.monotonic(); seen = 0
-            while any(t.is_alive() for t in workers):
-                with news: news.wait(0.05)
-                now = time.monotonic()
-                if len(done) > seen: seen = len(done); last = now
-                if now - last >= STALL_S or now - start >= PULL_S:
-                    stop.set()
-                    if not errors: errors.append(Stalled(f'the pull gave up after {now - start:.0f} s ({now - last:.0f} s since the last file)'))
-                    break
-            with news: arrived = set(done)      # one look: what a thread left behind brings later is not used
-            got = 0; broken = set(); unfetched = {k for k, path in jobs if (k, path) not in arrived}
+            jobs = [(k, f'{_hubdir(k)}/{n}') for k, names in wanted.items() for n in ['meta.json', *names]]
+            msgs, error = self._job(dict(op='download', paths=[path for _, path in jobs], into=str(tmp)), PULL_S, 'the pull', stall=STALL_S)
+            arrived = {m['done'] for m in msgs if 'done' in m}
+            got = 0; broken = set(); unfetched = {k for i, (k, _) in enumerate(jobs) if i not in arrived}
             for k, names in wanted.items():
                 if k in unfetched: continue
                 made = tmp / _hubdir(k)
                 if not _sound(made, names): broken.add(k); continue
                 with _lock(k):
                     if not valid(root() / k, names): _install(k, made); got += 1
-            if errors: print(f'media cache: skipped {len(unfetched)} of {len(wanted)} entries of this pull, they are built here', flush=True)
-            return got, broken, errors[0] if errors else None
+            if error: print(f'media cache: skipped {len(unfetched)} of {len(wanted)} entries of this pull, they are built here', flush=True)
+            return got, broken, error
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
     def push(self, keys):
-        from huggingface_hub import CommitOperationAdd
         keys = sorted(keys)
         for i in range(0, len(keys), PER_COMMIT):
             part = keys[i:i + PER_COMMIT]
-            ops = [CommitOperationAdd(path_in_repo=f'{_hubdir(k)}/{f.name}', path_or_fileobj=str(f)) for k in part for f in sorted((root() / k).iterdir())]
-            _bounded(lambda ops=ops, n=len(part): self.api.create_commit(REPO, ops, repo_type='dataset', commit_message=f'media cache: {n} entries'),
-                     COMMIT_S, f'an upload of {len(part)} entries (it may or may not have arrived)')
+            files = [(f'{_hubdir(k)}/{f.name}', str(f)) for k in part for f in sorted((root() / k).iterdir())]
+            _, error = self._job(dict(op='upload', files=files, message=f'media cache: {len(part)} entries'), COMMIT_S,
+                                 f'an upload of {len(part)} entries (it may or may not have arrived)')
+            if error: raise error
 
 
 def mirror_for(video):
@@ -287,20 +351,23 @@ def mirror_for(video):
 
 
 def _warn(what, e):
-    print(f'media cache: {what} ({type(e).__name__}: {str(e).splitlines()[0][:160] if str(e) else ""})', flush=True)
+    print(f'media cache: {what} ({getattr(e, "kind", type(e).__name__)}: {str(e).splitlines()[0][:160] if str(e) else ""})', flush=True)
 
 
 def _run(label, items, mirror):
     """items: [(key, file names, build(tmp), place(files))]. -> (hits, built); (0, 0) when the cache gave up (the build then makes what is not placed)."""
     if not items: return 0, 0
-    built = 0; fetched = 0; remote = None; broken = set(); failed = None
+    built = 0; fetched = 0; remote = None; failed = None
     try:
         _sweep()
-        if mirror and not getattr(mirror, 'down', False):
+        if mirror and getattr(mirror, 'down', False):
+            print(f'media cache: {label}: skipped the mirror for {len(items)} entries: it failed earlier in this build', flush=True)
+        elif mirror:
             try:
                 remote = mirror.keys([k for k, _, _, _ in items])
                 need = {k: names for k, names, _, _ in items if k in remote and not valid(root() / k, names)}
-                if need: fetched, broken, failed = mirror.pull(need); remote -= broken
+                if need:
+                    fetched, broken, failed = mirror.pull(need); remote -= broken      # proven broken there: sent again below
             except Exception as e:      # the network, the token, the Hub: the files are then made here, as without a mirror
                 failed = e
             if failed:      # not asked again in this build: every further try can take minutes
@@ -309,13 +376,13 @@ def _run(label, items, mirror):
         for key, names, build, place in items:
             files, new = _make(key, names, build); built += new
             place(files)
-        if remote is not None:
-            # not on the hub (also those an earlier failed upload left behind) or proven broken there; after a failed read, only the proven broken
-            send = {k for k, names, _, _ in items if (k in broken if failed else k not in remote) and valid(root() / k, names)}
+        if remote is not None and not failed:      # after any failed call nothing more is asked of the Hub in this build
+            # not on the hub (also those an earlier failed upload left behind) or proven broken there
+            send = {k for k, names, _, _ in items if k not in remote and valid(root() / k, names)}
             if send:
                 try: mirror.push(send); print(f'media cache: {label}: {len(send)} sent to Hugging Face', flush=True)
                 except Exception as e:
-                    if isinstance(e, Stalled): mirror.down = True      # no second wait in this build
+                    mirror.down = True
                     _warn('could not upload to the Hugging Face mirror', e)
                     print(f'media cache: {label}: upload of {len(send)} entries skipped or unconfirmed; they stay in the local cache', flush=True)
     except Exception as e:      # any fault of the cache: no build stops for it
@@ -366,3 +433,10 @@ def layers(video, bgdir, ids, mirror=None):
         items.append((key, _files('layers'), lambda tmp, src=src, depth=depth: _build_layers(src, depth, tmp),
                       lambda files, key=key, i=i: _place(key, files, [(n, bgdir / f'{i}{s}') for n, s in LAYER_FILES.items()], None)))
     return _run('depth layers', items, mirror)
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['--hub']:      # the Hub process (Hub._start): one job on stdin, the report on the given fd
+    from huggingface_hub import HfApi, hf_hub_download
+    from huggingface_hub.utils import disable_progress_bars
+    disable_progress_bars()
+    _serve(HfApi(), hf_hub_download, json.load(sys.stdin), os.fdopen(int(sys.argv[2]), 'wb'))
