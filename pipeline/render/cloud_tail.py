@@ -16,7 +16,7 @@ tail/<key>/ as it is made, so a timeout never loses a finished one and a second 
 stays in tail/<key>/ (keep it until the video is published).
 MONEY: one job through paidjob.start (ESTIMATE before the launch, one ACTUAL, $0 on a refusal, launched once per key, adopted after a crash) under cloud_render's money rules. <key> is made
 from every input, so the same inputs never pay twice: a finished result on the hub is fetched again for $0. A failure STOPS with the cloud retry command; nothing runs on this machine instead."""
-import concurrent.futures as cf, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys, threading, time, zoneinfo
+import concurrent.futures as cf, contextlib, datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys, threading, time, zoneinfo
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 for _d in ('..', 'engine', '../qa', '../../scripts', '.'): sys.path.insert(0, str((HERE / _d).resolve()))
@@ -29,6 +29,7 @@ LOCAL = ('upload-1080p.mp4', 'phone-720p.mp4', 'final_check.json', 'final_check.
 FILMS = ('master-1080p.mp4', 'upload-1080p.mp4', 'phone-720p.mp4')
 FIRST = ('phone-720p.mp4', 'final_check.json', 'final_check.md', 'chapters.json')      # the first version: fetched before the upload copy exists
 BEAT_S = 25      # the job prints at least this often
+LIMIT_WAIT_S, LIMIT_TRIES = 240, 8      # a commit the hub refuses with 429: wait, inside the job's timeout
 DATA_FILES = ('visuals/hook_page.py', 'voice/sentences.json', 'voice/lines.json', 'voice/hook_sentences.json', 'legacy_exceptions.json')      # everything the checks read from the video folder
 FLAC_OK = ('pcm_u8', 'pcm_s16le', 'pcm_s24le')      # FLAC holds these samples exactly; anything else is sent as it is
 EST_SETUP_MIN, EST_PER_VIDEO_S = 3.0, 1.2      # minutes of job = setup + seconds of video x this / 60 (cpu-upgrade)
@@ -50,6 +51,21 @@ def _clean_code(commit):
     if diff.returncode or new.returncode: raise NotReady(f'git could not compare pipeline/ with {commit[:12]} ({(diff.stderr or new.stderr).strip()[:120]}).')
     changed = (diff.stdout + new.stdout).split()
     if changed: raise NotReady(f"uncommitted changes under pipeline/ ({', '.join(changed[:4])}{' ...' if len(changed) > 4 else ''}): the tail job runs the pushed commit, so its checks would not be these. Commit and push them first.")
+
+
+QUIET_S = 60      # the client says something at least this often (the stall monitor calls 15 silent minutes a stall)
+
+
+@contextlib.contextmanager
+def said(what):
+    """print a line every QUIET_S while `what` goes on: a wait for this machine's heavy lock printed nothing for 20 minutes (first parity run, 23 Dec 2026)"""
+    done = threading.Event(); t0 = time.time()
+
+    def tick():
+        while not done.wait(QUIET_S): print(f'cloud tail: {now_et()}, still {what} ({(time.time() - t0) / 60:.0f} min)', flush=True)
+    th = threading.Thread(target=tick, daemon=True); th.start()
+    try: yield
+    finally: done.set(); th.join()
 
 
 def pushed_head():
@@ -251,7 +267,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
     with C.locked(work) as got:
         if not got: raise TailFailed(f'another cloud call is using {work}: wait for it')
         _clean_code(commit)      # filming can take an hour: still the code of the pushed commit?
-        mine = C.acquire_waiting('cloud tail: read the inputs', C.REGAIN_WAIT, release_at_exit=False)
+        with said('waiting for the heavy lock of this machine (another heavy job holds it)'): mine = C.acquire_waiting('cloud tail: read the inputs', C.REGAIN_WAIT, release_at_exit=False)
         try: spec, files, total = gather(video, work, hook_wav, body_wav, commit)
         finally: heavylock.release(mine)
         key = spec['key']; res = result_of(api, key, work)
@@ -271,7 +287,7 @@ def run(video, work, hook_wav, body_wav, commit, api=None, prog=lambda note, n: 
             def create(tag, labels):
                 return api.run_job(image=C.IMAGE, command=['python', '-c', source], flavor=FLAVOR, env={'REPO': C.REPO, 'KEY': key, 'COMMIT': commit, 'URL': url, 'RUN': tag}, secrets={'HF_TOKEN': get_token()},
                                    timeout=timeout, scheduling_timeout=C.SCHED_TIMEOUT, labels=labels)
-            mine = C.acquire_waiting('cloud tail launch', C.REGAIN_WAIT, release_at_exit=False)
+            with said('waiting for the heavy lock of this machine before the launch'): mine = C.acquire_waiting('cloud tail launch', C.REGAIN_WAIT, release_at_exit=False)
             try: rec = paidjob.start(api, kind='tail', video=video.name, key=key, items=[key], flavor=FLAVOR, price_h=price_h, timeout=timeout, est=est, what=f"cloud render tail, {total:.0f} s of film, commit {commit[:12]}",
                                      create=create, prepare=prepare, again=os.environ.get('YS_TAIL_AGAIN') == '1', branch=paidjob.branch_of(video), money=money(video, est))
             except paidjob.Stop as e:      # paidjob speaks of its --again flag; a render is retried with YS_TAIL_AGAIN=1 (render_video.py has no --again) (cloudtail_review1 T1)
@@ -385,11 +401,14 @@ def job(folder):
     W = pathlib.Path(folder); spec = json.load(open(W / 'spec.json')); key = spec['key']; repo = os.environ['REPO']; api = HfApi(); t0 = time.time(); steps = []
 
     def retry(what, fn, tries=6):
-        for a in range(tries):
+        a = limited = 0
+        while True:
             try: return fn()
             except Exception as e:
+                if '429' in str(e) and limited < LIMIT_TRIES:      # the hub's commit limit is per hour: a finished encode is not thrown away for it
+                    limited += 1; print(f'retry {what}: the hub refuses commits for now (429); waiting {LIMIT_WAIT_S / 60:.0f} min ({limited} of {LIMIT_TRIES})', flush=True); time.sleep(LIMIT_WAIT_S); continue
                 if a == tries - 1: raise
-                print('retry', what, a + 1, type(e).__name__, str(e)[:160]); time.sleep(5 * 2 ** a)
+                a += 1; print('retry', what, a, type(e).__name__, str(e)[:160]); time.sleep(5 * 2 ** (a - 1))
 
     def get(path): return pathlib.Path(retry(path, lambda: api.hf_hub_download(repo, path, repo_type='dataset', local_dir=str(W / 'dl'))))
     video = W / 'video' / spec['video']; work = W / 'work'; (work / 'chunks').mkdir(parents=True, exist_ok=True)
@@ -438,20 +457,36 @@ def job(folder):
         if f'tail/{key}/{name}' not in on_hub: return None
         dst = work / name; shutil.copy(get(f'tail/{key}/{name}'), dst); media_safe.stamp(dst); note(name, dst); return dst
 
+    pending = {}      # the files of the first version, held until they are all made: ONE commit (the dataset allows 128 an hour)
+
+    def commit(extra=None):
+        """the held files (and `extra` {name: bytes}) in one commit; on failure they stay held"""
+        from huggingface_hub import CommitOperationAdd
+        files = {**{n: str(p) for n, p in pending.items()}, **(extra or {})}
+        if not files: return
+        retry(', '.join(files), lambda: api.create_commit(repo_id=repo, repo_type='dataset', commit_message=f'tail {key}: {", ".join(files)}',
+                                                          operations=[CommitOperationAdd(path_in_repo=f'tail/{key}/{n}', path_or_fileobj=f) for n, f in files.items()]))
+        for n, p in pending.items(): print(f'TAIL: uploaded {n} ({pathlib.Path(p).stat().st_size / 1e6:.0f} MB) at {time.time() - t0:.0f} s')
+        pending.clear()
+
     def made(name, path):
-        retry(name, lambda: api.upload_file(path_or_fileobj=str(path), path_in_repo=f'tail/{key}/{name}', repo_id=repo, repo_type='dataset'))
-        note(name, path); print(f'TAIL: uploaded {name} ({pathlib.Path(path).stat().st_size / 1e6:.0f} MB) at {time.time() - t0:.0f} s')
+        note(name, path); pending[name] = path
+        if name not in FIRST: commit()      # the master and the upload copy go up as soon as they are finished
     def first(rc):
         """the phone copy and the reports are uploaded: say so on the dataset, with the check lines, before the long upload encode"""
         time.sleep(2); log = W / 'tail.log'      # run_tail.py writes the log from this process's output
         doc = dict(key=key, run=os.environ.get('RUN'), video=spec['video'], commit=spec['commit'], rc=rc, outputs=outputs, seconds=round(time.time() - t0, 1),
                    log=log.read_text(errors='replace')[-60000:] if log.exists() else '')
         steps.append(('first version', doc['seconds']))
-        try: retry('first.json', lambda: api.upload_file(path_or_fileobj=json.dumps(doc).encode(), path_in_repo=f'tail/{key}/first.json', repo_id=repo, repo_type='dataset'))
-        except Exception as e: print(f'TAIL: first.json could not be uploaded ({type(e).__name__}); the result still will be'); return
+        try: commit({'first.json': json.dumps(doc).encode()})
+        except Exception as e: print(f'TAIL: the first version could not be uploaded ({type(e).__name__}); it goes up with the upload copy'); return
         print(f"TAIL: first version is on the dataset at {doc['seconds']:.0f} s (verdict exit {rc}); now the upload copy", flush=True)
-    rc = render_tail.finish(video, work, hook_a, body_a, have=have, made=made, step=step, first=first)
-    step('the result')
+    try: rc = render_tail.finish(video, work, hook_a, body_a, have=have, made=made, step=step, first=first)
+    except BaseException:
+        try: commit()      # what was finished is kept for the next run
+        except Exception as e: print(f'TAIL: the finished files could not be kept ({type(e).__name__})')
+        raise
+    step('the result'); commit()      # nothing is claimed in result.json that is not on the dataset
     ffmpeg = subprocess.run(['ffmpeg', '-version'], capture_output=True, text=True).stdout.split('\n')[0]
     print('TAIL frames: ' + ', '.join(f"{n} {outputs[n]['frames']}" for n in FILMS) + f' | verdict exit {rc} | {time.time() - t0:.0f} s')
     (W / 'result.json').write_text(json.dumps(dict(key=key, video=spec['video'], commit=spec['commit'], rc=rc, outputs=outputs, ffmpeg=ffmpeg, steps=steps, seconds=round(time.time() - t0, 1)), indent=1))

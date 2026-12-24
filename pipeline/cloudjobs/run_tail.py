@@ -34,8 +34,14 @@ def watch_silence():      # P2: the setup steps (pip, apt, git) and the log uplo
 threading.Thread(target=watch_silence, daemon=True).start()
 
 
-def put(f, name):
-    retry(name, lambda: api.upload_file(path_or_fileobj=str(f), path_in_repo=f'tail/{KEY}/{name}', repo_id=REPO, repo_type='dataset'))
+def put(files):
+    """[(file, name)] in ONE commit (the dataset allows 128 an hour); a 429 is waited out"""
+    from huggingface_hub import CommitOperationAdd
+    for a in range(8):
+        try: return retry(files[-1][1], lambda: api.create_commit(repo_id=REPO, repo_type='dataset', commit_message=f'tail {KEY}: log and result', operations=[CommitOperationAdd(path_in_repo=f'tail/{KEY}/{n}', path_or_fileobj=str(f)) for f, n in files]), tries=3)
+        except Exception as e:
+            if '429' not in str(e) or a == 7: raise
+            say('run_tail: the hub refuses commits for now (429); waiting 4 min\n'); time.sleep(240)
 
 
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'numpy', 'pillow', 'huggingface_hub'], check=True, stdout=subprocess.DEVNULL)
@@ -64,7 +70,7 @@ with open(log, 'w') as out:
     if not rc: rc = sh([sys.executable, '-u', str(repo / 'pipeline/render/cloud_tail.py'), 'job', str(W)])
     out.write(f'(job step exit {rc})\n')
 last[1] = 'uploading the log and the result'
-put(log, 'tail.log')
-if rc: sys.exit(rc)
-put(W / 'result.json', 'result.json')
+if rc:
+    put([(log, 'tail.log')]); sys.exit(rc)
+put([(log, 'tail.log'), (W / 'result.json', 'result.json')])      # one commit: a result on the hub always has its log
 print('UPLOADED', flush=True)

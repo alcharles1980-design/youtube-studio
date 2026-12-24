@@ -1,7 +1,7 @@
 """cloud_tail.py (stage 4, 23 Dec 2026): the tail of a cloud render on one job. A fake hub is a folder; the 'job' is the real cloud_tail.job run in a child process, so the join, the encodes, the
 checks and the exit code are the real ones, on a tiny fixture. Verdict parity with the local tail, money (one launch, adopt, $0 again, refusals), missing-only uploads, no local fallback.
 Run: python3 tests/test_cloud_tail.py"""
-import contextlib, hashlib, io, json, os, pathlib, shutil, subprocess, sys, tempfile, types
+import contextlib, hashlib, io, json, os, pathlib, shutil, subprocess, sys, tempfile, time, types
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_cloud_render as T      # the temp folders, the pinned-encoder stub and the private heavy lock
 C, Patched, ROOT, chunks = T.C, T.Patched, T.ROOT, T.chunks
@@ -17,8 +17,11 @@ class Hub:
         if isinstance(src, bytes): d.write_bytes(src)
         else: shutil.copy(src, d)
         self.uploaded.append(path)
-    def upload_file(self, *, path_or_fileobj, path_in_repo, **k): self._put(path_or_fileobj, path_in_repo)
+    def upload_file(self, *, path_or_fileobj, path_in_repo, **k):
+        with open(self.root.parent / (self.root.name + '.commits'), 'a') as f: f.write(path_in_repo.rsplit('/', 1)[1] + '\n')
+        self._put(path_or_fileobj, path_in_repo)
     def create_commit(self, *, operations, **k):
+        with open(self.root.parent / (self.root.name + '.commits'), 'a') as f: f.write(' '.join(o.path_in_repo.rsplit('/', 1)[1] for o in operations) + '\n')
         for o in operations: self._put(o.path_or_fileobj, o.path_in_repo)
     def list_repo_tree(self, repo, path_in_repo=None, repo_type=None, recursive=False):
         d = self.root / (path_in_repo or ''); self.listed = getattr(self, 'listed', []) + [path_in_repo]
@@ -281,8 +284,40 @@ def test_the_narration_is_on_the_dataset_and_listed_so_a_machine_with_no_run_fol
         assert CT.publish_narration(W.api, v, [h]) == [] and W.api.uploaded == before      # there already: nothing is sent again
 
 
+def test_one_run_makes_few_dataset_commits():
+    """the dataset allows 128 commits an hour (24 Dec 2026): the first version is one commit"""
+    v, w, h, b = fixture()
+    with World() as W:
+        res, _ = W.run(v, w, h, b)
+        got = (W.d / 'hub.commits').read_text().split('\n')[:-1]
+        assert 'phone-720p.mp4 chapters.json final_check.json final_check.md first.json' in got, got
+        assert got.count('master-1080p.mp4') == 1 and got.count('upload-1080p.mp4') == 1 and len(got) == 6, got      # spec, inputs, narration, master, first version, upload (the fake job writes its log and result without the hub)
+
+
+def test_a_wait_for_the_heavy_lock_is_said():
+    out = io.StringIO()
+    with Patched((CT, 'QUIET_S', 0.05)), contextlib.redirect_stdout(out):
+        with CT.said('waiting for the heavy lock'): time.sleep(0.4)
+    assert out.getvalue().count('still waiting for the heavy lock') >= 3, out.getvalue()
+
+
+def test_a_commit_the_hub_refuses_for_its_hourly_limit_is_waited_out():
+    v, w, h, b = fixture()
+    s = (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text()
+    code = s[s.index('def retry('):s.index('SILENT_S =')] + s[s.index('def put(files):'):s.index("subprocess.run([sys.executable, '-m', 'pip'")]
+    calls, naps = [], []
+
+    class Hub429:
+        def create_commit(self, **k):
+            calls.append(k)
+            if len(calls) <= 5: raise RuntimeError('429 Too Many Requests')
+    g = dict(api=Hub429(), KEY='k', REPO='r', say=lambda x: None, random=__import__('random'), time=types.SimpleNamespace(sleep=naps.append, time=time.time), print=lambda *a, **k: None)
+    exec(code, g); g['put']([(h, 'tail.log')])
+    assert len(calls) == 6 and naps.count(240) >= 1, (len(calls), naps)
+
+
 def test_the_setup_of_the_job_is_never_silent():
-    s = (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(); head = s[s.index('SILENT_S ='):s.index('def put(f, name):')]
+    s = (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(); head = s[s.index('SILENT_S ='):s.index('def put(files):')]
     code = 'import os, sys, threading, time\n' + head + "last[1] = 'installing'\ntime.sleep(1)\n"
     r = subprocess.run([sys.executable, '-u', '-c', code], capture_output=True, text=True, env=dict(os.environ, YS_TAIL_SILENT='0.2'))
     assert r.stdout.count('run_tail: still installing') >= 3, (r.stdout, r.stderr)
@@ -329,7 +364,7 @@ def test_render_video_asks_for_a_pushed_commit_before_it_films():
 
 def test_the_tail_job_sets_up_only_and_runs_the_commit_s_own_code():
     s = (ROOT / 'pipeline/cloudjobs/run_tail.py').read_text(); compile(s, 'run_tail', 'exec')
-    assert "cloud_tail.py'), 'job'" in s and 'git checkout -q {COMMIT}' in s and s.index("put(log, 'tail.log')") < s.index("put(W / 'result.json', 'result.json')")
+    assert "cloud_tail.py'), 'job'" in s and 'git checkout -q {COMMIT}' in s and "put([(log, 'tail.log'), (W / 'result.json', 'result.json')])" in s and s.index('if rc:\n    put([(log') < s.index("(W / 'result.json', 'result.json')])")
 
 
 if __name__ == '__main__':
