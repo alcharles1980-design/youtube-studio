@@ -3,10 +3,10 @@ Objective: build a faceless YouTube channel business
 Current task: monotony gate for the narration and voice variety A/B (SpaceX v5)
 Project: youtube-studio
 Branch: content/v5-voice-variety
-Status: ship 1 is now a report (flat = warning, not measured = FAIL); CHECKLIST line still to add (file leased); ship 2 (voice A/B) next
+Status: building
 
 ## Next step
-- fresh code review of ship 1; then ship 2: python3 pipeline/qa/monotony_gate.py <A/B sample> ... --measure (voice passages through pipeline/voice/launch_job.py)
+- python3 pipeline/cloud_checks.py suite --commit HEAD --shards 4 --timeout 4500, then fresh code review
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -24,7 +24,7 @@ Status: ship 1 is now a report (flat = warning, not measured = FAIL); CHECKLIST 
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: build a faceless YouTube channel business
 Current task: monotony gate for the narration and voice variety A/B (SpaceX v5)
-Status: ship 1 is now a report (flat = warning, not measured = FAIL); CHECKLIST line still to add (file leased); ship 2 (voice A/B) next
-Next step: python3 pipeline/cloud_checks.py suite --commit HEAD --shards 4, then fresh code review; then ship 2 on a stacked branch
+Status: ship 1 (monotony report) complete with the checklist line; suite running; ship 2 (voice audition) on content/v5-voice-ab
+Next step: python3 pipeline/cloud_checks.py suite --commit HEAD --shards 4 --timeout 4500, then fresh code review
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
