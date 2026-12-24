@@ -10,6 +10,8 @@ NODE_VERSION = '24.24.0'      # the runner's node (tests/test_page_tmpl_blank_no
 NODE_URL = f'https://nodejs.org/dist/v{NODE_VERSION}/node-v{NODE_VERSION}-linux-x64.tar.xz'
 NODE_SHA = 'e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17'
 CHECK_REPO_STEP = r'scripts/repo_ci\.sh|tests/check_repo\.py'
+INSTALL_STEP = r'\b(apt-get|pip3?)\b[^\n]*\binstall\b'
+BUILT = '/opt/ys-ci'      # what the prebuilt image holds (ci/Dockerfile): node, the venv, huggingface_hub, and inputs.sha256 = what it was built from
 # pictures (not a CI step): the Playwright image
 APT = ['git', 'jq', 'ffmpeg', 'tesseract-ocr', 'wamerican']
 PIP = ['playwright==1.66.1', 'huggingface_hub']      # the image's browsers are built for this playwright (pipeline/render/engine/render_env.json)
@@ -96,14 +98,28 @@ def run_tests(run, repo, spec):
 def bash(cmd): return ['bash', '-e', '-c', cmd]      # a GitHub `run:` step with no shell named
 
 
+def prebuilt(spec):
+    """True only when this machine is the prebuilt image AND it was built from the inputs of the commit being checked (the launch computed them)"""
+    f = pathlib.Path(BUILT) / 'inputs.sha256'; want = spec.get('image_inputs')
+    return bool(want) and f.is_file() and f.read_text().strip() == want
+
+
+def no_tests_setup(cmd):
+    """CI's sharded step without the installs it runs first: scripts/repo_ci.sh --test"""
+    return re.sub(r'(scripts/repo_ci\.sh)(?=\s|$)(?!\s+--test)', r'\1 --test', cmd)
+
+
 def ci_setup(run, spec, work, token_free_env):
-    """this job made into the GitHub runner: its preinstalled programs, node at the runner's version, a venv for the pip installs, a non-root user with sudo"""
-    run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(RUNNER_APT) + ' >/dev/null')
-    run.must([sys.executable, '-c', FETCH, NODE_URL, NODE_SHA, str(work), 'node.tar.xz'])
-    venv = work / 'venv'
-    run.must([sys.executable, '-m', 'venv', str(venv)])
+    """this job made into the GitHub runner: its preinstalled programs, node at the runner's version, a venv for the pip installs, a non-root user with sudo.
+    On the prebuilt image all of that is there already."""
+    base = pathlib.Path(BUILT) if spec.get('prebuilt') else work
+    if not spec.get('prebuilt'):
+        run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(RUNNER_APT) + ' >/dev/null')
+        run.must([sys.executable, '-c', FETCH, NODE_URL, NODE_SHA, str(work), 'node.tar.xz'])
+        run.must([sys.executable, '-m', 'venv', str(work / 'venv')])
+    venv = base / 'venv'
     (work / 'runner_temp').mkdir(exist_ok=True)
-    run.env = dict(token_free_env, PATH=f"{venv}/bin:{work}/node-v{NODE_VERSION}-linux-x64/bin:{token_free_env.get('PATH', '')}", CI='true', LANG='C.UTF-8', RUNNER_TEMP=str(work / 'runner_temp'), CHECK_REPO_TEST_LIMIT=str(TEST_LIMIT))
+    run.env = dict(token_free_env, PATH=f"{venv}/bin:{base}/node-v{NODE_VERSION}-linux-x64/bin:{token_free_env.get('PATH', '')}", CI='true', LANG='C.UTF-8', RUNNER_TEMP=str(work / 'runner_temp'), CHECK_REPO_TEST_LIMIT=str(TEST_LIMIT))
 
 
 def as_runner(run, spec, work):
@@ -115,14 +131,21 @@ def as_runner(run, spec, work):
     run.user = user; run.env = dict(run.env, HOME=f'/home/{user}', USER=user, LOGNAME=user)
 
 
+def installs(run, spec, repo):
+    if not spec.get('prebuilt'):
+        for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
+
+
 def run_suite(run, repo, spec, work):
     """every `run:` step of .github/workflows/validate.yml at the commit, in its order (the launch read them: spec['steps']), and its secret scan; on the commit itself, not the pull request's merge commit"""
     run.must([sys.executable, '-c', FETCH, GITLEAKS_URL, GITLEAKS_SHA, str(work), 'gitleaks.tar.gz'])
     for cmd in spec['steps']:
-        if re.search(r'\b(apt-get|pip3?)\b[^\n]*\binstall\b', cmd): run.must(bash(cmd), cwd=repo, user=run.user)      # CI's installs: a failure is no verdict
+        if re.search(INSTALL_STEP, cmd):      # CI's installs: a failure is no verdict
+            if not spec.get('prebuilt'): run.must(bash(cmd), cwd=repo, user=run.user)
         else:
             check = re.search(CHECK_REPO_STEP, cmd)      # the repo check says what it ran and how long each file took
             env = dict(run.env, CHECK_REPO_SHARD_OUT=str(work / 'runner_temp/shard-all.json')) if check else None
+            if check and spec.get('prebuilt'): cmd = no_tests_setup(cmd)
             run.step(cmd.split('\n')[0][:100], bash(cmd), repo, limit=None if check else CI_STEP_LIMIT, env=env, failing=repo_failures)
     # the commits the branch adds to main (a commit already on main: what it brought in)
     p = subprocess.run(['git', '-c', 'safe.directory=*', 'merge-base', 'origin/main', spec['commit']], cwd=repo, capture_output=True, text=True)
@@ -134,9 +157,10 @@ def run_suite(run, repo, spec, work):
 
 def run_shard(run, repo, spec, work):
     """this job's share of the tests: CI's installs, then CI's own sharded step (spec['run'], from validate.yml at the commit) with the matrix number CI would give it"""
-    for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
+    installs(run, spec, repo)
     env = dict(run.env, SHARD=str(spec['shard']), SHARDS=str(spec['of']))
-    run.step(f"tests/check_repo.py, shard {spec['shard']}/{spec['of']}", bash(spec['run']), repo, env=env, failing=repo_failures)
+    cmd = no_tests_setup(spec['run']) if spec.get('prebuilt') else spec['run']
+    run.step(f"tests/check_repo.py, shard {spec['shard']}/{spec['of']}", bash(cmd), repo, env=env, failing=repo_failures)
 
 
 def report_of(work, spec):
@@ -188,8 +212,11 @@ def main():
         if spec['mode'] == 'pictures':
             run.must('apt-get update -qq && apt-get install -y -qq ' + ' '.join(APT) + ' >/dev/null')
         else:
-            hub = str(work / 'hub'); ci_setup(run, spec, work, run.env)
-            run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub'])      # for the upload only: not in the venv the checks use
+            spec['prebuilt'] = prebuilt(spec)
+            if spec.get('image_inputs'): run.say("prebuilt image: nothing to install" if spec['prebuilt'] else "NOTE: this image was not built from this commit's inputs: installing as usual")
+            ci_setup(run, spec, work, run.env)
+            hub = str(pathlib.Path(BUILT if spec['prebuilt'] else work) / 'hub')
+            if not spec['prebuilt']: run.must([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', '--target', hub, 'huggingface_hub'])      # for the upload only: not in the venv the checks use
             sys.path.append(hub)
         run.must(['git', 'clone', '-q', spec['url'], str(repo)])
         run.must(['git', 'checkout', '-q', '-B', spec['branch'], spec['commit']], cwd=repo)
@@ -202,7 +229,7 @@ def main():
             if spec['mode'] == 'suite': run_suite(run, repo, spec, work)
             elif spec['mode'] == 'shard': run_shard(run, repo, spec, work)
             else:
-                for cmd in spec['setup']: run.must(bash(cmd), cwd=repo, user=run.user)
+                installs(run, spec, repo)
                 run_tests(run, repo, spec)
         res['versions'] = versions(run)
     except Exception as e:
