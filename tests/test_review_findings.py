@@ -677,6 +677,51 @@ def test_finding_K2B_2(t):
     ok('## At ship time' in (ROOT / 'docs/REVIEW_LEDGER.md').read_text(), 'and the page it points to holds the section')
 
 
+def test_finding_K2B_sweep_reader(t):
+    """Rule 40, a guard of a count with no test: each way a damaged ledger row could still be read, one line at a time."""
+    head = ','.join(rf.COLS) + '\n'; good = raw()
+    for name, text, needle in (('a column renamed', head.replace('descendants', 'other') + good, 'wrong header'), ('one cell too many', head + good.replace('\n', ',extra\n'), 'wrong number of columns'),
+                               ('the last cells cut', head + good.rstrip('\n').rstrip(',') + '\n', 'wrong number of columns'), ('a size that is no number', head + raw(sha='0' * 64, lines='many'), 'invalid literal'),
+                               ('a prevention with no text', head + good + raw(record='prevention', kind='logic'), 'needs a kind and what prevents it'), ('a record misspelt', head + good + raw(record='finidng'), 'unknown record')):
+        d = box(t); (d / SEED).write_text(text.replace(good, raw(sha='0' * 64)) if needle != 'invalid literal' else text)
+        r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 2 and needle in r.stderr, f'{name}: {r.returncode} {r.stdout[:200]}{r.stderr[:200]}')
+    d = box(t); rf.append_rows([row('review', 'w', 1, '2026-03-10', verdict='FAIL'), row('finding', 'w', 1, '2026-03-10', id='one', label='REAL', kind='logic', description='two\nlines')], d)
+    ok('two lines' in (d / rf.LEDGER / 'w_1.csv').read_text(), 'a cell is written as one line')
+
+
+def test_finding_K2B_sweep_report(t):
+    d = box(t)
+    v, got = rf.parse_report(report(d, 'q_review1', rows=('| one | REAL | logic | a.py | a quoted bar "|" in a cell |',)), d); ok([g['id'] for g in got] == ['one'], f'a quoted bar is text: {got}')
+    f = report(d, 'n_review1', head='| id | state | kind | where | what |', rows=('| one | was cosmetic, NEW LABEL: **REAL** | logic | a.py | x |',))
+    ok([g['label'] for g in rf.parse_report(f, d)[1]] == ['REAL'], 'NEW LABEL: REAL is REAL')
+    e = d / 'n_early.md'; e.write_text('EARLY ATTACK\n\nnothing in a table\n')
+    try: rf.parse_report(e, d, 'early attack'); ok(False, 'an early attack with no finding row accepted')
+    except rf.Refused as x: ok('nothing to record' in str(x), str(x))
+    put(d, 's_review1', 's', commit=SHAS[1][:12])
+    r = cli(d, 'review_findings.py', 'add', str(report(d, 's_review1b', commit=SHAS[1][:12])), '--change', 's', '--commit', SHAS[1]); ok(r.returncode == 0, f'a short id and the full one are the same commit: {r.stderr}')
+    (d / rf.OVERRIDES).write_text('- {report: not_yet_added, row: "one", kind: race, reason: "from the row"}\n')
+    r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 0 and '0 kind(s) come from' in r.stdout, f'an override for a report not yet added is no fault: {r.stdout}{r.stderr}')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok(r.returncode == 0 and '[override]' not in r.stdout, f'and is not listed as in the numbers: {r.stdout}{r.stderr}')
+
+
+def test_finding_K2B_sweep_numbers(t):
+    d = box(t); today = datetime.date(2026, 3, 20)
+    rf.append_rows([
+        row('review', 'p', 1, '2026-03-10', verdict='FAIL', report='p_1a', lines=50), row('review', 'p', 1, '2026-03-18', verdict='PASS', report='p_1b', lines=20),
+        row('finding', 'p', 1, '2026-03-10', report='p_1a', id='one', label='REAL', kind='logic'),
+        row('review', 'p', 2, '2026-03-19', verdict='FAIL'),      # a FAIL with no REAL row is still a failed round
+        row('finding', 'p', 2, '2026-03-19', id='two', label='REAL', kind='logic'), row('review', 'p', 3, '2026-03-19', verdict='FAIL'),
+        row('review', 'p', '', '2026-03-19', report='p_early', source='early attack', verdict=''),
+        row('finding', 'p', '', '2026-03-19', report='p_early', source='early attack', id='three', label='REAL', kind='race')], d)
+    s = rs.stats(rf.read_rows(d), 12, today)
+    ok(s['failed_rounds'] == 3, f'a FAIL verdict fails its round: {s["failed_rounds"]}')
+    ok(s['sized_lines'] == 50, f'a round of two parts has the larger size: {s["sized_lines"]}')
+    ok(s['repeat_share'] == 50, f'repeats are a share of the gated findings only: {s["repeat_share"]} of {s["real"]} + {s["early_real"]}')
+    ok(rs.stats(rf.read_rows(d), 5, today)['changes'] == 0, 'a change is dated by its earliest first review')
+    with open(d / rs.FIX, 'a') as fh: fh.write('2026-03-12,x,review,0,,docs/reviews/area.review.md,0\n2026-03-12,x,review,0,,docs/reviews/plain.md,0\n')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok('1 saved redesign approval(s)' in r.stdout, f'approvals counted: {r.stdout}{r.stderr}')
+
+
 def test_finding_real_tree(t):
     """Main was green while three saved reports were in neither the ledger nor the list: the check ran on no real tree."""
     faults, said = rf.check(ROOT / 'docs/reviews')
