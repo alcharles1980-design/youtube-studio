@@ -130,13 +130,23 @@ r = ship(b, '--disarm'); check('--disarm, GitHub answers "none": nothing to swit
 state(b, PR=7, SHA=b.g('rev-parse', 'HEAD'), PHASE='pushed')
 r = ship(b, '--resume', PULL=''); check('--resume, the pull request cannot be read: not "nothing to resume"', r.returncode != 0 and 'whether PR 7 was merged is not known' in r.stderr, said(r)[-500:]); b.close()
 
+# ---- a jq that answers nothing with status 0 is not a yes and not "none"
+b = box(); work(b); state(b, PR=7, SHA=b.g('rev-parse', 'HEAD'), AUTO=1, PHASE='pushed'); armed = '{"auto_merge": {"merge_method": "merge"}, "merged": false}'
+for what, when in (('whether it is merged', "*'.merged == true'*"), ('whether auto-merge is off', "*'has(\"auto_merge\") and .auto_merge == null'*")):
+    r = ship(b, '--disarm', PULL=armed, PATH=broken(b, 'jq', when, 'exit 0')); check(f'--disarm, jq answers nothing for {what}: the block stays', r.returncode != 0 and 'could NOT be switched off' in r.stderr and 'AUTO=1' in (b.w / '.git/ship-state-feat-x').read_text(), said(r)[-500:])
+(b.w / '.git/ship-state-feat-x').unlink()
+r = ship(b, '--disarm', PATH=broken(b, 'jq', '*', 'exit 0')); check('--disarm, jq answers nothing: "NOT known"', r.returncode != 0 and 'NOT known' in r.stderr, said(r)[-500:]); b.close()
+src = (ROOT / 'scripts/ship.sh').read_text()
+check('ship.sh takes no yes from the exit status of jq alone', not [l for l in src.splitlines() if 'jq -e ' in l and not l.lstrip().startswith('! jq -e')], '')
+
 # ---- the train: a list it cannot read is not an empty queue
 def ready(b, **e): return sh(b.w, 'bash', 'scripts/ship_train.sh', '--ready', GH=str(b.gh), SHIP_REPO='o/r', **e)
 b = box(); work(b); b.g('switch', '-q', 'main'); rv = b.w / '.git/agents/reviews.json'; good = rv.read_text()
 for what, text in (('damaged', good[:20]), ('empty', ''), ('not a table', '[1]')):
     rv.write_text(text); r = ready(b); check(f'--ready, the review list is {what}: it stops', r.returncode != 0 and 'could not be read' in r.stderr and 'no reviewed branch' not in r.stdout, said(r)[-500:])
 rv.write_text(good)
-r = ready(b, PATH=broken(b, 'jq', '*', 'exit 127')); check('--ready with a jq that fails: it stops', r.returncode != 0 and 'no reviewed branch' not in r.stdout, said(r)[-500:])
+for what, body in (('fails', 'exit 127'), ('answers nothing', 'exit 0')):
+    r = ready(b, PATH=broken(b, 'jq', '*', body)); check(f'--ready with a jq that {what}: it stops', r.returncode != 0 and 'no reviewed branch' not in r.stdout, said(r)[-500:])
 for what, when in (('its common folder', '*" rev-parse --git-common-dir "*'), ('a branch', '*" rev-parse -q --verify refs/heads/feat/x "*')):
     r = ready(b, PATH=broken(b, 'git', when)); check(f'--ready, git cannot read {what}: it stops', r.returncode != 0 and 'no reviewed branch' not in r.stdout, said(r)[-500:])
 rv.unlink(); r = ready(b); check('--ready with no review list at all: nothing is waiting', r.returncode == 0 and 'no reviewed branch is waiting' in r.stdout, said(r)); b.close()

@@ -122,16 +122,20 @@ state_set() { local line keep=""
   printf '%s%s=%s\n' "$keep" "$1" "$2" > "$STATE.new" && mv "$STATE.new" "$STATE" || loud "the record $STATE could not be written ($1=$2)"
   [ "$1" != PHASE ] || [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-phase "$BRANCH" "$2"; }
 
+# A yes is the word "true", not an exit status: a jq that answered nothing with status 0 must not switch a block off or a merge on.
+jq_true() { [ "$(jq -r "$@" 2>/dev/null)" = true ]; }
 pr_json() { ghx api "repos/$REPO/pulls/$1" 2>/dev/null; }
 pr_armed() {  # 0 armed, 1 not armed, 2 GitHub's answer could not be read (never taken as "not armed")
   local a; a=$(pr_json "$1" | jq -r '.auto_merge != null' 2>/dev/null) || return 2; case "$a" in true) return 0 ;; false) return 1 ;; *) return 2 ;; esac; }
 # merged_sha PR SHA -> the merge commit, only when PR is merged with exactly SHA as its head; status 2 = GitHub's answer could not be read
 merged_sha() { local j; j=$(pr_json "$1") && [ -n "$j" ] || return 2
-  jq -er --arg s "$2" 'if has("merged") | not then error elif .merged == true and .head.sha == $s then .merge_commit_sha // "" else "" end' <<<"$j" 2>/dev/null || return 2; }
+  local a; a=$(jq -r --arg s "$2" 'if has("merged") | not then error elif .merged == true and .head.sha == $s then .merge_commit_sha // "no" else "no" end' <<<"$j" 2>/dev/null) && [ -n "$a" ] || return 2
+  [ "$a" = no ] || echo "$a"; }
 # find_pr -> "<number> <head>" of the open pull request from this branch INTO MAIN (head and base both checked), "" when there is none; status 2 =
 # GitHub's answer could not be read (never taken as "none")
 find_pr() { local j; j=$(ghx api "repos/$REPO/pulls?head=$OWNER:$BRANCH&base=main&state=open" 2>/dev/null) && [ -n "$j" ] || return 2
-  jq -er --arg b "$BRANCH" 'if type != "array" then error else ([.[] | select(.base.ref == "main" and .head.ref == $b)][0] | if . then "\(.number) \(.head.sha)" else "" end) end' <<<"$j" 2>/dev/null || return 2; }
+  local a; a=$(jq -r --arg b "$BRANCH" 'if type != "array" then error else ([.[] | select(.base.ref == "main" and .head.ref == $b)][0] | if . then "\(.number) \(.head.sha)" else "none" end) end' <<<"$j" 2>/dev/null) && [ -n "$a" ] || return 2
+  [ "$a" = none ] || echo "$a"; }
 skip_marked() { local re=$'\\[(skip ci|ci skip|no ci|skip actions|actions skip)\\]|(^|\n)skip-checks: *true' low=${1,,}; [[ "$low" =~ $re ]]; }
 
 # --- auto-merge never outlives its run (22 Dec 2026, fresh review 1) ---
@@ -142,13 +146,13 @@ disarm() {  # disarm PR -> 0 only when GitHub CONFIRMS it is off (or the PR is m
   local j head
   ghx pr merge "$1" --repo "$REPO" --disable-auto >/dev/null 2>&1
   j=$(pr_json "$1")
-  if [ -n "$j" ] && jq -e '.merged == true' >/dev/null 2>&1 <<<"$j"; then
+  if [ -n "$j" ] && jq_true '.merged == true' <<<"$j"; then
     state_set AUTO 0; ARMED=""; head=$(jq -r '.head.sha // empty' <<<"$j")
     echo "ship: PR $1 is already merged (head ${head:-unknown})"
     [ -z "$(state_get SHA)" ] || [ "$head" = "$(state_get SHA)" ] || loud "PR $1 was merged at $head, NOT the commit this ship checked ($(state_get SHA)): review what went in"
     return 0
   fi
-  if [ -n "$j" ] && jq -e 'has("auto_merge") and .auto_merge == null' >/dev/null 2>&1 <<<"$j"; then
+  if [ -n "$j" ] && jq_true 'has("auto_merge") and .auto_merge == null' <<<"$j"; then
     state_set AUTO 0; ARMED=""; echo "ship: auto-merge of PR $1 is off"; return 0
   fi
   loud "auto-merge of PR $1 could NOT be switched off (or GitHub did not confirm it). GitHub may still merge it. Pushes to $BRANCH stay blocked. Try:  bash scripts/ship.sh --disarm  , or switch it off on the PR page. Last resort, ONLY once the PR page shows auto-merge off:  bash scripts/ship.sh --disarm --force-local-clear"
@@ -390,8 +394,8 @@ red_main_text() { echo "main is RED (its last finished $CHECK_NAME run: $1). Loo
 # merge at once, on red, so both are read; anything unreadable means "no" and the ship merges itself.
 auto_ready() {
   [ "$(ghx api "repos/$REPO" 2>/dev/null | jq -r '.allow_auto_merge' 2>/dev/null)" = true ] || return 1
-  ghx api "repos/$REPO/branches/main" 2>/dev/null | jq -e --arg c "$REQUIRED" '.protection.required_status_checks | ((.contexts // []) + [.checks[]?.context]) | index($c)' >/dev/null 2>&1 && return 0
-  ghx api "repos/$REPO/rules/branches/main" 2>/dev/null | jq -e --arg c "$REQUIRED" '[.[]? | select(.type == "required_status_checks") | .parameters.required_status_checks[]?.context] | index($c)' >/dev/null 2>&1
+  ghx api "repos/$REPO/branches/main" 2>/dev/null | jq_true --arg c "$REQUIRED" '.protection.required_status_checks | ((.contexts // []) + [.checks[]?.context]) | index($c) != null' && return 0
+  ghx api "repos/$REPO/rules/branches/main" 2>/dev/null | jq_true --arg c "$REQUIRED" '[.[]? | select(.type == "required_status_checks") | .parameters.required_status_checks[]?.context] | index($c) != null'
 }
 # The ship queue is given up as soon as the merge is in: main's run is watched without holding everyone else up.
 release_turn() { [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-release "$BRANCH" $$; PR_OPEN=0; KEEP=0; }
@@ -641,7 +645,7 @@ if [ -f tests/check_repo.py ]; then   # 20 Dec 2026: dead doc paths and the othe
   CRL=$(python3 tests/check_repo.py --no-tests 2>&1) || soft "the repo lints failed (python3 tests/check_repo.py --no-tests): $(echo "$CRL" | grep -vE '^(ok|tests run|took|  ok)' | grep -v 'NO TEST FILE' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
 fi
 if [ -f .githooks/verify_merges.sh ] || git cat-file -e refs/remotes/origin/main:.githooks/verify_merges.sh 2>/dev/null; then   # the merges of this branch, judged by main's tool (24 Dec 2026)
-  VM=$(bash .githooks/verify_merges.sh "$BASE" HEAD 2>&1) || soft "the merge check (bash .githooks/verify_merges.sh $BASE HEAD): $(echo "$VM" | head -n 6 | tr '\n' ' ' | cut -c1-900)"
+  { VM=$(bash .githooks/verify_merges.sh "$BASE" HEAD 2>&1) && [[ "$VM" == *"merge_main: checked"* || "$VM" == *"NOT checked"* ]]; } || soft "the merge check (bash .githooks/verify_merges.sh $BASE HEAD): $(echo "$VM" | head -n 6 | tr '\n' ' ' | cut -c1-900)"
 fi
 if [ -f scripts/fix_rounds.py ]; then   # Q4 (21 Dec 2026, PILOT_LESSONS 220): failed fix rounds freeze a change until a reviewed redesign; the limit is LIMIT in scripts/fix_rounds.py
   FRO=$(python3 scripts/fix_rounds.py check --base "$BASE" 2>&1) || soft "the fix-rounds rule (python3 scripts/fix_rounds.py check --base $BASE): $(echo "$FRO" | head -n 4 | tr '\n' ' ' | cut -c1-900)"

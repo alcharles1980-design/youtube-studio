@@ -37,7 +37,9 @@ if [ $READY = 1 ]; then
   # an unreadable list, or a jq that fails, is never "nothing is waiting"
   ROWS=""
   if [ -e "$R" ]; then
-    ROWS=$(jq -er 'if type != "object" then error else [to_entries | sort_by(.value.at)[] | "\(.key) \(.value.commit)"] | join("\n") end' "$R") || die "the list of reviews ($R) could not be read (above), so which branches are ready is not known"
+    # the first line "read" is jq's proof that it read the list: nothing at all is not an empty list
+    ROWS=$(jq -r 'if type != "object" then error else "read", (to_entries | sort_by(.value.at)[] | "\(.key) \(.value.commit)") end' "$R") && [[ "$ROWS" == read* ]] || die "the list of reviews ($R) could not be read (above), so which branches are ready is not known"
+    ROWS=${ROWS#read}
   fi
   # oldest review first; a branch that is gone, or whose reviewed commit is already on main, is not ready
   while IFS=' ' read -r b sha; do
