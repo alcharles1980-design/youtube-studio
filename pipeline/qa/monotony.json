@@ -1,6 +1,5 @@
 {
- "status": "provisional: Albert confirms or changes these when he hears the next cut",
- "confirmed_by_owner": null,
+ "status": "every limit here is provisional, ours, 24 Dec 2026: not Albert's rule. A flat result is a warning; he sets the limits by ear.",
  "basis": "research spec MONO scaled to this gate's measures, set above SpaceX v4 (which Albert called too monotone, 22 Dec 2026). The Buffett v6 and NVIDIA narrations measure about the same as v4, so they fail these too.",
  "pitch_level_sd_st_min": 1.8, "pitch_level_sd_st_max": 4.5, "pitch_level_p10_p90_st_min": 4.5, "pitch_step_median_st_min": 1.5,
  "rate_cv_min": 0.13, "rate_cv_max": 0.30, "loudness_sd_db_min": 0.8, "long_pause_share_min": 0.12, "pitch_windows_lively_share_min": 0.9,

@@ -3,7 +3,7 @@ Objective: build a faceless YouTube channel business
 Current task: monotony gate for the narration and voice variety A/B (SpaceX v5)
 Project: youtube-studio
 Branch: content/v5-voice-variety
-Status: building
+Status: ship 1 is now a report (flat = warning, not measured = FAIL); CHECKLIST line still to add (file leased); ship 2 (voice A/B) next
 
 ## Next step
 - fresh code review of ship 1; then ship 2: python3 pipeline/qa/monotony_gate.py <A/B sample> ... --measure (voice passages through pipeline/voice/launch_job.py)
@@ -24,7 +24,7 @@ Status: building
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: build a faceless YouTube channel business
 Current task: monotony gate for the narration and voice variety A/B (SpaceX v5)
-Status: ship 1 (monotony gate) built, cloud suite green on ee742f56, waiting for review; ship 2 (voice A/B) not started
-Next step: fresh code review of ship 1; then ship 2: python3 pipeline/qa/monotony_gate.py <A/B sample> ... --measure (voice passages through pipeline/voice/launch_job.py)
+Status: ship 1 is now a report (flat = warning, not measured = FAIL); CHECKLIST line still to add (file leased); ship 2 (voice A/B) next
+Next step: python3 pipeline/cloud_checks.py suite --commit HEAD --shards 4, then fresh code review; then ship 2 on a stacked branch
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)

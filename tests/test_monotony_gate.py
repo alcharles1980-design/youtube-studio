@@ -7,7 +7,7 @@ import numpy as np
 import soundfile as sf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'pipeline/qa'))
+sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'scripts'))
 import monotony_gate as g
 
 SR = 16000
@@ -61,7 +61,7 @@ def test_varied_passes():
     wav, js = voice('varied', VARIED)
     code, out = run(wav, js, '--out', TMP / 'varied.md')
     assert code == 0, out
-    assert (TMP / 'varied.md').read_text() == out and '\nVerdict: PASS\n' in out
+    assert (TMP / 'varied.md').read_text() == out and '\nResult: VARIED\n' in out
 
 
 def test_offset_moves_listed_times():
@@ -110,37 +110,6 @@ def test_measure_mode_writes_no_report():
     assert code == 0 and not (TMP / 'measure.md').exists()
 
 
-WORDS = 'that one is fine, keep the calm reading for this video'
-
-
-def corrections(tmp):
-    f = tmp / 'CORRECTIONS.md'
-    f.write_text(f"# C\n\n## Albert's exact words\n- 2027-01-01 \"{WORDS}\"\n\n## Not from Albert\n- \"an agent thinks flat narration is perfectly good here\"\n")
-    return f
-
-
-def test_only_his_recorded_words_accept_a_flat_narration():
-    wav, js = voice('flat', FLAT)
-    words = corrections(TMP); ex = TMP / 'ex.json'
-    good = {'wav_sha256': g.sha256(wav), 'albert_words': WORDS, 'reason': 'he listened to this file and kept it'}
-    old = g.ROOT
-    g.ROOT = TMP / 'repo'; (g.ROOT / 'memory').mkdir(parents=True, exist_ok=True); shutil.copy(words, g.ROOT / 'memory/CORRECTIONS.md')
-    try:
-        ex.write_text(json.dumps([good]))
-        code, out = run(wav, js, '--exceptions', ex)
-        assert code == 0 and 'Verdict: ACCEPTED' in out, out
-        for bad in (dict(good, wav_sha256='0' * 64), dict(good, albert_words='the builder says this is good enough'),
-                    dict(good, albert_words='an agent thinks flat narration is perfectly good here'), dict(good, albert_words='keep'), dict(good, reason='')):
-            ex.write_text(json.dumps([bad]))
-            code, out = run(wav, js, '--exceptions', ex)
-            assert code == 1 and 'exception not used' in out, (bad, out)
-        for text in ('{', '{"a": 1}'):
-            ex.write_text(text); assert run(wav, js, '--exceptions', ex)[0] == 1
-        ex.write_text(json.dumps([good])); (g.ROOT / 'memory/CORRECTIONS.md').unlink()
-        assert run(wav, js, '--exceptions', ex)[0] == 1
-    finally: g.ROOT = old
-
-
 def video(name, spec):
     v = TMP / 'content' / name
     shutil.rmtree(v, ignore_errors=True); (v / 'voice').mkdir(parents=True); (v / 'audits').mkdir()
@@ -149,45 +118,91 @@ def video(name, spec):
     return v
 
 
+def report_of(v): return v / 'audits/2027-01-01_monotony_body.md'
+
+
 def measured(v, *extra):
-    return run(v / 'voice/body.wav', v / 'voice/body_sentences.json', '--out', v / 'audits/2027-01-01_monotony_body.md', *extra)[0]
+    return run(v / 'voice/body.wav', v / 'voice/body_sentences.json', '--out', report_of(v), *extra)[0]
 
 
 def test_voice_stage_wants_a_current_measurement():
     v = video('vid', VARIED)
     level, msg = g.check_saved(v)
-    assert level == 'FAIL' and 'has not been measured' in msg and 'monotony_gate.py' in msg, msg
+    assert level == 'FAIL' and 'no current report' in msg and 'monotony_gate.py' in msg, msg
     assert measured(v) == 0 and g.check_saved(v)[0] == 'PASS', g.check_saved(v)
-    # a new voicing (same timings), new timings, or new thresholds: the saved report is stale
+    # a new voicing (same timings), new timings, new limits: the saved report is stale
     (v / 'voice/body.wav').write_bytes(voice('flat', FLAT)[0].read_bytes())
     assert g.check_saved(v)[0] == 'FAIL'
-    (v / 'voice/body.wav').unlink()
-    assert g.check_saved(v)[0] == 'PASS'                       # the audio is not in git: timings and thresholds still bind the report
+    v = video('vid', VARIED); measured(v)
     bs = v / 'voice/body_sentences.json'; bs.write_text(bs.read_text() + '\n')
     assert g.check_saved(v)[0] == 'FAIL'
     v = video('vid', VARIED); measured(v)
     cfg = TMP / 'cfg_new.json'; cfg.write_text(g.CONFIG.read_text() + '\n')
     assert g.check_saved(v, config=cfg)[0] == 'FAIL'
     assert g.check_saved(v, config=TMP / 'gone_cfg.json')[0] == 'FAIL'
-    (v / 'audits/2027-01-01_monotony_body.md').write_text('Verdict: PASS\n')
+    rep = report_of(v); good = rep.read_text()
+    rep.write_text(good.replace('tool=', 'tool=0', 1))
+    assert g.check_saved(v)[0] == 'FAIL'                       # another tool version
+    rep.write_text('Result: VARIED\n')
     assert g.check_saved(v)[0] == 'FAIL'                       # typed by hand: no stamp
+    rep.write_text(good)
+    (v / 'voice/body.wav').unlink()
+    level, msg = g.check_saved(v)
+    assert level == 'FAIL' and 'no body narration' in msg, msg  # no audio: a saved report alone proves nothing
     (v / 'voice/body_sentences.json').unlink()
     assert g.check_saved(v)[0] == 'WARN'
 
 
-def test_voice_stage_on_a_flat_narration():
+def test_invented_numbers_under_a_correct_stamp_are_refused():
+    v = video('vid3', FLAT)
+    assert measured(v) == 1
+    fake = video('vid4', VARIED); measured(fake)
+    real = report_of(v).read_text()
+    head = real.split('\n', 1)[0]
+    body = report_of(fake).read_text().split('\n', 1)[1]
+    report_of(v).write_text(head + '\n' + body)               # the right stamp, a varied narration's numbers
+    level, msg = g.check_saved(v)
+    assert level == 'FAIL' and 'does not match its audio' in msg, msg
+    report_of(v).write_text(real.split('| measure')[0])        # cut short
+    assert g.check_saved(v)[0] == 'FAIL'
+
+
+def test_a_flat_narration_warns_and_lists_its_stretches_in_video_time():
     v = video('vid2', FLAT)
+    (v / 'voice/hook_sentences.json').write_text(json.dumps([{'t0': 0, 'dur': 60.0}]))
     assert measured(v) == 1
     level, msg = g.check_saved(v)
-    assert level == 'WARN' and 'provisional' in msg, msg       # until Albert confirms the thresholds
-    rep = v / 'audits/2027-01-01_monotony_body.md'
-    rep.write_text(rep.read_text().replace('Verdict: FLAT', 'Verdict: PASS'))
-    assert g.check_saved(v)[0] == 'WARN'                       # the numbers are judged again, not the verdict line
-    confirmed = TMP / 'cfg_confirmed.json'
-    confirmed.write_text(json.dumps(dict(json.loads(g.CONFIG.read_text()), confirmed_by_owner='his words')))
-    assert measured(v, '--config', confirmed) == 1 and g.check_saved(v, config=confirmed)[0] == 'FAIL'
-    rep.write_text(rep.read_text().split('| measure')[0])
-    assert g.check_saved(v, config=confirmed)[0] == 'FAIL'     # a report cut short
+    assert level == 'WARN' and 'flat stretches at 1:00.0-1:46.' in msg and 'provisional, ours, 24 Dec 2026' in msg, msg
+    text = report_of(v).read_text()
+    assert 'Result: FLAT' in text and 'provisional, ours, 24 Dec 2026' in text
+
+
+def test_only_a_recorded_approval_for_this_voice_file_accepts_it():
+    import approve
+    v = video('vid5', FLAT)
+    wav_sha = g.sha256(v / 'voice/body.wav')
+    ledger = TMP / 'APPROVALS.md'; ledger.unlink(missing_ok=True)
+    box = g.ACCEPT_BOX.format(wav_sha[:12]).replace('Albert', '**Albert**', 1)
+    (v / 'status.md').write_text(f'# vid5\n\n## 7. Voice\n- [ ] {box}\n')
+    old = approve.LEDGER; approve.LEDGER = ledger
+    try:
+        def state(): return g.check_saved(v, ledger=ledger)
+        assert state()[0] == 'FAIL'                             # nothing recorded, nothing measured
+        with contextlib.redirect_stdout(io.StringIO()):
+            approve.record([str(v), '--box', f'narration voice {wav_sha[:12]}', '--words', 'Yes, keep that voice', '--source', 'chat, 24 Dec 2026 10:00 ET'])
+        level, msg = state()
+        assert level == 'PASS' and 'Yes, keep that voice' in msg, msg
+        row = ledger.read_text().strip().split('\n')[-1]
+        base = ledger.read_text().replace(row, '')
+        for bad in (row.replace('| vid5 |', '| another-video |'), row.replace(wav_sha[:12], '0' * 12), row.replace('| yes |', '| no |'),
+                    row.replace('Albert accepts narration voice', 'Albert approves the thumbnail for voice')):
+            ledger.write_text(base + bad + '\n')
+            assert state()[0] == 'FAIL', bad
+        ledger.write_text(base + row + '\n' + row.replace('| yes |', '| no |') + '\n')
+        assert state()[0] == 'FAIL'                             # a later "no" takes it back
+        ledger.unlink()
+        assert state()[0] == 'FAIL'
+    finally: approve.LEDGER = old
 
 
 def test_the_three_real_narrations():

@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Monotony gate: does the narration vary in pitch, pace, loudness and pauses, or does it sound flat? (Albert, 22 Dec 2026 22:49 ET:
-"The tonality is too monotonous.")
+"""Monotony report: does the narration vary in pitch, pace, loudness and pauses, or does it sound flat? (Albert, 22 Dec 2026 22:49 ET:
+"The tonality is too monotonous.") A REPORT, not a pass line: every limit in monotony.json is PROVISIONAL, OURS, 24 Dec 2026, not a rule
+of Albert's. It cannot tell the narration he called monotone from two he approved (pitch, pace and loudness read the same).
 
-usage: python3 pipeline/qa/monotony_gate.py NARRATION.wav SENTENCES.json [--out REPORT.md] [--json OUT.json] [--offset S]
-                                             [--exceptions FILE.json] [--measure]
+usage: python3 pipeline/qa/monotony_gate.py NARRATION.wav SENTENCES.json [--out REPORT.md] [--json OUT.json] [--offset S] [--measure]
   SENTENCES.json = [{"t0":..., "dur":..., "text":..., "say":...}, ...] (body_sentences.json from the assemble step)
   --offset   seconds added to every listed time (the hook's length turns body time into video time)
-  --measure  print the numbers only and exit 0 (calibration); it writes no report, so it can never stand for a pass
-  --exceptions  accept ONE narration (by its sha256) on Albert's own recorded words (channel file format below)
-Exit: 0 pass; 1 flat (the failed measures and the flat stretches are listed, with times); 2 could not measure (never a pass).
+  --measure  print the numbers only and exit 0 (calibration); it writes no report
+Exit: 0 every provisional limit met; 1 flat (the limits missed and the flat stretches are listed, with times); 2 could not measure.
+
+In the voice stage (check_saved, called by contract_check): a body nobody measured is a FAIL; a flat one is a WARN that lists the flat
+stretches. The stage measures the audio AGAIN and refuses a saved report whose numbers, narration, timings, limits or tool differ.
+To accept a narration (flat, or one that cannot be measured), Albert says so and it is recorded for that video and that voice file:
+  box in status.md:  - [ ] **Albert** accepts narration voice <first 12 of the wav's sha256> as it is (monotony check)
+  python3 scripts/approve.py record content/<folder> --box "narration voice <12>" --words "<his words>" --source "<where, when>"
 
 What is measured, per sentence: the middle pitch (semitones), speaking rate (letters of the SPOKEN text a second), loudness, and the
-pause after it, all read from the audio itself (no job file is trusted). What fails is sameness BETWEEN sentences: pitch moving inside a
-sentence was already normal on the cut Albert called monotone (research, 22 Dec 2026).
-Thresholds: pipeline/qa/monotony.json, provisional until Albert confirms them by ear.
-Exceptions file: [{"wav_sha256": "<64 hex>", "albert_words": "<his words, 15+ characters, as in memory/CORRECTIONS.md>", "reason": "..."}]
+pause after it, all read from the audio itself. What counts is sameness BETWEEN sentences: pitch moving inside a sentence was already
+normal on the cut Albert called monotone (research, 22 Dec 2026).
 Needs numpy, scipy, soundfile, num2words (requirements-tests.txt). About a minute of one CPU for a 16 minute narration; no model, no GPU."""
 import argparse, hashlib, json, math, os, pathlib, re, sys
 
@@ -22,7 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 CONFIG = pathlib.Path(__file__).resolve().parent / 'monotony.json'
 SR, HOP, WIN, NFFT = 16000, 320, 768, 2048
 FMIN, FMAX = 60.0, 300.0
-# the limits that can fail a narration: config key -> (metric, 'min' or 'max')
+# the limits a narration is compared with (all PROVISIONAL, OURS, 24 Dec 2026): config key -> (metric, 'min' or 'max')
 LIMITS = {'pitch_level_sd_st_min': ('pitch_level_sd_st', 'min'), 'pitch_level_sd_st_max': ('pitch_level_sd_st', 'max'),
           'pitch_level_p10_p90_st_min': ('pitch_level_p10_p90_st', 'min'), 'pitch_step_median_st_min': ('pitch_step_median_st', 'min'),
           'rate_cv_min': ('rate_cv', 'min'), 'rate_cv_max': ('rate_cv', 'max'), 'loudness_sd_db_min': ('loudness_sd_db', 'min'),
@@ -31,6 +34,9 @@ LIMITS = {'pitch_level_sd_st_min': ('pitch_level_sd_st', 'min'), 'pitch_level_sd
 NEEDED = list(LIMITS) + ['flat_run_sentences', 'flat_step_st', 'flat_rate_change', 'window_s', 'window_f0_sd_over_mean', 'long_pause_s', 'jump_warn_st',
                          'min_sentences', 'min_measured_share']
 REPORTS = '*_monotony_body.md'
+LABEL = 'provisional, ours, 24 Dec 2026'
+# the box Albert's recorded word must answer, as scripts/approve.py writes its label into memory/APPROVALS.md
+ACCEPT_BOX = 'Albert accepts narration voice {} as it is (monotony check)'
 
 
 class CannotMeasure(Exception):
@@ -193,44 +199,38 @@ def judge(metrics, cfg):
     return out
 
 
-def norm(s): return ' '.join(str(s).split()).lower()
-
-
-def quoted_from_albert(words, corrections=None):
-    """True when the words (15+ characters) stand among Albert's exact words in memory/CORRECTIONS.md."""
-    try: text = pathlib.Path(corrections or ROOT / 'memory/CORRECTIONS.md').read_text()
-    except OSError: return False
-    if "## Albert's exact words" not in text: return False
-    exact = norm(text.split("## Albert's exact words", 1)[1].split('\n## ', 1)[0])
-    return len(norm(words)) >= 15 and norm(words) in exact
-
-
-def exception_for(path, wav_sha, corrections=None):
-    """-> (entry or None, why). Only Albert's own recorded words accept a narration that measures flat, and only that one file."""
-    try: rows = json.loads(pathlib.Path(path).read_text())
-    except (OSError, ValueError) as e: return None, f'the exceptions file cannot be read ({type(e).__name__})'
-    if not isinstance(rows, list): return None, 'the exceptions file is not a list'
-    for r in rows:
-        if not isinstance(r, dict) or r.get('wav_sha256') != wav_sha: continue
-        if not quoted_from_albert(r.get('albert_words', ''), corrections): return None, "the quoted words are not among Albert's exact words in memory/CORRECTIONS.md (or it cannot be read)"
-        if len(str(r.get('reason', '')).strip()) < 15: return None, 'the entry has no reason'
-        return r, ''
-    return None, 'no entry names this narration file (wav_sha256)'
+def accepted_by_albert(video_name, wav_sha, ledger=None):
+    """-> his recorded words when memory/APPROVALS.md (written only by scripts/approve.py) holds his yes, FOR THIS VIDEO, on the box that
+    names THIS voice file; else None. An unreadable ledger accepts nothing."""
+    try: text = pathlib.Path(ledger or ROOT / 'memory/APPROVALS.md').read_text()
+    except OSError: return None
+    want = ACCEPT_BOX.format(wav_sha[:12])
+    found = None
+    for line in text.splitlines():
+        c = [x.strip() for x in line.strip().strip('|').split(' | ')]
+        if len(c) >= 6 and c[1] == video_name and c[2].startswith(want): found = c[3].strip('" ') if c[4] == 'yes' else None      # a later "no" takes it back
+    return found
 
 
 def clock(t): return f'{int(t // 60)}:{t % 60:04.1f}'
 
 
-def report(res, fails, cfg, stamp, offset=0.0, accepted=None):
-    verdict = 'PASS' if not fails else ('ACCEPTED' if accepted else 'FLAT')
-    out = [f'Stamp: wav={stamp["wav"]} sentences={stamp["sentences"]} config={stamp["config"]}', f'Verdict: {verdict}', '',
-           '# Monotony check' + ('' if cfg.get('confirmed_by_owner') else ' (thresholds provisional: Albert has not confirmed them by ear)'), '',
-           '| measure | this narration | limit |', '|---|---|---|']
+def table_of(res):
+    return {k: float(v) for k, v in res['metrics'].items()}
+
+
+def stretch_lines(res, offset):
+    return [f'{clock(s["t0"] + offset)}-{clock(s["t1"] + offset)}' for s in res['stretches']]
+
+
+def report(res, fails, cfg, stamp, offset=0.0):
+    out = [f'Stamp: wav={stamp["wav"]} sentences={stamp["sentences"]} config={stamp["config"]} tool={stamp["tool"]}', f'Result: {"FLAT" if fails else "VARIED"}', '',
+           f'# Monotony report (a report, not a pass line: every limit is {LABEL})', '',
+           f'| measure | this narration | limit ({LABEL}) |', '|---|---|---|']
     lim = {}
     for key, (name, kind) in LIMITS.items(): lim.setdefault(name, []).append(f'{">=" if kind == "min" else "<="} {cfg[key]}')
     out += [f'| {k} | {v} | {" and ".join(lim.get(k, ["-"]))} |' for k, v in res['metrics'].items()]
-    if fails: out += ['', '## Failed'] + [f'- {f}' for f in fails]
-    if accepted: out += ['', f'Accepted-words: {" ".join(accepted["albert_words"].split())}', f'Reason: {accepted["reason"]}']
+    if fails: out += ['', '## Limits missed'] + [f'- {f}' for f in fails]
     out += ['', f'## Flat stretches ({len(res["stretches"])}; times {f"with {offset} s added" if offset else "from the start of the file"})']
     out += [f'- {clock(s["t0"] + offset)} to {clock(s["t1"] + offset)}, sentences {s["sentences"][0]}-{s["sentences"][1]}: pitch within {s["pitch_range_st"]} st, '
             f'pace CV {s["rate_cv"]}. Starts: "{s["starts"]}"' for s in res['stretches']] or ['- none']
@@ -238,35 +238,62 @@ def report(res, fails, cfg, stamp, offset=0.0, accepted=None):
     return '\n'.join(out) + '\n'
 
 
-def check_saved(video, config=None, corrections=None):
-    """For the voice stage (contract_check): is this video's body measured, on these timings and these thresholds? -> (level, message).
-    Missing, stale or unreadable = FAIL. A measured-flat narration is WARN until Albert confirms the thresholds, FAIL after."""
+def stamp_of(wav, sentences, config):
+    return {'wav': sha256(wav), 'sentences': sha256(sentences)[:16], 'config': sha256(config or CONFIG)[:16], 'tool': sha256(__file__)[:16]}
+
+
+def hook_length(video):
+    """Seconds of the hook, so listed times are video times; 0 when there is no readable hook timing."""
+    try:
+        last = json.loads((video / 'voice/hook_sentences.json').read_text())[-1]
+        return round(float(last['t0']) + float(last['dur']), 1)
+    except (OSError, ValueError, KeyError, IndexError, TypeError): return 0.0
+
+
+def body_audio(video):
+    """The narration the render would use (pipeline/qa/voice_check.py pick_narration: the video folder, else Hugging Face by media.json)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import voice_check
+    try: p = voice_check.pick_narration(video, ROOT / 'WORK' / 'monotony' / video.name, 'body')
+    except SystemExit as e: raise CannotMeasure(str(e))
+    if not p: raise CannotMeasure('there is no body narration on disk and media.json does not name one')
+    return p
+
+
+def check_saved(video, config=None, ledger=None):
+    """The voice stage (contract_check): -> (level, message). The audio is measured again here; no saved number is trusted.
+    Not measured (no audio, cannot measure, no current report, a report that does not match the audio) = FAIL. Flat = WARN, never FAIL:
+    no limit is a rule until Albert confirms it by ear."""
     video, config = pathlib.Path(video), pathlib.Path(config or CONFIG)
     bs = video / 'voice/body_sentences.json'
     if not bs.exists(): return 'WARN', 'MONOTONY: no voice/body_sentences.json yet'
     cmd = f'python3 pipeline/qa/monotony_gate.py content/{video.name}/voice/body.wav content/{video.name}/voice/body_sentences.json --out content/{video.name}/audits/<date>_monotony_body.md'
+    wav = None
     try:
         cfg = load_config(config)
-        want, conf = sha256(bs)[:16], sha256(config)[:16]
-        if want in cfg.get('before_rule', []): return 'PASS', 'MONOTONY: this narration was voiced before the rule of 22 Dec 2026; a new voicing is measured'
+        if sha256(bs)[:16] in cfg.get('before_rule', []): return 'PASS', 'MONOTONY: this narration was voiced before 22 Dec 2026; a new voicing is measured'
+        wav = body_audio(video)
+        want = stamp_of(wav, bs, config)
+        words = accepted_by_albert(video.name, want['wav'], ledger)
+        if words: return 'PASS', f'MONOTONY: Albert accepts this voice file as it is ("{words}", memory/APPROVALS.md)'
+        res = measure(wav, bs, cfg)
+        offset = hook_length(video)
+        head = 'Stamp: ' + ' '.join(f'{k}={want[k]}' for k in ('wav', 'sentences', 'config', 'tool')) + '\n'
         saved = sorted((video / 'audits').glob(REPORTS))
-        for f in reversed(saved):
-            text = f.read_text()
-            m = re.match(r'Stamp: wav=([0-9a-f]{64}) sentences=([0-9a-f]{16}) config=([0-9a-f]{16})\n', text)
-            if not m or m.group(2) != want or m.group(3) != conf: continue
-            wav = video / 'voice/body.wav'
-            if wav.exists() and sha256(wav) != m.group(1): continue
-            table = {k: float(v) for k, v in re.findall(r'^\| (\w+) \| (-?[\d.]+) \|', text, re.M)}
-            fails = judge(table, cfg)
-            if not fails: return 'PASS', f'MONOTONY: {f.name}: the narration varies (every limit met)'
-            said = re.search(r'^Accepted-words: (.+)$', text, re.M)
-            if said and quoted_from_albert(said.group(1), corrections): return 'PASS', f'MONOTONY: {f.name}: measured flat, accepted on Albert\'s recorded words'
-            level = 'FAIL' if cfg.get('confirmed_by_owner') else 'WARN'
-            return level, f'MONOTONY: {f.name}: flat on {len(fails)} limit(s): ' + '; '.join(fails[:3]) + ('' if level == 'FAIL' else ' (thresholds provisional)')
-        why = 'none is saved in audits/' if not saved else f'{saved[-1].name} was measured on another narration or other thresholds'
-        return 'FAIL', f'MONOTONY: the body has not been measured ({why}): {cmd}'
-    except (CannotMeasure, OSError, ValueError, KeyError) as e:
-        return 'FAIL', f'MONOTONY: could not check ({type(e).__name__}: {e}); not a pass. {cmd}'
+        cur = [f for f in saved if f.read_text().startswith(head)]
+        if not cur:
+            why = 'none is saved in audits/' if not saved else f'{saved[-1].name} is of another narration, timings, limits or tool version'
+            return 'FAIL', f'MONOTONY: the body has no current report ({why}): {cmd}'
+        table = {k: float(v) for k, v in re.findall(r'^\| (\w+) \| (-?[\d.]+) \|', cur[-1].read_text(), re.M)}
+        now = table_of(res)
+        wrong = [k for k in now if k not in table or abs(table[k] - now[k]) > 0.02]
+        if wrong: return 'FAIL', f'MONOTONY: {cur[-1].name} does not match its audio ({", ".join(wrong[:4])} differ when measured again): run it again: {cmd}'
+        fails = judge(res['metrics'], cfg)
+        if not fails: return 'PASS', f'MONOTONY: {cur[-1].name}: the narration meets every limit ({LABEL})'
+        where = ', '.join(stretch_lines(res, offset)) or 'none'
+        return 'WARN', f'MONOTONY: flat stretches at {where} (video time); {len(fails)} limit(s) missed, {LABEL}, not a rule: {cur[-1].name}'
+    except (CannotMeasure, OSError, ValueError, KeyError, ImportError) as e:
+        return 'FAIL', f'MONOTONY: not measured ({type(e).__name__}: {e}); not a pass. {cmd}'
 
 
 def write_atomic(path, text):
@@ -278,7 +305,7 @@ def write_atomic(path, text):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('wav'); ap.add_argument('sentences'); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--offset', type=float, default=0.0)
-    ap.add_argument('--exceptions'); ap.add_argument('--measure', action='store_true'); ap.add_argument('--config')
+    ap.add_argument('--measure', action='store_true'); ap.add_argument('--config')
     a = ap.parse_args(argv)
     try:
         if a.out and not a.out.endswith('.md'): raise CannotMeasure('--out must be a .md report path')
@@ -290,16 +317,12 @@ def main(argv=None):
             if a.json: write_atomic(a.json, json.dumps(res, indent=1))
             return 0
         fails = judge(res['metrics'], cfg)
-        stamp = {'wav': sha256(a.wav), 'sentences': sha256(a.sentences)[:16], 'config': sha256(a.config or CONFIG)[:16]}
-        accepted = None
-        if fails and a.exceptions:
-            accepted, why = exception_for(a.exceptions, stamp['wav'])
-            if not accepted: print(f'MONOTONY: exception not used: {why}')
-        text = report(res, fails, cfg, stamp, a.offset, accepted)
+        stamp = stamp_of(a.wav, a.sentences, a.config)
+        text = report(res, fails, cfg, stamp, a.offset)
         if a.out: write_atomic(a.out, text)
         if a.json: write_atomic(a.json, json.dumps(dict(res, stamp=stamp, fails=fails), indent=1))
         print(text, end='')
-        return 0 if not fails or accepted else 1
+        return 1 if fails else 0
     except CannotMeasure as e:
         print(f'MONOTONY: COULD NOT MEASURE (not a pass): {e}')
         return 2
