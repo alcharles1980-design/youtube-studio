@@ -27,4 +27,4 @@ Current task: review learning, ship 1: findings ledger and review numbers; next:
 Status: building
 Next step: fresh review of ship 1 (python3 scripts/review_stats.py; python3 tests/test_review_findings.py), then ship 2: REAL findings into evals/INBOX.md and the builder and reviewer cards; docs/BUILDER_CHECKLIST.md and docs/REVIEWER_BRIEF.md
 
-After ops/fix-rounds-per-change lands: apply the review.py patch (main chat holds it at /tmp/builder-rlearn1/review_save_code.patch) so that review.py save code fills the ledger; until then: python3 scripts/review_findings.py add <report> --change <branch>.
+After ops/fix-rounds-per-change lands: apply the review.py patch (patch for review.py and fix_rounds.py at /tmp/builder-rlearn1/review_save_code.patch) so that review.py save code fills the ledger; until then: python3 scripts/review_findings.py add <report> --change <branch>.

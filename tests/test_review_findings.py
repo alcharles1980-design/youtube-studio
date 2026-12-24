@@ -36,7 +36,7 @@ def cli(d, tool, *a):
 
 def refused(d, f, needle):
     before = (d / rf.LEDGER).read_bytes()
-    r = cli(d, 'review_findings.py', 'add', str(f), '--change', 'ops/x')
+    r = cli(d, 'review_findings.py', 'add', str(f), '--change', 'x')
     ok(r.returncode == 1 and needle in r.stderr and (d / rf.LEDGER).read_bytes() == before, f'{f.name} refused with "{needle}" and nothing written: {r.returncode} {r.stderr[:200]}')
 
 
@@ -64,29 +64,47 @@ def test_parser(t):
     refused(d, report(d, 'nocount', real='some'), 'REAL findings: N')
     refused(d, report(d, 'passreal', 'Verdict: PASS'), 'with REAL findings')
     refused(d, report(d, 'dupid', real=2, rows=('| one | REAL | logic | a | x |', '| one | REAL | logic | a | y |')), 'no id of its own')
-    refused(d, report(d, 'badlabel', real=0, rows=('| one | REAL BUG | logic | a | x |',)), 'is not REAL, cosmetic')
+    for n, label in enumerate(('REAL BUG', 'fixed in abc123', 'minor')):
+        refused(d, report(d, f'badlabel{n}', real=0, rows=(f'| one | {label} | logic | a | x |',)), 'is not REAL, cosmetic')
+    ok(rf.parse_report(report(d, 'suffix', rows=('| one | REAL, open, low | logic | a | x |',)), d)[1][0]['label'] == 'REAL', 'a REAL label with a comma note')
 
 
 def test_add(t):
     d = box(t); a = report(d, 'x_review1')
-    r = cli(d, 'review_findings.py', 'add', str(a), '--change', 'ops/x', '--lines', '50', '--dry-run')
+    r = cli(d, 'review_findings.py', 'add', str(a), '--change', 'x', '--lines', '50', '--dry-run')
     ok(r.returncode == 0 and len(rf.read_rows(d)) == 0, 'dry run writes nothing: ' + r.stderr)
-    r = cli(d, 'review_findings.py', 'add', str(a), '--change', 'ops/x', '--lines', '50')
+    r = cli(d, 'review_findings.py', 'add', str(a), '--change', 'x', '--lines', '50')
     rows = rf.read_rows(d)
     ok(r.returncode == 0 and [(x['record'], x['change'], x['round']) for x in rows] == [('review', 'x', '1'), ('finding', 'x', '1')] and rows[0]['lines'] == '50', f'added: {r.stderr} {rows}')
     before = (d / rf.LEDGER).read_bytes()
-    r = cli(d, 'review_findings.py', 'add', str(a), '--change', 'ops/x')
+    r = cli(d, 'review_findings.py', 'add', str(a), '--change', 'x')
     ok(r.returncode == 0 and 'already' in r.stdout and (d / rf.LEDGER).read_bytes() == before, 'run again: nothing added twice')
     other = d / 'other'; other.mkdir(); refused(d, report(other, 'x_review1', rows=('| one | REAL | logic | a.py | y |',)), 'another report called')
-    for n in ('x_review2a', 'x_review2b'): ok(cli(d, 'review_findings.py', 'add', str(report(d, n)), '--change', 'ops/x').returncode == 0, n)
+    for n in ('x_review2a', 'x_review2b'): ok(cli(d, 'review_findings.py', 'add', str(report(d, n)), '--change', 'x').returncode == 0, n)
     ok(cli(d, 'review_findings.py', 'add', str(report(d, 'x_review3')), '--change', 'x').returncode == 0, 'third')
     ok([x['round'] for x in rf.read_rows(d) if x['record'] == 'review'] == ['1', '2', '2', '3'], 'parts 2a and 2b are one round')
     ok((d / rf.LEDGER).read_bytes().startswith(before), 'earlier bytes are never rewritten')
-    refused_main = cli(d, 'review_findings.py', 'add', str(report(d, 'm_review1')), '--change', 'main')
-    ok(refused_main.returncode == 1, 'main is not a change')
+    for bad in ('main', 'ops/x', '', 'a b'):
+        ok(cli(d, 'review_findings.py', 'add', str(report(d, 'm_review1')), '--change', bad).returncode == 1, f'the change is stated, not "{bad}"')
+    early = d / 'x_early.md'; early.write_text('EARLY ATTACK (unlogged)\n\n| id | label | kind | where | what |\n|---|---|---|---|---|\n| one | REAL, open | logic | a.py | y |\n')
+    ok(cli(d, 'review_findings.py', 'add', str(early), '--change', 'x').returncode == 1, 'without --source an early attack has no verdict line: refused')
+    ok(cli(d, 'review_findings.py', 'add', str(early), '--change', 'x', '--source', 'early attack', '--round', '2').returncode == 1, 'an early attack takes no round')
+    r = cli(d, 'review_findings.py', 'add', str(early), '--change', 'x', '--source', 'early attack')
+    got = [(x['record'], x['source'], x['round'], x['verdict']) for x in rf.read_rows(d) if x['report'] == 'x_early']
+    ok(r.returncode == 0 and got == [('review', 'early attack', '', ''), ('finding', 'early attack', '', '')], f'early attack recorded: {r.stderr} {got}')
+    ok(cli(d, 'review_findings.py', 'add', str(report(d, 'x_review4')), '--change', 'x').returncode == 0 and rf.read_rows(d)[-1]['round'] == '4', 'an early attack does not use up a round number')
+    empty = d / 'e_early.md'; empty.write_text('nothing here\n')
+    for a in (['--source', 'early attack'], ['--source', 'a friend']):
+        ok(cli(d, 'review_findings.py', 'add', str(empty), '--change', 'e', *a).returncode == 1, f'{a}: nothing to record or unknown source')
     for bad in (['--round', 'two'], ['--date', 'yesterday'], ['--lines'], ['--frob', '1']):
         ok(cli(d, 'review_findings.py', 'add', str(report(d, 'o_review1')), '--change', 'o', *bad).returncode == 1, f'bad option {bad} refused')
     ok(cli(d, 'review_findings.py', 'add', str(d / 'absent.md'), '--change', 'o').returncode == 1, 'a missing report is refused')
+
+
+def raw(**kw):
+    r = dict(dict(record='review', date='2026-01-02', change='a', round='1', report='r', verdict='PASS', source='gated review'), **kw)
+    if r['record'] == 'finding': r.update(verdict='', id='one')
+    return ','.join(r.get(c, '') for c in rf.COLS) + '\n'
 
 
 def test_cannot_run(t):
@@ -97,8 +115,10 @@ def test_cannot_run(t):
             ok(r.returncode == 2 and 'CANNOT RUN' in r.stderr and 'Traceback' not in r.stderr, f'{name}: exit {r.returncode} {r.stderr[:200]}')
         ok((led.read_bytes() if led.exists() else None) == before, f'{name}: ledger untouched')
     head = ','.join(rf.COLS) + '\n'
+    d = box(t); (d / rf.LEDGER).write_text(head + raw()); ok(len(rf.read_rows(d)) == 1, 'the sample row itself is readable, so each damaged one differs in one way')
     for name, text in (('cut off row', head + 'review,2026-01-02,a'), ('short row', head + 'review,2026-01-02,a\n'), ('open quote', head + '"review,2026-01-02\n'), ('wrong header', 'a,b\n'), ('empty', ''),
-                       ('REAL with no kind', head + 'finding,2026-01-02,a,1,r,one,REAL,,,,,,,,\n'), ('bad verdict', head + 'review,2026-01-02,a,1,r,,,,MAYBE,,,,,,\n'), ('bad date', head + 'review,soon,a,1,r,,,,PASS,,,,,,\n')):
+                       ('REAL with no kind', head + raw(record='finding', label='REAL')), ('bad verdict', head + raw(verdict='MAYBE')), ('bad date', head + raw(date='soon')),
+                       ('unknown source', head + raw(source='hearsay', round='', verdict='')), ('early attack with a verdict', head + raw(source='early attack', round='')), ('gated with no round', head + raw(round=''))):
         d = box(t); (d / rf.LEDGER).write_text(text); both(d, name)
     d = box(t); (d / rf.LEDGER).unlink(); both(d, 'no ledger')
     d = box(t); (d / rf.KINDS).unlink(); both(d, 'no kinds file')
@@ -136,7 +156,7 @@ def test_lines(t):
 
 
 def row(record, change, rnd, date, **kw):
-    return dict(record=record, change=change, round=rnd, date=date, report=kw.pop('report', f'{change}_{rnd}'), **kw)
+    return dict(dict(record=record, change=change, round=rnd, date=date, report=kw.pop('report', f'{change}_{rnd}'), source='gated review'), **kw)
 
 
 def test_numbers(t):
@@ -159,9 +179,16 @@ def test_numbers(t):
     ok(rs.stats(rf.read_rows(d), 60, today)['changes'] == 4 and rs.stats(rf.read_rows(d), 1, today)['changes'] == 2, 'the period bounds')
     empty = rs.stats([], 7, today)
     ok(empty['first_pass_rate'] is None and 'no data' in rs.text(empty, {'missing': [], 'differs': []}), 'no history reads as no data, not 0%')
+    E = lambda i, kind, **kw: row('finding', 'a', '', '2026-03-12', report='a_early', source='early attack', id=i, label='REAL', kind=kind, **kw)
+    rf.append_rows([row('review', 'a', '', '2026-03-12', report='a_early', source='early attack', verdict=''), E('one', 'logic', prevention='planned: a lint'), E('two', 'race', prevention='reviewer only: judgement')], d)
+    s2 = rs.stats(rf.read_rows(d), 7, today)
+    same = ('changes', 'first_pass', 'rounds_to_pass', 'failed_rounds', 'real', 'repeats', 'real_per_100_lines')
+    ok(all(s2[k] == s[k] for k in same) and s2['early_real'] == 2, 'an early attack is no round and changes none of the review numbers')
+    ok([(k['kind'], k['real'], k['early'], k['planned'], k['reviewer_only']) for k in s2['kinds'] if k['kind'] in ('logic', 'race')] == [('logic', 4, 1, 1, 0), ('race', 2, 1, 0, 1)], f'but its findings count in the kinds: {s2["kinds"]}')
+    ok(s2['gaps'] == ['logic', 'race'], f'a planned or reviewer-only note on one finding does not close the kind: {s2["gaps"]}')
     rf.append_rows([dict(record='prevention', date='2026-03-12', kind='logic', prevention='test:tests/test_x.py')], d)
     s = rs.stats(rf.read_rows(d), 7, today)
-    ok(s['gaps'] == [] and s['kinds'][0]['prevention'] == ['test:tests/test_x.py'], 'a prevention row takes the kind off the to-do list')
+    ok(s['gaps'] == ['race'] and s['kinds'][0]['prevention'] == ['test:tests/test_x.py'], 'a prevention row takes the kind off the to-do list')
     with open(d / rs.FIX, 'a') as fh: fh.write('2026-03-12,x,review,2,,docs/reviews/c_1a.md,0\n2026-03-12,x,review,0,,docs/reviews/unseen.md,0\n2026-01-01,x,review,0,,docs/reviews/ancient.md,0\n')
     r = cli(d, 'review_stats.py', '--as-of', '2026-03-12', '--days', '7', '--json')
     got = json.loads(r.stdout)[0] if r.returncode == 0 else {}
@@ -180,6 +207,9 @@ def test_seed():
     ok(collections.Counter(r['kind'] for r in fd) == {'mismatch': 16, 'bypass': 14, 'failure-path': 9, 'fail-open': 8, 'decision': 7, 'record': 5, 'test-claim': 4, 'merge': 4, 'call-site': 3, 'race': 3, 'logic': 2}, 'the 75 findings by kind, as the study counted them')
     s = rs.stats(seed, 30, datetime.date(2026, 12, 23))
     ok((s['first_pass'], s['changes'], s['real'], s['failed_rounds']) == (2, 14, 75, 31), f'2 of 14 first reviews passed: {s["first_pass"]} of {s["changes"]}')
+    notes = collections.Counter(r['prevention'].split(':')[0] for r in fd if r['prevention'])
+    ok(notes == {'planned': 13, 'test': 5, 'reviewer only': 7} and s['gaps'] == [k['kind'] for k in s['kinds']], f'notes per finding, and no kind is closed by them: {notes}')
+    ok(all((ROOT / r['prevention'][5:].split()[0]).is_file() for r in fd if r['prevention'].startswith('test:')), 'every test named as a prevention exists')
 
 
 def test_history(t):
