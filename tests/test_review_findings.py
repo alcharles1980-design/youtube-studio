@@ -612,6 +612,71 @@ def test_finding_LF_3(t):
     r = cli(d, 'review_findings.py', 'check', str(folder)); ok('0 report(s) compared' in r.stdout and '1 with no sha256' in r.stdout, f'and check does not call it compared: {r.stdout}{r.stderr}')
 
 
+def bar(*cells):
+    """A table row from its cells (so that no test line of these four reads as a table row itself)."""
+    return chr(124) + ' ' + f' {chr(124)} '.join(cells) + ' ' + chr(124)
+
+
+def test_finding_K2B_1(t):
+    """A diff line that starts with a bar, inside a fenced code block, made a whole report unreadable (fastmerge_review4b, 1 REAL left out)."""
+    d = box(t); one = bar('one', 'REAL', 'fail-open', 'a.py', 'x')
+    code = ('', '```diff', '-    grep x ' + chr(124) + ' scan', '       ' + chr(124) * 2 + ' { echo "could not run"; exit 1; }', bar('not', 'a', 'row'), '```')
+    try: v, got = rf.parse_report(report(d, 'f_review1', rows=(one, *code)), d); ok(v == 'FAIL' and [g['id'] for g in got] == ['one'], f'code in a fence is not a table: {got}')
+    except rf.Refused as e: ok(False, f'code in a fence made the report unreadable: {e}')
+    for name, rows, needle in (('a finding row in a fence', (one, '', '~~~', bar('two', 'REAL', 'logic', 'b.py', 'y'), '~~~'), 'inside a fenced code block'),
+                               ('a fence never closed', (one, '', '```sh', 'x=1', '~~~'), 'never closed')):
+        for source in ('gated review', 'early attack'):
+            try: rf.parse_report(report(d, 'g_review1', real=1, rows=rows), d, source); ok(False, f'{name} accepted ({source})')
+            except rf.Refused as e: ok(needle in str(e), f'{name} ({source}): {e}')
+
+
+def test_finding_K2B_3(t):
+    """Review 1, N2 and the rows of a table with no label column: two guards of a count that no test held (the same report bytes under a second
+    name were added again, every REAL row twice; a row whose label cell is not one of the three words was passed over in silence)."""
+    d = box(t); a = report(d, 'x_review1'); put(d, 'x_review1', 'x')
+    b = d / 'x_second_look.md'; b.write_bytes(a.read_bytes()); before = snap(d)
+    r = cli(d, 'review_findings.py', 'add', str(b), '--change', 'x'); ok(r.returncode == 1 and 'count twice' in r.stderr and snap(d) == before, f'the same bytes under another name: {r.returncode} {r.stdout}{r.stderr}')
+    r = cli(d, 'review_findings.py', 'add', str(a), '--change', 'y'); ok(r.returncode == 1 and 'under the change x' in r.stderr and snap(d) == before, f'the same report under another change: {r.returncode} {r.stdout}{r.stderr}')
+    ok('1 distinct real findings (1 rows)' in cli(d, 'review_stats.py', '--as-of', '2026-03-20').stdout, 'counted once')
+    e = d / 'x_early.md'; e.write_text('\n'.join(['EARLY ATTACK', '', bar('id', 'how', 'kind', 'what'), bar('---', '---', '---', '---'), bar('one', 'REAL', 'logic', 'x'), bar('two', 'REAL (new) guard dodged', 'bypass', 'y'), '']))
+    try: got = rf.parse_report(e, d, 'early attack')[1]; ok(False, f'a REAL row left out in silence: {[g["id"] for g in got]}')
+    except rf.Refused as x: ok('some rows of this table' in str(x), f'a row with an unreadable label beside labelled ones: {x}')
+
+
+def test_finding_K2B_4(t):
+    """A held report whose Reviewed line the reader now takes another way (a list is read as its last id since 24 Dec) is named, not left in silence."""
+    d = box(t); folder = d / 'reports'; folder.mkdir()
+    f = report(folder, 'h_review1', commit=f'{SHAS[1]} (part one), {SHAS[2]} (part two)')
+    ok(cli(d, 'review_findings.py', 'add', str(f), '--change', 'h').returncode == 0, 'added')
+    led = d / rf.LEDGER / 'h_review1.csv'; led.write_text(led.read_text().replace(SHAS[2], SHAS[1]))      # as the reader before 24 Dec filed it
+    r = cli(d, 'review_findings.py', 'check', str(folder)); ok(f'h_review1 (held under {SHAS[1][:8]}, its line gives {SHAS[2][:8]})' in r.stdout, f'named: {r.stdout}{r.stderr}')
+
+
+def test_finding_K2B_5(t):
+    """Review 5's L5-3 again, by half: one line of the overrides lost (a merge, a cut write at a line end) read as one kind fewer, exit 0."""
+    d = box(t); folder = d / 'reports'; folder.mkdir(); two = '- {report: k_review1, row: "two", kind: race, reason: "from the row"}\n'
+    f = report(folder, 'k_review1', real=2, rows=(bar('one', 'REAL', 'a.py', 'x'), bar('two', 'REAL', 'b.py', 'y')), head=bar('id', 'label', 'where', 'what'))
+    (d / rf.OVERRIDES).write_text('- {report: k_review1, row: "one", kind: logic, reason: "from the row"}\n' + two)
+    ok(cli(d, 'review_findings.py', 'add', str(f), '--change', 'k').returncode == 0 and '2 kind(s) come from' in cli(d, 'review_findings.py', 'check').stdout, 'two kinds stated')
+    (d / rf.OVERRIDES).write_text(two)
+    r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 1 and 'no longer states the kind of k_review1 one' in r.stdout, f'a lost line is a fault: {r.returncode} {r.stdout}{r.stderr}')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok(r.returncode == 2 and 'no longer states' in r.stderr, f'and no number is printed over it: {r.returncode} {r.stdout[:200]}{r.stderr}')
+
+
+def test_finding_K2B_newline(t):
+    """A ledger file cut off inside its last line must not be read: the last row would count short, or with a cut value."""
+    d = box(t); put(d, 'n_review1', 'n'); led = d / rf.LEDGER / 'n_review1.csv'; led.write_bytes(led.read_bytes()[:-1])
+    r = cli(d, 'review_findings.py', 'check'); ok(r.returncode == 2 and 'does not end with a newline' in r.stderr, f'a cut file is not read: {r.returncode} {r.stdout}{r.stderr}')
+    r = cli(d, 'review_stats.py', '--as-of', '2026-03-20'); ok(r.returncode == 2 and 'does not end with a newline' in r.stderr, f'and no number is printed over it: {r.returncode} {r.stdout[:200]}{r.stderr}')
+
+
+def test_finding_K2B_2(t):
+    """The printed remedy (add the report on the branch) costs the branch its fresh review until fast-merge is on main: the message says so."""
+    d = box(t); folder = d / 'reports'; folder.mkdir(); report(folder, 'm_review1')
+    r = cli(d, 'review_findings.py', 'check', str(folder)); ok('--no-review-check' in r.stdout and 'At ship time' in r.stdout, f'the message names the ship flag: {r.stdout}{r.stderr}')
+    ok('## At ship time' in (ROOT / 'docs/REVIEW_LEDGER.md').read_text(), 'and the page it points to holds the section')
+
+
 def test_finding_real_tree(t):
     """Main was green while three saved reports were in neither the ledger nor the list: the check ran on no real tree."""
     faults, said = rf.check(ROOT / 'docs/reviews')

@@ -13,6 +13,9 @@ Every review report's findings, one file per report in `ops/review_findings/`. N
 - No file time and no number in a file name orders anything. Where the names run against the order, one line says so.
 - A commit git does not know is refused unless its date is stated (`--commit-date`); the row says "stated".
 - Commits written as a range or a list ("a..b", "a to b", "a, b and c") are oldest first: the last is taken.
+- Two reports were filed before that rule and are held under the first id of their list (a file is written once):
+  `stall_review3_confirm_B` (read by the rule it would be one more failed round of stall-watch, and one more in the total of failed rounds)
+  and `ladder_review2` (no figure moves). `check <folder>` names both.
 - A report that names no commit: `--commit <sha>` states it, or `--round N` joins it to a round already held.
 
 ## What counts once
@@ -27,7 +30,6 @@ that is still open its old id, and a new finding a new one.
   first-pass figure.
 - A change with a review numbered below its last one not held: left out of rounds-to-pass; failed rounds read "at least".
 - Totals of findings and kinds are of what is held; the line "NOT COUNTED" names what is not.
-
 - Not detectable: a missing first review whose report has no number in its name counts as a first review; a missing LATEST review
   changes nothing printed. Both figures are right only for the reports held.
 
@@ -40,3 +42,18 @@ with a reason; every run says how many kinds come from there.
 
 `ops/review_not_counted.yaml`, by reason. `python3 scripts/review_findings.py check <folder of reports>` names any report
 that is in neither place.
+
+## At ship time
+
+The shipper saves the PASS report as `docs/reviews/<name>.md` and then adds it to the ledger:
+`python3 scripts/review_findings.py add docs/reviews/<name>.md --change <change id>`, and commits both.
+
+Until the fast-merge change is on main, the new `ops/review_findings/<name>.csv` counts as code to the fresh-review gate, and
+`agents.py ship-review` refuses: "code changed after the reviewed commit". So:
+
+1. See that nothing else changed: `git diff --name-only <reviewed commit> HEAD` names only the saved report, the ledger file
+   and other records. Anything else needs a new review.
+2. Ship naming both files:
+   `bash scripts/ship.sh "<title>" --no-review-check "added after the PASS review: ops/review_findings/<name>.csv and docs/reviews/<name>.md, nothing else"`
+
+The flag switches off the whole review check for that ship and is logged, so step 1 is the check.

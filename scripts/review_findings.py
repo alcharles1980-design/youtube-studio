@@ -10,7 +10,8 @@
       called; the round FAILs if any part FAILs or holds a REAL finding. Rounds are ordered by ANCESTRY (read from git at `add` and stored): the
       ancestor is the earlier round. Only where neither commit is an ancestor of the other: by the committer date, then sha, and the change is
       then left out of the first-pass figure and named. No file time and no number in a file name orders anything.
-      The commit is read from the first line that begins "Reviewed commit:", "Reviewed:" or "Commit reviewed:" (of a range a..b, the end b).
+      The commit is read from the first line that begins "Reviewed commit:", "Reviewed:" or "Commit reviewed:" (of a range a..b, the end b;
+      of a list "a, b and c", the last).
       --commit states it for a report that names none; --round N instead joins that report to round N, already in the ledger.
       --commit-date states the date (YYYY-MM-DD[THH:MM], Albert's clock) of a commit git does not know; without it such a report is refused.
       --date: the review's day (default: the commit's day; an early attack that names no commit needs it).
@@ -143,11 +144,18 @@ def split_row(line):
 
 
 def tables(text):
-    """-> [(header cells, [row cells])]: a table is a row followed by |---|."""
+    """-> [(header cells, [row cells])]: a table is a row followed by |---|. Lines inside a fenced code block (``` or ~~~) are code, not rows: a
+    diff or a shell line that starts with a bar is passed over. A row there that carries a label is refused, and so is a fence never closed."""
     L = [l.strip() for l in text.splitlines()]
     sep = lambda l: l.startswith('|') and set(l) <= set('|-: ') and '-' in l
-    out, i = [], 0
+    out, i, fence = [], 0, None
     while i < len(L):
+        m = re.match(r'(`{3,}|~{3,})', L[i])
+        if fence or m:
+            if not fence: fence = (m[1], i + 1)
+            elif m and L[i] == m[1] and m[1].startswith(fence[0]): fence = None
+            elif '|' in L[i] and any(label_of(c) for c in split_row(L[i])): raise Refused(f'line {i + 1} is a finding row inside a fenced code block (opened at line {fence[1]}): rows are read from tables only, so move it out of the block')
+            i += 1; continue
         if L[i].startswith('|') and i + 1 < len(L) and sep(L[i + 1]):
             head, rows, i = split_row(L[i]), [], i + 2
             while i < len(L) and L[i].startswith('|'): rows.append(split_row(L[i])); i += 1
@@ -155,6 +163,7 @@ def tables(text):
         else:
             if L[i].startswith('|') or (L[i].endswith('|') and L[i].count('|') > 1) or ('|' in L[i] and any(label_of(c) for c in split_row(L[i]))): raise Refused(f'line {i + 1} looks like a table row but is in no table (a blank line above it, no leading bar, or no |---| line under the header?): {L[i][:80]}')
             i += 1
+    if fence: raise Refused(f'the fenced code block opened at line {fence[1]} is never closed: the rest of the report would not be read')
     return out
 
 
@@ -472,14 +481,24 @@ def not_counted(root=ROOT):
     except (OSError, yaml.YAMLError, AttributeError, TypeError) as e: raise Unreadable(f'{NOT_COUNTED} cannot be read: {e}')
 
 
+def noted(root=ROOT):
+    """-> {(report, row id)}: the rows whose kind, by the first line `add` wrote on their ledger file, was stated in the overrides."""
+    out = set()
+    for f in sorted((root / LEDGER).glob('[!.]*.csv')):
+        m = re.match(rf'# kinds of (.*) are stated in {re.escape(OVERRIDES)}, not by the report\n', f.read_text())
+        if m: out |= {(f.stem, i) for i in m[1].split(', ')}
+    return out
+
+
 def override_line(rows, root=ROOT):
-    """-> (what to say, faults): the stored kinds that come from the overrides, each agreeing with them."""
+    """-> (what to say, faults): the stored kinds that come from the overrides, each agreeing with them, and none lost from the file since."""
     held = {r['report'] for r in rows if r['record'] == 'review'}
     kind = {(r['report'], r['id']): r['kind'] for r in rows if r['record'] == 'finding'}
     mine = {k: v for k, v in overrides(root).items() if k[0] in held}
     why = 'is not there' if not (root / OVERRIDES).exists() else 'holds nothing (cut off?)' if yaml.safe_load((root / OVERRIDES).read_text()) is None else ''      # overrides() above has read it
     said = f'how many kinds were stated by the builder is UNKNOWN: {OVERRIDES} {why}' if why else f'{len(mine)} kind(s) come from {OVERRIDES}, not from the reviewer'
-    return said, [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
+    lost = [f'{OVERRIDES} no longer states the kind of {r} {i}, and the ledger file says it was stated there (a line lost in a merge or a cut write?)' for r, i in sorted(noted(root) - set(mine))]
+    return said, lost + [f'{OVERRIDES} says {r} {i} is {v[0]}, the ledger holds {kind.get((r, i), "no such row")}' for (r, i), v in mine.items() if kind.get((r, i)) != v[0]]
 
 
 def check(folder=None, root=ROOT):
@@ -492,9 +511,11 @@ def check(folder=None, root=ROOT):
     if folder is None: return faults, f'{len(rows)} rows read; {said}; reports not compared (give the folder they are in){order}'
     folder = pathlib.Path(folder)
     if not folder.is_dir(): raise Unreadable(f'{folder} is not a folder')
-    gone = blind = 0
+    gone = blind = 0; moved = []
     for r in heads:
         f = folder / f'{r["report"]}.md'
+        named = reviewed_commit(f.read_text(errors='replace')) if f.is_file() and r['commit'] else ''
+        if named and not same_commit(named, r['commit']): moved.append(f'{r["report"]} (held under {r["commit"][:8]}, its line gives {named[:8]})')
         if not f.is_file(): gone += 1
         elif not r['sha']: blind += 1
         elif hashlib.sha256(f.read_bytes()).hexdigest() != r['sha']: faults.append(f'{f.name} was changed after it was read into the ledger')
@@ -505,7 +526,9 @@ def check(folder=None, root=ROOT):
     looks = lambda f: re.search(r'(?i)(review|attack|confirm)', f.stem) or holds(f.read_text(errors='replace'))
     seen = [f for f in every if looks(f)]
     faults += [f'{f.name} is neither in the ledger nor listed in {NOT_COUNTED}: add it with `python3 scripts/review_findings.py add {f} --change <change id>` '
-               f'(or list it in {NOT_COUNTED} under the reason it is not a review round)' for f in seen if f.stem not in known]
+               f'(or list it in {NOT_COUNTED} under the reason it is not a review round). Until the fast-merge change is on main, either file then counts as code to the '
+               f'fresh-review gate: ship with --no-review-check naming that file and the saved report (docs/REVIEW_LEDGER.md, "At ship time")' for f in seen if f.stem not in known]
+    order += '\n  Held under another commit than the report\'s Reviewed line gives today (a file is written once; a cross-check, nothing is changed by it): ' + ('; '.join(moved) or 'none')
     return faults, f'{len(rows)} rows read; {said}; {len(heads) - gone - blind} report(s) compared, {gone} not in {folder} (not compared), {blind} with no sha256 (not compared); {len(every) - len(seen)} other .md file(s) there not taken for reports{order}'
 
 

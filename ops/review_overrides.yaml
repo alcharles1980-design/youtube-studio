@@ -55,3 +55,8 @@
 - {report: tail_review2b, row: "R2B-2", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
 - {report: fixrounds_early_attack5, row: "J3", kind: logic, reason: "the report names no one kind of the list; chosen by the builder from the row"}
 - {report: fixrounds_early_attack5, row: "J5", kind: failure-path, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: hflog_review2b, row: "R2B-1", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: hflog_review2_fresh, row: "F2-1", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: tail_review2_fresh, row: "F2-1", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: hflog_review2b, row: "R2B-2", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: tail_review2_fresh, row: "F2-2", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
