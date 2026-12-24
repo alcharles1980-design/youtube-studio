@@ -154,7 +154,7 @@ MUTATIONS = {
     'append-only removed': ('if rs[:len(was)] != was:', 'if False:'),
     'unlogged finding allowed': ('if i not in noted and (sha, i) not in LEGACY_BARE:', 'if False:'),
     'approval not needed for a redesign row': ("if why: bad.append(f'the redesign row", "if False: bad.append(f'the redesign row"),
-    'saved review not needed': ("for r in rs:\n        if r['event'] == 'review' and r['area'] == area and change_of(r) in names:", "if True: return None\n    for r in rs:\n        if False:"),
+    'saved review not needed': ("for r in rs:      # a redesign", "return None\n    for r in rs:      # a redesign"),
     'clean review thaws': ("elif t['rounds'] < LIMIT and", "elif True and"),
     'header counted': ('and not (n + 1 < len(L) and sep(L[n + 1]))]', ']'),
     'starts-with counted': ('LABEL.fullmatch(x)', "x.strip('*').startswith('REAL')"),

@@ -78,7 +78,9 @@ def change_of(r): return (r.get('change') or key_of(r['source'])).lower()
 def names_of(r): return [change_of(r)] if r['event'] == 'review' else list(filter(None, (r.get('change') or '').lower().split(';')))
 
 
-def approval(r): return r['event'] == 'review' and change_of(r).startswith('redesign:')      # the saved approval of a redesign is no round of anything
+def approval(r):
+    """The saved approval of a redesign is no round of anything. The second form is how the tool before 23 Dec 2026 logged one (no change column)."""
+    return r['event'] == 'review' and (change_of(r).startswith('redesign:') or (not r.get('change') and r['real'] == '0' and pathlib.PurePosixPath(r['source']).name == f'{r["area"]}.review.md'))
 
 
 def tally(rs):
@@ -134,11 +136,28 @@ def added(rs, was):
     return [r for r in rs if tuple(r.values()) not in before]
 
 
+def held(ref):
+    try: return log_at(ref) or []
+    except (Bad, csv.Error): return []      # a log that was damaged in one commit and repaired later must not stop the branch for good
+
+
+def merged(base):
+    """-> (merge commit, its first parent, the rows it brought) for each merge on this branch's own line, rows dropped while resolving it included."""
+    for sha in git('rev-list', '--first-parent', '--merges', f'{base}..HEAD').split():
+        first, *sides = git('rev-parse', f'{sha}^@').split(); mine = held(first)
+        yield sha, first, [r for side in [sha, *sides] for r in added(held(side), mine)]
+
+
+def taken_out(sha, first):
+    """True when the work a merge brought is gone again: every file it changed (record keeping aside) is what it was before the merge. A merge that brought only records is never taken out."""
+    files = [f for f in git('diff', '--name-only', '--no-renames', first, sha).split('\n') if f and not f.startswith(RECORDS)]
+    return bool(files) and not git('diff', '--name-only', '--no-renames', first, 'HEAD', '--', *files).strip()
+
+
 def wrote(base):
     """-> (commit, rows) for the rows this branch's OWN commits added: its first-parent line without merges, so rows that arrived by merging another branch (or left by reverting that merge) are not its own."""
     for sha in git('rev-list', '--first-parent', '--no-merges', f'{base}..HEAD', '--', LOG).split():
-        try: yield sha, added(log_at(sha) or [], log_at(f'{sha}^') or [])
-        except (Bad, csv.Error): continue      # a log that was damaged in one commit and repaired later must not stop the branch for good
+        yield sha, added(held(sha), held(f'{sha}^'))
 
 
 def branch_changes(base, rs):
@@ -288,11 +307,11 @@ def approved(f, sha):
 def redesign_problem(area, change, sha, rs):
     """None when the redesign of `area` for `change` with this spec hash holds: an approval of that change naming that spec, saved as a review through review.py."""
     t = tally(rs).get(change.lower()); names = {f'redesign:{n}' for n in (t['names'] if t else [change.lower()])}
-    for r in rs:
-        if r['event'] == 'review' and r['area'] == area and change_of(r) in names:
+    for r in rs:      # a redesign row the old tool wrote names no change: any saved approval of the area with that spec holds it
+        if r['event'] == 'review' and r['area'] == area and (change_of(r) in names if change else approval(r)):
             f = ROOT / r['source']
             if f.is_file() and file_sha(f) == r['sha'] and approved(f, sha): return None
-    return (f'{REDESIGN}/{change}-<n>.review.md must hold "Reviewer: <who>", "Spec sha256: {sha}" and "Redesign verdict: APPROVE" and be saved through the tool: '
+    return (f'{REDESIGN}/{change or "<change>"}-<n>.review.md must hold "Reviewer: <who>", "Spec sha256: {sha}" and "Redesign verdict: APPROVE" and be saved through the tool: '
             f'python3 scripts/review.py save code <that file> --area {area}')
 
 
@@ -345,6 +364,10 @@ def check(base):
     now = {tuple(r.values()) for r in rs}
     for sha, held_rows in wrote(base):
         if any(tuple(r.values()) not in now for r in held_rows): bad.append(f'{LOG}: a row committed on this branch ({sha[:8]}) is gone or changed (the log is append-only)'); break
+    for sha, first, brought in merged(base):
+        lost = [r for r in brought if tuple(r.values()) not in now]
+        if lost and not taken_out(sha, first):
+            bad.append(f'{LOG}: {len(lost)} row(s) that the merge {sha[:8]} brought are gone or changed, but its work is still here (the log is append-only; a row goes only when the whole merge is reverted)'); break
     new = added(rs, was)
     for k, r in enumerate(rs):
         if r['event'] == 'review':

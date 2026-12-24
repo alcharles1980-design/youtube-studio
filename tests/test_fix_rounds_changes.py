@@ -3,7 +3,7 @@ Albert, 23 Dec 2026 22:09 ET: "failed review rounds should be per change instead
 A change is the id stated when its review is saved; one branch has one; nothing is read from other branches and no code is compared. The cases named F1.. and E.. are the ones two
 unlogged attack passes broke on earlier versions. Mutation check: each rule line broken in a copy must make a scenario fail.
 Run: python3 tests/test_fix_rounds_changes.py"""
-import pathlib, re, sys
+import hashlib, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from test_fix_rounds import HEAD, ROOT, SCRIPT, Repo, report
 
@@ -181,7 +181,15 @@ def merged_and_reverted_branches(script):
         rc, out = save(r, 'ttt'); assert rc == 0, 'a merged branch does not hand over its id: ' + out
         r.g('checkout', '-q', '--', '.'); r.g('clean', '-qfd')
         passes(r, 'a train')
-        r.g('revert', '--no-edit', '-m', '1', 'HEAD'); passes(r, 'the change taken out of the train again')
+        log = r.d / 'ops/fix_rounds.csv'; good = log.read_text(); log.write_text(HEAD); commit(r, 'drop the merged rows, keep the merged work')
+        refused(r, 'a row that arrived by a merge removed by hand', says='its work is still here')
+        r.g('reset', '-q', '--hard', 'HEAD~1'); r.g('revert', '--no-edit', '-m', '1', 'HEAD'); passes(r, 'the change taken out of the train again')
+        start(r, 'two-train', 'one'); patch(r, 'c/z.py', OTHER); r.g('switch', '-q', '-c', 'dropper', r.base); patch(r, 'a/y.py', OTHER)
+        r.g('merge', '-q', '--no-ff', '--no-commit', 'two-train'); log.write_text(HEAD); commit(r, 'rows dropped while merging')
+        refused(r, 'rows dropped inside the merge commit', says='its work is still here')
+        start(r, 'papers', r.base); r.g('checkout', 'one', '--', 'ops/fix_rounds.csv', 'docs/reviews'); commit(r, 'records only')
+        start(r, 'taker', r.base); patch(r, 'a/y.py', OTHER); r.g('merge', '-q', '--no-ff', '-m', 'take records', 'papers'); log.write_text(HEAD); r.g('rm', '-qr', 'docs/reviews'); commit(r, 'drop them, reports and all')
+        refused(r, 'a merge of records only has no work to take out', says='its work is still here')
     finally: r.close()
 
 
@@ -342,6 +350,10 @@ def old_rows_and_append_only(script):
         assert len(log.read_text().splitlines()[-1].split(',')) == 9
         passes(r, 'both widths in one log', base)
         log.write_text(log.read_text() + '2026-12-22,alpha,thaw,,,memory/APPROVALS.md,abc\n'); assert 'aaa (alpha): 0 of 5' in r.fr('status')[1], 'the old thaw row names no change and frees the area\'s: ' + r.fr('status')[1]
+        r.g('checkout', '-q', '--', '.'); start(r, 'old-redesign', base); red = r.d / 'docs/redesign'; red.mkdir(parents=True, exist_ok=True); (red / 'alpha.md').write_text('a spec'); sha = r.fr('spec-sha', 'alpha')[1].strip()
+        text = f'REAL findings: 0\nReviewer: fresh\nSpec sha256: {sha}\nRedesign verdict: APPROVE\n'; (r.d / 'docs/reviews/alpha.review.md').write_text(text)
+        log.write_text(old.decode() + f'2026-12-23,alpha,review,0,,docs/reviews/alpha.review.md,{hashlib.sha256(text.encode()).hexdigest()}\n2026-12-23,alpha,redesign,,,docs/redesign/alpha.md,{sha}\n'); commit(r, 'a redesign as the old tool logged it')
+        passes(r, 'the old approval and redesign rows hold', base); out = status(r); assert 'aaa (alpha): 0 of 5' in out and '\nalpha (' not in '\n' + out, 'and the approval is not a change: ' + out
     finally: r.close()
 
 
@@ -411,7 +423,13 @@ MUTATIONS = {
     'an old unnamed thaw row lost': ("if (not named or named & set(t['names'])) and", "if (named & set(t['names'])) and", old_rows_and_append_only),
     'redesign ignores the open areas': ("if not t['open']: fresh(t)", 'fresh(t)', redesign_thaws_what_it_names),
     'merged rows are own rows': ("'rev-list', '--first-parent', '--no-merges',", "'rev-list',", merged_and_reverted_branches),
+    'merged rows may vanish': ("if lost and not taken_out(sha, first):", "if False:", merged_and_reverted_branches),
+    'a revert is refused': ("if lost and not taken_out(sha, first):", "if lost:", merged_and_reverted_branches),
+    'rows dropped in the resolution': ("for side in [sha, *sides] for r", "for side in [sha] for r", merged_and_reverted_branches),
+    'a records-only merge counts as taken out': ("return bool(files) and not", "return not", merged_and_reverted_branches),
     'uncommitted rows are not own': ("own = added(rs, log_at('HEAD') or [])", 'own = []', a_second_id_before_the_commit),
+    'the old approval is a change': ("or (not r.get('change') and r['real']", "or (False and r['real']", old_rows_and_append_only),
+    'the old redesign row refused': ("(change_of(r) in names if change else approval(r)):", "change_of(r) in names:", old_rows_and_append_only),
     'an approval names the branch': ("('review', 'continue') and not approval(r)", "('review', 'continue')", redesign_thaws_what_it_names),
     'one branch, many ids': ("elif have and c not in have:", "elif False:", one_branch_one_change),
     'continues anything': ("if old not in t: raise Bad(", "if False: raise Bad(", one_branch_one_change),
@@ -426,12 +444,12 @@ MUTATIONS = {
     'any file is an approval': ("yes = re.fullmatch(r'(.+)-\\d+\\.review\\.md', src.name)", "yes = re.fullmatch(r'(.+?)(-\\d+)?\\.review\\.md', src.name)", hand_edits),
     'an approval from anywhere': ("and src.resolve().parent == (ROOT / REDESIGN).resolve()", "", hand_edits),
     'approval overwritten': ("raise Bad(f'{REVIEWS}/{src.name} already holds", "print(f'{REVIEWS}/{src.name} already holds", redesign_again_and_again),
-    'any change\'s approval': ("change_of(r) in names:", "approval(r):", redesign_thaws_what_it_names),
+    'any change\'s approval': ("(change_of(r) in names if change else approval(r)):", "approval(r):", redesign_thaws_what_it_names),
     'edited approval accepted': ("if f.is_file() and file_sha(f) == r['sha'] and approved", "if f.is_file() and approved", redesign_again_and_again),
     'thaw with nothing open': ("if not t or area not in t['open']: raise", "if not t: raise", redesign_thaws_what_it_names),
     'one spec thaws twice': ("raise Bad('this spec already thawed", "print('this spec already thawed", redesign_again_and_again),
     'history not compared': ("if any(tuple(r.values()) not in now for r in held_rows):", "if False:", hand_edits),
-    'a damaged commit stops the branch': ("except (Bad, csv.Error): continue      # a log", "except ZeroDivisionError: continue      # a log", cannot_look_refuses),
+    'a damaged commit stops the branch': ("except (Bad, csv.Error): return []      # a log", "except ZeroDivisionError: return []      # a log", cannot_look_refuses),
     'change column not checked': ("elif not re.fullmatch(re.escape(c) + r'_review", "elif False and not re.fullmatch(re.escape(c) + r'_review", hand_edits),
     'no note for a gone commit': ("if gone: print(", "if False: print(", a_rewritten_history_is_a_note),
     'merged branches not carried': ("carried = {change_of(r) for r in new if", "carried = {change_of(r) for r in [] if", renamed_and_child_branches),
@@ -504,6 +522,8 @@ def test_the_real_log_reads_by_change():
     assert sorted(t) == ['aptcache', 'ciapt', 'citimeouts', 'cloudtail', 'memunion', 'quality_phase1', 'r21g', 'ruleskb'], sorted(t)
     assert not [c for c, v in t.items() if v['frozen']], t
     assert (t['aptcache']['rounds'], t['aptcache']['areas'], t['aptcache']['frozen']) == (0, {'ship-checks'}, False), 'three reviews of the apt cache are one change: ' + str(t['aptcache'])
+    whole = fr.tally(fr.parse((ROOT / 'ops/fix_rounds.csv').read_text())[:45])      # main at bffcc7a7: the picture cache's redesign, logged by the old tool
+    assert 'picture-cache' not in whole and not whole['pcache']['frozen'], sorted(whole)
 
 
 def test_the_picture_cache_reads_as_three_of_five():
