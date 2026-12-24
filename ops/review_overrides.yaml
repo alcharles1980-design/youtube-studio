@@ -1,0 +1,53 @@
+# Kinds a reviewer's report does not give. A reviewer's file is never edited: what it leaves out is stated here, one line per row, with the reason.
+# scripts/review_findings.py reads this at `add`; every run of it and of review_stats.py says how many stored kinds come from here.
+- {report: stall_review1a, row: "A1", kind: decision, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1a, row: "A2", kind: logic, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1a, row: "A3", kind: race, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1a, row: "A4", kind: fail-open, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1a, row: "A5", kind: bypass, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1b, row: "B1", kind: mismatch, reason: "the tool alarms on branches the builder rules tell to push with no run (ledger review 2, L2-7)"}
+- {report: stall_review1b, row: "B2", kind: logic, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1b, row: "B3", kind: logic, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1b, row: "B4", kind: fail-open, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1b, row: "B5", kind: failure-path, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1b, row: "B6", kind: failure-path, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1b, row: "B7", kind: failure-path, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1b, row: "B8", kind: call-site, reason: "the wrong command for paid jobs that are not suite shards (ledger review 2, L2-7)"}
+- {report: stall_review1b, row: "B9", kind: decision, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stall_review1b, row: "B10", kind: test-claim, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: voice_review1, row: "W1", kind: failure-path, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: voice_review1, row: "W2", kind: mismatch, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: voice_review1, row: "W3", kind: record, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: voice_review1, row: "W4", kind: mismatch, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: voice_review1, row: "W5", kind: call-site, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: voice_review1, row: "W6", kind: fail-open, reason: "the report has no kind column; chosen by the builder from the row"}
+- {report: stagetime_review1, row: "S2", kind: mismatch, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: stagetime_review1, row: "S3", kind: race, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: stagetime_review1, row: "S5", kind: fail-open, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: stagetime_review1, row: "S7", kind: mismatch, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: stall_review3_confirm_B, row: "H3", kind: failure-path, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fastmerge_review3c, row: "R3C-1 (rest of C2-3)", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: cpics_early_attack, row: "R1", kind: race, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: cpics_early_attack, row: "R6", kind: mismatch, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: tail_early_attack, row: "R1", kind: race, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: tail_early_attack, row: "R3", kind: mismatch, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: tail_early_attack2, row: "A1", kind: race, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: tail_early_attack2, row: "A2", kind: fail-open, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack3, row: "G1", kind: logic, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack3, row: "G4", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack3, row: "G8", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack3, row: "G12", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack3, row: "G13", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: kb_early_attack, row: "K3", kind: mismatch, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: kb_early_attack, row: "K9", kind: mismatch, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: image_early_attack, row: "R4", kind: fail-open, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: image_early_attack, row: "R5", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fastmerge_merge_attack, row: "A3", kind: bypass, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fastmerge_merge_attack, row: "A7", kind: test-claim, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H1", kind: logic, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: fixrounds_early_attack4, row: "H6", kind: call-site, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: stall_review3, row: "S3-3", kind: mismatch, reason: "the report names no kind of the list; chosen by the builder from the row"}
+- {report: hflog_review1a, row: "1A-1", kind: mismatch, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: hflog_review1b, row: "B2", kind: failure-path, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: tail_review1b, row: "V1", kind: fail-open, reason: "the report names no one kind of the list; chosen by the builder from the row"}
+- {report: tail_review1b, row: "V2", kind: test-claim, reason: "the report names no one kind of the list; chosen by the builder from the row"}
